@@ -2570,6 +2570,31 @@ class CfgVehicles {
                             };
                     };
             };
+            class ALiVE_MARKERS_OWNMAP: Combo
+            {
+                    property =  MVAR(ALiVE_MARKERS_OWNMAP);
+                    displayName = "$STR_ALIVE_MARKERS_OWNMAP";
+                    tooltip = "$STR_ALIVE_MARKERS_OWNMAP_COMMENT";
+                    defaultValue = """off""";
+                    class Values
+                    {
+                            class off
+                            {
+                                    name = "$STR_ALIVE_MARKERS_OWNMAP_OFF";
+                                    value = "off";
+                            };
+                            class tablet
+                            {
+                                    name = "$STR_ALIVE_MARKERS_OWNMAP_TABLET";
+                                    value = "tablet";
+                            };
+                            class own
+                            {
+                                    name = "$STR_ALIVE_MARKERS_OWNMAP_OWN";
+                                    value = "own";
+                            };
+                    };
+            };
             class ALiVE_DISABLEADMINACTIONS: Combo
             {
                     property =  MVAR(ALiVE_DISABLEADMINACTIONS);

@@ -423,6 +423,31 @@
     <Chinesesimp>禁用持久的高级标记。</Chinesesimp>
     <Spanish>Desactiva los marcadores avanzados persistentes.</Spanish>
 </Key>
+<Key ID="STR_ALIVE_MARKERS_OWNMAP">
+    <English>Adv Markers On Own Map Only:</English>
+    <Chinesesimp>高级标记仅显示在自己的地图上:</Chinesesimp>
+    <Spanish>Marcadores avanzados solo en el mapa propio:</Spanish>
+</Key>
+<Key ID="STR_ALIVE_MARKERS_OWNMAP_COMMENT">
+    <English>Each player's Advanced Markers appear on their own map only, so information has to be passed by radio. With the Tablet option, the ALiVE Tablet still shows every marker the player could normally see while it is open.</English>
+    <Chinesesimp>每名玩家的高级标记只出现在自己的地图上，信息需要通过无线电传达。选择平板选项时，ALiVE 平板打开期间仍会显示该玩家通常可见的所有标记。</Chinesesimp>
+    <Spanish>Los marcadores avanzados de cada jugador solo aparecen en su propio mapa, así que la información debe pasarse por radio. Con la opción de la tableta, la tableta ALiVE sigue mostrando, mientras está abierta, todos los marcadores que el jugador vería normalmente.</Spanish>
+</Key>
+<Key ID="STR_ALIVE_MARKERS_OWNMAP_OFF">
+    <English>No</English>
+    <Chinesesimp>否</Chinesesimp>
+    <Spanish>No</Spanish>
+</Key>
+<Key ID="STR_ALIVE_MARKERS_OWNMAP_TABLET">
+    <English>Yes, the Tablet shows all</English>
+    <Chinesesimp>是，平板显示全部</Chinesesimp>
+    <Spanish>Sí, la tableta muestra todos</Spanish>
+</Key>
+<Key ID="STR_ALIVE_MARKERS_OWNMAP_OWN">
+    <English>Yes, the Tablet too</English>
+    <Chinesesimp>是，平板也一样</Chinesesimp>
+    <Spanish>Sí, también la tableta</Spanish>
+</Key>
 <Key ID="STR_ALiVE_PAUSEMODULES">
     <English>Auto Pause:</English>
     <Chinesesimp>自动暂停:</Chinesesimp>

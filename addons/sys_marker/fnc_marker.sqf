@@ -54,6 +54,10 @@ createMarker - creates a marker on the client machine
 updateMarker - updates a marker
 deleteMarker - deletes a marker
 deleteAllMarkers - deletes all markers on the map (Admin Only)
+ownMapMode - the Require ALiVE module's Advanced Markers On Own Map Only option: "off", "tablet" or "own" (#1150)
+seesMarker - whether this player would see a stored marker by its Visible To setting
+tabletOpen - while the ALiVE Tablet is open, shows the markers the option keeps off this player's map ("tablet" only)
+tabletClose - takes them off again when the Tablet closes
 
 Examples:
 (begin example)
@@ -449,7 +453,8 @@ switch (_operation) do {
                                         case ARROW_DRAW: {          // Free Arrow Draw
                                             // Create Add to the arrow list
                                             GVAR(arrowList) pushback ([GVAR(startpoint), GVAR(endpoint), (configfile >> "cfgmarkercolors" >> _color >> "color") call BIS_fnc_colorConfigToRGBA]);
-                                            publicVariable QGVAR(arrowList);
+                                            // on the player's own map only when the mission keeps markers there (#1150)
+                                            if (([_logic, "ownMapMode"] call ALIVE_fnc_marker) == "off") then { publicVariable QGVAR(arrowList) };
                                         };
                                         case ELLIPSE_DRAW: {            // Free Ellipse Draw
                                             [_markersHash, QGVAR(brush), _fill] call ALIVE_fnc_hashSet;
@@ -948,34 +953,19 @@ switch (_operation) do {
             _hash = _args select 0;
 
 
+            // with Advanced Markers On Own Map Only, a player's map has only the markers they made (#1150)
+            private _markersOwnOnly = ([MOD(SYS_marker), "ownMapMode"] call ALIVE_fnc_marker) != "off";
             _restoreMarkers = {
-                private "_locality";
                 LOG(str _this);
-                _locality = [_value, QGVAR(locality),"SIDE"] call ALIVE_fnc_hashGet;
-                switch _locality do {
-                    case "SIDE": {
-                        if ( str(side (group player)) == [_value, QGVAR(localityValue), ""] call ALiVE_fnc_hashGet) then {
-                            [MOD(SYS_marker), "createMarker", [_key,_value]] call ALIVE_fnc_marker;
-                        };
+                if (_markersOwnOnly) then {
+                    if ((getPlayerUID player) == [_value, QGVAR(player), ""] call ALiVE_fnc_hashGet) then {
+                        [MOD(SYS_marker), "createMarker", [_key,_value]] call ALIVE_fnc_marker;
                     };
-                    case "GROUP": {
-                        if (str(group player) == [_value, QGVAR(localityValue),""] call ALiVE_fnc_hashGet) then {
-                            [MOD(SYS_marker), "createMarker", [_key,_value]] call ALIVE_fnc_marker;
-                        };
-                    };
-                    case "FACTION": {
-                        [MOD(SYS_marker), "createMarker", [_key,_value,  [_value, QGVAR(localityValue)] call ALiVE_fnc_hashGet]] call ALIVE_fnc_marker;
-                    };
-                    case "LOCAL": {
-                        if ( (getPlayerUID player) == [_value, QGVAR(player), ""] call ALiVE_fnc_hashGet) then {
-                            [MOD(SYS_marker), "createMarker", [_key,_value]] call ALIVE_fnc_marker;
-                        };
-                    };
-                    case default {
+                } else {
+                    if ([MOD(SYS_marker), "seesMarker", [_value]] call ALIVE_fnc_marker) then {
                         [MOD(SYS_marker), "createMarker", [_key,_value]] call ALIVE_fnc_marker;
                     };
                 };
-
             };
 
             [_hash, _restoreMarkers] call CBA_fnc_hashEachPair;
@@ -1033,7 +1023,12 @@ switch (_operation) do {
             [[_logic, "addMarkerToStore", [_markerName, _markerHash]], "ALIVE_fnc_marker",true,false,true] call BIS_fnc_MP;
 
 
-            // Create Marker
+            // Create Marker: only on the maker's own map when the mission keeps markers there (#1150)
+
+            if (([_logic, "ownMapMode"] call ALIVE_fnc_marker) != "off") exitWith {
+                [_logic,"createMarker",[_markerName,_markerHash]] call ALIVE_fnc_marker;
+                _result = _markerName;
+            };
 
             switch ([_markerHash, QGVAR(locality), "SIDE"] call ALIVE_fnc_hashGet) do {
                 case "GLOBAL": {
@@ -1053,6 +1048,51 @@ switch (_operation) do {
                 };
             };
             _result = _markerName;
+        };
+
+        // Require ALiVE's Advanced Markers On Own Map Only (#1150): "off" (everyone the marker is for sees it),
+        // "tablet" (each player's map has their own markers, the ALiVE Tablet shows the rest), "own" (the Tablet too)
+        case "ownMapMode": {
+            _result = if (isNil QMOD(require)) then { "off" } else { MOD(require) getVariable ["ALiVE_MARKERS_OWNMAP", "off"] };
+            if !(_result isEqualType "") then { _result = "off" };
+            _result = toLower _result;
+            if !(_result in ["off", "tablet", "own"]) then { _result = "off" };
+        };
+
+        // Whether this player would see a stored marker by its Visible To setting, as markers are restored
+        case "seesMarker": {
+            private _value = _args select 0;
+            private _with = [_value, QGVAR(localityValue), ""] call ALiVE_fnc_hashGet;
+            _result = switch ([_value, QGVAR(locality), "SIDE"] call ALIVE_fnc_hashGet) do {
+                case "SIDE": { str (side (group player)) == _with };
+                case "GROUP": { str (group player) == _with };
+                case "FACTION": { faction player == _with };
+                case "LOCAL": { (getPlayerUID player) == [_value, QGVAR(player), ""] call ALiVE_fnc_hashGet };
+                default { true };
+            };
+        };
+
+        // The ALiVE Tablet open with Advanced Markers On Own Map Only set to "tablet": the markers this player
+        // would normally see but that the option keeps off their map are put on it, and taken off on close
+        case "tabletOpen": {
+            _result = [];
+            if (!hasInterface || {isNil QGVAR(STORE)} || {([_logic, "ownMapMode"] call ALIVE_fnc_marker) != "tablet"}) exitWith {};
+            private _markersUid = getPlayerUID player;
+            private _markersShown = [];
+            [GVAR(STORE), {
+                if ((_markersUid != [_value, QGVAR(player), ""] call ALiVE_fnc_hashGet) && {!(_key in allMapMarkers)} && {[MOD(SYS_marker), "seesMarker", [_value]] call ALIVE_fnc_marker}) then {
+                    [MOD(SYS_marker), "createMarker", [_key, _value]] call ALIVE_fnc_marker;
+                    _markersShown pushBack _key;
+                };
+            }] call CBA_fnc_hashEachPair;
+            GVAR(tabletShown) = (missionNamespace getVariable [QGVAR(tabletShown), []]) + _markersShown;
+            _result = _markersShown;
+        };
+
+        case "tabletClose": {
+            { deleteMarkerLocal _x } forEach (missionNamespace getVariable [QGVAR(tabletShown), []]);
+            GVAR(tabletShown) = [];
+            _result = true;
         };
 
         case "addStandardMarker": {

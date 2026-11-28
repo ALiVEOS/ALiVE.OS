@@ -15,6 +15,7 @@ See Also:
 
 Author:
 ARJay
+Jman
 
 Peer Reviewed:
 nil
@@ -26,3 +27,5 @@ nil
 // starts in step, and clear any stale recorded click handler from a previous open.
 uinamespace setVariable ["C2TerrainMode", true];
 uinamespace setVariable ["C2Tablet_taskingMapClickHandler", ""];
+// #1150 with Advanced Markers On Own Map Only set to "tablet", the Tablet shows the markers kept off this player's map
+if !(isNil "ALiVE_SYS_marker") then { [ALiVE_SYS_marker, "tabletOpen"] call ALIVE_fnc_marker };
