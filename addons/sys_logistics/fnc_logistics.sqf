@@ -567,7 +567,7 @@ switch (_operation) do {
                 _result = false;
             };
 
-            [_logic, "dropObject", [_object, _carrier]] call ALiVE_fnc_logistics;
+            [_logic, "dropObject", [_object, _carrier, false]] call ALiVE_fnc_logistics;
 
             // upright on the vehicle, turned as it was carried
             private _up = vectorUp _vehicle;
@@ -608,6 +608,39 @@ switch (_operation) do {
                 _object setVectorDirAndUp _vectors;
             } else {
                 [[_logic, _operation, _args],"ALIVE_fnc_logistics", _object, false] call BIS_fnc_MP;
+            };
+        };
+
+        // Puts a just dropped object down where it is local: still, upright, at the spot dropObject chose, and kept from
+        // touching its carrier for 3 s. Half a second on, if it has been thrown from the spot, it goes back.
+        case "settleObject": {
+            if (isnil "_args") exitwith {};
+            _args params [["_object", objNull, [objNull]], ["_container", objNull, [objNull]], ["_at", [], [[]]], ["_up", [0, 0, 1], [[]]]];
+            // placed on a vehicle, stowed or picked up again since: leave it
+            private _moved = { !isNull (attachedTo _object) || {isObjectHidden _object} || {!isNil {_object getVariable QGVAR(CONTAINER)}} };
+            if (isNull _object || {count _at != 3} || _moved) exitWith {};
+            if !(local _object) exitWith {
+                [[_logic, _operation, _args],"ALIVE_fnc_logistics", _object, false] call BIS_fnc_MP;
+            };
+            if !(isNull _container) then { _object disableCollisionWith _container };
+            _object setVelocity [0, 0, 0];
+            _object setPosATL _at;
+            _object setVectorUp _up;
+            _object setVelocity [0, 0, 0];
+            [_object, _container, _at, _up, _moved] spawn {
+                params ["_object", "_container", "_at", "_up", "_moved"];
+                sleep 0.5;
+                if (!isNull _object && {local _object} && {!(call _moved)} && {(_object distance2D _at) > 1 || {(vectorMagnitude velocity _object) > 3}}) then {
+                    _object setVelocity [0, 0, 0];
+                    _object setPosATL _at;
+                    _object setVectorUp _up;
+                    _object setVelocity [0, 0, 0];
+                };
+                sleep 2.5;
+                if (!isNull _object && {!isNull _container}) then {
+                    if (local _object) then { _object enableCollisionWith _container };
+                    if (local _container) then { _container enableCollisionWith _object };
+                };
             };
         };
 
@@ -678,6 +711,8 @@ switch (_operation) do {
 
             _object = _args param [0, objNull, [objNull]];
             _container = _args param [1, objNull, [objNull]];
+            // false from placeObject and stowObject, which move the object on themselves: detach only
+            private _onGround = _args param [2, true, [true]];
 
             _objectID = [_logic,"id",_object] call ALiVE_fnc_logistics;
             _containerID = [_logic,"id",_container] call ALiVE_fnc_logistics;
@@ -685,12 +720,61 @@ switch (_operation) do {
             _object setvariable [QGVAR(CONTAINER),nil,true];
             _container setvariable [QGVAR(CARGO),(_container getvariable [QGVAR(CARGO),[]]) - [_object],true];
 
-            // Detach and reposition for a save placement
+            // Detach and put it down on the ground, clear of the carrier and of anything solid (Jman, 27 Nov: a carried
+            // Mk6 put down inside something was thrown into the air with the player). A carried object passes through
+            // walls, crates and rocks, so where it was held can be inside one, and the physics then throws it out hard.
+            // It goes where it was held if that spot is clear and not too steep, otherwise to the nearest clear, flatter
+            // spot in front of the carrier, and stands still and upright there.
+            // The engine can hand a carried object to the carrier's machine part way through the carry (a server Mk6
+            // became the player's), and a drop around that change once threw the player 168 m: the two don't touch
+            // for a moment either side of the drop.
+            private _heldAt = getPosATL _object;
+            if (!_onGround) exitWith {
+                // as before: detached and set where it is, so the engine places it afresh
+                detach _object;
+                _object setpos getpos _object;
+                _object setposATL [getposATL _object select 0, getposATL _object select 1, if !(isNull _container) then {getposATL _container select 2} else {getposATL _object select 2}];
+                [[_logic,"updateObject",[_container,_object]],"ALIVE_fnc_logistics", false, false] call BIS_fnc_MP;
+                _result = _object;
+            };
+            if (!isNull _container && {local _container}) then {
+                _container disableCollisionWith _object;
+                [_container, _object] spawn { params ["_c", "_o"]; sleep 3; if (!isNull _c && {!isNull _o} && {local _c}) then { _c enableCollisionWith _o } };
+            };
             detach _object;
-            // Reposition to fit surface gradient
-            _object setpos getpos _object;
-            // Set height correctly
-            _object setposATL [getposATL _object select 0, getposATL _object select 1, if !(isNull _container) then {getposATL _container select 2} else {getposATL _object select 2}];
+            private _r = ((boundingBoxReal _object) select 2) max 0.5;
+            private _carrierAt = if (isNull _container) then { _heldAt } else { getPosATL _container };
+            private _clear = {
+                params ["_p"];
+                !(surfaceIsWater _p)
+                && {(surfaceNormal _p select 2) > 0.94}
+                && {isNull _container || {(_p distance2D _container) > (_r + 0.6)}}
+                && {(nearestObjects [_p, ["AllVehicles", "Static", "ThingX", "Building"], _r + 8]) findIf {
+                    !(_x isEqualTo _object) && {!(_x isEqualTo _container)} && {!(_x isKindOf "Man")} && {!(_x in attachedObjects _container)}
+                    && {(_x distance2D _p) < (_r + ((((boundingBoxReal _x) select 2) * 0.7) max 0.3))}
+                } == -1}
+            };
+            private _at = [_heldAt select 0, _heldAt select 1, 0];
+            if !([_at] call _clear) then {
+                private _dir = if (isNull _container) then { getDir _object } else { getDir _container };
+                private _found = [];
+                {
+                    private _dist = _x;
+                    {
+                        private _p = _carrierAt getPos [_dist, _dir + _x];
+                        _p set [2, 0];
+                        if ([_p] call _clear) exitWith { _found = _p };
+                    } forEach [0, 30, -30, 60, -60, 90, -90, 135, -135, 180];
+                    if (_found isNotEqualTo []) exitWith {};
+                } forEach [_r + 1, _r + 2, _r + 3.5, _r + 5, _r + 7];
+                // nowhere clear: where it was held, as before
+                if (_found isNotEqualTo []) then { _at = _found };
+            };
+            private _up = [[0, 0, 1], surfaceNormal _at] select ((surfaceNormal _at select 2) > 0.94);
+            _object setPosATL _at;
+            _object setVectorUp _up;
+            // and again where it is simulated, which can be another machine
+            [_logic, "settleObject", [_object, _container, _at, _up]] call ALiVE_fnc_logistics;
 
             [[_logic,"updateObject",[_container,_object]],"ALIVE_fnc_logistics", false, false] call BIS_fnc_MP;
 
@@ -715,7 +799,7 @@ switch (_operation) do {
 
             if !([_object,_container] call ALiVE_fnc_canStow) exitwith {};
 
-            [_logic,"dropObject",[_object,player]] call ALiVE_fnc_logistics;
+            [_logic,"dropObject",[_object,player,false]] call ALiVE_fnc_logistics;
 
             _object setvariable [QGVAR(CONTAINER),_container,true];
             _container setvariable [QGVAR(CARGO),(_container getvariable [QGVAR(CARGO),[]]) + [_object],true];

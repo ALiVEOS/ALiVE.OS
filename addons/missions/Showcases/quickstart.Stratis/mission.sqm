@@ -4580,7 +4580,7 @@ class Mission
 			flags=4;
 			class Attributes
 			{
-				init="this setVariable ['ALiVE_garrisonClaim', [this, 1e10]]; if (isServer) then { this setPosATL [(getPosATL this) select 0, (getPosATL this) select 1, 0] };";
+				init="this setVariable ['ALiVE_garrisonClaim', [this, 1e10]]; this enableWeaponDisassembly false; this setVariable ['ALiVE_SYS_LOGISTICS_DISABLE', true]; if (isServer) then { this setPosATL [(getPosATL this) select 0, (getPosATL this) select 1, 0] };";
 			};
 			id=67;
 			type="B_Mortar_01_F";
