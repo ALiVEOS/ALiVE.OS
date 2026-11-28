@@ -23,8 +23,9 @@ Parameters:
     None.
 
 Returns:
-    ARRAY - lower-cased classnames. Empty when nothing anywhere excluded a class, which
-    is the ordinary case and costs callers nothing.
+    ARRAY - lower-cased classnames. Always holds the loaded mods' latrines, showers and
+    field toilets (found by model, below); otherwise empty when nothing anywhere excluded
+    a class.
 
 Examples:
 (begin example)
@@ -89,6 +90,24 @@ if !(_classes isEqualTo []) then {
     if !(_unknown isEqualTo []) then {
         ["ALiVE garrisonBuildingBlacklist - %1 of them do not exist in CfgVehicles and will exclude nothing: %2", count _unknown, _unknown] call ALiVE_fnc_dump;
     };
+};
+
+// Latrines, showers and field toilets are never a garrison post, whatever the mission lists: SOG's and
+// Unsung's latrines and showers are indexed as military buildings, so men were seated in them. Found by
+// model, once, so it covers whichever of these mods is loaded and the classes each gives them; a mod
+// that isn't loaded adds nothing.
+private _noPostModels = ["vn_latrine_01", "vn_latrine_01_ruin", "vn_shower_01", "uns_latrine", "uns_showers",
+    "deconshower_01_f", "csj_latrinecan", "fieldtoilet_f", "toiletbox_f"];
+private _builtIn = [];
+{
+    private _model = toLower getText (_x >> "model");
+    private _base = (_model splitString "\/") param [count (_model splitString "\/") - 1, ""];
+    if ((_base select [count _base - 4]) == ".p3d") then { _base = _base select [0, count _base - 4] };
+    if (_base in _noPostModels) then { _builtIn pushBackUnique (toLower configName _x) };
+} forEach ("private _m = toLower getText (_x >> 'model'); (_m find 'latrine' > -1) || {_m find 'shower' > -1} || {_m find 'toilet' > -1}" configClasses (configFile >> "CfgVehicles"));
+if !(_builtIn isEqualTo []) then {
+    ["ALiVE garrisonBuildingBlacklist - latrines and showers never take a garrison: %1", _builtIn] call ALiVE_fnc_dump;
+    { _classes pushBackUnique _x } forEach _builtIn;
 };
 
 ALiVE_garrisonBuildingBlacklistCache = _classes;
