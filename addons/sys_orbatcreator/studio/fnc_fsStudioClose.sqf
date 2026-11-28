@@ -60,6 +60,11 @@ private _teardown = {
     };
     if (!isNil "ALiVE_fnc_fsStudioPreview") then { ["clear"] call ALiVE_fnc_fsStudioPreview };
     if (!isNil "ALiVE_fnc_fsStudioStage") then { ["destroy"] call ALiVE_fnc_fsStudioStage };
+    // ACE Field Rations as the player had them before the studio (fnc_fsStudioStart)
+    if (!isNil "ALiVE_FS_rationsBefore") then {
+        player setVariable ["ace_field_rations_blockUpdates", ALiVE_FS_rationsBefore];
+        ALiVE_FS_rationsBefore = nil;
+    };
 };
 
 private _result = true;

@@ -76,6 +76,14 @@ private _session = missionNamespace getVariable "ALiVE_FS_session";
 // 2.
 waitUntil { time > 0 && {!isNull player} && {!isNull (findDisplay 46)} };
 
+// ACE Field Rations would go on draining the player's thirst and hunger while they work in the studio, until
+// they pass out: ACE's own switch holds both while it is open. The player's own setting is kept and put back
+// when the studio closes (fnc_fsStudioClose)
+if (isNil "ALiVE_FS_rationsBefore") then {
+    ALiVE_FS_rationsBefore = player getVariable ["ace_field_rations_blockUpdates", false];
+    player setVariable ["ace_field_rations_blockUpdates", true];
+};
+
 // the last tab used, when it is still a tab
 private _tab = ["prefGet", ["tab", "faction"]] call ALiVE_fnc_fsDataStore;
 if (_tab isEqualType "" && {_tab in ["faction", "units", "vehicles", "groups", "alive", "export"]}) then { _session set ["tab", _tab] };

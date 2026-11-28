@@ -477,6 +477,14 @@ switch(_operation) do {
 
         _args params ["_interface", ["_closeCurrentDialog", false]];
 
+        // ACE Field Rations would go on draining the player's thirst and hunger while they work in the Creator,
+        // until they pass out: ACE's own switch holds both while it is open. The player's own setting is kept
+        // and put back when the last Creator display closes (onUnload)
+        if (isNil QGVAR(rationsBefore)) then {
+            GVAR(rationsBefore) = player getVariable ["ace_field_rations_blockUpdates", false];
+            player setVariable ["ace_field_rations_blockUpdates", true];
+        };
+
         private _state = [_logic,"state"] call MAINCLASS;
         private _currentDisplay = [_state,"activeDisplay"] call ALiVE_fnc_hashGet;
 
@@ -1535,6 +1543,12 @@ switch(_operation) do {
         };
 
         [_state,"activeDisplay",_parentDisplay] call ALiVE_fnc_hashSet;
+
+        // the last Creator display closed: ACE Field Rations as the player had them (openInterface)
+        if ((isNull _parentDisplay || {_parentDisplay isEqualTo (findDisplay 46)}) && {!isNil QGVAR(rationsBefore)}) then {
+            player setVariable ["ace_field_rations_blockUpdates", GVAR(rationsBefore)];
+            GVAR(rationsBefore) = nil;
+        };
 
         switch (_interface) do {
 
