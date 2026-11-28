@@ -227,35 +227,37 @@ switch (_operation) do {
     case "garrisonPatrolSpeed": {
         _result = [_logic, _operation, _args, "LIMITED"] call ALIVE_fnc_OOsimpleOperation;
     };
+    // Readiness and reserves (#1155): a setting left blank or at Default takes the value the synced AI Commander
+    // sets for placement areas (ALIVE_fnc_OPCOMPlacementDefault), else the built-in default as before
     case "readinessLevel": {
-        _result = [_logic, _operation, _args, DEFAULT_READINESS_LEVEL] call ALIVE_fnc_OOsimpleOperation;
+        _result = [_logic,_operation,_args,""] call ALIVE_fnc_OOsimpleOperation; if ((format ["%1", _result]) == "") then { _result = if (isNil "ALIVE_fnc_OPCOMPlacementDefault") then { DEFAULT_READINESS_LEVEL } else { [_logic, "readinessLevel", DEFAULT_READINESS_LEVEL] call ALIVE_fnc_OPCOMPlacementDefault } };
         // typed as a percentage since 19 Oct 2026; 1 or less is a fraction, as the old dropdown stored it
         private _v = parseNumber format ["%1", _result]; if (_v > 1) then { _result = str (_v / 100) };
     };
     case "activePatrolPercent": {
-        _result = [_logic, _operation, _args, DEFAULT_ACTIVE_PATROL_PERCENT] call ALIVE_fnc_OOsimpleOperation;
+        _result = [_logic,_operation,_args,""] call ALIVE_fnc_OOsimpleOperation; if ((format ["%1", _result]) == "") then { _result = if (isNil "ALIVE_fnc_OPCOMPlacementDefault") then { DEFAULT_ACTIVE_PATROL_PERCENT } else { [_logic, "activePatrolPercent", DEFAULT_ACTIVE_PATROL_PERCENT] call ALIVE_fnc_OPCOMPlacementDefault } };
         // typed as a percentage since 19 Oct 2026; 1 or less is a fraction, as the old dropdown stored it
         private _v = parseNumber format ["%1", _result]; if (_v > 1) then { _result = str (_v / 100) };
     };
     case "reserveActivationThreshold": {
-        _result = [_logic, _operation, _args, DEFAULT_RESERVE_ACTIVATION_THRESHOLD] call ALIVE_fnc_OOsimpleOperation;
+        _result = [_logic,_operation,_args,""] call ALIVE_fnc_OOsimpleOperation; if ((format ["%1", _result]) == "") then { _result = if (isNil "ALIVE_fnc_OPCOMPlacementDefault") then { DEFAULT_RESERVE_ACTIVATION_THRESHOLD } else { [_logic, "reserveActivationThreshold", DEFAULT_RESERVE_ACTIVATION_THRESHOLD] call ALIVE_fnc_OPCOMPlacementDefault } };
         // typed as a percentage since 19 Oct 2026; 1 or less is a fraction, as the old dropdown stored it
         private _v = parseNumber format ["%1", _result]; if (_v > 1) then { _result = str (_v / 100) };
     };
     case "reserveActivationCooldown": {
-        _result = [_logic, _operation, _args, DEFAULT_RESERVE_ACTIVATION_COOLDOWN] call ALIVE_fnc_OOsimpleOperation;
+        _result = [_logic,_operation,_args,""] call ALIVE_fnc_OOsimpleOperation; if ((format ["%1", _result]) == "") then { _result = if (isNil "ALIVE_fnc_OPCOMPlacementDefault") then { DEFAULT_RESERVE_ACTIVATION_COOLDOWN } else { [_logic, "reserveActivationCooldown", DEFAULT_RESERVE_ACTIVATION_COOLDOWN] call ALIVE_fnc_OPCOMPlacementDefault } };
     };
     case "reserveEngagementMultiplier": {
-        _result = [_logic, _operation, _args, DEFAULT_RESERVE_ENGAGEMENT_MULTIPLIER] call ALIVE_fnc_OOsimpleOperation;
+        _result = [_logic,_operation,_args,""] call ALIVE_fnc_OOsimpleOperation; if ((format ["%1", _result]) == "") then { _result = if (isNil "ALIVE_fnc_OPCOMPlacementDefault") then { DEFAULT_RESERVE_ENGAGEMENT_MULTIPLIER } else { [_logic, "reserveEngagementMultiplier", DEFAULT_RESERVE_ENGAGEMENT_MULTIPLIER] call ALIVE_fnc_OPCOMPlacementDefault } };
     };
     case "reserveLockClearedBuildings": {
-        _result = [_logic, _operation, _args, DEFAULT_RESERVE_LOCK_CLEARED_BUILDINGS] call ALIVE_fnc_OOsimpleOperation;
+        _result = [_logic,_operation,_args,""] call ALIVE_fnc_OOsimpleOperation; if ((format ["%1", _result]) == "") then { _result = if (isNil "ALIVE_fnc_OPCOMPlacementDefault") then { DEFAULT_RESERVE_LOCK_CLEARED_BUILDINGS } else { [_logic, "reserveLockClearedBuildings", DEFAULT_RESERVE_LOCK_CLEARED_BUILDINGS] call ALIVE_fnc_OPCOMPlacementDefault } };
     };
     case "reserveEmptyVehicleLocked": {
-        _result = [_logic, _operation, _args, DEFAULT_RESERVE_EMPTY_VEHICLE_LOCKED] call ALIVE_fnc_OOsimpleOperation;
+        _result = [_logic,_operation,_args,""] call ALIVE_fnc_OOsimpleOperation; if ((format ["%1", _result]) == "") then { _result = if (isNil "ALIVE_fnc_OPCOMPlacementDefault") then { DEFAULT_RESERVE_EMPTY_VEHICLE_LOCKED } else { [_logic, "reserveEmptyVehicleLocked", DEFAULT_RESERVE_EMPTY_VEHICLE_LOCKED] call ALIVE_fnc_OPCOMPlacementDefault } };
     };
     case "reserveOrphanCrewBehaviour": {
-        _result = [_logic, _operation, _args, DEFAULT_RESERVE_ORPHAN_CREW_BEHAVIOUR] call ALIVE_fnc_OOsimpleOperation;
+        _result = [_logic,_operation,_args,""] call ALIVE_fnc_OOsimpleOperation; if ((format ["%1", _result]) == "") then { _result = if (isNil "ALIVE_fnc_OPCOMPlacementDefault") then { DEFAULT_RESERVE_ORPHAN_CREW_BEHAVIOUR } else { [_logic, "reserveOrphanCrewBehaviour", DEFAULT_RESERVE_ORPHAN_CREW_BEHAVIOUR] call ALIVE_fnc_OPCOMPlacementDefault } };
     };
     case "withPlacement": {
         if (isNil "_args" || {isNull _args}) then {

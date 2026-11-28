@@ -475,45 +475,47 @@ switch(_operation) do {
         _result = [_logic,_operation,_args,DEFAULT_PRIORITY_FILTER] call ALIVE_fnc_OOsimpleOperation;
     };
     // Return the Readiness Level
+    // Readiness and reserves (#1155): a setting left blank or at Default takes the value the synced AI Commander
+    // sets for placement areas (ALIVE_fnc_OPCOMPlacementDefault), else the built-in default as before
     case "readinessLevel": {
-        _result = [_logic,_operation,_args,DEFAULT_READINESS_LEVEL] call ALIVE_fnc_OOsimpleOperation;
+        _result = [_logic,_operation,_args,""] call ALIVE_fnc_OOsimpleOperation; if ((format ["%1", _result]) == "") then { _result = if (isNil "ALIVE_fnc_OPCOMPlacementDefault") then { DEFAULT_READINESS_LEVEL } else { [_logic, "readinessLevel", DEFAULT_READINESS_LEVEL] call ALIVE_fnc_OPCOMPlacementDefault } };
         // typed as a percentage since 19 Oct 2026; 1 or less is a fraction, as the old dropdown stored it
         private _v = parseNumber format ["%1", _result]; if (_v > 1) then { _result = str (_v / 100) };
     };
     // Return the Active Patrol Percent (fraction of active units that patrol vs garrison)
     case "activePatrolPercent": {
-        _result = [_logic,_operation,_args,DEFAULT_ACTIVE_PATROL_PERCENT] call ALIVE_fnc_OOsimpleOperation;
+        _result = [_logic,_operation,_args,""] call ALIVE_fnc_OOsimpleOperation; if ((format ["%1", _result]) == "") then { _result = if (isNil "ALIVE_fnc_OPCOMPlacementDefault") then { DEFAULT_ACTIVE_PATROL_PERCENT } else { [_logic, "activePatrolPercent", DEFAULT_ACTIVE_PATROL_PERCENT] call ALIVE_fnc_OPCOMPlacementDefault } };
         // typed as a percentage since 19 Oct 2026; 1 or less is a fraction, as the old dropdown stored it
         private _v = parseNumber format ["%1", _result]; if (_v > 1) then { _result = str (_v / 100) };
     };
     // Return the Reserve Activation Threshold (active-force fraction at which reserves wake)
     case "reserveActivationThreshold": {
-        _result = [_logic,_operation,_args,DEFAULT_RESERVE_ACTIVATION_THRESHOLD] call ALIVE_fnc_OOsimpleOperation;
+        _result = [_logic,_operation,_args,""] call ALIVE_fnc_OOsimpleOperation; if ((format ["%1", _result]) == "") then { _result = if (isNil "ALIVE_fnc_OPCOMPlacementDefault") then { DEFAULT_RESERVE_ACTIVATION_THRESHOLD } else { [_logic, "reserveActivationThreshold", DEFAULT_RESERVE_ACTIVATION_THRESHOLD] call ALIVE_fnc_OPCOMPlacementDefault } };
         // typed as a percentage since 19 Oct 2026; 1 or less is a fraction, as the old dropdown stored it
         private _v = parseNumber format ["%1", _result]; if (_v > 1) then { _result = str (_v / 100) };
     };
     // Return the Reserve Activation Cooldown (seconds between reserve wake-ups)
     case "reserveActivationCooldown": {
-        _result = [_logic,_operation,_args,DEFAULT_RESERVE_ACTIVATION_COOLDOWN] call ALIVE_fnc_OOsimpleOperation;
+        _result = [_logic,_operation,_args,""] call ALIVE_fnc_OOsimpleOperation; if ((format ["%1", _result]) == "") then { _result = if (isNil "ALIVE_fnc_OPCOMPlacementDefault") then { DEFAULT_RESERVE_ACTIVATION_COOLDOWN } else { [_logic, "reserveActivationCooldown", DEFAULT_RESERVE_ACTIVATION_COOLDOWN] call ALIVE_fnc_OPCOMPlacementDefault } };
     };
     // Return the Reserve Engagement Multiplier (cluster_size * multiplier
     // = engagement radius for player-presence gate)
     case "reserveEngagementMultiplier": {
-        _result = [_logic,_operation,_args,DEFAULT_RESERVE_ENGAGEMENT_MULTIPLIER] call ALIVE_fnc_OOsimpleOperation;
+        _result = [_logic,_operation,_args,""] call ALIVE_fnc_OOsimpleOperation; if ((format ["%1", _result]) == "") then { _result = if (isNil "ALIVE_fnc_OPCOMPlacementDefault") then { DEFAULT_RESERVE_ENGAGEMENT_MULTIPLIER } else { [_logic, "reserveEngagementMultiplier", DEFAULT_RESERVE_ENGAGEMENT_MULTIPLIER] call ALIVE_fnc_OPCOMPlacementDefault } };
     };
     // Return whether buildings within the proximity gate are permanently
     // disqualified once the spawn picker has touched them ("1"/"0")
     case "reserveLockClearedBuildings": {
-        _result = [_logic,_operation,_args,DEFAULT_RESERVE_LOCK_CLEARED_BUILDINGS] call ALIVE_fnc_OOsimpleOperation;
+        _result = [_logic,_operation,_args,""] call ALIVE_fnc_OOsimpleOperation; if ((format ["%1", _result]) == "") then { _result = if (isNil "ALIVE_fnc_OPCOMPlacementDefault") then { DEFAULT_RESERVE_LOCK_CLEARED_BUILDINGS } else { [_logic, "reserveLockClearedBuildings", DEFAULT_RESERVE_LOCK_CLEARED_BUILDINGS] call ALIVE_fnc_OPCOMPlacementDefault } };
     };
     // Return whether empty reserve vehicles are locked until activation ("1"/"0")
     case "reserveEmptyVehicleLocked": {
-        _result = [_logic,_operation,_args,DEFAULT_RESERVE_EMPTY_VEHICLE_LOCKED] call ALIVE_fnc_OOsimpleOperation;
+        _result = [_logic,_operation,_args,""] call ALIVE_fnc_OOsimpleOperation; if ((format ["%1", _result]) == "") then { _result = if (isNil "ALIVE_fnc_OPCOMPlacementDefault") then { DEFAULT_RESERVE_EMPTY_VEHICLE_LOCKED } else { [_logic, "reserveEmptyVehicleLocked", DEFAULT_RESERVE_EMPTY_VEHICLE_LOCKED] call ALIVE_fnc_OPCOMPlacementDefault } };
     };
     // Return how to handle reserve crews whose linked vehicle was destroyed
     // ("SpawnAsInfantry" / "Drop")
     case "reserveOrphanCrewBehaviour": {
-        _result = [_logic,_operation,_args,DEFAULT_RESERVE_ORPHAN_CREW_BEHAVIOUR] call ALIVE_fnc_OOsimpleOperation;
+        _result = [_logic,_operation,_args,""] call ALIVE_fnc_OOsimpleOperation; if ((format ["%1", _result]) == "") then { _result = if (isNil "ALIVE_fnc_OPCOMPlacementDefault") then { DEFAULT_RESERVE_ORPHAN_CREW_BEHAVIOUR } else { [_logic, "reserveOrphanCrewBehaviour", DEFAULT_RESERVE_ORPHAN_CREW_BEHAVIOUR] call ALIVE_fnc_OPCOMPlacementDefault } };
     };
     // Return the random camps. Eden stores a number since the setting became a typed number
     // (#1083), and text in missions saved before it; both are settled on the text the default is,

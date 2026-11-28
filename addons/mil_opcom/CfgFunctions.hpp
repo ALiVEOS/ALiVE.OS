@@ -6,6 +6,11 @@ class cfgFunctions {
                                 file = "\x\alive\addons\mil_opcom\fnc_OPCOM.sqf";
                                 ALIVE_RECOMPILE;
                         };
+                        class OPCOMPlacementDefault {
+                                description = "A placement area's readiness or reserve setting left at Default: the synced commander's value (#1155)";
+                                file = "\x\alive\addons\mil_opcom\fnc_OPCOMPlacementDefault.sqf";
+                                ALIVE_RECOMPILE;
+                        };
                         class OPCOMInit {
                                 description = "The module initialisation function";
                                 file = "\x\alive\addons\mil_opcom\fnc_OPCOMInit.sqf";

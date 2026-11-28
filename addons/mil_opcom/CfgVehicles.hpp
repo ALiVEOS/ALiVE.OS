@@ -566,6 +566,34 @@ class CfgVehicles {
                                 typeName = "NUMBER";
                                 ALiVE_showWhen[] = {{"securityPatrols", "not", "none"}};
                         };
+                        // ---- Readiness and reserves for placement areas (#1155) ------------
+                        // what a placement module synced to this commander uses when its own setting is left blank or at Default
+                        // (ALIVE_fnc_OPCOMPlacementDefault); a placement module's own value wins
+                        class HDR_PLACEMENT_RESERVE : ALiVE_ModuleSubTitle { property = "ALiVE_mil_opcom_HDR_PLACEMENT_RESERVE"; displayName = "TACTICS - READINESS AND RESERVES"; };
+                        class readinessLevelDefault : Edit { property = "ALiVE_mil_opcom_readinessLevelDefault"; displayName = "$STR_ALIVE_MP_READINESS_LEVEL"; tooltip = "$STR_ALIVE_OPCOM_PD_READINESS_LEVEL_COMMENT"; defaultValue = """"""; };
+                        class activePatrolPercentDefault : Edit { property = "ALiVE_mil_opcom_activePatrolPercentDefault"; displayName = "$STR_ALIVE_MP_ACTIVE_PATROL_PERCENT"; tooltip = "$STR_ALIVE_OPCOM_PD_ACTIVE_PATROL_PERCENT_COMMENT"; defaultValue = """"""; };
+                        class reserveEmptyVehicleLockedDefault : Combo
+                        {
+                                property = "ALiVE_mil_opcom_reserveEmptyVehicleLockedDefault"; displayName = "$STR_ALIVE_MP_RESERVE_EMPTY_VEHICLE_LOCKED"; tooltip = "$STR_ALIVE_OPCOM_PD_RESERVE_EMPTY_VEHICLE_LOCKED_COMMENT"; defaultValue = """""";
+                                class Values { class DEFAULT{name="Default";value="";default=1;}; class YES{name="Yes";value="1";}; class NO{name="No";value="0";}; };
+                        };
+                        class reserveActivationThresholdDefault : Edit { property = "ALiVE_mil_opcom_reserveActivationThresholdDefault"; displayName = "$STR_ALIVE_MP_RESERVE_ACTIVATION_THRESHOLD"; tooltip = "$STR_ALIVE_OPCOM_PD_RESERVE_ACTIVATION_THRESHOLD_COMMENT"; defaultValue = """"""; };
+                        class reserveActivationCooldownDefault : Edit { property = "ALiVE_mil_opcom_reserveActivationCooldownDefault"; displayName = "$STR_ALIVE_MP_RESERVE_ACTIVATION_COOLDOWN"; tooltip = "$STR_ALIVE_OPCOM_PD_RESERVE_ACTIVATION_COOLDOWN_COMMENT"; defaultValue = """"""; };
+                        class reserveEngagementMultiplierDefault : Combo
+                        {
+                                property = "ALiVE_mil_opcom_reserveEngagementMultiplierDefault"; displayName = "$STR_ALIVE_MP_RESERVE_ENGAGEMENT_MULTIPLIER"; tooltip = "$STR_ALIVE_OPCOM_PD_RESERVE_ENGAGEMENT_MULTIPLIER_COMMENT"; defaultValue = """""";
+                                class Values { class DEFAULT{name="Default";value="";default=1;}; class CLOSE{name="1.5x cluster";value="1.5";}; class NEAR{name="2x cluster";value="2";}; class STANDARD{name="3x cluster";value="3";}; class FAR{name="4x cluster";value="4";}; class WIDE{name="6x cluster";value="6";}; };
+                        };
+                        class reserveLockClearedBuildingsDefault : Combo
+                        {
+                                property = "ALiVE_mil_opcom_reserveLockClearedBuildingsDefault"; displayName = "$STR_ALIVE_MP_RESERVE_LOCK_CLEARED_BUILDINGS"; tooltip = "$STR_ALIVE_OPCOM_PD_RESERVE_LOCK_CLEARED_BUILDINGS_COMMENT"; defaultValue = """""";
+                                class Values { class DEFAULT{name="Default";value="";default=1;}; class YES{name="Yes";value="1";}; class NO{name="No";value="0";}; };
+                        };
+                        class reserveOrphanCrewBehaviourDefault : Combo
+                        {
+                                property = "ALiVE_mil_opcom_reserveOrphanCrewBehaviourDefault"; displayName = "$STR_ALIVE_MP_RESERVE_ORPHAN_CREW_BEHAVIOUR"; tooltip = "$STR_ALIVE_OPCOM_PD_RESERVE_ORPHAN_CREW_BEHAVIOUR_COMMENT"; defaultValue = """""";
+                                class Values { class DEFAULT{name="Default";value="";default=1;}; class INFANTRY{name="Spawn as infantry";value="SpawnAsInfantry";}; class DROP{name="Drop silently";value="Drop";}; };
+                        };
                         class HDR_TACTICAL_REINFORCE : ALiVE_ModuleSubTitle { property = "ALiVE_mil_opcom_HDR_TACTICAL_REINFORCE"; displayName = "TACTICS - REINFORCEMENTS"; };
                         // Tactical Reinforcement Requests (A. Ares on Discord, 26 Oct): a group losing a fight asks for the nearest free group
                         class callForHelp : Combo
