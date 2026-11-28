@@ -223,13 +223,13 @@
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_LOGISTICS_DISABLELOAD_COMMENT">
-    <English>Disables the ability to load objects into vehicles and unload them.</English>
-    <Chinese>停用將物件裝入車輛與卸載的能力。</Chinese>
-    <Chinesesimp>禁用将物件装入车辆与卸载的能力。</Chinesesimp>
-    <Spanish>Desactiva la capacidad de cargar objetos en vehículos y descargarlos.</Spanish>
-    <French>Désactive la capacité à charger des objets dans des véhicules et à les décharger.</French>
-    <Portuguese>Desativa a capacidade de carregar objetos em veículos e descarregá-los.</Portuguese>
-    <Russian>Отключает возможность загружать объекты в машины и выгружать их.</Russian>
+    <English>Stops players loading objects into vehicles and crates. Cargo that ALiVE puts in one, such as a supply drop from the tablet, can still be unloaded.</English>
+    <Chinese>禁止玩家將物件裝入車輛與箱子。ALiVE 放入其中的貨物（例如從平板呼叫的補給空投）仍可卸載。</Chinese>
+    <Chinesesimp>禁止玩家将物件装入车辆与箱子。ALiVE 放入其中的货物（例如从平板呼叫的补给空投）仍可卸载。</Chinesesimp>
+    <Spanish>Impide que los jugadores carguen objetos en vehículos y cajas. La carga que pone ALiVE, como un suministro lanzado desde la tableta, se puede seguir descargando.</Spanish>
+    <French>Empêche les joueurs de charger des objets dans les véhicules et les caisses. La cargaison qu'y place ALiVE, comme un largage de ravitaillement demandé depuis la tablette, peut toujours être déchargée.</French>
+    <Portuguese>Impede os jogadores de carregar objetos em veículos e caixas. A carga que o ALiVE lá coloca, como um lançamento de abastecimento pedido pelo tablet, pode continuar a ser descarregada.</Portuguese>
+    <Russian>Запрещает игрокам загружать объекты в машины и ящики. Груз, который туда кладёт ALiVE, например сброс снабжения, вызванный с планшета, по-прежнему можно выгрузить.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_LOGISTICS_ACTIONSATSTART">

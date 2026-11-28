@@ -158,7 +158,9 @@ switch (_operation) do {
                 if !(_logic getvariable ["DISABLECARRY",false]) then {[_logic,"addAction",[player,"placeObject"]] call ALiVE_fnc_logistics};
                 if !(_logic getvariable ["DISABLECARRY",false]) then {[_logic,"addAction",[player,"takeObject"]] call ALiVE_fnc_logistics};
                 if !(_logic getvariable ["DISABLELOAD",false]) then {[_logic,"addAction",[player,"stowObjects"]] call ALiVE_fnc_logistics};
-                if !(_logic getvariable ["DISABLELOAD",false]) then {[_logic,"addAction",[player,"unloadObjects"]] call ALiVE_fnc_logistics};
+                // Load out cargo stays with Disable Load/Unload on (#1158): players can't stow anything then, so what a
+                // crate or vehicle holds was put there by ALiVE, such as a supply drop from the tablet, and was stuck in it
+                [_logic,"addAction",[player,"unloadObjects"]] call ALiVE_fnc_logistics;
                 if !(_logic getvariable ["DISABLETOW",false]) then {[_logic,"addAction",[player,"towObject"]] call ALiVE_fnc_logistics};
                 if !(_logic getvariable ["DISABLETOW",false]) then {[_logic,"addAction",[player,"untowObject"]] call ALiVE_fnc_logistics};
                 if !(_logic getvariable ["DISABLELIFT",false]) then {[_logic,"addAction",[player,"liftObject"]] call ALiVE_fnc_logistics};
