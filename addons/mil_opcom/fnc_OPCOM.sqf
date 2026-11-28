@@ -1320,6 +1320,28 @@ switch (_operation) do {
                 params ["_handler"];
                 private _heldSince = createHashMap;
                 private _skip = createHashMap;
+                // Cheaper passes (KH 27 Nov, 1.7 FPS for 30 s): every held objective was searched again on every
+                // pass until one fort went up, at about 0.3 to 0.65 s for the composition list and 0.15 to 0.46 s
+                // for the site search each, with frames up to 200 ms. Now the lists are built once per size, a
+                // place where no site was found waits 30 minutes before it is tried again, at most two searches are
+                // made per pass with a pause between them, and an objective standing on an airfield is left out
+                private _retryAt = createHashMap;
+                private _compsBySize = createHashMap;
+                private _fnc_comps = {
+                    params ["_sizeTag", "_faction", "_sideText"];
+                    private _key = _sizeTag + _faction;
+                    if (_key in _compsBySize) exitWith { _compsBySize get _key };
+                    private _comps = ["Military", ["Fort"], [_sizeTag], _faction] call ALiVE_fnc_getCompositions;
+                    private _own = _comps select { (configName _x) find _faction >= 0 };
+                    if (_own isEqualTo []) then {
+                        private _tag = switch (_sideText) do { case "WEST": {"_BLU_"}; case "EAST": {"_OPF_"}; case "GUER": {"_IND_"}; default {"_CIV_"} };
+                        _own = _comps select { (configName _x) find _tag >= 0 };
+                        if (_own isEqualTo []) then { _own = _comps select { private _n = configName _x; ["_BLU_","_OPF_","_IND_"] findIf { _n find _x >= 0 } < 0 } };
+                    };
+                    if (_own isNotEqualTo []) then { _comps = _own };
+                    _compsBySize set [_key, _comps];
+                    _comps
+                };
                 private _pausedAt = -1;
                 sleep 180;
                 while { !isNil "_handler" && {!([_handler,"stopped",false] call ALiVE_fnc_HashGet)} } do {
@@ -1353,8 +1375,9 @@ switch (_operation) do {
                         private _candidates = [];
                         {
                             private _oid = [_x,"objectiveID",""] call ALiVE_fnc_HashGet;
-                            if (_oid in _heldSince && {time - (_heldSince get _oid) >= (missionNamespace getVariable ["ALiVE_OPCOM_defenceHold", 600])} && {!(_oid in _built)} && {!(_oid in _skip)}) then { _candidates pushBack _x };
+                            if (_oid in _heldSince && {time - (_heldSince get _oid) >= (missionNamespace getVariable ["ALiVE_OPCOM_defenceHold", 600])} && {!(_oid in _built)} && {!(_oid in _skip)} && {time >= (_retryAt getOrDefault [_oid, 0])}) then { _candidates pushBack _x };
                         } forEach ([_handler,"objectives",[]] call ALiVE_fnc_HashGet);
+                        private _searches = 0;
                         private _foes = ((missionNamespace getVariable ["OPCOM_instances", []]) apply { [_x,"side",""] call ALiVE_fnc_HashGet }) select { _x != "" && {(_side getFriend ([_x] call ALiVE_fnc_sideTextToObject)) < 0.6} };
                         {
                             private _objective = _x;
@@ -1364,6 +1387,7 @@ switch (_operation) do {
                             if (([_c, 300 + _size] call ALiVE_fnc_anyPlayersInRange) > 0) then { continue };
                             // already fortified (by placement, or a fort restored from a save): count it as done
                             if (count (nearestObjects [_c, ["Land_BagBunker_Small_F","Land_BagFence_Round_F","Land_HBarrier_3_F","Land_HBarrier_5_F"], _size + 60]) > 4) then { _skip set [_oid, true]; continue };
+                            if (_searches >= 2) then { break };
                             // Face the nearest enemy group within 3 km, else a random edge.
                             private _toward = []; private _d = 3000;
                             {
@@ -1371,28 +1395,26 @@ switch (_operation) do {
                             } forEach _foes;
                             private _dir = if (_toward isEqualTo []) then { random 360 } else { _c getDir _toward };
                             private _faction = ([_handler,"factions",[]] call ALiVE_fnc_HashGet) param [0, ""];
-                            private _comps = ["Military", ["Fort"], ["Small"], _faction] call ALiVE_fnc_getCompositions;
-                            if (_comps isEqualTo []) then { _skip set [_oid, true]; continue };
                             // the faction's own forts first: the pool holds every faction's. A faction
                             // with none of its own (RHS and most mods) takes its side's vanilla ones
                             // or the unmarked ones, never another side's
-                            private _own = _comps select { (configName _x) find _faction >= 0 };
-                            if (_own isEqualTo []) then {
-                                private _tag = switch (_sideText) do { case "WEST": {"_BLU_"}; case "EAST": {"_OPF_"}; case "GUER": {"_IND_"}; default {"_CIV_"} };
-                                _own = _comps select { (configName _x) find _tag >= 0 };
-                                if (_own isEqualTo []) then { _own = _comps select { private _n = configName _x; ["_BLU_","_OPF_","_IND_"] findIf { _n find _x >= 0 } < 0 } };
-                            };
-                            if (_own isNotEqualTo []) then { _comps = _own };
+                            private _comps = ["Small", _faction, _sideText] call _fnc_comps;
+                            if (_comps isEqualTo []) then { _skip set [_oid, true]; continue };
                             private _comp = selectRandom _comps;
                             private _r = ([_comp] call ALiVE_fnc_getCompositionRadius) max 8;
                             // Through the composition site check, which keeps a fort off slopes, roads,
                             // buildings and water; the engine's own search took ground up to a 0.25 gradient
                             // and left forts leaning on hillsides.
-                            private _site = [_c getPos [(_size * 0.6) max 30, _dir], 80, _r, "military", _dir] call ALiVE_fnc_findCompositionSpawnPosition;
-                            if (_site isEqualTo []) then { continue };
+                            private _from = _c getPos [(_size * 0.6) max 30, _dir];
+                            // a start point on an airfield: a fort is never allowed on the airside, so no search is made
+                            if (!isNil "ALiVE_fnc_isAirside" && {[_from] call ALiVE_fnc_isAirside}) then { _retryAt set [_oid, time + 1800]; continue };
+                            if (_searches > 0) then { sleep 2 };
+                            _searches = _searches + 1;
+                            private _site = [_from, 80, _r, "military", _dir] call ALiVE_fnc_findCompositionSpawnPosition;
+                            // no clear ground near this one: it is tried again in 30 minutes
+                            if (_site isEqualTo []) then { _retryAt set [_oid, time + 1800]; continue };
                             private _pos = _site select 0;
-                            // no clear ground near this one: it is tried again on a later pass
-                            if ((_pos distance2D _c) > (_size + 200) || {(_pos nearRoads (_r + 4)) isNotEqualTo []} || {([_pos, 300] call ALiVE_fnc_anyPlayersInRange) > 0} || {!isNil "ALiVE_fnc_isAirside" && {[_pos, _r] call ALiVE_fnc_isAirside}}) then { continue };
+                            if ((_pos distance2D _c) > (_size + 200) || {(_pos nearRoads (_r + 4)) isNotEqualTo []} || {([_pos, 300] call ALiVE_fnc_anyPlayersInRange) > 0} || {!isNil "ALiVE_fnc_isAirside" && {[_pos, _r] call ALiVE_fnc_isAirside}}) then { _retryAt set [_oid, time + 1800]; continue };
                             [_comp, _pos, _dir, _faction] call ALiVE_fnc_spawnComposition;
                             // players can take it apart once they've cleared the area (ALIVE_fnc_addDismantleAction)
                             [_pos, _r + 5, "fortifications"] call ALIVE_fnc_addDismantleAction;
@@ -1408,24 +1430,19 @@ switch (_operation) do {
                         private _medium = [_handler,"defencesMedium",[]] call ALiVE_fnc_HashGet;
                         private _sideText = [_handler,"side","EAST"] call ALiVE_fnc_HashGet;
                         if (count _medium < 4) then {
+                            private _searchesM = 0;
                             {
                                 private _objective = _x;
                                 private _oid = [_objective,"objectiveID",""] call ALiVE_fnc_HashGet;
-                                if (_oid in _built && {!(_oid in _medium)} && {!((_oid + "_medium") in _skip)} && {_oid in _heldSince}
+                                if (_oid in _built && {!(_oid in _medium)} && {!((_oid + "_medium") in _skip)} && {time >= (_retryAt getOrDefault [_oid + "_medium", 0])} && {_oid in _heldSince}
                                     && {time - (_heldSince get _oid) >= 4 * (missionNamespace getVariable ["ALiVE_OPCOM_defenceHold", 600])}
                                     && {([_objective,"opcom_state",""] call ALiVE_fnc_HashGet) in ["defend","defending","reserve","reserving","idle"]}) then {
                                     private _c = [_objective,"center",[0,0,0]] call ALiVE_fnc_HashGet;
                                     private _size = ([_objective,"size",150] call ALiVE_fnc_HashGet) max 50;
                                     if (([_c, 300 + _size] call ALiVE_fnc_anyPlayersInRange) > 0) then { continue };
                                     private _faction = ([_handler,"factions",[]] call ALiVE_fnc_HashGet) param [0, ""];
-                                    private _comps = ["Military", ["Fort"], ["Medium"], _faction] call ALiVE_fnc_getCompositions;
-                                    private _own = _comps select { (configName _x) find _faction >= 0 };
-                                    if (_own isEqualTo []) then {
-                                        private _tag = switch (_sideText) do { case "WEST": {"_BLU_"}; case "EAST": {"_OPF_"}; case "GUER": {"_IND_"}; default {"_CIV_"} };
-                                        _own = _comps select { (configName _x) find _tag >= 0 };
-                                        if (_own isEqualTo []) then { _own = _comps select { private _n = configName _x; ["_BLU_","_OPF_","_IND_"] findIf { _n find _x >= 0 } < 0 } };
-                                    };
-                                    if (_own isNotEqualTo []) then { _comps = _own };
+                                    if (_searchesM >= 2) then { break };
+                                    private _comps = ["Medium", _faction, _sideText] call _fnc_comps;
                                     if (_comps isEqualTo []) then { _skip set [_oid + "_medium", true]; continue };
                                     // The medium forts are wide (median radius about 30 m) and ground that clear is
                                     // rarely found by a town, so the narrower ones are used and 18 m of clear ground
@@ -1436,10 +1453,14 @@ switch (_operation) do {
                                     private _rFull = ([_comp] call ALiVE_fnc_getCompositionRadius) max 10;
                                     private _r = _rFull min 18;
                                     private _dir = random 360;
-                                    private _site = [_c getPos [(_size * 0.6) max 30, _dir], 150, _rFull, "military", _dir] call ALiVE_fnc_findCompositionSpawnPosition;
-                                    if (_site isEqualTo []) then { continue };
+                                    private _from = _c getPos [(_size * 0.6) max 30, _dir];
+                                    if (!isNil "ALiVE_fnc_isAirside" && {[_from] call ALiVE_fnc_isAirside}) then { _retryAt set [_oid + "_medium", time + 1800]; continue };
+                                    if (_searchesM > 0) then { sleep 2 };
+                                    _searchesM = _searchesM + 1;
+                                    private _site = [_from, 150, _rFull, "military", _dir] call ALiVE_fnc_findCompositionSpawnPosition;
+                                    if (_site isEqualTo []) then { _retryAt set [_oid + "_medium", time + 1800]; continue };
                                     private _pos = _site select 0;
-                                    if ((_pos distance2D _c) > (_size + 200) || {(_pos nearRoads (_rFull + 4)) isNotEqualTo []} || {([_pos, 300] call ALiVE_fnc_anyPlayersInRange) > 0} || {!isNil "ALiVE_fnc_isAirside" && {[_pos, _rFull] call ALiVE_fnc_isAirside}}) then { continue };
+                                    if ((_pos distance2D _c) > (_size + 200) || {(_pos nearRoads (_rFull + 4)) isNotEqualTo []} || {([_pos, 300] call ALiVE_fnc_anyPlayersInRange) > 0} || {!isNil "ALiVE_fnc_isAirside" && {[_pos, _rFull] call ALiVE_fnc_isAirside}}) then { _retryAt set [_oid + "_medium", time + 1800]; continue };
                                     [_comp, _pos, _c getDir _pos, _faction] call ALiVE_fnc_spawnComposition;
                                     // players can take it apart once they've cleared the area (ALIVE_fnc_addDismantleAction)
                                     [_pos, _rFull + 5, "fortifications"] call ALIVE_fnc_addDismantleAction;
