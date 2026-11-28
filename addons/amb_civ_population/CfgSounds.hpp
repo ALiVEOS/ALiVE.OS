@@ -255,8 +255,8 @@ class CfgSounds
     	titles[] = {0, ""};
     };
     
-    #include "audio\African\CfgSounds.cpp"
-    #include "audio\MiddleEast\CfgSounds.cpp"
+    #include "audio\african\CfgSounds.cpp"
+    #include "audio\middleeast\CfgSounds.cpp"
     #include "audio\pacific\CfgSounds.hpp"
     #include "audio\vn\CfgSounds.hpp"
     //#include "audio\WW2\CfgSounds.cpp"
