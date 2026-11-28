@@ -629,19 +629,19 @@
     <English>    Attacks when sure: %1%2</English>
 </Key>
 <Key ID="STR_ALIVE_SCOM_SET_INVASION">
-    <English>Invasion</English>
+    <English>Offensive (Invasion)</English>
 </Key>
 <Key ID="STR_ALIVE_SCOM_SET_OCCUPATION">
-    <English>Occupation</English>
+    <English>Defensive (Occupation)</English>
 </Key>
 <Key ID="STR_ALIVE_SCOM_SET_ASYMMETRIC">
-    <English>Asymmetric</English>
+    <English>Insurgency (Asymmetric)</English>
 </Key>
 <Key ID="STR_ALIVE_SCOM_SET_DUGIN">
-    <English>Dug In</English>
+    <English>Static Defence (Dug In)</English>
 </Key>
 <Key ID="STR_ALIVE_SCOM_SET_ASSAULT">
-    <English>Assault (waves)</English>
+    <English>Focused Assault</English>
 </Key>
 <Key ID="STR_ALIVE_SCOM_SET_PAUSE">
     <English>Pause</English>
@@ -887,7 +887,7 @@
     <English>The mission maker has turned the Commander's Picture off.</English>
 </Key>
 <Key ID="STR_ALIVE_SCOM_CMD_NO_CYCLE">
-    <English>Your side's AI Commander isn't set to Find Out Before Attacking, so there's nothing to show.</English>
+    <English>Your side's AI Commander isn't set to Battlefield Recon, so there's nothing to show.</English>
 </Key>
 <Key ID="STR_ALIVE_SCOM_CMD_NO_ROWS">
     <English>Nothing to show: your AI Commander isn't finding out about any objective right now.</English>

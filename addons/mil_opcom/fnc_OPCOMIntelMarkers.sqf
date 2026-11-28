@@ -5,7 +5,7 @@ SCRIPT(OPCOMIntelMarkers);
 Function: ALiVE_fnc_OPCOMIntelMarkers
 
 Description:
-Intel Markers (Find Out Before Attacking): on a player's machine, draws what the AI Commander of the player's side knows of
+Intel Markers (Battlefield Recon): on a player's machine, draws what the AI Commander of the player's side knows of
 an objective it is finding out about. One area round the objective, yellow while it isn't sure yet and red once it is, a
 label with how many it has seen and how sure it is, and a dot for each enemy group seen. Sent by the commander's
 "intelMarkers" on every report; nothing (an empty picture) takes them off the map. A mission that limits remoteExec

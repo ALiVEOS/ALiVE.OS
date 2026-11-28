@@ -135,7 +135,7 @@ switch (_operation) do {
         // Occupation pause (The Horny Latino on Discord, 19 Oct): minutes an Occupation commander holds new attacks after
         // each capture while players clear up and meet the locals; 0 (the default) is off
         private _occPauseMins = (parseNumber format ["%1", _logic getVariable ["occPauseMins", 0]]) max 0;
-        // Assault (waves): one target at a time; every Wave Interval minutes another Groups Per Wave join the attack on
+        // Focused Assault: one target at a time; every Wave Interval minutes another Groups Per Wave join the attack on
         // it until it falls, then the next target. Groups Per Wave 0 sends every group that's free
         private _assaultWaveMins = (parseNumber format ["%1", _logic getVariable ["assaultWaveMins", 15]]) max 1;
         private _assaultWaveGroups = (parseNumber format ["%1", _logic getVariable ["assaultWaveGroups", 4]]) max 0;
@@ -160,7 +160,7 @@ switch (_operation) do {
         // Tasks Only Against Known Enemy (A. Ares on Discord, 21 Oct): those tasks aim only at what this commander has
         // found, so they don't give hidden positions away; off by default
         private _opTasksKnownOnly = (toLower format ["%1", _logic getVariable ["opTasksKnownOnly", "false"]]) in ["true", "1"];
-        // Find Out Before Attacking (Ando on Discord): an Invasion or Occupation commander finds out what is at an objective
+        // Battlefield Recon (Ando on Discord): an Invasion or Occupation commander finds out what is at an objective
         // before its assault goes in (intelCollect, intelReady); off by default
         private _intelCycle = (toLower format ["%1", _logic getVariable ["intelCycle", "false"]]) in ["true", "1"];
         // Targets Only What It Knows (A. Ares, #1141): an Invasion, Occupation or Assault commander counts an objective as
@@ -174,13 +174,13 @@ switch (_operation) do {
         private _followPlayers = (toLower format ["%1", _logic getVariable ["followPlayers", "false"]]) in ["true", "1"];
         // Hold Until Go: the commander orders nothing until an admin gives Go (see case "go")
         private _holdForGo = (toLower format ["%1", _logic getVariable ["holdForGo", "false"]]) in ["true", "1"];
-        // Groups Call For Help (A. Ares on Discord, 26 Oct): a group losing a fight asks for the nearest free group
+        // Tactical Reinforcement Requests (A. Ares on Discord, 26 Oct): a group losing a fight asks for the nearest free group
         private _callForHelp = (toLower format ["%1", _logic getVariable ["callForHelp", "false"]]) in ["true", "1"];
-        // Announce Key Moments (TheLogatron on Discord, 18 Nov): a few moments told to the side over the HQ radio
+        // Report Mission Critical Events (TheLogatron on Discord, 18 Nov): a few moments told to the side over the HQ radio
         private _keyMoments = (toLower format ["%1", _logic getVariable ["keyMoments", "false"]]) in ["true", "1"];
         // Force Report (Jman, 27 Nov): minutes between reports of the commander's own strength to its side, 0 for none
         private _forceReport = parseNumber format ["%1", _logic getVariable ["forceReport", "0"]];
-        // Relieve Worn Groups (ashtray_by on Discord, 13 Nov): a worn-out group is swapped for a fresh one and filled up at the rear
+        // Reconstitute Groups (ashtray_by on Discord, 13 Nov): a worn-out group is swapped for a fresh one and filled up at the rear
         private _relieveWorn = (toLower format ["%1", _logic getVariable ["relieveWorn", "true"]]) in ["true", "1"];
         // Start From Ship (Ando on Discord, 24 Oct): the starting force is aboard a static ship and lands by helicopter
         private _shipStart = (toLower format ["%1", _logic getVariable ["shipStart", "false"]]) in ["true", "1"];
@@ -261,13 +261,13 @@ switch (_operation) do {
         private _securityPatrolReach = ((parseNumber format ["%1", _logic getvariable ["securityPatrolReach", 3000]]) max 500) min 10000;
         // read first on the profile simulator's busiest path, so a mission without Coverage pays nothing for it
         if (_securityPatrolMode == "coverage" && {_securityPatrols > 0}) then { ALiVE_coverageActive = true };
-        // Attacks Arrive Together (#207): on each leg of an attack the faster groups wait before setting off.
+        // Coordinated Attacks (#207): on each leg of an attack the faster groups wait before setting off.
         private _arriveTogether = (toLower format ["%1", _logic getvariable ["arriveTogether","false"]]) == "true";
         // Preparation Fire (#207): the commander's guns fire on an objective's defenders before it is assaulted.
         private _prepFire = (toLower format ["%1", _logic getvariable ["prepFire","false"]]) == "true";
         // Flanking Attacks (A. Ares on Discord, 24 Oct): one group holds the defenders, the others go round the side.
         private _flanking = (toLower format ["%1", _logic getvariable ["flanking","false"]]) == "true";
-        // Motorised Troops Dismount Short Of Objectives (Spicy on Discord, 24 Nov): passengers get out 150-300 m short
+        // Mech Inf Dismount (Spicy on Discord, 24 Nov): passengers get out 150-300 m short
         // of an objective they are sent to capture and go in on foot; they get back in for a later order further away.
         private _dismount = (toLower format ["%1", _logic getvariable ["dismount","true"]]) == "true";
         private _hostilityPresenceMultiplier = (parseNumber format ["%1", _logic getvariable ["hostilityPresenceMultiplier",1]]) max 0;
@@ -718,7 +718,7 @@ switch (_operation) do {
             };
         };
 
-        // Groups Call For Help: a minute-by-minute check of the commander's own groups. Not for an insurgent
+        // Tactical Reinforcement Requests: a minute-by-minute check of the commander's own groups. Not for an insurgent
         // commander: insurgency.fsm has no contact response to reuse. Quiet while the commander is paused
         if (_callForHelp && {_type != "asymmetric"}) then {
             [_handler] spawn {
@@ -736,7 +736,7 @@ switch (_operation) do {
             };
         };
 
-        // Relieve Worn Groups: a minute-by-minute look at the commander's groups, after 5 minutes for the first orders to go
+        // Reconstitute Groups: a minute-by-minute look at the commander's groups, after 5 minutes for the first orders to go
         // out. Not for an insurgent commander, and quiet while paused or Dug In, which keeps everyone where they are
         if (_relieveWorn && {_type != "asymmetric"}) then {
             [_handler] spawn {
@@ -1476,7 +1476,7 @@ switch (_operation) do {
                 };
             };
 
-            // Find Out Before Attacking: ATO on the recce asked for an objective (intelCollect), [request ID, state, aircraft]
+            // Battlefield Recon: ATO on the recce asked for an objective (intelCollect), [request ID, state, aircraft]
             case "ATO_RECCE_REPORT": {
                 _eventData params [["_requestId", "", [""]], ["_state", "", [""]], ["_aircraft", [], [[]]]];
                 if (_requestId == "") exitWith {};
@@ -2024,7 +2024,7 @@ switch (_operation) do {
         _target = _args select 0;
         _size = _args select 1;
         _type = _args select 2;
-        // Groups Call For Help: profiles never to send (the hurt group asking for help); the three-argument
+        // Tactical Reinforcement Requests: profiles never to send (the hurt group asking for help); the three-argument
         // callers are unchanged
         private _exclude = _args param [3, []];
 
@@ -2349,7 +2349,7 @@ switch (_operation) do {
     };
 
     ///////////////////////////////////////////////////
-    // Groups Call For Help (A. Ares on Discord, 26 Oct): a group that has lost
+    // Tactical Reinforcement Requests (A. Ares on Discord, 26 Oct): a group that has lost
     // half the men it had when the fight started, with an enemy still within
     // 500 m, asks for two free groups that can reach that enemy. The answer is
     // attackEntity aimed at the enemy with the hurt group excluded, so it keeps
@@ -2561,7 +2561,7 @@ switch (_operation) do {
         _result = _sent;
     };
 
-    // Relieve Worn Groups (ashtray_by on Discord, 13 Nov). Every minute, a group holding or taking an objective that is
+    // Reconstitute Groups (ashtray_by on Discord, 13 Nov). Every minute, a group holding or taking an objective that is
     // out of the fight and worn out hands its place to a fresh group of its own kind and pulls back to the rear to be
     // filled up. Worn: no loss for 5 minutes, no known enemy within 500 m and not in combat, and under half the most men
     // it has had, 2 men or fewer, or (spawned) most of its men out of ammunition. At most 2 a pass, and 15 minutes
@@ -3031,7 +3031,7 @@ switch (_operation) do {
             _len
         };
 
-        // Attacks Arrive Together (#207). The groups of an attack set off at once at their own speed, so the
+        // Coordinated Attacks (#207). The groups of an attack set off at once at their own speed, so the
         // armour reached the objective minutes before the infantry. Each ground group's time to its point is
         // estimated from the straight distance and its normal speed (a vehicle's by 1.3, for the roads it keeps
         // to), and a group that would arrive 20 s or more before the slowest waits where it is for the difference
@@ -3067,7 +3067,7 @@ switch (_operation) do {
         // for fire on its defenders: the group nearest its centre, weighted by the others within 200 m of it, as
         // the commander's contact reports ask. The artillery module decides whether a battery answers (range,
         // rounds, cooldown, its friendly check). Its check is made once, before a ranging round and the volley, so
-        // the assault holds where it stands for 150 s first, by the same wait as Attacks Arrive Together, rather
+        // the assault holds where it stands for 150 s first, by the same wait as Coordinated Attacks, rather
         // than closing on the target under its own guns. Not asked with a friendly group already within 250 m of
         // the target (the section on the objective as the order is issued again), nor more than once per
         // objective in 15 minutes.
@@ -3080,7 +3080,7 @@ switch (_operation) do {
             private _center = [_targetObjective,"center",[0,0,0]] call ALiVE_fnc_HashGet;
             private _sidesEnemy = [_logic,"sidesenemy",[]] call ALiVE_fnc_HashGet;
             private _defenders = [];
-            // Find Out Before Attacking: the guns fire on where the side has seen the enemy there in the last 10 minutes, the
+            // Battlefield Recon: the guns fire on where the side has seen the enemy there in the last 10 minutes, the
             // newer of the objective's intel and the commander's own sightings, not on what is there unseen
             private _intelPF = [_targetObjective, "intel"] call ALiVE_fnc_HashGet;
             if (!isNil "_intelPF" && {[_logic, "intelCycle", false] call ALiVE_fnc_HashGet}) then {
@@ -3147,7 +3147,7 @@ switch (_operation) do {
             private _profile = _profilesByID get _profileID;
 
             if !(isNil "_profile") then {
-                // Motorised Troops Dismount: passengers on foot from an earlier dismount get back in for an order
+                // Mech Inf Dismount: passengers on foot from an earlier dismount get back in for an order
                 // further off than the dismount distance; nearer, they walk
                 private _mounted = _dismount && {!(_profileID in _airIDs)};
                 if (_mounted && {(([_profile,"position",_pos] call ALiVE_fnc_HashGet) distance2D _pos) > 300}) then {
@@ -3190,7 +3190,7 @@ switch (_operation) do {
                         [_profile,"addWaypoint",_holdPoint] call ALIVE_fnc_profileEntity;
                     };
                 };
-                // Motorised Troops Dismount: on a capture, a group with passengers in a land vehicle it drives stops
+                // Mech Inf Dismount: on a capture, a group with passengers in a land vehicle it drives stops
                 // 150-300 m short on its way in (where it already is, if nearer) and they get out there; the group
                 // then goes on with the men on foot. The waypoint's statement does it, spawned or virtual
                 if (_mounted && {_orders == "capture"}) then {
@@ -3226,7 +3226,7 @@ switch (_operation) do {
             };
         } forEach _orderBatch;
 
-        // Announce Key Moments: with Attacks Arrive Together, the side hears when the last held group of the assault sets
+        // Report Mission Critical Events: with Coordinated Attacks, the side hears when the last held group of the assault sets
         // off, if that group still has this order then (a reload, a new order or its loss in the meantime says nothing)
         if (_orders == "capture" && {count _delays > 0} && {[_logic,"keyMoments",false] call ALiVE_fnc_HashGet}) then {
             private _lastID = "";
@@ -3246,7 +3246,7 @@ switch (_operation) do {
         _result = _profileWaypoints;
     };
 
-    // Motorised Troops Dismount Short Of Objectives: run (on the server) by the stop short of a captured objective.
+    // Mech Inf Dismount: run (on the server) by the stop short of a captured objective.
     // The group's passengers (cargo and passenger-turret seats of land vehicles it drives) lose their seats in the
     // profile; spawned, they get out and stay out. The crew keep theirs. A profile with men out of their seats moves at
     // walking pace while virtual (profileVehicleAssignmentsGetSpeedPerSecond), and a save keeps the seats as they are.
@@ -4975,7 +4975,7 @@ switch (_operation) do {
             };
 
             _result = [false,[]];
-            // the intel picture (Find Out Before Attacking) is rebuilt as it is needed, so it is never saved
+            // the intel picture (Battlefield Recon) is rebuilt as it is needed, so it is never saved
             _blacklist = ["code","actions","intel","intelMarked","intelMarkLast","intelExploitedAt","intelExploitText","intelGoBy","intelLookUntil","intelLooks"];
 
             //Save only every 60 seconds, bad hack because of this http://dev.withsix.com/issues/74321
@@ -6072,7 +6072,7 @@ switch (_operation) do {
             };
         };
 
-        // Announce Key Moments: an objective this side takes, one it loses, and one it holds that a strong enemy force
+        // Report Mission Critical Events: an objective this side takes, one it loses, and one it holds that a strong enemy force
         // comes against (3 or more enemy groups the side knows of). Judged against the last look that found only one side
         // there, so taking an empty place, or the first look of the mission, says nothing. A capture the occupation pause
         // already reports ("... is secured") isn't said twice
@@ -7145,7 +7145,7 @@ switch (_operation) do {
         };
     };
 
-    // Find Out Before Attacking (Ando on Discord): an intelligence cycle before an assault. When the first attack order on an
+    // Battlefield Recon (Ando on Discord): an intelligence cycle before an assault. When the first attack order on an
     // objective that nobody has looked at is confirmed, collection starts (intelCollect); TACOM's recon groups report what
     // they see (intelReport); players can be sent to reconnoitre it too; and the move from recon to capture waits
     // (intelHold) until intelReady says the commander knows enough. Per objective, under "intel", plain arrays so a
@@ -7401,7 +7401,7 @@ switch (_operation) do {
         _result = [_conf, _contacts];
     };
 
-    // objective: true when its assault may go ahead. Always, unless Find Out Before Attacking is collecting there: then once
+    // objective: true when its assault may go ahead. Always, unless Battlefield Recon is collecting there: then once
     // the commander is sure enough, everyone sent has reported, or the Intel Wait has run out
     case "intelReady": {
         private _objective = _args;
@@ -7507,7 +7507,7 @@ switch (_operation) do {
         _result = true;
     };
 
-    // Exploit (Find Out Before Attacking): once an objective this commander was finding out about has changed hands to its
+    // Exploit (Battlefield Recon): once an objective this commander was finding out about has changed hands to its
     // side (the occupation look, not the capture groups' arrival), or one it held came through a fight, it goes over what
     // its side saw there. Each group seen is judged only from what the side knows: gone from the game where it was last
     // seen, destroyed; seen again since, farther off, falling back (towards the nearest objective that covers where it was
@@ -8025,7 +8025,7 @@ switch (_operation) do {
         ["OPCOM Go given by %1: %2 commanders start", _by, _result] call ALiVE_fnc_dump;
     };
 
-    // Announce Key Moments: one radio line for the side, if the setting is on. [text, key]: the same key is said at most
+    // Report Mission Critical Events: one radio line for the side, if the setting is on. [text, key]: the same key is said at most
     // once in 10 minutes, and the commander says at most one of these a minute, so a busy fight doesn't fill the
     // radio; a line held back is dropped (in the RPT with debug on). Military Logistics calls it for a delivery
     case "keyMoment": {
@@ -8272,7 +8272,7 @@ switch (_operation) do {
         };
     };
 
-    // Assault (waves). With Assault Targets set, the target is the first place on that list it doesn't hold (the
+    // Focused Assault. With Assault Targets set, the target is the first place on that list it doesn't hold (the
     // objective nearest the marker or object named, within 500 m), and once it holds them all it carries on as
     // Invasion. Otherwise it's the objective it doesn't hold with the highest Objective priority, the nearest first
     // among equals (the list is in distance order). With Assault Order Pocket, the objectives it doesn't hold within
@@ -9133,7 +9133,7 @@ switch (_operation) do {
         _aboard = [_logic, "shipAboard", [0,0,0,0,0,0,0,0]] call ALiVE_fnc_HashGet;
         if ((_aboard select 0) + (_aboard select 1) == 0) then {
             ["OPCOM SHIP - %1: everyone is ashore; reinforcements now come from the ground it holds", _name] call ALiVE_fnc_dump;
-            // Announce Key Moments: said once
+            // Report Mission Critical Events: said once
             if ([_logic, "keyMoments", false] call ALiVE_fnc_HashGet && {!([_logic, "shipAshoreSaid", false] call ALiVE_fnc_HashGet)}) then {
                 [_logic, "shipAshoreSaid", true] call ALiVE_fnc_HashSet;
                 [_logic, "opRadio", ["All units, the whole landing force is ashore. No more groups are coming from the ship.", true]] call ALiVE_fnc_OPCOM;

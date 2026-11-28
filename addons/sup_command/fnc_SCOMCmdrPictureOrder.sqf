@@ -8,7 +8,7 @@ Description:
 The Commander's Picture orders (Go now, Look again, Strike) from outside the game, for example from the War
 Room's live map. Server side, and only for code already running on the server: a call that arrives by
 remoteExec (from any machine) is refused. The same checks as the tablet's buttons: the objective must be
-one a commander of the side is finding out about (Find Out Before Attacking), Go and Look only while it
+one a commander of the side is finding out about (Battlefield Recon), Go and Look only while it
 still is, Strike until it is taken and only with enemy vehicles known there and an air commander to ask.
 One order a minute per objective, and one every two minutes for the side's War Room orders. The tablet's
 Commander's Picture setting and its Ops limit don't apply here. Every call is logged with the name it was given.

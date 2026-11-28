@@ -2677,7 +2677,7 @@ switch(_operation) do {
     case "intelGetPicture": {
 
         // Tablet Commander's Picture: what the caller's own side's commanders have found out about the objectives they
-        // are finding out about (Find Out Before Attacking). The side is the server's own, never the client's; each
+        // are finding out about (Battlefield Recon). The side is the server's own, never the client's; each
         // commander also passes the Intel limit, and sends positions only when its Intel Markers setting is on.
         // Reply: [uid, mode, [[faction, stance, Intel Wait minutes, positions shared, rows], ...], [[faction, seconds left
         // holding after a capture, its place, seconds left to prepare, its place, tasks asked for], ...], [[commander id,

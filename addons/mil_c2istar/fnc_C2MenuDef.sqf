@@ -528,7 +528,7 @@ if (_menuName == "C2_OPCOM_STANCE") then {
         [
             ["C2_OPCOM_STANCE", "OPCOM Stance", "popup"],
             [
-                ["Invasion",
+                ["Offensive (Invasion)",
                     {["changeStance", [player, "invasion"]] call ALiVE_fnc_playerOrders},
                     "",
                     "OPCOM advances objective by objective from its start point, massing forces forward.",
@@ -537,7 +537,7 @@ if (_menuName == "C2_OPCOM_STANCE") then {
                     true,
                     _result
                 ],
-                ["Occupation",
+                ["Defensive (Occupation)",
                     {["changeStance", [player, "occupation"]] call ALiVE_fnc_playerOrders},
                     "",
                     "OPCOM spreads out to hold and defend its objectives rather than push forward.",
@@ -546,7 +546,7 @@ if (_menuName == "C2_OPCOM_STANCE") then {
                     true,
                     _result
                 ],
-                ["Asymmetric",
+                ["Insurgency (Asymmetric)",
                     {["changeStance", [player, "asymmetric"]] call ALiVE_fnc_playerOrders},
                     "",
                     "OPCOM fights as an insurgency - recruitment, ambushes, IEDs and hidden installations.",
@@ -555,7 +555,7 @@ if (_menuName == "C2_OPCOM_STANCE") then {
                     true,
                     _result
                 ],
-                ["Dug In",
+                ["Static Defence (Dug In)",
                     {["changeStance", [player, "dugin"]] call ALiVE_fnc_playerOrders},
                     "",
                     "OPCOM holds the objectives it has and takes no more. Vehicles stay parked, and groups from other objectives answer an attack and go back.",
@@ -564,7 +564,7 @@ if (_menuName == "C2_OPCOM_STANCE") then {
                     true,
                     _result
                 ],
-                ["Assault (waves)",
+                ["Focused Assault",
                     {["changeStance", [player, "assault"]] call ALiVE_fnc_playerOrders},
                     "",
                     "OPCOM takes one objective at a time, most important first, sending a fresh wave at it every Wave Interval minutes until it falls.",

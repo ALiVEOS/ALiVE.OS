@@ -13175,7 +13175,7 @@ switch(_operation) do {
                 // a convoy's escort helicopter, if it has one, keeps over the lead truck while it unloads
                 if (_eventState == "transportUnloadWait") then { [_event, _debug] call _fnc_escortTick; };
 
-                // Announce Key Moments (the AI Commander of this faction): its side hears once that the reinforcements have
+                // Report Mission Critical Events (the AI Commander of this faction): its side hears once that the reinforcements have
                 // reached the front, or, for a convoy whose men got out short of it (a jam, #1147), that they go on foot
                 if (!_playerRequested && {!([_event, "kmSaid", false] call ALIVE_fnc_hashGet)}) then {
                     [_event, "kmSaid", true] call ALIVE_fnc_hashSet;

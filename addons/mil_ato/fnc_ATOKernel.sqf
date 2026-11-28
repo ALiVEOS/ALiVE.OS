@@ -818,7 +818,7 @@ private _fnc_radioOnce = {
     [_logic, _key, _say] call _fnc_radio
 };
 
-// Find Out Before Attacking (mil_opcom): a ground commander that asked for a recce hears how it goes, as
+// Battlefield Recon (mil_opcom): a ground commander that asked for a recce hears how it goes, as
 // ATO_RECCE_REPORT [request ID, "denied"|"accepted"|"onstation"|"complete", aircraft]. "complete" is said when the
 // sortie's last aircraft is home or lost. A player's request, or one ATO made itself, is not reported.
 private _fnc_recceReport = {
@@ -1090,7 +1090,7 @@ private _fnc_transition = {
             // sortie planned again when the other then failed to launch.
             [_row2, "flew", true] call ALIVE_fnc_hashSet;
 
-            // a ground commander's recce over its objective: it watches from the aircraft (Find Out Before Attacking)
+            // a ground commander's recce over its objective: it watches from the aircraft (Battlefield Recon)
             if (_from isEqualTo "ENROUTE" && {_type isEqualTo "Recce"} && {!(_task isEqualTo [])} && {!isNull _obj}) then {
                 private _sid = [_sortieOf, _tail, ""] call ALIVE_fnc_hashGet;
                 private _rec = [_task, "sortie", _sid] call ALIVE_fnc_ATOTask;

@@ -13,7 +13,7 @@ its next preparation tasks go after them. Watching longer, from either OP, spots
 With an Air Commander on the players' side (or an allied one), the report also asks it for a strike straight away
 (milfmadness and spooked on Discord, 29 Oct): up to three of the vehicles spotted, the best seen first, as a Strike; with
 no vehicle seen, up to three groups on foot as CAS. A recon an AI Commander asked for to find out about an objective
-(Find Out Before Attacking) does not: that commander calls its own strike once it knows enough.
+(Battlefield Recon) does not: that commander calls its own strike once it knows enough.
 
 Stages: Parent, Travel (reach the FRV), Observe1 (a minute at OP 1), Observe (a minute at OP 2, then report).
 The OPs can be manned in either order: OP 2 done first is ticked off at once and OP 1 then closes the task.

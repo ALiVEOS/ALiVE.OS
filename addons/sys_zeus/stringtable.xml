@@ -628,19 +628,19 @@
     <English>Go (start a war held until Go)</English>
 </Key>
 <Key ID="STR_ALIVE_ZEUS_CONTROL_INVASION">
-    <English>Stance: Invasion</English>
+    <English>Stance: Offensive (Invasion)</English>
 </Key>
 <Key ID="STR_ALIVE_ZEUS_CONTROL_OCCUPATION">
-    <English>Stance: Occupation</English>
+    <English>Stance: Defensive (Occupation)</English>
 </Key>
 <Key ID="STR_ALIVE_ZEUS_CONTROL_ASYMMETRIC">
-    <English>Stance: Asymmetric</English>
+    <English>Stance: Insurgency (Asymmetric)</English>
 </Key>
 <Key ID="STR_ALIVE_ZEUS_CONTROL_DUGIN">
-    <English>Stance: Dug In</English>
+    <English>Stance: Static Defence (Dug In)</English>
 </Key>
 <Key ID="STR_ALIVE_ZEUS_CONTROL_ASSAULT">
-    <English>Stance: Assault</English>
+    <English>Stance: Focused Assault</English>
 </Key>
 <Key ID="STR_ALIVE_ZEUS_CONTROL_DONE">
     <English>ALiVE: %1 AI Commander: %2</English>
