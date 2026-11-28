@@ -111,6 +111,12 @@ if (!isNull _gunGrp && {!_keepAsset}) then {
 
 if (!_keepAsset) then { waitUntil {isNull _veh} };
 
+// a kept airframe is no longer the asset: unmarked, so the search below can't take the wreck for the
+// replacement (Basic (MP), 28 Nov: the dead one was picked up as the new asset and lost again every
+// minute), and the replacement is put down clear of it rather than inside it
+private _kept = if (_keepAsset) then { _veh } else { objNull };
+if (!isNull _kept) then { _kept setVariable ["ALIVE_CombatSupport", false, true] };
+
 private ["_veh","_grp"];
 
 // a kept deck or roof height needs something still under it (a building can be destroyed since):
@@ -120,7 +126,32 @@ if ((_pos select 2) >= 1.5 && {(lineIntersectsSurfaces [(ATLToASL _pos) vectorAd
 
 // only one of ours: a stranger's aircraft parked close by (on a deck they stand close) never
 // becomes a Combat Support asset, and waiting for it below would hang this respawn for good
-_veh = (nearestObjects [ASLToAGL ATLToASL _pos, [_type], 5]) select { _x getVariable ["ALIVE_CombatSupport", false] };
+_veh = (nearestObjects [ASLToAGL ATLToASL _pos, [_type], 5]) select { alive _x && {_x getVariable ["ALIVE_CombatSupport", false]} };
+
+// anything on the pad within 15 m (a kept wreck from this loss or an earlier one, its crew, or anything else): the replacement comes in on clear ground nearby (a ground pad only; a deck or
+// roof height has nowhere else to go; Basic (MP), 28 Nov: a second loss 30 m out sent the next one back onto the first wreck).
+// findEmptyPosition can answer nothing on a busy airfield, and a kept wreck
+// is never cleaned up while players are near, so waiting for it would stop the respawns for good: a ring of
+// spots 30 to 70 m out is tried next (dry land, nothing within 9 m), and failing that the side away from the wreck.
+// The pad stays the asset's home: the next respawn starts from it again, not from the spot used here
+private _homePos = +_pos;
+private _blockers = if ((_pos select 2) < 1.5 && {count _veh == 0}) then { nearestObjects [_pos, ["AllVehicles"], 15] } else { [] };
+if (_blockers isNotEqualTo []) then {
+    private _block = _blockers select 0;
+    private _clear = _pos findEmptyPosition [20, 80, _type];
+    if (_clear isEqualTo []) then {
+        private _away = _block getDir _pos;
+        {
+            private _r = _x;
+            {
+                private _p = _pos getPos [_r, _away + _x];
+                if (_clear isEqualTo [] && {!surfaceIsWater _p} && {(nearestObjects [_p, ["AllVehicles", "Building", "Wall"], 9]) isEqualTo []}) then { _clear = _p };
+            } forEach [0, 45, -45, 90, -90, 135, -135, 180];
+        } forEach [30, 45, 60, 70];
+    };
+    if (_clear isEqualTo []) then { _clear = _pos getPos [30, _block getDir _pos] };
+    _pos = [_clear select 0, _clear select 1, 0];
+};
 
 if (count _veh == 0) then {
     _grp = createGroup _side;
@@ -204,7 +235,7 @@ private _audio = NEO_radioLogic getvariable ["combatsupport_audio",true];
 
 //Start FSM
 private _transportfsm = "\x\alive\addons\sup_combatSupport\scripts\NEO_radio\fsms\transport.fsm";
-private _fsmHandle = [_veh, _grp, _callsign, _pos, _dir,_height,_type, _respawn,_code,_audio,_slingloading] execFSM _transportfsm;
+private _fsmHandle = [_veh, _grp, _callsign, _homePos, _dir,_height,_type, _respawn,_code,_audio,_slingloading] execFSM _transportfsm;
 
 //Register to all friendly side-lists
 {
