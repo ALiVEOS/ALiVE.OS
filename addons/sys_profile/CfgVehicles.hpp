@@ -101,15 +101,6 @@ class CfgVehicles {
                     };
                     class airDefenceRadius : Edit { property = "ALiVE_sys_profile_airDefenceRadius"; displayName = "$STR_ALIVE_PROFILE_SYSTEM_AIR_DEFENCE_RADIUS"; tooltip = "$STR_ALIVE_PROFILE_SYSTEM_AIR_DEFENCE_RADIUS_COMMENT"; expression = "_this setVariable ['airDefenceRadius', _value, true];"; defaultValue = """4000"""; ALiVE_showWhen[] = {{"airDefenceSpawning", "is", "true"}}; };
                     class SPACER_POST_AIR_COMBAT : ALiVE_ModuleSubTitle { property = "ALiVE_sys_profile_SPACER_POST_AIR_COMBAT"; displayName = " "; };
-                    class smoothSpawn : Edit { property = "ALiVE_sys_profile_smoothSpawn"; displayName = "$STR_ALIVE_PROFILE_SYSTEM_SMOOTHSPAWN"; tooltip = "$STR_ALIVE_PROFILE_SYSTEM_SMOOTHSPAWN_COMMENT"; defaultValue = """0.3"""; };
-                    class vehicleSpawnSettleSeconds : Edit
-                    {
-                            property = "ALiVE_sys_profile_vehicleSpawnSettleSeconds";
-                            displayName = "$STR_ALIVE_PROFILE_SYSTEM_VEH_SETTLE";
-                            tooltip = "$STR_ALIVE_PROFILE_SYSTEM_VEH_SETTLE_COMMENT";
-                            defaultValue = """15""";
-                            typeName = "NUMBER";
-                    };
 
                     // ---- Despawn Linger ----------------------------------------------
                     class HDR_LINGER : ALiVE_ModuleSubTitle { property = "ALiVE_sys_profile_HDR_LINGER"; displayName = "DESPAWN LINGER"; };
@@ -238,6 +229,18 @@ class CfgVehicles {
                                 class Always { name = "Always (generic boat fallback)"; value = "always"; };
                                 class Never  { name = "Never (infantry stay on land)";  value = "never"; };
                             };
+                    };
+
+                    // ---- Advanced (#1155): settings most missions leave alone ----------
+                    class HDR_ADVANCED : ALiVE_ModuleSubTitle { property = "ALiVE_sys_profile_HDR_ADVANCED"; displayName = "ADVANCED"; };
+                    class smoothSpawn : Edit { property = "ALiVE_sys_profile_smoothSpawn"; displayName = "$STR_ALIVE_PROFILE_SYSTEM_SMOOTHSPAWN"; tooltip = "$STR_ALIVE_PROFILE_SYSTEM_SMOOTHSPAWN_COMMENT"; defaultValue = """0.3"""; };
+                    class vehicleSpawnSettleSeconds : Edit
+                    {
+                            property = "ALiVE_sys_profile_vehicleSpawnSettleSeconds";
+                            displayName = "$STR_ALIVE_PROFILE_SYSTEM_VEH_SETTLE";
+                            tooltip = "$STR_ALIVE_PROFILE_SYSTEM_VEH_SETTLE_COMMENT";
+                            defaultValue = """15""";
+                            typeName = "NUMBER";
                     };
 
                     // ---- Outbreak: shows when the Required module's Game Mode is Outbreak ----
