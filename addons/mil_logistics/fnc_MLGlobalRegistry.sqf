@@ -179,6 +179,43 @@ switch(_operation) do {
                 };
             };
         };
+
+        // A raised Force Pool reaches a saved campaign (RSS7, 28 Nov: the mission's pool went from 200 to 1000 and
+        // the save, holding the side's factions at 0, kept them at 0). Each faction's starting pool is saved with
+        // the pool, under ALiVE_forcePoolStart; when the mission's figure is higher than the saved one, the
+        // difference is added to what is left. A save from before this holds no starting figure: the mission's
+        // figure is stored as the start and the pool is left as saved, so only a later raise adds anything (a side
+        // that has run out is not refilled by the update alone)
+        private _loadedNow = [_logic, "persistenceLoadedFactions", []] call ALIVE_fnc_hashGet;
+        private _seedNow = if (_forcePool isEqualType "") then { parseNumber _forcePool } else { _forcePool };
+        if (_seedNow isEqualType 0 && {!isNil "ALIVE_globalForcePool"}) then {
+            private _starts = [ALIVE_globalForcePool, "ALiVE_forcePoolStart", []] call ALIVE_fnc_hashGet;
+            _starts = if (_starts isEqualType []) then { +_starts } else { [] };
+            {
+                {
+                    private _fac = _x;
+                    private _i = _starts findIf { (_x select 0) == _fac };
+                    if (_fac in _loadedNow) then {
+                        private _pool = [ALIVE_globalForcePool, _fac, 0] call ALIVE_fnc_hashGet;
+                        if (_pool isEqualType "") then { _pool = parseNumber _pool };
+                        if (_pool isEqualType 0) then {
+                            private _new = _pool;
+                            if (_i >= 0) then {
+                                private _was = (_starts select _i) select 1;
+                                if (_was isEqualType 0 && {_seedNow > _was}) then { _new = _pool + (_seedNow - _was) };
+                            };
+                            if (_new != _pool) then {
+                                [ALIVE_globalForcePool, _fac, _new] call ALIVE_fnc_hashSet;
+                                [ALiVE_eventLog, "addEvent", ['FORCEPOOL_UPDATED', [_fac, _new], "Logistics"] call ALiVE_fnc_event] call ALiVE_fnc_eventLog;
+                                ["ML Global register module: %1 raises the saved force pool for %2 from %3 to %4, as the mission's Force Pool is now %5", _moduleID, _fac, _pool, _new, _seedNow] call ALIVE_fnc_dump;
+                            };
+                        };
+                    };
+                    if (_i >= 0) then { _starts set [_i, [_fac, _seedNow]] } else { _starts pushBack [_fac, _seedNow] };
+                } forEach (_x select 1);
+            } forEach (_module getVariable ["factions", []]);
+            [ALIVE_globalForcePool, "ALiVE_forcePoolStart", _starts] call ALIVE_fnc_hashSet;
+        };
     };
     case "updateGlobalForcePool": {
         private["_moduleID","_forcePool","_debug","_modules","_moduleIndex","_module","_moduleFactions","_factions"];
