@@ -329,14 +329,24 @@ switch(_operation) do {
         _result = [_logic,_operation,_args,DEFAULT_NO_TEXT] call ALIVE_fnc_OOsimpleOperation;
     };
     case "placeArtillery": {
+        // #1155: Place artillery is Default/Yes/No (placeArtilleryMode). Yes or No on the area wins; Default keeps an
+        // older mission's Yes (the hidden placeArtillery), else takes the AI Commander Artillery module's default, else No
         if (typeName _args == "BOOL") then {
             _logic setVariable ["placeArtillery", _args];
+            _logic setVariable ["placeArtilleryMode", ["false", "true"] select _args];
         } else {
-            _args = _logic getVariable ["placeArtillery", false];
-        };
-        if (typeName _args == "STRING") then {
-            if(_args == "true") then {_args = true;} else {_args = false;};
-            _logic setVariable ["placeArtillery", _args];
+            private _mode = toLower format ["%1", _logic getVariable ["placeArtilleryMode", ""]];
+            _args = switch (true) do {
+                case (_mode == "true"): { true };
+                case (_mode == "false"): { false };
+                default {
+                    private _old = _logic getVariable ["placeArtillery", false];
+                    if (_old isEqualType "") then { _old = (toLower _old) == "true" };
+                    if (_old isEqualType true && {_old}) then { true } else {
+                        (toLower ([_logic, "placeArtillery"] call ALIVE_fnc_MilArtilleryPlacementDefault)) == "true"
+                    };
+                };
+            };
         };
         ASSERT_TRUE(typeName _args == "BOOL",str _args);
 
@@ -345,12 +355,21 @@ switch(_operation) do {
     case "artilleryFaction": {
         _result = [_logic,_operation,_args,DEFAULT_NO_TEXT] call ALIVE_fnc_OOsimpleOperation;
     };
+    // Default (""): the AI Commander Artillery module's default for placement areas, else 4 (#1155)
     case "artillerySectionSize": {
-        _result = [_logic,_operation,_args,"4"] call ALIVE_fnc_OOsimpleOperation;
+        _result = [_logic,_operation,_args,""] call ALIVE_fnc_OOsimpleOperation;
+        if ((format ["%1", _result]) == "") then {
+            _result = [_logic, "artillerySectionSize"] call ALIVE_fnc_MilArtilleryPlacementDefault;
+            if (_result == "") then { _result = "4" };
+        };
     };
     // Artillery type: ANY, MORTAR, TOWED or SP
     case "artilleryType": {
-        _result = [_logic,_operation,_args,"ANY"] call ALIVE_fnc_OOsimpleOperation;
+        _result = [_logic,_operation,_args,""] call ALIVE_fnc_OOsimpleOperation;
+        if ((format ["%1", _result]) == "") then {
+            _result = [_logic, "artilleryType"] call ALIVE_fnc_MilArtilleryPlacementDefault;
+            if (_result == "") then { _result = "ANY" };
+        };
     };
 
     // Return placement setting

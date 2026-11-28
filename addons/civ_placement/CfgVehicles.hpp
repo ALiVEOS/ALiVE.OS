@@ -6,7 +6,7 @@ class CfgVehicles {
     };
     class ModuleAliveBase : Module_F
     {
-        class AttributesBase : AttributesBase { class ALiVE_ModuleSubTitle; class ALiVE_EditMultilineSQF; };
+        class AttributesBase : AttributesBase { class ALiVE_ModuleSubTitle; class ALiVE_EditMultilineSQF; class ALiVE_MovedAttribute; };
         class ModuleDescription;
     };
         class ADDON : ModuleAliveBase
@@ -225,7 +225,10 @@ class CfgVehicles {
                         // donor-faction + section-size triplet as mil_placement. Stringtable
                         // keys are canonical in mil_placement (STR_ALIVE_MP_*) and reused here.
                         class HDR_ARTILLERY : ALiVE_ModuleSubTitle { property = "ALiVE_civ_placement_HDR_ARTILLERY"; displayName = "AI ARTILLERY"; ALiVE_showWhen[] = {{"withPlacement", "not", "false"}}; };
-                        class placeArtillery : Combo { property = "ALiVE_civ_placement_placeArtillery"; displayName = "$STR_ALIVE_MP_PLACE_ARTILLERY"; tooltip = "$STR_ALIVE_MP_PLACE_ARTILLERY_COMMENT"; defaultValue = """false"""; class Values { class Yes{name="Yes";value=true;}; class No{name="No";value=false;default=1;}; }; };
+                        // #1155: Default takes the AI Commander Artillery module's setting for placement areas. The old Yes/No is
+                        // kept, hidden, so an older mission's Yes still counts (fnc_MP/fnc_CP "placeArtillery") and Eden shows it here
+                        class placeArtillery : ALiVE_MovedAttribute { property = "ALiVE_civ_placement_placeArtillery"; typeName = "BOOL"; expression = "_this setVariable ['placeArtillery', _value];"; defaultValue = "false"; };
+                        class placeArtilleryMode : Combo { property = "ALiVE_civ_placement_placeArtilleryMode"; displayName = "$STR_ALIVE_MP_PLACE_ARTILLERY"; tooltip = "$STR_ALIVE_MP_PLACE_ARTILLERY_MODE_COMMENT"; defaultValue = """"""; class Values { class Default{name="Default";value="";default=1;}; class Yes{name="Yes";value="true";}; class No{name="No";value="false";}; }; };
                         // Optional donor-faction dropdown - shared ALiVE_FactionChoice
                         // substrate, artillery-capable factions only, "(none)" = use
                         // the force faction. See addons/main/CfgVehicles.hpp.
@@ -237,7 +240,7 @@ class CfgVehicles {
                             typeName     = "STRING";
                             expression   = "_this setVariable ['artilleryFaction', _value];";
                             defaultValue = """""";
-                                ALiVE_showWhen[] = {{"placeArtillery", "is", "true"}};
+                                ALiVE_showWhen[] = {{"placeArtilleryMode", "not", "false"}};
                         };
                         // #876 - guns per battery when composing artillery from vehicles
                         class artillerySectionSize : Combo
@@ -245,17 +248,18 @@ class CfgVehicles {
                                 property     = "ALiVE_civ_placement_artillerySectionSize";
                                 displayName  = "$STR_ALIVE_MP_ARTILLERY_SECTION_SIZE";
                                 tooltip      = "$STR_ALIVE_MP_ARTILLERY_SECTION_SIZE_COMMENT";
-                                defaultValue = """4""";
+                                defaultValue = """""";
                                 class Values
                                 {
+                                    class SzDefault { name = "Default"; value = ""; default = 1; };
                                     class Sz1 { name = "1"; value = "1"; };
                                     class Sz2 { name = "2"; value = "2"; };
                                     class Sz3 { name = "3"; value = "3"; };
-                                    class Sz4 { name = "4"; value = "4"; default = 1; };
+                                    class Sz4 { name = "4"; value = "4"; };
                                     class Sz6 { name = "6"; value = "6"; };
                                     class Sz8 { name = "8"; value = "8"; };
                                 };
-                                ALiVE_showWhen[] = {{"placeArtillery", "is", "true"}};
+                                ALiVE_showWhen[] = {{"placeArtilleryMode", "not", "false"}};
                         };
                         // Artillery type (A. Ares on Discord, 26 Oct)
                         class artilleryType : Combo
@@ -263,15 +267,16 @@ class CfgVehicles {
                                 property     = "ALiVE_civ_placement_artilleryType";
                                 displayName  = "$STR_ALIVE_MP_ARTILLERY_TYPE";
                                 tooltip      = "$STR_ALIVE_MP_ARTILLERY_TYPE_COMMENT";
-                                defaultValue = """ANY""";
+                                defaultValue = """""";
                                 class Values
                                 {
-                                    class Any    { name = "Any (self-propelled first)"; value = "ANY"; default = 1; };
+                                    class Default { name = "Default"; value = ""; default = 1; };
+                                    class Any    { name = "Any (self-propelled first)"; value = "ANY"; };
                                     class Mortar { name = "Mortars"; value = "MORTAR"; };
                                     class Towed  { name = "Towed guns"; value = "TOWED"; };
                                     class SP     { name = "Self-propelled"; value = "SP"; };
                                 };
-                                ALiVE_showWhen[] = {{"placeArtillery", "is", "true"}};
+                                ALiVE_showWhen[] = {{"placeArtilleryMode", "not", "false"}};
                         };
 
                         // ---- Sea patrols -------------------------------------------------

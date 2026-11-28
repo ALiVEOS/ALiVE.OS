@@ -38,7 +38,14 @@ private _moves = [
         ["ALiVE_mil_opcom_reinforcements", "0.75", "ALiVE_mil_logistics_reinforceThreshold", ""],
         ["ALiVE_mil_opcom_reinforcementsTyped", "", "ALiVE_mil_logistics_reinforceThresholdTyped", ""],
         ["ALiVE_mil_opcom_reinforceMatchEnemy", "false", "ALiVE_mil_logistics_reinforceMatchEnemy", ""]
-    ], "the reinforcement request settings"]
+    ], "the reinforcement request settings"],
+    // the same module both ends: Place Artillery became a Default/Yes/No choice, and an old Yes is shown there
+    ["ALiVE_mil_placement", "ALiVE_mil_placement", [
+        ["ALiVE_mil_placement_placeArtillery", "false", "ALiVE_mil_placement_placeArtilleryMode", ""]
+    ], "Place artillery"],
+    ["ALiVE_civ_placement", "ALiVE_civ_placement", [
+        ["ALiVE_civ_placement_placeArtillery", "false", "ALiVE_civ_placement_placeArtilleryMode", ""]
+    ], "Place artillery"]
 ];
 
 private _systems = (all3DENEntities) select 3;
@@ -66,12 +73,14 @@ private _fnc_synced = {
     };
     {
         private _src = _x;
-        { [_x, _src] call _fnc_join } forEach ([_src, _dstType] call _fnc_synced);
+        if (_srcType == _dstType) then { [_src, _src] call _fnc_join } else { { [_x, _src] call _fnc_join } forEach ([_src, _dstType] call _fnc_synced) };
     } forEach (_systems select { typeOf _x == _srcType });
-    {
-        private _dst = _x;
-        { [_dst, _x] call _fnc_join } forEach ([_dst, _srcType] call _fnc_synced);
-    } forEach (_systems select { typeOf _x == _dstType });
+    if (_srcType != _dstType) then {
+        {
+            private _dst = _x;
+            { [_dst, _x] call _fnc_join } forEach ([_dst, _srcType] call _fnc_synced);
+        } forEach (_systems select { typeOf _x == _dstType });
+    };
 
     {
         _y params ["_dst", "_srcs"];
@@ -101,14 +110,15 @@ if (_plan isNotEqualTo []) then {
             _x params ["_dst", "_dstVals", "_srcs", "_srcDefaults", "_what", "_dstType"];
             { _dst set3DENAttribute _x } forEach _dstVals;
             { private _src = _x; { _src set3DENAttribute _x } forEach _srcDefaults } forEach _srcs;
-            _moved pushBack format ["%1 moved to %2", _what, getText (configFile >> "CfgVehicles" >> _dstType >> "displayName")];
+            private _dstName = getText (configFile >> "CfgVehicles" >> _dstType >> "displayName");
+            _moved pushBack (if (_dstType == typeOf (_srcs select 0)) then { format ["%1 on %2 now shows the older setting", _what, _dstName] } else { format ["%1 moved to %2", _what, _dstName] });
         } forEach _plan;
     };
 };
 
 if (_moved isNotEqualTo []) then {
     diag_log format ["ALiVE: settings moved to the module they belong to now: %1", _moved];
-    [format ["ALiVE: %1, where they are set now. Save the mission to keep the change.", (_moved arrayIntersect _moved) joinString "; "], 0, 12] call BIS_fnc_3DENNotification;
+    [format ["ALiVE: %1. Save the mission to keep the change.", (_moved arrayIntersect _moved) joinString "; "], 0, 12] call BIS_fnc_3DENNotification;
 };
 if (_left isNotEqualTo []) then {
     _left = _left arrayIntersect _left;

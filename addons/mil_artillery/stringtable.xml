@@ -562,6 +562,43 @@
 <Key ID="STR_ALIVE_MIL_ARTILLERY_CALL_FRIENDLIES">
     <English>%1: Cannot fire on grid %2, friendlies are inside the impact area. Out.</English>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_MIL_ARTILLERY_PLACE_DEFAULT">
+    <English>Place Artillery:</English>
+    <Chinese>放置砲兵:</Chinese>
+    <Chinesesimp>放置炮兵:</Chinesesimp>
+    <Spanish>Colocar artillería:</Spanish>
+    <French>Placer l'artillerie :</French>
+    <Portuguese>Posicionar artilharia:</Portuguese>
+    <Russian>Размещать артиллерию:</Russian>
+</Key>
+<Key ID="STR_ALIVE_MIL_ARTILLERY_PLACE_DEFAULT_COMMENT">
+    <English>Whether Military Placement and Civ Obj. modules served by this module place artillery when their own Place Artillery is left at Default. A placement area set to Yes or No keeps its own choice.</English>
+    <Chinese>當由本模組服務的軍事部署與民用目標模組,其「放置砲兵」保留為「預設」時,是否放置砲兵。設為「是」或「否」的部署區域保留自己的選擇。</Chinese>
+    <Chinesesimp>当由本模块服务的军事部署与民用目标模块,其“放置炮兵”保留为“默认”时,是否放置炮兵。设为“是”或“否”的部署区域保留自己的选择。</Chinesesimp>
+    <Spanish>Si los módulos de despliegue militar y objetivos civiles atendidos por este módulo colocan artillería cuando su propio Colocar artillería se deja en Predeterminado. Una zona fijada en Sí o No conserva su elección.</Spanish>
+    <French>Indique si les modules de placement militaire et d'objectifs civils servis par ce module placent de l'artillerie lorsque leur propre réglage Placer l'artillerie est laissé sur Par défaut. Une zone réglée sur Oui ou Non garde son propre choix.</French>
+    <Portuguese>Se os módulos de posicionamento militar e de objetivos civis atendidos por este módulo posicionam artilharia quando o seu próprio Posicionar artilharia fica em Padrão. Uma área definida como Sim ou Não mantém a sua escolha.</Portuguese>
+    <Russian>Размещают ли артиллерию модули военного размещения и гражданских целей, обслуживаемые этим модулем, когда их собственная настройка «Размещать артиллерию» оставлена «По умолчанию». Зона, где выбрано «Да» или «Нет», сохраняет свой выбор.</Russian>
+</Key>
+<Key ID="STR_ALIVE_MIL_ARTILLERY_SIZE_DEFAULT_COMMENT">
+    <English>Guns per artillery section for placement areas served by this module whose own section size is left at Default.</English>
+    <Chinese>由本模組服務、且自身分隊規模保留為「預設」的部署區域,每個砲兵分隊的火砲數量。</Chinese>
+    <Chinesesimp>由本模块服务、且自身分队规模保留为“默认”的部署区域,每个炮兵分队的火炮数量。</Chinesesimp>
+    <Spanish>Piezas por sección de artillería en las zonas de despliegue atendidas por este módulo cuyo propio tamaño de sección se deja en Predeterminado.</Spanish>
+    <French>Nombre de pièces par section d'artillerie pour les zones de placement servies par ce module dont la taille de section est laissée sur Par défaut.</French>
+    <Portuguese>Peças por seção de artilharia nas áreas de posicionamento atendidas por este módulo cujo tamanho de seção fica em Padrão.</Portuguese>
+    <Russian>Число орудий в артиллерийском подразделении для зон размещения, обслуживаемых этим модулем, где собственный размер подразделения оставлен «По умолчанию».</Russian>
+</Key>
+<Key ID="STR_ALIVE_MIL_ARTILLERY_TYPE_DEFAULT_COMMENT">
+    <English>Which kind of artillery placement areas served by this module place when their own artillery type is left at Default.</English>
+    <Chinese>由本模組服務、且自身砲兵類型保留為「預設」的部署區域所放置的砲兵種類。</Chinese>
+    <Chinesesimp>由本模块服务、且自身炮兵类型保留为“默认”的部署区域所部署的炮兵种类。</Chinesesimp>
+    <Spanish>Qué tipo de artillería colocan las zonas de despliegue atendidas por este módulo cuyo propio tipo de artillería se deja en Predeterminado.</Spanish>
+    <French>Le type d'artillerie placé par les zones de placement servies par ce module dont le type d'artillerie est laissé sur Par défaut.</French>
+    <Portuguese>Que tipo de artilharia as áreas de posicionamento atendidas por este módulo posicionam quando o seu tipo de artilharia fica em Padrão.</Portuguese>
+    <Russian>Какой тип артиллерии размещают зоны размещения, обслуживаемые этим модулем, где собственный тип артиллерии оставлен «По умолчанию».</Russian>
+</Key>
 </Container>
 </Package>
 </Project>

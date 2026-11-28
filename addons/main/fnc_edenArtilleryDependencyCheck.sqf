@@ -50,8 +50,16 @@ private _sourceFound = false;
 
 {
     switch (typeOf _x) do {
-        case "ALiVE_mil_placement": {
-            if ([_x, "ALiVE_mil_placement_placeArtillery"] call _fnc_attrTrue) then { _sourceFound = true; };
+        // Place artillery is a Default/Yes/No choice now (#1155): Yes, the older Yes it replaced, or Default with the
+        // artillery module's own Place Artillery set to Yes
+        case "ALiVE_mil_placement";
+        case "ALiVE_civ_placement": {
+            private _p = toLower (typeOf _x) select [6];
+            private _mode = toLower format ["%1", (_x get3DENAttribute format ["ALiVE_%1_placeArtilleryMode", _p]) param [0, ""]];
+            if (_mode == "true"
+                || {_mode == "" && {[_x, format ["ALiVE_%1_placeArtillery", _p]] call _fnc_attrTrue}}
+                || {_mode == "" && {(_systems findIf { typeOf _x == "ALiVE_mil_artillery" && {[_x, "ALiVE_mil_artillery_placeArtilleryDefault"] call _fnc_attrTrue} }) > -1}}
+            ) then { _sourceFound = true; };
         };
         case "ALiVE_mil_placement_custom": {
             if (([_x, "ALiVE_mil_placement_custom_customArtilleryCount"] call _fnc_attrCount) > 0) then { _sourceFound = true; };

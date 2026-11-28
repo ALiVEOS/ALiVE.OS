@@ -232,6 +232,52 @@ class CfgVehicles
                         };
                 };
 
+                // ---- Placement area defaults (#1155) ---------------------------------
+                // what a Military Placement or Civ Obj. module served by this one uses when its own artillery settings
+                // are left at Default (ALIVE_fnc_MilArtilleryPlacementDefault); a placement area's own Yes, No or value wins
+                class HDR_PLACEMENT : ALiVE_ModuleSubTitle { property = "ALiVE_mil_artillery_HDR_PLACEMENT"; displayName = "PLACEMENT AREA DEFAULTS"; };
+                class placeArtilleryDefault : Combo
+                {
+                        property = "ALiVE_mil_artillery_placeArtilleryDefault";
+                        displayName = "$STR_ALIVE_MIL_ARTILLERY_PLACE_DEFAULT";
+                        tooltip = "$STR_ALIVE_MIL_ARTILLERY_PLACE_DEFAULT_COMMENT";
+                        defaultValue = """""";
+                        class Values
+                        {
+                            class No  { name = "No";  value = "";     default = 1; };
+                            class Yes { name = "Yes"; value = "true"; };
+                        };
+                };
+                class artillerySectionSizeDefault : Combo
+                {
+                        property = "ALiVE_mil_artillery_artillerySectionSizeDefault";
+                        displayName = "$STR_ALIVE_MP_ARTILLERY_SECTION_SIZE";
+                        tooltip = "$STR_ALIVE_MIL_ARTILLERY_SIZE_DEFAULT_COMMENT";
+                        defaultValue = """""";
+                        class Values
+                        {
+                            class Sz4d { name = "4"; value = "";  default = 1; };
+                            class Sz1  { name = "1"; value = "1"; };
+                            class Sz2  { name = "2"; value = "2"; };
+                            class Sz3  { name = "3"; value = "3"; };
+                            class Sz6  { name = "6"; value = "6"; };
+                            class Sz8  { name = "8"; value = "8"; };
+                        };
+                };
+                class artilleryTypeDefault : Combo
+                {
+                        property = "ALiVE_mil_artillery_artilleryTypeDefault";
+                        displayName = "$STR_ALIVE_MP_ARTILLERY_TYPE";
+                        tooltip = "$STR_ALIVE_MIL_ARTILLERY_TYPE_DEFAULT_COMMENT";
+                        defaultValue = """""";
+                        class Values
+                        {
+                            class Any    { name = "Any (self-propelled first)"; value = "";       default = 1; };
+                            class Mortar { name = "Mortars";                    value = "MORTAR"; };
+                            class Towed  { name = "Towed guns";                 value = "TOWED";  };
+                            class SP     { name = "Self-propelled";             value = "SP";     };
+                        };
+                };
                 class HDR_SAFETY : ALiVE_ModuleSubTitle { property = "ALiVE_mil_artillery_HDR_SAFETY"; displayName = "SAFETY AND PERFORMANCE"; };
                 class dangerClose : Combo
                 {
