@@ -146,6 +146,38 @@ class CfgVehicles
                         };
                         // ---- Reinforcement Types --------------------------------------------
                         class HDR_REINF : ALiVE_ModuleSubTitle { property = "ALiVE_mil_logistics_HDR_REINF"; displayName = "BATTLEFIELD CASUALTY REPLACEMENTS"; };
+                        // When to ask, from the AI Commander (#1155). "" is "not set here": an older mission has no value saved
+                        // for these, and its commanders keep using their own setting (fnc_OPCOM.sqf)
+                        class reinforceThreshold : Combo
+                        {
+                                property = "ALiVE_mil_logistics_reinforceThreshold";
+                                displayName = "$STR_ALIVE_ML_REINF_THRESHOLD";
+                                tooltip = "$STR_ALIVE_ML_REINF_THRESHOLD_COMMENT";
+                                defaultValue = """""";
+                                class Values
+                                {
+                                    class Default      { name = "Default (75%)";      value = "";     default = 1; };
+                                    class Aggressive   { name = "Aggressive (90%)";   value = "0.9";  };
+                                    class Moderate     { name = "Moderate (75%)";     value = "0.75"; };
+                                    class Conservative { name = "Conservative (50%)"; value = "0.5";  };
+                                };
+                                ALiVE_showWhen[] = {{"reinforceThresholdTyped", "empty"}};
+                                ALiVE_showStyle = "dim";
+                        };
+                        class reinforceThresholdTyped : Edit { property = "ALiVE_mil_logistics_reinforceThresholdTyped"; displayName = "$STR_ALIVE_ML_REINF_THRESHOLD_TYPED"; tooltip = "$STR_ALIVE_ML_REINF_THRESHOLD_TYPED_COMMENT"; defaultValue = """"""; };
+                        class reinforceMatchEnemy : Combo
+                        {
+                                property = "ALiVE_mil_logistics_reinforceMatchEnemy";
+                                displayName = "$STR_ALIVE_ML_REINF_MATCH_ENEMY";
+                                tooltip = "$STR_ALIVE_ML_REINF_MATCH_ENEMY_COMMENT";
+                                defaultValue = """""";
+                                class Values
+                                {
+                                        class Default { name = "Default (No)"; value = "";      default = 1; };
+                                        class No      { name = "No";           value = "false"; };
+                                        class Yes     { name = "Yes";          value = "true";  };
+                                };
+                        };
                         class allowInfantryReinforcement : Combo
                         {
                                 property = "ALiVE_mil_logistics_allowInfantryReinforcement";

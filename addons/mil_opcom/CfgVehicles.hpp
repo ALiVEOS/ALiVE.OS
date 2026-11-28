@@ -6,7 +6,7 @@ class CfgVehicles {
     };
     class ModuleAliveBase : Module_F
     {
-        class AttributesBase : AttributesBase { class ALiVE_ModuleSubTitle; class ALiVE_HiddenAttribute; };
+        class AttributesBase : AttributesBase { class ALiVE_ModuleSubTitle; class ALiVE_HiddenAttribute; class ALiVE_MovedAttribute; };
         class ModuleDescription;
     };
         class ADDON : ModuleAliveBase
@@ -598,34 +598,28 @@ class CfgVehicles {
 
                         // ---- Reinforcements: any commander but an Asymmetric one ---------
                         class HDR_REINFORCE : ALiVE_ModuleSubTitle { property = "ALiVE_mil_opcom_HDR_REINFORCE"; displayName = "TACTICS - CASUALTY REPLACEMENTS"; ALiVE_showWhen[] = {{"controltype", "not", "asymmetric"}}; };
-                        class reinforcements : Combo
+                        // Moved to Military Logistics (#1155): kept hidden so a value saved in an older mission is still set on
+                        // the logic, and the commander falls back to it when its Mil Log leaves the setting at its default
+                        class reinforcements : ALiVE_MovedAttribute
                         {
-                                property = "ALiVE_mil_opcom_reinforcements";
-                                displayName = "$STR_ALIVE_OPCOM_REINFORCEMENTS";
-                                tooltip = "$STR_ALIVE_OPCOM_REINFORCEMENTS_COMMENT";
+                                property     = "ALiVE_mil_opcom_reinforcements";
+                                typeName     = "STRING";
+                                expression   = "_this setVariable ['reinforcements', _value];";
                                 defaultValue = """0.75""";
-                                class Values
-                                {
-                                    class Aggressive   { name = "Aggressive (90%)";   value = "0.9";  };
-                                    class Moderate     { name = "Moderate (75%)";     value = "0.75"; default = 1; };
-                                    class Conservative { name = "Conservative (50%)"; value = "0.5";  };
-                                };
-                                ALiVE_showWhen[] = {{"reinforcementsTyped", "empty"}};
-                                ALiVE_showStyle = "dim";
                         };
-                        class reinforcementsTyped : Edit { property = "ALiVE_mil_opcom_reinforcementsTyped"; displayName = "$STR_ALIVE_OPCOM_REINFORCEMENTS_TYPED"; tooltip = "$STR_ALIVE_OPCOM_REINFORCEMENTS_TYPED_COMMENT"; defaultValue = """"""; };
-                        // Reinforcements Match the Enemy (TheBigDog90 on Discord, 26 Oct): half of each request follows what was seen
-                        class reinforceMatchEnemy : Combo
+                        class reinforcementsTyped : ALiVE_MovedAttribute
                         {
-                                property = "ALiVE_mil_opcom_reinforceMatchEnemy";
-                                displayName = "$STR_ALIVE_OPCOM_REINFORCE_MATCH_ENEMY";
-                                tooltip = "$STR_ALIVE_OPCOM_REINFORCE_MATCH_ENEMY_COMMENT";
+                                property     = "ALiVE_mil_opcom_reinforcementsTyped";
+                                typeName     = "STRING";
+                                expression   = "_this setVariable ['reinforcementsTyped', _value];";
+                                defaultValue = """""";
+                        };
+                        class reinforceMatchEnemy : ALiVE_MovedAttribute
+                        {
+                                property     = "ALiVE_mil_opcom_reinforceMatchEnemy";
+                                typeName     = "STRING";
+                                expression   = "_this setVariable ['reinforceMatchEnemy', _value];";
                                 defaultValue = """false""";
-                                class Values
-                                {
-                                        class No  { name = "No";  value = "false"; };
-                                        class Yes { name = "Yes"; value = "true"; };
-                                };
                         };
                         class HDR_REPORTING : ALiVE_ModuleSubTitle { property = "ALiVE_mil_opcom_HDR_REPORTING"; displayName = "INTEL & REPORTING"; };
                         class intelchance : Combo

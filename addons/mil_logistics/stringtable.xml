@@ -80,6 +80,36 @@
     <Portuguese>Ativa a persistência via banco de dados externo para a logística militar</Portuguese>
     <Russian>Включает сохранение через внешнюю БД для военной логистики</Russian>
 </Key>
+<Key ID="STR_ALIVE_ML_REINF_THRESHOLD">
+    <English>Reinforcement Request Threshold:</English>
+    <Chinese>增援請求閾值：</Chinese>
+    <Chinesesimp>增援请求阈值：</Chinesesimp>
+    <Spanish>Umbral de petición de refuerzos:</Spanish>
+    <French>Seuil de demande de renforts:</French>
+    <Portuguese>Limite de pedido de reforços:</Portuguese>
+    <Russian>Порог запроса подкреплений:</Russian>
+</Key>
+<Key ID="STR_ALIVE_ML_REINF_THRESHOLD_COMMENT">
+    <English>Used by the AI Commanders synced to this module. Sets the force strength threshold at which the AI Commander requests reinforcements. Aggressive (90%) = requests early, while still near full strength. Moderate (75%) = requests when noticeably weakened. Conservative (50%) = only requests when heavily depleted. Not used by an Insurgency (Asymmetric) commander. Default (75%) keeps the setting a commander has from an older mission, or else 75%.</English>
+    <Chinese>由與此模組同步的 AI 指揮官使用。設定 AI 指揮官請求增援的兵力閾值。激進 (90%) = 早期請求，仍接近滿編時即請求。適中 (75%) = 明顯削弱時請求。保守 (50%) = 僅在嚴重損耗時請求。不對稱型指揮官不使用此設定。預設 (75%) 沿用指揮官在舊任務中的設定，否則為 75%。</Chinese>
+    <Chinesesimp>由与此模块同步的AI指挥官使用。设置AI指挥官请求增援的兵力阈值。激进(90%)=较早请求，接近满编时即请求。适中(75%)=明显削弱时请求。保守(50%)=仅在严重损耗时请求。叛乱（非对称）型指挥官不使用此设置。默认(75%)沿用指挥官在旧任务中的设置，否则为75%。</Chinesesimp>
+    <Spanish>Lo usan los Comandantes IA sincronizados con este módulo. Establece el umbral de fuerza con el que el Comandante IA solicita refuerzos. Agresivo (90%) = solicita pronto, aún cerca de la dotación completa. Moderado (75%) = solicita al estar notablemente debilitado. Conservador (50%) = solo solicita al estar muy mermado. Un comandante de Insurgencia (Asimétrico) no lo usa. Predeterminado (75%) mantiene el ajuste que un comandante tenga de una misión anterior, o si no 75%.</Spanish>
+    <French>Utilisé par les Commandants IA synchronisés avec ce module. Définit le seuil de force auquel le Commandant IA demande des renforts. Agressif (90 %) = demande tôt, encore proche de la pleine force. Modéré (75 %) = demande lorsqu'il est notablement affaibli. Conservateur (50 %) = ne demande que lorsqu'il est fortement réduit. Non utilisé par un commandant en Insurrection (Asymétrique). Par défaut (75%) garde le réglage qu'un commandant a dans une mission plus ancienne, sinon 75%.</French>
+    <Portuguese>Usado pelos Comandantes IA sincronizados com este módulo. Define o limite de força no qual o Comandante IA solicita reforços. Agressivo (90%) = solicita cedo, ainda perto da força total. Moderado (75%) = solicita quando notavelmente enfraquecido. Conservador (50%) = só solicita quando muito reduzido. Não é usado por um comandante de Insurgência (Assimétrico). Padrão (75%) mantém a configuração que um comandante tenha de uma missão anterior, ou então 75%.</Portuguese>
+    <Russian>Используется ИИ-командирами, синхронизированными с этим модулем. Задаёт порог силы, при котором ИИ-командир запрашивает подкрепления. Агрессивно (90%) = запрашивает рано, ещё при почти полной силе. Умеренно (75%) = запрашивает при заметном ослаблении. Консервативно (50%) = запрашивает только при сильном истощении. Командир в режиме «Повстанцы (асимметричный)» этот параметр не использует. «По умолчанию (75%)» сохраняет настройку командира из старой миссии, иначе 75%.</Russian>
+</Key>
+<Key ID="STR_ALIVE_ML_REINF_THRESHOLD_TYPED">
+    <English>Reinforcements, exact (%):</English>
+</Key>
+<Key ID="STR_ALIVE_ML_REINF_MATCH_ENEMY">
+    <English>Reinforcements Match the Enemy</English>
+</Key>
+<Key ID="STR_ALIVE_ML_REINF_THRESHOLD_TYPED_COMMENT">
+    <English>Used by the AI Commanders synced to this module. Type the force strength, 0 to 100, at which the AI Commander asks for reinforcements, to use instead of the setting above. Leave it empty to use the setting above. 1 or less is read as a fraction (0.8 is 80%).</English>
+</Key>
+<Key ID="STR_ALIVE_ML_REINF_MATCH_ENEMY_COMMENT">
+    <English>Used by the AI Commanders synced to this module. Any commander that doesn't start the mission as Insurgency (Asymmetric). No (the default) replaces losses type for type: lose three tanks and it asks for three tanks. Yes shapes each request around what this commander's units have seen of the enemy in the last 30 minutes. Half still replaces its own losses and the other half follows the enemy mix, so a commander facing tanks asks for armour even if it only lost infantry. It can ask for a type it didn't start with, as long as its faction has groups of that type and Military Logistics is allowed to send them. It never asks for more groups than it has lost, nor more than it is short of its starting strength. With nothing seen it replaces losses as before. Aircraft are left to the Military Air Component Commander, and landing from a ship is not affected.</English>
+</Key>
 <Key ID="STR_ALIVE_ML_TYPE">
     <English>Reinforcements Insertion Location:</English>
     <Chinese>增援投入地點：</Chinese>

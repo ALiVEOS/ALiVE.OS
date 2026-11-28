@@ -2243,6 +2243,13 @@ class Cfg3DEN
             class HScrollbar { height = 0; };
             class controls {};
         };
+        // A setting that moved to another module (#1155): hidden like the one above, but it hands back the value it
+        // was opened with, so pressing OK on the old module's attributes keeps what an older mission saved there
+        // rather than leaving it to the editor's empty save. main/fnc_edenMoveSettings.sqf moves it on.
+        class ALiVE_MovedAttribute: ALiVE_HiddenAttribute {
+            attributeLoad = "_this setVariable ['ALiVE_movedValue', _value]";
+            attributeSave = "_this getVariable ['ALiVE_movedValue', '']";
+        };
     };
     // Configuration of all objects
     class Object
@@ -2326,6 +2333,10 @@ class CfgVehicles {
             {
                 control = "ALiVE_HiddenAttribute";
                 defaultValue = "''";
+            };
+            class ALiVE_MovedAttribute : ALiVE_HiddenAttribute
+            {
+                control = "ALiVE_MovedAttribute";
             };
             class ALiVE_EditMulti3 : Default
             {

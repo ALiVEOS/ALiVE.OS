@@ -296,6 +296,27 @@ switch (_operation) do {
         // Reinforcements Match the Enemy (TheBigDog90 on Discord, 26 Oct): off by default, and never for an Asymmetric
         // commander, which has no reinforcement request
         private _reinforceMatchEnemy = ((toLower format ["%1", _logic getVariable ["reinforceMatchEnemy", "false"]]) in ["true", "1"]) && {_type != "asymmetric"};
+        // These three are Military Logistics settings now (#1155). A Mil Log synced to this commander that sets
+        // them wins; one left at Default ("") keeps what this commander has, which in an older mission is the value
+        // saved on it before the move (the hidden attributes in CfgVehicles.hpp), else the defaults above
+        private _thrFrom = "this commander";
+        private _matchSet = false;
+        {
+            private _mlTyped = format ["%1", _x getVariable ["reinforceThresholdTyped", ""]];
+            private _mlThr = format ["%1", _x getVariable ["reinforceThreshold", ""]];
+            if (_thrFrom == "this commander") then {
+                if (_mlTyped != "") then {
+                    _reinforcements = parseNumber _mlTyped; if (_reinforcements > 1) then { _reinforcements = _reinforcements / 100 };
+                    _thrFrom = "Military Logistics (typed)";
+                } else {
+                    if (_mlThr != "") then { _reinforcements = parseNumber _mlThr; _thrFrom = "Military Logistics" };
+                };
+            };
+            // Default ("") leaves this commander's own; No ("false") and Yes ("true") set it, the first Mil Log that does
+            private _mlMatch = toLower format ["%1", _x getVariable ["reinforceMatchEnemy", ""]];
+            if (!_matchSet && {_mlMatch in ["true", "1", "false", "0"]}) then { _reinforceMatchEnemy = (_mlMatch in ["true", "1"]) && {_type != "asymmetric"}; _matchSet = true };
+        } forEach ((synchronizedObjects _logic) select { typeOf _x == "ALiVE_mil_logistics" });
+        ["OPCOM (%1) reinforcement request threshold %2 (from %3), match the enemy %4", _type, _reinforcements, _thrFrom, _reinforceMatchEnemy] call ALiVE_fnc_dump;
         private _roadblocks = (parseNumber format ["%1", _logic getvariable ["roadblocks",1]]) > 0;
         // Terrain Tie-break (16 Nov 2026): among objectives of equal priority, high ground and road junctions come first
         private _terrainPriority = ((toLower format ["%1", _logic getVariable ["terrainPriority", "false"]]) in ["true", "1"]) && {_type != "asymmetric"};

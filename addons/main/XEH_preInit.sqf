@@ -268,6 +268,21 @@ if (is3DEN) then {
     // all, silently.
     ALIVE_fnc_edenApplyGarrisonList = compile preprocessFileLineNumbers "\x\alive\addons\sys_classpicker\fnc_edenApplyGarrisonList.sqf";
 
+    // Settings that moved to another module (#1155): an older mission's values are copied to where the setting
+    // lives now when it is opened. preInit runs again on each mission load here, so this spawn does too; once
+    // moved, nothing is left to move. Waits for the editor and the mission's entities, never in a preview.
+    ALIVE_fnc_edenMoveSettings = compile preprocessFileLineNumbers "\x\alive\addons\main\fnc_edenMoveSettings.sqf";
+    [] spawn {
+        waitUntil { uiSleep 1; is3DEN && {worldName != ""} && {!is3DENPreview} && {!isNull (findDisplay 313)} };
+        uiSleep 2;
+        if (!is3DENPreview) then { [] call ALIVE_fnc_edenMoveSettings };
+    };
+    // and on a mission opened from inside the editor, in case preInit does not run again for it; a second run
+    // finds nothing left to move
+    add3DENEventHandler ["OnMissionLoad", {
+        [] spawn { uiSleep 2; if (!isNil "ALIVE_fnc_edenMoveSettings" && {!is3DENPreview}) then { [] call ALIVE_fnc_edenMoveSettings } };
+    }];
+
     // The faction classes entry in the editor's right click menu, for the same
     // reason. It has been in the menu for years reaching a function that is not
     // defined while the editor is open, so clicking it has been doing nothing.
