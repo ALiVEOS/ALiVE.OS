@@ -81,13 +81,13 @@
     <Russian>Включает сохранение через внешнюю БД для военной логистики</Russian>
 </Key>
 <Key ID="STR_ALIVE_ML_TYPE">
-    <English>Reinforcement Type:</English>
-    <Chinese>增援類型：</Chinese>
-    <Chinesesimp>增援类型：</Chinesesimp>
-    <Spanish>Tipo de refuerzo:</Spanish>
-    <French>Type de renfort:</French>
-    <Portuguese>Tipo de reforço:</Portuguese>
-    <Russian>Тип подкреплений:</Russian>
+    <English>Reinforcements Insertion Location:</English>
+    <Chinese>增援投入地點：</Chinese>
+    <Chinesesimp>增援投入地点：</Chinesesimp>
+    <Spanish>Lugar de inserción de refuerzos:</Spanish>
+    <French>Lieu d'insertion des renforts:</French>
+    <Portuguese>Local de inserção de reforços:</Portuguese>
+    <Russian>Место ввода подкреплений:</Russian>
 </Key>
 <Key ID="STR_ALIVE_ML_TYPE_COMMENT">
     <English>Selects the logistics insertion strategy. Dynamic falls back to lower-priority objectives if the preferred one is lost or contested. Static only ever selects the closest objective as the insertion point.</English>

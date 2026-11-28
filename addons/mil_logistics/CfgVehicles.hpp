@@ -145,7 +145,7 @@ class CfgVehicles
                                 };
                         };
                         // ---- Reinforcement Types --------------------------------------------
-                        class HDR_REINF : ALiVE_ModuleSubTitle { property = "ALiVE_mil_logistics_HDR_REINF"; displayName = "REINFORCEMENT TYPES"; };
+                        class HDR_REINF : ALiVE_ModuleSubTitle { property = "ALiVE_mil_logistics_HDR_REINF"; displayName = "BATTLEFIELD CASUALTY REPLACEMENTS"; };
                         class allowInfantryReinforcement : Combo
                         {
                                 property = "ALiVE_mil_logistics_allowInfantryReinforcement";
