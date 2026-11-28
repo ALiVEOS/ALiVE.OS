@@ -173,9 +173,9 @@ switch (_operation) do {
             // FOB types (NeisAEL on Discord, 20 Oct): a FOB Types module synced to this one. None
             // synced and every FOB is the plain FOB it always was.
             private _typeMods = (synchronizedObjects _logic) select { (typeOf _x) == "ALiVE_sup_fob_types" };
-            if (count _typeMods > 1) then { ["ALiVE Player FOBs - %1 FOB Types modules are synced to Player FOBs; only the first is used", count _typeMods] call ALiVE_fnc_dumpR };
+            if (count _typeMods > 1) then { ["ALiVE Player FOBs - %1 Player FOBs (Types) modules are synced to Player FOBs; only the first is used", count _typeMods] call ALiVE_fnc_dumpR };
             {
-                if !(_x in _typeMods) then { ["ALiVE Player FOBs - a FOB Types module isn't synced to Player FOBs, so it does nothing"] call ALiVE_fnc_dumpR };
+                if !(_x in _typeMods) then { ["ALiVE Player FOBs - a Player FOBs (Types) module isn't synced to Player FOBs, so it does nothing"] call ALiVE_fnc_dumpR };
             } forEach (allMissionObjects "ALiVE_sup_fob_types");
             _logic setVariable ["ALiVE_FOB_typesModule", _typeMods param [0, objNull]];
             [_logic, "typesParse"] call MAINCLASS;

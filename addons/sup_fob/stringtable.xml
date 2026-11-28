@@ -1061,13 +1061,13 @@
             </Key>
 <!-- AI-translated; native-speaker review welcome -->
             <Key ID="STR_ALIVE_FOB_TYPES">
-                <English>FOB Types</English>
-                <Chinesesimp>FOB 类型</Chinesesimp>
-                <Chinese>FOB 類型</Chinese>
-                <Spanish>Tipos de FOB</Spanish>
-                <French>Types de FOB</French>
-                <Portuguese>Tipos de FOB</Portuguese>
-                <Russian>Типы FOB</Russian>
+                <English>Player FOBs (Types)</English>
+                <Chinesesimp>玩家 FOB（类型）</Chinesesimp>
+                <Chinese>玩家 FOB（類型）</Chinese>
+                <Spanish>FOB de jugadores (Tipos)</Spanish>
+                <French>FOB des joueurs (Types)</French>
+                <Portuguese>FOBs do jogador (Tipos)</Portuguese>
+                <Russian>FOB игроков (Типы)</Russian>
             </Key>
             <Key ID="STR_ALIVE_FOB_TYPES_COMMENT">
                 <English>Gives a FOB kit a choice of types, such as a fire base or a patrol base, each with its own headquarters buildings, build list, map marker, limit, cost and who may deploy it.</English>
