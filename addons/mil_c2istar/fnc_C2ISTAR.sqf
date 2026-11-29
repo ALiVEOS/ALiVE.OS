@@ -2021,7 +2021,7 @@ switch(_operation) do {
                 };
                 if (_positions isEqualTo []) exitWith {
                     ((format [switch (_outcome) do {
-                        case "asked": { "%1 has already told you what he knows." };
+                        case "asked": { "%1 has already told you what they know." };
                         case "talked": { "%1 talked, but knows of no enemy near there." };
                         default { "%1 won't tell you anything." };
                     }, _name]) + _toldLine) call _fnc_tell

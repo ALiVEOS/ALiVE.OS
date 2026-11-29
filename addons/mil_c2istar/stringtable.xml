@@ -2828,13 +2828,13 @@
     <Russian>Он задумывается...</Russian>
 </Key>
 <Key ID="STR_ALIVE_C2ISTAR_SI_HEADED_WAIT">
-    <English>He checks with his squad leader...</English>
-    <Chinesesimp>他向班长确认……</Chinesesimp>
-    <Chinese>他向班長確認……</Chinese>
+    <English>They check with their squad leader...</English>
+    <Chinesesimp>正在向班长确认……</Chinesesimp>
+    <Chinese>正在向班長確認……</Chinese>
     <Spanish>Lo consulta con su jefe de escuadra...</Spanish>
-    <French>Il vérifie auprès de son chef de groupe...</French>
-    <Portuguese>Ele confere com o líder do esquadrão...</Portuguese>
-    <Russian>Он уточняет у командира отделения...</Russian>
+    <French>Vérification auprès du chef de groupe...</French>
+    <Portuguese>Confere com o líder do esquadrão...</Portuguese>
+    <Russian>Уточняет у командира отделения...</Russian>
 </Key>
 <Key ID="STR_ALIVE_C2ISTAR_SI_MARK_ENEMY">
     <English>Enemy %1 (seen)</English>
