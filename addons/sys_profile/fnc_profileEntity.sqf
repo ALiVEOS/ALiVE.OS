@@ -1402,6 +1402,10 @@ switch(_operation) do {
             // without its flag and turns off attacking on its own, and spawning the units can give it that moment (NUC 20 Nov,
             // 7 of 42 groups); the guard runs again once the units are in, for their own flags
             ["guard", [_group]] call ALiVE_fnc_modConflicts;
+            // the callsign it had when it was profiled (#1166); a group ALiVE made itself has none and keeps the one
+            // the game gives it
+            private _groupID = [_logic, "groupID", ""] call ALIVE_fnc_hashGet;
+            if (_groupID isEqualType "" && {_groupID != ""}) then { _group setGroupIdGlobal [_groupID] };
 
             // determine a suitable spawn position
             [_logic] call ALIVE_fnc_profileGetGoodSpawnPosition;

@@ -296,6 +296,9 @@ if(_debug) then {
             [_profileEntity, "isPlayer", false] call ALIVE_fnc_profileEntity;
             [_profileEntity, "isSPE", false] call ALIVE_fnc_profileEntity;
             [_profileEntity, "aiBehaviour", "SAFE"] call ALIVE_fnc_profileEntity;
+            // the group's callsign, given back each time it spawns (#1166): an Eden group's "Alpha 2-1" or "Hammer"
+            // was lost once ALiVE had profiled it
+            [_profileEntity, "groupID", groupId _group] call ALIVE_fnc_hashSet;
 
             _initCommand = _leader getVariable ["addCommand",[]];
             if(count _initCommand > 0) then {

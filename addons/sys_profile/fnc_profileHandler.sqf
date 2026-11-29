@@ -1179,7 +1179,7 @@ switch(_operation) do {
                         "busy",
                         "busyReason",
                         "companyID",
-                        "groupID",
+                        // "groupID" is saved: the callsign it is given back on load (#1166)
                         "waypoints",
                         "waypointsCompleted",
                         "units",
@@ -1601,7 +1601,7 @@ switch(_operation) do {
                         if (_x in (_profile select 1)) then {
                             [_profileEntity, _x, [_profile, _x] call ALIVE_fnc_hashGet] call ALIVE_fnc_hashSet;
                         };
-                    } forEach ["_rev", "_id", "hasSimulated", "despawnPosition", "isSPE", "aiBehaviour", "waypoints", "waypointsCompleted", "pathfindingProcedure"];
+                    } forEach ["_rev", "_id", "hasSimulated", "despawnPosition", "isSPE", "aiBehaviour", "waypoints", "waypointsCompleted", "pathfindingProcedure", "groupID"];
 
                     // A group the War Room moved, stopped or locked stays held from its commander after a load.
                     // "busy" is not saved, as most holds are rebuilt by the code that made them, so the War Room's
