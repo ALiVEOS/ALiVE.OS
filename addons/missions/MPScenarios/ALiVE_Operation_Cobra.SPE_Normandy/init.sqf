@@ -11,6 +11,21 @@
 // ====================================================================================
 */
 
+// The editor's guns, crates and wire settle against each other on the first frame, and that knock wrecked
+// MG34 tripods, mortar crates and wire before anyone joined. They take no damage for the first 10 seconds. The wait
+// is saved with the game, so a loaded save turns damage back on at once.
+if (isServer) then {
+    // only objects nobody rides in: no unit, no vehicle, and no gun with a crew in it
+    private _settling = allMissionObjects "All" select {
+        (!(_x isKindOf "AllVehicles") || {_x isKindOf "StaticWeapon" && {crew _x isEqualTo []}}) && {!(_x isKindOf "Logic")} && {isDamageAllowed _x}
+    };
+    { _x allowDamage false } forEach _settling;
+    _settling spawn {
+        waitUntil { sleep 1; time > 10 };
+        { if (!isNull _x) then { _x allowDamage true } } forEach _this;
+    };
+};
+
 // Initialize SPE Function to draw frontline on map
 [
   call compile preprocessFileLineNumbers "scripts\frontline_data.sqf"
