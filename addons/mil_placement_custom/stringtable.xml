@@ -400,4 +400,14 @@
     <Chinesesimp>C2ISTAR军事进攻/军事防御任务</Chinesesimp>
     <Spanish>Tareas C2ISTAR MilAssault/MilDefend</Spanish>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_CMP_FIELDWORK_USE_COMMENT">
+    <English>Garrison seats this module's garrisons, reserves included, in the trenches, bunkers and similar fieldworks the terrain's index lists, before ordinary buildings, so they spread along the defences. Fieldworks you place in the editor count too. Ignore (the default) leaves garrisons as before. Needs an ALiVE 3 index (v3.1 or later) for the map.</English>
+    <Chinese>「駐防」讓本模組的駐防部隊(含預備隊)優先進駐地形索引列出的戰壕、碉堡等野戰工事,其次才是一般建築,使其沿防線分布。在編輯器中放置的野戰工事同樣計入。「忽略」(預設)維持原狀。需要該地圖的 ALiVE 3 索引(v3.1 或更新版)。</Chinese>
+    <Chinesesimp>“驻防”让本模块的驻防部队(含预备队)优先进驻地形索引列出的战壕、碉堡等野战工事,其次才是普通建筑,使其沿防线分布。在编辑器中放置的野战工事同样计入。“忽略”(默认)保持原样。需要该地图的 ALiVE 3 索引(v3.1 或更新版)。</Chinesesimp>
+    <Spanish>Guarnición coloca las guarniciones de este módulo, reservas incluidas, en las trincheras, búnkeres y fortificaciones similares que lista el índice del terreno, antes que en los edificios normales, para que se repartan por las defensas. También cuentan las fortificaciones colocadas en el editor. Ignorar (predeterminado) deja las guarniciones como antes. Requiere un índice ALiVE 3 (v3.1 o posterior) del mapa.</Spanish>
+    <French>Garnison place les garnisons de ce module, réserves comprises, dans les tranchées, bunkers et fortifications de campagne que liste l'index du terrain, avant les bâtiments ordinaires, afin qu'elles se répartissent le long des défenses. Les fortifications placées dans l'éditeur comptent aussi. Ignorer (par défaut) laisse les garnisons comme avant. Nécessite un index ALiVE 3 (v3.1 ou plus récent) de la carte.</French>
+    <Portuguese>Guarnição coloca as guarnições deste módulo, reservas incluídas, nas trincheiras, bunkers e fortificações semelhantes listadas no índice do terreno, antes dos edifícios comuns, para que se espalhem pelas defesas. Fortificações colocadas no editor também contam. Ignorar (padrão) deixa as guarnições como antes. Requer um índice ALiVE 3 (v3.1 ou posterior) do mapa.</Portuguese>
+    <Russian>«Гарнизон» размещает гарнизоны этого модуля, включая резервы, в окопах, бункерах и похожих полевых укреплениях из индекса местности раньше обычных зданий, чтобы они распределялись по линии обороны. Укрепления, расставленные в редакторе, тоже учитываются. «Игнорировать» (по умолчанию) оставляет гарнизоны как раньше. Нужен индекс ALiVE 3 (v3.1 или новее) для карты.</Russian>
+</Key>
 </Container></Package></Project>

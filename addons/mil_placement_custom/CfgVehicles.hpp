@@ -123,6 +123,19 @@ class CfgVehicles {
                                 };
                                 ALiVE_showWhen[] = {{"guardPatrolPercentage", ">", 0}};
                         };
+                        // Fieldworks (#1155 follow-up): the trenches and bunkers the terrain's index lists, as on Military Placement
+                        class fieldworkUse : Combo
+                        {
+                                property = "ALiVE_mil_placement_custom_fieldworkUse";
+                                displayName = "$STR_ALIVE_MP_FIELDWORK_USE";
+                                tooltip = "$STR_ALIVE_CMP_FIELDWORK_USE_COMMENT";
+                                defaultValue = """IGNORE""";
+                                class Values
+                                {
+                                    class Ignore { name = "$STR_ALIVE_MP_FIELDWORK_USE_IGNORE"; value = "IGNORE"; default = 1; };
+                                    class Garrison { name = "$STR_ALIVE_MP_FIELDWORK_USE_GARRISON"; value = "GARRISON"; };
+                                };
+                        };
                         class garrisonCompositions : Combo { property = "ALiVE_mil_placement_custom_garrisonCompositions"; displayName = "$STR_ALIVE_CMP_GARRISON_COMPOSITIONS"; tooltip = "$STR_ALIVE_CMP_GARRISON_COMPOSITIONS_COMMENT"; defaultValue = """true"""; class Values { class Yes{name="Yes";value="true";default=1;}; class No{name="No";value="false";}; }; };
 
                         // ---- Readiness and reserves --------------------------------------

@@ -227,6 +227,9 @@ switch(_operation) do {
     case "preferredGarrisonPositions": {
         _result = [_logic,_operation,_args,""] call ALIVE_fnc_OOsimpleOperation;
     };
+    case "fieldworkUse": {
+        _result = [_logic,_operation,_args,"IGNORE"] call ALIVE_fnc_OOsimpleOperation;
+    };
     case "garrisonPatrolSpeed": {
         _result = [_logic,_operation,_args,"LIMITED"] call ALIVE_fnc_OOsimpleOperation;
     };
@@ -1332,6 +1335,14 @@ switch(_operation) do {
             private _preferredGarrisonPositions = [_logic, "preferredGarrisonPositions"] call MAINCLASS;
             if (isNil "_preferredGarrisonPositions" || {!(_preferredGarrisonPositions isEqualType "")}) then { _preferredGarrisonPositions = "" };
             private _garrisonPatrolSpeed = toUpper ([_logic, "garrisonPatrolSpeed"] call MAINCLASS);
+            // Fieldworks set to Garrison: this module's garrisons, reserves included, take the trenches and bunkers the
+            // terrain's index lists before ordinary buildings, as Military Placement's do (read by ALIVE_fnc_garrison, slot 12)
+            private _fwGarrison = (toUpper ([_logic, "fieldworkUse"] call MAINCLASS)) == "GARRISON";
+            if (_fwGarrison && {(missionNamespace getVariable ["ALIVE_militaryFieldworkBuildingTypes", []]) isEqualTo []}) then {
+                ["CMP %1 - Fieldworks set to Garrison, but the %2 index lists none (only an ALiVE 3 index, v3.1 or later, does): carrying on without them", _faction, worldName] call ALiVE_fnc_dump;
+                _fwGarrison = false;
+            };
+            _logic setVariable ["ALiVE_fieldworkGarrison", _fwGarrison];
             private _guardDistance = parseNumber([_logic, "size"] call MAINCLASS);
 
             // Position and create groups
@@ -1438,7 +1449,7 @@ switch(_operation) do {
                             // Garrison & Patrols instead of the static garrison.
                             {
                                 if (([_x,"type"] call ALiVE_fnc_HashGet) == "entity") then {
-                                    [_x, "setActiveCommand", ["ALIVE_fnc_garrison","spawn",[_thisRadius,"true",_thisSearchCentre,"",_guardProbabilityCount, _guardPatrolPercentage, _garrisonPatrolBehaviour, _garrisonPatrolSpeed, _preferredGarrisonPositions, true, _thisObjectiveSize]]] call ALIVE_fnc_profileEntity;
+                                    [_x, "setActiveCommand", ["ALIVE_fnc_garrison","spawn",[_thisRadius,"true",_thisSearchCentre,"",_guardProbabilityCount, _guardPatrolPercentage, _garrisonPatrolBehaviour, _garrisonPatrolSpeed, _preferredGarrisonPositions, true, _thisObjectiveSize, true, _logic getVariable ["ALiVE_fieldworkGarrison", false]]]] call ALIVE_fnc_profileEntity;
                                     if (_pinStationary) then {
                                         // composition garrisons hold their posts -
                                         // the same pin roadblock guards use
@@ -1657,7 +1668,7 @@ switch(_operation) do {
                                 // built, because the command now carries it.
                                 private _garrisonAnchor = if (_garrisonCompositions && {_compositionSpawned}) then { _compositionSafePos } else { position _logic };
                                 private _garrisonAnchorSize = if (_garrisonCompositions && {_compositionSpawned}) then { _compositionEnvelope } else { _size };
-                                _radius = [_guardRadius,"true",_garrisonAnchor,"",_guardProbabilityCount, _guardPatrolPercentage, _garrisonPatrolBehaviour, _garrisonPatrolSpeed, _preferredGarrisonPositions, true, _garrisonAnchorSize];
+                                _radius = [_guardRadius,"true",_garrisonAnchor,"",_guardProbabilityCount, _guardPatrolPercentage, _garrisonPatrolBehaviour, _garrisonPatrolSpeed, _preferredGarrisonPositions, true, _garrisonAnchorSize, true, _logic getVariable ["ALiVE_fieldworkGarrison", false]];
                                 _position = [_garrisonAnchor, 30] call CBA_fnc_RandPos;
                             } else {
                                 _command = "ALIVE_fnc_ambientMovement";
@@ -1916,7 +1927,7 @@ switch(_operation) do {
                     };
                     {
                         if (([_x,"type"] call ALiVE_fnc_HashGet) == "entity") then {
-                            [_x, "setActiveCommand", ["ALIVE_fnc_garrison","spawn",[_thisRadius,"true",_thisSearchCentre,"",_guardProbabilityCount, _guardPatrolPercentage, _garrisonPatrolBehaviour, _garrisonPatrolSpeed, _preferredGarrisonPositions, true, _thisObjectiveSize]]] call ALIVE_fnc_profileEntity;
+                            [_x, "setActiveCommand", ["ALIVE_fnc_garrison","spawn",[_thisRadius,"true",_thisSearchCentre,"",_guardProbabilityCount, _guardPatrolPercentage, _garrisonPatrolBehaviour, _garrisonPatrolSpeed, _preferredGarrisonPositions, true, _thisObjectiveSize, true, _logic getVariable ["ALiVE_fieldworkGarrison", false]]]] call ALIVE_fnc_profileEntity;
                             if (_pinStationary) then {
                                 // composition garrisons hold their posts - the
                                 // same pin roadblock guards use
