@@ -61,10 +61,11 @@ if (isNil "_fromModules") then {
 if (_fromModules call _fnc_listed) exitWith { true };
 
 // callers hit this in monitor loops and config sweeps - cache per class
-if (isNil "ALIVE_isArtilleryCache") then {
-    ALIVE_isArtilleryCache = [] call ALIVE_fnc_hashCreate;
-};
-private _cached = [ALIVE_isArtilleryCache, _class] call ALIVE_fnc_hashGet;
+// A native hashmap, not an ALiVE hash: an ALiVE hash adds a key and its value in two steps, and a scheduled
+// script suspended between them let the next class read its neighbour's answer (SOG mortars typed "",
+// machine guns counted as artillery). A hashmap sets both at once.
+if (isNil "ALIVE_isArtilleryCache" || {!(ALIVE_isArtilleryCache isEqualType createHashMap)}) then { ALIVE_isArtilleryCache = createHashMap };
+private _cached = ALIVE_isArtilleryCache get _class;
 if (!isNil "_cached") exitWith { _cached };
 
 private _result = false;
@@ -111,6 +112,6 @@ if (_class iskindOf "LandVehicle" && {_hasArtyScanner > 0}) then {
     };
 };
 
-[ALIVE_isArtilleryCache, _class, _result] call ALIVE_fnc_hashSet;
+ALIVE_isArtilleryCache set [_class, _result];
 
 _result

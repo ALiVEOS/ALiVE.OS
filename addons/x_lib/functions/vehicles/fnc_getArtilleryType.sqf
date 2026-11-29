@@ -32,8 +32,11 @@ Jman
 private _class = _this select 0;
 if (_class isEqualType objNull) then { _class = typeOf _class };
 
-if (isNil "ALIVE_artilleryTypeCache") then { ALIVE_artilleryTypeCache = [] call ALIVE_fnc_hashCreate };
-private _cached = [ALIVE_artilleryTypeCache, _class] call ALIVE_fnc_hashGet;
+// A native hashmap, not an ALiVE hash: an ALiVE hash adds a key and its value in two steps, and a scheduled
+// script suspended between them let the next class read its neighbour's answer (SOG mortars typed "",
+// machine guns counted as artillery). A hashmap sets both at once.
+if (isNil "ALIVE_artilleryTypeCache" || {!(ALIVE_artilleryTypeCache isEqualType createHashMap)}) then { ALIVE_artilleryTypeCache = createHashMap };
+private _cached = ALIVE_artilleryTypeCache get _class;
 if (!isNil "_cached") exitWith { _cached };
 
 private _result = "";
@@ -65,5 +68,5 @@ if ([_class] call ALIVE_fnc_isArtillery) then {
     };
 };
 
-[ALIVE_artilleryTypeCache, _class, _result] call ALIVE_fnc_hashSet;
+ALIVE_artilleryTypeCache set [_class, _result];
 _result

@@ -28,12 +28,13 @@ Jman
 
 private _faction = _this;
 
-if (isNil "ALIVE_factionArtilleryVehicleCache") then {
-    ALIVE_factionArtilleryVehicleCache = [] call ALIVE_fnc_hashCreate;
-};
+// A native hashmap, not an ALiVE hash: an ALiVE hash adds a key and its value in two steps, and a scheduled
+// script suspended between them let the next class read its neighbour's answer (SOG mortars typed "",
+// machine guns counted as artillery). A hashmap sets both at once.
+if (isNil "ALIVE_factionArtilleryVehicleCache" || {!(ALIVE_factionArtilleryVehicleCache isEqualType createHashMap)}) then { ALIVE_factionArtilleryVehicleCache = createHashMap };
 
-private _cached = [ALIVE_factionArtilleryVehicleCache, _faction] call ALIVE_fnc_hashGet;
-if (!isNil "_cached") exitWith { _cached };
+private _cached = ALIVE_factionArtilleryVehicleCache get _faction;
+if (!isNil "_cached") exitWith { +_cached };
 
 private _result = [];
 private _condition = format ["toLower getText (_x >> 'faction') == '%1' && {getNumber (_x >> 'scope') == 2}", toLower _faction];
@@ -44,6 +45,6 @@ private _condition = format ["toLower getText (_x >> 'faction') == '%1' && {getN
     };
 } forEach (_condition configClasses (configFile >> "CfgVehicles"));
 
-[ALIVE_factionArtilleryVehicleCache, _faction, _result] call ALIVE_fnc_hashSet;
+ALIVE_factionArtilleryVehicleCache set [_faction, +_result];
 
 _result
