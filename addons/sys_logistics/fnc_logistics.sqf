@@ -328,6 +328,10 @@ switch (_operation) do {
                 [[_logic, _operation, _args],"ALIVE_fnc_logistics", false, false] call BIS_fnc_MP;
             };
 
+            // a vehicle destroyed in the first second of a mission fires its Killed event before the store is made,
+            // and the lookup below then failed with a script error; there is nothing saved for it yet to update
+            if (isNil QGVAR(STORE)) exitWith {};
+
             private ["_objects"];
 
             switch (typeName _args) do {
