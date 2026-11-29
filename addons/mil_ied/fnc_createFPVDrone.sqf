@@ -22,7 +22,8 @@ drone as it is let go and set off when it strikes something on the way down (or 
 and its pilot. It aims where he will be when a grenade lands (his ground speed over the fall time), and waits while
 he moves faster than 12 m/s. A drop is held while anyone friendly to the drone's side is within 15 m of where it
 would land, while he is under a roof, or while a jammer is in reach; after its drops, or 40 s over him whatever has
-dropped, it climbs away for 25 s and is removed. Jammed (the same checks as an FPV drone, below), it falls with its
+dropped, it flies home to where it was launched (or its launching group), in sight the whole way, and is removed
+there, or once it has taken half as long again as it should. Jammed (the same checks as an FPV drone, below), it falls with its
 grenades still on it: nothing is released once a jam is found, and none is released while a soft jam holds it.
 
 A roaming drone (Roaming Drones) is launched from an objective its side holds with no player in mind: it flies a
@@ -120,6 +121,8 @@ if (_this isEqualType [] && {(_this param [0, objNull]) isEqualType ""}) exitWit
                 { _x allowDamage false } forEach (crew _uav);
                 _uav hideObjectGlobal true;
                 _uav enableSimulationGlobal false;
+                // hidden from Zeus too: a curator still saw its icon hovering where it was hidden until it was deleted
+                { _x removeCuratorEditableObjects [[_uav] + (crew _uav), true] } forEach allCurators;
                 [_uav] spawn {
                     params ["_uav"];
                     sleep 300;
@@ -219,6 +222,7 @@ if (_this isEqualType [] && {(_this param [0, objNull]) isEqualType ""}) exitWit
                 };
             }, [_g, diag_tickTime, _tgt, _d]];
             _d set ["dropped", (_d get "dropped") + 1];
+            _d set ["lastDropAt", time];
             if (_d get "debug") then {
                 ["ALIVE-%1 FPV drone: the dropper let grenade %2 of %3 go at %4, %5 m up, %6 m from %7", time, _d get "dropped", _d get "drops", mapGridPosition _uav,
                     round ((_p select 2) - ((getPosASL _tgt) select 2)), round (_uav distance2D _tgt), if (isNull _tgt) then { "nobody" } else { [typeOf _tgt, name _tgt] select (_tgt isKindOf "Man") }] call ALiVE_fnc_dump;
@@ -297,16 +301,19 @@ if (_this isEqualType [] && {(_this param [0, objNull]) isEqualType ""}) exitWit
                     };
                 } else {
                     if (!isNull _dummy) then { deleteVehicle _dummy };
-                    // a dropper that has let grenades go is kept the same way, hidden, for 5 minutes
-                    if ((_d get "dropper") && {(_d get "dropped") > 0} && {!(_uav getVariable ["ALiVE_IED_fpvStrike", false])}) then {
+                    // a dropper that has let grenades go flies home first (see "leave"); once there it is kept the same
+                    // way, hidden, until 5 minutes after its last grenade, or removed now when that is past
+                    private _keep = ((_d getOrDefault ["lastDropAt", -1e9]) + 300) - time;
+                    if ((_d get "dropper") && {(_d get "dropped") > 0} && {_keep > 0} && {!(_uav getVariable ["ALiVE_IED_fpvStrike", false])}) then {
                         _uav setVariable ["ALiVE_IED_fpvStrike", true, true];
                         _uav allowDamage false;
                         { _x allowDamage false } forEach (crew _uav);
                         _uav hideObjectGlobal true;
                         _uav enableSimulationGlobal false;
-                        [_uav] spawn {
-                            params ["_uav"];
-                            sleep 300;
+                        { _x removeCuratorEditableObjects [[_uav] + (crew _uav), true] } forEach allCurators;
+                        [_uav, _keep] spawn {
+                            params ["_uav", "_keep"];
+                            sleep _keep;
                             if (!isNull _uav) then { { deleteVehicle _x } forEach (crew _uav); deleteVehicle _uav };
                         };
                     };
@@ -473,7 +480,7 @@ private _d = createHashMapFromArray [
     ["uav", _uav], ["target", _target], ["ammo", _ammo], ["dummy", _dummy], ["lead", _lead], ["jip", _jip],
     ["t0", time], ["phase", ["cruise", "search"] select _roam], ["gone", false], ["eh", -1], ["debug", _debug], ["marker", ""],
     ["min", 1e9], ["minBox", 1e9], ["lastDist", 1e9], ["lastPos", getPosASL _uav],
-    ["side", _side], ["from", [_grp, _site] select _roam], ["batteryEnd", time + 60 * _battery],
+    ["side", _side], ["from", [_grp, _site] select _roam], ["home", getPosASL _uav], ["batteryEnd", time + 60 * _battery],
     // a player further than this from the drone: it is called back. A group can launch from further out than 1500 m
     // (up to Drone Launch Range from its target, which may itself be 1200 m from a player), so a drone launched at
     // its target gets at least its launch distance from the nearest player plus 300 m, or it was called back a
@@ -564,10 +571,13 @@ _d set ["eh", addMissionEventHandler ["EachFrame", {
         };
     };
 
-    // a dropper flying off after its drops: away from where its target was at 15 m/s, climbing to 70 m
+    // a dropper going home after its drops: back to where it was launched at 15 m/s, 40 m over the ground, in sight
+    // and in reach of fire all the way (Jman, 29 Nov: it used to fly off for 25 s, then hang there hidden for 5 minutes)
     if ((_d get "phase") == "leave") exitWith {
-        private _hd = _d get "leaveDir";
-        private _vz = (((((getTerrainHeightASL _pos) max 0) + 70) - (_pos select 2)) * 0.8) max -6 min 8;
+        private _hv = (_d get "leaveTo") vectorDiff _pos;
+        _hv set [2, 0];
+        private _hd = if ((vectorMagnitude _hv) > 1) then { vectorNormalized _hv } else { _d get "leaveDir" };
+        private _vz = (((((getTerrainHeightASL _pos) max 0) + 40) - (_pos select 2)) * 0.8) max -6 min 8;
         _uav setVelocity ((_hd vectorMultiply 15) vectorAdd [0, 0, _vz]);
         _hd call _fnc_turn;
     };
@@ -742,12 +752,17 @@ _d set ["eh", addMissionEventHandler ["EachFrame", {
         _roofSince = -1;
     };
 
-    // a dropper is done over its target: it flies off, away from it, for 25 s and is then removed
+    // a dropper is done over its target: it flies home, to the group that launched it (its leader, while it has one)
+    // or where it was launched from, and is removed there; or when the time it should need, half as long again and at
+    // least a minute, has run out (its battery may end it first)
     private _fnc_leave = {
-        private _t = _d get "target";
-        private _b = if (isNull _t) then { random 360 } else { (_t getDir _uav) + (random 60) - 30 };
-        _d set ["leaveDir", [sin _b, cos _b, 0]];
-        _d set ["leaveEnd", time + 25];
+        private _from = _d get "from";
+        private _home = if (_from isEqualType grpNull && {alive leader _from}) then { getPosASL leader _from } else { _d get "home" };
+        private _hv = _home vectorDiff (getPosASL _uav);
+        _hv set [2, 0];
+        _d set ["leaveDir", if ((vectorMagnitude _hv) > 1) then { vectorNormalized _hv } else { [0, 1, 0] }];
+        _d set ["leaveTo", _home];
+        _d set ["leaveEnd", time + ((1.5 * (_uav distance2D _home) / 15) max 60)];
         _d set ["phase", "leave"];
         ["info", [_d]] call ALiVE_fnc_createFPVDrone;
         if (_d get "debug") then { ["ALIVE-%1 FPV drone: the dropper flies off after %2 of %3 grenades (%4)", time, _d get "dropped", _d get "drops", _this] call ALiVE_fnc_dump };
@@ -805,7 +820,7 @@ _d set ["eh", addMissionEventHandler ["EachFrame", {
             _stuckPos = getPosATL _uav;
             _stuckAt = time;
             _uav enableSimulationGlobal true;
-            if ((_d get "phase") != "search" && {!((_d get "target") call _fit)}) then { call _fnc_research };
+            if (!((_d get "phase") in ["search", "leave"]) && {!((_d get "target") call _fit)}) then { call _fnc_research };
             ["info", [_d]] call ALiVE_fnc_createFPVDrone;
             if (_d get "debug") then { ["ALIVE-%1 FPV drone: carries on after %2 s held (%3)", time, round _dt, _d get "phase"] call ALiVE_fnc_dump };
         };
@@ -848,7 +863,7 @@ _d set ["eh", addMissionEventHandler ["EachFrame", {
                 if (_roofSince >= 0) then { _roofSince = _roofSince + _dtk };
                 _stuckPos = getPosATL _uav;
                 _stuckAt = time;
-                if ((_d get "phase") != "search" && {!((_d get "target") call _fit)}) then { call _fnc_research };
+                if (!((_d get "phase") in ["search", "leave"]) && {!((_d get "target") call _fit)}) then { call _fnc_research };
                 ["info", [_d]] call ALiVE_fnc_createFPVDrone;
                 if (_d get "debug") then { ["ALIVE-%1 FPV drone: jam released after %2 s, resuming (%3)", time, round _dtk, _d get "phase"] call ALiVE_fnc_dump };
             };
@@ -943,10 +958,14 @@ _d set ["eh", addMissionEventHandler ["EachFrame", {
         };
         if ((_d get "phase") == "search" || {_d get "gone"} || {_d getOrDefault ["falling", false]}) then { continue };
 
-        // a dropper flying off: removed after 25 s. Over its target (the frame handler aims and drops): it flies off
-        // once its grenades are gone, after 40 s, or when its target is dead or no longer one it may go after
+        // a dropper going home: removed when it gets there, or when its time runs out. Over its target (the frame
+        // handler aims and drops): it goes home once its grenades are gone, after 40 s, or when its target is dead or
+        // no longer one it may go after
         if ((_d get "phase") == "leave") then {
-            if (time > (_d get "leaveEnd")) then { ["flew off after its drops", false] call _fnc_end };
+            switch (true) do {
+                case ((_uav distance2D (_d get "leaveTo")) < 40): { ["home after its drops", false] call _fnc_end };
+                case (time > (_d get "leaveEnd")): { ["not home in time after its drops", false] call _fnc_end };
+            };
             continue;
         };
         if ((_d get "phase") == "bomb") then {
