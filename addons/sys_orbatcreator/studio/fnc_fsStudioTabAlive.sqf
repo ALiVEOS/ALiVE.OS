@@ -281,6 +281,13 @@ switch (_op) do {
                 } forEach (call _boxes);
                 if (_at < 0 && {_base != ""}) then { _at = _box lbAdd _baseCls; _box lbSetData [_at, _baseCls] };
                 _box lbSetCurSel _at;
+                // the picked crate's box stands on the stage, in place of whatever was edited last (#1163); built
+                // again only when the crate's box changes
+                if (_baseCls isEqualTo "") then { ["clear"] call ALiVE_fnc_fsStudioPreview } else {
+                    if !((_session getOrDefault ["bodyOp", ""]) isEqualTo "class" && {(_session getOrDefault ["bodyRef", ""]) isEqualTo _baseCls} && {!isNull (_session getOrDefault ["body", objNull])}) then {
+                        ["class", _baseCls] call ALiVE_fnc_fsStudioPreview;
+                    };
+                };
                 private _note = switch (true) do {
                     case (!_hook): { "STR_ALIVE_FS_A_PREVIEW_OFF" };
                     case (_civ): { "STR_ALIVE_FS_A_CRATE_CIV" };
