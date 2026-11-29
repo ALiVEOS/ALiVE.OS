@@ -4,13 +4,13 @@
 <Container name="STR_DN">
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SPEMP">
-    <English>Military Placement (Garrison Obj.)</English>
-    <Chinesesimp>军事安置（驻军目标）</Chinesesimp>
-    <Spanish>Colocación militar (obj. de guarnición)</Spanish>
-    <Chinese>軍事部署（駐軍目標）</Chinese>
-    <French>Déploiement militaire (obj. garnison)</French>
-    <Portuguese>Posicionamento militar (obj. guarnição)</Portuguese>
-    <Russian>Военное размещение (гарнизонные объекты)</Russian>
+    <English>Military Garrison</English>
+    <Chinesesimp>军事驻军</Chinesesimp>
+    <Spanish>Guarnición militar</Spanish>
+    <Chinese>軍事駐軍</Chinese>
+    <French>Garnison militaire</French>
+    <Portuguese>Guarnição militar</Portuguese>
+    <Russian>Военный гарнизон</Russian>
 </Key>
 <Key ID="STR_ALIVE_SPEMP_COMMENT">
     <English>Custom Military Objective</English>
@@ -103,13 +103,13 @@
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SPEMP_USAGE">
-    <English>Place the Military Placement (Garrison Obj.) module in the editor and set the size, priority and force you want. Choose the faction from the list. To use a faction of your own, sync a Custom Faction Compiler module to this one and its faction is used instead.</English>
-    <Chinese>在編輯器中放置 Military Placement (Garrison Obj.) 模組，設定所需的大小、優先級與兵力。從清單中選擇陣營。若要使用自訂陣營，請將自訂陣營編譯器模組同步至此模組，屆時會改用該陣營。</Chinese>
+    <English>Place the Military Garrison module in the editor and set the size, priority and force you want. Choose the faction from the list. To use a faction of your own, sync a Custom Faction Compiler module to this one and its faction is used instead.</English>
+    <Chinese>在編輯器中放置軍事駐軍模組，設定所需的大小、優先級與兵力。從清單中選擇陣營。若要使用自訂陣營，請將自訂陣營編譯器模組同步至此模組，屆時會改用該陣營。</Chinese>
     <Chinesesimp>在编辑器中放置军事布局模块，设定所需的大小、优先级与兵力。从列表中选择阵营。若要使用自定义阵营，请将自定义阵营编译器模块同步至此模块，届时会改用该阵营。</Chinesesimp>
-    <Spanish>Coloque el módulo Colocación militar (obj. de guarnición) en el editor y ajuste el tamaño, la prioridad y la fuerza que desee. Elija la facción en la lista. Para usar una facción propia, sincronice un módulo Compilador de Facciones Personalizadas con este y se usará esa facción.</Spanish>
-    <French>Placez le module Military Placement (Garrison Obj.) dans l'éditeur et réglez la taille, la priorité et les forces voulues. Choisissez la faction dans la liste. Pour utiliser votre propre faction, synchronisez un module Compilateur de factions personnalisées avec celui-ci et sa faction sera utilisée.</French>
-    <Portuguese>Coloque o módulo Military Placement (Garrison Obj.) no editor e defina o tamanho, a prioridade e a força pretendidos. Escolha a facção na lista. Para usar uma facção própria, sincronize um módulo Compilador de Facções Personalizadas com este e essa facção será usada.</Portuguese>
-    <Russian>Разместите модуль Military Placement (Garrison Obj.) в редакторе и задайте нужные размер, приоритет и силы. Выберите фракцию из списка. Чтобы использовать свою фракцию, синхронизируйте с этим модулем модуль компилятора пользовательских фракций, и будет использована она.</Russian>
+    <Spanish>Coloque el módulo Guarnición militar en el editor y ajuste el tamaño, la prioridad y la fuerza que desee. Elija la facción en la lista. Para usar una facción propia, sincronice un módulo Compilador de Facciones Personalizadas con este y se usará esa facción.</Spanish>
+    <French>Placez le module Garnison militaire dans l'éditeur et réglez la taille, la priorité et les forces voulues. Choisissez la faction dans la liste. Pour utiliser votre propre faction, synchronisez un module Compilateur de factions personnalisées avec celui-ci et sa faction sera utilisée.</French>
+    <Portuguese>Coloque o módulo Guarnição militar no editor e defina o tamanho, a prioridade e a força pretendidos. Escolha a facção na lista. Para usar uma facção própria, sincronize um módulo Compilador de Facções Personalizadas com este e essa facção será usada.</Portuguese>
+    <Russian>Разместите модуль «Военный гарнизон» в редакторе и задайте нужные размер, приоритет и силы. Выберите фракцию из списка. Чтобы использовать свою фракцию, синхронизируйте с этим модулем модуль компилятора пользовательских фракций, и будет использована она.</Russian>
 </Key>
 <Key ID="STR_ALIVE_SPEMP_ALLOW_PLAYER_TASK">
     <English>Allow player tasking:</English>
