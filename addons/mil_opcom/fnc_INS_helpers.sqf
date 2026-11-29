@@ -3312,6 +3312,8 @@ ALIVE_fnc_INS_buildingKilledEH = {
         _events pushBack _event;
 
         private _objective = [[],"getobjectivebyid",_id] call ALiVE_fnc_OPCOM;
+        // an installation whose objective is gone (or never had one) comes back as nothing: an empty one skips both uses below
+        if (isNil "_objective") then { _objective = [] };
 
         // the War Room's live feed (Statistics): destroyed, or dismantled by a player or friendly forces
         if (!isNil "ALIVE_sys_statistics_fnc_feedEvent") then {
