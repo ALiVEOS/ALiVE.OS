@@ -368,6 +368,24 @@ if (!_simAttacks) then {
                                     private _newPosition = _profilePosition;
                                     private _executeStatements = false;
                                     private _handleWPcomplete = {};
+                                    // A statement copied from a real waypoint (CBA's search tasks, a mission's own) is written
+                                    // for the engine, which sets this and thisList. Run here while the group is virtual, both are
+                                    // nil: CBA's building search was handed nil and threw script errors (#1172). Such a condition
+                                    // counts as met and such an action is left for the engine
+                                    // Whole words only, outside quoted text: _this, thisTrigger or a hint that says "this" are not it
+                                    private _fnc_engineOnly = {
+                                        private _out = [];
+                                        private _q = -1;
+                                        {
+                                            if (_q < 0) then {
+                                                if (_x in [34, 39]) then { _q = _x; _out pushBack 32 } else { _out pushBack _x };
+                                            } else {
+                                                if (_x == _q) then { _q = -1 };
+                                            };
+                                        } forEach (toArray (toLower _this));
+                                        private _words = (toString _out) splitString (" ;,.()[]{}!=<>+-*/&|#^%:" + toString [9, 10, 13]);
+                                        "this" in _words || {"thislist" in _words}
+                                    };
 
                                     switch (_waypointType) do {
                                         case "CYCLE" : {
@@ -405,7 +423,7 @@ if (!_simAttacks) then {
                                         private _waypointComplete = true;
                                         if (count _statements > 0) then {
                                             private _waypointCondition = _statements select 0;
-                                            private _waypointConditionSatisfied = call compile _waypointCondition; // TODO; Fix after https://github.com/ALiVEOS/ALiVE.OS/issues/582
+                                            private _waypointConditionSatisfied = if (_waypointCondition call _fnc_engineOnly) then { true } else { call compile _waypointCondition }; // TODO; Fix after https://github.com/ALiVEOS/ALiVE.OS/issues/582
 
                                             if (!_waypointConditionSatisfied) then { _waypointComplete = false };
                                         };
@@ -572,7 +590,7 @@ if (!_simAttacks) then {
                                     if (_executeStatements) then {
                                         if((_statements isEqualType []) && {count _statements >= 2}) then {
                                             private _onCompletion = _statements select 1;
-                                            call compile _onCompletion;
+                                            if !(_onCompletion call _fnc_engineOnly) then { call compile _onCompletion };
                                         } else {
                                             ["FIXME: Possible empty string. Content: %1",_statements] call ALiVE_fnc_dump; //Fixed above by setting _executeStatements to true only if non-empty string
                                         };
