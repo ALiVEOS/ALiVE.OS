@@ -163,6 +163,9 @@ switch (_operation) do {
         // Battlefield Recon (Ando on Discord): an Invasion or Occupation commander finds out what is at an objective
         // before its assault goes in (intelCollect, intelReady); off by default
         private _intelCycle = (toLower format ["%1", _logic getVariable ["intelCycle", "false"]]) in ["true", "1"];
+        // Recon By Special Forces Only (Spicy on Discord, #1167): with Battlefield Recon on, a recon goes only to special
+        // forces groups, and waits for one rather than taking another group; off by default
+        private _reconSpecOpsOnly = _intelCycle && {(toLower format ["%1", _logic getVariable ["reconSpecOpsOnly", "false"]]) in ["true", "1"]};
         // Targets Only What It Knows (A. Ares, #1141): an Invasion, Occupation or Assault commander counts an objective as
         // the enemy's, or under threat, only from enemies its side has seen or been told of; off by default
         private _knownTargets = (toLower format ["%1", _logic getVariable ["knownTargets", "false"]]) in ["true", "1"];
@@ -554,6 +557,7 @@ switch (_operation) do {
             ["opTasksMax", _opTasksMax],
             ["opTasksKnownOnly", _opTasksKnownOnly],
             ["intelCycle", _intelCycle],
+            ["reconSpecOpsOnly", _reconSpecOpsOnly],
             ["knownTargets", _knownTargets],
             ["intelConfidence", _intelConfidence],
             ["intelTimeout", _intelTimeout],
@@ -1956,7 +1960,8 @@ switch (_operation) do {
                 };
                 if (_is) then { _specOps pushBack _x } else { _others pushBack _x };
             } forEach _troops;
-            _troops = _specOps + _others;
+            // Recon By Special Forces Only: the rest are left out, so with no special forces group free the recon waits
+            _troops = if ([_logic, "reconSpecOpsOnly", false] call ALiVE_fnc_HashGet) then { _specOps } else { _specOps + _others };
         };
 
         //Collect to section

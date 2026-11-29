@@ -474,6 +474,12 @@
 <Key ID="STR_ALIVE_OPCOM_INTEL_TIMEOUT_COMMENT">
     <English>The longest the commander holds an assault while it finds out what is at the objective, in minutes (20 is the default, at least 1). When it runs out, the assault goes ahead on what is known. With Battlefield Recon off this does nothing.</English>
 </Key>
+<Key ID="STR_ALIVE_OPCOM_RECON_SF">
+    <English>Recon By Special Forces Only</English>
+</Key>
+<Key ID="STR_ALIVE_OPCOM_RECON_SF_COMMENT">
+    <English>No (the default) sends a recon to the faction's special forces groups first, nearest first, and to the nearest other group when none is free. Yes sends it only to special forces groups: with none free the recon waits for one, and the assault still goes in once Intel Wait has run out. A faction with no special forces groups gets no recon at all.</English>
+</Key>
 <Key ID="STR_ALIVE_OPCOM_INTEL_MARKERS">
     <English>Intel Markers</English>
 </Key>

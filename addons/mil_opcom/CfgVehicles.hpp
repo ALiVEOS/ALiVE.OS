@@ -414,6 +414,19 @@ class CfgVehicles {
                                 typeName = "NUMBER";
                                 ALiVE_showWhen[] = {{"intelCycle", "is", "true"}};
                         };
+                        class reconSpecOpsOnly : Combo
+                        {
+                                property = "ALiVE_mil_opcom_reconSpecOpsOnly";
+                                displayName = "$STR_ALIVE_OPCOM_RECON_SF";
+                                tooltip = "$STR_ALIVE_OPCOM_RECON_SF_COMMENT";
+                                defaultValue = """false""";
+                                class Values
+                                {
+                                        class No  { name = "No";  value = "false"; };
+                                        class Yes { name = "Yes"; value = "true"; };
+                                };
+                                ALiVE_showWhen[] = {{"intelCycle", "is", "true"}};
+                        };
                         class intelMarkers : Combo
                         {
                                 property = "ALiVE_mil_opcom_intelMarkers";
