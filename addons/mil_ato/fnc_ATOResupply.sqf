@@ -95,9 +95,13 @@ private _fnc_standIsOurs = {
     if (!isNil "ALiVE_fnc_isHeldObjective"
         && {_home isEqualType []} && {count _home > 2}
         && {(_home select 2) isEqualTo "terrain"}) then {
+        // Asked as a reserve with no section, which the strict mode answers on hostiles alone (fewer than 3
+        // within 300 m). The controlled mode this used also wants one of the side's own units on the spot, so a
+        // stand with nobody near it at all, an unguarded field or one whose capturers have moved on, read as
+        // held by the enemy and its aircraft was never replaced.
         private _side = [_logic, "side", ""] call ALIVE_fnc_hashGet;
-        private _at = [[["objectiveID", format ["ATO_STAND_%1", _tail]], ["center", +(_home select 0)]]] call ALIVE_fnc_hashCreate;
-        _ours = [_at, _side, 300, false] call ALiVE_fnc_isHeldObjective;
+        private _at = [[["objectiveID", format ["ATO_STAND_%1", _tail]], ["center", +(_home select 0)], ["tacom_state", "reserve"]]] call ALIVE_fnc_hashCreate;
+        _ours = [_at, _side, 300] call ALiVE_fnc_isHeldObjective;
     };
     if (!_ours) exitWith {
         if (([_heldOff, _tail, 0] call ALIVE_fnc_hashGet) == 0) then {
