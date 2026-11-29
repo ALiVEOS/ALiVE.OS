@@ -545,3 +545,36 @@ CIV_F_AFRICA_ALIVE_civilianHouseTracks =+CFP_C_AFRCHRISTIAN_ALIVE_civilianHouseT
 [CIV_F_AFRICA_ALIVE_civilianHouseTracks, "ALiVE_Civpop_Audio_12"] call ALIVE_fnc_hashRem; // Greek Radio
 [ALIVE_civilianFactionHouseTracks, "CIV_F_AFRICA", CIV_F_AFRICA_ALIVE_civilianHouseTracks] call ALIVE_fnc_hashSet;
 
+// A mission's own house sounds (Spicy on Discord, 29 Nov): description.ext can replace or add to the list for a civilian
+// faction, or the default list used by a faction with none of its own, without a mod overwriting ALiVE's:
+//   class ALiVE_CivAmbientSounds {
+//       class CIV_F { mode = "replace"; tracks[] = {{"mySound1", 120}, {"mySound2", 45}}; };  // replace or add
+//       class Default { mode = "add"; tracks[] = {{"mySound3", 60}}; };
+//   };
+// Each track is a CfgSounds class, from the mission's own description.ext or from the game and its mods, and its length in
+// seconds (how long before the next one plays). One that is in neither CfgSounds, or has no length, is logged and left
+// out; a list left empty keeps ALiVE's.
+{
+    private _faction = configName _x;
+    private _replace = (toLower getText (_x >> "mode")) != "add";
+    private _good = [];
+    {
+        _x params [["_class", "", [""]], ["_length", 0, [0]]];
+        if (_class != "" && {_length > 0} && {isClass (missionConfigFile >> "CfgSounds" >> _class) || {isClass (configFile >> "CfgSounds" >> _class)}}) then {
+            _good pushBack [_class, _length];
+        } else {
+            ["ALiVE Civilian Population: ambient sound %1 for %2 left out: it needs a CfgSounds class and a length in seconds", _x, _faction] call ALiVE_fnc_dump;
+        };
+    } forEach (getArray (_x >> "tracks"));
+    if (_good isNotEqualTo []) then {
+        private _isDefault = _faction == "Default";
+        private _list = if (_isDefault) then { ALIVE_civilianHouseTracks } else { [ALIVE_civilianFactionHouseTracks, _faction, []] call ALIVE_fnc_hashGet };
+        if (_replace || {_list isEqualTo []}) then {
+            _list = if (_replace) then { [] call ALIVE_fnc_hashCreate } else { +ALIVE_civilianHouseTracks };
+        };
+        { [_list, _x select 0, _x select 1] call ALIVE_fnc_hashSet } forEach _good;
+        if (_isDefault) then { ALIVE_civilianHouseTracks = _list } else { [ALIVE_civilianFactionHouseTracks, _faction, _list] call ALIVE_fnc_hashSet };
+        ["ALiVE Civilian Population: the mission's ambient sounds %1 for %2: %3", ["added", "replace ALiVE's"] select _replace, _faction, _good apply { _x select 0 }] call ALiVE_fnc_dump;
+    };
+} forEach ("true" configClasses (missionConfigFile >> "ALiVE_CivAmbientSounds"));
+
