@@ -55,6 +55,10 @@ Jman
 #define RM_QUEUE_BUSY 20
 // ground a request asks to keep clear of: each sector under it costs this many times as much to cross
 #define RM_AVOID_FACTOR 10
+// a motorised group still stuck this long, after any detour, gets out and walks (#1147)
+#define RM_DISMOUNT_TIME 180
+#define RM_DISMOUNT_FAR 150
+#define RM_DISMOUNT_SHIFT 25
 
 params ["_logic", ["_operation", ""], ["_args", []]];
 
@@ -138,17 +142,26 @@ switch (_operation) do {
     // time, with somewhere to go and no reason to wait, marks the ground towards its next waypoint blocked for
     // its size and is given a detour to that waypoint, laid in front of it. Its own orders are never touched.
     case "stallPass": {
-        if ((missionNamespace getVariable ["ALiVE_pathfinding_routeMemory", "off"]) == "off") exitWith {};
-        if (isNil "ALiVE_profileHandler" || {isNil "ALiVE_pathfinder"} || {isNil {ALiVE_pathfinder get "terrainGrid"}}) exitWith {};
+        if (isNil "ALiVE_profileHandler") exitWith {};
+        // detours need Route Memory on; the dismount runs either way unless switched off from a script
+        private _detours = (missionNamespace getVariable ["ALiVE_pathfinding_routeMemory", "off"]) != "off"
+            && {!isNil "ALiVE_pathfinder"} && {!isNil {ALiVE_pathfinder get "terrainGrid"}};
+        private _dismounts = (missionNamespace getVariable ["ALiVE_stallDismount", true]) isEqualTo true;
+        if (!_detours && {!_dismounts}) exitWith {};
         private _now = missionNamespace getVariable ["ALiVE_simulationTime", time];
         private _stall = ALiVE_routeMemory_stall;
         private _active = [ALiVE_profileHandler, "getActiveEntities"] call ALiVE_fnc_profileHandler;
         _active = if (_active isEqualType []) then { +_active } else { [] };
         { if !(_x in _active) then { _stall deleteAt _x } } forEach (keys _stall);
-        private _subSize = (ALiVE_pathfinder get "terrainGrid") get "subSectorSize";
-        private _queueBusy = count (ALiVE_pathfinder get "pathJobs") > RM_QUEUE_BUSY;
+        private _subSize = 0;
+        private _queueBusy = false;
+        if (_detours) then {
+            _subSize = (ALiVE_pathfinder get "terrainGrid") get "subSectorSize";
+            _queueBusy = count (ALiVE_pathfinder get "pathJobs") > RM_QUEUE_BUSY;
+        };
         private _debug = missionNamespace getVariable ["ALiVE_pathfinding_routeMemoryDebug", false];
         private _repaths = 0;
+        private _dismounted = 0;
         {
             private _id = _x;
             call {
@@ -178,7 +191,9 @@ switch (_operation) do {
                 // by an order's waypoint is waiting at it; a route point a group can't reach is not.
                 private _signature = [count _wps, _current, waypointPosition _wp];
                 // orders are renamed "pathfound" like the points of their route, so tell them apart by what they carry
+                // OPCOM's wait for the others is a plain move held by its condition, so a condition counts too
                 private _isOrder = _current == count _wps - 1
+                    || {((waypointStatements _wp) param [0, "true"]) != "true"}
                     || {((waypointStatements _wp) param [1, ""]) != ""}
                     || {waypointType _wp != "MOVE"}
                     || {(waypointTimeout _wp) isNotEqualTo [0, 0, 0]};
@@ -211,11 +226,32 @@ switch (_operation) do {
                 // progress is getting closer to the waypoint: milling about where it stands is not
                 private _distance = _here distance2D waypointPosition _wp;
                 if (_entry isEqualTo [] || {_why != ""} || {(_entry select 2) isNotEqualTo _signature} || {_distance < (_entry select 0) - RM_STALL_MOVE}) exitWith {
-                    _stall set [_id, [_distance, _now, _signature, _entry param [3, []], _why]];
+                    _stall set [_id, [_distance, _now, _signature, _entry param [3, []], _why, [_here, _now]]];
+                };
+                // a second clock for the dismount: restarted by any real move, so a truck driving round a bend
+                // away from its waypoint is never taken for a stuck one
+                private _anchor = _entry param [5, []];
+                if (_anchor isEqualTo [] || {(_here distance2D (_anchor select 0)) > RM_DISMOUNT_SHIFT}) then {
+                    _anchor = [_here, _now];
+                    _entry set [5, _anchor];
                 };
                 private _limit = [RM_STALL_TIME_MAN, RM_STALL_TIME_VEHICLE] select _inVehicle;
                 if (_now - (_entry select 1) < _limit) exitWith {};
                 private _history = (_entry param [3, []]) select { _now - _x < RM_REPATH_WINDOW };
+                // still stuck after its detour (or with Route Memory Off, after the full time): get out and walk
+                if (_dismounts && {_inVehicle} && {_dismounted < 1} && {(_entry select 4) != "kept"}
+                    && {_now - (_entry select 1) >= RM_DISMOUNT_TIME}
+                    && {_now - (_anchor select 1) >= RM_DISMOUNT_TIME}
+                    && {!_detours || {_history isNotEqualTo []}}
+                ) exitWith {
+                    if ([nil, "stallDismount", [_profile, _group, _vehicle, _now - (_anchor select 1), _debug]] call ALiVE_fnc_pathfinderRouteMemory) then {
+                        _stall deleteAt _id;
+                        _dismounted = _dismounted + 1;
+                    } else {
+                        _entry set [4, "kept"];
+                    };
+                };
+                if (!_detours) exitWith {};
                 if (count _history >= RM_REPATH_MAX || {_history isNotEqualTo [] && {_now - (selectMax _history) < RM_REPATH_GAP}}) exitWith {};
                 if (_queueBusy || {_repaths >= RM_REPATH_PER_PASS}) exitWith {};
 
@@ -224,6 +260,7 @@ switch (_operation) do {
                 private _fnc_isOrder = {
                     private _w = [_group, _this];
                     _this == count _wps - 1
+                        || {((waypointStatements _w) param [0, "true"]) != "true"}
                         || {((waypointStatements _w) param [1, ""]) != ""}
                         || {waypointType _w != "MOVE"}
                         || {(waypointTimeout _w) isNotEqualTo [0, 0, 0]}
@@ -254,7 +291,7 @@ switch (_operation) do {
                 [nil, "block", [_sides, _class, _weight / 2]] call ALiVE_fnc_pathfinderRouteMemory;
 
                 _history pushBack _now;
-                _stall set [_id, [_distance, _now, _signature, _history, "detour"]];
+                _stall set [_id, [_distance, _now, _signature, _history, "detour", _anchor]];
                 _repaths = _repaths + 1;
 
                 // the detour: a route from here to the target, its points laid in front of the target as plain
@@ -302,6 +339,76 @@ switch (_operation) do {
                 [{ [ALiVE_pathfinder, "findPath", _this] call ALiVE_fnc_pathfinder }, _request] call CBA_fnc_directCall;
             };
         } forEach _active;
+    };
+
+    // [profile, group, vehicle, seconds stuck, debug]: a spawned group stuck in its own soft vehicles gets out and
+    // goes on by foot, leaving them as empty vehicles off the road. True when it did. Its orders are untouched.
+    case "stallDismount": {
+        _args params ["_profile", "_group", "_vehicle", ["_secs", 0], ["_debug", false]];
+        _result = false;
+        private _leader = leader _group;
+        private _units = units _group;
+        private _wps = waypoints _group;
+        private _ids = +((_profile select 2) param [8, []]);
+        private _vehicles = [];
+        private _passengers = 0;
+        private _why = call {
+            // the stall reasons are read on the server, which only sees its own groups truly
+            if (!local _group) exitWith { "not local" };
+            if (behaviour _leader == "COMBAT") exitWith { "combat" };
+            if (surfaceIsWater getPosASL _vehicle || {abs speed _vehicle > 2}) exitWith { "moving" };
+            if (_wps isEqualTo [] || {(_vehicle distance2D waypointPosition (_wps select (count _wps - 1))) < RM_DISMOUNT_FAR}) exitWith { "near its goal" };
+            if (_ids isEqualTo []) exitWith { "no vehicle" };
+            private _reason = "";
+            {
+                private _vp = [ALiVE_profileHandler, "getProfile", _x] call ALiVE_fnc_profileHandler;
+                private _obj = if (isNil "_vp") then { objNull } else { (_vp select 2) param [10, objNull] };
+                if (!(_obj isEqualType objNull) || {isNull _obj} || {!(_obj isKindOf "LandVehicle")}) then {
+                    _reason = "not a land vehicle";
+                } else {
+                    if (((crew _obj) findIf { isPlayer _x || {!(_x in _units)} }) > -1
+                        || {([_vp, "entitiesInCargoOf", []] call ALiVE_fnc_hashGet) isNotEqualTo []}) then { _reason = "carries others" };
+                    private _seats = fullCrew _obj;
+                    _passengers = _passengers + ({ (_x select 1) == "cargo" || {_x select 4} } count _seats);
+                    // a manned gun on a vehicle that could still drive is worth more than a walk
+                    if (fuel _obj > 0 && {(_seats findIf { (_x select 1) in ["gunner", "commander"] || {(_x select 1) == "turret" && {!(_x select 4)}} }) > -1}) then { _reason = "armed" };
+                    _vehicles pushBack [_vp, _obj];
+                };
+            } forEach _ids;
+            if (_reason != "") exitWith { _reason };
+            if ((_vehicles findIf { (_x select 1) == _vehicle }) < 0) exitWith { "not its vehicle" };
+            if (_passengers == 0) exitWith { "crew only" };
+            ""
+        };
+        if (_why != "") exitWith {
+            if (_debug) then { ["ALiVE stalled group: %1 kept its vehicle (%2)", (_profile select 2) select 4, _why] call ALiVE_fnc_dump };
+        };
+        private _nobodyNear = { private _o = _this; (allPlayers findIf { alive _x && {(_x distance2D _o) < 300} }) < 0 };
+        private _type = getText (configOf _vehicle >> "displayName");
+        {
+            _x params ["_vp", "_obj"];
+            [_profile, _vp] call ALIVE_fnc_removeProfileVehicleAssignment;
+            _group leaveVehicle _obj;
+            { if (vehicle _x == _obj) then { moveOut _x } } forEach _units;
+            // off the road, so the next group along isn't stopped by it too
+            if ((isOnRoad _obj || {(_obj nearRoads 10) isNotEqualTo []}) && {_obj call _nobodyNear}) then {
+                private _from = getPosATL _obj;
+                private _dir = getDir _obj;
+                for "_i" from 1 to 8 do {
+                    private _p = _from getPos [15 + random 25, _dir + ([90, -90] select (_i % 2)) + (random 30) - 15];
+                    if (!surfaceIsWater _p && {!isOnRoad _p} && {(_p nearRoads 6) isEqualTo []} && {(_p nearObjects ["AllVehicles", 6]) isEqualTo []}) exitWith {
+                        _obj setVehiclePosition [_p, [], 0, "NONE"];
+                    };
+                };
+            };
+            [_vp, "position", getPosATL _obj] call ALIVE_fnc_profileVehicle;
+        } forEach _vehicles;
+        [_profile, "speedPerSecond", "Man" call ALIVE_fnc_vehicleGetSpeedPerSecond] call ALIVE_fnc_hashSet;
+        ALiVE_routeMemory_dismounts = (missionNamespace getVariable ["ALiVE_routeMemory_dismounts", 0]) + 1;
+        ["ALiVE stalled group: %1 (%2) stood %3 s at grid %4, %5 m short of its waypoint. Its %6 men left the %7 and go on by foot.",
+            (_profile select 2) select 4, groupId _group, round _secs, mapGridPosition _leader,
+            round (_leader distance2D waypointPosition (_wps select (count _wps - 1))), count _units, _type] call ALiVE_fnc_dump;
+        _result = true;
     };
 
     case "handleEvent": {
