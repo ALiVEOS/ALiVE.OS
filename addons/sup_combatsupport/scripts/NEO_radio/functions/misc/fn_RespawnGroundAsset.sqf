@@ -11,14 +11,15 @@ params ["_veh", "_grp", "_callsign", "_pos", "_dir", "_type", "_respawn", "_code
 private _side = _veh getVariable ["NEO_groundSide", switch (getNumber (configFile >> "CfgVehicles" >> _type >> "side")) do { case 1: {WEST}; case 2: {RESISTANCE}; default {EAST} }];
 private _say = { [[player, _this, "side", _side], "NEO_fnc_messageBroadcast", true, false] spawn BIS_fnc_MP };
 
-if ((["GROUND", _callsign, "GROUND_RESPAWN_LIMIT"] call NEO_fnc_respawnLeft) == 0) exitWith { ["STR_ALIVE_CS_MSG_OUT_OF_GROUND"] call _say };
-
-// off the tablet straight away
+// off the tablet straight away, the last one of its callsign too: taken off only after the respawn limit check, one
+// lost with no respawns left stayed listed for good, its empty hull pinned on the map as if it served BLUFOR
 {
     private _list = NEO_radioLogic getVariable [format ["NEO_radioGroundArray_%1", _x], []];
     { if (!(_x isEqualType []) || {isNull (_x param [0, objNull])} || {(_x select 0) == _veh}) then { _list deleteAt _forEachIndex } } forEachReversed _list;
     NEO_radioLogic setVariable [format ["NEO_radioGroundArray_%1", _x], _list, true];
 } forEach [WEST, EAST, RESISTANCE, CIVILIAN];
+
+if ((["GROUND", _callsign, "GROUND_RESPAWN_LIMIT"] call NEO_fnc_respawnLeft) == 0) exitWith { ["STR_ALIVE_CS_MSG_OUT_OF_GROUND"] call _say };
 
 sleep (["GROUND", _callsign, _respawn] call NEO_fnc_respawnTime);
 private _out = false;

@@ -32,25 +32,8 @@ switch ((getNumber(configfile >> "CfgVehicles" >> _type >> "side"))) do {
     default {_side = EAST};
 };
 
-//Exit if limit is reached
-if ((["TRANS", _callsign, "TRANS_RESPAWN_LIMIT"] call NEO_fnc_respawnLeft) == 0) exitwith {
-    _replen = ["STR_ALIVE_CS_MSG_OUT_OF_TRANSPORT"];
-    [[player,_replen,"side",_side],"NEO_fnc_messageBroadcast",true,false] spawn BIS_fnc_MP;
-};
-
-//Start respawning if not exited
-sleep (["TRANS", _callsign, _respawn] call NEO_fnc_respawnTime);
-// Checked again after the wait, and taken in the same unscheduled step: 2 aircraft lost close
-// together both passed the check above, both took 1 off, and the limit went below 0, where it
-// never stopped anything again.
-private _outOfAssets = false;
-isNil { _outOfAssets = !(["TRANS", _callsign, "TRANS_RESPAWN_LIMIT"] call NEO_fnc_respawnTake) };
-if (_outOfAssets) exitwith {
-    _replen = ["STR_ALIVE_CS_MSG_OUT_OF_TRANSPORT"];
-    [[player,_replen,"side",_side],"NEO_fnc_messageBroadcast",true,false] spawn BIS_fnc_MP;
-};
-
 //Remove from all side-lists
+// Taken off the lists first: after the limit check, the last one of a callsign stayed on them for good
 {
     private ["_sideArray","_sideIn"];
     _sideIn = _x;
@@ -76,6 +59,25 @@ if (_outOfAssets) exitwith {
 
     NEO_radioLogic setVariable [format["NEO_radioTrasportArray_%1", _sideIn], _sideArray, true];
 } foreach _sides;
+
+//Exit if limit is reached
+if ((["TRANS", _callsign, "TRANS_RESPAWN_LIMIT"] call NEO_fnc_respawnLeft) == 0) exitwith {
+    _replen = ["STR_ALIVE_CS_MSG_OUT_OF_TRANSPORT"];
+    [[player,_replen,"side",_side],"NEO_fnc_messageBroadcast",true,false] spawn BIS_fnc_MP;
+};
+
+//Start respawning if not exited
+sleep (["TRANS", _callsign, _respawn] call NEO_fnc_respawnTime);
+// Checked again after the wait, and taken in the same unscheduled step: 2 aircraft lost close
+// together both passed the check above, both took 1 off, and the limit went below 0, where it
+// never stopped anything again.
+private _outOfAssets = false;
+isNil { _outOfAssets = !(["TRANS", _callsign, "TRANS_RESPAWN_LIMIT"] call NEO_fnc_respawnTake) };
+if (_outOfAssets) exitwith {
+    _replen = ["STR_ALIVE_CS_MSG_OUT_OF_TRANSPORT"];
+    [[player,_replen,"side",_side],"NEO_fnc_messageBroadcast",true,false] spawn BIS_fnc_MP;
+};
+
 
 sleep (floor (random [3,6,9]));
 
