@@ -117,17 +117,36 @@ private _skipCentre = (_used findIf {_centre distance2D _x < _minSeparation}) >=
 // worth doing. Six goes is plenty: each one searches the whole area, so needing
 // more than a couple means the ground is crowded and further tries will not help.
 //
-// Coming back with nothing is different. That means the validator found nowhere
-// clear at all in the whole disc, and asking again would only repeat the same
-// search, so give up at once rather than paying for it six times over.
+// Coming back with nothing can be bad luck too. The validator samples a few hundred
+// points, and on steep or wooded ground (Cam Lao Nam's hills, 29 Nov) one search in
+// three or four finds nothing where the next finds a spot: MACV's objectives on
+// Diamond Hands got no guns at all because the first empty answer ended the search.
+// So an empty answer is asked again once before the search moves on.
+//
+// An objective on an airbase is the other way a search comes back empty: the map's
+// airport area is one wide no-go circle, and SOG's Pleiku Airbase (1800 x 1200 m)
+// covers every MACV objective on Diamond Hands, grass and all. Near a map airport the
+// third search allows that wide area: the runways, taxiways and buildings are still
+// turned away one by one, so the guns go on the open ground between them. Anywhere
+// else the third search covers twice the area instead (a wider circle on an airbase
+// is still inside the airport, and only costs a survey of every object on it). A
+// third empty answer ends the search.
+private _nearAirport = (nearestLocations [_centre, ["Airport"], _radius + 500]) isNotEqualTo [];
+private _searchRadius = _radius;
+private _onAirfield = false;
+private _empty = 0;
 for "_attempt" from 1 to ([6, 12] select (_zone != "")) do {
-    private _found = [_centre, _radius, _envelope, _mode, random 360, _debug, 0.6, [], false, _skipCentre, false, true] call ALiVE_fnc_findCompositionSpawnPosition;
+    private _found = [_centre, _searchRadius, _envelope, _mode, random 360, _debug, 0.6, [], false, _skipCentre, _onAirfield, true] call ALiVE_fnc_findCompositionSpawnPosition;
 
-    // Inside a marker an empty answer can be bad luck too, since the disc searched is wider than the
-    // marker, so only the open search gives up at once
-    if (count _found < 2 && {_zone == ""}) exitWith {
+    // Inside a marker an empty answer is always worth asking again, since the disc searched is wider
+    // than the marker, and the area is never widened past what the mission maker drew
+    if (count _found < 2 && {_zone == ""}) then {
+        _empty = _empty + 1;
+        if (_empty == 2) then { if (_nearAirport) then { _onAirfield = true } else { _searchRadius = _radius * 2 } };
+    };
+    if (_empty >= 3) exitWith {
         if (_debug) then {
-            ["[ALiVE Battery] nowhere clear within %1m of %2", _radius, _centre] call ALiVE_fnc_dump;
+            ["[ALiVE Battery] nowhere clear within %1m of %2, nor %3", _radius, _centre, ["within " + str (_radius * 2) + "m", "on the airfield's open ground"] select _nearAirport] call ALiVE_fnc_dump;
         };
     };
 
