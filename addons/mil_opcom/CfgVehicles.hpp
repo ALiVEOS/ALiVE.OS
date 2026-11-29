@@ -636,6 +636,20 @@ class CfgVehicles {
                                 };
                                 ALiVE_showWhen[] = {{"controltype", "not", "asymmetric"}};
                         };
+                        // Rescue Downed Air Crews (Spicy on Discord, #1159): a motorised group fetches its own side's downed crews
+                        class rescueAirCrews : Combo
+                        {
+                                property = "ALiVE_mil_opcom_rescueAirCrews";
+                                displayName = "$STR_ALIVE_OPCOM_RESCUE_AIR_CREWS";
+                                tooltip = "$STR_ALIVE_OPCOM_RESCUE_AIR_CREWS_COMMENT";
+                                defaultValue = """false""";
+                                class Values
+                                {
+                                        class Yes { name = "Yes"; value = "true"; };
+                                        class No  { name = "No";  value = "false"; };
+                                };
+                                ALiVE_showWhen[] = {{"controltype", "not", "asymmetric"}};
+                        };
 
                         // ---- Reinforcements: any commander but an Asymmetric one ---------
                         class HDR_REINFORCE : ALiVE_ModuleSubTitle { property = "ALiVE_mil_opcom_HDR_REINFORCE"; displayName = "TACTICS - CASUALTY REPLACEMENTS"; ALiVE_showWhen[] = {{"controltype", "not", "asymmetric"}}; };

@@ -398,6 +398,25 @@ switch (_taskState) do {
             };
         };
 
+        // Rescue Downed Air Crews (#1159): a crew nobody can be tasked to rescue goes to its own AI Commander when one
+        // has the setting on. It takes them out of the profile system only once a commander has accepted them.
+        private _fnc_toCommander = {
+            params ["_men", "_sideText", "_class", "_hullKey", ["_tail", ""]];
+            if !(missionNamespace getVariable ["ALiVE_opcom_rescueAirCrews", false]) exitWith {};
+            _men = _men select {!isNull _x && {alive _x} && {!isPlayer _x}};
+            if (_men isEqualTo []) exitWith {};
+            if ((_tail isEqualType "" && {_tail != ""}) || {(_men findIf {_x getVariable ["ALiVE_mil_ato_crew", false]}) > -1}) then {
+                private _terms = [faction (_men select 0), _sideText] call _fnc_atoTerms;
+                if ((random 1) >= (_terms select 1)) then {_men = []};
+            };
+            if (_men isEqualTo []) exitWith {
+                ["C2ISTAR - Task CSAR - %1 came down, air commander rolled no rescue by the AI Commander", _class] call ALiVE_fnc_dump;
+            };
+            private _took = [[], "rescueCrew", [_men, _sideText, _class, _hullKey]] call ALiVE_fnc_OPCOM;
+            if !(_took isEqualTo true) exitWith {};
+            { [_x] call _fnc_releasePilot } forEach _men;
+        };
+
         // A man under a canopy or in an ejection seat. Only somebody seen in a
         // plane's crew seat a moment ago is a pilot; paratroopers never are.
         private _fnc_considerPilot = {
@@ -408,13 +427,13 @@ switch (_taskState) do {
             if (((units group _unit) findIf {isPlayer _x}) > -1) exitWith {};
 
             _unit setVariable ["ALIVE_csarSeen", true];
-            // No task can be offered, so he is left in his profile.
-            if (_autoOff) exitWith {};
             _seat params ["", "_hullKey", "_class", "_tail"];
-
             private _sideText = [side group _unit] call _fnc_sideText;
+            // No task can be offered: his own AI Commander may send for him, else he is left in his profile.
+            if (_autoOff) exitWith {[[_unit], _sideText, _class, _hullKey, _tail] call _fnc_toCommander};
+
             private _offerGate = [_sideText] call _fnc_offerGate;
-            if !(_offerGate select 0) exitWith {};
+            if !(_offerGate select 0) exitWith {[[_unit], _sideText, _class, _hullKey, _tail] call _fnc_toCommander};
 
             // The air commander's own aircraft keep its chance of rescue; a capture has no such roll.
             private _isATO = ((_offerGate select 3) == _sideText) && {(_tail isEqualType "" && {_tail != ""}) || {_unit getVariable ["ALiVE_mil_ato_crew", false]}};
@@ -553,6 +572,7 @@ switch (_taskState) do {
                 private _gate = [_sideText] call _fnc_sideGate;
                 if !(_gate select 0) then {
                     ["C2ISTAR - Task CSAR - %1 came down with %2 of %3 crew alive, nobody on %4 to send", _class, count _survivors, count _aboard, _sideText] call ALiVE_fnc_dump;
+                    [_survivors, _sideText, _class, _hullKey, _tail] call _fnc_toCommander;
                     continue
                 };
                 private _open = ALiVE_c2istar_csarOpen getOrDefault [_sideText, ["", -1e9]];

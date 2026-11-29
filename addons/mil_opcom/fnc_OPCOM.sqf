@@ -185,6 +185,8 @@ switch (_operation) do {
         private _forceReport = parseNumber format ["%1", _logic getVariable ["forceReport", "0"]];
         // Reconstitute Groups (ashtray_by on Discord, 13 Nov): a worn-out group is swapped for a fresh one and filled up at the rear
         private _relieveWorn = (toLower format ["%1", _logic getVariable ["relieveWorn", "true"]]) in ["true", "1"];
+        // Rescue Downed Air Crews (Spicy on Discord, #1159): a motorised group fetches its own side's downed crews
+        private _rescueAirCrews = (toLower format ["%1", _logic getVariable ["rescueAirCrews", "false"]]) in ["true", "1"];
         // Start From Ship (Ando on Discord, 24 Oct): the starting force is aboard a static ship and lands by helicopter
         private _shipStart = (toLower format ["%1", _logic getVariable ["shipStart", "false"]]) in ["true", "1"];
         private _shipInf = floor ((parseNumber format ["%1", _logic getVariable ["shipInfantry", 6]]) max 0);
@@ -566,6 +568,7 @@ switch (_operation) do {
             ["callForHelp", _callForHelp],
             ["keyMoments", _keyMoments],
             ["relieveWorn", _relieveWorn],
+            ["rescueAirCrews", _rescueAirCrews],
             // true while it waits for Go; only "go" clears it, so the empty-server pause and the save menu can't lift it
             ["startPaused", false],
             // per group: [peak men, men last pass, time of the last loss, time it last asked]; runtime only, not saved
@@ -774,6 +777,19 @@ switch (_operation) do {
                     if (!([_handler, "pause", false] call ALiVE_fnc_HashGet) && {([_handler, "controltype", ""] call ALiVE_fnc_HashGet) != "dugin"}) then {
                         [_handler, "relieveWorn"] call ALiVE_fnc_OPCOM;
                     };
+                };
+            };
+        };
+
+        // Rescue Downed Air Crews: C2ISTAR's CSAR watcher hands over a crew nobody can be tasked to rescue, and asks
+        // first only while this is set. Without C2ISTAR nothing spots the crews, which is said once.
+        if (_rescueAirCrews && {_type != "asymmetric"}) then {
+            ALiVE_opcom_rescueAirCrews = true;
+            [_handler] spawn {
+                params ["_handler"];
+                sleep 120;
+                if (isNil "ALIVE_taskHandler") then {
+                    ["OPCOM RESCUE - %1: Rescue Downed Air Crews is on but there is no C2ISTAR module, so no downed crew will be spotted", [_handler, "side", ""] call ALiVE_fnc_HashGet] call ALiVE_fnc_dumpR;
                 };
             };
         };
@@ -2606,6 +2622,255 @@ switch (_operation) do {
         { if !(_x in _seen) then { _unanswered deleteAt _x } } forEach (keys _unanswered);
 
         _result = _sent;
+    };
+
+    // Rescue Downed Air Crews (#1159): C2ISTAR's CSAR watcher hands over its own side's downed crew when there is nobody
+    // on the side to give a rescue task to. Called unscheduled with [men, side text, aircraft class, hull key]; true when
+    // a commander takes them, and only then does the caller take them out of the profile system. One rescue per commander at a time, and a
+    // man who ejects a moment after the others joins the rescue still waiting for his crew to land.
+    case "rescueCrew": {
+        _result = false;
+        if (!isServer || {isNil "OPCOM_instances"}) exitWith {};
+        _args params [["_men", []], ["_sideText", ""], ["_class", ""], ["_hullKey", ""]];
+        if !(_men isEqualType []) exitWith {};
+        _men = _men select { _x isEqualType objNull && {alive _x} && {!isPlayer _x} };
+        if (_men isEqualTo []) exitWith {};
+        private _faction = faction (_men select 0);
+        private _fnc_takes = {
+            params ["_h", "_byFaction"];
+            _h isEqualType [] && {count _h > 2}
+            && {([_h, "rescueAirCrews", false] call ALiVE_fnc_HashGet) isEqualTo true}
+            && {([_h, "side", ""] call ALiVE_fnc_HashGet) == _sideText}
+            && {([_h, "controltype", ""] call ALiVE_fnc_HashGet) != "asymmetric"}
+            && {!_byFaction || {_faction in ([_h, "factions", []] call ALiVE_fnc_HashGet)}}
+        };
+        // the commander of the crew's own faction, else any on its side
+        private _i = OPCOM_instances findIf { [_x, true] call _fnc_takes };
+        if (_i < 0) then { _i = OPCOM_instances findIf { [_x, false] call _fnc_takes } };
+        if (_i < 0) exitWith {};
+        private _h = OPCOM_instances select _i;
+        private _name = getText (configFile >> "CfgVehicles" >> _class >> "displayName");
+        if (_name == "") then { _name = _class };
+
+        // [hull key, men, stage]
+        private _job = [_h, "rescueJob", []] call ALiVE_fnc_HashGet;
+        if (_job isEqualType [] && {_job isNotEqualTo []}) exitWith {
+            if ((_job select 0) == _hullKey && {(_job select 2) == "landing"}) then {
+                { (_job select 1) pushBackUnique _x } forEach _men;
+                _result = true;
+            } else {
+                ["OPCOM RESCUE - %1: %2 crew from a %3 came down while another rescue is under way, so nobody goes for them", _sideText, count _men, _name] call ALiVE_fnc_dump;
+            };
+        };
+        _job = [_hullKey, +_men, "landing"];
+        [_h, "rescueJob", _job] call ALiVE_fnc_HashSet;
+        _result = true;
+        ["OPCOM RESCUE - %1: %2 crew from a %3 are down at grid %4, a rescue is being arranged", _sideText, count _men, _name, mapGridPosition (_men select 0)] call ALiVE_fnc_dump;
+
+        [_h, _job, _name] spawn {
+            params ["_logic", "_job", "_name"];
+            private _RANGE = 6000;     // furthest a rescue group is sent from
+            private _CLEAR = 500;      // no known enemy this close to the crew before anyone goes in
+            private _WAIT  = 900;      // seconds to find a group before the crew is given up
+            private _LEG   = 1200;     // seconds for each leg, out and back
+            private _side = [_logic, "side", ""] call ALiVE_fnc_HashGet;
+            private _factions = [_logic, "factions", []] call ALiVE_fnc_HashGet;
+            private _men = _job select 1;
+            private _fnc_left = { _men select { !isNull _x && {alive _x} } };
+            private _fnc_say = { ["OPCOM RESCUE - %1: %2", _side, _this] call ALiVE_fnc_dump };
+            private _fnc_retire = {
+                private _left = call _fnc_left;
+                if (_left isNotEqualTo []) then { ["retirePilots", "", [_left, "retire"], [], false] call ALIVE_fnc_taskCSAR };
+            };
+            private _fnc_known = {
+                params ["_p"];
+                (([_logic, "knownentities", []] call ALiVE_fnc_HashGet) findIf {
+                    !isNil "_x" && {_x isEqualType []} && {count _x > 1} && {(_x select 1) isEqualType []} && {((_x select 1) distance2D _p) < _CLEAR}
+                }) >= 0
+            };
+
+            // 1. down: out of the seat, chute or wreck once on the ground, onto safe ground, and held there
+            private _until = time + 180;
+            waitUntil {
+                sleep 2;
+                private _left = call _fnc_left;
+                _left isEqualTo [] || {time > _until}
+                || {(_left findIf { private _v = vehicle _x; ((getPosATL _v) select 2) > 3 || {abs (speed _v) > 3} }) < 0}
+            };
+            _job set [2, "waiting"];
+            {
+                private _unit = _x;
+                if !(isNull objectParent _unit) then {
+                    if (local _unit) then { moveOut _unit } else { [_unit] remoteExecCall ["moveOut", _unit] };
+                };
+                private _spot = ["findRestSpot", "", [getPosATL _unit, _unit], [], false] call ALIVE_fnc_taskCSAR;
+                if (_spot isEqualTo []) then {
+                    ["retirePilots", "", [[_unit], "retire"], [], false] call ALIVE_fnc_taskCSAR;
+                    _men deleteAt (_men find _unit);
+                } else {
+                    if ((_spot distance2D _unit) > 0.5) then { _unit setPosATL _spot };
+                    _unit setVariable ["ALIVE_csarHeld", true, true];
+                    ["pilotHold", "", [_unit], [], false] remoteExec ["ALIVE_fnc_taskCSAR", _unit];
+                };
+            } forEach (call _fnc_left);
+            if ((call _fnc_left) isEqualTo []) exitWith {
+                [_logic, "rescueJob", []] call ALiVE_fnc_HashSet;
+                format ["nobody from the %1 is left to rescue", _name] call _fnc_say;
+            };
+            private _at = getPosATL ((call _fnc_left) select 0);
+
+            // 2. the nearest free motorised or mechanised group within reach, with a seat for each man
+            private _force = ""; private _kind = "";
+            private _why = "";
+            _until = time + _WAIT;
+            while { _force == "" && {time < _until} && {(call _fnc_left) isNotEqualTo []} } do {
+                _why = "";
+                if ([_at] call _fnc_known) then { _why = format ["a known enemy is within %1 m of them", _CLEAR] } else {
+                    // a group with a free seat for each man first; the men ride on as a count, so a full one will do
+                    private _full = ""; private _fullKind = "";
+                    {
+                        private _k = _x;
+                        private _c = ([_logic, "NearestAvailableSection", [_at, 1, [_k], "MIL", true]] call MAINCLASS) param [0, ""];
+                        private _p = if (_c isEqualType "" && {_c != ""}) then { [ALIVE_profileHandler, "getProfile", _c] call ALIVE_fnc_profileHandler };
+                        if (!isNil "_p" && {!([_p, "busy", false] call ALiVE_fnc_HashGet)}
+                            && {(([_p, "position", [0,0,0]] call ALiVE_fnc_HashGet) distance2D _at) <= _RANGE}) then {
+                            private _seats = 0;
+                            {
+                                private _vp = [ALIVE_profileHandler, "getProfile", _x] call ALIVE_fnc_profileHandler;
+                                if (!isNil "_vp") then { private _e = _vp call ALIVE_fnc_profileVehicleAssignmentGetEmptyPositions; _seats = _seats + (_e param [4, 0]) + (_e param [5, 0]) };
+                            } forEach ([_p, "vehiclesInCommandOf", []] call ALiVE_fnc_HashGet);
+                            if !([_logic, "seaBlocked", [_p, _at]] call MAINCLASS) then {
+                                if (_seats >= count (call _fnc_left)) exitWith { _force = _c; _kind = _k };
+                                if (_full == "") then { _full = _c; _fullKind = _k };
+                            };
+                        };
+                        if (_force != "") exitWith {};
+                    } forEach ["motorized", "mechanized"];
+                    if (_force == "" && {_full != ""}) then { _force = _full; _kind = _fullKind };
+                    if (_force == "") then { _why = format ["no free motorised or mechanised group is within %1 km", _RANGE / 1000] };
+                };
+                if (_force == "") then { sleep 20 };
+            };
+            if (_force == "") exitWith {
+                call _fnc_retire;
+                [_logic, "rescueJob", []] call ALiVE_fnc_HashSet;
+                format ["nobody went for the %1 crew at grid %2: %3", _name, mapGridPosition _at, [_why, "they did not survive"] select ((call _fnc_left) isEqualTo [])] call _fnc_say;
+            };
+
+            // where it brings them: a logistics hub, else the HQ, else the nearest quiet objective, else where it started
+            private _profile = [ALIVE_profileHandler, "getProfile", _force] call ALIVE_fnc_profileHandler;
+            private _from = [_profile, "position", [0,0,0]] call ALiVE_fnc_HashGet;
+            private _picks = [];
+            if (!isNil "ALIVE_ML_supplyNetwork") then {
+                private _hubs = []; private _hqs = [];
+                {
+                    {
+                        if (_x isEqualType [] && {count _x > 0} && {(_x select 0) isEqualType []}) then {
+                            if ((_x param [3, ""]) isEqualTo "HUB") then { _hubs pushBack [_x select 0, "a logistics hub"] } else {
+                                if (_x param [2, false]) then { _hqs pushBack [_x select 0, "the commander's HQ"] };
+                            };
+                        };
+                    } forEach ([ALIVE_ML_supplyNetwork, _x, []] call ALIVE_fnc_hashGet);
+                } forEach _factions;
+                _picks append ([_hubs, [], { (_x select 0) distance2D _at }, "ASCEND"] call BIS_fnc_sortBy);
+                _picks append _hqs;
+            };
+            private _quiet = (([_logic, "objectives", []] call ALiVE_fnc_HashGet) select {
+                !([_x, "deleted", false] call ALiVE_fnc_HashGet)
+                && {([_x, "opcom_state", ""] call ALiVE_fnc_HashGet) in ["reserve", "reserving", "idle"]}
+                && {!([_x, "manualTask", false] call ALiVE_fnc_HashGet)}
+            }) apply { [[_x, "center", [0,0,0]] call ALiVE_fnc_HashGet, format ["objective %1", [_x, "objectiveID", ""] call ALiVE_fnc_HashGet]] };
+            _picks append ([_quiet, [], { (_x select 0) distance2D _at }, "ASCEND"] call BIS_fnc_sortBy);
+            private _r = _picks findIf {
+                private _p = _x select 0;
+                count _p > 1 && {!surfaceIsWater _p} && {(_p distance2D _at) > _CLEAR} && {!([_p] call _fnc_known)}
+                && {!([_logic, "seaBlocked", [_profile, _p]] call MAINCLASS)}
+            };
+            (if (_r < 0) then { [_from, "where the group started"] } else { _picks select _r }) params ["_rear", "_rearWhat"];
+
+            // held under a one-off objective while it is out, as a pulled-back group is, so the commander leaves it be
+            private _objectivesByID = [_logic, "objectivesByID", createHashMap] call ALiVE_fnc_HashGet;
+            private _seq = ([_logic, "manualTaskSequence", 0] call ALiVE_fnc_HashGet) + 1;
+            private _mid = format ["%1_manual_%2", [_logic, "opcomID", "OPCOM"] call ALiVE_fnc_HashGet, _seq];
+            while { !isNil {_objectivesByID get _mid} } do {
+                _seq = _seq + 1;
+                _mid = format ["%1_manual_%2", [_logic, "opcomID", "OPCOM"] call ALiVE_fnc_HashGet, _seq];
+            };
+            [_logic, "manualTaskSequence", _seq] call ALiVE_fnc_HashSet;
+            private _hold = [_logic, "addObjective", [_mid, _at, 100, "internal", 100, "internal"]] call MAINCLASS;
+            [_hold, "manualTask", true] call ALiVE_fnc_HashSet;
+            [_hold, "manualSince", time] call ALiVE_fnc_HashSet;
+            [_logic, "setObjectiveSection", [_hold, [_force]]] call MAINCLASS;
+
+            private _fnc_send = {
+                params ["_dest", "_speed"];
+                [_profile, "clearWaypoints"] call ALIVE_fnc_profileEntity;
+                [_profile, "clearActiveCommands"] call ALIVE_fnc_profileEntity;
+                [_profile, "addWaypoint", [_dest, 30, "MOVE", _speed, 40, [], "NO CHANGE", "NO CHANGE", "AWARE"] call ALIVE_fnc_createProfileWaypoint] call ALIVE_fnc_profileEntity;
+                private _stay = [_dest, 0, "HOLD", "LIMITED", 30, [], "NO CHANGE", "YELLOW", "AWARE"] call ALIVE_fnc_createProfileWaypoint;
+                // never completes on its own: the group waits there for the next leg
+                [_stay, "statements", ["false", ""]] call ALiVE_fnc_hashSet;
+                [_profile, "addWaypoint", _stay] call ALIVE_fnc_profileEntity;
+            };
+            private _fnc_gone = {
+                _profile = [ALIVE_profileHandler, "getProfile", _force] call ALIVE_fnc_profileHandler;
+                isNil "_profile" || {isNil {([_logic, "objectivesByID", createHashMap] call ALiVE_fnc_HashGet) get _mid}}
+            };
+            private _fnc_handBack = {
+                if (!isNil "_profile") then {
+                    [_profile, "clearWaypoints"] call ALIVE_fnc_profileEntity;
+                    [_profile, "clearActiveCommands"] call ALIVE_fnc_profileEntity;
+                };
+                if (!isNil {([_logic, "objectivesByID", createHashMap] call ALiVE_fnc_HashGet) get _mid}) then { [_logic, "removeObjective", _mid] call MAINCLASS };
+                [_logic, "rescueJob", []] call ALiVE_fnc_HashSet;
+            };
+            private _fnc_near = { params ["_p", "_d"]; (([_profile, "position", [0,0,0]] call ALiVE_fnc_HashGet) distance2D _p) < _d };
+
+            _job set [2, "out"];
+            [_at, "FULL"] call _fnc_send;
+            format ["%1 group %2 goes for %3 crew from the %4 at grid %5, %6 m away, and will bring them to %7",
+                _kind, _force, count (call _fnc_left), _name, mapGridPosition _at, round (_from distance2D _at), _rearWhat] call _fnc_say;
+
+            // 3. out to the crew
+            _until = time + _LEG;
+            waitUntil { sleep 10; (call _fnc_gone) || {(call _fnc_left) isEqualTo []} || {time > _until} || {[_at, 75] call _fnc_near} };
+            if (call _fnc_gone) exitWith { call _fnc_handBack; call _fnc_retire; format ["group %1 was lost on its way to the %2 crew", _force, _name] call _fnc_say };
+            if ((call _fnc_left) isEqualTo []) exitWith { call _fnc_handBack; format ["the %1 crew died before group %2 reached them", _name, _force] call _fnc_say };
+            if !([_at, 75] call _fnc_near) exitWith { call _fnc_handBack; call _fnc_retire; format ["group %1 did not reach the %2 crew in %3 minutes", _force, _name, _LEG / 60] call _fnc_say };
+
+            // 4. aboard: with the group spawned the men walk to its vehicle first, and ride on as a count
+            private _g = _profile select 2 select 13;
+            if (_profile select 2 select 1 && {_g isEqualType grpNull} && {!isNull _g}) then {
+                private _ride = vehicle leader _g;
+                {
+                    private _unit = _x;
+                    if (local _unit) then {
+                        { _unit enableAI _x } forEach ["MOVE", "PATH"];
+                        _unit setUnitPos "AUTO";
+                        _unit doMove (getPosATL _ride);
+                    };
+                } forEach (call _fnc_left);
+                private _walk = time + 30;
+                waitUntil { sleep 1; time > _walk || {((call _fnc_left) findIf { (_x distance2D _ride) > 8 }) < 0} };
+            };
+            private _carried = count (call _fnc_left);
+            { private _grp = group _x; deleteVehicle _x; _grp call ALiVE_fnc_DeleteGroupRemote } forEach (call _fnc_left);
+            _job set [2, "back"];
+            [_rear, "NORMAL"] call _fnc_send;
+            format ["group %1 picked up %2 crew from the %3 and is bringing them to %4", _force, _carried, _name, _rearWhat] call _fnc_say;
+
+            // 5. back to the rear, then handed back to the commander
+            _until = time + _LEG;
+            waitUntil { sleep 10; (call _fnc_gone) || {time > _until} || {[_rear, 100] call _fnc_near} };
+            if (call _fnc_gone) exitWith { call _fnc_handBack; format ["group %1 was lost on the way back, with %2 crew from the %3", _force, _carried, _name] call _fnc_say };
+            private _home = [_rear, 100] call _fnc_near;
+            call _fnc_handBack;
+            if (_home) then {
+                format ["group %1 brought %2 crew from the %3 back to %4", _force, _carried, _name, _rearWhat] call _fnc_say;
+            } else {
+                format ["group %1 did not reach %2 in %3 minutes; the %4 crew from the %5 count as back", _force, _rearWhat, _LEG / 60, _carried, _name] call _fnc_say;
+            };
+        };
     };
 
     // Reconstitute Groups (ashtray_by on Discord, 13 Nov). Every minute, a group holding or taking an objective that is

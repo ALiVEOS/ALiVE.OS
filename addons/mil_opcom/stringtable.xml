@@ -525,6 +525,12 @@
 <Key ID="STR_ALIVE_OPCOM_RELIEVE_WORN_COMMENT">
     <English>Any commander that doesn't start the mission as Insurgency (Asymmetric) (Dug In keeps everyone in place). Yes (the default) swaps a worn-out group at an objective for a fresh one and pulls it back to be filled up. Worn means no losses for 5 minutes and no known enemy within 500 m, and either under half the men it has had, 2 men or fewer, or most of its men out of ammunition. A free group of the same kind takes its place, or one from a quiet objective that keeps at least one; with none free it stays. It pulls back to the nearest Logistics Hub, else the commander's HQ, else the nearest quiet objective, never one with a known enemy within 500 m. There an infantry group gets its missing men back from the Military Logistics force pool, one point a man, and is rearmed, then returns to the commander. One that can't be filled up stays there as a garrison. At most 2 groups a minute, and a group is relieved at most once every 15 minutes. No leaves worn groups where they are.</English>
 </Key>
+<Key ID="STR_ALIVE_OPCOM_RESCUE_AIR_CREWS">
+    <English>Rescue Downed Air Crews</English>
+</Key>
+<Key ID="STR_ALIVE_OPCOM_RESCUE_AIR_CREWS_COMMENT">
+    <English>Any commander that doesn't start the mission as Insurgency (Asymmetric). Yes sends a motorised or mechanised group to pick up the survivors when one of this commander's aircraft goes down and there is nobody on its side to give a rescue task to, then brings them back to a Logistics Hub, the HQ or a quiet objective. The nearest free group within 6 km goes, one with a free seat for each survivor first, one rescue at a time, once no known enemy is within 500 m of the survivors. Needs a C2ISTAR module, which spots the crews: pilots who eject always, and crews who come down with their aircraft only with CSAR Starts At The Crash Site on. No (the default) leaves survivors where they came down.</English>
+</Key>
 <Key ID="STR_ALIVE_OPCOM_SHIP_START">
     <English>Start From Ship</English>
 </Key>
