@@ -3406,6 +3406,7 @@ switch(_operation) do {
                                             private _padL = createVehicle ["Land_HelipadEmpty_F", [_destPos select 0, _destPos select 1, 0], [], 0, "CAN_COLLIDE"];
                                             _padL setVariable ["ALiVE_padOwner", "mil_logistics", true];
                                             [_padL] spawn { sleep 300; deleteVehicle (_this select 0) };
+                                            _heli setVariable ["alive_ml_spot_pad", _padL];
                                             _heli landAt _padL;
                                             _stuckRecoveryAttempts = 2;
                                             _stuckTimer = 0;
@@ -3922,9 +3923,13 @@ switch(_operation) do {
                                     // profile waypoint is set.
                                     // One told to land to put its supplies out keeps that order and its engine off, and sat at
                                     // the spot through the whole return (9 minutes, NUC): the landing is called off first
-                                    if (_cargoOut || {_heli getVariable ["alive_ml_cargo_land", false]}) then {
+                                    // So does one told to land at its spot when it stuck short: it never could, its men went
+                                    // out by parachute, and it hovered there with nothing to do (DrDetroit, 29 Nov)
+                                    private _spotPad = _heli getVariable ["alive_ml_spot_pad", objNull];
+                                    if (_cargoOut || {_heli getVariable ["alive_ml_cargo_land", false]} || {!isNull _spotPad}) then {
                                         [_heli, "NONE"] call ALiVE_fnc_landRemote;
                                         [_heli, true] remoteExecCall ["engineOn", _heli];
+                                        deleteVehicle _spotPad;
                                     };
                                     _heli flyInHeight 150;
                                     (group (driver _heli)) setSpeedMode "FULL";
