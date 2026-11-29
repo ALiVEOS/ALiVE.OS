@@ -19,8 +19,9 @@ The rest are warnings (the N_ ones are notes, shown with them).
 Optional entries: a unit or vehicle ticked Optional goes in an optional part,
 with every vehicle that has him in a seat and every group he or that vehicle is
 in. The main part's mods are worked out from the rest alone; an optional entry's
-set is what it needs beyond them, and entries with the same set share one part,
-ALiVE_FS_<TAG>_O_<6 hex of the sorted set>. Backpacks and turret stubs go with
+set is the mods it needs beyond them (mods, not addons: one mod is often many
+addons), and entries with the same mods share one part, ALiVE_FS_<TAG>_O_<6 hex
+of the sorted mod names>. Backpacks and turret stubs go with
 the parts that use them (a copy in each optional part when no main entry does).
 The crates are made from the main part's men. With nothing ticked, the plan is
 the same as before optional parts existed.
@@ -231,20 +232,28 @@ if (_anyOpt) then {
         } forEach (keys _ticked);
     };
     { _warnings pushBack ["N_OPT_NOTHING", [(_x call _entryOf) getOrDefault ["name", _x]]] } forEach _nothing;
-    // the sets, in faction order
+    // the sets, in faction order. A part is a set of MODS, not of addons: one mod is often many addons, and an
+    // entry using a few of a mod's addons and another using others made two parts for the one mod (a faction from
+    // four mods needed 20 parts against the cap of 8). Each part's addon list is every addon its entries use, for
+    // its requiredAddons
+    private _modOf = _full get "modOf";
     {
         if (_x in _setOf) then {
             private _l = keys (_setOf get _x);
-            _l sort true;
-            private _k = _l joinString ",";
+            private _mods = [];
+            { _mods pushBackUnique (_modOf getOrDefault [_x, _x]) } forEach _l;
+            _mods sort true;
+            private _k = _mods joinString ",";
             _partOf set [_x, _k];
             if !(_k in _setAddons) then {
                 _sets pushBack _k;
-                _setAddons set [_k, _l apply { _spell getOrDefault [_x, _x] }];
+                _setAddons set [_k, []];
             };
+            private _have = _setAddons get _k;
+            { _have pushBackUnique (_spell getOrDefault [_x, _x]) } forEach _l;
         };
     } forEach (_men + _vehs + (_faction getOrDefault ["groupOrder", []]));
-    private _modOf = _full get "modOf";
+    { _y sort true } forEach _setAddons;
     {
         private _names = [];
         { private _m = _modOf getOrDefault [toLower _x, _x]; if !(_m in _names) then { _names pushBack _m } } forEach (_setAddons get (_partOf get _x));

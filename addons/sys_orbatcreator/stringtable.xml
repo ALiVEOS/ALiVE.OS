@@ -1569,6 +1569,6 @@
     <English>These categories have groups only when an optional part is loaded: %1.</English>
 </Key>
 <Key ID="STR_ALIVE_FS_E_OPT_SETS">
-    <English>The optional entries need %1 different sets of mods, and an export can have at most %2 optional parts. Untick some, or give them the same mods.</English>
+    <English>The optional entries need %1 different combinations of mods, and an export can have at most %2 optional parts, one for each combination. Untick some, or keep to entries that need the same mods.</English>
 </Key>
 </Container></Package></Project>
