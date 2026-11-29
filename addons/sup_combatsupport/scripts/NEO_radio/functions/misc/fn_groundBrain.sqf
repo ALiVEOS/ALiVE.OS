@@ -143,7 +143,10 @@ while { alive _veh && {(call _fnc_crewAboard) isNotEqualTo []} } do {
 ["ALiVE Combat Support - ground transport %1 (%2) is lost at %3: %4; its crew %5. %6", _callsign, _type, mapGridPosition _veh,
     ["it has no living crew of its own aboard", "it is destroyed"] select (!alive _veh),
     (units _grp) apply { [typeOf _x, alive _x, ["out of it", "aboard"] select (vehicle _x == _veh), round (_x distance _veh)] },
-    ["It is taken off the list until it respawns", "It was removed by the mission"] select (_veh getVariable ["NEO_groundRemoved", false])] call ALiVE_fnc_dump;
+    if (_veh getVariable ["NEO_groundRemoved", false]) then { "It was removed by the mission" } else {
+        // the last one of its callsign doesn't come back: said so, not "until it respawns"
+        ["It is taken off the list until it respawns", "It is taken off the list; no respawns are left for it"] select ((["GROUND", _callsign, "GROUND_RESPAWN_LIMIT"] call NEO_fnc_respawnLeft) == 0)
+    }] call ALiVE_fnc_dump;
 _veh setVariable ["NEO_radioGroundRun", -1, true];
 _veh setVariable ["NEO_radioGroundUnitStatus", "KILLED", true];
 if !(_veh getVariable ["NEO_groundRemoved", false]) then {

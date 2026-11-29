@@ -193,7 +193,11 @@ if (isNil "ALiVE_CS_unitPins") then {
                     _x params [["_veh", objNull, [objNull]], ["_grp", grpNull, [grpNull]], ["_callsign", "", [""]]];
                     private _v = if (!isNull _grp && {{alive _x} count units _grp > 0}) then { vehicle leader _grp } else { vehicle _veh };
                     if (!isNull _v && {alive _v} && {_callsign != ""}) then {
-                        private _pre = switch (side group _v) do { case EAST: {"o_"}; case RESISTANCE: {"n_"}; default {"b_"} };
+                        // a hull with no crew left has no side of its own and was drawn as BLUFOR (a red side's
+                        // MEDEVAC showed blue): it keeps the side it serves, so players can still find it
+                        private _s = side group _v;
+                        if !(_s in [WEST, EAST, RESISTANCE]) then { _s = _v getVariable ["NEO_groundSide", playerSide] };
+                        private _pre = switch (_s) do { case EAST: {"o_"}; case RESISTANCE: {"n_"}; default {"b_"} };
                         _want set [format ["ALiVE_csUnit_%1", _callsign], [_v, _pre + ([_v] call _kindOf), _callsign]];
                     };
                 } forEach (NEO_radioLogic getVariable [format [_key, playerSide], []]);
