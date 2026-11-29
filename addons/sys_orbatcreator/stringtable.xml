@@ -456,7 +456,7 @@
     <English>Paint, Pylons (the base vehicle's presets) and Parts (slat armour, camo nets and the like) show on the preview and go into the mod.</English>
 </Key>
 <Key ID="STR_ALIVE_FS_HELP_VEHICLES_5">
-    <English>Cargo, Edit sets what the vehicle carries: as the base vehicle, empty, or your own list, filled from a unit's gear or the base vehicle's cargo.</English>
+    <English>Cargo, Edit sets what the vehicle carries: as the base vehicle, empty, or your own list, filled with any weapon, magazine, item or backpack, a unit's gear or the base vehicle's cargo.</English>
 </Key>
 <Key ID="STR_ALIVE_FS_HELP_GROUPS_1">
     <English>Pick an ALiVE category, then New adds a group to it. Copy and Delete work on the selected group.</English>
@@ -880,6 +880,21 @@
 </Key>
 <Key ID="STR_ALIVE_FS_CG_ADDUNIT_TIP">
     <English>Adds the unit's weapons, magazines, items and backpack, once each as worn</English>
+</Key>
+<Key ID="STR_ALIVE_FS_CG_L_ITEM">
+    <English>Add an item</English>
+</Key>
+<Key ID="STR_ALIVE_FS_CG_ITEMFIND_TIP">
+    <English>Type part of a name or class to narrow the list</English>
+</Key>
+<Key ID="STR_ALIVE_FS_CG_ADDITEM_TIP">
+    <English>Adds one of the picked weapon, magazine, item or backpack; set the count in the list</English>
+</Key>
+<Key ID="STR_ALIVE_FS_CG_ITEM_MORE">
+    <English>%1 of %2 shown, type more to narrow them</English>
+</Key>
+<Key ID="STR_ALIVE_FS_S_CARGO_ITEM_NONE">
+    <English>Pick an item first, or type its class in the box.</English>
 </Key>
 <Key ID="STR_ALIVE_FS_CG_BASE">
     <English>Add the base vehicle's cargo</English>

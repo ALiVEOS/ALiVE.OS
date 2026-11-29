@@ -235,7 +235,7 @@ class ALiVE_FS_FactionPicker {
 
 // ---------------------------------------------------------------- cargo (30 x 18.8)
 #define FS_CG_W 30
-#define FS_CG_H 18.8
+#define FS_CG_H 19.95
 
 class ALiVE_FS_Cargo {
     idd = FS_IDD_CARGO;
@@ -263,6 +263,10 @@ class ALiVE_FS_Cargo {
         class UnitLabel : ModeLabel {
             text = "$STR_ALIVE_FS_CG_L_UNIT";
             y = FS_PY(14.6,FS_CG_H);
+        };
+        class ItemLabel : ModeLabel {
+            text = "$STR_ALIVE_FS_CG_L_ITEM";
+            y = FS_PY(15.75,FS_CG_H);
         };
     };
 
@@ -336,11 +340,33 @@ class ALiVE_FS_Cargo {
             w = FS_W(4.9);
             onButtonClick = "['unit', _this] call ALiVE_fnc_fsStudioCargo";
         };
+        // any weapon, magazine, item or backpack: the box narrows the combo by name or class
+        class ItemFind : ALiVE_FS_RscEdit {
+            idc = FS_IDC_CG_ITEMFIND;
+            tooltip = "$STR_ALIVE_FS_CG_ITEMFIND_TIP";
+            x = FS_PX(9,FS_CG_W);
+            y = FS_PY(15.75,FS_CG_H);
+            w = FS_W(5.8);
+            onKeyUp = "['find', _this] call ALiVE_fnc_fsStudioCargo";
+        };
+        class Item : ALiVE_FS_RscCombo {
+            idc = FS_IDC_CG_ITEM;
+            x = FS_PX(15,FS_CG_W);
+            y = FS_PY(15.75,FS_CG_H);
+            w = FS_W(9.4);
+        };
+        class AddItem : AddUnit {
+            idc = FS_IDC_CG_ADDITEM;
+            text = "$STR_ALIVE_FS_CG_ADDUNIT";
+            tooltip = "$STR_ALIVE_FS_CG_ADDITEM_TIP";
+            y = FS_PY(15.75,FS_CG_H);
+            onButtonClick = "['item', _this] call ALiVE_fnc_fsStudioCargo";
+        };
         class Base : SetCount {
             idc = FS_IDC_CG_BASE;
             text = "$STR_ALIVE_FS_CG_BASE";
             x = FS_PX(0.5,FS_CG_W);
-            y = FS_PY(15.85,FS_CG_H);
+            y = FS_PY(17,FS_CG_H);
             w = FS_W(29);
             onButtonClick = "['base', _this] call ALiVE_fnc_fsStudioCargo";
         };
@@ -348,7 +374,7 @@ class ALiVE_FS_Cargo {
             idc = FS_IDC_CG_CLOSE;
             text = "$STR_ALIVE_FS_BTN_CLOSE";
             x = FS_PX(0.5,FS_CG_W);
-            y = FS_PY(17.4,FS_CG_H);
+            y = FS_PY(18.55,FS_CG_H);
             w = FS_W(29);
             onButtonClick = "['close', _this] call ALiVE_fnc_fsStudioCargo";
         };

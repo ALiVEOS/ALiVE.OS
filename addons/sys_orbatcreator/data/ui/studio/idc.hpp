@@ -244,6 +244,9 @@
 #define FS_IDC_CG_ADDUNIT           14839
 #define FS_IDC_CG_BASE              14840
 #define FS_IDC_CG_CLOSE             14841
+#define FS_IDC_CG_ITEMFIND          14842
+#define FS_IDC_CG_ITEM              14843
+#define FS_IDC_CG_ADDITEM           14844
 
 #define FS_IDC_TB_TITLE             14851
 #define FS_IDC_TB_TEXT              14852

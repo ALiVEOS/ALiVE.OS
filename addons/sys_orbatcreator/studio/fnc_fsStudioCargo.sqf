@@ -19,6 +19,9 @@ or what one of the faction's supply crates holds.
     - "remove" / "clear": the picked row, or every row;
     - "unit": adds a faction unit's gear (from the unit combo): its weapons,
       magazines, items and backpack, each counted once per time it is worn;
+    - "find": the item box narrows the item combo, by name or class;
+    - "item": adds one of the item picked in the combo (or a class typed whole in
+      the box): any weapon, magazine, item or backpack the loaded mods have;
     - "base": adds the base vehicle's own cargo;
     - "close".
 Every change is saved at once (the model's "set" of cargo and cargoMode, or the
@@ -130,6 +133,44 @@ private _addAll = {
     [_list] call _save;
     if (_skipped > 0) then { [1, "S_CARGO_FULL", [_skipped]] call ALiVE_fnc_fsStudioStatus };
 };
+// every public weapon, magazine, item and backpack as [search text, shown name, class], built once per game
+private _gearIndex = {
+    private _index = uiNamespace getVariable "ALiVE_FS_cargoGear";
+    if (!isNil "_index") exitWith { _index };
+    _index = [];
+    private _seen = createHashMap;
+    {
+        _x params ["_root", "_cond"];
+        {
+            private _class = configName _x;
+            private _name = getText (_x >> "displayName");
+            if (!(_name isEqualTo "") && {!((toLower _class) in _seen)}) then {
+                _seen set [toLower _class, true];
+                _index pushBack [toLower (_name + " " + _class), format ["%1 (%2)", _name, _class], _class];
+            };
+        } forEach (_cond configClasses (configFile >> _root));
+    } forEach [
+        ["CfgWeapons", "getNumber (_x >> 'scope') >= 2"],
+        ["CfgMagazines", "getNumber (_x >> 'scope') >= 2"],
+        ["CfgVehicles", "getNumber (_x >> 'scope') >= 2 && {configName _x isKindOf 'Bag_Base'}"],
+        ["CfgGlasses", "getNumber (_x >> 'scope') >= 2"]
+    ];
+    _index sort true;
+    uiNamespace setVariable ["ALiVE_FS_cargoGear", _index];
+    _index
+};
+// the item combo: the gear whose name or class holds the box's text, at most 200 rows
+private _fillItems = {
+    private _find = toLower ctrlText (_popup displayCtrl FS_IDC_CG_ITEMFIND);
+    private _combo = _popup displayCtrl FS_IDC_CG_ITEM;
+    private _all = call _gearIndex;
+    private _rows = if (_find isEqualTo "") then { _all } else { _all select { (_x select 0) find _find > -1 } };
+    lbClear _combo;
+    { private _i = _combo lbAdd (_x select 1); _combo lbSetData [_i, _x select 2] } forEach (_rows select [0, 200]);
+    if (lbSize _combo > 0) then { _combo lbSetCurSel 0 };
+    _combo ctrlSetTooltip (if (count _rows > 200) then { format [localize "STR_ALIVE_FS_CG_ITEM_MORE", 200, count _rows] } else { "" });
+};
+
 // a getUnitLoadout array as [class, count] pairs
 private _gearOf = {
     params ["_loadout"];
@@ -183,6 +224,7 @@ switch (_op) do {
             };
         } forEach (_faction getOrDefault ["unitOrder", []]);
         if (lbSize _who > 0) then { _who lbSetCurSel 0 };
+        call _fillItems;
         ["fill"] call ALiVE_fnc_fsStudioCargo;
     };
     case "fill": {
@@ -242,6 +284,18 @@ switch (_op) do {
         private _uid = if (lbCurSel _who < 0) then { "" } else { _who lbData (lbCurSel _who) };
         if !(_uid in _units) exitWith {};
         [[(_units get _uid) getOrDefault ["loadout", []]] call _gearOf] call _addAll;
+    };
+    case "find": {
+        if (isNull _popup) exitWith {};
+        call _fillItems;
+    };
+    case "item": {
+        private _combo = _popup displayCtrl FS_IDC_CG_ITEM;
+        private _class = if (lbCurSel _combo < 0) then { "" } else { _combo lbData (lbCurSel _combo) };
+        // nothing matched in the combo: a class typed whole in the box still goes in
+        if (_class isEqualTo "") then { _class = ctrlText (_popup displayCtrl FS_IDC_CG_ITEMFIND) };
+        if (([_class] call _kindOf) < 0) exitWith { [1, "S_CARGO_ITEM_NONE"] call ALiVE_fnc_fsStudioStatus };
+        [[[_class, 1]]] call _addAll;
     };
     case "base": {
         private _cfg = configFile >> "CfgVehicles" >> (_entry getOrDefault ["base", ""]);
