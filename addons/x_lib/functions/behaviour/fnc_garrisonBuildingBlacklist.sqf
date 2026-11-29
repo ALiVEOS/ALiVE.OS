@@ -44,6 +44,19 @@ Jman
 
 if !(isNil "ALiVE_garrisonBuildingBlacklistCache") exitWith { ALiVE_garrisonBuildingBlacklistCache };
 
+// One caller works the list out. Garrisons and CQB start together at mission start, and each used to run the
+// model scan below (about a third of a second) before the first had stored its answer. The flag is taken in one
+// unbroken step; a scheduled caller that finds it taken waits for the answer, and an unscheduled one, which
+// can't wait, works it out itself as before.
+private _mine = false;
+isNil { if (isNil "ALiVE_garrisonBuildingBlacklistBusy") then { ALiVE_garrisonBuildingBlacklistBusy = true; _mine = true } };
+if (!_mine && {canSuspend}) then {
+    // never stuck: if the first caller died before storing its answer, this one works it out after 10 s
+    private _until = diag_tickTime + 10;
+    waitUntil { !isNil "ALiVE_garrisonBuildingBlacklistCache" || {diag_tickTime > _until} };
+};
+if !(isNil "ALiVE_garrisonBuildingBlacklistCache") exitWith { ALiVE_garrisonBuildingBlacklistCache };
+
 private _classes = [];
 
 private _fnc_add = {
