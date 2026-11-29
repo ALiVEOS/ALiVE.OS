@@ -350,6 +350,8 @@ switch(_operation) do {
             ["ingressMarker", ""],
             ["ingressAlways", false],
             ["virtualSlots", 0],
+            // a class list per slot from Ingress Aircraft Types; an empty list is the usual pick
+            ["virtualSlotTypes", []],
             ["isVirtual", false],
 
             // The HQ, and how it came to be one: building (a suitable one
@@ -596,6 +598,14 @@ switch(_operation) do {
                 _slots = round (parseNumber _slotsRaw);
             };
             [_logic, "virtualSlots", ((_slots max 1) min 12)] call ALIVE_fnc_hashSet;
+            // Ingress Aircraft Types: "a;b,c;;d" is slot 1 a, slot 2 b or c, slot 3 the usual pick, slot 4 d
+            private _typesRaw = _module getVariable ["virtualSlotTypes", ""];
+            if !(_typesRaw isEqualType "") then { _typesRaw = "" };
+            private _slotTypes = ([_typesRaw, ";"] call CBA_fnc_split) apply {
+                (([_x, ","] call CBA_fnc_split) apply { [_x] call CBA_fnc_trim }) select { _x != "" }
+            };
+            if ((_slotTypes findIf { _x isNotEqualTo [] }) < 0) then { _slotTypes = [] };
+            [_logic, "virtualSlotTypes", _slotTypes] call ALIVE_fnc_hashSet;
             // Written back as the list, so whoever reads the setting later
             // gets marker names rather than the text the mission maker typed.
             _module setVariable ["airspace", +_valid];
@@ -1318,6 +1328,7 @@ switch(_operation) do {
                 ["isCarrier", _isCarrier],
                 ["isVirtual", _isVirtual],
                 ["virtualSlots", [_logic, "virtualSlots", 6] call ALIVE_fnc_hashGet],
+                ["virtualSlotTypes", +([_logic, "virtualSlotTypes", []] call ALIVE_fnc_hashGet)],
                 ["airspace", _airspaces param [0, ""]],
                 // the place lists each profile it turns down only with this on
                 ["debug", [_logic, "debug", false] call ALIVE_fnc_hashGet]

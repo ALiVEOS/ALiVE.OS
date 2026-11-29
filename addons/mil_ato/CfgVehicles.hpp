@@ -431,6 +431,14 @@ class CfgVehicles
                         tooltip = "$STR_ALIVE_ATO_VIRTUALSLOTS_COMMENT";
                         defaultValue = """6""";
                 };
+                // named slots: a class list per Ingress Aircraft slot, ";" between slots, "," between classes
+                class virtualSlotTypes : Edit
+                {
+                        property = "ALiVE_mil_ato_virtualSlotTypes";
+                        displayName = "$STR_ALIVE_ATO_VIRTUALSLOTTYPES";
+                        tooltip = "$STR_ALIVE_ATO_VIRTUALSLOTTYPES_COMMENT";
+                        defaultValue = """""";
+                };
                 class runwaystartpos : Edit
                 {
                         property = "ALiVE_mil_ato_runwaystartpos";

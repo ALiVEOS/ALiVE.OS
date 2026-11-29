@@ -139,6 +139,12 @@
         <Key ID="STR_ALIVE_ATO_VIRTUALSLOTS_COMMENT">
             <English>How many aircraft to fly from the Ingress Marker, from 1 to 12. Planes and helicopters take turns when the faction has both, and the planes alternate between fighters and the faction's other planes (attack jets where it has them), a fighter first. Only used when that marker is named and this commander has no airfield, or Always Fly From Ingress Marker is Yes. Has no effect on a commander flying from a real airfield or a carrier.</English>
         </Key>
+        <Key ID="STR_ALIVE_ATO_VIRTUALSLOTTYPES">
+            <English>Ingress Aircraft Types</English>
+        </Key>
+        <Key ID="STR_ALIVE_ATO_VIRTUALSLOTTYPES_COMMENT">
+            <English>Which aircraft fly in each Ingress Aircraft slot, by class name. Separate the slots with ; and the choices within one slot with , (one is picked at random), for example: B_Plane_CAS_01_dynamicLoadout_F;B_Heli_Attack_01_dynamicLoadout_F,B_Heli_Light_01_dynamicLoadout_F;;B_Plane_Fighter_01_F. A slot left empty, and any slot past the list, gets the usual pick from the faction. A class that isn't an armed aircraft of the commander's side that ALiVE can fly is skipped with a warning in the RPT naming its slot. Aircraft from any faction on the commander's side can be named. Only used when this commander flies from the Ingress Marker.</English>
+        </Key>
         <Key ID="STR_ALIVE_ATO_RUNWAYSTARTPOS">
     <English>Runway start position:</English>
     <Chinesesimp>跑道起始位置:</Chinesesimp>

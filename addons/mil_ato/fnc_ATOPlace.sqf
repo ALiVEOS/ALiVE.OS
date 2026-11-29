@@ -2449,6 +2449,44 @@ switch(_operation) do {
                     };
                 };
             };
+            // Ingress Aircraft Types: a named slot flies one of its own classes instead of the usual pick. Slots are
+            // counted from the first one left to fill, after any aircraft a save brought back. Any faction's class
+            // on this side will do, as long as ALiVE can fly it armed; one that can't is skipped, naming its slot.
+            private _slotTypes = [_base, "virtualSlotTypes", []] call ALIVE_fnc_hashGet;
+            if !(_slotTypes isEqualType []) then { _slotTypes = [] };
+            _slotTypes = _slotTypes apply { [[], _x] select (_x isEqualType []) };
+            if (_slotTypes isNotEqualTo []) then {
+                private _named = 0;
+                // its own crew are raised from the class, so only aircraft of this commander's side
+                private _sideNum = ["EAST","WEST","GUER"] find ([_logic, "side", ""] call ALIVE_fnc_hashGet);
+                if (_sideNum < 0) then { _sideNum = getNumber (configFile >> "CfgFactionClasses" >> _faction >> "side") };
+                for "_i" from 1 to _want do {
+                    private _slot = _armed + _i;
+                    private _list = _slotTypes param [_slot - 1, []];
+                    if (_list isNotEqualTo []) then {
+                        private _ok = _list select {
+                            isClass (configFile >> "CfgVehicles" >> _x) && {_x isKindOf "Air"} && {!(_x in _blacklist)}
+                            && {getNumber (configFile >> "CfgVehicles" >> _x >> "side") == _sideNum} && _fnc_flyable
+                        };
+                        {
+                            ["ALIVE_fnc_ATOPlace - Ingress Aircraft Types slot %1: %2 is not an armed aircraft of this side that ALiVE can fly, so it is skipped", _slot, _x] call ALiVE_fnc_dumpR;
+                        } forEach (_list - _ok);
+                        if (_ok isNotEqualTo []) then {
+                            private _pick = selectRandom _ok;
+                            if (_i <= count _mix) then { _mix set [_i - 1, _pick] } else { _mix pushBack _pick };
+                            _named = _named + 1;
+                        } else {
+                            ["ALIVE_fnc_ATOPlace - Ingress Aircraft Types slot %1 has no aircraft it can use, so it gets the usual pick", _slot] call ALiVE_fnc_dumpR;
+                        };
+                    };
+                };
+                // a faction with nothing of its own to fly leaves gaps between named slots: those stay empty
+                _mix = _mix select { _x isEqualType "" && {_x != ""} };
+                if (count _slotTypes > _slots) then {
+                    ["ALIVE_fnc_ATOPlace - Ingress Aircraft Types names %1 slots but Ingress Aircraft is %2, so the last %3 are not used", count _slotTypes, _slots, count _slotTypes - _slots] call ALiVE_fnc_dumpR;
+                };
+                ["ALIVE_fnc_ATOPlace - %1 of %2 ingress slots fly a named type: %3", _named, _want, _mix] call ALiVE_fnc_dump;
+            };
             if (_want > 0 && {count _mix == 0}) then {
                 ["ALIVE_fnc_ATOPlace - %1 has no armed aircraft this commander can fly, so its ingress point stays empty", _faction] call ALiVE_fnc_dumpR;
             };
@@ -2459,7 +2497,7 @@ switch(_operation) do {
                     // Counted here as well as on the airfield rungs, or the
                     // summary line below reports none: it placed a plane and a
                     // helicopter and said nought helicopters.
-                    if (_x in _helis) then { _heliPlaced = _heliPlaced + 1 };
+                    if (_x isKindOf "Helicopter") then { _heliPlaced = _heliPlaced + 1 };
                 };
             } forEach _mix;
             ["ALIVE_fnc_ATOPlace - %1 of the %2 aircraft asked for are held at the ingress point",

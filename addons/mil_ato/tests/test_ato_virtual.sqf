@@ -263,6 +263,43 @@ Jman
     ["the first plane is a fighter", _planeKinds param [0, false]] call _fnc_check;
     ["fighters and attack jets take turns", _planeKinds isEqualTo [true, false, true, false]] call _fnc_check;
 
+    // --- named slots (Ingress Aircraft Types) -------------------------------
+    // Slot 1 names a fighter, slot 2 is left to the usual pick, slot 3 names one of two helicopters, slot 4 names
+    // an aircraft of the other side and slot 5 a class that does not exist: both of those fall back to the usual
+    // pick. Five slots, five aircraft, the named ones in their slots and nothing of the other side.
+    private _parsed = ([" B_Plane_Fighter_01_F ;;B_Heli_Attack_01_dynamicLoadout_F, B_Heli_Light_01_dynamicLoadout_F;O_Plane_CAS_02_dynamicLoadout_F;not_a_class", ";"] call CBA_fnc_split) apply {
+        (([_x, ","] call CBA_fnc_split) apply { [_x] call CBA_fnc_trim }) select { _x != "" }
+    };
+    diag_log format ["  info  Ingress Aircraft Types read as %1", _parsed];
+    ["an empty slot between two named ones is kept as empty", count _parsed == 5 && {(_parsed select 1) isEqualTo []}] call _fnc_check;
+    private _ledgerN = [nil, "create"] call ALIVE_fnc_ATOLedger;
+    private _placeN = [nil, "create"] call ALIVE_fnc_ATOPlace;
+    [_placeN, "configure", [
+        ["ledger", _ledgerN], ["surface", _surface],
+        ["effect", [nil, "create"] call ALIVE_fnc_ATOEffect],
+        ["side", "WEST"], ["faction", "BLU_F"], ["factions", ["BLU_F"]],
+        ["base", [[
+            ["center", _best], ["isCarrier", false], ["isVirtual", true],
+            ["virtualSlots", 5], ["virtualSlotTypes", _parsed], ["airspace", ""]
+        ]] call ALIVE_fnc_hashCreate]
+    ]] call ALIVE_fnc_ATOPlace;
+    private _namedTails = [_placeN, "placeInitial", []] call ALIVE_fnc_ATOPlace;
+    if !(_namedTails isEqualType []) then { _namedTails = [] };
+    private _namedClasses = [];
+    {
+        _namedClasses pushBack ([[_ledgerN, "get", _x] call ALIVE_fnc_ATOLedger, "vehicleClass", ""] call ALIVE_fnc_hashGet);
+        private _h = [_placeN, "objFor", _x] call ALIVE_fnc_ATOPlace;
+        if (!isNull _h) then {
+            { deleteVehicle _x } forEach (crew _h);
+            deleteVehicle _h;
+        };
+    } forEach _namedTails;
+    diag_log format ["  info  five ingress slots with named types placed %1", _namedClasses];
+    ["five named and usual slots hold five aircraft", count _namedClasses == 5] call _fnc_check;
+    ["slot 1 flies the named fighter", (_namedClasses param [0, ""]) == "B_Plane_Fighter_01_F"] call _fnc_check;
+    ["slot 3 flies one of its two named helicopters", (_namedClasses param [2, ""]) in ["B_Heli_Attack_01_dynamicLoadout_F", "B_Heli_Light_01_dynamicLoadout_F"]] call _fnc_check;
+    ["nothing of the other side is placed", (_namedClasses findIf { getNumber (configFile >> "CfgVehicles" >> _x >> "side") != 1 }) < 0] call _fnc_check;
+
     if (count _fails == 0) then {
         diag_log "=== ATO Virtual base test: ALL PASS ===";
     } else {
