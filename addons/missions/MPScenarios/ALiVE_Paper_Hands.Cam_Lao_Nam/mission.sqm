@@ -8,7 +8,7 @@ class EditorData
 	toggles=1545;
 	class ItemIDProvider
 	{
-		nextID=1362;
+		nextID=1364;
 	};
 	class MarkerIDProvider
 	{
@@ -426,7 +426,7 @@ class Mission
 	};
 	class Entities
 	{
-		items=72;
+		items=74;
 		class Item0
 		{
 			dataType="Layer";
@@ -1031,7 +1031,26 @@ class Mission
 								};
 							};
 						};
-						nAttributes=19;
+						class Attribute19
+						{
+							property="ALiVE_civ_placement_placeArtilleryMode";
+							expression="_this setVariable ['placeArtilleryMode',_value,true];";
+							class Value
+							{
+								class data
+								{
+									class type
+									{
+										type[]=
+										{
+											"STRING"
+										};
+									};
+									value="false";
+								};
+							};
+						};
+						nAttributes=20;
 					};
 				};
 				class Item2
@@ -1464,7 +1483,26 @@ class Mission
 								};
 							};
 						};
-						nAttributes=22;
+						class Attribute22
+						{
+							property="ALiVE_mil_placement_fieldworkUse";
+							expression="_this setVariable ['fieldworkUse',_value,true];";
+							class Value
+							{
+								class data
+								{
+									class type
+									{
+										type[]=
+										{
+											"STRING"
+										};
+									};
+									value="GARRISON";
+								};
+							};
+						};
+						nAttributes=23;
 					};
 				};
 				class Item3
@@ -3061,7 +3099,159 @@ class Mission
 								};
 							};
 						};
-						nAttributes=14;
+						class Attribute14
+						{
+							property="ALiVE_mil_opcom_intelCycle";
+							expression="_this setVariable ['intelCycle',_value,true];";
+							class Value
+							{
+								class data
+								{
+									class type
+									{
+										type[]=
+										{
+											"STRING"
+										};
+									};
+									value="true";
+								};
+							};
+						};
+						class Attribute15
+						{
+							property="ALiVE_mil_opcom_arriveTogether";
+							expression="_this setVariable ['arriveTogether',_value,true];";
+							class Value
+							{
+								class data
+								{
+									class type
+									{
+										type[]=
+										{
+											"STRING"
+										};
+									};
+									value="true";
+								};
+							};
+						};
+						class Attribute16
+						{
+							property="ALiVE_mil_opcom_flanking";
+							expression="_this setVariable ['flanking',_value,true];";
+							class Value
+							{
+								class data
+								{
+									class type
+									{
+										type[]=
+										{
+											"STRING"
+										};
+									};
+									value="true";
+								};
+							};
+						};
+						class Attribute17
+						{
+							property="ALiVE_mil_opcom_callForHelp";
+							expression="_this setVariable ['callForHelp',_value,true];";
+							class Value
+							{
+								class data
+								{
+									class type
+									{
+										type[]=
+										{
+											"STRING"
+										};
+									};
+									value="true";
+								};
+							};
+						};
+						class Attribute18
+						{
+							property="ALiVE_mil_opcom_terrainPriority";
+							expression="_this setVariable ['terrainPriority',_value,true];";
+							class Value
+							{
+								class data
+								{
+									class type
+									{
+										type[]=
+										{
+											"STRING"
+										};
+									};
+									value="true";
+								};
+							};
+						};
+						class Attribute19
+						{
+							property="ALiVE_mil_opcom_securityPatrols";
+							expression="_this setVariable ['securityPatrols',_value,true];";
+							class Value
+							{
+								class data
+								{
+									class type
+									{
+										type[]=
+										{
+											"STRING"
+										};
+									};
+									value="some";
+								};
+							};
+						};
+						class Attribute20
+						{
+							property="ALiVE_mil_opcom_keyMoments";
+							expression="_this setVariable ['keyMoments',_value,true];";
+							class Value
+							{
+								class data
+								{
+									class type
+									{
+										type[]=
+										{
+											"STRING"
+										};
+									};
+									value="true";
+								};
+							};
+						};
+						class Attribute21
+						{
+							property="ALiVE_mil_opcom_prepFire";
+							expression="_this setVariable ['prepFire',_value,true];";
+							class Value
+							{
+								class data
+								{
+									class type
+									{
+										type[]=
+										{
+											"STRING"
+										};
+									};
+									value="true";
+								};
+							};
+						};
+						nAttributes=22;
 					};
 				};
 				class Item7
@@ -3376,7 +3566,45 @@ class Mission
 								};
 							};
 						};
-						nAttributes=6;
+						class Attribute6
+						{
+							property="ALiVE_sup_combatsupport_combatsupport_groundavoid";
+							expression="_this setVariable ['combatsupport_groundavoid',_value,true];";
+							class Value
+							{
+								class data
+								{
+									class type
+									{
+										type[]=
+										{
+											"STRING"
+										};
+									};
+									value="1";
+								};
+							};
+						};
+						class Attribute7
+						{
+							property="ALiVE_sup_combatsupport_combatsupport_airavoid";
+							expression="_this setVariable ['combatsupport_airavoid',_value,true];";
+							class Value
+							{
+								class data
+								{
+									class type
+									{
+										type[]=
+										{
+											"STRING"
+										};
+									};
+									value="1";
+								};
+							};
+						};
+						nAttributes=8;
 					};
 				};
 				class Item9
@@ -5215,7 +5443,26 @@ class Mission
 								};
 							};
 						};
-						nAttributes=22;
+						class Attribute22
+						{
+							property="ALiVE_mil_placement_fieldworkUse";
+							expression="_this setVariable ['fieldworkUse',_value,true];";
+							class Value
+							{
+								class data
+								{
+									class type
+									{
+										type[]=
+										{
+											"STRING"
+										};
+									};
+									value="GARRISON";
+								};
+							};
+						};
+						nAttributes=23;
 					};
 				};
 				class Item14
@@ -5497,7 +5744,159 @@ class Mission
 								};
 							};
 						};
-						nAttributes=14;
+						class Attribute14
+						{
+							property="ALiVE_mil_opcom_intelCycle";
+							expression="_this setVariable ['intelCycle',_value,true];";
+							class Value
+							{
+								class data
+								{
+									class type
+									{
+										type[]=
+										{
+											"STRING"
+										};
+									};
+									value="true";
+								};
+							};
+						};
+						class Attribute15
+						{
+							property="ALiVE_mil_opcom_arriveTogether";
+							expression="_this setVariable ['arriveTogether',_value,true];";
+							class Value
+							{
+								class data
+								{
+									class type
+									{
+										type[]=
+										{
+											"STRING"
+										};
+									};
+									value="true";
+								};
+							};
+						};
+						class Attribute16
+						{
+							property="ALiVE_mil_opcom_flanking";
+							expression="_this setVariable ['flanking',_value,true];";
+							class Value
+							{
+								class data
+								{
+									class type
+									{
+										type[]=
+										{
+											"STRING"
+										};
+									};
+									value="true";
+								};
+							};
+						};
+						class Attribute17
+						{
+							property="ALiVE_mil_opcom_callForHelp";
+							expression="_this setVariable ['callForHelp',_value,true];";
+							class Value
+							{
+								class data
+								{
+									class type
+									{
+										type[]=
+										{
+											"STRING"
+										};
+									};
+									value="true";
+								};
+							};
+						};
+						class Attribute18
+						{
+							property="ALiVE_mil_opcom_terrainPriority";
+							expression="_this setVariable ['terrainPriority',_value,true];";
+							class Value
+							{
+								class data
+								{
+									class type
+									{
+										type[]=
+										{
+											"STRING"
+										};
+									};
+									value="true";
+								};
+							};
+						};
+						class Attribute19
+						{
+							property="ALiVE_mil_opcom_securityPatrols";
+							expression="_this setVariable ['securityPatrols',_value,true];";
+							class Value
+							{
+								class data
+								{
+									class type
+									{
+										type[]=
+										{
+											"STRING"
+										};
+									};
+									value="some";
+								};
+							};
+						};
+						class Attribute20
+						{
+							property="ALiVE_mil_opcom_keyMoments";
+							expression="_this setVariable ['keyMoments',_value,true];";
+							class Value
+							{
+								class data
+								{
+									class type
+									{
+										type[]=
+										{
+											"STRING"
+										};
+									};
+									value="true";
+								};
+							};
+						};
+						class Attribute21
+						{
+							property="ALiVE_mil_opcom_asymHarassFire";
+							expression="_this setVariable ['asymHarassFire',_value,true];";
+							class Value
+							{
+								class data
+								{
+									class type
+									{
+										type[]=
+										{
+											"STRING"
+										};
+									};
+									value="true";
+								};
+							};
+						};
+						nAttributes=22;
 					};
 				};
 				class Item15
@@ -7445,7 +7844,26 @@ class Mission
 								};
 							};
 						};
-						nAttributes=22;
+						class Attribute22
+						{
+							property="ALiVE_mil_placement_fieldworkUse";
+							expression="_this setVariable ['fieldworkUse',_value,true];";
+							class Value
+							{
+								class data
+								{
+									class type
+									{
+										type[]=
+										{
+											"STRING"
+										};
+									};
+									value="GARRISON";
+								};
+							};
+						};
+						nAttributes=23;
 					};
 				};
 				class Item22
@@ -7726,7 +8144,159 @@ class Mission
 								};
 							};
 						};
-						nAttributes=14;
+						class Attribute14
+						{
+							property="ALiVE_mil_opcom_intelCycle";
+							expression="_this setVariable ['intelCycle',_value,true];";
+							class Value
+							{
+								class data
+								{
+									class type
+									{
+										type[]=
+										{
+											"STRING"
+										};
+									};
+									value="true";
+								};
+							};
+						};
+						class Attribute15
+						{
+							property="ALiVE_mil_opcom_arriveTogether";
+							expression="_this setVariable ['arriveTogether',_value,true];";
+							class Value
+							{
+								class data
+								{
+									class type
+									{
+										type[]=
+										{
+											"STRING"
+										};
+									};
+									value="true";
+								};
+							};
+						};
+						class Attribute16
+						{
+							property="ALiVE_mil_opcom_flanking";
+							expression="_this setVariable ['flanking',_value,true];";
+							class Value
+							{
+								class data
+								{
+									class type
+									{
+										type[]=
+										{
+											"STRING"
+										};
+									};
+									value="true";
+								};
+							};
+						};
+						class Attribute17
+						{
+							property="ALiVE_mil_opcom_callForHelp";
+							expression="_this setVariable ['callForHelp',_value,true];";
+							class Value
+							{
+								class data
+								{
+									class type
+									{
+										type[]=
+										{
+											"STRING"
+										};
+									};
+									value="true";
+								};
+							};
+						};
+						class Attribute18
+						{
+							property="ALiVE_mil_opcom_terrainPriority";
+							expression="_this setVariable ['terrainPriority',_value,true];";
+							class Value
+							{
+								class data
+								{
+									class type
+									{
+										type[]=
+										{
+											"STRING"
+										};
+									};
+									value="true";
+								};
+							};
+						};
+						class Attribute19
+						{
+							property="ALiVE_mil_opcom_securityPatrols";
+							expression="_this setVariable ['securityPatrols',_value,true];";
+							class Value
+							{
+								class data
+								{
+									class type
+									{
+										type[]=
+										{
+											"STRING"
+										};
+									};
+									value="some";
+								};
+							};
+						};
+						class Attribute20
+						{
+							property="ALiVE_mil_opcom_keyMoments";
+							expression="_this setVariable ['keyMoments',_value,true];";
+							class Value
+							{
+								class data
+								{
+									class type
+									{
+										type[]=
+										{
+											"STRING"
+										};
+									};
+									value="true";
+								};
+							};
+						};
+						class Attribute21
+						{
+							property="ALiVE_mil_opcom_prepFire";
+							expression="_this setVariable ['prepFire',_value,true];";
+							class Value
+							{
+								class data
+								{
+									class type
+									{
+										type[]=
+										{
+											"STRING"
+										};
+									};
+									value="true";
+								};
+							};
+						};
+						nAttributes=22;
 					};
 				};
 			};
@@ -11128,7 +11698,7 @@ class Mission
 									"STRING"
 								};
 							};
-							value="false";
+							value="true";
 						};
 					};
 				};
@@ -11341,7 +11911,26 @@ class Mission
 						};
 					};
 				};
-				nAttributes=14;
+				class Attribute14
+				{
+					property="ALiVE_sys_profile_routeMemory";
+					expression="_this setVariable ['routeMemory',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"STRING"
+								};
+							};
+							value="low";
+						};
+					};
+				};
+				nAttributes=15;
 			};
 		};
 		class Item51
@@ -11782,16 +12371,158 @@ class Mission
 			type="vn_b_boat_10_01";
 			atlOffset=2.3414183;
 		};
+		class Item72
+		{
+			dataType="Logic";
+			class PositionInfo
+			{
+				position[]={15775.376,14.98,7065.609};
+			};
+			id=1362;
+			type="ALiVE_mil_artillery";
+			class CustomAttributes
+			{
+				class Attribute0
+				{
+					property="ALiVE_mil_artillery_placeArtilleryDefault";
+					expression="_this setVariable ['placeArtilleryDefault',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"STRING"
+								};
+							};
+							value="true";
+						};
+					};
+				};
+				class Attribute1
+				{
+					property="ALiVE_mil_artillery_artillerySectionSizeDefault";
+					expression="_this setVariable ['artillerySectionSizeDefault',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"STRING"
+								};
+							};
+							value="";
+						};
+					};
+				};
+				class Attribute2
+				{
+					property="ALiVE_mil_artillery_artilleryTypeDefault";
+					expression="_this setVariable ['artilleryTypeDefault',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"STRING"
+								};
+							};
+							value="TOWED";
+						};
+					};
+				};
+				nAttributes=3;
+			};
+		};
+		class Item73
+		{
+			dataType="Logic";
+			class PositionInfo
+			{
+				position[]={11479.28,245.347,15526.29};
+			};
+			id=1363;
+			type="ALiVE_mil_artillery";
+			class CustomAttributes
+			{
+				class Attribute0
+				{
+					property="ALiVE_mil_artillery_placeArtilleryDefault";
+					expression="_this setVariable ['placeArtilleryDefault',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"STRING"
+								};
+							};
+							value="true";
+						};
+					};
+				};
+				class Attribute1
+				{
+					property="ALiVE_mil_artillery_artillerySectionSizeDefault";
+					expression="_this setVariable ['artillerySectionSizeDefault',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"STRING"
+								};
+							};
+							value="3";
+						};
+					};
+				};
+				class Attribute2
+				{
+					property="ALiVE_mil_artillery_artilleryTypeDefault";
+					expression="_this setVariable ['artilleryTypeDefault',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"STRING"
+								};
+							};
+							value="MORTAR";
+						};
+					};
+				};
+				nAttributes=3;
+			};
+		};
 	};
 	class Connections
 	{
 		class LinkIDProvider
 		{
-			nextID=21;
+			nextID=23;
 		};
 		class Links
 		{
-			items=21;
+			items=23;
 			class Item0
 			{
 				linkID=0;
@@ -11997,6 +12728,26 @@ class Mission
 				linkID=20;
 				item0=1360;
 				item1=952;
+				class CustomData
+				{
+					type="Sync";
+				};
+			};
+			class Item21
+			{
+				linkID=21;
+				item0=1362;
+				item1=1053;
+				class CustomData
+				{
+					type="Sync";
+				};
+			};
+			class Item22
+			{
+				linkID=22;
+				item0=1363;
+				item1=35;
 				class CustomData
 				{
 					type="Sync";
