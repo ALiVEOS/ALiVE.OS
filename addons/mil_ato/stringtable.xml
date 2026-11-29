@@ -133,6 +133,12 @@
         <Key ID="STR_ALIVE_ATO_INGRESSALWAYS_COMMENT">
             <English>Yes flies this commander from the Ingress Marker even when it finds an airfield, so you choose where its aircraft come from. It then has no airbase on the map: no HQ, no guards and no parked aircraft, just the Ingress Aircraft held at the marker. A carrier is still used if the module is on one. Needs an Ingress Marker; with the marker missing it flies from the airfield it found. No, the default, uses the marker only when no airfield is found.</English>
         </Key>
+        <Key ID="STR_ALIVE_ATO_INGRESSMOVETOFIELD">
+            <English>Move To Airfield Once Held</English>
+        </Key>
+        <Key ID="STR_ALIVE_ATO_INGRESSMOVETOFIELD_COMMENT">
+            <English>Used with Always Fly From Ingress Marker when this commander found an airfield or heliport and flies from the marker instead. Yes moves its aircraft onto that field once its side has taken it, one aircraft a minute, and they fly from the field from then on. The field counts as taken once it has been seen not held and the side's commander then holds it, so a field it already holds at the start is not taken. Aircraft moved there stay there if the field is lost again, and one lost there is replaced once the ground around its stand is clear. No, the default, keeps every aircraft at the marker.</English>
+        </Key>
         <Key ID="STR_ALIVE_ATO_VIRTUALSLOTS">
             <English>Ingress Aircraft</English>
         </Key>

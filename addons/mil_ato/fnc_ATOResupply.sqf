@@ -74,6 +74,46 @@ params [
 
 _result = true;
 
+// Whether a lost record's stand is still ours to put a replacement on. A
+// replacement goes to the stand the last one had, and nothing used to ask
+// whether that stand was still ours, so a commander whose field had been
+// overrun rebuilt its aircraft into the enemy position every pass, for the
+// rest of the mission, spending the logistics force pool where a Logistics
+// Commander exists. Asked of the stand rather than of the loss, because where
+// the last one died says nothing about whether this one can stand here.
+//
+// Only a terrain stand is asked: a hold point at a marker and a deck have no
+// ground to take. Refusing leaves the record wanting a replacement, so a later
+// sweep asks again and it resumes on its own once the ground is clear. Said
+// once per tail, and cleared once the stand is ours again, so a later overrun
+// is reported rather than swallowed by the first one.
+private _fnc_standIsOurs = {
+    params ["_logic", ["_tail", "", [""]], ["_rec", [], [[]]], ["_now", 0, [0]]];
+    private _home = [_rec, "home", []] call ALIVE_fnc_hashGet;
+    private _heldOff = [_logic, "heldOff", []] call ALIVE_fnc_hashGet;
+    private _ours = true;
+    if (!isNil "ALiVE_fnc_isHeldObjective"
+        && {_home isEqualType []} && {count _home > 2}
+        && {(_home select 2) isEqualTo "terrain"}) then {
+        private _side = [_logic, "side", ""] call ALIVE_fnc_hashGet;
+        private _at = [[["objectiveID", format ["ATO_STAND_%1", _tail]], ["center", +(_home select 0)]]] call ALIVE_fnc_hashCreate;
+        _ours = [_at, _side, 300, false] call ALiVE_fnc_isHeldObjective;
+    };
+    if (!_ours) exitWith {
+        if (([_heldOff, _tail, 0] call ALIVE_fnc_hashGet) == 0) then {
+            [_heldOff, _tail, _now max 1] call ALIVE_fnc_hashSet;
+            ["ALIVE_fnc_ATOResupply - not replacing %1 (%2) while hostile forces are standing on its stand. It stays on the books and is replaced once the ground around it is clear.",
+                _tail, [_rec, "vehicleClass", ""] call ALIVE_fnc_hashGet] call ALiVE_fnc_dumpR;
+        };
+        false
+    };
+    if (([_heldOff, _tail, 0] call ALIVE_fnc_hashGet) > 0) then {
+        [_heldOff, _tail] call ALIVE_fnc_hashRem;
+        ["ALIVE_fnc_ATOResupply - %1's stand is clear again, replacing it", _tail] call ALiVE_fnc_dump;
+    };
+    true
+};
+
 switch(_operation) do {
 
     case "create": {
@@ -250,8 +290,16 @@ switch(_operation) do {
                     private _status = [_rec, "status", ""] call ALIVE_fnc_hashGet;
                     private _wants = [_rec, "replacement", ""] call ALIVE_fnc_hashGet;
                     if (_status isEqualTo "lost" && {_wants in ["wanted", "selfCreate"]}) then {
-                        _pick = _tail;
-                        _pickWants = _wants;
+                        // Asked here, per record, so a record whose stand the
+                        // enemy holds is passed over and the next one gets its
+                        // turn. Asked after the pick, one braked record at the
+                        // head of the books stopped every replacement behind
+                        // it, which a fleet split between a marker and a
+                        // captured field makes the ordinary case (#961).
+                        if ([_logic, _tail, _rec, _now] call _fnc_standIsOurs) then {
+                            _pick = _tail;
+                            _pickWants = _wants;
+                        };
                     };
                 };
             };
@@ -262,56 +310,6 @@ switch(_operation) do {
         private _rec = [_view, _pick, []] call ALIVE_fnc_hashGet;
         private _class = [_rec, "vehicleClass", ""] call ALIVE_fnc_hashGet;
         private _tries = [_rec, "lossCount", 1] call ALIVE_fnc_hashGet;
-
-        // ---- not into a position the enemy is standing on -------------------
-        // A replacement goes to the stand the last one had. Nothing asked
-        // whether that stand is still ours, so a commander whose field has been
-        // overrun did not lose its aircraft once: it rebuilt them into the
-        // enemy position every pass, for the rest of the mission, spending the
-        // logistics force pool where a Logistics Commander exists. There is no
-        // ceiling on that either, because the one that exists is only reached
-        // when a build FAILS, and these builds succeed.
-        //
-        // Asked of the stand rather than of the loss, because where the last
-        // one died says nothing about whether this one can stand here. Asked
-        // every time rather than after a count, because it costs one look at
-        // the ground on a loss and it is the whole question.
-        //
-        // Refusing leaves the record wanting a replacement, so the next sweep
-        // asks again and it resumes on its own once the field is clear. Nothing
-        // is given up and nothing needs resetting.
-        // Routed through a sentinel so the refusal below is a FUNCTION level
-        // exit. Written the obvious way, with the exit inside the block that
-        // asks the question, it would have left that block and gone straight on
-        // to order the replacement: a refusal logged and then ignored. That
-        // mistake has been made four times in this codebase already.
-        private _home = [_rec, "home", []] call ALIVE_fnc_hashGet;
-        private _heldOff = [_logic, "heldOff", []] call ALIVE_fnc_hashGet;
-        private _standIsOurs = true;
-        if (!isNil "ALiVE_fnc_isHeldObjective"
-            && {_home isEqualType []} && {count _home > 2}
-            && {(_home select 2) isEqualTo "terrain"}) then {
-            private _side = [_logic, "side", ""] call ALIVE_fnc_hashGet;
-            private _at = [[["objectiveID", format ["ATO_STAND_%1", _pick]], ["center", +(_home select 0)]]] call ALIVE_fnc_hashCreate;
-            _standIsOurs = [_at, _side, 300, false] call ALiVE_fnc_isHeldObjective;
-        };
-
-        if (!_standIsOurs) exitWith {
-            // Said once per tail, not once per sweep.
-            if (([_heldOff, _pick, 0] call ALIVE_fnc_hashGet) == 0) then {
-                [_heldOff, _pick, _now] call ALIVE_fnc_hashSet;
-                ["ALIVE_fnc_ATOResupply - not replacing %1 (%2) while hostile forces are standing on its stand. It stays on the books and is replaced once the ground around it is clear.",
-                    _pick, _class] call ALiVE_fnc_dumpR;
-            };
-            _result = "";
-        };
-
-        // Clear once the stand is ours again, so a later overrun is reported
-        // rather than swallowed by the first one.
-        if (([_heldOff, _pick, 0] call ALIVE_fnc_hashGet) > 0) then {
-            [_heldOff, _pick] call ALIVE_fnc_hashRem;
-            ["ALIVE_fnc_ATOResupply - %1's stand is clear again, replacing it", _pick] call ALiVE_fnc_dump;
-        };
 
         // ---- which route ----------------------------------------------------
         // A delivery has to have somewhere to come from and something to drive

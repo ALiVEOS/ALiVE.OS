@@ -329,7 +329,7 @@ private _fnc_pairOf = {
 // to fetch the list and hand it back.
 private _fnc_homeFor = {
     params ["_logic", ["_class", "", [""]], ["_anchor", [0,0,0], [[]]], ["_dir", 0, [0]], ["_ownObj", objNull, [objNull]],
-        ["_preferAirfield", false, [false]]];
+        ["_preferAirfield", false, [false]], ["_onTerrain", false, [false]]];
     private _surface = [_logic, "surface", []] call ALIVE_fnc_hashGet;
     if !([_surface] call ALIVE_fnc_isHash) exitWith { [] };
     if (count _anchor < 2 || {_class isEqualTo ""}) exitWith { [] };
@@ -340,9 +340,10 @@ private _fnc_homeFor = {
     // every hold point is equal and the search simply takes a free one. The
     // kind is DECLARED by the base rather than read off the ground, because
     // classify derives its answer from what is underneath a point and can only
-    // ever say terrain or deck.
+    // ever say terrain or deck. Asked for a stand on the ground instead when a
+    // virtual base's aircraft move onto a field its side has taken (#961).
     private _baseHere = [_logic, "base", []] call ALIVE_fnc_hashGet;
-    if ([_baseHere] call ALIVE_fnc_isHash
+    if (!_onTerrain && {[_baseHere] call ALIVE_fnc_isHash}
         && {[_baseHere, "isVirtual", false] call ALIVE_fnc_hashGet}) exitWith {
         [_surface, "cascade", ["virtual", _class, _flat, []]] call ALIVE_fnc_ATOSurface
     };
@@ -2141,6 +2142,140 @@ switch(_operation) do {
         _result = _new;
     };
 
+    // ---- onto a captured airfield (#961) -------------------------------------
+    // A base with no airfield of its own can be told to move its aircraft onto
+    // the field its side has taken. The Kernel asks for the two steps
+    // separately: a stand first, outside any interlock, because the search can
+    // take a while; then the swap itself, inside one, so nothing reads the
+    // tail between its old hull and its new one.
+    //
+    // fieldStandFor([tail, fieldPos]) -> a terrain home on that field, or [].
+    // Every known home is reserved first, as rehome does, and the answer is
+    // reserved before it is handed back, so two tails moved in one pass never
+    // share a stand. moveToField takes the reservation back if it refuses.
+    case "fieldStandFor": {
+        _args params [["_tail", "", [""]], ["_fieldPos", [], [[]]]];
+        _result = [];
+        if (!isServer || {count _fieldPos < 2}) exitWith {};
+        if !(([_logic] call _fnc_notReady) isEqualTo "") exitWith {};
+        private _ledger = [_logic, "ledger", []] call ALIVE_fnc_hashGet;
+        private _surface = [_logic, "surface", []] call ALIVE_fnc_hashGet;
+        private _record = [_ledger, "get", _tail] call ALIVE_fnc_ATOLedger;
+        if (_record isEqualTo []) exitWith {};
+        private _class = [_record, "vehicleClass", ""] call ALIVE_fnc_hashGet;
+        if (_class isEqualTo "") exitWith {};
+        [_logic] call _fnc_reserveHomes;
+        // The airfield's centre is not parking, so straight to the search.
+        private _new = [_logic, _class, [_fieldPos select 0, _fieldPos select 1, 0], 0, objNull, true, true] call _fnc_homeFor;
+        if !(_new isEqualType [] && {count _new >= 3} && {(_new select 2) isEqualTo "terrain"}) exitWith {};
+        [_surface, "reserve", [_new select 0, [_class] call _fnc_span]] call ALIVE_fnc_ATOSurface;
+        _result = _new;
+    };
+
+    // moveToField([tail, home]) -> [moved, why]. Swaps a parked aircraft's
+    // hull at the ingress marker for a new one on a field stand: the same
+    // tail, record, callsign and loadout, so the commander's books see one
+    // aircraft that is now somewhere else. Only a hull that is plainly idle
+    // is moved: held hidden at its hold point, with nobody aboard.
+    //
+    // Create first, destroy second, as everywhere else in this file. The new
+    // hull is built before anything is changed, and a refused attach puts the
+    // old home and the old hull back. The old hull is not deleted here: it
+    // loses its loss and hit handlers and its tail stamp at once, so it can
+    // never be counted as this aircraft again, and goes a little later, once
+    // nothing that read it this tick is still holding it.
+    case "moveToField": {
+        _args params [["_tail", "", [""]], ["_new", [], [[]]]];
+        _result = [false, ""];
+
+        private _why = "";
+        if (!isServer) then { _why = "not server" };
+        private _notReady = [_logic] call _fnc_notReady;
+        if (_why isEqualTo "" && {!(_notReady isEqualTo "")}) then { _why = _notReady };
+        if (_why isEqualTo "" && {count _new < 3 || {!((_new select 2) isEqualTo "terrain")}}) then { _why = "no stand on the field" };
+
+        private _ledger = [_logic, "ledger", []] call ALIVE_fnc_hashGet;
+        private _surface = [_logic, "surface", []] call ALIVE_fnc_hashGet;
+
+        private _record = [];
+        private _home = [];
+        private _class = "";
+        if (_why isEqualTo "") then {
+            _record = [_ledger, "get", _tail] call ALIVE_fnc_ATOLedger;
+            if (_record isEqualTo []) then { _why = "no record" } else {
+                _class = [_record, "vehicleClass", ""] call ALIVE_fnc_hashGet;
+                _home = [_record, "home", []] call ALIVE_fnc_hashGet;
+                if !(([_record, "status", ""] call ALIVE_fnc_hashGet) isEqualTo "present") then { _why = "not present" };
+                if (_why isEqualTo "" && {count _home < 3 || {!((_home select 2) isEqualTo "virtual")}}) then { _why = "not at the ingress marker" };
+            };
+        };
+        private _old = [_logic, "objFor", _tail] call MAINCLASS;
+        if (_why isEqualTo "") then {
+            if (isNull _old || {!alive _old}) exitWith { _why = "no hull" };
+            if (!local _old) exitWith { _why = "the hull is owned elsewhere" };
+            if (({alive _x} count (crew _old)) > 0) exitWith { _why = "somebody is aboard" };
+            if (!isObjectHidden _old || {simulationEnabled _old}) exitWith { _why = "not held at its hold point" };
+        };
+        if (_class isEqualTo "" && {!isNull _old}) then { _class = typeOf _old };
+
+        if !(_why isEqualTo "") exitWith {
+            [_logic, _new, _class] call _fnc_unreserve;
+            ["ALIVE_fnc_ATOPlace - %1 not moved to the airfield: %2", _tail, _why] call ALiVE_fnc_dump;
+            _result = [false, _why];
+        };
+
+        // The loadout goes with it, so a refitted aircraft keeps what it was
+        // admitted with.
+        private _pylons = getPylonMagazines _old;
+        private _obj = [_logic, _class, _new, _pylons] call _fnc_createHull;
+        if (isNull _obj) exitWith {
+            [_logic, _new, _class] call _fnc_unreserve;
+            ["ALIVE_fnc_ATOPlace - %1 not moved to the airfield: no hull could be made on the stand at %2", _tail, _new select 0] call ALiVE_fnc_dump;
+            _result = [false, "blocked"];
+        };
+
+        private _oldHome = +_home;
+        [_ledger, "setHome", [_tail, _new]] call ALIVE_fnc_ATOLedger;
+        [_logic, "detach", _tail] call MAINCLASS;
+        // The hold point's pad is let go; attach stamps the new stand's.
+        if ([_class] call _fnc_needsPad) then {
+            [_surface, "unstampPad", _tail] call ALIVE_fnc_ATOSurface;
+        };
+        private _att = [_logic, "attach", [_tail, _obj]] call MAINCLASS;
+        if !(_att param [0, false]) exitWith {
+            // Back as it was: the old home, the old hull, and no new one.
+            [_logic, "detach", _tail] call MAINCLASS;
+            if ([_class] call _fnc_needsPad) then {
+                [_surface, "unstampPad", _tail] call ALIVE_fnc_ATOSurface;
+            };
+            deleteVehicle _obj;
+            [_ledger, "setHome", [_tail, _oldHome]] call ALIVE_fnc_ATOLedger;
+            [_logic, "attach", [_tail, _old]] call MAINCLASS;
+            [_logic, _new, _class] call _fnc_unreserve;
+            ["ALIVE_fnc_ATOPlace - %1 not moved to the airfield: the new hull was refused (%2)", _tail, _att param [1, ""]] call ALiVE_fnc_dump;
+            _result = [false, _att param [1, "refused"]];
+        };
+
+        // The old hull is nobody's aircraft from here. ALIVE_profileIgnore
+        // stays on it, so neither the runtime profiler nor an adoption sweep
+        // takes it in the moments before it goes.
+        _old setVariable ["ALiVE_mil_ato_tail", nil, true];
+        private _lossEH = _old getVariable ["ALiVE_mil_ato_lossEH", -1];
+        if (_lossEH isEqualType 0 && {_lossEH >= 0}) then { _old removeMPEventHandler ["MPKilled", _lossEH] };
+        _old setVariable ["ALiVE_mil_ato_lossEH", nil, false];
+        private _hitEH = _old getVariable ["ALiVE_mil_ato_hitEH", -1];
+        if (_hitEH isEqualType 0 && {_hitEH >= 0}) then { _old removeMPEventHandler ["MPHit", _hitEH] };
+        _old setVariable ["ALiVE_mil_ato_hitEH", nil, false];
+        [_old] spawn {
+            params ["_o"];
+            sleep 30;
+            if (!isNull _o) then { deleteVehicle _o };
+        };
+
+        ["ALIVE_fnc_ATOPlace - %1 (%2) moved from the ingress point to %3", _tail, _class, _new select 0] call ALiVE_fnc_dump;
+        _result = [true, ""];
+    };
+
     // ---- initial placement --------------------------------------------------
     // placeInitial() -> tails. Two separate questions, because the mission
     // maker asks them with two separate settings. Crewed aircraft: wanted when
@@ -2209,6 +2344,16 @@ switch(_operation) do {
         private _armed = 0;
         private _haveFighter = false;
         private _haveDrone = false;
+        // A base with no airfield whose aircraft have moved onto a field its
+        // side took (#961) counts the ones it is waiting to get back as well.
+        // After a load they may not all be found at once, a lost one waits
+        // while the field is not held, and counting only those present would
+        // give the commander a second fleet at the marker on top of the first.
+        private _moved = _virtual && {(_values findIf {
+            private _h = [_x, "home", []] call ALIVE_fnc_hashGet;
+            _h isEqualType [] && {count _h > 2} && {(_h select 2) isEqualTo "terrain"}
+                && {!(([_x, "status", ""] call ALIVE_fnc_hashGet) isEqualTo "retired")}
+        }) >= 0};
         {
             private _rec = _values select _forEachIndex;
             private _cls = [_rec, "vehicleClass", ""] call ALIVE_fnc_hashGet;
@@ -2221,7 +2366,10 @@ switch(_operation) do {
                         _haveDrone = true;
                     };
                 } else {
-                    if (_status isEqualTo "present" && {[_cls] call ALiVE_fnc_isArmed}) then {
+                    private _counts = _status isEqualTo "present"
+                        || {_moved && {_status isEqualTo "unplaceable"
+                            || {_status isEqualTo "lost" && {([_rec, "replacement", ""] call ALIVE_fnc_hashGet) in ["wanted", "selfCreate"]}}}};
+                    if (_counts && {[_cls] call ALiVE_fnc_isArmed}) then {
                         _armed = _armed + 1;
                         if ("Fighter" in ([_cls] call ALiVE_fnc_getAircraftRoles)) then { _haveFighter = true };
                     };

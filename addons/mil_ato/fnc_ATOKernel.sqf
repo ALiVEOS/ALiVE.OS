@@ -140,6 +140,9 @@ Jman
 #define PUBLISH_EVERY 30
 // A stand that could not be rehomed is asked about again after this long.
 #define REHOME_RETRY 600
+// An aircraft moved onto a captured field has been parked this long first,
+// and is not sent out for this long after, while its new hull settles.
+#define FIELD_SETTLE 30
 // If the base has not reported ready by then, the Kernel reports it itself.
 #define READY_WATCHDOG 25
 // Turnaround after a landing: three minutes plus up to ten. The old module's
@@ -1483,6 +1486,96 @@ private _fnc_issueOrders = {
     if !(_r isEqualType []) then { _r = ["refused", false, "no answer"] };
     [_logic, _tail, "issueOrders", _r, _state] call _fnc_noteRefusal;
     true
+};
+
+// ---- onto a captured airfield (#961) ----------------------------------------
+// A base with no airfield can be told to move its aircraft onto the field its
+// side has taken. Asked once a minute: the base says whether the field is held
+// (it arms only after seeing it not held, and needs three looks either way),
+// and while it is, one aircraft parked at the marker is moved onto a stand on
+// the field. One a minute, so a fleet goes over in a few minutes rather than
+// all in one tick.
+//
+// Only an aircraft with nothing to do: parked for a little while, with no
+// command and no sortie waiting for it. Asked again, with the row's step,
+// inside one unscheduled block, so the roster never sees the tail between its
+// old hull and its new one. Nothing comes back the other way: an aircraft on a
+// field that is lost waits there, and a loss waits for the field to be ours
+// again before it is replaced.
+private _fnc_fieldDrain = {
+    params [["_logic", objNull, [objNull]], ["_now", 0, [0]]];
+    private _k = [_logic] call _fnc_kernel;
+    private _base = [_logic, "base"] call _fnc_piece;
+    private _place = [_logic, "place"] call _fnc_piece;
+    if (_k isEqualTo [] || {_base isEqualTo []} || {_place isEqualTo []}) exitWith {};
+    if !(([_base, "ingressMoveToField", false] call ALIVE_fnc_hashGet) isEqualTo true) exitWith {};
+    private _fieldPos = [_base, "fieldPos", []] call ALIVE_fnc_hashGet;
+    if !(_fieldPos isEqualType [] && {count _fieldPos > 1}) exitWith {};
+
+    private _rows = [_k, "rows", []] call ALIVE_fnc_hashGet;
+    private _pendingCmd = [_k, "pendingCmd", []] call ALIVE_fnc_hashGet;
+    private _pendingSortie = [_k, "pendingSortie", []] call ALIVE_fnc_hashGet;
+    private _sortieOf = [_k, "sortieOf", []] call ALIVE_fnc_hashGet;
+    private _fnc_idle = {
+        params ["_tail"];
+        private _row = [_rows, _tail, []] call ALIVE_fnc_hashGet;
+        [_row] call ALIVE_fnc_isHash
+            && {([_row, "state", ""] call ALIVE_fnc_hashGet) isEqualTo "PARKED"}
+            && {(_now - ([_row, "enteredAt", _now] call ALIVE_fnc_hashGet)) >= FIELD_SETTLE}
+            && {([_pendingCmd, _tail, ""] call ALIVE_fnc_hashGet) isEqualTo ""}
+            && {([_pendingSortie, _tail, []] call ALIVE_fnc_hashGet) isEqualTo []}
+            && {([_sortieOf, _tail, ""] call ALIVE_fnc_hashGet) isEqualTo ""}
+    };
+
+    // Which aircraft are still at the marker, and whether any has already
+    // gone: one that has means the field was ours once, which arms the check
+    // at once after a load.
+    private _anyMoved = false;
+    private _atMarker = [];
+    {
+        private _h = [_logic, _x] call _fnc_homeOf;
+        if (count _h > 2) then {
+            if ((_h select 2) isEqualTo "terrain") then { _anyMoved = true };
+            if ((_h select 2) isEqualTo "virtual") then { _atMarker pushBack _x };
+        };
+    } forEach (+(_rows select 1));
+
+    private _state = [_base, "fieldCheck", [_anyMoved]] call ALIVE_fnc_ATOBase;
+    if (!(_state isEqualTo "held") || {count _atMarker == 0}) exitWith {};
+
+    private _pick = "";
+    { if (_pick isEqualTo "" && {[_x] call _fnc_idle}) then { _pick = _x } } forEach _atMarker;
+    if (_pick isEqualTo "") exitWith {};
+
+    private _stand = [_place, "fieldStandFor", [_pick, _fieldPos]] call ALIVE_fnc_ATOPlace;
+    if !(_stand isEqualType [] && {count _stand > 2}) exitWith {
+        // Said once until a move works, not once a minute.
+        if !(([_k, "fieldNoStand", false] call ALIVE_fnc_hashGet) isEqualTo true) then {
+            [_k, "fieldNoStand", true] call ALIVE_fnc_hashSet;
+            ["ALIVE_fnc_ATOKernel - no free stand on the airfield at %1 for %2; it stays at the ingress point and is asked again", _fieldPos, _pick] call ALiVE_fnc_dump;
+        };
+    };
+
+    private _moved = false;
+    isNil {
+        if ([_pick] call _fnc_idle) then {
+            _moved = ([_place, "moveToField", [_pick, _stand]] call ALIVE_fnc_ATOPlace) param [0, false];
+            if (_moved) then {
+                [_k, "fieldNoStand", false] call ALIVE_fnc_hashSet;
+                private _row = [_rows, _pick, []] call ALIVE_fnc_hashGet;
+                [_row, "readyAt", ([_row, "readyAt", 0] call ALIVE_fnc_hashGet) max (_now + FIELD_SETTLE)] call ALIVE_fnc_hashSet;
+                // The lock the row put on when it opened was on the old hull.
+                if !([_logic, "playersCanUseAircraft"] call MAINCLASS) then {
+                    private _o = [_place, "objFor", _pick] call ALIVE_fnc_ATOPlace;
+                    private _effect = [_logic, "effect"] call _fnc_piece;
+                    if (!isNull _o && {!(_effect isEqualTo [])}) then {
+                        [_effect, "apply", ["playerLock", _o, [_logic, _pick] call _fnc_homeOf, [false]]] call ALIVE_fnc_ATOEffect;
+                    };
+                };
+            };
+        };
+    };
+    _moved
 };
 
 // ---- the planning drain ----------------------------------------------------
@@ -3951,6 +4044,7 @@ switch(_operation) do {
         if (_phase isEqualTo "established" && {!(_place isEqualTo [])} && {(_ticks mod SWEEP_EVERY) == 0}) then {
             [_place, "sweep", ["", _now, []]] call ALIVE_fnc_ATOPlace;
             [_k, "lastSweep", _now] call ALIVE_fnc_hashSet;
+            [_logic, _now] call _fnc_fieldDrain;
         };
 
         // ---- stands that could not be moved ------------------------------

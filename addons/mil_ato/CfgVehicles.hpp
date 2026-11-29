@@ -424,6 +424,19 @@ class CfgVehicles
                             class Yes { name = "Yes"; value = true; };
                         };
                 };
+                // move the marker fleet onto the airfield once the side takes it (#961)
+                class ingressMoveToField : Combo
+                {
+                        property = "ALiVE_mil_ato_ingressMoveToField";
+                        displayName = "$STR_ALIVE_ATO_INGRESSMOVETOFIELD";
+                        tooltip = "$STR_ALIVE_ATO_INGRESSMOVETOFIELD_COMMENT";
+                        defaultValue = """false""";
+                        class Values
+                        {
+                            class No { name = "No"; value = false; default = 1; };
+                            class Yes { name = "Yes"; value = true; };
+                        };
+                };
                 class virtualSlots : Edit
                 {
                         property = "ALiVE_mil_ato_virtualSlots";

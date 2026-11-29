@@ -349,6 +349,15 @@ switch(_operation) do {
             // untouched mission behaves exactly as before.
             ["ingressMarker", ""],
             ["ingressAlways", false],
+            // Move To Airfield Once Held (#961): the airfield Always Fly From Ingress Marker passed over, kept so
+            // the fleet can move onto it once the side holds it. fieldArmed: it has been seen not held first
+            ["ingressMoveToField", false],
+            ["fieldPos", []],
+            ["fieldSize", 0],
+            ["fieldClusterID", ""],
+            ["fieldHeld", false],
+            ["fieldArmed", false],
+            ["fieldPasses", 0],
             ["virtualSlots", 0],
             // a class list per slot from Ingress Aircraft Types; an empty list is the usual pick
             ["virtualSlotTypes", []],
@@ -590,6 +599,7 @@ switch(_operation) do {
             [_logic, "ingressMarker", _ingress] call ALIVE_fnc_hashSet;
             // Always Fly From Ingress Marker: the marker is the base even when an airfield is found
             [_logic, "ingressAlways", [_module, "ingressAlways", false] call _fnc_boolAttr] call ALIVE_fnc_hashSet;
+            [_logic, "ingressMoveToField", [_module, "ingressMoveToField", false] call _fnc_boolAttr] call ALIVE_fnc_hashSet;
 
             private _slotsRaw = _module getVariable ["virtualSlots", "6"];
             private _slots = 6;
@@ -745,6 +755,8 @@ switch(_operation) do {
         // Runways first, then heliports, then anything military, all inside
         // the airspace. Nearest to the module wins.
         private _cluster = [];
+        // which list the field came from: a real airfield or heliport can take the fleet later, a plain military site can't
+        private _fieldTier = "";
         private _isCarrier = false;
         private _carrier = objNull;
         if (_failed isEqualTo "") then {
@@ -808,8 +820,9 @@ switch(_operation) do {
             };
 
             private _found = [_airClusters + _cfgStrips, _airspaces] call _fnc_usable;
-            if (count _found == 0) then { _found = [_heliClusters, _airspaces] call _fnc_usable };
-            if (count _found == 0) then { _found = [_milClusters, _airspaces] call _fnc_usable };
+            _fieldTier = "air";
+            if (count _found == 0) then { _found = [_heliClusters, _airspaces] call _fnc_usable; _fieldTier = "heli" };
+            if (count _found == 0) then { _found = [_milClusters, _airspaces] call _fnc_usable; _fieldTier = "mil" };
             if (count _found > 0) then {
                 // A cluster with no centre is sorted to the far end rather
                 // than dereferenced.
@@ -1003,6 +1016,20 @@ switch(_operation) do {
             } else {
                 _ingressPos = getMarkerPos _ingress;
                 _isVirtual = true;
+                // Move To Airfield Once Held: keep the airfield passed over, so the fleet can move there later
+                if (_failed isEqualTo "" && {[_logic, "ingressMoveToField", false] call ALIVE_fnc_hashGet}) then {
+                    private _fc = [_cluster, "center"] call ALIVE_fnc_cluster;
+                    private _fs = [_cluster, "size"] call ALIVE_fnc_cluster;
+                    private _fid = [_cluster, "clusterID", ""] call ALIVE_fnc_hashGet;
+                    if (_fieldTier in ["air", "heli"] && {!isNil "_fc"} && {_fc isEqualType []} && {count _fc >= 2}) then {
+                        [_logic, "fieldPos", [_fc select 0, _fc select 1, 0]] call ALIVE_fnc_hashSet;
+                        [_logic, "fieldSize", if (!isNil "_fs" && {_fs isEqualType 0} && {_fs > 0}) then { _fs } else { 150 }] call ALIVE_fnc_hashSet;
+                        [_logic, "fieldClusterID", if (_fid isEqualType "") then { _fid } else { str _fid }] call ALIVE_fnc_hashSet;
+                        ["ALIVE_fnc_ATOBase - %1 flies from %2 and will move to the airfield at %3 once its side has taken it", _faction, _ingress, mapGridPosition _fc] call ALiVE_fnc_dump;
+                    } else {
+                        ["ALIVE_fnc_ATOBase - %1 is set to Move To Airfield Once Held, but what it found in its airspace is not an airfield or heliport, so it stays at %2", _faction, _ingress] call ALiVE_fnc_dumpR;
+                    };
+                };
                 ["ALIVE_fnc_ATOBase - %1 will fly from %2 at %3 (%4)",
                     _faction, _ingress, _ingressPos, if (_failed isEqualTo "") then { "Always Fly From Ingress Marker" } else { "no airfield: " + _failed }] call ALiVE_fnc_dump;
                 _failed = "";
@@ -1792,6 +1819,84 @@ switch(_operation) do {
     };
 
     // ---- accessors ---------------------------------------------------------
+
+    // Move To Airfield Once Held (#961). Asked once a minute by the Kernel; answers "off", "held" or "notheld".
+    // Held means the side's own AI Commander has the airfield as a reserve, which its occupation analysis gives
+    // ground with own forces and no enemy, and the ground itself agrees: own forces there and fewer than 3 hostiles
+    // across the objective's whole size. Without an AI Commander only the ground is asked, at the field itself.
+    // Three looks in a row change the answer either way. It is only armed once the field has been seen not held,
+    // because the commander's own HQ guards make the field read as held from the start, and the move is for a
+    // field the side TAKES. A reload with aircraft already moved is armed at once (args: [anything moved]).
+    // Unscheduled-safe: no waits.
+    case "fieldCheck": {
+        _result = "off";
+        private _fieldPos = [_logic, "fieldPos", []] call ALIVE_fnc_hashGet;
+        if (!([_logic, "ingressMoveToField", false] call ALIVE_fnc_hashGet) || {!(_fieldPos isEqualType [])} || {count _fieldPos < 2}
+            || {!([_logic, "isVirtual", false] call ALIVE_fnc_hashGet)} || {isNil "ALiVE_fnc_isHeldObjective"}) exitWith {};
+        private _anyMoved = (if (_args isEqualType []) then { _args param [0, false] } else { false }) isEqualTo true;
+        private _side = [_logic, "side", ""] call ALIVE_fnc_hashGet;
+        private _fieldSize = [_logic, "fieldSize", 150] call ALIVE_fnc_hashGet;
+        private _fieldID = [_logic, "fieldClusterID", ""] call ALIVE_fnc_hashGet;
+        private _ids = [_logic, "opcomIDs", []] call ALIVE_fnc_hashGet;
+
+        // the side's own objective on that ground, read live (never through "view", which copies)
+        private _obj = [];
+        {
+            private _h = _x;
+            if (_obj isEqualTo [] && {[_h] call ALIVE_fnc_isHash} && {([_h, "opcomID", ""] call ALIVE_fnc_hashGet) in _ids}) then {
+                private _objs = [_h, "objectives", []] call ALIVE_fnc_hashGet;
+                if (_objs isEqualType []) then {
+                    private _i = _objs findIf {
+                        private _o = _x;
+                        private _ok = false;
+                        if (_o isEqualType [] && {!([_o, "deleted", false] call ALIVE_fnc_hashGet)}) then {
+                            private _cid = [_o, "clusterID", ""] call ALIVE_fnc_hashGet;
+                            _ok = !(_fieldID isEqualTo "") && {_cid isEqualTo _fieldID};
+                            if (!_ok) then {
+                                private _c = [_o, "center", []] call ALIVE_fnc_hashGet;
+                                _ok = _c isEqualType [] && {count _c > 1} && {(_c distance2D _fieldPos) < (_fieldSize max 300)};
+                            };
+                        };
+                        _ok
+                    };
+                    if (_i > -1) then { _obj = _objs select _i };
+                };
+            };
+        } forEach (missionNamespace getVariable ["OPCOM_instances", []]);
+
+        private _held = false;
+        if (_obj isEqualTo []) then {
+            private _at = [[["objectiveID", "ATO_FIELD"], ["center", +_fieldPos]]] call ALIVE_fnc_hashCreate;
+            _held = [_at, _side, _fieldSize max 300, false] call ALiVE_fnc_isHeldObjective;
+        } else {
+            private _size = [_obj, "size", 150] call ALIVE_fnc_hashGet;
+            if !(_size isEqualType 0) then { _size = 150 };
+            _held = (([_obj, "opcom_state", ""] call ALIVE_fnc_hashGet) in ["reserve", "reserving"])
+                && {[_obj, _side, _size max 300, false] call ALiVE_fnc_isHeldObjective};
+        };
+
+        private _was = [_logic, "fieldHeld", false] call ALIVE_fnc_hashGet;
+        private _armed = ([_logic, "fieldArmed", false] call ALIVE_fnc_hashGet) || {_anyMoved};
+        private _passes = [_logic, "fieldPasses", 0] call ALIVE_fnc_hashGet;
+        // counts looks in a row that disagree with the current answer (or, unarmed, looks that see it not held)
+        _passes = if ((!_armed && {!_held}) || {_armed && {_held isNotEqualTo _was}}) then { _passes + 1 } else { 0 };
+        if (!_armed && {_passes >= 3}) then {
+            _armed = true; _passes = 0;
+            ["ALIVE_fnc_ATOBase - %1 sees the airfield at %2 is not in its side's hands; its aircraft move there once the side has taken it", [_logic, "faction", ""] call ALIVE_fnc_hashGet, mapGridPosition _fieldPos] call ALiVE_fnc_dump;
+        };
+        if (_armed && {_passes >= 3}) then {
+            _was = _held; _passes = 0;
+            if (_held) then {
+                ["ALIVE_fnc_ATOBase - %1's side now holds the airfield at %2; its aircraft move there one at a time", [_logic, "faction", ""] call ALIVE_fnc_hashGet, mapGridPosition _fieldPos] call ALiVE_fnc_dump;
+            } else {
+                ["ALIVE_fnc_ATOBase - %1's side no longer holds the airfield at %2; aircraft still at the ingress point stay there and those already moved stay on the field", [_logic, "faction", ""] call ALIVE_fnc_hashGet, mapGridPosition _fieldPos] call ALiVE_fnc_dumpR;
+            };
+        };
+        [_logic, "fieldArmed", _armed] call ALIVE_fnc_hashSet;
+        [_logic, "fieldPasses", _passes] call ALIVE_fnc_hashSet;
+        [_logic, "fieldHeld", _was] call ALIVE_fnc_hashSet;
+        _result = if (_was) then { "held" } else { "notheld" };
+    };
 
     // "" while the base stands; otherwise why it does not.
     case "failed": { _result = [_logic, "failed", ""] call ALIVE_fnc_hashGet };
