@@ -7492,7 +7492,11 @@ switch (_operation) do {
         private _module = [_logic, "module"] call ALiVE_fnc_HashGet;
         private _taskID = "";
         if ((_module getVariable ["ALiVE_prep_objectiveID", ""]) == _objectiveID) then { _taskID = _module getVariable ["ALiVE_prep_reconID", ""] };
-        if (_taskID == "" && {!isNil "ALIVE_fnc_taskReconObjective"} && {!isNil "ALIVE_MIL_C2ISTAR"} && {!isNil "ALiVE_TaskHandler"} && {!isNil "ALIVE_eventLog"}
+        // nor when Preparation Tasks have run here and are over (done or out of time): the players had their tasks, the assault goes in after it,
+        // and by then the commander has moved on to preparing the next objective, so the check above no longer matches.
+        // A second recon order came while the side's forces were already fighting in the objective (#1169)
+        private _prepHad = _objectiveID in (_module getVariable ["ALiVE_prep_cleared", []]);
+        if (_taskID == "" && {!_prepHad} && {!isNil "ALIVE_fnc_taskReconObjective"} && {!isNil "ALIVE_MIL_C2ISTAR"} && {!isNil "ALiVE_TaskHandler"} && {!isNil "ALIVE_eventLog"}
             && {missionNamespace getVariable ["ALiVE_c2istar_autoPlayerTasks", true]}) then {
             private _players = [_logic, "prepTestPlayers", []] call ALiVE_fnc_HashGet;      // a test sets this; empty in play
             if (_players isEqualTo []) then { private _p = [_side] call ALiVE_fnc_getPlayersDataSource; _players = [_p select 1, _p select 0] };
