@@ -15894,13 +15894,41 @@ switch(_operation) do {
                                             missionnamespace setvariable ["bis_fnc_curatorobjectedited_paraSoundTime",time + 10]
                                         };
 
-                                        [_vehicle,_parachute,[_logic, "markSupplyDrops"] call MAINCLASS] spawn {
+                                        [_vehicle,_parachute,[_logic, "markSupplyDrops"] call MAINCLASS,+_position] spawn {
                                             _vehicle = _this select 0;
                                             _parachute = _this select 1;
+                                            private _dz = _this select 3;
 
-                                            waituntil {isnull _parachute || isnull _vehicle};
-                                            _vehicle setdir direction _vehicle;
+                                            // The chute takes 2-3 minutes to come down from 350 m with nothing steering it, and the
+                                            // wind carried crates 400-600 m from the drop point. It's steered back over the drop
+                                            // point every frame, at up to 4 m/s, its fall left as it is, so it comes down where it
+                                            // was asked for: twice a second wasn't enough, as the chute picked up the wind's speed
+                                            // again in between (215 m off in an 11 m/s wind).
+                                            [{
+                                                params ["_args", "_handle"];
+                                                _args params ["_parachute", "_vehicle", "_dz"];
+                                                if (isNull _parachute || {isNull _vehicle} || {!alive _parachute}) exitWith { [_handle] call CBA_fnc_removePerFrameHandler };
+                                                private _at = getPosASL _parachute;
+                                                private _off = [(_dz select 0) - (_at select 0), (_dz select 1) - (_at select 1), 0];
+                                                private _dist = vectorMagnitude _off;
+                                                private _steer = if (_dist < 0.5) then { [0, 0, 0] } else { _off vectorMultiply (((_dist / 5) min 4) / _dist) };
+                                                _parachute setVelocity [_steer select 0, _steer select 1, (velocity _parachute) select 2];
+                                            }, 0, [_parachute, _vehicle, _dz]] call CBA_fnc_addPerFrameHandler;
+                                            waituntil {sleep 0.25; isnull _parachute || {isnull _vehicle} || {isNull attachedTo _vehicle}};
                                             deletevehicle _parachute;
+                                            // Let go of its chute, a crate went on along the ground and came to rest 120 m
+                                            // further off: once it's down it's held where it touched down for a few seconds.
+                                            if (!isNull _vehicle) then {
+                                                detach _vehicle;
+                                                private _t = time;
+                                                waitUntil { sleep 0.25; isNull _vehicle || {((getPos _vehicle) select 2) < 0.5} || {time - _t > 20} };
+                                                for "_i" from 1 to 20 do {
+                                                    if (isNull _vehicle) exitWith {};
+                                                    _vehicle setVelocity [0, 0, 0];
+                                                    sleep 0.25;
+                                                };
+                                                _vehicle setdir direction _vehicle;
+                                            };
 
                                             if (_this select 2) then { [_vehicle] call ALIVE_fnc_MLAttachSmokeOrStrobe; };
                                         };
