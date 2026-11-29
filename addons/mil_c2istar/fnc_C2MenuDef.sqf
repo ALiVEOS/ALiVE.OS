@@ -53,7 +53,7 @@ _result = ([
     [MOD(MIL_C2ISTAR),"c2_item"] call ALIVE_fnc_C2ISTAR,
     [MOD(MIL_C2ISTAR),"c2_item_custom"] call ALIVE_fnc_C2ISTAR,
     ["ALIVE_Tablet"]
-] call ALIVE_fnc_playerHasAccessItems) && {[MOD(MIL_C2ISTAR), player, true, localize "STR_ALIVE_C2ISTAR"] call ALIVE_fnc_playerHasAccessRole};
+] call ALIVE_fnc_playerHasAccessItems) && {[MOD(MIL_C2ISTAR), player, true, localize "STR_ALIVE_C2ISTAR", true] call ALIVE_fnc_playerHasAccessRole};
 
 _otherResult = false;
 _csResult = false;
@@ -89,7 +89,7 @@ if ([QMOD(SUP_PLAYER_RESUPPLY)] call ALiVE_fnc_isModuleAvailable) then {
         [MOD(SUP_PLAYER_RESUPPLY),"pr_item"] call ALIVE_fnc_PR,
         [MOD(SUP_PLAYER_RESUPPLY),"pr_item_custom"] call ALIVE_fnc_PR,
         ["ALIVE_Tablet"]
-    ] call ALIVE_fnc_playerHasAccessItems) && {[MOD(SUP_PLAYER_RESUPPLY), player, true, localize "STR_ALIVE_PR"] call ALIVE_fnc_playerHasAccessRole}) || {!isNil "ALiVE_hub_list" && {["mayCollect", [player, ["nearHub", [player]] call ALIVE_fnc_hub]] call ALIVE_fnc_hub}};
+    ] call ALIVE_fnc_playerHasAccessItems) && {[MOD(SUP_PLAYER_RESUPPLY), player, true, localize "STR_ALIVE_PR", true] call ALIVE_fnc_playerHasAccessRole}) || {!isNil "ALiVE_hub_list" && {["mayCollect", [player, ["nearHub", [player]] call ALIVE_fnc_hub]] call ALIVE_fnc_hub}};
 };
 
 // Tests NEO_radioLogic rather than scanning for the Combat Support module. That
@@ -371,7 +371,7 @@ if (_menuName == "C2ISTAR") then {
                      "",
                      -1,
                      true,
-                     (!isNil "NEO_radioLogic") && {_csResult} && {[NEO_radioLogic, player, true, localize "STR_ALIVE_COMBATSUPPORT"] call ALIVE_fnc_playerHasAccessRole} && {call ALIVE_fnc_combatSupportIsOperator}
+                     (!isNil "NEO_radioLogic") && {_csResult} && {[NEO_radioLogic, player, true, localize "STR_ALIVE_COMBATSUPPORT", true] call ALIVE_fnc_playerHasAccessRole} && {call ALIVE_fnc_combatSupportIsOperator}
                 ],
                 // Ask HQ for a SITREP by radio (Fitz on Discord, 9 Nov). Shown when map intel needs a radio or the
                 // COP is off; the server checks the radio and the 5 minute wait, and answers after a short delay

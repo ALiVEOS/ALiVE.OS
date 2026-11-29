@@ -21,8 +21,11 @@ mission maker can't lock themselves out; in single player the settings apply, so
 Parameters:
 0: OBJECT - the module logic holding the settings (objNull: everyone passes)
 1: OBJECT - the unit to ask about (default player)
-2: BOOL   - tell the player why, at most once every 10 s per module (default false)
+2: BOOL   - tell the player why, at most once a minute per module (default false)
 3: STRING - the module's name for the hint (default "")
+4: BOOL   - tell it once per mission only, for a menu that asks each time it is opened (default false). A
+            refused module's menu entry is hidden, and the hint says why; repeating it at every opening of the
+            menu got in the way (#1173). A player's own action (Recruit) still tells each time it is refused
 
 Returns:
 BOOL - true when the unit may use the module
@@ -35,7 +38,7 @@ if !([NEO_radioLogic, player, true, localize "STR_ALIVE_COMBATSUPPORT"] call ALI
 Author: Jman
 ---------------------------------------------------------------------------- */
 
-params [["_holder", objNull, [objNull]], ["_unit", objNull, [objNull]], ["_tell", false, [false]], ["_label", "", [""]]];
+params [["_holder", objNull, [objNull]], ["_unit", objNull, [objNull]], ["_tell", false, [false]], ["_label", "", [""]], ["_once", false, [false]]];
 if (isNull _unit) then { _unit = player };
 if (isNull _holder || {isNull _unit}) exitWith { true };
 
@@ -96,7 +99,8 @@ if (_ok && {_cond != ""}) then {
 if (!_ok && {_tell} && {hasInterface} && {_unit isEqualTo player}) then {
     private _told = missionNamespace getVariable ["ALiVE_accessToldAt", createHashMap];
     private _key = [_label, str _holder] select (_label == "");
-    if (diag_tickTime - (_told getOrDefault [_key, -1e9]) >= 60) then {
+    private _last = _told getOrDefault [_key, -1e9];
+    if (diag_tickTime - _last >= 60 && {!_once || {_last == -1e9}}) then {
         _told set [_key, diag_tickTime];
         missionNamespace setVariable ["ALiVE_accessToldAt", _told];
         private _who = [];
