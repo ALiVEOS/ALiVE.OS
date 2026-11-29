@@ -92,6 +92,17 @@ ALiVE_debugVirtProfilesPFH = [{
         };
     } forEach _profileValues;
 
+    // The Air Commander's own aircraft (#1165): one it takes into its air wing stops being a profile, so it had no
+    // marker. Each hull it holds carries its tail number; it's shown with that, wherever it is, crewed or parked
+    {
+        private _tail = _x getVariable ["ALiVE_mil_ato_tail", ""];
+        if (_tail isEqualType "" && {_tail != ""} && {alive _x}) then {
+            private _sideN = getNumber (configFile >> "CfgFactionClasses" >> faction _x >> "side");
+            private _sde = ["EAST", "WEST", "GUER", "CIV"] param [_sideN, ""];
+            _snapshot pushBack ["ATO_" + _tail, "aircraft", getPosATL _x, _sde, faction _x, true, typeOf _x, [], 0, _tail, false];
+        };
+    } forEach (vehicles select { _x isKindOf "Air" });
+
     // Broadcast to all machines (target 0). Includes the server
     // itself, which matters in SP / listen-host where the admin
     // player IS the server - target -2 (everyone except server)

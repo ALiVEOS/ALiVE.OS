@@ -82,8 +82,21 @@ private _newMarkers = [];
         default      { "n" };
     };
 
-    private _icon = if (_typ == "vehicle") then {
-        format ["%1_armor", _typePrefix]
+    // an aircraft or boat gets its own icon, apart from ground vehicles (#1165)
+    private _isVeh = _typ in ["vehicle", "aircraft"];
+    private _kind = if (!_isVeh || {_vcl == ""}) then { "armor" } else {
+        switch (true) do {
+            case (_vcl isKindOf "UAV"): { "uav" };
+            case (_vcl isKindOf "Helicopter"): { "air" };
+            case (_vcl isKindOf "Plane"): { "plane" };
+            case (_vcl isKindOf "Ship"): { "naval" };
+            default { "armor" };
+        }
+    };
+    private _icon = if (_isVeh) then {
+        // (a side without that icon, a civilian UAV say, keeps the vehicle one)
+        private _i = format ["%1_%2", _typePrefix, _kind];
+        if (isClass (configFile >> "CfgMarkers" >> _i)) then { _i } else { format ["%1_armor", _typePrefix] }
     } else {
         // entity (infantry group)
         if (_typePrefix == "c") then { "c_unknown" } else { format ["%1_inf", _typePrefix] }
@@ -102,8 +115,9 @@ private _newMarkers = [];
     // type indicator (V=vehicle / I=infantry-entity), side single
     // letter, active/virtualised state glyph, class shortname, and
     // waypoint count when present.
-    private _labelClass = if (_typ == "vehicle") then {
-        _vcl
+    private _labelClass = if (_isVeh) then {
+        // the Air Commander's aircraft by its tail number too
+        if (_typ == "aircraft") then { format ["%1 %2", _vcl, _otp] } else { _vcl }
     } else {
         // a group by the type it was made from (#1162), else by its first unit as before: a group restored from a
         // save may only know "inf", and its leader's class says more than that
@@ -120,7 +134,7 @@ private _newMarkers = [];
         case "CIV":  { "C" };
         default      { "?" };
     };
-    private _typeLetter = if (_typ == "vehicle") then { "V" } else { "E" };
+    private _typeLetter = switch (_typ) do { case "vehicle": {"V"}; case "aircraft": {"A"}; default {"E"} };
     private _stateGlyph = if (_act) then { "*" } else { "~" };
     // Unit count for entity-type profiles (infantry groups). Vehicle
     // profiles don't carry a unitClasses array - their crew is on a
