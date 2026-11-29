@@ -348,9 +348,14 @@ switch (_op) do {
                 ((synchronizedObjects _this) select { (_x getVariable ["moduleType", ""]) == "ALIVE_OPCOM" && {!isNil {_x getVariable "handler"}} }) apply { [_x getVariable "handler", "side", ""] call ALIVE_fnc_hashGet }
             };
             if (_collect) then {
+                // Asked once one serving the side is ready, or once every one has started: asked when the first
+                // was ready, the side's own (still starting, on a big mission some minutes later) was missed and
+                // the warning blamed a mission that was set up right (#1169)
+                private _mls = (entities "Module_F") select { typeOf _x == "ALiVE_mil_logistics" };
+                private _fnc_served = { (_mls findIf { _x getVariable ["initialAnalysisComplete", false] && {_side in (_x call _commanderSides)} }) > -1 };
                 private _t0 = time;
-                waitUntil { sleep 5; time - _t0 > 600 || {((entities "Module_F") findIf { typeOf _x == "ALiVE_mil_logistics" && {_x getVariable ["initialAnalysisComplete", false]} }) > -1} };
-                private _served = (entities "Module_F") findIf { typeOf _x == "ALiVE_mil_logistics" && {_x getVariable ["initialAnalysisComplete", false]} && {_side in (_x call _commanderSides)} };
+                waitUntil { sleep 5; time - _t0 > 1200 || _fnc_served || {(_mls findIf { !(_x getVariable ["initialAnalysisComplete", false]) }) < 0} };
+                private _served = [-1, 0] select (call _fnc_served);
                 if (_served < 0) then {
                     ["ALiVE Logistics Hub: Collect is on at the module at %1, but no Military Logistics module serves side %2, so requisitions at these hubs will be refused", mapGridPosition _logic, _side] call ALiVE_fnc_dumpR;
                 };
