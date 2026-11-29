@@ -64,7 +64,7 @@ private _prior = missionNamespace getVariable ["ALiVE_debugVirtProfileMarkers", 
 private _newMarkers = [];
 
 {
-    _x params ["_id", "_typ", "_pos", "_sde", "_fac", "_act", "_vcl", "_ucl", "_wpc"];
+    _x params ["_id", "_typ", "_pos", "_sde", "_fac", "_act", "_vcl", "_ucl", "_wpc", ["_otp", ""], ["_crw", false]];
 
     private _color = switch (_sde) do {
         case "EAST": { "ColorRed" };
@@ -105,7 +105,9 @@ private _newMarkers = [];
     private _labelClass = if (_typ == "vehicle") then {
         _vcl
     } else {
-        if (count _ucl > 0) then { (_ucl select 0) } else { "" }
+        // a group by the type it was made from (#1162), else by its first unit as before: a group restored from a
+        // save may only know "inf", and its leader's class says more than that
+        if (_otp != "" && {toLower _otp != "inf"}) then { _otp } else { if (count _ucl > 0) then { (_ucl select 0) } else { "" } }
     };
     // Class shortname - strip mod prefix at the last underscore for
     // readability ("rhs_msv_bmp2_msv" -> "bmp2_msv" still long,
@@ -129,6 +131,9 @@ private _newMarkers = [];
     if (_wpc > 0) then { _suffix = _suffix + format [" [%1wp]", _wpc] };
 
     private _label = format ["VP %1%2%3 %4%5", _stateGlyph, _typeLetter, _sideLetter, _shortClass, _suffix];
+    // a vehicle's crew group has no label of its own: it sits on the vehicle's marker, and the two labels printed
+    // over each other (#1162). Its icon still shows under the vehicle's
+    if (_crw) then { _label = "" };
     _m setMarkerTextLocal _label;
 
     _newMarkers pushBack _mName;

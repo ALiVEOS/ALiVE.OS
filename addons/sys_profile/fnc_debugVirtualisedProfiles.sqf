@@ -69,18 +69,25 @@ ALiVE_debugVirtProfilesPFH = [{
             private _vcl = "";
             private _ucl = [];
             private _wpc = 0;
+            private _otp = "";
+            private _crw = false;
             if (_typ == "vehicle") then {
                 _vcl = [_p, "vehicleClass", ""] call ALIVE_fnc_hashGet;
             } else {
                 if (_typ == "entity") then {
                     _ucl = [_p, "unitClasses", []] call ALIVE_fnc_hashGet;
+                    // the group type it was made from (#1162); "inf" is all a profile restored from a save may know
+                    _otp = [_p, "objectType", ""] call ALIVE_fnc_hashGet;
+                    if !(_otp isEqualType "") then { _otp = "" };
+                    // a group that commands a vehicle stands where that vehicle's own marker is
+                    _crw = count ([_p, "vehiclesInCommandOf", []] call ALIVE_fnc_hashGet) > 0;
                     private _wps = [_p, "waypoints", []] call ALIVE_fnc_hashGet;
                     _wpc = count _wps;
                 };
             };
 
             if (_id != "" && {count _pos >= 2}) then {
-                _snapshot pushBack [_id, _typ, _pos, _sde, _fac, _act, _vcl, _ucl, _wpc];
+                _snapshot pushBack [_id, _typ, _pos, _sde, _fac, _act, _vcl, _ucl, _wpc, _otp, _crw];
             };
         };
     } forEach _profileValues;
