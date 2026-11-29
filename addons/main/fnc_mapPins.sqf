@@ -73,6 +73,8 @@ if (!hasInterface) exitWith {
     if (_op == "get") exitWith {[]};
     if (_op == "pinType") exitWith { _args param [0, ""] };
     if (_op == "pin") exitWith { _args param [1, ""] };
+    // no pins without a player: a task marker made on a dedicated server (a player leaving, say) read nothing here
+    if (_op == "pinSet") exitWith {"off"};
 };
 
 if (isNil "ALiVE_mapPins_reg") then {
