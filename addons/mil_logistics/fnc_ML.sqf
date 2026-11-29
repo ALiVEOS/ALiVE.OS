@@ -17323,6 +17323,13 @@ switch(_operation) do {
 
                             if!(isNil "_cargoProfile") then {
                                 [_cargoProfile,_vehicleProfile] call ALIVE_fnc_removeProfileVehicleAssignment;
+                                // On the ground at the landing zone, as the virtual branch below does. Left alone it
+                                // kept the helicopter's last position, height included; a group that then stood
+                                // still never updated it, and a save brought the whole group back in mid-air.
+                                if (_position isEqualType [] && {count _position > 1}) then {
+                                    [_cargoProfile,"position",[_position select 0, _position select 1, 0]] call ALIVE_fnc_profileEntity;
+                                    [_cargoProfile,"mergePositions"] call ALIVE_fnc_profileEntity;
+                                };
                             };
 
                         } forEach _inCargo;
