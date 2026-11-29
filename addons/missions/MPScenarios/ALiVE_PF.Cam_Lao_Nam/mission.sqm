@@ -10158,7 +10158,7 @@ class Mission
 							dataType="Object";
 							class PositionInfo
 							{
-								position[]={14810.548,246.08965,9628.8994};
+								position[]={14807.548,246.08965,9628.8994};
 								angles[]={0.0219975,3.5049207,6.261188};
 							};
 							side="Empty";
