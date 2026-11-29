@@ -2449,7 +2449,20 @@ class Mission
 								};
 							};
 						};
-						nAttributes=23;
+						class Attribute23
+						{
+							property="ALiVE_mil_opcom_preparedDefences";
+							expression="_this setVariable ['preparedDefences',_value,true];";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="few";
+								};
+							};
+						};
+						nAttributes=24;
 					};
 				};
 				class Item7
@@ -4506,7 +4519,20 @@ class Mission
 								};
 							};
 						};
-						nAttributes=23;
+						class Attribute23
+						{
+							property="ALiVE_mil_opcom_preparedDefences";
+							expression="_this setVariable ['preparedDefences',_value,true];";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="few";
+								};
+							};
+						};
+						nAttributes=24;
 					};
 				};
 				class Item16
