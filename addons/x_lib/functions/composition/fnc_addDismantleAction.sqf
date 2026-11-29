@@ -43,7 +43,9 @@ if (!isServer) exitWith {};
     _cone setVectorUp (surfaceNormal (getPosWorld _cone));
     _cone setVariable ["ALiVE_dismantle", [_pos, _radius, _what], true];
 
-    private _clearArea = "({alive _x && {(side group _x) getFriend (side group _this) < 0.6}} count (_target nearEntities [['CAManBase','LandVehicle','StaticWeapon'], 60])) == 0";
+    // an empty vehicle or static has no group, and the side of no group is an enemy of everyone (getFriend -1): the
+    // player's own parked quad hid the action as soon as they got off it (#1169). Only crewed ones count
+    private _clearArea = "({alive _x && {!isNull group _x} && {(side group _x) getFriend (side group _this) < 0.6}} count (_target nearEntities [['CAManBase','LandVehicle','StaticWeapon'], 60])) == 0";
     [
         _cone,
         format ["Dismantle the %1", _what],
