@@ -199,8 +199,12 @@ private _processedBuildings = [];
             // a solo player in SP or playable in MP could disable an
             // installation just by being near it.
             if (!_triggered && {_proximityEnabled}) then {
-                private _nearbyEnemies = (_building nearEntities [["Man","Car","Tank","Air","Ship"], _PROXIMITY_RADIUS]) select {
+                // Forces on the ground (or the water) only: an aircraft or drone passing overhead within 150 m
+                // can't dismantle anything, and a recon drone flying its loop disabled installations (#1169).
+                private _nearbyEnemies = (_building nearEntities [["Man","Car","Tank","Ship"], _PROXIMITY_RADIUS]) select {
                     alive _x
+                    && {!unitIsUAV _x}
+                    && {!((vehicle _x) isKindOf "Air")}
                     && {(side (group _x)) in _sideObjectsEnemy}
                     && {({isPlayer _x} count (units (group _x))) == 0}
                 };
