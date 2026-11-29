@@ -2435,6 +2435,12 @@ if (isServer) then {
                     };
                 };
 
+                // Tasks wait for ALiVE to finish starting up (#1168, arismagicgr): players are still behind the
+                // startup screen until then. C2ISTAR isn't on the list the startup waits for, so this can't hold it up
+                private _startWait = diag_tickTime + 600;
+                waitUntil { sleep 1; !isNil "ALiVE_REQUIRE_INITIALISED" || {diag_tickTime > _startWait} };
+                ["C2ISTAR - automatic player tasks start, ALiVE started up %1", !isNil "ALiVE_REQUIRE_INITIALISED"] call ALiVE_fnc_dump;
+
                 if(_autoGenerateBLUFOR == "Constant") then {
 
                     private _taskData = [];
