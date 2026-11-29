@@ -1417,6 +1417,24 @@ switch(_operation) do {
                 // If entity is not in a vehicle but in air give it a parachute
                 if ((_position select 2) > 300) then {
                     _paraDrop = true;
+                } else {
+                    // A group on foot stored above the ground with nothing under it is put on the ground. Its
+                    // stored position can carry the height of the helicopter that brought it in (a group still
+                    // spawned keeps the last one it had), and a load brings every man back at that one point, so
+                    // the whole group fell to its death in a pile. A floor, roof or tower just under it (within
+                    // 1.5 m) keeps the height; something further down, a tree crown under a helicopter, does not.
+                    if ((_position select 2) > 2 && {!surfaceIsWater _position}) then {
+                        private _from = ATLtoASL [_position select 0, _position select 1, (_position select 2) + 1];
+                        private _to = ATLtoASL [_position select 0, _position select 1, ((_position select 2) - 1.5) max 0.2];
+                        // what a man stands on is the walkable surface (ROADWAY), which some objects have where their
+                        // GEOM doesn't reach; either one counts. A shipping container's roof is found by neither, so a
+                        // group stored on one comes down beside it (a 3 m step, unhurt)
+                        if ((lineIntersectsSurfaces [_from, _to, objNull, objNull, true, 1, "GEOM", "NONE"]) isEqualTo []
+                            && {(lineIntersectsSurfaces [_from, _to, objNull, objNull, true, 1, "ROADWAY", "NONE"]) isEqualTo []}) then {
+                            _position set [2, 0];
+                            [_logic, "mergePositions"] call ALIVE_fnc_profileEntity; // each man's own position too
+                        };
+                    };
                 };
             } else {
 
