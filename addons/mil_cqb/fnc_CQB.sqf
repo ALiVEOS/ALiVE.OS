@@ -1696,7 +1696,9 @@ switch(_operation) do {
         // Clear pending waypoints BEFORE deleting units - CBA patrol/search
         // follow-up waypoint statements otherwise fire against a half-deleted
         // group and spam undefined-variable errors from CBA's internals
-        { deleteWaypoint _x } forEachReversed waypoints _grp;
+        // a group on another machine keeps its waypoints until its owner deletes it; deleteVehicle
+        // works on any machine's units
+        if (local _grp) then { { deleteWaypoint _x } forEachReversed waypoints _grp };
         { deleteVehicle _x } forEach (units _grp);
 
         _grp call ALiVE_fnc_DeleteGroupRemote;
@@ -2222,24 +2224,25 @@ switch(_operation) do {
                     if (!isNull _grp) then {
                         private _leader = leader _grp;
                         private _house = _leader getVariable ["house", _grp getVariable ["house", objNull]];
-                        if (local _grp) then {
-                            if (isNull _house) then {
-                                [_logic, "delGroup", _grp] call ALiVE_fnc_CQB;
+                        // A group another machine owns (moved to a headless client by a balancer script or a Zeus
+                        // tool) is checked too: only checking the server's own groups left those on the map for
+                        // good once players had gone (#1161). Its event handlers can only be set where it lives.
+                        if (isNull _house) then {
+                            [_logic, "delGroup", _grp] call ALiVE_fnc_CQB;
+                        } else {
+                            private _groupHouse = _grp getVariable ["house", objNull];
+                            if (local _grp && {isNil {_grp getVariable "ALIVE_CQB_metadataEventHandlers"} || {!(_house isEqualTo _groupHouse)}}) then {
+                                [_logic, "initializeGroupMetadata", [_grp, _house]] call ALiVE_fnc_CQB;
+                            };
+                            if (((units _grp) findIf {alive _x}) < 0 || {!alive _house}) then {
+                                (_logic getVariable "despawnQueue") pushBackUnique _house;
+                                private _record = (_logic getVariable ["houses", createHashMap]) get (hashValue _house);
+                                if (!isNil "_record") then {_record set [2, "despawnQueued"]};
                             } else {
-                                private _groupHouse = _grp getVariable ["house", objNull];
-                                if (isNil {_grp getVariable "ALIVE_CQB_metadataEventHandlers"} || {!(_house isEqualTo _groupHouse)}) then {
-                                    [_logic, "initializeGroupMetadata", [_grp, _house]] call ALiVE_fnc_CQB;
-                                };
-                                if (((units _grp) findIf {alive _x}) < 0 || {!alive _house}) then {
+                                if (!((hashValue _house) in _claims) && {_logic getVariable ["GarbageCollecting", true]}) then {
                                     (_logic getVariable "despawnQueue") pushBackUnique _house;
                                     private _record = (_logic getVariable ["houses", createHashMap]) get (hashValue _house);
                                     if (!isNil "_record") then {_record set [2, "despawnQueued"]};
-                                } else {
-                                    if (!((hashValue _house) in _claims) && {_logic getVariable ["GarbageCollecting", true]}) then {
-                                        (_logic getVariable "despawnQueue") pushBackUnique _house;
-                                        private _record = (_logic getVariable ["houses", createHashMap]) get (hashValue _house);
-                                        if (!isNil "_record") then {_record set [2, "despawnQueued"]};
-                                    };
                                 };
                             };
                         };
@@ -2330,10 +2333,11 @@ switch(_operation) do {
         };
 
         private _grp = _house getVariable ["group", grpNull];
+        // a group on another machine is removed as well: delGroup deletes its units from here and
+        // its group where it lives (#1161)
         if (
             !(_grp isEqualType grpNull) ||
-            {isNull _grp} ||
-            {!local _grp}
+            {isNull _grp}
         ) exitWith {
             private _record = (_logic getVariable ["houses", createHashMap]) get (hashValue _house);
             if (!isNil "_record") then {_record set [2, "idle"]};
