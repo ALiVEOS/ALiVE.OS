@@ -88,6 +88,11 @@ LOG(MSG_INIT);
 ["ALiVE_prefActionColour", "COLOR", [localize "STR_ALIVE_SETTINGS_ACTCOL", localize "STR_ALIVE_SETTINGS_ACTCOL_COMMENT"], [localize "STR_ALIVE_SETTINGS_CATEGORY", localize "STR_ALIVE_SETTINGS_GAME"], [0.788, 0.443, 0.157]] call CBA_fnc_addSetting;
 // the tablet artwork: as the mission sets (by default, picked by scenario), or one era always (ALiVE_fnc_tabletEra)
 ["ALiVE_prefTabletEra", "LIST", [localize "STR_ALIVE_SETTINGS_TABLET", localize "STR_ALIVE_SETTINGS_TABLET_COMMENT"], [localize "STR_ALIVE_SETTINGS_CATEGORY", localize "STR_ALIVE_SETTINGS_GAME"], [["auto", "modern", "coldwar", "vietnam", "ww2"], [localize "STR_ALIVE_SETTINGS_MISSION", localize "STR_ALiVE_TABLET_MODERN", localize "STR_ALiVE_TABLET_COLDWAR", localize "STR_ALiVE_TABLET_VIETNAM", localize "STR_ALiVE_TABLET_WW2"], 0]] call CBA_fnc_addSetting;
+// ALiVE's hints (ALIVE_fnc_sendHint): how long one stays up, its text size and the logo. Where the hint box sits
+// and how big it is are the game's own, in Options > Game > Layout (#1173)
+["ALiVE_prefHintDuration", "SLIDER", [localize "STR_ALIVE_SETTINGS_HINTTIME", localize "STR_ALIVE_SETTINGS_HINTTIME_COMMENT"], [localize "STR_ALIVE_SETTINGS_CATEGORY", localize "STR_ALIVE_SETTINGS_GAME"], [0, 60, 0, 0]] call CBA_fnc_addSetting;
+["ALiVE_prefHintSize", "LIST", [localize "STR_ALIVE_SETTINGS_HINTSIZE", localize "STR_ALIVE_SETTINGS_HINTSIZE_COMMENT"], [localize "STR_ALIVE_SETTINGS_CATEGORY", localize "STR_ALIVE_SETTINGS_GAME"], [[1, 0.8], [localize "STR_ALIVE_SETTINGS_HINTSIZE_NORMAL", localize "STR_ALIVE_SETTINGS_HINTSIZE_SMALL"], 0]] call CBA_fnc_addSetting;
+["ALiVE_prefHintLogo", "CHECKBOX", [localize "STR_ALIVE_SETTINGS_HINTLOGO", localize "STR_ALIVE_SETTINGS_HINTLOGO_COMMENT"], [localize "STR_ALIVE_SETTINGS_CATEGORY", localize "STR_ALIVE_SETTINGS_GAME"], true] call CBA_fnc_addSetting;
 
 // ALiVE > Diagnostics: the server's record for the War Room, development builds only (ALiVE_fnc_diagnostics).
 // The server's value counts; the War Room's own switch, ALiVE_WR_diagOn, overrides it once set.

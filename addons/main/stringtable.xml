@@ -287,6 +287,30 @@
 <Key ID="STR_ALIVE_SETTINGS_ACTCOL_COMMENT">
     <English>The colour of ALiVE's scroll-wheel actions when Colour ALiVE actions is ticked.</English>
 </Key>
+<Key ID="STR_ALIVE_SETTINGS_HINTTIME">
+    <English>ALiVE hint time on screen</English>
+</Key>
+<Key ID="STR_ALIVE_SETTINGS_HINTTIME_COMMENT">
+    <English>Seconds an ALiVE hint stays on screen before ALiVE clears it. 0 leaves it to the game. Where the hint box sits and how big it is are set in the game's Options, Game, Layout (Hints).</English>
+</Key>
+<Key ID="STR_ALIVE_SETTINGS_HINTSIZE">
+    <English>ALiVE hint text size</English>
+</Key>
+<Key ID="STR_ALIVE_SETTINGS_HINTSIZE_COMMENT">
+    <English>The size of the text, and of the logo, in ALiVE's hints.</English>
+</Key>
+<Key ID="STR_ALIVE_SETTINGS_HINTSIZE_NORMAL">
+    <English>Normal</English>
+</Key>
+<Key ID="STR_ALIVE_SETTINGS_HINTSIZE_SMALL">
+    <English>Small</English>
+</Key>
+<Key ID="STR_ALIVE_SETTINGS_HINTLOGO">
+    <English>Show the ALiVE logo in hints</English>
+</Key>
+<Key ID="STR_ALIVE_SETTINGS_HINTLOGO_COMMENT">
+    <English>Show the ALiVE logo at the top of ALiVE's hints. Untick it for a shorter hint.</English>
+</Key>
 <Key ID="STR_ALIVE_SETTINGS_UI_SCROLL">
     <English>Scroll wheel</English>
 </Key>
