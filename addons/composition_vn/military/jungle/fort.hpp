@@ -214,10 +214,256 @@
             class Object31	{side = 8; vehicle = "Land_vn_o_trench_firing_01"; rank = ""; position[] = {28.9727,-35.6949,-0.185192}; dir = -147.108;};
             class Object32	{side = 8; vehicle = "vn_o_nva_65_static_zpu4"; rank = ""; position[] = {36.7886,-36.7666,-0.00300741}; dir = -172.063;};
         };
+        // VC: a firing trench held on both flanks
+        class FortMedium_TrenchLine_O_VC
+        {
+            name = "Trench Line [O_VC]";
+            icon = \vn\objects_f_vietnam\flags\vn_flag_01_vc_co.paa;
+            size = 12;
+            class Object0	{side = 8; vehicle = "Land_vn_o_trench_firing_01"; rank = ""; position[] = {0,0,0}; dir = 0;};
+            class Object1	{side = 8; vehicle = "Land_vn_o_shelter_04"; rank = ""; position[] = {0,-11,0}; dir = 0;};
+            class Object2	{side = 8; vehicle = "Land_vn_fence_punji_02_10"; rank = ""; position[] = {-6,12,0}; dir = 0;};
+            class Object3	{side = 8; vehicle = "Land_vn_fence_punji_02_10"; rank = ""; position[] = {6,12,0}; dir = 0;};
+            class Object4	{side = 8; vehicle = "Land_vn_o_wallfoliage_01"; rank = ""; position[] = {-16,3,0}; dir = 0;};
+            class Object5	{side = 8; vehicle = "Land_vn_o_wallfoliage_01"; rank = ""; position[] = {17,3,0}; dir = 0;};
+            class Object6	{side = 8; vehicle = "vn_o_vc_static_dshkm_high_01"; rank = ""; position[] = {-13,1,0}; dir = 0;};
+            class Object7	{side = 8; vehicle = "vn_o_vc_static_pk_high"; rank = ""; position[] = {13,1,0}; dir = 0;};
+            class Object8	{side = 8; vehicle = "Land_vn_fence_punji_02_05"; rank = ""; position[] = {-19,8,0}; dir = 90;};
+            class Object9	{side = 8; vehicle = "Land_vn_fence_punji_02_05"; rank = ""; position[] = {19,8,0}; dir = 90;};
+            class Object10	{side = 8; vehicle = "Land_vn_o_bunker_02"; rank = ""; position[] = {-12,-13,0}; dir = 180;};
+            class Object11	{side = 8; vehicle = "Land_vn_o_trapdoor_01"; rank = ""; position[] = {9,-13,0}; dir = 0;};
+            class Object12	{side = 8; vehicle = "Land_vn_foodsack_01_full_brown_f"; rank = ""; position[] = {6,-9,0}; dir = 20;};
+            class Object13	{side = 8; vehicle = "Land_vn_foodsack_01_full_brown_f"; rank = ""; position[] = {-6,-10,0}; dir = 160;};
+        };
     };
     class FortSmall
     {
         name = $STR_ALIVE_COMP_VN_FortSmall;
 		// EAST
 
+        // VC: a bunker post and a hidden MG nest
+        class FortSmall_BunkerPost_O_VC
+        {
+            name = "Bunker Post [O_VC]";
+            icon = \vn\objects_f_vietnam\flags\vn_flag_01_vc_co.paa;
+            size = 8;
+            class Object0	{side = 8; vehicle = "Land_vn_o_bunker_02"; rank = ""; position[] = {0,0,0}; dir = 0;};
+            class Object1	{side = 8; vehicle = "Land_vn_fence_punji_02_10"; rank = ""; position[] = {0,9,0}; dir = 0;};
+            class Object2	{side = 8; vehicle = "Land_vn_fence_punji_02_05"; rank = ""; position[] = {-9.5,0,0}; dir = 90;};
+            class Object3	{side = 8; vehicle = "Land_vn_o_wallfoliage_01"; rank = ""; position[] = {7,7,0}; dir = 30;};
+            class Object4	{side = 8; vehicle = "Land_vn_o_wallfoliage_01"; rank = ""; position[] = {-7,7.5,0}; dir = -30;};
+            class Object5	{side = 8; vehicle = "vn_o_vc_static_pk_high"; rank = ""; position[] = {3.5,-10.5,0}; dir = 180;};
+            class Object6	{side = 8; vehicle = "Land_vn_foodsack_01_full_brown_f"; rank = ""; position[] = {-3,-9,0}; dir = 20;};
+        };
+        class FortSmall_MGNest_O_VC
+        {
+            name = "Hidden MG Nest [O_VC]";
+            icon = \vn\objects_f_vietnam\flags\vn_flag_01_vc_co.paa;
+            size = 8;
+            class Object0	{side = 8; vehicle = "Land_vn_o_wallfoliage_01"; rank = ""; position[] = {8,-5,0}; dir = 0;};
+            class Object1	{side = 8; vehicle = "Land_vn_o_wallfoliage_01"; rank = ""; position[] = {8,0,0}; dir = 0;};
+            class Object2	{side = 8; vehicle = "Land_vn_o_wallfoliage_01"; rank = ""; position[] = {8,5,0}; dir = 0;};
+            class Object3	{side = 8; vehicle = "vn_o_vc_static_dshkm_high_01"; rank = ""; position[] = {10.5,0,0}; dir = 270;};
+            class Object4	{side = 8; vehicle = "Land_vn_o_trapdoor_01"; rank = ""; position[] = {13,6,0}; dir = 0;};
+            class Object5	{side = 8; vehicle = "Land_vn_fence_punji_02_05"; rank = ""; position[] = {4,-9,0}; dir = 0;};
+        };
+        // PAVN: the same two, with PAVN guns
+        class FortSmall_BunkerPost_O_PAVN
+        {
+            name = "Bunker Post [O_PAVN]";
+            icon = \vn\objects_f_vietnam\flags\vn_flag_01_pavn_co.paa;
+            size = 8;
+            class Object0	{side = 8; vehicle = "Land_vn_o_bunker_02"; rank = ""; position[] = {0,0,0}; dir = 0;};
+            class Object1	{side = 8; vehicle = "Land_vn_fence_punji_02_10"; rank = ""; position[] = {0,9,0}; dir = 0;};
+            class Object2	{side = 8; vehicle = "Land_vn_fence_punji_02_05"; rank = ""; position[] = {-9.5,0,0}; dir = 90;};
+            class Object3	{side = 8; vehicle = "Land_vn_o_wallfoliage_01"; rank = ""; position[] = {7,7,0}; dir = 30;};
+            class Object4	{side = 8; vehicle = "Land_vn_o_wallfoliage_01"; rank = ""; position[] = {-7,7.5,0}; dir = -30;};
+            class Object5	{side = 8; vehicle = "vn_o_nva_static_pk_high"; rank = ""; position[] = {3.5,-10.5,0}; dir = 180;};
+            class Object6	{side = 8; vehicle = "Land_vn_foodsack_01_full_brown_f"; rank = ""; position[] = {-3,-9,0}; dir = 20;};
+        };
+        class FortSmall_MGNest_O_PAVN
+        {
+            name = "Hidden MG Nest [O_PAVN]";
+            icon = \vn\objects_f_vietnam\flags\vn_flag_01_pavn_co.paa;
+            size = 8;
+            class Object0	{side = 8; vehicle = "Land_vn_o_wallfoliage_01"; rank = ""; position[] = {8,-5,0}; dir = 0;};
+            class Object1	{side = 8; vehicle = "Land_vn_o_wallfoliage_01"; rank = ""; position[] = {8,0,0}; dir = 0;};
+            class Object2	{side = 8; vehicle = "Land_vn_o_wallfoliage_01"; rank = ""; position[] = {8,5,0}; dir = 0;};
+            class Object3	{side = 8; vehicle = "vn_o_nva_static_dshkm_high_01"; rank = ""; position[] = {10.5,0,0}; dir = 270;};
+            class Object4	{side = 8; vehicle = "Land_vn_o_trapdoor_01"; rank = ""; position[] = {13,6,0}; dir = 0;};
+            class Object5	{side = 8; vehicle = "Land_vn_fence_punji_02_05"; rank = ""; position[] = {4,-9,0}; dir = 0;};
+        };
+        // WEST
+        class FortSmall_FortifiedCrater_B_MACV
+        {
+            name = "Fortified Crater [B_MACV]";
+            icon = \vn\objects_f_vietnam\flags\vn_flag_01_usa_co.paa;
+            side = 8;
+            class Object0	{side = 8; vehicle = "Land_WoodPile_large_F"; rank = ""; position[] = {0.0708008,-0.0490723,0}; dir = 0;};
+            class Object1	{side = 8; vehicle = "Land_WoodPile_large_F"; rank = ""; position[] = {0.634003,5.35083,0}; dir = 180.814;};
+            class Object2	{side = 8; vehicle = "Land_vn_foodsack_01_full_brown_f"; rank = ""; position[] = {1.70386,3.93604,1.60952}; dir = 7.58211;};
+            class Object3	{side = 8; vehicle = "Land_vn_foodsack_01_full_brown_f"; rank = ""; position[] = {1.56485,2.69434,1.65268}; dir = 186.778;};
+            class Object4	{side = 8; vehicle = "Land_vn_foodsack_01_full_brown_f"; rank = ""; position[] = {1.9606,1.92773,0.247518}; dir = -84.5789;};
+            class Object5	{side = 8; vehicle = "Land_vn_foodsack_01_full_brown_f"; rank = ""; position[] = {1.66019,3.58496,1.75724}; dir = -1.22889;};
+            class Object6	{side = 8; vehicle = "Land_vn_foodsack_01_full_brown_f"; rank = ""; position[] = {1.60568,2.94824,1.80175}; dir = 8.69711;};
+            class Object7	{side = 8; vehicle = "Land_vn_foodsack_01_full_brown_f"; rank = ""; position[] = {1.22556,-0.0554199,1.55018}; dir = 189.208;};
+            class Object8	{side = 8; vehicle = "Land_vn_foodsack_01_full_brown_f"; rank = ""; position[] = {1.31137,0.547852,1.60181}; dir = 188.171;};
+            class Object9	{side = 8; vehicle = "Land_vn_foodsack_01_full_brown_f"; rank = ""; position[] = {1.7515,-1.56323,0.396756}; dir = -84.5789;};
+            class Object10	{side = 8; vehicle = "Land_vn_foodsack_01_full_brown_f"; rank = ""; position[] = {1.41211,1.69238,1.61504}; dir = 6.69411;};
+            class Object11	{side = 8; vehicle = "Land_vn_foodsack_01_full_brown_f"; rank = ""; position[] = {1.41306,1.1521,1.59818}; dir = 172.934;};
+            class Object12	{side = 8; vehicle = "Land_vn_foodsack_01_full_brown_f"; rank = ""; position[] = {1.77225,-2.12891,0}; dir = 4.16911;};
+            class Object13	{side = 8; vehicle = "Land_DirtPatch_02_F"; rank = ""; position[] = {1.30804,0.94873,0}; dir = 96.2421;};
+            class Object14	{side = 8; vehicle = "Land_BagFence_End_F"; rank = ""; position[] = {1.04248,-2.3479,0.773072}; dir = 94.7673;};
+            class Object15	{side = 8; vehicle = "Land_BagFence_End_F"; rank = ""; position[] = {1.35239,-2.72168,0}; dir = 72.6324;};
+            class Object16	{side = 8; vehicle = "Land_BagFence_End_F"; rank = ""; position[] = {1.95551,6.48389,0.751602}; dir = -84.5789;};
+            class Object17	{side = 8; vehicle = "Land_BagFence_End_F"; rank = ""; position[] = {1.72437,7.11646,0}; dir = 255.95;};
+            class Object18	{side = 8; vehicle = "Land_BagFence_End_F"; rank = ""; position[] = {2.12677,2.17285,0.795208}; dir = 2.84876;};
+            class Object19	{side = 8; vehicle = "Land_BagFence_Short_F"; rank = ""; position[] = {1.77637,4.80396,0.797677}; dir = -83.0269;};
+            class Object20	{side = 8; vehicle = "Land_BagFence_Short_F"; rank = ""; position[] = {1.51129,1.47607,0}; dir = 95.8479;};
+            class Object21	{side = 8; vehicle = "Land_BagFence_Short_F"; rank = ""; position[] = {1.19788,-0.560059,0.797625}; dir = 95.8479;};
+            class Object22	{side = 8; vehicle = "Land_BagFence_Short_F"; rank = ""; position[] = {1.70752,3.1853,0}; dir = 95.8479;};
+            class Object23	{side = 8; vehicle = "Land_Plank_01_4m_F"; rank = ""; position[] = {1.56665,2.12158,0.799072}; dir = 6.60911;};
+            class Object24	{side = 8; vehicle = "Land_Plank_01_4m_F"; rank = ""; position[] = {1.54724,2.08838,1.69296}; dir = 4.23312;};
+            class Object25	{side = 8; vehicle = "Land_vn_crater_02_01"; rank = ""; position[] = {2.11487,0.967529,0}; dir = 0.000114441;};
+            class Object26	{side = 8; vehicle = "Land_vn_woodpile_f"; rank = ""; position[] = {0.520508,2.60767,0}; dir = 181.122;};
+            class Object27	{side = 8; vehicle = "Land_vn_woodpile_f"; rank = ""; position[] = {-0.0154724,2.74829,0}; dir = 15.5355;};
+            class Object28	{side = 8; vehicle = "Land_vn_foodsacks_01_small_brown_f"; rank = ""; position[] = {1.71204,-1.55859,0}; dir = -84.5789;};
+            class Object29	{side = 8; vehicle = "vn_prop_drink_10_gh"; rank = ""; position[] = {1.66037,-0.634033,0}; dir = -6.52689;};
+            class Object30	{side = 8; vehicle = "Land_vn_crater_decal_01"; rank = ""; position[] = {2.82428,-1.49365,0}; dir = 0.000114441;};
+            class Object31	{side = 8; vehicle = "Land_vn_us_30cal"; rank = ""; position[] = {2.60297,4.39258,0}; dir = 143.871;};
+            class Object32	{side = 8; vehicle = "Land_vn_us_30cal"; rank = ""; position[] = {1.93674,-0.80542,0}; dir = 20.5244;};
+            class Object33	{side = 8; vehicle = "Land_vn_us_30cal"; rank = ""; position[] = {2.46774,4.20337,0}; dir = -84.5789;};
+            class Object34	{side = 8; vehicle = "Land_vn_crater_decal_02"; rank = ""; position[] = {1.71097,-1.46606,0}; dir = 0.000114441;};
+            class Object35	{side = 8; vehicle = "Land_Compass_F"; rank = ""; position[] = {1.54449,1.38965,1.72432}; dir = -84.5789;};
+            class Object36	{side = 8; vehicle = "Land_vn_camonet_nato"; rank = ""; position[] = {4.78265,2.01807,0}; dir = 95.3701;};
+            class Object37	{side = 8; vehicle = "Land_vn_foodsack_01_full_brown_f"; rank = ""; position[] = {1.63412,3.31519,1.63666}; dir = 183.07;};
+            class Object38	{side = 8; vehicle = "Land_BagFence_Long_F"; rank = ""; position[] = {1.75729,4.95605,0}; dir = -84.5789;};
+            class Object39	{side = 8; vehicle = "Land_BagFence_Long_F"; rank = ""; position[] = {1.22717,-0.437988,0}; dir = -84.5789;};
+            class Object40	{side = 8; vehicle = "Land_vn_dirtpatch_01_6x8_f"; rank = ""; position[] = {1.51703,5.14453,0}; dir = -13.5722;};
+            class Object41	{side = 8; vehicle = "Land_vn_dirtpatch_01_6x8_f"; rank = ""; position[] = {0.957947,-0.533936,0}; dir = 96.2417;};
+            class Object42	{side = 8; vehicle = "Land_DirtPatch_04_F"; rank = ""; position[] = {4.06845,1.84863,0}; dir = 96.2421;};
+            class Object43	{side = 8; vehicle = "Land_Map_F"; rank = ""; position[] = {1.65988,1.29199,1.68058}; dir = 250.333;};
+            class Object44	{side = 8; vehicle = "Land_PortableLongRangeRadio_F"; rank = ""; position[] = {1.64795,1.45703,1.68419}; dir = -84.5789;};
+        };
+        class FortSmall_ImprovisedBunker_B_MACV
+        {
+            name = "Improvised Bunker [B_MACV]";
+            icon = \vn\objects_f_vietnam\flags\vn_flag_01_usa_co.paa;
+            side = 8;
+            class Object0	{side = 8; vehicle = "Land_vn_us_common_pallet_02"; rank = ""; position[] = {0,0.000244141,-4.76837e-007}; dir = 0;};
+            class Object1	{side = 8; vehicle = "Land_vn_us_common_pallet_02"; rank = ""; position[] = {-1.94043,-4.78223,-0.0010004}; dir = 50.0355;};
+            class Object2	{side = 8; vehicle = "Land_Small_Stone_02_F"; rank = ""; position[] = {-3.11792,3.79224,0}; dir = -223.303;};
+            class Object3	{side = 8; vehicle = "Land_vn_crater_decal_01"; rank = ""; position[] = {-2.29248,-0.600098,0}; dir = -223.699;};
+            class Object4	{side = 8; vehicle = "Land_SandbagBarricade_01_hole_F"; rank = ""; position[] = {1.15576,-0.0349121,0}; dir = 90;};
+            class Object5	{side = 8; vehicle = "Land_BagFence_Corner_F"; rank = ""; position[] = {-2.81177,-4.38745,0}; dir = 131.741;};
+            class Object6	{side = 8; vehicle = "Land_VergePost_02_v2_F"; rank = ""; position[] = {-1.02222,-2.85278,1.24224}; dir = -135;};
+            class Object7	{side = 8; vehicle = "Land_VergePost_02_v2_F"; rank = ""; position[] = {-0.403564,-2.23657,1.24224}; dir = -135.099;};
+            class Object8	{side = 8; vehicle = "Land_VergePost_02_v2_F"; rank = ""; position[] = {-1.19971,-3.03174,1.24224}; dir = 45;};
+            class Object9	{side = 8; vehicle = "Land_VergePost_02_v2_F"; rank = ""; position[] = {-0.580566,-2.41138,1.24224}; dir = -45.114;};
+            class Object10	{side = 8; vehicle = "Land_cargo_addon01_V2_F"; rank = ""; position[] = {-1.80615,0.161377,0}; dir = 90.287;};
+            class Object11	{side = 8; vehicle = "Land_SandbagBarricade_01_half_F"; rank = ""; position[] = {-1.15771,3.16309,0}; dir = 45;};
+            class Object12	{side = 8; vehicle = "Land_SandbagBarricade_01_half_F"; rank = ""; position[] = {-0.986328,-3.12231,0}; dir = -225;};
+            class Object13	{side = 8; vehicle = "Land_SandbagBarricade_01_F"; rank = ""; position[] = {0.446777,-1.67798,0}; dir = -225;};
+            class Object14	{side = 8; vehicle = "Land_SandbagBarricade_01_F"; rank = ""; position[] = {0.445557,1.63159,0}; dir = 45;};
+            class Object15	{side = 8; vehicle = "Land_BagFence_End_F"; rank = ""; position[] = {-2.49072,-4.60767,0}; dir = -220.002;};
+            class Object16	{side = 8; vehicle = "Land_BagFence_End_F"; rank = ""; position[] = {1.17358,0.122314,0}; dir = 80;};
+            class Object17	{side = 8; vehicle = "Land_BagFence_End_F"; rank = ""; position[] = {-2.17871,-3.62354,0}; dir = -220.002;};
+        };
+        class FortSmall_M45Position_B_MACV
+        {
+            name = "M45 Quadmount Position [B_MACV]";
+            icon = \vn\objects_f_vietnam\flags\vn_flag_01_usa_co.paa;
+            side = 8;
+            class Object0	{side = 8; vehicle = "Land_BagFence_Round_F"; rank = ""; position[] = {-0.0314941,-0.320313,0}; dir = 0;};
+            class Object1	{side = 8; vehicle = "Land_vn_foodsack_01_dmg_brown_f"; rank = ""; position[] = {-0.199463,-0.277588,0.829233}; dir = -259.223;};
+            class Object2	{side = 8; vehicle = "Land_vn_foodsack_01_dmg_brown_f"; rank = ""; position[] = {-1.35229,-0.0578613,0}; dir = -61.6068;};
+            class Object3	{side = 8; vehicle = "Land_vn_foodsack_01_dmg_brown_f"; rank = ""; position[] = {0.346924,-0.204346,0.792387}; dir = -106.808;};
+            class Object4	{side = 8; vehicle = "Land_DirtPatch_04_F"; rank = ""; position[] = {-0.0507813,0.816895,0}; dir = 14.4906;};
+            class Object5	{side = 8; vehicle = "Land_BottlePlastic_V2_F"; rank = ""; position[] = {-0.0366211,0.590576,-0.000110149}; dir = -147.876;};
+            class Object6	{side = 8; vehicle = "Land_vn_foodsacks_01_small_brown_f"; rank = ""; position[] = {-1.6333,0.608398,0}; dir = -17.5684;};
+            class Object7	{side = 8; vehicle = "Land_vn_us_30cal"; rank = ""; position[] = {-1.17383,1.21533,0}; dir = -287.261;};
+            class Object8	{side = 8; vehicle = "Land_vn_us_30cal"; rank = ""; position[] = {-1.35986,1.57324,0}; dir = -148.55;};
+            class Object9	{side = 8; vehicle = "Land_vn_us_30cal"; rank = ""; position[] = {-1.55859,1.19507,0}; dir = -73.3926;};
+            class Object10	{side = 8; vehicle = "Land_vn_foodsack_01_dmg_brown_f"; rank = ""; position[] = {1.58252,0.570068,0}; dir = -152.865;};
+            class Object11	{side = 8; vehicle = "Land_vn_us_can_50"; rank = ""; position[] = {1.10278,1.54102,0}; dir = -96.2384;};
+            class Object12	{side = 8; vehicle = "Land_vn_us_can_50"; rank = ""; position[] = {1.48877,2.04175,0}; dir = -102.788;};
+            class Object13	{side = 8; vehicle = "Land_vn_us_can_50"; rank = ""; position[] = {0.936279,2.36768,-0.0143156}; dir = -41.715;};
+            class Object14	{side = 8; vehicle = "vn_b_army_static_m45"; rank = ""; position[] = {-0.111328,1.50342,-0.00058651}; dir = -181.986;};
+        };
+        // ARVN: the US positions without the US gun
+        class FortSmall_FortifiedCrater_I_ARVN
+        {
+            name = "Fortified Crater [I_ARVN]";
+            icon = "\A3\ui_f\data\map\markers\nato\n_installation.paa";
+            side = 8;
+            class Object0	{side = 8; vehicle = "Land_WoodPile_large_F"; rank = ""; position[] = {0.0708008,-0.0490723,0}; dir = 0;};
+            class Object1	{side = 8; vehicle = "Land_WoodPile_large_F"; rank = ""; position[] = {0.634003,5.35083,0}; dir = 180.814;};
+            class Object2	{side = 8; vehicle = "Land_vn_foodsack_01_full_brown_f"; rank = ""; position[] = {1.70386,3.93604,1.60952}; dir = 7.58211;};
+            class Object3	{side = 8; vehicle = "Land_vn_foodsack_01_full_brown_f"; rank = ""; position[] = {1.56485,2.69434,1.65268}; dir = 186.778;};
+            class Object4	{side = 8; vehicle = "Land_vn_foodsack_01_full_brown_f"; rank = ""; position[] = {1.9606,1.92773,0.247518}; dir = -84.5789;};
+            class Object5	{side = 8; vehicle = "Land_vn_foodsack_01_full_brown_f"; rank = ""; position[] = {1.66019,3.58496,1.75724}; dir = -1.22889;};
+            class Object6	{side = 8; vehicle = "Land_vn_foodsack_01_full_brown_f"; rank = ""; position[] = {1.60568,2.94824,1.80175}; dir = 8.69711;};
+            class Object7	{side = 8; vehicle = "Land_vn_foodsack_01_full_brown_f"; rank = ""; position[] = {1.22556,-0.0554199,1.55018}; dir = 189.208;};
+            class Object8	{side = 8; vehicle = "Land_vn_foodsack_01_full_brown_f"; rank = ""; position[] = {1.31137,0.547852,1.60181}; dir = 188.171;};
+            class Object9	{side = 8; vehicle = "Land_vn_foodsack_01_full_brown_f"; rank = ""; position[] = {1.7515,-1.56323,0.396756}; dir = -84.5789;};
+            class Object10	{side = 8; vehicle = "Land_vn_foodsack_01_full_brown_f"; rank = ""; position[] = {1.41211,1.69238,1.61504}; dir = 6.69411;};
+            class Object11	{side = 8; vehicle = "Land_vn_foodsack_01_full_brown_f"; rank = ""; position[] = {1.41306,1.1521,1.59818}; dir = 172.934;};
+            class Object12	{side = 8; vehicle = "Land_vn_foodsack_01_full_brown_f"; rank = ""; position[] = {1.77225,-2.12891,0}; dir = 4.16911;};
+            class Object13	{side = 8; vehicle = "Land_DirtPatch_02_F"; rank = ""; position[] = {1.30804,0.94873,0}; dir = 96.2421;};
+            class Object14	{side = 8; vehicle = "Land_BagFence_End_F"; rank = ""; position[] = {1.04248,-2.3479,0.773072}; dir = 94.7673;};
+            class Object15	{side = 8; vehicle = "Land_BagFence_End_F"; rank = ""; position[] = {1.35239,-2.72168,0}; dir = 72.6324;};
+            class Object16	{side = 8; vehicle = "Land_BagFence_End_F"; rank = ""; position[] = {1.95551,6.48389,0.751602}; dir = -84.5789;};
+            class Object17	{side = 8; vehicle = "Land_BagFence_End_F"; rank = ""; position[] = {1.72437,7.11646,0}; dir = 255.95;};
+            class Object18	{side = 8; vehicle = "Land_BagFence_End_F"; rank = ""; position[] = {2.12677,2.17285,0.795208}; dir = 2.84876;};
+            class Object19	{side = 8; vehicle = "Land_BagFence_Short_F"; rank = ""; position[] = {1.77637,4.80396,0.797677}; dir = -83.0269;};
+            class Object20	{side = 8; vehicle = "Land_BagFence_Short_F"; rank = ""; position[] = {1.51129,1.47607,0}; dir = 95.8479;};
+            class Object21	{side = 8; vehicle = "Land_BagFence_Short_F"; rank = ""; position[] = {1.19788,-0.560059,0.797625}; dir = 95.8479;};
+            class Object22	{side = 8; vehicle = "Land_BagFence_Short_F"; rank = ""; position[] = {1.70752,3.1853,0}; dir = 95.8479;};
+            class Object23	{side = 8; vehicle = "Land_Plank_01_4m_F"; rank = ""; position[] = {1.56665,2.12158,0.799072}; dir = 6.60911;};
+            class Object24	{side = 8; vehicle = "Land_Plank_01_4m_F"; rank = ""; position[] = {1.54724,2.08838,1.69296}; dir = 4.23312;};
+            class Object25	{side = 8; vehicle = "Land_vn_crater_02_01"; rank = ""; position[] = {2.11487,0.967529,0}; dir = 0.000114441;};
+            class Object26	{side = 8; vehicle = "Land_vn_woodpile_f"; rank = ""; position[] = {0.520508,2.60767,0}; dir = 181.122;};
+            class Object27	{side = 8; vehicle = "Land_vn_woodpile_f"; rank = ""; position[] = {-0.0154724,2.74829,0}; dir = 15.5355;};
+            class Object28	{side = 8; vehicle = "Land_vn_foodsacks_01_small_brown_f"; rank = ""; position[] = {1.71204,-1.55859,0}; dir = -84.5789;};
+            class Object29	{side = 8; vehicle = "vn_prop_drink_10_gh"; rank = ""; position[] = {1.66037,-0.634033,0}; dir = -6.52689;};
+            class Object30	{side = 8; vehicle = "Land_vn_crater_decal_01"; rank = ""; position[] = {2.82428,-1.49365,0}; dir = 0.000114441;};
+            class Object31	{side = 8; vehicle = "Land_vn_us_30cal"; rank = ""; position[] = {2.60297,4.39258,0}; dir = 143.871;};
+            class Object32	{side = 8; vehicle = "Land_vn_us_30cal"; rank = ""; position[] = {1.93674,-0.80542,0}; dir = 20.5244;};
+            class Object33	{side = 8; vehicle = "Land_vn_us_30cal"; rank = ""; position[] = {2.46774,4.20337,0}; dir = -84.5789;};
+            class Object34	{side = 8; vehicle = "Land_vn_crater_decal_02"; rank = ""; position[] = {1.71097,-1.46606,0}; dir = 0.000114441;};
+            class Object35	{side = 8; vehicle = "Land_Compass_F"; rank = ""; position[] = {1.54449,1.38965,1.72432}; dir = -84.5789;};
+            class Object36	{side = 8; vehicle = "Land_vn_camonet_nato"; rank = ""; position[] = {4.78265,2.01807,0}; dir = 95.3701;};
+            class Object37	{side = 8; vehicle = "Land_vn_foodsack_01_full_brown_f"; rank = ""; position[] = {1.63412,3.31519,1.63666}; dir = 183.07;};
+            class Object38	{side = 8; vehicle = "Land_BagFence_Long_F"; rank = ""; position[] = {1.75729,4.95605,0}; dir = -84.5789;};
+            class Object39	{side = 8; vehicle = "Land_BagFence_Long_F"; rank = ""; position[] = {1.22717,-0.437988,0}; dir = -84.5789;};
+            class Object40	{side = 8; vehicle = "Land_vn_dirtpatch_01_6x8_f"; rank = ""; position[] = {1.51703,5.14453,0}; dir = -13.5722;};
+            class Object41	{side = 8; vehicle = "Land_vn_dirtpatch_01_6x8_f"; rank = ""; position[] = {0.957947,-0.533936,0}; dir = 96.2417;};
+            class Object42	{side = 8; vehicle = "Land_DirtPatch_04_F"; rank = ""; position[] = {4.06845,1.84863,0}; dir = 96.2421;};
+            class Object43	{side = 8; vehicle = "Land_Map_F"; rank = ""; position[] = {1.65988,1.29199,1.68058}; dir = 250.333;};
+            class Object44	{side = 8; vehicle = "Land_PortableLongRangeRadio_F"; rank = ""; position[] = {1.64795,1.45703,1.68419}; dir = -84.5789;};
+        };
+        class FortSmall_ImprovisedBunker_I_ARVN
+        {
+            name = "Improvised Bunker [I_ARVN]";
+            icon = "\A3\ui_f\data\map\markers\nato\n_installation.paa";
+            side = 8;
+            class Object0	{side = 8; vehicle = "Land_vn_us_common_pallet_02"; rank = ""; position[] = {0,0.000244141,-4.76837e-007}; dir = 0;};
+            class Object1	{side = 8; vehicle = "Land_vn_us_common_pallet_02"; rank = ""; position[] = {-1.94043,-4.78223,-0.0010004}; dir = 50.0355;};
+            class Object2	{side = 8; vehicle = "Land_Small_Stone_02_F"; rank = ""; position[] = {-3.11792,3.79224,0}; dir = -223.303;};
+            class Object3	{side = 8; vehicle = "Land_vn_crater_decal_01"; rank = ""; position[] = {-2.29248,-0.600098,0}; dir = -223.699;};
+            class Object4	{side = 8; vehicle = "Land_SandbagBarricade_01_hole_F"; rank = ""; position[] = {1.15576,-0.0349121,0}; dir = 90;};
+            class Object5	{side = 8; vehicle = "Land_BagFence_Corner_F"; rank = ""; position[] = {-2.81177,-4.38745,0}; dir = 131.741;};
+            class Object6	{side = 8; vehicle = "Land_VergePost_02_v2_F"; rank = ""; position[] = {-1.02222,-2.85278,1.24224}; dir = -135;};
+            class Object7	{side = 8; vehicle = "Land_VergePost_02_v2_F"; rank = ""; position[] = {-0.403564,-2.23657,1.24224}; dir = -135.099;};
+            class Object8	{side = 8; vehicle = "Land_VergePost_02_v2_F"; rank = ""; position[] = {-1.19971,-3.03174,1.24224}; dir = 45;};
+            class Object9	{side = 8; vehicle = "Land_VergePost_02_v2_F"; rank = ""; position[] = {-0.580566,-2.41138,1.24224}; dir = -45.114;};
+            class Object10	{side = 8; vehicle = "Land_cargo_addon01_V2_F"; rank = ""; position[] = {-1.80615,0.161377,0}; dir = 90.287;};
+            class Object11	{side = 8; vehicle = "Land_SandbagBarricade_01_half_F"; rank = ""; position[] = {-1.15771,3.16309,0}; dir = 45;};
+            class Object12	{side = 8; vehicle = "Land_SandbagBarricade_01_half_F"; rank = ""; position[] = {-0.986328,-3.12231,0}; dir = -225;};
+            class Object13	{side = 8; vehicle = "Land_SandbagBarricade_01_F"; rank = ""; position[] = {0.446777,-1.67798,0}; dir = -225;};
+            class Object14	{side = 8; vehicle = "Land_SandbagBarricade_01_F"; rank = ""; position[] = {0.445557,1.63159,0}; dir = 45;};
+            class Object15	{side = 8; vehicle = "Land_BagFence_End_F"; rank = ""; position[] = {-2.49072,-4.60767,0}; dir = -220.002;};
+            class Object16	{side = 8; vehicle = "Land_BagFence_End_F"; rank = ""; position[] = {1.17358,0.122314,0}; dir = 80;};
+            class Object17	{side = 8; vehicle = "Land_BagFence_End_F"; rank = ""; position[] = {-2.17871,-3.62354,0}; dir = -220.002;};
+        };
 	 };
