@@ -3380,9 +3380,11 @@ switch(_operation) do {
                             private _noProgress = ((_posASL select 2) - (_lastTr select 0)) < 5 && {((_lastTr select 1) - _distToDest) < 20};
                             if (_slungNow && {!_noProgress}) then { _stuckRecoveryAttempts = 0; };
                             // One with no load that stops near its spot at any height is stuck too: one sat 98 m up and
-                            // 192 m short for the whole 15 minutes, its crate still aboard (#1120)
+                            // 192 m short for the whole 15 minutes, its crate still aboard (#1120). Further out it counts once it
+                            // is also getting nowhere: two troop helicopters sat 47 m up and 460 m short, still, for two minutes
+                            // (DrDetroit on Discord, 29 Nov), while one slowing for its spot keeps closing in
                             if ((_heliAGLt < 30 && abs _heliSpdT < 5) || {_slungNow && {_noProgress}}
-                                || {!_slungNow && {_distToDest < 400} && {abs _heliSpdT < 5}}) then {
+                                || {!_slungNow && {abs _heliSpdT < 5} && {_distToDest < 400 || {_noProgress}}}) then {
                                 _stuckTimer = _stuckTimer + 5;
                                 if (_stuckTimer > 30) then {
                                     if (_stuckRecoveryAttempts < 1) then {
@@ -3396,14 +3398,29 @@ switch(_operation) do {
                                         ["ML - heliDeliveryWatchdog: %1 stuck-hover detected at dist=%2m AGL=%3m, reissuing flight commands.",
                                             _tProfID, round _distToDest, round _heliAGLt] call ALiVE_fnc_dump;
                                     } else {
-                                        // Second response: force phase 0 -> 2 skip so the
-                                        // parachute-drop fallback (UNLOAD timeout path) lands
-                                        // the cargo without needing the heli to reach the LZ.
-                                        // (not once its task is settled: the skip below is held back then)
-                                        if (!_settled) then {
-                                            ["ML - heliDeliveryWatchdog: %1 stuck after recovery attempt at dist=%2m AGL=%3m, forcing phase 0 -> 2 skip.",
+                                        // A troop helicopter is then told to land at its spot, where the unload is meant to be: skipped to
+                                        // the unload straight away, its men were ordered out there and then and it set down where it had
+                                        // stopped, 470 m short (and drifted on to 730 m, measured). Only if that gets nowhere either is it
+                                        // skipped. A slinging one can't be landed, so it goes straight on to the skip.
+                                        if (!_slungNow && {_stuckRecoveryAttempts < 2}) then {
+                                            private _padL = createVehicle ["Land_HelipadEmpty_F", [_destPos select 0, _destPos select 1, 0], [], 0, "CAN_COLLIDE"];
+                                            _padL setVariable ["ALiVE_padOwner", "mil_logistics", true];
+                                            [_padL] spawn { sleep 300; deleteVehicle (_this select 0) };
+                                            _heli landAt _padL;
+                                            _stuckRecoveryAttempts = 2;
+                                            _stuckTimer = 0;
+                                            ["ML - heliDeliveryWatchdog: %1 still stuck at dist=%2m AGL=%3m, told to land at its spot.",
                                                 _tProfID, round _distToDest, round _heliAGLt] call ALiVE_fnc_dump;
-                                            _forceSkip = true;
+                                        } else {
+                                            // Second response: force phase 0 -> 2 skip so the
+                                            // parachute-drop fallback (UNLOAD timeout path) lands
+                                            // the cargo without needing the heli to reach the LZ.
+                                            // (not once its task is settled: the skip below is held back then)
+                                            if (!_settled) then {
+                                                ["ML - heliDeliveryWatchdog: %1 stuck after recovery attempt at dist=%2m AGL=%3m, forcing phase 0 -> 2 skip.",
+                                                    _tProfID, round _distToDest, round _heliAGLt] call ALiVE_fnc_dump;
+                                                _forceSkip = true;
+                                            };
                                         };
                                     };
                                 };
@@ -3727,7 +3744,7 @@ switch(_operation) do {
                                 // (a man in a door or firing seat isn't "cargo", and the old test sent the helicopter
                                 // home with him). The landing step also says when the men are out. The timers are
                                 // backstops: 90 s on the ground; 150 s without ever touching down; 330 s in all; 60 s
-                                // for a helicopter pushed into this phase away from its spot. A sling helicopter carrying its
+                                // for an empty helicopter pushed into this phase away from its spot. A sling helicopter carrying its
                                 // load gets 150 s to reach its spot and lower it (about a minute, measured), 60 s without.
                                 // Once it's being nudged over the spot it gets until 145 s after the nudge began (up to 80 s
                                 // of nudge, then the ropes), at most 175 s, so a load still on its way down isn't sent by
@@ -3769,7 +3786,9 @@ switch(_operation) do {
                                 private _nudgeFrom = _heli getVariable ["alive_ml_sling_nudge_t", -1];
                                 private _slungLimit = if (_nudgeFrom < 0) then { 150 } else { 150 max ((_nudgeFrom + 145) min 175) };
                                 private _timedOut = if (_isSlingHeli) then { _phaseTimer > ([60, _slungLimit] select _slungAttached) } else {
-                                    if (_unloadSkipped && {!_cargoAboard}) then { _phaseTimer > 60 } else {
+                                    // one pushed in with men aboard keeps the troop times: the unload step is landing it at its spot,
+                                    // and 60 s could let them out by parachute before it got there
+                                    if (_unloadSkipped && {!_cargoAboard} && {_passengers isEqualTo []}) then { _phaseTimer > 60 } else {
                                         _groundTimer > 90 || {_groundTimer == 0 && {_phaseTimer > 150}} || {_phaseTimer > 330}
                                     }
                                 };
