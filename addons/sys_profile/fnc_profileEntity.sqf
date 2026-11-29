@@ -1412,6 +1412,10 @@ switch(_operation) do {
 
             _position = _logic select 2 select 2;
 
+            // a group kept on a tower top or a high floor: the places on that floor its followers are put on
+            private _onFloor = false;
+            private _floorSpots = [];
+
             if (((count _vehiclesInCommandOf) == 0) && {(count _vehiclesInCargoOf) == 0}) then {
 
                 // If entity is not in a vehicle but in air give it a parachute
@@ -1429,10 +1433,40 @@ switch(_operation) do {
                         // what a man stands on is the walkable surface (ROADWAY), which some objects have where their
                         // GEOM doesn't reach; either one counts. A shipping container's roof is found by neither, so a
                         // group stored on one comes down beside it (a 3 m step, unhurt)
-                        if ((lineIntersectsSurfaces [_from, _to, objNull, objNull, true, 1, "GEOM", "NONE"]) isEqualTo []
-                            && {(lineIntersectsSurfaces [_from, _to, objNull, objNull, true, 1, "ROADWAY", "NONE"]) isEqualTo []}) then {
+                        private _hits = lineIntersectsSurfaces [_from, _to, objNull, objNull, true, 1, "GEOM", "NONE"];
+                        if (_hits isEqualTo []) then { _hits = lineIntersectsSurfaces [_from, _to, objNull, objNull, true, 1, "ROADWAY", "NONE"] };
+                        if (_hits isEqualTo []) then {
                             _position set [2, 0];
                             [_logic, "mergePositions"] call ALIVE_fnc_profileEntity; // each man's own position too
+                        } else {
+                            // The height is kept, but a load brings every man back at the one point, and six men
+                            // made in one spot on a tower top pushed each other over the rail (3 of 6 dead). The
+                            // followers get places of their own on that floor: the building's own positions at
+                            // that height first, then spots 1.5 m round the point with a floor under them and no
+                            // wall in between. A man with none left goes on the leader's point, as before. Set
+                            // there, they still walked off to their open-ground formation places and 2 of 6 fell,
+                            // so they're held where they're put (the garrison hold) until the group is given an
+                            // order or its leader moves off.
+                            _onFloor = true;
+                            private _pASL = ATLtoASL _position;
+                            private _floor = (_hits select 0) select 3;
+                            if (isNull _floor) then { _floor = (_hits select 0) select 2 };
+                            if (!isNull _floor) then {
+                                _floorSpots = ((_floor buildingPos -1) apply { AGLToASL _x }) select {
+                                    abs ((_x select 2) - (_pASL select 2)) < 1.5 && {(_x distance2D _pASL) > 0.8}
+                                };
+                                _floorSpots = [_floorSpots, [], { _x distance2D _pASL }, "ASCEND"] call BIS_fnc_sortBy;
+                            };
+                            for "_dir" from 0 to 315 step 45 do {
+                                private _s = _pASL vectorAdd [1.5 * sin _dir, 1.5 * cos _dir, 0];
+                                // a floor at the leader's height (a rail's top higher up counted as one, and a man
+                                // put on it fell), and nothing in the way at knee height, the rail included
+                                if ((lineIntersectsSurfaces [_s vectorAdd [0, 0, 0.3], _s vectorAdd [0, 0, -0.5], objNull, objNull, true, 1, "ROADWAY", "NONE"]) isNotEqualTo []
+                                    && {(lineIntersectsSurfaces [_pASL vectorAdd [0, 0, 0.5], _s vectorAdd [0, 0, 0.5], objNull, objNull, true, 1, "GEOM", "NONE"]) isEqualTo []}) then {
+                                    _floorSpots pushBack _s;
+                                };
+                            };
+                            _floorSpots = _floorSpots apply { ASLToATL _x };
                         };
                     };
                 };
@@ -1494,12 +1528,21 @@ switch(_operation) do {
                         _group setFormation _formation;
                         _group selectLeader _unit;
                     } else {
-                        // sadly still needed, even though "FORM" is used above :(
-                        // Guard against formationPosition returning [] when the group
-                        // formation has not fully registered yet (race condition on spawn).
-                        private _fPos = formationPosition _unit;
-                        if (_fPos isnotequalto []) then {
-                            _unit setpos _fPos;
+                        if (_onFloor && {_unitPosition isEqualTo _position}) then {
+                            // kept on a tower top or a high floor with no place of its own: one on that floor
+                            _unitPosition = _floorSpots param [_forEachIndex - 1, _position];
+                            _unit setPosATL _unitPosition;
+                            _unit setVariable ["ALiVE_garrisonHeld", true, true];
+                            doStop _unit;
+                            _unit disableAI "PATH";
+                        } else {
+                            // sadly still needed, even though "FORM" is used above :(
+                            // Guard against formationPosition returning [] when the group
+                            // formation has not fully registered yet (race condition on spawn).
+                            private _fPos = formationPosition _unit;
+                            if (_fPos isnotequalto []) then {
+                                _unit setpos _fPos;
+                            };
                         };
                     };
 
@@ -1556,6 +1599,22 @@ switch(_operation) do {
                     sleep ALiVE_smoothSpawn;
                 };
             } forEach _unitClasses;
+
+            // the men held on a high floor follow their leader again once he moves off it (an order through the
+            // profile lets them go sooner)
+            if (_onFloor) then {
+                [_group, +_position] spawn {
+                    params ["_g", "_at"];
+                    waitUntil {
+                        sleep 5;
+                        isNull _g || {((units _g) findIf { alive _x && {_x getVariable ["ALiVE_garrisonHeld", false]} }) < 0}
+                            || {((getPosATL (leader _g)) distance2D _at) > 15}
+                    };
+                    if (!isNull _g) then {
+                        [objNull, "releaseGarrisonHold", (units _g) select { _x getVariable ["ALiVE_garrisonHeld", false] }] call ALIVE_fnc_profileEntity;
+                    };
+                };
+            };
 
             // Destroyed while its men were being made (the pause between each lets that happen): destroy
             // empties the profile, and carrying on wrote a few values back into it, leaving a 7-value stub
