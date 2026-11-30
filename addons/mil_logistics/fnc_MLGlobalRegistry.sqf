@@ -129,7 +129,9 @@ switch(_operation) do {
                 } forEach (_x select 1);
             } forEach (_module getVariable ["factions", []]);
             if (_kept isNotEqualTo []) then {
-                ["ML Global register module: %1 keeps the saved force pool for %2", _moduleID, _kept] call ALIVE_fnc_dump;
+                // only modules registering after the load get here, which ones depends on the order they start in;
+                // the load's own line below names every faction the save covers
+                ["ML Global register module: %1 also keeps the saved force pool for %2", _moduleID, _kept] call ALIVE_fnc_dump;
             };
         };
 
@@ -155,7 +157,10 @@ switch(_operation) do {
                     // allowance at all and every request for it was turned down, on that run and on every
                     // run after. Saved figures still win where the save knows the faction, which is the
                     // point of saving them; the seeds only survive where it does not.
-                    if (count _data >= 3) then { [_logic, "persistenceLoadedFactions", +(_data select 1)] call ALIVE_fnc_hashSet };
+                    if (count _data >= 3) then {
+                        [_logic, "persistenceLoadedFactions", +(_data select 1)] call ALIVE_fnc_hashSet;
+                        ["ML Global registry: force pool loaded from the save for %1", _data select 1] call ALIVE_fnc_dump;
+                    };
                     if (isNil "ALIVE_globalForcePool" || {count _data < 3}) then {
                         ALIVE_globalForcePool = _data;
                     } else {
