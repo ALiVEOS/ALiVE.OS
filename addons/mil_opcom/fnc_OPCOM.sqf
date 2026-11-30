@@ -3377,7 +3377,8 @@ switch (_operation) do {
         };
         // Preparation Fire (#207). The assault on an objective where recon found the enemy is preceded by a call
         // for fire on its defenders: the group nearest its centre, weighted by the others within 200 m of it, as
-        // the commander's contact reports ask. The artillery module decides whether a battery answers (range,
+        // the commander's contact reports ask, and with an Air Component Commander a CAS request on it too, which
+        // the Air Commander decides. The artillery module decides whether a battery answers (range,
         // rounds, cooldown, its friendly check). Its check is made once, before a ranging round and the volley, so
         // the assault holds where it stands for 150 s first, by the same wait as Coordinated Attacks, rather
         // than closing on the target under its own guns. Not asked with a friendly group already within 250 m of
@@ -3388,7 +3389,7 @@ switch (_operation) do {
             && {([_targetObjective,"danger",-1] call ALiVE_fnc_HashGet) > 0}
             && {time - ([_targetObjective,"prepFireAt",-1e9] call ALiVE_fnc_HashGet) > 900}
             && {(_orderBatch findIf { !isNil {_profilesByID get (_x select 1)} }) > -1}
-            && {["ALiVE_mil_artillery"] call ALiVE_fnc_IsModuleAvailable}) then {
+            && {["ALiVE_mil_artillery"] call ALiVE_fnc_IsModuleAvailable || {["ALiVE_mil_ATO"] call ALiVE_fnc_IsModuleAvailable}}) then {
             private _center = [_targetObjective,"center",[0,0,0]] call ALiVE_fnc_HashGet;
             private _sidesEnemy = [_logic,"sidesenemy",[]] call ALiVE_fnc_HashGet;
             private _defenders = [];
@@ -3424,11 +3425,23 @@ switch (_operation) do {
             private _factions = [_logic,"factions",[]] call ALiVE_fnc_HashGet;
             private _asym = ([_logic,"controltype",""] call ALiVE_fnc_HashGet) == "asymmetric";
             [_targetObjective,"prepFireAt",time] call ALiVE_fnc_HashSet;
-            private _event = ['ARTY_REQUEST', [_targetID, _targetPos, _contacts, [_side] call ALiVE_fnc_sideTextToObject, _factions param [0, ""], _asym],"OPCOM"] call ALIVE_fnc_event;
-            [ALIVE_eventLog,"addEvent", _event] call ALIVE_fnc_eventLog;
+            private _asked = [];
+            if (["ALiVE_mil_artillery"] call ALiVE_fnc_IsModuleAvailable) then {
+                private _event = ['ARTY_REQUEST', [_targetID, _targetPos, _contacts, [_side] call ALiVE_fnc_sideTextToObject, _factions param [0, ""], _asym],"OPCOM"] call ALIVE_fnc_event;
+                [ALIVE_eventLog,"addEvent", _event] call ALIVE_fnc_eventLog;
+                _asked pushBack "artillery";
+            };
+            // and CAS from the Air Commander (arismagicgr, #1169): the ground commander only asks, the same request its
+            // defence and its answer to enemy armour send (attackEntity); the Air Commander decides whether to fly it
+            if (["ALiVE_mil_ATO"] call ALiVE_fnc_IsModuleAvailable) then {
+                private _casArgs = ["RED", 200, "FULL", 0.1, 0.1, 2000, 10, [_targetID]];
+                private _event = ['ATO_REQUEST', ["CAS", [_side] call ALiVE_fnc_sideTextToObject, _factions param [0, ""], _targetPos, _casArgs],"OPCOM"] call ALIVE_fnc_event;
+                [ALIVE_eventLog,"addEvent", _event] call ALIVE_fnc_eventLog;
+                _asked pushBack "CAS";
+            };
             _prepHold = 150;
-            ["OPCOM %1 - preparation fire asked on objective %2: %3 contact(s) at the nearest defenders (%6), %4 m from its centre; the assault holds %5 s", _side, _objectiveID,
-                _contacts, round (_targetPos distance2D _center), _prepHold, _targetID] call ALiVE_fnc_dump;
+            ["OPCOM %1 - preparation fire asked (%7) on objective %2: %3 contact(s) at the nearest defenders (%6), %4 m from its centre; the assault holds %5 s", _side, _objectiveID,
+                _contacts, round (_targetPos distance2D _center), _prepHold, _targetID, _asked joinString " and "] call ALiVE_fnc_dump;
         };
         // aircraft don't hold (a spawned helicopter would take off and hover)
         private _airIDs = [_logic,"air",[]] call ALiVE_fnc_HashGet;

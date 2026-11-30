@@ -1071,7 +1071,7 @@
     <English>Preparation Fire</English>
 </Key>
 <Key ID="STR_ALIVE_OPCOM_PREP_FIRE_COMMENT">
-    <English>With a Military AI Commander Artillery module in the mission, the commander calls for fire on an objective's defenders before it sends its groups in to take it, once its scouts have found the enemy there, and the assault waits two and a half minutes for the guns first. The artillery module decides whether a battery answers, by its own settings: in range, with rounds, off its cooldown, enough enemy there (a lone group may not be fired on) and its friendly check. Its guns answer these calls ahead of the commander's other calls for fire while they are busy.</English>
+    <English>With a Military AI Commander Artillery module or a Military Air Component Commander in the mission, the commander calls for fire on an objective's defenders before it sends its groups in to take it, once its scouts have found the enemy there, and the assault waits two and a half minutes first. The artillery module decides whether a battery answers, by its own settings: in range, with rounds, off its cooldown, enough enemy there (a lone group may not be fired on) and its friendly check. Its guns answer these calls ahead of the commander's other calls for fire while they are busy. The Air Component Commander is asked for close air support on the same defenders, and decides itself whether to send it.</English>
 </Key>
 <Key ID="STR_ALIVE_OPCOM_FLANKING">
     <English>Flanking Attacks</English>
