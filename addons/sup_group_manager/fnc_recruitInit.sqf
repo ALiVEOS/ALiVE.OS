@@ -209,7 +209,24 @@ ALiVE_fnc_recruitApplyTemplate = {
     if (_template isEqualTo [] || {isNull _thing}) exitWith {};
     if (_thing isKindOf "CAManBase") then {
         _template params ["", "", ["_loadout", []], ["_rank", ""], ["_skill", -1]];
-        if (_loadout isNotEqualTo []) then { _thing setUnitLoadout _loadout };
+        if (_loadout isNotEqualTo []) then {
+            // The game won't put on a uniform the man's side may not wear (an OPFOR faction in a BLUFOR
+            // uniform, as factions from the ORBAT Creator often are, #1174): setUnitLoadout leaves him in his
+            // underwear, and so does Eden for the synced man himself, whose template then has no uniform at
+            // all. One the man already wears is kept, so the uniform (the template's, else his class's own) is
+            // forced on and the loadout set again to fill it.
+            private _l = +_loadout;
+            if (((_l param [3, []]) param [0, ""]) isEqualTo "") then {
+                private _own = getText (configOf _thing >> "uniformClass");
+                if (_own != "") then { _l set [3, [_own, []]] };
+            };
+            private _want = (_l param [3, []]) param [0, ""];
+            _thing setUnitLoadout _l;
+            if (_want != "" && {uniform _thing != _want}) then {
+                _thing forceAddUniform _want;
+                _thing setUnitLoadout _l;
+            };
+        };
         if (_rank != "") then { _thing setRank _rank };
         if (_skill >= 0) then { _thing setSkill _skill };
     } else {
