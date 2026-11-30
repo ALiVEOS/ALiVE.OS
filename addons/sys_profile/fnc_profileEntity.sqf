@@ -1601,16 +1601,25 @@ switch(_operation) do {
             } forEach _unitClasses;
 
             // the men held on a high floor follow their leader again once he moves off it (an order through the
-            // profile lets them go sooner)
+            // profile lets them go sooner). An order given to the group itself (a Zeus or mission waypoint) lets
+            // them go too: with his men held, the leader of a group given one stood on the floor and the group
+            // never moved
             if (_onFloor) then {
                 [_group, +_position] spawn {
                     params ["_g", "_at"];
+                    sleep 5;
+                    private _wps = if (isNull _g) then { [] } else { [count (waypoints _g), currentWaypoint _g] };
                     waitUntil {
                         sleep 5;
                         isNull _g || {((units _g) findIf { alive _x && {_x getVariable ["ALiVE_garrisonHeld", false]} }) < 0}
                             || {((getPosATL (leader _g)) distance2D _at) > 15}
+                            || {[count (waypoints _g), currentWaypoint _g] isNotEqualTo _wps}
                     };
                     if (!isNull _g) then {
+                        // a leader stopped with his men stays stopped through their doFollow: a move to where he
+                        // stands ends it, and he takes the group on to its waypoint
+                        private _l = leader _g;
+                        if (alive _l && {local _l} && {currentCommand _l == "STOP"}) then { _l doMove (getPosATL _l) };
                         [objNull, "releaseGarrisonHold", (units _g) select { _x getVariable ["ALiVE_garrisonHeld", false] }] call ALIVE_fnc_profileEntity;
                     };
                 };
