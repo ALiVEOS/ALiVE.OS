@@ -8,8 +8,12 @@ Description:
 Get the nearest location name for a task description
 
 Parameters:
+Array - position
+Number - (optional) first search radius, default 1000
+Boolean - (optional) add the direction from the place when the position is outside it, default true
 
 Returns:
+String - "Polovinka", "Polovinka (north-east)" outside the town, or "" with no named place within 5 km
 
 Examples:
 (begin example)
@@ -26,6 +30,7 @@ private ["_taskLocation","_distance","_nearLocations","_nearestLocation"];
 
 _taskLocation = _this select 0;
 _distance = if(count _this > 1) then {_this select 1} else {1000};
+private _relative = _this param [2, true];
 
 if(isnil "_taskLocation" || {count _taskLocation == 0}) exitWith {""};
 
@@ -60,7 +65,20 @@ _nearLocations = [];
 
 if (count _nearLocations < 1) exitWith {""};
 
-_nearestLocation = _nearLocations select 0;
-_nearestLocation = text _nearestLocation;
+private _loc = _nearLocations select 0;
+_nearestLocation = text _loc;
+
+// Outside the place, its direction too: three tasks round one town all read "Reconnoitre Polovinka" (Will501),
+// and a player can't tell them apart or tell which side of the town to make for. Written after the name, so it
+// reads right after any word a title puts before it ("Secure VIP in Polovinka (north-east)"). The place's own
+// size counts as inside, so a spot in a large city keeps the plain name.
+if (_relative) then {
+    private _from = locationPosition _loc;
+    private _inside = 400 max ((size _loc) select 0) max ((size _loc) select 1);
+    if ((_from distance2D _taskLocation) > _inside) then {
+        private _dirs = ["north", "north-east", "east", "south-east", "south", "south-west", "west", "north-west"];
+        _nearestLocation = format ["%1 (%2)", _nearestLocation, _dirs select ((round ((_from getDir _taskLocation) / 45)) mod 8)];
+    };
+};
 
 _nearestLocation

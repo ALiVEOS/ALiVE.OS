@@ -1423,6 +1423,23 @@ switch (_operation) do {
 
             _taskPlayers = _taskPlayers select 0;
 
+            // Two of a side's tasks with the same title can't be told apart in the task list (Will501: three
+            // tasks round one town all read "Reconnoitre Polovinka"). The place name now carries the direction
+            // from the town, and where two still match, the later one is given its grid. A task's own stages
+            // share a family with it and are left alone.
+            private _title = _task param [5, ""];
+            if (_title isEqualType "" && {_title != ""} && {_taskSide isEqualType ""}) then {
+                private _parent = _task param [11, "None"];
+                private _family = if (_parent isEqualTo "None") then { _taskID } else { _parent };
+                private _clash = ([_logic, "getTasksBySide", _taskSide] call MAINCLASS) findIf {
+                    _x isEqualType [] && {count _x > 11} && {(_x select 0) != _taskID} && {(_x select 5) isEqualTo _title}
+                        && {(if ((_x select 11) isEqualTo "None") then { _x select 0 } else { _x select 11 }) != _family}
+                };
+                if (_clash >= 0) then {
+                    _task set [5, format ["%1 (grid %2)", _title, mapGridPosition (_task select 3)]];
+                };
+            };
+
             // A side task goes to everyone on that side who is still taking tasks they
             // did not ask for.
             //
@@ -1602,6 +1619,12 @@ switch (_operation) do {
 				];
 
             _updatedTaskPlayers = _updatedTaskPlayers select 0;
+
+            // a task given its grid when it was registered keeps it through updates sent with its first title
+            private _was = [_logic, "getTask", _taskID] call MAINCLASS;
+            if (!isNil "_was" && {_was isEqualType []} && {count _was > 5} && {(_updatedTask select 5) isEqualType ""}) then {
+                if (((_was select 5) find ((_updatedTask select 5) + " (grid ")) == 0) then { _updatedTask set [5, _was select 5] };
+            };
 
             // Central release of task-bound profile locks on terminal state
             // transitions. Task types (DestroyInfantry / DestroyVehicles)

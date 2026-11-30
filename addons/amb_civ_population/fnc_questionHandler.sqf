@@ -246,7 +246,7 @@ switch (_question) do {
     //-- What town do you live in
     case "Town": {
         _homePos = _civInfo select 0;
-        _town = [_homePos] call ALIVE_fnc_taskGetNearestLocationName;
+        _town = [_homePos, 1000, false] call ALIVE_fnc_taskGetNearestLocationName;
 
         if !(_hostile) then {
             if (floor random 100 > 15) then {
@@ -369,7 +369,7 @@ switch (_question) do {
 
         _insurgentFaction = [_logic, "InsurgentFaction"] call ALiVE_fnc_hashGet;
         _pos = getPos _civ;
-        _town = [_pos] call ALIVE_fnc_taskGetNearestLocationName;
+        _town = [_pos, 1000, false] call ALIVE_fnc_taskGetNearestLocationName;
 
         // Asked by a player fighting for the insurgents, the same question is about the soldiers hunting them:
         // the groups of any side hostile to his, weighed by the same trust as ever
