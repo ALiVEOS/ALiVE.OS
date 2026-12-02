@@ -63,6 +63,32 @@ ALIVE_garrisonPositions = [] call ALIVE_fnc_hashCreate;
 [ALIVE_garrisonPositions,"Land_vn_cave_05", [0,45,1,44,38,31,24,18,15,10]] call ALIVE_fnc_hashSet;
 [ALIVE_garrisonPositions,"Land_vn_cave_06", [0,2,14,18]] call ALIVE_fnc_hashSet;
 [ALIVE_garrisonPositions,"Land_vn_cave_07", [0,7,3]] call ALIVE_fnc_hashSet;
+// Cam Lao Nam caves and bunkers garrisons never used (scan of the map, 2 Dec 2026). The cave is the same model as
+// cave_01_01; the three SOG pillbox and sandbag bunkers take the lists of the Apex ones they copy. The rest have
+// no picked seats yet, so the garrison uses every position the model carries.
+[ALIVE_garrisonPositions,"Land_vn_cave_01", [53,54,1,4,6,11,16,19,24,33,43,50]] call ALIVE_fnc_hashSet;
+[ALIVE_garrisonPositions,"Land_vn_pillboxbunker_01_hex_f", [0,2,3,1,4]] call ALIVE_fnc_hashSet;
+[ALIVE_garrisonPositions,"Land_vn_pillboxbunker_01_rectangle_f", [2,3,4]] call ALIVE_fnc_hashSet;
+[ALIVE_garrisonPositions,"Land_vn_bagbunker_01_small_green_f", [2,3]] call ALIVE_fnc_hashSet;
+[ALIVE_garrisonPositions,"Land_vn_bunker_big_01", []] call ALIVE_fnc_hashSet;
+[ALIVE_garrisonPositions,"Land_vn_o_bunker_01", []] call ALIVE_fnc_hashSet;
+[ALIVE_garrisonPositions,"Land_vn_o_bunker_03", []] call ALIVE_fnc_hashSet;
+[ALIVE_garrisonPositions,"Land_vn_o_bunker_04", []] call ALIVE_fnc_hashSet;
+[ALIVE_garrisonPositions,"Land_vn_b_trench_bunker_01_01", []] call ALIVE_fnc_hashSet;
+[ALIVE_garrisonPositions,"Land_vn_b_trench_bunker_01_02", []] call ALIVE_fnc_hashSet;
+[ALIVE_garrisonPositions,"Land_vn_b_trench_bunker_01_03", []] call ALIVE_fnc_hashSet;
+[ALIVE_garrisonPositions,"Land_vn_b_trench_bunker_02_01", []] call ALIVE_fnc_hashSet;
+[ALIVE_garrisonPositions,"Land_vn_b_trench_bunker_02_02", []] call ALIVE_fnc_hashSet;
+[ALIVE_garrisonPositions,"Land_vn_b_trench_bunker_02_03", []] call ALIVE_fnc_hashSet;
+[ALIVE_garrisonPositions,"Land_vn_b_trench_bunker_02_04", []] call ALIVE_fnc_hashSet;
+[ALIVE_garrisonPositions,"Land_vn_b_trench_bunker_03_01", []] call ALIVE_fnc_hashSet;
+[ALIVE_garrisonPositions,"Land_vn_b_trench_bunker_03_02", []] call ALIVE_fnc_hashSet;
+[ALIVE_garrisonPositions,"Land_vn_b_trench_bunker_03_03", []] call ALIVE_fnc_hashSet;
+[ALIVE_garrisonPositions,"Land_vn_b_trench_bunker_03_04", []] call ALIVE_fnc_hashSet;
+[ALIVE_garrisonPositions,"Land_vn_b_trench_bunker_05_01", []] call ALIVE_fnc_hashSet;
+[ALIVE_garrisonPositions,"Land_vn_b_trench_bunker_05_02", []] call ALIVE_fnc_hashSet;
+[ALIVE_garrisonPositions,"Land_vn_b_trench_bunker_06_01", []] call ALIVE_fnc_hashSet;
+[ALIVE_garrisonPositions,"Land_vn_b_trench_bunker_06_02", []] call ALIVE_fnc_hashSet;
 
 // SPE
 [ALIVE_garrisonPositions,"Land_SPE_Barn_01", [0,1,2,3,4,5,6,7,8]] call ALIVE_fnc_hashSet;
