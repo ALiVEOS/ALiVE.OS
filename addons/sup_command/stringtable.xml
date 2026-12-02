@@ -542,7 +542,13 @@
     <English>Commander</English>
 </Key>
 <Key ID="STR_ALIVE_SCOM_CMD_TAB_COMMANDER_COMMENT">
-    <English>The objectives your AI Commander is finding out about</English>
+    <English>The objectives under recon by your AI Commander</English>
+    <Chinese>你的 AI 指揮官正在偵察的目標</Chinese>
+    <Chinesesimp>你的 AI 指挥官正在侦察的目标</Chinesesimp>
+    <Spanish>Los objetivos que tu comandante IA está reconociendo</Spanish>
+    <French>Les objectifs en reconnaissance par votre commandant IA</French>
+    <Portuguese>Os objetivos em reconhecimento pelo seu comandante IA</Portuguese>
+    <Russian>Цели, которые разведывает ваш ИИ-командир</Russian>
 </Key>
 <Key ID="STR_ALIVE_SCOM_CMD_TAB_RADIO">
     <English>Radio</English>
@@ -626,7 +632,13 @@
     <English>    Intel Wait: %1 min</English>
 </Key>
 <Key ID="STR_ALIVE_SCOM_SET_SURE_ROW">
-    <English>    Attacks when sure: %1%2</English>
+    <English>    Confidence to attack: %1%2</English>
+    <Chinese>    進攻所需置信度：%1%2</Chinese>
+    <Chinesesimp>    进攻所需置信度：%1%2</Chinesesimp>
+    <Spanish>    Confianza para atacar: %1%2</Spanish>
+    <French>    Confiance pour attaquer : %1%2</French>
+    <Portuguese>    Confiança para atacar: %1%2</Portuguese>
+    <Russian>    Уверенность для атаки: %1%2</Russian>
 </Key>
 <Key ID="STR_ALIVE_SCOM_SET_INVASION">
     <English>Offensive (Invasion)</English>
@@ -827,19 +839,49 @@
     <English>Commander's Picture: %1, Intel Wait %2 min</English>
 </Key>
 <Key ID="STR_ALIVE_SCOM_CMD_SURE">
-    <English>sure %1%2</English>
+    <English>confidence %1%2</English>
+    <Chinese>置信度 %1%2</Chinese>
+    <Chinesesimp>置信度 %1%2</Chinesesimp>
+    <Spanish>confianza %1%2</Spanish>
+    <French>confiance %1%2</French>
+    <Portuguese>confiança %1%2</Portuguese>
+    <Russian>уверенность %1%2</Russian>
 </Key>
 <Key ID="STR_ALIVE_SCOM_CMD_SURE_ENOUGH">
-    <English>sure %1%2 (enough)</English>
+    <English>confidence %1%2 (enough)</English>
+    <Chinese>置信度 %1%2（足夠）</Chinese>
+    <Chinesesimp>置信度 %1%2（足够）</Chinesesimp>
+    <Spanish>confianza %1%2 (suficiente)</Spanish>
+    <French>confiance %1%2 (suffisante)</French>
+    <Portuguese>confiança %1%2 (suficiente)</Portuguese>
+    <Russian>уверенность %1%2 (достаточно)</Russian>
 </Key>
 <Key ID="STR_ALIVE_SCOM_CMD_GOING_IN">
-    <English>going in</English>
+    <English>attacking</English>
+    <Chinese>進攻中</Chinese>
+    <Chinesesimp>进攻中</Chinesesimp>
+    <Spanish>atacando</Spanish>
+    <French>en attaque</French>
+    <Portuguese>atacando</Portuguese>
+    <Russian>атака</Russian>
 </Key>
 <Key ID="STR_ALIVE_SCOM_CMD_TAKEN">
-    <English>taken</English>
+    <English>captured</English>
+    <Chinese>已攻佔</Chinese>
+    <Chinesesimp>已攻占</Chinesesimp>
+    <Spanish>capturado</Spanish>
+    <French>capturé</French>
+    <Portuguese>capturado</Portuguese>
+    <Russian>захвачен</Russian>
 </Key>
 <Key ID="STR_ALIVE_SCOM_CMD_LET_GO">
-    <English>let go</English>
+    <English>withdrawn</English>
+    <Chinese>已撤出</Chinese>
+    <Chinesesimp>已撤出</Chinesesimp>
+    <Spanish>retirado</Spanish>
+    <French>retiré</French>
+    <Portuguese>retirado</Portuguese>
+    <Russian>оставлен</Russian>
 </Key>
 <Key ID="STR_ALIVE_SCOM_CMD_SOURCES">
     <English>Air: %1. Ground recon: %2. Players: %3.</English>
@@ -866,16 +908,40 @@
     <English>%1 seen (%2 with vehicles), newest %3.</English>
 </Key>
 <Key ID="STR_ALIVE_SCOM_CMD_FINDING_OUT">
-    <English>Finding out for %1 min. %2</English>
+    <English>Recon for %1 min. %2</English>
+    <Chinese>偵察 %1 分鐘。%2</Chinese>
+    <Chinesesimp>侦察 %1 分钟。%2</Chinesesimp>
+    <Spanish>Reconocimiento durante %1 min. %2</Spanish>
+    <French>Reconnaissance depuis %1 min. %2</French>
+    <Portuguese>Reconhecimento há %1 min. %2</Portuguese>
+    <Russian>Разведка %1 мин. %2</Russian>
 </Key>
 <Key ID="STR_ALIVE_SCOM_CMD_WENT_IN">
-    <English>Went in: %1. %2</English>
+    <English>Attacking: %1. %2</English>
+    <Chinese>進攻：%1。%2</Chinese>
+    <Chinesesimp>进攻：%1。%2</Chinesesimp>
+    <Spanish>Atacando: %1. %2</Spanish>
+    <French>En attaque : %1. %2</French>
+    <Portuguese>Atacando: %1. %2</Portuguese>
+    <Russian>Атака: %1. %2</Russian>
 </Key>
 <Key ID="STR_ALIVE_SCOM_CMD_TAKEN_SEEN">
-    <English>Taken. %1</English>
+    <English>Captured. %1</English>
+    <Chinese>已攻佔。%1</Chinese>
+    <Chinesesimp>已攻占。%1</Chinesesimp>
+    <Spanish>Capturado. %1</Spanish>
+    <French>Capturé. %1</French>
+    <Portuguese>Capturado. %1</Portuguese>
+    <Russian>Захвачен. %1</Russian>
 </Key>
 <Key ID="STR_ALIVE_SCOM_CMD_LET_GO_SEEN">
-    <English>Let go. %1</English>
+    <English>Withdrawn. %1</English>
+    <Chinese>已撤出。%1</Chinese>
+    <Chinesesimp>已撤出。%1</Chinesesimp>
+    <Spanish>Retirado. %1</Spanish>
+    <French>Retiré. %1</French>
+    <Portuguese>Retirado. %1</Portuguese>
+    <Russian>Оставлен. %1</Russian>
 </Key>
 <Key ID="STR_ALIVE_SCOM_CMD_DANGER">
     <English>Looks dangerous: %1.</English>
@@ -890,7 +956,13 @@
     <English>Your side's AI Commander isn't set to Battlefield Recon, so there's nothing to show.</English>
 </Key>
 <Key ID="STR_ALIVE_SCOM_CMD_NO_ROWS">
-    <English>Nothing to show: your AI Commander isn't finding out about any objective right now.</English>
+    <English>Nothing to show: your AI Commander has no objective under recon right now.</English>
+    <Chinese>沒有可顯示的內容：你的 AI 指揮官目前沒有在偵察任何目標。</Chinese>
+    <Chinesesimp>没有可显示的内容：你的 AI 指挥官目前没有在侦察任何目标。</Chinesesimp>
+    <Spanish>Nada que mostrar: tu comandante IA no tiene ningún objetivo en reconocimiento ahora mismo.</Spanish>
+    <French>Rien à afficher : votre commandant IA n'a aucun objectif en reconnaissance pour le moment.</French>
+    <Portuguese>Nada para mostrar: o seu comandante IA não tem nenhum objetivo em reconhecimento agora.</Portuguese>
+    <Russian>Нечего показать: ваш ИИ-командир сейчас не ведёт разведку ни одной цели.</Russian>
 </Key>
 <Key ID="STR_ALIVE_SCOM_CMD_ROWS_NO_POSITIONS">
     <English>%1 objectives. This commander doesn't share positions with players.</English>

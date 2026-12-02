@@ -487,7 +487,13 @@
     <English>No (the default) keeps what the commander finds out to itself. Yes shows it on the maps of players on the commander's side: an area round each objective it is finding out about, yellow until it is sure enough and red after, labelled with how many groups it has seen and how sure it is, and a dot for each group seen. They go when the objective is taken or given up. With Battlefield Recon off this does nothing.</English>
 </Key>
 <Key ID="STR_ALIVE_OPCOM_INTEL_MARKER">
-    <English>Intel: %1 seen, %2%% sure</English>
+    <English>Intel: %1 seen, %2%% confidence</English>
+    <Chinese>情報：發現 %1，置信度 %2%%</Chinese>
+    <Chinesesimp>情报：发现 %1，置信度 %2%%</Chinesesimp>
+    <Spanish>Inteligencia: %1 vistos, confianza %2%%</Spanish>
+    <French>Renseignement : %1 vus, confiance %2%%</French>
+    <Portuguese>Inteligência: %1 vistos, confiança %2%%</Portuguese>
+    <Russian>Разведданные: замечено %1, уверенность %2%%</Russian>
 </Key>
 <Key ID="STR_ALIVE_OPCOM_FOLLOW_PLAYERS">
     <English>Follow The Players Up</English>
