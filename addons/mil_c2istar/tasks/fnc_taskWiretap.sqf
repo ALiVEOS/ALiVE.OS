@@ -216,7 +216,9 @@ switch (_taskState) do {
 
             private ["_category","_compType"];
             _compType = "Military";
-            If (_taskEnemySide == "GUER") then {
+            // guerrilla radio camps exist only for tropical maps: elsewhere the military one, rather than no camp
+            // at all around the transmitter (#1178: six wiretaps on Krayina found none)
+            If (_taskEnemySide == "GUER" && {(["Guerrilla", "Communications", ["Small","Medium"], _taskEnemyFaction] call ALiVE_fnc_getCompositions) isNotEqualTo []}) then {
                 _compType = "Guerrilla";
             };
             [_taskLocation, _compType, "Communications", _taskEnemyFaction, ["Small","Medium"], 1] call ALIVE_fnc_spawnRandomPopulatedComposition;
