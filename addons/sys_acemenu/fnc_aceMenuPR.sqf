@@ -45,7 +45,7 @@ private _prCond = {
 
 private _action = [
     _menu,
-    "Resupply",
+    "Logistics",
     QMENUICON(pr),
     {["OPEN",[]] call ALIVE_fnc_PRTabletOnAction},
     _prCond

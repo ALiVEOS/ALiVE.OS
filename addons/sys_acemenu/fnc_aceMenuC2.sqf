@@ -183,6 +183,244 @@ private _action = [
 [player, 1, _menupath, _action] call ace_interact_menu_fnc_addActionToObject;
 
 
+// ##### Entries the ALiVE menu has that this menu lacked (#1180) ##### //
+// Each one mirrors its entry in mil_c2istar/fnc_C2MenuDef.sqf: the same action and the same test of who sees it.
+// ACE has no greyed-out state, so an entry the ALiVE menu shows disabled is hidden here instead. The conditions
+// spell out the access test themselves for the reason given at Operations above.
+
+// Commander's Picture: the Intel tablet opened on its Commander's Picture page, unless the mission maker turned it off
+private _action = [
+    "C2_CommanderPicture",
+    localize "STR_ALIVE_C2ISTAR_COMMANDER_PICTURE",
+    QMENUICON2(c2,intel),
+    {["OPEN_COMMANDER",[]] call ALIVE_fnc_SCOMTabletOnAction},
+    {
+        ((missionNamespace getVariable ["ALiVE_c2istar_commanderPicture", "READ"]) != "OFF")
+        && {[[MOD(MIL_C2ISTAR), "c2_item"] call ALIVE_fnc_C2ISTAR, [MOD(MIL_C2ISTAR), "c2_item_custom"] call ALIVE_fnc_C2ISTAR, ["ALIVE_Tablet"]] call ALIVE_fnc_playerHasAccessItems}
+        && {[MOD(MIL_C2ISTAR), player] call ALIVE_fnc_playerHasAccessRole}
+    }
+] call ace_interact_menu_fnc_createAction;
+
+[player, 1, _menupath, _action] call ace_interact_menu_fnc_addActionToObject;
+
+// Hold Until Go: start the war while the commanders hold. An admin, the host or the player in singleplayer, with or
+// without the C2ISTAR items, as on the ALiVE menu; the server checks the same
+private _action = [
+    "C2_StartWar",
+    localize "STR_ALIVE_SCOM_CMD_WARGO",
+    QMENUICON2(c2,ops),
+    {["startWar", [player]] call ALiVE_fnc_playerOrders},
+    {(missionNamespace getVariable ["ALiVE_OPCOM_held", false]) && {!isMultiplayer || {isServer} || {(call BIS_fnc_admin) > 0}}}
+] call ace_interact_menu_fnc_createAction;
+
+[player, 1, _menupath, _action] call ace_interact_menu_fnc_addActionToObject;
+
+// Request CAS from the Air Component Commander: click the target on the map and the server hands it to the
+// commander that flies for the player's side. Shown when the mission has one. Same code as the ALiVE menu entry
+private _action = [
+    "C2_RequestCAS",
+    "Request CAS",
+    QMENUICON(cs),
+    {
+        openMap [true, false];
+        [] spawn {
+            private _t = diag_tickTime + 3;
+            waitUntil { sleep 0.1; visibleMap || {diag_tickTime > _t} };
+            if (!visibleMap) exitWith { hint "The map didn't open, so no air support was requested." };
+            hint "Click the map where you want close air support.";
+            if (!isNil "ALiVE_ATO_casClickEH") then { removeMissionEventHandler ["MapSingleClick", ALiVE_ATO_casClickEH] };
+            ALiVE_ATO_casClickEH = addMissionEventHandler ["MapSingleClick", {
+                params ["", "_pos"];
+                removeMissionEventHandler ["MapSingleClick", _thisEventHandler];
+                ALiVE_ATO_casClickEH = nil;
+                private _macc = (entities "Module_F") select { (typeOf _x) isEqualTo "ALiVE_mil_ato" };
+                if (_macc isNotEqualTo []) then {
+                    [_macc select 0, "playerRequest", [player, "CAS", _pos]] remoteExec ["ALiVE_fnc_ATOKernel", 2];
+                    hint format ["Close air support requested at grid %1.", mapGridPosition _pos];
+                };
+            }];
+            waitUntil { sleep 0.2; !visibleMap };
+            if (!isNil "ALiVE_ATO_casClickEH") then { removeMissionEventHandler ["MapSingleClick", ALiVE_ATO_casClickEH]; ALiVE_ATO_casClickEH = nil };
+        };
+    },
+    {
+        (((entities "Module_F") findIf { (typeOf _x) isEqualTo "ALiVE_mil_ato" }) > -1)
+        && {[[MOD(MIL_C2ISTAR), "c2_item"] call ALIVE_fnc_C2ISTAR, [MOD(MIL_C2ISTAR), "c2_item_custom"] call ALIVE_fnc_C2ISTAR, ["ALIVE_Tablet"]] call ALIVE_fnc_playerHasAccessItems}
+        && {[MOD(MIL_C2ISTAR), player] call ALIVE_fnc_playerHasAccessRole}
+    }
+] call ace_interact_menu_fnc_createAction;
+
+[player, 1, _menupath, _action] call ace_interact_menu_fnc_addActionToObject;
+
+// Move a recon OP: shown while the player has a Recon task whose observation posts aren't done
+private _action = [
+    "C2_MoveReconOP",
+    "Move a recon OP",
+    QMENUICON2(c2,task),
+    {
+        openMap [true, false];
+        [] spawn {
+            private _t = diag_tickTime + 3;
+            waitUntil { sleep 0.1; visibleMap || {diag_tickTime > _t} };
+            if (!visibleMap) exitWith {};
+            hint "Click the map where you want an observation post. The one nearer your click moves there.";
+            if (!isNil "ALiVE_c2istar_opClickEH") then { removeMissionEventHandler ["MapSingleClick", ALiVE_c2istar_opClickEH] };
+            ALiVE_c2istar_opClickEH = addMissionEventHandler ["MapSingleClick", {
+                params ["", "_pos"];
+                removeMissionEventHandler ["MapSingleClick", _thisEventHandler];
+                ALiVE_c2istar_opClickEH = nil;
+                ALiVE_c2istar_reconMoveOP = [player, _pos];
+                if (isServer) then { ALiVE_c2istar_reconMoveOP call ALiVE_c2istar_fnc_reconMoveOP } else { publicVariableServer "ALiVE_c2istar_reconMoveOP" };
+            }];
+            waitUntil { sleep 0.2; !visibleMap };
+            if (!isNil "ALiVE_c2istar_opClickEH") then { removeMissionEventHandler ["MapSingleClick", ALiVE_c2istar_opClickEH]; ALiVE_c2istar_opClickEH = nil };
+        };
+    },
+    {
+        !isNil "ALIVE_taskHandlerClient"
+        && {[[MOD(MIL_C2ISTAR), "c2_item"] call ALIVE_fnc_C2ISTAR, [MOD(MIL_C2ISTAR), "c2_item_custom"] call ALIVE_fnc_C2ISTAR, ["ALIVE_Tablet"]] call ALIVE_fnc_playerHasAccessItems}
+        && {[MOD(MIL_C2ISTAR), player] call ALIVE_fnc_playerHasAccessRole}
+        && {
+            ((([ALIVE_taskHandlerClient, "tasks", [] call ALIVE_fnc_hashCreate] call ALIVE_fnc_hashGet) select 2) findIf {
+                ((_x param [9, ""]) find "-ReconObjective-Observe") > -1 && {!((_x param [6, ""]) in ["Succeeded", "Failed", "Canceled"])}
+            }) > -1
+        }
+    }
+] call ace_interact_menu_fnc_createAction;
+
+[player, 1, _menupath, _action] call ace_interact_menu_fnc_addActionToObject;
+
+// Whether the player's group holds an order still being worked on, read the way the ALiVE menu reads it. Kept as a
+// global because ACE runs the conditions below long after this script has ended
+GVAR(c2HasOrder) = {
+    private _hasOrder = false;
+    if !(isNil "ALIVE_taskHandlerClient") then {
+        private _groupID = [format ["%1", group player], " ", "_"] call CBA_fnc_replace;
+        private _tasks = [ALIVE_taskHandlerClient, "tasks"] call ALiVE_fnc_hashGet;
+        if (!isNil "_tasks" && {_tasks isEqualType []} && {count _tasks > 2}) then {
+            _hasOrder = ((_tasks select 1) findIf {
+                ((_x find "OPORD_") == 0)
+                && {(_x find _groupID) > -1}
+                && {
+                    private _record = [_tasks, _x, []] call ALiVE_fnc_hashGet;
+                    (_record param [6, ""]) in ["Created", "Assigned"]
+                }
+            }) > -1;
+        };
+    };
+    _hasOrder
+};
+
+// OPCOM Orders submenu: what #1180 calls OPCOM Taskings
+private _ordersPath = +_menupath;
+
+private _action = [
+    "ALiVE_C2ISTAR_ORDERS",
+    "OPCOM Orders",
+    QMENUICON2(c2,task),
+    {},
+    _c2Cond
+] call ace_interact_menu_fnc_createAction;
+
+[player, 1, _ordersPath, _action] call ace_interact_menu_fnc_addActionToObject;
+_ordersPath pushBack "ALiVE_C2ISTAR_ORDERS";
+
+{
+    _x params ["_id", "_label", "_statement", "_extraCond"];
+    private _action = [
+        _id,
+        _label,
+        QMENUICON2(c2,task),
+        _statement,
+        compile format ["(%1) && {call %2}", _extraCond, _c2Cond]
+    ] call ace_interact_menu_fnc_createAction;
+    [player, 1, _ordersPath, _action] call ace_interact_menu_fnc_addActionToObject;
+} forEach [
+    ["C2_RequestOrder", "Request Order", {["requestOrder", [player, false]] call ALiVE_fnc_playerOrders}, "!(call ALiVE_sys_acemenu_c2HasOrder)"],
+    ["C2_RequestDifferentOrder", "Request Different Order", {["requestOrder", [player, true]] call ALiVE_fnc_playerOrders}, "call ALiVE_sys_acemenu_c2HasOrder"],
+    ["C2_PrepTake", "Take the Targets Ourselves", {["prepAnswer", [player, "take"]] call ALiVE_fnc_playerOrders}, "missionNamespace getVariable [format ['ALiVE_prep_choicePending_%1', str side group player], false]"],
+    ["C2_PrepHand", "Hand the Targets to the Commander", {["prepAnswer", [player, "hand"]] call ALiVE_fnc_playerOrders}, "missionNamespace getVariable [format ['ALiVE_prep_choicePending_%1', str side group player], false]"]
+];
+
+// The two toggles name what they will do next, as on the ALiVE menu: the label is set each time the menu opens
+private _action = [
+    "C2_AutoTasks",
+    "Stop Automatic Tasks (all players)",
+    QMENUICON2(c2,task),
+    {["toggleAutoPlayerTasks", []] call ALiVE_fnc_playerOrders},
+    _c2Cond,
+    {},
+    [],
+    [0,0,0],
+    2,
+    [false, false, false, false, false],
+    {
+        params ["_target", "_player", "_params", "_actionData"];
+        private _autoTasks = missionNamespace getVariable ["ALiVE_c2istar_autoPlayerTasks", true];
+        if !(_autoTasks isEqualType true) then { _autoTasks = true };
+        _actionData set [1, ["Allow Automatic Tasks (all players)", "Stop Automatic Tasks (all players)"] select _autoTasks];
+    }
+] call ace_interact_menu_fnc_createAction;
+
+[player, 1, _ordersPath, _action] call ace_interact_menu_fnc_addActionToObject;
+
+private _action = [
+    "C2_OrdersOptOut",
+    "Opt Out of OPCOM Orders",
+    QMENUICON2(c2,task),
+    {["toggleOptOut", [player]] call ALiVE_fnc_playerOrders},
+    _c2Cond,
+    {},
+    [],
+    [0,0,0],
+    2,
+    [false, false, false, false, false],
+    {
+        params ["_target", "_player", "_params", "_actionData"];
+        _actionData set [1, ["Opt Out of OPCOM Orders", "Opt In to OPCOM Orders"] select (group player getVariable ["ALiVE_mil_c2istar_playerOrdersOptOut", false])];
+    }
+] call ace_interact_menu_fnc_createAction;
+
+[player, 1, _ordersPath, _action] call ace_interact_menu_fnc_addActionToObject;
+
+// OPCOM Stance submenu: only when the mission has an OPCOM and the mission maker allowed stance changes
+private _stancePath = +_menupath;
+
+private _action = [
+    "ALiVE_C2ISTAR_STANCE",
+    "OPCOM Stance",
+    QMENUICON2(c2,ops),
+    {},
+    {
+        ([QMOD(MIL_OPCOM)] call ALiVE_fnc_isModuleAvailable)
+        && {missionNamespace getVariable ["ALIVE_OPCOM_StanceControlEnabled", false]}
+        && {[[MOD(MIL_C2ISTAR), "c2_item"] call ALIVE_fnc_C2ISTAR, [MOD(MIL_C2ISTAR), "c2_item_custom"] call ALIVE_fnc_C2ISTAR, ["ALIVE_Tablet"]] call ALIVE_fnc_playerHasAccessItems}
+        && {[MOD(MIL_C2ISTAR), player] call ALIVE_fnc_playerHasAccessRole}
+    }
+] call ace_interact_menu_fnc_createAction;
+
+[player, 1, _stancePath, _action] call ace_interact_menu_fnc_addActionToObject;
+_stancePath pushBack "ALiVE_C2ISTAR_STANCE";
+
+{
+    _x params ["_stance", "_label"];
+    private _action = [
+        "C2_Stance_" + _stance,
+        _label,
+        QMENUICON2(c2,ops),
+        compile format ["['changeStance', [player, '%1']] call ALiVE_fnc_playerOrders", _stance],
+        _c2Cond
+    ] call ace_interact_menu_fnc_createAction;
+    [player, 1, _stancePath, _action] call ace_interact_menu_fnc_addActionToObject;
+} forEach [
+    ["invasion", "Offensive (Invasion)"],
+    ["occupation", "Defensive (Occupation)"],
+    ["asymmetric", "Insurgency (Asymmetric)"],
+    ["dugin", "Static Defence (Dug In)"],
+    ["assault", "Focused Assault"]
+];
+
+
 // ##### Start of Reporting submenu section ##### //
 
 // Add "Reporting" menu under "C2" //
@@ -208,6 +446,25 @@ private _action = [
     QMENUICON2(c2,rep),
     {["situation"] call ALiVE_fnc_aceMenu_repDialog},
     _c2Cond
+] call ace_interact_menu_fnc_createAction;
+
+[player, 1, _menupath, _action] call ace_interact_menu_fnc_addActionToObject;
+
+// Request SITREP from HQ by radio: shown when map intel needs a radio or the COP is off, as on the ALiVE menu;
+// the server checks the radio and the five minute wait
+private _action = [
+    "C2_SITREPASK",
+    "Request SITREP from HQ",
+    QMENUICON2(c2,rep),
+    {
+        ALiVE_c2istar_sitrepAsk = player;
+        if (isServer) then { [player] call ALiVE_c2istar_fnc_sitrepRequest } else { publicVariableServer "ALiVE_c2istar_sitrepAsk" };
+    },
+    {
+        ((missionNamespace getVariable ["ALIVE_militaryIntelNeedsRadio", false]) || {!(missionNamespace getVariable ["ALIVE_COP_ACTIVE", false])})
+        && {[[MOD(MIL_C2ISTAR), "c2_item"] call ALIVE_fnc_C2ISTAR, [MOD(MIL_C2ISTAR), "c2_item_custom"] call ALIVE_fnc_C2ISTAR, ["ALIVE_Tablet"]] call ALIVE_fnc_playerHasAccessItems}
+        && {[MOD(MIL_C2ISTAR), player] call ALIVE_fnc_playerHasAccessRole}
+    }
 ] call ace_interact_menu_fnc_createAction;
 
 [player, 1, _menupath, _action] call ace_interact_menu_fnc_addActionToObject;
