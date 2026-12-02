@@ -51,6 +51,10 @@ if (!isServer) exitWith {};
 
 params ["_group","_position","_radius","_moveInstantly", ["_onlyProfiled", false], ["_profileCount",0], ["_profileID",nil], ["_guardPatrolPercentage",50], ["_patrolBehaviour","SAFE"], ["_patrolSpeed","LIMITED"], ["_preferredGarrison","",[""]], ["_fillShortfall",true,[false]], ["_preferredIndicesOnly",false,[false]], ["_groupPosition",[],[[]]], ["_fallbackRadius",0,[0]], ["_fieldworkFirst",false,[false]]];
 
+// The debug switch is set by the first ALiVE module to start. A mission that garrisons a group from its own
+// scripts with no module placed has none, and every check of it below then threw (CLN2, 278 errors).
+if (isNil "ALiVE_SYS_PROFILE_DEBUG_ON") then { ALiVE_SYS_PROFILE_DEBUG_ON = false };
+
 // Two anchors, kept apart on purpose. The SEARCH, which decides what candidates exist
 // at all, is centred on _position and reaches _radius: for a placed garrison that is the
 // objective and its size, so a group scattered to the rim of a large objective still sees
