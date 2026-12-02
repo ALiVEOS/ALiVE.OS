@@ -111,7 +111,7 @@ switch (_state) do {
                 // charges that nothing ever used, so the civilian went back to normal life wearing a bomb.
                 if (alive _agent && {(_agent distance2D _position) < 30}) then {
                     _agent setVariable ["ALIVE_Insurgent", true, false];
-                    // the faction's riflemen's primary weapons and their magazines, read once per faction
+                    // the rifles the faction's soldiers carry and their magazines, read once per faction
                     if (isNil "ALiVE_civDepotArms") then { ALiVE_civDepotArms = createHashMap };
                     private _list = ALiVE_civDepotArms getOrDefault [_faction, []];
                     if (_list isEqualTo [] && {_faction != ""} && {!(_faction in ALiVE_civDepotArms)}) then {
@@ -119,7 +119,9 @@ switch (_state) do {
                             private _unitMags = getArray (_x >> "magazines");
                             {
                                 private _w = _x;
-                                if (getNumber (configFile >> "CfgWeapons" >> _w >> "type") == 1) then {
+                                // only rifles: every soldier class of the faction is read, gunners and marksmen too, so their
+                                // machine guns and sniper rifles are left out, and the divers' underwater rifle
+                                if (getNumber (configFile >> "CfgWeapons" >> _w >> "type") == 1 && {((_w call BIS_fnc_itemType) select 1) in ["AssaultRifle", "Rifle"]} && {getNumber (configFile >> "CfgWeapons" >> _w >> "canShootInWater") == 0}) then {
                                     private _compatible = compatibleMagazines _w;
                                     private _i = _unitMags findIf { _x in _compatible };
                                     private _mag = if (_i >= 0) then { _unitMags select _i } else { _compatible param [0, ""] };
@@ -129,7 +131,7 @@ switch (_state) do {
                         } forEach (format ["getText (_x >> 'faction') == '%1' && {getNumber (_x >> 'scope') == 2} && {configName _x isKindOf 'CAManBase'}", _faction] configClasses (configFile >> "CfgVehicles"));
                         ALiVE_civDepotArms set [_faction, _list];
                     };
-                    // a faction with no riflemen to copy falls back to the civilian weapons the rogue command uses
+                    // a faction with no rifles to copy falls back to the civilian weapons the rogue command uses
                     if (_list isEqualTo []) then {
                         _list = [ALIVE_civilianWeapons, faction _agent, []] call ALIVE_fnc_hashGet;
                         if (_list isEqualTo []) then { _list = [ALIVE_civilianWeapons, "CIV", []] call ALIVE_fnc_hashGet };
