@@ -118,7 +118,9 @@ private _membersOf = {
     private _next = 100;
     { _next = _next max (1 + (_x getVariable ["ALiVE_squadSlot", -1])) } forEach (units _grp);
     {
-        if (!isPlayer _x && {alive _x}) then {
+        // never the player's own body: saved as they leave, isPlayer is already false for it, and the load
+        // then made a second "them" in the group with their own kit (#1177)
+        if (!isPlayer _x && {alive _x} && {_x != _player}) then {
             private _slot = _x getVariable ["ALiVE_squadSlot", -1];
             if (_slot < 0) then { _slot = _next; _next = _next + 1; _x setVariable ["ALiVE_squadSlot", _slot, true] };
             private _unit = _x;
