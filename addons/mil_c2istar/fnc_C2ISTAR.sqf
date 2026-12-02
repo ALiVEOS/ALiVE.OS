@@ -2793,7 +2793,6 @@ if (isServer) then {
                 // for a feature whose render path isn't running.
                 missionNamespace setVariable ["ALIVE_COP_ACTIVE", false, true];
                 missionNamespace setVariable ["ALIVE_COP_CommandViewEnabled", false, true];
-                ["info", "c2istar", "COP mode=Off — no COP dispatch"] call ALiVE_fnc_dump;
             };
 
             if (_debug) then {

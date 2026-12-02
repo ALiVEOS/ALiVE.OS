@@ -108,7 +108,15 @@ switch (_op) do {
         if !(_key in _told) then {
             _told set [_key, true];
             missionNamespace setVariable ["ALiVE_storeFile_told", _told];
-            ["[ALiVE Data] Saved data %1 loaded from %2", _key, _from] call ALiVE_fnc_dump;
+            // A first start has nothing saved for every part (17 lines on a small mission): only the first is logged
+            if (isNil "_result") then {
+                if (isNil "ALiVE_storeFile_toldEmpty") then {
+                    ALiVE_storeFile_toldEmpty = true;
+                    ["[ALiVE Data] Saved data %1 loaded from %2 (other parts with nothing saved yet are not listed)", _key, _from] call ALiVE_fnc_dump;
+                };
+            } else {
+                ["[ALiVE Data] Saved data %1 loaded from %2", _key, _from] call ALiVE_fnc_dump;
+            };
         };
     };
 

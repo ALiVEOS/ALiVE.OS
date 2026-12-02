@@ -27,9 +27,7 @@ nil
 ---------------------------------------------------------------------------- */
 
 // Detect ACE and make sure instance has an interface //
-if (!(isClass(configFile >> "CfgPatches" >> "ace_interact_menu")) || (!hasInterface)) exitWith {
-    ["ALiVE_sys_acemenu: ACE interact_menu not active or no interface found, exiting"] call ALiVE_fnc_dump;
-};
+if (!(isClass(configFile >> "CfgPatches" >> "ace_interact_menu")) || (!hasInterface)) exitWith {};
 
 // Delay until 'ace_interact_menu' has initialized //
 waitUntil {(!isNil "ace_interact_menu") && {ace_interact_menu && {!isNull ace_player}}};

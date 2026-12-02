@@ -492,35 +492,40 @@ private _aggregateFinal = if (!_haveIndex) then {
     if (_complexityPenalty > 0) then { _reasons pushBack format ["large index, slower init (-%1)", _complexityPenalty] };
     ALiVE_indexViabilityReasons = _reasons joinString ", ";
 
-    ["----------------------------------------------------------------------------"] call ALIVE_fnc_dump;
-    [format ["ALiVE Index Viability -- worldName=%1", worldName]] call ALIVE_fnc_dump;
-    [format ["  Source: %1", _source]] call ALIVE_fnc_dump;
-    [format ["  World size                 : %1 m  (%2 km^2)",
-        worldSize, (_mapAreaKm2 toFixed 1)]] call ALIVE_fnc_dump;
-    [format ["  M1 Sector coverage         : %1  (%2/%3 sectors)",
-        round _m1, _sectorCount, _expectedSectorCount]] call ALIVE_fnc_dump;
-    [format ["  M2 Best-places density     : %1  (avg %2 places/sector)",
-        round _m2, (_avgBestPlaces toFixed 1)]] call ALIVE_fnc_dump;
-    [format ["  M3 Flat-empty density      : %1  (avg %2 positions/sector)",
-        round _m3, (_avgFlatEmpty toFixed 1)]] call ALIVE_fnc_dump;
-    [format ["  M4 Road graph density      : %1  (avg %2 nodes/sector)",
-        round _m4, (_avgRoadNodes toFixed 1)]] call ALIVE_fnc_dump;
-    [format ["  M5 Named-locations         : %1  (%2 names, %3/km^2)",
-        round _m5, _nameCount, (_nameDensity toFixed 2)]] call ALIVE_fnc_dump;
-    [format ["  Complexity                 : %1  (%2 data points, -%3)",
-        _complexityTier, _totalDataPoints, _complexityPenalty]] call ALIVE_fnc_dump;
-    [format ["  Runway                     : %1  (-%2)", _runwayLabel, _runwayPenalty]] call ALIVE_fnc_dump;
-    [format ["  Mil clusters               : %1  (%2 indexed, -%3)",
-        _milClustersTier, _totalMilClusters, _milClustersPenalty]] call ALIVE_fnc_dump;
-    [format ["  Road network               : %1  (M4=%2, -%3)",
-        _roadTier, round _m4, _roadPenalty]] call ALIVE_fnc_dump;
-    [format ["  Index version              : %1  (%2)", _versionLabel, _versionNote]] call ALIVE_fnc_dump;
-    [format ["  Re-index recommendation    : %1  (%2)",
-        if (_reindexYes) then { "Yes" } else { "No" },
-        _reindexReason]] call ALIVE_fnc_dump;
-    ["  ----------------------------------------------------------------------------"] call ALIVE_fnc_dump;
-    [format ["  Aggregate                  : %1  (%2)", round _aggregate, _tier]] call ALIVE_fnc_dump;
-    ["----------------------------------------------------------------------------"] call ALIVE_fnc_dump;
+    // A good index that needs no re-index is one line; the full breakdown is for a terrain that needs a look
+    if (_tier == "Good" && {!_reindexYes}) then {
+        ["ALiVE Index Viability %1: %2 (Good), %3 index v%4, no re-index needed", worldName, round _aggregate, _source, _versionLabel] call ALIVE_fnc_dump;
+    } else {
+        ["----------------------------------------------------------------------------"] call ALIVE_fnc_dump;
+        [format ["ALiVE Index Viability -- worldName=%1", worldName]] call ALIVE_fnc_dump;
+        [format ["  Source: %1", _source]] call ALIVE_fnc_dump;
+        [format ["  World size                 : %1 m  (%2 km^2)",
+            worldSize, (_mapAreaKm2 toFixed 1)]] call ALIVE_fnc_dump;
+        [format ["  M1 Sector coverage         : %1  (%2/%3 sectors)",
+            round _m1, _sectorCount, _expectedSectorCount]] call ALIVE_fnc_dump;
+        [format ["  M2 Best-places density     : %1  (avg %2 places/sector)",
+            round _m2, (_avgBestPlaces toFixed 1)]] call ALIVE_fnc_dump;
+        [format ["  M3 Flat-empty density      : %1  (avg %2 positions/sector)",
+            round _m3, (_avgFlatEmpty toFixed 1)]] call ALIVE_fnc_dump;
+        [format ["  M4 Road graph density      : %1  (avg %2 nodes/sector)",
+            round _m4, (_avgRoadNodes toFixed 1)]] call ALIVE_fnc_dump;
+        [format ["  M5 Named-locations         : %1  (%2 names, %3/km^2)",
+            round _m5, _nameCount, (_nameDensity toFixed 2)]] call ALIVE_fnc_dump;
+        [format ["  Complexity                 : %1  (%2 data points, -%3)",
+            _complexityTier, _totalDataPoints, _complexityPenalty]] call ALIVE_fnc_dump;
+        [format ["  Runway                     : %1  (-%2)", _runwayLabel, _runwayPenalty]] call ALIVE_fnc_dump;
+        [format ["  Mil clusters               : %1  (%2 indexed, -%3)",
+            _milClustersTier, _totalMilClusters, _milClustersPenalty]] call ALIVE_fnc_dump;
+        [format ["  Road network               : %1  (M4=%2, -%3)",
+            _roadTier, round _m4, _roadPenalty]] call ALIVE_fnc_dump;
+        [format ["  Index version              : %1  (%2)", _versionLabel, _versionNote]] call ALIVE_fnc_dump;
+        [format ["  Re-index recommendation    : %1  (%2)",
+            if (_reindexYes) then { "Yes" } else { "No" },
+            _reindexReason]] call ALIVE_fnc_dump;
+        ["  ----------------------------------------------------------------------------"] call ALIVE_fnc_dump;
+        [format ["  Aggregate                  : %1  (%2)", round _aggregate, _tier]] call ALIVE_fnc_dump;
+        ["----------------------------------------------------------------------------"] call ALIVE_fnc_dump;
+    };
 
     _aggregate
 };

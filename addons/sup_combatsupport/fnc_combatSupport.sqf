@@ -1632,7 +1632,6 @@ switch(_operation) do {
 
                         if (["ALiVE_mil_logistics"] call ALIVE_fnc_isModuleAvailable) then {
                             [] spawn ALIVE_fnc_resupplyWatchdog;
-                            ["CS - Resupply Watchdog spawned (live-scan mode)"] call ALiVE_fnc_dump;
                         } else {
                             ["CS WARNING: Military Logistics Simulation requires a Military Logistics module to be placed in the mission - watchdog not started."] call ALiVE_fnc_dump;
                         };

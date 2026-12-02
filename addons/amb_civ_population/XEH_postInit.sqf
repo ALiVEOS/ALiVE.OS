@@ -60,9 +60,7 @@ if (isServer) then {
 
 // Safety check: if ALiVE_advciv_enabled doesn't exist yet, exit gracefully
 // This can happen if XEH_postInit runs before the Civilian Population module initializes
-if (isNil "ALiVE_advciv_enabled") exitWith {
-    ["ALiVE Advanced Civilians - ALiVE_advciv_enabled not yet initialized, skipping postInit"] call ALIVE_fnc_dump;
-};
+if (isNil "ALiVE_advciv_enabled") exitWith {};
 
 ["ALiVE Advanced Civilians - postInit starting | ALiVE_advciv_enabled = %1", ALiVE_advciv_enabled] call ALIVE_fnc_dump;
 

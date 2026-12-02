@@ -686,13 +686,19 @@ switch (_operation) do {
         private _names = [];
         { _names pushBackUnique configName _x } forEach ("true" configClasses (configFile >> "CfgALiVELists"));
         { _names pushBackUnique configName _x } forEach ("true" configClasses (missionConfigFile >> "CfgALiVELists"));
+        // The lists the mod ships read the same on every server, so they share one line; a list the mission
+        // makes or changes is described in full
+        private _stock = [];
         {
             private _rules = ["get", _x] call ALIVE_fnc_lists;
             private _from = ["mod", "mission"] select (isClass (missionConfigFile >> "CfgALiVELists" >> _x));
-            ["ALiVE Lists: %1 (%2) - %3", _x, _from, ["describe", [_rules, true]] call ALIVE_fnc_lists] call ALiVE_fnc_dump;
+            if (_from == "mod") then { _stock pushBack _x } else {
+                ["ALiVE Lists: %1 (%2) - %3", _x, _from, ["describe", [_rules, true]] call ALIVE_fnc_lists] call ALiVE_fnc_dump;
+            };
             private _bad = _rules getOrDefault ["listMissing", []];
             if (_bad isNotEqualTo []) then { ["problem", format ["list %1 names %2, not in this game", _x, (_bad apply { _x select 0 }) joinString ", "]] call ALIVE_fnc_lists };
         } forEach _names;
+        if (_stock isNotEqualTo []) then { ["ALiVE Lists: %1 built in, as the mod ships them: %2", count _stock, _stock joinString ", "] call ALiVE_fnc_dump };
         _result = count _names;
     };
 };

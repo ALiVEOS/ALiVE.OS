@@ -33,9 +33,9 @@ if (!isNil "ALiVE_fnc_configFactionsRegister") then { [["mappings", "tables"]] c
 // instead of vanilla A3 fallbacks.
 // Timed apart, so a slow start can be put down to the data or to the faction inference
 private _staticInferStart = diag_tickTime;
-["staticData: data loaded, faction inference starting"] call ALiVE_fnc_dump;
 call ALiVE_fnc_inferFactionMappingsAll;
-["staticData: faction inference took %1 s", (diag_tickTime - _staticInferStart) toFixed 1] call ALiVE_fnc_dump;
+// only a slow one is worth a line
+if (diag_tickTime - _staticInferStart >= 1) then { ["staticData: faction inference took %1 s", (diag_tickTime - _staticInferStart) toFixed 1] call ALiVE_fnc_dump };
 
 #include "Maps.hpp"
 

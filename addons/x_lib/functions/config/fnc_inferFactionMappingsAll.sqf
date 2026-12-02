@@ -82,7 +82,7 @@ ALiVE_inferManFactions = _manFactions;
 ALiVE_inferManFactions = nil;
 
 [
-    "ALiVE faction inference (Phase 3c.1 redirect-only): scanned=%1 already_mapped=%2 inferred=%3 skipped(no_units / vanilla / bad_side)=%4",
+    "ALiVE factions: %1 checked, %2 already mapped, %3 given a stand-in faction, %4 left as they are (no units, vanilla or no side)",
     count _factions,
     _skippedAlreadyMapped,
     _inferredCount,
