@@ -406,7 +406,10 @@ switch (_op) do {
             private _named = _mps isNotEqualTo [];
             if (!_named) then { _mps = (entities "Module_F") select { _x call _isMP } };
             if (_mps isEqualTo []) exitWith {
-                ["ALiVE Logistics Hub: Build Hubs is At Field HQ at the module at %1, but the mission has no Military Placement module, so no hub is built at a Field HQ", _where] call ALiVE_fnc_dumpR;
+                // to the server log only when the module builds at HQs too: those still get their hubs, and a
+                // mission placing its HQs with Custom placement (no Field HQs) read it as an error (#1178)
+                private _msg = format ["ALiVE Logistics Hub: Build Hubs is At Field HQ at the module at %1, but the mission has no Military Placement module, so no hub is built at a Field HQ", _where];
+                if ("HQ" in _parts) then { [_msg] call ALiVE_fnc_dump } else { [_msg] call ALiVE_fnc_dumpR };
             };
             // a Field HQ is set out during Military Placement's start; wait for all of them to finish
             waitUntil { sleep 5; time - _t0 > 900 || {(_mps findIf { !(_x getVariable ["startupComplete", false]) }) < 0} };
