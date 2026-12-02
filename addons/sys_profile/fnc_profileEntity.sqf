@@ -2181,8 +2181,11 @@ switch(_operation) do {
             };
         };
         
+        // A dedicated server never has a map open, so the admin menu's Activate Profiles Debug drew no group
+        // markers there at all, only the vehicle ones, and a player hunting the last enemies of an objective saw
+        // none of them (#1178). There the markers are made anyway: they are global, for the players' maps.
         _result = [];
-        if (visibleMap || _forceRender) then {
+        if (visibleMap || {_forceRender} || {isDedicated}) then {
             private _markers = [];
             {
                 private _m = createMarker [_x get "id", _x get "position"];
