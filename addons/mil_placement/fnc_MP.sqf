@@ -517,6 +517,11 @@ switch(_operation) do {
     case "reserveOrphanCrewBehaviour": {
         _result = [_logic,_operation,_args,""] call ALIVE_fnc_OOsimpleOperation; if ((format ["%1", _result]) == "") then { _result = if (isNil "ALIVE_fnc_OPCOMPlacementDefault") then { DEFAULT_RESERVE_ORPHAN_CREW_BEHAVIOUR } else { [_logic, "reserveOrphanCrewBehaviour", DEFAULT_RESERVE_ORPHAN_CREW_BEHAVIOUR] call ALIVE_fnc_OPCOMPlacementDefault } };
     };
+    // Groups at Camps and Fieldworks (#1175): the most groups one random camp or fieldwork objective holds, its
+    // garrison included. Blank, the default, places them as at any other objective
+    case "smallObjectiveGroups": {
+        _result = [_logic,_operation,_args,""] call ALIVE_fnc_OOsimpleOperation;
+    };
     // Return the random camps. Eden stores a number since the setting became a typed number
     // (#1083), and text in missions saved before it; both are settled on the text the default is,
     // or the accessor swaps a number for "0" and no camps are placed.
@@ -793,6 +798,8 @@ switch(_operation) do {
                     // drop a cluster somebody had deliberately given a negative one.
                     PROFILE_SCOPE(MPCAMPCOPY, "ALiVE MP startup: camp cluster copying")
                     _landClusters = [_landClusters, 0, -999999] call ALIVE_fnc_copyClusters;
+                    // marked for the Groups at Camps and Fieldworks cap (#1175)
+                    { [_x, "smallObjective", true] call ALIVE_fnc_hashSet } forEach _landClusters;
                     PROFILE_SCOPE_END(MPCAMPCOPY)
                     PROFILE_SCOPE_END(MPCAMPFILTER)
                 };
@@ -909,6 +916,7 @@ switch(_operation) do {
                         private _fwRoom = (ceil ((count _clusters) * _fwShare / 100)) max 1;
                         if (count _fwClusters > _fwRoom) then { _fwClusters resize _fwRoom };
                         ["MP %1 - Fieldworks added %2 objectives, up to %3 percent of %4", _faction, count _fwClusters, _fwShare, count _clusters] call ALiVE_fnc_dump;
+                        { [_x, "smallObjective", true] call ALIVE_fnc_hashSet } forEach _fwClusters;   // the camp cap (#1175)
                         _clusters = _clusters + _fwClusters;
                     };
                 };
@@ -2653,6 +2661,39 @@ switch(_operation) do {
             private _groupsLeftOver = _groupCount - (_groupPerCluster * _clusterCount);
             _totalCount = 0;
 
+            // Groups at camps and fieldworks (Spicy, #1175): a random camp or a fieldwork objective took the same share of
+            // the force and the same garrison as a town or a base, so a small camp could hold four groups or more. Typed,
+            // the setting caps every group placed at one, its garrison included; the groups it holds back go to the module's
+            // other objectives. Blank (the default, and every older mission) leaves the shares as they were.
+            private _smallCap = -1;
+            private _smallTyped = format ["%1", [_logic, "smallObjectiveGroups"] call MAINCLASS];
+            if (_smallTyped != "") then { _smallCap = (round parseNumber _smallTyped) max 0 };
+            private _shareOf = [];
+            for "_i" from 0 to _clusterCount - 1 do { _shareOf pushBack (_groupPerCluster + ([0, 1] select (_i < _groupsLeftOver))) };
+            if (_smallCap >= 0) then {
+                private _small = _clusters apply { [_x, "smallObjective", false] call ALiVE_fnc_hashGet };
+                private _others = [];
+                private _spare = 0;
+                {
+                    if (_x) then {
+                        private _room = (_smallCap - (_guardProbabilityCount min _smallCap)) max 0;
+                        if ((_shareOf select _forEachIndex) > _room) then { _spare = _spare + (_shareOf select _forEachIndex) - _room; _shareOf set [_forEachIndex, _room] };
+                    } else { _others pushBack _forEachIndex };
+                } forEach _small;
+                private _held = _spare;
+                if (_others isNotEqualTo []) then {
+                    // to the objectives holding the fewest first, so the spare evens out
+                    while { _spare > 0 } do {
+                        private _least = _others select 0;
+                        { if ((_shareOf select _x) < (_shareOf select _least)) then { _least = _x } } forEach _others;
+                        _shareOf set [_least, (_shareOf select _least) + 1];
+                        _spare = _spare - 1;
+                    };
+                };
+                ["MP %1 - Groups at camps and fieldworks capped at %2: %3 of %4 objectives are camps or fieldworks, %5 groups held back from them%6", _faction, _smallCap, {_x} count _small, _clusterCount, _held,
+                    if (_spare > 0) then { format [", %1 not placed as no other objective can take them", _spare] } else { ", placed at the other objectives" }] call ALiVE_fnc_dump;
+            };
+
             // Each objective takes the next run of the list, and the list is vehicles, then infantry, then air, so the first
             // objectives got every vehicle group and the rest infantry only (A. Ares on Discord, 27 Oct). Dealt instead as
             // cards round a table: objective 1 takes groups 1, N+1, 2N+1..., objective 2 takes 2, N+2..., the same number
@@ -2663,8 +2704,23 @@ switch(_operation) do {
             };
             if (_clusterCount > 1 && {_groupCount > _clusterCount}) then {
                 private _dealt = [];
-                for "_c" from 0 to _clusterCount - 1 do {
-                    for "_i" from _c to _groupCount - 1 step _clusterCount do { _dealt pushBack _i };
+                if (_smallCap < 0) then {
+                    for "_c" from 0 to _clusterCount - 1 do {
+                        for "_i" from _c to _groupCount - 1 step _clusterCount do { _dealt pushBack _i };
+                    };
+                } else {
+                    // the same round of the table, passing over an objective once it holds its share (#1175)
+                    private _hands = _shareOf apply { [] };
+                    private _c = -1;
+                    for "_i" from 0 to _groupCount - 1 do {
+                        private _turns = 0;
+                        _c = (_c + 1) mod _clusterCount;
+                        while { _turns < _clusterCount && {count (_hands select _c) >= (_shareOf select _c)} } do { _c = (_c + 1) mod _clusterCount; _turns = _turns + 1 };
+                        if (_turns < _clusterCount) then { (_hands select _c) pushBack _i };
+                    };
+                    { _dealt append _x } forEach _hands;
+                    // groups no objective can take (every one a full camp) go last, past the shares, and are not placed
+                    for "_i" from 0 to _groupCount - 1 do { if !(_i in _dealt) then { _dealt pushBack _i } };
                 };
                 _groups = _dealt apply { _groups select _x };
                 _groupKinds = _dealt apply { _groupKinds select _x };
@@ -2888,6 +2944,8 @@ switch(_operation) do {
                     // so we need the cluster reference under a stable name
                     // for tagging profiles back to it.
                     private _cluster = _x;
+                    // a camp or fieldwork under the cap holds no more garrison groups than it allows (#1175)
+                    private _guardProbabilityCount = if (_smallCap >= 0 && {[_cluster, "smallObjective", false] call ALiVE_fnc_hashGet}) then { _guardProbabilityCount min _smallCap } else { _guardProbabilityCount };
 
                     _center = [_x, "center"] call ALIVE_fnc_hashGet;
                     _size = [_x, "size"] call ALIVE_fnc_hashGet;
@@ -3037,13 +3095,13 @@ switch(_operation) do {
                      };
                     };
 
-                    // Add profiles
-                    if(_totalCount < _groupCount) then {
+                    // Add profiles (a camp or fieldwork already at its cap takes none, #1175)
+                    if(_totalCount < _groupCount && {(_shareOf select _forEachIndex) > 0}) then {
 
                         // If there are several profiles per cluster place several profiles
-                        if(_groupPerCluster > 0) then {
+                        if(_groupPerCluster > 0 || {(_shareOf select _forEachIndex) > 1}) then {
 
-                            private _groupsHere = _groupPerCluster + ([0, 1] select (_forEachIndex < _groupsLeftOver));
+                            private _groupsHere = _shareOf select _forEachIndex;
                             for "_i" from 0 to _groupsHere -1 do {
                                 private ["_command","_radius","_position","_garrisonPos"];
 

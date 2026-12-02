@@ -1190,6 +1190,24 @@
     <Portuguese>Proporção dos homens de cada grupo de guarnição que patrulham entre os edifícios próximos em vez de manter uma posição; a infantaria de reserva que desperta durante o jogo e os guardas do QG de um módulo obj. mil. têm no máximo um homem patrulhando. Valores mais altos geram mais atividade visível mas aumentam a carga de CPU. Também rege toda guarnição posicionada sem um módulo próprio: as que o comandante ordena durante o jogo, guardas insurgentes e de base aérea, os guardas que uma tarefa gera com seu acampamento, guarnições da Logística Militar e guardas do posicionamento SPE. Se os módulos de posicionamento militar (obj. mil. e obj. personalizado) definirem valores diferentes, o menor vale para essas guarnições, e Nenhum mantém todas em seus postos.</Portuguese>
     <Russian>Доля бойцов в каждой гарнизонной группе, которые патрулируют между ближайшими зданиями, а не удерживают позицию; у резервной пехоты, пробуждающейся во время игры, и у охраны штаба модуля воен. объектов патрулирует не больше одного бойца. Более высокие значения создают больше видимой активности, но увеличивают нагрузку на CPU. Также действует на все гарнизоны, размещённые без собственного модуля: приказанные командиром во время игры, охрану повстанцев и авиабаз, охрану, которую задание создаёт вместе со своим лагерем, гарнизоны военной логистики и охрану размещения SPE. Если модули военного размещения (воен. объекты и польз. объекты) задают разные значения, для этих гарнизонов действует наименьшее, а "Нет" держит их всех на постах.</Russian>
 </Key>
+<Key ID="STR_ALIVE_MP_SMALL_OBJECTIVE_GROUPS">
+    <English>Groups at Camps and Fieldworks:</English>
+    <Chinese>營地與野戰工事的群組數：</Chinese>
+    <Chinesesimp>营地与野战工事的群组数：</Chinesesimp>
+    <Spanish>Grupos en campamentos y fortificaciones:</Spanish>
+    <French>Groupes aux camps et fortifications :</French>
+    <Portuguese>Grupos em acampamentos e fortificações:</Portuguese>
+    <Russian>Групп в лагерях и полевых укреплениях:</Russian>
+</Key>
+<Key ID="STR_ALIVE_MP_SMALL_OBJECTIVE_GROUPS_COMMENT">
+    <English>The most groups placed at one random camp or fieldwork objective, its garrisoned infantry included, for example 2. The groups a camp would have had beyond that go to this module's other objectives. Leave it empty (the default) to place them as at any other objective.</English>
+    <Chinese>單一隨機營地或野戰工事目標最多放置的群組數，包含駐防步兵，例如 2。營地超出此數的群組會改放到此模組的其他目標。留空（預設）則與其他目標相同。</Chinese>
+    <Chinesesimp>单个随机营地或野战工事目标最多放置的群组数，包含驻防步兵，例如 2。营地超出此数的群组会改放到此模块的其他目标。留空（默认）则与其他目标相同。</Chinesesimp>
+    <Spanish>El máximo de grupos colocados en un campamento aleatorio o un objetivo de fortificaciones, incluida su infantería de guarnición, por ejemplo 2. Los grupos que excedan ese número van a los demás objetivos de este módulo. Déjalo vacío (por defecto) para colocarlos como en cualquier otro objetivo.</Spanish>
+    <French>Le nombre maximal de groupes placés sur un camp aléatoire ou un objectif de fortifications, infanterie de garnison comprise, par exemple 2. Les groupes au-delà vont aux autres objectifs de ce module. Laissez vide (par défaut) pour les placer comme sur tout autre objectif.</French>
+    <Portuguese>O máximo de grupos colocados num acampamento aleatório ou objetivo de fortificações, incluindo a infantaria de guarnição, por exemplo 2. Os grupos além disso vão para os outros objetivos deste módulo. Deixe vazio (padrão) para colocá-los como em qualquer outro objetivo.</Portuguese>
+    <Russian>Наибольшее число групп на одном случайном лагере или объекте с полевыми укреплениями, включая гарнизонную пехоту, например 2. Группы сверх этого уходят на другие объекты этого модуля. Оставьте пустым (по умолчанию), чтобы размещать их как на любом другом объекте.</Russian>
+</Key>
 <Key ID="STR_ALIVE_MP_AMBIENT_GUARD_COUNT">
     <English>Garrisoned Infantry Groups, exact:</English>
 </Key>

@@ -397,6 +397,8 @@ class CfgVehicles {
                                 typeName = "NUMBER";
                         };
                         class campSource : Combo { property = "ALiVE_mil_placement_campSource"; displayName = "$STR_ALIVE_MP_CAMP_SOURCE"; tooltip = "$STR_ALIVE_MP_CAMP_SOURCE_COMMENT"; defaultValue = """all"""; class Values { class All{name="$STR_ALIVE_MP_CAMP_SOURCE_ALL";value="all";default=1;}; class Mission{name="$STR_ALIVE_MP_CAMP_SOURCE_MISSION";value="mission";}; }; ALiVE_showWhenAny[] = {{"randomcamps", ">", 0}}; };
+                        // the most groups at one random camp or fieldwork objective, its garrison included (#1175); blank = as any objective
+                        class smallObjectiveGroups : Edit { property = "ALiVE_mil_placement_smallObjectiveGroups"; displayName = "$STR_ALIVE_MP_SMALL_OBJECTIVE_GROUPS"; tooltip = "$STR_ALIVE_MP_SMALL_OBJECTIVE_GROUPS_COMMENT"; defaultValue = """"""; };
 
                         // ---- Custom support classes --------------------------------------
                         class HDR_CUSTOM : ALiVE_ModuleSubTitle { property = "ALiVE_mil_placement_HDR_CUSTOM"; displayName = "CUSTOM SUPPORT CLASSES"; };
