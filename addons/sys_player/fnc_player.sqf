@@ -731,6 +731,21 @@ switch(_operation) do {
                         };
                     };
 
+                    // A pass from the admin menu (#1181): the next player back in a class other than their saved one
+                    // keeps their save, as Allow Different Class would let them, and the pass is then spent. It lapses
+                    // unused after the time the admin gave it. The save takes the class they came back as, before
+                    // anything reads it, so every check below and the client's (checkPlayer) sees a match. A mark sent
+                    // to the client separately could arrive after the restore and turn them away anyway.
+                    if (isMultiplayer && {serverTime < (_logic getVariable ["diffClassPassUntil", -1])} && {[GVAR(player_data), _key] call CBA_fnc_hashHasKey}) then {
+                        private _rec = [GVAR(player_data), _key] call ALIVE_fnc_hashGet;
+                        private _savedClass = [_rec, "class", typeOf _unit] call ALIVE_fnc_hashGet;
+                        if (_savedClass isEqualType "" && {_savedClass != typeOf _unit} && {!(_logic getVariable ["allowDiffClass", false])}) then {
+                            _logic setVariable ["diffClassPassUntil", -1, true];
+                            [_rec, "class", typeOf _unit] call ALIVE_fnc_hashSet;
+                            ["SYS_PLAYER - %1 rejoined as %2 (saved as %3) on the admin's one-time pass, which is now used", name _unit, typeOf _unit, _savedClass] call ALiVE_fnc_dump;
+                        };
+                    };
+
                     // The AI of the player's group are numbered by their place in it the first time they are seen, so a
                     // save can name each one and a load find it again: the same mission lines them up the same way
                     // every time.

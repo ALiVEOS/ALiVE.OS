@@ -126,6 +126,33 @@ if (_menuName == "playerAdmin") then {
                      (MOD(sys_player) getVariable ["allowDiffClass",false]),
                     (call ALIVE_fnc_isServerAdmin && ( (MOD(sys_player) getVariable ["allowDiffClass", false])))
                 ],
+                // One player, once (AshTray, #1181): the next player who rejoins in a class other than their saved one
+                // keeps their save, and the pass is used up. Unused, it lapses after 15 minutes. Only while the
+                // different class rejoin above is off, as with it on everyone already gets through
+                ["Let the next player rejoin as a different class",
+                    {
+                        MOD(sys_player) setVariable ["diffClassPassUntil", serverTime + 900, true];
+                        hint "The next player who rejoins in a different class keeps their save. The pass is used up then, or lapses unused in 15 minutes.";
+                    },
+                    "",
+                    "Lets one player swap to another slot and keep their save. Used up by the first player who rejoins in a different class, or lapses after 15 minutes.",
+                    "",
+                    -1,
+                    true,
+                    (call ALIVE_fnc_isServerAdmin && {!(MOD(sys_player) getVariable ["allowDiffClass", false])} && {serverTime >= (MOD(sys_player) getVariable ["diffClassPassUntil", -1])})
+                ],
+                ["Cancel the different class pass",
+                    {
+                        MOD(sys_player) setVariable ["diffClassPassUntil", -1, true];
+                        hint "The different class pass is cancelled.";
+                    },
+                    "",
+                    "Withdraws the pass before anyone uses it.",
+                    "",
+                    -1,
+                    true,
+                    (call ALIVE_fnc_isServerAdmin && {!(MOD(sys_player) getVariable ["allowDiffClass", false])} && {serverTime < (MOD(sys_player) getVariable ["diffClassPassUntil", -1])})
+                ],
 
                 [localize "STR_ALIVE_player_allowManualSave_ENABLE",
                     { MOD(sys_player) setVariable ["allowManualSave", true, true]; },
