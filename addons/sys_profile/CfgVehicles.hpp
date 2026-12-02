@@ -74,6 +74,8 @@ class CfgVehicles {
                             expression = "_this setVariable ['killBoxMarkers', _value, true];";
                             defaultValue = "false";
                     };
+                    // who may make a kill box (#1176): blank = anyone
+                    class killBoxUsers : Edit { property = "ALiVE_sys_profile_killBoxUsers"; displayName = "$STR_ALIVE_PROFILE_SYSTEM_KILLBOX_USERS"; tooltip = "$STR_ALIVE_PROFILE_SYSTEM_KILLBOX_USERS_COMMENT"; expression = "_this setVariable ['killBoxUsers', _value, true];"; defaultValue = """"""; ALiVE_showWhen[] = {{"killBoxMarkers", "is", "true"}}; };
                     class spawnRadiusUAV : Edit { property = "ALiVE_sys_profile_spawnRadiusUAV"; displayName = "$STR_ALIVE_PROFILE_SYSTEM_SPAWN_UAV_RADIUS"; tooltip = "$STR_ALIVE_PROFILE_SYSTEM_SPAWN_UAV_RADIUS_COMMENT"; expression = "_this setVariable ['spawnRadiusUAV', _value, true];"; defaultValue = """-1"""; };
                     class SPACER_AIR_COMBAT : ALiVE_ModuleSubTitle { property = "ALiVE_sys_profile_SPACER_AIR_COMBAT"; displayName = " "; };
                     class airCombatSpawning

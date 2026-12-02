@@ -17,7 +17,9 @@ kill box is a game logic in ALiVE_SpawnSources carrying its radius as
 ALiVE_spawnSourceRadius, which the activator reads.
 
 Parameters:
-None
+String - who may make one (#1176): blank for anyone; else "admin" (the logged-in admin, or the host)
+         and/or players' Steam IDs, separated by commas or spaces. A marker the mission itself makes
+         always counts.
 
 Returns:
 Nothing
@@ -27,6 +29,13 @@ Jman
 ---------------------------------------------------------------------------- */
 
 if (!isServer) exitWith {};
+
+params [["_allowedText", "", [""]]];
+// Who may make a kill box (Spicy, #1176): the words in the setting, lower case. Empty lets everyone, as before.
+private _allowed = ((toLower _allowedText) splitString ", ;") select { _x != "" };
+private _anyone = _allowed isEqualTo [];
+private _admins = "admin" in _allowed;
+private _told = createHashMap; // markers already reported as not allowed
 
 // Biggest radius a marker may ask for: the box spawns everything inside it.
 #define KILLBOX_MAX_RADIUS 5000
@@ -41,12 +50,31 @@ private _group = grpNull;
 
 while {true} do {
     private _wanted = createHashMap;
+    // A marker a player draws is named "_USER_DEFINED #<their machine's id>/...", so its maker is the player on that
+    // machine. One the mission makes has no such name and always counts.
+    private _byOwner = createHashMap;
+    if (!_anyone) then { { _byOwner set [owner _x, _x] } forEach (allPlayers - entities "HeadlessClient_F") };
+    private _mayMake = {
+        params ["_marker"];
+        if (_anyone || {_marker find "_USER_DEFINED #" != 0}) exitWith { true };
+        private _id = parseNumber ((_marker select [15]) splitString "/" param [0, "-1"]);
+        private _maker = _byOwner getOrDefault [_id, objNull];
+        if (isNull _maker) exitWith { false };
+        (getPlayerUID _maker) in _allowed || {_admins && {(admin _id) == 2 || {_id == 2 && {hasInterface}}}}
+    };
     {
         private _text = toLower (markerText _x);
         private _rest = switch (true) do {
             case (_text find "killbox" == 0): { _text select [7] };
             case (_text find "kill box" == 0): { _text select [8] };
             default { nil };
+        };
+        if (!isNil "_rest" && {!([_x] call _mayMake)}) then {
+            if !(_x in _told) then {
+                _told set [_x, true];
+                ["ALiVE kill box marker %1 ignored: Kill Box Markers by allows only %2", _x, _allowedText] call ALiVE_fnc_dump;
+            };
+            _rest = nil;
         };
         if (!isNil "_rest") then {
             // The first number in the text. "2km", or anything under 100, is kilometres, so a

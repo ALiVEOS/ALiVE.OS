@@ -432,7 +432,7 @@ if(isServer) then {
 
     // Kill Box Markers (#541): a map marker named KILLBOX keeps the AI around it spawned.
     if ([_logic getVariable ["killBoxMarkers", false], false] call _asBool) then {
-        [] spawn ALiVE_fnc_profileKillBoxes;
+        [_logic getVariable ["killBoxUsers", ""]] spawn ALiVE_fnc_profileKillBoxes;
     };
 
 };
