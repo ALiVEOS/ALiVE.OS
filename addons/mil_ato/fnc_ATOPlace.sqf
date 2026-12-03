@@ -1141,6 +1141,33 @@ switch(_operation) do {
         private _baseL = [_logic, "base", []] call ALIVE_fnc_hashGet;
         private _refDebug = _baseL isEqualType [] && {count _baseL > 2} && {([_baseL, "debug", false] call ALIVE_fnc_hashGet) isEqualTo true};
         private _refTally = createHashMap;
+        // Debug on, once per start: armed aircraft inside this commander's airspace that belong to a faction it does not
+        // command. They never reach the list above, so without this a mission maker who places a mod aircraft under the
+        // mod's own faction gets no word at all about why it is left alone.
+        if (_refDebug && {!([_logic, "foreignAirSaid", false] call ALIVE_fnc_hashGet)} && {!isNil "ALIVE_profileHandler"}) then {
+            [_logic, "foreignAirSaid", true] call ALIVE_fnc_hashSet;
+            private _mine = _factions apply { toLower _x };
+            private _zonesF = if (_airspace isEqualTo "") then { _airspaces } else { [_airspace] };
+            private _vehIds = [[ALIVE_profileHandler, "profilesByType", []] call ALIVE_fnc_hashGet, "vehicle", []] call ALIVE_fnc_hashGet;
+            if !(_vehIds isEqualType []) then { _vehIds = [] };
+            {
+                private _p = [_x] call _fnc_profile;
+                if !(_p isEqualTo []) then {
+                    private _fac = [_p, "faction", ""] call ALIVE_fnc_hashGet;
+                    private _cls = [_p, "vehicleClass", ""] call ALIVE_fnc_hashGet;
+                    private _pos = [_p, "position", []] call ALIVE_fnc_hashGet;
+                    if (_fac isEqualType "" && {_cls isEqualType ""} && {_pos isEqualType []} && {count _pos >= 2}
+                        && {(toLower ([_p, "objectType", ""] call ALIVE_fnc_hashGet)) in ["helicopter", "plane"]}
+                        && {!(toLower _fac in _mine)} && {[_cls] call ALiVE_fnc_isArmed}) then {
+                        private _zi = _zonesF findIf { _pos inArea _x };
+                        if (_zonesF isEqualTo [] || {_zi > -1}) then {
+                            ["ALIVE_fnc_ATOPlace - %1 at %2 is faction %3, not one of %4, so it's ignored", _cls,
+                                if (_zi < 0) then { mapGridPosition _pos } else { _zonesF select _zi }, _fac, _factions] call ALiVE_fnc_dump;
+                        };
+                    };
+                };
+            } forEach _vehIds;
+        };
         private _ready = [];
         private _seen = [];
         {
