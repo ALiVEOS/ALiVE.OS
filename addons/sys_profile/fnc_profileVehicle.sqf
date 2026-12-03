@@ -1195,6 +1195,37 @@ switch (_operation) do {
             // getin event handler
             _vehicle addEventHandler ["getIn", ALIVE_fnc_profileGetInEventHandler];
 
+            // a land vehicle lost in water (sunk, or stuck in it unable to move) is let go, or its crew keep
+            // swimming back to it (#1179): one shared watch on this machine checks every spawned land vehicle every
+            // 10 s, see "isLost" and "handleLost". A vehicle leaves the watch when it dies, despawns or is let go.
+            if (_vehicle isKindOf "LandVehicle" && {!(_vehicle isKindOf "StaticWeapon")}) then {
+                if (isNil "ALiVE_lostWatch") then { ALiVE_lostWatch = [] };
+                ALiVE_lostWatch pushBack [_logic, _vehicle];
+                if (isNil "ALiVE_lostWatchLoop" || {scriptDone ALiVE_lostWatchLoop}) then {
+                    ALiVE_lostWatchLoop = [] spawn {
+                        // it runs for the rest of the mission: an empty pass costs nothing
+                        while { true } do {
+                            sleep 10;
+                            private _list = ALiVE_lostWatch select [0];   // a shallow copy: the entries stay the live profiles
+                            private _n = count _list;
+                            private _keep = [];
+                            {
+                                _x params ["_profile", "_vehicle"];
+                                if (alive _vehicle && {_profile select 2 select 1} && {(_profile select 2 select 10) isEqualTo _vehicle}) then {
+                                    if ([_profile, "isLost", true] call MAINCLASS) then {
+                                        [_profile, "handleLost"] call MAINCLASS;
+                                    } else {
+                                        _keep pushBack _x;
+                                    };
+                                };
+                            } forEach _list;
+                            // vehicles spawned while this pass ran are kept too
+                            ALiVE_lostWatch = _keep + (ALiVE_lostWatch select [_n]);
+                        };
+                    };
+                };
+            };
+
             // getOut event handler: stamp the profile with the tickTime of the
             // last time a player was aboard. Combined with the despawn-path
             // crew scan, this gives us a configurable grace period
@@ -1501,6 +1532,46 @@ switch (_operation) do {
 
             };
         };
+    };
+
+    case "isLost": {
+
+        // a spawned land vehicle in water that can't move, or sunk (more than 1.5 m under the surface, not an
+        // amphibious one) and still there 10 s later. _args true: the 10 s watch in "spawn", which counts the
+        // sunk checks; anything else only reads them (the spawn-time check before a crew is put back in)
+
+        private _vehicle = _logic select 2 select 10;   //[_logic,"vehicle"] call ALIVE_fnc_hashGet;
+        _result = false;
+        if (_vehicle isEqualType objNull && {alive _vehicle} && {_vehicle isKindOf "LandVehicle"} && {surfaceIsWater (getPosASL _vehicle)}) then {
+            private _sunk = getNumber (configOf _vehicle >> "canFloat") == 0 && {((getPosASLW _vehicle) select 2) < -1.5} && {abs (speed _vehicle) < 1};
+            private _checks = _vehicle getVariable ["ALiVE_sunkChecks", 0];
+            if (_args isEqualTo true) then {
+                _checks = [0, _checks + 1] select _sunk;
+                _vehicle setVariable ["ALiVE_sunkChecks", _checks];
+            };
+            _result = !canMove _vehicle || {_checks >= 2};
+        };
+
+    };
+
+    case "handleLost": {
+
+        // the crew leave the vehicle for good and carry on on foot: the assignments go (ALIVE_fnc_vehicleDismount
+        // unassigns them and orders them out) and the vehicle's profile with them, so it is never spawned again with
+        // a crew put back in. The hull stays where it is, as a wreck would.
+
+        private _vehicle = _logic select 2 select 10;   //[_logic,"vehicle"] call ALIVE_fnc_hashGet;
+        private _profileID = _logic select 2 select 4;  //[_logic,"profileID"] call ALIVE_fnc_hashGet;
+        ["ALiVE Profiles: vehicle %1 (%2) is lost in water at %3, its crew go on foot", _profileID, typeOf _vehicle, mapGridPosition _vehicle] call ALIVE_fnc_dump;
+
+        private _groups = [];
+        { if !(isNull group _x) then { _groups pushBackUnique (group _x) } } forEach (crew _vehicle);
+        [_logic] call ALIVE_fnc_removeProfileVehicleAssignments;
+        { [_x, _vehicle] remoteExecCall ["leaveVehicle", leader _x] } forEach _groups;
+
+        _vehicle setVariable ["profileID", ""];
+        [ALIVE_profileHandler,"unregisterProfile", _logic] call ALIVE_fnc_profileHandler;
+
     };
 
     case "handleDeath": {

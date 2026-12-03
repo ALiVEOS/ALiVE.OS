@@ -54,10 +54,13 @@ if (_profileType == "vehicle") then {
             } else {
                 private _units = _entityProfile select 2 select 21; //[_entityProfile,"units"] call ALIVE_fnc_hashGet;
                 private _unitAssignments = [_vehicleAssignment, _units] call ALIVE_fnc_profileVehicleAssignmentIndexesToUnits;
-                if (_orderGetIn) then {
-                    [_unitAssignments, _vehicle] call ALIVE_fnc_vehicleMount;
-                } else {
-                    [_unitAssignments, _vehicle] call ALIVE_fnc_vehicleMoveIn;
+                // not back into a vehicle lost in water (#1179): its 10 s watch lets the crew go
+                if !([_profile, "isLost"] call ALIVE_fnc_profileVehicle) then {
+                    if (_orderGetIn) then {
+                        [_unitAssignments, _vehicle] call ALIVE_fnc_vehicleMount;
+                    } else {
+                        [_unitAssignments, _vehicle] call ALIVE_fnc_vehicleMoveIn;
+                    };
                 };
             };
         } else {
@@ -80,10 +83,13 @@ if (_profileType == "vehicle") then {
             } else {
                 private _vehicle = _vehicleProfile select 2 select 10; //[_vehicleProfile,"vehicle"] call ALIVE_fnc_hashGet;
                 private _unitAssignments = [_vehicleAssignment, _units] call ALIVE_fnc_profileVehicleAssignmentIndexesToUnits;
-                if (_orderGetIn) then {
-                    [_unitAssignments, _vehicle] call ALIVE_fnc_vehicleMount;
-                } else {
-                    [_unitAssignments, _vehicle] call ALIVE_fnc_vehicleMoveIn;
+                // not back into a vehicle lost in water (#1179): its 10 s watch lets the crew go
+                if !([_vehicleProfile, "isLost"] call ALIVE_fnc_profileVehicle) then {
+                    if (_orderGetIn) then {
+                        [_unitAssignments, _vehicle] call ALIVE_fnc_vehicleMount;
+                    } else {
+                        [_unitAssignments, _vehicle] call ALIVE_fnc_vehicleMoveIn;
+                    };
                 };
             };
         } else {
