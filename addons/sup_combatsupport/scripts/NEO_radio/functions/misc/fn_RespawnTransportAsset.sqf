@@ -60,9 +60,13 @@ switch ((getNumber(configfile >> "CfgVehicles" >> _type >> "side"))) do {
     NEO_radioLogic setVariable [format["NEO_radioTrasportArray_%1", _sideIn], _sideArray, true];
 } foreach _sides;
 
+// the War Room's live feed (Statistics): the asset was lost; Exhausted follows if it has no respawns left
+if (!isNil "ALIVE_sys_statistics_fnc_feedEvent") then { [["Event","SupportAsset"], ["what","Destroyed"], ["support","Transport"], ["callsign",_callsign], ["side",[str _side, _side] select (_side isEqualType "")]] call ALIVE_sys_statistics_fnc_feedEvent };
+
 //Exit if limit is reached
 if ((["TRANS", _callsign, "TRANS_RESPAWN_LIMIT"] call NEO_fnc_respawnLeft) == 0) exitwith {
     _replen = ["STR_ALIVE_CS_MSG_OUT_OF_TRANSPORT"];
+    if (!isNil "ALIVE_sys_statistics_fnc_feedEvent") then { [["Event","SupportAsset"], ["what","Exhausted"], ["support","Transport"], ["callsign",_callsign], ["side",[str _side, _side] select (_side isEqualType "")]] call ALIVE_sys_statistics_fnc_feedEvent };
     [[player,_replen,"side",_side],"NEO_fnc_messageBroadcast",true,false] spawn BIS_fnc_MP;
 };
 
@@ -75,6 +79,7 @@ private _outOfAssets = false;
 isNil { _outOfAssets = !(["TRANS", _callsign, "TRANS_RESPAWN_LIMIT"] call NEO_fnc_respawnTake) };
 if (_outOfAssets) exitwith {
     _replen = ["STR_ALIVE_CS_MSG_OUT_OF_TRANSPORT"];
+    if (!isNil "ALIVE_sys_statistics_fnc_feedEvent") then { [["Event","SupportAsset"], ["what","Exhausted"], ["support","Transport"], ["callsign",_callsign], ["side",[str _side, _side] select (_side isEqualType "")]] call ALIVE_sys_statistics_fnc_feedEvent };
     [[player,_replen,"side",_side],"NEO_fnc_messageBroadcast",true,false] spawn BIS_fnc_MP;
 };
 
@@ -238,6 +243,7 @@ private _audio = NEO_radioLogic getvariable ["combatsupport_audio",true];
 //Start FSM
 private _transportfsm = "\x\alive\addons\sup_combatSupport\scripts\NEO_radio\fsms\transport.fsm";
 private _fsmHandle = [_veh, _grp, _callsign, _homePos, _dir,_height,_type, _respawn,_code,_audio,_slingloading] execFSM _transportfsm;
+if (!isNil "ALIVE_sys_statistics_fnc_feedEvent") then { [["Event","SupportAsset"], ["what","Respawned"], ["support","Transport"], ["callsign",_callsign], ["side",[str _side, _side] select (_side isEqualType "")]] call ALIVE_sys_statistics_fnc_feedEvent };
 
 //Register to all friendly side-lists
 {

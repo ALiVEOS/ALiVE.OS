@@ -19,12 +19,14 @@ private _say = { [[player, _this, "side", _side], "NEO_fnc_messageBroadcast", tr
     NEO_radioLogic setVariable [format ["NEO_radioGroundArray_%1", _x], _list, true];
 } forEach [WEST, EAST, RESISTANCE, CIVILIAN];
 
-if ((["GROUND", _callsign, "GROUND_RESPAWN_LIMIT"] call NEO_fnc_respawnLeft) == 0) exitWith { ["STR_ALIVE_CS_MSG_OUT_OF_GROUND"] call _say };
+// the War Room's live feed (Statistics): the asset was lost; Exhausted follows if it has no respawns left
+if (!isNil "ALIVE_sys_statistics_fnc_feedEvent") then { [["Event","SupportAsset"], ["what","Destroyed"], ["support","Ground"], ["callsign",_callsign], ["side",[str _side, _side] select (_side isEqualType "")]] call ALIVE_sys_statistics_fnc_feedEvent };
+if ((["GROUND", _callsign, "GROUND_RESPAWN_LIMIT"] call NEO_fnc_respawnLeft) == 0) exitWith { ["STR_ALIVE_CS_MSG_OUT_OF_GROUND"] call _say; if (!isNil "ALIVE_sys_statistics_fnc_feedEvent") then { [["Event","SupportAsset"], ["what","Exhausted"], ["support","Ground"], ["callsign",_callsign], ["side",[str _side, _side] select (_side isEqualType "")]] call ALIVE_sys_statistics_fnc_feedEvent }; };
 
 sleep (["GROUND", _callsign, _respawn] call NEO_fnc_respawnTime);
 private _out = false;
 isNil { _out = !(["GROUND", _callsign, "GROUND_RESPAWN_LIMIT"] call NEO_fnc_respawnTake) };
-if (_out) exitWith { ["STR_ALIVE_CS_MSG_OUT_OF_GROUND"] call _say };
+if (_out) exitWith { ["STR_ALIVE_CS_MSG_OUT_OF_GROUND"] call _say; if (!isNil "ALIVE_sys_statistics_fnc_feedEvent") then { [["Event","SupportAsset"], ["what","Exhausted"], ["support","Ground"], ["callsign",_callsign], ["side",[str _side, _side] select (_side isEqualType "")]] call ALIVE_sys_statistics_fnc_feedEvent }; };
 
 // a supply truck still working on it: let it finish or give up first
 private _t = time;
@@ -50,3 +52,4 @@ if (_keep) then {
 
 [_type, _pos, _dir, _callsign, _code, _settings] call NEO_fnc_groundSpawn;
 ["STR_ALIVE_CS_MSG_BACK_ON_STATION", _callsign] call _say;
+if (!isNil "ALIVE_sys_statistics_fnc_feedEvent") then { [["Event","SupportAsset"], ["what","Respawned"], ["support","Ground"], ["callsign",_callsign], ["side",[str _side, _side] select (_side isEqualType "")]] call ALIVE_sys_statistics_fnc_feedEvent };

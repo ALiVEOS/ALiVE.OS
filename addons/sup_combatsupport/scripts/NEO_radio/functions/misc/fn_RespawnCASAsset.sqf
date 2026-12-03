@@ -29,9 +29,13 @@ switch ((getNumber(configfile >> "CfgVehicles" >> _type >> "side"))) do {
     default {_side = EAST};
 };
 
+// the War Room's live feed (Statistics): the asset was lost; Exhausted follows if it has no respawns left
+if (!isNil "ALIVE_sys_statistics_fnc_feedEvent") then { [["Event","SupportAsset"], ["what","Destroyed"], ["support","CAS"], ["callsign",_callsign], ["side",[str _side, _side] select (_side isEqualType "")]] call ALIVE_sys_statistics_fnc_feedEvent };
+
 //Exit if limit is reached
 if ((["CAS", _callsign, "CAS_RESPAWN_LIMIT"] call NEO_fnc_respawnLeft) == 0) exitwith {
     _replen = ["STR_ALIVE_CS_MSG_OUT_OF_CAS"];
+    if (!isNil "ALIVE_sys_statistics_fnc_feedEvent") then { [["Event","SupportAsset"], ["what","Exhausted"], ["support","CAS"], ["callsign",_callsign], ["side",[str _side, _side] select (_side isEqualType "")]] call ALIVE_sys_statistics_fnc_feedEvent };
     [[player,_replen,"side",_side],"NEO_fnc_messageBroadcast",true,false] spawn BIS_fnc_MP;
 };
 
@@ -44,6 +48,7 @@ private _outOfAssets = false;
 isNil { _outOfAssets = !(["CAS", _callsign, "CAS_RESPAWN_LIMIT"] call NEO_fnc_respawnTake) };
 if (_outOfAssets) exitwith {
     _replen = ["STR_ALIVE_CS_MSG_OUT_OF_CAS"];
+    if (!isNil "ALIVE_sys_statistics_fnc_feedEvent") then { [["Event","SupportAsset"], ["what","Exhausted"], ["support","CAS"], ["callsign",_callsign], ["side",[str _side, _side] select (_side isEqualType "")]] call ALIVE_sys_statistics_fnc_feedEvent };
     [[player,_replen,"side",_side],"NEO_fnc_messageBroadcast",true,false] spawn BIS_fnc_MP;
 };
 
@@ -165,6 +170,7 @@ private _audio = NEO_radioLogic getvariable ["combatsupport_audio",true];
 //FSM
 private _casfsm = "\x\alive\addons\sup_combatSupport\scripts\NEO_radio\fsms\cas.fsm";
 private _fsmHandle = [_veh, _grp, _callsign, _pos, _airport, _dir, _height, _type, _respawn, _code,_audio] execFSM _casfsm;
+if (!isNil "ALIVE_sys_statistics_fnc_feedEvent") then { [["Event","SupportAsset"], ["what","Respawned"], ["support","CAS"], ["callsign",_callsign], ["side",[str _side, _side] select (_side isEqualType "")]] call ALIVE_sys_statistics_fnc_feedEvent };
 
 
 //Register to all friendly side-lists

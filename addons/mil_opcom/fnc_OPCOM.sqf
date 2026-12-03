@@ -3567,6 +3567,14 @@ switch (_operation) do {
             }, [_logic, _lastID, _issuedAt, _place], _lastWait + _prepHold] call CBA_fnc_waitAndExecute;
         };
 
+        // the War Room's live feed (Statistics): one AttackOrdered per batch of groups sent to take an objective
+        if (_orders == "capture" && {_profileWaypoints isNotEqualTo []} && {!isNil "ALIVE_sys_statistics_fnc_feedEvent"}) then {
+            private _c = if (!isNil "_targetObjective" && {_targetObjective isNotEqualTo []}) then { [_targetObjective,"center",[0,0,0]] call ALiVE_fnc_HashGet } else { [0,0,0] };
+            [["Event","AttackOrdered"], ["side",[_logic,"side",""] call ALiVE_fnc_HashGet], ["objectiveId",_objectiveID],
+                ["name", if (_c isEqualTo [0,0,0]) then {""} else {[_c] call ALIVE_fnc_taskGetNearestLocationName}],
+                ["pos",[round (_c select 0), round (_c select 1)]], ["groups",count _profileWaypoints], ["orders",_orders]
+            ] call ALIVE_sys_statistics_fnc_feedEvent;
+        };
 
         _result = _profileWaypoints;
     };
@@ -6369,20 +6377,37 @@ switch (_operation) do {
             private _first = !(_opcomID in ALiVE_opcom_feedHeld);
             private _held = ALiVE_opcom_feedHeld getOrDefault [_opcomID, createHashMap, true];
             private _mySide = [_logic,"side",""] call ALiVE_fnc_HashGet;
-            { _held set [_x select 0, (((_x select 2) select 0) select 2) select 3] } forEach _enemyObjectives;
+            // one objective's name, position and type for an event: [name, pos, type], or [] if it is gone
+            private _describe = {
+                private _obj = ([_logic,"objectivesByID",createHashMap] call ALiVE_fnc_HashGet) get _this;
+                if (isNil "_obj") exitWith { [] };
+                private _c = [_obj,"center",[0,0,0]] call ALiVE_fnc_HashGet;
+                private _loc = nearestLocations [_c, ["NameCityCapital","NameCity","NameVillage","NameLocal","Airport","Hill"], 1000];
+                [if (_loc isEqualTo []) then {""} else {text (_loc select 0)}, [round (_c select 0), round (_c select 1)], [_obj,"objectiveType",""] call ALiVE_fnc_HashGet]
+            };
+            {
+                private _id = _x select 0;
+                private _by = (((_x select 2) select 0) select 2) select 3;
+                private _was = _held getOrDefault [_id, ""];
+                _held set [_id, _by];
+                // ObjectiveLost: this side held it alone at the last look, an enemy holds it alone now
+                if (!_first && {_was == _mySide}) then {
+                    private _d = _id call _describe;
+                    if (_d isNotEqualTo []) then {
+                        [["Event","ObjectiveLost"], ["objectiveId",_id], ["name",_d select 0], ["side",_mySide], ["bySide",_by],
+                            ["pos",_d select 1], ["objectiveType",_d select 2]] call ALIVE_sys_statistics_fnc_feedEvent;
+                    };
+                };
+            } forEach _enemyObjectives;
             {
                 private _id = _x select 0;
                 private _was = _held getOrDefault [_id, ""];
                 _held set [_id, _mySide];
                 if (!_first && {_was != ""} && {_was != _mySide}) then {
-                    private _obj = ([_logic,"objectivesByID",createHashMap] call ALiVE_fnc_HashGet) get _id;
-                    if (!isNil "_obj") then {
-                        private _c = [_obj,"center",[0,0,0]] call ALiVE_fnc_HashGet;
-                        private _loc = nearestLocations [_c, ["NameCityCapital","NameCity","NameVillage","NameLocal","Airport","Hill"], 1000];
-                        [["Event","ObjectiveTaken"], ["objectiveId",_id],
-                            ["name", if (_loc isEqualTo []) then {""} else {text (_loc select 0)}],
-                            ["side",_mySide], ["fromSide",_was], ["pos",[round (_c select 0), round (_c select 1)]],
-                            ["objectiveType",[_obj,"objectiveType",""] call ALiVE_fnc_HashGet]
+                    private _d = _id call _describe;
+                    if (_d isNotEqualTo []) then {
+                        [["Event","ObjectiveTaken"], ["objectiveId",_id], ["name",_d select 0],
+                            ["side",_mySide], ["fromSide",_was], ["pos",_d select 1], ["objectiveType",_d select 2]
                         ] call ALIVE_sys_statistics_fnc_feedEvent;
                     };
                 };
@@ -8388,6 +8413,7 @@ switch (_operation) do {
             private _n = _c param [_forEachIndex, 0];
             if (_n isEqualType 0 && {_n > 0}) then { _parts pushBack format ["%1 %2", _n, _x]; _total = _total + _n };
         } forEach ["infantry", "motorised", "mechanised", "armour", "air", "naval", "artillery", "anti-air"];
+        private _poolOut = -1;
         private _text = if (_parts isEqualTo []) then { "Force report: no groups in the field." } else {
             format ["Force report: %1 %2 in the field (%3).", _total, ["groups", "group"] select (_total == 1), _parts joinString ", "]
         };
@@ -8398,9 +8424,22 @@ switch (_operation) do {
                 private _p = [ALIVE_globalForcePool, _x] call ALIVE_fnc_hashGet;
                 if (!isNil "_p" && {_p isEqualType 0}) then { _pool = _pool + _p; _any = true };
             } forEach ([_logic, "factions", []] call ALiVE_fnc_HashGet);
-            if (_any) then { _text = _text + format [" Reinforcement pool: %1.", round (_pool max 0)] };
+            if (_any) then { _poolOut = round (_pool max 0); _text = _text + format [" Reinforcement pool: %1.", _poolOut] };
         };
         [_logic, "opRadio", [_text, true]] call MAINCLASS;
+        // the War Room's live feed (Statistics): the same report as numbers; pool -1 when the side has none
+        if (!isNil "ALIVE_sys_statistics_fnc_feedEvent") then {
+            private _n = { private _v = _c param [_this, 0]; [0, _v] select (_v isEqualType 0) };
+            private _start = [_logic, "startForceStrength", []] call ALiVE_fnc_HashGet;
+            if !(_start isEqualType []) then { _start = [] };
+            private _startTotal = 0;
+            { if (_x isEqualType 0) then { _startTotal = _startTotal + _x } } forEach (_start select [0, 8]);
+            [["Event","ForceReport"], ["side",[_logic, "side", ""] call ALiVE_fnc_HashGet],
+                ["infantry",0 call _n], ["motorised",1 call _n], ["mechanised",2 call _n], ["armour",3 call _n],
+                ["air",4 call _n], ["naval",5 call _n], ["artillery",6 call _n], ["antiair",7 call _n],
+                ["total",_total], ["startTotal",_startTotal], ["pool",_poolOut]
+            ] call ALIVE_sys_statistics_fnc_feedEvent;
+        };
         ["OPCOM %1 - %2", [_logic, "logName", [_logic, "side", ""] call ALiVE_fnc_HashGet] call ALiVE_fnc_HashGet, _text] call ALiVE_fnc_dump;
         _result = _text;
     };
@@ -8418,6 +8457,10 @@ switch (_operation) do {
         private _msg = [objNull, _text, "side", [_side] call ALiVE_fnc_sideTextToObject, false, false, false, true, "HQ"];
         if (_announce isEqualTo true) then { _msg append [false, false, false, "side", "ALiVE_prefCommanderMessages"] };
         [_side, _msg] call ALIVE_fnc_radioBroadcastToSide;
+        // the War Room's live feed (Statistics): the commander's key moments (a force report goes as ForceReport)
+        if (_announce isEqualTo true && {!isNil "ALIVE_sys_statistics_fnc_feedEvent"} && {(_text find "Force report:") != 0}) then {
+            [["Event","CommanderRadio"], ["side",_side], ["text",_text], ["key",true]] call ALIVE_sys_statistics_fnc_feedEvent;
+        };
     };
 
     ///////////////////////////////////////////////////

@@ -30,9 +30,13 @@ _unitCount = count _units; if (_unitCount > 4) then { _unitCount = 4 }; if (_uni
 _rounds = _availableRounds;
 _roundsAvailable = [];
 
+// the War Room's live feed (Statistics): the asset was lost; Exhausted follows if it has no respawns left
+if (!isNil "ALIVE_sys_statistics_fnc_feedEvent") then { [["Event","SupportAsset"], ["what","Destroyed"], ["support","Artillery"], ["callsign",_callsign], ["side",[str _side, _side] select (_side isEqualType "")]] call ALIVE_sys_statistics_fnc_feedEvent };
+
 //Exit if limit is reached
 if ((["ARTY", _callsign, "ARTY_RESPAWN_LIMIT"] call NEO_fnc_respawnLeft) == 0) exitwith {
     _replen = ["STR_ALIVE_CS_MSG_OUT_OF_ARTY"];
+    if (!isNil "ALIVE_sys_statistics_fnc_feedEvent") then { [["Event","SupportAsset"], ["what","Exhausted"], ["support","Artillery"], ["callsign",_callsign], ["side",[str _side, _side] select (_side isEqualType "")]] call ALIVE_sys_statistics_fnc_feedEvent };
     [[player,_replen,"side",_side],"NEO_fnc_messageBroadcast",true,false] spawn BIS_fnc_MP;
 };
 
@@ -45,6 +49,7 @@ private _outOfAssets = false;
 isNil { _outOfAssets = !(["ARTY", _callsign, "ARTY_RESPAWN_LIMIT"] call NEO_fnc_respawnTake) };
 if (_outOfAssets) exitwith {
     _replen = ["STR_ALIVE_CS_MSG_OUT_OF_ARTY"];
+    if (!isNil "ALIVE_sys_statistics_fnc_feedEvent") then { [["Event","SupportAsset"], ["what","Exhausted"], ["support","Artillery"], ["callsign",_callsign], ["side",[str _side, _side] select (_side isEqualType "")]] call ALIVE_sys_statistics_fnc_feedEvent };
     [[player,_replen,"side",_side],"NEO_fnc_messageBroadcast",true,false] spawn BIS_fnc_MP;
 };
 
@@ -205,6 +210,7 @@ if (!_canMove) then {
 //FSM
 private _artyfsm = "\x\alive\addons\sup_combatSupport\scripts\NEO_radio\fsms\alivearty.fsm";
 private _fsmHandle = [_units, _grp, _callsign, _pos, _roundsAvailable, _canMove, _type, leader _grp, _code, _audio, _side] execFSM _artyfsm;
+if (!isNil "ALIVE_sys_statistics_fnc_feedEvent") then { [["Event","SupportAsset"], ["what","Respawned"], ["support","Artillery"], ["callsign",_callsign], ["side",[str _side, _side] select (_side isEqualType "")]] call ALIVE_sys_statistics_fnc_feedEvent };
 
 private _artyAsset = NEO_radioLogic getVariable [format ["NEO_radioArtyArray_%1", _side], []];
 _artyAsset pushback ([leader _grp, _grp, _callsign, _units, _roundsAvailable, _fsmHandle]);

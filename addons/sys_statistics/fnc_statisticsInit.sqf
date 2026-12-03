@@ -199,6 +199,42 @@ if (isDedicated && GVAR(ENABLED)) then {
         };
     };
 
+    // the War Room's live feed: logistics requests and their outcome, heard from the server's event log. A request
+    // made by a player (PR_* delivery types) carries their Steam ID as "player"; the commanders' own carry ""
+    [] spawn {
+        waitUntil { sleep 5; !isNil "ALIVE_eventLog" };
+        GVAR(logisticsListener) = [] call ALIVE_fnc_hashCreate;
+        [GVAR(logisticsListener), "class", {
+            params ["", "_op", ["_event", []]];
+            if (_op != "handleEvent" || {!GVAR(ENABLED)}) exitWith {};
+            private _type = [_event, "type", ""] call ALIVE_fnc_hashGet;
+            private _data = [_event, "data", []] call ALIVE_fnc_hashGet;
+            if !(_data isEqualType []) exitWith {};
+            if (_type == "LOGCOM_REQUEST") exitWith {
+                _data params [["_pos", [0,0,0]], ["_faction", ""], ["_side", ""], ["_makeup", []], ["_kind", ""], ["_player", ""]];
+                if (_pos isEqualType objNull) then { _pos = getPosATL _pos };
+                if !(_pos isEqualType [] && {count _pos >= 2}) then { _pos = [0,0] };
+                [["Event","LogisticsRequest"], ["side",[str _side, _side] select (_side isEqualType "")], ["faction",_faction], ["factionName",if (_faction isEqualType "") then { getText (configFile >> "CfgFactionClasses" >> _faction >> "displayName") } else { "" }], ["type",_kind],
+                    ["pos",[round (_pos select 0), round (_pos select 1)]], ["player",[_player, ""] select !(_player isEqualType "")],
+                    ["makeup",_makeup], ["from",[_event, "from", ""] call ALIVE_fnc_hashGet]] call ALIVE_sys_statistics_fnc_feedEvent;
+            };
+            // LOGCOM_RESPONSE: the event's message is the state; only the outcomes are sent
+            private _state = [_event, "message", ""] call ALIVE_fnc_hashGet;
+            _data params [["_requestID", ""], ["_player", ""]];
+            private _name = switch (true) do {
+                case (_state find "DENIED_" == 0): { "LogisticsDenied" };
+                case (_state == "REQUEST_DELIVERED"): { "LogisticsDelivered" };
+                case (_state == "REQUEST_LOST"): { "LogisticsLost" };
+                default { "" };
+            };
+            if (_name == "") exitWith {};
+            private _out = [["Event",_name], ["requestId",[str _requestID, _requestID] select (_requestID isEqualType "")], ["player",[_player, ""] select !(_player isEqualType "")]];
+            if (_name == "LogisticsDenied") then { _out pushBack ["reason", _state select [7]] };
+            _out call ALIVE_sys_statistics_fnc_feedEvent;
+        }] call ALIVE_fnc_hashSet;
+        [ALIVE_eventLog, "addListener", [GVAR(logisticsListener), ["LOGCOM_REQUEST", "LOGCOM_RESPONSE"]]] call ALIVE_fnc_eventLog;
+    };
+
 };
 
 waitUntil {!isNil QGVAR(ENABLED)};
@@ -266,6 +302,18 @@ if (isMultiplayer && hasInterface && GVAR(ENABLED)) then {
 
     // Set up handleHeal - now handled on connection and broadcast to all connected machines
     //player addEventHandler ["handleHeal", {_this call GVAR(fnc_handleHealEH);}];
+
+    // the War Room's live feed: the player is back after a death (the handler moves to the new body with the others)
+    player addEventHandler ["Respawn", {
+        params ["_unit"];
+        if (!GVAR(ENABLED)) exitWith {};
+        // the same identity fields as PlayerStart, so the War Room matches the two the same way
+        GVAR(UPDATE_EVENTS) = [["Event","PlayerRespawn"], ["RoleKind", _unit call GVAR(fnc_roleKind)], ["PlayerSide", side (group _unit)],
+            ["PlayerFaction", faction _unit], ["PlayerName", name _unit], ["PlayerType", typeOf _unit],
+            ["PlayerClass", getText (configFile >> "cfgVehicles" >> typeOf _unit >> "displayName")], ["PlayerRank", rank _unit],
+            ["Player", getPlayerUID _unit], ["GeoPos", position _unit], ["playerGroup", [_unit] call ALiVE_fnc_getPlayerGroup]];
+        publicVariableServer QGVAR(UPDATE_EVENTS);
+    }];
 
     // Set up non eventhandler checks
     // Combat Dive check using CBA per frame check
