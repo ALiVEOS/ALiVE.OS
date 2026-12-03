@@ -457,6 +457,29 @@ private _fnc_homeOf = {
 // sortieId, targets]. Indices 1 to 3 are what the pieces read (the observer
 // reads the target and the range, the table reads the duration); index 0 is
 // the type for the kernel's own projections, 4 and 5 are kernel-private.
+
+// A plane with nowhere to take off from (a jet on a helipad-only base): sent anyway, it rolls off its stand and
+// crashes. Asked of the effect once per home, the answer kept on the row; with Debug on the refusal is said once.
+private _fnc_cannotTakeOff = {
+    params [["_logic", objNull, [objNull]], ["_tail", "", [""]], ["_class", "", [""]], ["_row", []]];
+    if (!(_class isKindOf "Plane") || {!([_row] call ALIVE_fnc_isHash)}) exitWith { false };
+    private _home = [_logic, _tail] call _fnc_homeOf;
+    private _hp = _home param [0, []];
+    private _known = [_row, "takeoffOK", []] call ALIVE_fnc_hashGet;
+    if !((_known param [0, []]) isEqualTo _hp) then {
+        private _effect = [_logic, "effect"] call _fnc_piece;
+        private _ok = true;
+        if (_effect isNotEqualTo []) then { _ok = [_effect, "canTakeOff", [_class, _home]] call ALIVE_fnc_ATOEffect };
+        if !(_ok isEqualType true) then { _ok = true };
+        _known = [_hp, _ok];
+        [_row, "takeoffOK", _known] call ALIVE_fnc_hashSet;
+        if (!_ok && {[_logic] call _fnc_debugOn}) then {
+            ["ALIVE_fnc_ATOKernel - %1 (%2) at %3 has no runway or taxi route near its stand and no clear run ahead of it, so it is not sent on sorties",
+                _tail, _class, if (_hp isEqualType [] && {count _hp > 1}) then { mapGridPosition _hp } else { "no home" }] call ALiVE_fnc_dump;
+        };
+    };
+    !(_known param [1, true])
+};
 private _fnc_tupleOf = {
     params [["_row", [], [[]]]];
     private _t = [];
@@ -1622,6 +1645,14 @@ private _fnc_drain = {
         };
     } forEach ((_pendingCmd select 1) + (_pendingSortie select 1));
 
+    // Planes with nowhere to take off from are left out of every plan this pass (see _fnc_cannotTakeOff).
+    private _noTakeoff = [];
+    {
+        private _rec = [_records, _x, []] call ALIVE_fnc_hashGet;
+        private _cls = if ([_rec] call ALIVE_fnc_isHash) then { [_rec, "class", ""] call ALIVE_fnc_hashGet } else { "" };
+        if (_cls isEqualType "" && {_cls != ""} && {[_logic, _x, _cls, [_rows, _x, []] call ALIVE_fnc_hashGet] call _fnc_cannotTakeOff}) then { _noTakeoff pushBack _x };
+    } forEach (+(_rows select 1));
+
     private _planned = 0;
 
     {
@@ -1670,7 +1701,7 @@ private _fnc_drain = {
             [_ask, "receivedAt", _now] call ALIVE_fnc_hashSet;
             [_ask, "faction", ""] call ALIVE_fnc_hashSet;
 
-            private _plan = [_task, "plan", [_ask, _records, _rowsProj, _obs, [_s, "excluded", []] call ALIVE_fnc_hashGet]] call ALIVE_fnc_ATOTask;
+            private _plan = [_task, "plan", [_ask, _records, _rowsProj, _obs, ([_s, "excluded", []] call ALIVE_fnc_hashGet) + _noTakeoff]] call ALIVE_fnc_ATOTask;
             if !(_plan isEqualType []) then { _plan = ["denied", "no plan"] };
 
             if ((_plan param [0, ""]) isEqualTo "denied") then {
@@ -2118,6 +2149,8 @@ switch(_operation) do {
                     if ([_row] call ALIVE_fnc_isHash) then {
                         _state = [_row, "state", ""] call ALIVE_fnc_hashGet;
                         _ready = _state isEqualTo "PARKED" && {_now >= ([_row, "readyAt", 0] call ALIVE_fnc_hashGet)};
+                        // a plane with nowhere to take off from is never offered (see _fnc_cannotTakeOff)
+                        if (_ready && {[_logic, _tail, _class, _row] call _fnc_cannotTakeOff}) then { _ready = false };
                     };
                     private _asset = [[
                         ["profileID", _tail],

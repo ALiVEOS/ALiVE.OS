@@ -151,6 +151,8 @@ Jman
 // further off than this belongs to some other field, and following it would be
 // moving the aircraft across the map rather than out of its hangar.
 #define TAXI_REACH 3000
+// how far ahead of a stand a plane with no route or runway needs a clear run to be sent up at all
+#define RUN_LENGTH 600
 
 // How long the path ahead of a launching plane is kept clear, at most. Launches
 // measured from the taxi route took 67 to 302 seconds to reach fifty metres; the
@@ -189,6 +191,106 @@ switch(_operation) do {
             private _fromConfig = getText (configFile >> "CfgHQIdentities" >> _hqClass >> "name");
             if !(_fromConfig isEqualTo "") then { _result = _fromConfig };
         };
+    };
+
+    // The way a land plane leaves its stand: [route, along a taxi leg, airport id]. The terrain's own taxi route at the airport
+    // nearest the stand when it starts within reach, else the runway on the ground by the stand. An empty route
+    // means there is nowhere to take off from (a jet parked at a helipad-only base).
+    case "takeoffRoute": {
+        private _from = _args;
+        if (!(_from isEqualType []) || {count _from < 2}) exitWith { _result = [[], false, -1] };
+        // The airport nearest the home, as for a landing: a plane that
+        // has drifted from its stand still leaves from its own field.
+        // Only the terrain's own airports. The shared lookup counts
+        // carriers as well, and a land plane is not taxiing out along
+        // a ship.
+        private _w = configFile >> "CfgWorlds" >> worldName;
+        private _secondary = _w >> "SecondaryAirports";
+        private _airportID = -1;
+        private _nearest = 1e10;
+        private _ilsMain = getArray (_w >> "ilsPosition");
+        if (count _ilsMain >= 2) then { _airportID = 0; _nearest = _from distance2D _ilsMain };
+        for "_i" from 0 to ((count _secondary) - 1) do {
+            private _ils = getArray ((_secondary select _i) >> "ilsPosition");
+            if (count _ils >= 2 && {(_from distance2D _ils) < _nearest}) then {
+                _nearest = _from distance2D _ils;
+                _airportID = _i + 1;
+            };
+        };
+
+        // The route, read from the terrain's config here rather than
+        // through the shared taxi helper, which is only defined once
+        // the module has been initialised and which also knows carriers.
+        private _in = [];
+        if (_airportID == 0) then { _in = getArray (_w >> "ilsTaxiIn") };
+        if (_airportID > 0) then { _in = getArray ((_secondary select (_airportID - 1)) >> "ilsTaxiIn") };
+        private _route = [];
+        for "_i" from 0 to ((count _in) - 2) step 2 do {
+            _route pushBack [_in select _i, _in select (_i + 1), 0];
+        };
+        if (count _route > 1 && {(_from distance2D (_route select 0)) > TAXI_REACH}) then { _route = [] };
+
+        // A terrain with no route in its config: the runway on the
+        // ground by the stand instead, from the nearer end and pointing
+        // down it, which is what the old module fell back on. That leg
+        // IS the runway, so the aircraft goes to its end and is never
+        // stood part way along it.
+        private _alongLeg = true;
+        if (count _route < 2) then {
+            _route = [];
+            _alongLeg = false;
+            private _cl = [];
+            if (!isNil "ALiVE_fnc_getRunwayCentreline") then { _cl = [_from, 1500] call ALiVE_fnc_getRunwayCentreline };
+            if (_cl isEqualType [] && {count _cl > 1}) then {
+                private _ca = _cl select 0;
+                private _cb = _cl select 1;
+                if ((_from distance2D _cb) < (_from distance2D _ca)) then {
+                    private _swap = _ca; _ca = _cb; _cb = _swap;
+                };
+                _route = [[_ca select 0, _ca select 1, 0], [_cb select 0, _cb select 1, 0]];
+            };
+        };
+        _result = [[[], _route] select (count _route > 1), _alongLeg, _airportID];
+    };
+
+    // Whether an aircraft of this class can take off from this home. Only a land plane that is not a VTOL needs
+    // anything: a taxi route or a runway by its stand, or failing both, a clear straight run ahead of the stand.
+    // That last one keeps what worked before: with no route it leaves from its stand, which is fine on a road strip
+    // or a modded field with no runway data, and is a crash on a helipad among buildings.
+    case "canTakeOff": {
+        _args params [["_class", "", [""]], ["_home", [], [[]]]];
+        _result = true;
+        if (_class isKindOf "Plane" && {getNumber (configFile >> "CfgVehicles" >> _class >> "vtol") == 0}
+            && {!(count _home > 2 && {(_home select 2) in ["deck","virtual"]})}) then {
+            private _from = _home param [0, []];
+            if (!(_from isEqualType []) || {count _from < 2}) exitWith {};
+            if (count (([_logic, "takeoffRoute", _from] call MAINCLASS) select 0) > 1) exitWith {};
+            _result = [_logic, "clearRun", [_from, _home param [1, 0]]] call MAINCLASS;
+        };
+    };
+
+    // A straight run of RUN_LENGTH ahead of a stand, on the heading the aircraft is parked on: dry, no step in the
+    // ground of more than 3 m between samples 50 m apart, and nothing standing in the way 2 m up.
+    case "clearRun": {
+        _args params [["_from", [], [[]]], ["_dir", 0, [0]]];
+        _result = false;
+        if (count _from < 2) exitWith {};
+        // from 25 m out, clear of the aircraft's own nose
+        private _prev = _from getPos [25, _dir];
+        _prev = [_prev select 0, _prev select 1, 0];
+        private _ok = true;
+        for "_d" from 75 to RUN_LENGTH step 50 do {
+            if (!_ok) exitWith {};
+            private _p = _from getPos [_d, _dir];
+            _p = [_p select 0, _p select 1, 0];
+            if (surfaceIsWater _p) exitWith { _ok = false };
+            if (abs ((getTerrainHeightASL _p) - (getTerrainHeightASL _prev)) > 3) exitWith { _ok = false };
+            private _a = (AGLToASL _prev) vectorAdd [0, 0, 2];
+            private _b = (AGLToASL _p) vectorAdd [0, 0, 2];
+            if (terrainIntersectASL [_a, _b] || {(lineIntersectsSurfaces [_a, _b, objNull, objNull, true, 1, "GEOM", "NONE"]) isNotEqualTo []}) exitWith { _ok = false };
+            _prev = _p;
+        };
+        _result = _ok;
     };
 
     case "vocabulary": {
@@ -1264,59 +1366,9 @@ switch(_operation) do {
                 private _surfaceT = _extra param [0, []];
                 if (_surfaceT isEqualTo []) exitWith { call _fnc_taxiDone; _status = "refused"; _detail = "no surface" };
 
-                // The airport nearest the home, as for a landing: a plane that
-                // has drifted from its stand still leaves from its own field.
-                // Only the terrain's own airports. The shared lookup counts
-                // carriers as well, and a land plane is not taxiing out along
-                // a ship.
                 private _from = _home param [0, []];
                 if (!(_from isEqualType []) || {count _from < 2}) then { _from = getPosATL _obj };
-                private _w = configFile >> "CfgWorlds" >> worldName;
-                private _secondary = _w >> "SecondaryAirports";
-                private _airportID = -1;
-                private _nearest = 1e10;
-                private _ilsMain = getArray (_w >> "ilsPosition");
-                if (count _ilsMain >= 2) then { _airportID = 0; _nearest = _from distance2D _ilsMain };
-                for "_i" from 0 to ((count _secondary) - 1) do {
-                    private _ils = getArray ((_secondary select _i) >> "ilsPosition");
-                    if (count _ils >= 2 && {(_from distance2D _ils) < _nearest}) then {
-                        _nearest = _from distance2D _ils;
-                        _airportID = _i + 1;
-                    };
-                };
-
-                // The route, read from the terrain's config here rather than
-                // through the shared taxi helper, which is only defined once
-                // the module has been initialised and which also knows carriers.
-                private _in = [];
-                if (_airportID == 0) then { _in = getArray (_w >> "ilsTaxiIn") };
-                if (_airportID > 0) then { _in = getArray ((_secondary select (_airportID - 1)) >> "ilsTaxiIn") };
-                private _route = [];
-                for "_i" from 0 to ((count _in) - 2) step 2 do {
-                    _route pushBack [_in select _i, _in select (_i + 1), 0];
-                };
-                if (count _route > 1 && {(_from distance2D (_route select 0)) > TAXI_REACH}) then { _route = [] };
-
-                // A terrain with no route in its config: the runway on the
-                // ground by the stand instead, from the nearer end and pointing
-                // down it, which is what the old module fell back on. That leg
-                // IS the runway, so the aircraft goes to its end and is never
-                // stood part way along it.
-                private _alongLeg = true;
-                if (count _route < 2) then {
-                    _route = [];
-                    _alongLeg = false;
-                    private _cl = [];
-                    if (!isNil "ALiVE_fnc_getRunwayCentreline") then { _cl = [_from, 1500] call ALiVE_fnc_getRunwayCentreline };
-                    if (_cl isEqualType [] && {count _cl > 1}) then {
-                        private _ca = _cl select 0;
-                        private _cb = _cl select 1;
-                        if ((_from distance2D _cb) < (_from distance2D _ca)) then {
-                            private _swap = _ca; _ca = _cb; _cb = _swap;
-                        };
-                        _route = [[_ca select 0, _ca select 1, 0], [_cb select 0, _cb select 1, 0]];
-                    };
-                };
+                ([_logic, "takeoffRoute", _from] call MAINCLASS) params [["_route", []], ["_alongLeg", false], ["_airportID", -1]];
                 if (count _route < 2) exitWith { call _fnc_taxiDone; _status = "refused"; _detail = "no taxi route or runway near its stand, so it leaves from its stand" };
 
                 private _a = _route select 0;
