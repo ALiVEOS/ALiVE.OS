@@ -433,6 +433,13 @@ switch(_operation) do {
     case "roadblockCompositions": {
         _result = [_logic,_operation,_args,""] call ALIVE_fnc_OOsimpleOperation;
     };
+    // how many groups hold each roadblock, and how many patrol round it (#1184)
+    case "roadblockGuardGroups": {
+        _result = [_logic,_operation,_args,"1"] call ALIVE_fnc_OOsimpleOperation;
+    };
+    case "roadblockPatrolGroups": {
+        _result = [_logic,_operation,_args,"0"] call ALIVE_fnc_OOsimpleOperation;
+    };
 
     case "init": {
 
@@ -911,6 +918,8 @@ switch(_operation) do {
                         // in a different block (#1017).
                         private _roadblockGuardPatrol = (parseNumber ([_logic,"guardPatrolPercentage"] call MAINCLASS)) min 1;
                         private _roadblockComps = [_logic, "roadblockCompositions"] call MAINCLASS;
+                        private _roadblockGuardGroups = parseNumber ([_logic, "roadblockGuardGroups"] call MAINCLASS);
+                        private _roadblockPatrolGroups = parseNumber ([_logic, "roadblockPatrolGroups"] call MAINCLASS);
                         // The checkpoint is the module's: its guards take the module's faction and
                         // its On unit spawn code, not whoever happens to dominate the road.
                         private _roadblockFaction = [_logic, "faction"] call MAINCLASS;
@@ -997,7 +1006,7 @@ switch(_operation) do {
 
                                     if (_taken) then {
                                         _spawnChecks = _spawnChecks + 1;
-                                        private _thisroadblockResult = [_position, _size + 150, ceil(_roadBlocks / 30), _debug, _roadblockComps, _roadblockGuardPatrol, _roadblockFaction, _roadblockOnSpawn, _roadblockOnSpawnOnce, true] call ALiVE_fnc_createRoadblock;
+                                        private _thisroadblockResult = [_position, _size + 150, ceil(_roadBlocks / 30), _debug, _roadblockComps, _roadblockGuardPatrol, _roadblockFaction, _roadblockOnSpawn, _roadblockOnSpawnOnce, true, _roadblockGuardGroups, _roadblockPatrolGroups] call ALiVE_fnc_createRoadblock;
                                         if (_debug) then { ["_thisroadblockResult: %1, count: %2", _thisroadblockResult, count _thisroadblockResult] call ALiVE_fnc_dump };
 
                                         // off the queue once built or given up on, else back for another try

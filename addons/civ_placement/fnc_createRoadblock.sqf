@@ -80,7 +80,11 @@ params [
     ["_onEachSpawnOnce", true, [true]],
     // Military Placement roadblocks can be dismantled once the area is clear (ALIVE_fnc_addDismantleAction);
     // the insurgent commander leaves this off and adds its own action
-    ["_dismantle", false, [true]]
+    ["_dismantle", false, [true]],
+    // How many groups hold each roadblock and how many patrol round it (#1184). One and none are what a
+    // roadblock always had, so a caller that does not pass them gets the roadblock it always got.
+    ["_guardGroups", 1, [0]],
+    ["_patrolGroups", 0, [0]]
 ];
 
 private _result = [];
@@ -435,10 +439,34 @@ for "_j" from 1 to (count _roadpoints) do {
 
     // Spawn static virtual group if Profile System is loaded and get them to defend
     if !(isnil "ALiVE_ProfileHandler") then {
-        private _group = ["Infantry",_fac] call ALIVE_fnc_configGetRandomGroup;
-        private _guards = [_group, _spawnedSafePos, random(360), true, _fac, true, false, "STEALTH", _onEachSpawn, _onEachSpawnOnce] call ALIVE_fnc_createProfilesFromGroupConfig;
+        // The roadblock's objects, so its guards can find its own posts each time they spawn: its middle, how far
+        // its objects reach and their classes.
+        private _roadblockPosts = [_spawnedSafePos, [_spawnedComp] call ALiVE_fnc_getCompositionRadius, _compClassnames];
+        private _guards = [];
+        for "_g" from 1 to (1 max (_guardGroups min 4)) do {
+            private _group = ["Infantry",_fac] call ALIVE_fnc_configGetRandomGroup;
+            _guards append ([_group, _spawnedSafePos, random(360), true, _fac, true, false, "STEALTH", _onEachSpawn, _onEachSpawnOnce] call ALIVE_fnc_createProfilesFromGroupConfig);
+        };
+        ["ALIVE_fnc_createRoadBlock [%1] - %2 guard group(s) and %3 patrol group(s) from ALIVE_fnc_configGetRandomGroup", _fac, 1 max (_guardGroups min 4), 0 max (_patrolGroups min 4)] call ALiVE_fnc_dump;
 
-        ["ALIVE_fnc_createRoadBlock [%1] - Calling ALIVE_fnc_configGetRandomGroup", _fac] call ALiVE_fnc_dump;
+        // Patrol groups walk the ground round the roadblock instead of holding it. They are pinned to it the
+        // same way as the guards, so the commander never takes them away.
+        private _patrols = [];
+        for "_g" from 1 to (0 max (_patrolGroups min 4)) do {
+            private _group = ["Infantry",_fac] call ALIVE_fnc_configGetRandomGroup;
+            _patrols append ([_group, _spawnedSafePos getPos [20, random 360], random(360), true, _fac, true, false, "SAFE", _onEachSpawn, _onEachSpawnOnce] call ALIVE_fnc_createProfilesFromGroupConfig);
+        };
+        {
+            if (([_x,"type"] call ALiVE_fnc_HashGet) == "entity") then {
+                [_x, "setActiveCommand", ["ALIVE_fnc_ambientMovement","spawn",[150,"SAFE",[0,0,0]]]] call ALIVE_fnc_profileEntity;
+                [_x,"busy",true] call ALIVE_fnc_hashSet; [_x, "busyReason", "roadblock"] call ALIVE_fnc_hashSet;
+                private _pid = [_x,"profileID",""] call ALiVE_fnc_HashGet;
+                if (_pid != "") then {
+                    if (isNil "ALIVE_profileStationary") then { ALIVE_profileStationary = [] call ALIVE_fnc_hashCreate; };
+                    [ALIVE_profileStationary, _pid, true] call ALIVE_fnc_hashSet; if (isNil "ALIVE_profileStationaryBy") then { ALIVE_profileStationaryBy = [] call ALIVE_fnc_hashCreate }; [ALIVE_profileStationaryBy, _pid, "roadblock"] call ALIVE_fnc_hashSet;
+                };
+            };
+        } forEach _patrols;
 
         {
             if (([_x,"type"] call ALiVE_fnc_HashGet) == "entity") then {
@@ -449,7 +477,9 @@ for "_j" from 1 to (count _roadpoints) do {
                 // them back and the checkpoint would stand empty for the rest of the run.
                 // The [0,0,0] centre is the same argument: the checkpoint is what these men
                 // hold, not the objective around it, so the 30 m stays drawn on them (#1016).
-                [_x, "setActiveCommand", ["ALIVE_fnc_garrison","spawn",[30,"false",[0,0,0],"",1, _guardPatrolPercentage, "SAFE", "LIMITED", ""]]] call ALIVE_fnc_profileEntity;
+                // Slot fourteen is the roadblock itself, so the guards take its own posts, the highest first (#1184).
+                // The slots between are each one's default.
+                [_x, "setActiveCommand", ["ALIVE_fnc_garrison","spawn",[30,"false",[0,0,0],"",1, _guardPatrolPercentage, "SAFE", "LIMITED", "", true, 0, true, false, false, _roadblockPosts]]] call ALIVE_fnc_profileEntity;
                 [_x,"busy",true] call ALIVE_fnc_hashSet; [_x, "busyReason", "roadblock"] call ALIVE_fnc_hashSet;
                 // Hold the roadblock: register the guard "stationary" so
                 // OPCOM/TACOM never drains it (busy alone doesn't cover the QRF path).

@@ -46,6 +46,7 @@ _hadModuleSetting = false;
 private _fieldworkFirst = false;
 _preferredIndicesOnly = false;
 private _campGuard = false;
+private _roadblock = [];
 // SPE garrison: radius to sweep for CBA AI Building Positions (the objective's Size). (#945)
 _cbaRadius = 300;
 // The objective this garrison was sent to hold, when the caller has one. Slot [2] began as
@@ -106,6 +107,9 @@ if (_args isEqualType []) then {
     // A camp's own guards (Military Placement's random camps, a custom objective's composition and field HQ).
     // Under LAMBS Integrate they sit about the camp with LAMBS' camp task in place of a garrison (#1185).
     _campGuard = _args param [13, false, [false]];
+    // A roadblock's guards (#1184): [its middle, how far its objects reach, their classes], so the men take the
+    // roadblock's own posts, the highest first, rather than whatever building is nearest.
+    _roadblock = _args param [14, [], [[]]];
 };
 
 // A caller with no placement module behind it is given the mission's list. The
@@ -272,7 +276,17 @@ if (_type == "entity" && {count (_assignments select 1) == 0}) then {
        ["ALIVE_fnc_garrison - calling ALIVE_fnc_groupGarrison - searching %4 m around %6 (objective size %7, guard radius %8), group %2 is %9 m from it, profileID: %3, profileType: %1, guardPatrolPercentage: %5", _profileType, _group, _id, round _searchRadius, _guardPatrolPercentage, _searchCentre, round _objectiveSize, round _radius, round (_groupPos distance2D _searchCentre)] call ALiVE_fnc_dump;
       };
       // DEBUG -------------------------------------------------------------------------------------
-     [_group, _searchCentre, _searchRadius, _moveInstantly, _onlyProfiles, _profileCount, _id, _guardPatrolPercentage, _patrolBehaviour, _patrolSpeed, _preferredGarrison, _fillShortfall, _preferredIndicesOnly, _groupPos, _radius, _fieldworkFirst] call ALIVE_fnc_groupGarrison;
+     // the roadblock's posts: every building position of its own objects
+     private _roadblockSeats = [];
+     if (_roadblock isNotEqualTo []) then {
+         _roadblock params [["_middle", [0,0,0], [[]]], ["_reach", 20, [0]], ["_classes", [], [[]]]];
+         private _posts = [];
+         if (_classes isNotEqualTo []) then {
+             { _posts append ((_x buildingPos -1) select { _x isNotEqualTo [0,0,0] }) } forEach (nearestObjects [_middle, _classes, (_reach max 15) min 60]);
+         };
+         _roadblockSeats = [_middle, _posts];
+     };
+     [_group, _searchCentre, _searchRadius, _moveInstantly, _onlyProfiles, _profileCount, _id, _guardPatrolPercentage, _patrolBehaviour, _patrolSpeed, _preferredGarrison, _fillShortfall, _preferredIndicesOnly, _groupPos, _radius, _fieldworkFirst, _roadblockSeats] call ALIVE_fnc_groupGarrison;
     };
 
 };

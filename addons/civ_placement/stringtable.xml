@@ -713,6 +713,42 @@
     <Portuguese>Listbox de seleção múltipla de composições amostradas quando um bloqueio aparece. O validador itera as classes marcadas em ordem embaralhada em cada ponto de estrada candidato e usa a primeira que cabe na posição alinhada à estrada (inclinação / superfície / folga / checagem de edifícios próximos, tudo dimensionado pelo envelope real da composição, não um disco fixo de 10 m). Quando o seletor está vazio o runtime cai de volta à busca legada por categoria CheckpointsBarricades / Medium-or-Small. O campo Override aceita nomes de classe livres para composições de mods que a listbox não mostra. As composições geradas tomam a direção tangente da estrada (paralela à estrada); composições projetadas para ficar perpendiculares cruzando a estrada não são auto-detectadas ainda. Seleção múltipla: Ctrl+clique alterna linhas individuais, Shift+clique seleciona um intervalo, clique simples substitui apenas com essa linha.</Portuguese>
     <Russian>Список с множественным выбором композиций, отбираемых при появлении блокпоста. Валидатор перебирает отмеченные классы в перемешанном порядке в каждой точке-кандидате на дороге и использует первую, которая подходит к позиции, привязанной к дороге (уклон / поверхность / зазор / проверка соседних зданий - всё масштабируется по реальной оболочке композиции, а не фиксированному диску 10 м). Когда селектор пуст, выполнение возвращается к устаревшему поиску по категории CheckpointsBarricades / Medium-or-Small. Поле Override принимает свободные имена классов для композиций модов, которые список не отображает. Появившиеся композиции принимают тангенциальное направление дороги (параллельно дороге); композиции, разработанные для размещения перпендикулярно поперёк дороги, пока не определяются автоматически. Множественный выбор: Ctrl+клик переключает отдельные строки, Shift+клик выбирает диапазон, простой клик заменяет только этой строкой.</Russian>
 </Key>
+<Key ID="STR_ALIVE_CP_ROADBLOCK_GUARD_GROUPS">
+    <English>Roadblock guard groups</English>
+    <Chinese>路障守衛小組</Chinese>
+    <Chinesesimp>路障守卫小组</Chinesesimp>
+    <Spanish>Grupos de guardia del control</Spanish>
+    <French>Groupes de garde du barrage</French>
+    <Portuguese>Grupos de guarda do bloqueio</Portuguese>
+    <Russian>Охранные группы блокпоста</Russian>
+</Key>
+<Key ID="STR_ALIVE_CP_ROADBLOCK_GUARD_GROUPS_COMMENT">
+    <English>How many groups hold each roadblock. They man its towers and bunkers first, the highest posts first, and the rest stand at the barrier.</English>
+    <Chinese>每個路障由多少個小組駐守。他們先進駐路障的塔樓和掩體，從最高的位置開始，其餘的人守在路障旁。</Chinese>
+    <Chinesesimp>每个路障由多少个小组驻守。他们先进驻路障的塔楼和掩体，从最高的位置开始，其余的人守在路障旁。</Chinesesimp>
+    <Spanish>Cuántos grupos defienden cada control. Primero ocupan sus torres y búnkeres, empezando por los puestos más altos, y el resto se queda en la barrera.</Spanish>
+    <French>Combien de groupes tiennent chaque barrage. Ils occupent d'abord ses tours et ses bunkers, en commençant par les postes les plus hauts, et les autres restent à la barrière.</French>
+    <Portuguese>Quantos grupos defendem cada bloqueio. Primeiro ocupam as torres e os bunkers, começando pelos postos mais altos, e o resto fica na barreira.</Portuguese>
+    <Russian>Сколько групп держат каждый блокпост. Сначала они занимают его вышки и бункеры, начиная с самых высоких позиций, а остальные стоят у шлагбаума.</Russian>
+</Key>
+<Key ID="STR_ALIVE_CP_ROADBLOCK_PATROL_GROUPS">
+    <English>Roadblock patrol groups</English>
+    <Chinese>路障巡邏小組</Chinese>
+    <Chinesesimp>路障巡逻小组</Chinesesimp>
+    <Spanish>Grupos de patrulla del control</Spanish>
+    <French>Groupes de patrouille du barrage</French>
+    <Portuguese>Grupos de patrulha do bloqueio</Portuguese>
+    <Russian>Патрульные группы блокпоста</Russian>
+</Key>
+<Key ID="STR_ALIVE_CP_ROADBLOCK_PATROL_GROUPS_COMMENT">
+    <English>How many groups patrol the ground round each roadblock. They stay with it and the AI Commander never sends them elsewhere.</English>
+    <Chinese>每個路障周圍有多少個小組巡邏。他們留在路障附近，AI 指揮官不會把他們調走。</Chinese>
+    <Chinesesimp>每个路障周围有多少个小组巡逻。他们留在路障附近，AI 指挥官不会把他们调走。</Chinesesimp>
+    <Spanish>Cuántos grupos patrullan el terreno alrededor de cada control. Se quedan con él y el Comandante IA nunca los manda a otro sitio.</Spanish>
+    <French>Combien de groupes patrouillent autour de chaque barrage. Ils y restent et le Commandant IA ne les envoie jamais ailleurs.</French>
+    <Portuguese>Quantos grupos patrulham o terreno em volta de cada bloqueio. Ficam com ele e o Comandante IA nunca os manda para outro lugar.</Portuguese>
+    <Russian>Сколько групп патрулирует местность вокруг каждого блокпоста. Они остаются при нём, и ИИ-командир никогда не отправляет их в другое место.</Russian>
+</Key>
 <Key ID="STR_ALIVE_CP_ROADBLOCKS">
     <English>Roadblocks:</English>
     <Chinese>路障：</Chinese>

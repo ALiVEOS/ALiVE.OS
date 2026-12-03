@@ -349,6 +349,40 @@ class CfgVehicles {
                                 defaultValue = """""";
                                 ALiVE_showWhen[] = {{"roadblocks", ">", 0}};
                         };
+                        class roadblockGuardGroups : Combo
+                        {
+                                property     = "ALiVE_civ_placement_roadblockGuardGroups";
+                                displayName  = "$STR_ALIVE_CP_ROADBLOCK_GUARD_GROUPS";
+                                tooltip      = "$STR_ALIVE_CP_ROADBLOCK_GUARD_GROUPS_COMMENT";
+                                typeName     = "STRING";
+                                expression   = "_this setVariable ['roadblockGuardGroups', _value];";
+                                defaultValue = """1""";
+                                ALiVE_showWhen[] = {{"roadblocks", ">", 0}};
+                                class Values
+                                {
+                                    class One   { name = "1"; value = "1"; default = 1; };
+                                    class Two   { name = "2"; value = "2"; };
+                                    class Three { name = "3"; value = "3"; };
+                                    class Four  { name = "4"; value = "4"; };
+                                };
+                        };
+                        class roadblockPatrolGroups : Combo
+                        {
+                                property     = "ALiVE_civ_placement_roadblockPatrolGroups";
+                                displayName  = "$STR_ALIVE_CP_ROADBLOCK_PATROL_GROUPS";
+                                tooltip      = "$STR_ALIVE_CP_ROADBLOCK_PATROL_GROUPS_COMMENT";
+                                typeName     = "STRING";
+                                expression   = "_this setVariable ['roadblockPatrolGroups', _value];";
+                                defaultValue = """0""";
+                                ALiVE_showWhen[] = {{"roadblocks", ">", 0}};
+                                class Values
+                                {
+                                    class None  { name = "None"; value = "0"; default = 1; };
+                                    class One   { name = "1"; value = "1"; };
+                                    class Two   { name = "2"; value = "2"; };
+                                    class Three { name = "3"; value = "3"; };
+                                };
+                        };
 
                         // ---- Readiness and reserves --------------------------------------
                         // Reserve-pool attributes - shared semantics with mil_placement.

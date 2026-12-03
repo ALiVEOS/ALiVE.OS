@@ -49,7 +49,7 @@ ARJay, Highhead, Jman
 // other garrison groups.
 if (!isServer) exitWith {};
 
-params ["_group","_position","_radius","_moveInstantly", ["_onlyProfiled", false], ["_profileCount",0], ["_profileID",nil], ["_guardPatrolPercentage",50], ["_patrolBehaviour","SAFE"], ["_patrolSpeed","LIMITED"], ["_preferredGarrison","",[""]], ["_fillShortfall",true,[false]], ["_preferredIndicesOnly",false,[false]], ["_groupPosition",[],[[]]], ["_fallbackRadius",0,[0]], ["_fieldworkFirst",false,[false]]];
+params ["_group","_position","_radius","_moveInstantly", ["_onlyProfiled", false], ["_profileCount",0], ["_profileID",nil], ["_guardPatrolPercentage",50], ["_patrolBehaviour","SAFE"], ["_patrolSpeed","LIMITED"], ["_preferredGarrison","",[""]], ["_fillShortfall",true,[false]], ["_preferredIndicesOnly",false,[false]], ["_groupPosition",[],[[]]], ["_fallbackRadius",0,[0]], ["_fieldworkFirst",false,[false]], ["_roadblockSeats",[],[[]]]];
 
 // The debug switch is set by the first ALiVE module to start. A mission that garrisons a group from its own
 // scripts with no module placed has none, and every check of it below then threw (CLN2, 278 errors).
@@ -74,6 +74,7 @@ private _profile = nil;
 
 [_group] call ALiVE_fnc_releaseGarrisonBuildings;
 _group setVariable ["ALiVE_garrisonNoHold", nil];
+_group setVariable ["ALiVE_garrisonPinAnyway", nil];
 
 // A walk still under way from an earlier order leaves these men alone from here on: this pass
 // decides where each of them goes, and a walk it starts tags its own walkers again.
@@ -305,6 +306,13 @@ private _fnc_startMovement = {
         // A man who can't reach his post mustn't hold the group's waypoints locked for as long as it's
         // spawned, so after two minutes the rest stop where they stand.
         private _giveUp = time + 120;
+        // A roadblock's guards (#1184) are held where they stop when that is within 8 m of their spot; a man stuck
+        // further out (a fence, a blocked path) is put on the spot itself, so none stands guard away from the roadblock.
+        private _pinAnyway = _movementGroup getVariable ["ALiVE_garrisonPinAnyway", false];
+        private _fnc_closeIn = {
+            params ["_unit", "_destination"];
+            if ((_unit distance2D _destination) > 8) then { _unit setPosATL _destination };
+        };
         private _ours = {
             params ["_unit"];
             !isNull _unit && {alive _unit} && {group _unit isEqualTo _movementGroup}
@@ -328,7 +336,8 @@ private _fnc_startMovement = {
                 if (!_stillAssigned || {_unit call ALiVE_fnc_unitReadyRemote}) then {
                     if (_stillAssigned) then {
                         // Pinned only on the post itself: an unreachable seat also reads ready, and he stops short of it.
-                        private _arrived = (_unit distance2D _destination) < 2.5;
+                        if (_pinAnyway) then { [_unit, _destination] call _fnc_closeIn };
+                        private _arrived = _pinAnyway || {(_unit distance2D _destination) < 2.5};
                         if (_direction >= 0) then { [_unit, _direction, _arrived] call _hold } else { [_unit, nil, _arrived] call _hold };
                     };
                     _assignments deleteAt _forEachIndex;
@@ -338,8 +347,11 @@ private _fnc_startMovement = {
             _assignments isEqualTo [] || {time > _giveUp}
         };
         {
-            _x params ["_unit"];
-            if (_unlock && {[_unit] call _ours}) then { [_unit, nil, false] call _hold };
+            _x params ["_unit", "_destination"];
+            if (_unlock && {[_unit] call _ours}) then {
+                if (_pinAnyway) then { [_unit, _destination] call _fnc_closeIn };
+                [_unit, nil, _pinAnyway] call _hold;
+            };
         } forEach _assignments;
         if (_unlock) then {
             isNil {
@@ -394,6 +406,40 @@ private _preferredClasses = _preferredHash select 1;
 private _blacklist = call ALIVE_fnc_garrisonBuildingBlacklist;
 private _excluding = !(_blacklist isEqualTo []) || {!(_areas isEqualTo [])};
 // A building no garrison may use: its class is blacklisted, or it stands in a blacklisted area.
+// A roadblock's guards (#1184): [the roadblock's middle, its own building positions]. The posts are taken first,
+// the highest first, so a tower or bunker on the roadblock is manned before anything else; the men left over
+// hold the barrier round its middle. Without this the guards were sent through the ordinary search, which
+// favours the nearest building, and on one checkpoint all four men stood on the road while both towers stood
+// empty. Every man here is held, so none goes off on patrol: the module's patrol groups do that.
+if (_roadblockSeats isNotEqualTo []) exitWith {
+    _roadblockSeats params [["_middle", _position, [[]]], ["_posts", [], [[]]]];
+    _posts = [_posts select { [_x] call _fnc_outsideAreas }, [], { _x select 2 }, "DESCEND"] call BIS_fnc_sortBy;
+    private _walks = [];
+    {
+        private _unit = _x;
+        private _onPost = _forEachIndex < count _posts;
+        private _dest = if (_onPost) then { _posts select _forEachIndex } else {
+            // round the barrier, a few metres out from its middle, on clear ground a man can reach
+            private _p = _middle getPos [4 + random 6, random 360];
+            _p = _p findEmptyPosition [0, 12, "CAManBase"];
+            if (_p isEqualTo []) then { _p = _middle getPos [6, random 360] };
+            [_p select 0, _p select 1, 0]
+        };
+        _unit setVariable ["ALiVE_garrisonSpot", _dest];
+        if (_moveInstantly) then {
+            _unit setPosATL _dest;
+            [_unit, _unit getDir _middle, true] call _fnc_hold;
+        } else {
+            _walks pushBack [_unit, _dest];
+        };
+    } forEach _units;
+    _group setVariable ["ALiVE_garrisonPinAnyway", true];
+    [_group, _walks] call _fnc_startMovement;
+    if (ALiVE_SYS_PROFILE_DEBUG_ON) then {
+        ["ALIVE_fnc_groupGarrison - %1: roadblock guard, %2 post(s) for %3 men, the highest at %4 m", _group, count _posts, count _units, if (_posts isEqualTo []) then {0} else {round ((_posts select 0) select 2)}] call ALiVE_fnc_dump;
+    };
+};
+
 private _fnc_barred = {
     params ["_b"];
     ((toLower typeOf _b) in _blacklist) || {!([_b] call _fnc_outsideAreas)}
