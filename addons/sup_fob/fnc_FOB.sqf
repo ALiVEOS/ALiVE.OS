@@ -126,13 +126,56 @@ private _settings = createHashMapFromArray [
     ["fob_arsenal", [false, "bool"]],
     ["fob_arsenal_explosives", [false, "bool"]],
     ["fob_mcs_build", [true, "bool"]],
-    ["fob_mcs_armory", ["SIDE", "text"]]
+    ["fob_mcs_armory", ["SIDE", "text"]],
+    ["fob_start", ["", "text"]],
+    ["fob_start_side", ["WEST", "text"]]
 ];
 
 switch (_operation) do {
 
     default {
         _result = [_logic, _operation, _args] call SUPERCLASS;
+    };
+
+    // The spots the module's "Start with a FOB at" setting names, markers or objects by name, and any plain
+    // Game Logic synced to the module, each made a FOB for the "Starting FOB side" side. Server, once the
+    // saved FOBs are restored.
+    case "startFOBs": {
+        private _side = [_logic, "attribute", ["fob_start_side"]] call MAINCLASS;
+        if !(_side in ["WEST", "EAST", "GUER"]) then { _side = "WEST" };
+        private _spots = [];
+        {
+            private _name = _x;
+            if (_name != "") then {
+                if (getMarkerType _name != "") then {
+                    _spots pushBack [getMarkerPos _name, markerDir _name, _name];
+                } else {
+                    private _obj = missionNamespace getVariable [_name, objNull];
+                    if (_obj isEqualType objNull && {!isNull _obj}) then {
+                        _spots pushBack [getPosATL _obj, getDir _obj, _name];
+                    } else {
+                        ["ALiVE Player FOBs - Start with a FOB at: no marker or object is called %1", _name] call ALiVE_fnc_dumpR;
+                    };
+                };
+            };
+        } forEach (([_logic, "attribute", ["fob_start"]] call MAINCLASS) splitString ",;" apply { trim _x });
+        {
+            if ((typeOf _x) == "Logic") then { _spots pushBack [getPosATL _x, getDir _x, "a synced Game Logic"] };
+        } forEach (synchronizedObjects _logic);
+        if (_spots isEqualTo []) exitWith {};
+        private _have = [_logic, "registryIDs", [_side]] call MAINCLASS;
+        if (_have isNotEqualTo []) exitWith {
+            ["ALiVE Player FOBs - %1 already has %2 FOB(s) from a saved game, so the %3 starting FOB(s) are not built", _side, count _have, count _spots] call ALiVE_fnc_dump;
+        };
+        {
+            _x params ["_pos", "_dir", "_what"];
+            private _res = ["zeusDeploy", [_side, _pos, _dir, ""]] call ALiVE_fnc_fobOps;
+            if ((_res param [0, ""]) == "") then {
+                ["ALiVE Player FOBs - the starting FOB at %1 (%2) was not built: %3", _what, mapGridPosition _pos, localize (_res param [1, ""])] call ALiVE_fnc_dumpR;
+            } else {
+                ["ALiVE Player FOBs - starting FOB %1 is up for %2 at %3 (%4)", _res select 0, _side, _what, mapGridPosition _pos] call ALiVE_fnc_dump;
+            };
+        } forEach _spots;
     };
 
     case "init": {
@@ -209,6 +252,10 @@ switch (_operation) do {
                 };
                 // Saved FOBs get their headquarters and their commanders' objectives back
                 isNil { ["restore"] call ALiVE_fnc_fobOps };
+                // Starting FOBs (Shizzak on Discord): the mission begins with a FOB already up at each spot the
+                // mission maker gave, as a Zeus deploys one. A side that already has a FOB, saved from an earlier
+                // session, gets none, so a campaign carried on does not have its starting FOBs doubled.
+                [_logic, "startFOBs"] call ALIVE_fnc_FOB;
 
                 [_logic, "broadcastMirror"] call ALIVE_fnc_FOB;
                 // What can be built and its price. Restoring saved FOBs doesn't need it and the scan
@@ -328,7 +375,7 @@ switch (_operation) do {
             };
             case (_kind isEqualTo "text"): {
                 _value = if (_raw isEqualType "") then { _raw } else { str _raw };
-                if (_name in ["fob_cap_type", "fob_supply_source", "fob_enemy_targeting", "fob_buildpreset", "fob_faction_scope", "fob_timer_cancel", "fob_mcs_armory"]) then { _value = toUpper _value };
+                if (_name in ["fob_cap_type", "fob_supply_source", "fob_enemy_targeting", "fob_buildpreset", "fob_faction_scope", "fob_timer_cancel", "fob_mcs_armory", "fob_start_side"]) then { _value = toUpper _value };
             };
             default {
                 private _n = if (_raw isEqualType "") then { parseNumber _raw } else { _raw };

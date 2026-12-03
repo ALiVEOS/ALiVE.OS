@@ -48,6 +48,18 @@
             <Key ID="STR_ALIVE_FOB_MIN_DISTANCE_COMMENT">
                 <English>A new FOB can't be deployed closer than this to another FOB, of any side.</English>
             </Key>
+            <Key ID="STR_ALIVE_FOB_START">
+                <English>Start With A FOB At</English>
+            </Key>
+            <Key ID="STR_ALIVE_FOB_START_COMMENT">
+                <English>The mission starts with a FOB already up at each place named here: marker names or object variable names, separated by commas. A Game Logic synced to this module is a starting spot too. Each is put up as a Zeus deploys one, facing the way the marker or object faces, once the saved FOBs have loaded. A side that already has a FOB from a saved game gets none, so a campaign carried on is not given them twice. Leave it empty for none.</English>
+            </Key>
+            <Key ID="STR_ALIVE_FOB_START_SIDE">
+                <English>Starting FOB Side</English>
+            </Key>
+            <Key ID="STR_ALIVE_FOB_START_SIDE_COMMENT">
+                <English>The side the starting FOBs belong to. Their faction is that side's AI Commander's, as with a FOB a Zeus deploys.</English>
+            </Key>
             <Key ID="STR_ALIVE_FOB_BUILD_TIME">
                 <English>FOB Deploy Time (s):</English>
             </Key>
