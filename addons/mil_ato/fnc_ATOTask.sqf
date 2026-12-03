@@ -354,10 +354,12 @@ switch(_operation) do {
                 };
                 ((_x select 1) isKindOf "Plane") && {_caps isEqualType []} && {"aa" in _caps}
             };
-            private _said = format ["ALiVE_ATO_aaFallback_%1", _faction];
+            // the module's own patrols name no faction, so the jet's own faction is named (and keys "said once")
+            private _aaFac = if (_faction isEqualTo "" && {count _fit > 0}) then { [(_fit select 0) select 2, "faction", ""] call ALIVE_fnc_hashGet } else { _faction };
+            private _said = format ["ALiVE_ATO_aaFallback_%1", _aaFac];
             if (count _fit > 0 && {!(missionNamespace getVariable [_said, false])}) then {
                 missionNamespace setVariable [_said, true];
-                ["ALIVE_fnc_ATOTask - %1 has no free fighter, so its %2 goes to an attack jet with air-to-air missiles (%3); said once", _faction, _type, (_fit select 0) select 1] call ALiVE_fnc_dump;
+                ["ALIVE_fnc_ATOTask - %1 has no free fighter, so its %2 goes to an attack jet with air-to-air missiles (%3); said once", _aaFac, _type, (_fit select 0) select 1] call ALiVE_fnc_dump;
             };
         };
 
@@ -805,7 +807,7 @@ switch(_operation) do {
         private _last = [_quiet, _reason, -99999] call ALIVE_fnc_hashGet;
         if (_now - _last > DENIAL_QUIET) then {
             [_quiet, _reason, _now] call ALIVE_fnc_hashSet;
-            ["ALIVE_fnc_ATOTask - sortie %1 denied: %2", _sortieId, _reason] call ALiVE_fnc_dump;
+            ["ALIVE_fnc_ATOTask - %1 sortie %2 denied: %3", [_logic, "side", ""] call ALIVE_fnc_hashGet, _sortieId, _reason] call ALiVE_fnc_dump;
         };
         _result = ["denied", _reason];
     };
