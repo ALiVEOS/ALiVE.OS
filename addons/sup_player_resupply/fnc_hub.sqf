@@ -1621,6 +1621,8 @@ switch (_op) do {
         private _pool = [ALIVE_globalForcePool, _faction, 0] call ALIVE_fnc_hashGet;
         if (_pool isEqualType "") then { _pool = parseNumber _pool };
         if (_whole > 0) then { [ALIVE_globalForcePool, _faction, _pool + _whole] call ALIVE_fnc_hashSet };
+        // the trader's Logistics tablet shows the new pool now, not at its next 30 s check (AshTray, #1182)
+        [nil, "displayForcePool", [_faction, _pool + _whole]] remoteExecCall ["ALIVE_fnc_PR", _caller];
         ["STR_ALIVE_HUB_TRADED", [_worth, _whole, _pool + _whole, ALiVE_hub_tradeCarry get _faction]] call _tell;
         ["ALiVE Logistics Hub - %1 traded in %2 (%3, damage %4) at %5: worth %6, %7 added to %8's force pool (now %9), %10 kept",
             name _caller, _class, format ["%1%2", ["other", "own side"] select _own, ["", format [", last crewed by %1", _crewSide]] select (_crewSide != "")], _dmg, _hub call BIS_fnc_netId, _worth, _whole, _faction, _pool + _whole, ALiVE_hub_tradeCarry get _faction] call ALiVE_fnc_dump;
