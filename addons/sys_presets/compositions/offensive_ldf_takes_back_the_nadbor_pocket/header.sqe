@@ -1,0 +1,5 @@
+version=54;
+name="Offensive: LDF takes back the Nadbor pocket";
+author="StoneGunstar";
+category="EdSubcat_Military";
+requiredAddons[]={"alive_main","alive_sys_profile","alive_mil_opcom","alive_mil_placement_custom","alive_mil_placement","alive_sup_cas","alive_sup_combatsupport","alive_sup_artillery","alive_sup_transport","alive_sup_player_resupply","alive_sys_data","alive_sys_playeroptions","alive_sup_group_manager","alive_sup_fob","alive_sup_multispawn"};

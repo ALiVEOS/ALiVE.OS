@@ -187,6 +187,15 @@ class Cfg3DEN {
             icon = "\A3\ui_f\data\map\markers\nato\b_inf.paa";
             useSideColorOnIcon = 1;
         };
+        class ALiVE_Preset_offensive_ldf_takes_back_the_nadbor_pocket {
+            path = "x\alive\addons\sys_presets\compositions\offensive_ldf_takes_back_the_nadbor_pocket";
+            side = 2;
+            editorCategory = "ALiVE_PresetCat";
+            editorSubcategory = "ALiVE_PresetSub";
+            displayName = "Offensive: LDF takes back the Nadbor pocket";
+            icon = "\A3\ui_f\data\map\markers\nato\b_inf.paa";
+            useSideColorOnIcon = 1;
+        };
         class ALiVE_Preset_outbreak {
             path = "x\alive\addons\sys_presets\compositions\outbreak";
             side = 0;

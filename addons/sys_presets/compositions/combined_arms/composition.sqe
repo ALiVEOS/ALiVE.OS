@@ -348,8 +348,8 @@ class items
 			};
 			class Attribute3
 			{
-				property="ALiVE_mil_placement_placeArtillery";
-				expression="_this setVariable ['placeArtillery',_value,true];";
+				property="ALiVE_mil_placement_placeArtilleryMode";
+				expression="_this setVariable ['placeArtilleryMode',_value,true];";
 				class Value
 				{
 					class data
