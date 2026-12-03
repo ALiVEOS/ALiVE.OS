@@ -21,6 +21,11 @@ class CfgFunctions {
                 file = "\x\alive\addons\ui\fnc_RscDisplayInterruptALiVE.sqf";
                 ALIVE_RECOMPILE;
             };            
+            class mainMenuLogo {
+                description = "Gold Arma 3 logo on the main menu for a profile that beat Arma Invaders";
+                file = "\x\alive\addons\ui\fnc_mainMenuLogo.sqf";
+                ALIVE_RECOMPILE;
+            };
             class copyFactionClasses {
                 description = "Copy faction classes from selected objects in 3DEN to clipboard";
                 file = "\x\alive\addons\ui\fnc_copyFactionClasses.sqf";
