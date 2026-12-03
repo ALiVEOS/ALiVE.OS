@@ -138,21 +138,40 @@ switch (_operation) do {
     };
 
     // The spots the module's "Start with a FOB at" setting names, markers or objects by name, and any plain
-    // Game Logic synced to the module, each made a FOB for the "Starting FOB side" side. Server, once the
-    // saved FOBs are restored.
+    // Game Logic synced to the module, each made a FOB. An entry can name its own side after a colon
+    // ("fob_east:EAST"); one without a side, and every synced Game Logic, takes "Starting FOB side". Server,
+    // once the saved FOBs are restored. A side that already has a FOB from a saved game builds none of its own.
     case "startFOBs": {
-        private _side = [_logic, "attribute", ["fob_start_side"]] call MAINCLASS;
-        if !(_side in ["WEST", "EAST", "GUER"]) then { _side = "WEST" };
+        private _default = [_logic, "attribute", ["fob_start_side"]] call MAINCLASS;
+        if !(_default in ["WEST", "EAST", "GUER"]) then { _default = "WEST" };
+        private _sideOf = {
+            switch (toUpper (trim _this)) do {
+                case "WEST"; case "BLUFOR": { "WEST" };
+                case "EAST"; case "OPFOR": { "EAST" };
+                case "GUER"; case "IND"; case "INDEPENDENT"; case "RESISTANCE": { "GUER" };
+                default { "" };
+            };
+        };
         private _spots = [];
         {
-            private _name = _x;
+            // a marker or object whose own name has a colon in it is taken whole
+            private _parts = if (getMarkerType _x != "" || {!isNil _x}) then { [_x] } else { _x splitString ":" };
+            private _name = trim (_parts param [0, ""]);
+            private _side = _default;
+            if (count _parts > 1) then {
+                _side = (_parts select 1) call _sideOf;
+                if (_side == "") then {
+                    ["ALiVE Player FOBs - Start with a FOB at: %1 is not a side (WEST, EAST or GUER), so %2 is %3", _parts select 1, _name, _default] call ALiVE_fnc_dumpR;
+                    _side = _default;
+                };
+            };
             if (_name != "") then {
                 if (getMarkerType _name != "") then {
-                    _spots pushBack [getMarkerPos _name, markerDir _name, _name];
+                    _spots pushBack [getMarkerPos _name, markerDir _name, _name, _side];
                 } else {
                     private _obj = missionNamespace getVariable [_name, objNull];
                     if (_obj isEqualType objNull && {!isNull _obj}) then {
-                        _spots pushBack [getPosATL _obj, getDir _obj, _name];
+                        _spots pushBack [getPosATL _obj, getDir _obj, _name, _side];
                     } else {
                         ["ALiVE Player FOBs - Start with a FOB at: no marker or object is called %1", _name] call ALiVE_fnc_dumpR;
                     };
@@ -160,22 +179,29 @@ switch (_operation) do {
             };
         } forEach (([_logic, "attribute", ["fob_start"]] call MAINCLASS) splitString ",;" apply { trim _x });
         {
-            if ((typeOf _x) == "Logic") then { _spots pushBack [getPosATL _x, getDir _x, "a synced Game Logic"] };
+            if ((typeOf _x) == "Logic") then { _spots pushBack [getPosATL _x, getDir _x, "a synced Game Logic", _default] };
         } forEach (synchronizedObjects _logic);
         if (_spots isEqualTo []) exitWith {};
-        private _have = [_logic, "registryIDs", [_side]] call MAINCLASS;
-        if (_have isNotEqualTo []) exitWith {
-            ["ALiVE Player FOBs - %1 already has %2 FOB(s) from a saved game, so the %3 starting FOB(s) are not built", _side, count _have, count _spots] call ALiVE_fnc_dump;
-        };
         {
-            _x params ["_pos", "_dir", "_what"];
-            private _res = ["zeusDeploy", [_side, _pos, _dir, ""]] call ALiVE_fnc_fobOps;
-            if ((_res param [0, ""]) == "") then {
-                ["ALiVE Player FOBs - the starting FOB at %1 (%2) was not built: %3", _what, mapGridPosition _pos, localize (_res param [1, ""])] call ALiVE_fnc_dumpR;
-            } else {
-                ["ALiVE Player FOBs - starting FOB %1 is up for %2 at %3 (%4)", _res select 0, _side, _what, mapGridPosition _pos] call ALiVE_fnc_dump;
+            private _side = _x;
+            private _mine = _spots select { (_x select 3) == _side };
+            if (_mine isNotEqualTo []) then {
+                private _have = [_logic, "registryIDs", [_side]] call MAINCLASS;
+                if (_have isNotEqualTo []) then {
+                    ["ALiVE Player FOBs - %1 already has %2 FOB(s) from a saved game, so its %3 starting FOB(s) are not built", _side, count _have, count _mine] call ALiVE_fnc_dump;
+                } else {
+                    {
+                        _x params ["_pos", "_dir", "_what"];
+                        private _res = ["zeusDeploy", [_side, _pos, _dir, ""]] call ALiVE_fnc_fobOps;
+                        if ((_res param [0, ""]) == "") then {
+                            ["ALiVE Player FOBs - the starting FOB at %1 (%2) was not built: %3", _what, mapGridPosition _pos, localize (_res param [1, ""])] call ALiVE_fnc_dumpR;
+                        } else {
+                            ["ALiVE Player FOBs - starting FOB %1 is up for %2 at %3 (%4)", _res select 0, _side, _what, mapGridPosition _pos] call ALiVE_fnc_dump;
+                        };
+                    } forEach _mine;
+                };
             };
-        } forEach _spots;
+        } forEach ["WEST", "EAST", "GUER"];
     };
 
     case "init": {
