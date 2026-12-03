@@ -50,6 +50,6 @@ if (_keep) then {
     waitUntil { isNull _veh };
 };
 
-[_type, _pos, _dir, _callsign, _code, _settings] call NEO_fnc_groundSpawn;
+[_type, _pos, _dir, _callsign, _code, _settings, _side] call NEO_fnc_groundSpawn;
 ["STR_ALIVE_CS_MSG_BACK_ON_STATION", _callsign] call _say;
 if (!isNil "ALIVE_sys_statistics_fnc_feedEvent") then { [["Event","SupportAsset"], ["what","Respawned"], ["support","Ground"], ["callsign",_callsign], ["side",[str _side, _side] select (_side isEqualType "")]] call ALIVE_sys_statistics_fnc_feedEvent };

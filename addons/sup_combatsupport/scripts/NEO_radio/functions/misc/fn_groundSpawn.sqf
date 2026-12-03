@@ -7,9 +7,12 @@
     Returns: [vehicle, group, order loop handle]
     Author: Jman
 */
-params ["_type", "_pos", "_dir", "_callsign", "_code", ["_settings", []]];
+params ["_type", "_pos", "_dir", "_callsign", "_code", ["_settings", []], ["_sideWas", sideUnknown, [sideUnknown]]];
 _settings params [["_logistics", false], ["_logisticsSource", 0], ["_disarm", 70], ["_mineCheck", true], ["_patrolWait", 30]];
 private _side = switch (getNumber (configFile >> "CfgVehicles" >> _type >> "side")) do { case 1: {WEST}; case 2: {RESISTANCE}; default {EAST} };
+// a respawn serves the side the lost one served: an editor-placed vehicle crewed by another side than its
+// class (a captured truck) came back as its class's side
+if (_sideWas in [WEST, EAST, RESISTANCE]) then { _side = _sideWas };
 
 // a kept deck or roof height needs something still under it (a building can be destroyed since):
 // with nothing there the asset comes back on the ground below, as it always did
