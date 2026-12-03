@@ -145,7 +145,7 @@ class ALiVE_SiteWhoWindow {
             x = 0.36 * safezoneW + safezoneX;
             y = 0.318 * safezoneH + safezoneY;
             w = 0.28 * safezoneW;
-            h = 0.055 * safezoneH;
+            h = 0.057 * safezoneH;
         };
         class SiteWho_Title0: SiteUI_RscText {
             idc = 92953;
