@@ -2481,6 +2481,27 @@ class CfgVehicles {
                             };
                     };
             };
+            class ALiVE_LambsCampTask: Combo
+            {
+                    property =  MVAR(ALiVE_LambsCampTask);
+                    displayName = "$STR_ALIVE_LAMBS_CAMP_TASK";
+                    tooltip = "$STR_ALIVE_LAMBS_CAMP_TASK_COMMENT";
+                    defaultValue = """false""";
+                    ALiVE_showWhen[] = {{"ALiVE_ModConflicts","is","INTEGRATE"}};
+                    class Values
+                    {
+                            class No
+                            {
+                                    name = "No";
+                                    value = "false";
+                            };
+                            class Yes
+                            {
+                                    name = "Yes";
+                                    value = "true";
+                            };
+                    };
+            };
             class ALiVE_LambsDebug: Combo
             {
                     property =  MVAR(ALiVE_LambsDebug);

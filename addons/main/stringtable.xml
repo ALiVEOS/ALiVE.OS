@@ -408,6 +408,34 @@
     <Russian>Когда «Другие моды ИИ» в режиме «Интеграция». Нет (по умолчанию): запросы огня от LAMBS идут в Военную артиллерию ALiVE по правилам ALiVE.\nДа: кроме того, свободные батареи ALiVE с боезапасом предлагаются LAMBS, чтобы он вёл огонь сам. Выпущенные LAMBS снаряды списываются с батареи, после чего она остывает.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_LAMBS_CAMP_TASK">
+    <English>Integrate: camp guards use LAMBS camp</English>
+    <Chinesesimp>整合:营地守卫使用 LAMBS 营地任务</Chinesesimp>
+    <Chinese>整合:營地守衛使用 LAMBS 營地任務</Chinese>
+    <Spanish>Integrar: los guardias de campamento usan el campamento de LAMBS</Spanish>
+    <French>Intégrer : les gardes de camp utilisent le camp LAMBS</French>
+    <Portuguese>Integrar: os guardas do acampamento usam o acampamento do LAMBS</Portuguese>
+    <Russian>Интеграция: охрана лагеря использует лагерь LAMBS</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_LAMBS_CAMP_TASK_COMMENT">
+    <English>Needs Other AI mods set to Integrate.
+No (default): guards at a camp garrison it the way ALiVE's guards always do.
+Yes: guards at Military Placement's random camps, and at a custom objective's composition or field HQ, use LAMBS' camp task instead. They spread round the middle of the camp, man any gun there and rest in the tents and huts until they come under fire. They still hold the camp.</English>
+    <Chinesesimp>“其他 AI 模组”设为“整合”时有效。否(默认):营地的守卫像 ALiVE 守卫一样驻守营地。
+是:军事部署随机营地以及自定义目标的建筑群或野战指挥部的守卫改用 LAMBS 营地任务在营地周围休整:围在中央、操作那里的武器、部分进入帐篷和小屋,直到遭到射击。他们仍然守住营地。</Chinesesimp>
+    <Chinese>「其他 AI 模組」設為「整合」時有效。否(預設):營地的守衛像 ALiVE 守衛一樣駐守營地。
+是:軍事部署隨機營地以及自訂目標的建築群或野戰指揮部的守衛改用 LAMBS 營地任務在營地周圍休整:圍在中央、操作那裡的武器、部分進入帳篷和小屋,直到遭到射擊。他們仍然守住營地。</Chinese>
+    <Spanish>Con Otros mods de IA en Integrar. No (por defecto): los guardias de un campamento lo guarnecen como los guardias de ALiVE.
+Sí: los guardias de los campamentos aleatorios de Colocación Militar y de la composición o el cuartel de campaña de un objetivo personalizado descansan en el campamento con la tarea de campamento de LAMBS: alrededor del centro, en las armas que haya, algunos en tiendas y casetas, hasta que reciben fuego. Siguen defendiendo el campamento.</Spanish>
+    <French>Avec Autres mods d'IA sur Intégrer. Non (par défaut) : les gardes d'un camp le tiennent en garnison comme les gardes ALiVE.
+Oui : les gardes des camps aléatoires du Placement militaire et de la composition ou du QG de campagne d'un objectif personnalisé se reposent au camp avec la tâche de camp de LAMBS : autour du centre, sur les armes présentes, certains dans les tentes et cabanes, jusqu'à ce qu'ils soient pris sous le feu. Ils tiennent toujours le camp.</French>
+    <Portuguese>Com Outros mods de IA em Integrar. Não (padrão): os guardas de um acampamento guarnecem-no como os guardas do ALiVE.
+Sim: os guardas dos acampamentos aleatórios do Posicionamento Militar e da composição ou QG de campanha de um objetivo personalizado descansam no acampamento com a tarefa de acampamento do LAMBS: à volta do centro, nas armas que houver, alguns nas tendas e cabanas, até ficarem sob fogo. Continuam a defender o acampamento.</Portuguese>
+    <Russian>Когда «Другие моды ИИ» в режиме «Интеграция». Нет (по умолчанию): охрана лагеря занимает его как гарнизон ALiVE.
+Да: охрана случайных лагерей Военного размещения и композиции или полевого штаба пользовательской цели отдыхает в лагере по задаче лагеря LAMBS: вокруг центра, у имеющегося оружия, часть в палатках и хижинах, пока не попадёт под огонь. Они по-прежнему удерживают лагерь.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_LAMBS_DEBUG">
     <English>Integrate: debug</English>
     <Chinesesimp>整合:调试</Chinesesimp>
@@ -1087,5 +1115,53 @@
     <French>Un administrateur connecté peut toujours utiliser le module, une mission ne peut donc pas en exclure son auteur. Une condition contenant une erreur ne laisse entrer personne et est écrite une fois dans le RPT.</French>
     <Portuguese>Um administrador logado sempre pode usar o módulo, assim uma missão não consegue bloquear o seu criador. Uma condição com erro não deixa ninguém entrar e é registrada uma vez no RPT.</Portuguese>
     <Russian>Вошедший администратор всегда может пользоваться модулем, поэтому миссия не может закрыть доступ своему автору. Условие с ошибкой не пускает никого и один раз записывается в RPT.</Russian>
+</Key>
+<Key ID="STR_ALIVE_HINT_CAMPS_TITLE">
+    <English>Groups at Camps and Fieldworks</English>
+</Key>
+<Key ID="STR_ALIVE_HINT_CAMPS_SHORT">
+    <English>Military Placement</English>
+</Key>
+<Key ID="STR_ALIVE_HINT_CAMPS_DESC">
+    <English>%3Military Placement%4 has two settings for its small objectives.%1%2%3Groups at Camps and Fieldworks%4 sets how many groups at most go to one random camp or fieldwork, its garrison included. 2 is a good start. Any more go to the module's other objectives. Leave it empty and they are placed as at any other objective.%1%2%3Fieldworks%4 uses the trenches, bunkers and other fieldworks listed in the terrain's index. With %3Garrison first%4, garrisons move into them before ordinary buildings. %3Strengthen objectives%4 does that and also puts military objectives with fieldworks higher up the list. %3Own objectives%4 does both and also turns clusters of fieldworks into objectives of their own. %3Ignore%4 is the default.%1%2%3Military Placement (Custom Objective)%4 has Fieldworks too, with Ignore and Garrison first.</English>
+</Key>
+<Key ID="STR_ALIVE_HINT_CAMPS_TIP">
+    <English>Fieldworks need an ALiVE 3 terrain index, version 3.1 or later. With an older index the setting does nothing.</English>
+</Key>
+<Key ID="STR_ALIVE_HINT_KILLBOX_TITLE">
+    <English>Kill Box</English>
+</Key>
+<Key ID="STR_ALIVE_HINT_KILLBOX_SHORT">
+    <English>Keep an area spawned for air attack</English>
+</Key>
+<Key ID="STR_ALIVE_HINT_KILLBOX_DESC">
+    <English>A kill box keeps the AI in an area spawned so aircraft can attack it, even with no one on the ground nearby.%1%2The mission maker turns on %3Kill Box Markers%4 on the %3Virtual AI System%4 module. It is off by default, as a big box spawns a lot of AI.%1%2Place a map marker whose text starts with %3KILLBOX%4. You can add a radius after it, for example KILLBOX 2000 or KILLBOX 2km, up to 5 km. With no radius it uses the Spawn Radius.%1%2Everything inside stays spawned while the marker is there and a player is within 10 km of it. Delete the marker to end it.%1%2%3Kill Box Markers by%4 sets who may place one. Leave it empty to let any player, or list admin and Steam IDs. A KILLBOX marker from anyone else is ignored.</English>
+</Key>
+<Key ID="STR_ALIVE_HINT_KILLBOX_TIP">
+    <English>The radius comes from the marker text, not the marker's shape.</English>
+</Key>
+<Key ID="STR_ALIVE_HINT_REJOIN_TITLE">
+    <English>Rejoin Pass</English>
+</Key>
+<Key ID="STR_ALIVE_HINT_REJOIN_SHORT">
+    <English>Keep a save in a different slot</English>
+</Key>
+<Key ID="STR_ALIVE_HINT_REJOIN_DESC">
+    <English>With %3Allow Different Class Rejoin%4 off, a player who rejoins in a different class from their saved one is turned away. An admin can let one player through.%1%2Open the ALiVE menu, then %3Admin Actions%4, then %3Player Persistence%4, and choose %3Let the next player rejoin as a different class%4.%1%2The next player who rejoins in a different class keeps their save, and the save takes the new class. The pass is then used up.%1%2An unused pass lapses after 15 minutes. %3Cancel the different class pass%4 withdraws it sooner.</English>
+</Key>
+<Key ID="STR_ALIVE_HINT_REJOIN_TIP">
+    <English>Only admins see these entries, and only while Player Persistence is on and Allow Different Class Rejoin is off.</English>
+</Key>
+<Key ID="STR_ALIVE_HINT_ACEC2_TITLE">
+    <English>C2ISTAR from the ACE Menu</English>
+</Key>
+<Key ID="STR_ALIVE_HINT_ACEC2_SHORT">
+    <English>Open the tablets with ACE</English>
+</Key>
+<Key ID="STR_ALIVE_HINT_ACEC2_DESC">
+    <English>With ACE loaded, C2ISTAR is also in the ACE self-interaction menu, under %3ALiVE%4, then %3C2ISTAR%4.%1%2Select C2ISTAR itself to open its menu of tablets, or go straight to one: %3Personnel%4, %3Intel%4, %3Tasks%4 or %3Operations%4.%1%2The same access rules apply as in the ALiVE menu. The player needs an allowed role and an access item. That can be the item set on the C2ISTAR module, a laser designator by default, a custom access item or the ALiVE tablet.</English>
+</Key>
+<Key ID="STR_ALIVE_HINT_ACEC2_TIP">
+    <English>The entry is there only when the mission has the C2ISTAR module.</English>
 </Key>
 </Container></Package></Project>

@@ -17,7 +17,7 @@ String - operation
 Array - arguments
 
 Operations (callers outside this file):
-"init"      [debug, artilleryPool]   - every machine, from the ALiVE (Required) module
+"init"      [debug, artilleryPool, campTask]   - every machine, from the ALiVE (Required) module
 "active"                             - true when Integrate is on and LAMBS is loaded here and on the server
 "attach"    [group, profile]         - server, when a profile spawns; any machine, when a group becomes local
 "detach"    [group, profile]         - server, when a profile despawns, before its waypoints are saved
@@ -31,6 +31,10 @@ Operations (callers outside this file):
 "stop"      [group, reason]          - owner, end the group's LAMBS task
 "mayMove"   [group, owner id]        - server, false when the group is LAMBS' and that machine has not said it runs LAMBS
 "stats"                              - log this machine's counters
+"canCamp"                            - true when Integrate is on, the module's camp setting is Yes and LAMBS has
+                                       its camp task
+"camp"      [group, position, range, teleport] - server, a camp's guards sit about the camp under LAMBS' camp
+                                       task instead of an ALiVE garrison; true when LAMBS takes them
 
 Nothing here is called over the network. The machine that owns a group and the server talk through
 ALiVE_fnc_lambsRemote, which checks who sent each call; a report sent straight to this function is refused.
@@ -53,6 +57,7 @@ Examples:
 
 Author:
 Goldwep
+Jman
 ---------------------------------------------------------------------------- */
 
 // LAMBS Danger names, live and dev. Each was checked in the live release (tag 2.6.2, version 2.6.2.1) and
@@ -87,6 +92,7 @@ Goldwep
 #define L_FNC_FRIENDLIES     "lambs_main_fnc_findNearbyFriendlies"
 #define L_FNC_HASARTY        "lambs_wp_fnc_sideHasArtillery"
 #define L_FNC_ARTYREGISTER   "lambs_wp_fnc_taskArtilleryRegister"
+#define L_FNC_CAMP           "lambs_wp_fnc_taskCamp"
 // CBA event names are not case sensitive: LAMBS raises the first as lambs_danger_onContact
 #define L_EVENTS             [["lambs_danger_OnContact", "contact"], ["lambs_danger_OnAssess", "assess"], ["lambs_danger_OnReinforce", "reinforce"], ["lambs_danger_OnArtilleryCalled", "artycalled"], ["lambs_main_OnPanic", "panic"], ["lambs_main_OnFleeing", "fleeing"]]
 
@@ -100,6 +106,7 @@ Goldwep
 
 // ALiVE's own names
 #define A_DEFEND_WP          "ALiVE_lambs_defend"
+#define A_CAMP_WP            "ALiVE_lambs_camp"
 // ACE's headless transfer, which moves groups itself: see "aceHold"
 #define A_ACE_ON             "acex_headless_enabled"
 #define A_ACE_BLACKLIST      "acex_headless_blacklist"
@@ -193,15 +200,38 @@ switch (_operation) do {
         _result = ACTIVE && {LHAS(L_FNC_RESET)};
     };
 
+    case "canCamp": {
+        _result = ACTIVE && {missionNamespace getVariable ["ALiVE_lambs_campTask", false]} && {LHAS(L_FNC_RESET)} && {LHAS(L_FNC_CAMP)};
+    };
+
+    // The guards of a camp sit about it the way LAMBS' camp task has them: round the middle, a gun manned if
+    // there is one, some in the tents and huts, until they are shot at (Spicy, #1185). The task's own patrol is
+    // left off, as it splits men into a group of its own that the profile does not know about. Its follow-up
+    // is a hold at the camp, as the guards are pinned there. Both waypoints are marked so a despawn does not
+    // save them onto the profile; the camp is laid again each time the group spawns.
+    case "camp": {
+        _args params [["_group", grpNull], ["_position", []], ["_range", 50], ["_teleport", true]];
+        _result = false;
+        if (isNull _group || {!local _group} || {count _position < 2} || {!(["canCamp"] call ALiVE_fnc_lambs)}) exitWith {};
+        { deleteWaypoint _x } forEach +(waypoints _group);
+        private _before = count waypoints _group;
+        [_group, _position, _range, [], _teleport, false, 0] call LFNC(L_FNC_CAMP);
+        { if (_forEachIndex >= _before) then { _x setWaypointName A_CAMP_WP } } forEach waypoints _group;
+        _result = (waypoints _group) findIf { waypointName _x == A_CAMP_WP } > -1;
+        TALLY(["camp_failed", "camp"] select _result);
+        if (DEBUGON) then { ["ALiVE LAMBS: %1 sets up camp at %2 (%3 m, taken: %4).", _group, _position, round _range, _result] call ALiVE_fnc_dump };
+    };
+
     case "stats": {
         ["ALiVE LAMBS: counters on this machine: %1", ALiVE_lambs_stats toArray false] call ALiVE_fnc_dump;
         _result = +ALiVE_lambs_stats;
     };
 
     case "init": {
-        _args params [["_debug", "false"], ["_pool", "false"]];
+        _args params [["_debug", "false"], ["_pool", "false"], ["_camp", "false"]];
         if (_debug isEqualType "") then { _debug = _debug in ["true", "1"] };
         if (_pool isEqualType "") then { _pool = _pool in ["true", "1"] };
+        if (_camp isEqualType "") then { _camp = _camp in ["true", "1"] };
 
         // the mode is read by ALiVE_fnc_modConflicts, started just before this
         private _t = diag_tickTime;
@@ -215,6 +245,7 @@ switch (_operation) do {
             publicVariable "ALiVE_lambs_debug";
             ALiVE_lambs_pool = _pool;
             publicVariable "ALiVE_lambs_pool";
+            ALiVE_lambs_campTask = _camp;
             if (_mode == "INTEGRATE") then {
                 private _why = switch (true) do {
                     case (!_loaded): { "LAMBS Danger (with its waypoints addon) is not loaded on the server" };
@@ -602,7 +633,7 @@ switch (_operation) do {
             private _name = [_this, "name", ""] call ALiVE_fnc_hashGet;
             private _position = [_this, "position", [0,0,0]] call ALiVE_fnc_hashGet;
             private _type = [_this, "type", "MOVE"] call ALiVE_fnc_hashGet;
-            !(!(_name in (L_WP_NAMES + [A_DEFEND_WP]))
+            !(!(_name in (L_WP_NAMES + [A_DEFEND_WP, A_CAMP_WP]))
             && {_keep isEqualTo [] || {(_keep findIf { (_x select 0) distance2D _position < 2 && {(_x select 1) == _type} }) > -1}})
         };
         // with the pathfinder on, saved waypoints wait in the pending list before they reach the profile

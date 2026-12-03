@@ -35,6 +35,46 @@ class CfgHints
             image = "x\alive\addons\ui\logo_alive_square.paa";
             noImage = false;
         };
+        class ALiVE_campGroups
+        {
+            displayName = "$STR_ALIVE_HINT_CAMPS_TITLE";
+            displayNameShort = "$STR_ALIVE_HINT_CAMPS_SHORT";
+            description = "$STR_ALIVE_HINT_CAMPS_DESC";
+            tip = "$STR_ALIVE_HINT_CAMPS_TIP";
+            arguments[] = {};
+            image = "x\alive\addons\ui\logo_alive_square.paa";
+            noImage = false;
+        };
+        class ALiVE_killBox
+        {
+            displayName = "$STR_ALIVE_HINT_KILLBOX_TITLE";
+            displayNameShort = "$STR_ALIVE_HINT_KILLBOX_SHORT";
+            description = "$STR_ALIVE_HINT_KILLBOX_DESC";
+            tip = "$STR_ALIVE_HINT_KILLBOX_TIP";
+            arguments[] = {};
+            image = "x\alive\addons\ui\logo_alive_square.paa";
+            noImage = false;
+        };
+        class ALiVE_rejoinPass
+        {
+            displayName = "$STR_ALIVE_HINT_REJOIN_TITLE";
+            displayNameShort = "$STR_ALIVE_HINT_REJOIN_SHORT";
+            description = "$STR_ALIVE_HINT_REJOIN_DESC";
+            tip = "$STR_ALIVE_HINT_REJOIN_TIP";
+            arguments[] = {};
+            image = "x\alive\addons\ui\logo_alive_square.paa";
+            noImage = false;
+        };
+        class ALiVE_aceC2istar
+        {
+            displayName = "$STR_ALIVE_HINT_ACEC2_TITLE";
+            displayNameShort = "$STR_ALIVE_HINT_ACEC2_SHORT";
+            description = "$STR_ALIVE_HINT_ACEC2_DESC";
+            tip = "$STR_ALIVE_HINT_ACEC2_TIP";
+            arguments[] = {};
+            image = "x\alive\addons\ui\logo_alive_square.paa";
+            noImage = false;
+        };
     };
 };
 

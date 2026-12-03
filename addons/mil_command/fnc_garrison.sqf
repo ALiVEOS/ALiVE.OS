@@ -45,6 +45,7 @@ _fillShortfall = true;
 _hadModuleSetting = false;
 private _fieldworkFirst = false;
 _preferredIndicesOnly = false;
+private _campGuard = false;
 // SPE garrison: radius to sweep for CBA AI Building Positions (the objective's Size). (#945)
 _cbaRadius = 300;
 // The objective this garrison was sent to hold, when the caller has one. Slot [2] began as
@@ -102,6 +103,9 @@ if (_args isEqualType []) then {
     // The placement module's Fieldworks setting: trenches and bunkers the terrain's index lists are seated before
     // ordinary buildings. Off when the slot is missing, as it is from every caller that is not a placement module.
     _fieldworkFirst = _args param [12, false, [false]];
+    // A camp's own guards (Military Placement's random camps, a custom objective's composition and field HQ).
+    // Under LAMBS Integrate they sit about the camp with LAMBS' camp task in place of a garrison (#1185).
+    _campGuard = _args param [13, false, [false]];
 };
 
 // A caller with no placement module behind it is given the mission's list. The
@@ -200,7 +204,9 @@ if (count _waypoints > 0) then {
 // Note also that the clear just above runs at every spawn, so an order a virtual
 // garrison guard was carrying, a commander's counterattack route for instance, is
 // wiped the moment it spawns. That is pre-existing and not changed here.
-if (_guardPatrolPercentage > 0) then {
+// A camp under LAMBS' camp task stays at the camp, so it is not sent wandering while virtual either. Asked
+// again at spawn below: LAMBS may not have finished setting up when a placement module gives this order.
+if (_guardPatrolPercentage > 0 && {!(_campGuard && {["canCamp"] call ALiVE_fnc_lambs})}) then {
     // A third of the module's own guard radius, deliberately not of the search radius. Tied
     // to the search it would scale with the objective, and a guard told to hold a 700 m
     // objective would wander 230 m from his post.
@@ -245,6 +251,9 @@ if (_type == "entity" && {count (_assignments select 1) == 0}) then {
         }) > -1;
         if (_watched) then { _moveInstantly = false };
     };
+
+    // LAMBS' camp task in place of the garrison when the module asks for it and LAMBS can; otherwise as before
+    if (_campGuard && {["camp", [_group, _searchCentre, (_objectiveSize max 30) min 100, _moveInstantly]] call ALiVE_fnc_lambs}) exitWith {};
 
     if (_profileType == "SPE") then {
     	// DEBUG -------------------------------------------------------------------------------------
