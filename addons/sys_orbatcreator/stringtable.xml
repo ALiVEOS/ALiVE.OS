@@ -372,7 +372,7 @@
     <English>No %1 groups yet.</English>
 </Key>
 <Key ID="STR_ALIVE_FS_CAT_NOT_DRAWN">
-    <English>ALiVE's placement does not draw groups from %1. Move them to another category to have them placed.</English>
+    <English>ALiVE's placement does not draw groups from %1. To have one placed, delete it here and make it again in a category ALiVE draws from: Infantry, SpecOps, Motorized, Mechanized, Armored, Artillery, Air or Naval.</English>
 </Key>
 <Key ID="STR_ALIVE_FS_BR_TITLE">
     <English>Pick classes</English>

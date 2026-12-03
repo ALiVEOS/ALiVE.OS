@@ -47,7 +47,24 @@ if (_mode == "local" || {getNumber (_cfg >> "ALiVE_FS_force") != 1}) then {
     // headgear and facewear are randomised by the game, and radio mods swap the map, radio and GPS:
     // none of those is the mission dressing the unit
     { _class set [_x, _now select _x] } forEach [6, 7, 9];
+    // the rifle, launcher and pistol by their base weapon only: a weapon class with attachments built in
+    // (LinkedItems), or a mod that changes the attachments or the loaded magazine, is still its class gear.
+    // Compared with them, a Studio loadout was skipped, attachments and all (milfmadness, #orbatron).
+    private _norm = { params ["_l"]; _l = +_l; { private _w = _l select _x; if (_w isEqualType [] && {count _w > 0}) then { _l set [_x, toLower ([_w select 0] call BIS_fnc_baseWeapon)] } } forEach [0, 1, 2]; _l };
+    _now = [_now] call _norm;
+    _class = [_class] call _norm;
     _asClass = _now isEqualTo _class;
+    if (!_asClass) then {
+        // said once per class on this machine, naming what differed, so a skipped loadout is never silent
+        private _said = missionNamespace getVariable ["ALiVE_FS_skipSaid", []];
+        if !((typeOf _unit) in _said) then {
+            _said pushBack (typeOf _unit);
+            missionNamespace setVariable ["ALiVE_FS_skipSaid", _said];
+            private _slots = ["rifle", "launcher", "pistol", "uniform", "vest", "backpack", "headgear", "facewear", "binoculars", "items"];
+            diag_log format ["ALiVE faction: %1 (%2) kept the gear the mission gave the unit, not its Studio loadout: its %3 differs from the class loadout. A class with ALiVE_FS_force = 1 is always dressed.",
+                typeOf _unit, _mode, ((_slots select { private _i = _slots find _x; !((_now select _i) isEqualTo (_class select _i)) }) joinString ", ")];
+        };
+    };
 };
 
 // this machine only: another machine that takes him over looks at his gear, not at a flag
