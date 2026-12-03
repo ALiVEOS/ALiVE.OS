@@ -1420,6 +1420,10 @@ switch (_operation) do {
                         (SCOM_getControl(SCOMTablet_CTRL_MainDisplay,_x)) ctrlShow false;
                     } foreach [SCOMTablet_CTRL_MainMap,SCOMTablet_CTRL_IntelTypeTitle,SCOMTablet_CTRL_IntelTypeList,SCOMTablet_CTRL_BL1,SCOMTablet_CTRL_BL2,SCOMTablet_CTRL_BL3,SCOMTablet_CTRL_BR1,SCOMTablet_CTRL_BR3];
 
+                    // the Commander's Picture layout: the status line (an entry's detail when one is picked) under the list
+                    // and map, where Refresh does not cover it
+                    [_logic,"cmdListWidth","COMMANDER"] call MAINCLASS;
+
                     private _editList = SCOM_getControl(SCOMTablet_CTRL_MainDisplay,SCOMTablet_CTRL_EditList);
                     lbClear _editList;
                     _editList ctrlShow true;
@@ -1611,9 +1615,7 @@ switch (_operation) do {
                         {
                             // the diary keeps structured text: tags out, escapes back
                             private _plain = ((((_x regexReplace ["<[^>]*>", ""]) regexReplace ["&lt;", "<"]) regexReplace ["&gt;", ">"]) regexReplace ["&amp;", "&"]);
-                            private _i = _editList lbAdd _plain;
-                            _editList lbSetTooltip [_i, _plain];
-                            _editList lbSetSelectColor [_i, [1,1,1,1]];
+                            [_logic,"lbAddWrapped",[_editList, _plain, _plain, _forEachIndex, [1,1,1,1]]] call MAINCLASS;
                         } foreach _lines;
                         [_logic,"cmdText",[SCOMTablet_CTRL_IntelStatus, if (_lines isEqualTo []) then {
                             [localize "STR_ALIVE_SCOM_CMD_AIR_EMPTY", localize "STR_ALIVE_SCOM_CMD_RADIO_EMPTY"] select (_tab == "RADIO")
@@ -1636,6 +1638,8 @@ switch (_operation) do {
 
                     private _commandState = [_logic,"commandState"] call MAINCLASS;
                     private _rows = [_commandState,"cmdRows",[]] call ALIVE_fnc_hashGet;
+                    // a long row is wrapped over several list rows, each holding its entry's place in _rows
+                    if (_selectedIndex >= 0) then { _selectedIndex = _selectedList lbValue _selectedIndex };
 
                     if (_selectedIndex >= 0 && {_selectedIndex < count _rows}) then {
                         private _row = _rows select _selectedIndex;
@@ -1762,6 +1766,8 @@ switch (_operation) do {
                     // one of the player's own air requests picked: Cancel while it is still open
 
                     (_args select 0) params ["_selectedList","_selectedIndex"];
+                    // a long entry takes several rows: every one of them carries the entry's number
+                    if (_selectedIndex >= 0) then { _selectedIndex = _selectedList lbValue _selectedIndex };
                     private _commandState = [_logic,"commandState"] call MAINCLASS;
                     private _rows = [_commandState,"cmdAirRows",[]] call ALIVE_fnc_hashGet;
                     private _b1 = SCOM_getControl(SCOMTablet_CTRL_MainDisplay,SCOMTablet_CTRL_BR1);
@@ -1805,6 +1811,8 @@ switch (_operation) do {
                     // a row picked: the map goes to it and its detail shows below
 
                     (_args select 0) params ["_selectedList","_selectedIndex"];
+                    // a long entry takes several rows: every one of them carries the entry's number
+                    if (_selectedIndex >= 0) then { _selectedIndex = _selectedList lbValue _selectedIndex };
 
                     private _commandState = [_logic,"commandState"] call MAINCLASS;
                     private _rows = [_commandState,"intelLogRows",[]] call ALIVE_fnc_hashGet;
@@ -4643,6 +4651,41 @@ switch (_operation) do {
 
     };
 
+    case "lbAddWrapped": {
+
+        // one entry in a tablet list, over as many rows as it needs: list rows never wrap, so a long line (the Commander's
+        // radio log, the Air lines, the Intel Log) was cut off at the list's edge. Continuation rows are indented; every
+        // row carries the entry's number as its value and the whole line as its tooltip, so a click on any row is the
+        // same entry. The width is measured on the list as it is now, so it follows the interface size.
+        // Returns the entry's first row.
+
+        _args params ["_list", ["_text", ""], ["_tip", ""], ["_value", -1], ["_colour", []]];
+        private _avail = ((ctrlPosition _list) select 2) - 0.03;
+        private _h = ctrlFontHeight _list;
+        private _indent = "    ";
+        private _rows = [];
+        private _line = "";
+        {
+            private _try = if (_line == "") then { [_x, _indent + _x] select (count _rows > 0) } else { _line + " " + _x };
+            if (_line != "" && {(_try getTextWidth ["PuristaMedium", _h]) > _avail}) then {
+                _rows pushBack _line;
+                _line = _indent + _x;
+            } else {
+                _line = _try;
+            };
+        } forEach (_text splitString " ");
+        _rows pushBack _line;
+        _result = -1;
+        {
+            private _i = _list lbAdd _x;
+            if (_result < 0) then { _result = _i };
+            _list lbSetValue [_i, _value];
+            if (_tip != "") then { _list lbSetTooltip [_i, _tip] };
+            if (_colour isNotEqualTo []) then { _list lbSetSelectColor [_i, _colour] };
+        } forEach _rows;
+
+    };
+
     case "cmdText": {
 
         // the Commander's Picture detail (12023) or status (12025) line in white: the dialog's grey is hard to read there
@@ -4986,22 +5029,22 @@ switch (_operation) do {
             private _editList = SCOM_getControl(SCOMTablet_CTRL_MainDisplay,SCOMTablet_CTRL_EditList);
             lbClear _editList;
             // rows the list holds, in order: [request ID or "", type, state, grid]
+            // a long entry takes several rows (lbAddWrapped): each row's value is its entry in _rows, _first its first row
             private _rows = [];
+            private _first = [];
             if (_mine isNotEqualTo []) then {
-                _editList lbAdd localize "STR_ALIVE_SCOM_AIR_MINE";
+                _first pushBack ([_logic,"lbAddWrapped",[_editList, localize "STR_ALIVE_SCOM_AIR_MINE", "", count _rows]] call MAINCLASS);
                 _rows pushBack ["", "", "complete", ""];
                 {
                     _x params ["_id","_type","_state","_grid","_at"];
-                    private _i = _editList lbAdd format [localize "STR_ALIVE_SCOM_AIR_ROW", _type, _grid, _states getOrDefault [_state, localize "STR_ALIVE_SCOM_AIR_FLYING"]];
-                    _editList lbSetSelectColor [_i, [1,1,1,1]];
+                    private _text = format [localize "STR_ALIVE_SCOM_AIR_ROW", _type, _grid, _states getOrDefault [_state, localize "STR_ALIVE_SCOM_AIR_FLYING"]];
+                    _first pushBack ([_logic,"lbAddWrapped",[_editList, _text, _text, count _rows, [1,1,1,1]]] call MAINCLASS);
                     _rows pushBack [_id, _type, _state, _grid];
                 } forEach _mine;
             };
             {
                 private _plain = ((((_x regexReplace ["<[^>]*>", ""]) regexReplace ["&lt;", "<"]) regexReplace ["&gt;", ">"]) regexReplace ["&amp;", "&"]);
-                private _i = _editList lbAdd _plain;
-                _editList lbSetTooltip [_i, _plain];
-                _editList lbSetSelectColor [_i, [1,1,1,1]];
+                _first pushBack ([_logic,"lbAddWrapped",[_editList, _plain, _plain, count _rows, [1,1,1,1]]] call MAINCLASS);
                 _rows pushBack ["", "", "complete", ""];
             } foreach (missionNamespace getVariable ["ALiVE_c2istar_airLines", []]);
             [_commandState,"cmdAirRows",_rows] call ALIVE_fnc_hashSet;
@@ -5012,7 +5055,7 @@ switch (_operation) do {
             (SCOM_getControl(SCOMTablet_CTRL_MainDisplay,SCOMTablet_CTRL_BR1)) ctrlShow false;
             private _sel = [_commandState,"cmdAirSel",""] call ALIVE_fnc_hashGet;
             private _idx = if (_sel == "") then { -1 } else { _rows findIf { (_x select 0) == _sel } };
-            if (_idx >= 0) then { _editList lbSetCurSel _idx };
+            if (_idx >= 0) then { _editList lbSetCurSel (_first select _idx) };
 
         };
 
@@ -5106,6 +5149,8 @@ switch (_operation) do {
             private _air = createHashMapFromArray [["open",localize "STR_ALIVE_SCOM_CMD_AIR_ASKED"],["accepted",localize "STR_ALIVE_SCOM_CMD_AIR_ACCEPTED"],["watching",localize "STR_ALIVE_SCOM_CMD_AIR_WATCHING"],["done",localize "STR_ALIVE_SCOM_CMD_AIR_DONE"],["denied",localize "STR_ALIVE_SCOM_CMD_AIR_DENIED"],["unanswered",localize "STR_ALIVE_SCOM_CMD_AIR_UNANSWERED"],["closed",localize "STR_ALIVE_SCOM_CMD_AIR_CLOSED"]];
 
             private _rows = [];
+            // a long row takes several list rows (lbAddWrapped): each list row's value is its entry in _rows, _first its first list row
+            private _first = [];
             private _markers = [];
             private _anyPos = false;
             private _header = "";
@@ -5141,16 +5186,16 @@ switch (_operation) do {
                         default { format [localize "STR_ALIVE_SCOM_CMD_LET_GO_SEEN", _seen] };
                     };
                     if (_danger >= 0 && {_state != "taken"}) then { _status = _status + format [" " + localize "STR_ALIVE_SCOM_CMD_DANGER", _danger] };
-                    private _i = _editList lbAdd _label;
-                    _editList lbSetTooltip [_i, _sources + " " + _status];
-                    _editList lbSetSelectColor [_i, [1,1,1,1]];
-                    _editList lbSetColor [_i, switch (true) do {
+                    private _i = [_logic,"lbAddWrapped",[_editList, _label, _sources + " " + _status, count _rows, [1,1,1,1]]] call MAINCLASS;
+                    _first pushBack _i;
+                    private _colour = switch (true) do {
                         case (_state == "taken"): { [0.55,0.8,0.45,1] };
                         case (_state == "going in"): { [0.5,0.7,1,1] };
                         case (_sure): { [0.55,0.8,0.45,1] };
                         case (_conf >= 0.3): { [1,0.75,0.3,1] };
                         default { [0.7,0.7,0.7,1] };
-                    }];
+                    };
+                    for "_k" from _i to ((lbSize _editList) - 1) do { _editList lbSetColor [_k, _colour] };
                     _rows pushBack ([_oid, _place, _grid, _center] + [_r, _state, _since, _conf, _sure, _airS, _groundS, _playersS, _taskTitle, _contacts, _nContacts, _nVeh, _why, _danger, _looks, _found, _faction, _sources, _status, _lookCount]);
 
                     // the objective and, when the commander shares positions, what was seen and where anyone looked
@@ -5264,7 +5309,7 @@ switch (_operation) do {
             if (_rows isNotEqualTo []) then {
                 private _sel = [_commandState,"cmdSelected",""] call ALIVE_fnc_hashGet;
                 private _idx = (_rows findIf { (_x select 0) == _sel }) max 0;
-                _editList lbSetCurSel _idx;
+                _editList lbSetCurSel (_first param [_idx, 0]);
             };
 
         };
@@ -5295,8 +5340,7 @@ switch (_operation) do {
             {
                 _x params ["_dtg","_grid","_kind","_pos","_title","_detail","_times"];
 
-                private _i = _editList lbAdd format ["%1  %2  %3", _dtg, _grid, _title];
-                _editList lbSetTooltip [_i, _detail];
+                [_logic,"lbAddWrapped",[_editList, format ["%1  %2  %3", _dtg, _grid, _title], _detail, _forEachIndex]] call MAINCLASS;
 
                 private _m = createMarkerLocal [format ["ALiVE_SCOM_log_%1", _forEachIndex], _pos];
                 _m setMarkerShapeLocal "ICON";
