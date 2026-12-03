@@ -968,7 +968,10 @@ switch(_operation) do {
                 };
 
                 if (_placement) then {
-                    if (count _clusters > 0) then {
+                    // Random camps count: a TAOR with no military locations but camp sites still places its forces at the
+                    // camps. Placement was skipped here while the camp sites stayed on as the commander's objectives, so
+                    // they showed on the map with nothing built and no one there (Spicy, #1184)
+                    if (count _clusters > 0 || {count _landClusters > 0}) then {
                         PROFILE_SCOPE(MPPLACEMENTTOTAL, "ALiVE MP startup: complete placement operation")
                         [_logic,"placement"] call MAINCLASS;
                         PROFILE_SCOPE_END(MPPLACEMENTTOTAL)
