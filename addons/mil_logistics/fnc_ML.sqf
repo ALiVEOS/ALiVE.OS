@@ -9756,9 +9756,10 @@ switch(_operation) do {
                                     if (!isNil "_remotePosition" && {count _remotePosition > 1}) then {
                                         _spawnSeed = _remotePosition;
                                     };
-                                    _position = [_logic, "prepareHelicopterLZ", [
+                                    // a landing craft wave sets off from the water (_seaFrom), so no ground search here
+                                    _position = if (_eventType == "SEA_INSERT") then { +_seaFrom } else { [_logic, "prepareHelicopterLZ", [
                                         _spawnSeed getPos [random(200), random(360)], 80
-                                    ]] call MAINCLASS;
+                                    ]] call MAINCLASS };
                                 };
                             } else {
                                 if (_eventType == "HELI_INSERT" || _eventType == "HELI_PARADROP") then {
@@ -9767,9 +9768,11 @@ switch(_operation) do {
                                     _position = _remotePosition;
                                 } else {
                                     // STANDARD spawn: route the base point through the clear-spot finder so infantry aren't placed on hangars/buildings.
-                                    _position = [_logic, "prepareHelicopterLZ", [
+                                    // a landing craft wave sets off from the water (_seaFrom), so no ground search: it took about 2 s
+                                    // a group and snapped a sea point to the nearest coast, a point the wave never used
+                                    _position = if (_eventType == "SEA_INSERT") then { +_seaFrom } else { [_logic, "prepareHelicopterLZ", [
                                         _reinforcementPosition getPos [random(200), random(360)], 80
-                                    ]] call MAINCLASS;
+                                    ]] call MAINCLASS };
                                 };
                             };
 
@@ -10960,13 +10963,41 @@ switch(_operation) do {
                     private _obj = _veh select 2 select 10;
                     private _live = (_veh select 2 select 1) && {_obj isEqualType objNull} && {!isNull _obj};
                     private _pos = if (_live) then { getPosASL _obj } else { _veh select 2 select 2 };
+                    // a virtual boat closing on a beach with a player near it is made real while still well out to sea,
+                    // so the wave runs in and lands in front of them; set down virtually, its men appeared on the sand
+                    // in plain view (Utah Beach, 4 Dec). Until it is real it lands nobody there.
+                    if (!_live && {([_shore, (missionNamespace getVariable ["ALIVE_spawnRadius", 1500]) + 300] call ALiVE_fnc_anyPlayersInRange) > 0}) then {
+                        if ((_pos distance2D _shore) < 1000) then {
+                            [_crew, "spawn"] call ALIVE_fnc_profileEntity;
+                            ["ML - SHIP: a boat (%1) made real %2 m out, as a player is near the beach", _x, round (_pos distance2D _shore)] call ALiVE_fnc_dump;
+                        };
+                        if (_iter < 360) then { _left = _left + 1; continue };
+                    };
                     private _arrived = [_logic, "checkWaypointCompleted", _crew] call MAINCLASS;
-                    // run aground short of the beach, or held off it: stopped within 150 m of it for three checks
+                    // a real boat lands its men only once it has grounded: stopped, with the sea bed under its bow
+                    // less than 1.5 m down (the test SPEX's LCVP uses for its own ramp). At its last waypoint short
+                    // of that, it is sent on to the beach; it used to unload 50-90 m out, in deep water
+                    private _grounded = _live && {speed _obj < 1} && {
+                        (getTerrainHeightASL (_obj modelToWorld [0, ((boundingBoxReal _obj) select 1) select 1, 0])) > -1.5
+                    };
+                    if (_live && {_arrived} && {!_grounded} && {!(_obj getVariable ["ALiVE_ML_runIn", false])}) then {
+                        _obj setVariable ["ALiVE_ML_runIn", true];
+                        private _cox = driver _obj;
+                        if (alive _cox) then { if (local _cox) then { _cox doMove _shore } else { [_cox, _shore] remoteExecCall ["doMove", _cox] } };
+                    };
+                    // held off the beach short of grounding: stopped within 150 m of it for ten checks (virtual: three)
                     private _n = if (_ni < 0) then { 0 } else { (_stalls select _ni) param [1, 0] };
-                    _n = if ((_pos distance2D _shore) < 150 && {!_live || {speed _obj < 2}}) then { _n + 1 } else { 0 };
+                    _n = if ((_pos distance2D _shore) < 150 && {!_live || {speed _obj < 1}}) then { _n + 1 } else { 0 };
                     if (_ni < 0) then { _stalls pushBack [_crewID, _n] } else { (_stalls select _ni) set [1, _n] };
-                    if (_arrived || {_n >= 3} || {_iter >= 180}) then {
-                        if (!_arrived && {_n < 3}) then {
+                    private _stuck = _n >= ([3, 10] select _live);
+                    // a real boat stopped further out is sent on again every ten checks: it never lands its men at sea
+                    private _nearShore = (_pos distance2D _shore) < 150;
+                    if (_live && {!_grounded} && {!_nearShore} && {speed _obj < 1} && {_iter mod 10 == 0}) then {
+                        private _cox = driver _obj;
+                        if (alive _cox) then { if (local _cox) then { _cox doMove _shore } else { [_cox, _shore] remoteExecCall ["doMove", _cox] } };
+                    };
+                    if ((if (_live) then { _grounded } else { _arrived }) || {_stuck} || {_iter >= 180 && {!_live || {_nearShore}}}) then {
+                        if (!_stuck && {!(if (_live) then { _grounded } else { _arrived })}) then {
                             ["ML - SHIP: a boat (%1) out of time %2 m from the beach; its men are put ashore", _x, round (_pos distance2D _shore)] call ALiVE_fnc_dump;
                         };
                         if (_vg == "") then {
@@ -11015,6 +11046,12 @@ switch(_operation) do {
                 {
                     private _crew = [ALIVE_profileHandler, "getProfile", _x] call ALIVE_fnc_profileHandler;
                     if (!isNil "_crew" && {count _from > 1}) then {
+                        // the ramp lowered at the beach comes up again as the craft backs off
+                        private _vp = [ALIVE_profileHandler, "getProfile", (_crew select 2 select 8) param [0, ""]] call ALIVE_fnc_profileHandler;
+                        private _boat = if (isNil "_vp") then { objNull } else { _vp select 2 select 10 };
+                        if (_boat isEqualType objNull && {alive _boat}) then {
+                            { [_boat, [_x, 0]] remoteExecCall ["animateDoor", _boat] } forEach getArray (configOf _boat >> "cargoDoors");
+                        };
                         [_crew, "clearWaypoints"] call ALIVE_fnc_profileEntity;
                         [_crew, "addWaypoint", [_from, 0, "MOVE", "NORMAL", 100, [], "COLUMN", "NO CHANGE", "CARELESS"] call ALIVE_fnc_createProfileWaypoint] call ALIVE_fnc_profileEntity;
                     };
@@ -16975,21 +17012,50 @@ switch(_operation) do {
         private _veh = _vehProfile select 2 select 10;
         private _spawned = (_vehProfile select 2 select 1) && {_veh isEqualType objNull} && {!isNull _veh};
         private _inCargo = +(_vehProfile select 2 select 9);
+        // the craft's cargo doors (an LCVP's bow ramp, ramp_rotate) go down first and the men leave once it is down,
+        // over the bow; the ramp comes up again as the boat backs off (seaTransportReturn)
+        private _doors = if (_spawned) then { getArray (configOf _veh >> "cargoDoors") } else { [] };
+        { [_veh, [_x, 1]] remoteExecCall ["animateDoor", _veh] } forEach _doors;
+        private _rampWait = [0, 3.5] select (_doors isNotEqualTo []);
         {
             private _cargo = [ALIVE_profileHandler, "getProfile", _x] call ALIVE_fnc_profileHandler;
             if (!isNil "_cargo") then {
                 [_cargo, _vehProfile] call ALIVE_fnc_removeProfileVehicleAssignment;
                 if (_spawned) then {
                     private _men = (_cargo select 2 select 21) select { alive _x && {vehicle _x == _veh} };
-                    { ML_UNASSIGN(_x); ML_NO_GETIN(_x); _x moveOut _veh } forEach _men;
                     // watched for a minute, not once: men who step out into the shallows can wander or swim
                     // deeper while the group forms up, and one swimming is no use to anyone
-                    [_men, _land] spawn {
-                        params ["_men", "_land"];
+                    [_men, _land, _veh, _rampWait] spawn {
+                        params ["_men", "_land", "_veh", "_rampWait"];
+                        sleep _rampWait;
+                        // with a ramp, each man stands on the hold floor just behind it and walks off the bow, one every
+                        // 0.4 s; the game's get-out points put them beside the hull in the water. The floor is found
+                        // by a line down through the hull; with none found they keep the game's spot
+                        {
+                            if (alive _x && {vehicle _x == _veh}) then {
+                                // moveOut only acts where the man is local: a group on a headless client is sent the order there
+                                ML_UNASSIGN(_x); ML_NO_GETIN(_x); if (local _x) then { _x moveOut _veh } else { [_x, _veh] remoteExecCall ["moveOut", _x] };
+                                if (_rampWait > 0) then {
+                                    if !(local _x) then { sleep 0.3 };
+                                    private _man = _x;
+                                    private _y = (((boundingBoxReal _veh) select 1) select 1) - 3;
+                                    private _side = 0.9 - random 1.8;
+                                    private _hit = (lineIntersectsSurfaces [_veh modelToWorldWorld [_side, _y, 3], _veh modelToWorldWorld [_side, _y, -3], _man, objNull, true, 4, "GEOM", "FIRE"])
+                                        select { (_x select 2) isEqualTo _veh };
+                                    if (_hit isNotEqualTo []) then {
+                                        _man setPosASL (((_hit select 0) select 0) vectorAdd [0, 0, 0.05]);
+                                        _man setDir (getDir _veh);
+                                    };
+                                    private _off = _veh getPos [25, getDir _veh];
+                                    if (local _man) then { _man doMove _off } else { [_man, _off] remoteExecCall ["doMove", _man] };
+                                    sleep 0.4;
+                                };
+                            };
+                        } forEach _men;
                         for "_i" from 1 to 20 do {
                             sleep 3;
                             {
-                                if (alive _x && {vehicle _x == _x} && {surfaceIsWater getPosASL _x} && {(getTerrainHeightASL getPosASL _x) < -1.2}) then {
+                                if (alive _x && {vehicle _x == _x} && {surfaceIsWater getPosASL _x} && {(getTerrainHeightASL getPosASL _x) < -1.6}) then {
                                     _x setPosATL [(_land select 0) + 4 - random 8, (_land select 1) + 4 - random 8, 0];
                                 };
                             } forEach _men;
