@@ -2,7 +2,7 @@ version=54;
 center[]={0,0,0};
 class items
 {
-	items=16;
+	items=21;
 	class Item0
 	{
 		dataType="Logic";
@@ -644,6 +644,76 @@ class items
 	};
 	class Item15
 	{
+		dataType="Logic";
+		class PositionInfo
+		{
+			position[]={-10,0,-20};
+		};
+		id=15;
+		type="ALiVE_sup_recruit";
+		class CustomAttributes
+		{
+			nAttributes=0;
+		};
+	};
+	class Item16
+	{
+		dataType="Logic";
+		class PositionInfo
+		{
+			position[]={-10,0,-20};
+		};
+		id=16;
+		type="ALiVE_SUP_FOB";
+		class CustomAttributes
+		{
+			nAttributes=0;
+		};
+	};
+	class Item17
+	{
+		dataType="Logic";
+		class PositionInfo
+		{
+			position[]={-10,0,-20};
+		};
+		id=17;
+		type="ALiVE_sup_multispawn";
+		class CustomAttributes
+		{
+			nAttributes=0;
+		};
+	};
+	class Item18
+	{
+		dataType="Logic";
+		class PositionInfo
+		{
+			position[]={-10,0,-20};
+		};
+		id=18;
+		type="ALiVE_sup_logistics_hub";
+		class CustomAttributes
+		{
+			nAttributes=0;
+		};
+	};
+	class Item19
+	{
+		dataType="Logic";
+		class PositionInfo
+		{
+			position[]={-10,0,-20};
+		};
+		id=19;
+		type="ALiVE_SYS_LOGISTICSDISABLE";
+		class CustomAttributes
+		{
+			nAttributes=0;
+		};
+	};
+	class Item20
+	{
 		dataType="Marker";
 		position[]={450,0,4997};
 		name="ENEMY_AREA";
@@ -653,7 +723,7 @@ class items
 		b=800;
 		colorName="ColorEAST";
 		alpha=0.5;
-		id=15;
+		id=20;
 	};
 };
 class connections
