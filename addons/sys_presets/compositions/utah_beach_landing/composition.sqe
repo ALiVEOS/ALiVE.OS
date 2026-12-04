@@ -1,0 +1,326 @@
+version=54;
+center[]={0,0,0};
+class items
+{
+	items=7;
+	class Item0
+	{
+		dataType="Logic";
+		class PositionInfo
+		{
+			position[]={-600,0,-400};
+		};
+		id=0;
+		type="ALiVE_require";
+		class CustomAttributes
+		{
+			nAttributes=0;
+		};
+	};
+	class Item1
+	{
+		dataType="Logic";
+		class PositionInfo
+		{
+			position[]={-580,0,-400};
+		};
+		id=1;
+		type="ALiVE_sys_profile";
+		class CustomAttributes
+		{
+			nAttributes=1;
+			class Attribute0
+			{
+				property="ALiVE_sys_profile_virtualcombat_speedmodifier";
+				expression="_this setVariable ['virtualcombat_speedmodifier',_value,true];";
+				class Value
+				{
+					class data
+					{
+						singleType="STRING";
+						value="0.75";
+					};
+				};
+			};
+		};
+	};
+	class Item2
+	{
+		dataType="Logic";
+		class PositionInfo
+		{
+			position[]={1414,0,1414};
+		};
+		id=2;
+		type="ALiVE_mil_OPCOM";
+		class CustomAttributes
+		{
+			nAttributes=7;
+			class Attribute0
+			{
+				property="ALiVE_mil_opcom_customName";
+				expression="_this setVariable ['customName',_value,true];";
+				class Value
+				{
+					class data
+					{
+						singleType="STRING";
+						value="US Army";
+					};
+				};
+			};
+			class Attribute1
+			{
+				property="ALiVE_mil_opcom_controltype";
+				expression="_this setVariable ['controltype',_value,true];";
+				class Value
+				{
+					class data
+					{
+						singleType="STRING";
+						value="invasion";
+					};
+				};
+			};
+			class Attribute2
+			{
+				property="ALiVE_mil_opcom_factions";
+				expression="_this setVariable ['factions', _value];";
+				class Value
+				{
+					class data
+					{
+						singleType="STRING";
+						value="[""SPE_US_ARMY""]";
+					};
+				};
+			};
+			class Attribute3
+			{
+				property="ALiVE_mil_opcom_shipStart";
+				expression="_this setVariable ['shipStart',_value,true];";
+				class Value
+				{
+					class data
+					{
+						singleType="STRING";
+						value="true";
+					};
+				};
+			};
+			class Attribute4
+			{
+				property="ALiVE_mil_opcom_shipInfantry";
+				expression="_this setVariable ['shipInfantry',_value,true];";
+				class Value
+				{
+					class data
+					{
+						singleType="SCALAR";
+						value=10;
+					};
+				};
+			};
+			class Attribute5
+			{
+				property="ALiVE_mil_opcom_shipMotorised";
+				expression="_this setVariable ['shipMotorised',_value,true];";
+				class Value
+				{
+					class data
+					{
+						singleType="SCALAR";
+						value=0;
+					};
+				};
+			};
+			class Attribute6
+			{
+				property="ALiVE_mil_opcom_shipWaveSize";
+				expression="_this setVariable ['shipWaveSize',_value,true];";
+				class Value
+				{
+					class data
+					{
+						singleType="SCALAR";
+						value=3;
+					};
+				};
+			};
+		};
+	};
+	class Item3
+	{
+		dataType="Logic";
+		class PositionInfo
+		{
+			position[]={1434,0,1444};
+		};
+		id=3;
+		type="ALiVE_mil_logistics";
+		class CustomAttributes
+		{
+			nAttributes=0;
+		};
+	};
+	class Item4
+	{
+		dataType="Logic";
+		class PositionInfo
+		{
+			position[]={-1100,0,-600};
+		};
+		id=4;
+		type="ALiVE_mil_OPCOM";
+		class CustomAttributes
+		{
+			nAttributes=3;
+			class Attribute0
+			{
+				property="ALiVE_mil_opcom_customName";
+				expression="_this setVariable ['customName',_value,true];";
+				class Value
+				{
+					class data
+					{
+						singleType="STRING";
+						value="Wehrmacht";
+					};
+				};
+			};
+			class Attribute1
+			{
+				property="ALiVE_mil_opcom_controltype";
+				expression="_this setVariable ['controltype',_value,true];";
+				class Value
+				{
+					class data
+					{
+						singleType="STRING";
+						value="occupation";
+					};
+				};
+			};
+			class Attribute2
+			{
+				property="ALiVE_mil_opcom_factions";
+				expression="_this setVariable ['factions', _value];";
+				class Value
+				{
+					class data
+					{
+						singleType="STRING";
+						value="[""SPE_WEHRMACHT""]";
+					};
+				};
+			};
+		};
+	};
+	class Item5
+	{
+		dataType="Logic";
+		class PositionInfo
+		{
+			position[]={-1092,0,-600};
+		};
+		id=5;
+		type="ALiVE_mil_placement";
+		class CustomAttributes
+		{
+			nAttributes=3;
+			class Attribute0
+			{
+				property="ALiVE_mil_placement_taor";
+				expression="_this setVariable ['taor',_value,true];";
+				class Value
+				{
+					class data
+					{
+						singleType="STRING";
+						value="UTAH_DEFENCE";
+					};
+				};
+			};
+			class Attribute1
+			{
+				property="ALiVE_mil_placement_faction";
+				expression="_this setVariable ['faction', _value];";
+				class Value
+				{
+					class data
+					{
+						singleType="STRING";
+						value="SPE_WEHRMACHT";
+					};
+				};
+			};
+			class Attribute2
+			{
+				property="ALiVE_mil_placement_size";
+				expression="_this setVariable ['size',_value,true];";
+				class Value
+				{
+					class data
+					{
+						singleType="STRING";
+						value="100";
+					};
+				};
+			};
+		};
+	};
+	class Item6
+	{
+		dataType="Marker";
+		position[]={-1100,0,-600};
+		name="UTAH_DEFENCE";
+		markerType="RECTANGLE";
+		type="";
+		a=1400;
+		b=1400;
+		colorName="ColorWEST";
+		alpha=0.5;
+		id=6;
+	};
+};
+class connections
+{
+	class LinkIDProvider
+	{
+		nextID=3;
+	};
+	class Links
+	{
+		items=3;
+		class Item0
+		{
+			linkID=0;
+			item0=2;
+			item1=5;
+			class CustomData
+			{
+				type="Sync";
+			};
+		};
+		class Item1
+		{
+			linkID=1;
+			item0=4;
+			item1=5;
+			class CustomData
+			{
+				type="Sync";
+			};
+		};
+		class Item2
+		{
+			linkID=2;
+			item0=2;
+			item1=3;
+			class CustomData
+			{
+				type="Sync";
+			};
+		};
+	};
+};

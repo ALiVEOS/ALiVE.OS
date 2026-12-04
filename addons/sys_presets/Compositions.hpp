@@ -196,6 +196,15 @@ class Cfg3DEN {
             icon = "\A3\ui_f\data\map\markers\nato\b_inf.paa";
             useSideColorOnIcon = 1;
         };
+        class ALiVE_Preset_utah_beach_landing {
+            path = "x\alive\addons\sys_presets\compositions\utah_beach_landing";
+            side = 2;
+            editorCategory = "ALiVE_PresetCat";
+            editorSubcategory = "ALiVE_PresetSub";
+            displayName = "Utah Beach: US Army lands from the sea";
+            icon = "\A3\ui_f\data\map\markers\nato\b_inf.paa";
+            useSideColorOnIcon = 1;
+        };
         class ALiVE_Preset_outbreak {
             path = "x\alive\addons\sys_presets\compositions\outbreak";
             side = 0;
