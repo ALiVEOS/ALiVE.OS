@@ -377,7 +377,8 @@ class PRTablet
             text = "$STR_ALIVE_PR_UI_PAYLOAD_HDR";
             x = 0.271203 * GUI_GRID_WAbs + GUI_GRID_X;
             y = 0.5460 * GUI_GRID_HAbs + GUI_GRID_Y;
-            w = 0.241271 * GUI_GRID_WAbs;
+            // ends short of Add and Remove, which share this row
+            w = 0.1313 * GUI_GRID_WAbs;
             h = 0.024 * GUI_GRID_HAbs;
             colorBackground[] = {0,0,0,0};
             class Attributes

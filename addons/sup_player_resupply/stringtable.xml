@@ -601,13 +601,13 @@
     <Russian>Подкрепление  -  Личный состав и группы для груза</Russian>
 </Key>
 <Key ID="STR_ALIVE_PR_UI_PAYLOAD_HDR">
-    <English>Payload  -  Your current request contents</English>
-    <Chinesesimp>物资 - 你当前请求的内容</Chinesesimp>
-    <Chinese>物資 - 你目前請求的內容</Chinese>
-    <Spanish>Carga  -  El contenido actual de tu solicitud</Spanish>
-    <French>Chargement  -  Le contenu actuel de votre demande</French>
-    <Portuguese>Carga  -  O conteúdo atual do seu pedido</Portuguese>
-    <Russian>Груз  -  Текущее содержимое запроса</Russian>
+    <English>Payload  -  Your request</English>
+    <Chinesesimp>物资 - 你的请求</Chinesesimp>
+    <Chinese>物資 - 你的請求</Chinese>
+    <Spanish>Carga  -  Tu solicitud</Spanish>
+    <French>Chargement  -  Demande</French>
+    <Portuguese>Carga  -  O seu pedido</Portuguese>
+    <Russian>Груз  -  Ваш запрос</Russian>
 </Key>
 <Key ID="STR_ALIVE_PR_UI_ADD">
     <English>Add</English>
