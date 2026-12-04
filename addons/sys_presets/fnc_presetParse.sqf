@@ -298,7 +298,7 @@ if !(_carried isEqualType []) then {
 // said by name, as a missing module class is.
 private _objectModules = getArray (configFile >> "CfgALiVEPresets" >> "objectModules");
 if (count _objectModules == 0) then {
-    _objectModules = ["ALiVE_SUP_FOB", "ALiVE_sup_rally", "ALiVE_sup_recruit", "ALiVE_sup_multispawn", "ALiVE_SYS_LOGISTICSDISABLE", "ALiVE_sup_logistics_hub"];
+    _objectModules = ["ALiVE_SUP_FOB", "ALiVE_sup_rally", "ALiVE_sup_recruit", "ALiVE_sup_multispawn", "ALiVE_SYS_LOGISTICSDISABLE", "ALiVE_sup_logistics_hub", "ALiVE_mil_OPCOM"];
 };
 _objectModules = _objectModules apply { toLower _x };
 if !(_objects isEqualType []) then {
@@ -331,6 +331,19 @@ if !(_objects isEqualType []) then {
                 };
                 case ((toLower _ownerCls) in _objectModules): {
                     _problems pushBack format ["The object %1 is synced to %2, which does not use synced objects.", _class, _ownerCls];
+                };
+                // an AI Commander carries only the ship it starts aboard. sizeOf reads 0 for a class with none on the map,
+                // so a mod ship (Naval Legends) was refused in a fresh Eden
+                case (!((toLower _ownerCls) isEqualTo "alive_mil_opcom") || {_class isKindOf "StaticShip"} || {(_class isKindOf "Ship") && {
+                    // a boat (Boat_F, such as a landing craft) or a submarine never is; a size is read only while
+                    // one of the class exists, so with none on the map yet the class decides, and the commander
+                    // measures the real ship at the start
+                    !(_class isKindOf "Boat_F") && {!(_class isKindOf "Submarine")} && {
+                        private _size = sizeOf _class;
+                        _size <= 0 || {_size >= 40}
+                    }
+                }}): {
+                    _problems pushBack format ["The object %1 is synced to an AI Commander, which only carries the ship it starts aboard.", _class];
                 };
                 default {};
             };

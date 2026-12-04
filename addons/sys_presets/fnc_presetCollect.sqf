@@ -254,24 +254,43 @@ private _links = [];
 // synced to anything else would place and do nothing. Never a unit, because a
 // preset carries no people, and a playable unit is the mission maker's own; nor a
 // trigger, which Eden keeps as a different kind of thing and would not remake.
+// An AI Commander carries only a ship, the one it starts aboard with Start From
+// Ship on (Jman, 4 Dec 2026, for a landing preset): synced to it, or else the one
+// it would find itself within 400 m of the module.
 private _objectModules = getArray (configFile >> "CfgALiVEPresets" >> "objectModules");
 if (count _objectModules == 0) then {
-    _objectModules = ["ALiVE_SUP_FOB", "ALiVE_sup_rally", "ALiVE_sup_recruit", "ALiVE_sup_multispawn", "ALiVE_SYS_LOGISTICSDISABLE", "ALiVE_sup_logistics_hub"];
+    _objectModules = ["ALiVE_SUP_FOB", "ALiVE_sup_rally", "ALiVE_sup_recruit", "ALiVE_sup_multispawn", "ALiVE_SYS_LOGISTICSDISABLE", "ALiVE_sup_logistics_hub", "ALiVE_mil_OPCOM"];
 };
 _objectModules = _objectModules apply { toLower _x };
 private _objectRows = [];
+// a ship as the parse takes it: not a boat (Boat_F, a landing craft) and not a submarine
+private _fnc_bigShip = { params ["_o"]; (_o isKindOf "StaticShip") || {(_o isKindOf "Ship") && {!(_o isKindOf "Boat_F")} && {!(_o isKindOf "Submarine")} && {(sizeOf (typeOf _o)) >= 40}} };
 {
     private _owner = _forEachIndex;
-    if ((toLower (typeOf _x)) in _objectModules) then {
+    private _module = _x;
+    private _commander = (toLower (typeOf _module)) isEqualTo "alive_mil_opcom";
+    private _rows = [];
+    if ((toLower (typeOf _module)) in _objectModules) then {
         {
             private _o = _x param [1, objNull];
             if ((_x param [0, ""]) isEqualTo "Sync" && {_o isEqualType objNull} && {!isNull _o}
-                && {!(_o isKindOf "Logic")} && {!(_o isKindOf "CAManBase")} && {!(_o isKindOf "EmptyDetector")}) then {
-                private _rot = (_o get3DENAttribute "rotation") param [0, [0, 0, 0]];
-                _objectRows pushBack [typeOf _o, getPosATL _o, round (_rot param [2, 0]), _owner];
+                && {!(_o isKindOf "Logic")} && {!(_o isKindOf "CAManBase")} && {!(_o isKindOf "EmptyDetector")}
+                && {!_commander || {[_o] call _fnc_bigShip}}) then {
+                _rows pushBack _o;
             };
-        } forEach (get3DENConnections _x);
+        } forEach (get3DENConnections _module);
     };
+    if (_commander && {_rows isEqualTo []}
+        && {(toLower format ["%1", (_module get3DENAttribute "ALiVE_mil_opcom_shipStart") param [0, "false"]]) in ["true", "1"]}) then {
+        // as the commander looks: a static ship first, else a sailing one (every Naval Legends ship is one)
+        private _near = (nearestObjects [getPosATL _module, ["StaticShip"], 400]) param [0, objNull];
+        if (isNull _near) then { _near = ((nearestObjects [getPosATL _module, ["Ship"], 400]) select { [_x] call _fnc_bigShip }) param [0, objNull] };
+        if (!isNull _near) then { _rows pushBack _near };
+    };
+    {
+        private _rot = (_x get3DENAttribute "rotation") param [0, [0, 0, 0]];
+        _objectRows pushBack [typeOf _x, getPosATL _x, round (_rot param [2, 0]), _owner];
+    } forEach _rows;
 } forEach _modules;
 
 // The Faction Compiler's template squads: the groups synced to a category module.

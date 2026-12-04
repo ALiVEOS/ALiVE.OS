@@ -354,6 +354,37 @@ collect3DENHistory {
         // and the other objects this preset has put down
         (_madeObjects findIf { _x != _self && {(_x distance2D _at) < (_r + ((boundingBoxReal _x) select 2) * 0.6)} }) >= 0
     };
+    // The ship an AI Commander starts aboard (Start From Ship; Jman, 4 Dec 2026, for a landing preset) goes on open
+    // sea: at least 12 m deep, no land within 1500 m and some within 2000 m, so the landing is a real crossing but
+    // still in reach. Where the preset puts it if that spot is right, else the nearest spot within 6 km that is;
+    // with none the ship is left out and said so. The commander finds its ship within 400 m of the module, so the
+    // module goes onto the ship when the two end up further apart than that.
+    private _fnc_openSea = {
+        params ["_p"];
+        private _fnc_ok = {
+            params ["_q"];
+            if (!(surfaceIsWater _q) || {(getTerrainHeightASL _q) > -12}) exitWith { false };
+            private _near = false;
+            private _far = false;
+            for "_r" from 250 to 2000 step 250 do {
+                for "_b" from 0 to 345 step 15 do {
+                    if (!(surfaceIsWater (_q getPos [_r, _b]))) then { if (_r < 1500) then { _near = true } else { _far = true } };
+                };
+                if (_near) exitWith {};
+            };
+            !_near && {_far}
+        };
+        if ([_p] call _fnc_ok) exitWith { _p };
+        private _found = [];
+        for "_d" from 250 to 6000 step 250 do {
+            for "_b" from 0 to 345 step 15 do {
+                private _c = _p getPos [_d, _b];
+                if (_found isEqualTo [] && {[_c] call _fnc_ok}) then { _found = _c };
+            };
+            if (_found isNotEqualTo []) exitWith {};
+        };
+        _found
+    };
     {
         _x params ["_class", "_offset", "_dir", "_owner"];
         private _module = _created param [_owner, objNull];
@@ -370,7 +401,39 @@ collect3DENHistory {
             (((_anchor param [1, 0]) + (_offset param [1, 0])) max 1) min (worldSize - 1),
             0
         ];
+        // the same test as the parse: sizeOf reads 0 for a class with none on the map (a mod ship in a fresh Eden)
+        private _ship = ((toLower (typeOf _module)) isEqualTo "alive_mil_opcom")
+            && {(_class isKindOf "StaticShip") || {(_class isKindOf "Ship") && {
+                // a boat (Boat_F, such as a landing craft) or a submarine never is; a size is read only while
+                // one of the class exists, so with none on the map yet the class decides, and the commander
+                // measures the real ship at the start
+                !(_class isKindOf "Boat_F") && {!(_class isKindOf "Submarine")} && {
+                    private _size = sizeOf _class;
+                    _size <= 0 || {_size >= 40}
+                }
+            }}};
+        if (_ship) then {
+            private _sea = [_pos] call _fnc_openSea;
+            if (_sea isEqualTo []) then {
+                _pos = [];
+            } else {
+                if ((_sea distance2D _pos) > 1) then { _moved pushBack [_class, round (_sea distance2D _pos)] };
+                _pos = [_sea select 0, _sea select 1, 0];
+            };
+        };
+        if (_pos isEqualTo []) then { _moved pushBack [_class, -2]; continue };
         private _obj = create3DENEntity ["Object", _class, _pos];
+        if (!isNull _obj && {_ship}) then {
+            _obj set3DENAttribute ["rotation", [0, 0, _dir]];
+            // a ship of several parts puts them together itself when dragged in Eden; asked the same way here
+            private _eh = getText (configOf _obj >> "EventHandlers" >> "dragged3DEN");
+            if (_eh != "") then { [_obj] call compile _eh };
+            if ((_module distance2D _obj) > 300) then { _module set3DENAttribute ["position", getPosATL _obj] };
+            add3DENConnection ["Sync", [_obj], _module];
+            _madeObjects pushBack _obj;
+            _made pushBack [_key, _obj];
+            continue;
+        };
         if (!isNull _obj) then {
             _obj set3DENAttribute ["rotation", [0, 0, _dir]];
             private _bb = boundingBoxReal _obj;

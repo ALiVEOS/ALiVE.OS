@@ -109,10 +109,15 @@ uiNamespace setVariable ["ALiVE_presetPlaceReport", {
     // An object that landed in a building, a rock or the water was moved, and how far is said, so a Field HQ
     // that is not quite where it was drawn isn't a surprise
     private _shifted = _moved select { (_x select 1) >= 0 };
-    private _stuck = _moved select { (_x select 1) < 0 };
+    private _stuck = _moved select { (_x select 1) == -1 };
+    private _noSea = _moved select { (_x select 1) == -2 };
     if (count _shifted > 0) then {
         _said = _said + format [" Moved to the nearest clear spot, off a building, rock, wall, tree, water or steep ground: %1.",
             (_shifted apply { format ["%1 (%2 m)", _x select 0, _x select 1] }) joinString ", "];
+    };
+    if (count _noSea > 0) then {
+        _said = _said + format [" No open sea 1.5 to 2 km from the coast within 6 km, so the ship was left out and its AI Commander will start on land: %1. Place the preset nearer a coast to bring it.",
+            (_noSea apply { _x select 0 }) joinString ", "];
     };
     if (count _stuck > 0) then {
         _said = _said + format [" No clear spot within 60 m, so left where the preset put it: %1.", (_stuck apply { _x select 0 }) joinString ", "];
