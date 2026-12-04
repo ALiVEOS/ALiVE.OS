@@ -410,8 +410,15 @@ class FSM
                          "            //AnalyzeClusterOccupation" \n
                          "            _targetOccupation = [_OPCOM_HANDLER,""clusteroccupation"",[]] call ALiVE_fnc_HashGet;" \n
                          "            _targetOccupation params [""_friendlyObjectives"",""_enemyObjectives"",""_contestedObjectives"",""_timeLastAnalysis""];" \n
+                         "            // Start From Ship: the full look that asks for the landing waves comes 45 s apart, not 300, while the force" \n
+                         "            // is still aboard in the first four minutes (Utah Beach, 4 Dec)" \n
+                         "            private _analysisGap = _cycleTime;" \n
+                         "            if (time < 240 && {[_OPCOM_HANDLER,""shipStart"",false] call ALiVE_fnc_HashGet}) then {" \n
+                         "                private _held = [_OPCOM_HANDLER,""shipAboard"",[0,0,0,0,0,0,0,0]] call ALiVE_fnc_HashGet;" \n
+                         "                if ((_held select 0) + (_held select 1) > 0) then {_analysisGap = 45};" \n
+                         "            };" \n
                          "            if (" \n
-                         "                ( (_targetOccupation isnotequalto []) && {time - _timeLastAnalysis > _cycleTime} )" \n
+                         "                ( (_targetOccupation isnotequalto []) && {time - _timeLastAnalysis > _analysisGap} )" \n
                          "                ||" \n
                          "                { _targetOccupation isequalto [] }" \n
                          "            ) then {" \n
@@ -822,6 +829,12 @@ class FSM
                          "};" \n
                          "" \n
                          "_lastAnalyze = time;" \n
+                         "// Start From Ship: while the force is still aboard in the first four minutes, the commander looks again every" \n
+                         "// 45 s instead of every 300, so its first landing wave leaves about a minute in, not five (Utah Beach, 4 Dec)" \n
+                         "if (time < 240 && {[_OPCOM_HANDLER,""shipStart"",false] call ALiVE_fnc_HashGet}) then {" \n
+                         "    private _held = [_OPCOM_HANDLER,""shipAboard"",[0,0,0,0,0,0,0,0]] call ALiVE_fnc_HashGet;" \n
+                         "    if ((_held select 0) + (_held select 1) > 0) then {_lastAnalyze = time - _cycleTime + 45};" \n
+                         "};" \n
                          ""/*%FSM</STATEINIT""">*/;
                         precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
                         class Links
