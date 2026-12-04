@@ -423,6 +423,9 @@ collect3DENHistory {
         };
         if (_pos isEqualTo []) then { _moved pushBack [_class, -2]; continue };
         private _obj = create3DENEntity ["Object", _class, _pos];
+        // Eden seats a vehicle's own crew in it when it is made. A synced object comes back as the empty
+        // vehicle that was saved (a multispawn truck, a ship), so that crew is taken off, as the squads' vehicles are
+        if (!isNull _obj && {(crew _obj) isNotEqualTo []}) then { delete3DENEntities (crew _obj) };
         if (!isNull _obj && {_ship}) then {
             _obj set3DENAttribute ["rotation", [0, 0, _dir]];
             // a ship of several parts puts them together itself when dragged in Eden; asked the same way here
