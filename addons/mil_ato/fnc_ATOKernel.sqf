@@ -458,27 +458,77 @@ private _fnc_homeOf = {
 // reads the target and the range, the table reads the duration); index 0 is
 // the type for the kernel's own projections, 4 and 5 are kernel-private.
 
+// Every enemy air commander's base as [centre, radius], from the other instances of this module. The effect keeps
+// them as "enemyBases" so a plane is never taxied out at an airport the enemy flies from.
+private _fnc_enemyBases = {
+    params [["_logic", objNull, [objNull]]];
+    private _out = [];
+    if (isNil QGVAR(instanceKeys)) exitWith { _out };
+    private _mine = [[_logic, "side"] call MAINCLASS] call ALIVE_fnc_sideTextToObject;
+    {
+        private _m = [GVAR(instanceKeys), _x, objNull] call ALIVE_fnc_hashGet;
+        if (!isNull _m && {_m != _logic}) then {
+            private _theirs = [[_m, "side"] call MAINCLASS] call ALIVE_fnc_sideTextToObject;
+            if ((_mine getFriend _theirs) < 0.6) then {
+                private _b = [_m, "currentBase"] call MAINCLASS;
+                if ([_b] call ALIVE_fnc_isHash) then {
+                    private _c = [_b, "center", []] call ALIVE_fnc_hashGet;
+                    private _r = [_b, "size", 150] call ALIVE_fnc_hashGet;
+                    if (_c isEqualType [] && {count _c > 1} && {!(_c isEqualTo [0,0,0])}) then { _out pushBack [_c, [150, _r] select (_r isEqualType 0)] };
+                };
+            };
+        };
+    } forEach (+(GVAR(instanceKeys) select 1));
+    _out
+};
+
 // A plane with nowhere to take off from (a jet on a helipad-only base): sent anyway, it rolls off its stand and
-// crashes. Asked of the effect once per home, the answer kept on the row; with Debug on the refusal is said once.
+// crashes. Asked of the effect once per home (and again when the enemy bases change), the answer kept on the row:
+// "ok" leaves from its stand as ever; "far" is taxied out at the nearest airport its side can use, which the kernel
+// allows only while no player is near enough to see it moved; "no" is not sent at all. Said once with Debug on.
 private _fnc_cannotTakeOff = {
     params [["_logic", objNull, [objNull]], ["_tail", "", [""]], ["_class", "", [""]], ["_row", []]];
     if (!(_class isKindOf "Plane") || {!([_row] call ALIVE_fnc_isHash)}) exitWith { false };
     private _home = [_logic, _tail] call _fnc_homeOf;
     private _hp = _home param [0, []];
+    private _effect = [_logic, "effect"] call _fnc_piece;
+    private _enemy = [_logic] call _fnc_enemyBases;
+    if (_effect isNotEqualTo []) then { [_effect, "enemyBases", _enemy] call ALIVE_fnc_hashSet };
+    private _key = [_hp, _enemy];
     private _known = [_row, "takeoffOK", []] call ALIVE_fnc_hashGet;
-    if !((_known param [0, []]) isEqualTo _hp) then {
-        private _effect = [_logic, "effect"] call _fnc_piece;
-        private _ok = true;
-        if (_effect isNotEqualTo []) then { _ok = [_effect, "canTakeOff", [_class, _home]] call ALIVE_fnc_ATOEffect };
-        if !(_ok isEqualType true) then { _ok = true };
-        _known = [_hp, _ok];
+    if !((_known param [0, []]) isEqualTo _key) then {
+        private _kind = "ok";
+        private _farAt = [];
+        if (_effect isNotEqualTo []) then {
+            private _ok = [_effect, "canTakeOff", [_class, _home]] call ALIVE_fnc_ATOEffect;
+            if (_ok isEqualType true && {!_ok}) then {
+                _kind = "no";
+                private _far = [_effect, "farTakeoff", [_home]] call ALIVE_fnc_ATOEffect;
+                if (_far isEqualType [] && {count _far > 1}) then { _kind = "far"; _farAt = _far select 0 };
+            };
+        };
+        _known = [_key, _kind, _farAt];
         [_row, "takeoffOK", _known] call ALIVE_fnc_hashSet;
-        if (!_ok && {[_logic] call _fnc_debugOn}) then {
-            ["ALIVE_fnc_ATOKernel - %1 (%2) at %3 has no runway or taxi route near its stand and no clear run ahead of it, so it is not sent on sorties",
-                _tail, _class, if (_hp isEqualType [] && {count _hp > 1}) then { mapGridPosition _hp } else { "no home" }] call ALiVE_fnc_dump;
+        if (_kind != "ok" && {[_logic] call _fnc_debugOn}) then {
+            private _where = if (_hp isEqualType [] && {count _hp > 1}) then { mapGridPosition _hp } else { "no home" };
+            if (_kind isEqualTo "far") then {
+                ["ALIVE_fnc_ATOKernel - %1 (%2) at %3 has nowhere to take off from by its stand, so it is moved to the taxi route at %4 (%5 km away) to take off, when no player is near",
+                    _tail, _class, _where, mapGridPosition _farAt, round ((_hp distance2D _farAt) / 100) / 10] call ALiVE_fnc_dump;
+            } else {
+                ["ALIVE_fnc_ATOKernel - %1 (%2) at %3 has no runway or taxi route near its stand, no clear run ahead of it and no airport its side can use, so it is not sent on sorties",
+                    _tail, _class, _where] call ALiVE_fnc_dump;
+            };
         };
     };
-    !(_known param [1, true])
+    private _kindNow = _known param [1, "ok"];
+    if (_kindNow isEqualTo "far") exitWith {
+        private _farAt = _known param [2, []];
+        // not while a player could see it vanish from its stand or appear on the taxi route
+        (allPlayers findIf {
+            alive _x && {!(_x isKindOf "HeadlessClient_F")} && {((_x distance2D _hp) < 1500) || {(_x distance2D _farAt) < 1500}}
+        }) >= 0
+    };
+    _kindNow isEqualTo "no"
 };
 private _fnc_tupleOf = {
     params [["_row", [], [[]]]];

@@ -151,6 +151,10 @@ Jman
 // further off than this belongs to some other field, and following it would be
 // moving the aircraft across the map rather than out of its hangar.
 #define TAXI_REACH 3000
+// how far past an enemy air commander's base an airport still counts as theirs
+#define ENEMY_FIELD_MARGIN 1500
+// a player this close to a stand or a taxi point would see an aircraft moved there
+#define PLAYER_SIGHT 1500
 // how far ahead of a stand a plane with no route or runway needs a clear run to be sent up at all
 #define RUN_LENGTH 600
 
@@ -196,23 +200,47 @@ switch(_operation) do {
     // The way a land plane leaves its stand: [route, along a taxi leg, airport id]. The terrain's own taxi route at the airport
     // nearest the stand when it starts within reach, else the runway on the ground by the stand. An empty route
     // means there is nowhere to take off from (a jet parked at a helipad-only base).
+    // Called with a position, or with [position, reach]: a reach past TAXI_REACH looks for the nearest airport at any
+    // distance, for a plane whose own stand has no way out (see "farTakeoff").
     case "takeoffRoute": {
         private _from = _args;
+        private _reach = TAXI_REACH;
+        if (_args isEqualType [] && {count _args > 0} && {(_args select 0) isEqualType []}) then {
+            _from = _args select 0;
+            _reach = _args param [1, TAXI_REACH];
+            if !(_reach isEqualType 0) then { _reach = TAXI_REACH };
+        };
         if (!(_from isEqualType []) || {count _from < 2}) exitWith { _result = [[], false, -1] };
         // The airport nearest the home, as for a landing: a plane that
         // has drifted from its stand still leaves from its own field.
         // Only the terrain's own airports. The shared lookup counts
         // carriers as well, and a land plane is not taxiing out along
         // a ship.
+        //
+        // Not an airport an enemy air commander's base stands on: a jet sent there was shot down taxiing out
+        // (an OPFOR Yak moved onto BLUFOR's airfield on Stratis). The bases come from the kernel, which keeps
+        // [centre, radius] for every enemy air commander on this effect as "enemyBases".
+        private _enemyBases = [_logic, "enemyBases", []] call ALIVE_fnc_hashGet;
+        if !(_enemyBases isEqualType []) then { _enemyBases = [] };
+        if (_reach <= TAXI_REACH) then { _enemyBases = [] }; // only the far search asks
+        private _fnc_enemyHeld = {
+            params ["_p"];
+            private _held = false;
+            {
+                _x params [["_c", [], [[]]], ["_r", 150, [0]]];
+                if (count _c > 1 && {(_p distance2D _c) < (_r + ENEMY_FIELD_MARGIN)}) exitWith { _held = true };
+            } forEach _enemyBases;
+            _held
+        };
         private _w = configFile >> "CfgWorlds" >> worldName;
         private _secondary = _w >> "SecondaryAirports";
         private _airportID = -1;
         private _nearest = 1e10;
         private _ilsMain = getArray (_w >> "ilsPosition");
-        if (count _ilsMain >= 2) then { _airportID = 0; _nearest = _from distance2D _ilsMain };
+        if (count _ilsMain >= 2 && {!([_ilsMain] call _fnc_enemyHeld)}) then { _airportID = 0; _nearest = _from distance2D _ilsMain };
         for "_i" from 0 to ((count _secondary) - 1) do {
             private _ils = getArray ((_secondary select _i) >> "ilsPosition");
-            if (count _ils >= 2 && {(_from distance2D _ils) < _nearest}) then {
+            if (count _ils >= 2 && {(_from distance2D _ils) < _nearest} && {!([_ils] call _fnc_enemyHeld)}) then {
                 _nearest = _from distance2D _ils;
                 _airportID = _i + 1;
             };
@@ -228,7 +256,7 @@ switch(_operation) do {
         for "_i" from 0 to ((count _in) - 2) step 2 do {
             _route pushBack [_in select _i, _in select (_i + 1), 0];
         };
-        if (count _route > 1 && {(_from distance2D (_route select 0)) > TAXI_REACH}) then { _route = [] };
+        if (count _route > 1 && {(_from distance2D (_route select 0)) > _reach}) then { _route = [] };
 
         // A terrain with no route in its config: the runway on the
         // ground by the stand instead, from the nearer end and pointing
@@ -240,17 +268,18 @@ switch(_operation) do {
             _route = [];
             _alongLeg = false;
             private _cl = [];
-            if (!isNil "ALiVE_fnc_getRunwayCentreline") then { _cl = [_from, 1500] call ALiVE_fnc_getRunwayCentreline };
+            // only by the stand itself; a far search is for airports
+            if (_reach <= TAXI_REACH && {!isNil "ALiVE_fnc_getRunwayCentreline"}) then { _cl = [_from, 1500] call ALiVE_fnc_getRunwayCentreline };
             if (_cl isEqualType [] && {count _cl > 1}) then {
                 private _ca = _cl select 0;
                 private _cb = _cl select 1;
                 if ((_from distance2D _cb) < (_from distance2D _ca)) then {
                     private _swap = _ca; _ca = _cb; _cb = _swap;
                 };
-                _route = [[_ca select 0, _ca select 1, 0], [_cb select 0, _cb select 1, 0]];
+                if !([_ca] call _fnc_enemyHeld) then { _route = [[_ca select 0, _ca select 1, 0], [_cb select 0, _cb select 1, 0]] };
             };
         };
-        _result = [[[], _route] select (count _route > 1), _alongLeg, _airportID];
+        _result = [[[], _route] select (count _route > 1), _alongLeg, [-1, _airportID] select (count _route > 1 && {_alongLeg})];
     };
 
     // Whether an aircraft of this class can take off from this home. Only a land plane that is not a VTOL needs
@@ -267,6 +296,20 @@ switch(_operation) do {
             if (count (([_logic, "takeoffRoute", _from] call MAINCLASS) select 0) > 1) exitWith {};
             _result = [_logic, "clearRun", [_from, _home param [1, 0]]] call MAINCLASS;
         };
+    };
+
+    // For a plane canTakeOff says no to: the nearest airport its side can use at any distance, as
+    // [taxi route start, airport id], or [] when there is none. The taxi out then moves it there out of sight
+    // (only with no player near, see the kernel), and it rolls and takes off as from its own field. Jman, 3 Dec:
+    // lifting it into the air from its stand instead was measured, and a jet made on the ground and lifted that
+    // way was destroyed within seconds in two tries of three.
+    case "farTakeoff": {
+        _args params [["_home", [], [[]]]];
+        _result = [];
+        private _from = _home param [0, []];
+        if (!(_from isEqualType []) || {count _from < 2}) exitWith {};
+        ([_logic, "takeoffRoute", [_from, 1e9]] call MAINCLASS) params [["_route", []], ["_alongLeg", false], ["_airportID", -1]];
+        if (count _route > 1 && {_alongLeg} && {_airportID >= 0}) then { _result = [_route select 0, _airportID] };
     };
 
     // A straight run of RUN_LENGTH ahead of a stand, on the heading the aircraft is parked on: dry, no step in the
@@ -1369,6 +1412,23 @@ switch(_operation) do {
                 private _from = _home param [0, []];
                 if (!(_from isEqualType []) || {count _from < 2}) then { _from = getPosATL _obj };
                 ([_logic, "takeoffRoute", _from] call MAINCLASS) params [["_route", []], ["_alongLeg", false], ["_airportID", -1]];
+                // Where it lands when it comes back: the field it left from when that was not its own (landOnRunway).
+                _obj setVariable ["ALiVE_mil_ato_departAirport", -1, false];
+                // Nothing by the stand and no clear run ahead of it: the nearest airport its side can use, at any
+                // distance, but only with no player near enough to see it go (the kernel only sends such a plane then).
+                if (count _route < 2 && {!([_logic, "clearRun", [_from, _home param [1, 0]]] call MAINCLASS)}) then {
+                    private _far = [_logic, "farTakeoff", [_home]] call MAINCLASS;
+                    if (count _far > 1) then {
+                        private _seen = allPlayers findIf {
+                            alive _x && {!(_x isKindOf "HeadlessClient_F")} && {((_x distance2D _from) < PLAYER_SIGHT) || {(_x distance2D (_far select 0)) < PLAYER_SIGHT}}
+                        };
+                        if (_seen < 0) then {
+                            ([_logic, "takeoffRoute", [_from, 1e9]] call MAINCLASS) params [["_r2", []], ["_a2", false], ["_id2", -1]];
+                            _route = _r2; _alongLeg = _a2; _airportID = _id2;
+                            if (count _route > 1) then { _obj setVariable ["ALiVE_mil_ato_departAirport", _airportID, false] };
+                        };
+                    };
+                };
                 if (count _route < 2) exitWith { call _fnc_taxiDone; _status = "refused"; _detail = "no taxi route or runway near its stand, so it leaves from its stand" };
 
                 private _a = _route select 0;
@@ -2178,6 +2238,10 @@ switch(_operation) do {
                     private _got = [_from] call ALiVE_fnc_getNearestAirportID;
                     if (_got isEqualType 0) then { _airportID = _got };
                 };
+                // A plane that had to leave from a field away from its stand (farTakeoff) comes back to that field,
+                // not to the nearest one, which can be the enemy's; it is put back on its stand once it is down.
+                private _departed = _obj getVariable ["ALiVE_mil_ato_departAirport", -1];
+                if (_departed isEqualType 0 && {_departed >= 0}) then { _airportID = _departed };
                 if (_airportID < 0) exitWith { _status = "refused"; _detail = "no airport to land at" };
 
                 private _aimedAt = _grp getVariable ["ALiVE_mil_ato_runwayAimedAt", -1];
