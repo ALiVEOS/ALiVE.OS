@@ -6383,7 +6383,15 @@ switch (_operation) do {
                 if (isNil "_obj") exitWith { [] };
                 private _c = [_obj,"center",[0,0,0]] call ALiVE_fnc_HashGet;
                 private _loc = nearestLocations [_c, ["NameCityCapital","NameCity","NameVillage","NameLocal","Airport","Hill"], 1000];
-                [if (_loc isEqualTo []) then {""} else {text (_loc select 0)}, [round (_c select 0), round (_c select 1)], [_obj,"objectiveType",""] call ALiVE_fnc_HashGet]
+                private _name = if (_loc isEqualTo []) then {""} else {text (_loc select 0)};
+                // a blank name only: the nearest location had no name on some maps, or none lay within 1 km, and the
+                // War Room showed a blank objective (Old Peppers, 3 Dec). Named as the commander's radio names it,
+                // a grid reference when nothing is near
+                if (_name == "") then {
+                    _name = [_c] call ALIVE_fnc_taskGetNearestLocationName;
+                    if (isNil "_name" || {!(_name isEqualType "")} || {_name == ""}) then { _name = "grid " + mapGridPosition _c };
+                };
+                [_name, [round (_c select 0), round (_c select 1)], [_obj,"objectiveType",""] call ALiVE_fnc_HashGet]
             };
             {
                 private _id = _x select 0;
