@@ -1440,7 +1440,32 @@ switch (_operation) do {
                 private _fresh = [];
                 private _inAceCargo = [];
                 private _kinds = ["ReammoBox", "ReammoBox_F", "WeaponHolder", "ThingX", "LandVehicle", "Air", "Ship", "StaticWeapon"];
+                //Something made during the game and loaded straight into a saved vehicle's ACE cargo, such as an ACE
+                //body bag, had never been in the store, so it was lost at every restart (#1186). It joins the store
+                //now and is saved beside its vehicle like any other crate in ACE cargo.
+                private _taken = [];
                 {
+                    private _carrier = _x;
+                    if ((_carrier getVariable [QGVAR(ID), ""]) in _ids) then {
+                        {
+                            if (_x isEqualType objNull && {!isNull _x} && {!(_x in _taken)} && {!((_x getVariable [QGVAR(ID), ""]) in _ids)}) then {
+                                // ACE keeps everything it has loaded at one hidden spot, and the ID is made from the
+                                // spot, so a second body bag in the same truck would have overwritten the first
+                                private _base = [_logic, "id", _x] call ALiVE_fnc_logistics;
+                                if (_base in _ids) then {
+                                    private _n = 1;
+                                    while { (format ["%1_c%2", _base, _n]) in _ids } do { _n = _n + 1 };
+                                    _x setVariable [QGVAR(ID), format ["%1_c%2", _base, _n], true];
+                                };
+                                [_logic, "updateObject", [_x]] call ALiVE_fnc_logistics;
+                                private _newID = _x getVariable [QGVAR(ID), ""];
+                                if (_newID != "") then { _live set [_newID, true]; _taken pushBack _x; _inAceCargo pushBack [_x, _carrier] };
+                            };
+                        } forEach (_carrier getVariable ["ace_cargo_loaded", []]);
+                    };
+                } forEach (entities [["LandVehicle", "Air", "Ship"], [], false, false]);
+                {
+                    if (_x in _taken) then { continue };
                     private _id = _x getVariable [QGVAR(ID), ""];
                     if (_id != "" && {_id in _ids}) then {
                         _live set [_id, true];
