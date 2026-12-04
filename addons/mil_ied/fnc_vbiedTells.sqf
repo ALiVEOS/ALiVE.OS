@@ -120,6 +120,8 @@ if (_props isEqualTo [] && {!_beep} && {!_detect}) exitWith {};
     private _beepAt = -10;
     while { !isNull _car && {alive _car} } do {
         sleep 1;
+        // beeps and the detector are for players: under Auto Pause there are none, so it checks seldom
+        if (!isNil "ALiVE_main_PAUSEMODULES_PAUSED") then { sleep 5; continue };
         if (!isNull _charge && {!isNull _car}) then {
             private _players = (allPlayers - entities "HeadlessClient_F") select { alive _x && {(_x distance _car) < 30} };
             // the timer clip runs just under 6 s, so one after another sounds like one timer

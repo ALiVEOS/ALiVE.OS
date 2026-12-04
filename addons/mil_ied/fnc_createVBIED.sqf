@@ -99,8 +99,11 @@ _IED setVectorUp [0,0,-1];
                 _marker setmarkerpos position _vehicle;
             };
         } else {
-             _marker = _vehicle getVariable ["marker", ""];
-            [_marker] call CBA_fnc_deleteEntity;
+            // with Debug off there is only a marker to take away once: checked every 5 s, not every 0.3 s
+            // (71 of these loops ran all night on an empty server, WR, 4 Dec)
+            _marker = _vehicle getVariable ["marker", ""];
+            if (_marker != "") then { [_marker] call CBA_fnc_deleteEntity; _vehicle setVariable ["marker", nil] };
+            sleep 4.7;
         };
         sleep 0.3;
     };

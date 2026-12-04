@@ -316,6 +316,10 @@ private _gracePeriod = 15;
         } do {
             sleep 0.5;
 
+            // under Auto Pause nobody is on and the AI near players has gone, so the charge waits: 71 car bombs kept
+            // about 215 of these checks running all night on an empty server (WR, 4 Dec)
+            if (!isNil "ALiVE_main_PAUSEMODULES_PAUSED") then { sleep 5; continue };
+
             // a Combat Support ground crew has stopped to deal with it (#690): it decides
             // what happens to this IED, so the trip checks wait until it lets go
             if (_ied getVariable ["ALiVE_IED_Claimed", false]) then { continue };
