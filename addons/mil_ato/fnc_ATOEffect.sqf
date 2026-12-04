@@ -222,7 +222,6 @@ switch(_operation) do {
         // [centre, radius] for every enemy air commander on this effect as "enemyBases".
         private _enemyBases = [_logic, "enemyBases", []] call ALIVE_fnc_hashGet;
         if !(_enemyBases isEqualType []) then { _enemyBases = [] };
-        if (_reach <= TAXI_REACH) then { _enemyBases = [] }; // only the far search asks
         private _fnc_enemyHeld = {
             params ["_p"];
             private _held = false;
