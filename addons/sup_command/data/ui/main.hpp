@@ -360,7 +360,8 @@ class SCOMTablet
             idc = 12025;
             text = "";
             x = 0.507 * GUI_GRID_WAbs + GUI_GRID_X;
-            y = 0.6596 * GUI_GRID_HAbs + GUI_GRID_Y;
+            // under the three button rows: at 0.6596 it sat behind the second right button (Spectate group, Refresh) in Operations
+            y = 0.7115 * GUI_GRID_HAbs + GUI_GRID_Y;
             w = 0.159596 * GUI_GRID_WAbs;
             h = 0.0208 * GUI_GRID_HAbs;
             colorBackground[] = {0,0,0,0};
