@@ -63,3 +63,27 @@ if (isServer && {isClass (configFile >> "CfgPatches" >> "ace_trenches")}) then {
         }, [_trench], 1] call CBA_fnc_waitAndExecute;
     }] call CBA_fnc_addEventHandler;
 };
+
+// ============================================================================
+// ACE cargo unload
+// ----------------------------------------------------------------------------
+// Something unloaded from a vehicle's ACE cargo onto the ground, or dropped from
+// it by parachute, is kept from then on. While in the cargo it is saved with the
+// vehicle, so it had no record of its own, and nothing added one when it came
+// out: a body bag left on the ground was gone after a restart. ACE raises the
+// event on every machine, whether a player or a script unloads. The store is on
+// the server, and it is read a second later, once the object is in its spot. One
+// still under its parachute is saved where it lands, as each save takes every
+// stored object's spot again.
+// ============================================================================
+if (isServer && {isClass (configFile >> "CfgPatches" >> "ace_cargo")}) then {
+    ["ace_cargoUnloaded", {
+        params [["_item", objNull]];
+        if !(_item isEqualType objNull) exitWith {};
+        [{
+            params ["_item"];
+            if (isNil "ALiVE_SYS_LOGISTICS" || {isNull _item} || {!alive _item}) exitWith {};
+            [ALiVE_SYS_LOGISTICS, "updateObject", [_item]] call ALIVE_fnc_logistics;
+        }, [_item], 1] call CBA_fnc_waitAndExecute;
+    }] call CBA_fnc_addEventHandler;
+};
