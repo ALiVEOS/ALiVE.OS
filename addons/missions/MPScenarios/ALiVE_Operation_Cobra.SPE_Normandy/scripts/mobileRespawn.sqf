@@ -101,7 +101,7 @@ if (USMHQ getVariable ["Respawned", false] || USMHQ_Respawned == 1) then {
 
         ["mobileRespawn.sqf -> Old MHQ Removed"] call ALIVE_fnc_dump;
         
-         USMHQ setVariable ["Respawed",false,true];  
+         USMHQ setVariable ["Respawned",false,true];  
          USMHQ_Respawned = 0;
          publicVariable "USMHQ_Respawned";
      };
