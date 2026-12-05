@@ -1045,6 +1045,58 @@ switch(_operation) do {
         ["ALiVE MIL_ARTILLERY - debugDry: battery %1 forced dry - resupply dispatches on the next monitor tick", [_record,"entityID"] call ALiVE_fnc_hashGet] call ALiVE_fnc_dump;
     };
 
+    // A mission's own call for fire on a position, as an observer it controls would make it:
+    //   [ALIVE_MilArtillery, "observerRequest", [position, side, rounds, round type]] call ALIVE_fnc_MilArtillery;
+    // rounds (default: the module's volley) and round type ("HE" default, "SMOKE", "ILLUM") are optional.
+    // The nearest idle battery of that side with rounds, in range and off cooldown, fires a position-only mission
+    // through the same fire-mission code as the commander's own (ranging round, then the volley), with the module's
+    // concurrency limit and friendly-fire check. Searches every module instance. Returns true if a battery took it.
+    case "observerRequest": {
+        _args params [["_pos", [], [[]]], ["_side", west, [west]], ["_rounds", -1, [0]], ["_ordnance", "HE", [""]]];
+        _result = false;
+        if (count _pos < 2 || {(_pos distance2D [0,0,0]) < 10}) exitWith {};
+        _pos = [_pos select 0, _pos select 1, 0];
+        private _sideText = str _side;
+        private _best = [];
+        private _bestDist = 1e9;
+        private _bestLogic = objNull;
+        {
+            private _instLogic = _x;
+            private _maxConcurrent = (_instLogic getVariable ["intensityProfile", [420,120,75,6,2,1,90]]) param [5, 1];
+            if ((_instLogic getVariable ["activeMissions", 0]) < _maxConcurrent) then {
+                {
+                    private _rec = _x;
+                    private _recSide = [_rec,"side",""] call ALiVE_fnc_hashGet;
+                    private _recSideText = if (_recSide isEqualType west) then { str _recSide } else { toUpper _recSide };
+                    if ((([_rec,"state"] call ALiVE_fnc_hashGet) == "IDLE")
+                        && {_recSideText == _sideText}
+                        && {time > ([_rec,"cooldownUntil",0] call ALiVE_fnc_hashGet)}
+                        && {([_rec,"rounds"] call ALiVE_fnc_hashGet) > 0}) then {
+                        private _ep = [ALIVE_profileHandler, "getProfile", [_rec,"entityID"] call ALiVE_fnc_hashGet] call ALIVE_fnc_profileHandler;
+                        if (!isNil "_ep") then {
+                            private _d = ([_ep,"position"] call ALiVE_fnc_hashGet) distance2D _pos;
+                            if (_d < (([_rec,"maxRange"] call ALiVE_fnc_hashGet) * 0.95)
+                                && {_d > (([_rec,"minRange",300] call ALiVE_fnc_hashGet) max 300)}
+                                && {_d < _bestDist}) then {
+                                _best = _rec; _bestDist = _d; _bestLogic = _instLogic;
+                            };
+                        };
+                    };
+                } forEach (_instLogic getVariable ["batteryRegistry", []]);
+            };
+        } forEach (missionNamespace getVariable ["ALIVE_MilArtilleryInstances", [_logic]]);
+        if (_best isEqualTo []) exitWith {
+            if ([_logic, "debug"] call MAINCLASS) then {
+                ["ALiVE MIL_ARTILLERY - observerRequest: no idle %1 battery with rounds in range of %2", _sideText, _pos] call ALiVE_fnc_dump;
+            };
+        };
+        ["ALiVE MIL_ARTILLERY - observerRequest: battery %1 fires on %2 (%3 m)", [_best,"entityID"] call ALiVE_fnc_hashGet, _pos apply { round _x }, round _bestDist] call ALiVE_fnc_dump;
+        [_best,"state","FIRING"] call ALiVE_fnc_hashSet;
+        _bestLogic setVariable ["activeMissions", (_bestLogic getVariable ["activeMissions", 0]) + 1];
+        [_bestLogic, _best, "", _pos, false, _ordnance, _rounds] spawn ALIVE_fnc_MilArtilleryFireMission;
+        _result = true;
+    };
+
     // Debug / test: force the nearest ammo'd battery to fire at a position.
     // Console:
     //   [ALIVE_MilArtillery, "debugStrike", screenToWorld [0.5,0.5]] call ALIVE_fnc_MilArtillery;
