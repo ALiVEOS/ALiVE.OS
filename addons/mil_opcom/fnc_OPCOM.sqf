@@ -6991,6 +6991,19 @@ switch (_operation) do {
             };
             _hold
         };
+        // The place the preparation is for has been taken since it was asked for (#1178): its tasks are stood down
+        // rather than left open, and nobody is told the assault is two minutes away. Taken as the intel picture
+        // says it, so the radio and the tablet agree
+        if (_state == "requested" && {_prepFor != ""}) then {
+            private _pfObj = [_logic, "getObjectiveByID", _prepFor] call ALiVE_fnc_OPCOM;
+            if (isNil "_pfObj") exitWith {};
+            private _pfIntel = [_pfObj, "intel", []] call ALiVE_fnc_HashGet;
+            if ((_pfIntel isEqualType [] && {_pfIntel param [13, false]})
+                || {([_pfObj, "opcom_state", ""] call ALiVE_fnc_HashGet) in ["defend", "defending", "reserve", "reserving"]}) then {
+                ["already taken", format ["%1 is ours already.", _module getVariable ["ALiVE_prep_place", "the objective"]]] call _prepEnd;
+                _state = "done";
+            };
+        };
         if (_objectiveID in _cleared || {_prepFor == _objectiveID && {_state in ["done", "expired"]}}) exitWith {};
         // one in hand for another objective holds this one back, so players get one at a time
         if (_state == "requested" && {_prepFor != _objectiveID}) exitWith {
