@@ -6451,12 +6451,20 @@ switch (_operation) do {
                 if (isNil "_n" || {!(_n isEqualType "")} || {_n == ""}) then { _n = "grid " + mapGridPosition _c };
                 _n
             };
+            // Ours means the commander holds it (defending it or keeping it in reserve), not just that only our groups
+            // stood there at the last look: a recon team passing through a place made it "ours", and the next look that
+            // found the enemy there reported it lost (#1178, a place never taken). The insurgent commander keeps no such
+            // state, so it goes by who is there, as before
+            private _kmAsym = ([_logic, "controltype", ""] call ALiVE_fnc_HashGet) == "asymmetric";
             {
                 private _id = _x select 0;
-                if (!_first && {(_kmHeld getOrDefault [_id, ""]) == "E"} && {!_occSays}) then {
-                    [_logic, "keyMoment", [format ["All units, %1 is ours.", _id call _kmPlace], "taken_" + _id]] call MAINCLASS;
+                private _o = _byID get _id;
+                if (_kmAsym || {!isNil "_o" && {([_o, "opcom_state", ""] call ALiVE_fnc_HashGet) in ["defend", "defending", "reserve", "reserving"]}}) then {
+                    if (!_first && {(_kmHeld getOrDefault [_id, ""]) == "E"} && {!_occSays}) then {
+                        [_logic, "keyMoment", [format ["All units, %1 is ours.", _id call _kmPlace], "taken_" + _id]] call MAINCLASS;
+                    };
+                    _kmHeld set [_id, "F"];
                 };
-                _kmHeld set [_id, "F"];
             } forEach _friendlyObjectives;
             {
                 private _id = _x select 0;
