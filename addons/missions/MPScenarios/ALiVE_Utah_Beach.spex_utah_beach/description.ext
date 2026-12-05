@@ -1,0 +1,70 @@
+dev = $STR_SPE_MISSIONS_AUTHOR_ALIVE_UTAH;
+author = $STR_SPE_MISSIONS_AUTH_MISSION_ALIVE_UTAH;
+// No picture of its own yet: the ALiVE logo stands in
+overviewPicture = "x\alive\addons\missions\logo_alive.paa";
+overviewText = $STR_SPE_MISSIONS_DESC_MISSION_ALIVE_UTAH;
+onLoadName = $STR_SPE_MISSIONS_TITLE_MISSION_ALIVE_UTAH;
+onLoadMission = $STR_SPE_MISSIONS_DESC_MISSION_ALIVE_UTAH;
+loadScreen = "x\alive\addons\missions\logo_alive.paa";
+
+disabledAI = 0;   // empty slots are filled by AI, so every squad rides in and fights
+aiKills = 0;
+
+joinUnassigned = 1;
+saving = 0;
+
+enableDebugConsole = 1;
+allowFunctionsLog = 1;
+allowFunctionsRecompile = 0;
+
+respawn = 3;
+respawnOnStart = -1;
+respawnTemplates[] = {"MenuPosition", "Spectator"};
+respawnDelay = 15;
+RespawnDialog = 0;
+respawnButton = 1;
+
+corpseManagerMode = 2;
+corpseLimit = 50;
+corpseRemovalMaxTime = 450;
+minPlayerDistance = 150;
+
+allowProfileGlasses = 0;
+
+briefing = 1;
+debriefing = 1;
+
+
+class Header {
+    gametype = ALIVE;
+    minPlayers = 1;
+    // 18 players and the headless client slot
+    maxPlayers = 19;
+    playerCountMultipleOf = 1;
+};
+
+
+#include "CfgFunctions.inc"
+
+// the end screens (build step 4)
+class CfgDebriefing
+{
+    class BeachheadSecured
+    {
+        title = "Beachhead secured";
+        subtitle = "Utah Beach, 6 June 1944";
+        description = "WN5 is silenced, both exits are open, the 101st is in sight at Pouppeville and the German counter-attack is beaten. The 4th Infantry Division is ashore to stay.";
+        pictureBackground = "";
+        picture = "b_inf";
+        pictureColor[] = {0.0, 0.3, 0.6, 1};
+    };
+    class BeachheadLost
+    {
+        title = "Thrown back";
+        subtitle = "Utah Beach, 6 June 1944";
+        description = "The landing force could not hold the beach.";
+        picture = "KIA";
+        pictureColor[] = {0.6, 0.1, 0.2, 1};
+    };
+};
+

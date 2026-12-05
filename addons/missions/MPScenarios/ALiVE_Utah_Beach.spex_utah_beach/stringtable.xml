@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="missions_alive_utah">
+<Package name="Descriptions">
+<Key ID="STR_SPE_MISSIONS_DESC_MISSION_ALIVE_UTAH">
+<English>6 June 1944. The US 4th Infantry Division lands on Utah Beach. Ride a landing craft in from the destroyer, get off the sand and push inland to the villages behind the beach.</English>
+<Chinesesimp>1944年6月6日。美军第4步兵师在犹他海滩登陆。从驱逐舰乘登陆艇冲上海滩，离开沙滩，向海滩后方的村庄推进。</Chinesesimp>
+<Chinese>1944年6月6日。美軍第4步兵師在猶他海灘登陸。從驅逐艦乘登陸艇衝上海灘，離開沙灘，向海灘後方的村莊推進。</Chinese>
+<Spanish>6 de junio de 1944. La 4.ª División de Infantería estadounidense desembarca en Utah Beach. Llegad a la playa en una lancha de desembarco desde el destructor, salid de la arena y avanzad hacia los pueblos que hay detrás de la playa.</Spanish>
+<French>6 juin 1944. La 4e division d'infanterie américaine débarque à Utah Beach. Rejoignez la plage en barge de débarquement depuis le destroyer, quittez le sable et avancez vers les villages derrière la plage.</French>
+<Portuguese>6 de junho de 1944. A 4ª Divisão de Infantaria dos EUA desembarca em Utah Beach. Chegue à praia numa lancha de desembarque a partir do contratorpedeiro, saia da areia e avance para as aldeias atrás da praia.</Portuguese>
+<Russian>6 июня 1944 года. 4-я пехотная дивизия США высаживается на Юта-Бич. Доберитесь до берега на десантном катере с эсминца, уходите с песка и наступайте вглубь, к деревням за пляжем.</Russian>
+</Key>
+</Package>
+<Package name="General">
+<Key ID="STR_SPE_MISSIONS_TITLE_MISSION_ALIVE_UTAH">
+<English>ALiVE | Utah Beach</English>
+<Chinesesimp>ALiVE | 犹他海滩</Chinesesimp>
+<Chinese>ALiVE | 猶他海灘</Chinese>
+<Spanish>ALiVE | Utah Beach</Spanish>
+<French>ALiVE | Utah Beach</French>
+<Portuguese>ALiVE | Utah Beach</Portuguese>
+<Russian>ALiVE | Юта-Бич</Russian>
+</Key>
+<Key ID="STR_SPE_MISSIONS_AUTHOR_ALIVE_UTAH">
+<English>ALiVE Mod Team</English>
+<Chinesesimp>ALiVE Mod Team</Chinesesimp>
+<Chinese>ALiVE Mod Team</Chinese>
+<Spanish>ALiVE Mod Team</Spanish>
+<French>ALiVE Mod Team</French>
+<Portuguese>ALiVE Mod Team</Portuguese>
+<Russian>ALiVE Mod Team</Russian>
+</Key>
+<Key ID="STR_SPE_MISSIONS_AUTH_MISSION_ALIVE_UTAH">
+<English>ALiVE Mod Team</English>
+<Chinesesimp>ALiVE Mod Team</Chinesesimp>
+<Chinese>ALiVE Mod Team</Chinese>
+<Spanish>ALiVE Mod Team</Spanish>
+<French>ALiVE Mod Team</French>
+<Portuguese>ALiVE Mod Team</Portuguese>
+<Russian>ALiVE Mod Team</Russian>
+</Key>
+</Package>
+<Package name="Briefing">
+<Key ID="STR_SPE_BRIEFING_COALIVE_SITUATION_UTAH">
+<English>It is the morning of 6 June 1944. Allied troops are going ashore along the Normandy coast. On the right flank, the US 4th Infantry Division lands on Utah Beach. The Wehrmacht holds the dunes behind the beach with bunkers, trenches and guns, and the villages further inland have garrisons.&lt;br/&gt;&lt;br/&gt;Your platoon waits in landing craft beside a destroyer, about 2 km offshore. The rest of the company follows in waves.</English>
+<Chinesesimp>现在是1944年6月6日早晨。盟军正沿诺曼底海岸登陆。在右翼，美军第4步兵师在犹他海滩登陆。德国国防军凭借碉堡、战壕和火炮守住海滩后方的沙丘，更远的内陆村庄也有守军。&lt;br/&gt;&lt;br/&gt;你们排在离岸约2公里的一艘驱逐舰旁的登陆艇里待命。连里其他人会分批跟上。</Chinesesimp>
+<Chinese>現在是1944年6月6日早晨。盟軍正沿諾曼第海岸登陸。在右翼，美軍第4步兵師在猶他海灘登陸。德國國防軍憑藉碉堡、戰壕和火砲守住海灘後方的沙丘，更遠的內陸村莊也有守軍。&lt;br/&gt;&lt;br/&gt;你們排在離岸約2公里的一艘驅逐艦旁的登陸艇裡待命。連裡其他人會分批跟上。</Chinese>
+<Spanish>Es la mañana del 6 de junio de 1944. Las tropas aliadas desembarcan a lo largo de la costa de Normandía. En el flanco derecho, la 4.ª División de Infantería estadounidense desembarca en Utah Beach. La Wehrmacht defiende las dunas detrás de la playa con búnkeres, trincheras y cañones, y los pueblos más al interior tienen guarnición.&lt;br/&gt;&lt;br/&gt;Vuestro pelotón espera en lanchas de desembarco junto a un destructor, a unos 2 km de la costa. El resto de la compañía os sigue en oleadas.</Spanish>
+<French>Nous sommes le matin du 6 juin 1944. Les troupes alliées débarquent le long de la côte normande. Sur le flanc droit, la 4e division d'infanterie américaine débarque à Utah Beach. La Wehrmacht tient les dunes derrière la plage avec des bunkers, des tranchées et des canons, et les villages plus à l'intérieur sont occupés.&lt;br/&gt;&lt;br/&gt;Votre section attend dans des barges de débarquement à côté d'un destroyer, à environ 2 km de la côte. Le reste de la compagnie suit par vagues.</French>
+<Portuguese>É a manhã de 6 de junho de 1944. As tropas aliadas desembarcam ao longo da costa da Normandia. No flanco direito, a 4ª Divisão de Infantaria dos EUA desembarca em Utah Beach. A Wehrmacht defende as dunas atrás da praia com bunkers, trincheiras e canhões, e as aldeias mais para o interior têm guarnição.&lt;br/&gt;&lt;br/&gt;O seu pelotão espera em lanchas de desembarque ao lado de um contratorpedeiro, a cerca de 2 km da costa. O resto da companhia segue em vagas.</Portuguese>
+<Russian>Утро 6 июня 1944 года. Союзные войска высаживаются на побережье Нормандии. На правом фланге 4-я пехотная дивизия США высаживается на Юта-Бич. Вермахт удерживает дюны за пляжем: там бункеры, траншеи и орудия, а в деревнях дальше от берега стоят гарнизоны.&lt;br/&gt;&lt;br/&gt;Ваш взвод ждёт в десантных катерах у борта эсминца, примерно в 2 км от берега. Остальная рота идёт следом волнами.</Russian>
+</Key>
+<Key ID="STR_SPE_BRIEFING_COALIVE_MISSION_UTAH">
+<English>Land on Utah Beach, clear the defences above the sand and push inland. Take the villages and crossroads behind the beach from the Wehrmacht.</English>
+<Chinesesimp>在犹他海滩登陆，肃清沙滩上方的防御，向内陆推进。从德国国防军手中夺下海滩后方的村庄和路口。</Chinesesimp>
+<Chinese>在猶他海灘登陸，肅清沙灘上方的防禦，向內陸推進。從德國國防軍手中奪下海灘後方的村莊和路口。</Chinese>
+<Spanish>Desembarcad en Utah Beach, limpiad las defensas que dominan la playa y avanzad hacia el interior. Arrebatad a la Wehrmacht los pueblos y cruces que hay detrás de la playa.</Spanish>
+<French>Débarquez à Utah Beach, nettoyez les défenses au-dessus de la plage et avancez vers l'intérieur. Prenez à la Wehrmacht les villages et les carrefours derrière la plage.</French>
+<Portuguese>Desembarque em Utah Beach, limpe as defesas acima da areia e avance para o interior. Tome à Wehrmacht as aldeias e os cruzamentos atrás da praia.</Portuguese>
+<Russian>Высадитесь на Юта-Бич, зачистите позиции над пляжем и наступайте вглубь. Отбейте у вермахта деревни и перекрёстки за пляжем.</Russian>
+</Key>
+<Key ID="STR_SPE_BRIEFING_COALIVE_EXECUTION_UTAH">
+<English>- An AI coxswain drives each landing craft. You ride in the back with your squad.&lt;br/&gt;- The craft go in with the first wave. When yours runs aground, the ramp drops. Walk off it and get across the sand.&lt;br/&gt;- Your AI squadmates follow you off the craft. AI squads land beside you in waves. Stay with them.&lt;br/&gt;- First objective: the bunkers at La Madeleine (WN5), just above the beach. Clear them, then push inland.&lt;br/&gt;- Squad leaders carry a tablet. Use it to call naval gunfire (NEPTUNE), P-47s (THUNDERBOLT ONE) and resupply.&lt;br/&gt;- Until the beach is clear, you respawn in the spare landing craft at the ship. After that, you can also respawn at the beachhead.&lt;br/&gt;- Expect artillery and mortar fire on the beach. Spread out and keep moving.</English>
+<Chinesesimp>- 每艘登陆艇由一名AI舵手驾驶。你和你的班组坐在后面。&lt;br/&gt;- 登陆艇随第一波出发。你的艇搁浅后，跳板会放下。从跳板走下去，冲过沙滩。&lt;br/&gt;- 你的AI队友会跟着你下船。AI班组会分批在你们旁边登陆。跟他们待在一起。&lt;br/&gt;- 第一个目标：海滩上方拉马德莱娜的碉堡（WN5）。清除它们，然后向内陆推进。&lt;br/&gt;- 班长带着平板电脑。用它呼叫舰炮火力（NEPTUNE）、P-47（THUNDERBOLT ONE）和补给。&lt;br/&gt;- 海滩肃清前，你们在军舰旁的备用登陆艇里重生。之后也可以在滩头阵地重生。&lt;br/&gt;- 海滩上会有炮火和迫击炮火力。散开，不要停下。</Chinesesimp>
+<Chinese>- 每艘登陸艇由一名AI舵手駕駛。你和你的班組坐在後面。&lt;br/&gt;- 登陸艇隨第一波出發。你的艇擱淺後，跳板會放下。從跳板走下去，衝過沙灘。&lt;br/&gt;- 你的AI隊友會跟著你下船。AI班組會分批在你們旁邊登陸。跟他們待在一起。&lt;br/&gt;- 第一個目標：海灘上方拉馬德萊娜的碉堡（WN5）。清除它們，然後向內陸推進。&lt;br/&gt;- 班長帶著平板電腦。用它呼叫艦砲火力（NEPTUNE）、P-47（THUNDERBOLT ONE）和補給。&lt;br/&gt;- 海灘肅清前，你們在軍艦旁的備用登陸艇裡重生。之後也可以在灘頭陣地重生。&lt;br/&gt;- 海灘上會有砲火和迫擊砲火力。散開，不要停下。</Chinese>
+<Spanish>- Un timonel de la IA lleva cada lancha. Vosotros vais detrás con vuestro pelotón.&lt;br/&gt;- Las lanchas salen con la primera oleada. Cuando la vuestra vara, baja la rampa. Bajad por ella y cruzad la arena.&lt;br/&gt;- Vuestros compañeros de la IA os siguen al bajar. Los pelotones de la IA desembarcan a vuestro lado en oleadas. Quedaos con ellos.&lt;br/&gt;- Primer objetivo: los búnkeres de La Madeleine (WN5), justo encima de la playa. Limpiadlos y luego avanzad hacia el interior.&lt;br/&gt;- Los jefes de pelotón llevan una tableta. Con ella podéis pedir fuego naval (NEPTUNE), P-47 (THUNDERBOLT ONE) y reabastecimiento.&lt;br/&gt;- Hasta que la playa esté despejada, reaparecéis en la lancha de reserva junto al barco. Después también podréis reaparecer en la cabeza de playa.&lt;br/&gt;- Contad con fuego de artillería y morteros en la playa. Separaos y no os detengáis.</Spanish>
+<French>- Un barreur de l'IA conduit chaque barge. Vous êtes à l'arrière avec votre groupe.&lt;br/&gt;- Les barges partent avec la première vague. Quand la vôtre s'échoue, la rampe s'abaisse. Descendez par la rampe et traversez le sable.&lt;br/&gt;- Vos équipiers de l'IA vous suivent hors de la barge. Des groupes de l'IA débarquent à côté de vous par vagues. Restez avec eux.&lt;br/&gt;- Premier objectif : les bunkers de La Madeleine (WN5), juste au-dessus de la plage. Nettoyez-les, puis avancez vers l'intérieur.&lt;br/&gt;- Les chefs de groupe ont une tablette. Elle sert à demander les tirs de marine (NEPTUNE), les P-47 (THUNDERBOLT ONE) et le ravitaillement.&lt;br/&gt;- Tant que la plage n'est pas dégagée, vous réapparaissez dans la barge de réserve près du navire. Ensuite, vous pouvez aussi réapparaître sur la tête de pont.&lt;br/&gt;- Attendez-vous à des tirs d'artillerie et de mortier sur la plage. Dispersez-vous et ne vous arrêtez pas.</French>
+<Portuguese>- Um timoneiro da IA conduz cada lancha. Vai atrás com o seu grupo.&lt;br/&gt;- As lanchas partem com a primeira vaga. Quando a sua encalhar, a rampa desce. Saia pela rampa e atravesse a areia.&lt;br/&gt;- Os seus companheiros da IA seguem-no para fora da lancha. Os grupos da IA desembarcam ao seu lado em vagas. Fique com eles.&lt;br/&gt;- Primeiro objetivo: os bunkers de La Madeleine (WN5), logo acima da praia. Limpe-os e depois avance para o interior.&lt;br/&gt;- Os chefes de grupo levam um tablet. Use-o para pedir fogo naval (NEPTUNE), P-47 (THUNDERBOLT ONE) e reabastecimento.&lt;br/&gt;- Até a praia estar limpa, renasce na lancha de reserva junto ao navio. Depois disso, também pode renascer na testa de praia.&lt;br/&gt;- Conte com fogo de artilharia e de morteiros na praia. Espalhem-se e não parem.</Portuguese>
+<Russian>- Каждый катер ведёт рулевой ИИ. Вы сидите сзади со своим отделением.&lt;br/&gt;- Катера идут вместе с первой волной. Когда ваш сядет на мель, опустится аппарель. Сходите по ней и бегом через песок.&lt;br/&gt;- Ваши бойцы ИИ сходят следом за вами. Отделения ИИ высаживаются рядом с вами волнами. Держитесь рядом с ними.&lt;br/&gt;- Первая цель: бункеры у Ла-Мадлен (WN5), прямо над пляжем. Зачистите их, потом наступайте вглубь.&lt;br/&gt;- У командиров отделений есть планшет. Через него вызывают огонь корабельной артиллерии (NEPTUNE), P-47 (THUNDERBOLT ONE) и снабжение.&lt;br/&gt;- Пока пляж не зачищен, вы возрождаетесь в запасном катере у корабля. После этого можно возрождаться и на плацдарме.&lt;br/&gt;- Ждите артиллерийского и миномётного огня по пляжу. Не собирайтесь в кучу и не останавливайтесь.</Russian>
+</Key>
+<Key ID="STR_SPE_BRIEFING_COALIVE_MODS_TITLE_UTAH">
+<English>Mods needed</English>
+<Chinesesimp>所需模组</Chinesesimp>
+<Chinese>所需模組</Chinese>
+<Spanish>Mods necesarios</Spanish>
+<French>Mods nécessaires</French>
+<Portuguese>Mods necessários</Portuguese>
+<Russian>Нужные моды</Russian>
+</Key>
+<Key ID="STR_SPE_BRIEFING_COALIVE_MODS_UTAH">
+<English>This mission needs:&lt;br/&gt;- CBA_A3 and ALiVE&lt;br/&gt;- Spearhead 1944 (Creator DLC)&lt;br/&gt;- Spearhead 1944 Expansion (SPEX), for the Utah Beach map and the landing craft (Steam Workshop 3117898674)&lt;br/&gt;- Naval Legends, for the destroyer (Steam Workshop 2012371414)</English>
+<Chinesesimp>本任务需要：&lt;br/&gt;- CBA_A3 和 ALiVE&lt;br/&gt;- Spearhead 1944 (Creator DLC)&lt;br/&gt;- Spearhead 1944 Expansion (SPEX)，提供犹他海滩地图和登陆艇 (Steam Workshop 3117898674)&lt;br/&gt;- Naval Legends，提供驱逐舰 (Steam Workshop 2012371414)</Chinesesimp>
+<Chinese>本任務需要：&lt;br/&gt;- CBA_A3 和 ALiVE&lt;br/&gt;- Spearhead 1944 (Creator DLC)&lt;br/&gt;- Spearhead 1944 Expansion (SPEX)，提供猶他海灘地圖和登陸艇 (Steam Workshop 3117898674)&lt;br/&gt;- Naval Legends，提供驅逐艦 (Steam Workshop 2012371414)</Chinese>
+<Spanish>Esta misión necesita:&lt;br/&gt;- CBA_A3 y ALiVE&lt;br/&gt;- Spearhead 1944 (Creator DLC)&lt;br/&gt;- Spearhead 1944 Expansion (SPEX), para el mapa de Utah Beach y las lanchas de desembarco (Steam Workshop 3117898674)&lt;br/&gt;- Naval Legends, para el destructor (Steam Workshop 2012371414)</Spanish>
+<French>Cette mission nécessite :&lt;br/&gt;- CBA_A3 et ALiVE&lt;br/&gt;- Spearhead 1944 (Creator DLC)&lt;br/&gt;- Spearhead 1944 Expansion (SPEX), pour la carte Utah Beach et les barges de débarquement (Steam Workshop 3117898674)&lt;br/&gt;- Naval Legends, pour le destroyer (Steam Workshop 2012371414)</French>
+<Portuguese>Esta missão precisa de:&lt;br/&gt;- CBA_A3 e ALiVE&lt;br/&gt;- Spearhead 1944 (Creator DLC)&lt;br/&gt;- Spearhead 1944 Expansion (SPEX), para o mapa de Utah Beach e as lanchas de desembarque (Steam Workshop 3117898674)&lt;br/&gt;- Naval Legends, para o contratorpedeiro (Steam Workshop 2012371414)</Portuguese>
+<Russian>Для этой миссии нужны:&lt;br/&gt;- CBA_A3 и ALiVE&lt;br/&gt;- Spearhead 1944 (Creator DLC)&lt;br/&gt;- Spearhead 1944 Expansion (SPEX): карта Utah Beach и десантные катера (Steam Workshop 3117898674)&lt;br/&gt;- Naval Legends: эсминец (Steam Workshop 2012371414)</Russian>
+</Key>
+</Package>
+<Package name="Intro">
+<Key ID="STR_SPE_INTRO_COALIVE_TITLE_UTAH">
+<English>Utah Beach</English>
+<Chinesesimp>犹他海滩</Chinesesimp>
+<Chinese>猶他海灘</Chinese>
+<Spanish>Utah Beach</Spanish>
+<French>Utah Beach</French>
+<Portuguese>Utah Beach</Portuguese>
+<Russian>Юта-Бич</Russian>
+</Key>
+<Key ID="STR_SPE_INTRO_COALIVE_PLACE_UTAH">
+<English>4th Infantry Division, VII Corps, Normandy, France</English>
+<Chinesesimp>第4步兵师，第七军，法国诺曼底</Chinesesimp>
+<Chinese>第4步兵師，第七軍，法國諾曼第</Chinese>
+<Spanish>4.ª División de Infantería, VII Cuerpo, Normandía, Francia</Spanish>
+<French>4e division d'infanterie, VIIe corps, Normandie, France</French>
+<Portuguese>4ª Divisão de Infantaria, VII Corpo, Normandia, França</Portuguese>
+<Russian>4-я пехотная дивизия, VII корпус, Нормандия, Франция</Russian>
+</Key>
+<Key ID="STR_SPE_INTRO_COALIVE_TASK_UTAH">
+<English>Mission: get ashore and push inland</English>
+<Chinesesimp>任务：登上海岸，向内陆推进</Chinesesimp>
+<Chinese>任務：登上海岸，向內陸推進</Chinese>
+<Spanish>Misión: llegar a tierra y avanzar hacia el interior</Spanish>
+<French>Mission : prendre pied sur la plage et avancer vers l'intérieur</French>
+<Portuguese>Missão: chegar a terra e avançar para o interior</Portuguese>
+<Russian>Задача: высадиться и наступать вглубь</Russian>
+</Key>
+</Package>
+<Package name="Hints">
+<Key ID="STR_SPE_HINT_COALIVE_TITLE_UTAH">
+<English>UTAH BEACH</English>
+<Chinesesimp>犹他海滩</Chinesesimp>
+<Chinese>猶他海灘</Chinese>
+<Spanish>UTAH BEACH</Spanish>
+<French>UTAH BEACH</French>
+<Portuguese>UTAH BEACH</Portuguese>
+<Russian>ЮТА-БИЧ</Russian>
+</Key>
+<Key ID="STR_SPE_HINT_COALIVE_BOATS_UTAH">
+<English>You start in a landing craft 800 m off the beach, with the first wave either side of you. The coxswain takes you in within the minute. When the ramp drops, get out and move off the beach fast.</English>
+<Chinesesimp>你们从离海滩800米的登陆艇出发，第一波就在你们两侧。舵手一分钟内就会开船。跳板一放下，就下船，迅速离开海滩。</Chinesesimp>
+<Chinese>你們從離海灘800公尺的登陸艇出發，第一波就在你們兩側。舵手一分鐘內就會開船。跳板一放下，就下船，迅速離開海灘。</Chinese>
+<Spanish>Empezáis en una lancha a 800 m de la playa, con la primera oleada a ambos lados. El timonel arranca antes de un minuto. Cuando baje la rampa, salid y dejad atrás la playa rápido.</Spanish>
+<French>Vous commencez dans une barge à 800 m de la plage, avec la première vague de chaque côté. Le barreur part dans la minute. Quand la rampe s'abaisse, sortez et quittez vite la plage.</French>
+<Portuguese>Começa numa lancha a 800 m da praia, com a primeira vaga de cada lado. O timoneiro arranca em menos de um minuto. Quando a rampa descer, saia e deixe a praia depressa.</Portuguese>
+<Russian>Вы начинаете в катере в 800 м от берега, первая волна идёт по обе стороны от вас. Рулевой тронется меньше чем через минуту. Как только опустится аппарель, выходите и быстро уходите с пляжа.</Russian>
+</Key>
+<Key ID="STR_SPE_HINT_COALIVE_WAVES_UTAH">
+<English>The rest of the company comes ashore in waves of landing craft. Land with them, not ahead of them.</English>
+<Chinesesimp>连里其他人会乘登陆艇分批上岸。跟他们一起登陆，不要冲在前面。</Chinesesimp>
+<Chinese>連裡其他人會乘登陸艇分批上岸。跟他們一起登陸，不要衝在前面。</Chinese>
+<Spanish>El resto de la compañía llega a tierra en oleadas de lanchas. Desembarcad con ellas, no por delante.</Spanish>
+<French>Le reste de la compagnie débarque par vagues de barges. Débarquez avec elles, pas devant elles.</French>
+<Portuguese>O resto da companhia chega a terra em vagas de lanchas. Desembarque com elas, não à frente delas.</Portuguese>
+<Russian>Остальная рота высаживается волнами катеров. Высаживайтесь вместе с ними, а не впереди.</Russian>
+</Key>
+<Key ID="STR_SPE_HINT_COALIVE_RESPAWN_UTAH">
+<English>If you die, you come back in the spare landing craft at the ship. Once the beach is clear, you can respawn there too.</English>
+<Chinesesimp>阵亡后，你会在军舰旁的备用登陆艇里重生。海滩肃清后，也可以在那里重生。</Chinesesimp>
+<Chinese>陣亡後，你會在軍艦旁的備用登陸艇裡重生。海灘肅清後，也可以在那裡重生。</Chinese>
+<Spanish>Si morís, volvéis en la lancha de reserva junto al barco. Cuando la playa esté despejada, también podréis reaparecer allí.</Spanish>
+<French>Si vous mourez, vous revenez dans la barge de réserve près du navire. Une fois la plage dégagée, vous pourrez aussi y réapparaître.</French>
+<Portuguese>Se morrer, volta na lancha de reserva junto ao navio. Quando a praia estiver limpa, também pode renascer lá.</Portuguese>
+<Russian>После смерти вы возвращаетесь в запасном катере у корабля. Когда пляж будет зачищен, возрождаться можно будет и там.</Russian>
+</Key>
+<Key ID="STR_SPE_HINT_COALIVE_LANDED_UTAH">
+<English>Ramp down! Get off the beach. Clear the bunkers at La Madeleine, then push inland.</English>
+<Chinesesimp>跳板放下了！离开海滩。清除拉马德莱娜的碉堡，然后向内陆推进。</Chinesesimp>
+<Chinese>跳板放下了！離開海灘。清除拉馬德萊娜的碉堡，然後向內陸推進。</Chinese>
+<Spanish>¡Rampa abajo! Salid de la playa. Limpiad los búnkeres de La Madeleine y avanzad hacia el interior.</Spanish>
+<French>Rampe baissée ! Quittez la plage. Nettoyez les bunkers de La Madeleine, puis avancez vers l'intérieur.</French>
+<Portuguese>Rampa em baixo! Saia da praia. Limpe os bunkers de La Madeleine e depois avance para o interior.</Portuguese>
+<Russian>Аппарель опущена! Уходите с пляжа. Зачистите бункеры у Ла-Мадлен, потом наступайте вглубь.</Russian>
+</Key>
+<Key ID="STR_UTAH_LANE_CLEARED">
+<English>Lane cleared</English>
+<Chinesesimp>通道已清除</Chinesesimp>
+<Chinese>通道已清除</Chinese>
+<Spanish>Paso despejado</Spanish>
+<French>Passage dégagé</French>
+<Portuguese>Passagem aberta</Portuguese>
+<Russian>Проход расчищен</Russian>
+</Key>
+<Key ID="STR_UTAH_BREACH">
+<English>Breach</English>
+<Chinesesimp>突破口</Chinesesimp>
+<Chinese>突破口</Chinese>
+<Spanish>Brecha</Spanish>
+<French>Brèche</French>
+<Portuguese>Brecha</Portuguese>
+<Russian>Проход</Russian>
+</Key>
+<Key ID="STR_UTAH_ACTION_BLOW">
+<English>Blow the obstacle</English>
+<Chinesesimp>炸毁障碍物</Chinesesimp>
+<Chinese>炸毀障礙物</Chinese>
+<Spanish>Volar el obstáculo</Spanish>
+<French>Faire sauter l'obstacle</French>
+<Portuguese>Explodir o obstáculo</Portuguese>
+<Russian>Подорвать заграждение</Russian>
+</Key>
+<Key ID="STR_SPE_HINT_COALIVE_BEACHHEAD_UTAH">
+<English>The beach is clear. You can now respawn at the beachhead.</English>
+<Chinesesimp>海滩已肃清。现在可以在滩头阵地重生。</Chinesesimp>
+<Chinese>海灘已肅清。現在可以在灘頭陣地重生。</Chinese>
+<Spanish>La playa está despejada. Ya podéis reaparecer en la cabeza de playa.</Spanish>
+<French>La plage est dégagée. Vous pouvez maintenant réapparaître sur la tête de pont.</French>
+<Portuguese>A praia está limpa. Já pode renascer na testa de praia.</Portuguese>
+<Russian>Пляж зачищен. Теперь можно возрождаться на плацдарме.</Russian>
+</Key>
+</Package>
+</Project>

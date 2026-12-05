@@ -46,6 +46,14 @@ class CfgMissions
             overviewText = "Having been delayed several times by poor weather, Operation Cobra commences on 25 July 1944, with a concentrated aerial bombardment from thousands of Allied aircraft.";
             author = "ALiVE Mod Team";
         }; 
+        class Showcase_Utah_Beach
+        {
+            briefingName = "ALiVE | Utah Beach (Normandy)";
+            directory = "x\alive\addons\missions\mpscenarios\ALiVE_Utah_Beach.spex_utah_beach";
+            overviewPicture = "x\alive\addons\missions\logo_alive.paa";
+            overviewText = "6 June 1944. The US 4th Infantry Division lands on Utah Beach. Ride a landing craft in from the destroyer, get off the sand and push inland.";
+            author = "ALiVE Mod Team";
+        };
         class Showcase_Khe_Sanh_Valley
         {
             briefingName = "ALiVE | Khe Sanh Valley (Khe Sanh)";
@@ -186,6 +194,15 @@ class CfgMissions
             overviewText = "Having been delayed several times by poor weather, Operation Cobra commences on 25 July 1944, with a concentrated aerial bombardment from thousands of Allied aircraft.";
             author = "ALiVE Mod Team";
         };    
+
+        class MP_COOP_Utah_Beach
+        {
+            briefingName = "ALiVE | Utah Beach (COOP 19)";
+            directory = "x\alive\addons\missions\mpscenarios\ALiVE_Utah_Beach.spex_utah_beach";
+            overviewPicture = "x\alive\addons\missions\logo_alive.paa";
+            overviewText = "6 June 1944. The US 4th Infantry Division lands on Utah Beach. Ride a landing craft in from the destroyer, get off the sand and push inland.";
+            author = "ALiVE Mod Team";
+        };
         
         class MP_COOP_Khe_Sanh_Valley
         {
