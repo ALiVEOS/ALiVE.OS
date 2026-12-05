@@ -249,10 +249,28 @@ switch (_operation) do {
                 } forEach (_logic get "activators");
 
                 private _activeProfiles = [MOD(profileHandler),"profilesActive"] call ALiVE_fnc_hashGet;
+                private _byID = [MOD(profileHandler),"profilesById"] call ALiVE_fnc_hashGet;
+                if (isNil "_byID" || {!(_byID isEqualType createHashMap)}) then { _byID = createHashMap };
 
                 {
                     if (isNil {_claimCounts get _x}) then {
                         _despawnQueue pushBack [_x,_iterationSnapshot];
+                    } else {
+                        // A group whose men were all deleted (not killed) stays active with nobody in it while a
+                        // player is near, so it never despawns and never comes back (arismagicgr, #1178). It goes
+                        // through the despawn anyway, which takes deleted men off and retires a profile left with
+                        // none. Only when every man is gone: a profile with anyone still in it is left alone
+                        private _p = _byID get _x;
+                        private _isGhost = {
+                            // every man of an active entity profile deleted: none killed (a kill takes him off the list), none left alive
+                            // or dead, and not a spawn that left gaps of its own or a player's group
+                            private _d = _this select 2;
+                            (_d select 5) == "entity" && {_d select 1} && {(_d select 21) isNotEqualTo []} && {((_d select 21) findIf { !isNull _x }) < 0}
+                            && {!([_this, "spawnIncomplete", false] call ALIVE_fnc_hashGet)} && {!([_this, "isPlayer", false] call ALIVE_fnc_hashGet)}
+                        };
+                        if (!isNil "_p" && {_p call _isGhost}) then {
+                            _despawnQueue pushBack [_x,_iterationSnapshot];
+                        };
                     };
                 } forEach _activeProfiles;
             };

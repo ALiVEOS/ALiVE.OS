@@ -130,16 +130,26 @@ if !(_despawnQueue isEqualTo []) then {
         // the same groups spawning and despawning together. Anything spawned less than the hold time ago
         // stays out; the next round of claims offers it again once the hold has run.
         private _spawnedAt = _spawnedAtByID get _profileID;
+        // an active group with every man deleted (see the coordinator) goes now, claimed or held or not (#1178)
+        private _ghostProfile = _profilesById get _profileID;
+        private _isGhost = {
+            // every man of an active entity profile deleted: none killed (a kill takes him off the list), none left alive
+            // or dead, and not a spawn that left gaps of its own or a player's group
+            private _d = _this select 2;
+            (_d select 5) == "entity" && {_d select 1} && {(_d select 21) isNotEqualTo []} && {((_d select 21) findIf { !isNull _x }) < 0}
+            && {!([_this, "spawnIncomplete", false] call ALIVE_fnc_hashGet)} && {!([_this, "isPlayer", false] call ALIVE_fnc_hashGet)}
+        };
+        private _ghost = !isNil "_ghostProfile" && {_ghostProfile call _isGhost};
         // Not while the Active Limiter is turning groups away: a held group nobody is near would keep a
         // slot from one next to a player.
         // Nor while Auto Pause is putting groups away on an empty server: nobody is there to see one come straight
         // back, and the profile system waits on them before it pauses (a minute more, 19 Nov).
-        private _held = !isNil "_spawnedAt" &&
+        private _held = !_ghost && {!isNil "_spawnedAt"} &&
             {time - _spawnedAt < _despawnHold} &&
             {(_coordinator getOrDefault ["limiterFullSince",0]) == 0} &&
             {isNil "ALiVE_main_PAUSEMODULES_PAUSED"};
 
-        if (!_held && {isNil {_claimCounts get _profileID}}) then {
+        if (!_held && {_ghost || {isNil {_claimCounts get _profileID}}}) then {
             _spawnedAtByID deleteAt _profileID;
             private _profile = _profilesById get _profileID;
 
