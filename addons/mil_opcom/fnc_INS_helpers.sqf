@@ -2313,9 +2313,30 @@ ALiVE_fnc_INS_interiorSets = {
 ALiVE_fnc_INS_floorAt = {
     params ["_posATL"];
     private _at = AGLToASL _posATL;
-    private _down = lineIntersectsSurfaces [_at vectorAdd [0, 0, 0.6], _at vectorAdd [0, 0, -1.2], objNull, objNull, true, 1, "GEOM", "VIEW"];
-    if (_down isEqualTo []) exitWith { _at };
-    [_at select 0, _at select 1, ((_down select 0) select 0) select 2]
+    // the spot itself stands for the collision look when that finds nothing, as it always did
+    private _z = [_at vectorAdd [0, 0, 0.6], _at vectorAdd [0, 0, -1.2], _at select 2] call ALiVE_fnc_INS_surfaceBelow;
+    if (isNil "_z") exitWith { _at };
+    [_at select 0, _at select 1, _z]
+};
+
+// The height (ASL) of the floor under a spot, from a line straight down from _from to _to; nil for none. The higher
+// of two looks: the collision look, and the layer a man walks on. Many map houses (the raised wooden floors and barns
+// on Krayina, #1178, the stilt huts on Cam Lao Nam) leave their floor out of the collision and view layers, so the
+// collision look alone went through the boards to the ground under the house, and the crates and tables were set down
+// there. The walking layer is never let take a spot lower than the collision look: in some houses (the big Normandy
+// houses) it lies below the floor a man stands on. _noHit, if given, is the height to use for the collision look
+// when it finds nothing, so the walking layer can't take a spot below that either (Tanoa's storage tanks)
+ALiVE_fnc_INS_surfaceBelow = {
+    params ["_from", "_to", ["_noHit", nil]];
+    private _found = [];
+    {
+        private _hits = lineIntersectsSurfaces [_from, _to, objNull, objNull, true, 1, _x select 0, _x select 1];
+        if (!isNil "_hits" && {_hits isNotEqualTo []}) then { _found pushBack (((_hits select 0) select 0) select 2) } else {
+            if ((_x select 0) == "GEOM" && {!isNil "_noHit"}) then { _found pushBack _noHit };
+        };
+    } forEach [["GEOM", "VIEW"], ["ROADWAY", "NONE"]];
+    if (_found isEqualTo []) exitWith { nil };
+    selectMax _found
 };
 
 // Stands an object on a surface: its lowest point at _at (ASL), wherever its model's origin is.
@@ -2352,8 +2373,8 @@ ALiVE_fnc_INS_pieceFits = {
     private _ok = true; private _why = "";
     {
         private _c = _x;
-        private _down = lineIntersectsSurfaces [_c vectorAdd [0, 0, 0.5], _c vectorAdd [0, 0, -0.6], objNull, objNull, true, 1, "GEOM", "VIEW"];
-        if (_down isEqualTo [] || {abs ((((_down select 0) select 0) select 2) - (_centre select 2)) > 0.08}) exitWith { _ok = false; _why = "floor" };
+        private _down = [_c vectorAdd [0, 0, 0.5], _c vectorAdd [0, 0, -0.6]] call ALiVE_fnc_INS_surfaceBelow;
+        if (isNil "_down" || {abs (_down - (_centre select 2)) > 0.08}) exitWith { _ok = false; _why = "floor" };
         if ([_c vectorAdd [0, 0, 0.6], _c vectorAdd [0, 0, 12]] call _clear) exitWith { _ok = false; _why = "roof" };
         private _next = _corners select ((_forEachIndex + 1) mod 4);
         {
