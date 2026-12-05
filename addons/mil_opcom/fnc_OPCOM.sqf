@@ -60,7 +60,7 @@ TRACE_1("OPCOM - input",_this);
 params [
     ["_logic", objNull, [objNull,[],""]],
     ["_operation", "", [""]],
-    ["_args", objNull, [objNull,[],"",0,true,false]]
+    ["_args", objNull, [objNull,grpNull,[],"",0,true,false]]
 ];
 private _result = nil;
 
@@ -179,6 +179,10 @@ switch (_operation) do {
         private _holdForGo = (toLower format ["%1", _logic getVariable ["holdForGo", "false"]]) in ["true", "1"];
         // Tactical Reinforcement Requests (A. Ares on Discord, 26 Oct): a group losing a fight asks for the nearest free group
         private _callForHelp = (toLower format ["%1", _logic getVariable ["callForHelp", "false"]]) in ["true", "1"];
+        // Calls Need A Radio (#1189, AshTrayBY): NO, ANY or LR; read by groupHeard, callForHelp and the LAMBS calls
+        private _radioCalls = toUpper format ["%1", _logic getVariable ["radioCalls", "NO"]];
+        if !(_radioCalls in ["ANY", "LR"]) then { _radioCalls = "NO" };
+        private _radioCustom = format ["%1", _logic getVariable ["radioCustom", ""]];
         // Report Mission Critical Events (TheLogatron on Discord, 18 Nov): a few moments told to the side over the HQ radio
         private _keyMoments = (toLower format ["%1", _logic getVariable ["keyMoments", "false"]]) in ["true", "1"];
         // Force Report (Jman, 27 Nov): minutes between reports of the commander's own strength to its side, 0 for none
@@ -566,6 +570,8 @@ switch (_operation) do {
             ["intelMarkers", _intelMarkers],
             ["followPlayers", _followPlayers],
             ["callForHelp", _callForHelp],
+            ["radioCalls", _radioCalls],
+            ["radioCustom", _radioCustom],
             ["keyMoments", _keyMoments],
             ["relieveWorn", _relieveWorn],
             ["rescueAirCrews", _rescueAirCrews],
@@ -2509,7 +2515,9 @@ switch (_operation) do {
                     && {_count <= _peak * _HELP_RATIO}
                     && {time - _lostAt <= _HELP_RECENT}
                     && {time - _askedAt > _HELP_COOLDOWN}
-                    && {!(_id in _reserved)}) then {
+                    && {!(_id in _reserved)}
+                    // Calls Need A Radio (#1189): a hurt group with no radio, and none within 300 m, can't ask
+                    && {[_logic, "groupHeard", _profile] call MAINCLASS}) then {
 
                     private _pos = [_profile, "position", [0,0,0]] call ALiVE_fnc_HashGet;
 
@@ -6542,6 +6550,51 @@ switch (_operation) do {
     // Returns array of all found enemies
     ///////////////////////////////////////////////////
 
+    ///////////////////////////////////////////////////
+    // Calls Need A Radio (#1189, AshTrayBY): can this group be heard by the commander? Yes when the setting is No, when
+    // it has a living, conscious soldier with a radio of the kind set, or when a friendly group with one is within
+    // 300 m to pass on what it sees, as a runner would. Takes an entity profile or a group. Each group's own answer
+    // is kept for 20 s, as the scan asks about every group each minute
+    ///////////////////////////////////////////////////
+
+    case "groupHeard": {
+        private _mode = [_logic, "radioCalls", "NO"] call ALiVE_fnc_HashGet;
+        if !(_mode in ["ANY", "LR"]) exitWith { _result = true };
+        // a group gone or a profile not found is not dropped for want of a radio
+        if (isNil "_args" || {_args isEqualTo objNull} || {_args isEqualTo grpNull}) exitWith { _result = true };
+        private _custom = [_logic, "radioCustom", ""] call ALiVE_fnc_HashGet;
+        private _cache = [_logic, "radioCache"] call ALiVE_fnc_HashGet;
+        if (isNil "_cache") then { _cache = createHashMap; [_logic, "radioCache", _cache] call ALiVE_fnc_HashSet };
+        private _fnc_own = {
+            params ["_subject"];
+            // a group by a key of its own: its name is given again to a new group once it is deleted
+            private _key = if (_subject isEqualType grpNull) then {
+                private _k = _subject getVariable "ALiVE_radioKey";
+                if (isNil "_k") then {
+                    ALiVE_radioKeyNext = (missionNamespace getVariable ["ALiVE_radioKeyNext", 0]) + 1;
+                    _k = format ["g%1", ALiVE_radioKeyNext];
+                    _subject setVariable ["ALiVE_radioKey", _k];
+                };
+                _k
+            } else { [_subject, "profileID", ""] call ALiVE_fnc_HashGet };
+            private _hit = _cache get _key;
+            if (!isNil "_hit" && {time - (_hit select 0) < 20}) exitWith { _hit select 1 };
+            private _has = [_subject, _mode, _custom] call ALiVE_fnc_groupHasRadio;
+            _cache set [_key, [time, _has]];
+            _has
+        };
+        if ([_args] call _fnc_own) exitWith { _result = true };
+        private _pos = if (_args isEqualType grpNull) then { getPosATL leader _args } else { [_args, "position", [0,0,0]] call ALiVE_fnc_HashGet };
+        // the group's own profile is not another group within reach: the profile ID is kept on its men, not the group
+        private _self = if (_args isEqualType grpNull) then { (leader _args) getVariable ["profileID", ""] } else { [_args, "profileID", ""] call ALiVE_fnc_HashGet };
+        private _selfGroup = if (_args isEqualType grpNull) then { _args } else { [_args, "group", grpNull] call ALiVE_fnc_HashGet };
+        private _sides = [[_logic, "side", "WEST"] call ALiVE_fnc_HashGet] + ([_logic, "sidesfriendly", []] call ALiVE_fnc_HashGet);
+        private _near = [];
+        { _near append ([_pos, 300, [_x, "entity"]] call ALIVE_fnc_getNearProfiles) } forEach (_sides arrayIntersect _sides);
+        _near = _near select { ([_x, "profileID", ""] call ALiVE_fnc_HashGet) != _self && {isNull _selfGroup || {([_x, "group", grpNull] call ALiVE_fnc_HashGet) isNotEqualTo _selfGroup}} };
+        _result = (_near findIf { [_x] call _fnc_own }) > -1;
+    };
+
     case "scanForNearEnemies": {
         _args params ["_position",["_requireVisibility", true]];
 
@@ -6577,6 +6630,16 @@ switch (_operation) do {
             if (!isnil "_profile") then {
                 private _pos = [_profile,"position"] call ALiVE_fnc_HashGet;
                 private _nearEnemies = [_logic,"scanForNearEnemies", [_pos,true]] call MAINCLASS;
+
+                // Calls Need A Radio (#1189): what a group without a radio sees, with no radio group within 300 m, never
+                // reaches the commander, so it sends nobody, asks for no fire and gives no spot report on it
+                if (_nearEnemies isNotEqualTo [] && {!([_logic,"groupHeard",_profile] call MAINCLASS)}) then {
+                    if ([_logic,"debug",false] call ALiVE_fnc_HashGet) then {
+                        ["OPCOM RADIO - %1: group %2 at %3 sees %4 enemy group(s) but has no radio and none within 300 m, so the commander doesn't hear of them",
+                            [_logic,"side",""] call ALiVE_fnc_HashGet, _x, mapGridPosition _pos, count _nearEnemies] call ALiVE_fnc_dump;
+                    };
+                    _nearEnemies = [];
+                };
 
                 {
                     _knownEntities pushbackunique _x;

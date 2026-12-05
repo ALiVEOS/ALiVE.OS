@@ -622,6 +622,28 @@ class CfgVehicles {
                                 };
                                 ALiVE_showWhen[] = {{"controltype", "not", "asymmetric"}};
                         };
+                        // Calls Need A Radio (#1189, AshTrayBY): only a group with a working radio is heard by the commander
+                        class radioCalls : Combo
+                        {
+                                property = "ALiVE_mil_opcom_radioCalls";
+                                displayName = "$STR_ALIVE_OPCOM_RADIO_CALLS";
+                                tooltip = "$STR_ALIVE_OPCOM_RADIO_CALLS_COMMENT";
+                                defaultValue = """NO""";
+                                class Values
+                                {
+                                        class No  { name = "No";  value = "NO"; };
+                                        class Any { name = "Any radio"; value = "ANY"; };
+                                        class LR  { name = "Long-range radio only"; value = "LR"; };
+                                };
+                        };
+                        class radioCustom : Edit
+                        {
+                                property = "ALiVE_mil_opcom_radioCustom";
+                                displayName = "$STR_ALIVE_OPCOM_RADIO_CUSTOM";
+                                tooltip = "$STR_ALIVE_OPCOM_RADIO_CUSTOM_COMMENT";
+                                defaultValue = """""";
+                                ALiVE_showWhen[] = {{"radioCalls", "not", "NO"}};
+                        };
                         // Reconstitute Groups (ashtray_by on Discord, 13 Nov): a worn-out group hands its place to a fresh one
                         class relieveWorn : Combo
                         {

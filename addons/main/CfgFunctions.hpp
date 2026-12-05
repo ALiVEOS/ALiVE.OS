@@ -66,6 +66,11 @@ class cfgFunctions {
                 file = "\x\alive\addons\main\fnc_playerHasAccessRole.sqf";
                 ALIVE_RECOMPILE;
             };
+            class groupHasRadio {
+                description = "Whether a group has a working radio (#1189)";
+                file = "\x\alive\addons\main\fnc_groupHasRadio.sqf";
+                ALIVE_RECOMPILE;
+            };
             class playerHasAccessItems {
                 description = "Shared access-item gate for the player tablet/menu modules";
                 file = "\x\alive\addons\main\fnc_playerHasAccessItems.sqf";

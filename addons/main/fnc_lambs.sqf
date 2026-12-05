@@ -1155,6 +1155,15 @@ switch (_operation) do {
         if (_refused) exitWith { TALLY("report_refused") };
         TALLY("report_" + _kind);
         private _opcoms = OPCOMS select { ([_x, "side", ""] call ALiVE_fnc_hashGet) == _sideText };
+        // Calls Need A Radio (#1189): what a group sees, its calls for fire and for help reach its commander only when
+        // it has a working radio or a friendly group with one is within 300 m. Read from each commander's own setting
+        if (_kind in ["contact", "assess", "panic", "fleeing", "reinforce", "arty"] && {_opcoms isNotEqualTo []} && {!isNull _group}
+            && {(_opcoms findIf { [_x, "groupHeard", _group] call ALiVE_fnc_OPCOM }) < 0}) exitWith {
+            TALLY("report_noradio");
+            if (DEBUGON || {(_opcoms findIf { [_x, "debug", false] call ALiVE_fnc_hashGet }) > -1}) then {
+                ["ALiVE LAMBS: %1 report from %2 at %3 dropped: the group has no radio and none within 300 m (Calls Need A Radio)", _kind, _group, mapGridPosition leader _group] call ALiVE_fnc_dump;
+            };
+        };
 
         switch (_kind) do {
             case "contact";
