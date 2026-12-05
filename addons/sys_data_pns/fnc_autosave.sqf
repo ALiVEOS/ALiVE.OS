@@ -107,7 +107,11 @@ private _handle = [_interval, _once] spawn {
 	        } forEach (allPlayers - entities "HeadlessClient_F");
 	    };
 	    private _prepTime = diag_tickTime - _prepStart;
-	    private _saveStart = diag_tickTime;
+	    // when the save was due; the held time below is taken inside its own frame. Measured from here, a busy
+	    // scheduler's wait before that frame was counted as a 3.6 s "start" stage of a 7.5 s save (WR, 5 Dec)
+	    private _dueAt = diag_tickTime;
+	    private _saveStart = _dueAt;
+	    private _saveEnd = -1;
 	    private _writeDue = false;
 	    ALiVE_diag_profileSaveSplit = nil;
 	    // the time each part of the save took, for the AUTOSAVE event: a stage runs from its label to the next one
@@ -120,6 +124,7 @@ private _handle = [_interval, _once] spawn {
 	        _stageName = _this; _stageAt = diag_tickTime;
 	    };
 	    {
+			_saveStart = diag_tickTime; _stageAt = _saveStart;
 			// Every module saved in this frame waits, and the file is written once at the end
 			MOD(PNS_HOLD_FRAME) = diag_frameNo;
 			MOD(PNS_HOLD_DIRTY) = false;
@@ -281,12 +286,17 @@ private _handle = [_interval, _once] spawn {
 			MOD(PNS_HOLD_FRAME) = -1;
 			_writeDue = MOD(PNS_HOLD_DIRTY);
 			"" call _fnc_stage;
+			_saveEnd = diag_tickTime;
 
 		} call CBA_fnc_Directcall;
 	    ALiVE_profileExportCache = nil;
 	    ALiVE_sys_player_savePrepared = nil;
 	    // how long the one-frame save held the server, for the RPT and the War Room's Diagnostics
-	    private _heldFor = (round ((diag_tickTime - _saveStart) * 100)) / 100;
+	    if (_saveEnd < 0) then { _saveEnd = diag_tickTime };
+	    private _heldFor = (round ((_saveEnd - _saveStart) * 100)) / 100;
+	    // the wait for that frame, when there was one worth telling: the server ran its other scripts meanwhile
+	    private _waitText = "";
+	    if ((_saveStart - _dueAt) >= 0.5) then { _waitText = format ["; it began %1 s after it was due, as the server's scripts were busy", (round ((_saveStart - _dueAt) * 10)) / 10] };
 	    // The files are written on a frame of their own: the write was the biggest part of the stall (about 2 s on a
 	    // big mission) and came on top of every module's save. Everything it writes was put in place in the frame above.
 	    private _writeText = "";
@@ -301,14 +311,14 @@ private _handle = [_interval, _once] spawn {
 	        };
 	    };
 	    if (isServer && {!isNil "ALiVE_fnc_diagEvent"}) then {
-	        ["SYS_DATA", "AUTOSAVE", format ["Saved in %1 s, ms: %2%3%4%5", _heldFor, _stages joinString ", ", missionNamespace getVariable ["ALiVE_diag_profileSaveSplit", ""], if (_prepared isEqualType 0 && {_prepared > 0}) then { format ["; %1 profiles prepared over %2 s before it", _prepared, (round (_prepTime * 10)) / 10] } else {""}, _writeText], [0,0]] call ALiVE_fnc_diagEvent;
+	        ["SYS_DATA", "AUTOSAVE", format ["Saved in %1 s, ms: %2%3%4%5%6", _heldFor, _stages joinString ", ", missionNamespace getVariable ["ALiVE_diag_profileSaveSplit", ""], if (_prepared isEqualType 0 && {_prepared > 0}) then { format ["; %1 profiles prepared over %2 s before it", _prepared, (round (_prepTime * 10)) / 10] } else {""}, _writeText, _waitText], [0,0]] call ALiVE_fnc_diagEvent;
 	    };
 
 	    sleep 0.2;
         // when the last save finished, for the pause check above (and for a server swap waiting on a save)
         ALiVE_SYS_DATA_PNS_LASTSAVE = serverTime;
         ["SAVING FINISHED!"] call ALiVE_fnc_dumpMPH;
-        ["SYS DATA PNS Autosave - the save held the server for %1 s%2", _heldFor, _writeText] call ALiVE_fnc_dump;
+        ["SYS DATA PNS Autosave - the save held the server for %1 s%2%3", _heldFor, _writeText, _waitText] call ALiVE_fnc_dump;
 	    sleep 2;
 	    TitleText ["","PLAIN"];
 
