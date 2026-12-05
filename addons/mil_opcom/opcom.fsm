@@ -1434,8 +1434,12 @@ class FSM
                          "                0				//helicopters" \n
                          "            ];" \n
                          "" \n
-                         "            _event = ['LOGCOM_REQUEST', [_position,_faction,_side,_forceMakeup,""STANDARD""],""OPCOM""] call ALIVE_fnc_event;" \n
-                         "            _eventID = [ALIVE_eventLog, ""addEvent"",_event] call ALIVE_fnc_eventLog;            " \n
+                         "            // only when there is armour or mechanised to send: an empty request went out with every air-borne one," \n
+                         "            // 21 of 105 on one server in a night (WR, 5 Dec)" \n
+                         "            if (_mechanized + _armoured > 0) then {" \n
+                         "                _event = ['LOGCOM_REQUEST', [_position,_faction,_side,_forceMakeup,""STANDARD""],""OPCOM""] call ALIVE_fnc_event;" \n
+                         "                _eventID = [ALIVE_eventLog, ""addEvent"",_event] call ALIVE_fnc_eventLog;" \n
+                         "            };" \n
                          "" \n
                          "            // Then send air transports and reinforced air assets with a 210 second delay so they do not crash in each other" \n
                          "			private _numberOfWaves = ceil(_airAssets / 2);" \n
@@ -1483,8 +1487,11 @@ class FSM
                          "                (_reinforce select 5) min 10" \n
                          "            ];" \n
                          "" \n
-                         "            _event = ['LOGCOM_REQUEST', [_position,_faction,_side,_forceMakeup,""STANDARD""],""OPCOM""] call ALIVE_fnc_event;" \n
-                         "            _eventID = [ALIVE_eventLog, ""addEvent"",_event] call ALIVE_fnc_eventLog;" \n
+                         "            // a need for aircraft alone is left to ATO (air is zeroed above), and asked for nothing here" \n
+                         "            if ((_forceMakeup findIf {_x > 0}) > -1) then {" \n
+                         "                _event = ['LOGCOM_REQUEST', [_position,_faction,_side,_forceMakeup,""STANDARD""],""OPCOM""] call ALIVE_fnc_event;" \n
+                         "                _eventID = [ALIVE_eventLog, ""addEvent"",_event] call ALIVE_fnc_eventLog;" \n
+                         "            };" \n
                          "        };" \n
                          "        " \n
                          "        if (_debug) then {" \n
