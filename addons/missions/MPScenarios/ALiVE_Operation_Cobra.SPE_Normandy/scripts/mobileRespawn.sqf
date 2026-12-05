@@ -15,6 +15,36 @@ PARAMS_MHQ_DeployTime = 10;
 
 _HMHQ = (HMHQ_Teleport_Veh select 0);
 
+// Deploy HQ / Pack HQ on the MHQ, on this player's machine. Takes off any it added before, so the
+// respawn (whose code can run on more than one machine) never leaves the menu doubled. Jman
+COBRA_mhqActionsCode = {
+    params [["_veh", objNull]];
+    if (!hasInterface || {isNull _veh}) exitWith {};
+    { _veh removeAction _x } forEach (_veh getVariable ["COBRA_mhqActionIds", []]);
+    _veh setVariable ["COBRA_mhqActionIds", [
+        _veh addAction ["<t color='#ffff00'>Deploy HQ</t>", {[_this,"HZE_fnc_deployHQ", false] call BIS_fnc_MP;},[],0,true,true,"","(!(_target getVariable ['HMHQ_Deployed', true])) && ((_this distance _target) < 4)"],
+        _veh addAction ["<t color='#ffff00'>Pack HQ</t>", {[_this,"HZE_fnc_packHQ", false] call BIS_fnc_MP;},[],0,true,true,"","(_target getVariable ['HMHQ_Deployed', false]) && ((_this distance _target) < 4)"]
+    ]];
+};
+
+// The deployed HQ's Arsenal (supply crate), Recruit Infantry and Return to Base (flag), on this player's machine, the
+// same way: sent from the server with a JIP id, so a player who joins later gets them once. Jman
+COBRA_deployedActionsCode = {
+    params [["_supply", objNull], ["_flag", objNull]];
+    if (!hasInterface) exitWith {};
+    if (!isNull _supply) then {
+        { _supply removeAction _x } forEach (_supply getVariable ["COBRA_actionIds", []]);
+        _supply setVariable ["COBRA_actionIds", [_supply addAction ["<t color='#0099FF'>Arsenal</t>", {["Open",true] spawn SPE_Arsenal_fnc_arsenal; }]]];
+    };
+    if (!isNull _flag) then {
+        { _flag removeAction _x } forEach (_flag getVariable ["COBRA_actionIds", []]);
+        _flag setVariable ["COBRA_actionIds", [
+            _flag addAction ["<t color='#ffff00'>Recruit Infantry</t>", {[Deployed_Flag] execVM "bon_recruit_units\open_dialog.sqf";},[],0,true,true,"",""],
+            _flag addAction ["<t color='#00FF37'>Return to Base</t>", {[] execVM "scripts\teleport_base.sqf";},[],0,true,true,"",""]
+        ]];
+    };
+};
+
 
 	fnc_setFuel = {
 	    private ["_veh","_fuel"];
@@ -66,6 +96,9 @@ if (USMHQ getVariable ["Respawned", false] || USMHQ_Respawned == 1) then {
         _newspawnpos = USMHQ getVariable "alive_respawnpos";
         _newspawnpos call BIS_fnc_removeRespawnPosition;
         
+        // the old HQ's actions are no longer sent to players who join later
+        remoteExec ["", "COBRA_MHQ_deployed"];
+
         ["mobileRespawn.sqf -> Old MHQ Removed"] call ALIVE_fnc_dump;
         
          USMHQ setVariable ["Respawed",false,true];  
@@ -78,8 +111,7 @@ if (USMHQ getVariable ["Respawned", false] || USMHQ_Respawned == 1) then {
 
     ["mobileRespawn.sqf -> Respawned, Adding actions back, HMHQ_Deployed_Var: %1", HMHQ_Deployed_Var] call ALIVE_fnc_dump;
 
-    [USMHQ, ["<t color='#ffff00'>Deploy HQ</t>", {[_this,"HZE_fnc_deployHQ", false] call BIS_fnc_MP;},[],0,true,true,"","(!(_target getVariable ['HMHQ_Deployed', true])) && ((_this distance _target) < 4)"]] remoteExec ["addAction"]; 	
-    [USMHQ, ["<t color='#ffff00'>Pack HQ</t>", {[_this,"HZE_fnc_packHQ", false] call BIS_fnc_MP;},[],0,true,true,"","(_target getVariable ['HMHQ_Deployed', false]) && ((_this distance _target) < 4)"]] remoteExec ["addAction"]; 	
+    if (isServer) then { [[USMHQ], COBRA_mhqActionsCode] remoteExec ["call", 0, "COBRA_MHQ_actions"]; };
 
 
 };
@@ -120,7 +152,6 @@ if (isServer) then {
         _supply allowDamage false;
         Deployed_Supply = _supply;
         publicVariable "Deployed_Supply";
-        [Deployed_Supply, ["<t color='#0099FF'>Arsenal</t>", {["Open",true] spawn SPE_Arsenal_fnc_arsenal; }]] remoteExec ["addAction"];
         
         // Create the Marker
         _mkr_MHQ = createMarker [format ["box%1",random 1000],getposATL USMHQ];
@@ -140,12 +171,12 @@ if (isServer) then {
         _flag allowDamage false;
         Deployed_Flag = _flag;
         publicVariable "Deployed_Flag";
-        [Deployed_Flag, ["<t color='#ffff00'>Recruit Infantry</t>", {[Deployed_Flag] execVM "bon_recruit_units\open_dialog.sqf";},[],0,true,true,"",""]] remoteExec ["addAction"]; 	
-        [Deployed_Flag, ["<t color='#00FF37'>Return to Base</t>", {[] execVM "scripts\teleport_base.sqf";},[],0,true,true,"",""]] remoteExec ["addAction"]; 	
+        // Arsenal, Recruit Infantry and Return to Base for every player, those who join later included
+        [[Deployed_Supply, Deployed_Flag], COBRA_deployedActionsCode] remoteExec ["call", 0, "COBRA_MHQ_deployed"];
           
         // Create a new respawn position for the respawn menu
         _side = resistance;
-        _newspawnpos = [_side,getposATL _flag] call BIS_fnc_addRespawnPosition;
+        _newspawnpos = [_side, getposATL _flag, "Mobile HQ"] call BIS_fnc_addRespawnPosition;
          USMHQ setVariable ["alive_respawnpos", _newspawnpos];
 
         sleep 1;
@@ -179,6 +210,8 @@ if (isServer) then {
         HMHQ_Deployed_Var = 0;
         publicVariable "HMHQ_Deployed_Var";
         [nil,"packedText", nil, false] spawn BIS_fnc_MP;
+        // the deployed HQ's actions are no longer sent to players who join later
+        remoteExec ["", "COBRA_MHQ_deployed"];
 
         // Set Fuel for back for moving again.
         [USMHQ, 1] call fnc_setFuel;
@@ -195,14 +228,7 @@ if (!isDedicated) then {
 
  ["mobileRespawn.sqf -> !isDedicated, Adding actions"] call ALIVE_fnc_dump;
 
-    USMHQ addAction ["<t color='#ffff00'>Deploy HQ</t>",{
-            [_this,"HZE_fnc_deployHQ", false] call BIS_fnc_MP;
-        }
-        ,[],0,true,true,"","(!(_target getVariable ['HMHQ_Deployed', true])) && ((_this distance _target) < 4)"];
-
-    USMHQ addAction ["<t color='#ffff00'>Pack HQ</t>",{
-            [_this,"HZE_fnc_packHQ", false] call BIS_fnc_MP;
-        },[],0,true,true,"","(_target getVariable ['HMHQ_Deployed', false]) && ((_this distance _target) < 4)"];
+    [USMHQ] call COBRA_mhqActionsCode;
 
 
 		[] spawn {
