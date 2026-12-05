@@ -1306,6 +1306,9 @@ switch (_operation) do {
             private _settleSeconds = [ALIVE_profileSystem, "vehicleSpawnSettleSeconds"] call ALIVE_fnc_profileSystem;
             if (isNil "_settleSeconds" || {_settleSeconds <= 0}) then { _settleSeconds = 15 };
             _vehicle setVariable ["ALiVE_settleSpawnPos", _position];
+            // the AI Distributor leaves the crew and passengers on the server until this has run: the damage guard and
+            // allowDamage false only hold on the machine that owns the vehicle (#1178)
+            _vehicle setVariable ["ALiVE_settleUntil", time + _settleSeconds + 5];
             [{
                 params ["_v"];
                 if (isNull _v) exitWith {};

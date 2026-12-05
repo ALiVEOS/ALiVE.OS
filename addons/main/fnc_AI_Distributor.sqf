@@ -132,6 +132,17 @@ GVAR(AI_DISTRIBUTOR) = [_interval] spawn {
             if ( (local _x) && { { (alive _x) && { !((vehicle _x) getVariable ["ALiVE_CombatSupport", false])} && {!(_x getVariable ["ALiVE_ignore_HC", false])}
                 && {!(_x getVariable ["ALiVE_mil_ato_crew", false])} && {((vehicle _x) getVariable ["ALiVE_mil_ato_tail", ""]) isEqualTo ""}} count (units _x) > 0}) then {
 
+                // A vehicle the profile system has just made is kept from harm on the machine that made it until it
+                // has settled: damage off and a guard that undoes any part damage. Neither goes with the vehicle when its
+                // crew's group moves, so a group moved in that window took the vehicle to the headless client with no
+                // protection, and one that came out against a fence was hurt, abandoned and blew up (arismagicgr, #1178).
+                // Its group, and any group riding in it or ordered into it, stays here until the settle has run.
+                private _g = _x;
+                if ((units _g) findIf {
+                    private _vs = [vehicle _x, assignedVehicle _x] select { !isNull _x };
+                    (_vs findIf { (_x getVariable ["ALiVE_settleUntil", -1]) > time }) > -1
+                } > -1) then { continue };
+
                 // Distribute to available HCs //
                 private _hcCount = count GVAR(AI_DISTRIBUTOR_HCLIST);
                 if (_HC_index > (_hcCount - 1)) then {_HC_index = 0};
