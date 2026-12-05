@@ -42,11 +42,11 @@ Parameters:
 
 or a mode: ["eyes", [players]] (where they watch from: each body, and a Zeus's camera), ["nolink", [drone]] (every client: its UAV terminal can't connect to the drone),
 ["roofed", [unit or vehicle]] (is there a roof within 3 m over him), ["height", [object]] (its height over the
-ground, or over the sea where it is over water), ["blow", [state, position ASL, fuse, on target]],
+ground, or over the sea where it is over water), ["operator", [group]] (has it a live AI UAV operator), ["blow", [state, position ASL, fuse, on target]],
 ["downed", [state, reason]], ["info", [state]] and ["end", [state, reason, drop]] (server).
 
 Returns:
-OBJECT - the drone, or objNull when none was launched (create); BOOL (roofed); NUMBER (height)
+OBJECT - the drone, or objNull when none was launched (create); BOOL (roofed, operator); NUMBER (height)
 
 Author:
 Jman
@@ -85,6 +85,46 @@ if (_this isEqualType [] && {(_this param [0, objNull]) isEqualType ""}) exitWit
                 _tgt modelToWorldWorld [0, 0, (_hi select 2) + 0.2]
             };
             (lineIntersectsSurfaces [_from, _from vectorAdd [0, 0, 3], _tgt, objNull, true, 1]) isNotEqualTo []
+        };
+
+        case "operator": {
+            // Drones Need A UAV Operator (#1188): a live AI man in the group who carries a UAV terminal (the
+            // *_UavTerminal items, or one a mod makes from UavTerminal_base), given by his class or by a script, or whose
+            // class is a UAV operator (uavHacker, or one of the vanilla operators), or who carries a drone in his backpack
+            // (one that assembles into a UAV, or RHS's Raven pack, which its UAV operators carry instead of a terminal). Read
+            // from config, so modded factions work; the answer is kept per class and per item
+            _args params [["_grp", grpNull, [grpNull]]];
+            if (isNull _grp) exitWith { false };
+            if (isNil "ALiVE_IED_uavOpClass") then { ALiVE_IED_uavOpClass = createHashMap; ALiVE_IED_uavTermItem = createHashMap };
+            private _isTerm = {
+                private _i = toLower _this;
+                ALiVE_IED_uavTermItem getOrDefaultCall [_i, { ((_i find "uavterminal") > -1) || {_i isKindOf ["UavTerminal_base", configFile >> "CfgWeapons"]} }, true]
+            };
+            private _isPack = {
+                private _b = toLower _this;
+                if (_b == "") exitWith { false };
+                ALiVE_IED_uavTermItem getOrDefaultCall ["pack|" + _b, {
+                    private _c = configFile >> "CfgVehicles" >> _b;
+                    private _to = getText (_c >> "assembleInfo" >> "assembleTo");
+                    private _words = [_b, toLower getText (_c >> "displayName")] + ("true" configClasses (_c >> "UserActions") apply { toLower configName _x });
+                    (_to != "" && {getNumber (configFile >> "CfgVehicles" >> _to >> "isUav") == 1})
+                    || {(_words findIf { (_x find "raven") > -1 || {(_x find "uav") > -1} }) > -1}
+                }, true]
+            };
+            ((units _grp) findIf {
+                private _u = _x;
+                alive _u && {!isPlayer _u} && {
+                    (ALiVE_IED_uavOpClass getOrDefaultCall [toLower typeOf _u, {
+                        private _c = configOf _u;
+                        (getNumber (_c >> "uavHacker")) > 0
+                        || {(["B_soldier_UAV_F", "O_soldier_UAV_F", "I_soldier_UAV_F"] findIf { _u isKindOf _x }) > -1}
+                        || {(((getArray (_c >> "linkedItems")) + (getArray (_c >> "Items")) + (getArray (_c >> "respawnLinkedItems"))) findIf { _x call _isTerm }) > -1}
+                        || {(getText (_c >> "backpack")) call _isPack}
+                    }, true])
+                    || {((assignedItems _u) findIf { _x call _isTerm }) > -1}
+                    || {(backpack _u) call _isPack}
+                }
+            }) > -1
         };
 
         case "height": {

@@ -120,6 +120,12 @@ class CfgVehicles {
                                 property = "ALiVE_mil_ied_Drone_Launchers"; displayName = "$STR_ALIVE_IED_DRONE_LAUNCHERS"; tooltip = "$STR_ALIVE_IED_DRONE_LAUNCHERS_COMMENT"; defaultValue = """ALL""";
                                 class Values { class All{name="Every AI Commander";value="ALL";default=1;}; class Insurgent{name="Insurgent commanders only";value="INSURGENT";}; };
                         };
+                        // only groups with a UAV operator launch drones (#1188); No keeps the old behaviour
+                        class Drone_Operators : Combo
+                        {
+                                property = "ALiVE_mil_ied_Drone_Operators"; displayName = "$STR_ALIVE_IED_DRONE_OPERATORS"; tooltip = "$STR_ALIVE_IED_DRONE_OPERATORS_COMMENT"; defaultValue = """false""";
+                                class Values { class No{name="No";value="false";default=1;}; class Yes{name="Yes";value="true";}; };
+                        };
                         class Drone_Roam : Combo
                         {
                                 property = "ALiVE_mil_ied_Drone_Roam"; displayName = "$STR_ALIVE_IED_DRONE_ROAM"; tooltip = "$STR_ALIVE_IED_DRONE_ROAM_COMMENT"; defaultValue = """0""";

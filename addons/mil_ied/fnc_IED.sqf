@@ -338,7 +338,7 @@ switch(_operation) do {
                         if (_v isEqualType 0) then { _v = _v > 0 };
                         if !(_v isEqualType true) then { _v = _default };
                         ADDON setVariable [_name, _v];
-                    } forEach [["Drone_Jammed", true], ["Drone_Abandoned", false], ["Drone_Boats", false]];
+                    } forEach [["Drone_Jammed", true], ["Drone_Abandoned", false], ["Drone_Boats", false], ["Drone_Operators", false]];
                     // Drone Targets: players only (PLAYERS, default) or players and hostile AI (ALL); read by bomberDispatch and createFPVDrone
                     private _dTargets = _logic getVariable ["Drone_Targets", "PLAYERS"];
                     ADDON setVariable ["Drone_Targets", ["PLAYERS", "ALL"] select (_dTargets isEqualType "" && {(toUpper _dTargets) == "ALL"})];
@@ -1375,6 +1375,17 @@ switch(_operation) do {
             while { !isNull _logic } do {
                 sleep 30;
                 private _droneAll = (ADDON getVariable ["Drone_Launchers", "ALL"]) == "ALL";
+                // Drones Need A UAV Operator (#1188): a group launches only with a UAV operator in it; with debug on, each
+                // group passed over for want of one is logged once
+                private _opOnly = ADDON getVariable ["Drone_Operators", false];
+                private _opOk = {
+                    if (!_opOnly || {["operator", [_this]] call ALiVE_fnc_createFPVDrone}) exitWith { true };
+                    if (_debug && {!(_this getVariable ["ALiVE_IED_noOpSaid", false])}) then {
+                        _this setVariable ["ALiVE_IED_noOpSaid", true];
+                        ["ALIVE-%1 FPV drone: a %2 group near %3 has no UAV operator, so it launches no drones (Drones Need A UAV Operator)", time, side _this, mapGridPosition leader _this] call ALiVE_fnc_dump;
+                    };
+                    false
+                };
                 // insurgents (asymmetric AI Commanders) send bombers; drones come from them, or from every AI Commander
                 private _insSides = [];
                 private _droneSides = [];
@@ -1484,6 +1495,7 @@ switch(_operation) do {
                                     private _groups = (_seen select {
                                         (_x select 1) > 300 && {(_x select 1) < _range} && {(side (_x select 0)) in _hostile} && {time > ((_x select 0) getVariable ["ALiVE_IED_droneGroupNext", 0])}
                                     }) apply { _x select 0 };
+                                    _groups = _groups select { _x call _opOk };
                                     if (_groups isEqualTo [] || {(random 100) >= _droneChance}) exitWith {};
                                     // never at a player under a roof
                                     if (["roofed", [_veh]] call ALiVE_fnc_createFPVDrone) exitWith {
@@ -1595,6 +1607,7 @@ switch(_operation) do {
                             && {!unitIsUAV leader _x} && {!((vehicle leader _x) isKindOf "Air")}
                             && {time > (_x getVariable ["ALiVE_IED_droneGroupNext", 0])}
                             && {private _l = leader _x; (_eyes findIf { (_x distance _l) < (_range + 1200) }) >= 0}
+                            && {_x call _opOk}
                         };
                         private _pick = [];
                         {
@@ -1644,6 +1657,7 @@ switch(_operation) do {
                                 private _groups = (([_v, 150, _range, _hostileV] call ALiVE_fnc_iedSpotters) select {
                                     (_x select 1) > 300 && {(_x select 1) < _range} && {time > ((_x select 0) getVariable ["ALiVE_IED_droneGroupNext", 0])}
                                 }) apply { _x select 0 };
+                                _groups = _groups select { _x call _opOk };
                                 if (_groups isEqualTo []) exitWith {};
                                 if (["roofed", [_v]] call ALiVE_fnc_createFPVDrone) exitWith {};
                                 private _grp = selectRandom _groups;
