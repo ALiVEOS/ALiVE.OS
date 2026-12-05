@@ -85,6 +85,8 @@ UTAH_fnc_germanArmour = {
                 && {(_p distance2D _bh) > 300}
                 && {(nearestTerrainObjects [_p, ["HOUSE", "BUILDING", "WALL", "FENCE", "CHURCH", "CHAPEL", "RUIN"], 8, false, true]) isEqualTo []}
                 && {(nearestObjects [_p, ["House", "Wall"], 8]) isEqualTo []}
+                // clear of trees and bushes too: a StuG made against one sat there for minutes (UTST15, 5 Dec)
+                && {(nearestTerrainObjects [_p, ["TREE", "SMALL TREE", "BUSH"], 6, false, true]) isEqualTo []}
                 && {(UTAH_exitPos findIf { (_x distance2D _p) < 1200 && {([objNull, "VIEW"] checkVisibility [AGLToASL _p vectorAdd [0, 0, 2], AGLToASL _x vectorAdd [0, 0, 2]]) > 0} }) < 0}) then {
                 // facing along the road, the way to the exit
                 private _next = roadsConnectedTo _x;
@@ -149,36 +151,62 @@ UTAH_fnc_germanArmour = {
     } forEach _classes;
 
     // a vehicle that has hardly moved for a minute (more than 400 m from the exit, driver alive) is sent on again; after
-    // three tries, with no player within 800 m, it is put on the road 30 m ahead
+    // three tries, with no player within 800 m, it is put on the road 30 m ahead. One that has not left its start spot
+    // 25 s after it was made is put on the road at once: sending it on never freed one there, only the road put did,
+    // three minutes late (UTST16, 5 Dec: a StuG in the first attack and a Panzer IV in the second)
     [_vehs, _to] spawn {
         params ["_vehs", "_to"];
         private _t0 = time;
-        { _x setVariable ["UTAH_stuckAt", [getPosATL _x, time, 0]] } forEach _vehs;
+        { _x setVariable ["UTAH_stuckAt", [getPosATL _x, time, 0]]; _x setVariable ["UTAH_atStart", true] } forEach _vehs;
+        private _put = {
+            params ["_v", "_g"];
+            if ((allPlayers findIf { alive _x && {(_x distance2D _v) < 800} }) >= 0) exitWith { false };
+            private _ahead = _v getPos [30, _v getDir (waypointPosition [_g, currentWaypoint _g])];
+            // a road at least 25 m from where it sits: the nearest one can be the piece it is stuck on (UTST15)
+            private _r = [(_ahead nearRoads 150) select { (_x distance2D _v) >= 25 }, [], { _x distance2D _ahead }, "ASCEND"] call BIS_fnc_sortBy;
+            if (_r isEqualTo []) exitWith { false };
+            _v setPosATL (getPosATL (_r select 0));
+            true
+        };
         while { !(_vehs call UTAH_fnc_armourBeaten) && {time - _t0 < 2400} } do {
-            sleep 20;
+            // every 10 s for the first two minutes, to catch one that never leaves its start spot
+            sleep ([20, 10] select (time - _t0 < 120));
             {
                 private _v = _x;
                 (_v getVariable ["UTAH_stuckAt", [getPosATL _v, time, 0]]) params ["_was", "_since", "_tries"];
                 if (!alive _v || {!canMove _v} || {!alive driver _v} || {(_v distance2D _to) < 400}) then { continue };
                 // stopped to fight is not stuck: an assault gun halts to fire (UTST14 nudged StuGs firing 600 m out)
                 private _cmd = effectiveCommander _v;
-                if (!isNull _cmd && {(_cmd targets [true, 1200]) isNotEqualTo []}) then { _v setVariable ["UTAH_stuckAt", [getPosATL _v, time, 0]]; continue };
-                if ((_v distance2D _was) > 10) then { _v setVariable ["UTAH_stuckAt", [getPosATL _v, time, 0]]; continue };
-                if (time - _since < 60) then { continue };
+                if (!isNull _cmd && {(_cmd targets [true, 1200]) isNotEqualTo []}) then {
+                    // logged once each time it stops to fight, so a run shows the skip happening
+                    if !(_v getVariable ["UTAH_fighting", false]) then {
+                        _v setVariable ["UTAH_fighting", true];
+                        ["| Utah Beach - German %1 fighting at %2, %3 m from the exit, so not counted as stuck", typeOf _v, mapGridPosition _v, round (_v distance2D _to)] call ALiVE_fnc_dump;
+                    };
+                    _v setVariable ["UTAH_stuckAt", [getPosATL _v, time, 0]];
+                    continue;
+                };
+                _v setVariable ["UTAH_fighting", false];
+                if ((_v distance2D _was) > 10) then { _v setVariable ["UTAH_stuckAt", [getPosATL _v, time, 0]]; _v setVariable ["UTAH_atStart", false]; continue };
                 private _g = group driver _v;
+                if ((_v getVariable ["UTAH_atStart", false]) && {time - _since >= 25}) then {
+                    _v setVariable ["UTAH_atStart", false];
+                    private _at = mapGridPosition _v;
+                    if ([_v, _g] call _put) then {
+                        ["| Utah Beach - German %1 had not left its start spot at %2 after %3 s, put on the road at %4", typeOf _v, _at, round (time - _since), mapGridPosition _v] call ALiVE_fnc_dump;
+                    };
+                    _v setVariable ["UTAH_stuckAt", [getPosATL _v, time, 0]];
+                    continue;
+                };
+                if (time - _since < 60) then { continue };
                 _tries = _tries + 1;
                 if (_tries <= 3) then {
                     _g setCurrentWaypoint [_g, currentWaypoint _g];
                     (driver _v) doMove (waypointPosition [_g, currentWaypoint _g]);
                     ["| Utah Beach - German %1 stuck at %2, sent on (try %3)", typeOf _v, mapGridPosition _v, _tries] call ALiVE_fnc_dump;
                 } else {
-                    if ((allPlayers findIf { alive _x && {(_x distance2D _v) < 800} }) < 0) then {
-                        private _ahead = _v getPos [30, _v getDir (waypointPosition [_g, currentWaypoint _g])];
-                        private _r = [_ahead nearRoads 150, [], { _x distance2D _ahead }, "ASCEND"] call BIS_fnc_sortBy;
-                        if (_r isNotEqualTo []) then {
-                            _v setPosATL (getPosATL (_r select 0));
-                            ["| Utah Beach - German %1 stuck, put on the road at %2", typeOf _v, mapGridPosition _v] call ALiVE_fnc_dump;
-                        };
+                    if ([_v, _g] call _put) then {
+                        ["| Utah Beach - German %1 stuck, put on the road at %2", typeOf _v, mapGridPosition _v] call ALiVE_fnc_dump;
                     };
                     _tries = 0;
                 };
