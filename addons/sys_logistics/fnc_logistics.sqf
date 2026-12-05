@@ -1440,30 +1440,31 @@ switch (_operation) do {
                 private _fresh = [];
                 private _inAceCargo = [];
                 private _kinds = ["ReammoBox", "ReammoBox_F", "WeaponHolder", "ThingX", "LandVehicle", "Air", "Ship", "StaticWeapon"];
-                //Something made during the game and loaded straight into a saved vehicle's ACE cargo, such as an ACE
-                //body bag, had never been in the store, so it was lost at every restart (#1186). It joins the store
-                //now and is saved beside its vehicle like any other crate in ACE cargo.
+                //A vehicle's ACE cargo is saved with the vehicle (#1186): body bags, crates and ACE's own spare
+                //wheels go back into it at the load, not on the ground beside it. A vehicle in the store keeps the
+                //list in its record (aceCargoRead); one ALiVE's profiles own keeps it in its profile, which the
+                //profile save reads from the live vehicle. What is in either kind's cargo is not saved on its own,
+                //so a crate that had a record of its own loses it (the pass for deleted objects below takes it)
                 private _taken = [];
-                {
-                    private _carrier = _x;
-                    if ((_carrier getVariable [QGVAR(ID), ""]) in _ids) then {
-                        {
-                            if (_x isEqualType objNull && {!isNull _x} && {!(_x in _taken)} && {!((_x getVariable [QGVAR(ID), ""]) in _ids)}) then {
-                                // ACE keeps everything it has loaded at one hidden spot, and the ID is made from the
-                                // spot, so a second body bag in the same truck would have overwritten the first
-                                private _base = [_logic, "id", _x] call ALiVE_fnc_logistics;
-                                if (_base in _ids) then {
-                                    private _n = 1;
-                                    while { (format ["%1_c%2", _base, _n]) in _ids } do { _n = _n + 1 };
-                                    _x setVariable [QGVAR(ID), format ["%1_c%2", _base, _n], true];
+                if (!isNil "ace_cargo_fnc_loadItem") then {
+                    {
+                        private _carrier = _x;
+                        private _cid = _carrier getVariable [QGVAR(ID), ""];
+                        private _stored = _cid isEqualType "" && {_cid in _ids};
+                        if (_stored || {!isNil {_carrier getVariable "profileID"}}) then {
+                            { if (_x isEqualType objNull && {!isNull _x}) then { _taken pushBack _x } } forEach (_carrier getVariable ["ace_cargo_loaded", []]);
+                            private _rec = if (_stored) then { [GVAR(STORE), _cid] call ALiVE_fnc_HashGet } else { nil };
+                            if (!isNil "_rec") then {
+                                private _list = [_logic, "aceCargoRead", _carrier] call ALiVE_fnc_logistics;
+                                if (_list isEqualType []) then {
+                                    [_rec, QGVAR(ACECARGO), _list] call ALiVE_fnc_HashSet;
+                                } else {
+                                    if (QGVAR(ACECARGO) in (_rec select 1)) then { [_rec, QGVAR(ACECARGO)] call ALiVE_fnc_HashRem };
                                 };
-                                [_logic, "updateObject", [_x]] call ALiVE_fnc_logistics;
-                                private _newID = _x getVariable [QGVAR(ID), ""];
-                                if (_newID != "") then { _live set [_newID, true]; _taken pushBack _x; _inAceCargo pushBack [_x, _carrier] };
                             };
-                        } forEach (_carrier getVariable ["ace_cargo_loaded", []]);
-                    };
-                } forEach (entities [["LandVehicle", "Air", "Ship"], [], false, false]);
+                        };
+                    } forEach (entities [["LandVehicle", "Air", "Ship"], [], false, false]);
+                };
                 {
                     if (_x in _taken) then { continue };
                     private _id = _x getVariable [QGVAR(ID), ""];
@@ -1768,6 +1769,15 @@ switch (_operation) do {
             //vehicle didn't come back.
             [_logic, "restorePlaced", _startObjects + _createdObjects] call ALiVE_fnc_logistics;
 
+            //Put each vehicle's saved ACE cargo back into it (#1186). A save without the list leaves ACE's start cargo
+            {
+                private _rec = if (isNull _x) then { nil } else { [GVAR(STORE), _x getVariable [QGVAR(ID), ""]] call ALiVE_fnc_HashGet };
+                if (!isNil "_rec" && {alive _x}) then {
+                    private _list = [_rec, QGVAR(ACECARGO), ""] call ALiVE_fnc_HashGet;
+                    if (_list isEqualType []) then { [_logic, "aceCargoWrite", [_x, _list]] call ALiVE_fnc_logistics };
+                };
+            } forEach (_startObjects + _createdObjects);
+
             // Delay building destruction to start of mission or clients and dedicated server will be out of sync
             _buildings spawn {
                 waituntil {time > 0};
@@ -1775,6 +1785,107 @@ switch (_operation) do {
             };
 
             _result = GVAR(STORE);
+        };
+
+        // A vehicle's ACE cargo, to save with it (#1186): each virtual item (ACE's spare wheel and the like) as
+        // ["v", class], each loaded object as ["o", class, its own cargo]. "" when ACE isn't loaded, or when the cargo
+        // is only what ACE gives the vehicle at the start, so a save only grows by the vehicles a player has loaded
+        // or emptied. Needs no module, so the profiles call it too
+        case "aceCargoRead": {
+            _result = "";
+            private _veh = if (isNil "_args") then { objNull } else { _args };
+            if (isNil "ace_cargo_fnc_loadItem" || {!(_veh isEqualType objNull)} || {isNull _veh}) exitWith {};
+            private _loaded = _veh getVariable ["ace_cargo_loaded", []];
+            // ACE hasn't set this one up yet: its start cargo isn't there to compare
+            if (_loaded isEqualTo [] && {!(_veh getVariable ["ace_cargo_initVehicle", false])}) exitWith {};
+            private _list = [];
+            {
+                if (_x isEqualType "") then { _list pushBack ["v", _x] } else {
+                    if (_x isEqualType objNull && {!isNull _x}) then { _list pushBack ["o", typeOf _x, [_x] call ALiVE_fnc_getObjectCargo] };
+                };
+            } forEach _loaded;
+            private _start = [objNull, "aceCargoStart", _veh] call ALiVE_fnc_logistics;
+            private _virtual = (_list select { (_x select 0) == "v" }) apply { toLower (_x select 1) };
+            _start sort true;
+            _virtual sort true;
+            if ((_list findIf { (_x select 0) == "o" }) > -1 || {!(_virtual isEqualTo _start)}) then { _result = _list };
+        };
+
+        // The virtual items ACE gives a vehicle by itself (#1186), lower case: its config start cargo, and the spare wheel
+        // or track ACE Repair puts in every car and tank when Add Spare Parts is on, counted the way it counts them
+        case "aceCargoStart": {
+            private _veh = if (isNil "_args") then { objNull } else { _args };
+            private _start = [];
+            if (_veh isEqualType objNull && {!isNull _veh}) then {
+                { for "_i" from 1 to (getNumber (_x >> "amount")) do { _start pushBack toLower getText (_x >> "type") } } forEach ("true" configClasses (configOf _veh >> "ace_cargo" >> "cargo"));
+                if (missionNamespace getVariable ["ace_repair_addSpareParts", false]) then {
+                    {
+                        _x params ["_kind", "_cls", "_var", "_cfg"];
+                        private _n = _veh getVariable _var;
+                        if (isNil "_n") then { _n = [configOf _veh >> _cfg, "NUMBER", parseNumber (_veh isKindOf _kind)] call CBA_fnc_getConfigEntry };
+                        for "_i" from 1 to _n do { _start pushBack _cls };
+                    } forEach [["Tank", "ace_track", "ace_repair_editorLoadedTracks", "ace_repair_spareTracks"], ["Car", "ace_wheel", "ace_repair_editorLoadedWheels", "ace_repair_spareWheels"]];
+                };
+            };
+            _result = _start;
+        };
+
+        // Puts a saved ACE cargo list (aceCargoRead) back into a vehicle (#1186). ACE's own start cargo (aceCargoStart)
+        // is left to ACE, which puts it in when it sets the vehicle up (the spare wheel from ACE Repair a frame or more
+        // later): only what the saved list has beyond it is loaded, so nothing is added twice whenever ACE's own lands.
+        // Each object is made again with its own cargo and loaded; whatever doesn't fit is left on the ground behind the
+        // vehicle, with a log line. Server only
+        case "aceCargoWrite": {
+            if (isNil "_args" || {!isServer} || {isNil "ace_cargo_fnc_loadItem"}) exitWith {};
+            _args params [["_veh", objNull, [objNull]], ["_list", [], [[]]]];
+            if (isNull _veh) exitWith {};
+            [_veh, _list] spawn {
+                params ["_veh", "_list"];
+                private _until = time + 15;
+                waitUntil { sleep 0.5; isNull _veh || {_veh getVariable ["ace_cargo_initVehicle", false]} || {time > _until} };
+                if (!alive _veh) exitWith {};
+                // the saved virtual items, less ACE's own start cargo; _short is start cargo the saved list doesn't
+                // have, because a player took it out
+                private _short = [objNull, "aceCargoStart", _veh] call ALiVE_fnc_logistics;
+                private _extra = [];
+                {
+                    _x params [["_kind", ""], ["_class", ""]];
+                    private _i = if (_kind == "v" && {_class isEqualType ""}) then { _short find (toLower _class) } else { -1 };
+                    if (_i > -1) then { _short deleteAt _i } else { _extra pushBack _x };
+                } forEach _list;
+                // the changes and the loads in one go, so nothing else changes the cargo list between them
+                private _left = [];
+                isNil {
+                    // what a player took out comes out again, where ACE has already put it in (a spare wheel ACE Repair
+                    // adds later stays)
+                    {
+                        private _cls = _x;
+                        private _loaded = _veh getVariable ["ace_cargo_loaded", []];
+                        private _i = _loaded findIf { _x isEqualType "" && {toLower _x == _cls} };
+                        if (_i > -1) then {
+                            private _size = ((_loaded select _i) call ace_cargo_fnc_getSizeItem) max 0;
+                            _loaded deleteAt _i;
+                            _veh setVariable ["ace_cargo_loaded", _loaded, true];
+                            _veh setVariable ["ace_cargo_space", (_veh call ace_cargo_fnc_getCargoSpaceLeft) + _size, true];
+                        };
+                    } forEach _short;
+                    {
+                        _x params [["_kind", ""], ["_class", ""], ["_inv", []]];
+                        if (_class isEqualType "" && {isClass (configFile >> "CfgVehicles" >> _class)}) then {
+                            private _in = if (_kind == "v") then { [_class, _veh, true] call ace_cargo_fnc_loadItem } else { false };
+                            if (!_in) then {
+                                private _spot = _veh getPos [(((boundingBoxReal _veh) select 1) select 1) + 3 + random 3, getDir _veh + 180 - 30 + random 60];
+                                private _obj = createVehicle [_class, _spot, [], 0, "NONE"];
+                                if (_inv isEqualType [] && {_inv isNotEqualTo []} && {!isNil QMOD(SYS_LOGISTICS)}) then { [_obj, _inv] call ALiVE_fnc_setObjectCargo };
+                                if (_kind == "v" || {!([_obj, _veh, true] call ace_cargo_fnc_loadItem)}) then { _left pushBack _class };
+                            };
+                        };
+                    } forEach _extra;
+                };
+                if (_left isNotEqualTo []) then {
+                    ["SYS LOGISTICS - %1 at %2 had no room for all its saved ACE cargo; left on the ground behind it: %3", typeOf _veh, mapGridPosition _veh, _left] call ALiVE_fnc_dump;
+                };
+            };
         };
 
         // Puts each of these objects whose record says it was placed on a vehicle back on that vehicle, if the
@@ -1833,6 +1944,8 @@ switch (_operation) do {
                 [QGVAR(RECRUITCOST),"ASL_RC"],
                 // paint and fitted parts from the Garage (#1104)
                 [QGVAR(CUSTOM),"ASL_CU"],
+                // a vehicle's ACE cargo (#1186)
+                [QGVAR(ACECARGO),"ASL_AK"],
                 ["_rev","_rev"]
             ];
 

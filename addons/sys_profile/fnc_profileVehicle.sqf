@@ -962,6 +962,12 @@ switch (_operation) do {
                 [ALiVE_SYS_LOGISTICS,"fillContainer",[_vehicle,_cargoItems]] call ALiVE_fnc_Logistics;
             };
 
+            // the ACE cargo it had when it last despawned or was saved (#1186)
+            private _aceCargo = [_logic, "aceCargo", ""] call ALIVE_fnc_hashGet;
+            if (_aceCargo isEqualType [] && {!isNil "ALiVE_fnc_logistics"}) then {
+                [objNull, "aceCargoWrite", [_vehicle, _aceCargo]] call ALiVE_fnc_logistics;
+            };
+
             // Profile is being slung by another profile
             If (_debug) then {
                 ["VEHICLE %3 slingload: %1 slung: %2", _slingload, _slung, _profileID] call ALiVE_fnc_dump;
@@ -1512,6 +1518,13 @@ switch (_operation) do {
                     if (typeName (_slingLoad select 0) == "STRING") then {
                         deleteVehicle _slingloadVehicle;
                     };
+                };
+
+                // its ACE cargo stays with the profile (#1186), and the objects ACE keeps hidden under the vehicle
+                // go with it ("" for ACE's own start cargo)
+                if (!isNil "ace_cargo_fnc_loadItem" && {!isNil "ALiVE_fnc_logistics"}) then {
+                    [_logic, "aceCargo", [objNull, "aceCargoRead", _vehicle] call ALiVE_fnc_logistics] call ALIVE_fnc_hashSet;
+                    { if (_x isEqualType objNull && {!isNull _x}) then { deleteVehicle _x } } forEach (_vehicle getVariable ["ace_cargo_loaded", []]);
                 };
 
                 // delete

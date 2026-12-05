@@ -1411,6 +1411,13 @@ switch(_operation) do {
                     if (_saveAmmo findIf { (_x select 1) < (_x select 2) } > -1) then {
                         [_exportProfile, "ammo", _saveAmmo] call ALIVE_fnc_hashSet;
                     };
+                    // its ACE cargo (#1186), read live in the same way; left out when it is ACE's own start cargo
+                    private _saveAceCargo = if (_isLive && {!isNil "ALiVE_fnc_logistics"}) then { [objNull, "aceCargoRead", _liveVehicle] call ALiVE_fnc_logistics } else { [_profile, "aceCargo", ""] call ALIVE_fnc_hashGet };
+                    if (_saveAceCargo isEqualType []) then {
+                        [_exportProfile, "aceCargo", _saveAceCargo] call ALIVE_fnc_hashSet;
+                    } else {
+                        if ("aceCargo" in (_exportProfile select 1)) then { [_exportProfile, "aceCargo"] call ALIVE_fnc_hashRem };
+                    };
 
                 };
 
@@ -1888,6 +1895,11 @@ switch(_operation) do {
                             };
                         };
                     } forEach ["damage", "ammo", "cargo", "slingload", "slung"];
+                    // its ACE cargo (#1186), put back into it when it spawns
+                    if ("aceCargo" in (_profile select 1)) then {
+                        private _importAceCargo = [_profile, "aceCargo"] call ALIVE_fnc_hashGet;
+                        if (_importAceCargo isEqualType []) then { [_profileVehicle, "aceCargo", _importAceCargo] call ALIVE_fnc_hashSet };
+                    };
 
                     if("vehicleAssignmentKeys" in (_profile select 1)) then {
                         [_profileVehicle, "vehicleAssignments", _rebuiltHash] call ALIVE_fnc_hashSet;
