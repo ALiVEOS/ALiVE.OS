@@ -8631,6 +8631,33 @@ switch(_operation) do {
                                 private _wet = [_logic, "findNavigableWater", [_landAt, 1500]] call MAINCLASS;
                                 _seaShore = if (_wet isEqualTo []) then { [0,0,0] } else { [_wet, _landAt] call ALIVE_fnc_findNearestShore };
                             };
+                            // the beach spot goes to the real waterline, where the sea is about 1 m deep. Depth is taken from the sea surface,
+                            // which the tide moves: on Utah the tide is out, the sea stands well below 0 m, and the craft grounded about 100 m
+                            // short of a spot the shore search had put on dry sand (5 Dec). The spot moves seaward over dry sand, or landward
+                            // over deep water, 5 m at a time and at most 600 m
+                            if (_seaShore isNotEqualTo [0,0,0]) then {
+                                private _mark = "Land_HelipadEmpty_F" createVehicleLocal [0, 0, 0];
+                                _mark setPosASL [_seaShore select 0, _seaShore select 1, 0];
+                                private _seaZ = ((getPosASL _mark) select 2) - ((getPosASLW _mark) select 2);
+                                deleteVehicle _mark;
+                                private _depth = { _seaZ - (getTerrainHeightASL _this) };
+                                private _toLand = _seaShore getDir _landAt;
+                                private _was = +_seaShore;
+                                if ((_seaShore call _depth) > 1) then {
+                                    for "_d" from 5 to 600 step 5 do {
+                                        private _p = _seaShore getPos [_d, _toLand];
+                                        if ((_p call _depth) <= 1) exitWith { _seaShore = [_p select 0, _p select 1, 0] };
+                                    };
+                                } else {
+                                    if ((_seaShore call _depth) < 0.5) then {
+                                        for "_d" from 5 to 600 step 5 do {
+                                            private _p = _seaShore getPos [_d, _toLand + 180];
+                                            if ((_p call _depth) >= 0.5) exitWith { _seaShore = [_p select 0, _p select 1, 0] };
+                                        };
+                                    };
+                                };
+                                ["ML - SHIP: sea surface at %1 m, beach spot moved %2 m to the waterline at %3", _seaZ toFixed 1, round (_was distance2D _seaShore), mapGridPosition _seaShore] call ALiVE_fnc_dump;
+                            };
                             // clear of the hull: the ship is up to about 250 m long and stands on water too
                             _seaFrom = [_logic, "findNavigableWater", [_shipFrom getPos [250, _shipFrom getDir _shipDest], 600, [], 30, 20]] call MAINCLASS;
                             if (_seaShore isEqualTo [0,0,0] || {_seaFrom isEqualTo []}) then {
@@ -10906,7 +10933,9 @@ switch(_operation) do {
                     (if (_si < 0) then { [] } else { (_stops select _si) select 1 }) params [["_stop", []], ["_run", []]];
                     if (!isNil "_crew" && {count _stop > 1}) then {
                         [_crew, "clearWaypoints"] call ALIVE_fnc_profileEntity;
-                        [_crew, "addWaypoint", [_stop, 0, "MOVE", "NORMAL", 15, [], "COLUMN", "NO CHANGE", "CARELESS"] call ALIVE_fnc_createProfileWaypoint] call ALIVE_fnc_profileEntity;
+                        // 60 m round its stop: an LCVP turns too wide to hit 15 m and circled there until the time limit
+                        // put its men into the sea 500-650 m out (MLREAL5, 5 Dec)
+                        [_crew, "addWaypoint", [_stop, 0, "MOVE", "NORMAL", 60, [], "COLUMN", "NO CHANGE", "CARELESS"] call ALIVE_fnc_createProfileWaypoint] call ALIVE_fnc_profileEntity;
                         if (count _run > 1 && {(_run distance2D _stop) > 5}) then {
                             [_crew, "addWaypoint", [_run, 0, "MOVE", "LIMITED", 5, [], "COLUMN", "NO CHANGE", "CARELESS"] call ALIVE_fnc_createProfileWaypoint] call ALIVE_fnc_profileEntity;
                         };
@@ -10934,10 +10963,16 @@ switch(_operation) do {
                 };
                 private _iter = _eventStateData param [0, 0];
                 if !(_iter isEqualType 0) then { _iter = 0 };
+                // the limits below go by the seconds since the wave set off, not by checks: a check takes 10-17 s on a busy
+                // server, so 240 checks was over an hour on Utah Beach (4 Dec), far longer than anyone waits for a landing
+                private _seaStart = [_event, "seaStartedAt", -1] call ALIVE_fnc_hashGet;
+                if (_seaStart < 0 || {_seaStart > time}) then { _seaStart = time; [_event, "seaStartedAt", _seaStart] call ALIVE_fnc_hashSet };
+                private _seaFor = time - _seaStart;
                 private _stops = [_event, "seaStops", []] call ALIVE_fnc_hashGet;
                 private _shore = [_event, "seaShore", _eventPosition] call ALIVE_fnc_hashGet;
                 private _stalls = [_event, "seaStalls", []] call ALIVE_fnc_hashGet;
                 private _left = 0;
+                private _leftInfo = [];   // [crew profile, virtual/real, m from the beach, speed] of each boat not yet landed
                 {
                     private _crew = [ALIVE_profileHandler, "getProfile", _x] call ALIVE_fnc_profileHandler;
                     // the boat is the one its crew commands, and its craft entry is found by the crew's ID: both lists
@@ -10963,6 +10998,36 @@ switch(_operation) do {
                     private _obj = _veh select 2 select 10;
                     private _live = (_veh select 2 select 1) && {_obj isEqualType objNull} && {!isNull _obj};
                     private _pos = if (_live) then { getPosASL _obj } else { _veh select 2 select 2 };
+                    // the men aboard a real boat stay aboard under fire until it lands them: left to the game they got
+                    // out at sea when shot at, and the craft dropped its ramp for them 300-1000 m out (Utah Beach, 4 Dec)
+                    if (_live && {!(_obj getVariable ["ALiVE_ML_holdCargo", false])}) then {
+                        _obj setVariable ["ALiVE_ML_holdCargo", true];
+                        [_obj, [false, false]] remoteExecCall ["setUnloadInCombat", _obj];
+                        // nor do they step off on their own: the game opens an LCVP's ramp (a cargo door) whenever a man starts to
+                        // get out, and a craft 81 m out let six men into 4.9 m of water 2 s after another craft's men walked off,
+                        // with no landing called for it (MLREAL7, 5 Dec). Putting them back aboard missed men on passenger seats
+                        // and left the ramp opening and shutting (MLREAL8), so the craft is locked instead until it lands them.
+                        // A hit that leaves it over half damaged or unable to move unlocks it at once, where it is local
+                        [_obj, {
+                            params ["_boat"];
+                            if (_boat getVariable ["ALiVE_ML_hitEH", false]) exitWith {};
+                            _boat setVariable ["ALiVE_ML_hitEH", true];
+                            _boat addEventHandler ["Hit", {
+                                params ["_boat"];
+                                if (local _boat && {damage _boat > 0.5 || {!canMove _boat}} && {locked _boat > 0}) then { _boat lock 0 };
+                            }];
+                        }] remoteExecCall ["call", 0, _obj];
+                    };
+                    // locked while it carries its men in; never with a player aboard, and unlocked once ALiVE lands them or the
+                    // craft is badly hit, can't move, has lost its driver or is not upright
+                    if (_live) then {
+                        private _lock = !(_obj getVariable ["ALiVE_ML_landing", false]) && {alive _obj} && {canMove _obj} && {alive driver _obj}
+                            && {damage _obj <= 0.5} && {((vectorUp _obj) select 2) >= 0.7} && {((crew _obj) findIf { isPlayer _x }) < 0};
+                        if (_lock isNotEqualTo (_obj getVariable ["ALiVE_ML_locked", false])) then {
+                            _obj setVariable ["ALiVE_ML_locked", _lock];
+                            [_obj, [0, 2] select _lock] remoteExecCall ["lock", _obj];
+                        };
+                    };
                     // a virtual boat closing on a beach with a player near it is made real while still well out to sea,
                     // so the wave runs in and lands in front of them; set down virtually, its men appeared on the sand
                     // in plain view (Utah Beach, 4 Dec). Until it is real it lands nobody there.
@@ -10971,33 +11036,93 @@ switch(_operation) do {
                             [_crew, "spawn"] call ALIVE_fnc_profileEntity;
                             ["ML - SHIP: a boat (%1) made real %2 m out, as a player is near the beach", _x, round (_pos distance2D _shore)] call ALiVE_fnc_dump;
                         };
-                        if (_iter < 360) then { _left = _left + 1; continue };
+                        if (_seaFor < 600) then { _left = _left + 1; _leftInfo pushBack [_x, "held virtual, a player near", round (_pos distance2D _shore), -1]; continue };
                     };
                     private _arrived = [_logic, "checkWaypointCompleted", _crew] call MAINCLASS;
                     // a real boat lands its men only once it has grounded: stopped, with the sea bed under its bow
                     // less than 1.5 m down (the test SPEX's LCVP uses for its own ramp). At its last waypoint short
                     // of that, it is sent on to the beach; it used to unload 50-90 m out, in deep water
-                    private _grounded = _live && {speed _obj < 1} && {
-                        (getTerrainHeightASL (_obj modelToWorld [0, ((boundingBoxReal _obj) select 1) select 1, 0])) > -1.5
-                    };
+                    // abs: a boat backing off reads a negative speed, which is not a stop
+                    // the depth is taken from the sea surface at the boat, which the tide moves: from 0 m, a craft grounded on Utah
+                    // at low tide read 4 m of water under it and waited out the time limit there (5 Dec)
+                    private _seaZ = if (_live) then { ((getPosASL _obj) select 2) - ((getPosASLW _obj) select 2) } else { 0 };
+                    private _bow = if (_live) then { _seaZ - (getTerrainHeightASL (_obj modelToWorld [0, ((boundingBoxReal _obj) select 1) select 1, 0])) } else { 0 };
+                    private _grounded = _live && {abs speed _obj < 1} && {_bow < 1.5};
+                    // sent on to a point 30 m inland of the beach, not to the beach point itself: aimed at the point, a craft
+                    // stopped short of it in 2-4 m of water (MLREAL6, 5 Dec)
+                    private _inland = _shore getPos [30, _pos getDir _shore];
                     if (_live && {_arrived} && {!_grounded} && {!(_obj getVariable ["ALiVE_ML_runIn", false])}) then {
                         _obj setVariable ["ALiVE_ML_runIn", true];
                         private _cox = driver _obj;
-                        if (alive _cox) then { if (local _cox) then { _cox doMove _shore } else { [_cox, _shore] remoteExecCall ["doMove", _cox] } };
+                        if (alive _cox) then { if (local _cox) then { _cox doMove _inland } else { [_cox, _inland] remoteExecCall ["doMove", _cox] } };
                     };
                     // held off the beach short of grounding: stopped within 150 m of it for ten checks (virtual: three)
                     private _n = if (_ni < 0) then { 0 } else { (_stalls select _ni) param [1, 0] };
-                    _n = if ((_pos distance2D _shore) < 150 && {!_live || {speed _obj < 1}}) then { _n + 1 } else { 0 };
+                    _n = if ((_pos distance2D _shore) < 150 && {!_live || {abs speed _obj < 1}}) then { _n + 1 } else { 0 };
                     if (_ni < 0) then { _stalls pushBack [_crewID, _n] } else { (_stalls select _ni) set [1, _n] };
                     private _stuck = _n >= ([3, 10] select _live);
                     // a real boat stopped further out is sent on again every ten checks: it never lands its men at sea
                     private _nearShore = (_pos distance2D _shore) < 150;
                     if (_live && {!_grounded} && {!_nearShore} && {speed _obj < 1} && {_iter mod 10 == 0}) then {
                         private _cox = driver _obj;
-                        if (alive _cox) then { if (local _cox) then { _cox doMove _shore } else { [_cox, _shore] remoteExecCall ["doMove", _cox] } };
+                        if (alive _cox) then { if (local _cox) then { _cox doMove _inland } else { [_cox, _inland] remoteExecCall ["doMove", _cox] } };
                     };
-                    if ((if (_live) then { _grounded } else { _arrived }) || {_stuck} || {_iter >= 180 && {!_live || {_nearShore}}}) then {
-                        if (!_stuck && {!(if (_live) then { _grounded } else { _arrived })}) then {
+                    // one stopped near the beach short of grounding (it halts at its last waypoint) is sent on to the beach
+                    // every third check it stays stopped
+                    if (_live && {!_grounded} && {_nearShore} && {_n > 0} && {_n mod 3 == 1}) then {
+                        private _cox = driver _obj;
+                        if (alive _cox) then { if (local _cox) then { _cox doMove _inland } else { [_cox, _inland] remoteExecCall ["doMove", _cox] } };
+                    };
+                    // a real boat stopped for three checks with under 2 m of water at its bow is as good as grounded: one that
+                    // never quite touched bottom used to wait out the time limit there with its men aboard. Judged by the water at
+                    // the bow, not by the distance to the beach point: within 60 m of it, craft dropped their ramps in 2-4.6 m of
+                    // water (MLREAL6, 5 Dec)
+                    private _shallows = _live && {!_grounded} && {_bow < 2} && {_n >= 3};
+                    // out of time: 5 minutes after the wave set off a virtual boat, or a real one that has stayed stopped near the
+                    // shore for three checks, lands its men; after 10 minutes any boat does (a real boat still moving more than
+                    // 150 m out never tripped the first and kept the whole wave's event open; its men step out into deep water and
+                    // the unload puts them on the beach). One check stopped was not enough: a craft pausing at its last waypoint
+                    // 80 m out in 4-5 m of water was unloaded there (MLREAL5, 5 Dec)
+                    private _due = (if (_live) then { _grounded } else { _arrived }) || {_shallows} || {_stuck} || {_seaFor >= 300 && {!_live || {_nearShore && {_n >= 3}}}} || {_seaFor >= 600};
+                    // never into deep water: a real craft due to land its men with 2 m or more at its bow is moved in until its bow
+                    // is in the shallows, and lands them at the next check once grounded. With a player within 300 m it is sent
+                    // on instead, as a craft jumping forward would be seen; after 15 minutes it lands them where it is
+                    if (_due && {_live} && {!_grounded} && {_bow >= 2} && {_seaFor < 900}) then {
+                        _due = false;
+                        if ((allPlayers findIf { alive _x && {(_x distance2D _obj) < 300} }) > -1) then {
+                            private _cox = driver _obj;
+                            if (alive _cox) then { if (local _cox) then { _cox doMove _inland } else { [_cox, _inland] remoteExecCall ["doMove", _cox] } };
+                        } else {
+                            if (abs speed _obj >= 3) then {
+                                // still closing on the beach: it carries on in rather than jumping, up to the 15 minute mark
+                                // (two craft under way at 16 km/h were moved 720 m at the 10 minute limit, MLREAL7)
+                                private _cox = driver _obj;
+                                if (alive _cox) then { if (local _cox) then { _cox doMove _inland } else { [_cox, _inland] remoteExecCall ["doMove", _cox] } };
+                            } else {
+                                private _dir = _pos getDir _shore;
+                                private _half = ((boundingBoxReal _obj) select 1) select 1;
+                                private _to = [];
+                                for "_d" from 5 to ((_pos distance2D _shore) + 60) step 5 do {
+                                    private _q = _pos getPos [_d + _half, _dir];
+                                    private _depth = _seaZ - (getTerrainHeightASL _q);
+                                    if (_depth < 1.2) exitWith { _to = _pos getPos [(if (_depth > 0.2) then { _d } else { _d - 5 }) max 5, _dir] };
+                                };
+                                if (_to isNotEqualTo []) then {
+                                    private _newBow = _seaZ - (getTerrainHeightASL (_to getPos [_half, _dir]));
+                                    ["ML - SHIP: a boat (%1) due to land its men with %2 m of water at its bow, %3 m from the beach; moved %4 m in, to the shallows, %5 m deep at its bow", _x, _bow toFixed 1, round (_pos distance2D _shore), round (_pos distance2D _to), _newBow toFixed 1] call ALiVE_fnc_dump;
+                                    [[_obj, [_to select 0, _to select 1, 0], _dir], { params ["_o", "_at", "_d"]; _o setDir _d; _o setPos _at; _o setVelocity [0, 0, 0] }] remoteExec ["call", _obj];
+                                } else {
+                                    private _cox = driver _obj;
+                                    if (alive _cox) then { if (local _cox) then { _cox doMove _inland } else { [_cox, _inland] remoteExecCall ["doMove", _cox] } };
+                                };
+                            };
+                        };
+                    };
+                    if (_due) then {
+                        if (_live && {!_grounded} && {_bow >= 2}) then {
+                            ["ML - SHIP: a boat (%1) still had %2 m of water at its bow after 15 minutes; its men land where it is, %3 m from the beach", _x, _bow toFixed 1, round (_pos distance2D _shore)] call ALiVE_fnc_dump;
+                        };
+                        if (!_stuck && {!_shallows} && {!(if (_live) then { _grounded } else { _arrived })}) then {
                             ["ML - SHIP: a boat (%1) out of time %2 m from the beach; its men are put ashore", _x, round (_pos distance2D _shore)] call ALiVE_fnc_dump;
                         };
                         if (_vg == "") then {
@@ -11023,6 +11148,7 @@ switch(_operation) do {
                         };
                     } else {
                         _left = _left + 1;
+                        _leftInfo pushBack [_x, ["virtual", "real"] select _live, round (_pos distance2D _shore), if (_live) then { round speed _obj } else { -1 }];
                     };
                 } forEach _eventTransportProfiles;
                 [_event, "seaStalls", _stalls] call ALIVE_fnc_hashSet;
@@ -11032,7 +11158,7 @@ switch(_operation) do {
                     [_event, "state", "transportComplete"] call ALIVE_fnc_hashSet;
                 } else {
                     if (_iter > 0 && {_iter mod 30 == 0}) then {
-                        ["ML - SHIP: event %1, %2 boat(s) still on their way to the beach after %3 checks", _eventID, _left, _iter] call ALiVE_fnc_dump;
+                        ["ML - SHIP: event %1, %2 boat(s) still on their way to the beach after %3 checks: %4", _eventID, _left, _iter, _leftInfo] call ALiVE_fnc_dump;
                     };
                     _eventStateData set [0, _iter + 1];
                 };
@@ -11049,8 +11175,48 @@ switch(_operation) do {
                         // the ramp lowered at the beach comes up again as the craft backs off
                         private _vp = [ALIVE_profileHandler, "getProfile", (_crew select 2 select 8) param [0, ""]] call ALIVE_fnc_profileHandler;
                         private _boat = if (isNil "_vp") then { objNull } else { _vp select 2 select 10 };
+                        private _ramp = if (_boat isEqualType objNull && {!isNull _boat}) then { getArray (configOf _boat >> "cargoDoors") } else { [] };
+                        if (_boat isEqualType objNull && {alive _boat} && {_ramp isNotEqualTo []}) then {
+                            // a craft with a ramp stays on the sand until its men are clear: at least 25 s beached, nobody
+                            // left aboard but its crew, and nobody on foot within 15 m for 5 s (90 s at most). Then the
+                            // ramp comes up and it backs off slowly for the first 30 m, so it doesn't run down anyone
+                            // still in the surf. It used to reverse straight away, with men still walking off the ramp
+                            [_x, _boat, _ramp, _from] spawn {
+                                params ["_crewID", "_boat", "_ramp", "_from"];
+                                private _t0 = time;
+                                private _beached = getPosASL _boat;
+                                private _clearSince = -1;
+                                private _cox = driver _boat;
+                                if (alive _cox) then { [_cox, "MOVE"] remoteExecCall ["disableAI", _cox] };
+                                waitUntil {
+                                    sleep 1;
+                                    private _cargo = (crew _boat) select { alive _x && {!(_x in [driver _boat, commander _boat, gunner _boat])} };
+                                    private _near = (_boat nearEntities [["CAManBase"], 15]) select { alive _x && {isNull objectParent _x} };
+                                    if (_cargo isEqualTo [] && {_near isEqualTo []}) then { if (_clearSince < 0) then { _clearSince = time } } else { _clearSince = -1 };
+                                    !alive _boat || {time - _t0 > 90} || {time - _t0 >= 25 && {_clearSince >= 0} && {time - _clearSince >= 5}}
+                                };
+                                if (!alive _boat) exitWith {};
+                                { [_boat, [_x, 0]] remoteExecCall ["animateDoor", _boat] } forEach _ramp;
+                                sleep 3;
+                                _cox = driver _boat;
+                                if (alive _cox) then {
+                                    [_cox, "MOVE"] remoteExecCall ["enableAI", _cox];
+                                    [_boat, 8] remoteExecCall ["limitSpeed", _cox];
+                                };
+                                private _crew = [ALIVE_profileHandler, "getProfile", _crewID] call ALIVE_fnc_profileHandler;
+                                if (!isNil "_crew") then {
+                                    [_crew, "clearWaypoints"] call ALIVE_fnc_profileEntity;
+                                    [_crew, "addWaypoint", [_from, 0, "MOVE", "NORMAL", 100, [], "COLUMN", "NO CHANGE", "CARELESS"] call ALIVE_fnc_createProfileWaypoint] call ALIVE_fnc_profileEntity;
+                                };
+                                ["ML - SHIP: a landing craft leaves the beach after %1 s, ramp up", round (time - _t0)] call ALiVE_fnc_dump;
+                                waitUntil { sleep 2; !alive _boat || {(_boat distance2D _beached) > 30} || {time - _t0 > 240} };
+                                _cox = driver _boat;
+                                if (alive _cox) then { [_boat, 1000] remoteExecCall ["limitSpeed", _cox] };
+                            };
+                            continue;
+                        };
                         if (_boat isEqualType objNull && {alive _boat}) then {
-                            { [_boat, [_x, 0]] remoteExecCall ["animateDoor", _boat] } forEach getArray (configOf _boat >> "cargoDoors");
+                            { [_boat, [_x, 0]] remoteExecCall ["animateDoor", _boat] } forEach _ramp;
                         };
                         [_crew, "clearWaypoints"] call ALIVE_fnc_profileEntity;
                         [_crew, "addWaypoint", [_from, 0, "MOVE", "NORMAL", 100, [], "COLUMN", "NO CHANGE", "CARELESS"] call ALIVE_fnc_createProfileWaypoint] call ALIVE_fnc_profileEntity;
@@ -17015,6 +17181,7 @@ switch(_operation) do {
         // the craft's cargo doors (an LCVP's bow ramp, ramp_rotate) go down first and the men leave once it is down,
         // over the bow; the ramp comes up again as the boat backs off (seaTransportReturn)
         private _doors = if (_spawned) then { getArray (configOf _veh >> "cargoDoors") } else { [] };
+        if (_spawned) then { _veh setVariable ["ALiVE_ML_landing", true, true]; _veh setVariable ["ALiVE_ML_locked", false]; [_veh, 0] remoteExecCall ["lock", _veh] };
         { [_veh, [_x, 1]] remoteExecCall ["animateDoor", _veh] } forEach _doors;
         private _rampWait = [0, 3.5] select (_doors isNotEqualTo []);
         {
