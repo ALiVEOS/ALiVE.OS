@@ -17,6 +17,7 @@ See Also:
 
 Author:
 SpyderBlack723
+Jman
 
 Peer Reviewed:
 nil
@@ -33,6 +34,14 @@ ASSERT_DEFINED("ALIVE_fnc_orbatCreator","Main function missing");
 if (isnil "_logic") then {_logic = [nil, "create"] call ALIVE_fnc_orbatCreator};
 
 _moduleID = [_logic, true] call ALIVE_fnc_dumpModuleInit;
+
+// The ORBAT Creator runs on players' machines, and the Arsenal Type is set on the server: share it, so a player
+// opens the arsenal the mission chose. A mission saved in Eden between August and December 2026 holds an expression
+// that kept it on the server (Eden saves the expression into mission.sqm), so players read it as empty and got the
+// BIS arsenal. A player's own copy is overwritten when this arrives.
+if (isServer) then {
+    _logic setVariable ["arsenalType", _logic getVariable ["arsenalType", "BIS"], true];
+};
 
 [_logic, "init", _syncedObjects] call ALIVE_fnc_orbatCreator;
 

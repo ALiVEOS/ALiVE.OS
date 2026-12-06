@@ -75,7 +75,7 @@ class CfgVehicles {
                             control = "ALiVE_ArsenalType";
                             typeName = "STRING";
                             defaultValue = """BIS""";
-                            expression = "_this setVariable ['arsenalType',_value];";
+                            expression = "_this setVariable ['arsenalType',_value,true];";
                             class Values
                             {
                                 class BIS { name = "$STR_ALIVE_ORBATCREATOR_ARSENAL_TYPE_BIS"; value = "BIS"; default = 1; };
