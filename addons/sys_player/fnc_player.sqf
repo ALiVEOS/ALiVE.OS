@@ -1010,6 +1010,17 @@ switch(_operation) do {
                 if (_quiet) exitWith {};
                 ["SYS_PLAYER - %1 LEFT WHILE %2: THE REJOIN PUTS THEM BACK %3", _name, ["DEAD OR DOWN", "DOWN (ACE)"] select _aceDown, ["DEAD, TO RESPAWN", "DOWN WHERE THEY LAY"] select _aceDown] call ALiVE_fnc_dump;
         };
+        case "rejoinDeath": {
+                // A player put back dead on rejoin (ALIVE_fnc_getPlayer, left while dead or down): killed here on the
+                // server, the only place the game takes the killer from setDamage, with the player as killer and
+                // instigator, so the debrief and the Killed handlers credit no one else (#1192)
+                // Only a player, and only from their own machine: what a client sends is checked here, not taken on
+                // trust, so no client can have the server kill someone else
+                _args params [["_unit", objNull, [objNull]]];
+                if (!isServer || {isNull _unit} || {!isPlayer _unit} || {!alive _unit}) exitWith {};
+                if (isRemoteExecuted && {remoteExecutedOwner != 2} && {owner _unit != remoteExecutedOwner}) exitWith {};
+                _unit setDamage [1, true, _unit, _unit];
+        };
         case "checkPlayer": {
                    // Check to see if the player joining has the same class as the one stored in memory
                 private ["_unit","_type","_trigger"];

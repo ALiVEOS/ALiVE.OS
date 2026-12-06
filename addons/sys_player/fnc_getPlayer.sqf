@@ -112,10 +112,17 @@ if (local _player) then {
             // ACE puts its unconscious state back through its own state machine: give it a moment
             sleep 2;
             if (!alive _player) exitWith {};
+            // whatever kills them now is their own doing (#1192): ACE, and mods that read ACE (KP Ranks), take the
+            // killer from ACE's last damage source, which otherwise names whoever last hurt them, or no one
+            _player setVariable ["ace_medical_lastDamageSource", _player, true];
+            _player setVariable ["ace_medical_lastInstigator", _player, true];
             if (_left == "down" && {_player getVariable ["ACE_isUnconscious", false]}) exitWith {
                 ["SYS_PLAYER - %1 left while down and is back down where they lay", name _player] call ALiVE_fnc_dump;
             };
-            _player setDamage 1;
+            // killed on the server: the game ignores a killer given to setDamage on a player's own machine, and with
+            // none it credited a team mate, so the debrief and KP Ranks blamed them for a teamkill. remoteExecCall, not
+            // BIS_fnc_MP: the server checks the caller's owner (remoteExecutedOwner) against the player's
+            [MOD(sys_player), "rejoinDeath", [_player]] remoteExecCall ["ALiVE_fnc_player", 2];
             ["SYS_PLAYER - %1 left while %2 and is back dead, to respawn", name _player, _left] call ALiVE_fnc_dump;
         };
     };
