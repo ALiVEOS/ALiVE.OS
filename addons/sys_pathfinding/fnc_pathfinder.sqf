@@ -1144,6 +1144,20 @@ switch (_operation) do {
                 _sectorIterations = _sectorIterations + 1;
                 _layer2 params ["_cameFromMapLayer2", "_costSoFarMapLayer2", "_frontierLayer2", "_pathLayer2", "_closestSubSector", "_itersSinceClosest"];
                 _layer2 set [5, _itersSinceClosest + 1];
+                // The coarse grid misses narrow rivers, so its route can cross one where no bridge is.
+                // Led on by it, the fine search stays stuck on the bank and gave up after 500 steps, and
+                // the group stopped short of its goal (Enoch). The first time that happens on a
+                // route the coarse guidance is dropped and the search heads straight for the goal for
+                // up to 4,000 more steps, room enough to find the way round to a bridge. A search already
+                // within one coarse cell of its goal is left as it was: a detour can't bring it nearer.
+                if (_itersSinceClosest > 500 && {!(_layer2 param [8, false])} && {_layer1 param [6, false]} && {((_layer2 select 4) select 0) > _sectorSize}) then {
+                    _layer2 set [8, true];
+                    (_layer1 select 3) resize 0;
+                    _layer1 set [5, -1];
+                    _itersSinceClosest = 0;
+                    _layer2 set [5, 0];
+                };
+                private _stepCap = [500, 4000] select (_layer2 param [8, false]);
                 private _pathLayer1 = _layer1 select 3;
                 private _currentSubSector = [_frontierLayer2, _costSoFarMapLayer2] call ALiVE_fnc_pathfinderPriorityPullFresh;
                 if (isNil "_currentSubSector") exitWith {
@@ -1218,7 +1232,7 @@ switch (_operation) do {
                     private _baseCostCanImprove = isNil "_knownCost" || {_currentCost + _moveCost * _rmFloor < _knownCost};
                     private _mustCheckTraversal =
                         _isGoalNeighbor
-                        || {_itersSinceClosest > 500};
+                        || {_itersSinceClosest > _stepCap};
                     if (
                         _mustCheckTraversal
                         || {_airsideCanDiscount}
@@ -1288,10 +1302,10 @@ switch (_operation) do {
                                 [_frontierLayer2, _distanceToGoal + _priority + _moveCost, _neighSubSector, _newCostSoFar] call ALiVE_fnc_pathfinderPriorityAdd;
                                 _cameFromMapLayer2 set [_neighborIndex, _currentSubSector];
                             };
-                            if (/*(_distanceToGoal > (_closestSubSector select 0)*4) ||*/ (_itersSinceClosest > 500)) exitwith {
+                            if (/*(_distanceToGoal > (_closestSubSector select 0)*4) ||*/ (_itersSinceClosest > _stepCap)) exitwith {
                                 // Unable to complete path to goal - spent too much time looking
                                 if (call _fnc_coarseRoute) then {breakTo "main"};
-                                _layer2 set [7, "500 steps without getting closer"]; // for the PATH_ONE_POINT event
+                                _layer2 set [7, format ["%1 steps without getting closer", _stepCap]]; // for the PATH_ONE_POINT event
                                 [_logic,"beginLayerPath", [2, _startSubSector, (_closestSubSector select 1),_cameFromMapLayer2, _pathLayer2, _subSectorSize, true]] call MAINCLASS;
                                 breakto "main";
                             };
