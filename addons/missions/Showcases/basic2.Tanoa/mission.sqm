@@ -5523,7 +5523,7 @@ class Mission
 			dataType="Logic";
 			class PositionInfo
 			{
-				position[]={2068.8269,12.95,3513.6094};
+				position[]={1995,11.04,3608};
 				angles[]={0,1.3668764,0};
 			};
 			id=47;
