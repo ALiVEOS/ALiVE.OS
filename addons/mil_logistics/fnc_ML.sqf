@@ -10159,18 +10159,70 @@ switch(_operation) do {
                             private _vehBoats = [];
                             private _keptVeh = [];
                             private _craft = _boatClasses param [count _boatClasses - 1, ""];
+                            // a craft made to carry vehicles (RaptorSKA on Discord, 5 Dec: the Expeditionary Forces LCC) takes a
+                            // vehicle group when its vehicle can be carried: the faction's own such craft first, else the side's,
+                            // the one carrying the most weight first. While the craft is real it carries the group's vehicle,
+                            // which drives off it at the beach (seaTransportTravel); a virtual one lands the group as before
+                            private _noBoats = missionNamespace getVariable ["ALiVE_PLACEMENT_VEHICLEBLACKLIST", []];
+                            private _isCarrier = { _x isKindOf "Ship" && {!(_x isKindOf "StaticShip")} && {!(_x isKindOf "Submarine")} && {isClass (configFile >> "CfgVehicles" >> _x >> "VehicleTransport" >> "Carrier")} };
+                            private _carriers = (([0, _eventFaction, "Ship"] call ALiVE_fnc_findVehicleType) - _noBoats) select _isCarrier;
+                            if (_carriers isEqualTo []) then {
+                                private _key = format ["ALiVE_ML_sideCarriers_%1", _side];
+                                _carriers = missionNamespace getVariable _key;
+                                if (isNil "_carriers") then {
+                                    private _sn = [_side] call ALIVE_fnc_sideTextToNumber;
+                                    _carriers = (("getNumber (_x >> 'scope') == 2 && {getNumber (_x >> 'side') == " + str _sn + "}" configClasses (configFile >> "CfgVehicles")) apply { configName _x }) select _isCarrier;
+                                    missionNamespace setVariable [_key, _carriers];
+                                };
+                                _carriers = _carriers - _noBoats;
+                            };
+                            _carriers = [_carriers, [], { getNumber (configFile >> "CfgVehicles" >> _x >> "VehicleTransport" >> "Carrier" >> "maxLoadMass") }, "DESCEND"] call BIS_fnc_sortBy;
+                            // the first vehicle in the group's config; "" for a compiled faction, whose groups aren't in CfgGroups
+                            private _fnc_vivClass = {
+                                private _v = "";
+                                private _pre = _eventFaction;
+                                if (!isNil "ALIVE_factionCustomMappings" && {_pre in (ALIVE_factionCustomMappings select 1)}) then {
+                                    private _m = [ALIVE_factionCustomMappings, _pre] call ALIVE_fnc_hashGet;
+                                    _pre = if ([_m, "CompiledFaction", false] call ALIVE_fnc_hashGet) then { "" } else { [_m, "GroupFactionName", _pre] call ALIVE_fnc_hashGet };
+                                };
+                                if (_pre != "") then {
+                                    private _cfg = [_pre, _this] call ALIVE_fnc_configGetGroup;
+                                    if (_cfg isEqualType configNull && {!isNull _cfg}) then {
+                                        for "_i" from 0 to (count _cfg - 1) do {
+                                            private _c = _cfg select _i;
+                                            if (_v == "" && {isClass _c}) then {
+                                                private _k = getText (_c >> "vehicle");
+                                                if !(_k isKindOf "Man") then { _v = _k };
+                                            };
+                                        };
+                                    };
+                                };
+                                _v
+                            };
                             {
-                                private _spot = if (_craft == "") then { [] } else { [_logic, "findNavigableWater", [_seaFrom, 600, _spots, 35, 15]] call MAINCLASS };
+                                private _vivClass = if (_carriers isEqualTo []) then { "" } else { _x call _fnc_vivClass };
+                                // only a vehicle whose config says it can't be carried is turned away here: most leave the entry
+                                // out (a Hunter fits a Blackfish), and the game's own check decides at the craft once both are made
+                                if (_vivClass != "" && {private _cb = configFile >> "CfgVehicles" >> _vivClass >> "VehicleTransport" >> "Cargo" >> "canBeTransported"; isNumber _cb && {getNumber _cb == 0}}) then { _vivClass = "" };
+                                private _vehCraft = if (_vivClass == "") then { _craft } else { _carriers select 0 };
+                                if (_vivClass != "") then {
+                                    ["ML - SHIP: vehicle group %1 goes in a %2, which can carry its %3", _x, _vehCraft, _vivClass] call ALiVE_fnc_dump;
+                                } else {
+                                    if (_carriers isNotEqualTo []) then {
+                                        ["ML - SHIP: vehicle group %1 can't go in a craft that carries vehicles (%2): its vehicle %3 can't be carried", _x, _carriers select 0, _x call _fnc_vivClass] call ALiVE_fnc_dump;
+                                    };
+                                };
+                                private _spot = if (_vehCraft == "") then { [] } else { [_logic, "findNavigableWater", [_seaFrom, 600, _spots, 35, 15]] call MAINCLASS };
                                 if (_spot isEqualTo []) then {
                                     ["ML - SHIP: no open water for the craft of vehicle group %1; it stays aboard", _x] call ALiVE_fnc_dump;
                                     _groupCount = _groupCount - 1;
                                     _totalCount = _totalCount - 1;
                                 } else {
                                     _spots pushBack _spot;
-                                    private _boat = [_craft, _side, _eventFaction, "CAPTAIN", _spot, _seaFrom getDir _seaShore, false, _eventFaction, true, true] call ALIVE_fnc_createProfilesCrewedVehicle; [_boat] call _fnc_spawnHook;
+                                    private _boat = [_vehCraft, _side, _eventFaction, "CAPTAIN", _spot, _seaFrom getDir _seaShore, false, _eventFaction, true, true] call ALIVE_fnc_createProfilesCrewedVehicle; [_boat] call _fnc_spawnHook;
                                     _transportProfiles pushBack (_boat select 0 select 2 select 4);
                                     _transportVehicleProfiles pushBack (_boat select 1 select 2 select 4);
-                                    _vehBoats pushBack [_boat select 0 select 2 select 4, _x];
+                                    _vehBoats pushBack [_boat select 0 select 2 select 4, _x, _vivClass];
                                     _keptVeh pushBack _x;
                                     call _fnc_addStop;
                                 };
@@ -11152,6 +11204,33 @@ switch(_operation) do {
                     private _obj = _veh select 2 select 10;
                     private _live = (_veh select 2 select 1) && {_obj isEqualType objNull} && {!isNull _obj};
                     private _pos = if (_live) then { getPosASL _obj } else { _veh select 2 select 2 };
+                    // a craft that can carry its group's vehicle has it aboard while it is real: made and loaded where the craft
+                    // is local, and deleted with the craft if the craft goes virtual. Entry: [crew, group, vehicle class,
+                    // unload stage, unload time, where the vehicle drove off, its heading]
+                    private _vivClass = if (_vi < 0) then { "" } else { (_vehGroups select _vi) param [2, ""] };
+                    if (_vg != "" && {_vivClass != ""} && {_live} && {isNil {_obj getVariable "ALiVE_ML_vivTried"}}) then {
+                        _obj setVariable ["ALiVE_ML_vivTried", true];
+                        [[_obj, _vivClass], {
+                            params ["_b", "_c"];
+                            private _v = createVehicle [_c, (getPosATL _b) vectorAdd [0, 0, 300], [], 0, "CAN_COLLIDE"];
+                            _v lock 2;
+                            if ((_b canVehicleCargo _v) select 0 && {_b setVehicleCargo _v}) then {
+                                _b setVariable ["ALiVE_ML_vivVeh", _v, true];
+                                _b addEventHandler ["Deleted", { params ["_b"]; private _v = _b getVariable ["ALiVE_ML_vivVeh", objNull]; if (!isNull _v) then { deleteVehicle _v } }];
+                            } else {
+                                deleteVehicle _v;
+                                _b setVariable ["ALiVE_ML_vivVeh", objNull, true];
+                            };
+                        }] remoteExecCall ["call", _obj];
+                    };
+                    if (_vg != "" && {_vivClass != ""} && {_live} && {!isNil {_obj getVariable "ALiVE_ML_vivVeh"}} && {isNil {_obj getVariable "ALiVE_ML_vivSaid"}}) then {
+                        _obj setVariable ["ALiVE_ML_vivSaid", true];
+                        if (isNull (_obj getVariable ["ALiVE_ML_vivVeh", objNull])) then {
+                            ["ML - SHIP: a %1 couldn't take the %2 of vehicle group %3 aboard; the group is made on the beach when it lands", typeOf _obj, _vivClass, _vg] call ALiVE_fnc_dump;
+                        } else {
+                            ["ML - SHIP: a %1 carries the %2 of vehicle group %3, %4 m from the beach", typeOf _obj, _vivClass, _vg, round (_pos distance2D _shore)] call ALiVE_fnc_dump;
+                        };
+                    };
                     // the men aboard a real boat stay aboard under fire until it lands them: left to the game they got
                     // out at sea when shot at, and the craft dropped its ramp for them 300-1000 m out (Utah Beach, 4 Dec)
                     if (_live && {!(_obj getVariable ["ALiVE_ML_holdCargo", false])}) then {
@@ -11272,6 +11351,29 @@ switch(_operation) do {
                             };
                         };
                     };
+                    // a craft with the vehicle aboard lets it drive off first, then the group is made where it stands
+                    if (_due && {_vg != ""} && {_live}) then {
+                        private _entry = _vehGroups select _vi;
+                        private _cv = _obj getVariable ["ALiVE_ML_vivVeh", objNull];
+                        if (!isNull _cv && {alive _cv}) then {
+                            if ((_entry param [3, 0]) == 0) then {
+                                _entry set [3, 1];
+                                _entry set [4, time];
+                                [[_obj], { params ["_b"]; _b setVehicleCargo objNull }] remoteExecCall ["call", _obj];
+                                _due = false;
+                            } else {
+                                if (isNull (isVehicleCargo _cv) || {time - (_entry param [4, time]) > 30}) then {
+                                    private _at = getPosATL _cv;
+                                    if !(surfaceIsWater _at) then { _entry set [5, [_at select 0, _at select 1, 0]]; _entry set [6, getDir _cv] };
+                                    ["ML - SHIP: the %1 of vehicle group %2 drove off its craft at %3 (%4 m from the beach, %5)", _vivClass, _vg, mapGridPosition _at, round (_at distance2D _shore), ["on land", "in the water"] select (surfaceIsWater _at)] call ALiVE_fnc_dump;
+                                    _obj setVariable ["ALiVE_ML_vivVeh", objNull, true];
+                                    deleteVehicle _cv;
+                                } else {
+                                    _due = false;
+                                };
+                            };
+                        };
+                    };
                     if (_due) then {
                         if (_live && {!_grounded} && {_bow >= 2}) then {
                             ["ML - SHIP: a boat (%1) still had %2 m of water at its bow after 15 minutes; its men land where it is, %3 m from the beach", _x, _bow toFixed 1, round (_pos distance2D _shore)] call ALiVE_fnc_dump;
@@ -11286,7 +11388,9 @@ switch(_operation) do {
                             private _land = _myStop param [2, []];
                             if (count _land < 2 || {surfaceIsWater _land}) then { _land = +_shore };
                             private _dest = _eventData select 0;
-                            private _made = [_vg, _land, _land getDir _dest, false, _eventFaction, true, false, "STEALTH"] + (call _fnc_hookArgs) call ALIVE_fnc_createProfilesFromGroupConfig; { [_x, "busyReason", "logistics"] call ALIVE_fnc_hashSet } forEach _made;
+                            private _offAt = (_vehGroups select _vi) param [5, []];
+                            if (count _offAt > 1) then { _land = _offAt };
+                            private _made = [_vg, _land, (_vehGroups select _vi) param [6, _land getDir _dest], false, _eventFaction, true, false, "STEALTH"] + (call _fnc_hookArgs) call ALIVE_fnc_createProfilesFromGroupConfig; { [_x, "busyReason", "logistics"] call ALIVE_fnc_hashSet } forEach _made;
                             private _ids = _made apply { _x select 2 select 4 };
                             {
                                 if ((_x select 2 select 5) == "entity") then {
