@@ -8,7 +8,7 @@ class EditorData
 	toggles=1;
 	class ItemIDProvider
 	{
-		nextID=101;
+		nextID=106;
 	};
 	class MarkerIDProvider
 	{
@@ -53,7 +53,10 @@ addons[]=
 	"alive_sup_ground",
 	"A3_Static_F_Mortar_01",
 	"A3_Structures_F_Mil_Cargo",
-	"A3_Structures_F_Civ_Camping"
+	"A3_Structures_F_Civ_Camping",
+	"alive_mil_ato",
+	"alive_mil_ied",
+	"alive_sys_craters"
 };
 class AddonsMetaData
 {
@@ -232,7 +235,7 @@ class Mission
 	};
 	class Entities
 	{
-		items=59;
+		items=64;
 		class Item0
 		{
 			dataType="Marker";
@@ -703,7 +706,26 @@ class Mission
 						};
 					};
 				};
-				nAttributes=8;
+				class Attribute8
+				{
+					property="ALiVE_sys_profile_killBoxMarkers";
+					expression="_this setVariable ['killBoxMarkers', _value, true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"BOOL"
+								};
+							};
+							value=1;
+						};
+					};
+				};
+				nAttributes=9;
 			};
 		};
 		class Item9
@@ -11673,7 +11695,26 @@ class Mission
 						};
 					};
 				};
-				nAttributes=9;
+				class Attribute9
+				{
+					property="ALiVE_amb_civ_population_enableInteraction";
+					expression="_this setVariable ['enableInteraction',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"STRING"
+								};
+							};
+							value="true";
+						};
+					};
+				};
+				nAttributes=10;
 			};
 		};
 		class Item50
@@ -12634,16 +12675,234 @@ class Mission
 			id=100;
 			type="ALiVE_sup_ground";
 		};
+		class Item59
+		{
+			dataType="Logic";
+			class PositionInfo
+			{
+				position[]={1950,5,5650};
+			};
+			id=101;
+			type="ALiVE_mil_ato";
+			class CustomAttributes
+			{
+				class Attribute0
+				{
+					property="ALiVE_mil_ato_faction";
+					expression="_this setVariable ['faction', _value];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"STRING"
+								};
+							};
+							value="BLU_F";
+						};
+					};
+				};
+				class Attribute1
+				{
+					property="ALiVE_mil_ato_placeAir";
+					expression="_this setVariable ['placeAir',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"STRING"
+								};
+							};
+							value="true";
+						};
+					};
+				};
+				class Attribute2
+				{
+					property="ALiVE_mil_ato_createHQ";
+					expression="_this setVariable ['createHQ',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"STRING"
+								};
+							};
+							value="true";
+						};
+					};
+				};
+				class Attribute3
+				{
+					property="ALiVE_mil_ato_generateTasks";
+					expression="_this setVariable ['generateTasks',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"STRING"
+								};
+							};
+							value="true";
+						};
+					};
+				};
+				nAttributes=4;
+			};
+		};
+		class Item60
+		{
+			dataType="Logic";
+			class PositionInfo
+			{
+				position[]={6400,7.8,5430};
+			};
+			id=102;
+			type="ALiVE_sup_logistics_hub";
+			class CustomAttributes
+			{
+				class Attribute0
+				{
+					property="ALiVE_sup_logistics_hub_hub_side";
+					expression="_this setVariable ['hub_side',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"STRING"
+								};
+							};
+							value="WEST";
+						};
+					};
+				};
+				nAttributes=1;
+			};
+		};
+		class Item61
+		{
+			dataType="Logic";
+			class PositionInfo
+			{
+				position[]={6410,7.8,5430};
+			};
+			id=103;
+			type="ALiVE_sup_rally";
+			class CustomAttributes
+			{
+				class Attribute0
+				{
+					property="ALiVE_sup_rally_leaderRally";
+					expression="_this setVariable ['leaderRally',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"STRING"
+								};
+							};
+							value="GROUP";
+						};
+					};
+				};
+				nAttributes=1;
+			};
+		};
+		class Item62
+		{
+			dataType="Logic";
+			class PositionInfo
+			{
+				position[]={400,0,6800};
+			};
+			id=104;
+			type="ALiVE_mil_ied";
+			class CustomAttributes
+			{
+				class Attribute0
+				{
+					property="ALiVE_mil_ied_IED_Threat";
+					expression="_this setVariable ['IED_Threat',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"SCALAR"
+								};
+							};
+							value=100;
+						};
+					};
+				};
+				class Attribute1
+				{
+					property="ALiVE_mil_ied_VB_IED_Threat";
+					expression="_this setVariable ['VB_IED_Threat',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"SCALAR"
+								};
+							};
+							value=10;
+						};
+					};
+				};
+				nAttributes=2;
+			};
+		};
+		class Item63
+		{
+			dataType="Logic";
+			class PositionInfo
+			{
+				position[]={500,0,6800};
+			};
+			id=105;
+			type="ALiVE_sys_craters";
+		};
 	};
 	class Connections
 	{
 		class LinkIDProvider
 		{
-			nextID=69;
+			nextID=74;
 		};
 		class Links
 		{
-			items=69;
+			items=74;
 			class Item0
 			{
 				linkID=0;
@@ -13329,6 +13588,56 @@ class Mission
 				linkID=68;
 				item0=100;
 				item1=69;
+				class CustomData
+				{
+					type="Sync";
+				};
+			};
+			class Item69
+			{
+				linkID=69;
+				item0=101;
+				item1=50;
+				class CustomData
+				{
+					type="Sync";
+				};
+			};
+			class Item70
+			{
+				linkID=70;
+				item0=102;
+				item1=68;
+				class CustomData
+				{
+					type="Sync";
+				};
+			};
+			class Item71
+			{
+				linkID=71;
+				item0=102;
+				item1=54;
+				class CustomData
+				{
+					type="Sync";
+				};
+			};
+			class Item72
+			{
+				linkID=72;
+				item0=102;
+				item1=44;
+				class CustomData
+				{
+					type="Sync";
+				};
+			};
+			class Item73
+			{
+				linkID=73;
+				item0=103;
+				item1=45;
 				class CustomData
 				{
 					type="Sync";
