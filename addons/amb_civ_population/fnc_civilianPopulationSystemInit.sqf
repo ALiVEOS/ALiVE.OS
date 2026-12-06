@@ -289,6 +289,11 @@ if(isServer) then {
                                        && {(format ["%1", _logic getVariable ["enableInteraction", "false"]]) == "true"};
     private _civTasksChance          = ((parseNumber format ["%1", _logic getVariable ["civTasksChance", "50"]]) max 0) min 100;
     private _civTasksCooldown        = (parseNumber format ["%1", _logic getVariable ["civTasksCooldown", "1800"]]) max 0;
+    // Who hears a town task's radio lines and gets its Briefing entry: the whole side, the asking player's group, or
+    // the side's players within a range of the town.
+    private _civTasksAudience        = format ["%1", _logic getVariable ["civTasksAudience", "side"]];
+    if !(_civTasksAudience in ["side", "group", "near"]) then { _civTasksAudience = "side" };
+    private _civTasksAudienceRange   = (parseNumber format ["%1", _logic getVariable ["civTasksAudienceRange", "1000"]]) max 100;
 
     private _advciv_vehicleEscape       = (_logic getVariable ["advciv_vehicleEscape",       "true"])  isEqualTo "true";
     private _advciv_vehicleEscapeChance = parseNumber (_logic getVariable ["advciv_vehicleEscapeChance", "0.3"]);
@@ -357,6 +362,8 @@ if(isServer) then {
     ALiVE_amb_civ_population_CivTasksEnabled = _civTasksEnabled; publicVariable "ALiVE_amb_civ_population_CivTasksEnabled";
     ALiVE_amb_civ_population_CivTasksChance = _civTasksChance; publicVariable "ALiVE_amb_civ_population_CivTasksChance";
     ALiVE_amb_civ_population_CivTasksCooldown = _civTasksCooldown; publicVariable "ALiVE_amb_civ_population_CivTasksCooldown";
+    ALiVE_amb_civ_population_CivTasksAudience = _civTasksAudience;
+    ALiVE_amb_civ_population_CivTasksAudienceRange = _civTasksAudienceRange;
 
     ALiVE_advciv_vehicleEscape       = _advciv_vehicleEscape;       publicVariable "ALiVE_advciv_vehicleEscape";
     ALiVE_advciv_vehicleEscapeChance = _advciv_vehicleEscapeChance; publicVariable "ALiVE_advciv_vehicleEscapeChance";

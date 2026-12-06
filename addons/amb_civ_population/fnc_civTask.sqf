@@ -9,15 +9,17 @@ Town tasks: a civilian asks the players' side to bring something to the town, an
 when no elder can be reached) takes it in.
 
 The dialog's Town task button asks for one when the town has none for the player's side, and reports it done when it
-has one. One open task per town and side; the server holds them all, for this session only. Each task is told to the
-side in one radio line from HQ, which the Radio Log page keeps for players who join or respawn later. The tasks
-themselves are in CfgALiVECivilianTasks (addon, or the mission's own).
+has one. One open task per town and side; the server holds them all, for this session only. Each task is told in a
+radio line from HQ and an entry on the map's Briefing page, to the players the Town Tasks setting picks: the whole side
+(whose Radio Log page also keeps the line for players who join or respawn later), the asking player's group, or the
+side's players near the town. The tasks themselves are in CfgALiVECivilianTasks (addon, or the mission's own).
 
 Three kinds of task:
 deliver - bring the items, the town is pleased
 repair - a town with a standing well asks for toolkits to mend it; a damaged well is mended at the hand-in
 build - a town with no standing well asks for toolkits to dig one; the hand-in places a well in a clear spot in town
-        (away from roads, buildings, water and military objectives), one per town
+        (away from roads, buildings, water and military objectives), one per town. With ACE, a well the side has built
+        in town with Fortify does instead: the mission's Fortify list needs a well class for that.
 
 A mission that limits remoteExec with CfgRemoteExec must allow ALiVE_fnc_civTask, and ALIVE_fnc_radioBroadcast as
 it already must.
@@ -35,9 +37,14 @@ state - [cluster ID, side text] -> the open task's class, or [] when there is no
 wells - [centre, radius] -> on the server: [standing wells, wells that are down] in that circle, placed or on the map
 buildSpot - [centre, radius, class] -> on the server: [position, direction, envelope] for a new well in town, or []
 talk - [player, civilian] -> from the dialog: the server offers a task or takes it in, and answers the player
-create - [cluster ID, side text, civilian, class] -> on the server: the class offered, or "" (civilian and class optional)
+create - [cluster ID, side text, civilian, class, player] -> on the server: the class offered, or a STR_ key saying why
+         not (civilian, class and player optional; the player is who asked, for the Town Tasks audience)
 handin - [cluster ID, side text, civilian, player] -> on the server: "done", "notask", "elder", "nobox" or "gone"
 tick - [] -> on the server: lapses tasks past their time
+audience - [side text, town centre, [asking player, their group], units] -> on the server: who hears a task's lines, by
+         the Town Tasks setting, from the units given (all players when left out)
+fortify - [unit, side, object] -> on the server, from ACE Fortify: a well built with it is marked with the side's name
+diary - [town, line] -> on the player's machine: the line goes on the Briefing page
 notify - [key, format arguments, civilian, state] -> on the player's machine: the side panel, and the open dialog's
          button follows
 
@@ -81,6 +88,25 @@ private _fnc_text = {
     if ((_s find "$") == 0) then { localize (_s select [1]) } else { _s }
 };
 
+// A task's radio line and Briefing entry, to the players the Town Tasks setting picks. The whole side hears it as
+// before, kept on the side's Radio Log; a group or the players near the town hear it alone, so it stays off the
+// side's log. The server log names who it went to.
+private _fnc_tell = {
+    params ["_sideText", "_line", "_town", "_centre", ["_asker", []]];
+    private _mode = missionNamespace getVariable ["ALiVE_amb_civ_population_CivTasksAudience", "side"];
+    // the players; a test script may name stand-in units instead
+    private _to = ["audience", [_sideText, _centre, _asker, missionNamespace getVariable [QGVAR(civTaskAudiencePool), allPlayers]]] call ALiVE_fnc_civTask;
+    private _sideObj = [_sideText] call ALIVE_fnc_sideTextToObject;
+    if (_mode == "side") then {
+        [_sideText, [objNull, _line, "side", _sideObj, false, false, false, true, "HQ"]] call ALIVE_fnc_radioBroadcastToSide;
+    } else {
+        private _msg = [objNull, _line, "side", _sideObj, false, false, false, true, "HQ", false, false, false, ""];
+        { if (local _x) then { _msg call ALIVE_fnc_radioBroadcast } else { _msg remoteExec ["ALIVE_fnc_radioBroadcast", _x] } } forEach _to;
+    };
+    { ["diary", [_town, _line]] remoteExecCall ["ALiVE_fnc_civTask", _x] } forEach _to;
+    ["ALiVE Civilian Population - town task line for %1 in %2 (%3): %4 unit(s) %5", _sideText, _town, _mode, count _to, _to apply { [str _x, owner _x] }] call ALiVE_fnc_dump;
+};
+
 switch (_operation) do {
 
     case "init": {
@@ -92,6 +118,15 @@ switch (_operation) do {
         GVAR(civTaskRolls) = createHashMap;      // "agent|SIDE" -> [offers, serverTime it ends]
         private _types = ["types"] call ALiVE_fnc_civTask;
         ["ALiVE Civilian Population - town tasks on: %1 task(s) %2", count _types, keys _types] call ALiVE_fnc_dump;
+        // ACE Fortify tells every machine when something is built; a well built with it can stand for a Build a well task
+        if (isClass (configFile >> "CfgPatches" >> "acex_fortify")) then {
+            ["acex_fortify_objectPlaced", {
+                if (!isServer) exitWith {};
+                // the event may arrive by remote execution from the builder's machine; this call is the server's own
+                private _civTaskFromTalk = true;
+                ["fortify", _this] call ALiVE_fnc_civTask;
+            }] call CBA_fnc_addEventHandler;
+        };
         [] spawn {
             while {true} do {
                 sleep CIVTASK_TICK;
@@ -266,7 +301,7 @@ switch (_operation) do {
         if (_clusterID == "") exitWith { ["STR_ALIVE_CIV_TASK_NOTOWN"] call _reply };
 
         if ((["state", [_clusterID, _sideText]] call ALiVE_fnc_civTask) isEqualTo []) then {
-            private _class = ["create", [_clusterID, _sideText, _civ]] call ALiVE_fnc_civTask;
+            private _class = ["create", [_clusterID, _sideText, _civ, "", _player]] call ALiVE_fnc_civTask;
             if (_class isEqualType "" && {(_class find "STR_") == 0}) exitWith { [_class] call _reply };
             private _entry = (["types"] call ALiVE_fnc_civTask) get _class;
             private _open = GVAR(civTaskOpen) get (format ["%1|%2", _clusterID, _sideText]);
@@ -283,7 +318,7 @@ switch (_operation) do {
         // An offer. From "talk" it is gated on the civilian; a server script may name the town, the side and the class.
         // Returns the class, or a STR_ key saying why not.
         if (CIVTASK_REFUSE_REMOTE) exitWith {};
-        _arguments params [["_clusterID", "", [""]], ["_sideText", "", [""]], ["_civ", objNull, [objNull]], ["_class", "", [""]]];
+        _arguments params [["_clusterID", "", [""]], ["_sideText", "", [""]], ["_civ", objNull, [objNull]], ["_class", "", [""]], ["_player", objNull, [objNull]]];
         _result = "STR_ALIVE_CIV_TASK_NONE";
         if (isNil QGVAR(civTaskOpen) || {_clusterID == ""}) exitWith {};
         if !(_sideText in ["EAST", "WEST", "GUER"]) exitWith {};
@@ -378,13 +413,15 @@ switch (_operation) do {
             _byDamage sort false;
             _target = (_byDamage select 0) select 1;
         };
-        GVAR(civTaskOpen) set [_key, [_class, [0, serverTime + _limit] select (_limit > 0), _centre, _town, _target, _spot]];
+        // Who asked, and their group, for the Town Tasks audience
+        private _asker = [_player, group _player];
+        GVAR(civTaskOpen) set [_key, [_class, [0, serverTime + _limit] select (_limit > 0), _centre, _town, _target, _spot, _asker]];
 
         // Who to tell, by role only: no person's name is kept.
         private _wanted = if (missionNamespace getVariable [QGVAR(ROLES_DISABLED), true]) then {""} else {(missionNamespace getVariable [QGVAR(ROLES), []]) param [0, ""]};
         private _who = localize (["STR_ALIVE_CIV_TASK_WHO_ANYONE", format ["STR_ALIVE_CIV_TASK_WHO_%1", toUpper _wanted]] select (_wanted in ["townelder", "major"]));
         private _line = format [localize (["STR_ALIVE_CIV_TASK_RADIO_OFFER", format ["STR_ALIVE_CIV_TASK_RADIO_OFFER_%1", toUpper (_entry select 8)]] select ((_entry select 8) != "deliver")), _town, mapGridPosition _centre, [_entry select 0] call _fnc_text, _entry select 3, _who];
-        [_sideText, [objNull, _line, "side", [_sideText] call ALIVE_fnc_sideTextToObject, false, false, false, true, "HQ"]] call ALIVE_fnc_radioBroadcastToSide;
+        [_sideText, _line, _town, _centre, _asker] call _fnc_tell;
         _result = _class;
     };
 
@@ -470,14 +507,21 @@ switch (_operation) do {
         // a road is near or the town has a well by now, the items are still taken, at half the pay.
         if (_kind == "build") then {
             private _radius = if (isNil "_cluster") then {150} else {([_cluster, "size", 150] call ALIVE_fnc_hashGet) max 100};
+            // A well this side has built in town with ACE Fortify is the one they asked for: nothing more is placed
+            private _own = ((["wells", [_centre, _radius]] call ALiVE_fnc_civTask) select 0) select { (_x getVariable ["ALiVE_civTaskFortify", ""]) == _sideText };
             // The spot was found when the task was offered: it must still be clear, and the town still without a well
-            private _spot = _open param [5, []];
+            private _spot = [_open param [5, []], []] select (_own isNotEqualTo []);
             if (_spot isNotEqualTo []) then {
                 _spot params ["_sp", "_sd", "_env"];
                 private _blocked = (((nearestObjects [_sp, ["Static", "LandVehicle", "Air", "Ship", "ReammoBox_F"], _env / 2, true]) select { !(_x isKindOf "Man") }) isNotEqualTo [])
                     || {(_sp nearRoads CIVTASK_BUILD_ROAD_GAP) isNotEqualTo []}
                     || {(((["wells", [_centre, _radius]] call ALiVE_fnc_civTask) select 0) isNotEqualTo [])};
                 if (_blocked) then { _spot = [] };
+            };
+            if (_own isNotEqualTo []) exitWith {
+                (_own select 0) setVariable ["ALiVE_civTaskBuilt", true, true];
+                _doneLine = "STR_ALIVE_CIV_TASK_RADIO_DONE_BUILD";
+                _thanks = "STR_ALIVE_CIV_TASK_THANKS_BUILD";
             };
             if (_spot isEqualTo []) then {
                 _reward = ceil (_reward / 2);
@@ -535,7 +579,7 @@ switch (_operation) do {
 
         private _cooldown = missionNamespace getVariable ["ALiVE_amb_civ_population_CivTasksCooldown", 1800];
         GVAR(civTaskCooldown) set [_key, serverTime + (_cooldown max 0)];
-        [_sideText, [objNull, format [localize _doneLine, _town], "side", [_sideText] call ALIVE_fnc_sideTextToObject, false, false, false, true, "HQ"]] call ALIVE_fnc_radioBroadcastToSide;
+        [_sideText, format [localize _doneLine, _town], _town, _centre, _open param [6, []]] call _fnc_tell;
         if (!isNil "ALIVE_civilianPopulationSystem" && {[ALIVE_civilianPopulationSystem, "debug", false] call ALiVE_fnc_hashGet}) then {
             ["ALiVE Civilian Population - town task %1 done in %2 (%3) for %4: hostility -%5, agents calmed by %6", _class, _town, _clusterID, _sideText, _reward, _drop] call ALiVE_fnc_dump;
         };
@@ -549,10 +593,51 @@ switch (_operation) do {
         {
             private _open = GVAR(civTaskOpen) deleteAt _x;
             private _sideText = (_x splitString "|") select 1;
-            [_sideText, [objNull, format [localize "STR_ALIVE_CIV_TASK_RADIO_LAPSED", _open select 3], "side", [_sideText] call ALIVE_fnc_sideTextToObject, false, false, false, true, "HQ"]] call ALIVE_fnc_radioBroadcastToSide;
+            [_sideText, format [localize "STR_ALIVE_CIV_TASK_RADIO_LAPSED", _open select 3], _open select 3, _open select 2, _open param [6, []]] call _fnc_tell;
         } forEach _lapsed;
         // Rolls past their time are forgotten.
         { if ((_y select 1) < serverTime) then { GVAR(civTaskRolls) deleteAt _x } } forEach +GVAR(civTaskRolls);
+    };
+
+    case "audience": {
+        if (CIVTASK_REFUSE_REMOTE) exitWith {};
+        _arguments params [["_sideText", "", [""]], ["_centre", [0,0,0], [[]]], ["_asker", [], [[]]], ["_units", allPlayers, [[]]]];
+        _asker params [["_unit", objNull, [objNull]], ["_group", grpNull, [grpNull]]];
+        private _sideObj = [_sideText] call ALIVE_fnc_sideTextToObject;
+        private _pool = _units select { side group _x == _sideObj };
+        _result = switch (missionNamespace getVariable ["ALiVE_amb_civ_population_CivTasksAudience", "side"]) do {
+            case "group": {
+                // The asker's group now; after they died or left the game, the group they asked from. None left: the side.
+                private _g = [_group, group _unit] select (!isNull _unit && {alive _unit});
+                private _l = _pool select { group _x == _g };
+                [_l, _pool] select (isNull _g || {_l isEqualTo []})
+            };
+            case "near": {
+                private _range = missionNamespace getVariable ["ALiVE_amb_civ_population_CivTasksAudienceRange", 1000];
+                _pool select { (_x distance2D _centre) <= _range }
+            };
+            default { _pool };
+        };
+    };
+
+    case "fortify": {
+        if (CIVTASK_REFUSE_REMOTE) exitWith {};
+        _arguments params [["_unit", objNull], ["_side", sideUnknown], ["_object", objNull]];
+        if (isNull _object || {!(_side isEqualType west)}) exitWith {};
+        ["types"] call ALiVE_fnc_civTask;
+        (missionNamespace getVariable [QGVAR(civTaskWellMatch), [[], []]]) params ["_classes", "_models"];
+        private _m = toLower ((getModelInfo _object) select 1);
+        if (((toLower typeOf _object) in _classes) || {_m != "" && {(_models findIf { (_m find _x) > -1 }) > -1}}) then {
+            _object setVariable ["ALiVE_civTaskFortify", str _side, true];
+        };
+    };
+
+    case "diary": {
+        // Sent by the server only
+        if (isRemoteExecuted && {remoteExecutedOwner != 2}) exitWith {};
+        _arguments params [["_town", "", [""]], ["_line", "", [""]]];
+        if (!hasInterface || {isNull player} || {_line == ""}) exitWith {};
+        player createDiaryRecord ["Diary", [format [localize "STR_ALIVE_CIV_TASK_DIARY_TITLE", _town], _line]];
     };
 
     case "notify": {

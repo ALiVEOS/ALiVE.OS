@@ -1416,6 +1416,86 @@
     <Chinesesimp>城镇在任务完成后要等多久才会再提出新任务，以秒计。默认：1800（30 分钟）。</Chinesesimp>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_CIV_TASK_AUDIENCE">
+    <English>Who Hears Town Tasks:</English>
+    <French>Qui entend les tâches :</French>
+    <Portuguese>Quem ouve as tarefas:</Portuguese>
+    <Russian>Кто слышит задания:</Russian>
+    <Spanish>Quién oye las tareas:</Spanish>
+    <Chinese>誰會收到城鎮任務：</Chinese>
+    <Chinesesimp>谁会收到城镇任务：</Chinesesimp>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_CIV_TASK_AUDIENCE_COMMENT">
+    <English>Which players hear a town task on the radio and get it on the map's Briefing page. Whole side: everyone on the side, as before. Asking player's group: only the group of the player who asked. Players near the town: the side's players within the range below. Default: Whole side.</English>
+    <French>Quels joueurs entendent une tâche de village à la radio et la trouvent dans la page Briefing de la carte. Tout le camp : tout le monde dans le camp, comme avant. Groupe du demandeur : seulement le groupe du joueur qui a demandé. Joueurs près du village : les joueurs du camp à la distance ci-dessous. Par défaut : Tout le camp.</French>
+    <Portuguese>Quais jogadores ouvem uma tarefa da cidade no rádio e a recebem na página Briefing do mapa. Lado inteiro: todos do lado, como antes. Grupo de quem pediu: só o grupo do jogador que pediu. Jogadores perto da cidade: os jogadores do lado dentro da distância abaixo. Padrão: Lado inteiro.</Portuguese>
+    <Russian>Какие игроки слышат задание поселения по радио и видят его на странице Briefing карты. Вся сторона: все игроки стороны, как раньше. Группа спросившего: только группа игрока, который спросил. Игроки рядом с поселением: игроки стороны в пределах расстояния ниже. По умолчанию: Вся сторона.</Russian>
+    <Spanish>Qué jugadores oyen una tarea del pueblo por radio y la reciben en la página Briefing del mapa. Todo el bando: todos los del bando, como antes. Grupo de quien preguntó: solo el grupo del jugador que preguntó. Jugadores cerca del pueblo: los jugadores del bando dentro de la distancia de abajo. Por defecto: Todo el bando.</Spanish>
+    <Chinese>哪些玩家會在無線電聽到城鎮任務，並在地圖的 Briefing 頁面看到它。整個陣營：陣營中所有人，與以前一樣。提問玩家的小隊：只有提問玩家所在的小隊。城鎮附近的玩家：陣營中在下方距離內的玩家。預設：整個陣營。</Chinese>
+    <Chinesesimp>哪些玩家会在无线电听到城镇任务，并在地图的 Briefing 页面看到它。整个阵营：阵营中所有人，与以前一样。提问玩家的小队：只有提问玩家所在的小队。城镇附近的玩家：阵营中在下方距离内的玩家。默认：整个阵营。</Chinesesimp>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_CIV_TASK_AUDIENCE_SIDE">
+    <English>Whole side</English>
+    <French>Tout le camp</French>
+    <Portuguese>Lado inteiro</Portuguese>
+    <Russian>Вся сторона</Russian>
+    <Spanish>Todo el bando</Spanish>
+    <Chinese>整個陣營</Chinese>
+    <Chinesesimp>整个阵营</Chinesesimp>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_CIV_TASK_AUDIENCE_GROUP">
+    <English>Asking player's group</English>
+    <French>Groupe du demandeur</French>
+    <Portuguese>Grupo de quem pediu</Portuguese>
+    <Russian>Группа спросившего</Russian>
+    <Spanish>Grupo de quien preguntó</Spanish>
+    <Chinese>提問玩家的小隊</Chinese>
+    <Chinesesimp>提问玩家的小队</Chinesesimp>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_CIV_TASK_AUDIENCE_NEAR">
+    <English>Players near the town</English>
+    <French>Joueurs près du village</French>
+    <Portuguese>Jogadores perto da cidade</Portuguese>
+    <Russian>Игроки рядом с поселением</Russian>
+    <Spanish>Jugadores cerca del pueblo</Spanish>
+    <Chinese>城鎮附近的玩家</Chinese>
+    <Chinesesimp>城镇附近的玩家</Chinesesimp>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_CIV_TASK_AUDIENCE_RANGE">
+    <English>Town Task Range (m):</English>
+    <French>Distance des tâches (m) :</French>
+    <Portuguese>Distância das tarefas (m):</Portuguese>
+    <Russian>Дальность заданий (м):</Russian>
+    <Spanish>Distancia de las tareas (m):</Spanish>
+    <Chinese>城鎮任務距離 (公尺)：</Chinese>
+    <Chinesesimp>城镇任务距离 (米)：</Chinesesimp>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_CIV_TASK_AUDIENCE_RANGE_COMMENT">
+    <English>How close to the town a player must be to hear its tasks, in metres. Default: 1000.</English>
+    <French>À quelle distance du village un joueur doit être pour entendre ses tâches, en mètres. Par défaut : 1000.</French>
+    <Portuguese>A que distância da cidade um jogador precisa estar para ouvir as tarefas dela, em metros. Padrão: 1000.</Portuguese>
+    <Russian>Насколько близко к поселению должен быть игрок, чтобы слышать его задания, в метрах. По умолчанию: 1000.</Russian>
+    <Spanish>A qué distancia del pueblo debe estar un jugador para oír sus tareas, en metros. Por defecto: 1000.</Spanish>
+    <Chinese>玩家要離城鎮多近才會收到它的任務，以公尺計。預設：1000。</Chinese>
+    <Chinesesimp>玩家要离城镇多近才会收到它的任务，以米计。默认：1000。</Chinesesimp>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_CIV_TASK_DIARY_TITLE">
+    <English>Town task: %1</English>
+    <French>Tâche de village : %1</French>
+    <Portuguese>Tarefa da cidade: %1</Portuguese>
+    <Russian>Задание поселения: %1</Russian>
+    <Spanish>Tarea del pueblo: %1</Spanish>
+    <Chinese>城鎮任務：%1</Chinese>
+    <Chinesesimp>城镇任务：%1</Chinesesimp>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_TASK_BUTTON_ASK">
     <English>Town task</English>
     <French>Tâche du village</French>
