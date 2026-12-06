@@ -8288,7 +8288,9 @@ switch(_operation) do {
                 private _p = [ALIVE_profileHandler, "getProfile", _x] call ALIVE_fnc_profileHandler;
                 if (!isNil "_p" && {(_p select 2 select 5) == "entity"}) then { _men = _men + count ([_p, "unitClasses", []] call ALIVE_fnc_hashGet) };
             } forEach _ids;
-            private _seatsOf = { ([_this] call ALIVE_fnc_configGetVehicleEmptyPositions) param [4, 0] };
+            // the seats a passenger can have: the crew fill only driver, gunner and commander, and the seat assignment
+            // fills the rest (other turrets such as a co-pilot's, cargo, and the seats he can fire from)
+            private _seatsOf = { private _e = [_this] call ALIVE_fnc_configGetVehicleEmptyPositions; (_e param [3, 0]) + (_e param [4, 0]) + (_e param [5, 0]) };
             private _fit = _classes select { (_x call _seatsOf) >= _men };
             if (_fit isNotEqualTo []) exitWith { selectRandom _fit };
             private _big = ([+_classes, [], { _x call _seatsOf }, "DESCEND"] call BIS_fnc_sortBy) select 0;
@@ -8318,6 +8320,67 @@ switch(_operation) do {
                     ["ML - SHIP: %1 of the %2 men of group %3 have no seat in the %4 and are not created", count _left, count _used + count _left, _x, _heliClass] call ALiVE_fnc_dump;
                 };
             } forEach _ids;
+        };
+        // A ship wave group with more men than the biggest helicopter has seats is split before the helicopters are
+        // given out: the men with no seat make groups of their own, each flown by a helicopter of its own, instead of
+        // being left out by _fnc_shipTrim. At most three such groups come from one group, so a wave can't ask for many
+        // more helicopters than it has groups; any men still over are left out as before. A group already in the game
+        // is taken out of it first and comes back split. Returns the number of groups added (the commander is told the
+        // wave's groups as it asked for them, so these are taken off that count).
+        private _fnc_shipSplit = {
+            params ["_classes"];
+            private _seatsOf = { private _e = [_this] call ALIVE_fnc_configGetVehicleEmptyPositions; (_e param [3, 0]) + (_e param [4, 0]) + (_e param [5, 0]) };
+            private _most = 0;
+            { _most = _most max (_x call _seatsOf) } forEach _classes;
+            private _added = [];
+            if (_most < 1) exitWith { 0 };
+            {
+                {
+                    private _pr = [ALIVE_profileHandler, "getProfile", _x] call ALIVE_fnc_profileHandler;
+                    if (!isNil "_pr" && {(_pr select 2 select 5) == "entity"} && {count (_pr select 2 select 11) > _most}) then {
+                        if (_pr select 2 select 1) then { [_pr, "despawn"] call ALIVE_fnc_profileEntity };
+                        private _id = _x;
+                        private _unitClasses = +(_pr select 2 select 11);
+                        private _damages = +(_pr select 2 select 19);
+                        private _ranks = +(_pr select 2 select 20);
+                        private _men = count _unitClasses;
+                        private _pos = +([_pr, "position", [0,0,0]] call ALIVE_fnc_hashGet);
+                        private _cut = _id find "-entity_";
+                        private _prefix = if (_cut > 0) then { _id select [0, _cut] } else { _eventFaction };
+                        private _from = _most;
+                        private _made = [];
+                        while {_from < _men && {count _made < 3}} do {
+                            private _to = (_from + _most) min _men;
+                            private _new = [nil, "create"] call ALIVE_fnc_profileEntity;
+                            [_new, "init"] call ALIVE_fnc_profileEntity;
+                            [_new, "profileID", format ["%1-%2", _prefix, [ALIVE_profileHandler, "getNextInsertEntityID"] call ALIVE_fnc_profileHandler]] call ALIVE_fnc_profileEntity;
+                            [_new, "position", +_pos] call ALIVE_fnc_profileEntity;
+                            [_new, "side", [_pr, "side", ""] call ALIVE_fnc_hashGet] call ALIVE_fnc_profileEntity;
+                            [_new, "faction", [_pr, "faction", _eventFaction] call ALIVE_fnc_hashGet] call ALIVE_fnc_profileEntity;
+                            [_new, "objectType", [_pr, "objectType", ""] call ALIVE_fnc_hashGet] call ALIVE_fnc_profileEntity;
+                            [_new, "busy", [_pr, "busy", false] call ALIVE_fnc_hashGet] call ALIVE_fnc_profileEntity;
+                            [_new, "busyReason", [_pr, "busyReason", ""] call ALIVE_fnc_hashGet] call ALIVE_fnc_hashSet;
+                            [_new, "isSPE", [_pr, "isSPE", false] call ALIVE_fnc_hashGet] call ALIVE_fnc_profileEntity;
+                            [_new, "aiBehaviour", [_pr, "aiBehaviour", "AWARE"] call ALIVE_fnc_hashGet] call ALIVE_fnc_profileEntity;
+                            [_new, "onEachSpawn", [_pr, "onEachSpawn", ""] call ALIVE_fnc_hashGet] call ALIVE_fnc_profileEntity;
+                            [_new, "onEachSpawnOnce", [_pr, "onEachSpawnOnce", true] call ALIVE_fnc_hashGet] call ALIVE_fnc_profileEntity;
+                            for "_u" from _from to (_to - 1) do {
+                                [_new, "addUnit", [_unitClasses select _u, +_pos, _damages param [_u, 0], _ranks param [_u, "PRIVATE"]]] call ALIVE_fnc_profileEntity;
+                            };
+                            [ALIVE_profileHandler, "registerProfile", _new] call ALIVE_fnc_profileHandler;
+                            _made pushBack (_new select 2 select 4);
+                            _from = _to;
+                        };
+                        // from the end, so the indexes still to go stay where they were
+                        for "_u" from (_from - 1) to _most step -1 do { [_pr, "removeUnit", _u] call ALIVE_fnc_profileEntity };
+                        { _added pushBack [_x] } forEach _made;
+                        ["ML - SHIP: group %1 has %2 men and the biggest helicopter of %3 seats %4: %5 more group(s) made for the rest, %6, each with a helicopter of its own",
+                            _id, _men, _eventFaction, _most, count _made, _made] call ALiVE_fnc_dump;
+                    };
+                } forEach _x;
+            } forEach (+_infantryProfiles);
+            _infantryProfiles append _added;
+            count _added
         };
         // A ship wave with no helicopter to carry its infantry: the groups just made on the deck are taken back
         private _fnc_shipInfDropped = {
@@ -9927,6 +9990,16 @@ switch(_operation) do {
                             // select creates a new array so the registry stays intact.
                             _transportGroups = _transportGroups select { _x isKindOf "Helicopter" };
 
+                            if (_shipLaunch && {_transportGroups isNotEqualTo []}) then {
+                                private _split = [_transportGroups] call _fnc_shipSplit;
+                                if (_split > 0) then {
+                                    _groupCount = _groupCount + _split;
+                                    _totalCount = _totalCount + _split;
+                                    [_event, "shipSplit", ([_event, "shipSplit", 0] call ALIVE_fnc_hashGet) + _split] call ALIVE_fnc_hashSet;
+                                    [_eventCargoProfiles, "infantry", _infantryProfiles] call ALIVE_fnc_hashSet;
+                                };
+                            };
+
                             if(count _transportGroups > 0) then {
 
                                 for "_i" from 0 to _groupCount -1 do {
@@ -10126,6 +10199,16 @@ switch(_operation) do {
                             if(count _transportGroups == 0) then {
                                 _transportGroups = [ALIVE_sideDefaultAirTransport,_side] call ALIVE_fnc_hashGet;
                                 ["Military Logistics", _eventFaction, "air transport", _side] call ALiVE_fnc_reportVanillaFallback;
+                            };
+
+                            if (_shipLaunch && {_transportGroups isNotEqualTo []}) then {
+                                private _split = [_transportGroups] call _fnc_shipSplit;
+                                if (_split > 0) then {
+                                    _groupCount = _groupCount + _split;
+                                    _totalCount = _totalCount + _split;
+                                    [_event, "shipSplit", ([_event, "shipSplit", 0] call ALIVE_fnc_hashGet) + _split] call ALIVE_fnc_hashSet;
+                                    [_eventCargoProfiles, "infantry", _infantryProfiles] call ALIVE_fnc_hashSet;
+                                };
                             };
 
                             if(count _transportGroups > 0) then {
@@ -10865,7 +10948,7 @@ switch(_operation) do {
                                 private _shipToken = [_event, "shipToken", ""] call ALIVE_fnc_hashGet;
                                 {
                                     if (_x isEqualType [] && {([_x, "opcomID", ""] call ALIVE_fnc_hashGet) == _shipID}) exitWith {
-                                        ([_x, "shipSent", createHashMap] call ALIVE_fnc_hashGet) set [_shipToken, [count _infantryProfiles, (count _motorisedProfiles) + (count _seaVehGroups), [_event, "shipMotDropped", false] call ALIVE_fnc_hashGet]];
+                                        ([_x, "shipSent", createHashMap] call ALIVE_fnc_hashGet) set [_shipToken, [((count _infantryProfiles) - ([_event, "shipSplit", 0] call ALIVE_fnc_hashGet)) max 0, (count _motorisedProfiles) + (count _seaVehGroups), [_event, "shipMotDropped", false] call ALIVE_fnc_hashGet, false, [_event, "shipSplit", 0] call ALIVE_fnc_hashGet]];
                                     };
                                 } forEach (missionNamespace getVariable ["OPCOM_instances", []]);
                             };

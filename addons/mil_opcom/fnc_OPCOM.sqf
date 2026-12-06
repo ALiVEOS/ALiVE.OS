@@ -9411,6 +9411,16 @@ switch (_operation) do {
                     _aboard set [0, ((_aboard select 0) - (_sent select 0)) max 0];
                     _aboard set [1, ((_aboard select 1) - (_sent select 1)) max 0];
                     ["OPCOM SHIP - %1: a wave left the ship with %2 infantry and %3 motorised groups; still aboard %4", _name, _sent select 0, _sent select 1, _aboard select [0, 2]] call ALiVE_fnc_dump;
+                    // groups too big for any helicopter were split in two or three by Logistics: the extra groups come ashore
+                    // too, so they join the starting strength, or the commander reads the force as over strength
+                    private _split = _sent param [4, 0];
+                    if (_split > 0) then {
+                        {
+                            private _st = +([_logic, _x, []] call ALiVE_fnc_HashGet);
+                            if (count _st > 0) then { _st set [0, (_st select 0) + _split]; [_logic, _x, _st] call ALiVE_fnc_HashSet };
+                        } forEach ["startForceStrength", "startForceStrengthBase"];
+                        ["OPCOM SHIP - %1: %2 infantry group(s) of that wave were split to fit the helicopters; the starting strength counts them", _name, _split] call ALiVE_fnc_dump;
+                    };
                     // no helicopter could lift this wave's vehicles: asked again, up to three times in a row
                     if (_sent param [2, false]) then {
                         private _refused = ([_logic, "shipMotRefused", 0] call ALiVE_fnc_HashGet) + 1;
