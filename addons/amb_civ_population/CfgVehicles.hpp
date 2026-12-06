@@ -110,7 +110,7 @@ class CfgVehicles {
                 // the LOAD handler on idc 101.
                 control      = "ALiVE_FactionChoiceMulti_Military_InsurgentFactions";
                 typeName     = "STRING";
-                expression   = "_this setVariable ['insurgentFaction', _value];";
+                expression   = "_this setVariable ['insurgentFaction', _value, true];";
                 defaultValue = """[]""";
                 ALiVE_showWhen[] = {{"enableInteraction", "is", "true"}};
             };
