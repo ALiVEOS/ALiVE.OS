@@ -8,7 +8,7 @@ class EditorData
 	toggles=513;
 	class ItemIDProvider
 	{
-		nextID=549;
+		nextID=551;
 	};
 	class MarkerIDProvider
 	{
@@ -60,7 +60,8 @@ addons[]=
 	"A3_Structures_F_Civ_InfoBoards",
 	"A3_Supplies_F_Exp",
 	"A3_Soft_F_Exp_LSV_01",
-	"A3_Characters_F"
+	"A3_Characters_F",
+	"alive_sup_fob"
 };
 class AddonsMetaData
 {
@@ -590,7 +591,7 @@ class Mission
 	};
 	class Entities
 	{
-		items=96;
+		items=98;
 		class Item0
 		{
 			dataType="Marker";
@@ -2686,7 +2687,26 @@ class Mission
 						};
 					};
 				};
-				nAttributes=21;
+				class Attribute21
+				{
+					property="ALiVE_mil_placement_placeSeaPatrols";
+					expression="_this setVariable ['placeSeaPatrols',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"SCALAR"
+								};
+							};
+							value=0.3;
+						};
+					};
+				};
+				nAttributes=22;
 			};
 		};
 		class Item20
@@ -7181,7 +7201,26 @@ class Mission
 						};
 					};
 				};
-				nAttributes=11;
+				class Attribute11
+				{
+					property="ALiVE_mil_opcom_controltype";
+					expression="_this setVariable ['controltype',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"STRING"
+								};
+							};
+							value="asymmetric";
+						};
+					};
+				};
+				nAttributes=12;
 			};
 		};
 		class Item75
@@ -7790,16 +7829,59 @@ class Mission
 			id=548;
 			atlOffset=2.1749018e+027;
 		};
+		class Item96
+		{
+			dataType="Logic";
+			class PositionInfo
+			{
+				position[]={2060,13,3425};
+			};
+			id=549;
+			type="ALiVE_sup_logistics_hub";
+			class CustomAttributes
+			{
+				class Attribute0
+				{
+					property="ALiVE_sup_logistics_hub_hub_side";
+					expression="_this setVariable ['hub_side',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"STRING"
+								};
+							};
+							value="WEST";
+						};
+					};
+				};
+				nAttributes=1;
+			};
+		};
+		class Item97
+		{
+			dataType="Logic";
+			class PositionInfo
+			{
+				position[]={2040,13,3425};
+			};
+			id=550;
+			type="ALiVE_sup_fob";
+		};
 	};
 	class Connections
 	{
 		class LinkIDProvider
 		{
-			nextID=26;
+			nextID=29;
 		};
 		class Links
 		{
-			items=26;
+			items=29;
 			class Item0
 			{
 				linkID=0;
@@ -8055,6 +8137,36 @@ class Mission
 				linkID=25;
 				item0=169;
 				item1=21;
+				class CustomData
+				{
+					type="Sync";
+				};
+			};
+			class Item26
+			{
+				linkID=26;
+				item0=549;
+				item1=91;
+				class CustomData
+				{
+					type="Sync";
+				};
+			};
+			class Item27
+			{
+				linkID=27;
+				item0=549;
+				item1=35;
+				class CustomData
+				{
+					type="Sync";
+				};
+			};
+			class Item28
+			{
+				linkID=28;
+				item0=549;
+				item1=6;
 				class CustomData
 				{
 					type="Sync";
