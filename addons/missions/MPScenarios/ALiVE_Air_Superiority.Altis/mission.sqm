@@ -8,7 +8,7 @@ class EditorData
 	toggles=513;
 	class ItemIDProvider
 	{
-		nextID=1581;
+		nextID=1582;
 	};
 	class MarkerIDProvider
 	{
@@ -78,7 +78,8 @@ addons[]=
 	"alive_sup_player_resupply",
 	"A3_Modules_F_Curator_Curator",
 	"alive_mil_placement_custom",
-	"A3_Armor_F_EPB_APC_Tracked_03"
+	"A3_Armor_F_EPB_APC_Tracked_03",
+	"alive_sys_craters"
 };
 class AddonsMetaData
 {
@@ -457,7 +458,7 @@ class Mission
 	};
 	class Entities
 	{
-		items=168;
+		items=169;
 		class Item0
 		{
 			dataType="Layer";
@@ -3174,7 +3175,26 @@ class Mission
 						};
 					};
 				};
-				nAttributes=11;
+				class Attribute11
+				{
+					property="ALiVE_sys_profile_killBoxMarkers";
+					expression="_this setVariable ['killBoxMarkers', _value, true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"BOOL"
+								};
+							};
+							value=1;
+						};
+					};
+				};
+				nAttributes=12;
 			};
 		};
 		class Item22
@@ -3588,7 +3608,45 @@ class Mission
 						};
 					};
 				};
-				nAttributes=21;
+				class Attribute21
+				{
+					property="ALiVE_mil_placement_aaCount";
+					expression="_this setVariable ['aaCount',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"STRING"
+								};
+							};
+							value="3";
+						};
+					};
+				};
+				class Attribute22
+				{
+					property="ALiVE_mil_placement_placeSeaPatrols";
+					expression="_this setVariable ['placeSeaPatrols',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"SCALAR"
+								};
+							};
+							value=0.33;
+						};
+					};
+				};
+				nAttributes=23;
 			};
 		};
 		class Item23
@@ -6888,7 +6946,7 @@ class Mission
 									"STRING"
 								};
 							};
-							value="false";
+							value="true";
 						};
 					};
 				};
@@ -10293,7 +10351,26 @@ class Mission
 						};
 					};
 				};
-				nAttributes=31;
+				class Attribute31
+				{
+					property="ALiVE_MIL_C2ISTAR_reconSitrep";
+					expression="_this setVariable ['reconSitrep',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"STRING"
+								};
+							};
+							value="true";
+						};
+					};
+				};
+				nAttributes=32;
 			};
 		};
 		class Item117
@@ -13300,6 +13377,16 @@ class Mission
 			};
 			id=1570;
 			type="I_APC_tracked_03_cannon_F";
+		};
+		class Item168
+		{
+			dataType="Logic";
+			class PositionInfo
+			{
+				position[]={15040.0,0.0,14060.0};
+			};
+			id=1581;
+			type="ALiVE_sys_craters";
 		};
 	};
 	class Connections
