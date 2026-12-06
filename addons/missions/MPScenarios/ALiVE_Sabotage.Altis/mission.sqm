@@ -8,7 +8,7 @@ class EditorData
 	toggles=1;
 	class ItemIDProvider
 	{
-		nextID=567;
+		nextID=569;
 	};
 	class MarkerIDProvider
 	{
@@ -47,7 +47,8 @@ addons[]=
 	"alive_mil_opcom",
 	"alive_mil_placement",
 	"alive_civ_placement",
-	"alive_mil_logistics"
+	"alive_mil_logistics",
+	"alive_sys_data"
 };
 class AddonsMetaData
 {
@@ -213,7 +214,7 @@ class Mission
 	};
 	class Entities
 	{
-		items=48;
+		items=49;
 		class Item0
 		{
 			dataType="Marker";
@@ -1714,7 +1715,7 @@ class Mission
 									"STRING"
 								};
 							};
-							value="false";
+							value="true";
 						};
 					};
 				};
@@ -1824,7 +1825,7 @@ class Mission
 									"STRING"
 								};
 							};
-							value="false";
+							value="true";
 						};
 					};
 				};
@@ -2124,7 +2125,7 @@ class Mission
 									"STRING"
 								};
 							};
-							value="false";
+							value="true";
 						};
 					};
 				};
@@ -2705,7 +2706,7 @@ class Mission
 									"STRING"
 								};
 							};
-							value="0";
+							value="60";
 						};
 					};
 				};
@@ -4076,7 +4077,7 @@ class Mission
 									"STRING"
 								};
 							};
-							value="false";
+							value="true";
 						};
 					};
 				};
@@ -4356,7 +4357,7 @@ class Mission
 									"STRING"
 								};
 							};
-							value="false";
+							value="true";
 						};
 					};
 				};
@@ -5424,7 +5425,7 @@ class Mission
 									"STRING"
 								};
 							};
-							value="false";
+							value="true";
 						};
 					};
 				};
@@ -5495,7 +5496,7 @@ class Mission
 									"STRING"
 								};
 							};
-							value="invasion";
+							value="asymmetric";
 						};
 					};
 				};
@@ -5552,7 +5553,7 @@ class Mission
 									"STRING"
 								};
 							};
-							value="false";
+							value="true";
 						};
 					};
 				};
@@ -6207,7 +6208,7 @@ class Mission
 									"STRING"
 								};
 							};
-							value="false";
+							value="true";
 						};
 					};
 				};
@@ -6232,6 +6233,16 @@ class Mission
 				};
 				nAttributes=10;
 			};
+		};
+		class Item48
+		{
+			dataType="Logic";
+			class PositionInfo
+			{
+				position[]={14880.117,0.3797043,15452.509};
+			};
+			id=568;
+			type="ALiVE_sys_data";
 		};
 	};
 	class Connections
