@@ -8,7 +8,7 @@ class EditorData
 	toggles=1;
 	class ItemIDProvider
 	{
-		nextID=101;
+		nextID=104;
 	};
 	class MarkerIDProvider
 	{
@@ -44,7 +44,10 @@ addons[]=
 	"alive_civ_placement",
 	"alive_mil_opcom",
 	"alive_mil_logistics",
-	"alive_mil_placement"
+	"alive_mil_placement",
+	"alive_amb_civ_placement",
+	"alive_amb_civ_population",
+	"alive_sys_craters"
 };
 class AddonsMetaData
 {
@@ -212,7 +215,7 @@ class Mission
 	};
 	class Entities
 	{
-		items=36;
+		items=39;
 		class Item0
 		{
 			dataType="Marker";
@@ -1129,7 +1132,7 @@ class Mission
 									"STRING"
 								};
 							};
-							value="false";
+							value="Constant";
 						};
 					};
 				};
@@ -1684,7 +1687,26 @@ class Mission
 						};
 					};
 				};
-				nAttributes=30;
+				class Attribute30
+				{
+					property="ALiVE_MIL_C2ISTAR_civicStateEnabled";
+					expression="_this setVariable ['civicStateEnabled',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"STRING"
+								};
+							};
+							value="true";
+						};
+					};
+				};
+				nAttributes=31;
 			};
 		};
 		class Item25
@@ -3056,7 +3078,7 @@ class Mission
 									"SCALAR"
 								};
 							};
-							value=10;
+							value=20;
 						};
 					};
 				};
@@ -3269,7 +3291,26 @@ class Mission
 						};
 					};
 				};
-				nAttributes=14;
+				class Attribute14
+				{
+					property="ALiVE_mil_ied_Drone_Threat";
+					expression="_this setVariable ['Drone_Threat',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"SCALAR"
+								};
+							};
+							value=20;
+						};
+					};
+				};
+				nAttributes=15;
 			};
 		};
 		class Item30
@@ -4818,8 +4859,57 @@ class Mission
 						};
 					};
 				};
-				nAttributes=11;
+				class Attribute11
+				{
+					property="ALiVE_mil_opcom_controltype";
+					expression="_this setVariable ['controltype',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"STRING"
+								};
+							};
+							value="asymmetric";
+						};
+					};
+				};
+				nAttributes=12;
 			};
+		};
+		class Item36
+		{
+			dataType="Logic";
+			class PositionInfo
+			{
+				position[]={1760,6,5900};
+			};
+			id=101;
+			type="ALiVE_amb_civ_placement";
+		};
+		class Item37
+		{
+			dataType="Logic";
+			class PositionInfo
+			{
+				position[]={1800,6,5900};
+			};
+			id=102;
+			type="ALiVE_amb_civ_population";
+		};
+		class Item38
+		{
+			dataType="Logic";
+			class PositionInfo
+			{
+				position[]={1840,6,5900};
+			};
+			id=103;
+			type="ALiVE_sys_craters";
 		};
 	};
 	class Connections
