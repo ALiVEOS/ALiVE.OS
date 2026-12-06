@@ -479,7 +479,10 @@ switch (_operation) do {
 
             if (isnil "_id") then {
                 private _pos = getposATL _object;
-                _id = format["%1_%2%3",typeof _object, floor(_pos select 0),floor(_pos select 1)];
+                //x and y are kept apart: run together, a crate at x 1904 y 5700 and one of the same class
+                //at x 190 y 45700 shared a key, and one overwrote the other in the save. Saves made before
+                //this keep the old keys, which the load still finds ("state" below)
+                _id = format["%1_%2_%3",typeof _object, floor(_pos select 0),floor(_pos select 1)];
 
                 //Objects opting out of remapping get a height component, so same type objects
                 //stacked in one grid cell do not share a store key and overwrite each other.
@@ -1592,6 +1595,23 @@ switch (_operation) do {
                 private _objNoRemap = (_x getVariable [QGVAR(NOREMAP),false]) isEqualTo true;
                 if (!_objNoRemap || {!(_id in _existing)}) then {
                     _args = [GVAR(STORE),_id] call ALiVE_fnc_HashGet;
+
+                    //Saved before x and y had a separator in the key: find the entry under its old key
+                    //and move it to the new one, so the object gets its state back (and an Eden object
+                    //isn't taken as moved in Eden and dropped). The height part, if any, stays as it was
+                    if (isnil "_args") then {
+                        private _posOld = getposATL _x;
+                        private _oldId = format["%1_%2%3", typeof _x, floor(_posOld select 0), floor(_posOld select 1)];
+                        if ((_x getVariable [QGVAR(NOREMAP),false]) isEqualTo true) then {
+                            _oldId = format["%1_%2",_oldId,floor((_posOld select 2) * 2 + 0.5)];
+                        };
+                        private _oldArgs = [GVAR(STORE),_oldId] call ALiVE_fnc_HashGet;
+                        if (!(isnil "_oldArgs") && {!(_oldId in _existing)}) then {
+                            [GVAR(STORE),_id,_oldArgs] call ALiVE_fnc_HashSet;
+                            [GVAR(STORE),_oldId] call ALiVE_fnc_HashRem;
+                            _args = _oldArgs;
+                        };
+                    };
 
                     //Flagged objects saved before the height component existed sit
                     //under the flat TYPE_XY key - retry that and migrate the ID
