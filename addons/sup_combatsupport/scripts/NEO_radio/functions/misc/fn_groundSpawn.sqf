@@ -30,12 +30,20 @@ private _veh = (vehicles select { (_x getVariable ["ALiVE_CS_syncedFor", ""]) ==
 if (isNull _veh) then { _veh = ((nearestObjects [_near, [_type], 5]) select _unclaimed) param [0, objNull] };
 private _grp = grpNull;
 if (isNull _veh) then {
-    // anything already standing on the spot (a kept wreck, another vehicle): set it down beside it
+    // anything already standing on the spot (a kept wreck, another vehicle, a map object): set it down beside it.
+    // The spot is checked against the vehicle's whole footprint, as a profiled vehicle's is. A look for vehicles
+    // within 6 m missed the map's own walls and containers, which have no class to search for: the module put
+    // MULE ONE among the cargo containers at the Malden FOB and it was made inside a concrete wall and wrecked.
+    // A clear spot is kept as it is
     private _at = _pos;
     // (not on a deck or pier: the free spot found is on the ground below)
-    if ((_pos select 2) < 1.5 && {(nearestObjects [_near, ["LandVehicle", "Air"], 6]) isNotEqualTo []}) then {
-        private _free = _pos findEmptyPosition [6, 40, _type];
-        if (_free isNotEqualTo []) then { _at = _free };
+    if ((_pos select 2) < 1.5) then {
+        private _found = [_type, _pos, 40, "auto", _dir] call ALiVE_fnc_findVehicleSpawnPosition;
+        private _free = _found param [0, []];
+        // a spot moved to faces as the search set it (along a road), so the footprint it checked is the one made
+        if (_free isNotEqualTo [] && {(_free distance2D _pos) > 0.5}) then { _dir = _found param [1, _dir] };
+        if (_free isEqualTo [] && {(nearestObjects [_near, ["LandVehicle", "Air"], 6]) isNotEqualTo []}) then { _free = _pos findEmptyPosition [6, 40, _type] };
+        if (_free isNotEqualTo []) then { _at = +_free; _at set [2, 0] };
     };
     _grp = createGroup _side;
     _veh = createVehicle [_type, _at, [], 0, "CAN_COLLIDE"];
