@@ -667,11 +667,14 @@ switch (_operation) do {
             };
             // the helipads are memory points on the ship's parts (helipad_1_pos to helipad_6_pos on the EF ship)
             private _pads = [];
+            // the ship's own objects: the deck search below takes only these as deck
+            private _own = [_ship] + (attachedObjects _ship);
             private _parts = (getArray (configFile >> "CfgVehicles" >> typeOf _ship >> "multiStructureParts")) apply { if (_x isEqualType []) then { _x select 0 } else { _x } };
             _parts = _parts select { _x isEqualType "" };
             {
                 private _part = nearestObjects [getPosASL _ship, [_x], 400] param [0, objNull];
                 if (!isNull _part) then {
+                    _own pushBackUnique _part;
                     for "_i" from 1 to 6 do {
                         private _rel = _part selectionPosition [format ["helipad_%1_pos", _i], "Memory"];
                         if (_rel isNotEqualTo [0, 0, 0]) then {
@@ -683,12 +686,16 @@ switch (_operation) do {
             } forEach _parts;
             // no helipad points (the base game carrier and destroyer, A. Ares on Discord, 24 Oct): flat open deck found by
             // looking straight down on the ship, up to 6 spots 30 m apart. The ship's middle 20 m up, used before, is
-            // inside the carrier's hull and the destroyer's superstructure.
+            // inside the carrier's hull and the destroyer's superstructure. Only the ship's own deck counts: anything else
+            // flat nearby (a Naval Legends invisible platform carrying a gun, 150 m from the ship on Utah, 4 Dec) or
+            // standing on the deck reads as no deck there.
             if (_pads isEqualTo []) then {
                 private _c = getPosASL _ship;
                 private _down = {
                     private _h = lineIntersectsSurfaces [[_this select 0, _this select 1, (_c select 2) + 80], [_this select 0, _this select 1, (_c select 2) - 2], objNull, objNull, true, 1, "GEOM", "NONE"];
-                    if (_h isEqualTo [] || {isNull ((_h select 0) select 2) && {isNull ((_h select 0) select 3)}}) then { -999 } else { ((_h select 0) select 0) select 2 }
+                    if (_h isEqualTo []) exitWith { -999 };
+                    (_h select 0) params ["_hitPos", "", "_hitObj", "_hitParent"];
+                    if ((_hitObj in _own) || {_hitParent in _own}) then { _hitPos select 2 } else { -999 }
                 };
                 private _flat = [];
                 for "_dx" from -200 to 200 step 10 do {
@@ -704,7 +711,14 @@ switch (_operation) do {
                     private _p = _x;
                     if (count _pads < 6 && {_pads findIf { (_x distance2D _p) < 30 } < 0}) then { _pads pushBack _p };
                 } forEach _flat;
-                if (_pads isNotEqualTo []) then { ["OPCOM SHIP - AI Commander '%1': %2 has no helipad points, %3 flat spots found on deck: %4", _customName, typeOf _ship, count _pads, _pads apply { _x apply { round _x } }] call ALiVE_fnc_dump };
+                if (_pads isNotEqualTo []) then { ["OPCOM SHIP - AI Commander '%1': %2 has no helipad points, %3 flat spots found on deck: %4", _customName, typeOf _ship, count _pads, _pads apply { _x apply { round _x } }] call ALiVE_fnc_dump } else {
+                    // no flat open deck (a Naval Legends ship): the ship's own deck straight below its middle, flat or not, so
+                    // the men made there stand on it rather than fall from 20 m up
+                    private _z = [_c select 0, _c select 1] call _down;
+                    if (_z > -999) then { _pads = [[_c select 0, _c select 1, _z + 1]] };
+                    ["OPCOM SHIP - AI Commander '%1': %2 has no helipad points and no flat open deck; the force gathers %3", _customName, typeOf _ship,
+                        ["20 m above the ship's middle", format ["on the deck at its middle, %1 m up", round (_z + 1)]] select (_z > -999)] call ALiVE_fnc_dump;
+                };
             };
             if (_pads isEqualTo []) then { private _p = getPosASL _ship; _pads = [[_p select 0, _p select 1, (_p select 2) + 20]] };
             [_handler, "shipPads", _pads] call ALiVE_fnc_hashSet;
