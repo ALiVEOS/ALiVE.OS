@@ -637,13 +637,13 @@
     <Russian>Подразделение выдвинется к указанным координатам и будет кружить над районом по часовой стрелке до дальнейших указаний</Russian>
 </Key>
 <Key ID="STR_ALIVE_CS_UI_TR_INSERTION">
-    <English>Unit will move to designated coordinates and will hover for rope insertion</English>
-    <Chinesesimp>单位将前往指定坐标并悬停以进行索降</Chinesesimp>
-    <Chinese>單位將前往指定座標並懸停以進行索降</Chinese>
-    <Spanish>La unidad irá a las coordenadas indicadas y se mantendrá en vuelo estacionario para la inserción por cuerda</Spanish>
-    <French>L'unité se rendra aux coordonnées indiquées et fera du stationnaire pour une insertion par corde</French>
-    <Portuguese>A unidade irá às coordenadas indicadas e pairará para inserção por corda</Portuguese>
-    <Russian>Подразделение выдвинется к указанным координатам и зависнет для десантирования по тросу</Russian>
+    <English>Unit will fly to the coordinates and hold a hover there. Fast-roping needs a mod such as ACE.</English>
+    <Chinesesimp>单位将飞往指定坐标并在那里悬停。快速索降需要 ACE 等模组。</Chinesesimp>
+    <Chinese>單位將飛往指定座標並在那裡懸停。快速索降需要 ACE 等模組。</Chinese>
+    <Spanish>La unidad volará a las coordenadas y se mantendrá en vuelo estacionario allí. Para descender por cuerda hace falta un mod como ACE.</Spanish>
+    <French>L'unité se rendra aux coordonnées et y restera en vol stationnaire. La descente en corde demande un mod comme ACE.</French>
+    <Portuguese>A unidade voará até as coordenadas e ficará pairando ali. Descer por corda exige um mod como o ACE.</Portuguese>
+    <Russian>Подразделение долетит до указанных координат и зависнет там. Для спуска по тросу нужен мод, например ACE.</Russian>
 </Key>
 <Key ID="STR_ALIVE_CS_UI_TR_SLINGLOAD">
     <English>Unit will move to designated coordinates and slingload nearest available object.</English>
