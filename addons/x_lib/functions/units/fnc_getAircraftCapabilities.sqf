@@ -134,6 +134,36 @@ if (!isNil "BIS_fnc_weaponsEntityType") then {
     };
 } forEach _weapons;
 
+// A plane's own machine guns are guns too. The P-47's eight .50s are machine guns,
+// not cannon, so before this a WWII fighter armed only with them read as having no
+// gun at all (SPEAIR0, 6 Dec). Only the pilot's fixed weapons and the pylon weapons
+// count, and only on a plane that carries no troops: turret and door guns are left out,
+// so no transport gains a gun. The round must be a bullet that does real damage and not
+// a countermeasure, because flare and smoke launchers are machine guns to the game (the
+// troop Blackfish and the C-130 carry one), and some mods' infrared countermeasures fire
+// a harmless bullet (RHS's AN/AAQ-24 on its C-130J).
+if (_class isKindOf "Plane" && {!("gun" in _caps)} && {getNumber (_cfg >> "transportSoldier") == 0}) then {
+    private _own = getArray (_cfg >> "weapons");
+    {
+        private _m = getText (_x >> "attachment");
+        if (_m != "") then { _own pushBack getText (configFile >> "CfgMagazines" >> _m >> "pylonWeapon") };
+    } forEach ("true" configClasses (_cfg >> "Components" >> "TransportPylonsComponent" >> "Pylons"));
+    {
+        private _w = configName (configFile >> "CfgWeapons" >> _x);
+        if (_w != ""
+            && {_w isKindOf ["MGunCore", configFile >> "CfgWeapons"]}
+            && {!(_w isKindOf ["SmokeLauncher", configFile >> "CfgWeapons"])}
+            && {(toLower getText (configFile >> "CfgWeapons" >> _w >> "simulation")) != "cmlauncher"}
+            && {((compatibleMagazines _w) findIf {
+                private _a = configFile >> "CfgAmmo" >> getText (configFile >> "CfgMagazines" >> _x >> "ammo");
+                (configName _a) isKindOf ["BulletBase", configFile >> "CfgAmmo"]
+                && {(toLower getText (_a >> "simulation")) != "shotcm"}
+                && {getNumber (_a >> "hit") > 2}
+            }) > -1}
+        ) exitWith { _caps pushBack "gun" };
+    } forEach _own;
+};
+
 // ------------------------------------------------------------------------
 // Munitions. Union of the config scan and any fitted loadout the caller
 // passed in.

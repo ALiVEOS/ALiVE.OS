@@ -111,6 +111,14 @@ if (_canObserve && {"armed" in _caps || _isDrone}) then {
 private _fighter = ("aa" in _caps) && {_class isKindOf "Plane"}
     && {("radar" in _caps) || {"sensorsUnknown" in _caps}};
 
+// A fighter from before air-to-air missiles: a plane with forward guns, no missile
+// of any kind and no sensor component, such as the P-47 and Fw 190. Without this no
+// WWII faction had a fighter, so Place Air Assets borrowed modern jets for it. No
+// armed modern plane declares no sensors (SPEAIR1, the LAN mod set, 6 Dec), so this
+// changes no modern role. Drones are left out, as ATOPlace never uses one as a fighter.
+_fighter = _fighter || {_class isKindOf "Plane" && {!_isDrone} && {"sensorsUnknown" in _caps} && {"gun" in _caps}
+    && {(["aa", "agGuided", "antiRadiation"] findIf {_x in _caps}) < 0}};
+
 // A fighter whose only ground weapon is its cannon is not sent at ground
 // targets. The F-22, MiG-29 and T-50 carry nothing else for them.
 private _gunOnlyFighter = _fighter && {"gun" in _caps}

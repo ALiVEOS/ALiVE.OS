@@ -2544,20 +2544,30 @@ switch(_operation) do {
                 private _sideNum = ["EAST","WEST","GUER"] find ([_logic, "side", ""] call ALIVE_fnc_hashGet);
                 if (_sideNum < 0) then { _sideNum = getNumber (configFile >> "CfgFactionClasses" >> _faction >> "side") };
                 private _byFac = createHashMap;
+                private _ownAir = [];
                 {
                     private _c = configName _x;
                     private _f = getText (_x >> "faction");
                     if (!(_f isEqualTo _faction) && {_c isKindOf "Plane"} && {!(_c in _blacklist)}) then {
                         (_byFac getOrDefault [_f, [], true]) pushBack _c;
                     };
+                    if ((_f isEqualTo _faction) && {_c isKindOf "Air"}) then { _ownAir pushBack _c };
                 } forEach (format ["getNumber (_x >> 'scope') == 2 && {getNumber (_x >> 'side') == %1}", _sideNum] configClasses (configFile >> "CfgVehicles"));
                 private _ownMod = configSourceMod (configFile >> "CfgFactionClasses" >> _faction);
                 private _others = keys _byFac;
                 _others sort true;
                 private _synced = ([_logic, "factions", []] call ALIVE_fnc_hashGet) select { _x in _others };
                 private _sameMod = _others select { !(_x in _synced) && {configSourceMod (configFile >> "CfgFactionClasses" >> _x) isEqualTo _ownMod} };
+                // A faction whose own aircraft all declare no sensors is from before them (SPE, WWII) and borrows only
+                // fighters of the same kind: before this an SPE faction with no fighter was lent vanilla jets
+                // (TheLogatron, 4 Dec). With none to lend it takes the "no faction on its side has one" line below.
+                // A faction with sensor-fitted aircraft, or none at all, borrows as before.
+                private _eraOnly = (count _ownAir > 0) && {(_ownAir findIf { !("sensorsUnknown" in ([_x] call ALiVE_fnc_getAircraftCapabilities)) }) < 0};
                 {
                     private _got = ((_byFac get _x) select _fnc_flyable) select { "Fighter" in ([_x] call ALiVE_fnc_getAircraftRoles) };
+                    if (_eraOnly) then {
+                        _got = _got select { private _cp = [_x] call ALiVE_fnc_getAircraftCapabilities; ("sensorsUnknown" in _cp) && {!("aa" in _cp)} };
+                    };
                     if (count _got > 0) exitWith { _fighters = _got; _lentBy = _x };
                 } forEach (_synced + _sameMod + (_others - _synced - _sameMod));
             };
