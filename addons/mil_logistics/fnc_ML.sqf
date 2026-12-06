@@ -8275,6 +8275,66 @@ switch(_operation) do {
                                 };
                             } forEach (missionNamespace getVariable ["OPCOM_instances", []]);
         };
+        // A ship spot is a height above the sea (the deck's), but a group's position is kept as a height above the ground,
+        // which out at sea is the sea bed: men given the spot as it is came out under the water and were lost. Helicopters
+        // keep the spot as it is (they are made flying).
+        private _fnc_shipSpotATL = { if (surfaceIsWater _this) then { ASLToATL _this } else { +_this } };
+        // The helicopter that lifts an infantry group off the ship: one of the faction's with a seat for every man, else
+        // the biggest (_fnc_shipTrim then leaves out the men it has no seat for)
+        private _fnc_shipHeliFor = {
+            params ["_classes", "_ids"];
+            private _men = 0;
+            {
+                private _p = [ALIVE_profileHandler, "getProfile", _x] call ALIVE_fnc_profileHandler;
+                if (!isNil "_p" && {(_p select 2 select 5) == "entity"}) then { _men = _men + count ([_p, "unitClasses", []] call ALIVE_fnc_hashGet) };
+            } forEach _ids;
+            private _seatsOf = { ([_this] call ALIVE_fnc_configGetVehicleEmptyPositions) param [4, 0] };
+            private _fit = _classes select { (_x call _seatsOf) >= _men };
+            if (_fit isNotEqualTo []) exitWith { selectRandom _fit };
+            private _big = ([+_classes, [], { _x call _seatsOf }, "DESCEND"] call BIS_fnc_sortBy) select 0;
+            ["ML - SHIP: no helicopter of %1 has a seat for all %2 men of group %3; the biggest, a %4, takes it",
+                _eventFaction, _men, _ids param [0, ""], _big] call ALiVE_fnc_dump;
+            _big
+        };
+        // Men of a ship wave group with no seat in its helicopter are not created: left in the group, they were made where
+        // the group was, which is out at sea once the helicopter has set off (the group goes where it does), and drowned.
+        // A group of their own on the deck would be given orders and walk off it, as nothing goes ashore by road from a
+        // ship. The seats are given in order, so the men without one are the last of the group and come off it from the
+        // end, and its leader stays.
+        private _fnc_shipTrim = {
+            params ["_ids", "_heliClass"];
+            {
+                private _pr = [ALIVE_profileHandler, "getProfile", _x] call ALIVE_fnc_profileHandler;
+                if (!isNil "_pr" && {(_pr select 2 select 5) == "entity"}) then {
+                    private _used = ([_pr, "vehicleAssignments"] call ALIVE_fnc_hashGet) call ALIVE_fnc_profileVehicleAssignmentGetUsedIndexes;
+                    private _left = ([_pr, "unitIndexes"] call ALIVE_fnc_profileEntity) - _used;
+                    if (_left isEqualTo []) then { continue };
+                    if (_used isEqualTo []) then {
+                        [ALIVE_profileHandler, "unregisterProfile", _pr] call ALIVE_fnc_profileHandler;
+                    } else {
+                        _left sort false;
+                        { [_pr, "removeUnit", _x] call ALIVE_fnc_profileEntity } forEach _left;
+                    };
+                    ["ML - SHIP: %1 of the %2 men of group %3 have no seat in the %4 and are not created", count _left, count _used + count _left, _x, _heliClass] call ALiVE_fnc_dump;
+                };
+            } forEach _ids;
+        };
+        // A ship wave with no helicopter to carry its infantry: the groups just made on the deck are taken back
+        private _fnc_shipInfDropped = {
+            {
+                {
+                    private _pr = [ALIVE_profileHandler, "getProfile", _x] call ALIVE_fnc_profileHandler;
+                    if (!isNil "_pr") then {
+                        if (_pr select 2 select 1) then { if ((_pr select 2 select 5) == "entity") then { [_pr, "despawn"] call ALIVE_fnc_profileEntity } else { [_pr, "despawn"] call ALIVE_fnc_profileVehicle } };
+                        [ALIVE_profileHandler, "unregisterProfile", _pr] call ALIVE_fnc_profileHandler;
+                    };
+                } forEach _x;
+            } forEach _infantryProfiles;
+            ["ML - SHIP: %1 has no helicopter to carry its infantry; %2 group(s) stay aboard", _eventFaction, count _infantryProfiles] call ALiVE_fnc_dump;
+            _totalCount = _totalCount - (count _infantryProfiles);
+            _infantryProfiles = [];
+            [_eventCargoProfiles, "infantry", []] call ALIVE_fnc_hashSet;
+        };
 
         private _reinforcementPriorityTotal = [_reinforcementAnalysis, "priorityTotal"] call ALIVE_fnc_hashGet;
         private _reinforcementType = [_reinforcementAnalysis, "type"] call ALIVE_fnc_hashGet;
@@ -9395,6 +9455,7 @@ switch(_operation) do {
 
                             if(!(surfaceIsWater _position) || _shipLaunch) then {
 
+                                if (_shipLaunch && {_eventType != "SEA_INSERT"}) then { _position = _position call _fnc_shipSpotATL };
                                 _profiles = [_group, _position, random(360), false, _eventFaction, true, false, "STEALTH"] + (call _fnc_hookArgs) call ALIVE_fnc_createProfilesFromGroupConfig; { [_x, "busyReason", "logistics"] call ALIVE_fnc_hashSet } forEach _profiles;
 
                                 _profileIDs = [];
@@ -9809,6 +9870,7 @@ switch(_operation) do {
                             // Start From Ship: the groups are made at the helipad, out at sea, and board straight away
                             if(!(surfaceIsWater _position) || _shipLaunch) then {
 
+                                if (_shipLaunch && {_eventType != "SEA_INSERT"}) then { _position = _position call _fnc_shipSpotATL };
                                 _profiles = [_group, _position, random(360), false, _eventFaction, true, false, "STEALTH"] + (call _fnc_hookArgs) call ALIVE_fnc_createProfilesFromGroupConfig; { [_x, "busyReason", "logistics"] call ALIVE_fnc_hashSet } forEach _profiles;
 
                                 _profileIDs = [];
@@ -9884,7 +9946,7 @@ switch(_operation) do {
 
                                     if(count _transportGroups > 0) then {
 
-                                        _vehicleClass = selectRandom _transportGroups;
+                                        _vehicleClass = if (_shipLaunch) then { [_transportGroups, _infantryProfiles param [_i, []]] call _fnc_shipHeliFor } else { selectRandom _transportGroups };
 
                                         _profiles = [_vehicleClass,_side,_eventFaction,"CAPTAIN",_position,random(360),false,_eventFaction,true,true] call ALIVE_fnc_createProfilesCrewedVehicle; [_profiles] call _fnc_spawnHook;
 
@@ -9899,10 +9961,11 @@ switch(_operation) do {
                                                         _infantryProfile = [ALIVE_profileHandler, "getProfile", _x] call ALIVE_fnc_profileHandler;
                                                         if!(isNil "_infantryProfile") then {
                                                             [_infantryProfile,_profiles select 1] call ALIVE_fnc_createProfileVehicleAssignment;
-                                                            [_infantryProfile, "position", _pickupLZPos] call ALIVE_fnc_profileEntity;
+                                                            [_infantryProfile, "position", if (_shipLaunch) then { _pickupLZPos call _fnc_shipSpotATL } else { _pickupLZPos }] call ALIVE_fnc_profileEntity;
                                                         };
                                                     };
                                                 } forEach (_infantryProfiles select _i);
+                                                if (_shipLaunch) then { [_infantryProfiles select _i, _vehicleClass] call _fnc_shipTrim };
                                             };
                                         };
 
@@ -9927,6 +9990,8 @@ switch(_operation) do {
 
                                 };
 
+                            } else {
+                                if (_shipLaunch && {_infantryProfiles isNotEqualTo []}) then { call _fnc_shipInfDropped };
                             };
 
                             _eventTransportProfiles = _eventTransportProfiles + _transportProfiles;
@@ -10090,7 +10155,7 @@ switch(_operation) do {
                                             _i + 1, _groupCount, _pickupLZPos] call ALiVE_fnc_dump;
                                     };
 
-                                    _vehicleClass = selectRandom _transportGroups;
+                                    _vehicleClass = if (_shipLaunch) then { [_transportGroups, _infantryProfiles param [_i, []]] call _fnc_shipHeliFor } else { selectRandom _transportGroups };
 
                                     _profiles = [_vehicleClass,_side,_eventFaction,"CAPTAIN",_pickupLZPos,random(360),false,_eventFaction,true,true] call ALIVE_fnc_createProfilesCrewedVehicle; [_profiles] call _fnc_spawnHook;
 
@@ -10111,10 +10176,11 @@ switch(_operation) do {
                                                         // teleport to the ground instead of parachuting.
                                                         // Mirror the HELI_INSERT pattern exactly.
                                                         [_infantryProfile, _profiles select 1] call ALIVE_fnc_createProfileVehicleAssignment;
-                                                        [_infantryProfile, "position", _pickupLZPos] call ALIVE_fnc_profileEntity;
+                                                        [_infantryProfile, "position", if (_shipLaunch) then { _pickupLZPos call _fnc_shipSpotATL } else { _pickupLZPos }] call ALIVE_fnc_profileEntity;
                                                     };
                                                 };
                                             } forEach (_infantryProfiles select _i);
+                                            if (_shipLaunch) then { [_infantryProfiles select _i, _vehicleClass] call _fnc_shipTrim };
                                         };
                                     };
 
@@ -10183,6 +10249,8 @@ switch(_operation) do {
 
                                 };
 
+                            } else {
+                                if (_shipLaunch && {_infantryProfiles isNotEqualTo []}) then { call _fnc_shipInfDropped };
                             };
 
                             _eventTransportProfiles = _eventTransportProfiles + _transportProfiles;
