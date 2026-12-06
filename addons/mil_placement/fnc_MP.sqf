@@ -1130,6 +1130,11 @@ switch(_operation) do {
                             private _fnc_inside = { params ["_p"]; private _m = 150; ((_p select 0) > _m) && {(_p select 0) < worldSize - _m} && {(_p select 1) > _m} && {(_p select 1) < worldSize - _m} };
                             if !([_campCenter] call _fnc_inside) then { _campCenter = _candidatePos };
                             _tooClose = !([_campCenter] call _fnc_inside);
+                            // The flat-area search can move the site up to 500 m, so the spacing is
+                            // checked again where it ended up: two sites 476 m apart passed (#1190).
+                            if (!_tooClose) then {
+                                _tooClose = (_campSpacingCenters findIf {_x distance _campCenter < _randomCampsMil}) > -1;
+                            };
                         };
                         if (!_tooClose) then {
                             private _campId = format["c_%1_%2", floor (_campCenter select 0), floor (_campCenter select 1)];
@@ -1544,6 +1549,14 @@ switch(_operation) do {
             private _mpCampNeighboursReady = false;
             if (count _landClusters > 0) then {
                 private _campIndex = 0;
+                // Where this pass has built its camps. The search for clear ground can move a camp
+                // up to 800 m from its site, so two sites the spacing kept apart could still end
+                // up with their camps side by side (#1190).
+                private _campsBuilt = [];
+                private _campSpacing = (parseNumber format ["%1", [_logic,"randomCamps"] call MAINCLASS]) max 0;
+                // A site made only to hold a Random Camp (id c_<x>_<y>, unlike an ordinary cluster's c_<n>) that gets no camp is left out of the
+                // objectives below, so the commander and the force placement don't send men to empty ground.
+                private _campsSkipped = [];
                 {
                     private ["_compType","_composition","_pos","_compResult","_safePos","_safeDir"];
                     _pos = [_x,"center"] call ALiVE_fnc_HashGet;
@@ -1641,7 +1654,7 @@ switch(_operation) do {
                                     // it took 2 to 8 s, which is where a Random Camp's three seconds went.
                                     private _found = [{ _this call ALiVE_fnc_findCompositionSpawnPosition }, [_pos, _x, _envelope, "field", -1, false, 1.0, [], true]] call CBA_fnc_directCall;
                                     if (count _found == 0) exitWith {};
-                                    if ([_found select 0] call _fnc_inPlacementArea) exitWith { _compResult = _found };
+                                    if ([_found select 0] call _fnc_inPlacementArea && {(_campsBuilt findIf {_x distance2D (_found select 0) < _campSpacing}) < 0}) exitWith { _compResult = _found };
                                 };
                                 PROFILE_SCOPE_END(MPCAMPVALIDATORCALL)
                             } forEach _campTiers;
@@ -1680,6 +1693,13 @@ switch(_operation) do {
                                     _campSeats = _campSeats + ([_x] call ALIVE_fnc_vehicleCountEmptyPositions);
                                 } forEach (nearestObjects [_safePos, ["StaticWeapon"], _campEnvelope]);
                                 [_campCluster, "campSafePos", _safePos] call ALiVE_fnc_hashSet;
+                                // The objective follows the camp. It stayed on the site the search started
+                                // from, up to 800 m away, so the commander sent its men and the map showed
+                                // the camp where nothing was built (#1190). The spot was already checked to
+                                // be inside the TAOR and outside every blacklist. The commander reads the
+                                // objectives only once this module has finished, so its copy has the move.
+                                [_campCluster, "center", _safePos] call ALiVE_fnc_hashSet;
+                                _campsBuilt pushBack _safePos;
                                 [_campCluster, "campEnvelope", _campEnvelope] call ALiVE_fnc_hashSet;
                                 [_campCluster, "campSeats", _campSeats] call ALiVE_fnc_hashSet;
                                 PROFILE_SCOPE_END(MPCAMPSEATS)
@@ -1721,17 +1741,27 @@ switch(_operation) do {
                                 };
                                 // DEBUG -----------------------------------------------------------
                             } else {
-                                ["MP [%1] - Random Camp at cluster %2 SKIPPED: validator found no clear spawn position within %3m (tried %4 tiers: %5; runway / built-up area / water / off-map)",
+                                ["MP [%1] - Random Camp at cluster %2 SKIPPED: validator found no clear spawn position within %3m (tried %4 tiers: %5; runway / built-up area / water / off-map / another camp within the spacing)",
                                     _faction, _pos, _campTiers select (count _campTiers - 1), count _campTiers, _campTiers] call ALiVE_fnc_dump;
+                                private _skipId = [_x, "clusterID", ""] call ALiVE_fnc_HashGet;
+                                if (_skipId find "c_" == 0 && {count (_skipId splitString "_") == 3}) then { _campsSkipped pushBack _x };
                             };
                         };
                     };
 
                     PROFILE_SCOPE(MPCAMPNODES, "ALiVE MP startup: camp node search")
-                    [_x,"nodes",nearestObjects [_pos,["static"],50]] call ALIVE_fnc_hashSet;
+                    [_x,"nodes",nearestObjects [[_x,"center",_pos] call ALiVE_fnc_HashGet,["static"],50]] call ALIVE_fnc_hashSet;
                     PROFILE_SCOPE_END(MPCAMPNODES)
 
                 } foreach _landClusters;
+
+                if (_campsSkipped isNotEqualTo []) then {
+                    _clusters = _clusters - _campsSkipped;
+                    _landClusters = _landClusters - _campsSkipped;
+                    [_logic, "objectives", _clusters] call MAINCLASS;
+                    [_logic, "objectivesLand", _landClusters] call MAINCLASS;
+                    ["MP [%1] - %2 Random Camp site(s) got no camp and were left out of the objectives", _faction, count _campsSkipped] call ALiVE_fnc_dump;
+                };
             };
             PROFILE_SCOPE_END(MPCAMPS)
 
