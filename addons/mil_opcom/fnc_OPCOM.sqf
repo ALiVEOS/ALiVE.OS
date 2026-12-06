@@ -647,15 +647,7 @@ switch (_operation) do {
             if !(_type in ["invasion", "occupation"]) then {
                 _why = "which needs an Invasion or Occupation commander";
             } else {
-                _ship = nearestObjects [_position, ["StaticShip"], 400] param [0, objNull];
-                // a ship that can sail, left where it was placed (every Naval Legends ship is one, TheLogatron on
-                // Discord, 28 Oct): a large one, 40 m or more, not a submarine and not a boat
-                if (isNull _ship) then {
-                    private _sailing = (nearestObjects [_position, ["Ship"], 400]) select {
-                        alive _x && {!(_x isKindOf "Submarine")} && {sizeOf typeOf _x >= 40}
-                    };
-                    if (_sailing isNotEqualTo []) then { _ship = _sailing select 0 };
-                };
+                _ship = [nil, "findStartShip", _position] call ALiVE_fnc_OPCOM;
                 if (isNull _ship) then { _why = "but no ship lies within 400 m of the module" };
                 if (_why == "" && {(allMissionObjects "ALiVE_mil_logistics") isEqualTo []}) then { _why = "but there is no Military Logistics module to fly the force ashore" };
             };
@@ -2022,6 +2014,21 @@ switch (_operation) do {
     // group moves. Boats and aircraft can always go. A land vehicle can't. A group on foot can when a boat can
     // carry it at sea: the Sea Transport setting, and a boat in its faction that seats it (Jman 4 Nov: the
     // quick reaction response, and an order for a group already on an objective, sent groups across the bay)
+    // The ship a Start From Ship commander starts from, for a position (the module's): a static ship within 400 m, else
+    // a ship that can sail, left where it was placed (every Naval Legends ship is one, TheLogatron on Discord, 28 Oct):
+    // a large one, 40 m or more, not a submarine and not a boat. objNull for none. Also read by the profile system, which
+    // must leave this ship real (fnc_createProfilesFromUnits).
+    case "findStartShip": {
+        private _position = _args;
+        _result = nearestObjects [_position, ["StaticShip"], 400] param [0, objNull];
+        if (isNull _result) then {
+            private _sailing = (nearestObjects [_position, ["Ship"], 400]) select {
+                alive _x && {!(_x isKindOf "Submarine")} && {sizeOf typeOf _x >= 40}
+            };
+            if (_sailing isNotEqualTo []) then { _result = _sailing select 0 };
+        };
+    };
+
     case "seaBlocked": {
         _args params ["_profile","_to"];
         _result = false;

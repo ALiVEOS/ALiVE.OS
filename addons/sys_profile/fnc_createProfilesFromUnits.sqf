@@ -173,6 +173,25 @@ if(_createMode == "IGNORE") then {
     };
 } forEach _groups;
 
+// The ship an AI Commander starts from (Start From Ship): left real. Taken as a profile, an empty warship placed in the
+// editor is deleted while no player is near, and the commander, which looks for its ship later, found none and started
+// on land (TheLogatron on Discord, 6 Dec, an HMS Hood 94 m from the module). Only the one ship the commander will take,
+// found by the commander's own test, and only when the commander can start from it (Invasion or Occupation, with a
+// Military Logistics module); every other ship and vehicle is profiled as before.
+if (!isNil "ALiVE_fnc_OPCOM" && {(allMissionObjects "ALiVE_mil_logistics") isNotEqualTo []}) then {
+    {
+        if ((toLower format ["%1", _x getVariable ["shipStart", "false"]]) in ["true", "1"]
+            && {(_x getVariable ["controltype", "invasion"]) in ["invasion", "occupation"]}) then {
+            private _ship = [nil, "findStartShip", getPosATL _x] call ALiVE_fnc_OPCOM;
+            if (!isNull _ship) then {
+                _ship setVariable ["ALIVE_profileIgnore", true];
+                { if (!isPlayer _x && {!isNull group _x}) then { (group _x) setVariable ["ALIVE_profileIgnore", true] } } forEach (crew _ship);
+                ["ALIVE_fnc_createProfilesFromUnits - the %1 at %2 is left real: the AI Commander at %3 starts from it", typeOf _ship, mapGridPosition _ship, mapGridPosition _x] call ALiVE_fnc_dump;
+            };
+        };
+    } forEach (allMissionObjects "ALiVE_mil_OPCOM");
+};
+
 // Anything already marked to be left alone is left alone, whichever mode this is.
 // ALIVE_profileIgnore is honoured by every virtualisation pass that runs DURING a
 // mission, and it was the one thing this pass ignored: it only ever subtracted
