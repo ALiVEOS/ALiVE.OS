@@ -1,5 +1,5 @@
-// Generated 2026-12-06 from 186 terrain indexes in addons/main/static: every model at least two indexes list and
-// all of them categorise the same way (4158 models: 2613 categorised, 1545 blacklist only). The in-game indexer
+// Generated 2026-12-06 from 189 terrain indexes in addons/main/static: every model at least two indexes list and
+// all of them categorise the same way (4168 models: 2619 categorised, 1549 blacklist only). The in-game indexer
 // fills these in without asking when its Known Categories setting is Yes. Regenerated, not edited by hand.
 [
     ["a3\air_f_orange\uav_06\box_uav_06_f.p3d", ["ALIVE_Indexing_Blacklist"]],
@@ -2204,6 +2204,7 @@
     ["ca\roads_e\sidewalks\sw_c_crosst_ep1.p3d", ["ALIVE_Indexing_Blacklist"]],
     ["ca\roads_pmc\bridge\bridge_asf_pmc.p3d", ["ALIVE_Indexing_Blacklist"]],
     ["ca\roads_pmc\sidewalks\sw_c_end_r_pmc.p3d", ["ALIVE_Indexing_Blacklist"]],
+    ["ca\roads_pmc\sidewalks\sw_c_turn_pmc.p3d", ["ALIVE_Indexing_Blacklist"]],
     ["ca\structures\a_municipaloffice\a_municipaloffice.p3d", ["ALIVE_civilianSettlementBuildingTypes"]],
     ["ca\structures\a_tvtower\a_tvtower_base.p3d", ["ALIVE_civilianCommsBuildingTypes"]],
     ["ca\structures\a_tvtower\a_tvtower_mid.p3d", ["ALIVE_civilianCommsBuildingTypes"]],
@@ -3875,7 +3876,10 @@
     ["ww2\objects_m\structures\if_buildings2_m\ww2_dlc1_corner_house_3_damaged.p3d", ["ALIVE_civilianSettlementBuildingTypes"]],
     ["ww2\objects_m\structures\if_buildings_m\ww2_admin.p3d", ["ALIVE_civilianSettlementBuildingTypes"]],
     ["ww2\objects_m\structures\if_buildings_m\ww2_apteka.p3d", ["ALIVE_civilianSettlementBuildingTypes"]],
+    ["ww2\objects_m\structures\if_buildings_m\ww2_banya.p3d", ["ALIVE_civilianSettlementBuildingTypes"]],
+    ["ww2\objects_m\structures\if_buildings_m\ww2_banya_destroyed.p3d", ["ALIVE_civilianSettlementBuildingTypes"]],
     ["ww2\objects_m\structures\if_buildings_m\ww2_central_3e_1.p3d", ["ALIVE_civilianSettlementBuildingTypes"]],
+    ["ww2\objects_m\structures\if_buildings_m\ww2_chik_house.p3d", ["ALIVE_civilianSettlementBuildingTypes"]],
     ["ww2\objects_m\structures\if_buildings_m\ww2_chik_house2.p3d", ["ALIVE_civilianSettlementBuildingTypes", "ALIVE_civilianPopulationBuildingTypes"]],
     ["ww2\objects_m\structures\if_buildings_m\ww2_city_house_2e_lone.p3d", ["ALIVE_civilianSettlementBuildingTypes", "ALIVE_civilianHQBuildingTypes", "ALIVE_civilianPopulationBuildingTypes"]],
     ["ww2\objects_m\structures\if_buildings_m\ww2_city_house_2e_lone_2.p3d", ["ALIVE_civilianSettlementBuildingTypes"]],
@@ -3898,6 +3902,7 @@
     ["ww2\objects_m\structures\if_buildings_m\ww2_dom_pl_avrg.p3d", ["ALIVE_civilianSettlementBuildingTypes"]],
     ["ww2\objects_m\structures\if_buildings_m\ww2_dom_pl_big.p3d", ["ALIVE_civilianSettlementBuildingTypes"]],
     ["ww2\objects_m\structures\if_buildings_m\ww2_dom_pl_big2.p3d", ["ALIVE_civilianSettlementBuildingTypes"]],
+    ["ww2\objects_m\structures\if_buildings_m\ww2_dom_pl_big_damage.p3d", ["ALIVE_civilianSettlementBuildingTypes", "ALIVE_civilianPopulationBuildingTypes"]],
     ["ww2\objects_m\structures\if_buildings_m\ww2_dom_pl_sml.p3d", ["ALIVE_civilianSettlementBuildingTypes", "ALIVE_civilianPopulationBuildingTypes"]],
     ["ww2\objects_m\structures\if_buildings_m\ww2_dom_pol.p3d", ["ALIVE_civilianSettlementBuildingTypes", "ALIVE_civilianHQBuildingTypes", "ALIVE_civilianPopulationBuildingTypes"]],
     ["ww2\objects_m\structures\if_buildings_m\ww2_hata_2.p3d", ["ALIVE_civilianSettlementBuildingTypes"]],
@@ -3909,11 +3914,13 @@
     ["ww2\objects_m\structures\if_buildings_m\ww2_house_small_1.p3d", ["ALIVE_civilianSettlementBuildingTypes", "ALIVE_civilianPopulationBuildingTypes"]],
     ["ww2\objects_m\structures\if_buildings_m\ww2_hq.p3d", ["ALIVE_civilianSettlementBuildingTypes", "ALIVE_civilianHQBuildingTypes", "ALIVE_civilianPopulationBuildingTypes"]],
     ["ww2\objects_m\structures\if_buildings_m\ww2_kirpich_1floor.p3d", ["ALIVE_civilianSettlementBuildingTypes", "ALIVE_civilianPopulationBuildingTypes"]],
+    ["ww2\objects_m\structures\if_buildings_m\ww2_kladovka_1.p3d", ["ALIVE_civilianSettlementBuildingTypes"]],
     ["ww2\objects_m\structures\if_buildings_m\ww2_kostel_2.p3d", ["ALIVE_civilianSettlementBuildingTypes"]],
     ["ww2\objects_m\structures\if_buildings_m\ww2_market1.p3d", ["ALIVE_Indexing_Blacklist"]],
     ["ww2\objects_m\structures\if_buildings_m\ww2_market2.p3d", ["ALIVE_Indexing_Blacklist"]],
     ["ww2\objects_m\structures\if_buildings_m\ww2_market3.p3d", ["ALIVE_Indexing_Blacklist"]],
     ["ww2\objects_m\structures\if_buildings_m\ww2_sarai_big.p3d", ["ALIVE_Indexing_Blacklist"]],
+    ["ww2\objects_m\structures\if_buildings_m\ww2_sarai_mid.p3d", ["ALIVE_civilianSettlementBuildingTypes", "ALIVE_civilianPopulationBuildingTypes"]],
     ["ww2\objects_m\structures\if_buildings_m\ww2_setka_tank.p3d", ["ALIVE_militaryBuildingTypes"]],
     ["ww2\objects_m\structures\if_buildings_m\ww2_well.p3d", ["ALIVE_civilianSettlementBuildingTypes"]],
     ["ww2\objects_m\structures\if_buildings_m\ww2_wire_2.p3d", ["ALIVE_Indexing_Blacklist"]],
@@ -3931,6 +3938,9 @@
     ["ww2\objects_m\structures\if_buildingsrw_m\ww2_shed_w02_ruins.p3d", ["ALIVE_civilianSettlementBuildingTypes"]],
     ["ww2\objects_m\structures\if_buildingsrw_m\ww2_shed_w03.p3d", ["ALIVE_civilianSettlementBuildingTypes"]],
     ["ww2\objects_m\structures\if_buildingsrw_m\ww2_shed_w4.p3d", ["ALIVE_civilianSettlementBuildingTypes"]],
+    ["ww2\objects_m\structures\if_buildingsrw_m\ww2_wicker_fence_short.p3d", ["ALIVE_Indexing_Blacklist"]],
+    ["ww2\objects_m\structures\if_buildingsrw_m\ww2_zed_civil.p3d", ["ALIVE_Indexing_Blacklist"]],
+    ["ww2\objects_m\structures\if_buildingsrw_m\ww2_zed_civil_down.p3d", ["ALIVE_Indexing_Blacklist"]],
     ["ww2\objects_m\structures\if_buildingsrwwinter_m\ww2_gryada_w.p3d", ["ALIVE_Indexing_Blacklist"]],
     ["ww2\objects_m\structures\if_buildingsrwwinter_m\ww2_mil_barracks_l_w.p3d", ["ALIVE_militaryBuildingTypes", "ALIVE_militaryParkingBuildingTypes", "ALIVE_militarySupplyBuildingTypes", "ALIVE_militaryHQBuildingTypes"]],
     ["ww2\objects_m\structures\if_buildingsrwwinter_m\ww2_mil_barracks_w.p3d", ["ALIVE_militaryBuildingTypes", "ALIVE_militarySupplyBuildingTypes", "ALIVE_militaryHQBuildingTypes"]],
