@@ -9910,8 +9910,11 @@ switch(_operation) do {
                             _transportProfiles = [];
                             _transportVehicleProfiles = [];
 
-                            if(count _transportGroups == 0) then {
-                                _transportGroups = [ALIVE_sideDefaultAirTransport,_side] call ALIVE_fnc_hashGet;
+                            // The side's helicopters when the faction has none that can land: its list may hold only
+                            // VTOLs, which are filtered out below, and the wave was then left with nothing to fly
+                            // (the AI Commander, seeing no helicopter of the faction, had asked on the side's)
+                            if ({_x isKindOf "Helicopter"} count _transportGroups == 0) then {
+                                _transportGroups = +([ALIVE_sideDefaultAirTransport,_side,[]] call ALIVE_fnc_hashGet);
                                 ["Military Logistics", _eventFaction, "air transport", _side] call ALiVE_fnc_reportVanillaFallback;
                             };
 
