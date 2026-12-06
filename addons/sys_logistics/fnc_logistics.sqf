@@ -478,7 +478,11 @@ switch (_operation) do {
             _id = _object getvariable QGVAR(ID);
 
             if (isnil "_id") then {
-                private _pos = getposATL _object;
+                //An object placed in Eden is keyed on where Eden put it, taken before anything moved it
+                //(XEH_postInit): a vehicle set down above the ground settled somewhere new on each load,
+                //so its key changed, its saved entry was dropped as moved in Eden, and the load after
+                //that deleted it
+                private _pos = _object getVariable [QGVAR(STARTPOS), getposATL _object];
                 //x and y are kept apart: run together, a crate at x 1904 y 5700 and one of the same class
                 //at x 190 y 45700 shared a key, and one overwrote the other in the save. Saves made before
                 //this keep the old keys, which the load still finds ("state" below)
@@ -1542,6 +1546,8 @@ switch (_operation) do {
             TRACE_1("ALiVE SYS LOGISTICS Setting IDs and EHs on existing objects!",_logic);
 
             {
+                //its Eden spot, if postInit didn't get to it first: the key is made from it
+                if (isNil {_x getVariable QGVAR(STARTPOS)}) then { _x setVariable [QGVAR(STARTPOS), getPosATL _x] };
                 [_logic,"id",_x] call ALiVE_fnc_logistics;
                 [_logic,"setEH",[_x]] call ALiVE_fnc_logistics;
                 //there when the mission started: saved with a mark, so a later Eden move doesn't double it
@@ -1566,6 +1572,8 @@ switch (_operation) do {
             _createdObjects = [];
             _existing = [];
             _blacklist = ["Man"];
+            private _savedCount = count (GVAR(STORE) select 1);
+            private _movedKeys = 0;
 
             //if objectID is existing in store then reapply object state (_pos,_vecDirUp,_damage,_fuel)
             {
@@ -1610,6 +1618,44 @@ switch (_operation) do {
                             [GVAR(STORE),_id,_oldArgs] call ALiVE_fnc_HashSet;
                             [GVAR(STORE),_oldId] call ALiVE_fnc_HashRem;
                             _args = _oldArgs;
+                            _movedKeys = _movedKeys + 1;
+                        };
+                    };
+
+                    //An Eden object saved under a key from where it had settled (saves made before Eden objects
+                    //were keyed on their Eden spot): the nearest unclaimed record of its class whose key sits
+                    //within 10 m of its Eden spot is its own, and moves to its key. The key says where it was
+                    //when it was first keyed, so this works however far it was driven later. Keys that belong
+                    //to its neighbours of the same class are left for them
+                    if (isnil "_args" && {!isNil {_x getVariable QGVAR(STARTPOS)}}) then {
+                        private _obj = _x;
+                        private _start = _obj getVariable QGVAR(STARTPOS);
+                        private _prefix = (typeOf _obj) + "_";
+                        private _taken = (_startObjects select {_x != _obj && {typeOf _x == typeOf _obj} && {(_x distance2D _obj) < 30}}) apply {[MOD(SYS_LOGISTICS),"id",_x] call ALiVE_fnc_logistics};
+                        private _best = "";
+                        private _bestDist = 10;
+                        {
+                            if ((_x find _prefix) == 0 && {!(_x in _existing)} && {!(_x in _taken)} && {_x != _id}) then {
+                                private _parts = (_x select [count _prefix]) splitString "_";
+                                private _at = [];
+                                if (count _parts >= 2) then {
+                                    _at = [parseNumber (_parts select 0), parseNumber (_parts select 1)];
+                                } else {
+                                    //a key with x and y run together can't be read back: use where it was saved
+                                    private _rec = [GVAR(STORE),_x] call ALiVE_fnc_HashGet;
+                                    if (!isNil "_rec") then { _at = [_rec,QGVAR(POSITION),[]] call ALiVE_fnc_HashGet };
+                                };
+                                if (_at isEqualType [] && {count _at >= 2} && {(_at distance2D _start) < _bestDist}) then {
+                                    _best = _x;
+                                    _bestDist = _at distance2D _start;
+                                };
+                            };
+                        } forEach +(GVAR(STORE) select 1);
+                        if (_best != "") then {
+                            _args = [GVAR(STORE),_best] call ALiVE_fnc_HashGet;
+                            [GVAR(STORE),_id,_args] call ALiVE_fnc_HashSet;
+                            [GVAR(STORE),_best] call ALiVE_fnc_HashRem;
+                            _movedKeys = _movedKeys + 1;
                         };
                     };
 
@@ -1644,6 +1690,7 @@ switch (_operation) do {
                     _x setVariable [QGVAR(SKIPSTATE),true];
                 };
             } foreach _startObjects;
+            ["SYS LOGISTICS - load: %1 saved entries, %2 matched to mission objects, %3 of them found under an older key", _savedCount, count _existing, _movedKeys] call ALiVE_fnc_dump;
 
             //creating and remapping non existing vehicles
             {

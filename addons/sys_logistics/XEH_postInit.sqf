@@ -87,3 +87,20 @@ if (isServer && {isClass (configFile >> "CfgPatches" >> "ace_cargo")}) then {
         }, [_item], 1] call CBA_fnc_waitAndExecute;
     }] call CBA_fnc_addEventHandler;
 };
+
+// ============================================================================
+// Where each mission-placed object stood when the mission started, before
+// anything moved it. Player Logistics keys an Eden object on this spot, so it
+// gets the same key on every load wherever it settles (a vehicle set down
+// above the ground rolled a few metres each time, so its saved entry was
+// dropped and the next load deleted it). Server only: the store lives there.
+// ============================================================================
+if (isServer) then {
+    private _kinds = ["Reammobox_F","Static","ThingX","LandVehicle","Air","Ship"];
+    {
+        private _object = _x;
+        if ((_kinds findIf {_object isKindOf _x}) > -1 && {isNil {_object getVariable QGVAR(STARTPOS)}}) then {
+            _object setVariable [QGVAR(STARTPOS), getPosATL _object];
+        };
+    } forEach (allMissionObjects "");
+};
