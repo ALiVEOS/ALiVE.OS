@@ -254,16 +254,19 @@ NEO_fnc_csClearStand = {
     private _rwReach = if (_heli) then { _half + 10 } else { _half + 75 };
     private _on = [_lines, _stand, _reach] call NEO_fnc_csOnTaxiLine;
     private _onRw = [_runways, _stand, _rwReach] call NEO_fnc_csOnTaxiLine;
-    if (_on isEqualTo [] && {_onRw isEqualTo []}) exitWith { +_stand call _fnc_record };
+    // and ground steeper than 10 degrees, which the clear spots below are kept under: an aircraft made there slides off.
+    // A Blackfoot on Quickstart's 18 degree CAS stand slid 46 m downhill and was destroyed (6 Dec)
+    private _tilt = acos ((((surfaceNormal _stand) select 2) max -1) min 1);
+    if (_on isEqualTo [] && {_onRw isEqualTo []} && {_tilt <= 10}) exitWith { +_stand call _fnc_record };
     if (_roofed >= 0) exitWith {
         ["COMBAT SUPPORT - %1 (%2): its stand at %3 is under a roof or in a revetment, so it stays there", _callsign, typeOf _veh, mapGridPosition _stand] call ALiVE_fnc_dump;
         +_stand call _fnc_record
     };
-    private _why = if (_on isEqualTo []) then {
+    private _why = if (_on isEqualTo [] && {_onRw isEqualTo []}) then { format ["on a slope of %1 degrees", round _tilt] } else { if (_on isEqualTo []) then {
         format ["%1 m from the runway centreline of airport %2", _onRw select 1, _onRw select 0]
     } else {
         format ["%1 m from a taxi route of airport %2", _on select 1, _on select 0]
-    };
+    } };
 
     // the air commander's stands, from its ledger, when it has placed them by now
     private _ato = [];
@@ -351,17 +354,19 @@ NEO_fnc_csClearStand = {
         if (_spot isNotEqualTo []) exitWith {};
     } forEach ([[true, false], [false]] select _heli);
     if (_spot isEqualTo []) exitWith {
-        ["COMBAT SUPPORT - %1 (%2): its stand at %3 is %4, and no clear spot was found within 180 m, so it stays there and may be in the way of other aircraft",
-            _callsign, typeOf _veh, mapGridPosition _stand, _why] call ALiVE_fnc_dump;
+        ["COMBAT SUPPORT - %1 (%2): its stand at %3 is %4, and no clear spot was found within 180 m, so it stays there%5",
+            _callsign, typeOf _veh, mapGridPosition _stand, _why, ["", " and may be in the way of other aircraft"] select (_on isNotEqualTo [] || {_onRw isNotEqualTo []})] call ALiVE_fnc_dump;
         +_stand call _fnc_record
     };
     private _q = [_wayLines, _spot] call NEO_fnc_csNearestOnLines;
     // a helicopter keeps its heading: it needs no way out
     private _hdg = if (_heli || {_q isEqualTo []}) then { getDir _veh } else { _spot getDir _q };
     _veh setVariable ["NEO_csStandDir", _hdg];
-    ["COMBAT SUPPORT - %1 (%2): its stand at %3 was %4, where it would be in the way of other aircraft, so its stand is now %5 m away at %6 (%7), facing %8 towards the taxi route%9",
+    private _inWay = _on isNotEqualTo [] || {_onRw isNotEqualTo []};
+    ["COMBAT SUPPORT - %1 (%2): its stand at %3 was %4, %10, so its stand is now %5 m away at %6 (%7), facing %8%9",
         _callsign, typeOf _veh, format ["%1 (%2)", mapGridPosition _stand, [round (_stand select 0), round (_stand select 1)]], _why, round (_spot distance2D _stand), mapGridPosition _spot, [round (_spot select 0), round (_spot select 1)],
-        round _hdg, if (_needWay) then { "" } else { " (no spot nearby had a clear way to it)" }] call ALiVE_fnc_dump;
+        round _hdg, if (_heli || {_q isEqualTo []}) then { "" } else { if (_needWay) then { " towards the taxi route" } else { " towards the taxi route (no spot nearby had a clear way to it)" } },
+        ["where an aircraft would slide off", "where it would be in the way of other aircraft"] select _inWay] call ALiVE_fnc_dump;
     _spot call _fnc_record
 };
 // [vehicle, stand, direction] puts an aircraft standing on the ground somewhere else onto its stand: after a load it
@@ -377,7 +382,9 @@ NEO_fnc_csToStand = {
         // stayed where it was (19 Nov)
         _veh setPosATL [_stand select 0, _stand select 1, 0];
         _veh setDir _dir;
-        _veh setVectorUp [0, 0, 1];
+        // lined up with the ground, not forced level: a stand may slope up to 10 degrees, and a level Blackfoot put
+        // there had one end in the ground and was thrown 150 m into the air each time it was put on it (6 Dec)
+        _veh setVectorUp (surfaceNormal _stand);
         _veh setVelocity [0, 0, 0];
     };
     call _fnc_put;

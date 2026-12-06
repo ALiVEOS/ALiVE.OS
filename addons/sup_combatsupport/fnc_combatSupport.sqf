@@ -849,6 +849,9 @@ switch(_operation) do {
                             if (count _veh == 0) then {
                                 _grp = createGroup _side;
                                 _veh = createVehicle [_type, _pos, [], 0, "CAN_COLLIDE"];
+                                // made on a slope its stand is moved off below (NEO_fnc_csClearStand): held still until then. Left to itself, a
+                                // Blackfoot on Quickstart's 18 degree CAS stand slid down the hill and was destroyed (6 Dec)
+                                if (_height <= 0 && {(_pos select 2) < 1.5} && {((surfaceNormal _pos) select 2) < 0.985}) then { _veh enableSimulationGlobal false };
                                 _veh setDir _dir;
                                 _veh setPosATL _pos;
 
@@ -915,6 +918,9 @@ switch(_operation) do {
                             if (_height <= 0) then {
                                 _pos = [_veh, _pos, _callsign] call NEO_fnc_csClearStand;
                                 _dir = _veh getVariable ["NEO_csStandDir", _dir];
+                                // released just before the move, not after it: released after, the aircraft was put on its stand while held, and
+                                // the game threw it 20 m up as it let go, killing one of its crew (6 Dec)
+                                if (!simulationEnabled _veh) then { _veh enableSimulationGlobal true };
                                 [_veh, _pos, _dir] call NEO_fnc_csToStand;
                             };
 
@@ -1026,6 +1032,9 @@ switch(_operation) do {
                             if (count _veh == 0) then {
                                 _grp = createGroup _side;
                                 _veh = createVehicle [_type, _pos, [], 0, "CAN_COLLIDE"];
+                                // made on a slope its stand is moved off below (NEO_fnc_csClearStand): held still until then. Left to itself, a
+                                // Blackfoot on Quickstart's 18 degree CAS stand slid down the hill and was destroyed (6 Dec)
+                                if (_height <= 0 && {(_pos select 2) < 1.5} && {((surfaceNormal _pos) select 2) < 0.985}) then { _veh enableSimulationGlobal false };
                                 _veh setDir _dir;
                                 _veh setPosATL _pos;
 
@@ -1124,6 +1133,8 @@ switch(_operation) do {
                                     _onRunwayStart = true;
                                     _pos = _start select 0;
                                     _dir = _start select 1;
+                                    // held since it was made on a slope (above): released before the move, as on its stand below
+                                    if (!simulationEnabled _veh) then { _veh enableSimulationGlobal true };
                                     _veh setVelocity [0, 0, 0];
                                     _veh setDir _dir;
                                     _veh setPosATL _pos;
@@ -1136,6 +1147,9 @@ switch(_operation) do {
                             if (!_onRunwayStart && {_height <= 0}) then {
                                 _pos = [_veh, _pos, _callsign] call NEO_fnc_csClearStand;
                                 _dir = _veh getVariable ["NEO_csStandDir", _dir];
+                                // released just before the move, not after it: released after, the aircraft was put on its stand while held, and
+                                // the game threw it 20 m up as it let go, killing one of its crew (6 Dec)
+                                if (!simulationEnabled _veh) then { _veh enableSimulationGlobal true };
                                 [_veh, _pos, _dir] call NEO_fnc_csToStand;
                             };
 
