@@ -338,8 +338,17 @@ switch(_operation) do {
 
             if (isnil "_profilesCatagorisedSide") exitwith {["Error on detecting correct side #hash for profile %1",_profileID] call ALiVE_fnc_dump};
 
-            // store on main profiles hash
-            [_profiles, _profileID, _profile] call ALIVE_fnc_hashSet;
+            // store on main profiles hash. An ID the native index doesn't hold is in neither this hash nor the side
+            // hash below (unregisterProfile takes it out of all three together), so it is appended to the hash's keys
+            // and values as one pair: ALIVE_fnc_hashSet would first scan every key for it, which made registering
+            // the whole mission's profiles grow with the square of their number. An ID already held keeps the old path.
+            private _isNewID = !(_profileID in _profilesById);
+            if (_isNewID) then {
+                (_profiles select 1) pushBack _profileID;
+                (_profiles select 2) pushBack _profile;
+            } else {
+                [_profiles, _profileID, _profile] call ALIVE_fnc_hashSet;
+            };
 
             // Maintain the native profile-ID index.
             _profilesById set [_profileID, _profile];
@@ -375,7 +384,12 @@ switch(_operation) do {
                 // store profile on side hash
                 private _profilesBySideFull = [_logic,"profilesBySideFull"] call ALIVE_fnc_hashGet;
                 private _profilesSideFull = [_profilesBySideFull, _profileSide] call ALIVE_fnc_hashGet;
-                [_profilesSideFull, _profileID, _profile] call ALIVE_fnc_hashSet;
+                if (_isNewID) then {
+                    (_profilesSideFull select 1) pushBack _profileID;
+                    (_profilesSideFull select 2) pushBack _profile;
+                } else {
+                    [_profilesSideFull, _profileID, _profile] call ALIVE_fnc_hashSet;
+                };
 
                 // store reference to main profile on by faction hash
 
