@@ -5947,6 +5947,18 @@ switch (_operation) do {
             ["_insertAtFront", false, [false]]
         ];
 
+        // An objective centred on a runway or taxiway sent its groups to stop there, in the way of every aircraft using
+        // it: on CUP Takistan, two motorised groups and their vehicles held 1 m from Rasman's runway centreline (6 Dec).
+        // Its centre is moved clear, the same way every time, so the same objective added again still matches.
+        // One a player placed is left where it was put. A saved campaign's objectives are loaded as saved, not through here
+        private _asGiven = +_pos;
+        if (!_playerCreated && {!isNil "ALiVE_airsideFields"} && {!isNil "ALiVE_fnc_airsideClear"}) then { _pos = [_pos, [1, 2]] call ALiVE_fnc_airsideClear };
+        // then 30 m further the same way: just clear, the groups gathered round it still stood inside the runway strip
+        if ((_pos distance2D _asGiven) > 0.5) then {
+            private _further = _asGiven getPos [(_asGiven distance2D _pos) + 30, _asGiven getDir _pos];
+            if !([_further, 0, [1, 2]] call ALiVE_fnc_isAirside) then { _pos = [_further select 0, _further select 1, _pos param [2, 0]] };
+        };
+
         // The same objective added again (same id, same place) hands back the one already there.
         // A script-added objective is saved with the commander's own, so a mission that adds it
         // at every start gave a persistent commander two under one id from its second session
@@ -5955,7 +5967,8 @@ switch (_operation) do {
         private _existing = ([_logic,"objectivesByID"] call ALiVE_fnc_HashGet) get _id;
         if (!isNil "_existing" && {!([_existing,"deleted",false] call ALiVE_fnc_HashGet)}) then {
             private _there = [_existing,"center",[0,0,0]] call ALiVE_fnc_HashGet;
-            if ((_there distance2D _pos) < 1) then {
+            // as given too: one a mission adds at every start was saved where it was given before centres were moved off runways
+            if ((_there distance2D _pos) < 1 || {(_there distance2D _asGiven) < 1}) then {
                 _result = _existing;
             } else {
                 ["OPCOM operation 'addObjective': objective id %1 is already in use at %2, adding a second at %3 under the same id", _id, _there, _pos] call ALiVE_fnc_dump;

@@ -1375,7 +1375,10 @@ switch(_operation) do {
 
                         if !(ALIVE_loadProfilesPersistent) then {
 	                        _group = ["Infantry",_faction] call ALIVE_fnc_configGetRandomGroup;
-	                        _profiles = [_group, position _hqBuilding, random 360, true, _faction, false, false, "STEALTH", _onEachSpawn, _onEachSpawnOnce] call ALIVE_fnc_createProfilesFromGroupConfig;
+	                        // the HQ guard starts off a runway or taxiway, as the objective groups below do
+	                        private _guardStart = position _hqBuilding;
+	                        if (!isNil "ALiVE_airsideFields" && {!isNil "ALiVE_fnc_airsideClear"}) then { _guardStart = [_guardStart, [1, 2]] call ALiVE_fnc_airsideClear };
+	                        _profiles = [_group, _guardStart, random 360, true, _faction, false, false, "STEALTH", _onEachSpawn, _onEachSpawnOnce] call ALIVE_fnc_createProfilesFromGroupConfig;
 
 	                        {
 	                            if (([_x,"type"] call ALiVE_fnc_HashGet) == "entity") then {
@@ -1489,7 +1492,10 @@ switch(_operation) do {
 
                         if !(ALIVE_loadProfilesPersistent) then {
                             _group = ["Infantry",_faction] call ALIVE_fnc_configGetRandomGroup;
-                            _profiles = [_group, _safePos, random 360, true, _faction, false, false, "STEALTH", _onEachSpawn, _onEachSpawnOnce] call ALIVE_fnc_createProfilesFromGroupConfig;
+                            // the HQ guard starts off a runway or taxiway, as the objective groups below do
+                            private _guardStart = _safePos;
+                            if (!isNil "ALiVE_airsideFields" && {!isNil "ALiVE_fnc_airsideClear"}) then { _guardStart = [_guardStart, [1, 2]] call ALiVE_fnc_airsideClear };
+                            _profiles = [_group, _guardStart, random 360, true, _faction, false, false, "STEALTH", _onEachSpawn, _onEachSpawnOnce] call ALIVE_fnc_createProfilesFromGroupConfig;
 
                             {
                                 if (([_x,"type"] call ALiVE_fnc_HashGet) == "entity") then {
@@ -3315,6 +3321,9 @@ switch(_operation) do {
                                         };
                                     };
 
+                                    // off a runway or taxiway: a group started on one sits in the way of every aircraft using it. On CUP Takistan a
+                                    // tank and two infantry groups started 21-30 m from Loy Manara's runway centreline (6 Dec)
+                                    if (!_inArtyZone && {!isNil "ALiVE_airsideFields"} && {!isNil "ALiVE_fnc_airsideClear"}) then { _position = [_position, [1, 2]] call ALiVE_fnc_airsideClear };
                                     if!(surfaceIsWater _position) then {
                                         _profiles = [_group, _position, _activeDir, true, _faction, false, false, "STEALTH", _onEachSpawn, _onEachSpawnOnce] call ALIVE_fnc_createProfilesFromGroupConfig;
                                         // and each of its guns its own clear spot inside the marker, rather than the group's 20 m spread around it
@@ -3540,6 +3549,9 @@ switch(_operation) do {
                                     };
                                 };
 
+                                // off a runway or taxiway: a group started on one sits in the way of every aircraft using it. On CUP Takistan a
+                                // tank and two infantry groups started 21-30 m from Loy Manara's runway centreline (6 Dec)
+                                if (!_inArtyZone && {!isNil "ALiVE_airsideFields"} && {!isNil "ALiVE_fnc_airsideClear"}) then { _position = [_position, [1, 2]] call ALiVE_fnc_airsideClear };
                                 if!(surfaceIsWater _position) then {
                                     _profiles = [_group, _position, _activeDir, true, _faction, false, false, "STEALTH", _onEachSpawn, _onEachSpawnOnce] call ALIVE_fnc_createProfilesFromGroupConfig;
                                     // and each of its guns its own clear spot inside the marker, rather than the group's 20 m spread around it

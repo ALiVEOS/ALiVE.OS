@@ -306,6 +306,10 @@ if(count _config > 0) then {
             _vehiclePosition set [2, _position select 2]; // Make sure that you honour the original height if above 50
         };
 
+        // off a runway or taxiway: a group's vehicles stand 20 to 80 m around it, so on CUP Takistan a tank platoon placed
+        // beside Loy Manara's runway had all four tanks on the runway strip (6 Dec)
+        if ((_position select 2) <= 50 && {!isNil "ALiVE_airsideFields"} && {!isNil "ALiVE_fnc_airsideClear"}) then { _vehiclePosition = [_vehiclePosition, [1, 2]] call ALiVE_fnc_airsideClear };
+
         // ["V: %1 %2 %3 %4",_vehicle,_vehicleClass, _position select 2, _vehiclePosition select 2] call ALIVE_fnc_dump;
 
         _profileVehicle = [nil, "create"] call ALIVE_fnc_profileVehicle;
