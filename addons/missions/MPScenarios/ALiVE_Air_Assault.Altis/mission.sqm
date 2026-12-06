@@ -10361,7 +10361,26 @@ class Mission
 						};
 					};
 				};
-				nAttributes=2;
+				class Attribute2
+				{
+					property="ALiVE_sup_logistics_hub_hub_trade_in";
+					expression="_this setVariable ['hub_trade_in',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"STRING"
+								};
+							};
+							value="ENEMY";
+						};
+					};
+				};
+				nAttributes=3;
 			};
 		};
 	};
