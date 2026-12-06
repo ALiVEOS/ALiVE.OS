@@ -472,6 +472,13 @@ if(isServer) then {
     // below come from that load (read too soon, they were undefined and the civilian menu never opened)
     waitUntil {missionNamespace getVariable ["ALiVE_STATIC_DATA_LOADED", false]};
 
+    // Players' machines read the insurgent factions after waiting for waterItems below, so share them first.
+    // A mission saved in Eden between April and December 2026 holds an expression for insurgentFaction that kept
+    // it on the server (Eden saves the expression into mission.sqm, so fixing the module's config only helps
+    // missions saved again), and players read it as empty.
+    _logic setVariable ["insurgentFaction", _logic getVariable ["insurgentFaction", []], true];
+    _logic setVariable ["insurgentFactionManual", _logic getVariable ["insurgentFactionManual", ""], true];
+
     _logic setVariable ["waterItems", ALiVE_CivPop_Interaction_WaterItems + _customWaterItems, true];
     _logic setVariable ["rationItems", ALiVE_CivPop_Interaction_RationItems + _customRationItems, true];
 
