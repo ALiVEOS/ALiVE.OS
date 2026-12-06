@@ -856,6 +856,24 @@
     <Portuguese>Ninguém mais pode estar no veículo ou no canhão quando o entrega.</Portuguese>
     <Russian>Когда вы сдаёте технику или орудие, в них не должно быть никого другого.</Russian>
 </Key>
+<Key ID="STR_ALIVE_PR_SETDOWN">
+    <English>Set Down At</English>
+    <Spanish>Dejar en</Spanish>
+    <French>Déposer à</French>
+    <Portuguese>Deixar em</Portuguese>
+    <Russian>Место высадки</Russian>
+    <Chinesesimp>投放地点</Chinesesimp>
+    <Chinese>投放地點</Chinese>
+</Key>
+<Key ID="STR_ALIVE_PR_SETDOWN_COMMENT">
+    <English>Where deliveries are set down: marker names or object class names separated by commas (for example Land_HelipadEmpty_F). When a player picks a spot within 300 m of one of them, the delivery goes to the nearest one instead. Leave empty to deliver to the spot the player picks.</English>
+    <Spanish>Dónde se dejan las entregas: nombres de marcadores o nombres de clase de objetos separados por comas (por ejemplo Land_HelipadEmpty_F). Si un jugador elige un punto a menos de 300 m de uno de ellos, la entrega va al más cercano. Déjalo vacío para entregar en el punto que elija el jugador.</Spanish>
+    <French>Où les livraisons sont déposées : noms de marqueurs ou noms de classe d'objets séparés par des virgules (par exemple Land_HelipadEmpty_F). Si un joueur choisit un point à moins de 300 m de l'un d'eux, la livraison va au plus proche. Laissez vide pour livrer au point choisi par le joueur.</French>
+    <Portuguese>Onde as entregas são deixadas: nomes de marcadores ou nomes de classe de objetos separados por vírgulas (por exemplo Land_HelipadEmpty_F). Quando um jogador escolhe um ponto a menos de 300 m de um deles, a entrega vai para o mais próximo. Deixe vazio para entregar no ponto que o jogador escolher.</Portuguese>
+    <Russian>Куда доставляются грузы: имена маркеров или классов объектов через запятую (например, Land_HelipadEmpty_F). Если игрок выбирает точку в пределах 300 м от одного из них, груз доставляется к ближайшему. Оставьте пустым, чтобы доставлять в точку, выбранную игроком.</Russian>
+    <Chinesesimp>补给的投放位置：用逗号分隔的标记名称或物体类名（例如 Land_HelipadEmpty_F）。玩家选择的位置在其中某个 300 米以内时，补给会改投到最近的那个。留空则投放到玩家选择的位置。</Chinesesimp>
+    <Chinese>補給的投放位置：以逗號分隔的標記名稱或物件類別名稱（例如 Land_HelipadEmpty_F）。玩家選擇的位置在其中某個 300 公尺以內時，補給會改投到最近的那個。留空則投放到玩家選擇的位置。</Chinese>
+</Key>
 <Key ID="STR_ALIVE_HUB_SETDOWN">
     <English>Set Down At</English>
 </Key>

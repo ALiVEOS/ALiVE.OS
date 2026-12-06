@@ -188,6 +188,7 @@ class CfgVehicles {
                                 class No { name = "No"; value = false; };
                             };
                     };
+                    class pr_setdown : Edit { property = "ALiVE_sup_player_resupply_pr_setdown"; displayName = "$STR_ALIVE_PR_SETDOWN"; tooltip = "$STR_ALIVE_PR_SETDOWN_COMMENT"; typeName = "STRING"; defaultValue = """"""; };
                     // ── TABLET CATALOGUE ──────────────────────────────────────
                     // The catalogue page's link, then the three lists it fills: Only These and Never keep
                     // their old property names so every saved mission keeps its lists.

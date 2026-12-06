@@ -784,6 +784,26 @@ switch(_operation) do {
     case "destination": {
         _result = [_logic,_operation,_args,DEFAULT_DESTINATION] call ALIVE_fnc_OOsimpleOperation;
     };
+    // Where a delivery is set down (arismagicgr, #1091 thread): the module's Set Down At lists marker names and object
+    // classes; a destination picked within 300 m of one of them moves to the nearest, so a mission can keep deliveries
+    // on its pads. Empty (and every mission saved before the setting) leaves the picked spot as it is.
+    // [position] -> position
+    case "setDownAt": {
+        _result = +_args;
+        private _text = _logic getVariable ["pr_setdown", ""];
+        if (!(_text isEqualType "") || {count _args < 2}) exitWith {};
+        private _names = (_text splitString ", ;") select { _x != "" };
+        if (_names isEqualTo []) exitWith {};
+        private _at = [_args select 0, _args select 1, 0];
+        private _spots = (_names select { (getMarkerPos _x) isNotEqualTo [0, 0, 0] }) apply { getMarkerPos _x };
+        private _classes = _names select { isClass (configFile >> "CfgVehicles" >> _x) };
+        if (_classes isNotEqualTo []) then { _spots append ((nearestObjects [_at, _classes, 300]) apply { getPosATL _x }) };
+        _spots = _spots select { (_x distance2D _at) <= 300 };
+        if (_spots isEqualTo []) exitWith {};
+        private _best = _spots select 0;
+        { if ((_x distance2D _at) < (_best distance2D _at)) then { _best = _x } } forEach _spots;
+        _result = [_best select 0, _best select 1, 0];
+    };
     case "payloadReady": {
         _result = [_logic,_operation,_args,DEFAULT_PAYLOAD_READY] call ALIVE_fnc_OOsimpleOperation;
     };
@@ -3573,6 +3593,8 @@ switch(_operation) do {
                         _map = PR_getControl(PRTablet_CTRL_MainDisplay,PRTablet_CTRL_Map);
 
                         _position = _map ctrlMapScreenToWorld [_posX, _posY];
+                        // the mission's set-down spot near the click, if it has one (Set Down At)
+                        _position = [_logic, "setDownAt", _position] call MAINCLASS;
 
                         ctrlMapAnimClear _map;
                         _map ctrlMapAnimAdd [0.5, ctrlMapScale _map, _position];
