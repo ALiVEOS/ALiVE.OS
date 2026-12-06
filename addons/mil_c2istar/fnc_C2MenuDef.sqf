@@ -517,8 +517,47 @@ if (_menuName == "C2_PLAYER_ORDERS") then {
                     -1,
                     true,
                     _result
+                ],
+                [format ["Our Role: %1 >", ["groupRole", [group player]] call ALiVE_fnc_playerOrders],
+                    "",
+                    "",
+                    "Tell HQ what your group is, so tasks that suit it are offered first.",
+                    ["call ALiVE_fnc_C2MenuDef", "C2_GROUP_ROLE", 1],
+                    -1,
+                    true,
+                    _result
                 ]
             ]
+        ]
+    ];
+};
+
+// The role a player group reports to HQ (Fitz on Discord, 9 Nov): tasks that suit it are offered first
+if (_menuName == "C2_GROUP_ROLE") then {
+        private _roleItems = [
+            ["Worked Out From What We Crew", "auto", "HQ works out your role from the vehicles your players crew: gun crew, air, armour, mechanised, else infantry."],
+            ["Infantry", "infantry", "No preference: any task."],
+            ["Recon", "recon", "Recon, wiretaps, lasing, high value targets and sabotage first."],
+            ["Engineers", "engineers", "IED clearance, demolition and repairs first."],
+            ["Gun Crew", "guncrew", "Fire missions first, when your group crews a gun."],
+            ["Armour", "armour", "Destroying vehicles, assaults and convoy escort first."],
+            ["Mechanised", "mechanised", "Assaults, captures, defence and convoy escort first."],
+            ["Air", "air", "Close air support, SEAD, air strikes, air defence, transport and rescue first."]
+        ];
+        _menus set [count _menus,
+        [
+            ["C2_GROUP_ROLE", "Our Role", "popup"],
+            _roleItems apply {
+                [_x select 0,
+                    compile format ["[""setGroupRole"", [player, %1]] call ALiVE_fnc_playerOrders", str (_x select 1)],
+                    "",
+                    _x select 2,
+                    "",
+                    -1,
+                    true,
+                    _result
+                ]
+            }
         ]
     ];
 };

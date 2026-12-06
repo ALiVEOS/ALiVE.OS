@@ -383,6 +383,39 @@ private _action = [
 
 [player, 1, _ordersPath, _action] call ace_interact_menu_fnc_addActionToObject;
 
+// The role the group reports to HQ, so tasks that suit it are offered first (Fitz on Discord, 9 Nov)
+private _action = [
+    "C2_GroupRole",
+    "Our Role",
+    QMENUICON2(c2,task),
+    {},
+    _c2Cond,
+    {},
+    [],
+    [0,0,0],
+    2,
+    [false, false, false, false, false],
+    {
+        params ["_target", "_player", "_params", "_actionData"];
+        _actionData set [1, format ["Our Role: %1", ["groupRole", [group player]] call ALiVE_fnc_playerOrders]];
+    }
+] call ace_interact_menu_fnc_createAction;
+
+[player, 1, _ordersPath, _action] call ace_interact_menu_fnc_addActionToObject;
+
+private _rolePath = _ordersPath + ["C2_GroupRole"];
+{
+    _x params ["_id", "_label"];
+    private _action = [
+        "C2_GroupRole_" + _id,
+        _label,
+        "",
+        compile format ["[""setGroupRole"", [player, %1]] call ALiVE_fnc_playerOrders", str _id],
+        {true}
+    ] call ace_interact_menu_fnc_createAction;
+    [player, 1, _rolePath, _action] call ace_interact_menu_fnc_addActionToObject;
+} forEach [["auto", "Worked Out From What We Crew"], ["infantry", "Infantry"], ["recon", "Recon"], ["engineers", "Engineers"], ["guncrew", "Gun Crew"], ["armour", "Armour"], ["mechanised", "Mechanised"], ["air", "Air"]];
+
 // OPCOM Stance submenu: only when the mission has an OPCOM and the mission maker allowed stance changes
 private _stancePath = +_menupath;
 
