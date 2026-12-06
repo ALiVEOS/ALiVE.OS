@@ -25,9 +25,10 @@ Description:
     larger checkpoint compositions and could spawn them clipping into
     buildings or onto verges.
 
-    Spawn direction = road tangent (parallel-to-road). Compositions
-    designed to sit perpendicular across a road are not auto-detected
-    yet - see strategy_roadblock_orientation_autodetect.md.
+    Spawn direction = road tangent (parallel-to-road), turned by the
+    direction of the composition's bar gate or road barrier when it has
+    one, so a composition laid out with the road across it is faced
+    along the road too.
 
 Parameters:
     Array  - centre position
@@ -365,10 +366,27 @@ for "_j" from 1 to (count _roadpoints) do {
     };
     private _compClassnames = [];
     private _objects = [];
+    // A bar gate or road barrier is built across the road it closes, so its own direction in the composition is the
+    // way the road runs through it. The composition is turned by that much, which faces it along the road whichever way
+    // its maker laid it out. ALiVE's own checkpoints have their gates at 0 or 180 and are unchanged; a composition
+    // with no gate keeps the road's direction, as before.
+    // (to within 20 degrees: hand-placed barriers sit at 359 or 4 as often as 0, and the small ones are set at a slant)
+    // A bar gate wins over road barriers: CheckpointBunkers2 has its gate at 0 and road barriers set at a slant
+    // round it, and the first of those is listed before the gate.
+    private _gateDir = 999;
+    private _barrierDir = 999;
     for "_i" from 0 to ((count _config) - 1) do {
         private _item = _config select _i;
         if (isClass _item) then {
-            _objects pushback (getText(_item >> "vehicle"));
+            private _class = getText(_item >> "vehicle");
+            _objects pushback _class;
+            private _c = toLower _class;
+            private _isGate = (_c find "bargate") > -1;
+            if ((_isGate && {_gateDir == 999}) || {_barrierDir == 999 && {(_c find "roadbarrier") > -1}}) then {
+                private _d = (getNumber (_item >> "dir")) mod 180;
+                if (_d > 90) then { _d = _d - 180 };
+                if (_isGate) then { _gateDir = _d } else { _barrierDir = _d };
+            };
         };
     };
     {
@@ -376,6 +394,13 @@ for "_j" from 1 to (count _roadpoints) do {
     } forEach _objects;
 
     _direction = _spawnedSafeDir;
+    // a road barrier alone only when it is clearly laid across the layout (60 degrees or more): barriers at a slant
+    // beside a workshop or service station are dressing, not a gate
+    if (_gateDir == 999 && {_barrierDir != 999} && {abs _barrierDir >= 60}) then { _gateDir = _barrierDir };
+    if (_gateDir != 999 && {abs _gateDir > 20}) then {
+        _direction = (_spawnedSafeDir - _gateDir + 360) mod 360;
+        ["CMP createRoadblock [%1] - %2 has its gate at %3 degrees, so it is turned to face along the road (%4 to %5)", _fac, _spawnedClass, _gateDir, round _spawnedSafeDir, round _direction] call ALiVE_fnc_dump;
+    };
 
     // Spawn composition
     [_checkpoint,_spawnedSafePos,_direction,_fac] spawn {[_this select 0, _this select 1, _this select 2, _this select 3] call ALiVE_fnc_spawnComposition};
