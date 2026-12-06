@@ -68,22 +68,9 @@ class CfgVehicles {
                                 defaultValue = """0""";
                                 typeName = "NUMBER";
                         };
-                        class OS : Combo
-                        {
-                                property = "ALiVE_sys_indexer_OS";
-                                displayName = "$STR_ALIVE_INDEXER_OS";
-                                tooltip = "$STR_ALIVE_INDEXER_OS_COMMENT";
-                                // As above: read with a boolean default, so it has to be stored
-                                // as one. Windows 7 stays false, which is what the indexer has
-                                // always been sent, so the default path is unchanged.
-                                typeName = "BOOL";
-                                defaultValue = "false";
-                                class Values
-                                {
-                                    class Win7 { name = "Windows 7"; value = 0; };
-                                    class Win10 { name = "Windows 10"; value = 1; };
-                                };
-                        };
+                        // the Windows 7 / Windows 10 choice went with the old ALiVEClient extension (9f8d317e): the
+                        // terrain is now listed in SQF, so it chose nothing. A mission saved with it keeps loading:
+                        // the saved value is still set on the module, and the indexer no longer uses it.
                         class environment : Combo
                         {
                                 property = "ALiVE_sys_indexer_environment";
