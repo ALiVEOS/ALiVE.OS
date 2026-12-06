@@ -1354,6 +1354,417 @@
 <Key ID="STR_ALIVE_CIV_POP_AIDCRATE_NOCRATE_TOOLTIP">
     <English>Bring a box holding at least 10 food or water items within 15 m of this civilian.</English>
 </Key>
+<!-- ==== Town tasks (ALiVE_fnc_civTask) ==== -->
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_CIV_TASK_ENABLED">
+    <English>Town Tasks:</English>
+    <French>Tâches de village :</French>
+    <Portuguese>Tarefas da cidade:</Portuguese>
+    <Russian>Задания поселения:</Russian>
+    <Spanish>Tareas del pueblo:</Spanish>
+    <Chinese>城鎮任務：</Chinese>
+    <Chinesesimp>城镇任务：</Chinesesimp>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_CIV_TASK_ENABLED_COMMENT">
+    <English>Lets civilians ask the players' side to bring something to their town: first aid kits, a medikit or toolkits. Players ask through the Town task button in the talk window. When the box is near the town elder (or anyone in town, when no elder can be reached), the same button reports the job done. That town grows friendlier to the players' side and its people calm down. One task per town for each side, kept for this session only. Needs Civilian Interaction. Towns with a well may ask for toolkits to mend it, and towns without one for toolkits to dig one. Default: No.</English>
+    <French>Permet aux civils de demander au camp des joueurs d'apporter quelque chose à leur village : des trousses de premiers soins, une trousse médicale ou des boîtes à outils. Les joueurs demandent avec le bouton Tâche du village dans la fenêtre de dialogue. Quand la caisse est près de l'ancien du village (ou de n'importe quel habitant, si aucun ancien n'est joignable), le même bouton signale la tâche accomplie. Ce village devient plus amical envers le camp des joueurs et ses habitants se calment. Une tâche par village et par camp, gardée pour cette session seulement. Nécessite l'Interaction civile. Une ville avec un puits peut demander des boîtes à outils pour le réparer, et une ville sans puits pour en creuser un. Par défaut : Non.</French>
+    <Portuguese>Permite que os civis peçam ao lado dos jogadores que tragam algo para a cidade: kits de primeiros socorros, um kit médico ou caixas de ferramentas. Os jogadores pedem pelo botão Tarefa da cidade na janela de conversa. Quando a caixa está perto do ancião da cidade (ou de qualquer morador, se nenhum ancião puder ser encontrado), o mesmo botão informa que o trabalho foi feito. A cidade fica mais amigável com o lado dos jogadores e os moradores se acalmam. Uma tarefa por cidade para cada lado, mantida apenas nesta sessão. Requer a Interação com civis. Uma cidade com poço pode pedir caixas de ferramentas para o consertar, e uma sem poço para cavar um. Padrão: Não.</Portuguese>
+    <Russian>Позволяет мирным жителям просить сторону игроков привезти что-то в их поселение: аптечки первой помощи, медицинский набор или ящики с инструментами. Игроки спрашивают кнопкой «Задание поселения» в окне разговора. Когда ящик стоит рядом со старейшиной (или с любым жителем, если старейшину найти нельзя), та же кнопка сообщает о выполнении. Поселение становится дружелюбнее к стороне игроков, а жители успокаиваются. Одно задание на поселение для каждой стороны, только на эту сессию. Требуется взаимодействие с мирными жителями. Город с колодцем может попросить инструменты, чтобы его починить, а город без колодца — чтобы выкопать новый. По умолчанию: Нет.</Russian>
+    <Spanish>Permite que los civiles pidan al bando de los jugadores que lleven algo a su pueblo: botiquines de primeros auxilios, un kit médico o cajas de herramientas. Los jugadores lo piden con el botón Tarea del pueblo en la ventana de conversación. Cuando la caja está cerca del anciano del pueblo (o de cualquier vecino, si no se puede llegar a ningún anciano), el mismo botón informa de que el trabajo está hecho. El pueblo se vuelve más amistoso con el bando de los jugadores y sus vecinos se calman. Una tarea por pueblo para cada bando, solo durante esta sesión. Requiere la Interacción con civiles. Un pueblo con pozo puede pedir cajas de herramientas para arreglarlo, y uno sin pozo para cavar uno. Por defecto: No.</Spanish>
+    <Chinese>讓平民請求玩家陣營為他們的城鎮送來物資：急救包、醫療包或工具箱。玩家在對話視窗中按「城鎮任務」按鈕詢問。當箱子在鎮長附近（若找不到鎮長，則任何鎮民皆可），同一按鈕即可回報任務完成。該城鎮對玩家陣營會更友善，居民也會平靜下來。每個陣營在每個城鎮同時只有一個任務，只保留於本次遊戲。需要平民互動。有水井的城鎮可能要工具箱來修井，沒有水井的則要工具箱來挖井。預設：否。</Chinese>
+    <Chinesesimp>让平民请求玩家阵营为他们的城镇送来物资：急救包、医疗包或工具箱。玩家在对话窗口中按“城镇任务”按钮询问。当箱子在镇长附近（若找不到镇长，则任何镇民皆可），同一按钮即可报告任务完成。该城镇对玩家阵营会更友好，居民也会平静下来。每个阵营在每个城镇同时只有一个任务，只保留于本次游戏。需要平民互动。有水井的城镇可能要工具箱来修井，没有水井的则要工具箱来挖井。默认：否。</Chinesesimp>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_CIV_TASK_CHANCE">
+    <English>Town Task Chance (%):</English>
+    <French>Chance de tâche (%) :</French>
+    <Portuguese>Chance de tarefa (%):</Portuguese>
+    <Russian>Шанс задания (%):</Russian>
+    <Spanish>Probabilidad de tarea (%):</Spanish>
+    <Chinese>任務機率 (%)：</Chinese>
+    <Chinesesimp>任务几率 (%)：</Chinesesimp>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_CIV_TASK_CHANCE_COMMENT">
+    <English>How likely a civilian is to have a task when asked, from 0 to 100. Asking the same person again gives the same answer until the cooldown has passed. Default: 50.</English>
+    <French>La probabilité qu'un civil ait une tâche quand on lui demande, de 0 à 100. Redemander à la même personne donne la même réponse jusqu'à la fin du délai. Par défaut : 50.</French>
+    <Portuguese>A chance de um civil ter uma tarefa quando perguntado, de 0 a 100. Perguntar de novo à mesma pessoa dá a mesma resposta até o fim da espera. Padrão: 50.</Portuguese>
+    <Russian>Вероятность того, что у жителя есть задание, от 0 до 100. Повторный вопрос тому же человеку даёт тот же ответ, пока не пройдёт перерыв. По умолчанию: 50.</Russian>
+    <Spanish>La probabilidad de que un civil tenga una tarea cuando se le pregunta, de 0 a 100. Volver a preguntar a la misma persona da la misma respuesta hasta que pase la espera. Por defecto: 50.</Spanish>
+    <Chinese>詢問時平民有任務的機率，0 到 100。在冷卻結束前再次詢問同一人會得到相同的答案。預設：50。</Chinese>
+    <Chinesesimp>询问时平民有任务的几率，0 到 100。在冷却结束前再次询问同一人会得到相同的答案。默认：50。</Chinesesimp>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_CIV_TASK_COOLDOWN">
+    <English>Town Task Cooldown (s):</English>
+    <French>Délai entre tâches (s) :</French>
+    <Portuguese>Espera entre tarefas (s):</Portuguese>
+    <Russian>Перерыв между заданиями (с):</Russian>
+    <Spanish>Espera entre tareas (s):</Spanish>
+    <Chinese>任務冷卻 (秒)：</Chinese>
+    <Chinesesimp>任务冷却 (秒)：</Chinesesimp>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_CIV_TASK_COOLDOWN_COMMENT">
+    <English>How long a town waits after a task is done before it asks for another, in seconds. Default: 1800 (30 minutes).</English>
+    <French>Combien de temps un village attend après une tâche accomplie avant d'en demander une autre, en secondes. Par défaut : 1800 (30 minutes).</French>
+    <Portuguese>Quanto tempo uma cidade espera depois de uma tarefa feita antes de pedir outra, em segundos. Padrão: 1800 (30 minutos).</Portuguese>
+    <Russian>Сколько поселение ждёт после выполненного задания, прежде чем попросить новое, в секундах. По умолчанию: 1800 (30 минут).</Russian>
+    <Spanish>Cuánto espera un pueblo después de una tarea hecha antes de pedir otra, en segundos. Por defecto: 1800 (30 minutos).</Spanish>
+    <Chinese>城鎮在任務完成後要等多久才會再提出新任務，以秒計。預設：1800（30 分鐘）。</Chinese>
+    <Chinesesimp>城镇在任务完成后要等多久才会再提出新任务，以秒计。默认：1800（30 分钟）。</Chinesesimp>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_CIV_TASK_BUTTON_ASK">
+    <English>Town task</English>
+    <French>Tâche du village</French>
+    <Portuguese>Tarefa da cidade</Portuguese>
+    <Russian>Задание поселения</Russian>
+    <Spanish>Tarea del pueblo</Spanish>
+    <Chinese>城鎮任務</Chinese>
+    <Chinesesimp>城镇任务</Chinesesimp>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_CIV_TASK_BUTTON_DONE">
+    <English>Report done</English>
+    <French>Signaler fait</French>
+    <Portuguese>Informar feito</Portuguese>
+    <Russian>Сообщить</Russian>
+    <Spanish>Informar hecho</Spanish>
+    <Chinese>回報完成</Chinese>
+    <Chinesesimp>报告完成</Chinesesimp>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_CIV_TASK_BUTTON_ASK_TOOLTIP">
+    <English>Ask whether the town needs anything.</English>
+    <French>Demander si le village a besoin de quelque chose.</French>
+    <Portuguese>Perguntar se a cidade precisa de algo.</Portuguese>
+    <Russian>Спросить, нужно ли что-нибудь поселению.</Russian>
+    <Spanish>Preguntar si el pueblo necesita algo.</Spanish>
+    <Chinese>詢問城鎮是否需要什麼。</Chinese>
+    <Chinesesimp>询问城镇是否需要什么。</Chinesesimp>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_CIV_TASK_BUTTON_DONE_TOOLTIP">
+    <English>Tell the town the job is done. The box must be within 15 m of this civilian.</English>
+    <French>Dire au village que la tâche est faite. La caisse doit être à moins de 15 m de ce civil.</French>
+    <Portuguese>Dizer à cidade que o trabalho está feito. A caixa precisa estar a 15 m deste civil.</Portuguese>
+    <Russian>Сообщить поселению, что задание выполнено. Ящик должен быть в пределах 15 м от этого жителя.</Russian>
+    <Spanish>Decir al pueblo que el trabajo está hecho. La caja debe estar a menos de 15 m de este civil.</Spanish>
+    <Chinese>告訴城鎮任務已完成。箱子必須在此平民 15 公尺內。</Chinese>
+    <Chinesesimp>告诉城镇任务已完成。箱子必须在此平民 15 米内。</Chinesesimp>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_CIV_TASK_PANEL_TITLE">
+    <English>TOWN TASK</English>
+    <French>TÂCHE DU VILLAGE</French>
+    <Portuguese>TAREFA DA CIDADE</Portuguese>
+    <Russian>ЗАДАНИЕ ПОСЕЛЕНИЯ</Russian>
+    <Spanish>TAREA DEL PUEBLO</Spanish>
+    <Chinese>城鎮任務</Chinese>
+    <Chinesesimp>城镇任务</Chinesesimp>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_CIV_TASK_RADIO_OFFER">
+    <English>%1 (grid %2) is asking for %3: %4 in one box, handed to %5.</English>
+    <French>%1 (carré %2) demande des %3 : %4 dans une seule caisse, à remettre à %5.</French>
+    <Portuguese>%1 (grade %2) está pedindo %3: %4 em uma caixa, entregues a %5.</Portuguese>
+    <Russian>%1 (квадрат %2) просит: %3, %4 шт. в одном ящике, передать: %5.</Russian>
+    <Spanish>%1 (cuadrícula %2) pide %3: %4 en una sola caja, entregados a %5.</Spanish>
+    <Chinese>%1（網格 %2）需要%3：一個箱子裝 %4 個，交給%5。</Chinese>
+    <Chinesesimp>%1（网格 %2）需要%3：一个箱子装 %4 个，交给%5。</Chinesesimp>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_CIV_TASK_RADIO_DONE">
+    <English>%1 has what it asked for. The town thanks you.</English>
+    <French>%1 a reçu ce qu'il demandait. Le village vous remercie.</French>
+    <Portuguese>%1 recebeu o que pediu. A cidade agradece.</Portuguese>
+    <Russian>%1 получило то, что просило. Поселение благодарит вас.</Russian>
+    <Spanish>%1 tiene lo que pidió. El pueblo os da las gracias.</Spanish>
+    <Chinese>%1 已收到所需物資。城鎮向你們致謝。</Chinese>
+    <Chinesesimp>%1 已收到所需物资。城镇向你们致谢。</Chinesesimp>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_CIV_TASK_RADIO_LAPSED">
+    <English>%1 no longer needs what it asked for.</English>
+    <French>%1 n'a plus besoin de ce qu'il demandait.</French>
+    <Portuguese>%1 não precisa mais do que pediu.</Portuguese>
+    <Russian>%1 больше не нуждается в том, что просило.</Russian>
+    <Spanish>%1 ya no necesita lo que pidió.</Spanish>
+    <Chinese>%1 已不再需要所求的物資。</Chinese>
+    <Chinesesimp>%1 已不再需要所求的物资。</Chinesesimp>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_CIV_TASK_WHO_ANYONE">
+    <English>anyone in town</English>
+    <French>n'importe quel habitant</French>
+    <Portuguese>qualquer morador</Portuguese>
+    <Russian>любому жителю</Russian>
+    <Spanish>cualquier vecino</Spanish>
+    <Chinese>任何鎮民</Chinese>
+    <Chinesesimp>任何镇民</Chinesesimp>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_CIV_TASK_WHO_TOWNELDER">
+    <English>the town elder</English>
+    <French>l'ancien du village</French>
+    <Portuguese>o ancião da cidade</Portuguese>
+    <Russian>старейшине</Russian>
+    <Spanish>el anciano del pueblo</Spanish>
+    <Chinese>鎮長</Chinese>
+    <Chinesesimp>镇长</Chinesesimp>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_CIV_TASK_WHO_MAJOR">
+    <English>the mayor</English>
+    <French>le maire</French>
+    <Portuguese>o prefeito</Portuguese>
+    <Russian>главе</Russian>
+    <Spanish>el alcalde</Spanish>
+    <Chinese>市長</Chinese>
+    <Chinesesimp>市长</Chinesesimp>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_CIV_TASK_NONE">
+    <English>We're getting by. Nothing we need from you right now.</English>
+    <French>On se débrouille. Nous n'avons besoin de rien pour l'instant.</French>
+    <Portuguese>Estamos nos virando. Não precisamos de nada agora.</Portuguese>
+    <Russian>Справляемся. Сейчас нам ничего не нужно.</Russian>
+    <Spanish>Nos las arreglamos. Ahora mismo no necesitamos nada.</Spanish>
+    <Chinese>我們過得去。現在不需要什麼。</Chinese>
+    <Chinesesimp>我们过得去。现在不需要什么。</Chinesesimp>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_CIV_TASK_NOTOWN">
+    <English>I don't live around here.</English>
+    <French>Je ne suis pas d'ici.</French>
+    <Portuguese>Eu não moro por aqui.</Portuguese>
+    <Russian>Я не здешний.</Russian>
+    <Spanish>No vivo por aquí.</Spanish>
+    <Chinese>我不住在這附近。</Chinese>
+    <Chinesesimp>我不住在这附近。</Chinesesimp>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_CIV_TASK_NOTALK">
+    <English>I have nothing to ask of you.</English>
+    <French>Je n'ai rien à vous demander.</French>
+    <Portuguese>Não tenho nada a pedir a vocês.</Portuguese>
+    <Russian>Мне нечего у вас просить.</Russian>
+    <Spanish>No tengo nada que pediros.</Spanish>
+    <Chinese>我沒有什麼要求你們。</Chinese>
+    <Chinesesimp>我没有什么要求你们。</Chinesesimp>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_CIV_TASK_LATER">
+    <English>You've done enough for us lately. Come back another time.</English>
+    <French>Vous en avez assez fait pour nous ces derniers temps. Revenez une autre fois.</French>
+    <Portuguese>Vocês já fizeram bastante por nós ultimamente. Voltem outra hora.</Portuguese>
+    <Russian>Вы и так много для нас сделали. Приходите в другой раз.</Russian>
+    <Spanish>Ya habéis hecho bastante por nosotros últimamente. Volved en otro momento.</Spanish>
+    <Chinese>你們最近已為我們做了很多。改天再來吧。</Chinese>
+    <Chinesesimp>你们最近已为我们做了很多。改天再来吧。</Chinesesimp>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_CIV_TASK_NOTASK">
+    <English>We haven't asked you for anything.</English>
+    <French>Nous ne vous avons rien demandé.</French>
+    <Portuguese>Não pedimos nada a vocês.</Portuguese>
+    <Russian>Мы у вас ничего не просили.</Russian>
+    <Spanish>No os hemos pedido nada.</Spanish>
+    <Chinese>我們沒有向你們要求什麼。</Chinese>
+    <Chinesesimp>我们没有向你们要求什么。</Chinesesimp>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_CIV_TASK_TELL_TOWNELDER">
+    <English>Speak to our town elder about that.</English>
+    <French>Voyez notre ancien du village pour ça.</French>
+    <Portuguese>Fale com o nosso ancião sobre isso.</Portuguese>
+    <Russian>Поговорите об этом с нашим старейшиной.</Russian>
+    <Spanish>Hablad con nuestro anciano de eso.</Spanish>
+    <Chinese>這件事請找我們的鎮長。</Chinese>
+    <Chinesesimp>这件事请找我们的镇长。</Chinesesimp>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_CIV_TASK_TELL_MAJOR">
+    <English>Speak to our mayor about that.</English>
+    <French>Voyez notre maire pour ça.</French>
+    <Portuguese>Fale com o nosso prefeito sobre isso.</Portuguese>
+    <Russian>Поговорите об этом с нашим главой.</Russian>
+    <Spanish>Hablad con nuestro alcalde de eso.</Spanish>
+    <Chinese>這件事請找我們的市長。</Chinese>
+    <Chinesesimp>这件事请找我们的市长。</Chinesesimp>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_CIV_TASK_NOBOX">
+    <English>There's no box here with enough %2 in it. We need %1.</English>
+    <French>Il n'y a pas de caisse ici avec assez de %2. Il nous en faut %1.</French>
+    <Portuguese>Não há caixa aqui com %2 suficientes. Precisamos de %1.</Portuguese>
+    <Russian>Здесь нет ящика, где хватает: %2. Нам нужно %1.</Russian>
+    <Spanish>Aquí no hay ninguna caja con suficientes %2. Necesitamos %1.</Spanish>
+    <Chinese>這裡沒有裝了足夠%2的箱子。我們需要 %1 個。</Chinese>
+    <Chinesesimp>这里没有装了足够%2的箱子。我们需要 %1 个。</Chinesesimp>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_CIV_TASK_THANKS">
+    <English>Thank you. %1 won't forget this.</English>
+    <French>Merci. %1 ne l'oubliera pas.</French>
+    <Portuguese>Obrigado. %1 não vai esquecer isso.</Portuguese>
+    <Russian>Спасибо. %1 этого не забудет.</Russian>
+    <Spanish>Gracias. %1 no lo olvidará.</Spanish>
+    <Chinese>謝謝。%1 不會忘記的。</Chinese>
+    <Chinesesimp>谢谢。%1 不会忘记的。</Chinesesimp>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_CIV_TASK_MEDICAL_TITLE">
+    <English>first aid kits</English>
+    <French>trousses de premiers soins</French>
+    <Portuguese>kits de primeiros socorros</Portuguese>
+    <Russian>аптечки первой помощи</Russian>
+    <Spanish>botiquines de primeros auxilios</Spanish>
+    <Chinese>急救包</Chinese>
+    <Chinesesimp>急救包</Chinesesimp>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_CIV_TASK_MEDICAL_OFFER">
+    <English>We have nothing to treat the sick with. Bring %1 first aid kits in one box.</English>
+    <French>Nous n'avons rien pour soigner les malades. Apportez %1 trousses de premiers soins dans une seule caisse.</French>
+    <Portuguese>Não temos nada para tratar os doentes. Tragam %1 kits de primeiros socorros em uma caixa.</Portuguese>
+    <Russian>Нам нечем лечить больных. Привезите %1 аптечек первой помощи в одном ящике.</Russian>
+    <Spanish>No tenemos nada para curar a los enfermos. Traed %1 botiquines de primeros auxilios en una sola caja.</Spanish>
+    <Chinese>我們沒有東西可以治療病人。請用一個箱子送來 %1 個急救包。</Chinese>
+    <Chinesesimp>我们没有东西可以治疗病人。请用一个箱子送来 %1 个急救包。</Chinesesimp>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_CIV_TASK_CLINIC_TITLE">
+    <English>medikits</English>
+    <French>trousses médicales</French>
+    <Portuguese>kits médicos</Portuguese>
+    <Russian>медицинские наборы</Russian>
+    <Spanish>kits médicos</Spanish>
+    <Chinese>醫療包</Chinese>
+    <Chinesesimp>医疗包</Chinesesimp>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_CIV_TASK_CLINIC_OFFER">
+    <English>Our clinic has no proper kit. Bring %1 medikit in a box.</English>
+    <French>Notre dispensaire n'a pas de vrai matériel. Apportez %1 trousse médicale dans une caisse.</French>
+    <Portuguese>Nossa clínica não tem um kit de verdade. Tragam %1 kit médico em uma caixa.</Portuguese>
+    <Russian>В нашей больнице нет нормального набора. Привезите %1 медицинский набор в ящике.</Russian>
+    <Spanish>Nuestra clínica no tiene material de verdad. Traed %1 kit médico en una caja.</Spanish>
+    <Chinese>我們的診所沒有像樣的醫療用品。請用箱子送來 %1 個醫療包。</Chinese>
+    <Chinesesimp>我们的诊所没有像样的医疗用品。请用箱子送来 %1 个医疗包。</Chinesesimp>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_CIV_TASK_TOOLS_TITLE">
+    <English>toolkits</English>
+    <French>boîtes à outils</French>
+    <Portuguese>caixas de ferramentas</Portuguese>
+    <Russian>ящики с инструментами</Russian>
+    <Spanish>cajas de herramientas</Spanish>
+    <Chinese>工具箱</Chinese>
+    <Chinesesimp>工具箱</Chinesesimp>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_CIV_TASK_TOOLS_OFFER">
+    <English>We can't mend our pumps and generators. Bring %1 toolkits in one box.</English>
+    <French>Nous ne pouvons pas réparer nos pompes ni nos groupes électrogènes. Apportez %1 boîtes à outils dans une seule caisse.</French>
+    <Portuguese>Não conseguimos consertar nossas bombas e geradores. Tragam %1 caixas de ferramentas em uma caixa.</Portuguese>
+    <Russian>Мы не можем починить насосы и генераторы. Привезите %1 ящика с инструментами в одном ящике.</Russian>
+    <Spanish>No podemos arreglar nuestras bombas ni generadores. Traed %1 cajas de herramientas en una sola caja.</Spanish>
+    <Chinese>我們無法修理水泵和發電機。請用一個箱子送來 %1 個工具箱。</Chinese>
+    <Chinesesimp>我们无法修理水泵和发电机。请用一个箱子送来 %1 个工具箱。</Chinesesimp>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_CIV_TASK_REPAIR_OFFER">
+    <English>Our well is in a bad way. Bring %1 toolkits in one box and we'll mend it.</English>
+    <French>Notre puits est en mauvais état. Apportez %1 boîtes à outils dans une seule caisse et nous le réparerons.</French>
+    <Portuguese>O nosso poço está em mau estado. Tragam %1 caixas de ferramentas em uma caixa e nós o consertaremos.</Portuguese>
+    <Russian>Наш колодец совсем плох. Привезите %1 ящика с инструментами в одном ящике, и мы его починим.</Russian>
+    <Spanish>Nuestro pozo está en mal estado. Traed %1 cajas de herramientas en una sola caja y lo arreglaremos.</Spanish>
+    <Chinese>我們的水井壞得厲害。用一個箱子帶來 %1 個工具箱，我們就能把它修好。</Chinese>
+    <Chinesesimp>我们的水井坏得厉害。用一个箱子带来 %1 个工具箱，我们就能把它修好。</Chinesesimp>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_CIV_TASK_BUILD_OFFER">
+    <English>The village has no clean water. Bring %1 toolkits in one box and we'll dig a well.</English>
+    <French>Le village n'a pas d'eau potable. Apportez %1 boîtes à outils dans une seule caisse et nous creuserons un puits.</French>
+    <Portuguese>A aldeia não tem água limpa. Tragam %1 caixas de ferramentas em uma caixa e nós cavaremos um poço.</Portuguese>
+    <Russian>В деревне нет чистой воды. Привезите %1 ящика с инструментами в одном ящике, и мы выкопаем колодец.</Russian>
+    <Spanish>El pueblo no tiene agua limpia. Traed %1 cajas de herramientas en una sola caja y cavaremos un pozo.</Spanish>
+    <Chinese>村裡沒有乾淨的水。用一個箱子帶來 %1 個工具箱，我們就挖一口井。</Chinese>
+    <Chinesesimp>村里没有干净的水。用一个箱子带来 %1 个工具箱，我们就挖一口井。</Chinesesimp>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_CIV_TASK_RADIO_OFFER_REPAIR">
+    <English>%1 (grid %2) needs its well mended: %4 %3 in one box, handed to %5.</English>
+    <French>%1 (carré %2) doit réparer son puits : %4 %3 dans une seule caisse, à remettre à %5.</French>
+    <Portuguese>%1 (quadrícula %2) precisa de consertar o poço: %4 %3 numa só caixa, entregues a %5.</Portuguese>
+    <Russian>%1 (квадрат %2) нужно починить колодец: %4 %3 в одном ящике, передать: %5.</Russian>
+    <Spanish>%1 (cuadrícula %2) necesita arreglar su pozo: %4 %3 en una sola caja, entregadas a %5.</Spanish>
+    <Chinese>%1（網格 %2）的水井需要修理：一個箱子裝 %4 個%3，交給%5。</Chinese>
+    <Chinesesimp>%1（网格 %2）的水井需要修理：一个箱子装 %4 个%3，交给%5。</Chinesesimp>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_CIV_TASK_RADIO_OFFER_BUILD">
+    <English>%1 (grid %2) has no clean water and wants to dig a well: %4 %3 in one box, handed to %5.</English>
+    <French>%1 (carré %2) n'a pas d'eau potable et veut creuser un puits : %4 %3 dans une seule caisse, à remettre à %5.</French>
+    <Portuguese>%1 (quadrícula %2) não tem água limpa e quer cavar um poço: %4 %3 numa só caixa, entregues a %5.</Portuguese>
+    <Russian>В %1 (квадрат %2) нет чистой воды, там хотят выкопать колодец: %4 %3 в одном ящике, передать: %5.</Russian>
+    <Spanish>%1 (cuadrícula %2) no tiene agua limpia y quiere cavar un pozo: %4 %3 en una sola caja, entregadas a %5.</Spanish>
+    <Chinese>%1（網格 %2）沒有乾淨的水，想挖一口井：一個箱子裝 %4 個%3，交給%5。</Chinese>
+    <Chinesesimp>%1（网格 %2）没有干净的水，想挖一口井：一个箱子装 %4 个%3，交给%5。</Chinesesimp>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_CIV_TASK_RADIO_DONE_REPAIR">
+    <English>The well in %1 is working again. The town thanks you.</English>
+    <French>Le puits de %1 fonctionne à nouveau. La ville vous remercie.</French>
+    <Portuguese>O poço de %1 voltou a funcionar. A cidade agradece.</Portuguese>
+    <Russian>Колодец в %1 снова работает. Жители благодарят вас.</Russian>
+    <Spanish>El pozo de %1 vuelve a funcionar. El pueblo se lo agradece.</Spanish>
+    <Chinese>%1 的水井又能用了。鎮上向你們致謝。</Chinese>
+    <Chinesesimp>%1 的水井又能用了。镇上向你们致谢。</Chinesesimp>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_CIV_TASK_RADIO_DONE_BUILD">
+    <English>%1 has a new well. The town thanks you.</English>
+    <French>%1 a un nouveau puits. La ville vous remercie.</French>
+    <Portuguese>%1 tem um poço novo. A cidade agradece.</Portuguese>
+    <Russian>В %1 появился новый колодец. Жители благодарят вас.</Russian>
+    <Spanish>%1 tiene un pozo nuevo. El pueblo se lo agradece.</Spanish>
+    <Chinese>%1 有了一口新井。鎮上向你們致謝。</Chinese>
+    <Chinesesimp>%1 有了一口新井。镇上向你们致谢。</Chinesesimp>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_CIV_TASK_RADIO_DONE_NOSPOT">
+    <English>%1 has the tools it asked for. The villagers will dig the well themselves.</English>
+    <French>%1 a reçu les outils demandés. Les villageois creuseront le puits eux-mêmes.</French>
+    <Portuguese>%1 recebeu as ferramentas que pediu. Os aldeões vão cavar o poço eles mesmos.</Portuguese>
+    <Russian>%1 получил нужные инструменты. Жители сами выкопают колодец.</Russian>
+    <Spanish>%1 tiene las herramientas que pidió. Los vecinos cavarán el pozo ellos mismos.</Spanish>
+    <Chinese>%1 收到了要的工具。村民會自己挖井。</Chinese>
+    <Chinesesimp>%1 收到了要的工具。村民会自己挖井。</Chinesesimp>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_CIV_TASK_THANKS_BUILD">
+    <English>Thank you. %1 will have clean water now.</English>
+    <French>Merci. %1 aura enfin de l'eau potable.</French>
+    <Portuguese>Obrigado. %1 vai ter água limpa agora.</Portuguese>
+    <Russian>Спасибо. Теперь в %1 будет чистая вода.</Russian>
+    <Spanish>Gracias. %1 tendrá agua limpia ahora.</Spanish>
+    <Chinese>謝謝。%1 現在有乾淨的水了。</Chinese>
+    <Chinesesimp>谢谢。%1 现在有干净的水了。</Chinesesimp>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_CIV_TASK_THANKS_NOSPOT">
+    <English>Thank you. We'll find a place for the well ourselves.</English>
+    <French>Merci. Nous trouverons nous-mêmes un endroit pour le puits.</French>
+    <Portuguese>Obrigado. Nós mesmos vamos encontrar um lugar para o poço.</Portuguese>
+    <Russian>Спасибо. Место для колодца мы найдём сами.</Russian>
+    <Spanish>Gracias. Nosotros mismos buscaremos un sitio para el pozo.</Spanish>
+    <Chinese>謝謝。我們會自己找地方挖井。</Chinese>
+    <Chinesesimp>谢谢。我们会自己找地方挖井。</Chinesesimp>
+</Key>
 <!-- ==== Needs responses (no hostile-tier branch needed - the dialog
      greys the Question listbox at Defiant+; this case only runs at
      Friendly / Neutral / Wary) ==== -->

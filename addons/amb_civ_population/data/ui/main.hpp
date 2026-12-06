@@ -349,6 +349,23 @@ class ALiVE_CivilianInteraction {
 			colorActive[] = {0,0,0,0.5};
 		};
 
+		// Town tasks (ALiVE_fnc_civTask): asks the civilian's town for a task, or reports it done when the
+		// town has one for the player's side. Shown only when Town Tasks is on; see case
+		// "refreshHostilityIndicator" in fnc_civInteract.
+		class CivInteract_TownTask: CivInteract_RscButton
+		{
+			idc = 92329;
+			action = "[ALiVE_civInteractHandler,'CivTask'] call ALiVE_fnc_civInteract";
+
+			text = "$STR_ALIVE_CIV_TASK_BUTTON_ASK";
+			x = 0.17 * safezoneW + safezoneX;
+			y = 0.819 * safezoneH + safezoneY;
+			w = 0.065625 * safezoneW;
+			h = 0.0280001 * safezoneH;
+			sizeEx = "0.021 * safezoneH";
+			colorActive[] = {0,0,0,0.5};
+		};
+
 		class CivInteract_Close: CivInteract_RscButton {
 			idc = 9237;
 			action = "closeDialog 0";

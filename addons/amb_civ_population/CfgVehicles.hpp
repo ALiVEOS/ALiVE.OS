@@ -209,6 +209,12 @@ class CfgVehicles {
             class customHumRatItems       { property = "ALiVE_amb_civ_population_customHumRatItems";       control = "ALiVE_HiddenAttribute"; defaultValue = """[]"""; expression = "_this setVariable ['customHumRatItems', _value];";       typeName = "STRING"; displayName = ""; };
             class customHumRatItemsManual { property = "ALiVE_amb_civ_population_customHumRatItemsManual"; control = "ALiVE_HiddenAttribute"; defaultValue = """""";   expression = "_this setVariable ['customHumRatItemsManual', _value];"; typeName = "STRING"; displayName = ""; };
 
+            // ---- Town tasks (ALiVE_fnc_civTask): a civilian asks for something, the town elder takes it in ----
+            class HDR_CIVTASKS : ALiVE_ModuleSubTitle { property = "ALiVE_amb_civ_population_HDR_CIVTASKS"; displayName = "TOWN TASKS"; ALiVE_showWhen[] = {{"enableInteraction", "is", "true"}}; };
+            class civTasksEnabled : Combo { property = "ALiVE_amb_civ_population_civTasksEnabled"; displayName = "$STR_ALIVE_CIV_TASK_ENABLED"; tooltip = "$STR_ALIVE_CIV_TASK_ENABLED_COMMENT"; defaultValue = """false"""; class Values { class Yes{name="Yes";value=true;}; class No{name="No";value=false;default=1;}; }; ALiVE_showWhen[] = {{"enableInteraction", "is", "true"}}; };
+            class civTasksChance : Edit { property = "ALiVE_amb_civ_population_civTasksChance"; displayName = "$STR_ALIVE_CIV_TASK_CHANCE"; tooltip = "$STR_ALIVE_CIV_TASK_CHANCE_COMMENT"; defaultValue = """50"""; ALiVE_showWhen[] = {{"civTasksEnabled", "is", "true"}}; };
+            class civTasksCooldown : Edit { property = "ALiVE_amb_civ_population_civTasksCooldown"; displayName = "$STR_ALIVE_CIV_TASK_COOLDOWN"; tooltip = "$STR_ALIVE_CIV_TASK_COOLDOWN_COMMENT"; defaultValue = """1800"""; ALiVE_showWhen[] = {{"civTasksEnabled", "is", "true"}}; };
+
             // ---- Advanced Civilians - General: the switch for every ADVANCED CIVILIANS section ----
             class HDR_ADVCIV : ALiVE_ModuleSubTitle { property = "ALiVE_amb_civ_population_HDR_ADVCIV"; displayName = "ADVANCED CIVILIANS - GENERAL"; };
             class advciv_enabled : Combo { property = "ALiVE_amb_civ_population_advciv_enabled"; displayName = "$STR_ALIVE_ADVCIV_ENABLED"; tooltip = "$STR_ALIVE_ADVCIV_ENABLED_COMMENT"; defaultValue = """true"""; class Values { class Yes{name="Yes";value=true;default=1;}; class No{name="No";value=false;}; }; };

@@ -241,6 +241,11 @@ class cfgFunctions {
                 file = "\x\alive\addons\amb_civ_population\fnc_civSetHostility.sqf";
                 ALIVE_RECOMPILE;
             };
+            class civTask {
+                description = "Town tasks: a civilian asks the players to bring something, and the town elder takes it in";
+                file = "\x\alive\addons\amb_civ_population\fnc_civTask.sqf";
+                ALIVE_RECOMPILE;
+            };
             class advciv_convertAgentAndFollow {
                 description = "AdvCiv server-side agent-to-unit conversion for FOLLOW order";
                 file = "\x\alive\addons\amb_civ_population\fnc_advciv_convertAgentAndFollow.sqf";

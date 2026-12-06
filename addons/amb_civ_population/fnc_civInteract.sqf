@@ -69,6 +69,7 @@ private ["_result"];
 #define CIVINTERACT_STOP			(CIVINTERACT_DISPLAY displayCtrl 92310)
 #define CIVINTERACT_GETDOWN			(CIVINTERACT_DISPLAY displayCtrl 92312)
 #define CIVINTERACT_AIDCRATE		(CIVINTERACT_DISPLAY displayCtrl 92328)
+#define CIVINTERACT_TOWNTASK		(CIVINTERACT_DISPLAY displayCtrl 92329)
 
 switch (_operation) do {
 
@@ -177,6 +178,7 @@ switch (_operation) do {
 		[_logic, "CivData", nil] call ALiVE_fnc_hashSet;
 		[_logic, "Civ", nil] call ALiVE_fnc_hashSet;
 		[_logic, "Items", nil] call ALiVE_fnc_hashSet;
+		[_logic, "TownTask", []] call ALiVE_fnc_hashSet;
 
 		//-- Hash civilian to logic (must be done early so commandHandler has an object to use)
 		[_logic, "Civ", _civ] call ALiVE_fnc_hashSet;	//-- Unit object
@@ -210,9 +212,11 @@ switch (_operation) do {
 		//-- Exit if the menu has been closed
 		if (isNull findDisplay 923) exitWith {};
 
-		_arguments params ["_objectiveInstallations","_objectiveActions","_civInfo","_hostileCivInfo",["_intelQuality", [0,1,0,"Stabilize",10,0], [[]]],["_roleContact", [], [[]]],["_recruiterTip", [], [[]]]];
+		_arguments params ["_objectiveInstallations","_objectiveActions","_civInfo","_hostileCivInfo",["_intelQuality", [0,1,0,"Stabilize",10,0], [[]]],["_roleContact", [], [[]]],["_recruiterTip", [], [[]]],["_townTask", [], ["", []]]];
 
 		_logic = MOD(civInteractHandler);
+		// The town's open task for the player's side (its class), or []: the Town task button reads it.
+		[_logic, "TownTask", _townTask] call ALiVE_fnc_hashSet;
 
 		//-- Create hash
 		_civData = [] call ALIVE_fnc_hashCreate;
@@ -408,6 +412,17 @@ switch (_operation) do {
 			private _crateNear = !isNull (["nearest", [_civ, 15]] call ALiVE_fnc_aidCrate);
 			CIVINTERACT_AIDCRATE ctrlEnable _crateNear;
 			CIVINTERACT_AIDCRATE ctrlSetTooltip ([localize "STR_ALIVE_CIV_POP_AIDCRATE_NOCRATE_TOOLTIP", ""] select _crateNear);
+		};
+
+		// Town task, like Hand Over Crate, is the town's business, so this civilian's mood doesn't grey it out:
+		// the server decides whether they offer one. It asks for a task, or reports it done when one is open.
+		private _taskOn = missionNamespace getVariable ["ALiVE_amb_civ_population_CivTasksEnabled", false];
+		CIVINTERACT_TOWNTASK ctrlShow _taskOn;
+		if (_taskOn) then {
+			private _open = ([_logic, "TownTask", []] call ALiVE_fnc_hashGet) isEqualType "";
+			CIVINTERACT_TOWNTASK ctrlEnable true;
+			CIVINTERACT_TOWNTASK ctrlSetText localize (["STR_ALIVE_CIV_TASK_BUTTON_ASK", "STR_ALIVE_CIV_TASK_BUTTON_DONE"] select _open);
+			CIVINTERACT_TOWNTASK ctrlSetTooltip localize (["STR_ALIVE_CIV_TASK_BUTTON_ASK_TOOLTIP", "STR_ALIVE_CIV_TASK_BUTTON_DONE_TOOLTIP"] select _open);
 		};
 
 		// Advanced Civilians' brain carries these orders out and puts the civilian back after,
@@ -761,7 +776,12 @@ switch (_operation) do {
 			};
 		};
 
-		_civData = [_objectiveInstallations, _objectiveActions, _civInfo,_hostileCivInfo,_intelQuality,_roleContact,_recruiterTip];
+		// The town's open task for this side, found as the Town task button's request will find the town.
+		private _townTask = if (missionNamespace getVariable ["ALiVE_amb_civ_population_CivTasksEnabled", false]) then {
+			["state", [["town", [_civ]] call ALiVE_fnc_civTask, str side group _player]] call ALiVE_fnc_civTask
+		} else { [] };
+
+		_civData = [_objectiveInstallations, _objectiveActions, _civInfo,_hostileCivInfo,_intelQuality,_roleContact,_recruiterTip,_townTask];
 
 		// _civData call ALiVE_fnc_inspectArray;
 
@@ -1499,6 +1519,16 @@ switch (_operation) do {
 		private _crate = ["nearest", [_civ, 15]] call ALiVE_fnc_aidCrate;
 		if (isNull _crate) exitWith { ["notify", ["STR_ALIVE_CIV_POP_AIDCRATE_NOCRATE_TOOLTIP"]] call ALiVE_fnc_aidCrate };
 		["handover", [_crate, str (side (group player)), player]] remoteExecCall ["ALiVE_fnc_aidCrate", 2];
+	};
+
+	//-- CivTask: the Town task button (ALiVE_fnc_civTask "talk", on the server). The server asks for a
+	//   task or takes the box in, from its own state, and answers on the side panel, so the dialog
+	//   stays open. Takes a civilian, so an ACE or scroll entry can share it.
+	case "CivTask": {
+		private _civ = if (_arguments isEqualType objNull) then {_arguments} else {[_logic, "Civ"] call ALiVE_fnc_hashGet};
+		if (isNil "_civ" || {isNull _civ}) exitWith {};
+		if !(missionNamespace getVariable ["ALiVE_amb_civ_population_CivTasksEnabled", false]) exitWith {};
+		["talk", [player, _civ]] remoteExecCall ["ALiVE_fnc_civTask", 2];
 	};
 
 	//-- GatherIntel: hostility-aware intel reveal shared by the dialog

@@ -3,6 +3,7 @@
 #include "CfgPatches.hpp"
 #include "CfgVehicles.hpp"
 #include "CfgFunctions.hpp"
+#include "CfgALiVECivilianTasks.hpp"
 #include "CfgSounds.hpp"
 #include "CfgAmmo.hpp"
 #include "CfgMagazines.hpp"

@@ -282,6 +282,13 @@ if(isServer) then {
     private _aidCrateEnabled         = (_aidCrateEnabledRaw isEqualTo "true") || {_aidCrateEnabledRaw isEqualTo true};
     private _aidCrateCooldown        = (parseNumber format ["%1", _logic getVariable ["aidCrateCooldown", "1800"]]) max 0;
     private _aidCrateMaxEffect       = (parseNumber format ["%1", _logic getVariable ["aidCrateMaxEffect", "35"]]) max 0;
+    // Town tasks (ALiVE_fnc_civTask), off unless the mission turns them on. They are asked for in the talk dialog,
+    // so they need Civilian Interaction too.
+    private _civTasksEnabledRaw      = _logic getVariable ["civTasksEnabled", "false"];
+    private _civTasksEnabled         = ((_civTasksEnabledRaw isEqualTo "true") || {_civTasksEnabledRaw isEqualTo true})
+                                       && {(format ["%1", _logic getVariable ["enableInteraction", "false"]]) == "true"};
+    private _civTasksChance          = ((parseNumber format ["%1", _logic getVariable ["civTasksChance", "50"]]) max 0) min 100;
+    private _civTasksCooldown        = (parseNumber format ["%1", _logic getVariable ["civTasksCooldown", "1800"]]) max 0;
 
     private _advciv_vehicleEscape       = (_logic getVariable ["advciv_vehicleEscape",       "true"])  isEqualTo "true";
     private _advciv_vehicleEscapeChance = parseNumber (_logic getVariable ["advciv_vehicleEscapeChance", "0.3"]);
@@ -347,6 +354,9 @@ if(isServer) then {
     ALiVE_amb_civ_population_AidCrateEnabled = _aidCrateEnabled; publicVariable "ALiVE_amb_civ_population_AidCrateEnabled";
     ALiVE_amb_civ_population_AidCrateCooldown = _aidCrateCooldown; publicVariable "ALiVE_amb_civ_population_AidCrateCooldown";
     ALiVE_amb_civ_population_AidCrateMaxEffect = _aidCrateMaxEffect; publicVariable "ALiVE_amb_civ_population_AidCrateMaxEffect";
+    ALiVE_amb_civ_population_CivTasksEnabled = _civTasksEnabled; publicVariable "ALiVE_amb_civ_population_CivTasksEnabled";
+    ALiVE_amb_civ_population_CivTasksChance = _civTasksChance; publicVariable "ALiVE_amb_civ_population_CivTasksChance";
+    ALiVE_amb_civ_population_CivTasksCooldown = _civTasksCooldown; publicVariable "ALiVE_amb_civ_population_CivTasksCooldown";
 
     ALiVE_advciv_vehicleEscape       = _advciv_vehicleEscape;       publicVariable "ALiVE_advciv_vehicleEscape";
     ALiVE_advciv_vehicleEscapeChance = _advciv_vehicleEscapeChance; publicVariable "ALiVE_advciv_vehicleEscapeChance";
@@ -512,6 +522,9 @@ if(isServer) then {
     PublicVariable QMOD(amb_civ_population);
 
     [ALIVE_civilianPopulationSystem,"start"] call ALIVE_fnc_civilianPopulationSystem;
+
+    // Town tasks read the Humanitarian Items (a task asking for them is left out) and the roles, both set above.
+    if (_civTasksEnabled) then { ["init"] call ALiVE_fnc_civTask };
 
     // Broadcast the module logic so JIP / late-join clients can rebuild the civilian
     // interaction handler -- it's only built during the one-shot module-init pass on
