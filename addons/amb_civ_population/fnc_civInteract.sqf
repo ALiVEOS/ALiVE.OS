@@ -89,7 +89,7 @@ switch (_operation) do {
 			private _waterItems = _logic getVariable ["waterItems", []];
 			private _humratItems = _logic getVariable ["rationItems", []];
 
-			_debug = _logic getVariable "debug";
+			_debug = _logic getVariable ["debug", false];
 
 			// Merge insurgentFaction multi-select array + insurgentFactionManual
 			// comma-separated string into a deduped array. Backward-compat
@@ -126,7 +126,7 @@ switch (_operation) do {
 
 			_humanitarianDecrease = ((parseNumber format ["%1", _logic getVariable["humanitarianHostilityChance", "20"]]) max 0) min 100;
 			_maxAllowAid = parseNumber (_logic getVariable["maxAllowAid", "3"]);
-			_authorized = (_logic getVariable "limitInteraction") call ALiVE_fnc_stringListToArray;
+			_authorized = (_logic getVariable ["limitInteraction", ""]) call ALiVE_fnc_stringListToArray;
 
 			//-- Create interact handler object
 			MOD(civInteractHandler) = [nil,"create"] call MAINCLASS;
