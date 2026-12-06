@@ -8,7 +8,7 @@ class EditorData
 	toggles=1;
 	class ItemIDProvider
 	{
-		nextID=137;
+		nextID=142;
 	};
 	class MarkerIDProvider
 	{
@@ -58,7 +58,11 @@ addons[]=
 	"alive_mil_c2istar",
 	"A3_Characters_F_Common",
 	"A3_Static_F_Jets_SAM_System_02",
-	"A3_Static_F_Jets_SAM_System_01"
+	"A3_Static_F_Jets_SAM_System_01",
+	"alive_sup_ground",
+	"alive_sup_player_resupply",
+	"alive_sys_weather",
+	"alive_sys_craters"
 };
 class AddonsMetaData
 {
@@ -481,7 +485,7 @@ class Mission
 	};
 	class Entities
 	{
-		items=72;
+		items=77;
 		class Item0
 		{
 			dataType="Object";
@@ -4028,10 +4032,10 @@ class Mission
 							{
 								type[]=
 								{
-									"STRING"
+									"SCALAR"
 								};
 							};
-							value="0";
+							value=2000;
 						};
 					};
 				};
@@ -4073,7 +4077,26 @@ class Mission
 						};
 					};
 				};
-				nAttributes=21;
+				class Attribute21
+				{
+					property="ALiVE_mil_placement_fieldworkUse";
+					expression="_this setVariable ['fieldworkUse',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"STRING"
+								};
+							};
+							value="STRENGTHEN";
+						};
+					};
+				};
+				nAttributes=22;
 			};
 		};
 		class Item37
@@ -7148,16 +7171,95 @@ class Mission
 			id=136;
 			atlOffset=-4.4400001;
 		};
+		class Item72
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={9765,41.65,3919};
+				angles[]={0,0.0,0};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+			};
+			id=137;
+			type="B_MBT_01_arty_F";
+		};
+		class Item73
+		{
+			dataType="Logic";
+			class PositionInfo
+			{
+				position[]={9720,39,3920};
+			};
+			id=138;
+			type="ALiVE_sup_ground";
+		};
+		class Item74
+		{
+			dataType="Logic";
+			class PositionInfo
+			{
+				position[]={9735,39.2,3965};
+			};
+			id=139;
+			type="ALiVE_sup_logistics_hub";
+			class CustomAttributes
+			{
+				class Attribute0
+				{
+					property="ALiVE_sup_logistics_hub_hub_side";
+					expression="_this setVariable ['hub_side',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"STRING"
+								};
+							};
+							value="WEST";
+						};
+					};
+				};
+				nAttributes=1;
+			};
+		};
+		class Item75
+		{
+			dataType="Logic";
+			class PositionInfo
+			{
+				position[]={10300,0,5000};
+			};
+			id=140;
+			type="ALiVE_sys_weather";
+		};
+		class Item76
+		{
+			dataType="Logic";
+			class PositionInfo
+			{
+				position[]={10400,0,5000};
+			};
+			id=141;
+			type="ALiVE_sys_craters";
+		};
 	};
 	class Connections
 	{
 		class LinkIDProvider
 		{
-			nextID=12;
+			nextID=15;
 		};
 		class Links
 		{
-			items=12;
+			items=15;
 			class Item0
 			{
 				linkID=0;
@@ -7273,6 +7375,36 @@ class Mission
 				linkID=11;
 				item0=119;
 				item1=70;
+				class CustomData
+				{
+					type="Sync";
+				};
+			};
+			class Item12
+			{
+				linkID=12;
+				item0=70;
+				item1=138;
+				class CustomData
+				{
+					type="Sync";
+				};
+			};
+			class Item13
+			{
+				linkID=13;
+				item0=139;
+				item1=78;
+				class CustomData
+				{
+					type="Sync";
+				};
+			};
+			class Item14
+			{
+				linkID=14;
+				item0=139;
+				item1=1;
 				class CustomData
 				{
 					type="Sync";
