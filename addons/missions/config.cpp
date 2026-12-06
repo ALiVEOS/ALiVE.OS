@@ -28,7 +28,15 @@ class CfgMissions
             directory = "x\alive\addons\missions\showcases\basic.stratis";
             overviewPicture = "x\alive\addons\missions\logo_alive.paa";
             overviewText = "This is the basic quick start mission featured in the ALiVE documentation and Wiki (alivemod.com)";
-            author = "ALiVE Mod Team";                    
+            author = "ALiVE Mod Team";
+        };
+        class Showcase_Quickstart_II
+        {
+            briefingName = "ALiVE | Quickstart II (Stratis)";
+            directory = "x\alive\addons\missions\showcases\quickstart.stratis";
+            overviewPicture = "x\alive\addons\missions\logo_alive.paa";
+            overviewText = "Jump into the action with this Quickstart template from the ALiVE mod wiki.";
+            author = "ALiVE Mod Team";
         };
         class Showcase_HurtLocker
         {
