@@ -183,7 +183,15 @@ class CfgMissions
             directory = "x\alive\addons\missions\mpscenarios\ALiVE_Sabotage.Altis";
             overviewPicture = "x\alive\addons\missions\logo_alive.paa";
             overviewText = "Lead an insurgency on Altis, use sabotage and subterfuge to capture weapons and establish safe houses across the island.";
-            author = "ALiVE Mod Team";   
+            author = "ALiVE Mod Team";
+        };
+        class MP_COOP_Malden_Demo
+        {
+            briefingName = "ALiVE | Malden Demo (COOP 8)";
+            directory = "x\alive\addons\missions\mpscenarios\alivempdemo.malden";
+            overviewPicture = "x\alive\addons\missions\logo_alive.paa";
+            overviewText = "NATO has established a forward operating base in South Eastern Malden and is poised to go on the offensive against occupying CSAT forces.";
+            author = "ALiVE Mod Team";
         };
         
         class MP_COOP_Operation_Cobra
