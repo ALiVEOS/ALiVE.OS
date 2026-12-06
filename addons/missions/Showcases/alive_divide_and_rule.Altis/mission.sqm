@@ -8,7 +8,7 @@ class EditorData
 	toggles=1;
 	class ItemIDProvider
 	{
-		nextID=153;
+		nextID=156;
 	};
 	class MarkerIDProvider
 	{
@@ -57,7 +57,9 @@ addons[]=
 	"alive_sys_playeroptions",
 	"alive_mil_logistics",
 	"alive_sup_player_resupply",
-	"alive_mil_c2istar"
+	"alive_mil_c2istar",
+	"alive_sup_fob",
+	"alive_sup_group_manager"
 };
 class AddonsMetaData
 {
@@ -273,7 +275,7 @@ class Mission
 	};
 	class Entities
 	{
-		items=90;
+		items=93;
 		class Item0
 		{
 			dataType="Marker";
@@ -3622,7 +3624,26 @@ class Mission
 						};
 					};
 				};
-				nAttributes=11;
+				class Attribute11
+				{
+					property="ALiVE_mil_opcom_hvt";
+					expression="_this setVariable ['hvt',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"STRING"
+								};
+							};
+							value="1200";
+						};
+					};
+				};
+				nAttributes=12;
 			};
 		};
 		class Item58
@@ -5706,7 +5727,45 @@ class Mission
 						};
 					};
 				};
-				nAttributes=9;
+				class Attribute9
+				{
+					property="ALiVE_amb_civ_population_civTasksEnabled";
+					expression="_this setVariable ['civTasksEnabled',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"STRING"
+								};
+							};
+							value="true";
+						};
+					};
+				};
+				class Attribute10
+				{
+					property="ALiVE_amb_civ_population_enableInteraction";
+					expression="_this setVariable ['enableInteraction',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"STRING"
+								};
+							};
+							value="true";
+						};
+					};
+				};
+				nAttributes=11;
 			};
 		};
 		class Item74
@@ -9065,7 +9124,79 @@ class Mission
 						};
 					};
 				};
-				nAttributes=30;
+				class Attribute30
+				{
+					property="ALiVE_MIL_C2ISTAR_aiSurrenderChance";
+					expression="_this setVariable ['aiSurrenderChance',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"SCALAR"
+								};
+							};
+							value=20;
+						};
+					};
+				};
+				nAttributes=31;
+			};
+		};
+		class Item90
+		{
+			dataType="Logic";
+			class PositionInfo
+			{
+				position[]={10040,0,10150};
+			};
+			id=153;
+			type="ALiVE_sup_fob";
+		};
+		class Item91
+		{
+			dataType="Logic";
+			class PositionInfo
+			{
+				position[]={9992,0,10215};
+			};
+			id=154;
+			type="ALiVE_sup_recruit";
+		};
+		class Item92
+		{
+			dataType="Logic";
+			class PositionInfo
+			{
+				position[]={9980,0,10215};
+			};
+			id=155;
+			type="ALiVE_sup_rally";
+			class CustomAttributes
+			{
+				class Attribute0
+				{
+					property="ALiVE_sup_rally_leaderRally";
+					expression="_this setVariable ['leaderRally',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"STRING"
+								};
+							};
+							value="GROUP";
+						};
+					};
+				};
+				nAttributes=1;
 			};
 		};
 	};
@@ -9073,11 +9204,11 @@ class Mission
 	{
 		class LinkIDProvider
 		{
-			nextID=11;
+			nextID=13;
 		};
 		class Links
 		{
-			items=10;
+			items=12;
 			class Item0
 			{
 				linkID=0;
@@ -9173,6 +9304,26 @@ class Mission
 				linkID=9;
 				item0=96;
 				item1=95;
+				class CustomData
+				{
+					type="Sync";
+				};
+			};
+			class Item10
+			{
+				linkID=11;
+				item0=154;
+				item1=20;
+				class CustomData
+				{
+					type="Sync";
+				};
+			};
+			class Item11
+			{
+				linkID=12;
+				item0=155;
+				item1=19;
 				class CustomData
 				{
 					type="Sync";
