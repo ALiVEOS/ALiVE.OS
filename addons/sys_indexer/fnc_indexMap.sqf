@@ -37,7 +37,9 @@ _path = _this select 0;
 _custom = _this select 1;
 private _launch = _this select 2;
 
-[_path,_custom, _Launch] spawn {
+// Known Categories goes into the run too: left out, the run always took the shipped categories even with
+// the indexer module set to No
+[_path,_custom, _Launch, _this param [3, true]] spawn {
     private ["_path","_file","_objects","_result","_handle","_custom"];
     _path = _this select 0;
     _custom = _this select 1;
@@ -72,7 +74,7 @@ private _launch = _this select 2;
 
     ["ALiVE Map Indexer","Starting Map Index"] call ALiVE_fnc_sendHint;
 
-    [">>>>>>>>>>>>>>>>>> Starting indexing for %1 map", worldName] call ALiVE_fnc_dump;
+    [">>>>>>>>>>>>>>>>>> Starting indexing for %1 map (known categories %2)", worldName, _known] call ALiVE_fnc_dump;
 
     // List the terrain's objects (excluding the blacklist). The old ALiVEClient extension read them out of the
     // map's WRP file with DeWrp; they are now listed in game and kept in wrp_objects as before
