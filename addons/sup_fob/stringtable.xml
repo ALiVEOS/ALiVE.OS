@@ -1213,6 +1213,42 @@
                 <Portuguese>Recycle sobre algo construído na FOB devolve metade do seu preço.</Portuguese>
                 <Russian>Recycle на построенном у FOB объекте возвращает половину его цены.</Russian>
             </Key>
+            <Key ID="STR_ALIVE_FOB_HINT_HOLD">
+                <English>Player FOBs - Supply, arsenal and holding it</English>
+                <Chinesesimp>玩家前沿基地 - 补给、军火库与坚守</Chinesesimp>
+                <Chinese>玩家前進基地 - 補給、軍火庫與堅守</Chinese>
+                <Spanish>FOB de jugadores - Suministros, arsenal y defenderla</Spanish>
+                <French>FOB des joueurs - Ravitaillement, arsenal et défense</French>
+                <Portuguese>FOB dos jogadores - Abastecimento, arsenal e defesa</Portuguese>
+                <Russian>FOB игроков - снабжение, арсенал и оборона</Russian>
+            </Key>
+            <Key ID="STR_ALIVE_FOB_HINT_HOLD_SHORT">
+                <English>Keeping a FOB going</English>
+                <Chinesesimp>让前沿基地持续运转</Chinesesimp>
+                <Chinese>讓前進基地持續運作</Chinese>
+                <Spanish>Mantener una FOB en marcha</Spanish>
+                <French>Faire tourner une FOB</French>
+                <Portuguese>Manter uma FOB a funcionar</Portuguese>
+                <Russian>Как сохранить FOB в строю</Russian>
+            </Key>
+            <Key ID="STR_ALIVE_FOB_HINT_HOLD_DESC">
+                <English>Everything built at a FOB is paid for from supply. The mission sets where supply comes from: the FOB's own count, your side's force pool, or supply crates.%1%1%2%3Request Supply Crate%4 at a Field HQ hands out a crate. Bring it to the FOB, stand next to it and use %3Unload Supplies%4%1%2With Military Logistics in the mission, FOB kits and supply crates can also be ordered from the Player Resupply tablet%1%2When the mission turns it on, %3FOB Arsenal%4 at the headquarters offers gear from every loaded mod. What you take is charged to the FOB's supply when you close it%1%1Enemy commanders find and attack FOBs. If the enemy hold one unopposed for long enough it becomes theirs, and any defender nearby starts that count again. A FOB whose headquarters is destroyed has to be repaired in time with %3Repair FOB%4 in %3Manage FOB%4, or it is lost.</English>
+                <Chinesesimp>前沿基地上建造的一切都从补给中支付。补给来源由任务设定：前沿基地自己的补给数、你方的兵力池，或补给箱。%1%1%2在野战指挥部使用%3Request Supply Crate%4可以领取补给箱。把它带到前沿基地，站在旁边使用%3Unload Supplies%4%1%2任务中有军事后勤时，也可以从玩家补给平板订购前沿基地工具包和补给箱%1%2任务开启时，指挥部的%3FOB Arsenal%4提供所有已加载模组的装备。你拿走的东西会在关闭时从前沿基地补给中扣除%1%1敌方指挥官会寻找并进攻前沿基地。敌人无人抵抗地占据足够长时间，前沿基地就归他们所有，附近任何守军都会让计时重新开始。指挥部被摧毁的前沿基地必须及时在%3Manage FOB%4中用%3Repair FOB%4修复，否则就会失去。</Chinesesimp>
+                <Chinese>前進基地上建造的一切都從補給中支付。補給來源由任務設定：前進基地自己的補給數、你方的兵力池，或補給箱。%1%1%2在野戰指揮部使用%3Request Supply Crate%4可以領取補給箱。把它帶到前進基地，站在旁邊使用%3Unload Supplies%4%1%2任務中有軍事後勤時，也可以從玩家補給平板訂購前進基地工具包和補給箱%1%2任務開啟時，指揮部的%3FOB Arsenal%4提供所有已載入模組的裝備。你拿走的東西會在關閉時從前進基地補給中扣除%1%1敵方指揮官會尋找並進攻前進基地。敵人無人抵抗地佔據足夠長時間，前進基地就歸他們所有，附近任何守軍都會讓計時重新開始。指揮部被摧毀的前進基地必須及時在%3Manage FOB%4中用%3Repair FOB%4修復，否則就會失去。</Chinese>
+                <Spanish>Todo lo que se construye en una FOB se paga con suministros. La misión decide de dónde salen: el recuento propio de la FOB, la reserva de fuerzas de tu bando o cajas de suministros.%1%1%2%3Request Supply Crate%4 en un Field HQ entrega una caja. Llévala a la FOB, ponte a su lado y usa %3Unload Supplies%4%1%2Con Military Logistics en la misión, los kits de FOB y las cajas de suministros también se pueden pedir desde la tableta de Player Resupply%1%2Cuando la misión lo activa, %3FOB Arsenal%4 en el cuartel general ofrece equipo de todos los mods cargados. Lo que cojas se cobra a los suministros de la FOB al cerrarlo%1%1Los comandantes enemigos buscan y atacan las FOB. Si el enemigo la mantiene sin oposición el tiempo suficiente pasa a ser suya, y cualquier defensor cerca reinicia esa cuenta. Una FOB con el cuartel general destruido tiene que repararse a tiempo con %3Repair FOB%4 en %3Manage FOB%4, o se pierde.</Spanish>
+                <French>Tout ce qui est construit à une FOB se paie en ravitaillement. La mission fixe d'où il vient : le stock propre de la FOB, la réserve de forces de votre camp ou des caisses de ravitaillement.%1%1%2%3Request Supply Crate%4 à un Field HQ donne une caisse. Amenez-la à la FOB, placez-vous à côté et utilisez %3Unload Supplies%4%1%2Avec Military Logistics dans la mission, les kits de FOB et les caisses de ravitaillement se commandent aussi depuis la tablette Player Resupply%1%2Quand la mission l'active, %3FOB Arsenal%4 au quartier général propose l'équipement de tous les mods chargés. Ce que vous prenez est débité du ravitaillement de la FOB à la fermeture%1%1Les commandants ennemis trouvent et attaquent les FOB. Si l'ennemi en tient une sans opposition assez longtemps, elle devient la sienne, et tout défenseur à proximité relance ce décompte. Une FOB dont le quartier général est détruit doit être réparée à temps avec %3Repair FOB%4 dans %3Manage FOB%4, sinon elle est perdue.</French>
+                <Portuguese>Tudo o que se constrói numa FOB é pago com abastecimento. A missão define de onde vem: a contagem própria da FOB, a reserva de forças do seu lado ou caixas de abastecimento.%1%1%2%3Request Supply Crate%4 num Field HQ entrega uma caixa. Leve-a até à FOB, fique ao lado dela e use %3Unload Supplies%4%1%2Com Military Logistics na missão, os kits de FOB e as caixas de abastecimento também se podem pedir no tablet de Player Resupply%1%2Quando a missão o liga, %3FOB Arsenal%4 no quartel-general oferece equipamento de todos os mods carregados. O que levar é cobrado ao abastecimento da FOB ao fechar%1%1Os comandantes inimigos encontram e atacam as FOB. Se o inimigo a mantiver sem oposição durante tempo suficiente passa a ser dele, e qualquer defensor por perto recomeça essa contagem. Uma FOB com o quartel-general destruído tem de ser reparada a tempo com %3Repair FOB%4 em %3Manage FOB%4, ou perde-se.</Portuguese>
+                <Russian>Всё, что строится на FOB, оплачивается из снабжения. Откуда оно берётся, задаёт миссия: собственный запас FOB, резерв сил вашей стороны или ящики снабжения.%1%1%2%3Request Supply Crate%4 у Field HQ выдаёт ящик. Доставьте его к FOB, встаньте рядом и используйте %3Unload Supplies%4%1%2Если в миссии есть Military Logistics, комплекты FOB и ящики снабжения можно заказать и с планшета Player Resupply%1%2Когда миссия его включает, %3FOB Arsenal%4 в штабе предлагает снаряжение из всех загруженных модов. Взятое списывается со снабжения FOB при закрытии%1%1Вражеские командиры находят и атакуют FOB. Если враг удерживает её без сопротивления достаточно долго, она переходит к нему, а любой защитник поблизости запускает отсчёт заново. FOB с уничтоженным штабом нужно вовремя восстановить кнопкой %3Repair FOB%4 в %3Manage FOB%4, иначе она будет потеряна.</Russian>
+            </Key>
+            <Key ID="STR_ALIVE_FOB_HINT_HOLD_TIP">
+                <English>An engineer of your side within 25 m of a FOB with a destroyed headquarters stops the time it has left. Nothing can be built at a damaged FOB.</English>
+                <Chinesesimp>你方工程兵在指挥部被摧毁的前沿基地 25 米内时，剩余时间会停止计算。受损的前沿基地无法建造任何东西。</Chinesesimp>
+                <Chinese>你方工兵在指揮部被摧毀的前進基地 25 公尺內時，剩餘時間會停止計算。受損的前進基地無法建造任何東西。</Chinese>
+                <Spanish>Un ingeniero de tu bando a menos de 25 m de una FOB con el cuartel general destruido detiene el tiempo que le queda. En una FOB dañada no se puede construir nada.</Spanish>
+                <French>Un ingénieur de votre camp à moins de 25 m d'une FOB au quartier général détruit arrête le temps qui lui reste. Rien ne peut être construit à une FOB endommagée.</French>
+                <Portuguese>Um engenheiro do seu lado a menos de 25 m de uma FOB com o quartel-general destruído para o tempo que lhe resta. Numa FOB danificada não se pode construir nada.</Portuguese>
+                <Russian>Инженер вашей стороны в пределах 25 м от FOB с уничтоженным штабом останавливает оставшееся время. На повреждённой FOB ничего нельзя строить.</Russian>
+            </Key>
         </Container>
     </Package>
 </Project>

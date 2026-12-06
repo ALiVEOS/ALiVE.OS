@@ -8,6 +8,7 @@
 #include "CfgAmmo.hpp"
 #include "CfgMagazines.hpp"
 #include "CfgWeapons.hpp"
+#include "CfgHints.hpp"
 #include "eventhandlers.hpp"
 #include "animations.hpp"
 #include <data\ui\main.hpp>

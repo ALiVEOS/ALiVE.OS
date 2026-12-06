@@ -5919,6 +5919,43 @@
     <Chinesesimp>跳过处于同步编组、军民混合车队或被标记为任务关键的平民。默认:是。</Chinesesimp>
 </Key>
 
+<Key ID="STR_ALIVE_CIV_HINT">
+    <English>Civilians - Talking to people</English>
+    <Chinesesimp>平民 - 与人交谈</Chinesesimp>
+    <Chinese>平民 - 與人交談</Chinese>
+    <Spanish>Civiles - Hablar con la gente</Spanish>
+    <French>Civils - Parler aux gens</French>
+    <Portuguese>Civis - Falar com as pessoas</Portuguese>
+    <Russian>Мирные жители - разговор с людьми</Russian>
+</Key>
+<Key ID="STR_ALIVE_CIV_HINT_SHORT">
+    <English>Questions, orders, aid and intel</English>
+    <Chinesesimp>提问、命令、援助和情报</Chinesesimp>
+    <Chinese>提問、命令、援助和情報</Chinese>
+    <Spanish>Preguntas, órdenes, ayuda e información</Spanish>
+    <French>Questions, ordres, aide et renseignements</French>
+    <Portuguese>Perguntas, ordens, ajuda e informações</Portuguese>
+    <Russian>Вопросы, приказы, помощь и разведданные</Russian>
+</Key>
+<Key ID="STR_ALIVE_CIV_HINT_DESC">
+    <English>Look at a civilian and use %3Talk to Civilian%4, or the ACE interaction menu, to open the conversation window.%1%1%2%3Questions%4 ask where they live, whether they have seen IEDs, soldiers or insurgents, and what they think of your forces%1%2Orders such as %3Follow%4, %3Stay%4, %3Go Home%4, %3Hands Up%4 and %3Get In%4 work only on a civilian willing to listen%1%2%3Give Ration%4 and %3Give Water%4 hand over food or water you carry. %3Hand Over Aid%4 gives them an aid crate standing nearby%1%2%3Gather Intel%4 can mark enemy positions near you on your map%1%1Each civilian has a mood. Threats and gunfire make it worse, aid can make it better, and over time it drifts back to neutral. An angry civilian refuses orders and may not tell you the truth.</English>
+    <Chinesesimp>看着一名平民并使用%3Talk to Civilian%4或 ACE 互动菜单，打开对话窗口。%1%1%2%3Questions%4可以询问他们住在哪里、是否见过 IED、士兵或叛乱分子，以及他们对你方部队的看法%1%2%3Follow%4、%3Stay%4、%3Go Home%4、%3Hands Up%4和%3Get In%4等命令只对愿意听从的平民有效%1%2%3Give Ration%4和%3Give Water%4交出你携带的食物或水。%3Hand Over Aid%4把附近的援助箱交给他们%1%2%3Gather Intel%4可能会在你的地图上标出附近的敌方位置%1%1每个平民都有自己的情绪。威胁和枪声会让情绪变差，援助可以让它变好，随着时间推移会回到中立。愤怒的平民会拒绝命令，也可能不说实话。</Chinesesimp>
+    <Chinese>看著一名平民並使用%3Talk to Civilian%4或 ACE 互動選單，開啟對話視窗。%1%1%2%3Questions%4可以詢問他們住在哪裡、是否見過 IED、士兵或叛亂分子，以及他們對你方部隊的看法%1%2%3Follow%4、%3Stay%4、%3Go Home%4、%3Hands Up%4和%3Get In%4等命令只對願意聽從的平民有效%1%2%3Give Ration%4和%3Give Water%4交出你攜帶的食物或水。%3Hand Over Aid%4把附近的援助箱交給他們%1%2%3Gather Intel%4可能會在你的地圖上標出附近的敵方位置%1%1每個平民都有自己的情緒。威脅和槍聲會讓情緒變差，援助可以讓它變好，隨著時間推移會回到中立。憤怒的平民會拒絕命令，也可能不說實話。</Chinese>
+    <Spanish>Mira a un civil y usa %3Talk to Civilian%4, o el menú de interacción de ACE, para abrir la ventana de conversación.%1%1%2%3Questions%4 pregunta dónde vive, si ha visto IED, soldados o insurgentes, y qué opina de tus fuerzas%1%2Órdenes como %3Follow%4, %3Stay%4, %3Go Home%4, %3Hands Up%4 y %3Get In%4 solo funcionan con un civil dispuesto a escuchar%1%2%3Give Ration%4 y %3Give Water%4 le dan comida o agua que lleves. %3Hand Over Aid%4 le entrega una caja de ayuda que esté cerca%1%2%3Gather Intel%4 puede marcar en tu mapa posiciones enemigas cercanas%1%1Cada civil tiene un estado de ánimo. Las amenazas y los disparos lo empeoran, la ayuda puede mejorarlo y con el tiempo vuelve a neutral. Un civil enfadado rechaza órdenes y puede no decirte la verdad.</Spanish>
+    <French>Regardez un civil et utilisez %3Talk to Civilian%4, ou le menu d'interaction ACE, pour ouvrir la fenêtre de conversation.%1%1%2%3Questions%4 lui demande où il vit, s'il a vu des IED, des soldats ou des insurgés, et ce qu'il pense de vos forces%1%2Des ordres comme %3Follow%4, %3Stay%4, %3Go Home%4, %3Hands Up%4 et %3Get In%4 ne marchent qu'avec un civil prêt à écouter%1%2%3Give Ration%4 et %3Give Water%4 lui donnent de la nourriture ou de l'eau que vous portez. %3Hand Over Aid%4 lui remet une caisse d'aide posée à proximité%1%2%3Gather Intel%4 peut marquer sur votre carte des positions ennemies proches%1%1Chaque civil a une humeur. Les menaces et les tirs l'aggravent, l'aide peut l'améliorer, et avec le temps elle revient à neutre. Un civil en colère refuse les ordres et peut ne pas vous dire la vérité.</French>
+    <Portuguese>Olhe para um civil e use %3Talk to Civilian%4, ou o menu de interação do ACE, para abrir a janela de conversa.%1%1%2%3Questions%4 pergunta onde vive, se viu IED, soldados ou insurgentes, e o que pensa das suas forças%1%2Ordens como %3Follow%4, %3Stay%4, %3Go Home%4, %3Hands Up%4 e %3Get In%4 só funcionam com um civil disposto a ouvir%1%2%3Give Ration%4 e %3Give Water%4 entregam comida ou água que leve consigo. %3Hand Over Aid%4 entrega-lhe uma caixa de ajuda que esteja perto%1%2%3Gather Intel%4 pode marcar no seu mapa posições inimigas próximas%1%1Cada civil tem um estado de espírito. Ameaças e tiros pioram-no, a ajuda pode melhorá-lo e com o tempo volta a neutro. Um civil zangado recusa ordens e pode não lhe dizer a verdade.</Portuguese>
+    <Russian>Посмотрите на мирного жителя и используйте %3Talk to Civilian%4 или меню взаимодействия ACE, чтобы открыть окно разговора.%1%1%2%3Questions%4 спрашивает, где он живёт, видел ли он СВУ, солдат или боевиков и что он думает о ваших силах%1%2Приказы вроде %3Follow%4, %3Stay%4, %3Go Home%4, %3Hands Up%4 и %3Get In%4 действуют только на жителя, готового слушать%1%2%3Give Ration%4 и %3Give Water%4 отдают ему еду или воду, которые у вас есть. %3Hand Over Aid%4 передаёт ему ящик помощи, стоящий рядом%1%2%3Gather Intel%4 может отметить на вашей карте вражеские позиции поблизости%1%1У каждого жителя есть настроение. Угрозы и стрельба ухудшают его, помощь может улучшить, а со временем оно возвращается к нейтральному. Рассерженный житель отказывается выполнять приказы и может сказать неправду.</Russian>
+</Key>
+<Key ID="STR_ALIVE_CIV_HINT_TIP">
+    <English>Detaining a civilian takes a Cable Tie. At night most civilians are indoors asleep.</English>
+    <Chinesesimp>拘留平民需要扎带。夜里大多数平民都在室内睡觉。</Chinesesimp>
+    <Chinese>拘留平民需要束線帶。夜裡大多數平民都在室內睡覺。</Chinese>
+    <Spanish>Para detener a un civil hace falta una brida. De noche la mayoría de los civiles duermen en casa.</Spanish>
+    <French>Il faut un serre-câble pour arrêter un civil. La nuit, la plupart des civils dorment chez eux.</French>
+    <Portuguese>Para deter um civil é preciso uma braçadeira. À noite a maioria dos civis dorme em casa.</Portuguese>
+    <Russian>Чтобы задержать жителя, нужна пластиковая стяжка. Ночью большинство жителей спят дома.</Russian>
+</Key>
+
 </Container>
 
 </Package></Project>

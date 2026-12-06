@@ -1024,4 +1024,40 @@
     <Portuguese>Um soldado num veículo tem de sair primeiro.</Portuguese>
     <Russian>Боец в машине должен сначала из неё выйти.</Russian>
 </Key>
+<Key ID="STR_ALIVE_RALLY_HINT">
+    <English>Rally Points - Travelling between them</English>
+    <Chinesesimp>集结点 - 在集结点之间移动</Chinesesimp>
+    <Chinese>集結點 - 在集結點之間移動</Chinese>
+    <Spanish>Puntos de reunión - Viajar entre ellos</Spanish>
+    <French>Points de ralliement - Voyager de l'un à l'autre</French>
+    <Portuguese>Pontos de reunião - Viajar entre eles</Portuguese>
+    <Russian>Точки сбора - перемещение между ними</Russian>
+</Key>
+<Key ID="STR_ALIVE_RALLY_HINT_SHORT">
+    <English>Getting your squad where it is needed</English>
+    <Chinesesimp>把你的小队带到需要的地方</Chinesesimp>
+    <Chinese>把你的小隊帶到需要的地方</Chinese>
+    <Spanish>Llevar a tu escuadra a donde hace falta</Spanish>
+    <French>Amener votre groupe là où il faut</French>
+    <Portuguese>Levar o seu grupo para onde é preciso</Portuguese>
+    <Russian>Доставить отряд туда, где он нужен</Russian>
+</Key>
+<Key ID="STR_ALIVE_RALLY_HINT_DESC">
+    <English>Rally points are places the mission lets you travel between, such as a flagpole or a tent, your side's HQs and its Player FOBs.%1%1%2Stand at one and use %3Rally Points%4. A window lists the others you can reach, with their grid%1%2Pick one and use %3Travel%4. A group leader brings the AI of their group that are on foot nearby%1%2Enemies near you or near the one you picked can stop the trip, and there may be a wait before the next one%1%1When the mission turns on Leader Rally Points, a squad leader can use %3Deploy rally point%4 to put down the squad's own point where they stand. Putting down a new one picks up the old, and %3Pick up rally point%4 takes it back.</English>
+    <Chinesesimp>集结点是任务允许你在其间移动的地点，例如旗杆或帐篷、你方的指挥部及其玩家前沿基地。%1%1%2站在集结点旁使用%3Rally Points%4。窗口会列出你能到达的其他集结点及其坐标%1%2选择一个并使用%3Travel%4。小组长会带上附近步行的本组 AI%1%2你身边或所选集结点附近有敌人时，移动可能被阻止，下次移动前也可能需要等待%1%1任务开启 Leader Rally Points 时，小队长可以使用%3Deploy rally point%4在所站位置放下本小队的集结点。放下新的会收起旧的，%3Pick up rally point%4可将其收回。</Chinesesimp>
+    <Chinese>集結點是任務允許你在其間移動的地點，例如旗桿或帳篷、你方的指揮部及其玩家前進基地。%1%1%2站在集結點旁使用%3Rally Points%4。視窗會列出你能到達的其他集結點及其座標%1%2選擇一個並使用%3Travel%4。小組長會帶上附近步行的本組 AI%1%2你身邊或所選集結點附近有敵人時，移動可能被阻止，下次移動前也可能需要等待%1%1任務開啟 Leader Rally Points 時，小隊長可以使用%3Deploy rally point%4在所站位置放下本小隊的集結點。放下新的會收起舊的，%3Pick up rally point%4可將其收回。</Chinese>
+    <Spanish>Los puntos de reunión son lugares entre los que la misión te deja viajar, como un mástil o una tienda, los cuarteles generales de tu bando y sus FOB de jugadores.%1%1%2Ponte junto a uno y usa %3Rally Points%4. Una ventana muestra los demás a los que puedes llegar, con su cuadrícula%1%2Elige uno y usa %3Travel%4. Un líder de grupo se lleva a la IA de su grupo que esté a pie cerca%1%2Los enemigos cerca de ti o del punto elegido pueden impedir el viaje, y puede haber una espera antes del siguiente%1%1Cuando la misión activa Leader Rally Points, un líder de escuadra puede usar %3Deploy rally point%4 para poner el punto propio de la escuadra donde está. Poner uno nuevo recoge el anterior, y %3Pick up rally point%4 lo recoge.</Spanish>
+    <French>Les points de ralliement sont des lieux entre lesquels la mission vous laisse voyager, comme un mât ou une tente, les QG de votre camp et ses FOB de joueurs.%1%1%2Placez-vous à l'un d'eux et utilisez %3Rally Points%4. Une fenêtre liste les autres que vous pouvez atteindre, avec leur carré%1%2Choisissez-en un et utilisez %3Travel%4. Un chef de groupe emmène l'IA de son groupe qui est à pied à proximité%1%2Des ennemis près de vous ou du point choisi peuvent empêcher le voyage, et il peut y avoir une attente avant le suivant%1%1Quand la mission active Leader Rally Points, un chef d'escouade peut utiliser %3Deploy rally point%4 pour poser le point de son escouade là où il se trouve. En poser un nouveau ramasse l'ancien, et %3Pick up rally point%4 le reprend.</French>
+    <Portuguese>Os pontos de reunião são locais entre os quais a missão o deixa viajar, como um mastro ou uma tenda, os quartéis-generais do seu lado e as suas FOB de jogadores.%1%1%2Fique junto a um e use %3Rally Points%4. Uma janela lista os outros que pode alcançar, com a sua quadrícula%1%2Escolha um e use %3Travel%4. Um líder de grupo leva a IA do seu grupo que esteja a pé por perto%1%2Inimigos perto de si ou do ponto escolhido podem impedir a viagem, e pode haver uma espera antes da seguinte%1%1Quando a missão liga Leader Rally Points, um líder de esquadra pode usar %3Deploy rally point%4 para pôr o ponto da própria esquadra onde está. Pôr um novo recolhe o antigo, e %3Pick up rally point%4 recolhe-o.</Portuguese>
+    <Russian>Точки сбора — это места, между которыми миссия позволяет перемещаться: например, флагшток или палатка, штабы вашей стороны и её FOB игроков.%1%1%2Встаньте у точки и используйте %3Rally Points%4. В окне перечислены другие точки, куда можно попасть, с их квадратом%1%2Выберите одну и используйте %3Travel%4. Командир группы берёт с собой пеших ИИ своей группы, находящихся рядом%1%2Враги рядом с вами или с выбранной точкой могут помешать перемещению, а перед следующим может быть ожидание%1%1Когда миссия включает Leader Rally Points, командир отделения может использовать %3Deploy rally point%4, чтобы поставить точку своего отделения там, где он стоит. Новая точка снимает старую, а %3Pick up rally point%4 забирает её.</Russian>
+</Key>
+<Key ID="STR_ALIVE_RALLY_HINT_TIP">
+    <English>Get out of your vehicle first. You can't travel while unconscious or captive.</English>
+    <Chinesesimp>请先下车。昏迷或被俘时无法移动。</Chinesesimp>
+    <Chinese>請先下車。昏迷或被俘時無法移動。</Chinese>
+    <Spanish>Baja antes del vehículo. No puedes viajar inconsciente ni capturado.</Spanish>
+    <French>Descendez d'abord du véhicule. Impossible de voyager inconscient ou captif.</French>
+    <Portuguese>Saia primeiro do veículo. Não pode viajar inconsciente nem capturado.</Portuguese>
+    <Russian>Сначала выйдите из машины. Нельзя перемещаться без сознания или в плену.</Russian>
+</Key>
 </Container></Package></Project>

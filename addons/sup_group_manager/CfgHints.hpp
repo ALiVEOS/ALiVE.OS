@@ -47,6 +47,17 @@ class CfgHints
             image = "x\alive\addons\ui\logo_alive_square.paa";
             noImage = false;
         };
+        // Travelling between rally points, and a squad leader's own rally point
+        class sup_rally_travel
+        {
+            displayName = "$STR_ALIVE_RALLY_HINT";
+            displayNameShort = "$STR_ALIVE_RALLY_HINT_SHORT";
+            description = "$STR_ALIVE_RALLY_HINT_DESC";
+            tip = "$STR_ALIVE_RALLY_HINT_TIP";
+            arguments[] = {};
+            image = "x\alive\addons\ui\logo_alive_square.paa";
+            noImage = false;
+        };
     };
 };
 

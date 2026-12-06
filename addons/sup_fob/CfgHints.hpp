@@ -26,6 +26,17 @@ class CfgHints
             image = "x\alive\addons\ui\logo_alive_square.paa";
             noImage = false;
         };
+        // Supply, the FOB Arsenal, enemy capture and repair
+        class sup_fob_hold
+        {
+            displayName = "$STR_ALIVE_FOB_HINT_HOLD";
+            displayNameShort = "$STR_ALIVE_FOB_HINT_HOLD_SHORT";
+            description = "$STR_ALIVE_FOB_HINT_HOLD_DESC";
+            tip = "$STR_ALIVE_FOB_HINT_HOLD_TIP";
+            arguments[] = {};
+            image = "x\alive\addons\ui\logo_alive_square.paa";
+            noImage = false;
+        };
     };
 };
 
