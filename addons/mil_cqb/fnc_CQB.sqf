@@ -283,9 +283,19 @@ switch(_operation) do {
                     _merged pushBack _x;
                 };
             } forEach (_factionsArr + _manualArr);
+            // The factions are the server's to set. This init runs on every machine and the setter
+            // sends its list to everyone, but a CQB synced to a commander takes the commander's
+            // factions on the server alone: a player joining a dedicated server found its own fields
+            // empty, fell back to CSAT and sent that over the server's list, so every CQB house after
+            // it filled with CSAT (#1187). Anywhere else the module takes the server's list, or this
+            // one until it arrives.
             _logic setVariable ["CQB_noFactionsPicked", count _merged == 0];
             if (count _merged == 0) then { _merged = DEFAULT_FACTIONS; };
-            _factions = [_logic, "factions", _merged] call ALiVE_fnc_CQB;
+            _factions = if (isServer) then {
+                [_logic, "factions", _merged] call ALiVE_fnc_CQB
+            } else {
+                _logic getVariable ["factions", _merged]
+            };
 
 
             private _useDominantFaction = _logic getvariable ["CQB_UseDominantFaction","true"];

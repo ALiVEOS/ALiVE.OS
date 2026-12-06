@@ -143,7 +143,7 @@ class CfgVehicles {
                                 // on idc 101.
                                 control      = "ALiVE_FactionChoiceMulti_Military_CQB";
                                 typeName     = "STRING";
-                                expression   = "_this setVariable ['CQB_FACTIONS', _value];";
+                                expression   = "_this setVariable ['CQB_FACTIONS', _value, true];";
                                 defaultValue = """[]""";
                         };
                         class CQB_FACTIONS_manual : Edit
@@ -153,7 +153,7 @@ class CfgVehicles {
                                 tooltip      = "$STR_ALIVE_CQB_FACTIONS_MANUAL_COMMENT";
                                 defaultValue = """""";
                                 typeName     = "STRING";
-                                expression   = "_this setVariable ['CQB_FACTIONS_manual', _value];";
+                                expression   = "_this setVariable ['CQB_FACTIONS_manual', _value, true];";
                         };
                         // ---- Spawn Distances ------------------------------------------------
                         class HDR_SPAWN : ALiVE_ModuleSubTitle { property = "ALiVE_mil_cqb_HDR_SPAWN"; displayName = "SPAWN DISTANCES"; };
