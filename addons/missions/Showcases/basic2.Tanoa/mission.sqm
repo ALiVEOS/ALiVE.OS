@@ -8,7 +8,7 @@ class EditorData
 	toggles=513;
 	class ItemIDProvider
 	{
-		nextID=551;
+		nextID=552;
 	};
 	class MarkerIDProvider
 	{
@@ -61,7 +61,8 @@ addons[]=
 	"A3_Supplies_F_Exp",
 	"A3_Soft_F_Exp_LSV_01",
 	"A3_Characters_F",
-	"alive_sup_fob"
+	"alive_sup_fob",
+	"A3_Boat_F_Destroyer_Destroyer_01"
 };
 class AddonsMetaData
 {
@@ -591,7 +592,7 @@ class Mission
 	};
 	class Entities
 	{
-		items=98;
+		items=99;
 		class Item0
 		{
 			dataType="Marker";
@@ -2058,7 +2059,7 @@ class Mission
 			dataType="Logic";
 			class PositionInfo
 			{
-				position[]={1999.2615,11.044017,3561.7097};
+				position[]={1100,20,3450};
 				angles[]={0.015998369,0.1946042,0.061256282};
 			};
 			id=18;
@@ -2274,7 +2275,26 @@ class Mission
 						};
 					};
 				};
-				nAttributes=11;
+				class Attribute11
+				{
+					property="ALiVE_mil_opcom_shipStart";
+					expression="_this setVariable ['shipStart',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"STRING"
+								};
+							};
+							value="true";
+						};
+					};
+				};
+				nAttributes=12;
 			};
 		};
 		class Item19
@@ -7871,6 +7891,21 @@ class Mission
 			};
 			id=550;
 			type="ALiVE_sup_fob";
+		};
+		class Item98
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={1100,-0.21888351,3450};
+				angles[]={0,0.0,0};
+			};
+			side="Empty";
+			class Attributes
+			{
+			};
+			id=551;
+			type="Land_Destroyer_01_base_F";
 		};
 	};
 	class Connections
