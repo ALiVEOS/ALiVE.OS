@@ -85,7 +85,11 @@ private ["_result"];
 // A string from the table: a $STR_ key, or plain text.
 private _fnc_text = {
     params ["_s"];
-    if ((_s find "$") == 0) then { localize (_s select [1]) } else { _s }
+    // a bare STR_ key too: the server's answers (come back later, thanks, no box) are sent as STR_ keys, and were
+    // shown to the player as the key itself (#1191)
+    if ((_s find "$") == 0) exitWith { localize (_s select [1]) };
+    if ((_s find "STR_") == 0) exitWith { localize _s };
+    _s
 };
 
 // A task's radio line and Briefing entry, to the players the Town Tasks setting picks. The whole side hears it as
