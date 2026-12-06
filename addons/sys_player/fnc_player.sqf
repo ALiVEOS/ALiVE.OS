@@ -814,7 +814,14 @@ switch(_operation) do {
                             // local, which is often not the player's machine; the server knows its owner.
                             private _wasLeader = ([_playerHash, "leader", false] call ALIVE_fnc_hashGet) isEqualTo true;
                             private _grp = group _unit;
-                            if (_wasLeader && {leader _grp != _unit} && {alive _unit}) then {
+                            // Only from an AI: a player who leads the group now keeps it. A save made in one group's
+                            // leader slot otherwise made the player leader of any group they joined after, over the
+                            // players leading it, and a mission that ends the game for a non-leader in a lead role
+                            // then turned them away on every rejoin (AshTrayBY, #1181)
+                            if (_wasLeader && {leader _grp != _unit} && {alive _unit} && {isPlayer leader _grp}) then {
+                                ["SYS_PLAYER - %1 led their group when they saved; %2, a player, leads the group they are in now and keeps it", name _unit, name leader _grp] call ALiVE_fnc_dump;
+                            };
+                            if (_wasLeader && {leader _grp != _unit} && {alive _unit} && {!isPlayer leader _grp}) then {
                                 private _was = name leader _grp;
                                 if (local _grp) then {
                                     _grp selectLeader _unit;
