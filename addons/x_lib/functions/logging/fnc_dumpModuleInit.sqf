@@ -157,4 +157,37 @@ if(_start) then {
     };
 };
 
+// For the War Room's INIT_DONE event: each module type's count and its slowest and total seconds, so a slow start
+// names the module that held it up without the server's RPT (Late Night Ops took 336 to 1091 s to start, 4-5 Dec,
+// and the War Room could only say "ALiVE ready"). Server only; the three slowest are kept as one short line, which the
+// War Room stores whole (up to 1000 characters) and shows in its diagnostics list; its chart keeps its own "ALiVE ready"
+if (isServer) then {
+    if (isNil "ALiVE_initTook") then { ALiVE_initTook = createHashMap; ALiVE_initStarts = createHashMap };
+    if (_start) then { ALiVE_initStarts set [_moduleID, diag_tickTime] } else {
+        private _t0 = ALiVE_initStarts getOrDefault [_moduleID, -1];
+        if (_t0 >= 0) then {
+            ALiVE_initStarts deleteAt _moduleID;
+            private _took = diag_tickTime - _t0;
+            private _label = getText (configFile >> "CfgVehicles" >> _typeM >> "displayName");
+            if ((_label find "$") == 0) then { _label = localize (_label select [1]) };
+            if (_label == "") then { _label = _typeM };
+            (ALiVE_initTook getOrDefault [_typeM, [_label, 0, 0, 0]]) params ["", "_n", "_max", "_sum"];
+            ALiVE_initTook set [_typeM, [_label, _n + 1, _max max _took, _sum + _took]];
+            private _rows = (values ALiVE_initTook) apply { [_x select 2, _x] };
+            _rows sort false;
+            // at most about 120 characters with "ALiVE ready; slowest: " in front: a long name is cut, and a module that
+            // would run past that is left off
+            private _line = "";
+            {
+                (_x select 1) params ["_l", "_c", "_m"];
+                private _item = format ["%1%2 %3 s", _l select [0, 40], ["", format [" x%1", _c]] select (_c > 1), round _m];
+                private _next = if (_line == "") then { _item } else { _line + ", " + _item };
+                if (count _next > 98) exitWith {};
+                _line = _next;
+            } forEach (_rows select [0, 3]);
+            ALiVE_initSlowest = _line;
+        };
+    };
+};
+
 _moduleID
