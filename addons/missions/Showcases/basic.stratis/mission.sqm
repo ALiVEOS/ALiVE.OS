@@ -8,7 +8,7 @@ class EditorData
 	toggles=1;
 	class ItemIDProvider
 	{
-		nextID=40;
+		nextID=42;
 	};
 	class MarkerIDProvider
 	{
@@ -44,7 +44,9 @@ addons[]=
 	"A3_Characters_F",
 	"alive_mil_logistics",
 	"alive_sup_transport",
-	"alive_sup_cas"
+	"alive_sup_cas",
+	"alive_sys_player",
+	"alive_sup_group_manager"
 };
 class AddonsMetaData
 {
@@ -206,7 +208,7 @@ class Mission
 	};
 	class Entities
 	{
-		items=31;
+		items=33;
 		class Item0
 		{
 			dataType="Marker";
@@ -3193,7 +3195,7 @@ class Mission
 									"STRING"
 								};
 							};
-							value="false";
+							value="Constant";
 						};
 					};
 				};
@@ -5139,16 +5141,59 @@ class Mission
 				nAttributes=21;
 			};
 		};
+		class Item31
+		{
+			dataType="Logic";
+			class PositionInfo
+			{
+				position[]={3345,29,1750};
+			};
+			id=40;
+			type="ALiVE_sys_player";
+			class CustomAttributes
+			{
+				class Attribute0
+				{
+					property="ALiVE_sys_player_savePosition";
+					expression="_this setVariable ['savePosition',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"STRING"
+								};
+							};
+							value="true";
+						};
+					};
+				};
+				nAttributes=1;
+			};
+		};
+		class Item32
+		{
+			dataType="Logic";
+			class PositionInfo
+			{
+				position[]={3010,172,1860};
+			};
+			id=41;
+			type="ALiVE_sup_recruit";
+		};
 	};
 	class Connections
 	{
 		class LinkIDProvider
 		{
-			nextID=15;
+			nextID=16;
 		};
 		class Links
 		{
-			items=13;
+			items=14;
 			class Item0
 			{
 				linkID=0;
@@ -5274,6 +5319,16 @@ class Mission
 				linkID=14;
 				item0=37;
 				item1=24;
+				class CustomData
+				{
+					type="Sync";
+				};
+			};
+			class Item13
+			{
+				linkID=15;
+				item0=41;
+				item1=6;
 				class CustomData
 				{
 					type="Sync";
