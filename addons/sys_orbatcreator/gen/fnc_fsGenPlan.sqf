@@ -12,7 +12,8 @@ the one place where names and problems are decided, so the generators only
 print. Nothing is written. Always given the export's own snapshot, never the
 faction being edited.
 
-Errors (the export stops): E_NO_UNITS, E_COLLISION, E_MISSING_BASE (an entry on
+Errors (the export stops): E_NO_UNITS, E_NO_TAG, E_COLLISION, E_BAD_CLASS (a made class name
+the class-name rule refuses), E_MISSING_BASE (an entry on
 a missing base that a group or a vehicle crew needs), E_BAD_LOADOUT, E_OPT_SETS.
 The rest are warnings (the N_ ones are notes, shown with them).
 
@@ -104,6 +105,8 @@ private _missing = createHashMap;
     };
 } forEach (_faction getOrDefault ["vehicleOrder", []]);
 if ((count _men) + (count _vehs) == 0) then { _errors pushBack ["E_NO_UNITS", []] };
+// every made class name (crates, backpacks, the patch) starts with the tag, so an empty tag can't export
+if (_tag isEqualTo "") then { _errors pushBack ["E_NO_TAG", []] };
 
 private _entryOf = { _units getOrDefault [_this, _vehicles getOrDefault [_this, createHashMap]] };
 private _missingNeeded = createHashMap;
@@ -132,8 +135,11 @@ private _oldLoaded = createHashMap;
             _warnings pushBack ["W_OLD_LOADED", [_class, _hit]];
         };
     } else {
-        private _where = if (_hit in _units || {_hit in _vehicles}) then { (_hit call _entryOf) getOrDefault ["name", _hit] } else { [_hit, "CfgVehicles"] select (_hit isEqualTo "") };
-        _errors pushBack ["E_COLLISION", [_class, _where]];
+        // no owner means the name itself failed the class-name rule, not a clash
+        if (_hit isEqualTo "") then { _errors pushBack ["E_BAD_CLASS", [_class]] } else {
+            private _where = if (_hit in _units || {_hit in _vehicles}) then { (_hit call _entryOf) getOrDefault ["name", _hit] } else { _hit };
+            _errors pushBack ["E_COLLISION", [_class, _where]];
+        };
     };
     _classOf set [_id, _class];
 } forEach (_men + _vehs);
@@ -574,8 +580,10 @@ if (_hook) then {
                 };
                 (["check", _faction, _class, "", "unit"] call ALiVE_fnc_fsDataClassName) params ["_ok", "_hit"];
                 if (!_ok) then {
-                    private _where = if (_hit in _units || {_hit in _vehicles}) then { (_hit call _entryOf) getOrDefault ["name", _hit] } else { [_hit, "CfgVehicles"] select (_hit isEqualTo "") };
-                    _errors pushBack ["E_COLLISION", [_class, _where]];
+                    if (_hit isEqualTo "") then { _errors pushBack ["E_BAD_CLASS", [_class]] } else {
+                        private _where = if (_hit in _units || {_hit in _vehicles}) then { (_hit call _entryOf) getOrDefault ["name", _hit] } else { _hit };
+                        _errors pushBack ["E_COLLISION", [_class, _where]];
+                    };
                 } else {
                     if (!(_hit isEqualTo "") && {_class call _isLoaded} && {!(_hit in _oldLoaded)}) then {
                         _oldLoaded set [_hit, true];

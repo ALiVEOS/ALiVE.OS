@@ -791,6 +791,24 @@
 <Key ID="STR_ALIVE_FS_E_COLLISION">
     <English>Class %1 already exists in %2.</English>
 </Key>
+<Key ID="STR_ALIVE_FS_E_NO_TAG">
+    <English>The faction has no tag. Give it a short tag on the Faction tab: every class name the export makes starts with it.</English>
+    <Spanish>La facción no tiene etiqueta. Ponle una etiqueta corta en la pestaña Faction: todos los nombres de clase que crea la exportación empiezan por ella.</Spanish>
+    <French>La faction n'a pas de tag. Donnez-lui un tag court dans l'onglet Faction : chaque nom de classe créé par l'export commence par ce tag.</French>
+    <Portuguese>A facção não tem etiqueta. Dê-lhe uma etiqueta curta na aba Faction: todos os nomes de classe que a exportação cria começam por ela.</Portuguese>
+    <Russian>У фракции нет тега. Задайте короткий тег на вкладке Faction: с него начинается каждое имя класса, которое создаёт экспорт.</Russian>
+    <Chinesesimp>该阵营没有标签。请在 Faction 选项卡中为其设置一个简短标签：导出生成的每个类名都以它开头。</Chinesesimp>
+    <Chinese>該陣營沒有標籤。請在 Faction 分頁中為其設定一個簡短標籤：匯出產生的每個類別名稱都以它開頭。</Chinese>
+</Key>
+<Key ID="STR_ALIVE_FS_E_BAD_CLASS">
+    <English>%1 is not a valid class name. Class names start with a letter and use only letters, numbers and _.</English>
+    <Spanish>%1 no es un nombre de clase válido. Los nombres de clase empiezan por una letra y solo usan letras, números y _.</Spanish>
+    <French>%1 n'est pas un nom de classe valide. Un nom de classe commence par une lettre et n'utilise que des lettres, des chiffres et _.</French>
+    <Portuguese>%1 não é um nome de classe válido. Os nomes de classe começam por uma letra e usam apenas letras, números e _.</Portuguese>
+    <Russian>%1 не является допустимым именем класса. Имя класса начинается с буквы и содержит только буквы, цифры и _.</Russian>
+    <Chinesesimp>%1 不是有效的类名。类名必须以字母开头，且只能包含字母、数字和 _。</Chinesesimp>
+    <Chinese>%1 不是有效的類別名稱。類別名稱必須以字母開頭，且只能包含字母、數字和 _。</Chinese>
+</Key>
 <Key ID="STR_ALIVE_FS_E_MISSING_BASE">
     <English>%1 is based on %2, which is not loaded.</English>
 </Key>
