@@ -3734,7 +3734,8 @@ switch (_operation) do {
         _objectivesByID set [_objectiveID,_objective];
 
         {
-            private _assignedObjectiveID = _profileObjectiveAssignment get _x;
+            // a removed profile with no objective has no entry: "" never matches an objective ID
+            private _assignedObjectiveID = _profileObjectiveAssignment getOrDefault [_x, ""];
             if (_assignedObjectiveID isEqualTo _objectiveID) then {
                 _profileObjectiveAssignment deleteAt _x;
             };
