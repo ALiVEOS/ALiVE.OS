@@ -3599,8 +3599,14 @@ switch (_operation) do {
         // the War Room's live feed (Statistics): one AttackOrdered per batch of groups sent to take an objective
         if (_orders == "capture" && {_profileWaypoints isNotEqualTo []} && {!isNil "ALIVE_sys_statistics_fnc_feedEvent"}) then {
             private _c = if (!isNil "_targetObjective" && {_targetObjective isNotEqualTo []}) then { [_targetObjective,"center",[0,0,0]] call ALiVE_fnc_HashGet } else { [0,0,0] };
+            // named as ObjectiveLost names it: a grid reference when no place is near (a blank name at 13:11, Old Peppers 6 Dec)
+            private _attackName = "";
+            if (_c isNotEqualTo [0,0,0]) then {
+                _attackName = [_c] call ALIVE_fnc_taskGetNearestLocationName;
+                if (isNil "_attackName" || {!(_attackName isEqualType "")} || {_attackName == ""}) then { _attackName = "grid " + mapGridPosition _c };
+            };
             [["Event","AttackOrdered"], ["side",[_logic,"side",""] call ALiVE_fnc_HashGet], ["objectiveId",_objectiveID],
-                ["name", if (_c isEqualTo [0,0,0]) then {""} else {[_c] call ALIVE_fnc_taskGetNearestLocationName}],
+                ["name", _attackName],
                 ["pos",[round (_c select 0), round (_c select 1)]], ["groups",count _profileWaypoints], ["orders",_orders]
             ] call ALIVE_sys_statistics_fnc_feedEvent;
         };
@@ -6429,7 +6435,12 @@ switch (_operation) do {
                 private _was = _held getOrDefault [_id, ""];
                 _held set [_id, _by];
                 // ObjectiveLost: this side held it alone at the last look, an enemy holds it alone now
-                if (!_first && {_was == _mySide}) then {
+                // once per objective and side a minute: two commanders on one side each saw the same loss, and the War Room
+                // got it twice in the same second (Old Peppers, 6 Dec)
+                if (isNil "ALiVE_opcom_lostSent") then { ALiVE_opcom_lostSent = createHashMap };
+                private _lostKey = format ["%1|%2", _id, _mySide];
+                if (!_first && {_was == _mySide} && {time - (ALiVE_opcom_lostSent getOrDefault [_lostKey, -1e9]) > 60}) then {
+                    ALiVE_opcom_lostSent set [_lostKey, time];
                     private _d = _id call _describe;
                     if (_d isNotEqualTo []) then {
                         [["Event","ObjectiveLost"], ["objectiveId",_id], ["name",_d select 0], ["side",_mySide], ["bySide",_by],

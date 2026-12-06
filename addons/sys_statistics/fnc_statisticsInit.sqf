@@ -210,11 +210,31 @@ if (isDedicated && GVAR(ENABLED)) then {
             private _type = [_event, "type", ""] call ALIVE_fnc_hashGet;
             private _data = [_event, "data", []] call ALIVE_fnc_hashGet;
             if !(_data isEqualType []) exitWith {};
+            // a commander's delivery ends here: it gets no LOGCOM_RESPONSE, which only player requests do, so its
+            // requests stayed open in the War Room (Old Peppers, 6 Dec). Sent as the player outcome is, with no player,
+            // which the War Room already shows as the commander's reinforcements arriving
+            if (_type == "LOGISTICS_COMPLETE") exitWith {
+                _data params [["_pos", [0,0,0]], ["_faction", ""], ["_side", ""], ["_eventID", ""], ["_kind", ""]];
+                if !(_pos isEqualType [] && {count _pos >= 2}) then { _pos = [0,0] };
+                [["Event","LogisticsDelivered"], ["player",""], ["side",[str _side, _side] select (_side isEqualType "")], ["faction",_faction], ["type",_kind],
+                    ["pos",[round (_pos select 0), round (_pos select 1)]], ["requestId",[str _eventID, _eventID] select (_eventID isEqualType "")]] call ALIVE_sys_statistics_fnc_feedEvent;
+            };
             if (_type == "LOGCOM_REQUEST") exitWith {
                 _data params [["_pos", [0,0,0]], ["_faction", ""], ["_side", ""], ["_makeup", []], ["_kind", ""], ["_player", ""]];
                 if (_pos isEqualType objNull) then { _pos = getPosATL _pos };
                 if !(_pos isEqualType [] && {count _pos >= 2}) then { _pos = [0,0] };
-                [["Event","LogisticsRequest"], ["side",[str _side, _side] select (_side isEqualType "")], ["faction",_faction], ["factionName",if (_faction isEqualType "") then { getText (configFile >> "CfgFactionClasses" >> _faction >> "displayName") } else { "" }], ["type",_kind],
+                // a faction made by a mod or the ORBAT Creator may have no CfgFactionClasses entry (VSU on Old Peppers, 6 Dec):
+                // then the name ALiVE maps it to, else its class name, so the War Room never shows a blank faction
+                private _facName = "";
+                if (_faction isEqualType "" && {_faction != ""}) then {
+                    _facName = getText (configFile >> "CfgFactionClasses" >> _faction >> "displayName");
+                    if (_facName == "" && {!isNil "ALIVE_factionCustomMappings"} && {_faction in (ALIVE_factionCustomMappings select 1)}) then {
+                        private _mapped = [[ALIVE_factionCustomMappings, _faction] call ALIVE_fnc_hashGet, "FactionName", ""] call ALIVE_fnc_hashGet;
+                        if (_mapped isEqualType "" && {_mapped != ""}) then { _facName = getText (configFile >> "CfgFactionClasses" >> _mapped >> "displayName") };
+                    };
+                    if (_facName == "") then { _facName = _faction };
+                };
+                [["Event","LogisticsRequest"], ["side",[str _side, _side] select (_side isEqualType "")], ["faction",_faction], ["factionName",_facName], ["type",_kind],
                     ["pos",[round (_pos select 0), round (_pos select 1)]], ["player",[_player, ""] select !(_player isEqualType "")],
                     ["makeup",_makeup], ["from",[_event, "from", ""] call ALIVE_fnc_hashGet]] call ALIVE_sys_statistics_fnc_feedEvent;
             };
@@ -232,7 +252,7 @@ if (isDedicated && GVAR(ENABLED)) then {
             if (_name == "LogisticsDenied") then { _out pushBack ["reason", _state select [7]] };
             _out call ALIVE_sys_statistics_fnc_feedEvent;
         }] call ALIVE_fnc_hashSet;
-        [ALIVE_eventLog, "addListener", [GVAR(logisticsListener), ["LOGCOM_REQUEST", "LOGCOM_RESPONSE"]]] call ALIVE_fnc_eventLog;
+        [ALIVE_eventLog, "addListener", [GVAR(logisticsListener), ["LOGCOM_REQUEST", "LOGCOM_RESPONSE", "LOGISTICS_COMPLETE"]]] call ALIVE_fnc_eventLog;
     };
 
 };
