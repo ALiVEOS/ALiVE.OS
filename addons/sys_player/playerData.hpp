@@ -689,6 +689,25 @@ GVAR(LOADOUT_DATA) = [
         } else { // Player in vehicle
             (_this select 0) selectWeapon ((_this select 1) select 0);
         };
+    }],
+    // ACE Hearing: ear plugs in, and electronic hearing protection on (AshTray, #1186). ACE keeps both on the
+    // unit, not in the inventory, so the gear above can't carry them. Restored the way ACE's own loadout
+    // handler does it: the unit variables, then a volume update on the player's machine. Without ACE the
+    // value is [false, false] and nothing changes; older saves have no value and are skipped.
+    ["aceHearing", {
+        [(_this select 0) getVariable ["ACE_hasEarPlugsIn", false], (_this select 0) getVariable ["ACE_hasEHP", false]]
+    }, {
+        params ["_unit", "_state"];
+        if (isNil "_state" || {isNil "ace_hearing_fnc_updateHearingProtection"} || {!(_state isEqualTypeArray [true, true])}) exitWith {};
+        _state params ["_plugs", "_ehp"];
+        _unit setVariable ["ACE_hasEarPlugsIn", _plugs, true];
+        _unit setVariable ["ACE_hasEHP", _ehp, true];
+        // gear is restored on the player's own machine: ACE's protection level, then the volume, read the new state
+        // (only with ACE's combat deafness on, as ACE itself runs them only then)
+        if (local _unit && {_unit == player} && {missionNamespace getVariable ["ace_hearing_enableCombatDeafness", false]}) then {
+            -1 call ace_hearing_fnc_updateHearingProtection;
+            true call ace_hearing_fnc_updateVolume;
+        };
     }]
 
 ];
