@@ -7445,10 +7445,10 @@ switch (_operation) do {
                     private _tp = [_managed, _id] call ALiVE_fnc_hashGet;
                     { if (_x isEqualType objNull && {!isNull _x}) then { _x setVariable ["ALiVE_Task_Wiretapped", true, true] } } forEach ([_tp, "targets", []] call ALiVE_fnc_hashGet);
                 };
-                {
-                    private _p = [_x] call ALIVE_fnc_getPlayerByUID;
-                    if (!isNull _p) then { ["TaskCanceled", ["", _row select 5]] remoteExecCall ["BIS_fnc_showNotification", _p] };
-                } forEach ((_row select 7) param [0, []]);
+                // marked Canceled first, which gives its players the "cancelled" popup and closes its steps, so
+                // neither the task nor a step is left showing on the War Room map (#1197); then taken off
+                private _upd = +_row; _upd set [8, "Canceled"];
+                [ALIVE_eventLog, "addEvent", ["TASK_UPDATE", _upd, "OPCOM"] call ALiVE_fnc_event] call ALiVE_fnc_eventLog;
                 private _event = ["TASK_DELETE", [_id, _row select 1, _row select 2], "OPCOM"] call ALiVE_fnc_event;
                 [ALIVE_eventLog, "addEvent", _event] call ALiVE_fnc_eventLog;
                 _result = _result + 1;
@@ -7965,10 +7965,9 @@ switch (_operation) do {
         private _root = _all select { (_x select 0) == _id };
         if (_root isEqualTo [] || {((_root select 0) select 8) in ["Succeeded", "Failed", "Canceled"]}) exitWith {};
         private _row = +(_root select 0);
-        {
-            private _p = [_x] call ALIVE_fnc_getPlayerByUID;
-            if (!isNull _p) then { ["TaskCanceled", ["", _row select 5]] remoteExecCall ["BIS_fnc_showNotification", _p] };
-        } forEach ((_row select 7) param [0, []]);
+        // marked Canceled first, as prepCancelTasks does (#1197)
+        private _upd = +_row; _upd set [8, "Canceled"];
+        [ALIVE_eventLog, "addEvent", ["TASK_UPDATE", _upd, "OPCOM"] call ALiVE_fnc_event] call ALiVE_fnc_eventLog;
         [ALIVE_eventLog, "addEvent", ["TASK_DELETE", [_id, _row select 1, _row select 2], "OPCOM"] call ALiVE_fnc_event] call ALiVE_fnc_eventLog;
         ["[OPCOM INTEL] %1 %2: the players' recon task %3 cancelled, no longer needed", [_logic, "side", ""] call ALiVE_fnc_HashGet,
             [_objective, "objectiveID", ""] call ALiVE_fnc_HashGet, _id] call ALiVE_fnc_dump;

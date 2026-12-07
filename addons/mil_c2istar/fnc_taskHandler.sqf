@@ -433,39 +433,20 @@ switch (_operation) do {
         [_logic, "updateTaskState", _eventData] call MAINCLASS;
         if (!isNil "ALiVE_c2istar_manhunts") then { ["end", _taskID] call ALIVE_fnc_taskManhunt };
 
-        private _deleteChildTask = {
-			private _parent = _value select 11;
+        // The task's steps are found first and taken out after: unregistering a step while hashEachPair walks the
+        // same task list made it skip the next one, so every other step stayed on as an orphan (#1197).
+        private _children = [];
+        [_tasks, { if ((_value select 11) == _taskID) then { _children pushBack [_key, +_value] } }] call CBA_fnc_hashEachPair;
+        {
+            _x params ["_childID", "_childTask"];
+            private _childEventData = [_childID, _childTask select 1, _childTask select 2];
 
-			if (_parent == _taskID) then {
-				_value params [
-						"",
-						"_requestingPlayer",
-						"_side",
-						"_position",
-						"_faction",
-						"_title",
-						"_description",
-						"_players",
-						"",
-						"_applyType",
-						"_current",
-						"",
-						"_source"
-					];
+            // Same release as the top of the task, for each step underneath it.
+            [_childID] call ALIVE_fnc_taskReleaseTaskLocks;
 
-				private _childEventData = [_key, _requestingPlayer, _side];
-
-				// Same release as the top of the task, for each step underneath it.
-				[_key] call ALIVE_fnc_taskReleaseTaskLocks;
-
-				[_logic, "unregisterTask", _key] call MAINCLASS;
-				[_logic, "updateTaskState", _childEventData] call MAINCLASS;
-			};
-		};
-
-		{
-			[_tasks, _deleteChildTask] call CBA_fnc_hashEachPair;
-		} forEach _tasks;
+            [_logic, "unregisterTask", _childID] call MAINCLASS;
+            [_logic, "updateTaskState", _childEventData] call MAINCLASS;
+        } forEach _children;
     };
     case "TASKS_SYNC": {
         private _debug = [_logic, "debug", false] call ALIVE_fnc_hashGet;
