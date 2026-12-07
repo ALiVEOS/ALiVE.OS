@@ -1174,15 +1174,45 @@ switch(_operation) do {
                 // is created: each building's roll as before, then a random pick down to the per-town cap,
                 // then a random pick across all towns down to the module cap, so no town is favoured.
                 private _spawnChance = 0.25 * _placementMultiplier;
-                private _ambChosen = [];
-                {
-                    private _clusterNodes = [_x, "nodes"] call ALIVE_fnc_hashGet;
-                    private _picked = ([_forEachIndex, _clusterNodes] call _ambResolveBuildings) select { random 1 < _spawnChance };
-                    if (_maxCiviliansPerTown > 0 && {count _picked > _maxCiviliansPerTown}) then {
-                        _picked = (_picked call BIS_fnc_arrayShuffle) select [0, _maxCiviliansPerTown];
+                private _ambChosen = _clusters apply { [] };
+                // A town's buildings are found a node at a time in the per-frame job, as the parked vehicles' are.
+                // Found in one scheduled loop, a town per turn, this took 76 s of the 80 s start-up on Altis.
+                // A town's index starts it (its nodes go in next, or its buildings straight away when the
+                // parked vehicles already found them); the next index, or -1 at the end, makes its picks.
+                private _townBuildings = [];
+                private _chooseTown = -1;
+                private _fnc_chooseOne = {
+                    if (_this isEqualType 0) exitWith {
+                        if (_chooseTown >= 0) then {
+                            private _picked = _townBuildings select { random 1 < _spawnChance };
+                            if (_maxCiviliansPerTown > 0 && {count _picked > _maxCiviliansPerTown}) then {
+                                _picked = (_picked call BIS_fnc_arrayShuffle) select [0, _maxCiviliansPerTown];
+                            };
+                            _ambChosen set [_chooseTown, _picked];
+                        };
+                        _chooseTown = _this;
+                        if (_this < 0) exitWith {};
+                        _logic setVariable ["startupStage", ["choosing the civilians' buildings", _this + 1, count _clusters]];
+                        private _cached = _ambBuildingsByCluster select _this;
+                        if (isNil "_cached") then {
+                            _townBuildings = [];
+                            _ambBuildingsByCluster set [_this, _townBuildings];
+                            _tbItems insert [_tbI, ([_clusters select _this, "nodes"] call ALIVE_fnc_hashGet) apply { [_x] }];
+                        } else {
+                            _townBuildings = _cached;
+                        };
                     };
-                    _ambChosen pushBack _picked;
-                } forEach _clusters;
+                    // a node still to be checked
+                    private _node = _this select 0;
+                    if ([[_node], _civilianPopulationBuildingTypes] call ALIVE_fnc_findBuildingsInClusterNodes isNotEqualTo []) then {
+                        _townBuildings pushBack _node;
+                    };
+                };
+                private _chooseItems = [];
+                { _chooseItems pushBack _forEachIndex } forEach _clusters;
+                _chooseItems pushBack -1;
+                [_chooseItems, _fnc_chooseOne, ["_logic", "_clusters", "_ambBuildingsByCluster", "_civilianPopulationBuildingTypes",
+                    "_townBuildings", "_chooseTown", "_ambChosen", "_spawnChance", "_maxCiviliansPerTown"]] call _fnc_timeBoxed;
                 private _countChosen = 0;
                 { _countChosen = _countChosen + count _x } forEach _ambChosen;
                 if (_maxCivilians > 0 && {_countChosen > _maxCivilians}) then {
