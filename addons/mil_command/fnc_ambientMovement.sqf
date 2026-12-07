@@ -241,8 +241,11 @@ if (count _waypoints == 0 && {!_parkedAir} && {([_profile,"pendingWaypointPaths"
         // A group on foot walks a short wander straight, point to point. Sent through the
         // pathfinder, each leg came back as a waypoint per grid node, so 5 points became up
         // to 22 waypoints criss-crossing the ground. A leg that crosses water, checked every
-        // 40 m, still goes to the pathfinder.
-        private _direct = _vehiclesInCommandOf isEqualTo [] && {([_profile,"type",""] call ALiVE_fnc_HashGet) == "entity"} && {_radius <= 500}
+        // 40 m, still goes to the pathfinder. A car, truck or tank patrol does the same: its
+        // points are already on roads and its driver finds the road between them, where the
+        // grid nodes had it zig-zag over a small area (#1194).
+        private _direct = (([_profile,"type",""] call ALiVE_fnc_HashGet) == "entity")
+            && {(_vehiclesInCommandOf isEqualTo [] && {_radius <= 500}) || {_vehicleObjectType in ["Car","Truck","Tank"] && {_radius <= 1000}}}
             && {!isNil "ALiVE_profileSystem"} && {[ALiVE_profileSystem,"pathfinding",false] call ALiVE_fnc_hashGet};
         if (_direct) then {
             {
