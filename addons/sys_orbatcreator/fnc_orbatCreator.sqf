@@ -2723,19 +2723,25 @@ switch(_operation) do {
             } foreach (_groupsInCategory select 2);
         } foreach (_factionGroupCategories select 2);
 
-        // replace classname in vehicle turrets
+        // replace classname in vehicle crews: the driver and every turret that seats this unit. Only the first
+        // turret was renamed, and the driver never, so a copied faction's vehicles kept the source faction's crew
+        // in the other seats, of that faction's side
 
         {
             private _customUnit = _x;
             private _turrets = [_customUnit,"turrets"] call ALiVE_fnc_hashGet;
 
-            {
-                private _turretInfo = _x;
+            if (([_customUnit,"crew",""] call ALiVE_fnc_hashGet) isEqualTo _unitClassname) then {
+                [_customUnit,"crew", _classname] call ALiVE_fnc_hashSet;
+            };
 
-                if ((_x select 2) == _unitClassname) exitWith {
-                    _turretInfo set [2, _classname];
-                };
-            } foreach (_turrets select 2);
+            if (!isNil "_turrets") then {
+                {
+                    if ((_x select 2) == _unitClassname) then {
+                        _x set [2, _classname];
+                    };
+                } foreach (_turrets select 2);
+            };
         } foreach (_customUnits select 2);
 
         // Anything built from this unit is still pointing at the name it had a moment ago.
