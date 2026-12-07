@@ -131,7 +131,7 @@ switch (_operation) do {
     //
     case "setDrawGrid": {
         private _enable = if (_args isEqualType true) then { _args } else { false };
-        missionNamespace setVariable ["ALiVE_pathfinding_drawGrid", _enable];
+        missionNamespace setVariable ["ALiVE_pathfinding_drawGrid", _enable, true];   // public, so every admin's menu shows the right toggle
         private _terrainGrid = _logic get "terrainGrid";
         if (!isNil "_terrainGrid") then {
             [_terrainGrid, "enableDebugMarkers", [_enable]] call ALiVE_fnc_pathfindingGrid;
@@ -143,13 +143,33 @@ switch (_operation) do {
     // already drawn so the map doesn't keep stale routes.
     case "setDrawPaths": {
         private _enable = if (_args isEqualType true) then { _args } else { false };
-        missionNamespace setVariable ["ALiVE_pathfinding_drawPaths", _enable];
+        missionNamespace setVariable ["ALiVE_pathfinding_drawPaths", _enable, true];
         if (!_enable) then {
             private _pathMarkers = _logic get "pathDrawMarkers";
             { deleteMarker _x } forEach _pathMarkers;
             _logic set ["pathDrawMarkers", []];
         };
         _result = _enable;
+    };
+
+    // The admin menu's toggle, sent from the admin's own machine: the pathfinder only exists on the
+    // server, so on a dedicated server the menu sends its choice here.
+    case "adminSetDraw": {
+        // A call sent from another machine counts as that machine's, whoever it names as the asker: an asker
+        // owned by a different machine is refused, so nobody can send an admin's unit to pass as them.
+        _args params [["_what", ""], ["_enable", false], ["_asker", objNull, [objNull]]];
+        if (!isServer || {isNil "alive_pathfinder"} || {!(_enable isEqualType true)}) exitWith {};
+        private _from = if (isRemoteExecuted) then { remoteExecutedOwner } else { clientOwner };
+        private _allowed = _from > 0 && {isNull _asker || {owner _asker == _from}}
+            && {_from == 2 || {admin _from > 0} || {!isNull _asker && {!isNull (getAssignedCuratorLogic _asker)}}};
+        if (!_allowed) exitWith {
+            ["Pathfinding: a map overlay change from client %1 (%2) was ignored: it isn't the host, an admin or a Zeus", _from, _asker] call ALiVE_fnc_dump;
+        };
+        ["Pathfinding: map overlay %1 turned %2 by client %3 (sent from another machine: %4)", _what, ["off","on"] select _enable, _from, isRemoteExecuted] call ALiVE_fnc_dump;
+        switch (_what) do {
+            case "grid":  { _result = [alive_pathfinder, "setDrawGrid", _enable] call ALiVE_fnc_pathfinder };
+            case "paths": { _result = [alive_pathfinder, "setDrawPaths", _enable] call ALiVE_fnc_pathfinder };
+        };
     };
 
     ////////// PROCEDURE FUNCTIONS //////////

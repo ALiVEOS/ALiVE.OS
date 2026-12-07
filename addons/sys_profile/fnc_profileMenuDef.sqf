@@ -116,9 +116,10 @@ if (_menuName == "profile") then {
                 // --- Pathfinding debug-draw toggles (live, admin only) ---
                 // Offered to any admin/host/Zeus (_pfAdmin); each activate/
                 // deactivate pair shows depending on the current draw flag. The
-                // action no-ops safely if no pathfinder exists on this machine.
+                // choice goes to the server, where the pathfinder lives; the server
+                // checks the sender is an admin or Zeus before acting on it.
                 [localize "STR_ALIVE_PROFILE_SYSTEM_PATHFINDING_DRAWGRID_ENABLE",
-                    {if (!isNil "alive_pathfinder") then {[alive_pathfinder,"setDrawGrid",true] call ALiVE_fnc_pathfinder;};},
+                    {[objNull,"adminSetDraw",["grid",true,player]] remoteExecCall ["ALiVE_fnc_pathfinder", 2];},
                     "",
                     localize "STR_ALIVE_PROFILE_SYSTEM_PATHFINDING_DRAWGRID_COMMENT",
                     "",
@@ -127,7 +128,7 @@ if (_menuName == "profile") then {
                     _pfAdmin && {!_pfGridOn}
                 ],
                 [localize "STR_ALIVE_PROFILE_SYSTEM_PATHFINDING_DRAWGRID_DISABLE",
-                    {if (!isNil "alive_pathfinder") then {[alive_pathfinder,"setDrawGrid",false] call ALiVE_fnc_pathfinder;};},
+                    {[objNull,"adminSetDraw",["grid",false,player]] remoteExecCall ["ALiVE_fnc_pathfinder", 2];},
                     "",
                     localize "STR_ALIVE_PROFILE_SYSTEM_PATHFINDING_DRAWGRID_COMMENT",
                     "",
@@ -136,7 +137,7 @@ if (_menuName == "profile") then {
                     _pfAdmin && {_pfGridOn}
                 ],
                 [localize "STR_ALIVE_PROFILE_SYSTEM_PATHFINDING_DRAWPATHS_ENABLE",
-                    {if (!isNil "alive_pathfinder") then {[alive_pathfinder,"setDrawPaths",true] call ALiVE_fnc_pathfinder;};},
+                    {[objNull,"adminSetDraw",["paths",true,player]] remoteExecCall ["ALiVE_fnc_pathfinder", 2];},
                     "",
                     localize "STR_ALIVE_PROFILE_SYSTEM_PATHFINDING_DRAWPATHS_COMMENT",
                     "",
@@ -145,7 +146,7 @@ if (_menuName == "profile") then {
                     _pfAdmin && {!_pfPathsOn}
                 ],
                 [localize "STR_ALIVE_PROFILE_SYSTEM_PATHFINDING_DRAWPATHS_DISABLE",
-                    {if (!isNil "alive_pathfinder") then {[alive_pathfinder,"setDrawPaths",false] call ALiVE_fnc_pathfinder;};},
+                    {[objNull,"adminSetDraw",["paths",false,player]] remoteExecCall ["ALiVE_fnc_pathfinder", 2];},
                     "",
                     localize "STR_ALIVE_PROFILE_SYSTEM_PATHFINDING_DRAWPATHS_COMMENT",
                     "",
