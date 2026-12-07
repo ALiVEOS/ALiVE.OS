@@ -974,6 +974,8 @@ switch(_operation) do {
                         {
                             _compositionSeats = _compositionSeats + ([_x] call ALIVE_fnc_vehicleCountEmptyPositions);
                         } forEach (nearestObjects [_spawnedSafePos, ["StaticWeapon"], _compositionEnvelope]);
+                        // the composition's own mortars are dug in like any other (#1194)
+                        [_spawnedSafePos, _compositionEnvelope] call ALiVE_fnc_mortarPitsNear;
                         if (_debug) then {
                             _compositionMarkerName = [_spawnedSafePos, 4, format ["%1 - Custom Comp (%2)", _side, _compositionSpawnedClass], "ColorOrange", "placement.cmp.comp"] call ALIVE_fnc_placeDebugMarker;
                             ["CMP [%1] - Custom composition %2 spawned at %3 (module pos was %4, %5m offset, search tier %6m, picked from %7 selections)",
@@ -1721,6 +1723,9 @@ switch(_operation) do {
                                 } forEach _profiles;
                             };
 
+                            // any mortar is dug in: sandbags on three sides, open at the back for its crew (#1194)
+                            [_profiles] call ALiVE_fnc_mortarPitsForProfiles;
+
                             if (_debug && {_group in _artilleryGroupNames}) then {
                                 ["CMP - Artillery section %1 placed at grid %2 %3", _group, mapGridPosition _position, _position] call ALiVE_fnc_dump;
                             };
@@ -1880,6 +1885,7 @@ switch(_operation) do {
                     {
                         _fieldHQSeats = _fieldHQSeats + ([_x] call ALIVE_fnc_vehicleCountEmptyPositions);
                     } forEach (nearestObjects [_fieldHQSafePos, ["StaticWeapon"], _fieldHQEnvelope]);
+                    [_fieldHQSafePos, _fieldHQEnvelope] call ALiVE_fnc_mortarPitsNear;
                     // same reservation: at least one deferred group holds the
                     // objective anchor rather than the Field HQ
                     _hqGuardCount = ((1 max (ceil (_fieldHQSeats / 8))) min ((count _deferredCompGuards) - 1)) max 0;

@@ -147,6 +147,39 @@ ALiVE_fnc_taskTime = {
     _base - _total
 };
 
+// Mortar pit (#1194): sandbags on three sides of a static mortar, 2.6 m out, open at the back where the crew
+// gets in. Left out where sandbags already stand within 4 m of the gun (a composition that brings its own).
+// Takes the gun's position and direction; returns the sandbags made, so a caller that removes the gun can
+// remove them too. Server only: the sandbags are global objects.
+ALiVE_fnc_mortarPit = {
+    params [["_p", [], [[]]], ["_d", 0, [0]]];
+    if (count _p < 2 || {surfaceIsWater _p}) exitWith { [] };
+    if ((nearestObjects [_p, [], 4]) findIf { private _t = toLower typeOf _x; (_t find "bagfence") >= 0 || {(_t find "sandbag") >= 0} } > -1) exitWith { [] };
+    private _bags = [];
+    {
+        private _a = _d + _x;
+        private _bag = createVehicle ["Land_BagFence_Long_F", _p getPos [2.6, _a], [], 0, "CAN_COLLIDE"];
+        _bag setDir _a;
+        _bag setVectorUp (surfaceNormal (getPosATL _bag));
+        _bags pushBack _bag;
+    } forEach [0, 90, 270];
+    _bags
+};
+// The same for every static mortar among a group's profiles, made where each profile was put.
+ALiVE_fnc_mortarPitsForProfiles = {
+    params [["_profiles", [], [[]]]];
+    {
+        if (([_x, "type", ""] call ALIVE_fnc_hashGet) == "vehicle" && {([_x, "vehicleClass", ""] call ALIVE_fnc_hashGet) isKindOf "StaticMortar"}) then {
+            [[_x, "position", []] call ALIVE_fnc_hashGet, [_x, "direction", 0] call ALIVE_fnc_hashGet] call ALiVE_fnc_mortarPit;
+        };
+    } forEach _profiles;
+};
+// ...and for every static mortar standing within a radius, as a composition brings them.
+ALiVE_fnc_mortarPitsNear = {
+    params [["_pos", [], [[]]], ["_radius", 30, [0]]];
+    { [getPosATL _x, getDir _x] call ALiVE_fnc_mortarPit } forEach (nearestObjects [_pos, ["StaticMortar"], _radius]);
+};
+
 // One line saying exactly what this install is, first thing in the log. Which
 // build a report came from has had to be worked out from which diagnostic lines
 // happen to be present, and getting that wrong has cost a reporter a wasted test

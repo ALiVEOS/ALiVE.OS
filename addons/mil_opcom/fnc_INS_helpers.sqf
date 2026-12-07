@@ -1034,6 +1034,8 @@ ALiVE_fnc_INS_harass = {
                 private _gun = createVehicle [_class, _spot, [], 0, "NONE"];
                 _gun setDir (_spot getDir _target);
                 _gun setVariable ["ALiVE_INS_harassGun", _id, true];
+                // dug in like any other mortar, and the sandbags go when the gun does (#1194)
+                private _pit = [getPosATL _gun, getDir _gun] call ALiVE_fnc_mortarPit;
                 [_gunner, "PATH"] remoteExec ["disableAI", _gunner];
                 [_gunner, _gun] remoteExec ["moveInGunner", _gunner];
 
@@ -1050,6 +1052,7 @@ ALiVE_fnc_INS_harass = {
                         waitUntil { sleep 0.5; isNull _gunner || {!alive _gunner} || {vehicle _gunner != _gun} || {time - _w > 10} };
                         deleteVehicle _gun;
                     };
+                    { deleteVehicle _x } forEach _pit;
                 };
                 private _gone = { isNull _gun || {!alive _gun} || {!alive _gunner} || {isNull _group} };
 
