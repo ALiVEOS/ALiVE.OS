@@ -569,7 +569,12 @@ class FSM
                                          "}" \n
                                          "else" \n
                                          "{" \n
-                                         "    _posLand = _pos isflatempty [sizeOf typeOf _chopper, 0, 0.5, sizeOf typeOf _chopper, 0, false, _chopper];" \n
+                                         "    // Clear, level ground within 500 m, nearest first (125, 250, then 500 m): 14 degrees or less, 15 m from" \n
+                                         "    // buildings, 10 m from trees and rocks; failing that, level ground away from buildings, nearest first too." \n
+                                         "    // The search ring this replaced allowed 26 degrees." \n
+                                         "    { _posLand = [_pos, _x, 12, 0.25, 15, 400, 10] call ALiVE_fnc_findFlatArea; if !(_posLand isEqualTo _pos) exitWith {} } forEach [125, 250, 500];" \n
+                                         "    if (_posLand isEqualTo _pos) then { { _posLand = [_pos, _x, 12, 0.25, 15, 400] call ALiVE_fnc_findFlatArea; if !(_posLand isEqualTo _pos) exitWith {} } forEach [125, 250, 500] };" \n
+                                         "    if (_posLand isEqualTo _pos) then { _posLand = [] };" \n
                                          "    " \n
                                          "    if (count _posLand < 2) then" \n
                                          "    {" \n
@@ -581,33 +586,17 @@ class FSM
                                          "        }" \n
                                          "        else" \n
                                          "        {" \n
-                                         "            private [""_dir"", ""_dist""];" \n
-                                         "            _dir = 0;" \n
-                                         "            _dist = 10;" \n
-                                         "            " \n
-                                         "            while { _dist <= 250 } do" \n
-                                         "            {" \n
-                                         "                _posLand = (_pos getPos [_dist, _dir]) isflatempty [sizeOf typeOf _chopper, 0, 0.5, sizeOf typeOf _chopper, 0, false, _chopper];" \n
-                                         "                if (count _posLand > 0) exitWith {};" \n
-                                         "                " \n
-                                         "                _dir = _dir + 1;" \n
-                                         "                " \n
-                                         "                if (_dir >= 360) then " \n
-                                         "                {" \n
-                                         "                    _dir = 0;" \n
-                                         "                    _dist = _dist + 10;" \n
-                                         "                };" \n
-                                         "            };" \n
-                                         "            " \n
                                          "            if (count _posLand < 2) then" \n
                                          "            {" \n
-                                         "                _posLand = _pos;" \n
+                                         "                _posLand = +_pos;" \n
+                                         "                if (isNil ""NEO_transportLzFallbackLogged"") then { NEO_transportLzFallbackLogged = true; [""ALiVE Combat Support - no clear, level ground within 500 m of %1 for the transport helicopter, so it heads for the point itself"", _pos] call ALiVE_fnc_dump; };" \n
                                          "            };" \n
                                          "        };" \n
                                          "    };" \n
                                          "};" \n
                                          "" \n
                                          "_posLand set [2, 0];" \n
+                                         "[""ALiVE Combat Support - the transport helicopter lands at %1, %2 m from %3, on a %4 degree slope%5"", _posLand, round (_posLand distance2D _pos), _pos, round (acos (((surfaceNormal _posLand) select 2) min 1)), ["""", "" (water, so it hovers)""] select (surfaceIsWater _posLand)] call ALiVE_fnc_dump;" \n
                                          "if (surfaceIsWater _posLand) then {" \n
                                          "[_chopper, _posLand] call ALiVE_fnc_doMoveRemote;" \n
                                          "_task = ""HOVER"";" \n
