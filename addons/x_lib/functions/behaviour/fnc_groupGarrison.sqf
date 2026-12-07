@@ -552,14 +552,14 @@ private _fnc_otherHolders = {
 // objective, every group after the first was reading the whole objective's supply,
 // deciding it was well provided for, then being refused building after building and
 // handing its leftovers to ambient movement.
-// Towers whose models carry no building positions (#1194): standing spots on the top platform, in model space,
-// measured on each model (the platform floor found by casting down, at least 0.7 m in from its edge, with room
-// for a man). A spot is used only when the tower's own floor is found under it, so a model that differs from the
+// Towers whose models carry no building positions (#1194): standing spots in model space, measured on each model
+// (the floor found by casting down, at least 0.7 m in from its edge, with room for a man). The H-barrier tower's
+// are on its open top; the bag-bunker tower's is in the room under its roof, where a man is in cover. A spot is used only when the tower's own floor is found under it, so a model that differs from the
 // one measured gives nothing rather than a man in the air. The men are put on them where they stand: there is no
 // path up a ladder. Tagged with a fourth element so the seating below knows to place them, never walk them.
 if (isNil "ALiVE_garrisonModelSpots") then {
     ALiVE_garrisonModelSpots = createHashMapFromArray [
-        ["land_bagbunker_tower_f", [[-0.2,-1.92,2.74]]],
+        ["land_bagbunker_tower_f", [[-0.2,-1.92,0.59]]],
         ["land_fort_watchtower", [[-0.2,-1.92,2.74]]],
         ["land_fort_watchtower_ep1", [[-0.2,-1.92,2.74]]],
         ["land_hbarriertower_f", [[0,-1.26,2.07],[2,0.74,2.07],[2,-3.26,2.06],[-2,0.74,2.07]]]
