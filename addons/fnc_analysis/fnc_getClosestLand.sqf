@@ -84,6 +84,8 @@ _sectorData = [_sector, "data"] call ALIVE_fnc_hashGet;
 if (isnil "_sectorData") exitwith {_position};
 
 _sectorTerrain = [_sectorData, "terrain"] call ALIVE_fnc_hashGet;
+// before the sector index has loaded a sector has no terrain yet: the position is returned as it is, as with no sector data
+if (isNil "_sectorTerrain") exitWith {_position};
 
 // the positions sector is terrain shore
 // we can get a land position there
