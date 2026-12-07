@@ -1190,6 +1190,12 @@
     <Portuguese>Proporção dos homens de cada grupo de guarnição que patrulham entre os edifícios próximos em vez de manter uma posição; a infantaria de reserva que desperta durante o jogo e os guardas do QG de um módulo obj. mil. têm no máximo um homem patrulhando. Valores mais altos geram mais atividade visível mas aumentam a carga de CPU. Também rege toda guarnição posicionada sem um módulo próprio: as que o comandante ordena durante o jogo, guardas insurgentes e de base aérea, os guardas que uma tarefa gera com seu acampamento, guarnições da Logística Militar e guardas do posicionamento SPE. Se os módulos de posicionamento militar (obj. mil. e obj. personalizado) definirem valores diferentes, o menor vale para essas guarnições, e Nenhum mantém todas em seus postos.</Portuguese>
     <Russian>Доля бойцов в каждой гарнизонной группе, которые патрулируют между ближайшими зданиями, а не удерживают позицию; у резервной пехоты, пробуждающейся во время игры, и у охраны штаба модуля воен. объектов патрулирует не больше одного бойца. Более высокие значения создают больше видимой активности, но увеличивают нагрузку на CPU. Также действует на все гарнизоны, размещённые без собственного модуля: приказанные командиром во время игры, охрану повстанцев и авиабаз, охрану, которую задание создаёт вместе со своим лагерем, гарнизоны военной логистики и охрану размещения SPE. Если модули военного размещения (воен. объекты и польз. объекты) задают разные значения, для этих гарнизонов действует наименьшее, а "Нет" держит их всех на постах.</Russian>
 </Key>
+<Key ID="STR_ALIVE_MP_CAMP_OBJECTIVE_DISTANCE">
+    <English>Camp Distance from Objectives (m):</English>
+</Key>
+<Key ID="STR_ALIVE_MP_CAMP_OBJECTIVE_DISTANCE_COMMENT">
+    <English>How close a random camp may be to a military or civilian objective, in metres, for example 800. Random Camps then only sets how far apart the camps are from each other. Leave it empty (the default) and camps keep the Random Camps distance from military objectives only, as before.</English>
+</Key>
 <Key ID="STR_ALIVE_MP_SMALL_OBJECTIVE_GROUPS">
     <English>Groups at Camps and Fieldworks:</English>
     <Chinese>營地與野戰工事的群組數：</Chinese>

@@ -398,6 +398,8 @@ class CfgVehicles {
                         };
                         class campSource : Combo { property = "ALiVE_mil_placement_campSource"; displayName = "$STR_ALIVE_MP_CAMP_SOURCE"; tooltip = "$STR_ALIVE_MP_CAMP_SOURCE_COMMENT"; defaultValue = """all"""; class Values { class All{name="$STR_ALIVE_MP_CAMP_SOURCE_ALL";value="all";default=1;}; class Mission{name="$STR_ALIVE_MP_CAMP_SOURCE_MISSION";value="mission";}; }; ALiVE_showWhenAny[] = {{"randomcamps", ">", 0}}; };
                         // the most groups at one random camp or fieldwork objective, its garrison included (#1175); blank = as any objective
+                        // how far random camps stay from military and civilian objectives (#1194); blank = the random camps spacing, from military objectives only
+                        class campObjectiveDistance : Edit { property = "ALiVE_mil_placement_campObjectiveDistance"; displayName = "$STR_ALIVE_MP_CAMP_OBJECTIVE_DISTANCE"; tooltip = "$STR_ALIVE_MP_CAMP_OBJECTIVE_DISTANCE_COMMENT"; defaultValue = """"""; ALiVE_showWhenAny[] = {{"randomcamps", ">", 0}}; };
                         class smallObjectiveGroups : Edit { property = "ALiVE_mil_placement_smallObjectiveGroups"; displayName = "$STR_ALIVE_MP_SMALL_OBJECTIVE_GROUPS"; tooltip = "$STR_ALIVE_MP_SMALL_OBJECTIVE_GROUPS_COMMENT"; defaultValue = """"""; };
 
                         // ---- Custom support classes --------------------------------------

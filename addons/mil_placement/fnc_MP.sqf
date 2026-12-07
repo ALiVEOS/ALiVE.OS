@@ -522,6 +522,10 @@ switch(_operation) do {
     case "smallObjectiveGroups": {
         _result = [_logic,_operation,_args,""] call ALIVE_fnc_OOsimpleOperation;
     };
+    // Camp Distance from Objectives (#1194), metres. Blank, the default, keeps the random camps spacing from military objectives
+    case "campObjectiveDistance": {
+        _result = [_logic,_operation,_args,""] call ALIVE_fnc_OOsimpleOperation;
+    };
     // Return the random camps. Eden stores a number since the setting became a typed number
     // (#1083), and text in missions saved before it; both are settled on the text the default is,
     // or the accessor swaps a number for "0" and no camps are placed.
@@ -766,7 +770,9 @@ switch(_operation) do {
                 _landClusters = DEFAULT_OBJECTIVES_LAND;
 
                 if (_randomCampsMil > 0) then {
-                    [_logic,"loadMilLandClusters", [_randomCampsMil, _clusters]] call MAINCLASS;
+                    private _campGapTyped = format ["%1", [_logic, "campObjectiveDistance"] call MAINCLASS];
+                    private _campObjectiveGap = if (_campGapTyped == "") then { -1 } else { (parseNumber _campGapTyped) max 0 };
+                    [_logic,"loadMilLandClusters", [_randomCampsMil, _clusters, _campObjectiveGap]] call MAINCLASS;
 
                     PROFILE_SCOPE(MPCAMPFILTER, "ALiVE MP startup: filter and copy camp clusters")
 
@@ -1027,9 +1033,24 @@ switch(_operation) do {
                 ALIVE_clustersMilLand = "loading";
                 PROFILE_SCOPE(MPCAMPGENERATE, "ALiVE MP startup: generate camp clusters")
 
-                _args params ["_randomCampsMil","_clusters"];
+                _args params ["_randomCampsMil","_clusters",["_campObjectiveGap",-1]];
 
                 private _campSpacingCenters = _clusters apply { [_x,"center", [0,0,0]] call ALiVE_fnc_HashGet };
+                // Camp Distance from Objectives (#1194): with it set, camps keep that far from military objectives,
+                // and from civilian ones (the civilian objectives when loaded, else the towns), while the random
+                // camps spacing is kept between the camps themselves. The first module to make the camps sets it.
+                private _campObjectiveCenters = [];
+                if (_campObjectiveGap >= 0) then {
+                    _campObjectiveCenters = +_campSpacingCenters;
+                    _campSpacingCenters = [];
+                    if (!isNil "ALIVE_clustersCiv" && {ALIVE_clustersCiv isEqualType []} && {count ALIVE_clustersCiv > 2}) then {
+                        { _campObjectiveCenters pushBack ([_x,"center", [0,0,0]] call ALiVE_fnc_HashGet) } forEach ((ALIVE_clustersCiv select 2) select { _x isEqualType [] });
+                    } else {
+                        { _campObjectiveCenters pushBack (locationPosition _x) } forEach (nearestLocations [[worldSize / 2, worldSize / 2], ["NameVillage","NameCity","NameCityCapital"], worldSize]);
+                    };
+                    ["ALiVE MP - Random Camps keep %1 m from %2 objectives and %3 m apart", _campObjectiveGap, count _campObjectiveCenters, _randomCampsMil] call ALiVE_fnc_dump;
+                };
+                private _fnc_nearObjective = { params ["_p"]; _campObjectiveGap > 0 && {(_campObjectiveCenters findIf { (_x distance2D _p) < _campObjectiveGap }) > -1} };
 
                 private _campClusters = [];
                 private _sectors = [ALIVE_sectorGrid,"sectors"] call ALIVE_fnc_sectorGrid;
@@ -1116,7 +1137,7 @@ switch(_operation) do {
                     {
                         private _candidatePos = _x;
 
-                        private _tooClose = ((_campSpacingCenters findIf {_x distance _candidatePos < _randomCampsMil}) > -1);
+                        private _tooClose = ((_campSpacingCenters findIf {_x distance _candidatePos < _randomCampsMil}) > -1) || {[_candidatePos] call _fnc_nearObjective};
                         private _campCenter = [];
                         if (!_tooClose) then {
                             PROFILE_SCOPE(MPCAMPFLATAREA, "ALiVE MP camp generation: findFlatArea")
@@ -1133,7 +1154,7 @@ switch(_operation) do {
                             // The flat-area search can move the site up to 500 m, so the spacing is
                             // checked again where it ended up: two sites 476 m apart passed (#1190).
                             if (!_tooClose) then {
-                                _tooClose = (_campSpacingCenters findIf {_x distance _campCenter < _randomCampsMil}) > -1;
+                                _tooClose = ((_campSpacingCenters findIf {_x distance _campCenter < _randomCampsMil}) > -1) || {[_campCenter] call _fnc_nearObjective};
                             };
                         };
                         if (!_tooClose) then {
