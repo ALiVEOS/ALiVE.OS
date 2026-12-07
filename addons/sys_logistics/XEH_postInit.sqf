@@ -89,6 +89,25 @@ if (isServer && {isClass (configFile >> "CfgPatches" >> "ace_cargo")}) then {
 };
 
 // ============================================================================
+// A body bag ACE makes on the ground, where the body lay, had no record either
+// unless someone moved it or put it through a vehicle's cargo, so it was gone
+// after a restart (AshTray on Discord, 7 Dec). ACE raises this on every machine
+// when a body goes into a bag; a grave is left alone. Read a second later, as
+// above, once the bag is in its spot.
+// ============================================================================
+if (isServer && {isClass (configFile >> "CfgPatches" >> "ace_medical_treatment")}) then {
+    ["ace_placedInBodyBag", {
+        params ["", ["_bag", objNull], ["_isGrave", false]];
+        if (!(_bag isEqualType objNull) || {_isGrave isEqualTo true}) exitWith {};
+        [{
+            params ["_bag"];
+            if (isNil "ALiVE_SYS_LOGISTICS" || {isNull _bag}) exitWith {};
+            [ALiVE_SYS_LOGISTICS, "updateObject", [_bag]] call ALIVE_fnc_logistics;
+        }, [_bag], 1] call CBA_fnc_waitAndExecute;
+    }] call CBA_fnc_addEventHandler;
+};
+
+// ============================================================================
 // Where each mission-placed object stood when the mission started, before
 // anything moved it. Player Logistics keys an Eden object on this spot, so it
 // gets the same key on every load wherever it settles (a vehicle set down
