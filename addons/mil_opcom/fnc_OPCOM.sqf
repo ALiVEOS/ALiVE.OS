@@ -183,6 +183,8 @@ switch (_operation) do {
         private _radioCalls = toUpper format ["%1", _logic getVariable ["radioCalls", "NO"]];
         if !(_radioCalls in ["ANY", "LR"]) then { _radioCalls = "NO" };
         private _radioCustom = format ["%1", _logic getVariable ["radioCustom", ""]];
+        // Players' Sightings (Jman, 7 Dec): what players' groups know of the enemy reaches the commander; on by default
+        private _playerSightings = (toLower format ["%1", _logic getVariable ["playerSightings", "true"]]) in ["true", "1"];
         // Report Mission Critical Events (TheLogatron on Discord, 18 Nov): a few moments told to the side over the HQ radio
         private _keyMoments = (toLower format ["%1", _logic getVariable ["keyMoments", "false"]]) in ["true", "1"];
         // Force Report (Jman, 27 Nov): minutes between reports of the commander's own strength to its side, 0 for none
@@ -572,6 +574,7 @@ switch (_operation) do {
             ["callForHelp", _callForHelp],
             ["radioCalls", _radioCalls],
             ["radioCustom", _radioCustom],
+            ["playerSightings", _playerSightings],
             ["keyMoments", _keyMoments],
             ["relieveWorn", _relieveWorn],
             ["rescueAirCrews", _rescueAirCrews],
@@ -639,6 +642,7 @@ switch (_operation) do {
         // Discord, 23 Oct)
         ALiVE_OPCOM_factionsPublic = (OPCOM_instances select { _x isEqualType [] }) apply { [[_x, "sidesenemy", []] call ALiVE_fnc_HashGet, [_x, "factions", []] call ALiVE_fnc_HashGet] };
         publicVariable "ALiVE_OPCOM_factionsPublic";
+        if (_playerSightings) then { ["server"] call ALiVE_fnc_OPCOMPlayerSightings };
 
         // Start From Ship: find the ship and its helipads, and check the force can leave it; any gap starts on land
         if (_shipStart) then {
@@ -6692,6 +6696,25 @@ switch (_operation) do {
                 } foreach _nearEnemies;
             };
         } foreach _controlledProfileIDs;
+
+        // Players' Sightings: enemies a player group on this side or a friendly one knows of, seen in the last 90 s;
+        // with Calls Need A Radio on, only from a player group that can be heard
+        if ([_logic, "playerSightings", false] call ALiVE_fnc_HashGet && {!isNil "ALiVE_OPCOM_playerSightings"}) then {
+            private _sides = [[_logic, "side", "WEST"] call ALiVE_fnc_HashGet] + ([_logic, "sidesfriendly", []] call ALiVE_fnc_HashGet);
+            private _enemy = [_logic, "sidesenemy", ["EAST"]] call ALiVE_fnc_HashGet;
+            private _have = _knownEntities apply { _x select 0 };
+            private _heard = createHashMap;
+            {
+                _y params ["_pos", "_seen", "_grp", "_sideText"];
+                if (time - _seen < 90 && {_sideText in _sides} && {!(_x in _have)}) then {
+                    private _profile = _profilesById get _x;
+                    if (!isNil "_profile" && {([_profile, "side", ""] call ALiVE_fnc_HashGet) in _enemy}) then {
+                        private _ok = _heard getOrDefaultCall [hashValue _grp, { [_logic, "groupHeard", _grp] call MAINCLASS }, true];
+                        if (_ok) then { _knownEntities pushBack [_x, _pos]; _have pushBack _x };
+                    };
+                };
+            } forEach ALiVE_OPCOM_playerSightings;
+        };
 
         if (_publishResult) then {
             // remembered for Tasks Only Against Known Enemy: [id, last seen position, when], so what was spotted

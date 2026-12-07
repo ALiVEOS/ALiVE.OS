@@ -96,6 +96,11 @@ class cfgFunctions {
                                 file = "\x\alive\addons\mil_opcom\fnc_OPCOMdecrementStartForceStrength.sqf";
                                 ALIVE_RECOMPILE;
                         };
+                        class OPCOMPlayerSightings {
+                                description = "Players' Sightings: what players' groups know of the enemy reaches the AI commanders";
+                                file = "\x\alive\addons\mil_opcom\fnc_OPCOMPlayerSightings.sqf";
+                                ALIVE_RECOMPILE;
+                        };
                         class OPCOMIntelMarkers {
                                 description = "Intel Markers: what the commander knows of an objective, on its side's maps";
                                 file = "\x\alive\addons\mil_opcom\fnc_OPCOMIntelMarkers.sqf";

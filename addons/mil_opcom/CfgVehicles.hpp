@@ -644,6 +644,19 @@ class CfgVehicles {
                                 defaultValue = """""";
                                 ALiVE_showWhen[] = {{"radioCalls", "not", "NO"}};
                         };
+                        // Players' Sightings (Jman, 7 Dec): what players' groups know of the enemy reaches the commander
+                        class playerSightings : Combo
+                        {
+                                property = "ALiVE_mil_opcom_playerSightings";
+                                displayName = "$STR_ALIVE_OPCOM_PLAYER_SIGHTINGS";
+                                tooltip = "$STR_ALIVE_OPCOM_PLAYER_SIGHTINGS_COMMENT";
+                                defaultValue = """true""";
+                                class Values
+                                {
+                                        class Yes { name = "Yes"; value = "true"; };
+                                        class No  { name = "No";  value = "false"; };
+                                };
+                        };
                         // Reconstitute Groups (ashtray_by on Discord, 13 Nov): a worn-out group hands its place to a fresh one
                         class relieveWorn : Combo
                         {

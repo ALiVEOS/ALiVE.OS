@@ -546,6 +546,18 @@
     <Portuguese>Rádios personalizados (nomes de classe)</Portuguese>
     <Russian>Свои рации (имена классов)</Russian>
 </Key>
+<Key ID="STR_ALIVE_OPCOM_PLAYER_SIGHTINGS">
+    <English>Players' Sightings</English>
+    <Chinese>玩家目擊</Chinese>
+    <Chinesesimp>玩家目击</Chinesesimp>
+    <Spanish>Avistamientos de jugadores</Spanish>
+    <French>Repérages des joueurs</French>
+    <Portuguese>Avistamentos dos jogadores</Portuguese>
+    <Russian>Обнаружения игроками</Russian>
+</Key>
+<Key ID="STR_ALIVE_OPCOM_PLAYER_SIGHTINGS_COMMENT">
+    <English>Yes (the default) lets the commander hear about enemies that players on its side, or a friendly side, have spotted, as if one of its own groups had seen them. Each player group sends what it knows every 12 seconds, only when something is new or has moved, and the commander uses sightings from the last 90 seconds. With Calls Need A Radio on, a player group needs a radio, or a friendly group with one within 300 m, before its sightings count. No leaves the commander with only what its own groups see.</English>
+</Key>
 <Key ID="STR_ALIVE_OPCOM_RADIO_CUSTOM_COMMENT">
     <English>More class names that count as a radio for Calls Need A Radio, separated by commas: a mod's radio the setting doesn't recognise. Items, backpacks or soldier classes; part of a name matches. These count as long-range radios too.</English>
     <Chinese>供「呼叫需要無線電」使用、同樣算作無線電的其他類別名稱，以逗號分隔，用於此設定無法辨識的模組無線電。可為物品、背包或士兵類別；名稱的一部分即可匹配。這些也算作遠程無線電。</Chinese>
