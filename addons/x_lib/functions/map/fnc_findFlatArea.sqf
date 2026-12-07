@@ -13,6 +13,8 @@ Parameters:
 4: building clearance in metres (optional, default 0 = no check): no building, terrain or placed,
    within this distance of the spot
 5: tries (optional, default 3000) before it gives up and hands back the position it was given
+6: clear of trees, rocks, walls and fences (not bushes) in metres (optional, default 0 = no check), for a
+   helicopter setting down: isFlatEmpty keeps its distance from objects but not from all of these
 
 Returns:
 guess what
@@ -28,6 +30,7 @@ See Also:
 
 Author:
 BON INF
+Jman
 
 Peer reviewed:
 HighHead
@@ -42,6 +45,7 @@ if(count _this > 2) then {_gradientarea = _this select 2} else {_gradientarea = 
 if(count _this > 3) then {_maxgradient = _this select 3} else {_maxgradient = 0.1};   // in [0,1]
 private _clearance = _this param [4, 0, [0]];
 private _tries = (_this param [5, 3000, [0]]) max 1;
+private _objectClearance = _this param [6, 0, [0]];
 
 if (isnil "_position" || {!(_position isEqualType [])} || {count _position < 2}) exitWith {
     // Bail on bad input instead of falling through: the 3000-iteration loop below reads
@@ -80,6 +84,11 @@ for "_i" from 1 to _tries do {
                         _pos = [];
                 };
 
+        };
+        if (_objectClearance > 0 && {count _pos > 0} && {
+                (nearestTerrainObjects [_pos, ["TREE", "SMALL TREE", "ROCK", "ROCKS", "WALL", "FENCE"], _objectClearance, false, true]) isNotEqualTo []
+        }) then {
+                _pos = [];
         };
         if (count _pos > 0) exitWith {
                 if (_debug) then {["ALiVE-%1 Attempts to find flat area: %3 - found pos: %2", time, _pos, _i] call ALiVE_fnc_dump;};

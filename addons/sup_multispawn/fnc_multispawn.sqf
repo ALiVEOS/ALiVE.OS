@@ -704,6 +704,23 @@ switch(_operation) do {
             [_factionData,QGVAR(INSERTION_TRANSPORT), _transport] call ALiVE_fnc_HashSet;
             _transport setvariable [QGVAR(INSERTION_TRANSPORT),_dataSet];
 
+            // The helicopter sets down on clear, level ground near the insertion point rather than on the point
+            // itself, which can sit on a slope, in trees or against a wall. It stays within 150 m, as the mission maker
+            // put the point there on purpose, and lands on the point only when nowhere near it is clear.
+            private _insertionPoint = +_EndPos;
+            private _lz = [_insertionPoint, 150, 12, 0.25, 15, 400, 10] call ALiVE_fnc_findFlatArea;
+            // Nothing clear of trees and rocks: level ground with no buildings is still better than the point itself.
+            if (_lz isEqualTo _insertionPoint) then { _lz = [_insertionPoint, 150, 12, 0.25, 15, 400] call ALiVE_fnc_findFlatArea };
+            if (_lz isEqualTo _insertionPoint) then {
+                if (isNil QGVAR(lzFallbackLogged)) then {
+                    GVAR(lzFallbackLogged) = true;
+                    ["ALiVE Multispawn - no clear, level ground within 150 m of the insertion point %1, so the helicopter lands on the point itself", _insertionPoint] call ALiVE_fnc_dump;
+                };
+            } else {
+                _EndPos = _lz;
+            };
+            ["ALiVE Multispawn - the insertion helicopter lands at %1, %2 m from the insertion point %3, on a %4 degree slope", _EndPos, round (_EndPos distance2D _insertionPoint), _insertionPoint, round (acos (((surfaceNormal _EndPos) select 2) min 1))] call ALiVE_fnc_dump;
+
             _heliPad = "Land_HelipadEmpty_F" createVehicleLocal _EndPos;
 
             _wp = _group addWaypoint [_EndPos, 0];
