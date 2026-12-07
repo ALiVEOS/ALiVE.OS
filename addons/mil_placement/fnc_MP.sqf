@@ -2,6 +2,29 @@
 #include "\x\alive\addons\mil_placement\script_component.hpp"
 SCRIPT(MP);
 
+// Mortar pits (#1194): sandbags round each static mortar of a battery this module places, on three sides
+// 2.6 m out, open at the back where the crew gets in. Outside the metre round the gun that its spawn checks
+// for something under it, so the gun is still made where it was put. Placed once, when the battery is.
+if (isNil "ALiVE_fnc_MP_mortarPits") then {
+    ALiVE_fnc_MP_mortarPits = {
+        params ["_profiles"];
+        {
+            if (([_x, "type", ""] call ALIVE_fnc_hashGet) == "vehicle" && {([_x, "vehicleClass", ""] call ALIVE_fnc_hashGet) isKindOf "StaticMortar"}) then {
+                private _p = [_x, "position", []] call ALIVE_fnc_hashGet;
+                private _d = [_x, "direction", 0] call ALIVE_fnc_hashGet;
+                if (count _p >= 2 && {!surfaceIsWater _p}) then {
+                    {
+                        private _a = _d + _x;
+                        private _bag = createVehicle ["Land_BagFence_Long_F", _p getPos [2.6, _a], [], 0, "CAN_COLLIDE"];
+                        _bag setDir _a;
+                        _bag setVectorUp (surfaceNormal (getPosATL _bag));
+                    } forEach [0, 90, 270];
+                };
+            };
+        } forEach _profiles;
+    };
+};
+
 /* ----------------------------------------------------------------------------
 Function: ALIVE_fnc_MP
 Description:
@@ -3367,6 +3390,8 @@ switch(_operation) do {
                                             } forEach _profiles;
                                         };
 
+                                        // a mortar is dug in: sandbags on three sides, open at the back for its crew (#1194)
+                                        if (_group in _artilleryGroupNames) then { [_profiles] call ALiVE_fnc_MP_mortarPits };
                                         if (_debug && {_group in _artilleryGroupNames}) then {
                                             ["MP [%1] - Artillery section %2 placed at grid %3 %4", _faction, _group, mapGridPosition _position, _position] call ALiVE_fnc_dump;
                                         };
@@ -3595,6 +3620,8 @@ switch(_operation) do {
                                         } forEach _profiles;
                                     };
 
+                                    // a mortar is dug in: sandbags on three sides, open at the back for its crew (#1194)
+                                    if (_group in _artilleryGroupNames) then { [_profiles] call ALiVE_fnc_MP_mortarPits };
                                     if (_debug && {_group in _artilleryGroupNames}) then {
                                         ["MP [%1] - Artillery section %2 placed at grid %3 %4", _faction, _group, mapGridPosition _position, _position] call ALiVE_fnc_dump;
                                     };
