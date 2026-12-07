@@ -1830,6 +1830,20 @@ switch (_operation) do {
                     _args = nil;
                 };
 
+                //A vehicle synced to a Combat Support module and lost last session is left as the mission has it:
+                //Combat Support owns that asset and brings it back itself. Deleted here, the module found nothing
+                //synced to it and used its default vehicle instead, a BLUFOR HEMTT at an OPFOR base (#1196)
+                if (!isnil "_args" && {([_args,QGVAR(DAMAGE),0] call ALiVE_fnc_HashGet) isEqualTo 1}) then {
+                    private _veh = _x;
+                    //read from the module's side too: a link made by script can be held by the module alone
+                    private _csTypes = ["alive_sup_cas","alive_sup_transport","alive_sup_ground","alive_sup_artillery"];
+                    private _csSynced = [];
+                    { { _csSynced append (synchronizedObjects _x) } forEach (allMissionObjects _x) } forEach _csTypes;
+                    if ((([_veh] + crew _veh) findIf {
+                        _x in _csSynced || {((synchronizedObjects _x) findIf { (toLower typeOf _x) in _csTypes }) > -1}
+                    }) > -1) then { _args = nil };
+                };
+
                 if !(isnil "_args") then {
 
                 	private _damage = [_args,QGVAR(DAMAGE),0] call ALiVE_fnc_HashGet;
