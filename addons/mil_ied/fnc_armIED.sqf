@@ -178,7 +178,11 @@ private _gracePeriod = 15;
         if (_spot isEqualTo []) exitWith {};
         // Dressed like the people of the place: the class of a civilian already about, if any.
         private _civs = (allUnits + (agents apply { agent _x })) select { (side group _x) isEqualTo civilian && {_x isKindOf "CAManBase"} && {!isPlayer _x} };
-        private _cls = if (_civs isNotEqualTo []) then { typeOf (selectRandom _civs) } else { "C_man_1" };
+        // Or a class from the module's Trigger Man Classes, when set (#1194).
+        private _dickerTypes = ADDON getVariable ["IED_Dicker_Types", []];
+        private _cls = if (_dickerTypes isNotEqualTo []) then { selectRandom _dickerTypes } else {
+            if (_civs isNotEqualTo []) then { typeOf (selectRandom _civs) } else { "C_man_1" }
+        };
         private _d = (createGroup [civilian, true]) createUnit [_cls, _spot, [], 0, "CAN_COLLIDE"];
         if (isNull _d) exitWith {};
         // createUnit can nudge him out of the doorway: back onto the floor spot, standing, as the view was tested from there

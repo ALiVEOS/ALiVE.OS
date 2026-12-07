@@ -292,6 +292,12 @@ switch(_operation) do {
                     private _dickerChance = _logic getVariable ["IED_Dicker_Chance", 0];
                     if (_dickerChance isEqualType "") then { _dickerChance = parseNumber _dickerChance };
                     ADDON setVariable ["IED_Dicker_Chance", _dickerChance];
+                    // Trigger Man Classes (#1194): the classes a trigger man is made from, as ["a","b"] or a,b; classes the
+                    // game doesn't have are dropped. Empty: he is dressed as a civilian already about (armIED).
+                    private _dickerType = _logic getVariable ["IED_Dicker_Type", ""];
+                    if !(_dickerType isEqualType "") then { _dickerType = "" };
+                    private _dickerTypes = ((_dickerType splitString "[]"",' ") select { isClass (configFile >> "CfgVehicles" >> _x) && {getNumber (configFile >> "CfgVehicles" >> _x >> "isMan") == 1} });
+                    ADDON setVariable ["IED_Dicker_Types", _dickerTypes];
                     // Jammer Radius (m, 0 = off) and Jammer Vehicles (class names); read by armIED for trigger man IEDs
                     private _jamRadius = _logic getVariable ["IED_Jammer_Radius", 150];
                     if (_jamRadius isEqualType "") then { _jamRadius = if (_jamRadius isEqualTo "") then { 150 } else { parseNumber _jamRadius } };
