@@ -60,9 +60,23 @@ private _passengers = { (fullCrew [_chopper, "cargo"]) apply { _x select 0 } };
 // within 100 m for aircraft).
 private _fnc_setDown = {
     params ["_at", "_mode", ["_avoid", true]];
-    private _spot = _at findEmptyPosition [0, 150, typeOf _chopper];
+    // Clear, level ground within 150 m: the empty-position search alone put it down on slopes and in
+    // trees. A pad near the point, such as one at base, is landed on as before.
+    private _spot = [];
+    if ((_at nearObjects ["HeliH", 50]) isEqualTo []) then {
+        private _flat = [_at, 150, 12, 0.25, 15, 400, 10] call ALiVE_fnc_findFlatArea;
+        if (_flat isEqualTo _at) then { _flat = [_at, 150, 12, 0.25, 15, 400] call ALiVE_fnc_findFlatArea };
+        if (_flat isNotEqualTo _at) then { _spot = _flat } else {
+            if (isNil "NEO_medevacLzFallbackLogged") then {
+                NEO_medevacLzFallbackLogged = true;
+                ["ALiVE Combat Support - no clear, level ground within 150 m of %1 for the medevac helicopter, so it lands where it can", _at] call ALiVE_fnc_dump;
+            };
+        };
+    };
+    if (_spot isEqualTo []) then { _spot = _at findEmptyPosition [0, 150, typeOf _chopper] };
     if (_spot isEqualTo []) then { _spot = +_at };
     _spot set [2, 0];
+    ["ALiVE Combat Support - the medevac helicopter lands at %1, %2 m from %3, on a %4 degree slope", _spot, round (_spot distance2D _at), _at, round (acos (((surfaceNormal _spot) select 2) min 1))] call ALiVE_fnc_dump;
     private _pad = createVehicle ["Land_HelipadEmpty_F", _spot, [], 0, "CAN_COLLIDE"];
     _pads pushBack _pad;
     // With Route set to avoid known enemy, the hops between the landing zone and base go round
