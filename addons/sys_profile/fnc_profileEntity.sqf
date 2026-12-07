@@ -958,6 +958,7 @@ switch(_operation) do {
         private _waypoint = _args;
 
         private _waypoints = _logic select 2 select 16; //[_logic,"waypoints"] call ALIVE_fnc_hashGet;
+        private _newRoute = _waypoints isEqualTo [];
         _waypoints pushback _waypoint;
 
         if (([_waypoint,"type"] call ALIVE_fnc_hashGet) == 'CYCLE') then {
@@ -966,6 +967,15 @@ switch(_operation) do {
 
         private _active = _logic select 2 select 1; //[_logic,"active"] call ALIVE_fnc_hashGet
         if (_active) then {
+            // The first point of a new route, on a live group still driving an old loop: the loop goes first.
+            // Added behind its CYCLE, the new route was never reached, and each patrol laid on top made the
+            // list longer: motorised groups showed 40 and more waypoints, the loop repeated over and over (#1194).
+            if (_newRoute) then {
+                private _group = _logic select 2 select 13;
+                if (_group isEqualType grpNull && {!isNull _group} && {(waypoints _group) findIf { waypointType _x == "CYCLE" } > -1}) then {
+                    for "_i" from (count waypoints _group - 1) to 0 step -1 do { deleteWaypoint [_group, _i] };
+                };
+            };
             [_logic,"profileWaypointToWaypoint", _waypoint] call MAINCLASS;
         };
      };
@@ -999,13 +1009,14 @@ switch(_operation) do {
             // NOTE: use nested if rather than && to ensure count is never called
             // on a non-array - SQF does not short-circuit inline && expressions.
             if (_units isEqualType []) then {
-                if (count _units > 0) then {
-                    private _unit = _units select 0;
-                    private _group = group _unit;
-                    while { count (waypoints _group) > 0 } do
-                    {
-                        deleteWaypoint ((waypoints _group) select 0);
-                    };
+                // The profile's own group. The first man's group was used, and once he was dead or gone that
+                // was no group at all, so the old waypoints stayed and the next route was added behind them (#1194).
+                private _group = _logic select 2 select 13;
+                if !(_group isEqualType grpNull && {!isNull _group}) then {
+                    _group = group ((_units select { alive _x }) param [0, objNull]);
+                };
+                if (!isNull _group) then {
+                    for "_i" from (count waypoints _group - 1) to 0 step -1 do { deleteWaypoint [_group, _i] };
                 };
             };
         };
