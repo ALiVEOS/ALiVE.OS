@@ -16,6 +16,8 @@ What counts as a radio is read from config, so modded radios work:
   backpack whose class name has "radio" or "prc" in it (the S.O.G. and Spearhead radio packs), or a man whose class
   is a radioman (class name with "radioman" or "_rto" in it)
 - either way, any class name in the custom list (partial names match)
+- either way, a vehicle one of its men crews that has a radio fitted: TFAR's long-range radio (tf_hasLRradio),
+  ACRE's racks (AcreRacks), or a class name in the custom list. Virtual groups go by their vehicle profiles
 
 Parameters:
 0: ARRAY, GROUP or OBJECT - an entity profile, a group, or a unit (its group)
@@ -96,16 +98,45 @@ private _fnc_unitHas = {
     [_pool, toLower backpack _u, toLower typeOf _u] call _fnc_kit
 };
 
+// a vehicle with a radio fitted: TFAR's long-range radio, ACRE's racks, or a class in the custom list. Counts for
+// "Any radio" and "Long-range radio only" alike
+private _fnc_vehHas = {
+    params ["_class"];
+    private _key = format ["veh|%1|%2", _custom, _class];
+    private _hit = ALiVE_radioClassCache get _key;
+    if (!isNil "_hit") exitWith { _hit };
+    private _cfg = configFile >> "CfgVehicles" >> _class;
+    private _lc = toLower _class;
+    _hit = getNumber (_cfg >> "tf_hasLRradio") == 1
+        || {isClass (_cfg >> "AcreRacks") && {count ("true" configClasses (_cfg >> "AcreRacks")) > 0}}
+        || {(_customTokens findIf { (_lc find _x) > -1 }) > -1};
+    ALiVE_radioClassCache set [_key, _hit];
+    _hit
+};
+
 private _group = grpNull;
 private _classes = [];
+private _vehClasses = [];
 switch (true) do {
     case (_subject isEqualType grpNull): { _group = _subject };
     case (_subject isEqualType objNull): { _group = group _subject };
     case (_subject isEqualType []): {
         if ([_subject, "active", false] call ALiVE_fnc_hashGet) then { _group = [_subject, "group", grpNull] call ALiVE_fnc_hashGet };
-        if (isNull _group) then { _classes = [_subject, "unitClasses", []] call ALiVE_fnc_hashGet };
+        if (isNull _group) then {
+            _classes = [_subject, "unitClasses", []] call ALiVE_fnc_hashGet;
+            {
+                private _vp = [ALIVE_profileHandler, "getProfile", _x] call ALIVE_fnc_profileHandler;
+                if (!isNil "_vp") then { _vehClasses pushBackUnique ([_vp, "vehicleClass", ""] call ALiVE_fnc_hashGet) };
+            } forEach ([_subject, "vehiclesInCommandOf", []] call ALiVE_fnc_hashGet);
+        };
     };
 };
 
-if (!isNull _group) exitWith { ((units _group) findIf { [_x] call _fnc_unitHas }) > -1 };
+if (!isNull _group) exitWith {
+    ((units _group) findIf {
+        [_x] call _fnc_unitHas
+        || {alive _x && {vehicle _x != _x} && {(assignedVehicleRole _x) param [0, ""] != "cargo"} && {[typeOf vehicle _x] call _fnc_vehHas}}
+    }) > -1
+};
 (_classes findIf { _x isEqualType "" && {[_x] call _fnc_classHas} }) > -1
+|| {(_vehClasses findIf { _x isEqualType "" && {_x != ""} && {[_x] call _fnc_vehHas} }) > -1}
