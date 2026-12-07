@@ -110,7 +110,10 @@ switch (_operation) do {
             if (["AliVE_SYS_LOGISTICSDISABLE"] call ALiVE_fnc_isModuleAvailable) then {waituntil {!isnil {_logic getvariable "DEBUG"}}};
 
             // Exit if disabled
-            if (_logic getvariable ["DISABLELOG",false]) exitwith {["SYS LOGISTICS DISABLED! Exiting..."] call ALiVE_fnc_dump};
+            if (_logic getvariable ["DISABLELOG",false]) exitwith {
+                if (!isNil QGVAR(STARTPOSEH)) then { removeMissionEventHandler ["EntityCreated", GVAR(STARTPOSEH)]; GVAR(STARTPOSEH) = nil };
+                ["SYS LOGISTICS DISABLED! Exiting..."] call ALiVE_fnc_dump;
+            };
 
             TRACE_1("Creating data store",true);
 
@@ -206,13 +209,18 @@ switch (_operation) do {
             if (isServer) then {
 
                 // Reset states with provided data;
+                private _loadT0 = diag_tickTime;
+                private _loadT1 = _loadT0;
+                private _loadT2 = _loadT0;
                 if !(_logic getvariable ["DISABLEPERSISTENCE",false]) then {
                     if (isServer && {[QMOD(SYS_DATA)] call ALiVE_fnc_isModuleAvailable}) then {
 
                         waituntil {!isnil QMOD(SYS_DATA) && {MOD(SYS_DATA) getvariable ["startupComplete",false]}};
                     };
+                    _loadT1 = diag_tickTime;
 
 					_state = call ALiVE_fnc_logisticsLoadData;
+                    _loadT2 = diag_tickTime;
 
                     if !(typeName _state == "BOOL") then {
                         GVAR(STORE) = _state;
@@ -224,7 +232,14 @@ switch (_operation) do {
                 if (_storeDebug isEqualType "") then { _storeDebug = (toLower _storeDebug) == "true" };
                 if (_storeDebug isEqualTo true || {missionNamespace getVariable ["ALiVE_SYS_DATA_DEBUG_ON", false]}) then { GVAR(STORE) call ALIVE_fnc_inspectHash };
 
+                // On a busy server this can finish minutes into the mission (#1195), with players already moving,
+                // crewing and trading in what it puts back. Objects made meanwhile keep the key of where they were
+                // made (XEH_postInit), and one already driven off stays where it is, so neither gets a second copy.
+                // Run in one frame it would be safe from that too, but 400 objects took 2.2 s of one frame.
                 [_logic,"state",GVAR(STORE)] call ALiVE_fnc_logistics;
+                if (!isNil QGVAR(STARTPOSEH)) then { removeMissionEventHandler ["EntityCreated", GVAR(STARTPOSEH)]; GVAR(STARTPOSEH) = nil };
+                ["SYS LOGISTICS - saved objects put back %1 s into the mission: %2 s waiting for the data system, %3 s reading the save, %4 s putting them back",
+                    round time, round (_loadT1 - _loadT0), round (_loadT2 - _loadT1), round (diag_tickTime - _loadT2)] call ALiVE_fnc_dump;
 
                 // what was placed on a vehicle goes with it when it is destroyed (#1143)
                 addMissionEventHandler ["EntityKilled", {
@@ -1677,9 +1692,12 @@ switch (_operation) do {
 
                         TRACE_1("ALiVE SYS LOGISTICS Resetting state of editor placed object!",_x);
 
-                        //apply values
-                        _x setposATL ([_args,QGVAR(POSITION)] call ALiVE_fnc_HashGet);
-                        _x setVectorDirAndUp ([_args,QGVAR(VECDIRANDUP)] call ALiVE_fnc_HashGet);
+                        //apply values, unless it was already moved this session before the load got to it, such as
+                        //a vehicle a player's group drove off (#1195): where it is now wins, as in the reset pass below
+                        if ((_x distance2D (_x getVariable [QGVAR(STARTPOS), getPosATL _x])) <= 50) then {
+                            _x setposATL ([_args,QGVAR(POSITION)] call ALiVE_fnc_HashGet);
+                            _x setVectorDirAndUp ([_args,QGVAR(VECDIRANDUP)] call ALiVE_fnc_HashGet);
+                        };
 
                         //remove in next step, and mark the entry as claimed
                         _existing pushback _id;
@@ -1794,12 +1812,21 @@ switch (_operation) do {
 
              //reset object state or delete if destroyed
              {
+                //one deleted while the load ran, such as a vehicle traded in, has no key to look up
+                if (isNull _x || {isNil {_x getVariable QGVAR(ID)}}) then { continue };
                 _args = [GVAR(STORE),_x getvariable QGVAR(ID)] call ALiVE_fnc_HashGet;
 
                 //Objects that lost the claim on a shared entry keep their placed
                 //state - applying the one entry to both would stack them again
                 if (_x getVariable [QGVAR(SKIPSTATE),false]) then {
                     _x setVariable [QGVAR(SKIPSTATE),nil];
+                    _args = nil;
+                };
+
+                //Already moved this session before the load got to it, such as a vehicle a player's group
+                //drove off (#1195): it is in play, so what it is now wins. Its saved spot would pull it back
+                //across the map with its crew still in it
+                if (!isnil "_args" && {(_x distance2D (_x getVariable [QGVAR(STARTPOS), getPosATL _x])) > 50}) then {
                     _args = nil;
                 };
 

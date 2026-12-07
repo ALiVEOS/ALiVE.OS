@@ -122,4 +122,19 @@ if (isServer) then {
             _object setVariable [QGVAR(STARTPOS), getPosATL _object];
         };
     } forEach (allMissionObjects "");
+
+    // The same for anything made after the start and before the saved objects are put back, such as a
+    // vehicle another system restores: keyed on where it was made, it still finds its saved entry when
+    // someone has driven it off before the load. Keyed on where it stood at the load, it found none,
+    // and the load made a second one at the saved spot (#1195). Taken off once the load is done.
+    // Only with the module placed: nothing else would take it off again.
+    if ((allMissionObjects "ALiVE_SYS_LOGISTICS") isNotEqualTo []) then {
+        GVAR(STARTPOSEH) = addMissionEventHandler ["EntityCreated", {
+            params ["_object"];
+            if (["Reammobox_F","Static","ThingX","LandVehicle","Air","Ship"] findIf {_object isKindOf _x} > -1
+                && {isNil {_object getVariable QGVAR(STARTPOS)}}) then {
+                _object setVariable [QGVAR(STARTPOS), getPosATL _object];
+            };
+        }];
+    };
 };
