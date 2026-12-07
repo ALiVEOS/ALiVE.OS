@@ -327,6 +327,21 @@ class CfgVehicles {
                         class Two   { name = "2"; value = "2"; };
                     };
             };
+            class roadblockStaticFallback : Combo
+            {
+                    property     = "ALiVE_civ_placement_custom_roadblockStaticFallback";
+                    displayName  = "$STR_ALIVE_CP_ROADBLOCK_STATIC_FALLBACK";
+                    tooltip      = "$STR_ALIVE_CP_ROADBLOCK_STATIC_FALLBACK_COMMENT";
+                    typeName     = "STRING";
+                    expression   = "_this setVariable ['roadblockStaticFallback', _value];";
+                    defaultValue = """false""";
+                    ALiVE_showWhen[] = {{"roadblockStaticWeapons", ">", 0}};
+                    class Values
+                    {
+                        class No  { name = "No";  value = "false"; default = 1; };
+                        class Yes { name = "Yes"; value = "true"; };
+                    };
+            };
 
             // ---- Sea patrols -------------------------------------------------
             class HDR_SEAPATROLS : ALiVE_ModuleSubTitle { property = "ALiVE_civ_placement_custom_HDR_SEAPATROLS"; displayName = "$STR_ALIVE_CP_HDR_SEAPATROLS"; ALiVE_showWhen[] = {{"withPlacement", "not", "false"}}; };

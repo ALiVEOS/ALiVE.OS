@@ -87,7 +87,9 @@ params [
     ["_guardGroups", 1, [0]],
     ["_patrolGroups", 0, [0]],
     // Static weapons set up beside the roadblock for its guards to man (#1194). None unless the caller asks.
-    ["_staticWeapons", 0, [0]]
+    ["_staticWeapons", 0, [0]],
+    // A faction with no static weapons of its own gets none, unless this asks for its side's standard HMG (#1194)
+    ["_staticFallback", false, [true]]
 ];
 
 private _result = [];
@@ -465,31 +467,44 @@ for "_j" from 1 to (count _roadpoints) do {
     };
 
     // Static weapons beside the roadblock, one each side of the road, facing out along it either way (#1194).
-    // The faction's own guns (no drones or mortars), else its side's standard HMG. The guards garrison 30 m
+    // The faction's own guns (no drones or mortars); with none, its side's standard HMG only when the module asks. The guards garrison 30 m
     // round the roadblock and man any static weapon in that, so nothing else is needed to crew them.
     if (_staticWeapons > 0) then {
-        private _guns = ([0, _fac, "StaticWeapon"] call ALiVE_fnc_findVehicleType) select {
-            getNumber (configFile >> "CfgVehicles" >> _x >> "isUav") != 1 && {getNumber (configFile >> "CfgVehicles" >> _x >> "artilleryScanner") != 1}
+        // read from config: ALiVE_fnc_findVehicleType leaves every static weapon out. Kept per faction.
+        if (isNil "ALiVE_roadblockGuns") then { ALiVE_roadblockGuns = createHashMap };
+        // a gun has a main turret and is not one of CBA's invisible targets, which are static weapons too
+        private _guns = ALiVE_roadblockGuns get _fac;
+        if (isNil "_guns") then {
+            _guns = (("getNumber (_x >> 'scope') >= 2 && {configName _x isKindOf 'StaticWeapon'} && {isClass (_x >> 'Turrets' >> 'MainTurret')} && {((toLower configName _x) find 'invisibletarget') < 0}
+                && {getNumber (_x >> 'isUav') != 1} && {getNumber (_x >> 'artilleryScanner') != 1}" configClasses (configFile >> "CfgVehicles"))
+                select { getText (_x >> "faction") == _fac }) apply { configName _x };
+            ALiVE_roadblockGuns set [_fac, _guns];
         };
-        if (_guns isEqualTo []) then {
+        ["CMP createRoadblock [%1] - the faction's own static weapons: %2", _fac, _guns] call ALiVE_fnc_dump;
+        if (_guns isEqualTo [] && {!_staticFallback}) then {
+            ["CMP createRoadblock [%1] - the faction has no static weapons of its own, so this roadblock gets none", _fac] call ALiVE_fnc_dump;
+        };
+        if (_guns isEqualTo [] && {_staticFallback}) then {
             _guns = [switch (_fac call ALiVE_fnc_factionSide) do { case west: {"B_HMG_01_high_F"}; case resistance: {"I_HMG_01_high_F"}; default {"O_HMG_01_high_F"} }];
         };
         private _reach = 6 + (([_spawnedComp] call ALiVE_fnc_getCompositionRadius) min 12) * 0.5;
         // after the composition is up (it is spawned above), so the guns are not set inside its objects
-        [_guns, _staticWeapons min 2, _spawnedSafePos, _spawnedSafeDir, _reach, _fac] spawn {
-            params ["_guns", "_count", "_centre", "_roadDir", "_reach", "_fac"];
-            sleep 3;
-            for "_i" from 0 to (_count - 1) do {
-                private _cls = selectRandom _guns;
-                private _side = [90, -90] select _i;
-                private _face = (_roadDir + ([0, 180] select _i)) mod 360;
-                private _p = _centre getPos [_reach, _roadDir + _side];
-                private _spot = [_cls, _p, 12, "auto", _face] call ALiVE_fnc_findVehicleSpawnPosition;
-                if (count _spot >= 2) then { _p = _spot select 0 };
-                private _gun = createVehicle [_cls, _p, [], 0, "NONE"];
-                _gun setDir _face;
-                _gun setVectorUp (surfaceNormal (getPosATL _gun));
-                ["CMP createRoadblock [%1] - static weapon %2 at %3, facing %4", _fac, _cls, mapGridPosition _gun, round _face] call ALiVE_fnc_dump;
+        if (_guns isNotEqualTo []) then {
+            [_guns, _staticWeapons min 2, _spawnedSafePos, _spawnedSafeDir, _reach, _fac] spawn {
+                params ["_guns", "_count", "_centre", "_roadDir", "_reach", "_fac"];
+                sleep 3;
+                for "_i" from 0 to (_count - 1) do {
+                    private _cls = selectRandom _guns;
+                    private _side = [90, -90] select _i;
+                    private _face = (_roadDir + ([0, 180] select _i)) mod 360;
+                    private _p = _centre getPos [_reach, _roadDir + _side];
+                    private _spot = [_cls, _p, 12, "auto", _face] call ALiVE_fnc_findVehicleSpawnPosition;
+                    if (count _spot >= 2) then { _p = _spot select 0 };
+                    private _gun = createVehicle [_cls, _p, [], 0, "NONE"];
+                    _gun setDir _face;
+                    _gun setVectorUp (surfaceNormal (getPosATL _gun));
+                    ["CMP createRoadblock [%1] - static weapon %2 at %3, facing %4", _fac, _cls, mapGridPosition _gun, round _face] call ALiVE_fnc_dump;
+                };
             };
         };
     };

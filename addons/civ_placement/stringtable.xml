@@ -751,9 +751,39 @@
 </Key>
 <Key ID="STR_ALIVE_CP_ROADBLOCK_STATIC_WEAPONS">
     <English>Roadblock static weapons</English>
+    <Chinese>路障固定武器</Chinese>
+    <Chinesesimp>路障固定武器</Chinesesimp>
+    <Spanish>Armas estáticas del control</Spanish>
+    <French>Armes fixes du barrage</French>
+    <Portuguese>Armas estáticas do bloqueio</Portuguese>
+    <Russian>Станковое оружие блокпоста</Russian>
 </Key>
 <Key ID="STR_ALIVE_CP_ROADBLOCK_STATIC_WEAPONS_COMMENT">
-    <English>How many static weapons are set up beside each roadblock, facing along the road. The roadblock's guards man them. Each is one of the faction's own static weapons, or its side's standard HMG if it has none.</English>
+    <English>How many static weapons are set up beside each roadblock, facing along the road. The roadblock's guards man them. They come from the faction's own static weapons, so a faction with none gets no guns unless the setting below is on.</English>
+    <Chinese>每個路障旁架設多少門固定武器，朝向道路方向，由路障守衛操作。武器取自該陣營自己的固定武器，因此沒有固定武器的陣營不會得到任何武器，除非開啟下方的設定。</Chinese>
+    <Chinesesimp>每个路障旁架设多少门固定武器，朝向道路方向，由路障守卫操作。武器取自该阵营自己的固定武器，因此没有固定武器的阵营不会得到任何武器，除非开启下方的设置。</Chinesesimp>
+    <Spanish>Cuántas armas estáticas se montan junto a cada control, apuntando a lo largo de la carretera. Las manejan los guardias del control. Salen de las armas estáticas propias de la facción, así que una facción sin ninguna no recibe armas salvo que actives el ajuste de abajo.</Spanish>
+    <French>Combien d'armes fixes sont installées à côté de chaque barrage, tournées le long de la route. Les gardes du barrage les servent. Elles viennent des armes fixes de la faction, donc une faction qui n'en a pas n'en reçoit aucune, sauf si le réglage ci-dessous est activé.</French>
+    <Portuguese>Quantas armas estáticas são montadas ao lado de cada bloqueio, voltadas ao longo da estrada. Os guardas do bloqueio as operam. Vêm das armas estáticas da própria facção, então uma facção sem nenhuma não recebe armas, a menos que a opção abaixo esteja ligada.</Portuguese>
+    <Russian>Сколько единиц станкового оружия ставится у каждого блокпоста, стволом вдоль дороги. Их занимает охрана блокпоста. Оружие берётся из собственного станкового оружия фракции, так что фракция без него не получит ничего, если не включить настройку ниже.</Russian>
+</Key>
+<Key ID="STR_ALIVE_CP_ROADBLOCK_STATIC_FALLBACK">
+    <English>Use the side's HMG if the faction has none</English>
+    <Chinese>陣營沒有時使用該方的重機槍</Chinese>
+    <Chinesesimp>阵营没有时使用该方的重机枪</Chinesesimp>
+    <Spanish>Usar la ametralladora pesada del bando si la facción no tiene</Spanish>
+    <French>Utiliser la mitrailleuse lourde du camp si la faction n'en a pas</French>
+    <Portuguese>Usar a metralhadora pesada do lado se a facção não tiver</Portuguese>
+    <Russian>Брать крупнокалиберный пулемёт стороны, если у фракции его нет</Russian>
+</Key>
+<Key ID="STR_ALIVE_CP_ROADBLOCK_STATIC_FALLBACK_COMMENT">
+    <English>For a faction with no static weapons of its own. Yes sets up its side's standard Arma 3 HMG at the roadblock instead. No (the default) leaves that roadblock without guns, which suits factions that shouldn't have modern weapons.</English>
+    <Chinese>適用於沒有自己固定武器的陣營。選「是」會改在路障架設該方的 Arma 3 標準重機槍。選「否」（預設）則該路障不設武器，適合不該擁有現代武器的陣營。</Chinese>
+    <Chinesesimp>适用于没有自己固定武器的阵营。选“是”会改在路障架设该方的 Arma 3 标准重机枪。选“否”（默认）则该路障不设武器，适合不该拥有现代武器的阵营。</Chinesesimp>
+    <Spanish>Para una facción sin armas estáticas propias. Sí monta en el control la ametralladora pesada estándar de Arma 3 de su bando. No (por defecto) deja ese control sin armas, lo que conviene a facciones que no deberían tener armamento moderno.</Spanish>
+    <French>Pour une faction sans armes fixes à elle. Oui installe au barrage la mitrailleuse lourde standard d'Arma 3 de son camp. Non (par défaut) laisse ce barrage sans armes, ce qui convient aux factions qui ne devraient pas avoir d'armes modernes.</French>
+    <Portuguese>Para uma facção sem armas estáticas próprias. Sim monta no bloqueio a metralhadora pesada padrão do Arma 3 do seu lado. Não (padrão) deixa esse bloqueio sem armas, o que serve para facções que não deveriam ter armamento moderno.</Portuguese>
+    <Russian>Для фракции без собственного станкового оружия. «Да» ставит на блокпост стандартный крупнокалиберный пулемёт Arma 3 её стороны. «Нет» (по умолчанию) оставляет блокпост без оружия — это подходит фракциям, которым не положено современное вооружение.</Russian>
 </Key>
 <Key ID="STR_ALIVE_CP_ROADBLOCKS">
     <English>Roadblocks:</English>
