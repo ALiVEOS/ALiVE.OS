@@ -552,6 +552,33 @@ private _fnc_otherHolders = {
 // objective, every group after the first was reading the whole objective's supply,
 // deciding it was well provided for, then being refused building after building and
 // handing its leftovers to ambient movement.
+// Towers whose models carry no building positions (#1194): standing spots on the top platform, in model space,
+// measured on each model (the platform floor found by casting down, at least 0.7 m in from its edge, with room
+// for a man). A spot is used only when the tower's own floor is found under it, so a model that differs from the
+// one measured gives nothing rather than a man in the air. The men are put on them where they stand: there is no
+// path up a ladder. Tagged with a fourth element so the seating below knows to place them, never walk them.
+if (isNil "ALiVE_garrisonModelSpots") then {
+    ALiVE_garrisonModelSpots = createHashMapFromArray [
+        ["land_bagbunker_tower_f", [[-0.2,-1.92,2.74]]],
+        ["land_fort_watchtower", [[-0.2,-1.92,2.74]]],
+        ["land_fort_watchtower_ep1", [[-0.2,-1.92,2.74]]],
+        ["land_hbarriertower_f", [[0,-1.26,2.07],[2,0.74,2.07],[2,-3.26,2.06],[-2,0.74,2.07]]]
+    ];
+};
+private _fnc_modelSpots = {
+    params ["_obj"];
+    private _spots = [];
+    {
+        private _w = _obj modelToWorldWorld _x;
+        private _hit = lineIntersectsSurfaces [_w vectorAdd [0,0,0.3], _w vectorAdd [0,0,-0.5], objNull, objNull, true, 1, "GEOM", "FIRE"];
+        if (_hit isNotEqualTo [] && {((_hit select 0) select 2) isEqualTo _obj}) then {
+            private _p = ASLToATL ((_hit select 0) select 0);
+            _spots pushBack [_p select 0, _p select 1, (_p select 2) + 0.05, true];
+        };
+    } forEach (ALiVE_garrisonModelSpots getOrDefault [toLower typeOf _obj, []]);
+    _spots
+};
+
 private _fnc_seatSupply = {
     params ["_list", ["_perBuilding", 0]];
     private _seats = 0;
@@ -564,7 +591,7 @@ private _fnc_seatSupply = {
             // provided for than it was: the supply said there was room, the loop then
             // found there was not, and the men left over went to ambient movement.
             private _engine = count ((_obj buildingPos -1) select {!(_x isEqualTo [0,0,0])});
-            private _places = if (_engine > 0) then {_engine} else {([_obj] call _fnc_ringParams) select 1};
+            private _places = if (_engine > 0) then {_engine} else {(([_obj] call _fnc_ringParams) select 1) + count (ALiVE_garrisonModelSpots getOrDefault [toLower typeOf _obj, []])};
             // Only what the limit will let this group take out of the building. Left
             // uncapped, a group told it had plenty would never sweep for houses and
             // would then hit the limit with nowhere left to go.
@@ -932,7 +959,8 @@ private _fnc_claimRound = {
         // buildingPos data - synthesise standing positions on a ring just
         // outside the prop's bounding box so the whitelist can seat units.
         // Engine-positioned buildings never reach this branch
-        if (_preferred isEqualTo [] && {_overflow isEqualTo []}) then {
+        private _noEnginePositions = _preferred isEqualTo [] && {_overflow isEqualTo []};
+        if (_noEnginePositions) then {
             ([_building] call _fnc_ringParams) params ["_ringRadius","_ringCount"];
             for "_i" from 0 to (_ringCount - 1) do {
                 private _rp = _building getPos [_ringRadius, _i * (360 / _ringCount)];
@@ -948,6 +976,13 @@ private _fnc_claimRound = {
         if !(_areas isEqualTo []) then {
             _preferred = _preferred select { [_x] call _fnc_outsideAreas };
             _overflow = _overflow select { [_x] call _fnc_outsideAreas };
+        };
+
+        // a tower's platform spots fill first, ahead of the ring around its foot
+        if (_noEnginePositions) then {
+            private _spots = [_building] call _fnc_modelSpots;
+            if !(_areas isEqualTo []) then { _spots = _spots select { [_x select [0, 3]] call _fnc_outsideAreas } };
+            _preferred = _spots + _preferred;
         };
 
         // The curated positions keep the order they were written in. Everything else keeps
@@ -1005,8 +1040,8 @@ private _fnc_claimRound = {
             {
                 if (count _units == 0 || {_seatedHere >= _budget}) exitWith {};
                 private _seated = _units deleteAt 0;
-                if (_moveInstantly) then {
-                    _seated setposATL _x;
+                if (_moveInstantly || {count _x > 3}) then {
+                    _seated setposATL (_x select [0, 3]);
                     [_seated, _building getDir _seated] call _fnc_hold;
                 } else {
                     _movementAssignments pushBack [_seated, _x];
@@ -1059,8 +1094,8 @@ private _fnc_claimRound = {
                 private _seatIsCurated = _forEachIndex < _preferredCount;
                 private _mayPatrol = !_seatIsCurated || {_overflow isEqualTo []};
 
-                if (_moveInstantly) then {
-                    _unit setposATL _position;
+                if (_moveInstantly || {count _position > 3}) then {
+                    _unit setposATL (_position select [0, 3]);
                     [_unit, _building getDir _unit] call _fnc_hold;
                 } else {
                     _movementAssignments pushBack [_unit, _position];
@@ -1141,8 +1176,8 @@ private _fnc_drain = {
             private _seated = _units deleteAt 0;
             private _seatPos = _queuePositions deleteAt 0;
 
-            if (_moveInstantly) then {
-                _seated setposATL _seatPos;
+            if (_moveInstantly || {count _seatPos > 3}) then {
+                _seated setposATL (_seatPos select [0, 3]);
                 [_seated, _queueBuilding getDir _seated] call _fnc_hold;
             } else {
                 _movementAssignments pushBack [_seated, _seatPos];
