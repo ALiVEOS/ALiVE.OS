@@ -194,10 +194,11 @@ switch (_op) do {
             private _written = missionNamespace getVariable ["ALiVE_storeFile_written", createHashMap];
             _written set [_key, true];
             missionNamespace setVariable ["ALiVE_storeFile_written", _written];
-            // Once this mission's own file has loaded back in an earlier session, it is known to work here, so a
-            // name saved for the first time (after a fresh start or a clear) goes to it alone: the copy in the
-            // shared file cost about half a second more on each first save of a large mission.
-            _sharedToo = !(_key in (missionProfileNamespace getVariable [VERIFIED, []])) && {!(missionProfileNamespace getVariable [WORKS, false])};
+            // A name keeps its copy in the shared file until that name itself has loaded back from this mission's
+            // own file (#1193). One small part loading back used to count for the whole file, so the large parts
+            // saved after it went to the mission's own file alone; on a server where they never came back from it,
+            // the campaign started fresh with nothing in the shared file either.
+            _sharedToo = !(_key in (missionProfileNamespace getVariable [VERIFIED, []]));
         };
         if (_sharedToo) then {
             profileNamespace setVariable [_key, _value];
