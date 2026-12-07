@@ -383,6 +383,22 @@ class CfgVehicles {
                                     class Three { name = "3"; value = "3"; };
                                 };
                         };
+                        class roadblockStaticWeapons : Combo
+                        {
+                                property     = "ALiVE_civ_placement_roadblockStaticWeapons";
+                                displayName  = "$STR_ALIVE_CP_ROADBLOCK_STATIC_WEAPONS";
+                                tooltip      = "$STR_ALIVE_CP_ROADBLOCK_STATIC_WEAPONS_COMMENT";
+                                typeName     = "STRING";
+                                expression   = "_this setVariable ['roadblockStaticWeapons', _value];";
+                                defaultValue = """0""";
+                                ALiVE_showWhen[] = {{"roadblocks", ">", 0}};
+                                class Values
+                                {
+                                    class None  { name = "None"; value = "0"; default = 1; };
+                                    class One   { name = "1"; value = "1"; };
+                                    class Two   { name = "2"; value = "2"; };
+                                };
+                        };
 
                         // ---- Readiness and reserves --------------------------------------
                         // Reserve-pool attributes - shared semantics with mil_placement.

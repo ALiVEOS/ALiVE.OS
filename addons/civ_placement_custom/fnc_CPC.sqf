@@ -294,6 +294,10 @@ switch (_operation) do {
     case "roadblockPatrolGroups": {
         _result = [_logic, _operation, _args, "0"] call ALIVE_fnc_OOsimpleOperation;
     };
+    // static weapons set up beside each roadblock, for its guards to man (#1194)
+    case "roadblockStaticWeapons": {
+        _result = [_logic, _operation, _args, "0"] call ALIVE_fnc_OOsimpleOperation;
+    };
     case "init": {
         if (isServer) then {
             _logic setVariable ["super", SUPERCLASS];
@@ -459,6 +463,7 @@ switch (_operation) do {
                         private _roadblockComps = [_logic, "roadblockCompositions"] call MAINCLASS;
                         private _roadblockGuardGroups = parseNumber ([_logic, "roadblockGuardGroups"] call MAINCLASS);
                         private _roadblockPatrolGroups = parseNumber ([_logic, "roadblockPatrolGroups"] call MAINCLASS);
+                        private _roadblockStaticWeapons = parseNumber ([_logic, "roadblockStaticWeapons"] call MAINCLASS);
                         // The checkpoint is the module's: its guards take the module's On unit spawn
                         // code, and one of its factions once start-up has worked them out.
                         private _roadblockOnSpawn = [_logic, "onEachSpawn"] call MAINCLASS;
@@ -545,7 +550,7 @@ switch (_operation) do {
                                         _spawnChecks = _spawnChecks + 1;
                                         private _roadblockFactions = _logic getVariable ["ALiVE_CPC_resolvedFactions", []];
                                         private _roadblockFaction = if (count _roadblockFactions > 0) then {selectRandom _roadblockFactions} else {""};
-                                        private _roadblockResult = [_position, _size + 150, ceil(_roadBlocks / 30), _debug, _roadblockComps, _roadblockGuardPatrol, _roadblockFaction, _roadblockOnSpawn, _roadblockOnSpawnOnce, true, _roadblockGuardGroups, _roadblockPatrolGroups] call ALiVE_fnc_createRoadblock;
+                                        private _roadblockResult = [_position, _size + 150, ceil(_roadBlocks / 30), _debug, _roadblockComps, _roadblockGuardPatrol, _roadblockFaction, _roadblockOnSpawn, _roadblockOnSpawnOnce, true, _roadblockGuardGroups, _roadblockPatrolGroups, _roadblockStaticWeapons] call ALiVE_fnc_createRoadblock;
 
                                         // off the queue once built or given up on, else back for another try
                                         private _attempts = (_entry param [2, 0]) + 1;

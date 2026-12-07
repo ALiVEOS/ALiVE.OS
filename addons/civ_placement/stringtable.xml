@@ -749,6 +749,12 @@
     <Portuguese>Quantos grupos patrulham o terreno em volta de cada bloqueio. Ficam com ele e o Comandante IA nunca os manda para outro lugar.</Portuguese>
     <Russian>Сколько групп патрулирует местность вокруг каждого блокпоста. Они остаются при нём, и ИИ-командир никогда не отправляет их в другое место.</Russian>
 </Key>
+<Key ID="STR_ALIVE_CP_ROADBLOCK_STATIC_WEAPONS">
+    <English>Roadblock static weapons</English>
+</Key>
+<Key ID="STR_ALIVE_CP_ROADBLOCK_STATIC_WEAPONS_COMMENT">
+    <English>How many static weapons are set up beside each roadblock, facing along the road. The roadblock's guards man them. Each is one of the faction's own static weapons, or its side's standard HMG if it has none.</English>
+</Key>
 <Key ID="STR_ALIVE_CP_ROADBLOCKS">
     <English>Roadblocks:</English>
     <Chinese>路障：</Chinese>

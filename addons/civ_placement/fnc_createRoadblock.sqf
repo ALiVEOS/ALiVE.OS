@@ -85,7 +85,9 @@ params [
     // How many groups hold each roadblock and how many patrol round it (#1184). One and none are what a
     // roadblock always had, so a caller that does not pass them gets the roadblock it always got.
     ["_guardGroups", 1, [0]],
-    ["_patrolGroups", 0, [0]]
+    ["_patrolGroups", 0, [0]],
+    // Static weapons set up beside the roadblock for its guards to man (#1194). None unless the caller asks.
+    ["_staticWeapons", 0, [0]]
 ];
 
 private _result = [];
@@ -462,6 +464,36 @@ for "_j" from 1 to (count _roadpoints) do {
         };
     };
 
+    // Static weapons beside the roadblock, one each side of the road, facing out along it either way (#1194).
+    // The faction's own guns (no drones or mortars), else its side's standard HMG. The guards garrison 30 m
+    // round the roadblock and man any static weapon in that, so nothing else is needed to crew them.
+    if (_staticWeapons > 0) then {
+        private _guns = ([0, _fac, "StaticWeapon"] call ALiVE_fnc_findVehicleType) select {
+            getNumber (configFile >> "CfgVehicles" >> _x >> "isUav") != 1 && {getNumber (configFile >> "CfgVehicles" >> _x >> "artilleryScanner") != 1}
+        };
+        if (_guns isEqualTo []) then {
+            _guns = [switch (_fac call ALiVE_fnc_factionSide) do { case west: {"B_HMG_01_high_F"}; case resistance: {"I_HMG_01_high_F"}; default {"O_HMG_01_high_F"} }];
+        };
+        private _reach = 6 + (([_spawnedComp] call ALiVE_fnc_getCompositionRadius) min 12) * 0.5;
+        // after the composition is up (it is spawned above), so the guns are not set inside its objects
+        [_guns, _staticWeapons min 2, _spawnedSafePos, _spawnedSafeDir, _reach, _fac] spawn {
+            params ["_guns", "_count", "_centre", "_roadDir", "_reach", "_fac"];
+            sleep 3;
+            for "_i" from 0 to (_count - 1) do {
+                private _cls = selectRandom _guns;
+                private _side = [90, -90] select _i;
+                private _face = (_roadDir + ([0, 180] select _i)) mod 360;
+                private _p = _centre getPos [_reach, _roadDir + _side];
+                private _spot = [_cls, _p, 12, "auto", _face] call ALiVE_fnc_findVehicleSpawnPosition;
+                if (count _spot >= 2) then { _p = _spot select 0 };
+                private _gun = createVehicle [_cls, _p, [], 0, "NONE"];
+                _gun setDir _face;
+                _gun setVectorUp (surfaceNormal (getPosATL _gun));
+                ["CMP createRoadblock [%1] - static weapon %2 at %3, facing %4", _fac, _cls, mapGridPosition _gun, round _face] call ALiVE_fnc_dump;
+            };
+        };
+    };
+
     // Spawn static virtual group if Profile System is loaded and get them to defend
     if !(isnil "ALiVE_ProfileHandler") then {
         // The roadblock's objects, so its guards can find its own posts each time they spawn: its middle, how far
@@ -521,7 +553,7 @@ for "_j" from 1 to (count _roadpoints) do {
     } else {
         // Passed in: a spawn does not inherit the scope it was started from, and without it
         // these guards patrolled at fifty whatever the module said.
-        [_vehicle, _spawnedSafePos, _fac, _guardPatrolPercentage] spawn {
+        [_vehicle, _spawnedSafePos, _fac, _guardPatrolPercentage, _staticWeapons] spawn {
             private["_roadpos","_fac","_vehicle","_side","_blockers","_guardPatrolPercentage"];
 
             _vehicle = _this select 0;
@@ -537,7 +569,8 @@ for "_j" from 1 to (count _roadpoints) do {
                 _blockers addVehicle _vehicle;
             };
 
-            sleep 1;
+            // with static weapons, until they are set up (3 s after the roadblock), so the guards man them
+            sleep ([1, 4] select ((_this select 4) > 0));
 
             ["ALIVE_fnc_createRoadBlock [%1] - Calling ALIVE_fnc_groupGarrison", _fac] call ALiVE_fnc_dump;
 
