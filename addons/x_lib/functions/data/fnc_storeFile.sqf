@@ -72,6 +72,14 @@ private _fnc_later = {
     _later
 };
 
+// a stamp as text for the RPT: 2026-12-07 07:50:46 UTC, or "none"
+private _fnc_stampText = {
+    params ["_s"];
+    if !(_s isEqualType [] && {count _s >= 6}) exitWith { "none" };
+    format ["%1-%2-%3 %4:%5:%6 UTC", _s select 0, [_s select 1, 2] call CBA_fnc_formatNumber, [_s select 2, 2] call CBA_fnc_formatNumber,
+        [_s select 3, 2] call CBA_fnc_formatNumber, [_s select 4, 2] call CBA_fnc_formatNumber, [_s select 5, 2] call CBA_fnc_formatNumber]
+};
+
 private _result = nil;
 
 switch (_op) do {
@@ -80,8 +88,34 @@ switch (_op) do {
         private _shared = profileNamespace getVariable _key;
         if (!isNil "_shared" && {!([_shared] call ALiVE_fnc_isHash)}) then { _shared = nil };
         private _own = nil;
+        private _why = "";
         if (_useMission) then {
+            // Once a session, what the mission's own save file came back with: each saved name and when it was
+            // written. A save that is written but not read back (#1193) shows here as names missing, or older than
+            // the last save in the previous session's RPT.
+            if (isNil "ALiVE_storeFile_toldFile") then {
+                ALiVE_storeFile_toldFile = true;
+                private _stamps = (allVariables missionProfileNamespace) select { (count _x > 8) && {(_x select [count _x - 8]) == "|written"} };
+                ALiVE_storeFile_fileHasSaves = (count _stamps > 0) || {missionProfileNamespace getVariable [WORKS, false]};
+                ["[ALiVE Data] The mission's own save file (loaded %1, now %6) holds %2 saved name(s)%3; Wipe ALL count %4, known to work here %5",
+                    isMissionProfileNamespaceLoaded, count _stamps,
+                    (_stamps apply { format [" %1 written %2", _x select [0, count _x - 8], [missionProfileNamespace getVariable [_x, []]] call _fnc_stampText] }) joinString ";",
+                    profileNamespace getVariable [WIPE_COUNT, 0], missionProfileNamespace getVariable [WORKS, false], [systemTimeUTC] call _fnc_stampText] call ALiVE_fnc_dump;
+            };
             _own = missionProfileNamespace getVariable _key;
+            // why the own file gives nothing, said below when the file holds other saves
+            _why = switch (true) do {
+                case (isNil "_own"): {
+                    format ["not in the mission's own save file (its written time there %1, wipe mark %2)",
+                        [missionProfileNamespace getVariable [STAMP(_key), []]] call _fnc_stampText, missionProfileNamespace getVariable [WIPED(_key), "none"]]
+                };
+                case !([_own] call ALiVE_fnc_isHash): { format ["in the mission's own save file but not a store (%1)", typeName _own] };
+                case ((missionProfileNamespace getVariable [WIPED(_key), 0]) < (profileNamespace getVariable [WIPE_COUNT, 0])): {
+                    format ["in the mission's own save file but from before a Wipe ALL (wipe mark %1, count now %2)",
+                        missionProfileNamespace getVariable [WIPED(_key), 0], profileNamespace getVariable [WIPE_COUNT, 0]]
+                };
+                default { "" };
+            };
             // a Wipe ALL since it was written wiped it too
             if (!isNil "_own" && {!([_own] call ALiVE_fnc_isHash) || {(missionProfileNamespace getVariable [WIPED(_key), 0]) < (profileNamespace getVariable [WIPE_COUNT, 0])}}) then { _own = nil };
         };
@@ -108,11 +142,16 @@ switch (_op) do {
         if !(_key in _told) then {
             _told set [_key, true];
             missionNamespace setVariable ["ALiVE_storeFile_told", _told];
-            // A first start has nothing saved for every part (17 lines on a small mission): only the first is logged
+            // A first start has nothing saved for every part (17 lines on a small mission): only the first is logged.
+            // When the own file holds other saves, each part it lacks is said, with why (#1193).
             if (isNil "_result") then {
-                if (isNil "ALiVE_storeFile_toldEmpty") then {
-                    ALiVE_storeFile_toldEmpty = true;
-                    ["[ALiVE Data] Saved data %1 loaded from %2 (other parts with nothing saved yet are not listed)", _key, _from] call ALiVE_fnc_dump;
+                if ((missionNamespace getVariable ["ALiVE_storeFile_fileHasSaves", false]) && {_why != ""}) then {
+                    ["[ALiVE Data] Saved data %1 loaded from nothing: %2, and none in the shared profile file", _key, _why] call ALiVE_fnc_dump;
+                } else {
+                    if (isNil "ALiVE_storeFile_toldEmpty") then {
+                        ALiVE_storeFile_toldEmpty = true;
+                        ["[ALiVE Data] Saved data %1 loaded from %2 (other parts with nothing saved yet are not listed)", _key, _from] call ALiVE_fnc_dump;
+                    };
                 };
             } else {
                 ["[ALiVE Data] Saved data %1 loaded from %2", _key, _from] call ALiVE_fnc_dump;
@@ -224,7 +263,7 @@ switch (_op) do {
                 private _flushLog = missionNamespace getVariable ["ALiVE_storeFile_flushBy", createHashMap];
                 (_flushLog getOrDefault [_by, [-1e9, 0]]) params ["_loggedAt", "_quiet"];
                 if ((diag_tickTime - _loggedAt) >= 60) then {
-                    ["[ALiVE Data] The mission's save file was written outside an autosave, asked for by %1%2", [_by, "an unnamed script"] select (_by == ""), ["", format [" (%1 more since the last line)", _quiet]] select (_quiet > 0)] call ALiVE_fnc_dump;
+                    ["[ALiVE Data] The mission's save file was written outside an autosave, asked for by %1%2 (at %3, written %4)", [_by, "an unnamed script"] select (_by == ""), ["", format [" (%1 more since the last line)", _quiet]] select (_quiet > 0), [systemTimeUTC] call _fnc_stampText, _ok] call ALiVE_fnc_dump;
                     _flushLog set [_by, [diag_tickTime, 0]];
                 } else {
                     _flushLog set [_by, [_loggedAt, _quiet + 1]];
