@@ -5488,7 +5488,7 @@ switch(_operation) do {
             _turretData = [_vehicleTurrets,_x] call ALiVE_fnc_hashGet;
 
             _newCrew = [_crewBySlot,_x, "noChange"] call ALiVE_fnc_hashGet; // default cannot be "" as this represents empty slot
-            _oldCrew = _turretData select 0;
+            _oldCrew = _turretData select 2; // [config name, turret name, crew class]: the crew is the third
 
             if (_newCrew != "noChange" && {_newCrew != _oldCrew}) then {
                 _turretData set [2,_newCrew];
