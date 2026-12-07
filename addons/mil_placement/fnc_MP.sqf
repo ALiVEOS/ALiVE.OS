@@ -1160,7 +1160,7 @@ switch(_operation) do {
                     {
                         private _candidatePos = _x;
 
-                        private _tooClose = ((_campSpacingCenters findIf {_x distance _candidatePos < _randomCampsMil}) > -1) || {[_candidatePos] call _fnc_nearObjective};
+                        private _tooClose = ((_campSpacingCenters findIf {_x distance2D _candidatePos < _randomCampsMil}) > -1) || {[_candidatePos] call _fnc_nearObjective};
                         private _campCenter = [];
                         if (!_tooClose) then {
                             PROFILE_SCOPE(MPCAMPFLATAREA, "ALiVE MP camp generation: findFlatArea")
@@ -1177,7 +1177,7 @@ switch(_operation) do {
                             // The flat-area search can move the site up to 500 m, so the spacing is
                             // checked again where it ended up: two sites 476 m apart passed (#1190).
                             if (!_tooClose) then {
-                                _tooClose = ((_campSpacingCenters findIf {_x distance _campCenter < _randomCampsMil}) > -1) || {[_campCenter] call _fnc_nearObjective};
+                                _tooClose = ((_campSpacingCenters findIf {_x distance2D _campCenter < _randomCampsMil}) > -1) || {[_campCenter] call _fnc_nearObjective};
                             };
                         };
                         if (!_tooClose) then {
