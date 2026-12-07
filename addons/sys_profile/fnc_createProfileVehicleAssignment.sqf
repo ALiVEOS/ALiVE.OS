@@ -29,7 +29,15 @@ Jman
 
 params ["_profileEntity","_profileVehicle",["_append", false]];
 
-waituntil {!isnil "ALIVE_profileHandler"};
+// Waits only while the profile handler isn't there yet, and only where it may: Civilian Placement makes its town
+// guards unscheduled, where any waituntil throws even when its condition already holds.
+if (isNil "ALIVE_profileHandler") then {
+    if (!canSuspend) exitWith {
+        ["ALiVE Profiles - a vehicle could not be given to its group: the profile system isn't ready yet, and this call can't wait for it"] call ALiVE_fnc_dumpR;
+    };
+    waituntil {!isnil "ALIVE_profileHandler"};
+};
+if (isNil "ALIVE_profileHandler") exitWith {};
 
 // if arguments are objects
 // convert them to profiles

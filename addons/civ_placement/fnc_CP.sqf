@@ -621,23 +621,12 @@ switch(_operation) do {
 
             _clusters = DEFAULT_OBJECTIVES;
 
-            switch(_clusterType) do {
-                case "All": {
-                    _clusters = ALIVE_clustersCiv select 2;
-                    _clusters = [_clusters,_sizeFilter,_priorityFilter] call ALIVE_fnc_copyClusters;
-                    _clusters = [_clusters, _taor] call ALIVE_fnc_clustersInsideMarker;
-                    _clusters = [_clusters, _blacklist] call ALIVE_fnc_clustersOutsideMarker;
-                    {
-                        [_x, "debug", [_logic, "debug"] call MAINCLASS] call ALIVE_fnc_cluster;
-                    } forEach _clusters;
-                    [_logic, "objectives", _clusters] call MAINCLASS;
-                };
-                case "HQ": {
-                    if !(isnil "ALIVE_clustersCivHQ") then {
-                        if(_sizeFilter == 160) then {
-                            _sizeFilter = 0;
-                        };
-                        _clusters = ALIVE_clustersCivHQ select 2;
+            // The towns are copied and filtered in one go, unscheduled: run scheduled, this pure array work
+            // shares a few ms a frame with every other script and took 13 s on Takistan.
+            isNil {
+                switch(_clusterType) do {
+                    case "All": {
+                        _clusters = ALIVE_clustersCiv select 2;
                         _clusters = [_clusters,_sizeFilter,_priorityFilter] call ALIVE_fnc_copyClusters;
                         _clusters = [_clusters, _taor] call ALIVE_fnc_clustersInsideMarker;
                         _clusters = [_clusters, _blacklist] call ALIVE_fnc_clustersOutsideMarker;
@@ -646,101 +635,12 @@ switch(_operation) do {
                         } forEach _clusters;
                         [_logic, "objectives", _clusters] call MAINCLASS;
                     };
-                };
-                case "Power": {
-                    if !(isnil "ALIVE_clustersCivPower") then {
-                        if(_sizeFilter == 160) then {
-                            _sizeFilter = 0;
-                        };
-                        _clusters = ALIVE_clustersCivPower select 2;
-                        _clusters = [_clusters,_sizeFilter,_priorityFilter] call ALIVE_fnc_copyClusters;
-                        _clusters = [_clusters, _taor] call ALIVE_fnc_clustersInsideMarker;
-                        _clusters = [_clusters, _blacklist] call ALIVE_fnc_clustersOutsideMarker;
-                        {
-                            [_x, "debug", [_logic, "debug"] call MAINCLASS] call ALIVE_fnc_cluster;
-                        } forEach _clusters;
-                        [_logic, "objectives", _clusters] call MAINCLASS;
-                    };
-                };
-                case "Comms": {
-                    if !(isnil "ALIVE_clustersCivComms") then {
-                        if(_sizeFilter == 160) then {
-                            _sizeFilter = 0;
-                        };
-                        _clusters = ALIVE_clustersCivComms select 2;
-                        _clusters = [_clusters,_sizeFilter,_priorityFilter] call ALIVE_fnc_copyClusters;
-                        _clusters = [_clusters, _taor] call ALIVE_fnc_clustersInsideMarker;
-                        _clusters = [_clusters, _blacklist] call ALIVE_fnc_clustersOutsideMarker;
-                        {
-                            [_x, "debug", [_logic, "debug"] call MAINCLASS] call ALIVE_fnc_cluster;
-                        } forEach _clusters;
-                        [_logic, "objectives", _clusters] call MAINCLASS;
-                    };
-                };
-                case "Marine": {
-
-                    if(_sizeFilter == 160) then {
-                        _sizeFilter = 0;
-                    };
-                    if !(isnil "ALIVE_clustersCivMarine") then {
-                        _clusters = ALIVE_clustersCivMarine select 2;
-                        _clusters = [_clusters,_sizeFilter,_priorityFilter] call ALIVE_fnc_copyClusters;
-                        _clusters = [_clusters, _taor] call ALIVE_fnc_clustersInsideMarker;
-                        _clusters = [_clusters, _blacklist] call ALIVE_fnc_clustersOutsideMarker;
-                        {
-                            [_x, "debug", [_logic, "debug"] call MAINCLASS] call ALIVE_fnc_cluster;
-                        } forEach _clusters;
-                        [_logic, "objectives", _clusters] call MAINCLASS;
-                    };
-                };
-                case "Rail": {
-                    if(_sizeFilter == 160) then {
-                        _sizeFilter = 0;
-                    };
-                    if !(isnil "ALIVE_clustersCivRail") then {
-                        _clusters = ALIVE_clustersCivRail select 2;
-                        _clusters = [_clusters,_sizeFilter,_priorityFilter] call ALIVE_fnc_copyClusters;
-                        _clusters = [_clusters, _taor] call ALIVE_fnc_clustersInsideMarker;
-                        _clusters = [_clusters, _blacklist] call ALIVE_fnc_clustersOutsideMarker;
-                        {
-                            [_x, "debug", [_logic, "debug"] call MAINCLASS] call ALIVE_fnc_cluster;
-                        } forEach _clusters;
-                        [_logic, "objectives", _clusters] call MAINCLASS;
-                    };
-                };
-                case "Fuel": {
-                    if(_sizeFilter == 160) then {
-                        _sizeFilter = 0;
-                    };
-                    if !(isnil "ALIVE_clustersCivFuel") then {
-                        _clusters = ALIVE_clustersCivFuel select 2;
-                        _clusters = [_clusters,_sizeFilter,_priorityFilter] call ALIVE_fnc_copyClusters;
-                        _clusters = [_clusters, _taor] call ALIVE_fnc_clustersInsideMarker;
-                        _clusters = [_clusters, _blacklist] call ALIVE_fnc_clustersOutsideMarker;
-                        {
-                            [_x, "debug", [_logic, "debug"] call MAINCLASS] call ALIVE_fnc_cluster;
-                        } forEach _clusters;
-                        [_logic, "objectives", _clusters] call MAINCLASS;
-                    };
-                };
-                case "Construction": {
-                    if(_sizeFilter == 160) then {
-                        _sizeFilter = 0;
-                    };
-                    if !(isnil "ALIVE_clustersCivConstruction") then {
-                        _clusters = ALIVE_clustersCivConstruction select 2;
-                        _clusters = [_clusters,_sizeFilter,_priorityFilter] call ALIVE_fnc_copyClusters;
-                        _clusters = [_clusters, _taor] call ALIVE_fnc_clustersInsideMarker;
-                        _clusters = [_clusters, _blacklist] call ALIVE_fnc_clustersOutsideMarker;
-                        {
-                            [_x, "debug", [_logic, "debug"] call MAINCLASS] call ALIVE_fnc_cluster;
-                        } forEach _clusters;
-                        [_logic, "objectives", _clusters] call MAINCLASS;
-                    };
-                };
-                case "Settlement": {
-                    if !(isnil "ALIVE_clustersCivSettlement") then {
-                            _clusters = ALIVE_clustersCivSettlement select 2;
+                    case "HQ": {
+                        if !(isnil "ALIVE_clustersCivHQ") then {
+                            if(_sizeFilter == 160) then {
+                                _sizeFilter = 0;
+                            };
+                            _clusters = ALIVE_clustersCivHQ select 2;
                             _clusters = [_clusters,_sizeFilter,_priorityFilter] call ALIVE_fnc_copyClusters;
                             _clusters = [_clusters, _taor] call ALIVE_fnc_clustersInsideMarker;
                             _clusters = [_clusters, _blacklist] call ALIVE_fnc_clustersOutsideMarker;
@@ -749,6 +649,110 @@ switch(_operation) do {
                             } forEach _clusters;
                             [_logic, "objectives", _clusters] call MAINCLASS;
                         };
+                    };
+                    case "Power": {
+                        if !(isnil "ALIVE_clustersCivPower") then {
+                            if(_sizeFilter == 160) then {
+                                _sizeFilter = 0;
+                            };
+                            _clusters = ALIVE_clustersCivPower select 2;
+                            _clusters = [_clusters,_sizeFilter,_priorityFilter] call ALIVE_fnc_copyClusters;
+                            _clusters = [_clusters, _taor] call ALIVE_fnc_clustersInsideMarker;
+                            _clusters = [_clusters, _blacklist] call ALIVE_fnc_clustersOutsideMarker;
+                            {
+                                [_x, "debug", [_logic, "debug"] call MAINCLASS] call ALIVE_fnc_cluster;
+                            } forEach _clusters;
+                            [_logic, "objectives", _clusters] call MAINCLASS;
+                        };
+                    };
+                    case "Comms": {
+                        if !(isnil "ALIVE_clustersCivComms") then {
+                            if(_sizeFilter == 160) then {
+                                _sizeFilter = 0;
+                            };
+                            _clusters = ALIVE_clustersCivComms select 2;
+                            _clusters = [_clusters,_sizeFilter,_priorityFilter] call ALIVE_fnc_copyClusters;
+                            _clusters = [_clusters, _taor] call ALIVE_fnc_clustersInsideMarker;
+                            _clusters = [_clusters, _blacklist] call ALIVE_fnc_clustersOutsideMarker;
+                            {
+                                [_x, "debug", [_logic, "debug"] call MAINCLASS] call ALIVE_fnc_cluster;
+                            } forEach _clusters;
+                            [_logic, "objectives", _clusters] call MAINCLASS;
+                        };
+                    };
+                    case "Marine": {
+
+                        if(_sizeFilter == 160) then {
+                            _sizeFilter = 0;
+                        };
+                        if !(isnil "ALIVE_clustersCivMarine") then {
+                            _clusters = ALIVE_clustersCivMarine select 2;
+                            _clusters = [_clusters,_sizeFilter,_priorityFilter] call ALIVE_fnc_copyClusters;
+                            _clusters = [_clusters, _taor] call ALIVE_fnc_clustersInsideMarker;
+                            _clusters = [_clusters, _blacklist] call ALIVE_fnc_clustersOutsideMarker;
+                            {
+                                [_x, "debug", [_logic, "debug"] call MAINCLASS] call ALIVE_fnc_cluster;
+                            } forEach _clusters;
+                            [_logic, "objectives", _clusters] call MAINCLASS;
+                        };
+                    };
+                    case "Rail": {
+                        if(_sizeFilter == 160) then {
+                            _sizeFilter = 0;
+                        };
+                        if !(isnil "ALIVE_clustersCivRail") then {
+                            _clusters = ALIVE_clustersCivRail select 2;
+                            _clusters = [_clusters,_sizeFilter,_priorityFilter] call ALIVE_fnc_copyClusters;
+                            _clusters = [_clusters, _taor] call ALIVE_fnc_clustersInsideMarker;
+                            _clusters = [_clusters, _blacklist] call ALIVE_fnc_clustersOutsideMarker;
+                            {
+                                [_x, "debug", [_logic, "debug"] call MAINCLASS] call ALIVE_fnc_cluster;
+                            } forEach _clusters;
+                            [_logic, "objectives", _clusters] call MAINCLASS;
+                        };
+                    };
+                    case "Fuel": {
+                        if(_sizeFilter == 160) then {
+                            _sizeFilter = 0;
+                        };
+                        if !(isnil "ALIVE_clustersCivFuel") then {
+                            _clusters = ALIVE_clustersCivFuel select 2;
+                            _clusters = [_clusters,_sizeFilter,_priorityFilter] call ALIVE_fnc_copyClusters;
+                            _clusters = [_clusters, _taor] call ALIVE_fnc_clustersInsideMarker;
+                            _clusters = [_clusters, _blacklist] call ALIVE_fnc_clustersOutsideMarker;
+                            {
+                                [_x, "debug", [_logic, "debug"] call MAINCLASS] call ALIVE_fnc_cluster;
+                            } forEach _clusters;
+                            [_logic, "objectives", _clusters] call MAINCLASS;
+                        };
+                    };
+                    case "Construction": {
+                        if(_sizeFilter == 160) then {
+                            _sizeFilter = 0;
+                        };
+                        if !(isnil "ALIVE_clustersCivConstruction") then {
+                            _clusters = ALIVE_clustersCivConstruction select 2;
+                            _clusters = [_clusters,_sizeFilter,_priorityFilter] call ALIVE_fnc_copyClusters;
+                            _clusters = [_clusters, _taor] call ALIVE_fnc_clustersInsideMarker;
+                            _clusters = [_clusters, _blacklist] call ALIVE_fnc_clustersOutsideMarker;
+                            {
+                                [_x, "debug", [_logic, "debug"] call MAINCLASS] call ALIVE_fnc_cluster;
+                            } forEach _clusters;
+                            [_logic, "objectives", _clusters] call MAINCLASS;
+                        };
+                    };
+                    case "Settlement": {
+                        if !(isnil "ALIVE_clustersCivSettlement") then {
+                                _clusters = ALIVE_clustersCivSettlement select 2;
+                                _clusters = [_clusters,_sizeFilter,_priorityFilter] call ALIVE_fnc_copyClusters;
+                                _clusters = [_clusters, _taor] call ALIVE_fnc_clustersInsideMarker;
+                                _clusters = [_clusters, _blacklist] call ALIVE_fnc_clustersOutsideMarker;
+                                {
+                                    [_x, "debug", [_logic, "debug"] call MAINCLASS] call ALIVE_fnc_cluster;
+                                } forEach _clusters;
+                                [_logic, "objectives", _clusters] call MAINCLASS;
+                            };
+                    };
                 };
             };
 
@@ -1840,40 +1844,44 @@ switch(_operation) do {
                 [_x, "reserveModule", _logic] call ALiVE_fnc_hashSet;
                 [_x, "reserveModuleClass", MAINCLASS] call ALiVE_fnc_hashSet;
 
-                if(count _infantryGroups > 0 && _guardProbabilityCount > 0) then {
-                 for "_i" from 0 to _guardProbabilityCount -1 do {
+                // A town's guards are made in one go, unscheduled: scheduled, each group waited for its few ms
+                // a frame and the guards took 25 s of the start-up on Takistan. A few tens of ms a town.
+                isNil {
+                    if(count _infantryGroups > 0 && _guardProbabilityCount > 0) then {
+                     for "_i" from 0 to _guardProbabilityCount -1 do {
 
-                    _guardGroup = (selectRandom _infantryGroups);
-                    // Water-aware random pick - up to 10 retries before
-                    // falling back to _center. Prevents coastal civ
-                    // clusters from dropping infantry profiles in water.
-                    private _guardPos = _center;
-                    for "_try" from 1 to 10 do {
-                        private _candidate = [_center, _guardDistance] call CBA_fnc_RandPos;
-                        if (!surfaceIsWater _candidate) exitWith { _guardPos = _candidate };
-                    };
-                    _guards = [_guardGroup, _guardPos, random(360), true, _faction, false, false, "STEALTH", _onEachSpawn, _onEachSpawnOnce] call ALIVE_fnc_createProfilesFromGroupConfig;
-
-                    // DEBUG -------------------------------------------------------------------------------------
-                    if(_debug) then {
-                      ["CP [%1] - Placing Garrison Guards - %2 at %3, %4 m from the objective centre (guard radius %5, objective size %6)", _faction, _guardGroup, mapGridPosition _guardPos, round (_guardPos distance2D _center), round _guardRadius, round _size] call ALiVE_fnc_dump;
-                    };
-                    // DEBUG -------------------------------------------------------------------------------------
-
-                    // Garrison & Patrols instead of the static garrison.
-                    {
-                        if (([_x,"type"] call ALiVE_fnc_HashGet) == "entity") then {
-                          // The garrison searches the objective it was sent to hold, from that objective's
-                          // centre and sized to it, rather than a guard radius around wherever it was
-                          // scattered to within it. A cluster's size is the distance from its centre to its
-                          // farthest building, so a group scattered by that and told to look only a guard
-                          // radius around its own spot could stand beyond reach of every building the
-                          // objective has. The guard radius is still passed and remains the floor (#1016).
-                          [_x, "setActiveCommand", ["ALIVE_fnc_garrison","spawn",[_guardRadius,"true",_center,"",_guardProbabilityCount, _guardPatrolPercentage, _garrisonPatrolBehaviour, _garrisonPatrolSpeed, _preferredGarrisonPositions, true, _size]]] call ALIVE_fnc_profileEntity;
+                        _guardGroup = (selectRandom _infantryGroups);
+                        // Water-aware random pick - up to 10 retries before
+                        // falling back to _center. Prevents coastal civ
+                        // clusters from dropping infantry profiles in water.
+                        private _guardPos = _center;
+                        for "_try" from 1 to 10 do {
+                            private _candidate = [_center, _guardDistance] call CBA_fnc_RandPos;
+                            if (!surfaceIsWater _candidate) exitWith { _guardPos = _candidate };
                         };
-                    } forEach _guards;
-                    _countProfiles = _countProfiles + count _guards;
-                 };
+                        _guards = [_guardGroup, _guardPos, random(360), true, _faction, false, false, "STEALTH", _onEachSpawn, _onEachSpawnOnce] call ALIVE_fnc_createProfilesFromGroupConfig;
+
+                        // DEBUG -------------------------------------------------------------------------------------
+                        if(_debug) then {
+                          ["CP [%1] - Placing Garrison Guards - %2 at %3, %4 m from the objective centre (guard radius %5, objective size %6)", _faction, _guardGroup, mapGridPosition _guardPos, round (_guardPos distance2D _center), round _guardRadius, round _size] call ALiVE_fnc_dump;
+                        };
+                        // DEBUG -------------------------------------------------------------------------------------
+
+                        // Garrison & Patrols instead of the static garrison.
+                        {
+                            if (([_x,"type"] call ALiVE_fnc_HashGet) == "entity") then {
+                              // The garrison searches the objective it was sent to hold, from that objective's
+                              // centre and sized to it, rather than a guard radius around wherever it was
+                              // scattered to within it. A cluster's size is the distance from its centre to its
+                              // farthest building, so a group scattered by that and told to look only a guard
+                              // radius around its own spot could stand beyond reach of every building the
+                              // objective has. The guard radius is still passed and remains the floor (#1016).
+                              [_x, "setActiveCommand", ["ALIVE_fnc_garrison","spawn",[_guardRadius,"true",_center,"",_guardProbabilityCount, _guardPatrolPercentage, _garrisonPatrolBehaviour, _garrisonPatrolSpeed, _preferredGarrisonPositions, true, _size]]] call ALIVE_fnc_profileEntity;
+                            };
+                        } forEach _guards;
+                        _countProfiles = _countProfiles + count _guards;
+                     };
+                    };
                 };
 
 
