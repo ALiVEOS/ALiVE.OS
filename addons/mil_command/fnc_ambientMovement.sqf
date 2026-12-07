@@ -257,6 +257,10 @@ if (count _waypoints == 0 && {!_parkedAir} && {([_profile,"pendingWaypointPaths"
             } forEach _routePositions;
         };
 
+        // A short wander, such as the ten metres a roadblock guard is given round their post, pauses at each
+        // point. Without it the points a few metres apart were reached in seconds and the group was handed a
+        // new waypoint every eight seconds or so, which players saw as a guard group that never settled.
+        private _pause = if (_radius <= 50) then {[30,60,90]} else {[]};
         {
             private _previousIndex = if (_forEachIndex == 0) then {_routeCount - 1} else {_forEachIndex - 1};
             private _nextIndex = if (_forEachIndex == (_routeCount - 1)) then {0} else {_forEachIndex + 1};
@@ -265,7 +269,7 @@ if (count _waypoints == 0 && {!_parkedAir} && {([_profile,"pendingWaypointPaths"
             // prevents a CYCLE route from completing two waypoints at once.
             private _completionRadius = 50 min (_shortestLeg * 0.45);
             private _type = if (_forEachIndex == (_routeCount - 1)) then {"CYCLE"} else {"MOVE"};
-            private _profileWaypoint = [_x,20,_type,_speed,_completionRadius,[],_formation,"NO CHANGE",_behaviour] call ALIVE_fnc_createProfileWaypoint;
+            private _profileWaypoint = [_x,20,_type,_speed,_completionRadius,_pause,_formation,"NO CHANGE",_behaviour] call ALIVE_fnc_createProfileWaypoint;
             [_profileWaypoint,"statements",["true","_disableSimulation = true;"]] call ALIVE_fnc_hashSet;
             if (_direct) then {
                 // A ready job is placed as it stands, without asking the pathfinder for a route.
