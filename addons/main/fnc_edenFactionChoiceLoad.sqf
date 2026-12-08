@@ -254,15 +254,21 @@ if (isClass _registry) then {
 // ALiVE_fnc_isArtillery verdict on the survivors - the spotter guard in
 // there keeps observation vehicles from qualifying a faction.
 // ------------------------------------------------------------------------
+// kept for the Eden session: the same for every artillery faction list, and it cost 0.2 s each time
 private _artilleryFactions = createHashMap;
 if (_artilleryOnly) then {
-    private _candidates = "getNumber (_x >> 'scope') == 2 && getNumber (_x >> 'artilleryScanner') > 0" configClasses (configFile >> "CfgVehicles");
-    {
-        private _fac = toLower getText (_x >> "faction");
-        if (_fac != "" && {!(_fac in _artilleryFactions)} && {[configName _x] call ALIVE_fnc_isArtillery}) then {
-            _artilleryFactions set [_fac, true];
-        };
-    } forEach _candidates;
+    _artilleryFactions = uiNamespace getVariable "ALiVE_eden_artilleryFactions";
+    if (isNil "_artilleryFactions") then {
+        _artilleryFactions = createHashMap;
+        private _candidates = "getNumber (_x >> 'scope') == 2 && getNumber (_x >> 'artilleryScanner') > 0" configClasses (configFile >> "CfgVehicles");
+        {
+            private _fac = toLower getText (_x >> "faction");
+            if (_fac != "" && {!(_fac in _artilleryFactions)} && {[configName _x] call ALIVE_fnc_isArtillery}) then {
+                _artilleryFactions set [_fac, true];
+            };
+        } forEach _candidates;
+        uiNamespace setVariable ["ALiVE_eden_artilleryFactions", _artilleryFactions];
+    };
 };
 
 private _seen = createHashMap; // lowercase classname -> true, for dedup
@@ -348,12 +354,15 @@ private _configPaths = [
                             // Inferability check: does the faction have any
                             // CfgVehicles Man-class units? If yes, runtime
                             // inference will produce a redirect mapping.
-                            private _vehicles = "true" configClasses (configFile >> "CfgVehicles");
-                            private _factionTagLower = toLower _cn;
-                            (_vehicles findIf {
-                                (toLower (getText (_x >> "faction"))) == _factionTagLower &&
-                                {(configName _x) isKindOf "Man"}
-                            }) >= 0
+// the factions that have soldiers, from one pass over CfgVehicles kept for the Eden session: this scan ran
+                            // once per faction with no groups, on every faction list, each time a panel opened
+                            private _manFactions = uiNamespace getVariable "ALiVE_eden_manFactions";
+                            if (isNil "_manFactions") then {
+                                _manFactions = createHashMap;
+                                { _manFactions set [toLower getText (_x >> "faction"), true] } forEach ("isClass _x && {(configName _x) isKindOf 'Man'}" configClasses (configFile >> "CfgVehicles"));
+                                uiNamespace setVariable ["ALiVE_eden_manFactions", _manFactions];
+                            };
+                            (toLower _cn) in _manFactions
                         };
                     };
                     };

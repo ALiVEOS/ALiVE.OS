@@ -259,11 +259,14 @@ private _configPaths = [missionConfigFile >> "CfgFactionClasses", configFile >> 
                         private _groupsEntry = configFile >> "CfgGroups" >> _sideName >> _cn;
                         if (isClass _groupsEntry && {count _groupsEntry > 0}) then { true }
                         else {
-                            private _vehicles = "true" configClasses (configFile >> "CfgVehicles");
-                            (_vehicles findIf {
-                                (toLower (getText (_x >> "faction"))) == _cnLower &&
-                                {(configName _x) isKindOf "Man"}
-                            }) >= 0
+                            // the factions that have soldiers, one CfgVehicles pass kept for the Eden session
+                            private _manFactions = uiNamespace getVariable "ALiVE_eden_manFactions";
+                            if (isNil "_manFactions") then {
+                                _manFactions = createHashMap;
+                                { _manFactions set [toLower getText (_x >> "faction"), true] } forEach ("isClass _x && {(configName _x) isKindOf 'Man'}" configClasses (configFile >> "CfgVehicles"));
+                                uiNamespace setVariable ["ALiVE_eden_manFactions", _manFactions];
+                            };
+                            _cnLower in _manFactions
                         };
                     };
                     if (_usable) then {

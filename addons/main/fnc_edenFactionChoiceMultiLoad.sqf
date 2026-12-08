@@ -426,11 +426,15 @@ private _configPaths = [
                             // Inferability check (Phase 3c.1): does the faction
                             // have any CfgVehicles Man-class units? If yes,
                             // runtime inference will produce a redirect mapping.
-                            private _vehicles = "true" configClasses (configFile >> "CfgVehicles");
-                            (_vehicles findIf {
-                                (toLower (getText (_x >> "faction"))) == _cnLower &&
-                                {(configName _x) isKindOf "Man"}
-                            }) >= 0
+// the factions that have soldiers, from one pass over CfgVehicles kept for the Eden session: this scan ran
+                            // once per faction with no groups, on every faction list, each time a panel opened
+                            private _manFactions = uiNamespace getVariable "ALiVE_eden_manFactions";
+                            if (isNil "_manFactions") then {
+                                _manFactions = createHashMap;
+                                { _manFactions set [toLower getText (_x >> "faction"), true] } forEach ("isClass _x && {(configName _x) isKindOf 'Man'}" configClasses (configFile >> "CfgVehicles"));
+                                uiNamespace setVariable ["ALiVE_eden_manFactions", _manFactions];
+                            };
+                            _cnLower in _manFactions
                         };
                     };
                     if (_usable) then {
