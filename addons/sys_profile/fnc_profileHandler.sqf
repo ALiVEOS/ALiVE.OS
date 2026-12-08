@@ -1437,6 +1437,17 @@ switch(_operation) do {
                     } else {
                         if ("aceCargo" in (_exportProfile select 1)) then { [_exportProfile, "aceCargo"] call ALIVE_fnc_hashRem };
                     };
+                    // its inventory (#1202), read live in the same way; only once players have changed it
+                    private _saveInventory = [_profile, "inventory", ""] call ALIVE_fnc_hashGet;
+                    if (_isLive) then {
+                        private _now = [getWeaponCargo _liveVehicle, getMagazineCargo _liveVehicle, getItemCargo _liveVehicle, getBackpackCargo _liveVehicle];
+                        if (_saveInventory isEqualType [] || {(_liveVehicle getVariable ["ALiVE_profileInventoryPrint", hashValue _now]) != hashValue _now}) then { _saveInventory = _now };
+                    };
+                    if (_saveInventory isEqualType []) then {
+                        [_exportProfile, "inventory", _saveInventory] call ALIVE_fnc_hashSet;
+                    } else {
+                        if ("inventory" in (_exportProfile select 1)) then { [_exportProfile, "inventory"] call ALIVE_fnc_hashRem };
+                    };
 
                 };
 
@@ -1916,6 +1927,11 @@ switch(_operation) do {
                             };
                         };
                     } forEach ["damage", "ammo", "cargo", "slingload", "slung"];
+                    // its inventory (#1202), put back into it when it spawns
+                    if ("inventory" in (_profile select 1)) then {
+                        private _importInventory = [_profile, "inventory"] call ALIVE_fnc_hashGet;
+                        if (_importInventory isEqualType [] && {count _importInventory == 4}) then { [_profileVehicle, "inventory", _importInventory] call ALIVE_fnc_hashSet };
+                    };
                     // its ACE cargo (#1186), put back into it when it spawns
                     if ("aceCargo" in (_profile select 1)) then {
                         private _importAceCargo = [_profile, "aceCargo"] call ALIVE_fnc_hashGet;

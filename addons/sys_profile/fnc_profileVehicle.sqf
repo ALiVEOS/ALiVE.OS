@@ -968,6 +968,26 @@ switch (_operation) do {
                 [objNull, "aceCargoWrite", [_vehicle, _aceCargo]] call ALiVE_fnc_logistics;
             };
 
+            // The weapons, magazines, items and backpacks in its inventory when it last despawned or was saved
+            // (#1202). A profiled vehicle got its class's inventory back every time it spawned, so what players
+            // had put in it or taken out was lost when they left the area and at every restart. With none
+            // saved it keeps what it comes with, and that is noted so only a changed inventory is kept.
+            private _inventory = [_logic, "inventory", ""] call ALIVE_fnc_hashGet;
+            if (_inventory isEqualType [] && {count _inventory == 4}) then {
+                clearWeaponCargoGlobal _vehicle; clearMagazineCargoGlobal _vehicle; clearItemCargoGlobal _vehicle; clearBackpackCargoGlobal _vehicle;
+                {
+                    private _add = _x;
+                    (_inventory select _forEachIndex) params [["_types", []], ["_counts", []]];
+                    { if (_x isEqualType "" && {(_counts param [_forEachIndex, 0]) isEqualType 0}) then { [_vehicle, _x, _counts select _forEachIndex] call _add } } forEach _types;
+                } forEach [
+                    { params ["_v", "_t", "_n"]; _v addWeaponCargoGlobal [_t, _n] },
+                    { params ["_v", "_t", "_n"]; _v addMagazineCargoGlobal [_t, _n] },
+                    { params ["_v", "_t", "_n"]; _v addItemCargoGlobal [_t, _n] },
+                    { params ["_v", "_t", "_n"]; _v addBackpackCargoGlobal [_t, _n] }
+                ];
+            };
+            _vehicle setVariable ["ALiVE_profileInventoryPrint", hashValue [getWeaponCargo _vehicle, getMagazineCargo _vehicle, getItemCargo _vehicle, getBackpackCargo _vehicle]];
+
             // Profile is being slung by another profile
             If (_debug) then {
                 ["VEHICLE %3 slingload: %1 slung: %2", _slingload, _slung, _profileID] call ALiVE_fnc_dump;
@@ -1499,6 +1519,12 @@ switch (_operation) do {
                     ["needReload", needReload _vehicle],
                     ["vehicle", objNull]
                 ]] call ALIVE_fnc_hashSetMany;
+
+                // its inventory, when players changed it or one was kept before (#1202): it comes back when it next spawns
+                private _inventoryNow = [getWeaponCargo _vehicle, getMagazineCargo _vehicle, getItemCargo _vehicle, getBackpackCargo _vehicle];
+                if ("inventory" in (_logic select 1) || {(_vehicle getVariable ["ALiVE_profileInventoryPrint", hashValue _inventoryNow]) != hashValue _inventoryNow}) then {
+                    [_logic, "inventory", _inventoryNow] call ALIVE_fnc_hashSet;
+                };
 
                 private _cargo = _logic select 2 select 27;
                 if (count _cargo > 0) then {
