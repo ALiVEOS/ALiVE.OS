@@ -1413,7 +1413,8 @@ class FSM
                          "        _infantry = (_reinforce select 0) min 8;" \n
                          "        _motorized = (_reinforce select 1) min 5;" \n
                          "        _mechanized = (_reinforce select 2) min 10;" \n
-                         "        _armoured = ((_reinforce select 3) + (_reinforce select 6) + (_reinforce select 7)) min 10;" \n
+                         "        // artillery and AA aren't brought by logistics, and were asked for as armour (#1202)" \n
+                         "        _armoured = (_reinforce select 3) min 10;" \n
                          "        _air = (_reinforce select 4) min 5;" \n
                          "        " \n
                          "        _position = [_base,""center""] call ALiVE_fnc_HashGet;" \n
@@ -1482,9 +1483,9 @@ class FSM
                          "                (_reinforce select 0) min 10," \n
                          "                (_reinforce select 1) min 10," \n
                          "                (_reinforce select 2) min 10," \n
-                         "                ((_reinforce select 3) + (_reinforce select 6) + (_reinforce select 7)) min 10," \n
+                         "                (_reinforce select 3) min 10," \n
                          "                (_reinforce select 4) min 10," \n
-                         "                (_reinforce select 5) min 10" \n
+                         "                0 // helicopters are ATO's; this slot was given the boats short (#1202)" \n
                          "            ];" \n
                          "" \n
                          "            // a need for aircraft alone is left to ATO (air is zeroed above), and asked for nothing here" \n
@@ -1619,10 +1620,25 @@ class FSM
                          "    };" \n
                          "      " \n
                          "    if ((_currentCount / _startCount) < _reinforcementRatio) then {" \n
-                         "        _reinforce = +_diff;" \n
+                         "        // Asked for by the total shortfall of what Military Logistics can bring (infantry, motorised, mechanised," \n
+                         "        // armour), spread over the types that are short: a surplus of one type counts against another. Each type's" \n
+                         "        // gap was asked for on its own, so a side over strength in infantry kept asking for trucks, and lost" \n
+                         "        // artillery and AA (which logistics can't bring) were asked for as armour, for ever (#1202)." \n
+                         "        private _short = 0;" \n
+                         "        for ""_i"" from 0 to 3 do { _short = _short + (_startForcesStrength select _i) - (_currentForceStrength select _i) };" \n
+                         "        if (_short > 0) then {" \n
+                         "            private _gaps = [0,1,2,3] apply { ((_startForcesStrength select _x) - (_currentForceStrength select _x)) max 0 };" \n
+                         "            private _gapSum = 0; { _gapSum = _gapSum + _x } forEach _gaps;" \n
+                         "            private _want = _short min _gapSum;" \n
+                         "            private _ask = _gaps apply { floor (_x * _want / _gapSum) };" \n
+                         "            private _left = _want; { _left = _left - _x } forEach _ask;" \n
+                         "            { if (_left > 0 && {(_ask select _x) < (_gaps select _x)}) then { _ask set [_x, (_ask select _x) + 1]; _left = _left - 1 } } forEach ([[0,1,2,3], [], { _gaps select _x }, ""DESCEND""] call BIS_fnc_sortBy);" \n
+                         "            _reinforce = _ask + [0,0,0,0];" \n
+                         "        };" \n
+                         "        if (_debug) then { [""OPCOM %1 total shortfall of what logistics can bring: %2, asking for %3"", _side, _short, if (isNil ""_reinforce"") then {""nothing""} else {_reinforce}] call ALiVE_fnc_dumpR };" \n
                          "        // Reinforcements Match the Enemy: half the request follows the enemy its units have seen; a request" \n
                          "        // that comes back empty (nothing short of the starting strength) is not sent" \n
-                         "        if ([_OPCOM_HANDLER,""reinforceMatchEnemy"",false] call ALiVE_fnc_HashGet) then {" \n
+                         "        if (!isNil ""_reinforce"" && {[_OPCOM_HANDLER,""reinforceMatchEnemy"",false] call ALiVE_fnc_HashGet}) then {" \n
                          "            _reinforce = [_OPCOM_HANDLER,""matchEnemyReinforce"",[_reinforce,_startCount,_currentCount]] call ALiVE_fnc_OPCOM;" \n
                          "            if (((_reinforce select 0) + (_reinforce select 1) + (_reinforce select 2) + (_reinforce select 3)) == 0) then {_reinforce = nil};" \n
                          "        };" \n

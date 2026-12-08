@@ -6751,6 +6751,10 @@ switch (_operation) do {
         private _inf = [];
         private _mot = [];
         private _AAA = [];
+        // groups the scan leaves out of the infantry, and why, for the strength line below (#1202)
+        private _skipVehicle = 0;
+        private _skipStationary = 0;
+        private _dropGarrison = 0;
         private _arm = [];
         private _air = [];
         private _sea = [];
@@ -6932,6 +6936,11 @@ switch (_operation) do {
                             {!(!isNil "ALIVE_profileStationary" && {[ALIVE_profileStationary, _x, false] call ALIVE_fnc_hashGet})} // not a held roadblock / stationary garrison
                             ) then {
                             _inf pushback _x;
+                            if ((([_profile,"activeCommands",[]] call ALIVE_fnc_hashGet) findIf { (_x param [0, ""]) == "ALIVE_fnc_managedGarrison" }) > -1) then { _dropGarrison = _dropGarrison + 1 };
+                        } else {
+                            if !([_profile,"isPlayer",false] call ALIVE_fnc_hashGet) then {
+                                if (count _assignments > 0) then { _skipVehicle = _skipVehicle + 1 } else { _skipStationary = _skipStationary + 1 };
+                            };
                         };
                     };
                 };
@@ -6971,6 +6980,17 @@ switch (_operation) do {
             [_logic,"startForceStrengthBase", +_start] call ALiVE_fnc_HashSet
         };
         _currentForceStrength = [_logic,"currentForceStrength",_count] call ALiVE_fnc_HashSet;
+
+        // One line a scan: what the commander counts against what it started with, and the groups it doesn't
+        // count. A side that kept asking for reinforcements with ~150 squads idle at one drop point (#1202)
+        // left nothing in the RPT to say whether those squads were counted.
+        private _startNow = [_logic,"startForceStrength",[]] call ALiVE_fnc_HashGet;
+        private _startSum = 0; { _startSum = _startSum + _x } forEach _startNow;
+        private _countSum = 0; { _countSum = _countSum + _x } forEach _count;
+        ["ALiVE OPCOM %1 strength: start %2 %3, now %4 %5, ratio %6. Groups not counted as infantry: %7 listed in a vehicle (counted with it when they drive it), %8 held stationary. Infantry with a garrison order: %9",
+            [_logic,"side",""] call ALiVE_fnc_HashGet, _startSum, _startNow, _countSum, _count,
+            if (_startSum > 0) then { (_countSum / _startSum) toFixed 2 } else { "-" },
+            _skipVehicle, _skipStationary, _dropGarrison] call ALiVE_fnc_dump;
 
         _result = [_inf,_mot,_mech,_arm,_air,_sea,_arty,_AAA];
     };

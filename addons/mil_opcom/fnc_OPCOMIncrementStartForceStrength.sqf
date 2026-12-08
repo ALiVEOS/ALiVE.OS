@@ -85,6 +85,18 @@ switch _type do {
 	if (_sideTarget == _side) then { 
 		_instance =  [_x,"startForceStrength"] call ALiVE_fnc_HashGet;
 		_currentVal = _instance select _typeNum;
+		// No more than twice the commander's original strength in all: Inc. Force Strength adds to it on every
+		// capture with no end, and a commander that never got back to its raised strength asked for reinforcements
+		// for ever while the ones it had stood idle (#1202). Its original is kept with it (startForceStrengthBase).
+		private _base = [_x, "startForceStrengthBase", []] call ALiVE_fnc_HashGet;
+		if !(_base isEqualType [] && {count _base == 8}) then { _base = +_instance; [_x, "startForceStrengthBase", _base] call ALiVE_fnc_HashSet };
+		private _baseSum = 0; { _baseSum = _baseSum + _x } forEach _base;
+		private _nowSum = 0; { _nowSum = _nowSum + _x } forEach _instance;
+		private _room = ((2 * _baseSum) - _nowSum) max 0;
+		if (_incrementAmount > _room) then {
+		    ["ALiVE OPCOM %1: starting strength held at %2, twice its original %3; %4 %5 not added", _side, 2 * _baseSum, _baseSum, _incrementAmount - _room, _type] call ALIVE_fnc_dump;
+		    _incrementAmount = _room;
+		};
 		_instance set [_typeNum, (_instance select _typeNum) + _incrementAmount];
     _result = [_x,"startForceStrength"] call ALiVE_fnc_HashGet;  
     _newVal = _result select _typeNum;  
