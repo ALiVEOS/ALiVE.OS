@@ -73,6 +73,15 @@ private _taken = [_state, QGVAR(TAKEN), false] call ALiVE_fnc_HashGet;
 if (_taken isEqualType "") then { _taken = (toLower _taken) in ["true", "1"] };
 if (_taken isEqualTo true) then { _object setVariable ["ALiVE_CS_takenByPlayers", true, true] };
 
+// The sides it has had (#1202): first, last AI crew, last crew. An empty vehicle reads civilian, so without them one
+// taken from the AI lost who it came from at every load (Logistics Hub Trade In and the War Room read them)
+private _sides = [_state, QGVAR(SIDES), []] call ALiVE_fnc_HashGet;
+if (_sides isEqualType [] && {count _sides == 3}) then {
+    {
+        if (_x isEqualType "" && {_x in ["WEST", "EAST", "GUER", "CIV"]}) then { _object setVariable [["ALiVE_originalSide", "ALiVE_lastCrewSide", "ALiVE_WR_lastSide"] select _forEachIndex, _x, true] };
+    } forEach _sides;
+};
+
 // A Recruitment vehicle keeps its buyer and price, and stays out of the profile system as it was
 private _boughtBy = [_state, QGVAR(RECRUITEDBY), ""] call ALiVE_fnc_HashGet;
 if (_boughtBy isEqualType "" && {(_boughtBy select [0, 1]) == "U"}) then { _boughtBy = _boughtBy select [1] };

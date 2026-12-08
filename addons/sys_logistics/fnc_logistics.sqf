@@ -427,6 +427,15 @@ switch (_operation) do {
                         [_args,QGVAR(TAKEN)] call ALiVE_fnc_HashRem;
                     };
 
+                    //The sides a vehicle has had (#1202): the side it first belonged to, its last AI crew's and its last crew's
+                    //(War Room). A load gave a vehicle players took from the AI back with none, so it read as civilian
+                    private _sides = [_x getVariable ["ALiVE_originalSide", ""], _x getVariable ["ALiVE_lastCrewSide", ""], _x getVariable ["ALiVE_WR_lastSide", ""]];
+                    if ((_sides findIf {_x isEqualType "" && {_x != ""}}) > -1) then {
+                        [_args,QGVAR(SIDES),_sides] call ALiVE_fnc_HashSet;
+                    } else {
+                        [_args,QGVAR(SIDES)] call ALiVE_fnc_HashRem;
+                    };
+
                     //Only stored when opted in, so default saves are unchanged
                     if ((_x getVariable [QGVAR(NOREMAP),false]) isEqualTo true) then {
                         [_args,QGVAR(NOREMAP),true] call ALiVE_fnc_HashSet;
@@ -2087,6 +2096,8 @@ switch (_operation) do {
                 [QGVAR(RECRUITCOST),"ASL_RC"],
                 // a Combat Support transport players took (#1202)
                 [QGVAR(TAKEN),"ASL_TK"],
+                // the sides it has had: first, last AI crew, last crew (#1202)
+                [QGVAR(SIDES),"ASL_SD"],
                 // paint and fitted parts from the Garage (#1104)
                 [QGVAR(CUSTOM),"ASL_CU"],
                 // a vehicle's ACE cargo (#1186)

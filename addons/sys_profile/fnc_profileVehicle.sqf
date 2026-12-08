@@ -1197,7 +1197,11 @@ switch (_operation) do {
             _vehicle setVariable ["profileID", _profileID];
             // and the side of the group it belongs to, which outlasts the profile: an empty vehicle reads civilian,
             // and its profile goes once a player gets in (Logistics Hub Trade In reads it)
-            if (_side in ["WEST", "EAST", "GUER"]) then { _vehicle setVariable ["ALiVE_lastCrewSide", _side] };
+            if (_side in ["WEST", "EAST", "GUER"]) then {
+                _vehicle setVariable ["ALiVE_lastCrewSide", _side, true];
+                // the side it first belonged to, set once (the War Room sets it the same way)
+                if (isNil {_vehicle getVariable "ALiVE_originalSide"}) then { _vehicle setVariable ["ALiVE_originalSide", _side, true] };
+            };
 
             // killed event handler
             _eventID = _vehicle addMPEventHandler["MPKilled", ALIVE_fnc_profileKilledEventHandler];
