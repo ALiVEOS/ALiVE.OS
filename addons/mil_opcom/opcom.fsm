@@ -1440,6 +1440,7 @@ class FSM
                          "            if (_mechanized + _armoured > 0) then {" \n
                          "                _event = ['LOGCOM_REQUEST', [_position,_faction,_side,_forceMakeup,""STANDARD""],""OPCOM""] call ALIVE_fnc_event;" \n
                          "                _eventID = [ALIVE_eventLog, ""addEvent"",_event] call ALIVE_fnc_eventLog;" \n
+                         "                [""ALiVE OPCOM %1: reinforcements asked for at grid %2, %3 (infantry, motorised, mechanised, armour, planes, helicopters)"", _side, mapGridPosition _position, _forceMakeup] call ALiVE_fnc_dump;" \n
                          "            };" \n
                          "" \n
                          "            // Then send air transports and reinforced air assets with a 210 second delay so they do not crash in each other" \n
@@ -1469,6 +1470,7 @@ class FSM
                          "" \n
                          "                _event = ['LOGCOM_REQUEST', [_position,_faction,_side,_forceMakeup,""STANDARD""],""OPCOM""] call ALIVE_fnc_event;" \n
                          "                _eventID = [ALIVE_eventLog, ""addEvent"",_event] call ALIVE_fnc_eventLog;" \n
+                         "                [""ALiVE OPCOM %1: reinforcements asked for at grid %2, %3 (infantry, motorised, mechanised, armour, planes, helicopters)"", _side, mapGridPosition _position, _forceMakeup] call ALiVE_fnc_dump;" \n
                          "" \n
                          "                if ((_air + _infantry + _motorized) == 0) exitwith {" \n
                          "					_opcomFSM setFSMVariable [""_reinforcementsInProgress"", false];" \n
@@ -1492,6 +1494,7 @@ class FSM
                          "            if ((_forceMakeup findIf {_x > 0}) > -1) then {" \n
                          "                _event = ['LOGCOM_REQUEST', [_position,_faction,_side,_forceMakeup,""STANDARD""],""OPCOM""] call ALIVE_fnc_event;" \n
                          "                _eventID = [ALIVE_eventLog, ""addEvent"",_event] call ALIVE_fnc_eventLog;" \n
+                         "                [""ALiVE OPCOM %1: reinforcements asked for at grid %2, %3 (infantry, motorised, mechanised, armour, planes, helicopters)"", _side, mapGridPosition _position, _forceMakeup] call ALiVE_fnc_dump;" \n
                          "            };" \n
                          "        };" \n
                          "        " \n

@@ -1074,12 +1074,20 @@ switch (_operation) do {
 
             if (_result isEqualType []) then {
                 private _startingForces = [_result,"data"] call CBA_fnc_hashGet;
-                [_handler,"startForceStrength", _startingForces] call CBA_fnc_hashSet;
-                // the original starting strength, which a capture's rise or cut is counted from (fnc_ML OPCOM_CAPTURE);
-                // a save from before it was kept starts from the strength saved
+                // the original starting strength, which a capture's rise or cut is counted from (fnc_ML OPCOM_CAPTURE)
                 private _base = [_result, "base"] call CBA_fnc_hashGet;
-                if (isNil "_base" || {!(_base isEqualType [])} || {count _base != 8}) then { _base = +_startingForces };
-                [_handler, "startForceStrengthBase", _base] call CBA_fnc_hashSet;
+                // "baseFrom" marks an original taken from a strength scan; a save without it either had no original or
+                // copied it from the starting strength saved (b2030a7b), which may already have been raised
+                if (isNil "_base" || {!(_base isEqualType [])} || {count _base != 8} || {([_result, "baseFrom", ""] call CBA_fnc_hashGet) != "scan"}) then {
+                    // A save from before the original was kept (#1202) can carry a starting strength raised by every
+                    // capture with no limit. The commander then always looked short and kept asking for reinforcements
+                    // that stood idle at its drop point, and each restart kept them. The first strength scan after this
+                    // load sets the starting strength and its original afresh (scanTroops), as at a first start.
+                    [_handler, "startForceStrengthSaved", _startingForces] call CBA_fnc_hashSet;
+                } else {
+                    [_handler,"startForceStrength", _startingForces] call CBA_fnc_hashSet;
+                    [_handler, "startForceStrengthBase", _base] call CBA_fnc_hashSet;
+                };
             };
 
             // The high value target, so a saved mission doesn't place a second one
@@ -5466,7 +5474,7 @@ switch (_operation) do {
                 private _startForceStrength = [_logic,"startForceStrength"] call ALiVE_fnc_HashGet;
                 private _data = [[["data", _startForceStrength]]] call CBA_fnc_hashCreate;
                 private _base = [_logic, "startForceStrengthBase", []] call ALiVE_fnc_HashGet;
-                if (_base isEqualType [] && {count _base == 8}) then { [_data, "base", _base] call CBA_fnc_hashSet };
+                if (_base isEqualType [] && {count _base == 8}) then { [_data, "base", _base] call CBA_fnc_hashSet; [_data, "baseFrom", "scan"] call CBA_fnc_hashSet };
 
                 if (_prev isEqualType []) then {
                     private _rev = [_prev, "_rev"] call CBA_fnc_hashGet;
@@ -6977,7 +6985,15 @@ switch (_operation) do {
                 { _start set [_forEachIndex, _x + (_aboard select _forEachIndex)] } forEach _count;
             };
             [_logic,"startForceStrength", _start] call ALiVE_fnc_HashSet;
-            [_logic,"startForceStrengthBase", +_start] call ALiVE_fnc_HashSet
+            [_logic,"startForceStrengthBase", +_start] call ALiVE_fnc_HashSet;
+            private _saved = [_logic, "startForceStrengthSaved"] call ALiVE_fnc_HashGet;
+            if (!isNil "_saved") then {
+                private _savedSum = 0; { _savedSum = _savedSum + _x } forEach _saved;
+                private _newSum = 0; { _newSum = _newSum + _x } forEach _start;
+                ["ALiVE OPCOM %1: saved starting strength %2 %3 reset to %4 %5 (current), as the save didn't record the original. Earlier losses won't be reinforced.",
+                    [_logic,"side",""] call ALiVE_fnc_HashGet, _savedSum, _saved, _newSum, _start] call ALiVE_fnc_dump;
+                [_logic, "startForceStrengthSaved"] call ALIVE_fnc_hashRem;
+            };
         };
         _currentForceStrength = [_logic,"currentForceStrength",_count] call ALiVE_fnc_HashSet;
 
