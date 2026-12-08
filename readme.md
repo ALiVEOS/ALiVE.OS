@@ -61,6 +61,7 @@ ALiVE ships support for some mods and Creator DLC in its `addons` folder. Each p
 | `composition_vn` | S.O.G. Prairie Fire | Jungle military compositions for camps, field HQs and outposts |
 | `composition_spe` | Spearhead 1944 | Bocage military and guerrilla compositions |
 | `composition_cup` | CUP Terrains Core | Desert, Woodland and Pacific compositions built from CUP objects |
+| `composition_lst` | [LST Mk.2](https://steamcommunity.com/sharedfiles/filedetails/?id=3840314262) by Snowkinger | Three landing ship compositions (beached and unloading, offshore with boats alongside, forward base on deck) under Marine, Large in the Custom Military Objective picker |
 | `compatibility_gm` | Global Mobilization | ALiVE factions and groups for Global Mobilization units |
 | `compatibility_wbk` | WebKnight's Zombies and Creatures | Zombie groups for its WBK Zombies faction, so Military Placement and the AI Commander can field it |
 

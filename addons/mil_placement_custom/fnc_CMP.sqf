@@ -932,7 +932,17 @@ switch(_operation) do {
                                     _comp = selectRandom _compDef;
                                 };
                             };
-                            if (count _comp > 0) then {
+                            // Ships (Marine categories) sit in the sea, where the spot search below
+                            // refuses to place anything: they go exactly where the module stands.
+                            private _compHier = if (count _comp > 0) then { configHierarchy _comp } else { [] };
+                            private _isMarine = count _compHier > 1 && {((configName (_compHier select (count _compHier - 2))) find "Marine") == 0};
+                            if (_isMarine) then {
+                                _spawnedComp = _comp;
+                                _spawnedSafePos = [_position select 0, _position select 1, 0];
+                                _spawnedSafeDir = direction _logic;
+                                _spawnedTier = 0;
+                            };
+                            if (count _comp > 0 && {!_isMarine}) then {
                                 private _envelope = [_comp] call ALiVE_fnc_getCompositionRadius;
                                 private _result = [_position, _tier, _envelope, "military", direction _logic, _debug] call ALiVE_fnc_findCompositionSpawnPosition;
                                 if (count _result > 0) then {
