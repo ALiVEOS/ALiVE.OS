@@ -908,6 +908,15 @@ switch (_op) do {
                     // the hub's own rules, so its typed names aren't mixed with the tablet's
                     ["report", [format ["Logistics Hub module at %1 (%2)", mapGridPosition _logic, _s select 0], [_listName, ""] select !(_listName isEqualType ""), false,
                         _own, ["no tablet lists over it", "under the resupply tablet's lists"] select (!isNil "_prRules")]] call ALIVE_fnc_PRCatalogueRules;
+                    // Only These narrows what the hub's side offers: a class the side doesn't have was left out
+                    // with no word, so a mod's trucks named there never showed (#1201). Say which, and that Also
+                    // is the list that adds them.
+                    private _sideCat = ["sideCatalogue", [_s select 0]] call ALIVE_fnc_hub;
+                    private _outside = (_own getOrDefault ["onlyClasses", []]) select { isClass (configFile >> "CfgVehicles" >> _x) && {!((toLower _x) in _sideCat)} };
+                    if (_outside isNotEqualTo []) then {
+                        ["ALiVE Lists:   Only These names %1, which side %2 doesn't offer, so this hub leaves them out; name them in Also to offer them", _outside joinString ", ", _s select 0] call ALiVE_fnc_dump;
+                        ["problem", format ["Logistics Hub at %1: Only These names %2, which side %3 doesn't offer; name them in Also to offer them", mapGridPosition _logic, _outside joinString ", ", _s select 0]] call ALIVE_fnc_lists;
+                    };
                 };
             };
         };
