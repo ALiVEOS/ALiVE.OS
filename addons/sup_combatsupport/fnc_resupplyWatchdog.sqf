@@ -40,6 +40,43 @@ if (!isServer) exitWith {};
 
 private _sides = [WEST, EAST, RESISTANCE, CIVILIAN];
 
+// #1204: what a gun or vehicle has run short of, as text ("" for nothing). Each magazine type is judged
+// against the most of it this vehicle has held, not against a full magazine: ACE's crew-served weapons
+// (Assembly Mode) leave a static gun such as the RHS 2B14 with one round in it and the rest in a box beside
+// it, and that read as nearly empty, so a truck was sent at every mission start. The first look only notes
+// the time; the amount is taken from the next pass on, once ACE (about a second after the gun appears) has
+// finished. A refill to the full load raises it again. A respawned gun is a new object and starts afresh.
+private _fnc_ammoShort = {
+    private _v = _this;
+    private _seenAt = _v getVariable "ALIVE_resupply_ammoSeenAt";
+    if (isNil "_seenAt") exitWith { _v setVariable ["ALIVE_resupply_ammoSeenAt", serverTime]; "" };
+    if (serverTime - _seenAt < WATCHDOG_INTERVAL) exitWith { "" };
+    private _cls = [];
+    private _tot = [];
+    // the ACE crew reloads from the ammo box beside the gun, so its rounds count as the gun's own
+    {
+        _x params ["_m", "_c"];
+        private _i = _cls find _m;
+        if (_i < 0) then { _cls pushBack _m; _tot pushBack _c } else { _tot set [_i, (_tot select _i) + _c] };
+    } forEach ((_v call ALiVE_fnc_vehicleGetAmmo) + (magazinesAmmoCargo ((nearestObjects [_v, ["ace_csw_ammo_holder"], 5]) param [0, objNull])));
+    (_v getVariable ["ALIVE_resupply_ammoBase", [[], []]]) params ["_bCls", "_bTot"];
+    {
+        private _i = _bCls find _x;
+        if (_i < 0) then { _bCls pushBack _x; _bTot pushBack (_tot select _forEachIndex) } else { _bTot set [_i, (_bTot select _i) max (_tot select _forEachIndex)] };
+    } forEach _cls;
+    _v setVariable ["ALIVE_resupply_ammoBase", [_bCls, _bTot]];
+    // a type it has had and no longer carries counts as none left
+    private _low = -1;
+    {
+        private _b = _bTot select _forEachIndex;
+        private _i = _cls find _x;
+        if (_b > 0 && {(([0, _tot select (_i max 0)] select (_i >= 0)) / _b) < AMMO_LOW_THRESHOLD}) exitWith { _low = _forEachIndex };
+    } forEach _bCls;
+    if (_low < 0) exitWith { "" };
+    private _i = _cls find (_bCls select _low);
+    format ["%1 %2 of %3", _bCls select _low, [0, _tot select (_i max 0)] select (_i >= 0), _bTot select _low]
+};
+
 while {true} do {
 
     // Build this tick's live asset list by walking each side's NEO_radio arrays and
@@ -144,6 +181,8 @@ while {true} do {
         // The 25% margin gives the supply truck/heli travel time to arrive before the asset is
         // fully dry, rather than dispatching after the battery is already useless.
         private _needsAmmo = false;
+        // what was read, for the dispatch line
+        private _why = [];
 
         if (_type == "ARTY") then {
             // Artillery has two depletion signals and we watch BOTH:
@@ -159,7 +198,7 @@ while {true} do {
             // Check (1a): FSM has removed one of the tracked types (full depletion). alivearty.fsm
             // only ever deletes entries - it never adds - so count dropping below the defaults
             // snapshot means an ordnance type ran out and got pruned from the array.
-            if (count _batteryRounds < count _defaultRounds) then { _needsAmmo = true };
+            if (count _batteryRounds < count _defaultRounds) then { _needsAmmo = true; _why pushBack "a fire-mission round type ran out" };
 
             // Check (1b): any surviving type below 25% of its original count?
             if (!_needsAmmo) then {
@@ -172,35 +211,26 @@ while {true} do {
                     } forEach _defaultRounds;
                     if (_defaultForType > 0 && {(_currentCount / _defaultForType) < AMMO_LOW_THRESHOLD}) exitWith {
                         _needsAmmo = true;
+                        _why pushBack format ["fire-mission %1 %2 of %3", _typeName, _currentCount, _defaultForType];
                     };
                 } forEach _batteryRounds;
             };
 
-            // Check (2): any real vehicle magazine below 25% on any tank in the battery?
-            // vehicleGetAmmo returns [magazine, currentCount, maxCount] entries.
+            // Check (2): any gun in the battery down to under 25% of a magazine type it has held (#1204)
             if (!_needsAmmo) then {
                 {
                     private _v = vehicle _x;
                     if (_v != _x) then {
-                        {
-                            private _current = _x select 1;
-                            private _max = _x select 2;
-                            if (_max > 0 && {(_current / _max) < AMMO_LOW_THRESHOLD}) exitWith {
-                                _needsAmmo = true;
-                            };
-                        } forEach (_v call ALiVE_fnc_vehicleGetAmmo);
+                        private _short = _v call _fnc_ammoShort;
+                        if (_short != "") then { _needsAmmo = true; _why pushBack format ["%1 %2", typeOf _v, _short] };
                     };
                     if (_needsAmmo) exitWith {};
                 } forEach (units (group _veh));
             };
         } else {
-            // Transport/CAS: any real vehicle magazine below 25% on the heli/jet.
-            private _ammoArray = _primaryVeh call ALiVE_fnc_vehicleGetAmmo;
-            {
-                private _current = _x select 1;
-                private _max = _x select 2;
-                if (_max > 0 && {(_current / _max) < AMMO_LOW_THRESHOLD}) exitWith { _needsAmmo = true };
-            } forEach _ammoArray;
+            // Transport/CAS: the heli/jet down to under 25% of a magazine type it has held (#1204)
+            private _short = _primaryVeh call _fnc_ammoShort;
+            if (_short != "") then { _needsAmmo = true; _why pushBack format ["%1 %2", typeOf _primaryVeh, _short] };
         };
 
         // Fuel and damage: read off the primary vehicle (the tank / heli / jet), not the
@@ -214,7 +244,10 @@ while {true} do {
         // (the RTB fuel trigger fires at <0.2 while the fuel threshold here is <0.15).
         if (!_needsAmmo && {!_needsFuel} && {!_needsRepair} && {_primaryVeh getVariable ["ALIVE_resupply_needsService", false]}) then {
             _needsAmmo = true;
+            _why pushBack "flew home to be serviced";
         };
+        if (_needsFuel) then { _why pushBack format ["fuel %1%2", round (100 * (_primaryVeh getVariable ["NEO_casHeldFuel", fuel _primaryVeh])), "%"] };
+        if (_needsRepair) then { _why pushBack format ["damage %1%2", round (100 * damage _primaryVeh), "%"] };
 
         // No thresholds hit — skip.
         if (!_needsAmmo && {!_needsFuel} && {!_needsRepair}) then { continue };
@@ -301,8 +334,8 @@ while {true} do {
         [ALIVE_eventLog, "addEvent", _event] call ALIVE_fnc_eventLog;
 
         [
-            "ALIVE Resupply Watchdog: Dispatching for %1 (%2) | Ammo: %3, Fuel: %4, Repair: %5",
-            _callsign, _type, _needsAmmo, _needsFuel, _needsRepair
+            "ALIVE Resupply Watchdog: Dispatching for %1 (%2) | Ammo: %3, Fuel: %4, Repair: %5 | read: %6 | at %7",
+            _callsign, _type, _needsAmmo, _needsFuel, _needsRepair, _why joinString "; ", mapGridPosition _primaryVeh
         ] call ALiVE_fnc_dump;
 
     } forEach _assets;
