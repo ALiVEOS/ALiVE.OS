@@ -68,6 +68,11 @@ if (_aceAmmo isEqualType 0 && {_aceAmmo >= 0}) then {
 };
 
 
+// A Combat Support transport players took stays theirs: Combat Support doesn't take it back (#1202)
+private _taken = [_state, QGVAR(TAKEN), false] call ALiVE_fnc_HashGet;
+if (_taken isEqualType "") then { _taken = (toLower _taken) in ["true", "1"] };
+if (_taken isEqualTo true) then { _object setVariable ["ALiVE_CS_takenByPlayers", true, true] };
+
 // A Recruitment vehicle keeps its buyer and price, and stays out of the profile system as it was
 private _boughtBy = [_state, QGVAR(RECRUITEDBY), ""] call ALiVE_fnc_HashGet;
 if (_boughtBy isEqualType "" && {(_boughtBy select [0, 1]) == "U"}) then { _boughtBy = _boughtBy select [1] };

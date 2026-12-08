@@ -420,6 +420,13 @@ switch (_operation) do {
                         };
                     };
 
+                    //A Combat Support transport players took (#1202): it stays theirs after a load
+                    if ((_x getVariable ["ALiVE_CS_takenByPlayers", false]) isEqualTo true) then {
+                        [_args,QGVAR(TAKEN),true] call ALiVE_fnc_HashSet;
+                    } else {
+                        [_args,QGVAR(TAKEN)] call ALiVE_fnc_HashRem;
+                    };
+
                     //Only stored when opted in, so default saves are unchanged
                     if ((_x getVariable [QGVAR(NOREMAP),false]) isEqualTo true) then {
                         [_args,QGVAR(NOREMAP),true] call ALiVE_fnc_HashSet;
@@ -2078,6 +2085,8 @@ switch (_operation) do {
                 // who bought a Recruitment vehicle, and for how much
                 [QGVAR(RECRUITEDBY),"ASL_RB"],
                 [QGVAR(RECRUITCOST),"ASL_RC"],
+                // a Combat Support transport players took (#1202)
+                [QGVAR(TAKEN),"ASL_TK"],
                 // paint and fitted parts from the Garage (#1104)
                 [QGVAR(CUSTOM),"ASL_CU"],
                 // a vehicle's ACE cargo (#1186)

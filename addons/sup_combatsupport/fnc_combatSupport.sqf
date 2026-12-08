@@ -494,8 +494,9 @@ switch(_operation) do {
                             // vehicle for Ground, a gun for Artillery). sys_profile leaves it alone.
                             private _fnc_syncedAsset = {
                                 params ["_mod", "_callsign", "_what", "_kind"];
+                                // one players took from it in an earlier session (#1202) is theirs, not the asset
                                 private _found = ((synchronizedObjects _mod) apply { vehicle _x }) select {
-                                    alive _x && {switch (_what) do {
+                                    alive _x && {!(_x getVariable ["ALiVE_CS_takenByPlayers", false])} && {switch (_what) do {
                                         case "air": { _x isKindOf "Air" };
                                         case "ground": { _x isKindOf "LandVehicle" && {!(_x isKindOf "StaticWeapon")} };
                                         default { _x isKindOf "LandVehicle" };
@@ -646,6 +647,15 @@ switch(_operation) do {
                                     _gWait = (_gWait max 0) min 600;
                                     private _gPos = getPosATL _m;
                                     private _gDir = getDir _m;
+                                    // The synced transport players took in an earlier session (#1202) stays theirs where Player
+                                    // Logistics put it back: its Eden crew go, and a new one of its class comes from its base
+                                    {
+                                        private _took = _x;
+                                        { if (!isPlayer _x) then { _took deleteVehicleCrew _x } } forEach crew _took;
+                                        ([_took] call _fnc_placed) params ["_tp", "_td"];
+                                        _gPos = +_tp; _gType = typeOf _took; _gDir = _td;
+                                        ["COMBAT SUPPORT - %1's %2 at %3 was taken by players, so it stays theirs and a new one comes from its base", _gCallsign, typeOf _took, mapGridPosition _took] call ALiVE_fnc_dump;
+                                    } forEach (((synchronizedObjects _m) apply { vehicle _x }) select { alive _x && {_x isKindOf "LandVehicle"} && {_x getVariable ["ALiVE_CS_takenByPlayers", false]} });
                                     private _synced = [_m, _gCallsign, "ground", "GROUND"] call _fnc_syncedAsset;
                                     if (!isNull _synced) then { ([_synced] call _fnc_placed) params ["_pp", "_pd"]; _gPos = +_pp; _gType = typeOf _synced; _gDir = _pd };
                                     if (isClass (configFile >> "CfgVehicles" >> _gType)) then {
