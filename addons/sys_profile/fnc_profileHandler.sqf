@@ -1050,6 +1050,8 @@ switch(_operation) do {
             [ALIVE_profileDatahandler,"storeType",true] call ALIVE_fnc_Data;
         };
 
+        [_logic, "census", ["at the save", count (_exportProfiles select 1), _exportProfiles select 1]] call MAINCLASS;
+
         _message = format["ALiVE Profile System - Preparing to save %1 profiles..",count(_exportProfiles select 1)];
         _messages = _result select 1;
         _messages pushback _message;
@@ -2060,7 +2062,45 @@ switch(_operation) do {
             ["ALiVE Profile System - rebuilt %1 saved profiles in %2 s (reading the save took %3 s)", count _importList, (round ((diag_tickTime - _importStarted) * 10)) / 10,
                 (round ((missionNamespace getVariable ["ALiVE_profileRestoreReadTime", 0]) * 10)) / 10] call ALiVE_fnc_dump;
             ALiVE_profileRestoreReadTime = nil;
+            [_logic, "census", ["after the load"]] call MAINCLASS;
         };
+    };
+
+    case "census": {
+        // A count of the registered profiles at a point in the session (after the load, before the no-player pause,
+        // at each save), and which ones have gone since the last count, with their kind and faction, at most 20 a
+        // time. For a server whose saved profile count fell at every restart with nobody on (KH, 8 Dec). Reads only.
+        private _label = _args param [0, ""];
+        private _written = _args param [1, -1];
+        private _writtenIDs = _args param [2, []];
+        private _profiles = [_logic, "getProfiles"] call MAINCLASS;
+        if (isNil "_profiles") exitWith {};
+        private _now = createHashMap;
+        {
+            private _p = (_profiles select 2) select _forEachIndex;
+            _now set [_x, [[_p, "type", "?"] call ALIVE_fnc_hashGet, [_p, "faction", "?"] call ALIVE_fnc_hashGet, [_p, "vehicleClass", ""] call ALIVE_fnc_hashGet]];
+        } forEach (_profiles select 1);
+        private _last = missionNamespace getVariable ["ALiVE_profileCensus", createHashMap];
+        private _gone = (keys _last) select { !(_x in _now) };
+        ["ALiVE Profile System - census %1: %2 profiles registered%3; %4 gone since the last count (%5)", _label, count _now,
+            ["", format [", %1 written", _written]] select (_written >= 0), count _gone, missionNamespace getVariable ["ALiVE_profileCensusLabel", "none before"]] call ALiVE_fnc_dump;
+        {
+            if (_forEachIndex >= 20) exitWith { ["ALiVE Profile System - census: %1 more gone, not listed", count _gone - 20] call ALiVE_fnc_dump };
+            (_last get _x) params ["_type", "_faction", "_class"];
+            ["ALiVE Profile System - census: gone %1 (%2, %3%4)", _x, _type, _faction, ["", ", " + _class] select (_class != "")] call ALiVE_fnc_dump;
+        } forEach _gone;
+        // registered but left out of the save: lost at the next restart unless that is meant (a player's own group)
+        if (_writtenIDs isNotEqualTo []) then {
+            private _left = (keys _now) select { !(_x in _writtenIDs) };
+            {
+                if (_forEachIndex >= 20) exitWith { ["ALiVE Profile System - census: %1 more not written, not listed", count _left - 20] call ALiVE_fnc_dump };
+                (_now get _x) params ["_type", "_faction", "_class"];
+                ["ALiVE Profile System - census: not written %1 (%2, %3%4)", _x, _type, _faction, ["", ", " + _class] select (_class != "")] call ALiVE_fnc_dump;
+            } forEach _left;
+        };
+        ALiVE_profileCensus = _now;
+        ALiVE_profileCensusLabel = _label;
+        _result = count _now;
     };
 
     default {

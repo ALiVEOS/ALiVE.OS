@@ -65,6 +65,7 @@ MOD(PAUSEMODULES_PAUSE) = {
         waitUntil { sleep 5; isNil QGVAR(PAUSEMODULES_PAUSED) || {(call _spawned) == 0} || {diag_tickTime - _t0 > 180} };
         if (isNil QGVAR(PAUSEMODULES_PAUSED)) exitWith {};
         ["- Profiles paused last: %1 spawned groups when the other modules paused, %2 after %3 s", _atPause, call _spawned, round (diag_tickTime - _t0)] call ALiVE_fnc_dumpR;
+        if (!isNil "ALIVE_profileHandler") then { [ALIVE_profileHandler, "census", ["before the no-player pause"]] call ALIVE_fnc_profileHandler };
         ["ALIVE_SYS_PROFILE"] call ALiVE_fnc_pauseModule;
     };
 
