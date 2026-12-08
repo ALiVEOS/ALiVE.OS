@@ -112,6 +112,10 @@ if (_puid != "") then {
 // the group, class, kit, place, health and seat, so a load puts them back where they were and leaves out the
 // ones who were dead. A member who joined during play gets a slot of 100 up and is made again on load.
 // "NONE" when the player does not lead or positions are not saved, so the old behaviour stands.
+// Every body a player is saved in carries their UID (set at join too, fnc_player "getPlayer"). A body they left
+// for another one (Zeus remote control, a mission's own scripts) but which lives on as AI in their group
+// was saved as a squad member with their class and kit, and made again beside them at every join (KH, 8 Dec).
+if (!isNull _player && {_puid != ""}) then { _player setVariable ["ALiVE_sys_player_ownerUID", _puid, true] };
 private _membersOf = {
     params ["_grp"];
     private _out = [];
@@ -120,7 +124,7 @@ private _membersOf = {
     {
         // never the player's own body: saved as they leave, isPlayer is already false for it, and the load
         // then made a second "them" in the group with their own kit (#1177)
-        if (!isPlayer _x && {alive _x} && {_x != _player}) then {
+        if (!isPlayer _x && {alive _x} && {_x != _player} && {_puid == "" || {(_x getVariable ["ALiVE_sys_player_ownerUID", ""]) != _puid}}) then {
             private _slot = _x getVariable ["ALiVE_squadSlot", -1];
             if (_slot < 0) then { _slot = _next; _next = _next + 1; _x setVariable ["ALiVE_squadSlot", _slot, true] };
             private _unit = _x;

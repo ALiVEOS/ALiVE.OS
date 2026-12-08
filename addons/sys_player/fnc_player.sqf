@@ -595,6 +595,8 @@ switch(_operation) do {
                     private ["_playerHash","_unit"];
                     _unit  = _args select 0;
                     _owner = _args select 1;
+                    // the body this player joined in, so the squad save never keeps it as one of their AI (fnc_setPlayer)
+                    if (!isNull _unit && {getPlayerUID _unit != ""}) then { _unit setVariable ["ALiVE_sys_player_ownerUID", getPlayerUID _unit, true] };
 
                     // Puts a saved group back as it was (fnc_setPlayer "squad" and "hcTeams"): members who were dead
                     // or gone when the player saved are taken out, the rest get their kit, place, health and seat
@@ -666,6 +668,8 @@ switch(_operation) do {
                         private _made = 0;
                         {
                             private _slot = _x getVariable ["ALiVE_squadSlot", -1];
+                            // a slot a player now holds is taken: made again it would stand beside them as a copy
+                            if (isPlayer _x && {_slot >= 0}) then { _found pushBack _slot };
                             if (!isPlayer _x && {_slot >= 0}) then {
                                 private _e = _bySlot getOrDefault [_slot, []];
                                 if (_e isEqualTo []) then {
