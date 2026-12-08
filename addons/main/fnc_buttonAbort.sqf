@@ -492,6 +492,9 @@ _saveServer = {
     ["ALIVE_SYS_PROFILE","ALIVE_MIL_OPCOM","ALIVE_AMB_CIV_POPULATION","ALIVE_MIL_LOGISTICS","ALIVE_SYS_AISKILL"] call ALiVE_fnc_unPauseModule;
     //[["ALiVE_LOADINGSCREEN"],"BIS_fnc_endLoadingScreen",true,false] call BIS_fnc_MP;
 
+    // the War Room's backup copy of the whole save goes now, as the mission ends below (ALiVE_fnc_storeFile "warRoomBackup")
+    ["warRoomBackup"] call ALiVE_fnc_storeFile;
+
     ["Exit - Server Saved"] call ALiVE_fnc_dump;
     ["--------------------------------------------------------------"] call ALIVE_fnc_dump;
 

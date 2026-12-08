@@ -25,6 +25,8 @@ String - what to do:
     "flush" - write the files now
     "delete" - remove a name from both files (written at the next "save")
     "wipeAll" - mark every mission's own file as wiped (Wipe ALL cannot reach other missions' files)
+    "warRoomBackup" - send the War Room a copy of the whole save, if anything was saved since the last copy
+             (set going by "flush" when the alive_wr mod is loaded on a dedicated server)
     "hold" - stop later "set"s for a name until the mission restarts, so a save that was just cleared
              is not written straight back by the next autosave, a player leaving or the mission ending.
              With slot names, only those slots are left out of what is written; with none, nothing is.
@@ -138,6 +140,13 @@ switch (_op) do {
             };
         };
 
+        // a part loaded and not saved again this session is still part of the War Room's copy
+        if (!isNil "_result" && {missionNamespace getVariable ["ALiVE_sys_data_warRoom", false]}) then {
+            private _all = missionNamespace getVariable ["ALiVE_storeFile_wrAll", createHashMap];
+            _all set [_key, true];
+            missionNamespace setVariable ["ALiVE_storeFile_wrAll", _all];
+        };
+
         private _told = missionNamespace getVariable ["ALiVE_storeFile_told", createHashMap];
         if !(_key in _told) then {
             _told set [_key, true];
@@ -205,6 +214,94 @@ switch (_op) do {
             profileNamespace setVariable [STAMP(_key), _stamp];
             ALiVE_storeFile_dirtyShared = true;
         };
+        // a copy goes to the War Room once the save is written (see "warRoomBackup")
+        if (missionNamespace getVariable ["ALiVE_sys_data_warRoom", false]) then {
+            private _all = missionNamespace getVariable ["ALiVE_storeFile_wrAll", createHashMap];
+            _all set [_key, true];
+            missionNamespace setVariable ["ALiVE_storeFile_wrAll", _all];
+            ALiVE_storeFile_wrDirty = true;
+        };
+    };
+
+    // A backup copy of the whole save at the War Room, with the alive_wr mod on a dedicated server (8 Dec). The save
+    // files here are still what a mission loads; the War Room keeps the newest three saves of each mission. Each copy
+    // is complete: every name this session saved or loaded, split into records the War Room takes (150,000 characters
+    // each, 200 at most), numbered across the whole save under an id of its own. A save is written a module at a time,
+    // so the copy goes once it is done: a few seconds after an autosave, a minute and a half after any other write,
+    // and straight away at the end of a server save and exit (fnc_buttonAbort). Nothing here waits: the extension
+    // queues each record on disk and delivers it in the background.
+    case "warRoomBackup": {
+        if !(missionNamespace getVariable ["ALiVE_storeFile_wrDirty", false]) exitWith {};
+        ALiVE_storeFile_wrDirty = false;
+        ALiVE_storeFile_wrDue = nil;
+        forceUnicode 1;
+        // 150,000 characters of text a record: escaped for JSON it can double, and a character can take three bytes,
+        // so a record stays under the War Room's 1 MB cap whatever the save holds
+        private _chunk = 150000;
+        private _t0 = diag_tickTime;
+        private _esc = {
+            // A backslash in the replacement is itself an escape (a replacement of \\ gives one backslash), so each
+            // takes two: the copy went out with its quotes and backslashes bare, and the War Room turned every
+            // record down as not JSON. Other control characters JSON can't hold are left out.
+            (((((_this regexReplace ["\\", "\\\\"]) regexReplace ['"', '\\"']) regexReplace ["\n", "\\n"]) regexReplace ["\r", "\\r"]) regexReplace ["\t", "\\t"]) regexReplace ["[\x00-\x08\x0B\x0C\x0E-\x1F]", ""]
+        };
+        private _digits = {
+            params ["_s"];
+            (_s select [0, 6]) apply { [_x, 2] call CBA_fnc_formatNumber } joinString ""
+        };
+        private _now = systemTimeUTC;
+        ALiVE_storeFile_wrCount = (missionNamespace getVariable ["ALiVE_storeFile_wrCount", 0]) + 1;
+        private _saveId = format ["%1-%2", [_now] call _digits, ALiVE_storeFile_wrCount];
+        private _mission = (format ["%1.%2", missionName, worldName]) select [0, 120];
+        // each name's text, split into chunks, then numbered 1 to the total across the save
+        private _chunks = [];
+        private _chars = 0;
+        private _sizes = [];
+        {
+            private _name = _x;
+            private _value = if (_useMission && {!isNil {missionProfileNamespace getVariable _name}}) then { missionProfileNamespace getVariable _name } else { profileNamespace getVariable _name };
+            if (!isNil "_value") then {
+                private _text = str _value;
+                // forceUnicode holds only in the scope it is set in, so it is set again in each: without it count and
+                // select work in bytes, and a cut could split a letter that takes two or three bytes
+                forceUnicode 1;
+                private _len = count _text;
+                _chars = _chars + _len;
+                _sizes pushBack format ["%1 %2", _name, _len toFixed 0];
+                for "_p" from 0 to ((ceil (_len / _chunk) max 1) - 1) do { forceUnicode 1; _chunks pushBack [_name, _text select [_p * _chunk, _chunk]] };
+            };
+        } forEach (keys (missionNamespace getVariable ["ALiVE_storeFile_wrAll", createHashMap]));
+        if (_chunks isEqualTo []) exitWith {};
+        private _parts = count _chunks;
+        if (_parts > 200) exitWith {
+            ["[ALiVE Data] The save is too big for a War Room backup copy: %1 characters in %2 parts (200 at most), so none was sent", _chars toFixed 0, _parts] call ALiVE_fnc_dump;
+        };
+        private _written = [_now] call _digits;
+        private _records = 0;
+        private _failed = "";
+        private _ids = [];
+        // The extension only queues each record; the War Room's answer comes back later. One it turns down is said
+        // here, as nothing else would show it: "bad" is a record it could not read, "refused" a save too big to keep.
+        if (isNil "ALiVE_storeFile_wrAnswers") then {
+            ALiVE_storeFile_wrAnswers = addMissionEventHandler ["ExtensionCallback", {
+                params ["_name", "_function", "_data"];
+                if (_name == "alive_wr" && {_function == "send"} && {_data isEqualType ""} && {("""save"":""bad""" in _data) || {"""save"":""refused""" in _data}}) then {
+                    ["[ALiVE Data] The War Room turned down part of the save's backup copy: %1", _data select [0, 300]] call ALiVE_fnc_dump;
+                };
+            }];
+        };
+        {
+            _x params ["_name", "_text"];
+            // joined, not formatted, so nothing can cut a long part short
+            private _json = '{"mission":"' + (_mission call _esc) + '","name":"' + (_name call _esc) + '","written":' + _written + ',"saveId":"' + _saveId
+                + '","part":' + str (_forEachIndex + 1) + ',"parts":' + str _parts + ',"text":"' + (_text call _esc) + '"}';
+            private _reply = "alive_wr" callExtension ["send", ["saves", _json]];
+            if ((_reply param [1, -1]) isEqualTo 0) then { _records = _records + 1; _ids pushBack (_reply param [0, ""]) } else { _failed = str _reply };
+        } forEach _chunks;
+        ["[ALiVE Data] Backup copy of the save sent to the War Room (save %1): %2 name(s), %3 of %4 part(s) queued, %5 characters, in %6 ms%7. Characters by name: %8. Record ids: %9", _saveId,
+            count _sizes, _records, _parts, _chars toFixed 0,
+            round ((diag_tickTime - _t0) * 1000), ["", format ["; the extension turned some down: %1", _failed]] select (_failed != ""), _sizes joinString ", ",
+            if (count _ids > 2) then { format ["%1 to %2", _ids select 0, _ids select (count _ids - 1)] } else { _ids joinString ", " }] call ALiVE_fnc_dump;
     };
 
     case "delete": {
@@ -302,6 +399,16 @@ switch (_op) do {
             // how long each file took, for the autosave's AUTOSAVE event
             private _prev = missionNamespace getVariable ["ALiVE_storeFile_writeSplit", ""];
             ALiVE_storeFile_writeSplit = (if (_prev == "") then { "" } else { _prev + ", " }) + format ["shared profile file %1 ms", round ((diag_tickTime - _w) * 1000)];
+        };
+        // the War Room's copy, once the save is done (see "warRoomBackup")
+        if (missionNamespace getVariable ["ALiVE_storeFile_wrDirty", false]) then {
+            ALiVE_storeFile_wrDue = diag_tickTime + ([90, 5] select ((missionNamespace getVariable ["ALiVE_storeFile_autoFlush", -1]) == diag_frameNo));
+            if (isNil "ALiVE_storeFile_wrWaiter" || {scriptDone ALiVE_storeFile_wrWaiter}) then {
+                ALiVE_storeFile_wrWaiter = [] spawn {
+                    waitUntil { sleep 1; isNil "ALiVE_storeFile_wrDue" || {diag_tickTime >= ALiVE_storeFile_wrDue} };
+                    ["warRoomBackup"] call ALiVE_fnc_storeFile;
+                };
+            };
         };
     };
 };
