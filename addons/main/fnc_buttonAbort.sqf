@@ -495,9 +495,6 @@ _saveServer = {
     ["ALIVE_SYS_PROFILE","ALIVE_MIL_OPCOM","ALIVE_AMB_CIV_POPULATION","ALIVE_MIL_LOGISTICS","ALIVE_SYS_AISKILL"] call ALiVE_fnc_unPauseModule;
     //[["ALiVE_LOADINGSCREEN"],"BIS_fnc_endLoadingScreen",true,false] call BIS_fnc_MP;
 
-    // the War Room's backup copy of the whole save goes now, as the mission ends below (ALiVE_fnc_storeFile "warRoomBackup")
-    ["warRoomBackup"] call ALiVE_fnc_storeFile;
-
     ["Exit - Server Saved"] call ALiVE_fnc_dump;
     ["--------------------------------------------------------------"] call ALIVE_fnc_dump;
 
@@ -552,6 +549,12 @@ if (_mode == "SAVESERVERYO" && isServer) exitWith {
         WaitUntil {sleep 1; (count ([] call BIS_fnc_ListPlayers)) <= ([1,2] select (isServer && hasInterface))};
         [_adminUID] call _saveServer;
         [_adminUID] call _exitServer;
+        // the War Room's backup copy of the whole save goes now, after the exit above has written the mission date
+        // and the data dictionary, and before the mission ends (ALiVE_fnc_storeFile "warRoomBackup"). "final": a copy
+        // still being written in the background is taken over, so the whole save goes before the end
+        ["busyStart"] call ALiVE_fnc_storeFile;
+        ["warRoomBackup", "final"] call ALiVE_fnc_storeFile;
+        ["busyEnd"] call ALiVE_fnc_storeFile;
         "serversaved" call BIS_fnc_endMission;
     };
 };

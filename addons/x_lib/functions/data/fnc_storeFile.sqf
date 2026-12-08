@@ -26,7 +26,11 @@ String - what to do:
     "delete" - remove a name from both files (written at the next "save")
     "wipeAll" - mark every mission's own file as wiped (Wipe ALL cannot reach other missions' files)
     "warRoomBackup" - send the War Room a copy of the whole save, if anything was saved since the last copy
-             (set going by "flush" when the alive_wr mod is loaded on a dedicated server)
+             (set going by "flush" when the alive_wr mod is loaded on a dedicated server). With "final" as the
+             name (a server save and exit), a copy still being written in the background is stopped and the
+             whole save sent now, before the mission ends.
+    "restore" - put back a save from a War Room backup file the server's operator dropped into the War Room
+             mod's restore folder. Run once, by itself, before the first save is read or written.
     "hold" - stop later "set"s for a name until the mission restarts, so a save that was just cleared
              is not written straight back by the next autosave, a player leaving or the mission ending.
              With slot names, only those slots are left out of what is written; with none, nothing is.
@@ -62,6 +66,12 @@ if (!isServer) exitWith {};
 
 private _useMission = (missionNamespace getVariable ["ALiVE_storeMissionFile", true]) isEqualTo true && {!is3DEN};
 
+// a War Room backup file waiting in the restore folder goes in before anything reads or writes a save
+if (isNil "ALiVE_storeFile_restoreChecked" && {_op in ["get", "set", "flush", "save"]}) then {
+    ALiVE_storeFile_restoreChecked = true;
+    ["restore"] call ALiVE_fnc_storeFile;
+};
+
 // true when stamp _a (systemTimeUTC) is later than _b; no stamp is the oldest
 private _fnc_later = {
     params ["_a", "_b"];
@@ -72,6 +82,21 @@ private _fnc_later = {
         if ((_a select _i) != (_b select _i)) exitWith { _later = (_a select _i) > (_b select _i) };
     };
     _later
+};
+
+// A store as text that reads back exactly with parseSimpleArray. It is str, except for numbers: str keeps six figures,
+// so a position of 11619.867 came back as 11619.9, and a quarter of the numbers in a real campaign save changed. Any
+// number str would change is written with as many decimals as it needs to read back the same (1% more text).
+private _fnc_exactText = {
+    if (isNil "_this") exitWith { "any" };
+    if (_this isEqualType []) exitWith { "[" + ((_this apply { if (isNil "_x") then { "any" } else { _x call _fnc_exactText } }) joinString ",") + "]" };
+    if !(_this isEqualType 0) exitWith { str _this };
+    private _s = str _this;
+    // not a number, or too large for decimals: as str writes it
+    if ((parseNumber _s) isEqualTo _this || {!(_this == _this)} || {abs _this >= 1e30}) exitWith { _s };
+    private _k = 0;
+    while { _s = _this toFixed _k; !((parseNumber _s) isEqualTo _this) && {_k < 20} } do { _k = _k + 1 };
+    _s
 };
 
 // a stamp as text for the RPT: 2026-12-07 07:50:46 UTC, or "none"
@@ -168,6 +193,135 @@ switch (_op) do {
         };
     };
 
+    // A save put back by hand from a War Room backup (8 Dec). The operator downloads a backup from the War Room, copies the
+    // file into the restore folder beside the War Room mod (@alive_wr\restore\) and restarts the mission. Here, before
+    // any module reads its save, the file is read through the mod, checked and written into the save files, and the mod
+    // marks it used so it goes in once. The mod reads nothing outside that folder. A file for another mission, or one
+    // that does not read back whole, is left as it is and the RPT says why: nothing is written from it.
+    // The file: "ALIVE-SAVE-BACKUP 1", "mission=<mission.map> saveId=<id> written=<time>", then for each name
+    // "NAME <name>", "LENGTH <letters>", the store's text (letters, not lines: it can hold line breaks) and a line
+    // break, and "END" last.
+    case "restore": {
+        private _nl = toString [10];
+        // Letters, not bytes: forceUnicode does not hold from one command to the next here (a backup with Cyrillic in it
+        // was cut 9 letters short on the rig), so each step that counts letters sets it and does that one thing
+        private _fnc_len = { forceUnicode 1; count _this };
+        private _fnc_cut = { params ["_s", "_a", "_n"]; forceUnicode 1; _s select [_a, _n] };
+        private _fnc_find = { params ["_s", "_t", "_a"]; forceUnicode 1; _s find [_t, _a] };
+        private _list = "alive_wr" callExtension ["restoreList", []];
+        // no War Room mod, or nothing to restore
+        if ((_list param [2, 1]) != 0 || {!((_list param [0, ""]) select [0, 1] == "[")}) exitWith {};
+        private _files = parseSimpleArray (_list select 0);
+        if (_files isEqualTo []) exitWith {};
+        private _mission = (format ["%1.%2", missionName, worldName]) select [0, 120];
+
+        // the whole file through the mod, 8,000 letters a call; the parts are joined once at the end
+        private _fnc_read = {
+            params ["_file", ["_upTo", 1e9]];
+            private _parts = [];
+            private _at = 0;
+            private _total = -1;
+            private _err = "";
+            while { _err == "" && {_total < 0 || {_at < (_total min _upTo)}} } do {
+                private _r = "alive_wr" callExtension ["restoreRead", [_file, _at, 8000]];
+                private _p = if ((_r param [2, 1]) == 0 && {((_r param [0, ""]) select [0, 1]) == "["}) then { parseSimpleArray (_r select 0) } else { [] };
+                if (count _p < 3 || {(_p select 1) <= 0}) then {
+                    _err = format ["the War Room mod could not read it at letter %1 (%2)", _at, (_r param [0, ""]) select [0, 200]];
+                } else {
+                    _parts pushBack (_p select 0);
+                    _at = _at + (_p select 1);
+                    _total = _p select 2;
+                };
+            };
+            [_err, _parts joinString ""]
+        };
+
+        {
+            private _file = _x;
+            // the first two lines say which mission's save it is
+            ([_file, 400] call _fnc_read) params ["_err", "_head"];
+            private _lines = _head splitString _nl;
+            private _for = "";
+            if (count _lines >= 2 && {([_lines select 1, "mission=", 0] call _fnc_find) == 0}) then {
+                private _l = _lines select 1;
+                private _end = [_l, " saveId=", 0] call _fnc_find;
+                _for = if (_end > 8) then { [_l, 8, _end - 8] call _fnc_cut } else { "" };
+            };
+            switch (true) do {
+                case (_err != ""): {
+                    ["[ALiVE Data] Restore: the backup file %1 was not used: %2", _file, _err] call ALiVE_fnc_dump;
+                };
+                case ((_lines param [0, ""]) != "ALIVE-SAVE-BACKUP 1" || {_for == ""}): {
+                    ["[ALiVE Data] Restore: the backup file %1 was not used: it is not a War Room save backup (first line %2)", _file, str ((_lines param [0, ""]) select [0, 60])] call ALiVE_fnc_dump;
+                };
+                case (_for != _mission): {
+                    ["[ALiVE Data] Restore: the backup file %1 was left as it is: it is for %2, and this mission is %3", _file, str _for, str _mission] call ALiVE_fnc_dump;
+                };
+                default {
+                    ([_file] call _fnc_read) params ["_err2", "_all"];
+                    // each name and its store, read as data only (nothing in the file is run); one fault and nothing is written
+                    private _stores = [];
+                    private _why = _err2;
+                    if (_why == "") then {
+                        private _size = _all call _fnc_len;
+                        // past the two header lines
+                        private _at = ([_all, _nl, 0] call _fnc_find) + 1;
+                        if (_at > 0) then { _at = ([_all, _nl, _at] call _fnc_find) + 1 };
+                        // the next line, or nil with no line break before the end
+                        private _line = {
+                            private _e = [_all, _nl, _at] call _fnc_find;
+                            if (_at <= 0 || {_e < 0}) exitWith { nil };
+                            private _l = [_all, _at, _e - _at] call _fnc_cut;
+                            _at = _e + 1;
+                            _l
+                        };
+                        private _done = false;
+                        while { !_done && {_why == ""} } do {
+                            private _l = call _line;
+                            switch (true) do {
+                                case (isNil "_l"): { _why = "it ends without its END line" };
+                                case (_l == "END"): { _done = true };
+                                case (([_l, "NAME ", 0] call _fnc_find) != 0): { _why = format ["a line reads %1 where a NAME was expected", str ([_l, 0, 60] call _fnc_cut)] };
+                                default {
+                                    private _name = [_l, 5, 1e6] call _fnc_cut;
+                                    private _len = call _line;
+                                    if (isNil "_len" || {([_len, "LENGTH ", 0] call _fnc_find) != 0}) exitWith { _why = format ["%1 has no LENGTH line", _name] };
+                                    private _n = parseNumber ([_len, 7, 99] call _fnc_cut);
+                                    if (_n <= 0 || {_at + _n > _size}) exitWith { _why = format ["%1 is cut short (%2 letters said, %3 left)", _name, _n, _size - _at] };
+                                    private _text = [_all, _at, _n] call _fnc_cut;
+                                    _at = _at + _n + 1;
+                                    // most names hold a store; a few hold plain text or a number, so the text is read as the
+                                    // one item of an array, and anything that does not read back as exactly one item is a fault
+                                    private _one = parseSimpleArray ("[" + _text + "]");
+                                    if (count _one != 1 || {isNil {_one select 0}}) exitWith { _why = format ["%1 does not read back", _name] };
+                                    _stores pushBack [_name, _one select 0];
+                                };
+                            };
+                        };
+                        if (_why == "" && {_stores isEqualTo []}) then { _why = "it holds no saves" };
+                    };
+                    if (_why != "") exitWith {
+                        ["[ALiVE Data] Restore: the backup file %1 for this mission was not used, and nothing was written from it: %2", _file, _why] call ALiVE_fnc_dump;
+                    };
+                    // names saved in this mission's own file but not in the backup are left as they are (most often a part that
+                    // only started saving after the backup was taken); the RPT names them so the operator can see
+                    private _inBackup = _stores apply { toLower (_x select 0) };
+                    private _leftAlone = ((allVariables missionProfileNamespace) select { (count _x > 8) && {(_x select [count _x - 8]) == "|written"} })
+                        apply { _x select [0, count _x - 8] } select { !(_x in _inBackup) };
+                    if (_leftAlone isNotEqualTo []) then {
+                        ["[ALiVE Data] Restore: %1 saved name(s) in this mission's own save file are not in the backup and were left as they are: %2", count _leftAlone, _leftAlone joinString ", "] call ALiVE_fnc_dump;
+                    };
+                    { ["set", _x select 0, _x select 1] call ALiVE_fnc_storeFile } forEach _stores;
+                    ["flush"] call ALiVE_fnc_storeFile;
+                    private _used = "alive_wr" callExtension ["restoreUsed", [_file]];
+                    ["[ALiVE Data] Restore: the save was put back from the War Room backup file %1 (%2): %3 name(s), %4 letters; %5. The file was %6",
+                        _file, (_lines param [1, ""]) select [0, 200], count _stores, _all call _fnc_len, (_stores apply { _x select 0 }) joinString ", ",
+                        if ((_used param [0, ""]) == "0") then { "marked used, so it is not put back again" } else { format ["NOT marked used (%1): take it out of the restore folder, or it goes in again at the next start", (_used param [0, ""]) select [0, 200]] }] call ALiVE_fnc_dump;
+                };
+            };
+        } forEach _files;
+    };
+
     case "hold": {
         private _held = missionNamespace getVariable ["ALiVE_storeFile_held", createHashMap];
         private _slots = if (isNil "_value" || {!(_value isEqualType [])}) then { [] } else { _value };
@@ -231,6 +385,15 @@ switch (_op) do {
     // and straight away at the end of a server save and exit (fnc_buttonAbort). Nothing here waits: the extension
     // queues each record on disk and delivers it in the background.
     case "warRoomBackup": {
+        // The last copy, at a server save and exit: one still being written in the background would be cut off when
+        // the mission ends, so it is stopped and this one sends the whole save.
+        if (_key == "final" && {!isNil "ALiVE_storeFile_wrWaiter"} && {!scriptDone ALiVE_storeFile_wrWaiter} && {!isNil "ALiVE_storeFile_wrRunning"}) then {
+            terminate ALiVE_storeFile_wrWaiter;
+            ["busyEnd"] call ALiVE_fnc_storeFile;
+            ALiVE_storeFile_wrRunning = nil;
+            ALiVE_storeFile_wrDirty = true;
+            ["[ALiVE Data] A War Room backup copy was still being written at the server save and exit, so the whole save is sent again now"] call ALiVE_fnc_dump;
+        };
         if !(missionNamespace getVariable ["ALiVE_storeFile_wrDirty", false]) exitWith {};
         ALiVE_storeFile_wrDirty = false;
         ALiVE_storeFile_wrDue = nil;
@@ -242,8 +405,13 @@ switch (_op) do {
         private _esc = {
             // A backslash in the replacement is itself an escape (a replacement of \\ gives one backslash), so each
             // takes two: the copy went out with its quotes and backslashes bare, and the War Room turned every
-            // record down as not JSON. Other control characters JSON can't hold are left out.
-            (((((_this regexReplace ["\\", "\\\\"]) regexReplace ['"', '\\"']) regexReplace ["\n", "\\n"]) regexReplace ["\r", "\\r"]) regexReplace ["\t", "\\t"]) regexReplace ["[\x00-\x08\x0B\x0C\x0E-\x1F]", ""]
+            // record down as not JSON. Other control characters go as \u00XX, so the copy keeps every letter of the save.
+            private _t = ((((_this regexReplace ["\\", "\\\\"]) regexReplace ['"', '\\"']) regexReplace ["\n", "\\n"]) regexReplace ["\r", "\\r"]) regexReplace ["\t", "\\t"];
+            {
+                private _c = toString [_x];
+                if (_c in _t) then { _t = _t regexReplace [_c, "\\u00" + (["0", "1"] select (_x > 15)) + ("0123456789ABCDEF" select [_x % 16, 1])] };
+            } forEach [1, 2, 3, 4, 5, 6, 7, 8, 11, 12, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31];
+            _t
         };
         private _digits = {
             params ["_s"];
@@ -261,7 +429,12 @@ switch (_op) do {
             private _name = _x;
             private _value = if (_useMission && {!isNil {missionProfileNamespace getVariable _name}}) then { missionProfileNamespace getVariable _name } else { profileNamespace getVariable _name };
             if (!isNil "_value") then {
-                private _text = str _value;
+                // copied in one step, so a module saving while the text is written (a few seconds on a large save,
+                // in the background) cannot change it halfway
+                // (a plain text value needs no copy, and + would stop on it: only arrays are copied)
+                private _text = (if (_value isEqualType []) then { +_value } else { _value }) call _fnc_exactText;
+                // a large save takes a while to write: the War Room mod keeps holding off meanwhile
+                ["busyMore"] call ALiVE_fnc_storeFile;
                 // forceUnicode holds only in the scope it is set in, so it is set again in each: without it count and
                 // select work in bytes, and a cut could split a letter that takes two or three bytes
                 forceUnicode 1;
@@ -427,7 +600,10 @@ switch (_op) do {
                 ALiVE_storeFile_wrWaiter = [] spawn {
                     waitUntil { sleep 1; isNil "ALiVE_storeFile_wrDue" || {diag_tickTime >= ALiVE_storeFile_wrDue} };
                     ["busyStart"] call ALiVE_fnc_storeFile;
+                    // marks a copy under way, so a server save and exit knows to take it over ("final")
+                    ALiVE_storeFile_wrRunning = true;
                     ["warRoomBackup"] call ALiVE_fnc_storeFile;
+                    ALiVE_storeFile_wrRunning = nil;
                     ["busyEnd"] call ALiVE_fnc_storeFile;
                 };
             };
