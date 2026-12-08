@@ -415,6 +415,8 @@ for "_j" from 1 to (count _roadpoints) do {
     // Place a vehicle at side of road
     private _vehicleTypes = [1, _fac, "Car"] call ALiVE_fnc_findVehicleType;
     _vehicleTypes = _vehicleTypes - ALiVE_PLACEMENT_VEHICLEBLACKLIST;
+    // no rocket or gun trucks: a faction's artillery is a car too, and stood at a roadblock, never firing (#1200)
+    _vehicleTypes = _vehicleTypes select { !([_x] call ALIVE_fnc_isArtillery) };
 
     if (count _vehicleTypes > 0) then {
         _vehtype = selectRandom _vehicleTypes;
@@ -475,7 +477,7 @@ for "_j" from 1 to (count _roadpoints) do {
         // a gun has a main turret and is not one of CBA's invisible targets, which are static weapons too
         private _guns = ALiVE_roadblockGuns get _fac;
         if (isNil "_guns") then {
-            _guns = (("getNumber (_x >> 'scope') >= 2 && {configName _x isKindOf 'StaticWeapon'} && {isClass (_x >> 'Turrets' >> 'MainTurret')} && {((toLower configName _x) find 'invisibletarget') < 0}
+            _guns = (("getNumber (_x >> 'scope') >= 2 && {configName _x isKindOf 'StaticWeapon'} && {isClass (_x >> 'Turrets' >> 'MainTurret')} && {getArray (_x >> 'Turrets' >> 'MainTurret' >> 'magazines') isNotEqualTo []} && {((toLower configName _x) find 'invisibletarget') < 0}
                 && {getNumber (_x >> 'isUav') != 1} && {getNumber (_x >> 'artilleryScanner') != 1}" configClasses (configFile >> "CfgVehicles"))
                 select { getText (_x >> "faction") == _fac }) apply { configName _x };
             ALiVE_roadblockGuns set [_fac, _guns];
