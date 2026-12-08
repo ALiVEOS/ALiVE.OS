@@ -115,6 +115,15 @@ switch (_operation) do {
         if (missionNamespace getVariable ["ALiVE_craters_readOnly", false]) exitWith {};
         private _last = missionNamespace getVariable ["ALiVE_craters_lastSave", -1e9];
         if (!_force && {!ALiVE_craters_dirty || {time - _last < ("craters_save_interval" call _set)}}) exitWith {};
+        // Saved to the mission's own save file with a timed autosave running, new craters wait for that autosave (or
+        // SERVER SAVE AND EXIT), which saves them anyway. Each save of its own rewrote the whole file, profiles and
+        // all, every two minutes of fighting: 22 writes in one evening, each a hitch on a big mission
+        if (!_force && {_useData} && {(missionNamespace getVariable ["ALiVE_SYS_DATA_SOURCE", ""]) == "pns"} && {!isNil "ALiVE_SYS_DATA_PNS_AUTOSAVE"}) exitWith {
+            if (isNil "ALiVE_craters_heldLogged") then {
+                ALiVE_craters_heldLogged = true;
+                ["ALiVE Persistent Craters - new craters are kept for the next autosave, which writes them with everything else"] call ALiVE_fnc_dump;
+            };
+        };
 
         private _plain = ["serialise"] call ALiVE_fnc_cratersPersistence;
         if (_useData) then {
