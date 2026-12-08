@@ -1171,7 +1171,7 @@ switch(_operation) do {
         [_ranksMap, "MAJOR", 5] call ALIVE_fnc_hashSet;
         [_ranksMap, "COLONEL", 6] call ALIVE_fnc_hashSet;
 
-        {
+        private _fnc_exportOne = {
             _profile = _x;
             _profileID = _profile select 2 select 4;
             _profileType = _profile select 2 select 5;
@@ -1500,7 +1500,23 @@ switch(_operation) do {
 
             };
 
-        } forEach _exportList;
+        };
+        // #1202: scheduled, as a save and exit runs it, this loop ran in the few milliseconds the engine gives scheduled code
+        // each frame: 47 s for about 2,000 profiles at 13 fps, against 1.3 s in one step. It now runs 150 profiles at a time,
+        // each lot in one step (about 0.1 s) and a frame apart,
+        // and a profile unregistered between two lots is left out. One RPT line gives the time and the number of lots
+        if (canSuspend) then {
+            private _t0 = diag_tickTime;
+            private _lots = 0;
+            for "_i" from 0 to (count _exportList - 1) step 150 do {
+                private _part = _exportList select [_i, 150];
+                isNil { { if (!isNil {[_profiles, _x select 2 select 4] call ALIVE_fnc_hashGet}) then { call _fnc_exportOne } } forEach _part };
+                _lots = _lots + 1;
+            };
+            ["ALiVE Profile System: %1 profiles gathered for the save in %2 ms, %3 step(s) of up to 150", count _exportList, round ((diag_tickTime - _t0) * 1000), _lots] call ALiVE_fnc_dump;
+        } else {
+            { call _fnc_exportOne } forEach _exportList;
+        };
 
         _result = _exportProfiles;
 
