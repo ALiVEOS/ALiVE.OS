@@ -11,7 +11,7 @@ Parameters:
 ARRAY - select 0: Logistics Cargo (Array)
 ARRAY - select 1: Towed vehicles (Array)
 ARRAY - select 2: Lifted vehicles (Array)
-ARRAY - select 3: Weapons/Magazines/Items (Array)
+ARRAY - select 3: Weapons/Magazines/Items/Backpacks (Array)
 ARRAY - select 4: Current Ammo (Array)
 
 Returns:
@@ -53,6 +53,9 @@ _Ammo = _cargo param [4, [], [[]]];
 _cargoW = _cargoWMI param [0, [], [[]]];
 _cargoM = _cargoWMI param [1, [], [[]]];
 _cargoI = _cargoWMI param [2, [], [[]]];
+// Backpacks are saved as a fourth list since 8 Dec. A save from before has none, and then the object keeps the
+// backpacks it already has rather than losing them
+private _cargoB = _cargoWMI param [3, nil, [[]]];
 
 // Detect local/global commands
 private _global = isMultiplayer && isServer;
@@ -69,12 +72,13 @@ if (_global) then {
 // Reset weapons and items state. Replace ACRE radios with Base Class if ACRE is running
 
 _typesWeapons = [[_cargoW,"WeaponCargo"],[_cargoM,"MagazineCargo"],[_cargoI,"ItemCargo"]];
+if (!isNil "_cargoB" && {count _cargoB == 2}) then { _typesWeapons pushBack [_cargoB,"BackpackCargo"] };
 {
     private ["_content","_current","_operation"];
     private _actions = if (_global) then {
-        [{clearWeaponCargoGlobal _input}, {clearMagazineCargoGlobal _input},{clearItemCargoGlobal _input}];
+        [{clearWeaponCargoGlobal _input}, {clearMagazineCargoGlobal _input},{clearItemCargoGlobal _input},{clearBackpackCargoGlobal _input}];
     } else {
-        [{clearWeaponCargo _input}, {clearMagazineCargo _input},{clearItemCargo _input}];
+        [{clearWeaponCargo _input}, {clearMagazineCargo _input},{clearItemCargo _input},{clearBackpackCargo _input}];
     };
 
     private _actions2 = if (_global) then {
@@ -90,7 +94,7 @@ _typesWeapons = [[_cargoW,"WeaponCargo"],[_cargoM,"MagazineCargo"],[_cargoI,"Ite
                     _input addItemCargoGlobal [_type, _count];
                 };
             };
-        }]; 
+        }, {_input addBackpackCargoGlobal [_type,_count]}]; 
     } else {
         [{_input addWeaponCargo [_type,_count]}, {_input addMagazineCargo [_type,_count]},{
             if !(_acreActive) then {
@@ -104,14 +108,14 @@ _typesWeapons = [[_cargoW,"WeaponCargo"],[_cargoM,"MagazineCargo"],[_cargoI,"Ite
                     _input addItemCargo [_type, _count];
                 };
             };
-        }];
+        }, {_input addBackpackCargo [_type,_count]}];
     };
 
     _content = _x select 0;
     _operation = _x select 1;
 
-    _currenttemp = [{getWeaponCargo _input}, {getMagazineCargo _input},{getItemCargo _input}];
-    _current = call (_currenttemp select (["weaponcargo","magazinecargo","itemcargo"] find (tolower _operation)));
+    _currenttemp = [{getWeaponCargo _input}, {getMagazineCargo _input},{getItemCargo _input},{getBackpackCargo _input}];
+    _current = call (_currenttemp select (["weaponcargo","magazinecargo","itemcargo","backpackcargo"] find (tolower _operation)));
 
     if !(_content isEqualTo _current) then {
         if (count (_current select 0) > 0) then {

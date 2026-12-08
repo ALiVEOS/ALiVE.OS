@@ -14,7 +14,7 @@ Returns:
 ARRAY - select 0: Logistics Cargo (Array)
 ARRAY - select 1: Towed vehicles (Array)
 ARRAY - select 2: Lifted vehicles (Array)
-ARRAY - select 3: Weapons/Magazines/Items (Array)
+ARRAY - select 3: Weapons/Magazines/Items/Backpacks (Array)
 ARRAY - select 4: Current Ammo (Array)
 
 See Also:
@@ -22,18 +22,21 @@ See Also:
 
 Author:
 Highhead
+Jman
 
 Peer Reviewed:
 nil
 ---------------------------------------------------------------------------- */
 
-private ["_object","_cargo","_weapons","_magazines","_items","_ammo"];
+private ["_object","_cargo","_weapons","_magazines","_items","_backpacks","_ammo"];
 
 _object = _this param [0, objNull, [objNull]];
 
 _weapons = [getWeaponCargo _object] param [0, [], [[]]];
 _magazines = [getMagazineCargo _object] param [0, [], [[]]];
 _items = [getItemCargo _object] param [0, [], [[]]];
+// backpacks too (8 Dec): without them a backpack left in a crate or vehicle was gone after every restart
+_backpacks = [getBackpackCargo _object] param [0, [], [[]]];
 _ammo = [if ({_object isKindOf _x} count ["ReammoBox","ReammoBox_F"] == 0) then {magazinesAmmo _object} else {[]}] param [0, [], [[]]]; // Thank you BIS, magazinesAmmo _box returns different resultset than magazinesAmmo _car. Applause!
 
 _cargo = [];
@@ -46,7 +49,7 @@ _cargo = [];
     _cargo set [_foreachIndex,_cargoIDs];
 } foreach [QGVAR(CARGO),QGVAR(CARGO_TOW),QGVAR(CARGO_LIFT)];
 
-_cargo set [3,[_weapons,_magazines,_items]];
+_cargo set [3,[_weapons,_magazines,_items,_backpacks]];
 _cargo set [4,_ammo];
 
 _cargo;
