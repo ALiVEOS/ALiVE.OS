@@ -602,7 +602,12 @@ switch(_operation) do {
                     private _own = [];
                     {
                         private _fac = _x;
-                        private _guns = ([0, _fac, "StaticWeapon"] call ALiVE_fnc_findVehicleType) select { getNumber (configFile >> "CfgVehicles" >> _x >> "isUav") != 1 };
+                        // Read from config: the vehicle-type finder leaves every static weapon out, so this always fell
+                        // back to the side's HMG. Guns and mortars a mission can place, not spotting scopes, invisible targets, UAV
+                        // turrets or heavy artillery.
+                        private _guns = (("getNumber (_x >> 'scope') >= 2 && {configName _x isKindOf 'StaticWeapon'} && {isClass (_x >> 'Turrets' >> 'MainTurret')} && {getArray (_x >> 'Turrets' >> 'MainTurret' >> 'magazines') isNotEqualTo []} && {((toLower configName _x) find 'invisibletarget') < 0}
+                            && {getNumber (_x >> 'isUav') != 1} && {getNumber (_x >> 'artilleryScanner') != 1 || {configName _x isKindOf 'StaticMortar'}}" configClasses (configFile >> "CfgVehicles"))
+                            select { getText (_x >> "faction") == _fac }) apply { configName _x };
                         if (_guns isEqualTo []) then {
                             private _side = [[_fac call ALiVE_fnc_factionSide] call ALiVE_fnc_sideObjectToNumber] call ALiVE_fnc_sideNumberToText;
                             _guns = [switch (_side) do { case "WEST": {"B_HMG_01_high_F"}; case "GUER": {"I_HMG_01_high_F"}; default {"O_HMG_01_high_F"} }];
