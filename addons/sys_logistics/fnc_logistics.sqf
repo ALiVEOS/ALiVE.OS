@@ -1650,7 +1650,11 @@ switch (_operation) do {
                         private _best = "";
                         private _bestDist = 10;
                         {
-                            if ((_x find _prefix) == 0 && {!(_x in _existing)} && {!(_x in _taken)} && {_x != _id}) then {
+                            //only a record saved for an Eden object: one a player made beside it is its own (#1202)
+                            private _recEden = if ((_x find _prefix) == 0) then { [[GVAR(STORE),_x] call ALiVE_fnc_HashGet, QGVAR(EDITOR), false] call ALiVE_fnc_HashGet } else { false };
+                            if (_recEden isEqualType "") then { _recEden = (toLower _recEden) in ["true", "1"] };
+                            if (_recEden isEqualType 0) then { _recEden = _recEden != 0 };
+                            if ((_x find _prefix) == 0 && {_recEden isEqualTo true} && {!(_x in _existing)} && {!(_x in _taken)} && {_x != _id}) then {
                                 private _parts = (_x select [count _prefix]) splitString "_";
                                 private _at = [];
                                 if (count _parts >= 2) then {
@@ -1694,9 +1698,14 @@ switch (_operation) do {
 
                         //apply values, unless it was already moved this session before the load got to it, such as
                         //a vehicle a player's group drove off (#1195): where it is now wins, as in the reset pass below
+                        //Decided here, before the move below: once moved to its saved spot, an object players moved more
+                        //than 50 m last session read as moved this session too, and the reset pass skipped its cargo,
+                        //fuel and damage (#1202)
                         if ((_x distance2D (_x getVariable [QGVAR(STARTPOS), getPosATL _x])) <= 50) then {
                             _x setposATL ([_args,QGVAR(POSITION)] call ALiVE_fnc_HashGet);
                             _x setVectorDirAndUp ([_args,QGVAR(VECDIRANDUP)] call ALiVE_fnc_HashGet);
+                        } else {
+                            _x setVariable [QGVAR(INPLAY), true];
                         };
 
                         //remove in next step, and mark the entry as claimed
@@ -1826,9 +1835,10 @@ switch (_operation) do {
                 //Already moved this session before the load got to it, such as a vehicle a player's group
                 //drove off (#1195): it is in play, so what it is now wins. Its saved spot would pull it back
                 //across the map with its crew still in it
-                if (!isnil "_args" && {(_x distance2D (_x getVariable [QGVAR(STARTPOS), getPosATL _x])) > 50}) then {
+                if (!isnil "_args" && {_x getVariable [QGVAR(INPLAY), false]}) then {
                     _args = nil;
                 };
+                _x setVariable [QGVAR(INPLAY), nil];
 
                 //A vehicle synced to a Combat Support module and lost last session is left as the mission has it:
                 //Combat Support owns that asset and brings it back itself. Deleted here, the module found nothing
