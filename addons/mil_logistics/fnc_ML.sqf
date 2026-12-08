@@ -7684,6 +7684,17 @@ switch(_operation) do {
         [ALIVE_eventLog, "addEvent", _logEvent] call ALIVE_fnc_eventLog;
     };
 
+    // true when the pool of one of this module's factions was loaded from the save (#1202)
+    case "poolFromSave": {
+        _result = false;
+        if (!isNil "ALIVE_MLGlobalRegistry") then {
+            private _loaded = [ALIVE_MLGlobalRegistry, "persistenceLoadedFactions", []] call ALIVE_fnc_hashGet;
+            if (_loaded isEqualType []) then {
+                _result = ((_logic getVariable ["factions", []]) findIf { ((_x param [1, []]) findIf { _x in _loaded }) > -1 }) > -1;
+            };
+        };
+    };
+
     case "onDemandAnalysis": {
         private["_debug","_analysisInProgress","_type","_forcePoolType","_registryID","_forcePool","_objectives"];
 
@@ -7823,8 +7834,11 @@ switch(_operation) do {
 
                         // set the force pool as the
                         // current total, unless it started from a typed number (#1098):
-                        // then it keeps that, or what persistence loaded, and only moves on change
-                        if !(_logic getVariable ["dynamicPoolTypedStart", false]) then {
+                        // then it keeps that, or what persistence loaded, and only moves on change.
+                        // A pool loaded from the save is kept too: this analysis isn't saved, so every
+                        // restart set the pool back to the held total and the side reinforced afresh
+                        // each session, its groups piling up save after save (#1202)
+                        if !((_logic getVariable ["dynamicPoolTypedStart", false]) || {[_logic, "poolFromSave"] call MAINCLASS}) then {
                             _forcePool = _priorityTotal + (_logic getVariable ["forcePoolIncomeEarned", 0]);
                             _logic setVariable ["forcePoolIncomeEarned", 0];
                         };
@@ -8180,7 +8194,7 @@ switch(_operation) do {
         // a Dynamic pool sets itself to the held objectives' total at its first reinforcement request; what was paid
         // before then is added to that total, so it isn't lost
         if (([_logic, "forcePoolType"] call MAINCLASS) == "DYNAMIC" && {count ([_logic, "reinforcementAnalysis"] call MAINCLASS) == 0}
-            && {!(_logic getVariable ["dynamicPoolTypedStart", false])}) then {
+            && {!(_logic getVariable ["dynamicPoolTypedStart", false])} && {!([_logic, "poolFromSave"] call MAINCLASS)}) then {
             _logic setVariable ["forcePoolIncomeEarned", (_logic getVariable ["forcePoolIncomeEarned", 0]) + (_new - _pool)];
         };
         ["ML - Force pool income: +%1 for %2 held objectives, %3 pool %4 -> %5", _new - _pool, _held, _faction, _pool, _new] call ALiVE_fnc_dump;
