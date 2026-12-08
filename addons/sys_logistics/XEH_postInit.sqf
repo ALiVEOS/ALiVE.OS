@@ -1,4 +1,5 @@
 #include "script_component.hpp"
+#define OBJ_PRINT(OBJ) (hashValue [getItemCargo OBJ, getMagazineCargo OBJ, getWeaponCargo OBJ, getBackpackCargo OBJ, round (fuel OBJ * 100), round (damage OBJ * 100)])
 
 // _id = [] spawn ALiVE_fnc_logisticsInit;
 
@@ -118,8 +119,11 @@ if (isServer) then {
     private _kinds = ["Reammobox_F","Static","ThingX","LandVehicle","Air","Ship"];
     {
         private _object = _x;
-        if ((_kinds findIf {_object isKindOf _x}) > -1 && {isNil {_object getVariable QGVAR(STARTPOS)}}) then {
-            _object setVariable [QGVAR(STARTPOS), getPosATL _object];
+        if ((_kinds findIf {_object isKindOf _x}) > -1) then {
+            if (isNil {_object getVariable QGVAR(STARTPOS)}) then { _object setVariable [QGVAR(STARTPOS), getPosATL _object] };
+            // its cargo, fuel and damage as the mission starts it: changed later, a save takes it (#1202). Taken on
+            // its own: the module can set the spot above first, and an Eden crate filled by a script was then missed
+            if (isNil {_object getVariable QGVAR(PRINT)}) then { _object setVariable [QGVAR(PRINT), OBJ_PRINT(_object)] };
         };
     } forEach (allMissionObjects "");
 

@@ -1,4 +1,5 @@
 #include "\x\alive\addons\sys_logistics\script_component.hpp"
+#define OBJ_PRINT(OBJ) (hashValue [getItemCargo OBJ, getMagazineCargo OBJ, getWeaponCargo OBJ, getBackpackCargo OBJ, round (fuel OBJ * 100), round (damage OBJ * 100)])
 SCRIPT(setObjectState);
 
 /* ----------------------------------------------------------------------------
@@ -149,5 +150,8 @@ if ((_object isKindOf "LandVehicle" || {_object isKindOf "Ship"} || {_object isK
         if (!isNull _v && {alive _v} && {!isObjectHidden _v} && {isNull attachedTo _v}) then { [true] call _fnc_sim };
     };
 };
+
+// as loaded: the next save compares with this, so an object nobody touched isn't saved again (#1202)
+if (!isNull _object) then { _object setVariable [QGVAR(PRINT), OBJ_PRINT(_object)] };
 
 _state;

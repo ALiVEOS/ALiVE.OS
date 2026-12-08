@@ -1,4 +1,6 @@
 #include "\x\alive\addons\sys_logistics\script_component.hpp"
+// cargo, fuel and damage in one value: a save takes an object whose value has changed since it was last saved (#1202)
+#define OBJ_PRINT(OBJ) (hashValue [getItemCargo OBJ, getMagazineCargo OBJ, getWeaponCargo OBJ, getBackpackCargo OBJ, round (fuel OBJ * 100), round (damage OBJ * 100)])
 SCRIPT(logistics);
 
 /* ----------------------------------------------------------------------------
@@ -447,6 +449,9 @@ switch (_operation) do {
                     } else {
                         [_args,QGVAR(PLACED)] call ALiVE_fnc_HashRem;
                     };
+
+                    //what was saved, for the next save to compare (#1202)
+                    _x setVariable [QGVAR(PRINT), OBJ_PRINT(_x)];
 
                     //_args call ALiVE_fnc_InspectHash;
                 };
@@ -1501,15 +1506,26 @@ switch (_operation) do {
                             case (!isNull _carrier && {(_x in (_carrier getVariable ["ace_cargo_loaded", []])) || {(_x getVariable ["cgs_carrier", objNull]) isEqualTo _carrier} || {_x in (_carrier getVariable [QGVAR(CARGO_PLACED), []])}}): { _inAceCargo pushBack [_x, _carrier] };
                             case (isObjectHidden _x || {!isNull _carrier}): {};
                             default {
-                                // only what has moved: taking every object's cargo and damage again would lengthen each save
+                                // only what has moved or changed: taking every object's cargo and damage again would lengthen
+                                // each save. A crate filled or emptied where it stands kept its old cargo in the save (#1202)
                                 private _rec = [GVAR(STORE), _id] call ALiVE_fnc_HashGet;
                                 private _was = if (isNil "_rec") then { [] } else { [_rec, QGVAR(POSITION), []] call ALiVE_fnc_HashGet };
-                                if (!(_was isEqualType []) || {count _was < 3} || {(_was distance (getPosATL _x)) > 0.5}) then { _fresh pushBack _x };
+                                if (!(_was isEqualType []) || {count _was < 3} || {(_was distance (getPosATL _x)) > 0.5} || {(_x getVariable [QGVAR(PRINT), ""]) != OBJ_PRINT(_x)}) then { _fresh pushBack _x };
                             };
+                        };
+                    } else {
+                        // Not saved yet: an object there from the start that has changed since, such as a crate filled by a
+                        // script or a vehicle's fuel used, with nobody using ALiVE's actions on it, was never saved and loaded
+                        // back as the mission has it (#1202). Its start value is taken when the mission starts.
+                        if (alive _x && {!isObjectHidden _x} && {isNull attachedTo _x} && {!(_x isKindOf "Air" && {((getPosATL _x) select 2) > 2})}) then {
+                            private _start = _x getVariable [QGVAR(PRINT), ""];
+                            if (_start != "" && {_start != OBJ_PRINT(_x)}) then { _fresh pushBack _x };
                         };
                     };
                 } forEach (entities [_kinds, [], false, false]);
                 if (_fresh isNotEqualTo []) then { [_logic, "updateObject", _fresh] call ALiVE_fnc_logistics };
+                // one saved for the first time above is in the store now, and not to be taken for a deleted one below
+                { _live set [_x getVariable [QGVAR(ID), ""], true] } forEach _fresh;
                 {
                     _x params ["_obj", "_carrier"];
                     [_logic, "updateObject", [_obj]] call ALiVE_fnc_logistics;
@@ -1563,6 +1579,8 @@ switch (_operation) do {
             {
                 //its Eden spot, if postInit didn't get to it first: the key is made from it
                 if (isNil {_x getVariable QGVAR(STARTPOS)}) then { _x setVariable [QGVAR(STARTPOS), getPosATL _x] };
+                //and what it holds, for the save to tell whether it has changed since (#1202)
+                if (isNil {_x getVariable QGVAR(PRINT)}) then { _x setVariable [QGVAR(PRINT), OBJ_PRINT(_x)] };
                 [_logic,"id",_x] call ALiVE_fnc_logistics;
                 [_logic,"setEH",[_x]] call ALiVE_fnc_logistics;
                 //there when the mission started: saved with a mark, so a later Eden move doesn't double it
