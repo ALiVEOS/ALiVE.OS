@@ -1441,6 +1441,7 @@ class FSM
                          "                _event = ['LOGCOM_REQUEST', [_position,_faction,_side,_forceMakeup,""STANDARD""],""OPCOM""] call ALIVE_fnc_event;" \n
                          "                _eventID = [ALIVE_eventLog, ""addEvent"",_event] call ALIVE_fnc_eventLog;" \n
                          "                [""ALiVE OPCOM %1: reinforcements asked for at grid %2, %3 (infantry, motorised, mechanised, armour, planes, helicopters)"", _side, mapGridPosition _position, _forceMakeup] call ALiVE_fnc_dump;" \n
+                         "                [_opcom, ""reinforcePending"", ([_opcom, ""reinforcePending"", []] call ALiVE_fnc_HashGet) + [[time, _forceMakeup select [0,4], +(([_opcom, ""currentForceStrength"", [0,0,0,0,0,0,0,0]] call ALiVE_fnc_HashGet) select [0,4])]]] call ALiVE_fnc_HashSet;" \n
                          "            };" \n
                          "" \n
                          "            // Then send air transports and reinforced air assets with a 210 second delay so they do not crash in each other" \n
@@ -1471,6 +1472,7 @@ class FSM
                          "                _event = ['LOGCOM_REQUEST', [_position,_faction,_side,_forceMakeup,""STANDARD""],""OPCOM""] call ALIVE_fnc_event;" \n
                          "                _eventID = [ALIVE_eventLog, ""addEvent"",_event] call ALIVE_fnc_eventLog;" \n
                          "                [""ALiVE OPCOM %1: reinforcements asked for at grid %2, %3 (infantry, motorised, mechanised, armour, planes, helicopters)"", _side, mapGridPosition _position, _forceMakeup] call ALiVE_fnc_dump;" \n
+                         "                [_opcom, ""reinforcePending"", ([_opcom, ""reinforcePending"", []] call ALiVE_fnc_HashGet) + [[time, _forceMakeup select [0,4], +(([_opcom, ""currentForceStrength"", [0,0,0,0,0,0,0,0]] call ALiVE_fnc_HashGet) select [0,4])]]] call ALiVE_fnc_HashSet;" \n
                          "" \n
                          "                if ((_air + _infantry + _motorized) == 0) exitwith {" \n
                          "					_opcomFSM setFSMVariable [""_reinforcementsInProgress"", false];" \n
@@ -1495,6 +1497,7 @@ class FSM
                          "                _event = ['LOGCOM_REQUEST', [_position,_faction,_side,_forceMakeup,""STANDARD""],""OPCOM""] call ALIVE_fnc_event;" \n
                          "                _eventID = [ALIVE_eventLog, ""addEvent"",_event] call ALIVE_fnc_eventLog;" \n
                          "                [""ALiVE OPCOM %1: reinforcements asked for at grid %2, %3 (infantry, motorised, mechanised, armour, planes, helicopters)"", _side, mapGridPosition _position, _forceMakeup] call ALiVE_fnc_dump;" \n
+                         "                [_opcom, ""reinforcePending"", ([_opcom, ""reinforcePending"", []] call ALiVE_fnc_HashGet) + [[time, _forceMakeup select [0,4], +(([_opcom, ""currentForceStrength"", [0,0,0,0,0,0,0,0]] call ALiVE_fnc_HashGet) select [0,4])]]] call ALiVE_fnc_HashSet;" \n
                          "            };" \n
                          "        };" \n
                          "        " \n
@@ -1631,12 +1634,28 @@ class FSM
                          "        for ""_i"" from 0 to 3 do { _short = _short + (_startForcesStrength select _i) - (_currentForceStrength select _i) };" \n
                          "        if (_short > 0) then {" \n
                          "            private _gaps = [0,1,2,3] apply { ((_startForcesStrength select _x) - (_currentForceStrength select _x)) max 0 };" \n
+                         "            // Asked for and not yet arrived (#1202): an ask counts against the gap until the strength rises by it or 30 minutes" \n
+                         "            // pass. The shortfall alone was asked for again at each look, so a side short of 10 groups asked for 22 in 25 minutes" \n
+                         "            // with none delivered, and on a server where they all came the extra ones stood idle at the drop point" \n
+                         "            private _pending = ([_OPCOM_HANDLER, ""reinforcePending"", []] call ALiVE_fnc_HashGet) select { time - (_x select 0) < 1800 };" \n
+                         "            [_OPCOM_HANDLER, ""reinforcePending"", _pending] call ALiVE_fnc_HashSet;" \n
+                         "            private _onWay = [0,0,0,0];" \n
+                         "            {" \n
+                         "                _x params ["""", ""_asked"", ""_then""];" \n
+                         "                { _onWay set [_x, (_onWay select _x) + (0 max ((_asked select _x) - (0 max ((_currentForceStrength select _x) - (_then select _x)))))] } forEach [0,1,2,3];" \n
+                         "            } forEach _pending;" \n
+                         "            private _onWaySum = 0; { _onWaySum = _onWaySum + _x } forEach _onWay;" \n
+                         "            if (_onWaySum > 0) then {" \n
+                         "                _gaps = [0,1,2,3] apply { ((_gaps select _x) - (_onWay select _x)) max 0 };" \n
+                         "                _short = _short - _onWaySum;" \n
+                         "                [""ALiVE OPCOM %1: %2 group(s) asked for and not yet arrived %3, so only the rest of the shortfall is asked for"", _side, _onWaySum, _onWay] call ALiVE_fnc_dump;" \n
+                         "            };" \n
                          "            private _gapSum = 0; { _gapSum = _gapSum + _x } forEach _gaps;" \n
-                         "            private _want = _short min _gapSum;" \n
+                         "            if (_short > 0 && {_gapSum > 0}) then { private _want = _short min _gapSum;" \n
                          "            private _ask = _gaps apply { floor (_x * _want / _gapSum) };" \n
                          "            private _left = _want; { _left = _left - _x } forEach _ask;" \n
                          "            { if (_left > 0 && {(_ask select _x) < (_gaps select _x)}) then { _ask set [_x, (_ask select _x) + 1]; _left = _left - 1 } } forEach ([[0,1,2,3], [], { _gaps select _x }, ""DESCEND""] call BIS_fnc_sortBy);" \n
-                         "            _reinforce = _ask + [0,0,0,0];" \n
+                         "            _reinforce = _ask + [0,0,0,0]; };" \n
                          "        };" \n
                          "        if (_debug) then { [""OPCOM %1 total shortfall of what logistics can bring: %2, asking for %3"", _side, _short, if (isNil ""_reinforce"") then {""nothing""} else {_reinforce}] call ALiVE_fnc_dumpR };" \n
                          "        // Reinforcements Match the Enemy: half the request follows the enemy its units have seen; a request" \n
