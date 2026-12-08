@@ -109,6 +109,37 @@ if (isServer && {isClass (configFile >> "CfgPatches" >> "ace_medical_treatment")
 };
 
 // ============================================================================
+// A crate or vehicle a Zeus places is saved (#1202): nobody had used ALiVE's
+// actions on it, so it had no record and was gone after a restart. The event
+// fires on the Zeus player's machine, so every machine hooks the curators it
+// has, and any added later (as main's fnc_ZEUSinit does), and the save is asked
+// of the server a second later, once Zeus has set it down.
+// ============================================================================
+[] spawn {
+    waitUntil { sleep 5; !isNil QMOD(SYS_LOGISTICS) || {time > 600} };
+    if (isNil QMOD(SYS_LOGISTICS)) exitWith {};
+    private _hooked = [];
+    while {true} do {
+        {
+            if !(_x in _hooked) then {
+                _x addEventHandler ["CuratorObjectPlaced", {
+                    params ["", "_object"];
+                    if ((["ReammoBox_F","ThingX","LandVehicle","Air","Ship"] findIf {_object isKindOf _x}) > -1) then {
+                        [{
+                            params ["_object"];
+                            if (isNull _object || {isNil QMOD(SYS_LOGISTICS)}) exitWith {};
+                            [MOD(SYS_LOGISTICS), "updateObject", [_object]] call ALIVE_fnc_logistics;
+                        }, [_object], 1] call CBA_fnc_waitAndExecute;
+                    };
+                }];
+                _hooked pushBack _x;
+            };
+        } forEach allCurators;
+        sleep 10;
+    };
+};
+
+// ============================================================================
 // Where each mission-placed object stood when the mission started, before
 // anything moved it. Player Logistics keys an Eden object on this spot, so it
 // gets the same key on every load wherever it settles (a vehicle set down
