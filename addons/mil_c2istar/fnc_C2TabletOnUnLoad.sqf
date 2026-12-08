@@ -24,4 +24,4 @@ nil
 [MOD(MIL_C2ISTAR),"tabletOnUnLoad"] call ALIVE_fnc_C2ISTAR;
 
 // #1150 and takes them off again
-if !(isNil "ALiVE_SYS_marker") then { [ALiVE_SYS_marker, "tabletClose"] call ALIVE_fnc_marker };
+[missionNamespace getVariable ["ALiVE_SYS_marker", objNull], "tabletClose"] call ALIVE_fnc_marker;

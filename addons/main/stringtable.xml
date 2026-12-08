@@ -485,6 +485,16 @@ Sim: os guardas dos acampamentos aleatórios do Posicionamento Militar e da comp
     <Chinesesimp>每名玩家的高级标记只出现在自己的地图上，信息需要通过无线电传达。选择平板选项时，ALiVE 平板打开期间仍会显示该玩家通常可见的所有标记。</Chinesesimp>
     <Spanish>Los marcadores avanzados de cada jugador solo aparecen en su propio mapa, así que la información debe pasarse por radio. Con la opción de la tableta, la tableta ALiVE sigue mostrando, mientras está abierta, todos los marcadores que el jugador vería normalmente.</Spanish>
 </Key>
+<Key ID="STR_ALIVE_MARKERS_OWNMAP_VANILLA">
+    <English>Map Markers And Drawings Too:</English>
+    <Chinesesimp>地图标记和绘图也一样:</Chinesesimp>
+    <Spanish>También marcadores y dibujos del mapa:</Spanish>
+</Key>
+<Key ID="STR_ALIVE_MARKERS_OWNMAP_VANILLA_COMMENT">
+    <English>Yes: the normal map markers and lines a player places show on their own map only. Teammates don't see them, in any channel. With "Yes, the Tablet shows all" above, they still show while the ALiVE Tablet is open. Works only when Adv Markers On Own Map Only is set.</English>
+    <Chinesesimp>是：玩家放置的普通地图标记和线条只出现在自己的地图上，队友在任何频道都看不到。上方选择"是，平板显示全部"时，ALiVE 平板打开期间仍会显示。仅在设置了"高级标记仅显示在自己的地图上"时生效。</Chinesesimp>
+    <Spanish>Sí: los marcadores y líneas normales que pone un jugador solo aparecen en su propio mapa. Sus compañeros no los ven, en ningún canal. Con "Sí, la tableta muestra todos" arriba, se siguen viendo mientras la tableta ALiVE está abierta. Solo funciona si Marcadores avanzados solo en el mapa propio está activado.</Spanish>
+</Key>
 <Key ID="STR_ALIVE_MARKERS_OWNMAP_OFF">
     <English>No</English>
     <Chinesesimp>否</Chinesesimp>

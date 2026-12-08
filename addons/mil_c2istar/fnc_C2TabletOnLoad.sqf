@@ -28,4 +28,4 @@ nil
 uinamespace setVariable ["C2TerrainMode", true];
 uinamespace setVariable ["C2Tablet_taskingMapClickHandler", ""];
 // #1150 with Advanced Markers On Own Map Only set to "tablet", the Tablet shows the markers kept off this player's map
-if !(isNil "ALiVE_SYS_marker") then { [ALiVE_SYS_marker, "tabletOpen"] call ALIVE_fnc_marker };
+[missionNamespace getVariable ["ALiVE_SYS_marker", objNull], "tabletOpen"] call ALIVE_fnc_marker;   // and #1203 map markers

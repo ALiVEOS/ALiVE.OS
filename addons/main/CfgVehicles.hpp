@@ -2627,6 +2627,26 @@ class CfgVehicles {
                             };
                     };
             };
+            class ALiVE_MARKERS_OWNMAP_VANILLA: Combo
+            {
+                    property =  MVAR(ALiVE_MARKERS_OWNMAP_VANILLA);
+                    displayName = "$STR_ALIVE_MARKERS_OWNMAP_VANILLA";
+                    tooltip = "$STR_ALIVE_MARKERS_OWNMAP_VANILLA_COMMENT";
+                    defaultValue = """false""";
+                    class Values
+                    {
+                            class No
+                            {
+                                    name = "No";
+                                    value = "false";
+                            };
+                            class Yes
+                            {
+                                    name = "Yes";
+                                    value = "true";
+                            };
+                    };
+            };
             class ALiVE_DISABLEADMINACTIONS: Combo
             {
                     property =  MVAR(ALiVE_DISABLEADMINACTIONS);

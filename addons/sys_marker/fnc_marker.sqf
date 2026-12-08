@@ -58,6 +58,9 @@ ownMapMode - the Require ALiVE module's Advanced Markers On Own Map Only option:
 seesMarker - whether this player would see a stored marker by its Visible To setting
 tabletOpen - while the ALiVE Tablet is open, shows the markers the option keeps off this player's map ("tablet" only)
 tabletClose - takes them off again when the Tablet closes
+vanillaMode - Map Markers And Drawings Too (#1203): "off", or the Adv Markers On Own Map Only choice when it is set
+vanillaInit - on a player's machine, hides other players' map markers and drawings as that option says (#1203)
+vanillaHide - hides one map marker or drawing another player placed, keeping its alpha for the Tablet
 
 Examples:
 (begin example)
@@ -1076,6 +1079,11 @@ switch (_operation) do {
         // would normally see but that the option keeps off their map are put on it, and taken off on close
         case "tabletOpen": {
             _result = [];
+            // map markers and drawings other players placed show while the Tablet is open (#1203)
+            if (hasInterface && {([_logic, "vanillaMode"] call ALIVE_fnc_marker) == "tablet"}) then {
+                GVAR(vanillaTabletOpen) = true;
+                { if (_x in allMapMarkers) then { _x setMarkerAlphaLocal _y } } forEach (missionNamespace getVariable [QGVAR(vanillaHidden), createHashMap]);
+            };
             if (!hasInterface || {isNil QGVAR(STORE)} || {([_logic, "ownMapMode"] call ALIVE_fnc_marker) != "tablet"}) exitWith {};
             private _markersUid = getPlayerUID player;
             private _markersShown = [];
@@ -1092,6 +1100,63 @@ switch (_operation) do {
         case "tabletClose": {
             { deleteMarkerLocal _x } forEach (missionNamespace getVariable [QGVAR(tabletShown), []]);
             GVAR(tabletShown) = [];
+            if (missionNamespace getVariable [QGVAR(vanillaTabletOpen), false]) then {
+                GVAR(vanillaTabletOpen) = false;
+                { if (_x in allMapMarkers) then { _x setMarkerAlphaLocal 0 } } forEach (missionNamespace getVariable [QGVAR(vanillaHidden), createHashMap]);
+            };
+            _result = true;
+        };
+
+        // Map Markers And Drawings Too (#1203): the plain map markers and lines players place follow Adv Markers
+        // On Own Map Only as well. "off" unless both are set.
+        case "vanillaMode": {
+            _result = "off";
+            if (!isNil QMOD(require) && {(MOD(require) getVariable ["ALiVE_MARKERS_OWNMAP_VANILLA", "false"]) in [true, "true", 1, "1"]}) then {
+                _result = [_logic, "ownMapMode"] call ALIVE_fnc_marker;
+            };
+        };
+
+        // Each player's map keeps their own markers and drawings; the ones other players placed, in any channel,
+        // get a local alpha of 0. Drawn lines are map markers too. Markers made by scripts are left alone.
+        case "vanillaInit": {
+            _result = false;
+            if (!hasInterface || {!isNil QGVAR(vanillaHidden)}) exitWith {};
+            if (([_logic, "vanillaMode"] call ALIVE_fnc_marker) == "off") exitWith {};
+            GVAR(vanillaHidden) = createHashMap;     // marker -> the alpha its owner gave it
+            GVAR(vanillaTabletOpen) = false;
+            addMissionEventHandler ["MarkerCreated", {
+                params ["_marker", "_channel", "_owner", "_local"];
+                if (_local) exitWith {};
+                [objNull, "vanillaHide", [_marker]] call ALIVE_fnc_marker;
+            }];
+            // the owner moving or recolouring it shows it again on every map, so hide it again; a marker already
+            // at 0, or shown because the Tablet is open, is left as it is, so this never feeds itself
+            addMissionEventHandler ["MarkerUpdated", {
+                params ["_marker", "_local"];
+                if !(_marker in GVAR(vanillaHidden)) exitWith {};
+                if (markerAlpha _marker == 0) exitWith {};
+                GVAR(vanillaHidden) set [_marker, markerAlpha _marker];
+                if !(GVAR(vanillaTabletOpen)) then { _marker setMarkerAlphaLocal 0 };
+            }];
+            addMissionEventHandler ["MarkerDeleted", {
+                params ["_marker"];
+                GVAR(vanillaHidden) deleteAt _marker;
+            }];
+            // markers already on the map, as when joining a mission in progress
+            { [objNull, "vanillaHide", [_x]] call ALIVE_fnc_marker } forEach allMapMarkers;
+            _result = true;
+        };
+
+        case "vanillaHide": {
+            private _marker = _args param [0, ""];
+            _result = false;
+            if ((_marker find "_USER_DEFINED #") != 0) exitWith {};
+            if (_marker in GVAR(vanillaHidden)) exitWith {};
+            // "_USER_DEFINED #<id of the machine that placed it>/<number>/<channel>"
+            private _id = parseNumber ((_marker select [15]) splitString "/" param [0, "-1"]);
+            if (_id == clientOwner) exitWith {};
+            GVAR(vanillaHidden) set [_marker, markerAlpha _marker];
+            if !(GVAR(vanillaTabletOpen)) then { _marker setMarkerAlphaLocal 0 };
             _result = true;
         };
 
