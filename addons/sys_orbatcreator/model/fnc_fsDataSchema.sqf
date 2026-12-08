@@ -166,6 +166,8 @@ private _schema = createHashMapFromArray [
         ["category", "S", "", "id?"],
         ["crewUnit", "S", "", "id?"],
         ["crewClass", "S", "", "gear"],
+        // ALiVE crews it seat by seat: each seat's Gunner, Crew where none is picked (#1205)
+        ["crewBySeat", "B", false, ""],
         ["turrets", "L:turret", [], "", 16],
         ["texture", "S", "", "gear"],
         ["textures", "LS", [], "path", 16],

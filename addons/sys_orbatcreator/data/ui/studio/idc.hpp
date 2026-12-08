@@ -136,6 +136,8 @@
 #define FS_IDC_V_INITLABEL          14329
 #define FS_IDC_V_INIT               14330
 #define FS_IDC_V_INITEDIT           14331
+#define FS_IDC_V_BYSEAT             14332
+#define FS_IDC_V_BYSEATLABEL        14333
 
 // ---------------------------------------------------------------- Groups tab
 #define FS_IDC_G_CATEGORY           14401

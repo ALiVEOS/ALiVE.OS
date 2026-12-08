@@ -825,7 +825,7 @@
     <English>No %1 groups: every ALiVE placement needs them.</English>
 </Key>
 <Key ID="STR_ALIVE_FS_W_ALIVE_CREW">
-    <English>%1: ALiVE crews every seat from Crew. Set Crew to the gunner you picked, or ALiVE will use %2 in every seat.</English>
+    <English>%1: ALiVE crews every seat from Crew. Set Crew to the gunner you picked, or tick By seat, or ALiVE will use %2 in every seat.</English>
 </Key>
 <Key ID="STR_ALIVE_FS_W_LEGACY_PATCH">
     <English>Kept the old mod name(s) %1 so missions made with the old export still load.</English>
@@ -1555,6 +1555,12 @@
 </Key>
 <Key ID="STR_ALIVE_FS_N_CMP_PARTIAL">
     <English>%1 replaces only some categories of an existing faction, so only those were imported.</English>
+</Key>
+<Key ID="STR_ALIVE_FS_V_BYSEAT">
+    <English>By seat</English>
+</Key>
+<Key ID="STR_ALIVE_FS_V_BYSEAT_TIP">
+    <English>Crew Seat by Seat: ALiVE puts each seat's Gunner in that seat, and Crew in the driver's seat and in any seat left at As the base vehicle. Left off, ALiVE puts Crew in every seat, as before.</English>
 </Key>
 <Key ID="STR_ALIVE_FS_U_OPTIONAL">
     <English>Optional</English>

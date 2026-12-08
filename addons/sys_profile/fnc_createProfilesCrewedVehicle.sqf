@@ -83,11 +83,12 @@ for "_i" from 0 to _crewCountPositions - 1  do {
 
 // get crew classes
 
-private _crew = _vehicleClass call ALIVE_fnc_configGetVehicleCrew;
+// a class for each seat when the vehicle is crewed seat by seat (#1205), else its crew class in every one
+private _bySeat = [_vehicleClass, _countCrewPositions] call ALIVE_fnc_configGetVehicleCrew;
 private _crewClasses = [];
 private _crewPositions = [];
 for "_i" from 0 to _countCrewPositions - 1 do {
-    _crewClasses pushBack _crew;
+    _crewClasses pushBack (_bySeat select _i);
     _crewPositions pushBack +_position;
 };
 

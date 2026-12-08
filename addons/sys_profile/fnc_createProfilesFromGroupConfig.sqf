@@ -371,9 +371,12 @@ if(count _config > 0) then {
             _countCrewPositions = 2;
         };
 
-        // for all crew positions add units to the entity group
+        // for all crew positions add units to the entity group, seat by seat when the vehicle asks for it
+        // (#1205): the vehicle assignment below hands them the seats in this order. A faction substituted
+        // for another keeps its one crewman.
+        private _bySeat = if (_isInferredRedirect) then { [] } else { [_vehicleClass, _countCrewPositions] call ALIVE_fnc_configGetVehicleCrew };
         for "_i" from 0 to _countCrewPositions -1 do {
-            [_profileEntity, "addUnit", [_crew,_position,0,_vehicleRank]] call ALIVE_fnc_profileEntity;
+            [_profileEntity, "addUnit", [_bySeat param [_i, _crew],_position,0,_vehicleRank]] call ALIVE_fnc_profileEntity;
         };
 
         [_profileEntity,_profileVehicle] call ALIVE_fnc_createProfileVehicleAssignment;

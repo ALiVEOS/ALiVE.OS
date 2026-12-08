@@ -56,6 +56,8 @@ if !(_crew isEqualTo "") then {
     _lines pushBack (_i + "crew = " + (_crew call _q) + ";");
     _lines pushBack (_i + "typicalCargo[] = " + ([_crew] call _a) + ";");
 };
+// ALiVE crews it seat by seat, each turret's gunnerType where one is set (#1205)
+if (_e getOrDefault ["crewBySeat", false]) then { _lines pushBack (_i + "ALiVE_crewBySeat = 1;") };
 private _texture = _e getOrDefault ["texture", ""];
 if !(_texture isEqualTo "") then { _lines pushBack (_i + "textureList[] = " + ([_texture, 1] call _a) + ";") };
 private _textures = _e getOrDefault ["textures", []];

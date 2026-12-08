@@ -120,6 +120,8 @@ private _show = {
     (_display displayCtrl FS_IDC_V_CLASSAUTO) cbSetChecked (_entry getOrDefault ["classAuto", true]);
     (_display displayCtrl FS_IDC_V_OPTIONAL) cbSetChecked (_entry getOrDefault ["optional", false]);
     (_display displayCtrl FS_IDC_V_OPTIONAL) ctrlEnable !(_id isEqualTo "");
+    (_display displayCtrl FS_IDC_V_BYSEAT) cbSetChecked (_entry getOrDefault ["crewBySeat", false]);
+    (_display displayCtrl FS_IDC_V_BYSEAT) ctrlEnable !(_id isEqualTo "");
     // the Init Code, first line only
     private _code = _entry getOrDefault ["initCode", ""];
     private _first = trim ((_code splitString (toString [10, 13])) param [0, ""]);
@@ -250,9 +252,9 @@ private _show = {
     });
     (_display displayCtrl FS_IDC_V_CARGOEDIT) ctrlEnable !(_id isEqualTo "");
 
-    // the crew note: a gunner Crew does not match
+    // the crew note: a gunner Crew does not match, unless ALiVE crews it seat by seat
     private _crew = _entry getOrDefault ["crewUnit", ""];
-    private _odd = (_entry getOrDefault ["turrets", []]) findIf { private _g = _x getOrDefault ["gunnerUnit", ""]; !(_g isEqualTo "") && {_g != _crew} };
+    private _odd = if (_entry getOrDefault ["crewBySeat", false]) then { -1 } else { (_entry getOrDefault ["turrets", []]) findIf { private _g = _x getOrDefault ["gunnerUnit", ""]; !(_g isEqualTo "") && {_g != _crew} } };
     (_display displayCtrl FS_IDC_V_NOTE) ctrlSetStructuredText parseText (if (_odd < 0) then { "" } else {
         format ["<t color='#E6B422'>%1</t>", format [localize "STR_ALIVE_FS_W_ALIVE_CREW", _entry getOrDefault ["name", _id], if (_crew in _units) then { (_units get _crew) getOrDefault ["name", _crew] } else { getText (configFile >> "CfgVehicles" >> (getText (configFile >> "CfgVehicles" >> _base >> "crew")) >> "displayName") }]]
     });
@@ -358,6 +360,7 @@ switch (_op) do {
     case "class": { ["class", ctrlText (_display displayCtrl FS_IDC_V_CLASS)] call _set };
     case "classAuto": { ["classAuto", cbChecked (_display displayCtrl FS_IDC_V_CLASSAUTO)] call _set };
     case "optional": { ["optional", cbChecked (_display displayCtrl FS_IDC_V_OPTIONAL)] call _set };
+    case "bySeat": { ["crewBySeat", cbChecked (_display displayCtrl FS_IDC_V_BYSEAT)] call _set };
     case "category": {
         _args params [["_ctrl", controlNull], ["_index", -1]];
         if (_index < 0 || {_session getOrDefault ["vehFilling", false]}) exitWith {};

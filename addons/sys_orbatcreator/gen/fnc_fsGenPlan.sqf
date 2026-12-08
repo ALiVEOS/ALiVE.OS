@@ -429,8 +429,8 @@ private _realTurrets = { ("true" configClasses (_this >> "Turrets")) apply { con
         _users pushBackUnique (_id call _part);
         _stubUsers set [_key, _users];
     };
-    if (count _gunners > 0) then {
-        // ALiVE crews every seat of a profiled vehicle from crew alone
+    if (count _gunners > 0 && {!(_e getOrDefault ["crewBySeat", false])}) then {
+        // ALiVE crews every seat of a profiled vehicle from crew alone, unless it is crewed seat by seat
         private _crewNow = if (_crew isEqualTo "") then { getText (configFile >> "CfgVehicles" >> _base >> "crew") } else { _crew };
         if ((_gunners findIf { (toLower (_x select 1)) != toLower _crewNow }) >= 0) then {
             _warnings pushBack ["W_ALIVE_CREW", [_name, _crewNow]];

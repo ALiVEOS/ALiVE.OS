@@ -168,6 +168,7 @@ createHashMapFromArray [
     ["category", _category],
     ["crewUnit", _crewUnit],
     ["crewClass", _crewClass],
+    ["crewBySeat", getNumber (_cfg >> "ALiVE_crewBySeat") == 1],
     ["turrets", _turrets],
     ["texture", [_texture] call _gear],
     ["textures", _textures],

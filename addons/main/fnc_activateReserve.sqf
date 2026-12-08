@@ -336,9 +336,10 @@ if (_entryType == "VEHICLE") then {
         for "_i" from 0 to (count _vehiclePositions) - 3 do {
             _countCrewPositions = _countCrewPositions + (_vehiclePositions select _i);
         };
-        // Add vehicle's own crew (driver/gunner/commander).
+        // Add vehicle's own crew (driver/gunner/commander), seat by seat when the vehicle asks for it (#1205).
+        private _bySeat = [_vehicleClass, _countCrewPositions] call ALIVE_fnc_configGetVehicleCrew;
         for "_i" from 0 to _countCrewPositions - 1 do {
-            [_profileEntity, "addUnit", [_crew, _vehiclePos, 0, "PRIVATE"]] call ALIVE_fnc_profileEntity;
+            [_profileEntity, "addUnit", [_bySeat param [_i, _crew], _vehiclePos, 0, "PRIVATE"]] call ALIVE_fnc_profileEntity;
         };
 
         // Add dismount infantry from group config (Man entries).

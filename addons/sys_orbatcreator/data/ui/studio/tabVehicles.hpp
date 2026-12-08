@@ -149,7 +149,24 @@ class ALiVE_FS_TabVehicles : ALiVE_FS_RscGroup {
             idc = FS_IDC_V_CREW;
             x = FS_FIELD_X;
             y = (FS_H(12.2) + FS_SP_VLIST);
+            w = FS_NARROW_W;
             onLBSelChanged = "['crew', _this] call ALiVE_fnc_fsStudioTabVehicles";
+        };
+        // ALiVE crews it seat by seat (#1205)
+        class BySeat : ALiVE_FS_RscCheckBox {
+            idc = FS_IDC_V_BYSEAT;
+            tooltip = "$STR_ALIVE_FS_V_BYSEAT_TIP";
+            x = FS_SIDE_X;
+            y = (FS_H(12.2) + FS_SP_VLIST);
+            onCheckedChanged = "['bySeat', _this] call ALiVE_fnc_fsStudioTabVehicles";
+        };
+        class BySeatLabel : ALiVE_FS_RscLabel {
+            idc = FS_IDC_V_BYSEATLABEL;
+            text = "$STR_ALIVE_FS_V_BYSEAT";
+            tooltip = "$STR_ALIVE_FS_V_BYSEAT_TIP";
+            x = (FS_SIDE_X + FS_W(0.9));
+            y = (FS_H(12.2) + FS_SP_VLIST);
+            w = FS_W(2.1);
         };
 
         // seat name and gunner
