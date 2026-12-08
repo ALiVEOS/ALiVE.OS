@@ -3907,13 +3907,21 @@ switch (_operation) do {
                         case "idle": {
                             _opcomColor = "ColorYellow"
                         };
-                        case "reserve": {
+                        case "reserve";
+                        case "reserving": {
                             _opcomColor = "ColorGreen"
                         };
-                        case "defend": {
+                        case "defend";
+                        case "defending": {
                             _opcomColor = "ColorBlue"
                         };
+                        // "attack" is every objective the enemy holds, waiting its turn; only "attacking" ones
+                        // are being attacked, as many as Simultaneous Objectives allows. Both were red before
+                        // (and "attacking" white), so most of the map read as under attack
                         case "attack": {
+                            _opcomColor = "ColorOrange"
+                        };
+                        case "attacking": {
                             _opcomColor = "ColorRed"
                         };
                         default {
@@ -4040,7 +4048,8 @@ switch (_operation) do {
                 _intelTypeList lbadd "White - Unassigned";
                 _intelTypeList lbadd "Yellow - Idle";
                 _intelTypeList lbadd "Green - Reserve";
-                _intelTypeList lbadd "Red - Attack";
+                _intelTypeList lbadd "Orange - Enemy held";
+                _intelTypeList lbadd "Red - Being attacked";
                 _intelTypeList lbadd "Blue - Defend";
 
             } else {
@@ -5436,7 +5445,7 @@ switch (_operation) do {
                 case "reserving": {"ColorGreen"};
                 case "defend";
                 case "defending": {"ColorBlue"};
-                case "attack";
+                case "attack": {"ColorOrange"};
                 case "attacking": {"ColorRed"};
                 default {"ColorWhite"};
             };
