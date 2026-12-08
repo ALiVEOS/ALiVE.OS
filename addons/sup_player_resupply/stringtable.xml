@@ -1120,6 +1120,18 @@
 <Key ID="STR_ALIVE_HUB_REPAIR_TIME_COMMENT">
     <English>Seconds after a hub is destroyed or dismantled before it works again. 0: it stays down for the rest of the mission. A destroyed hub that can't be mended is replaced by a new object of the same kind, without anything set on the old one in Eden. A hub placed with damage off can't be destroyed, only dismantled.</English>
 </Key>
+<Key ID="STR_ALIVE_HUB_GROUPS">
+    <English>Offer AI Groups</English>
+</Key>
+<Key ID="STR_ALIVE_HUB_GROUPS_COMMENT">
+    <English>Yes, the default: the hub offers AI groups as its lists allow. No: it offers no AI groups at all, whatever Only These or Also name, so a hub can hand out just the vehicles and supplies named in Only These. No on the resupply tablet does the same for every hub.</English>
+</Key>
+<Key ID="STR_ALIVE_PR_GROUPS">
+    <English>Offer AI Groups</English>
+</Key>
+<Key ID="STR_ALIVE_PR_GROUPS_COMMENT">
+    <English>Yes, the default: the tablet offers AI groups as its lists allow. No: it offers no AI groups at all, whatever Only These or Also name, and neither does any Logistics Hub.</English>
+</Key>
 <Key ID="STR_ALIVE_HUB_CAPTURE">
     <English>Taken When Held</English>
 </Key>

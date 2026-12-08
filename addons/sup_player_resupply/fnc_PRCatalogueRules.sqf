@@ -130,6 +130,9 @@ switch (_operation) do {
             _listName = "STANDARD";
         };
         _result = ["merge", [["get", _listName] call ALIVE_fnc_lists, _result, false, true]] call ALIVE_fnc_lists;
+        // Offer AI Groups: No takes every group off the tablet, and off the hubs under it (#1201)
+        private _groups = _logic getVariable ["pr_groups", "true"];
+        if (_groups isEqualTo false || {_groups isEqualType "" && {(toLower _groups) in ["false", "0", "no"]}}) then { _result set ["noGroups", true] };
         // a hub with a List or Only These list of its own isn't cut to a List nobody chose
         _result set ["listDefault", _default];
         _logic setVariable ["pr_catalogueRules", _result];
@@ -170,7 +173,7 @@ switch (_operation) do {
         private _only = _rules getOrDefault ["onlyGroups", []];
         private _also = _rules getOrDefault ["alsoGroups", []];
         // a List whose kinds leave troops out takes every group out too, bar the Also ones
-        if (count _never + count _only > 0 || {(_rules getOrDefault ["kinds", []]) isNotEqualTo []}) then {
+        if (count _never + count _only > 0 || {(_rules getOrDefault ["kinds", []]) isNotEqualTo []} || {_rules getOrDefault ["noGroups", false]}) then {
             {
                 private _faction = _x;
                 private _categories = [_sortedGroups, _faction] call ALIVE_fnc_hashGet;

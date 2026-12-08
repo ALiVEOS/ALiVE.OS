@@ -253,8 +253,10 @@ switch (_op) do {
         if !(_tradeOwn in [0.5, 0.75, 1]) then { _tradeOwn = 0.75 };
         // Taken When Held (Jman, 4 Nov): a down hub comes back for the enemy holding its ground when its Repair Time is up
         private _capture = (toLower (["hub_capture", "false"] call _text)) in ["true", "1", "yes"];
+        // Offer AI Groups: No takes every group out of what the hub offers (#1201)
+        private _groups = !((toLower (["hub_groups", "true"] call _text)) in ["false", "0", "no"]);
         private _settings = [_side, _radius, _who, _names, ["hub_only", ""] call _text, ["hub_never", ""] call _text, ["hub_also", ""] call _text,
-            _dismantle, _dismantleTime, _repairTime, _dWho, ["hub_dismantle_list", ""] call _text, _list, _trade, _tradeOwn, _capture];
+            _dismantle, _dismantleTime, _repairTime, _dWho, ["hub_dismantle_list", ""] call _text, _list, _trade, _tradeOwn, _capture, _groups];
         if (_trade != "OFF") then { ALiVE_hub_tradeOn = true; publicVariable "ALiVE_hub_tradeOn" };
         _logic setVariable ["ALiVE_hub_settings", _settings, true];
         // Set Down At: a marker name or object classes, read by setDownAt
@@ -858,6 +860,7 @@ switch (_op) do {
             private _s = if (isNull _logic) then { nil } else { _logic getVariable "ALiVE_hub_settings" };
             if (isNil "_s") exitWith { _result = createHashMap };
             private _own = ["parse", [_s select 4, _s select 5, _s select 6]] call ALIVE_fnc_PRCatalogueRules;
+            if !(_s param [16, true]) then { _own set ["noGroups", true] };
             private _listName = _s param [12, ""];
             // a name no list has is Not set, as the tooltip says: the engine logs it, and the hub follows the tablet
             if (_listName isEqualType "" && {_listName != ""} && {!(isClass (missionConfigFile >> "CfgALiVELists" >> _listName) || {isClass (configFile >> "CfgALiVELists" >> _listName)})}) then {
@@ -889,6 +892,7 @@ switch (_op) do {
                     ["neverClasses", _prRules getOrDefault ["neverClasses", []]],
                     ["neverGroups", _prRules getOrDefault ["neverGroups", []]],
                     ["neverGear", _prRules getOrDefault ["neverGear", []]],
+                    ["noGroups", _prRules getOrDefault ["noGroups", false]],
                     ["kinds", [[], _prRules getOrDefault ["kinds", []]] select _cut],
                     ["vehicleKinds", [[], _prRules getOrDefault ["vehicleKinds", []]] select _cut],
                     ["staticTier", [-1, _prRules getOrDefault ["staticTier", -1]] select _cut],

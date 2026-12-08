@@ -1175,7 +1175,7 @@ switch(_operation) do {
             // them into its own rules below
             {
                 _logic setVariable [_x, _logic getVariable [_x, ""], true];
-            } forEach ["pr_restrictionWhitelist", "pr_restrictionBlacklist", "pr_restrictionAlso", "pr_list", "pr_list_name"];
+            } forEach ["pr_restrictionWhitelist", "pr_restrictionBlacklist", "pr_restrictionAlso", "pr_list", "pr_list_name", "pr_groups"];
             _logic setVariable ["pr_factionWhitelistSent", true, true];
         } else {
             // A player's machine waits for the server's copy, briefly: read too early, an empty

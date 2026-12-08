@@ -235,7 +235,7 @@ private _fnc_emptyRules = {
         ["onlyGroups", []], ["neverGroups", []], ["alsoGroups", []],
         ["onlyGear", []], ["neverGear", []], ["alsoGear", []],
         ["prices", createHashMap], ["kinds", []], ["vehicleKinds", []],
-        ["staticTier", -1], ["fieldWorksOnly", false], ["fieldWorksSet", false], ["fold", -1], ["onlyObjects", false], ["name", ""],
+        ["staticTier", -1], ["fieldWorksOnly", false], ["fieldWorksSet", false], ["fold", -1], ["onlyObjects", false], ["noGroups", false], ["name", ""],
         // names not in this game: [name, field] typed into a module, and a named list's own
         ["missing", []], ["listMissing", []]
     ]
@@ -321,6 +321,8 @@ switch (_operation) do {
         private _foldA = _base getOrDefault ["fold", -1];
         private _foldB = _over getOrDefault ["fold", -1];
         _rules set ["fold", if (_inherit && {_foldB >= 0}) then { _foldB } else { _foldA max _foldB }];
+        // Offer AI Groups set to No on either side takes every group out (#1201)
+        _rules set ["noGroups", (_base getOrDefault ["noGroups", false]) || {_over getOrDefault ["noGroups", false]}];
         private _objA = _base getOrDefault ["onlyObjects", false];
         private _objB = _over getOrDefault ["onlyObjects", false];
         if (_inherit || _own) then {
@@ -524,6 +526,8 @@ switch (_operation) do {
     case "allowsGroup": {
         _args params ["_rules", ["_faction", ""], ["_group", ""]];
         _result = call {
+            // Offer AI Groups set to No: no group at all, whatever Only These or Also name (#1201)
+            if (_rules getOrDefault ["noGroups", false]) exitWith { false };
             if ([_faction, _group, _rules getOrDefault ["neverGroups", []]] call _fnc_groupIn) exitWith { false };
             if ([_faction, _group, _rules getOrDefault ["alsoGroups", []]] call _fnc_groupIn) exitWith { true };
             private _kinds = _rules getOrDefault ["kinds", []];
@@ -542,7 +546,8 @@ switch (_operation) do {
         private _alsoGroups = _rules getOrDefault ["alsoGroups", []];
         private _kinds = _rules getOrDefault ["kinds", []];
         private _cut = _kinds isNotEqualTo [] && {!(_rules getOrDefault ["onlyObjects", false])};
-        if ((count _neverClasses + count _neverGroups > 0 || {_cut}) && {_forceMakeup isEqualType []}) then {
+        private _noGroups = _rules getOrDefault ["noGroups", false];
+        if ((count _neverClasses + count _neverGroups > 0 || {_cut} || {_noGroups}) && {_forceMakeup isEqualType []}) then {
             // [requestID, crates and stores, vehicles, 3 x individuals, 3 x groups]
             private _isOut = {
                 params ["_class"];
@@ -568,7 +573,7 @@ switch (_operation) do {
                             _x params [["_group", ""], ["_info", []]];
                             private _faction = if (_info isEqualType []) then { _info param [1, ""] } else { "" };
                             if (_group isEqualType "" && {_faction isEqualType ""}
-                                && {([_faction, _group, _neverGroups] call _fnc_groupIn) || {_troopsCut && {!([_faction, _group, _alsoGroups] call _fnc_groupIn)}}}) exitWith { _result = _group };
+                                && {_noGroups || {[_faction, _group, _neverGroups] call _fnc_groupIn} || {_troopsCut && {!([_faction, _group, _alsoGroups] call _fnc_groupIn)}}}) exitWith { _result = _group };
                         };
                     } forEach (_forceMakeup param [_x, []]);
                     if (_result != "") exitWith {};
@@ -581,7 +586,8 @@ switch (_operation) do {
         private _rules = _args;
         _result = (["onlyClasses", "neverClasses", "alsoClasses", "onlyGroups", "neverGroups", "alsoGroups", "onlyGear", "neverGear", "alsoGear", "kinds"] findIf { (_rules getOrDefault [_x, []]) isNotEqualTo [] }) < 0
             && {(_rules getOrDefault ["staticTier", -1]) < 0}
-            && {!(_rules getOrDefault ["fieldWorksOnly", false])};
+            && {!(_rules getOrDefault ["fieldWorksOnly", false])}
+            && {!(_rules getOrDefault ["noGroups", false])};
     };
 
     case "fold": {
@@ -651,7 +657,7 @@ switch (_operation) do {
             ["", format [", vehicles %1", _vk joinString " "]] select (_vk isNotEqualTo []),
             ["", format [", statics to tier %1", _tier]] select (_tier >= 0),
             ["", ", field works only"] select (_rules getOrDefault ["fieldWorksOnly", false]),
-            ["", ", one of each model"] select ((_rules getOrDefault ["fold", -1]) > 0),
+            (["", ", one of each model"] select ((_rules getOrDefault ["fold", -1]) > 0)) + (["", ", no AI groups"] select (_rules getOrDefault ["noGroups", false])),
             ["only"] call _n, ["never"] call _n, ["also"] call _n,
             count (_rules getOrDefault ["prices", createHashMap]),
             ["", format ["; %1 not in this game: %2", count _bad, _bad joinString ", "]] select (_bad isNotEqualTo [])
