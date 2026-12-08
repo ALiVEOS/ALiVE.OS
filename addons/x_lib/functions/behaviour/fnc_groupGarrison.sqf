@@ -244,7 +244,15 @@ if (count _staticWeapons > 0) then
         // group garrisoning again gives it back to him, or to its next man if he has a post already.
         (_weapon getVariable ["ALiVE_garrisonClaim", [objNull, 0]]) params ["_claimant", "_claimedUntil"];
         private _claimHeld = alive _claimant && {time < _claimedUntil};
-        if (alive _weapon && {locked _weapon != 2} && {(_weapon emptyPositions "Gunner") > 0}
+        // A gun whose turret doesn't throw out a dead gunner (RHS's Kord, NSV and SPG-9 among them) kept
+        // the body in its seat, so it read as full and nobody manned it again after its gunner was shot
+        // (#1199). The body is taken out, on the machine that owns it, and the gun counts as free.
+        private _deadGunner = gunner _weapon;
+        private _bodyInSeat = !isNull _deadGunner && {!alive _deadGunner};
+        if (_bodyInSeat && {alive _weapon}) then {
+            if (local _deadGunner) then { moveOut _deadGunner } else { [_deadGunner] remoteExecCall ["moveOut", _deadGunner] };
+        };
+        if (alive _weapon && {locked _weapon != 2} && {_bodyInSeat || {(_weapon emptyPositions "Gunner") > 0}}
             && {!_claimHeld || {group _claimant == _group}}) then {
             private _unit = [_units select 0, _claimant] select (_claimHeld && {_claimant in _units});
             // The seat and get-in commands only act on a man local to the machine running them,
