@@ -160,6 +160,9 @@ _saveServer = {
         [["updateList","ALiVE Persistence - Saving Data - Please Wait"],"ALIVE_fnc_mainTablet",_admin,false,false] spawn BIS_fnc_MP;
     };
 
+    // tells the War Room mod a save is under way (ALiVE_fnc_storeFile "busyStart"); not cleared, as the mission ends after it
+    ["busyStart"] call ALiVE_fnc_storeFile;
+
     if !(isNil QMOD(sys_player)) then {
         ["Exit - Server Player OPD"] call ALiVE_fnc_dump;
         [_id, "__SERVER__", _uid] call ALIVE_fnc_player_onPlayerDisconnected;

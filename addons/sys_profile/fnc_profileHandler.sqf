@@ -1033,6 +1033,8 @@ switch(_operation) do {
         private ["_message","_messages","_saveResult","_datahandler","_exportProfiles","_async","_missionName","_message"];
 
         _result = [false,[]];
+        // tells the War Room mod a save is under way (ALiVE_fnc_storeFile "busyStart")
+        ["busyStart"] call ALiVE_fnc_storeFile;
 
         private _splitAt = diag_tickTime;
         _exportProfiles = [_logic, "exportProfileData"] call MAINCLASS;
@@ -1073,6 +1075,7 @@ switch(_operation) do {
         if(ALiVE_SYS_DATA_DEBUG_ON) then {
             ["SYS PROFILE - SAVE PROFILE DATA RESULT: %1",_saveResult] call ALiVE_fnc_dump;
         };
+        ["busyEnd"] call ALiVE_fnc_storeFile;
 
     };
 
@@ -1528,6 +1531,8 @@ switch(_operation) do {
                 };
             };
             if (canSuspend) then { sleep 0.02 };
+            // a long save keeps the War Room mod waiting (ALiVE_fnc_storeFile "busyMore")
+            ["busyMore"] call ALiVE_fnc_storeFile;
         };
         ALiVE_profileExportCache = _cache;
         _result = count _cache;

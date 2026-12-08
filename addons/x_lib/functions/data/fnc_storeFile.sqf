@@ -336,7 +336,27 @@ switch (_op) do {
         };
     };
 
+    // ALiVE_saveBusyUntil tells the War Room mod a save is under way (8 Dec): it holds off its own heavy work until
+    // diag_tickTime passes it. A deadline, not true/false, so a save that stops on a script error frees it in three
+    // minutes by itself. Saves can overlap (a profile save inside an autosave), so a count says how many are running
+    // and the deadline is cleared when the last one ends. "busyMore" moves it out again during a long save.
+    case "busyStart": {
+        if (diag_tickTime >= (missionNamespace getVariable ["ALiVE_saveBusyUntil", 0])) then { ALiVE_saveBusyCount = 0 };
+        ALiVE_saveBusyCount = (missionNamespace getVariable ["ALiVE_saveBusyCount", 0]) + 1;
+        ALiVE_saveBusyUntil = (missionNamespace getVariable ["ALiVE_saveBusyUntil", 0]) max (diag_tickTime + 180);
+    };
+    case "busyMore": {
+        if ((missionNamespace getVariable ["ALiVE_saveBusyCount", 0]) > 0) then {
+            ALiVE_saveBusyUntil = (missionNamespace getVariable ["ALiVE_saveBusyUntil", 0]) max (diag_tickTime + 180);
+        };
+    };
+    case "busyEnd": {
+        ALiVE_saveBusyCount = ((missionNamespace getVariable ["ALiVE_saveBusyCount", 0]) - 1) max 0;
+        if (ALiVE_saveBusyCount == 0) then { ALiVE_saveBusyUntil = 0 };
+    };
+
     case "flush": {
+        ["busyStart"] call ALiVE_fnc_storeFile;
         private _askedBy = missionNamespace getVariable ["ALiVE_storeFile_by", ""];
         ALiVE_storeFile_by = nil;
         if (missionNamespace getVariable ["ALiVE_storeFile_dirtyOwn", false]) then {
@@ -406,10 +426,13 @@ switch (_op) do {
             if (isNil "ALiVE_storeFile_wrWaiter" || {scriptDone ALiVE_storeFile_wrWaiter}) then {
                 ALiVE_storeFile_wrWaiter = [] spawn {
                     waitUntil { sleep 1; isNil "ALiVE_storeFile_wrDue" || {diag_tickTime >= ALiVE_storeFile_wrDue} };
+                    ["busyStart"] call ALiVE_fnc_storeFile;
                     ["warRoomBackup"] call ALiVE_fnc_storeFile;
+                    ["busyEnd"] call ALiVE_fnc_storeFile;
                 };
             };
         };
+        ["busyEnd"] call ALiVE_fnc_storeFile;
     };
 };
 

@@ -76,6 +76,8 @@ private _handle = [_interval, _once] spawn {
         // a save asked for now (a trigger, a script, a War Room order) only waits for the two notices below;
         // the timed one gives the five seconds' warning first, as players expect it
 	    if (!_once) then { sleep 5 };
+	    // tells the War Room mod a save is under way, until the end of this pass (ALiVE_fnc_storeFile "busyStart")
+	    ["busyStart"] call ALiVE_fnc_storeFile;
 	    TitleText ["ALiVE IS PREPARING TO SAVE...","PLAIN"];
 	    sleep 1;
         ["IS SAVING..."] call ALiVE_fnc_dumpMPH;
@@ -319,6 +321,7 @@ private _handle = [_interval, _once] spawn {
         ALiVE_SYS_DATA_PNS_LASTSAVE = serverTime;
         ["SAVING FINISHED!"] call ALiVE_fnc_dumpMPH;
         ["SYS DATA PNS Autosave - the save held the server for %1 s%2%3", _heldFor, _writeText, _waitText] call ALiVE_fnc_dump;
+        ["busyEnd"] call ALiVE_fnc_storeFile;
 	    sleep 2;
 	    TitleText ["","PLAIN"];
 
