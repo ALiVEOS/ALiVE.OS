@@ -478,6 +478,20 @@ if (_entryType == "VEHICLE") then {
         // "Suspending not allowed in this context" if call'd from a PFH.
         [_profileEntity, _profileVehicle, _vehicleClass, _debug] spawn {
             params ["_pe", "_pv", "_vc", "_dbg"];
+            // The empty crew profile of a vehicle already in the world was spawned with it, so it is active with no
+            // soldiers. Despawn leaves an active profile with no units alone and spawn skips an active one, so the
+            // new crew was never made and the vehicle sat empty (NUC RCV2, 8 Dec). Set it inactive first.
+            if (([_pe, "active", false] call ALiVE_fnc_hashGet) && {([_pe, "units", []] call ALiVE_fnc_hashGet) isEqualTo []}) then {
+                private _emptyGroup = [_pe, "group", grpNull] call ALiVE_fnc_hashGet;
+                if (_emptyGroup isEqualType grpNull && {!isNull _emptyGroup}) then { _emptyGroup call ALiVE_fnc_DeleteGroupRemote };
+                [ALIVE_commandRouter, "deactivate", _pe] call ALIVE_fnc_commandRouter;
+                [_pe, "active", false] call ALiVE_fnc_hashSet;
+                [_pe, "group", grpNull] call ALiVE_fnc_hashSet;
+                [_pe, "leader", objNull] call ALiVE_fnc_hashSet;
+                private _peID = [_pe, "profileID"] call ALiVE_fnc_hashGet;
+                [ALIVE_profileHandler, "setInActive", [_peID, [_pe, "side"] call ALiVE_fnc_hashGet, _pe]] call ALIVE_fnc_profileHandler;
+                [ALIVE_profileHandler, "setEntityInActive", _peID] call ALIVE_fnc_profileHandler;
+            };
             [_pe, "despawn"] call ALIVE_fnc_profileEntity;
             [_pe, "spawn"] call ALIVE_fnc_profileEntity;
 
