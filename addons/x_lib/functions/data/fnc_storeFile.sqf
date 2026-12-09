@@ -90,7 +90,12 @@ private _fnc_later = {
 private _fnc_exactText = {
     if (isNil "_this") exitWith { "any" };
     if (_this isEqualType []) exitWith { "[" + ((_this apply { if (isNil "_x") then { "any" } else { _x call _fnc_exactText } }) joinString ",") + "]" };
-    if !(_this isEqualType 0) exitWith { str _this };
+    if (_this isEqualTypeAny ["", true]) exitWith { str _this };
+    // parseSimpleArray reads only numbers, text, true/false, arrays and any: a side goes as a marked text the restore
+    // turns back into the side, and a group, object or the like (gone by the next mission anyway) as any. Written as
+    // str they made the part unreadable: the player data of AshTray's backup holds groups and sides (9 Dec)
+    if (_this isEqualType west) exitWith { str ("#ALIVE_SIDE#" + str _this) };
+    if !(_this isEqualType 0) exitWith { "any" };
     private _s = str _this;
     // not a number, or too large for decimals: as str writes it
     if ((parseNumber _s) isEqualTo _this || {!(_this == _this)} || {abs _this >= 1e30}) exitWith { _s };
@@ -208,6 +213,71 @@ switch (_op) do {
         private _fnc_len = { forceUnicode 1; count _this };
         private _fnc_cut = { params ["_s", "_a", "_n"]; forceUnicode 1; _s select [_a, _n] };
         private _fnc_find = { params ["_s", "_t", "_a"]; forceUnicode 1; _s find [_t, _a] };
+        // A backup made before 9 Dec wrote a group, object or side as str ("<NULL-group>", "O Alpha 3-4", EAST), which
+        // parseSimpleArray cannot read. Each value outside the quotes that is not a number, true, false or any is put as
+        // any, and a side as the marked text the writer uses now
+        private _fnc_readable = {
+            private _c = toArray _this;
+            private _out = [];
+            private _seg = [];
+            private _in = false;
+            private _i = 0;
+            private _n = count _c;
+            private _flush = {
+                if (_seg isEqualTo []) exitWith {};
+                private _w = trim (toString _seg);
+                if !(_w in ["true", "false", "any", ""] || {_w regexMatch "-?[0-9.]+([eE][-+]?[0-9]+)?"}) then {
+                    private _s = ["WEST", "EAST", "GUER", "CIV", "LOGIC", "UNKNOWN", "ENEMY", "AMBIENT LIFE", "EMPTY"] find _w;
+                    _w = if (_s > -1) then { str ("#ALIVE_SIDE#" + _w) } else { "any" };
+                };
+                _out append toArray _w;
+                _seg = [];
+            };
+            while { _i < _n } do {
+                private _ch = _c select _i;
+                if (_in) then {
+                    _out pushBack _ch;
+                    if (_ch == 34) then {
+                        if (_i + 1 < _n && {(_c select (_i + 1)) == 34}) then { _out pushBack 34; _i = _i + 1 } else { _in = false };
+                    };
+                } else {
+                    switch (true) do {
+                        case (_ch == 34): { call _flush; _in = true; _out pushBack _ch };
+                        case (_ch in [91, 93, 44]): { call _flush; _out pushBack _ch };
+                        default { _seg pushBack _ch };
+                    };
+                };
+                _i = _i + 1;
+            };
+            call _flush;
+            toString _out
+        };
+        // true if the text has a value outside the quotes that is not a number, true, false or any (a word inside a
+        // quote can match too: the clean-up then changes nothing). Such text goes straight to the clean-up, as trying it
+        // first put a format error in the RPT
+        private _fnc_odd = {
+            private _m = _this regexFind ["[\[,][A-Za-z<][^,\]""\[]*"];
+            (_m findIf { !((((_x select 0) select 0) select [1]) in ["true", "false", "any"]) }) > -1
+        };
+        // the marked text of a side back into the side
+        private _fnc_sides = {
+            if (_this isEqualType "") exitWith {
+                private _s = ["#ALIVE_SIDE#WEST", "#ALIVE_SIDE#EAST", "#ALIVE_SIDE#GUER", "#ALIVE_SIDE#CIV", "#ALIVE_SIDE#LOGIC", "#ALIVE_SIDE#UNKNOWN",
+                    "#ALIVE_SIDE#ENEMY", "#ALIVE_SIDE#AMBIENT LIFE", "#ALIVE_SIDE#EMPTY"] find _this;
+                if (_s < 0) then { _this } else { [west, east, resistance, civilian, sideLogic, sideUnknown, sideEnemy, sideAmbientLife, sideEmpty] select _s }
+            };
+            if (_this isEqualType []) exitWith { _this apply { if (isNil "_x") then { nil } else { _x call _fnc_sides } } };
+            _this
+        };
+        // a part reads back only if writing what was read gives the same text: parseSimpleArray can report a format
+        // error and still give back a one-item array of part of it (AshTray's player data, 9 Dec)
+        private _fnc_readBack = {
+            params ["_t"];
+            private _one = parseSimpleArray ("[" + _t + "]");
+            if (isNil "_one" || {!(_one isEqualType [])} || {count _one != 1} || {isNil {_one select 0}}) exitWith { nil };
+            if !(((_one select 0) call _fnc_exactText) isEqualTo _t) exitWith { nil };
+            _one select 0
+        };
         private _list = "alive_wr" callExtension ["restoreList", []];
         // no War Room mod, or nothing to restore
         if ((_list param [2, 1]) != 0 || {!((_list param [0, ""]) select [0, 1] == "[")}) exitWith {};
@@ -283,6 +353,7 @@ switch (_op) do {
                     };
                     // each name and its store, read as data only (nothing in the file is run); one fault and nothing is written
                     private _stores = [];
+                    private _cleaned = [];
                     private _why = _err2;
                     if (_why == "") then {
                         private _size = _all call _fnc_len;
@@ -314,11 +385,17 @@ switch (_op) do {
                                     _at = _at + _n + 1;
                                     // most names hold a store; a few hold plain text or a number, so the text is read as the
                                     // one item of an array, and anything that does not read back as exactly one item is a fault
-                                    private _one = parseSimpleArray ("[" + _text + "]");
-                                    // a format error can give nothing back at all: "count" on that failed, the test came out
-                                    // as neither true nor false, and the name went on into the restore unread (AshTray, 9 Dec)
-                                    if (isNil "_one" || {!(_one isEqualType [])} || {count _one != 1} || {isNil {_one select 0}}) exitWith { _why = format ["%1 does not read back", _name] };
-                                    _stores pushBack [_name, _one select 0];
+                                    private _v = if (_text call _fnc_odd) then { nil } else { [_text] call _fnc_readBack };
+                                    if (isNil "_v") then {
+                                        private _clean = _text call _fnc_readable;
+                                        if !(_clean isEqualTo _text) then {
+                                            _v = [_clean] call _fnc_readBack;
+                                            if (!isNil "_v") then { _cleaned pushBack _name };
+                                        };
+                                    };
+                                    if (isNil "_v") exitWith { _why = format ["%1 does not read back", _name] };
+                                    if (([_text, "#ALIVE_SIDE#", 0] call _fnc_find) > -1 || {_name in _cleaned}) then { _v = _v call _fnc_sides };
+                                    _stores pushBack [_name, _v];
                                 };
                             };
                         };
@@ -334,6 +411,9 @@ switch (_op) do {
                         apply { _x select [0, count _x - 8] } select { !(_x in _inBackup) };
                     if (_leftAlone isNotEqualTo []) then {
                         ["[ALiVE Data] Restore: %1 saved name(s) in this mission's own save file are not in the backup and were left as they are: %2", count _leftAlone, _leftAlone joinString ", "] call ALiVE_fnc_dump;
+                    };
+                    if (_cleaned isNotEqualTo []) then {
+                        ["[ALiVE Data] Restore: %1 part(s) of the backup held groups, objects or sides written the old way, read as empty (a side as the side): %2", count _cleaned, _cleaned joinString ", "] call ALiVE_fnc_dump;
                     };
                     { ["set", _x select 0, _x select 1] call ALiVE_fnc_storeFile } forEach _stores;
                     ["flush"] call ALiVE_fnc_storeFile;
