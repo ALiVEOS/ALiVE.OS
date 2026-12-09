@@ -237,7 +237,10 @@ switch (_op) do {
             private _total = -1;
             private _err = "";
             while { _err == "" && {_total < 0 || {_at < (_total min _upTo)}} } do {
-                private _r = "alive_wr" callExtension ["restoreRead", [_file, _at, 8000]];
+                // the position goes as text: a number of a million or more goes as "1.00569e+006", six figures, and the
+                // mod read from a few letters too early, so a backup over a million letters came back with letters
+                // repeated (AshTray's 07:30 backup, 9 Dec). A whole number up to 16,777,216 is exact as text.
+                private _r = "alive_wr" callExtension ["restoreRead", [_file, _at toFixed 0, 8000]];
                 private _p = if ((_r param [2, 1]) == 0 && {((_r param [0, ""]) select [0, 1]) == "["}) then { parseSimpleArray (_r select 0) } else { [] };
                 if (count _p < 3 || {(_p select 1) <= 0}) then {
                     _err = format ["the War Room mod could not read it at letter %1 (%2)", _at, (_r param [0, ""]) select [0, 200]];
