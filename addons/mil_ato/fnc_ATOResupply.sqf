@@ -616,6 +616,22 @@ switch(_operation) do {
         } else {
             ["ALIVE_fnc_ATOResupply - the delivery for %1 could not be taken on (%2), building one instead",
                 _tail, _taken] call ALiVE_fnc_dump;
+            // A delivered plane arrives in the air and is refused as airborne. Nothing re-offers it: the sweep only
+            // takes aircraft for tails that want one, and this tail gets a new hull below, so the delivered pair
+            // stayed as a second aircraft for the same tail, through a save and load (KH, 8 Dec, delivery 875). The
+            // pair is removed here, crew first, as consume does. Refusals for any other reason (a player aboard,
+            // another module's mark) are left alone.
+            if (_taken isEqualType [] && {((_taken param [1, ""]) find "airborne") == 0} && {!isNil "ALiVE_profileHandler"}) then {
+                private _ent = if (_entId isEqualTo "") then { nil } else { [ALiVE_profileHandler, "getProfile", _entId] call ALiVE_fnc_ProfileHandler };
+                if (!isNil "_ent" && {_ent isEqualType []}) then { [_ent, "destroy"] call ALIVE_fnc_profileEntity };
+                private _veh = [ALiVE_profileHandler, "getProfile", _vehId] call ALiVE_fnc_ProfileHandler;
+                if (!isNil "_veh" && {_veh isEqualType []}) then {
+                    private _obj = [_veh, "vehicle", objNull] call ALIVE_fnc_hashGet;
+                    if (_obj isEqualType objNull && {!isNull _obj}) then { { if (!isPlayer _x) then { deleteVehicle _x } } forEach (crew _obj) };
+                    [_veh, "destroy"] call ALIVE_fnc_profileVehicle;
+                };
+                ["ALIVE_fnc_ATOResupply - the refused delivery for %1 (vehicle '%2', crew '%3') was removed", _tail, _vehId, _entId] call ALiVE_fnc_dump;
+            };
             [_ledger, "setReplacement", [_tail, "selfCreate"]] call ALIVE_fnc_ATOLedger;
             _result = false;
         };
