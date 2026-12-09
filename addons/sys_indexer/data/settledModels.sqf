@@ -1,4 +1,4 @@
-// Generated 2026-12-09 from 191 terrain indexes in addons/main/static: every model at least two indexes list and
+// Generated 2026-12-09 from 192 terrain indexes in addons/main/static: every model at least two indexes list and
 // all of them categorise the same way (4203 models: 2637 categorised, 1566 blacklist only). The in-game indexer
 // fills these in without asking when its Known Categories setting is Yes. Regenerated, not edited by hand.
 [
