@@ -1377,6 +1377,7 @@ switch(_operation) do {
 
             private _artilleryWarned = false;
             private _artilleryFallback = 0;
+            private _artilleryGroupNames = [];
             // rocket artillery (4-5km min range) has nothing to shoot at on small
             // terrains - defer rockets there and vehicle-compose howitzers instead
             private _smallMapForRockets = worldSize < 10240;
@@ -1483,6 +1484,7 @@ switch(_operation) do {
                             };
                         } else {
                             _groups pushback _group;
+                            _artilleryGroupNames pushBack _group;
                         };
                     } else {
                         _artilleryFallback = _artilleryFallback + 1;
@@ -2034,7 +2036,9 @@ switch(_operation) do {
 
                                 {
                                     if (([_x,"type"] call ALiVE_fnc_HashGet) == "entity") then {
-                                        [_x, "setActiveCommand", [_command,"spawn",_radius]] call ALIVE_fnc_profileEntity;
+                                        // an artillery group holds its spot, as a battery built from vehicles does: given the patrol
+                                        // every vehicle group gets, its guns drove round the camp between fire missions (#1207)
+                                        if (!(_group in _artilleryGroupNames) && {(_profiles findIf { ([_x, "type", ""] call ALiVE_fnc_HashGet) == "vehicle" && {[[_x, "vehicleClass", ""] call ALiVE_fnc_HashGet] call ALIVE_fnc_isArtillery} }) < 0}) then { [_x, "setActiveCommand", [_command,"spawn",_radius]] call ALIVE_fnc_profileEntity };
                                         [_x, "homeCluster", _cluster] call ALiVE_fnc_HashSet;
                                         private _profileID = [_x, "profileID"] call ALiVE_fnc_HashGet;
                                         if (!_gunForcedActive && {!_isAir}) then {

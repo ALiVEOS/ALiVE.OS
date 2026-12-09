@@ -392,7 +392,7 @@ if (_entryType == "VEHICLE") then {
                             {
                                 switch ([_x, "type"] call ALiVE_fnc_hashGet) do {
                                     case "entity": {
-                                        [_x, "setActiveCommand", ["ALIVE_fnc_ambientMovement", "spawn", [_guardRadius, "SAFE", [0,0,0], _logic getVariable ["ALiVE_patrolLimits", []]]]] call ALIVE_fnc_profileEntity;
+                                        if !([_entryVehicle] call ALIVE_fnc_isArtillery) then { [_x, "setActiveCommand", ["ALIVE_fnc_ambientMovement", "spawn", [_guardRadius, "SAFE", [0,0,0], _logic getVariable ["ALiVE_patrolLimits", []]]]] call ALIVE_fnc_profileEntity };
                                         // a woken vehicle of a Dug In commander parks at the objective it holds instead of patrolling (WoodenPlankGames,
                                         // Discord 30 Oct)
                                         private _wokenFaction = toLower ([_x, "faction", ""] call ALiVE_fnc_hashGet);
@@ -456,7 +456,10 @@ if (_entryType == "VEHICLE") then {
         // group that joins the cluster's active force; OPCOM picks
         // them up at next tick (busy=false above) and re-tasks as
         // needed.
-        [_profileEntity, "setActiveCommand", ["ALIVE_fnc_ambientMovement", "spawn", [_guardRadius, "SAFE", [0,0,0], _logic getVariable ["ALiVE_patrolLimits", []]]]] call ALIVE_fnc_profileEntity;
+        // except an artillery piece: it holds where it woke, as a placed battery does (#1207)
+        if !([_vehicleClass] call ALIVE_fnc_isArtillery) then {
+            [_profileEntity, "setActiveCommand", ["ALIVE_fnc_ambientMovement", "spawn", [_guardRadius, "SAFE", [0,0,0], _logic getVariable ["ALiVE_patrolLimits", []]]]] call ALIVE_fnc_profileEntity;
+        };
         // a woken vehicle of a Dug In commander parks at the objective it holds instead of patrolling (WoodenPlankGames,
         // Discord 30 Oct)
         private _wokenFaction = toLower ([_profileEntity, "faction", ""] call ALiVE_fnc_hashGet);

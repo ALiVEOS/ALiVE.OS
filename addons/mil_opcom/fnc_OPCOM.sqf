@@ -3952,7 +3952,12 @@ switch (_operation) do {
             private _active = [_profile,"active", false] call ALIVE_fnc_HashGet;
             private _activeCommands = [_profile,"activeCommands", []] call ALIVE_fnc_HashGet;
 
-            if (!_active && { _activeCommands isequalto [] }) then {
+            // an artillery group is left without orders on purpose: it holds its spot for fire missions (#1207)
+            private _isArtyGroup = (([_profile,"vehiclesInCommandOf",[]] call ALIVE_fnc_HashGet) findIf {
+                private _v = [ALIVE_profileHandler,"getProfile",_x] call ALIVE_fnc_profileHandler;
+                !isNil "_v" && {[[_v,"vehicleClass",""] call ALIVE_fnc_HashGet] call ALIVE_fnc_isArtillery}
+            }) > -1;
+            if (!_active && { _activeCommands isequalto [] } && {!_isArtyGroup}) then {
                 [_profile,"clearActiveCommands"] call ALIVE_fnc_profileEntity;
                 [_profile,"setActiveCommand", ["ALIVE_fnc_ambientMovement","spawn",[200,"SAFE",[0,0,0]]]] call ALIVE_fnc_profileEntity;
             };

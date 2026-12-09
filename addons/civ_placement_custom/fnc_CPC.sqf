@@ -1446,9 +1446,11 @@ switch (_operation) do {
                                 ["[ALiVE Reserve DEBUG] CPC-VEHICLE-ACTIVE faction=%1 totalCount=%2 group=%3 class=%4 pos=%5 elapsed=%6ms", _groupFaction, _totalCount, _group, _activeVehClass, _position, round ((diag_tickTime - _activeT0) * 1000)] call ALiVE_fnc_dump;
                             };
 
+                            // an artillery group holds its spot for fire missions instead of patrolling (#1207)
+                            private _isArtyGroup = (_profiles findIf { ([_x, "type"] call ALiVE_fnc_HashGet) == "vehicle" && {[[_x, "vehicleClass", ""] call ALiVE_fnc_HashGet] call ALIVE_fnc_isArtillery} }) > -1;
                             {
                                 if (([_x, "type"] call ALiVE_fnc_HashGet) == "entity") then {
-                                    [_x, "setActiveCommand", [_command, "spawn", _radius]] call ALIVE_fnc_profileEntity;
+                                    if (!_isArtyGroup) then { [_x, "setActiveCommand", [_command, "spawn", _radius]] call ALIVE_fnc_profileEntity };
                                     [_x, "homeCluster", _cluster] call ALiVE_fnc_HashSet;
                                     private _profileID = [_x, "profileID"] call ALiVE_fnc_HashGet;
                                     if (!_gunForcedActive && {!_isAir}) then {

@@ -1748,7 +1748,9 @@ switch(_operation) do {
 
                             {
                                 if (([_x,"type"] call ALiVE_fnc_HashGet) == "entity") then {
-                                    [_x, "setActiveCommand", [_command,"spawn",_radius]] call ALIVE_fnc_profileEntity;
+                                    // an artillery group holds its spot, as a battery built from vehicles does: given the patrol
+                                    // every vehicle group gets, its guns drove round the objective between fire missions (#1207)
+                                    if (!(_group in _artilleryGroupNames) && {(_profiles findIf { ([_x, "type", ""] call ALiVE_fnc_HashGet) == "vehicle" && {[[_x, "vehicleClass", ""] call ALiVE_fnc_HashGet] call ALIVE_fnc_isArtillery} }) < 0}) then { [_x, "setActiveCommand", [_command,"spawn",_radius]] call ALIVE_fnc_profileEntity };
                                     [_x, "homeCluster", _cluster] call ALiVE_fnc_HashSet;
                                     private _profileID = [_x, "profileID"] call ALiVE_fnc_HashGet;
                                     if (!_gunForcedActive) then {
