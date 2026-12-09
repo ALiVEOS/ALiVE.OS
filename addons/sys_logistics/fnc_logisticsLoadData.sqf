@@ -49,9 +49,13 @@ if (isNil QGVAR(DATAHANDLER)) then {
     [GVAR(DATAHANDLER),"storeType",true] call ALIVE_fnc_Data;
 };
 
+private _readT0 = diag_tickTime;
 _data = [GVAR(DATAHANDLER), "bulkLoad", ["sys_logistics", _missionName, _async]] call ALIVE_fnc_Data;
+private _readT1 = diag_tickTime;
 
 _data = [MOD(SYS_LOGISTICS),"convertData",_data] call ALiVE_fnc_logistics;
+// for the load's times line: reading the save, converting it
+GVAR(LOADTIMES) = [_readT1 - _readT0, diag_tickTime - _readT1];
 
 if (!(isnil "_this") && {typeName _this == "BOOL"} && {!_this}) exitwith {
 

@@ -247,6 +247,13 @@ switch (_operation) do {
                 if (!isNil QGVAR(STARTPOSEH)) then { removeMissionEventHandler ["EntityCreated", GVAR(STARTPOSEH)]; GVAR(STARTPOSEH) = nil };
                 ["SYS LOGISTICS - saved objects put back %1 s into the mission: %2 s waiting for the data system, %3 s reading the save, %4 s putting them back",
                     round time, round (_loadT1 - _loadT0), round (_loadT2 - _loadT1), round (diag_tickTime - _loadT2)] call ALiVE_fnc_dump;
+                // each step on its own, so a slow load's RPT names the slow one (AshTray, 9 Dec: 71 s, and with the mission
+                // already running it went on for many minutes)
+                private _lt = missionNamespace getVariable [QGVAR(LOADTIMES), [0, 0]];
+                private _st = missionNamespace getVariable [QGVAR(STATETIMES), [0, 0, 0, 0, 0, 0]];
+                private _s1 = { (round (_this * 10)) / 10 };
+                ["SYS LOGISTICS - load times: reading the save %1 s, converting it %2 s, matching %3 s, making and setting objects %4 s, placing them on vehicles %5 s, ACE cargo queued %6 s; %7 saved records, %8 mission objects",
+                    (_lt select 0) call _s1, (_lt select 1) call _s1, (_st select 0) call _s1, (_st select 1) call _s1, (_st select 2) call _s1, (_st select 3) call _s1, _st select 4, _st select 5] call ALiVE_fnc_dump;
 
                 // what was placed on a vehicle goes with it when it is destroyed (#1143)
                 addMissionEventHandler ["EntityKilled", {
@@ -1471,6 +1478,7 @@ switch (_operation) do {
         };
 
         case "state" : {
+            private _stateT0 = diag_tickTime;
             //read by a save: a Combat Support ground vehicle is driven by its AI crew, and a vehicle's spot is
             //only taken when a player gets out of a crew seat, so every save kept its old one and a load put it
             //back there (AshTray on Discord, 4 Nov). Take the spot of each one already in the store now.
@@ -1685,7 +1693,11 @@ switch (_operation) do {
                         private _obj = _x;
                         private _start = _obj getVariable QGVAR(STARTPOS);
                         private _prefix = (typeOf _obj) + "_";
-                        private _taken = (_startObjects select {_x != _obj && {typeOf _x == typeOf _obj} && {(_x distance2D _obj) < 30}}) apply {[MOD(SYS_LOGISTICS),"id",_x] call ALiVE_fnc_logistics};
+                        // the keys of its neighbours of the same class, worked out only once a record of its class is
+                        // found: done for every Eden object it went through all of them each time, and on a mission
+                        // with a few thousand that took over a minute; scheduled, with the mission already running,
+                        // the load never finished (AshTray, 9 Dec)
+                        private _taken = nil;
                         private _best = "";
                         private _bestDist = 10;
                         {
@@ -1693,7 +1705,10 @@ switch (_operation) do {
                             private _recEden = if ((_x find _prefix) == 0) then { [[GVAR(STORE),_x] call ALiVE_fnc_HashGet, QGVAR(EDITOR), false] call ALiVE_fnc_HashGet } else { false };
                             if (_recEden isEqualType "") then { _recEden = (toLower _recEden) in ["true", "1"] };
                             if (_recEden isEqualType 0) then { _recEden = _recEden != 0 };
-                            if ((_x find _prefix) == 0 && {_recEden isEqualTo true} && {!(_x in _existing)} && {!(_x in _taken)} && {_x != _id}) then {
+                            if ((_x find _prefix) == 0 && {_recEden isEqualTo true} && {!(_x in _existing)} && {_x != _id} && {
+                                if (isNil "_taken") then { _taken = (_startObjects select {_x != _obj && {typeOf _x == typeOf _obj} && {(_x distance2D _obj) < 30}}) apply {[MOD(SYS_LOGISTICS),"id",_x] call ALiVE_fnc_logistics} };
+                                !(_x in _taken)
+                            }) then {
                                 private _parts = (_x select [count _prefix]) splitString "_";
                                 private _at = [];
                                 if (count _parts >= 2) then {
@@ -1757,6 +1772,7 @@ switch (_operation) do {
                 };
             } foreach _startObjects;
             ["SYS LOGISTICS - load: %1 saved entries, %2 matched to mission objects, %3 of them found under an older key", _savedCount, count _existing, _movedKeys] call ALiVE_fnc_dump;
+            private _stateT1 = diag_tickTime;
 
             //creating and remapping non existing vehicles
             {
@@ -1924,7 +1940,9 @@ switch (_operation) do {
 
             //Put each object placed on a vehicle back on it (#1143). Saved beside it, it stays there if that
             //vehicle didn't come back.
+            private _stateT2 = diag_tickTime;
             [_logic, "restorePlaced", _startObjects + _createdObjects] call ALiVE_fnc_logistics;
+            private _stateT3 = diag_tickTime;
 
             //Put each vehicle's saved ACE cargo back into it (#1186). A save without the list leaves ACE's start cargo
             {
@@ -1934,6 +1952,9 @@ switch (_operation) do {
                     if (_list isEqualType []) then { [_logic, "aceCargoWrite", [_x, _list]] call ALiVE_fnc_logistics };
                 };
             } forEach (_startObjects + _createdObjects);
+            // for the load's times line: matching, making and setting the objects, placing them on vehicles, the ACE
+            // cargo (only queued here: each vehicle's goes in on its own), and how many records and mission objects
+            GVAR(STATETIMES) = [_stateT1 - _stateT0, _stateT2 - _stateT1, _stateT3 - _stateT2, diag_tickTime - _stateT3, _savedCount, count _startObjects];
 
             // Delay building destruction to start of mission or clients and dedicated server will be out of sync
             _buildings spawn {
