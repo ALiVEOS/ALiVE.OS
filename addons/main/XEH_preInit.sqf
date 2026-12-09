@@ -165,12 +165,28 @@ ALiVE_fnc_mortarPit = {
     } forEach [0, 90, 270];
     _bags
 };
-// The same for every static mortar among a group's profiles, made where each profile was put.
+// The same for every static mortar among a group's profiles. The spot is checked first, as the mortar's
+// spawn would check it, and the mortar is then kept on it (exactPosition): checked only when it spawned, the
+// pit's own sandbags made the spot look taken and the mortar was moved out, 10 m or more from its pit (#1207).
 ALiVE_fnc_mortarPitsForProfiles = {
     params [["_profiles", [], [[]]]];
     {
-        if (([_x, "type", ""] call ALIVE_fnc_hashGet) == "vehicle" && {([_x, "vehicleClass", ""] call ALIVE_fnc_hashGet) isKindOf "StaticMortar"}) then {
-            [[_x, "position", []] call ALIVE_fnc_hashGet, [_x, "direction", 0] call ALIVE_fnc_hashGet] call ALiVE_fnc_mortarPit;
+        private _class = [_x, "vehicleClass", ""] call ALIVE_fnc_hashGet;
+        if (([_x, "type", ""] call ALIVE_fnc_hashGet) == "vehicle" && {_class isKindOf "StaticMortar"}) then {
+            private _pos = [_x, "position", []] call ALIVE_fnc_hashGet;
+            private _dir = [_x, "direction", 0] call ALIVE_fnc_hashGet;
+            if (count _pos >= 2 && {!surfaceIsWater _pos}) then {
+                private _fit = [_class, _pos, 100, "auto", _dir] call ALiVE_fnc_findVehicleSpawnPosition;
+                if (count _fit >= 2) then {
+                    _pos = _fit select 0;
+                    _dir = _fit select 1;
+                    [_x, "position", _pos] call ALIVE_fnc_profileVehicle;
+                    [_x, "direction", _dir] call ALIVE_fnc_profileVehicle;
+                    if (count ([_x, "despawnPosition", []] call ALIVE_fnc_hashGet) > 0) then { [_x, "despawnPosition", _pos] call ALIVE_fnc_profileVehicle };
+                };
+                [_x, "exactPosition", true] call ALIVE_fnc_hashSet;
+                [_pos, _dir] call ALiVE_fnc_mortarPit;
+            };
         };
     } forEach _profiles;
 };
