@@ -1,5 +1,5 @@
-// Generated 2026-12-09 from 190 terrain indexes in addons/main/static: every model at least two indexes list and
-// all of them categorise the same way (4199 models: 2637 categorised, 1562 blacklist only). The in-game indexer
+// Generated 2026-12-09 from 191 terrain indexes in addons/main/static: every model at least two indexes list and
+// all of them categorise the same way (4203 models: 2637 categorised, 1566 blacklist only). The in-game indexer
 // fills these in without asking when its Known Categories setting is Yes. Regenerated, not edited by hand.
 [
     ["a3\air_f_orange\uav_06\box_uav_06_f.p3d", ["ALIVE_Indexing_Blacklist"]],
@@ -2144,6 +2144,8 @@
     ["ca\roads2\asf2_10 75.p3d", ["ALIVE_Indexing_Blacklist"]],
     ["ca\roads2\dam\dam_barrier_40\dam_barrier_40.p3d", ["ALIVE_Indexing_Blacklist"]],
     ["ca\roads2\dam\dam_conc\dam_concp_20.p3d", ["ALIVE_Indexing_Blacklist"]],
+    ["ca\roads2\kr_t_asf3_mud.p3d", ["ALIVE_Indexing_Blacklist"]],
+    ["ca\roads2\kr_t_mud_mud.p3d", ["ALIVE_Indexing_Blacklist"]],
     ["ca\roads2\path_10 100.p3d", ["ALIVE_Indexing_Blacklist"]],
     ["ca\roads2\path_10 25.p3d", ["ALIVE_Indexing_Blacklist"]],
     ["ca\roads2\path_10 50.p3d", ["ALIVE_Indexing_Blacklist"]],
@@ -2527,12 +2529,14 @@
     ["ca\structures_pmc\misc\shed\shed_w02_pmc.p3d", ["ALIVE_civilianSettlementBuildingTypes"]],
     ["ca\structures_pmc\misc\shed\shed_w03_pmc.p3d", ["ALIVE_civilianSettlementBuildingTypes"]],
     ["ca\water2\fishing_boat\fishing_boat.p3d", ["ALIVE_Indexing_Blacklist"]],
+    ["ca\water2\lhd\helper_snaper.p3d", ["ALIVE_Indexing_Blacklist"]],
     ["ca\water2\lhd\lhd_1.p3d", ["ALIVE_Indexing_Blacklist"]],
     ["ca\water2\lhd\lhd_2.p3d", ["ALIVE_Indexing_Blacklist"]],
     ["ca\water2\lhd\lhd_3.p3d", ["ALIVE_Indexing_Blacklist"]],
     ["ca\water2\lhd\lhd_4.p3d", ["ALIVE_Indexing_Blacklist"]],
     ["ca\water2\lhd\lhd_5.p3d", ["ALIVE_Indexing_Blacklist"]],
     ["ca\water2\lhd\lhd_6.p3d", ["ALIVE_Indexing_Blacklist"]],
+    ["ca\water2\lhd\lhd_elev_r.p3d", ["ALIVE_Indexing_Blacklist"]],
     ["ca\water2\lhd\lhd_house_1.p3d", ["ALIVE_Indexing_Blacklist"]],
     ["ca\water2\lhd\lhd_house_2.p3d", ["ALIVE_Indexing_Blacklist"]],
     ["ca\water2\lhd\misc_wall_lamp.p3d", ["ALIVE_Indexing_Blacklist"]],
