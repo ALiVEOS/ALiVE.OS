@@ -261,6 +261,24 @@
 <Key ID="STR_ALIVE_CS_UI_RELOCATE_CLICK">
     <English>Click the map where the battery is to go, then Relocate Battery.</English>
 </Key>
+<Key ID="STR_ALIVE_CS_UI_NOROUND">
+    <English>This battery has no rounds to fire. Pick another battery.</English>
+    <Chinesesimp>该炮兵连没有可发射的弹药。请选择其他炮兵连。</Chinesesimp>
+    <Chinese>該砲兵連沒有可發射的彈藥。請選擇其他砲兵連。</Chinese>
+    <Spanish>Esta batería no tiene munición para disparar. Elige otra batería.</Spanish>
+    <French>Cette batterie n'a aucune munition à tirer. Choisissez une autre batterie.</French>
+    <Portuguese>Esta bateria não tem munições para disparar. Escolha outra bateria.</Portuguese>
+    <Russian>У этой батареи нет снарядов. Выберите другую батарею.</Russian>
+</Key>
+<Key ID="STR_ALIVE_CS_UI_RELOCATE_TOO_CLOSE">
+    <English>Too close to the target. Pick a spot further back.</English>
+    <Chinesesimp>离目标太近。请选择更靠后的位置。</Chinesesimp>
+    <Chinese>離目標太近。請選擇更靠後的位置。</Chinese>
+    <Spanish>Demasiado cerca del objetivo. Elige un punto más atrás.</Spanish>
+    <French>Trop près de la cible. Choisissez un endroit plus en arrière.</French>
+    <Portuguese>Demasiado perto do alvo. Escolha um local mais atrás.</Portuguese>
+    <Russian>Слишком близко к цели. Выберите точку подальше.</Russian>
+</Key>
 <Key ID="STR_ALIVE_CS_UI_RELOCATE_WATER">
     <English>A battery can't set up in the water: pick a spot on land.</English>
 </Key>

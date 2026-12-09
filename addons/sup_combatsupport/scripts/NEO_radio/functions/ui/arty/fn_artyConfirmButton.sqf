@@ -52,6 +52,10 @@ _ordnanceType = _artyOrdnanceTypeLb lbData (lbCurSel _artyOrdnanceTypeLb);
 
 //_ord = [_battery, _ordnanceType] CALL ALIVE_fnc_GetMagazineType;
 _ord = [_battery, _ordnanceType] CALL ALIVE_fnc_getArtyMagazineType;
+// a battery with no rounds of any kind it can fire (all set to 0 in the module) has nothing in the round list.
+// The order went out with no round: the gun could not be ranged, so it was offered a move and drove to the
+// target (#1208)
+if (_ordnanceType == "" || {_ord isEqualTo ""}) exitWith { hint localize "STR_ALIVE_CS_UI_NOROUND" };
 
 _rate = switch (_artyRateOfFireLb lbData (lbCurSel _artyRateOfFireLb)) do
 {
@@ -95,6 +99,11 @@ _battery setVariable ["NEO_radioArtyUnitStatus", "MISSION", true];
 // where this battery last fired, for every player: picking it on the tablet again pans the map
 // there, the spot a follow-up mission is usually called on (AshTray on Discord, 4 Nov)
 _battery setVariable ["NEO_radioArtyLastTarget", +_pos, true];
+
+// the click is spent on this mission: a later Relocate asks for a new spot. Kept, Relocate took the target grid
+// itself and sent the battery onto its own target (#1208). Another mission on this grid still uses the marker
+// left at it (NEO_supportMarkerArtyLastShot below)
+uinamespace setVariable ["NEO_artyMarkerCreated", nil];
 
 // remember where this fire mission was called. A marker at the target grid that
 // stays on the map after the tablet closes, so a ranging round can be followed

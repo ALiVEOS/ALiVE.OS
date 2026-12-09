@@ -30,6 +30,10 @@ if ((_battery getVariable ["NEO_radioArtyUnitStatus", ""]) == "NONE") exitWith {
     private _pos = getMarkerPos (NEO_radioLogic getVariable "NEO_supportMarker");
     _pos set [2, 0];
     if (surfaceIsWater _pos) exitWith { hint localize "STR_ALIVE_CS_UI_RELOCATE_WATER" };
+    // not within its minimum firing range, and never under 500 m, of the target it is on or last fired at: it can't
+    // fire at it from there (#1208). The battery checks again when the order reaches it
+    private _last = _battery getVariable ["NEO_radioArtyLastTarget", []];
+    if (_last isNotEqualTo [] && {_pos distance2D _last < (500 max (((typeOf _battery) call NEO_fnc_artyUnitFiringDistance) select 0))}) exitWith { hint localize "STR_ALIVE_CS_UI_RELOCATE_TOO_CLOSE" };
     _battery setVariable ["NEO_radioArtyRelocate", [_pos, _callSignPlayer, player], true];
     [player, ["STR_ALIVE_CS_MSG_RELOCATE", _callsign, _callSignPlayer, mapGridPosition _pos], "side"] call NEO_fnc_messageBroadcast;
     [lbCurSel 655565] call NEO_fnc_radioRefreshUi;

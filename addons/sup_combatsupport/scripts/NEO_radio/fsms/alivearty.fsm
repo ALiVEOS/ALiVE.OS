@@ -334,6 +334,11 @@ class FSM
                                          "_grp setVariable [""mortar"", (typeOf (vehicle _battery)) in [""O_Mortar_01_F"", ""B_Mortar_01_F"", ""I_Mortar_01_F""]];" \n
                                          "private _tubesUp = (_grp getVariable [""supportWeaponArray"",[]]) select { alive _x && {alive gunner _x} };" \n
                                          "private _carriers = (units _grp) select { alive _x && {vehicle _x == _x} && {_x != leader _grp} && {!(_x getVariable [""packAssistant"", false])} };" \n
+                                         "// not within its minimum firing range, and never under 500 m, of the target it is on or last fired at (#1208)" \n
+                                         "private _lastT = _battery getVariable [""NEO_radioArtyLastTarget"", []];" \n
+                                         "if (_lastT isNotEqualTo [] && {((_req select 0) distance2D _lastT) < (500 max ((_class call NEO_fnc_artyUnitFiringDistance) select 0))}) then {" \n
+                                         "    [[(leader _grp), [""STR_ALIVE_CS_UI_RELOCATE_TOO_CLOSE""], ""side""],""NEO_fnc_messageBroadcast"",true,false] spawn BIS_fnc_MP;" \n
+                                         "} else {" \n
                                          "if (_grp getVariable [""mortar"", false] && {count _carriers < count _tubesUp}) then {" \n
                                          "    // nobody to carry the tubes: it stays, home unchanged, and says so" \n
                                          "    [[(leader _grp), [""STR_ALIVE_CS_ARTY_MSG_RELOCATE_REFUSED"", _callsignPlayer, _callsign], ""side""],""NEO_fnc_messageBroadcast"",true,false] spawn BIS_fnc_MP;" \n
@@ -349,6 +354,7 @@ class FSM
                                          "    (leader _grp) setVariable [""ALIVE_CombatSupport_Base"", _pos, true];" \n
                                          "    _grp setVariable [""ALiVE_CS_relocating"", true];" \n
                                          "    _grp setVariable [""NEO_radioArtyNotInBase"", true];" \n
+                                         "};" \n
                                          "};"/*%FSM</ACTION""">*/;
                                 };
                                 /*%FSM</LINK>*/
@@ -441,7 +447,19 @@ class FSM
                                         precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
                                         condition=/*%FSM<CONDITION""">*/"!_inRange" \n
                                          ""/*%FSM</CONDITION""">*/;
-                                        action=/*%FSM<ACTION""">*/"[""ARTY FSM (NOT IN RANGE): _inRange: %1"",_inRange] call ALiVE_fnc_dump;"/*%FSM</ACTION""">*/;
+                                        action=/*%FSM<ACTION""">*/"[""ARTY FSM (NOT IN RANGE): _inRange: %1"",_inRange] call ALiVE_fnc_dump;" \n
+                                         "// a move into range is offered only when one of at most 2 km brings the target inside the battery's reach, and it" \n
+                                         "// stops no nearer than half as far again as its minimum. Its reach is measured with the round chosen: with no round" \n
+                                         "// there is nothing to measure, and the move was offered with no reach to stop at (#1208)" \n
+                                         "_moveCapOk = false;" \n
+                                         "if (_ordnance != """") then {" \n
+                                         "    private _band = [_units, _ordnance, _class] call NEO_fnc_artyUnitFiringDistance;" \n
+                                         "    private _d = (leader _grp) distance2D _target;" \n
+                                         "    private _stop = ((0.9 * (_d min (_band select 1))) max (1.5 * (_band select 0)));" \n
+                                         "    _moveCapOk = (_band select 1) > 0 && {(_d - _stop) <= 2000};" \n
+                                         "    [""ARTY FSM (NOT IN RANGE): reach %1, distance %2, the move would be %3 m, allowed %4"", _band, round _d, round (_d - _stop), _moveCapOk] call ALiVE_fnc_dump;" \n
+                                         "};" \n
+                                         ""/*%FSM</ACTION""">*/;
                                 };
                                 /*%FSM</LINK>*/
                                 /*%FSM<LINK "proceed">*/
@@ -857,7 +875,7 @@ class FSM
                                         priority = 1.000000;
                                         to="__9";
                                         precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
-                                        condition=/*%FSM<CONDITION""">*/"_canMove"/*%FSM</CONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_canMove && {_moveCapOk}"/*%FSM</CONDITION""">*/;
                                         action=/*%FSM<ACTION""">*/"_battery setVariable [""NEO_radioArtyUnitStatus"", ""RESPONSE"", true];" \n
                                          "" \n
                                          "[(_units select 0), _callsign, side leader _grp, _battery,_callsignPlayer] spawn" \n
@@ -1011,6 +1029,8 @@ class FSM
                                          "    _radiusMove = _radiusMove min (0.9 * _reach * sqrt (0 max (1 - 2 * _dh / _reach)));" \n
                                          "};" \n
                                          "_radiusMove = _radiusMove max (1.5 * (_firingDistance select 0));" \n
+                                         "// and never more than 2 km from where it stands (#1208)" \n
+                                         "_radiusMove = _radiusMove max (_distTarget - 2000);" \n
                                          "// and on dry ground with room round it: the search below only takes dry spots but falls back to this point" \n
                                          "// when it finds none, and each man goes to a point 50 m round the stop, so a stop at sea or by the water's" \n
                                          "// edge sends men into the sea, where the team stops and never sets up. A stop with water within 60 m is" \n
@@ -1185,7 +1205,11 @@ class FSM
                                         priority = 0.000000;
                                         to="__12";
                                         precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
-                                        condition=/*%FSM<CONDITION""">*/"{ _x call ALiVE_fnc_unitReadyRemote } count units _grp == count units _grp && {_grp getVariable [""ALiVE_CS_mortarMove"", """"] != ""packing""}" \n
+                                        condition=/*%FSM<CONDITION""">*/"// in place once what was sent there has got there: a mortar team's men, or a battery's guns. The crew of a gun" \n
+                                         "// were never given its destination, so on a machine other than theirs they read as arrived at once, and the" \n
+                                         "// battery reported itself set up before it had moved (#1208)" \n
+                                         "private _sent = if (_grp getVariable [""mortar"", false]) then { units _grp } else { _units select { alive _x } };" \n
+                                         "({ _x call ALiVE_fnc_unitReadyRemote } count _sent) == count _sent && {_grp getVariable [""ALiVE_CS_mortarMove"", """"] != ""packing""}" \n
                                          ""/*%FSM</CONDITION""">*/;
                                         action=/*%FSM<ACTION""">*/"// IF its a mortar team, get them to assemble mortars" \n
                                          "" \n
@@ -1302,7 +1326,11 @@ class FSM
                                         priority = 0.000000;
                                         to="__18";
                                         precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
-                                        condition=/*%FSM<CONDITION""">*/"{ _x call ALiVE_fnc_unitReadyRemote } count units _grp == count units _grp && {_grp getVariable [""ALiVE_CS_mortarMove"", """"] != ""packing""}" \n
+                                        condition=/*%FSM<CONDITION""">*/"// in place once what was sent there has got there: a mortar team's men, or a battery's guns. The crew of a gun" \n
+                                         "// were never given its destination, so on a machine other than theirs they read as arrived at once, and the" \n
+                                         "// battery reported itself set up before it had moved (#1208)" \n
+                                         "private _sent = if (_grp getVariable [""mortar"", false]) then { units _grp } else { _units select { alive _x } };" \n
+                                         "({ _x call ALiVE_fnc_unitReadyRemote } count _sent) == count _sent && {_grp getVariable [""ALiVE_CS_mortarMove"", """"] != ""packing""}" \n
                                          ""/*%FSM</CONDITION""">*/;
                                         action=/*%FSM<ACTION""">*/"_grp setVariable [""NEO_radioArtyNotInBase"", nil];" \n
                                          "private _stayed = _grp getVariable [""ALiVE_CS_refused"", false];" \n
