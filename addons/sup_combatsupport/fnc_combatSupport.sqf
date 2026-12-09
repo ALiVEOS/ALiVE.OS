@@ -858,7 +858,9 @@ switch(_operation) do {
 
                             if (count _veh == 0) then {
                                 _grp = createGroup _side;
+                                _grp setVariable ["ALIVE_profileIgnore", true];
                                 _veh = createVehicle [_type, _pos, [], 0, "CAN_COLLIDE"];
+                                _veh setVariable ["ALIVE_CombatSupport", true]; _veh setVariable ["ALIVE_profileIgnore", true]; // before its crew: the profiler must not take it in that gap (#1210)
                                 // made on a slope its stand is moved off below (NEO_fnc_csClearStand): held still until then. Left to itself, a
                                 // Blackfoot on Quickstart's 18 degree CAS stand slid down the hill and was destroyed (6 Dec)
                                 if (_height <= 0 && {(_pos select 2) < 1.5} && {((surfaceNormal _pos) select 2) < 0.985}) then { _veh enableSimulationGlobal false };
@@ -877,6 +879,7 @@ switch(_operation) do {
                                 // an empty aircraft placed for it gets its crew here
                                 if (isNull driver _veh) then {
                                     _grp = createGroup _side;
+                                    _grp setVariable ["ALIVE_profileIgnore", true];
                                     createVehicleCrew _veh;
                                     (crew _veh) joinSilent _grp;
                                     _grp addVehicle _veh;
@@ -1041,7 +1044,9 @@ switch(_operation) do {
 
                             if (count _veh == 0) then {
                                 _grp = createGroup _side;
+                                _grp setVariable ["ALIVE_profileIgnore", true];
                                 _veh = createVehicle [_type, _pos, [], 0, "CAN_COLLIDE"];
+                                _veh setVariable ["ALIVE_CombatSupport", true]; _veh setVariable ["ALIVE_profileIgnore", true]; // before its crew: the profiler must not take it in that gap (#1210)
                                 // made on a slope its stand is moved off below (NEO_fnc_csClearStand): held still until then. Left to itself, a
                                 // Blackfoot on Quickstart's 18 degree CAS stand slid down the hill and was destroyed (6 Dec)
                                 if (_height <= 0 && {(_pos select 2) < 1.5} && {((surfaceNormal _pos) select 2) < 0.985}) then { _veh enableSimulationGlobal false };
@@ -1065,6 +1070,7 @@ switch(_operation) do {
                                     createVehicleCrew _veh;
                                     if (getNumber (configFile >> "CfgVehicles" >> _type >> "isUav") != 1) then {
                                         _grp = createGroup _side;
+                                        _grp setVariable ["ALIVE_profileIgnore", true];
                                         (crew _veh) joinSilent _grp;
                                         _grp addVehicle _veh;
                                     };
@@ -1252,7 +1258,7 @@ switch(_operation) do {
                              if (_class == "SPE_leFH18" && _side != playerSide) then {
                              	 if (count _veh > 0) then {_veh = _veh select 0; _grp = group _veh} else {_veh = nil; _grp = createGroup playerSide};
                              } else {
-                               if (count _veh > 0) then {_veh = _veh select 0; _grp = group _veh} else {_veh = nil; _grp = createGroup _side};
+                               if (count _veh > 0) then {_veh = _veh select 0; _grp = group _veh} else {_veh = nil; _grp = createGroup _side; _grp setVariable ["ALIVE_profileIgnore", true]};
                              };
                              // an empty gun placed for the battery gets its crew here, in a group of the
                              // battery's side (an enemy-side leFH18 serves the players, as above)
@@ -1285,9 +1291,11 @@ switch(_operation) do {
 
                                     if (isNil "_tempclass") then {
                                         _veh = createVehicle [_class, _vehPos, [], 0, "CAN_COLLIDE"];
+                                        _veh setVariable ["ALIVE_CombatSupport", true]; _veh setVariable ["ALIVE_profileIgnore", true]; // before its crew: the profiler must not take it in that gap (#1210)
                                         _artyBatteries pushback _veh;
                                     } else {
                                         _veh = createVehicle [_tempclass, _vehPos, [], 0, "CAN_COLLIDE"];
+                                        _veh setVariable ["ALIVE_CombatSupport", true]; _veh setVariable ["ALIVE_profileIgnore", true]; // before its crew: the profiler must not take it in that gap (#1210)
                                         _artyBatteries pushback _veh;
                                     };
                                     _veh setDir _vehDir;
@@ -1399,6 +1407,7 @@ switch(_operation) do {
                                         for "_i" from 1 to ceil((count (units _grp))/4) do {
                                             private "_car";
                                             _car = createVehicle [_cars select 0, [position (leader _grp),1,100,1,0,4,0] call bis_fnc_findSafePos, [], 0, "NONE"];
+                                            _car setVariable ["ALIVE_CombatSupport", true]; _car setVariable ["ALIVE_profileIgnore", true]; // before its crew: the profiler must not take it in that gap (#1210)
                                             _grp addVehicle _car;
                                             _artyBatteries pushback _car;
                                         };

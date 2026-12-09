@@ -742,6 +742,10 @@ switch (_operation) do {
             // in one step, so a pause in this script can't leave it unprotected. Taken off at the settle check.
             isNil {
                 _vehicle = createVehicle [_vehicleClass, _position, [], 0, _special];
+                // marked as this profile's from the start (#1210): Player Logistics saves any vehicle with no profile id,
+                // and filling the cargo below gave it a look before the id was set further down, so it saved every
+                // profile-spawned vehicle with cargo and made it again on load
+                _vehicle setVariable ["profileID", _profileID];
                 _vehicle allowDamage false;
                 _vehicle setVariable ["ALiVE_spawnHits", (getAllHitPointsDamage _vehicle) param [2, []]];
                 _vehicle setVariable ["ALiVE_spawnGuardEH", _vehicle addEventHandler ["Dammaged", {
