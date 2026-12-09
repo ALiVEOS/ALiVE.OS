@@ -1432,11 +1432,18 @@ switch(_operation) do {
                             // Water-aware random pick - up to 10 retries to
                             // avoid dropping infantry in water when the module
                             // anchor is coastal. Fallback to the anchor.
+                            // Each try must also be clear of objects for 2 m: a point picked inside a composition's H-barrier,
+                            // razorwire or bags put the group inside it, and a pinned garrison found no seat to move to (#1207).
+                            // A dry point is the fallback when 20 tries find nothing clear.
                             private _guardPos = _guardAnchor;
-                            for "_try" from 1 to 10 do {
+                            private _dryPos = [];
+                            private _clearPos = [];
+                            for "_try" from 1 to 20 do {
                                 private _candidate = [_guardAnchor, _guardJitter] call CBA_fnc_RandPos;
-                                if (!surfaceIsWater _candidate) exitWith { _guardPos = _candidate };
+                                if (!surfaceIsWater _candidate && {_dryPos isEqualTo []}) then { _dryPos = _candidate };
+                                if (!surfaceIsWater _candidate && {(_candidate isFlatEmpty [2, -1, -1, 1, 0, false, objNull]) isNotEqualTo []}) exitWith { _clearPos = _candidate };
                             };
+                            if (_clearPos isNotEqualTo []) then { _guardPos = _clearPos } else { if (_dryPos isNotEqualTo []) then { _guardPos = _dryPos } };
                             // Still in the water: dry ground by the nearest land within the objective, if there is any,
                             // scattered no more than 50 m so the guards stay by the objective.
                             if (surfaceIsWater _guardPos) then {

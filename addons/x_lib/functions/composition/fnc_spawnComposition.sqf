@@ -318,6 +318,13 @@ if !(_position in (_comp select 0)) then {
     [MOD(PCOMPOSITIONS), "compositions",_comp] call ALiVE_fnc_hashSet;
 };
 
+// Men already standing where it was built are moved out of its objects (#1207): an AI commander's defences go up
+// near the objectives its own men hold, and the site search does not count men as in the way.
+if (!isNil "ALiVE_fnc_unitInObject" && {_created isNotEqualTo []}) then {
+    private _reach = 5 + selectMax (_created apply { _x distance2D _position });
+    { if (!isPlayer _x) then { [_x, true] call ALiVE_fnc_unitInObject } } forEach (_position nearEntities ["CAManBase", _reach]);
+};
+
 // Save created objects for removal during runtime
 _charge = createVehicle ["ALIVE_DemoCharge_Remote_Ammo",_position, [], 0, "CAN_COLLIDE"];
 _charge setvariable [QGVAR(COMPOSITION_OBJECTS),_created];

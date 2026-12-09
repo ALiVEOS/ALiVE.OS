@@ -147,6 +147,48 @@ ALiVE_fnc_taskTime = {
     _base - _total
 };
 
+// A man inside an object (#1207): something solid whose top is between his knees and 1.9 m over his feet, with
+// nothing over him when looking up from his knees, so he is in it rather than under a roof or a net. A building
+// is left alone, as men are put in buildings on purpose. Returns true if he was in one; with move true he goes to
+// the nearest spot within 20 m that the same test calls clear (rings out from him; the engine's own empty-spot
+// search counted a heap of garbage bags as room for a man). Men in vehicles and men held on a floor are skipped.
+ALiVE_fnc_unitInObject = {
+    params ["_u", ["_move", false]];
+    if (isNull _u || {vehicle _u != _u} || {_u getVariable ["ALiVE_garrisonHeld", false]}) exitWith { false };
+    private _fnc_in = {
+        params ["_feet", "_u"];
+        private _hit = (lineIntersectsSurfaces [_feet vectorAdd [0, 0, 2], _feet vectorAdd [0, 0, 0.4], _u, objNull, true, 1, "GEOM", "NONE"]) param [0, []];
+        private _obj = _hit param [2, objNull];
+        // a camo net slopes to the ground at its edges, and seen from under that edge it shows no underside
+        !isNull _obj && {!(_obj isKindOf "Man")} && {(_obj buildingPos -1) isEqualTo []} && {((toLower typeOf _obj) find "camonet") < 0}
+            && {(((_hit select 0) select 2) - (_feet select 2)) < 1.9}
+            && {((lineIntersectsSurfaces [_feet vectorAdd [0, 0, 0.4], _feet vectorAdd [0, 0, 2.2], _u, objNull, true, 1, "GEOM", "NONE"]) findIf { (_x select 2) isEqualTo _obj }) < 0}
+    };
+    private _feet = getPosASL _u;
+    if !([_feet, _u] call _fnc_in) exitWith { false };
+    if (_move) then {
+        private _clear = [];
+        {
+            private _r = _x;
+            for "_a" from 0 to 315 step 45 do {
+                private _c = (ASLToAGL _feet) getPos [_r, _a];
+                _c set [2, 0];
+                if (!surfaceIsWater _c && {!([AGLToASL _c, _u] call _fnc_in)} && {(lineIntersectsSurfaces [(AGLToASL _c) vectorAdd [0, 0, 2], (AGLToASL _c) vectorAdd [0, 0, 0.4], _u, objNull, true, 1, "GEOM", "NONE"]) isEqualTo []}) exitWith { _clear = _c };
+            };
+            if (_clear isNotEqualTo []) exitWith {};
+        } forEach [1.5, 3, 5, 8, 12, 20];
+        // a line for each of the first 20 moved, so a report of men standing in the open beside a camp can be
+        // traced to this without a busy server writing one per soldier
+        ALiVE_unitInObjectMoved = (missionNamespace getVariable ["ALiVE_unitInObjectMoved", 0]) + 1;
+        private _hitObj = ((lineIntersectsSurfaces [_feet vectorAdd [0, 0, 2], _feet vectorAdd [0, 0, 0.4], _u, objNull, true, 1, "GEOM", "NONE"]) param [0, []]) param [2, objNull];
+        if (ALiVE_unitInObjectMoved <= 20) then {
+            ["ALiVE: %1 was inside %2 at %3, so he was moved %4", _u, typeOf _hitObj, mapGridPosition (ASLToAGL _feet), if (_clear isEqualTo []) then { "nowhere (no clear spot within 20 m)" } else { format ["%1 m", round (_clear distance2D (ASLToAGL _feet))] }] call ALiVE_fnc_dump;
+        };
+        if (_clear isNotEqualTo []) then { _u setPosATL _clear };
+    };
+    true
+};
+
 // Mortar pit (#1194): sandbags on three sides of a static mortar, 2.6 m out, open at the back where the crew
 // gets in. Left out where sandbags already stand within 4 m of the gun (a composition that brings its own).
 // Takes the gun's position and direction; returns the sandbags made, so a caller that removes the gun can

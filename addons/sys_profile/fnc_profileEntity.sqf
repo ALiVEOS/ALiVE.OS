@@ -1611,6 +1611,11 @@ switch(_operation) do {
                 };
             } forEach _unitClasses;
 
+            // Out of any object they were put inside (#1207): the men are made where they may collide, so a group placed on a
+            // camp's H-barrier, razorwire or sandbags stood inside it. Cover in front of a man, a net or roof over him and a
+            // building he is put in all leave him where he is (ALiVE_fnc_unitInObject, main XEH_preInit).
+            if (!isNil "ALiVE_fnc_unitInObject") then { { [_x, true] call ALiVE_fnc_unitInObject } forEach _units };
+
             // the men held on a high floor follow their leader again once he moves off it (an order through the
             // profile lets them go sooner). An order given to the group itself (a Zeus or mission waypoint) lets
             // them go too: with his men held, the leader of a group given one stood on the floor and the group
