@@ -513,7 +513,7 @@ ALiVE_fnc_recruitVehicle = {
             sleep 2;
             if (isNull _this || {!alive _this}) exitWith {};
             [[ALiVE_SYS_LOGISTICS, "setEH", [_this]], "ALIVE_fnc_logistics", false, false] call BIS_fnc_MP;
-            [ALiVE_SYS_LOGISTICS, "updateObject", [_this]] call ALIVE_fnc_logistics;
+            [ALiVE_SYS_LOGISTICS, "keep", [_this]] call ALIVE_fnc_logistics;
         };
     };
     _veh call _code;

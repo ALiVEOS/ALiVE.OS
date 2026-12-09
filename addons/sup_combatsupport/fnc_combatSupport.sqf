@@ -861,6 +861,7 @@ switch(_operation) do {
                                 _grp setVariable ["ALIVE_profileIgnore", true];
                                 _veh = createVehicle [_type, _pos, [], 0, "CAN_COLLIDE"];
                                 _veh setVariable ["ALIVE_CombatSupport", true]; _veh setVariable ["ALIVE_profileIgnore", true]; // before its crew: the profiler must not take it in that gap (#1210)
+                                if (!isNil "ALiVE_SYS_LOGISTICS") then { [ALiVE_SYS_LOGISTICS, "ownedClean", _veh] call ALiVE_fnc_logistics }; // a copy an older save made of it goes (#1210)
                                 // made on a slope its stand is moved off below (NEO_fnc_csClearStand): held still until then. Left to itself, a
                                 // Blackfoot on Quickstart's 18 degree CAS stand slid down the hill and was destroyed (6 Dec)
                                 if (_height <= 0 && {(_pos select 2) < 1.5} && {((surfaceNormal _pos) select 2) < 0.985}) then { _veh enableSimulationGlobal false };
@@ -982,6 +983,7 @@ switch(_operation) do {
 
                             // set ownership flag for other modules
                             _veh setVariable ["ALIVE_CombatSupport", true];
+                            if (!isNil "ALiVE_SYS_LOGISTICS") then { [ALiVE_SYS_LOGISTICS, "ownedClean", _veh] call ALiVE_fnc_logistics }; // a copy an older save made of it goes (#1210)
                             _veh setVariable ["NEO_transportAvailableTasks", _tasks, true];
 
                             // Military Logistics Simulation settings.
@@ -1047,6 +1049,7 @@ switch(_operation) do {
                                 _grp setVariable ["ALIVE_profileIgnore", true];
                                 _veh = createVehicle [_type, _pos, [], 0, "CAN_COLLIDE"];
                                 _veh setVariable ["ALIVE_CombatSupport", true]; _veh setVariable ["ALIVE_profileIgnore", true]; // before its crew: the profiler must not take it in that gap (#1210)
+                                if (!isNil "ALiVE_SYS_LOGISTICS") then { [ALiVE_SYS_LOGISTICS, "ownedClean", _veh] call ALiVE_fnc_logistics }; // a copy an older save made of it goes (#1210)
                                 // made on a slope its stand is moved off below (NEO_fnc_csClearStand): held still until then. Left to itself, a
                                 // Blackfoot on Quickstart's 18 degree CAS stand slid down the hill and was destroyed (6 Dec)
                                 if (_height <= 0 && {(_pos select 2) < 1.5} && {((surfaceNormal _pos) select 2) < 0.985}) then { _veh enableSimulationGlobal false };
@@ -1251,6 +1254,43 @@ switch(_operation) do {
                             _vehDir = 0;
 
                             private ["_veh","_grp","_crew"];
+
+                            // Guns an older save had kept: Player Logistics saved the guns made below, and its load made them again
+                            // at each start, on the battery's spots. They piled up at each restart, and one standing on the spot
+                            // below was taken as the whole battery (Kellys Heroes, 9 Dec: 18 M109s at 062116, FOX EIGHT down to
+                            // one gun). Once the load is done, any the load made there goes, unless it was placed in Eden or players
+                            // have used it: taken (#1202), bought, kept for players (#1210), someone in it, ACE cargo or anything
+                            // placed on it, or moved since the load put it back
+                            // 60 m: each gun goes 15 m from the battery, and up to 40 m further when its spot is taken, as the old
+                            // copies took them; two batteries can share the ground (Kellys Heroes: FOX SEVEN and EIGHT, 50 m across)
+                            if (!isNil "ALiVE_SYS_LOGISTICS") then {
+                                waitUntil { sleep 1; (missionNamespace getVariable ["ALiVE_sys_logistics_LOADED", false]) isEqualTo true || {time > 180} };
+                                private _old = (nearestObjects [_pos, [_class], 60]) select {
+                                    private _id = _x getVariable ["ALiVE_sys_logistics_ID", ""];
+                                    private _rec = if (_id isEqualType "" && {_id != ""} && {!isNil "ALiVE_sys_logistics_STORE"}) then { [ALiVE_sys_logistics_STORE, _id] call ALiVE_fnc_HashGet } else { nil };
+                                    !isNil "_rec"
+                                    && {(_x getVariable ["ALiVE_sys_logistics_MADE", false]) isEqualTo true}
+                                    && {!((_x getVariable ["ALiVE_sys_logistics_START", false]) isEqualTo true)}
+                                    && {!((_x getVariable ["ALiVE_sys_logistics_KEEP", false]) isEqualTo true)}
+                                    && {(_x getVariable ["ALiVE_recruitedVehicleBy", ""]) isEqualTo ""}
+                                    && {!((_x getVariable ["ALIVE_CombatSupport", false]) isEqualTo true)}
+                                    && {!((_x getVariable ["ALiVE_CS_takenByPlayers", false]) isEqualTo true)}
+                                    && {(crew _x) isEqualTo []}
+                                    && {(_x getVariable ["ace_cargo_loaded", []]) isEqualTo []}
+                                    && {((_x getVariable ["ALiVE_sys_logistics_CARGO_PLACED", []]) select { !isNull _x }) isEqualTo []}
+                                    && {(attachedObjects _x) isEqualTo []}
+                                    && {
+                                        private _at = [_rec, "ALiVE_SYS_LOGISTICS_POSITION", []] call ALiVE_fnc_HashGet;
+                                        _at isEqualType [] && {count _at >= 2} && {(_x distance2D _at) < 5}
+                                    }
+                                };
+                                {
+                                    ["COMBAT SUPPORT - Artillery %1: removed a %2 at %3 that an older save had kept at the battery's spot (%4, %5 m away), so its own guns are made there", _callsign, typeOf _x, mapGridPosition _x, mapGridPosition _pos, round (_x distance2D _pos)] call ALiVE_fnc_dump;
+                                    [ALiVE_SYS_LOGISTICS, "removeObject", [_x]] call ALiVE_fnc_logistics;
+                                    deleteVehicle _x;
+                                } forEach _old;
+                                if (_old isNotEqualTo []) then { sleep 0.5 };
+                            };
 
                             _veh = nearestObjects [_pos, [_class], 5];
                             

@@ -45,6 +45,6 @@ if(isPlayer _getInUnit) then {
         // and Player Logistics leaves anything with one to the profiles, so a vehicle taken from the AI was saved
         // by neither and gone after a restart (#1202, a GAZ-66 found and driven off)
         _unit setVariable ["profileID", nil, true];
-        if (!isNil "ALiVE_SYS_LOGISTICS") then { [ALiVE_SYS_LOGISTICS, "updateObject", [_unit]] call ALiVE_fnc_logistics };
+        if (!isNil "ALiVE_SYS_LOGISTICS") then { [ALiVE_SYS_LOGISTICS, "keep", [_unit]] call ALiVE_fnc_logistics };
     };
 };

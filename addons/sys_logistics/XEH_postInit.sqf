@@ -27,7 +27,7 @@
 if (isClass (configFile >> "CfgPatches" >> "acex_fortify")) then {
     ["acex_fortify_objectPlaced", {
         if (!isNil "ALiVE_SYS_LOGISTICS") then {
-            [ALiVE_SYS_LOGISTICS, "updateObject", [(_this select 2)]] call ALIVE_fnc_logistics;
+            [ALiVE_SYS_LOGISTICS, "keep", [(_this select 2)]] call ALIVE_fnc_logistics;
         };
     }] call CBA_fnc_addEventHandler;
 
@@ -59,7 +59,7 @@ if (isServer && {isClass (configFile >> "CfgPatches" >> "ace_trenches")}) then {
         [{
             params ["_trench"];
             if (isNil "ALiVE_SYS_LOGISTICS" || {isNull _trench}) exitWith {};
-            [ALiVE_SYS_LOGISTICS, "updateObject", [_trench]] call ALIVE_fnc_logistics;
+            [ALiVE_SYS_LOGISTICS, "keep", [_trench]] call ALIVE_fnc_logistics;
             [ALiVE_SYS_LOGISTICS, "setEH", [_trench]] call ALIVE_fnc_logistics;
         }, [_trench], 1] call CBA_fnc_waitAndExecute;
     }] call CBA_fnc_addEventHandler;
@@ -79,13 +79,15 @@ if (isServer && {isClass (configFile >> "CfgPatches" >> "ace_trenches")}) then {
 // ============================================================================
 if (isServer && {isClass (configFile >> "CfgPatches" >> "ace_cargo")}) then {
     ["ace_cargoUnloaded", {
-        params [["_item", objNull]];
+        params [["_item", objNull], ["_vehicle", objNull]];
         if !(_item isEqualType objNull) exitWith {};
         [{
-            params ["_item"];
+            params ["_item", "_vehicle"];
             if (isNil "ALiVE_SYS_LOGISTICS" || {isNull _item} || {!alive _item}) exitWith {};
-            [ALiVE_SYS_LOGISTICS, "updateObject", [_item]] call ALIVE_fnc_logistics;
-        }, [_item], 1] call CBA_fnc_waitAndExecute;
+            // out of a vehicle Player Logistics keeps, it is kept too (#1210): it was saved in that vehicle's cargo
+            private _keep = _vehicle isEqualType objNull && {!isNull _vehicle} && {[ALiVE_SYS_LOGISTICS, "gate", _vehicle] call ALIVE_fnc_logistics};
+            [ALiVE_SYS_LOGISTICS, ["updateObject", "keep"] select _keep, [_item]] call ALIVE_fnc_logistics;
+        }, [_item, _vehicle], 1] call CBA_fnc_waitAndExecute;
     }] call CBA_fnc_addEventHandler;
 };
 
@@ -103,7 +105,7 @@ if (isServer && {isClass (configFile >> "CfgPatches" >> "ace_medical_treatment")
         [{
             params ["_bag"];
             if (isNil "ALiVE_SYS_LOGISTICS" || {isNull _bag}) exitWith {};
-            [ALiVE_SYS_LOGISTICS, "updateObject", [_bag]] call ALIVE_fnc_logistics;
+            [ALiVE_SYS_LOGISTICS, "keep", [_bag]] call ALIVE_fnc_logistics;
         }, [_bag], 1] call CBA_fnc_waitAndExecute;
     }] call CBA_fnc_addEventHandler;
 };
@@ -128,7 +130,7 @@ if (isServer && {isClass (configFile >> "CfgPatches" >> "ace_medical_treatment")
                         [{
                             params ["_object"];
                             if (isNull _object || {isNil QMOD(SYS_LOGISTICS)}) exitWith {};
-                            [MOD(SYS_LOGISTICS), "updateObject", [_object]] call ALIVE_fnc_logistics;
+                            [MOD(SYS_LOGISTICS), "keep", [_object]] call ALIVE_fnc_logistics;
                         }, [_object], 1] call CBA_fnc_waitAndExecute;
                     };
                 }];
@@ -151,6 +153,14 @@ if (isServer) then {
     {
         private _object = _x;
         if ((_kinds findIf {_object isKindOf _x}) > -1) then {
+            // there at the start: the save gate keeps it, and its record is marked as placed in Eden (#1210). On a
+            // dedicated server this can run after the logistics load (9 Dec, 30 s in), so what the load made from the
+            // save, or players kept or bought by then, is left unmarked: marked, its record read as an Eden object's,
+            // and the next load dropped it with no Eden object to match
+            private _bought = _object getVariable ["ALiVE_recruitedVehicleBy", ""];
+            if !((_object getVariable [QGVAR(MADE), false]) isEqualTo true || {(_object getVariable [QGVAR(KEEP), false]) isEqualTo true} || {_bought isEqualType "" && {_bought != ""}}) then {
+                _object setVariable [QGVAR(START), true];
+            };
             if (isNil {_object getVariable QGVAR(STARTPOS)}) then { _object setVariable [QGVAR(STARTPOS), getPosATL _object] };
             // its cargo, fuel and damage as the mission starts it: changed later, a save takes it (#1202). Taken on
             // its own: the module can set the spot above first, and an Eden crate filled by a script was then missed

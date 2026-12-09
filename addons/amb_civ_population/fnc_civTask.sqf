@@ -540,7 +540,7 @@ switch (_operation) do {
                 _well allowDamage false;
                 _well setVariable ["ALiVE_civTaskBuilt", true, true];
                 // With Player Logistics saving objects, the well stays after a restart
-                if (!isNil "ALiVE_SYS_LOGISTICS") then { [ALiVE_SYS_LOGISTICS, "updateObject", [_well]] call ALiVE_fnc_logistics };
+                if (!isNil "ALiVE_SYS_LOGISTICS") then { [ALiVE_SYS_LOGISTICS, "keep", [_well]] call ALiVE_fnc_logistics };
                 _doneLine = "STR_ALIVE_CIV_TASK_RADIO_DONE_BUILD";
                 _thanks = "STR_ALIVE_CIV_TASK_THANKS_BUILD";
             };

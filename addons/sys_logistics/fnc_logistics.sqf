@@ -375,7 +375,14 @@ switch (_operation) do {
                 //Ensure object is existing and not profiled. A map object with no class (some terrain
                 //buildings, reported here when destroyed) is left out: a load can't make one from an
                 //empty class, so its record only failed on every start and was never cleared.
-                if (!(isnil "_x") && {!(isNull _x)} && {typeOf _x != ""} && {!(_x getVariable [QGVAR(DISABLE),false])} && {isnil {_x getVariable "profileID"}}) then {
+                //Only what passes the save gate is kept (#1210, see "gate"); one that no longer passes loses
+                //the record it had, or each load made it again beside the copy its owner makes
+                if (!(isnil "_x") && {!(isNull _x)} && {typeOf _x != ""} && {!([_logic, "gate", _x] call ALiVE_fnc_logistics)}) then {
+                    private _had = _x getVariable [QGVAR(ID), ""];
+                    if (_had isEqualType "" && {_had != ""} && {_had in (GVAR(STORE) select 1)}) then { [_logic, "removeObject", _had] call ALiVE_fnc_logistics };
+                };
+                if (!(isnil "_x") && {!(isNull _x)} && {typeOf _x != ""} && {!(_x getVariable [QGVAR(DISABLE),false])} && {isnil {_x getVariable "profileID"}}
+                    && {[_logic, "gate", _x] call ALiVE_fnc_logistics}) then {
                     _id = [_logic,"id",_x] call ALiVE_fnc_logistics;
                     _args = [GVAR(STORE),_id] call ALiVE_fnc_HashGet;
 
@@ -455,9 +462,20 @@ switch (_operation) do {
                         [_args,QGVAR(NOREMAP)] call ALiVE_fnc_HashRem;
                     };
 
+                    //Kept for players (#1210): a player made, moved, loaded or used it, or it was delivered to them.
+                    //Saved, so it is still theirs after a restart
+                    if ((_x getVariable [QGVAR(KEEP),false]) isEqualTo true) then {
+                        [_args,QGVAR(KEEP),true] call ALiVE_fnc_HashSet;
+                    } else {
+                        [_args,QGVAR(KEEP)] call ALiVE_fnc_HashRem;
+                    };
+
                     //Placed in Eden (there at mission start), so a load knows not to make it again if
-                    //the mission maker has since moved or deleted it
-                    if ((_x getVariable [QGVAR(EDITOR),false]) isEqualTo true) then {
+                    //the mission maker has since moved or deleted it. Taken from the mark postInit gives
+                    //what stood there at the start (#1210): the load's own mark also takes in anything
+                    //made before a slow load, such as a vehicle bought in the first minute, whose record
+                    //a later load then dropped as a moved Eden object
+                    if ((_x getVariable [QGVAR(START),false]) isEqualTo true) then {
                         [_args,QGVAR(EDITOR),true] call ALiVE_fnc_HashSet;
                     } else {
                         [_args,QGVAR(EDITOR)] call ALiVE_fnc_HashRem;
@@ -486,6 +504,98 @@ switch (_operation) do {
             } foreach _objects;
 
             _result = _args;
+        };
+
+        case "gate": {
+            // The save gate (#1210): whether Player Logistics keeps this object over a restart. In this order:
+            // 1. Another module makes it again at each start (Combat Support, Player FOB kits and crates, Air
+            //    Operations aircraft, Logistics Hub crates): never, whatever players did with it, or each load
+            //    made the saved one again beside the owner's (Kellys Heroes, 9 Dec: 18 M109s at a battery of 6).
+            //    Kept only if it is an Eden vehicle synced to Combat Support (#1196) or players took it (#1202).
+            // 2. There at the start (Eden, or made before postInit): yes. The load finds it by its key.
+            // 3. Made by the load from a saved record, taken by players, bought at a Recruitment point, or kept
+            //    for players (made, moved, loaded, used or delivered, see "keep"): yes.
+            // Anything else, a script's object no player has used, is not saved: the script makes it again.
+            _result = false;
+            private _o = _args;
+            if (isNil "_o" || {!(_o isEqualType objNull)} || {isNull _o}) exitWith {};
+            private _start = (_o getVariable [QGVAR(START), false]) isEqualTo true;
+            private _tookIt = (_o getVariable ["ALiVE_CS_takenByPlayers", false]) isEqualTo true;
+            private _owned = (_o getVariable ["ALIVE_CombatSupport", false]) isEqualTo true
+                || {(["ALiVE_FOB_kit", "ALiVE_FOB_crate", "ALiVE_FOB_fieldHQ", "ALiVE_FOB_loose", "ALiVE_mil_ato_tail"] findIf { !isNil {_o getVariable _x} }) > -1}
+                // a Logistics Hub's own crate, which the hub makes again; a hub a Zeus set on an object already there (1) is not
+                || {(_o getVariable ["ALiVE_hub_zeus", 0]) in [2, 3]};
+            // the start mark alone can't tell: on a dedicated server postInit can run after a module has made its
+            // objects (Combat Support's guns at 11 s, 9 Dec), so an Eden vehicle is told by its sync to the module
+            if (_owned) exitWith { _result = _tookIt || {_start && {(synchronizedObjects _o) isNotEqualTo []}} };
+            private _bought = _o getVariable ["ALiVE_recruitedVehicleBy", ""];
+            _result = _start || {_tookIt}
+                || {(_o getVariable [QGVAR(MADE), false]) isEqualTo true}
+                || {(_o getVariable [QGVAR(KEEP), false]) isEqualTo true}
+                || {_bought isEqualType "" && {_bought != ""}};
+        };
+
+        case "keep": {
+            // Kept for players (#1210): a player made, moved, loaded or used it, or it was delivered to them. Marked
+            // here on the server, where the store is, and saved at once: a mark set on the player's machine could
+            // reach the server after the save. What it holds or carries, and what holds it, are kept with it.
+            if (isnil "_args") exitwith {};
+            if !(isServer) exitwith {
+                [[_logic, _operation, _args],"ALIVE_fnc_logistics", false, false] call BIS_fnc_MP;
+            };
+            if (isNil QGVAR(STORE)) exitWith {};
+            private _list = [];
+            {
+                private _o = _x;
+                if (!isNil "_o" && {_o isEqualType objNull} && {!isNull _o} && {!(_o isKindOf "CAManBase")}) then {
+                    _list pushBackUnique _o;
+                    {
+                        if (_x isEqualType objNull && {!isNull _x}) then { _list pushBackUnique _x };
+                    } forEach ((_o getVariable [QGVAR(CARGO), []]) + (_o getVariable [QGVAR(CARGO_TOW), []]) + (_o getVariable [QGVAR(CARGO_LIFT), []]) + (_o getVariable [QGVAR(CARGO_PLACED), []]));
+                    private _in = _o getVariable [QGVAR(CONTAINER), objNull];
+                    if (_in isEqualType objNull && {!isNull _in}) then { _list pushBackUnique _in };
+                };
+            } forEach (if (_args isEqualType []) then { _args } else { [_args] });
+            { _x setVariable [QGVAR(KEEP), true] } forEach _list;
+            if (_list isNotEqualTo []) then { [_logic, "updateObject", _list] call ALiVE_fnc_logistics };
+            _result = _list;
+        };
+
+        case "ownedClean": {
+            // A module that makes its objects again at each start (#1210) calls this with each one it makes: a copy
+            // the logistics load made of it from an older save, near where it makes it, is removed. Not if players took,
+            // bought, used or loaded it, crew it or anything is on it.
+            if (isNil "_args" || {!isServer} || {!(_args isEqualType objNull)} || {isNull _args}) exitWith {};
+            [_logic, _args] spawn {
+                params ["_logic", "_o"];
+                private _t0 = time;
+                waitUntil { sleep 1; isNull _o || {(missionNamespace getVariable [QGVAR(LOADED), false]) isEqualTo true} || {time - _t0 > 600} };
+                if (isNull _o || {!((missionNamespace getVariable [QGVAR(LOADED), false]) isEqualTo true)}) exitWith {};
+                // at its spot, or keyed on a spot near where the owner makes it: the record's key holds where the copy
+                // was first saved, so a vehicle driven off before that save is found too
+                private _cls = typeOf _o;
+                private _copies = (allMissionObjects _cls) select {
+                    private _key = _x getVariable [QGVAR(ID), ""];
+                    private _at = if (_key isEqualType "" && {(_key find (_cls + "_")) == 0}) then { (_key select [count _cls + 1]) splitString "_" } else { [] };
+                    _x != _o
+                    && {typeOf _x == _cls}
+                    && {(_x distance2D _o) < 3 || {count _at >= 2 && {(_o distance2D [parseNumber (_at select 0), parseNumber (_at select 1)]) < 30}}}
+                    && {(_x getVariable [QGVAR(MADE), false]) isEqualTo true}
+                    && {!((_x getVariable [QGVAR(START), false]) isEqualTo true)}
+                    && {!((_x getVariable [QGVAR(KEEP), false]) isEqualTo true)}
+                    && {!((_x getVariable ["ALiVE_CS_takenByPlayers", false]) isEqualTo true)}
+                    && {(_x getVariable ["ALiVE_recruitedVehicleBy", ""]) isEqualTo ""}
+                    && {(crew _x) isEqualTo []}
+                    && {(attachedObjects _x) isEqualTo []}
+                    && {(_x getVariable ["ace_cargo_loaded", []]) isEqualTo []}
+                    && {((_x getVariable [QGVAR(CARGO), []]) select { _x isEqualType objNull && {!isNull _x} }) isEqualTo []}
+                };
+                {
+                    ["SYS LOGISTICS - removed a %1 at %2 that an older save had kept: %3 makes it there again at each start", typeOf _x, mapGridPosition _x, typeOf _o] call ALiVE_fnc_dump;
+                    [_logic, "removeObject", [_x]] call ALiVE_fnc_logistics;
+                    deleteVehicle _x;
+                } forEach _copies;
+            };
         };
 
         case "removeObject": {
@@ -1082,7 +1192,8 @@ switch (_operation) do {
                 _list set [_foreachIndex,_object];
             } foreach _list;
 
-            [_logic,"updateObject",[_container] + _list] call ALIVE_fnc_logistics;
+            //a delivery for players (Player Resupply, Military Logistics): kept, the crates and what carries them (#1210)
+            [_logic,"keep",[_container] + _list] call ALIVE_fnc_logistics;
 
             _result = _list;
         };
@@ -1216,8 +1327,12 @@ switch (_operation) do {
 
             _id = _object addAction [
                 (_text) call ALiVE_fnc_actionTitle,
-                {[MOD(SYS_LOGISTICS), (_this select 3 select 0), [_this call (_this select 3 select 1),
-                    _this call (_this select 3 select 2)]] call ALiVE_fnc_logistics},
+                {
+                    private _used = [_this call (_this select 3 select 1), _this call (_this select 3 select 2)];
+                    [MOD(SYS_LOGISTICS), (_this select 3 select 0), _used] call ALiVE_fnc_logistics;
+                    //a player used it: kept for players (#1210), with what it was stowed in or took on
+                    [MOD(SYS_LOGISTICS), "keep", _used select { _x isEqualType objNull && {!isNull _x} }] call ALiVE_fnc_logistics;
+                },
                 [_operation,_input,_container],
                 1,
                 false,
@@ -1319,7 +1434,7 @@ switch (_operation) do {
                             params ["_from", "_to", "_isRuins"];
 
                             if (damage _from >= 1) then {
-                                [ALiVE_SYS_LOGISTICS,"updateObject",[_from]] call ALIVE_fnc_logistics;
+                                [ALiVE_SYS_LOGISTICS,"keep",[_from]] call ALIVE_fnc_logistics;
                             };
 
                             if (!isnil QMOD(SYS_LOGISTICS) && {MOD(SYS_LOGISTICS) getvariable [QGVAR(LISTENER),false]}) then {
@@ -1348,7 +1463,7 @@ switch (_operation) do {
 	                            {[MOD(SYS_LOGISTICS),"dropObject",[_x,_object]] call ALIVE_fnc_logistics} foreach (_object getvariable [QGVAR(CARGO),[]]);
                             } else {
                                 //Update vehicle if player is in a vehicle
-		                        [MOD(SYS_LOGISTICS),"updateObject",[vehicle _object]] call ALIVE_fnc_logistics;
+		                        [MOD(SYS_LOGISTICS),"keep",[vehicle _object]] call ALIVE_fnc_logistics;
                             };
 
                             //Deactivate actions, remembering they were on so the respawned player gets them back
@@ -1370,7 +1485,7 @@ switch (_operation) do {
                     _object setvariable [QGVAR(EH_INVENTORYCLOSED),_object getvariable [QGVAR(EH_INVENTORYCLOSED),
 
                         _object addEventHandler ["InventoryClosed", {
-                            if !((_this select 1) isKindOf "Man") then {[ALiVE_SYS_LOGISTICS,"updateObject",[_this select 1, _this select 0]] call ALIVE_fnc_logistics};
+                            if !((_this select 1) isKindOf "Man") then {[ALiVE_SYS_LOGISTICS,"keep",[_this select 1]] call ALIVE_fnc_logistics};
                             if (!isnil QMOD(SYS_LOGISTICS) && {MOD(SYS_LOGISTICS) getvariable [QGVAR(LISTENER),false]}) then {["SYS LOGISTICS EH InventoryClosed firing"] call ALiVE_fnc_dumpR};
                         }]
                     ]];
@@ -1395,7 +1510,7 @@ switch (_operation) do {
                                 if (isPlayer (_this select 2) && {!((_this select 1) == "cargo")}) then {
                                     private _blacklist = if !(isNil QMOD(SYS_LOGISTICS)) then {MOD(SYS_LOGISTICS) getVariable ["blacklist", DEFAULT_BLACKLIST]} else {[]};
                                     if !(typeof (_this select 0) in _blacklist) then {
-                                        [ALiVE_SYS_LOGISTICS,"updateObject",[_this select 0]] call ALIVE_fnc_logistics;
+                                        [ALiVE_SYS_LOGISTICS,"keep",[_this select 0]] call ALIVE_fnc_logistics;
                                         if (!isnil QMOD(SYS_LOGISTICS) && {MOD(SYS_LOGISTICS) getvariable [QGVAR(LISTENER),false]}) then {
                                             ["SYS LOGISTICS EH Getout firing"] call ALiVE_fnc_dumpR
                                         };
@@ -1502,6 +1617,7 @@ switch (_operation) do {
                 //profile save reads from the live vehicle. What is in either kind's cargo is not saved on its own,
                 //so a crate that had a record of its own loses it (the pass for deleted objects below takes it)
                 private _taken = [];
+                private _gated = [];
                 if (!isNil "ace_cargo_fnc_loadItem") then {
                     {
                         private _carrier = _x;
@@ -1523,6 +1639,13 @@ switch (_operation) do {
                 };
                 {
                     if (_x in _taken) then { continue };
+                    //one the save gate leaves out (#1210): a record it got before goes, not marked destroyed as an Eden
+                    //one's would be, or the next load deleted the copy its owner makes
+                    if !([_logic, "gate", _x] call ALiVE_fnc_logistics) then {
+                        private _gid = _x getVariable [QGVAR(ID), ""];
+                        if (_gid isEqualType "" && {_gid != ""} && {_gid in _ids}) then { _gated pushBack [_gid, typeOf _x] };
+                        continue
+                    };
                     private _id = _x getVariable [QGVAR(ID), ""];
                     if (_id != "" && {_id in _ids}) then {
                         _live set [_id, true];
@@ -1548,11 +1671,18 @@ switch (_operation) do {
                         // back as the mission has it (#1202). Its start value is taken when the mission starts.
                         if (alive _x && {!isObjectHidden _x} && {isNull attachedTo _x} && {!(_x isKindOf "Air" && {((getPosATL _x) select 2) > 2})}) then {
                             private _start = _x getVariable [QGVAR(PRINT), ""];
-                            if (_start != "" && {_start != OBJ_PRINT(_x)}) then { _fresh pushBack _x };
+                            private _bought = _x getVariable ["ALiVE_recruitedVehicleBy", ""];
+                            // or kept for players while the load ran (#1210): the load replaced the store, record and all
+                            if ((_start != "" && {_start != OBJ_PRINT(_x)})
+                                || {((_x getVariable [QGVAR(KEEP), false]) isEqualTo true || {(_x getVariable ["ALiVE_CS_takenByPlayers", false]) isEqualTo true} || {_bought isEqualType "" && {_bought != ""}}) && {[_logic, "gate", _x] call ALiVE_fnc_logistics}}) then { _fresh pushBack _x };
                         };
                     };
                 } forEach (entities [_kinds, [], false, false]);
                 if (_fresh isNotEqualTo []) then { [_logic, "updateObject", _fresh] call ALiVE_fnc_logistics };
+                if (_gated isNotEqualTo []) then {
+                    { [_logic, "removeObject", _x select 0] call ALiVE_fnc_logistics } forEach _gated;
+                    ["SYS LOGISTICS - %1 objects another module makes again at each start, or made by a script and not used by players, taken out of the save: %2", count _gated, (_gated apply { _x select 1 }) joinString ", "] call ALiVE_fnc_dump;
+                };
                 // one saved for the first time above is in the store now, and not to be taken for a deleted one below
                 { _live set [_x getVariable [QGVAR(ID), ""], true] } forEach _fresh;
                 {
@@ -1883,6 +2013,8 @@ switch (_operation) do {
 
                         _object = _type createVehicle ([_args,QGVAR(POSITION)] call ALiVE_fnc_hashGet);
                         _object setvariable [QGVAR(ID),_x,true];
+                        //made from a saved record, so the save gate keeps it (#1210)
+                        _object setVariable [QGVAR(MADE),true];
                         if (_noRemap) then {_object setVariable [QGVAR(NOREMAP),true,true]};
                         _object setposATL ([_args,QGVAR(POSITION)] call ALiVE_fnc_HashGet);
                         _object setVectorDirAndUp ([_args,QGVAR(VECDIRANDUP)] call ALiVE_fnc_HashGet);
@@ -2187,6 +2319,8 @@ switch (_operation) do {
                 [QGVAR(NOREMAP),"ASL_NR"],
                 // placed in Eden, so a load drops it rather than doubling it after an Eden move
                 [QGVAR(EDITOR),"ASL_ED"],
+                // kept for players (#1210), so the save gate still keeps it after a restart
+                [QGVAR(KEEP),"ASL_KP"],
                 // ACE fuel and ammo cargo (#869); a key left off this list is dropped from the save
                 [QGVAR(ACEFUEL),"ASL_AF"],
                 [QGVAR(ACEAMMO),"ASL_AA"],

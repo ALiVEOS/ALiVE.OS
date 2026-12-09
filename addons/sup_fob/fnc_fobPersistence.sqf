@@ -179,6 +179,8 @@ switch (_operation) do {
                 if !(_class in ["ALiVE_FOB_Kit", "ALiVE_FOB_SupplyCrate"]) then { clearItemCargoGlobal _o; clearWeaponCargoGlobal _o; clearMagazineCargoGlobal _o; clearBackpackCargoGlobal _o };
                 _o setVariable ["ALiVE_FOB_loose", true];
                 ["tag", [_o, _kind, _value]] call ALiVE_fnc_fobOps;
+                // Player Logistics no longer saves these (#1210); a copy an older save of it made here goes
+                if (!isNil "ALiVE_SYS_LOGISTICS") then { [ALiVE_SYS_LOGISTICS, "ownedClean", _o] call ALiVE_fnc_logistics };
             };
         } forEach (missionNamespace getVariable ["ALiVE_FOB_looseLoad", []]);
         if (_debug) then { ["ALiVE Player FOBs - put back %1 kits and crates", count (missionNamespace getVariable ["ALiVE_FOB_looseLoad", []])] call ALiVE_fnc_dump };

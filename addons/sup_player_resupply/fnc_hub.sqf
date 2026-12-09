@@ -1512,6 +1512,8 @@ switch (_op) do {
                         _hub setDir _dir;
                         _hub setVectorUp _up;
                         _hub setPosATL _pos;
+                        // Player Logistics no longer saves a hub's crate (#1210); a copy an older save of it made here goes
+                        if (!isNil "ALiVE_SYS_LOGISTICS") then { [ALiVE_SYS_LOGISTICS, "ownedClean", _hub] call ALiVE_fnc_logistics };
                     };
                     if (isNull _hub) then {
                         ["ALiVE Logistics Hub - the Zeus hub on a %1 at %2 is left out: the mission doesn't have that object now", _class, mapGridPosition _pos] call ALiVE_fnc_dump;

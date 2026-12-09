@@ -34,6 +34,17 @@ private ["_id","_data"];
 _id = [MOD(SYS_LOGISTICS),"id",_object] call ALiVE_fnc_logistics;
 [GVAR(STORE),_id,_state] call ALiVE_fnc_HashSet;
 
+// Kept for players (#1210): marked again before anything below saves it, so the save gate keeps it
+private _keep = [_state, QGVAR(KEEP), false] call ALiVE_fnc_HashGet;
+if (_keep isEqualType "") then { _keep = (toLower _keep) in ["true", "1"] };
+if (_keep isEqualType 0) then { _keep = _keep != 0 };
+// A record saved before the gate has no such mark. One put back on an object already there (not made by the load,
+// not placed in Eden) was kept for a reason the save no longer shows, so it stays kept rather than dropped; one the
+// load makes is kept as made from a record. Another module's own object is still left out (see "gate")
+if (!(_keep isEqualTo true) && {isNil {[_state, QGVAR(KEEP)] call ALiVE_fnc_HashGet}} && {isNil {[_state, QGVAR(EDITOR)] call ALiVE_fnc_HashGet}}
+    && {!((_object getVariable [QGVAR(MADE), false]) isEqualTo true)} && {!((_object getVariable [QGVAR(START), false]) isEqualTo true)}) then { _keep = true };
+if (_keep isEqualTo true) then { _object setVariable [QGVAR(KEEP), true] };
+
 [_logic,"setEH",[_object]] call ALiVE_fnc_logistics;
 
 _object setposATL ([_state,QGVAR(POSITION)] call ALiVE_fnc_HashGet);
@@ -71,6 +82,7 @@ if (_aceAmmo isEqualType 0 && {_aceAmmo >= 0}) then {
 // A Combat Support transport players took stays theirs: Combat Support doesn't take it back (#1202)
 private _taken = [_state, QGVAR(TAKEN), false] call ALiVE_fnc_HashGet;
 if (_taken isEqualType "") then { _taken = (toLower _taken) in ["true", "1"] };
+if (_taken isEqualType 0) then { _taken = _taken != 0 };
 if (_taken isEqualTo true) then { _object setVariable ["ALiVE_CS_takenByPlayers", true, true] };
 
 // The sides it has had (#1202): first, last AI crew, last crew. An empty vehicle reads civilian, so without them one
