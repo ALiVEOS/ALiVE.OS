@@ -801,6 +801,24 @@ switch (_operation) do {
             };
         };
 
+        // Reinforcements left at the drop point (#1211): a minute-by-minute look for groups Military Logistics left
+        // holding one, handed to the reserve of an objective the commander holds. Not for an insurgent commander, and
+        // quiet while paused or Dug In
+        if (_type != "asymmetric") then {
+            [_handler] spawn {
+                params ["_handler"];
+                sleep 300;
+                while {true} do {
+                    sleep 60;
+                    private _module = [_handler, "module", objNull] call ALiVE_fnc_HashGet;
+                    if (isNull _module) exitWith {};
+                    if (!([_handler, "pause", false] call ALiVE_fnc_HashGet) && {([_handler, "controltype", ""] call ALiVE_fnc_HashGet) != "dugin"}) then {
+                        [_handler, "adoptDropIdle"] call ALiVE_fnc_OPCOM;
+                    };
+                };
+            };
+        };
+
         // Rescue Downed Air Crews: C2ISTAR's CSAR watcher hands over a crew nobody can be tasked to rescue, and asks
         // first only while this is set. Without C2ISTAR nothing spots the crews, which is said once.
         if (_rescueAirCrews && {_type != "asymmetric"}) then {
@@ -2916,6 +2934,141 @@ switch (_operation) do {
                 format ["group %1 did not reach %2 in %3 minutes; the %4 crew from the %5 count as back", _force, _rearWhat, _LEG / 60, _carried, _name] call _fnc_say;
             };
         };
+    };
+
+    // Reinforcements left at the drop point (#1211). Military Logistics leaves each delivered group holding its drop point
+    // with a garrison order, saved with it, until the commander needs it. The commander only takes the groups nearest a
+    // target, so most stayed at the rear drop point for good: one server had 170 groups standing at one spot after a
+    // day. Every minute, a group of this commander's still holding a drop point after 10 minutes goes to the reserve
+    // of an objective the commander holds, a few at a time, so later orders can draw on it. Each objective takes a
+    // share by its size, and the less-held ones go first. A group in a section or an order, a player's group, a parked,
+    // Dug In or stationary group, and a Static order bought at a Logistics Hub are left alone. A save made before this
+    // still has its pile, and it clears the same way.
+    case "adoptDropIdle": {
+        _result = 0;
+        if (!isServer) exitWith {};
+
+        private _WAIT = 600;    // seconds a group has held a drop point before it is handed out
+        private _MAX  = 4;      // groups handed out a pass
+
+        private _state = [_logic, "dropIdleSeen", createHashMap] call ALiVE_fnc_HashGet;
+        if !(_state isEqualType createHashMap) then { _state = createHashMap };
+        [_logic, "dropIdleSeen", _state] call ALiVE_fnc_HashSet;
+
+        private _side = [_logic, "side", "EAST"] call ALiVE_fnc_HashGet;
+        private _factions = ([_logic, "factions", []] call ALiVE_fnc_HashGet) apply { toLower _x };
+        private _profilesById = [ALiVE_ProfileHandler, "profilesById"] call ALiVE_fnc_hashGet;
+        private _playerIDs = allPlayers apply { _x getVariable ["profileID", ""] };
+        private _reserved = [_logic, "ProfileIDsReserve", []] call ALiVE_fnc_HashGet;
+        private _pending = ([_logic, "pendingorders", []] call ALiVE_fnc_HashGet) apply { _x select 1 };
+        private _assignment = [_logic, "profileObjectiveAssignment", createHashMap] call ALiVE_fnc_HashGet;
+        private _relief = [_logic, "reliefActive", createHashMap] call ALiVE_fnc_HashGet;
+        if !(_relief isEqualType createHashMap) then { _relief = createHashMap };
+        private _objectives = ([_logic, "objectives", []] call ALiVE_fnc_HashGet) select { !([_x, "deleted", false] call ALiVE_fnc_HashGet) };
+        private _dugIn = [];
+        { _dugIn append ([_x, "dugInMembers", []] call ALiVE_fnc_HashGet) } forEach _objectives;
+
+        // a Static order bought at a Logistics Hub holds the hub itself, and stays there
+        private _hubs = [];
+        if (!isNil "ALIVE_ML_supplyNetwork") then {
+            {
+                {
+                    if (_x isEqualType [] && {count _x > 3} && {(_x select 0) isEqualType []} && {(_x select 3) isEqualTo "HUB"}) then { _hubs pushBack (_x select 0) };
+                } forEach ([ALIVE_ML_supplyNetwork, _x, []] call ALIVE_fnc_hashGet);
+            } forEach ([_logic, "factions", []] call ALiVE_fnc_HashGet);
+        };
+
+        // groups holding a drop point: on foot, under Military Logistics' garrison order and nothing else to do
+        private _idle = [];
+        private _seen = createHashMap;
+        {
+            private _id = _x;
+            private _p = _profilesById get _id;
+            if (!isNil "_p" && {([_p, "type", ""] call ALiVE_fnc_HashGet) == "entity"}
+                && {toLower ([_p, "faction", ""] call ALiVE_fnc_HashGet) in _factions}
+                && {!(_id in _playerIDs)} && {!(_id in _reserved)} && {!(_id in _pending)} && {!(_id in _dugIn)}
+                && {!(_id in _assignment)} && {!(_id in _relief)}
+                && {!([_p, "busy", false] call ALiVE_fnc_HashGet)}
+                && {!([_p, "isPlayer", false] call ALiVE_fnc_HashGet)}
+                && {isNil "ALIVE_profileStationary" || {!([ALIVE_profileStationary, _id, false] call ALIVE_fnc_hashGet)}}) then {
+                private _cmds = [_p, "activeCommands", []] call ALiVE_fnc_HashGet;
+                // Military Logistics' order is [200, "false", point]; a Static Defence hold carries a fourth value
+                private _i = _cmds findIf { (_x param [0, ""]) == "ALIVE_fnc_managedGarrison" && {count (_x param [2, []]) == 3} };
+                if (_i >= 0 && {count _cmds == 1}) then {
+                    private _at = ((_cmds select _i) select 2) select 2;
+                    if (_at isEqualType [] && {count _at >= 2} && {(_hubs findIf { (_x distance2D _at) < 50 }) < 0}
+                        && {(([_p, "position", [0,0,0]] call ALiVE_fnc_HashGet) distance2D _at) < 300}) then {
+                        private _since = _state getOrDefault [_id, time];
+                        _seen set [_id, _since];
+                        if (time - _since >= _WAIT) then { _idle pushBack [_id, _p, _at] };
+                    };
+                };
+            };
+        } forEach ([_logic, "infantry", []] call ALiVE_fnc_HashGet);
+        // a group that left the drop point starts its 10 minutes again if it is ever back
+        _state = _seen;
+        [_logic, "dropIdleSeen", _state] call ALiVE_fnc_HashSet;
+
+        if (count _seen > 0) then {
+            ["OPCOM %1: %2 group(s) holding a drop point, %3 of them for 10 minutes or more",
+                [_logic, "logName", _side] call ALiVE_fnc_HashGet, count _seen, count _idle] call ALiVE_fnc_dump;
+        };
+        if (_idle isEqualTo []) exitWith {};
+
+        // held objectives, and how many groups each may hold in reserve: one per 100 m of its size, 2 to 6
+        private _held = _objectives select {
+            ([_x, "opcom_state", ""] call ALiVE_fnc_HashGet) in ["reserve", "reserving", "defend", "defending", "idle"]
+            && {!([_x, "manualTask", false] call ALiVE_fnc_HashGet)}
+            && {!(([_x, "objectiveType", ""] call ALiVE_fnc_HashGet) in ["internal"])}
+        };
+        if (_held isEqualTo []) exitWith {};
+        private _room = _held apply {
+            private _cap = 2 max (ceil (([_x, "size", 150] call ALiVE_fnc_HashGet) / 100)) min 6;
+            _cap - count ([_x, "section", []] call ALiVE_fnc_HashGet)
+        };
+
+        // the longest-waiting first
+        _idle = [_idle, [], { _state getOrDefault [_x select 0, time] }, "ASCEND"] call BIS_fnc_sortBy;
+        private _given = createHashMap;
+        {
+            if (_result >= _MAX) exitWith {};
+            _x params ["_id", "_p", "_at"];
+            // the nearest held objective with room, the emptier first among those within 1 km of the nearest
+            private _choices = [];
+            {
+                if ((_room select _forEachIndex) > 0) then {
+                    private _c = [_x, "center", [0,0,0]] call ALiVE_fnc_HashGet;
+                    if !([_at, _c] call ALiVE_fnc_crossesSea) then { _choices pushBack [_at distance2D _c, _forEachIndex] };
+                };
+            } forEach _held;
+            if (_choices isNotEqualTo []) then {
+                _choices sort true;
+                private _near = (_choices select 0) select 0;
+                _choices = _choices select { (_x select 0) < _near + 1000 };
+                _choices = [_choices, [], { -(_room select (_x select 1)) }, "ASCEND"] call BIS_fnc_sortBy;
+                private _k = (_choices select 0) select 1;
+                private _objective = _held select _k;
+                private _objID = [_objective, "objectiveID", ""] call ALiVE_fnc_HashGet;
+                private _objPos = [_objective, "center", [0,0,0]] call ALiVE_fnc_HashGet;
+
+                // the drop point's order ends here; the reserve order takes over
+                [_p, "clearWaypoints"] call ALIVE_fnc_profileEntity;
+                [_p, "clearActiveCommands"] call ALIVE_fnc_profileEntity;
+                private _section = [_objective, "section", []] call ALiVE_fnc_HashGet;
+                [_logic, "setObjectiveSection", [_objective, _section + [_id]]] call MAINCLASS;
+                [_logic, "setSectionOrders", [_objective, _objID, "reserve", [[_objPos, _id]]]] call MAINCLASS;
+
+                _room set [_k, (_room select _k) - 1];
+                _state deleteAt _id;
+                _result = _result + 1;
+                (_given getOrDefault [_objID, [_objPos, 0], true]) set [1, ((_given get _objID) select 1) + 1];
+            };
+        } forEach _idle;
+
+        {
+            ["OPCOM %1 reserve: %2 idle group(s) from the drop point sent to %3 at grid %4",
+                [_logic, "logName", _side] call ALiVE_fnc_HashGet, _y select 1, _x, mapGridPosition (_y select 0)] call ALiVE_fnc_dump;
+        } forEach _given;
     };
 
     // Reconstitute Groups (ashtray_by on Discord, 13 Nov). Every minute, a group holding or taking an objective that is
