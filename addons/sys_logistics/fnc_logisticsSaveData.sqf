@@ -38,6 +38,13 @@ if(ALiVE_SYS_DATA_DEBUG_ON) then {
     [true, "ALiVE SYS LOGISTICS - Saving Data", "logisticsper"] call ALIVE_fnc_timer;
 };
 
+// A save while the load is still putting the saved objects back would take every one not yet back for deleted and
+// drop it from the save (AshTray, 9 Dec: all vehicles and crates lost). The last save is kept as it is until then.
+if !(missionNamespace getVariable [QGVAR(LOADED), true]) exitWith {
+    ["ALiVE Player Logistics - saved objects are still being put back, so this save keeps the logistics as last saved"] call ALiVE_fnc_dump;
+    [true, ["ALiVE Player Logistics - kept as last saved, the load is still running"]]
+};
+
 _async = false;
 _missionName = ([""] call ALiVE_fnc_storeKeys) select 0; // group, mission and map
 

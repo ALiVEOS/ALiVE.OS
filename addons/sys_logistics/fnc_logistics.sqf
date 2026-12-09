@@ -211,6 +211,10 @@ switch (_operation) do {
             if (isServer) then {
 
                 // Reset states with provided data;
+                // Until the saved objects are back, a save would read every one not yet put back as deleted and
+                // take it out of the save (the "deleted objects" pass in "state"): a save in that window lost a
+                // server's vehicles and crates (AshTray, 9 Dec). logisticsSaveData keeps the last save until then.
+                GVAR(LOADED) = false;
                 private _loadT0 = diag_tickTime;
                 private _loadT1 = _loadT0;
                 private _loadT2 = _loadT0;
@@ -239,6 +243,7 @@ switch (_operation) do {
                 // made (XEH_postInit), and one already driven off stays where it is, so neither gets a second copy.
                 // Run in one frame it would be safe from that too, but 400 objects took 2.2 s of one frame.
                 [_logic,"state",GVAR(STORE)] call ALiVE_fnc_logistics;
+                GVAR(LOADED) = true;
                 if (!isNil QGVAR(STARTPOSEH)) then { removeMissionEventHandler ["EntityCreated", GVAR(STARTPOSEH)]; GVAR(STARTPOSEH) = nil };
                 ["SYS LOGISTICS - saved objects put back %1 s into the mission: %2 s waiting for the data system, %3 s reading the save, %4 s putting them back",
                     round time, round (_loadT1 - _loadT0), round (_loadT2 - _loadT1), round (diag_tickTime - _loadT2)] call ALiVE_fnc_dump;
