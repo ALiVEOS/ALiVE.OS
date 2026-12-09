@@ -427,6 +427,18 @@ class CfgVehicles {
                                 };
                                 ALiVE_showWhen[] = {{"intelCycle", "is", "true"}};
                         };
+                        class playerReconTasks : Combo
+                        {
+                                property = "ALiVE_mil_opcom_playerReconTasks";
+                                displayName = "$STR_ALIVE_OPCOM_PLAYER_RECON";
+                                tooltip = "$STR_ALIVE_OPCOM_PLAYER_RECON_COMMENT";
+                                defaultValue = """true""";
+                                class Values
+                                {
+                                        class Yes { name = "Yes"; value = "true"; };
+                                        class No  { name = "No";  value = "false"; };
+                                };
+                        };
                         class intelMarkers : Combo
                         {
                                 property = "ALiVE_mil_opcom_intelMarkers";

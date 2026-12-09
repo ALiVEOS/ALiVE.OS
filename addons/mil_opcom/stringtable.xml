@@ -480,6 +480,24 @@
 <Key ID="STR_ALIVE_OPCOM_RECON_SF_COMMENT">
     <English>No (the default) sends a recon to the faction's special forces groups first, nearest first, and to the nearest other group when none is free. Yes sends it only to special forces groups: with none free the recon waits for one, and the assault still goes in once Intel Wait has run out. A faction with no special forces groups gets no recon at all.</English>
 </Key>
+<Key ID="STR_ALIVE_OPCOM_PLAYER_RECON">
+    <English>Players' Recon Tasks</English>
+    <Chinese>玩家偵察任務</Chinese>
+    <Chinesesimp>玩家侦察任务</Chinesesimp>
+    <Spanish>Tareas de reconocimiento para jugadores</Spanish>
+    <French>Missions de reconnaissance des joueurs</French>
+    <Portuguese>Tarefas de reconhecimento dos jogadores</Portuguese>
+    <Russian>Разведзадачи для игроков</Russian>
+</Key>
+<Key ID="STR_ALIVE_OPCOM_PLAYER_RECON_COMMENT">
+    <English>Yes (the default) lets the commander send players on recon tasks: to scout an objective before its assault, and as the first of its Preparation Tasks when nothing is known there. No gives players no recon tasks. The commander's own groups and aircraft still carry out its recon.</English>
+    <Chinese>是（預設）時，指揮官會派玩家執行偵察任務：在進攻前偵察目標，以及在目標情況不明時作為準備任務的第一項。否時，玩家不會收到偵察任務。指揮官自己的部隊和飛機仍會進行偵察。</Chinese>
+    <Chinesesimp>是（默认）时，指挥官会派玩家执行侦察任务：在进攻前侦察目标，以及在目标情况不明时作为准备任务的第一项。否时，玩家不会收到侦察任务。指挥官自己的部队和飞机仍会进行侦察。</Chinesesimp>
+    <Spanish>Sí (por defecto) permite que el comandante envíe a los jugadores a tareas de reconocimiento: explorar un objetivo antes del asalto y, cuando no se sabe nada de él, como primera de sus tareas de preparación. No, los jugadores no reciben tareas de reconocimiento. Los grupos y aeronaves del propio comandante siguen haciendo su reconocimiento.</Spanish>
+    <French>Oui (par défaut) permet au commandant d'envoyer les joueurs en reconnaissance : repérer un objectif avant l'assaut et, quand on n'y sait rien, en première de ses tâches de préparation. Non : les joueurs ne reçoivent aucune mission de reconnaissance. Les groupes et les aéronefs du commandant continuent leurs reconnaissances.</French>
+    <Portuguese>Sim (o padrão) deixa o comandante enviar os jogadores em tarefas de reconhecimento: explorar um objetivo antes do assalto e, quando nada se sabe sobre ele, como a primeira das suas tarefas de preparação. Não: os jogadores não recebem tarefas de reconhecimento. Os grupos e aeronaves do próprio comandante continuam a fazer o reconhecimento.</Portuguese>
+    <Russian>Да (по умолчанию): командир отправляет игроков на разведку: осмотреть цель перед штурмом и, если о ней ничего не известно, первой из подготовительных задач. Нет: игроки не получают разведзадач. Собственные группы и авиация командира продолжают разведку.</Russian>
+</Key>
 <Key ID="STR_ALIVE_OPCOM_INTEL_MARKERS">
     <English>Intel Markers</English>
 </Key>

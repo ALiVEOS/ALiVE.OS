@@ -165,6 +165,9 @@ switch (_operation) do {
         private _intelCycle = (toLower format ["%1", _logic getVariable ["intelCycle", "false"]]) in ["true", "1"];
         // Recon By Special Forces Only (Spicy on Discord, #1167): with Battlefield Recon on, a recon goes only to special
         // forces groups, and waits for one rather than taking another group; off by default
+        // Players' Recon Tasks (localjedi_. on Discord, 9 Dec): No keeps the players out of recon. The commander's own
+        // ground and air recon carry on; it gives no recon task to players. On by default
+        private _playerReconTasks = !((toLower format ["%1", _logic getVariable ["playerReconTasks", "true"]]) in ["false", "0"]);
         private _reconSpecOpsOnly = _intelCycle && {(toLower format ["%1", _logic getVariable ["reconSpecOpsOnly", "false"]]) in ["true", "1"]};
         // Targets Only What It Knows (A. Ares, #1141): an Invasion, Occupation or Assault commander counts an objective as
         // the enemy's, or under threat, only from enemies its side has seen or been told of; off by default
@@ -566,6 +569,7 @@ switch (_operation) do {
             ["opTasksKnownOnly", _opTasksKnownOnly],
             ["intelCycle", _intelCycle],
             ["reconSpecOpsOnly", _reconSpecOpsOnly],
+            ["playerReconTasks", _playerReconTasks],
             ["knownTargets", _knownTargets],
             ["intelConfidence", _intelConfidence],
             ["intelTimeout", _intelTimeout],
@@ -7417,7 +7421,7 @@ switch (_operation) do {
         _module setVariable ["ALiVE_prep_choice", ""];
         _module setVariable ["ALiVE_prep_choiceTargets", []];
         private _reconKind = [];
-        if (_knownOnly && {count _kinds == 1} && {!isNil "ALIVE_fnc_taskReconObjective"}) then {
+        if (_knownOnly && {count _kinds == 1} && {!isNil "ALIVE_fnc_taskReconObjective"} && {[_logic, "playerReconTasks", true] call ALiVE_fnc_HashGet}) then {
             _reconKind = ["ReconObjective", [], "reconnaissance"];
             _chosen = [_reconKind] + _chosen;
         };
@@ -7731,7 +7735,7 @@ switch (_operation) do {
         // and by then the commander has moved on to preparing the next objective, so the check above no longer matches.
         // A second recon order came while the side's forces were already fighting in the objective (#1169)
         private _prepHad = _objectiveID in (_module getVariable ["ALiVE_prep_cleared", []]);
-        if (_taskID == "" && {!_prepHad} && {!isNil "ALIVE_fnc_taskReconObjective"} && {!isNil "ALIVE_MIL_C2ISTAR"} && {!isNil "ALiVE_TaskHandler"} && {!isNil "ALIVE_eventLog"}
+        if (_taskID == "" && {!_prepHad} && {[_logic, "playerReconTasks", true] call ALiVE_fnc_HashGet} && {!isNil "ALIVE_fnc_taskReconObjective"} && {!isNil "ALIVE_MIL_C2ISTAR"} && {!isNil "ALiVE_TaskHandler"} && {!isNil "ALIVE_eventLog"}
             && {missionNamespace getVariable ["ALiVE_c2istar_autoPlayerTasks", true]}) then {
             private _players = [_logic, "prepTestPlayers", []] call ALiVE_fnc_HashGet;      // a test sets this; empty in play
             if (_players isEqualTo []) then { private _p = [_side] call ALiVE_fnc_getPlayersDataSource; _players = [_p select 1, _p select 0] };
