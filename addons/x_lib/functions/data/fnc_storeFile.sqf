@@ -215,6 +215,20 @@ switch (_op) do {
         if (_files isEqualTo []) exitWith {};
         private _mission = (format ["%1.%2", missionName, worldName]) select [0, 120];
 
+        // A file opened and saved in an editor can come back with Windows line endings or a byte-order mark: every
+        // LENGTH then lands in the wrong place, and the file read as broken rather than edited. The War Room writes
+        // neither, so a mark at the start is dropped, and when the first line ends in CR LF (the whole file was
+        // converted) every CR LF goes back to LF. [text, whether anything was changed]
+        private _fnc_clean = {
+            private _s = _this;
+            private _changed = false;
+            forceUnicode 1;
+            if ((_s select [0, 1]) == toString [65279]) then { forceUnicode 1; _s = _s select [1]; _changed = true };
+            forceUnicode 1;
+            if ((_s select [0, 21]) == ("ALIVE-SAVE-BACKUP 1" + toString [13, 10])) then { _s = _s regexReplace ["\r\n", toString [10]]; _changed = true };
+            [_s, _changed]
+        };
+
         // the whole file through the mod, 8,000 letters a call; the parts are joined once at the end
         private _fnc_read = {
             params ["_file", ["_upTo", 1e9]];
@@ -240,6 +254,7 @@ switch (_op) do {
             private _file = _x;
             // the first two lines say which mission's save it is
             ([_file, 400] call _fnc_read) params ["_err", "_head"];
+            (_head call _fnc_clean) params ["_head", "_edited"];
             private _lines = _head splitString _nl;
             private _for = "";
             if (count _lines >= 2 && {([_lines select 1, "mission=", 0] call _fnc_find) == 0}) then {
@@ -259,6 +274,10 @@ switch (_op) do {
                 };
                 default {
                     ([_file] call _fnc_read) params ["_err2", "_all"];
+                    _all = (_all call _fnc_clean) select 0;
+                    if (_edited) then {
+                        ["[ALiVE Data] Restore: the backup file %1 was changed by an editor (Windows line endings or a byte-order mark), so it was read with those taken out. Next time copy the downloaded file into the restore folder without opening it", _file] call ALiVE_fnc_dump;
+                    };
                     // each name and its store, read as data only (nothing in the file is run); one fault and nothing is written
                     private _stores = [];
                     private _why = _err2;
@@ -293,7 +312,9 @@ switch (_op) do {
                                     // most names hold a store; a few hold plain text or a number, so the text is read as the
                                     // one item of an array, and anything that does not read back as exactly one item is a fault
                                     private _one = parseSimpleArray ("[" + _text + "]");
-                                    if (count _one != 1 || {isNil {_one select 0}}) exitWith { _why = format ["%1 does not read back", _name] };
+                                    // a format error can give nothing back at all: "count" on that failed, the test came out
+                                    // as neither true nor false, and the name went on into the restore unread (AshTray, 9 Dec)
+                                    if (isNil "_one" || {!(_one isEqualType [])} || {count _one != 1} || {isNil {_one select 0}}) exitWith { _why = format ["%1 does not read back", _name] };
                                     _stores pushBack [_name, _one select 0];
                                 };
                             };
