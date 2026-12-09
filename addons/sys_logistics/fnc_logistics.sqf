@@ -1952,6 +1952,10 @@ switch (_operation) do {
             _result = "";
             private _veh = if (isNil "_args") then { objNull } else { _args };
             if (isNil "ace_cargo_fnc_loadItem" || {!(_veh isEqualType objNull)} || {isNull _veh}) exitWith {};
+            // a saved list still waiting to go back in (aceCargoWrite) is what this vehicle holds: a save or a despawn
+            // in that wait would otherwise keep only what the vehicle was given by itself
+            private _pending = _veh getVariable "ALiVE_aceCargoPending";
+            if (!isNil "_pending") exitWith { _result = +_pending };
             private _loaded = _veh getVariable ["ace_cargo_loaded", []];
             // ACE hasn't set this one up yet: its start cargo isn't there to compare
             if (_loaded isEqualTo [] && {!(_veh getVariable ["ace_cargo_initVehicle", false])}) exitWith {};
@@ -1987,23 +1991,39 @@ switch (_operation) do {
             _result = _start;
         };
 
-        // Puts a saved ACE cargo list (aceCargoRead) back into a vehicle (#1186). ACE's own start cargo (aceCargoStart)
-        // is left to ACE, which puts it in when it sets the vehicle up (the spare wheel from ACE Repair a frame or more
-        // later): only what the saved list has beyond it is loaded, so nothing is added twice whenever ACE's own lands.
+        // Puts a saved ACE cargo list (aceCargoRead) back into a vehicle (#1186). What the vehicle is given by itself (ACE's
+        // start cargo, ACE Repair's spare, a mod's own script) is left in: once that has stopped changing, only what the
+        // saved list has beyond it is loaded, and what it has that the list doesn't is taken out, so nothing is added twice.
         // Each object is made again with its own cargo and loaded; whatever doesn't fit is left on the ground behind the
         // vehicle, with a log line. Server only
         case "aceCargoWrite": {
             if (isNil "_args" || {!isServer} || {isNil "ace_cargo_fnc_loadItem"}) exitWith {};
             _args params [["_veh", objNull, [objNull]], ["_list", [], [[]]]];
             if (isNull _veh) exitWith {};
+            // each vehicle waits in its own script, so a load of many is not held up by it
+            _veh setVariable ["ALiVE_aceCargoPending", +_list];
             [_veh, _list] spawn {
                 params ["_veh", "_list"];
-                private _until = time + 15;
+                private _t0 = time;
+                private _until = _t0 + 15;
                 waitUntil { sleep 0.5; isNull _veh || {_veh getVariable ["ace_cargo_initVehicle", false]} || {time > _until} };
+                // A vehicle's own mod can load more ACE cargo by script, some of it later (3CB repair trucks: wheels
+                // and tracks, the HX60's 10 s in), and none of that is in its config. Wait until what the vehicle was
+                // given has stopped changing (at least 15 s in, unchanged for 4 s, 45 s at most) and compare the
+                // saved list with what it holds then: loading the saved list over it put every spare in twice, and
+                // what didn't fit was left on the ground at each load (KH, 9 Dec).
+                private _seen = _veh getVariable ["ace_cargo_loaded", []];
+                private _same = time;
+                waitUntil {
+                    sleep 0.5;
+                    private _now = _veh getVariable ["ace_cargo_loaded", []];
+                    if !(_now isEqualTo _seen) then { _seen = +_now; _same = time };
+                    isNull _veh || {time > _t0 + 45} || {time > _t0 + 15 && {time - _same >= 4}}
+                };
                 if (!alive _veh) exitWith {};
-                // the saved virtual items, less ACE's own start cargo; _short is start cargo the saved list doesn't
-                // have, because a player took it out
-                private _short = [objNull, "aceCargoStart", _veh] call ALiVE_fnc_logistics;
+                // the saved virtual items, less what the vehicle already holds; _short is what it holds that the saved
+                // list doesn't have, because a player took it out
+                private _short = ((_veh getVariable ["ace_cargo_loaded", []]) select { _x isEqualType "" }) apply { toLower _x };
                 private _extra = [];
                 {
                     _x params [["_kind", ""], ["_class", ""]];
@@ -2013,8 +2033,7 @@ switch (_operation) do {
                 // the changes and the loads in one go, so nothing else changes the cargo list between them
                 private _left = [];
                 isNil {
-                    // what a player took out comes out again, where ACE has already put it in (a spare wheel ACE Repair
-                    // adds later stays)
+                    // what a player took out comes out again
                     {
                         private _cls = _x;
                         private _loaded = _veh getVariable ["ace_cargo_loaded", []];
@@ -2039,6 +2058,7 @@ switch (_operation) do {
                         };
                     } forEach _extra;
                 };
+                _veh setVariable ["ALiVE_aceCargoPending", nil];
                 if (_left isNotEqualTo []) then {
                     ["SYS LOGISTICS - %1 at %2 had no room for all its saved ACE cargo; left on the ground behind it: %3", typeOf _veh, mapGridPosition _veh, _left] call ALiVE_fnc_dump;
                 };
