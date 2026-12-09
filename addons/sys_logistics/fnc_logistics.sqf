@@ -250,10 +250,10 @@ switch (_operation) do {
                 // each step on its own, so a slow load's RPT names the slow one (AshTray, 9 Dec: 71 s, and with the mission
                 // already running it went on for many minutes)
                 private _lt = missionNamespace getVariable [QGVAR(LOADTIMES), [0, 0]];
-                private _st = missionNamespace getVariable [QGVAR(STATETIMES), [0, 0, 0, 0, 0, 0]];
+                private _st = missionNamespace getVariable [QGVAR(STATETIMES), [0, 0, 0, 0, 0, 0, 0, 0]];
                 private _s1 = { (round (_this * 10)) / 10 };
-                ["SYS LOGISTICS - load times: reading the save %1 s, converting it %2 s, matching %3 s, making and setting objects %4 s, placing them on vehicles %5 s, ACE cargo queued %6 s; %7 saved records, %8 mission objects",
-                    (_lt select 0) call _s1, (_lt select 1) call _s1, (_st select 0) call _s1, (_st select 1) call _s1, (_st select 2) call _s1, (_st select 3) call _s1, _st select 4, _st select 5] call ALiVE_fnc_dump;
+                ["SYS LOGISTICS - load times: reading the save %1 s, converting it %2 s, matching %3 s, making and setting objects %4 s, placing them on vehicles %5 s, ACE cargo queued %6 s; %7 saved records, %8 mission objects; the per-object steps in %9 slices, the longest %10 ms",
+                    (_lt select 0) call _s1, (_lt select 1) call _s1, (_st select 0) call _s1, (_st select 1) call _s1, (_st select 2) call _s1, (_st select 3) call _s1, _st select 4, _st select 5, _st select 6, round ((_st select 7) * 1000)] call ALiVE_fnc_dump;
 
                 // what was placed on a vehicle goes with it when it is destroyed (#1143)
                 addMissionEventHandler ["EntityKilled", {
@@ -1600,12 +1600,23 @@ switch (_operation) do {
             //Get all logistics objects
             TRACE_1("ALiVE SYS LOGISTICS Finding SYS_LOGISTICS objects!",_logic);
 
-            _startObjects = [_logic,"allObjects"] call ALiVE_fnc_logistics;
+            // in one go, as the slices below: scheduled, a busy server gave this scan of every mission object a few ms a frame
+            isNil { _startObjects = [_logic,"allObjects"] call ALiVE_fnc_logistics };
 
             //Set ID on all startobjects
             TRACE_1("ALiVE SYS LOGISTICS Setting IDs and EHs on existing objects!",_logic);
 
+            // in slices, as the matching below
+            private _sliceCount = 0;
+            private _sliceMax = 0;
+            private _sliceAt = 0;
+            while { _sliceAt < count _startObjects } do { isNil {
+            private _sliceT0 = diag_tickTime;
+            private _stop = false;
             {
+                if (_stop) then { continue };
+                if (_forEachIndex > 0 && {diag_tickTime - _sliceT0 > 0.02}) then { _stop = true; continue };
+                _sliceAt = _sliceAt + 1;
                 //its Eden spot, if postInit didn't get to it first: the key is made from it
                 if (isNil {_x getVariable QGVAR(STARTPOS)}) then { _x setVariable [QGVAR(STARTPOS), getPosATL _x] };
                 //and what it holds, for the save to tell whether it has changed since (#1202)
@@ -1619,7 +1630,10 @@ switch (_operation) do {
                 if (_x isKindOf "AllVehicles" && {isNil {_x getVariable QGVAR(PLACED)}}) then {
                     _x setVariable [QGVAR(PLACED), [getPosATL _x, getDir _x]];
                 };
-            } foreach _startObjects;
+            } foreach (_startObjects select [_sliceAt, 200]);
+            _sliceCount = _sliceCount + 1;
+            _sliceMax = _sliceMax max (diag_tickTime - _sliceT0);
+            } };
 
             //Check if provided data is valid
             if (count (_args select 1) == 0) exitwith {};
@@ -1638,7 +1652,18 @@ switch (_operation) do {
             private _movedKeys = 0;
 
             //if objectID is existing in store then reapply object state (_pos,_vecDirUp,_damage,_fuel)
+            // In slices, each run in one go (isNil): up to 200 objects, ended early once it has taken 20 ms (at least one
+            // object each). Left to the scheduler, the load got about 3 ms a frame shared with every other script: with
+            // players already on, a load of a few seconds ran for many minutes and the vehicles and crates weren't back
+            // for the whole session (AshTray, 9 Dec, #1209). Now it needs a few turns however busy the scheduler is
+            _sliceAt = 0;
+            while { _sliceAt < count _startObjects } do { isNil {
+            private _sliceT0 = diag_tickTime;
+            private _stop = false;
             {
+                if (_stop) then { continue };
+                if (_forEachIndex > 0 && {diag_tickTime - _sliceT0 > 0.02}) then { _stop = true; continue };
+                _sliceAt = _sliceAt + 1;
                 private ["_id","_args"];
 
                 _id = [MOD(SYS_LOGISTICS),"id",_x] call ALiVE_fnc_logistics;
@@ -1770,12 +1795,23 @@ switch (_operation) do {
                     //the state-reset pass below leaves it where it was placed too
                     _x setVariable [QGVAR(SKIPSTATE),true];
                 };
-            } foreach _startObjects;
+            } foreach (_startObjects select [_sliceAt, 200]);
+            _sliceCount = _sliceCount + 1;
+            _sliceMax = _sliceMax max (diag_tickTime - _sliceT0);
+            } };
             ["SYS LOGISTICS - load: %1 saved entries, %2 matched to mission objects, %3 of them found under an older key", _savedCount, count _existing, _movedKeys] call ALiVE_fnc_dump;
             private _stateT1 = diag_tickTime;
 
-            //creating and remapping non existing vehicles
+            //creating and remapping non existing vehicles, in slices as the matching above
+            private _toMake = (GVAR(STORE) select 1) - _existing;
+            _sliceAt = 0;
+            while { _sliceAt < count _toMake } do { isNil {
+            private _sliceT0 = diag_tickTime;
+            private _stop = false;
             {
+                if (_stop) then { continue };
+                if (_forEachIndex > 0 && {diag_tickTime - _sliceT0 > 0.02}) then { _stop = true; continue };
+                _sliceAt = _sliceAt + 1;
                 private ["_args","_object"];
 
                 _args = [GVAR(STORE),_x] call ALiVE_fnc_HashGet;
@@ -1870,12 +1906,23 @@ switch (_operation) do {
 
                     [_logic,"removeObject",_x] call ALiVE_fnc_logistics;
                 };
-             } foreach ((GVAR(STORE) select 1) - _existing);
+             } foreach (_toMake select [_sliceAt, 200]);
+             _sliceCount = _sliceCount + 1;
+             _sliceMax = _sliceMax max (diag_tickTime - _sliceT0);
+             } };
 
              private _buildings = [];
 
-             //reset object state or delete if destroyed
+             //reset object state or delete if destroyed, in slices as the matching above
+             private _passObjects = _startObjects + _createdObjects;
+             _sliceAt = 0;
+             while { _sliceAt < count _passObjects } do { isNil {
+             private _sliceT0 = diag_tickTime;
+             private _stop = false;
              {
+                if (_stop) then { continue };
+                if (_forEachIndex > 0 && {diag_tickTime - _sliceT0 > 0.02}) then { _stop = true; continue };
+                _sliceAt = _sliceAt + 1;
                 //one deleted while the load ran, such as a vehicle traded in, has no key to look up
                 if (isNull _x || {isNil {_x getVariable QGVAR(ID)}}) then { continue };
                 _args = [GVAR(STORE),_x getvariable QGVAR(ID)] call ALiVE_fnc_HashGet;
@@ -1936,15 +1983,20 @@ switch (_operation) do {
                         };
                    	};
                 };
-             } foreach (_startObjects + _createdObjects);
+             } foreach (_passObjects select [_sliceAt, 200]);
+             _sliceCount = _sliceCount + 1;
+             _sliceMax = _sliceMax max (diag_tickTime - _sliceT0);
+             } };
 
             //Put each object placed on a vehicle back on it (#1143). Saved beside it, it stays there if that
             //vehicle didn't come back.
             private _stateT2 = diag_tickTime;
-            [_logic, "restorePlaced", _startObjects + _createdObjects] call ALiVE_fnc_logistics;
+            isNil { [_logic, "restorePlaced", _startObjects + _createdObjects] call ALiVE_fnc_logistics };
             private _stateT3 = diag_tickTime;
 
-            //Put each vehicle's saved ACE cargo back into it (#1186). A save without the list leaves ACE's start cargo
+            //Put each vehicle's saved ACE cargo back into it (#1186). A save without the list leaves ACE's start cargo.
+            //In one go: each vehicle's goes in later, on its own, so this only queues it
+            isNil {
             {
                 private _rec = if (isNull _x) then { nil } else { [GVAR(STORE), _x getVariable [QGVAR(ID), ""]] call ALiVE_fnc_HashGet };
                 if (!isNil "_rec" && {alive _x}) then {
@@ -1952,9 +2004,10 @@ switch (_operation) do {
                     if (_list isEqualType []) then { [_logic, "aceCargoWrite", [_x, _list]] call ALiVE_fnc_logistics };
                 };
             } forEach (_startObjects + _createdObjects);
+            };
             // for the load's times line: matching, making and setting the objects, placing them on vehicles, the ACE
             // cargo (only queued here: each vehicle's goes in on its own), and how many records and mission objects
-            GVAR(STATETIMES) = [_stateT1 - _stateT0, _stateT2 - _stateT1, _stateT3 - _stateT2, diag_tickTime - _stateT3, _savedCount, count _startObjects];
+            GVAR(STATETIMES) = [_stateT1 - _stateT0, _stateT2 - _stateT1, _stateT3 - _stateT2, diag_tickTime - _stateT3, _savedCount, count _startObjects, _sliceCount, _sliceMax];
 
             // Delay building destruction to start of mission or clients and dedicated server will be out of sync
             _buildings spawn {
