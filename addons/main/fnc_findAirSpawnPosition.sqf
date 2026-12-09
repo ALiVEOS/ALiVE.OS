@@ -350,6 +350,27 @@ private _fnc_registryClear = {
         && {!(_ownerID != "" && {(_x param [3, ""]) isEqualTo _ownerID})}
     };
     _occupied < 0
+    // A placed aircraft that has not spawned is only a profile, not an object, so nothing above sees it once
+    // its 60 s reservation lapses: the air commander parked a live Mi-24 on the very pad an unspawned Mi-8
+    // profile held, and they would have met when it spawned. Any unspawned vehicle profile near the spot holds
+    // it, at the same distance a reservation would. The asker's own profile is left out: its id, or (for a
+    // caller passing none) a profile of the same class standing where the search is centred.
+    && {
+        if (isNil "ALiVE_profileSystem" || {isNil "ALIVE_fnc_getNearProfiles"}) exitWith { true };
+        private _near = [_pos, (_minSeparation max 12) + 30, ["all", "vehicle"], true] call ALIVE_fnc_getNearProfiles;
+        (_near findIf {
+            private _pp = [_x, "position", [0,0,0]] call ALiVE_fnc_hashGet;
+            private _pc = [_x, "vehicleClass", ""] call ALiVE_fnc_hashGet;
+            private _pid = [_x, "profileID", ""] call ALiVE_fnc_hashGet;
+            !([_x, "active", false] call ALiVE_fnc_hashGet)
+            && {!(_ownerID != "" && {_pid isEqualTo _ownerID})}
+            && {!(_pc isEqualTo _vehicleClass && {(_pp distance2D _centerPos) < 1})}
+            && {
+                private _pb = if (_pc isEqualType "" && {isClass (configFile >> "CfgVehicles" >> _pc)}) then { [_pc] call ALiVE_fnc_getVehicleBoundingBox } else { [] };
+                (_pos distance2D _pp) < (_minSeparation max (((_pb param [0, 0]) max (_pb param [1, 0])) + 6))
+            }
+        }) < 0
+    }
 };
 
 // ------------------------------------------------------------------------
