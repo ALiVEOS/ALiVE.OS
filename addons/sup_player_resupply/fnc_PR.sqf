@@ -196,6 +196,24 @@ switch(_operation) do {
                 _values = +(_staticOptions select 1);
                 // always a way back, whatever a faction's own table holds
                 if !("<< Back" in _values) then { _options = ["<< Back"] + _options; _values = ["<< Back"] + _values };
+                // and the category of any land vehicle the mission names itself in Only These or Also (the tablet's or this
+                // hub's): a mod's own category ("a truck under its mod's vehicle class") is in no faction's table, so the
+                // vehicle was offered nowhere (#1201). Only for deliveries that drive in; the tables decide the rest.
+                private _named = (missionNamespace getVariable ["ALiVE_PR_WHITELIST", []]) + (missionNamespace getVariable ["ALiVE_PR_ALSO", []])
+                    + (missionNamespace getVariable ["ALiVE_PR_HUB_ONLY", []]) + (missionNamespace getVariable ["ALiVE_PR_HUB_ALSO", []]);
+                if (_selectedDeliveryValue in ["PR_STANDARD", "PR_COLLECT"] && {_named isNotEqualTo []}) then {
+                {
+                    private _catKey = _x;
+                    private _classList = [_sortedVehicles, _catKey, []] call ALIVE_fnc_hashGet;
+                    if (!(_catKey in _values) && {_classList isEqualType []}
+                        && {(_classList findIf { _x in _named && {_x isKindOf "LandVehicle"} && {!(_x isKindOf "StaticWeapon")} }) > -1}) then {
+                        private _catName = getText (configFile >> "CfgVehicleClasses" >> _catKey >> "displayName");
+                        if (_catName == "") then { private _parts = [_catKey, "_"] call CBA_fnc_split; _catName = (_parts select (count _parts - 1)) call CBA_fnc_capitalize };
+                        _options pushBack _catName;
+                        _values pushBack _catKey;
+                    };
+                } forEach (_sortedVehicles select 1);
+                };
 
                 // PR_HELI_INSERT: static data only includes "Air" by default.
                 // Supplement with slingable ground categories so players can
@@ -765,6 +783,7 @@ switch(_operation) do {
         ["filterGroups", [_rules, _groups, [_logic,"side"] call MAINCLASS]] call ALIVE_fnc_PRCatalogueRules;
         // the hub's Also classes the tablet never listed get a name to show; a hub never weighs a load
         ALiVE_PR_HUB_ALSO = _rules getOrDefault ["alsoClasses", []];
+        ALiVE_PR_HUB_ONLY = _rules getOrDefault ["onlyClasses", []];
         if (!isNil "ALIVE_PR_vehicleCache") then {
             {
                 if !(_x in (ALIVE_PR_vehicleCache select 1)) then {
@@ -1524,8 +1543,10 @@ switch(_operation) do {
             private _nVeh = 0; { _nVeh = _nVeh + count _x } forEach (_sortedVehicles select 2);
             private _nGrp = 0; { { _nGrp = _nGrp + count (_x select 1) } forEach (_x select 2) } forEach (_sortedGroups select 2);
             // RPT only; it reaches the player's chat only with the module's debug on
-            ["ALiVE Lists: the resupply tablet offers %1 vehicles, crates and soldiers and %2 groups to side %3 (%4 factions)%5", _nVeh, _nGrp, _sideText, count (_sortedGroups select 1),
-                ["", ". It offers nothing: check the List, the Factions and the Restriction Type"] select (_nVeh == 0 && {_nGrp == 0})]
+            // the faction count is of the factions whose groups it offers, so it says so: "0 factions" read as no factions at all (#1201)
+            ["ALiVE Lists: the resupply tablet offers %1 vehicles, crates and soldiers and %2 groups (from %4 %6) to side %3%5", _nVeh, _nGrp, _sideText, count (_sortedGroups select 1),
+                ["", ". It offers nothing: check the List, the Factions and the Restriction Type"] select (_nVeh == 0 && {_nGrp == 0}),
+                ["factions", "faction"] select (count (_sortedGroups select 1) == 1)]
                 call ([ALiVE_fnc_dump, ALiVE_fnc_dumpR] select (missionNamespace getVariable ["ALiVE_sup_player_resupply_debug", false]));
 
             [_logic,"sortedVehicles",_sortedVehicles] call MAINCLASS;
