@@ -626,43 +626,74 @@ switch (_operation) do {
                         } forEach [_info select 6, _info select 7];
                     };
                 } forEach (_swim nearRoads (_maxDetour / 2));
-                private _fromA = _ends apply { 0 };
-                private _toB = _ends apply { 0 };
                 private _best = [];
                 private _maxLength = (_a distance2D _b) + _maxDetour;
                 private _bestLength = _maxLength;
-                // Pairs over a bridge, shortest straight-line way first, so the first one that works
-                // rules out most of the rest.
-                private _pairs = [];
-                {
-                    private _i1 = _forEachIndex;
-                    private _e1 = _x;
+                // Pairs over a bridge (or a ford, below), shortest straight-line way first, so the first one
+                // that works rules out most of the rest.
+                private _fnc_bestPair = {
+                    private _fromA = _ends apply { 0 };
+                    private _toB = _ends apply { 0 };
+                    private _pairs = [];
                     {
-                        private _span = _e1 distance2D _x;
-                        if (_span > 1 && {_span < 300}) then {
-                            _pairs pushBack [(_a distance2D _e1) + _span + (_x distance2D _b), _i1, _forEachIndex];
-                        };
+                        private _i1 = _forEachIndex;
+                        private _e1 = _x;
+                        {
+                            private _span = _e1 distance2D _x;
+                            // a ford's two ends are 300 m apart, so the limit takes them in: under 300 left every ford out
+                            if (_span > 1 && {_span < 310}) then {
+                                _pairs pushBack [(_a distance2D _e1) + _span + (_x distance2D _b), _i1, _forEachIndex];
+                            };
+                        } forEach _ends;
                     } forEach _ends;
-                } forEach _ends;
-                _pairs sort true;
-                {
-                    _x params ["_bound", "_i1", "_i2"];
-                    if (_bound >= _bestLength) exitWith {};
-                    private _e1 = _ends select _i1;
-                    private _e2 = _ends select _i2;
-                    if (([_e1, _e2] call _fnc_swim) isEqualTo []) then {
-                        // the rest of the way is at least the straight line, so a link longer than this cannot fit
-                        if ((_fromA select _i1) isEqualTo 0) then { _fromA set [_i1, [_a, _e1, _maxLength - (_e1 distance2D _b)] call _fnc_link] };
-                        if ((_toB select _i2) isEqualTo 0) then { _toB set [_i2, [_e2, _b, _maxLength - (_a distance2D _e2)] call _fnc_link] };
-                        private _l1 = _fromA select _i1;
-                        private _l2 = _toB select _i2;
-                        if ((_l1 isEqualType []) && {_l2 isEqualType []}) then {
-                            private _way = _l1 + [_e1, _e2] + _l2;
-                            private _length = ([_a] + _way + [_b]) call _fnc_length;
-                            if (_length < _bestLength) then { _bestLength = _length; _best = _way };
+                    _pairs sort true;
+                    {
+                        _x params ["_bound", "_i1", "_i2"];
+                        if (_bound >= _bestLength) exitWith {};
+                        private _e1 = _ends select _i1;
+                        private _e2 = _ends select _i2;
+                        if (([_e1, _e2] call _fnc_swim) isEqualTo []) then {
+                            // the rest of the way is at least the straight line, so a link longer than this cannot fit
+                            if ((_fromA select _i1) isEqualTo 0) then { _fromA set [_i1, [_a, _e1, _maxLength - (_e1 distance2D _b)] call _fnc_link] };
+                            if ((_toB select _i2) isEqualTo 0) then { _toB set [_i2, [_e2, _b, _maxLength - (_a distance2D _e2)] call _fnc_link] };
+                            private _l1 = _fromA select _i1;
+                            private _l2 = _toB select _i2;
+                            if ((_l1 isEqualType []) && {_l2 isEqualType []}) then {
+                                private _way = _l1 + [_e1, _e2] + _l2;
+                                private _length = ([_a] + _way + [_b]) call _fnc_length;
+                                if (_length < _bestLength) then { _bestLength = _length; _best = _way };
+                            };
                         };
+                    } forEach _pairs;
+                };
+                call _fnc_bestPair;
+                // No bridge in reach: a ford, where the river is shallow enough to wade or drive through (#1216,
+                // Kujari). Without one the leg went straight into deep water and the AI stopped on the bank. Tried
+                // beside the crossing point, up to half the detour allowance either way along the river, each
+                // 300 m across, square to the leg or turned 30 degrees: shallow all the way and dry at both ends
+                if (_best isEqualTo []) then {
+                    private _dir = _a getDir _b;
+                    private _seaLvl = missionNamespace getVariable ["ALiVE_pathfinding_seaLevel", 0];
+                    _ends = [];
+                    for "_o" from 0 to (_maxDetour / 2) step 50 do {
+                        {
+                            private _side = _x;
+                            if (_o > 0 || {_side == 90}) then {
+                                private _c = _swim getPos [_o, _dir + _side];
+                                {
+                                    private _turn = _x;
+                                    private _e1 = _c getPos [150, _dir + _turn + 180];
+                                    private _e2 = _c getPos [150, _dir + _turn];
+                                    if ((getTerrainHeightASL _e1) >= _seaLvl && {(getTerrainHeightASL _e2) >= _seaLvl} && {([_e1, _e2] call _fnc_swim) isEqualTo []}) then {
+                                        _ends pushBack [_e1 select 0, _e1 select 1];
+                                        _ends pushBack [_e2 select 0, _e2 select 1];
+                                    };
+                                } forEach [0, 30, -30];
+                            };
+                        } forEach [90, -90];
                     };
-                } forEach _pairs;
+                    if (_ends isNotEqualTo []) then { call _fnc_bestPair };
+                };
                 if (_best isNotEqualTo []) then {
                     { _out pushBack [_x select 0, _x select 1, 0] } forEach _best;
                     _changed = true;
@@ -986,6 +1017,11 @@ switch (_operation) do {
                 private _route = +(_layer1 param [7, []]);
                 if (_route isNotEqualTo []) then {_route deleteAt (count _route - 1)};
                 _result = _route + [_goalSubSector select 2];
+                // and over a bridge or a ford where it crosses a river, as a finished route is (#1216): a car sent
+                // straight across stopped on the bank and never moved again
+                if !(_capabilities select 4) then {
+                    _result = [nil, "bridgeDetour", [_startPos, _result, _capabilities select 1]] call MAINCLASS;
+                };
                 _jobComplete = true;
                 ["ALiVE pathfinder: %1 couldn't get away from where it started, %2 m from its goal: %3",
                     _callbackArgs param [0, ""], round (_closest select 0),
