@@ -1031,8 +1031,8 @@ switch (_operation) do {
                 if (_jobComplete) exitWith {true};
                 // A car whose goal lies in a coarse cell it may not enter (on Kujari, one with no road and a pool at
                 // its middle) never completed the coarse search and came back as a single point, so it went nowhere
-                // (#1216). Its coarse route still ends well on the way, so it goes along it, as far as it stays
-                // out of deep water
+                // (#1216). Its coarse route still ends well on the way, so it goes along it (cut short below at
+                // deep water)
                 private _partial = !(_layer1 param [6, false]) && {!(_capabilities select 1)} && {!(_capabilities select 4)}
                     && {count (_layer1 param [7, []]) > 1}
                     && {(((_layer1 select 7) select (count (_layer1 select 7) - 1)) distance2D (_goalSubSector select 2)) < (_startDistance - _sectorSize)};
@@ -1047,8 +1047,14 @@ switch (_operation) do {
                 private _route = +(_layer1 param [7, []]);
                 if (_route isNotEqualTo [] && {!_partial}) then {_route deleteAt (count _route - 1)};
                 _result = _route + [_goalSubSector select 2];
-                if (_partial) then {
-                    // cut it short at the first stretch that would take the car into deep water
+                // and over a bridge where it crosses a river, as a finished route is (#1216): a car sent
+                // straight across stopped on the bank and never moved again
+                if !(_capabilities select 4) then {
+                    _result = [nil, "bridgeDetour", [_startPos, _result, _capabilities select 1]] call MAINCLASS;
+                };
+                // A vehicle never drives into deep water: the route is cut short where it would first reach deep
+                // water off a bridge, and the vehicle stops on the bank there instead (#1216)
+                if (!(_capabilities select 1) && {!(_capabilities select 4)}) then {
                     private _deep = ALiVE_pathfinding_seaLevel - ALiVE_pathfinding_waterMargin;
                     private _kept = [];
                     private _from = _startPos select [0, 2];
@@ -1057,18 +1063,20 @@ switch (_operation) do {
                         if (!_stop) then {
                             private _to = _x select [0, 2];
                             private _steps = ceil ((_from distance2D _to) / 10) max 1;
+                            private _bank = _from;
                             for "_i" from 1 to _steps do {
-                                if (!_stop && {(getTerrainHeightASL (_from vectorAdd ((_to vectorDiff _from) vectorMultiply (_i / _steps)))) < _deep}) then { _stop = true };
+                                if (!_stop) then {
+                                    private _p = _from vectorAdd ((_to vectorDiff _from) vectorMultiply (_i / _steps));
+                                    if ((getTerrainHeightASL _p) < _deep && {((_p nearRoads 12) findIf { (getRoadInfo _x) select 8 }) < 0}) then { _stop = true } else { _bank = _p };
+                                };
                             };
-                            if (!_stop) then { _kept pushBack _x; _from = _to };
+                            if (!_stop) then { _kept pushBack _x; _from = _to } else {
+                                // the last dry point before the water, a few metres back from it
+                                if ((_bank distance2D _from) > 20) then { _kept pushBack (_bank vectorAdd ((_from vectorDiff _bank) vectorMultiply (10 / (_bank distance2D _from)))) };
+                            };
                         };
                     } forEach _result;
                     _result = [_kept, [_startPos]] select (_kept isEqualTo []);
-                };
-                // and over a bridge where it crosses a river, as a finished route is (#1216): a car sent
-                // straight across stopped on the bank and never moved again
-                if !(_capabilities select 4) then {
-                    _result = [nil, "bridgeDetour", [_startPos, _result, _capabilities select 1]] call MAINCLASS;
                 };
                 _jobComplete = true;
                 ["ALiVE pathfinder: %1 couldn't get away from where it started, %2 m from its goal: %3",
@@ -1424,6 +1432,7 @@ switch (_operation) do {
                             private _failedApproaches = _goalEvidence select 2;
                             if (_indxCS in _goalIncoming) then {_failedApproaches pushBackUnique (+_indxCS)};
                             if (count _goalIncoming > 0 && {count _failedApproaches == count _goalIncoming}) exitWith {
+                                if (call _fnc_coarseRoute) then {breakTo "main"};
                                 _layer2 set [7, "every way into the goal cell is blocked"]; // for the PATH_ONE_POINT event
                                 [_logic,"beginLayerPath", [2, _startSubSector, (_closestSubSector select 1), _cameFromMapLayer2, _pathLayer2, _subSectorSize, true]] call MAINCLASS;
                                 breakTo "main";
