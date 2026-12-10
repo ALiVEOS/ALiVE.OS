@@ -1519,6 +1519,8 @@ switch(_operation) do {
             if (_rewardMult isEqualType "") then { _rewardMult = if (_rewardMult == "") then { 1 } else { parseNumber _rewardMult } };
             missionNamespace setVariable ["ALiVE_c2istar_taskRewardMult", (_rewardMult max 0) min 5];
             missionNamespace setVariable ["ALiVE_c2istar_tasksKnownOnly", _knownOnly in ["true", true]];
+            // Assault Waits For The Commander (#1248), read by generateTask in ALIVE_fnc_taskHandler
+            missionNamespace setVariable ["ALiVE_c2istar_assaultWaitsForCommander", (toLower format ["%1", _logic getVariable ["assaultWaitsForCommander", "false"]]) in ["true", "1"]];
             missionNamespace setVariable ["ALiVE_c2istar_assetTaskCap", floor (_assetCap max 0)];
             // Tablet Intel Log (Eric on Discord, 25 Oct): read by ALIVE_fnc_intelLog and by the tablet on each machine
             missionNamespace setVariable ["ALiVE_c2istar_intelLogEnabled", (_logic getVariable ["scomIntelLog", "false"]) in ["true", true], true];

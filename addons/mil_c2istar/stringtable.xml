@@ -2122,6 +2122,24 @@
 <Key ID="STR_ALIVE_C2ISTAR_RECON_OPS_COMMENT">
     <English>How many observation posts a Recon task gives. 2 (the default) puts both on the players' side of the objective. 4 puts them all round it, so the team works its way round and sees it from every side, as a close target recce would. The OPs can be manned in any order, for the Recon OP Hold Time at each.</English>
 </Key>
+<Key ID="STR_ALIVE_C2ISTAR_ASSAULT_WAITS">
+    <English>Assault Waits For The Commander</English>
+    <Chinese>突擊等待指揮官</Chinese>
+    <Chinesesimp>突击等待指挥官</Chinesesimp>
+    <Spanish>El asalto espera al comandante</Spanish>
+    <French>L'assaut attend le commandant</French>
+    <Portuguese>O assalto espera pelo comandante</Portuguese>
+    <Russian>Штурм ждёт командира</Russian>
+</Key>
+<Key ID="STR_ALIVE_C2ISTAR_ASSAULT_WAITS_COMMENT">
+    <English>Yes: the automatic Military Objective Assault task is only given for an objective your side's AI Commander has ordered taken, which it does once its own recon there is done. Until then players get other automatic tasks instead. Tasks players ask for from the tablet are not held. No (the default) gives the task straight away, as before.</English>
+    <Chinese>是：自動「軍事目標突擊」任務只會針對己方AI指揮官已下令奪取的目標發出，指揮官會在自己的偵察完成後下令。在此之前，玩家會收到其他自動任務。玩家從平板電腦要求的任務不受影響。否（預設）會像以前一樣立即發出該任務。</Chinese>
+    <Chinesesimp>是：自动“军事目标突击”任务只会针对己方AI指挥官已下令夺取的目标发出，指挥官会在自己的侦察完成后下令。在此之前，玩家会收到其他自动任务。玩家从平板电脑请求的任务不受影响。否（默认）会像以前一样立即发出该任务。</Chinesesimp>
+    <Spanish>Sí: la tarea automática de asalto a objetivo militar solo se da para un objetivo que el Comandante IA de tu bando ha ordenado tomar, cosa que hace cuando termina su propio reconocimiento allí. Hasta entonces los jugadores reciben otras tareas automáticas. Las tareas que los jugadores piden desde la tableta no esperan. No (por defecto) da la tarea enseguida, como antes.</Spanish>
+    <French>Oui : la tâche automatique d'assaut d'objectif militaire n'est donnée que pour un objectif que le commandant IA de votre camp a ordonné de prendre, ce qu'il fait une fois sa propre reconnaissance terminée. D'ici là, les joueurs reçoivent d'autres tâches automatiques. Les tâches demandées depuis la tablette n'attendent pas. Non (par défaut) donne la tâche tout de suite, comme avant.</French>
+    <Portuguese>Sim: a tarefa automática de assalto a objetivo militar só é dada para um objetivo que o Comandante IA do teu lado mandou tomar, o que faz depois de terminar o seu próprio reconhecimento. Até lá, os jogadores recebem outras tarefas automáticas. As tarefas pedidas no tablet não esperam. Não (predefinição) dá a tarefa de imediato, como antes.</Portuguese>
+    <Russian>Да: автоматическое задание «Штурм военного объекта» выдаётся только по объекту, который ИИ-командир вашей стороны приказал взять, а он делает это после своей разведки. До этого игроки получают другие автоматические задания. Задания, запрошенные с планшета, не задерживаются. «Нет» (по умолчанию) выдаёт задание сразу, как раньше.</Russian>
+</Key>
 <Key ID="STR_ALIVE_C2ISTAR_RECON_HOLD">
     <English>Recon OP Hold Time:</English>
 </Key>

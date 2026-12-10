@@ -303,6 +303,19 @@ class CfgVehicles {
                                     class Yes { name = "Yes"; value = "true"; };
                             };
                     };
+                    // The automatic Military Objective Assault waits for the side's AI Commander (#1248)
+                    class assaultWaitsForCommander : Combo
+                    {
+                            property = "ALiVE_MIL_C2ISTAR_assaultWaitsForCommander";
+                            displayName = "$STR_ALIVE_C2ISTAR_ASSAULT_WAITS";
+                            tooltip = "$STR_ALIVE_C2ISTAR_ASSAULT_WAITS_COMMENT";
+                            defaultValue = """false""";
+                            class Values
+                            {
+                                    class No  { name = "No";  value = "false"; };
+                                    class Yes { name = "Yes"; value = "true"; };
+                            };
+                    };
                     class assetTaskCap : Edit
                     {
                             property = "ALiVE_MIL_C2ISTAR_assetTaskCap";
