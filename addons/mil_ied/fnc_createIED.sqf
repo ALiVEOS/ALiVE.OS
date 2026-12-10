@@ -171,15 +171,6 @@ for "_j" from 1 to _numIEDs do {
             ["ALIVE-%1 IED: skipping - other IEDs found %2",time,_near] call ALiVE_fnc_dump; 
             _error = true;
         };
-        // Not under a vehicle: one standing there, or a parked one not spawned yet (a profile). A charge under a
-        // parked truck was in plain sight and couldn't be reached to disarm (#1214)
-        if (!_error && {_exactPositions isEqualTo []} && {
-            (_IEDpos nearEntities [["LandVehicle"], 8]) isNotEqualTo []
-            || {!isNil "ALiVE_profileSystem" && {([_IEDpos, 8, ["all", "vehicle"], true] call ALIVE_fnc_getNearProfiles) isNotEqualTo []}}
-        }) then {
-            ["ALIVE-%1 IED: skipping - a vehicle stands there.",time] call ALiVE_fnc_dump;
-            _error = true;
-        };
         if (surfaceIsWater _IEDpos) then {
             ["ALIVE-%1 IED: skipping - pos was on water.",time] call ALiVE_fnc_dump; 
             _error = true;
