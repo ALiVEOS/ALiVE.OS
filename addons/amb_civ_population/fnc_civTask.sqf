@@ -20,6 +20,11 @@ repair - a town with a standing well asks for toolkits to mend it; a damaged wel
 build - a town with no standing well asks for toolkits to dig one; the hand-in places a well in a clear spot in town
         (away from roads, buildings, water and military objectives), one per town. With ACE, a well the side has built
         in town with Fortify does instead: the mission's Fortify list needs a well class for that.
+        A well built with another building system counts the same way once the mission tells ALiVE about it (#1246,
+        Spicy2002), from the system's init handler or wherever it places the object, on any machine:
+            ["built", [_well, side player]] call ALiVE_fnc_civTask;
+        The object must be one of the wells the task list knows (the classes and model names in CfgALiVECivilianTasks).
+        Sent from a player's machine, the well counts for that player's own side.
 
 A mission that limits remoteExec with CfgRemoteExec must allow ALiVE_fnc_civTask, and ALIVE_fnc_radioBroadcast as
 it already must.
@@ -44,6 +49,8 @@ tick - [] -> on the server: lapses tasks past their time
 audience - [side text, town centre, [asking player, their group], units] -> on the server: who hears a task's lines, by
          the Town Tasks setting, from the units given (all players when left out)
 fortify - [unit, side, object] -> on the server, from ACE Fortify: a well built with it is marked with the side's name
+built - [object, side] -> anywhere: a well the side has built with any building system, marked as Fortify's are and
+         kept in the server's list of built wells (side as a side or as text, "WEST"); true when it counted
 diary - [town, line] -> on the player's machine: the line goes on the Briefing page
 notify - [key, format arguments, civilian, state] -> on the player's machine: the side panel, and the open dialog's
          button follows
@@ -257,6 +264,8 @@ switch (_operation) do {
         private _found = [];
         { if (_x call _isWell) then { _found pushBackUnique _x } } forEach (nearestObjects [_centre, ["Static"], _radius, true]);
         { if (_x call _isWell) then { _found pushBackUnique _x } } forEach (nearestTerrainObjects [_centre, [], _radius, false, true]);
+        // and the wells players have built (built), which a building system may have made as a simple object
+        { _x params ["_w"]; if (!isNull _w && {(_w distance2D _centre) <= _radius}) then { _found pushBackUnique _w } } forEach (missionNamespace getVariable [QGVAR(civTaskBuiltWells), []]);
         { (_result select ([1, 0] select (alive _x && {!isObjectHidden _x}))) pushBack _x } forEach _found;
     };
 
@@ -512,7 +521,9 @@ switch (_operation) do {
         if (_kind == "build") then {
             private _radius = if (isNil "_cluster") then {150} else {([_cluster, "size", 150] call ALIVE_fnc_hashGet) max 100};
             // A well this side has built in town with ACE Fortify is the one they asked for: nothing more is placed
-            private _own = ((["wells", [_centre, _radius]] call ALiVE_fnc_civTask) select 0) select { (_x getVariable ["ALiVE_civTaskFortify", ""]) == _sideText };
+            // (or reported built through "built", #1246: kept with its side in the server's list, as a simple object holds no variables)
+            private _byHook = ((missionNamespace getVariable [QGVAR(civTaskBuiltWells), []]) select { (_x select 1) == _sideText }) apply { _x select 0 };
+            private _own = ((["wells", [_centre, _radius]] call ALiVE_fnc_civTask) select 0) select { (_x getVariable ["ALiVE_civTaskFortify", ""]) == _sideText || {_x in _byHook} };
             // The spot was found when the task was offered: it must still be clear, and the town still without a well
             private _spot = [_open param [5, []], []] select (_own isNotEqualTo []);
             if (_spot isNotEqualTo []) then {
@@ -632,8 +643,38 @@ switch (_operation) do {
         (missionNamespace getVariable [QGVAR(civTaskWellMatch), [[], []]]) params ["_classes", "_models"];
         private _m = toLower ((getModelInfo _object) select 1);
         if (((toLower typeOf _object) in _classes) || {_m != "" && {(_models findIf { (_m find _x) > -1 }) > -1}}) then {
-            _object setVariable ["ALiVE_civTaskFortify", str _side, true];
+            ["built", [_object, _side]] call ALiVE_fnc_civTask;
         };
+    };
+
+    // A well built with any building system (#1246): the mission calls this where its system places the object. On a
+    // player's machine it goes on to the server, and there it counts for that player's side, whatever side was sent.
+    // Kept in the server's list so "wells" finds it even as a simple object, and marked with the side's name, so the
+    // side's Build a well task in that town is done with it at the hand-in.
+    case "built": {
+        if (!isServer) exitWith { ["built", _arguments] remoteExecCall ["ALiVE_fnc_civTask", 2] };
+        _arguments params [["_object", objNull, [objNull]], ["_side", sideUnknown, [west, ""]]];
+        _result = false;
+        if (isNull _object) exitWith {};
+        if (isRemoteExecuted && {remoteExecutedOwner != 2} && {isNil "_civTaskFromTalk"}) then {
+            private _i = allPlayers findIf { owner _x == remoteExecutedOwner };
+            _side = if (_i < 0) then { sideUnknown } else { side group (allPlayers select _i) };
+        };
+        if (_side isEqualType "") then { _side = [_side] call ALIVE_fnc_sideTextToObject };
+        if !(_side in [west, east, independent]) exitWith {};
+        ["types"] call ALiVE_fnc_civTask;
+        (missionNamespace getVariable [QGVAR(civTaskWellMatch), [[], []]]) params ["_classes", "_models"];
+        private _m = toLower ((getModelInfo _object) select 1);
+        if !(((toLower typeOf _object) in _classes) || {_m != "" && {(_models findIf { (_m find _x) > -1 }) > -1}}) exitWith {
+            ["ALiVE Civilian Population - town tasks: %1 (%2) reported built by %3 is not a well the task list knows, so it doesn't count", typeOf _object, _m, _side] call ALiVE_fnc_dump;
+        };
+        _object setVariable ["ALiVE_civTaskFortify", str _side, true];
+        // [object, side text]; the latest report for an object stands
+        private _list = (missionNamespace getVariable [QGVAR(civTaskBuiltWells), []]) select { !isNull (_x select 0) && {!((_x select 0) isEqualTo _object)} };
+        _list pushBack [_object, str _side];
+        missionNamespace setVariable [QGVAR(civTaskBuiltWells), _list];
+        ["ALiVE Civilian Population - town tasks: %1 built a well (%2) at %3", _side, typeOf _object, mapGridPosition _object] call ALiVE_fnc_dump;
+        _result = true;
     };
 
     case "diary": {
