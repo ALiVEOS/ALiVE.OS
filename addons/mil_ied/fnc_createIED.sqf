@@ -392,7 +392,7 @@ for "_j" from 1 to _numIEDs do {
                 // Detonate with an ammo class that explodes at rest (#890) --
                 // the old M_Mo_120mm_AT_LG spawns inert. Confirmed-detonating
                 // classes per the 2026-05-30 in-game test.
-                ([["R_60mm_HE","Bomb_03_F","Bomb_04_F"],[8,1,1]] call BIS_fnc_selectRandomWeighted) createVehicle _pos;
+                (([["DemoCharge_Remote_Ammo_Scripted","Bomb_03_F","Bomb_04_F"],[8,1,1]] call BIS_fnc_selectRandomWeighted) createVehicle _pos) setDamage 1;
             };
 
             // Its own triggers only (removeIED takes them too once it finds the IED)
@@ -437,7 +437,7 @@ for "_j" from 1 to _numIEDs do {
                 // Detonate with an ammo class that explodes at rest (#890) --
                 // the old M_Mo_120mm_AT_LG spawns inert. Confirmed-detonating
                 // classes per the 2026-05-30 in-game test.
-                ([["R_60mm_HE","Bomb_03_F","Bomb_04_F"],[8,1,1]] call BIS_fnc_selectRandomWeighted) createVehicle _pos;
+                (([["DemoCharge_Remote_Ammo_Scripted","Bomb_03_F","Bomb_04_F"],[8,1,1]] call BIS_fnc_selectRandomWeighted) createVehicle _pos) setDamage 1;
             };
 
             {

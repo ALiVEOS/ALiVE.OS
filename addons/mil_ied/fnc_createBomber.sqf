@@ -162,8 +162,8 @@ _bomber addMPEventHandler ["MPKilled", {
     { deleteVehicle _x } forEach (_unit getVariable ["ALiVE_bomberCharges", []]);
     if (local _unit) then { removeVest _unit } else { [_unit] remoteExecCall ["removeVest", _unit] };
     private _at = getPosATL _unit;
-    private _shell = [["R_60mm_HE","Bomb_03_F","Bomb_04_F"],[8,1,1]] call BIS_fnc_selectRandomWeighted;
-    _shell createVehicle [_at select 0, _at select 1, 0];
+    private _shell = [["DemoCharge_Remote_Ammo_Scripted","Bomb_03_F","Bomb_04_F"],[8,1,1]] call BIS_fnc_selectRandomWeighted;
+    (_shell createVehicle [_at select 0, _at select 1, 0]) setDamage 1;
     ["ALIVE-%1 Suicide Bomber: killed, and his vest went off at %2", time, _at] call ALiVE_fnc_dump;
 }];
 
@@ -290,10 +290,11 @@ _bomber addMPEventHandler ["MPKilled", {
         // a bomber who reached the target and armed should always detonate.
         // Only ammo classes that actually detonate when spawned static at rest
         // (#890 fix, see fnc_armIED.sqf). The M_Mo_*_AT* mortar rounds spawn
-        // inert -- confirmed in-game 2026-05-30 that only R_60mm_HE / Bomb_03_F
+        // inert -- confirmed in-game 2026-05-30 that only R_60mm_HE / Bomb_03_F (R_60mm_HE since swapped for a
+        // demo charge set off by setDamage: players saw the rocket fly out of the bomber, #1224)
         // / Bomb_04_F explode on createVehicle.
-        _shell = [["R_60mm_HE","Bomb_03_F","Bomb_04_F"],[8,1,1]] call BIS_fnc_selectRandomWeighted;
-        _shell createVehicle [(getpos _bomber) select 0, (getpos _bomber) select 1, 0];
+        _shell = [["DemoCharge_Remote_Ammo_Scripted","Bomb_03_F","Bomb_04_F"],[8,1,1]] call BIS_fnc_selectRandomWeighted;
+        (_shell createVehicle [(getpos _bomber) select 0, (getpos _bomber) select 1, 0]) setDamage 1;
         ["ALIVE-%1 Suicide Bomber: DETONATED at %2", time, getpos _bomber] call ALiVE_fnc_dump;
         sleep 0.3;
         deletevehicle _bomber;
@@ -313,11 +314,12 @@ _bomber addMPEventHandler ["MPKilled", {
             // Dead man switch - bomber timed out or victim died, detonate anyway
             // Only ammo classes that actually detonate when spawned static at rest
         // (#890 fix, see fnc_armIED.sqf). The M_Mo_*_AT* mortar rounds spawn
-        // inert -- confirmed in-game 2026-05-30 that only R_60mm_HE / Bomb_03_F
+        // inert -- confirmed in-game 2026-05-30 that only R_60mm_HE / Bomb_03_F (R_60mm_HE since swapped for a
+        // demo charge set off by setDamage: players saw the rocket fly out of the bomber, #1224)
         // / Bomb_04_F explode on createVehicle.
-        _shell = [["R_60mm_HE","Bomb_03_F","Bomb_04_F"],[8,1,1]] call BIS_fnc_selectRandomWeighted;
+        _shell = [["DemoCharge_Remote_Ammo_Scripted","Bomb_03_F","Bomb_04_F"],[8,1,1]] call BIS_fnc_selectRandomWeighted;
             _bomber setVariable ["ALiVE_bomberArmed", true];
-            _shell createVehicle [(getpos _bomber) select 0, (getpos _bomber) select 1,0];
+            (_shell createVehicle [(getpos _bomber) select 0, (getpos _bomber) select 1,0]) setDamage 1;
             ["ALIVE-%1 Suicide Bomber: dead man switch DETONATED at %2", time, getpos _bomber] call ALiVE_fnc_dump;
             sleep 0.3;
             deletevehicle _bomber;

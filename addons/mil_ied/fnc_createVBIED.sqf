@@ -129,10 +129,10 @@ _ehID = _IED addeventhandler ["HandleDamage",{
     // Spawn an ammo class that detonates at rest (#890). The M_Mo_*_AT_LG
     // round used before spawns non-null but inert (guided ammo, no velocity)
     // -> the VBIED did no damage. A car bomb is a big blast, so weight toward
-    // the larger bombs; R_60mm_HE kept as the lighter option. Confirmed
+    // the larger bombs; a demo charge as the lighter option (#1224). Confirmed
     // detonating classes per the in-game test 2026-05-30.
-    private _vbShell = [["Bomb_04_F","Bomb_03_F","R_60mm_HE"],[3,3,1]] call BIS_fnc_selectRandomWeighted;
-    _vbShell createVehicle [(getpos (_this select 0)) select 0, (getpos (_this select 0)) select 1,0];
+    private _vbShell = [["Bomb_04_F","Bomb_03_F","DemoCharge_Remote_Ammo_Scripted"],[3,3,1]] call BIS_fnc_selectRandomWeighted;
+    (_vbShell createVehicle [(getpos (_this select 0)) select 0, (getpos (_this select 0)) select 1,0]) setDamage 1;
 
     // A VBIED has no triggers of its own, so nothing is swept up here: a sweep of every
     // trigger within 3 m took a town's or an ambush's IED trigger if it blew up that close.
@@ -154,7 +154,7 @@ _IED setvariable ["charge", _IED, true];
 // them, so the car sets it off only once a player gets in. An engineer gets its careful approach
 // and Disarm action, and the charge can still be shot. A car bomb's blast, as when the charge is shot:
 // the roadside IED's mostly small shell barely scratched the car.
-[_IED, typeOf _vehicle, [["Bomb_04_F","Bomb_03_F","R_60mm_HE"],[3,3,1]] call BIS_fnc_selectRandomWeighted] call ALIVE_fnc_armIED;
+[_IED, typeOf _vehicle, [["Bomb_04_F","Bomb_03_F","DemoCharge_Remote_Ammo_Scripted"],[3,3,1]] call BIS_fnc_selectRandomWeighted] call ALIVE_fnc_armIED;
 
 // what gives it away: the load, sitting low, the beeping, a detector (each set in the module)
 [_vehicle, _IED] call ALiVE_fnc_vbiedTells;

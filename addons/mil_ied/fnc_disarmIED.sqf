@@ -173,8 +173,8 @@ if (_IED getVariable ["ALiVE_IED_Disarmed", false]) exitWith {
             // Wrong wire - detonate. Use an ammo class that explodes at rest
             // (#890): the M_Mo_*_AT* mortar rounds spawn non-null but inert.
             // Confirmed-detonating classes per the 2026-05-30 in-game test.
-            private _shell = [["R_60mm_HE","Bomb_03_F","Bomb_04_F"],[8,1,1]] call BIS_fnc_selectRandomWeighted;
-            _shell createVehicle getposATL _IED;
+            private _shell = [["DemoCharge_Remote_Ammo_Scripted","Bomb_03_F","Bomb_04_F"],[8,1,1]] call BIS_fnc_selectRandomWeighted;
+            (_shell createVehicle getposATL _IED) setDamage 1;
 
             {
                 deleteVehicle (_IED getVariable [_x, objNull]);

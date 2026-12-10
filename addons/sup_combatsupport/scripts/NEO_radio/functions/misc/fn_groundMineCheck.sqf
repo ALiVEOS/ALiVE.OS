@@ -91,7 +91,7 @@ while { alive _veh && {(_veh getVariable ["NEO_radioGroundRun", 0]) != -1} } do 
             private _blast = _veh getPos [((boundingBoxReal _veh) select 1 select 1) + 2, getDir _veh];
             _blast = [_blast select 0, _blast select 1, 0];
             if (_isIED) then {
-                if (!_ok) then { ([["R_60mm_HE", "Bomb_03_F", "Bomb_04_F"], [8, 1, 1]] call BIS_fnc_selectRandomWeighted) createVehicle _blast };
+                if (!_ok) then { (([["DemoCharge_Remote_Ammo_Scripted", "Bomb_03_F", "Bomb_04_F"], [8, 1, 1]] call BIS_fnc_selectRandomWeighted) createVehicle _blast) setDamage 1 };
             } else {
                 if (_ok) then { deleteVehicle _found } else {
                     _found setPosATL _blast;

@@ -50,11 +50,13 @@ if (count _this > 2) then {
     // fix used spawn fine (non-null) but are guided/ballistic ammo that just
     // sits inert with no velocity or lock -> the IED did no damage. Confirmed
     // by in-game test 2026-05-30: only R_60mm_HE + Bomb_03_F + Bomb_04_F
+    // (#1224: R_60mm_HE is a rocket, and players' machines drew it flying out of the blast for a moment, so the
+    // small blast is now a scripted demo charge set off with setDamage 1, which goes off where it is made)
     // actually explode on creation; Sh_*_AMOS, G_40mm_HE and all M_Mo_*_AT*
-    // spawn inert. Weighted toward the smaller R_60mm_HE for the common case,
+    // spawn inert. Weighted toward the smaller demo charge for the common case,
     // with the two larger bombs rarer. Fallback below still catches any class
     // that returns objNull.
-    _shell = [["R_60mm_HE","Bomb_03_F","Bomb_04_F"],[8,1,1]] call BIS_fnc_selectRandomWeighted;
+    _shell = [["DemoCharge_Remote_Ammo_Scripted","Bomb_03_F","Bomb_04_F"],[8,1,1]] call BIS_fnc_selectRandomWeighted;
 };
 
 _proximity = 2 + floor(random 10);
@@ -578,13 +580,13 @@ private _gracePeriod = 15;
                     deletevehicle (_ied getVariable ["Trigger",        objNull]);
                     [ALiVE_mil_ied, "removeIED", _ied] call ALiVE_fnc_IED;
                     private _explosionPos = [_iedPos select 0, _iedPos select 1, 0];
-                    private _explosionVehicle = _shell createVehicle _explosionPos;
+                    private _explosionVehicle = _shell createVehicle _explosionPos; _explosionVehicle setDamage 1;
                     // Fallback: defensive guard for any future ammo class
                     // that silently returns objNull from createVehicle the
-                    // way M_Mo_120mm_AT does. R_60mm_HE is in the pool
+                    // way M_Mo_120mm_AT does. The demo charge is in the pool
                     // above and verified spawnable on the Ares retest.
                     if (isNull _explosionVehicle) then {
-                        _explosionVehicle = "R_60mm_HE" createVehicle _explosionPos;
+                        _explosionVehicle = "DemoCharge_Remote_Ammo_Scripted" createVehicle _explosionPos; _explosionVehicle setDamage 1;
                     };
                     deletevehicle _ied;
                     _detonated = true;

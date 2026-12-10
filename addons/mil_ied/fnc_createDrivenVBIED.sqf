@@ -124,8 +124,8 @@ if (_showsItself) then {
         private _car = attachedTo _charge;
         if (!isNull _car && {!(_car getVariable ["ALiVE_carBombGone", false])}) then {
             _car setVariable ["ALiVE_carBombGone", true];
-            private _shell = [["Bomb_04_F","Bomb_03_F","R_60mm_HE"],[3,3,1]] call BIS_fnc_selectRandomWeighted;
-            _shell createVehicle [(getPos _car) select 0, (getPos _car) select 1, 0];
+            private _shell = [["Bomb_04_F","Bomb_03_F","DemoCharge_Remote_Ammo_Scripted"],[3,3,1]] call BIS_fnc_selectRandomWeighted;
+            (_shell createVehicle [(getPos _car) select 0, (getPos _car) select 1, 0]) setDamage 1;
         };
         deleteVehicle _charge;
         0
@@ -144,8 +144,8 @@ if (_debug) then {
         // a car taken away by something else (a clean-up, Zeus) has nowhere to go off
         if (isNull _car || {_car getVariable ["ALiVE_carBombGone", false]}) exitWith {};
         _car setVariable ["ALiVE_carBombGone", true];
-        private _shell = [["Bomb_04_F","Bomb_03_F","R_60mm_HE"],[3,3,1]] call BIS_fnc_selectRandomWeighted;
-        _shell createVehicle [(getPos _car) select 0, (getPos _car) select 1, 0];
+        private _shell = [["Bomb_04_F","Bomb_03_F","DemoCharge_Remote_Ammo_Scripted"],[3,3,1]] call BIS_fnc_selectRandomWeighted;
+        (_shell createVehicle [(getPos _car) select 0, (getPos _car) select 1, 0]) setDamage 1;
         { if (typeOf _x == "ALIVE_DemoCharge_Remote_Ammo") then { deleteVehicle _x } } forEach attachedObjects _car;
     };
     private _end = time + 300;
