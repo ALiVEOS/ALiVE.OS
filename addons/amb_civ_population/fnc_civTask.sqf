@@ -380,11 +380,27 @@ switch (_operation) do {
             }
         };
         // A build is offered only where the well can go: the spot is found now and kept with the task, so nobody
-        // brings the toolkits for a well with nowhere to stand
+        // brings the toolkits for a well with nowhere to stand.
+        // Each town's spot is looked for once a mission and remembered, the spot or none, so a town either offers the
+        // build or doesn't: the search is random, and a steep town used to find a spot on one offer and none on the
+        // next. A remembered spot that something now stands on, or a road runs by, is looked for again
         private _spot = [];
         private _spotFor = {
-            private _s = ["buildSpot", [_centre, ([_cluster, "size", 150] call ALIVE_fnc_hashGet) max 100, (_types get _this) select 9]] call ALiVE_fnc_civTask;
-            if (isNil "_s") then { [] } else { _s }
+            private _spots = missionNamespace getVariable [QGVAR(civTaskSpots), createHashMap];
+            private _k = format ["%1|%2", _clusterID, _this];
+            private _s = _spots getOrDefault [_k, 0];
+            if (_s isEqualType [] && {_s isNotEqualTo []}) then {
+                _s params ["_sp", "", "_env"];
+                if ((((nearestObjects [_sp, ["Static", "LandVehicle", "Air", "Ship", "ReammoBox_F"], _env / 2, true]) select { !(_x isKindOf "Man") }) isNotEqualTo [])
+                    || {(_sp nearRoads CIVTASK_BUILD_ROAD_GAP) isNotEqualTo []}) then { _s = 0 };
+            };
+            if (_s isEqualTo 0) then {
+                _s = ["buildSpot", [_centre, ([_cluster, "size", 150] call ALIVE_fnc_hashGet) max 100, (_types get _this) select 9]] call ALiVE_fnc_civTask;
+                if (isNil "_s") then { _s = [] };
+                _spots set [_k, _s];
+                missionNamespace setVariable [QGVAR(civTaskSpots), _spots];
+            };
+            _s
         };
         if (_class == "") then {
             private _faction = if (isNull _civ) then {""} else {toLower faction _civ};
