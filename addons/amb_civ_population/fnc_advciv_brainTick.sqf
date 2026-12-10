@@ -367,7 +367,16 @@ switch (_state) do {
         if (_stateChanged) then {
             _unit setBehaviour "AWARE";
             _unit setSpeedMode "FULL";
-            if (!_inVehicle) then { _unit setUnitPos "UP"; };
+            if (!_inVehicle) then {
+                _unit setUnitPos "UP";
+                // An idle animation from calm (talking, sitting) holds the civilian in place,
+                // so it stood there talking in panic instead of running (#1223). The panic
+                // pose from gunfire is left alone.
+                private _anim = toLower animationState _unit;
+                if ((_anim find "acts_") == 0 || {(_anim find "hub") == 0}) then {
+                    [_unit, ""] remoteExec ["switchMove", 0];
+                };
+            };
             _unit enableAI "PATH";
             _unit setVariable ["ALiVE_advciv_panicRunStart", 0];
             _unit setVariable ["ALiVE_advciv_hidingBuilding", objNull, true];
