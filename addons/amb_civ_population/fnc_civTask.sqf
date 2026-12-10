@@ -395,8 +395,15 @@ switch (_operation) do {
                     || {(_sp nearRoads CIVTASK_BUILD_ROAD_GAP) isNotEqualTo []}) then { _s = 0 };
             };
             if (_s isEqualTo 0) then {
-                _s = ["buildSpot", [_centre, ([_cluster, "size", 150] call ALIVE_fnc_hashGet) max 100, (_types get _this) select 9]] call ALiVE_fnc_civTask;
-                if (isNil "_s") then { _s = [] };
+                // up to 3 searches before a town is remembered as having no spot: on a steep town one search fails more
+                // often than not, and a single miss would rule the build out there for the whole mission
+                _s = [];
+                for "_try" from 1 to 3 do {
+                    if (_s isEqualTo []) then {
+                        private _f = ["buildSpot", [_centre, ([_cluster, "size", 150] call ALIVE_fnc_hashGet) max 100, (_types get _this) select 9]] call ALiVE_fnc_civTask;
+                        if (!isNil "_f") then { _s = _f };
+                    };
+                };
                 _spots set [_k, _s];
                 missionNamespace setVariable [QGVAR(civTaskSpots), _spots];
             };
