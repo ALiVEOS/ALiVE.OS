@@ -137,7 +137,15 @@ private _membersOf = {
                 private _row = ((fullCrew _veh) select { (_x select 0) isEqualTo _unit }) param [0, []];
                 if (_row isNotEqualTo []) then { _role = [toLower (_row select 1), _row select 2, _row select 3] };
             };
-            _out pushBack [_slot, typeOf _unit, getUnitLoadout _unit, getPosATL _unit, getDir _unit, damage _unit, _vehID, _role];
+            // a recruit's marks (Recruitment module): whose he is, what he cost, the module's code, his skill and kills.
+            // Without them one made again on load was no longer the player's to dismiss (#1240)
+            private _rec = [];
+            if ((_unit getVariable ["ALiVE_recruited", false]) isEqualTo true) then {
+                _rec = [_unit getVariable ["ALiVE_recruitedBy", ""], _unit getVariable ["ALiVE_recruitCost", 0], _unit getVariable ["ALiVE_recruitCode", ""],
+                    _unit getVariable ["ALiVE_recruitSkill", skill _unit], _unit getVariable ["ALiVE_recruitKills", 0],
+           _unit getVariable ["ALiVE_recruitLoadout", []]];
+            };
+            _out pushBack [_slot, typeOf _unit, getUnitLoadout _unit, getPosATL _unit, getDir _unit, damage _unit, _vehID, _role, _rec];
         };
     } forEach (units _grp);
     _out

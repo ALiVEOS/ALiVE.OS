@@ -608,7 +608,22 @@ switch(_operation) do {
                         { _bySlot set [_x select 0, _x] } forEach _squad;
                         private _put = {
                             params ["_ai", "_e"];
-                            _e params ["", "", "_loadout", "_pos", "_dir", "_dmg", "_vehID", "_role"];
+                            _e params ["", "", "_loadout", "_pos", "_dir", "_dmg", "_vehID", "_role", ["_rec", []]];
+                            // a recruit gets his marks back, so the Recruitment menu and his Dismiss action know him (#1240)
+                            if (_rec isEqualType [] && {count _rec >= 2}) then {
+                                _rec params [["_by", ""], ["_cost", 0], ["_rcode", ""], ["_rskill", -1], ["_kills", 0], ["_rkit", []]];
+                                // the kit he was recruited with, for Rearm Recruits (#1226)
+                                if (_rkit isEqualType [] && {_rkit isNotEqualTo []}) then { _ai setVariable ["ALiVE_recruitLoadout", _rkit, true] };
+                                _ai setVariable ["ALiVE_recruited", true, true];
+                                _ai setVariable ["ALiVE_recruitedBy", _by, true];
+                                _ai setVariable ["ALiVE_recruitCost", _cost, true];
+                                _ai setVariable ["ALiVE_recruitCode", _rcode, true];
+                                _ai setVariable ["ALiVE_recruitKills", _kills, true];
+                                if (_rskill isEqualType 0 && {_rskill >= 0}) then {
+                                    _ai setVariable ["ALiVE_recruitSkill", _rskill, true];
+                                    [_ai, _rskill] remoteExecCall ["setSkill", _ai];
+                                };
+                            };
                             if (_loadout isEqualType [] && {_loadout isNotEqualTo []}) then { [_ai, _loadout] remoteExecCall ["setUnitLoadout", _ai] };
                             _ai setDamage _dmg;
                             private _veh = objNull;
