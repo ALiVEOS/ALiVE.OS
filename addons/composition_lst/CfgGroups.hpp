@@ -94,7 +94,8 @@ class CfgGroups
 
                     class Object9  {side = 8; vehicle = "Land_PortableLight_single_F"; rank = ""; position[] = {-5,-10,0}; dir = 45;};
                     class Object10 {side = 8; vehicle = "Land_PortableLight_single_F"; rank = ""; position[] = {5,-10,0}; dir = 315;};
-                    class Object11 {side = 8; vehicle = "Land_Pallets_stack_F"; rank = ""; position[] = {-5,-4,0}; dir = 0;};
+                    // a pallet stack here tipped over on the deck and slid 3 m; the boxed pallet stands (held at every spot on deck)
+                    class Object11 {side = 8; vehicle = "Land_Pallet_MilBoxes_F"; rank = ""; position[] = {-5,-4,0}; dir = 0;};
                     class Object12 {side = 8; vehicle = "Land_Pallet_MilBoxes_F"; rank = ""; position[] = {5,-4,0}; dir = 0;};
                 };
             };
