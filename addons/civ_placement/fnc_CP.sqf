@@ -278,7 +278,7 @@ switch(_operation) do {
     // sets for placement areas (ALIVE_fnc_OPCOMPlacementDefault), else the built-in default as before
     // Groups by Objective Size (#1218): true shares the groups out by objective size; false, the default, evenly
     case "groupsByObjectiveSize": {
-        _result = [_logic,_operation,_args,false] call ALIVE_fnc_OOsimpleOperation;
+        _result = [_logic,_operation,_args,true] call ALIVE_fnc_OOsimpleOperation;
     };
     case "readinessLevel": {
         _result = [_logic,_operation,_args,""] call ALIVE_fnc_OOsimpleOperation; if ((format ["%1", _result]) == "") then { _result = if (isNil "ALIVE_fnc_OPCOMPlacementDefault") then { DEFAULT_READINESS_LEVEL } else { [_logic, "readinessLevel", DEFAULT_READINESS_LEVEL] call ALIVE_fnc_OPCOMPlacementDefault } };
@@ -1598,7 +1598,7 @@ switch(_operation) do {
             private _shareOf = [];
             for "_i" from 0 to _clusterCount - 1 do { _shareOf pushBack (_groupPerCluster + ([0, 1] select (_i < _groupsLeftOver))) };
             // Groups by Objective Size (#1218): shared out by each objective's size instead of evenly, so a town takes more
-            // groups than a hamlet. Every objective keeps one where there are enough to go round. Off, the default, shares evenly
+            // groups than a hamlet. Every objective that would hold one evenly still does. On by default; No shares evenly
             private _bySize = (format ["%1", [_logic, "groupsByObjectiveSize"] call MAINCLASS]) == "true";
             if (_bySize && {_clusterCount > 1}) then {
                 private _total = 0; { _total = _total + _x } forEach _shareOf;
@@ -1612,6 +1612,14 @@ switch(_operation) do {
                 private _order = []; { _order pushBack [_x - floor _x, _forEachIndex] } forEach _exact;
                 _order sort false;
                 for "_k" from 0 to _left - 1 do { private _j = (_order select _k) select 1; _shareOf set [_j, (_shareOf select _j) + 1] };
+                // Fewer groups than objectives: as many objectives hold one as with the even share, the largest of
+                // them, so none holds two while one that would have had a group is left empty
+                if (_total < _clusterCount) then {
+                    private _bySz = []; { _bySz pushBack [_x, _forEachIndex] } forEach _sizes;
+                    _bySz sort false;
+                    _shareOf = _sizes apply {0};
+                    for "_k" from 0 to _total - 1 do { _shareOf set [(_bySz select _k) select 1, 1] };
+                };
                 ["CP %1 - Groups by objective size: %2 objectives of %3 m, holding %4 groups", _faction, _clusterCount,
                     _clusters apply { round ([_x, "size", 100] call ALiVE_fnc_hashGet) }, _shareOf] call ALiVE_fnc_dump;
             };
