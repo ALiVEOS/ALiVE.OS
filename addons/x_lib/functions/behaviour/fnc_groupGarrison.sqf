@@ -279,6 +279,21 @@ if (count _staticWeapons > 0) then
                 _weapon setVariable ["ALiVE_garrisonClaim", [_unit, time + 125]];
             };
 
+            // A gun set to cover a way out (a roadblock's guns, each looking along the road away from it) keeps
+            // its gunner looking that way: seated with no order, he turned it to his group's own facing, which
+            // is random, and about half the roadblock guns ended up pointing back across it (#1222)
+            private _watchDir = _weapon getVariable ["ALiVE_watchDir", -1];
+            if (_watchDir >= 0) then {
+                [_unit, _weapon, _watchDir] spawn {
+                    params ["_unit", "_weapon", "_watchDir"];
+                    private _t0 = time;
+                    waitUntil { sleep 2; gunner _weapon == _unit || {!alive _unit} || {time - _t0 > 130} };
+                    if (gunner _weapon != _unit) exitWith {};
+                    private _at = _weapon getPos [300, _watchDir];
+                    if (local _unit) then { _unit doWatch _at } else { [_unit, _at] remoteExecCall ["doWatch", _unit] };
+                };
+            };
+
             _units deleteAt (_units find _unit);
         };
     } forEach _staticWeapons;

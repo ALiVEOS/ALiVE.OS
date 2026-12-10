@@ -507,9 +507,24 @@ for "_j" from 1 to (count _roadpoints) do {
                     private _spot = [_cls, _p, 12, "auto", _face] call ALiVE_fnc_findVehicleSpawnPosition;
                     if (count _spot >= 2) then { _p = _spot select 0 };
                     private _gun = createVehicle [_cls, _p, [], 0, "NONE"];
-                    _gun setDir _face;
-                    _gun setVectorUp (surfaceNormal (getPosATL _gun));
-                    ["CMP createRoadblock [%1] - static weapon %2 at %3, facing %4", _fac, _cls, mapGridPosition _gun, round _face] call ALiVE_fnc_dump;
+                    // with no room at the side, the search can set it down in the roadblock's middle, on the road it
+                    // blocks, where no way is "out" and it pointed back across the roadblock: that roadblock does without it
+                    if ((_centre distance2D _gun) < 4) then {
+                        ["CMP createRoadblock [%1] - no room beside the road for static weapon %2 at %3, left out", _fac, _cls, mapGridPosition _gun] call ALiVE_fnc_dump;
+                        deleteVehicle _gun;
+                    } else {
+                        // moved round to the far side of the roadblock to find room, it would face back across it (#1222):
+                        // it faces along the road, whichever way leads away from the roadblock's middle. Judged from where
+                        // it stands, as createVehicle can move it on again to clear room
+                        if (abs ((((_centre getDir _gun) - _face) + 540) mod 360 - 180) > 90) then {
+                            _face = (_face + 180) mod 360;
+                        };
+                        _gun setDir _face;
+                        // its gunner looks that way too, whenever the guards man it (groupGarrison)
+                        _gun setVariable ["ALiVE_watchDir", _face];
+                        _gun setVectorUp (surfaceNormal (getPosATL _gun));
+                        ["CMP createRoadblock [%1] - static weapon %2 at %3, facing %4, %5 deg from straight out of the roadblock, %6 m from its middle", _fac, _cls, mapGridPosition _gun, round _face, round abs ((((_centre getDir _gun) - _face) + 540) mod 360 - 180), round (_centre distance2D _gun)] call ALiVE_fnc_dump;
+                    };
                 };
             };
         };
