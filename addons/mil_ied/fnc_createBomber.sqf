@@ -174,6 +174,12 @@ _bomber addMPEventHandler ["MPKilled", {
     _victim = _this select 0;
     _bomber = _this select 1;
     _pos = _this select 2;
+    // Close enough to go off: his target, or any other player, within 8 m on the same level. Only his target
+    // counted, so a bomber who reached the rest of the group stood beside them and did nothing (#1219)
+    private _fnc_close = {
+        (!isNil "_victim" && {!isNull _victim} && {_bomber distance _victim < 8})
+        || {((allPlayers - entities "HeadlessClient_F") findIf { alive _x && {(_x distance2D _bomber) < 8} && {abs (((getPosASL _x) select 2) - ((getPosASL _bomber) select 2)) < 4} }) >= 0}
+    };
     sleep (random 60);
 
     // Enable combat behaviour so the bomber actively moves
@@ -256,7 +262,7 @@ _bomber addMPEventHandler ["MPKilled", {
         {isNil "_bomber"} ||
         {isNull _bomber} ||
         {!(alive _bomber)} ||
-        {_bomber distance _victim < 8} ||
+        {call _fnc_close} ||
         {time > _time}
     };
 
@@ -264,7 +270,7 @@ _bomber addMPEventHandler ["MPKilled", {
     if ((isNil "_victim") || {isNull _victim} || {!(alive _victim)}) exitWith {deleteVehicle _bomber;};
 
     // Blow up bomber
-    if ((_bomber distance _victim < 8) && (alive _bomber)) then {
+    if ((alive _bomber) && {call _fnc_close}) then {
         [_bomber, "Alive_Beep", 50] call CBA_fnc_globalSay3d;
 
         // Immediately lock AI and strip the vest so the player cannot
