@@ -81,11 +81,11 @@ if (!isNull _object) then {
     //_marker = [format["OPCOM_INTEL_%1", getposATL _object], getposATL _object,"ICON", [0.2,0.2],"ColorRed","INTEL", "n_installation", "FDiagonal",0,0.5] call ALIVE_fnc_createMarkerGlobal;
 
     //Do cleanup!
-    [_unit,_object,_marker] spawn {
+    // the map marker it once made is gone, and naming it here stopped the clean-up starting, so the item stayed
+    [_unit,_object] spawn {
 
         _unit = _this select 0;
         _object = _this select 1;
-        _marker = _this select 2;
 
         waituntil {sleep 20; isNil "_unit" || {isNull _unit}};
 
