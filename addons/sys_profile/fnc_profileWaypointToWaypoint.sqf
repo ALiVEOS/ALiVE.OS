@@ -52,6 +52,14 @@ if (isnil "_profileWaypoint" || {!(_profileWaypoint isequaltype [])}) exitwith {
 ];
 
 // If the leader is in a land vehicle, snap waypoints to nearest road within 200m - do not do this if pathfinding enabled
+// A waypoint with no position of its own, or one at the map's 0,0 corner, sent spawned groups driving
+// to the bottom-left corner of the map, seen in Zeus as lines from a town to 0,0 (#1215). It is left out,
+// and logged with what it was so where it came from can be found.
+if (!(_position isEqualType []) || {count _position < 2} || {!((_position select 0) isEqualType 0)} || {!((_position select 1) isEqualType 0)} || {([_position select 0, _position select 1] distance2D [0,0]) < 50}) exitWith {
+    ["ALiVE waypoint at the map corner left out for group %1 (%2 at %3): type %4, name '%5', position %6, description '%7'",
+        _group, groupId _group, mapGridPosition leader _group, _type, _waypointName, _position, _description] call ALiVE_fnc_dump;
+};
+
 private _assignedVehicle = assignedVehicle leader _group;
 if (!isNull _assignedVehicle && {_assignedVehicle isKindOf "LandVehicle"}) then {
     if !([MOD(profileSystem),"pathfinding"] call ALiVE_fnc_hashGet) then {
