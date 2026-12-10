@@ -143,7 +143,8 @@ class FSM
                          "_civFactions = [];" \n
                          "" \n
                          "// Get all controlled profiles initially and pass ambient movement command in case there is no garrison command given" \n
-                         "_all = []; {_all append ([_OPCOM_HANDLER,_x,[]] call ALiVE_fnc_HashGet)} foreach [""infantry"",""motorized"",""mechanized"",""armored"",""artillery"",""AAA"",""air"",""sea""];" \n
+                         "// artillery is left out: it holds its spot for fire missions, as the other commanders leave it (#1221)" \n
+                         "_all = []; {_all append ([_OPCOM_HANDLER,_x,[]] call ALiVE_fnc_HashGet)} foreach [""infantry"",""motorized"",""mechanized"",""armored"",""AAA"",""air"",""sea""];" \n
                          "{" \n
                          "    private [""_profile"",""_range""];" \n
                          "" \n
