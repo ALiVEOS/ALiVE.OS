@@ -942,9 +942,19 @@ switch(_operation) do {
                 // saw the enemy aircraft it was there for (A. Ares on Discord, 17 Oct). ALiVE_ATO_patrolHeight, 1500 m.
                 // The height stays on the hull, so once the patrol is over it's set back to a plain cruise height
                 // (300 m) for whatever it flies next; the landing code takes it lower near the field.
+                // A recce over a ground commander's objective likewise: given no height it circled some 50 m over
+                // it in plain view (#1231). ALiVE_ATO_recceHeight, 800 m for a plane, 300 m for a helicopter, on
+                // a tighter circle so the objective stays in sight.
                 private _patrolHeight = -1;
-                if (_obj isKindOf "Plane" && {(_extra param [1, ""]) in ["CAP","DCA"]} && {(_extra param [2, ""]) in ["ENROUTE","ON_STATION"]}) then {
-                    _patrolHeight = missionNamespace getVariable ["ALiVE_ATO_patrolHeight", 1500];
+                private _loiterRadius = 2500;
+                private _isRecce = (_extra param [1, ""]) == "Recce" && {(_extra param [2, ""]) in ["ENROUTE","ON_STATION"]} && {_obj isKindOf "Air"};
+                if (_isRecce || {_obj isKindOf "Plane" && {(_extra param [1, ""]) in ["CAP","DCA"]} && {(_extra param [2, ""]) in ["ENROUTE","ON_STATION"]}}) then {
+                    _patrolHeight = if (_isRecce) then {
+                        _loiterRadius = [1000, 400] select (_obj isKindOf "Helicopter");
+                        [missionNamespace getVariable ["ALiVE_ATO_recceHeight", 800], 300] select (_obj isKindOf "Helicopter")
+                    } else {
+                        missionNamespace getVariable ["ALiVE_ATO_patrolHeight", 1500]
+                    };
                     _obj flyInHeight _patrolHeight;
                     _obj setVariable ["ALiVE_mil_ato_patrolHeight", true];
                 } else {
@@ -1001,7 +1011,7 @@ switch(_operation) do {
                     private _moved = 0;
                     {
                         _x params [["_type","MOVE",[""]], ["_pos",[0,0,0],[[]]]];
-                        private _safe = [_pos, [0, [200, 2500] select (_patrolHeight > 0)] select (_type isEqualTo "LOITER")] call _fnc_outside;
+                        private _safe = [_pos, [0, [200, _loiterRadius] select (_patrolHeight > 0)] select (_type isEqualTo "LOITER")] call _fnc_outside;
                         if !(_safe isEqualTo _pos) then { _moved = _moved + 1 };
                         { _routed pushBack ["MOVE", _x] } forEach ([_from, _safe, 0] call _fnc_detour);
                         _routed pushBack [_type, _safe];
@@ -1021,7 +1031,7 @@ switch(_operation) do {
                     _wp setWaypointType _type;
                     if (_patrolHeight > 0 && {_type isEqualTo "LOITER"}) then {
                         _wp setWaypointLoiterAltitude _patrolHeight;
-                        _wp setWaypointLoiterRadius 2500;
+                        _wp setWaypointLoiterRadius _loiterRadius;
                     };
                 } forEach _chain;
 
