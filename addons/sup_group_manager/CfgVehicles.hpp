@@ -178,6 +178,33 @@ class CfgVehicles {
                                         class No  { name = "No";  value = "false"; };
                                 };
                         };
+                        // what a recruit dismissed at a Logistics Hub gives back (arismagicgr, #1225)
+                        class dismissRefund : Combo
+                        {
+                                property = "ALiVE_sup_recruit_dismissRefund";
+                                displayName = "$STR_ALIVE_RECRUIT_REFUND";
+                                tooltip = "$STR_ALIVE_RECRUIT_REFUND_COMMENT";
+                                defaultValue = """full""";
+                                class Values
+                                {
+                                        class Full { name = "$STR_ALIVE_RECRUIT_REFUND_FULL"; value = "full"; };
+                                        class Hub  { name = "$STR_ALIVE_RECRUIT_REFUND_HUB";  value = "hub"; };
+                                };
+                                ALiVE_showWhen[] = {{"allowDismiss", "not", "false"}};
+                        };
+                        // recruits rearmed with the kit they came with, at a recruitment point or a Logistics Hub (#1226)
+                        class allowRearm : Combo
+                        {
+                                property = "ALiVE_sup_recruit_allowRearm";
+                                displayName = "$STR_ALIVE_RECRUIT_REARM";
+                                tooltip = "$STR_ALIVE_RECRUIT_REARM_COMMENT";
+                                defaultValue = """true""";
+                                class Values
+                                {
+                                        class Yes { name = "Yes"; value = "true"; };
+                                        class No  { name = "No";  value = "false"; };
+                                };
+                        };
                         class syncedTemplates : Combo
                         {
                                 property = "ALiVE_sup_recruit_syncedTemplates";

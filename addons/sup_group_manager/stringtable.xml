@@ -318,10 +318,34 @@
     <English>Allow Dismiss</English>
 </Key>
 <Key ID="STR_ALIVE_RECRUIT_DISMISS_COMMENT">
-    <English>Yes: a player can dismiss a recruit or vehicle they recruited by mistake, with Dismiss on its scroll menu. It goes, and what it cost goes back to the force pool. At the recruitment point: Dismiss only works within 50 m of one of this module's recruitment objects, so a squad can't be cashed in out in the field. No: recruits can't be dismissed.</English>
+    <English>Yes: a player can dismiss a recruit or vehicle they recruited by mistake, with Dismiss on its scroll menu or in the Recruitment window. It goes, and what it cost goes back to the force pool. At the recruitment point or a hub: only within 50 m of one of this module's recruitment objects, or inside a Logistics Hub of the player's side that trades in vehicles, so a squad can't be cashed in out in the field. No: recruits can't be dismissed.</English>
 </Key>
 <Key ID="STR_ALIVE_RECRUIT_DISMISS_BASE">
-    <English>At the recruitment point</English>
+    <English>At the recruitment point or a hub</English>
+</Key>
+<Key ID="STR_ALIVE_RECRUIT_REFUND">
+    <English>Refund At A Hub</English>
+</Key>
+<Key ID="STR_ALIVE_RECRUIT_REFUND_COMMENT">
+    <English>What a recruit or recruited vehicle dismissed at a Logistics Hub gives back to the force pool. Full: all it cost. The hub's trade-in rate: the share the hub pays for a vehicle of the player's own side (Own Vehicles Pay). At a recruitment point the refund is always full.</English>
+</Key>
+<Key ID="STR_ALIVE_RECRUIT_REFUND_FULL">
+    <English>Full</English>
+</Key>
+<Key ID="STR_ALIVE_RECRUIT_REFUND_HUB">
+    <English>The hub's trade-in rate</English>
+</Key>
+<Key ID="STR_ALIVE_RECRUIT_REARM">
+    <English>Rearm Recruits</English>
+</Key>
+<Key ID="STR_ALIVE_RECRUIT_REARM_COMMENT">
+    <English>Yes: a recruit standing within 50 m of a recruitment object, or inside a Logistics Hub of the player's side, can be rearmed from its scroll menu. It gets back the kit it was recruited with, free. No: recruits can't be rearmed.</English>
+</Key>
+<Key ID="STR_ALIVE_RECRUIT_UI_REARM">
+    <English>Rearm %1</English>
+</Key>
+<Key ID="STR_ALIVE_RECRUIT_UI_REARMED">
+    <English>%1 has the kit they were recruited with again.</English>
 </Key>
 <Key ID="STR_ALIVE_RECRUIT_SYNCED">
     <English>Offer Synced Units and Vehicles</English>

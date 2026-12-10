@@ -379,6 +379,10 @@ ALiVE_fnc_recruitDismiss = {
     private _isVehicle = !(_thing isKindOf "CAManBase");
     if (_isVehicle && {((crew _thing) findIf { isPlayer _x }) >= 0}) exitWith { false };
     private _cost = _thing getVariable ["ALiVE_recruitCost", 0];
+    // only where it may be dismissed, and at a hub on the hub's rate when the module says so (#1225)
+    private _share = [_thing] call ALiVE_fnc_recruitDismissShare;
+    if (_share < 0) exitWith { false };
+    if (_cost isEqualType 0 && {_share < 1}) then { _cost = round (_cost * _share) };
     private _name = getText (configFile >> "CfgVehicles" >> typeOf _thing >> "displayName");
     if (_isVehicle) then { { moveOut _x } forEach crew _thing };
     // out of the Player Logistics save too, or the next load would bring it back
@@ -395,11 +399,62 @@ ALiVE_fnc_recruitDismiss = {
     true
 };
 
-// This player's recruits and recruited vehicles, alive, that can be dismissed now
+// The Logistics Hub of the player's side the thing stands in, up and not paused, [] for none (#1225, #1226).
+// Trade-in only: only a hub that trades in vehicles, as one that takes things back. Returns [hub, its own-side share]
+ALiVE_fnc_recruitHubAt = {
+    params ["_thing", ["_tradeOnly", false]];
+    private _side = str side group player;
+    private _found = [];
+    {
+        (_x getVariable ["ALiVE_hub", []]) params [["_s", ""], ["_up", false], ["_r", 0], ["_hl", objNull]];
+        private _set = if (isNull _hl) then { [] } else { _hl getVariable ["ALiVE_hub_settings", []] };
+        if (_up && {_s == _side} && {!(_x getVariable ["ALiVE_hub_paused", false])} && {_thing distance _x <= (_r max 25)}
+            && {!_tradeOnly || {(_set param [13, "OFF"]) != "OFF"}}) exitWith { _found = [_x, _set param [14, 0.75]] };
+    } forEach ((missionNamespace getVariable ["ALiVE_hub_list", []]) select { !isNull _x });
+    _found
+};
+
+// Where the thing can be dismissed (#1225): the share of its cost that goes back, or -1 when not here. Anywhere: 1.
+// At the recruitment point or a hub: 1 within 50 m of a recruitment object; inside a trade-in hub of the player's side,
+// 1, or the hub's own-side trade-in share with Refund At A Hub on the hub's rate
+ALiVE_fnc_recruitDismissShare = {
+    params ["_thing"];
+    private _at = _thing getVariable ["ALiVE_recruitDismissAt", []];
+    if (_at isEqualTo []) exitWith { 1 };
+    if ((_at findIf { !isNull _x && {_thing distance _x < 50} }) > -1) exitWith { 1 };
+    private _hub = [_thing, true] call ALiVE_fnc_recruitHubAt;
+    if (_hub isEqualTo []) exitWith { -1 };
+    [1, _hub select 1] select ((missionNamespace getVariable ["ALiVE_recruitRefund", "full"]) == "hub")
+};
+
+// This player's recruits and recruited vehicles, alive, that can be dismissed now: where they stand too, so the
+// Recruitment window no longer lists one on the far side of the map when Dismiss is At the recruitment point (#1225)
 ALiVE_fnc_recruitDismissable = {
     private _uid = getPlayerUID player;
-    ((units group player) select { alive _x && {(_x getVariable ["ALiVE_recruitedBy", ""]) == _uid} })
-        + ((call ALiVE_fnc_recruitVehiclesOwned) select { ((crew _x) findIf { isPlayer _x }) < 0 })
+    (((units group player) select { alive _x && {(_x getVariable ["ALiVE_recruitedBy", ""]) == _uid} })
+        + ((call ALiVE_fnc_recruitVehiclesOwned) select { ((crew _x) findIf { isPlayer _x }) < 0 }))
+        select { ([_x] call ALiVE_fnc_recruitDismissShare) >= 0 }
+};
+
+// Rearm (#1226): a recruit gets back the kit it was recruited with, free, within 50 m of a recruitment object or inside
+// a Logistics Hub of the player's side. The kit is kept on it (ALiVE_recruitLoadout), and in a player save
+ALiVE_fnc_recruitRearmAction = {
+    params ["_unit", ["_points", []]];
+    if (_unit getVariable ["ALiVE_recruitRearmHere", false]) exitWith {};
+    _unit setVariable ["ALiVE_recruitRearmHere", true];
+    _unit setVariable ["ALiVE_recruitPointsAt", _points];
+    _unit addAction [
+        format [localize "STR_ALIVE_RECRUIT_UI_REARM", name _unit],
+        {
+            params ["_target"];
+            private _kit = _target getVariable ["ALiVE_recruitLoadout", []];
+            if !(_kit isEqualType [] && {_kit isNotEqualTo []}) exitWith {};
+            [_target, _kit] remoteExecCall ["setUnitLoadout", _target];
+            [localize "STR_ALIVE_RECRUIT", format [localize "STR_ALIVE_RECRUIT_UI_REARMED", name _target]] call ALIVE_fnc_sendHint;
+        },
+        nil, 1.3, false, true, "",
+        "alive _target && {_this isEqualTo player} && {_this distance _target < 6} && {(_target getVariable ['ALiVE_recruitedBy', '']) isEqualTo getPlayerUID _this} && {(_target getVariable ['ALiVE_recruitLoadout', []]) isNotEqualTo []} && {(((_target getVariable ['ALiVE_recruitPointsAt', []]) findIf { !isNull _x && {_target distance _x < 50} }) > -1) || {([_target] call ALiVE_fnc_recruitHubAt) isNotEqualTo []}}"
+    ];
 };
 
 // The action: held for 2 seconds, so a stray scroll click in a firefight can't dismiss anyone
@@ -418,7 +473,7 @@ ALiVE_fnc_recruitDismissAction = {
         format [localize "STR_ALIVE_RECRUIT_UI_DISMISS", _name],
         "\a3\ui_f\data\IGUI\Cfg\holdactions\holdAction_takeOff1_ca.paa",
         "\a3\ui_f\data\IGUI\Cfg\holdactions\holdAction_takeOff1_ca.paa",
-        "alive _target && {_this isEqualTo player} && {_this distance _target < 6} && {(_target getVariable ['ALiVE_recruitedBy', _target getVariable ['ALiVE_recruitedVehicleBy', '']]) isEqualTo getPlayerUID _this} && {_target isKindOf 'CAManBase' || {((crew _target) findIf { isPlayer _x }) < 0}} && {(_target getVariable ['ALiVE_recruitDismissAt', []]) isEqualTo [] || {((_target getVariable ['ALiVE_recruitDismissAt', []]) findIf { _this distance _x < 50 }) > -1}}",
+        "alive _target && {_this isEqualTo player} && {_this distance _target < 6} && {(_target getVariable ['ALiVE_recruitedBy', _target getVariable ['ALiVE_recruitedVehicleBy', '']]) isEqualTo getPlayerUID _this} && {_target isKindOf 'CAManBase' || {((crew _target) findIf { isPlayer _x }) < 0}} && {([_target] call ALiVE_fnc_recruitDismissShare) >= 0}",
         "alive _target",
         {}, {},
         { [_this select 0] call ALiVE_fnc_recruitDismiss },
@@ -458,6 +513,9 @@ ALiVE_fnc_recruitUnit = {
     // what he cost, kept with him so a player save keeps the refund
     _unit setVariable ["ALiVE_recruitCost", _cost, true];
     _unit call _code;
+    // the kit he came with, for Rearm Recruits (#1226)
+    _unit setVariable ["ALiVE_recruitLoadout", getUnitLoadout _unit, true];
+    if (missionNamespace getVariable ["ALiVE_recruitRearm", true]) then { [_unit, _settings param [17, []]] call ALiVE_fnc_recruitRearmAction };
     if (_settings param [12, true]) then { [_unit, _cost, false, _settings param [13, []]] call ALiVE_fnc_recruitDismissAction };
     [localize "STR_ALIVE_RECRUIT", format [localize "STR_ALIVE_RECRUIT_UI_JOINED", _template param [1, getText (configFile >> "CfgVehicles" >> _class >> "displayName")], _size + 1, _max]] call ALIVE_fnc_sendHint;
     true
@@ -618,6 +676,11 @@ if (hasInterface && {isNil "ALiVE_recruitSquadInventory"}) then {
     _settings pushBack _vehT;
     // 16: the costs per class
     _settings pushBack _costs;
+    // 17: this module's recruitment objects, where Rearm Recruits works whatever the Dismiss rule (#1226)
+    _settings pushBack _objects;
+    // Refund At A Hub (#1225) and Rearm Recruits (#1226), on this machine
+    ALiVE_recruitRefund = if ((toLower (_logic getVariable ["dismissRefund", "full"])) == "hub") then { "hub" } else { "full" };
+    ALiVE_recruitRearm = (toLower str (_logic getVariable ["allowRearm", "true"])) find "false" < 0;
     if (_objects isEqualTo [] || {(_classes + _vehicles + _menT + _vehT) isEqualTo []}) exitWith {
         ["ALiVE Recruitment: nothing to do (%1 synced objects, %2 unit classes, %3 vehicle classes, %4 synced men, %5 synced vehicles)", count _objects, count _classes, count _vehicles, count _menT, count _vehT] call ALiVE_fnc_dump;
     };
@@ -661,15 +724,19 @@ if (hasInterface && {isNil "ALiVE_recruitSquadInventory"}) then {
     // Logistics) without their Dismiss action, which lives on the recruiter's machine; give it back.
     // Only classes this module offers, so a mission with two recruitment points gives each one back
     // its own point's Dismiss rule.
-    if (_dismiss) then {
-        [_settings param [13, []], (_classes + _vehicles + ((_menT + _vehT) apply { _x select 0 })) apply { toLower _x }] spawn {
-            params ["_near", "_offered"];
+    if (_dismiss || {ALiVE_recruitRearm}) then {
+        [_settings param [13, []], (_classes + _vehicles + ((_menT + _vehT) apply { _x select 0 })) apply { toLower _x }, _dismiss, _objects] spawn {
+            params ["_near", "_offered", "_dismiss", "_points"];
             private _uid = getPlayerUID player;
             while {true} do {
                 private _mine = (call ALiVE_fnc_recruitVehiclesOwned)
                     + ((units group player) select { alive _x && {!isPlayer _x} && {(_x getVariable ["ALiVE_recruitedBy", ""]) == _uid} });
                 {
-                    if (!(_x getVariable ["ALiVE_recruitDismissHere", false]) && {(toLower typeOf _x) in _offered}) then {
+                    // Rearm Recruits (#1226): one brought back by a load gets the action again
+                    if (ALiVE_recruitRearm && {_x isKindOf "CAManBase"} && {!(_x getVariable ["ALiVE_recruitRearmHere", false])} && {(toLower typeOf _x) in _offered}) then {
+                        [_x, _points] call ALiVE_fnc_recruitRearmAction;
+                    };
+                    if (_dismiss && {!(_x getVariable ["ALiVE_recruitDismissHere", false])} && {(toLower typeOf _x) in _offered}) then {
                         private _paid = _x getVariable ["ALiVE_recruitCost", 0];
                         if (_paid isEqualType "") then { _paid = parseNumber _paid };
                         if !(_paid isEqualType 0) then { _paid = 0 };
