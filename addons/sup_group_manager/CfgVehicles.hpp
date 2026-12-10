@@ -415,6 +415,46 @@ class CfgVehicles {
                             defaultValue = "30";
                             ALiVE_showWhen[] = {{"leaderRally", "not", "OFF"}};
                     };
+                    // one per squad leader, kept after the squad is gone, a respawn position (arismagicgr, #1235)
+                    class leaderRallyOne : Combo
+                    {
+                            property = "ALiVE_sup_rally_leaderRallyOne";
+                            displayName = "$STR_ALIVE_RALLY_LEADERONE";
+                            tooltip = "$STR_ALIVE_RALLY_LEADERONE_COMMENT";
+                            defaultValue = """false""";
+                            class Values
+                            {
+                                    class No  { name = "No";  value = "false"; };
+                                    class Yes { name = "Yes"; value = "true"; };
+                            };
+                            ALiVE_showWhen[] = {{"leaderRally", "not", "OFF"}};
+                    };
+                    class leaderRallyKeep : Combo
+                    {
+                            property = "ALiVE_sup_rally_leaderRallyKeep";
+                            displayName = "$STR_ALIVE_RALLY_LEADERKEEP";
+                            tooltip = "$STR_ALIVE_RALLY_LEADERKEEP_COMMENT";
+                            defaultValue = """false""";
+                            class Values
+                            {
+                                    class No  { name = "No";  value = "false"; };
+                                    class Yes { name = "Yes"; value = "true"; };
+                            };
+                            ALiVE_showWhen[] = {{"leaderRally", "not", "OFF"}};
+                    };
+                    class leaderRallyRespawn : Combo
+                    {
+                            property = "ALiVE_sup_rally_leaderRallyRespawn";
+                            displayName = "$STR_ALIVE_RALLY_LEADERRESPAWN";
+                            tooltip = "$STR_ALIVE_RALLY_LEADERRESPAWN_COMMENT";
+                            defaultValue = """false""";
+                            class Values
+                            {
+                                    class No  { name = "No";  value = "false"; };
+                                    class Yes { name = "Yes"; value = "true"; };
+                            };
+                            ALiVE_showWhen[] = {{"leaderRally", "not", "OFF"}};
+                    };
                     class leaderRallyClass : Edit
                     {
                             property = "ALiVE_sup_rally_leaderRallyClass";

@@ -169,6 +169,10 @@ switch (_op) do {
         };
         ALiVE_rallyPoints = (missionNamespace getVariable ["ALiVE_rallyPoints", []]) select { !isNull (_x select 0) && {(_x select 0) != _obj} };
         publicVariable "ALiVE_rallyPoints";
+        // its respawn position goes with it (Leader Rally Point Is A Respawn, #1235)
+        private _rs = missionNamespace getVariable ["ALiVE_rallyRespawnIds", []];
+        private _ri = _rs findIf { (_x select 0) isEqualTo _obj };
+        if (_ri >= 0) then { ((_rs deleteAt _ri) select 1) call BIS_fnc_removeRespawnPosition };
         // so the module's class scan doesn't bring it back
         ALiVE_rallyRemoved = ((missionNamespace getVariable ["ALiVE_rallyRemoved", []]) select { !isNull _x }) + [_obj];
         ["storeQueue"] call ALiVE_fnc_rallyPoint;
@@ -211,8 +215,9 @@ switch (_op) do {
         if ([getPosATL _unit, str side _grp, _r, !isNil "ALIVE_profileHandler"] call ALIVE_fnc_isEnemyNear) exitWith {
             format [localize "STR_ALIVE_RALLY_UI_DEPLOY_ENEMY", round _r] call _tell; _result = false
         };
-        // the squad's earlier one goes
+        // the squad's earlier one goes; with Pick Up Before Moving it has to be picked up first (#1235)
         private _old = _grp getVariable ["ALiVE_rallyDeployed", objNull];
+        if (!isNull _old && {["leaderRallyOne", false] call _set}) exitWith { localize "STR_ALIVE_RALLY_UI_DEPLOY_PICKUP" call _tell; _result = false };
         if (!isNull _old) then { ["remove", [_old]] call ALiVE_fnc_rallyPoint; deleteVehicle _old };
         missionNamespace setVariable [_key, time + (["leaderCooldown", 120] call _set)];
         ["plant", [_grp, _unit, getDir _unit, format [localize "STR_ALIVE_RALLY_LEADER_NAME", groupId _grp]]] call ALiVE_fnc_rallyPoint;
@@ -261,14 +266,21 @@ switch (_op) do {
         // point makes, put down or brought back, as Eden and Zeus points have their init fields. _this = [object, group]
         private _init = ["leaderRallyInit", ""] call _set;
         if (_init isEqualType "" && {_init != ""}) then { [_obj, _grp] call compile _init };
-        [_obj, _grp, _r, ["leaderOverrun", 30] call _set, ["repairTime", 0] call _set] spawn {
-            params ["_obj", "_grp", "_r", "_overrun", "_repair"];
+        // Leader Rally Point Is A Respawn (#1235): a respawn position for the side, taken away with the rally point ("remove")
+        if (["leaderRallyRespawn", false] call _set) then {
+            private _rid = [side _grp, _obj, _name] call BIS_fnc_addRespawnPosition;
+            ALiVE_rallyRespawnIds = (missionNamespace getVariable ["ALiVE_rallyRespawnIds", []]) select { !isNull (_x select 0) };
+            ALiVE_rallyRespawnIds pushBack [_obj, _rid];
+        };
+        [_obj, _grp, _r, ["leaderOverrun", 30] call _set, ["repairTime", 0] call _set, ["leaderRallyKeep", false] call _set] spawn {
+            params ["_obj", "_grp", "_r", "_overrun", "_repair", "_keep"];
             // the server's own: this runs on from a player's deploy request, which it would otherwise count as asking
             private _ALiVE_rallyInner = true;
             private _held = 0;
             // 0 or less: never overrun (A. Ares on Discord, 26 Oct); it used to go the moment it was put down
             private _never = _overrun <= 0;
-            while { alive _obj && {!isNull _grp} && {({ alive _x } count units _grp) > 0} && {_never || {_held < _overrun}} } do {
+            // Keep When Squad Is Dead (#1235): it stays with nobody of the squad left alive, for a player who respawns
+            while { alive _obj && {_keep || {!isNull _grp && {({ alive _x } count units _grp) > 0}}} && {_never || {_held < _overrun}} } do {
                 sleep 5;
                 if (!_never) then {
                     _held = if ([getPosATL _obj, str side _grp, _r, !isNil "ALIVE_profileHandler"] call ALIVE_fnc_isEnemyNear) then { _held + 5 } else { 0 };

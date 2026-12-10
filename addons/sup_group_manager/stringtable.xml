@@ -705,6 +705,27 @@
 <Key ID="STR_ALIVE_RALLY_LEADEROVERRUN_COMMENT">
     <English>A squad's rally point is lost once enemies have been within Enemy Radius of it for this many seconds. 0 means it is never overrun.</English>
 </Key>
+<Key ID="STR_ALIVE_RALLY_LEADERONE">
+    <English>Pick Up Before Moving</English>
+</Key>
+<Key ID="STR_ALIVE_RALLY_LEADERONE_COMMENT">
+    <English>Yes: a squad leader with a rally point already down has to pick it up before putting down another. No: putting down a new one takes the old one away.</English>
+</Key>
+<Key ID="STR_ALIVE_RALLY_LEADERKEEP">
+    <English>Keep When Squad Is Dead</English>
+</Key>
+<Key ID="STR_ALIVE_RALLY_LEADERKEEP_COMMENT">
+    <English>Yes: a squad's rally point stays after every man in the squad has died, so a player who respawns at base can go back to it. No: it goes when the squad is dead.</English>
+</Key>
+<Key ID="STR_ALIVE_RALLY_LEADERRESPAWN">
+    <English>Leader Rally Point Is A Respawn</English>
+</Key>
+<Key ID="STR_ALIVE_RALLY_LEADERRESPAWN_COMMENT">
+    <English>Yes: each squad leader's rally point is also a respawn position for its side in the game's respawn menu (the mission needs the MenuPosition respawn template). Multispawn already lists rally points in its own menu.</English>
+</Key>
+<Key ID="STR_ALIVE_RALLY_UI_DEPLOY_PICKUP">
+    <English>Your squad already has a rally point down. Pick it up first.</English>
+</Key>
 <Key ID="STR_ALIVE_RALLY_DEPLOY">
     <English>Deploy rally point</English>
 </Key>
