@@ -201,6 +201,9 @@ switch (_operation) do {
         private _forceReport = parseNumber format ["%1", _logic getVariable ["forceReport", "0"]];
         // Reconstitute Groups (ashtray_by on Discord, 13 Nov): a worn-out group is swapped for a fresh one and filled up at the rear
         private _relieveWorn = (toLower format ["%1", _logic getVariable ["relieveWorn", "true"]]) in ["true", "1"];
+        // Stage Forward (#1236, arismagicgr): spare groups at objectives far behind the front move up to the held
+        // objectives nearest it, so attacks set out from there; off by default
+        private _stageForward = (toLower format ["%1", _logic getVariable ["stageForward", "false"]]) in ["true", "1"];
         // Rescue Downed Air Crews (Spicy on Discord, #1159): a motorised group fetches its own side's downed crews
         private _rescueAirCrews = (toLower format ["%1", _logic getVariable ["rescueAirCrews", "false"]]) in ["true", "1"];
         // Start From Ship (Ando on Discord, 24 Oct): the starting force is aboard a static ship and lands by helicopter
@@ -592,6 +595,7 @@ switch (_operation) do {
             ["playerSightings", _playerSightings],
             ["keyMoments", _keyMoments],
             ["relieveWorn", _relieveWorn],
+            ["stageForward", _stageForward],
             ["rescueAirCrews", _rescueAirCrews],
             // true while it waits for Go; only "go" clears it, so the empty-server pause and the save menu can't lift it
             ["startPaused", false],
@@ -827,6 +831,23 @@ switch (_operation) do {
                     if (!([_handler, "pause", false] call ALiVE_fnc_HashGet) && {([_handler, "controltype", ""] call ALiVE_fnc_HashGet) != "dugin"}) then {
                         [_handler, "adoptDropIdle"] call ALiVE_fnc_OPCOM;
                     };
+                };
+            };
+        };
+
+        // Stage Forward (#1236): every 5 minutes, after the first 10, spare groups at the rear move up to the front. Not
+        // for an insurgent commander, and quiet while paused or Dug In
+        if (_stageForward && {_type != "asymmetric"}) then {
+            [_handler] spawn {
+                params ["_handler"];
+                sleep 600;
+                while {true} do {
+                    private _module = [_handler, "module", objNull] call ALiVE_fnc_HashGet;
+                    if (isNull _module) exitWith {};
+                    if (!([_handler, "pause", false] call ALiVE_fnc_HashGet) && {([_handler, "controltype", ""] call ALiVE_fnc_HashGet) in ["invasion", "occupation", "assault"]}) then {
+                        [_handler, "stageForward"] call ALiVE_fnc_OPCOM;
+                    };
+                    sleep 300;
                 };
             };
         };
@@ -3087,6 +3108,121 @@ switch (_operation) do {
             ["OPCOM %1 reserve: %2 idle group(s) from the drop point sent to %3 at grid %4",
                 [_logic, "logName", _side] call ALiVE_fnc_HashGet, _y select 1, _x, mapGridPosition (_y select 0)] call ALiVE_fnc_dump;
         } forEach _given;
+    };
+
+    // Stage Forward (#1236, arismagicgr: objectives 5 to 10 km on were attacked by groups setting out from the first
+    // ones). The front is the held objective nearest an objective not yet held; held objectives within 1 km of that
+    // distance are the forward ones. A group in reserve at a held objective more than 3 km further back than the front
+    // is handed to a forward objective's reserve, as a reinforcement left at a drop point is (adoptDropIdle), so the
+    // next attack, which takes the nearest groups, finds it there. Each rear objective keeps 1 group, a forward one
+    // takes up to 1 per 100 m of its size (2 to 6), and at most 4 groups move a pass, the furthest back first.
+    // Returns how many moved
+    case "stageForward": {
+        _result = 0;
+        if (!isServer) exitWith {};
+
+        private _GAP = 3000;    // how much further back than the front an objective must be to give up groups
+        private _MAX = 4;       // groups moved a pass
+
+        private _side = [_logic, "side", "EAST"] call ALiVE_fnc_HashGet;
+        private _objectives = ([_logic, "objectives", []] call ALiVE_fnc_HashGet) select { !([_x, "deleted", false] call ALiVE_fnc_HashGet) };
+        private _heldStates = ["reserve", "reserving", "defend", "defending", "idle"];
+        private _held = _objectives select {
+            ([_x, "opcom_state", ""] call ALiVE_fnc_HashGet) in _heldStates
+            && {!([_x, "manualTask", false] call ALiVE_fnc_HashGet)}
+            && {!(([_x, "objectiveType", ""] call ALiVE_fnc_HashGet) in ["internal"])}
+        };
+        private _open = (_objectives select { !(([_x, "opcom_state", ""] call ALiVE_fnc_HashGet) in _heldStates) }) apply { [_x, "center", [0,0,0]] call ALiVE_fnc_HashGet };
+        if (count _held < 2 || {_open isEqualTo []}) exitWith {};
+
+        // each held objective's distance to the nearest objective not yet held
+        private _front = _held apply {
+            private _c = [_x, "center", [0,0,0]] call ALiVE_fnc_HashGet;
+            private _d = 1e10;
+            { _d = _d min (_c distance2D _x) } forEach _open;
+            _d
+        };
+        private _d0 = selectMin _front;
+
+        private _profilesById = [ALiVE_ProfileHandler, "profilesById"] call ALiVE_fnc_hashGet;
+        private _playerIDs = allPlayers apply { _x getVariable ["profileID", ""] };
+        private _pending = ([_logic, "pendingorders", []] call ALiVE_fnc_HashGet) apply { _x select 1 };
+        private _relief = [_logic, "reliefActive", createHashMap] call ALiVE_fnc_HashGet;
+        if !(_relief isEqualType createHashMap) then { _relief = createHashMap };
+        private _dugIn = [];
+        { _dugIn append ([_x, "dugInMembers", []] call ALiVE_fnc_HashGet) } forEach _objectives;
+
+        // the forward objectives and the room in each
+        private _fwd = [];
+        {
+            if ((_front select _forEachIndex) <= _d0 + 1000) then {
+                private _cap = 2 max (ceil (([_x, "size", 150] call ALiVE_fnc_HashGet) / 100)) min 6;
+                private _room = _cap - count ([_x, "section", []] call ALiVE_fnc_HashGet);
+                if (_room > 0) then { _fwd pushBack [_x, _room] };
+            };
+        } forEach _held;
+        if (_fwd isEqualTo []) exitWith {};
+
+        // the rear objectives in reserve, the furthest back first, and the groups each can spare
+        private _rear = [];
+        {
+            if ((_front select _forEachIndex) > _d0 + _GAP && {([_x, "opcom_state", ""] call ALiVE_fnc_HashGet) in ["reserve", "reserving", "idle"]}) then {
+                _rear pushBack [_front select _forEachIndex, _forEachIndex];
+            };
+        } forEach _held;
+        if (_rear isEqualTo []) exitWith {};
+        _rear sort false;
+
+        private _moved = [];
+        {
+            if (count _moved >= _MAX) exitWith {};
+            private _from = _held select (_x select 1);
+            private _fromPos = [_from, "center", [0,0,0]] call ALiVE_fnc_HashGet;
+            private _spare = ([_from, "section", []] call ALiVE_fnc_HashGet) select {
+                private _p = _profilesById get _x;
+                !isNil "_p" && {([_p, "type", ""] call ALiVE_fnc_HashGet) == "entity"}
+                && {!(_x in _playerIDs)} && {!(_x in _pending)} && {!(_x in _dugIn)} && {!(_x in _relief)}
+                && {!([_p, "busy", false] call ALiVE_fnc_HashGet)}
+                && {!([_p, "isPlayer", false] call ALiVE_fnc_HashGet)}
+                && {isNil "ALIVE_profileStationary" || {!([ALIVE_profileStationary, _x, false] call ALIVE_fnc_hashGet)}}
+            };
+            // 1 group stays to hold it
+            private _keep = (count ([_from, "section", []] call ALiVE_fnc_HashGet)) - 1;
+            {
+                if (count _moved >= _MAX || {_keep <= 0}) exitWith {};
+                private _id = _x;
+                private _p = _profilesById get _id;
+                private _at = [_p, "position", _fromPos] call ALiVE_fnc_HashGet;
+                // the forward objective nearest the group with room, not across the sea
+                private _choices = [];
+                {
+                    _x params ["_o", "_room"];
+                    private _c = [_o, "center", [0,0,0]] call ALiVE_fnc_HashGet;
+                    if (_room > 0 && {!([_at, _c] call ALiVE_fnc_crossesSea)}) then { _choices pushBack [_at distance2D _c, _forEachIndex] };
+                } forEach _fwd;
+                if (_choices isNotEqualTo []) then {
+                    _choices sort true;
+                    private _k = (_choices select 0) select 1;
+                    private _to = (_fwd select _k) select 0;
+                    private _toID = [_to, "objectiveID", ""] call ALiVE_fnc_HashGet;
+                    private _toPos = [_to, "center", [0,0,0]] call ALiVE_fnc_HashGet;
+                    // its reserve order at the rear ends here; the forward objective's takes over
+                    [_p, "clearWaypoints"] call ALIVE_fnc_profileEntity;
+                    [_p, "clearActiveCommands"] call ALIVE_fnc_profileEntity;
+                    [_logic, "setObjectiveSection", [_to, ([_to, "section", []] call ALiVE_fnc_HashGet) + [_id]]] call MAINCLASS;
+                    [_logic, "setSectionOrders", [_to, _toID, "reserve", [[_toPos, _id]]]] call MAINCLASS;
+                    (_fwd select _k) set [1, ((_fwd select _k) select 1) - 1];
+                    _keep = _keep - 1;
+                    _moved pushBack [_id, [_from, "objectiveID", ""] call ALiVE_fnc_HashGet, _toID, round (_fromPos distance2D _toPos)];
+                };
+            } forEach _spare;
+        } forEach _rear;
+
+        _result = count _moved;
+        if (_moved isNotEqualTo []) then {
+            ["OPCOM %1 stage forward: %2 group(s) moved up to the front (%3 m from the nearest objective not held): %4",
+                [_logic, "logName", _side] call ALiVE_fnc_HashGet, count _moved, round _d0, _moved apply { format ["%1 %2>%3 %4 m", _x select 0, _x select 1, _x select 2, _x select 3] }] call ALiVE_fnc_dump;
+        };
     };
 
     // Reconstitute Groups (ashtray_by on Discord, 13 Nov). Every minute, a group holding or taking an objective that is

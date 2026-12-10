@@ -615,6 +615,24 @@
     <Portuguese>Mais nomes de classe que contam como rádio para Chamadas exigem rádio, separados por vírgulas: o rádio de um mod que a opção não reconhece. Itens, mochilas, classes de soldado ou classes de veículo (um grupo que tripula esse veículo tem rádio); parte do nome basta. Também contam como rádios de longo alcance.</Portuguese>
     <Russian>Дополнительные имена классов, которые считаются рацией для «Вызовы только по рации», через запятую: рация мода, которую настройка не распознаёт. Предметы, ранцы, классы солдат или классы техники (группа в её экипаже считается с рацией); достаточно части имени. Они также считаются рациями дальней связи.</Russian>
 </Key>
+<Key ID="STR_ALIVE_OPCOM_STAGE_FORWARD">
+    <English>Stage Forward</English>
+    <Chinese>前推集結</Chinese>
+    <Chinesesimp>前推集结</Chinesesimp>
+    <Spanish>Avanzar la reserva</Spanish>
+    <French>Avancer les réserves</French>
+    <Portuguese>Avançar a reserva</Portuguese>
+    <Russian>Выдвигать резервы</Russian>
+</Key>
+<Key ID="STR_ALIVE_OPCOM_STAGE_FORWARD_COMMENT">
+    <English>Invasion, Occupation and Focused Assault. Yes: every 5 minutes, groups in reserve at objectives the commander holds more than 3 km further back than the front move up to the held objectives nearest the front, up to 4 groups at a time, so the next attack sets out from there instead of from where the commander started. Each rear objective keeps 1 group. No (the default) leaves the reserves where they are.</English>
+    <Chinese>入侵、佔領與集中突擊。是：每 5 分鐘，指揮官所控制、比前線更靠後 3 公里以上的目標中的預備部隊，會前移到最靠近前線的已控制目標，每次最多 4 個小組，讓下一次進攻從那裡出發，而不是從指揮官起始的位置出發。每個後方目標保留 1 個小組。否（預設）讓預備部隊留在原地。</Chinese>
+    <Chinesesimp>入侵、占领与集中突击。是：每 5 分钟，指挥官所控制、比前线更靠后 3 公里以上的目标中的预备部队，会前移到最靠近前线的已控制目标，每次最多 4 个小组，让下一次进攻从那里出发，而不是从指挥官起始的位置出发。每个后方目标保留 1 个小组。否（默认）让预备部队留在原地。</Chinesesimp>
+    <Spanish>Invasión, Ocupación y Asalto concentrado. Sí: cada 5 minutos, los grupos en reserva en objetivos que el comandante controla a más de 3 km por detrás del frente avanzan hasta los objetivos controlados más cercanos al frente, hasta 4 grupos cada vez, para que el siguiente ataque salga de allí y no de donde empezó el comandante. Cada objetivo de retaguardia conserva 1 grupo. No (por defecto) deja las reservas donde están.</Spanish>
+    <French>Invasion, Occupation et Assaut ciblé. Oui : toutes les 5 minutes, les groupes en réserve sur des objectifs tenus à plus de 3 km en arrière du front remontent vers les objectifs tenus les plus proches du front, jusqu'à 4 groupes à la fois, pour que la prochaine attaque parte de là et non du point de départ du commandant. Chaque objectif à l'arrière garde 1 groupe. Non (par défaut) laisse les réserves où elles sont.</French>
+    <Portuguese>Invasão, Ocupação e Assalto concentrado. Sim: a cada 5 minutos, os grupos de reserva em objetivos controlados a mais de 3 km atrás da frente avançam para os objetivos controlados mais próximos da frente, até 4 grupos de cada vez, para que o ataque seguinte parta dali e não de onde o comandante começou. Cada objetivo da retaguarda fica com 1 grupo. Não (predefinição) deixa as reservas onde estão.</Portuguese>
+    <Russian>Вторжение, Оккупация и Сосредоточенный штурм. Да: каждые 5 минут группы в резерве на удерживаемых объектах более чем в 3 км позади фронта выдвигаются к удерживаемым объектам, ближайшим к фронту, до 4 групп за раз, чтобы следующая атака начиналась оттуда, а не с исходных позиций командира. На каждом тыловом объекте остаётся 1 группа. «Нет» (по умолчанию) оставляет резервы на месте.</Russian>
+</Key>
 <Key ID="STR_ALIVE_OPCOM_RELIEVE_WORN">
     <English>Reconstitute Groups</English>
     <Chinese>重整部隊</Chinese>

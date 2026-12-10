@@ -619,6 +619,20 @@ class CfgVehicles {
                                 property = "ALiVE_mil_opcom_reserveOrphanCrewBehaviourDefault"; displayName = "$STR_ALIVE_MP_RESERVE_ORPHAN_CREW_BEHAVIOUR"; tooltip = "$STR_ALIVE_OPCOM_PD_RESERVE_ORPHAN_CREW_BEHAVIOUR_COMMENT"; defaultValue = """""";
                                 class Values { class DEFAULT{name="Default";value="";default=1;}; class INFANTRY{name="Spawn as infantry";value="SpawnAsInfantry";}; class DROP{name="Drop silently";value="Drop";}; };
                         };
+                        // Stage Forward (#1236): spare groups at the rear move up to the objectives nearest the front
+                        class stageForward : Combo
+                        {
+                                property = "ALiVE_mil_opcom_stageForward";
+                                displayName = "$STR_ALIVE_OPCOM_STAGE_FORWARD";
+                                tooltip = "$STR_ALIVE_OPCOM_STAGE_FORWARD_COMMENT";
+                                defaultValue = """false""";
+                                class Values
+                                {
+                                        class No  { name = "No";  value = "false"; };
+                                        class Yes { name = "Yes"; value = "true"; };
+                                };
+                                ALiVE_showWhen[] = {{"controltype", "is", {"invasion", "occupation", "assault"}}};
+                        };
                         class HDR_TACTICAL_REINFORCE : ALiVE_ModuleSubTitle { property = "ALiVE_mil_opcom_HDR_TACTICAL_REINFORCE"; displayName = "TACTICS - REINFORCEMENTS"; };
                         // Tactical Reinforcement Requests (A. Ares on Discord, 26 Oct): a group losing a fight asks for the nearest free group
                         class callForHelp : Combo
