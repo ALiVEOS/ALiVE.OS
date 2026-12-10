@@ -751,6 +751,8 @@ class CfgVehicles {
                                     class often { name = "Often"; value = 10; };
                                 };
                         };
+                        // a chance of their own for HVTs and group leaders, as a percentage (#1229); blank = the same as everyone
+                        class intelChanceLeaders : Edit { property = "ALiVE_mil_opcom_intelChanceLeaders"; displayName = "$STR_ALIVE_OPCOM_INTELCHANCE_LEADERS"; tooltip = "$STR_ALIVE_OPCOM_INTELCHANCE_LEADERS_COMMENT"; defaultValue = """"""; };
                         // Report Mission Critical Events (TheLogatron on Discord, 18 Nov): a few moments told to the commander's side over the HQ radio
                         class keyMoments : Combo
                         {
@@ -765,8 +767,6 @@ class CfgVehicles {
                                 };
                         };
                         // Force Report (Jman, 27 Nov): the commander's own strength and reinforcement pool told to its side every so often
-                        // a chance of their own for HVTs and group leaders, as a percentage (#1229); blank = the same as everyone
-                        class intelChanceLeaders : Edit { property = "ALiVE_mil_opcom_intelChanceLeaders"; displayName = "$STR_ALIVE_OPCOM_INTELCHANCE_LEADERS"; tooltip = "$STR_ALIVE_OPCOM_INTELCHANCE_LEADERS_COMMENT"; defaultValue = """"""; };
                         class forceReport : Combo
                         {
                                 property = "ALiVE_mil_opcom_forceReport";
@@ -1075,6 +1075,8 @@ class CfgVehicles {
                                     class both      { name = "$STR_ALIVE_OPCOM_ASYM_FRIENDLY_DISABLE_BOTH";      value = "both"; };
                                 };
                         };
+                        // how long friendly forces must stay near before they take it apart (#1230)
+                        class asym_friendlyDisableMinutes : Edit { property = "ALiVE_mil_opcom_asym_friendlyDisableMinutes"; displayName = "$STR_ALIVE_OPCOM_ASYM_FRIENDLY_DISABLE_MINUTES"; tooltip = "$STR_ALIVE_OPCOM_ASYM_FRIENDLY_DISABLE_MINUTES_COMMENT"; typeName = "NUMBER"; defaultValue = "5"; ALiVE_showWhen[] = {{"asym_friendlyDisableInstallations", "is", {"proximity", "both"}}}; };
 
                         // ---- Asymmetric: installation interiors --------------------------
                         class HDR_INTERIORS : ALiVE_ModuleSubTitle { property = "ALiVE_mil_opcom_HDR_INTERIORS"; displayName = "INSURGENCY - INSTALLATION INTERIORS"; ALiVE_showWhen[] = {{"controltype", "is", "asymmetric"}}; };
@@ -1089,8 +1091,6 @@ class CfgVehicles {
                                         class Auto    { name = "$STR_ALIVE_OPCOM_INSPROPS_AUTO"; value = "AUTO"; };
                                         class Classic { name = "$STR_ALIVE_OPCOM_INSPROPS_CLASSIC"; value = "CLASSIC"; };
                                         class Modern  { name = "$STR_ALIVE_OPCOM_INSPROPS_MODERN"; value = "MODERN"; };
-                        // how long friendly forces must stay near before they take it apart (#1230)
-                        class asym_friendlyDisableMinutes : Edit { property = "ALiVE_mil_opcom_asym_friendlyDisableMinutes"; displayName = "$STR_ALIVE_OPCOM_ASYM_FRIENDLY_DISABLE_MINUTES"; tooltip = "$STR_ALIVE_OPCOM_ASYM_FRIENDLY_DISABLE_MINUTES_COMMENT"; typeName = "NUMBER"; defaultValue = "5"; ALiVE_showWhen[] = {{"asym_friendlyDisableInstallations", "is", {"proximity", "both"}}}; };
                                         class Vietnam { name = "$STR_ALIVE_OPCOM_INSPROPS_VIETNAM"; value = "VIETNAM"; };
                                         class WW2     { name = "$STR_ALIVE_OPCOM_INSPROPS_WW2"; value = "WW2"; };
                                         class ColdWar { name = "$STR_ALIVE_OPCOM_INSPROPS_COLDWAR"; value = "COLDWAR"; };

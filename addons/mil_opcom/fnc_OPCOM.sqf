@@ -354,11 +354,11 @@ switch (_operation) do {
         // UX the issue asked for without forcing "both" on mission-
         // makers upgrading.
         private _friendlyDisableMode = _logic getvariable ["asym_friendlyDisableInstallations","proximity"];
+        // how many minutes friendly forces must stay near an installation before it counts as taken apart (#1230)
+        private _friendlyDisableMinutes = parseNumber format ["%1", _logic getvariable ["asym_friendlyDisableMinutes", 5]];
 
         // Issue #355 - asymmetric progressive recruitment. Controls
         // whether insurgent recruitment unlocks heavier vehicle
-        // how many minutes friendly forces must stay near an installation before it counts as taken apart (#1230)
-        private _friendlyDisableMinutes = parseNumber format ["%1", _logic getvariable ["asym_friendlyDisableMinutes", 5]];
         // tiers as aggregate hostility rises. "off" preserves the
         // legacy infantry-only recruitment behaviour. Runtime
         // logic lives in fnc_INS_helpers.sqf's recruitment loop
@@ -628,11 +628,11 @@ switch (_operation) do {
             ["drugLabs", _drugLabs],
             ["drugSmugglers", _drugSmugglers],
             ["friendlyDisableMode", _friendlyDisableMode],
+            ["friendlyDisableMinutes", _friendlyDisableMinutes max 0],
             ["asymEscalationIntensity", _asymEscalationIntensity],
             ["asymExcludeKinds", _asymExcludeKinds],
             ["name", _customName],
             ["objectives", []],
-            ["friendlyDisableMinutes", _friendlyDisableMinutes max 0],
             ["objectivesByID", createHashMap],
             ["profileObjectiveAssignment", createHashMap],
             ["pendingorders", []]
@@ -958,6 +958,12 @@ switch (_operation) do {
             _intelChance,
             true
         ];
+        // and the chance from its HVTs and group leaders (#1229), -1 when they take the one above
+        missionnamespace setvariable [
+            format ["ALiVE_MIL_OPCOM_INTELCHANCE_LEADER_%1", [_side] call ALiVE_fnc_SideTextToObject],
+            _intelChanceLeaders,
+            true
+        ];
 
         // find synced CQB modules, wait for their init to finish, store them
         private _syncedCQBModules = (synchronizedObjects _logic) select {typeof _x == "ALiVE_mil_cqb"};
@@ -988,12 +994,6 @@ switch (_operation) do {
                 [_handler, "sectionsamount_defend", 5] call ALiVE_fnc_HashSet;
             };
             // Assault: a wave is Groups Per Wave groups (0, every free group); defence and reserve as on Invasion
-        // and the chance from its HVTs and group leaders (#1229), -1 when they take the one above
-        missionnamespace setvariable [
-            format ["ALiVE_MIL_OPCOM_INTELCHANCE_LEADER_%1", [_side] call ALiVE_fnc_SideTextToObject],
-            _intelChanceLeaders,
-            true
-        ];
             case ("assault") : {
                 [_handler, "sectionsamount_attack", [_assaultWaveGroups, 99] select (_assaultWaveGroups == 0)] call ALiVE_fnc_HashSet;
                 [_handler, "sectionsamount_reserve", 1] call ALiVE_fnc_HashSet;

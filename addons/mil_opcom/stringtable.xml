@@ -839,24 +839,6 @@
     <Portuguese>Apenas Insurgência (Assimétrico). Controla se forças IA AMIGAS (não insurgentes) podem desativar as instalações deste OPCOM insurgente (fábricas de IED, QGs de recrutamento, depósitos de armas) sem que um jogador mantenha manualmente a ação de interação. Verificado a cada 30 segundos.\n\n• Desativado: apenas jogadores podem desativá-las, via ação de manter.\n• Proximidade: desativada assim que uma única unidade IA amiga estiver a menos de 150m da instalação numa verificação. Unidades no grupo de um jogador não contam.\n• Captura: as instalações num objetivo são desativadas enquanto um OPCOM amigo defende um dos seus próprios objetivos a menos de 200m, o que acontece quando as suas forças e forças inimigas estão lá ao mesmo tempo. Um objetivo que simplesmente tomou e mantém não conta.\n• Ambos: proximidade OU captura, o que disparar primeiro.</Portuguese>
     <Russian>Только для режима «Повстанцы (асимметричный)». Управляет тем, могут ли ДРУЖЕСТВЕННЫЕ (не повстанческие) силы ИИ отключать установки этого повстанческого OPCOM (мастерские СВУ, штабы вербовки, склады оружия) без того, чтобы игрок вручную удерживал действие взаимодействия. Проверка раз в 30 секунд.\n\n• Выкл.: отключать могут только игроки, удержанием действия.\n• Близость: установка отключается, как только при проверке в пределах 150м от неё окажется хотя бы одна дружественная единица ИИ. Единицы в группе игрока не учитываются.\n• Захват: установки на объекте отключаются, пока дружественный OPCOM обороняет один из своих объектов в пределах 200м, что происходит, когда там одновременно находятся его силы и силы противника. Объект, который он просто захватил и удерживает, не учитывается.\n• Оба: близость ИЛИ захват, что сработает первым.</Russian>
 </Key>
-<!-- AI-translated; native-speaker review welcome -->
-<Key ID="STR_ALIVE_OPCOM_ASYM_FRIENDLY_DISABLE_OFF">
-    <English>Off</English>
-    <Chinese>關閉</Chinese>
-    <Chinesesimp>关闭</Chinesesimp>
-    <Spanish>Desactivado</Spanish>
-    <French>Désactivé</French>
-    <Portuguese>Desativado</Portuguese>
-    <Russian>Выкл.</Russian>
-</Key>
-<!-- AI-translated; native-speaker review welcome -->
-<Key ID="STR_ALIVE_OPCOM_ASYM_FRIENDLY_DISABLE_PROXIMITY">
-    <English>Proximity</English>
-    <Chinese>接近</Chinese>
-    <Chinesesimp>接近</Chinesesimp>
-    <Spanish>Proximidad</Spanish>
-    <French>Proximité</French>
-    <Portuguese>Proximidade</Portuguese>
 <Key ID="STR_ALIVE_OPCOM_ASYM_FRIENDLY_DISABLE_MINUTES">
     <English>Minutes Near Before Dismantling:</English>
     <Chinese>拆除前需停留的分鐘數：</Chinese>
@@ -875,6 +857,24 @@
     <Portuguese>Quantos minutos as forças aliadas têm de ficar a menos de 150 m de uma instalação antes de a desmontar. Um grupo que só está de passagem para outra tarefa deixa-a de pé. 0 = assim que se aproximam. Padrão 5.</Portuguese>
     <Russian>Сколько минут дружественные силы должны пробыть в пределах 150 м от объекта, прежде чем разобрать его. Группа, просто проходящая мимо по другому заданию, его не тронет. 0 = сразу при приближении. По умолчанию 5.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_OPCOM_ASYM_FRIENDLY_DISABLE_OFF">
+    <English>Off</English>
+    <Chinese>關閉</Chinese>
+    <Chinesesimp>关闭</Chinesesimp>
+    <Spanish>Desactivado</Spanish>
+    <French>Désactivé</French>
+    <Portuguese>Desativado</Portuguese>
+    <Russian>Выкл.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_OPCOM_ASYM_FRIENDLY_DISABLE_PROXIMITY">
+    <English>Proximity</English>
+    <Chinese>接近</Chinese>
+    <Chinesesimp>接近</Chinesesimp>
+    <Spanish>Proximidad</Spanish>
+    <French>Proximité</French>
+    <Portuguese>Proximidade</Portuguese>
     <Russian>Близость</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
