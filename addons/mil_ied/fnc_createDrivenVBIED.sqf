@@ -8,15 +8,16 @@ Description:
 A car bomb driven at a player: a car of the bomber faction is made on a road
 near the insurgents who sent it, at least Car Bomb Start Distance (default
 300 m) from its target and from every player, and a driver takes it after him. It goes off when it
-gets within 15 m of him, when the driver is killed, when the car is wrecked, or
-when something explodes under it. Shooting the car body does not set it off;
-killing the driver does.
+gets within 15 m of him, when the car is wrecked, or when something explodes
+under it. Killing the driver (or the driver getting out) sets it off only with a
+player within 40 m; with nobody near, its charges are taken off. Shooting the car
+body does not set it off.
 
 A car that hasn't moved for 20 s is given its order again. One still stuck at
-40 s goes off if its target is within 100 m; otherwise it's moved to another
+40 s goes off if a player is within 40 m; otherwise it's moved to another
 road when no player is within 1 km of it, and left to try again if one is.
 After 5 minutes without getting there it goes off if its target is within
-100 m, and is removed otherwise. Whatever happens, the driver doesn't outlive
+40 m, and is removed otherwise. Whatever happens, the driver doesn't outlive
 it, so the player can be sent another.
 
 Parameters:
@@ -170,7 +171,8 @@ if (_debug) then {
         // stuck: a nudge 30 m on towards the target at 20 s, then at 40 s moved to another road where nobody's near
         if (time - _movedAt > 20 && {alive _driver}) then {
             if (time - _movedAt > 40) then {
-                if (_near) exitWith { _how = "stuck" };
+                // stuck with a player close by goes off; stuck further out keeps trying (#1217)
+                if (([getPos _car, 40] call ALiVE_fnc_anyPlayersInRange) > 0) exitWith { _how = "stuck" };
                 if (([getPos _car, 1000] call ALiVE_fnc_anyPlayersInRange) == 0) then {
                     private _to = [getPos _car, 300 max (_minDist + 100)] call _fnc_freeRoad;
                     if (_to isNotEqualTo []) then { _car setPos _to; _lastPos = getPos _car; };
@@ -191,6 +193,13 @@ if (_debug) then {
         if ((_car distance (vehicle _victim)) < 15) exitWith { _how = "reached"; true };
         time > _end
     };
+    // A driver shot or out of the car sets it off only with a player within 40 m: one dropped by a long shot, or that
+    // got out on the way, went off hundreds of metres from anyone (#1217). Further out its charges are taken off and
+    // the car is left as it is. "reached", "stuck" and a destroyed car go off as before.
+    if (_how == "driver" && {([getPos _car, 40] call ALiVE_fnc_anyPlayersInRange) == 0}) then {
+        _how = "driver, nobody near";
+        { if (typeOf _x == "ALIVE_DemoCharge_Remote_Ammo") then { deleteVehicle _x } } forEach attachedObjects _car;
+    };
     switch (_how) do {
         case "reached";
         case "stuck";
@@ -198,9 +207,10 @@ if (_debug) then {
         case "destroyed": {
             [_car] call _fnc_blast;
         };
+        case "driver, nobody near": {};
         default {
-            // out of time, or its target died: goes off only if he's close, otherwise it's taken away
-            if (alive _victim && {(_car distance (vehicle _victim)) < 100}) then {
+            // out of time, or its target died: goes off only if he is within 40 m (#1217), otherwise it is taken away
+            if (alive _victim && {(_car distance (vehicle _victim)) < 40}) then {
                 [_car] call _fnc_blast;
             } else {
                 { deleteVehicle _x } forEach (attachedObjects _car);
