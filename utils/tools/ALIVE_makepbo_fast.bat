@@ -1,9 +1,9 @@
 @echo off
 rem set exe=echo
-set exe=MakePBO -A -P -N -U -X=thumbs.db,*.h,*.dep,*.bak,*.png,*.log,*.pew 
+set exe=MakePBO -A -P -N -U -X=thumbs.db,*.h,*.dep,*.bak,*.png,*.log,*.pew,README.txt,NOTES.txt,notes.txt,TODO.txt,todo.txt,TACOM_FSM_KNOWLEDGE.md,Cfg3rdPartyObjectiveObjects.md,CIV_CLUSTER_GENERATION.txt,Map_Analysis_Generation_Notes.txt,Cluster_Generation_Notes.txt,new_3.txt,function_list.txt,ALiVE_GM_Classnames.txt,GM-Unit-Classnames.txt 
 set source=P:\x\alive\addons
 
-set exeuncommpressed=MakePBO.exe -A -N -P -X=thumbs.db,*.h,*.dep,*.bak,*.png,*.log,*.pew
+set exeuncommpressed=MakePBO.exe -A -N -P -X=thumbs.db,*.h,*.dep,*.bak,*.png,*.log,*.pew,README.txt,NOTES.txt,notes.txt,TODO.txt,todo.txt,TACOM_FSM_KNOWLEDGE.md,Cfg3rdPartyObjectiveObjects.md,CIV_CLUSTER_GENERATION.txt,Map_Analysis_Generation_Notes.txt,Cluster_Generation_Notes.txt,new_3.txt,function_list.txt,ALiVE_GM_Classnames.txt,GM-Unit-Classnames.txt
 
 rem ********************
 rem find the arma3 path
