@@ -396,17 +396,45 @@
 <Key ID="STR_ALIVE_OPCOM_PREP_CHOICE_COMMENT">
     <English>Needs Preparation Tasks and Tasks Only Against Known Enemy. When the players' reconnaissance has reported, they choose from the OPCOM Orders menu (it needs the C2ISTAR item): take the targets themselves, with further preparation tasks against any vehicles and emplacements, or hand them to the commander, which sends its own units against up to four of the targets still alive that its units can reach, while the players stay in overwatch. The assault waits up to 5 minutes for those units. Nothing found, nothing asked. No answer by the Preparation Timeout counts as handing over. With Military AI Commander Artillery present, the commander may also call fire on the targets.</English>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_OPCOM_PREP_PLAYER_TIMING">
     <English>Players Can Call the Timing</English>
+    <Chinese>玩家可決定時機</Chinese>
+    <Chinesesimp>玩家可决定时机</Chinesesimp>
+    <Spanish>Los jugadores deciden el momento</Spanish>
+    <French>Les joueurs décident du moment</French>
+    <Portuguese>Os jogadores decidem o momento</Portuguese>
+    <Russian>Игроки решают, когда начинать</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_OPCOM_PREP_PLAYER_TIMING_COMMENT">
     <English>Needs Preparation Tasks. While preparations are under way, players on this side get two entries in the OPCOM Orders menu (it needs the C2ISTAR item): Finish Preparations Now, which sends the assault in at once and cancels what is still open, and Ask for More Time, which moves the Preparation Timeout on by More Time minutes, up to twice for each objective.</English>
+    <Chinese>需要「準備任務」。準備進行期間，此陣營的玩家會在 OPCOM 命令選單中看到兩個項目（需要 C2ISTAR 物品）：Finish Preparations Now 會立刻發起突擊並取消仍未完成的任務；Ask for More Time 會把準備時限延後「更多時間」設定的分鐘數，每個目標最多兩次。</Chinese>
+    <Chinesesimp>需要“准备任务”。准备进行期间，此阵营的玩家会在 OPCOM 命令菜单中看到两个选项（需要 C2ISTAR 物品）：Finish Preparations Now 会立刻发起突击并取消仍未完成的任务；Ask for More Time 会把准备时限延后“更多时间”设定的分钟数，每个目标最多两次。</Chinesesimp>
+    <Spanish>Requiere Tareas de preparación. Mientras haya preparativos en curso, los jugadores de este bando tienen dos entradas en el menú de órdenes OPCOM (requiere el objeto C2ISTAR): Finish Preparations Now lanza el asalto de inmediato y cancela lo que siga abierto, y Ask for More Time retrasa el límite de preparación los minutos de Más tiempo, hasta dos veces por objetivo.</Spanish>
+    <French>Nécessite les tâches de préparation. Pendant les préparatifs, les joueurs de ce camp ont deux entrées dans le menu des ordres OPCOM (il faut l'objet C2ISTAR) : Finish Preparations Now lance l'assaut aussitôt et annule ce qui reste ouvert, et Ask for More Time repousse le délai de préparation du nombre de minutes de Plus de temps, jusqu'à deux fois par objectif.</French>
+    <Portuguese>Requer Tarefas de preparação. Enquanto os preparativos decorrem, os jogadores deste lado têm duas entradas no menu de ordens OPCOM (requer o item C2ISTAR): Finish Preparations Now lança o assalto de imediato e cancela o que ainda estiver aberto, e Ask for More Time adia o prazo de preparação pelos minutos de Mais tempo, até duas vezes por objetivo.</Portuguese>
+    <Russian>Требует задач подготовки. Пока идёт подготовка, у игроков этой стороны в меню приказов OPCOM есть два пункта (нужен предмет C2ISTAR): Finish Preparations Now сразу начинает штурм и отменяет незавершённое, а Ask for More Time сдвигает срок подготовки на минуты из «Доп. время», не более двух раз для каждой цели.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_OPCOM_PREP_MORE_TIME">
     <English>More Time (min)</English>
+    <Chinese>更多時間（分鐘）</Chinese>
+    <Chinesesimp>更多时间（分钟）</Chinesesimp>
+    <Spanish>Más tiempo (min)</Spanish>
+    <French>Plus de temps (min)</French>
+    <Portuguese>Mais tempo (min)</Portuguese>
+    <Russian>Доп. время (мин)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_OPCOM_PREP_MORE_TIME_COMMENT">
     <English>Minutes added each time players ask for more time. Default 10.</English>
+    <Chinese>玩家每次要求更多時間時增加的分鐘數。預設 10。</Chinese>
+    <Chinesesimp>玩家每次请求更多时间时增加的分钟数。默认 10。</Chinesesimp>
+    <Spanish>Minutos que se añaden cada vez que los jugadores piden más tiempo. Por defecto 10.</Spanish>
+    <French>Minutes ajoutées chaque fois que les joueurs demandent plus de temps. 10 par défaut.</French>
+    <Portuguese>Minutos adicionados sempre que os jogadores pedem mais tempo. Predefinição 10.</Portuguese>
+    <Russian>Сколько минут добавляется каждый раз, когда игроки просят больше времени. По умолчанию 10.</Russian>
 </Key>
 <Key ID="STR_ALIVE_OPCOM_ASSAULT_WAVE_MINS">
     <English>Wave Interval (min)</English>

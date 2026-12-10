@@ -2122,6 +2122,7 @@
 <Key ID="STR_ALIVE_C2ISTAR_RECON_OPS_COMMENT">
     <English>How many observation posts a Recon task gives. 2 (the default) puts both on the players' side of the objective. 4 puts them all round it, so the team works its way round and sees it from every side, as a close target recce would. The OPs can be manned in any order, for the Recon OP Hold Time at each.</English>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_C2ISTAR_ASSAULT_WAITS">
     <English>Assault Waits For The Commander</English>
     <Chinese>突擊等待指揮官</Chinese>
@@ -2131,6 +2132,7 @@
     <Portuguese>O assalto espera pelo comandante</Portuguese>
     <Russian>Штурм ждёт командира</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_C2ISTAR_ASSAULT_WAITS_COMMENT">
     <English>Yes: the automatic Military Objective Assault task is only given for an objective your side's AI Commander has ordered taken, which it does once its own recon there is done. Until then players get other automatic tasks instead. Tasks players ask for from the tablet are not held. No (the default) gives the task straight away, as before.</English>
     <Chinese>是：自動「軍事目標突擊」任務只會針對己方AI指揮官已下令奪取的目標發出，指揮官會在自己的偵察完成後下令。在此之前，玩家會收到其他自動任務。玩家從平板電腦要求的任務不受影響。否（預設）會像以前一樣立即發出該任務。</Chinese>
