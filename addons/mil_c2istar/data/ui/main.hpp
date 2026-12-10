@@ -176,6 +176,21 @@ class C2Tablet
             colorFocused[] = {1,1,1,1};
         };
 
+        class C2Tablet_taskingCurrentTaskListDeclineButton : C2Tablet_RscButton
+        {
+            idc = 70057; // the third slot of the row, beside Delete Task (#1233)
+            text = "$STR_ALIVE_C2ISTAR_UI_DECLINE_TASK";
+            style = 0x02;
+            x = 0.584203 * GUI_GRID_WAbs + GUI_GRID_X;
+            y = 0.5480 * GUI_GRID_HAbs + GUI_GRID_Y;
+            w = 0.1525 * GUI_GRID_WAbs;
+            h = 0.028 * GUI_GRID_HAbs;
+            sizeEx = 0.5 * GUI_GRID_H;
+            colorBackground[] = {1,1,1,0.07};
+            colorBackgroundFocused[] = {1,1,1,0.14};
+            colorFocused[] = {1,1,1,1};
+        };
+
         class C2Tablet_taskPlayerList : C2Tablet_RscGUIListBox
         {
             idc = 70011;

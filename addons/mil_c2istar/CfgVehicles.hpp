@@ -523,6 +523,19 @@ class CfgVehicles {
                                     class Picked { name = "Only the picked task types"; value = "picked"; };
                             };
                     };
+                    // a player takes themself off a task from the tablet; the last one off cancels it (arismagicgr, #1233)
+                    class taskDecline : Combo
+                    {
+                            property = "ALiVE_MIL_C2ISTAR_taskDecline";
+                            displayName = "$STR_ALIVE_C2_TASKDECLINE";
+                            tooltip = "$STR_ALIVE_C2_TASKDECLINE_COMMENT";
+                            defaultValue = """true""";
+                            class Values
+                            {
+                                    class Yes { name = "Yes"; value = "true"; };
+                                    class No  { name = "No";  value = "false"; };
+                            };
+                    };
 
                     // ---- Civic state: the switch first, its multipliers under it -----
                     class HDR_CIVIC_STATE : ALiVE_ModuleSubTitle { property = "ALiVE_mil_c2istar_HDR_CIVIC_STATE"; displayName = "CIVIC STATE (HEARTS & MINDS)"; };

@@ -3215,6 +3215,15 @@
     <Portuguese>Gerar uma tarefa</Portuguese>
     <Russian>Создать задачу автоматически</Russian>
 </Key>
+<Key ID="STR_ALIVE_C2ISTAR_UI_DECLINE_TASK">
+    <English>Decline Task</English>
+</Key>
+<Key ID="STR_ALIVE_C2_TASKDECLINE">
+    <English>Players Can Decline Tasks</English>
+</Key>
+<Key ID="STR_ALIVE_C2_TASKDECLINE_COMMENT">
+    <English>Yes: the tablet's task page has a Decline Task button that takes the player off the selected task. When the last player on a task declines it, the task is cancelled.</English>
+</Key>
 <Key ID="STR_ALIVE_C2ISTAR_UI_DELETE_TASK">
     <English>Delete Task</English>
     <Chinesesimp>删除任务</Chinesesimp>

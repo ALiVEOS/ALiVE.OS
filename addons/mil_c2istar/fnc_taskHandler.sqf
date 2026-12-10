@@ -283,7 +283,7 @@ switch (_operation) do {
     case "listen": {
         private["_listenerID"];
 
-        _listenerID = [ALIVE_eventLog, "addListener",[_logic, ["TASKS_UPDATE","TASK_CREATE","TASK_UPDATE","TASK_DELETE","TASKS_SYNC","TASK_GENERATE","TASKS_AUTO_GENERATE"]]] call ALIVE_fnc_eventLog;
+        _listenerID = [ALIVE_eventLog, "addListener",[_logic, ["TASKS_UPDATE","TASK_CREATE","TASK_UPDATE","TASK_DELETE","TASK_DECLINE","TASKS_SYNC","TASK_GENERATE","TASKS_AUTO_GENERATE"]]] call ALIVE_fnc_eventLog;
         [_logic,"listenerID",_listenerID] call ALIVE_fnc_hashSet;
     };
     case "handleEvent": {
@@ -402,6 +402,40 @@ switch (_operation) do {
 		} forEach _tasks;
 
     };
+    // A player declines a task from the tablet (#1233): they come off it and its steps, and their map loses it. The last
+    // player on it declining cancels it, as Delete Task does. [taskID, player UID, side]
+    case "TASK_DECLINE": {
+        _args params [["_taskID", ""], ["_uid", ""], ["_side", ""]];
+        if !(missionNamespace getVariable ["ALiVE_c2istar_taskDecline", true]) exitWith {};
+        private _task = [_logic, "getTask", _taskID] call MAINCLASS;
+        if (isNil "_task" || {!(_task isEqualType [])}) exitWith {};
+        private _off = {
+            params ["_t"];
+            (_t select 7) params [["_uids", []], ["_names", []]];
+            private _i = _uids find _uid;
+            if (_i < 0) exitWith { false };
+            _uids = +_uids; _names = +_names;
+            _uids deleteAt _i;
+            if (_i < count _names) then { _names deleteAt _i };
+            _t set [7, [_uids, _names]];
+            true
+        };
+        private _new = +_task;
+        if !([_new] call _off) exitWith {};
+        ["C2ISTAR - %1 declined task %2 (%3); %4 left on it", _uid, _taskID, _task select 5, count ((_new select 7) select 0)] call ALiVE_fnc_dump;
+        if (((_new select 7) select 0) isEqualTo []) exitWith { [_logic, "TASK_DELETE", [_taskID, _uid, _side]] call MAINCLASS };
+        private _children = [];
+        [[_logic, "getTasks"] call MAINCLASS, { if ((_value select 11) == _taskID) then { _children pushBack +_value } }] call CBA_fnc_hashEachPair;
+        [_logic, "updateTask", _new] call MAINCLASS;
+        [_logic, "updateTaskState", _new] call MAINCLASS;
+        {
+            if ([_x] call _off) then {
+                [_logic, "updateTask", _x] call MAINCLASS;
+                [_logic, "updateTaskState", _x] call MAINCLASS;
+            };
+        } forEach _children;
+    };
+
     case "TASK_DELETE": {
         private _debug = [_logic, "debug", false] call ALIVE_fnc_hashGet;
         private _eventData = _args;
