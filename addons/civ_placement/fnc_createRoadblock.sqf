@@ -479,7 +479,11 @@ for "_j" from 1 to (count _roadpoints) do {
         if (isNil "_guns") then {
             _guns = (("getNumber (_x >> 'scope') >= 2 && {configName _x isKindOf 'StaticWeapon'} && {isClass (_x >> 'Turrets' >> 'MainTurret')} && {getArray (_x >> 'Turrets' >> 'MainTurret' >> 'magazines') isNotEqualTo []} && {((toLower configName _x) find 'invisibletarget') < 0}
                 && {getNumber (_x >> 'isUav') != 1} && {getNumber (_x >> 'artilleryScanner') != 1}" configClasses (configFile >> "CfgVehicles"))
-                select { getText (_x >> "faction") == _fac }) apply { configName _x };
+                select { getText (_x >> "faction") == _fac }
+                // an anti-aircraft launcher (every round it has locks on air only) stands at a checkpoint with
+                // nothing to aim at, and its crew fired it off at nothing (#1220)
+                select { (getArray (_x >> "Turrets" >> "MainTurret" >> "magazines") findIf {
+                    getNumber (configFile >> "CfgAmmo" >> getText (configFile >> "CfgMagazines" >> _x >> "ammo") >> "airLock") < 2 }) >= 0 }) apply { configName _x };
             ALiVE_roadblockGuns set [_fac, _guns];
         };
         ["CMP createRoadblock [%1] - the faction's own static weapons: %2", _fac, _guns] call ALiVE_fnc_dump;
