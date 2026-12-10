@@ -522,6 +522,10 @@ switch(_operation) do {
     case "smallObjectiveGroups": {
         _result = [_logic,_operation,_args,""] call ALIVE_fnc_OOsimpleOperation;
     };
+    // Groups by Objective Size (#1218): true shares the groups out by objective size; false, the default, evenly
+    case "groupsByObjectiveSize": {
+        _result = [_logic,_operation,_args,false] call ALIVE_fnc_OOsimpleOperation;
+    };
     // Camp Distance from Objectives (#1194), metres. Blank, the default, keeps the random camps spacing from military objectives
     case "campObjectiveDistance": {
         _result = [_logic,_operation,_args,""] call ALIVE_fnc_OOsimpleOperation;
@@ -2732,6 +2736,24 @@ switch(_operation) do {
             if (_smallTyped != "") then { _smallCap = (round parseNumber _smallTyped) max 0 };
             private _shareOf = [];
             for "_i" from 0 to _clusterCount - 1 do { _shareOf pushBack (_groupPerCluster + ([0, 1] select (_i < _groupsLeftOver))) };
+            // Groups by Objective Size (#1218): shared out by each objective's size instead of evenly, so a town takes more
+            // groups than a hamlet. Every objective keeps one where there are enough to go round. Off, the default, shares evenly
+            private _bySize = (format ["%1", [_logic, "groupsByObjectiveSize"] call MAINCLASS]) == "true";
+            if (_bySize && {_clusterCount > 1}) then {
+                private _total = 0; { _total = _total + _x } forEach _shareOf;
+                private _sizes = _clusters apply { ([_x, "size", 100] call ALiVE_fnc_hashGet) max 50 };
+                private _sum = 0; { _sum = _sum + _x } forEach _sizes;
+                private _floor = [0, 1] select (_total >= _clusterCount);
+                private _exact = _sizes apply { (_total - _floor * _clusterCount) * _x / _sum };
+                _shareOf = _exact apply { _floor + floor _x };
+                // what rounding down left over goes to the objectives that lost most to it
+                private _left = _total; { _left = _left - _x } forEach _shareOf;
+                private _order = []; { _order pushBack [_x - floor _x, _forEachIndex] } forEach _exact;
+                _order sort false;
+                for "_k" from 0 to _left - 1 do { private _j = (_order select _k) select 1; _shareOf set [_j, (_shareOf select _j) + 1] };
+                ["MP %1 - Groups by objective size: %2 objectives of %3 m, holding %4 groups", _faction, _clusterCount,
+                    _clusters apply { round ([_x, "size", 100] call ALiVE_fnc_hashGet) }, _shareOf] call ALiVE_fnc_dump;
+            };
             if (_smallCap >= 0) then {
                 private _small = _clusters apply { [_x, "smallObjective", false] call ALiVE_fnc_hashGet };
                 private _others = [];
@@ -2766,7 +2788,7 @@ switch(_operation) do {
             };
             if (_clusterCount > 1 && {_groupCount > _clusterCount}) then {
                 private _dealt = [];
-                if (_smallCap < 0) then {
+                if (_smallCap < 0 && {!_bySize}) then {
                     for "_c" from 0 to _clusterCount - 1 do {
                         for "_i" from _c to _groupCount - 1 step _clusterCount do { _dealt pushBack _i };
                     };

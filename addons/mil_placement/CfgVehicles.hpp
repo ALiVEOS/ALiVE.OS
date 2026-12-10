@@ -401,6 +401,8 @@ class CfgVehicles {
                         // how far random camps stay from military and civilian objectives (#1194); blank = the random camps spacing, from military objectives only
                         class campObjectiveDistance : Edit { property = "ALiVE_mil_placement_campObjectiveDistance"; displayName = "$STR_ALIVE_MP_CAMP_OBJECTIVE_DISTANCE"; tooltip = "$STR_ALIVE_MP_CAMP_OBJECTIVE_DISTANCE_COMMENT"; defaultValue = """"""; ALiVE_showWhenAny[] = {{"randomcamps", ">", 0}}; };
                         class smallObjectiveGroups : Edit { property = "ALiVE_mil_placement_smallObjectiveGroups"; displayName = "$STR_ALIVE_MP_SMALL_OBJECTIVE_GROUPS"; tooltip = "$STR_ALIVE_MP_SMALL_OBJECTIVE_GROUPS_COMMENT"; defaultValue = """"""; };
+                        // groups shared out by objective size instead of evenly (#1218)
+                        class groupsByObjectiveSize : Combo { property = "ALiVE_mil_placement_groupsByObjectiveSize"; displayName = "$STR_ALIVE_MP_GROUPS_BY_SIZE"; tooltip = "$STR_ALIVE_MP_GROUPS_BY_SIZE_COMMENT"; defaultValue = """false"""; class Values { class No{name="No";value=false;default=1;}; class Yes{name="Yes";value=true;}; }; };
 
                         // ---- Custom support classes --------------------------------------
                         class HDR_CUSTOM : ALiVE_ModuleSubTitle { property = "ALiVE_mil_placement_HDR_CUSTOM"; displayName = "CUSTOM SUPPORT CLASSES"; };

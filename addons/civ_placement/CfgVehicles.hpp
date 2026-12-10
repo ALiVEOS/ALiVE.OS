@@ -191,6 +191,8 @@ class CfgVehicles {
                         class customMechanisedCount : Edit { property = "ALiVE_civ_placement_customMechanisedCount"; displayName = "$STR_ALIVE_CP_CUSTOM_MECHANISED_COUNT"; tooltip = "$STR_ALIVE_CP_CUSTOM_MECHANISED_COUNT_COMMENT"; defaultValue = """"""; };
                         class customArmourCount : Edit { property = "ALiVE_civ_placement_customArmourCount"; displayName = "$STR_ALIVE_CP_CUSTOM_ARMOUR_COUNT"; tooltip = "$STR_ALIVE_CP_CUSTOM_ARMOUR_COUNT_COMMENT"; defaultValue = """"""; };
                         class customSpecOpsCount : Edit { property = "ALiVE_civ_placement_customSpecOpsCount"; displayName = "$STR_ALIVE_CP_CUSTOM_SPECOPS_COUNT"; tooltip = "$STR_ALIVE_CP_CUSTOM_SPECOPS_COUNT_COMMENT"; defaultValue = """"""; };
+                        // groups shared out by objective size instead of evenly (#1218)
+                        class groupsByObjectiveSize : Combo { property = "ALiVE_civ_placement_groupsByObjectiveSize"; displayName = "$STR_ALIVE_MP_GROUPS_BY_SIZE"; tooltip = "$STR_ALIVE_MP_GROUPS_BY_SIZE_COMMENT"; defaultValue = """false"""; ALiVE_showWhen[] = {{"withPlacement", "not", "false"}}; class Values { class No{name="No";value=false;default=1;}; class Yes{name="Yes";value=true;}; }; };
 
                         // ---- Anti-air ----------------------------------------------------
                         class HDR_ANTIAIR : ALiVE_ModuleSubTitle { property = "ALiVE_civ_placement_HDR_ANTIAIR"; displayName = "$STR_ALIVE_MP_HDR_ANTIAIR"; ALiVE_showWhen[] = {{"withPlacement", "not", "false"}}; };

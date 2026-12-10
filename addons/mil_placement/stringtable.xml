@@ -1196,6 +1196,24 @@
 <Key ID="STR_ALIVE_MP_CAMP_OBJECTIVE_DISTANCE_COMMENT">
     <English>How close a random camp may be to a military or civilian objective, in metres, for example 800. Random Camps then only sets how far apart the camps are from each other. Leave it empty (the default) and camps keep the Random Camps distance from military objectives only, as before.</English>
 </Key>
+<Key ID="STR_ALIVE_MP_GROUPS_BY_SIZE">
+    <English>Groups by Objective Size:</English>
+    <Chinese>依目標大小分配群組：</Chinese>
+    <Chinesesimp>按目标大小分配群组：</Chinesesimp>
+    <Spanish>Grupos según el tamaño del objetivo:</Spanish>
+    <French>Groupes selon la taille de l'objectif :</French>
+    <Portuguese>Grupos conforme o tamanho do objetivo:</Portuguese>
+    <Russian>Группы по размеру объекта:</Russian>
+</Key>
+<Key ID="STR_ALIVE_MP_GROUPS_BY_SIZE_COMMENT">
+    <English>Yes: bigger objectives get more of this module's groups, in proportion to their size, so a town holds more than a hamlet. Every objective still gets at least one group when there are enough to go round. No (the default): the groups are shared out evenly.</English>
+    <Chinese>是：較大的目標按其大小獲得更多本模組的群組，因此城鎮比小村莊駐守更多。群組足夠時，每個目標仍至少有一個群組。否（預設）：群組平均分配。</Chinese>
+    <Chinesesimp>是：较大的目标按其大小获得更多本模块的群组，因此城镇比小村庄驻守更多。群组足够时，每个目标仍至少有一个群组。否（默认）：群组平均分配。</Chinesesimp>
+    <Spanish>Sí: los objetivos más grandes reciben más grupos de este módulo, en proporción a su tamaño, así que una ciudad tiene más que una aldea. Cada objetivo sigue recibiendo al menos un grupo si hay suficientes. No (por defecto): los grupos se reparten por igual.</Spanish>
+    <French>Oui : les objectifs plus grands reçoivent plus de groupes de ce module, en proportion de leur taille, donc une ville en a plus qu'un hameau. Chaque objectif garde au moins un groupe s'il y en a assez. Non (par défaut) : les groupes sont répartis également.</French>
+    <Portuguese>Sim: objetivos maiores recebem mais grupos deste módulo, em proporção ao seu tamanho, então uma cidade tem mais do que um vilarejo. Cada objetivo ainda recebe pelo menos um grupo quando há o suficiente. Não (padrão): os grupos são divididos igualmente.</Portuguese>
+    <Russian>Да: крупные объекты получают больше групп этого модуля, пропорционально размеру, так что в городе их больше, чем в деревне. Каждый объект всё равно получает хотя бы одну группу, если групп хватает. Нет (по умолчанию): группы делятся поровну.</Russian>
+</Key>
 <Key ID="STR_ALIVE_MP_SMALL_OBJECTIVE_GROUPS">
     <English>Groups at Camps and Fieldworks:</English>
     <Chinese>營地與野戰工事的群組數：</Chinese>

@@ -276,6 +276,10 @@ switch(_operation) do {
     // Return the Readiness Level
     // Readiness and reserves (#1155): a setting left blank or at Default takes the value the synced AI Commander
     // sets for placement areas (ALIVE_fnc_OPCOMPlacementDefault), else the built-in default as before
+    // Groups by Objective Size (#1218): true shares the groups out by objective size; false, the default, evenly
+    case "groupsByObjectiveSize": {
+        _result = [_logic,_operation,_args,false] call ALIVE_fnc_OOsimpleOperation;
+    };
     case "readinessLevel": {
         _result = [_logic,_operation,_args,""] call ALIVE_fnc_OOsimpleOperation; if ((format ["%1", _result]) == "") then { _result = if (isNil "ALIVE_fnc_OPCOMPlacementDefault") then { DEFAULT_READINESS_LEVEL } else { [_logic, "readinessLevel", DEFAULT_READINESS_LEVEL] call ALIVE_fnc_OPCOMPlacementDefault } };
         // typed as a percentage since 19 Oct 2026; 1 or less is a fraction, as the old dropdown stored it
@@ -1591,6 +1595,26 @@ switch(_operation) do {
             // Groups that don't divide evenly go one each to the first objectives. Left out, they
             // were never placed, and they're the end of the list: spec ops, then air.
             private _groupsLeftOver = if (_clusterCount > 0) then { _groupCount - (_groupPerCluster * _clusterCount) } else { 0 };
+            private _shareOf = [];
+            for "_i" from 0 to _clusterCount - 1 do { _shareOf pushBack (_groupPerCluster + ([0, 1] select (_i < _groupsLeftOver))) };
+            // Groups by Objective Size (#1218): shared out by each objective's size instead of evenly, so a town takes more
+            // groups than a hamlet. Every objective keeps one where there are enough to go round. Off, the default, shares evenly
+            private _bySize = (format ["%1", [_logic, "groupsByObjectiveSize"] call MAINCLASS]) == "true";
+            if (_bySize && {_clusterCount > 1}) then {
+                private _total = 0; { _total = _total + _x } forEach _shareOf;
+                private _sizes = _clusters apply { ([_x, "size", 100] call ALiVE_fnc_hashGet) max 50 };
+                private _sum = 0; { _sum = _sum + _x } forEach _sizes;
+                private _floor = [0, 1] select (_total >= _clusterCount);
+                private _exact = _sizes apply { (_total - _floor * _clusterCount) * _x / _sum };
+                _shareOf = _exact apply { _floor + floor _x };
+                // what rounding down left over goes to the objectives that lost most to it
+                private _left = _total; { _left = _left - _x } forEach _shareOf;
+                private _order = []; { _order pushBack [_x - floor _x, _forEachIndex] } forEach _exact;
+                _order sort false;
+                for "_k" from 0 to _left - 1 do { private _j = (_order select _k) select 1; _shareOf set [_j, (_shareOf select _j) + 1] };
+                ["CP %1 - Groups by objective size: %2 objectives of %3 m, holding %4 groups", _faction, _clusterCount,
+                    _clusters apply { round ([_x, "size", 100] call ALiVE_fnc_hashGet) }, _shareOf] call ALiVE_fnc_dump;
+            };
             // Each objective takes the next run of the list, and the list is vehicles, then infantry, then the rest, so the
             // first objectives got every vehicle group and the rest infantry only (A. Ares on Discord, 27 Oct). Dealt instead as
             // cards round a table: objective 1 takes groups 1, N+1, 2N+1..., objective 2 takes 2, N+2..., the same number
@@ -1606,8 +1630,21 @@ switch(_operation) do {
             };
             if (_clusterCount > 1 && {_groupCount > _clusterCount}) then {
                 private _dealt = [];
-                for "_c" from 0 to _clusterCount - 1 do {
-                    for "_i" from _c to _groupCount - 1 step _clusterCount do { _dealt pushBack _i };
+                if (!_bySize) then {
+                    for "_c" from 0 to _clusterCount - 1 do {
+                        for "_i" from _c to _groupCount - 1 step _clusterCount do { _dealt pushBack _i };
+                    };
+                } else {
+                    // the same round of the table, passing over an objective once it holds its share (#1218)
+                    private _hands = _shareOf apply { [] };
+                    private _c = -1;
+                    for "_i" from 0 to _groupCount - 1 do {
+                        private _turns = 0;
+                        _c = (_c + 1) mod _clusterCount;
+                        while { _turns < _clusterCount && {count (_hands select _c) >= (_shareOf select _c)} } do { _c = (_c + 1) mod _clusterCount; _turns = _turns + 1 };
+                        if (_turns < _clusterCount) then { (_hands select _c) pushBack _i };
+                    };
+                    { _dealt append _x } forEach _hands;
                 };
                 _groups = _dealt apply { _groups select _x };
                 _groupKinds = _dealt apply { _groupKinds select _x };
@@ -2068,8 +2105,8 @@ switch(_operation) do {
                         };
                     };
 
-                    if(_groupPerCluster > 0) then {
-                        private _groupsHere = _groupPerCluster + ([0, 1] select (_forEachIndex < _groupsLeftOver));
+                    if(_groupPerCluster > 0 || {_bySize}) then {
+                        private _groupsHere = (_shareOf select _forEachIndex) min (_groupCount - _totalCount);
                         for "_i" from 0 to _groupsHere -1 do {
                             _group = _groups select _totalCount;
                             private _isVehicle = (_groupKinds select _totalCount) == "vehicle";
