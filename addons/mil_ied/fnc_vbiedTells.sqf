@@ -17,7 +17,7 @@ module's VEHICLE-BORNE IED settings. Server only.
   IED Detection Alert is set (as text when that is None). ACE's mine detectors find the charge
   under the car on their own.
 
-The load goes when the car is deleted or wrecked; the beeping and the detector warning stop once the
+The load goes with the charge, and the charge with the car when it is deleted; the beeping and the detector warning stop once the
 charge has gone off or been removed.
 
 Parameters:
@@ -100,11 +100,30 @@ if (_low && {!_bike}) then {
     _car setVariable ["ALiVE_vbiedLow", [_mass, _com], true];
 };
 
-if (_props isNotEqualTo [] && {!(_car getVariable ["ALiVE_vbiedDeletedEH", false])}) then {
+// The load and the charge go together, so what is under a car is always a live bomb that can be disarmed,
+// or nothing (#1214). A charge disarmed, cleared away with the town's IEDs or blown left the load under a
+// car that was no longer a bomb: a satchel in plain sight that nothing could set off or disarm. And a car
+// deleted when it despawned left its charge lying on the ground where the next one parked over it.
+if (!(_car getVariable ["ALiVE_vbiedDeletedEH", false])) then {
     _car setVariable ["ALiVE_vbiedDeletedEH", true];
     _car addEventHandler ["Deleted", {
         params ["_car"];
         { deleteVehicle _x } forEach (_car getVariable ["ALiVE_vbiedLoad", []]);
+        private _c = _car getVariable ["ALiVE_vbiedCharge", objNull];
+        if (!isNull _c) then { deleteVehicle _c };
+    }];
+};
+_car setVariable ["ALiVE_vbiedCharge", _charge];
+if (!isNull _charge) then {
+    _charge setVariable ["ALiVE_vbiedCar", _car];
+    _charge addEventHandler ["Deleted", {
+        params ["_charge"];
+        private _car = _charge getVariable ["ALiVE_vbiedCar", objNull];
+        if (isNull _car) exitWith {};
+        { deleteVehicle _x } forEach (_car getVariable ["ALiVE_vbiedLoad", []]);
+        _car setVariable ["ALiVE_vbiedLoad", []];
+        _car setVariable ["ALiVE_vbiedCharge", objNull];
+        _car setVariable [QUOTE(ADDON(VBIED)), false];
     }];
 };
 
