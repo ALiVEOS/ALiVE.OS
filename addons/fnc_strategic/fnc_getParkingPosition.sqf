@@ -66,10 +66,17 @@ _road_seg_list_raw = _nearRoads;
 _road_seg_list_filtered = _road_seg_list_raw select {
  _x isNotEqualTo [] && { !((getRoadInfo _x) select 2) && { !((getRoadInfo _x) select 8) }}
 };
-_road_seg_list = _road_seg_list_filtered select { 
-	count (roadsConnectedTo _x) == 2 && { count (_x nearroads 15) < 2 && { ((nearestBuilding _x) distance2D _x) > 10 && { ((getRoadInfo _x) select 6) distance2D ((getRoadInfo _x) select 7) > 5 }}}
-};
-_road_seg_list = _road_seg_list call BIS_fnc_arrayShuffle;
+// The cheap tests on every piece, then the costly ones (another road within 15 m, a building within 10 m) only
+// until the three that are used are found, in shuffled order. Run on every piece within 50 m, they made one
+// parked car take over half a second at start-up, the server's frame stuck for all of it.
+_road_seg_list_filtered = (_road_seg_list_filtered select {
+	count (roadsConnectedTo _x) == 2 && { ((getRoadInfo _x) select 6) distance2D ((getRoadInfo _x) select 7) > 5 }
+}) call BIS_fnc_arrayShuffle;
+_road_seg_list = [];
+{
+	if (count _road_seg_list >= 3) exitWith {};
+	if (count (_x nearroads 15) < 2 && { ((nearestBuilding _x) distance2D _x) > 10 }) then { _road_seg_list pushBack _x };
+} forEach _road_seg_list_filtered;
 _vehicleMapSize = getNumber(configFile >> "CfgVehicles" >> _vehicleClass >> "mapSize"); if (_vehicleMapSize < 5) then {_vehicleMapSize = 5};
 _bbr = boundingBoxReal _building;
 _p1 = _bbr select 0;
