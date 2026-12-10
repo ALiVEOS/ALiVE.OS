@@ -1229,6 +1229,8 @@ switch(_operation) do {
                 private _ambientCivilianRoles = [ALIVE_civilianPopulationSystem, "ambientCivilianRoles",[]] call ALiVE_fnc_HashGet;
                 private _clusterAgents = [];
                 private _clusterID = "";
+                // the roles still free in this town: each one once per town (#1247)
+                private _rolesLeft = [];
 
                     private _fnc_civOne = {
                         // a town's index: the town before is registered, then its chosen buildings go in next.
@@ -1242,6 +1244,7 @@ switch(_operation) do {
                             if (_this < 0) exitWith {};
                             _logic setVariable ["startupStage", ["placing civilians", _this + 1, count _clusters]];
                             _clusterID = [_clusters select _this, "clusterID"] call ALIVE_fnc_hashGet;
+                            _rolesLeft = (+_ambientCivilianRoles) call BIS_fnc_arrayShuffle;
                             _tbItems insert [_tbI, _ambChosen select _this];
                         };
 
@@ -1323,11 +1326,10 @@ switch(_operation) do {
                         [_agent, "firstName", _firstName] call ALIVE_fnc_civilianAgent;
                         [_agent, "lastName", _lastName] call ALIVE_fnc_civilianAgent;
 
-                        if (count _ambientCivilianRoles > 0 && {random 1 > 0.5}) then {
-                            private _role = selectRandom _ambientCivilianRoles;
-                            //private _roles = _ambientCivilianRoles - [_role];
-
-                            [_agent, _role, true] call ALIVE_fnc_HashSet;
+                        // One of each role per town at most. Every civilian had an even chance of a random role, so a
+                        // busy town of 20 had about ten mayors, elders and priests between them (#1247)
+                        if (_rolesLeft isNotEqualTo [] && {random 1 > 0.5}) then {
+                            [_agent, _rolesLeft deleteAt 0, true] call ALIVE_fnc_HashSet;
                         };
 
                         [_agent] call ALIVE_fnc_selectCivilianCommand;
@@ -1341,7 +1343,7 @@ switch(_operation) do {
                 { _towns pushBack _forEachIndex } forEach _clusters;
                 _towns pushBack -1;
                 [_towns, _fnc_civOne, ["_civClasses", "_side", "_factions", "_faction", "_clusterID",
-                    "_ambientCivilianRoles", "_clusterAgents", "_countCivilianUnits", "_logic", "_clusters", "_ambChosen"]] call _fnc_timeBoxed;
+                    "_ambientCivilianRoles", "_rolesLeft", "_clusterAgents", "_countCivilianUnits", "_logic", "_clusters", "_ambChosen"]] call _fnc_timeBoxed;
             };
 
             ["AMBCP %1 - Ambient land vehicles placed: %2",_ambientVehicleFactions,_countLandUnits] call ALiVE_fnc_dump;
