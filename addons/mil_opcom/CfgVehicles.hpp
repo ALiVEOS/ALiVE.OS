@@ -751,6 +751,8 @@ class CfgVehicles {
                                 };
                         };
                         // Force Report (Jman, 27 Nov): the commander's own strength and reinforcement pool told to its side every so often
+                        // a chance of their own for HVTs and group leaders, as a percentage (#1229); blank = the same as everyone
+                        class intelChanceLeaders : Edit { property = "ALiVE_mil_opcom_intelChanceLeaders"; displayName = "$STR_ALIVE_OPCOM_INTELCHANCE_LEADERS"; tooltip = "$STR_ALIVE_OPCOM_INTELCHANCE_LEADERS_COMMENT"; defaultValue = """"""; };
                         class forceReport : Combo
                         {
                                 property = "ALiVE_mil_opcom_forceReport";

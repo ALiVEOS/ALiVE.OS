@@ -128,6 +128,9 @@ switch (_operation) do {
         private _type = _logic getvariable ["controltype","invasion"];
         private _occupation = (parseNumber format ["%1", _logic getvariable ["asym_occupation",-100]])/100;
         private _intelChance = (parseNumber format ["%1", _logic getvariable ["intelchance",-100]])/100;
+        // Intel Chance from HVTs and Leaders (#1229), percent; blank keeps them on the side's Intel Chance (-1)
+        private _intelChanceLeaders = format ["%1", _logic getVariable ["intelChanceLeaders", ""]];
+        _intelChanceLeaders = if (_intelChanceLeaders == "") then { -1 } else { ((parseNumber _intelChanceLeaders) max 0 min 100) / 100 };
         // High value target (#625): how long, in seconds, new attacks pause once he's killed; 0 is off,
         // -1 stops them for the rest of the mission, -2 takes the module's Pause After Kill (minutes)
         private _hvt = parseNumber format ["%1", _logic getvariable ["hvt", 0]];
@@ -955,6 +958,12 @@ switch (_operation) do {
                 [_handler, "sectionsamount_defend", 5] call ALiVE_fnc_HashSet;
             };
             // Assault: a wave is Groups Per Wave groups (0, every free group); defence and reserve as on Invasion
+        // and the chance from its HVTs and group leaders (#1229), -1 when they take the one above
+        missionnamespace setvariable [
+            format ["ALiVE_MIL_OPCOM_INTELCHANCE_LEADER_%1", [_side] call ALiVE_fnc_SideTextToObject],
+            _intelChanceLeaders,
+            true
+        ];
             case ("assault") : {
                 [_handler, "sectionsamount_attack", [_assaultWaveGroups, 99] select (_assaultWaveGroups == 0)] call ALiVE_fnc_HashSet;
                 [_handler, "sectionsamount_reserve", 1] call ALiVE_fnc_HashSet;

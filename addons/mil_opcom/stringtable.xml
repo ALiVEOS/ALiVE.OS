@@ -185,6 +185,24 @@
     <Portuguese>Chance de qualquer soldado do lado deste comandante deixar cair um item de inteligência ao ser morto, seja por quem for. Lê-lo marca no mapa os objetivos e instalações desse lado num raio de 1,5 km. Funciona com qualquer tipo de controle. Só um valor é usado por lado: se vários comandantes partilham um lado, o último a iniciar define-o para todos. Nenhuma = 0%, Raramente = 5%, Frequentemente = 10%.</Portuguese>
     <Russian>Шанс, что любой солдат стороны этого командира, кем бы он ни был убит, уронит предмет разведданных. При прочтении на карте отмечаются объекты и установки этой стороны в радиусе 1,5 км. Работает при любом типе управления. На сторону используется одно значение: если у стороны несколько командиров, его задаёт для всех последний запущенный. Нет = 0%, Изредка = 5%, Часто = 10%.</Russian>
 </Key>
+<Key ID="STR_ALIVE_OPCOM_INTELCHANCE_LEADERS">
+    <English>Intel Chance from HVTs and Leaders:</English>
+    <Chinese>高價值目標與隊長的情報機率：</Chinese>
+    <Chinesesimp>高价值目标与队长的情报几率：</Chinesesimp>
+    <Spanish>Probabilidad de inteligencia de HVT y líderes:</Spanish>
+    <French>Chance de renseignement des HVT et chefs :</French>
+    <Portuguese>Chance de inteligência de HVTs e líderes:</Portuguese>
+    <Russian>Шанс разведданных от HVT и командиров:</Russian>
+</Key>
+<Key ID="STR_ALIVE_OPCOM_INTELCHANCE_LEADERS_COMMENT">
+    <English>Chance, as a percentage, that this side's high value targets and group leaders drop an intel item when killed, for example 50. Everyone else keeps the Intel Chance above. Leave it empty (the default) to give them the same chance as everyone.</English>
+    <Chinese>此陣營的高價值目標與小隊隊長被擊殺時掉落情報物品的機率（百分比），例如 50。其他人仍使用上方的情報機率。留空（預設）則與其他人機率相同。</Chinese>
+    <Chinesesimp>此阵营的高价值目标与小队队长被击杀时掉落情报物品的几率（百分比），例如 50。其他人仍使用上方的情报几率。留空（默认）则与其他人几率相同。</Chinesesimp>
+    <Spanish>Probabilidad, en porcentaje, de que los objetivos de alto valor y los líderes de grupo de este bando suelten un objeto de inteligencia al morir, por ejemplo 50. Los demás siguen con la probabilidad de inteligencia de arriba. Déjalo vacío (por defecto) para darles la misma probabilidad que al resto.</Spanish>
+    <French>Probabilité, en pourcentage, que les cibles de haute valeur et les chefs de groupe de ce camp lâchent un objet de renseignement quand ils sont tués, par exemple 50. Les autres gardent la chance de renseignement ci-dessus. Laissez vide (par défaut) pour leur donner la même chance qu'à tous.</French>
+    <Portuguese>Chance, em percentagem, de os alvos de alto valor e líderes de grupo deste lado deixarem cair um item de inteligência ao serem mortos, por exemplo 50. Os restantes mantêm a chance de inteligência acima. Deixe vazio (padrão) para lhes dar a mesma chance que a todos.</Portuguese>
+    <Russian>Шанс в процентах, что ценные цели и командиры групп этой стороны уронят предмет разведданных при гибели, например 50. Остальные сохраняют шанс разведданных выше. Оставьте пустым (по умолчанию), чтобы шанс был как у всех.</Russian>
+</Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_OPCOM_HVT">
     <English>High Value Target</English>

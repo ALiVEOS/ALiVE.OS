@@ -40,6 +40,12 @@ _globalChance = missionnamespace getvariable (format["ALiVE_MIL_OPCOM_INTELCHANC
 //Override from OPCOM module else use provided value (default off)
 _chance = if (!isnil "_globalChance") then {_globalChance} else {_chance};
 
+// A high value target or a group leader takes the commander's Intel Chance from HVTs and Leaders, when one is set (#1229)
+private _leaderChance = missionnamespace getvariable [format ["ALiVE_MIL_OPCOM_INTELCHANCE_LEADER_%1", _side], -1];
+if (_leaderChance >= 0 && {!isNull _unit} && {(_unit getVariable ["ALiVE_HVT_named", false]) || {!isNull group _unit && {leader group _unit == _unit}}}) then {
+    _chance = _leaderChance;
+};
+
 //["OPCOM DropIntel TRACE side: %1 chance: %2 _globalChance active: %3",_side,_chance,!isnil "_globalChance"] call ALiVE_fnc_dumpR;
 
 if (random 1 > _chance || {isNull _unit}) exitwith {};
