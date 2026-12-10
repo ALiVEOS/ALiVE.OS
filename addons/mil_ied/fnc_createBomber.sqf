@@ -297,9 +297,11 @@ _bomber addMPEventHandler ["MPKilled", {
         (_shell createVehicle [(getpos _bomber) select 0, (getpos _bomber) select 1, 0]) setDamage 1;
         ["ALIVE-%1 Suicide Bomber: DETONATED at %2", time, getpos _bomber] call ALiVE_fnc_dump;
         sleep 0.3;
+        // read before the bomber goes: with debug turned on part-way, no marker had been made and _marker was undefined
+        _marker = _bomber getVariable ["marker", ""];
         deletevehicle _bomber;
 
-        if (ADDON getVariable ["debug", false]) then {
+        if (ADDON getVariable ["debug", false] && {_marker != ""}) then {
             ["BANG! Suicide Bomber %1", _bomber] call ALiVE_fnc_dump;
             [_marker] call CBA_fnc_deleteEntity;
         };
