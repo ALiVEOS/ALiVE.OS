@@ -86,6 +86,8 @@ switch (_taskState) do {
             && {[[_pr, "position", [0,0,0]] call ALiVE_fnc_HashGet] call _inRange}
         };
         if (_targets isEqualTo []) exitWith { ["C2ISTAR - Task FireMission - no spawned enemy group known to %1 in range of the %2 at %3", _taskSide, typeOf _gun, mapGridPosition _gun] call ALiVE_fnc_Dump };
+        _targets = ["outside", _targets] call ALIVE_fnc_taskTargetClaim; // none inside a Task Blacklist marker (#1243)
+        if (_targets isEqualTo []) exitWith { ["C2ISTAR - Task FireMission - every enemy group in range is inside a Task Blacklist area"] call ALiVE_fnc_Dump };
         private _free = ["free", _targets] call ALIVE_fnc_taskTargetClaim;
         if (_free isNotEqualTo []) then { _targets = _free };
         private _targetID = _targets select 0;

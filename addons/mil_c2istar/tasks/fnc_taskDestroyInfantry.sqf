@@ -99,6 +99,8 @@ switch (_taskState) do {
         if (_targets isEqualTo []) exitWith { ["C2ISTAR - Task DestroyInfantry - no enemy group known to %1", _taskSide] call ALiVE_fnc_Dump };
         // skip a group another task is already aimed at (ALIVE_fnc_taskTargetClaim); if every one is,
         // the nearest is picked as before
+        _targets = ["outside", _targets] call ALIVE_fnc_taskTargetClaim; // none inside a Task Blacklist marker (#1243)
+        if (_targets isEqualTo []) exitWith { ["C2ISTAR - Task DestroyInfantry - every enemy group known to %1 is inside a Task Blacklist area", _taskSide] call ALiVE_fnc_Dump };
         private _freeTargets = ["free", _targets] call ALIVE_fnc_taskTargetClaim;
         if (_freeTargets isNotEqualTo []) then { _targets = _freeTargets };
         ["claim", _targets param [0, ""]] call ALIVE_fnc_taskTargetClaim;

@@ -107,6 +107,7 @@ switch (_taskState) do {
             // a task placed on the map is the player's own choice
             if (_taskLocationType != "Map") then { _targets = ["vehicles", _taskSide, _targets] call ALIVE_fnc_taskKnownEnemy };
             // skip a target another task is already aimed at, and claim this one (ALIVE_fnc_taskTargetClaim)
+            _targets = ["outside", _targets] call ALIVE_fnc_taskTargetClaim;
             _targets = ["free", _targets] call ALIVE_fnc_taskTargetClaim;
             _targetVehicles = if (count _targets > 0) then {[_targets select 0]} else {[]};
             if (count _targetVehicles > 0) then { ["claim", _targetVehicles select 0] call ALIVE_fnc_taskTargetClaim };
