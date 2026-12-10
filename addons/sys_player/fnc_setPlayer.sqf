@@ -145,7 +145,7 @@ private _membersOf = {
                     _unit getVariable ["ALiVE_recruitSkill", skill _unit], _unit getVariable ["ALiVE_recruitKills", 0],
            _unit getVariable ["ALiVE_recruitLoadout", []]];
             };
-            _out pushBack [_slot, typeOf _unit, getUnitLoadout _unit, getPosATL _unit, getDir _unit, damage _unit, _vehID, _role, _rec];
+            _out pushBack [_slot, typeOf _unit, getUnitLoadout _unit, getPosATL _unit, getDir _unit, damage _unit, _vehID, _role, _rec, _unit call BIS_fnc_getUnitInsignia];
         };
     } forEach (units _grp);
     _out

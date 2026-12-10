@@ -608,7 +608,7 @@ switch(_operation) do {
                         { _bySlot set [_x select 0, _x] } forEach _squad;
                         private _put = {
                             params ["_ai", "_e"];
-                            _e params ["", "", "_loadout", "_pos", "_dir", "_dmg", "_vehID", "_role", ["_rec", []]];
+                            _e params ["", "", "_loadout", "_pos", "_dir", "_dmg", "_vehID", "_role", ["_rec", []], ["_insignia", ""]];
                             // a recruit gets his marks back, so the Recruitment menu and his Dismiss action know him (#1240)
                             if (_rec isEqualType [] && {count _rec >= 2}) then {
                                 _rec params [["_by", ""], ["_cost", 0], ["_rcode", ""], ["_rskill", -1], ["_kills", 0], ["_rkit", []]];
@@ -625,6 +625,8 @@ switch(_operation) do {
                                 };
                             };
                             if (_loadout isEqualType [] && {_loadout isNotEqualTo []}) then { [_ai, _loadout] remoteExecCall ["setUnitLoadout", _ai] };
+                            // the shoulder patch goes with the uniform, which the loadout replaced; sent after it, to the same machine (#1228)
+                            if (_insignia isEqualType "" && {_insignia != ""}) then { [_ai, _insignia] remoteExecCall ["BIS_fnc_setUnitInsignia", _ai] };
                             _ai setDamage _dmg;
                             private _veh = objNull;
                             if (_vehID isNotEqualTo "NONE") then {

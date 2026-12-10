@@ -696,6 +696,15 @@ GVAR(LOADOUT_DATA) = [
             (_this select 0) selectWeapon ((_this select 1) select 0);
         };
     }],
+    // The shoulder insignia (#1228). The game keeps it on the uniform, which the loadout above replaced, so it is set
+    // again once the uniform is on; the game's own function shows it to everyone. Older saves have none and are skipped
+    ["insignia", {
+        (_this select 0) call BIS_fnc_getUnitInsignia
+    }, {
+        params ["_unit", "_class"];
+        if (isNil "_class" || {!(_class isEqualType "")} || {_class == ""}) exitWith {};
+        [_unit, _class] call BIS_fnc_setUnitInsignia;
+    }],
     // ACE Hearing: ear plugs in, and electronic hearing protection on (AshTray, #1186). ACE keeps both on the
     // unit, not in the inventory, so the gear above can't carry them. Restored the way ACE's own loadout
     // handler does it: the unit variables, then a volume update on the player's machine. Without ACE the
