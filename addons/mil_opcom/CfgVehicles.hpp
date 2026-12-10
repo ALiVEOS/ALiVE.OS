@@ -1075,6 +1075,8 @@ class CfgVehicles {
                                         class Auto    { name = "$STR_ALIVE_OPCOM_INSPROPS_AUTO"; value = "AUTO"; };
                                         class Classic { name = "$STR_ALIVE_OPCOM_INSPROPS_CLASSIC"; value = "CLASSIC"; };
                                         class Modern  { name = "$STR_ALIVE_OPCOM_INSPROPS_MODERN"; value = "MODERN"; };
+                        // how long friendly forces must stay near before they take it apart (#1230)
+                        class asym_friendlyDisableMinutes : Edit { property = "ALiVE_mil_opcom_asym_friendlyDisableMinutes"; displayName = "$STR_ALIVE_OPCOM_ASYM_FRIENDLY_DISABLE_MINUTES"; tooltip = "$STR_ALIVE_OPCOM_ASYM_FRIENDLY_DISABLE_MINUTES_COMMENT"; typeName = "NUMBER"; defaultValue = "5"; ALiVE_showWhen[] = {{"asym_friendlyDisableInstallations", "is", {"proximity", "both"}}}; };
                                         class Vietnam { name = "$STR_ALIVE_OPCOM_INSPROPS_VIETNAM"; value = "VIETNAM"; };
                                         class WW2     { name = "$STR_ALIVE_OPCOM_INSPROPS_WW2"; value = "WW2"; };
                                         class ColdWar { name = "$STR_ALIVE_OPCOM_INSPROPS_COLDWAR"; value = "COLDWAR"; };

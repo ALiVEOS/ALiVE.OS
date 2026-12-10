@@ -102,6 +102,10 @@ if (!isNil "ALiVE_fnc_INS_drugLabsOn" && {[_handler] call ALiVE_fnc_INS_drugLabs
 // interdicted.
 private _PROXIMITY_RADIUS = 150;
 
+// Friendly forces must stay near for this long, so a group just passing by on another task
+// doesn't take the installation apart (#1230). 0 = at once, as before.
+private _dwell = 60 * ([_handler, "friendlyDisableMinutes", 5] call ALiVE_fnc_HashGet);
+
 // Capture-overlap radius: how close a friendly OPCOM's "defending"
 // objective center must be to the insurgent objective's center for
 // the insurgent objective to count as captured. OPCOM objective
@@ -209,8 +213,15 @@ private _processedBuildings = [];
                     && {({isPlayer _x} count (units (group _x))) == 0}
                 };
                 if (count _nearbyEnemies > 0) then {
-                    _triggered = true;
-                    _caller = _nearbyEnemies select 0;
+                    private _since = _building getVariable ["ALiVE_INS_friendlyNearSince", -1];
+                    if (_since < 0) then { _since = time; _building setVariable ["ALiVE_INS_friendlyNearSince", _since] };
+                    if (time - _since >= _dwell) then {
+                        _triggered = true;
+                        _caller = _nearbyEnemies select 0;
+                    };
+                } else {
+                    // they moved on: the clock starts again next time
+                    _building setVariable ["ALiVE_INS_friendlyNearSince", -1];
                 };
             };
 

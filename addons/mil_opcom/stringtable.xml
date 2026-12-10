@@ -839,6 +839,24 @@
     <Spanish>Proximidad</Spanish>
     <French>Proximité</French>
     <Portuguese>Proximidade</Portuguese>
+<Key ID="STR_ALIVE_OPCOM_ASYM_FRIENDLY_DISABLE_MINUTES">
+    <English>Minutes Near Before Dismantling:</English>
+    <Chinese>拆除前需停留的分鐘數：</Chinese>
+    <Chinesesimp>拆除前需停留的分钟数：</Chinesesimp>
+    <Spanish>Minutos cerca antes de desmantelar:</Spanish>
+    <French>Minutes à proximité avant démantèlement :</French>
+    <Portuguese>Minutos perto antes de desmontar:</Portuguese>
+    <Russian>Минут рядом до демонтажа:</Russian>
+</Key>
+<Key ID="STR_ALIVE_OPCOM_ASYM_FRIENDLY_DISABLE_MINUTES_COMMENT">
+    <English>How many minutes friendly forces must stay within 150 m of an installation before they take it apart. A group just passing by on another task leaves it standing. 0 = as soon as they come near. Default 5.</English>
+    <Chinese>友軍必須在設施 150 公尺內停留多少分鐘才會將其拆除。只是路過、執行其他任務的小隊不會拆除它。0 = 一靠近就拆除。預設 5。</Chinese>
+    <Chinesesimp>友军必须在设施 150 米内停留多少分钟才会将其拆除。只是路过、执行其他任务的小队不会拆除它。0 = 一靠近就拆除。默认 5。</Chinesesimp>
+    <Spanish>Cuántos minutos deben permanecer las fuerzas aliadas a menos de 150 m de una instalación antes de desmantelarla. Un grupo que solo pasa de camino a otra tarea la deja en pie. 0 = en cuanto se acercan. Por defecto 5.</Spanish>
+    <French>Nombre de minutes que les forces amies doivent rester à moins de 150 m d'une installation avant de la démanteler. Un groupe qui ne fait que passer pour une autre tâche la laisse debout. 0 = dès qu'elles approchent. Par défaut 5.</French>
+    <Portuguese>Quantos minutos as forças aliadas têm de ficar a menos de 150 m de uma instalação antes de a desmontar. Um grupo que só está de passagem para outra tarefa deixa-a de pé. 0 = assim que se aproximam. Padrão 5.</Portuguese>
+    <Russian>Сколько минут дружественные силы должны пробыть в пределах 150 м от объекта, прежде чем разобрать его. Группа, просто проходящая мимо по другому заданию, его не тронет. 0 = сразу при приближении. По умолчанию 5.</Russian>
+</Key>
     <Russian>Близость</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->

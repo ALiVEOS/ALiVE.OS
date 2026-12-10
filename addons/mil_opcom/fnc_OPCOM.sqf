@@ -354,6 +354,8 @@ switch (_operation) do {
 
         // Issue #355 - asymmetric progressive recruitment. Controls
         // whether insurgent recruitment unlocks heavier vehicle
+        // how many minutes friendly forces must stay near an installation before it counts as taken apart (#1230)
+        private _friendlyDisableMinutes = parseNumber format ["%1", _logic getvariable ["asym_friendlyDisableMinutes", 5]];
         // tiers as aggregate hostility rises. "off" preserves the
         // legacy infantry-only recruitment behaviour. Runtime
         // logic lives in fnc_INS_helpers.sqf's recruitment loop
@@ -626,6 +628,7 @@ switch (_operation) do {
             ["asymExcludeKinds", _asymExcludeKinds],
             ["name", _customName],
             ["objectives", []],
+            ["friendlyDisableMinutes", _friendlyDisableMinutes max 0],
             ["objectivesByID", createHashMap],
             ["profileObjectiveAssignment", createHashMap],
             ["pendingorders", []]
