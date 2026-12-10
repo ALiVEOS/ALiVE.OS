@@ -23,36 +23,30 @@ See Also:
 
 Author:
 ARJay
+Jman
 ---------------------------------------------------------------------------- */
-
-private ["_err","_err1","_err2","_buildings","_node","_model","_isBuilding","_result"];
 
 params [
     ["_nodes", [], [[]]],
     ["_types", [], [[]]]
 ];
-_err1 = format["cluster nodes array not valid - %1",_nodes];
-_err2 = format["building types array not valid - %1",_nodes];
-ASSERT_DEFINED("_nodes",_err);
-ASSERT_TRUE(typeName _nodes == "ARRAY",_err);
-ASSERT_DEFINED("_types",_err2);
-ASSERT_TRUE(typeName _types == "ARRAY",_err2);
 
-_buildings = [];
+// The engine's own string search, stopping at the first type that matches, and each model looked up
+// once a call. CBA_fnc_find for every type of every node made this the slowest part of Civilian
+// Placement's start-up with Ambient Vehicles on: it is called a node at a time for every town. The
+// result is the same: the nodes whose model path contains one of the types, in the order given.
+private _byModel = createHashMap;
+private _buildings = [];
 
 {
-    _node = _x;
-    _model = toLower(getText(configFile >> "CfgVehicles" >> (typeOf _node) >> "model"));
-    _isBuilding = false;
-
-    {
-        if([_model, _x] call CBA_fnc_find != -1) then {
-            _isBuilding = true;
-        };
-    } forEach _types;
-
-    if(_isBuilding) then {
-        _buildings pushback _x;
+    private _model = toLower getText (configFile >> "CfgVehicles" >> typeOf _x >> "model");
+    private _isBuilding = _byModel getOrDefault [_model, -1];
+    if (_isBuilding isEqualTo -1) then {
+        _isBuilding = (_types findIf { _x isEqualType "" && {_model find _x > -1} }) > -1;
+        _byModel set [_model, _isBuilding];
+    };
+    if (_isBuilding) then {
+        _buildings pushBack _x;
     };
 } forEach _nodes;
 
