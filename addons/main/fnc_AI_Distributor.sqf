@@ -103,6 +103,25 @@ GVAR(AI_DISTRIBUTOR) = [_interval] spawn {
     private _HC_index = 0;
     private _debug = false;
 
+    // A group this machine may hand to a headless client: one of its own, with a living man the
+    // checks below do not keep here.
+    // The air tasking module's aircraft stay on the server with their crews: it orders them
+    // from there, and a crew moved to a headless client took the aircraft with it, so every
+    // order was refused from then on and the aircraft flew no more sorties
+    private _fnc_eligible = {
+        // a group just sent may still read as local for a moment, so it is not sent twice; a new one
+        // waits 15 seconds from when it was first seen, so the profile system or CQB have made all its
+        // men and set them up before it moves
+        (local _this) && {time - (_this getVariable ["ALiVE_HC_sentAt", -1e9]) > 30}
+        && {time - (_this getVariable ["ALiVE_HC_seenAt", 1e9]) >= 15} && { { (alive _x) && { !((vehicle _x) getVariable ["ALiVE_CombatSupport", false])} && {!(_x getVariable ["ALiVE_ignore_HC", false])}
+            && {!(_x getVariable ["ALiVE_mil_ato_crew", false])} && {((vehicle _x) getVariable ["ALiVE_mil_ato_tail", ""]) isEqualTo ""}} count (units _this) > 0}
+    };
+    private _fnc_note = {
+        if (local _this && {isNil {_this getVariable "ALiVE_HC_seenAt"}}) then { _this setVariable ["ALiVE_HC_seenAt", time] };
+    };
+    // groups no headless client may take (LAMBS), so they do not wake the next pass early
+    private _held = [];
+
     waitUntil {!isNil QMOD(REQUIRE_INITIALISED)};
 
     ["AI Distributor starting."] call ALiVE_fnc_dump;
@@ -126,11 +145,8 @@ GVAR(AI_DISTRIBUTOR) = [_interval] spawn {
             // Abandon loop if no HCs connected //
             if (GVAR(AI_DISTRIBUTOR_HCLIST) isEqualTo []) exitWith {["AI Distributor detected no HCs, idling for %1 seconds.", _delay] call ALiVE_fnc_Dump};
 
-            // The air tasking module's aircraft stay on the server with their crews: it orders them
-            // from there, and a crew moved to a headless client took the aircraft with it, so every
-            // order was refused from then on and the aircraft flew no more sorties
-            if ( (local _x) && { { (alive _x) && { !((vehicle _x) getVariable ["ALiVE_CombatSupport", false])} && {!(_x getVariable ["ALiVE_ignore_HC", false])}
-                && {!(_x getVariable ["ALiVE_mil_ato_crew", false])} && {((vehicle _x) getVariable ["ALiVE_mil_ato_tail", ""]) isEqualTo ""}} count (units _x) > 0}) then {
+            _x call _fnc_note;
+            if (_x call _fnc_eligible) then {
 
                 // A vehicle the profile system has just made is kept from harm on the machine that made it until it
                 // has settled: damage off and a guard that undoes any part damage. Neither goes with the vehicle when its
@@ -160,7 +176,7 @@ GVAR(AI_DISTRIBUTOR) = [_interval] spawn {
                         _HC_index = (_HC_index + _i + 1) mod _hcCount;
                     };
                 };
-                if (isNull _HC) then { sleep 0.5; continue };
+                if (isNull _HC) then { _held pushBackUnique _group; continue };
 
                 // Naked-unit workaround for issue #604. The engine
                 // occasionally resets affected units' loadouts to their
@@ -188,15 +204,18 @@ GVAR(AI_DISTRIBUTOR) = [_interval] spawn {
                 isNil { ["release", [_g]] call ALiVE_fnc_lambs };
 
                 _x setGroupOwner (owner _HC);
+                _x setVariable ["ALiVE_HC_sentAt", time];
 
                 ["AI Distributor switching group '%1' to HC '%2'.", _x, _HC] call ALiVE_fnc_dump;
+
+                // a short gap between moves spreads the network load; groups that stay are passed without one
+                sleep 0.25;
             };
 
             if (_debug) then {
                 [GVAR(AI_LOCALITIES), (groupOwner _x), ([GVAR(AI_LOCALITIES), (groupOwner _x), []] call ALiVE_fnc_HashGet) + [_x]] call ALiVE_fnc_HashSet;
             };
 
-            sleep 0.5;
        } foreach allGroups;
 
         // Debug section //
@@ -215,6 +234,18 @@ GVAR(AI_DISTRIBUTOR) = [_interval] spawn {
         // Delete data //
         GVAR(AI_LOCALITIES) = nil;
 
-        sleep _delay;
+        // Freshly spawned groups waited for the next pass, up to a minute after it and half a second for
+        // every group on the map before their turn, so a busy spawn kept 100 to 180 men on the server for
+        // minutes. The wait now ends early, checked every 5 seconds, once a group appears that could go.
+        _held = _held select { !isNull _x && {local _x} };
+        private _wakeAt = time + _delay;
+        waitUntil {
+            sleep 5;
+            { _x call _fnc_note } forEach allGroups;
+            time >= _wakeAt
+            || {!GVAR(AI_DISTRIBUTOR_MODE)}
+            || {(allPlayers findIf { typeOf _x == "HeadlessClient_F" }) > -1
+                && {(allGroups findIf { !(_x in _held) && {_x call _fnc_eligible} }) > -1}}
+        };
     };
 };
