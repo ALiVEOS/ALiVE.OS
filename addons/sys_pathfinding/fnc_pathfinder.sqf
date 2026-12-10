@@ -623,7 +623,10 @@ switch (_operation) do {
                     if (_info select 8) then {
                         {
                             private _e = [_x select 0, _x select 1];
-                            if ((getTerrainHeightASL _e) >= _deep && {(_ends findIf { _x distance2D _e < 1 }) < 0}) then {
+                            // a join between two pieces out over the river bed, the deck well above the ground, is no way
+                            // on for a vehicle: on Kujari a car routed to one under a bridge stood there for good (#1216)
+                            if ((getTerrainHeightASL _e) >= _deep && {_onFoot || {((_x select 2) - (getTerrainHeightASL _e)) < 1.5}}
+                                && {(_ends findIf { _x distance2D _e < 1 }) < 0}) then {
                                 _ends pushBack _e;
                             };
                         } forEach [_info select 6, _info select 7];
