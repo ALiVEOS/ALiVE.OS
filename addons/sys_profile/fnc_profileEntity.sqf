@@ -220,6 +220,9 @@ switch(_operation) do {
     };
 
     case "debug": {
+        // Only the profile handler turns a profile's debug on. A refresh already under way when debug was turned off
+        // (a move, a spawn) asked for its markers again just after, and they stayed on the map for good (#1242)
+        if (_args isEqualType true && {_args} && {!isNil "ALIVE_profileHandler"} && {!([ALIVE_profileHandler, "debug", false] call ALIVE_fnc_hashGet)}) then { _args = false };
         if (_args isEqualType true) then {
             [_logic,"debug", _args] call ALIVE_fnc_hashSet;
         } else {
@@ -2204,6 +2207,9 @@ switch(_operation) do {
         if (visibleMap || {_forceRender} || {isDedicated}) then {
             private _markers = [];
             {
+                // a marker of this name still up (drawn by another caller) made createMarker fail and return "",
+                // and that one was left on the map for good once debug went off (#1242)
+                deleteMarker (_x get "id");
                 private _m = createMarker [_x get "id", _x get "position"];
                 _m setMarkerShape (_x get "shape");
                 _m setMarkerSize (_x get "size");

@@ -146,6 +146,9 @@ switch (_operation) do {
     };
 
     case "debug": {
+        // Only the profile handler turns a profile's debug on. A refresh already under way when debug was turned off
+        // (a move, a spawn) asked for its markers again just after, and they stayed on the map for good (#1242)
+        if (_args isEqualType true && {_args} && {!isNil "ALIVE_profileHandler"} && {!([ALIVE_profileHandler, "debug", false] call ALIVE_fnc_hashGet)}) then { _args = false };
         if (_args isEqualType true) then {
             [_logic,"debug", _args] call ALIVE_fnc_hashSet;
         } else {
@@ -1717,6 +1720,7 @@ switch (_operation) do {
         if (count _position > 0) then {
             private _profileID = [_logic,"profileID"] call ALIVE_fnc_hashGet;
 
+            deleteMarker format [MTEMPLATE, _profileID]; // one still up made createMarker fail, and it stayed for good (#1242)
             private _m = createMarker [format[MTEMPLATE, _profileID], _position];
             _m setMarkerShape "ICON";
             _m setMarkerSize [0.6, 0.6];
