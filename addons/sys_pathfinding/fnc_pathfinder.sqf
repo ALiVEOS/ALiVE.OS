@@ -625,6 +625,8 @@ switch (_operation) do {
                             private _e = [_x select 0, _x select 1];
                             // a join between two pieces out over the river bed, the deck well above the ground, is no way
                             // on for a vehicle: on Kujari a car routed to one under a bridge stood there for good (#1216)
+                            // (The wooden bridge at Kujari 058058 is still not always driven south to north: a lone car
+                            // given a plain move order failed the same way, so that is the terrain or the game, not this route)
                             if ((getTerrainHeightASL _e) >= _deep && {_onFoot || {((_x select 2) - (getTerrainHeightASL _e)) < 1.5}}
                                 && {(_ends findIf { _x distance2D _e < 1 }) < 0}) then {
                                 _ends pushBack _e;
