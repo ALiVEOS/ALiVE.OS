@@ -896,6 +896,7 @@ class FSM
                          "                [_objective,""tacom_state"",""none""] call AliVE_fnc_HashSet;" \n
                          "                _recon set [1,[""no valid groups available""]];" \n
                          "            } else {" \n
+                         "                [_objective,""captureOrdered"",false] call AliVE_fnc_HashSet;" \n
                          "                private _opcomID = [_OPCOM_HANDLER,""opcomID""] call ALiVE_fnc_hashGet;" \n
                          "                private _event = ['TACOM_ORDER_ISSUED', [_opcomID, _objective, _operation, _side, _factions, []], ""TACOM""] call ALIVE_fnc_event;" \n
                          "                [ALIVE_eventLog, ""addEvent"",_event] call ALIVE_fnc_eventLog;" \n
@@ -968,6 +969,8 @@ class FSM
                          "                [_objective,""tacom_state"",""none""] call AliVE_fnc_HashSet;" \n
                          "                _capture set [1,[""no valid groups available""]];" \n
                          "            } else {" \n
+                         "                // remembered for C2ISTAR's Assault Waits For The Commander (#1249); a new recon clears it" \n
+                         "                [_objective,""captureOrdered"",true] call AliVE_fnc_HashSet;" \n
                          "                private _opcomID = [_OPCOM_HANDLER,""opcomID""] call ALiVE_fnc_hashGet;" \n
                          "                private _event = ['TACOM_ORDER_ISSUED', [_opcomID, _objective, _operation, _side, _factions, []], ""TACOM""] call ALIVE_fnc_event;" \n
                          "                [ALIVE_eventLog, ""addEvent"",_event] call ALIVE_fnc_eventLog;" \n

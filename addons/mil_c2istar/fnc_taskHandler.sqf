@@ -938,8 +938,12 @@ switch (_operation) do {
             };
             // Assault Waits For The Commander (#1248, localjedi_ on Discord): an automatic Military Objective Assault goes
             // only to an objective the side's own AI Commander has ordered the capture of, which it does once its recon
-            // there is done; the nearest such objective to the player. With none, it isn't made now, and another type is
-            // tried as for a type with no target. Players' requests and commanders' orders are not held.
+            // there is done; the nearest such objective to the player. "attack" is only the commander's plan to take an
+            // objective, set long before any recon, and "attacking" starts with the recon: the capture order is the troops'
+            // "capture" stage of that attack, given once the recon is done and the intel is in. TACOM also remembers the
+            // order on the objective (captureOrdered, cleared by its next recon), so a later wave of the same attack keeps
+            // it. With none, it isn't made now, and another type is tried as for a type with no target. Players' requests
+            // and commanders' orders are not held.
             // [type] -> [] not held, [0] held with nowhere to go yet, else the objective's centre
             private _fnc_assaultWait = {
                 params ["_type"];
@@ -951,7 +955,7 @@ switch (_operation) do {
                     if (_x isEqualType [] && {([_x, "side", ""] call ALiVE_fnc_hashGet) == _taskSide}) then {
                         {
                             private _c = [_x, "center", []] call ALiVE_fnc_hashGet;
-                            if (([_x, "opcom_state", ""] call ALiVE_fnc_hashGet) in ["attack", "attacking"] && {!([_x, "deleted", false] call ALiVE_fnc_hashGet)}
+                            if (([_x, "opcom_state", ""] call ALiVE_fnc_hashGet) == "attacking" && {([_x, "tacom_state", ""] call ALiVE_fnc_hashGet) == "capture" || {[_x, "captureOrdered", false] call ALiVE_fnc_hashGet}} && {!([_x, "deleted", false] call ALiVE_fnc_hashGet)}
                                 && {_c isEqualType []} && {count _c >= 2} && {(_c distance2D _from) < _bestD}) then { _best = +_c; _bestD = _c distance2D _from };
                         } forEach ([_x, "objectives", []] call ALiVE_fnc_hashGet);
                     };
