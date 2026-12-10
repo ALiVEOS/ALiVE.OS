@@ -626,12 +626,18 @@ GVAR(LOADOUT_DATA) = [
         removeAllAssignedItems (_this select 0);
         removeGoggles (_this select 0);
         {
-            // Check to see if item is a binocular type which in fact is treated as a weapon
-            if !(isClass(configFile>>"CfgWeapons">>_x>>"WeaponSlotsInfo")) then {
-                (_this select 0) addItem _x;
-                (_this select 0) assignItem _x;
+            // Straight into its slot. Added to the inventory first and then assigned, an item was lost when the
+            // uniform, vest and backpack, filled just before, had no room left: a GPS, a radio (#1238).
+            // Binoculars and designators (type 4096) are weapons; goggles have a slot of their own
+            private _cfg = configFile >> "CfgWeapons" >> _x;
+            if (isClass (configFile >> "CfgGlasses" >> _x)) then {
+                (_this select 0) addGoggles _x;
             } else {
-                (_this select 0) addWeaponGlobal _x;
+                if (isClass _cfg && {getNumber (_cfg >> "type") == 4096}) then {
+                    (_this select 0) addWeaponGlobal _x;
+                } else {
+                    (_this select 0) linkItem _x;
+                };
             };
         } foreach (_this select 1);
     }],
