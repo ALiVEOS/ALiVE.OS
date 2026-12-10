@@ -500,6 +500,25 @@ if (_menuName == "C2_PLAYER_ORDERS") then {
                     missionNamespace getVariable [format ["ALiVE_prep_choicePending_%1", str side group player], false],
                     _result
                 ],
+                // Players Can Call the Timing (#1232): only while their side's preparations are under way
+                ["Finish Preparations Now",
+                    {["prepTiming", [player, "finish"]] call ALiVE_fnc_playerOrders},
+                    "",
+                    "Tell the commander the preparations are done. The assault goes ahead now and any preparation tasks still open are cancelled.",
+                    "",
+                    -1,
+                    missionNamespace getVariable [format ["ALiVE_prep_active_%1", str side group player], false],
+                    _result
+                ],
+                ["Ask for More Time",
+                    {["prepTiming", [player, "more"]] call ALiVE_fnc_playerOrders},
+                    "",
+                    "Ask the commander to hold the assault longer while you finish the preparation tasks. Up to twice for each objective.",
+                    "",
+                    -1,
+                    missionNamespace getVariable [format ["ALiVE_prep_active_%1", str side group player], false],
+                    _result
+                ],
                 [_autoTasksLabel,
                     {["toggleAutoPlayerTasks", []] call ALiVE_fnc_playerOrders},
                     "",

@@ -153,6 +153,10 @@ switch (_operation) do {
         private _prepTimeout = ((parseNumber format ["%1", _logic getVariable ["prepTimeoutMins", 15]]) max 1) * 60;
         // Choice After Recon (Will501 on Discord, 22 Oct): after a recon, players take the targets or hand them over
         private _prepChoice = (toLower format ["%1", _logic getVariable ["prepChoice", "false"]]) in ["true", "1"];
+        // Players Can Call the Timing (#1232, arismagicgr): from the OPCOM Orders menu, players finish the preparations
+        // early or ask for More Time minutes more, up to twice per objective; off by default
+        private _prepPlayerTiming = (toLower format ["%1", _logic getVariable ["prepPlayerTiming", "false"]]) in ["true", "1"];
+        private _prepMoreTime = ((parseNumber format ["%1", _logic getVariable ["prepMoreTimeMins", 10]]) max 1) * 60;
         // Preparation Tasks How Often (Eric and Will501 on Discord, 23 Oct): the share of attacks that get them
         private _prepOften = switch (toLower format ["%1", _logic getVariable ["prepOften", "all"]]) do { case "many": { 2/3 }; case "few": { 1/3 }; default { 1 } };
         // how many tasks an operation hands out (The Horny Latino on Discord, 20 Oct): Invasion preparation tasks per
@@ -565,6 +569,8 @@ switch (_operation) do {
             // so a commander switched from one to the other part way through keeps it
             ["prepTasks", _prepTasks],
             ["prepChoice", _prepChoice],
+            ["prepPlayerTiming", _prepPlayerTiming],
+            ["prepMoreTime", _prepMoreTime],
             ["prepOften", _prepOften],
             ["prepTimeout", _prepTimeout],
             ["opTasksMin", _opTasksMin],
@@ -7351,6 +7357,13 @@ switch (_operation) do {
                 _state = "done";
             };
         };
+        // Finish Preparations Now (#1232): a player called it from the OPCOM Orders menu (prepFinish), so the assault
+        // goes ahead now, whatever is still open, a recon's choice or a hand-over included
+        if (_state == "requested" && {_module getVariable ["ALiVE_prep_finishNow", false]}) then {
+            _module setVariable ["ALiVE_prep_finishNow", false];
+            ["finished early by the players", format ["Understood. Preparations at %1 are over. All units, the assault is going ahead.", _module getVariable ["ALiVE_prep_place", "the objective"]]] call _prepEnd;
+            _state = "done";
+        };
         if (_objectiveID in _cleared || {_prepFor == _objectiveID && {_state in ["done", "expired"]}}) exitWith {};
         // one in hand for another objective holds this one back, so players get one at a time
         if (_state == "requested" && {_prepFor != _objectiveID}) exitWith {
@@ -7364,6 +7377,7 @@ switch (_operation) do {
                 ["OPCOM %1: the preparation for %2 ran out of time", [_logic, "logName", [_logic, "side", ""] call ALiVE_fnc_HashGet] call ALiVE_fnc_HashGet, _prepFor] call ALiVE_fnc_dump;
                 private _gone = ([_logic, "prepCancelTasks"] call ALiVE_fnc_OPCOM) > 0;
                 [_logic, "opRadio", format ["Out of time at %1. The assault goes ahead without the preparations.%2", _module getVariable ["ALiVE_prep_place", "the objective"], ["", " Remaining preparation tasks are cancelled."] select _gone]] call ALiVE_fnc_OPCOM;
+                [_logic, "prepFlag"] call ALiVE_fnc_OPCOM;
                 _result = false;
             };
         };
@@ -7405,7 +7419,7 @@ switch (_operation) do {
             private _ids = _module getVariable ["ALiVE_prep_taskIDs", [_module getVariable ["ALiVE_prep_taskID", ""]]];
             private _all = ([ALiVE_TaskHandler, "tasks", ["", [], [], nil]] call ALiVE_fnc_HashGet) select 2;
             private _young = time - (_module getVariable ["ALiVE_prep_requestedAt", -1]) <= 120;
-            private _open = 0; private _made = 0; private _won = 0;
+            private _open = 0; private _made = 0; private _won = 0; private _lost = 0;
             // a task's own (root) row says how it stands: its stages' rows are marked Succeeded as each ends, so the
             // first stage done used to count as the task done. A finished task's rows are deleted, so its outcome comes
             // from what C2ISTAR kept when it finished (F529)
@@ -7424,12 +7438,15 @@ switch (_operation) do {
                 if (_states isEqualTo []) then { if (_young) then { _open = _open + 1 } } else {
                     _made = _made + 1;
                     if ("Succeeded" in _states) then { _won = _won + 1 } else {
-                        if ((_states findIf { !(_x in ["Failed", "Canceled"]) }) >= 0) then { _open = _open + 1 };
+                        if ((_states findIf { !(_x in ["Failed", "Canceled"]) }) >= 0) then { _open = _open + 1 } else {
+                            // a task the players dismissed (cancelled on the tablet, #1232) is set aside, not failed
+                            if ("Failed" in _states) then { _lost = _lost + 1 };
+                        };
                     };
                 };
             } forEach _ids;
             private _why = "";
-            if (_open == 0) then { _why = ["no task made", ["failed", "done"] select (_won > 0)] select (_made > 0) };
+            if (_open == 0) then { _why = ["no task made", ["failed", "done"] select (_won > 0 || {_lost == 0})] select (_made > 0) };
             if (_why == "" && {time > (_module getVariable ["ALiVE_prep_deadline", -1])}) then { _why = "time up" };
             // two minutes before the deadline, tasks still open: HQ says so once, as what is unfinished then is
             // cancelled when the assault goes in (prepCancelTasks)
@@ -7440,12 +7457,13 @@ switch (_operation) do {
             };
             if (_why == "") exitWith { _result = false };
             _module setVariable ["ALiVE_prep_state", ["expired", "done"] select (_why == "done")];
+            [_logic, "prepFlag"] call ALiVE_fnc_OPCOM;
             _cleared pushBackUnique _objectiveID;
             _module setVariable ["ALiVE_prep_cleared", _cleared];
             ["OPCOM %1: the attack on %2 goes ahead (preparation %3, %4 of %5 tasks done)", [_logic, "logName", [_logic, "side", ""] call ALiVE_fnc_HashGet] call ALiVE_fnc_HashGet, _objectiveID, _why, _won, count _ids] call ALiVE_fnc_dump;
             private _place = _module getVariable ["ALiVE_prep_place", "the objective"];
             private _say = switch (_why) do {
-                case "done": { format ["Preparations at %1 are complete. All units, the assault is going ahead.", _place] };
+                case "done": { [format ["Preparations at %1 are over. All units, the assault is going ahead.", _place], format ["Preparations at %1 are complete. All units, the assault is going ahead.", _place]] select (_won > 0) };
                 case "time up": { format ["Out of time at %1. The assault goes ahead without the preparations.%2", _place, ["", " Remaining preparation tasks are cancelled."] select (([_logic, "prepCancelTasks"] call ALiVE_fnc_OPCOM) > 0)] };
                 case "failed": { format ["The preparations at %1 have failed. The assault goes ahead regardless.", _place] };
                 default { "" };
@@ -7611,7 +7629,10 @@ switch (_operation) do {
         _module setVariable ["ALiVE_prep_place", _place];
         _module setVariable ["ALiVE_prep_requestedAt", time];
         _module setVariable ["ALiVE_prep_deadline", time + ([_logic, "prepTimeout", 900] call ALiVE_fnc_HashGet)];
+        _module setVariable ["ALiVE_prep_moreTimeUsed", 0];
+        _module setVariable ["ALiVE_prep_finishNow", false];
         _module setVariable ["ALiVE_prep_state", "requested"];
+        [_logic, "prepFlag"] call ALiVE_fnc_OPCOM;
         ["OPCOM %1: the attack on %2 waits for %3 at %4", ([_logic, "logName", format ["%1", _side]] call ALiVE_fnc_HashGet), _objectiveID, _chosen apply { _x param [2, _x select 0] }, mapGridPosition _center] call ALiVE_fnc_dump;
         [_logic, "opRadio", format ["The operation at %1 is not ready until the preparations are complete. %2 issued.", _place,
             [format ["%1 tasks", count _ids], "1 task"] select (count _ids == 1)]] call ALiVE_fnc_OPCOM;
@@ -7628,6 +7649,43 @@ switch (_operation) do {
         };
         missionNamespace setVariable [format ["ALiVE_prep_choicePending_%1", _sideText], _any >= 0, true];
         _result = _any >= 0;
+        // Players Can Call the Timing (#1232): whether a commander on this side, with the setting on, has preparations
+        // in hand, for the Finish Preparations Now and Ask for More Time entries; sent only when it changes
+        private _active = (missionNamespace getVariable ["OPCOM_instances", []]) findIf {
+            private _m = [_x, "module"] call ALiVE_fnc_HashGet;
+            ([_x, "side", ""] call ALiVE_fnc_HashGet) == _sideText && {!isNil "_m"} && {[_x, "prepPlayerTiming", false] call ALiVE_fnc_HashGet}
+                && {(_m getVariable ["ALiVE_prep_state", ""]) == "requested"}
+        };
+        private _activeVar = format ["ALiVE_prep_active_%1", _sideText];
+        if ((missionNamespace getVariable [_activeVar, false]) != (_active >= 0)) then { missionNamespace setVariable [_activeVar, _active >= 0, true] };
+    };
+
+    // Players Can Call the Timing (#1232, arismagicgr): "finish" or "more", from a player through ALiVE_fnc_playerOrders.
+    // Finish is only recorded here and acted on in prepReady, in the commander's own pass; More Time moves the deadline
+    // at once, up to twice per objective. Returns "" when nothing was in hand, else what was done: "finish", "more",
+    // or "nomore" when the extensions are used up
+    case "prepTiming": {
+        private _module = [_logic, "module"] call ALiVE_fnc_HashGet;
+        _result = "";
+        if (isNil "_module" || {!([_logic, "prepPlayerTiming", false] call ALiVE_fnc_HashGet)} || {(_module getVariable ["ALiVE_prep_state", ""]) != "requested"}) exitWith {};
+        private _place = _module getVariable ["ALiVE_prep_place", "the objective"];
+        private _logName = [_logic, "logName", [_logic, "side", ""] call ALiVE_fnc_HashGet] call ALiVE_fnc_HashGet;
+        if (_args == "finish") exitWith {
+            _module setVariable ["ALiVE_prep_finishNow", true];
+            ["OPCOM %1: the players finished the preparations for %2 early", _logName, _module getVariable ["ALiVE_prep_objectiveID", ""]] call ALiVE_fnc_dump;
+            _result = "finish";
+        };
+        if (_args == "more") exitWith {
+            private _used = _module getVariable ["ALiVE_prep_moreTimeUsed", 0];
+            if (_used >= 2) exitWith { _result = "nomore" };
+            private _add = [_logic, "prepMoreTime", 600] call ALiVE_fnc_HashGet;
+            private _deadline = (_module getVariable ["ALiVE_prep_deadline", time]) max time;
+            _module setVariable ["ALiVE_prep_deadline", _deadline + _add];
+            _module setVariable ["ALiVE_prep_moreTimeUsed", _used + 1];
+            ["OPCOM %1: the players asked for more time at %2, %3 s added (%4 of 2), %5 s left", _logName, _module getVariable ["ALiVE_prep_objectiveID", ""], _add, _used + 1, round (_deadline + _add - time)] call ALiVE_fnc_dump;
+            [_logic, "opRadio", format ["Roger. %1 more minutes for the preparations at %2. The assault waits until then, Over.", round (_add / 60), _place]] call ALiVE_fnc_OPCOM;
+            _result = "more";
+        };
     };
 
     // The attack goes ahead before every preparation task is done (A. Ares on Discord, 23 Oct: a Wiretap stayed open

@@ -339,7 +339,9 @@ _ordersPath pushBack "ALiVE_C2ISTAR_ORDERS";
     ["C2_RequestOrder", "Request Order", {["requestOrder", [player, false]] call ALiVE_fnc_playerOrders}, "!(call ALiVE_sys_acemenu_c2HasOrder)"],
     ["C2_RequestDifferentOrder", "Request Different Order", {["requestOrder", [player, true]] call ALiVE_fnc_playerOrders}, "call ALiVE_sys_acemenu_c2HasOrder"],
     ["C2_PrepTake", "Take the Targets Ourselves", {["prepAnswer", [player, "take"]] call ALiVE_fnc_playerOrders}, "missionNamespace getVariable [format ['ALiVE_prep_choicePending_%1', str side group player], false]"],
-    ["C2_PrepHand", "Hand the Targets to the Commander", {["prepAnswer", [player, "hand"]] call ALiVE_fnc_playerOrders}, "missionNamespace getVariable [format ['ALiVE_prep_choicePending_%1', str side group player], false]"]
+    ["C2_PrepHand", "Hand the Targets to the Commander", {["prepAnswer", [player, "hand"]] call ALiVE_fnc_playerOrders}, "missionNamespace getVariable [format ['ALiVE_prep_choicePending_%1', str side group player], false]"],
+    ["C2_PrepFinish", "Finish Preparations Now", {["prepTiming", [player, "finish"]] call ALiVE_fnc_playerOrders}, "missionNamespace getVariable [format ['ALiVE_prep_active_%1', str side group player], false]"],
+    ["C2_PrepMore", "Ask for More Time", {["prepTiming", [player, "more"]] call ALiVE_fnc_playerOrders}, "missionNamespace getVariable [format ['ALiVE_prep_active_%1', str side group player], false]"]
 ];
 
 // The two toggles name what they will do next, as on the ALiVE menu: the label is set each time the menu opens

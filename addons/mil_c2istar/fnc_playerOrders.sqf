@@ -956,6 +956,36 @@ switch (_operation) do {
             ["Understood. The targets are yours.", "Understood. The commander is sending its own units."] select (_answer == "hand")
         ] select _taken]] call MAINCLASS;
     };
+    // Players Can Call the Timing (#1232, arismagicgr): a player finishes their side's preparations early ("finish") or
+    // asks for more time ("more"), passed to every commander on the side that has preparations in hand
+    case "prepTiming": {
+        if !(isServer) exitWith {
+            [_operation, _args] remoteExec ["ALiVE_fnc_playerOrders", 2];
+        };
+
+        _args params [
+            ["_player", objNull, [objNull]],
+            ["_what", "", [""]]
+        ];
+
+        if (isNull _player || {!(_what in ["finish", "more"])}) exitWith {};
+
+        private _side = str side group _player;
+        private _done = [];
+        {
+            if (([_x, "side", ""] call ALiVE_fnc_HashGet) == _side) then {
+                private _r = [_x, "prepTiming", _what] call ALiVE_fnc_OPCOM;
+                if (!isNil "_r" && {_r != ""}) then { _done pushBackUnique _r };
+            };
+        } forEach (missionNamespace getVariable ["OPCOM_instances", []]);
+
+        ["notify", [_player, switch (true) do {
+            case (_done isEqualTo []): { "No preparations are under way now." };
+            case ("finish" in _done): { "Understood. The assault goes ahead now." };
+            case ("more" in _done): { "More time granted for the preparations." };
+            default { "HQ can't give the preparations any more time." };
+        }]] call MAINCLASS;
+    };
     // A player group's role, and the tasks the commander offers it first (Fitz on Discord, 9 Nov). The role is the
     // group's ALiVE_groupRole: set from the C2ISTAR menu or by the mission (group setVariable ["ALiVE_groupRole",
     // "recon", true]), else worked out from what the group's players crew. A mission can give a group its own list

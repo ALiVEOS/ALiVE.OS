@@ -818,6 +818,28 @@ class CfgVehicles {
                                 };
                                 ALiVE_showWhen[] = {{"prepTasks", "is", "true"}};
                         };
+                        class prepPlayerTiming : Combo
+                        {
+                                property = "ALiVE_mil_opcom_prepPlayerTiming";
+                                displayName = "$STR_ALIVE_OPCOM_PREP_PLAYER_TIMING";
+                                tooltip = "$STR_ALIVE_OPCOM_PREP_PLAYER_TIMING_COMMENT";
+                                defaultValue = """false""";
+                                class Values
+                                {
+                                        class No  { name = "No";  value = "false"; };
+                                        class Yes { name = "Yes"; value = "true"; };
+                                };
+                                ALiVE_showWhen[] = {{"prepTasks", "is", "true"}};
+                        };
+                        class prepMoreTimeMins : Edit
+                        {
+                                property = "ALiVE_mil_opcom_prepMoreTimeMins";
+                                displayName = "$STR_ALIVE_OPCOM_PREP_MORE_TIME";
+                                tooltip = "$STR_ALIVE_OPCOM_PREP_MORE_TIME_COMMENT";
+                                defaultValue = """10""";
+                                typeName = "NUMBER";
+                                ALiVE_showWhen[] = {{"prepTasks", "is", "true"}, {"prepPlayerTiming", "is", "true"}};
+                        };
                         class opTasksMin : Edit
                         {
                                 property = "ALiVE_mil_opcom_opTasksMin";

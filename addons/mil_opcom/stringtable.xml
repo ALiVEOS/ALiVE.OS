@@ -396,6 +396,18 @@
 <Key ID="STR_ALIVE_OPCOM_PREP_CHOICE_COMMENT">
     <English>Needs Preparation Tasks and Tasks Only Against Known Enemy. When the players' reconnaissance has reported, they choose from the OPCOM Orders menu (it needs the C2ISTAR item): take the targets themselves, with further preparation tasks against any vehicles and emplacements, or hand them to the commander, which sends its own units against up to four of the targets still alive that its units can reach, while the players stay in overwatch. The assault waits up to 5 minutes for those units. Nothing found, nothing asked. No answer by the Preparation Timeout counts as handing over. With Military AI Commander Artillery present, the commander may also call fire on the targets.</English>
 </Key>
+<Key ID="STR_ALIVE_OPCOM_PREP_PLAYER_TIMING">
+    <English>Players Can Call the Timing</English>
+</Key>
+<Key ID="STR_ALIVE_OPCOM_PREP_PLAYER_TIMING_COMMENT">
+    <English>Needs Preparation Tasks. While preparations are under way, players on this side get two entries in the OPCOM Orders menu (it needs the C2ISTAR item): Finish Preparations Now, which sends the assault in at once and cancels what is still open, and Ask for More Time, which moves the Preparation Timeout on by More Time minutes, up to twice for each objective.</English>
+</Key>
+<Key ID="STR_ALIVE_OPCOM_PREP_MORE_TIME">
+    <English>More Time (min)</English>
+</Key>
+<Key ID="STR_ALIVE_OPCOM_PREP_MORE_TIME_COMMENT">
+    <English>Minutes added each time players ask for more time. Default 10.</English>
+</Key>
 <Key ID="STR_ALIVE_OPCOM_ASSAULT_WAVE_MINS">
     <English>Wave Interval (min)</English>
 </Key>

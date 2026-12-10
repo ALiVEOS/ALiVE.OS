@@ -277,8 +277,14 @@ switch (_taskState) do {
             ["chat_start", _currentTaskDialog, _taskSide, _taskPlayers] call ALIVE_fnc_taskCreateRadioBroadcastForPlayers;
             [_params, "chatStartDone_Travel", true] call ALIVE_fnc_hashSet;
         };
-        if ([_taskPosition, _taskPlayers, RECON_AT_FRV] call ALIVE_fnc_taskHavePlayersReachedDestination) then {
-            [_params, "nextTask", ([_params, "taskIDs"] call ALIVE_fnc_hashGet) select 2] call ALIVE_fnc_hashSet;
+        // an OP reached before the FRV counts as well (#1232, arismagicgr: an OP on the way in, and the FRV off in an
+        // open field): the FRV is ticked off and that OP's stage opens
+        private _opsAll = [_params, "ops", []] call ALIVE_fnc_hashGet;
+        private _here = (_taskPlayers apply { [_x] call ALIVE_fnc_getPlayerByUID }) select { !isNull _x && {alive _x} };
+        private _atOp = _opsAll findIf { private _op = _x; (_here findIf { (_x distance2D _op) <= RECON_AT_OP }) >= 0 };
+        if (_atOp >= 0 || {[_taskPosition, _taskPlayers, RECON_AT_FRV] call ALIVE_fnc_taskHavePlayersReachedDestination}) then {
+            if (_atOp >= 0) then { ["C2ISTAR - Task ReconObjective %1: OP %2 reached before the FRV, FRV skipped", _taskID, _atOp + 1] call ALiVE_fnc_Dump };
+            [_params, "nextTask", ([_params, "taskIDs"] call ALIVE_fnc_hashGet) select (2 + (_atOp max 0))] call ALIVE_fnc_hashSet;
             _task set [8, "Succeeded"];
             _task set [10, "N"];
             _result = _task;
