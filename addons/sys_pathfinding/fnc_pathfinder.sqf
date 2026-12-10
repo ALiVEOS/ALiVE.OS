@@ -539,6 +539,9 @@ switch (_operation) do {
         _result = _path;
         private _maxDetour = missionNamespace getVariable ["ALiVE_pathfinding_bridgeDetour", 1000];
         if (!(_maxDetour isEqualType 0) || {_maxDetour <= 0} || {_path isEqualTo []}) exitWith {};
+        // A vehicle goes over a bridge, never through the river, and will drive much further to reach one: within
+        // the usual allowance, on a map like Kujari a car found none and stopped on the bank for good (#1216)
+        if (!_onFoot) then { _maxDetour = _maxDetour max (missionNamespace getVariable ["ALiVE_pathfinding_bridgeDetourVehicle", 5000]) };
         private _deep = ALiVE_pathfinding_seaLevel - ALiVE_pathfinding_waterMargin;
         // On a bridge deck: within half its width (plus a little) of a bridge road segment.
         // roadAt does not see a bridge deck, so measure to the segment itself.
@@ -671,7 +674,7 @@ switch (_operation) do {
                 // Kujari). Without one the leg went straight into deep water and the AI stopped on the bank. Tried
                 // beside the crossing point, up to half the detour allowance either way along the river, each
                 // 300 m across, square to the leg or turned 30 degrees: shallow all the way and dry at both ends
-                if (_best isEqualTo []) then {
+                if (_best isEqualTo [] && {_onFoot}) then {
                     private _dir = _a getDir _b;
                     private _seaLvl = missionNamespace getVariable ["ALiVE_pathfinding_seaLevel", 0];
                     _ends = [];
@@ -1006,6 +1009,21 @@ switch (_operation) do {
             private _fnc_coarseRoute = {
                 private _closest = _layer2 select 4;
                 private _startDistance = (_startSubSector select 2) distance (_goalSubSector select 2);
+                // A river the coarse grid has no land way over (#1216, Kujari): the coarse search never reached the
+                // goal and the fine one never left the start, so a car stood where it was for good. Straight for the
+                // goal instead, but only when a bridge takes it over the water on the way; with none, as before
+                if ((_capabilities select 0) && {!(_capabilities select 1)} && {!(_capabilities select 4)} && {!(_layer1 param [6, false])}
+                    && {((_closest select 1) select 0) isEqualTo (_startSubSector select 0)}) then {
+                    private _straight = [_goalSubSector select 2];
+                    private _over = [nil, "bridgeDetour", [_startPos, _straight, false]] call MAINCLASS;
+                    if (_over isNotEqualTo _straight) then {
+                        _result = _over;
+                        _jobComplete = true;
+                        ["ALiVE pathfinder: %1 found no way over the river on the coarse grid, %2 m from its goal: sent over a bridge (%3 points)",
+                            _callbackArgs param [0, ""], round (_closest select 0), count _result] call ALiVE_fnc_dump;
+                    };
+                };
+                if (_jobComplete) exitWith {true};
                 if !(
                     (_capabilities select 0)
                     && {_layer1 param [6, false]}
@@ -1017,7 +1035,7 @@ switch (_operation) do {
                 private _route = +(_layer1 param [7, []]);
                 if (_route isNotEqualTo []) then {_route deleteAt (count _route - 1)};
                 _result = _route + [_goalSubSector select 2];
-                // and over a bridge or a ford where it crosses a river, as a finished route is (#1216): a car sent
+                // and over a bridge where it crosses a river, as a finished route is (#1216): a car sent
                 // straight across stopped on the bank and never moved again
                 if !(_capabilities select 4) then {
                     _result = [nil, "bridgeDetour", [_startPos, _result, _capabilities select 1]] call MAINCLASS;
