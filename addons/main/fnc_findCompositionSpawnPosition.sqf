@@ -921,11 +921,21 @@ private _findRoadCandidates = {
     // The anchor search walks them in order so a bad nearest piece (rock /
     // slope) falls through to the next instead of abandoning the road point.
     (_nearby select [0, 3]) apply {
+        // The piece's own heading, start to end, from the game's road info. The way to its first connected
+        // piece is often a side road at a junction, which set a roadblock across the road with its bar gate
+        // along it (#1241); that stays the fallback for a piece with no road info.
+        private _info = getRoadInfo _x;
+        private _beg = _info param [6, []];
+        private _end = _info param [7, []];
         private _roadConnectedTo = roadsConnectedTo _x;
-        private _roadDir = if (count _roadConnectedTo > 0) then {
-            _x getDir (_roadConnectedTo select 0)
+        private _roadDir = if (count _beg >= 2 && {count _end >= 2} && {(_beg distance2D _end) > 0.5}) then {
+            _beg getDir _end
         } else {
-            direction _x
+            if (count _roadConnectedTo > 0) then {
+                _x getDir (_roadConnectedTo select 0)
+            } else {
+                direction _x
+            }
         };
         [getPosATL _x, _roadDir]
     }
