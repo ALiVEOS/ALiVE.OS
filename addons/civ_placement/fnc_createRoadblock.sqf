@@ -414,7 +414,7 @@ for "_j" from 1 to (count _roadpoints) do {
 
     // Place a vehicle at side of road
     private _vehicleTypes = [1, _fac, "Car"] call ALiVE_fnc_findVehicleType;
-    _vehicleTypes = _vehicleTypes - ALiVE_PLACEMENT_VEHICLEBLACKLIST;
+    _vehicleTypes = _vehicleTypes - (missionNamespace getVariable ["ALiVE_PLACEMENT_VEHICLEBLACKLIST", []]);
     // no rocket or gun trucks: a faction's artillery is a car too, and stood at a roadblock, never firing (#1200)
     _vehicleTypes = _vehicleTypes select { !([_x] call ALIVE_fnc_isArtillery) };
 
