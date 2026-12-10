@@ -1029,17 +1029,42 @@ switch (_operation) do {
                     };
                 };
                 if (_jobComplete) exitWith {true};
+                // A car whose goal lies in a coarse cell it may not enter (on Kujari, one with no road and a pool at
+                // its middle) never completed the coarse search and came back as a single point, so it went nowhere
+                // (#1216). Its coarse route still ends well on the way, so it goes along it, as far as it stays
+                // out of deep water
+                private _partial = !(_layer1 param [6, false]) && {!(_capabilities select 1)} && {!(_capabilities select 4)}
+                    && {count (_layer1 param [7, []]) > 1}
+                    && {(((_layer1 select 7) select (count (_layer1 select 7) - 1)) distance2D (_goalSubSector select 2)) < (_startDistance - _sectorSize)};
                 if !(
                     (_capabilities select 0)
-                    && {_layer1 param [6, false]}
+                    && {(_layer1 param [6, false]) || {_partial}}
                     && {
                         ((_closest select 1) select 0) isEqualTo (_startSubSector select 0)
                         || {(_startDistance - (_closest select 0)) < _sectorSize && {(_closest select 0) > _sectorSize}}
                     }
                 ) exitWith {false};
                 private _route = +(_layer1 param [7, []]);
-                if (_route isNotEqualTo []) then {_route deleteAt (count _route - 1)};
+                if (_route isNotEqualTo [] && {!_partial}) then {_route deleteAt (count _route - 1)};
                 _result = _route + [_goalSubSector select 2];
+                if (_partial) then {
+                    // cut it short at the first stretch that would take the car into deep water
+                    private _deep = ALiVE_pathfinding_seaLevel - ALiVE_pathfinding_waterMargin;
+                    private _kept = [];
+                    private _from = _startPos select [0, 2];
+                    private _stop = false;
+                    {
+                        if (!_stop) then {
+                            private _to = _x select [0, 2];
+                            private _steps = ceil ((_from distance2D _to) / 10) max 1;
+                            for "_i" from 1 to _steps do {
+                                if (!_stop && {(getTerrainHeightASL (_from vectorAdd ((_to vectorDiff _from) vectorMultiply (_i / _steps)))) < _deep}) then { _stop = true };
+                            };
+                            if (!_stop) then { _kept pushBack _x; _from = _to };
+                        };
+                    } forEach _result;
+                    _result = [_kept, [_startPos]] select (_kept isEqualTo []);
+                };
                 // and over a bridge where it crosses a river, as a finished route is (#1216): a car sent
                 // straight across stopped on the bank and never moved again
                 if !(_capabilities select 4) then {
