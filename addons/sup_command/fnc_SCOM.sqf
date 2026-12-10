@@ -3958,6 +3958,8 @@ switch (_operation) do {
                         _m setMarkerTypeLocal _profileMarker;
                         _m setMarkerColorLocal _color;
                         _m setMarkerAlphaLocal _alpha;
+                        // what the group is doing, e.g. "Attacking Agia Marina" (#1234); a friendly commander's groups only
+                        _m setMarkerTextLocal (_x param [2, ""]);
 
                         // the map layer draws it as its side's NATO frame when ALiVE's pins are on, grouped with others close by (ALiVE_fnc_mapPins)
                         ["adopt", [_m, markerText _m, 45, "auto", {}, [], "auto"]] call ALiVE_fnc_mapPins;

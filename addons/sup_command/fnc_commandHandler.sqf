@@ -2396,6 +2396,16 @@ switch(_operation) do {
 
             private _objectiveData = [];
 
+            // The groups on each objective, each with what it is doing there, only for a commander on the player's own side
+            // or a friendly one (#1234). The groups were looked up with "_" for "_x", so none was ever found and sent.
+            private _caller = [_playerID] call ALiVE_fnc_getPlayerByUID;
+            private _opcomSideObj = if (isNil "_authOpcom") then { sideUnknown } else { [[_authOpcom, "side", ""] call ALiVE_fnc_hashGet] call ALIVE_fnc_sideTextToObject };
+            private _friendly = !isNull _caller && {_opcomSideObj isEqualType west} && {_opcomSideObj != sideUnknown} && {((side group _caller) getFriend _opcomSideObj) >= 0.6};
+            private _place = {
+                private _l = nearestLocations [_this, ["NameCityCapital", "NameCity", "NameVillage", "NameLocal", "Hill", "Airport"], 700];
+                if (_l isNotEqualTo [] && {text (_l select 0) != ""}) then { text (_l select 0) } else { "grid " + mapGridPosition _this }
+            };
+
             if (!isnil "OPCOM_instances") then {
 
                 {
@@ -2413,15 +2423,25 @@ switch(_operation) do {
 
                             private _sections = [];
 
-                            if (!isnil "_section") then {
+                            if (!isnil "_section" && {_friendly}) then {
+                                private _task = switch (toLower _opcom_state) do {
+                                    case "attack";
+                                    case "attacking": { "Attacking" };
+                                    case "defend";
+                                    case "defending": { "Defending" };
+                                    case "reserve";
+                                    case "reserving": { "Holding" };
+                                    default { switch (toLower _tacom_state) do { case "recon": { "Scouting" }; case "capture": { "Taking" }; default { "Moving to" } } };
+                                };
+                                private _label = format ["%1 %2", _task, _center call _place];
                                 {
-                                    private _profile = [MOD(profileHandler),"getProfile", _] call ALiVE_fnc_profileHandler;
+                                    private _profile = [MOD(profileHandler),"getProfile", _x] call ALiVE_fnc_profileHandler;
 
                                     if !(isnil "_profile") then {
                                         private _position = _profile select 2 select 2;
                                         private _dir = _position getDir _center;
 
-                                        _sections pushBack [_position,_dir];
+                                        _sections pushBack [_position,_dir,_label];
                                     };
                                 } foreach _section;
                             };
@@ -2434,6 +2454,11 @@ switch(_operation) do {
 
                 } foreach OPCOM_INSTANCES;
 
+            };
+
+            // with debug on: what the Intel tab gets, each objective's groups by their label (#1234)
+            if (_debug) then {
+                ["SCOM - intel on commander %1 for %2: %3 objectives, groups %4", _selOpcomID, _playerID, count _objectiveData, (_objectiveData apply { (_x select 4) apply { _x param [2, ""] } }) select { _x isNotEqualTo [] }] call ALiVE_fnc_dump;
             };
 
             // send the data back to the players SCOM tablet
