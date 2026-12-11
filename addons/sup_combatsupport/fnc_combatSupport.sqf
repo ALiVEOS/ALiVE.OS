@@ -1314,6 +1314,9 @@ switch(_operation) do {
 
                             if (!isNil "_veh") then {
                                 [_veh, _grp] call _fnc_shieldFromProfiler;
+                                // a gun already in the mission is adopted, not made, so its crew is guarded here, as the
+                                // crews made below are
+                                ["guard", [_grp]] call ALiVE_fnc_modConflicts;
                             };
 
                             if (isnil "_veh") then {
