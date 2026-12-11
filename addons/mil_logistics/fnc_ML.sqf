@@ -2768,7 +2768,6 @@ switch(_operation) do {
                     private _cur = ([ALIVE_MLHeliTaskStates, _heliKey, ["enroute", 0]] call ALIVE_fnc_hashGet) select 0;
                     if (_cur == "enroute") then {
                         [ALIVE_MLHeliTaskStates, _heliKey, [_this, serverTime]] call ALIVE_fnc_hashSet;
-                        if (_dbg) then { ["LOGCOM heli tasks [DIAG-STRIP-426]: watchdog latched %1 -> %2 (tProf %3, phase %4)", _heliKey, _this, _tProfID, _phase] call ALiVE_fnc_dump; };
                     };
                 };
             };
@@ -3042,51 +3041,26 @@ switch(_operation) do {
                     private _heightAGL = (_posASL select 2) - _groundASL;
                     private _spd       = speed _heli;
 
-                    // [ML-DIAG-SlungCrew] every tick while a slungload is attached:
-                    // log slung-vehicle crew presence so we can see if any crew
-                    // member ejects mid-flight (panic-bail under fire). Reported by
-                    // tester: slung truck crew leave the truck before sling release.
-                    // Also apply the combat-disable block to the slung truck's group
-                    // on first detection so the truck crew can't panic-bail. The
+                    // Every tick while a slungload is attached, apply the combat-disable
+                    // block to the slung truck's group so the truck crew can't panic-bail
+                    // under fire before sling release. The
                     // existing combat-disable at the slingload TRANSIT -> UNLOAD skip
                     // only targets the heli pilot's group; the slung truck has its
                     // own group and needs the same posture.
                     private _slungT = getSlingLoad _heli;
                     if (!isNull _slungT) then {
-                        private _slungCrew  = crew _slungT;
-                        private _insideCrew = _slungCrew select { alive _x && vehicle _x == _slungT };
-                        private _bailedCrew = _slungCrew select { alive _x && vehicle _x != _slungT };
                         private _slungDriver = driver _slungT;
                         private _slungGrp    = if (!isNull _slungDriver) then { group _slungDriver } else { grpNull };
 
                         // Per-tick combat-disable reapply on the slung truck's group.
                         // Engine re-elevates combatMode back to COMBAT under fire (test
                         // RPT showed grpCombatMode flipping COMBAT then back to AWARE
-                        // mid-flight). The flag is kept only for log dedup so we don't
-                        // spam the apply line every tick.
+                        // mid-flight).
                         if (!isNull _slungGrp) then {
                             _slungGrp setBehaviour "CARELESS";
                             _slungGrp allowFleeing 0;
                             _slungGrp setCombatMode "BLUE";
                             { _x disableAI "AUTOTARGET"; _x disableAI "TARGET"; _x disableAI "AUTOCOMBAT"; _x setSkill ["courage", 1]; } forEach (units _slungGrp);
-                            private _slungDisabled = _slungT getVariable ["alive_ml_slung_combat_disabled", false];
-                            if (!_slungDisabled) then {
-                                _slungT setVariable ["alive_ml_slung_combat_disabled", true];
-                                if (_dbg) then {
-                                ["[ML-DIAG-SlungCrew] applied combat-disable to slung-truck group: heli=%1 slung=%2 grp=%3 unitCount=%4",
-                                    _heli, _slungT, _slungGrp, count (units _slungGrp)] call ALiVE_fnc_dump;
-                                };
-                            };
-                        };
-
-                        // Always log if anyone has bailed; otherwise log every 15s for baseline.
-                        if (_dbg && {count _bailedCrew > 0 || _phaseTimer mod 15 == 0}) then {
-                            ["[ML-DIAG-SlungCrew] heli=%1 phase=%2 t=%3s slung=%4 totalCrew=%5 inside=%6 bailed=%7 driverCmd=%8 grpBehaviour=%9 grpCombatMode=%10",
-                                _heli, _phase, _phaseTimer, _slungT,
-                                count _slungCrew, count _insideCrew, count _bailedCrew,
-                                if (!isNull _slungDriver) then { currentCommand _slungDriver } else { "no-driver" },
-                                if (!isNull _slungGrp) then { behaviour leader _slungGrp } else { "no-grp" },
-                                if (!isNull _slungGrp) then { combatBehaviour _slungGrp } else { "no-grp" }] call ALiVE_fnc_dump;
                         };
                     };
 
@@ -3323,12 +3297,6 @@ switch(_operation) do {
                                 _grpTER allowFleeing 0;
                                 _grpTER setCombatMode "BLUE";
                                 { _x disableAI "AUTOTARGET"; _x disableAI "TARGET"; _x disableAI "AUTOCOMBAT"; _x setSkill ["courage", 1]; } forEach (units _grpTER);
-
-                                _heli setVariable ["alive_ml_rtbdepart_pos", getPosATL _heli];
-                                if (_dbg) then {
-                                ["[ML-DIAG-RTBDepart] %1 RTB-issue (TRANSIT early-release) pos=%2 AGL=%3m spd=%4km/h returnPos=%5",
-                                    _tProfID, getPosATL _heli, round _heliAGLt, _heliSpdT, _returnPos] call ALiVE_fnc_dump;
-                                };
 
                                 _phase = 3; _phaseTimer = 0;
                                 "arrived" call _fnc_latchHeli;   // #426 - slingload released mid-TRANSIT = delivered
@@ -3678,12 +3646,6 @@ switch(_operation) do {
                                 (group (driver _heli)) setSpeedMode "FULL";
                                 _heli move _returnPos;
 
-                                _heli setVariable ["alive_ml_rtbdepart_pos", getPosATL _heli];
-                                if (_dbg) then {
-                                ["[ML-DIAG-RTBDepart] %1 RTB-issue (early-release) pos=%2 AGL=%3m spd=%4km/h returnPos=%5",
-                                    _tProfID, getPosATL _heli, round _heliAGLu, _heliSpdU, _returnPos] call ALiVE_fnc_dump;
-                                };
-
                                 _phase = 3; _phaseTimer = 0;
                                 "arrived" call _fnc_latchHeli;   // #426 - slingload early-release in UNLOAD = delivered
                                 _heli setVariable ["alive_ml_watchdog_phase", _phase];
@@ -3709,16 +3671,6 @@ switch(_operation) do {
                                 _heli flyInHeight 150;
                                 (group (driver _heli)) setSpeedMode "FULL";
                                 _heli move _returnPos;
-
-                                // [ML-DIAG-RTBDepart] capture transition pos so per-tick logs in
-                                // phase 3 can show distance traveled since RTB-issue. Confirms
-                                // whether the heli physically departs at watchdog-RTB-time or
-                                // stalls at the LZ until heliTransportReturn fires for all helis.
-                                _heli setVariable ["alive_ml_rtbdepart_pos", getPosATL _heli];
-                                if (_dbg) then {
-                                ["[ML-DIAG-RTBDepart] %1 RTB-issue pos=%2 AGL=%3m spd=%4km/h returnPos=%5",
-                                    _tProfID, getPosATL _heli, round _heightAGL, round (speed _heli), _returnPos] call ALiVE_fnc_dump;
-                                };
 
                                 _phase = 3; _phaseTimer = 0;
                                 "arrived" call _fnc_latchHeli;   // #426 - slingload released (unload thread) = delivered
@@ -3935,14 +3887,6 @@ switch(_operation) do {
                                     (group (driver _heli)) setSpeedMode "FULL";
                                     _heli move _returnPos;
 
-                                    // [ML-DIAG-RTBDepart] capture transition pos for distance-traveled
-                                    // tracking (timeout-path twin of the normal phase-2->3 entry).
-                                    _heli setVariable ["alive_ml_rtbdepart_pos", getPosATL _heli];
-                                    if (_dbg) then {
-                                    ["[ML-DIAG-RTBDepart] %1 RTB-issue (timeout-path) pos=%2 AGL=%3m spd=%4km/h returnPos=%5",
-                                        _tProfID, getPosATL _heli, round _heliAGLu, _heliSpdU, _returnPos] call ALiVE_fnc_dump;
-                                    };
-
                                     _phase = 3; _phaseTimer = 0;
                                     // #426 - a troop heli that timed out with troops still
                                     // aboard RTBs undelivered (nobody wins). Troops physically
@@ -3988,30 +3932,6 @@ switch(_operation) do {
                                 ["ML - heliDeliveryWatchdog: %1 RTB dist=%2m AGL=%3m spd=%4km/h t=%5s",
                                     _tProfID, round _distFromDest, round _heliAGLr, _heliSpdR, _phaseTimer] call ALiVE_fnc_dump;
                             };
-                            // [ML-DIAG-Climb] every tick in RTB: capture AI override signals
-                            // alongside the per-tick forceSpeed/setSpeedMode calls above.
-                            // Confirms whether speed-spam is fighting engine route-finding.
-                            private _expectedDest = expectedDestination (driver _heli);
-                            if (_dbg) then {
-                            ["[ML-DIAG-Climb] %1 t=%2s dist=%3m AGL=%4m spd=%5km/h behaviour=%6 combatBehaviour=%7 currentCommand=%8 expectedDest=%9 returnPos=%10",
-                                _tProfID, _phaseTimer,
-                                round _distFromDest, round _heliAGLr, _heliSpdR,
-                                behaviour (driver _heli),
-                                combatBehaviour (group (driver _heli)),
-                                currentCommand (driver _heli),
-                                _expectedDest, _returnPos] call ALiVE_fnc_dump;
-                            };
-                            // [ML-DIAG-RTBDepart] distance traveled from the RTB-issue position.
-                            // If this stays near zero through phase 3 the heli is stalling at the
-                            // LZ until heliTransportReturn fires for all helis; if it grows, the
-                            // heli is departing independently per its own watchdog.
-                            private _rtbIssuePos = _heli getVariable ["alive_ml_rtbdepart_pos", []];
-                            if (_dbg && {count _rtbIssuePos > 1}) then {
-                                private _distFromIssue = (getPosATL _heli) distance2D _rtbIssuePos;
-                                ["[ML-DIAG-RTBDepart] %1 t=%2s distFromIssue=%3m distFromDest=%4m AGL=%5m spd=%6km/h",
-                                    _tProfID, _phaseTimer, round _distFromIssue,
-                                    round _distFromDest, round _heliAGLr, _heliSpdR] call ALiVE_fnc_dump;
-                            };
                             // Home also counts as done. Where the base is under 1200 m from the drop the distance never
                             // got there, so the helicopter hung over its base until the 600 s ran out: several hovering
                             // over the logistics base at once (#1100)
@@ -4031,17 +3951,8 @@ switch(_operation) do {
                                     ([getPos _heli] call ALIVE_fnc_taskGetNearestLocationName),
                                     round _distFromDest, round _heliAGLr, _heliSpdR, _phaseTimer] call ALiVE_fnc_dump;
 
-                                // [ML-DIAG-RTBDespawn] snapshot heli crew BEFORE clearing preventDespawn,
-                                // then spawn a 30s post-clear watcher that polls each crew unit's vehicle.
-                                // Reported by tester: pilot/crew ejected on RTB despawn rather than
-                                // virtualised with the heli. The comment at this site claims
-                                // fnc_profileEntity moveOut's crew before deleteVehicle - this catches
-                                // the actual sequence.
+                                // the helicopter's crew, taken before preventDespawn is cleared
                                 private _diagCrew0 = +(crew _heli);
-                                if (_dbg) then {
-                                ["[ML-DIAG-RTBDespawn] %1 pre-clear crew=%2 heliPos=%3 heliAGL=%4m",
-                                    _tProfID, _diagCrew0, getPosATL _heli, round _heliAGLr] call ALiVE_fnc_dump;
-                                };
 
                                 // Issue #2 fix: pre-emptively delete all crew AND the heli vehicle
                                 // before clearing preventDespawn. ALiVE virtualisation only moveOut's
@@ -4064,37 +3975,6 @@ switch(_operation) do {
                                 if (!isNull _heli) then {
                                     deleteVehicle _heli;
                                 };
-                                if (_dbg) then {
-                                ["[ML-DIAG-RTBDespawn] %1 deleted %2 of %3 crew + heli before preventDespawn-clear",
-                                    _tProfID, _crewDeleted, count _diagCrew0] call ALiVE_fnc_dump;
-                                };
-                                if (_dbg) then {
-                                [_tProfID, _heli, _diagCrew0] spawn {
-                                    private _id    = _this select 0;
-                                    private _h     = _this select 1;
-                                    private _crew0 = _this select 2;
-                                    private _t     = 0;
-                                    while { _t < 30 } do {
-                                        sleep 2;
-                                        _t = _t + 2;
-                                        private _heliAlive = !isNull _h && {alive _h};
-                                        private _outsideCount = { alive _x && vehicle _x != _h } count _crew0;
-                                        if (_outsideCount > 0 || !_heliAlive) then {
-                                            private _outsideUnits = _crew0 select { alive _x && vehicle _x != _h };
-                                            ["[ML-DIAG-RTBDespawn] %1 t=%2s heliAlive=%3 heliNull=%4 outsideCount=%5 sample=%6 sampleVeh=%7 samplePos=%8 samplePosAGL=%9",
-                                                _id, _t, _heliAlive, isNull _h,
-                                                _outsideCount,
-                                                if (count _outsideUnits > 0) then { _outsideUnits select 0 } else { objNull },
-                                                if (count _outsideUnits > 0) then { vehicle (_outsideUnits select 0) } else { objNull },
-                                                if (count _outsideUnits > 0) then { getPosATL (_outsideUnits select 0) } else { [0,0,0] },
-                                                if (count _outsideUnits > 0) then { round ((getPosATL (_outsideUnits select 0)) select 2) } else { -1 }] call ALiVE_fnc_dump;
-                                        };
-                                    };
-                                    ["[ML-DIAG-RTBDespawn] %1 watcher exit at t=%2s heliAlive=%3 heliNull=%4",
-                                        _id, _t, !isNull _h && {alive _h}, isNull _h] call ALiVE_fnc_dump;
-                                };
-                                };
-
                                 // Clear preventDespawn on heli vehicle and pilot entity profiles.
                                 // Safe to do here at dist>1200m -- ALiVE will virtualise the heli
                                 // shortly after, and fnc_profileEntity now moveOut's crew before
@@ -12001,12 +11881,6 @@ switch(_operation) do {
                             // here avoids the redundant call entirely and keeps the log
                             // clean.
                             if (!_alreadyDelivered) then {
-                                // [ML-DIAG-DupSpawn] capture caller context for the unload trigger
-                                if (_debug) then {
-                                ["[ML-DIAG-DupSpawn] heliTransport(transportProfiles) calling unloadTransportHelicopter for %1 alreadyDelivered=%2 slingReady=%3 iter=%4 heliObjNull=%5",
-                                    _x, _alreadyDelivered, _slingReady, _waitIterations,
-                                    isNull (_profile select 2 select 10)] call ALiVE_fnc_dump;
-                                };
                                 [_logic,"unloadTransportHelicopter",[_event,_profile]] call MAINCLASS;
                                 // once: a second unload (the waypoint done first, then the position check next
                                 // time round) found no cargo, placed another pad and ordered another landing
@@ -12126,12 +12000,6 @@ switch(_operation) do {
                             // Skip the unload re-trigger on iterations after the first
                             // successful delivery. Same rationale as _transportProfiles.
                             if (!_alreadyDelivered) then {
-                                // [ML-DIAG-DupSpawn] capture caller context for the unload trigger
-                                if (_debug) then {
-                                ["[ML-DIAG-DupSpawn] heliTransport(heliProfiles) calling unloadTransportHelicopter for %1 alreadyDelivered=%2 slingReadyH=%3 iter=%4 heliObjNull=%5",
-                                    _x, _alreadyDelivered, _slingReadyH, _waitIterations,
-                                    isNull (_profile select 2 select 10)] call ALiVE_fnc_dump;
-                                };
                                 [_logic,"unloadTransportHelicopter",[_event,_profile]] call MAINCLASS;
                             };
                         } else {
@@ -13857,7 +13725,6 @@ switch(_operation) do {
                                     if (_cur == "enroute") then {
                                         [ALIVE_MLHeliTaskStates, _hK, ["arrived", serverTime]] call ALIVE_fnc_hashSet;
                                     };
-                                    if (_debug) then { ["LOGCOM heli tasks [DIAG-STRIP-426]: event %1 unload-complete -> %2 arrived (prev state %3)", _eventID, _hK, _cur] call ALiVE_fnc_dump; };
                                 };
                                 [ALIVE_MLHeliTaskEventMap, _eventID] call ALIVE_fnc_hashRem;
                             };
@@ -18157,61 +18024,14 @@ switch(_operation) do {
                             private _logic        = _this select 4;
                             private _dbg          = _this select 5;
 
-                            // [ML-DIAG-Stall] entry: capture spawn time + slingload flag + initial unitReady
-                            private _diagT0 = diag_tickTime;
-                            if (_dbg) then {
-                            ["[ML-DIAG-Stall] spawn-entry %1 sling=%2 unitReady=%3 slungAttached=%4 AGL=%5m spd=%6km/h pos=%7",
-                                _vehicle, _slingloading, unitReady _vehicle,
-                                !isNull (getSlingLoad _vehicle),
-                                round ((getPosATL _vehicle) select 2),
-                                round (speed _vehicle), getPosATL _vehicle] call ALiVE_fnc_dump;
-                            };
-
-                            // [ML-DIAG-DupSpawn] flag duplicate unload spawns for the same vehicle.
-                            // Increments a per-vehicle counter; logs DUPLICATE on count > 1
-                            // alongside the elapsed time since the previous spawn-entry.
-                            private _spawnCount = 1 + (_vehicle getVariable ["alive_ml_diag_unload_spawncount", 0]);
-                            _vehicle setVariable ["alive_ml_diag_unload_spawncount", _spawnCount];
-                            private _prevSpawnT = _vehicle getVariable ["alive_ml_diag_unload_spawnT", -1];
-                            _vehicle setVariable ["alive_ml_diag_unload_spawnT", _diagT0];
-                            if (_dbg && {_spawnCount > 1}) then {
-                                ["[ML-DIAG-DupSpawn] %1 spawnCount=%2 elapsedSincePrev=%3s sling=%4 slungAttached=%5 profileID=%6 unloadActive=%7 slingReleased=%8",
-                                    _vehicle, _spawnCount,
-                                    (if (_prevSpawnT > 0) then { round (_diagT0 - _prevSpawnT) } else { -1 }),
-                                    _slingloading, !isNull (getSlingLoad _vehicle),
-                                    _vehicle getVariable ["profileID", "?"],
-                                    _vehicle getVariable ["alive_ml_sling_unload_active", false],
-                                    _vehicle getVariable ["alive_ml_sling_released", false]] call ALiVE_fnc_dump;
-                            };
-
                             sleep 3;
 
                             // Wait for heli to finish its current action before issuing delivery
                             // commands. Timeout after 60s to avoid infinite block if state is corrupt.
                             private _readyTimer = 0;
                             while { alive _vehicle && !(unitReady _vehicle) && _readyTimer < 60 } do {
-                                // [ML-DIAG-Stall] every 10s: log unitReady + AI state during the wait
-                                if (_dbg && {_readyTimer mod 10 == 0}) then {
-                                    ["[ML-DIAG-Stall] waiting %1 t=%2s unitReady=%3 behaviour=%4 currentCommand=%5 slungAttached=%6 AGL=%7m spd=%8km/h",
-                                        _vehicle, _readyTimer, unitReady _vehicle,
-                                        behaviour (driver _vehicle),
-                                        currentCommand (driver _vehicle),
-                                        !isNull (getSlingLoad _vehicle),
-                                        round ((getPosATL _vehicle) select 2),
-                                        round (speed _vehicle)] call ALiVE_fnc_dump;
-                                };
                                 sleep 2;
                                 _readyTimer = _readyTimer + 2;
-                            };
-                            // [ML-DIAG-Stall] wait-exit: capture exit reason + total time
-                            private _diagExitReason = if (!alive _vehicle) then { "heli-dead" }
-                                else { if (_readyTimer >= 60) then { "timeout" } else { "unitReady-true" } };
-                            if (_dbg) then {
-                            ["[ML-DIAG-Stall] wait-exit %1 reason=%2 readyTimer=%3s elapsed=%4s slungAttached=%5 AGL=%6m",
-                                _vehicle, _diagExitReason, _readyTimer,
-                                round (diag_tickTime - _diagT0),
-                                !isNull (getSlingLoad _vehicle),
-                                round ((getPosATL _vehicle) select 2)] call ALiVE_fnc_dump;
                             };
 
                             if (alive _vehicle) then {
