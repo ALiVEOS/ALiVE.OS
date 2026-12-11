@@ -75,6 +75,16 @@ class CfgHints
             image = "x\alive\addons\ui\logo_alive_square.paa";
             noImage = false;
         };
+        class ALiVE_modConflicts
+        {
+            displayName = "$STR_ALIVE_HINT_MODCONFLICTS_TITLE";
+            displayNameShort = "$STR_ALIVE_HINT_MODCONFLICTS_SHORT";
+            description = "$STR_ALIVE_HINT_MODCONFLICTS_DESC";
+            tip = "$STR_ALIVE_HINT_MODCONFLICTS_TIP";
+            arguments[] = {};
+            image = "x\alive\addons\ui\logo_alive_square.paa";
+            noImage = false;
+        };
     };
 };
 

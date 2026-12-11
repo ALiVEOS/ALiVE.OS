@@ -1174,4 +1174,40 @@ Sim: os guardas dos acampamentos aleatórios do Posicionamento Militar e da comp
 <Key ID="STR_ALIVE_HINT_ACEC2_TIP">
     <English>The entry is there only when the mission has the C2ISTAR module.</English>
 </Key>
+<Key ID="STR_ALIVE_HINT_MODCONFLICTS_TITLE">
+    <English>Other AI Mods</English>
+    <Chinesesimp>其他 AI 模组</Chinesesimp>
+    <Chinese>其他 AI 模組</Chinese>
+    <Spanish>Otros mods de IA</Spanish>
+    <French>Autres mods d'IA</French>
+    <Portuguese>Outros mods de IA</Portuguese>
+    <Russian>Другие моды ИИ</Russian>
+</Key>
+<Key ID="STR_ALIVE_HINT_MODCONFLICTS_SHORT">
+    <English>Playing ALiVE alongside AI mods</English>
+    <Chinesesimp>与 AI 模组一起使用 ALiVE</Chinesesimp>
+    <Chinese>與 AI 模組一起使用 ALiVE</Chinese>
+    <Spanish>Jugar ALiVE junto a mods de IA</Spanish>
+    <French>Jouer à ALiVE avec des mods d'IA</French>
+    <Portuguese>Jogar ALiVE junto com mods de IA</Portuguese>
+    <Russian>ALiVE вместе с модами ИИ</Russian>
+</Key>
+<Key ID="STR_ALIVE_HINT_MODCONFLICTS_DESC">
+    <English>Some mods change how AI soldiers fight, drive or fly, such as LAMBS Danger, VCOM AI, ASR AI3 and Drongo's mods. ALiVE's commanders give their own groups orders, and a mod that takes those groups over can pull them away from their objectives.%1The %3Other AI mods%4 setting on the %3ALiVE (Required)%4 module decides what ALiVE does when one of these mods is loaded:%1%2%3Guard%4 (the default): ALiVE's own groups and vehicles are kept out of the mod, where the mod allows it. Groups ALiVE doesn't run, such as the players' own, still get the mod.%1%2%3Integrate%4: as Guard, but LAMBS Danger fights ALiVE's ground groups while ALiVE's commanders still give the orders.%1%2%3Warn%4: ALiVE only tells admins and players which mods it found.%1%2%3Off%4: ALiVE does nothing.%1Admins are told which mods were found when the mission starts. A mod with no way to leave groups out is only warned about.</English>
+    <Chinesesimp>有些模组会改变 AI 士兵的战斗、驾驶或飞行方式，例如 LAMBS Danger、VCOM AI、ASR AI3 和 Drongo 的模组。ALiVE 的指挥官会给自己的小组下达命令，而接管这些小组的模组可能会把它们从目标上拉走。%1%3ALiVE (Required)%4 模块上的 %3Other AI mods%4 设置决定了加载这类模组时 ALiVE 的做法：%1%2%3Guard%4（默认）：在模组允许的情况下，ALiVE 自己的小组和载具不受该模组影响。不由 ALiVE 控制的小组，例如玩家自己的小组，仍会受该模组影响。%1%2%3Integrate%4：与 Guard 相同，但由 LAMBS Danger 负责 ALiVE 地面小组的战斗，命令仍由 ALiVE 的指挥官下达。%1%2%3Warn%4：ALiVE 只告诉管理员和玩家找到了哪些模组。%1%2%3Off%4：ALiVE 不做任何处理。%1任务开始时，管理员会收到找到了哪些模组的消息。无法排除小组的模组只会收到警告。</Chinesesimp>
+    <Chinese>有些模組會改變 AI 士兵的戰鬥、駕駛或飛行方式，例如 LAMBS Danger、VCOM AI、ASR AI3 和 Drongo 的模組。ALiVE 的指揮官會給自己的小組下達命令，而接管這些小組的模組可能會把它們從目標上拉走。%1%3ALiVE (Required)%4 模組上的 %3Other AI mods%4 設定決定了載入這類模組時 ALiVE 的做法：%1%2%3Guard%4（預設）：在模組允許的情況下，ALiVE 自己的小組和載具不受該模組影響。不由 ALiVE 控制的小組，例如玩家自己的小組，仍會受該模組影響。%1%2%3Integrate%4：與 Guard 相同，但由 LAMBS Danger 負責 ALiVE 地面小組的戰鬥，命令仍由 ALiVE 的指揮官下達。%1%2%3Warn%4：ALiVE 只告訴管理員和玩家找到了哪些模組。%1%2%3Off%4：ALiVE 不做任何處理。%1任務開始時，管理員會收到找到了哪些模組的訊息。無法排除小組的模組只會收到警告。</Chinese>
+    <Spanish>Algunos mods cambian cómo luchan, conducen o vuelan los soldados de la IA, como LAMBS Danger, VCOM AI, ASR AI3 y los mods de Drongo. Los comandantes de ALiVE dan órdenes a sus propios grupos, y un mod que se hace con esos grupos puede apartarlos de sus objetivos.%1El ajuste %3Other AI mods%4 del módulo %3ALiVE (Required)%4 decide qué hace ALiVE cuando se carga uno de estos mods:%1%2%3Guard%4 (por defecto): los grupos y vehículos de ALiVE quedan fuera del mod, cuando el mod lo permite. Los grupos que ALiVE no dirige, como los de los jugadores, siguen usando el mod.%1%2%3Integrate%4: como Guard, pero LAMBS Danger combate con los grupos terrestres de ALiVE mientras los comandantes de ALiVE siguen dando las órdenes.%1%2%3Warn%4: ALiVE solo avisa a los administradores y jugadores de qué mods ha encontrado.%1%2%3Off%4: ALiVE no hace nada.%1Al empezar la misión se avisa a los administradores de qué mods se encontraron. De un mod que no permite dejar grupos fuera solo se avisa.</Spanish>
+    <French>Certains mods changent la façon dont les soldats IA combattent, conduisent ou volent, comme LAMBS Danger, VCOM AI, ASR AI3 et les mods de Drongo. Les commandants d'ALiVE donnent des ordres à leurs propres groupes, et un mod qui prend ces groupes en main peut les détourner de leurs objectifs.%1Le réglage %3Other AI mods%4 du module %3ALiVE (Required)%4 décide de ce que fait ALiVE quand l'un de ces mods est chargé :%1%2%3Guard%4 (par défaut) : les groupes et véhicules d'ALiVE sont tenus à l'écart du mod, quand le mod le permet. Les groupes qu'ALiVE ne dirige pas, comme ceux des joueurs, gardent le mod.%1%2%3Integrate%4 : comme Guard, mais LAMBS Danger mène le combat des groupes terrestres d'ALiVE pendant que les commandants d'ALiVE donnent toujours les ordres.%1%2%3Warn%4 : ALiVE indique seulement aux admins et aux joueurs quels mods il a trouvés.%1%2%3Off%4 : ALiVE ne fait rien.%1Au début de la mission, les admins sont informés des mods trouvés. Un mod qui ne permet pas d'exclure des groupes fait seulement l'objet d'un avertissement.</French>
+    <Portuguese>Alguns mods mudam a forma como os soldados da IA combatem, conduzem ou voam, como LAMBS Danger, VCOM AI, ASR AI3 e os mods do Drongo. Os comandantes do ALiVE dão ordens aos seus próprios grupos, e um mod que assume esses grupos pode afastá-los dos seus objetivos.%1A opção %3Other AI mods%4 do módulo %3ALiVE (Required)%4 decide o que o ALiVE faz quando um destes mods está carregado:%1%2%3Guard%4 (padrão): os grupos e veículos do ALiVE ficam fora do mod, quando o mod o permite. Os grupos que o ALiVE não comanda, como os dos jogadores, continuam a usar o mod.%1%2%3Integrate%4: como Guard, mas o LAMBS Danger combate com os grupos terrestres do ALiVE enquanto os comandantes do ALiVE continuam a dar as ordens.%1%2%3Warn%4: o ALiVE apenas avisa os administradores e jogadores de quais mods encontrou.%1%2%3Off%4: o ALiVE não faz nada.%1No início da missão, os administradores são avisados de quais mods foram encontrados. Um mod que não permite deixar grupos de fora recebe apenas um aviso.</Portuguese>
+    <Russian>Некоторые моды меняют то, как солдаты ИИ сражаются, водят технику или летают, например LAMBS Danger, VCOM AI, ASR AI3 и моды Drongo. Командиры ALiVE отдают приказы своим группам, а мод, который берёт эти группы под себя, может увести их от целей.%1Настройка %3Other AI mods%4 в модуле %3ALiVE (Required)%4 определяет, что делает ALiVE, когда загружен один из таких модов:%1%2%3Guard%4 (по умолчанию): группы и техника ALiVE не попадают под мод, если мод это позволяет. Группы, которыми ALiVE не управляет, например группы игроков, по-прежнему работают с модом.%1%2%3Integrate%4: как Guard, но бой наземных групп ALiVE ведёт LAMBS Danger, а приказы по-прежнему отдают командиры ALiVE.%1%2%3Warn%4: ALiVE только сообщает администраторам и игрокам, какие моды найдены.%1%2%3Off%4: ALiVE ничего не делает.%1В начале миссии администраторам сообщается, какие моды найдены. О моде, который не позволяет исключить группы, только предупреждают.</Russian>
+</Key>
+<Key ID="STR_ALIVE_HINT_MODCONFLICTS_TIP">
+    <English>The setting's tooltip in the editor lists every mod ALiVE knows about.</English>
+    <Chinesesimp>编辑器中该设置的提示列出了 ALiVE 识别的所有模组。</Chinesesimp>
+    <Chinese>編輯器中該設定的提示列出了 ALiVE 識別的所有模組。</Chinese>
+    <Spanish>La descripción del ajuste en el editor enumera todos los mods que ALiVE conoce.</Spanish>
+    <French>L'info-bulle du réglage dans l'éditeur liste tous les mods connus d'ALiVE.</French>
+    <Portuguese>A dica da opção no editor lista todos os mods que o ALiVE conhece.</Portuguese>
+    <Russian>Подсказка к настройке в редакторе перечисляет все моды, которые знает ALiVE.</Russian>
+</Key>
 </Container></Package></Project>
