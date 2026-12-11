@@ -310,8 +310,8 @@ while {true} do {
         if (_servedSides isEqualTo []) then {
             if !(_primaryVeh getVariable ["ALIVE_resupply_noLogisticsSaid", false]) then {
                 _primaryVeh setVariable ["ALIVE_resupply_noLogisticsSaid", true];
-                ["ALIVE Resupply Watchdog: %1 (%2) needs resupply, but no Military Logistics module serves %3, so none can be sent",
-                    _callsign, _type, (_x select 4) apply { str _x }] call ALiVE_fnc_dump;
+                ["ALIVE Resupply Watchdog: %1 (%2) needs resupply, but no Military Logistics module serves %3, so none can be sent | read: %4",
+                    _callsign, _type, (_x select 4) apply { str _x }, _why joinString "; "] call ALiVE_fnc_dump;
             };
             continue
         };
