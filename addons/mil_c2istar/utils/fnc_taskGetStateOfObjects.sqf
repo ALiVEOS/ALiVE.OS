@@ -61,25 +61,6 @@ private _output = [];
         || {(_pos select 2) < SUNK_BELOW_TERRAIN};
 
     if !(_destroyed) then {[_state,"allDestroyed",false] call ALIVE_fnc_hashSet};
-
-    // DIAG-STRIP #1002: kept because it is what identified the fault above and it is the
-    // only way to tell three lookalike failures apart. A target reading intact at its
-    // original position while the building is visibly gone means the destruction never
-    // reached this machine. No line at all around the moment of destruction means nothing
-    // is re-checking the task. And the verdict below says what this code concluded, so a
-    // future report of the same shape does not need the reasoning done again from raw
-    // properties.
-    if (!isNil "ALiVE_c2istar_taskDiag" && {ALiVE_c2istar_taskDiag}) then {
-        ["[C2ISTAR #1002 DIAG] target %1 (%2): isNull=%3 alive=%4 damage=%5 pos=%6 -> destroyed=%7",
-            _target,
-            typeOf _target,
-            isNull _target,
-            alive _target,
-            damage _target,
-            _pos,
-            _destroyed
-        ] call ALIVE_fnc_dump;
-    };
 } forEach _targets;
 
 [_state,"targets",_output] call ALIVE_fnc_hashSet;

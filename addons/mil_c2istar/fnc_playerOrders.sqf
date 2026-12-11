@@ -156,23 +156,6 @@ switch (_operation) do {
             };
         } forEach _groupTasks;
 
-        // DIAG-STRIP (#992): says what this group was holding and which of it the test above
-        // picked, so a log tells apart "found the one on the go" from "found nothing", and
-        // if it found nothing, whether that is because the group genuinely had nothing on or
-        // because the records are there and are being turned away. Carries the assignment
-        // type, since that is what now separates a task given to this group from one the
-        // commander handed to the whole side.
-        // Gate: ALiVE_c2istar_taskDiag = true.
-        if (!isNil "ALiVE_c2istar_taskDiag" && {ALiVE_c2istar_taskDiag}) then {
-            ["[C2ISTAR #992 DIAG] lookup group=%1 groupTasks=%2 matched=%3",
-                _groupID, count _groupTasks, _currentTask param [0, "<none>"]] call ALiVE_fnc_dump;
-            {
-                ["[C2ISTAR #992 DIAG]   record id=%1 state=%2 apply=%3 current=%4 parent=%5 source=%6",
-                    _x param [0, ""], _x param [8, ""], _x param [9, ""], _x param [10, ""],
-                    _x param [11, ""], _x param [12, ""]] call ALiVE_fnc_dump;
-            } forEach _groupTasks;
-        };
-
         _result = _currentTask;
     };
     case "getTaskManagedParams": {
@@ -471,14 +454,6 @@ switch (_operation) do {
 
         private _taskID = format ["OPORD_%1_%2", _groupID, floor (diag_tickTime * 10)];
 
-        // DIAG-STRIP (#992): this site and the one in the task request handler mint the same
-        // ID shape, so an ID alone cannot say whether an order came from someone pressing the
-        // menu or from the commander raising it unprompted. The tag can. Orders appearing
-        // between a player's clicks mean a second source is running.
-        // Gate: ALiVE_c2istar_taskDiag = true.
-        if (!isNil "ALiVE_c2istar_taskDiag" && {ALiVE_c2istar_taskDiag}) then {
-            ["[C2ISTAR #992 DIAG] minted by=TABLET id=%1 group=%2", _taskID, _groupID] call ALiVE_fnc_dump;
-        };
         private _taskPlayers = [_playerIDs, _playerNames];
         // The key reserved above travels with the order (index 12, with nothing at 11), so the
         // task counts that objective as its own rather than as taken. Only CaptureObjective and
@@ -518,7 +493,6 @@ switch (_operation) do {
             if (_builtLocation isEqualTo []) then { _builtLocation = _taskLocation };
 
             private _managedTaskParams = [ALIVE_taskHandler, "managedTaskParams"] call ALiVE_fnc_hashGet;
-            private _remembered = false;
 
             if (!isNil "_managedTaskParams") then {
                 if !(_taskID in (_managedTaskParams select 1)) then {
@@ -536,17 +510,7 @@ switch (_operation) do {
                         [_taskParams, "strategicReservationKey", _reservationKey] call ALiVE_fnc_hashSet;
                     };
                     [_managedTaskParams, _taskID, _taskParams] call ALiVE_fnc_hashSet;
-                    _remembered = true;
                 };
-            };
-
-            // DIAG-STRIP (#992): says whether this order was written down well enough for
-            // the next request to avoid it. remembered=false means the next request has
-            // nothing to steer away from and can hand back the same objective.
-            // Gate: ALiVE_c2istar_taskDiag = true.
-            if (!isNil "ALiVE_c2istar_taskDiag" && {ALiVE_c2istar_taskDiag}) then {
-                ["[C2ISTAR #992 DIAG] remembered id=%1 ok=%2 key=%3 pos=%4 reserved=%5",
-                    _taskID, _remembered, _reservationKey, _builtLocation, _taskLocation] call ALiVE_fnc_dump;
             };
 
             ["rememberOrder", [_groupID, _builtLocation, _reservationKey, _taskType]] call MAINCLASS;
@@ -733,14 +697,6 @@ switch (_operation) do {
 
         private _currentTask = ["getGroupCurrentParentTask", [_groupID]] call MAINCLASS;
 
-        // DIAG-STRIP (#992): says whether the replace branch below was entered at all. The
-        // only delete in this flow sits inside it, so a log showing found=false on every
-        // request is the whole of the reported fault. Gate: ALiVE_c2istar_taskDiag = true.
-        if (!isNil "ALiVE_c2istar_taskDiag" && {ALiVE_c2istar_taskDiag}) then {
-            ["[C2ISTAR #992 DIAG] requestOrder group=%1 replaceRequested=%2 foundCurrent=%3",
-                _groupID, _replaceCurrent, !(_currentTask isEqualTo [])] call ALiVE_fnc_dump;
-        };
-
         // What to steer away from, taken from the last few orders this group was given
         // rather than only the one it is holding. See the rememberOrder case above for
         // why one is not enough.
@@ -793,14 +749,12 @@ switch (_operation) do {
                 _excludedTaskRootID = _taskID;
             };
 
-            private _positionFromRecord = false;
             private _thisPosition = [];
             private _thisReservationKey = [];
 
             if !(_currentTaskParams isEqualTo []) then {
                 _thisPosition = [_currentTaskParams, "strategicObjectivePosition", []] call ALiVE_fnc_hashGet;
                 _thisReservationKey = [_currentTaskParams, "strategicReservationKey", []] call ALiVE_fnc_hashGet;
-                _positionFromRecord = !(_thisPosition isEqualTo []);
             };
 
             if (_thisPosition isEqualTo []) then {
@@ -814,22 +768,6 @@ switch (_operation) do {
             if !(_thisReservationKey isEqualTo []) then {
                 _currentReservationKeys pushBackUnique _thisReservationKey;
                 _excludedReservationKeys pushBackUnique _thisReservationKey;
-            };
-
-            // DIAG-STRIP (#992): the other half of the pair above. This says what the
-            // request is actually steering away from. A missing key with a position that
-            // came from the task rather than the record means only the ten metre position
-            // test is doing any work. Both missing means nothing is being avoided at all,
-            // and the same objective can come back however often it is asked for.
-            // Gate: ALiVE_c2istar_taskDiag = true.
-            if (!isNil "ALiVE_c2istar_taskDiag" && {ALiVE_c2istar_taskDiag}) then {
-                ["[C2ISTAR #992 DIAG] avoiding id=%1 recordFound=%2 key=%3 pos=%4 posFromRecord=%5",
-                    _taskID,
-                    !(_currentTaskParams isEqualTo []),
-                    _excludedReservationKeys,
-                    _excludedPositions,
-                    _positionFromRecord
-                ] call ALiVE_fnc_dump;
             };
 
             // Both of these turn a request down, and both were written as exitWith. That leaves

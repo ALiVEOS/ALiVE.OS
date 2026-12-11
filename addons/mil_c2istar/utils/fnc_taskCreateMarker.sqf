@@ -173,9 +173,6 @@ if(_markerShape == "ICON") then {
 // icon is effectively invisible but the engine still renders the
 // marker text. Both markers get added to the task's marker set so
 // taskDeleteMarkersForPlayers cleans them up together.
-if (!isNil "ALiVE_mil_c2istar_debug" && {ALiVE_mil_c2istar_debug}) then {
-    ["DIAG-STRIP taskCreateMarker: taskID=%1 markerText='%2' markerShape=%3 markerType=%4", _taskID, _markerText, _markerShape, _markerType] call ALiVE_fnc_dump;
-};
 private _mText = "";
 // With the map label layer on (Addon Options > Tidy map labels) the layer writes the name in black
 // beside the icon, clear of other names, so no second marker is needed (ALiVE_fnc_mapPins)
@@ -225,13 +222,7 @@ if(!_layer && {_markerText != ""} && {_markerShape == "ICON"}) then {
     _mText setMarkerSizeLocal [0.5, 0.5];
     _mText setMarkerAlphaLocal _markerAlpha;
     _mText setMarkerTextLocal _markerText;
-    if (!isNil "ALiVE_mil_c2istar_debug" && {ALiVE_mil_c2istar_debug}) then {
-        ["DIAG-STRIP taskCreateMarker: sibling created name='%1' pos=%2 text='%3' alpha=%4", _mText, _textPos, _markerText, _markerAlpha] call ALiVE_fnc_dump;
-    };
 } else {
-    if (!isNil "ALiVE_mil_c2istar_debug" && {ALiVE_mil_c2istar_debug}) then {
-        ["DIAG-STRIP taskCreateMarker: sibling SKIPPED taskID=%1 markerText='%2' markerShape=%3 - reason=%4", _taskID, _markerText, _markerShape, if (_markerText == "") then { "empty markerText" } else { format ["non-ICON shape (%1)", _markerShape] }] call ALiVE_fnc_dump;
-    };
     if(_markerText != "" && {!_layer}) then {
         // Non-ICON shape (ELLIPSE / RECTANGLE) - keep text on the
         // primary since the sibling-overlay trick is icon-specific.

@@ -231,14 +231,6 @@ switch (_taskState) do {
             } forEach _convoyObjects;
         };
 
-        if (_debug && {_heliProfileID != ""}) then {
-            private _vP = [ALIVE_profileHandler, "getProfile", _heliProfileID] call ALIVE_fnc_profileHandler;
-            private _hO = if (isNil "_vP") then {objNull} else {_vP select 2 select 10};
-            ["C2ISTAR heli task [DIAG-STRIP-426]: %1 (id %2 latch %3) state=%4 anyAlive=%5 anyNonNull=%6 profNil=%7 heliNull=%8 heliPos=%9",
-                _taskID, _convoyID, _latchVar, _convoyState, _anyAlive, _anyNonNull, isNil "_vP", isNull _hO,
-                (if (isNull _hO) then {[0,0,0]} else {getPos _hO})] call ALiVE_fnc_dump;
-        };
-
         // fast-path: target died before the ML monitor could latch "destroyed"
         if (_convoyState == "enroute" && _anyNonNull && {!_anyAlive}) then { _convoyState = "destroyed"; };
 
@@ -247,7 +239,7 @@ switch (_taskState) do {
         // this task owns the population effect
         _fnc_terminate = {
             params ["_stateOut","_broadcast","_outcome"];
-            if (_debug) then { ["C2ISTAR heli/convoy task [DIAG-STRIP-426]: %1 (id %2) latch state '%3' -> %4 (outcome %5)", _taskID, _convoyID, _convoyState, _stateOut, _outcome] call ALiVE_fnc_dump; };
+            if (_debug) then { ["C2ISTAR heli/convoy task: %1 (id %2) latch state '%3' -> %4 (outcome %5)", _taskID, _convoyID, _convoyState, _stateOut, _outcome] call ALiVE_fnc_dump; };
             [_params,"nextTask",""] call ALIVE_fnc_hashSet;
             _task set [8,_stateOut];
             _task set [10,"N"];

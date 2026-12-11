@@ -900,17 +900,6 @@ ALIVE_fnc_COPDeriveActivity = {
              _broadcastCount, _cycleMs]
         ] call ALIVE_fnc_COPLog;
 
-        // DIAG-STRIP held-count visibility log (always logged via
-        // ALiVE_fnc_dump independent of ALIVE_COP_DEBUG_LEVEL, gated by
-        // mil_c2istar's debug attribute). Helps testers confirm the
-        // predicate is firing without bumping COP debug level. Sweep
-        // out alongside the other DIAG-STRIP entries during the
-        // end-of-overhauls cleanup pass.
-        if (!isNil "ALiVE_mil_c2istar_debug" && {ALiVE_mil_c2istar_debug}) then {
-            ["ALIVE-%1 COP DIAG-STRIP - held count [Cycle %2] W=%3 E=%4 G=%5 (objs scanned %6, matched %7)",
-                time, _cycleCount, _heldW, _heldE, _heldG, _totalObjScanned, _totalObjMatched] call ALiVE_fnc_dump;
-        };
-
         // Cycle 1 cold-start exemption (same rationale as Loop A).
         private _warnThreshold = if (_cycleCount == 1) then { ALIVE_COP_DEBUG_PERF_WARN_CYCLE1_MS } else { ALIVE_COP_DEBUG_PERF_WARN_MS };
         if (_cycleMs > _warnThreshold) then {

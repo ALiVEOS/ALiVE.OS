@@ -1152,20 +1152,11 @@ switch(_operation) do {
         _debug = [_logic, "debug"] call MAINCLASS;
 
         // Mirror the module Debug attribute into the module-wide debug flag the
-        // DIAG-STRIP traces gate on (COP server/render loops, task utils). That
+        // debug traces gate on (COP render loop, task utils). That
         // flag had no setter — it was console-only — so enabling Debug in Eden
         // never surfaced those traces. Set per machine (init runs everywhere), so
         // the server-side COP loop honours it too.
         ALiVE_mil_c2istar_debug = _debug;
-
-        // Same for the task diagnostics flag. Nothing in a mission sets
-        // ALiVE_c2istar_taskDiag -- it was console-only -- and the traces it gates sit
-        // in the task manager loop, which runs on the server, so asking a reporter for
-        // a log meant asking them to set a global server side first. Turning the
-        // module's Debug attribute on now raises it here too, on every machine init
-        // touches. Only ever raised, never cleared, so setting the flag by hand on a
-        // mission with Debug off still works.
-        if (_debug) then { ALiVE_c2istar_taskDiag = true; };
 
         // Distribute the consolidated auto-task faction picker into the six
         // per-slot vars the auto-task generator reads (autoGenerateBluforFaction
