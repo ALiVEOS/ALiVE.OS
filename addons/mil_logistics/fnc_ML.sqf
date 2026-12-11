@@ -5370,6 +5370,8 @@ switch(_operation) do {
                 _v
             };
             createVehicleCrew _truck;
+            // the resupply crew is ALiVE's: keep it out of other AI mods, as every other crew ALiVE makes is
+            ["guard", [group driver _truck]] call ALiVE_fnc_modConflicts;
             _truck allowDamage false;
             [{_this allowDamage true;}, _truck, 15] call CBA_fnc_waitAndExecute;
             private _truckGrp = group (driver _truck);
@@ -5633,6 +5635,8 @@ switch(_operation) do {
                     _v
                 };
                 createVehicleCrew _truck;
+                // the resupply crew is ALiVE's: keep it out of other AI mods, as every other crew ALiVE makes is
+                ["guard", [group driver _truck]] call ALiVE_fnc_modConflicts;
 
                 // Settle window mirroring the profile / roadblock
                 // / civilian-vehicle paths. 15 s of damage immunity
