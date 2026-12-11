@@ -503,7 +503,8 @@ if(_debug) then {
     _vehicleKind = _vehicleClass call ALIVE_fnc_vehicleGetKindOf;
     _playerVehicle = false;
 
-    if(!(_vehicleClass in _vehicleBlacklist) && !(_vehicle getVariable ["ALIVE_CombatSupport",false]))then {
+    // a seat, bed or cargo pod made as a static weapon has no turret, so no gun: it is scenery, not a vehicle to profile
+    if(!(_vehicleClass in _vehicleBlacklist) && !(_vehicle getVariable ["ALIVE_CombatSupport",false]) && {!(_vehicle isKindOf "StaticWeapon") || {(allTurrets [_vehicle, false]) isNotEqualTo []}})then {
 
         if((_vehicle getVariable ["profileID",""]) == "" && _vehicleKind !="Vehicle") then {
 

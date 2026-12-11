@@ -347,6 +347,8 @@ _vehicleCount = 0;
         && !(_vehicle getVariable ["ALIVE_CombatSupport",false])
         && !(_vehicle getVariable ["ALIVE_profileIgnore",false])
         && !(_vehicle getVariable ["ALIVE_Convoy",false])
+        // a seat, bed or cargo pod made as a static weapon has no turret, so no gun: it is scenery, not a vehicle to profile
+        && {!(_vehicle isKindOf "StaticWeapon") || {(allTurrets [_vehicle, false]) isNotEqualTo []}}
         ) then {
         if((_vehicle getVariable ["profileID",""]) == "" && (_vehicle getVariable ["agentID",""]) == "" && _vehicleKind !="Vehicle") then {
 
