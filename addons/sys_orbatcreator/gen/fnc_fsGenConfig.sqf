@@ -114,9 +114,11 @@ if (_isOpt) then {
     // this export declares the faction to ALiVE (CfgALiVEFactions below)
     if (_plan getOrDefault ["hook", false]) then { _lines pushBack "        ALiVE_FS_alive = 1;" };
     _lines pushBack "    };";
-    // a mission saved with a unit of the old export lists the old patch; without the class it will not load
+    // a mission saved with a unit of the old export lists the old patch; without the class it will not load. It needs
+    // what the faction needs, not the faction's own patch: a class requiring a patch in the same config.cpp stops the
+    // game with "Circular addon dependency detected" naming the faction's patch twice (#1260)
     {
-        _lines pushBack format ["    class %1 { units[] = {}; weapons[] = {}; requiredVersion = 2.14; requiredAddons[] = %2; ALiVE_FS_tag = %3; };", _x, [_patch] call _a, _tag call _q];
+        _lines pushBack format ["    class %1 { units[] = {}; weapons[] = {}; requiredVersion = 2.14; requiredAddons[] = %2; ALiVE_FS_tag = %3; };", _x, _requires call _a, _tag call _q];
     } forEach _legacy;
     _lines append [
         "};",
