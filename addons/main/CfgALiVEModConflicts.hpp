@@ -66,4 +66,55 @@ class CfgALiVEModConflicts {
         unitVars[] = {};
         unitVarsWithBehaviour[] = {};
     };
+    class DCO_SoldierFSM {
+        name = "DCO Soldier FSM";
+        patches[] = {"soldierFSM"};
+        missionVar = "";
+        effect = "it takes over how ALiVE's soldiers react in a fight (dodging, hunting, hunkering down, surrendering) and moves ALiVE's groups to the machine it runs on";
+        handling = "ALiVE's groups and soldiers are left out of DCO Soldier FSM";
+        // its init, group hand-over (setGroupOwner) and battlefield scans all skip a group or unit carrying it
+        groupVars[] = {"SFSM_Excluded"};
+        unitVars[] = {"SFSM_Excluded"};
+        unitVarsWithBehaviour[] = {};
+    };
+    class Drongos_AirOps {
+        name = "Drongo's Air Operations";
+        patches[] = {"DrongosAirOps"};
+        missionVar = "";
+        effect = "it takes ALiVE's aircraft for its own patrols and air strikes";
+        handling = "ALiVE's groups are left out of Drongo's Air Operations";
+        groupVars[] = {"daoExclude"};
+        unitVars[] = {};
+        unitVarsWithBehaviour[] = {};
+    };
+    class Drongos_AIFireSupport {
+        name = "Drongo's AI Fire Support";
+        patches[] = {"DrongosAIfireSupport"};
+        missionVar = "";
+        effect = "it uses ALiVE's artillery and aircraft for its own fire missions";
+        handling = "ALiVE's groups are left out of Drongo's AI Fire Support";
+        groupVars[] = {"dafsExclude"};
+        unitVars[] = {};
+        unitVarsWithBehaviour[] = {};
+    };
+    class Drongos_CommandEnhancement {
+        name = "Drongo's Command Enhancement";
+        patches[] = {"DrongosCommandEnhancement"};
+        missionVar = "";
+        effect = "it lists ALiVE's groups on its command tablet, so players can give them orders";
+        handling = "ALiVE's groups are left out of Drongo's Command Enhancement and off its tablet; a group a player leads stays the player's";
+        groupVars[] = {"dceExclude"};
+        unitVars[] = {};
+        unitVarsWithBehaviour[] = {};
+    };
+    class AI_HeliDecelerate {
+        name = "AI Helicopter Decelerate No Climbing";
+        patches[] = {"AHDNC_main"};
+        missionVar = "";
+        effect = "it changes how AI helicopters slow down before landing, ALiVE's transport and resupply helicopters included";
+        handling = "";
+        groupVars[] = {};
+        unitVars[] = {};
+        unitVarsWithBehaviour[] = {};
+    };
 };
