@@ -1209,7 +1209,12 @@ switch(_operation) do {
                 _isPlayer = _profile select 2 select 30;
             };
 
-            if!(_isPlayer) then {
+            // A group with no men left (an empty vehicle sentry was found in a save) is left out, as a
+            // player's is: the load would bring back a group of nobody. The load already drops a vehicle's
+            // link to a group the save doesn't hold.
+            private _noMen = _profileType == "entity" && {count (_profile select 2 select 11) == 0};
+
+            if (!_isPlayer && {!_noMen}) then {
 
                 _vehicleAssignments = _profile select 2 select 7;
                 _assignmentKeys = _vehicleAssignments select 1;
