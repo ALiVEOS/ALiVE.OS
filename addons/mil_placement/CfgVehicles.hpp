@@ -54,6 +54,12 @@ class CfgVehicles {
                                 property = "ALiVE_mil_placement_sizeFilter"; displayName = "$STR_ALIVE_MP_SIZE_FILTER"; tooltip = "$STR_ALIVE_MP_SIZE_FILTER_COMMENT"; defaultValue = """0""";
                                 class Values { class NONE{name="$STR_ALIVE_MP_SIZE_FILTER_NONE";value="0";default=1;}; class SMALL{name="$STR_ALIVE_MP_SIZE_FILTER_SMALL";value="100";}; class MEDIUM{name="$STR_ALIVE_MP_SIZE_FILTER_MEDIUM";value="200";}; class LARGE{name="$STR_ALIVE_MP_SIZE_FILTER_LARGE";value="300";}; class SMALL_INVERSE{name="$STR_ALIVE_MP_SIZE_FILTER_SMALL_INVERSE";value="-100";}; class MEDIUM_INVERSE{name="$STR_ALIVE_MP_SIZE_FILTER_MEDIUM_INVERSE";value="-200";}; class LARGE_INVERSE{name="$STR_ALIVE_MP_SIZE_FILTER_LARGE_INVERSE";value="-300";}; };
                         };
+                        // Objective size by (#1267): what the Size Filter measures. Area (default) keeps today's behaviour
+                        class sizeFilterBy : Combo
+                        {
+                                property = "ALiVE_mil_placement_sizeFilterBy"; displayName = "$STR_ALIVE_MP_SIZE_FILTER_BY"; tooltip = "$STR_ALIVE_MP_SIZE_FILTER_BY_COMMENT"; defaultValue = """AREA""";
+                                class Values { class AREA{name="$STR_ALIVE_MP_SIZE_FILTER_BY_AREA";value="AREA";default=1;}; class BUILDINGS{name="$STR_ALIVE_MP_SIZE_FILTER_BY_BUILDINGS";value="BUILDINGS";}; };
+                        };
                         class priorityFilter : Combo
                         {
                                 property = "ALiVE_mil_placement_priorityFilter"; displayName = "$STR_ALIVE_MP_PRIORITY_FILTER"; tooltip = "$STR_ALIVE_MP_PRIORITY_FILTER_COMMENT"; defaultValue = """0""";

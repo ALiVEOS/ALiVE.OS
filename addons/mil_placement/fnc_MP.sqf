@@ -470,6 +470,10 @@ switch(_operation) do {
     case "sizeFilter": {
         _result = [_logic,_operation,_args,DEFAULT_SIZE_FILTER] call ALIVE_fnc_OOsimpleOperation;
     };
+    // Return what the Size filter measures: "AREA" (the objective's radius) or "BUILDINGS" (#1267)
+    case "sizeFilterBy": {
+        _result = [_logic,_operation,_args,"AREA"] call ALIVE_fnc_OOsimpleOperation;
+    };
     // Return the Priority filter
     case "priorityFilter": {
         _result = [_logic,_operation,_args,DEFAULT_PRIORITY_FILTER] call ALIVE_fnc_OOsimpleOperation;
@@ -748,6 +752,15 @@ switch(_operation) do {
                 _taor = [_logic,"taor"] call MAINCLASS;
                 _blacklist = [_logic,"blacklist"] call MAINCLASS;
                 _sizeFilter = parseNumber ([_logic,"sizeFilter"] call MAINCLASS);
+                // Objective size by Buildings (#1267): the same choices count buildings. Military objectives are 100-199 m
+                // across on most maps, so radius sorts them hardly at all, while the building count runs from 1 to 60:
+                // small, medium and large become 3, 6 and 10 buildings (on Altis, Takistan, Tanoa, Malden and Chernarus
+                // about a third, a sixth and a twelfth of the objectives have that many)
+                private _sizeByBuildings = (toUpper format ["%1", [_logic,"sizeFilterBy"] call MAINCLASS]) == "BUILDINGS";
+                if (_sizeByBuildings && {_sizeFilter != 0}) then {
+                    private _bld = switch (abs _sizeFilter) do { case 100: {3}; case 200: {6}; case 300: {10}; default {round ((abs _sizeFilter) / 30) max 1} };
+                    _sizeFilter = _bld * ([1, -1] select (_sizeFilter < 0));
+                };
                 _priorityFilter = parseNumber ([_logic,"priorityFilter"] call MAINCLASS);
                 _randomCampsMil = (parseNumber format ["%1", [_logic,"randomCamps"] call MAINCLASS]) max 0;
 
@@ -851,7 +864,7 @@ switch(_operation) do {
                 PROFILE_SCOPE(MPMILFILTER, "ALiVE MP startup: filter military and special clusters")
                 // With Strengthen on, priorities are raised before the priority filter, below, so a fortified
                 // position can pass a filter its base rank would fail
-                _clusters = [_clusters,_sizeFilter,[_priorityFilter, -999999] select _fwRaise] call ALIVE_fnc_copyClusters;
+                _clusters = [_clusters,_sizeFilter,[_priorityFilter, -999999] select _fwRaise, _sizeByBuildings] call ALIVE_fnc_copyClusters;
                 _clusters = [_clusters, _taor] call ALIVE_fnc_clustersInsideMarker;
                 _clusters = [_clusters, _blacklist] call ALIVE_fnc_clustersOutsideMarker;
 
@@ -908,7 +921,7 @@ switch(_operation) do {
                         ["MP %1 - Fieldworks set to %2, but the %3 clusters file has no fieldwork groups (an index made before v3.1): no fieldwork objectives", _faction, _fwUse, worldName] call ALiVE_fnc_dump;
                     } else {
                         private _fwClusters = ALIVE_clustersMilFieldwork select 2;
-                        _fwClusters = [_fwClusters, _sizeFilter, -999999] call ALIVE_fnc_copyClusters;
+                        _fwClusters = [_fwClusters, _sizeFilter, -999999, _sizeByBuildings] call ALIVE_fnc_copyClusters;
                         // A group ranks as Strengthen would rank it: the priority per fieldwork, up to the limit, then the
                         // same priority filter as every other objective
                         if (_fwRaise) then { { [_x, "priority", ((count ([_x, "nodes", []] call ALIVE_fnc_hashGet)) * _fwEach) min _fwMax] call ALIVE_fnc_hashSet } forEach _fwClusters };
@@ -942,21 +955,21 @@ switch(_operation) do {
                 //Move on to special objectives
                 if !(isnil "ALIVE_clustersMilHQ") then {
                     _HQClusters = ALIVE_clustersMilHQ select 2;
-                    _HQClusters = [_HQClusters,_sizeFilter,_priorityFilter] call ALIVE_fnc_copyClusters;
+                    _HQClusters = [_HQClusters,_sizeFilter,_priorityFilter, _sizeByBuildings] call ALIVE_fnc_copyClusters;
                     _HQClusters = [_HQClusters, _taor] call ALIVE_fnc_clustersInsideMarker;
                     _HQClusters = [_HQClusters, _blacklist] call ALIVE_fnc_clustersOutsideMarker;
                 };
 
                 if !(isnil "ALIVE_clustersMilAir") then {
                     _airClusters = ALIVE_clustersMilAir select 2;
-                    _airClusters = [_airClusters,_sizeFilter,_priorityFilter] call ALIVE_fnc_copyClusters;
+                    _airClusters = [_airClusters,_sizeFilter,_priorityFilter, _sizeByBuildings] call ALIVE_fnc_copyClusters;
                     _airClusters = [_airClusters, _taor] call ALIVE_fnc_clustersInsideMarker;
                     _airClusters = [_airClusters, _blacklist] call ALIVE_fnc_clustersOutsideMarker;
                 };
 
                 if !(isnil "ALIVE_clustersMilHeli") then {
                     _heliClusters = ALIVE_clustersMilHeli select 2;
-                    _heliClusters = [_heliClusters,_sizeFilter,_priorityFilter] call ALIVE_fnc_copyClusters;
+                    _heliClusters = [_heliClusters,_sizeFilter,_priorityFilter, _sizeByBuildings] call ALIVE_fnc_copyClusters;
                     _heliClusters = [_heliClusters, _taor] call ALIVE_fnc_clustersInsideMarker;
                     _heliClusters = [_heliClusters, _blacklist] call ALIVE_fnc_clustersOutsideMarker;
                 };

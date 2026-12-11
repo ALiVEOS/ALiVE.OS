@@ -1594,4 +1594,40 @@
     <Portuguese>Grupos de fortificações transformados em objetivos próprios, os maiores primeiro, até esta parcela dos outros objetivos militares do módulo. Cada objetivo recebe uma parte igual das forças, então use com moderação. Em branco usa a predefinição: 25 em Objetivos próprios, senão 0.</Portuguese>
     <Russian>Группы укреплений, превращённые в отдельные цели, начиная с крупнейших, до этой доли от прочих военных целей модуля. Каждая цель получает равную часть сил, так что не завышайте. Пусто — из пресета: 25 для «Собственные цели», иначе 0.</Russian>
 </Key>
+<Key ID="STR_ALIVE_MP_SIZE_FILTER_BY">
+    <English>Objective Size By:</English>
+    <Chinesesimp>目标大小依据：</Chinesesimp>
+    <Chinese>目標大小依據：</Chinese>
+    <Spanish>Tamaño del objetivo según:</Spanish>
+    <French>Taille de l'objectif selon :</French>
+    <Portuguese>Tamanho do objetivo por:</Portuguese>
+    <Russian>Размер цели по:</Russian>
+</Key>
+<Key ID="STR_ALIVE_MP_SIZE_FILTER_BY_COMMENT">
+    <English>What the Size Filter measures. Area (the default) uses the objective's radius, as before. Buildings counts its buildings instead: the small, medium and large choices mean at least (or, for the "only" choices, at most) 3, 6 and 10 buildings. A packed site then counts as large, and a few buildings spread over a wide area count as small.</English>
+    <Chinesesimp>尺寸筛选所衡量的内容。面积（默认）按目标半径计算，与以前相同。建筑则改为计算其建筑数量：小、中、大选项分别表示至少（对于“只有”选项则为至多）3、6 和 10 座建筑。这样密集的地点算作大型，而分散在大片区域的少数建筑算作小型。</Chinesesimp>
+    <Chinese>尺寸篩選所衡量的內容。面積（預設）按目標半徑計算，與以前相同。建築則改為計算其建築數量：小、中、大選項分別表示至少（對於「只有」選項則為至多）3、6 和 10 座建築。這樣密集的地點算作大型，而分散在大片區域的少數建築算作小型。</Chinese>
+    <Spanish>Lo que mide el filtro de tamaño. Área (por defecto) usa el radio del objetivo, como antes. Edificios cuenta sus edificios: las opciones pequeño, mediano y grande significan al menos (o, en las opciones "solo", como mucho) 3, 6 y 10 edificios. Así un sitio denso cuenta como grande y unos pocos edificios dispersos en un área amplia cuentan como pequeño.</Spanish>
+    <French>Ce que mesure le filtre de taille. Surface (par défaut) utilise le rayon de l'objectif, comme avant. Bâtiments compte ses bâtiments : les choix petit, moyen et grand signifient au moins (ou, pour les choix « seulement », au plus) 3, 6 et 10 bâtiments. Un site dense compte alors comme grand, et quelques bâtiments dispersés sur une grande zone comme petit.</French>
+    <Portuguese>O que o filtro de tamanho mede. Área (predefinição) usa o raio do objetivo, como antes. Edifícios conta os seus edifícios: as opções pequeno, médio e grande significam pelo menos (ou, nas opções "apenas", no máximo) 3, 6 e 10 edifícios. Assim um local denso conta como grande e poucos edifícios espalhados por uma área ampla contam como pequeno.</Portuguese>
+    <Russian>Что измеряет фильтр размера. Площадь (по умолчанию) использует радиус цели, как раньше. Здания считает её здания: малый, средний и большой варианты означают не менее (а для вариантов «только» — не более) 3, 6 и 10 зданий. Тогда плотная застройка считается большой, а несколько зданий на большой площади — малой.</Russian>
+</Key>
+<Key ID="STR_ALIVE_MP_SIZE_FILTER_BY_AREA">
+    <English>Area (radius)</English>
+    <Chinesesimp>面积（半径）</Chinesesimp>
+    <Chinese>面積（半徑）</Chinese>
+    <Spanish>Área (radio)</Spanish>
+    <French>Surface (rayon)</French>
+    <Portuguese>Área (raio)</Portuguese>
+    <Russian>Площадь (радиус)</Russian>
+</Key>
+<Key ID="STR_ALIVE_MP_SIZE_FILTER_BY_BUILDINGS">
+    <English>Buildings (count)</English>
+    <Chinesesimp>建筑（数量）</Chinesesimp>
+    <Chinese>建築（數量）</Chinese>
+    <Spanish>Edificios (número)</Spanish>
+    <French>Bâtiments (nombre)</French>
+    <Portuguese>Edifícios (número)</Portuguese>
+    <Russian>Здания (количество)</Russian>
+</Key>
 </Container></Package></Project>
