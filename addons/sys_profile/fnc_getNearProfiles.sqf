@@ -38,6 +38,9 @@ params [
     ["_preciseDistance", true]
 ];
 
+// a mission with no Virtual AI module has no profiles to find (objective checks still ask)
+if (isNil "ALiVE_profileSystem") exitWith { [] };
+
 private _spacialGrid = [ALiVE_profileSystem,"spacialGridProfiles"] call ALiVE_fnc_hashGet;
 private _near = _spacialGrid call ["findInRange", [_position,_radius,_filter2D,true,_preciseDistance]];
 
