@@ -386,4 +386,40 @@
     <Chinesesimp>所有呼号,这是 %1 , %2 已返回基地, %3 任务完成。完毕。</Chinesesimp>
     <Spanish>A todos los indicativos, aquí %1, %2 ha regresado a la base, misión %3 completada. Corto.</Spanish>
 </Key>
+<Key ID="STR_ALIVE_ATO_HINT_TITLE">
+    <English>Air Operations</English>
+    <Chinesesimp>空中作战</Chinesesimp>
+    <Chinese>空中作戰</Chinese>
+    <Spanish>Operaciones aéreas</Spanish>
+    <French>Opérations aériennes</French>
+    <Portuguese>Operações aéreas</Portuguese>
+    <Russian>Воздушные операции</Russian>
+</Key>
+<Key ID="STR_ALIVE_ATO_HINT_SHORT">
+    <English>The Air Component Commander</English>
+    <Chinesesimp>空军部队指挥官</Chinesesimp>
+    <Chinese>空軍部隊指揮官</Chinese>
+    <Spanish>El comandante del componente aéreo</Spanish>
+    <French>Le commandant de la composante aérienne</French>
+    <Portuguese>O comandante do componente aéreo</Portuguese>
+    <Russian>Командующий воздушным компонентом</Russian>
+</Key>
+<Key ID="STR_ALIVE_ATO_HINT_DESC">
+    <English>With the %3Military Air Component Commander%4 module, a commander flies its side's aircraft and drones from its airbases. It plans its own missions: close air support, strikes, air defence, reconnaissance, transport and rescue. The AI Commanders on its side ask it for support too.%1%2To ask for close air support yourself, open the ALiVE menu, then %3C2ISTAR%4, choose %3Request CAS%4 and click the target on the map. The radio tells your side whether it was accepted or turned down.%1%2If the mission allows it, you can fly the commander's aircraft. It takes an aircraft back once you get out.%1%2It can hand players tasks through C2ISTAR: rescue a downed crew, intercept hostile aircraft, or destroy an air defence site its own jets can't attack.%1%2With its radio on, players on its side hear the airbase: aircraft scrambling, on station, heading home and lost.</English>
+    <Chinesesimp>有了 %3Military Air Component Commander%4 模块，一名指挥官会从其空军基地出动本方的飞机和无人机。它会自行规划任务：近距离空中支援、打击、防空、侦察、运输和救援。本方的 AI 指挥官也会向它请求支援。%1%2要自己请求近距离空中支援，打开 ALiVE 菜单，然后选择 %3C2ISTAR%4，选择 %3Request CAS%4 并在地图上点击目标。无线电会告诉你方请求是被接受还是被拒绝。%1%2如果任务允许，你可以驾驶这名指挥官的飞机。你下机后，它会收回该飞机。%1%2它可以通过 C2ISTAR 给玩家分配任务：营救被击落的机组、拦截敌方飞机，或摧毁它自己的喷气机无法攻击的防空阵地。%1%2开启其无线电后，本方玩家会听到空军基地的通话：飞机紧急起飞、到达阵位、返航和损失。</Chinesesimp>
+    <Chinese>有了 %3Military Air Component Commander%4 模組，一名指揮官會從其空軍基地出動本方的飛機和無人機。它會自行規劃任務：近距離空中支援、打擊、防空、偵察、運輸和救援。本方的 AI 指揮官也會向它請求支援。%1%2要自己請求近距離空中支援，打開 ALiVE 選單，然後選擇 %3C2ISTAR%4，選擇 %3Request CAS%4 並在地圖上點擊目標。無線電會告訴你方請求是被接受還是被拒絕。%1%2如果任務允許，你可以駕駛這名指揮官的飛機。你下機後，它會收回該飛機。%1%2它可以透過 C2ISTAR 給玩家分配任務：營救被擊落的機組、攔截敵方飛機，或摧毀它自己的噴射機無法攻擊的防空陣地。%1%2開啟其無線電後，本方玩家會聽到空軍基地的通話：飛機緊急起飛、到達陣位、返航和損失。</Chinese>
+    <Spanish>Con el módulo %3Military Air Component Commander%4, un comandante hace volar los aviones y drones de su bando desde sus bases aéreas. Planea sus propias misiones: apoyo aéreo cercano, ataques, defensa aérea, reconocimiento, transporte y rescate. Los comandantes de IA de su bando también le piden apoyo.%1%2Para pedir apoyo aéreo cercano tú mismo, abre el menú de ALiVE, luego %3C2ISTAR%4, elige %3Request CAS%4 y haz clic en el objetivo en el mapa. La radio le dice a tu bando si se ha aceptado o rechazado.%1%2Si la misión lo permite, puedes pilotar los aviones del comandante. Recupera un avión en cuanto te bajas.%1%2Puede dar tareas a los jugadores a través de C2ISTAR: rescatar a una tripulación derribada, interceptar aviones enemigos o destruir una defensa antiaérea que sus propios cazas no pueden atacar.%1%2Con su radio activada, los jugadores de su bando oyen a la base aérea: aviones despegando, en posición, volviendo a la base y perdidos.</Spanish>
+    <French>Avec le module %3Military Air Component Commander%4, un commandant fait voler les avions et drones de son camp depuis ses bases aériennes. Il planifie ses propres missions : appui aérien rapproché, frappes, défense aérienne, reconnaissance, transport et sauvetage. Les commandants IA de son camp lui demandent aussi de l'appui.%1%2Pour demander vous-même un appui aérien rapproché, ouvrez le menu ALiVE, puis %3C2ISTAR%4, choisissez %3Request CAS%4 et cliquez sur la cible sur la carte. La radio indique à votre camp si la demande est acceptée ou refusée.%1%2Si la mission le permet, vous pouvez piloter les avions du commandant. Il reprend un avion dès que vous en descendez.%1%2Il peut confier des tâches aux joueurs via C2ISTAR : secourir un équipage abattu, intercepter des avions ennemis ou détruire un site de défense aérienne que ses propres chasseurs ne peuvent pas attaquer.%1%2Avec sa radio activée, les joueurs de son camp entendent la base aérienne : avions qui décollent, en position, qui rentrent et perdus.</French>
+    <Portuguese>Com o módulo %3Military Air Component Commander%4, um comandante faz voar os aviões e drones do seu lado a partir das suas bases aéreas. Planeia as suas próprias missões: apoio aéreo próximo, ataques, defesa aérea, reconhecimento, transporte e resgate. Os comandantes de IA do seu lado também lhe pedem apoio.%1%2Para pedir apoio aéreo próximo, abre o menu do ALiVE, depois %3C2ISTAR%4, escolhe %3Request CAS%4 e clica no alvo no mapa. O rádio diz ao teu lado se o pedido foi aceite ou recusado.%1%2Se a missão o permitir, podes pilotar os aviões do comandante. Ele recupera um avião assim que sais dele.%1%2Pode dar tarefas aos jogadores através do C2ISTAR: resgatar uma tripulação abatida, intercetar aviões inimigos ou destruir uma defesa antiaérea que os seus próprios caças não conseguem atacar.%1%2Com o rádio ligado, os jogadores do seu lado ouvem a base aérea: aviões a descolar, em posição, a regressar e perdidos.</Portuguese>
+    <Russian>С модулем %3Military Air Component Commander%4 командующий поднимает самолёты и дроны своей стороны со своих авиабаз. Он сам планирует задачи: непосредственная авиаподдержка, удары, ПВО, разведка, транспорт и спасение. ИИ-командиры его стороны тоже запрашивают у него поддержку.%1%2Чтобы самому запросить авиаподдержку, откройте меню ALiVE, затем %3C2ISTAR%4, выберите %3Request CAS%4 и нажмите на цель на карте. По радио ваша сторона узнает, принят запрос или отклонён.%1%2Если миссия позволяет, вы можете летать на самолётах командующего. Он забирает самолёт, как только вы из него выходите.%1%2Он может давать игрокам задачи через C2ISTAR: спасти сбитый экипаж, перехватить вражеские самолёты или уничтожить позицию ПВО, которую его самолёты атаковать не могут.%1%2Когда его радио включено, игроки его стороны слышат авиабазу: взлёт, выход на позицию, возвращение и потери.</Russian>
+</Key>
+<Key ID="STR_ALIVE_ATO_HINT_TIP">
+    <English>Request CAS needs the same C2ISTAR access as the tablets, and is there only when the mission has this module.</English>
+    <Chinesesimp>Request CAS 需要与平板电脑相同的 C2ISTAR 权限，且仅在任务中有此模块时出现。</Chinesesimp>
+    <Chinese>Request CAS 需要與平板電腦相同的 C2ISTAR 權限，且僅在任務中有此模組時出現。</Chinese>
+    <Spanish>Request CAS necesita el mismo acceso a C2ISTAR que las tabletas y solo aparece si la misión tiene este módulo.</Spanish>
+    <French>Request CAS demande le même accès à C2ISTAR que les tablettes et n'apparaît que si la mission contient ce module.</French>
+    <Portuguese>Request CAS precisa do mesmo acesso ao C2ISTAR que os tablets e só aparece se a missão tiver este módulo.</Portuguese>
+    <Russian>Для Request CAS нужен тот же доступ к C2ISTAR, что и для планшетов, и пункт есть только если в миссии есть этот модуль.</Russian>
+</Key>
 </Container></Package></Project>
