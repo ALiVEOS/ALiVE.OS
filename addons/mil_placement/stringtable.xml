@@ -1205,14 +1205,15 @@
     <Portuguese>Grupos conforme o tamanho do objetivo:</Portuguese>
     <Russian>Группы по размеру объекта:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_MP_GROUPS_BY_SIZE_COMMENT">
-    <English>Yes (the default): bigger objectives get more of this module's groups, in proportion to their size, so a town holds more than a hamlet. Every objective still gets at least one group when there are enough to go round. No: the groups are shared out evenly.</English>
-    <Chinese>是（預設）：較大的目標按其大小獲得更多本模組的群組，因此城鎮比小村莊駐守更多。群組足夠時，每個目標仍至少有一個群組。否：群組平均分配。</Chinese>
-    <Chinesesimp>是（默认）：较大的目标按其大小获得更多本模块的群组，因此城镇比小村庄驻守更多。群组足够时，每个目标仍至少有一个群组。否：群组平均分配。</Chinesesimp>
-    <Spanish>Sí (por defecto): los objetivos más grandes reciben más grupos de este módulo, en proporción a su tamaño, así que una ciudad tiene más que una aldea. Cada objetivo sigue recibiendo al menos un grupo si hay suficientes. No: los grupos se reparten por igual.</Spanish>
-    <French>Oui (par défaut) : les objectifs plus grands reçoivent plus de groupes de ce module, en proportion de leur taille, donc une ville en a plus qu'un hameau. Chaque objectif garde au moins un groupe s'il y en a assez. Non : les groupes sont répartis également.</French>
-    <Portuguese>Sim (padrão): objetivos maiores recebem mais grupos deste módulo, em proporção ao seu tamanho, então uma cidade tem mais do que um vilarejo. Cada objetivo ainda recebe pelo menos um grupo quando há o suficiente. Não: os grupos são divididos igualmente.</Portuguese>
-    <Russian>Да (по умолчанию): крупные объекты получают больше групп этого модуля, пропорционально размеру, так что в городе их больше, чем в деревне. Каждый объект всё равно получает хотя бы одну группу, если групп хватает. Нет: группы делятся поровну.</Russian>
+    <English>Yes (the default): objectives that are bigger and have more buildings get more of this module's groups, so a town holds more than a hamlet or a lone building of the same size. Every objective still gets at least one group when there are enough to go round. No: the groups are shared out evenly.</English>
+    <Chinese>是（預設）：範圍較大且建築較多的目標獲得更多本模組的群組，因此城鎮比同樣大小的小村莊或單棟建築駐守更多。群組足夠時，每個目標仍至少有一個群組。否：群組平均分配。</Chinese>
+    <Chinesesimp>是（默认）：范围较大且建筑较多的目标获得更多本模块的群组，因此城镇比同样大小的小村庄或单栋建筑驻守更多。群组足够时，每个目标仍至少有一个群组。否：群组平均分配。</Chinesesimp>
+    <Spanish>Sí (por defecto): los objetivos más grandes y con más edificios reciben más grupos de este módulo, así que una ciudad tiene más que una aldea o un edificio aislado del mismo tamaño. Cada objetivo sigue recibiendo al menos un grupo si hay suficientes. No: los grupos se reparten por igual.</Spanish>
+    <French>Oui (par défaut) : les objectifs plus grands et avec plus de bâtiments reçoivent plus de groupes de ce module, donc une ville en a plus qu'un hameau ou un bâtiment isolé de même taille. Chaque objectif garde au moins un groupe s'il y en a assez. Non : les groupes sont répartis également.</French>
+    <Portuguese>Sim (padrão): objetivos maiores e com mais edifícios recebem mais grupos deste módulo, então uma cidade tem mais do que um vilarejo ou um edifício isolado do mesmo tamanho. Cada objetivo ainda recebe pelo menos um grupo quando há o suficiente. Não: os grupos são divididos igualmente.</Portuguese>
+    <Russian>Да (по умолчанию): более крупные объекты с большим числом зданий получают больше групп этого модуля, так что в городе их больше, чем в деревне или в отдельном здании того же размера. Каждый объект всё равно получает хотя бы одну группу, если групп хватает. Нет: группы делятся поровну.</Russian>
 </Key>
 <Key ID="STR_ALIVE_MP_SMALL_OBJECTIVE_GROUPS">
     <English>Groups at Camps and Fieldworks:</English>

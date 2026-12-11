@@ -2737,11 +2737,16 @@ switch(_operation) do {
             private _shareOf = [];
             for "_i" from 0 to _clusterCount - 1 do { _shareOf pushBack (_groupPerCluster + ([0, 1] select (_i < _groupsLeftOver))) };
             // Groups by Objective Size (#1218): shared out by each objective's size instead of evenly, so a town takes more
-            // groups than a hamlet. Every objective that would hold one evenly still does. On by default; No shares evenly
+            // groups than a hamlet. Every objective that would hold one evenly still does. On by default; No shares evenly.
+            // Size alone gave a lone building with a wide footprint as many groups as a packed town of the same radius
+            // (Spicy, Kujari: 176 m and 150 m), so the weight is size times the square root of the building count: a town
+            // of 25 buildings weighs five times a lone building of the same size, without one city taking every group
             private _bySize = (format ["%1", [_logic, "groupsByObjectiveSize"] call MAINCLASS]) == "true";
             if (_bySize && {_clusterCount > 1}) then {
                 private _total = 0; { _total = _total + _x } forEach _shareOf;
+                private _builds = _clusters apply { (count ([_x, "nodes", []] call ALiVE_fnc_hashGet)) max 1 };
                 private _sizes = _clusters apply { ([_x, "size", 100] call ALiVE_fnc_hashGet) max 50 };
+                { _sizes set [_forEachIndex, _x * sqrt (_builds select _forEachIndex)] } forEach _sizes;
                 private _sum = 0; { _sum = _sum + _x } forEach _sizes;
                 private _floor = [0, 1] select (_total >= _clusterCount);
                 private _exact = _sizes apply { (_total - _floor * _clusterCount) * _x / _sum };
@@ -2759,8 +2764,12 @@ switch(_operation) do {
                     _shareOf = _sizes apply {0};
                     for "_k" from 0 to _total - 1 do { _shareOf set [(_bySz select _k) select 1, 1] };
                 };
-                ["MP %1 - Groups by objective size: %2 objectives of %3 m, holding %4 groups", _faction, _clusterCount,
-                    _clusters apply { round ([_x, "size", 100] call ALiVE_fnc_hashGet) }, _shareOf] call ALiVE_fnc_dump;
+                // size m/buildings:groups for each objective, 40 to a line, as the RPT cuts a line at about 1000 characters
+                private _each = []; { _each pushBack format ["%1/%2:%3", round ([_x, "size", 100] call ALiVE_fnc_hashGet), _builds select _forEachIndex, _shareOf select _forEachIndex] } forEach _clusters;
+                for "_k" from 0 to _clusterCount - 1 step 40 do {
+                    ["MP %1 - Groups by objective size (m/buildings:groups), objectives %2-%3 of %4: %5", _faction, _k + 1, (_k + 40) min _clusterCount, _clusterCount,
+                        (_each select [_k, 40]) joinString " "] call ALiVE_fnc_dump;
+                };
             };
             if (_smallCap >= 0) then {
                 private _small = _clusters apply { [_x, "smallObjective", false] call ALiVE_fnc_hashGet };
