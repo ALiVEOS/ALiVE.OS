@@ -880,13 +880,18 @@ switch(_operation) do {
                 LZ_MAX_GRADIENT,
                 0
             ] call BIS_fnc_findSafePos;
+            // findSafePos hands back [x, y], and when it finds nothing the map's centre: made [x, y, 0] so the height
+            // test below reads a real height (on [x, y] it read past the end and turned every candidate down, so only
+            // roads were ever used), and a position far outside the search is skipped
+            if (_candidate isEqualType [] && {count _candidate == 2}) then { _candidate = [_candidate select 0, _candidate select 1, 0] };
+            if (_candidate isEqualType [] && {count _candidate > 1} && {(_candidate distance2D _centerPos) > _curRadius + 50}) then { _candidate = [] };
 
             if (_debug) then {
                 ["ML - prepareHelicopterLZ: Attempt %1 candidate %2",
                     _attempts + 1, _candidate] call ALiVE_fnc_dump;
             };
 
-            if (!(surfaceIsWater _candidate) && !(_candidate isEqualTo []) && (count _candidate < 3 || (_candidate select 2) < 10)) then {
+            if (!(_candidate isEqualTo []) && {!(surfaceIsWater _candidate)} && {count _candidate < 3 || {(_candidate select 2) < 10}}) then {
                 private _nearTerrain  = nearestTerrainObjects [
                     _candidate,
                     ["ROCK","TREE","BUSH","WALL","FENCE","HOUSE"],
@@ -928,7 +933,12 @@ switch(_operation) do {
                 private _candidate3 = [
                     _centerPos, LZ_MIN_CLEAR_RADIUS, _curRadius3, 10, 0, LZ_MAX_GRADIENT, 0
                 ] call BIS_fnc_findSafePos;
-                if (!(surfaceIsWater _candidate3) && !(_candidate3 isEqualTo []) && (count _candidate3 < 3 || (_candidate3 select 2) < 10)) then {
+                // findSafePos hands back [x, y], and when it finds nothing the map's centre: made [x, y, 0] so the height
+                // test below reads a real height (on [x, y] it read past the end and turned every candidate down, so only
+                // roads were ever used), and a position far outside the search is skipped
+                if (_candidate3 isEqualType [] && {count _candidate3 == 2}) then { _candidate3 = [_candidate3 select 0, _candidate3 select 1, 0] };
+                if (_candidate3 isEqualType [] && {count _candidate3 > 1} && {(_candidate3 distance2D _centerPos) > _curRadius3 + 50}) then { _candidate3 = [] };
+                if (!(_candidate3 isEqualTo []) && {!(surfaceIsWater _candidate3)} && {count _candidate3 < 3 || {(_candidate3 select 2) < 10}}) then {
                     private _nearTerrain3 = nearestTerrainObjects [_candidate3, ["ROCK","TREE","BUSH","WALL","FENCE","HOUSE"], 20];
                     private _nearVehicles3 = _candidate3 nearEntities [["Car","Tank","Air","Ship"], LZ_VEHICLE_CLEAR_RADIUS];
                     private _checkHigh3 = _candidate3 vectorAdd [0, 0, LZ_VERTICAL_CHECK_HEIGHT];
@@ -1174,8 +1184,13 @@ switch(_operation) do {
                 LZ_MAX_GRADIENT,
                 0
             ] call BIS_fnc_findSafePos;
+            // findSafePos hands back [x, y], and when it finds nothing the map's centre: made [x, y, 0] so the height
+            // test below reads a real height (on [x, y] it read past the end and turned every candidate down, so only
+            // roads were ever used), and a position far outside the search is skipped
+            if (_candidate isEqualType [] && {count _candidate == 2}) then { _candidate = [_candidate select 0, _candidate select 1, 0] };
+            if (_candidate isEqualType [] && {count _candidate > 1} && {(_candidate distance2D _centerPos) > _curMax + 50}) then { _candidate = [] };
 
-            if (!(surfaceIsWater _candidate) && !(_candidate isEqualTo []) && (count _candidate < 3 || (_candidate select 2) < 10)) then {
+            if (!(_candidate isEqualTo []) && {!(surfaceIsWater _candidate)} && {count _candidate < 3 || {(_candidate select 2) < 10}}) then {
 
                 private _nearTerrain  = nearestTerrainObjects [
                     _candidate,
