@@ -68,6 +68,72 @@ if ((_loadout select 3) isEqualTo [] && {getText (configFile >> "CfgVehicles" >>
     true
 };
 
-_unit setUnitLoadout _loadout;
+// A class that dresses itself at random as it spawns (#1251): 3CB Factions picks its clothes from the
+// UK3CB_allowed* lists in its init (a moment later, in its own script, when the class has a backpack), Project
+// OPFOR picks its uniform from rds_randomCloths, and vanilla classes their headgear from headgearList. The
+// template is one of those rolls, so putting it on every unit made them all the same, and when the mod's script
+// ran after the template's kit went on it changed the clothes again, items and all. For each clothing slot, the
+// class's own pool of choices, or [] where it does not choose that slot.
+private _cfg = configFile >> "CfgVehicles" >> typeOf _unit;
+private _fnc_pool = {
+    params ["_name", ["_pairs", false]];
+    private _list = getArray (_cfg >> _name);
+    if (_pairs) then { _list = _list select { _x isEqualType "" } };
+    _list apply { if (_x isEqualType "") then { toLower _x } else { "" } }
+};
+// uniform, vest, backpack, headgear, facewear: the loadout's slots 3-7
+private _pools = [
+    (["UK3CB_alloweduniform"] call _fnc_pool) + (["rds_randomCloths", true] call _fnc_pool),
+    ["UK3CB_allowedvest"] call _fnc_pool,
+    ["UK3CB_allowedbackpack"] call _fnc_pool,
+    (["UK3CB_allowedheadgear"] call _fnc_pool) + (["headgearList", true] call _fnc_pool),
+    ["UK3CB_allowedfacewear"] call _fnc_pool
+];
+if ((_pools findIf { _x isNotEqualTo [] }) < 0) exitWith {
+    _unit setUnitLoadout _loadout;
+    true
+};
+
+[_unit, _loadout, _pools, [_factionData, "unitGear", "Auto"] call ALIVE_fnc_hashGet] spawn {
+    params ["_unit", "_loadout", "_pools", "_mode"];
+    // 3CB marks the unit once its own script has dressed it; anything else has dressed it in its init
+    if !(isNil { _unit getVariable "uk3cb_factions_loadout_delayed" } && {isNil { _unit getVariable "uk3cb_factions_preloadout_uniform" }}) then {
+        private _until = time + 5;
+        waitUntil { sleep 0.1; isNull _unit || {_unit getVariable ["uk3cb_factions_loadout_completed", false]} || {time > _until} };
+    };
+    // the facewear goes on a frame later
+    sleep 0.1;
+    if (isNull _unit || {!alive _unit}) exitWith {};
+    private _own = getUnitLoadout _unit;
+    private _kit = +_loadout;
+    if (_mode != "Template") then {
+        // a slot the class rolls keeps the unit's own roll, unless the template's item there is not one the
+        // class could have rolled (the mission maker chose it in Eden), or the unit rolled nothing in a slot
+        // whose pool has no empty choice
+        {
+            private _pool = _pools select _forEachIndex;
+            private _slot = _x;
+            if (_pool isNotEqualTo []) then {
+                private _t = _kit select _slot;
+                private _tc = toLower (if (_t isEqualType []) then { _t param [0, ""] } else { _t });
+                private _o = _own select _slot;
+                private _oc = toLower (if (_o isEqualType []) then { _o param [0, ""] } else { _o });
+                if ((_tc == "" || {_tc in _pool}) && {_oc != "" || {"" in _pool}}) then { _kit set [_slot, _o] };
+            };
+        } forEach [3, 4, 5, 6, 7];
+    };
+    _unit setUnitLoadout _kit;
+    // never left without a uniform, nor without a vest the template had (unless the class can roll none)
+    if (uniform _unit == "") then {
+        private _u = (_loadout select 3) param [0, ""];
+        if (_u == "") then { _u = (_own select 3) param [0, ""] };
+        if (_u == "") then { _u = getText (configFile >> "CfgVehicles" >> typeOf _unit >> "uniformClass") };
+        if (_u != "") then { _unit forceAddUniform _u };
+    };
+    if (vest _unit == "" && {!("" in (_pools select 1))}) then {
+        private _v = (_loadout select 4) param [0, ""];
+        if (_v != "") then { _unit addVest _v };
+    };
+};
 true
 

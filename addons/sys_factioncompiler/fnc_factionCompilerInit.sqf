@@ -33,6 +33,9 @@ if (isNil "ALIVE_compiledFactions") then {
 private _debug = [(_logic getVariable ["debug", false])] call _parseBool;
 private _deleteTemplates = [(_logic getVariable ["deleteTemplates", true])] call _parseBool;
 private _overrideMode = _logic getVariable ["overrideMode", "NewFaction"];
+// "Auto": a class that dresses itself at random (3CB Factions, Project OPFOR) keeps its own clothes where the
+// template's are ones it could have rolled itself; "Template": every unit gets the template's kit, as before (#1251)
+private _unitGear = _logic getVariable ["unitGear", "Auto"];
 if !(_overrideMode isEqualType "") then { _overrideMode = "NewFaction" };
 if !(_overrideMode in ["NewFaction", "OverrideCategories"]) then { _overrideMode = "NewFaction" };
 private _isOverride = _overrideMode isEqualTo "OverrideCategories";
@@ -483,6 +486,7 @@ private _factionData = [] call ALIVE_fnc_hashCreate;
 [_factionData, "vehicleClasses", _vehicleClasses] call ALIVE_fnc_hashSet;
 [_factionData, "sourceModule", _logic] call ALIVE_fnc_hashSet;
 [_factionData, "sourceModuleId", _moduleSourceId] call ALIVE_fnc_hashSet;
+[_factionData, "unitGear", _unitGear] call ALIVE_fnc_hashSet;
 [ALIVE_compiledFactions, _factionId, _factionData] call ALIVE_fnc_hashSet;
 // Only write to ALIVE_factionCustomMappings when we built a fresh
 // mapping. In merge mode the existing entry was mutated in place.

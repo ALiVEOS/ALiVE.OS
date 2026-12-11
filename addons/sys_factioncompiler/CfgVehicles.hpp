@@ -85,6 +85,16 @@ class CfgVehicles {
                     class OverrideCategories {name = "Override categories"; value = "OverrideCategories";};
                 };
             };
+            class unitGear : Combo {
+                property = "ALiVE_sys_factioncompiler_unitGear";
+                displayName = "Spawned Units' Gear";
+                tooltip = "Some mods dress their soldiers at random as they spawn (3CB Factions, Project OPFOR). Own random clothes = those soldiers keep the clothes, vest, headgear and backpack the mod picks for them, unless you changed that item on the template in Eden; their weapons and everything else come from the template. Template's gear = every soldier gets exactly the template's kit.";
+                defaultValue = """Auto""";
+                class Values {
+                    class Auto {name = "Own random clothes"; value = "Auto"; default = 1;};
+                    class Template {name = "Template's gear"; value = "Template";};
+                };
+            };
             class ModuleDescription : ModuleDescription {};
         };
         class ModuleDescription : ModuleDescription {
