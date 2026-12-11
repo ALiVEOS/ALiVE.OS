@@ -70,6 +70,7 @@ class CfgVehicles {
                                     class asymmetric { name = "Insurgency (Asymmetric)"; value = "asymmetric"; };
                                     class dugin { name = "Static Defence (Dug In)"; value = "dugin"; };
                                     class assault { name = "Focused Assault"; value = "assault"; };
+                                    class frontline { name = "Frontline"; value = "frontline"; };
                                 };
                         };
                         class holdForGo : Combo
@@ -132,6 +133,27 @@ class CfgVehicles {
                                 defaultValue = """1500""";
                                 typeName = "NUMBER";
                                 ALiVE_showWhen[] = {{"assaultOrder", "is", "pocket"}};
+                        };
+
+                        // ---- Frontline: only for a Frontline commander --------------------
+                        class HDR_FRONTLINE : ALiVE_ModuleSubTitle { property = "ALiVE_mil_opcom_HDR_FRONTLINE"; displayName = "FRONTLINE"; ALiVE_showWhen[] = {{"controltype", "is", "frontline"}}; };
+                        class frontDepth : Edit
+                        {
+                                property = "ALiVE_mil_opcom_frontDepth";
+                                displayName = "$STR_ALIVE_OPCOM_FRONT_DEPTH";
+                                tooltip = "$STR_ALIVE_OPCOM_FRONT_DEPTH_COMMENT";
+                                defaultValue = """1500""";
+                                typeName = "NUMBER";
+                                ALiVE_showWhen[] = {{"controltype", "is", "frontline"}};
+                        };
+                        class frontRearGarrison : Edit
+                        {
+                                property = "ALiVE_mil_opcom_frontRearGarrison";
+                                displayName = "$STR_ALIVE_OPCOM_FRONT_REAR";
+                                tooltip = "$STR_ALIVE_OPCOM_FRONT_REAR_COMMENT";
+                                defaultValue = """1""";
+                                typeName = "NUMBER";
+                                ALiVE_showWhen[] = {{"controltype", "is", "frontline"}};
                         };
 
                         // ---- Factions ----------------------------------------------------
@@ -280,7 +302,7 @@ class CfgVehicles {
                                         class No  { name = "No";  value = "false"; };
                                         class Yes { name = "Yes"; value = "true"; };
                                 };
-                                ALiVE_showWhen[] = {{"controltype", "is", {"invasion", "occupation", "assault"}}};
+                                ALiVE_showWhen[] = {{"controltype", "is", {"invasion", "occupation", "assault", "frontline"}}};
                         };
 
                         // ---- Occupation: only for an Occupation commander ----------------
@@ -309,7 +331,7 @@ class CfgVehicles {
                         };
 
                         // ---- Start From Ship: Invasion and Occupation --------------------
-                        class HDR_SHIP : ALiVE_ModuleSubTitle { property = "ALiVE_mil_opcom_HDR_SHIP"; displayName = "OPERATIONAL APPROACH - START FROM SHIP"; ALiVE_showWhen[] = {{"controltype", "is", {"invasion", "occupation"}}}; };
+                        class HDR_SHIP : ALiVE_ModuleSubTitle { property = "ALiVE_mil_opcom_HDR_SHIP"; displayName = "OPERATIONAL APPROACH - START FROM SHIP"; ALiVE_showWhen[] = {{"controltype", "is", {"invasion", "occupation", "frontline"}}}; };
                         class shipStart : Combo
                         {
                                 property = "ALiVE_mil_opcom_shipStart";
@@ -383,7 +405,7 @@ class CfgVehicles {
                         };
 
                         // ---- Battlefield Recon -----------------------------------
-                        class HDR_INTEL : ALiVE_ModuleSubTitle { property = "ALiVE_mil_opcom_HDR_INTEL"; displayName = "TACTICS - BATTLEFIELD RECON"; ALiVE_showWhen[] = {{"controltype", "is", {"invasion", "occupation", "assault"}}}; };
+                        class HDR_INTEL : ALiVE_ModuleSubTitle { property = "ALiVE_mil_opcom_HDR_INTEL"; displayName = "TACTICS - BATTLEFIELD RECON"; ALiVE_showWhen[] = {{"controltype", "is", {"invasion", "occupation", "assault", "frontline"}}}; };
                         class intelCycle : Combo
                         {
                                 property = "ALiVE_mil_opcom_intelCycle";
@@ -783,7 +805,7 @@ class CfgVehicles {
                         };
 
                         // ---- Preparation Tasks -------------------------------------------
-                        class HDR_PLAYER_TASKS : ALiVE_ModuleSubTitle { property = "ALiVE_mil_opcom_HDR_PLAYER_TASKS"; displayName = "PREPARATION TASKS"; ALiVE_showWhen[] = {{"controltype", "is", {"invasion", "occupation", "assault"}}}; };
+                        class HDR_PLAYER_TASKS : ALiVE_ModuleSubTitle { property = "ALiVE_mil_opcom_HDR_PLAYER_TASKS"; displayName = "PREPARATION TASKS"; ALiVE_showWhen[] = {{"controltype", "is", {"invasion", "occupation", "assault", "frontline"}}}; };
                         class prepTasks : Combo
                         {
                                 property = "ALiVE_mil_opcom_prepTasks";

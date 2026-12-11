@@ -655,6 +655,9 @@
 <Key ID="STR_ALIVE_SCOM_SET_ASSAULT">
     <English>Focused Assault</English>
 </Key>
+<Key ID="STR_ALIVE_SCOM_SET_FRONTLINE">
+    <English>Frontline</English>
+</Key>
 <Key ID="STR_ALIVE_SCOM_SET_PAUSE">
     <English>Pause</English>
 </Key>

@@ -445,7 +445,10 @@ class FSM
                          "            // Follow The Players Up (Occupation): no attack of its own. Only an objective players ordered" \n
                          "            // taken or held, or one it had garrisoned and lost, is still attacked (kawi0756, 25 Oct)" \n
                          "            private _followUp = ([_OPCOM_HANDLER,""controltype"",""""] call ALiVE_fnc_HashGet) == ""occupation"" && {[_OPCOM_HANDLER,""followPlayers"",false] call ALiVE_fnc_HashGet};" \n
-                         "            private _fnc_mayAttack = {!_followUp || {([_this,""playerIntent"",""""] call ALiVE_fnc_HashGet) != """"} || {[_this,""followHeld"",false] call ALiVE_fnc_HashGet}};" \n
+                         "            private _fnc_mayAttackFollow = {!_followUp || {([_this,""playerIntent"",""""] call ALiVE_fnc_HashGet) != """"} || {[_this,""followHeld"",false] call ALiVE_fnc_HashGet}};" \n
+                         "            // Frontline: only objectives within Front Depth of one it holds (an empty list is no limit, so it never stalls)" \n
+                         "            private _frontReach = [createHashMap, [_OPCOM_HANDLER,""frontReach""] call ALiVE_fnc_OPCOM] select (([_OPCOM_HANDLER,""controltype"",""""] call ALiVE_fnc_HashGet) == ""frontline"");" \n
+                         "            private _fnc_mayAttack = {(_this call _fnc_mayAttackFollow) && {count _frontReach == 0 || {(_this select 2 select 0) in _frontReach}}};" \n
                          "" \n
                          "            {" \n
                          "                private _candidateObjective = _x;" \n
@@ -515,6 +518,17 @@ class FSM
                          "                            [(count _at > 0) && {_tgtOpen} && {(_at select 0) isEqualRef _assaultTgt} && {[_OPCOM_HANDLER,""prepReady"",_at select 0] call ALiVE_fnc_OPCOM} && {[_OPCOM_HANDLER,""intelReady"",_at select 0] call ALiVE_fnc_OPCOM},""attack""]," \n
                          "                            [_tgtFree && {([_assaultTgt,""opcom_state"",""""] call ALiVE_fnc_HashGet) == ""attacking""} && {([_assaultTgt,""tacom_state"",""""] call ALiVE_fnc_HashGet) in [""capture"",""recon""]},""wave""]," \n
                          "                            [(count _def > 0),""defend""]" \n
+                         "                        ];" \n
+                         "                    };" \n
+                         "" \n
+                         "                    // Frontline holds the line before it pushes: defence of a contested objective comes before a new attack," \n
+                         "                    // and only objectives within Front Depth of the line are attacked (the _fnc_mayAttack check above)" \n
+                         "                    case (""frontline"") : {" \n
+                         "                        _priorities = [" \n
+                         "                            [(count _res > 0),""reserve""]," \n
+                         "                            [(count _def > 0),""defend""]," \n
+                         "                            [(count _un > 0) && _attackCapacityAvailable && {[_OPCOM_HANDLER,""prepReady"",_un select 0] call ALiVE_fnc_OPCOM} && {[_OPCOM_HANDLER,""intelReady"",_un select 0] call ALiVE_fnc_OPCOM},""unassigned""]," \n
+                         "                            [(count _at > 0) && _attackCapacityAvailable && {[_OPCOM_HANDLER,""prepReady"",_at select 0] call ALiVE_fnc_OPCOM} && {[_OPCOM_HANDLER,""intelReady"",_at select 0] call ALiVE_fnc_OPCOM},""attack""]" \n
                          "                        ];" \n
                          "                    };" \n
                          "" \n

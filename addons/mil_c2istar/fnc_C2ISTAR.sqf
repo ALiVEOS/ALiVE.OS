@@ -1386,6 +1386,50 @@ switch(_operation) do {
             "ALiVE_c2istar_airLoss" addPublicVariableEventHandler { (_this select 1) call ALiVE_c2istar_fnc_showAirLoss };
         };
 
+        // Front Line Map (Jman, 11 Dec): each Frontline commander's front line (ALiVE_frontLines, sent by the server
+        // once a minute when it changes) drawn on the player's own map in the side's colour. "side" shows a player
+        // the lines of their own and friendly sides, "all" every side's, "off" none. A logged-in admin sees every
+        // side's unless it is off
+        ALiVE_c2istar_frontShow = toLower format ["%1", _logic getVariable ["frontLineShow", "side"]];
+        if (hasInterface && {ALiVE_c2istar_frontShow != "off"}) then {
+            ALiVE_c2istar_fnc_drawFront = {
+                { deleteMarkerLocal _x } forEach (missionNamespace getVariable ["ALiVE_c2istar_frontMarkers", []]);
+                ALiVE_c2istar_frontMarkers = [];
+                private _mine = side group player;
+                private _all = ALiVE_c2istar_frontShow == "all" || {(call BIS_fnc_admin) > 0};
+                {
+                    _x params ["_id", "_sideText", "_lines"];
+                    private _side = switch (_sideText) do { case "WEST": {west}; case "EAST": {east}; case "GUER": {resistance}; default {civilian} };
+                    if (_all || {_side == _mine} || {[_mine, _side] call BIS_fnc_sideIsFriendly}) then {
+                        private _colour = switch (_sideText) do { case "WEST": {"ColorWEST"}; case "EAST": {"ColorEAST"}; case "GUER": {"ColorGUER"}; default {"ColorBlack"} };
+                        {
+                            if (count _x >= 2) then {
+                                private _m = createMarkerLocal [format ["ALiVE_front_%1_%2", _id, _forEachIndex], _x select 0];
+                                _m setMarkerShapeLocal "POLYLINE";
+                                private _flat = [];
+                                { _flat append [_x select 0, _x select 1] } forEach _x;
+                                _m setMarkerPolylineLocal _flat;
+                                _m setMarkerColorLocal _colour;
+                                ALiVE_c2istar_frontMarkers pushBack _m;
+                            };
+                        } forEach _lines;
+                    };
+                } forEach (missionNamespace getVariable ["ALiVE_frontLines", []]);
+            };
+            "ALiVE_frontLines" addPublicVariableEventHandler { call ALiVE_c2istar_fnc_drawFront };
+            // a player who joins late, respawns on another side or logs in as admin gets the lines redrawn, and so does
+            // the host of a hosted game, whose own broadcast doesn't fire the handler above
+            [] spawn {
+                waitUntil { sleep 1; !isNull player };
+                private _was = [];
+                while {true} do {
+                    private _now = [side group player, (call BIS_fnc_admin) > 0, missionNamespace getVariable ["ALiVE_frontLines", []]];
+                    if (_now isNotEqualTo _was) then { _was = _now; call ALiVE_c2istar_fnc_drawFront };
+                    sleep 10;
+                };
+            };
+        };
+
         // Ask a friendly soldier about the friendly units around him (#562). Walk up to an AI
         // soldier of your side who isn't in your group and ask: every other friendly group within
         // a kilometre of him is marked on your own map for two minutes. Each soldier can be asked
@@ -3183,6 +3227,7 @@ if (isServer) then {
                         case "occupation": { "holding the ground it has" };
                         case "dugin": { "dug in where it stands" };
                         case "assault": { "attacking one objective at a time, in waves" };
+                        case "frontline": { "pushing a front line forward" };
                         case "asymmetric": { "running an insurgency" };
                         default { "on the offensive" };
                     };
@@ -3197,6 +3242,7 @@ if (isServer) then {
                 switch (true) do {
                     case ("asymmetric" in _types): { "Support the insurgency: hit the occupying forces where they are weak, recruit, and stay out of sight." };
                     case ("invasion" in _types): { "Support your AI Commander's offensive: take enemy-held objectives and hold them. Your task list and the command tablet say where you're needed." };
+                    case ("frontline" in _types): { "Support your AI Commander's front line: it takes the objectives just beyond the line and holds what it has behind it. The map shows where the front is. Your task list and the command tablet say where you're needed." };
                     case ("assault" in _types): { "Support your AI Commander's assault: it attacks one objective at a time, in waves, until it falls. Your task list and the command tablet say where you're needed." };
                     default { "Hold what your AI Commander holds and push back any enemy attack. Your task list and the command tablet say where you're needed." };
                 };

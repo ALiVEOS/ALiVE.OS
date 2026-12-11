@@ -1115,7 +1115,7 @@ switch (_operation) do {
             ["notify", [_player, "This mission keeps OPCOM stance changes for other ranks or slots."]] call MAINCLASS;
         };
 
-        if !(_newControlType in ["invasion","occupation","asymmetric","dugin","assault"]) exitWith {
+        if !(_newControlType in ["invasion","occupation","asymmetric","dugin","assault","frontline"]) exitWith {
             ["notify", [_player, "Invalid OPCOM stance."]] call MAINCLASS;
         };
 

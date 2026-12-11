@@ -452,7 +452,8 @@ _stancePath pushBack "ALiVE_C2ISTAR_STANCE";
     ["occupation", "Defensive (Occupation)"],
     ["asymmetric", "Insurgency (Asymmetric)"],
     ["dugin", "Static Defence (Dug In)"],
-    ["assault", "Focused Assault"]
+    ["assault", "Focused Assault"],
+    ["frontline", "Frontline"]
 ];
 
 

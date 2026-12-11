@@ -16,7 +16,7 @@ Parameters:
 String or Side - "WEST", "EAST", "GUER" / "INDEPENDENT", or a side
 String - "go", "stance" or "pause"
 Any - the value: nothing for "go" (Go starts every commander holding, whatever its side, as in game);
-      "invasion", "occupation", "asymmetric", "dugin" or "assault" for "stance"; true to pause or
+      "invasion", "occupation", "asymmetric", "dugin", "assault" or "frontline" for "stance"; true to pause or
       false to resume for "pause"
 String - who gave the order, for the radio and the log (optional)
 
@@ -62,7 +62,7 @@ private _sideText = if (_side isEqualType "") then {
 if (_sideText == "") exitWith { "refused an order without a usable side" call _say; [false, "badargs"] };
 _op = toLower _op;
 if !(_op in ["go", "stance", "pause"]) exitWith { format ["refused operation %1", _op] call _say; [false, "badargs"] };
-if (_op == "stance" && {!(!isNil "_value" && {_value isEqualType ""} && {(toLower _value) in ["invasion", "occupation", "asymmetric", "dugin", "assault"]})}) exitWith {
+if (_op == "stance" && {!(!isNil "_value" && {_value isEqualType ""} && {(toLower _value) in ["invasion", "occupation", "asymmetric", "dugin", "assault", "frontline"]})}) exitWith {
     format ["refused stance %1", if (isNil "_value") then {"none"} else {_value}] call _say; [false, "badargs"]
 };
 if (_op == "pause" && {isNil "_value" || {!(_value isEqualType true)}}) exitWith { "refused pause without true or false" call _say; [false, "badargs"] };

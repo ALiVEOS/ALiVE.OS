@@ -181,7 +181,7 @@ if(_createMode == "IGNORE") then {
 if (!isNil "ALiVE_fnc_OPCOM" && {(allMissionObjects "ALiVE_mil_logistics") isNotEqualTo []}) then {
     {
         if ((toLower format ["%1", _x getVariable ["shipStart", "false"]]) in ["true", "1"]
-            && {(_x getVariable ["controltype", "invasion"]) in ["invasion", "occupation"]}) then {
+            && {(_x getVariable ["controltype", "invasion"]) in ["invasion", "occupation", "frontline"]}) then {
             private _ship = [nil, "findStartShip", getPosATL _x] call ALiVE_fnc_OPCOM;
             if (!isNull _ship) then {
                 _ship setVariable ["ALIVE_profileIgnore", true];

@@ -1128,6 +1128,22 @@ class CfgVehicles {
                             ALiVE_showWhen[] = {{"reportAirSituation", "is", "true"}};
                     };
 
+                    // ---- Front line (Frontline commanders, Jman 11 Dec) ---------------
+                    class HDR_FRONTLINE : ALiVE_ModuleSubTitle { property = "ALiVE_mil_c2istar_HDR_FRONTLINE"; displayName = "FRONT LINE MAP"; };
+                    class frontLineShow : Combo
+                    {
+                            property = "ALiVE_MIL_C2ISTAR_frontLineShow";
+                            displayName = "$STR_ALIVE_C2ISTAR_FRONT_SHOW";
+                            tooltip = "$STR_ALIVE_C2ISTAR_FRONT_SHOW_COMMENT";
+                            defaultValue = """side""";
+                            class Values
+                            {
+                                    class Side { name = "$STR_ALIVE_C2ISTAR_FRONT_SHOW_SIDE"; value = "side"; };
+                                    class All  { name = "$STR_ALIVE_C2ISTAR_FRONT_SHOW_ALL";  value = "all"; };
+                                    class Off  { name = "$STR_ALIVE_C2ISTAR_FRONT_SHOW_OFF";  value = "off"; };
+                            };
+                    };
+
                     // ---- Questioning and informants ----------------------------------
                     class HDR_QUESTIONING : ALiVE_ModuleSubTitle { property = "ALiVE_mil_c2istar_HDR_QUESTIONING"; displayName = "QUESTIONING & INFORMANTS"; };
                     class askFriendlies

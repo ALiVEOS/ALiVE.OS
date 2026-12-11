@@ -642,6 +642,9 @@
 <Key ID="STR_ALIVE_ZEUS_CONTROL_ASSAULT">
     <English>Stance: Focused Assault</English>
 </Key>
+<Key ID="STR_ALIVE_ZEUS_CONTROL_FRONTLINE">
+    <English>Stance: Frontline</English>
+</Key>
 <Key ID="STR_ALIVE_ZEUS_CONTROL_DONE">
     <English>ALiVE: %1 AI Commander: %2</English>
 </Key>

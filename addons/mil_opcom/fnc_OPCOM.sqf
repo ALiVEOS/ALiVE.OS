@@ -204,6 +204,13 @@ switch (_operation) do {
         // Stage Forward (#1236, arismagicgr): spare groups at objectives far behind the front move up to the held
         // objectives nearest it, so attacks set out from there; off by default
         private _stageForward = (toLower format ["%1", _logic getVariable ["stageForward", "false"]]) in ["true", "1"];
+        // Frontline (Jman, 11 Dec): the front is where the objectives it holds meet those it doesn't. It attacks only
+        // objectives within Front Depth metres of one it holds, defends the front first, and keeps Rear Garrison groups at
+        // each objective far behind it while Stage Forward moves the rest up. C2ISTAR draws the front on the map
+        private _frontDepth = format ["%1", _logic getVariable ["frontDepth", "1500"]];
+        _frontDepth = if (_frontDepth == "") then { 1500 } else { (parseNumber _frontDepth) max 300 };
+        private _frontRearKeep = format ["%1", _logic getVariable ["frontRearGarrison", "1"]];
+        _frontRearKeep = if (_frontRearKeep == "") then { 1 } else { (round parseNumber _frontRearKeep) max 1 };
         // Rescue Downed Air Crews (Spicy on Discord, #1159): a motorised group fetches its own side's downed crews
         private _rescueAirCrews = (toLower format ["%1", _logic getVariable ["rescueAirCrews", "false"]]) in ["true", "1"];
         // Start From Ship (Ando on Discord, 24 Oct): the starting force is aboard a static ship and lands by helicopter
@@ -596,6 +603,8 @@ switch (_operation) do {
             ["keyMoments", _keyMoments],
             ["relieveWorn", _relieveWorn],
             ["stageForward", _stageForward],
+            ["frontDepth", _frontDepth],
+            ["frontRearKeep", _frontRearKeep],
             ["rescueAirCrews", _rescueAirCrews],
             // true while it waits for Go; only "go" clears it, so the empty-server pause and the save menu can't lift it
             ["startPaused", false],
@@ -668,8 +677,8 @@ switch (_operation) do {
         if (_shipStart) then {
             private _why = "";
             private _ship = objNull;
-            if !(_type in ["invasion", "occupation"]) then {
-                _why = "which needs an Invasion or Occupation commander";
+            if !(_type in ["invasion", "occupation", "frontline"]) then {
+                _why = "which needs an Invasion, Occupation or Frontline commander";
             } else {
                 _ship = [nil, "findStartShip", _position] call ALiVE_fnc_OPCOM;
                 if (isNull _ship) then { _why = "but no ship lies within 400 m of the module" };
@@ -836,19 +845,33 @@ switch (_operation) do {
         };
 
         // Stage Forward (#1236): every 5 minutes, after the first 10, spare groups at the rear move up to the front. Not
-        // for an insurgent commander, and quiet while paused or Dug In
-        if (_stageForward && {_type != "asymmetric"}) then {
-            [_handler] spawn {
-                params ["_handler"];
-                sleep 600;
-                while {true} do {
-                    private _module = [_handler, "module", objNull] call ALiVE_fnc_HashGet;
-                    if (isNull _module) exitWith {};
-                    if (!([_handler, "pause", false] call ALiVE_fnc_HashGet) && {([_handler, "controltype", ""] call ALiVE_fnc_HashGet) in ["invasion", "occupation", "assault"]}) then {
-                        [_handler, "stageForward"] call ALiVE_fnc_OPCOM;
-                    };
-                    sleep 300;
+        // for an insurgent commander, and quiet while paused or Dug In. A Frontline commander always does it, so the loop
+        // runs for any commander (one can be switched to Frontline later) and looks at the type each time
+        [_handler] spawn {
+            params ["_handler"];
+            sleep 600;
+            while {true} do {
+                private _module = [_handler, "module", objNull] call ALiVE_fnc_HashGet;
+                if (isNull _module) exitWith {};
+                private _now = [_handler, "controltype", ""] call ALiVE_fnc_HashGet;
+                if (!([_handler, "pause", false] call ALiVE_fnc_HashGet)
+                    && {_now == "frontline" || {([_handler, "stageForward", false] call ALiVE_fnc_HashGet) && {_now in ["invasion", "occupation", "assault", "frontline"]}}}) then {
+                    [_handler, "stageForward"] call ALiVE_fnc_OPCOM;
                 };
+                sleep 300;
+            };
+        };
+
+        // Frontline: the front, worked out once a minute and published in ALiVE_frontLines for C2ISTAR's map and the
+        // War Room's. Runs for any commander, as one can be switched to Frontline later (it publishes nothing until then)
+        [_handler] spawn {
+            params ["_handler"];
+            sleep 30;
+            while {true} do {
+                private _module = [_handler, "module", objNull] call ALiVE_fnc_HashGet;
+                if (isNull _module) exitWith {};
+                [_handler, "frontLine"] call ALiVE_fnc_OPCOM;
+                sleep 60;
             };
         };
 
@@ -975,7 +998,9 @@ switch (_operation) do {
 
         //Set dynamic data depending on type, like section sizes
         switch (_type) do {
-            case ("invasion") : {
+            // Frontline attacks and defends with Invasion's numbers; where it may attack is what differs
+            case ("invasion");
+            case ("frontline") : {
                 [_handler, "sectionsamount_attack", 4] call ALiVE_fnc_HashSet;
                 [_handler, "sectionsamount_reserve", 1] call ALiVE_fnc_HashSet;
                 [_handler, "sectionsamount_defend", 2] call ALiVE_fnc_HashSet;
@@ -1194,6 +1219,7 @@ switch (_operation) do {
                 case ("occupation") :   { "strategic" };
                 case ("dugin")      :   { "strategic" };
                 case ("invasion")   :   { "distance" };
+                case ("frontline")  :   { "distance" };
                 case ("assault")    :   { "distance" };
                 case ("asymmetric") :   { "asymmetric" };
             };
@@ -1270,7 +1296,8 @@ switch (_operation) do {
                 [_handler,"OPCOM_FSM", _opcomFSM] call ALiVE_fnc_HashSet;
                 [_handler,"TACOM_FSM", _tacomFSM] call ALiVE_fnc_HashSet;
             };
-            case "invasion": {
+            case "invasion";
+            case "frontline": {
                 private _opcomFSM = [_handler] execFSM "\x\alive\addons\mil_opcom\opcom.fsm";
                 private _tacomFSM = [_handler] execFSM "\x\alive\addons\mil_opcom\tacom.fsm";
 
@@ -1298,7 +1325,7 @@ switch (_operation) do {
         // side and friendly sides are told where the mines are. Few allows 2 fields, Many 6; one
         // field per objective, at most one every 5 min; never within 300 m of a player. Fields stay until cleared.
         // The mines still in the ground are kept on their objective, so a saved mission lays them again on load.
-        if (_type in ["occupation","invasion","dugin","assault"]) then {
+        if (_type in ["occupation","invasion","dugin","assault","frontline"]) then {
             [_handler] spawn {
                 params ["_handler"];
                 sleep 180;
@@ -1420,7 +1447,7 @@ switch (_operation) do {
         // compositions) at its edge facing the enemy. Few allows 3, Many 8; at most one every 5 min,
         // never within 300 m of a player, and not where fortifications already stand (which also
         // covers a fort restored from a save).
-        if (_type in ["occupation","invasion","dugin","assault"]) then {
+        if (_type in ["occupation","invasion","dugin","assault","frontline"]) then {
             [_handler] spawn {
                 params ["_handler"];
                 private _heldSince = createHashMap;
@@ -3110,6 +3137,114 @@ switch (_operation) do {
         } forEach _given;
     };
 
+    // Frontline (Jman, 11 Dec): the objectives a Frontline commander may attack, as a hashmap of objective IDs: those
+    // not held within Front Depth of one it holds. An empty map means no limit (it holds nothing yet, or nothing is in
+    // reach), so it takes the nearest as Invasion would rather than stall
+    case "frontReach": {
+        _result = createHashMap;
+        private _depth = [_logic, "frontDepth", 1500] call ALiVE_fnc_HashGet;
+        private _heldStates = ["reserve", "reserving", "defend", "defending", "idle"];
+        private _objectives = ([_logic, "objectives", []] call ALiVE_fnc_HashGet) select { !([_x, "deleted", false] call ALiVE_fnc_HashGet) };
+        private _held = (_objectives select { ([_x, "opcom_state", ""] call ALiVE_fnc_HashGet) in _heldStates }) apply { [_x, "center", [0,0,0]] call ALiVE_fnc_HashGet };
+        if (_held isEqualTo []) exitWith {};
+        {
+            if !(([_x, "opcom_state", ""] call ALiVE_fnc_HashGet) in _heldStates) then {
+                private _c = [_x, "center", [0,0,0]] call ALiVE_fnc_HashGet;
+                if ((_held findIf { (_x distance2D _c) <= _depth }) >= 0) then { _result set [[_x, "objectiveID", ""] call ALiVE_fnc_HashGet, true] };
+            };
+        } forEach _objectives;
+    };
+
+    // Frontline: the front line itself, for the map. Each held objective with one not held within Front Depth gives a
+    // point halfway to the nearest such objective. The points are put in order across the direction of the advance
+    // (from the middle of what it holds to the middle of what faces it), and the line is broken where two points lie
+    // more than twice Front Depth apart, so pockets get lines of their own. Published as ALiVE_frontLines,
+    // [[opcomID, side, [[[x,y], ...], ...] lines, frontObjectiveIDs, serverTime], ...], one row per Frontline commander;
+    // a commander that is not Frontline (or paused with nothing held) has its row taken out. Returns its lines
+    case "frontLine": {
+        _result = [];
+        if (!isServer) exitWith {};
+        private _id = [_logic, "opcomID", ""] call ALiVE_fnc_HashGet;
+        private _side = [_logic, "side", "EAST"] call ALiVE_fnc_HashGet;
+        private _rows = missionNamespace getVariable ["ALiVE_frontLines", []];
+        private _old = _rows findIf { (_x select 0) == _id };
+        private _fnc_publish = {
+            params ["_row"];
+            private _now = +(missionNamespace getVariable ["ALiVE_frontLines", []]);
+            private _i = _now findIf { (_x select 0) == _id };
+            if (_i >= 0) then { _now deleteAt _i };
+            if (_row isNotEqualTo []) then { _now pushBack _row };
+            missionNamespace setVariable ["ALiVE_frontLines", _now, true];
+        };
+
+        if (([_logic, "controltype", ""] call ALiVE_fnc_HashGet) != "frontline") exitWith {
+            if (_old >= 0) then { [[]] call _fnc_publish };
+        };
+
+        private _depth = [_logic, "frontDepth", 1500] call ALiVE_fnc_HashGet;
+        private _heldStates = ["reserve", "reserving", "defend", "defending", "idle"];
+        private _objectives = ([_logic, "objectives", []] call ALiVE_fnc_HashGet) select { !([_x, "deleted", false] call ALiVE_fnc_HashGet) };
+        private _held = _objectives select { ([_x, "opcom_state", ""] call ALiVE_fnc_HashGet) in _heldStates };
+        private _open = (_objectives - _held) apply { [_x, "center", [0,0,0]] call ALiVE_fnc_HashGet };
+
+        private _points = [];
+        private _frontIDs = [];
+        private _facing = [];
+        {
+            private _c = [_x, "center", [0,0,0]] call ALiVE_fnc_HashGet;
+            private _best = [];
+            private _bd = _depth;
+            { private _d = _c distance2D _x; if (_d <= _bd) then { _bd = _d; _best = _x } } forEach _open;
+            if (_best isNotEqualTo []) then {
+                _points pushBack [((_c select 0) + (_best select 0)) / 2, ((_c select 1) + (_best select 1)) / 2];
+                _frontIDs pushBack ([_x, "objectiveID", ""] call ALiVE_fnc_HashGet);
+                _facing pushBack [_c, _best];
+            };
+        } forEach _held;
+
+        if (_points isEqualTo []) exitWith {
+            if (_old >= 0) then { [[]] call _fnc_publish };
+        };
+
+        // the direction of the advance, and across it
+        private _hx = 0; private _hy = 0; private _ox = 0; private _oy = 0;
+        { _hx = _hx + (_x select 0 select 0); _hy = _hy + (_x select 0 select 1); _ox = _ox + (_x select 1 select 0); _oy = _oy + (_x select 1 select 1) } forEach _facing;
+        private _n = count _facing;
+        private _ax = (_ox - _hx) / _n; private _ay = (_oy - _hy) / _n;
+        if (_ax == 0 && {_ay == 0}) then { _ax = 1 };
+        private _len = sqrt (_ax * _ax + _ay * _ay);
+        private _px = -_ay / _len; private _py = _ax / _len;
+
+        private _sorted = _points apply { [(_x select 0) * _px + (_x select 1) * _py, _x] };
+        _sorted sort true;
+        _sorted = _sorted apply { _x select 1 };
+
+        private _lines = [];
+        private _line = [];
+        {
+            if (_line isNotEqualTo [] && {((_line select (count _line - 1)) distance2D _x) > _depth * 2}) then { _lines pushBack _line; _line = [] };
+            _line pushBack [round (_x select 0), round (_x select 1)];
+        } forEach _sorted;
+        _lines pushBack _line;
+        // a single point is drawn as a short stroke across the advance, 300 m each way
+        _lines = _lines apply {
+            if (count _x == 1) then {
+                private _q = _x select 0;
+                [[round ((_q select 0) - _px * 300), round ((_q select 1) - _py * 300)], [round ((_q select 0) + _px * 300), round ((_q select 1) + _py * 300)]]
+            } else { _x };
+        };
+
+        _result = _lines;
+        private _row = [_id, _side, _lines, _frontIDs, round serverTime];
+        // only resent when the line changed
+        if (_old < 0 || {((_rows select _old) select [0, 4]) isNotEqualTo (_row select [0, 4])}) then {
+            [_row] call _fnc_publish;
+            if ([_logic, "debug", false] call ALiVE_fnc_HashGet) then {
+                ["OPCOM %1 front line: %2 front objective(s), %3 line(s): %4", [_logic, "logName", _side] call ALiVE_fnc_HashGet, count _frontIDs, count _lines, _frontIDs] call ALiVE_fnc_dump;
+            };
+        };
+    };
+
     // Stage Forward (#1236, arismagicgr: objectives 5 to 10 km on were attacked by groups setting out from the first
     // ones). The front is the held objective nearest an objective not yet held; held objectives within 1 km of that
     // distance are the forward ones. A group in reserve at a held objective more than 3 km further back than the front
@@ -3186,8 +3321,9 @@ switch (_operation) do {
                 && {!([_p, "isPlayer", false] call ALiVE_fnc_HashGet)}
                 && {isNil "ALIVE_profileStationary" || {!([ALIVE_profileStationary, _x, false] call ALIVE_fnc_hashGet)}}
             };
-            // 1 group stays to hold it
-            private _keep = (count ([_from, "section", []] call ALiVE_fnc_HashGet)) - 1;
+            // 1 group stays to hold it; on Frontline, Rear Garrison groups
+            private _stay = if (([_logic, "controltype", ""] call ALiVE_fnc_HashGet) == "frontline") then { [_logic, "frontRearKeep", 1] call ALiVE_fnc_HashGet } else { 1 };
+            private _keep = (count ([_from, "section", []] call ALiVE_fnc_HashGet)) - _stay;
             {
                 if (count _moved >= _MAX || {_keep <= 0}) exitWith {};
                 private _id = _x;
@@ -5901,7 +6037,8 @@ switch (_operation) do {
                     [_handler, "TACOM_FSM",_TACOM] call ALiVE_fnc_HashSet;
                 };
             };
-            case ("invasion") : {
+            case ("invasion");
+            case ("frontline") : {
                 _OPCOM = [_logic] call {
                     _handler = _this select 0;
 
@@ -6172,6 +6309,7 @@ switch (_operation) do {
                         case "occupation": {"strategic"};
                         case "dugin": {"strategic"};
                         case "invasion": {"distance"};
+                        case "frontline": {"distance"};
                         case "assault": {"distance"};
                         default {"asymmetric"};
                     };
@@ -6666,7 +6804,7 @@ switch (_operation) do {
         // unassigned: TACOM sends a few groups to look first (its danger is unknown), and the full attack follows once
         // they have seen what is there. Unseen enemies by an objective it holds bring no defend order either.
         private _knownTargets = [_logic, "knownTargets", false] call ALiVE_fnc_HashGet
-            && {([_logic, "controltype", ""] call ALiVE_fnc_HashGet) in ["invasion", "occupation", "assault"]};
+            && {([_logic, "controltype", ""] call ALiVE_fnc_HashGet) in ["invasion", "occupation", "assault", "frontline"]};
         private _knownIDs = createHashMap;
         private _knownPos = [];
         private _unseenObjectives = [];
@@ -6871,7 +7009,8 @@ switch (_operation) do {
 
         private _controltype = [_logic,"controltype", "invasion"] call ALiVE_fnc_HashGet;
         private _prios = switch (_controltype) do {
-            case ("invasion") : {
+            case ("invasion");
+            case ("frontline") : {
                 [
                     [_friendlyObjectives,"reserve"],
                     [_enemyObjectives,"attack"],
@@ -7372,7 +7511,7 @@ switch (_operation) do {
         _result = true;
         if !([_logic, "prepTasks", false] call ALiVE_fnc_HashGet) exitWith {};
         // a conventional commander only: an insurgent one has no attacks to prepare
-        if !(([_logic, "controltype", ""] call ALiVE_fnc_HashGet) in ["invasion", "occupation", "assault"]) exitWith {};
+        if !(([_logic, "controltype", ""] call ALiVE_fnc_HashGet) in ["invasion", "occupation", "assault", "frontline"]) exitWith {};
         private _module = [_logic, "module"] call ALiVE_fnc_HashGet;
         // no attack while a pause after a capture or a high value target hold is on, so nothing is prepared then
         // either: the preparation and its timeout would run out inside the hold
@@ -8074,7 +8213,7 @@ switch (_operation) do {
         private _objective = _args;
         _result = false;
         if !([_logic, "intelCycle", false] call ALiVE_fnc_HashGet) exitWith {};
-        if !(([_logic, "controltype", ""] call ALiVE_fnc_HashGet) in ["invasion", "occupation", "assault"]) exitWith {};
+        if !(([_logic, "controltype", ""] call ALiVE_fnc_HashGet) in ["invasion", "occupation", "assault", "frontline"]) exitWith {};
         // only an objective TACOM will reconnoitre first: one it has looked at goes straight to capture, as before
         if (([_objective, "danger", -1] call ALiVE_fnc_HashGet) >= 0) exitWith {};
         private _old = [_objective, "intel"] call ALiVE_fnc_HashGet;
@@ -8434,7 +8573,7 @@ switch (_operation) do {
     case "intelExploit": {
         _result = [];
         if !([_logic, "intelCycle", false] call ALiVE_fnc_HashGet) exitWith {};
-        if !(([_logic, "controltype", ""] call ALiVE_fnc_HashGet) in ["invasion", "occupation", "assault"]) exitWith {};
+        if !(([_logic, "controltype", ""] call ALiVE_fnc_HashGet) in ["invasion", "occupation", "assault", "frontline"]) exitWith {};
         private _now = [_logic, "clusteroccupation", []] call ALiVE_fnc_HashGet;
         private _prev = [_logic, "clusteroccupationPrevious", []] call ALiVE_fnc_HashGet;
         if (count _prev < 3 || {count _now < 3}) exitWith {};
@@ -9624,8 +9763,8 @@ switch (_operation) do {
 
         _result = false;
 
-        if !(_newControlType in ["invasion","occupation","asymmetric","dugin","assault"]) exitwith {
-            ["ALiVE_fnc_OPCOM | Operation '%1' | Invalid value for _newControlType %2, must be one of %3", _operation, _newControlType, ["invasion","occupation","asymmetric","dugin","assault"]] call ALiVE_fnc_Dump;
+        if !(_newControlType in ["invasion","occupation","asymmetric","dugin","assault","frontline"]) exitwith {
+            ["ALiVE_fnc_OPCOM | Operation '%1' | Invalid value for _newControlType %2, must be one of %3", _operation, _newControlType, ["invasion","occupation","asymmetric","dugin","assault","frontline"]] call ALiVE_fnc_Dump;
         };
 
         if !([_logic,"startupComplete", false] call ALiVE_fnc_hashGet) exitwith {
@@ -9637,13 +9776,13 @@ switch (_operation) do {
         // switched to Assault again: its targets list is worked through afresh
         if (_newControlType == "assault") then { [_logic, "assaultListDone", false] call ALiVE_fnc_hashSet };
         // Start From Ship needs a conventional commander: an Asymmetric one leaves anything still aboard there
-        if (!(_newControlType in ["invasion","occupation","assault"]) && {[_logic, "shipStart", false] call ALiVE_fnc_hashGet}) then {
+        if (!(_newControlType in ["invasion","occupation","assault","frontline"]) && {[_logic, "shipStart", false] call ALiVE_fnc_hashGet}) then {
             ["AI Commander %1 switched to %2: Start From Ship is off and the groups still aboard stay there", [_logic, "name", ""] call ALiVE_fnc_hashGet, _newControlType] call ALiVE_fnc_dump;
             [_logic, "shipStart", false] call ALiVE_fnc_hashSet;
             [_logic, "shipAboard", [0,0,0,0,0,0,0,0]] call ALiVE_fnc_hashSet;
         };
 
-        private _conventionalTypes = ["invasion","occupation","dugin","assault"];
+        private _conventionalTypes = ["invasion","occupation","dugin","assault","frontline"];
 
         private _opcomFSM = [_logic,"OPCOM_FSM",-1] call ALiVE_fnc_HashGet;
         private _tacomFSM = [_logic,"TACOM_FSM",-1] call ALiVE_fnc_HashGet;
@@ -9681,6 +9820,7 @@ switch (_operation) do {
             case "occupation": {"strategic"};
             case "dugin": {"strategic"};
             case "invasion": {"distance"};
+            case "frontline": {"distance"};
             case "assault": {"distance"};
             default {"asymmetric"};
         };

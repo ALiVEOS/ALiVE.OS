@@ -617,6 +617,15 @@ if (_menuName == "C2_OPCOM_STANCE") then {
                     -1,
                     true,
                     _result
+                ],
+                ["Frontline",
+                    {["changeStance", [player, "frontline"]] call ALiVE_fnc_playerOrders},
+                    "",
+                    "OPCOM pushes a front line forward: it takes only the objectives just beyond the line, holds the front first and moves spare groups up from the rear.",
+                    "",
+                    -1,
+                    true,
+                    _result
                 ]
             ]
         ]

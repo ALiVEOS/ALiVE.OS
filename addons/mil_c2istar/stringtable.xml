@@ -3478,4 +3478,50 @@
     <Portuguese>Ficar no mesmo sítio depois de uma missão de fogo faz falhar a mudança de posição, e o canhão pode não sobreviver à resposta.</Portuguese>
     <Russian>Если остаться на месте после огневой задачи, смена позиции будет провалена, а орудие может не пережить ответный огонь.</Russian>
 </Key>
-</Container></Package></Project>
+</Container><Key ID="STR_ALIVE_C2ISTAR_FRONT_SHOW">
+    <English>Show Front Lines</English>
+    <Chinese>顯示前線</Chinese>
+    <Chinesesimp>显示前线</Chinesesimp>
+    <Spanish>Mostrar líneas del frente</Spanish>
+    <French>Afficher les lignes de front</French>
+    <Portuguese>Mostrar linhas da frente</Portuguese>
+    <Russian>Показывать линии фронта</Russian>
+</Key>
+<Key ID="STR_ALIVE_C2ISTAR_FRONT_SHOW_COMMENT">
+    <!-- AI-translated; native-speaker review welcome -->
+    <English>Draws the front line of each AI Commander set to Frontline on the players' maps, in its side's colour. It moves as objectives change hands. Own Side: players see the lines of their own and friendly sides. All Sides: everyone sees every line. Off: no lines. A logged-in admin sees every side's line unless this is Off.</English>
+    <Chinese>在玩家地圖上以陣營顏色繪製每個設為「前線」的 AI 指揮官的前線，隨目標易手而移動。己方：玩家看到己方和友軍陣營的前線。所有陣營：每人看到所有前線。關閉：不顯示。除非設為關閉，已登入的管理員可看到所有陣營的前線。</Chinese>
+    <Chinesesimp>在玩家地图上以阵营颜色绘制每个设为“前线”的 AI 指挥官的前线，随目标易手而移动。己方：玩家看到己方和友军阵营的前线。所有阵营：每人看到所有前线。关闭：不显示。除非设为关闭，已登录的管理员可看到所有阵营的前线。</Chinesesimp>
+    <Spanish>Dibuja en los mapas de los jugadores la línea del frente de cada comandante IA en Frontline, con el color de su bando. Se mueve cuando los objetivos cambian de manos. Bando propio: los jugadores ven las líneas de su bando y de los aliados. Todos los bandos: todos ven todas las líneas. Desactivado: ninguna. Un administrador conectado ve las de todos salvo si está desactivado.</Spanish>
+    <French>Trace sur les cartes des joueurs la ligne de front de chaque commandant IA en Frontline, dans la couleur de son camp. Elle bouge quand les objectifs changent de mains. Son camp : les joueurs voient les lignes de leur camp et des camps alliés. Tous les camps : chacun voit toutes les lignes. Désactivé : aucune. Un administrateur connecté voit celles de tous les camps sauf si c'est désactivé.</French>
+    <Portuguese>Desenha nos mapas dos jogadores a linha da frente de cada comandante IA em Frontline, na cor do seu lado. Move-se quando os objetivos mudam de mãos. Próprio lado: os jogadores veem as linhas do seu lado e dos aliados. Todos os lados: todos veem todas as linhas. Desligado: nenhuma. Um administrador ligado vê as de todos os lados, exceto se estiver desligado.</Portuguese>
+    <Russian>Рисует на картах игроков линию фронта каждого ИИ-командира в режиме Frontline цветом его стороны. Она смещается, когда объекты переходят из рук в руки. Своя сторона: игроки видят линии своей и союзных сторон. Все стороны: все видят все линии. Выкл.: линий нет. Вошедший администратор видит линии всех сторон, если не выбрано Выкл.</Russian>
+</Key>
+<Key ID="STR_ALIVE_C2ISTAR_FRONT_SHOW_SIDE">
+    <English>Own Side</English>
+    <Chinese>己方</Chinese>
+    <Chinesesimp>己方</Chinesesimp>
+    <Spanish>Bando propio</Spanish>
+    <French>Son camp</French>
+    <Portuguese>Próprio lado</Portuguese>
+    <Russian>Своя сторона</Russian>
+</Key>
+<Key ID="STR_ALIVE_C2ISTAR_FRONT_SHOW_ALL">
+    <English>All Sides</English>
+    <Chinese>所有陣營</Chinese>
+    <Chinesesimp>所有阵营</Chinesesimp>
+    <Spanish>Todos los bandos</Spanish>
+    <French>Tous les camps</French>
+    <Portuguese>Todos os lados</Portuguese>
+    <Russian>Все стороны</Russian>
+</Key>
+<Key ID="STR_ALIVE_C2ISTAR_FRONT_SHOW_OFF">
+    <English>Off</English>
+    <Chinese>關閉</Chinese>
+    <Chinesesimp>关闭</Chinesesimp>
+    <Spanish>Desactivado</Spanish>
+    <French>Désactivé</French>
+    <Portuguese>Desligado</Portuguese>
+    <Russian>Выкл.</Russian>
+</Key>
+</Package></Project>

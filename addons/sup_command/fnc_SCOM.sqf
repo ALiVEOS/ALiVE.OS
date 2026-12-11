@@ -4952,7 +4952,7 @@ switch (_operation) do {
             _args params ["_uid", ["_stanceOK",false], ["_cmds",[]]];
             private _names = createHashMapFromArray [["invasion",localize "STR_ALIVE_SCOM_SET_INVASION"],["occupation",localize "STR_ALIVE_SCOM_SET_OCCUPATION"],
                 ["asymmetric",localize "STR_ALIVE_SCOM_SET_ASYMMETRIC"],["dugin",localize "STR_ALIVE_SCOM_SET_DUGIN"],
-                ["assault",localize "STR_ALIVE_SCOM_SET_ASSAULT"]];
+                ["assault",localize "STR_ALIVE_SCOM_SET_ASSAULT"],["frontline",localize "STR_ALIVE_SCOM_SET_FRONTLINE"]];
 
             // rows: [key, kind, commander ID, label, [stance, paused, held, changing, may change, stance changes allowed,
             // may change stance, why read-only, value]]
@@ -4977,7 +4977,7 @@ switch (_operation) do {
                 {
                     _rows pushBack [_id + "|" + _x, "STANCE", _id,
                         format [localize (["STR_ALIVE_SCOM_SET_STANCE_ROW", "STR_ALIVE_SCOM_SET_STANCE_NOW"] select (_x == _stance)), _names getOrDefault [_x, _x]], _info + [_x]];
-                } forEach ["invasion","occupation","asymmetric","dugin","assault"];
+                } forEach ["invasion","occupation","asymmetric","dugin","assault","frontline"];
                 if (_stance == "assault" && {_waveLeft >= 0}) then {
                     _rows pushBack [_id + "|WAVE", "WAVE", _id, format [localize "STR_ALIVE_SCOM_SET_WAVE_ROW", ceil (_waveLeft / 60)], _info + [true]];
                 };

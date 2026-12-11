@@ -676,9 +676,9 @@ switch (_action) do {
                 [
                     ["COMBO", localize "STR_ALIVE_ZEUS_FOR_SIDE", [["", "WEST", "EAST", "GUER"], [localize "STR_ALIVE_ZEUS_SIDE_NEAREST", localize "STR_ALIVE_ZEUS_SIDE_WEST", localize "STR_ALIVE_ZEUS_SIDE_EAST", localize "STR_ALIVE_ZEUS_SIDE_GUER"], 0]],
                     ["COMBO", localize "STR_ALIVE_ZEUS_CONTROL_WHAT", [
-                        ["pause", "resume", "go", "invasion", "occupation", "asymmetric", "dugin", "assault"],
+                        ["pause", "resume", "go", "invasion", "occupation", "asymmetric", "dugin", "assault", "frontline"],
                         ["STR_ALIVE_ZEUS_CONTROL_PAUSE", "STR_ALIVE_ZEUS_CONTROL_RESUME", "STR_ALIVE_ZEUS_CONTROL_GO", "STR_ALIVE_ZEUS_CONTROL_INVASION",
-                            "STR_ALIVE_ZEUS_CONTROL_OCCUPATION", "STR_ALIVE_ZEUS_CONTROL_ASYMMETRIC", "STR_ALIVE_ZEUS_CONTROL_DUGIN", "STR_ALIVE_ZEUS_CONTROL_ASSAULT"] apply { localize _x },
+                            "STR_ALIVE_ZEUS_CONTROL_OCCUPATION", "STR_ALIVE_ZEUS_CONTROL_ASYMMETRIC", "STR_ALIVE_ZEUS_CONTROL_DUGIN", "STR_ALIVE_ZEUS_CONTROL_ASSAULT", "STR_ALIVE_ZEUS_CONTROL_FRONTLINE"] apply { localize _x },
                         0]]
                 ],
                 {
