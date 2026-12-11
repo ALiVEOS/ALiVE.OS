@@ -41,24 +41,32 @@ if (!isServer) exitWith {};
 private _sides = [WEST, EAST, RESISTANCE, CIVILIAN];
 
 // #1204: what a gun or vehicle has run short of, as text ("" for nothing). Each magazine type is judged
-// against the most of it this vehicle has held, not against a full magazine: ACE's crew-served weapons
-// (Assembly Mode) leave a static gun such as the RHS 2B14 with one round in it and the rest in a box beside
-// it, and that read as nearly empty, so a truck was sent at every mission start. The first look only notes
-// the time; the amount is taken from the next pass on, once ACE (about a second after the gun appears) has
-// finished. A refill to the full load raises it again. A respawned gun is a new object and starts afresh.
+// against the most of it this vehicle has held, not against a full magazine. The first look only notes the
+// time; the amount is taken from the next pass on. A refill to the full load raises it again. A respawned
+// gun is a new object and starts afresh.
+// #1250: a static gun ACE's crew-served weapons run in Assembly Mode is not judged by its magazines at all.
+// ACE keeps one round loaded and puts the rest beside it, in a ground weapon holder by default or an ammo
+// box, under ACE's own magazine names. On a server with a headless client a full RHS 2B14 read
+// "rhs_mag_3vo18_10 1 of 10" and called a truck every 10 minutes without firing a round. Its fire
+// missions are still counted by the battery's rounds (checks 1a and 1b).
+private _fnc_aceAssembled = {
+    private _v = _this;
+    (getNumber (configOf _v >> "ace_csw" >> "enabled")) == 1
+    && {[false, true, true, missionNamespace getVariable ["ace_csw_defaultAssemblyMode", false]] select ((_v getVariable ["ace_csw_assemblyMode", 3]) min 3)}
+};
 private _fnc_ammoShort = {
     private _v = _this;
+    if (_v call _fnc_aceAssembled) exitWith { "" };
     private _seenAt = _v getVariable "ALIVE_resupply_ammoSeenAt";
     if (isNil "_seenAt") exitWith { _v setVariable ["ALIVE_resupply_ammoSeenAt", serverTime]; "" };
     if (serverTime - _seenAt < WATCHDOG_INTERVAL) exitWith { "" };
     private _cls = [];
     private _tot = [];
-    // the ACE crew reloads from the ammo box beside the gun, so its rounds count as the gun's own
     {
         _x params ["_m", "_c"];
         private _i = _cls find _m;
         if (_i < 0) then { _cls pushBack _m; _tot pushBack _c } else { _tot set [_i, (_tot select _i) + _c] };
-    } forEach ((_v call ALiVE_fnc_vehicleGetAmmo) + (magazinesAmmoCargo ((nearestObjects [_v, ["ace_csw_ammo_holder"], 5]) param [0, objNull])));
+    } forEach (_v call ALiVE_fnc_vehicleGetAmmo);
     (_v getVariable ["ALIVE_resupply_ammoBase", [[], []]]) params ["_bCls", "_bTot"];
     {
         private _i = _bCls find _x;
@@ -220,7 +228,9 @@ while {true} do {
             if (!_needsAmmo) then {
                 {
                     private _v = vehicle _x;
-                    if (_v != _x) then {
+                    // the battery's guns only (#1250): a truck or car with the crew carries smoke and other
+                    // magazines of its own, and using those is no reason to resupply the guns
+                    if (_v != _x && {!isNil {_v getVariable "NEO_radioArtyModule"}}) then {
                         private _short = _v call _fnc_ammoShort;
                         if (_short != "") then { _needsAmmo = true; _why pushBack format ["%1 %2", typeOf _v, _short] };
                     };
