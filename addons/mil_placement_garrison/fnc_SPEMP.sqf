@@ -316,9 +316,23 @@ switch(_operation) do {
             private _onEachSpawn = [_logic, "onEachSpawn"] call MAINCLASS;
             private _onEachSpawnOnce = [_logic, "onEachSpawnOnce"] call MAINCLASS;
 
-            private _infantryClass = [_logic, "speInfantryClass"] call MAINCLASS;
+            // A class typed with quotes or spaces round it ("LOP_BH_RifleSquad", Spicy2002 on Discord) matched nothing and
+            // the module placed no one: the quotes and spaces are taken off both ends before the name is looked up
+            private _fnc_cleanClass = {
+                private _a = toArray (format ["%1", _this]);
+                private _strip = [32, 9, 34, 39];
+                while {_a isNotEqualTo [] && {(_a select 0) in _strip}} do { _a deleteAt 0 };
+                while {_a isNotEqualTo [] && {(_a select (count _a - 1)) in _strip}} do { _a deleteAt (count _a - 1) };
+                toString _a
+            };
+            private _infantryClass = ([_logic, "speInfantryClass"] call MAINCLASS) call _fnc_cleanClass;
             private _aiBehaviour = [_logic, "speInfantryBehaviour"] call MAINCLASS;
-            private _vehicleClass = [_logic, "speVehicleClass"] call MAINCLASS;
+            private _vehicleClass = ([_logic, "speVehicleClass"] call MAINCLASS) call _fnc_cleanClass;
+            // a vehicle class the game doesn't have is said once in the RPT, debug or not, and nothing is spawned for it
+            if (_vehicleClass != "" && {!isClass (configFile >> "CfgVehicles" >> _vehicleClass)}) then {
+                ["Military Garrison at %1: there is no vehicle class called %2, so no vehicle was placed", mapGridPosition _logic, _vehicleClass] call ALiVE_fnc_dump;
+                _vehicleClass = "";
+            };
             private _faction = [_logic, "faction"] call MAINCLASS;
             private _size = [_logic, "size"] call MAINCLASS;
 
@@ -578,6 +592,10 @@ switch(_operation) do {
 
 	                    private _group = _groups select _i;
 	                    private _guards = [_group, _position, _direction, true, _faction, false, true, _aiBehaviour, _onEachSpawn, _onEachSpawnOnce] call ALIVE_fnc_createProfilesFromGroupConfig;
+	                    // a group name that gave no one is said once in the RPT, debug or not
+	                    if (_infantryClass != "" && {_guards isEqualTo []}) then {
+	                        ["Military Garrison at %1: no group called %2 was found for faction %3, so no infantry was placed", mapGridPosition _logic, _infantryClass, _faction] call ALiVE_fnc_dump;
+	                    };
 
 	                   // Spawn static virtual group and get them to defend
 	                    {
