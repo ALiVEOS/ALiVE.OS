@@ -768,6 +768,9 @@ switch (_operation) do {
                 // and filling the cargo below gave it a look before the id was set further down, so it saved every
                 // profile-spawned vehicle with cargo and made it again on load
                 _vehicle setVariable ["profileID", _profileID];
+                // under Guard, the opt-outs of mods that drive or crew ground vehicles (#1255, #1256), set before
+                // the mod's own init sees the vehicle
+                ["vehicle", [_vehicle]] call ALiVE_fnc_modConflicts;
                 _vehicle allowDamage false;
                 _vehicle setVariable ["ALiVE_spawnHits", (getAllHitPointsDamage _vehicle) param [2, []]];
                 _vehicle setVariable ["ALiVE_spawnGuardEH", _vehicle addEventHandler ["Dammaged", {

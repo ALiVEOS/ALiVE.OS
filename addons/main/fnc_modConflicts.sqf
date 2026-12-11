@@ -18,6 +18,8 @@ Operations:
 "guard" [group, role] - the opt-outs on a group ALiVE made and every unit in it; role "PROFILE" (a profiled
                   group, from sys_profile) leaves out the mod Integrate hands the group to
 "unit"  [unit]    - the opt-outs on one unit ALiVE made (for units added to a guarded group later)
+"vehicle" [vehicle] - the opt-outs on one vehicle ALiVE made or crews (a profile's vehicle as it spawns, and
+                  the vehicle of each soldier already aboard when "guard" runs)
 
 The setting, on the ALiVE (Required) module, is ALiVE_MODCONFLICTS: "GUARD" (the default), "INTEGRATE", "WARN"
 or "OFF". Integrate is Guard, except that profiled groups are handed to LAMBS Danger (ALiVE_fnc_lambs).
@@ -93,6 +95,12 @@ switch (_operation) do {
             };
             MOD(MODCONFLICTS_GUARD) = _lists;
             MOD(MODCONFLICTS_INTEGRATE) = _integrate;
+            // kept apart from the three lists above, so code reading those (fnc_lambs, the LAMBS test) is unchanged
+            private _vehicleVars = [];
+            if (_mode in ["GUARD", "INTEGRATE"]) then {
+                { _vehicleVars append getArray (_cfgRoot >> _x >> "vehicleVars") } forEach _mods;
+            };
+            MOD(MODCONFLICTS_VEHICLE) = _vehicleVars;
         };
 
         // The server is ready to guard before the first group is made
@@ -159,7 +167,8 @@ switch (_operation) do {
         _args params [["_group", grpNull], ["_role", ""]];
         if (isNull _group || {!((missionNamespace getVariable [QMOD(MODCONFLICTS_MODE), "GUARD"]) in ["GUARD", "INTEGRATE"])}) exitWith {};
         private _guard = missionNamespace getVariable [QMOD(MODCONFLICTS_GUARD), [[], [], []]];
-        if (_guard isEqualTo [[], [], []]) exitWith {};
+        private _vehicleVars = missionNamespace getVariable [QMOD(MODCONFLICTS_VEHICLE), []];
+        if (_guard isEqualTo [[], [], []] && {_vehicleVars isEqualTo []}) exitWith {};
         // a group a player leads is his, not ALiVE's
         if (isPlayer leader _group) exitWith {};
         // Integrate: a profiled group is left to the integrated mod, which ALiVE_fnc_lambs sets up once the group is built
@@ -170,6 +179,12 @@ switch (_operation) do {
         };
         { if !(_x in _skip) then { _group setVariable [_x, true, true] } } forEach (_guard select 0);
         { ["unit", [_x]] call ALiVE_fnc_modConflicts } forEach units _group;
+        // the vehicles its soldiers are already in: combat support, roadblocks and CQB crew a vehicle, then guard
+        // the crew's group
+        if (_vehicleVars isNotEqualTo []) then {
+            private _vehicles = ((units _group) apply { vehicle _x }) select { !(_x isKindOf "CAManBase") };
+            { ["vehicle", [_x]] call ALiVE_fnc_modConflicts } forEach (_vehicles arrayIntersect _vehicles);
+        };
         // VCOM starts its squad script every 10 s on each group not on its active list, and the script sets the
         // group to YELLOW before it reads Vcm_Disable and stops. That undid every hold-fire (BLUE) ALiVE gives, on
         // artillery batteries and transport crews alike. A group on the list is never started, so it goes on it.
@@ -193,6 +208,14 @@ switch (_operation) do {
         if ((_guard select 2) isNotEqualTo [] && {!isNil "ALiVE_fnc_AIBehaviour"} && {["setting", ["behaviourEnabled", false]] call ALiVE_fnc_AIBehaviour}) then {
             { if !(_x in (_skip select 2)) then { _unit setVariable [_x, true, true] } } forEach (_guard select 2);
         };
+    };
+
+    case "vehicle": {
+        _args params [["_vehicle", objNull]];
+        if (isNull _vehicle || {!((missionNamespace getVariable [QMOD(MODCONFLICTS_MODE), "GUARD"]) in ["GUARD", "INTEGRATE"])}) exitWith {};
+        // a vehicle with a player aboard is his, not ALiVE's
+        if ((crew _vehicle) findIf { isPlayer _x } >= 0) exitWith {};
+        { _vehicle setVariable [_x, true, true] } forEach (missionNamespace getVariable [QMOD(MODCONFLICTS_VEHICLE), []]);
     };
 };
 

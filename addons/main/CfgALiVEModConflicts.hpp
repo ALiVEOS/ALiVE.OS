@@ -9,6 +9,7 @@
 //   groupVars[] - set true on each group ALiVE makes, under Guard
 //   unitVars[]  - set true on each unit ALiVE makes, under Guard
 //   unitVarsWithBehaviour[] - set true on each unit only while ALiVE's own Soldier Behaviour is on
+//   vehicleVars[] - set true on each vehicle ALiVE makes or crews, under Guard (optional)
 //   integrates  - 1 when the Integrate setting hands ALiVE's profiled groups to the mod (ALiVE_fnc_lambs)
 //   integrateHandling - what Integrate does about it
 // The variables are each mod's own documented opt-outs, set public so they hold on a headless client.
@@ -116,5 +117,29 @@ class CfgALiVEModConflicts {
         groupVars[] = {};
         unitVars[] = {};
         unitVarsWithBehaviour[] = {};
+    };
+    class DLRP {
+        name = "Dismount Loop & Run Over Prevention System";
+        patches[] = {"DPS_Main"};
+        missionVar = "";
+        effect = "it decides when the crews and passengers of ALiVE's ground vehicles get in and out, and turns LAMBS group tactics off and on for the groups it manages";
+        handling = "ALiVE's soldiers and vehicles are left out of Dismount Loop & Run Over Prevention System";
+        groupVars[] = {};
+        // read on each soldier and on the vehicle
+        unitVars[] = {"DPS_Excluded"};
+        unitVarsWithBehaviour[] = {};
+        vehicleVars[] = {"DPS_Excluded"};
+    };
+    class HBQ_AdvancedDriving {
+        name = "HBQ Advanced Driving AI";
+        patches[] = {"hbq_advanced_driving_ai"};
+        missionVar = "";
+        effect = "it drives ALiVE's ground vehicles, and its unstuck routine can move or delete one (crew included) without ALiVE's profile system knowing";
+        handling = "ALiVE's vehicles are left out of HBQ Advanced Driving AI";
+        groupVars[] = {};
+        unitVars[] = {};
+        unitVarsWithBehaviour[] = {};
+        // stops every loop it runs on that vehicle; the mod has no switch for its unstuck routine alone
+        vehicleVars[] = {"HBQAD_Disable"};
     };
 };
