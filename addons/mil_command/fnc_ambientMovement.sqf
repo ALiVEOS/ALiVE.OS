@@ -314,3 +314,80 @@ if (count _waypoints == 0 && {!_parkedAir} && {([_profile,"pendingWaypointPaths"
         } forEach _routePositions;
     };
 };
+
+// A car, truck or tank patrol whose vehicles the game's own driving stopped short of a patrol point stood there for
+// good: the lead's planner went on "planning" at a standstill, or the lead drove on and the vehicles behind it never
+// moved again, and ALiVE gave them nothing more (#1252, Kujari). This script runs while the group is spawned and is
+// ended when it despawns. Every 30 s it looks at the vehicles; after 90 s with the lead still short of its waypoint
+// the group is sent on to the next one, and a vehicle left behind is told to drive to the lead and then follow it.
+// Orders only, nothing is moved. A group in combat, one whose behaviour has changed from its patrol's, one that knows
+// of an enemy within a kilometre, or one with men on foot has stopped for a reason and is left alone.
+if (_vehicleObjectType in ["Car", "Truck", "Tank"]) then {
+    private _still = createHashMap;
+    private _catchingUp = [];
+    while {true} do {
+        sleep 30;
+        private _g = _profile select 2 select 13;
+        if (!(_g isEqualType grpNull) || {isNull _g} || {(units _g) findIf { alive _x } < 0}) exitWith {};
+        private _leader = leader _g;
+        private _lv = vehicle _leader;
+        private _vehicles = [];
+        { if (alive _x && {vehicle _x != _x}) then { _vehicles pushBackUnique vehicle _x } } forEach units _g;
+        if (
+            _lv == _leader
+            || {(units _g) findIf { alive _x && {vehicle _x == _x} } >= 0}
+            || {behaviour _leader == "COMBAT"}
+            || {behaviour _leader != _behaviour}
+            || {!isNull (_leader findNearestEnemy _leader) && {((_leader findNearestEnemy _leader) distance2D _leader) < 1000}}
+        ) then {
+            _still = createHashMap;
+            _catchingUp = [];
+        } else {
+            {
+                private _k = netId _x;
+                private _was = _still getOrDefault [_k, [getPosATL _x, 0]];
+                _still set [_k, [getPosATL _x, if (((_was select 0) distance2D _x) < 10) then { (_was select 1) + 30 } else { 0 }]];
+            } forEach _vehicles;
+
+            private _wps = waypoints _g;
+            private _cw = currentWaypoint _g;
+            if (_cw < count _wps && {((_still getOrDefault [netId _lv, [[], 0]]) select 1) >= 90}
+                && {(_lv distance2D (waypointPosition [_g, _cw])) > ((waypointCompletionRadius [_g, _cw]) max 30)}) then {
+                private _next = (_cw + 1) % (count _wps);
+                // waypoint 0 is where the group was put down, not a patrol point
+                if (_next == 0 && {count _wps > 1}) then { _next = 1 };
+                [_g, [_g, _next]] remoteExecCall ["setCurrentWaypoint", _leader];
+                _still set [netId _lv, [getPosATL _lv, 0]];
+                ["ALiVE ambient patrol %1 (%2): its lead vehicle stood still for 90 s, %3 m short of waypoint %4, so it was sent on to waypoint %5",
+                    _profileID, groupId _g, round (_lv distance2D (waypointPosition [_g, _cw])), _cw, _next] call ALiVE_fnc_dump;
+            };
+
+            {
+                private _d = driver _x;
+                if (_x != _lv && {!isNull _d} && {alive _d}) then {
+                    private _gap = _x distance2D _lv;
+                    if (_x in _catchingUp) then {
+                        // close enough to drive in the column again
+                        if (_gap < 150) then {
+                            [_d, _leader] remoteExecCall ["doFollow", _d];
+                            _catchingUp deleteAt (_catchingUp find _x);
+                        } else {
+                            if (((_still getOrDefault [netId _x, [[], 0]]) select 1) >= 90) then {
+                                [_d, getPosATL _lv] remoteExecCall ["doMove", _d];
+                                _still set [netId _x, [getPosATL _x, 0]];
+                            };
+                        };
+                    } else {
+                        if (_gap > 150 && {((_still getOrDefault [netId _x, [[], 0]]) select 1) >= 90}) then {
+                            [_d, getPosATL _lv] remoteExecCall ["doMove", _d];
+                            _catchingUp pushBack _x;
+                            _still set [netId _x, [getPosATL _x, 0]];
+                            ["ALiVE ambient patrol %1 (%2): a %3 stood still for 90 s, %4 m behind its lead, so it was told to drive to the lead",
+                                _profileID, groupId _g, typeOf _x, round _gap] call ALiVE_fnc_dump;
+                        };
+                    };
+                };
+            } forEach _vehicles;
+        };
+    };
+};
