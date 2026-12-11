@@ -142,4 +142,56 @@ class CfgALiVEModConflicts {
         // stops every loop it runs on that vehicle; the mod has no switch for its unstuck routine alone
         vehicleVars[] = {"HBQAD_Disable"};
     };
+    class Drongos_MapPopulation {
+        name = "Drongo's Map Population";
+        patches[] = {"DrongosMapPopulation"};
+        missionVar = "";
+        effect = "its Caching module hides ALiVE's groups, switches off their AI and can stop their simulation, and its Info Share module passes contacts between them";
+        handling = "ALiVE's groups are left out of Drongo's Map Population caching and info sharing";
+        // read in Scripts\Caching\CheckGroup.sqf and Scripts\InfoShare\Start.sqf
+        groupVars[] = {"dmpCacheExclude", "dmpInfoShareExclude"};
+        unitVars[] = {};
+        unitVarsWithBehaviour[] = {};
+    };
+    class LAFS {
+        name = "Light AI Fire Support";
+        patches[] = {"LAFS_patches"};
+        missionVar = "";
+        effect = "it takes ALiVE's artillery, mortar and spotter groups as its own fire support";
+        handling = "ALiVE's groups are left out of Light AI Fire Support";
+        // read in LightAIFireSupport\Scripts\Scan\fn_groupScan.sqf (allGroups filter)
+        groupVars[] = {"LAFS_var_ignoreGroup"};
+        unitVars[] = {};
+        unitVarsWithBehaviour[] = {};
+    };
+    class bCombat {
+        name = "bCombat";
+        patches[] = {"bcombat"};
+        missionVar = "";
+        effect = "it replaces the danger behaviour of every soldier, ALiVE's included";
+        handling = "";
+        groupVars[] = {};
+        unitVars[] = {};
+        unitVarsWithBehaviour[] = {};
+    };
+    class TPW_MODS {
+        name = "TPW MODS";
+        patches[] = {"TPW_MODS"};
+        missionVar = "";
+        effect = "it adds its own civilians, traffic and fights next to ALiVE's, and puts hit and damage handlers on every soldier near the player";
+        handling = "";
+        groupVars[] = {};
+        unitVars[] = {};
+        unitVarsWithBehaviour[] = {};
+    };
+    class Immortal_AIPathfinder {
+        name = "Immortal's AI Pathfinder Improvement";
+        patches[] = {"AIPathfinderImprovement"};
+        missionVar = "";
+        effect = "it gives detour moves to every AI soldier on foot with a move or attack waypoint, ALiVE's included";
+        handling = "";
+        groupVars[] = {};
+        unitVars[] = {};
+        unitVarsWithBehaviour[] = {};
+    };
 };
