@@ -725,4 +725,40 @@
 <Key ID="STR_ALIVE_ML_CONVOY_ESCORT_COMMENT">
     <English>Chance that a ground resupply convoy gets an armed helicopter of its own faction flying just ahead of the lead vehicle for the whole run. The helicopter costs one unit from the force pool. Needs Allow Helicopter Reinforcement set to Yes and an armed helicopter in the faction.</English>
 </Key>
+<Key ID="STR_ALIVE_ML_HINT_TITLE">
+    <English>Military Logistics</English>
+    <Chinesesimp>军事后勤</Chinesesimp>
+    <Chinese>軍事後勤</Chinese>
+    <Spanish>Logística militar</Spanish>
+    <French>Logistique militaire</French>
+    <Portuguese>Logística militar</Portuguese>
+    <Russian>Военная логистика</Russian>
+</Key>
+<Key ID="STR_ALIVE_ML_HINT_SHORT">
+    <English>How AI Commanders get reinforcements</English>
+    <Chinesesimp>AI 指挥官如何获得增援</Chinesesimp>
+    <Chinese>AI 指揮官如何獲得增援</Chinese>
+    <Spanish>Cómo reciben refuerzos los comandantes de IA</Spanish>
+    <French>Comment les commandants IA reçoivent des renforts</French>
+    <Portuguese>Como os comandantes de IA recebem reforços</Portuguese>
+    <Russian>Как ИИ-командиры получают подкрепления</Russian>
+</Key>
+<Key ID="STR_ALIVE_ML_HINT_DESC">
+    <English>With the %3Military Logistics%4 module, an AI Commander replaces the groups and vehicles it loses. Each group sent comes out of its force pool, a budget that runs down as reinforcements go out.%1%2Reinforcements travel from a depot behind the lines to the front by truck convoy, by helicopter, by parachute drop or by sea, depending on what the side has and how far they have to go.%1%2Every delivery can be stopped. Ambush a convoy or shoot down a helicopter before it delivers and those reinforcements never arrive. While its pool is empty, the commander's requests are turned down.%1%2If the mission allows it, C2ISTAR gives players tasks on real deliveries: protect your side's convoys and helicopters, or ambush the enemy's.</English>
+    <Chinesesimp>有了 %3Military Logistics%4 模块，AI 指挥官会补充它损失的小组和载具。每派出一个小组都会从它的兵力池中扣除，兵力池会随着增援的派出而减少。%1%2增援会从后方的补给站前往前线，方式有卡车车队、直升机、伞降或海运，取决于该方拥有什么以及距离多远。%1%2每次运送都可以被阻止。在车队送达前伏击它或击落直升机，这些增援就永远不会到达。当兵力池为空时，指挥官的请求会被拒绝。%1%2如果任务允许，C2ISTAR 会针对真实的运送给玩家分配任务：保护本方的车队和直升机，或伏击敌方的。</Chinesesimp>
+    <Chinese>有了 %3Military Logistics%4 模組，AI 指揮官會補充它損失的小組和載具。每派出一個小組都會從它的兵力池中扣除，兵力池會隨著增援的派出而減少。%1%2增援會從後方的補給站前往前線，方式有卡車車隊、直升機、傘降或海運，取決於該方擁有什麼以及距離多遠。%1%2每次運送都可以被阻止。在車隊送達前伏擊它或擊落直升機，這些增援就永遠不會到達。當兵力池為空時，指揮官的請求會被拒絕。%1%2如果任務允許，C2ISTAR 會針對真實的運送給玩家分配任務：保護本方的車隊和直升機，或伏擊敵方的。</Chinese>
+    <Spanish>Con el módulo %3Military Logistics%4, un comandante de IA repone los grupos y vehículos que pierde. Cada grupo enviado sale de su reserva de fuerzas, un presupuesto que baja a medida que salen refuerzos.%1%2Los refuerzos viajan desde un depósito en la retaguardia hasta el frente en convoy de camiones, en helicóptero, lanzados en paracaídas o por mar, según lo que tenga el bando y la distancia que deban recorrer.%1%2Cada entrega se puede detener. Embosca un convoy o derriba un helicóptero antes de que entregue y esos refuerzos nunca llegan. Mientras su reserva esté vacía, se rechazan las peticiones del comandante.%1%2Si la misión lo permite, C2ISTAR da a los jugadores tareas sobre entregas reales: proteger los convoyes y helicópteros de tu bando o emboscar los del enemigo.</Spanish>
+    <French>Avec le module %3Military Logistics%4, un commandant IA remplace les groupes et véhicules qu'il perd. Chaque groupe envoyé est pris sur sa réserve de forces, un budget qui baisse à mesure que les renforts partent.%1%2Les renforts vont d'un dépôt à l'arrière jusqu'au front en convoi de camions, en hélicoptère, largués en parachute ou par la mer, selon ce dont dispose le camp et la distance à parcourir.%1%2Chaque livraison peut être arrêtée. Prenez un convoi en embuscade ou abattez un hélicoptère avant qu'il ne livre, et ces renforts n'arrivent jamais. Tant que sa réserve est vide, les demandes du commandant sont refusées.%1%2Si la mission le permet, C2ISTAR donne aux joueurs des tâches sur de vraies livraisons : protéger les convois et hélicoptères de votre camp, ou tendre une embuscade à ceux de l'ennemi.</French>
+    <Portuguese>Com o módulo %3Military Logistics%4, um comandante de IA repõe os grupos e veículos que perde. Cada grupo enviado sai da sua reserva de forças, um orçamento que desce à medida que os reforços partem.%1%2Os reforços viajam de um depósito na retaguarda até à frente em coluna de camiões, de helicóptero, lançados de paraquedas ou por mar, conforme o que o lado tem e a distância a percorrer.%1%2Cada entrega pode ser travada. Embosca uma coluna ou abate um helicóptero antes de entregar e esses reforços nunca chegam. Enquanto a reserva estiver vazia, os pedidos do comandante são recusados.%1%2Se a missão o permitir, o C2ISTAR dá aos jogadores tarefas sobre entregas reais: proteger as colunas e helicópteros do teu lado ou emboscar os do inimigo.</Portuguese>
+    <Russian>С модулем %3Military Logistics%4 ИИ-командир восполняет потерянные группы и технику. Каждая отправленная группа берётся из его резерва сил, который уменьшается по мере отправки подкреплений.%1%2Подкрепления идут со склада в тылу на фронт автоколонной, вертолётом, парашютным десантом или морем, в зависимости от того, что есть у стороны и как далеко нужно добираться.%1%2Любую доставку можно сорвать. Устройте засаду колонне или собьёте вертолёт до доставки, и эти подкрепления так и не прибудут. Пока резерв пуст, запросы командира отклоняются.%1%2Если миссия позволяет, C2ISTAR даёт игрокам задачи по настоящим доставкам: защищать колонны и вертолёты своей стороны или устраивать засады на вражеские.</Russian>
+</Key>
+<Key ID="STR_ALIVE_ML_HINT_TIP">
+    <English>A convoy can have an armed helicopter of its own side flying just ahead of the lead truck.</English>
+    <Chinesesimp>车队可能有一架本方武装直升机在领头卡车前方飞行护航。</Chinesesimp>
+    <Chinese>車隊可能有一架本方武裝直升機在領頭卡車前方飛行護航。</Chinese>
+    <Spanish>Un convoy puede llevar un helicóptero armado de su bando volando justo delante del primer camión.</Spanish>
+    <French>Un convoi peut avoir un hélicoptère armé de son camp volant juste devant le camion de tête.</French>
+    <Portuguese>Uma coluna pode ter um helicóptero armado do seu lado a voar logo à frente do camião da frente.</Portuguese>
+    <Russian>Колонну может сопровождать вооружённый вертолёт своей стороны, летящий прямо перед головным грузовиком.</Russian>
+</Key>
 </Container></Package></Project>
