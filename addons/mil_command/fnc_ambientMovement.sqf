@@ -158,6 +158,8 @@ if (count _waypoints == 0 && {!_parkedAir} && {([_profile,"pendingWaypointPaths"
         private _accepted = false;
         private _candidate = [];
         private _attempt = 0;
+        // a point turned down only because a leg crosses a river or lake, kept in case no other point is found
+        private _overRiver = [];
 
         while {_attempt < 20 && {!_accepted}} do {
             _attempt = _attempt + 1;
@@ -219,19 +221,44 @@ if (count _waypoints == 0 && {!_parkedAir} && {([_profile,"pendingWaypointPaths"
                 // a group already out on the water still needs a way back to land
                 if (_vehicleObjectType in ["Ship", "Helicopter", "Plane"] || {surfaceIsWater _startPos}) exitWith {false};
                 private _from = if (_routePositions isEqualTo []) then {_startPos} else {_routePositions select (count _routePositions - 1)};
-                ([_from, _candidate] call ALiVE_fnc_crossesSea) || {[_candidate, _startPos] call ALiVE_fnc_crossesSea}
+                if (([_from, _candidate] call ALiVE_fnc_crossesSea) || {[_candidate, _startPos] call ALiVE_fnc_crossesSea}) exitWith {true};
+                _riverLeg = true;
+                // With pathfinding on, a leg over a river or lake also stays on its own bank (#1252, Kujari). A point
+                // on the far bank was sent through the pathfinder, which went the long way round to a crossing: one
+                // 750 m leg came back as 113 points and took the group some 15 km round, so a patrol held 70 waypoints
+                // or more, and the leg from it no longer went straight, so the whole patrol lost its direct legs
+                (!isNil "ALiVE_profileSystem") && {[ALiVE_profileSystem,"pathfinding",false] call ALiVE_fnc_hashGet}
+                    && {([[_from, _candidate], [_candidate, _startPos]] findIf {
+                        _x params ["_a", "_b"];
+                        _a = [_a select 0, _a select 1, 0];
+                        _b = [_b select 0, _b select 1, 0];
+                        private _steps = ceil ((_a distance2D _b) / 40) max 2;
+                        private _wet = false;
+                        for "_s" from 1 to (_steps - 1) do {
+                            if (surfaceIsWater (_a vectorAdd ((_b vectorDiff _a) vectorMultiply (_s / _steps)))) exitWith {_wet = true};
+                        };
+                        _wet
+                    }) >= 0}
             };
-            if (count _candidate >= 2 && {[_candidate] call _inAreas} && {!(call _wetLeg)}) then {
+            private _riverLeg = false;
+            if (count _candidate >= 2 && {[_candidate] call _inAreas}) then {
                 private _tooClose = (_candidate distance2D _startPos) < _minimumWaypointSeparation;
                 if (!_tooClose) then {
                     _tooClose = (_routePositions findIf {(_candidate distance2D _x) < _minimumWaypointSeparation}) >= 0;
                 };
                 if (!_tooClose) then {
-                    _accepted = true;
-                    _routePositions pushBack _candidate;
+                    if !(call _wetLeg) then {
+                        _accepted = true;
+                        _routePositions pushBack _candidate;
+                    } else {
+                        if (_riverLeg && {_overRiver isEqualTo []}) then {_overRiver = _candidate};
+                    };
                 };
             };
         };
+        // A patrol on a river bend or a small island, with every point found across the water, still patrols:
+        // it takes the first of those points, as before, rather than having no patrol at all
+        if (!_accepted && {_overRiver isNotEqualTo []}) then {_routePositions pushBack _overRiver};
     };
 
     if !(_routePositions isEqualTo []) then {
