@@ -474,4 +474,40 @@
 <Key ID="STR_ALIVE_AISKILL_BEHAVIOUR_SHARE_RANGE_COMMENT">
     <English>How far a group passes on the enemies it has a good fix on to friendly groups. The others learn roughly where the enemy is, never as well as the group that saw him.</English>
 </Key>
+<Key ID="STR_ALIVE_AISKILL_HINT_TITLE">
+    <English>Soldier Behaviour</English>
+    <Chinesesimp>士兵行为</Chinesesimp>
+    <Chinese>士兵行為</Chinese>
+    <Spanish>Comportamiento de los soldados</Spanish>
+    <French>Comportement des soldats</French>
+    <Portuguese>Comportamento dos soldados</Portuguese>
+    <Russian>Поведение солдат</Russian>
+</Key>
+<Key ID="STR_ALIVE_AISKILL_HINT_SHORT">
+    <English>How ALiVE soldiers react under fire</English>
+    <Chinesesimp>ALiVE 士兵在火力下的反应</Chinesesimp>
+    <Chinese>ALiVE 士兵在火力下的反應</Chinese>
+    <Spanish>Cómo reaccionan los soldados de ALiVE bajo fuego</Spanish>
+    <French>Comment les soldats ALiVE réagissent sous le feu</French>
+    <Portuguese>Como os soldados do ALiVE reagem sob fogo</Portuguese>
+    <Russian>Как солдаты ALiVE реагируют на огонь</Russian>
+</Key>
+<Key ID="STR_ALIVE_AISKILL_HINT_DESC">
+    <English>With %3Soldier Behaviour%4 turned on in the %3Military AI Skill%4 module, soldiers in ALiVE's groups react to fire on their own.%1%2A soldier who is shot at, or has rounds landing close, looks for cover on the far side from the fire: a wall, a rock, sandbags, a corner or a tree.%1%2From cover they lean out or rise up to fire back, then get down again. Explosions frighten them more than rifle fire.%1%2Once it goes quiet, or their group gets new orders, they go back to following those orders. The group leader keeps leading throughout.%1%2Groups also pass on enemies they have seen clearly to friendly groups nearby, who then know roughly where the enemy is.</English>
+    <Chinesesimp>在 %3Military AI Skill%4 模块中开启 %3Soldier Behaviour%4 后，ALiVE 小组中的士兵会自行对火力作出反应。%1%2被射击或附近有弹着的士兵，会在远离火力的一侧寻找掩体：墙、岩石、沙袋、墙角或树木。%1%2他们会从掩体后探身或起身还击，然后再次隐蔽。爆炸比步枪火力更让他们害怕。%1%2一旦平静下来，或小组接到新命令，他们会重新执行命令。小组长始终负责指挥。%1%2小组还会把清楚看到的敌人告诉附近的友军小组，友军随后会大致知道敌人的位置。</Chinesesimp>
+    <Chinese>在 %3Military AI Skill%4 模組中開啟 %3Soldier Behaviour%4 後，ALiVE 小組中的士兵會自行對火力作出反應。%1%2被射擊或附近有彈著的士兵，會在遠離火力的一側尋找掩體：牆、岩石、沙袋、牆角或樹木。%1%2他們會從掩體後探身或起身還擊，然後再次隱蔽。爆炸比步槍火力更讓他們害怕。%1%2一旦平靜下來，或小組接到新命令，他們會重新執行命令。小組長始終負責指揮。%1%2小組還會把清楚看到的敵人告訴附近的友軍小組，友軍隨後會大致知道敵人的位置。</Chinese>
+    <Spanish>Con %3Soldier Behaviour%4 activado en el módulo %3Military AI Skill%4, los soldados de los grupos de ALiVE reaccionan al fuego por su cuenta.%1%2Un soldado al que disparan, o con impactos cerca, busca cobertura en el lado opuesto al fuego: un muro, una roca, sacos terreros, una esquina o un árbol.%1%2Desde la cobertura se asoma o se levanta para devolver el fuego y vuelve a agacharse. Las explosiones les asustan más que el fuego de fusil.%1%2Cuando todo se calma, o su grupo recibe nuevas órdenes, vuelven a seguir esas órdenes. El jefe del grupo sigue al mando todo el tiempo.%1%2Los grupos también avisan a los grupos amigos cercanos de los enemigos que han visto con claridad, que así saben más o menos dónde está el enemigo.</Spanish>
+    <French>Avec %3Soldier Behaviour%4 activé dans le module %3Military AI Skill%4, les soldats des groupes ALiVE réagissent seuls au feu.%1%2Un soldat pris pour cible, ou avec des impacts tout près, cherche un abri du côté opposé au feu : un mur, un rocher, des sacs de sable, un angle ou un arbre.%1%2Depuis l'abri, il se penche ou se relève pour riposter, puis se remet à couvert. Les explosions l'effraient plus que les tirs de fusil.%1%2Quand le calme revient, ou que son groupe reçoit de nouveaux ordres, il reprend ces ordres. Le chef de groupe garde le commandement tout du long.%1%2Les groupes signalent aussi les ennemis qu'ils ont clairement vus aux groupes amis proches, qui savent alors à peu près où se trouve l'ennemi.</French>
+    <Portuguese>Com %3Soldier Behaviour%4 ativado no módulo %3Military AI Skill%4, os soldados dos grupos do ALiVE reagem ao fogo por conta própria.%1%2Um soldado alvejado, ou com impactos por perto, procura cobertura do lado oposto ao fogo: um muro, uma rocha, sacos de areia, uma esquina ou uma árvore.%1%2Da cobertura inclina-se ou levanta-se para responder ao fogo e volta a abrigar-se. As explosões assustam-nos mais do que o fogo de espingarda.%1%2Quando tudo acalma, ou o grupo recebe novas ordens, voltam a seguir essas ordens. O líder do grupo mantém o comando o tempo todo.%1%2Os grupos também avisam os grupos amigos próximos dos inimigos que viram com clareza, que passam a saber mais ou menos onde está o inimigo.</Portuguese>
+    <Russian>Когда в модуле %3Military AI Skill%4 включено %3Soldier Behaviour%4, солдаты групп ALiVE сами реагируют на огонь.%1%2Солдат, по которому стреляют или рядом с которым ложатся пули, ищет укрытие со стороны, противоположной огню: стену, камень, мешки с песком, угол или дерево.%1%2Из укрытия он выглядывает или привстаёт, чтобы ответить огнём, и снова прячется. Взрывы пугают сильнее, чем винтовочный огонь.%1%2Когда становится тихо или группа получает новые приказы, солдаты снова выполняют приказы. Командир группы всё время командует.%1%2Группы также сообщают о ясно замеченных врагах дружественным группам поблизости, и те примерно знают, где враг.</Russian>
+</Key>
+<Key ID="STR_ALIVE_AISKILL_HINT_TIP">
+    <English>Off by default. It works on soldiers spawned near players, not on far-off groups ALiVE only simulates.</English>
+    <Chinesesimp>默认关闭。它只作用于在玩家附近生成的士兵，不作用于 ALiVE 仅在后台模拟的远处小组。</Chinesesimp>
+    <Chinese>預設關閉。它只作用於在玩家附近生成的士兵，不作用於 ALiVE 僅在背景模擬的遠處小組。</Chinese>
+    <Spanish>Desactivado por defecto. Funciona con los soldados creados cerca de los jugadores, no con los grupos lejanos que ALiVE solo simula.</Spanish>
+    <French>Désactivé par défaut. Il agit sur les soldats créés près des joueurs, pas sur les groupes lointains qu'ALiVE ne fait que simuler.</French>
+    <Portuguese>Desligado por defeito. Funciona nos soldados criados perto dos jogadores, não nos grupos distantes que o ALiVE apenas simula.</Portuguese>
+    <Russian>По умолчанию выключено. Работает для солдат, созданных рядом с игроками, а не для дальних групп, которые ALiVE только моделирует.</Russian>
+</Key>
 </Container></Package></Project>
