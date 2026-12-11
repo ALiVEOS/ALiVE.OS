@@ -8972,8 +8972,8 @@ switch(_operation) do {
                                 [_event, "stateData", _eventStateData] call ALIVE_fnc_hashSet;
                                 [_eventQueue, _eventID, _event] call ALIVE_fnc_hashSet;
 
-                                // ~33 minutes at 10s monitor interval
-                                private _heliWaitMax = 200;
+                                // ~17 minutes at 10s monitor interval, the wait players have had since March
+                                private _heliWaitMax = 100;
 
                                 if (_heliWaitIterations >= _heliWaitMax) then {
                                     _eventType = [_heliWaitIterations, "valid held objectives"] call _fnc_heliTimeoutType;
@@ -8992,7 +8992,9 @@ switch(_operation) do {
 
                             };
 
-                            if (_eventType == "HELI_INSERT") then { // still heli after held check
+                            // With 0 or 1 held objectives the wait above has already counted this cycle.
+                            // Running the departure/destination block too counted it a second time and logged twice.
+                            if (_eventType == "HELI_INSERT" && {count _heldObjectives > 1}) then { // still heli after held check
 
                                 // Held objectives check passed - clear that wait counter
                                 if (count _eventStateData > 1) then {
