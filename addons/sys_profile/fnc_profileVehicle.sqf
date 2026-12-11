@@ -391,6 +391,25 @@ switch (_operation) do {
             // take assignments and determine if this entity is in cargo of any of them
             private _entitiesInCargoOf = [_assignments,_logic] call ALIVE_fnc_profileVehicleAssignmentsGetInCargo;
             [_logic,"entitiesInCargoOf", _entitiesInCargoOf] call ALIVE_fnc_hashSet;
+
+            // A vehicle profiled while it stood empty reads civilian, as the game gives an empty vehicle no
+            // side. When a group takes one of its crew seats (driver, gunner, commander or a turret), the
+            // vehicle is that group's side from then on: an OPCOM HVT guard manning an empty Kornet left the
+            // gun civilian on the map while its gunner was OPFOR (Old Peppers, 11 Dec). Riders in cargo
+            // don't change it. A civilian vehicle (its own faction civilian, as a parked car insurgents drive
+            // off in) stays civilian: only a military one profiled while empty takes its crew's side.
+            if ((_logic select 2 select 3) == "CIV" && {((_assignmentData select [0, 4]) findIf { _x isNotEqualTo [] }) >= 0} && {
+                private _vehFaction = configFile >> "CfgFactionClasses" >> ([_logic, "faction", ""] call ALIVE_fnc_hashGet);
+                (if (isClass _vehFaction) then { getNumber (_vehFaction >> "side") } else { getNumber (configFile >> "CfgVehicles" >> (_logic select 2 select 11) >> "side") }) != 3
+            }) then {
+                private _entity = [ALIVE_profileHandler, "getProfile", _entityID] call ALIVE_fnc_profileHandler;
+                if (!isNil "_entity") then {
+                    private _crewSide = [_entity, "side", ""] call ALIVE_fnc_hashGet;
+                    if (_crewSide in ["WEST", "EAST", "GUER"]) then {
+                        [ALIVE_profileHandler, "changeSide", [_logic, _crewSide]] call ALIVE_fnc_profileHandler;
+                    };
+                };
+            };
         };
     };
 

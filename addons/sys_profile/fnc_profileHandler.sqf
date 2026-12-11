@@ -727,6 +727,34 @@ switch(_operation) do {
         [_profilesInActiveSide, _profileID, _profile] call ALIVE_fnc_hashSet;
     };
 
+    // A registered profile changes side: it is moved between the by-side lists as well, so the side it is
+    // filed under always matches its own (a civilian empty gun taken over by a crew, see profileVehicle's
+    // "addVehicleAssignment").
+    case "changeSide": {
+        _args params ["_profile", "_newSide"];
+        private _profileID = _profile select 2 select 4;
+        private _oldSide = _profile select 2 select 3;
+        if (_oldSide == _newSide || {!(_newSide in ["EAST", "WEST", "GUER", "CIV"])}) exitWith {};
+        if !(_profileID in ([_logic, "profilesById"] call ALIVE_fnc_hashGet)) exitWith { [_profile, "side", _newSide] call ALIVE_fnc_hashSet };
+
+        private _bySide = [_logic, "profilesBySide"] call ALIVE_fnc_hashGet;
+        private _ids = [_bySide, _oldSide, []] call ALIVE_fnc_hashGet;
+        private _i = _ids find _profileID;
+        if (_i >= 0) then { _ids deleteAt _i };
+        ([_bySide, _newSide] call ALIVE_fnc_hashGet) pushBack _profileID;
+
+        {
+            private _hash = [_logic, _x] call ALIVE_fnc_hashGet;
+            private _old = [_hash, _oldSide] call ALIVE_fnc_hashGet;
+            if (!isNil "_old" && {_profileID in (_old select 1)}) then {
+                [_old, _profileID] call ALIVE_fnc_hashRem;
+                [[_hash, _newSide] call ALIVE_fnc_hashGet, _profileID, _profile] call ALIVE_fnc_hashSet;
+            };
+        } forEach ["profilesBySideFull", "profilesActiveBySide", "profilesInActiveBySide"];
+
+        [_profile, "side", _newSide] call ALIVE_fnc_hashSet;
+    };
+
     case "getPlayerEntities": {
         _result = [_logic,"playerEntities"] call ALIVE_fnc_hashGet;
     };
