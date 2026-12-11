@@ -12,7 +12,7 @@ configSourceAddonList). The parent chain is not walked: the defining addon
 already needs its parents, and walking it is what pulled every patching addon
 (ACE on vanilla soldiers) into the classic export. ALiVE's own addons are left
 out (ALiVE is never a dependency); another studio export's ALiVE_FS_ patch is
-kept. cba_xeh is always added. A class that is not loaded has no addon and
+kept, but never this faction's own (its earlier export loaded while it is made again). cba_xeh is always added. A class that is not loaded has no addon and
 gives W_GEAR_MISSING.
 
 It also keeps the addons of each entry on its own (key "of": a unit, vehicle or
@@ -50,9 +50,23 @@ private _seen = createHashMap;
 private _cur = createHashMap;
 private _of = createHashMap;
 
+// This faction's own earlier export, loaded while it is made again, defines the same classes (its units, backpacks,
+// crates), so they came back from configSourceAddonList as the faction's own patch: the export then required itself
+// and the game refused to start with "Circular addon dependency detected". Its own patch, its optional parts
+// (<patch>_O_<hash>), its old patch names and any patch the studio marked as this faction are never a dependency.
+private _selfTag = toLower (_faction getOrDefault ["tag", ""]);
+private _selfId = _faction getOrDefault ["id", ""];
+private _selfOld = ((_faction getOrDefault ["meta", createHashMap]) getOrDefault ["legacyPatches", []]) apply { toLower _x };
 private _ownAddon = {
     private _l = toLower _this;
-    (_l select [0, 6]) isEqualTo "alive_" && {!((_l select [0, 9]) isEqualTo "alive_fs_")}
+    if ((_l select [0, 9]) isEqualTo "alive_fs_") exitWith {
+        private _p = configFile >> "CfgPatches" >> _this;
+        (_selfTag isNotEqualTo "" && {_l isEqualTo ("alive_fs_" + _selfTag) || {(_l select [0, 12 + count _selfTag]) isEqualTo ("alive_fs_" + _selfTag + "_o_")}})
+            || {_l in _selfOld}
+            || {_selfId isNotEqualTo "" && {(getText (_p >> "ALiVE_FS_id")) isEqualTo _selfId}}
+            || {_selfTag isNotEqualTo "" && {(toLower getText (_p >> "ALiVE_FS_tag")) isEqualTo _selfTag}}
+    };
+    (_l select [0, 6]) isEqualTo "alive_"
 };
 private _take = {
     params ["_cfg", "_class", "_isVehicle"];

@@ -7015,7 +7015,9 @@ switch(_operation) do {
                     } foreach _parentChain;
                 } foreach _factionUnits;
 
-                _requiredAddons deleteAt (_requiredAddons find _faction);
+                // the faction's own patch, whatever its case: an earlier export of it, loaded while it is exported
+                // again, defines its units, and a self entry left in stopped the game with a circular dependency
+                _requiredAddons = _requiredAddons select { !((toLower _x) isEqualTo (toLower _faction)) };
 
                 // convert to vertical string
 
