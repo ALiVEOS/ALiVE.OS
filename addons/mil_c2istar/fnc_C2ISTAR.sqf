@@ -1395,6 +1395,7 @@ switch(_operation) do {
             ALiVE_c2istar_fnc_drawFront = {
                 { deleteMarkerLocal _x } forEach (missionNamespace getVariable ["ALiVE_c2istar_frontMarkers", []]);
                 ALiVE_c2istar_frontMarkers = [];
+                ALiVE_c2istar_frontDraw = [];
                 private _mine = side group player;
                 private _all = ALiVE_c2istar_frontShow == "all" || {(call BIS_fnc_admin) > 0};
                 {
@@ -1411,12 +1412,37 @@ switch(_operation) do {
                                 _m setMarkerPolylineLocal _flat;
                                 _m setMarkerColorLocal _colour;
                                 ALiVE_c2istar_frontMarkers pushBack _m;
+                                // the thick band drawn over it on the main map (below)
+                                private _rgba = [_side, false] call BIS_fnc_sideColor;
+                                _rgba set [3, 1];
+                                for "_i" from 0 to (count _x - 2) do { ALiVE_c2istar_frontDraw pushBack [_x select _i, _x select (_i + 1), _rgba] };
                             };
                         } forEach _lines;
                     };
                 } forEach (missionNamespace getVariable ["ALiVE_frontLines", []]);
             };
             "ALiVE_frontLines" addPublicVariableEventHandler { call ALiVE_c2istar_fnc_drawFront };
+            // a polyline marker is a hairline at every zoom, as thin as the grid (11 Dec), so the main map also draws each
+            // stretch as a solid band at least 4 pixels and 30 m wide, readable zoomed in or out
+            [] spawn {
+                waitUntil { sleep 1; !isNull ((findDisplay 12) displayCtrl 51) };
+                ((findDisplay 12) displayCtrl 51) ctrlAddEventHandler ["Draw", {
+                    params ["_map"];
+                    private _draw = missionNamespace getVariable ["ALiVE_c2istar_frontDraw", []];
+                    if (_draw isEqualTo []) exitWith {};
+                    // 4 screen pixels in metres (pixelW is a UI-scaled pixel, six of the screen's at 1080p: 11 Dec)
+                    private _px = (_map ctrlMapScreenToWorld [0.5, 0.5]) distance2D (_map ctrlMapScreenToWorld [0.5 + 4 * safeZoneW / ((getResolution select 0) max 1), 0.5]);
+                    private _w = (_px max 30) / 2;
+                    {
+                        _x params ["_p0", "_p1", "_rgba"];
+                        private _len = _p0 distance2D _p1;
+                        if (_len > 0) then {
+                            private _mid = [((_p0 select 0) + (_p1 select 0)) / 2, ((_p0 select 1) + (_p1 select 1)) / 2];
+                            _map drawRectangle [_mid, _w, _len / 2 + _w, _p0 getDir _p1, _rgba, "#(rgb,8,8,3)color(1,1,1,1)"];
+                        };
+                    } forEach _draw;
+                }];
+            };
             // a player who joins late, respawns on another side or logs in as admin gets the lines redrawn, and so does
             // the host of a hosted game, whose own broadcast doesn't fire the handler above
             [] spawn {
