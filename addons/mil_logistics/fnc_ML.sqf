@@ -4130,6 +4130,11 @@ switch(_operation) do {
             // orders. addWaypoint is unreliable on vehicles not created by the ALiVE
             // placement system; doMove is the safe alternative.
             private _overshootPosAGL = [];
+            // A "move" given again starts the pilot's route over, and so does deleting the waypoint it makes: given every
+            // 2 s, one sent 7 km hovered where its first push ran out, 350-450 m on, and never went further (DrDetroit,
+            // Khe Sanh; measured: given once and left alone, the same Huey flew the 7.4 km). So it's given once, and
+            // again only when the helicopter has stood still 20 s, no sooner than 30 s after the last
+            private _paraMoveAt = -100;
             ["ML - heliParadropWatchdog: %1 STARTED. dest=%2 groups=%3 dropHeight=%4m dropRadius=%5m loopInterval=%6s",
                 _tProfID, _destPos, count _infantryIDs, _dropHeight, _dropRadius, _loopInterval] call ALiVE_fnc_dump;
 
@@ -4261,6 +4266,7 @@ switch(_operation) do {
                                 // cannot act on it and the heli gets no flight instruction.
                                 // _heli move issues the order directly to the vehicle AI.
                                 _heli move _overshootPosAGL;
+                                _paraMoveAt = time;
                                 _heli flyInHeight PARADROP_HEIGHT;
 
                                 // Also set velocity toward target so AI has initial momentum
@@ -4347,24 +4353,25 @@ switch(_operation) do {
                             // progress toward the DZ. The kick belongs only in first-activation.
                             if (_heliAGL < PARADROP_MIN_DROP_HEIGHT) then {
                                 _heli flyInHeight PARADROP_HEIGHT;
-                                if (count _overshootPosAGL > 0) then { _heli move _overshootPosAGL; };
                                 ["ML - heliParadropWatchdog: %1 below min AGL (%2m < %3m). Re-issuing climb command.",
                                     _tProfID, round _heliAGL, PARADROP_MIN_DROP_HEIGHT] call ALiVE_fnc_dump;
                             };
 
-                            // Re-issue vehicle move every tick toward the stored overshoot position.
-                            // ALSO clear native waypoints every tick: the ALiVE profile system
-                            // re-adds the original profile waypoint (z=ground) each simulation
-                            // cycle. The AI prioritises its native WP queue over _heli move, so
-                            // if that ground-level WP is present the heli decelerates, descends,
-                            // and hovers stationary rather than flying to the overshoot point.
-                            // Deleting it every 2s ensures _heli move always has clear authority.
+                            // The ALiVE profile system can re-add the original profile waypoint (z=ground),
+                            // which the AI puts before _heli move, so it slows, comes down and hovers: any
+                            // waypoint not at the overshoot point is deleted. The move's own one is left alone.
+                            // The move is given again only after 20 s standing still (see _paraMoveAt)
                             if (count _overshootPosAGL > 0) then {
                                 private _grpTick = group (driver _heli);
-                                while { count (waypoints _grpTick) > 0 } do {
-                                    deleteWaypoint [_grpTick, 0];
+                                for "_w" from (count (waypoints _grpTick)) - 1 to 1 step -1 do {   // 0 is where the group started, not an order
+                                    if ((waypointPosition [_grpTick, _w]) distance2D _overshootPosAGL > 200) then { deleteWaypoint [_grpTick, _w]; };
                                 };
-                                _heli move _overshootPosAGL;
+                                private _slowFor = if (abs _heliSpd < 10) then { (_heli getVariable ["alive_ml_para_slow", 0]) + _loopInterval } else { 0 };
+                                _heli setVariable ["alive_ml_para_slow", _slowFor];
+                                if (_slowFor >= 20 && {time - _paraMoveAt >= 30}) then {
+                                    _heli move _overshootPosAGL;
+                                    _paraMoveAt = time;
+                                };
                             };
 
                             // Stuck-hover detection (mirrors heliDeliveryWatchdog phase 0
@@ -4379,7 +4386,8 @@ switch(_operation) do {
                             // stall.
                             private _paraStuckTimer = _heli getVariable ["alive_ml_paratransit_stuck_timer", 0];
                             private _paraStuckAttempts = _heli getVariable ["alive_ml_paratransit_stuck_attempts", 0];
-                            if (_heliAGL < (PARADROP_HEIGHT / 2) && abs _heliSpd < 5 && _dist >= _dropRadius) then {
+                            // at any height: six stopped at drop height 6-7 km out stayed there, each new one joining them (DrDetroit)
+                            if (abs _heliSpd < 5 && {_dist >= _dropRadius}) then {
                                 _paraStuckTimer = _paraStuckTimer + _loopInterval;
                                 if (_paraStuckTimer > 30) then {
                                     if (_paraStuckAttempts < 1) then {
@@ -4388,7 +4396,7 @@ switch(_operation) do {
                                         private _curVelP = velocity _heli;
                                         _heli setVelocity [_curVelP select 0, _curVelP select 1, 20];
                                         _heli flyInHeight PARADROP_HEIGHT;
-                                        if (count _overshootPosAGL > 0) then { _heli move _overshootPosAGL; };
+                                        if (count _overshootPosAGL > 0) then { _heli move _overshootPosAGL; _paraMoveAt = time; };
                                         _paraStuckAttempts = 1;
                                         _paraStuckTimer = 0;
                                         ["ML - heliParadropWatchdog: %1 stuck-hover detected at dist=%2m AGL=%3m, applying velocity kick + reissue.",
