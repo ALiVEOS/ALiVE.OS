@@ -478,6 +478,275 @@
     <Russian>Сколько групп остаётся удерживать каждый объект более чем в 3 км за фронтом. Каждые 5 минут остальные выдвигаются к объектам фронта, не более 4 групп за раз. По умолчанию 1.</Russian>
 </Key>
 
+<Key ID="STR_ALIVE_OPCOM_FIELD_TRENCHES">
+    <English>Trenches at Held Objectives</English>
+    <Chinese>已控目標的戰壕</Chinese>
+    <Chinesesimp>已控目标的战壕</Chinesesimp>
+    <Spanish>Trincheras en objetivos tomados</Spanish>
+    <French>Tranchées aux objectifs tenus</French>
+    <Portuguese>Trincheiras nos objetivos tomados</Portuguese>
+    <Russian>Окопы у удерживаемых объектов</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_OPCOM_FIELD_TRENCHES_COMMENT">
+    <!-- AI-translated; native-speaker review welcome -->
+    <English>How many trenches the commander digs, 0 to 20 (0 = none). Each is a straight 60 m trench in front of an objective it holds, facing the nearest enemy, the objectives nearest the enemy first, one every 5 minutes. Nothing is dug where a player could see it happen, and a trench is left out on roads, buildings, water, airfields and steep ground.</English>
+    <Chinese>指揮官挖掘的戰壕數量，0 到 20（0 = 不挖）。每條是位於己方所控目標前方、面向最近敵人的 60 公尺直線戰壕，先挖最靠近敵人的目標，每 5 分鐘一條。玩家看得到的地方不會挖，道路、建築、水域、機場和陡坡上也不會挖。</Chinese>
+    <Chinesesimp>指挥官挖掘的战壕数量，0 到 20（0 = 不挖）。每条是位于己方所控目标前方、面向最近敌人的 60 米直线战壕，先挖最靠近敌人的目标，每 5 分钟一条。玩家看得到的地方不会挖，道路、建筑、水域、机场和陡坡上也不会挖。</Chinesesimp>
+    <Spanish>Cuántas trincheras cava el comandante, de 0 a 20 (0 = ninguna). Cada una es una trinchera recta de 60 m delante de un objetivo que controla, mirando al enemigo más cercano, primero los objetivos más cercanos al enemigo, una cada 5 minutos. No se cava donde un jugador pueda verlo, ni en carreteras, edificios, agua, aeródromos o terreno empinado.</Spanish>
+    <French>Combien de tranchées le commandant creuse, de 0 à 20 (0 = aucune). Chacune est une tranchée droite de 60 m devant un objectif qu'il tient, face à l'ennemi le plus proche, les objectifs les plus proches de l'ennemi d'abord, une toutes les 5 minutes. Rien n'est creusé là où un joueur pourrait le voir, ni sur les routes, bâtiments, l'eau, les aérodromes ou les pentes raides.</French>
+    <Portuguese>Quantas trincheiras o comandante cava, de 0 a 20 (0 = nenhuma). Cada uma é uma trincheira reta de 60 m à frente de um objetivo que controla, virada para o inimigo mais próximo, primeiro os objetivos mais perto do inimigo, uma a cada 5 minutos. Nada é cavado onde um jogador possa ver, nem em estradas, edifícios, água, aeródromos ou terreno íngreme.</Portuguese>
+    <Russian>Сколько окопов роет командир, от 0 до 20 (0 = ни одного). Каждый — прямой окоп 60 м перед удерживаемым объектом, лицом к ближайшему противнику; сначала у объектов ближе к противнику, по одному каждые 5 минут. Там, где игрок может это увидеть, ничего не роется; дороги, здания, вода, аэродромы и крутые склоны исключены.</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_OPCOM_FRONT_TRENCHES">
+    <English>Dig Along the Front</English>
+    <Chinese>沿前線挖掘</Chinese>
+    <Chinesesimp>沿前线挖掘</Chinesesimp>
+    <Spanish>Cavar a lo largo del frente</Spanish>
+    <French>Creuser le long du front</French>
+    <Portuguese>Cavar ao longo da frente</Portuguese>
+    <Russian>Рыть вдоль фронта</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_OPCOM_FRONT_TRENCHES_COMMENT">
+    <!-- AI-translated; native-speaker review welcome -->
+    <English>Yes: the commander lines its front line with trenches, in straight stretches of up to 40 m set back from the line on its own side, each facing the enemy across the line. A stretch is dug once the front there has stood still for 15 minutes, so nothing is dug in the middle of a fight. When the front moves on, new stretches are dug until Front Trench Length is reached; old ones stay.</English>
+    <Chinese>是：指揮官沿前線挖戰壕，分成最長 40 公尺的直段，位於己方一側離前線一段距離，面向對面的敵人。某段前線靜止 15 分鐘後才挖，因此不會在交戰中挖。前線推進後會挖新的段落，直到達到前線戰壕長度；舊的保留。</Chinese>
+    <Chinesesimp>是：指挥官沿前线挖战壕，分成最长 40 米的直段，位于己方一侧离前线一段距离，面向对面的敌人。某段前线静止 15 分钟后才挖，因此不会在交战中挖。前线推进后会挖新的段落，直到达到前线战壕长度；旧的保留。</Chinesesimp>
+    <Spanish>Sí: el comandante cubre su línea del frente con trincheras, en tramos rectos de hasta 40 m retrasados en su propio lado, cada uno mirando al enemigo al otro lado. Un tramo se cava cuando el frente allí lleva 15 minutos quieto, así que nada se cava en pleno combate. Cuando el frente avanza, se cavan tramos nuevos hasta llegar a la Longitud de trinchera del frente; los viejos se quedan.</Spanish>
+    <French>Oui : le commandant borde sa ligne de front de tranchées, en tronçons droits de 40 m au plus, en retrait de son côté, chacun face à l'ennemi de l'autre côté. Un tronçon est creusé quand le front y est immobile depuis 15 minutes, donc rien n'est creusé en plein combat. Quand le front avance, de nouveaux tronçons sont creusés jusqu'à la Longueur de tranchée du front ; les anciens restent.</French>
+    <Portuguese>Sim: o comandante cobre a sua linha da frente com trincheiras, em troços retos de até 40 m recuados do seu lado, cada um virado para o inimigo do outro lado. Um troço é cavado quando a frente ali está parada há 15 minutos, por isso nada é cavado a meio de um combate. Quando a frente avança, cavam-se troços novos até ao Comprimento de trincheira da frente; os antigos ficam.</Portuguese>
+    <Russian>Да: командир роет окопы вдоль своей линии фронта прямыми участками до 40 м, с отступом на своей стороне, каждый лицом к противнику за линией. Участок роется, когда фронт там стоит 15 минут, поэтому посреди боя ничего не роется. Когда фронт сдвигается, роются новые участки, пока не набрана длина окопов фронта; старые остаются.</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_OPCOM_FRONT_TRENCH_BACK">
+    <English>Distance Behind the Line (m)</English>
+    <Chinese>離前線距離 (m)</Chinese>
+    <Chinesesimp>离前线距离 (m)</Chinesesimp>
+    <Spanish>Distancia detrás de la línea (m)</Spanish>
+    <French>Distance derrière la ligne (m)</French>
+    <Portuguese>Distância atrás da linha (m)</Portuguese>
+    <Russian>Отступ от линии (м)</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_OPCOM_FRONT_TRENCH_BACK_COMMENT">
+    <!-- AI-translated; native-speaker review welcome -->
+    <English>How far back from the front line, on its own side, the trenches are dug. Default 150, from 30 to 1000.</English>
+    <Chinese>戰壕挖在己方一側離前線多遠。預設 150，範圍 30 到 1000。</Chinese>
+    <Chinesesimp>战壕挖在己方一侧离前线多远。默认 150，范围 30 到 1000。</Chinesesimp>
+    <Spanish>A qué distancia detrás de la línea del frente, en su propio lado, se cavan las trincheras. Por defecto 150, de 30 a 1000.</Spanish>
+    <French>À quelle distance derrière la ligne de front, de son côté, les tranchées sont creusées. Par défaut 150, de 30 à 1000.</French>
+    <Portuguese>A que distância atrás da linha da frente, do seu lado, as trincheiras são cavadas. Padrão 150, de 30 a 1000.</Portuguese>
+    <Russian>На каком расстоянии за линией фронта, на своей стороне, роются окопы. По умолчанию 150, от 30 до 1000.</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_OPCOM_FRONT_DIGS_HOUR">
+    <English>Front Digs per Hour</English>
+    <Chinese>每小時前線挖掘數</Chinese>
+    <Chinesesimp>每小时前线挖掘数</Chinesesimp>
+    <Spanish>Excavaciones del frente por hora</Spanish>
+    <French>Creusements du front par heure</French>
+    <Portuguese>Escavações da frente por hora</Portuguese>
+    <Russian>Окопов фронта в час</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_OPCOM_FRONT_DIGS_HOUR_COMMENT">
+    <!-- AI-translated; native-speaker review welcome -->
+    <English>How many front trenches the commander may dig in an hour, so a front that moves is dug again bit by bit. Each one still costs from the force pool. Default 6, from 1 to 60.</English>
+    <Chinese>指揮官每小時最多可挖掘的前線戰壕數，前線移動後會逐步重新挖掘。每條仍從兵力池扣除。預設 6，範圍 1 到 60。</Chinese>
+    <Chinesesimp>指挥官每小时最多可挖掘的前线战壕数，前线移动后会逐步重新挖掘。每条仍从兵力池扣除。默认 6，范围 1 到 60。</Chinesesimp>
+    <Spanish>Cuántas trincheras del frente puede cavar el comandante en una hora, para que un frente que se mueve se vuelva a cavar poco a poco. Cada una sigue costando de la reserva de fuerzas. Por defecto 6, de 1 a 60.</Spanish>
+    <French>Le nombre de tranchées du front que le commandant peut creuser en une heure, pour qu'un front qui avance soit recreusé peu à peu. Chacune coûte toujours sur la réserve de forces. Par défaut 6, de 1 à 60.</French>
+    <Portuguese>Quantas trincheiras da frente o comandante pode cavar numa hora, para que uma frente que se move seja cavada de novo aos poucos. Cada uma continua a custar da reserva de forças. Padrão 6, de 1 a 60.</Portuguese>
+    <Russian>Сколько окопов фронта командир может вырыть за час, чтобы сдвинувшийся фронт окапывался понемногу. Каждый по-прежнему оплачивается из резерва сил. По умолчанию 6, от 1 до 60.</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_OPCOM_OLD_FRONT">
+    <English>Old Front Trenches</English>
+    <Chinese>舊前線戰壕</Chinese>
+    <Chinesesimp>旧前线战壕</Chinesesimp>
+    <Spanish>Trincheras del frente antiguo</Spanish>
+    <French>Anciennes tranchées du front</French>
+    <Portuguese>Trincheiras da frente antiga</Portuguese>
+    <Russian>Старые окопы фронта</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_OPCOM_OLD_FRONT_COMMENT">
+    <!-- AI-translated; native-speaker review welcome -->
+    <English>What happens to a front trench once the front has moved more than 300 m past it for half an hour. Keep: it stays as it is. Fill In: the ground is put back and the trench removed, never where a player could see it. Keep as Rear Trench: it stays, and the commander uses it as a staging and garrison position behind the front.</English>
+    <Chinese>前線越過戰壕 300 米以上達半小時後如何處理。保留：維持原樣。填平：地面復原並移除戰壕，不會在玩家可見時進行。保留為後方戰壕：保留，並由指揮官用作前線後方的集結與駐防陣地。</Chinese>
+    <Chinesesimp>前线越过战壕 300 米以上达半小时后如何处理。保留：维持原样。填平：地面复原并移除战壕，不会在玩家可见时进行。保留为后方战壕：保留，并由指挥官用作前线后方的集结与驻防阵地。</Chinesesimp>
+    <Spanish>Qué pasa con una trinchera del frente cuando el frente lleva media hora a más de 300 m de ella. Mantener: se queda como está. Rellenar: el terreno se restaura y la trinchera se quita, nunca a la vista de un jugador. Mantener como trinchera de retaguardia: se queda, y el comandante la usa como posición de reunión y guarnición detrás del frente.</Spanish>
+    <French>Ce que devient une tranchée du front quand le front est à plus de 300 m d'elle depuis une demi-heure. Garder : elle reste telle quelle. Combler : le terrain est remis en état et la tranchée retirée, jamais sous les yeux d'un joueur. Garder en tranchée arrière : elle reste, et le commandant s'en sert comme position de regroupement et de garnison derrière le front.</French>
+    <Portuguese>O que acontece a uma trincheira da frente quando a frente está a mais de 300 m dela há meia hora. Manter: fica como está. Preencher: o terreno é reposto e a trincheira removida, nunca à vista de um jogador. Manter como trincheira de retaguarda: fica, e o comandante usa-a como posição de reunião e guarnição atrás da frente.</Portuguese>
+    <Russian>Что происходит с окопом фронта, когда фронт уже полчаса находится дальше 300 м от него. Оставить: остаётся как есть. Засыпать: земля восстанавливается, окоп убирается, никогда на глазах у игрока. Оставить как тыловой окоп: остаётся, и командир использует его как позицию сбора и гарнизона за фронтом.</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_OPCOM_OLD_FRONT_KEEP">
+    <English>Keep</English>
+    <Chinese>保留</Chinese>
+    <Chinesesimp>保留</Chinesesimp>
+    <Spanish>Mantener</Spanish>
+    <French>Garder</French>
+    <Portuguese>Manter</Portuguese>
+    <Russian>Оставить</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_OPCOM_OLD_FRONT_FILL">
+    <English>Fill In</English>
+    <Chinese>填平</Chinese>
+    <Chinesesimp>填平</Chinesesimp>
+    <Spanish>Rellenar</Spanish>
+    <French>Combler</French>
+    <Portuguese>Preencher</Portuguese>
+    <Russian>Засыпать</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_OPCOM_OLD_FRONT_REAR">
+    <English>Keep as Rear Trench</English>
+    <Chinese>保留為後方戰壕</Chinese>
+    <Chinesesimp>保留为后方战壕</Chinesesimp>
+    <Spanish>Mantener como trinchera de retaguardia</Spanish>
+    <French>Garder en tranchée arrière</French>
+    <Portuguese>Manter como trincheira de retaguarda</Portuguese>
+    <Russian>Оставить как тыловой окоп</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_OPCOM_FRONT_TRENCH_LENGTH">
+    <English>Front Trench Length (m)</English>
+    <Chinese>前線戰壕長度 (m)</Chinese>
+    <Chinesesimp>前线战壕长度 (m)</Chinesesimp>
+    <Spanish>Longitud de trinchera del frente (m)</Spanish>
+    <French>Longueur de tranchée du front (m)</French>
+    <Portuguese>Comprimento de trincheira da frente (m)</Portuguese>
+    <Russian>Длина окопов фронта (м)</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_OPCOM_FRONT_TRENCH_LENGTH_COMMENT">
+    <!-- AI-translated; native-speaker review welcome -->
+    <English>The most trench the commander keeps along its front. Only trenches within 300 m of the front line as it is now count, so a front that moves gets dug again. Default 400, from 40 to 4000.</English>
+    <Chinese>指揮官沿前線保有的戰壕總長上限。只計算距目前前線 300 米內的戰壕，前線移動後會重新挖掘。預設 400，範圍 40 到 4000。</Chinese>
+    <Chinesesimp>指挥官沿前线保有的战壕总长上限。只计算距当前前线 300 米内的战壕，前线移动后会重新挖掘。默认 400，范围 40 到 4000。</Chinesesimp>
+    <Spanish>El total máximo de trinchera que mantiene el comandante a lo largo de su frente. Solo cuentan las trincheras a menos de 300 m de la línea del frente actual, así que un frente que se mueve se vuelve a cavar. Por defecto 400, de 40 a 4000.</Spanish>
+    <French>Le total maximal de tranchée que le commandant garde le long de son front. Seules les tranchées à moins de 300 m de la ligne de front actuelle comptent, donc un front qui avance est recreusé. Par défaut 400, de 40 à 4000.</French>
+    <Portuguese>O total máximo de trincheira que o comandante mantém ao longo da sua frente. Só contam as trincheiras a menos de 300 m da linha da frente atual, por isso uma frente que se move é cavada de novo. Padrão 400, de 40 a 4000.</Portuguese>
+    <Russian>Наибольшая общая длина окопов, которую командир держит вдоль фронта. Считаются только окопы в пределах 300 м от нынешней линии фронта, поэтому сдвинувшийся фронт окапывается заново. По умолчанию 400, от 40 до 4000.</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_OPCOM_TRENCH_BELT">
+    <English>Obstacle Belt</English>
+    <Chinese>障礙帶</Chinese>
+    <Chinesesimp>障碍带</Chinesesimp>
+    <Spanish>Franja de obstáculos</Spanish>
+    <French>Ceinture d'obstacles</French>
+    <Portuguese>Faixa de obstáculos</Portuguese>
+    <Russian>Полоса заграждений</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_OPCOM_TRENCH_BELT_COMMENT">
+    <!-- AI-translated; native-speaker review welcome -->
+    <English>What goes out in front of each trench: nothing, a line of razor wire 25 m out, or the wire with Czech hedgehogs 13 m out as well. An obstacle is left out where it would stand on a road, in water or against something.</English>
+    <Chinese>每條戰壕前方放置什麼：無、前方 25 公尺的一排鐵絲網，或再加上前方 13 公尺的反坦克拒馬。會落在道路、水中或貼著其他物體的障礙物不放置。</Chinese>
+    <Chinesesimp>每条战壕前方放置什么：无、前方 25 米的一排铁丝网，或再加上前方 13 米的反坦克拒马。会落在道路、水中或贴着其他物体的障碍物不放置。</Chinesesimp>
+    <Spanish>Qué va delante de cada trinchera: nada, una línea de alambre de espino a 25 m, o el alambre con erizos checos a 13 m también. Un obstáculo se omite donde quedaría en una carretera, en el agua o contra algo.</Spanish>
+    <French>Ce qui est posé devant chaque tranchée : rien, une ligne de barbelés à 25 m, ou les barbelés avec des hérissons tchèques à 13 m en plus. Un obstacle est omis là où il tomberait sur une route, dans l'eau ou contre quelque chose.</French>
+    <Portuguese>O que fica à frente de cada trincheira: nada, uma linha de arame farpado a 25 m, ou o arame com ouriços checos a 13 m também. Um obstáculo é omitido onde ficaria numa estrada, na água ou encostado a algo.</Portuguese>
+    <Russian>Что ставится перед каждым окопом: ничего, линия колючей проволоки в 25 м, или проволока и чешские ежи в 13 м. Заграждение не ставится там, где оно оказалось бы на дороге, в воде или вплотную к чему-то.</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_OPCOM_TRENCH_BELT_NONE">
+    <English>None</English>
+    <Chinese>無</Chinese>
+    <Chinesesimp>无</Chinesesimp>
+    <Spanish>Ninguna</Spanish>
+    <French>Aucune</French>
+    <Portuguese>Nenhuma</Portuguese>
+    <Russian>Нет</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_OPCOM_TRENCH_BELT_WIRE">
+    <English>Wire</English>
+    <Chinese>鐵絲網</Chinese>
+    <Chinesesimp>铁丝网</Chinesesimp>
+    <Spanish>Alambre</Spanish>
+    <French>Barbelés</French>
+    <Portuguese>Arame</Portuguese>
+    <Russian>Проволока</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_OPCOM_TRENCH_BELT_HEDGEHOGS">
+    <English>Wire and Hedgehogs</English>
+    <Chinese>鐵絲網和拒馬</Chinese>
+    <Chinesesimp>铁丝网和拒马</Chinesesimp>
+    <Spanish>Alambre y erizos</Spanish>
+    <French>Barbelés et hérissons</French>
+    <Portuguese>Arame e ouriços</Portuguese>
+    <Russian>Проволока и ежи</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_OPCOM_TRENCH_GRASS">
+    <English>Trench Floor Grass</English>
+    <Chinese>戰壕底部草地</Chinese>
+    <Chinesesimp>战壕底部草地</Chinesesimp>
+    <Spanish>Hierba del fondo de la trinchera</Spanish>
+    <French>Herbe au fond de la tranchée</French>
+    <Portuguese>Erva no fundo da trincheira</Portuguese>
+    <Russian>Трава на дне окопа</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_OPCOM_TRENCH_GRASS_COMMENT">
+    <!-- AI-translated; native-speaker review welcome -->
+    <English>Cut: the grass on the trench floor is cut, so a man lying in it can see out. Overgrown: it is left to grow.</English>
+    <Chinese>割除：戰壕底部的草被割掉，趴在裡面的人看得到外面。雜草叢生：任其生長。</Chinese>
+    <Chinesesimp>割除：战壕底部的草被割掉，趴在里面的人看得到外面。杂草丛生：任其生长。</Chinesesimp>
+    <Spanish>Cortada: la hierba del fondo se corta, así que un hombre tumbado puede ver fuera. Crecida: se deja crecer.</Spanish>
+    <French>Coupée : l'herbe au fond est coupée, un homme couché peut voir dehors. Envahie : on la laisse pousser.</French>
+    <Portuguese>Cortada: a erva do fundo é cortada, para que um homem deitado veja para fora. Crescida: deixa-se crescer.</Portuguese>
+    <Russian>Скошена: трава на дне окопа скошена, лёжа можно видеть наружу. Заросла: её не трогают.</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_OPCOM_TRENCH_GRASS_CUT">
+    <English>Cut</English>
+    <Chinese>割除</Chinese>
+    <Chinesesimp>割除</Chinesesimp>
+    <Spanish>Cortada</Spanish>
+    <French>Coupée</French>
+    <Portuguese>Cortada</Portuguese>
+    <Russian>Скошена</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_OPCOM_TRENCH_GRASS_OVERGROWN">
+    <English>Overgrown</English>
+    <Chinese>雜草叢生</Chinese>
+    <Chinesesimp>杂草丛生</Chinesesimp>
+    <Spanish>Crecida</Spanish>
+    <French>Envahie</French>
+    <Portuguese>Crescida</Portuguese>
+    <Russian>Заросла</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_OPCOM_TRENCH_COST">
+    <English>Force Pool Cost per Trench</English>
+    <Chinese>每條戰壕的兵力池消耗</Chinese>
+    <Chinesesimp>每条战壕的兵力池消耗</Chinesesimp>
+    <Spanish>Coste de fuerza por trinchera</Spanish>
+    <French>Coût en réserve de forces par tranchée</French>
+    <Portuguese>Custo de reserva de forças por trincheira</Portuguese>
+    <Russian>Стоимость окопа из пула сил</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_OPCOM_TRENCH_COST_COMMENT">
+    <!-- AI-translated; native-speaker review welcome -->
+    <English>What each trench takes from its side's force pool (Military Logistics), 0 for free. Default 1. When the pool has less left, no trench is dug. With no Military Logistics module there is no pool, and trenches are free.</English>
+    <Chinese>每條戰壕從己方兵力池（軍事後勤）扣除多少，0 為免費。預設 1。兵力池不足時不挖。沒有軍事後勤模組就沒有兵力池，戰壕免費。</Chinese>
+    <Chinesesimp>每条战壕从己方兵力池（军事后勤）扣除多少，0 为免费。默认 1。兵力池不足时不挖。没有军事后勤模块就没有兵力池，战壕免费。</Chinesesimp>
+    <Spanish>Lo que cada trinchera toma de la reserva de fuerzas de su bando (Logística militar), 0 para gratis. Por defecto 1. Si queda menos en la reserva, no se cava. Sin módulo de Logística militar no hay reserva y las trincheras son gratis.</Spanish>
+    <French>Ce que chaque tranchée prend à la réserve de forces de son camp (Logistique militaire), 0 pour gratuit. Par défaut 1. S'il en reste moins, rien n'est creusé. Sans module de Logistique militaire, pas de réserve et les tranchées sont gratuites.</French>
+    <Portuguese>O que cada trincheira tira da reserva de forças do seu lado (Logística militar), 0 para grátis. Padrão 1. Se restar menos na reserva, nada é cavado. Sem módulo de Logística militar não há reserva e as trincheiras são grátis.</Portuguese>
+    <Russian>Сколько каждый окоп забирает из пула сил своей стороны (военная логистика), 0 — бесплатно. По умолчанию 1. Если в пуле осталось меньше, окоп не роется. Без модуля военной логистики пула нет, и окопы бесплатны.</Russian>
+</Key>
+
 <Key ID="STR_ALIVE_OPCOM_ASSAULT_WAVE_MINS">
     <English>Wave Interval (min)</English>
 </Key>

@@ -211,6 +211,25 @@ switch (_operation) do {
         _frontDepth = if (_frontDepth == "") then { 1500 } else { (parseNumber _frontDepth) max 300 };
         private _frontRearKeep = format ["%1", _logic getVariable ["frontRearGarrison", "1"]];
         _frontRearKeep = if (_frontRearKeep == "") then { 1 } else { (round parseNumber _frontRearKeep) max 1 };
+        // Fieldworks (#22, Jman 11 Dec): trenches the commander digs. Trenches at Held Objectives 0-20; Dig Along the
+        // Front (Frontline), Distance Behind the Line and Front Trench Length; the obstacle belt, the floor grass and
+        // what each trench costs from the force pool
+        private _fieldTrenches = (round parseNumber format ["%1", _logic getVariable ["fieldTrenches", "0"]]) max 0 min 20;
+        private _frontTrenches = (toLower format ["%1", _logic getVariable ["frontTrenches", "false"]]) in ["true", "1"];
+        private _frontTrenchBack = format ["%1", _logic getVariable ["frontTrenchBack", "150"]];
+        _frontTrenchBack = if (_frontTrenchBack == "") then { 150 } else { (parseNumber _frontTrenchBack) max 30 min 1000 };
+        private _frontTrenchLength = format ["%1", _logic getVariable ["frontTrenchLength", "400"]];
+        _frontTrenchLength = if (_frontTrenchLength == "") then { 400 } else { (parseNumber _frontTrenchLength) max 40 min 4000 };
+        // Front Digs per Hour and Old Front Trenches: how fast a moved front is dug, and what happens to a front
+        // trench the line has left behind (kept, filled in, or kept as a rear trench)
+        private _frontDigsPerHour = format ["%1", _logic getVariable ["frontDigsPerHour", "6"]];
+        _frontDigsPerHour = if (_frontDigsPerHour == "") then { 6 } else { (parseNumber _frontDigsPerHour) max 1 min 60 };
+        private _oldFrontTrenches = toLower format ["%1", _logic getVariable ["oldFrontTrenches", "rear"]];
+        if !(_oldFrontTrenches in ["keep", "fill", "rear"]) then { _oldFrontTrenches = "rear" };
+        private _trenchBelt = switch (toLower format ["%1", _logic getVariable ["trenchBelt", "wire"]]) do { case "none": { 0 }; case "hedgehogs": { 2 }; default { 1 } };
+        private _trenchFloorGrass = (toLower format ["%1", _logic getVariable ["trenchFloorGrass", "cut"]]) != "overgrown";
+        private _trenchCost = format ["%1", _logic getVariable ["trenchCost", "1"]];
+        _trenchCost = if (_trenchCost == "") then { 1 } else { (parseNumber _trenchCost) max 0 };
         // Rescue Downed Air Crews (Spicy on Discord, #1159): a motorised group fetches its own side's downed crews
         private _rescueAirCrews = (toLower format ["%1", _logic getVariable ["rescueAirCrews", "false"]]) in ["true", "1"];
         // Start From Ship (Ando on Discord, 24 Oct): the starting force is aboard a static ship and lands by helicopter
@@ -605,6 +624,15 @@ switch (_operation) do {
             ["stageForward", _stageForward],
             ["frontDepth", _frontDepth],
             ["frontRearKeep", _frontRearKeep],
+            ["fieldTrenches", _fieldTrenches],
+            ["frontTrenches", _frontTrenches],
+            ["frontTrenchBack", _frontTrenchBack],
+            ["frontTrenchLength", _frontTrenchLength],
+            ["frontDigsPerHour", _frontDigsPerHour],
+            ["oldFrontTrenches", _oldFrontTrenches],
+            ["trenchBelt", _trenchBelt],
+            ["trenchFloorGrass", _trenchFloorGrass],
+            ["trenchCost", _trenchCost],
             ["rescueAirCrews", _rescueAirCrews],
             // true while it waits for Go; only "go" clears it, so the empty-server pause and the save menu can't lift it
             ["startPaused", false],
@@ -876,6 +904,254 @@ switch (_operation) do {
             };
         };
 
+        // Fieldworks (#22): the trenches this commander digs, and those a saved mission had, dug again. Trenches at
+        // Held Objectives (0-20): a straight 60 m trench in front of an objective it holds, facing the nearest
+        // enemy-held objective (or the nearest enemy group), the objective nearest the enemy first, one a pass. A
+        // Frontline commander with Dig Along the Front also lines its front line: segments of up to 40 m set back
+        // Distance Behind the Line toward its own side, each dug once it has stood still for 15 min, up to Front
+        // Trench Length in all. Each costs Force Pool Cost per Trench from its side's force pool (nothing is dug
+        // when the pool is short), at most Front Digs per Hour. Only front trenches within 300 m of where the line now
+        // puts them count against the length; one left further behind for half an hour is kept, filled in (Old Front
+        // Trenches: Fill In, out of every player's sight) or kept as a rear trench. Nothing is dug within the spawn
+        // radius of a player. Every 5 minutes, after the first 3. Not for an insurgent commander (one switched to it keeps what it dug)
+        [_handler] spawn {
+            params ["_handler"];
+            private _tooFew = createHashMap;
+            private _seen = createHashMap;
+            private _begun = time;
+            // front digs in the last hour, and since when each front trench has been behind the line
+            private _frontDigTimes = [];
+            private _behind = createHashMap;
+            sleep 30;
+            while {true} do {
+                private _module = [_handler, "module", objNull] call ALiVE_fnc_HashGet;
+                if (isNull _module) exitWith {};
+                private _sideText = [_handler, "side", "EAST"] call ALiVE_fnc_HashGet;
+                private _side = [_sideText] call ALiVE_fnc_sideTextToObject;
+                private _type = [_handler, "controltype", ""] call ALiVE_fnc_HashGet;
+                private _id = [_handler, "opcomID", ""] call ALiVE_fnc_HashGet;
+                private _trenches = [_handler, "trenches", []] call ALiVE_fnc_HashGet;
+                private _belt = [_handler, "trenchBelt", 1] call ALiVE_fnc_HashGet;
+                private _grass = [_handler, "trenchFloorGrass", true] call ALiVE_fnc_HashGet;
+                private _cost = [_handler, "trenchCost", 1] call ALiVE_fnc_HashGet;
+                private _faction = ([_handler, "factions", []] call ALiVE_fnc_HashGet) param [0, ""];
+                if (_faction isEqualType []) then { _faction = _faction param [0, ""] };
+                private _log = [_handler, "logName", _sideText] call ALiVE_fnc_HashGet;
+
+                // a saved mission's trenches first (checked every pass, so a load that finishes late is picked up).
+                // Players near one at load see it dug: it was there
+                private _saved = [_handler, "trenchesSaved", []] call ALiVE_fnc_HashGet;
+                if (_saved isNotEqualTo []) then {
+                    [_handler, "trenchesSaved", []] call ALiVE_fnc_HashSet;
+                    {
+                        _x params [["_e0", [0,0,0]], ["_e1", [0,0,0]], ["_dir", 0], ["_len", 60], ["_sb", 1], ["_sg", true], ["_kind", "held"], ["_oid", ""], ["_joints", [[], []]]];
+                        private _plan = [[(_e0 vectorAdd _e1) vectorMultiply 0.5, _dir, _len, _oid, true, false, _joints, ["", format ["%1-front-", _id]] select (_kind in ["front", "rear"])], "plan"] call ALiVE_fnc_OPCOMtrenches;
+                        if ((_plan get "veto") == "") then {
+                            _plan set ["cutGrass", _sg];
+                            _plan set ["belt", _sb];
+                            private _record = [[_plan], "build"] call ALiVE_fnc_OPCOMtrenches;
+                            _record set ["kind", _kind];
+                            _trenches pushBack _record;
+                            ["OPCOM %1: saved trench at %2 dug again", _log, mapGridPosition _e0] call ALiVE_fnc_dump;
+                        } else {
+                            // the ground can't take it now (another mod's terrain, a changed map): it still counts
+                            _trenches pushBack (createHashMapFromArray [["oid", _oid], ["ends", [_e0, _e1]], ["dir", _dir], ["length", _len], ["belt", _sb], ["cutGrass", _sg],
+                                ["kind", _kind], ["orig", []], ["keys", []], ["pieces", []], ["hidden", []]]);
+                            ["OPCOM %1: saved trench at %2 not dug again: %3", _log, mapGridPosition _e0, _plan get "veto"] call ALiVE_fnc_dump;
+                        };
+                    } forEach _saved;
+                    [_handler, "trenches", _trenches] call ALiVE_fnc_HashSet;
+                };
+
+                private _go = _type != "asymmetric" && {time - _begun >= 180} && {!([_handler, "pause", false] call ALiVE_fnc_HashGet)};
+                private _heldStates = ["defend", "defending", "reserve", "reserving", "idle"];
+                private _objectives = ([_handler, "objectives", []] call ALiVE_fnc_HashGet) select { !([_x, "deleted", false] call ALiVE_fnc_HashGet) };
+                private _dugAt = _trenches apply { private _e = _x get "ends"; ((_e select 0) vectorAdd (_e select 1)) vectorMultiply 0.5 };
+                private _fnc_dig = {
+                    params ["_plan", "_kind", "_what"];
+                    if !([[_faction, _cost], "spendPool"] call ALiVE_fnc_OPCOMtrenches) exitWith {
+                        ["OPCOM %1: no trench %2: the force pool is too low (it costs %3)", _log, _what, _cost] call ALiVE_fnc_dump;
+                        false
+                    };
+                    _plan set ["cutGrass", _grass];
+                    _plan set ["belt", _belt];
+                    private _record = [[_plan], "build"] call ALiVE_fnc_OPCOMtrenches;
+                    _record set ["kind", _kind];
+                    _trenches pushBack _record;
+                    _dugAt pushBack (((_record get "ends") select 0) vectorAdd ((_record get "ends") select 1) vectorMultiply 0.5);
+                    [_handler, "trenches", _trenches] call ALiVE_fnc_HashSet;
+                    ["OPCOM %1: trench of %2 m dug %3, facing %4, %5 vertices, %6 pieces (%7)", _log, round (_plan get "length"), _what, round (_plan get "dir"),
+                        count (_record get "orig"), count (_record get "pieces"), [_record get "set", "no pieces"] select ((_record get "set") == "")] call ALiVE_fnc_dump;
+                    true
+                };
+
+                // Trenches at Held Objectives
+                private _max = [_handler, "fieldTrenches", 0] call ALiVE_fnc_HashGet;
+                if (_go && {_max > 0} && {({(_x getOrDefault ["kind", "held"]) == "held"} count _trenches) < _max}) then {
+                    private _held = _objectives select {
+                        private _oid = [_x, "objectiveID", ""] call ALiVE_fnc_HashGet;
+                        ([_x, "opcom_state", ""] call ALiVE_fnc_HashGet) in _heldStates
+                        && {(_trenches findIf { (_x get "oid") == _oid }) < 0}
+                        && {time - (_tooFew getOrDefault [_oid, -1e6]) > 1800}
+                    };
+                    // where the enemy is: the centres of objectives hostile commanders hold
+                    private _enemyPos = [];
+                    {
+                        private _o = _x;
+                        private _oSide = [[_o, "side", "EAST"] call ALiVE_fnc_HashGet] call ALiVE_fnc_sideTextToObject;
+                        if ((_side getFriend _oSide) < 0.6) then {
+                            {
+                                if (([_x, "opcom_state", ""] call ALiVE_fnc_HashGet) in _heldStates) then { _enemyPos pushBack ([_x, "center", [0,0,0]] call ALiVE_fnc_HashGet) };
+                            } forEach ([_o, "objectives", []] call ALiVE_fnc_HashGet);
+                        };
+                    } forEach (missionNamespace getVariable ["OPCOM_instances", []]);
+                    private _foes = ((missionNamespace getVariable ["OPCOM_instances", []]) apply { [_x, "side", ""] call ALiVE_fnc_HashGet }) select { _x != "" && {(_side getFriend ([_x] call ALiVE_fnc_sideTextToObject)) < 0.6} };
+                    // the objective of ours nearest the enemy, within 3 km of it, first; not one with a trench close by
+                    private _best = []; private _bestD = 3000;
+                    {
+                        private _c = [_x, "center", [0,0,0]] call ALiVE_fnc_HashGet;
+                        private _size = ([_x, "size", 150] call ALiVE_fnc_HashGet) max 100;
+                        if ((_dugAt findIf { (_x distance2D _c) < (_size + 60) }) < 0) then {
+                            private _toward = [];
+                            private _d = 1e9;
+                            { if ((_x distance2D _c) < _d) then { _d = _x distance2D _c; _toward = _x } } forEach _enemyPos;
+                            if (_toward isEqualTo []) then {
+                                {
+                                    private _near = [_c, 3000, [_x, "entity"]] call ALIVE_fnc_getNearProfiles;
+                                    { private _p = [_x, "position", [0,0,0]] call ALiVE_fnc_HashGet; if ((_p distance2D _c) < _d) then { _d = _p distance2D _c; _toward = _p } } forEach _near;
+                                } forEach _foes;
+                            };
+                            if (_toward isNotEqualTo [] && {_d < _bestD}) then { _bestD = _d; _best = [_x, _c, _toward, _size] };
+                        };
+                    } forEach _held;
+                    if (_best isNotEqualTo []) then {
+                        _best params ["_objective", "_c", "_toward", "_size"];
+                        private _oid = [_objective, "objectiveID", ""] call ALiVE_fnc_HashGet;
+                        private _dir = _c getDir _toward;
+                        // 20 m beyond the edge facing the enemy, or the nearest spot along that edge that takes it
+                        private _plan = createHashMap; private _veto = "";
+                        {
+                            _x params ["_out", "_shift"];
+                            _plan = [[(_c getPos [_size + _out, _dir]) getPos [_shift, _dir + 90], _dir, 60, _oid, false], "plan"] call ALiVE_fnc_OPCOMtrenches;
+                            _veto = _plan get "veto";
+                            if (_veto == "" || {(_veto find "player") >= 0} || {(_veto find "terrain cell") >= 0}) exitWith {};
+                        } forEach [[20, 0], [20, 30], [20, -30], [40, 0], [20, 60], [20, -60], [40, 30], [40, -30]];
+                        if (_veto != "") then {
+                            // a player close by is waited out; anything about the ground waits half an hour
+                            if ((_veto find "player") < 0) then { _tooFew set [_oid, time] };
+                            ["OPCOM %1: no trench in front of %2: %3", _log, mapGridPosition _c, _veto] call ALiVE_fnc_dump;
+                        } else {
+                            [_plan, "held", format ["in front of %1", mapGridPosition _c]] call _fnc_dig;
+                        };
+                    };
+                };
+
+                // Dig Along the Front (Frontline)
+                if (_go && {_type == "frontline"} && {[_handler, "frontTrenches", false] call ALiVE_fnc_HashGet}) then {
+                    private _row = ((missionNamespace getVariable ["ALiVE_frontLines", []]) select { (_x select 0) == _id }) param [0, []];
+                    private _heldPos = (_objectives select { ([_x, "opcom_state", ""] call ALiVE_fnc_HashGet) in _heldStates }) apply { [_x, "center", [0,0,0]] call ALiVE_fnc_HashGet };
+                    if (_row isNotEqualTo [] && {_heldPos isNotEqualTo []}) then {
+                        private _home = [0, 0, 0];
+                        { _home = _home vectorAdd [_x select 0, _x select 1, 0] } forEach _heldPos;
+                        _home = _home vectorMultiply (1 / count _heldPos);
+                        private _back = [_handler, "frontTrenchBack", 150] call ALiVE_fnc_HashGet;
+                        private _cap = [_handler, "frontTrenchLength", 400] call ALiVE_fnc_HashGet;
+                        private _segs = [];
+                        { _segs append ([[_x, _home, _back, 40, 3], "frontSegments"] call ALiVE_fnc_OPCOMtrenches) } forEach (_row select 2);
+                        // a segment counts as still when one at the same spot (to 50 m) and facing (to 15 deg) was there before
+                        private _now = createHashMap;
+                        {
+                            _x params ["_c", "_dir"];
+                            private _k = format ["%1_%2_%3", round ((_c select 0) / 50), round ((_c select 1) / 50), round (_dir / 15)];
+                            _now set [_k, [(_seen getOrDefault [_k, [time]]) select 0, _x]];
+                        } forEach _segs;
+                        _seen = _now;
+                        // how far a point is from the current line (any of its pieces)
+                        private _fnc_lineDist = {
+                            params ["_p"];
+                            private _best = 1e9;
+                            {
+                                private _line = _x;
+                                for "_i" from 0 to (count _line - 2) do {
+                                    private _p0 = [(_line select _i) select 0, (_line select _i) select 1, 0];
+                                    private _p1 = [(_line select (_i + 1)) select 0, (_line select (_i + 1)) select 1, 0];
+                                    private _d = _p1 vectorDiff _p0;
+                                    private _l2 = (_d vectorDotProduct _d) max 0.01;
+                                    private _k = ((((_p vectorDiff _p0) vectorDotProduct _d) / _l2) max 0) min 1;
+                                    _best = _best min (_p distance2D (_p0 vectorAdd (_d vectorMultiply _k)));
+                                };
+                            } forEach (_row select 2);
+                            _best
+                        };
+                        // only the front trenches within 300 m of where the line now puts them count against its length; one the line has left
+                        // behind for half an hour is kept, filled in (out of every player's sight) or becomes a rear trench
+                        private _far = _back + 300;
+                        private _old = [_handler, "oldFrontTrenches", "rear"] call ALiVE_fnc_HashGet;
+                        private _spawnR = missionNamespace getVariable ["ALIVE_spawnRadius", 300];
+                        if !(_spawnR isEqualType 0) then { _spawnR = 300 };
+                        private _dugLen = 0;
+                        private _gone = [];
+                        {
+                            if ((_x getOrDefault ["kind", ""]) == "front") then {
+                                private _e = _x get "ends";
+                                private _mid = ((_e select 0) vectorAdd (_e select 1)) vectorMultiply 0.5;
+                                private _k = _x get "oid";
+                                if (([[_mid select 0, _mid select 1, 0]] call _fnc_lineDist) <= _far) then {
+                                    _dugLen = _dugLen + (_x getOrDefault ["length", 40]);
+                                    _behind deleteAt _k;
+                                } else {
+                                    private _since = _behind getOrDefault [_k, time];
+                                    _behind set [_k, _since];
+                                    if (time - _since >= (missionNamespace getVariable ["ALiVE_OPCOM_frontBehind", 1800])) then {
+                                        switch (_old) do {
+                                            case "fill": {
+                                                if (([_mid, _spawnR max 300] call ALiVE_fnc_anyPlayersInRange) == 0) then {
+                                                    [[_x], "restore"] call ALiVE_fnc_OPCOMtrenches;
+                                                    _gone pushBack _x;
+                                                    _behind deleteAt _k;
+                                                    ["OPCOM %1: front trench at %2 filled in, the front has moved on", _log, mapGridPosition _mid] call ALiVE_fnc_dump;
+                                                };
+                                            };
+                                            case "rear": {
+                                                _x set ["kind", "rear"];
+                                                _behind deleteAt _k;
+                                                ["OPCOM %1: front trench at %2 kept as a rear trench, the front has moved on", _log, mapGridPosition _mid] call ALiVE_fnc_dump;
+                                            };
+                                            default {};
+                                        };
+                                    };
+                                };
+                            };
+                        } forEach _trenches;
+                        if (_gone isNotEqualTo []) then {
+                            _trenches = _trenches - _gone;
+                            _dugAt = _trenches apply { private _e = _x get "ends"; ((_e select 0) vectorAdd (_e select 1)) vectorMultiply 0.5 };
+                            [_handler, "trenches", _trenches] call ALiVE_fnc_HashSet;
+                        };
+                        _frontDigTimes = _frontDigTimes select { time - _x < 3600 };
+                        private _perHour = [_handler, "frontDigsPerHour", 6] call ALiVE_fnc_HashGet;
+                        private _digs = 0;
+                        {
+                            _y params ["_since", "_seg"];
+                            _seg params ["_c", "_dir", "_l", ["_jS", []], ["_jE", []]];
+                            if (_digs < 3 && {count _frontDigTimes < _perHour} && {_dugLen + _l <= _cap} && {time - _since >= (missionNamespace getVariable ["ALiVE_OPCOM_frontSettle", 900])} && {time - (_tooFew getOrDefault [_x, -1e6]) > 1800}
+                                && {(_dugAt findIf { (_x distance2D _c) < 30 }) < 0}) then {
+                                private _plan = [[_c, _dir, _l, format ["%1-front-%2", _id, _x], false, false, [_jS, _jE], format ["%1-front-", _id]], "plan"] call ALiVE_fnc_OPCOMtrenches;
+                                private _veto = _plan get "veto";
+                                if (_veto != "") then {
+                                    if ((_veto find "player") < 0) then { _tooFew set [_x, time] };
+                                    ["OPCOM %1: no front trench at %2: %3", _log, mapGridPosition _c, _veto] call ALiVE_fnc_dump;
+                                } else {
+                                    if ([_plan, "front", format ["along the front at %1", mapGridPosition _c]] call _fnc_dig) then { _dugLen = _dugLen + _l; _digs = _digs + 1; _frontDigTimes pushBack time };
+                                };
+                            };
+                        } forEach _seen;
+                    };
+                };
+                sleep (missionNamespace getVariable ["ALiVE_OPCOM_trenchPass", 300]);
+            };
+        };
+
         // Rescue Downed Air Crews: C2ISTAR's CSAR watcher hands over a crew nobody can be tasked to rescue, and asks
         // first only while this is set. Without C2ISTAR nothing spots the crews, which is said once.
         if (_rescueAirCrews && {_type != "asymmetric"}) then {
@@ -1134,6 +1410,7 @@ switch (_operation) do {
         ALiVE_storeSuffixes pushBackUnique format ["-OPCOM_%1-hvt", [_handler,"opcomID"] call CBA_fnc_hashGet];
         ALiVE_storeSuffixes pushBackUnique format ["-OPCOM_%1-opstate", [_handler,"opcomID"] call CBA_fnc_hashGet];
         ALiVE_storeSuffixes pushBackUnique format ["-OPCOM_%1-ship", [_handler,"opcomID"] call CBA_fnc_hashGet];
+        ALiVE_storeSuffixes pushBackUnique format ["-OPCOM_%1-trenches", [_handler,"opcomID"] call CBA_fnc_hashGet];
 
         //Load Data from DB
         if (_persistent && { !isNil "ALIVE_sys_data" } && {!ALIVE_sys_data_DISABLED}) then {
@@ -1200,6 +1477,14 @@ switch (_operation) do {
             if (!(_result isEqualType []) && {_from != ""}) then { _result = [GVAR(DATAHANDLER),"read", ["mil_opcom", [], format ["%1-OPCOM_%2-ship", ([""] call ALiVE_fnc_storeKeys) select 0, _from]]] call ALIVE_fnc_Data };
             if ([_handler, "shipStart", false] call ALiVE_fnc_hashGet && {_result isEqualType []} && {([_result,"data"] call CBA_fnc_hashGet) isEqualType []}) then {
                 [_handler, "shipAboard", [_result,"data"] call CBA_fnc_hashGet] call ALiVE_fnc_hashSet;
+            };
+
+            // Fieldworks (#22): its trenches at the save, dug again by its fieldworks loop
+            _key = format ["%1-OPCOM_%2-trenches", ([""] call ALiVE_fnc_storeKeys) select 0, [_handler,"opcomID"] call CBA_fnc_hashGet];
+            _result = [GVAR(DATAHANDLER),"read", ["mil_opcom", [], _key]] call ALIVE_fnc_Data;
+            if (!(_result isEqualType []) && {_from != ""}) then { _result = [GVAR(DATAHANDLER),"read", ["mil_opcom", [], format ["%1-OPCOM_%2-trenches", ([""] call ALiVE_fnc_storeKeys) select 0, _from]]] call ALIVE_fnc_Data };
+            if (_result isEqualType [] && {([_result,"data"] call CBA_fnc_hashGet) isEqualType []}) then {
+                [_handler, "trenchesSaved", [_result,"data"] call CBA_fnc_hashGet] call ALiVE_fnc_hashSet;
             };
 
             [_handler,"objectives", _objectives] call ALiVE_fnc_hashSet;
@@ -6797,6 +7082,21 @@ switch (_operation) do {
                 [GVAR(DATAHANDLER), "write", ["mil_opcom", _shipData, false, _shipKey]] call ALIVE_fnc_Data;
             };
 
+            // Fieldworks (#22): where each of its trenches runs, so it is dug again on load (the game doesn't save the
+            // ground). Written every save, so one gone since isn't brought back
+            private _trKey = format ["%1-OPCOM_%2-trenches", _missionName, [_logic, "opcomID"] call CBA_fnc_hashGet];
+            private _trPrev = [GVAR(DATAHANDLER), "read", ["mil_opcom", [], _trKey]] call ALIVE_fnc_Data;
+            private _trData = [[["data", ([_logic, "trenches", []] call ALiVE_fnc_hashGet) apply {
+                private _e = _x get "ends";
+                [_e select 0, _e select 1, _x getOrDefault ["dir", 0], _x getOrDefault ["length", (_e select 0) distance2D (_e select 1)],
+                    _x getOrDefault ["belt", 1], _x getOrDefault ["cutGrass", true], _x getOrDefault ["kind", "held"], _x getOrDefault ["oid", ""], _x getOrDefault ["joints", [[], []]]]
+            }]]] call CBA_fnc_hashCreate;
+            if (_trPrev isEqualType []) then {
+                private _rev = [_trPrev, "_rev"] call CBA_fnc_hashGet;
+                if (!isNil {_rev}) then { [_trData, "_rev", _rev] call CBA_fnc_hashSet };
+            };
+            [GVAR(DATAHANDLER), "write", ["mil_opcom", _trData, false, _trKey]] call ALIVE_fnc_Data;
+
             if(ALiVE_SYS_DATA_DEBUG_ON) then {
                 ["OPCOM - SAVE DATA RESULT (maybe truncated in RPT, dont worry): %1",_saveResult] call ALiVE_fnc_dump;
                 ["OPCOM - SAVE DATA SAVING COMPLETE!"] call ALiVE_fnc_dump;
@@ -7017,7 +7317,7 @@ switch (_operation) do {
                         // the commander's other records are read under the old id until its next save writes them under the new one
                         [_logic,"adoptedFrom",_took] call ALiVE_fnc_HashSet;
                         if (isNil "ALiVE_storeSuffixes") then { ALiVE_storeSuffixes = [] };
-                        { ALiVE_storeSuffixes pushBackUnique format ["-OPCOM_%1-%2", _took, _x] } forEach ["starting-forces","hvt","opstate","ship"];
+                        { ALiVE_storeSuffixes pushBackUnique format ["-OPCOM_%1-%2", _took, _x] } forEach ["starting-forces","hvt","opstate","ship","trenches"];
                         ["OPCOM %1 (%2) took over the saved records of %3 (its module was moved in Eden since the save): %4 objectives", _opcomID, _mySide, _took, count _objectives] call ALiVE_fnc_dump;
                     } else {
                         if (_why != "") then {

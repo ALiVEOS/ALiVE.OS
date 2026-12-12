@@ -106,6 +106,11 @@ class cfgFunctions {
                                 file = "\x\alive\addons\mil_opcom\fnc_OPCOMIntelMarkers.sqf";
                                 ALIVE_RECOMPILE;
                         };
+                        class OPCOMtrenches {
+                                description = "Issue #22: trenches dug by the commander, along the front, or at a mission maker's markers";
+                                file = "\x\alive\addons\mil_opcom\fnc_OPCOMtrenches.sqf";
+                                ALIVE_RECOMPILE;
+                        };
                         class OPCOMsecurityPatrols {
                                 description = "Issue #1087: reserve groups patrol between quiet rear objectives";
                                 file = "\x\alive\addons\mil_opcom\fnc_OPCOMsecurityPatrols.sqf";

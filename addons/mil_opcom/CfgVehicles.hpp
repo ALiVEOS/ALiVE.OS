@@ -156,6 +156,108 @@ class CfgVehicles {
                                 ALiVE_showWhen[] = {{"controltype", "is", "frontline"}};
                         };
 
+                        // ---- Fieldworks (#22): trenches, for every conventional commander ----------
+                        class HDR_FIELDWORKS : ALiVE_ModuleSubTitle { property = "ALiVE_mil_opcom_HDR_FIELDWORKS"; displayName = "FIELDWORKS"; ALiVE_showWhen[] = {{"controltype", "is", {"invasion", "occupation", "dugin", "assault", "frontline"}}}; };
+                        class fieldTrenches : Edit
+                        {
+                                property = "ALiVE_mil_opcom_fieldTrenches";
+                                displayName = "$STR_ALIVE_OPCOM_FIELD_TRENCHES";
+                                tooltip = "$STR_ALIVE_OPCOM_FIELD_TRENCHES_COMMENT";
+                                defaultValue = """0""";
+                                typeName = "NUMBER";
+                                ALiVE_showWhen[] = {{"controltype", "is", {"invasion", "occupation", "dugin", "assault", "frontline"}}};
+                        };
+                        class frontTrenches : Combo
+                        {
+                                property = "ALiVE_mil_opcom_frontTrenches";
+                                displayName = "$STR_ALIVE_OPCOM_FRONT_TRENCHES";
+                                tooltip = "$STR_ALIVE_OPCOM_FRONT_TRENCHES_COMMENT";
+                                defaultValue = """false""";
+                                class Values
+                                {
+                                        class No  { name = "No";  value = "false"; };
+                                        class Yes { name = "Yes"; value = "true"; };
+                                };
+                                ALiVE_showWhen[] = {{"controltype", "is", "frontline"}};
+                        };
+                        class frontTrenchBack : Edit
+                        {
+                                property = "ALiVE_mil_opcom_frontTrenchBack";
+                                displayName = "$STR_ALIVE_OPCOM_FRONT_TRENCH_BACK";
+                                tooltip = "$STR_ALIVE_OPCOM_FRONT_TRENCH_BACK_COMMENT";
+                                defaultValue = """150""";
+                                typeName = "NUMBER";
+                                ALiVE_showWhen[] = {{"controltype", "is", "frontline"}, {"frontTrenches", "is", "true"}};
+                        };
+                        class frontTrenchLength : Edit
+                        {
+                                property = "ALiVE_mil_opcom_frontTrenchLength";
+                                displayName = "$STR_ALIVE_OPCOM_FRONT_TRENCH_LENGTH";
+                                tooltip = "$STR_ALIVE_OPCOM_FRONT_TRENCH_LENGTH_COMMENT";
+                                defaultValue = """400""";
+                                typeName = "NUMBER";
+                                ALiVE_showWhen[] = {{"controltype", "is", "frontline"}, {"frontTrenches", "is", "true"}};
+                        };
+                        class frontDigsPerHour : Edit
+                        {
+                                property = "ALiVE_mil_opcom_frontDigsPerHour";
+                                displayName = "$STR_ALIVE_OPCOM_FRONT_DIGS_HOUR";
+                                tooltip = "$STR_ALIVE_OPCOM_FRONT_DIGS_HOUR_COMMENT";
+                                defaultValue = """6""";
+                                typeName = "NUMBER";
+                                ALiVE_showWhen[] = {{"controltype", "is", "frontline"}, {"frontTrenches", "is", "true"}};
+                        };
+                        class oldFrontTrenches : Combo
+                        {
+                                property = "ALiVE_mil_opcom_oldFrontTrenches";
+                                displayName = "$STR_ALIVE_OPCOM_OLD_FRONT";
+                                tooltip = "$STR_ALIVE_OPCOM_OLD_FRONT_COMMENT";
+                                defaultValue = """rear""";
+                                class Values
+                                {
+                                        class keep { name = "$STR_ALIVE_OPCOM_OLD_FRONT_KEEP"; value = "keep"; };
+                                        class fill { name = "$STR_ALIVE_OPCOM_OLD_FRONT_FILL"; value = "fill"; };
+                                        class rear { name = "$STR_ALIVE_OPCOM_OLD_FRONT_REAR"; value = "rear"; default = 1; };
+                                };
+                                ALiVE_showWhen[] = {{"controltype", "is", "frontline"}, {"frontTrenches", "is", "true"}};
+                        };
+                        class trenchBelt : Combo
+                        {
+                                property = "ALiVE_mil_opcom_trenchBelt";
+                                displayName = "$STR_ALIVE_OPCOM_TRENCH_BELT";
+                                tooltip = "$STR_ALIVE_OPCOM_TRENCH_BELT_COMMENT";
+                                defaultValue = """wire""";
+                                class Values
+                                {
+                                        class none { name = "$STR_ALIVE_OPCOM_TRENCH_BELT_NONE"; value = "none"; };
+                                        class wire { name = "$STR_ALIVE_OPCOM_TRENCH_BELT_WIRE"; value = "wire"; default = 1; };
+                                        class hedgehogs { name = "$STR_ALIVE_OPCOM_TRENCH_BELT_HEDGEHOGS"; value = "hedgehogs"; };
+                                };
+                                ALiVE_showWhen[] = {{"controltype", "is", {"invasion", "occupation", "dugin", "assault", "frontline"}}};
+                        };
+                        class trenchFloorGrass : Combo
+                        {
+                                property = "ALiVE_mil_opcom_trenchFloorGrass";
+                                displayName = "$STR_ALIVE_OPCOM_TRENCH_GRASS";
+                                tooltip = "$STR_ALIVE_OPCOM_TRENCH_GRASS_COMMENT";
+                                defaultValue = """cut""";
+                                class Values
+                                {
+                                        class cut { name = "$STR_ALIVE_OPCOM_TRENCH_GRASS_CUT"; value = "cut"; default = 1; };
+                                        class overgrown { name = "$STR_ALIVE_OPCOM_TRENCH_GRASS_OVERGROWN"; value = "overgrown"; };
+                                };
+                                ALiVE_showWhen[] = {{"controltype", "is", {"invasion", "occupation", "dugin", "assault", "frontline"}}};
+                        };
+                        class trenchCost : Edit
+                        {
+                                property = "ALiVE_mil_opcom_trenchCost";
+                                displayName = "$STR_ALIVE_OPCOM_TRENCH_COST";
+                                tooltip = "$STR_ALIVE_OPCOM_TRENCH_COST_COMMENT";
+                                defaultValue = """1""";
+                                typeName = "NUMBER";
+                                ALiVE_showWhen[] = {{"controltype", "is", {"invasion", "occupation", "dugin", "assault", "frontline"}}};
+                        };
+
                         // ---- Factions ----------------------------------------------------
                         // Phase 4 design:
                         //   - `factions` (multi-select listbox) is the primary
