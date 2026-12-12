@@ -447,6 +447,8 @@ switch (_operation) do {
             ["set", ((_set select { (_cut || {!(_x get "cutsGrass")}) && {(_x get "belt") <= _belt} }) apply { _x get "name" }) joinString ", "],
             ["belt", _belt], ["cutGrass", _cut], ["length", _plan get "length"], ["ground", _ground], ["arid", _arid], ["joints", _joints]
         ];
+        _result set ["width", 2 * _wall];
+        _result set ["posts", [[_result], "posts"] call ALiVE_fnc_OPCOMtrenches];
     };
 
     // Fieldworks types (#22): a one-man foxhole, a two-man pit, a machine-gun pit, a mortar pit and a tank position,
@@ -891,6 +893,7 @@ switch (_operation) do {
             ["set", _bagCls], ["belt", 0], ["cutGrass", true], ["length", _plan get "length"], ["ground", _ground], ["arid", _arid],
             ["joints", [[], []]], ["seats", _plan get "seats"], ["centre", _c], ["net", _netInfo], ["plane", _pp]
         ];
+        _result set ["posts", [[_result], "posts"] call ALiVE_fnc_OPCOMtrenches];
     };
 
     case "markers": {
@@ -1041,9 +1044,115 @@ switch (_operation) do {
         [ALIVE_MLGlobalRegistry, "updateGlobalForcePool", [_id, _pool - _cost]] call ALIVE_fnc_MLGlobalRegistry;
     };
 
+    // [record from "build"]: the firing positions men are put on, as CBA AI Building Positions (CBA_buildingPos), which
+    // every ALiVE garrison fills first (ALIVE_fnc_garrisonUnitsOnCBAPositions): one every 3 m along a trench, 0.6 m in
+    // from its front wall and facing out, or a dug position's own man and weapon seats. Returns them; "restore" removes them
+    case "posts": {
+        _args params ["_record"];
+        _result = [];
+        if (!isServer || {!isClass (configFile >> "CfgVehicles" >> "CBA_buildingPos")}) exitWith {};
+        private _dir = _record get "dir";
+        private _spots = [];
+        if ((_record getOrDefault ["type", "trench"]) == "trench") then {
+            (_record get "ends") params ["_e0", "_e1"];
+            _e0 = [_e0 select 0, _e0 select 1, 0];
+            _e1 = [_e1 select 0, _e1 select 1, 0];
+            private _len = _e0 distance2D _e1;
+            private _along = vectorNormalized (_e1 vectorDiff _e0);
+            private _out = [sin _dir, cos _dir, 0] vectorMultiply ((((_record getOrDefault ["width", 2.4]) / 2) - 0.6) max 0.3);
+            for "_t" from 1.5 to (_len - 1.4) step 3 do {
+                _spots pushBack [(_e0 vectorAdd (_along vectorMultiply _t)) vectorAdd _out, _dir];
+            };
+        } else {
+            {
+                _x params ["_p", "_d", "_what"];
+                if (_what in ["man", "weapon"]) then { _spots pushBack [[_p select 0, _p select 1, 0], _d] };
+            } forEach (_record getOrDefault ["seats", []]);
+        };
+        {
+            _x params ["_p", "_d"];
+            private _o = createVehicle ["CBA_buildingPos", [_p select 0, _p select 1, 0], [], 0, "CAN_COLLIDE"];
+            _o setDir _d;
+            _o setPosATL [_p select 0, _p select 1, 0];
+            _result pushBack _o;
+        } forEach _spots;
+    };
+
+    // [record, side text, profile IDs to try first, how far to look for others]: hands one infantry group the profile's own
+    // garrison command on a trench's firing positions, so it holds them spawned or not, and through a save. The group
+    // holding the objective is tried first, then the nearest group of the side within reach that is under no other
+    // command. Returns its profile ID ("" when none), which is kept on the record; "release" or "restore" lets it go
+    case "man": {
+        _args params ["_record", "_sideText", ["_prefer", []], ["_reach", 500]];
+        _result = "";
+        if (!isServer || {isNil "ALIVE_profileHandler"}) exitWith {};
+        private _posts = (_record getOrDefault ["posts", []]) select { !isNull _x };
+        if (_posts isEqualTo []) exitWith {};
+        private _c = [0, 0, 0];
+        { _c = _c vectorAdd (getPosATL _x) } forEach _posts;
+        _c = _c vectorMultiply (1 / count _posts);
+        _c = [_c select 0, _c select 1, 0];
+        private _r = 10;
+        { _r = _r max ((_x distance2D _c) + 5) } forEach _posts;
+        private _manning = missionNamespace getVariable ["ALiVE_OPCOM_trenchManning", createHashMap];
+        private _fit = {
+            params ["_p", "_any"];
+            !isNil "_p" && {_p isEqualType []} && {([_p, "type", ""] call ALiVE_fnc_HashGet) == "entity"}
+                && {([_p, "side", ""] call ALiVE_fnc_HashGet) == _sideText}
+                && {!([_p, "isPlayer", false] call ALiVE_fnc_HashGet)}
+                && {([_p, "vehiclesInCommandOf", []] call ALiVE_fnc_HashGet) isEqualTo []}
+                && {([_p, "vehiclesInCargoOf", []] call ALiVE_fnc_HashGet) isEqualTo []}
+                && {!(([_p, "profileID", ""] call ALiVE_fnc_HashGet) in _manning)}
+                && {_any || {([_p, "activeCommands", []] call ALiVE_fnc_HashGet) isEqualTo []}}
+        };
+        private _pick = [];
+        {
+            private _p = [ALIVE_profileHandler, "getProfile", _x] call ALIVE_fnc_profileHandler;
+            if ([_p, true] call _fit) exitWith { _pick = _p };
+        } forEach _prefer;
+        if (_pick isEqualTo [] && {_reach > 0}) then {
+            private _best = _reach + 1;
+            {
+                private _d = ([_x, "position", [0, 0, 0]] call ALiVE_fnc_HashGet) distance2D _c;
+                if (_d < _best && {[_x, false] call _fit}) then { _best = _d; _pick = _x };
+            } forEach ([_c, _reach, [_sideText, "entity"]] call ALIVE_fnc_getNearProfiles);
+        };
+        if (_pick isEqualTo []) exitWith {};
+        private _id = [_pick, "profileID", ""] call ALiVE_fnc_HashGet;
+        [_pick, "setActiveCommand", ["ALIVE_fnc_garrison", "spawn", [_r, "false", _c, "", 1, 0, "SAFE", "LIMITED", "", true, 0]]] call ALIVE_fnc_profileEntity;
+        _manning set [_id, time];
+        missionNamespace setVariable ["ALiVE_OPCOM_trenchManning", _manning];
+        _record set ["manBy", _id];
+        _record set ["manAt", _c];
+        _record set ["manSince", time];
+        _result = _id;
+    };
+
+    // [record]: whether the group manning a trench still holds it. A group that died, or that its commander gave another
+    // order, is let go of here (true when it was). On fill-in ([record, true]) the group's garrison order is cleared too
+    case "release": {
+        _args params ["_record", ["_clear", false]];
+        _result = false;
+        private _id = _record getOrDefault ["manBy", ""];
+        if (!isServer || {_id == ""}) exitWith {};
+        private _p = if (isNil "ALIVE_profileHandler") then { nil } else { [ALIVE_profileHandler, "getProfile", _id] call ALIVE_fnc_profileHandler };
+        private _ours = !isNil "_p" && {_p isEqualType []} && {
+            private _cmd = ([_p, "activeCommands", []] call ALiVE_fnc_HashGet) param [0, []];
+            (_cmd param [0, ""]) == "ALIVE_fnc_garrison" && {((_cmd param [2, []]) param [2, []]) isEqualTo (_record getOrDefault ["manAt", []])}
+        };
+        if (_ours && {!_clear}) exitWith {};
+        if (_ours) then { [_p, "clearActiveCommands"] call ALIVE_fnc_profileEntity };
+        (missionNamespace getVariable ["ALiVE_OPCOM_trenchManning", createHashMap]) deleteAt _id;
+        _record set ["manBy", ""];
+        _result = true;
+    };
+
     case "restore": {
         _args params ["_record"];
         if (!isServer) exitWith {};
+        [[_record, true], "release"] call ALiVE_fnc_OPCOMtrenches;
+        { deleteVehicle _x } forEach ((_record getOrDefault ["posts", []]) select { !isNull _x });
+        _record set ["posts", []];
         private _orig = _record get "orig";
         private _slab = missionNamespace getVariable ["ALiVE_OPCOM_trenchSlab", 64];
         private _sorted = [_orig, [], { (_x select 1) * 1e6 + (_x select 0) }, "ASCEND"] call BIS_fnc_sortBy;

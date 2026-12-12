@@ -1167,6 +1167,49 @@ switch (_operation) do {
                         } forEach _seen;
                     };
                 };
+
+                // Manning: each trench or dug position this commander dug, and each a War Room or Zeus dug for its side, is held by
+                // one infantry group given the garrison command on its firing positions (a placement module's garrisons close by
+                // take them too). The group holding a trench's objective is tried first, then the groups of objectives within
+                // 600 m that the commander is holding back to defend or in reserve, nearest first (those it is least likely to
+                // send on an attack), then the nearest group within 500 m under no other command. A group the commander gives
+                // another order, or that dies, lets the trench go, and another is looked for five minutes later
+                // (ALiVE_OPCOM_trenchReman). Saved and loaded trenches are manned again the same way
+                if !([_handler, "pause", false] call ALiVE_fnc_HashGet) then {
+                    {
+                        private _rec = _x;
+                        private _e = _rec get "ends";
+                        private _mid = ((_e select 0) vectorAdd (_e select 1)) vectorMultiply 0.5;
+                        if ((_rec getOrDefault ["manBy", ""]) != "") then {
+                            private _was = _rec get "manBy";
+                            if ([[_rec], "release"] call ALiVE_fnc_OPCOMtrenches) then {
+                                _rec set ["manFree", time];
+                                ["OPCOM %1: group %2 left the trench at %3 after %4 min", _log, _was, mapGridPosition _mid, round ((time - (_rec getOrDefault ["manSince", time])) / 60)] call ALiVE_fnc_dump;
+                            };
+                        } else {
+                            if ((_rec getOrDefault ["kind", "held"]) in ["held", "front", "rear", "warroom", "zeus"]
+                                && {(_rec getOrDefault ["posts", []]) isNotEqualTo []}
+                                && {time - (_rec getOrDefault ["manFree", -1e6]) > (missionNamespace getVariable ["ALiVE_OPCOM_trenchReman", 300])}) then {
+                                private _oid = _rec getOrDefault ["oid", ""];
+                                private _o = _objectives findIf { ([_x, "objectiveID", ""] call ALiVE_fnc_HashGet) == _oid };
+                                private _section = if (_o < 0) then { [] } else { +([_objectives select _o, "section", []] call ALiVE_fnc_HashGet) };
+                                private _pool = (_objectives select {
+                                    ([_x, "opcom_state", ""] call ALiVE_fnc_HashGet) in ["defend", "defending", "reserve", "reserving"]
+                                        && {(([_x, "center", [0, 0, 0]] call ALiVE_fnc_HashGet) distance2D _mid) < 600}
+                                }) apply { [(([_x, "center", [0, 0, 0]] call ALiVE_fnc_HashGet) distance2D _mid), _x] };
+                                _pool sort true;
+                                { { _section pushBackUnique _x } forEach ([_x select 1, "section", []] call ALiVE_fnc_HashGet) } forEach _pool;
+                                private _by = [[_rec, _sideText, _section, 500], "man"] call ALiVE_fnc_OPCOMtrenches;
+                                if (_by != "") then {
+                                    ["OPCOM %1: group %2 sent to man the trench at %3 (%4 firing positions)", _log, _by, mapGridPosition _mid, count (_rec get "posts")] call ALiVE_fnc_dump;
+                                } else {
+                                    _rec set ["manFree", time];
+                                    ["OPCOM %1: no group free to man the trench at %2", _log, mapGridPosition _mid] call ALiVE_fnc_dump;
+                                };
+                            };
+                        };
+                    } forEach _trenches;
+                };
                 sleep (missionNamespace getVariable ["ALiVE_OPCOM_trenchPass", 300]);
             };
         };
