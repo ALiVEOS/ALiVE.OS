@@ -944,19 +944,25 @@ switch (_operation) do {
                 if (_saved isNotEqualTo []) then {
                     [_handler, "trenchesSaved", []] call ALiVE_fnc_HashSet;
                     {
-                        _x params [["_e0", [0,0,0]], ["_e1", [0,0,0]], ["_dir", 0], ["_len", 60], ["_sb", 1], ["_sg", true], ["_kind", "held"], ["_oid", ""], ["_joints", [[], []]]];
-                        private _plan = [[(_e0 vectorAdd _e1) vectorMultiply 0.5, _dir, _len, _oid, true, false, _joints, ["", format ["%1-front-", _id]] select (_kind in ["front", "rear"])], "plan"] call ALiVE_fnc_OPCOMtrenches;
+                        _x params [["_e0", [0,0,0]], ["_e1", [0,0,0]], ["_dir", 0], ["_len", 60], ["_sb", 1], ["_sg", true], ["_kind", "held"], ["_oid", ""], ["_joints", [[], []]], ["_wType", "trench"], ["_wBy", ""], ["_wAt", 0], ["_wUid", ""]];
+                        // a War Room, player or Zeus dug position (#1264) is planned by its type; everything else is a straight trench
+                        private _plan = if (_wType == "trench") then {
+                            [[(_e0 vectorAdd _e1) vectorMultiply 0.5, _dir, _len, _oid, true, false, _joints, ["", format ["%1-front-", _id]] select (_kind in ["front", "rear"])], "plan"] call ALiVE_fnc_OPCOMtrenches
+                        } else {
+                            [[(_e0 vectorAdd _e1) vectorMultiply 0.5, _dir, _wType, _oid, true, false, false], "planWork"] call ALiVE_fnc_OPCOMtrenches
+                        };
                         if ((_plan get "veto") == "") then {
                             _plan set ["cutGrass", _sg];
                             _plan set ["belt", _sb];
                             private _record = [[_plan], "build"] call ALiVE_fnc_OPCOMtrenches;
                             _record set ["kind", _kind];
+                            if (_kind in ["warroom", "player", "zeus"]) then { _record set ["type", _wType]; _record set ["by", _wBy]; _record set ["dugAt", _wAt]; _record set ["uid", _wUid]; _record set ["length", _len] };
                             _trenches pushBack _record;
                             ["OPCOM %1: saved trench at %2 dug again", _log, mapGridPosition _e0] call ALiVE_fnc_dump;
                         } else {
                             // the ground can't take it now (another mod's terrain, a changed map): it still counts
                             _trenches pushBack (createHashMapFromArray [["oid", _oid], ["ends", [_e0, _e1]], ["dir", _dir], ["length", _len], ["belt", _sb], ["cutGrass", _sg],
-                                ["kind", _kind], ["orig", []], ["keys", []], ["pieces", []], ["hidden", []]]);
+                                ["kind", _kind], ["type", _wType], ["by", _wBy], ["dugAt", _wAt], ["uid", _wUid], ["orig", []], ["keys", []], ["pieces", []], ["hidden", []]]);
                             ["OPCOM %1: saved trench at %2 not dug again: %3", _log, mapGridPosition _e0, _plan get "veto"] call ALiVE_fnc_dump;
                         };
                     } forEach _saved;
@@ -7117,7 +7123,8 @@ switch (_operation) do {
             private _trData = [[["data", ([_logic, "trenches", []] call ALiVE_fnc_hashGet) apply {
                 private _e = _x get "ends";
                 [_e select 0, _e select 1, _x getOrDefault ["dir", 0], _x getOrDefault ["length", (_e select 0) distance2D (_e select 1)],
-                    _x getOrDefault ["belt", 1], _x getOrDefault ["cutGrass", true], _x getOrDefault ["kind", "held"], _x getOrDefault ["oid", ""], _x getOrDefault ["joints", [[], []]]]
+                    _x getOrDefault ["belt", 1], _x getOrDefault ["cutGrass", true], _x getOrDefault ["kind", "held"], _x getOrDefault ["oid", ""], _x getOrDefault ["joints", [[], []]],
+                    _x getOrDefault ["type", "trench"], _x getOrDefault ["by", ""], _x getOrDefault ["dugAt", 0], _x getOrDefault ["uid", ""]]
             }]]] call CBA_fnc_hashCreate;
             if (_trPrev isEqualType []) then {
                 private _rev = [_trPrev, "_rev"] call CBA_fnc_hashGet;

@@ -111,6 +111,11 @@ class cfgFunctions {
                                 file = "\x\alive\addons\mil_opcom\fnc_OPCOMtrenches.sqf";
                                 ALIVE_RECOMPILE;
                         };
+                        class fieldworksOrder {
+                                description = "Issue #1264: the War Room lists, prices, digs and fills dug positions for a side";
+                                file = "\x\alive\addons\mil_opcom\fnc_fieldworksOrder.sqf";
+                                ALIVE_RECOMPILE;
+                        };
                         class OPCOMsecurityPatrols {
                                 description = "Issue #1087: reserve groups patrol between quiet rear objectives";
                                 file = "\x\alive\addons\mil_opcom\fnc_OPCOMsecurityPatrols.sqf";

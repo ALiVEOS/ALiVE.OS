@@ -49,7 +49,9 @@ String - the operation:
     "plan"   [centre, dir, length, objectiveID, restoring, marked] - a HashMap
              with the cut, or with "veto" set to the reason it can't go there
              (restoring or marked: no unit, object or player check; marked:
-             an airfield is allowed)
+             an airfield is allowed). A 9th argument, true, is a trench a
+             player or Zeus digs: no player check, the rest stands. A 10th,
+             objects the unit and object checks leave out: the player digging it
     "build"  [plan] - digs, places the pieces and hides what's in the way;
              returns the trench record (scheduled: call it from a spawn)
     "markers" [cutGrass, belt] - digs every ALiVE_trench_line_ rectangle marker
@@ -120,7 +122,7 @@ switch (_operation) do {
     };
 
     case "plan": {
-        _args params ["_centre", "_dir", "_length", ["_oid", "", [""]], ["_restoring", false, [false]], ["_marked", false, [false]], ["_joints", [[], []], [[]]], ["_share", "", [""]]];
+        _args params ["_centre", "_dir", "_length", ["_oid", "", [""]], ["_restoring", false, [false]], ["_marked", false, [false]], ["_joints", [[], []], [[]]], ["_share", "", [""]], ["_byHand", false, [false]], ["_ignore", [], [[]]]];
         // a joint is where this stretch meets the next one at a bend: [corner on the centre line, miter normal]. The
         // cut runs on at full depth past a joint instead of ramping up, so the floor is one through the turn, and the
         // ground the neighbour holds (an owner starting _share) is no veto
@@ -229,13 +231,15 @@ switch (_operation) do {
         private _mapObjects = nearestTerrainObjects [_c, [], _radius, false, true];
         _result set ["hide", (nearestTerrainObjects [_c, ["TREE","SMALL TREE","BUSH","FENCE","WALL","ROCK","ROCKS","HIDE"], _radius, false, true]) select { !isObjectHidden _x && {[getPosATL _x, 1] call _inside} }];
         if (!_restoring) then {
-            private _foreign = ((nearestObjects [_c, [], _radius, true]) - _mapObjects) select { private _t = typeOf _x; _t != "" && {(_t select [0, 1]) != "#"} && {!(_x isKindOf "Logic")} && {!(_x isKindOf "Animal")} && {[getPosATL _x, 2] call _inside} };
+            private _foreign = ((nearestObjects [_c, [], _radius, true]) - _mapObjects - _ignore) select { private _t = typeOf _x; _t != "" && {(_t select [0, 1]) != "#"} && {!(_x isKindOf "Logic")} && {!(_x isKindOf "Animal")} && {[getPosATL _x, 2] call _inside} };
             if (_foreign isNotEqualTo []) exitWith { (format ["%1 is in the way", typeOf (_foreign select 0)]) call _veto };
-            if (((_c nearEntities [["CAManBase", "LandVehicle", "Air", "Ship", "StaticWeapon"], _radius]) findIf { [getPosATL _x, 2] call _inside }) >= 0) exitWith { "a unit or vehicle is in the way" call _veto };
+            // _ignore: the one player digging it by hand, who stands beside the outline; anyone else still stops it
+            if ((((_c nearEntities [["CAManBase", "LandVehicle", "Air", "Ship", "StaticWeapon"], _radius]) - _ignore) findIf { [getPosATL _x, 2] call _inside }) >= 0) exitWith { "a unit or vehicle is in the way" call _veto };
             if ((allMines findIf { [getPosATL _x, 2] call _inside }) >= 0) exitWith { "a mine is in the way" call _veto };
             private _spawn = missionNamespace getVariable ["ALIVE_spawnRadius", 300];
             if !(_spawn isEqualType 0) then { _spawn = 300 };
-            if (([_c, _spawn max 300] call ALiVE_fnc_anyPlayersInRange) > 0) exitWith { "a player is within the spawn radius" call _veto };
+            // a trench a player or Zeus digs (#1264) is dug in front of them: only the commander's and the War Room's wait for nobody near
+            if (!_byHand && {([_c, _spawn max 300] call ALiVE_fnc_anyPlayersInRange) > 0}) exitWith { "a player is within the spawn radius" call _veto };
         };
     };
 
