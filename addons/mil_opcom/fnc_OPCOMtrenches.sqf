@@ -78,6 +78,19 @@ params [["_args", []], ["_operation", "", [""]]];
 
 private _result = nil;
 
+// What can really be in the way of a trench (#1269, #1271, #1272): a man, a vehicle, a crate or a placed object. Never
+// an effect the game makes on a player's own machine (blowing leaves and grass, insects, particles, sounds: single
+// player and player-hosted games have them, a dedicated server doesn't), a helper sign, a dropped weapon, an animal,
+// a game logic, anything hidden, anything carried on a unit or vehicle, or an object with no size
+private _fnc_solid = {
+    private _t = typeOf _this;
+    if (_t == "" || {!isClass (configFile >> "CfgVehicles" >> _t)} || {!isNull attachedTo _this} || {isObjectHidden _this}) exitWith { false };
+    if ((["Logic", "Animal", "Helper_Base_F", "WeaponHolder", "WeaponHolderSimulated", "ThingEffect"] findIf { _this isKindOf _x }) >= 0) exitWith { false };
+    if (_this isKindOf "AllVehicles") exitWith { true };
+    !((toLower getText (configFile >> "CfgVehicles" >> _t >> "simulation")) in ["thingeffect", "windanomaly", "fire", "alwaysshow", "invisible"])
+        && {((boundingBoxReal _this) select 2) > 0.1}
+};
+
 switch (_operation) do {
 
     case "detectPieces": {
@@ -231,12 +244,8 @@ switch (_operation) do {
         private _mapObjects = nearestTerrainObjects [_c, [], _radius, false, true];
         _result set ["hide", (nearestTerrainObjects [_c, ["TREE","SMALL TREE","BUSH","FENCE","WALL","ROCK","ROCKS","HIDE"], _radius, false, true]) select { !isObjectHidden _x && {[getPosATL _x, 1] call _inside} }];
         if (!_restoring) then {
-            // only CfgVehicles objects count: ambient insects (CfgNonAIVehicles), particles and sound sources never stop a dig (#1269)
-            // nor does anything attached to a unit or vehicle (a mod's helper such as DummyWeapon_Wbk), a hidden object or a
-            // dropped weapon; the unit and vehicle check below still stops a dig for what carries them (#1271)
-            // nor a helper sign (balls and arrows): a player's own outline is made of them, and in single player or on a
-            // player-hosted game it is still there in the frame the dig is asked for (#1272)
-            private _foreign = ((nearestObjects [_c, [], _radius, true]) - _mapObjects - _ignore) select { private _t = typeOf _x; _t != "" && {isClass (configFile >> "CfgVehicles" >> _t)} && {!(_x isKindOf "Logic")} && {isNull attachedTo _x} && {!isObjectHidden _x} && {!(_x isKindOf "WeaponHolder")} && {!(_x isKindOf "WeaponHolderSimulated")} && {!(_x isKindOf "Helper_Base_F")} && {!(_x isKindOf "Animal")} && {[getPosATL _x, 2] call _inside} };
+            // only what can really be in the way counts (_fnc_solid, at the top)
+            private _foreign = ((nearestObjects [_c, [], _radius, true]) - _mapObjects - _ignore) select { _x call _fnc_solid && {[getPosATL _x, 2] call _inside} };
             if (_foreign isNotEqualTo []) exitWith { (format ["%1 is in the way", typeOf (_foreign select 0)]) call _veto };
             // _ignore: the one player digging it by hand, who stands beside the outline; anyone else still stops it
             if ((((_c nearEntities [["CAManBase", "LandVehicle", "Air", "Ship", "StaticWeapon"], _radius]) - _ignore) findIf { [getPosATL _x, 2] call _inside }) >= 0) exitWith { "a unit or vehicle is in the way" call _veto };
@@ -273,7 +282,7 @@ switch (_operation) do {
         private _blocked = {
             params ["_p"];
             surfaceIsWater _p || {isOnRoad _p} || {(nearestTerrainObjects [_p, ["BUILDING","HOUSE","WALL","FENCE","TREE","ROCK","ROCKS","BUNKER","RUIN"], 3, false, true]) isNotEqualTo []}
-                || {((nearestObjects [_p, [], 3, true]) select { private _t = typeOf _x; _t != "" && {isClass (configFile >> "CfgVehicles" >> _t)} && {!(_x isKindOf "Logic")} && {isNull attachedTo _x} && {!isObjectHidden _x} && {!(_x isKindOf "WeaponHolder")} && {!(_x isKindOf "WeaponHolderSimulated")} && {!(_x isKindOf "Helper_Base_F")} }) isNotEqualTo []}
+                || {((nearestObjects [_p, [], 3, true]) select { _x call _fnc_solid }) isNotEqualTo []}
         };
         // the ground palette (Jman 11 Dec): on arid ground a piece takes its arid class, or is left out when it has
         // none that matches (the Apex earth only comes grass and forest, so arid trenches are breastworks)
@@ -610,7 +619,7 @@ switch (_operation) do {
                 case ((nearestTerrainObjects [_c, ["BUILDING","HOUSE","CHURCH","CHAPEL","FUELSTATION","HOSPITAL","LIGHTHOUSE","TRANSMITTER","WATERTOWER","BUNKER","FORTRESS","VIEW-TOWER","POWER LINES","RAILWAY","RUIN"], _radius, false, true]) findIf { [getPosATL _x, 8] call _inside } >= 0): { _reason = "a building is too close" };
                 case (((_c nearRoads _radius) findIf { [getPosATL _x, 6] call _inside }) >= 0): { _reason = "a road is too close" };
                 case (!_marked && {!isNil "ALiVE_fnc_isAirside"} && {[_c, _e + 10] call ALiVE_fnc_isAirside}): { _reason = "it's on an airfield" };
-                case (!_restoring && {(((nearestObjects [_c, [], _radius, true]) - (nearestTerrainObjects [_c, [], _radius, false, true])) findIf { private _t = typeOf _x; _t != "" && {isClass (configFile >> "CfgVehicles" >> _t)} && {!(_x isKindOf "Logic")} && {isNull attachedTo _x} && {!isObjectHidden _x} && {!(_x isKindOf "WeaponHolder")} && {!(_x isKindOf "WeaponHolderSimulated")} && {!(_x isKindOf "Helper_Base_F")} && {!(_x isKindOf "Animal")} && {[getPosATL _x, 1] call _inside} }) >= 0}): { _reason = "something is in the way" };
+                case (!_restoring && {(((nearestObjects [_c, [], _radius, true]) - (nearestTerrainObjects [_c, [], _radius, false, true])) findIf { _x call _fnc_solid && {[getPosATL _x, 1] call _inside} }) >= 0}): { _reason = "something is in the way" };
                 case (!_restoring && {((_c nearEntities [["CAManBase", "LandVehicle", "Air", "Ship", "StaticWeapon"], _radius]) findIf { [getPosATL _x, 1] call _inside }) >= 0}): { _reason = "a unit or vehicle is in the way" };
                 case (!_restoring && {(allMines findIf { [getPosATL _x, 1] call _inside }) >= 0}): { _reason = "a mine is in the way" };
                 case (!_restoring && {([_c, _spawn max 300] call ALiVE_fnc_anyPlayersInRange) > 0}): { _reason = "a player is within the spawn radius" };
