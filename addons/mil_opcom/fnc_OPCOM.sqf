@@ -7988,7 +7988,16 @@ switch (_operation) do {
 
             // determine objective state from near entities
 
-            if (_nearFriendlies isnotequalto []) then {
+            // Held needs someone at it (#1266): not knowing of an enemy there isn't holding it. A group passing within 500 m
+            // of the centre, such as players going quietly to a wiretap, made the objective "ours": its Field HQ moved in
+            // to defend it and the assault's preparation ended "is ours already". A place it doesn't hold yet becomes
+            // its own only once one of its groups is inside the objective (its size, 100 m at least); one it already
+            // holds stays held while its groups are within 500 m, as before
+            private _heldOrAt = _nearEnemies isNotEqualTo [] || {([_objective, "opcom_state", ""] call ALiVE_fnc_HashGet) in ["defend", "defending", "reserve", "reserving"]} || {
+                private _atR = ([_objective, "size", 150] call ALiVE_fnc_HashGet) max 100;
+                (_nearFriendlies findIf { (((_x select 2) select 2) distance2D _pos) <= _atR }) > -1
+            };
+            if (_nearFriendlies isnotequalto [] && {_heldOrAt}) then {
                 if (_nearEnemies isequalto []) then {
                     _friendlyObjectives pushback [_id, _nearFriendlies, _nearEnemies];
                 } else {
