@@ -143,6 +143,7 @@ if (isNil "ALIVE_COP_BFT_FEAT_SIZE")       then { ALIVE_COP_BFT_FEAT_SIZE       
 if (isNil "ALIVE_COP_BFT_FEAT_TYPE")       then { ALIVE_COP_BFT_FEAT_TYPE       = true };
 if (isNil "ALIVE_COP_BFT_CLUSTER_RADIUS")  then { ALIVE_COP_BFT_CLUSTER_RADIUS  = 300 };
 if (isNil "ALIVE_COP_BFT_ALPHA")           then { ALIVE_COP_BFT_ALPHA           = 0.55 };
+// Only used when the mission disables Command View.
 if (isNil "ALIVE_COP_BFT_SEARCH_RADIUS")   then { ALIVE_COP_BFT_SEARCH_RADIUS   = 8000 };
 if (isNil "ALIVE_COP_BFT_LABEL_MIN_COUNT") then { ALIVE_COP_BFT_LABEL_MIN_COUNT = 5 };
 

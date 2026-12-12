@@ -16,13 +16,15 @@ attribute panel.
 
 ## Eden Attributes
 
-Three attributes on the `mil_c2istar` module drive COP:
+Key COP settings on the `mil_c2istar` module
 
 | Attribute | Type | Default | Description |
 |---|---|---|---|
 | **Commander Intel Mode (COP)** | Off / Basic / Partial / Full / Advanced | Off | Master tier selector. When Off, zero COP code runs — no RPT output, no publicVariables, no cost. See the tier table below for what each non-Off tier enables. |
 | **Commander Intel — Asymmetric** | Yes / No | No | When Yes (and mode != Off) the Layer 5 asymmetric loop starts and the asymmetric overlay can render. When No, `ALIVE_COP_LAYER_ASYMMETRIC` is forced false so clients gate it out. |
-| **COP Anchor Distance** | 100 / 200 / 500 / 1000 / 3000 m | 1000 m | Radius around each player within which COP intel renders on the map. Higher values with many objectives or high unit counts may reduce client frame rate with the map open. |
+| **COP Command View** | Yes / No | No | When enabled, players start with map-wide coverage. Players with C2ISTAR access can toggle their view locally. |
+| **COP Anchor Distance** | Metres, minimum 100 | 1000 m | Limits the markers drawn around the player when their Command View is off. |
+| **COP Display Sides** | Side list | Empty | An empty list shows each player's own side. An explicit list shows the selected sides to everyone. |
 
 ### Commander Intel Mode tiers
 
@@ -70,9 +72,19 @@ non-Off tier in Eden.
 | # | Layer | Source | Update | Visibility |
 |---|---|---|---|---|
 | 2 | Enemy intel | OPCOM `knownentities` | 30 s | Player's side only |
-| 3 | BFT (friendly tracking) | `ALIVE_fnc_getNearProfiles` spatial query | 30 s | Player's side only |
+| 3 | BFT (friendly tracking) | Side profile index in Command View, nearby profiles otherwise | COP update interval | COP Display Sides |
 | 4 | OPCOM objectives | OPCOM `objectives` array | 60 s | Player's side only |
 | 5 | Asymmetric intel | Asymmetric OPCOM | 60 s | All sides (radio chatter) |
+
+With **COP Command View** enabled in Eden, the server includes all active and
+virtual AI group profiles for each displayed side. An explicitly selected side
+needs no players on it. Switching Command View off locally restores the player's
+anchor distance without changing the shared feed.
+
+With Command View disabled in Eden, the server searches within 8 km by default
+around one friendly player per occupied 5 km grid cell. Both modes exclude
+player groups and combine groups in the same 300 m grid cell into one marker
+by default.
 
 ---
 
@@ -119,9 +131,16 @@ ALiVE_COP_AsymInfraData                        insurgent infrastructure
 fnc_COPClient.sqf attaches Draw EH on map (event-driven via Map mission EH)
         |
         v
-ALIVE_fnc_COPDrawAll applies anchor-distance + viewport gates, then
-dispatches to per-feature render functions in layer order.
+ALIVE_fnc_COPDrawAll uses cached map bounds for all layers and applies
+the player's anchor distance only outside Command View.
 ```
+
+The map tracks one live corner each frame. It refreshes the bounds when
+the view moves by one eighth of its width or height from the last refresh.
+The bounds include that much extra space on each edge, so a short pan
+can reveal markers immediately. Zooming or resizing the view updates the
+dimensions and bounds immediately. The Command View label follows the
+live corner throughout a pan.
 
 ---
 
@@ -262,10 +281,10 @@ asymmetric OPCOM):
 
 | Path | Budget | Typical | Notes |
 |---|---|---|---|
-| Loop A cycle (enemies + BFT) | < 50 ms p99 | ~20-30 ms | Spatial-grid player filter + spatial-bucket BFT anchors keep this well under budget |
+| Loop A cycle (enemies + BFT) | < 50 ms p99 | ~20-30 ms | Local coverage uses player anchors. Command View reads each displayed side's profile index. |
 | Loop B cycle (objectives) | < 20 ms | ~5-8 ms | Per-state cap (10 atk / 10 def / 5 rcn / 5 rsv per side) keeps output bounded |
 | Asym loop cycle | < 15 ms | ~2-5 ms | `_anyInfraEnabled` short-circuit means infra reads only happen when any toggle is on |
-| Client Draw EH (map open) | < 1 ms/frame | ~0.3-0.7 ms | Cached viewport bounds + inlined proximity/viewport gates + zoom-aware detail drop |
+| Client Draw EH (map open) | < 1 ms/frame | ~0.3-0.7 ms | All layers share padded viewport bounds that refresh on zoom, resize or a pan of one eighth of the view. |
 | Client Draw EH (map closed) | 0 ms | 0 ms | EH only fires when map is visible |
 | Network per cycle | variable | ~0-2 KB | Hash-diff skips unchanged broadcasts; typical cycles broadcast nothing |
 
@@ -275,8 +294,8 @@ If a client reports low FPS with the map open, the first tunables to lower:
 
 1. `ALIVE_COP_FEAT_TRAIL = false` — stops drawing movement trails (saves 1-3 lines per enemy cluster per frame)
 2. `ALIVE_COP_FEAT_COMPOSITION = false` — stops the "MIXED" composition label
-3. `ALIVE_COP_BFT_SEARCH_RADIUS` from 8000 m down to 2000-5000 m (server-side; reduces profile queries)
-4. `ALIVE_COP_ANCHOR_DISTANCE` — shorter Eden attribute value cuts the per-frame marker count
+3. Lower `ALIVE_COP_BFT_SEARCH_RADIUS` to reduce the server search area when Command View is disabled in Eden.
+4. Lower `ALIVE_COP_ANCHOR_DISTANCE` to draw fewer markers when the player's Command View is off.
 5. `ALIVE_COP_CLUSTER_RADIUS` up from 200 m — more aggressive clustering = fewer markers
 6. `ALIVE_COP_TRAIL_LENGTH` from 3 down to 1-2 — shorter trails
 7. `ALIVE_COP_LAYER_ASYMMETRIC = false` if you don't need it — kills Layer 5 entirely

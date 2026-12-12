@@ -5,11 +5,12 @@ SCRIPT(COPHelpers);
 Function: ALIVE_fnc_COPHelpers
 
 Description:
-    Declares 19 pure helper globals used across COP server, client, and
+    Declares helper globals used across COP server, client, and
     render code. Running this function seeds the following globals on
     missionNamespace:
 
       ALIVE_fnc_COPGetSideKey         — side enum → "WEST"/"EAST"/"GUER"
+      ALIVE_fnc_COPDisplaySides       — configured feeds, empty for each player's own side
       ALIVE_fnc_COPGetSideFromKey     — inverse
       ALIVE_fnc_COPGetSideColor       — side key → RGBA
       ALIVE_fnc_COPGetIconPath        — side key + type → NATO marker texture path
@@ -63,6 +64,13 @@ ALIVE_fnc_COPGetSideKey = {
         case independent: { "GUER" };
         default           { "UNKNOWN" };
     };
+};
+
+// Server and clients must agree on which feeds an explicit side list selects.
+ALIVE_fnc_COPDisplaySides = {
+    private _csv = missionNamespace getVariable ["ALIVE_COP_DISPLAY_SIDES_CSV", ""];
+    private _sides = (_csv call ALiVE_fnc_stringListToArray) apply { toUpper _x };
+    _sides select { _x in ["WEST", "EAST", "GUER", "CIV"] }
 };
 
 ALIVE_fnc_COPGetSideFromKey = {
@@ -561,7 +569,7 @@ ALIVE_fnc_COPDrawLabel = {
 // ============================================================================
 // Lifecycle log
 // ============================================================================
-["COP - Helpers: 20 helpers seeded"] call ALiVE_fnc_dump;
+["COP - Helpers: 21 helpers seeded"] call ALiVE_fnc_dump;
 
 private _result = true;
 TRACE_1("COPHelpers - output",_result);

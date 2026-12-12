@@ -76,16 +76,7 @@ ALIVE_COP_intelVar_obj   = format ["ALiVE_COP_ObjectivesData_%1", ALIVE_COP_play
 // a list of side keys and pre-build the per-side var-name lists the Draw
 // EH iterates and concatenates — same one-format-per-init optimisation as
 // the single-side vars above, but extended for the multi-side case.
-private _displaySidesCsv = missionNamespace getVariable ["ALIVE_COP_DISPLAY_SIDES_CSV", ""];
-private _displaySides = if (_displaySidesCsv != "") then {
-    private _parsed = _displaySidesCsv call ALiVE_fnc_stringListToArray;
-    _parsed = _parsed apply { toUpper _x };
-    _parsed select { _x in ["WEST", "EAST", "GUER", "CIV"] }
-} else {
-    [ALIVE_COP_playerSideKey]
-};
-// Final defence: if parsing somehow produced an empty list, fall back to
-// the player's own side so the COP overlay always renders something.
+private _displaySides = call ALIVE_fnc_COPDisplaySides;
 if (count _displaySides == 0) then { _displaySides = [ALIVE_COP_playerSideKey] };
 
 ALIVE_COP_displaySideKeys = _displaySides;

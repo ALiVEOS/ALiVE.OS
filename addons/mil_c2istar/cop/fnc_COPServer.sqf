@@ -369,83 +369,61 @@ ALIVE_fnc_COPClusterEnemy = {
 
 // ----------------------------------------------------------------------------
 // ALIVE_fnc_COPBuildBFT — friendly-force tracking for one side
-// Anchors = players only (no mission-specific FOB/hub sources per port principles).
-// Deduplicates anchors within 2 km of each other to avoid redundant spatial
-// queries when players are clustered.
+// Command View uses the entire side index. The per-player toggle only affects
+// drawing, so a player can switch views without waiting for another broadcast.
 // ----------------------------------------------------------------------------
 ALIVE_fnc_COPBuildBFT = {
     params [["_sideKey", "", [""]]];
 
-    // ALiVE's getNearProfiles side filter is a FLAT string ("WEST"/"EAST"/
-    // "GUER"/"CIV"). Wrapping in an extra array silently returns zero.
-    private _sideStr = _sideKey;
-
-    // Grid-bucket anchor selection: one anchor per 5 km cell. Replaces the
-    // prior O(anchors²) 2 km dedup loop with an O(players) hash-bucket pass.
-    // At 40 players clustered in 3-5 AOs this reduces the subsequent
-    // getNearProfiles call count from ~15-20 down to ~3-8, proportional to
-    // distinct AOs rather than raw player count.
-    private _anchorBucketSize = 5000;
-    private _anchorBuckets = createHashMap;
-    {
-        if (([side group _x] call ALIVE_fnc_COPGetSideKey) == _sideKey) then {
-            private _pos = getPos _x;
-            private _abx = floor ((_pos select 0) / _anchorBucketSize);
-            private _aby = floor ((_pos select 1) / _anchorBucketSize);
-            private _akey = format ["%1_%2", _abx, _aby];
-            if (!(_akey in _anchorBuckets)) then {
-                // First player seen in this cell becomes the query anchor.
-                _anchorBuckets set [_akey, _pos];
+    private _commandView = missionNamespace getVariable ["ALIVE_COP_CommandViewEnabled", false];
+    private _profiles = [];
+    if (_commandView) then {
+        // The side hash contains both spawned and virtual profiles. Take a
+        // shallow snapshot of its values before the scheduled loop below.
+        private _bySide = [ALiVE_ProfileHandler, "getProfilesBySideFull", _sideKey] call ALiVE_fnc_ProfileHandler;
+        if (!isNil "_bySide") then { _profiles append (_bySide param [2, []]) };
+    } else {
+        // Local coverage uses the first friendly player in each 5 km cell.
+        private _anchorBuckets = createHashMap;
+        {
+            if (([side group _x] call ALIVE_fnc_COPGetSideKey) == _sideKey) then {
+                private _pos = getPos _x;
+                private _key = format ["%1_%2", floor ((_pos select 0) / 5000), floor ((_pos select 1) / 5000)];
+                if !(_key in _anchorBuckets) then { _anchorBuckets set [_key, _pos] };
             };
+        } forEach allPlayers;
+
+        private _anchors = values _anchorBuckets;
+        {
+            _profiles append ([_x, ALIVE_COP_BFT_SEARCH_RADIUS, [_sideKey, "entity"]] call ALIVE_fnc_getNearProfiles);
+        } forEach _anchors;
+        if (_anchors isNotEqualTo [] && {_profiles isEqualTo []}) then {
+            ["info", "server", "[BFT %1] 0 profiles at r=%2m | anchors=%3", [_sideKey, ALIVE_COP_BFT_SEARCH_RADIUS, _anchors]] call ALIVE_fnc_COPLog;
         };
-    } forEach allPlayers;
-
-    private _anchors = values _anchorBuckets;
-
-    if (count _anchors == 0) exitWith {
-        ["debug", "server", "[BFT %1] no player anchors — skipping", [_sideKey]] call ALIVE_fnc_COPLog;
-        []
     };
 
-    // Spatial query around each anchor.
-    private _searchRadius = ALIVE_COP_BFT_SEARCH_RADIUS;
     private _seen = createHashMap;
     private _positions = [];
-    private _rawProfileCount = 0;
-
     {
-        private _anchor = _x;
-        private _nearProfiles = [_anchor, _searchRadius, [_sideStr, "entity"]] call ALIVE_fnc_getNearProfiles;
-        _rawProfileCount = _rawProfileCount + count _nearProfiles;
-        {
-            private _profile = _x;
-            // A player's own group is the game's to show on its map: drawn here as well, its
-            // symbol and type label sat on top of the player's name. This layer is for AI forces.
-            if ([_profile, "isPlayer", false] call ALiVE_fnc_hashGet) then { continue };
-            // Dedup by profileID across overlapping anchor queries.
-            private _profileID = "";
-            if (count _profile >= 3) then {
-                private _data = _profile select 2;
-                if (count _data >= 5) then { _profileID = _data select 4; };
-            };
-            if (_profileID != "" && {!(_profileID in _seen)}) then {
-                _seen set [_profileID, true];
+        // The side index also holds vehicles. A group may have changed
+        // sides or been destroyed since the snapshot was taken.
+        private _data = _x param [2, []];
+        if ((_data param [5, ""]) isNotEqualTo "entity") then { continue };
+        if ((_data param [3, ""]) isNotEqualTo _sideKey) then { continue };
+        private _pos = _data param [2, []];
+        if !(_pos isEqualTypeParams [0, 0]) then { continue };
+        if ([_x, "isPlayer", false] call ALiVE_fnc_hashGet) then { continue };
 
-                private _pos = [0, 0, 0];
-                private _faction = "";
-                if (count _profile >= 3) then {
-                    private _data = _profile select 2;
-                    if (count _data >= 3)  then { _pos     = _data select 2; };
-                    if (count _data >= 30) then { _faction = _data select 29; };
-                };
-                private _type = [_profile] call ALIVE_fnc_COPTypeFromProfile;
-                private _factionCode = [_faction] call ALIVE_fnc_COPFactionShortCode;
-                // One per group, as for enemy contacts.
-                private _count = 1;
-                _positions pushBack [_pos, _type, _count, _factionCode];
-            };
-        } forEach _nearProfiles;
-    } forEach _anchors;
+        // Overlapping local searches can return the same group more than once.
+        private _profileID = _data param [4, ""];
+        if !(_profileID isEqualType "" && {_profileID != ""}) then { continue };
+        if (_profileID in _seen) then { continue };
+        _seen set [_profileID, true];
+
+        private _type = [_x] call ALIVE_fnc_COPTypeFromProfile;
+        private _factionCode = [_data param [29, ""]] call ALIVE_fnc_COPFactionShortCode;
+        _positions pushBack [_pos, _type, 1, _factionCode];
+    } forEach _profiles;
 
     // Cluster.
     private _clusters = [_positions, ALIVE_COP_BFT_CLUSTER_RADIUS] call ALIVE_fnc_COPClusterByGrid;
@@ -477,19 +455,7 @@ ALIVE_fnc_COPBuildBFT = {
         _result pushBack [_center, _sideKey, _dominant, _totalCount, _sizeInd, _factionCode];
     } forEach _clusters;
 
-    // Zero profiles despite anchors → info-level (not warning) so it surfaces
-    // in normal RPT without flooding. Anchor positions included for diagnosis
-    // (rounded to integer to keep the line readable) — lets the operator verify
-    // whether the search happened where they expected, e.g. when allPlayers
-    // reports players but their positions are off-map / at spawn lobby / etc.
-    private _anchorSummary = _anchors apply {
-        format ["[%1,%2]", round (_x select 0), round (_x select 1)]
-    };
-    if (count _anchors > 0 && _rawProfileCount == 0) then {
-        ["info", "server", "[BFT %1] 0 profiles from %2 anchor(s) at r=%3m | anchors=%4", [_sideKey, count _anchors, _searchRadius, _anchorSummary]] call ALIVE_fnc_COPLog;
-    } else {
-        ["debug", "server", "[BFT %1] anchors=%2 rawProfiles=%3 deduped=%4 clusters=%5 | anchors=%6", [_sideKey, count _anchors, _rawProfileCount, count _positions, count _result, _anchorSummary]] call ALIVE_fnc_COPLog;
-    };
+    ["debug", "server", "[BFT %1] commandView=%2 profiles=%3 groups=%4 clusters=%5", [_sideKey, _commandView, count _profiles, count _positions, count _result]] call ALIVE_fnc_COPLog;
 
     _result
 };
@@ -536,6 +502,7 @@ ALIVE_fnc_COPDeriveActivity = {
 [] spawn {
     ["info", "server", "Loop A starting (interval: %1s)", [ALIVE_COP_INTERVAL_FAST]] call ALIVE_fnc_COPLog;
 
+    private _displaySides = call ALIVE_fnc_COPDisplaySides;
     private _cycleCount = 0;
 
     while {ALIVE_COP_SERVER_RUNNING} do {
@@ -659,12 +626,24 @@ ALIVE_fnc_COPDeriveActivity = {
 
         sleep 0.01;
 
-        // Build BFT per side.
-        private _bftWEST = if (ALIVE_COP_LAYER_BFT) then { ["WEST"] call ALIVE_fnc_COPBuildBFT } else { [] };
+        // Only publish full-map tracks for requested sides. An explicit feed
+        // works even without a player on that side. In own-side mode, match
+        // the client side resolution in fnc_C2ISTAR, including civilian slots.
+        private _bftSides = call {
+            if (!ALIVE_COP_LAYER_BFT) exitWith { [] };
+            if !(missionNamespace getVariable ["ALIVE_COP_CommandViewEnabled", false]) exitWith { ["WEST", "EAST", "GUER"] };
+            if (_displaySides isNotEqualTo []) exitWith { _displaySides };
+            allPlayers apply {
+                private _side = side group _x;
+                if (_side == civilian) then { _side = (faction _x) call ALiVE_fnc_factionSide };
+                [_side] call ALIVE_fnc_COPGetSideKey
+            }
+        };
+        private _bftWEST = if ("WEST" in _bftSides) then { ["WEST"] call ALIVE_fnc_COPBuildBFT } else { [] };
         sleep 0.01;
-        private _bftEAST = if (ALIVE_COP_LAYER_BFT) then { ["EAST"] call ALIVE_fnc_COPBuildBFT } else { [] };
+        private _bftEAST = if ("EAST" in _bftSides) then { ["EAST"] call ALIVE_fnc_COPBuildBFT } else { [] };
         sleep 0.01;
-        private _bftGUER = if (ALIVE_COP_LAYER_BFT) then { ["GUER"] call ALIVE_fnc_COPBuildBFT } else { [] };
+        private _bftGUER = if ("GUER" in _bftSides) then { ["GUER"] call ALIVE_fnc_COPBuildBFT } else { [] };
 
         private _tBftDone = diag_tickTime;
         ["debug", "perf", "[Cycle %1] BFT build: %2ms (W=%3 E=%4 G=%5)", [_cycleCount, round ((_tBftDone - _tActivityDone) * 1000), count _bftWEST, count _bftEAST, count _bftGUER]] call ALIVE_fnc_COPLog;

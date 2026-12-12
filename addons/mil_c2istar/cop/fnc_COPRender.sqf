@@ -26,10 +26,9 @@ Description:
     Features:
     - Every function checks its config flag first and early-exits if disabled.
     - COPDrawAll applies two layered gates per marker:
-        1. Anchor-distance proximity (ALIVE_COP_ANCHOR_DISTANCE metres of
-           viewing player) — controlled by the Eden attribute.
-        2. View-bounds culling — skip markers outside the visible map area.
-      Both are resolved once per frame, not per marker.
+        1. Outside Command View, distance from the viewing player
+           (ALIVE_COP_ANCHOR_DISTANCE metres).
+        2. View-bounds culling against a padded rectangle that follows the map.
     - Zoom-aware detail: labels, axis arrows, size indicators, and composition
       tags drop off progressively as the player zooms out.
 
@@ -659,17 +658,17 @@ ALIVE_fnc_COPDrawAsymInfra = {
 // TOP-LEVEL DISPATCHER — called from the map Draw EH each frame
 //
 // Applies two layered gates per marker:
-//   1. Anchor-distance proximity (Eden-configurable 100/200/500/1000/3000 m).
-//   2. View-bounds culling (current map viewport + buffer).
+//   1. Anchor-distance proximity unless Command View is on.
+//   2. View-bounds culling (cached viewport + pan margin).
 //
 // Perf notes:
-//   * Viewport bounds are cached between frames and only recomputed when
-//     ctrlMapScale changes. Panning produces a 1-frame stale viewport which
-//     is imperceptible at 60 fps.
 //   * Both gates are inlined into each layer's forEach (no closure stack
 //     frame allocation per marker). At 100+ markers per frame this removes
 //     ~140 call-frames that the prior `_passGate` helper created.
 // ============================================================================
+// One viewport for the main map. The first draw always measures its dimensions.
+ALIVE_COP_render_view = createHashMapFromArray [["zoom", -1]];
+
 ALIVE_fnc_COPDrawAll = {
     params ["_mapCtrl"];
 
@@ -704,26 +703,55 @@ ALIVE_fnc_COPDrawAll = {
     private _bypassAnchor = (missionNamespace getVariable ["ALIVE_COP_CommandViewEnabled", false])
                          && {missionNamespace getVariable ["ALIVE_COP_CommandViewOn", false]};
 
-    // Zoom level (0.05 = max zoom in, 1.0 = max zoom out).
+    // One live corner tracks the pan and keeps the HUD fixed on screen.
+    // At a given zoom, panning translates the map without resizing it.
     private _zoom = ctrlMapScale _mapCtrl;
-
-    // Viewport bounds cache — only recompute when zoom changes.
-    private _lastZoom = missionNamespace getVariable ["ALIVE_COP_render_lastZoom", -1];
-    if (_zoom != _lastZoom || {isNil "ALIVE_COP_render_viewMinX"}) then {
-        ALIVE_COP_render_lastZoom = _zoom;
-        private _topLeft     = _mapCtrl ctrlMapScreenToWorld [safezoneX, safezoneY];
+    private _topLeft = _mapCtrl ctrlMapScreenToWorld [safezoneX, safezoneY];
+    private _left = _topLeft select 0;
+    private _top = _topLeft select 1;
+    private _view = ALIVE_COP_render_view;
+    private _resized = _zoom != (_view get "zoom")
+        || {safezoneW != (_view get "screenW")}
+        || {safezoneH != (_view get "screenH")};
+    if (_resized) then {
         private _bottomRight = _mapCtrl ctrlMapScreenToWorld [safezoneX + safezoneW, safezoneY + safezoneH];
-        ALIVE_COP_render_viewMinX = _topLeft select 0;
-        ALIVE_COP_render_viewMaxX = _bottomRight select 0;
-        ALIVE_COP_render_viewMinY = _bottomRight select 1;
-        ALIVE_COP_render_viewMaxY = _topLeft select 1;
+        private _width = (_bottomRight select 0) - _left;
+        private _height = _top - (_bottomRight select 1);
+        _view set ["zoom", _zoom];
+        _view set ["screenW", safezoneW];
+        _view set ["screenH", safezoneH];
+        _view set ["width", _width];
+        _view set ["height", _height];
+        _view set ["panX", _width * 0.125];
+        _view set ["panY", _height * 0.125];
+
+        // World height of one line of stacked objective labels.
+        ALIVE_COP_render_labelLineWorld = (_height / safezoneH) * (ALIVE_COP_TEXT_TIERS get "primary") * 1.3;
     };
 
-    // Pull into locals for the hot loops (faster than repeated missionNamespace reads).
-    private _viewMinX = ALIVE_COP_render_viewMinX;
-    private _viewMaxX = ALIVE_COP_render_viewMaxX;
-    private _viewMinY = ALIVE_COP_render_viewMinY;
-    private _viewMaxY = ALIVE_COP_render_viewMaxY;
+    // Accumulate movement from the last rebuild. Include a full step on
+    // every edge so even a diagonal pan cannot expose an untested strip.
+    private _panX = _view get "panX";
+    private _panY = _view get "panY";
+    if (_resized || {abs (_left - (_view get "left")) >= _panX}
+                 || {abs (_top - (_view get "top")) >= _panY}) then {
+        _view set ["left", _left];
+        _view set ["top", _top];
+        private _right = _left + (_view get "width");
+        private _bottom = _top - (_view get "height");
+        // Point markers already had 200 m of padding. Reuse that margin
+        // where it covers a whole pan step instead of adding both margins.
+        private _padX = 200 max _panX;
+        private _padY = 200 max _panY;
+        _view set ["bounds", [
+            _left - _panX, _right + _panX, _bottom - _panY, _top + _panY,
+            _left - _padX, _right + _padX, _bottom - _padY, _top + _padY
+        ]];
+    };
+    (_view get "bounds") params [
+        "_viewMinX", "_viewMaxX", "_viewMinY", "_viewMaxY",
+        "_pointMinX", "_pointMaxX", "_pointMinY", "_pointMaxY"
+    ];
 
     // PublicVariable channel names — list pre-built at client init from the
     // copDisplaySides Eden attribute (CSV of side keys). For the default
@@ -764,15 +792,6 @@ ALIVE_fnc_COPDrawAll = {
     ALIVE_COP_render_showArrows      = _zoom <= ALIVE_COP_ZOOM_ARROW_MAX;
     ALIVE_COP_render_showBftDetail   = _zoom <= ALIVE_COP_ZOOM_BFT_MAX;
     ALIVE_COP_render_showIntelDetail = _zoom <= ALIVE_COP_ZOOM_INTEL_DETAIL;
-
-    // World-Y distance of one label line, derived from screen space so it holds
-    // at any zoom. Used to stack the labels of coincident objectives (a
-    // contested objective tracked by several displayed sides) instead of
-    // overprinting them.
-    ALIVE_COP_render_labelLineWorld = (
-        ((_mapCtrl ctrlMapScreenToWorld [0.5, 0.5]) select 1)
-        - ((_mapCtrl ctrlMapScreenToWorld [0.5, 0.5 + ((ALIVE_COP_TEXT_TIERS get "primary") * 1.3)]) select 1)
-    ) max 0;
 
     // ----- Layer 5 (back): civilian sentiment heat map -----
     if (ALIVE_COP_LAYER_ASYMMETRIC && ALIVE_COP_ASYM_SHOW_HOSTILITY) then {
@@ -852,8 +871,8 @@ ALIVE_fnc_COPDrawAll = {
             if (_bypassAnchor || {(_entryPos distance2D _anchor) <= _anchorDist}) then {
                 private _ex = _entryPos select 0;
                 private _ey = _entryPos select 1;
-                if (_ex >= (_viewMinX - 200) && {_ex <= (_viewMaxX + 200)}
-                    && {_ey >= (_viewMinY - 200) && {_ey <= (_viewMaxY + 200)}}) then {
+                if (_ex >= _pointMinX && {_ex <= _pointMaxX}
+                    && {_ey >= _pointMinY && {_ey <= _pointMaxY}}) then {
                     [_mapCtrl, _x] call ALIVE_fnc_COPDrawAsymInfra;
                 };
             };
@@ -867,8 +886,8 @@ ALIVE_fnc_COPDrawAll = {
             if (_bypassAnchor || {(_entryPos distance2D _anchor) <= _anchorDist}) then {
                 private _ex = _entryPos select 0;
                 private _ey = _entryPos select 1;
-                if (_ex >= (_viewMinX - 200) && {_ex <= (_viewMaxX + 200)}
-                    && {_ey >= (_viewMinY - 200) && {_ey <= (_viewMaxY + 200)}}) then {
+                if (_ex >= _pointMinX && {_ex <= _pointMaxX}
+                    && {_ey >= _pointMinY && {_ey <= _pointMaxY}}) then {
                     // _sideKey now lives inside _x (entry index 1) — see
                     // COPBuildBFT's cluster reduce. Renderer pulls it from
                     // the entry so multi-side display configurations color-
@@ -898,8 +917,8 @@ ALIVE_fnc_COPDrawAll = {
                 if (_bypassAnchor || {(_entryPos distance2D _anchor) <= _anchorDist}) then {
                     private _ex = _entryPos select 0;
                     private _ey = _entryPos select 1;
-                    if (_ex >= (_viewMinX - 200) && {_ex <= (_viewMaxX + 200)}
-                        && {_ey >= (_viewMinY - 200) && {_ey <= (_viewMaxY + 200)}}) then {
+                    if (_ex >= _pointMinX && {_ex <= _pointMaxX}
+                        && {_ey >= _pointMinY && {_ey <= _pointMaxY}}) then {
                         [_mapCtrl, _x] call ALIVE_fnc_COPDrawEnemyMarker;
                     };
                 };
@@ -908,35 +927,12 @@ ALIVE_fnc_COPDrawAll = {
     };
 
     // ----- Command View HUD indicator -----
-    // Rendered last so it sits above any markers that would otherwise sit
-    // under the bottom-left corner of the map. Anchored against the
-    // viewport corners already cached above — those represent the
-    // genuinely VISIBLE world rect. The map control's own ctrlPosition
-    // is a much larger draggable surface; using it puts the HUD off-screen.
-    // Position passed as an explicit 3D triple to match every other
-    // drawIcon caller in this file.
+    // The HUD follows the live corner even between bounds refreshes.
     if (_bypassAnchor) then {
-        // Anchor near the viewport's bottom-left corner so the HUD tracks
-        // the visible area at any zoom or pan. Cannot use the cached
-        // _viewMin/Max above — that cache refreshes only on zoom change,
-        // so the HUD would freeze in world-space when the player pans.
-        // Recompute fresh per frame from the current screen-to-world
-        // transform; two extra ctrlMapScreenToWorld calls are negligible.
-        // Clamps:
-        //   - `max 0` keeps the anchor inside the playable world bounds
-        //     when the viewport extends into the negative-coord gray
-        //     border (drawIcon won't render at off-world positions —
-        //     confirmed via earlier RPT diag).
-        //   - `min worldSize` is the symmetric ceiling for eastern /
-        //     northern over-extent.
-        private _liveTL = _mapCtrl ctrlMapScreenToWorld [safezoneX, safezoneY];
-        private _liveBR = _mapCtrl ctrlMapScreenToWorld [safezoneX + safezoneW, safezoneY + safezoneH];
-        private _liveMinX = _liveTL select 0;
-        private _liveMaxX = _liveBR select 0;
-        private _liveMinY = _liveBR select 1;
+        // Inset 5% from the bottom left and keep the label on the terrain.
         private _worldSize = worldSize;
-        private _hudX = ((_liveMinX + ((_liveMaxX - _liveMinX) * 0.05)) max 0) min _worldSize;
-        private _hudY = ((_liveMinY + (((_liveTL select 1) - _liveMinY) * 0.05)) max 0) min _worldSize;
+        private _hudX = ((_left + (_view get "width") * 0.05) max 0) min _worldSize;
+        private _hudY = ((_top - (_view get "height") * 0.95) max 0) min _worldSize;
         private _hudPos = [_hudX, _hudY, 0];
 
         // Use a transparent procedural texture with non-zero icon
