@@ -475,6 +475,15 @@ switch(_operation) do {
             _intelByObjectiveID set [[_opcomID, _objectiveID], _existingObjectiveIntel];
         };
 
+        // One blocking line per objective: a new recon or capture order replaces the one drawn before it. Each order
+        // used to add its own band and arrow and the earlier ones stayed (they never fade), so an objective ordered
+        // again and again showed a fan of arrows at shifting angles, and a recon's arrow outlived its capture
+        private _earlier = (["recon", "capture"] apply { _existingObjectiveIntel getOrDefault [_x, -1] }) select { _x isNotEqualTo -1 };
+        if (_earlier isNotEqualTo []) then {
+            [_logic,"removeIntelReports", _earlier] call MAINCLASS;
+            { _existingObjectiveIntel deleteAt _x } forEach ["recon", "capture"];
+        };
+
         private _reportID = [_logic,"storeIntelReport", _tacomOrderIntel] call MAINCLASS;
         _existingObjectiveIntel set [_operation, _reportID];
     };
@@ -721,7 +730,7 @@ switch(_operation) do {
                 if (isnil "_objectivePosition") then {
                     systemchat format ["Objective Position is null"];
                 };
-                private _dirToAttackers = _objectivePosition getdir _profilePositionsMidpoint;
+                private _dirToAttackers = [_logic,"blockingLineSide", [_objectivePosition, _objectiveSize, _profilePositionsMidpoint]] call MAINCLASS;
                 private _dirToObjective = _dirToAttackers - 180;
 
                 private _lineCenter = _objectivePosition getpos [350, _dirToAttackers];
@@ -782,7 +791,7 @@ switch(_operation) do {
                 // line, as the middle of no positions divides by zero and leaves the markers nowhere (TheBigDog90, 20 Oct)
                 if (_profilePositions isEqualTo []) exitWith { _report set ["markers", []]; };
                 private _profilePositionsMidpoint = _profilePositions call ALiVE_fnc_findMidpoint;
-                private _dirToAttackers = _objectivePosition getdir _profilePositionsMidpoint;
+                private _dirToAttackers = [_logic,"blockingLineSide", [_objectivePosition, _objectiveSize, _profilePositionsMidpoint]] call MAINCLASS;
                 private _dirToObjective = _dirToAttackers - 180;
 
                 private _lineCenter = _objectivePosition getpos [350, _dirToAttackers];
@@ -853,6 +862,23 @@ switch(_operation) do {
         private _reportMarkers = _report getOrDefault ["markers", []];
         if (_reportMarkers isEqualTo []) exitWith {};
         [nil,"deleteMarkersLocally", _reportMarkers] remoteExecCall ["ALiVE_fnc_G2", _playersToSendMarkerTo];
+    };
+
+    // The side a blocking line is drawn on: toward the nearest objective the commander holds, its own ground, so the
+    // arrow comes from the ground the front map shades as its own. It was the middle of the groups sent, which points
+    // anywhere once they come from several sides or have reached the objective. With nothing held beyond the
+    // objective itself, the middle of the groups is used, as before
+    case "blockingLineSide": {
+        _args params ["_objectivePosition", ["_objectiveSize", 150], "_groupsMidpoint"];
+        private _opcom = _logic getvariable ["opcom", []];
+        private _byID = [_opcom, "objectivesByID", createHashMap] call ALiVE_fnc_HashGet;
+        private _held = ((([_opcom, "clusteroccupation", []] call ALiVE_fnc_HashGet) param [0, []]) apply { _byID get (_x select 0) }) select { !isNil "_x" } apply { [_x, "center", [0,0,0]] call ALiVE_fnc_HashGet };
+        _held = _held select { (_x distance2D _objectivePosition) > ((_objectiveSize max 100) + 50) };
+        _result = if (_held isEqualTo []) then {
+            _objectivePosition getdir _groupsMidpoint
+        } else {
+            _objectivePosition getdir ([_held, _objectivePosition] call BIS_fnc_nearestPosition)
+        };
     };
 
     case "createPolylinePath": {
