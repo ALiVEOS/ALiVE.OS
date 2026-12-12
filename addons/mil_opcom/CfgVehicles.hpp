@@ -1597,8 +1597,8 @@ class CfgVehicles {
                 author = MODULE_AUTHOR;
                 functionPriority = 185;
                 isGlobal = 1;
-                icon = "x\alive\addons\mil_opcom\icon_mil_opcom.paa";
-                picture = "x\alive\addons\mil_opcom\icon_mil_opcom.paa";
+                icon = "x\alive\addons\mil_opcom\icon_mil_fieldworks.paa";
+                picture = "x\alive\addons\mil_opcom\icon_mil_fieldworks.paa";
                 class Attributes : AttributesBase
                 {
                         class HDR_DIG : ALiVE_ModuleSubTitle { property = "ALiVE_mil_fieldworks_HDR_DIG"; displayName = "WHO CAN DIG"; };
@@ -1684,8 +1684,8 @@ class CfgVehicles {
                 isTriggerActivated = 0;
                 isDisposable = 1;
                 curatorCanAttach = 0;
-                icon = "x\alive\addons\mil_opcom\icon_mil_opcom.paa";
-                picture = "x\alive\addons\mil_opcom\icon_mil_opcom.paa";
+                icon = "x\alive\addons\mil_opcom\icon_mil_fieldworks.paa";
+                picture = "x\alive\addons\mil_opcom\icon_mil_fieldworks.paa";
                 ALiVE_fieldworksOp = "dig";
         };
         class ALiVE_mil_fieldworks_zeusFill : ALiVE_mil_fieldworks_zeusDig
