@@ -1143,6 +1143,202 @@ class CfgVehicles {
                                     class Off  { name = "$STR_ALIVE_C2ISTAR_FRONT_SHOW_OFF";  value = "off"; };
                             };
                     };
+                    // how the front looks (Jman 11 Dec: the mission maker sets it); defaults are mockup B
+                    class frontLineWidth : Edit
+                    {
+                            property = "ALiVE_MIL_C2ISTAR_frontLineWidth";
+                            displayName = "$STR_ALIVE_C2ISTAR_FRONT_WIDTH";
+                            tooltip = "$STR_ALIVE_C2ISTAR_FRONT_WIDTH_COMMENT";
+                            defaultValue = """4""";
+                            typeName = "NUMBER";
+                            ALiVE_showWhen[] = {{"frontLineShow", "not", "off"}};
+                    };
+                    class frontLineMinWidth : Edit
+                    {
+                            property = "ALiVE_MIL_C2ISTAR_frontLineMinWidth";
+                            displayName = "$STR_ALIVE_C2ISTAR_FRONT_MIN_WIDTH";
+                            tooltip = "$STR_ALIVE_C2ISTAR_FRONT_MIN_WIDTH_COMMENT";
+                            defaultValue = """30""";
+                            typeName = "NUMBER";
+                            ALiVE_showWhen[] = {{"frontLineShow", "not", "off"}};
+                    };
+                    class frontLineAlpha : Edit
+                    {
+                            property = "ALiVE_MIL_C2ISTAR_frontLineAlpha";
+                            displayName = "$STR_ALIVE_C2ISTAR_FRONT_ALPHA";
+                            tooltip = "$STR_ALIVE_C2ISTAR_FRONT_ALPHA_COMMENT";
+                            defaultValue = """0.5""";
+                            typeName = "NUMBER";
+                            ALiVE_showWhen[] = {{"frontLineShow", "not", "off"}};
+                    };
+                    class frontLineStyle : Combo
+                    {
+                            property = "ALiVE_MIL_C2ISTAR_frontLineStyle";
+                            displayName = "$STR_ALIVE_C2ISTAR_FRONT_LINE_STYLE";
+                            tooltip = "$STR_ALIVE_C2ISTAR_FRONT_LINE_STYLE_COMMENT";
+                            defaultValue = """single""";
+                            class Values
+                            {
+                                    class Single   { name = "$STR_ALIVE_C2ISTAR_FRONT_LINE_SINGLE";   value = "single"; };
+                                    class TwoSided { name = "$STR_ALIVE_C2ISTAR_FRONT_LINE_TWOSIDED"; value = "twosided"; };
+                            };
+                            ALiVE_showWhen[] = {{"frontLineShow", "not", "off"}};
+                    };
+                    class frontOwnAlpha : Edit
+                    {
+                            property = "ALiVE_MIL_C2ISTAR_frontOwnAlpha";
+                            displayName = "$STR_ALIVE_C2ISTAR_FRONT_OWN_ALPHA";
+                            tooltip = "$STR_ALIVE_C2ISTAR_FRONT_OWN_ALPHA_COMMENT";
+                            defaultValue = """0.3""";
+                            typeName = "NUMBER";
+                            ALiVE_showWhen[] = {{"frontLineShow", "not", "off"}};
+                    };
+                    class frontEnemyStyle : Combo
+                    {
+                            property = "ALiVE_MIL_C2ISTAR_frontEnemyStyle";
+                            displayName = "$STR_ALIVE_C2ISTAR_FRONT_ENEMY_STYLE";
+                            tooltip = "$STR_ALIVE_C2ISTAR_FRONT_ENEMY_STYLE_COMMENT";
+                            defaultValue = """hatched""";
+                            class Values
+                            {
+                                    class Hatched { name = "$STR_ALIVE_C2ISTAR_FRONT_ENEMY_HATCHED"; value = "hatched"; };
+                                    class Filled  { name = "$STR_ALIVE_C2ISTAR_FRONT_ENEMY_FILLED";  value = "filled"; };
+                                    class None    { name = "$STR_ALIVE_C2ISTAR_FRONT_ENEMY_NONE";    value = "none"; };
+                            };
+                            ALiVE_showWhen[] = {{"frontLineShow", "not", "off"}};
+                    };
+                    class frontEnemyAlpha : Edit
+                    {
+                            property = "ALiVE_MIL_C2ISTAR_frontEnemyAlpha";
+                            displayName = "$STR_ALIVE_C2ISTAR_FRONT_ENEMY_ALPHA";
+                            tooltip = "$STR_ALIVE_C2ISTAR_FRONT_ENEMY_ALPHA_COMMENT";
+                            defaultValue = """0.5""";
+                            typeName = "NUMBER";
+                            ALiVE_showWhen[] = {{"frontLineShow", "not", "off"}};
+                    };
+                    class frontPrevShow
+                    {
+                            property = "ALiVE_MIL_C2ISTAR_frontPrevShow";
+                            displayName = "$STR_ALIVE_C2ISTAR_FRONT_PREV_SHOW";
+                            tooltip = "$STR_ALIVE_C2ISTAR_FRONT_PREV_SHOW_COMMENT";
+                            control = "Checkbox";
+                            typeName = "BOOL";
+                            expression = "_this setVariable ['frontPrevShow', _value, true];";
+                            defaultValue = "true";
+                            ALiVE_showWhen[] = {{"frontLineShow", "not", "off"}};
+                    };
+                    class frontPrevAlpha : Edit
+                    {
+                            property = "ALiVE_MIL_C2ISTAR_frontPrevAlpha";
+                            displayName = "$STR_ALIVE_C2ISTAR_FRONT_PREV_ALPHA";
+                            tooltip = "$STR_ALIVE_C2ISTAR_FRONT_PREV_ALPHA_COMMENT";
+                            defaultValue = """0.35""";
+                            typeName = "NUMBER";
+                            ALiVE_showWhen[] = {{"frontLineShow", "not", "off"}};
+                    };
+                    class frontArrowsShow
+                    {
+                            property = "ALiVE_MIL_C2ISTAR_frontArrowsShow";
+                            displayName = "$STR_ALIVE_C2ISTAR_FRONT_ARROWS_SHOW";
+                            tooltip = "$STR_ALIVE_C2ISTAR_FRONT_ARROWS_SHOW_COMMENT";
+                            control = "Checkbox";
+                            typeName = "BOOL";
+                            expression = "_this setVariable ['frontArrowsShow', _value, true];";
+                            defaultValue = "true";
+                            ALiVE_showWhen[] = {{"frontLineShow", "not", "off"}};
+                    };
+                    class frontArrowsAlpha : Edit
+                    {
+                            property = "ALiVE_MIL_C2ISTAR_frontArrowsAlpha";
+                            displayName = "$STR_ALIVE_C2ISTAR_FRONT_ARROWS_ALPHA";
+                            tooltip = "$STR_ALIVE_C2ISTAR_FRONT_ARROWS_ALPHA_COMMENT";
+                            defaultValue = """0.6""";
+                            typeName = "NUMBER";
+                            ALiVE_showWhen[] = {{"frontLineShow", "not", "off"}};
+                    };
+                    class frontCellSize : Edit
+                    {
+                            property = "ALiVE_MIL_C2ISTAR_frontCellSize";
+                            displayName = "$STR_ALIVE_C2ISTAR_FRONT_CELL";
+                            tooltip = "$STR_ALIVE_C2ISTAR_FRONT_CELL_COMMENT";
+                            defaultValue = """200""";
+                            typeName = "NUMBER";
+                            ALiVE_showWhen[] = {{"frontLineShow", "not", "off"}};
+                    };
+                    class frontGroupsBend
+                    {
+                            property = "ALiVE_MIL_C2ISTAR_frontGroupsBend";
+                            displayName = "$STR_ALIVE_C2ISTAR_FRONT_GROUPS_BEND";
+                            tooltip = "$STR_ALIVE_C2ISTAR_FRONT_GROUPS_BEND_COMMENT";
+                            control = "Checkbox";
+                            typeName = "BOOL";
+                            expression = "_this setVariable ['frontGroupsBend', _value, true];";
+                            defaultValue = "true";
+                            ALiVE_showWhen[] = {{"frontLineShow", "not", "off"}};
+                    };
+                    class frontMinMen : Edit
+                    {
+                            property = "ALiVE_MIL_C2ISTAR_frontMinMen";
+                            displayName = "$STR_ALIVE_C2ISTAR_FRONT_MIN_MEN";
+                            tooltip = "$STR_ALIVE_C2ISTAR_FRONT_MIN_MEN_COMMENT";
+                            defaultValue = """20""";
+                            typeName = "NUMBER";
+                            ALiVE_showWhen[] = {{"frontLineShow", "not", "off"}};
+                    };
+                    class frontClusterRadius : Edit
+                    {
+                            property = "ALiVE_MIL_C2ISTAR_frontClusterRadius";
+                            displayName = "$STR_ALIVE_C2ISTAR_FRONT_CLUSTER";
+                            tooltip = "$STR_ALIVE_C2ISTAR_FRONT_CLUSTER_COMMENT";
+                            defaultValue = """300""";
+                            typeName = "NUMBER";
+                            ALiVE_showWhen[] = {{"frontLineShow", "not", "off"}};
+                    };
+                    class frontGroupReach : Edit
+                    {
+                            property = "ALiVE_MIL_C2ISTAR_frontGroupReach";
+                            displayName = "$STR_ALIVE_C2ISTAR_FRONT_REACH";
+                            tooltip = "$STR_ALIVE_C2ISTAR_FRONT_REACH_COMMENT";
+                            defaultValue = """1000""";
+                            typeName = "NUMBER";
+                            ALiVE_showWhen[] = {{"frontLineShow", "not", "off"}};
+                    };
+                    class frontArmourWeight : Edit
+                    {
+                            property = "ALiVE_MIL_C2ISTAR_frontArmourWeight";
+                            displayName = "$STR_ALIVE_C2ISTAR_FRONT_ARMOUR";
+                            tooltip = "$STR_ALIVE_C2ISTAR_FRONT_ARMOUR_COMMENT";
+                            defaultValue = """8""";
+                            typeName = "NUMBER";
+                            ALiVE_showWhen[] = {{"frontLineShow", "not", "off"}};
+                    };
+                    class frontGroupForce : Edit
+                    {
+                            property = "ALiVE_MIL_C2ISTAR_frontGroupForce";
+                            displayName = "$STR_ALIVE_C2ISTAR_FRONT_GROUP_FORCE";
+                            tooltip = "$STR_ALIVE_C2ISTAR_FRONT_GROUP_FORCE_COMMENT";
+                            defaultValue = """0.25""";
+                            typeName = "NUMBER";
+                            ALiVE_showWhen[] = {{"frontLineShow", "not", "off"}};
+                    };
+                    class frontInterval : Edit
+                    {
+                            property = "ALiVE_MIL_C2ISTAR_frontInterval";
+                            displayName = "$STR_ALIVE_C2ISTAR_FRONT_INTERVAL";
+                            tooltip = "$STR_ALIVE_C2ISTAR_FRONT_INTERVAL_COMMENT";
+                            defaultValue = """60""";
+                            typeName = "NUMBER";
+                            ALiVE_showWhen[] = {{"frontLineShow", "not", "off"}};
+                    };
+                    class frontMinPocket : Edit
+                    {
+                            property = "ALiVE_MIL_C2ISTAR_frontMinPocket";
+                            displayName = "$STR_ALIVE_C2ISTAR_FRONT_MIN_POCKET";
+                            tooltip = "$STR_ALIVE_C2ISTAR_FRONT_MIN_POCKET_COMMENT";
+                            defaultValue = """4""";
+                            typeName = "NUMBER";
+                            ALiVE_showWhen[] = {{"frontLineShow", "not", "off"}};
+                    };
 
                     // ---- Questioning and informants ----------------------------------
                     class HDR_QUESTIONING : ALiVE_ModuleSubTitle { property = "ALiVE_mil_c2istar_HDR_QUESTIONING"; displayName = "QUESTIONING & INFORMANTS"; };

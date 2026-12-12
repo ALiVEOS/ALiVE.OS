@@ -1391,15 +1391,66 @@ switch(_operation) do {
         // the lines of their own and friendly sides, "all" every side's, "off" none. A logged-in admin sees every
         // side's unless it is off
         ALiVE_c2istar_frontShow = toLower format ["%1", _logic getVariable ["frontLineShow", "side"]];
+        // how the front looks, set by the mission maker (Jman 11 Dec), read once on the server and sent to every
+        // player and War Room as ALiVE_frontStyle: [line width in screen pixels, line minimum width in metres, line
+        // opacity, own ground opacity (0 = no shading), enemy ground "Hatched"/"Filled"/"None", enemy ground opacity,
+        // show the previous line, previous line opacity, show attack arrows, arrow opacity, territory cell in metres,
+        // groups bend the front, group force (a squad of 10 against an objective), update interval in seconds, smallest
+        // pocket in cells, smallest force to bend the front in men, cluster radius in metres, group reach in metres,
+        // armour weight in men per tank].
+        // The drawn width is the larger of the pixels on screen and the metres at the map's zoom
+        if (isServer) then {
+            private _num = {
+                params ["_key", "_def", "_lo", "_hi"];
+                private _v = _logic getVariable [_key, _def];
+                if (_v isEqualType "") then { _v = if (_v == "") then { _def } else { parseNumber _v } };
+                if !(_v isEqualType 0) then { _v = _def };
+                (_v max _lo) min _hi
+            };
+            private _bool = {
+                params ["_key"];
+                private _v = _logic getVariable [_key, true];
+                if (_v isEqualType "") then { _v = (toLower _v) != "false" };
+                _v isEqualTo true
+            };
+            private _enemy = switch (toLower format ["%1", _logic getVariable ["frontEnemyStyle", "hatched"]]) do { case "filled": {"Filled"}; case "none": {"None"}; default {"Hatched"} };
+            ALiVE_frontStyle = [
+                ["frontLineWidth", 4, 1, 20] call _num, ["frontLineMinWidth", 30, 0, 500] call _num, ["frontLineAlpha", 0.5, 0, 1] call _num,
+                ["frontOwnAlpha", 0.3, 0, 1] call _num, _enemy, ["frontEnemyAlpha", 0.5, 0, 1] call _num,
+                ["frontPrevShow"] call _bool, ["frontPrevAlpha", 0.35, 0, 1] call _num,
+                ["frontArrowsShow"] call _bool, ["frontArrowsAlpha", 0.6, 0, 1] call _num,
+                ["frontCellSize", 200, 100, 1000] call _num,
+                ["frontGroupsBend"] call _bool, ["frontGroupForce", 0.25, 0, 1] call _num,
+                ["frontInterval", 60, 15, 600] call _num, round (["frontMinPocket", 4, 0, 100] call _num),
+                round (["frontMinMen", 20, 4, 200] call _num),
+                ["frontClusterRadius", 300, 50, 1000] call _num, ["frontGroupReach", 1000, 200, 3000] call _num, ["frontArmourWeight", 8, 0, 20] call _num,
+                ["single", "twosided"] select ((toLower format ["%1", _logic getVariable ["frontLineStyle", "single"]]) == "twosided")
+            ];
+            publicVariable "ALiVE_frontStyle";
+            // the sector display draws ALiVE's sector grid over the same ground as the front shading (11 Dec)
+            if (ALiVE_c2istar_frontShow != "off" && {(toLower format ["%1", _logic getVariable ["displayMilitarySectors", false]]) == "true"}) then {
+                diag_log "ALiVE C2ISTAR: the front line map and Military Map Sectors are both on and both draw over the same ground, so the map is hard to read. Set Military Map Sectors to off to use the front line map.";
+            };
+            if (ALiVE_c2istar_frontShow != "off" && {(format ["%1", _logic getVariable ["displayTraceGrid", "None"]]) != "None"}) then {
+                diag_log "ALiVE C2ISTAR: the front line map and the T.R.A.C.E. System are both on and both shade the same ground, so the map is hard to read. Set the T.R.A.C.E. System to None to use the front line map.";
+            };
+        };
         if (hasInterface && {ALiVE_c2istar_frontShow != "off"}) then {
             ALiVE_c2istar_fnc_drawFront = {
                 { deleteMarkerLocal _x } forEach (missionNamespace getVariable ["ALiVE_c2istar_frontMarkers", []]);
                 ALiVE_c2istar_frontMarkers = [];
                 ALiVE_c2istar_frontDraw = [];
+                ALiVE_c2istar_frontPrev = [];
+                ALiVE_c2istar_frontArrows = [];
+                ALiVE_c2istar_frontFill = [];
                 private _mine = side group player;
                 private _all = ALiVE_c2istar_frontShow == "all" || {(call BIS_fnc_admin) > 0};
+                (missionNamespace getVariable ["ALiVE_frontStyle", []]) params [["_wPx", 4], ["_wM", 30], ["_lineA", 0.5], ["_ownA", 0.3], ["_enemyStyle", "Hatched"], ["_enemyA", 0.5], ["_prevShow", true], ["_prevA", 0.35], ["_arrowShow", true], ["_arrowA", 0.6]];
                 {
                     _x params ["_id", "_sideText", "_lines"];
+                    // per line, the side across from it at each point (the server turns each line so its own ground is
+                    // on its left)
+                    private _acrs = _x param [6, []];
                     private _side = switch (_sideText) do { case "WEST": {west}; case "EAST": {east}; case "GUER": {resistance}; default {civilian} };
                     if (_all || {_side == _mine} || {[_mine, _side] call BIS_fnc_sideIsFriendly}) then {
                         private _colour = switch (_sideText) do { case "WEST": {"ColorWEST"}; case "EAST": {"ColorEAST"}; case "GUER": {"ColorGUER"}; default {"ColorBlack"} };
@@ -1412,35 +1463,331 @@ switch(_operation) do {
                                 _m setMarkerPolylineLocal _flat;
                                 _m setMarkerColorLocal _colour;
                                 ALiVE_c2istar_frontMarkers pushBack _m;
-                                // the thick band drawn over it on the main map (below)
-                                private _rgba = [_side, false] call BIS_fnc_sideColor;
-                                _rgba set [3, 1];
-                                for "_i" from 0 to (count _x - 2) do { ALiVE_c2istar_frontDraw pushBack [_x select _i, _x select (_i + 1), _rgba] };
+                                // the thick band drawn over it on the main map (below), half see-through so the map,
+                                // objectives and markers show under it (Jman 11 Dec)
+                                private _rgba = +([_side, false] call BIS_fnc_sideColor);
+                                _rgba set [3, _lineA];
+                                // the runs [first point, side] spread back out to one side per point
+                                private _rA = _acrs param [_forEachIndex, []]; private _pA = [];
+                                if (_rA isNotEqualTo []) then {
+                                    private _cx = count _x;
+                                    { _x params ["_s0", "_sd0"]; private _s1 = (_rA param [_forEachIndex + 1, [_cx]]) select 0; for "_q" from _s0 to (_s1 - 1) do { _pA pushBack _sd0 } } forEach _rA;
+                                };
+                                ALiVE_c2istar_frontDraw pushBack [_x, _rgba, _sideText, _pA];
                             };
                         } forEach _lines;
+                        // the line before the last change, pale grey and dashed (60 m dashes, 40 m gaps)
+                        {
+                            for "_i" from 0 to (count _x - 2) do {
+                                private _p0 = _x select _i; private _p1 = _x select (_i + 1);
+                                private _len = _p0 distance2D _p1;
+                                private _dx = ((_p1 select 0) - (_p0 select 0)) / (_len max 0.01); private _dy = ((_p1 select 1) - (_p0 select 1)) / (_len max 0.01);
+                                for "_t" from 0 to _len step 100 do {
+                                    private _e = (_t + 60) min _len;
+                                    ALiVE_c2istar_frontPrev pushBack [[(_p0 select 0) + _dx * _t, (_p0 select 1) + _dy * _t], [(_p0 select 0) + _dx * _e, (_p0 select 1) + _dy * _e], [0.6, 0.6, 0.6, _prevA]];
+                                };
+                            };
+                        } forEach ([[], _x param [5, []]] select _prevShow);
                     };
                 } forEach (missionNamespace getVariable ["ALiVE_frontLines", []]);
+                // the ground each side holds (Jman 11 Dec, mockup B), on this player's map only; each attack under way as
+                // an arrow, the player's own and friendly sides' only (every side's for "all" or an admin)
+                (missionNamespace getVariable ["ALiVE_frontTerritory", []]) params [["_time", 0], ["_cell", 0], ["_runs", []], ["_attacks", []], ["_edgeTris", []]];
+                // whose each whole square is, for the two-sided line to find the side across from a line
+                private _gW = 0; { _gW = _gW max ((_x select 2) + 2) } forEach _runs;
+                private _gOwn = createHashMap;
+                { _x params ["_j", "_a", "_b", "_sd"]; for "_i" from _a to _b do { _gOwn set [_j * _gW + _i, _sd] } } forEach _runs;
+                ALiVE_c2istar_frontGrid = [_cell, _gW, _gOwn];
+                if (_cell > 0) then {
+                    // all the shading drawn the same way, as triangles on the map each frame (Jman 11 Dec: markers beside
+                    // drawn triangles came out in two shades): whole squares two triangles each, the squares the front
+                    // cuts through shaded up to the line. The player's own and friendly ground filled, the enemy's
+                    // hatched (or filled) in its colour
+                    private _style = createHashMap;
+                    private _fnc_style = {
+                        params ["_sd"];
+                        if (_sd in _style) exitWith { _style get _sd };
+                        private _rs = switch (_sd) do { case "WEST": {west}; case "EAST": {east}; case "GUER": {resistance}; default {civilian} };
+                        private _ownG = _rs == _mine || {[_mine, _rs] call BIS_fnc_sideIsFriendly};
+                        private _r = [];
+                        if !((_ownG && {_ownA <= 0}) || {!_ownG && {_enemyStyle == "None" || {_enemyA <= 0}}}) then {
+                            private _mc = switch (_sd) do { case "WEST": {"ColorWEST"}; case "EAST": {"ColorEAST"}; case "GUER": {"ColorGUER"}; default {"ColorBlack"} };
+                            private _rgba = (getArray (configFile >> "CfgMarkerColors" >> _mc >> "color")) apply { if (_x isEqualType "") then { call compile _x } else { _x } };
+                            if (count _rgba < 4) then { _rgba = +([_rs, false] call BIS_fnc_sideColor) };
+                            _rgba set [3, [_enemyA, _ownA] select _ownG];
+                            private _brush = ["FDiagonal", "Solid"] select (_ownG || {_enemyStyle == "Filled"});
+                            private _tex = getText (configFile >> "CfgMarkerBrushes" >> _brush >> "texture");
+                            if (_brush == "Solid" || {_tex == ""}) then { _tex = "#(rgb,1,1,1)color(1,1,1,1)" };
+                            _r = [[], _rgba, _tex];
+                        };
+                        _style set [_sd, _r];
+                        _r
+                    };
+                    // the whole squares covered by as few rectangles as it takes: from each square not yet covered, as
+                    // far along the row as the side goes, then down while every square below is that side's and free
+                    // (AS 11 Dec: stacking only runs with the same columns left about 2,400 rectangles on Altis)
+                    private _W = 0; { _W = _W max ((_x select 2) + 2) } forEach _runs;
+                    private _g = createHashMap;
+                    { _x params ["_j", "_a", "_b", "_sd"]; for "_i" from _a to _b do { _g set [_j * _W + _i, _sd] } } forEach _runs;
+                    private _rects = [];
+                    private _ks = keys _g; _ks sort true;
+                    {
+                        private _k0 = _x;
+                        private _sd = _g getOrDefault [_k0, ""];
+                        if (_sd != "") then {
+                            private _j = floor (_k0 / _W); private _a = _k0 mod _W;
+                            private _b = _a;
+                            while { (_g getOrDefault [_j * _W + _b + 1, ""]) == _sd } do { _b = _b + 1 };
+                            private _j1 = _j;
+                            while {
+                                private _row = (_j1 + 1) * _W; private _ok = true;
+                                for "_i" from _a to _b do { if ((_g getOrDefault [_row + _i, ""]) != _sd) exitWith { _ok = false } };
+                                _ok
+                            } do { _j1 = _j1 + 1 };
+                            for "_jj" from _j to _j1 do { for "_i" from _a to _b do { _g deleteAt (_jj * _W + _i) } };
+                            _rects pushBack [_j, _j1, _a, _b, _sd];
+                        };
+                    } forEach _ks;
+                    {
+                        _x params ["_j", "_j1", "_a", "_b", "_sd"];
+                        private _st = [_sd] call _fnc_style;
+                        if (_st isNotEqualTo []) then {
+                            // the squares lie between cell centres, half a cell on from the cells
+                            private _x0 = (_a + 0.5) * _cell; private _x1 = (_b + 1.5) * _cell; private _y0 = (_j + 0.5) * _cell; private _y1 = (_j1 + 1.5) * _cell;
+                            (_st select 0) append [[_x0, _y0, 0], [_x1, _y0, 0], [_x1, _y1, 0], [_x0, _y0, 0], [_x1, _y1, 0], [_x0, _y1, 0]];
+                        };
+                    } forEach _rects;
+                    {
+                        _x params ["_sd", "_flat"];
+                        private _st = [_sd] call _fnc_style;
+                        if (_st isNotEqualTo []) then {
+                            for "_q" from 0 to (count _flat - 2) step 2 do { (_st select 0) pushBack [_flat select _q, _flat select (_q + 1), 0] };
+                        };
+                    } forEach _edgeTris;
+                    // each side's triangles split into tiles of an eighth of the map, each with its bounds, so a frame
+                    // draws only the tiles in view (AS 11 Dec: 3.7 ms a frame on Altis)
+                    private _tile = worldSize / 8;
+                    {
+                        if (_y isNotEqualTo [] && {(_y select 0) isNotEqualTo []}) then {
+                            _y params ["_pts", "_rgba", "_tex"];
+                            private _tiles = createHashMap;
+                            for "_q" from 0 to (count _pts - 3) step 3 do {
+                                private _tri = _pts select [_q, 3];
+                                private _p = _tri select 0;
+                                private _key = (floor ((_p select 0) / _tile)) * 100 + floor ((_p select 1) / _tile);
+                                private _b = _tiles getOrDefault [_key, [[], 1e9, 1e9, -1e9, -1e9]];
+                                (_b select 0) append _tri;
+                                { _b set [1, (_b select 1) min (_x select 0)]; _b set [2, (_b select 2) min (_x select 1)]; _b set [3, (_b select 3) max (_x select 0)]; _b set [4, (_b select 4) max (_x select 1)] } forEach _tri;
+                                _tiles set [_key, _b];
+                            };
+                            { ALiVE_c2istar_frontFill pushBack [[_y select 0, _rgba, _tex], _y select [1, 4]] } forEach _tiles;
+                        };
+                    } forEach _style;
+                    {
+                        _x params ["_sd", "_from", "_to"];
+                        private _side = switch (_sd) do { case "WEST": {west}; case "EAST": {east}; case "GUER": {resistance}; default {civilian} };
+                        if (_arrowShow && {_all || {_side == _mine} || {[_mine, _side] call BIS_fnc_sideIsFriendly}}) then {
+                            private _rgba = +([_side, false] call BIS_fnc_sideColor);
+                            _rgba set [3, _arrowA];
+                            ALiVE_c2istar_frontArrows pushBack [_from, _to, _rgba];
+                        };
+                    } forEach _attacks;
+                };
+                diag_log format ["ALiVE C2ISTAR front map: %1 line markers, %2 lines, %3 attack arrows, %4 shading triangles", count ALiVE_c2istar_frontMarkers, count ALiVE_c2istar_frontDraw, count ALiVE_c2istar_frontArrows, ALiVE_c2istar_frontFill apply { count (_x select 0 select 0) / 3 }];
             };
             "ALiVE_frontLines" addPublicVariableEventHandler { call ALiVE_c2istar_fnc_drawFront };
+            "ALiVE_frontTerritory" addPublicVariableEventHandler { call ALiVE_c2istar_fnc_drawFront };
+            "ALiVE_frontStyle" addPublicVariableEventHandler { call ALiVE_c2istar_fnc_drawFront };
             // a polyline marker is a hairline at every zoom, as thin as the grid (11 Dec), so the main map also draws each
             // stretch as a solid band at least 4 pixels and 30 m wide, readable zoomed in or out
             [] spawn {
                 waitUntil { sleep 1; !isNull ((findDisplay 12) displayCtrl 51) };
                 ((findDisplay 12) displayCtrl 51) ctrlAddEventHandler ["Draw", {
                     params ["_map"];
+                    private _ft0 = diag_tickTime;
+                    // the part of the world in view
+                    private _cp = ctrlPosition _map;
+                    private _tl = _map ctrlMapScreenToWorld [_cp select 0, _cp select 1];
+                    private _br = _map ctrlMapScreenToWorld [(_cp select 0) + (_cp select 2), (_cp select 1) + (_cp select 3)];
+                    private _vx0 = (_tl select 0) min (_br select 0); private _vx1 = (_tl select 0) max (_br select 0);
+                    private _vy0 = (_tl select 1) min (_br select 1); private _vy1 = (_tl select 1) max (_br select 1);
+                    private _nTri = 0; private _nTile = 0;
+                    {
+                        _x params ["_d", "_bb"];
+                        if ((_bb select 2) >= _vx0 && {(_bb select 0) <= _vx1} && {(_bb select 3) >= _vy0} && {(_bb select 1) <= _vy1}) then {
+                            _map drawTriangle _d; _nTri = _nTri + count (_d select 0) / 3; _nTile = _nTile + 1;
+                        };
+                    } forEach (missionNamespace getVariable ["ALiVE_c2istar_frontFill", []]);
+                    { _map drawLine _x } forEach (missionNamespace getVariable ["ALiVE_c2istar_frontPrev", []]);
                     private _draw = missionNamespace getVariable ["ALiVE_c2istar_frontDraw", []];
                     if (_draw isEqualTo []) exitWith {};
-                    // 4 screen pixels in metres (pixelW is a UI-scaled pixel, six of the screen's at 1080p: 11 Dec)
-                    private _px = (_map ctrlMapScreenToWorld [0.5, 0.5]) distance2D (_map ctrlMapScreenToWorld [0.5 + 4 * safeZoneW / ((getResolution select 0) max 1), 0.5]);
-                    private _w = (_px max 30) / 2;
+                    // the set screen pixels in metres (pixelW is a UI-scaled pixel, six of the screen's at 1080p: 11 Dec),
+                    // never narrower than the set metres
+                    (missionNamespace getVariable ["ALiVE_frontStyle", []]) params [["_wPx", 4], ["_wM", 30]];
+                    private _px = (_map ctrlMapScreenToWorld [0.5, 0.5]) distance2D (_map ctrlMapScreenToWorld [0.5 + _wPx * safeZoneW / ((getResolution select 0) max 1), 0.5]);
+                    private _w = (_px max _wM) / 2;
+                    // each line one strip of triangles, its sides offset along the bend's mean normal, so the band
+                    // reads as one solid piece with no joints showing through (AS 11 Dec). Worked out again only when the
+                    // lines or the zoom change (working it out every frame took 6 ms on Altis, 11 Dec)
+                    private _band = missionNamespace getVariable ["ALiVE_c2istar_frontBand", [-1, [], []]];
+                    if ((_band select 0) != _w || {!(_draw isEqualRef (_band select 1))}) then {
+                    _band = [_w, _draw, []];
+                    ALiVE_c2istar_frontBand = _band;
+                    private _twoSided = ((missionNamespace getVariable ["ALiVE_frontStyle", []]) param [19, "single"]) == "twosided";
+                    (missionNamespace getVariable ["ALiVE_c2istar_frontGrid", [0, 0, createHashMap]]) params ["_gCell", "_gW", "_gOwn"];
+                    private _gSides = if (_twoSided) then { private _v = values _gOwn; _v arrayIntersect _v } else { [] };
+                    private _fnc_ownAt = {
+                        params ["_px", "_py"];
+                        if (_gCell <= 0) exitWith { "" };
+                        _gOwn getOrDefault [(floor (_py / _gCell - 0.5)) * _gW + floor (_px / _gCell - 0.5), ""]
+                    };
                     {
-                        _x params ["_p0", "_p1", "_rgba"];
-                        private _len = _p0 distance2D _p1;
-                        if (_len > 0) then {
-                            private _mid = [((_p0 select 0) + (_p1 select 0)) / 2, ((_p0 select 1) + (_p1 select 1)) / 2];
-                            _map drawRectangle [_mid, _w, _len / 2 + _w, _p0 getDir _p1, _rgba, "#(rgb,8,8,3)color(1,1,1,1)"];
+                        _x params ["_pts", "_rgba", ["_sdL", ""], ["_acrL", []]];
+                        if (count _acrL != count _pts) then { _acrL = [] };
+                        // points that bend the line by less than a quarter of the band's width are left out: the band
+                        // looks the same with about half the pieces (AS 11 Dec: the band was 45% of the triangles)
+                        if (count _pts > 2) then {
+                            // a closed loop (a pocket) keeps its roundness: there the tolerance is also at most half a
+                            // percent of the loop's length (AS 11 Dec: small pockets came out with 5 or 6 corners)
+                            private _tol = _w * 0.5;
+                            if ((_pts select 0) isEqualTo (_pts select (count _pts - 1))) then {
+                                private _per = 0; for "_i" from 0 to (count _pts - 2) do { _per = _per + ((_pts select _i) distance2D (_pts select (_i + 1))) };
+                                _tol = _tol min (_per * 0.005);
+                            };
+                            private _kept = [_pts select 0]; private _keptA = [_acrL param [0, ""]];
+                            for "_i" from 1 to (count _pts - 2) do {
+                                private _a = _kept select (count _kept - 1); private _p = _pts select _i; private _b = _pts select (_i + 1);
+                                private _dx = (_b select 0) - (_a select 0); private _dy = (_b select 1) - (_a select 1);
+                                private _l = sqrt (_dx * _dx + _dy * _dy);
+                                private _off = if (_l < 0.001) then { 0 } else { abs (_dx * ((_a select 1) - (_p select 1)) - ((_a select 0) - (_p select 0)) * _dy) / _l };
+                                if (_off > _tol) then { _kept pushBack _p; _keptA pushBack (_acrL param [_i, ""]) };
+                            };
+                            _kept pushBack (_pts select (count _pts - 1)); _keptA pushBack (_acrL param [count _pts - 1, ""]);
+                            _pts = _kept;
+                            if (_acrL isNotEqualTo []) then { _acrL = _keptA };
+                        };
+                        private _c = count _pts;
+                        if (_c >= 2) then {
+                            private _lft = []; private _rgt = [];
+                            for "_i" from 0 to (_c - 1) do {
+                                private _p = _pts select _i;
+                                private _a = _pts select ((_i - 1) max 0); private _b = _pts select ((_i + 1) min (_c - 1));
+                                private _dx = (_b select 0) - (_a select 0); private _dy = (_b select 1) - (_a select 1);
+                                private _len = sqrt (_dx * _dx + _dy * _dy) max 0.001;
+                                private _nx = -_dy / _len * _w; private _ny = _dx / _len * _w;
+                                _lft pushBack [(_p select 0) + _nx, (_p select 1) + _ny, 0];
+                                _rgt pushBack [(_p select 0) - _nx, (_p select 1) - _ny, 0];
+                            };
+                            // two-sided (Spyder, 11 Dec): the band split down the middle, the half on the line's own ground
+                            // in its colour and the half across in the colour of the side holding the ground there. Which
+                            // way is its own ground is found by looking a cell and a bit to each side of the line
+                            private _own = 1; private _across = [];
+                            if (_twoSided && {_acrL isNotEqualTo []}) then {
+                                // from the server: own ground on the left, the side across at each point
+                                _across = _acrL apply { [_x, _sdL] };
+                            };
+                            if (_twoSided && {_across isEqualTo []} && {_gCell > 0}) then {
+                                private _votes = 0;
+                                for "_i" from 0 to (_c - 1) do {
+                                    private _p = _pts select _i;
+                                    private _ux = ((_lft select _i select 0) - (_p select 0)) / _w; private _uy = ((_lft select _i select 1) - (_p select 1)) / _w;
+                                    // a cell and a bit out first; where that square is cut by the front or the coast (no
+                                    // whole square there), two and three cells out (Camp Tempest on Stratis, 11 Dec)
+                                    private _sa = ""; private _sb = "";
+                                    {
+                                        private _d = _gCell * _x;
+                                        if (_sa == "") then { _sa = [(_p select 0) + _ux * _d, (_p select 1) + _uy * _d] call _fnc_ownAt };
+                                        if (_sb == "") then { _sb = [(_p select 0) - _ux * _d, (_p select 1) - _uy * _d] call _fnc_ownAt };
+                                    } forEach [1.2, 2.2, 3.2];
+                                    if (_sa == _sdL) then { _votes = _votes + 1 };
+                                    if (_sb == _sdL) then { _votes = _votes - 1 };
+                                    _across pushBack [_sb, _sa];
+                                };
+                                if (_votes < 0) then { _own = -1 };
+                            };
+                            private _mid = _pts apply { [_x select 0, _x select 1, 0] };
+                            // in pieces of 32 stretches, each with its bounds, so a frame draws only the pieces in view
+                            for "_i0" from 0 to (_c - 2) step 32 do {
+                                private _i1 = (_i0 + 31) min (_c - 2);
+                                private _bb = [1e9, 1e9, -1e9, -1e9];
+                                for "_i" from _i0 to (_i1 + 1) do {
+                                    { _bb = [(_bb select 0) min (_x select 0), (_bb select 1) min (_x select 1), (_bb select 2) max (_x select 0), (_bb select 3) max (_x select 1)] } forEach [_lft select _i, _rgt select _i];
+                                };
+                                if (_twoSided && {_across isNotEqualTo []}) then {
+                                    // own half, then the half across in the colour most of this piece has across from it
+                                    private _ownE = [_rgt, _lft] select (_own > 0); private _accE = [_lft, _rgt] select (_own > 0);
+                                    private _cnt = createHashMap;
+                                    for "_i" from _i0 to (_i1 + 1) do {
+                                        private _s = (_across select _i) select ([1, 0] select (_own > 0));
+                                        if (_s != "" && {_s != _sdL}) then { _cnt set [_s, (_cnt getOrDefault [_s, 0]) + 1] };
+                                    };
+                                    private _bs = ""; private _bn = 0; { if (_y > _bn) then { _bn = _y; _bs = _x } } forEach _cnt;
+                                    // none found (a pocket on the coast has no whole square across from it, Camp Tempest on
+                                    // Stratis, 11 Dec): the other side, when the map holds only one other side
+                                    if (_bs == "") then {
+                                        private _oth = _gSides - [_sdL, ""];
+                                        if (count _oth == 1) then { _bs = _oth select 0 };
+                                    };
+                                    // each half in its side's colour darkened by 30%, at the Line Opacity setting, so a
+                                    // red half shows against hatched enemy ground and the map still shows through
+                                    // (AS 11 Dec: overlays stay half see-through, the contrast comes from the colour)
+                                    private _fnc_dark = { params ["_c"]; [(_c select 0) * 0.7, (_c select 1) * 0.7, (_c select 2) * 0.7, _rgba select 3] };
+                                    private _rgbA = [_rgba] call _fnc_dark;
+                                    private _rgbB = +_rgbA;
+                                    if (_bs != "") then {
+                                        _rgbB = [[switch (_bs) do { case "WEST": {west}; case "EAST": {east}; case "GUER": {resistance}; default {civilian} }, false] call BIS_fnc_sideColor] call _fnc_dark;
+                                    };
+                                    {
+                                        _x params ["_edge", "_col"];
+                                        private _tri = [];
+                                        for "_i" from _i0 to _i1 do {
+                                            _tri append [_mid select _i, _edge select _i, _mid select (_i + 1), _edge select _i, _edge select (_i + 1), _mid select (_i + 1)];
+                                        };
+                                        (_band select 2) pushBack [[_tri, _col, "#(rgb,1,1,1)color(1,1,1,1)"], _bb];
+                                    } forEach [[_ownE, _rgbA], [_accE, _rgbB]];
+                                } else {
+                                    private _tri = [];
+                                    for "_i" from _i0 to _i1 do {
+                                        _tri append [_lft select _i, _rgt select _i, _lft select (_i + 1), _rgt select _i, _rgt select (_i + 1), _lft select (_i + 1)];
+                                    };
+                                    (_band select 2) pushBack [[_tri, _rgba, "#(rgb,1,1,1)color(1,1,1,1)"], _bb];
+                                };
+                            };
                         };
                     } forEach _draw;
+                    };
+                    private _fnc_inView = { params ["_bb"]; (_bb select 2) >= _vx0 && {(_bb select 0) <= _vx1} && {(_bb select 3) >= _vy0} && {(_bb select 1) <= _vy1} };
+                    {
+                        _x params ["_d", "_bb"];
+                        if ([_bb] call _fnc_inView) then { _map drawTriangle _d; _nTri = _nTri + count (_d select 0) / 3 };
+                    } forEach (_band select 2);
+                    // attack arrows, solid (drawArrow draws a striped shaft): a shaft as wide as the band, a head three
+                    // times as wide
+                    {
+                        _x params ["_f", "_t", "_rgba"];
+                        private _len = _f distance2D _t;
+                        private _m = _w * 2.4;
+                        if (_len > 1 && {[[((_f select 0) min (_t select 0)) - _m, ((_f select 1) min (_t select 1)) - _m, ((_f select 0) max (_t select 0)) + _m, ((_f select 1) max (_t select 1)) + _m]] call _fnc_inView}) then {
+                            private _ux = ((_t select 0) - (_f select 0)) / _len; private _uy = ((_t select 1) - (_f select 1)) / _len;
+                            private _hl = (_len * 0.3) min (_w * 8);
+                            private _bx = (_t select 0) - _ux * _hl; private _by = (_t select 1) - _uy * _hl;
+                            private _sw = _w * 0.8; private _hw = _w * 2.4;
+                            _map drawTriangle [[
+                                [(_f select 0) - _uy * _sw, (_f select 1) + _ux * _sw, 0], [(_f select 0) + _uy * _sw, (_f select 1) - _ux * _sw, 0], [_bx + _uy * _sw, _by - _ux * _sw, 0],
+                                [(_f select 0) - _uy * _sw, (_f select 1) + _ux * _sw, 0], [_bx + _uy * _sw, _by - _ux * _sw, 0], [_bx - _uy * _sw, _by + _ux * _sw, 0],
+                                [_bx - _uy * _hw, _by + _ux * _hw, 0], [_bx + _uy * _hw, _by - _ux * _hw, 0], [_t select 0, _t select 1, 0]
+                            ], _rgba, "#(rgb,1,1,1)color(1,1,1,1)"];
+                        };
+                    } forEach (missionNamespace getVariable ["ALiVE_c2istar_frontArrows", []]);
+                    // what the front costs to draw, logged once a minute while the map is open
+                    (missionNamespace getVariable ["ALiVE_c2istar_frontCost", [0, 0, diag_tickTime, 0, 0]]) params ["_ms", "_fr", "_since", "_sTri", "_sTile"];
+                    _ms = _ms + (diag_tickTime - _ft0) * 1000; _fr = _fr + 1; _sTri = _sTri + _nTri; _sTile = _sTile + _nTile;
+                    if (diag_tickTime - _since > 60) then {
+                        private _segs = 0; { _segs = _segs + count (_x select 0 select 0) / 6 } forEach (_band select 2);
+                        diag_log format ["ALiVE C2ISTAR front map: drawing took %1 ms a frame over %2 frames, %3 triangles a frame (%4 of %5 shading tiles in view), %6 line segments", (round (_ms / _fr * 100)) / 100, _fr, round (_sTri / _fr), round (_sTile / _fr), count (missionNamespace getVariable ["ALiVE_c2istar_frontFill", []]), _segs];
+                        _ms = 0; _fr = 0; _since = diag_tickTime; _sTri = 0; _sTile = 0;
+                    };
+                    ALiVE_c2istar_frontCost = [_ms, _fr, _since, _sTri, _sTile];
                 }];
             };
             // a player who joins late, respawns on another side or logs in as admin gets the lines redrawn, and so does
@@ -1449,8 +1796,10 @@ switch(_operation) do {
                 waitUntil { sleep 1; !isNull player };
                 private _was = [];
                 while {true} do {
-                    private _now = [side group player, (call BIS_fnc_admin) > 0, missionNamespace getVariable ["ALiVE_frontLines", []]];
-                    if (_now isNotEqualTo _was) then { _was = _now; call ALiVE_c2istar_fnc_drawFront };
+                    private _now = [side group player, (call BIS_fnc_admin) > 0, missionNamespace getVariable ["ALiVE_frontLines", []], (missionNamespace getVariable ["ALiVE_frontTerritory", []]) param [0, 0]];
+                    // unscheduled, so a broadcast arriving part way through can't run a second redraw over this one
+                    // and leave two sets of shading on top of each other (11 Dec)
+                    if (_now isNotEqualTo _was) then { _was = _now; isNil { call ALiVE_c2istar_fnc_drawFront } };
                     sleep 10;
                 };
             };

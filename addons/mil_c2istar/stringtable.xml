@@ -3489,13 +3489,13 @@
 </Key>
 <Key ID="STR_ALIVE_C2ISTAR_FRONT_SHOW_COMMENT">
     <!-- AI-translated; native-speaker review welcome -->
-    <English>Draws the front line of each AI Commander set to Frontline on the players' maps, in its side's colour. It moves as objectives change hands. Own Side: players see the lines of their own and friendly sides. All Sides: everyone sees every line. Off: no lines. A logged-in admin sees every side's line unless this is Off.</English>
-    <Chinese>在玩家地圖上以陣營顏色繪製每個設為「前線」的 AI 指揮官的前線，隨目標易手而移動。己方：玩家看到己方和友軍陣營的前線。所有陣營：每人看到所有前線。關閉：不顯示。除非設為關閉，已登入的管理員可看到所有陣營的前線。</Chinese>
-    <Chinesesimp>在玩家地图上以阵营颜色绘制每个设为“前线”的 AI 指挥官的前线，随目标易手而移动。己方：玩家看到己方和友军阵营的前线。所有阵营：每人看到所有前线。关闭：不显示。除非设为关闭，已登录的管理员可看到所有阵营的前线。</Chinesesimp>
-    <Spanish>Dibuja en los mapas de los jugadores la línea del frente de cada comandante IA en Frontline, con el color de su bando. Se mueve cuando los objetivos cambian de manos. Bando propio: los jugadores ven las líneas de su bando y de los aliados. Todos los bandos: todos ven todas las líneas. Desactivado: ninguna. Un administrador conectado ve las de todos salvo si está desactivado.</Spanish>
-    <French>Trace sur les cartes des joueurs la ligne de front de chaque commandant IA en Frontline, dans la couleur de son camp. Elle bouge quand les objectifs changent de mains. Son camp : les joueurs voient les lignes de leur camp et des camps alliés. Tous les camps : chacun voit toutes les lignes. Désactivé : aucune. Un administrateur connecté voit celles de tous les camps sauf si c'est désactivé.</French>
-    <Portuguese>Desenha nos mapas dos jogadores a linha da frente de cada comandante IA em Frontline, na cor do seu lado. Move-se quando os objetivos mudam de mãos. Próprio lado: os jogadores veem as linhas do seu lado e dos aliados. Todos os lados: todos veem todas as linhas. Desligado: nenhuma. Um administrador ligado vê as de todos os lados, exceto se estiver desligado.</Portuguese>
-    <Russian>Рисует на картах игроков линию фронта каждого ИИ-командира в режиме Frontline цветом его стороны. Она смещается, когда объекты переходят из рук в руки. Своя сторона: игроки видят линии своей и союзных сторон. Все стороны: все видят все линии. Выкл.: линий нет. Вошедший администратор видит линии всех сторон, если не выбрано Выкл.</Russian>
+    <English>Draws the front line of each AI Commander set to Frontline on the players' maps, in its side's colour. It moves as objectives change hands. Own Side: players see the lines of their own and friendly sides. All Sides: everyone sees every line. Off: no lines. A logged-in admin sees every side's line unless this is Off. Set Military Map Sectors to off and the T.R.A.C.E. System to None when using this: they draw over the same ground.</English>
+    <Chinese>在玩家地圖上以陣營顏色繪製每個設為「前線」的 AI 指揮官的前線，隨目標易手而移動。己方：玩家看到己方和友軍陣營的前線。所有陣營：每人看到所有前線。關閉：不顯示。除非設為關閉，已登入的管理員可看到所有陣營的前線。 使用此功能時請關閉「軍事地圖區塊」，並將「T.R.A.C.E 系統」設為無：它們會畫在同一片地面上。</Chinese>
+    <Chinesesimp>在玩家地图上以阵营颜色绘制每个设为“前线”的 AI 指挥官的前线，随目标易手而移动。己方：玩家看到己方和友军阵营的前线。所有阵营：每人看到所有前线。关闭：不显示。除非设为关闭，已登录的管理员可看到所有阵营的前线。 使用此功能时请关闭“军事地图区块”，并将“T.R.A.C.E 系统”设为无：它们会画在同一片地面上。</Chinesesimp>
+    <Spanish>Dibuja en los mapas de los jugadores la línea del frente de cada comandante IA en Frontline, con el color de su bando. Se mueve cuando los objetivos cambian de manos. Bando propio: los jugadores ven las líneas de su bando y de los aliados. Todos los bandos: todos ven todas las líneas. Desactivado: ninguna. Un administrador conectado ve las de todos salvo si está desactivado. Desactiva Sectores Militares del Mapa y pon el Sistema T.R.A.C.E en None al usarlo: se dibujan sobre el mismo terreno.</Spanish>
+    <French>Trace sur les cartes des joueurs la ligne de front de chaque commandant IA en Frontline, dans la couleur de son camp. Elle bouge quand les objectifs changent de mains. Son camp : les joueurs voient les lignes de leur camp et des camps alliés. Tous les camps : chacun voit toutes les lignes. Désactivé : aucune. Un administrateur connecté voit celles de tous les camps sauf si c'est désactivé. Désactivez Secteurs militaires de la carte et mettez le Système T.R.A.C.E sur None avec ce réglage : ils se dessinent sur le même terrain.</French>
+    <Portuguese>Desenha nos mapas dos jogadores a linha da frente de cada comandante IA em Frontline, na cor do seu lado. Move-se quando os objetivos mudam de mãos. Próprio lado: os jogadores veem as linhas do seu lado e dos aliados. Todos os lados: todos veem todas as linhas. Desligado: nenhuma. Um administrador ligado vê as de todos os lados, exceto se estiver desligado. Desligue Setores Militares do Mapa e ponha o Sistema T.R.A.C.E em None ao usar isto: são desenhados sobre o mesmo terreno.</Portuguese>
+    <Russian>Рисует на картах игроков линию фронта каждого ИИ-командира в режиме Frontline цветом его стороны. Она смещается, когда объекты переходят из рук в руки. Своя сторона: игроки видят линии своей и союзных сторон. Все стороны: все видят все линии. Выкл.: линий нет. Вошедший администратор видит линии всех сторон, если не выбрано Выкл. При использовании отключите «Военные сектора карты» и поставьте «Система T.R.A.C.E» на None: они рисуются поверх одной и той же местности.</Russian>
 </Key>
 <Key ID="STR_ALIVE_C2ISTAR_FRONT_SHOW_SIDE">
     <English>Own Side</English>
@@ -3523,5 +3523,430 @@
     <French>Désactivé</French>
     <Portuguese>Desligado</Portuguese>
     <Russian>Выкл.</Russian>
+</Key>
+<Key ID="STR_ALIVE_C2ISTAR_FRONT_WIDTH">
+    <English>Front Line Width (pixels)</English>
+    <Chinese>前線寬度（像素）</Chinese>
+    <Chinesesimp>前线宽度（像素）</Chinesesimp>
+    <Spanish>Ancho de la línea del frente (píxeles)</Spanish>
+    <French>Épaisseur de la ligne de front (pixels)</French>
+    <Portuguese>Largura da linha da frente (píxeis)</Portuguese>
+    <Russian>Толщина линии фронта (пиксели)</Russian>
+</Key>
+<Key ID="STR_ALIVE_C2ISTAR_FRONT_WIDTH_COMMENT">
+    <!-- AI-translated; native-speaker review welcome -->
+    <English>How thick the front line is on the screen, 1 to 20. Zoomed in, the line is never thinner than the minimum width in metres below.</English>
+    <Chinese>前線在螢幕上的粗細，1 到 20。放大時，線條不會細於下方設定的最小寬度（公尺）。</Chinese>
+    <Chinesesimp>前线在屏幕上的粗细，1 到 20。放大时，线条不会细于下方设定的最小宽度（米）。</Chinesesimp>
+    <Spanish>Grosor de la línea del frente en pantalla, de 1 a 20. Con el mapa ampliado nunca es más fina que el ancho mínimo en metros de abajo.</Spanish>
+    <French>Épaisseur de la ligne de front à l'écran, de 1 à 20. En zoomant, elle n'est jamais plus fine que la largeur minimale en mètres ci-dessous.</French>
+    <Portuguese>Espessura da linha da frente no ecrã, de 1 a 20. Com o mapa ampliado nunca fica mais fina do que a largura mínima em metros abaixo.</Portuguese>
+    <Russian>Толщина линии фронта на экране, от 1 до 20. При увеличении карты линия не бывает тоньше минимальной ширины в метрах ниже.</Russian>
+</Key>
+<Key ID="STR_ALIVE_C2ISTAR_FRONT_MIN_WIDTH">
+    <English>Front Line Minimum Width (m)</English>
+    <Chinese>前線最小寬度（公尺）</Chinese>
+    <Chinesesimp>前线最小宽度（米）</Chinesesimp>
+    <Spanish>Ancho mínimo de la línea del frente (m)</Spanish>
+    <French>Largeur minimale de la ligne de front (m)</French>
+    <Portuguese>Largura mínima da linha da frente (m)</Portuguese>
+    <Russian>Минимальная ширина линии фронта (м)</Russian>
+</Key>
+<Key ID="STR_ALIVE_C2ISTAR_FRONT_MIN_WIDTH_COMMENT">
+    <!-- AI-translated; native-speaker review welcome -->
+    <English>The front line is at least this many metres wide on the ground, 0 to 500, so it still reads when you zoom right in.</English>
+    <Chinese>前線在地面上至少有這麼多公尺寬，0 到 500，放大後仍看得清楚。</Chinese>
+    <Chinesesimp>前线在地面上至少有这么多米宽，0 到 500，放大后仍看得清楚。</Chinesesimp>
+    <Spanish>La línea del frente mide al menos estos metros sobre el terreno, de 0 a 500, para que se siga viendo con el mapa muy ampliado.</Spanish>
+    <French>La ligne de front fait au moins cette largeur en mètres sur le terrain, de 0 à 500, pour rester lisible de très près.</French>
+    <Portuguese>A linha da frente tem pelo menos estes metros de largura no terreno, de 0 a 500, para continuar visível com o mapa muito ampliado.</Portuguese>
+    <Russian>Линия фронта на местности не уже этого числа метров, от 0 до 500, чтобы её было видно при сильном увеличении.</Russian>
+</Key>
+<Key ID="STR_ALIVE_C2ISTAR_FRONT_ALPHA">
+    <English>Front Line Opacity</English>
+    <Chinese>前線不透明度</Chinese>
+    <Chinesesimp>前线不透明度</Chinesesimp>
+    <Spanish>Opacidad de la línea del frente</Spanish>
+    <French>Opacité de la ligne de front</French>
+    <Portuguese>Opacidade da linha da frente</Portuguese>
+    <Russian>Непрозрачность линии фронта</Russian>
+</Key>
+<Key ID="STR_ALIVE_C2ISTAR_FRONT_ALPHA_COMMENT">
+    <!-- AI-translated; native-speaker review welcome -->
+    <English>How solid the front line looks, from 0 (invisible) to 1 (solid). At 0.5 the map shows through it.</English>
+    <Chinese>前線的實心程度，0（看不見）到 1（實心）。0.5 時可透出底下的地圖。</Chinese>
+    <Chinesesimp>前线的实心程度，0（看不见）到 1（实心）。0.5 时可透出底下的地图。</Chinesesimp>
+    <Spanish>Lo sólida que se ve la línea, de 0 (invisible) a 1 (sólida). Con 0,5 se ve el mapa a través.</Spanish>
+    <French>Opacité de la ligne, de 0 (invisible) à 1 (pleine). À 0,5 on voit la carte au travers.</French>
+    <Portuguese>Quão sólida a linha parece, de 0 (invisível) a 1 (sólida). A 0,5 vê-se o mapa através dela.</Portuguese>
+    <Russian>Насколько плотной выглядит линия, от 0 (невидима) до 1 (сплошная). При 0,5 сквозь неё видна карта.</Russian>
+</Key>
+<Key ID="STR_ALIVE_C2ISTAR_FRONT_OWN_ALPHA">
+    <English>Own Ground Shading</English>
+    <Chinese>己方區域著色</Chinese>
+    <Chinesesimp>己方区域着色</Chinesesimp>
+    <Spanish>Sombreado del terreno propio</Spanish>
+    <French>Teinte du terrain ami</French>
+    <Portuguese>Sombreado do terreno próprio</Portuguese>
+    <Russian>Заливка своей территории</Russian>
+</Key>
+<Key ID="STR_ALIVE_C2ISTAR_FRONT_OWN_ALPHA_COMMENT">
+    <!-- AI-translated; native-speaker review welcome -->
+    <English>How strongly the ground your side and its friends hold is shaded in their colour, 0 to 1. 0 leaves it unshaded.</English>
+    <Chinese>己方與友軍控制區域以其顏色著色的濃淡，0 到 1。0 表示不著色。</Chinese>
+    <Chinesesimp>己方与友军控制区域以其颜色着色的浓淡，0 到 1。0 表示不着色。</Chinesesimp>
+    <Spanish>Intensidad con que se colorea el terreno de tu bando y sus aliados, de 0 a 1. Con 0 no se colorea.</Spanish>
+    <French>Intensité de la teinte du terrain tenu par ton camp et ses alliés, de 0 à 1. À 0, rien n'est teinté.</French>
+    <Portuguese>Intensidade com que o terreno do teu lado e dos aliados é colorido, de 0 a 1. Com 0 não é colorido.</Portuguese>
+    <Russian>Насколько сильно закрашена территория вашей стороны и союзников, от 0 до 1. При 0 заливки нет.</Russian>
+</Key>
+<Key ID="STR_ALIVE_C2ISTAR_FRONT_LINE_STYLE">
+    <English>Line Style</English>
+    <Chinese>戰線樣式</Chinese>
+    <Chinesesimp>战线样式</Chinesesimp>
+    <Spanish>Estilo de línea</Spanish>
+    <French>Style de ligne</French>
+    <Portuguese>Estilo da linha</Portuguese>
+    <Russian>Стиль линии</Russian>
+</Key>
+<Key ID="STR_ALIVE_C2ISTAR_FRONT_LINE_STYLE_COMMENT">
+    <!-- AI-translated; native-speaker review welcome -->
+    <English>Single draws the front line in the holder's colour. Two-sided draws two strokes side by side, each in the colour of the side whose ground it is on.</English>
+    <Chinese>單線以控制方的顏色畫出戰線。雙色則並排畫兩條線，各用其所在一側陣營的顏色。</Chinese>
+    <Chinesesimp>单线以控制方的颜色画出战线。双色则并排画两条线，各用其所在一侧阵营的颜色。</Chinesesimp>
+    <Spanish>Simple dibuja la línea del frente con el color de quien la tiene. Doble dibuja dos trazos juntos, cada uno con el color del bando en cuyo terreno está.</Spanish>
+    <French>Simple trace la ligne de front dans la couleur du camp qui la tient. Double trace deux traits côte à côte, chacun dans la couleur du camp dont il borde le terrain.</French>
+    <Portuguese>Simples desenha a linha da frente na cor de quem a detém. Dupla desenha dois traços lado a lado, cada um na cor do lado em cujo terreno está.</Portuguese>
+    <Russian>Одинарная рисует линию фронта цветом стороны, которая её держит. Двойная рисует две полосы рядом, каждую цветом стороны, на чьей территории она лежит.</Russian>
+</Key>
+<Key ID="STR_ALIVE_C2ISTAR_FRONT_LINE_SINGLE">
+    <English>Single</English>
+    <Chinese>單線</Chinese>
+    <Chinesesimp>单线</Chinesesimp>
+    <Spanish>Simple</Spanish>
+    <French>Simple</French>
+    <Portuguese>Simples</Portuguese>
+    <Russian>Одинарная</Russian>
+</Key>
+<Key ID="STR_ALIVE_C2ISTAR_FRONT_LINE_TWOSIDED">
+    <English>Two-sided</English>
+    <Chinese>雙色</Chinese>
+    <Chinesesimp>双色</Chinesesimp>
+    <Spanish>Doble</Spanish>
+    <French>Double</French>
+    <Portuguese>Dupla</Portuguese>
+    <Russian>Двойная</Russian>
+</Key>
+<Key ID="STR_ALIVE_C2ISTAR_FRONT_ENEMY_STYLE">
+    <English>Enemy Ground</English>
+    <Chinese>敵方區域</Chinese>
+    <Chinesesimp>敌方区域</Chinesesimp>
+    <Spanish>Terreno enemigo</Spanish>
+    <French>Terrain ennemi</French>
+    <Portuguese>Terreno inimigo</Portuguese>
+    <Russian>Территория противника</Russian>
+</Key>
+<Key ID="STR_ALIVE_C2ISTAR_FRONT_ENEMY_STYLE_COMMENT">
+    <!-- AI-translated; native-speaker review welcome -->
+    <English>How the ground the enemy holds is shown: hatched or shaded in the enemy's colour, or not at all.</English>
+    <Chinese>敵方控制區域的顯示方式：以敵方顏色畫斜線或著色，或不顯示。</Chinese>
+    <Chinesesimp>敌方控制区域的显示方式：以敌方颜色画斜线或着色，或不显示。</Chinesesimp>
+    <Spanish>Cómo se muestra el terreno del enemigo: rayado o coloreado con su color, o nada.</Spanish>
+    <French>Comment le terrain ennemi est montré : hachuré ou teinté de sa couleur, ou pas du tout.</French>
+    <Portuguese>Como o terreno inimigo é mostrado: tracejado ou colorido com a cor dele, ou nada.</Portuguese>
+    <Russian>Как показана территория противника: штриховкой или заливкой его цвета, либо никак.</Russian>
+</Key>
+<Key ID="STR_ALIVE_C2ISTAR_FRONT_ENEMY_HATCHED">
+    <English>Hatched</English>
+    <Chinese>斜線</Chinese>
+    <Chinesesimp>斜线</Chinesesimp>
+    <Spanish>Rayado</Spanish>
+    <French>Hachuré</French>
+    <Portuguese>Tracejado</Portuguese>
+    <Russian>Штриховка</Russian>
+</Key>
+<Key ID="STR_ALIVE_C2ISTAR_FRONT_ENEMY_FILLED">
+    <English>Shaded</English>
+    <Chinese>著色</Chinese>
+    <Chinesesimp>着色</Chinesesimp>
+    <Spanish>Coloreado</Spanish>
+    <French>Teinté</French>
+    <Portuguese>Colorido</Portuguese>
+    <Russian>Заливка</Russian>
+</Key>
+<Key ID="STR_ALIVE_C2ISTAR_FRONT_ENEMY_NONE">
+    <English>Not shown</English>
+    <Chinese>不顯示</Chinese>
+    <Chinesesimp>不显示</Chinesesimp>
+    <Spanish>No se muestra</Spanish>
+    <French>Non affiché</French>
+    <Portuguese>Não mostrado</Portuguese>
+    <Russian>Не показывать</Russian>
+</Key>
+<Key ID="STR_ALIVE_C2ISTAR_FRONT_ENEMY_ALPHA">
+    <English>Enemy Ground Opacity</English>
+    <Chinese>敵方區域不透明度</Chinese>
+    <Chinesesimp>敌方区域不透明度</Chinesesimp>
+    <Spanish>Opacidad del terreno enemigo</Spanish>
+    <French>Opacité du terrain ennemi</French>
+    <Portuguese>Opacidade do terreno inimigo</Portuguese>
+    <Russian>Непрозрачность территории противника</Russian>
+</Key>
+<Key ID="STR_ALIVE_C2ISTAR_FRONT_ENEMY_ALPHA_COMMENT">
+    <!-- AI-translated; native-speaker review welcome -->
+    <English>How strong the enemy's hatching or shading is, 0 to 1.</English>
+    <Chinese>敵方斜線或著色的濃淡，0 到 1。</Chinese>
+    <Chinesesimp>敌方斜线或着色的浓淡，0 到 1。</Chinesesimp>
+    <Spanish>Intensidad del rayado o color del enemigo, de 0 a 1.</Spanish>
+    <French>Intensité des hachures ou de la teinte ennemies, de 0 à 1.</French>
+    <Portuguese>Intensidade do tracejado ou da cor do inimigo, de 0 a 1.</Portuguese>
+    <Russian>Насколько заметна штриховка или заливка противника, от 0 до 1.</Russian>
+</Key>
+<Key ID="STR_ALIVE_C2ISTAR_FRONT_PREV_SHOW">
+    <English>Show Previous Front Line</English>
+    <Chinese>顯示前一條前線</Chinese>
+    <Chinesesimp>显示前一条前线</Chinesesimp>
+    <Spanish>Mostrar la línea del frente anterior</Spanish>
+    <French>Afficher la ligne de front précédente</French>
+    <Portuguese>Mostrar a linha da frente anterior</Portuguese>
+    <Russian>Показывать прежнюю линию фронта</Russian>
+</Key>
+<Key ID="STR_ALIVE_C2ISTAR_FRONT_PREV_SHOW_COMMENT">
+    <!-- AI-translated; native-speaker review welcome -->
+    <English>Where the line was before it last moved, as a pale grey dashed line, so players can see which way the front went.</English>
+    <Chinese>以淡灰色虛線顯示前線上次移動前的位置，讓玩家看出前線往哪個方向推進。</Chinese>
+    <Chinesesimp>以淡灰色虚线显示前线上次移动前的位置，让玩家看出前线往哪个方向推进。</Chinesesimp>
+    <Spanish>Dónde estaba la línea antes de moverse por última vez, en gris claro discontinuo, para ver hacia dónde avanzó el frente.</Spanish>
+    <French>L'emplacement de la ligne avant son dernier déplacement, en pointillés gris clair, pour voir dans quel sens le front a bougé.</French>
+    <Portuguese>Onde a linha estava antes de se mover pela última vez, a cinzento claro tracejado, para ver para onde a frente avançou.</Portuguese>
+    <Russian>Где была линия до последнего сдвига: светло-серым пунктиром, чтобы было видно, куда сдвинулся фронт.</Russian>
+</Key>
+<Key ID="STR_ALIVE_C2ISTAR_FRONT_PREV_ALPHA">
+    <English>Previous Front Line Opacity</English>
+    <Chinese>前一條前線不透明度</Chinese>
+    <Chinesesimp>前一条前线不透明度</Chinesesimp>
+    <Spanish>Opacidad de la línea anterior</Spanish>
+    <French>Opacité de la ligne précédente</French>
+    <Portuguese>Opacidade da linha anterior</Portuguese>
+    <Russian>Непрозрачность прежней линии</Russian>
+</Key>
+<Key ID="STR_ALIVE_C2ISTAR_FRONT_PREV_ALPHA_COMMENT">
+    <!-- AI-translated; native-speaker review welcome -->
+    <English>How strong the previous line is, 0 to 1.</English>
+    <Chinese>前一條前線的濃淡，0 到 1。</Chinese>
+    <Chinesesimp>前一条前线的浓淡，0 到 1。</Chinesesimp>
+    <Spanish>Intensidad de la línea anterior, de 0 a 1.</Spanish>
+    <French>Intensité de la ligne précédente, de 0 à 1.</French>
+    <Portuguese>Intensidade da linha anterior, de 0 a 1.</Portuguese>
+    <Russian>Насколько заметна прежняя линия, от 0 до 1.</Russian>
+</Key>
+<Key ID="STR_ALIVE_C2ISTAR_FRONT_ARROWS_SHOW">
+    <English>Show Attack Arrows</English>
+    <Chinese>顯示進攻箭頭</Chinese>
+    <Chinesesimp>显示进攻箭头</Chinesesimp>
+    <Spanish>Mostrar flechas de ataque</Spanish>
+    <French>Afficher les flèches d'attaque</French>
+    <Portuguese>Mostrar setas de ataque</Portuguese>
+    <Russian>Показывать стрелки атак</Russian>
+</Key>
+<Key ID="STR_ALIVE_C2ISTAR_FRONT_ARROWS_SHOW_COMMENT">
+    <!-- AI-translated; native-speaker review welcome -->
+    <English>An arrow from a held objective to each objective under attack. With Own Side, players see only their own and friendly sides' attacks.</English>
+    <Chinese>從己方控制的目標指向每個遭受進攻的目標的箭頭。選「己方」時，玩家只看到己方與友軍的進攻。</Chinese>
+    <Chinesesimp>从己方控制的目标指向每个遭受进攻的目标的箭头。选“己方”时，玩家只看到己方与友军的进攻。</Chinesesimp>
+    <Spanish>Una flecha desde un objetivo controlado hasta cada objetivo atacado. Con Bando propio, los jugadores solo ven los ataques de su bando y aliados.</Spanish>
+    <French>Une flèche d'un objectif tenu vers chaque objectif attaqué. Avec Son camp, les joueurs ne voient que les attaques de leur camp et des alliés.</French>
+    <Portuguese>Uma seta de um objetivo controlado até cada objetivo atacado. Com Próprio lado, os jogadores só veem os ataques do seu lado e dos aliados.</Portuguese>
+    <Russian>Стрелка от удерживаемой цели к каждой атакуемой. При «Своя сторона» игроки видят только атаки своей стороны и союзников.</Russian>
+</Key>
+<Key ID="STR_ALIVE_C2ISTAR_FRONT_ARROWS_ALPHA">
+    <English>Attack Arrow Opacity</English>
+    <Chinese>進攻箭頭不透明度</Chinese>
+    <Chinesesimp>进攻箭头不透明度</Chinesesimp>
+    <Spanish>Opacidad de las flechas de ataque</Spanish>
+    <French>Opacité des flèches d'attaque</French>
+    <Portuguese>Opacidade das setas de ataque</Portuguese>
+    <Russian>Непрозрачность стрелок атак</Russian>
+</Key>
+<Key ID="STR_ALIVE_C2ISTAR_FRONT_ARROWS_ALPHA_COMMENT">
+    <!-- AI-translated; native-speaker review welcome -->
+    <English>How strong the attack arrows are, 0 to 1.</English>
+    <Chinese>進攻箭頭的濃淡，0 到 1。</Chinese>
+    <Chinesesimp>进攻箭头的浓淡，0 到 1。</Chinesesimp>
+    <Spanish>Intensidad de las flechas de ataque, de 0 a 1.</Spanish>
+    <French>Intensité des flèches d'attaque, de 0 à 1.</French>
+    <Portuguese>Intensidade das setas de ataque, de 0 a 1.</Portuguese>
+    <Russian>Насколько заметны стрелки атак, от 0 до 1.</Russian>
+</Key>
+<Key ID="STR_ALIVE_C2ISTAR_FRONT_CELL">
+    <English>Territory Detail (m)</English>
+    <Chinese>區域精細度（公尺）</Chinese>
+    <Chinesesimp>区域精细度（米）</Chinesesimp>
+    <Spanish>Detalle del territorio (m)</Spanish>
+    <French>Précision du territoire (m)</French>
+    <Portuguese>Detalhe do território (m)</Portuguese>
+    <Russian>Детализация территории (м)</Russian>
+</Key>
+<Key ID="STR_ALIVE_C2ISTAR_FRONT_CELL_COMMENT">
+    <!-- AI-translated; native-speaker review welcome -->
+    <English>The size of the squares the held ground is worked out in, 100 to 1000 m. Bigger squares are quicker to work out and give a coarser line. On big maps the squares are at least the map's width divided by 120.</English>
+    <Chinese>計算控制區域所用方格的大小，100 到 1000 公尺。方格越大計算越快，線條越粗略。在大地圖上，方格至少為地圖寬度除以 120。</Chinese>
+    <Chinesesimp>计算控制区域所用方格的大小，100 到 1000 米。方格越大计算越快，线条越粗略。在大地图上，方格至少为地图宽度除以 120。</Chinesesimp>
+    <Spanish>Tamaño de los cuadros con que se calcula el terreno controlado, de 100 a 1000 m. Cuadros más grandes se calculan antes y dan una línea más tosca. En mapas grandes miden al menos el ancho del mapa entre 120.</Spanish>
+    <French>Taille des carrés servant à calculer le terrain tenu, de 100 à 1000 m. Des carrés plus grands se calculent plus vite et donnent une ligne plus grossière. Sur les grandes cartes, ils font au moins la largeur de la carte divisée par 120.</French>
+    <Portuguese>Tamanho dos quadrados usados para calcular o terreno controlado, de 100 a 1000 m. Quadrados maiores calculam-se mais depressa e dão uma linha mais grosseira. Em mapas grandes têm pelo menos a largura do mapa a dividir por 120.</Portuguese>
+    <Russian>Размер квадратов, по которым рассчитывается территория, от 100 до 1000 м. Крупные квадраты считаются быстрее, но линия грубее. На больших картах квадрат не меньше ширины карты, делённой на 120.</Russian>
+</Key>
+<Key ID="STR_ALIVE_C2ISTAR_FRONT_GROUPS_BEND">
+    <English>Groups Bend the Front</English>
+    <Chinese>部隊推動前線</Chinese>
+    <Chinesesimp>部队推动前线</Chinesesimp>
+    <Spanish>Los grupos mueven el frente</Spanish>
+    <French>Les groupes font plier le front</French>
+    <Portuguese>Os grupos movem a frente</Portuguese>
+    <Russian>Группы сдвигают фронт</Russian>
+</Key>
+<Key ID="STR_ALIVE_C2ISTAR_FRONT_GROUPS_BEND_COMMENT">
+    <!-- AI-translated; native-speaker review welcome -->
+    <English>Groups push the front out around them, so it bulges where troops have pushed forward and bends back where the enemy has pushed in, between objective captures too. A group counts only once the enemy has spotted it.</English>
+    <Chinese>部隊會把周圍的前線向外推，部隊前進處前線外凸，敵軍推進處前線內凹，在攻佔目標之間也一樣。部隊須被敵方發現後才會計入。</Chinese>
+    <Chinesesimp>部队会把周围的前线向外推，部队前进处前线外凸，敌军推进处前线内凹，在攻占目标之间也一样。部队须被敌方发现后才会计入。</Chinesesimp>
+    <Spanish>Los grupos empujan el frente a su alrededor: se abomba donde las tropas han avanzado y retrocede donde el enemigo ha entrado, también entre capturas de objetivos. Un grupo solo cuenta cuando el enemigo lo ha detectado.</Spanish>
+    <French>Les groupes repoussent le front autour d'eux : il se bombe là où les troupes ont avancé et recule là où l'ennemi a percé, même entre deux prises d'objectif. Un groupe ne compte qu'une fois repéré par l'ennemi.</French>
+    <Portuguese>Os grupos empurram a frente à sua volta: ela avança onde as tropas progrediram e recua onde o inimigo entrou, também entre capturas de objetivos. Um grupo só conta depois de o inimigo o detetar.</Portuguese>
+    <Russian>Группы отодвигают фронт вокруг себя: он выгибается там, где войска продвинулись, и прогибается там, где вклинился противник, и между захватами целей. Группа учитывается, только когда противник её обнаружил.</Russian>
+</Key>
+<Key ID="STR_ALIVE_C2ISTAR_FRONT_GROUP_FORCE">
+    <English>Group Force</English>
+    <Chinese>部隊影響力</Chinese>
+    <Chinesesimp>部队影响力</Chinesesimp>
+    <Spanish>Fuerza de un grupo</Spanish>
+    <French>Poids d'un groupe</French>
+    <Portuguese>Força de um grupo</Portuguese>
+    <Russian>Влияние группы</Russian>
+</Key>
+<Key ID="STR_ALIVE_C2ISTAR_FRONT_GROUP_FORCE_COMMENT">
+    <!-- AI-translated; native-speaker review welcome -->
+    <English>How hard a squad of 10 pushes the front compared with a held objective, 0 to 1. A bigger force pushes harder, but never harder than an objective on its own.</English>
+    <Chinese>一個 10 人班推動前線的力度與已控制目標相比，0 到 1。兵力越大推得越用力，但單憑自身永遠不會超過一個目標。</Chinese>
+    <Chinesesimp>一个 10 人班推动前线的力度与已控制目标相比，0 到 1。兵力越大推得越用力，但单凭自身永远不会超过一个目标。</Chinesesimp>
+    <Spanish>Cuánto empuja el frente una escuadra de 10 comparada con un objetivo controlado, de 0 a 1. Una fuerza mayor empuja más, pero nunca más que un objetivo por sí sola.</Spanish>
+    <French>Force avec laquelle un groupe de 10 pousse le front par rapport à un objectif tenu, de 0 à 1. Une force plus grande pousse plus fort, mais jamais plus qu'un objectif à elle seule.</French>
+    <Portuguese>Quanto uma secção de 10 empurra a frente comparada com um objetivo controlado, de 0 a 1. Uma força maior empurra mais, mas nunca mais do que um objetivo sozinha.</Portuguese>
+    <Russian>Насколько сильно отделение из 10 человек давит на фронт по сравнению с удерживаемой целью, от 0 до 1. Большая сила давит сильнее, но сама по себе никогда не сильнее цели.</Russian>
+</Key>
+<Key ID="STR_ALIVE_C2ISTAR_FRONT_INTERVAL">
+    <English>Front Update Interval (s)</English>
+    <Chinese>前線更新間隔（秒）</Chinese>
+    <Chinesesimp>前线更新间隔（秒）</Chinesesimp>
+    <Spanish>Intervalo de actualización del frente (s)</Spanish>
+    <French>Intervalle de mise à jour du front (s)</French>
+    <Portuguese>Intervalo de atualização da frente (s)</Portuguese>
+    <Russian>Интервал обновления фронта (с)</Russian>
+</Key>
+<Key ID="STR_ALIVE_C2ISTAR_FRONT_INTERVAL_COMMENT">
+    <!-- AI-translated; native-speaker review welcome -->
+    <English>How often the front is worked out again as groups move, 15 to 600 seconds. It's always redrawn straight away when an objective changes hands.</English>
+    <Chinese>部隊移動時重新計算前線的頻率，15 到 600 秒。目標易手時一定會立即重畫。</Chinese>
+    <Chinesesimp>部队移动时重新计算前线的频率，15 到 600 秒。目标易手时一定会立即重画。</Chinesesimp>
+    <Spanish>Cada cuánto se recalcula el frente mientras se mueven los grupos, de 15 a 600 segundos. Cuando un objetivo cambia de manos se redibuja enseguida.</Spanish>
+    <French>Fréquence de recalcul du front quand les groupes bougent, de 15 à 600 secondes. Il est toujours redessiné tout de suite quand un objectif change de mains.</French>
+    <Portuguese>Com que frequência a frente é recalculada enquanto os grupos se movem, de 15 a 600 segundos. Quando um objetivo muda de mãos é redesenhada de imediato.</Portuguese>
+    <Russian>Как часто фронт пересчитывается при движении групп, от 15 до 600 секунд. Когда цель переходит из рук в руки, он перерисовывается сразу.</Russian>
+</Key>
+<Key ID="STR_ALIVE_C2ISTAR_FRONT_MIN_POCKET">
+    <English>Smallest Pocket (squares)</English>
+    <Chinese>最小包圍區（方格）</Chinese>
+    <Chinesesimp>最小包围区（方格）</Chinesesimp>
+    <Spanish>Bolsa más pequeña (cuadros)</Spanish>
+    <French>Plus petite poche (carrés)</French>
+    <Portuguese>Bolsa mais pequena (quadrados)</Portuguese>
+    <Russian>Наименьший котёл (квадраты)</Russian>
+</Key>
+<Key ID="STR_ALIVE_C2ISTAR_FRONT_MIN_POCKET_COMMENT">
+    <!-- AI-translated; native-speaker review welcome -->
+    <English>Pockets of ground cut off inside the other side's, and their rings, are drawn only when they cover at least this many squares of Territory Detail, 0 to 100. Smaller ones go to the side around them, so single groups don't scatter rings across the map.</English>
+    <Chinese>被困在對方區域內的包圍區及其外圈，只在至少涵蓋這麼多個區域精細度方格時才繪製，0 到 100。較小的會歸給周圍的一方，避免單支部隊在地圖上留下許多小圈。</Chinese>
+    <Chinesesimp>被困在对方区域内的包围区及其外圈，只在至少覆盖这么多个区域精细度方格时才绘制，0 到 100。较小的会归给周围的一方，避免单支部队在地图上留下许多小圈。</Chinesesimp>
+    <Spanish>Las bolsas de terreno aisladas dentro del otro bando, y su contorno, solo se dibujan si cubren al menos estos cuadros de Detalle del territorio, de 0 a 100. Las menores pasan al bando que las rodea, para que un solo grupo no llene el mapa de anillos.</Spanish>
+    <French>Les poches de terrain isolées chez l'autre camp, et leur contour, ne sont dessinées que si elles couvrent au moins ce nombre de carrés de Précision du territoire, de 0 à 100. Les plus petites vont au camp qui les entoure, pour qu'un groupe seul ne sème pas des cercles sur la carte.</French>
+    <Portuguese>As bolsas de terreno isoladas dentro do outro lado, e o seu contorno, só são desenhadas se cobrirem pelo menos estes quadrados de Detalhe do território, de 0 a 100. As menores passam para o lado que as rodeia, para que um só grupo não espalhe anéis pelo mapa.</Portuguese>
+    <Russian>Котлы территории внутри чужой и их контуры рисуются, только если занимают не меньше этого числа квадратов детализации, от 0 до 100. Меньшие отходят окружающей стороне, чтобы одиночные группы не усеивали карту кольцами.</Russian>
+</Key>
+<Key ID="STR_ALIVE_C2ISTAR_FRONT_MIN_MEN">
+    <English>Smallest Force to Bend the Front (men)</English>
+    <Chinese>推動前線所需最少兵力（人）</Chinese>
+    <Chinesesimp>推动前线所需最少兵力（人）</Chinesesimp>
+    <Spanish>Fuerza mínima para mover el frente (hombres)</Spanish>
+    <French>Force minimale pour faire plier le front (hommes)</French>
+    <Portuguese>Força mínima para mover a frente (homens)</Portuguese>
+    <Russian>Наименьшая сила для сдвига фронта (чел.)</Russian>
+</Key>
+<Key ID="STR_ALIVE_C2ISTAR_FRONT_MIN_MEN_COMMENT">
+    <!-- AI-translated; native-speaker review welcome -->
+    <English>Groups within Cluster Radius of each other count together, and they only push the front once they add up to this many men, 4 to 200. At 20, about a platoon, a lone squad never bulges the line.</English>
+    <Chinese>彼此在集結半徑內的部隊合併計算，總人數達到此數才會推動前線，4 到 200。設為 20（約一個排）時，單一班不會讓前線外凸。</Chinese>
+    <Chinesesimp>彼此在集结半径内的部队合并计算，总人数达到此数才会推动前线，4 到 200。设为 20（约一个排）时，单个班不会让前线外凸。</Chinesesimp>
+    <Spanish>Los grupos dentro del Radio de agrupación cuentan juntos, y solo empujan el frente cuando suman estos hombres, de 4 a 200. Con 20, más o menos un pelotón, una escuadra sola nunca abomba la línea.</Spanish>
+    <French>Les groupes dans le Rayon de regroupement comptent ensemble, et ne poussent le front qu'à partir de ce nombre d'hommes, de 4 à 200. À 20, environ une section, un groupe seul ne fait jamais bomber la ligne.</French>
+    <Portuguese>Os grupos dentro do Raio de agrupamento contam juntos e só empurram a frente quando somam estes homens, de 4 a 200. Com 20, cerca de um pelotão, uma secção sozinha nunca faz a linha avançar.</Portuguese>
+    <Russian>Группы в пределах радиуса скопления считаются вместе и сдвигают фронт, только когда в них не меньше этого числа людей, от 4 до 200. При 20, примерно взвод, одиночное отделение линию не выгибает.</Russian>
+</Key>
+<Key ID="STR_ALIVE_C2ISTAR_FRONT_CLUSTER">
+    <English>Cluster Radius (m)</English>
+    <Chinese>集結半徑（公尺）</Chinese>
+    <Chinesesimp>集结半径（米）</Chinesesimp>
+    <Spanish>Radio de agrupación (m)</Spanish>
+    <French>Rayon de regroupement (m)</French>
+    <Portuguese>Raio de agrupamento (m)</Portuguese>
+    <Russian>Радиус скопления (м)</Russian>
+</Key>
+<Key ID="STR_ALIVE_C2ISTAR_FRONT_CLUSTER_COMMENT">
+    <!-- AI-translated; native-speaker review welcome -->
+    <English>Groups closer together than this count as one force, 50 to 1000 m.</English>
+    <Chinese>彼此距離小於此值的部隊算作同一股兵力，50 到 1000 公尺。</Chinese>
+    <Chinesesimp>彼此距离小于此值的部队算作同一股兵力，50 到 1000 米。</Chinesesimp>
+    <Spanish>Los grupos más cerca entre sí que esta distancia cuentan como una sola fuerza, de 50 a 1000 m.</Spanish>
+    <French>Les groupes plus proches que cette distance comptent comme une seule force, de 50 à 1000 m.</French>
+    <Portuguese>Os grupos mais próximos entre si do que esta distância contam como uma só força, de 50 a 1000 m.</Portuguese>
+    <Russian>Группы ближе друг к другу, чем это расстояние, считаются одной силой, от 50 до 1000 м.</Russian>
+</Key>
+<Key ID="STR_ALIVE_C2ISTAR_FRONT_REACH">
+    <English>Group Reach (m)</English>
+    <Chinese>部隊影響範圍（公尺）</Chinese>
+    <Chinesesimp>部队影响范围（米）</Chinesesimp>
+    <Spanish>Alcance de un grupo (m)</Spanish>
+    <French>Portée d'un groupe (m)</French>
+    <Portuguese>Alcance de um grupo (m)</Portuguese>
+    <Russian>Дальность влияния группы (м)</Russian>
+</Key>
+<Key ID="STR_ALIVE_C2ISTAR_FRONT_REACH_COMMENT">
+    <!-- AI-translated; native-speaker review welcome -->
+    <English>How far around a force its push on the front reaches, 200 to 3000 m.</English>
+    <Chinese>兵力對前線的推力可延伸多遠，200 到 3000 公尺。</Chinese>
+    <Chinesesimp>兵力对前线的推力可延伸多远，200 到 3000 米。</Chinesesimp>
+    <Spanish>Hasta dónde llega alrededor de una fuerza su empuje sobre el frente, de 200 a 3000 m.</Spanish>
+    <French>Jusqu'où, autour d'une force, porte sa poussée sur le front, de 200 à 3000 m.</French>
+    <Portuguese>Até onde, à volta de uma força, chega o seu empurrão na frente, de 200 a 3000 m.</Portuguese>
+    <Russian>На каком расстоянии вокруг силы ощущается её давление на фронт, от 200 до 3000 м.</Russian>
+</Key>
+<Key ID="STR_ALIVE_C2ISTAR_FRONT_ARMOUR">
+    <English>Armour Weight (men per tank)</English>
+    <Chinese>裝甲權重（每輛戰車折合人數）</Chinese>
+    <Chinesesimp>装甲权重（每辆坦克折合人数）</Chinesesimp>
+    <Spanish>Peso del blindaje (hombres por carro)</Spanish>
+    <French>Poids des blindés (hommes par char)</French>
+    <Portuguese>Peso da blindagem (homens por carro)</Portuguese>
+    <Russian>Вес брони (человек на танк)</Russian>
+</Key>
+<Key ID="STR_ALIVE_C2ISTAR_FRONT_ARMOUR_COMMENT">
+    <!-- AI-translated; native-speaker review welcome -->
+    <English>How many men a tank counts as when a force is sized, its crew included, 0 to 20. An armoured car counts as three quarters of it.</English>
+    <Chinese>計算兵力大小時一輛戰車折合多少人（含乘員），0 到 20。裝甲車按其四分之三計算。</Chinese>
+    <Chinesesimp>计算兵力大小时一辆坦克折合多少人（含乘员），0 到 20。装甲车按其四分之三计算。</Chinesesimp>
+    <Spanish>Cuántos hombres cuenta un carro, tripulación incluida, al medir una fuerza, de 0 a 20. Un blindado de ruedas cuenta tres cuartas partes.</Spanish>
+    <French>Combien d'hommes compte un char, équipage compris, quand on mesure une force, de 0 à 20. Un blindé à roues compte pour les trois quarts.</French>
+    <Portuguese>Quantos homens conta um carro de combate, com a tripulação, ao medir uma força, de 0 a 20. Um blindado de rodas conta três quartos.</Portuguese>
+    <Russian>Скольким людям равен танк вместе с экипажем при оценке силы, от 0 до 20. Бронемашина считается за три четверти.</Russian>
 </Key>
 </Package></Project>
