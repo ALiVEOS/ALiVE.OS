@@ -3480,6 +3480,7 @@ switch (_operation) do {
         _result = createHashMap;
         if (!isServer) exitWith {};
         private _depth = _args;
+        private _dbg = [_logic, "debug", false] call ALiVE_fnc_HashGet;
         private _heldStates = ["reserve", "reserving", "defend", "defending", "idle"];
         (missionNamespace getVariable ["ALiVE_frontStyle", []]) params [["_s0", 0], ["_s1", 0], ["_s2", 0], ["_s3", 0], ["_s4", 0], ["_s5", 0], ["_s6", 0], ["_s7", 0], ["_s8", 0], ["_s9", 0],
             ["_cellSet", 200], ["_groupsBend", true], ["_groupForce", 0.25], ["_interval", 60], ["_minPocket", 4], ["_minMen", 20], ["_clusterR", 300], ["_groupReach", 1000], ["_armour", 8]];
@@ -3551,7 +3552,7 @@ switch (_operation) do {
         // logged in parts, a long line being cut short in the log
         if (_twiceLog isNotEqualTo (missionNamespace getVariable ["ALiVE_frontTwiceLog", []])) then {
             missionNamespace setVariable ["ALiVE_frontTwiceLog", _twiceLog];
-            for "_q" from 0 to (count _twiceLog - 1) step 6 do { ["OPCOM front territory: held by two sides (grid, place, [side, troops], goes to): %1", _twiceLog select [_q, 6]] call ALiVE_fnc_dump };
+            if (_dbg) then { for "_q" from 0 to (count _twiceLog - 1) step 6 do { ["OPCOM front territory: held by two sides (grid, place, [side, troops], goes to): %1", _twiceLog select [_q, 6]] call ALiVE_fnc_dump }; };
         };
         private _pts = values _byKey;
         _pts sort true;
@@ -3582,6 +3583,8 @@ switch (_operation) do {
         };
 
         private _t0 = diag_tickTime; private _fr0 = diag_frameNo;
+        // the per-pass lines only with the AI Commander's Debug on; otherwise one short line every 10 minutes (AS 12 Dec:
+        // a live server's log)
         private _cell = (worldSize / 120) max _cellSet;
         private _n = ceil (worldSize / _cell);
         private _nn = _n * _n;
@@ -3683,7 +3686,7 @@ switch (_operation) do {
             _result = _cache select 1;
             _cache set [2, serverTime];
             [_cache select 4, _cache select 5, _cache select 6] call _fnc_publish;
-            ["OPCOM front territory: no objective changed hands and no force big enough to bend the front moved, nothing to work out (%1 groups, %2 clusters, %3 ms)", count _groups, count _clusters, round ((diag_tickTime - _t0) * 1000)] call ALiVE_fnc_dump;
+            if (_dbg) then { ["OPCOM front territory: no objective changed hands and no force big enough to bend the front moved, nothing to work out (%1 groups, %2 clusters, %3 ms)", count _groups, count _clusters, round ((diag_tickTime - _t0) * 1000)] call ALiVE_fnc_dump; };
         };
 
         // the cells to work out again
@@ -4288,7 +4291,7 @@ switch (_operation) do {
                         if (!_ok) then {
                             { private _kk = (_cj + (_x select 1)) * _n + _ci + (_x select 0); if ((_sea select _kk) || {(_nearN select _kk) <= 0}) exitWith { _ok = true } } forEach [[0,0],[1,0],[0,1],[1,1],[-1,0],[0,-1],[2,0],[0,2],[-1,-1],[2,2]];
                         };
-                        if (!_ok) then { ["OPCOM front territory: %1 line ends inland at %2", _sd, mapGridPosition _e] call ALiVE_fnc_dump };
+                        if (!_ok && {_dbg}) then { ["OPCOM front territory: %1 line ends inland at %2", _sd, mapGridPosition _e] call ALiVE_fnc_dump };
                     } forEach [_x select 0, _x select (count _x - 1)];
                 };
             } forEach _lines;
@@ -4298,7 +4301,19 @@ switch (_operation) do {
         missionNamespace setVariable ["ALiVE_frontTerritoryCache", [_sig, _result, serverTime, _clusterSig, _cell, _runs, _edgeTris]];
         [_cell, _runs, _edgeTris] call _fnc_publish;
         private _t3 = diag_tickTime;
+        // with Debug off, every 10 minutes: passes worked out, their running time at most (frames x 3 ms), squares redone
+        private _ps = missionNamespace getVariable ["ALiVE_frontPassStats", [0, 0, 0, 0, serverTime]];
+        _ps params ["_pN", "_pWorst", "_pSum", "_pSq", "_pSince"];
+        private _pRun = 3 * (diag_frameNo - _fr0);
+        _ps = [_pN + 1, _pWorst max _pRun, _pSum + _pRun, _pSq + count _sqs, _pSince];
+        if (!_dbg && {serverTime - _pSince >= 600}) then {
+            ["OPCOM front territory: %1 passes in the last %2 min, running time at most %3 ms each on average and %4 ms at worst, %5 squares redone, server %6 fps", _ps select 0, round ((serverTime - _pSince) / 60), round ((_ps select 2) / ((_ps select 0) max 1)), _ps select 1, _ps select 3, round diag_fps] call ALiVE_fnc_dump;
+            _ps = [0, 0, 0, 0, serverTime];
+        };
+        missionNamespace setVariable ["ALiVE_frontPassStats", _ps];
+        if (_dbg) then {
         ["OPCOM front territory: %1 held objectives, %2 groups (%8 of %9 clusters big enough to bend it), %3 x %3 cells of %4 m, %5 runs, %6 attack(s), worked out in %7 ms (%10: groups and forces %11 ms, pockets %13 ms, shading and lines %14 ms); before pinning %15 held objective(s) stood on another side's ground, %16 held by two sides at once, %18 of them contested: %19; server %20 fps; %21 frames, at most %22 ms of running time (a scheduled script runs up to 3 ms a frame); %23 of the double-held went to the side with troops there; shading split: %24 squares in %25 ms, runs %26 ms, lines %27 ms", count _heldPts, count _groups, _n, round _cell, count _runs, count _attacks, round ((_t3 - _t0) * 1000), _bends, count _clusters, format ["%1 cells worked out again", count _dl], round ((_t1 - _t0) * 1000), 0, round ((_t2 - _t1) * 1000), round ((_t3 - _t2) * 1000), _offGround, count _twice, _idleEmpty, count (_contPts apply { [_x select 0, _x select 1] } arrayIntersect (_contPts apply { [_x select 0, _x select 1] })), ((_contPts apply { mapGridPosition [_x select 0, _x select 1] }) arrayIntersect (_contPts apply { mapGridPosition [_x select 0, _x select 1] })) select [0, 12], round diag_fps, diag_frameNo - _fr0, 3 * (diag_frameNo - _fr0), count _twice - count ((_contPts apply { [_x select 0, _x select 1] }) arrayIntersect (_contPts apply { [_x select 0, _x select 1] })), count _sqs, round ((_tq - _t2) * 1000), round ((_tr - _tq) * 1000), round ((_t3 - _tr) * 1000)] call ALiVE_fnc_dump;
+        };
     };
 
     // Frontline: the front line itself, for the map and the trenches: the edge of the ground this commander's side

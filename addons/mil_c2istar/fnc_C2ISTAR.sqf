@@ -1431,6 +1431,15 @@ switch(_operation) do {
             if (ALiVE_c2istar_frontShow != "off" && {(toLower format ["%1", _logic getVariable ["displayMilitarySectors", false]]) == "true"}) then {
                 diag_log "ALiVE C2ISTAR: the front line map and Military Map Sectors are both on and both draw over the same ground, so the map is hard to read. Set Military Map Sectors to off to use the front line map.";
             };
+            // the map draws only Frontline commanders' lines: say so when none is, a couple of minutes in (AS 12 Dec)
+            if (ALiVE_c2istar_frontShow != "off") then {
+                [] spawn {
+                    sleep 120;
+                    if (((missionNamespace getVariable ["OPCOM_INSTANCES", []]) findIf { ([_x, "controltype", ""] call ALiVE_fnc_HashGet) == "frontline" }) < 0) then {
+                        diag_log "ALiVE C2ISTAR: the front line map is on but no AI Commander is set to Frontline, so it has nothing to draw. Set an AI Commander's Commander Type to Frontline, or the front line map to off";
+                    };
+                };
+            };
             if (ALiVE_c2istar_frontShow != "off" && {(format ["%1", _logic getVariable ["displayTraceGrid", "None"]]) != "None"}) then {
                 diag_log "ALiVE C2ISTAR: the front line map and the T.R.A.C.E. System are both on and both shade the same ground, so the map is hard to read. Set the T.R.A.C.E. System to None to use the front line map.";
             };
