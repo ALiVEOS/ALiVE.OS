@@ -3970,6 +3970,33 @@ switch(_operation) do {
                                 ["ML - heliDeliveryWatchdog: %1 RTB dist=%2m AGL=%3m spd=%4km/h t=%5s",
                                     _tProfID, round _distFromDest, round _heliAGLr, _heliSpdR, _phaseTimer] call ALiVE_fnc_dump;
                             };
+                            // It's sent home once. Several stopped short and hung there 40-150 m up, standing still for 2 to 10
+                            // minutes, one until its 600 s ran out, its men gone out by parachute beneath it (DrDetroit, Khe Sanh).
+                            // Still for 20 s, it's sent home again, no sooner than 30 s after the last time: any landing called
+                            // off, waypoints that aren't the way home cleared, engine on, a little lift if it's off the ground
+                            private _rtbStill = if (abs _heliSpdR < 10) then { (_heli getVariable ["alive_ml_rtb_still", 0]) + 5 } else { 0 };
+                            _heli setVariable ["alive_ml_rtb_still", _rtbStill];
+                            if (_rtbStill >= 20 && {_phaseTimer - (_heli getVariable ["alive_ml_rtb_sent_t", -100]) >= 30}
+                                && {_returnPos isEqualType []} && {count _returnPos > 1}) then {
+                                _heli setVariable ["alive_ml_rtb_sent_t", _phaseTimer];
+                                private _grpH = group (driver _heli);
+                                for "_w" from (count (waypoints _grpH)) - 1 to 1 step -1 do {   // 0 is where the group started
+                                    if ((waypointPosition [_grpH, _w]) distance2D _returnPos > 200) then { deleteWaypoint [_grpH, _w]; };
+                                };
+                                [_heli, "NONE"] call ALiVE_fnc_landRemote;
+                                [_heli, true] remoteExecCall ["engineOn", _heli];
+                                _heli flyInHeight 150;
+                                _grpH setSpeedMode "FULL";
+                                _heli move _returnPos;
+                                // the group's move doesn't reach a pilot that's been told to stop; its own doMove does
+                                if (local _heli) then { _heli doMove _returnPos } else { [_heli, _returnPos] remoteExecCall ["doMove", _heli] };
+                                if (!isTouchingGround _heli) then {
+                                    private _vH = velocity _heli;
+                                    _heli setVelocity [_vH select 0, _vH select 1, 8];
+                                };
+                                ["ML - heliDeliveryWatchdog: %1 standing still %2 s on its way home (%3 m up, %4 m from its spot): sent home again.",
+                                    _tProfID, _rtbStill, round _heliAGLr, round _distFromDest] call ALiVE_fnc_dump;
+                            };
                             // Home also counts as done. Where the base is under 1200 m from the drop the distance never
                             // got there, so the helicopter hung over its base until the 600 s ran out: several hovering
                             // over the logistics base at once (#1100)
