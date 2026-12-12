@@ -1,0 +1,428 @@
+version=54;
+center[]={0,0,0};
+class items
+{
+	items=9;
+	class Item0
+	{
+		dataType="Logic";
+		class PositionInfo
+		{
+			position[]={-16,0,-12};
+		};
+		id=0;
+		type="ALiVE_require";
+		class CustomAttributes
+		{
+			nAttributes=0;
+		};
+	};
+	class Item1
+	{
+		dataType="Logic";
+		class PositionInfo
+		{
+			position[]={-8,0,-12};
+		};
+		id=1;
+		type="ALiVE_sys_profile";
+		class CustomAttributes
+		{
+			nAttributes=1;
+			class Attribute0
+			{
+				property="ALiVE_sys_profile_virtualcombat_speedmodifier";
+				expression="_this setVariable ['virtualcombat_speedmodifier',_value,true];";
+				class Value
+				{
+					class data
+					{
+						singleType="STRING";
+						value="0.75";
+					};
+				};
+			};
+		};
+	};
+	class Item2
+	{
+		dataType="Logic";
+		class PositionInfo
+		{
+			position[]={-2512,0,0};
+		};
+		id=2;
+		type="ALiVE_mil_OPCOM";
+		class CustomAttributes
+		{
+			nAttributes=6;
+			class Attribute0
+			{
+				property="ALiVE_mil_opcom_customName";
+				expression="_this setVariable ['customName',_value,true];";
+				class Value
+				{
+					class data
+					{
+						singleType="STRING";
+						value="NATO";
+					};
+				};
+			};
+			class Attribute1
+			{
+				property="ALiVE_mil_opcom_controltype";
+				expression="_this setVariable ['controltype',_value,true];";
+				class Value
+				{
+					class data
+					{
+						singleType="STRING";
+						value="frontline";
+					};
+				};
+			};
+			class Attribute2
+			{
+				property="ALiVE_mil_opcom_factions";
+				expression="_this setVariable ['factions', _value];";
+				class Value
+				{
+					class data
+					{
+						singleType="STRING";
+						value="[""BLU_F""]";
+					};
+				};
+			};
+			class Attribute3
+			{
+				property="ALiVE_mil_opcom_frontDepth";
+				expression="_this setVariable ['frontDepth',_value,true];";
+				class Value
+				{
+					class data
+					{
+						singleType="SCALAR";
+						value=1000;
+					};
+				};
+			};
+			class Attribute4
+			{
+				property="ALiVE_mil_opcom_fieldTrenches";
+				expression="_this setVariable ['fieldTrenches',_value,true];";
+				class Value
+				{
+					class data
+					{
+						singleType="SCALAR";
+						value=2;
+					};
+				};
+			};
+			class Attribute5
+			{
+				property="ALiVE_mil_opcom_frontTrenches";
+				expression="_this setVariable ['frontTrenches',_value,true];";
+				class Value
+				{
+					class data
+					{
+						singleType="STRING";
+						value="true";
+					};
+				};
+			};
+		};
+	};
+	class Item3
+	{
+		dataType="Logic";
+		class PositionInfo
+		{
+			position[]={-2500,0,0};
+		};
+		id=3;
+		type="ALiVE_mil_placement";
+		class CustomAttributes
+		{
+			nAttributes=3;
+			class Attribute0
+			{
+				property="ALiVE_mil_placement_taor";
+				expression="_this setVariable ['taor',_value,true];";
+				class Value
+				{
+					class data
+					{
+						singleType="STRING";
+						value="NATO_AREA";
+					};
+				};
+			};
+			class Attribute1
+			{
+				property="ALiVE_mil_placement_faction";
+				expression="_this setVariable ['faction', _value];";
+				class Value
+				{
+					class data
+					{
+						singleType="STRING";
+						value="BLU_F";
+					};
+				};
+			};
+			class Attribute2
+			{
+				property="ALiVE_mil_placement_size";
+				expression="_this setVariable ['size',_value,true];";
+				class Value
+				{
+					class data
+					{
+						singleType="STRING";
+						value="100";
+					};
+				};
+			};
+		};
+	};
+	class Item4
+	{
+		dataType="Logic";
+		class PositionInfo
+		{
+			position[]={2488,0,0};
+		};
+		id=4;
+		type="ALiVE_mil_OPCOM";
+		class CustomAttributes
+		{
+			nAttributes=6;
+			class Attribute0
+			{
+				property="ALiVE_mil_opcom_customName";
+				expression="_this setVariable ['customName',_value,true];";
+				class Value
+				{
+					class data
+					{
+						singleType="STRING";
+						value="CSAT";
+					};
+				};
+			};
+			class Attribute1
+			{
+				property="ALiVE_mil_opcom_controltype";
+				expression="_this setVariable ['controltype',_value,true];";
+				class Value
+				{
+					class data
+					{
+						singleType="STRING";
+						value="frontline";
+					};
+				};
+			};
+			class Attribute2
+			{
+				property="ALiVE_mil_opcom_factions";
+				expression="_this setVariable ['factions', _value];";
+				class Value
+				{
+					class data
+					{
+						singleType="STRING";
+						value="[""OPF_F""]";
+					};
+				};
+			};
+			class Attribute3
+			{
+				property="ALiVE_mil_opcom_frontDepth";
+				expression="_this setVariable ['frontDepth',_value,true];";
+				class Value
+				{
+					class data
+					{
+						singleType="SCALAR";
+						value=1000;
+					};
+				};
+			};
+			class Attribute4
+			{
+				property="ALiVE_mil_opcom_fieldTrenches";
+				expression="_this setVariable ['fieldTrenches',_value,true];";
+				class Value
+				{
+					class data
+					{
+						singleType="SCALAR";
+						value=2;
+					};
+				};
+			};
+			class Attribute5
+			{
+				property="ALiVE_mil_opcom_frontTrenches";
+				expression="_this setVariable ['frontTrenches',_value,true];";
+				class Value
+				{
+					class data
+					{
+						singleType="STRING";
+						value="true";
+					};
+				};
+			};
+		};
+	};
+	class Item5
+	{
+		dataType="Logic";
+		class PositionInfo
+		{
+			position[]={2500,0,0};
+		};
+		id=5;
+		type="ALiVE_mil_placement";
+		class CustomAttributes
+		{
+			nAttributes=3;
+			class Attribute0
+			{
+				property="ALiVE_mil_placement_taor";
+				expression="_this setVariable ['taor',_value,true];";
+				class Value
+				{
+					class data
+					{
+						singleType="STRING";
+						value="CSAT_AREA";
+					};
+				};
+			};
+			class Attribute1
+			{
+				property="ALiVE_mil_placement_faction";
+				expression="_this setVariable ['faction', _value];";
+				class Value
+				{
+					class data
+					{
+						singleType="STRING";
+						value="OPF_F";
+					};
+				};
+			};
+			class Attribute2
+			{
+				property="ALiVE_mil_placement_size";
+				expression="_this setVariable ['size',_value,true];";
+				class Value
+				{
+					class data
+					{
+						singleType="STRING";
+						value="100";
+					};
+				};
+			};
+		};
+	};
+	class Item6
+	{
+		dataType="Logic";
+		class PositionInfo
+		{
+			position[]={0,0,-12};
+		};
+		id=6;
+		type="ALiVE_mil_c2istar";
+		class CustomAttributes
+		{
+			nAttributes=0;
+		};
+	};
+	class Item7
+	{
+		dataType="Marker";
+		position[]={-2500,0,0};
+		name="NATO_AREA";
+		markerType="ELLIPSE";
+		type="";
+		a=1800;
+		b=1500;
+		colorName="ColorWEST";
+		alpha=0.5;
+		id=7;
+	};
+	class Item8
+	{
+		dataType="Marker";
+		position[]={2500,0,0};
+		name="CSAT_AREA";
+		markerType="ELLIPSE";
+		type="";
+		a=1800;
+		b=1500;
+		colorName="ColorEAST";
+		alpha=0.5;
+		id=8;
+	};
+};
+class connections
+{
+	class LinkIDProvider
+	{
+		nextID=4;
+	};
+	class Links
+	{
+		items=4;
+		class Item0
+		{
+			linkID=0;
+			item0=2;
+			item1=3;
+			class CustomData
+			{
+				type="Sync";
+			};
+		};
+		class Item1
+		{
+			linkID=1;
+			item0=2;
+			item1=5;
+			class CustomData
+			{
+				type="Sync";
+			};
+		};
+		class Item2
+		{
+			linkID=2;
+			item0=4;
+			item1=3;
+			class CustomData
+			{
+				type="Sync";
+			};
+		};
+		class Item3
+		{
+			linkID=3;
+			item0=4;
+			item1=5;
+			class CustomData
+			{
+				type="Sync";
+			};
+		};
+	};
+};

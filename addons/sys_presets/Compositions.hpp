@@ -142,6 +142,15 @@ class Cfg3DEN {
             icon = "\A3\ui_f\data\map\markers\nato\b_inf.paa";
             useSideColorOnIcon = 1;
         };
+        class ALiVE_Preset_frontline {
+            path = "x\alive\addons\sys_presets\compositions\frontline";
+            side = 1;
+            editorCategory = "ALiVE_PresetCat";
+            editorSubcategory = "ALiVE_PresetSub";
+            displayName = "Frontline: NATO and CSAT dig in along a moving front";
+            icon = "\A3\ui_f\data\map\markers\nato\b_inf.paa";
+            useSideColorOnIcon = 1;
+        };
         class ALiVE_Preset_insurgency_fia_against_nato {
             path = "x\alive\addons\sys_presets\compositions\insurgency_fia_against_nato";
             side = 1;
