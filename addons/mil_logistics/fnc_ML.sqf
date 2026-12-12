@@ -13180,7 +13180,7 @@ switch(_operation) do {
                 // within DISMOUNT_RADIUS of the destination, unload infantry
                 // early so they approach on foot. The vehicle then advances
                 // VEHICLE_LEAD_DIST ahead toward the objective as overwatch.
-                // Only triggers once per event (stateData slot 1 used as flag).
+                // Each truck dismounts its own men as it comes in (stateData slot 1 notes the first, for the debug lines).
                 // Transport vehicle profiles are in _eventTransportVehiclesProfiles.
                 // ---------------------------------------------------------------
                 private _DISMOUNT_RADIUS = DISMOUNT_RADIUS;
@@ -13190,7 +13190,7 @@ switch(_operation) do {
 
                 // A truck stuck far out (a jam at a gap, #1147) lets its men out to walk on: under STALL_MOVE metres
                 // in STALL_TIME seconds, out of combat. Looked at even after the first dismount, as the trucks behind
-                // can be jammed too; only a dismount near the objective ends the check for the event.
+                // can be jammed too.
                 if (!_dismountDone || {count _eventTransportVehiclesProfiles > 0}) then {
 
                     if (_debug && {!_dismountDone} && {count _eventTransportVehiclesProfiles > 0}) then {
@@ -13239,7 +13239,9 @@ switch(_operation) do {
                             _stalled = time - (_mark select 1) >= STALL_TIME;
                         };
                         if (_distToDest > _DISMOUNT_RADIUS && {!_stalled}) then { continue };
-                        if (_dismountDone && {!_stalled}) then { continue };
+                        // A later truck still gets its own dismount when it comes in: skipping every truck once the first had
+                        // let its men out kept the second's aboard, 265 m short, and they were handed over as a garrison still
+                        // sitting in it (Altis, two trucks). A truck whose men are already out has none in its cargo below
 
                         // Within dismount radius - check for cargo
                         private _inCargo = +(_vehProfile select 2 select 9); // a copy: releasing each group takes it out of the list
