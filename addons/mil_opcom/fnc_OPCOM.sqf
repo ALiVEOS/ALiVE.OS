@@ -1138,11 +1138,24 @@ switch (_operation) do {
                                 && {(_dugAt findIf { (_x distance2D _c) < 30 }) < 0}) then {
                                 private _plan = [[_c, _dir, _l, format ["%1-front-%2", _id, _x], false, false, [_jS, _jE], format ["%1-front-", _id]], "plan"] call ALiVE_fnc_OPCOMtrenches;
                                 private _veto = _plan get "veto";
+                                // too steep where the line puts it (FLM, 12 Dec: on Stratis nearly every spot was): try a little
+                                // nearer the enemy or further back, then a little along, for a stretch of flatter ground. A moved
+                                // stretch stands alone, so it doesn't share its corners with the next one
+                                private _c0 = _c;
+                                if ((_veto find "the ground falls") >= 0) then {
+                                    private _fw = [sin _dir, cos _dir, 0]; private _al = [cos _dir, -(sin _dir), 0];
+                                    {
+                                        private _cS = (_c vectorAdd (_fw vectorMultiply (_x select 0))) vectorAdd (_al vectorMultiply (_x select 1));
+                                        if ((_dugAt findIf { (_x distance2D _cS) < 30 }) >= 0) then { continue };
+                                        private _pS = [[_cS, _dir, _l, format ["%1-front-%2-%3", _id, round (_cS select 0), round (_cS select 1)], false, false, [[], []], format ["%1-front-", _id]], "plan"] call ALiVE_fnc_OPCOMtrenches;
+                                        if ((_pS get "veto") == "") exitWith { _plan = _pS; _veto = ""; _c = _cS };
+                                    } forEach [[-25, 0], [25, 0], [-50, 0], [50, 0], [0, -20], [0, 20], [-25, -20], [-25, 20]];
+                                };
                                 if (_veto != "") then {
                                     if ((_veto find "player") < 0) then { _tooFew set [_x, time] };
                                     ["OPCOM %1: no front trench at %2: %3", _log, mapGridPosition _c, _veto] call ALiVE_fnc_dump;
                                 } else {
-                                    if ([_plan, "front", format ["along the front at %1", mapGridPosition _c]] call _fnc_dig) then { _dugLen = _dugLen + _l; _digs = _digs + 1; _frontDigTimes pushBack time };
+                                    if ([_plan, "front", format ["along the front at %1%2", mapGridPosition _c, ["", format [", %1 m from where the line put it, that ground being too steep", round (_c distance2D _c0)]] select ((_c distance2D _c0) > 1)]] call _fnc_dig) then { _dugLen = _dugLen + _l; _digs = _digs + 1; _frontDigTimes pushBack time };
                                 };
                             };
                         } forEach _seen;
