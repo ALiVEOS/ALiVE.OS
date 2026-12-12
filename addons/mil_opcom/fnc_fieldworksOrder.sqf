@@ -172,12 +172,39 @@ switch (_op) do {
         while { _oid in _used } do { _n = _n + 1; _oid = format ["%1-%2-%3", _pre, toLower _st, _n] };
         missionNamespace setVariable ["ALiVE_fieldworksNext", _n];
         private _plan = if (_type == "trench") then {
-            [[_c, _dir, _len, _oid, false, false, [[], []], "", _kind != "warroom", [[], allPlayers select { _uid != "" && {getPlayerUID _x == _uid} }] select (_kind == "player")], "plan"] call ALiVE_fnc_OPCOMtrenches
+            private _p = [[_c, _dir, _len, _oid, false, false, [[], []], "", _kind != "warroom", [[], allPlayers select { _uid != "" && {getPlayerUID _x == _uid} }] select (_kind == "player")], "plan"] call ALiVE_fnc_OPCOMtrenches;
+            private _v = _p getOrDefault ["veto", ""];
+            // the War Room picks its spot off the map with no height to go on: when that spot won't take the trench it
+            // tries up to 24 more within 50 m, nearest first, keeping the facing. A player close by or a map the
+            // terrain grid rules out won't change 50 m away, so those stand
+            if (_kind == "warroom" && {_v != ""} && {(_v find "player") < 0} && {(_v find "terrain cell") < 0}) then {
+                private _tries = [];
+                { private _o = _x; { _tries pushBack [_o, _x] } forEach [0, 15, -15, 30, -30, 45, -45] } forEach [0, 10, -10, 20, -20, 35, -35];
+                _tries = _tries select { !(_x isEqualTo [0, 0]) && {((_x select 0) ^ 2 + (_x select 1) ^ 2) <= 2500} };
+                _tries = [_tries, [], { (_x select 0) ^ 2 + (_x select 1) ^ 2 }, "ASCEND"] call BIS_fnc_sortBy;
+                _tries resize ((count _tries) min 24);
+                {
+                    _x params ["_out", "_side"];
+                    private _q = (_c getPos [_out, _dir]) getPos [_side, _dir + 90];
+                    private _t = [[[_q select 0, _q select 1, 0], _dir, _len, _oid, false, false, [[], []], "", false, []], "plan"] call ALiVE_fnc_OPCOMtrenches;
+                    if ((_t getOrDefault ["veto", ""]) == "") exitWith { _p = _t };
+                } forEach _tries;
+                if ((_p getOrDefault ["veto", ""]) != "") then { _p set ["veto", format ["no spot within 50 m will take it (at the picked spot: %1)", _v]] };
+            };
+            _p
         } else {
-            [[_c, _dir, _type, _oid, false, false, false], "planWork"] call ALiVE_fnc_OPCOMtrenches
+            private _p = [[_c, _dir, _type, _oid, false, false, false], "planWork"] call ALiVE_fnc_OPCOMtrenches;
+            // the War Room picks its spot off the map with no height to go on: when that spot won't take the pit it
+            // may move up to 50 m to ground that will, as the AI Commander's do. A player or Zeus digs where they chose
+            if (_kind == "warroom" && {(_p getOrDefault ["veto", ""]) != ""}) then {
+                _p = [[_c, _dir, _type, _oid, false, false, true], "planWork"] call ALiVE_fnc_OPCOMtrenches;
+            };
+            _p
         };
         private _veto = _plan getOrDefault ["veto", "nothing worked out"];
         if (_veto != "") exitWith { [false, "veto", _veto] };
+        // where it is really dug: a dug position the War Room asked for can have moved off the picked spot
+        private _at = if (_type == "trench") then { (((_plan get "ends") select 0) vectorAdd ((_plan get "ends") select 1)) vectorMultiply 0.5 } else { _plan getOrDefault ["centre", _c] };
         private _faction = [_h] call _fnc_faction;
         private _cost = if (_costIn >= 0) then { round _costIn } else { [_h] call _fnc_cost };
         private _pool = [_faction] call _fnc_pool;
@@ -202,8 +229,8 @@ switch (_op) do {
             _busy deleteAt _spot;
             _busy deleteAt _oid;
         };
-        ["Fieldworks: %1 dug for %2 at %3, facing %4, by %5 %8 (id %6, %7 from the force pool)", _type, _st, mapGridPosition _c, round _dir, _by, _oid, _cost, ["(War Room)", format ["(player %1)", _uid], "(Zeus)"] select (["warroom", "player", "zeus"] find _kind)] call ALiVE_fnc_dump;
-        [true, format ["%1 dug at grid %2", _type, mapGridPosition _c], _oid]
+        ["Fieldworks: %1 dug for %2 at %3, facing %4, by %5%8 (id %6, %7 from the force pool)", _type, _st, mapGridPosition _at, round _dir, _by, _oid, _cost, [[" (War Room)", ""] select ((_by find "War Room") == 0), format [" (player %1)", _uid], " (Zeus)"] select (["warroom", "player", "zeus"] find _kind)] call ALiVE_fnc_dump;
+        [true, format ["%1 dug at grid %2", _type, mapGridPosition _at], _oid]
     };
 
     case "fill": {
