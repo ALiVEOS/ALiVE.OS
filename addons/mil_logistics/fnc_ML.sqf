@@ -70,6 +70,8 @@ ARJay & Jman
 #define LZ_VERTICAL_CHECK_HEIGHT 35
 #define LZ_MAX_GRADIENT 15
 #define LZ_MAX_SEARCH_ATTEMPTS 8
+// after this each landing spot search pass makes only its first try (DrDetroit, Khe Sanh: 2-4 minutes a search)
+#define LZ_SEARCH_SECONDS 10
 #define LZ_SEARCH_RADIUS_INCREMENT 25
 #define FUEL_WATCHDOG_STARTUP_DELAY 300
 #define FUEL_WATCHDOG_CHECK_INTERVAL 10
@@ -870,7 +872,10 @@ switch(_operation) do {
         } forEach _candidateRoads;
 
         // --- Pass 2: BIS_fnc_findSafePos, strict 30m secondary check ---
-        while {count _clearPos == 0 && _attempts < LZ_MAX_SEARCH_ATTEMPTS} do {
+        // Each pass makes at least its first try, and more only within LZ_SEARCH_SECONDS: in thick jungle each try can take
+        // 20-40 s and find nothing, and the 16 tries held up every other delivery for 2-4 minutes. Nothing found ends as before
+        private _lzDeadline = diag_tickTime + LZ_SEARCH_SECONDS;
+        while {count _clearPos == 0 && _attempts < LZ_MAX_SEARCH_ATTEMPTS && {_attempts == 0 || {diag_tickTime < _lzDeadline}}} do {
             private _candidate = [
                 _centerPos,
                 LZ_MIN_CLEAR_RADIUS,
@@ -925,11 +930,11 @@ switch(_operation) do {
 
         // --- Pass 3: Relaxed 20m secondary check ---
         // Last resort before accepting the raw fallback position.
+        private _attempts3 = 0;
         if (count _clearPos == 0) then {
             ["ML - prepareHelicopterLZ: Strict check failed, relaxed retry near %1", _centerPos] call ALiVE_fnc_dump;
-            private _attempts3 = 0;
             private _curRadius3 = _searchRadius;
-            while {count _clearPos == 0 && _attempts3 < LZ_MAX_SEARCH_ATTEMPTS} do {
+            while {count _clearPos == 0 && _attempts3 < LZ_MAX_SEARCH_ATTEMPTS && {_attempts3 == 0 || {diag_tickTime < _lzDeadline}}} do {
                 private _candidate3 = [
                     _centerPos, LZ_MIN_CLEAR_RADIUS, _curRadius3, 10, 0, LZ_MAX_GRADIENT, 0
                 ] call BIS_fnc_findSafePos;
@@ -959,8 +964,8 @@ switch(_operation) do {
             // insertion the raw centre sits in the sea and the heli would hover there
             // until the fuel watchdog despawns it. Snap to nearest land (within ~1.2km).
             _clearPos = [_centerPos, 1200] call _fnc_snapToLand;
-            ["ML - prepareHelicopterLZ: WARNING - No clear LZ found after %1 attempts, using %2 (was-water: %3)",
-                LZ_MAX_SEARCH_ATTEMPTS, _clearPos, surfaceIsWater _centerPos] call ALiVE_fnc_dump;
+            ["ML - prepareHelicopterLZ: WARNING - No clear LZ found after %1 attempts (%4 s), using %2 (was-water: %3)",
+                _attempts + _attempts3, _clearPos, surfaceIsWater _centerPos, round (diag_tickTime - _lzDeadline + LZ_SEARCH_SECONDS)] call ALiVE_fnc_dump;
         };
 
         // Move blocking infantry clear of the chosen LZ. These spots are picked round the base a delivery
@@ -2760,8 +2765,9 @@ switch(_operation) do {
         private _returnPosition     = _args select 3;
         private _debug              = _args select 4;
         private _heliTaskKey        = _args param [5, ""];   // #426 - convoy-task latch key ("" = untasked)
+        private _wdEvent            = _args param [6, []];   // the delivery, so the watchdog can start a troop helicopter's landing itself
 
-        [_transportProfileID, _vehicleProfileID, _eventPosition, _returnPosition, _debug, _heliTaskKey] spawn {
+        [_transportProfileID, _vehicleProfileID, _eventPosition, _returnPosition, _debug, _heliTaskKey, _logic, _wdEvent] spawn {
 
             private _tProfID   = _this select 0;
             private _vProfID   = _this select 1;
@@ -2769,6 +2775,8 @@ switch(_operation) do {
             private _returnPos = _this select 3;
             private _dbg       = _this select 4;
             private _heliKey   = _this param [5, ""];
+            private _mlLogic   = _this param [6, objNull];
+            private _wdEvent   = _this param [7, []];
 
             // #426 - first-write-wins terminal latch for the heli protect/shoot-down
             // tasks. "arrived" is written authoritatively by the ML event state machine
@@ -3719,6 +3727,21 @@ switch(_operation) do {
                                 // parachute. The unload thread lets go at its own 180 s, which starts a little later.
                                 private _passengers = (crew _heli) select { alive _x && {group _x != group (driver _heli)} };
                                 private _troopsClear = (!_isSlingHeli) && {_passengers isEqualTo [] || {_heli getVariable ["alive_ml_troops_out", false]}};
+                                // At its spot with men aboard, it's landed by the delivery, which looks at its helicopters in turn
+                                // with every other delivery. When that falls behind (a landing spot search took 2-4 minutes, DrDetroit,
+                                // Khe Sanh) it hovered until its time ran out and its men went out by parachute. After 20 s the
+                                // landing is started from here; the delivery then sees it done and doesn't start it again
+                                if (!_isSlingHeli && {_passengers isNotEqualTo []} && {_phaseTimer >= 20} && {!isNull _mlLogic} && {_wdEvent isNotEqualTo []}) then {
+                                    private _tProfL = [ALIVE_profileHandler, "getProfile", _tProfID] call ALIVE_fnc_profileHandler;
+                                    if (isNil "_tProfL") exitWith {};
+                                    private _doneL = [_tProfL, "alive_ml_delivered", false] call ALIVE_fnc_hashGet;
+                                    if (!isNil "_doneL" && {_doneL isEqualTo true}) exitWith {};
+                                    [_tProfL, "alive_ml_delivered", true] call ALIVE_fnc_hashSet;
+                                    [_tProfL, "alive_ml_sling_ready", false] call ALIVE_fnc_hashSet;
+                                    ["ML - heliDeliveryWatchdog: %1 at its spot %2 s with %3 aboard and not told to land yet: landing it now (%4 m up).",
+                                        _tProfID, _phaseTimer, count _passengers, round _heliAGLu] call ALiVE_fnc_dump;
+                                    [_mlLogic, "unloadTransportHelicopter", [_wdEvent, _tProfL]] call MAINCLASS;
+                                };
                                 if (isTouchingGround _heli) then { _groundTimer = _groundTimer + 5; };
                                 // Supplies in its hold (a player's crate sent by Helicopter, or an AI payload): it sets down
                                 // and puts them out itself, then goes home. With nobody aboard it counted as clear the moment
@@ -11650,7 +11673,7 @@ switch(_operation) do {
                             };
 
                             [_logic, "spawnHeliDeliveryWatchdog", [
-                                _x, _vProfID, _destPos, _returnPos, _debug, _wdKey
+                                _x, _vProfID, _destPos, _returnPos, _debug, _wdKey, _event
                             ]] call MAINCLASS;
                             if (_debug) then {
                                 ["ML - heliTransportStart: Delivery watchdog started for transport %1 vehicle %2", _x, _vProfID] call ALiVE_fnc_dump;
