@@ -3788,7 +3788,10 @@ switch (_operation) do {
             if !(_sea select _k) then {
                 private _vals = _sides apply { ((_bForce get _x) select _k) + (if (_x in _cf) then { (_cf get _x) select _k } else { 0 }) };
                 private _best = selectMax _vals;
-                if (_best <= 1e-6) then {
+                // a dead heat: only objectives two sides both claim reach here, each side pulling the same, so the cell
+                // is settled as one no force reaches (Jman 12 Dec: the first side by name took them all, a square-cornered
+                // corridor of its colour running out to a contested objective)
+                if (_best <= 1e-6 || {({ _x > _best - 1e-6 } count _vals) > 1}) then {
                     // no force here: each side's pull from its 3 nearest held objectives, weighted by distance, and the
                     // side pulling hardest has it; the value is how much harder, so the edge between two such areas bends
                     // with the objectives round it (AS 11 Dec: straight lines, nearest objective only, looked ruled)
