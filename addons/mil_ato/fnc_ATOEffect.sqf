@@ -163,6 +163,9 @@ Jman
 // sweep stops as soon as the aircraft does.
 #define SWEEP_SPAN 300
 
+#define ATO_RADIO_DELAY (2 + random 3)
+#define ATO_RADIO_DELAY_AIRCRAFT_LOSS (5 + random 5)
+
 private ["_result"];
 
 TRACE_1("ATO Effect - input",_this);
@@ -3152,7 +3155,13 @@ switch(_operation) do {
                     _sideObject = [_sideText] call ALIVE_fnc_sideTextToObject;
                 };
 
-                [_sideText, [objNull, _message, "side", _sideObject, false, false, false, true, _hqClass]] call ALIVE_fnc_radioBroadcastToSide;
+                private _broadcast = [_sideText, [objNull, _message, "side", _sideObject, false, false, false, true, _hqClass]];
+                private _delay = if (_key isEqualTo "STR_ALIVE_ATO_AIRCRAFT_LOST") then {
+                    ATO_RADIO_DELAY_AIRCRAFT_LOSS
+                } else {
+                    ATO_RADIO_DELAY
+                };
+                [ALIVE_fnc_radioBroadcastToSide, _broadcast, _delay] call CBA_fnc_waitAndExecute;
                 _detail = _message;
             };
 
