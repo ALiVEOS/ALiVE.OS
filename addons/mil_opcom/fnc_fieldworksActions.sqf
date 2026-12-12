@@ -249,7 +249,9 @@ switch (_op) do {
         if (isNil "ALiVE_fieldworksPlacing") exitWith {};
         ALiVE_fieldworksPlacing params ["", "", "_draw", "_ids", ["_helpers", [[], [], objNull]]];
         ALiVE_fieldworksPlacing = nil;
-        { deleteVehicle _x } forEach ((_helpers select 0) + (_helpers select 1) + [_helpers select 2]);
+        // hidden and moved off first: a deleted object is still there until the frame ends, and where the player is the
+        // server too the dig is checked in that same frame (#1272: "Sign_Sphere25cm_F is in the way")
+        { _x hideObject true; _x setPosATL [0, 0, 0]; deleteVehicle _x } forEach ((_helpers select 0) + (_helpers select 1) + [_helpers select 2]);
         removeMissionEventHandler ["Draw3D", _draw];
         { player removeAction _x } forEach _ids;
     };
