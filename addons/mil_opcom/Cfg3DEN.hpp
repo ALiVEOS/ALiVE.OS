@@ -3,6 +3,16 @@
 class Cfg3DEN {
     class Attributes {
         class ALiVE_FilteredMultiSelect_Base;
+        // ALiVE Fieldworks (#1264): who may dig and who may fill in, on the shared Who Can list (ALiVE_fnc_siteWho)
+        class ALiVE_SideChoiceMulti;
+        class ALiVE_FieldworksDigChoice: ALiVE_SideChoiceMulti {
+            attributeLoad = "[_this, _value, 'STR_ALIVE_FIELDWORKS_DIG_WHO', 'SIDE', 'STR_ALIVE_FIELDWORKS_WHO_', ''] call compile preprocessFileLineNumbers '\x\alive\addons\main\fnc_siteWhoEdenLoad.sqf'";
+            attributeSave = "[_this, 'SIDE'] call compile preprocessFileLineNumbers '\x\alive\addons\main\fnc_siteWhoEdenSave.sqf'";
+        };
+        class ALiVE_FieldworksFillChoice: ALiVE_SideChoiceMulti {
+            attributeLoad = "[_this, _value, 'STR_ALIVE_FIELDWORKS_FILL_WHO', 'SIDE', 'STR_ALIVE_FIELDWORKS_WHO_', ''] call compile preprocessFileLineNumbers '\x\alive\addons\main\fnc_siteWhoEdenLoad.sqf'";
+            attributeSave = "[_this, 'SIDE'] call compile preprocessFileLineNumbers '\x\alive\addons\main\fnc_siteWhoEdenSave.sqf'";
+        };
         class ALiVE_HVTClassChoice: ALiVE_FilteredMultiSelect_Base {
             attributeLoad = "[_this, 'CLASS', _value, '$STR_ALIVE_OPCOM_HVT_CLASS'] call compile preprocessFileLineNumbers '\x\alive\addons\mil_opcom\fnc_hvtEdenChoiceLoad.sqf'";
             attributeSave = "[_this] call compile preprocessFileLineNumbers '\x\alive\addons\mil_opcom\fnc_hvtEdenChoiceSave.sqf'";

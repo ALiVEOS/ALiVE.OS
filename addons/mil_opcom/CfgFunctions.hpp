@@ -116,6 +116,26 @@ class cfgFunctions {
                                 file = "\x\alive\addons\mil_opcom\fnc_fieldworksOrder.sqf";
                                 ALIVE_RECOMPILE;
                         };
+                        class fieldworksRequest {
+                                description = "Issue #1264: the players' and Zeus's dig and fill requests, checked on the server";
+                                file = "\x\alive\addons\mil_opcom\fnc_fieldworksRequest.sqf";
+                                ALIVE_RECOMPILE;
+                        };
+                        class fieldworksInit {
+                                description = "Issue #1264: the ALiVE Fieldworks module";
+                                file = "\x\alive\addons\mil_opcom\fnc_fieldworksInit.sqf";
+                                ALIVE_RECOMPILE;
+                        };
+                        class fieldworksActions {
+                                description = "Issue #1264: the players' Dig Trench Here and Fill In This Trench actions";
+                                file = "\x\alive\addons\mil_opcom\fnc_fieldworksActions.sqf";
+                                ALIVE_RECOMPILE;
+                        };
+                        class fieldworksZeus {
+                                description = "Issue #1264: Zeus's Dig Trench and Fill In Trench modules";
+                                file = "\x\alive\addons\mil_opcom\fnc_fieldworksZeus.sqf";
+                                ALIVE_RECOMPILE;
+                        };
                         class OPCOMsecurityPatrols {
                                 description = "Issue #1087: reserve groups patrol between quiet rear objectives";
                                 file = "\x\alive\addons\mil_opcom\fnc_OPCOMsecurityPatrols.sqf";

@@ -1902,4 +1902,843 @@
     <Portuguese>Usado pelas áreas de posicionamento sincronizadas com este comandante cujo próprio ajuste fica em branco ou em Padrão; o valor da própria área prevalece. O que acontece quando o veículo estacionado de uma reserva é destruído antes de a reserva despertar. Surgir como infantaria (padrão) = a tripulação e a infantaria do grupo surgem a pé, sem veículo, ao lado de um edifício próximo, como uma reserva de infantaria normal. Descartar silenciosamente = o grupo é removido da reserva sem surgir, e a força diminui a cada veículo perdido.</Portuguese>
     <Russian>Используется зонами размещения, синхронизированными с этим командующим, где собственная настройка оставлена пустой или «По умолчанию»; собственное значение зоны имеет приоритет. Что происходит, когда припаркованная техника резерва уничтожается до пробуждения резерва. Появиться как пехота (по умолчанию) = экипаж и пехота группы появляются пешими, без техники, у ближайшего здания, как обычный пехотный резерв. Тихо удалить = группа удаляется из резерва без появления, и силы уменьшаются с каждой потерянной машиной.</Russian>
 </Key>
+<Key ID="STR_ALIVE_FIELDWORKS">
+    <English>ALiVE Fieldworks</English>
+    <Chinese>ALiVE 野戰工事</Chinese>
+    <Chinesesimp>ALiVE 野战工事</Chinesesimp>
+    <Spanish>ALiVE Fortificaciones</Spanish>
+    <French>ALiVE Travaux de campagne</French>
+    <Portuguese>ALiVE Fortificações</Portuguese>
+    <Russian>ALiVE Полевые укрепления</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_COMMENT">
+    <English>Lets players dig trenches and fill them in, by the rules set here, and gives Zeus Dig Trench and Fill In Trench modules. Without this module nobody can.</English>
+    <Chinese>讓玩家依此處的規則挖掘及填平壕溝，並為宙斯提供「挖掘壕溝」與「填平壕溝」模組。沒有此模組時無人可挖。</Chinese>
+    <Chinesesimp>让玩家按此处的规则挖掘和填平壕沟，并为宙斯提供“挖掘壕沟”和“填平壕沟”模块。没有此模块时无人可挖。</Chinesesimp>
+    <Spanish>Permite a los jugadores cavar trincheras y rellenarlas según las reglas fijadas aquí, y da a Zeus los módulos Cavar trinchera y Rellenar trinchera. Sin este módulo nadie puede.</Spanish>
+    <French>Permet aux joueurs de creuser des tranchées et de les reboucher selon les règles définies ici, et donne à Zeus les modules Creuser une tranchée et Reboucher une tranchée. Sans ce module, personne ne peut.</French>
+    <Portuguese>Permite aos jogadores cavar trincheiras e tapá-las segundo as regras definidas aqui, e dá ao Zeus os módulos Cavar trincheira e Tapar trincheira. Sem este módulo ninguém pode.</Portuguese>
+    <Russian>Позволяет игрокам копать окопы и засыпать их по заданным здесь правилам, а Зевсу даёт модули «Выкопать окоп» и «Засыпать окоп». Без этого модуля копать не может никто.</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_USAGE">
+    <English>Place one anywhere. A side needs an AI Commander to keep its trenches, so they are saved with the mission.</English>
+    <Chinese>放置於任意位置。陣營需要一位 AI 指揮官來保管其壕溝，壕溝才會隨任務存檔。</Chinese>
+    <Chinesesimp>放置于任意位置。阵营需要一位 AI 指挥官来保管其壕沟，壕沟才会随任务存档。</Chinesesimp>
+    <Spanish>Colócalo en cualquier sitio. Un bando necesita un Comandante IA que guarde sus trincheras, para que se guarden con la misión.</Spanish>
+    <French>Placez-le n'importe où. Un camp a besoin d'un Commandant IA pour garder ses tranchées, afin qu'elles soient sauvegardées avec la mission.</French>
+    <Portuguese>Coloque-o em qualquer lugar. Um lado precisa de um Comandante IA para guardar as suas trincheiras, para que sejam salvas com a missão.</Portuguese>
+    <Russian>Поставьте в любом месте. Стороне нужен ИИ-командир, который хранит её окопы, чтобы они сохранялись вместе с миссией.</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_DIG_WHO">
+    <English>Who Can Dig</English>
+    <Chinese>誰可挖掘</Chinese>
+    <Chinesesimp>谁可挖掘</Chinesesimp>
+    <Spanish>Quién puede cavar</Spanish>
+    <French>Qui peut creuser</French>
+    <Portuguese>Quem pode cavar</Portuguese>
+    <Russian>Кто может копать</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_DIG_WHO_COMMENT">
+    <English>Any ticked row lets a player dig, if they also pass the rank, condition and items below. With none ticked only admins can. Admins can always dig.</English>
+    <Chinese>勾選的任一項都允許玩家挖掘，但仍須符合下方的軍階、條件與物品。全部不勾選時只有管理員可挖。管理員一律可挖。</Chinese>
+    <Chinesesimp>勾选的任一项都允许玩家挖掘，但仍须符合下方的军衔、条件和物品。全部不勾选时只有管理员可挖。管理员始终可挖。</Chinesesimp>
+    <Spanish>Cualquier fila marcada deja cavar a un jugador, si además cumple el rango, la condición y los objetos de abajo. Sin ninguna marcada solo pueden los administradores. Los administradores siempre pueden.</Spanish>
+    <French>Toute ligne cochée permet à un joueur de creuser, s'il remplit aussi le grade, la condition et les objets ci-dessous. Sans aucune ligne cochée, seuls les administrateurs le peuvent. Les administrateurs le peuvent toujours.</French>
+    <Portuguese>Qualquer linha marcada deixa um jogador cavar, se também cumprir a patente, a condição e os itens abaixo. Sem nenhuma marcada só os administradores podem. Os administradores podem sempre.</Portuguese>
+    <Russian>Любая отмеченная строка разрешает игроку копать, если он также проходит по званию, условию и предметам ниже. Если ничего не отмечено, копать могут только администраторы. Администраторы могут всегда.</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_FILL_WHO">
+    <English>Who Can Fill In</English>
+    <Chinese>誰可填平</Chinese>
+    <Chinesesimp>谁可填平</Chinesesimp>
+    <Spanish>Quién puede rellenar</Spanish>
+    <French>Qui peut reboucher</French>
+    <Portuguese>Quem pode tapar</Portuguese>
+    <Russian>Кто может засыпать</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_FILL_WHO_COMMENT">
+    <English>Any ticked row lets a player fill a trench in, if they also pass the rank and condition below. Which trenches is set by Trenches They Can Fill In. Admins and Zeus can always fill in any trench.</English>
+    <Chinese>勾選的任一項都允許玩家填平壕溝，但仍須符合下方的軍階與條件。可填平哪些壕溝由「可填平的壕溝」決定。管理員與宙斯一律可填平任何壕溝。</Chinese>
+    <Chinesesimp>勾选的任一项都允许玩家填平壕沟，但仍须符合下方的军衔和条件。可填平哪些壕沟由“可填平的壕沟”决定。管理员和宙斯始终可填平任何壕沟。</Chinesesimp>
+    <Spanish>Cualquier fila marcada deja a un jugador rellenar una trinchera, si además cumple el rango y la condición de abajo. Cuáles se fija en Trincheras que puede rellenar. Los administradores y Zeus siempre pueden rellenar cualquiera.</Spanish>
+    <French>Toute ligne cochée permet à un joueur de reboucher une tranchée, s'il remplit aussi le grade et la condition ci-dessous. Lesquelles, c'est Tranchées rebouchables qui le dit. Les administrateurs et Zeus peuvent toujours reboucher n'importe laquelle.</French>
+    <Portuguese>Qualquer linha marcada deixa um jogador tapar uma trincheira, se também cumprir a patente e a condição abaixo. Quais é definido em Trincheiras que pode tapar. Os administradores e o Zeus podem sempre tapar qualquer uma.</Portuguese>
+    <Russian>Любая отмеченная строка разрешает игроку засыпать окоп, если он также проходит по званию и условию ниже. Какие именно — задаёт «Какие окопы можно засыпать». Администраторы и Зевс могут засыпать любой окоп.</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_WHO_SIDE">
+    <English>Anyone on the side</English>
+    <Chinese>陣營內任何人</Chinese>
+    <Chinesesimp>阵营内任何人</Chinesesimp>
+    <Spanish>Cualquiera del bando</Spanish>
+    <French>N'importe qui du camp</French>
+    <Portuguese>Qualquer um do lado</Portuguese>
+    <Russian>Любой на стороне</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_WHO_SIDE_COMMENT">
+    <English>Every player, on their own side.</English>
+    <Chinese>所有玩家，限於己方陣營。</Chinese>
+    <Chinesesimp>所有玩家，限于己方阵营。</Chinesesimp>
+    <Spanish>Todos los jugadores, para su propio bando.</Spanish>
+    <French>Tous les joueurs, pour leur propre camp.</French>
+    <Portuguese>Todos os jogadores, para o próprio lado.</Portuguese>
+    <Russian>Все игроки, для своей стороны.</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_WHO_LEADER">
+    <English>Group leaders</English>
+    <Chinese>小隊長</Chinese>
+    <Chinesesimp>小队长</Chinesesimp>
+    <Spanish>Líderes de grupo</Spanish>
+    <French>Chefs de groupe</French>
+    <Portuguese>Líderes de grupo</Portuguese>
+    <Russian>Командиры групп</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_WHO_LEADER_COMMENT">
+    <English>Players leading a group with another player in it.</English>
+    <Chinese>帶領含有其他玩家之小隊的玩家。</Chinese>
+    <Chinesesimp>带领含有其他玩家之小队的玩家。</Chinesesimp>
+    <Spanish>Jugadores que lideran un grupo con otro jugador dentro.</Spanish>
+    <French>Joueurs qui mènent un groupe comptant un autre joueur.</French>
+    <Portuguese>Jogadores que lideram um grupo com outro jogador.</Portuguese>
+    <Russian>Игроки, ведущие группу, в которой есть другой игрок.</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_WHO_ITEM">
+    <English>Carrying an access item</English>
+    <Chinese>攜帶通行物品者</Chinese>
+    <Chinesesimp>携带通行物品者</Chinesesimp>
+    <Spanish>Con un objeto de acceso</Spanish>
+    <French>Porteur d'un objet d'accès</French>
+    <Portuguese>Com um item de acesso</Portuguese>
+    <Russian>С предметом доступа</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_WHO_ITEM_COMMENT">
+    <English>Players carrying the ALiVE tablet or one of Player Combat Logistics' access items.</English>
+    <Chinese>攜帶 ALiVE 平板或玩家戰鬥後勤通行物品的玩家。</Chinese>
+    <Chinesesimp>携带 ALiVE 平板或玩家战斗后勤通行物品的玩家。</Chinesesimp>
+    <Spanish>Jugadores con la tableta ALiVE o uno de los objetos de acceso de Logística de combate de jugadores.</Spanish>
+    <French>Joueurs portant la tablette ALiVE ou un des objets d'accès de la Logistique de combat des joueurs.</French>
+    <Portuguese>Jogadores com o tablet ALiVE ou um dos itens de acesso da Logística de combate dos jogadores.</Portuguese>
+    <Russian>Игроки с планшетом ALiVE или одним из предметов доступа модуля боевой логистики игроков.</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_WHO_LIST">
+    <English>Named in the list</English>
+    <Chinese>名單中的人</Chinese>
+    <Chinesesimp>名单中的人</Chinesesimp>
+    <Spanish>Nombrados en la lista</Spanish>
+    <French>Nommés dans la liste</French>
+    <Portuguese>Nomeados na lista</Portuguese>
+    <Russian>Указанные в списке</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_WHO_LIST_COMMENT">
+    <English>Players named in the list below: a player ID, a unit class or a slot's variable name.</English>
+    <Chinese>下方名單中列出的玩家：玩家 ID、單位類別或欄位變數名稱。</Chinese>
+    <Chinesesimp>下方名单中列出的玩家：玩家 ID、单位类别或栏位变量名。</Chinesesimp>
+    <Spanish>Jugadores nombrados en la lista de abajo: un ID de jugador, una clase de unidad o el nombre de variable de un puesto.</Spanish>
+    <French>Joueurs nommés dans la liste ci-dessous : un ID de joueur, une classe d'unité ou le nom de variable d'un emplacement.</French>
+    <Portuguese>Jogadores nomeados na lista abaixo: um ID de jogador, uma classe de unidade ou o nome de variável de um slot.</Portuguese>
+    <Russian>Игроки из списка ниже: ID игрока, класс юнита или имя переменной слота.</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_DIG_LIST">
+    <English>Diggers List</English>
+    <Chinese>挖掘者名單</Chinese>
+    <Chinesesimp>挖掘者名单</Chinesesimp>
+    <Spanish>Lista de quienes cavan</Spanish>
+    <French>Liste des creuseurs</French>
+    <Portuguese>Lista de quem cava</Portuguese>
+    <Russian>Список копающих</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_DIG_LIST_COMMENT">
+    <English>For Named in the list: player IDs, unit classes or slot variable names, separated by commas.</English>
+    <Chinese>用於「名單中的人」：玩家 ID、單位類別或欄位變數名稱，以逗號分隔。</Chinese>
+    <Chinesesimp>用于“名单中的人”：玩家 ID、单位类别或栏位变量名，以逗号分隔。</Chinesesimp>
+    <Spanish>Para Nombrados en la lista: IDs de jugador, clases de unidad o nombres de variable de puesto, separados por comas.</Spanish>
+    <French>Pour Nommés dans la liste : IDs de joueurs, classes d'unités ou noms de variables d'emplacements, séparés par des virgules.</French>
+    <Portuguese>Para Nomeados na lista: IDs de jogador, classes de unidade ou nomes de variável de slot, separados por vírgulas.</Portuguese>
+    <Russian>Для «Указанные в списке»: ID игроков, классы юнитов или имена переменных слотов через запятую.</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_FILL_LIST">
+    <English>Fillers List</English>
+    <Chinese>填平者名單</Chinese>
+    <Chinesesimp>填平者名单</Chinesesimp>
+    <Spanish>Lista de quienes rellenan</Spanish>
+    <French>Liste des reboucheurs</French>
+    <Portuguese>Lista de quem tapa</Portuguese>
+    <Russian>Список засыпающих</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_FILL_LIST_COMMENT">
+    <English>For Named in the list: player IDs, unit classes or slot variable names, separated by commas.</English>
+    <Chinese>用於「名單中的人」：玩家 ID、單位類別或欄位變數名稱，以逗號分隔。</Chinese>
+    <Chinesesimp>用于“名单中的人”：玩家 ID、单位类别或栏位变量名，以逗号分隔。</Chinesesimp>
+    <Spanish>Para Nombrados en la lista: IDs de jugador, clases de unidad o nombres de variable de puesto, separados por comas.</Spanish>
+    <French>Pour Nommés dans la liste : IDs de joueurs, classes d'unités ou noms de variables d'emplacements, séparés par des virgules.</French>
+    <Portuguese>Para Nomeados na lista: IDs de jogador, classes de unidade ou nomes de variável de slot, separados por vírgulas.</Portuguese>
+    <Russian>Для «Указанные в списке»: ID игроков, классы юнитов или имена переменных слотов через запятую.</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_DIG_RANK">
+    <English>Lowest Rank to Dig</English>
+    <Chinese>挖掘最低軍階</Chinese>
+    <Chinesesimp>挖掘最低军衔</Chinesesimp>
+    <Spanish>Rango mínimo para cavar</Spanish>
+    <French>Grade minimum pour creuser</French>
+    <Portuguese>Patente mínima para cavar</Portuguese>
+    <Russian>Минимальное звание для копания</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_DIG_RANK_COMMENT">
+    <English>A player below this rank can't dig.</English>
+    <Chinese>低於此軍階的玩家無法挖掘。</Chinese>
+    <Chinesesimp>低于此军衔的玩家无法挖掘。</Chinesesimp>
+    <Spanish>Un jugador por debajo de este rango no puede cavar.</Spanish>
+    <French>Un joueur sous ce grade ne peut pas creuser.</French>
+    <Portuguese>Um jogador abaixo desta patente não pode cavar.</Portuguese>
+    <Russian>Игрок ниже этого звания копать не может.</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_FILL_RANK">
+    <English>Lowest Rank to Fill In</English>
+    <Chinese>填平最低軍階</Chinese>
+    <Chinesesimp>填平最低军衔</Chinesesimp>
+    <Spanish>Rango mínimo para rellenar</Spanish>
+    <French>Grade minimum pour reboucher</French>
+    <Portuguese>Patente mínima para tapar</Portuguese>
+    <Russian>Минимальное звание для засыпки</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_FILL_RANK_COMMENT">
+    <English>A player below this rank can't fill a trench in.</English>
+    <Chinese>低於此軍階的玩家無法填平壕溝。</Chinese>
+    <Chinesesimp>低于此军衔的玩家无法填平壕沟。</Chinesesimp>
+    <Spanish>Un jugador por debajo de este rango no puede rellenar una trinchera.</Spanish>
+    <French>Un joueur sous ce grade ne peut pas reboucher une tranchée.</French>
+    <Portuguese>Um jogador abaixo desta patente não pode tapar uma trincheira.</Portuguese>
+    <Russian>Игрок ниже этого звания засыпать окоп не может.</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_RANK_ANY">
+    <English>Any</English>
+    <Chinese>任何</Chinese>
+    <Chinesesimp>任何</Chinesesimp>
+    <Spanish>Cualquiera</Spanish>
+    <French>Tous</French>
+    <Portuguese>Qualquer</Portuguese>
+    <Russian>Любое</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_RANK_CORPORAL">
+    <English>Corporal</English>
+    <Chinese>下士</Chinese>
+    <Chinesesimp>下士</Chinesesimp>
+    <Spanish>Cabo</Spanish>
+    <French>Caporal</French>
+    <Portuguese>Cabo</Portuguese>
+    <Russian>Капрал</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_RANK_SERGEANT">
+    <English>Sergeant</English>
+    <Chinese>中士</Chinese>
+    <Chinesesimp>中士</Chinesesimp>
+    <Spanish>Sargento</Spanish>
+    <French>Sergent</French>
+    <Portuguese>Sargento</Portuguese>
+    <Russian>Сержант</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_RANK_LIEUTENANT">
+    <English>Lieutenant</English>
+    <Chinese>中尉</Chinese>
+    <Chinesesimp>中尉</Chinesesimp>
+    <Spanish>Teniente</Spanish>
+    <French>Lieutenant</French>
+    <Portuguese>Tenente</Portuguese>
+    <Russian>Лейтенант</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_RANK_CAPTAIN">
+    <English>Captain</English>
+    <Chinese>上尉</Chinese>
+    <Chinesesimp>上尉</Chinesesimp>
+    <Spanish>Capitán</Spanish>
+    <French>Capitaine</French>
+    <Portuguese>Capitão</Portuguese>
+    <Russian>Капитан</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_RANK_MAJOR">
+    <English>Major</English>
+    <Chinese>少校</Chinese>
+    <Chinesesimp>少校</Chinesesimp>
+    <Spanish>Comandante</Spanish>
+    <French>Commandant</French>
+    <Portuguese>Major</Portuguese>
+    <Russian>Майор</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_RANK_COLONEL">
+    <English>Colonel</English>
+    <Chinese>上校</Chinese>
+    <Chinesesimp>上校</Chinesesimp>
+    <Spanish>Coronel</Spanish>
+    <French>Colonel</French>
+    <Portuguese>Coronel</Portuguese>
+    <Russian>Полковник</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_DIG_COND">
+    <English>Dig Condition</English>
+    <Chinese>挖掘條件</Chinese>
+    <Chinesesimp>挖掘条件</Chinesesimp>
+    <Spanish>Condición para cavar</Spanish>
+    <French>Condition pour creuser</French>
+    <Portuguese>Condição para cavar</Portuguese>
+    <Russian>Условие копания</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_DIG_COND_COMMENT">
+    <English>SQF run on the server with the player as _this. It must return true for them to dig. Leave it as true for no condition.</English>
+    <Chinese>在伺服器上執行的 SQF，_this 為該玩家。必須回傳 true 玩家才能挖掘。不設條件請保留 true。</Chinese>
+    <Chinesesimp>在服务器上运行的 SQF，_this 为该玩家。必须返回 true 玩家才能挖掘。不设条件请保留 true。</Chinesesimp>
+    <Spanish>SQF ejecutado en el servidor con el jugador como _this. Debe devolver true para que pueda cavar. Déjalo en true para no poner condición.</Spanish>
+    <French>SQF exécuté sur le serveur avec le joueur dans _this. Il doit renvoyer true pour qu'il puisse creuser. Laissez true pour aucune condition.</French>
+    <Portuguese>SQF executado no servidor com o jogador como _this. Tem de devolver true para que possa cavar. Deixe true para não ter condição.</Portuguese>
+    <Russian>SQF, выполняемый на сервере, где _this — игрок. Должен вернуть true, чтобы игрок мог копать. Оставьте true, если условие не нужно.</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_FILL_COND">
+    <English>Fill In Condition</English>
+    <Chinese>填平條件</Chinese>
+    <Chinesesimp>填平条件</Chinesesimp>
+    <Spanish>Condición para rellenar</Spanish>
+    <French>Condition pour reboucher</French>
+    <Portuguese>Condição para tapar</Portuguese>
+    <Russian>Условие засыпки</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_FILL_COND_COMMENT">
+    <English>SQF run on the server with the player as _this. It must return true for them to fill a trench in. Leave it as true for no condition.</English>
+    <Chinese>在伺服器上執行的 SQF，_this 為該玩家。必須回傳 true 玩家才能填平壕溝。不設條件請保留 true。</Chinese>
+    <Chinesesimp>在服务器上运行的 SQF，_this 为该玩家。必须返回 true 玩家才能填平壕沟。不设条件请保留 true。</Chinesesimp>
+    <Spanish>SQF ejecutado en el servidor con el jugador como _this. Debe devolver true para que pueda rellenar una trinchera. Déjalo en true para no poner condición.</Spanish>
+    <French>SQF exécuté sur le serveur avec le joueur dans _this. Il doit renvoyer true pour qu'il puisse reboucher une tranchée. Laissez true pour aucune condition.</French>
+    <Portuguese>SQF executado no servidor com o jogador como _this. Tem de devolver true para que possa tapar uma trincheira. Deixe true para não ter condição.</Portuguese>
+    <Russian>SQF, выполняемый на сервере, где _this — игрок. Должен вернуть true, чтобы игрок мог засыпать окоп. Оставьте true, если условие не нужно.</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_DIG_ITEMS">
+    <English>Tools Needed to Dig</English>
+    <Chinese>挖掘所需工具</Chinese>
+    <Chinesesimp>挖掘所需工具</Chinesesimp>
+    <Spanish>Herramientas para cavar</Spanish>
+    <French>Outils pour creuser</French>
+    <Portuguese>Ferramentas para cavar</Portuguese>
+    <Russian>Инструменты для копания</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_DIG_ITEMS_COMMENT">
+    <English>Item classes, separated by commas: a player must carry one of them to dig, for example ACE_EntrenchingTool. Leave empty for none.</English>
+    <Chinese>物品類別，以逗號分隔：玩家須攜帶其中之一才能挖掘，例如 ACE_EntrenchingTool。留空表示不需要。</Chinese>
+    <Chinesesimp>物品类别，以逗号分隔：玩家须携带其中之一才能挖掘，例如 ACE_EntrenchingTool。留空表示不需要。</Chinesesimp>
+    <Spanish>Clases de objeto separadas por comas: el jugador debe llevar una para cavar, por ejemplo ACE_EntrenchingTool. Vacío para ninguna.</Spanish>
+    <French>Classes d'objets séparées par des virgules : le joueur doit en porter une pour creuser, par exemple ACE_EntrenchingTool. Laissez vide pour aucune.</French>
+    <Portuguese>Classes de item separadas por vírgulas: o jogador tem de levar uma para cavar, por exemplo ACE_EntrenchingTool. Vazio para nenhuma.</Portuguese>
+    <Russian>Классы предметов через запятую: чтобы копать, у игрока должен быть один из них, например ACE_EntrenchingTool. Оставьте пустым, если не нужно.</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_FILL_SCOPE">
+    <English>Trenches They Can Fill In</English>
+    <Chinese>可填平的壕溝</Chinese>
+    <Chinesesimp>可填平的壕沟</Chinesesimp>
+    <Spanish>Trincheras que puede rellenar</Spanish>
+    <French>Tranchées rebouchables</French>
+    <Portuguese>Trincheiras que pode tapar</Portuguese>
+    <Russian>Какие окопы можно засыпать</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_FILL_SCOPE_COMMENT">
+    <English>Which trenches a player who may fill in can fill: only those they dug, any their side's players or Zeus dug, or any trench at all, the AI Commanders' and the mission's included.</English>
+    <Chinese>可填平的玩家能填平哪些壕溝：僅自己挖的、己方玩家或宙斯挖的任何壕溝，或包括 AI 指揮官與任務本身的所有壕溝。</Chinese>
+    <Chinesesimp>可填平的玩家能填平哪些壕沟：仅自己挖的、己方玩家或宙斯挖的任何壕沟，或包括 AI 指挥官和任务本身的所有壕沟。</Chinesesimp>
+    <Spanish>Qué trincheras puede rellenar un jugador autorizado: solo las suyas, cualquiera cavada por jugadores de su bando o Zeus, o cualquier trinchera, incluidas las de los Comandantes IA y la misión.</Spanish>
+    <French>Quelles tranchées un joueur autorisé peut reboucher : seulement les siennes, toutes celles creusées par les joueurs de son camp ou Zeus, ou n'importe laquelle, y compris celles des Commandants IA et de la mission.</French>
+    <Portuguese>Que trincheiras um jogador autorizado pode tapar: só as suas, qualquer uma cavada por jogadores do seu lado ou pelo Zeus, ou qualquer trincheira, incluindo as dos Comandantes IA e da missão.</Portuguese>
+    <Russian>Какие окопы может засыпать игрок с правом засыпки: только свои, любые, вырытые игроками его стороны или Зевсом, или вообще любые, включая окопы ИИ-командиров и миссии.</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_FILL_SCOPE_OWN">
+    <English>Their own</English>
+    <Chinese>自己的</Chinese>
+    <Chinesesimp>自己的</Chinesesimp>
+    <Spanish>Las suyas</Spanish>
+    <French>Les siennes</French>
+    <Portuguese>As suas</Portuguese>
+    <Russian>Свои</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_FILL_SCOPE_SIDE">
+    <English>Their side's</English>
+    <Chinese>己方的</Chinese>
+    <Chinesesimp>己方的</Chinesesimp>
+    <Spanish>Las de su bando</Spanish>
+    <French>Celles de son camp</French>
+    <Portuguese>As do seu lado</Portuguese>
+    <Russian>Своей стороны</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_FILL_SCOPE_ANY">
+    <English>Any trench</English>
+    <Chinese>任何壕溝</Chinese>
+    <Chinesesimp>任何壕沟</Chinesesimp>
+    <Spanish>Cualquier trinchera</Spanish>
+    <French>N'importe laquelle</French>
+    <Portuguese>Qualquer trincheira</Portuguese>
+    <Russian>Любые окопы</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_LENGTH">
+    <English>Trench Length (m)</English>
+    <Chinese>壕溝長度 (m)</Chinese>
+    <Chinesesimp>壕沟长度 (m)</Chinesesimp>
+    <Spanish>Longitud de trinchera (m)</Spanish>
+    <French>Longueur de tranchée (m)</French>
+    <Portuguese>Comprimento da trincheira (m)</Portuguese>
+    <Russian>Длина окопа (м)</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_LENGTH_COMMENT">
+    <English>How long a player's trench is, 10 to 60 m. Zeus can pick another length when Zeus Enhanced is loaded.</English>
+    <Chinese>玩家壕溝的長度，10 至 60 m。載入 Zeus Enhanced 時宙斯可另選長度。</Chinese>
+    <Chinesesimp>玩家壕沟的长度，10 至 60 m。加载 Zeus Enhanced 时宙斯可另选长度。</Chinesesimp>
+    <Spanish>Lo que mide la trinchera de un jugador, de 10 a 60 m. Zeus puede elegir otra longitud con Zeus Enhanced cargado.</Spanish>
+    <French>La longueur de la tranchée d'un joueur, de 10 à 60 m. Zeus peut en choisir une autre si Zeus Enhanced est chargé.</French>
+    <Portuguese>O comprimento da trincheira de um jogador, de 10 a 60 m. O Zeus pode escolher outro com o Zeus Enhanced carregado.</Portuguese>
+    <Russian>Длина окопа игрока, от 10 до 60 м. При загруженном Zeus Enhanced Зевс может выбрать другую.</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_DIG_TIME">
+    <English>Dig Time (s)</English>
+    <Chinese>挖掘時間 (秒)</Chinese>
+    <Chinesesimp>挖掘时间 (秒)</Chinesesimp>
+    <Spanish>Tiempo de cavado (s)</Spanish>
+    <French>Temps de creusage (s)</French>
+    <Portuguese>Tempo para cavar (s)</Portuguese>
+    <Russian>Время копания (с)</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_DIG_TIME_COMMENT">
+    <English>How long a player kneels to dig. Moving away, being hit or getting into a vehicle stops it and nothing is dug.</English>
+    <Chinese>玩家跪下挖掘的時間。離開、被擊中或上車都會中止，且不會挖出任何東西。</Chinese>
+    <Chinesesimp>玩家跪下挖掘的时间。离开、被击中或上车都会中止，且不会挖出任何东西。</Chinesesimp>
+    <Spanish>Cuánto tiempo pasa el jugador de rodillas cavando. Alejarse, ser alcanzado o subir a un vehículo lo detiene y no se cava nada.</Spanish>
+    <French>Le temps qu'un joueur passe à genoux à creuser. S'éloigner, être touché ou monter dans un véhicule l'arrête et rien n'est creusé.</French>
+    <Portuguese>Quanto tempo o jogador fica ajoelhado a cavar. Afastar-se, ser atingido ou entrar num veículo interrompe e nada é cavado.</Portuguese>
+    <Russian>Сколько игрок копает, стоя на колене. Если он отойдёт, будет ранен или сядет в технику, копание прервётся и окоп не появится.</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_PER_PLAYER">
+    <English>Trenches per Player</English>
+    <Chinese>每位玩家壕溝數</Chinese>
+    <Chinesesimp>每位玩家壕沟数</Chinesesimp>
+    <Spanish>Trincheras por jugador</Spanish>
+    <French>Tranchées par joueur</French>
+    <Portuguese>Trincheiras por jogador</Portuguese>
+    <Russian>Окопов на игрока</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_PER_PLAYER_COMMENT">
+    <English>How many trenches one player can have dug at once. One filled in frees a place.</English>
+    <Chinese>單一玩家同時可擁有的壕溝數。填平一條即可再挖。</Chinese>
+    <Chinesesimp>单个玩家同时可拥有的壕沟数。填平一条即可再挖。</Chinesesimp>
+    <Spanish>Cuántas trincheras puede tener cavadas un jugador a la vez. Rellenar una libera un hueco.</Spanish>
+    <French>Combien de tranchées un joueur peut avoir creusées en même temps. En reboucher une libère une place.</French>
+    <Portuguese>Quantas trincheiras um jogador pode ter cavadas ao mesmo tempo. Tapar uma liberta um lugar.</Portuguese>
+    <Russian>Сколько окопов может быть у одного игрока одновременно. Засыпанный окоп освобождает место.</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_PER_SIDE">
+    <English>Trenches per Side</English>
+    <Chinese>每個陣營壕溝數</Chinese>
+    <Chinesesimp>每个阵营壕沟数</Chinesesimp>
+    <Spanish>Trincheras por bando</Spanish>
+    <French>Tranchées par camp</French>
+    <Portuguese>Trincheiras por lado</Portuguese>
+    <Russian>Окопов на сторону</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_PER_SIDE_COMMENT">
+    <English>How many trenches a side's players and Zeus can have dug at once.</English>
+    <Chinese>一個陣營的玩家與宙斯同時可擁有的壕溝數。</Chinese>
+    <Chinesesimp>一个阵营的玩家和宙斯同时可拥有的壕沟数。</Chinesesimp>
+    <Spanish>Cuántas trincheras pueden tener cavadas a la vez los jugadores de un bando y Zeus.</Spanish>
+    <French>Combien de tranchées les joueurs d'un camp et Zeus peuvent avoir creusées en même temps.</French>
+    <Portuguese>Quantas trincheiras os jogadores de um lado e o Zeus podem ter cavadas ao mesmo tempo.</Portuguese>
+    <Russian>Сколько окопов одновременно могут иметь игроки одной стороны и Зевс.</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_COOLDOWN">
+    <English>Time Between Digs (s)</English>
+    <Chinese>兩次挖掘間隔 (秒)</Chinese>
+    <Chinesesimp>两次挖掘间隔 (秒)</Chinesesimp>
+    <Spanish>Tiempo entre cavados (s)</Spanish>
+    <French>Délai entre deux creusages (s)</French>
+    <Portuguese>Tempo entre escavações (s)</Portuguese>
+    <Russian>Перерыв между окопами (с)</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_COOLDOWN_COMMENT">
+    <English>How long a player waits after digging a trench before starting the next.</English>
+    <Chinese>玩家挖完一條壕溝後須等待多久才能開始下一條。</Chinese>
+    <Chinesesimp>玩家挖完一条壕沟后须等待多久才能开始下一条。</Chinesesimp>
+    <Spanish>Cuánto espera un jugador tras cavar una trinchera antes de empezar la siguiente.</Spanish>
+    <French>Combien de temps un joueur attend après une tranchée avant d'en commencer une autre.</French>
+    <Portuguese>Quanto tempo um jogador espera depois de cavar uma trincheira antes de começar a seguinte.</Portuguese>
+    <Russian>Сколько игрок ждёт после окопа, прежде чем начать следующий.</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_COST">
+    <English>Force Pool Cost per Trench</English>
+    <Chinese>每條壕溝兵力池消耗</Chinese>
+    <Chinesesimp>每条壕沟兵力池消耗</Chinesesimp>
+    <Spanish>Coste en reserva de fuerzas por trinchera</Spanish>
+    <French>Coût en réserve de forces par tranchée</French>
+    <Portuguese>Custo na reserva de forças por trincheira</Portuguese>
+    <Russian>Стоимость окопа из резерва сил</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_COST_COMMENT">
+    <English>Points each player's trench takes from the side's force pool, as FOB building does. 0 makes them free. With too little left nothing is dug. Zeus digs for free.</English>
+    <Chinese>每條玩家壕溝從陣營兵力池扣除的點數，與建造前哨相同。0 為免費。剩餘不足時不會挖掘。宙斯挖掘免費。</Chinese>
+    <Chinesesimp>每条玩家壕沟从阵营兵力池扣除的点数，与建造前哨相同。0 为免费。剩余不足时不会挖掘。宙斯挖掘免费。</Chinesesimp>
+    <Spanish>Puntos que cada trinchera de jugador quita de la reserva de fuerzas del bando, como al construir FOBs. 0 las hace gratis. Si queda poco no se cava. Zeus cava gratis.</Spanish>
+    <French>Points que chaque tranchée de joueur prend à la réserve de forces du camp, comme la construction de FOB. 0 les rend gratuites. S'il en reste trop peu, rien n'est creusé. Zeus creuse gratuitement.</French>
+    <Portuguese>Pontos que cada trincheira de jogador tira da reserva de forças do lado, como a construção de FOBs. 0 torna-as gratuitas. Com pouco restante nada é cavado. O Zeus cava de graça.</Portuguese>
+    <Russian>Сколько очков каждый окоп игрока забирает из резерва сил стороны, как при строительстве FOB. 0 — бесплатно. Если очков не хватает, окоп не копается. Зевс копает бесплатно.</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_ACTION_DIG">
+    <English>Dig Trench Here</English>
+    <Chinese>在此挖掘壕溝</Chinese>
+    <Chinesesimp>在此挖掘壕沟</Chinesesimp>
+    <Spanish>Cavar trinchera aquí</Spanish>
+    <French>Creuser une tranchée ici</French>
+    <Portuguese>Cavar trincheira aqui</Portuguese>
+    <Russian>Выкопать окоп здесь</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_ACTION_FILL">
+    <English>Fill In This Trench</English>
+    <Chinese>填平這條壕溝</Chinese>
+    <Chinesesimp>填平这条壕沟</Chinesesimp>
+    <Spanish>Rellenar esta trinchera</Spanish>
+    <French>Reboucher cette tranchée</French>
+    <Portuguese>Tapar esta trincheira</Portuguese>
+    <Russian>Засыпать этот окоп</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_ACTION_HERE">
+    <English>Dig Here</English>
+    <Chinese>在此挖掘</Chinese>
+    <Chinesesimp>在此挖掘</Chinesesimp>
+    <Spanish>Cavar aquí</Spanish>
+    <French>Creuser ici</French>
+    <Portuguese>Cavar aqui</Portuguese>
+    <Russian>Копать здесь</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_ACTION_LEFT">
+    <English>Turn Left</English>
+    <Chinese>向左轉</Chinese>
+    <Chinesesimp>向左转</Chinesesimp>
+    <Spanish>Girar a la izquierda</Spanish>
+    <French>Tourner à gauche</French>
+    <Portuguese>Rodar para a esquerda</Portuguese>
+    <Russian>Повернуть влево</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_ACTION_RIGHT">
+    <English>Turn Right</English>
+    <Chinese>向右轉</Chinese>
+    <Chinesesimp>向右转</Chinesesimp>
+    <Spanish>Girar a la derecha</Spanish>
+    <French>Tourner à droite</French>
+    <Portuguese>Rodar para a direita</Portuguese>
+    <Russian>Повернуть вправо</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_ACTION_CANCEL">
+    <English>Cancel</English>
+    <Chinese>取消</Chinese>
+    <Chinesesimp>取消</Chinesesimp>
+    <Spanish>Cancelar</Spanish>
+    <French>Annuler</French>
+    <Portuguese>Cancelar</Portuguese>
+    <Russian>Отмена</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_PLACE_HINT">
+    <English>The green markers show the back of the trench and the yellow ones the front, which faces the enemy. Turn it, then Dig Here.</English>
+    <Chinese>綠色標記為壕溝後側，黃色標記為前側，朝向敵方。轉好方向後選「在此挖掘」。</Chinese>
+    <Chinesesimp>绿色标记为壕沟后侧，黄色标记为前侧，朝向敌方。转好方向后选“在此挖掘”。</Chinesesimp>
+    <Spanish>Los marcadores verdes muestran la parte trasera de la trinchera y los amarillos el frente, que mira al enemigo. Gírala y elige Cavar aquí.</Spanish>
+    <French>Les repères verts montrent l'arrière de la tranchée et les jaunes l'avant, tourné vers l'ennemi. Tournez-la, puis Creuser ici.</French>
+    <Portuguese>Os marcadores verdes mostram a parte de trás da trincheira e os amarelos a frente, virada para o inimigo. Rode-a e escolha Cavar aqui.</Portuguese>
+    <Russian>Зелёные метки показывают тыльную сторону окопа, а жёлтые — переднюю, обращённую к противнику. Поверните его и выберите «Копать здесь».</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_TIMER">
+    <English>Digging a trench</English>
+    <Chinese>正在挖掘壕溝</Chinese>
+    <Chinesesimp>正在挖掘壕沟</Chinesesimp>
+    <Spanish>Cavando una trinchera</Spanish>
+    <French>Creusage d'une tranchée</French>
+    <Portuguese>A cavar uma trincheira</Portuguese>
+    <Russian>Копаем окоп</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_TIMER_LEFT">
+    <English>%1 s left</English>
+    <Chinese>剩餘 %1 秒</Chinese>
+    <Chinesesimp>剩余 %1 秒</Chinesesimp>
+    <Spanish>Quedan %1 s</Spanish>
+    <French>Encore %1 s</French>
+    <Portuguese>Faltam %1 s</Portuguese>
+    <Russian>Осталось %1 с</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_TIMER_ESC">
+    <English>Esc to stop</English>
+    <Chinese>按 Esc 停止</Chinese>
+    <Chinesesimp>按 Esc 停止</Chinesesimp>
+    <Spanish>Esc para parar</Spanish>
+    <French>Échap pour arrêter</French>
+    <Portuguese>Esc para parar</Portuguese>
+    <Russian>Esc — остановить</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_TIMER_MOVED">
+    <English>You moved away, so the trench wasn't dug.</English>
+    <Chinese>你離開了，壕溝未挖成。</Chinese>
+    <Chinesesimp>你离开了，壕沟未挖成。</Chinesesimp>
+    <Spanish>Te alejaste, así que no se cavó la trinchera.</Spanish>
+    <French>Vous vous êtes éloigné, la tranchée n'a pas été creusée.</French>
+    <Portuguese>Afastou-se, por isso a trincheira não foi cavada.</Portuguese>
+    <Russian>Вы отошли, окоп не выкопан.</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_TIMER_HIT">
+    <English>You were hit, so the trench wasn't dug.</English>
+    <Chinese>你被擊中了，壕溝未挖成。</Chinese>
+    <Chinesesimp>你被击中了，壕沟未挖成。</Chinesesimp>
+    <Spanish>Te alcanzaron, así que no se cavó la trinchera.</Spanish>
+    <French>Vous avez été touché, la tranchée n'a pas été creusée.</French>
+    <Portuguese>Foi atingido, por isso a trincheira não foi cavada.</Portuguese>
+    <Russian>Вас ранило, окоп не выкопан.</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_STOPPED">
+    <English>Digging stopped, so the trench wasn't dug.</English>
+    <Chinese>挖掘中止，壕溝未挖成。</Chinese>
+    <Chinesesimp>挖掘中止，壕沟未挖成。</Chinesesimp>
+    <Spanish>Se dejó de cavar, así que no se cavó la trinchera.</Spanish>
+    <French>Le creusage s'est arrêté, la tranchée n'a pas été creusée.</French>
+    <Portuguese>A escavação parou, por isso a trincheira não foi cavada.</Portuguese>
+    <Russian>Копание прервано, окоп не выкопан.</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_DUG">
+    <English>Trench dug at grid %1.</English>
+    <Chinese>已在座標 %1 挖好壕溝。</Chinese>
+    <Chinesesimp>已在坐标 %1 挖好壕沟。</Chinesesimp>
+    <Spanish>Trinchera cavada en la cuadrícula %1.</Spanish>
+    <French>Tranchée creusée au carré %1.</French>
+    <Portuguese>Trincheira cavada na quadrícula %1.</Portuguese>
+    <Russian>Окоп выкопан в квадрате %1.</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_FILLED">
+    <English>Trench at grid %1 filled in.</English>
+    <Chinese>座標 %1 的壕溝已填平。</Chinese>
+    <Chinesesimp>坐标 %1 的壕沟已填平。</Chinesesimp>
+    <Spanish>Trinchera de la cuadrícula %1 rellenada.</Spanish>
+    <French>Tranchée du carré %1 rebouchée.</French>
+    <Portuguese>Trincheira da quadrícula %1 tapada.</Portuguese>
+    <Russian>Окоп в квадрате %1 засыпан.</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_REFUSED_OFF">
+    <English>Digging isn't on in this mission.</English>
+    <Chinese>此任務未開放挖掘。</Chinese>
+    <Chinesesimp>此任务未开放挖掘。</Chinesesimp>
+    <Spanish>Cavar no está activado en esta misión.</Spanish>
+    <French>Le creusage n'est pas activé dans cette mission.</French>
+    <Portuguese>Cavar não está ativado nesta missão.</Portuguese>
+    <Russian>В этой миссии копать нельзя.</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_REFUSED_FOOT">
+    <English>You need to be on foot to dig.</English>
+    <Chinese>你必須步行才能挖掘。</Chinese>
+    <Chinesesimp>你必须步行才能挖掘。</Chinesesimp>
+    <Spanish>Tienes que ir a pie para cavar.</Spanish>
+    <French>Vous devez être à pied pour creuser.</French>
+    <Portuguese>Tem de estar a pé para cavar.</Portuguese>
+    <Russian>Копать можно только пешком.</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_REFUSED_NOTALLOWED">
+    <English>You aren't allowed to do that here.</English>
+    <Chinese>你在此無權這麼做。</Chinese>
+    <Chinesesimp>你在此无权这么做。</Chinesesimp>
+    <Spanish>No tienes permiso para hacerlo aquí.</Spanish>
+    <French>Vous n'êtes pas autorisé à le faire ici.</French>
+    <Portuguese>Não tem permissão para fazer isso aqui.</Portuguese>
+    <Russian>Вам здесь это не разрешено.</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_REFUSED_FAR">
+    <English>That's too far from you.</English>
+    <Chinese>那裡離你太遠。</Chinese>
+    <Chinesesimp>那里离你太远。</Chinesesimp>
+    <Spanish>Eso está demasiado lejos de ti.</Spanish>
+    <French>C'est trop loin de vous.</French>
+    <Portuguese>Isso está demasiado longe de si.</Portuguese>
+    <Russian>Это слишком далеко от вас.</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_REFUSED_PLAYERCAP">
+    <English>You already have %1 trenches dug. Fill one in to dig another.</English>
+    <Chinese>你已挖了 %1 條壕溝。填平一條才能再挖。</Chinese>
+    <Chinesesimp>你已挖了 %1 条壕沟。填平一条才能再挖。</Chinesesimp>
+    <Spanish>Ya tienes %1 trincheras cavadas. Rellena una para cavar otra.</Spanish>
+    <French>Vous avez déjà %1 tranchées creusées. Rebouchez-en une pour en creuser une autre.</French>
+    <Portuguese>Já tem %1 trincheiras cavadas. Tape uma para cavar outra.</Portuguese>
+    <Russian>У вас уже %1 окопов. Засыпьте один, чтобы выкопать новый.</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_REFUSED_SIDECAP">
+    <English>Your side already has %1 trenches dug by players and Zeus.</English>
+    <Chinese>你的陣營已有 %1 條由玩家與宙斯挖的壕溝。</Chinese>
+    <Chinesesimp>你的阵营已有 %1 条由玩家和宙斯挖的壕沟。</Chinesesimp>
+    <Spanish>Tu bando ya tiene %1 trincheras cavadas por jugadores y Zeus.</Spanish>
+    <French>Votre camp a déjà %1 tranchées creusées par les joueurs et Zeus.</French>
+    <Portuguese>O seu lado já tem %1 trincheiras cavadas por jogadores e pelo Zeus.</Portuguese>
+    <Russian>У вашей стороны уже %1 окопов, вырытых игроками и Зевсом.</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_REFUSED_COOLDOWN">
+    <English>You can dig again in %1 s.</English>
+    <Chinese>%1 秒後可再挖掘。</Chinese>
+    <Chinesesimp>%1 秒后可再挖掘。</Chinesesimp>
+    <Spanish>Podrás volver a cavar en %1 s.</Spanish>
+    <French>Vous pourrez creuser à nouveau dans %1 s.</French>
+    <Portuguese>Pode voltar a cavar daqui a %1 s.</Portuguese>
+    <Russian>Снова копать можно через %1 с.</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_REFUSED_GROUND">
+    <English>The trench can't go there: %1.</English>
+    <Chinese>壕溝無法挖在那裡：%1。</Chinese>
+    <Chinesesimp>壕沟无法挖在那里：%1。</Chinesesimp>
+    <Spanish>La trinchera no puede ir ahí: %1.</Spanish>
+    <French>La tranchée ne peut pas aller là : %1.</French>
+    <Portuguese>A trincheira não pode ficar aí: %1.</Portuguese>
+    <Russian>Окоп здесь не выкопать: %1.</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_REFUSED_POOL">
+    <English>A trench costs %1 from your side's force pool and only %2 is left.</English>
+    <Chinese>一條壕溝需從陣營兵力池扣除 %1，但只剩 %2。</Chinese>
+    <Chinesesimp>一条壕沟需从阵营兵力池扣除 %1，但只剩 %2。</Chinesesimp>
+    <Spanish>Una trinchera cuesta %1 de la reserva de fuerzas de tu bando y solo quedan %2.</Spanish>
+    <French>Une tranchée coûte %1 sur la réserve de forces de votre camp et il ne reste que %2.</French>
+    <Portuguese>Uma trincheira custa %1 da reserva de forças do seu lado e só restam %2.</Portuguese>
+    <Russian>Окоп стоит %1 из резерва сил вашей стороны, а осталось только %2.</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_REFUSED_BUSY">
+    <English>Someone is already working on that spot. Try again in a moment.</English>
+    <Chinese>已有人在那處作業。請稍後再試。</Chinese>
+    <Chinesesimp>已有人在那处作业。请稍后再试。</Chinesesimp>
+    <Spanish>Alguien ya está trabajando en ese sitio. Inténtalo de nuevo en un momento.</Spanish>
+    <French>Quelqu'un travaille déjà à cet endroit. Réessayez dans un instant.</French>
+    <Portuguese>Alguém já está a trabalhar nesse sítio. Tente de novo daqui a pouco.</Portuguese>
+    <Russian>На этом месте уже кто-то работает. Попробуйте чуть позже.</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_REFUSED_NOCOMMANDER">
+    <English>Your side has no AI Commander to keep its trenches, so none can be dug.</English>
+    <Chinese>你的陣營沒有 AI 指揮官保管壕溝，因此無法挖掘。</Chinese>
+    <Chinesesimp>你的阵营没有 AI 指挥官保管壕沟，因此无法挖掘。</Chinesesimp>
+    <Spanish>Tu bando no tiene un Comandante IA que guarde sus trincheras, así que no se puede cavar.</Spanish>
+    <French>Votre camp n'a pas de Commandant IA pour garder ses tranchées, donc aucune ne peut être creusée.</French>
+    <Portuguese>O seu lado não tem um Comandante IA para guardar as trincheiras, por isso não se pode cavar.</Portuguese>
+    <Russian>У вашей стороны нет ИИ-командира, который хранит окопы, поэтому копать нельзя.</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_REFUSED_GONE">
+    <English>There's no trench there any more.</English>
+    <Chinese>那裡已經沒有壕溝了。</Chinese>
+    <Chinesesimp>那里已经没有壕沟了。</Chinesesimp>
+    <Spanish>Ya no hay ninguna trinchera ahí.</Spanish>
+    <French>Il n'y a plus de tranchée ici.</French>
+    <Portuguese>Já não há trincheira aí.</Portuguese>
+    <Russian>Здесь больше нет окопа.</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_ZEUS_DIG">
+    <English>Dig Trench</English>
+    <Chinese>挖掘壕溝</Chinese>
+    <Chinesesimp>挖掘壕沟</Chinesesimp>
+    <Spanish>Cavar trinchera</Spanish>
+    <French>Creuser une tranchée</French>
+    <Portuguese>Cavar trincheira</Portuguese>
+    <Russian>Выкопать окоп</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_ZEUS_FILL">
+    <English>Fill In Trench</English>
+    <Chinese>填平壕溝</Chinese>
+    <Chinesesimp>填平壕沟</Chinesesimp>
+    <Spanish>Rellenar trinchera</Spanish>
+    <French>Reboucher une tranchée</French>
+    <Portuguese>Tapar trincheira</Portuguese>
+    <Russian>Засыпать окоп</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_ZEUS_LENGTH">
+    <English>Length (m)</English>
+    <Chinese>長度 (m)</Chinese>
+    <Chinesesimp>长度 (m)</Chinesesimp>
+    <Spanish>Longitud (m)</Spanish>
+    <French>Longueur (m)</French>
+    <Portuguese>Comprimento (m)</Portuguese>
+    <Russian>Длина (м)</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_FIELDWORKS_ZEUS_SIDE">
+    <English>Side</English>
+    <Chinese>陣營</Chinese>
+    <Chinesesimp>阵营</Chinesesimp>
+    <Spanish>Bando</Spanish>
+    <French>Camp</French>
+    <Portuguese>Lado</Portuguese>
+    <Russian>Сторона</Russian>
+</Key>
 </Container></Package></Project>

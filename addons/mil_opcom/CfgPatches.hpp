@@ -1,7 +1,7 @@
 // Simply a package which requires other addons.
 class CfgPatches {
     class ADDON {
-        units[] = {};
+        units[] = {"ALiVE_mil_fieldworks", "ALiVE_mil_fieldworks_zeusDig", "ALiVE_mil_fieldworks_zeusFill"};
         weapons[] = {};
         requiredVersion = REQUIRED_VERSION;
         requiredAddons[] = {"ALIVE_fnc_strategic"};

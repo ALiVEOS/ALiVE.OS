@@ -1587,6 +1587,113 @@ class CfgVehicles {
                 };
         };
 
+        // ALiVE Fieldworks (#1264): players dig trenches and fill them in, by these rules; Zeus gets its own modules.
+        // Nobody can without this module in the mission. ALIVE_fnc_fieldworksRequest checks every rule on the server
+        class ALiVE_mil_fieldworks : ModuleAliveBase
+        {
+                scope = 2;
+                displayName = "$STR_ALIVE_FIELDWORKS";
+                function = "ALIVE_fnc_fieldworksInit";
+                author = MODULE_AUTHOR;
+                functionPriority = 185;
+                isGlobal = 1;
+                icon = "x\alive\addons\mil_opcom\icon_mil_opcom.paa";
+                picture = "x\alive\addons\mil_opcom\icon_mil_opcom.paa";
+                class Attributes : AttributesBase
+                {
+                        class HDR_DIG : ALiVE_ModuleSubTitle { property = "ALiVE_mil_fieldworks_HDR_DIG"; displayName = "WHO CAN DIG"; };
+                        class fw_dig_who { property = "ALiVE_mil_fieldworks_fw_dig_who"; displayName = "$STR_ALIVE_FIELDWORKS_DIG_WHO"; tooltip = "$STR_ALIVE_FIELDWORKS_DIG_WHO_COMMENT"; control = "ALiVE_FieldworksDigChoice"; typeName = "STRING"; expression = "_this setVariable ['fw_dig_who', _value, true];"; defaultValue = """SIDE"""; };
+                        class fw_dig_list : Edit { property = "ALiVE_mil_fieldworks_fw_dig_list"; displayName = "$STR_ALIVE_FIELDWORKS_DIG_LIST"; tooltip = "$STR_ALIVE_FIELDWORKS_DIG_LIST_COMMENT"; typeName = "STRING"; defaultValue = """"""; };
+                        class fw_dig_rank : Combo
+                        {
+                                property = "ALiVE_mil_fieldworks_fw_dig_rank";
+                                displayName = "$STR_ALIVE_FIELDWORKS_DIG_RANK";
+                                tooltip = "$STR_ALIVE_FIELDWORKS_DIG_RANK_COMMENT";
+                                defaultValue = """PRIVATE""";
+                                class Values
+                                {
+                                        class PRIVATE { name = "$STR_ALIVE_FIELDWORKS_RANK_ANY"; value = "PRIVATE"; };
+                                        class CORPORAL { name = "$STR_ALIVE_FIELDWORKS_RANK_CORPORAL"; value = "CORPORAL"; };
+                                        class SERGEANT { name = "$STR_ALIVE_FIELDWORKS_RANK_SERGEANT"; value = "SERGEANT"; };
+                                        class LIEUTENANT { name = "$STR_ALIVE_FIELDWORKS_RANK_LIEUTENANT"; value = "LIEUTENANT"; };
+                                        class CAPTAIN { name = "$STR_ALIVE_FIELDWORKS_RANK_CAPTAIN"; value = "CAPTAIN"; };
+                                        class MAJOR { name = "$STR_ALIVE_FIELDWORKS_RANK_MAJOR"; value = "MAJOR"; };
+                                        class COLONEL { name = "$STR_ALIVE_FIELDWORKS_RANK_COLONEL"; value = "COLONEL"; };
+                                };
+                        };
+                        class fw_dig_cond : Edit { property = "ALiVE_mil_fieldworks_fw_dig_cond"; displayName = "$STR_ALIVE_FIELDWORKS_DIG_COND"; tooltip = "$STR_ALIVE_FIELDWORKS_DIG_COND_COMMENT"; typeName = "STRING"; defaultValue = """true"""; };
+                        class fw_dig_items : Edit { property = "ALiVE_mil_fieldworks_fw_dig_items"; displayName = "$STR_ALIVE_FIELDWORKS_DIG_ITEMS"; tooltip = "$STR_ALIVE_FIELDWORKS_DIG_ITEMS_COMMENT"; typeName = "STRING"; defaultValue = """"""; };
+                        class HDR_FILL : ALiVE_ModuleSubTitle { property = "ALiVE_mil_fieldworks_HDR_FILL"; displayName = "WHO CAN FILL IN"; };
+                        class fw_fill_who { property = "ALiVE_mil_fieldworks_fw_fill_who"; displayName = "$STR_ALIVE_FIELDWORKS_FILL_WHO"; tooltip = "$STR_ALIVE_FIELDWORKS_FILL_WHO_COMMENT"; control = "ALiVE_FieldworksFillChoice"; typeName = "STRING"; expression = "_this setVariable ['fw_fill_who', _value, true];"; defaultValue = """SIDE"""; };
+                        class fw_fill_list : Edit { property = "ALiVE_mil_fieldworks_fw_fill_list"; displayName = "$STR_ALIVE_FIELDWORKS_FILL_LIST"; tooltip = "$STR_ALIVE_FIELDWORKS_FILL_LIST_COMMENT"; typeName = "STRING"; defaultValue = """"""; };
+                        class fw_fill_rank : Combo
+                        {
+                                property = "ALiVE_mil_fieldworks_fw_fill_rank";
+                                displayName = "$STR_ALIVE_FIELDWORKS_FILL_RANK";
+                                tooltip = "$STR_ALIVE_FIELDWORKS_FILL_RANK_COMMENT";
+                                defaultValue = """PRIVATE""";
+                                class Values
+                                {
+                                        class PRIVATE { name = "$STR_ALIVE_FIELDWORKS_RANK_ANY"; value = "PRIVATE"; };
+                                        class CORPORAL { name = "$STR_ALIVE_FIELDWORKS_RANK_CORPORAL"; value = "CORPORAL"; };
+                                        class SERGEANT { name = "$STR_ALIVE_FIELDWORKS_RANK_SERGEANT"; value = "SERGEANT"; };
+                                        class LIEUTENANT { name = "$STR_ALIVE_FIELDWORKS_RANK_LIEUTENANT"; value = "LIEUTENANT"; };
+                                        class CAPTAIN { name = "$STR_ALIVE_FIELDWORKS_RANK_CAPTAIN"; value = "CAPTAIN"; };
+                                        class MAJOR { name = "$STR_ALIVE_FIELDWORKS_RANK_MAJOR"; value = "MAJOR"; };
+                                        class COLONEL { name = "$STR_ALIVE_FIELDWORKS_RANK_COLONEL"; value = "COLONEL"; };
+                                };
+                        };
+                        class fw_fill_cond : Edit { property = "ALiVE_mil_fieldworks_fw_fill_cond"; displayName = "$STR_ALIVE_FIELDWORKS_FILL_COND"; tooltip = "$STR_ALIVE_FIELDWORKS_FILL_COND_COMMENT"; typeName = "STRING"; defaultValue = """true"""; };
+                        class fw_fill_scope : Combo
+                        {
+                                property = "ALiVE_mil_fieldworks_fw_fill_scope";
+                                displayName = "$STR_ALIVE_FIELDWORKS_FILL_SCOPE";
+                                tooltip = "$STR_ALIVE_FIELDWORKS_FILL_SCOPE_COMMENT";
+                                defaultValue = """OWN""";
+                                class Values
+                                {
+                                        class OWN { name = "$STR_ALIVE_FIELDWORKS_FILL_SCOPE_OWN"; value = "OWN"; };
+                                        class SIDE { name = "$STR_ALIVE_FIELDWORKS_FILL_SCOPE_SIDE"; value = "SIDE"; };
+                                        class ANY { name = "$STR_ALIVE_FIELDWORKS_FILL_SCOPE_ANY"; value = "ANY"; };
+                                };
+                        };
+                        class HDR_LIMITS : ALiVE_ModuleSubTitle { property = "ALiVE_mil_fieldworks_HDR_LIMITS"; displayName = "LIMITS"; };
+                        class fw_length : Edit { property = "ALiVE_mil_fieldworks_fw_length"; displayName = "$STR_ALIVE_FIELDWORKS_LENGTH"; tooltip = "$STR_ALIVE_FIELDWORKS_LENGTH_COMMENT"; typeName = "NUMBER"; defaultValue = """30"""; };
+                        class fw_dig_time : Edit { property = "ALiVE_mil_fieldworks_fw_dig_time"; displayName = "$STR_ALIVE_FIELDWORKS_DIG_TIME"; tooltip = "$STR_ALIVE_FIELDWORKS_DIG_TIME_COMMENT"; typeName = "NUMBER"; defaultValue = """60"""; };
+                        class fw_per_player : Edit { property = "ALiVE_mil_fieldworks_fw_per_player"; displayName = "$STR_ALIVE_FIELDWORKS_PER_PLAYER"; tooltip = "$STR_ALIVE_FIELDWORKS_PER_PLAYER_COMMENT"; typeName = "NUMBER"; defaultValue = """3"""; };
+                        class fw_per_side : Edit { property = "ALiVE_mil_fieldworks_fw_per_side"; displayName = "$STR_ALIVE_FIELDWORKS_PER_SIDE"; tooltip = "$STR_ALIVE_FIELDWORKS_PER_SIDE_COMMENT"; typeName = "NUMBER"; defaultValue = """20"""; };
+                        class fw_cooldown : Edit { property = "ALiVE_mil_fieldworks_fw_cooldown"; displayName = "$STR_ALIVE_FIELDWORKS_COOLDOWN"; tooltip = "$STR_ALIVE_FIELDWORKS_COOLDOWN_COMMENT"; typeName = "NUMBER"; defaultValue = """300"""; };
+                        class fw_cost : Edit { property = "ALiVE_mil_fieldworks_fw_cost"; displayName = "$STR_ALIVE_FIELDWORKS_COST"; tooltip = "$STR_ALIVE_FIELDWORKS_COST_COMMENT"; typeName = "NUMBER"; defaultValue = """1"""; };
+                        class ModuleDescription : ModuleDescription {};
+                };
+                class ModuleDescription
+                {
+                        description[] = {"$STR_ALIVE_FIELDWORKS_COMMENT", "", "$STR_ALIVE_FIELDWORKS_USAGE"};
+                };
+        };
+        // Zeus's Dig Trench and Fill In Trench (ALIVE_fnc_fieldworksZeus): placed by Zeus only
+        class ALiVE_mil_fieldworks_zeusDig : Module_F
+        {
+                scope = 1;
+                scopeCurator = 2;
+                displayName = "$STR_ALIVE_FIELDWORKS_ZEUS_DIG";
+                category = "Alive";
+                function = "ALIVE_fnc_fieldworksZeus";
+                functionPriority = 1;
+                isGlobal = 1;
+                isTriggerActivated = 0;
+                isDisposable = 1;
+                curatorCanAttach = 0;
+                icon = "x\alive\addons\mil_opcom\icon_mil_opcom.paa";
+                picture = "x\alive\addons\mil_opcom\icon_mil_opcom.paa";
+                ALiVE_fieldworksOp = "dig";
+        };
+        class ALiVE_mil_fieldworks_zeusFill : ALiVE_mil_fieldworks_zeusDig
+        {
+                displayName = "$STR_ALIVE_FIELDWORKS_ZEUS_FILL";
+                ALiVE_fieldworksOp = "fill";
+        };
+
         class Item_Base_F;
         class Item_ItemALiVEPhoneOld: Item_Base_F
         {
