@@ -719,7 +719,8 @@ ALIVE_fnc_COPDeriveActivity = {
 [] spawn {
     ["info", "objectives", "Loop B starting (interval: %1s)", [ALIVE_COP_INTERVAL_SLOW]] call ALIVE_fnc_COPLog;
 
-    private _validStates = ["attack", "attacking", "capture", "defend", "defending", "recon", "reserve", "reserving"];
+    // OPCOM marks candidates "attack" before it commits any groups. Only "attacking" confirms the order.
+    private _validStates = ["attacking", "defend", "defending", "recon", "reserve", "reserving"];
     private _cycleCount = 0;
 
     while {ALIVE_COP_SERVER_RUNNING} do {
@@ -753,6 +754,8 @@ ALIVE_fnc_COPDeriveActivity = {
                 private _bucketHeld    = [];
 
                 {
+                    if ([_x, "deleted", false] call ALiVE_fnc_HashGet) then { continue };
+
                     // Held-objective flag (same predicate mil_logistics
                     // HELI_INSERT routing uses, so the COP visual matches
                     // the routing decision). Computed BEFORE the
@@ -786,15 +789,11 @@ ALIVE_fnc_COPDeriveActivity = {
                             // reset on capture), so held has to take precedence or
                             // a just-captured objective reads "<side> Attacking"
                             // on ground that side now holds.
-                            // The commander says attacking from the moment it orders an
-                            // attack, through the scouting TACOM does first, so the
-                            // scouting is read from TACOM's own state or no objective
-                            // ever shows as Recon.
+                            // TACOM distinguishes recon from capture within a confirmed attack.
                             private _tacState = [_x, "tacom_state", "none"] call ALiVE_fnc_HashGet;
                             private _normState = if (_isHeld) then { "reserve" } else {
                                 switch (toLower _state) do {
-                                    case "attacking";
-                                    case "capture":   { ["attack", "recon"] select (_tacState == "recon") };
+                                    case "attacking": { ["attack", "recon"] select (_tacState == "recon") };
                                     case "defending": { "defend" };
                                     case "reserving": { "reserve" };
                                     default           { _state };

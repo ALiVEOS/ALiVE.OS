@@ -3527,7 +3527,7 @@ switch (_operation) do {
             // attacks under way: from the nearest objective it holds to the one it attacks
             if (_heldC isNotEqualTo []) then {
                 {
-                    if (([_x, "opcom_state", ""] call ALiVE_fnc_HashGet) in ["attack", "attacking"]) then {
+                    if (([_x, "opcom_state", ""] call ALiVE_fnc_HashGet) == "attacking") then {
                         private _t = [_x, "center", [0,0,0]] call ALiVE_fnc_HashGet;
                         private _f = [_heldC, [], { _x distance2D _t }, "ASCEND"] call BIS_fnc_sortBy;
                         _attacks pushBack [_side, [round ((_f select 0) select 0), round ((_f select 0) select 1)], [round (_t select 0), round (_t select 1)]];

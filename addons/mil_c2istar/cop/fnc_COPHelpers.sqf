@@ -382,9 +382,7 @@ ALIVE_fnc_COPGetActivityFromState = {
     params [["_state", "", [""]]];
 
     switch (toLower _state) do {
-        case "attack";
-        case "attacking";
-        case "capture":    { "A" };
+        case "attacking":  { "A" };
         case "defend";
         case "defending":  { "D" };
         case "moving":     { "M" };
