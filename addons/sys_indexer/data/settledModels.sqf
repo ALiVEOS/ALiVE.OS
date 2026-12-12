@@ -1,5 +1,5 @@
-// Generated 2026-12-09 from 192 terrain indexes in addons/main/static: every model at least two indexes list and
-// all of them categorise the same way (4203 models: 2637 categorised, 1566 blacklist only). The in-game indexer
+// Generated 2026-12-12 from 193 terrain indexes in addons/main/static: every model at least two indexes list and
+// all of them categorise the same way (4205 models: 2637 categorised, 1568 blacklist only). The in-game indexer
 // fills these in without asking when its Known Categories setting is Yes. Regenerated, not edited by hand.
 [
     ["a3\air_f_orange\uav_06\box_uav_06_f.p3d", ["ALIVE_Indexing_Blacklist"]],
@@ -1580,6 +1580,7 @@
     ["a3\structures_f_mark\training\shootingmat_01_f.p3d", ["ALIVE_Indexing_Blacklist"]],
     ["a3\structures_f_oldman\decals\brokencarglass_01_4x4_f.p3d", ["ALIVE_Indexing_Blacklist"]],
     ["a3\structures_f_oldman\decals\brokencarglass_01_6x2_f.p3d", ["ALIVE_Indexing_Blacklist"]],
+    ["a3\structures_f_oldman\decals\decal_bulletholes_big_01_f.p3d", ["ALIVE_Indexing_Blacklist"]],
     ["a3\structures_f_oldman\decals\decal_bulletholes_small_01_f.p3d", ["ALIVE_Indexing_Blacklist"]],
     ["a3\structures_f_oldman\decals\decal_bulletholes_small_02_f.p3d", ["ALIVE_Indexing_Blacklist"]],
     ["a3\structures_f_oldman\decals\decal_bulletholes_small_03_f.p3d", ["ALIVE_Indexing_Blacklist"]],
@@ -4142,6 +4143,7 @@
     ["ww2\spe_structures\industrial\agriculture\spe_barn_thatch_01.p3d", ["ALIVE_civilianSettlementBuildingTypes", "ALIVE_civilianPopulationBuildingTypes"]],
     ["ww2\spe_structures\industrial\agriculture\spe_barn_thatch_02.p3d", ["ALIVE_civilianSettlementBuildingTypes"]],
     ["ww2\spe_structures\industrial\agriculture\spe_farmhouse_01.p3d", ["ALIVE_civilianSettlementBuildingTypes", "ALIVE_civilianPopulationBuildingTypes"]],
+    ["ww2\spe_structures\infrastructure\spe_mud_decal.p3d", ["ALIVE_Indexing_Blacklist"]],
     ["ww2\spe_structures\infrastructure\water_tower\spe_water_tower_01.p3d", ["ALIVE_civilianSettlementBuildingTypes", "ALIVE_civilianFuelBuildingTypes"]],
     ["ww2\spe_structures\items\civilian\spe_chateautable_01.p3d", ["ALIVE_Indexing_Blacklist"]],
     ["ww2\spe_structures\items\civilian\spe_coffeetable.p3d", ["ALIVE_Indexing_Blacklist"]],
