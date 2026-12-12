@@ -57,7 +57,12 @@ switch (_op) do {
         private _hasAce = isClass (configFile >> "CfgPatches" >> "ace_interact_menu");
         private _useAce = _hasAce && {(_prefUI find "SCROLL") < 0};
         private _useScroll = !_hasAce || {(_prefUI find "SCROLL") >= 0} || {(_prefUI find "BOTH") >= 0};
-        if (_useAce && {isNil "ALiVE_fieldworksAceAdded"}) then { [] spawn { ["ace"] call ALIVE_fnc_fieldworksActions } };
+        if (_useAce) then { [] spawn { ["ace"] call ALIVE_fnc_fieldworksActions } };
+        // the ALiVE key menu, beside Logistics and the tablet: Dig Trench Here, and Fill In This Trench beside one
+        if (isNil "ALiVE_fieldworksFlexiAdded" && {!isNil "CBA_fnc_flexiMenu_Add"}) then {
+            ALiVE_fieldworksFlexiAdded = true;
+            ["player", [] call ALiVE_fnc_menuKeys, -9500, ["['menuDef', _this] call ALIVE_fnc_fieldworksActions", ["main", "alive_flexiMenu_rscPopup"]]] call CBA_fnc_flexiMenu_Add;
+        };
 
         { player removeAction _x } forEach (player getVariable ["ALiVE_fieldworksActionIDs", []]);
         if (!_useScroll) exitWith { player setVariable ["ALiVE_fieldworksActionIDs", []] };
@@ -72,20 +77,72 @@ switch (_op) do {
         };
     };
 
-    // The same in the ACE self-interaction menu, added once: ACE keeps class actions across respawns
+    // The same in the ACE self-interaction menu: under ALiVE's own ACE menu (sys_acemenu, beside Logistics and C2ISTAR),
+    // put on each body the player has, as that menu is; without it (ACE loaded late), on its own root, once, as a
+    // class action ACE keeps across respawns
     case "ace": {
         waitUntil { sleep 1; !isNil "ace_interact_menu_fnc_createAction" && {!isNull player} };
-        if (!isNil "ALiVE_fieldworksAceAdded") exitWith {};
-        ALiVE_fieldworksAceAdded = true;
+        private _wait = time + 20;
+        waitUntil { sleep 1; !isNil "ALiVE_sys_acemenu_MenuRoot" || {time > _wait} };
         private _mk = { params ["_id", "_key", "_code", "_cond"]; [_id, localize _key, "", _code, _cond] call ace_interact_menu_fnc_createAction };
         private _root = ["ALiVE_Fieldworks", "STR_ALIVE_FIELDWORKS", {}, { vehicle _player == _player && {isNil "ALiVE_fieldworksPlacing"} && {isNil "ALiVE_fieldworksTimer"} }] call _mk;
-        ["CAManBase", 1, ["ACE_SelfActions"], _root, true] call ace_interact_menu_fnc_addActionToClass;
-        {
-            ["CAManBase", 1, ["ACE_SelfActions", "ALiVE_Fieldworks"], _x call _mk, true] call ace_interact_menu_fnc_addActionToClass;
-        } forEach [
+        private _kids = [
             ["ALiVE_Fieldworks_Dig", "STR_ALIVE_FIELDWORKS_ACTION_DIG", { ["place"] call ALIVE_fnc_fieldworksActions }, { true }],
             ["ALiVE_Fieldworks_Fill", "STR_ALIVE_FIELDWORKS_ACTION_FILL", { ["fill"] call ALIVE_fnc_fieldworksActions }, { ALiVE_fieldworksNear != "" }]
         ];
+        if (!isNil "ALiVE_sys_acemenu_MenuRoot") exitWith {
+            if (player getVariable ["ALiVE_fieldworksAce", false]) exitWith {};
+            player setVariable ["ALiVE_fieldworksAce", true];
+            private _path = +ALiVE_sys_acemenu_MenuRoot;
+            [player, 1, _path, _root] call ace_interact_menu_fnc_addActionToObject;
+            { [player, 1, _path + ["ALiVE_Fieldworks"], _x call _mk] call ace_interact_menu_fnc_addActionToObject } forEach _kids;
+        };
+        if (!isNil "ALiVE_fieldworksAceAdded") exitWith {};
+        ALiVE_fieldworksAceAdded = true;
+        ["CAManBase", 1, ["ACE_SelfActions"], _root, true] call ace_interact_menu_fnc_addActionToClass;
+        { ["CAManBase", 1, ["ACE_SelfActions", "ALiVE_Fieldworks"], _x call _mk, true] call ace_interact_menu_fnc_addActionToClass } forEach _kids;
+    };
+
+    // The Permissions window (ALiVE_fnc_siteWhoDialog), for admins, from the ALiVE admin menu: Who Can Dig and Who Can Fill
+    // In side by side, each with its names list, for every player. Apply sends both to the server, which checks the sender
+    // is an admin again; Use module settings drops the change
+    case "permOpen": {
+        private _logic = missionNamespace getVariable ["ALiVE_mil_fieldworks", objNull];
+        if (isNull _logic || {!(["isAdmin", [player]] call ALiVE_fnc_siteWho)}) exitWith {};
+        private _set = missionNamespace getVariable ["ALiVE_fieldworksPerm", []];
+        private _now = {
+            params ["_i", "_pre"];
+            private _row = _set param [_i, []];
+            if (_row isEqualTypeArray ["", ""]) exitWith { _row };
+            [_logic getVariable [_pre + "_who", "SIDE"], _logic getVariable [_pre + "_list", ""]]
+        };
+        private _tokens = ["SIDE", "LEADER", "ITEM", "LIST"] apply {
+            [_x, localize ("STR_ALIVE_FIELDWORKS_WHO_" + _x), localize ("STR_ALIVE_FIELDWORKS_WHO_" + _x + "_COMMENT")]
+        };
+        ([0, "fw_dig"] call _now) params ["_digWho", "_digList"];
+        ([1, "fw_fill"] call _now) params ["_fillWho", "_fillList"];
+        ["open", [localize "STR_ALIVE_FIELDWORKS_UI_PERMISSIONS", localize "STR_ALIVE_FIELDWORKS_UI_PERMISSIONS_NOTE", [
+                [localize "STR_ALIVE_FIELDWORKS_DIG_WHO", localize "STR_ALIVE_FIELDWORKS_DIG_LIST", localize "STR_ALIVE_FIELDWORKS_DIG_LIST_COMMENT", _tokens, _digWho, _digList],
+                [localize "STR_ALIVE_FIELDWORKS_FILL_WHO", localize "STR_ALIVE_FIELDWORKS_FILL_LIST", localize "STR_ALIVE_FIELDWORKS_FILL_LIST_COMMENT", _tokens, _fillWho, _fillList]
+            ],
+            { (_this select 0) params ["_dw", "_dl"]; (_this select 1) params ["_fw", "_fl"]; ["permissions", [_dw, _dl, _fw, _fl]] remoteExecCall ["ALIVE_fnc_fieldworksRequest", 2] },
+            { ["permReset", []] remoteExecCall ["ALIVE_fnc_fieldworksRequest", 2]; closeDialog 0 }
+        ]] call ALiVE_fnc_siteWhoDialog;
+    };
+
+    // The ALiVE key menu's Fieldworks entries (CBA flexiMenu, [target, menu name or [name, resource]]): the same two
+    // actions, shown when the scroll-wheel ones would be
+    case "menuDef": {
+        _args params ["_target", ["_params", "main"]];
+        private _name = if (_params isEqualType []) then { _params param [0, "main"] } else { _params };
+        private _rsc = if (_params isEqualType []) then { _params param [1, "popup"] } else { "popup" };
+        private _free = vehicle player == player && {isNil "ALiVE_fieldworksPlacing"} && {isNil "ALiVE_fieldworksTimer"};
+        private _menus = [[["main", "ALiVE", _rsc], [
+            [localize "STR_ALIVE_FIELDWORKS_ACTION_DIG", { ["place"] call ALIVE_fnc_fieldworksActions }, "", localize "STR_ALIVE_FIELDWORKS", "", -1, true, _free],
+            [localize "STR_ALIVE_FIELDWORKS_ACTION_FILL", { ["fill"] call ALIVE_fnc_fieldworksActions }, "", localize "STR_ALIVE_FIELDWORKS", "", -1, true, _free && {(missionNamespace getVariable ["ALiVE_fieldworksNear", ""]) != ""}]
+        ]]];
+        _menus call ALiVE_fnc_normalizeFlexiMenuActions;
+        (_menus select { (_x select 0 select 0) == _name }) param [0, []]
     };
 
     // The outline, 5 m ahead and square to where the player looks, turned by the player's own offset

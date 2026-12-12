@@ -181,6 +181,16 @@ private _menuDef = switch (_menuName) do {
                     1,
                     !isNil "ALiVE_sup_fob" && {!isNull ALiVE_sup_fob}
                 ],
+                // Fieldworks: who can dig trenches and fill them in, for every player
+                [localize "STR_ALIVE_ADMINACTIONS_FIELDWORKS_PERMISSIONS",
+                    {["permOpen"] call ALiVE_fnc_fieldworksActions;},
+                    "",
+                    localize "STR_ALIVE_ADMINACTIONS_FIELDWORKS_PERMISSIONS_COMMENT",
+                    "",
+                    -1,
+                    1,
+                    !isNull (missionNamespace getVariable ["ALiVE_mil_fieldworks", objNull])
+                ],
                 [localize "STR_ALIVE_ADMINACTIONS_CONSOLE_ENABLE",
                     {createDialog "RscDisplayDebugPublic"},
                     "",

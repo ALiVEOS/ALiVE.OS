@@ -38,7 +38,7 @@ Jman
 if (!isServer) exitWith {};
 if !(_this isEqualType [] && {count _this == 2} && {(_this select 0) isEqualType ""} && {(_this select 1) isEqualType []}) exitWith {};
 params ["_op", "_args"];
-if !(_op in ["start", "finish", "cancel", "fill", "zeusDig", "zeusFill"]) exitWith {
+if !(_op in ["start", "finish", "cancel", "fill", "zeusDig", "zeusFill", "permissions", "permReset"]) exitWith {
     ["ALiVE Fieldworks - refused a request for %1 from machine %2: not something a player can ask for", _op, remoteExecutedOwner] call ALiVE_fnc_dump;
 };
 
@@ -80,8 +80,13 @@ private _isZeus = !isNull (getAssignedCuratorLogic _caller);
 private _may = {
     params ["_pre"];
     if (_isAdmin) exitWith { true };
-    private _rules = ["filter", [_logic getVariable [_pre + "_who", "SIDE"], ["SIDE", "LEADER", "ITEM", "LIST"]]] call ALiVE_fnc_siteWho;
-    if !(["mayWho", [_caller, _rules, _logic getVariable [_pre + "_list", ""], ""]] call ALiVE_fnc_siteWho) exitWith { false };
+    // Who Can and its names list as an admin set them in game (the Permissions window), or else the module's
+    private _who = _logic getVariable [_pre + "_who", "SIDE"];
+    private _list = _logic getVariable [_pre + "_list", ""];
+    private _set = (missionNamespace getVariable ["ALiVE_fieldworksPerm", []]) param [[0, 1] select (_pre == "fw_fill"), []];
+    if (_set isEqualTypeArray ["", ""]) then { _who = _set select 0; _list = _set select 1 };
+    private _rules = ["filter", [_who, ["SIDE", "LEADER", "ITEM", "LIST"]]] call ALiVE_fnc_siteWho;
+    if !(["mayWho", [_caller, _rules, _list, ""]] call ALiVE_fnc_siteWho) exitWith { false };
     private _rank = ["PRIVATE", "CORPORAL", "SERGEANT", "LIEUTENANT", "CAPTAIN", "MAJOR", "COLONEL"] find toUpper (_logic getVariable [_pre + "_rank", "PRIVATE"]);
     if (rankId _caller < (_rank max 0)) exitWith { false };
     // the mission maker's condition, with the player as _this
@@ -119,6 +124,25 @@ if (isNil "ALiVE_fieldworksPending") then { ALiVE_fieldworksPending = createHash
 if (isNil "ALiVE_fieldworksLast") then { ALiVE_fieldworksLast = createHashMap };
 
 switch (_op) do {
+
+    // An admin's Who Can Dig and Who Can Fill In, with their names lists, from the Permissions window: they hold for every
+    // player and are saved with the commanders' trenches, until an admin picks Use module settings ("permReset")
+    case "permissions": {
+        if (!_isAdmin) exitWith { ["STR_ALIVE_FIELDWORKS_REFUSED_ADMIN"] call _say };
+        _args params [["_digWho", "", [""]], ["_digList", "", [""]], ["_fillWho", "", [""]], ["_fillList", "", [""]]];
+        private _clean = { params ["_who", "_list"]; [["filter", [_who, ["SIDE", "LEADER", "ITEM", "LIST"]]] call ALiVE_fnc_siteWho, ["cleanNames", [_list]] call ALiVE_fnc_siteWho] };
+        ALiVE_fieldworksPerm = [[_digWho, _digList] call _clean, [_fillWho, _fillList] call _clean];
+        publicVariable "ALiVE_fieldworksPerm";
+        ["ALiVE Fieldworks - %1 set who can dig to %2 and who can fill in to %3", name _caller, ALiVE_fieldworksPerm select 0, ALiVE_fieldworksPerm select 1] call ALiVE_fnc_dump;
+        ["STR_ALIVE_FIELDWORKS_PERMISSIONS_SET"] call _say;
+    };
+
+    case "permReset": {
+        if (!_isAdmin) exitWith { ["STR_ALIVE_FIELDWORKS_REFUSED_ADMIN"] call _say };
+        ALiVE_fieldworksPerm = [];
+        publicVariable "ALiVE_fieldworksPerm";
+        ["STR_ALIVE_FIELDWORKS_PERMISSIONS_RESET"] call _say;
+    };
 
     case "start": {
         _args params [["_pos", [], [[]]], ["_dir", 0, [0]]];

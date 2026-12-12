@@ -1547,6 +1547,13 @@ switch (_operation) do {
             if (!(_result isEqualType []) && {_from != ""}) then { _result = [GVAR(DATAHANDLER),"read", ["mil_opcom", [], format ["%1-OPCOM_%2-trenches", ([""] call ALiVE_fnc_storeKeys) select 0, _from]]] call ALIVE_fnc_Data };
             if (_result isEqualType [] && {([_result,"data"] call CBA_fnc_hashGet) isEqualType []}) then {
                 [_handler, "trenchesSaved", [_result,"data"] call CBA_fnc_hashGet] call ALiVE_fnc_hashSet;
+                // Fieldworks Permissions as an admin left them (the first commander loaded sets them for everyone)
+                private _perm = [_result, "fwPerm", []] call CBA_fnc_hashGet;
+                if (isNil "ALiVE_fieldworksPerm" && {!isNil "_perm"} && {_perm isEqualTypeArray [[], []]}
+                    && {(_perm select 0) isEqualTypeArray ["", ""]} && {(_perm select 1) isEqualTypeArray ["", ""]}) then {
+                    ALiVE_fieldworksPerm = _perm;
+                    publicVariable "ALiVE_fieldworksPerm";
+                };
             };
 
             [_handler,"objectives", _objectives] call ALiVE_fnc_hashSet;
@@ -7172,6 +7179,8 @@ switch (_operation) do {
                     _x getOrDefault ["belt", 1], _x getOrDefault ["cutGrass", true], _x getOrDefault ["kind", "held"], _x getOrDefault ["oid", ""], _x getOrDefault ["joints", [[], []]],
                     _x getOrDefault ["type", "trench"], _x getOrDefault ["by", ""], _x getOrDefault ["dugAt", 0], _x getOrDefault ["uid", ""]]
             }]]] call CBA_fnc_hashCreate;
+            // and who may dig and fill in, as an admin set it in game (Fieldworks Permissions), kept over a restart
+            [_trData, "fwPerm", missionNamespace getVariable ["ALiVE_fieldworksPerm", []]] call CBA_fnc_hashSet;
             if (_trPrev isEqualType []) then {
                 private _rev = [_trPrev, "_rev"] call CBA_fnc_hashGet;
                 if (!isNil {_rev}) then { [_trData, "_rev", _rev] call CBA_fnc_hashSet };

@@ -120,4 +120,24 @@
 <Key ID="STR_ALIVE_ADMINACTIONS_FOB_PERMISSIONS_COMMENT">
     <English>Choose who can dismantle FOBs, recycle at them and rename them, for every FOB, from anywhere on the map</English>
 </Key>
+<Key ID="STR_ALIVE_ADMINACTIONS_FIELDWORKS_PERMISSIONS">
+    <English>Fieldworks Permissions</English>
+    <Chinese>工事權限</Chinese>
+    <Chinesesimp>工事权限</Chinesesimp>
+    <Spanish>Permisos de fortificaciones</Spanish>
+    <French>Autorisations des fortifications</French>
+    <Portuguese>Permissões de fortificações</Portuguese>
+    <Russian>Права на полевые укрепления</Russian>
+</Key>
+
+<Key ID="STR_ALIVE_ADMINACTIONS_FIELDWORKS_PERMISSIONS_COMMENT">
+    <English>Choose who can dig trenches and who can fill them in, for every player, from anywhere on the map</English>
+    <Chinese>從地圖任何地方選擇誰可挖掘壕溝、誰可填平壕溝，適用於所有玩家</Chinese>
+    <Chinesesimp>从地图任何地方选择谁可挖掘壕沟、谁可填平壕沟，适用于所有玩家</Chinesesimp>
+    <Spanish>Elige quién puede cavar trincheras y quién puede rellenarlas, para todos los jugadores, desde cualquier punto del mapa</Spanish>
+    <French>Choisissez qui peut creuser des tranchées et qui peut les combler, pour tous les joueurs, depuis n'importe où sur la carte</French>
+    <Portuguese>Escolha quem pode cavar trincheiras e quem pode tapá-las, para todos os jogadores, a partir de qualquer ponto do mapa</Portuguese>
+    <Russian>Выберите, кто может копать окопы и кто может их засыпать, для всех игроков, из любой точки карты</Russian>
+</Key>
+
 </Container></Package></Project>
