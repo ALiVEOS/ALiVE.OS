@@ -725,8 +725,11 @@ ALIVE_fnc_COPDrawAll = {
         _view set ["panX", _width * 0.125];
         _view set ["panY", _height * 0.125];
 
-        // World height of one line of stacked objective labels.
-        ALIVE_COP_render_labelLineWorld = (_height / safezoneH) * (ALIVE_COP_TEXT_TIERS get "primary") * 1.3;
+        // Convert screen text sizes to terrain distances at this zoom.
+        private _metresPerUIUnit = _height / safezoneH;
+        private _primary = ALIVE_COP_TEXT_TIERS get "primary";
+        ALIVE_COP_render_labelLineWorld = _metresPerUIUnit * _primary * 1.3;
+        _view set ["hudMinY", _metresPerUIUnit * (ALIVE_COP_TEXT_TIERS getOrDefault ["emphasis", _primary])];
     };
 
     // Accumulate movement from the last rebuild. Include a full step on
@@ -932,7 +935,9 @@ ALIVE_fnc_COPDrawAll = {
         // Inset 5% from the bottom left and keep the label on the terrain.
         private _worldSize = worldSize;
         private _hudX = ((_left + (_view get "width") * 0.05) max 0) min _worldSize;
-        private _hudY = ((_top - (_view get "height") * 0.95) max 0) min _worldSize;
+        // drawIcon centres the text vertically. Leave one text height above
+        // the southern terrain edge when the viewport extends past it.
+        private _hudY = ((_top - (_view get "height") * 0.95) max (_view get "hudMinY")) min _worldSize;
         private _hudPos = [_hudX, _hudY, 0];
 
         // Use a transparent procedural texture with non-zero icon
