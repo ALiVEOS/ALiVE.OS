@@ -1,9 +1,8 @@
 @echo off
-rem set exe=echo
-set exe=MakePBO -A -P -N -U -X=thumbs.db,*.h,*.dep,*.bak,*.png,*.log,*.pew,README.txt,NOTES.txt,notes.txt,TODO.txt,todo.txt,TACOM_FSM_KNOWLEDGE.md,Cfg3rdPartyObjectiveObjects.md,CIV_CLUSTER_GENERATION.txt,Map_Analysis_Generation_Notes.txt,Cluster_Generation_Notes.txt,new_3.txt,function_list.txt,ALiVE_GM_Classnames.txt,GM-Unit-Classnames.txt 
+setlocal EnableExtensions DisableDelayedExpansion
+set "stage="
+set exe="%~dp0MakePbo.exe" -A -P -N -U -X=thumbs.db,*.h,*.dep,*.bak,*.png,*.log,*.pew,README.txt,NOTES.txt,notes.txt,TODO.txt,todo.txt,TACOM_FSM_KNOWLEDGE.md,Cfg3rdPartyObjectiveObjects.md,CIV_CLUSTER_GENERATION.txt,Map_Analysis_Generation_Notes.txt,Cluster_Generation_Notes.txt,new_3.txt,function_list.txt,ALiVE_GM_Classnames.txt,GM-Unit-Classnames.txt
 set source=P:\x\alive\addons
-
-set exeuncommpressed=MakePBO.exe -A -N -P -X=thumbs.db,*.h,*.dep,*.bak,*.png,*.log,*.pew,README.txt,NOTES.txt,notes.txt,TODO.txt,todo.txt,TACOM_FSM_KNOWLEDGE.md,Cfg3rdPartyObjectiveObjects.md,CIV_CLUSTER_GENERATION.txt,Map_Analysis_Generation_Notes.txt,Cluster_Generation_Notes.txt,new_3.txt,function_list.txt,ALiVE_GM_Classnames.txt,GM-Unit-Classnames.txt
 
 rem ********************
 rem find the arma3 path
@@ -43,16 +42,23 @@ IF NOT EXIST %target% (
 	MD %target%
 )
 
-FOR /F "tokens=1* delims=," %%A in ('dir %source% /ad /b') do (
-    echo %%A | findstr /b "\." >nul
-    if errorlevel 1 (
-        %exe% "%source%\%%A"
-        if ERRORLEVEL 1 goto err
-    )
-)
+rem Enable function recompilation by define the flag
+if not defined TEMP goto err
+for %%T in ("%TEMP%") do set "tempRoot=%%~fT"
+set "buildName=ALiVE_fast_%RANDOM%_%RANDOM%"
+md "%tempRoot%\%buildName%" || goto err
+set "stage=%tempRoot%\%buildName%"
+> "%stage%\dev.hpp" echo #define ALIVE_DEV_RECOMPILE_FUNCTIONS
+robocopy "%source%" "%stage%\addons" /E /XJ /MT:8 /R:1 /W:1 /NFL /NDL /NP /XF *.pbo
+if errorlevel 8 goto err
 
-del /Y %target%\*.pbo
-move /Y %source%\*.pbo %target%\
+for /F "eol=. delims=" %%A in ('dir "%source%" /ad /b') do (
+    copy /Y /B "%stage%\dev.hpp"+"%source%\%%A\config.cpp" "%stage%\addons\%%A\config.cpp" >nul || goto err
+    %exe% "%stage%\addons\%%A"
+    if errorlevel 1 goto err
+    if not exist "%stage%\addons\%%A.pbo" goto err
+)
+move /Y "%stage%\addons\*.pbo" %target%\ || goto err
 
 rem Optional PBOs
 set source=P:\x\alive\optional
@@ -70,13 +76,20 @@ FOR /F "tokens=1* delims=," %%A in ('dir %source% /ad /b') do (
     )
 )
 
-del /Y %target%\*.pbo
-move /Y %source%\*.pbo %target%\
+move /Y %source%\*.pbo %target%\ || goto err
 
-goto end
+call :cleanup
+echo Fast build complete. Enable -filePatching and restart mission preview to reload SQF.
+exit /b 0
 
 :err
 :ENDfailA2
+call :cleanup
+echo ALiVE fast build failed.
 pause
+exit /b 1
 
-:end
+:cleanup
+if not defined stage exit /b
+for %%D in ("%stage%") do if /I "%%~fD"=="%tempRoot%\%buildName%" rd /S /Q "%%~fD"
+exit /b
