@@ -45,7 +45,8 @@ Jman
 if !((_this select 0) isKindOf "Man") then {
     private _by = _this param [3, objNull];
     if (isNull _by) then { _by = _this select 1 };
-    if (!isNull _by && {_by != (_this select 0)}) then { (_this select 0) setVariable [QGVAR(lastHitBy), [_by, time]] };
+    // with where both stood, for the kill's distance
+    [_this select 0, _by] call GVAR(fnc_hitMark);
 };
 
 if (GVAR(ENABLED)) then {

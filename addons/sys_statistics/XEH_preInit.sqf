@@ -27,6 +27,24 @@ PREP(playerfiredEH);
 PREP(handleHealEH);
 PREP(hitEH);
 
+// Soldiers note who last hit them and where both stood, for the distance of a kill that comes late (vehicles
+// do it from their own Hit handler). With ACE medical the game's Hit doesn't come for a wound, so its own
+// wound event is noted too
+// The note itself: who last hit this soldier or vehicle, when, and where both stood. The kill handler measures a
+// kill's distance from it, as the victim can die long after the shot with the shooter somewhere else by then.
+// Kept on the unit where it's local, which is where its Killed handler runs too. Defined here, not in a file of
+// its own, so it's there on a file-patched client whose PBO is older than this
+GVAR(fnc_hitMark) = {
+    params [["_hit", objNull, [objNull]], ["_by", objNull, [objNull]]];
+    if (isNull _hit || {isNull _by} || {_by == _hit} || {vehicle _by == _hit}) exitWith {};
+    _hit setVariable [QGVAR(lastHitBy), [_by, time, getPosASL (vehicle _by), getPosASL _hit]];
+};
+if (isNil QGVAR(hitMarkOn)) then {
+    GVAR(hitMarkOn) = true;
+    ["CAManBase", "Hit", { params ["_unit", "_source", "", ["_instigator", objNull]]; [_unit, if (isNull _instigator) then {_source} else {_instigator}] call GVAR(fnc_hitMark) }] call CBA_fnc_addClassEventHandler;
+    ["ace_medical_woundReceived", { params [["_unit", objNull], "", ["_shooter", objNull]]; if (_shooter isEqualType objNull) then { [_unit, _shooter] call GVAR(fnc_hitMark) } }] call CBA_fnc_addEventHandler;
+};
+
 // Units landing
 PREP(landedTouchDownEH);
 

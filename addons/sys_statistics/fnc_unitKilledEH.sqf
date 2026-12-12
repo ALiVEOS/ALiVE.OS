@@ -242,9 +242,26 @@ if (_stats || {_killFeed != "None"}) then {
             _killerweaponType = "UNKNOWN";
         };
 
-        // Might get a false reading if unit is ace killed and dies some time after last damage
-        // and no distance for a null killer, which used to read as 10^10 m
-        _distance = if (isNull _killer) then {0} else {ceil(_killed distance _killer)};
+        // The distance is the shot's, not where the two are when the victim dies. Measured at the moment of death
+        // it gave rifle kills of 8 and 11 km (the victim bled out with the killer back at base), 153 km (a wreck
+        // thrown 153 km up) and a killer at [0,0]. So: from where the killer stood to where the victim was at the
+        // killer's last hit on it, noted within the last 5 minutes. With no such note (the game doesn't always
+        // give a Hit for the shot that kills), where the two are now, if the killer is alive and not at the map's
+        // corner. Either way a distance past what the weapon can do is not sent: 0, as for no killer at all
+        _distance = 0;
+        if (!isNull _killer && {_killer != _killed}) then {
+            (_killed getVariable [QGVAR(lastHitBy), []]) params [["_hitBy", objNull], ["_hitTime", -1], ["_fromASL", []], ["_atASL", []]];
+            if (_fromASL isNotEqualTo [] && {!isNull _hitBy} && {_hitBy == _killer || {vehicle _hitBy == vehicle _killer}} && {time - _hitTime <= 300}) then {
+                if ((_fromASL distance2D [0,0]) > 1) then { _distance = ceil (_fromASL distance _atASL) };
+            } else {
+                if (alive _killer && {((getPosASL _killer) distance2D [0,0]) > 1}) then { _distance = ceil (_killed distance _killer) };
+            };
+            private _reach = [["pistol", 300], ["smg", 500], ["shotgun", 300], ["grenade", 200], ["rifle", 1500], ["mg", 2500], ["sniper", 3500], ["runover", 50],
+                ["launcher", 6000], ["cannon", 10000]] select { (_x select 0) == _weaponKind };
+            if (_distance > ((_reach param [0, ["", 40000]]) select 1)) then { _distance = 0 };
+        };
+        // the messages leave the distance out when there's none to give
+        private _fromText = if (_distance > 0) then { format [" from %1m", _distance] } else { "" };
 
         _killerPos = mapgridposition _killer;
         _killerGeoPos = position _killer;
@@ -264,7 +281,7 @@ if (_stats || {_killFeed != "None"}) then {
             };
 
             if (_message == "") then {
-                _message = format ["Man Down! %1 was killed by a %2 with a %3 from %4m.", name _killed, _killertype, _killerweapon, _distance];
+                _message = format ["Man Down! %1 was killed by a %2 with a %3%4.", name _killed, _killertype, _killerweapon, _fromText];
             };
 
             if (_killFeed != "None") then {
@@ -275,7 +292,7 @@ if (_stats || {_killFeed != "None"}) then {
             // A player killed by a player: the handler runs only where the dead player is local,
             // so the killer's Kill Shot is posted from here or it is never posted at all.
             if (isPlayer _killer && {_killer != _killed} && {_killFeed != "None"}) then {
-                private _shot = format ["Kill Shot! A %1 was killed by %2 with a %3 from %4m.", _killedtype, name _killer, _killerweapon, _distance];
+                private _shot = format ["Kill Shot! A %1 was killed by %2 with a %3%4.", _killedtype, name _killer, _killerweapon, _fromText];
                 [str(_sideKiller),[_killer,_shot,_killFeed,_sideKiller,false,false,false,false,"PAPA_BEAR",false,false,true]] call ALIVE_fnc_radioBroadcastToSide;
             };
 
@@ -297,7 +314,7 @@ if (_stats || {_killFeed != "None"}) then {
             if (_killer == _killed || {vehicle _killer == _killed}) then { _byPlayer = false };
 
             if (_byPlayer && {_killFeed != "None"}) then {
-                _message = format ["Vehicle destroyed! %1 was destroyed by %2 with a %3 from %4m!", _killedtype, name _killer, _killerweapon, _distance];
+                _message = format ["Vehicle destroyed! %1 was destroyed by %2 with a %3%4!", _killedtype, name _killer, _killerweapon, _fromText];
                 _radioBroadcast = [_killer,_message,_killFeed,_sideKiller,false,false,false,false,"PAPA_BEAR",false,false,true];
                 [str(_sideKiller),_radioBroadcast] call ALIVE_fnc_radioBroadcastToSide;
             };
@@ -315,7 +332,7 @@ if (_stats || {_killFeed != "None"}) then {
         if (isPlayer _killer && (_killer != _killed) && (_killed iskindof "Man")) then { // Player was killer
 
             if (_killFeed != "None") then {
-                _message = format ["Kill Shot! A %1 was killed by %2 with a %3 from %4m.", _killedtype, name _killer, _killerweapon, _distance];
+                _message = format ["Kill Shot! A %1 was killed by %2 with a %3%4.", _killedtype, name _killer, _killerweapon, _fromText];
                 _radioBroadcast = [_killer,_message,_killFeed,_sideKiller,false,false,false,false,"PAPA_BEAR",false,false,true];
                 [str(_sideKiller),_radioBroadcast] call ALIVE_fnc_radioBroadcastToSide;
             };
