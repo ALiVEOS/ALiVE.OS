@@ -1689,9 +1689,9 @@ switch(_operation) do {
                     if (_objSize isEqualType 0 && {_objSize > _radius}) then { _radius = _objSize };
                     private _ours = [_obj, _side, _radius, false] call ALiVE_fnc_isHeldObjective;
                     if (_ours) then {
-                        ["ALIVE_fnc_ATOBase - %1 (%2) is based on an airfield its own side holds, with no hostile force within %3 m of it", _faction, _side, round _radius] call ALiVE_fnc_dump;
+                        ["ALIVE_fnc_ATOBase - %1 (%2) is based on an airfield its side holds, with friendly presence and fewer than three hostile groups within %3 m", _faction, _side, round _radius] call ALiVE_fnc_dump;
                     } else {
-                        ["ALIVE_fnc_ATOBase - %1 (%2) is based on an airfield its own side does NOT hold: hostile forces are standing within %3 m of it. The commander will still fly from there, because a base is chosen before anyone knows who holds it. If that is not wanted, draw this module's Airspace Marker to leave that airfield out, or name an Ingress Marker so it flies from a point instead.",
+                        ["ALIVE_fnc_ATOBase - %1 (%2) is based on an airfield where its side lacks a friendly group or has at least three hostile groups within %3 m. The commander will still fly from there, because a base is chosen before anyone knows who holds it. If that is not wanted, draw this module's Airspace Marker to leave that airfield out, or name an Ingress Marker so it flies from a point instead.",
                             _faction, _side, round _radius] call ALiVE_fnc_dumpR;
                     };
                 };
@@ -1822,7 +1822,7 @@ switch(_operation) do {
 
     // Move To Airfield Once Held (#961). Asked once a minute by the Kernel; answers "off", "held" or "notheld".
     // Held means the side's own AI Commander has the airfield as a reserve, which its occupation analysis gives
-    // ground with own forces and no enemy, and the ground itself agrees: own forces there and fewer than 3 hostiles
+    // ground with own forces and no enemy, and the ground itself agrees: own forces there and fewer than 3 hostile groups
     // across the objective's whole size. Without an AI Commander only the ground is asked, at the field itself.
     // Three looks in a row change the answer either way. It is only armed once the field has been seen not held,
     // because the commander's own HQ guards make the field read as held from the start, and the move is for a

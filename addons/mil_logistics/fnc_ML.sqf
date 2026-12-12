@@ -8867,19 +8867,13 @@ switch(_operation) do {
                                 _allObjectives = _allObjectives select 0;
                             };
 
-                            // Validate held objectives via the shared
-                            // ALiVE_fnc_isHeldObjective predicate so the
-                            // mil_c2istar COP overlay surfaces the same
-                            // set of held anchors HELI_INSERT will route to
-                            // (no drift between visual + delivery decisions).
-                            // Predicate: tacom_state=reserve + section
-                            // profiles alive + <3 enemy units within 300m.
+                            // Use the COP presence check and also require a TACOM reserve.
                             private _heldObjectives = _allObjectives select {
                                 [_x, _side] call ALiVE_fnc_isHeldObjective
                             };
 
                             if (_debug) then {
-                                ["ML - HELI_INSERT: Found %1 validated friendly held objectives (tacom_state=reserve, profiles alive, no enemy presence):",
+                                ["ML - HELI_INSERT: Found %1 reserves with friendly presence and fewer than three hostile groups within 300 m",
                                     count _heldObjectives] call ALiVE_fnc_dump;
                                 {
                                     private _objPos   = [_x, "center"] call ALIVE_fnc_hashGet;
@@ -9093,8 +9087,7 @@ switch(_operation) do {
                                         // "attack"/"capture" only means friendly TACOM is sending
                                         // units there, not that enemies hold it -- that proxy fired
                                         // combat drops into genuinely clear LZs. Count spawned
-                                        // units AND virtual profiles instead (same two-source idiom
-                                        // as ALiVE_fnc_isHeldObjective). Also covers the <=2 held
+                                        // units AND virtual profiles instead. Also covers the <=2 held
                                         // objectives path where scoring never runs.
                                         // Hostile, not "not ours", the same way the held test asks
                                         // it: an ally garrisoning the destination is no reason to

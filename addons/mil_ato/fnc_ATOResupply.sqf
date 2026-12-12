@@ -92,16 +92,30 @@ private _fnc_standIsOurs = {
     private _home = [_rec, "home", []] call ALIVE_fnc_hashGet;
     private _heldOff = [_logic, "heldOff", []] call ALIVE_fnc_hashGet;
     private _ours = true;
-    if (!isNil "ALiVE_fnc_isHeldObjective"
-        && {_home isEqualType []} && {count _home > 2}
-        && {(_home select 2) isEqualTo "terrain"}) then {
-        // Asked as a reserve with no section, which the strict mode answers on hostiles alone (fewer than 3
-        // within 300 m). The controlled mode this used also wants one of the side's own units on the spot, so a
-        // stand with nobody near it at all, an unguarded field or one whose capturers have moved on, read as
-        // held by the enemy and its aircraft was never replaced.
+    if (_home isEqualType [] && {count _home > 2} && {(_home select 2) isEqualTo "terrain"}) then {
+        // An empty stand can take a replacement. Count each hostile group once,
+        // including groups that have spawned from their profiles.
+        private _pos = _home select 0;
         private _side = [_logic, "side", ""] call ALIVE_fnc_hashGet;
-        private _at = [[["objectiveID", format ["ATO_STAND_%1", _tail]], ["center", +(_home select 0)], ["tacom_state", "reserve"]]] call ALIVE_fnc_hashCreate;
-        _ours = [_at, _side, 300] call ALiVE_fnc_isHeldObjective;
+        private _enemies = ([_side] call ALiVE_fnc_getSideAllegiances) select 0;
+        private _hostileGroups = if (isNil "ALiVE_profileSystem") then {
+            // Without Virtual AI, collect distinct engine groups on foot or in vehicles.
+            private _sides = _enemies apply { [_x] call ALiVE_fnc_sideTextToObject };
+            _sides pushBack sideEnemy;
+            private _groups = [];
+            {
+                private _unit = if (_x isKindOf "Man") then { _x } else { effectiveCommander _x };
+                if (alive _unit && {side _unit in _sides} && {!isNull group _unit}) then {
+                    _groups pushBackUnique (group _unit);
+                };
+                if (count _groups >= 3) exitWith {};
+            } forEach (_pos nearEntities [["Man","Car","Tank"], 300]);
+            count _groups
+        } else {
+            private _profiles = [_pos, 300, [_enemies, "entity"], true] call ALiVE_fnc_getNearProfiles;
+            { ([_x, "unitCount", 0] call ALiVE_fnc_hashGet) > 0 } count _profiles
+        };
+        _ours = _hostileGroups < 3;
     };
     if (!_ours) exitWith {
         if (([_heldOff, _tail, 0] call ALIVE_fnc_hashGet) == 0) then {

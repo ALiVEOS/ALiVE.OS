@@ -330,7 +330,7 @@ class cfgFunctions {
                 ALIVE_RECOMPILE;
             };
             class isHeldObjective {
-                description = "True if an OPCOM objective hash counts as a friendly-held reserve right now (tacom_state=reserve + section profiles alive + <3 enemy units within radius). Shared by mil_logistics HELI_INSERT routing and mil_c2istar COP overlay so visual + routing decisions agree.";
+                description = "Checks for a friendly or allied group and fewer than three hostile groups in the objective radius using group profiles. Requires TACOM reserve status by default.";
                 file = "\x\alive\addons\main\fnc_isHeldObjective.sqf";
                 ALIVE_RECOMPILE;
             };
