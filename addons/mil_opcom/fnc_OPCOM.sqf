@@ -3521,7 +3521,25 @@ switch (_operation) do {
             ALiVE_frontDirty = true;
             if (isNil "ALiVE_frontWorker" || {scriptDone ALiVE_frontWorker}) then {
                 ALiVE_frontWorker = [] spawn {
-                    sleep 30;
+                    // Start early only when ALiVE and every live Frontline commander are ready.
+                    // At the original deadline, use the normal input checks even if a startup
+                    // flag is missing or stale. A flag must never strand the first revision.
+                    private _fallbackStartTime = time + 30;
+                    waitUntil {
+                        time >= _fallbackStartTime || {
+                            (missionNamespace getVariable [QMOD(REQUIRE_INITIALISED), false]) && {
+                                ((missionNamespace getVariable ["OPCOM_INSTANCES", []]) findIf {
+                                    private _commanderModule = [_x, "module", objNull] call ALiVE_fnc_HashGet;
+                                    !isNull _commanderModule
+                                    && {([_x, "controltype", ""] call ALiVE_fnc_HashGet) == "frontline"}
+                                    && {
+                                        !(_commanderModule getVariable ["startupComplete", true])
+                                        || {!([_x, "startupComplete", false] call ALiVE_fnc_HashGet)}
+                                    }
+                                }) < 0
+                            }
+                        }
+                    };
                     while {true} do {
                         // Bound the cost of a burst of assignments. A long pass can run its
                         // follow-up on the very next tick, without waiting another interval.
