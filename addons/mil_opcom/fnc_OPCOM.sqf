@@ -890,17 +890,19 @@ switch (_operation) do {
             };
         };
 
-        // Frontline: the front, worked out once a minute and published in ALiVE_frontLines for C2ISTAR's map and the
-        // War Room's. Runs for any commander, as one can be switched to Frontline later (it publishes nothing until then)
+        // Each commander pulls a completed revision. Only the server worker advances the grid.
+        [_handler, "startFront"] call ALiVE_fnc_OPCOM;
         [_handler] spawn {
             params ["_handler"];
-            sleep 30;
-            while {true} do {
-                private _module = [_handler, "module", objNull] call ALiVE_fnc_HashGet;
-                if (isNull _module) exitWith {};
-                [_handler, "frontLine"] call ALiVE_fnc_OPCOM;
-                // Front Update Interval, set on C2ISTAR (15 to 600 s)
-                sleep ((missionNamespace getVariable ["ALiVE_frontStyle", []]) param [13, 60]);
+            private _module = [_handler, "module", objNull] call ALiVE_fnc_HashGet;
+            private _seen = 0;
+            while {!isNull _module} do {
+                private _snapshot = missionNamespace getVariable ["ALiVE_frontSnapshot", [0]];
+                if ((_snapshot select 0) != _seen) then {
+                    [_handler, "frontLine"] call ALiVE_fnc_OPCOM;
+                    _seen = _snapshot select 0;
+                };
+                sleep 1;
             };
         };
 
@@ -3510,6 +3512,47 @@ switch (_operation) do {
         } forEach _objectives;
     };
 
+    // Registration can overlap during module init. The worker belongs to the mission, not to
+    // the first commander. A dirty notification during the scheduled call survives until the
+    // next iteration. Several notifications require only one follow-up with current inputs.
+    case "startFront": {
+        if (!isServer) exitWith {};
+        isNil {
+            ALiVE_frontDirty = true;
+            if (isNil "ALiVE_frontWorker" || {scriptDone ALiVE_frontWorker}) then {
+                ALiVE_frontWorker = [] spawn {
+                    sleep 30;
+                    while {true} do {
+                        // Bound the cost of a burst of assignments. A long pass can run its
+                        // follow-up on the very next tick, without waiting another interval.
+                        private _earliest = time + 5;
+                        ALiVE_frontDirty = false;
+                        private _commanders = (missionNamespace getVariable ["OPCOM_INSTANCES", []]) select {
+                            ([_x, "controltype", ""] call ALiVE_fnc_HashGet) == "frontline"
+                            && {!isNull ([_x, "module", objNull] call ALiVE_fnc_HashGet)}
+                        };
+                        private _depth = 500;
+                        {
+                            _depth = _depth max (([_x, "frontDepth", 1500] call ALiVE_fnc_HashGet) min 5000);
+                        } forEach _commanders;
+                        if (_commanders isNotEqualTo [] || {count ((missionNamespace getVariable ["ALiVE_frontSnapshot", []]) param [3, createHashMap]) > 0}) then {
+                            [_commanders param [0, []], "updateFront", [_depth, _commanders]] call ALiVE_fnc_OPCOM;
+                        };
+                        private _due = time + ((missionNamespace getVariable ["ALiVE_frontStyle", []]) param [13, 60]);
+                        waitUntil { sleep 1; time >= _due || {ALiVE_frontDirty && {time >= _earliest}} };
+                    };
+                };
+            };
+        };
+    };
+
+    // A read never starts work. Keep the returned paths independent of the worker's cache.
+    case "frontTerritory": {
+        _result = createHashMap;
+        if (!isServer) exitWith {};
+        private _snapshot = missionNamespace getVariable ["ALiVE_frontSnapshot", []];
+        { _result set [_x, +_y] } forEach (_snapshot param [1, createHashMap]);
+    };
     // Frontline territory (Jman 11 Dec, after maps of Verdun 1916, the Western Front 1918 and Ukraine 2024, and
     // Spyder's influence front): the ground each side holds, and the front as the edge where two sides' ground meets.
     // A grid of cells (200 m by default, set on C2ISTAR, at least a 120th of the map) gets a force from each side:
@@ -3532,11 +3575,29 @@ switch (_operation) do {
     // (last column + 1.5) * cell and y from (row + 0.5) * cell to (row + 1.5) * cell. A side is "WEST", "EAST" or
     // "GUER", as in ALiVE_frontLines; the sea gets no shading. Republished only when something in it changed. Returns a
     // hashmap side -> its front lines [[[x,y], ...], ...]
-    case "frontTerritory": {
+    case "updateFront": {
+        if (!isServer || {isNil "ALiVE_frontWorker"} || {isNil "_thisScript"} || {!(_thisScript isEqualTo ALiVE_frontWorker)}) exitWith {};
+        _args params ["_depth", "_commanders"];
         _result = createHashMap;
-        if (!isServer) exitWith {};
-        private _depth = _args;
-        private _dbg = [_logic, "debug", false] call ALiVE_fnc_HashGet;
+        private _dbg = (_commanders findIf { [_x, "debug", false] call ALiVE_fnc_HashGet }) >= 0;
+        // Snapshot fields: revision, side lines, side cues, scopes keyed by commander ID.
+        private _scopes = createHashMap;
+        private _observed = [];
+        // Only completed, newly allocated results cross this boundary. Mutable grid state
+        // stays in the worker. The triangles and the opposite side along each line matter
+        // independently of the ownership runs.
+        private _fnc_publish = {
+            params ["_cell", "_runs", "_attacks", "_edgeTris", "_across"];
+            private _was = missionNamespace getVariable ["ALiVE_frontTerritory", []];
+            private _changed = (_was param [1, 0]) != _cell || {(_was param [2, []]) isNotEqualTo _runs} || {(_was param [3, []]) isNotEqualTo _attacks} || {(_was param [4, []]) isNotEqualTo _edgeTris};
+            private _last = missionNamespace getVariable ["ALiVE_frontSnapshot", [0]];
+            if (_changed || {_result isNotEqualTo (_last param [1, createHashMap])} || {_across isNotEqualTo (_last param [2, createHashMap])} || {_scopes isNotEqualTo (_last param [3, createHashMap])}) then {
+                missionNamespace setVariable ["ALiVE_frontSnapshot", [(_last select 0) + 1, _result, _across, _scopes]];
+                if (_changed) then {
+                    missionNamespace setVariable ["ALiVE_frontTerritory", [round serverTime, _cell, _runs, _attacks, _edgeTris], true];
+                };
+            };
+        };
         private _heldStates = ["reserve", "reserving", "defend", "defending", "idle"];
         (missionNamespace getVariable ["ALiVE_frontStyle", []]) params [["_s0", 0], ["_s1", 0], ["_s2", 0], ["_s3", 0], ["_s4", 0], ["_s5", 0], ["_s6", 0], ["_s7", 0], ["_s8", 0], ["_s9", 0],
             ["_cellSet", 200], ["_groupsBend", true], ["_groupForce", 0.25], ["_interval", 60], ["_minPocket", 4], ["_minMen", 20], ["_clusterR", 300], ["_groupReach", 1000], ["_armour", 8]];
@@ -3561,6 +3622,7 @@ switch (_operation) do {
             } forEach ([_cmd, "knownentities", []] call ALiVE_fnc_HashGet);
             private _objs = ([_cmd, "objectives", []] call ALiVE_fnc_HashGet) select { !([_x, "deleted", false] call ALiVE_fnc_HashGet) };
             private _heldC = [];
+            private _heldHere = [];
             {
                 private _c = [_x, "center", [0,0,0]] call ALiVE_fnc_HashGet;
                 private _k = format ["%1_%2", round ((_c select 0) / 20), round ((_c select 1) / 20)];
@@ -3568,12 +3630,20 @@ switch (_operation) do {
                 private _h = _ost in _heldStates;
                 // idle with no troops in its section: counted for the log (AS 11 Dec, a suspect for ground held twice)
                 if (_ost == "idle" && {([_x, "section", []] call ALiVE_fnc_HashGet) isEqualTo []}) then { _idleEmpty set [_side, (_idleEmpty getOrDefault [_side, 0]) + 1] };
-                if (_h) then { _heldC pushBack _c };
+                if (_h) then {
+                    _heldC pushBack _c;
+                    _heldHere pushBack [[_x, "objectiveID", ""] call ALiVE_fnc_HashGet, +_c];
+                };
+                _observed pushBack [_x, _ost];
                 private _was = _byKey getOrDefault [_k, [round (_c select 0), round (_c select 1), "", round (([_x, "size", 150] call ALiVE_fnc_HashGet) max 50)]];
                 // each side that holds it, with the troops in its section; settled below
                 if (_h) then { private _cl = _claims getOrDefault [_k, []]; _cl pushBack [_side, count ([_x, "section", []] call ALiVE_fnc_HashGet)]; _claims set [_k, _cl] };
                 _byKey set [_k, _was];
             } forEach _objs;
+            if ((_commanders findIf { _x isEqualRef _cmd }) >= 0 && {_heldHere isNotEqualTo []}) then {
+                private _ownDepth = ([_cmd, "frontDepth", 1500] call ALiVE_fnc_HashGet) max 500 min 5000;
+                _scopes set [[_cmd, "opcomID", ""] call ALiVE_fnc_HashGet, [_side, _ownDepth, _heldHere]];
+            };
             // attacks under way: from the nearest objective it holds to the one it attacks
             if (_heldC isNotEqualTo []) then {
                 {
@@ -3610,13 +3680,19 @@ switch (_operation) do {
             missionNamespace setVariable ["ALiVE_frontTwiceLog", _twiceLog];
             if (_dbg) then { for "_q" from 0 to (count _twiceLog - 1) step 6 do { ["OPCOM front territory: held by two sides (grid, place, [side, troops], goes to): %1", _twiceLog select [_q, 6]] call ALiVE_fnc_dump }; };
         };
+        // A section becoming empty only changes ownership where several sides claim one place.
+        ALiVE_frontContested = _twice;
         private _pts = values _byKey;
         _pts sort true;
         private _heldPts = _pts select { (_x select 2) != "" };
         _contPts sort true;
         // the objectives that give force: held ones, and each claimant of a contested one
         private _forcePts = _heldPts + _contPts;
-        if (_heldPts isEqualTo []) exitWith {};
+        if (_heldPts isEqualTo [] || {count _scopes == 0}) exitWith {
+            if (!isNil "ALiVE_frontSnapshot") then {
+                [(worldSize / 120) max _cellSet, [], [], [], createHashMap] call _fnc_publish;
+            };
+        };
         // worked out again when an objective changes hands, an attack starts or a setting changes, otherwise at most
         // once per interval (the groups move all the time)
         // the settings and the places of the forces big enough to bend the front decide whether anything needs
@@ -3625,18 +3701,7 @@ switch (_operation) do {
         // took 9 to 12 s on Altis)
         private _sig = [_depth, _heldPts, _contPts, _cellSet, _groupsBend, _groupForce, _minPocket, _minMen, _clusterR, _groupReach, _armour];
         private _cache = missionNamespace getVariable ["ALiVE_frontTerritoryCache", []];
-        // sent only when the ground or the attacks changed
-        private _fnc_publish = {
-            params ["_cell", "_runs", "_edgeTris"];
-            private _was = missionNamespace getVariable ["ALiVE_frontTerritory", []];
-            if ((_was param [1, 0]) != _cell || {(_was param [2, []]) isNotEqualTo _runs} || {(_was param [3, []]) isNotEqualTo _attacks} || {(_was param [4, []]) isNotEqualTo _edgeTris}) then {
-                missionNamespace setVariable ["ALiVE_frontTerritory", [round serverTime, _cell, _runs, _attacks, _edgeTris], true];
-            };
-        };
-        if ((_cache param [0, []]) isEqualTo _sig && {serverTime - (_cache param [2, -1e6]) < (_interval - 5)}) exitWith {
-            _result = _cache select 1;
-            [_cache select 4, _cache select 5, _cache select 6] call _fnc_publish;
-        };
+        // The timer is central. Even early updates check the observed force clusters below.
 
         private _t0 = diag_tickTime; private _fr0 = diag_frameNo;
         // the per-pass lines only with the AI Commander's Debug on; otherwise one short line every 10 minutes (AS 12 Dec:
@@ -3741,7 +3806,7 @@ switch (_operation) do {
         if (!_fresh && {(_cache param [0, []]) isEqualTo _sig} && {(_cache param [3, []]) isEqualTo _clusterSig}) exitWith {
             _result = _cache select 1;
             _cache set [2, serverTime];
-            [_cache select 4, _cache select 5, _cache select 6] call _fnc_publish;
+            [_cache select 4, _cache select 5, _attacks, _cache select 6, _cache select 7] call _fnc_publish;
             if (_dbg) then { ["OPCOM front territory: no objective changed hands and no force big enough to bend the front moved, nothing to work out (%1 groups, %2 clusters, %3 ms)", count _groups, count _clusters, round ((diag_tickTime - _t0) * 1000)] call ALiVE_fnc_dump; };
         };
 
@@ -4357,8 +4422,13 @@ switch (_operation) do {
         } forEach _sides;
 
         missionNamespace setVariable ["ALiVE_frontAcross", _acrAll];
-        missionNamespace setVariable ["ALiVE_frontTerritoryCache", [_sig, _result, serverTime, _clusterSig, _cell, _runs, _edgeTris]];
-        [_cell, _runs, _edgeTris] call _fnc_publish;
+        missionNamespace setVariable ["ALiVE_frontTerritoryCache", [_sig, _result, serverTime, _clusterSig, _cell, _runs, _edgeTris, _acrAll]];
+        [_cell, _runs, _attacks, _edgeTris, _acrAll] call _fnc_publish;
+        // A script may write the objective hash directly while a long pass is suspended.
+        // Keep this pass intact and let the worker take one more look at the latest state.
+        if (!ALiVE_frontDirty && {(_observed findIf {
+            ([_x select 0, "opcom_state", ""] call ALiVE_fnc_HashGet) != (_x select 1)
+        }) >= 0}) then { ALiVE_frontDirty = true };
         private _t3 = diag_tickTime;
         // with Debug off, every 10 minutes: passes worked out, their running time at most (frames x 3 ms), squares redone
         private _ps = missionNamespace getVariable ["ALiVE_frontPassStats", [0, 0, 0, 0, serverTime]];
@@ -4383,55 +4453,55 @@ switch (_operation) do {
     case "frontLine": {
         _result = [];
         if (!isServer) exitWith {};
+        private _snapshot = missionNamespace getVariable ["ALiVE_frontSnapshot", []];
+        if (count _snapshot < 4) exitWith {};
+        _snapshot params ["_revision", "_terr", "_across", "_scopes"];
         private _id = [_logic, "opcomID", ""] call ALiVE_fnc_HashGet;
+        private _scope = _scopes getOrDefault [_id, []];
         private _side = [_logic, "side", "EAST"] call ALiVE_fnc_HashGet;
-        private _rows = missionNamespace getVariable ["ALiVE_frontLines", []];
-        private _old = _rows findIf { (_x select 0) == _id };
-        private _fnc_publish = {
-            params ["_row"];
-            private _now = +(missionNamespace getVariable ["ALiVE_frontLines", []]);
-            private _i = _now findIf { (_x select 0) == _id };
-            if (_i >= 0) then { _now deleteAt _i };
-            if (_row isNotEqualTo []) then { _now pushBack _row };
-            missionNamespace setVariable ["ALiVE_frontLines", _now, true];
-        };
-
-        if (([_logic, "controltype", ""] call ALiVE_fnc_HashGet) != "frontline") exitWith {
-            if (_old >= 0) then { [[]] call _fnc_publish };
-        };
-
-        private _depth = ([_logic, "frontDepth", 1500] call ALiVE_fnc_HashGet) max 500 min 5000;
-        private _heldStates = ["reserve", "reserving", "defend", "defending", "idle"];
-        private _objectives = ([_logic, "objectives", []] call ALiVE_fnc_HashGet) select { !([_x, "deleted", false] call ALiVE_fnc_HashGet) };
-        private _held = _objectives select { ([_x, "opcom_state", ""] call ALiVE_fnc_HashGet) in _heldStates };
-        if (_held isEqualTo []) exitWith {
-            if (_old >= 0) then { [[]] call _fnc_publish };
-        };
-
-        // the deepest Front Depth of the Frontline commanders sets how far the ground is claimed
-        private _d = _depth;
-        { if (([_x, "controltype", ""] call ALiVE_fnc_HashGet) == "frontline") then { _d = _d max (([_x, "frontDepth", 1500] call ALiVE_fnc_HashGet) min 5000) } } forEach (missionNamespace getVariable ["OPCOM_INSTANCES", []]);
-        private _terr = [_logic, "frontTerritory", _d] call ALiVE_fnc_OPCOM;
-        private _lines = _terr getOrDefault [_side, []];
-        if (_lines isEqualTo []) exitWith {
-            if (_old >= 0) then { [[]] call _fnc_publish };
-        };
-        // the front objectives: held ones within Front Depth of the line
-        private _frontIDs = (_held select {
-            private _c = [_x, "center", [0,0,0]] call ALiVE_fnc_HashGet;
-            (_lines findIf { (_x findIf { (_x distance2D _c) <= _depth }) >= 0 }) >= 0
-        }) apply { [_x, "objectiveID", ""] call ALiVE_fnc_HashGet };
-
-        _result = _lines;
-        private _prev = if (_old >= 0) then { (_rows select _old) param [5, []] } else { [] };
-        // only resent when the line changed; the line before goes with it, to be drawn faint
-        if (_old < 0 || {((_rows select _old) select 2) isNotEqualTo _lines}) then {
-            if (_old >= 0) then { _prev = (_rows select _old) select 2 };
-            [[_id, _side, _lines, _frontIDs, round serverTime, _prev, (missionNamespace getVariable ["ALiVE_frontAcross", createHashMap]) getOrDefault [_side, []]]] call _fnc_publish;
-            if ([_logic, "debug", false] call ALiVE_fnc_HashGet) then {
-                ["OPCOM %1 front line: %2 front objective(s), %3 line(s), %4 points", [_logic, "logName", _side] call ALiVE_fnc_HashGet, count _frontIDs, count _lines, count (flatten _lines) / 2] call ALiVE_fnc_dump;
+        private _lines = [];
+        private _frontIDs = [];
+        private _cues = [];
+        if ((_scope param [0, ""]) == _side && {([_logic, "controltype", ""] call ALiVE_fnc_HashGet) == "frontline"}) then {
+            _scope params ["", "_depth", "_held"];
+            _lines = _terr getOrDefault [_side, []];
+            if (_lines isNotEqualTo []) then {
+                _cues = _across getOrDefault [_side, []];
+                // Ownership uses the deepest front. Each commander applies its own depth here.
+                _frontIDs = (_held select {
+                    private _c = _x select 1;
+                    (_lines findIf { (_x findIf { (_x distance2D _c) <= _depth }) >= 0 }) >= 0
+                }) apply { _x select 0 };
             };
         };
+
+        // Two scheduled readers can finish together. Commit only the current revision and
+        // replace just our row, preserving the other commander's update and line history.
+        isNil {
+            if (_revision == ((missionNamespace getVariable ["ALiVE_frontSnapshot", [0]]) select 0)) then {
+                private _rows = (missionNamespace getVariable ["ALiVE_frontLines", []]) select [0];
+                private _i = _rows findIf { (_x select 0) == _id };
+                private _old = if (_i < 0) then { [] } else { _rows select _i };
+                if (_lines isEqualTo []) then {
+                    if (_i >= 0) then {
+                        _rows deleteAt _i;
+                        missionNamespace setVariable ["ALiVE_frontLines", _rows, true];
+                    };
+                } else {
+                    private _moved = (_old param [2, []]) isNotEqualTo _lines;
+                    if (_moved || {(_old select 1) != _side} || {(_old select 3) isNotEqualTo _frontIDs} || {(_old param [6, []]) isNotEqualTo _cues}) then {
+                        private _prev = if (_moved) then { _old param [2, []] } else { _old param [5, []] };
+                        if ((_old param [1, ""]) != _side) then { _prev = [] };
+                        _rows set [[_i, count _rows] select (_i < 0), [_id, _side, _lines, _frontIDs, round serverTime, _prev, _cues]];
+                        missionNamespace setVariable ["ALiVE_frontLines", _rows, true];
+                    };
+                };
+            };
+        };
+        if (_lines isNotEqualTo [] && {[_logic, "debug", false] call ALiVE_fnc_HashGet}) then {
+            ["OPCOM %1 front line: %2 front objective(s), %3 line(s), %4 points", [_logic, "logName", _side] call ALiVE_fnc_HashGet, count _frontIDs, count _lines, count (flatten _lines) / 2] call ALiVE_fnc_dump;
+        };
+        _result = +_lines;
     };
 
     // Stage Forward (#1236, arismagicgr: objectives 5 to 10 km on were attacked by groups setting out from the first
@@ -5448,6 +5518,14 @@ switch (_operation) do {
         } forEach _newSection;
 
         [_objective,"section",_newSection] call ALiVE_fnc_HashSet;
+        if (!isNil "ALiVE_frontContested" && {ALiVE_frontContested isNotEqualTo []} && {!ALiVE_frontDirty}) then {
+            private _check = +_emptiedObjectiveIDs;
+            if ((_oldSection isEqualTo []) != (_newSection isEqualTo [])) then { _check pushBack _objectiveID };
+            if ((_check findIf {
+                private _c = [_objectivesByID get _x, "center", [0,0,0]] call ALiVE_fnc_HashGet;
+                (format ["%1_%2", round ((_c select 0) / 20), round ((_c select 1) / 20)]) in ALiVE_frontContested
+            }) >= 0) then { ALiVE_frontDirty = true };
+        };
         if (_removedProfileIDs isNotEqualTo [] || {_newSection isEqualTo []}) then {
             [_objective,"sectionAssist",[]] call ALiVE_fnc_HashSet;
         };
@@ -6045,6 +6123,7 @@ switch (_operation) do {
                 private _manualTask = [_objective,"manualTask",false] call ALiVE_fnc_HashGet;
 
                 [_objective,"deleted", true] call ALiVE_fnc_hashSet;
+                ALiVE_frontDirty = true;
 
                 if (_manualTask) then {
                     // Remove transient objectives from the indexes first so
@@ -7689,6 +7768,7 @@ switch (_operation) do {
 
         private _objectivesByID = [_logic,"objectivesByID"] call ALiVE_fnc_HashGet;
         _objectivesByID set [_id,_objective];
+        ALiVE_frontDirty = true;
 
         _result = _objective;
     };
@@ -8071,7 +8151,11 @@ switch (_operation) do {
                     [_objective,"playerIntent",""] call ALiVE_fnc_HashSet;
                 } else {
                     if (_section isequalto []) then {
-                        [_objective,"opcom_state", ["defend", "attack"] select (_intent == "take" || {_enemyOnly})] call ALiVE_fnc_HashSet;
+                        private _next = ["defend", "attack"] select (_intent == "take" || {_enemyOnly});
+                        if (([_objective, "opcom_state", ""] call ALiVE_fnc_HashGet) != _next) then {
+                            [_objective,"opcom_state", _next] call ALiVE_fnc_HashSet;
+                            ALiVE_frontDirty = true;
+                        };
                     };
                 };
             };
@@ -8706,6 +8790,7 @@ switch (_operation) do {
                 private _opcomState = [_target,"opcom_state"] call ALiVE_fnc_HashGet;
                 if !(_opcomState in _idleStates) then {
                     [_target,"opcom_state", _operation] call ALiVE_fnc_HashSet;
+                    ALiVE_frontDirty = true;
                 };
             };
         } foreach _objectives;
@@ -10842,6 +10927,15 @@ switch (_operation) do {
         _OPCOM_FSM setFSMvariable ["_exitFSM", true];
 
         OPCOM_instances = OPCOM_instances - [_logic];
+        ALiVE_frontDirty = true;
+        private _frontID = [_logic, "opcomID", ""] call ALiVE_fnc_HashGet;
+        isNil {
+            private _rows = missionNamespace getVariable ["ALiVE_frontLines", []];
+            private _remaining = _rows select { (_x select 0) != _frontID };
+            if (count _remaining < count _rows) then {
+                missionNamespace setVariable ["ALiVE_frontLines", _remaining, true];
+            };
+        };
         // what each commander fights, published for players' tablets: on a dedicated server OPCOM_instances is the
         // server's alone, so C2ISTAR's enemy faction filter found nothing there and listed every faction (NeisAEL on
         // Discord, 23 Oct)
@@ -11076,6 +11170,7 @@ switch (_operation) do {
         [_logic,"pendingorders", []] call ALiVE_fnc_hashSet;
 
         [_logic,"controltype", _newControlType] call ALiVE_fnc_hashSet;
+        ALiVE_frontDirty = true;
 
         // a preparation in hand (and a question to the players) doesn't carry over to the new type; what is cleared stays
         private _prepModule = [_logic, "module"] call ALiVE_fnc_HashGet;
