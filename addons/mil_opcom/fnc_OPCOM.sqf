@@ -3769,7 +3769,7 @@ switch (_operation) do {
         { if !(_x in _allSides) then { _allSides pushBack _x } } forEach (_groupSides + _commanderSides);
         _allSides sort true;
         _sides = _allSides;
-        private _gridSignature = [_maxFrontDepthM, _cellSizeM, _allSides, _minPocket, 2];
+        private _gridSignature = [_maxFrontDepthM, _cellSizeM, _allSides, _minPocket, 3]; // v3 stores per-side pulls in the fallback map
         private _gridState = missionNamespace getVariable ["ALiVE_frontTerritoryState", []];
         private _rebuildGrid = (_gridState param [0, []]) isNotEqualTo _gridSignature;
         if (_rebuildGrid) then {
@@ -3830,7 +3830,8 @@ switch (_operation) do {
         // a force spread over the cells round [_x0, _y0] out to _reach, added to (or taken off) array _f; _nearAdd 1 or
         // -1 for an objective, 0 for a cluster; each cell reached noted in _list
         private _fnc_splat = {
-            params ["_x0", "_y0", "_w", "_R", "_reach", "_f", "_nearAdd", "_list"];
+            params ["_x0", "_y0", "_w", "_R", "_reach", "_f", "_nearAdd", "_list", ["_newHolderForce", []]];
+            private _transfer = _newHolderForce isNotEqualTo [];
             private _ci = floor (_x0 / _cellSizeM); private _cj = floor (_y0 / _cellSizeM); private _cr = ceil (_reach / _cellSizeM);
             private _R2 = _R * _R; private _reach2 = _reach * _reach;
             for "_j" from ((_cj - _cr) max 0) to ((_cj + _cr) min (_gridWidth - 1)) do {
@@ -3841,7 +3842,9 @@ switch (_operation) do {
                     private _d2 = _dx * _dx + _dy * _dy;
                     if (_d2 <= _reach2) then {
                         private _k = _base + _i;
-                        _f set [_k, (_f select _k) + _w / (1 + _d2 / _R2)];
+                        private _forceDelta = _w / (1 + _d2 / _R2);
+                        _f set [_k, (_f select _k) + _forceDelta];
+                        if (_transfer) then { _newHolderForce set [_k, (_newHolderForce select _k) - _forceDelta] };
                         if (_nearAdd != 0) then { _reachCount set [_k, (_reachCount select _k) + _nearAdd] };
                         _list pushBack _k;
                     };
@@ -3851,8 +3854,21 @@ switch (_operation) do {
         // objectives that changed hands: the old holder's force taken off, the new one's added
         private _objCells = [];
         private _removedPoints = _previousInfluencePoints - _influencePoints; private _addedPoints = _influencePoints - _previousInfluencePoints;
-        { [_x select 0, _x select 1, -((((_x select 3) / 200) max 0.5) min 2), ((_x select 3) max 150) * 2, _maxFrontDepthM, _bForce get (_x select 2), -1, _objCells] call _fnc_splat } forEach _removedPoints;
-        { [_x select 0, _x select 1, (((_x select 3) / 200) max 0.5) min 2, ((_x select 3) max 150) * 2, _maxFrontDepthM, _bForce get (_x select 2), 1, _objCells] call _fnc_splat } forEach _addedPoints;
+        // A single ownership transfer with the same footprint affects both
+        // forces in exactly the same cells. The reach count remains unchanged.
+        private _singleTransfer = count _removedPoints == 1 && {count _addedPoints == 1} && {
+            private _removed = _removedPoints select 0;
+            private _added = _addedPoints select 0;
+            (_removed select 0) isEqualTo (_added select 0) && {(_removed select 1) isEqualTo (_added select 1)} && {(_removed select 3) isEqualTo (_added select 3)}
+        };
+        if (_singleTransfer) then {
+            (_removedPoints select 0) params ["_centerX", "_centerY", "_previousSide", "_sizeM"];
+            private _newSide = (_addedPoints select 0) select 2;
+            [_centerX, _centerY, -(((_sizeM / 200) max 0.5) min 2), (_sizeM max 150) * 2, _maxFrontDepthM, _bForce get _previousSide, 0, _objCells, _bForce get _newSide] call _fnc_splat;
+        } else {
+            { [_x select 0, _x select 1, -((((_x select 3) / 200) max 0.5) min 2), ((_x select 3) max 150) * 2, _maxFrontDepthM, _bForce get (_x select 2), -1, _objCells] call _fnc_splat } forEach _removedPoints;
+            { [_x select 0, _x select 1, (((_x select 3) / 200) max 0.5) min 2, ((_x select 3) max 150) * 2, _maxFrontDepthM, _bForce get (_x select 2), 1, _objCells] call _fnc_splat } forEach _addedPoints;
+        };
         { _x call _markCellDirty } forEach _objCells;
         // the cells taking the nearest held objective's side may have a new nearest
         if (_removedPoints isNotEqualTo [] || {_addedPoints isNotEqualTo []}) then { { _x call _markCellDirty } forEach (keys _fallbackCells) };
@@ -3872,6 +3888,7 @@ switch (_operation) do {
         // All fallback cells use the same held objectives. Group them only if needed.
         // Insert sides in held-point order to retain the original tie break.
         private _heldBySide = createHashMap;
+        private _changedHeldBySide = createHashMap;
         {
             private _cell = _x;
             if !(_sea select _cell) then {
@@ -3890,14 +3907,41 @@ switch (_operation) do {
                             private _sideObjectives = _heldBySide getOrDefault [_x select 2, [], true];
                             _sideObjectives pushBack _x;
                         } forEach _heldPoints;
+
+                        // A contested claimant still supplies force but no longer counts as held.
+                        // Compare the held lists separately when that distinction changed.
+                        private _previousSignature = _territoryCache param [0, []];
+                        private _changedHeld = _removedPoints + _addedPoints;
+                        if ((_previousSignature param [2, []]) isNotEqualTo _contestedPoints) then {
+                            private _previousHeld = _previousSignature param [1, []];
+                            _changedHeld = (_previousHeld - _heldPoints) + (_heldPoints - _previousHeld);
+                        };
+                        {
+                            (_changedHeldBySide getOrDefault [_x select 2, [], true]) pushBack _x;
+                        } forEach _changedHeld;
                     };
+                    // A side's pull only depends on its three nearest held positions. Check both
+                    // arrivals and departures against the old third distance, including ties.
+                    // Keep evaluating sides in the original order, even when their pulls are reused.
+                    private _previousPulls = _fallbackCells getOrDefault [_cell, createHashMap];
+                    private _nextPulls = createHashMap;
                     private _pulls = createHashMap;
                     {
-                        private _squaredDistances = _y apply { ((_x select 0) - _cellX) ^ 2 + ((_x select 1) - _cellY) ^ 2 };
-                        _squaredDistances sort true;
-                        private _sidePull = 0;
-                        { _sidePull = _sidePull + 1 / (_x + _cellSizeM * _cellSizeM) } forEach (_squaredDistances select [0, 3]);
-                        _pulls set [_x, _sidePull];
+                        private _cachedPull = _previousPulls getOrDefault [_x, []];
+                        if (_cachedPull isEqualTo [] || {
+                            private _thirdDistanceSq = _cachedPull select 1;
+                            _thirdDistanceSq < 0 || {((_changedHeldBySide getOrDefault [_x, []]) findIf {
+                                ((_x select 0) - _cellX) ^ 2 + ((_x select 1) - _cellY) ^ 2 <= _thirdDistanceSq
+                            }) >= 0}
+                        }) then {
+                            private _squaredDistances = _y apply { ((_x select 0) - _cellX) ^ 2 + ((_x select 1) - _cellY) ^ 2 };
+                            _squaredDistances sort true;
+                            private _sidePull = 0;
+                            { _sidePull = _sidePull + 1 / (_x + _cellSizeM * _cellSizeM) } forEach (_squaredDistances select [0, 3]);
+                            _cachedPull = [_sidePull, _squaredDistances param [2, -1]];
+                        };
+                        _nextPulls set [_x, _cachedPull];
+                        _pulls set [_x, _cachedPull select 0];
                     } forEach _heldBySide;
                     private _strongestPull = -1; private _winningSide = "";
                     { if (_y > _strongestPull) then { _strongestPull = _y; _winningSide = _x } } forEach _pulls;
@@ -3910,7 +3954,7 @@ switch (_operation) do {
                         if (abs _margin < 1e-5) then { _margin = [-1e-5, 1e-5] select (_side == _winningSide) };
                         (_margins get _side) set [_cell, _margin];
                     } forEach _sides;
-                    _fallbackCells set [_cell, true];
+                    _fallbackCells set [_cell, _nextPulls];
                 } else {
                     private _winningSideIndex = _forces find _topForce;
                     _owner set [_cell, _sides select _winningSideIndex];
@@ -3938,7 +3982,9 @@ switch (_operation) do {
             _dirtyCells = _keep;
         };
         private _t1 = diag_tickTime;
+        private _pocketChangedOwner = false;
         private _fnc_setTo = {
+            _pocketChangedOwner = true;
             params ["_k", "_to"];
             _owner set [_k, _to];
             { (_margins get _x) set [_k, [-0.001, 0.001] select (_x == _to)] } forEach _sides;
@@ -3965,17 +4011,26 @@ switch (_operation) do {
         private _pinCoverageCache = _gridState param [17, []];
         private _pinIndexByCell = createHashMap;
         private _pendingPins = [];
-        if (count _pinCoverageCache == 4 && {(_pinCoverageCache select 0) isEqualTo _objectiveLayout}) then {
+        if (count _pinCoverageCache >= 4 && {(_pinCoverageCache select 0) isEqualTo _objectiveLayout}) then {
             _pinIndexByCell = _pinCoverageCache select 1;
             private _cachedPinLists = _pinCoverageCache select 2;
             private _pinIndicesByCell = _pinCoverageCache select 3;
+            // Outside a pin, cells covered by any other pin are always skipped.
+            // Keep the complete lists for layout changes, plus a lazy filtered view.
+            private _effectivePinLists = _pinCoverageCache param [4, []];
+            _pinCoverageCache set [4, _effectivePinLists];
             private _affectedPinIndices = createHashMap;
             { { _affectedPinIndices set [_x, true] } forEach (_pinIndicesByCell getOrDefault [_x, []]) } forEach _pinCandidates;
             {
                 if (_forEachIndex in _affectedPinIndices || {_x in _addedPoints}) then {
                     private _cachedPinCells = _cachedPinLists select _forEachIndex;
                     if !(_x in _pinCellsByPoint) then { _pinCellsByPoint set [_x, _cachedPinCells] };
-                    _pendingPins pushBack [_x select 2, _cachedPinCells];
+                    private _effectiveCells = _effectivePinLists param [_forEachIndex, []];
+                    if (_effectiveCells isEqualTo []) then {
+                        _effectiveCells = _cachedPinCells select { (_x select 2) || {!((_x select 0) in _pinIndexByCell)} };
+                        _effectivePinLists set [_forEachIndex, _effectiveCells];
+                    };
+                    _pendingPins pushBack [_x select 2, _effectiveCells];
                 };
             } forEach _heldPoints;
         } else {
@@ -4018,7 +4073,16 @@ switch (_operation) do {
                 if (_insidePin) then {
                     if (((_heldPoints select (_pinIndexByCell get _cell)) select 2) == _pinSide) then {
                         if ((_owner select _cell) != _pinSide) then { _owner set [_cell, _pinSide]; _cell call _markCellDirty };
-                        { [_cell, _x, [(-_pinMarginCells) min -0.001, _pinMarginCells max 0.001] select (_x == _pinSide)] call _updateCellMargin } forEach _sides;
+                        // Keep the existing pin order and tolerance. Update each affected
+                        // margin directly instead of dispatching a script for every side.
+                        {
+                            private _sideMargins = _margins get _x;
+                            private _newMargin = [(-_pinMarginCells) min -0.001, _pinMarginCells max 0.001] select (_x == _pinSide);
+                            if (abs ((_sideMargins select _cell) - _newMargin) > 1e-4) then {
+                                _sideMargins set [_cell, _newMargin];
+                                _cell call _markCellDirty;
+                            };
+                        } forEach _sides;
                     };
                 } else {
                     // outside the circle: its side a little short of it, the owner here a little past it
@@ -4034,8 +4098,15 @@ switch (_operation) do {
         // patches of one side smaller than Smallest Pocket go to the side around them (a lone group doesn't leave a
         // speck of colour), looked for only round the cells worked out again
         private _near4 = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+        // A pass that made no assignments is still a fixed point for the same
+        // ordered seeds, owners and pin layout. Compare all owners because a
+        // connected pocket may extend well beyond its seed's neighbours.
+        private _stablePocket = _gridState param [19, []];
+        private _reusePocket = !_rebuildGrid && {count _stablePocket == 3} && {(_stablePocket select 2) isEqualRef _pinIndexByCell} &&
+            {(_stablePocket select 0) isEqualTo _dirtyCells} && {(_stablePocket select 1) isEqualTo _owner};
         private _nearbyCells = [];
-        if (_rebuildGrid) then { for "_k" from 0 to (_cellCount - 1) do { _nearbyCells pushBack _k } } else {
+        if (_rebuildGrid) then { for "_k" from 0 to (_cellCount - 1) do { _nearbyCells pushBack _k } };
+        if (!_rebuildGrid && {!_reusePocket}) then {
             private _a1 = createHashMap;
             {
                 private _k = _x; private _i = _k mod _gridWidth; private _j = floor (_k / _gridWidth);
@@ -4138,6 +4209,9 @@ switch (_operation) do {
             } forEach _nearbyCells;
             if (_flips == 0) exitWith {};
         };
+        if (!_rebuildGrid && {!_reusePocket} && {!_pocketChangedOwner}) then {
+            _gridState set [19, [_dirtyCells, _owner select [0], _pinIndexByCell]];
+        };
         private _t2 = diag_tickTime;
 
         // the shading, on the squares between cell centres (so it meets the line exactly), worked out again for the
@@ -4146,6 +4220,10 @@ switch (_operation) do {
         // past the smooth line), and noted for the line. A sea corner counts as no one's, a square whose middle is sea
         // (a bay between four land cells) gets none
         // Rebuild full-square runs only for rows with at least one changed label.
+        private _edgeDataChanged = _rebuildGrid || {count _territoryCache < 8};
+        // Geometry is local to this grid. Discard its samples on any grid rebuild.
+        private _squareTemplates = _gridState param [18, createHashMap];
+        if (count _gridState < 19) then { _gridState set [18, _squareTemplates] };
         private _dirtyRows = createHashMap;
         private _dirtySquares = createHashMap;
         if (_rebuildGrid) then { for "_row" from 0 to (_gridWidth - 2) do { for "_column" from 0 to (_gridWidth - 2) do { _dirtySquares set [_row * _gridWidth + _column, true] } } } else {
@@ -4170,6 +4248,7 @@ switch (_operation) do {
             if ((_sea select _square) && {_sea select (_square + 1)} && {_sea select (_square + _gridWidth)} && {_sea select (_square + _gridWidth + 1)} && {_wet select _square}
                 && {_hSea select _square} && {_vSea select (_square + 1)} && {_hSea select (_square + _gridWidth)} && {_vSea select _square}) then {
                 if (!_rebuildGrid && {(_squareOwners select _square) != ""}) then { _dirtyRows set [_row,true] };
+                if (!_edgeDataChanged && {_square in _edgePieces}) then { _edgeDataChanged = true };
                 _frontSquares deleteAt _square; _squareOwners set [_square, ""]; _edgePieces deleteAt _square;
                 continue;
             };
@@ -4178,6 +4257,7 @@ switch (_operation) do {
             if (_cornerSide != "" && {_cornerSide == (_owner select (_square + 1))} && {_cornerSide == (_owner select (_square + _gridWidth))} && {_cornerSide == (_owner select (_square + _gridWidth + 1))}
                 && {!(_wet select _square)} && {!(_hSea select _square)} && {!(_vSea select (_square + 1))} && {!(_hSea select (_square + _gridWidth))} && {!(_vSea select _square)}) then {
                 if (!_rebuildGrid && {(_squareOwners select _square) != _cornerSide}) then { _dirtyRows set [_row,true] };
+                if (!_edgeDataChanged && {_square in _edgePieces}) then { _edgeDataChanged = true };
                 _frontSquares deleteAt _square; _squareOwners set [_square, _cornerSide]; _edgePieces deleteAt _square;
                 continue;
             };
@@ -4248,6 +4328,18 @@ switch (_operation) do {
                             _pos = 0;
                         };
                         if (_pos > 0) then {
+                            // When every dry vertex is positive, clipping depends only on the
+                            // square's fixed vertices and the terrain answers, never on force
+                            // magnitudes or the side name. All wet vertices are strictly negative.
+                            private _uniformCoverage = _pos == (({ !_x } count _rimWaterFlags) + ([1, 0] select _wt));
+                            private _template = if (_uniformCoverage) then { _squareTemplates getOrDefault [_square, []] } else { [] };
+                            private _priorSamples = _template param [0, []];
+                            private _changedSample = _priorSamples findIf { (surfaceIsWater (_x select 0)) isNotEqualTo (_x select 1) };
+                            if (_template isNotEqualTo [] && {_changedSample < 0}) then {
+                                _tris pushBack [_shadedSide, _template select 1];
+                                continue;
+                            };
+                            private _samples = [];
                             private _triangleCoords = [];
                             for "_point" from 0 to 7 do {
                                 private _nextPoint = (_point + 1) mod 8;
@@ -4275,7 +4367,14 @@ switch (_operation) do {
                                             private _lo = 0; private _hi = 1;
                                             for "_hv" from 1 to 5 do {
                                                 private _m = (_lo + _hi) / 2;
-                                                private _w = surfaceIsWater [(_pa select 0) + ((_pb select 0) - (_pa select 0)) * _m, (_pa select 1) + ((_pb select 1) - (_pa select 1)) * _m];
+                                                private _samplePosition = [(_pa select 0) + ((_pb select 0) - (_pa select 0)) * _m, (_pa select 1) + ((_pb select 1) - (_pa select 1)) * _m];
+                                                // On a mismatch, consume the already checked prefix exactly once.
+                                                // The original search chooses all remaining sample positions.
+                                                private _sampleIndex = count _samples;
+                                                private _w = if (_sampleIndex > _changedSample) then { surfaceIsWater _samplePosition } else {
+                                                    ((_priorSamples select _sampleIndex) select 1) != (_sampleIndex == _changedSample)
+                                                };
+                                                if (_uniformCoverage) then { _samples pushBack [_samplePosition, _w] };
                                                 if (_w isEqualTo _sb) then { _hi = _m } else { _lo = _m };
                                             };
                                             _tt = (_lo + _hi) / 2;
@@ -4292,13 +4391,17 @@ switch (_operation) do {
                                     { _triangleCoords append [round (_x select 0), round (_x select 1)] } forEach [_p0, _poly select _r, _poly select (_r + 1)];
                                 };
                             };
-                            if (_triangleCoords isNotEqualTo []) then { _tris pushBack [_shadedSide, _triangleCoords] };
+                            if (_triangleCoords isNotEqualTo []) then {
+                                if (_uniformCoverage) then { _squareTemplates set [_square, [_samples, _triangleCoords]] };
+                                _tris pushBack [_shadedSide, _triangleCoords];
+                            };
                         };
                     };
                 } forEach _sides;
             };
             if (!_rebuildGrid && {(_squareOwners select _square) != _solidOwner}) then { _dirtyRows set [_row,true] };
             _squareOwners set [_square, _solidOwner];
+            if (!_edgeDataChanged && {_tris isNotEqualTo (_edgePieces getOrDefault [_square, []])}) then { _edgeDataChanged = true };
             if (_tris isEqualTo []) then { _edgePieces deleteAt _square } else { _edgePieces set [_square, _tris] };
         } forEach (keys _dirtySquares);
 
@@ -4321,15 +4424,31 @@ switch (_operation) do {
         } forEach (keys _dirtyRows);
         private _ownershipRuns = [];
         { _ownershipRuns append _x } forEach _runsByRow;
-        private _edgePiecesBySide = createHashMap;
-        private _sortedEdgeSquares = keys _edgePieces; _sortedEdgeSquares sort true;
-        {
-            { (_edgePiecesBySide getOrDefault [_x select 0, [], true]) pushBack (_x select 1) } forEach (_edgePieces get _x);
-        } forEach _sortedEdgeSquares;
-        private _edgeTriangles = []; { _edgeTriangles pushBack [_x, flatten _y] } forEach _edgePiecesBySide;
+        // Reuse the completed side arrays only when all changed squares kept
+        // their exact pieces. Ownership runs alone cannot establish this.
+        private _edgeTriangles = if (_edgeDataChanged) then {
+            private _edgePiecesBySide = createHashMap;
+            private _sortedEdgeSquares = keys _edgePieces; _sortedEdgeSquares sort true;
+            {
+                { (_edgePiecesBySide getOrDefault [_x select 0, [], true]) pushBack (_x select 1) } forEach (_edgePieces get _x);
+            } forEach _sortedEdgeSquares;
+            private _trianglesBySide = [];
+            { _trianglesBySide pushBack [_x, flatten _y] } forEach _edgePiecesBySide;
+            _trianglesBySide sort true;
+            _trianglesBySide
+        } else { _territoryCache select 6 };
         private _tr = diag_tickTime;
-        _edgeTriangles sort true;
-        private _mixed = (keys _frontSquares) apply { [_x mod _gridWidth, floor (_x / _gridWidth)] };
+        private _orderedFrontSquares = keys _frontSquares;
+        private _mixed = _orderedFrontSquares apply { [_x mod _gridWidth, floor (_x / _gridWidth)] };
+        // The contour walk depends on square order and every corner's owner
+        // and margin. Recheck the later objective, endpoint and direction tests.
+        private _contourCache = _gridState param [20, createHashMap];
+        _gridState set [20, _contourCache];
+        private _contourCells = [];
+        {
+            _contourCells append [_x, _x + 1, _x + _gridWidth, _x + _gridWidth + 1];
+        } forEach _orderedFrontSquares;
+        private _contourOwners = _contourCells apply { _owner select _x };
         _gridState set [1, _influencePoints];
         _gridState set [11, _clusterCells arrayIntersect _clusterCells];
 
@@ -4340,6 +4459,9 @@ switch (_operation) do {
         {
             private _sd = _x;
             private _v = _margins get _sd;
+            private _contourInput = [_orderedFrontSquares, _contourOwners, _contourCells apply { _v select _x }];
+            private _priorContour = _contourCache getOrDefault [_sd, []];
+            private _reuseContour = (_priorContour param [0, []]) isEqualTo _contourInput;
             private _adj = createHashMap;
             private _pt = createHashMap;
             // each crossing's other side: who holds the cell on the far side of the line from this side (the two-sided
@@ -4387,7 +4509,7 @@ switch (_operation) do {
                         case 10: { if (_mid) then { [_e3, _e0] call _add; [_e1, _e2] call _add } else { [_e0, _e1] call _add; [_e2, _e3] call _add } };
                     };
                 } forEach [0];
-            } forEach _mixed;
+            } forEach (if (_reuseContour) then { [] } else { _mixed });
             // chains: from the ends first (degree 1), then round the loops
             private _chains = [];
             private _fnc_walk = {
@@ -4405,6 +4527,13 @@ switch (_operation) do {
             };
             { if (count (_adj get _x) == 1) then { private _c = [_x] call _fnc_walk; if (count _c > 1) then { _chains pushBack _c } } } forEach (keys _adj);
             { if (count (_adj get _x) > 0) then { private _c = [_x] call _fnc_walk; if (count _c > 1) then { _chains pushBack _c } } } forEach (keys _adj);
+            if (_reuseContour) then {
+                _chains = _priorContour select 1;
+                _pt = _priorContour select 2;
+                _acr = _priorContour select 3;
+            } else {
+                _contourCache set [_sd, [_contourInput, _chains, _pt, _acr]];
+            };
             // to the ground; scraps left out, and closed pockets smaller than Smallest Pocket; then rounded off:
             // Chaikin, two passes, the ends of an open line kept
             private _lines = []; private _acrLines = [];
