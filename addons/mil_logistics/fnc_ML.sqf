@@ -165,7 +165,8 @@ if (isNil "ALiVE_ML_fnc_supplyTruck") then {
     // The helicopter that slings a resupply crate out: the first of the faction's own air transports (the list
     // ALiVE uses for its other airlifts; a mission maker can set it for the faction) that can lift the crate,
     // else the side's default handed in. The crate's mass is not in config, so one is made, weighed and removed; a
-    // crate that cannot be weighed (no such class) leaves the side's default as it was.
+    // crate that cannot be weighed (no such class) leaves the side's default as it was. Unarmed before armed, as for
+    // the trucks: RHS lists its Mi-24s ahead of its Mi-8s.
     ALiVE_ML_fnc_supplyHeli = {
         params [["_faction", ""], ["_default", ""], ["_crateClass", ""]];
         if (isNil "ALiVE_ML_supplyHelis") then { ALiVE_ML_supplyHelis = createHashMap };
@@ -183,10 +184,11 @@ if (isNil "ALiVE_ML_fnc_supplyTruck") then {
             isClass (configFile >> "CfgVehicles" >> _x) && {_x isKindOf "Helicopter"}
             && {getNumber (configFile >> "CfgVehicles" >> _x >> "slingLoadMaxCargoMass") >= _mass}
         };
-        private _pick = _able param [0, _default];
-        ["LOGCOM_RESUPPLY: resupply helicopter for %1 is %2 (crate %3, %4 kg; the faction lists %5 air transport(s), %6 able to lift it%7)",
+        private _unarmed = _able select { !([_x] call ALiVE_fnc_isArmed) };
+        private _pick = (_unarmed + _able) param [0, _default];
+        ["LOGCOM_RESUPPLY: resupply helicopter for %1 is %2 (crate %3, %4 kg; the faction lists %5 air transport(s), %6 able to lift it, %8 of those unarmed%7)",
             _faction, _pick, _crateClass, round _mass, count _listed, count _able,
-            ["", "; the side's default is used"] select (_able isEqualTo [])] call ALiVE_fnc_dump;
+            ["", "; the side's default is used"] select (_able isEqualTo []), count _unarmed] call ALiVE_fnc_dump;
         ALiVE_ML_supplyHelis set [_key, _pick];
         _pick
     };
