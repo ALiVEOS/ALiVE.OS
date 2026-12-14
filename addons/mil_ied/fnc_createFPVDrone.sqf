@@ -8,7 +8,8 @@ An FPV suicide drone sent at a player by the bomber and drone dispatcher (fnc_IE
 
 The drone is the side's vanilla quadcopter (or Drone Class) with a dummy of its warhead under it. It flies to the
 player 40 m over the ground weaving a little, and faster and harder while it is shot at (Drone Evasion); within 150 m it makes its attack run, swinging in from a random side and
-weaving as it closes (the warning is its rotors), then dives. When it reaches him it is
+weaving as it closes (the warning is its rotors), then dives. With Drone Evasion on High a vehicle with a crewed gun is
+attacked from above instead (#1297): it climbs out of reach, crosses higher than the guns can be raised and drops on it. When it reaches him it is
 removed and the real warhead is made and set off there (measured on the NUC, DRN46 to DRN51: a warhead carried on
 the drone does not hurt a vehicle; one made at the moment of the hit does, if it comes in 45 degrees down from in
 front of the vehicle). Downed (shot down in any phase, crashed or stuck, or out of battery after Drone Battery
@@ -61,6 +62,13 @@ Jman
 #define DRONE_FLY_NORMAL [20, 24, 25, 30, 15, 50]
 #define DRONE_EVADE_TIME 6       // seconds it keeps evading after it was last shot at
 #define DRONE_HEIGHT 40          // cruise height over the ground; under fire it changes by -12 to +20 with each swing
+// from above (#1297): a vehicle with a crewed gun is crossed at a height where, by the time its guns could reach the
+// drone (DRONE_TOP_SIGHT metres, as AI gunners are shown it from there), it is over the angle they can raise to
+#define DRONE_TOP_SIGHT 400
+#define DRONE_TOP_MARGIN 5       // degrees added to the highest gun elevation in its config and the vehicle's own lean
+#define DRONE_TOP_MAXELEV 75     // guns that reach this high leave no way in from above: the low approach is kept
+#define DRONE_TOP_CLIMB 15       // m/s
+#define DRONE_TOP_DIVE 40        // m/s down to 80 m from it, then the dive speed above
 #define DRONE_FIRE_RANGE 500     // AI further off than this is not looked at
 
 if (_this isEqualType [] && {(_this param [0, objNull]) isEqualType ""}) exitWith {
@@ -643,6 +651,8 @@ if (_debug) then {
 // the steering, every frame: cruise, then (from the final run) the warning hover and the dive
 _d set ["lastTurn", 0];
 _d set ["fly", switch (toUpper (ADDON getVariable ["Drone_Evasion", "NORMAL"])) do { case "OFF": { DRONE_FLY_OFF }; default { DRONE_FLY_NORMAL } }];
+// High: as Normal, and a vehicle with a crewed gun is attacked from above (#1297)
+_d set ["above", (toUpper (ADDON getVariable ["Drone_Evasion", "NORMAL"])) == "ABOVE"];
 { _d set [_x, 0] } forEach ["swingAt", "swingTo", "swingH", "swing", "evadeUntil"];
 // Drone Detectability at Very low (#1293): AI soldiers judge how easy it is to see and hear by its crew, so the crew is
 // made hard to see and hear. Vehicle gunners are still shown it below, from 400 m
@@ -790,6 +800,14 @@ _d set ["eh", addMissionEventHandler ["EachFrame", {
         if (_hd isNotEqualTo [0, 0, 0]) then { _hd = [_hd, vectorMagnitude _flat] call _fnc_weave };
         private _vz = ((((_ground + DRONE_HEIGHT + (_d get "swingH")) - (_pos select 2)) * 0.8) max ([-6, -12] select _evade)) min ([8, 14] select _evade);
         private _sp = if ((_d get "phase") == "roof") then { 0 } else { [_cruise, _fast] select _evade };
+        // from above: up to its crossing height first, out of reach; caught closer in than that, it backs off as it climbs
+        private _topH = _d getOrDefault ["topH", -1];
+        if (_topH > 0) then {
+            private _up = (_cpos select 2) + _topH;
+            _vz = (((_up max (_ground + DRONE_HEIGHT)) - (_pos select 2)) * 0.8) max -8 min DRONE_TOP_CLIMB;
+            private _far = vectorMagnitude _flat;
+            if ((_pos select 2) < _up - 30 && {_far < DRONE_TOP_SIGHT + 50}) then { _sp = _sp * ([0, -1] select (_far < DRONE_TOP_SIGHT)) };
+        };
         _uav setVelocity ((_hd vectorMultiply _sp) vectorAdd [0, 0, _vz]);
         if (_hd isNotEqualTo [0, 0, 0]) then { _hd call _fnc_turn };
     };
@@ -851,8 +869,10 @@ _d set ["eh", addMissionEventHandler ["EachFrame", {
         default { "" };
     };
     if (_fuse != "") exitWith { ["blow", [_d, _pos, _fuse, true]] call ALiVE_fnc_createFPVDrone };
-    if (_now - (_d get "diveAt") > 15) exitWith { ["blow", [_d, _pos, "15 s in the dive", false]] call ALiVE_fnc_createFPVDrone };
+    private _top = (_d getOrDefault ["topH", -1]) > 0;
+    if (_now - (_d get "diveAt") > ([15, 30] select _top)) exitWith { ["blow", [_d, _pos, format ["%1 s in the dive", [15, 30] select _top], false]] call ALiVE_fnc_createFPVDrone };
     if ((["height", [_uav]] call ALiVE_fnc_createFPVDrone) < 1.5 && {_dist > 4}) exitWith { ["blow", [_d, _pos, "ground", false]] call ALiVE_fnc_createFPVDrone };
+    if (_top && {_dist > 80}) then { _dive = DRONE_TOP_DIVE };
     private _dir = vectorNormalized (_cpos vectorAdd ((velocity _tv) vectorMultiply ((_dist / _dive) min 3)) vectorDiff _pos);
     _dir call _fnc_turn;
     _uav setVelocity (_dir vectorMultiply _dive);
@@ -896,6 +916,8 @@ _d set ["eh", addMissionEventHandler ["EachFrame", {
         _d set ["phase", "search"];
         _d set ["recall", 2500];
         _d set ["diveAt", -1];
+        _d set ["topFor", objNull];
+        _d set ["topH", -1];
         _roofSince = -1;
     };
 
@@ -1195,8 +1217,38 @@ _d set ["eh", addMissionEventHandler ["EachFrame", {
         };
         if (_d get "gone") then { continue };
 
-        // the final run: under 150 m away with a line of sight; never at a player under a roof
-        if ((_uav distance2D _tv) < 150 && {([_uav, "VIEW", _tv] checkVisibility [getPosASL _uav, (getPosASL _tv) vectorAdd [0, 0, 1.5]]) > 0.3}) then {
+        // how it comes in, settled once for each target: from above at a vehicle with a crewed gun (Drone Evasion High), by
+        // the highest any of its guns can be raised; low as before at men, unarmed vehicles and guns that reach straight up
+        if !((_d getOrDefault ["topFor", objNull]) isEqualTo _tv) then {
+            _d set ["topFor", _tv];
+            _d set ["topH", -1];
+            if ((_d get "above") && {!(_d get "dropper")} && {_tv isKindOf "LandVehicle" || {_tv isKindOf "Ship"}} && {!(_tv isKindOf "StaticWeapon")}) then {
+                private _reach = -1;
+                {
+                    private _path = _x;
+                    if (alive (_tv turretUnit _path) && {((_tv weaponsTurret _path) findIf {
+                        private _w = _x;
+                        (["SmokeLauncher", "CarHorn", "FakeWeapon", "Laserdesignator_mounted"] findIf { _w isKindOf [_x, configFile >> "CfgWeapons"] }) < 0
+                    }) >= 0}) then {
+                        _reach = _reach max (getNumber (([_tv, _path] call BIS_fnc_turretConfig) >> "maxElev"));
+                    };
+                } forEach (allTurrets _tv);
+                if (_reach >= 0) then {
+                    private _e = _reach + DRONE_TOP_MARGIN + (acos (((vectorUp _tv) select 2) min 1 max 0));
+                    if (_e < DRONE_TOP_MAXELEV) then {
+                        _d set ["topH", (DRONE_TOP_SIGHT * sin _e) max 150];
+                        _d set ["topIn", 0.35 / (tan (_e max 30))];
+                    };
+                    if (_d get "debug") then { ["ALIVE-%1 FPV drone: %2's guns reach %3 degrees up, it comes in %4", time, typeOf _tv, round _reach, if (_e < DRONE_TOP_MAXELEV) then { format ["from %1 m above", round (_d get "topH")] } else { "low" }] call ALiVE_fnc_dump };
+                };
+            };
+        };
+        private _topH = _d getOrDefault ["topH", -1];
+        private _over = (getPosASL _uav select 2) - (getPosASL _tv select 2);
+
+        // the final run: under 150 m away (from above: well inside the angle its guns can't reach) with a line of sight;
+        // never at a player under a roof
+        if ((_uav distance2D _tv) < (if (_topH > 0) then { [0, _over * (_d get "topIn")] select (_over > _topH * 0.7) } else { 150 }) && {([_uav, "VIEW", _tv] checkVisibility [getPosASL _uav, (getPosASL _tv) vectorAdd [0, 0, 1.5]]) > 0.3}) then {
             if (["roofed", [_tv]] call ALiVE_fnc_createFPVDrone) then {
                 if (_roofSince < 0) then {
                     _roofSince = time;
@@ -1219,6 +1271,8 @@ _d set ["eh", addMissionEventHandler ["EachFrame", {
                     _d set ["weaveAt", 0];
                     _d set ["attackB", (_tv getDir _uav) + (selectRandom [-1, 1]) * (40 + random 50)];
                     _d set ["prev", getPosASL _uav];
+                    // from above there is no run in: straight into the dive
+                    if (_topH > 0) then { _d set ["diveAt", diag_tickTime] };
                     _d set ["phase", "terminal"];
                     ["info", [_d]] call ALiVE_fnc_createFPVDrone;
                     if (_d get "debug") then { ["ALIVE-%1 FPV drone: final run at %2, %3 m away, %4 m up", time, ([typeOf _target, name _target] select (_target isKindOf "Man")), round (_uav distance _tv), round ((getPosATL _uav) select 2)] call ALiVE_fnc_dump };

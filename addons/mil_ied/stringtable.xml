@@ -424,13 +424,22 @@
     <Russian>Уклонение дронов</Russian>
 </Key>
 <Key ID="STR_ALIVE_IED_DRONE_EVASION_COMMENT">
-    <English>How hard a drone is to shoot down. Normal: it flies faster and weaves, and when bullets pass close to it, it speeds up and swerves. Off: it flies slower and straight at its target, as before this setting was added.</English>
-    <Chinese>無人機有多難擊落。普通：飛得更快並左右擺動，子彈從附近飛過時會加速並急轉閃避。關閉：飛得較慢並直飛目標，與加入此設定之前相同。</Chinese>
-    <Chinesesimp>无人机有多难击落。普通：飞得更快并左右摆动，子弹从附近飞过时会加速并急转闪避。关闭：飞得较慢并直飞目标，与加入此设置之前相同。</Chinesesimp>
-    <Spanish>Lo difícil que es derribar un dron. Normal: vuela más rápido y zigzaguea, y cuando las balas pasan cerca acelera y vira de golpe. Desactivada: vuela más despacio y recto hacia su objetivo, como antes de añadirse este ajuste.</Spanish>
-    <French>La difficulté d'abattre un drone. Normal: il vole plus vite en zigzag, et quand des balles passent près de lui, il accélère et fait des écarts. Désactivé: il vole plus lentement et droit vers sa cible, comme avant l'ajout de ce réglage.</French>
-    <Portuguese>A dificuldade de abater um drone. Normal: voa mais depressa e em ziguezague, e quando as balas passam perto acelera e desvia-se. Desligada: voa mais devagar e a direito para o alvo, como antes de esta opção existir.</Portuguese>
-    <Russian>Насколько трудно сбить дрон. Обычное: он летит быстрее и виляет, а когда пули проходят рядом, ускоряется и резко уходит в сторону. Выключено: он летит медленнее и прямо к цели, как до появления этой настройки.</Russian>
+    <English>How hard a drone is to shoot down. Normal: it flies faster and weaves, and when bullets pass close to it, it speeds up and swerves. Off: it flies slower and straight at its target, as before this setting was added. High: as Normal, but it attacks vehicles with guns from above, where the guns can't reach. A vehicle's own crew will rarely stop one; soldiers on foot beside it, anti-air vehicles and jammers still can.</English>
+    <Chinese>無人機有多難擊落。普通：飛得更快並左右擺動，子彈從附近飛過時會加速並急轉閃避。關閉：飛得較慢並直飛目標，與加入此設定之前相同。高：與普通相同，但會從火砲打不到的上方攻擊有武裝的載具。載具自己的乘員很少能攔下它，但旁邊的步兵、防空載具和干擾器仍然可以。</Chinese>
+    <Chinesesimp>无人机有多难击落。普通：飞得更快并左右摆动，子弹从附近飞过时会加速并急转闪避。关闭：飞得较慢并直飞目标，与加入此设置之前相同。高：与普通相同，但会从火炮打不到的上方攻击有武装的载具。载具自己的乘员很少能拦下它，但旁边的步兵、防空载具和干扰器仍然可以。</Chinesesimp>
+    <Spanish>Lo difícil que es derribar un dron. Normal: vuela más rápido y zigzaguea, y cuando las balas pasan cerca acelera y vira de golpe. Desactivada: vuela más despacio y recto hacia su objetivo, como antes de añadirse este ajuste. Alta: como Normal, pero ataca desde arriba a los vehículos con armas, donde estas no alcanzan. La tripulación del vehículo rara vez podrá detenerlo; los soldados a pie junto a él, los vehículos antiaéreos y los inhibidores sí pueden.</Spanish>
+    <French>La difficulté d'abattre un drone. Normal: il vole plus vite en zigzag, et quand des balles passent près de lui, il accélère et fait des écarts. Désactivé: il vole plus lentement et droit vers sa cible, comme avant l'ajout de ce réglage. Élevé: comme Normal, mais il attaque par le dessus les véhicules armés, là où leurs armes ne peuvent pas tirer. L'équipage du véhicule l'arrêtera rarement; les soldats à pied autour de lui, les véhicules antiaériens et les brouilleurs le peuvent toujours.</French>
+    <Portuguese>A dificuldade de abater um drone. Normal: voa mais depressa e em ziguezague, e quando as balas passam perto acelera e desvia-se. Desligada: voa mais devagar e a direito para o alvo, como antes de esta opção existir. Alta: como Normal, mas ataca por cima os veículos com armas, onde estas não chegam. A tripulação do veículo raramente o consegue travar; os soldados a pé junto dele, os veículos antiaéreos e os bloqueadores de sinal ainda conseguem.</Portuguese>
+    <Russian>Насколько трудно сбить дрон. Обычное: он летит быстрее и виляет, а когда пули проходят рядом, ускоряется и резко уходит в сторону. Выключено: он летит медленнее и прямо к цели, как до появления этой настройки. Высокое: как «Обычное», но вооружённую технику он атакует сверху, куда её орудия не достают. Экипаж машины редко сможет его остановить, но пехота рядом с ней, зенитные машины и глушители по-прежнему могут.</Russian>
+</Key>
+<Key ID="STR_ALIVE_IED_DRONE_EVASION_ABOVE">
+    <English>High (attacks vehicles from above)</English>
+    <Chinese>高（從上方攻擊載具）</Chinese>
+    <Chinesesimp>高（从上方攻击载具）</Chinesesimp>
+    <Spanish>Alta (ataca vehículos desde arriba)</Spanish>
+    <French>Élevé (attaque les véhicules par le dessus)</French>
+    <Portuguese>Alta (ataca veículos por cima)</Portuguese>
+    <Russian>Высокое (атакует технику сверху)</Russian>
 </Key>
 <Key ID="STR_ALIVE_IED_DRONE_EVASION_OFF">
     <English>Off</English>

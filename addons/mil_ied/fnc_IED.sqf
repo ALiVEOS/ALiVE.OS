@@ -348,9 +348,11 @@ switch(_operation) do {
                     // Drone Targets: players only (PLAYERS, default) or players and hostile AI (ALL); read by bomberDispatch and createFPVDrone
                     private _dTargets = _logic getVariable ["Drone_Targets", "PLAYERS"];
                     ADDON setVariable ["Drone_Targets", ["PLAYERS", "ALL"] select (_dTargets isEqualType "" && {(toUpper _dTargets) == "ALL"})];
-                    // Drone Evasion: OFF, or NORMAL (default); read by createFPVDrone (#1293)
+                    // Drone Evasion: OFF, NORMAL (default) or ABOVE (Normal, and vehicles with guns attacked from above, #1297);
+                    // read by createFPVDrone (#1293)
                     private _dEvade = _logic getVariable ["Drone_Evasion", "NORMAL"];
-                    ADDON setVariable ["Drone_Evasion", ["NORMAL", "OFF"] select (_dEvade isEqualType "" && {(toUpper _dEvade) == "OFF"})];
+                    if !(_dEvade isEqualType "") then { _dEvade = "NORMAL" };
+                    ADDON setVariable ["Drone_Evasion", ["NORMAL", toUpper _dEvade] select ((toUpper _dEvade) in ["OFF", "ABOVE"])];
                     // Drone Detectability: NORMAL (default) or VERYLOW; read by createFPVDrone (#1293)
                     private _dDetect = _logic getVariable ["Drone_Detect", "NORMAL"];
                     ADDON setVariable ["Drone_Detect", ["NORMAL", "VERYLOW"] select (_dDetect isEqualType "" && {(toUpper _dDetect) == "VERYLOW"})];
