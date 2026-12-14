@@ -21,9 +21,9 @@ class ALiVE_FS_Studio {
             idc = -1;
             style = 0;
             text = "$STR_ALIVE_FS_PREVIEW_HINT";
-            x = FS_X(17.5);
+            x = FS_X(FS_PANEL_CELLS + 0.5);
             y = (safezoneY + safezoneH - FS_H(1.5));
-            w = FS_W(22.5);
+            w = FS_W(22.5 - FS_SCROLL);
             h = FS_ROW_H;
             colorText[] = {0.85, 0.85, 0.85, 0.8};
             colorBackground[] = COLOR_BLACK(0);
@@ -33,7 +33,7 @@ class ALiVE_FS_Studio {
         class MouseArea : ALiVE_FS_RscText {
             idc = FS_IDC_MOUSE;
             style = 16;
-            x = FS_X(17);
+            x = FS_X(FS_PANEL_CELLS);
             y = safezoneY;
             w = (safezoneW - FS_PANEL_W);
             h = safezoneH;
@@ -185,7 +185,7 @@ class ALiVE_FS_Studio {
             idc = FS_IDC_CAPTION;
             // top left of the view, beside the panel: the top right is the weapon HUD's
             style = 0;
-            x = FS_X(17.5);
+            x = FS_X(FS_PANEL_CELLS + 0.5);
             y = FS_Y(0.2);
             w = FS_W(15);
             h = FS_H(0.9);

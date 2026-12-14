@@ -7,7 +7,7 @@ class ALiVE_FS_TabVehicles : ALiVE_FS_RscGroup {
     idc = FS_IDC_GRP_VEHICLES;
     x = FS_X(0.5);
     y = FS_Y(FS_TOP);
-    w = FS_W(16);
+    w = FS_TAB_W;
     h = FS_TAB_H;
     show = 0;
 

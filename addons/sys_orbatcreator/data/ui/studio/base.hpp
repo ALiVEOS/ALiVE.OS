@@ -9,7 +9,16 @@
 #define FS_GH               ((((safezoneW / safezoneH) min 1.2) / 1.2) / 25)
 #define FS_X(n)             (safezoneX + (n) * FS_GW)
 #define FS_Y(n)             (safezoneY + (n) * FS_GH)
-#define FS_PANEL_W          (17 * FS_GW)
+// The panel is the 16 cells of a tab, half a cell of margin each side, and FS_SCROLL cells at the right for the
+// tab's vertical scrollbar: on a screen too short for a tab the bar was drawn over the right-hand end of the
+// tab's own 16 cells, hiding the ends of its lists, fields and buttons (Jman 14 Dec). The bar is 0.021 of the
+// screen wide whatever the interface size and a cell is 0.03 at its widest, so 0.8 of a cell always clears it.
+#define FS_SCROLL           0.8
+#define FS_PANEL_CELLS      (17 + FS_SCROLL)
+#define FS_PANEL_W          (FS_PANEL_CELLS * FS_GW)
+// a tab's controls group: its 16 cells of content and the scrollbar's own strip beside them
+// (set by each tab; a group inside a tab keeps the 16 cells of ALiVE_FS_RscGroup)
+#define FS_TAB_W            FS_W(16 + FS_SCROLL)
 #define FS_TEXT             (FS_GH * 0.85)
 
 // sizes and places inside a controls group (relative to the group)
