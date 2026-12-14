@@ -162,6 +162,34 @@ if (isNil "ALiVE_ML_fnc_supplyTruck") then {
         ALiVE_ML_supplyTrucks set [_key, _pick];
         _pick
     };
+    // The helicopter that slings a resupply crate out: the first of the faction's own air transports (the list
+    // ALiVE uses for its other airlifts; a mission maker can set it for the faction) that can lift the crate,
+    // else the side's default handed in. The crate's mass is not in config, so one is made, weighed and removed; a
+    // crate that cannot be weighed (no such class) leaves the side's default as it was.
+    ALiVE_ML_fnc_supplyHeli = {
+        params [["_faction", ""], ["_default", ""], ["_crateClass", ""]];
+        if (isNil "ALiVE_ML_supplyHelis") then { ALiVE_ML_supplyHelis = createHashMap };
+        private _key = _faction + "|" + _default + "|" + _crateClass;
+        private _known = ALiVE_ML_supplyHelis get _key;
+        if (!isNil "_known") exitWith { _known };
+        private _mass = 0;
+        if (isClass (configFile >> "CfgVehicles" >> _crateClass)) then {
+            private _weigh = createVehicle [_crateClass, [0, 0, 1000], [], 0, "CAN_COLLIDE"];
+            _mass = getMass _weigh;
+            deleteVehicle _weigh;
+        };
+        private _listed = if (_faction == "" || {isNil "ALIVE_factionDefaultAirTransport"}) then { [] } else { [ALIVE_factionDefaultAirTransport, _faction, []] call ALiVE_fnc_hashGet };
+        private _able = (if (_mass <= 0) then { [] } else { _listed }) select {
+            isClass (configFile >> "CfgVehicles" >> _x) && {_x isKindOf "Helicopter"}
+            && {getNumber (configFile >> "CfgVehicles" >> _x >> "slingLoadMaxCargoMass") >= _mass}
+        };
+        private _pick = _able param [0, _default];
+        ["LOGCOM_RESUPPLY: resupply helicopter for %1 is %2 (crate %3, %4 kg; the faction lists %5 air transport(s), %6 able to lift it%7)",
+            _faction, _pick, _crateClass, round _mass, count _listed, count _able,
+            ["", "; the side's default is used"] select (_able isEqualTo [])] call ALiVE_fnc_dump;
+        ALiVE_ML_supplyHelis set [_key, _pick];
+        _pick
+    };
 };
 
 params [
@@ -6103,6 +6131,9 @@ switch(_operation) do {
                         _crateClass = "B_Slingload_01_Ammo_F";
                     };
                 };
+
+                // The faction's own helicopter where it has one that can lift the crate; the crate stays the side's.
+                _heliClass = [_eventFaction, _heliClass, _crateClass] call ALiVE_ML_fnc_supplyHeli;
 
                 // Validate heli class exists in config.
                 if (!isClass (configFile >> "CfgVehicles" >> _heliClass)) then {
