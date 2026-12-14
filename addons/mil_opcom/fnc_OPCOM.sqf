@@ -3626,7 +3626,7 @@ switch (_operation) do {
         private _contestedPoints = [];
         private _contestedObjectiveLog = [];
         private _emptyIdleCountBySide = createHashMap;
-        private _attackArrows = []; private _attacksByCommander = [];
+        private _attackArrows = []; private _attacksByCommander = []; private _enemySidesBySide = createHashMap;
         private _commanderSides = [];
         private _observerSideByProfile = createHashMap;     // profile IDs some commander has spotted -> that commander's side
         private _groupSides = [];
@@ -3635,6 +3635,7 @@ switch (_operation) do {
             private _commanderSide = [_commander, "side", ""] call ALiVE_fnc_HashGet;
             if (_commanderSide != "" && {!(_commanderSide in _commanderSides)}) then { _commanderSides pushBack _commanderSide };
             { if !(_x in _groupSides) then { _groupSides pushBack _x } } forEach ([_commanderSide] + ([_commander, "sidesenemy", []] call ALiVE_fnc_HashGet));
+            if (_commanderSide != "") then { _enemySidesBySide set [_commanderSide, [_commander, "sidesenemy", []] call ALiVE_fnc_HashGet] };
             {
                 if (!isNil "_x" && {_x isEqualType []} && {count _x > 1}) then { _observerSideByProfile set [_x select 0, _commanderSide] };
             } forEach ([_commander, "knownentities", []] call ALiVE_fnc_HashGet);
@@ -3714,6 +3715,40 @@ switch (_operation) do {
             missionNamespace setVariable ["ALiVE_frontTwiceLog", _contestedObjectiveLog];
             if (_debugEnabled) then { for "_logOffset" from 0 to (count _contestedObjectiveLog - 1) step 6 do { ["OPCOM front territory: held by two sides (grid, place, [side, troops], goes to): %1", _contestedObjectiveLog select [_logOffset, 6]] call ALiVE_fnc_dump }; };
         };
+        // who stands there counts (Jman 14 Dec: on Takistan an objective BLUFOR's commander still listed as held was
+        // shaded BLUFOR's with 13 enemy groups inside its circle against 3 BLUFOR groups at its rim, and BLUFOR's attack
+        // arrows began at its centre). An objective where a side hostile to its holder has at least twice the holder's
+        // men within its size goes to that side for the ground and the arrows; of two hostile sides, to the one with
+        // more men there. A holder with nobody inside loses it to any hostile men there. Men are counted group by
+        // group (a vehicle's crew with its group) where they are now, spawned or not, so a force passing through
+        // counts while it is inside. Only what the front shows changes: the commanders' own lists and orders are left
+        // alone
+        // how many times the holder's men there the other side needs
+        private _takeRatio = 2;
+        // each side's groups as [x, y, men]
+        private _groupSpotsBySide = createHashMap;
+        {
+            if (([_y, "type", ""] call ALiVE_fnc_hashGet) == "entity") then {
+                private _spot = [_y, "position", []] call ALiVE_fnc_hashGet;
+                if (_spot isEqualType [] && {count _spot >= 2}) then {
+                    (_groupSpotsBySide getOrDefault [[_y, "side", ""] call ALiVE_fnc_hashGet, [], true]) pushBack [_spot select 0, _spot select 1, (count ([_y, "unitClasses", []] call ALiVE_fnc_hashGet)) max 1];
+                };
+            };
+        } forEach (if (isNil "ALiVE_ProfileHandler") then { createHashMap } else { [ALiVE_ProfileHandler, "profilesById", createHashMap] call ALiVE_fnc_hashGet });
+        {
+            private _holderSide = _y select 2;
+            if (_holderSide != "") then {
+                private _circle = [[_y select 0, _y select 1, 0], _y select 3, _y select 3, 0, false];
+                private _fnc_menInside = { private _men = 0; { _men = _men + (_x select 2) } forEach ((_groupSpotsBySide getOrDefault [_this, []]) inAreaArray _circle); _men };
+                private _holderMen = _holderSide call _fnc_menInside;
+                private _mostMen = 0; private _taker = "";
+                {
+                    private _menThere = _x call _fnc_menInside;
+                    if (_menThere > _mostMen && {_menThere >= _holderMen * _takeRatio}) then { _mostMen = _menThere; _taker = _x };
+                } forEach (_enemySidesBySide getOrDefault [_holderSide, []]);
+                if (_taker != "") then { _y set [2, _taker] };
+            };
+        } forEach _objectiveByLocation;
         // attacks under way: from the nearest objective the side holds to the one it attacks. An objective that went to
         // another side above is no start for an arrow (Jman 14 Dec: on Takistan a BLUFOR attack arrow began at an
         // objective the enemy's troops stood on); with none left there is no arrow
