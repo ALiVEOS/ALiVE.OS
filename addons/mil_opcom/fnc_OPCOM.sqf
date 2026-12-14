@@ -8496,6 +8496,16 @@ switch (_operation) do {
             { _knownIDs set [_x, true] } forEach _kIDs;
             _knownPos = _kPos select { _x isEqualType [] && {count _x > 1} };
         };
+        // Groups that look rather than take (#1266): those TACOM has out on a reconnaissance, and players getting an
+        // objective ready on this commander's preparation tasks. Neither makes a place it doesn't hold its own
+        private _reconIDs = createHashMap;
+        {
+            if (([_x, "tacom_state", ""] call ALiVE_fnc_HashGet) isEqualTo "recon") then {
+                { if (_x isEqualType "") then { _reconIDs set [_x, true] } } forEach ([_x, "section", []] call ALiVE_fnc_HashGet);
+            };
+        } forEach _objectives;
+        private _claimModule = [_logic, "module", objNull] call ALiVE_fnc_HashGet;
+        private _prepFor = if ((_claimModule getVariable ["ALiVE_prep_state", ""]) == "requested") then { _claimModule getVariable ["ALiVE_prep_objectiveID", ""] } else { "" };
         {
             private _objective = _x;
 
@@ -8514,6 +8524,8 @@ switch (_operation) do {
             private _candidates = _occupationGrid call ["findInRange", [_pos, 500, false, true, false]];
             private _nearFriendlies = [];
             private _nearEnemies = [];
+            private _unseenInside = false;
+            private _claimR = ([_objective, "size", 150] call ALiVE_fnc_HashGet) max 100;
             {
                 private _values = _x select 2;
                 // a profile partway through "destroy" can hold a list in these slots, and == on a list throws
@@ -8529,6 +8541,7 @@ switch (_operation) do {
                                 _nearEnemies pushBack _x;
                             } else {
                                 _unseenObjectives pushBackUnique _id;
+                                if ((_ep distance2D _pos) <= _claimR) then { _unseenInside = true };
                             };
                         };
                     };
@@ -8562,12 +8575,23 @@ switch (_operation) do {
             // of the centre, such as players going quietly to a wiretap, made the objective "ours": its Field HQ moved in
             // to defend it and the assault's preparation ended "is ours already". A place it doesn't hold yet becomes
             // its own only once one of its groups is inside the objective (its size, 100 m at least); one it already
-            // holds stays held while its groups are within 500 m, as before
-            private _heldOrAt = _nearEnemies isNotEqualTo [] || {([_objective, "opcom_state", ""] call ALiVE_fnc_HashGet) in ["defend", "defending", "reserve", "reserving"]} || {
-                private _atR = ([_objective, "size", 150] call ALiVE_fnc_HashGet) max 100;
-                (_nearFriendlies findIf { (((_x select 2) select 2) distance2D _pos) <= _atR }) > -1
+            // holds stays held while its groups are within 500 m, as before. A reconnaissance group, or players on this
+            // commander's preparation tasks there, never make it its own: once they saw the enemy there it was marked to be
+            // defended, and the preparation ended "is ours already" all the same. Nor does any group while an enemy
+            // nobody has seen is inside the objective with it; that is the only use made of one
+            private _isHeld = ([_objective, "opcom_state", ""] call ALiVE_fnc_HashGet) in ["defend", "defending", "reserve", "reserving"];
+            private _claimers = if (_isHeld) then { _nearFriendlies } else {
+                _nearFriendlies select {
+                    private _v = _x select 2;
+                    !((_v select 4) in _reconIDs) && {_prepFor == "" || {_id != _prepFor} || {!((_v param [30, false]) isEqualTo true)}}
+                }
             };
-            if (_nearFriendlies isnotequalto [] && {_heldOrAt}) then {
+            private _heldOrAt = _claimers isNotEqualTo [] && {
+                _isHeld || {_nearEnemies isNotEqualTo []} || {
+                    !_unseenInside && {(_claimers findIf { (((_x select 2) select 2) distance2D _pos) <= _claimR }) > -1}
+                }
+            };
+            if (_heldOrAt) then {
                 if (_nearEnemies isequalto []) then {
                     _friendlyObjectives pushback [_id, _nearFriendlies, _nearEnemies];
                 } else {
