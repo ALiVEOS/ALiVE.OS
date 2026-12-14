@@ -414,7 +414,10 @@ switch (_mode) do {
             };
         } forEach (allControls _display);
         private _hdrs = (allControls _display) select { _x getVariable ["alive_secHdr", false] };
-        if (_hdrs isEqualTo []) exitWith {};
+        // a module with no settings of its own (the Tour) carries one spacer and no section: it still gets the
+        // logo row with the docs button, so only a window with neither stops here
+        private _spacers = (allControls _display) select { _x getVariable ["alive_secSpacer", false] };
+        if (_hdrs isEqualTo [] && {_spacers isEqualTo []}) exitWith {};
 
         // first layout: open what the profile says was left open. A module none of whose sections has
         // been opened or closed yet opens as the player chose in Addon Options (ALiVE > Eden Editor):
@@ -583,7 +586,7 @@ switch (_mode) do {
                     };
                 };
             };
-        } forEach ((_hdrs apply { ctrlParentControlsGroup _x }) arrayIntersect (_hdrs apply { ctrlParentControlsGroup _x }));
+        } forEach (((_hdrs + _spacers) apply { ctrlParentControlsGroup _x }) arrayIntersect ((_hdrs + _spacers) apply { ctrlParentControlsGroup _x }));
 
         // Eden redraws the categories below one that is folded or opened with its own arrow, which can
         // put back an ALiVE category's old height; fit it again afterwards. Eden's layout is left alone

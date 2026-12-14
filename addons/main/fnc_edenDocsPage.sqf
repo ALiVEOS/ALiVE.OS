@@ -51,6 +51,7 @@ if (_page isEqualTo "") then {
         ["alive_mil_cqb",                       "mil_cqb"],
         ["alive_mil_ied",                       "mil_ied"],
         ["alive_mil_c2istar",                   "mil_c2istar"],
+        ["alive_mil_fieldworks",                "mil_fieldworks"],
         // the old intelligence modules, hidden from the editor, are covered on the Intelligence page
         ["alive_mil_intelligence",              "mil_intelligence"],
         ["addon2",                              "mil_intelligence"],
@@ -65,6 +66,7 @@ if (_page isEqualTo "") then {
         ["alive_sup_ground",                    "sup_ground"],
         ["alive_sup_artillery",                 "sup_artillery"],
         ["alive_sup_player_resupply",           "sup_player_resupply"],
+        ["alive_sup_logistics_hub",             "sup_logistics_hub"],
         ["alive_sup_fob",                       "sup_fob"],
         ["alive_sup_fob_types",                 "sup_fob_types"],
         ["alive_sup_recruit",                   "sup_recruit"],
