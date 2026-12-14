@@ -453,6 +453,9 @@ for "_j" from 1 to _numIEDs do {
         } else {
         _IED setvariable ["ID", _ID];
     _IED setvariable ["town", _town];
+    // which object each stored IED is at the moment: removeIED takes that one away, wherever it has got to
+    if (isNil QGVAR(PLACED)) then { GVAR(PLACED) = createHashMap };
+    GVAR(PLACED) set [_ID, _IED];
     if (_coverIED && {!_isPassive} && {!_isEngineMine || {_aliveArms}}) then { [_IED] call _fnc_coverPiece };
 
     // Check if Dud IED

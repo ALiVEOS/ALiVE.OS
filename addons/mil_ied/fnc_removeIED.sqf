@@ -49,12 +49,10 @@ _removeIED = {
     _IEDpos = [_value, "IEDpos", [0,0,0]] call ALiVE_fnc_hashGet;
     _IEDskin = [_value, "IEDskin", "ALIVE_IEDUrbanSmall_Remote_Ammo"] call ALiVE_fnc_hashGet;
 
-    // Find the IED object at its exact stored position.
-    // Use a tight 1m radius to prevent cross-town contamination: if we use a wider
-    // radius (e.g. 4m) nearObjects may return an IED belonging to a different town
-    // that happens to be nearby, causing that object to be deleted from multiple
-    // town hashes and wiped from the world prematurely.
-    _IEDObjArr = _IEDpos nearObjects [_IEDskin, 1];
+    // The IED itself, as createIED put it down, so one of another town or a piece of clutter of the same class is never
+    // taken for it. It used to be whatever of its class lay within 1 m of the stored position: an IED that had settled or
+    // been nudged past that was left standing, armed, and its area counted as cleared.
+    _IEDObjArr = [(missionNamespace getVariable [QGVAR(PLACED), createHashMap]) getOrDefault [_key, objNull]] select { !isNull _x };
 
     // If no object found at exact position, remove from store and skip. A charge left lying there by an IED
     // removed some other way (defused with ACE before the IED's own clean-up was in) goes too
