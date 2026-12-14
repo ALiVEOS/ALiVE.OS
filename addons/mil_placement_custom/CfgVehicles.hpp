@@ -79,6 +79,53 @@ class CfgVehicles {
                         class customArmourCount : Edit { property = "ALiVE_mil_placement_custom_customArmourCount"; displayName = "$STR_ALIVE_CMP_CUSTOM_ARMOUR_COUNT"; tooltip = "$STR_ALIVE_CMP_CUSTOM_ARMOUR_COUNT_COMMENT"; defaultValue = """0"""; };
                         class customSpecOpsCount : Edit { property = "ALiVE_mil_placement_custom_customSpecOpsCount"; displayName = "$STR_ALIVE_CMP_CUSTOM_SPECOPS_COUNT"; tooltip = "$STR_ALIVE_CMP_CUSTOM_SPECOPS_COUNT_COMMENT"; defaultValue = """0"""; };
 
+                        // ---- Ambush and patrol groups (#1281) ----------------------------
+                        class HDR_FIELD : ALiVE_ModuleSubTitle { property = "ALiVE_mil_placement_custom_HDR_FIELD"; displayName = "$STR_ALIVE_CMP_HDR_FIELD"; };
+                        class fieldCount : Edit { property = "ALiVE_mil_placement_custom_fieldCount"; displayName = "$STR_ALIVE_CMP_FIELD_COUNT"; tooltip = "$STR_ALIVE_CMP_FIELD_COUNT_COMMENT"; defaultValue = """0"""; };
+                        class fieldDuty : Combo
+                        {
+                                property = "ALiVE_mil_placement_custom_fieldDuty";
+                                displayName = "$STR_ALIVE_CMP_FIELD_DUTY";
+                                tooltip = "$STR_ALIVE_CMP_FIELD_DUTY_COMMENT";
+                                defaultValue = """AMBUSH""";
+                                class Values
+                                {
+                                    class Ambush { name = "$STR_ALIVE_CMP_FIELD_DUTY_AMBUSH"; value = "AMBUSH"; default = 1; };
+                                    class Patrol { name = "$STR_ALIVE_CMP_FIELD_DUTY_PATROL"; value = "PATROL"; };
+                                };
+                                ALiVE_showWhen[] = {{"fieldCount", ">", 0}};
+                        };
+                        class fieldType : Combo
+                        {
+                                property = "ALiVE_mil_placement_custom_fieldType";
+                                displayName = "$STR_ALIVE_CMP_FIELD_TYPE";
+                                tooltip = "$STR_ALIVE_CMP_FIELD_TYPE_COMMENT";
+                                defaultValue = """Infantry""";
+                                class Values
+                                {
+                                    class Infantry { name = "$STR_ALIVE_CMP_FIELD_TYPE_INFANTRY"; value = "Infantry"; default = 1; };
+                                    class SpecOps { name = "$STR_ALIVE_CMP_FIELD_TYPE_SPECOPS"; value = "SpecOps"; };
+                                    class Motorized { name = "$STR_ALIVE_CMP_FIELD_TYPE_MOTORISED"; value = "Motorized"; };
+                                };
+                                ALiVE_showWhen[] = {{"fieldCount", ">", 0}};
+                        };
+                        class fieldSize : Combo
+                        {
+                                property = "ALiVE_mil_placement_custom_fieldSize";
+                                displayName = "$STR_ALIVE_CMP_FIELD_SIZE";
+                                tooltip = "$STR_ALIVE_CMP_FIELD_SIZE_COMMENT";
+                                defaultValue = """ANY""";
+                                class Values
+                                {
+                                    class Any { name = "$STR_ALIVE_CMP_FIELD_SIZE_ANY"; value = "ANY"; default = 1; };
+                                    class Small { name = "$STR_ALIVE_CMP_FIELD_SIZE_SMALL"; value = "SMALL"; };
+                                    class Large { name = "$STR_ALIVE_CMP_FIELD_SIZE_LARGE"; value = "LARGE"; };
+                                };
+                                ALiVE_showWhen[] = {{"fieldCount", ">", 0}};
+                        };
+                        class fieldRadius : Edit { property = "ALiVE_mil_placement_custom_fieldRadius"; displayName = "$STR_ALIVE_CMP_FIELD_RADIUS"; tooltip = "$STR_ALIVE_CMP_FIELD_RADIUS_COMMENT"; defaultValue = """500"""; ALiVE_showWhen[] = {{"fieldCount", ">", 0}}; };
+                        class fieldChance : Edit { property = "ALiVE_mil_placement_custom_fieldChance"; displayName = "$STR_ALIVE_CMP_FIELD_CHANCE"; tooltip = "$STR_ALIVE_CMP_FIELD_CHANCE_COMMENT"; defaultValue = """100"""; ALiVE_showWhen[] = {{"fieldCount", ">", 0}}; };
+
                         // ---- Garrison groups ---------------------------------------------
                         class HDR_GARRISON_GROUPS : ALiVE_ModuleSubTitle { property = "ALiVE_mil_placement_custom_HDR_GARRISON_GROUPS"; displayName = "GARRISON GROUPS"; ALiVE_showWhen[] = {{"customInfantryCount", ">", 1}}; };
                         class guardProbability : Combo

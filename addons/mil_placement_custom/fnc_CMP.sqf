@@ -1797,6 +1797,109 @@ switch(_operation) do {
                 };
             };
 
+            // Ambush and Patrol Groups (#1281): groups of their own that never garrison and that no commander takes. Each lies
+            // in ambush off a road within the radius, or patrols it. Pinned as roadblock guards are, so a saved mission
+            // brings them back the same
+            private _fieldCount = round parseNumber format ["%1", _logic getVariable ["fieldCount", "0"]];
+            if (_fieldCount > 0) then {
+                private _fieldType = format ["%1", _logic getVariable ["fieldType", "Infantry"]];
+                private _fieldSize = format ["%1", _logic getVariable ["fieldSize", "ANY"]];
+                private _fieldDuty = format ["%1", _logic getVariable ["fieldDuty", "AMBUSH"]];
+                private _fieldRadius = ((parseNumber format ["%1", _logic getVariable ["fieldRadius", "500"]]) max 50) min 5000;
+                private _fieldChance = parseNumber format ["%1", _logic getVariable ["fieldChance", "100"]];
+                private _centre = [(getPosATL _logic) select 0, (getPosATL _logic) select 1, 0];
+                private _roads = _centre nearRoads _fieldRadius;
+                private _sites = [];
+                private _placed = [0, 0];
+                private _none = 0;
+
+                // a place to lie 35 to 80 m to the side of a road, in sight of it, off every other road and clear of buildings
+                // and other ambushes: the one with the most cover and height of 60 tries. [position, road position] or []
+                private _fnc_ambushSite = {
+                    private _best = [];
+                    private _bestScore = -1e9;
+                    for "_try" from 1 to 60 do {
+                        private _road = selectRandom _roads;
+                        private _roadPos = getPosATL _road;
+                        _roadPos set [2, 0];
+                        private _next = roadsConnectedTo _road;
+                        private _along = if (_next isEqualTo []) then { random 360 } else { _road getDir (_next select 0) };
+                        private _spot = _roadPos getPos [35 + random 45, _along + selectRandom [90, -90] + (random 40) - 20];
+                        _spot set [2, 0];
+                        if (!surfaceIsWater _spot && {(_spot nearRoads 20) isEqualTo []} && {(_sites findIf { (_x distance2D _spot) < 150 }) < 0}
+                            && {(nearestTerrainObjects [_spot, ["HOUSE", "BUILDING"], 15, false]) isEqualTo []}
+                            && {!(terrainIntersectASL [(ATLToASL _spot) vectorAdd [0, 0, 0.6], (ATLToASL _roadPos) vectorAdd [0, 0, 1]])}) then {
+                            private _score = (count (nearestTerrainObjects [_spot, ["TREE", "SMALL TREE", "BUSH", "ROCK", "ROCKS", "HIDE", "WALL"], 15, false]) min 15)
+                                + ((((getTerrainHeightASL _spot) - (getTerrainHeightASL _roadPos)) max -10) min 10);
+                            if (_score > _bestScore) then { _bestScore = _score; _best = [_spot, _roadPos] };
+                        };
+                    };
+                    _best
+                };
+
+                for "_i" from 0 to (_fieldCount - 1) do {
+                    if (random 100 < _fieldChance) then {
+                        private _site = if (_fieldDuty == "AMBUSH" && {_roads isNotEqualTo []}) then { call _fnc_ambushSite } else { [] };
+                        private _ambush = _site isNotEqualTo [];
+
+                        // the size asked for: up to 15 draws, else the last one drawn
+                        private _entry = ["FALSE", ""];
+                        private _fits = false;
+                        for "_draw" from 1 to 15 do {
+                            if (_fits) exitWith {};
+                            private _try = [_fieldType, _i] call _fnc_pickGroupForCategory;
+                            if ((_try select 0) == "FALSE" && {_fieldType == "Motorized"}) then { _try = ["Motorized_MTP", _i] call _fnc_pickGroupForCategory };
+                            // the game's own NATO, CSAT and AAF have no special forces group ALiVE can use: their recon groups are among the infantry
+                            if ((_try select 0) == "FALSE" && {_fieldType == "SpecOps"}) then {
+                                for "_recon" from 1 to 60 do {
+                                    private _any = ["Infantry", _i] call _fnc_pickGroupForCategory;
+                                    if ("recon" in toLower (_any select 0)) exitWith { _try = _any };
+                                };
+                            };
+                            if ((_try select 0) != "FALSE" && {!((_try select 0) in ALiVE_PLACEMENT_GROUPBLACKLIST)}) then {
+                                _entry = _try;
+                                private _config = [_try select 1, _try select 0] call ALIVE_fnc_configGetGroup;
+                                private _men = if (_config isEqualType configNull) then { count ("true" configClasses _config) } else { 0 };
+                                if (_fieldSize == "ANY" || {_men == 0} || {(_men <= 5) isEqualTo (_fieldSize == "SMALL")}) then { _fits = true };
+                            };
+                        };
+
+                        private _spot = if (_ambush) then { _site select 0 } else { [] };
+                        if (!_ambush) then {
+                            for "_try" from 1 to 40 do {
+                                private _p = if (_fieldType == "Motorized" && {_roads isNotEqualTo []}) then { getPosATL (selectRandom _roads) } else { [_centre, _fieldRadius] call CBA_fnc_RandPos };
+                                _p set [2, 0];
+                                if (!surfaceIsWater _p) exitWith { _spot = _p };
+                            };
+                        };
+
+                        if ((_entry select 0) == "FALSE" || {_spot isEqualTo []}) then {
+                            _none = _none + 1;
+                        } else {
+                            if (_ambush) then { _sites pushBack _spot };
+                            private _dir = if (_ambush) then { _spot getDir (_site select 1) } else { random 360 };
+                            // an ambush is laid on foot: a motorised group's crews join it and their vehicles stay away
+                            private _profiles = [_entry select 0, _spot, _dir, false, _entry select 1, true, false, ["SAFE", "STEALTH"] select _ambush, _onEachSpawn, _onEachSpawnOnce, _ambush] call ALIVE_fnc_createProfilesFromGroupConfig;
+                            {
+                                private _pid = [_x, "profileID", ""] call ALiVE_fnc_HashGet;
+                                [_x, "busy", true] call ALIVE_fnc_hashSet;
+                                [_x, "busyReason", "post"] call ALIVE_fnc_hashSet;
+                                if (isNil "ALIVE_profileStationary") then { ALIVE_profileStationary = [] call ALIVE_fnc_hashCreate };
+                                [ALIVE_profileStationary, _pid, true] call ALIVE_fnc_hashSet;
+                                if (([_x, "type", ""] call ALiVE_fnc_HashGet) == "entity") then {
+                                    [_x, "setActiveCommand", [["ALIVE_fnc_ambientMovement", "spawn", [_fieldRadius, "SAFE", [0,0,0], [_fieldRadius, [[], []]]]], ["ALIVE_fnc_ambush", "spawn", ["hold", _site param [1, [0,0,0]], 120, _spot]]] select _ambush] call ALIVE_fnc_profileEntity;
+                                };
+                            } forEach _profiles;
+                            if (_profiles isEqualTo []) then { _none = _none + 1 } else { _placed set [[1, 0] select _ambush, (_placed select ([1, 0] select _ambush)) + 1] };
+                            _countProfiles = _countProfiles + count _profiles;
+                        };
+                    };
+                };
+                ["CMP - Ambush and Patrol Groups at %1: %2 lie in ambush and %3 patrol, of %4 asked for (%5% chance each, within %6 m)", mapGridPosition _logic, _placed select 0, _placed select 1, _fieldCount, _fieldChance, _fieldRadius] call ALiVE_fnc_dump;
+                if (_fieldDuty == "AMBUSH" && {(_placed select 1) > 0}) then { ["CMP - the objective at %1 has no more room for an ambush off a road within %2 m, so %3 of its ambush groups patrol instead", mapGridPosition _logic, _fieldRadius, _placed select 1] call ALiVE_fnc_dumpR };
+                if (_none > 0) then { ["CMP - %1 of the Ambush and Patrol Groups at %2 were not placed: %3 has no %4 group, or there is no dry ground within %5 m", _none, mapGridPosition _logic, _factions, _fieldType, _fieldRadius] call ALiVE_fnc_dumpR };
+            };
+
             // DEBUG -------------------------------------------------------------------------------------
             if(_debug) then {
                 ["CMP [%1] - Total profiles created: %2",_factions,_countProfiles] call ALiVE_fnc_dump;

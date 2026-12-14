@@ -370,6 +370,195 @@
     <Portuguese>Preenchimento automático de contingência para o seletor de Composição de Surgimento. Quando o seletor está vazio e esta opção está definida como Sim, uma composição aleatória da classe FieldHQ surge perto do módulo (verificado por validador, busca em 3 níveis de 50m / 200m / 500m). Quando o seletor tem qualquer marcação ou classe substituta, esta opção é ignorada e a composição escolhida tem prioridade. Use quando o local precisa de um QG, mas a composição específica não importa.</Portuguese>
     <Russian>Резервное автозаполнение для выбора состава размещения. Если выбор пуст и этот параметр установлен в "Да", рядом с модулем создаётся случайный состав класса FieldHQ (проверяется валидатором, трёхуровневый поиск 50 м / 200 м / 500 м). Если в выборе есть отметка или переопределение класса, этот переключатель игнорируется, и выбранный состав имеет приоритет. Используйте, когда точке нужен штаб, но конкретный состав не важен.</Russian>
 </Key>
+<Key ID="STR_ALIVE_CMP_HDR_FIELD">
+    <English>AMBUSH AND PATROL GROUPS</English>
+    <Chinese>伏擊與巡邏小組</Chinese>
+    <Chinesesimp>伏击与巡逻小组</Chinesesimp>
+    <Spanish>GRUPOS DE EMBOSCADA Y PATRULLA</Spanish>
+    <French>GROUPES D'EMBUSCADE ET DE PATROUILLE</French>
+    <Portuguese>GRUPOS DE EMBOSCADA E PATRULHA</Portuguese>
+    <Russian>ГРУППЫ ЗАСАД И ПАТРУЛЕЙ</Russian>
+</Key>
+<Key ID="STR_ALIVE_CMP_FIELD_COUNT">
+    <English>Number of Groups:</English>
+    <Chinese>小組數量:</Chinese>
+    <Chinesesimp>小组数量:</Chinesesimp>
+    <Spanish>Número de grupos:</Spanish>
+    <French>Nombre de groupes :</French>
+    <Portuguese>Número de grupos:</Portuguese>
+    <Russian>Количество групп:</Russian>
+</Key>
+<Key ID="STR_ALIVE_CMP_FIELD_COUNT_COMMENT">
+    <English>How many extra groups lie in ambush or patrol around this module, on top of the force above. They never garrison buildings, and AI Commanders leave them where they are. They are saved with the mission. 0 places none.</English>
+    <Chinese>除上方兵力外,在此模組周圍埋伏或巡邏的額外小組數量。它們不會駐守建築,AI 指揮官也不會調動它們,並會隨任務存檔。0 表示不放置。</Chinese>
+    <Chinesesimp>除上方兵力外,在此模块周围埋伏或巡逻的额外小组数量。它们不会驻守建筑,AI 指挥官也不会调动它们,并会随任务存档。0 表示不放置。</Chinesesimp>
+    <Spanish>Cuántos grupos adicionales esperan en emboscada o patrullan alrededor de este módulo, además de la fuerza de arriba. Nunca ocupan edificios y los Comandantes IA los dejan donde están. Se guardan con la misión. 0 no coloca ninguno.</Spanish>
+    <French>Nombre de groupes supplémentaires qui tendent une embuscade ou patrouillent autour de ce module, en plus des forces ci-dessus. Ils n'occupent jamais de bâtiments et les Commandants IA les laissent sur place. Ils sont sauvegardés avec la mission. 0 n'en place aucun.</French>
+    <Portuguese>Quantos grupos extra ficam de emboscada ou patrulham à volta deste módulo, além da força acima. Nunca ocupam edifícios e os Comandantes IA deixam-nos onde estão. São salvos com a missão. 0 não coloca nenhum.</Portuguese>
+    <Russian>Сколько дополнительных групп сидят в засаде или патрулируют вокруг этого модуля сверх сил, указанных выше. Они не занимают здания, и ИИ-командиры их не забирают. Сохраняются вместе с миссией. 0 — не размещать.</Russian>
+</Key>
+<Key ID="STR_ALIVE_CMP_FIELD_DUTY">
+    <English>What They Do:</English>
+    <Chinese>任務:</Chinese>
+    <Chinesesimp>任务:</Chinesesimp>
+    <Spanish>Qué hacen:</Spanish>
+    <French>Leur rôle :</French>
+    <Portuguese>O que fazem:</Portuguese>
+    <Russian>Что они делают:</Russian>
+</Key>
+<Key ID="STR_ALIVE_CMP_FIELD_DUTY_COMMENT">
+    <English>Wait in Ambush: each group lies near a road within the radius, facing it and holding its fire until it sees an enemy close by. Patrol the Area: each group walks or drives round points within the radius. Ambush groups that find no spot near a road patrol instead.</English>
+    <Chinese>埋伏等待:每個小組在半徑內的道路旁臥倒,面向道路並停火,直到發現敵人接近。巡邏區域:每個小組在半徑內的各點之間步行或駕車巡邏。找不到路旁位置的伏擊小組會改為巡邏。</Chinese>
+    <Chinesesimp>埋伏等待:每个小组在半径内的道路旁卧倒,面向道路并停火,直到发现敌人接近。巡逻区域:每个小组在半径内的各点之间步行或驾车巡逻。找不到路旁位置的伏击小组会改为巡逻。</Chinesesimp>
+    <Spanish>Esperar en emboscada: cada grupo se tumba cerca de una carretera dentro del radio, mirando hacia ella y sin disparar hasta que ve un enemigo cerca. Patrullar la zona: cada grupo recorre a pie o en vehículo puntos dentro del radio. Los grupos de emboscada que no encuentran sitio junto a una carretera patrullan.</Spanish>
+    <French>Attendre en embuscade : chaque groupe se couche près d'une route dans le rayon, face à elle, sans tirer tant qu'il ne voit pas d'ennemi proche. Patrouiller dans la zone : chaque groupe parcourt à pied ou en véhicule des points situés dans le rayon. Les groupes d'embuscade qui ne trouvent pas de place près d'une route patrouillent.</French>
+    <Portuguese>Esperar em emboscada: cada grupo deita-se perto de uma estrada dentro do raio, virado para ela e sem disparar até ver um inimigo por perto. Patrulhar a área: cada grupo percorre a pé ou de veículo pontos dentro do raio. Os grupos de emboscada que não encontram lugar junto a uma estrada patrulham.</Portuguese>
+    <Russian>Ждать в засаде: каждая группа залегает у дороги в пределах радиуса, лицом к ней, и не стреляет, пока не увидит врага рядом. Патрулировать район: каждая группа обходит или объезжает точки в пределах радиуса. Группы, не нашедшие места у дороги, патрулируют.</Russian>
+</Key>
+<Key ID="STR_ALIVE_CMP_FIELD_DUTY_AMBUSH">
+    <English>Wait in Ambush</English>
+    <Chinese>埋伏等待</Chinese>
+    <Chinesesimp>埋伏等待</Chinesesimp>
+    <Spanish>Esperar en emboscada</Spanish>
+    <French>Attendre en embuscade</French>
+    <Portuguese>Esperar em emboscada</Portuguese>
+    <Russian>Ждать в засаде</Russian>
+</Key>
+<Key ID="STR_ALIVE_CMP_FIELD_DUTY_PATROL">
+    <English>Patrol the Area</English>
+    <Chinese>巡邏區域</Chinese>
+    <Chinesesimp>巡逻区域</Chinesesimp>
+    <Spanish>Patrullar la zona</Spanish>
+    <French>Patrouiller dans la zone</French>
+    <Portuguese>Patrulhar a área</Portuguese>
+    <Russian>Патрулировать район</Russian>
+</Key>
+<Key ID="STR_ALIVE_CMP_FIELD_TYPE">
+    <English>Group Type:</English>
+    <Chinese>小組類型:</Chinese>
+    <Chinesesimp>小组类型:</Chinesesimp>
+    <Spanish>Tipo de grupo:</Spanish>
+    <French>Type de groupe :</French>
+    <Portuguese>Tipo de grupo:</Portuguese>
+    <Russian>Тип группы:</Russian>
+</Key>
+<Key ID="STR_ALIVE_CMP_FIELD_TYPE_COMMENT">
+    <English>The kind of group, taken from this module's factions. An ambush is always on foot, so a motorised group leaves its vehicles out of one.</English>
+    <Chinese>小組種類,取自此模組的陣營。伏擊一律徒步進行,因此摩托化小組不會帶載具參與伏擊。</Chinese>
+    <Chinesesimp>小组种类,取自此模块的阵营。伏击一律徒步进行,因此摩托化小组不会带载具参与伏击。</Chinesesimp>
+    <Spanish>El tipo de grupo, tomado de las facciones de este módulo. Una emboscada es siempre a pie, así que un grupo motorizado la hace sin sus vehículos.</Spanish>
+    <French>Le type de groupe, pris dans les factions de ce module. Une embuscade se fait toujours à pied : un groupe motorisé y va sans ses véhicules.</French>
+    <Portuguese>O tipo de grupo, retirado das facções deste módulo. Uma emboscada é sempre a pé, por isso um grupo motorizado vai sem os seus veículos.</Portuguese>
+    <Russian>Вид группы из фракций этого модуля. Засада всегда пешая, поэтому моторизованная группа идёт в неё без машин.</Russian>
+</Key>
+<Key ID="STR_ALIVE_CMP_FIELD_TYPE_INFANTRY">
+    <English>Infantry</English>
+    <Chinese>步兵</Chinese>
+    <Chinesesimp>步兵</Chinesesimp>
+    <Spanish>Infantería</Spanish>
+    <French>Infanterie</French>
+    <Portuguese>Infantaria</Portuguese>
+    <Russian>Пехота</Russian>
+</Key>
+<Key ID="STR_ALIVE_CMP_FIELD_TYPE_SPECOPS">
+    <English>Special Forces</English>
+    <Chinese>特種部隊</Chinese>
+    <Chinesesimp>特种部队</Chinesesimp>
+    <Spanish>Fuerzas especiales</Spanish>
+    <French>Forces spéciales</French>
+    <Portuguese>Forças especiais</Portuguese>
+    <Russian>Спецназ</Russian>
+</Key>
+<Key ID="STR_ALIVE_CMP_FIELD_TYPE_MOTORISED">
+    <English>Motorised</English>
+    <Chinese>摩托化</Chinese>
+    <Chinesesimp>摩托化</Chinesesimp>
+    <Spanish>Motorizada</Spanish>
+    <French>Motorisé</French>
+    <Portuguese>Motorizada</Portuguese>
+    <Russian>Моторизованная</Russian>
+</Key>
+<Key ID="STR_ALIVE_CMP_FIELD_SIZE">
+    <English>Group Size:</English>
+    <Chinese>小組規模:</Chinese>
+    <Chinesesimp>小组规模:</Chinesesimp>
+    <Spanish>Tamaño del grupo:</Spanish>
+    <French>Taille du groupe :</French>
+    <Portuguese>Tamanho do grupo:</Portuguese>
+    <Russian>Размер группы:</Russian>
+</Key>
+<Key ID="STR_ALIVE_CMP_FIELD_SIZE_COMMENT">
+    <English>Pick from all of the faction's groups of that type, or only the small or the larger ones. If it has none of that size, any of them is used.</English>
+    <Chinese>從該陣營此類型的所有小組中挑選,或只選較小或較大的。若沒有該規模的小組,則使用任意一個。</Chinese>
+    <Chinesesimp>从该阵营此类型的所有小组中挑选,或只选较小或较大的。若没有该规模的小组,则使用任意一个。</Chinesesimp>
+    <Spanish>Elige entre todos los grupos de ese tipo de la facción, o solo los pequeños o los grandes. Si no tiene ninguno de ese tamaño, se usa cualquiera.</Spanish>
+    <French>Choisit parmi tous les groupes de ce type de la faction, ou seulement les petits ou les grands. Si elle n'en a aucun de cette taille, n'importe lequel est utilisé.</French>
+    <Portuguese>Escolhe entre todos os grupos desse tipo da facção, ou só os pequenos ou os maiores. Se não houver nenhum desse tamanho, é usado qualquer um.</Portuguese>
+    <Russian>Выбирать из всех групп этого типа у фракции либо только из малых или крупных. Если группы такого размера нет, берётся любая.</Russian>
+</Key>
+<Key ID="STR_ALIVE_CMP_FIELD_SIZE_ANY">
+    <English>Any</English>
+    <Chinese>任意</Chinese>
+    <Chinesesimp>任意</Chinesesimp>
+    <Spanish>Cualquiera</Spanish>
+    <French>Toutes</French>
+    <Portuguese>Qualquer</Portuguese>
+    <Russian>Любой</Russian>
+</Key>
+<Key ID="STR_ALIVE_CMP_FIELD_SIZE_SMALL">
+    <English>Small (up to 5)</English>
+    <Chinese>小型(最多 5 人)</Chinese>
+    <Chinesesimp>小型(最多 5 人)</Chinesesimp>
+    <Spanish>Pequeño (hasta 5)</Spanish>
+    <French>Petit (jusqu'à 5)</French>
+    <Portuguese>Pequeno (até 5)</Portuguese>
+    <Russian>Малая (до 5)</Russian>
+</Key>
+<Key ID="STR_ALIVE_CMP_FIELD_SIZE_LARGE">
+    <English>Large (6 or more)</English>
+    <Chinese>大型(6 人以上)</Chinese>
+    <Chinesesimp>大型(6 人以上)</Chinesesimp>
+    <Spanish>Grande (6 o más)</Spanish>
+    <French>Grand (6 ou plus)</French>
+    <Portuguese>Grande (6 ou mais)</Portuguese>
+    <Russian>Крупная (от 6)</Russian>
+</Key>
+<Key ID="STR_ALIVE_CMP_FIELD_RADIUS">
+    <English>Radius (m):</English>
+    <Chinese>半徑(公尺):</Chinese>
+    <Chinesesimp>半径(米):</Chinesesimp>
+    <Spanish>Radio (m):</Spanish>
+    <French>Rayon (m) :</French>
+    <Portuguese>Raio (m):</Portuguese>
+    <Russian>Радиус (м):</Russian>
+</Key>
+<Key ID="STR_ALIVE_CMP_FIELD_RADIUS_COMMENT">
+    <English>How far from the module the groups may lie in wait or patrol, from 50 to 5000 m.</English>
+    <Chinese>小組可在距模組多遠的範圍內埋伏或巡邏,50 至 5000 公尺。</Chinese>
+    <Chinesesimp>小组可在距模块多远的范围内埋伏或巡逻,50 至 5000 米。</Chinesesimp>
+    <Spanish>A qué distancia del módulo pueden esperar o patrullar los grupos, de 50 a 5000 m.</Spanish>
+    <French>Distance maximale du module à laquelle les groupes peuvent attendre ou patrouiller, de 50 à 5000 m.</French>
+    <Portuguese>A que distância do módulo os grupos podem esperar ou patrulhar, de 50 a 5000 m.</Portuguese>
+    <Russian>На каком расстоянии от модуля группы могут сидеть в засаде или патрулировать, от 50 до 5000 м.</Russian>
+</Key>
+<Key ID="STR_ALIVE_CMP_FIELD_CHANCE">
+    <English>Chance of Each Group (%):</English>
+    <Chinese>每個小組的機率 (%):</Chinese>
+    <Chinesesimp>每个小组的概率 (%):</Chinesesimp>
+    <Spanish>Probabilidad de cada grupo (%):</Spanish>
+    <French>Probabilité de chaque groupe (%) :</French>
+    <Portuguese>Probabilidade de cada grupo (%):</Portuguese>
+    <Russian>Вероятность каждой группы (%):</Russian>
+</Key>
+<Key ID="STR_ALIVE_CMP_FIELD_CHANCE_COMMENT">
+    <English>The chance that each group is there when the mission starts, so players can't count on it. 100 always places them all.</English>
+    <Chinese>任務開始時每個小組出現的機率,讓玩家無法預料。100 表示全部放置。</Chinese>
+    <Chinesesimp>任务开始时每个小组出现的概率,让玩家无法预料。100 表示全部放置。</Chinesesimp>
+    <Spanish>La probabilidad de que cada grupo esté allí al empezar la misión, para que los jugadores no puedan darlo por hecho. 100 los coloca siempre todos.</Spanish>
+    <French>La probabilité que chaque groupe soit présent au début de la mission, pour que les joueurs ne puissent pas s'y attendre. 100 les place toujours tous.</French>
+    <Portuguese>A probabilidade de cada grupo estar lá quando a missão começa, para os jogadores não contarem com isso. 100 coloca-os sempre todos.</Portuguese>
+    <Russian>Вероятность того, что группа будет на месте в начале миссии, чтобы игроки не могли знать заранее. 100 — размещать всегда все.</Russian>
+</Key>
 <Key ID="STR_ALIVE_CMP_USAGE">
     <English>Place the Custom Military Objective module in the editor and set the size, priority and force composition you want. Choose one or more factions in Force Factions, or leave it empty to take them from a synced AI Commander. To use a faction of your own, sync a Custom Faction Compiler module to this one.</English>
     <Chinese>在編輯器中放置自訂軍事目標模組，設定所需的大小、優先級與兵力組成。在「兵力陣營」中選擇一個或多個陣營，或留空以沿用同步的AI指揮官的陣營。若要使用自訂陣營，請將自訂陣營編譯器模組同步至此模組。</Chinese>
