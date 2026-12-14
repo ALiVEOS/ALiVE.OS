@@ -10468,6 +10468,7 @@ switch(_operation) do {
                                         private _pe = [ALIVE_profileHandler, "getProfile", _entry select 1] call ALIVE_fnc_profileHandler;
                                         [_pe, "clearWaypoints"] call ALIVE_fnc_profileEntity;
                                         [_pe, "alive_ml_dismounted", false] call ALIVE_fnc_hashSet;
+                                        [_pe, "alive_ml_homeward", false] call ALIVE_fnc_hashSet;
                                         if (!(_pe select 2 select 1) && {!(_pv select 2 select 1)}) then {
                                             [_pe, "position", +_position] call ALIVE_fnc_profileEntity;
                                             [_pv, "position", +_position] call ALIVE_fnc_profileVehicle;
@@ -13232,8 +13233,9 @@ switch(_operation) do {
                 // EARLY DISMOUNT - ground transport vehicles only
                 // When an active ground transport vehicle (not helicopter) is
                 // within DISMOUNT_RADIUS of the destination, unload infantry
-                // early so they approach on foot. The vehicle then advances
-                // VEHICLE_LEAD_DIST ahead toward the objective as overwatch.
+                // early so they approach on foot. An armed vehicle then advances
+                // VEHICLE_LEAD_DIST ahead toward the objective as overwatch; an
+                // unarmed one turns for home at once (#1289).
                 // Each truck dismounts its own men as it comes in (stateData slot 1 notes the first, for the debug lines).
                 // Transport vehicle profiles are in _eventTransportVehiclesProfiles.
                 // ---------------------------------------------------------------
@@ -13253,6 +13255,7 @@ switch(_operation) do {
                     };
 
                     private _dismountTriggered = false;
+                    private _homePos = [];
 
                     {
                         private _vehProfID  = _x;
@@ -13385,6 +13388,24 @@ switch(_operation) do {
                             private _pilotProfile = [ALIVE_profileHandler, "getProfile", _pilotProfileID] call ALIVE_fnc_profileHandler;
                             if (!isNil "_pilotProfile") then {
                                 [_pilotProfile, "clearWaypoints"] call ALIVE_fnc_profileEntity;
+                                // An empty lorry is no use as overwatch: it drove on to the objective's centre and was only
+                                // sent home once every truck was in (#1289). One carrying a player's order still takes it there.
+                                private _orderGroups = +([_eventCargoProfiles, "payloadGroups", []] call ALIVE_fnc_hashGet);
+                                if (_playerRequested) then { _orderGroups append ([_playerRequestProfiles, "payloadGroups", []] call ALIVE_fnc_hashGet) };
+                                if ((_orderGroups findIf { _pilotProfileID in _x }) < 0 && {!([_vehClass] call ALiVE_fnc_isArmed)}) then {
+                                    if (_homePos isEqualTo []) then {
+                                        _homePos = [_logic, "getSupplyNetworkDeparturePos", [
+                                            _eventFaction, _eventPosition, [_reinforcementPrimaryObjective,"center"] call ALIVE_fnc_hashGet, _eventID, _debug, false
+                                        ]] call MAINCLASS;
+                                    };
+                                    private _homeRoad = [_homePos getPos [random 300, random 360]] call ALIVE_fnc_getClosestRoad;
+                                    [_pilotProfile, "addWaypoint", [_homeRoad, 100, "MOVE", "LIMITED", 300, [], "LINE"] call ALIVE_fnc_createProfileWaypoint] call ALIVE_fnc_profileEntity;
+                                    [_pilotProfile, "alive_ml_homeward", true] call ALIVE_fnc_hashSet;
+                                    // where its men got out: the trucks' own place no longer says how far short that was
+                                    [_event, "droppedAt", (([_event, "droppedAt", _distToDest] call ALIVE_fnc_hashGet) min _distToDest)] call ALIVE_fnc_hashSet;
+                                    ["ML - transportTravel: %1 (%2) is empty and unarmed, heading home. Event: %3", _vehProfID, _vehClass, _eventID] call ALiVE_fnc_dump;
+                                    [_pilotProfile, "alive_ml_dismounted", true] call ALIVE_fnc_hashSet;
+                                } else {
                                 private _leadWP = [_leadPos,      10, "MOVE", "LIMITED", 2, [], "COLUMN"] call ALIVE_fnc_createProfileWaypoint;
                                 private _destWP = [_eventPosition, 50, "MOVE", "LIMITED", 2, [], "COLUMN"] call ALIVE_fnc_createProfileWaypoint;
                                 [_pilotProfile, "addWaypoint", _leadWP] call ALIVE_fnc_profileEntity;
@@ -13392,6 +13413,7 @@ switch(_operation) do {
                                 // Its men are out, so the truck's part of the delivery is done: the drive on as overwatch
                                 // mustn't hold the delivery up while it looks for a way to the objective's centre.
                                 [_pilotProfile, "alive_ml_dismounted", true] call ALIVE_fnc_hashSet;
+                                };
                             } else {
                                 if (_debug) then {
                                     ["ML - transportTravel: Vehicle %1 pilot profile %2 not found, skipping overwatch waypoint",
@@ -13412,7 +13434,7 @@ switch(_operation) do {
                     if (_dismountTriggered) then {
                         _eventStateData set [1, true];
                         [_event, "stateData", _eventStateData] call ALIVE_fnc_hashSet;
-                        ["ML - transportTravel: Early dismount complete. Infantry on foot, vehicles advancing as overwatch. Event: %1",
+                        ["ML - transportTravel: Early dismount complete. Infantry on foot, unarmed trucks heading home, armed ones advancing as overwatch. Event: %1",
                             _eventID] call ALiVE_fnc_dump;
                     } else {
                         if (_debug) then {
@@ -13684,6 +13706,9 @@ switch(_operation) do {
                             // the nearest truck: all of them short of it means the men walk on
                             if (!isNil "_vp") then { private _dv = (_vp select 2 select 2) distance2D _eventPosition; _far = if (_far < 0) then { _dv } else { _far min _dv } };
                         } forEach (_eventTransportVehiclesProfiles select { _x isEqualType "" });
+                        // a truck already heading home (#1289) is measured where its men got out
+                        private _droppedAt = [_event, "droppedAt", -1] call ALIVE_fnc_hashGet;
+                        if (_droppedAt >= 0) then { _far = if (_far < 0) then { _droppedAt } else { _far min _droppedAt } };
                         private _text = if (_eventState == "transportUnloadWait" && {_far > 700}) then {
                             format ["All units, reinforcements for %1 are held up %2 m short and are going on foot.", _place, (round (_far / 100)) * 100]
                         } else {
@@ -14019,7 +14044,10 @@ switch(_operation) do {
                         _profileWaypoint = [_position, 100, "MOVE", "LIMITED", 300, [], "LINE"] call ALIVE_fnc_createProfileWaypoint;
 
                         _transportProfile = [ALIVE_profileHandler, "getProfile", _x] call ALIVE_fnc_profileHandler;
-                        if!(isNil "_transportProfile") then {
+                        // one already heading home keeps its way; any other drops what's left of its way in, which it
+                        // used to finish first (#1289)
+                        if (!isNil "_transportProfile" && {!([_transportProfile, "alive_ml_homeward", false] call ALIVE_fnc_hashGet)}) then {
+                            [_transportProfile, "clearWaypoints"] call ALIVE_fnc_profileEntity;
                             [_transportProfile, "addWaypoint", _profileWaypoint] call ALIVE_fnc_profileEntity;
                         };
 
