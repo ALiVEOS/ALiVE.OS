@@ -11,7 +11,7 @@
     A new order replaces the one under way: each order gets a run number, and the script
     driving the old one stops when the number moves on. A vehicle that can't move (shot
     tyres, a wrecked engine) waits as IMMOBILE for repair instead of being written off; it is
-    only lost when it is destroyed or has no living crew left aboard.
+    only lost when it is destroyed, or its crew is dead, gone, or has been out of it for 15 minutes.
 
     Params: [vehicle, group, callsign, base position, direction, class, respawn seconds, code, audio]
     Author: Jman
@@ -42,15 +42,34 @@ private _fnc_say = {
     [[_veh, [_key, _veh getVariable ["NEO_groundCallsign", ""]] + _args, "side"], "NEO_fnc_messageBroadcast", true, false] spawn BIS_fnc_MP;
 };
 private _fnc_crewAboard = { (units _grp) select { alive _x && {vehicle _x == _veh} } };
+// A crew that has all bailed out of a damaged hull and stays by it is not lost yet (#1278): the transport was written
+// off the moment the last man got out, its driver's seat still locked, so once the vehicle was repaired only the gunner
+// could get back in and it never took another order. It is held for 15 minutes while any of its crew is alive within
+// 150 m; repaired in that time, the crew is put back aboard below. After that, or with the crew dead or gone, it is lost
+private _fnc_crewNear = { (units _grp) select { alive _x && {vehicle _x != _veh} && {!isPlayer _x} && {lifeState _x != "INCAPACITATED"} && {(_x distance _veh) < 150} } };
+private _outSince = -1;     // when the last of the crew got out; -1 with anyone aboard
+private _bailed = false;    // the whole crew got out and hasn't been put back yet
+private _bailedAt = 0;
+private _remounts = 0;      // put back at most 3 times: a crew that keeps leaving a hull it won't stay in is left be
+private _fnc_held = {
+    if ((call _fnc_crewAboard) isNotEqualTo []) exitWith { _outSince = -1; true };
+    if (_outSince < 0) then {
+        _outSince = time; _bailed = true; _bailedAt = time;
+        ["ALiVE Combat Support - ground transport %1: its crew is all out of it at %2 (can move %3); held for 15 minutes while they stay near", _callsign, mapGridPosition _veh, canMove _veh] call ALiVE_fnc_dump;
+    };
+    (time - _outSince) < 900 && {(call _fnc_crewNear) isNotEqualTo []}
+};
 
 private _run = 0;
-while { alive _veh && {(call _fnc_crewAboard) isNotEqualTo []} } do {
+while { alive _veh && {call _fnc_held} } do {
     sleep 1;
 
     // an empty driver's seat (a player took it and got out again, say) stayed empty, and so did one with the driver
     // dead in it: the seat is locked, which keeps the crew out too, so every order went nowhere (AshTray on Discord,
     // 6 Nov). The driver is put back, or the next of the crew takes the seat
-    if (!alive driver _veh && {canMove _veh} && {time >= (_veh getVariable ["NEO_groundReseatAt", 0])}) then {
+    // (a crew that bailed out gets half a minute first, and isn't sent back into a hull it has left 3 times)
+    if (!alive driver _veh && {canMove _veh} && {time >= (_veh getVariable ["NEO_groundReseatAt", 0])}
+        && {!_bailed || {time - _bailedAt >= 30 && {_remounts < 3}}}) then {
         _veh setVariable ["NEO_groundReseatAt", time + 10];
         private _crew = (units _grp) select { alive _x && {!isPlayer _x} && {lifeState _x != "INCAPACITATED"} };
         private _i = _crew findIf { vehicle _x != _veh && {(_x distance _veh) < 60} };
@@ -69,6 +88,13 @@ while { alive _veh && {(call _fnc_crewAboard) isNotEqualTo []} } do {
                 ["failed", "done"] select (driver _veh == _drv)] call ALiVE_fnc_dump;
         };
     };
+    // the rest of a crew that bailed out follows the driver back in, once the hull can move again
+    if (_bailed && {canMove _veh} && {alive driver _veh} && {!(_veh getVariable ["NEO_groundDisarming", false])}) then {
+        private _back = call _fnc_crewNear;
+        { _x moveInAny _veh } forEach _back;
+        _bailed = false; _remounts = _remounts + 1;
+        ["ALiVE Combat Support - ground transport %1: able to move with its crew out of it, driver back in and %2 more put aboard (time %3 of 3)", _callsign, count _back, _remounts] call ALiVE_fnc_dump;
+    };
 
     // can't move (wrecked wheels or engine, or an empty tank): hold for repair or fuel. A road
     // patrol carries on afterwards; any other order has stopped and waits for the next one
@@ -76,7 +102,7 @@ while { alive _veh && {(call _fnc_crewAboard) isNotEqualTo []} } do {
         private _was = _veh getVariable ["NEO_radioGroundUnitStatus", "NONE"];
         _veh setVariable ["NEO_radioGroundUnitStatus", "IMMOBILE", true];
         ["STR_ALIVE_CS_MSG_GR_IMMOBILE"] call _fnc_say;
-        waitUntil { sleep 2; (canMove _veh && {fuel _veh >= 0.02}) || {!alive _veh} || {(call _fnc_crewAboard) isEqualTo []} };
+        waitUntil { sleep 2; (canMove _veh && {fuel _veh >= 0.02}) || {!alive _veh} || {!(call _fnc_held)} };
         if (alive _veh && {canMove _veh}) then {
             _veh setVariable ["NEO_radioGroundUnitStatus", ["NONE", _was] select (_was in ["NONE", "CARGO", "PATROL"]), true];
             ["STR_ALIVE_CS_MSG_GR_MOBILE"] call _fnc_say;
