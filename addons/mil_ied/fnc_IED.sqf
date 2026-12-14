@@ -351,6 +351,9 @@ switch(_operation) do {
                     // Drone Evasion: OFF, or NORMAL (default); read by createFPVDrone (#1293)
                     private _dEvade = _logic getVariable ["Drone_Evasion", "NORMAL"];
                     ADDON setVariable ["Drone_Evasion", ["NORMAL", "OFF"] select (_dEvade isEqualType "" && {(toUpper _dEvade) == "OFF"})];
+                    // Drone Detectability: NORMAL (default) or VERYLOW; read by createFPVDrone (#1293)
+                    private _dDetect = _logic getVariable ["Drone_Detect", "NORMAL"];
+                    ADDON setVariable ["Drone_Detect", ["NORMAL", "VERYLOW"] select (_dDetect isEqualType "" && {(toUpper _dDetect) == "VERYLOW"})];
                     // Chance To Explode When Downed, 0 to 100 (default 50); the old Yes and No read as 100 and 0
                     private _downed = _logic getVariable ["Drone_ShotDown", 50];
                     if (_downed isEqualType "") then {

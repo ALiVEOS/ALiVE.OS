@@ -628,6 +628,11 @@ if (_debug) then {
 _d set ["lastTurn", 0];
 _d set ["fly", switch (toUpper (ADDON getVariable ["Drone_Evasion", "NORMAL"])) do { case "OFF": { DRONE_FLY_OFF }; default { DRONE_FLY_NORMAL } }];
 { _d set [_x, 0] } forEach ["swingAt", "swingTo", "swingH", "swing", "evadeUntil"];
+// Drone Detectability at Very low (#1293): AI soldiers judge how easy it is to see and hear by its crew, so the crew is
+// made hard to see and hear. Vehicle gunners are still shown it below, from 400 m
+if (toUpper (ADDON getVariable ["Drone_Detect", "NORMAL"]) == "VERYLOW") then {
+    { _x setUnitTrait ["camouflageCoef", 0.05]; _x setUnitTrait ["audibleCoef", 0.05] } forEach crew _uav;
+};
 _uav addEventHandler ["Hit", { (_this select 0) setVariable ["ALiVE_IED_firedOn", serverTime] }];
 _d set ["eh", addMissionEventHandler ["EachFrame", {
     private _d = _thisArgs select 0;

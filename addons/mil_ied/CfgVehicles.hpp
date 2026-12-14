@@ -157,6 +157,12 @@ class CfgVehicles {
                                 property = "ALiVE_mil_ied_Drone_Evasion"; displayName = "$STR_ALIVE_IED_DRONE_EVASION"; tooltip = "$STR_ALIVE_IED_DRONE_EVASION_COMMENT"; defaultValue = """NORMAL""";
                                 class Values { class Off{name="$STR_ALIVE_IED_DRONE_EVASION_OFF";value="OFF";}; class Normal{name="$STR_ALIVE_IED_DRONE_LEVEL_NORMAL";value="NORMAL";default=1;}; };
                         };
+                        // how soon AI soldiers notice it (#1293)
+                        class Drone_Detect : Combo
+                        {
+                                property = "ALiVE_mil_ied_Drone_Detect"; displayName = "$STR_ALIVE_IED_DRONE_DETECT"; tooltip = "$STR_ALIVE_IED_DRONE_DETECT_COMMENT"; defaultValue = """NORMAL""";
+                                class Values { class Normal{name="$STR_ALIVE_IED_DRONE_DETECT_NORMAL";value="NORMAL";default=1;}; class VeryLow{name="$STR_ALIVE_IED_DRONE_DETECT_VERYLOW";value="VERYLOW";}; };
+                        };
                         class Drone_LAFS : Combo
                         {
                                 property = "ALiVE_mil_ied_Drone_LAFS"; displayName = "$STR_ALIVE_IED_DRONE_LAFS"; tooltip = "$STR_ALIVE_IED_DRONE_LAFS_COMMENT"; defaultValue = """OFF""";

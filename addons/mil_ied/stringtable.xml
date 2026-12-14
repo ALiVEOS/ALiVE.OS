@@ -450,6 +450,42 @@
     <Portuguese>Normal</Portuguese>
     <Russian>Обычное</Russian>
 </Key>
+<Key ID="STR_ALIVE_IED_DRONE_DETECT">
+    <English>Drone Detectability</English>
+    <Chinese>無人機被發現的難易度</Chinese>
+    <Chinesesimp>无人机被发现的难易度</Chinesesimp>
+    <Spanish>Detectabilidad de los drones</Spanish>
+    <French>Détectabilité des drones</French>
+    <Portuguese>Detetabilidade dos drones</Portuguese>
+    <Russian>Заметность дронов</Russian>
+</Key>
+<Key ID="STR_ALIVE_IED_DRONE_DETECT_COMMENT">
+    <English>How soon AI soldiers notice a drone. Very low: most only notice it when it is almost on them. Vehicle gunners still pick it up from 400 m away, and players see and hear it the same at both settings.</English>
+    <Chinese>AI士兵多快會發現無人機。非常低：大多數人要等它幾乎到面前才會發現。載具砲手仍會在400公尺外發現它，而無論哪個設定，玩家看到和聽到的都一樣。</Chinese>
+    <Chinesesimp>AI士兵多快会发现无人机。非常低：大多数人要等它几乎到面前才会发现。载具炮手仍会在400米外发现它，而无论哪个设置，玩家看到和听到的都一样。</Chinesesimp>
+    <Spanish>Lo pronto que los soldados de la IA detectan un dron. Muy baja: la mayoría solo lo nota cuando ya lo tiene encima. Los artilleros de vehículos lo siguen detectando a 400 m, y los jugadores lo ven y lo oyen igual con los dos ajustes.</Spanish>
+    <French>À quel moment les soldats IA remarquent un drone. Très faible: la plupart ne le remarquent que lorsqu'il est presque sur eux. Les tireurs de véhicules le repèrent toujours à 400 m, et les joueurs le voient et l'entendent de la même façon avec les deux réglages.</French>
+    <Portuguese>Quando é que os soldados da IA dão por um drone. Muito baixa: a maioria só dá por ele quando já está quase em cima. Os atiradores dos veículos continuam a detetá-lo a 400 m, e os jogadores veem-no e ouvem-no da mesma forma nas duas opções.</Portuguese>
+    <Russian>Как скоро солдаты ИИ замечают дрон. Очень низкая: большинство замечает его, только когда он почти рядом. Стрелки техники по-прежнему замечают его с 400 м, а игроки видят и слышат его одинаково при обеих настройках.</Russian>
+</Key>
+<Key ID="STR_ALIVE_IED_DRONE_DETECT_NORMAL">
+    <English>Normal</English>
+    <Chinese>普通</Chinese>
+    <Chinesesimp>普通</Chinesesimp>
+    <Spanish>Normal</Spanish>
+    <French>Normale</French>
+    <Portuguese>Normal</Portuguese>
+    <Russian>Обычная</Russian>
+</Key>
+<Key ID="STR_ALIVE_IED_DRONE_DETECT_VERYLOW">
+    <English>Very low</English>
+    <Chinese>非常低</Chinese>
+    <Chinesesimp>非常低</Chinesesimp>
+    <Spanish>Muy baja</Spanish>
+    <French>Très faible</French>
+    <Portuguese>Muito baixa</Portuguese>
+    <Russian>Очень низкая</Russian>
+</Key>
 <Key ID="STR_ALIVE_IED_DRONE_LAFS">
     <English>FPV Drones When LAFS Is Loaded</English>
     <Chinese>載入LAFS時的FPV無人機</Chinese>
