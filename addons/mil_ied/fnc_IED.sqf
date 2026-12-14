@@ -1213,6 +1213,8 @@ switch(_operation) do {
                 if(typeName _args == "OBJECT") then {
                     private ["_IED","_ID","_town","_hash"];
                     _IED = _args;
+                    // disarmed, shot or going off: the clutter lying on it goes first, so it can't soak up the blast (#1286)
+                    deleteVehicle (_IED getVariable ["ALiVE_IED_cover", objNull]);
                     _ID = _IED getvariable ["ID", nil];
                     if (isNil "_ID") exitWith {_result = false;};
                     _town = _IED getvariable "town";

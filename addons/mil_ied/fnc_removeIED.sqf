@@ -11,6 +11,26 @@ if !(isServer) exitWith {["RemoveIED Not running on server!"] call ALiVE_fnc_dum
 _position = _this select 0;
 _town = _this select 1;
 
+// the area's decoy clutter goes with its IEDs, and is remembered for the next visit (#1286)
+if (!isNil QGVAR(DECOYS) && {_town in GVAR(DECOYS)}) then {
+    private _rec = GVAR(DECOYS) get _town;
+    _rec set ["turn", (_rec get "turn") + 1];
+    private _kept = (_rec get "list") select {
+        _x params ["", "", "", "_obj", "_down"];
+        // one that was never put back this time stays on the list; one destroyed or taken away does not come back
+        if (_down && {!alive _obj}) then { false } else {
+            if (!isNull _obj) then {
+                // only a piece that can be pushed about is remembered anew; the rest keep the place they were given
+                if (toLower getText (configOf _obj >> "simulation") == "thingx") then { _x set [1, getPosATL _obj]; _x set [2, [vectorDir _obj, vectorUp _obj]] };
+                deleteVehicle _obj;
+            };
+            _x set [3, objNull]; _x set [4, false];
+            true
+        };
+    };
+    _rec set ["list", _kept];
+};
+
 _IEDs = [[GVAR(STORE), "IEDs"] call ALiVE_fnc_hashGet, _town] call ALiVE_fnc_hashGet;
 // an area where no IED could go down is not recorded
 if (isNil "_IEDs") exitWith {};

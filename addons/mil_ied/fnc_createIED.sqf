@@ -73,6 +73,158 @@ if ((count _this) > 3) then {
 // position. A Zeus places these by hand, so a player nearby doesn't stop them.
 private _exactPositions = _this param [4, [], [[]]];
 
+// ---- Clutter -------------------------------------------------------------------------------------------
+// Decoy Clutter: how many spots with no IED by them get the same clutter in each area (0 = none, the default);
+// Clutter Over IEDs: a piece on top of the IED as well as around it (#1286)
+private _decoys = parseNumber format ["%1", ADDON getVariable ["Clutter_Decoys", 0]];
+private _coverIED = (parseNumber format ["%1", ADDON getVariable ["Clutter_Cover", 0]]) > 0;
+private _clutterPool = ADDON getVariable ["resolvedClutterClasses", [ADDON, "clutterClasses"] call MAINCLASS];
+if (isNil QGVAR(CLUTTERED)) then { GVAR(CLUTTERED) = [] };
+
+// How much clutter goes round a spot, and how: [pieces, spread in metres, nudge in metres, tries].
+// By houses it is dense, 3 to 8 pieces within 40 m. On an open road it is sparse, 2 or 3 pieces tight to the spot,
+// to break up the IED's silhouette against the verge.
+private _fnc_clutterRule = {
+    params ["_at"];
+    if (!isOnRoad _at && {(_at nearObjects ["House", 40]) isNotEqualTo []}) then { [2 + ceil random 6, 40, 20, 10] } else { [1 + ceil random 2, 8, 12, 8] }
+};
+
+// One piece, nudged off the tarmac if it lands on a road. A bounded number of tries: in a dense town the nudge can keep
+// landing on roads, and without a limit that hung mission init when a trigger fired at startup.
+private _fnc_clutterPiece = {
+    params ["_class", "_at", "_spread", "_step", "_tries"];
+    // On the ground: the spot still carries the height of whatever it was taken from (a house's position is often
+    // metres up), and clutter made there floated.
+    private _clut = createVehicle [_class, [_at select 0, _at select 1, 0], [], _spread, "NONE"];
+    _clut setVariable [QUOTE(ADDON), true];
+    private _try = 0;
+    while { isOnRoad _clut && {_try < _tries} } do {
+        private _p = position _clut;
+        _clut setPos [(_p select 0) - _step / 2 + random _step, (_p select 1) - _step / 2 + random _step, _p select 2];
+        _try = _try + 1;
+    };
+    _clut
+};
+
+// Clutter round an IED, so it's not so obvious that there is one
+private _fnc_clutterAround = {
+    params ["_at"];
+    if (_clutterPool isEqualTo []) exitWith {};
+    ([_at] call _fnc_clutterRule) params ["_pieces", "_spread", "_step", "_tries"];
+    for "_c" from 1 to _pieces do { [selectRandom _clutterPool, _at, _spread, _step, _tries] call _fnc_clutterPiece };
+};
+
+// Decoys stand only while the area's IED trigger is on, as its IEDs do: ALiVE_fnc_removeIED takes them away when the
+// players leave and the next visit puts the same ones back. At most 150 pieces at once over the whole map. They go
+// down a few at a time, so a town's worth doesn't cost one long frame.
+private _fnc_decoys = {
+    params ["_spots"];
+    if (_decoys <= 0 || {_exactPositions isNotEqualTo []} || {_clutterPool isEqualTo []}) exitWith {};
+    if (isNil QGVAR(DECOYS)) then { GVAR(DECOYS) = createHashMap };
+    private _rec = GVAR(DECOYS) getOrDefault [_town, createHashMap, true];
+    private _turn = (_rec getOrDefault ["turn", 0]) + 1;
+    _rec set ["turn", _turn];
+    if !("list" in _rec) then {
+        _rec set ["list", []];
+        // the spots an IED could have had, so a decoy stands where an IED would
+        if (isNil "_spots") then { _spots = [_position, true, true, true, _size] call ALIVE_fnc_placeIED };
+        private _taken = [];
+        [[[GVAR(STORE), "IEDs"] call ALiVE_fnc_hashGet, _town, [] call ALiVE_fnc_hashCreate] call ALiVE_fnc_hashGet, {
+            _taken pushBack ([_value, "IEDpos", [0, 0, 0]] call ALiVE_fnc_hashGet);
+        }] call CBA_fnc_hashEachPair;
+        private _players = [] call BIS_fnc_listPlayers;
+        _spots = (_spots select {
+            private _s = _x;
+            (_taken findIf { (_x distance2D _s) < 25 }) < 0 && {(_players findIf { (_x distance2D _s) < 75 }) < 0}
+        }) call BIS_fnc_arrayShuffle;
+        _rec set ["spots", _spots select [0, _decoys]];
+    };
+    [_rec, _turn, _town, _clutterPool, _fnc_clutterRule, _fnc_clutterPiece, _debug] spawn {
+        params ["_rec", "_turn", "_town", "_clutterPool", "_fnc_clutterRule", "_fnc_clutterPiece", "_debug"];
+        private _fnc_room = {
+            private _n = 0;
+            { _n = _n + ({ !isNull (_x select 3) } count (_y get "list")) } forEach GVAR(DECOYS);
+            _n < 150
+        };
+        private _list = _rec get "list";
+        // what stood here on the last visit: [class, position, direction and up, object, has it been down]
+        {
+            if ((_rec get "turn") != _turn) exitWith {};
+            _x params ["_class", "_pos", "_dirUp", "_obj"];
+            if (isNull _obj && {call _fnc_room} && {(([] call BIS_fnc_listPlayers) findIf { (_x distance2D _pos) < 75 }) < 0}) then {
+                private _entry = _x;
+                isNil {
+                    if ((_rec get "turn") == _turn) then {
+                        private _new = createVehicle [_class, _pos, [], 0, "CAN_COLLIDE"];
+                        _new setVariable [QUOTE(ADDON), true];
+                        _new setVectorDirAndUp _dirUp; _new setPosATL _pos;
+                        _entry set [3, _new]; _entry set [4, true];
+                    };
+                };
+                sleep 0.05;
+            };
+        } forEach (_list select { true });
+        // the spots not done yet, all of them on the first visit
+        private _spots = _rec getOrDefault ["spots", []];
+        private _later = [];
+        while { _spots isNotEqualTo [] && {(_rec get "turn") == _turn} && {call _fnc_room} } do {
+            private _at = _spots deleteAt 0;
+            // not under a player's nose: that spot waits for the next visit
+            if ((([] call BIS_fnc_listPlayers) findIf { (_x distance2D _at) < 75 }) > -1) then { _later pushBack _at; continue };
+            ([_at] call _fnc_clutterRule) params ["_pieces", "_spread", "_step", "_tries"];
+            for "_c" from 1 to _pieces do {
+                isNil {
+                    if ((_rec get "turn") == _turn) then {
+                        private _new = [selectRandom _clutterPool, _at, _spread, _step, _tries] call _fnc_clutterPiece;
+                        _list pushBack [typeOf _new, getPosATL _new, [vectorDir _new, vectorUp _new], _new, true];
+                    };
+                };
+                sleep 0.05;
+            };
+        };
+        _spots append _later;
+        if (_debug) then { ["ALIVE-%1 IED: %2 pieces of decoy clutter standing at %3", time, { !isNull (_x select 3) } count _list, _town] call ALiVE_fnc_dump };
+    };
+};
+
+// The piece on top: one that covers an IED without hiding it under a wall of rubbish, so nothing taller than 1.6 m or
+// wider than 5 m, one wider than the IED if there is any, and none that rolls about. Never the IED's own class:
+// ALiVE_fnc_removeIED finds an IED by its class and place. Sizes are taken once per class.
+private _fnc_coverPiece = {
+    params ["_IED"];
+    if (isNil QGVAR(CLUTTERSIZE)) then { GVAR(CLUTTERSIZE) = createHashMap };
+    private _fnc_width = { (boundingBoxReal _this) params ["_lo", "_hi"]; ((_hi select 0) - (_lo select 0)) max ((_hi select 1) - (_lo select 1)) };
+    private _skin = typeOf _IED;
+    private _fit = _clutterPool select {
+        private _size = GVAR(CLUTTERSIZE) get _x;
+        if (isNil "_size") then {
+            private _o = _x createVehicleLocal [0, 0, 0];
+            _size = if (isNull _o) then { [0, 0] } else { [_o call _fnc_width, ((boundingBoxReal _o) select 1 select 2) - ((boundingBoxReal _o) select 0 select 2)] };
+            deleteVehicle _o;
+            GVAR(CLUTTERSIZE) set [_x, _size];
+        };
+        (_size select 0) > 0.8 && {(_size select 0) < 5} && {(_size select 1) > 0.2} && {(_size select 1) < 1.6}
+            && {!(_x isKindOf _skin)} && {toLower getText (configFile >> "CfgVehicles" >> _x >> "simulation") != "thingx"}
+    };
+    if (_fit isEqualTo []) exitWith {};
+    private _wide = _IED call _fnc_width;
+    private _over = _fit select { ((GVAR(CLUTTERSIZE) get _x) select 0) > _wide };
+    if (_over isNotEqualTo []) then { _fit = _over };
+    private _p = getPosATL _IED;
+    private _piece = createVehicle [selectRandom _fit, [_p select 0, _p select 1, 0], [], 0, "CAN_COLLIDE"];
+    _piece setDir random 360;
+    _piece setPosATL [_p select 0, _p select 1, 0];
+    _piece setVectorUp surfaceNormal _p;
+    _piece setVariable [QUOTE(ADDON), true];
+    // an IED in something that can be pushed, a barrel say, was shoved metres off by the clutter standing in it, and
+    // then counted as cleared when the players left. Fixed to it, the two no longer collide
+    if (toLower getText (configOf _IED >> "simulation") == "thingx") then { _piece attachTo [_IED] };
+    _piece setVariable ["ALiVE_IED_coverOf", _IED, true];
+    _IED setVariable ["ALiVE_IED_cover", _piece, true];
+    // it goes when the IED goes, whatever takes it
+    _IED addEventHandler ["Deleted", { deleteVehicle ((_this select 0) getVariable ["ALiVE_IED_cover", objNull]) }];
+};
+
 // Get IEDs from store if available
 _IEDs = [[GVAR(STORE), "IEDs"] call ALiVE_fnc_hashGet, _town, [] call ALiVE_fnc_hashCreate] call ALiVE_fnc_hashGet;
 _IEDcount = count (_IEDs select 1);
@@ -109,6 +261,8 @@ if (_IEDcount == 0 && {_exactPositions isEqualTo []} && {_town in _armed} && {_t
 };
 if (_stayClear) exitWith {
     ["ALIVE-%1 IED: %2 was cleared, left clear", time, _town] call ALiVE_fnc_dump;
+    // its decoys still stand, or an area without them would be known to be clear
+    [] call _fnc_decoys;
 };
 
 // IF first time creating IEDs for location go work out how many IEDs
@@ -196,72 +350,14 @@ for "_j" from 1 to _numIEDs do {
                 _IEDskins = ADDON getVariable ["resolvedUrbanIEDClasses", [ADDON, "urbanIEDClasses"] call MAINCLASS];
 
                 // Add clutter nearby so its not so obvious that there is an IED
-                private ["_clutter","_c","_clut","_clutm","_t"];
-                _clutter = ADDON getVariable ["resolvedClutterClasses", [ADDON, "clutterClasses"] call MAINCLASS];
-                for "_c" from 1 to (2 + (ceil(random 6))) do {
-
-                    //Seems to cause a crash lateley if _clutter is empty (trigger-related?)
-                    //Fixme: @Tup: why is clutter clutterClasses empty?
-                    if (count _clutter > 0) then {
-                        // On the ground: the spot still carries the height of whatever it was taken
-                        // from (a house's position is often metres up), and clutter made there floated.
-                        _clut = createVehicle [(selectRandom _clutter), [_IEDpos select 0, _IEDpos select 1, 0], [], 40, "NONE"];
-                        _clut setvariable [QUOTE(ADDON), true];
-
-                        // Bounded retry: in dense urban areas with
-                        // closely packed roads, the random nudge can
-                        // keep landing on roads and the unbounded
-                        // version hung mission init when a trigger
-                        // fired immediately at startup (player
-                        // spawned inside an IED zone). 10 attempts
-                        // matches the road-clutter loop pattern below.
-                        private _urbanRetry = 0;
-                        while {isOnRoad _clut && _urbanRetry < 10} do {
-                            _clut setPos [((position _clut) select 0) - 10 + random 20, ((position _clut) select 1) - 10 + random 20, ((position _clut) select 2)];
-                            _urbanRetry = _urbanRetry + 1;
-                        };
-                    };
-
-                    /* if (_debug) then {
-                        ["ALIVE-%1 IED: Planting clutter (%2) at %3.", time, typeOf _clut, position _clut] call ALiVE_fnc_dump;
-                        //Mark clutter position
-                        _t = format["cl_r%1", floor (random 1000)];
-                        _clutm = [_t, position _clut, "Icon", [1,1], "TEXT:", "", "TYPE:", "mil_dot", "COLOR:", "ColorGreen", "GLOBAL"] call CBA_fnc_createMarker;
-                        _clut setvariable ["Marker", _clutm];
-                    };*/
-                };
+                [_IEDpos] call _fnc_clutterAround;
             } else {
                 _IEDskins = ADDON getVariable ["resolvedRoadIEDClasses", [ADDON, "roadIEDClasses"] call MAINCLASS];
                 _isRoadContext = true;
             };
         };
 
-        // Road IED clutter - sparse (1-3 pieces) and placed tight to the IED
-        // to break up its silhouette against open verge. Urban IEDs already
-        // get dense clutter above; rural road IEDs previously had none, which
-        // left a bare model visible against cleared shoulder terrain.
-        if (_isRoadContext) then {
-            private ["_clutter","_roadC","_roadClut"];
-            _clutter = ADDON getVariable ["resolvedClutterClasses", [ADDON, "clutterClasses"] call MAINCLASS];
-            for "_roadC" from 1 to (1 + (ceil (random 2))) do {
-                if (count _clutter > 0) then {
-                    _roadClut = createVehicle [(selectRandom _clutter), [_IEDpos select 0, _IEDpos select 1, 0], [], 8, "NONE"];
-                    _roadClut setvariable [QUOTE(ADDON), true];
-
-                    // Nudge off tarmac if it landed on a road. Bounded retry
-                    // so we don't infinite-loop on wide intersections.
-                    private _retry = 0;
-                    while {isOnRoad _roadClut && _retry < 8} do {
-                        _roadClut setPos [
-                            ((position _roadClut) select 0) - 6 + random 12,
-                            ((position _roadClut) select 1) - 6 + random 12,
-                            ((position _roadClut) select 2)
-                        ];
-                        _retry = _retry + 1;
-                    };
-                };
-            };
-        };
+        if (_isRoadContext) then { [_IEDpos] call _fnc_clutterAround };
 
         // Guard: the resolved pool could be empty if a selected integration
         // declares no classes for this category AND the user has wiped the
@@ -300,6 +396,7 @@ for "_j" from 1 to _numIEDs do {
         [_data, "IEDtype", "IED"] call ALiVE_fnc_hashSet;
         [_data, "IEDDud", _dud] call ALiVE_fnc_hashSet;
         [_IEDData, _ID, _data] call ALiVE_fnc_hashSet;
+        GVAR(CLUTTERED) pushBackUnique _ID;
 
         }; // End of if (!_error) block - only create IED if no errors
 
@@ -335,6 +432,12 @@ for "_j" from 1 to _numIEDs do {
             } else {
                 [_IED, _z] call _fnc_seat;
             };
+            // a loaded save brings back its IEDs without their clutter. With decoys about, clutter would then mark the
+            // places with no IED, so it is put back round each one once
+            if ((_decoys > 0 || {_coverIED}) && {!(_ID in GVAR(CLUTTERED))}) then {
+                GVAR(CLUTTERED) pushBack _ID;
+                [getPosATL _IED] call _fnc_clutterAround;
+            };
         };
     };
 
@@ -350,6 +453,7 @@ for "_j" from 1 to _numIEDs do {
         } else {
         _IED setvariable ["ID", _ID];
     _IED setvariable ["town", _town];
+    if (_coverIED && {!_isPassive} && {!_isEngineMine || {_aliveArms}}) then { [_IED] call _fnc_coverPiece };
 
     // Check if Dud IED
     if (!_dud && {_aliveArms}) then {
@@ -490,3 +594,6 @@ if (_IEDcount == 0 && {count (_IEDData select 1) > 0}) then {
     private _clearedRec = [GVAR(STORE), "cleared"] call ALiVE_fnc_hashGet;
     if (!isNil "_clearedRec" && {[_clearedRec] call ALiVE_fnc_isHash}) then { [_clearedRec, _town] call ALiVE_fnc_hashRem };
 };
+
+// the spots found for this area, or none when its IEDs came from the store: the decoys then look for their own
+if (_IEDcount == 0) then { [_posloc] call _fnc_decoys } else { [] call _fnc_decoys };

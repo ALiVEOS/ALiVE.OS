@@ -378,6 +378,17 @@ class CfgVehicles {
                         };
 
                         class HDR_CLUTTER : ALiVE_ModuleSubTitle { property = "ALiVE_mil_ied_HDR_CLUTTER"; displayName = "CLUTTER CLASSES"; };
+                        // clutter with no IED by it, and clutter on top of an IED (createIED, #1286)
+                        class Clutter_Decoys : Combo
+                        {
+                                property = "ALiVE_mil_ied_Clutter_Decoys"; displayName = "$STR_ALIVE_IED_CLUTTER_DECOYS"; tooltip = "$STR_ALIVE_IED_CLUTTER_DECOYS_COMMENT"; defaultValue = """0""";
+                                class Values { class None{name="None";value=0;default=1;}; class Few{name="Few (3 spots per area)";value=3;}; class Some{name="Some (6 spots per area)";value=6;}; class Many{name="Many (12 spots per area)";value=12;}; };
+                        };
+                        class Clutter_Cover : Combo
+                        {
+                                property = "ALiVE_mil_ied_Clutter_Cover"; displayName = "$STR_ALIVE_IED_CLUTTER_COVER"; tooltip = "$STR_ALIVE_IED_CLUTTER_COVER_COMMENT"; defaultValue = """0""";
+                                class Values { class No{name="No";value=0;default=1;}; class Yes{name="Yes";value=1;}; };
+                        };
                         class clutterClasses : Edit { property = "ALiVE_mil_ied_clutterClasses"; displayName = "$STR_ALIVE_IED_CLUTTER_CLASSES"; tooltip = "$STR_ALIVE_IED_CLASSES_COMMENT"; defaultValue = """Land_JunkPile_F,Land_GarbageContainer_closed_F,Land_GarbageBags_F,Land_Tyres_F,Land_GarbagePallet_F,Land_Basket_F,Land_Sack_F,Land_Sacks_goods_F,Land_Sacks_heap_F,Land_BarrelTrash_F"""; };
                         class clutterClasses_additional : Edit
                         {

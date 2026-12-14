@@ -1107,6 +1107,46 @@
     <Portuguese>Se o pool de IED urbano deve retirar classes da integração de terceiros ativa. Auto: segue a escolha de integração (substitui os padrões quando a integração está ativa e você não editou a lista base; respeita suas edições caso contrário). Sim: sempre mescla as classes da integração (união, independente da escolha ou edições). Não: nunca usa classes de integração para esta categoria — sempre a lista base.</Portuguese>
     <Russian>Должен ли пул городских СВУ брать классы из активной сторонней интеграции. Авто: следует выбору интеграции (заменяет значения по умолчанию, когда интеграция активна и вы не редактировали базовый список; иначе уважает ваши правки). Да: всегда объединяет классы интеграции (объединение, независимо от выбора или правок). Нет: никогда не использует классы интеграции для этой категории — всегда базовый список.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_IED_CLUTTER_DECOYS">
+    <English>Decoy Clutter:</English>
+    <Chinese>誘餌雜物：</Chinese>
+    <Chinesesimp>诱饵杂物：</Chinesesimp>
+    <Spanish>Desechos señuelo:</Spanish>
+    <French>Débris leurres :</French>
+    <Portuguese>Entulho de engodo:</Portuguese>
+    <Russian>Ложный мусор:</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_IED_CLUTTER_DECOYS_COMMENT">
+    <English>Also puts clutter in places where there is no IED, along the roads and by the houses of each IED area, so a pile of rubbish no longer gives an IED away. Choose how many such places each area gets. They appear and go with the area's IEDs as players come and leave, with at most 150 pieces on the map at once. Default None.</English>
+    <Chinese>在沒有 IED 的地方也放置雜物，位於每個 IED 區域的道路旁與房屋邊，讓一堆垃圾不再暴露 IED 的位置。選擇每個區域有多少處。它們會隨玩家到來與離開，與該區域的 IED 一同出現和消失，地圖上同時最多 150 件。預設為無。</Chinese>
+    <Chinesesimp>在没有 IED 的地方也放置杂物，位于每个 IED 区域的道路旁与房屋边，让一堆垃圾不再暴露 IED 的位置。选择每个区域有多少处。它们会随玩家到来与离开，与该区域的 IED 一同出现和消失，地图上同时最多 150 件。默认为无。</Chinesesimp>
+    <Spanish>Pone desechos también en sitios donde no hay ningún IED, junto a las carreteras y las casas de cada zona de IED, para que un montón de basura ya no delate un IED. Elige cuántos de esos sitios tiene cada zona. Aparecen y desaparecen con los IED de la zona cuando los jugadores llegan y se van, con un máximo de 150 piezas a la vez en el mapa. Por defecto, ninguno.</Spanish>
+    <French>Place aussi des débris là où il n'y a pas d'IED, le long des routes et près des maisons de chaque zone d'IED, pour qu'un tas d'ordures ne trahisse plus un IED. Choisissez combien d'endroits de ce type compte chaque zone. Ils apparaissent et disparaissent avec les IED de la zone quand les joueurs arrivent et repartent, avec au plus 150 objets à la fois sur la carte. Aucun par défaut.</French>
+    <Portuguese>Coloca entulho também em lugares sem IED, ao longo das estradas e junto às casas de cada área de IED, para que um monte de lixo deixe de denunciar um IED. Escolha quantos desses lugares cada área recebe. Aparecem e somem com os IEDs da área quando os jogadores chegam e saem, com no máximo 150 peças no mapa ao mesmo tempo. Padrão: nenhum.</Portuguese>
+    <Russian>Размещает мусор и там, где СВУ нет: вдоль дорог и у домов каждой зоны СВУ, чтобы куча хлама больше не выдавала СВУ. Выберите, сколько таких мест будет в каждой зоне. Они появляются и исчезают вместе с СВУ зоны, когда игроки приходят и уходят; одновременно на карте не больше 150 предметов. По умолчанию нет.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_IED_CLUTTER_COVER">
+    <English>Clutter On Top Of IEDs:</English>
+    <Chinese>IED 上方覆蓋雜物：</Chinese>
+    <Chinesesimp>IED 上方覆盖杂物：</Chinesesimp>
+    <Spanish>Desechos encima de los IED:</Spanish>
+    <French>Débris sur les IED :</French>
+    <Portuguese>Entulho em cima dos IEDs:</Portuguese>
+    <Russian>Мусор поверх СВУ:</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_IED_CLUTTER_COVER_COMMENT">
+    <English>Yes puts a piece of clutter on top of each IED as well as around it, so the IED is harder to see. It can still be detected and disarmed as usual, and the clutter comes off when the IED is disarmed or goes off. Only clutter classes of a suitable size are used. Default No.</English>
+    <Chinese>選「是」會在每個 IED 的上方也放一件雜物，而不只是周圍，讓 IED 更難被看見。仍可照常偵測與拆除，IED 被拆除或引爆時雜物會消失。只使用大小合適的雜物類別。預設為否。</Chinese>
+    <Chinesesimp>选“是”会在每个 IED 的上方也放一件杂物，而不只是周围，让 IED 更难被看见。仍可照常探测与拆除，IED 被拆除或引爆时杂物会消失。只使用大小合适的杂物类别。默认为否。</Chinesesimp>
+    <Spanish>Sí pone también una pieza de desechos encima de cada IED, además de alrededor, para que cueste más verlo. Se puede detectar y desactivar como siempre, y la pieza desaparece cuando el IED se desactiva o explota. Solo se usan clases de desechos del tamaño adecuado. Por defecto, No.</Spanish>
+    <French>Oui place aussi un débris sur chaque IED, en plus de ceux autour, pour le rendre plus difficile à voir. Il peut toujours être détecté et désamorcé comme d'habitude, et le débris disparaît quand l'IED est désamorcé ou explose. Seules les classes de débris de taille adaptée sont utilisées. Non par défaut.</French>
+    <Portuguese>Sim coloca também uma peça de entulho em cima de cada IED, além das que ficam em volta, para que seja mais difícil vê-lo. Ele ainda pode ser detectado e desarmado como sempre, e a peça some quando o IED é desarmado ou explode. Só são usadas classes de entulho de tamanho adequado. Padrão: Não.</Portuguese>
+    <Russian>«Да» кладёт предмет мусора и поверх каждого СВУ, а не только вокруг, чтобы его было труднее заметить. Обнаружить и обезвредить СВУ можно как обычно, а мусор исчезает, когда СВУ обезврежено или взорвалось. Используются только классы мусора подходящего размера. По умолчанию «Нет».</Russian>
+</Key>
 <Key ID="STR_ALIVE_IED_CLUTTER_CLASSES">
     <English>Clutter Object Classes:</English>
     <Chinese>雜物物件類別：</Chinese>
