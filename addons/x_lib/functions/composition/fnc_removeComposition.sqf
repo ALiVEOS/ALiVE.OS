@@ -23,6 +23,7 @@ See Also:
 
 Author:
 Highhead
+Jman
 ---------------------------------------------------------------------------- */
 
 params ["_position","_radius"];
@@ -40,11 +41,21 @@ private _indexes = [];
     if (_compositionPosition distance _position < _radius) then {
         _indexes pushBack _foreachIndex;
 
-        private _dataHandler = _compositionPosition nearestObject "ALIVE_DemoCharge_Remote_Ammo";
+        // The composition's own handler is the charge that carries its object list. The nearest charge of any kind
+        // was taken, and an insurgent roadblock's "disable" action keeps a second hidden charge on the same spot:
+        // when that one was the nearer, the list came back empty, nothing was deleted and the roadblock stayed
+        // standing after the "disabled" message (#1275). An IED's charge close by could be picked the same way
+        private _handlers = (nearestObjects [_compositionPosition, ["ALIVE_DemoCharge_Remote_Ammo"], 5]) select {
+            (_x getVariable [QGVAR(COMPOSITION_OBJECTS),[]]) isNotEqualTo []
+        };
+        private _dataHandler = _handlers param [0, objNull];
         private _objects = _dataHandler getvariable [QGVAR(COMPOSITION_OBJECTS),[]];
 
+        ["ALiVE Remove Composition - at %1: %2 object(s) removed%3", mapGridPosition _compositionPosition, {!isNull _x} count _objects,
+            ["", "; no object list was found for it within 5 m"] select (isNull _dataHandler)] call ALiVE_fnc_dump;
+
         {deleteVehicle _x} foreach _objects;
-        deleteVehicle _dataHandler;
+        if (!isNull _dataHandler) then {deleteVehicle _dataHandler};
     };
 } foreach _positions;
 
