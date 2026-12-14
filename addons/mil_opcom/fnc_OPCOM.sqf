@@ -3665,7 +3665,7 @@ switch (_operation) do {
                     _fieldIndex = _fieldNames find "section";
                     private _sectionSize = if (_fieldIndex < 0) then { 0 } else { count (_values select _fieldIndex) };
                     if (_objectiveState == "idle" && {_sectionSize == 0}) then { _emptyIdleCountBySide set [_commanderSide, (_emptyIdleCountBySide getOrDefault [_commanderSide, 0]) + 1] };
-                    (_claimsByLocation getOrDefault [_locationKey, [], true]) pushBack [_commanderSide, _sectionSize];
+                    (_claimsByLocation getOrDefault [_locationKey, [], true]) pushBack [_commanderSide, _sectionSize, _objectiveState in ["defend", "defending"]];
                 };
                 _sampledStates pushBack [_x, _objectiveState];
                 if !(_locationKey in _objectiveByLocation) then {
@@ -3700,6 +3700,14 @@ switch (_operation) do {
                 // each double-held objective logged with each side's troops there (AS 11 Dec, to confirm the rule)
                 private _nearestPlace = nearestLocation [[_objectivePoint select 0, _objectivePoint select 1], ""];
                 _contestedObjectiveLog pushBack format ["%1 (%2) %3 -> %4", mapGridPosition [_objectivePoint select 0, _objectivePoint select 1], if (isNull _nearestPlace) then { "" } else { text _nearestPlace }, _locationClaims apply { [_x select 0, _x select 1] }, ["contested", _occupiedSides param [0, ""]] select (count _occupiedSides == 1)];
+                // troops from neither: a side defending it has it over a side only keeping it in reserve or idle (Jman 14
+                // Dec: on Takistan the objective beside the BLUFOR main base, defended by BLUFOR and listed in reserve by
+                // the enemy with nobody from either on it, counted for no one, and the base lay in enemy ground). Two sides
+                // both defending it, or neither, leave it contested as before
+                if (_occupiedSides isEqualTo []) then {
+                    private _defendingSides = []; { if (_x param [2, false] && {!((_x select 0) in _defendingSides)}) then { _defendingSides pushBack (_x select 0) } } forEach _locationClaims;
+                    if (count _defendingSides == 1) then { _occupiedSides = _defendingSides };
+                };
                 if (count _occupiedSides == 1) then { _objectivePoint set [2, _occupiedSides select 0] } else {
                     // contested: every side that claims it pulls the same at its own spot, so the front runs through or
                     // right beside it (AS 11 Dec); no side's held ground, no pin
