@@ -67,6 +67,32 @@ PREPMAIN(ZEUSinit);
     if (_reset) then {
         _unit setUnitLoadout ([_saved, typeOf _unit] select (_saved isEqualTo []));
     };
+    // The reset does not always come before this event: a man who arrives dressed and loses his uniform a moment
+    // later was never looked at again, and stayed in his helmet and vest with no uniform (#1274, a custom faction's
+    // men on two headless clients). He is looked at again 2 and 8 seconds on, and if the uniform in his snapshot
+    // has gone, the snapshot goes back on; a uniform that kit will not take is put on directly, with what it held
+    private _want = (_saved param [3, []]) param [0, ""];
+    if (_want != "") then {
+        {
+            [{
+                params ["_unit", "_saved", "_want", "_after"];
+                if (isNull _unit || {!alive _unit} || {!local _unit} || {uniform _unit != ""}) exitWith {};
+                _unit setUnitLoadout _saved;
+                private _forced = uniform _unit == "";
+                if (_forced) then {
+                    _unit forceAddUniform _want;
+                    {
+                        // items and magazines by class and count; a weapon kept in the uniform is left out
+                        if (_x isEqualType [] && {(_x param [0, 0]) isEqualType ""} && {(_x param [1, 0]) isEqualType 0}) then {
+                            for "_i" from 1 to (_x select 1) do { _unit addItemToUniform (_x select 0) };
+                        };
+                    } forEach ((_saved select 3) param [1, []]);
+                };
+                ["ALiVE headless handover - %1 (%2) had lost its uniform %3 s after the move; %4 put back%5: now wearing %6", _unit, typeOf _unit, _after, _want,
+                    ["", " directly"] select _forced, uniform _unit] call ALiVE_fnc_dump;
+            }, [_unit, _saved, _want, _x], _x] call CBA_fnc_waitAndExecute;
+        } forEach [2, 8];
+    };
 }, true] call CBA_fnc_addClassEventHandler;
 
 // Integrate: a group LAMBS runs for ALiVE is taken on by the machine it moves to (a headless client).
