@@ -5,16 +5,16 @@ SCRIPT(marker);
 Function: ALIVE_fnc_marker
 Description:
 Allows users to mark the map with advanced markers that are persisted, with or without a SPOTREP.
-Press CTRL and Left Mouse button to add a marker. Press CTRL and Right Mouse button to delete a marker.
-Press CTRL and left mouse button on an existing marker to edit it.
+Press CTRL+ALT and Left Mouse button to add a marker. Press CTRL+ALT and Right Mouse button to delete a marker.
+Press CTRL+ALT and left mouse button on an existing marker to edit it.
 
 Users may also draw lines, rectangles, arrows, ellipses. By default drawing on the map is broadcast to all players on your side.
 Press the [ button to cycle through drawing modes. Press the END button to exit drawing mode.
 Press the up arrow to increase the width of a line or angle of a box/ellipse, press the down arrow to decrease the width of the line or angle of box/ellipse.
 Press the left arrow to change color. Press the right arrow to change fill (if appropriate).
-Press CTRL and the left mouse button to start drawing, press CTRL and the left mouse button again to stop drawing.
+Press CTRL+ALT and the left mouse button to start drawing, press CTRL+ALT and the left mouse button again to stop drawing.
 
-CTRL and mouse buttons to edit or delete markers drawn.
+CTRL+ALT and mouse buttons to edit or delete markers drawn.
 
 Arrows are not persisted (use an arrow icon marker to persist).
 
@@ -43,13 +43,13 @@ destroyGlobal - destroys the game logic globally
 
 onMarker - checks to see if a marker exists at a specified position
 isAuthorized - checks to see if a player may add, edit or delete a marker
-getMarker - returns extended marker information
+getMarker - returns the stored marker hash or [] if unavailable
 loadMarkers - loads markers from the database
 saveMarkers - saves markers to the database
 restoreMarkers - restores the markers loaded to the map
 openDialog - opens the advanced marker user interface
 addMarker - adds a marker to the store
-removeMarker - removes a marker from the store
+removeMarker - removes a marker and returns the store, or false if the marker is unavailable
 createMarker - creates a marker on the client machine
 updateMarker - updates a marker
 deleteMarker - deletes a marker
@@ -380,7 +380,7 @@ switch (_operation) do {
 
         case "mouseButton": { // Runs locally on client
 
-            private ["_player","_shift","_alt","_ctr","_ok","_control","_xPos","_yPos","_toggle"];
+            private ["_player","_shift","_alt","_ctr","_ok","_control","_button","_display","_xPos","_yPos","_toggle"];
             _player = player;
             _params = _args select 1;
             _control = _params select 0;
@@ -393,26 +393,25 @@ switch (_operation) do {
 
             _toggle = [_logic, "drawToggle"] call MAINCLASS;
 
-            // Check to see if CTRL is held down
-            if (_ctr && !_shift && _alt) then {
+            // Ignore other mouse buttons so only Ctrl+Alt+right-click can delete.
+            if (_ctr && !_shift && _alt && {_button in [0,1]}) then {
                 private ["_side","_xy","_pos","_check"];
                 _xy = [_params select 2, _params select 3];
 
                 _pos = _control ctrlMapScreenToWorld _xy;
-                uiNamespace setVariable [QGVAR(pos), _pos];
 
                 // Check to see if Marker exists at location, if so change the mode
                 _check = [_logic, "onMarker", [_pos]] call ALIVE_fnc_marker;
 
                 if (_button == 0) then {
-                    uiNamespace setVariable [QGVAR(edit), _check];
-
                     if ([_logic, "isAuthorized", [_check]] call ALIVE_fnc_marker) then {
 
                         if (_toggle == NO_DRAW || typeName _check != "BOOL") then {
                             // Open Dialog
                             _display = ctrlParent _control;
                             if (str _display == "Display #12") then {
+                                uiNamespace setVariable [QGVAR(pos), _pos];
+                                uiNamespace setVariable [QGVAR(edit), _check];
                                 _ok = createDialog "RscDisplayALiVEAdvancedMarker";
                                 if !(_ok) then {
                                     ["Could not open Marker Dialog!"] call ALiVE_fnc_dump;
@@ -916,6 +915,7 @@ switch (_operation) do {
 
             _pos = _args select 0;
             _result = false;
+            if (isNil QGVAR(STORE)) exitWith {};
 
             // Find nearest marker
             _markerName = "";
@@ -929,6 +929,7 @@ switch (_operation) do {
             } foreach (GVAR(STORE) select 1);
 
             LOG(_markerName);
+            if (_markerName == "") exitWith {};
 
             // See if position is inside nearest marker
             if (markerShape _markerName != "ICON") then {
@@ -942,6 +943,14 @@ switch (_operation) do {
                 };
             };
 
+        };
+
+        case "getMarker": {
+            // The store can change between the map click, dialog initialisation and OK.
+            _result = [];
+            if (isNil QGVAR(STORE)) exitWith {};
+            private _info = [GVAR(STORE), _args select 0] call ALIVE_fnc_hashGet;
+            if (!isNil "_info" && {[_info] call ALIVE_fnc_isHash}) then { _result = _info };
         };
 
         case "loadMarkers": {
@@ -1209,7 +1218,9 @@ switch (_operation) do {
             private ["_markerName","_markerHash","_marker"];
             _markerName = _args select 0;
 
-            _markerHash = [GVAR(STORE),_markerName] call ALIVE_fnc_hashGet;
+            _result = false;
+            _markerHash = [_logic, "getMarker", [_markerName]] call ALIVE_fnc_marker;
+            if (_markerHash isEqualTo []) exitWith {};
 
             // Remove spotrep if necessary
             if ([_markerHash, QGVAR(hasspotrep), false] call ALIVE_fnc_hashGet) then {
@@ -1217,8 +1228,6 @@ switch (_operation) do {
                _spotrep = [_markerHash, QGVAR(spotrep)] call ALIVE_fnc_hashGet;
                 [MOD(sys_spotrep), "removespotrep",[_spotrep]] call ALIVE_fnc_spotrep;
             };
-
-            _result = false;
 
             // Delete Marker
             switch ([_markerHash, QGVAR(locality), "SIDE"] call ALIVE_fnc_hashGet) do {

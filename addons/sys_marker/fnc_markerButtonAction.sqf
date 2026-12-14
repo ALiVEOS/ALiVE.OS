@@ -27,34 +27,28 @@ nil
 private ["_params","_display","_controls","_shape","_xm","_y","_h","_w","_idc","_index","_ctrl","_pos","_check","_markerName","_markersHash"];
 
 _display = findDisplay 80001;
+if (isNull _display) exitWith {};
 
-_check = uiNamespace getVariable [QGVAR(edit), false];
+_check = _display getVariable QGVAR(edit);
+
+// removeMarker also removes the linked SPOTREP. If the marker went away while
+// the dialog was open, cancel the edit before creating a replacement.
+if (_check isEqualType "" && {
+    markerShape _check == "" || {
+        ([MOD(sys_marker), "removeMarker", [_check]] call ALiVE_fnc_marker) isEqualTo false
+    }
+}) exitWith {
+    _display closeDisplay 2;
+};
 
 _markerName = "MKR" + str(random time + 1);
 _markersHash = [] call ALIVE_fnc_hashCreate;
-
-// If editing a marker, delete the old one and create a new one.
-if (typeName _check != "BOOL") then {
-
-    private "_tempHash";
-
-    _tempHash = [GVAR(STORE), _check] call ALIVE_fnc_hashGet;
-
-    if ([_tempHash, QGVAR(hasspotrep), false] call ALIVE_fnc_hashGet) then {
-        private "_spotrep";
-        _spotrep = [_tempHash, QGVAR(spotrep)] call ALIVE_fnc_hashGet;
-        [MOD(sys_spotrep), "removespotrep", [_spotrep]] call ALiVE_fnc_spotrep;
-    };
-
-    [MOD(sys_marker), "removeMarker", [_check]] call ALiVE_fnc_marker;
-
-};
 
 // Get all the marker info
 
 _colorIndex = lbCurSel COLOR_LIST;
 _color = lbData [COLOR_LIST, _colorIndex];
-_pos = uiNamespace getVariable [QGVAR(pos),[0,0,0]];
+_pos = _display getVariable QGVAR(pos);
 _size = [parseNumber(ctrlText SIZEA_VALUE), parseNumber(ctrlText SIZEB_VALUE)];
 _dir = parseNumber(ctrlText ANGLE_VALUE);
 _text = [ctrlText LABEL_VALUE,"\","-"] call CBA_fnc_replace;
