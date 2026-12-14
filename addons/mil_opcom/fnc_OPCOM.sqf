@@ -10600,7 +10600,7 @@ switch (_operation) do {
         {
             [_x,"startPaused",false] call ALiVE_fnc_HashSet;
             [_x] spawn { params ["_h"]; [_h,"pause",false] call ALiVE_fnc_OPCOM };
-            [_x, "opRadio", [format ["All units, commence operations. Go order issued by %1.", _by], "All units, commence operations."] select (_by == "")] call ALiVE_fnc_OPCOM;
+            [_x, "opRadio", "All units, commence operations."] call ALiVE_fnc_OPCOM;
         } forEach _held;
         if !(isNil "ALiVE_OPCOM_heldATO") then {
             ALiVE_OPCOM_heldATO = nil;
