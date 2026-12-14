@@ -108,6 +108,7 @@ class CfgVehicles {
                         };
                         // how long before another is sent, and how far that wait reaches (bomberDispatch)
                         class Bomber_Dispatch_Wait : Edit { property = "ALiVE_mil_ied_Bomber_Dispatch_Wait"; displayName = "$STR_ALIVE_IED_BOMBER_DISPATCH_WAIT"; tooltip = "$STR_ALIVE_IED_BOMBER_DISPATCH_WAIT_COMMENT"; defaultValue = """10"""; };
+                        class Bomber_Dispatch_Spread : Edit { property = "ALiVE_mil_ied_Bomber_Dispatch_Spread"; displayName = "$STR_ALIVE_IED_BOMBER_DISPATCH_SPREAD"; tooltip = "$STR_ALIVE_IED_BOMBER_DISPATCH_SPREAD_COMMENT"; defaultValue = """0"""; };
                         class Bomber_Dispatch_Share : Edit { property = "ALiVE_mil_ied_Bomber_Dispatch_Share"; displayName = "$STR_ALIVE_IED_BOMBER_DISPATCH_SHARE"; tooltip = "$STR_ALIVE_IED_BOMBER_DISPATCH_SHARE_COMMENT"; defaultValue = """150"""; };
                         // ---- FPV Drones (bomberDispatch, createFPVDrone) ---------------------
                         class HDR_DRONE : ALiVE_ModuleSubTitle { property = "ALiVE_mil_ied_HDR_DRONE"; displayName = "FPV DRONES"; };

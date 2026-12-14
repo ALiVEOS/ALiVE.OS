@@ -321,7 +321,7 @@ switch(_operation) do {
                     if (_rearmCleared isEqualType "") then { _rearmCleared = parseNumber _rearmCleared };
                     if (!(_rearmCleared isEqualType 0) || {_rearmCleared < 0}) then { _rearmCleared = 0 };
                     ADDON setVariable ["IED_Rearm_Cleared", _rearmCleared];
-                    // Bomber Wait (minutes), Bomber Wait Shared Within and Car Bomb Start Distance (metres);
+                    // Bomber Wait (minutes) and its Random Spread (percent), Bomber Wait Shared Within and Car Bomb Start Distance (metres);
                     // read by bomberDispatch and createDrivenVBIED. Blank or below zero keeps the default.
                     {
                         _x params ["_name", "_default"];
@@ -329,7 +329,7 @@ switch(_operation) do {
                         if (_v isEqualType "") then { _v = if ((trim _v) == "") then { _default } else { parseNumber _v } };
                         if (!(_v isEqualType 0) || {_v < 0}) then { _v = _default };
                         ADDON setVariable [_name, _v];
-                    } forEach [["Bomber_Dispatch_Wait", 10], ["Bomber_Dispatch_Share", 150], ["VB_Min_Distance", 300],
+                    } forEach [["Bomber_Dispatch_Wait", 10], ["Bomber_Dispatch_Spread", 0], ["Bomber_Dispatch_Share", 150], ["VB_Min_Distance", 300],
                         ["Drone_Max", 2], ["Drone_Wait", 10], ["Drone_Range", 2000], ["Drone_Battery", 10], ["Drone_Roam", 0], ["Drone_Dropper", 0]];
                     // FPV drone Warhead (SMALL, MEDIUM or LARGE), Jammers Stop Drones, Chance To Explode When Downed and Drone Class;
                     // read by bomberDispatch and createFPVDrone
@@ -1492,7 +1492,11 @@ switch(_operation) do {
                                             _player setVariable ["ALiVE_IED_dispatchBomber", _bomber];
                                             // Bomber Wait, shared with the players around him (Bomber Wait Shared
                                             // Within), so a group draws one bomber rather than one each; no drone for 3 minutes
-                                            private _until = time + 60 * (ADDON getVariable ["Bomber_Dispatch_Wait", 10]);
+                                            // Bomber Wait Random Spread (#1285): each wait is picked afresh, up to that many
+                                            // percent shorter or longer; 0 is the wait as it is set
+                                            private _spread = ((ADDON getVariable ["Bomber_Dispatch_Spread", 0]) min 100) / 100;
+                                            private _wait = 60 * (ADDON getVariable ["Bomber_Dispatch_Wait", 10]) * (1 - _spread + random (2 * _spread));
+                                            private _until = time + _wait;
                                             private _share = ADDON getVariable ["Bomber_Dispatch_Share", 150];
                                             {
                                                 if (_x == _player || {(_x distance _veh) < _share}) then {
@@ -1501,7 +1505,7 @@ switch(_operation) do {
                                                 };
                                             } forEach _players;
                                             if (_debug) then {
-                                                ["ALIVE-%1 Suicide Bomber: insurgents near %2 who spotted %3 sent a bomber", time, mapGridPosition _from, name _player] call ALiVE_fnc_dump;
+                                                ["ALIVE-%1 Suicide Bomber: insurgents near %2 who spotted %3 sent a bomber, none after this one for %4 s", time, mapGridPosition _from, name _player, round _wait] call ALiVE_fnc_dump;
                                             };
                                         };
                                     };
