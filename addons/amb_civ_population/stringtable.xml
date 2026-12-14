@@ -788,6 +788,26 @@
     <Russian>Отключает окружающие звуки по зданиям, проигрываемые из гражданских зданий (радио, ТВ, призывы к молитве и т. п.). Включите, если встроенный пул звуков не соответствует локации миссии (напр. греческое радио на ближневосточной карте) или если хотите полный контроль звука через другие моды. Не влияет на шум толпы, крики паники и реплики AdvCiv.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_CIV_POP_DISABLE_CRIES">
+    <English>Disable Civilian Cries:</English>
+    <Chinese>停用平民哭喊聲：</Chinese>
+    <Chinesesimp>禁用平民哭喊声：</Chinesesimp>
+    <Spanish>Desactivar gritos y llantos de civiles:</Spanish>
+    <French>Désactiver les cris et pleurs des civils :</French>
+    <Portuguese>Desativar gritos e choro de civis:</Portuguese>
+    <Russian>Отключить крики и плач гражданских:</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_CIV_POP_DISABLE_CRIES_COMMENT">
+    <English>Stops civilians screaming when shots are fired near them, and stops them crying when they are hurt or hiding. They still panic, run and hide. Does not affect crowd noise or the sounds from buildings.</English>
+    <Chinese>開啟後，平民在附近有人開槍時不會尖叫，受傷或躲藏時也不會哭泣。他們仍會驚慌、逃跑和躲藏。不影響人群聲響或建築物音效。</Chinese>
+    <Chinesesimp>开启后，平民在附近有人开枪时不会尖叫，受伤或躲藏时也不会哭泣。他们仍会惊慌、逃跑和躲藏。不影响人群声响或建筑物音效。</Chinesesimp>
+    <Spanish>Los civiles dejan de gritar cuando se dispara cerca de ellos y de llorar cuando están heridos o escondidos. Siguen entrando en pánico, huyendo y escondiéndose. No afecta al ruido de la multitud ni a los sonidos de los edificios.</Spanish>
+    <French>Les civils ne crient plus quand on tire près d'eux et ne pleurent plus quand ils sont blessés ou cachés. Ils paniquent, fuient et se cachent toujours. N'affecte pas le bruit de la foule ni les sons des bâtiments.</French>
+    <Portuguese>Os civis deixam de gritar quando há disparos perto deles e de chorar quando estão feridos ou escondidos. Continuam a entrar em pânico, a fugir e a esconder-se. Não afeta o ruído da multidão nem os sons dos edifícios.</Portuguese>
+    <Russian>Гражданские не кричат, когда рядом стреляют, и не плачут, когда ранены или прячутся. Они по-прежнему паникуют, убегают и прячутся. Не влияет на шум толпы и звуки из зданий.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_HOSTILITY_CHANCE">
     <English>Humanitarian Hostility Decrease (%):</English>
 

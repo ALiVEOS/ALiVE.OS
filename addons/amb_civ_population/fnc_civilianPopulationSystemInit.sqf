@@ -202,6 +202,12 @@ if(isServer) then {
     private _disableAmbientSounds = (_logic getVariable ["disableAmbientSounds", "false"]) isEqualTo "true";
     missionNamespace setVariable ["ALiVE_CivPop_AmbientSoundsDisabled", _disableAmbientSounds, true];
 
+    // Disable Civilian Cries (#1284): no frightened cries near gunfire and no crying when hurt or hiding.
+    // Public, as the gunfire handler runs on whichever machine the civilian is on
+    private _disableCries = (toLower format ["%1", _logic getVariable ["disableCivCries", "false"]]) isEqualTo "true";
+    missionNamespace setVariable ["ALiVE_CivPop_CriesDisabled", _disableCries, true];
+    if (_disableCries) then { ["ALiVE Civilian Population - civilian cries are off"] call ALIVE_fnc_dump };
+
     // Ambient Sound Volume (#638): how loud the town sounds are, 1 as before, up to 5. At 1 they
     // play exactly as they always have; louder ones go through playSound3D, played on each machine
     // alone (its local flag) since every client already runs its own copy of each sound.
@@ -456,14 +462,11 @@ if(isServer) then {
     ALiVE_advciv_voiceLines_panic  = [];
     publicVariable "ALiVE_advciv_voiceLines_panic";
 
-    ALiVE_advciv_voiceLines_hit    = [
-        "ALiVE_advciv_crying"
-    ];
+    // and none at all with Disable Civilian Cries on (#1284)
+    ALiVE_advciv_voiceLines_hit    = [["ALiVE_advciv_crying"], []] select _disableCries;
     publicVariable "ALiVE_advciv_voiceLines_hit";
 
-    ALiVE_advciv_voiceLines_hiding = [
-        "ALiVE_advciv_crying"
-    ];
+    ALiVE_advciv_voiceLines_hiding = [["ALiVE_advciv_crying"], []] select _disableCries;
     publicVariable "ALiVE_advciv_voiceLines_hiding";
 
     ["ALiVE Advanced Civilians - Module parameters loaded. Enabled: %1", _advciv_enabled] call ALIVE_fnc_dump;

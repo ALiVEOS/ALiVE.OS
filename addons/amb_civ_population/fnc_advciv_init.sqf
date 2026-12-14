@@ -37,13 +37,10 @@ if (isNil "ALiVE_advciv_enabled" || {!ALiVE_advciv_enabled}) exitWith {
 // recorded lines are added, and the places that play these skip an empty list
 ALiVE_advciv_voiceLines_panic = [];
 
-ALiVE_advciv_voiceLines_hit = [
-    "ALiVE_advciv_crying"
-];
-
-ALiVE_advciv_voiceLines_hiding = [
-    "ALiVE_advciv_crying"
-];
+// none with Disable Civilian Cries on (#1284)
+private _criesOff = missionNamespace getVariable ["ALiVE_CivPop_CriesDisabled", false];
+ALiVE_advciv_voiceLines_hit = [["ALiVE_advciv_crying"], []] select _criesOff;
+ALiVE_advciv_voiceLines_hiding = [["ALiVE_advciv_crying"], []] select _criesOff;
 
 // Near shots wear off in the once-a-second handler XEH_postInit adds after calling this. A second
 // one here took 0.1 more every 30 frames, looping over every unit in the mission to do it, so how

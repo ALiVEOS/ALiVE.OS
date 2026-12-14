@@ -65,8 +65,8 @@ if (random 1 > 0.4 && !(_unit getVariable ["ALiVE_Crowd_Fleeing", false]) && ali
 	if (!(_unit getVariable ["ALiVE_Crowd_Fleeing", false]) && alive _unit) then {[_unit, ""] call ALIVE_fnc_switchMove;};
 };
 
-// Play panic noise
-if (random 1 > 0.85 && !(_unit getVariable ["ALiVE_Crowd_Fleeing", false])) then {
+// Play panic noise, unless Disable Civilian Cries is on (#1284)
+if (random 1 > 0.85 && !(_unit getVariable ["ALiVE_Crowd_Fleeing", false]) && {!(missionNamespace getVariable ["ALiVE_CivPop_CriesDisabled", false])}) then {
 	private _panicNoise = selectRandom ALiVE_CivPop_PanicNoises;
 	if (isMultiplayer) then {
 		[_unit, _panicNoise] remoteExec ["say3D"];

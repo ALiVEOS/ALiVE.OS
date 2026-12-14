@@ -58,8 +58,8 @@ if (_distance < 50) then {
 		}, [_unit], 90] call CBA_fnc_waitAndExecute;
 	};
 
-	// Play panic noise
-	if (random 1 > 0.3) then {
+	// Play panic noise, unless Disable Civilian Cries is on (#1284)
+	if (random 1 > 0.3 && {!(missionNamespace getVariable ["ALiVE_CivPop_CriesDisabled", false])}) then {
 		private _panicNoise = selectRandom ALiVE_CivPop_PanicNoises;
 		if (isMultiplayer) then {
 			[_unit, _panicNoise] remoteExec ["say3D"];
