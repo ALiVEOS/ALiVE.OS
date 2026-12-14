@@ -1386,8 +1386,8 @@ switch(_operation) do {
             "ALiVE_c2istar_airLoss" addPublicVariableEventHandler { (_this select 1) call ALiVE_c2istar_fnc_showAirLoss };
         };
 
-        // Front Line Map (Jman, 11 Dec): each Frontline commander's front line (ALiVE_frontLines, sent by the server
-        // once a minute when it changes) drawn on the player's own map in the side's colour. "side" shows a player
+        // The server sends one sequence per coherent change. Draw immediately after reconstruction.
+        // In "side" mode a player sees
         // the lines of their own and friendly sides, "all" every side's, "off" none. A logged-in admin sees every
         // side's unless it is off. "tablet" (#1270): nothing on the main map or any other map; the whole front is
         // drawn on the Commander's tablet maps only (sup_command attaches the handler below), with the "side" rule
@@ -1446,12 +1446,401 @@ switch(_operation) do {
             };
         };
         if (hasInterface && {ALiVE_c2istar_frontShow != "off"}) then {
-            ALiVE_c2istar_fnc_drawFront = {
+            ALiVE_c2istar_fnc_decodeFront = {
+                // Called only by the scheduled worker. The queue head stays in place until fully decoded.
+                params ["_baseSequence", "_targetSequence", "_sourceRevision", "_payload"];
+                private _previous = ALiVE_c2istar_frontPublication;
+                private _replaceRange = {
+                    params ["_before", "_patch"];
+                    if (_patch isEqualTo []) exitWith { _before };
+                    _patch params ["_start", "_removeCount", "_insert"];
+                    // A complete replacement already is the immutable target vector.
+                    if (_start == 0 && {_removeCount == count _before}) exitWith { _insert };
+                    private _tail = _start + _removeCount;
+                    private _reconstructed = [];
+                    {
+                        _x params ["_source", "_first", "_end"];
+                        for "_offset" from _first to (_end - 1) step 192 do {
+                            _reconstructed append (_source select [_offset, 192 min (_end - _offset)]);
+                            call _checkpoint;
+                        };
+                    } forEach [[_before, 0, _start], [_insert, 0, count _insert], [_before, _tail, count _before]];
+                    _reconstructed
+                };
+                private _next = if (_baseSequence == 0) then {
+                    [_targetSequence, _sourceRevision, _payload select 0, _payload select 1]
+                } else {
+                    _payload params ["_timestamp", "_cellSize", "_runs", "_attacks", "_edgePatch", "_rows"];
+                    private _territory = _previous select 2;
+                    private _oldEdges = _territory select 4;
+                    private _edges = _oldEdges;
+                    if (_edgePatch isNotEqualTo []) then {
+                        _edges = [];
+                        {
+                            _x params ["_side", "_patch"];
+                            private _index = _oldEdges findIf { (_x select 0) == _side };
+                            private _coordinates = if (_index < 0) then { [] } else { _oldEdges select _index select 1 };
+                            _edges pushBack [_side, [_coordinates, _patch] call _replaceRange];
+                        } forEach (_edgePatch select 0);
+                    };
+                    [_targetSequence, _sourceRevision, [
+                        _timestamp, _cellSize, [_territory select 2, _runs] call _replaceRange,
+                        [_territory select 3, _attacks] call _replaceRange, _edges
+                    ], [_previous select 3, _rows] call _replaceRange]
+                };
+                isNil {
+                    if (_workEpoch == ALiVE_c2istar_frontEpoch) then {
+                        ALiVE_c2istar_frontPublication = _next;
+                        ALiVE_c2istar_frontInbox deleteAt 0;
+                        ALiVE_c2istar_frontRequested = true;
+                    };
+                    true
+                };
+            };
+
+            ALiVE_c2istar_fnc_prepareFrontBand = {
+                params ["_w", "_draw", "_nextGrid", "_frontStyle"];
+                private _band = [_w, _draw, []];
+                private _twoSided = (_frontStyle param [19, "single"]) == "twosided";
+                _nextGrid params ["_gCell", "_gW", "_gOwn"];
+                private _gSides = if (_twoSided) then { private _v = values _gOwn; _v arrayIntersect _v } else { [] };
+                private _fnc_ownAt = {
+                    params ["_px", "_py"];
+                    if (_gCell <= 0) exitWith { "" };
+                    _gOwn getOrDefault [(floor (_py / _gCell - 0.5)) * _gW + floor (_px / _gCell - 0.5), ""]
+                };
+                {
+                    if (_forEachIndex mod 2 == 1) then { call _checkpoint };
+                    _x params ["_pts", "_rgba", ["_sdL", ""], ["_acrL", []]];
+                    if (count _acrL != count _pts) then { _acrL = [] };
+                    // points that bend the line by less than a quarter of the band's width are left out: the band
+                    // looks the same with about half the pieces (AS 11 Dec: the band was 45% of the triangles)
+                    if (count _pts > 2) then {
+                        // a closed loop (a pocket) keeps its roundness: there the tolerance is also at most half a
+                        // percent of the loop's length (AS 11 Dec: small pockets came out with 5 or 6 corners)
+                        private _tol = _w * 0.5;
+                        if ((_pts select 0) isEqualTo (_pts select (count _pts - 1))) then {
+                            private _per = 0; for "_i" from 0 to (count _pts - 2) do { if (_i mod 16 == 15) then { call _checkpoint }; _per = _per + ((_pts select _i) distance2D (_pts select (_i + 1))) };
+                            _tol = _tol min (_per * 0.005);
+                        };
+                        private _kept = [_pts select 0]; private _keptA = [_acrL param [0, ""]];
+                        for "_i" from 1 to (count _pts - 2) do {
+                            if (_i mod 4 == 0) then { call _checkpoint };
+                            private _a = _kept select (count _kept - 1); private _p = _pts select _i; private _b = _pts select (_i + 1);
+                            private _dx = (_b select 0) - (_a select 0); private _dy = (_b select 1) - (_a select 1);
+                            private _l = sqrt (_dx * _dx + _dy * _dy);
+                            private _off = if (_l < 0.001) then { 0 } else { abs (_dx * ((_a select 1) - (_p select 1)) - ((_a select 0) - (_p select 0)) * _dy) / _l };
+                            if (_off > _tol) then { _kept pushBack _p; _keptA pushBack (_acrL param [_i, ""]) };
+                        };
+                        _kept pushBack (_pts select (count _pts - 1)); _keptA pushBack (_acrL param [count _pts - 1, ""]);
+                        _pts = _kept;
+                        if (_acrL isNotEqualTo []) then { _acrL = _keptA };
+                    };
+                    private _c = count _pts;
+                    if (_c >= 2) then {
+                        private _lft = []; private _rgt = [];
+                        for "_i" from 0 to (_c - 1) do {
+                            if (_i mod 4 == 0) then { call _checkpoint };
+                            private _p = _pts select _i;
+                            private _a = _pts select ((_i - 1) max 0); private _b = _pts select ((_i + 1) min (_c - 1));
+                            private _dx = (_b select 0) - (_a select 0); private _dy = (_b select 1) - (_a select 1);
+                            private _len = sqrt (_dx * _dx + _dy * _dy) max 0.001;
+                            private _nx = -_dy / _len * _w; private _ny = _dx / _len * _w;
+                            _lft pushBack [(_p select 0) + _nx, (_p select 1) + _ny, 0];
+                            _rgt pushBack [(_p select 0) - _nx, (_p select 1) - _ny, 0];
+                        };
+                        // two-sided (Spyder, 11 Dec): the band split down the middle, the half on the line's own ground
+                        // in its colour and the half across in the colour of the side holding the ground there. Which
+                        // way is its own ground is found by looking a cell and a bit to each side of the line
+                        private _own = 1; private _across = [];
+                        if (_twoSided && {_acrL isNotEqualTo []}) then {
+                            // from the server: own ground on the left, the side across at each point
+                            { _across pushBack [_x, _sdL]; if (_forEachIndex mod 16 == 15) then { call _checkpoint } } forEach _acrL;
+                        };
+                        if (_twoSided && {_across isEqualTo []} && {_gCell > 0}) then {
+                            private _votes = 0;
+                            for "_i" from 0 to (_c - 1) do {
+                                if (_i mod 4 == 0) then { call _checkpoint };
+                                private _p = _pts select _i;
+                                private _ux = ((_lft select _i select 0) - (_p select 0)) / _w; private _uy = ((_lft select _i select 1) - (_p select 1)) / _w;
+                                // a cell and a bit out first; where that square is cut by the front or the coast (no
+                                // whole square there), two and three cells out (Camp Tempest on Stratis, 11 Dec)
+                                private _sa = ""; private _sb = "";
+                                {
+                                    private _d = _gCell * _x;
+                                    if (_sa == "") then { _sa = [(_p select 0) + _ux * _d, (_p select 1) + _uy * _d] call _fnc_ownAt };
+                                    if (_sb == "") then { _sb = [(_p select 0) - _ux * _d, (_p select 1) - _uy * _d] call _fnc_ownAt };
+                                } forEach [1.2, 2.2, 3.2];
+                                if (_sa == _sdL) then { _votes = _votes + 1 };
+                                if (_sb == _sdL) then { _votes = _votes - 1 };
+                                _across pushBack [_sb, _sa];
+                            };
+                            if (_votes < 0) then { _own = -1 };
+                        };
+                        private _mid = [];
+                    { _mid pushBack [_x select 0, _x select 1, 0]; if (_forEachIndex mod 16 == 15) then { call _checkpoint } } forEach _pts;
+                        // in pieces of 32 stretches, each with its bounds, so a frame draws only the pieces in view
+                        for "_i0" from 0 to (_c - 2) step 32 do {
+                            private _i1 = (_i0 + 31) min (_c - 2);
+                            private _bb = [1e9, 1e9, -1e9, -1e9];
+                            for "_i" from _i0 to (_i1 + 1) do {
+                                if (_i mod 4 == 0) then { call _checkpoint };
+                                { _bb = [(_bb select 0) min (_x select 0), (_bb select 1) min (_x select 1), (_bb select 2) max (_x select 0), (_bb select 3) max (_x select 1)] } forEach [_lft select _i, _rgt select _i];
+                            };
+                            if (_twoSided && {_across isNotEqualTo []}) then {
+                                // own half, then the half across in the colour most of this piece has across from it
+                                private _ownE = [_rgt, _lft] select (_own > 0); private _accE = [_lft, _rgt] select (_own > 0);
+                                private _cnt = createHashMap;
+                                for "_i" from _i0 to (_i1 + 1) do {
+                                    if (_i mod 4 == 0) then { call _checkpoint };
+                                    private _s = (_across select _i) select ([1, 0] select (_own > 0));
+                                    if (_s != "" && {_s != _sdL}) then { _cnt set [_s, (_cnt getOrDefault [_s, 0]) + 1] };
+                                };
+                                private _bs = ""; private _bn = 0; { if (_y > _bn) then { _bn = _y; _bs = _x } } forEach _cnt;
+                                // none found (a pocket on the coast has no whole square across from it, Camp Tempest on
+                                // Stratis, 11 Dec): the other side, when the map holds only one other side
+                                if (_bs == "") then {
+                                    private _oth = _gSides - [_sdL, ""];
+                                    if (count _oth == 1) then { _bs = _oth select 0 };
+                                };
+                                // each half in its side's colour darkened by 30%, at the Line Opacity setting, so a
+                                // red half shows against hatched enemy ground and the map still shows through
+                                // (AS 11 Dec: overlays stay half see-through, the contrast comes from the colour)
+                                private _fnc_dark = { params ["_c"]; [(_c select 0) * 0.7, (_c select 1) * 0.7, (_c select 2) * 0.7, _rgba select 3] };
+                                private _rgbA = [_rgba] call _fnc_dark;
+                                private _rgbB = +_rgbA;
+                                if (_bs != "") then {
+                                    _rgbB = [[switch (_bs) do { case "WEST": {west}; case "EAST": {east}; case "GUER": {resistance}; default {civilian} }, false] call BIS_fnc_sideColor] call _fnc_dark;
+                                };
+                                {
+                                    _x params ["_edge", "_col"];
+                                    private _tri = [];
+                                    for "_i" from _i0 to _i1 do {
+                                        if (_i mod 4 == 0) then { call _checkpoint };
+                                        _tri append [_mid select _i, _edge select _i, _mid select (_i + 1), _edge select _i, _edge select (_i + 1), _mid select (_i + 1)];
+                                    };
+                                    (_band select 2) pushBack [[_tri, _col, "#(rgb,1,1,1)color(1,1,1,1)"], _bb];
+                                } forEach [[_ownE, _rgbA], [_accE, _rgbB]];
+                            } else {
+                                private _tri = [];
+                                for "_i" from _i0 to _i1 do {
+                                    if (_i mod 4 == 0) then { call _checkpoint };
+                                    _tri append [_lft select _i, _rgt select _i, _lft select (_i + 1), _rgt select _i, _rgt select (_i + 1), _lft select (_i + 1)];
+                                };
+                                (_band select 2) pushBack [[_tri, _rgba, "#(rgb,1,1,1)color(1,1,1,1)"], _bb];
+                            };
+                        };
+                    };
+                } forEach _draw;
+                _band
+            };
+
+            // A control may pan across a tile edge without changing its zoom. Keep a
+            // conservative set of nearby inputs. Always recheck them against the real view.
+            // The original batch bounds and common intersection stay unchanged.
+            ALiVE_c2istar_fnc_nearFront = {
+                params ["_viewport", "_fill", "_sections", "_bands", "_attacks"];
+                _viewport params ["_left", "_bottom", "_right", "_top"];
+                private _width = _right - _left;
+                private _height = _top - _bottom;
+                private _margin = 0.12 * (_width max _height);
+                private _west = _left - _margin;
+                private _east = _right + _margin;
+                private _south = _bottom - _margin;
+                private _north = _top + _margin;
+                private _nearSections = _sections select {
+                    (_x select 2) >= _west && {(_x select 0) <= _east} && {(_x select 3) >= _south} && {(_x select 1) <= _north}
+                };
+                private _intersects = {
+                    private _bounds = _x select 1;
+                    (_bounds select 2) >= _west && {(_bounds select 0) <= _east} && {(_bounds select 3) >= _south} && {(_bounds select 1) <= _north}
+                };
+                private _nearFill = _fill select _intersects;
+                private _layers = [_bands, _attacks] apply {
+                    private _groups = [];
+                    {
+                        if (call _intersects) then {
+                            private _pieces = (_x select 2) select _intersects;
+                            if (_pieces isNotEqualTo []) then {
+                                _groups pushBack [_x select 0, _x select 1, _pieces, _x select 3];
+                            };
+                        };
+                    } forEach _x;
+                    _groups
+                };
+                [_west, _south, _east, _north, _nearFill, _nearSections, _layers select 0, _layers select 1]
+            };
+
+            // Use the same clip tests for scheduled preparation and an immediate pan.
+            ALiVE_c2istar_fnc_frontSelection = {
+                params ["_viewport", "_fill", "_sections", "_previousLines", "_draw", "_bands", "_attacks", "_scheduled"];
+                _viewport params ["_vx0", "_vy0", "_vx1", "_vy1"];
+                private _nTri = 0;
+                private _nTile = 0;
+                private _visibleFill = [];
+                private _visibleTriangles = [];
+                {
+                    if (_scheduled && {_forEachIndex mod 4 == 3}) then { call _checkpoint }; _x params ["_d", "_bb"];
+                    if ((_bb select 2) >= _vx0 && {(_bb select 0) <= _vx1} && {(_bb select 3) >= _vy0} && {(_bb select 1) <= _vy1}) then {
+                        _visibleFill pushBack _d; _nTri = _nTri + count (_d select 0) / 3; _nTile = _nTile + 1;
+                    };
+                } forEach _fill;
+                // A complete world view can submit the existing, flat dash list directly.
+                // Otherwise cull full straight sections with the original padding.
+                private _padding = ((_vx1 - _vx0) max (_vy1 - _vy0)) * 0.02;
+                private _visibleHistory = [];
+                if (_vx0 <= 0 && {_vy0 <= 0} && {_vx1 >= worldSize} && {_vy1 >= worldSize}) then {
+                    _visibleHistory = [_previousLines];
+                } else {
+                    if (_scheduled) then {
+                        {
+                            if (_forEachIndex mod 4 == 3) then { call _checkpoint }; _x params ["_left", "_bottom", "_right", "_top", "_dashes"];
+                            if (_right >= _vx0 - _padding && {_left <= _vx1 + _padding} && {_top >= _vy0 - _padding} && {_bottom <= _vy1 + _padding}) then {
+                                _visibleHistory pushBack _dashes;
+                            };
+                        } forEach _sections;
+                    } else {
+                        private _west = _vx0 - _padding;
+                        private _south = _vy0 - _padding;
+                        private _east = _vx1 + _padding;
+                        private _north = _vy1 + _padding;
+                        _visibleHistory = (_sections select {
+                            (_x select 2) >= _west && {(_x select 0) <= _east} && {(_x select 3) >= _south} && {(_x select 1) <= _north}
+                        }) apply { _x select 4 };
+                    };
+                };
+                if (_draw isNotEqualTo []) then {
+                    // Fully visible batches use one submission. A clipped batch keeps the
+                    // original visibility test and ordering for each of its constituent pieces.
+                    {
+                        private _countBand = _forEachIndex == 0;
+                        {
+                            if (_scheduled && {_forEachIndex mod 4 == 3}) then { call _checkpoint }; _x params ["_command", "_bounds", "_pieces", "_common"];
+                            _bounds params ["_left", "_bottom", "_right", "_top"];
+                            if (_right >= _vx0 && {_left <= _vx1} && {_top >= _vy0} && {_bottom <= _vy1}) then {
+                                // A nearby subset may contain one piece of a larger batch.
+                                if ((_common select 0) <= _vx1 && {(_common select 2) >= _vx0} && {(_common select 1) <= _vy1} && {(_common select 3) >= _vy0}) then {
+                                    _visibleTriangles pushBack _command;
+                                    if (_countBand) then { _nTri = _nTri + count (_command select 0) / 3 };
+                                } else {
+                                    if (_scheduled) then {
+                                        {
+                                            if (_forEachIndex mod 4 == 3) then { call _checkpoint }; _x params ["_piece", "_box"];
+                                            if ((_box select 2) >= _vx0 && {(_box select 0) <= _vx1} && {(_box select 3) >= _vy0} && {(_box select 1) <= _vy1}) then {
+                                                _visibleTriangles pushBack _piece;
+                                                if (_countBand) then { _nTri = _nTri + count (_piece select 0) / 3 };
+                                            };
+                                        } forEach _pieces;
+                                    } else {
+                                        private _visible = _pieces select {
+                                            private _box = _x select 1;
+                                            (_box select 2) >= _vx0 && {(_box select 0) <= _vx1} && {(_box select 3) >= _vy0} && {(_box select 1) <= _vy1}
+                                        };
+                                        _visibleTriangles append (_visible apply {
+                                            private _piece = _x select 0;
+                                            if (_countBand) then { _nTri = _nTri + count (_piece select 0) / 3 };
+                                            _piece
+                                        });
+                                    };
+                                };
+                            };
+                        } forEach _x;
+                    } forEach [_bands, _attacks];
+                };
+                [_viewport, _visibleFill, _visibleHistory, _visibleTriangles, _nTri, _nTile]
+            };
+
+            // The normal sender flattens rows in ascending order. For out-of-order
+            // legacy runs, merge small sorted blocks with bounded checkpoints.
+            ALiVE_c2istar_fnc_frontOrder = {
+                params ["_keys"];
+                private _blocks = [];
+                for "_start" from 0 to (count _keys - 1) step 128 do {
+                    private _block = _keys select [_start, 128 min (count _keys - _start)];
+                    _block sort true;
+                    _blocks pushBack _block;
+                    call _checkpoint;
+                };
+                while {count _blocks > 1} do {
+                    private _mergedBlocks = [];
+                    for "_pair" from 0 to (count _blocks - 1) step 2 do {
+                        private _left = _blocks select _pair;
+                        private _right = _blocks param [_pair + 1, []];
+                        private _leftIndex = 0;
+                        private _rightIndex = 0;
+                        private _merged = [];
+                        while {_leftIndex < count _left || {_rightIndex < count _right}} do {
+                            if (_rightIndex >= count _right || {_leftIndex < count _left && {(_left select _leftIndex) <= (_right select _rightIndex)}}) then {
+                                _merged pushBack (_left select _leftIndex);
+                                _leftIndex = _leftIndex + 1;
+                            } else {
+                                _merged pushBack (_right select _rightIndex);
+                                _rightIndex = _rightIndex + 1;
+                            };
+                            if (count _merged mod 16 == 0) then { call _checkpoint };
+                        };
+                        _mergedBlocks pushBack _merged;
+                    };
+                    _blocks = _mergedBlocks;
+                };
+                _blocks param [0, []]
+            };
+
+            // Merge only adjacent draws with identical material. Keep each original command
+            // for exact per-piece culling when the viewport cuts through a batch.
+            ALiVE_c2istar_fnc_frontBatches = {
+                params ["_pieces"];
+                private _batches = [];
+                private _vertices = [];
+                private _bounds = [];
+                private _children = [];
+                private _commonBounds = [];
+                private _material = [];
+                {
+                    _x params ["_command", "_box"];
+                    _command params ["_points", "_colour", "_texture"];
+                    if (_children isEqualTo [] || {count _vertices + count _points > 192} || {_material isNotEqualTo [_colour, _texture]}) then {
+                        _vertices = [];
+                        _children = [];
+                        _bounds = +_box;
+                        _commonBounds = +_box;
+                        _material = [_colour, _texture];
+                        _batches pushBack [[_vertices, _colour, _texture], _bounds, _children, _commonBounds];
+                    } else {
+                        _commonBounds set [0, (_commonBounds select 0) max (_box select 0)];
+                        _commonBounds set [1, (_commonBounds select 1) max (_box select 1)];
+                        _commonBounds set [2, (_commonBounds select 2) min (_box select 2)];
+                        _commonBounds set [3, (_commonBounds select 3) min (_box select 3)];
+                        _bounds set [0, (_bounds select 0) min (_box select 0)];
+                        _bounds set [1, (_bounds select 1) min (_box select 1)];
+                        _bounds set [2, (_bounds select 2) max (_box select 2)];
+                        _bounds set [3, (_bounds select 3) max (_box select 3)];
+                    };
+                    _vertices append _points;
+                    _children pushBack _x;
+                    if (_forEachIndex mod 4 == 3) then { call _checkpoint };
+                } forEach _pieces;
+                _batches
+            };
+
+            ALiVE_c2istar_fnc_buildFront = {
                 private _playerSide = side group player;
+                private _tabletOnly = ALiVE_c2istar_frontShow == "tablet";
                 private _showAllSides = ALiVE_c2istar_frontShow == "all" || {(call BIS_fnc_admin) > 0};
-                private _frontStyle = missionNamespace getVariable ["ALiVE_frontStyle", []];
-                private _frontLines = missionNamespace getVariable ["ALiVE_frontLines", []];
-                (missionNamespace getVariable ["ALiVE_frontTerritory", []]) params [["_time", 0], ["_cell", 0], ["_runs", []], ["_attacks", []], ["_edgeTris", []]];
+                private _frontStyle = +(missionNamespace getVariable ["ALiVE_frontStyle", []]);
+                // Broadcasts, reopening the map and polling all consume the same complete publication.
+                // Retain the newest sequence across late deliveries. Older servers still send the two arrays.
+                private _incoming = if (isServer || {isNil "ALiVE_frontMapProtocol"}) then {
+                    missionNamespace getVariable ["ALiVE_frontMapPublished", []]
+                } else { [] };
+                private _accepted = missionNamespace getVariable ["ALiVE_c2istar_frontPublication", []];
+                if (count _incoming == 4 && {(_incoming select 0) > (_accepted param [0, 0])}) then {
+                    _accepted = _incoming;
+                    ALiVE_c2istar_frontPublication = _accepted;
+                };
+                private _frontLines = if (_accepted isEqualTo []) then { if (isNil "ALiVE_frontMapProtocol") then { missionNamespace getVariable ["ALiVE_frontLines", []] } else { [] } } else { _accepted select 3 };
+                private _territory = if (_accepted isEqualTo []) then { if (isNil "ALiVE_frontMapProtocol") then { missionNamespace getVariable ["ALiVE_frontTerritory", []] } else { [] } } else { _accepted select 2 };
+                _territory params [["_time", 0], ["_cell", 0], ["_runs", []], ["_attacks", []], ["_edgeTris", []]];
                 private _frontSides = [west, east, resistance, civilian];
                 private _friendlySides = _frontSides select { _x == _playerSide || {[_playerSide, _x] call BIS_fnc_sideIsFriendly} };
                 private _sideColors = _frontSides apply { [_x, false] call BIS_fnc_sideColor };
@@ -1467,95 +1856,192 @@ switch(_operation) do {
                         _x apply { if (_x isEqualType "") then { call compile _x } else { _x } }
                     };
                 };
-                private _viewInputs = [_playerSide, _showAllSides, _frontStyle, _friendlySides, _sideColors];
-                if ([_groundColors, _viewInputs, _frontLines, _cell, _runs, _attacks, _edgeTris] isEqualTo _previousInputs) exitWith {};
+                private _viewInputs = [_playerSide, _showAllSides, _frontStyle, _friendlySides, _sideColors, _tabletOnly];
+                private _sequence = _accepted param [0, 0];
+                private _currentBand = missionNamespace getVariable ["ALiVE_c2istar_frontBand", [-1, [], []]];
+                private _requestedWidth = missionNamespace getVariable ["ALiVE_c2istar_frontWidth", ((_frontStyle param [1, 30]) / 2) max 0.01];
+                private _zoomChanged = _requestedWidth != (_currentBand select 0);
+                private _widthReady = !_zoomChanged || {
+                    (missionNamespace getVariable ["ALiVE_c2istar_frontZoomViews", []]) findIf { ((_x select 0) select 0) == _requestedWidth } >= 0
+                };
+                if (_widthReady && {[_groundColors, _viewInputs, _frontLines, _cell, _runs, _attacks, _edgeTris] isEqualTo _previousInputs}) exitWith {
+                    isNil { if (_workEpoch == ALiVE_c2istar_frontEpoch) then { ALiVE_c2istar_frontDisplayed = _sequence }; true };
+                };
+                call _checkpoint;
 
                 // Project line fields from a private copy. In-place edits must stay detectable on the next poll.
                 private _savedLines = _previousInputs param [2, []];
-                if (_frontLines isNotEqualTo _savedLines) then { _savedLines = +_frontLines };
+                if (_frontLines isNotEqualTo _savedLines) then { _savedLines = if (_accepted isEqualTo []) then { +_frontLines } else { _frontLines } };
                 _frontStyle params [["_wPx", 4], ["_wM", 30], ["_lineA", 0.5], ["_ownA", 0.3], ["_enemyStyle", "Hatched"], ["_enemyA", 0.5], ["_prevShow", true], ["_prevA", 0.35], ["_arrowShow", true], ["_arrowA", 0.6]];
                 private _shadingInputs = [_cell, _runs, _edgeTris, _playerSide, _friendlySides, _ownA, _enemyStyle, _enemyA, _groundColors, _sideColors];
                 private _shadingChanged = _shadingInputs isNotEqualTo (missionNamespace getVariable ["ALiVE_c2istar_frontShadingInputs", []]);
 
                 // Objective IDs and timestamps are metadata. Keep the ordered lines, history and opposing-side cues.
-                private _lineRows = _savedLines apply { [_x select 0, _x select 1, _x select 2, _x param [5, []], _x param [6, []]] };
+                private _lineRows = [];
+                {
+                    _lineRows pushBack [_x select 0, _x select 1, _x select 2, _x param [5, []], _x param [6, []]];
+                    if (_forEachIndex mod 8 == 7) then { call _checkpoint };
+                } forEach _savedLines;
                 private _lineInputs = [_lineRows, _showAllSides, _lineA, _prevShow, _prevA, _frontStyle param [19, "single"]];
                 private _arrowInputs = [_attacks, _showAllSides, _arrowShow, _arrowA];
-                private _linesChanged = _shadingChanged || {_lineInputs isNotEqualTo (missionNamespace getVariable ["ALiVE_c2istar_frontLineInputs", []])};
-                private _arrowsChanged = _shadingChanged || {_arrowInputs isNotEqualTo (missionNamespace getVariable ["ALiVE_c2istar_frontArrowInputs", []])};
-
-                // Reuse the completed snapshots for large arrays. Metadata-only changes require no rendering.
-                private _rememberInputs = {
-                    ALiVE_c2istar_frontShadingInputs params ["_savedCellSize", "_savedRuns", "_savedEdges"];
-                    private _savedAttacks = ALiVE_c2istar_frontArrowInputs select 0;
-                    ALiVE_c2istar_frontCompletedInputs = [
-                        +_groundColors, +_viewInputs, _savedLines, _savedCellSize, _savedRuns, _savedAttacks, _savedEdges
-                    ];
-                };
-                if (!_linesChanged && {!_arrowsChanged}) exitWith { call _rememberInputs };
-
-                // A new draw array also invalidates the zoom-dependent line band, which can sample the ownership grid.
+                // Layer dependencies are separate. Neither a contour movement nor a tile colour changes a line.
+                private _overlayView = [_friendlySides, +_sideColors];
+                _lineInputs append [_overlayView, _tabletOnly];
+                _arrowInputs append [_overlayView, _cell > 0];
+                private _previousShading = missionNamespace getVariable ["ALiVE_c2istar_frontShadingInputs", []];
+                private _gridChanged = isNil "ALiVE_c2istar_frontRectangles" || {_cell != (_previousShading param [0, -1]) || {_runs isNotEqualTo (_previousShading param [1, []])}};
+                // The Draw handler also samples ownership for two-sided bands. Refresh the outer
+                // array identity on grid changes while retaining unaffected commander geometry.
+                private _refreshBand = _gridChanged && {(_lineInputs select 5) == "twosided"};
+                private _linesChanged = _refreshBand || {_lineInputs isNotEqualTo (missionNamespace getVariable ["ALiVE_c2istar_frontLineInputs", []])};
+                private _arrowsChanged = _arrowInputs isNotEqualTo (missionNamespace getVariable ["ALiVE_c2istar_frontArrowInputs", []]);
+                call _checkpoint;
+                private _nextDraw = missionNamespace getVariable ["ALiVE_c2istar_frontDraw", []];
+                private _nextGrid = missionNamespace getVariable ["ALiVE_c2istar_frontGrid", [0, 0, createHashMap]];
+                private _nextMarkers = [];
+                private _nextPreviousLines = [];
+                private _nextCommanders = createHashMap;
+                private _nextFill = [];
+                private _nextTiles = createHashMap;
+                private _nextArrows = [];
+                private _rects = missionNamespace getVariable ["ALiVE_c2istar_frontRectangles", []];
+                private _mergeCells = createHashMap;
+                private _cellKeys = [];
+                private _ordered = true;
+                private _removeMarkers = [];
+                private _createMarkers = [];
+                private _nextHistory = [];
+                private _retainedMarkers = createHashMap;
+                private _updatedPaths = [];
+                private _updatedAnchors = [];
+                private _updatedColours = [];
                 if (_linesChanged) then {
-                    { deleteMarkerLocal _x } forEach (missionNamespace getVariable ["ALiVE_c2istar_frontMarkers", []]);
-                    ALiVE_c2istar_frontMarkers = [];
-                    ALiVE_c2istar_frontDraw = [];
-                    ALiVE_c2istar_frontPrev = [];
+                    private _oldCommanders = missionNamespace getVariable ["ALiVE_c2istar_frontCommanders", createHashMap];
+
+                    private _activeIDs = _frontLines apply { _x select 0 };
+                    {
+                        if !(_x in _activeIDs) then {
+                            _removeMarkers append ((_oldCommanders get _x) select 1);
+                        };
+                    } forEach (keys _oldCommanders);
+                    _nextDraw = [];
+                    private _lineStyle = _lineInputs select [1];
                     {
                         _x params ["_id", "_sideText", "_lines"];
-                        // per line, the side across from it at each point (the server turns each line so its own ground is
-                        // on its left)
-                        private _acrs = _x param [6, []];
-                        private _side = switch (_sideText) do { case "WEST": {west}; case "EAST": {east}; case "GUER": {resistance}; default {civilian} };
-                        if (_showAllSides || {_side in _friendlySides}) then {
-                            private _colour = switch (_sideText) do { case "WEST": {"ColorWEST"}; case "EAST": {"ColorEAST"}; case "GUER": {"ColorGUER"}; default {"ColorBlack"} };
-                            {
-                                if (count _x >= 2) then {
-                                    // Commander's Tablet Only: no marker, as a local marker shows on every map
-                                    if (ALiVE_c2istar_frontShow != "tablet") then {
-                                    private _m = createMarkerLocal [format ["ALiVE_front_%1_%2", _id, _forEachIndex], _x select 0];
-                                    _m setMarkerShapeLocal "POLYLINE";
-                                    private _flat = [];
-                                    { _flat append [_x select 0, _x select 1] } forEach _x;
-                                    _m setMarkerPolylineLocal _flat;
-                                    _m setMarkerColorLocal _colour;
-                                    ALiVE_c2istar_frontMarkers pushBack _m;
+                        private _commanderInputs = [_lineRows select _forEachIndex, _lineStyle];
+                        private _entry = _oldCommanders getOrDefault [_id, []];
+                        if ((_entry param [0, []]) isNotEqualTo _commanderInputs) then {
+                            _removeMarkers append (_entry param [1, []]);
+                            private _previousNames = _entry param [1, []];
+                            private _previousRow = (_entry param [0, []]) param [0, []];
+                            _entry = [_commanderInputs, [], [], [], []];
+                            // per line, the side across from it at each point (the server turns each line so its own ground is
+                            // on its left)
+                            private _acrs = _x param [6, []];
+                            private _side = switch (_sideText) do { case "WEST": {west}; case "EAST": {east}; case "GUER": {resistance}; default {civilian} };
+                            if (_showAllSides || {_side in _friendlySides}) then {
+                                private _colour = switch (_sideText) do { case "WEST": {"ColorWEST"}; case "EAST": {"ColorEAST"}; case "GUER": {"ColorGUER"}; default {"ColorBlack"} };
+                                {
+                                    if (count _x >= 2) then {
+                                    // Native markers appear on every map. The tablet draws the band itself.
+                                    if (!_tabletOnly) then {
+                                        private _name = format ["ALiVE_front_%1_%2", _id, _forEachIndex];
+                                        private _previousLine = (_previousRow param [2, []]) param [_forEachIndex, []];
+                                        private _existingMarker = _name in _previousNames && {markerShape _name == "POLYLINE"};
+                                        if (_existingMarker) then {
+                                            _retainedMarkers set [_name, true];
+                                            if ((_previousRow select 1) != _sideText) then { _updatedColours pushBack [_name, _colour] };
+                                            if ((_previousLine param [0, []]) isNotEqualTo (_x select 0)) then { _updatedAnchors pushBack [_name, _x select 0] };
+                                        };
+                                        if (!_existingMarker || {_previousLine isNotEqualTo _x}) then {
+                                            private _flat = [];
+                                            {
+                                                _flat append [_x select 0, _x select 1];
+                                                if (_forEachIndex mod 16 == 15) then { call _checkpoint };
+                                            } forEach _x;
+                                            if (_existingMarker) then {
+                                                _updatedPaths pushBack [_name, _flat];
+                                            } else {
+                                                _createMarkers pushBack [_name, _x select 0, _flat, _colour];
+                                            };
+                                        };
+                                        (_entry select 1) pushBack _name;
                                     };
-                                    // the thick band drawn over it on the main map (below), half see-through so the map,
-                                    // objectives and markers show under it (Jman 11 Dec)
-                                    private _rgba = +(_sideColors select (_frontSides find _side));
-                                    _rgba set [3, _lineA];
-                                    // the runs [first point, side] spread back out to one side per point
-                                    private _rA = _acrs param [_forEachIndex, []]; private _pA = [];
-                                    if (_rA isNotEqualTo []) then {
-                                        private _cx = count _x;
-                                        { _x params ["_s0", "_sd0"]; private _s1 = (_rA param [_forEachIndex + 1, [_cx]]) select 0; for "_q" from _s0 to (_s1 - 1) do { _pA pushBack _sd0 } } forEach _rA;
+                                    call _checkpoint;
+                                        // the thick band drawn over it on the main map (below), half see-through so the map,
+                                        // objectives and markers show under it (Jman 11 Dec)
+                                        private _rgba = +(_sideColors select (_frontSides find _side));
+                                        _rgba set [3, _lineA];
+                                        // the runs [first point, side] spread back out to one side per point
+                                        private _rA = _acrs param [_forEachIndex, []]; private _pA = [];
+                                        if (_rA isNotEqualTo []) then {
+                                            private _cx = count _x;
+                                            { _x params ["_s0", "_sd0"]; private _s1 = (_rA param [_forEachIndex + 1, [_cx]]) select 0; for "_q" from _s0 to (_s1 - 1) do { _pA pushBack _sd0; if (_q mod 16 == 15) then { call _checkpoint } } } forEach _rA;
+                                        };
+                                        (_entry select 2) pushBack [_x, _rgba, _sideText, _pA];
                                     };
-                                    ALiVE_c2istar_frontDraw pushBack [_x, _rgba, _sideText, _pA];
-                                };
-                            } forEach _lines;
-                            // the line before the last change, pale grey and dashed (60 m dashes, 40 m gaps)
-                            {
-                                for "_i" from 0 to (count _x - 2) do {
-                                    private _p0 = _x select _i; private _p1 = _x select (_i + 1);
-                                    private _len = _p0 distance2D _p1;
-                                    private _dx = ((_p1 select 0) - (_p0 select 0)) / (_len max 0.01); private _dy = ((_p1 select 1) - (_p0 select 1)) / (_len max 0.01);
-                                    for "_t" from 0 to _len step 100 do {
-                                        private _e = (_t + 60) min _len;
-                                        ALiVE_c2istar_frontPrev pushBack [[(_p0 select 0) + _dx * _t, (_p0 select 1) + _dy * _t], [(_p0 select 0) + _dx * _e, (_p0 select 1) + _dy * _e], [0.6, 0.6, 0.6, _prevA]];
+                                } forEach _lines;
+                                // the line before the last change, pale grey and dashed (60 m dashes, 40 m gaps)
+                                {
+                                    for "_i" from 0 to (count _x - 2) do {
+                                        private _p0 = _x select _i; private _p1 = _x select (_i + 1);
+                                        private _len = _p0 distance2D _p1;
+                                        private _dx = ((_p1 select 0) - (_p0 select 0)) / (_len max 0.01); private _dy = ((_p1 select 1) - (_p0 select 1)) / (_len max 0.01);
+                                    private _dashes = [];
+                                    (_entry select 4) pushBack [
+                                        (_p0 select 0) min (_p1 select 0), (_p0 select 1) min (_p1 select 1),
+                                        (_p0 select 0) max (_p1 select 0), (_p0 select 1) max (_p1 select 1), _dashes
+                                    ];
+                                        for "_t" from 0 to _len step 100 do {
+                                            private _e = (_t + 60) min _len;
+                                            private _dash = [[(_p0 select 0) + _dx * _t, (_p0 select 1) + _dy * _t], [(_p0 select 0) + _dx * _e, (_p0 select 1) + _dy * _e], [0.6, 0.6, 0.6, _prevA]];
+                                        _dashes pushBack _dash;
+                                        (_entry select 3) pushBack _dash;
+                                        if (_t mod 400 == 300) then { call _checkpoint };
+                                        };
+                                    if (_i mod 4 == 3) then { call _checkpoint };
                                     };
-                                };
-                            } forEach ([[], _x param [5, []]] select _prevShow);
+                                } forEach ([[], _x param [5, []]] select _prevShow);
+                            };
                         };
+                        _nextCommanders set [_id, _entry];
+                        _nextMarkers append (_entry select 1);
+                        _nextDraw append (_entry select 2);
+                        _nextPreviousLines append (_entry select 3);
+                        _nextHistory append (_entry select 4);
+                        call _checkpoint;
                     } forEach _frontLines;
+                    private _obsolete = [];
+                    {
+                        if !(_x in _retainedMarkers) then { _obsolete pushBack _x };
+                        if (_forEachIndex mod 16 == 15) then { call _checkpoint };
+                    } forEach _removeMarkers;
+                    _removeMarkers = _obsolete;
+
                 };
                 // Line and attack updates leave the existing grid and shaded tiles in place.
-                if (_shadingChanged) then {
-                    ALiVE_c2istar_frontFill = [];
+
+                if (_gridChanged) then {
                     // whose each whole square is, for the two-sided line to find the side across from a line
-                    private _gW = 0; { _gW = _gW max ((_x select 2) + 2) } forEach _runs;
+                    private _gW = 0;
+                    {
+                        _gW = _gW max ((_x select 2) + 2);
+                        if (_forEachIndex mod 16 == 15) then { call _checkpoint };
+                    } forEach _runs;
                     private _gOwn = createHashMap;
-                    { _x params ["_j", "_a", "_b", "_sd"]; for "_i" from _a to _b do { _gOwn set [_j * _gW + _i, _sd] } } forEach _runs;
-                    ALiVE_c2istar_frontGrid = [_cell, _gW, _gOwn];
+                    {
+                        _x params ["_row", "_firstColumn", "_lastColumn", "_owner"];
+                        if (_cellKeys isNotEqualTo [] && {_row * _gW + _firstColumn < (_cellKeys select (count _cellKeys - 1))}) then { _ordered = false };
+                        for "_column" from _firstColumn to _lastColumn do {
+                            private _key = _row * _gW + _column;
+                            _gOwn set [_key, _owner];
+                            _mergeCells set [_key, _owner];
+                            _cellKeys pushBack _key;
+                            if (_column mod 16 == 15) then { call _checkpoint };
+                        };
+                        if (_forEachIndex mod 4 == 3) then { call _checkpoint };
+                    } forEach _runs;
+                    _nextGrid = [_cell, _gW, _gOwn];
                 };
                 if (_shadingChanged && {_cell > 0}) then {
                     // all the shading drawn the same way, as triangles on the map each frame (Jman 11 Dec: markers beside
@@ -1585,92 +2071,417 @@ switch(_operation) do {
                     // the whole squares covered by as few rectangles as it takes: from each square not yet covered, as
                     // far along the row as the side goes, then down while every square below is that side's and free
                     // (AS 11 Dec: stacking only runs with the same columns left about 2,400 rectangles on Altis)
-                    private _W = 0; { _W = _W max ((_x select 2) + 2) } forEach _runs;
-                    private _g = createHashMap;
-                    { _x params ["_j", "_a", "_b", "_sd"]; for "_i" from _a to _b do { _g set [_j * _W + _i, _sd] } } forEach _runs;
-                    private _rects = [];
-                    private _ks = keys _g; _ks sort true;
+                    // A changed run can alter the greedy merge arbitrarily far down the next rows.
+                    // Recompute that partition globally only for a grid change. Edges can move alone.
+
+                    if (_gridChanged || {isNil "ALiVE_c2istar_frontRectangles"}) then {
+                        private _W = _nextGrid select 1;
+                        private _g = _mergeCells;
+                        call _checkpoint;
+                        _rects = [];
+                        private _ks = if (_ordered) then { _cellKeys } else { [_cellKeys] call ALiVE_c2istar_fnc_frontOrder };
+                        call _checkpoint;
+                        {
+                            if (_forEachIndex mod 16 == 15) then { call _checkpoint };
+                            private _k0 = _x;
+                            private _sd = _g getOrDefault [_k0, ""];
+                            if (_sd != "") then {
+                                private _j = floor (_k0 / _W); private _a = _k0 mod _W;
+                                private _b = _a;
+                                while { (_g getOrDefault [_j * _W + _b + 1, ""]) == _sd } do { _b = _b + 1; if (_b mod 16 == 15) then { call _checkpoint } };
+                                private _j1 = _j;
+                                while {
+                                    private _row = (_j1 + 1) * _W; private _ok = true;
+                                    for "_i" from _a to _b do { if (_i mod 16 == 15) then { call _checkpoint }; if ((_g getOrDefault [_row + _i, ""]) != _sd) exitWith { _ok = false } };
+                                    _ok
+                                } do { _j1 = _j1 + 1; if (_j1 mod 4 == 3) then { call _checkpoint } };
+                                for "_jj" from _j to _j1 do { for "_i" from _a to _b do { _g deleteAt (_jj * _W + _i); if (_i mod 16 == 15) then { call _checkpoint } }; if (_jj mod 4 == 3) then { call _checkpoint } };
+                                _rects pushBack [_j, _j1, _a, _b, _sd];
+                            };
+                        } forEach _ks;
+
+                    };
                     {
-                        private _k0 = _x;
-                        private _sd = _g getOrDefault [_k0, ""];
-                        if (_sd != "") then {
-                            private _j = floor (_k0 / _W); private _a = _k0 mod _W;
-                            private _b = _a;
-                            while { (_g getOrDefault [_j * _W + _b + 1, ""]) == _sd } do { _b = _b + 1 };
-                            private _j1 = _j;
-                            while {
-                                private _row = (_j1 + 1) * _W; private _ok = true;
-                                for "_i" from _a to _b do { if ((_g getOrDefault [_row + _i, ""]) != _sd) exitWith { _ok = false } };
-                                _ok
-                            } do { _j1 = _j1 + 1 };
-                            for "_jj" from _j to _j1 do { for "_i" from _a to _b do { _g deleteAt (_jj * _W + _i) } };
-                            _rects pushBack [_j, _j1, _a, _b, _sd];
-                        };
-                    } forEach _ks;
-                    {
+                        if (_forEachIndex mod 4 == 3) then { call _checkpoint };
                         _x params ["_j", "_j1", "_a", "_b", "_sd"];
                         private _st = [_sd] call _fnc_style;
                         if (_st isNotEqualTo []) then {
                             // the squares lie between cell centres, half a cell on from the cells
                             private _x0 = (_a + 0.5) * _cell; private _x1 = (_b + 1.5) * _cell; private _y0 = (_j + 0.5) * _cell; private _y1 = (_j1 + 1.5) * _cell;
-                            (_st select 0) append [[_x0, _y0, 0], [_x1, _y0, 0], [_x1, _y1, 0], [_x0, _y0, 0], [_x1, _y1, 0], [_x0, _y1, 0]];
+                            (_st select 0) append [_x0, _y0, _x1, _y0, _x1, _y1, _x0, _y0, _x1, _y1, _x0, _y1];
                         };
                     } forEach _rects;
                     {
                         _x params ["_sd", "_flat"];
                         private _st = [_sd] call _fnc_style;
                         if (_st isNotEqualTo []) then {
-                            for "_q" from 0 to (count _flat - 2) step 2 do { (_st select 0) pushBack [_flat select _q, _flat select (_q + 1), 0] };
+                            for "_offset" from 0 to (count _flat - 1) step 192 do {
+                                (_st select 0) append (_flat select [_offset, 192 min (count _flat - _offset)]);
+                                call _checkpoint;
+                            };
                         };
                     } forEach _edgeTris;
                     // each side's triangles split into tiles of an eighth of the map, each with its bounds, so a frame
                     // draws only the tiles in view (AS 11 Dec: 3.7 ms a frame on Altis)
+                    // Partition the complete ordered triangle stream by the original first vertex.
+                    // Match on every coordinate, including vertices across a tile boundary.
                     private _tile = worldSize / 8;
+                    private _previousTiles = missionNamespace getVariable ["ALiVE_c2istar_frontTiles", createHashMap];
+
                     {
                         if (_y isNotEqualTo [] && {(_y select 0) isNotEqualTo []}) then {
                             _y params ["_pts", "_rgba", "_tex"];
                             private _tiles = createHashMap;
-                            for "_vertexIndex" from 0 to (count _pts - 3) step 3 do {
-                                private _firstVertex = _pts select _vertexIndex;
-                                private _tileKey = (floor ((_firstVertex select 0) / _tile)) * 100 + floor ((_firstVertex select 1) / _tile);
-                                private _tileVertices = _tiles getOrDefault [_tileKey, [], true];
-                                _tileVertices append (_pts select [_vertexIndex, 3]);
+                            private _sideKey = _x;
+                            for "_offset" from 0 to (count _pts - 6) step 6 do {
+                                private _tileKey = (floor ((_pts select _offset) / _tile)) * 100 + floor ((_pts select (_offset + 1)) / _tile);
+                                private _coordinates = _tiles getOrDefault [_tileKey, [], true];
+                                _coordinates append (_pts select [_offset, 6]);
+                                if (_offset mod 48 == 42) then { call _checkpoint };
                             };
-                            // The first vertex selects the tile. Include all three in its bounds, even across a tile boundary.
                             {
-                                private _tileVertices = _y;
-                                private _eastings = _tileVertices apply { _x select 0 };
-                                private _northings = _tileVertices apply { _x select 1 };
-                                private _tileBounds = [selectMin _eastings, selectMin _northings, selectMax _eastings, selectMax _northings];
-                                ALiVE_c2istar_frontFill pushBack [[_tileVertices, _rgba, _tex], _tileBounds];
+                                private _coordinates = _y;
+                                private _key = format ["%1:%2", _sideKey, _x];
+                                private _cached = _previousTiles getOrDefault [_key, []];
+                                if ((_cached param [0, []]) isNotEqualTo _coordinates) then {
+                                    private _tileVertices = [];
+                                    private _minEast = _coordinates select 0;
+                                    private _maxEast = _minEast;
+                                    private _minNorth = _coordinates select 1;
+                                    private _maxNorth = _minNorth;
+                                    for "_index" from 0 to (count _coordinates - 2) step 2 do {
+                                        private _east = _coordinates select _index;
+                                        private _north = _coordinates select (_index + 1);
+                                        _tileVertices pushBack [_east, _north, 0];
+                                        _minEast = _minEast min _east;
+                                        _maxEast = _maxEast max _east;
+                                        _minNorth = _minNorth min _north;
+                                        _maxNorth = _maxNorth max _north;
+                                        if (_index mod 16 == 14) then { call _checkpoint };
+                                    };
+                                    private _tileBounds = [_minEast, _minNorth, _maxEast, _maxNorth];
+                                    _cached = [_coordinates, _tileVertices, _tileBounds];
+                                };
+                                _nextTiles set [_key, _cached];
+                                _nextFill pushBack [[_cached select 1, _rgba, _tex], _cached select 2];
+                                call _checkpoint;
                             } forEach _tiles;
                         };
                     } forEach _style;
+
                 };
 
                 // Arrows can start or end without any change to terrain or lines.
-                if (_arrowsChanged) then { ALiVE_c2istar_frontArrows = [] };
+
                 if (_arrowsChanged && {_cell > 0}) then {
                     {
+                        if (_forEachIndex mod 4 == 3) then { call _checkpoint };
                         _x params ["_sd", "_from", "_to"];
                         private _side = switch (_sd) do { case "WEST": {west}; case "EAST": {east}; case "GUER": {resistance}; default {civilian} };
                         if (_arrowShow && {_showAllSides || {_side in _friendlySides}}) then {
                             private _rgba = +(_sideColors select (_frontSides find _side));
                             _rgba set [3, _arrowA];
-                            ALiVE_c2istar_frontArrows pushBack [_from, _to, _rgba];
+                            _nextArrows pushBack [_from, _to, _rgba];
                         };
                     } forEach _attacks;
                 };
                 // Copy completed inputs so later in-place edits cannot change the comparison snapshot.
-                if (_shadingChanged) then { ALiVE_c2istar_frontShadingInputs = +_shadingInputs };
-                if (_linesChanged) then { ALiVE_c2istar_frontLineInputs = _lineInputs };
-                if (_arrowsChanged) then { ALiVE_c2istar_frontArrowInputs = +_arrowInputs };
-                call _rememberInputs;
-                diag_log format ["ALiVE C2ISTAR front map: %1 line markers, %2 lines, %3 attack arrows, %4 shading triangles", count ALiVE_c2istar_frontMarkers, count ALiVE_c2istar_frontDraw, count ALiVE_c2istar_frontArrows, ALiVE_c2istar_frontFill apply { count (_x select 0 select 0) / 3 }];
+                call _checkpoint;
+                private _nextBand = _currentBand;
+                if (_linesChanged || {_zoomChanged}) then {
+                    _nextBand = [_requestedWidth, _nextDraw, _nextGrid, _frontStyle] call ALiVE_c2istar_fnc_prepareFrontBand;
+                };
+                // The completed band width determines the arrow shape. A zoom can change
+                // the width even when no new network snapshot has arrived.
+                private _bandBatches = [];
+                if (_linesChanged || {_zoomChanged}) then {
+                    _bandBatches = [_nextBand select 2] call ALiVE_c2istar_fnc_frontBatches;
+                };
+                private _arrowBatches = [];
+                if (_arrowsChanged || {_zoomChanged}) then {
+                    private _arrows = if (_arrowsChanged) then { _nextArrows } else { ALiVE_c2istar_frontArrows };
+                    private _halfWidth = _nextBand select 0;
+                    private _arrowPieces = [];
+                    {
+                        _x params ["_from", "_tip", "_colour"];
+                        private _length = _from distance2D _tip;
+                        if (_length > 1) then {
+                            private _directionX = ((_tip select 0) - (_from select 0)) / _length;
+                            private _directionY = ((_tip select 1) - (_from select 1)) / _length;
+                            private _headLength = (_length * 0.3) min (_halfWidth * 8);
+                            private _baseX = (_tip select 0) - _directionX * _headLength;
+                            private _baseY = (_tip select 1) - _directionY * _headLength;
+                            private _shaftRadius = _halfWidth * 0.8;
+                            private _headRadius = _halfWidth * 2.4;
+                            private _startLeft = [(_from select 0) - _directionY * _shaftRadius, (_from select 1) + _directionX * _shaftRadius, 0];
+                            private _baseRight = [_baseX + _directionY * _shaftRadius, _baseY - _directionX * _shaftRadius, 0];
+                            private _points = [
+                                _startLeft, [(_from select 0) + _directionY * _shaftRadius, (_from select 1) - _directionX * _shaftRadius, 0], _baseRight,
+                                _startLeft, _baseRight, [_baseX - _directionY * _shaftRadius, _baseY + _directionX * _shaftRadius, 0],
+                                [_baseX - _directionY * _headRadius, _baseY + _directionX * _headRadius, 0],
+                                [_baseX + _directionY * _headRadius, _baseY - _directionX * _headRadius, 0], [_tip select 0, _tip select 1, 0]
+                            ];
+                            private _bounds = [
+                                ((_from select 0) min (_tip select 0)) - _headRadius, ((_from select 1) min (_tip select 1)) - _headRadius,
+                                ((_from select 0) max (_tip select 0)) + _headRadius, ((_from select 1) max (_tip select 1)) + _headRadius
+                            ];
+                            _arrowPieces pushBack [[_points, _colour, "#(rgb,1,1,1)color(1,1,1,1)"], _bounds];
+                        };
+                        if (_forEachIndex mod 2 == 1) then { call _checkpoint };
+                    } forEach _arrows;
+                    _arrowBatches = [_arrowPieces] call ALiVE_c2istar_fnc_frontBatches;
+                };
+                // Prepare the complete world view on the same schedule. It is safe to use
+                // only if every individual tile and strip intersects the world rectangle.
+                private _worldView = [];
+                private _preparedViewport = [];
+                if (_shadingChanged || {_linesChanged} || {_zoomChanged} || {_arrowsChanged}) then {
+                    private _fill = if (_shadingChanged) then { _nextFill } else { ALiVE_c2istar_frontFill };
+                    private _bands = if (_linesChanged || {_zoomChanged}) then { _bandBatches } else { ALiVE_c2istar_frontBandBatches };
+                    private _attacks = if (_arrowsChanged || {_zoomChanged}) then { _arrowBatches } else { ALiVE_c2istar_frontArrowBatches };
+                    private _history = if (_linesChanged) then { _nextPreviousLines } else { ALiVE_c2istar_frontPrev };
+                    private _allVisible = true;
+                    private _allFill = [];
+                    private _allTriangles = [];
+                    private _triangleCount = 0;
+                    {
+                        private _layer = _forEachIndex;
+                        {
+                            private _bounds = if (_layer == 0) then { _x select 1 } else { _x select 3 };
+                            if ((_bounds select 0) > worldSize || {(_bounds select 1) > worldSize} || {(_bounds select 2) < 0} || {(_bounds select 3) < 0}) exitWith { _allVisible = false };
+                            private _command = _x select 0;
+                            if (_layer == 0) then { _allFill pushBack _command } else { _allTriangles pushBack _command };
+                            if (_layer < 2) then { _triangleCount = _triangleCount + count (_command select 0) / 3 };
+                            if (_forEachIndex mod 4 == 3) then { call _checkpoint };
+                        } forEach _x;
+                        if (!_allVisible) exitWith {};
+                    } forEach [_fill, _bands, _attacks];
+                    private _view = missionNamespace getVariable ["ALiVE_c2istar_frontLastView", []];
+                    if (_view isNotEqualTo []) then {
+                        _view params ["_left", "_bottom", "_right", "_top"];
+                        if !(_allVisible && {_left <= 0} && {_bottom <= 0} && {_right >= worldSize} && {_top >= worldSize}) then {
+                            private _sections = if (_linesChanged) then { _nextHistory } else { ALiVE_c2istar_frontHistory };
+                            _preparedViewport = [_view, _fill, _sections, _history, _nextDraw, _bands, _attacks, true] call ALiVE_c2istar_fnc_frontSelection;
+                        };
+                    };
+                    if (_allVisible) then { _worldView = [[], _allFill, [_history], _allTriangles, _triangleCount, count _allFill] };
+                };
+                // Prepare new names invisibly across frames. The previous published markers
+                // stay visible. An existing name cannot be reused for a hidden replacement.
+                private _replaceMarkers = [];
+                {
+                    _x params ["_name", "_position", "_polyline", "_colour"];
+                    isNil {
+                        if (markerShape _name == "") then {
+                            private _m = createMarkerLocal [_name, _position];
+                            _m setMarkerShapeLocal "POLYLINE";
+                            _m setMarkerPolylineLocal _polyline;
+                            _m setMarkerColorLocal _colour;
+                            _m setMarkerAlphaLocal 0;
+                            _stagedMarkers pushBack _m;
+                        } else {
+                            _replaceMarkers pushBack _x;
+                        };
+                        true
+                    };
+                    call _checkpoint;
+                } forEach _createMarkers;
+                // Snapshot arrays are immutable. Legacy publishers may edit the same arrays in place.
+                private _savedShading = if (_accepted isEqualTo []) then { +_shadingInputs } else { _shadingInputs };
+                private _savedArrows = if (_accepted isEqualTo []) then { +_arrowInputs } else { _arrowInputs };
+                private _savedInputs = [+_groundColors, +_viewInputs, _savedLines, _cell, _savedShading select 1, _savedArrows select 0, _savedShading select 2];
+                // Keep the indivisible native marker swap off the preparation
+                // and next decode turns. Full snapshot invalidation still applies.
+                if (_linesChanged && {count _nextMarkers + count _removeMarkers > 0}) then {
+                    private _buildingFront = false;
+                    _chunks = _maxChunksPerFrame;
+                    call _checkpoint;
+                    _chunks = _maxChunksPerFrame;
+                } else {
+                    call _checkpoint;
+                };
+                // Switch all visible layers in one turn. Existing names that changed need an atomic replacement.
+                isNil {
+                    if (_workEpoch != ALiVE_c2istar_frontEpoch) exitWith { false };
+                    if (_playerSide != side group player || {_tabletOnly isNotEqualTo (ALiVE_c2istar_frontShow == "tablet")} || {_showAllSides isNotEqualTo (ALiVE_c2istar_frontShow == "all" || {(call BIS_fnc_admin) > 0})} || {_frontStyle isNotEqualTo (missionNamespace getVariable ["ALiVE_frontStyle", []])}) exitWith {
+                        ALiVE_c2istar_frontRequested = true;
+                        false
+                    };
+                    if (_linesChanged) then {
+                        { deleteMarkerLocal _x } forEach _removeMarkers;
+                        {
+                            _x params ["_name", "_position", "_polyline", "_colour"];
+                            private _m = createMarkerLocal [_name, _position];
+                            _m setMarkerShapeLocal "POLYLINE";
+                            _m setMarkerPolylineLocal _polyline;
+                            _m setMarkerColorLocal _colour;
+                        } forEach _replaceMarkers;
+                        // Apply positions first. Moving a marker may translate its previous polyline.
+                        { (_x select 0) setMarkerPosLocal (_x select 1) } forEach _updatedAnchors;
+                        { (_x select 0) setMarkerColorLocal (_x select 1) } forEach _updatedColours;
+                        { (_x select 0) setMarkerPolylineLocal (_x select 1) } forEach _updatedPaths;
+                        { _x setMarkerAlphaLocal 1 } forEach _stagedMarkers;
+                        _stagedMarkers = [];
+                        ALiVE_c2istar_frontHistory = _nextHistory;
+                        ALiVE_c2istar_frontMarkers = _nextMarkers;
+                        ALiVE_c2istar_frontDraw = _nextDraw;
+                        ALiVE_c2istar_frontPrev = _nextPreviousLines;
+                        ALiVE_c2istar_frontCommanders = _nextCommanders;
+                        ALiVE_c2istar_frontLineInputs = _lineInputs;
+                    };
+                    if (_shadingChanged) then {
+                        ALiVE_c2istar_frontGrid = _nextGrid;
+                        ALiVE_c2istar_frontFill = _nextFill;
+                        ALiVE_c2istar_frontTiles = _nextTiles;
+                        ALiVE_c2istar_frontRectangles = _rects;
+                        ALiVE_c2istar_frontShadingInputs = _savedShading;
+                    };
+                    if (_arrowsChanged) then {
+                        ALiVE_c2istar_frontArrows = _nextArrows;
+                        ALiVE_c2istar_frontArrowInputs = _savedArrows;
+                    };
+                    // Keep at most two prior widths of this exact geometry. A scene change
+                    // invalidates the per-control selections, including style-only changes.
+                    if (_shadingChanged || {_linesChanged} || {_arrowsChanged}) then {
+                        ALiVE_c2istar_frontViewGeneration = (missionNamespace getVariable ["ALiVE_c2istar_frontViewGeneration", 0]) + 1;
+                        ALiVE_c2istar_frontZoomViews = [];
+                    } else {
+                        if (_zoomChanged) then {
+                            private _views = missionNamespace getVariable ["ALiVE_c2istar_frontZoomViews", []];
+                            _views pushBack [ALiVE_c2istar_frontBand, ALiVE_c2istar_frontBandBatches, ALiVE_c2istar_frontArrowBatches, ALiVE_c2istar_frontWorldView, ALiVE_c2istar_frontViewport];
+                            if (count _views > 2) then { _views deleteAt 0 };
+                            ALiVE_c2istar_frontZoomViews = _views;
+                        };
+                    };
+                    ALiVE_c2istar_frontBand = _nextBand;
+                    if (_linesChanged || {_zoomChanged}) then { ALiVE_c2istar_frontBandBatches = _bandBatches };
+                    if (_arrowsChanged || {_zoomChanged}) then { ALiVE_c2istar_frontArrowBatches = _arrowBatches };
+                    if (_linesChanged || {_zoomChanged} || {_shadingChanged} || {_arrowsChanged}) then { ALiVE_c2istar_frontViewport = _preparedViewport; ALiVE_c2istar_frontWorldView = _worldView };
+                    ALiVE_c2istar_frontCompletedInputs = _savedInputs;
+                    ALiVE_c2istar_frontDisplayed = _sequence;
+                    true
+                };
+                if (_linesChanged || {_shadingChanged} || {_arrowsChanged}) then {
+                    diag_log format ["ALiVE C2ISTAR front map: revision %1, %2 line markers, %3 lines, %4 attack arrows, %5 shading tiles", _sequence, count ALiVE_c2istar_frontMarkers, count ALiVE_c2istar_frontDraw, count ALiVE_c2istar_frontArrows, count ALiVE_c2istar_frontFill];
+                };
             };
-            "ALiVE_frontLines" addPublicVariableEventHandler { call ALiVE_c2istar_fnc_drawFront };
-            "ALiVE_frontTerritory" addPublicVariableEventHandler { call ALiVE_c2istar_fnc_drawFront };
+
+            // One scheduled worker shares the same soft budget across decoding, geometry and band work.
+            // Check after a bounded chunk, so even a slow client advances on each scheduler turn.
+            ALiVE_c2istar_frontInbox = [];
+            ALiVE_c2istar_frontPublication = [];
+            ALiVE_c2istar_frontTail = 0;
+            ALiVE_c2istar_frontEpoch = 0;
+            ALiVE_c2istar_frontDisplayed = 0;
+            ALiVE_c2istar_frontRequested = false;
+            ALiVE_c2istar_frontRunning = false;
+            ALiVE_c2istar_fnc_drawFront = {
+                isNil {
+                    ALiVE_c2istar_frontRequested = true;
+                    if (!ALiVE_c2istar_frontRunning) then {
+                        ALiVE_c2istar_frontRunning = true;
+                        [] spawn {
+                            private _budgetSeconds = 0.0005;
+                            private _sliceFrame = diag_frameNo;
+                            private _sliceStart = diag_tickTime;
+                            private _maxChunksPerFrame = 5;
+                            private _chunks = 0;
+                            private _workEpoch = 0;
+                            // Prioritize protocol progress while keeping one coherent render job.
+                            private _buildingFront = false;
+                            private _remainingHiddenRestarts = 3;
+                            private _rollingBack = false;
+                            private _checkpoint = {
+                                if (_sliceFrame != diag_frameNo) then {
+                                    _sliceFrame = diag_frameNo;
+                                    _sliceStart = diag_tickTime;
+                                    _chunks = 0;
+                                };
+                                _chunks = _chunks + 1;
+                                if (_chunks >= _maxChunksPerFrame || {diag_tickTime - _sliceStart >= _budgetSeconds}) then {
+                                    waitUntil {diag_frameNo != _sliceFrame};
+                                    _sliceFrame = diag_frameNo;
+                                    _sliceStart = diag_tickTime;
+                                    _chunks = 0;
+                                    if (_buildingFront && {ALiVE_c2istar_frontInbox isNotEqualTo []} && {_workEpoch == ALiVE_c2istar_frontEpoch}) then {
+                                        // Finish the first scene and any staged markers. Coalesce up to one
+                                        // four-packet inbox while hidden, then let a complete scene through.
+                                        if (_remainingHiddenRestarts > 0 && {ALiVE_c2istar_frontDisplayed > 0} && {_stagedMarkers isEqualTo []} && {!visibleMap} && {isNull findDisplay 12001}) then {
+                                            _remainingHiddenRestarts = _remainingHiddenRestarts - 1;
+                                            breakOut "frontWork";
+                                        };
+                                        // Share this worker's checkpoint budget. Dynamic scope masks the
+                                        // render flag inside the decoder, preventing recursive consumption.
+                                        private _buildingFront = false;
+                                        (ALiVE_c2istar_frontInbox select 0) call ALiVE_c2istar_fnc_decodeFront;
+                                        call _checkpoint;
+                                    };
+                                };
+                                if (!_rollingBack && {_workEpoch != ALiVE_c2istar_frontEpoch}) then { breakOut "frontWork" };
+                            };
+                            private _active = true;
+                            while {_active} do {
+                                private _packet = [];
+                                isNil {
+                                    _workEpoch = ALiVE_c2istar_frontEpoch;
+                                    if (ALiVE_c2istar_frontInbox isNotEqualTo []) then {
+                                        _packet = ALiVE_c2istar_frontInbox select 0;
+                                    } else {
+                                        _active = ALiVE_c2istar_frontRequested;
+                                        ALiVE_c2istar_frontRequested = false;
+                                        if (!_active) then { ALiVE_c2istar_frontRunning = false };
+                                    };
+                                    true
+                                };
+                                if (_active) then {
+                                    private _stagedMarkers = [];
+                                    call {
+                                        scopeName "frontWork";
+                                        if (_packet isNotEqualTo []) then {
+                                            _packet call ALiVE_c2istar_fnc_decodeFront;
+                                        } else {
+                                            private _buildingFront = true;
+                                            call ALiVE_c2istar_fnc_buildFront;
+                                            _remainingHiddenRestarts = 3;
+                                        };
+                                        call _checkpoint;
+                                    };
+                                    // A superseding snapshot or view change may abandon hidden markers.
+                                    if (_stagedMarkers isNotEqualTo []) then {
+                                        _rollingBack = true;
+                                        {
+                                            deleteMarkerLocal _x;
+                                            call _checkpoint;
+                                        } forEach _stagedMarkers;
+                                        _rollingBack = false;
+                                    };
+                                };
+                            };
+                        };
+                    };
+                    true
+                };
+            };
+            // Once the server announces support, also verify our sequence on the existing
+            // poll. This recovers a missed initial snapshot or final update without requiring
+            // another publication. An aligned probe gets no reply and never delays drawing.
+            ALiVE_c2istar_fnc_checkFront = {
+                if (isServer || {isNull player} || {diag_tickTime < (missionNamespace getVariable ["ALiVE_frontMapNextProbe", -1])}) exitWith {};
+                ALiVE_frontMapNextProbe = diag_tickTime + 5;
+                private _accepted = missionNamespace getVariable ["ALiVE_c2istar_frontPublication", []];
+                [_accepted param [0, 0]] remoteExecCall ["ALiVE_fnc_frontMapSync", 2];
+            };
+            "ALiVE_frontMapProtocol" addPublicVariableEventHandler { call ALiVE_c2istar_fnc_checkFront };
+            if ((missionNamespace getVariable ["ALiVE_frontMapProtocol", 0]) == 1) then { call ALiVE_c2istar_fnc_checkFront };
+            "ALiVE_frontMapPublished" addPublicVariableEventHandler { call ALiVE_c2istar_fnc_drawFront };
+            "ALiVE_frontLines" addPublicVariableEventHandler { if (isNil "ALiVE_frontMapPublished" && {isNil "ALiVE_frontMapProtocol"}) then { call ALiVE_c2istar_fnc_drawFront } };
+            "ALiVE_frontTerritory" addPublicVariableEventHandler { if (isNil "ALiVE_frontMapPublished" && {isNil "ALiVE_frontMapProtocol"}) then { call ALiVE_c2istar_fnc_drawFront } };
             "ALiVE_frontStyle" addPublicVariableEventHandler { call ALiVE_c2istar_fnc_drawFront };
+            addMissionEventHandler ["Map", {
+                if (_this select 0) then { call ALiVE_c2istar_fnc_drawFront } else { ALiVE_c2istar_frontLastView = [] };
+            }];
+            // The current publication can predate event registration for a joining player.
+            if (!isNull player && {!isNil "ALiVE_frontMapPublished"}) then { isNil { call ALiVE_c2istar_fnc_drawFront } };
             // a polyline marker is a hairline at every zoom, as thin as the grid (11 Dec), so the main map also draws each
             // stretch as a solid band at least 4 pixels and 30 m wide, readable zoomed in or out
             // the handler is kept as a function (#1270) so the Commander's tablet can put it on its own maps; its lines
@@ -1684,174 +2495,88 @@ switch(_operation) do {
                     private _br = _map ctrlMapScreenToWorld [(_cp select 0) + (_cp select 2), (_cp select 1) + (_cp select 3)];
                     private _vx0 = (_tl select 0) min (_br select 0); private _vx1 = (_tl select 0) max (_br select 0);
                     private _vy0 = (_tl select 1) min (_br select 1); private _vy1 = (_tl select 1) max (_br select 1);
-                    private _nTri = 0; private _nTile = 0;
-                    {
-                        _x params ["_d", "_bb"];
-                        if ((_bb select 2) >= _vx0 && {(_bb select 0) <= _vx1} && {(_bb select 3) >= _vy0} && {(_bb select 1) <= _vy1}) then {
-                            _map drawTriangle _d; _nTri = _nTri + count (_d select 0) / 3; _nTile = _nTile + 1;
-                        };
-                    } forEach (missionNamespace getVariable ["ALiVE_c2istar_frontFill", []]);
-                    { _map drawLine _x } forEach (missionNamespace getVariable ["ALiVE_c2istar_frontPrev", []]);
-                    private _draw = missionNamespace getVariable ["ALiVE_c2istar_frontDraw", []];
-                    if (_draw isEqualTo []) exitWith {};
-                    // the set screen pixels in metres (pixelW is a UI-scaled pixel, six of the screen's at 1080p: 11 Dec),
-                    // never narrower than the set metres
+                private _nTri = 0; private _nTile = 0;
+                private _draw = missionNamespace getVariable ["ALiVE_c2istar_frontDraw", []];
+                private _band = missionNamespace getVariable ["ALiVE_c2istar_frontBand", [-1, [], []]];
+                private _bands = missionNamespace getVariable ["ALiVE_c2istar_frontBandBatches", []];
+                private _attacks = missionNamespace getVariable ["ALiVE_c2istar_frontArrowBatches", []];
+                private _allWorld = missionNamespace getVariable ["ALiVE_c2istar_frontWorldView", []];
+                private _prepared = missionNamespace getVariable ["ALiVE_c2istar_frontViewport", []];
+                private _generation = missionNamespace getVariable ["ALiVE_c2istar_frontViewGeneration", 0];
+                if (_draw isNotEqualTo []) then {
                     (missionNamespace getVariable ["ALiVE_frontStyle", []]) params [["_wPx", 4], ["_wM", 30]];
                     private _px = (_map ctrlMapScreenToWorld [0.5, 0.5]) distance2D (_map ctrlMapScreenToWorld [0.5 + _wPx * safeZoneW / ((getResolution select 0) max 1), 0.5]);
                     private _w = (_px max _wM) / 2;
-                    // each line one strip of triangles, its sides offset along the bend's mean normal, so the band
-                    // reads as one solid piece with no joints showing through (AS 11 Dec). Worked out again only when the
-                    // lines or the zoom change (working it out every frame took 6 ms on Altis, 11 Dec)
-                    private _band = _map getVariable ["ALiVE_c2istar_frontBand", [-1, [], []]];   // kept per map: the tablet has two (#1270)
-                    if ((_band select 0) != _w || {!(_draw isEqualRef (_band select 1))}) then {
-                    _band = [_w, _draw, []];
-                    _map setVariable ["ALiVE_c2istar_frontBand", _band];
-                    private _twoSided = ((missionNamespace getVariable ["ALiVE_frontStyle", []]) param [19, "single"]) == "twosided";
-                    (missionNamespace getVariable ["ALiVE_c2istar_frontGrid", [0, 0, createHashMap]]) params ["_gCell", "_gW", "_gOwn"];
-                    private _gSides = if (_twoSided) then { private _v = values _gOwn; _v arrayIntersect _v } else { [] };
-                    private _fnc_ownAt = {
-                        params ["_px", "_py"];
-                        if (_gCell <= 0) exitWith { "" };
-                        _gOwn getOrDefault [(floor (_py / _gCell - 0.5)) * _gW + floor (_px / _gCell - 0.5), ""]
+                    // The tablet has two map controls. Reuse a complete band for this
+                    // control and generation while preparing a new width in the worker.
+                    private _tabletMap = ALiVE_c2istar_frontShow == "tablet";
+                    private _controlBand = if (_tabletMap) then { _map getVariable ["ALiVE_c2istar_frontBandView", []] } else { [] };
+                    private _previousView = if ((_controlBand param [0, -1]) == _generation) then { _controlBand select 1 } else { [] };
+                    private _previousWidth = if (_previousView isEqualTo []) then { -1 } else { (_previousView select 0) select 0 };
+                    if (_w != (_band select 0)) then {
+                        private _view = _previousView;
+                        if (_previousWidth != _w) then {
+                            private _alternate = (missionNamespace getVariable ["ALiVE_c2istar_frontZoomViews", []]) select { ((_x select 0) select 0) == _w };
+                            if (_alternate isNotEqualTo []) then {
+                                _view = _alternate select 0;
+                            } else {
+                                if (!ALiVE_c2istar_frontRunning || {_w != (missionNamespace getVariable ["ALiVE_c2istar_frontWidth", -1])}) then {
+                                    ALiVE_c2istar_frontWidth = _w;
+                                    call ALiVE_c2istar_fnc_drawFront;
+                                };
+                            };
+                        };
+                        if (_view isNotEqualTo []) then {
+                            _band = _view select 0;
+                            _bands = _view select 1;
+                            _attacks = _view select 2;
+                            _allWorld = _view select 3;
+                            _prepared = _view select 4;
+                        };
                     };
-                    {
-                        _x params ["_pts", "_rgba", ["_sdL", ""], ["_acrL", []]];
-                        if (count _acrL != count _pts) then { _acrL = [] };
-                        // points that bend the line by less than a quarter of the band's width are left out: the band
-                        // looks the same with about half the pieces (AS 11 Dec: the band was 45% of the triangles)
-                        if (count _pts > 2) then {
-                            // a closed loop (a pocket) keeps its roundness: there the tolerance is also at most half a
-                            // percent of the loop's length (AS 11 Dec: small pockets came out with 5 or 6 corners)
-                            private _tol = _w * 0.5;
-                            if ((_pts select 0) isEqualTo (_pts select (count _pts - 1))) then {
-                                private _per = 0; for "_i" from 0 to (count _pts - 2) do { _per = _per + ((_pts select _i) distance2D (_pts select (_i + 1))) };
-                                _tol = _tol min (_per * 0.005);
-                            };
-                            private _kept = [_pts select 0]; private _keptA = [_acrL param [0, ""]];
-                            for "_i" from 1 to (count _pts - 2) do {
-                                private _a = _kept select (count _kept - 1); private _p = _pts select _i; private _b = _pts select (_i + 1);
-                                private _dx = (_b select 0) - (_a select 0); private _dy = (_b select 1) - (_a select 1);
-                                private _l = sqrt (_dx * _dx + _dy * _dy);
-                                private _off = if (_l < 0.001) then { 0 } else { abs (_dx * ((_a select 1) - (_p select 1)) - ((_a select 0) - (_p select 0)) * _dy) / _l };
-                                if (_off > _tol) then { _kept pushBack _p; _keptA pushBack (_acrL param [_i, ""]) };
-                            };
-                            _kept pushBack (_pts select (count _pts - 1)); _keptA pushBack (_acrL param [count _pts - 1, ""]);
-                            _pts = _kept;
-                            if (_acrL isNotEqualTo []) then { _acrL = _keptA };
-                        };
-                        private _c = count _pts;
-                        if (_c >= 2) then {
-                            private _lft = []; private _rgt = [];
-                            for "_i" from 0 to (_c - 1) do {
-                                private _p = _pts select _i;
-                                private _a = _pts select ((_i - 1) max 0); private _b = _pts select ((_i + 1) min (_c - 1));
-                                private _dx = (_b select 0) - (_a select 0); private _dy = (_b select 1) - (_a select 1);
-                                private _len = sqrt (_dx * _dx + _dy * _dy) max 0.001;
-                                private _nx = -_dy / _len * _w; private _ny = _dx / _len * _w;
-                                _lft pushBack [(_p select 0) + _nx, (_p select 1) + _ny, 0];
-                                _rgt pushBack [(_p select 0) - _nx, (_p select 1) - _ny, 0];
-                            };
-                            // two-sided (Spyder, 11 Dec): the band split down the middle, the half on the line's own ground
-                            // in its colour and the half across in the colour of the side holding the ground there. Which
-                            // way is its own ground is found by looking a cell and a bit to each side of the line
-                            private _own = 1; private _across = [];
-                            if (_twoSided && {_acrL isNotEqualTo []}) then {
-                                // from the server: own ground on the left, the side across at each point
-                                _across = _acrL apply { [_x, _sdL] };
-                            };
-                            if (_twoSided && {_across isEqualTo []} && {_gCell > 0}) then {
-                                private _votes = 0;
-                                for "_i" from 0 to (_c - 1) do {
-                                    private _p = _pts select _i;
-                                    private _ux = ((_lft select _i select 0) - (_p select 0)) / _w; private _uy = ((_lft select _i select 1) - (_p select 1)) / _w;
-                                    // a cell and a bit out first; where that square is cut by the front or the coast (no
-                                    // whole square there), two and three cells out (Camp Tempest on Stratis, 11 Dec)
-                                    private _sa = ""; private _sb = "";
-                                    {
-                                        private _d = _gCell * _x;
-                                        if (_sa == "") then { _sa = [(_p select 0) + _ux * _d, (_p select 1) + _uy * _d] call _fnc_ownAt };
-                                        if (_sb == "") then { _sb = [(_p select 0) - _ux * _d, (_p select 1) - _uy * _d] call _fnc_ownAt };
-                                    } forEach [1.2, 2.2, 3.2];
-                                    if (_sa == _sdL) then { _votes = _votes + 1 };
-                                    if (_sb == _sdL) then { _votes = _votes - 1 };
-                                    _across pushBack [_sb, _sa];
-                                };
-                                if (_votes < 0) then { _own = -1 };
-                            };
-                            private _mid = _pts apply { [_x select 0, _x select 1, 0] };
-                            // in pieces of 32 stretches, each with its bounds, so a frame draws only the pieces in view
-                            for "_i0" from 0 to (_c - 2) step 32 do {
-                                private _i1 = (_i0 + 31) min (_c - 2);
-                                private _bb = [1e9, 1e9, -1e9, -1e9];
-                                for "_i" from _i0 to (_i1 + 1) do {
-                                    { _bb = [(_bb select 0) min (_x select 0), (_bb select 1) min (_x select 1), (_bb select 2) max (_x select 0), (_bb select 3) max (_x select 1)] } forEach [_lft select _i, _rgt select _i];
-                                };
-                                if (_twoSided && {_across isNotEqualTo []}) then {
-                                    // own half, then the half across in the colour most of this piece has across from it
-                                    private _ownE = [_rgt, _lft] select (_own > 0); private _accE = [_lft, _rgt] select (_own > 0);
-                                    private _cnt = createHashMap;
-                                    for "_i" from _i0 to (_i1 + 1) do {
-                                        private _s = (_across select _i) select ([1, 0] select (_own > 0));
-                                        if (_s != "" && {_s != _sdL}) then { _cnt set [_s, (_cnt getOrDefault [_s, 0]) + 1] };
-                                    };
-                                    private _bs = ""; private _bn = 0; { if (_y > _bn) then { _bn = _y; _bs = _x } } forEach _cnt;
-                                    // none found (a pocket on the coast has no whole square across from it, Camp Tempest on
-                                    // Stratis, 11 Dec): the other side, when the map holds only one other side
-                                    if (_bs == "") then {
-                                        private _oth = _gSides - [_sdL, ""];
-                                        if (count _oth == 1) then { _bs = _oth select 0 };
-                                    };
-                                    // each half in its side's colour darkened by 30%, at the Line Opacity setting, so a
-                                    // red half shows against hatched enemy ground and the map still shows through
-                                    // (AS 11 Dec: overlays stay half see-through, the contrast comes from the colour)
-                                    private _fnc_dark = { params ["_c"]; [(_c select 0) * 0.7, (_c select 1) * 0.7, (_c select 2) * 0.7, _rgba select 3] };
-                                    private _rgbA = [_rgba] call _fnc_dark;
-                                    private _rgbB = +_rgbA;
-                                    if (_bs != "") then {
-                                        _rgbB = [[switch (_bs) do { case "WEST": {west}; case "EAST": {east}; case "GUER": {resistance}; default {civilian} }, false] call BIS_fnc_sideColor] call _fnc_dark;
-                                    };
-                                    {
-                                        _x params ["_edge", "_col"];
-                                        private _tri = [];
-                                        for "_i" from _i0 to _i1 do {
-                                            _tri append [_mid select _i, _edge select _i, _mid select (_i + 1), _edge select _i, _edge select (_i + 1), _mid select (_i + 1)];
-                                        };
-                                        (_band select 2) pushBack [[_tri, _col, "#(rgb,1,1,1)color(1,1,1,1)"], _bb];
-                                    } forEach [[_ownE, _rgbA], [_accE, _rgbB]];
-                                } else {
-                                    private _tri = [];
-                                    for "_i" from _i0 to _i1 do {
-                                        _tri append [_lft select _i, _rgt select _i, _lft select (_i + 1), _rgt select _i, _rgt select (_i + 1), _lft select (_i + 1)];
-                                    };
-                                    (_band select 2) pushBack [[_tri, _rgba, "#(rgb,1,1,1)color(1,1,1,1)"], _bb];
-                                };
-                            };
-                        };
-                    } forEach _draw;
+                    if (_tabletMap && {_w == (_band select 0)} && {_previousWidth != _w}) then {
+                        _map setVariable ["ALiVE_c2istar_frontBandView", [_generation, [_band, _bands, _attacks, _allWorld, _prepared]]];
                     };
-                    private _fnc_inView = { params ["_bb"]; (_bb select 2) >= _vx0 && {(_bb select 0) <= _vx1} && {(_bb select 3) >= _vy0} && {(_bb select 1) <= _vy1} };
-                    {
-                        _x params ["_d", "_bb"];
-                        if ([_bb] call _fnc_inView) then { _map drawTriangle _d; _nTri = _nTri + count (_d select 0) / 3 };
-                    } forEach (_band select 2);
-                    // attack arrows, solid (drawArrow draws a striped shaft): a shaft as wide as the band, a head three
-                    // times as wide
-                    {
-                        _x params ["_f", "_t", "_rgba"];
-                        private _len = _f distance2D _t;
-                        private _m = _w * 2.4;
-                        if (_len > 1 && {[[((_f select 0) min (_t select 0)) - _m, ((_f select 1) min (_t select 1)) - _m, ((_f select 0) max (_t select 0)) + _m, ((_f select 1) max (_t select 1)) + _m]] call _fnc_inView}) then {
-                            private _ux = ((_t select 0) - (_f select 0)) / _len; private _uy = ((_t select 1) - (_f select 1)) / _len;
-                            private _hl = (_len * 0.3) min (_w * 8);
-                            private _bx = (_t select 0) - _ux * _hl; private _by = (_t select 1) - _uy * _hl;
-                            private _sw = _w * 0.8; private _hw = _w * 2.4;
-                            _map drawTriangle [[
-                                [(_f select 0) - _uy * _sw, (_f select 1) + _ux * _sw, 0], [(_f select 0) + _uy * _sw, (_f select 1) - _ux * _sw, 0], [_bx + _uy * _sw, _by - _ux * _sw, 0],
-                                [(_f select 0) - _uy * _sw, (_f select 1) + _ux * _sw, 0], [_bx + _uy * _sw, _by - _ux * _sw, 0], [_bx - _uy * _sw, _by + _ux * _sw, 0],
-                                [_bx - _uy * _hw, _by + _ux * _hw, 0], [_bx + _uy * _hw, _by - _ux * _hw, 0], [_t select 0, _t select 1, 0]
-                            ], _rgba, "#(rgb,1,1,1)color(1,1,1,1)"];
+                    // A return to a cached zoom also sets the width for the next publication.
+                    // Do not cancel another control's outstanding request while it is building.
+                    if (!ALiVE_c2istar_frontRunning) then { ALiVE_c2istar_frontWidth = _w };
+                };
+                private _viewport = [_vx0, _vy0, _vx1, _vy1];
+                ALiVE_c2istar_frontLastView = _viewport;
+                private _selection = _allWorld;
+                if (_allWorld isEqualTo [] || {_vx0 > 0} || {_vy0 > 0} || {_vx1 < worldSize} || {_vy1 < worldSize}) then {
+                    private _cache = _map getVariable ["ALiVE_c2istar_frontView", []];
+                    private _sameView = (_cache param [0, -1]) == _generation && {(_cache select 1) == (_band select 0)};
+                    _selection = if (_sameView) then { _cache select 2 } else { _prepared };
+                    if ((_selection param [0, []]) isNotEqualTo _viewport) then {
+                        private _fill = missionNamespace getVariable ["ALiVE_c2istar_frontFill", []];
+                        private _sections = missionNamespace getVariable ["ALiVE_c2istar_frontHistory", []];
+                        private _near = if (_sameView) then { _cache select 3 } else { [] };
+                        private _extent = (_vx1 - _vx0) max (_vy1 - _vy0);
+                        private _padding = _extent * 0.02;
+                        if (_near isEqualTo [] || {_vx0 - _padding < (_near select 0)} || {_vy0 - _padding < (_near select 1)} || {_vx1 + _padding > (_near select 2)} || {_vy1 + _padding > (_near select 3)}) then {
+                            // In a broad view a second pass buys little. Test the full lists directly.
+                            _near = if (_extent < worldSize * 0.55) then {
+                                [_viewport, _fill, _sections, _bands, _attacks] call ALiVE_c2istar_fnc_nearFront
+                            } else { [] };
                         };
-                    } forEach (missionNamespace getVariable ["ALiVE_c2istar_frontArrows", []]);
+                        if (_near isNotEqualTo []) then {
+                            _fill = _near select 4;
+                            _sections = _near select 5;
+                            _bands = _near select 6;
+                            _attacks = _near select 7;
+                        };
+                        _selection = [_viewport, _fill, _sections, missionNamespace getVariable ["ALiVE_c2istar_frontPrev", []], _draw, _bands, _attacks, false] call ALiVE_c2istar_fnc_frontSelection;
+                        _map setVariable ["ALiVE_c2istar_frontView", [_generation, _band select 0, _selection, _near]];
+                    };
+                };
+                // Map drawing is immediate mode. Replay all visible commands on every frame.
+                { _map drawTriangle _x } forEach (_selection select 1);
+                { { _map drawLine _x } forEach _x } forEach (_selection select 2);
+                if (_draw isEqualTo []) exitWith {};
+                { _map drawTriangle _x } forEach (_selection select 3);
+                _nTri = _selection select 4;
+                _nTile = _selection select 5;
                     // what the front costs to draw, logged once a minute while the map is open
                     (missionNamespace getVariable ["ALiVE_c2istar_frontCost", [0, 0, diag_tickTime, 0, 0]]) params ["_ms", "_fr", "_since", "_sTri", "_sTile"];
                     _ms = _ms + (diag_tickTime - _ft0) * 1000; _fr = _fr + 1; _sTri = _sTri + _nTri; _sTile = _sTile + _nTile;
@@ -1874,6 +2599,7 @@ switch(_operation) do {
                 waitUntil { sleep 1; !isNull player };
                 while {true} do {
                     // Compare and update the same completed inputs as the broadcast handlers, without suspension.
+                    if ((missionNamespace getVariable ["ALiVE_frontMapProtocol", 0]) == 1) then { call ALiVE_c2istar_fnc_checkFront };
                     isNil { call ALiVE_c2istar_fnc_drawFront };
                     sleep 10;
                 };

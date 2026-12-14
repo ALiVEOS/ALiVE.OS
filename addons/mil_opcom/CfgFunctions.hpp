@@ -1,6 +1,14 @@
 class cfgFunctions {
         class PREFIX {
                 class COMPONENT {
+                        class frontMapDelta {
+                            file = "\x\alive\addons\mil_opcom\fnc_frontMapDelta.sqf";
+                            ALIVE_RECOMPILE;
+                        };
+                        class frontMapSync {
+                            file = "\x\alive\addons\mil_opcom\fnc_frontMapSync.sqf";
+                            ALIVE_RECOMPILE;
+                        };
                         class OPCOM {
                                 description = "The main class";
                                 file = "\x\alive\addons\mil_opcom\fnc_OPCOM.sqf";
