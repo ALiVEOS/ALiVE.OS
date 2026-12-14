@@ -7530,6 +7530,24 @@ switch(_operation) do {
             if (count _found >= 2) then { _found } else { [[_hubPos getPos [10 + random 15, random 360]] call _fnc_snapToLand, random 360] }
         };
         private _made = 0;
+        // Saved from the moment it's set out, as a vehicle bought at a Recruitment point is: Player Logistics leaves out
+        // what a script makes until players use it, so a truck collected just before a restart and not driven yet was
+        // gone after it (#1294). Its key is its own: keyed on its spot, the next one set out there took it over
+        private _keep = {
+            params ["_o"];
+            if (isNil "ALiVE_SYS_LOGISTICS" || {isNull _o}) exitWith {};
+            _o setVariable ["ALiVE_sys_logistics_ID", format ["%1_collect_%2_%3", typeOf _o, (systemTimeUTC select [0, 6]) joinString "", round (random 1e5)], true];
+            // Destroyed, it leaves the save: the hook that records a wreck only runs where the vehicle is local, so one
+            // blown up with a player driving came back whole
+            _o addMPEventHandler ["MPKilled", {
+                if (isServer && {!isNil "ALiVE_SYS_LOGISTICS"}) then {
+                    private _id = (_this select 0) getVariable ["ALiVE_sys_logistics_ID", ""];
+                    if (_id != "") then { [ALiVE_SYS_LOGISTICS, "removeObject", [_id]] call ALIVE_fnc_logistics };
+                };
+            }];
+            [ALiVE_SYS_LOGISTICS, "setEH", [_o]] call ALIVE_fnc_logistics;
+            [ALiVE_SYS_LOGISTICS, "keep", [_o]] call ALIVE_fnc_logistics;
+        };
 
         // crates and defence stores
         {
@@ -7539,6 +7557,7 @@ switch(_operation) do {
                 _o setDir _dir;
                 // Recycle at a hub clears it; the crates are paid for together, so nothing comes back
                 _o setVariable ["ALiVE_hub_made", [[_logic, "registryID"] call MAINCLASS, _faction, 0], true];
+                [_o] call _keep;
                 _made = _made + 1;
             };
         } forEach (_fm param [1, []]);
@@ -7558,6 +7577,7 @@ switch(_operation) do {
                 _v setDir _dir;
                 // Recycle at a hub gives its one point back to the force pool
                 _v setVariable ["ALiVE_hub_made", [[_logic, "registryID"] call MAINCLASS, _faction, 1], true];
+                [_v] call _keep;
                 _made = _made + 1;
             };
         } forEach (_fm param [2, []]);
