@@ -1600,7 +1600,10 @@ ALiVE_fnc_INS_addRoadblockHoldAction = {
 
                         [getPosATL _charge, 30] remoteExec ["ALiVE_fnc_RemoveComposition", 2];
 
-                        ["Nice Job", format ["%1 disabled the roadblock at grid %2!", name _caller, mapGridPosition _target], false, "side"] remoteExec ["ALIVE_fnc_taskSubtitle", side (group _caller)];
+                        // not with Insurgency Event Messages on Hide (#1280)
+                        if !(missionNamespace getVariable ["ALiVE_INS_hideEventMessages", false]) then {
+                            ["Nice Job", format ["%1 disabled the roadblock at grid %2!", name _caller, mapGridPosition _target], false, "side"] remoteExec ["ALIVE_fnc_taskSubtitle", side (group _caller)];
+                        };
 
                         if (_target getVariable [QGVAR(ROADBLOCK_HELPER), false]) then {
                             deleteVehicle _target;
@@ -2978,7 +2981,7 @@ ALiVE_fnc_INS_recruiterPresence = {
                     ["ALiVE OPCOM: the recruiter at the Recruitment HQ near %1 was killed; that town skips %2 recruitment(s)", mapGridPosition _hq, _skips] call ALiVE_fnc_dump;
                     if (isNull _instigator) then { _instigator = _killer };
                     // told only to a side that's his enemy: a player on his own side who shoots him gets no success
-                    if (isPlayer _instigator && {((side group _dead) getFriend (side group _instigator)) < 0.6} && {!(_hq getVariable ["ALiVE_INS_recruiterTaskOpen", false])}) then {
+                    if (isPlayer _instigator && {((side group _dead) getFriend (side group _instigator)) < 0.6} && {!(_hq getVariable ["ALiVE_INS_recruiterTaskOpen", false])} && {!(missionNamespace getVariable ["ALiVE_INS_hideEventMessages", false])}) then {
                         ["notify", ["STR_ALIVE_OPCOM_RECRUITER_KILLED", _hq getVariable ["ALiVE_INS_recruiterTown", mapGridPosition _hq], "STR_ALIVE_OPCOM_RECRUITER_KILLED_SHORT"]] remoteExec ["ALiVE_fnc_OPCOMHVT", side group _instigator];
                     };
                 }];
@@ -3029,7 +3032,7 @@ ALiVE_fnc_INS_recruiterPresence = {
                 ["ALiVE OPCOM: the recruiter at the Recruitment HQ near %1 gave himself up; that town skips %2 recruitment(s)", mapGridPosition _HQ, _skips] call ALiVE_fnc_dump;
                 // the side of the player who cornered him is told
                 private _taker = allPlayers select { alive _x && {(_x distance _unit) < 25} && {(_sideObj getFriend side group _x) < 0.6} };
-                if (_taker isNotEqualTo []) then {
+                if (_taker isNotEqualTo [] && {!(missionNamespace getVariable ["ALiVE_INS_hideEventMessages", false])}) then {
                     ["notify", ["STR_ALIVE_OPCOM_RECRUITER_TAKEN", _town,"STR_ALIVE_OPCOM_RECRUITER_TAKEN_SHORT"]] remoteExec ["ALiVE_fnc_OPCOMHVT", side group (_taker select 0)];
                 };
                 // the players' now: nothing here deletes him

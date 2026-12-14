@@ -234,6 +234,8 @@ private _processedBuildings = [];
                 // their side. If not (capture at range, no units within
                 // radius) use a generic "Friendly forces" label and
                 // broadcast to every friendly side of this OPCOM.
+                // None with Insurgency Event Messages on Hide (#1280).
+                if (missionNamespace getVariable ["ALiVE_INS_hideEventMessages", false]) then { continue };
                 if (isNull _caller) then {
                     private _msg = format [_subtitleText, "Friendly forces", mapGridPosition _building];
                     {

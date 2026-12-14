@@ -383,6 +383,14 @@ switch (_operation) do {
         // how many minutes friendly forces must stay near an installation before it counts as taken apart (#1230)
         private _friendlyDisableMinutes = parseNumber format ["%1", _logic getvariable ["asym_friendlyDisableMinutes", 5]];
 
+        // Insurgency Event Messages (#1280): Hide on any insurgent commander keeps them from players for the mission.
+        // Public, as the roadblock's message is sent by the player who cleared it
+        if (_type == "asymmetric" && {(toLower format ["%1", _logic getVariable ["asym_eventMessages", "show"]]) == "hide"}) then {
+            ALiVE_INS_hideEventMessages = true;
+            publicVariable "ALiVE_INS_hideEventMessages";
+            ["OPCOM (%1) insurgency event messages are hidden from players", _type] call ALiVE_fnc_dump;
+        };
+
         // Issue #355 - asymmetric progressive recruitment. Controls
         // whether insurgent recruitment unlocks heavier vehicle
         // tiers as aggregate hostility rises. "off" preserves the

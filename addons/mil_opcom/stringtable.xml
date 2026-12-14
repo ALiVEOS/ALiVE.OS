@@ -1159,6 +1159,46 @@
     <Russian>Вкл., пауза 30 мин</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_OPCOM_ASYM_EVENTMSG">
+    <English>Insurgency Event Messages:</English>
+    <Chinese>叛亂事件訊息：</Chinese>
+    <Chinesesimp>叛乱事件消息：</Chinesesimp>
+    <Spanish>Mensajes de eventos insurgentes:</Spanish>
+    <French>Messages d'événements insurgés :</French>
+    <Portuguese>Mensagens de eventos insurgentes:</Portuguese>
+    <Russian>Сообщения о событиях повстанцев:</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_OPCOM_ASYM_EVENTMSG_COMMENT">
+    <English>Insurgency (Asymmetric) only. Whether players get a message when a recruiter is killed or captured, a roadblock is cleared, or an installation (IED factory or drug lab, weapons depot, recruitment HQ) is taken apart.\n\n• Show: the messages appear as they always have.\n• Hide: no messages. Players find out from what they see on the ground, such as the papers on a recruiter's body.\n\nThis is for the whole mission: with more than one insurgent commander, Hide on any of them hides the messages for all. Task updates and the High Value Target messages are not affected.</English>
+    <Chinese>僅限叛亂（非對稱）。當招募者被擊斃或俘虜、路障被清除，或設施（IED 工廠或毒品實驗室、武器庫、招募總部）被拆除時，玩家是否會收到訊息。\n\n• 顯示：訊息照常出現。\n• 隱藏：不顯示訊息。玩家需從現場所見得知，例如招募者屍體上的文件。\n\n此設定適用於整個任務：若有多個叛亂指揮官，只要其中一個選擇隱藏，所有訊息都會隱藏。任務更新與高價值目標訊息不受影響。</Chinese>
+    <Chinesesimp>仅限叛乱（非对称）。当招募者被击毙或俘虏、路障被清除，或设施（IED 工厂或毒品实验室、武器库、招募总部）被拆除时，玩家是否会收到消息。\n\n• 显示：消息照常出现。\n• 隐藏：不显示消息。玩家需从现场所见得知，例如招募者尸体上的文件。\n\n此设置适用于整个任务：若有多个叛乱指挥官，只要其中一个选择隐藏，所有消息都会隐藏。任务更新与高价值目标消息不受影响。</Chinesesimp>
+    <Spanish>Solo Insurgencia (Asimétrico). Indica si los jugadores reciben un mensaje cuando un reclutador muere o es capturado, se despeja un control de carretera o se desmantela una instalación (fábrica de IED o laboratorio de drogas, depósito de armas, cuartel de reclutamiento).\n\n• Mostrar: los mensajes aparecen como siempre.\n• Ocultar: sin mensajes. Los jugadores se enteran por lo que ven sobre el terreno, como los papeles en el cuerpo de un reclutador.\n\nVale para toda la misión: con más de un comandante insurgente, Ocultar en cualquiera de ellos oculta los mensajes de todos. No afecta a los avisos de tareas ni a los mensajes del objetivo de alto valor.</Spanish>
+    <French>Insurrection (Asymétrique) uniquement. Indique si les joueurs reçoivent un message quand un recruteur est tué ou capturé, qu'un barrage routier est dégagé ou qu'une installation (fabrique d'IED ou laboratoire de drogue, dépôt d'armes, QG de recrutement) est démantelée.\n\n• Afficher : les messages apparaissent comme d'habitude.\n• Masquer : aucun message. Les joueurs l'apprennent par ce qu'ils voient sur le terrain, comme les papiers sur le corps d'un recruteur.\n\nValable pour toute la mission : avec plusieurs commandants insurgés, Masquer sur l'un d'eux masque les messages de tous. Les mises à jour de tâches et les messages de la cible de grande valeur ne sont pas concernés.</French>
+    <Portuguese>Apenas Insurgência (Assimétrico). Define se os jogadores recebem uma mensagem quando um recrutador é morto ou capturado, um bloqueio de estrada é removido ou uma instalação (fábrica de IED ou laboratório de drogas, depósito de armas, QG de recrutamento) é desmontada.\n\n• Mostrar: as mensagens aparecem como sempre.\n• Ocultar: sem mensagens. Os jogadores ficam a saber pelo que veem no terreno, como os papéis no corpo de um recrutador.\n\nVale para toda a missão: com mais de um comandante insurgente, Ocultar em qualquer um deles oculta as mensagens de todos. As atualizações de tarefas e as mensagens do alvo de alto valor não são afetadas.</Portuguese>
+    <Russian>Только для режима «Повстанцы (асимметричный)». Получают ли игроки сообщение, когда вербовщик убит или захвачен, блокпост убран или объект (мастерская СВУ или нарколаборатория, склад оружия, штаб вербовки) разобран.\n\n• Показывать: сообщения появляются как обычно.\n• Скрывать: сообщений нет. Игроки узнают об этом по тому, что видят на месте, например по бумагам на теле вербовщика.\n\nДействует на всю миссию: если командиров повстанцев несколько, «Скрывать» у любого из них скрывает сообщения всех. Обновления задач и сообщения о важной цели не затрагиваются.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_OPCOM_ASYM_EVENTMSG_SHOW">
+    <English>Show</English>
+    <Chinese>顯示</Chinese>
+    <Chinesesimp>显示</Chinesesimp>
+    <Spanish>Mostrar</Spanish>
+    <French>Afficher</French>
+    <Portuguese>Mostrar</Portuguese>
+    <Russian>Показывать</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_OPCOM_ASYM_EVENTMSG_HIDE">
+    <English>Hide</English>
+    <Chinese>隱藏</Chinese>
+    <Chinesesimp>隐藏</Chinesesimp>
+    <Spanish>Ocultar</Spanish>
+    <French>Masquer</French>
+    <Portuguese>Ocultar</Portuguese>
+    <Russian>Скрывать</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_OPCOM_ASYM_FRIENDLY_DISABLE">
     <English>Friendly AI disables installations:</English>
     <Chinese>友方 AI 禁用設施：</Chinese>

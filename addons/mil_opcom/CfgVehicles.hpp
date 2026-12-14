@@ -1201,6 +1201,20 @@ class CfgVehicles {
                         };
                         // how long friendly forces must stay near before they take it apart (#1230)
                         class asym_friendlyDisableMinutes : Edit { property = "ALiVE_mil_opcom_asym_friendlyDisableMinutes"; displayName = "$STR_ALIVE_OPCOM_ASYM_FRIENDLY_DISABLE_MINUTES"; tooltip = "$STR_ALIVE_OPCOM_ASYM_FRIENDLY_DISABLE_MINUTES_COMMENT"; typeName = "NUMBER"; defaultValue = "5"; ALiVE_showWhen[] = {{"asym_friendlyDisableInstallations", "is", {"proximity", "both"}}}; };
+                        // the pop-ups when a recruiter is killed, a roadblock cleared or an installation taken apart (#1280)
+                        class asym_eventMessages : Combo
+                        {
+                                property = "ALiVE_mil_opcom_asym_eventMessages";
+                                displayName = "$STR_ALIVE_OPCOM_ASYM_EVENTMSG";
+                                tooltip = "$STR_ALIVE_OPCOM_ASYM_EVENTMSG_COMMENT";
+                                typeName = "STRING";
+                                defaultValue = """show""";
+                                class Values
+                                {
+                                    class show { name = "$STR_ALIVE_OPCOM_ASYM_EVENTMSG_SHOW"; value = "show"; default = 1; };
+                                    class hide { name = "$STR_ALIVE_OPCOM_ASYM_EVENTMSG_HIDE"; value = "hide"; };
+                                };
+                        };
 
                         // ---- Asymmetric: installation interiors --------------------------
                         class HDR_INTERIORS : ALiVE_ModuleSubTitle { property = "ALiVE_mil_opcom_HDR_INTERIORS"; displayName = "INSURGENCY - INSTALLATION INTERIORS"; ALiVE_showWhen[] = {{"controltype", "is", "asymmetric"}}; };
