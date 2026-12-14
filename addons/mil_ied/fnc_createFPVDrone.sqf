@@ -8,7 +8,7 @@ An FPV suicide drone sent at a player by the bomber and drone dispatcher (fnc_IE
 
 The drone is the side's vanilla quadcopter (or Drone Class) with a dummy of its warhead under it. It flies to the
 player 40 m over the ground weaving a little, and faster and harder while it is shot at (Drone Evasion); within 150 m it makes its attack run, swinging in from a random side and
-weaving as it closes (the warning is its rotors), then dives. With Drone Evasion on High a vehicle with a crewed gun is
+weaving as it closes (the warning is its rotors), then dives. With Drone Evasion on High, and for about half the drones on Mixed, a vehicle with a crewed gun is
 attacked from above instead (#1297): it climbs out of reach, crosses higher than the guns can be raised and drops on it. When it reaches him it is
 removed and the real warhead is made and set off there (measured on the NUC, DRN46 to DRN51: a warhead carried on
 the drone does not hurt a vehicle; one made at the moment of the hit does, if it comes in 45 degrees down from in
@@ -650,9 +650,11 @@ if (_debug) then {
 
 // the steering, every frame: cruise, then (from the final run) the warning hover and the dive
 _d set ["lastTurn", 0];
-_d set ["fly", switch (toUpper (ADDON getVariable ["Drone_Evasion", "NORMAL"])) do { case "OFF": { DRONE_FLY_OFF }; default { DRONE_FLY_NORMAL } }];
-// High: as Normal, and a vehicle with a crewed gun is attacked from above (#1297)
-_d set ["above", (toUpper (ADDON getVariable ["Drone_Evasion", "NORMAL"])) == "ABOVE"];
+private _evasion = toUpper (ADDON getVariable ["Drone_Evasion", "MIXED"]);
+_d set ["fly", switch (_evasion) do { case "OFF": { DRONE_FLY_OFF }; default { DRONE_FLY_NORMAL } }];
+// High: as Normal, and a vehicle with a crewed gun is attacked from above (#1297). Mixed: one or the other, picked here
+// once and kept whatever it is sent at
+_d set ["above", _evasion == "ABOVE" || {_evasion == "MIXED" && {random 1 < 0.5}}];
 { _d set [_x, 0] } forEach ["swingAt", "swingTo", "swingH", "swing", "evadeUntil"];
 // Drone Detectability at Very low (#1293): AI soldiers judge how easy it is to see and hear by its crew, so the crew is
 // made hard to see and hear. Vehicle gunners are still shown it below, from 400 m
@@ -1217,7 +1219,7 @@ _d set ["eh", addMissionEventHandler ["EachFrame", {
         };
         if (_d get "gone") then { continue };
 
-        // how it comes in, settled once for each target: from above at a vehicle with a crewed gun (Drone Evasion High), by
+        // how it comes in, settled once for each target: from above at a vehicle with a crewed gun (Drone Evasion High, or the half of Mixed), by
         // the highest any of its guns can be raised; low as before at men, unarmed vehicles and guns that reach straight up
         if !((_d getOrDefault ["topFor", objNull]) isEqualTo _tv) then {
             _d set ["topFor", _tv];
