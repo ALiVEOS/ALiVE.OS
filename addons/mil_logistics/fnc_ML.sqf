@@ -6111,6 +6111,7 @@ switch(_operation) do {
                 // Falls back to timer if no suitable heli class exists.
 
                 // Select heli and crate classes by side.
+                // Only BLUFOR has an ammunition slingload container; the other two sides send their ammunition cargo net.
                 private _heliClass = "";
                 private _crateClass = "";
                 switch (_eventSide) do {
@@ -6120,11 +6121,11 @@ switch(_operation) do {
                     };
                     case "EAST": {
                         _heliClass = "O_Heli_Transport_04_F";
-                        _crateClass = "O_Slingload_01_Ammo_F";
+                        _crateClass = "O_CargoNet_01_ammo_F";
                     };
                     case "GUER": {
                         _heliClass = "I_Heli_Transport_02_F";
-                        _crateClass = "I_Slingload_01_Ammo_F";
+                        _crateClass = "I_CargoNet_01_ammo_F";
                     };
                     default {
                         _heliClass = "B_Heli_Transport_03_F";
