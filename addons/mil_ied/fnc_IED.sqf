@@ -288,6 +288,10 @@ switch(_operation) do {
                         ADDON setVariable [_name, _v];
                     } forEach [["VB_Tell_Load", 1], ["VB_Tell_Low", 0], ["VB_Tell_Beep", 1], ["VB_Tell_Detector", 1], ["VB_Tell_Driver", 1]];
                     [ADDON, "IED_Engineer_Challenge",            _logic getVariable ["IED_Engineer_Challenge", 1]] call MAINCLASS;
+                    // Ambush Squad (#1282): 0 it comes in after the blast (default), 1 it waits near the IED; read by armIED
+                    private _ambushWait = _logic getVariable ["IED_Ambush_Waiting", 0];
+                    if (_ambushWait isEqualType "") then { _ambushWait = parseNumber _ambushWait };
+                    ADDON setVariable ["IED_Ambush_Waiting", _ambushWait];
                     // Trigger Man Chance (#578), percent; read by armIED.
                     private _dickerChance = _logic getVariable ["IED_Dicker_Chance", 0];
                     if (_dickerChance isEqualType "") then { _dickerChance = parseNumber _dickerChance };

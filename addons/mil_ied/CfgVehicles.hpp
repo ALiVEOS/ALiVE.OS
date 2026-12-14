@@ -86,6 +86,12 @@ class CfgVehicles {
                         class IED_Jammer_Carried_Radius : Edit { property = "ALiVE_mil_ied_IED_Jammer_Carried_Radius"; displayName = "$STR_ALIVE_IED_JAMMER_CARRIED_RADIUS"; tooltip = "$STR_ALIVE_IED_JAMMER_CARRIED_RADIUS_COMMENT"; defaultValue = """50"""; };
                         // A squad of the nearest hostile force comes in after a blast (ALiVE_fnc_IEDAmbush)
                         class IED_Ambush_Chance : Edit { property = "ALiVE_mil_ied_IED_Ambush_Chance"; displayName = "$STR_ALIVE_IED_AMBUSH_CHANCE"; tooltip = "$STR_ALIVE_IED_AMBUSH_CHANCE_COMMENT"; defaultValue = """0"""; };
+                        // it comes in after the blast, or is already lying near the IED
+                        class IED_Ambush_Waiting : Combo
+                        {
+                                property = "ALiVE_mil_ied_IED_Ambush_Waiting"; displayName = "$STR_ALIVE_IED_AMBUSH_WAITING"; tooltip = "$STR_ALIVE_IED_AMBUSH_WAITING_COMMENT"; defaultValue = """0""";
+                                class Values { class After{name="$STR_ALIVE_IED_AMBUSH_WAITING_NO";value="0";default=1;}; class Waiting{name="$STR_ALIVE_IED_AMBUSH_WAITING_YES";value="1";}; };
+                        };
                         // An area whose IEDs were all cleared stays clear, or is armed again after this many in-game hours
                         class IED_Rearm_Cleared : Combo
                         {

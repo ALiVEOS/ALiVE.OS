@@ -854,6 +854,42 @@
 <Key ID="STR_ALIVE_IED_AMBUSH_CHANCE_COMMENT">
     <English>How often a squad comes in after an IED goes off near players, to finish the survivors. It is the nearest hostile force's, so it matches whoever holds the area. It appears 150 to 300 m away out of sight, attacks, then pulls back after a few minutes or once half of it is down. Needs the profile system and a hostile force within 3 km; costs the commander nothing. Type a percentage, 0 to 100.</English>
 </Key>
+<Key ID="STR_ALIVE_IED_AMBUSH_WAITING">
+    <English>Ambush Squad</English>
+    <Chinese>伏擊小隊</Chinese>
+    <Chinesesimp>伏击小队</Chinesesimp>
+    <Spanish>Escuadra de emboscada</Spanish>
+    <French>Groupe d'embuscade</French>
+    <Portuguese>Esquadra de emboscada</Portuguese>
+    <Russian>Группа засады</Russian>
+</Key>
+<Key ID="STR_ALIVE_IED_AMBUSH_WAITING_NO">
+    <English>Comes in after the blast</English>
+    <Chinese>爆炸後才趕來</Chinese>
+    <Chinesesimp>爆炸后才赶来</Chinesesimp>
+    <Spanish>Llega después de la explosión</Spanish>
+    <French>Arrive après l'explosion</French>
+    <Portuguese>Chega depois da explosão</Portuguese>
+    <Russian>Приходит после взрыва</Russian>
+</Key>
+<Key ID="STR_ALIVE_IED_AMBUSH_WAITING_YES">
+    <English>Waits near the IED</English>
+    <Chinese>在IED附近埋伏</Chinese>
+    <Chinesesimp>在IED附近埋伏</Chinesesimp>
+    <Spanish>Espera cerca del IED</Spanish>
+    <French>Attend près de l'IED</French>
+    <Portuguese>Espera perto do IED</Portuguese>
+    <Russian>Ждёт рядом с СВУ</Russian>
+</Key>
+<Key ID="STR_ALIVE_IED_AMBUSH_WAITING_COMMENT">
+    <English>Where the squad is when the IED goes off. Comes in after the blast: it appears 150 to 300 m away once the IED has gone off. Waits near the IED: it lies hidden 80 to 180 m from the IED and attacks when it goes off, or sooner if you shoot at it or walk into it. Disarm the IED and it slips away. Ambush Chance sets how often there is a squad. At most two wait at once, only while players are near, and an IED without one can still get a squad after the blast.</English>
+    <Chinese>IED爆炸時小隊的位置。爆炸後才趕來：IED爆炸後，在150至300米外出現。在IED附近埋伏：藏在距IED 80至180米處，爆炸時發動攻擊；若你向它開火或走近，會提早攻擊。解除IED後，它會悄悄離開。出現的機率由伏擊機率決定。同時最多兩個小隊埋伏，且只在玩家附近出現；沒有埋伏小隊的IED，爆炸後仍可能有小隊趕來。</Chinese>
+    <Chinesesimp>IED爆炸时小队的位置。爆炸后才赶来：IED爆炸后，在150至300米外出现。在IED附近埋伏：藏在距IED 80至180米处，爆炸时发动攻击；若你向它开火或走近，会提前攻击。解除IED后，它会悄悄离开。出现的几率由伏击几率决定。同时最多两个小队埋伏，且只在玩家附近出现；没有埋伏小队的IED，爆炸后仍可能有小队赶来。</Chinesesimp>
+    <Spanish>Dónde está la escuadra cuando estalla el IED. Llega después de la explosión: aparece a entre 150 y 300 m cuando el IED ya ha estallado. Espera cerca del IED: se oculta a entre 80 y 180 m y ataca cuando estalla, o antes si le disparas o te topas con ella. Si desactivas el IED, se retira sin ruido. La probabilidad de emboscada decide cada cuánto hay una escuadra. Esperan dos como máximo a la vez, solo con jugadores cerca, y un IED sin escuadra aún puede recibir una tras la explosión.</Spanish>
+    <French>Où se trouve le groupe quand l'IED explose. Arrive après l'explosion : il apparaît à 150 à 300 m une fois l'IED explosé. Attend près de l'IED : il se cache à 80 à 180 m et attaque à l'explosion, ou plus tôt si vous lui tirez dessus ou tombez sur lui. Désamorcez l'IED et il s'éclipse. La probabilité d'embuscade règle la fréquence. Deux groupes au plus attendent en même temps, seulement quand des joueurs sont proches, et un IED sans groupe peut encore en attirer un après l'explosion.</French>
+    <Portuguese>Onde está a esquadra quando o IED explode. Chega depois da explosão: aparece a 150 a 300 m depois de o IED explodir. Espera perto do IED: fica escondida a 80 a 180 m e ataca quando ele explode, ou antes se disparares contra ela ou deres de caras com ela. Se desarmares o IED, retira-se em silêncio. A probabilidade de emboscada define a frequência. No máximo duas esperam ao mesmo tempo, só com jogadores por perto, e um IED sem esquadra ainda pode atrair uma depois da explosão.</Portuguese>
+    <Russian>Где находится группа, когда СВУ взрывается. Приходит после взрыва: появляется в 150–300 м уже после подрыва. Ждёт рядом с СВУ: прячется в 80–180 м и атакует при взрыве или раньше, если вы по ней стреляете или наткнулись на неё. Если обезвредить СВУ, группа тихо уходит. Как часто появляется группа, задаёт вероятность засады. Одновременно ждут не больше двух групп и только когда рядом игроки; к СВУ без группы она всё ещё может прийти после взрыва.</Russian>
+</Key>
 <Key ID="STR_ALIVE_IED_ENGINEER_CHALLENGE">
     <English>Engineer Challenge:</English>
     <Chinese>工兵挑戰：</Chinese>

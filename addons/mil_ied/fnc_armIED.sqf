@@ -250,6 +250,16 @@ private _gracePeriod = 15;
         };
     };
 
+    // Ambush Squad set to wait (#1282): the chance is rolled now, and the squad lies near the IED instead of coming in
+    // after the blast. One that finds no hidden spot in time still comes in afterwards.
+    if ((ADDON getVariable ["IED_Ambush_Waiting", 0]) == 1) then {
+        private _chance = ADDON getVariable ["IED_Ambush_Chance", 0];
+        if (_chance isEqualType "") then { _chance = parseNumber _chance };
+        private _due = _chance > 0 && {random 100 < _chance};
+        _ied setVariable ["ALiVE_IED_AmbushDue", _due];
+        if (_due) then { [getPosATL _ied, [], _ied] spawn ALiVE_fnc_IEDAmbush };
+    };
+
     // ---------------------------------------------------------------------
     // Polling-loop detonation model.
     // EmptyDetector-based triggers with ANY/PRESENT have synchronous-fire
@@ -575,6 +585,10 @@ private _gracePeriod = 15;
 
                 if (_shouldDetonate) then {
                     private _iedPos = getpos _ied;
+                    // a squad that waited for this one is told it went off; nil when squads only come in afterwards
+                    private _ambushDue = _ied getVariable "ALiVE_IED_AmbushDue";
+                    if (!isNil { _ied getVariable "ALiVE_IED_AmbushGroup" }) then { _ambushDue = false };
+                    _ied setVariable ["ALiVE_IED_WentOff", true];
                     deletevehicle (_ied getVariable ["Detect_Trigger", objNull]);
                     deletevehicle (_ied getVariable ["Det_Trigger",    objNull]);
                     deletevehicle (_ied getVariable ["Trigger",        objNull]);
@@ -593,7 +607,8 @@ private _gracePeriod = 15;
                     // a squad of the nearest hostile force may come in to finish the survivors
                     private _ambush = ADDON getVariable ["IED_Ambush_Chance", 0];
                     if (_ambush isEqualType "") then { _ambush = parseNumber _ambush };
-                    if (_ambush > 0 && {random 100 < _ambush}) then { [_explosionPos] spawn ALiVE_fnc_IEDAmbush };
+                    if (isNil "_ambushDue") then { _ambushDue = _ambush > 0 && {random 100 < _ambush} };
+                    if (_ambushDue) then { [_explosionPos] spawn ALiVE_fnc_IEDAmbush };
                 };
 
             }; // end isNull check
