@@ -5822,6 +5822,48 @@ switch (_operation) do {
         } forEachReversed _pendingOrders;
 
         _result = !_hasRemainingOrders;
+
+        // A group that has arrived waits for the rest of its order only so long (#1291, AshTray 13 Dec: an objective
+        // read "attacking" for 41 minutes with two groups standing on it and no enemy near, as the other two sent
+        // never came). The check above only runs when a group arrives, so with the last ones stuck or sent
+        // elsewhere nothing looked again until the one hour limit. Now, 5 minutes after a group arrives to an
+        // order still waiting on others, those others are let go of and this group reports in again, which
+        // completes the stage with the groups that are there. The late groups keep walking and join when they arrive
+        private _syncKey = format ["%1|%2", [_logic, "opcomID", ""] call ALiVE_fnc_HashGet, _objectiveIDToCheck];
+        private _issuedAt = _profilePendingOrder param [3, 0];
+        if (isNil "ALiVE_OPCOM_ordersSynced") then { ALiVE_OPCOM_ordersSynced = createHashMap };
+        if (_result) then {
+            ALiVE_OPCOM_ordersSynced set [_syncKey, _issuedAt];
+        } else {
+            [{
+                params ["_logic", "_row", "_syncKey"];
+                _row params ["", "_profileID", "_objectiveID", ["_issuedAt", 0]];
+                // the rest came in meanwhile and the stage is done, or another group that was waiting has already gone on
+                if ((ALiVE_OPCOM_ordersSynced getOrDefault [_syncKey, -1]) isEqualTo _issuedAt) exitWith {};
+                if ((ALiVE_OPCOM_ordersSynced getOrDefault [_syncKey + "|on", -1]) isEqualTo _issuedAt) exitWith {};
+                private _pendingOrders = [_logic, "pendingorders", []] call ALiVE_fnc_HashGet;
+                // still waiting on someone sent there with this group or before it. Groups sent there since are left to
+                // their own order: the first of those to arrive looks again in its turn
+                private _waiting = _pendingOrders select { (_x select 2) == _objectiveID };
+                private _late = _waiting select { (_x param [3, 0]) <= _issuedAt };
+                if (_late isEqualTo [] || {count _late < count _waiting}) exitWith {};
+                // this group is still there to report, with no newer order of its own
+                if (isNil { ([ALiVE_profileHandler, "profilesById"] call ALiVE_fnc_hashGet) get _profileID }) exitWith {};
+                if ((_pendingOrders findIf { (_x select 1) == _profileID }) >= 0) exitWith {};
+                private _objective = [_logic, "getobjectivebyid", _objectiveID] call ALiVE_fnc_OPCOM;
+                if (isNil "_objective" || {[_objective, "deleted", false] call ALiVE_fnc_HashGet}) exitWith {};
+                private _tacomFSM = [_logic, "TACOM_FSM", -1] call ALiVE_fnc_HashGet;
+                if (isNil "_tacomFSM" || {_tacomFSM isEqualType 0 && {_tacomFSM <= 0}} || {completedFSM _tacomFSM}) exitWith {};
+                { _pendingOrders deleteAt (_pendingOrders find _x) } forEach _late;
+                _pendingOrders pushBack _row;
+                ALiVE_OPCOM_ordersSynced set [_syncKey + "|on", _issuedAt];
+                ["ALiVE OPCOM %1: %2 has waited %3 min at %4 for %5 group(s) of its order that have not arrived, so it goes on without them", [_logic, "side", ""] call ALiVE_fnc_HashGet,
+                    _profileID, round ((missionNamespace getVariable ["ALiVE_OPCOM_arrivalWait", 300]) / 60), _objectiveID, count _late] call ALiVE_fnc_dump;
+                private _queue = _tacomFSM getFSMVariable ["_TACOM_QUEUE", []];
+                _queue pushBack ["completed", [_profileID, _objectiveID, [_objective, "tacom_state", "none"] call ALiVE_fnc_HashGet]];
+                _tacomFSM setFSMVariable ["_TACOM_QUEUE", _queue];
+            }, [_logic, _profilePendingOrder, _syncKey], missionNamespace getVariable ["ALiVE_OPCOM_arrivalWait", 300]] call CBA_fnc_waitAndExecute;
+        };
     };
 
     /*
