@@ -76,6 +76,11 @@ class cfgFunctions {
                                 file = "\x\alive\addons\mil_ied\fnc_iedJammerNear.sqf";
                                 ALIVE_RECOMPILE;
                         };
+                        class iedPhone {
+                                description = "A trigger man's phone: taken by a player, and used to set off his IED";
+                                file = "\x\alive\addons\mil_ied\fnc_iedPhone.sqf";
+                                ALIVE_RECOMPILE;
+                        };
                         class iedSpotters {
                                 description = "The insurgent groups that have spotted a player (bomber and FPV drone dispatch)";
                                 file = "\x\alive\addons\mil_ied\fnc_iedSpotters.sqf";

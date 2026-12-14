@@ -245,6 +245,12 @@ private _gracePeriod = 15;
                 }] remoteExecCall ["call", 2];
             },
             {}, [], 2, 10, true, false] remoteExec ["BIS_fnc_holdActionAdd", 0, _d];
+        // His phone, for the player who kills or catches him (#1283). His name is kept for the action, as a body loses
+        // it; the Detain action holds his own place in the join queue, so this one has a name and goes with the IED.
+        _d setVariable ["ALiVE_IED_PhoneName", name _d, true];
+        private _jip = "ALiVE_iedPhone_" + ((_d call BIS_fnc_netId) splitString ": " joinString "_");
+        _ied setVariable ["ALiVE_IED_PhoneJip", _jip];
+        ["offer", [_d]] remoteExec ["ALiVE_fnc_iedPhone", 0, _jip];
         if (ADDON getVariable ["debug", false]) then {
             ["ALIVE-%1 IED: trigger man %2 (%3) watching IED at %4 from %5 m, %6", time, name _d, _cls, getPosATL _ied, round (_d distance _ied), ["in the open", "indoors"] select _indoor] call ALiVE_fnc_dump;
         };
@@ -280,6 +286,7 @@ private _gracePeriod = 15;
         private _dickerMode = _ied getVariable ["ALiVE_IED_DickerMode", false];
         private _dicker     = _ied getVariable ["ALiVE_IED_Dicker", objNull];
         private _dickerAt   = -1;
+        private _phoneJip   = _ied getVariable ["ALiVE_IED_PhoneJip", ""];
         private _fnc_dickerFree = {
             alive _dicker && {!captive _dicker} && {lifeState _dicker != "INCAPACITATED"}
             && {!(_dicker getVariable ["ace_captives_isHandcuffed", false])} && {!(_dicker getVariable ["ace_captives_isSurrendering", false])}
@@ -338,7 +345,9 @@ private _gracePeriod = 15;
 
             // a Combat Support ground crew has stopped to deal with it (#690): it decides
             // what happens to this IED, so the trip checks wait until it lets go
-            if (_ied getVariable ["ALiVE_IED_Claimed", false]) then { continue };
+            // (a player ringing the trigger man's phone sets it off under their hands)
+            private _rung = _ied getVariable ["ALiVE_IED_Rung", false];
+            if (!_rung && {_ied getVariable ["ALiVE_IED_Claimed", false]}) then { continue };
 
             if (isNull _ied || !alive _ied || (_ied getVariable ["ALiVE_IED_Disarmed", false])) then {
                 _detonated = true;   // reuse the loop-exit flag; container may stay alive post-disarm
@@ -583,6 +592,8 @@ private _gracePeriod = 15;
                     };
                 };
 
+                if (_rung) then { _shouldDetonate = true };
+
                 if (_shouldDetonate) then {
                     private _iedPos = getpos _ied;
                     // a squad that waited for this one is told it went off; nil when squads only come in afterwards
@@ -613,6 +624,9 @@ private _gracePeriod = 15;
 
             }; // end isNull check
         }; // end while
+
+        // his phone is no use to players who join from now on
+        if (_phoneJip != "") then { remoteExec ["", _phoneJip] };
 
         // The IED is gone, disarmed or blown. A trigger man still free walks off and is removed
         // once no player is within 400 m; a detained or dead one is left to the players.

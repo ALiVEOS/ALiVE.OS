@@ -810,7 +810,43 @@
     <English>Trigger Man Chance (%)</English>
 </Key>
 <Key ID="STR_ALIVE_IED_DICKER_CHANCE_COMMENT">
-    <English>How many IEDs get a civilian trigger man watching from 40 to 150 m away, from inside a house among the civilians where there is one. While he is free he sets the IED off himself when anyone comes near, so a careful approach won't save you. Kill him, detain him or make him surrender and it won't go off when approached; disarm it as usual. ALiVE IEDs only. Type a percentage, 0 to 100.</English>
+    <English>How many IEDs get a civilian trigger man watching from 40 to 150 m away, from inside a house among the civilians where there is one. While he is free he sets the IED off himself when anyone comes near, so a careful approach won't save you. Kill him, detain him or make him surrender and it won't go off when approached; disarm it as usual, or take his phone and set it off from a safe distance. ALiVE IEDs only. Type a percentage, 0 to 100.</English>
+</Key>
+<Key ID="STR_ALIVE_IED_PHONE_TAKE">
+    <English>Take his phone</English>
+    <Chinese>拿走他的手機</Chinese>
+    <Chinesesimp>拿走他的手机</Chinesesimp>
+    <Spanish>Coger su teléfono</Spanish>
+    <French>Prendre son téléphone</French>
+    <Portuguese>Tirar-lhe o telemóvel</Portuguese>
+    <Russian>Забрать его телефон</Russian>
+</Key>
+<Key ID="STR_ALIVE_IED_PHONE_RING">
+    <English>Set off the IED with %1's phone</English>
+    <Chinese>用%1的手機引爆IED</Chinese>
+    <Chinesesimp>用%1的手机引爆IED</Chinesesimp>
+    <Spanish>Detonar el IED con el teléfono de %1</Spanish>
+    <French>Déclencher l'IED avec le téléphone de %1</French>
+    <Portuguese>Detonar o IED com o telemóvel de %1</Portuguese>
+    <Russian>Подорвать СВУ с телефона (%1)</Russian>
+</Key>
+<Key ID="STR_ALIVE_IED_PHONE_TAKEN">
+    <English>You've got the trigger man's phone. Get clear, then use it to set off his IED.</English>
+    <Chinese>你拿到了引爆手的手機。先撤到安全距離，再用它引爆他的IED。</Chinese>
+    <Chinesesimp>你拿到了引爆手的手机。先撤到安全距离，再用它引爆他的IED。</Chinesesimp>
+    <Spanish>Tienes el teléfono del activador. Aléjate y úsalo para detonar su IED.</Spanish>
+    <French>Vous avez le téléphone du déclencheur. Éloignez-vous, puis servez-vous-en pour faire sauter son IED.</French>
+    <Portuguese>Tens o telemóvel do detonador. Afasta-te e usa-o para detonar o IED dele.</Portuguese>
+    <Russian>Телефон подрывника у вас. Отойдите и подорвите с него его СВУ.</Russian>
+</Key>
+<Key ID="STR_ALIVE_IED_PHONE_JAMMED">
+    <English>No signal: a jammer near the IED is blocking the phone.</English>
+    <Chinese>沒有訊號：IED附近的干擾器擋住了手機。</Chinese>
+    <Chinesesimp>没有信号：IED附近的干扰器挡住了手机。</Chinesesimp>
+    <Spanish>Sin señal: un inhibidor cerca del IED bloquea el teléfono.</Spanish>
+    <French>Pas de réseau : un brouilleur près de l'IED bloque le téléphone.</French>
+    <Portuguese>Sem sinal: um bloqueador perto do IED está a cortar o telemóvel.</Portuguese>
+    <Russian>Нет сигнала: глушитель рядом с СВУ блокирует телефон.</Russian>
 </Key>
 <Key ID="STR_ALIVE_IED_DICKER_TYPE">
     <English>(Optional) Trigger Man Classes</English>
