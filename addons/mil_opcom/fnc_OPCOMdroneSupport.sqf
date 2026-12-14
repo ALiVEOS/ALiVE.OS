@@ -105,6 +105,8 @@ private _leaders = 0;
         private _known = (_lead targets [true, _range]) select {
             private _t = _x;
             alive _t && {(_t distance2D _c) < _reach} && {(_t distance _lead) > DRONE_MIN_RANGE}
+            // the leader can still take a captured vehicle for an enemy's: who is in it now decides (#1300)
+            && {(_side getFriend (["side", [_t]] call ALiVE_fnc_createFPVDrone)) < 0.6}
             && {!(["held", [_t]] call ALiVE_fnc_createFPVDrone)}
             && {(["height", [_t]] call ALiVE_fnc_createFPVDrone) < 25}
             && {isNull (_t getVariable ["ALiVE_IED_droneOn", objNull])}

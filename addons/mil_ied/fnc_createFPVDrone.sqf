@@ -43,11 +43,12 @@ Parameters:
 or a mode: ["eyes", [players]] (where they watch from: each body, and a Zeus's camera), ["nolink", [drone]] (every client: its UAV terminal can't connect to the drone),
 ["roofed", [unit or vehicle]] (is there a roof within 3 m over him), ["height", [object]] (its height over the
 ground, or over the sea where it is over water), ["operator", [group]] (has it a live AI UAV operator),
-["held", [unit or vehicle]] (is he a prisoner, or is everyone alive in it one), ["blow", [state, position ASL, fuse, on target]],
+["held", [unit or vehicle]] (is he a prisoner, or is everyone alive in it one), ["side", [unit or vehicle]] (whose side a target
+is on now: a captured vehicle is on the side of the men in it), ["blow", [state, position ASL, fuse, on target]],
 ["downed", [state, reason]], ["info", [state]] and ["end", [state, reason, drop]] (server).
 
 Returns:
-OBJECT - the drone, or objNull when none was launched (create); BOOL (roofed, operator, held); NUMBER (height)
+OBJECT - the drone, or objNull when none was launched (create); BOOL (roofed, operator, held); NUMBER (height); SIDE (side)
 
 Author:
 Jman
@@ -276,6 +277,21 @@ if (_this isEqualType [] && {(_this param [0, objNull]) isEqualType ""}) exitWit
             if (_who isKindOf "Man") exitWith { _who call _fnc_held };
             private _aboard = (crew _who) select { alive _x };
             _aboard isNotEqualTo [] && {(_aboard findIf { !(_x call _fnc_held) }) < 0}
+        };
+
+        case "side": {
+            // a man's group, the men in a vehicle, or with nobody alive in it the side last seen in it here; failing
+            // that, its own side in its config. A captured vehicle is never its first owner's (#1300)
+            _args params [["_who", objNull]];
+            if (_who isKindOf "Man") exitWith { side group _who };
+            private _aboard = (crew _who) select { alive _x };
+            if (_aboard isNotEqualTo []) exitWith {
+                private _cmd = effectiveCommander _who;
+                private _now = side group ([_aboard select 0, _cmd] select (_cmd in _aboard));
+                if ((_who getVariable ["ALiVE_IED_crewSide", sideUnknown]) != _now) then { _who setVariable ["ALiVE_IED_crewSide", _now] };
+                _now
+            };
+            _who getVariable ["ALiVE_IED_crewSide", [east, west, independent, civilian] param [getNumber (configOf _who >> "side"), civilian]]
         };
 
         case "release": {
@@ -862,12 +878,9 @@ _d set ["eh", addMissionEventHandler ["EachFrame", {
     private _fit = { alive _this && {!(["held", [_this]] call ALiVE_fnc_createFPVDrone)} && {!((vehicle _this) isKindOf "Air")} && {(["height", [vehicle _this]] call ALiVE_fnc_createFPVDrone) < 25}
         && {(_d get "boats") || {!((vehicle _this) isKindOf "Ship")}}
         && {_this isKindOf "Man" || {((crew _this) findIf { alive _x }) > -1} || {(_d get "abandoned") && {[_this] call ALiVE_fnc_vehicleAbandoned}}} };
-    // whose side a target is on: a man's group, a crewed vehicle's crew, an empty vehicle's own side in its config
-    private _fnc_tside = {
-        if (_this isKindOf "Man") exitWith { side group _this };
-        if (((crew _this) findIf { alive _x }) >= 0) exitWith { side _this };
-        [east, west, independent, civilian] param [getNumber (configOf _this >> "side"), civilian]
-    };
+    // whose side a target is on now, and whether that is a side hostile to the drone's
+    private _fnc_tside = { ["side", [_this]] call ALiVE_fnc_createFPVDrone };
+    private _foe = { ((_d get "side") getFriend (_this call _fnc_tside)) < 0.6 };
 
     // its target gone or no longer one it may go after: it searches round where it is
     private _fnc_research = {
@@ -1126,14 +1139,15 @@ _d set ["eh", addMissionEventHandler ["EachFrame", {
             continue;
         };
 
-        // the player; once, the nearest other player within 200 m instead
+        // the player; once, the nearest other player within 200 m instead. A vehicle its own side has captured since it
+        // was launched is let go the same way, and only a player of a hostile side takes its place (#1300)
         private _target = _d get "target";
         private _tv = vehicle _target;
-        if !(_target call _fit) then {
+        if !(_target call _fit && {_target call _foe}) then {
             private _next = objNull;
             if (!_retargeted) then {
                 _retargeted = true;
-                private _near = _players select { _x != _target && {_x call _fit} && {(_x distance _uav) < 200} && {!(_x call ALiVE_fnc_iedBomberSpares)}
+                private _near = _players select { _x != _target && {_x call _fit} && {_x call _foe} && {(_x distance _uav) < 200} && {!(_x call ALiVE_fnc_iedBomberSpares)}
                     && {isNull (_x getVariable ["ALiVE_IED_droneOn", objNull])} };
                 if (_near isNotEqualTo []) then {
                     _near = _near apply { [_x distance _uav, _x] };
@@ -1150,6 +1164,7 @@ _d set ["eh", addMissionEventHandler ["EachFrame", {
         };
         _target = _d get "target";
         if !(_target call _fit) exitWith { ["the player is gone, dead or in the air", false] call _fnc_end };
+        if !(_target call _foe) exitWith { ["its target is on its own side now", false] call _fnc_end };
         _tv = vehicle _target;
 
         if ((_d get "phase") == "terminal") then { continue };

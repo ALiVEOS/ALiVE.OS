@@ -1522,8 +1522,12 @@ switch(_operation) do {
                                     if ((ADDON getVariable ["Drone_Targets", "PLAYERS"]) == "ALL" && {random 1 < 0.5}) then {
                                         private _lead = leader _grp;
                                         private _vehOk = (ADDON getVariable ["Drone_Charge", "MEDIUM"]) != "SMALL";
+                                        // what it takes for an enemy can be its own side's: a captured vehicle stays one in its
+                                        // eyes, so who is in it now decides (#1300)
+                                        private _gSide = side _grp;
                                         private _ai = (_lead targets [true, _range]) select {
                                             alive _x && {(_x distance _lead) > 300}
+                                            && {(_gSide getFriend (["side", [_x]] call ALiVE_fnc_createFPVDrone)) < 0.6}
                                             && {!(["held", [_x]] call ALiVE_fnc_createFPVDrone)}
                                             && {(["height", [_x]] call ALiVE_fnc_createFPVDrone) < 25}
                                             && {isNull (_x getVariable ["ALiVE_IED_droneOn", objNull])}
@@ -1627,9 +1631,12 @@ switch(_operation) do {
                         {
                             private _grp = _x;
                             private _lead = leader _grp;
+                            private _gSide = side _grp;
                             private _ai = (_lead targets [true, _range]) select {
                                 private _t = _x;
                                 alive _t && {(_t distance _lead) > 300}
+                                // never its own side in a captured vehicle, which it may still take for an enemy (#1300)
+                                && {(_gSide getFriend (["side", [_t]] call ALiVE_fnc_createFPVDrone)) < 0.6}
                                 && {!(["held", [_t]] call ALiVE_fnc_createFPVDrone)}
                                 && {(_eyes findIf { (_x distance _t) < 1200 }) >= 0}
                                 && {(["height", [_t]] call ALiVE_fnc_createFPVDrone) < 25}
@@ -1667,7 +1674,7 @@ switch(_operation) do {
                                 && {isNull (_v getVariable ["ALiVE_IED_droneOn", objNull])}
                                 && {(count ALiVE_IED_drones) < (ADDON getVariable ["Drone_Max", 2])}
                                 && {(_players findIf { (_x distance _v) < 1200 }) > -1}) then {
-                                private _vSide = side _v;
+                                private _vSide = ["side", [_v]] call ALiVE_fnc_createFPVDrone;
                                 private _hostileV = _droneSides select { (_x getFriend _vSide) < 0.6 };
                                 if (_hostileV isEqualTo [] || {(random 100) >= _droneChance}) exitWith {};
                                 private _groups = (([_v, 150, _range, _hostileV] call ALiVE_fnc_iedSpotters) select {
