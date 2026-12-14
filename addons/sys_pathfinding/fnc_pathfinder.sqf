@@ -563,13 +563,19 @@ switch (_operation) do {
         };
         // First point of a leg, every 10 m, standing in deep water off any bridge deck; [] if none.
         private _fnc_swim = {
-            params ["_a", "_b"];
-            private _n = ceil ((_a distance2D _b) / 10) max 1;
-            private _dx = ((_b select 0) - (_a select 0)) / _n;
-            private _dy = ((_b select 1) - (_a select 1)) / _n;
+            params ["_a", "_b", ["_scanFromGoal", false]];
+            private _sampleCount = ceil ((_a distance2D _b) / 10) max 1;
+            private _startX = _a select 0;
+            private _startY = _a select 1;
+            private _stepX = ((_b select 0) - _startX) / _sampleCount;
+            private _stepY = ((_b select 1) - _startY) / _sampleCount;
             private _hit = [];
-            for "_i" from 0 to _n do {
-                private _p = [(_a select 0) + _dx * _i, (_a select 1) + _dy * _i];
+            // Only yes/no checks may start at the goal. Keep the original interpolation
+            // direction even then, so rounding at the water line cannot move a sample.
+            private _firstSample = if (_scanFromGoal) then {_sampleCount} else {0};
+            private _sampleStep = if (_scanFromGoal) then {-1} else {1};
+            for "_sampleIndex" from _firstSample to (_sampleCount - _firstSample) step _sampleStep do {
+                private _p = [_startX + _stepX * _sampleIndex, _startY + _stepY * _sampleIndex];
                 if ((getTerrainHeightASL _p) < _deep && {!([_p] call _fnc_onBridge)}) exitWith { _hit = _p };
             };
             _hit
@@ -579,8 +585,8 @@ switch (_operation) do {
         // waypoint before a crossing cannot see in a straight line, because the river bends between
         // them, was skipped and the group swam beside the bridge instead (Livonia).
         private _fnc_link = {
-            params ["_p", "_q", "_limit"];
-            if (([_p, _q] call _fnc_swim) isEqualTo []) exitWith { [] };
+            params ["_p", "_q", "_limit", ["_approachGoal", false]];
+            if (([_p, _q, _approachGoal] call _fnc_swim) isEqualTo []) exitWith { [] };
             private _m = [((_p select 0) + (_q select 0)) / 2, ((_p select 1) + (_q select 1)) / 2];
             private _cands = [];
             for "_r" from 100 to 500 step 100 do {
@@ -596,7 +602,15 @@ switch (_operation) do {
                 // shortest first, so nothing after this one fits either
                 if (_length > _limit) exitWith {};
                 if ((_v select 0) > 0 && {(_v select 1) > 0} && {(_v select 0) < worldSize} && {(_v select 1) < worldSize}
-                    && {(getTerrainHeightASL _v) >= _deep} && {([_p, _v] call _fnc_swim) isEqualTo []} && {([_v, _q] call _fnc_swim) isEqualTo []}
+                    && {(getTerrainHeightASL _v) >= _deep} && {
+                        // Check the approach from the fixed bank first. A blocked goal
+                        // can reject a bend without walking the leg from the ford.
+                        if (_approachGoal) then {
+                            ([_v, _q, true] call _fnc_swim) isEqualTo [] && {([_p, _v] call _fnc_swim) isEqualTo []}
+                        } else {
+                            ([_p, _v] call _fnc_swim) isEqualTo [] && {([_v, _q] call _fnc_swim) isEqualTo []}
+                        }
+                    }
                     // for a vehicle, open ground: not in a wood, a yard or against a rock, where it would stick
                     && {_onFoot || {(nearestTerrainObjects [_v, ["TREE", "SMALL TREE", "FOREST", "HOUSE", "BUILDING", "WALL", "ROCK", "ROCKS"], 12, false, true]) isEqualTo []}}) exitWith { _via = [_v] };
             } forEach _cands;
@@ -658,12 +672,16 @@ switch (_operation) do {
                     {
                         _x params ["_bound", "_i1", "_i2"];
                         if (_bound >= _bestLength) exitWith {};
+                        // A failed bank link rules out every pair that uses that end in this
+                        // direction. Its search limit depends only on the endpoint and the leg.
+                        if ((_toB select _i2) isEqualTo false || {(_fromA select _i1) isEqualTo false}) then { continue };
                         private _e1 = _ends select _i1;
                         private _e2 = _ends select _i2;
                         if (([_e1, _e2] call _fnc_swim) isEqualTo []) then {
                             // the rest of the way is at least the straight line, so a link longer than this cannot fit
                             if ((_fromA select _i1) isEqualTo 0) then { _fromA set [_i1, [_a, _e1, _maxLength - (_e1 distance2D _b)] call _fnc_link] };
-                            if ((_toB select _i2) isEqualTo 0) then { _toB set [_i2, [_e2, _b, _maxLength - (_a distance2D _e2)] call _fnc_link] };
+                            if ((_fromA select _i1) isEqualTo false) then { continue };
+                            if ((_toB select _i2) isEqualTo 0) then { _toB set [_i2, [_e2, _b, _maxLength - (_a distance2D _e2), _onFoot] call _fnc_link] };
                             private _l1 = _fromA select _i1;
                             private _l2 = _toB select _i2;
                             if ((_l1 isEqualType []) && {_l2 isEqualType []}) then {

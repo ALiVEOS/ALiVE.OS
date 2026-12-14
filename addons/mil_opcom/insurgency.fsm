@@ -1336,7 +1336,7 @@ class FSM
                          "        // Add section" \n
                          "        if ((count _section) >= ceil(_sizeSection/3)) then {" \n
                          "            [_OPCOM_HANDLER,""setObjectiveSection"",[_objective,_section]] call ALiVE_fnc_OPCOM;" \n
-                         "            [_objective,""opcom_state"",_state] call ALiVE_fnc_HashSet;" \n
+                         "            [_objective,""opcom_state"",_state] call ALiVE_fnc_HashSet; ALiVE_frontDirty = true;" \n
                          "            [_objective,""tacom_state"",_orders] call AliVE_fnc_HashSet;" \n
                          "            " \n
                          "            _troopsBusy = _troopsBusy + _section;" \n
@@ -1345,7 +1345,7 @@ class FSM
                          "        // Remove section" \n
                          "        } else {" \n
                          "            [_OPCOM_HANDLER,""setObjectiveSection"",[_objective,[]]] call ALiVE_fnc_OPCOM;" \n
-                         "            [_objective,""opcom_state"",""unassigned""] call ALiVE_fnc_HashSet;" \n
+                         "            [_objective,""opcom_state"",""unassigned""] call ALiVE_fnc_HashSet; ALiVE_frontDirty = true;" \n
                          "    " \n
                          "            {[[ALIVE_profileHandler, ""getProfile"", _x] call ALIVE_fnc_profileHandler,""busy"",false] call ALiVE_fnc_HashSet} foreach _section;" \n
                          "    " \n
@@ -1761,7 +1761,7 @@ class FSM
                          "[_objective,""actions""] call ALiVE_fnc_HashRem;" \n
                          "[_OPCOM_HANDLER,""setObjectiveSection"",[_objective,[]]] call ALiVE_fnc_OPCOM;" \n
                          "[_objective,""opcom_orders"",""none""] call ALiVE_fnc_HashSet;" \n
-                         "[_objective,""opcom_state"",""unassigned""] call ALiVE_fnc_HashSet;" \n
+                         "[_objective,""opcom_state"",""unassigned""] call ALiVE_fnc_HashSet; ALiVE_frontDirty = true;" \n
                          "" \n
                          "//[""FSM state: %1"",""DETERMINE SUCCESS""] call ALIVE_fnc_dumpR;"/*%FSM</STATEINIT""">*/;
                         precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;

@@ -673,7 +673,7 @@ class FSM
                          "                    [_profile, ""setActiveCommand"", [""ALIVE_fnc_garrison"",""spawn"",[200,""true"",_objCentre]]] call ALIVE_fnc_profileEntity;" \n
                          "" \n
                          "                    //transmit to OPCOM as objective was completed" \n
-                         "                    [_objective,""opcom_state"",""idle""] call AliVE_fnc_HashSet;" \n
+                         "                    [_objective,""opcom_state"",""idle""] call AliVE_fnc_HashSet; ALiVE_frontDirty = true;" \n
                          "                    [_objective,""opcom_orders"",""none""] call AliVE_fnc_HashSet;" \n
                          "                    //Garrisoned once: with Follow The Players Up on, a place it held is still retaken if lost" \n
                          "                    [_objective,""followHeld"",true] call AliVE_fnc_HashSet;" \n

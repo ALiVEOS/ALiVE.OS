@@ -74,6 +74,10 @@ _color set [3,1];
 
 _display = _params select 0;
 
+// Keep this click with its dialog, even if the map is clicked again before the spawn runs.
+_display setVariable [QGVAR(edit), uiNamespace getVariable [QGVAR(edit), false]];
+_display setVariable [QGVAR(pos), _pos];
+
 // Icon Classes ----------------------------------------------------------------------------
 _ValueClass = _display displayctrl CLASS_LIST;
 _ValueClass ctrladdeventhandler [
@@ -290,21 +294,30 @@ _spotrepCheck ctrladdeventhandler [
 
 
 ///--- Initial icon set (after delay to distinguish icon/brush)
-[] spawn {
-        private ["_ValueIcon","_ValueColorName","_pos","_marker","_ValueClass"];
-        _pos = uiNamespace getVariable [QGVAR(pos),[0,0,0]];
+[_display] spawn {
+        disableSerialization;
+        params ["_display"];
+        if (isNull _display) exitWith {};
 
-        _marker = uiNamespace getVariable [QGVAR(edit), false];
+        private _pos = _display getVariable QGVAR(pos);
+        private _marker = _display getVariable QGVAR(edit);
+        private _editing = _marker isEqualType "";
+        private _markerInfo = if (_editing) then {
+            [MOD(SYS_marker), "getMarker", [_marker]] call ALIVE_fnc_marker
+        } else { [] };
+
+        // A deleted marker must not turn into a new one.
+        if (_editing && {_markerInfo isEqualTo [] || {markerShape _marker == ""}}) exitWith {
+            _display closeDisplay 2;
+        };
 
         LOG(_marker);
 
-        disableSerialization;
-        _ValueClass = (findDisplay 80001) displayCtrl CLASS_LIST;
-        _ValueIcon = (findDisplay 80001) displayCtrl ICON_LIST;
-        _ValueColorName = (findDisplay 80001) displayCtrl COLOR_LIST;
-        _spotrepCheckbox = (findDisplay 80001) displayCtrl spotrep_CHECK;
+        private _ValueIcon = _display displayCtrl ICON_LIST;
+        private _ValueColorName = _display displayCtrl COLOR_LIST;
+        private _spotrepCheckbox = _display displayCtrl spotrep_CHECK;
 
-        if (typeName _marker == "BOOL") then {
+        if (!_editing) then {
 
             // Set UI controls to defaults
 
@@ -328,9 +341,6 @@ _spotrepCheck ctrladdeventhandler [
         } else {
 
             // Load marker information into controls
-
-            private ["_markerInfo"];
-            _markerInfo = [GVAR(store), _marker] call ALIVE_fnc_hashGet;
 
             _spotrepCheckbox cbSetChecked false;
             [[_spotrepCheckbox,0], spotrep_CHECK] call ALIVE_fnc_markerCheckedChanged;

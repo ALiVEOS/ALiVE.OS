@@ -3231,7 +3231,12 @@ switch(_operation) do {
         if (_args isEqualTo _state) exitWith {};
         [_logic, "pause", _args, false] call ALIVE_fnc_OOsimpleOperation;
         if (_args) then { [_logic] call _fnc_airborneClear };
-        ["Pausing state of %1 instance set to %2!", QMOD(ADDON), _args] call ALiVE_fnc_dumpR;
+        private _pauseMessage = ["Pausing state of %1 instance set to %2!", QMOD(ADDON), _args];
+        if ([_logic] call _fnc_debugOn) then {
+            _pauseMessage call ALiVE_fnc_dumpR;
+        } else {
+            _pauseMessage call ALiVE_fnc_dump;
+        };
 
         private _k = [_logic] call _fnc_kernel;
         if (_k isEqualTo []) exitWith {};
