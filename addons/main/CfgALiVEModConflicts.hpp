@@ -194,4 +194,31 @@ class CfgALiVEModConflicts {
         unitVars[] = {};
         unitVarsWithBehaviour[] = {};
     };
+    // Pinned Down: Feat of Arms is one mod of several parts, each its own addon. The three that order groups about
+    // have a way out and go under Guard; the three that work on every soldier have none (the class below).
+    class PinnedDown_FOA {
+        name = "Pinned Down: Feat of Arms";
+        patches[] = {"PD_Conductor", "PD_Cover_And_Concealment", "PD_Tracks_And_Boots"};
+        missionVar = "";
+        effect = "it sends ALiVE's groups to reinforce other groups on a waypoint of its own, moves their soldiers to cover and into buildings, and decides when the passengers of ALiVE's ground vehicles get out and back in";
+        handling = "ALiVE's groups are left out of its Conductor and its Cover and Concealment, and ALiVE's vehicles out of its Tracks and Boots";
+        // PDCO_noConductorControl: read in pd_conductor\functions\dispatch\fn_inspectGroupOwnership.sqf, which every
+        // support lease goes through. PDMT_exclusiveMovement: the "another mod owns this group's movement" flag read
+        // in pd_cover_concealment\functions\fn_canUseCover.sqf, the one gate for every soldier Cover may move
+        groupVars[] = {"PDCO_noConductorControl", "PDMT_exclusiveMovement"};
+        unitVars[] = {};
+        unitVarsWithBehaviour[] = {};
+        // read in pd_tracks_and_boots\functions\fn_isEligibleVehicle.sqf (its vehicle scan)
+        vehicleVars[] = {"PDTB_ignore"};
+    };
+    class PinnedDown_FOA_Soldiers {
+        name = "Pinned Down: Feat of Arms (suppression, surrender and medical)";
+        patches[] = {"PinnedDown", "mky_surrender_sameas_spe", "PD_MedicalSolution"};
+        missionVar = "";
+        effect = "it puts its own suppression and medical handlers on every soldier, ALiVE's included, lowers their aiming skills while they are under fire, and makes a fleeing group surrender, moving its soldiers into groups of its own";
+        handling = "";
+        groupVars[] = {};
+        unitVars[] = {};
+        unitVarsWithBehaviour[] = {};
+    };
 };
