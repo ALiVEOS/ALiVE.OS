@@ -5538,7 +5538,7 @@ switch (_operation) do {
             [{
                 params ["_logic", "_pid", "_at", "_place"];
                 if ((([_logic,"pendingorders",[]] call ALiVE_fnc_HashGet) findIf { (_x select 1) == _pid && {(_x select 3) == _at} }) < 0) exitWith {};
-                [_logic, "opRadio", [format ["All stations, assault elements are in position. Commence assault on %1. Out.", _place], true]] call ALiVE_fnc_OPCOM;
+                [_logic, "opRadio", [format ["All callsigns, assault elements are in position. Commence assault on %1. Out.", _place], true]] call ALiVE_fnc_OPCOM;
             }, [_logic, _lastID, _issuedAt, _place], _lastWait + _prepHold] call CBA_fnc_waitAndExecute;
         };
 
