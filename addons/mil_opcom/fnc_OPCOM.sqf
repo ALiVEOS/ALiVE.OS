@@ -5538,7 +5538,7 @@ switch (_operation) do {
             [{
                 params ["_logic", "_pid", "_at", "_place"];
                 if ((([_logic,"pendingorders",[]] call ALiVE_fnc_HashGet) findIf { (_x select 1) == _pid && {(_x select 3) == _at} }) < 0) exitWith {};
-                [_logic, "opRadio", [format ["All units, the last group of the assault on %1 is moving. The attack goes in together.", _place], true]] call ALiVE_fnc_OPCOM;
+                [_logic, "opRadio", [format ["All stations, assault elements are in position. Commence assault on %1. Out.", _place], true]] call ALiVE_fnc_OPCOM;
             }, [_logic, _lastID, _issuedAt, _place], _lastWait + _prepHold] call CBA_fnc_waitAndExecute;
         };
 
@@ -10600,7 +10600,7 @@ switch (_operation) do {
         {
             [_x,"startPaused",false] call ALiVE_fnc_HashSet;
             [_x] spawn { params ["_h"]; [_h,"pause",false] call ALiVE_fnc_OPCOM };
-            [_x, "opRadio", [format ["All units, the war has started. Go given by %1.", _by], "All units, the war has started."] select (_by == "")] call ALiVE_fnc_OPCOM;
+            [_x, "opRadio", [format ["All units, commence operations. Go order issued by %1.", _by], "All units, commence operations."] select (_by == "")] call ALiVE_fnc_OPCOM;
         } forEach _held;
         if !(isNil "ALiVE_OPCOM_heldATO") then {
             ALiVE_OPCOM_heldATO = nil;
