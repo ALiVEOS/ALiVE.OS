@@ -53,6 +53,8 @@ class ALiVE_FS_TabAlive : ALiVE_FS_RscGroup {
             text = "$STR_ALIVE_FS_A_RARITY";
             tooltip = "$STR_ALIVE_FS_A_RARITY_TIP";
             x = (FS_B2_X(1) + FS_W(0.9));
+            // to the tab's 16th cell: at the 7.1 it took from the first label it ran 0.15 past it
+            w = FS_W(6.95);
         };
         class Copy : ALiVE_FS_RscButton {
             idc = FS_IDC_A_COPY;

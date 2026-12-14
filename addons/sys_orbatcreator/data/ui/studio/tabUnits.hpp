@@ -120,14 +120,16 @@ class ALiVE_FS_TabUnits : ALiVE_FS_RscGroup {
             idc = FS_IDC_U_CATEGORY;
             x = FS_FIELD_X;
             y = (FS_H(12.2) + FS_SP_ULIST);
-            w = FS_NARROW_W;
+            // 0.6 narrower than the other narrow fields: the room goes to the Optional label beside it, which was
+            // too narrow for its word
+            w = FS_W(6.3);
             onLBSelChanged = "['category', _this] call ALiVE_fnc_fsStudioTabUnits";
         };
         // written in an optional part, which loads only with the mods it needs
         class Optional : ALiVE_FS_RscCheckBox {
             idc = FS_IDC_U_OPTIONAL;
             tooltip = "$STR_ALIVE_FS_OPT_TIP";
-            x = FS_SIDE_X;
+            x = FS_W(12.4);
             y = (FS_H(12.2) + FS_SP_ULIST);
             onCheckedChanged = "['optional', _this] call ALiVE_fnc_fsStudioTabUnits";
         };
@@ -135,9 +137,9 @@ class ALiVE_FS_TabUnits : ALiVE_FS_RscGroup {
             idc = FS_IDC_U_OPTIONALLABEL;
             text = "$STR_ALIVE_FS_U_OPTIONAL";
             tooltip = "$STR_ALIVE_FS_OPT_TIP";
-            x = (FS_SIDE_X + FS_W(0.9));
+            x = FS_W(13.3);
             y = (FS_H(12.2) + FS_SP_ULIST);
-            w = FS_W(2.1);
+            w = FS_W(2.7);
         };
 
         // Arsenal round trip
@@ -345,19 +347,22 @@ class ALiVE_FS_TabUnits : ALiVE_FS_RscGroup {
             text = "$STR_ALIVE_FS_U_ACEDOCTOR";
             tooltip = "$STR_ALIVE_FS_U_ACEDOCTOR_TIP";
             x = FS_W(5.9);
+            // ends where the third tick box starts
+            w = FS_W(3.6);
         };
         class AceEngineer : AceMedic {
             idc = FS_IDC_U_ACEENGINEER;
             tooltip = "$STR_ALIVE_FS_U_ACEENGINEER_TIP";
-            x = FS_W(10.5);
+            // further left than the 10.5 it had: "ACE Adv. Engineer" did not fit in the 4.6 cells left of the tab
+            x = FS_W(9.6);
             onCheckedChanged = "['aceEngineer', _this] call ALiVE_fnc_fsStudioTabUnits";
         };
         class AceEngineerLabel : AceMedicLabel {
             idc = FS_IDC_U_ACEENGINEERLABEL;
             text = "$STR_ALIVE_FS_U_ACEENGINEER";
             tooltip = "$STR_ALIVE_FS_U_ACEENGINEER_TIP";
-            x = FS_W(11.4);
-            w = FS_W(4.6);
+            x = FS_W(10.5);
+            w = FS_W(5.5);
         };
         // the Init Code: a short view of it and the popup; placed under the tick boxes by the tab
         class InitLabel : ALiVE_FS_RscLabel {
