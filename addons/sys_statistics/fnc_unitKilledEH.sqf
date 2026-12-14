@@ -210,9 +210,17 @@ if (_stats || {_killFeed != "None"}) then {
             _killerweapon = format ["FPV drone strike (%1)", getText (configFile >> "cfgVehicles" >> (typeOf (vehicle _killer)) >> "displayName")];
             _killerweaponType = typeOf (vehicle _killer);
         };
+        // A dropper drone's grenade is credited the same way. Checked after the strike: a dropper back home is marked
+        // as a strike too while it is kept for a late death, and it never dives on its target
+        private _droneGrenade = !isNull _killer && {(vehicle _killer) getVariable ["ALiVE_IED_fpvDropper", false]};
+        if (_droneGrenade) then {
+            _killerweapon = format ["Drone grenade (%1)", getText (configFile >> "cfgVehicles" >> (typeOf (vehicle _killer)) >> "displayName")];
+            _killerweaponType = typeOf (vehicle _killer);
+        };
 
         // the kinds the War Room draws: what did it, what the killer was in (or "man"), and what died
         private _weaponKind = switch (true) do {
+            case _droneGrenade: {"grenade"};
             case ((vehicle _killer) getVariable ["ALiVE_IED_fpvStrike", false]): {"explosive"};
             case _selfWrecked: {"none"};
             case ((_killerweapon find "Run over (") == 0): {"runover"};

@@ -238,6 +238,9 @@ if (_this isEqualType [] && {(_this param [0, objNull]) isEqualType ""}) exitWit
             private _uav = _d get "uav";
             if (isNull _uav || {!alive _uav}) exitWith {};
             private _pilot = (crew _uav) param [0, objNull];
+            // read by the kill record: this drone carries no weapon the game can name, and without it a kill by the
+            // grenade read "Run over"
+            _uav setVariable ["ALiVE_IED_fpvDropper", true, true];
             private _p = (getPosASL _uav) vectorAdd [0, 0, -0.5];
             private _g = createVehicle [_d get "ammo", ASLToAGL _p, [], 0, "CAN_COLLIDE"];
             if (isNull _g) exitWith {};
