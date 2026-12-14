@@ -60,9 +60,18 @@ fnc_fullMoonDates =
 	_fullMoonDates;
 }; 	
 
-//set random full moon date in year 1944
-setDate selectRandom (1944 call fnc_fullMoonDates); 
-skipTime 8;
+// A random full moon date in 1944 at 08:00, for a fresh campaign only. With Save Mission Time on, ALiVE has restored the
+// saved date before this runs, and setting a new one here threw it away at every restart. The Daytime
+// parameter has set its own hour over it by now (06:00 unless an admin picks another), so the saved one is set again
+private _savedDate = if (isNil "ALiVE_sys_data_mission_data") then { [] } else {
+    [ALiVE_sys_data_mission_data, "date", []] call CBA_fnc_hashGet
+};
+if (_savedDate isEqualType [] && {count _savedDate == 5}) then {
+    setDate _savedDate;
+} else {
+    setDate selectRandom (1944 call fnc_fullMoonDates);
+    skipTime 8;
+};
 0 setOvercast 0.1;  
 0 setRain 0;  
 0 setfog 0.01; 
