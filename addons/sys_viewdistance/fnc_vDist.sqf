@@ -160,6 +160,25 @@ switch(_operation) do {
                     // the player's own starting terrain detail (Addon Options > ALiVE > Game), a tier from 1 (grid 50)
                     // to 5 (grid 3.125) kept inside the module's minimum and maximum; 0 leaves the mission's start
                     private _prefTG = missionNamespace getVariable ["ALiVE_prefTerrainGrid", 0];
+                    // What the player last chose in the View Settings window is kept in their profile and comes back
+                    // on the next join, in this mission or any other (#1292), inside this module's limits like the
+                    // values above. It takes the place of the Addon Options starting value, unless the server or the
+                    // mission has fixed that option
+                    private _fnc_fixed = {
+                        if (isNil "CBA_settings_fnc_priority") exitWith { false };
+                        private _server = [_this, "server"] call CBA_settings_fnc_priority;
+                        private _mission = [_this, "mission"] call CBA_settings_fnc_priority;
+                        if (_server isEqualType false) then { _server = parseNumber _server };
+                        if (_mission isEqualType false) then { _mission = parseNumber _mission };
+                        _server >= 2 || {_mission >= 1}
+                    };
+                    private _saved = profileNamespace getVariable ["ALiVE_vdist_saved", []];
+                    if !(_saved isEqualType []) then { _saved = [] };
+                    _saved params [["_savedVD", 0, [0]], ["_savedOVD", 0, [0]], ["_savedTG", 0, [0]]];
+                    if ("ALiVE_prefViewDistance" call _fnc_fixed) then { _savedVD = 0 };
+                    if ("ALiVE_prefObjectViewDistance" call _fnc_fixed) then { _savedOVD = 0 };
+                    if ("ALiVE_prefTerrainGrid" call _fnc_fixed) then { _savedTG = 0 };
+                    if (_savedTG > 0) then { _prefTG = round _savedTG };
                     if (_prefTG > 0) then {
                         terrainGrid = (_prefTG max _minsettg) min _maxsettg;
                         setTerrainGrid ([50, 25, 12.5, 6.25, 3.125] select (terrainGrid - 1));
@@ -175,6 +194,7 @@ switch(_operation) do {
                     // the player's own starting view distance (Addon Options > ALiVE > Game, #1083), kept
                     // inside the module's minimum and maximum; 0 leaves the game's own setting
                     private _prefVD = missionNamespace getVariable ["ALiVE_prefViewDistance", 0];
+                    if (_savedVD > 0) then { _prefVD = _savedVD };
                     if (_prefVD > 0) then {
                         private _minsetvd = parseNumber format ["%1", ADDON getVariable ["minVD", "500"]];
                         if (_minsetvd == 0) then { _minsetvd = 500 };
@@ -187,20 +207,28 @@ switch(_operation) do {
                     private _maxsetovd = parseNumber format ["%1", ADDON getVariable ["maxOVD", "20000"]];
                     if (_maxsetovd <= 0) then { _maxsetovd = _maxsetvd };
                     private _ovdCap = _maxsetovd min viewDistance;
-                    if ((getObjectViewDistance select 0) > _ovdCap) then { setObjectViewDistance _ovdCap };
+                    // the value set here is kept in hand: read straight back, the game still gives the old one
+                    private _ovdNow = getObjectViewDistance select 0;
+                    if (_ovdNow > _ovdCap) then { setObjectViewDistance _ovdCap; _ovdNow = _ovdCap };
                     private _prefOVD = missionNamespace getVariable ["ALiVE_prefObjectViewDistance", 0];
+                    if (_savedOVD > 0) then { _prefOVD = _savedOVD };
                     // no value of the player's own: the mission maker's Start Object View Distance (A. Ares on
                     // Discord, 9 Nov), inside the same limits
                     if (_prefOVD <= 0) then { _prefOVD = parseNumber format ["%1", ADDON getVariable ["startOVD", "0"]] };
                     if (_prefOVD > 0) then {
                         private _minsetovd = parseNumber format ["%1", ADDON getVariable ["minVD", "500"]];
                         if (_minsetovd == 0) then { _minsetovd = 500 };
-                        setObjectViewDistance ((_prefOVD max (_minsetovd min _ovdCap)) min _ovdCap);
+                        _ovdNow = (_prefOVD max (_minsetovd min _ovdCap)) min _ovdCap;
+                        setObjectViewDistance _ovdNow;
                     };
                     // A respawn puts the view distance back to the player's own video setting (A. Ares on Discord,
                     // 5 Nov; the object view distance and terrain detail are kept). The choice made here or in the
                     // View Settings window (fn_vdist_setViewDistance, fn_vdist_setObjectVD) is put back after each one
-                    ALiVE_vdistChoice = [viewDistance, getObjectViewDistance select 0];
+                    ALiVE_vdistChoice = [viewDistance, _ovdNow];
+                    if (_savedVD > 0 || {_savedOVD > 0} || {_savedTG > 0}) then {
+                        ["ALiVE View Distance - the player's saved view settings %1 (view, object, terrain tier; 0 = none) applied inside the module's limits: view %2, object %3, terrain grid %4",
+                            [_savedVD, _savedOVD, _savedTG], viewDistance, _ovdNow, getTerrainGrid] call ALiVE_fnc_dump;
+                    };
                     [] spawn {
                         waitUntil { sleep 1; !isNull player };
                         if (!isNil "ALiVE_vdistRespawnEH") exitWith {};

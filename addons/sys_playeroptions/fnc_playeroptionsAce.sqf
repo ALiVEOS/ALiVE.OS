@@ -135,6 +135,11 @@ switch (_operation) do {
             [localize "STR_ALIVE_PLAYEROPTIONS_ACE_FORCED"] call ALiVE_fnc_dump;
         };
         ALiVE_playerOptions_aceSway = _mult;
+        // kept in the player's profile for the next session (#1292); put back in "init"
+        if ((profileNamespace getVariable ["ALiVE_playerOptions_savedSway", 1]) isNotEqualTo _mult) then {
+            profileNamespace setVariable ["ALiVE_playerOptions_savedSway", _mult];
+            saveProfileNamespace;
+        };
         if (["swayOn"] call ALiVE_fnc_playeroptionsAce) then {
             if (isNil "ALiVE_playerOptions_aceSwayAdded" && {!isNil "ace_common_fnc_addSwayFactor"}) then {
                 ALiVE_playerOptions_aceSwayAdded = true;
@@ -207,6 +212,15 @@ switch (_operation) do {
                 [{ ["apply", ACE_player] call ALiVE_fnc_playeroptionsAce }] call CBA_fnc_execNextFrame;
             };
         }] call CBA_fnc_addEventHandler;
+        // the sway the player chose last session comes back (#1292); "sway" itself refuses it where the server
+        // or the mission has fixed ACE's sway
+        private _savedSway = profileNamespace getVariable ["ALiVE_playerOptions_savedSway", 1];
+        if (_savedSway isEqualType 0 && {_savedSway < 1}) then {
+            [{ !isNull player && {alive player} }, {
+                ["sway", _this] call ALiVE_fnc_playeroptionsAce;
+                ["Player Options - saved weapon sway %1 from the last session applied: now %2", _this, missionNamespace getVariable ["ALiVE_playerOptions_aceSway", 1]] call ALiVE_fnc_dump;
+            }, _savedSway] call CBA_fnc_waitUntilAndExecute;
+        };
         ["Player Options - fatigue and sway options offered (ACE fatigue %1, ACE sway %2; the game's own otherwise)", ["fatigueOn"] call ALiVE_fnc_playeroptionsAce, ["swayOn"] call ALiVE_fnc_playeroptionsAce] call ALiVE_fnc_dump;
     };
 };

@@ -52,6 +52,13 @@ fn_vdist_refreshObjectVD = {
     SLIDER_OBJECTVD sliderSetPosition _o;
     TEXT_OBJECTVD ctrlSetText str (round _o);
 };
+// what the player sets here is kept in their profile for the next session (#1292, read in fnc_vDist.sqf): view
+// distance, object view distance and the terrain tier (0 until one is chosen). Written to disk when the window closes
+fn_vdist_keep = {
+    private _old = profileNamespace getVariable ["ALiVE_vdist_saved", []];
+    if !(_old isEqualType []) then { _old = [] };
+    profileNamespace setVariable ["ALiVE_vdist_saved", [viewDistance, getObjectViewDistance select 0, _this param [0, _old param [2, 0]]]];
+};
 fn_vdist_setViewDistance = {
     params ["_value", ["_fromSlider", false]];
     private _v = ((round _value) max MINVD) min MAXVD;
@@ -62,6 +69,7 @@ fn_vdist_setViewDistance = {
     call fn_vdist_refreshObjectVD;
     // kept for after a respawn (fnc_vDist.sqf)
     ALiVE_vdistChoice = [viewDistance, getObjectViewDistance select 0];
+    [] call fn_vdist_keep;
 };
 fn_vdist_setObjectVD = {
     params ["_value", ["_fromSlider", false]];
@@ -71,6 +79,7 @@ fn_vdist_setObjectVD = {
     if (!_fromSlider) then { SLIDER_OBJECTVD sliderSetPosition _o };
     TEXT_OBJECTVD ctrlSetText str (round _o);
     ALiVE_vdistChoice = [viewDistance, _o];
+    [] call fn_vdist_keep;
 };
 fn_vdist_setTerrainGrid = {
     params ["_value", ["_fromSlider", false]];
@@ -79,6 +88,7 @@ fn_vdist_setTerrainGrid = {
     setTerrainGrid (TGARRAY select (_t - 1));
     if (!_fromSlider) then { SLIDER_TERRAINGRID sliderSetPosition _t };
     TEXT_TERRAINGRID ctrlSetText str _t;
+    [_t] call fn_vdist_keep;
 };
 // a box's value is applied on Enter or when it loses focus; anything that isn't a number puts the current value back
 fn_vdist_boxHandlers = {
@@ -99,6 +109,7 @@ fn_vdist_boxHandlers = {
 };
 
 createDialog "vdist_dialog";
+(vdist_dialog select 0) displayAddEventHandler ["Unload", { saveProfileNamespace }];
 
 SLIDER_VIEWDISTANCE sliderSetRange [_minsetvd, _maxsetvd];
 SLIDER_VIEWDISTANCE sliderSetPosition viewDistance;
