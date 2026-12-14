@@ -1121,7 +1121,8 @@ switch (_operation) do {
         private _pick = [];
         {
             private _p = [ALIVE_profileHandler, "getProfile", _x] call ALIVE_fnc_profileHandler;
-            if ([_p, true] call _fit) exitWith { _pick = _p };
+            // a group asked for by name may be gone (killed since it was listed): getProfile then returns nothing
+            if (!isNil "_p" && {[_p, true] call _fit}) exitWith { _pick = _p };
         } forEach _prefer;
         if (_pick isEqualTo [] && {_reach > 0}) then {
             private _best = _reach + 1;
