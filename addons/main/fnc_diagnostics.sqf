@@ -140,6 +140,53 @@ ALiVE_diag_fnc_mods = {
     if (_chunk != "") then { ["SERVER", "SERVER_MODS", _chunk] call ALiVE_fnc_diagEvent };
 };
 
+// Every 10 minutes while the modules run: what the engine counts as vehicles, by kind, in the server's log only (#1302).
+// The count rose from 124 to 447 on a tester's server with about 40 real vehicles: it takes in furniture, crates and
+// charges too. Each class is looked up once; the loop is scheduled, so a long list costs no frame
+ALiVE_diag_kindsH = [] spawn {
+    private _kindOf = createHashMap;
+    private _names = ["real vehicles", "static weapons", "crates", "furniture and props", "charges and mines", "weapons on the ground", "other"];
+    sleep 60;
+    while {true} do {
+        if (ALiVE_diag_active && {isNil QGVAR(PAUSEMODULES_PAUSED)}) then {
+            private _all = vehicles;
+            private _n = [0, 0, 0, 0, 0, 0, 0];
+            private _wrecks = 0;
+            private _classes = createHashMap;
+            {
+                if (!isNull _x) then {
+                    private _c = typeOf _x;
+                    private _k = _kindOf get _c;
+                    if (isNil "_k") then {
+                        _k = switch (true) do {
+                            case (_x isKindOf "WeaponHolder" || {_x isKindOf "WeaponHolderSimulated"}): { 5 };
+                            case (_x isKindOf "ALiVE_IED" || {_x isKindOf "MineBase"} || {"_ammo" in toLower _c && {!(_x isKindOf "ReammoBox_F")}}): { 4 };
+                            case (_x isKindOf "StaticWeapon"): { 1 };
+                            case (_x isKindOf "ParachuteBase"): { 6 };
+                            case (_x isKindOf "LandVehicle" || {_x isKindOf "Air"} || {_x isKindOf "Ship"}): { 0 };
+                            case (_x isKindOf "ReammoBox_F" || {_x isKindOf "ReammoBox"}): { 2 };
+                            case (_x isKindOf "Thing" || {_x isKindOf "Static"}): { 3 };
+                            default { 6 };
+                        };
+                        _kindOf set [_c, _k];
+                    };
+                    _n set [_k, (_n select _k) + 1];
+                    if (_k == 0 && {!alive _x}) then { _wrecks = _wrecks + 1 };
+                    _classes set [_c, (_classes getOrDefault [_c, 0]) + 1];
+                };
+            } forEach _all;
+            private _top = (keys _classes) apply { [_classes get _x, _x] };
+            _top sort false;
+            ["Vehicle count by kind: %1 in all: %2 (wrecks among the real vehicles: %3). Most common: %4", count _all,
+                (_names apply { format ["%1 %2", _x, _n select (_names find _x)] }) joinString ", ", _wrecks,
+                ((_top select [0, 8]) apply { format ["%1 x%2", _x select 1, _x select 0] }) joinString ", "] call ALiVE_fnc_dump;
+            sleep 600;
+        } else {
+            sleep 15;
+        };
+    };
+};
+
 // Once a second: whether it is on, and the lowest frame rate since the last row
 ALiVE_diag_pfh = [{
     private _on = if (isNil "ALiVE_WR_diagOn") then {
