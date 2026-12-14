@@ -7,7 +7,7 @@ Description:
 An FPV suicide drone sent at a player by the bomber and drone dispatcher (fnc_IED "bomberDispatch").
 
 The drone is the side's vanilla quadcopter (or Drone Class) with a dummy of its warhead under it. It flies to the
-player 40 m over the ground at 15 m/s; within 150 m it makes its attack run, swinging in from a random side and
+player 40 m over the ground weaving a little, and faster and harder while it is shot at (Drone Evasion); within 150 m it makes its attack run, swinging in from a random side and
 weaving as it closes (the warning is its rotors), then dives. When it reaches him it is
 removed and the real warhead is made and set off there (measured on the NUC, DRN46 to DRN51: a warhead carried on
 the drone does not hurt a vehicle; one made at the moment of the hit does, if it comes in 45 degrees down from in
@@ -53,6 +53,15 @@ Author:
 Jman
 ---------------------------------------------------------------------------- */
 
+// how it flies (#1293): every speed (m/s) and swing (degrees either side of its line) is set here, a row for each
+// Drone Evasion level. The dive has no swing in it at any level, so it hits. Off is the flight from before the setting
+// cruise (in, searching and home), attack run, dive, speed under fire, cruise swing, swing under fire
+#define DRONE_FLY_OFF [15, 20, 22, 15, 0, 0]
+#define DRONE_FLY_NORMAL [20, 24, 25, 30, 15, 50]
+#define DRONE_EVADE_TIME 6       // seconds it keeps evading after it was last shot at
+#define DRONE_HEIGHT 40          // cruise height over the ground; under fire it changes by -12 to +20 with each swing
+#define DRONE_FIRE_RANGE 500     // AI further off than this is not looked at
+
 if (_this isEqualType [] && {(_this param [0, objNull]) isEqualType ""}) exitWith {
     params ["_mode", ["_args", []]];
     switch (_mode) do {
@@ -61,6 +70,30 @@ if (_this isEqualType [] && {(_this param [0, objNull]) isEqualType ""}) exitWit
             if (!hasInterface) exitWith {};
             _args params [["_uav", objNull, [objNull]]];
             if (!isNull _uav && {!isNull player}) then { player disableUAVConnectability [_uav, true] };
+            // the server is not told when a player fires, so his own machine tells the drone it was shot at: a shot of
+            // his that leaves within 6 degrees of it, once a second at most
+            if (isNull _uav) exitWith {};
+            if (isNil "ALiVE_IED_dronesSeen") then { ALiVE_IED_dronesSeen = [] };
+            ALiVE_IED_dronesSeen = (ALiVE_IED_dronesSeen select { alive _x }) + [_uav];
+            if (isNil "ALiVE_IED_droneFiredEH") then {
+                ALiVE_IED_droneFiredEH = true;
+                ["unit", {
+                    params ["_new", "_old"];
+                    private _id = missionNamespace getVariable ["ALiVE_IED_droneFiredId", -1];
+                    if (!isNull _old && {_id >= 0}) then { _old removeEventHandler ["FiredMan", _id] };
+                    ALiVE_IED_droneFiredId = _new addEventHandler ["FiredMan", {
+                        if (ALiVE_IED_dronesSeen isEqualTo [] || {diag_tickTime < (missionNamespace getVariable ["ALiVE_IED_droneFiredNext", 0])}) exitWith {};
+                        private _shot = _this param [6, objNull];
+                        if (isNull _shot) exitWith {};
+                        private _from = getPosASL _shot;
+                        private _way = vectorNormalized (velocity _shot);
+                        private _at = ALiVE_IED_dronesSeen select { alive _x && {(_x distance _shot) < 1000} && {(_way vectorDotProduct (_from vectorFromTo (getPosASL _x))) > 0.9945} };
+                        if (_at isEqualTo []) exitWith {};
+                        ALiVE_IED_droneFiredNext = diag_tickTime + 1;
+                        { _x setVariable ["ALiVE_IED_firedOn", serverTime, 2] } forEach _at;
+                    }];
+                }, true] call CBA_fnc_addPlayerEventHandler;
+            };
         };
 
         case "eyes": {
@@ -593,6 +626,9 @@ if (_debug) then {
 
 // the steering, every frame: cruise, then (from the final run) the warning hover and the dive
 _d set ["lastTurn", 0];
+_d set ["fly", switch (toUpper (ADDON getVariable ["Drone_Evasion", "NORMAL"])) do { case "OFF": { DRONE_FLY_OFF }; default { DRONE_FLY_NORMAL } }];
+{ _d set [_x, 0] } forEach ["swingAt", "swingTo", "swingH", "swing", "evadeUntil"];
+_uav addEventHandler ["Hit", { (_this select 0) setVariable ["ALiVE_IED_firedOn", serverTime] }];
 _d set ["eh", addMissionEventHandler ["EachFrame", {
     private _d = _thisArgs select 0;
     if (_d get "gone") exitWith { removeMissionEventHandler ["EachFrame", _thisEventHandler] };
@@ -631,14 +667,45 @@ _d set ["eh", addMissionEventHandler ["EachFrame", {
         };
     };
 
-    // a dropper going home after its drops: back to where it was launched at 15 m/s, 40 m over the ground, in sight
+    (_d get "fly") params ["_cruise", "_run", "_dive", "_fast", "_swing", "_swingFast"];
+    private _dodges = _swing > 0;
+    // under fire: faster, with wider and quicker swings. A bullet passing within 60 m, whoever fired it, sets it off
+    // (looked for four times a second): men shoot at a drone without it being their assigned target, so the
+    // once-a-second loop below missed nearly all of their fire, and the first hit is usually the last
+    if (_dodges && {_now >= (_d getOrDefault ["bulletAt", 0])}) then {
+        _d set ["bulletAt", _now + 0.25];
+        if ((_uav nearObjects ["BulletBase", 60]) isNotEqualTo []) then {
+            if (_now >= (_d get "evadeUntil") && {_d get "debug"}) then { ["ALIVE-%1 FPV drone: under fire at %2, evading", time, mapGridPosition _uav] call ALiVE_fnc_dump };
+            _d set ["evadeUntil", _now + DRONE_EVADE_TIME];
+        };
+    };
+    private _evade = _now < (_d get "evadeUntil");
+    // the swing of the cruise: a new angle off its line and a new height every few seconds, eased into; less of it close in
+    private _fnc_weave = {
+        params ["_line", "_far"];
+        if (_swing == 0) exitWith { _line };
+        if (_now >= (_d get "swingAt") || {_evade && {(_d get "swingAt") > _now + 1.2}}) then {
+            _d set ["swingAt", _now + ([2 + random 2, 0.5 + random 0.7] select _evade)];
+            private _most = [_swing, _swingFast] select _evade;
+            _d set ["swingTo", (_most * (0.5 + random 0.5)) * ([1, -1] select ((_d get "swingTo") > 0))];
+            _d set ["swingH", [0, -12 + random 32] select _evade];
+        };
+        private _is = _d get "swing";
+        _is = _is + ((_d get "swingTo") - _is) * ((diag_deltaTime * ([1.5, 5] select _evade)) min 1);
+        _d set ["swing", _is];
+        private _a = _is * ((_far / 100) min 1);
+        [(_line select 0) * cos _a + (_line select 1) * sin _a, (_line select 1) * cos _a - (_line select 0) * sin _a, 0]
+    };
+
+    // a dropper going home after its drops: back to where it was launched at cruise speed, 40 m over the ground, in sight
     // and in reach of fire all the way (Jman, 29 Nov: it used to fly off for 25 s, then hang there hidden for 5 minutes)
     if ((_d get "phase") == "leave") exitWith {
         private _hv = (_d get "leaveTo") vectorDiff _pos;
         _hv set [2, 0];
         private _hd = if ((vectorMagnitude _hv) > 1) then { vectorNormalized _hv } else { _d get "leaveDir" };
-        private _vz = (((((getTerrainHeightASL _pos) max 0) + 40) - (_pos select 2)) * 0.8) max -6 min 8;
-        _uav setVelocity ((_hd vectorMultiply 15) vectorAdd [0, 0, _vz]);
+        _hd = [_hd, vectorMagnitude _hv] call _fnc_weave;
+        private _vz = (((((getTerrainHeightASL _pos) max 0) + DRONE_HEIGHT + (_d get "swingH")) - (_pos select 2)) * 0.8) max -6 min 8;
+        _uav setVelocity ((_hd vectorMultiply ([_cruise, _fast] select _evade)) vectorAdd [0, 0, _vz]);
         _hd call _fnc_turn;
     };
     // a dropper over its target: it holds 30 m over where he will be when a grenade let go now lands (his ground speed
@@ -692,32 +759,34 @@ _d set ["eh", addMissionEventHandler ["EachFrame", {
         };
     };
 
-    // cruise: 40 m over the ground under it or 60 m ahead (whichever is higher; the sea counts as 0) at 15 m/s
-    // towards him; held where it is while he is under a roof. The once-a-second loop starts the final run
+    // cruise: 40 m over the ground under it or 60 m ahead (whichever is higher; the sea counts as 0), swinging
+    // a little either side of its line towards him, and more when it is shot at; held where it is while he is under a roof. The once-a-second loop starts the final run
     if ((_d get "phase") != "terminal") exitWith {
         private _flat = [(_cpos select 0) - (_pos select 0), (_cpos select 1) - (_pos select 1), 0];
         private _hd = if ((vectorMagnitude _flat) > 1) then { vectorNormalized _flat } else { [0, 0, 0] };
         private _ahead = _pos vectorAdd (_hd vectorMultiply 60);
         private _ground = ((getTerrainHeightASL _pos) max (getTerrainHeightASL _ahead)) max 0;
-        private _vz = ((((_ground + 40) - (_pos select 2)) * 0.8) max -6) min 8;
-        private _sp = [15, 0] select ((_d get "phase") == "roof");
+        if (_hd isNotEqualTo [0, 0, 0]) then { _hd = [_hd, vectorMagnitude _flat] call _fnc_weave };
+        private _vz = ((((_ground + DRONE_HEIGHT + (_d get "swingH")) - (_pos select 2)) * 0.8) max ([-6, -12] select _evade)) min ([8, 14] select _evade);
+        private _sp = if ((_d get "phase") == "roof") then { 0 } else { [_cruise, _fast] select _evade };
         _uav setVelocity ((_hd vectorMultiply _sp) vectorAdd [0, 0, _vz]);
         if (_hd isNotEqualTo [0, 0, 0]) then { _hd call _fnc_turn };
     };
     if (!alive _target) exitWith { ["end", [_d, "the player died", true]] call ALiVE_fnc_createFPVDrone };
 
     // the attack run, no hover over him: after a short pause at most (none half the time, otherwise up to 1 s) it
-    // swings in from a random side, weaving 10 to 25 m left or right and 12 to 25 m up every 1 to 2 s at 20 m/s,
+    // swings in from a random side, weaving 10 to 25 m left or right and 12 to 25 m up every 1 to 2 s (under fire
+    // faster, 20 to 40 m, twice as often, and with no pause),
     // aimed where he will be; once it is at least as high over him as it is out from him (a dive 45 degrees or
     // steeper, so it does not fly into the ground short of him), or after 20 s, it dives
     if ((_d getOrDefault ["diveAt", -1]) < 0) exitWith {
-        if (_now < (_d get "pauseUntil")) exitWith { _uav setVelocity [0, 0, 0] };
+        if (_now < (_d get "pauseUntil") && {!_evade}) exitWith { _uav setVelocity [0, 0, 0] };
         if (_now >= (_d get "weaveAt")) then {
-            _d set ["weaveAt", _now + 1 + random 1];
-            _d set ["weaveW", (10 + random 15) * (selectRandom [-1, 1])];
+            _d set ["weaveAt", _now + (1 + random 1) * ([1, 0.5] select _evade)];
+            _d set ["weaveW", ([10 + random 15, 20 + random 20] select _evade) * (selectRandom [-1, 1])];
             _d set ["weaveH", 12 + random 13];
         };
-        private _aim = (getPosASL _tv) vectorAdd ((velocity _tv) vectorMultiply ((_dist / 20) min 3));
+        private _aim = (getPosASL _tv) vectorAdd ((velocity _tv) vectorMultiply ((_dist / _run) min 3));
         private _hz = _pos distance2D _aim;
         if (_hz < (((_pos select 2) - ((getPosASL _tv) select 2)) max 8) || {_now > (_d get "hoverLimit")}) exitWith {
             _d set ["diveAt", _now];
@@ -732,7 +801,7 @@ _d set ["eh", addMissionEventHandler ["EachFrame", {
         private _want = _aim vectorAdd (_out vectorMultiply ((_hz * 0.7) min 120))
             vectorAdd (_across vectorMultiply ((_d get "weaveW") * ((_hz / 60) min 1))) vectorAdd [0, 0, _d get "weaveH"];
         _want set [2, (_want select 2) max (((getTerrainHeightASL _want) max 0) + 8)];
-        private _v = (vectorNormalized (_want vectorDiff _pos)) vectorMultiply 20;
+        private _v = (vectorNormalized (_want vectorDiff _pos)) vectorMultiply ([_run, _fast] select _evade);
         _uav setVelocity _v;
         private _flat = [_v select 0, _v select 1, 0];
         if ((vectorMagnitude _flat) > 1) then { (vectorNormalized _flat) call _fnc_turn };
@@ -763,9 +832,9 @@ _d set ["eh", addMissionEventHandler ["EachFrame", {
     if (_fuse != "") exitWith { ["blow", [_d, _pos, _fuse, true]] call ALiVE_fnc_createFPVDrone };
     if (_now - (_d get "diveAt") > 15) exitWith { ["blow", [_d, _pos, "15 s in the dive", false]] call ALiVE_fnc_createFPVDrone };
     if ((["height", [_uav]] call ALiVE_fnc_createFPVDrone) < 1.5 && {_dist > 4}) exitWith { ["blow", [_d, _pos, "ground", false]] call ALiVE_fnc_createFPVDrone };
-    private _dir = vectorNormalized (_cpos vectorAdd ((velocity _tv) vectorMultiply ((_dist / 22) min 3)) vectorDiff _pos);
+    private _dir = vectorNormalized (_cpos vectorAdd ((velocity _tv) vectorMultiply ((_dist / _dive) min 3)) vectorDiff _pos);
     _dir call _fnc_turn;
-    _uav setVelocity (_dir vectorMultiply 22);
+    _uav setVelocity (_dir vectorMultiply _dive);
 }, [_d]]];
 
 
@@ -822,7 +891,7 @@ _d set ["eh", addMissionEventHandler ["EachFrame", {
         _hv set [2, 0];
         _d set ["leaveDir", if ((vectorMagnitude _hv) > 1) then { vectorNormalized _hv } else { [0, 1, 0] }];
         _d set ["leaveTo", _home];
-        _d set ["leaveEnd", time + ((1.5 * (_uav distance2D _home) / 15) max 60)];
+        _d set ["leaveEnd", time + ((1.5 * (_uav distance2D _home) / ((_d get "fly") select 0)) max 60)];
         _d set ["phase", "leave"];
         ["info", [_d]] call ALiVE_fnc_createFPVDrone;
         if (_d get "debug") then { ["ALIVE-%1 FPV drone: the dropper flies off after %2 of %3 grenades (%4)", time, _d get "dropped", _d get "drops", _this] call ALiVE_fnc_dump };
@@ -901,6 +970,21 @@ _d set ["eh", addMissionEventHandler ["EachFrame", {
                     };
                 };
             } forEach (_uav nearEntities [["LandVehicle", "Ship"], 400]);
+        };
+        // under fire: it was hit, a player shot at it (his own machine says so), or hostile AI within reach has it as
+        // the target it is shooting at
+        private _dodges = ((_d get "fly") select 4) > 0;
+        private _shot = _dodges && {(serverTime - (_uav getVariable ["ALiVE_IED_firedOn", -1e9])) < 2};
+        if (_dodges && {!_shot}) then {
+            private _side = _d get "side";
+            _shot = ((_uav nearEntities [["CAManBase", "LandVehicle", "Ship"], DRONE_FIRE_RANGE]) findIf {
+                private _g = if (_x isKindOf "CAManBase") then { _x } else { gunner _x };
+                (assignedTarget _g) isEqualTo _uav && {alive _g} && {(_side getFriend (side group _g)) < 0.6}
+            }) >= 0;
+        };
+        if (_shot) then {
+            if (diag_tickTime >= (_d get "evadeUntil") && {_d get "debug"}) then { ["ALIVE-%1 FPV drone: under fire at %2, evading", time, mapGridPosition _uav] call ALiVE_fnc_dump };
+            _d set ["evadeUntil", diag_tickTime + DRONE_EVADE_TIME];
         };
         // a player's UAV terminal has it (a server sees that through UAVControl only)
         if (!isNull ((UAVControl _uav) param [0, objNull])) exitWith { ["taken over by a UAV terminal", true] call _fnc_end };
@@ -1073,7 +1157,7 @@ _d set ["eh", addMissionEventHandler ["EachFrame", {
         };
         if (_d get "gone" || {_d getOrDefault ["falling", false]}) then { continue };
 
-        // a boat it can't catch (it cruises at 15 m/s, a fast boat goes twice that): no 100 m closed in a minute and
+        // a boat it can't catch (a fast boat outruns its cruise): no 100 m closed in a minute and
         // it gives up and drops, instead of chasing it until the battery runs out
         if (_tv isKindOf "Ship") then {
             private _dist = _uav distance2D _tv;

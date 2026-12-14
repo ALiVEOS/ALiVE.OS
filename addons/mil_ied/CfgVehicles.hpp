@@ -151,6 +151,12 @@ class CfgVehicles {
                                 property = "ALiVE_mil_ied_Drone_Targets"; displayName = "$STR_ALIVE_IED_DRONE_TARGETS"; tooltip = "$STR_ALIVE_IED_DRONE_TARGETS_COMMENT"; defaultValue = """PLAYERS""";
                                 class Values { class Players{name="$STR_ALIVE_IED_DRONE_TARGETS_PLAYERS";value="PLAYERS";default=1;}; class All{name="$STR_ALIVE_IED_DRONE_TARGETS_ALL";value="ALL";}; };
                         };
+                        // how it flies, and whether it evades when shot at (#1293)
+                        class Drone_Evasion : Combo
+                        {
+                                property = "ALiVE_mil_ied_Drone_Evasion"; displayName = "$STR_ALIVE_IED_DRONE_EVASION"; tooltip = "$STR_ALIVE_IED_DRONE_EVASION_COMMENT"; defaultValue = """NORMAL""";
+                                class Values { class Off{name="$STR_ALIVE_IED_DRONE_EVASION_OFF";value="OFF";}; class Normal{name="$STR_ALIVE_IED_DRONE_LEVEL_NORMAL";value="NORMAL";default=1;}; };
+                        };
                         class Drone_LAFS : Combo
                         {
                                 property = "ALiVE_mil_ied_Drone_LAFS"; displayName = "$STR_ALIVE_IED_DRONE_LAFS"; tooltip = "$STR_ALIVE_IED_DRONE_LAFS_COMMENT"; defaultValue = """OFF""";
