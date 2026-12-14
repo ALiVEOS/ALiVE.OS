@@ -865,6 +865,18 @@ switch (_operation) do {
 
                 disableSerialization;
 
+                // C2ISTAR's Show Front Lines set to Commander's Tablet Only (#1270): the front is drawn on this
+                // tablet's two maps and nowhere else. The maps are made anew each time the tablet opens
+                if (!isNil "ALiVE_c2istar_fnc_frontMapDraw" && {(missionNamespace getVariable ["ALiVE_c2istar_frontShow", ""]) == "tablet"}) then {
+                    {
+                        private _frontMap = SCOM_getControl(SCOMTablet_CTRL_MainDisplay,_x);
+                        if (!isNull _frontMap && {!(_frontMap getVariable ["ALiVE_frontDrawOn", false])}) then {
+                            _frontMap setVariable ["ALiVE_frontDrawOn", true];
+                            _frontMap ctrlAddEventHandler ["Draw", ALiVE_c2istar_fnc_frontMapDraw];
+                        };
+                    } forEach [SCOMTablet_CTRL_MainMap, SCOMTablet_CTRL_EditMap];
+                };
+
                 //[_logic,"disableAll"] call MAINCLASS; what is this?
 
                 //sleep 0.5; Seems to work fine/better without sleeping

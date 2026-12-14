@@ -1389,7 +1389,8 @@ switch(_operation) do {
         // Front Line Map (Jman, 11 Dec): each Frontline commander's front line (ALiVE_frontLines, sent by the server
         // once a minute when it changes) drawn on the player's own map in the side's colour. "side" shows a player
         // the lines of their own and friendly sides, "all" every side's, "off" none. A logged-in admin sees every
-        // side's unless it is off
+        // side's unless it is off. "tablet" (#1270): nothing on the main map or any other map; the whole front is
+        // drawn on the Commander's tablet maps only (sup_command attaches the handler below), with the "side" rule
         ALiVE_c2istar_frontShow = toLower format ["%1", _logic getVariable ["frontLineShow", "side"]];
         // how the front looks, set by the mission maker (Jman 11 Dec), read once on the server and sent to every
         // player and War Room as ALiVE_frontStyle: [line width in screen pixels, line minimum width in metres, line
@@ -1428,7 +1429,7 @@ switch(_operation) do {
             ];
             publicVariable "ALiVE_frontStyle";
             // the sector display draws ALiVE's sector grid over the same ground as the front shading (11 Dec)
-            if (ALiVE_c2istar_frontShow != "off" && {(toLower format ["%1", _logic getVariable ["displayMilitarySectors", false]]) == "true"}) then {
+            if (!(ALiVE_c2istar_frontShow in ["off", "tablet"]) && {(toLower format ["%1", _logic getVariable ["displayMilitarySectors", false]]) == "true"}) then {
                 diag_log "ALiVE C2ISTAR: the front line map and Military Map Sectors are both on and both draw over the same ground, so the map is hard to read. Set Military Map Sectors to off to use the front line map.";
             };
             // the map draws only Frontline commanders' lines: say so when none is, a couple of minutes in (AS 12 Dec)
@@ -1440,7 +1441,7 @@ switch(_operation) do {
                     };
                 };
             };
-            if (ALiVE_c2istar_frontShow != "off" && {(format ["%1", _logic getVariable ["displayTraceGrid", "None"]]) != "None"}) then {
+            if (!(ALiVE_c2istar_frontShow in ["off", "tablet"]) && {(format ["%1", _logic getVariable ["displayTraceGrid", "None"]]) != "None"}) then {
                 diag_log "ALiVE C2ISTAR: the front line map and the T.R.A.C.E. System are both on and both shade the same ground, so the map is hard to read. Set the T.R.A.C.E. System to None to use the front line map.";
             };
         };
@@ -1509,6 +1510,8 @@ switch(_operation) do {
                             private _colour = switch (_sideText) do { case "WEST": {"ColorWEST"}; case "EAST": {"ColorEAST"}; case "GUER": {"ColorGUER"}; default {"ColorBlack"} };
                             {
                                 if (count _x >= 2) then {
+                                    // Commander's Tablet Only: no marker, as a local marker shows on every map
+                                    if (ALiVE_c2istar_frontShow != "tablet") then {
                                     private _m = createMarkerLocal [format ["ALiVE_front_%1_%2", _id, _forEachIndex], _x select 0];
                                     _m setMarkerShapeLocal "POLYLINE";
                                     private _flat = [];
@@ -1516,6 +1519,7 @@ switch(_operation) do {
                                     _m setMarkerPolylineLocal _flat;
                                     _m setMarkerColorLocal _colour;
                                     ALiVE_c2istar_frontMarkers pushBack _m;
+                                    };
                                     // the thick band drawn over it on the main map (below), half see-through so the map,
                                     // objectives and markers show under it (Jman 11 Dec)
                                     private _rgba = +(_sideColors select (_frontSides find _side));
@@ -1669,9 +1673,9 @@ switch(_operation) do {
             "ALiVE_frontStyle" addPublicVariableEventHandler { call ALiVE_c2istar_fnc_drawFront };
             // a polyline marker is a hairline at every zoom, as thin as the grid (11 Dec), so the main map also draws each
             // stretch as a solid band at least 4 pixels and 30 m wide, readable zoomed in or out
-            [] spawn {
-                waitUntil { sleep 1; !isNull ((findDisplay 12) displayCtrl 51) };
-                ((findDisplay 12) displayCtrl 51) ctrlAddEventHandler ["Draw", {
+            // the handler is kept as a function (#1270) so the Commander's tablet can put it on its own maps; its lines
+            // are as they were, indent included
+            ALiVE_c2istar_fnc_frontMapDraw = {
                     params ["_map"];
                     private _ft0 = diag_tickTime;
                     // the part of the world in view
@@ -1698,10 +1702,10 @@ switch(_operation) do {
                     // each line one strip of triangles, its sides offset along the bend's mean normal, so the band
                     // reads as one solid piece with no joints showing through (AS 11 Dec). Worked out again only when the
                     // lines or the zoom change (working it out every frame took 6 ms on Altis, 11 Dec)
-                    private _band = missionNamespace getVariable ["ALiVE_c2istar_frontBand", [-1, [], []]];
+                    private _band = _map getVariable ["ALiVE_c2istar_frontBand", [-1, [], []]];   // kept per map: the tablet has two (#1270)
                     if ((_band select 0) != _w || {!(_draw isEqualRef (_band select 1))}) then {
                     _band = [_w, _draw, []];
-                    ALiVE_c2istar_frontBand = _band;
+                    _map setVariable ["ALiVE_c2istar_frontBand", _band];
                     private _twoSided = ((missionNamespace getVariable ["ALiVE_frontStyle", []]) param [19, "single"]) == "twosided";
                     (missionNamespace getVariable ["ALiVE_c2istar_frontGrid", [0, 0, createHashMap]]) params ["_gCell", "_gW", "_gOwn"];
                     private _gSides = if (_twoSided) then { private _v = values _gOwn; _v arrayIntersect _v } else { [] };
@@ -1857,7 +1861,12 @@ switch(_operation) do {
                         _ms = 0; _fr = 0; _since = diag_tickTime; _sTri = 0; _sTile = 0;
                     };
                     ALiVE_c2istar_frontCost = [_ms, _fr, _since, _sTri, _sTile];
-                }];
+            };
+            if (ALiVE_c2istar_frontShow != "tablet") then {
+                [] spawn {
+                    waitUntil { sleep 1; !isNull ((findDisplay 12) displayCtrl 51) };
+                    ((findDisplay 12) displayCtrl 51) ctrlAddEventHandler ["Draw", ALiVE_c2istar_fnc_frontMapDraw];
+                };
             };
             // a player who joins late, respawns on another side or logs in as admin gets the lines redrawn, and so does
             // the host of a hosted game, whose own broadcast doesn't fire the handler above

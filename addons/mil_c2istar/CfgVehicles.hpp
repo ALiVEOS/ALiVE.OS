@@ -1140,6 +1140,7 @@ class CfgVehicles {
                             {
                                     class Side { name = "$STR_ALIVE_C2ISTAR_FRONT_SHOW_SIDE"; value = "side"; };
                                     class All  { name = "$STR_ALIVE_C2ISTAR_FRONT_SHOW_ALL";  value = "all"; };
+                                    class Tablet { name = "$STR_ALIVE_C2ISTAR_FRONT_SHOW_TABLET"; value = "tablet"; };
                                     class Off  { name = "$STR_ALIVE_C2ISTAR_FRONT_SHOW_OFF";  value = "off"; };
                             };
                     };
