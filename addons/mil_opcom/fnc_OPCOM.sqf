@@ -3626,7 +3626,7 @@ switch (_operation) do {
         private _contestedPoints = [];
         private _contestedObjectiveLog = [];
         private _emptyIdleCountBySide = createHashMap;
-        private _attackArrows = [];
+        private _attackArrows = []; private _attacksByCommander = [];
         private _commanderSides = [];
         private _observerSideByProfile = createHashMap;     // profile IDs some commander has spotted -> that commander's side
         private _groupSides = [];
@@ -3678,14 +3678,8 @@ switch (_operation) do {
                 private _commanderDepthM = ([_commander, "frontDepth", 1500] call ALiVE_fnc_HashGet) max 500 min 5000;
                 _scopeByCommander set [[_commander, "opcomID", ""] call ALiVE_fnc_HashGet, [_commanderSide, _commanderDepthM, _heldObjectives]];
             };
-            // attacks under way: from the nearest objective it holds to the one it attacks
-            if (_heldCenters isNotEqualTo []) then {
-                {
-                    private _attackTarget = _x;
-                    private _originsByDistance = [_heldCenters, [], { _x distance2D _attackTarget }, "ASCEND"] call BIS_fnc_sortBy;
-                    _attackArrows pushBack [_commanderSide, [round ((_originsByDistance select 0) select 0), round ((_originsByDistance select 0) select 1)], [round (_attackTarget select 0), round (_attackTarget select 1)]];
-                } forEach _attackTargetCenters;
-            };
+            // attacks under way: the arrows are made further down, once it is settled who has each objective two sides hold
+            if (_heldCenters isNotEqualTo [] && {_attackTargetCenters isNotEqualTo []}) then { _attacksByCommander pushBack [_commanderSide, _heldCenters, _attackTargetCenters] };
         } forEach (missionNamespace getVariable ["OPCOM_INSTANCES", []]);
         // an objective two sides hold (each commander keeps its own list, so both can have it as defend, reserve or idle:
         // 41 of 110 on Altis, 11 Dec) goes to the side with troops in its section; with troops from both or neither it
@@ -3720,6 +3714,23 @@ switch (_operation) do {
             missionNamespace setVariable ["ALiVE_frontTwiceLog", _contestedObjectiveLog];
             if (_debugEnabled) then { for "_logOffset" from 0 to (count _contestedObjectiveLog - 1) step 6 do { ["OPCOM front territory: held by two sides (grid, place, [side, troops], goes to): %1", _contestedObjectiveLog select [_logOffset, 6]] call ALiVE_fnc_dump }; };
         };
+        // attacks under way: from the nearest objective the side holds to the one it attacks. An objective that went to
+        // another side above is no start for an arrow (Jman 14 Dec: on Takistan a BLUFOR attack arrow began at an
+        // objective the enemy's troops stood on); with none left there is no arrow
+        {
+            _x params ["_arrowSide", "_heldCenters", "_attackTargetCenters"];
+            private _ownCenters = _heldCenters select {
+                private _settled = _objectiveByLocation getOrDefault [format ["%1_%2", round ((_x select 0) / 20), round ((_x select 1) / 20)], []];
+                (_settled param [2, ""]) in ["", _arrowSide]
+            };
+            if (_ownCenters isNotEqualTo []) then {
+                {
+                    private _attackTarget = _x;
+                    private _originsByDistance = [_ownCenters, [], { _x distance2D _attackTarget }, "ASCEND"] call BIS_fnc_sortBy;
+                    _attackArrows pushBack [_arrowSide, [round ((_originsByDistance select 0) select 0), round ((_originsByDistance select 0) select 1)], [round (_attackTarget select 0), round (_attackTarget select 1)]];
+                } forEach _attackTargetCenters;
+            };
+        } forEach _attacksByCommander;
         // A section becoming empty only changes ownership where several sides claim one place.
         ALiVE_frontContested = _contestedLocationKeys;
         private _objectivePoints = values _objectiveByLocation;
