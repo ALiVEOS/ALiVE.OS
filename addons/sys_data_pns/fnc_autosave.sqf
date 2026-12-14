@@ -199,6 +199,12 @@ private _handle = [_interval, _once] spawn {
 			    _results = [] call ALiVE_fnc_OPCOMSaveData;
 			};
 
+			// player and Zeus trenches of sides with no AI Commander (#1273)
+			if (!isNil "ALiVE_mil_fieldworks" && {!isNull ALiVE_mil_fieldworks}) then {
+			    private _fieldworksTrusted = true;
+			    ["save"] call ALIVE_fnc_fieldworksOrder;
+			};
+
 			if (["ALiVE_mil_IED"] call ALiVE_fnc_isModuleAvailable) then {
 				"IED" call _fnc_stage;
 				["ALiVE SYS DATA PNS Autosave - Server Save IED State"] call ALIVE_fnc_dump;

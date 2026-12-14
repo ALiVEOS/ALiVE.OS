@@ -105,7 +105,7 @@ private _dug = {
     {
         private _st = [_x, "side", ""] call ALiVE_fnc_HashGet;
         { if ((_x getOrDefault ["kind", ""]) in ["player", "zeus"]) then { _out pushBack [_x, _st] } } forEach ([_x, "trenches", []] call ALiVE_fnc_HashGet);
-    } forEach (missionNamespace getVariable ["OPCOM_INSTANCES", []]);
+    } forEach ((missionNamespace getVariable ["OPCOM_INSTANCES", []]) + (missionNamespace getVariable ["ALiVE_fieldworksKeepers", []]));
     _out
 };
 // every trench a fill could reach: [record, side, kind]
@@ -114,7 +114,7 @@ private _all = {
     {
         private _st = [_x, "side", ""] call ALiVE_fnc_HashGet;
         { _out pushBack [_x, _st, _x getOrDefault ["kind", ""]] } forEach ([_x, "trenches", []] call ALiVE_fnc_HashGet);
-    } forEach (missionNamespace getVariable ["OPCOM_INSTANCES", []]);
+    } forEach ((missionNamespace getVariable ["OPCOM_INSTANCES", []]) + (missionNamespace getVariable ["ALiVE_fieldworksKeepers", []]));
     { _out pushBack [_x, "", "marker"] } forEach (missionNamespace getVariable ["ALiVE_OPCOM_trenchMarked", []]);
     _out
 };

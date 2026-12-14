@@ -192,6 +192,12 @@ _saveServer = {
         };
     };
 
+    // player and Zeus trenches of sides with no AI Commander (#1273)
+    if (!isNil "ALiVE_mil_fieldworks" && {!isNull ALiVE_mil_fieldworks}) then {
+        private _fieldworksTrusted = true;
+        ["save"] call ALIVE_fnc_fieldworksOrder;
+    };
+
     if (["ALiVE_mil_OPCOM"] call ALiVE_fnc_isModuleAvailable) then {
 
         private ["_results","_result","_messages"];

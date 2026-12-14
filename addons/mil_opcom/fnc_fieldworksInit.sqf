@@ -32,6 +32,16 @@ if (isServer) then {
     ALiVE_mil_fieldworks = _logic;
     publicVariable "ALiVE_mil_fieldworks";
     _logic setVariable ["startupComplete", true, true];
+
+    // trenches of a side with no AI Commander (#1273): their record's name, so Clear Current Mission's Data knows it, and
+    // a saved mission's dug again
+    if (isNil "ALiVE_storeSuffixes") then { ALiVE_storeSuffixes = [] };
+    ALiVE_storeSuffixes pushBackUnique "-FIELDWORKS";
+    [] spawn {
+        waitUntil { sleep 1; !isNil "ALiVE_REQUIRE_INITIALISED" };
+        private _fieldworksTrusted = true;
+        ["load"] call ALIVE_fnc_fieldworksOrder;
+    };
     ["ALiVE Fieldworks - on: dig %1 (%2), fill %3 (%4), %5 m trenches, %6 s to dig, %7 per player, %8 per side, %9 s between digs, %10 from the force pool",
         _logic getVariable ["fw_dig_who", "SIDE"], _logic getVariable ["fw_dig_rank", "PRIVATE"], _logic getVariable ["fw_fill_who", "SIDE"], _logic getVariable ["fw_fill_scope", "OWN"],
         _logic getVariable ["fw_length", "30"], _logic getVariable ["fw_dig_time", "60"], _logic getVariable ["fw_per_player", "3"], _logic getVariable ["fw_per_side", "20"],
@@ -50,7 +60,7 @@ if (isServer) then {
                     private _m = ((_e select 0) vectorAdd (_e select 1)) vectorMultiply 0.5;
                     _rows pushBack [[round (_m select 0), round (_m select 1)], (_x getOrDefault ["oid", ""]) call _clean, round ((_e select 0) distance2D (_e select 1))];
                 };
-                { { call _add } forEach ([_x, "trenches", []] call ALiVE_fnc_HashGet) } forEach (missionNamespace getVariable ["OPCOM_INSTANCES", []]);
+                { { call _add } forEach ([_x, "trenches", []] call ALiVE_fnc_HashGet) } forEach ((missionNamespace getVariable ["OPCOM_INSTANCES", []]) + (missionNamespace getVariable ["ALiVE_fieldworksKeepers", []]));
                 { call _add } forEach (missionNamespace getVariable ["ALiVE_OPCOM_trenchMarked", []]);
                 if (_rows isNotEqualTo ALiVE_fieldworksSpots) then {
                     ALiVE_fieldworksSpots = _rows;

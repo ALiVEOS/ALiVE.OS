@@ -1963,13 +1963,13 @@
 </Key>
 
 <Key ID="STR_ALIVE_FIELDWORKS_USAGE">
-    <English>Place one anywhere. A side needs an AI Commander to keep its trenches, so they are saved with the mission.</English>
-    <Chinese>放置於任意位置。陣營需要一位 AI 指揮官來保管其壕溝，壕溝才會隨任務存檔。</Chinese>
-    <Chinesesimp>放置于任意位置。阵营需要一位 AI 指挥官来保管其壕沟，壕沟才会随任务存档。</Chinesesimp>
-    <Spanish>Colócalo en cualquier sitio. Un bando necesita un Comandante IA que guarde sus trincheras, para que se guarden con la misión.</Spanish>
-    <French>Placez-le n'importe où. Un camp a besoin d'un Commandant IA pour garder ses tranchées, afin qu'elles soient sauvegardées avec la mission.</French>
-    <Portuguese>Coloque-o em qualquer lugar. Um lado precisa de um Comandante IA para guardar as suas trincheiras, para que sejam salvas com a missão.</Portuguese>
-    <Russian>Поставьте в любом месте. Стороне нужен ИИ-командир, который хранит её окопы, чтобы они сохранялись вместе с миссией.</Russian>
+    <English>Place one anywhere. Trenches are saved with the mission when mission saving is on, for a side with or without an AI Commander.</English>
+    <Chinese>放置於任意位置。啟用任務存檔時，壕溝會隨任務一併存檔，無論陣營是否有 AI 指揮官。</Chinese>
+    <Chinesesimp>放置于任意位置。启用任务存档时，壕沟会随任务一并存档，无论阵营是否有 AI 指挥官。</Chinesesimp>
+    <Spanish>Colócalo en cualquier sitio. Las trincheras se guardan con la misión cuando el guardado está activado, tenga o no el bando un Comandante IA.</Spanish>
+    <French>Placez-le n'importe où. Les tranchées sont sauvegardées avec la mission quand la sauvegarde est activée, que le camp ait ou non un Commandant IA.</French>
+    <Portuguese>Coloque-o em qualquer lugar. As trincheiras são salvas com a missão quando o salvamento está ativado, tenha ou não o lado um Comandante IA.</Portuguese>
+    <Russian>Поставьте в любом месте. При включённом сохранении миссии окопы сохраняются вместе с ней, есть у стороны ИИ-командир или нет.</Russian>
 </Key>
 
 <Key ID="STR_ALIVE_FIELDWORKS_DIG_WHO">

@@ -8,9 +8,11 @@ Description:
 Fieldworks for the War Room (#1264): dig a trench or a dug position for a side, fill one in, list what is dug, and say
 what each costs. Server only, and refused when it arrives by remoteExec: the War Room's server mod calls it on the
 server, after its own check of who may give the order and for which side, so nothing a player sends reaches it.
+"load" and "save" are ALiVE's own, for the trenches of a side with no AI Commander.
 A dig goes through the same ground rules as an AI Commander's (roads, buildings, water, slope, a player near) and is
 paid from the side's force pool at the commander's Force Pool Cost per Trench. It is kept with that side's AI
-Commander, so a saved mission digs it again on load. The cut and the pieces follow over a few seconds in a server
+Commander, so a saved mission digs it again on load; a player's or Zeus's trench for a side with no AI Commander is
+kept in a record of Fieldworks' own (ALiVE_fieldworksKeepers) and saved with the mission just the same. The cut and the pieces follow over a few seconds in a server
 job: the trench is in "list" from the next call. Every call that digs or fills is written to the server log with its
 "by"; players never see it.
 
@@ -62,6 +64,26 @@ private _fnc_cmd = {
     private _conv = _all select { ([_x, "controltype", ""] call ALiVE_fnc_HashGet) != "asymmetric" };
     (_conv + _all) param [0, []]
 };
+// where a player's or Zeus's trench is kept when the side has no AI Commander (#1273): a record per side with the parts
+// of a commander the trench code reads. Kept apart from OPCOM_INSTANCES, so nothing takes it for a commander
+private _fnc_keeper = {
+    params ["_st"];
+    if (isNil "ALiVE_fieldworksKeepers") then { ALiVE_fieldworksKeepers = [] };
+    private _i = ALiVE_fieldworksKeepers findIf { ([_x, "side", ""] call ALiVE_fnc_HashGet) == _st };
+    if (_i >= 0) exitWith { ALiVE_fieldworksKeepers select _i };
+    private _k = [[["side", _st], ["factions", []], ["trenches", []], ["trenchesSaved", []]]] call ALiVE_fnc_hashCreate;
+    ALiVE_fieldworksKeepers pushBack _k;
+    _k
+};
+// mission saves are on: the same test the AI Commanders make
+private _fnc_saves = { !isNil "ALIVE_sys_data" && {!isNil "ALIVE_sys_data_DISABLED"} && {!ALIVE_sys_data_DISABLED} };
+private _fnc_store = {
+    if (isNil QGVAR(DATAHANDLER)) then {
+        GVAR(DATAHANDLER) = [nil, "create"] call ALIVE_fnc_Data;
+        [GVAR(DATAHANDLER), "storeType", true] call ALIVE_fnc_Data;
+    };
+    GVAR(DATAHANDLER)
+};
 private _fnc_on = { missionNamespace getVariable ["ALiVE_fieldworksWarRoom", true] isEqualTo true };
 private _fnc_types = {
     private _all = ["trench"] + (keys ([[], "workTypes"] call ALiVE_fnc_OPCOMtrenches));
@@ -99,7 +121,7 @@ private _fnc_all = {
         private _st = [_h, "side", ""] call ALiVE_fnc_HashGet;
         private _l = [_h, "trenches", []] call ALiVE_fnc_HashGet;
         { private _k = _x getOrDefault ["kind", ""]; _out pushBack [_x, _st, ["commander", _k] select (_k in ["warroom", "player", "zeus"]), _l] } forEach _l;
-    } forEach (missionNamespace getVariable ["OPCOM_INSTANCES", []]);
+    } forEach ((missionNamespace getVariable ["OPCOM_INSTANCES", []]) + (missionNamespace getVariable ["ALiVE_fieldworksKeepers", []]));
     private _m = missionNamespace getVariable ["ALiVE_OPCOM_trenchMarked", []];
     { _out pushBack [_x, "", "marker", _m] } forEach _m;
     _out
@@ -153,6 +175,12 @@ switch (_op) do {
         // the War Room's own switch, types and cap; players and Zeus have the Fieldworks module's, checked before this
         if (_kind == "warroom" && {!(call _fnc_on)}) exitWith { [false, "disabled", ""] };
         private _h = [_st] call _fnc_cmd;
+        if (_h isEqualTo [] && {_kind != "warroom"}) then {
+            _h = [_st] call _fnc_keeper;
+            // paid from the digging player's own faction's force pool, when it has one
+            private _who = allPlayers select { _uid != "" && {getPlayerUID _x == _uid} };
+            if (_kind == "player" && {_who isNotEqualTo []}) then { [_h, "factions", [faction (_who select 0)]] call ALiVE_fnc_HashSet };
+        };
         if (_h isEqualTo []) exitWith { [false, "disabled", "nocommander"] };
         private _types = call _fnc_types;
         if (_kind == "warroom" && {!(_type in _types)}) exitWith { [false, "badtype", _types] };
@@ -166,6 +194,7 @@ switch (_op) do {
         _len = (_len max 10) min 60;
         // an id no trench has, kept or saved
         private _used = (call _fnc_all) apply { (_x select 0) getOrDefault ["oid", ""] };
+        { { _used pushBack (_x param [7, ""]) } forEach ([_x, "trenchesSaved", []] call ALiVE_fnc_HashGet) } forEach (missionNamespace getVariable ["ALiVE_fieldworksKeepers", []]);
         private _n = (missionNamespace getVariable ["ALiVE_fieldworksNext", 0]) + 1;
         private _pre = ["wr", "pl", "zs"] select (["warroom", "player", "zeus"] find _kind);
         private _oid = format ["%1-%2-%3", _pre, toLower _st, _n];
@@ -256,6 +285,86 @@ switch (_op) do {
         private _what = _r getOrDefault ["type", "trench"];
         ["Fieldworks: %1 %5 %2 at %3 filled in by %4", [_st, "marker"] select (_st == ""), _oid, _at, _by, _what] call ALiVE_fnc_dump;
         [true, format ["%1 at grid %2 filled in", _what, _at]]
+    };
+
+    // the trenches of sides with no AI Commander, written with the mission's other data (#1273): one record for all sides,
+    // each row as a commander saves its own, with the side first. Written every save, so one filled in isn't brought back
+    case "save": {
+        if (isNil "_fieldworksTrusted") exitWith { [false, "refused", ""] };
+        if !(call _fnc_saves) exitWith { [false, "disabled", "no mission saves"] };
+        private _rows = [];
+        {
+            private _st = [_x, "side", ""] call ALiVE_fnc_HashGet;
+            {
+                private _e = _x getOrDefault ["ends", [[0,0,0], [0,0,0]]];
+                _rows pushBack [_st, [_e select 0, _e select 1, _x getOrDefault ["dir", 0], _x getOrDefault ["length", (_e select 0) distance2D (_e select 1)],
+                    _x getOrDefault ["belt", 1], _x getOrDefault ["cutGrass", true], _x getOrDefault ["kind", "player"], _x getOrDefault ["oid", ""], _x getOrDefault ["joints", [[], []]],
+                    _x getOrDefault ["type", "trench"], _x getOrDefault ["by", ""], _x getOrDefault ["dugAt", 0], _x getOrDefault ["uid", ""]]];
+            } forEach ([_x, "trenches", []] call ALiVE_fnc_HashGet);
+            // loaded and not dug again yet
+            { _rows pushBack [_st, _x] } forEach ([_x, "trenchesSaved", []] call ALiVE_fnc_HashGet);
+        } forEach (missionNamespace getVariable ["ALiVE_fieldworksKeepers", []]);
+        private _store = call _fnc_store;
+        private _key = (["-FIELDWORKS"] call ALiVE_fnc_storeKeys) select 0;
+        private _prev = [_store, "read", ["mil_opcom", [], _key]] call ALIVE_fnc_Data;
+        // nothing to keep and nothing kept before
+        private _perm = missionNamespace getVariable ["ALiVE_fieldworksPerm", []];
+        if (_rows isEqualTo [] && {_perm isEqualTo []} && {!(_prev isEqualType [])}) exitWith { [true, 0] };
+        private _data = [[["data", _rows], ["fwPerm", _perm]]] call CBA_fnc_hashCreate;
+        if (_prev isEqualType []) then {
+            private _rev = [_prev, "_rev"] call CBA_fnc_hashGet;
+            if (!isNil "_rev") then { [_data, "_rev", _rev] call CBA_fnc_hashSet };
+        };
+        [_store, "write", ["mil_opcom", _data, false, _key]] call ALIVE_fnc_Data;
+        ["Fieldworks: %1 trench(es) of sides with no AI Commander saved", count _rows] call ALiVE_fnc_dump;
+        [true, count _rows]
+    };
+
+    // scheduled: digs a saved mission's trenches again, as a commander does its own
+    case "load": {
+        if (isNil "_fieldworksTrusted") exitWith { [false, "refused", ""] };
+        if !(call _fnc_saves) exitWith { [false, "disabled", "no mission saves"] };
+        private _store = call _fnc_store;
+        private _res = [_store, "read", ["mil_opcom", [], (["-FIELDWORKS"] call ALiVE_fnc_storeKeys) select 0]] call ALIVE_fnc_Data;
+        if !(_res isEqualType []) exitWith { [true, 0] };
+        // Fieldworks Permissions as an admin left them, for a mission with no commander to keep them
+        private _perm = [_res, "fwPerm"] call CBA_fnc_hashGet;
+        if (isNil "ALiVE_fieldworksPerm" && {!isNil "_perm"} && {_perm isEqualTypeArray [[], []]}
+            && {(_perm select 0) isEqualTypeArray ["", ""]} && {(_perm select 1) isEqualTypeArray ["", ""]}) then {
+            ALiVE_fieldworksPerm = _perm;
+            publicVariable "ALiVE_fieldworksPerm";
+        };
+        private _rows = [_res, "data"] call CBA_fnc_hashGet;
+        if (isNil "_rows" || {!(_rows isEqualType [])}) exitWith { [true, 0] };
+        // all in their records first, so a save that comes before they are dug keeps them
+        { ([[_x select 0] call _fnc_keeper, "trenchesSaved", []] call ALiVE_fnc_HashGet) pushBack (_x select 1) } forEach _rows;
+        {
+            private _k = _x;
+            private _left = [_k, "trenchesSaved", []] call ALiVE_fnc_HashGet;
+            while { _left isNotEqualTo [] } do {
+                (_left select 0) params [["_e0", [0,0,0]], ["_e1", [0,0,0]], ["_dir", 0], ["_len", 30], ["_sb", 1], ["_sg", true], ["_kind", "player"], ["_oid", ""], ["_joints", [[], []]], ["_type", "trench"], ["_by", ""], ["_at", 0], ["_uid", ""]];
+                private _c = (_e0 vectorAdd _e1) vectorMultiply 0.5;
+                private _plan = if (_type == "trench") then {
+                    [[_c, _dir, _len, _oid, true, false, _joints, ""], "plan"] call ALiVE_fnc_OPCOMtrenches
+                } else {
+                    [[_c, _dir, _type, _oid, true, false, false], "planWork"] call ALiVE_fnc_OPCOMtrenches
+                };
+                private _veto = _plan getOrDefault ["veto", "nothing worked out"];
+                // ground that can't take it now (another mod's terrain, a changed map): it still counts
+                private _rec = createHashMapFromArray [["oid", _oid], ["ends", [_e0, _e1]], ["belt", _sb], ["cutGrass", _sg], ["orig", []], ["keys", []], ["pieces", []], ["hidden", []], ["joints", _joints]];
+                if (_veto == "") then {
+                    _plan set ["cutGrass", _sg];
+                    _plan set ["belt", _sb];
+                    private _built = [[_plan], "build"] call ALiVE_fnc_OPCOMtrenches;
+                    if (_built isEqualType createHashMap) then { _rec = _built };
+                };
+                { _rec set _x } forEach [["kind", _kind], ["type", _type], ["by", _by], ["dugAt", _at], ["uid", _uid], ["length", _len], ["dir", _dir]];
+                // both at once, so a save in between can't write it twice
+                isNil { ([_k, "trenches", []] call ALiVE_fnc_HashGet) pushBack _rec; _left deleteAt 0 };
+                ["Fieldworks: saved trench of %1 at %2 %3", [_k, "side", ""] call ALiVE_fnc_HashGet, mapGridPosition _c, ["not dug again: " + _veto, "dug again"] select (_veto == "")] call ALiVE_fnc_dump;
+            };
+        } forEach ALiVE_fieldworksKeepers;
+        [true, count _rows]
     };
 
     default { [false, "badargs", _op] };
