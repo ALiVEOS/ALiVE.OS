@@ -3682,6 +3682,80 @@ switch (_operation) do {
             // attacks under way: the arrows are made further down, once it is settled who has each objective two sides hold
             if (_heldCenters isNotEqualTo [] && {_attackTargetCenters isNotEqualTo []}) then { _attacksByCommander pushBack [_commanderSide, _heldCenters, _attackTargetCenters] };
         } forEach (missionNamespace getVariable ["OPCOM_INSTANCES", []]);
+        // each side's groups as [x, y, men]
+        private _groupSpotsBySide = createHashMap;
+        {
+            if (([_y, "type", ""] call ALiVE_fnc_hashGet) == "entity") then {
+                private _spot = [_y, "position", []] call ALiVE_fnc_hashGet;
+                if (_spot isEqualType [] && {count _spot >= 2}) then {
+                    (_groupSpotsBySide getOrDefault [[_y, "side", ""] call ALiVE_fnc_hashGet, [], true]) pushBack [_spot select 0, _spot select 1, (count ([_y, "unitClasses", []] call ALiVE_fnc_hashGet)) max 1];
+                };
+            };
+        } forEach (if (isNil "ALiVE_ProfileHandler") then { createHashMap } else { [ALiVE_ProfileHandler, "profilesById", createHashMap] call ALiVE_fnc_hashGet });
+        // a side's own base is its ground (Jman 14 Dec: on Takistan the BLUFOR main base, an airfield packed with BLUFOR
+        // groups and with no objective of its own on it, lay in ground shaded as the enemy's).
+        // - An area marker (rectangle or ellipse) named ALiVE_base_west, ALiVE_base_east or ALiVE_base_guer, numbered
+        //   forms too, is that side's base: it is filled with held points of the side 600 m apart (closer, and they
+        //   add up to swallow an enemy objective beside the base), so the area is its ground. A side's respawn marker drawn as an area counts the same way. Hostile men at twice the side's
+        //   own men inside the area take all of it.
+        // - A respawn marker that is only an icon (respawn_west, respawn_east, respawn_guerrila and numbered forms)
+        //   counts as one held point at 150 m, the size an objective with none of its own is given, and the middle of
+        //   the side's men within 600 m of it as a second (to the nearest 100 m, so men moving about the base do not
+        //   have the ground worked out again every pass). Who stands there counts further down as for any objective.
+        // A side with no such marker gets nothing new
+        private _baseAreaKeys = [];
+        {
+            _x params ["_baseSide", "_respawnPrefix", "_areaPrefix"];
+            // a side no AI Commander plays is hostile to the commanders that list it as an enemy
+            if !(_baseSide in _enemySidesBySide) then { _enemySidesBySide set [_baseSide, (keys _enemySidesBySide) select { _baseSide in (_enemySidesBySide get _x) }] };
+            private _fnc_basePoint = {
+                params ["_px", "_py", "_side"];
+                private _key = format ["base_%1_%2", round (_px / 20), round (_py / 20)];
+                if !(_key in _objectiveByLocation) then {
+                    _objectiveByLocation set [_key, [round _px, round _py, "", 150]];
+                    (_claimsByLocation getOrDefault [_key, [], true]) pushBack [_side, 1, true];
+                };
+                _key
+            };
+            {
+                private _marker = _x;
+                private _basePos = getMarkerPos _marker;
+                (getMarkerSize _marker) params [["_halfA", 0], ["_halfB", 0]];
+                if ((markerShape _marker) in ["RECTANGLE", "ELLIPSE"] && {_halfA >= 100 || {_halfB >= 100}}) then {
+                    // the whole area: taken as one by hostile men at twice the side's own inside it
+                    private _fnc_menInArea = { private _men = 0; { _men = _men + (_x select 2) } forEach ((_groupSpotsBySide getOrDefault [_this, []]) inAreaArray _marker); _men };
+                    private _ownMen = _baseSide call _fnc_menInArea;
+                    private _areaSide = _baseSide; private _mostMen = 0;
+                    {
+                        private _menThere = _x call _fnc_menInArea;
+                        if (_menThere > _mostMen && {_menThere >= _ownMen * 2}) then { _mostMen = _menThere; _areaSide = _x };
+                    } forEach (_enemySidesBySide getOrDefault [_baseSide, []]);
+                    private _markerDir = markerDir _marker;
+                    // a little wider than the marker, so a point that falls on its edge is kept
+                    private _areaWithEdge = [_basePos, _halfA + 10, _halfB + 10, _markerDir, (markerShape _marker) == "RECTANGLE"];
+                    private _stepsA = floor (_halfA / 600); private _stepsB = floor (_halfB / 600);
+                    private _made = 0;
+                    for "_stepA" from -_stepsA to _stepsA do {
+                        for "_stepB" from -_stepsB to _stepsB do {
+                            // along and across the marker, which is turned clockwise by its direction
+                            private _spot = [(_basePos select 0) + 600 * (_stepA * cos _markerDir + _stepB * sin _markerDir), (_basePos select 1) + 600 * (_stepB * cos _markerDir - _stepA * sin _markerDir), 0];
+                            if (_made < 60 && {(_stepA == 0 && {_stepB == 0}) || {_spot inArea _areaWithEdge}}) then {
+                                _baseAreaKeys pushBack ([_spot select 0, _spot select 1, _areaSide] call _fnc_basePoint);
+                                _made = _made + 1;
+                            };
+                        };
+                    };
+                } else {
+                    if ((toLower _marker) find _respawnPrefix == 0) then {
+                        [_basePos select 0, _basePos select 1, _baseSide] call _fnc_basePoint;
+                        private _ownSpots = (_groupSpotsBySide getOrDefault [_baseSide, []]) inAreaArray [[_basePos select 0, _basePos select 1, 0], 600, 600, 0, false];
+                        private _ownMen = 0; private _sumX = 0; private _sumY = 0;
+                        { _ownMen = _ownMen + (_x select 2); _sumX = _sumX + (_x select 0) * (_x select 2); _sumY = _sumY + (_x select 1) * (_x select 2) } forEach _ownSpots;
+                        if (_ownMen > 0) then { [100 * round (_sumX / _ownMen / 100), 100 * round (_sumY / _ownMen / 100), _baseSide] call _fnc_basePoint };
+                    };
+                };
+            } forEach (allMapMarkers select { private _name = toLower _x; _name find _respawnPrefix == 0 || {_name find _areaPrefix == 0} });
+        } forEach [["WEST", "respawn_west", "alive_base_west"], ["EAST", "respawn_east", "alive_base_east"], ["GUER", "respawn_guerrila", "alive_base_guer"]];
         // an objective two sides hold (each commander keeps its own list, so both can have it as defend, reserve or idle:
         // 41 of 110 on Altis, 11 Dec) goes to the side with troops in its section; with troops from both or neither it
         // is contested and held by no one, so the front runs through it
@@ -3725,19 +3799,9 @@ switch (_operation) do {
         // alone
         // how many times the holder's men there the other side needs
         private _takeRatio = 2;
-        // each side's groups as [x, y, men]
-        private _groupSpotsBySide = createHashMap;
-        {
-            if (([_y, "type", ""] call ALiVE_fnc_hashGet) == "entity") then {
-                private _spot = [_y, "position", []] call ALiVE_fnc_hashGet;
-                if (_spot isEqualType [] && {count _spot >= 2}) then {
-                    (_groupSpotsBySide getOrDefault [[_y, "side", ""] call ALiVE_fnc_hashGet, [], true]) pushBack [_spot select 0, _spot select 1, (count ([_y, "unitClasses", []] call ALiVE_fnc_hashGet)) max 1];
-                };
-            };
-        } forEach (if (isNil "ALiVE_ProfileHandler") then { createHashMap } else { [ALiVE_ProfileHandler, "profilesById", createHashMap] call ALiVE_fnc_hashGet });
         {
             private _holderSide = _y select 2;
-            if (_holderSide != "") then {
+            if (_holderSide != "" && {!(_x in _baseAreaKeys)}) then {
                 private _circle = [[_y select 0, _y select 1, 0], _y select 3, _y select 3, 0, false];
                 private _fnc_menInside = { private _men = 0; { _men = _men + (_x select 2) } forEach ((_groupSpotsBySide getOrDefault [_this, []]) inAreaArray _circle); _men };
                 private _holderMen = _holderSide call _fnc_menInside;
