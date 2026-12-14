@@ -9896,7 +9896,20 @@ switch(_operation) do {
                         _infantryProfiles = [];
 
                         for "_i" from 0 to _eventForceInfantry -1 do {
-                            _group = ["Infantry",_eventFaction] call ALIVE_fnc_configGetRandomGroup;
+                            // Start From Ship: a wave of special forces groups (#1277). A faction with none ALiVE can use, as the
+                            // game's own NATO, CSAT and AAF, sends one of its recon groups, which are among its infantry; one
+                            // with neither sends infantry
+                            _group = "FALSE";
+                            if (_shipLaunch && {[_event, "shipSpecOps", false] call ALIVE_fnc_hashGet}) then {
+                                _group = ["SpecOps",_eventFaction] call ALIVE_fnc_configGetRandomGroup;
+                                if (_group == "FALSE") then {
+                                    for "_draw" from 1 to 60 do {
+                                        private _any = ["Infantry",_eventFaction] call ALIVE_fnc_configGetRandomGroup;
+                                        if ("recon" in toLower _any) exitWith { _group = _any };
+                                    };
+                                };
+                            };
+                            if (_group == "FALSE") then { _group = ["Infantry",_eventFaction] call ALIVE_fnc_configGetRandomGroup };
                             if!(_group == "FALSE") then {
                                 _infantryGroups pushback _group;
                             }
@@ -9955,6 +9968,17 @@ switch(_operation) do {
 
                                 if (_shipLaunch && {_eventType != "SEA_INSERT"}) then { _position = _position call _fnc_shipSpotATL };
                                 _profiles = [_group, _position, random(360), false, _eventFaction, true, false, "STEALTH"] + (call _fnc_hookArgs) call ALIVE_fnc_createProfilesFromGroupConfig; { [_x, "busyReason", "logistics"] call ALIVE_fnc_hashSet } forEach _profiles;
+
+                                // special forces from the ship ride ashore like infantry, so a team goes without its own boats
+                                // or vehicles, as a player's SpecOps request does (#1277)
+                                if (_shipLaunch && {[_event, "shipSpecOps", false] call ALIVE_fnc_hashGet}) then {
+                                    private _own = _profiles select { (_x select 2 select 5) == "vehicle" };
+                                    if (_own isNotEqualTo []) then {
+                                        ["ML - SHIP: special forces group %1 goes ashore without its own %2", _group, _own apply { _x select 2 select 11 }] call ALiVE_fnc_dump;
+                                        _profiles = _profiles - _own;
+                                        { [_x, "destroy"] call ALIVE_fnc_profileVehicle } forEach _own;
+                                    };
+                                };
 
                                 _profileIDs = [];
                                 {

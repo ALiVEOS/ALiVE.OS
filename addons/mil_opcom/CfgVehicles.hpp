@@ -464,6 +464,16 @@ class CfgVehicles {
                                 typeName = "NUMBER";
                                 ALiVE_showWhen[] = {{"shipStart", "is", "true"}};
                         };
+                        // special forces aboard too (localjedi_ on Discord, #1277)
+                        class shipSpecOps : Edit
+                        {
+                                property = "ALiVE_mil_opcom_shipSpecOps";
+                                displayName = "$STR_ALIVE_OPCOM_SHIP_SPECOPS";
+                                tooltip = "$STR_ALIVE_OPCOM_SHIP_SPECOPS_COMMENT";
+                                defaultValue = """0""";
+                                typeName = "NUMBER";
+                                ALiVE_showWhen[] = {{"shipStart", "is", "true"}};
+                        };
                         // wave size and gap (TheLogatron on Discord, 26 Oct)
                         class shipWaveSize : Edit
                         {

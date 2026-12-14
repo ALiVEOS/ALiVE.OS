@@ -1008,6 +1008,25 @@
 <Key ID="STR_ALIVE_OPCOM_SHIP_MOT_COMMENT">
     <English>How many motorised groups start aboard the ship with Start From Ship on, 0 by default. They fly ashore after the infantry, in waves of their own the same size, each vehicle carried under a heavy lift helicopter. The faction or its side needs a helicopter that can lift the vehicle. A force that goes ashore by boat sends each motorised group in a landing craft of its own, and the group comes ashore on the beach as the craft lands. If no helicopter can lift them, or the landing stays closed to them for a long while, these groups are left out and the usual reinforcements resume.</English>
 </Key>
+<Key ID="STR_ALIVE_OPCOM_SHIP_SPECOPS">
+    <English>Special Forces Groups Aboard</English>
+    <Chinese>艦上特種部隊小組數</Chinese>
+    <Chinesesimp>舰上特种部队小组数</Chinesesimp>
+    <Spanish>Grupos de fuerzas especiales a bordo</Spanish>
+    <French>Groupes de forces spéciales à bord</French>
+    <Portuguese>Grupos de forças especiais a bordo</Portuguese>
+    <Russian>Группы спецназа на борту</Russian>
+</Key>
+<Key ID="STR_ALIVE_OPCOM_SHIP_SPECOPS_COMMENT">
+    <!-- AI-translated; native-speaker review welcome -->
+    <English>How many special forces groups start aboard the ship with Start From Ship on, 0 by default. They go ashore before the infantry, in waves of their own the same size, by helicopter or by boat, and leave their own boats and vehicles behind. With 0, special forces groups start on land as usual. If the faction has no special forces groups, its recon groups are used, or infantry groups if it has none of those either.</English>
+    <Chinese>開啟「從艦上出發」時，有多少個特種部隊小組從艦上開始，預設為 0。他們比步兵先上岸，自成波次，每波規模相同，搭乘直升機或小艇，並留下自己的船艇與車輛。設為 0 時，特種部隊照常從陸上開始。若該派系沒有特種部隊小組，則使用其偵察小組；若連偵察小組也沒有，則由步兵小組代替。</Chinese>
+    <Chinesesimp>开启“从舰上出发”时，有多少个特种部队小组从舰上开始，默认为 0。他们比步兵先上岸，自成波次，每波规模相同，搭乘直升机或小艇，并留下自己的船艇与车辆。设为 0 时，特种部队照常从陆上开始。若该派系没有特种部队小组，则使用其侦察小组；若连侦察小组也没有，则由步兵小组代替。</Chinesesimp>
+    <Spanish>Cuántos grupos de fuerzas especiales empiezan a bordo del barco cuando la salida desde el barco está activada; 0 por defecto. Desembarcan antes que la infantería, en oleadas propias del mismo tamaño, en helicóptero o en lancha, y dejan atrás sus propias lanchas y vehículos. Con 0, las fuerzas especiales empiezan en tierra como siempre. Si la facción no tiene grupos de fuerzas especiales, se usan sus grupos de reconocimiento, o grupos de infantería si tampoco tiene.</Spanish>
+    <French>Nombre de groupes de forces spéciales qui commencent à bord du navire quand le départ depuis le navire est activé, 0 par défaut. Ils débarquent avant l'infanterie, par vagues séparées de même taille, en hélicoptère ou en bateau, et laissent derrière eux leurs propres bateaux et véhicules. Avec 0, les forces spéciales commencent à terre comme d'habitude. Si la faction n'a pas de groupes de forces spéciales, ses groupes de reconnaissance sont utilisés, ou des groupes d'infanterie si elle n'en a pas non plus.</French>
+    <Portuguese>Quantos grupos de forças especiais começam a bordo do navio com o início a partir do navio ativado; 0 por padrão. Desembarcam antes da infantaria, em ondas próprias do mesmo tamanho, de helicóptero ou de barco, e deixam para trás os seus próprios barcos e veículos. Com 0, as forças especiais começam em terra como de costume. Se a facção não tiver grupos de forças especiais, são usados os seus grupos de reconhecimento, ou grupos de infantaria se também não os tiver.</Portuguese>
+    <Russian>Сколько групп спецназа начинают на борту корабля, если включён старт с корабля; по умолчанию 0. Они высаживаются раньше пехоты, отдельными волнами того же размера, на вертолётах или катерах, и оставляют свои катера и машины. При 0 спецназ, как обычно, начинает на суше. Если у фракции нет групп спецназа, берутся её разведгруппы, а если нет и их — пехота.</Russian>
+</Key>
 <Key ID="STR_ALIVE_OPCOM_SHIP_WAVE_SIZE">
     <English>Groups Per Ship Wave</English>
 </Key>
