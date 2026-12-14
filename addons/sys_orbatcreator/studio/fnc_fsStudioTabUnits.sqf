@@ -114,7 +114,7 @@ private _show = {
         _c ctrlSetPosition [_cp select 0, _below + _row * 1.15 * _cell, _cp select 2, _cp select 3];
         _c ctrlCommit 0;
     } forEach [[FS_IDC_U_POOLSLABEL, 0], [FS_IDC_U_POOLS, 0], [FS_IDC_U_POOLSEDIT, 0], [FS_IDC_U_ROLL, 1], [FS_IDC_U_UNROLL, 1],
-        [FS_IDC_U_ROLELABEL, 2], [FS_IDC_U_ROLE, 2], [FS_IDC_U_SPECOPS, 2], [FS_IDC_U_SPECOPSLABEL, 2],
+        [FS_IDC_U_ROLELABEL, 2], [FS_IDC_U_ROLE, 2], [FS_IDC_U_SPECOPS, 3], [FS_IDC_U_SPECOPSLABEL, 3],
         [FS_IDC_U_ENGINEER, 3], [FS_IDC_U_ENGINEERLABEL, 3], [FS_IDC_U_EOD, 3], [FS_IDC_U_EODLABEL, 3],
         [FS_IDC_U_MEDIC, 4], [FS_IDC_U_MEDICLABEL, 4], [FS_IDC_U_UAVHACKER, 4], [FS_IDC_U_UAVHACKERLABEL, 4],
         [FS_IDC_U_ACEMEDIC, 5], [FS_IDC_U_ACEMEDICLABEL, 5], [FS_IDC_U_ACEDOCTOR, 5], [FS_IDC_U_ACEDOCTORLABEL, 5],

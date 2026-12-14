@@ -244,26 +244,28 @@ class ALiVE_FS_TabUnits : ALiVE_FS_RscGroup {
             idc = FS_IDC_U_ROLE;
             x = FS_FIELD_X;
             y = (FS_H(26.24) + FS_SP_ULIST);
-            w = FS_NARROW_W;
+            // the whole field width: "Automatic (Machine gunner)" is the longest it shows, and it did not fit beside
+            // the SF tick box, which is now on the row below
+            w = FS_FIELD_W;
             onLBSelChanged = "['role', _this] call ALiVE_fnc_fsStudioTabUnits";
         };
         class SpecOps : ALiVE_FS_RscCheckBox {
             idc = FS_IDC_U_SPECOPS;
             tooltip = "$STR_ALIVE_FS_U_SPECOPS_TIP";
-            x = FS_SIDE_X;
-            y = (FS_H(26.24) + FS_SP_ULIST);
+            x = FS_W(9.6);
+            y = (FS_H(27.39) + FS_SP_ULIST);
             onCheckedChanged = "['specOps', _this] call ALiVE_fnc_fsStudioTabUnits";
         };
         class SpecOpsLabel : ALiVE_FS_RscLabel {
             idc = FS_IDC_U_SPECOPSLABEL;
             text = "$STR_ALIVE_FS_U_SPECOPS";
             tooltip = "$STR_ALIVE_FS_U_SPECOPS_TIP";
-            x = (FS_SIDE_X + FS_W(0.9));
-            y = (FS_H(26.24) + FS_SP_ULIST);
+            x = FS_W(10.5);
+            y = (FS_H(27.39) + FS_SP_ULIST);
             w = FS_W(2.1);
         };
         // written into his class, so any base class can repair, clear mines, heal and hack drones; shown as his
-        // base class until changed. Two to a row: Engineer and EOD, then Medic and UAV Hacker.
+        // base class until changed. Two to a row: Engineer and EOD (with SF third on their row), then Medic and UAV Hacker.
         class Engineer : ALiVE_FS_RscCheckBox {
             idc = FS_IDC_U_ENGINEER;
             tooltip = "$STR_ALIVE_FS_U_ENGINEER_TIP";
@@ -290,6 +292,8 @@ class ALiVE_FS_TabUnits : ALiVE_FS_RscGroup {
             text = "$STR_ALIVE_FS_U_EOD";
             tooltip = "$STR_ALIVE_FS_U_EOD_TIP";
             x = FS_W(5.9);
+            // ends where the SF tick box starts
+            w = FS_W(3.6);
         };
         class Medic : Engineer {
             idc = FS_IDC_U_MEDIC;
