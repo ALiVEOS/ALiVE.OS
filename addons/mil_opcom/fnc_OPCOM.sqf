@@ -237,6 +237,9 @@ switch (_operation) do {
         private _shipInf = floor ((parseNumber format ["%1", _logic getVariable ["shipInfantry", 6]]) max 0);
         // motorised groups aboard too: their vehicles are flown ashore under heavy lift helicopters
         private _shipMot = floor ((parseNumber format ["%1", _logic getVariable ["shipMotorised", 0]]) max 0);
+        // special forces groups aboard too (localjedi_ on Discord, #1277). They go ashore as infantry does, so they are
+        // counted with the infantry aboard, and shipSpecOps says how many of those are special forces
+        private _shipSpec = floor ((parseNumber format ["%1", _logic getVariable ["shipSpecOps", 0]]) max 0);
         // groups per wave and seconds between waves (TheLogatron on Discord, 26 Oct); 2 and 200 were the fixed pacing
         private _shipWaveSize = floor ((parseNumber format ["%1", _logic getVariable ["shipWaveSize", 2]]) max 1);
         private _shipWaveGap = (parseNumber format ["%1", _logic getVariable ["shipWaveGap", 200]]) max 0;
@@ -652,7 +655,8 @@ switch (_operation) do {
             ["helpUnanswered", createHashMap],
             // the force aboard as [infantry, motorised, 0 x 6], in getForceStrength's order; checked after the handler is made
             ["shipStart", _shipStart],
-            ["shipAboard", [_shipInf, _shipMot, 0, 0, 0, 0, 0, 0]],
+            ["shipAboard", [_shipInf + _shipSpec, _shipMot, 0, 0, 0, 0, 0, 0]],
+            ["shipSpecOps", _shipSpec],
             ["shipWaveSize", _shipWaveSize],
             ["shipWaveGap", _shipWaveGap],
             ["shipHoldRadius", _shipHoldRadius],
@@ -1549,6 +1553,9 @@ switch (_operation) do {
             if (!(_result isEqualType []) && {_from != ""}) then { _result = [GVAR(DATAHANDLER),"read", ["mil_opcom", [], format ["%1-OPCOM_%2-ship", ([""] call ALiVE_fnc_storeKeys) select 0, _from]]] call ALIVE_fnc_Data };
             if ([_handler, "shipStart", false] call ALiVE_fnc_hashGet && {_result isEqualType []} && {([_result,"data"] call CBA_fnc_hashGet) isEqualType []}) then {
                 [_handler, "shipAboard", [_result,"data"] call CBA_fnc_hashGet] call ALiVE_fnc_hashSet;
+                // a save from before #1277 has only infantry aboard
+                private _specLeft = [_result,"specops"] call CBA_fnc_hashGet;
+                [_handler, "shipSpecOps", if (!isNil "_specLeft" && {_specLeft isEqualType 0}) then { _specLeft } else { 0 }] call ALiVE_fnc_hashSet;
             };
 
             // Fieldworks (#22): its trenches at the save, dug again by its fieldworks loop
@@ -6415,7 +6422,7 @@ switch (_operation) do {
                 if (alive _factory) then {[time,_center,_id,_size,selectRandom _factions,[_objective,"factory",[]] call ALiVE_fnc_HashGet,_sidesEnemy,_agents,+_CQB] spawn ALiVE_fnc_INS_factory};
                 if (alive _HQ) then {[time,_center,_id,_size,selectRandom _factions,[_objective,"HQ",[]] call ALiVE_fnc_HashGet,_sidesEnemy,_agents,+_CQB] spawn ALiVE_fnc_INS_recruit};
                 if (alive _depot) then {[time,_center,_id,_size,selectRandom _factions,[_objective,"depot",[]] call ALiVE_fnc_HashGet,_sidesEnemy,_agents,+_CQB] spawn ALiVE_fnc_INS_depot};
-                if (alive _roadblocks) then {[time,_center,_id,_size,selectRandom _factions,[_objective,"roadblocks",[]] call ALiVE_fnc_HashGet,_sidesEnemy,_agents,+_CQB] spawn ALiVE_fnc_INS_roadblocks};
+                if (alive _roadblocks) then {[time,_center,_id,_size,selectRandom _factions,[_objective,"roadblocks",[]] call ALiVE_fnc_HashGet,_sidesEnemy,_agents,+_CQB,_logic call ALiVE_fnc_INS_roadblockGuns] spawn ALiVE_fnc_INS_roadblocks};
                 if (alive _ied) then {[time,_center,_id,_size,selectRandom _factions,[_objective,"ied",[]] call ALiVE_fnc_HashGet,_sidesEnemy,_agents] spawn ALiVE_fnc_INS_ied};
                 if (alive _ambush) then {[time,_center,_id,_size,selectRandom _factions,[_objective,"ambush",[]] call ALiVE_fnc_HashGet,_sidesEnemy,_agents] spawn ALiVE_fnc_INS_ambush};
 
@@ -7314,7 +7321,7 @@ switch (_operation) do {
                 [time, _spawnPos, _objectiveID, _size, _faction, _selectedTarget, _sidesEnemy, _agents] spawn ALiVE_fnc_INS_ied;
             };
             case "roadblocks": {
-                [time, _spawnPos, _objectiveID, _size, _faction, objNull, _sidesEnemy, _agents, +_CQB] spawn ALiVE_fnc_INS_roadblocks;
+                [time, _spawnPos, _objectiveID, _size, _faction, objNull, _sidesEnemy, _agents, +_CQB, _logic call ALiVE_fnc_INS_roadblockGuns] spawn ALiVE_fnc_INS_roadblocks;
             };
         };
 
@@ -7636,7 +7643,7 @@ switch (_operation) do {
             if ([_logic, "shipStart", false] call ALiVE_fnc_hashGet) then {
                 private _shipKey = format ["%1-OPCOM_%2-ship", _missionName, [_logic, "opcomID"] call CBA_fnc_hashGet];
                 private _shipPrev = [GVAR(DATAHANDLER), "read", ["mil_opcom", [], _shipKey]] call ALIVE_fnc_Data;
-                private _shipData = [[["data", +([_logic, "shipAboard", [0,0,0,0,0,0,0,0]] call ALiVE_fnc_hashGet)]]] call CBA_fnc_hashCreate;
+                private _shipData = [[["data", +([_logic, "shipAboard", [0,0,0,0,0,0,0,0]] call ALiVE_fnc_hashGet)], ["specops", [_logic, "shipSpecOps", 0] call ALiVE_fnc_hashGet]]] call CBA_fnc_hashCreate;
                 if (_shipPrev isEqualType []) then {
                     private _rev = [_shipPrev, "_rev"] call CBA_fnc_hashGet;
                     if (!isNil {_rev}) then { [_shipData, "_rev", _rev] call CBA_fnc_hashSet };
@@ -11724,13 +11731,14 @@ switch (_operation) do {
             } forEach (allMissionObjects "ALiVE_mil_logistics");
             private _keep = [];
             {
-                _x params ["_ev", "_asked", "_at", "_token"];
+                _x params ["_ev", "_asked", "_at", "_token", ["_specWave", false]];
                 private _sent = _sentMap getOrDefault [_token, -1];
                 private _id = [_ev, "id", -1] call ALiVE_fnc_HashGet;
                 if (_sent isEqualType []) then {
                     _sentMap deleteAt _token;
                     _aboard set [0, ((_aboard select 0) - (_sent select 0)) max 0];
                     _aboard set [1, ((_aboard select 1) - (_sent select 1)) max 0];
+                    if (_specWave) then { [_logic, "shipSpecOps", (([_logic, "shipSpecOps", 0] call ALiVE_fnc_HashGet) - (_sent select 0)) max 0] call ALiVE_fnc_HashSet };
                     ["OPCOM SHIP - %1: a wave left the ship with %2 infantry and %3 motorised groups; still aboard %4", _name, _sent select 0, _sent select 1, _aboard select [0, 2]] call ALiVE_fnc_dump;
                     // groups too big for any helicopter were split in two or three by Logistics: the extra groups come ashore
                     // too, so they join the starting strength, or the commander reads the force as over strength
@@ -11853,13 +11861,18 @@ switch (_operation) do {
         private _pending = call _credit;
         private _aboard = [_logic, "shipAboard", [0,0,0,0,0,0,0,0]] call ALiVE_fnc_HashGet;
         // groups already asked for and not yet stamped are not asked for twice
-        private _askedInf = 0; private _askedMot = 0;
-        { _askedInf = _askedInf + ((_x select 1) select 0); _askedMot = _askedMot + ((_x select 1) select 1) } forEach _pending;
+        private _askedInf = 0; private _askedMot = 0; private _askedSpec = 0;
+        {
+            _askedInf = _askedInf + ((_x select 1) select 0); _askedMot = _askedMot + ((_x select 1) select 1);
+            if (_x param [4, false]) then { _askedSpec = _askedSpec + ((_x select 1) select 0) };
+        } forEach _pending;
         private _waveSize = [_logic, "shipWaveSize", 2] call ALiVE_fnc_HashGet;
         private _waveGap = [_logic, "shipWaveGap", 200] call ALiVE_fnc_HashGet;
         // a cycle asks for 8 infantry and 4 motorised groups at most, or one whole wave when the waves are bigger
         private _infantry = (((_aboard select 0) - _askedInf) max 0) min (8 max _waveSize);
         private _motorized = (((_aboard select 1) - _askedMot) max 0) min (4 max _waveSize);
+        // how many of those infantry are special forces: they go first
+        private _special = (((([_logic, "shipSpecOps", 0] call ALiVE_fnc_HashGet) min (_aboard select 0)) - _askedSpec) max 0) min _infantry;
 
         // the landing: the objective nearest the ship that the commander is attacking or holding, else the nearest of all
         private _objectives = [_logic, "objectives", []] call ALiVE_fnc_HashGet;
@@ -11915,19 +11928,29 @@ switch (_operation) do {
         };
 
         [_logic, "shipBeachheadID", [_beach, "objectiveID", ""] call ALiVE_fnc_HashGet] call ALiVE_fnc_HashSet;
-        ["OPCOM SHIP - %1 lands %2 infantry and %3 motorised groups at %4 (%5 m from the ship)", _name, _infantry, _motorized, [_position] call ALIVE_fnc_taskGetNearestLocationName, round _best] call ALiVE_fnc_dump;
+        ["OPCOM SHIP - %1 lands %2 infantry (%6 special forces) and %3 motorised groups at %4 (%5 m from the ship)", _name, _infantry, _motorized, [_position] call ALIVE_fnc_taskGetNearestLocationName, round _best, _special] call ALiVE_fnc_dump;
 
-        // Groups Per Wave and Seconds Between Waves (2 and 200 by default): the infantry first, then the motorised groups
+        // the factions that have special forces groups, so a special forces wave isn't asked of one with none
+        private _specFactions = if (_special > 0) then { _factions select { (["SpecOps", _x] call ALIVE_fnc_configGetRandomGroup) != "FALSE" } } else { [] };
+        if (_special > 0 && {_specFactions isEqualTo []}) then {
+            ["AI Commander '%1' is set to start with special forces groups aboard its ship, but %2 has none, so infantry groups take their place", _name, _factions] call ALiVE_fnc_dumpR;
+            _specFactions = _factions;
+        };
+
+        // Groups Per Wave and Seconds Between Waves (2 and 200 by default): the special forces first, in waves of their own, then the infantry, then the motorised groups
         // in waves of their own, as Logistics would seat infantry in the sling helicopters of a mixed wave
         private _wave = 0;
         while { _infantry + _motorized > 0 } do {
-            private _inf = _infantry min _waveSize;
+            private _specNow = _special > 0;
+            private _inf = ([_infantry, _special] select _specNow) min _waveSize;
+            if (_specNow) then { _special = _special - _inf };
             private _mot = if (_inf > 0) then { 0 } else { _motorized min _waveSize };
             _infantry = _infantry - _inf;
             _motorized = _motorized - _mot;
             private _from = _pads select (_wave mod (count _pads));
-            private _event = ['LOGCOM_REQUEST', [_position, selectRandom _factions, _side, [_inf, _mot, 0, 0, 0, 0], ["HELI_INSERT", "SEA_INSERT"] select (_boats isNotEqualTo [])], "OPCOM"] call ALIVE_fnc_event;
+            private _event = ['LOGCOM_REQUEST', [_position, selectRandom ([_factions, _specFactions] select _specNow), _side, [_inf, _mot, 0, 0, 0, 0], ["HELI_INSERT", "SEA_INSERT"] select (_boats isNotEqualTo [])], "OPCOM"] call ALIVE_fnc_event;
             [_event, "shipLaunch", true] call ALiVE_fnc_HashSet;
+            [_event, "shipSpecOps", _specNow] call ALiVE_fnc_HashSet;
             [_event, "shipBoats", _boats] call ALiVE_fnc_HashSet;
             [_event, "departurePosition", _from] call ALiVE_fnc_HashSet;
             [_event, "shipPads", _pads] call ALiVE_fnc_HashSet;
@@ -11938,7 +11961,7 @@ switch (_operation) do {
             [_event, "shipToken", _token] call ALiVE_fnc_HashSet;
             [_event, "shipOpcomID", [_logic, "opcomID", ""] call ALiVE_fnc_HashGet] call ALiVE_fnc_HashSet;
             private _events = [_logic, "shipEvents", []] call ALiVE_fnc_HashGet;
-            _events pushBack [_event, [_inf, _mot], time, _token];
+            _events pushBack [_event, [_inf, _mot], time, _token, _specNow];
             [ALIVE_eventLog, "addEvent", _event] call ALIVE_fnc_eventLog;
             _wave = _wave + 1;
             sleep (if (_infantry + _motorized > 0) then { _waveGap } else { 10 });

@@ -1639,6 +1639,16 @@ ALiVE_fnc_INS_addRoadblockHoldActionWhenReady = {
                 };
 };
 
+// How many static weapons this commander's roadblocks get, and whether a faction with none of its own gets its side's
+// standard HMG (#1288). None unless its module asks
+ALiVE_fnc_INS_roadblockGuns = {
+                private _module = [_this, "module", objNull] call ALiVE_fnc_HashGet;
+                [
+                    0 max (parseNumber format ["%1", _module getVariable ["asym_roadblockStatics", 0]]) min 2,
+                    (toLower format ["%1", _module getVariable ["asym_roadblockStaticFallback", false]]) == "true"
+                ]
+};
+
 ALiVE_fnc_INS_roadblocks = {
                 private ["_timeTaken","_pos","_id","_size","_faction","_sides","_agents","_building","_CQB","_objective"];
 
@@ -1677,7 +1687,9 @@ ALiVE_fnc_INS_roadblocks = {
 
                 // Spawn roadblock only until a max amount of roadblocks per objective is reached (size 600 will allow for 3 roadblocks)
                 if (isnil "ALiVE_CIV_PLACEMENT_ROADBLOCKS" || {{_pos distance _x < _size} count ALiVE_CIV_PLACEMENT_ROADBLOCKS < ceil(_size/200)}) then {
-                    private _roads = [_pos, _size, ceil(_size/200), false] call ALiVE_fnc_createRoadblock;
+                    // everything between is what createRoadblock uses anyway; the last two are this commander's static weapons (#1288)
+                    (_this param [9, [0, false]]) params [["_statics", 0], ["_staticFallback", false]];
+                    private _roads = [_pos, _size, ceil(_size/200), false, "", 1, "", "", true, false, 1, 0, _statics, _staticFallback] call ALiVE_fnc_createRoadblock;
 
                     // Create disable action on newly created roadblocks
                     {

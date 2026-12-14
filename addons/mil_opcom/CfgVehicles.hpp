@@ -464,6 +464,16 @@ class CfgVehicles {
                                 typeName = "NUMBER";
                                 ALiVE_showWhen[] = {{"shipStart", "is", "true"}};
                         };
+                        // special forces aboard too (localjedi_ on Discord, #1277)
+                        class shipSpecOps : Edit
+                        {
+                                property = "ALiVE_mil_opcom_shipSpecOps";
+                                displayName = "$STR_ALIVE_OPCOM_SHIP_SPECOPS";
+                                tooltip = "$STR_ALIVE_OPCOM_SHIP_SPECOPS_COMMENT";
+                                defaultValue = """0""";
+                                typeName = "NUMBER";
+                                ALiVE_showWhen[] = {{"shipStart", "is", "true"}};
+                        };
                         // wave size and gap (TheLogatron on Discord, 26 Oct)
                         class shipWaveSize : Edit
                         {
@@ -1153,6 +1163,38 @@ class CfgVehicles {
                                     class No { name = "No"; value = 0; };
                                 };
                                 ALiVE_showWhen[] = {{"asymInstallations", "has", "roadblocks"}};
+                        };
+                        // static weapons beside the roadblocks this commander sets up, as Civilian Placement has for its own (#1288)
+                        class asym_roadblockStatics : Combo
+                        {
+                                property = "ALiVE_mil_opcom_asym_roadblockStatics";
+                                displayName = "$STR_ALIVE_CP_ROADBLOCK_STATIC_WEAPONS";
+                                tooltip = "$STR_ALIVE_CP_ROADBLOCK_STATIC_WEAPONS_COMMENT";
+                                typeName = "STRING";
+                                expression = "_this setVariable ['asym_roadblockStatics', _value];";
+                                defaultValue = """0""";
+                                class Values
+                                {
+                                    class None { name = "None"; value = "0"; default = 1; };
+                                    class One { name = "1"; value = "1"; };
+                                    class Two { name = "2"; value = "2"; };
+                                };
+                                ALiVE_showWhen[] = {{"asymInstallations", "has", "roadblocks"}};
+                        };
+                        class asym_roadblockStaticFallback : Combo
+                        {
+                                property = "ALiVE_mil_opcom_asym_roadblockStaticFallback";
+                                displayName = "$STR_ALIVE_CP_ROADBLOCK_STATIC_FALLBACK";
+                                tooltip = "$STR_ALIVE_CP_ROADBLOCK_STATIC_FALLBACK_COMMENT";
+                                typeName = "STRING";
+                                expression = "_this setVariable ['asym_roadblockStaticFallback', _value];";
+                                defaultValue = """false""";
+                                class Values
+                                {
+                                    class No { name = "No"; value = "false"; default = 1; };
+                                    class Yes { name = "Yes"; value = "true"; };
+                                };
+                                ALiVE_showWhen[] = {{"asymInstallations", "has", "roadblocks"}, {"asym_roadblockStatics", ">", 0}};
                         };
                         class drugLabs : Combo
                         {
