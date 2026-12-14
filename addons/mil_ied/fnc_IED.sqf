@@ -1446,6 +1446,7 @@ switch(_operation) do {
                                 && {!alive (_player getVariable ["ALiVE_IED_dispatchBomber", objNull])};
                             // a drone goes after a player on foot or in a land vehicle, never Zeus (unless testing alone)
                             private _droneOk = (!_curator || {missionNamespace getVariable ["ALiVE_zeusSoloTest", false]})
+                                && {!(["held", [_player]] call ALiVE_fnc_createFPVDrone)}
                                 && {!(_veh isKindOf "Air")} && {_boatsOn || {!(_veh isKindOf "Ship")}}
                                 && {_hostile isNotEqualTo []}
                                 && {time > (_player getVariable ["ALiVE_IED_droneNext", 0])}
@@ -1517,6 +1518,7 @@ switch(_operation) do {
                                         private _vehOk = (ADDON getVariable ["Drone_Charge", "MEDIUM"]) != "SMALL";
                                         private _ai = (_lead targets [true, _range]) select {
                                             alive _x && {(_x distance _lead) > 300}
+                                            && {!(["held", [_x]] call ALiVE_fnc_createFPVDrone)}
                                             && {(["height", [_x]] call ALiVE_fnc_createFPVDrone) < 25}
                                             && {isNull (_x getVariable ["ALiVE_IED_droneOn", objNull])}
                                             && {if (_x isKindOf "Man") then { !isPlayer _x && {(vehicle _x) isEqualTo _x} } else {
@@ -1622,6 +1624,7 @@ switch(_operation) do {
                             private _ai = (_lead targets [true, _range]) select {
                                 private _t = _x;
                                 alive _t && {(_t distance _lead) > 300}
+                                && {!(["held", [_t]] call ALiVE_fnc_createFPVDrone)}
                                 && {(_eyes findIf { (_x distance _t) < 1200 }) >= 0}
                                 && {(["height", [_t]] call ALiVE_fnc_createFPVDrone) < 25}
                                 && {isNull (_t getVariable ["ALiVE_IED_droneOn", objNull])}
@@ -1653,6 +1656,7 @@ switch(_operation) do {
                             private _v = _x;
                             if (alive _v && {_v isKindOf "LandVehicle" || {_boatsOn && {_v isKindOf "Ship"}}} && {!(_v isKindOf "StaticWeapon")}
                                 && {((crew _v) findIf { alive _x }) > -1} && {((crew _v) findIf { isPlayer _x }) < 0}
+                                && {!(["held", [_v]] call ALiVE_fnc_createFPVDrone)}
                                 && {time > (_v getVariable ["ALiVE_IED_droneNext", 0])}
                                 && {isNull (_v getVariable ["ALiVE_IED_droneOn", objNull])}
                                 && {(count ALiVE_IED_drones) < (ADDON getVariable ["Drone_Max", 2])}

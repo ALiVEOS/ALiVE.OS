@@ -105,6 +105,7 @@ private _leaders = 0;
         private _known = (_lead targets [true, _range]) select {
             private _t = _x;
             alive _t && {(_t distance2D _c) < _reach} && {(_t distance _lead) > DRONE_MIN_RANGE}
+            && {!(["held", [_t]] call ALiVE_fnc_createFPVDrone)}
             && {(["height", [_t]] call ALiVE_fnc_createFPVDrone) < 25}
             && {isNull (_t getVariable ["ALiVE_IED_droneOn", objNull])}
             && {time > (_t getVariable ["ALiVE_IED_droneNext", 0])}

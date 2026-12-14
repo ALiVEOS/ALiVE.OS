@@ -42,11 +42,12 @@ Parameters:
 
 or a mode: ["eyes", [players]] (where they watch from: each body, and a Zeus's camera), ["nolink", [drone]] (every client: its UAV terminal can't connect to the drone),
 ["roofed", [unit or vehicle]] (is there a roof within 3 m over him), ["height", [object]] (its height over the
-ground, or over the sea where it is over water), ["operator", [group]] (has it a live AI UAV operator), ["blow", [state, position ASL, fuse, on target]],
+ground, or over the sea where it is over water), ["operator", [group]] (has it a live AI UAV operator),
+["held", [unit or vehicle]] (is he a prisoner, or is everyone alive in it one), ["blow", [state, position ASL, fuse, on target]],
 ["downed", [state, reason]], ["info", [state]] and ["end", [state, reason, drop]] (server).
 
 Returns:
-OBJECT - the drone, or objNull when none was launched (create); BOOL (roofed, operator); NUMBER (height)
+OBJECT - the drone, or objNull when none was launched (create); BOOL (roofed, operator, held); NUMBER (height)
 
 Author:
 Jman
@@ -226,6 +227,22 @@ if (_this isEqualType [] && {(_this param [0, objNull]) isEqualType ""}) exitWit
                 triggerAmmo _ch2;
             };
             ["end", [_d, format ["exploded (%1)", _fuse], false]] call ALiVE_fnc_createFPVDrone;
+        };
+
+        case "held": {
+            // a prisoner is never a drone's target (#1276): surrendered, tied or cuffed, with or without ACE, or captive
+            // for any other reason. ACE makes an unconscious man captive too, and he is no prisoner for that
+            _args params [["_who", objNull]];
+            private _fnc_held = {
+                _this getVariable ["ALiVE_surrendered", false] || {_this getVariable ["ALiVE_restrained", false]}
+                || {_this getVariable ["ace_captives_isHandcuffed", false]} || {_this getVariable ["ace_captives_isSurrendering", false]}
+                // CQB Interactions' surrender and arrest
+                || {_this getVariable ["CBQ_Interactions_JustSurrender", false]} || {_this getVariable ["CQB_IsArrested", false]}
+                || {captive _this && {lifeState _this != "INCAPACITATED"} && {!(_this getVariable ["ACE_isUnconscious", false])}}
+            };
+            if (_who isKindOf "Man") exitWith { _who call _fnc_held };
+            private _aboard = (crew _who) select { alive _x };
+            _aboard isNotEqualTo [] && {(_aboard findIf { !(_x call _fnc_held) }) < 0}
         };
 
         case "release": {
@@ -766,9 +783,9 @@ _d set ["eh", addMissionEventHandler ["EachFrame", {
     private _fnc_end = { ["end", [_d, _this select 0, _this select 1]] call ALiVE_fnc_createFPVDrone };
 
     private _fnc_downed = { ["downed", [_d, _this]] call ALiVE_fnc_createFPVDrone };
-    // the target: alive, on the ground, not in an aircraft; a vehicle (Medium and Large charges) with someone alive in it,
+    // the target: alive, no prisoner, on the ground, not in an aircraft; a vehicle (Medium and Large charges) with someone alive in it,
     // or with Drones Also Hit Abandoned Vehicles an empty, knocked-out one (ALiVE_fnc_vehicleAbandoned)
-    private _fit = { alive _this && {!((vehicle _this) isKindOf "Air")} && {(["height", [vehicle _this]] call ALiVE_fnc_createFPVDrone) < 25}
+    private _fit = { alive _this && {!(["held", [_this]] call ALiVE_fnc_createFPVDrone)} && {!((vehicle _this) isKindOf "Air")} && {(["height", [vehicle _this]] call ALiVE_fnc_createFPVDrone) < 25}
         && {(_d get "boats") || {!((vehicle _this) isKindOf "Ship")}}
         && {_this isKindOf "Man" || {((crew _this) findIf { alive _x }) > -1} || {(_d get "abandoned") && {[_this] call ALiVE_fnc_vehicleAbandoned}}} };
     // whose side a target is on: a man's group, a crewed vehicle's crew, an empty vehicle's own side in its config
