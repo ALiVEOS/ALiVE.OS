@@ -33,7 +33,12 @@ ALiVE_mapCompositionType = "Woodland";
 
  if (tolower(_worldName) == "bornholm") then {
     ALIVE_Indexing_Blacklist = ALIVE_Indexing_Blacklist + [
-        "a3\structures_f\training\target_rail_f.p3d"
+        "a3\structures_f\training\target_rail_f.p3d",
+        "es\bornholmobjects\bo_a_office01.p3d",
+        "es\bornholmobjects\bo_a_tvtower_mid.p3d",
+        "es\bornholmobjects\bo_a_tvtower_top.p3d",
+        "es\bornholmobjects\bo_housev_1i3.p3d",
+        "es\bornholmobjects\bo_stanice.p3d"
     ];
 
     ALIVE_militaryBuildingTypes = ALIVE_militaryBuildingTypes + [
@@ -199,7 +204,6 @@ ALiVE_mapCompositionType = "Woodland";
         "a3\structures_f\ind\shed\i_shed_ind_f.p3d",
         "a3\structures_f\ind\shed\u_shed_ind_f.p3d",
         "es\bornholmobjects\bo_a_generalstore_01.p3d",
-        "es\bornholmobjects\bo_a_tvtower_mid.p3d",
         "es\bornholmobjects\bo_barn_w_01.p3d",
         "es\bornholmobjects\bo_barn_w_02.p3d",
         "es\bornholmobjects\bo_bouda3.p3d",
