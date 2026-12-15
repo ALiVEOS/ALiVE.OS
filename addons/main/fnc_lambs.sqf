@@ -1012,14 +1012,17 @@ switch (_operation) do {
                 };
                 continue;
             };
+            // a LAMBS tactic that just ended counts as an event, so the move can be given again after it
+            if ((_state get "tacticSince") >= 0) then { _state set ["lastEvent", time] };
             _state set ["tacticSince", -1];
 
             // aircraft, boats and gun crews are ALiVE's alone; a group a command runs follows the command
             if (((_group getVariable ["ALiVE_lambs", ["MANEUVER"]]) select 0) == "STATIC" || {_group getVariable ["ALiVE_lambs_cmd", false]}) then { continue };
 
-            // the fight is over and the leader is standing about short of his waypoint: the commander's move is given again
+            // the fight is over and the leader is standing about short of his waypoint: the commander's move is given again,
+            // once per LAMBS event; a group LAMBS never touched keeps its move, as re-giving it every minute held mounted groups in place (#1305)
             private _cw = currentWaypoint _group;
-            if (_cw < count waypoints _group && {time - (_state get "lastEvent") > QUIET_TIME} && {time - (_state get "lastRestore") > RESTORE_GAP}) then {
+            if (_cw < count waypoints _group && {(_state get "lastEvent") > (_state get "lastRestore")} && {time - (_state get "lastEvent") > QUIET_TIME} && {time - (_state get "lastRestore") > RESTORE_GAP}) then {
                 private _wp = [_group, _cw];
                 if (waypointType _wp == "MOVE" && {((waypointStatements _wp) select 0) == "true"} && {alive _leader} && {unitReady _leader}
                     && {_leader distance2D (waypointPosition _wp) > ((waypointCompletionRadius _wp) max 30)}
