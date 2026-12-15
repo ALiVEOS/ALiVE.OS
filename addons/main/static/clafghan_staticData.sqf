@@ -1,11 +1,11 @@
-// ALiVE 3 index v3.1, made 2026-11-11 by the ALiVE web indexer, building positions measured
+// ALiVE 3 index v3.1, made 2026-12-15 by the ALiVE web indexer, building positions measured
 private["_worldName"];
 
 _worldName = tolower(worldName);
 
-["SETTING UP MAP: clafghan (ALiVE 3 index v3.1, 2026-11-11)"] call ALiVE_fnc_dump;
+["SETTING UP MAP: clafghan (ALiVE 3 index v3.1, 2026-12-15)"] call ALiVE_fnc_dump;
 
-ALiVE_indexVersion = ["3.1", "2026-11-11", "web", true];
+ALiVE_indexVersion = ["3.1", "2026-12-15", "web", true];
 
 ALIVE_Indexing_Blacklist = [];
 ALIVE_militaryBuildingTypes = [];
@@ -40,7 +40,6 @@ ALiVE_mapCompositionType = "Desert";
         "ca\structures_pmc\buildings\ruins\farm_cowshed\ruin_cowshed_a_ruins_pmc.p3d",
         "ca\structures_pmc\buildings\ruins\farm_cowshed\ruin_cowshed_c_ruins_pmc.p3d",
         "opxbuildings\ruin.p3d",
-        "opxbuildings\shack.p3d",
         "opxmisc\barrier_small.p3d",
         "opxmisc\bigwall1_arch.p3d",
         "opxmisc\bigwall1_door.p3d",
@@ -263,6 +262,7 @@ ALiVE_mapCompositionType = "Desert";
         "opxbuildings\mosque2.p3d",
         "opxbuildings\mosque3.p3d",
         "opxbuildings\office.p3d",
+        "opxbuildings\shack.p3d",
         "opxbuildings\small_house.p3d",
         "opxbuildings\small_iraqi.p3d",
         "opxbuildings\small_iraqib.p3d",
