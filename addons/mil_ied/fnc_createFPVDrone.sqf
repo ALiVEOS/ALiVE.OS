@@ -513,13 +513,18 @@ if (_dropper) then {
     };
 };
 
-// launched 20 m up, 15 to 25 m behind the group's leader, away from the player; a roaming drone within 50 m of
-// its objective
+// launched 15 to 25 m behind the group's leader, away from the player; a roaming drone within 50 m of its
+// objective. It starts 20 m over whatever is under that spot: the ground, the sea's surface, a roof or a treetop.
+// Over water the height used to be measured from the seabed, so a drone launched near the shore could start under
+// the sea and was lost about 2 s later
 private _p = if (_roam) then { _site getPos [random 50, random 360] } else { (getPosATL _lead) getPos [15 + random 10, _target getDir _lead] };
-_p set [2, 20];
-private _uav = createVehicle [_class, _p, [], 0, "FLY"];
+private _top = (getTerrainHeightASL _p) max 0;
+private _under = lineIntersectsSurfaces [[_p select 0, _p select 1, _top + 300], [_p select 0, _p select 1, _top], objNull, objNull, true, 1, "GEOM", "FIRE"];
+if (_under isNotEqualTo []) then { _top = _top max ((((_under select 0) select 0) select 2)) };
+_p = [_p select 0, _p select 1, _top + 20];
+private _uav = createVehicle [_class, ASLToAGL _p, [], 0, "FLY"];
 if (isNull _uav) exitWith { objNull };
-_uav setPosATL _p;
+_uav setPosASL _p;
 createVehicleCrew _uav;
 private _crew = crew _uav;
 if (_crew isEqualTo []) exitWith { deleteVehicle _uav; objNull };
@@ -636,7 +641,7 @@ ALiVE_IED_drones pushBack _d;
 if (_roam) then {
     ["ALIVE-%1 FPV drone: a roaming %2 drone (%3) launched from the objective at %4", time, _side, _class, mapGridPosition _site] call ALiVE_fnc_dump;
 } else {
-    ["ALIVE-%1 FPV drone: %2 (%3, %4 %5) launched at %6 from %7, %8 m away", time, _class, _side, _ammo, ["warhead", format ["dropper, %1 grenades", _d get "drops"]] select _dropper, ([typeOf _target, name _target] select (_target isKindOf "Man")), mapGridPosition _p, round (_p distance _target)] call ALiVE_fnc_dump;
+    ["ALIVE-%1 FPV drone: %2 (%3, %4 %5) launched at %6 from %7, %8 m away", time, _class, _side, _ammo, ["warhead", format ["dropper, %1 grenades", _d get "drops"]] select _dropper, ([typeOf _target, name _target] select (_target isKindOf "Man")), mapGridPosition _uav, round (_uav distance _target)] call ALiVE_fnc_dump;
 };
 if (_debug) then {
     private _m = createMarker [format ["ALiVE_IED_drone_%1", netId _uav], getPosATL _uav];
