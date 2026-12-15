@@ -1,11 +1,11 @@
-// ALiVE 3 index v3.1, made 2026-11-12 by the ALiVE web indexer, building positions measured
+// ALiVE 3 index v3.1, made 2026-12-15 by the ALiVE web indexer, building positions measured
 private["_worldName"];
 
 _worldName = tolower(worldName);
 
-["SETTING UP MAP: esbekistan (ALiVE 3 index v3.1, 2026-11-12)"] call ALiVE_fnc_dump;
+["SETTING UP MAP: esbekistan (ALiVE 3 index v3.1, 2026-12-15)"] call ALiVE_fnc_dump;
 
-ALiVE_indexVersion = ["3.1", "2026-11-12", "web", true];
+ALiVE_indexVersion = ["3.1", "2026-12-15", "web", true];
 
 ALIVE_Indexing_Blacklist = [];
 ALIVE_militaryBuildingTypes = [];
@@ -64,7 +64,6 @@ ALiVE_mapCompositionType = "Desert";
         "ca\wheeled\tractor.p3d",
         "ca\wheeled\tractor_2.p3d",
         "opxbuildings\ruin.p3d",
-        "opxbuildings\shack.p3d",
         "opxmisc\bigwall1.p3d",
         "opxmisc\bigwall1_arch.p3d",
         "opxmisc\bigwall1_broken.p3d",
@@ -305,6 +304,7 @@ ALiVE_mapCompositionType = "Desert";
         "opxbuildings\long_house1.p3d",
         "opxbuildings\long_house2.p3d",
         "opxbuildings\mosque3.p3d",
+        "opxbuildings\shack.p3d",
         "razmisc\6str_raz.p3d",
         "razmisc\bigwall1_widearch.p3d",
         "razmisc\tower2_raz.p3d"
