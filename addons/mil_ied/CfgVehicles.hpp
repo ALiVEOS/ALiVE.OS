@@ -89,8 +89,8 @@ class CfgVehicles {
                         // it comes in after the blast, or is already lying near the IED
                         class IED_Ambush_Waiting : Combo
                         {
-                                property = "ALiVE_mil_ied_IED_Ambush_Waiting"; displayName = "$STR_ALIVE_IED_AMBUSH_WAITING"; tooltip = "$STR_ALIVE_IED_AMBUSH_WAITING_COMMENT"; defaultValue = """1""";
-                                class Values { class After{name="$STR_ALIVE_IED_AMBUSH_WAITING_NO";value="0";}; class Waiting{name="$STR_ALIVE_IED_AMBUSH_WAITING_YES";value="1";default=1;}; };
+                                property = "ALiVE_mil_ied_IED_Ambush_Waiting"; displayName = "$STR_ALIVE_IED_AMBUSH_WAITING"; tooltip = "$STR_ALIVE_IED_AMBUSH_WAITING_COMMENT"; defaultValue = """0""";
+                                class Values { class After{name="$STR_ALIVE_IED_AMBUSH_WAITING_NO";value="0";default=1;}; class Waiting{name="$STR_ALIVE_IED_AMBUSH_WAITING_YES";value="1";}; };
                         };
                         // An area whose IEDs were all cleared stays clear, or is armed again after this many in-game hours
                         class IED_Rearm_Cleared : Combo
