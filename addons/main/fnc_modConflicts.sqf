@@ -15,6 +15,7 @@ Array - arguments
 Operations:
 "init"  [module]  - every machine: read the setting, find the mods, log them, notify, get ready to guard
 "detect"          - the CfgALiVEModConflicts classes loaded on this machine
+"unlisted"        - other loaded mods that change soldiers' AI in config: [[mod name, what it changes], ...]
 "guard" [group, role] - the opt-outs on a group ALiVE made and every unit in it; role "PROFILE" (a profiled
                   group, from sys_profile) leaves out the mod Integrate hands the group to
 "unit"  [unit]    - the opt-outs on one unit ALiVE made (for units added to a guarded group later)
@@ -50,6 +51,59 @@ switch (_operation) do {
                 _result pushBack configName _cfg;
             };
         } forEach ("true" configClasses (configFile >> "CfgALiVEModConflicts"));
+    };
+
+    // Mods not in CfgALiVEModConflicts that still change how soldiers fight: a danger or formation FSM other
+    // than the game's on every soldier, or a CBA Suppressed or FiredNear event on every soldier. Official
+    // content (the game and its DLC), the listed mods and the common big mods are left out by name. Fired and
+    // Hit events are not counted: sound, ballistics and medical mods use them too
+    case "unlisted": {
+        _result = [];
+        private _official = (getLoadedModsInfo select { _x select 3 }) apply { toLower (_x select 1) };
+        private _skipPrefixes = ["a3_", "bis_", "alive", "cba_", "ace_", "rhs", "cup_", "uk3cb_", "tfar", "task_force", "acre", "zen_", "curator"];
+        private _skipDirs = [];
+        {
+            {
+                _skipPrefixes pushBackUnique toLower ((_x splitString "_") select 0);
+                private _cfg = configFile >> "CfgPatches" >> _x;
+                if (isClass _cfg) then { _skipDirs pushBackUnique toLower configSourceMod _cfg };
+            } forEach getArray (_x >> "patches");
+        } forEach ("true" configClasses (configFile >> "CfgALiVEModConflicts"));
+        private _fnc_known = {
+            private _n = toLower _this;
+            (_skipPrefixes findIf { (_n select [0, count _x]) == _x }) >= 0
+        };
+        // the mod an addon comes from, by the name it gives itself; "" for official content and skipped mods
+        private _fnc_mod = {
+            if (_this call _fnc_known) exitWith { "" };
+            private _patch = configFile >> "CfgPatches" >> _this;
+            private _dir = if (isClass _patch) then { configSourceMod _patch } else { "" };
+            if (toLower _dir in _official || {toLower _dir in _skipDirs}) exitWith { "" };
+            private _name = if (_dir == "") then { "" } else { (modParams [_dir, ["name"]]) param [0, ""] };
+            [_name, [_dir, _this] select (_dir == "")] select (_name == "")
+        };
+        private _found = createHashMap;
+        private _man = configFile >> "CfgVehicles" >> "CAManBase";
+        {
+            _x params ["_entry", "_vanilla"];
+            private _value = getText (_man >> _entry);
+            if (_value != _vanilla) then {
+                private _addons = configSourceAddonList _man;
+                reverse _addons;
+                private _mod = "";
+                { _mod = _x call _fnc_mod; if (_mod != "") exitWith {} } forEach _addons;
+                if (_mod != "") then { (_found getOrDefaultCall [_mod, { [] }, true]) pushBackUnique format ["%1 %2", ["its own formation behaviour", "its own danger behaviour"] select (_entry == "fsmDanger"), _value] };
+            };
+        } forEach [["fsmDanger", "-"], ["fsmFormation", "Formation"]];
+        {
+            _x params ["_class", "_what"];
+            {
+                private _addon = if (isClass _x) then { (configSourceAddonList _x) param [count (configSourceAddonList _x) - 1, configName _x] } else { configName _x };
+                private _mod = if (configName _x call _fnc_known) then { "" } else { _addon call _fnc_mod };
+                if (_mod != "") then { (_found getOrDefaultCall [_mod, { [] }, true]) pushBackUnique _what };
+            } forEach configProperties [configFile >> _class >> "CAManBase", "true", true];
+        } forEach [["Extended_Suppressed_EventHandlers", "a reaction to being suppressed"], ["Extended_FiredNear_EventHandlers", "a reaction to shots nearby"]];
+        _result = (keys _found) apply { [_x, (_found get _x) joinString ", "] };
     };
 
     case "init": {
@@ -126,6 +180,18 @@ switch (_operation) do {
         };
         _found call _fnc_log;
         private _serverFound = missionNamespace getVariable [QMOD(MODCONFLICTS_SERVER), []];
+
+        // AI mods not on the list: named in the log and to admins, never guarded (ALiVE knows no opt-out for them)
+        private _unlisted = if (_mode == "OFF") then { [] } else { ["unlisted"] call ALiVE_fnc_modConflicts };
+        {
+            ["ALiVE mod conflicts: %1 is not on ALiVE's list but changes how soldiers fight (%2). If AI misbehaves, test without it.", _x select 0, _x select 1] call ALiVE_fnc_dump;
+        } forEach _unlisted;
+        if (isServer) then {
+            MOD(MODCONFLICTS_UNLISTED) = _unlisted;
+            publicVariable QMOD(MODCONFLICTS_UNLISTED);
+        };
+        private _names = (_found apply { getText (_cfgRoot >> _x >> "name") }) + (_unlisted apply { _x select 0 });
+        ["ALiVE mod conflicts: setting %1; AI mods found: %2", _mode, if (_names isEqualTo []) then { "none" } else { _names joinString ", " }] call ALiVE_fnc_dump;
         if (!isServer) then { [_found + (_serverFound - _found)] call _fnc_guardLists };
 
         // Notifications. Admins (and a single-player or hosted game) hear about the server's mods once; a player
@@ -138,8 +204,10 @@ switch (_operation) do {
             waitUntil { sleep 1; !isNull player };
             sleep 20;
             private _isAdmin = isServer || {serverCommandAvailable "#kick"};
-            if (_isAdmin && {_serverFound isNotEqualTo []}) then {
+            private _serverUnlisted = missionNamespace getVariable [QMOD(MODCONFLICTS_UNLISTED), []];
+            if (_isAdmin && {_serverFound isNotEqualTo [] || {_serverUnlisted isNotEqualTo []}}) then {
                 private _text = "Mods on the server that change ALiVE's AI:" + ((_serverFound apply { _x call _fnc_line }) joinString "")
+                    + ((_serverUnlisted apply { format ["<br/>%1: not on ALiVE's list, but it changes how soldiers fight (%2). If AI misbehaves, test without it.", _x select 0, _x select 1] }) joinString "")
                     + (switch (_mode) do {
                         case "GUARD": { "<br/>The mission's mod setting is Guard: ALiVE keeps its own AI out of them where the mod allows it." };
                         case "INTEGRATE": {
@@ -153,6 +221,11 @@ switch (_operation) do {
                         default { "<br/>The mission's mod setting is Warn: ALiVE's AI is left to them." };
                     });
                 ["ALiVE", _text] call ALIVE_fnc_sendHint;
+            };
+            // every other player on a dedicated server: one short line, so it reaches bug reports
+            if (!_isAdmin && {isMultiplayer} && {_serverFound isNotEqualTo [] || {_serverUnlisted isNotEqualTo []}}) then {
+                private _all = (_serverFound apply { getText (_cfgRoot >> _x >> "name") }) + (_serverUnlisted apply { _x select 0 });
+                ["ALiVE", format ["This server runs mods that change ALiVE's AI (%1). Mention them in any bug report.", _all joinString ", "]] call ALIVE_fnc_sendHint;
             };
             private _ownOnly = _found - _serverFound;
             if (!isServer && {_ownOnly isNotEqualTo []}) then {
