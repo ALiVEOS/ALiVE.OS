@@ -32,6 +32,11 @@ ALIVE_civilianConstructionBuildingTypes = [];
 ALiVE_mapCompositionType = "Pacific";
 
  if (tolower(_worldName) == "penha") then {
+    ALIVE_Indexing_Blacklist = ALIVE_Indexing_Blacklist + [
+        "favela_props\models\cpx\cpx_girder_01.p3d",
+        "favela_props\models\cpx\cpx_girder_02.p3d"
+    ];
+
     ALIVE_militaryBuildingTypes = ALIVE_militaryBuildingTypes + [
         "a3\structures_f\mil\bagbunker\bagbunker_small_f.p3d",
         "a3\structures_f\mil\barracks\i_barracks_v1_f.p3d",
