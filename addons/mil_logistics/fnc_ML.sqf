@@ -857,8 +857,10 @@ switch(_operation) do {
         private _searchRadius = if (count _args > 1) then {_args select 1} else {80};
         private _debug        = [_logic, "debug"] call MAINCLASS;
 
-        ["ML - prepareHelicopterLZ: Searching for clear LZ near %1 radius %2",
-            _centerPos, _searchRadius] call ALiVE_fnc_dump;
+        if (_debug) then {
+            ["ML - prepareHelicopterLZ: Searching for clear LZ near %1 radius %2",
+                _centerPos, _searchRadius] call ALiVE_fnc_dump;
+        };
 
         private _clearPos  = [];
         private _attempts  = 0;
@@ -1050,8 +1052,10 @@ switch(_operation) do {
         private _recheck       = _args param [6, false];  // near-only look round a spot already chosen: no tracker
         private _debug         = [_logic, "debug"] call MAINCLASS;
 
-        ["ML - findHelicopterLandingPos: Searching near %1 min %2 max %3",
-            _centerPos, _minRadius, _maxRadius] call ALiVE_fnc_dump;
+        if (_debug) then {
+            ["ML - findHelicopterLandingPos: Searching near %1 min %2 max %3",
+                _centerPos, _minRadius, _maxRadius] call ALiVE_fnc_dump;
+        };
 
         private _foundPos = [];
 
@@ -2474,10 +2478,13 @@ switch(_operation) do {
                             _grpFuel setSpeedMode "FULL";
                             { _x disableAI "AUTOTARGET"; _x disableAI "TARGET"; _x setSkill ["courage", 1]; } forEach (units _grpFuel);
 
+                            // With no default given, a search that finds nothing hands back the map's centre (on
+                            // Altis, kilometres away), which the check below took for a spot: the helicopter set off
+                            // for it on almost no fuel. Its own fallback is the default now.
                             private _emergencyPos = [
                                 _fallbackPos, 0, 150,
                                 LZ_OBJECT_CLEAR_RADIUS,
-                                0, LZ_MAX_GRADIENT, 0
+                                0, LZ_MAX_GRADIENT, 0, [], [+_fallbackPos, +_fallbackPos]
                             ] call BIS_fnc_findSafePos;
 
                             if (surfaceIsWater _emergencyPos || _emergencyPos isEqualTo []) then {
@@ -4223,8 +4230,8 @@ switch(_operation) do {
 
                         private _heli = if (!isNil "_vp") then { _vp select 2 select 10 } else { objNull };
 
-                        // Diagnostic: log vehicle profile / heli object status every 10s
-                        if (_phaseTimer % 10 == 0) then {
+                        // Diagnostic: log vehicle profile / heli object status every 10s, with Military Logistics' debug on
+                        if (_dbg && {_phaseTimer % 10 == 0}) then {
                             ["ML - heliParadropWatchdog: %1 vProfID=%2 vpNil=%3 heliNull=%4 heliAlive=%5 t=%6s",
                                 _tProfID, _vProfID, isNil "_vp", isNull _heli,
                                 (!isNull _heli && alive _heli), _phaseTimer] call ALiVE_fnc_dump;
@@ -4503,16 +4510,18 @@ switch(_operation) do {
                             };
                         } else {
                             // Virtual transit: profile system is moving the position.
-                            // Log every tick unconditionally so the RPT shows full position
-                            // history and the virtual->active transition is precisely locatable.
+                            // Logged every tick with Military Logistics' debug on, so the RPT shows the full
+                            // position history and the virtual->active transition is precisely locatable.
                             private _profPos = _tp select 2 select 2;
                             private _dist2D = if (count _profPos > 1) then { _profPos distance2D _destPos } else { -1 };
                             private _profPosStr = if (count _profPos > 1) then {
                                 format ["[%1,%2]", round (_profPos select 0), round (_profPos select 1)]
                             } else { "unknown" };
 
-                            ["ML - heliParadropWatchdog: %1 TRANSIT virtual. profPos=%2 dist=%3m t=%4s",
-                                _tProfID, _profPosStr, round _dist2D, _phaseTimer] call ALiVE_fnc_dump;
+                            if (_dbg) then {
+                                ["ML - heliParadropWatchdog: %1 TRANSIT virtual. profPos=%2 dist=%3m t=%4s",
+                                    _tProfID, _profPosStr, round _dist2D, _phaseTimer] call ALiVE_fnc_dump;
+                            };
 
                             if (_dist2D >= 0 && _dist2D < _dropRadius) then {
                                 ["ML - heliParadropWatchdog: %1 over DZ (virtual) dist=%2m. Beginning drop.",
