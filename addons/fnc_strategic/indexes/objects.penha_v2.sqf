@@ -1,4 +1,4 @@
-// ALiVE 3 index v3.1, made 2026-12-14 by the ALiVE web indexer, building positions measured
+// ALiVE 3 index v3.1, made 2026-12-15 by the ALiVE web indexer, building positions measured
 // ALiVE terrain objects for penha_v2, listed in game by ALiVE_fnc_indexTerrainObjects (38 models, 49316 objects)
 wrp_objects=[
 	["a3\structures_f\dominants\church\church_01_v1_f.p3d",

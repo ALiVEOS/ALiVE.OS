@@ -1,11 +1,11 @@
-// ALiVE 3 index v3.1, made 2026-12-14 by the ALiVE web indexer, building positions measured
+// ALiVE 3 index v3.1, made 2026-12-15 by the ALiVE web indexer, building positions measured
 private["_worldName"];
 
 _worldName = tolower(worldName);
 
-["SETTING UP MAP: penha_v2 (ALiVE 3 index v3.1, 2026-12-14)"] call ALiVE_fnc_dump;
+["SETTING UP MAP: penha_v2 (ALiVE 3 index v3.1, 2026-12-15)"] call ALiVE_fnc_dump;
 
-ALiVE_indexVersion = ["3.1", "2026-12-14", "web", true];
+ALiVE_indexVersion = ["3.1", "2026-12-15", "web", true];
 
 ALIVE_Indexing_Blacklist = [];
 ALIVE_militaryBuildingTypes = [];
@@ -32,14 +32,18 @@ ALIVE_civilianConstructionBuildingTypes = [];
 ALiVE_mapCompositionType = "Pacific";
 
  if (tolower(_worldName) == "penha_v2") then {
-    ALIVE_Indexing_Blacklist = ALIVE_Indexing_Blacklist + [
+    ALIVE_civilianSettlementBuildingTypes = ALIVE_civilianSettlementBuildingTypes + [
+        "a3\structures_f\dominants\church\church_01_v1_f.p3d",
         "favela_props\models\barraco_01.p3d",
         "favela_props\models\barraco_02.p3d",
         "favela_props\models\barraco_03.p3d",
         "favela_props\models\barraco_04.p3d",
         "favela_props\models\barraco_05.p3d",
         "favela_props\models\barraco_06.p3d",
+        "favela_props\models\barraco_11.p3d",
         "favela_props\models\barraco_12.p3d",
+        "favela_props\models\barraco_13.p3d",
+        "favela_props\models\barraco_14.p3d",
         "favela_props\models\barraco_15.p3d",
         "favela_props\models\barraco_17.p3d",
         "favela_props\models\barraco_19.p3d",
@@ -50,20 +54,6 @@ ALiVE_mapCompositionType = "Pacific";
         "favela_props\models\barraco_4.p3d",
         "favela_props\models\barraco_5.p3d",
         "favela_props\models\barraco_6.p3d",
-        "favela_props\models\cpx\cpx_casa_24.p3d",
-        "favela_props\models\cpx\cpx_casa_26.p3d",
-        "favela_props\models\cpx\cpx_casa_29.p3d",
-        "favela_props\models\gn_barraco01.p3d",
-        "favela_props\models\gn_barraco02.p3d",
-        "favela_props\models\prediocda.p3d",
-        "favela_props\models\upp.p3d"
-    ];
-
-    ALIVE_civilianSettlementBuildingTypes = ALIVE_civilianSettlementBuildingTypes + [
-        "a3\structures_f\dominants\church\church_01_v1_f.p3d",
-        "favela_props\models\barraco_11.p3d",
-        "favela_props\models\barraco_13.p3d",
-        "favela_props\models\barraco_14.p3d",
         "favela_props\models\cpx\cpx_casa_01.p3d",
         "favela_props\models\cpx\cpx_casa_06.p3d",
         "favela_props\models\cpx\cpx_casa_08.p3d",
@@ -72,8 +62,19 @@ ALiVE_mapCompositionType = "Pacific";
         "favela_props\models\cpx\cpx_casa_17.p3d",
         "favela_props\models\cpx\cpx_casa_20.p3d",
         "favela_props\models\cpx\cpx_casa_21.p3d",
+        "favela_props\models\cpx\cpx_casa_24.p3d",
+        "favela_props\models\cpx\cpx_casa_26.p3d",
+        "favela_props\models\cpx\cpx_casa_29.p3d",
         "favela_props\models\cpx\cpx_casa_39.p3d",
-        "favela_props\models\cpx\cpx_casa_41.p3d"
+        "favela_props\models\cpx\cpx_casa_41.p3d",
+        "favela_props\models\gn_barraco01.p3d",
+        "favela_props\models\gn_barraco02.p3d",
+        "favela_props\models\prediocda.p3d",
+        "favela_props\models\upp.p3d"
+    ];
+
+    ALIVE_civilianHQBuildingTypes = ALIVE_civilianHQBuildingTypes + [
+        "favela_props\models\upp.p3d"
     ];
 
     ALIVE_civilianPopulationBuildingTypes = ALIVE_civilianPopulationBuildingTypes + [
