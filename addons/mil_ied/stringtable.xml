@@ -303,7 +303,7 @@
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_BOMBER_DISPATCH_SPREAD_COMMENT">
-    <English>How much Bomber Wait varies, in percent, so players cannot time the next bomber. Each wait is picked at random up to this much shorter or longer: with Bomber Wait 10, a spread of 50 gives anything from 5 to 15 minutes. 0 to 100. Default 0 (always the same wait).</English>
+    <English>How much Bomber Wait varies, in percent, so players cannot time the next bomber. Each wait is picked at random up to this much shorter or longer: with Bomber Wait 10, a spread of 50 gives anything from 5 to 15 minutes. 0 to 100. Default 50. 0 is always the same wait.</English>
     <Chinese>炸彈客間隔的變動幅度（百分比），讓玩家無法算準下一名炸彈客何時出現。每次間隔會在此幅度內隨機縮短或延長：間隔為 10 時，幅度 50 表示 5 到 15 分鐘之間。範圍 0 到 100。預設為 0（間隔固定不變）。</Chinese>
     <Chinesesimp>炸弹客间隔的变动幅度（百分比），让玩家无法算准下一名炸弹客何时出现。每次间隔会在此幅度内随机缩短或延长：间隔为 10 时，幅度 50 表示 5 到 15 分钟之间。范围 0 到 100。默认为 0（间隔固定不变）。</Chinesesimp>
     <Spanish>Cuánto varía la espera entre terroristas suicidas, en porcentaje, para que los jugadores no puedan prever el siguiente. Cada espera se elige al azar, hasta ese porcentaje más corta o más larga: con una espera de 10, una variación de 50 da entre 5 y 15 minutos. De 0 a 100. Por defecto 0 (siempre la misma espera).</Spanish>

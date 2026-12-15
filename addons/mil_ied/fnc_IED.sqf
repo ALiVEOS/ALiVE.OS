@@ -288,8 +288,8 @@ switch(_operation) do {
                         ADDON setVariable [_name, _v];
                     } forEach [["VB_Tell_Load", 1], ["VB_Tell_Low", 0], ["VB_Tell_Beep", 1], ["VB_Tell_Detector", 1], ["VB_Tell_Driver", 1]];
                     [ADDON, "IED_Engineer_Challenge",            _logic getVariable ["IED_Engineer_Challenge", 1]] call MAINCLASS;
-                    // Ambush Squad (#1282): 0 it comes in after the blast (default), 1 it waits near the IED; read by armIED
-                    private _ambushWait = _logic getVariable ["IED_Ambush_Waiting", 0];
+                    // Ambush Squad (#1282): 0 it comes in after the blast, 1 it waits near the IED (default); read by armIED
+                    private _ambushWait = _logic getVariable ["IED_Ambush_Waiting", 1];
                     if (_ambushWait isEqualType "") then { _ambushWait = parseNumber _ambushWait };
                     ADDON setVariable ["IED_Ambush_Waiting", _ambushWait];
                     // Trigger Man Chance (#578), percent; read by armIED.
@@ -333,7 +333,7 @@ switch(_operation) do {
                         if (_v isEqualType "") then { _v = if ((trim _v) == "") then { _default } else { parseNumber _v } };
                         if (!(_v isEqualType 0) || {_v < 0}) then { _v = _default };
                         ADDON setVariable [_name, _v];
-                    } forEach [["Bomber_Dispatch_Wait", 10], ["Bomber_Dispatch_Spread", 0], ["Bomber_Dispatch_Share", 150], ["VB_Min_Distance", 300],
+                    } forEach [["Bomber_Dispatch_Wait", 10], ["Bomber_Dispatch_Spread", 50], ["Bomber_Dispatch_Share", 150], ["VB_Min_Distance", 300],
                         ["Drone_Max", 2], ["Drone_Wait", 10], ["Drone_Range", 2000], ["Drone_Battery", 10], ["Drone_Roam", 0], ["Drone_Dropper", 0]];
                     // FPV drone Warhead (SMALL, MEDIUM or LARGE), Jammers Stop Drones, Chance To Explode When Downed and Drone Class;
                     // read by bomberDispatch and createFPVDrone
@@ -1500,7 +1500,7 @@ switch(_operation) do {
                                             // Within), so a group draws one bomber rather than one each; no drone for 3 minutes
                                             // Bomber Wait Random Spread (#1285): each wait is picked afresh, up to that many
                                             // percent shorter or longer; 0 is the wait as it is set
-                                            private _spread = ((ADDON getVariable ["Bomber_Dispatch_Spread", 0]) min 100) / 100;
+                                            private _spread = ((ADDON getVariable ["Bomber_Dispatch_Spread", 50]) min 100) / 100;
                                             private _wait = 60 * (ADDON getVariable ["Bomber_Dispatch_Wait", 10]) * (1 - _spread + random (2 * _spread));
                                             private _until = time + _wait;
                                             private _share = ADDON getVariable ["Bomber_Dispatch_Share", 150];

@@ -89,8 +89,8 @@ class CfgVehicles {
                         // it comes in after the blast, or is already lying near the IED
                         class IED_Ambush_Waiting : Combo
                         {
-                                property = "ALiVE_mil_ied_IED_Ambush_Waiting"; displayName = "$STR_ALIVE_IED_AMBUSH_WAITING"; tooltip = "$STR_ALIVE_IED_AMBUSH_WAITING_COMMENT"; defaultValue = """0""";
-                                class Values { class After{name="$STR_ALIVE_IED_AMBUSH_WAITING_NO";value="0";default=1;}; class Waiting{name="$STR_ALIVE_IED_AMBUSH_WAITING_YES";value="1";}; };
+                                property = "ALiVE_mil_ied_IED_Ambush_Waiting"; displayName = "$STR_ALIVE_IED_AMBUSH_WAITING"; tooltip = "$STR_ALIVE_IED_AMBUSH_WAITING_COMMENT"; defaultValue = """1""";
+                                class Values { class After{name="$STR_ALIVE_IED_AMBUSH_WAITING_NO";value="0";}; class Waiting{name="$STR_ALIVE_IED_AMBUSH_WAITING_YES";value="1";default=1;}; };
                         };
                         // An area whose IEDs were all cleared stays clear, or is armed again after this many in-game hours
                         class IED_Rearm_Cleared : Combo
@@ -114,7 +114,7 @@ class CfgVehicles {
                         };
                         // how long before another is sent, and how far that wait reaches (bomberDispatch)
                         class Bomber_Dispatch_Wait : Edit { property = "ALiVE_mil_ied_Bomber_Dispatch_Wait"; displayName = "$STR_ALIVE_IED_BOMBER_DISPATCH_WAIT"; tooltip = "$STR_ALIVE_IED_BOMBER_DISPATCH_WAIT_COMMENT"; defaultValue = """10"""; };
-                        class Bomber_Dispatch_Spread : Edit { property = "ALiVE_mil_ied_Bomber_Dispatch_Spread"; displayName = "$STR_ALIVE_IED_BOMBER_DISPATCH_SPREAD"; tooltip = "$STR_ALIVE_IED_BOMBER_DISPATCH_SPREAD_COMMENT"; defaultValue = """0"""; };
+                        class Bomber_Dispatch_Spread : Edit { property = "ALiVE_mil_ied_Bomber_Dispatch_Spread"; displayName = "$STR_ALIVE_IED_BOMBER_DISPATCH_SPREAD"; tooltip = "$STR_ALIVE_IED_BOMBER_DISPATCH_SPREAD_COMMENT"; defaultValue = """50"""; };
                         class Bomber_Dispatch_Share : Edit { property = "ALiVE_mil_ied_Bomber_Dispatch_Share"; displayName = "$STR_ALIVE_IED_BOMBER_DISPATCH_SHARE"; tooltip = "$STR_ALIVE_IED_BOMBER_DISPATCH_SHARE_COMMENT"; defaultValue = """150"""; };
                         // ---- FPV Drones (bomberDispatch, createFPVDrone) ---------------------
                         class HDR_DRONE : ALiVE_ModuleSubTitle { property = "ALiVE_mil_ied_HDR_DRONE"; displayName = "FPV DRONES"; };
