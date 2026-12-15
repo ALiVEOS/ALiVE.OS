@@ -1,11 +1,11 @@
-// ALiVE 3 index v3.1, made 2026-10-07 by the ALiVE web indexer, building positions measured
+// ALiVE 3 index v3.1, made 2026-12-15 by the ALiVE web indexer, building positions measured
 private["_worldName"];
 
 _worldName = tolower(worldName);
 
-["SETTING UP MAP: staszow (ALiVE 3 index v3.1, 2026-10-07)"] call ALiVE_fnc_dump;
+["SETTING UP MAP: staszow (ALiVE 3 index v3.1, 2026-12-15)"] call ALiVE_fnc_dump;
 
-ALiVE_indexVersion = ["3.1", "2026-10-07", "web", true];
+ALiVE_indexVersion = ["3.1", "2026-12-15", "web", true];
 
 ALIVE_Indexing_Blacklist = [];
 ALIVE_militaryBuildingTypes = [];
@@ -33,50 +33,16 @@ ALiVE_mapCompositionType = "Woodland";
 
  if (tolower(_worldName) == "staszow") then {
     ALIVE_Indexing_Blacklist = ALIVE_Indexing_Blacklist + [
-        "a3\structures_f\civ\accessories\timbers_f.p3d",
-        "a3\structures_f_enoch\industrial\farms\strawstack_01_f.p3d",
-        "a3\structures_f_enoch\walls\brick\brickwall_02_l_5m_d_f.p3d",
-        "a3\structures_f_enoch\walls\brick\brickwall_02_l_5m_f.p3d",
-        "a3\structures_f_enoch\walls\brick\brickwall_02_l_corner_v1_f.p3d",
-        "a3\structures_f_enoch\walls\brick\brickwall_02_l_end_f.p3d",
-        "a3\structures_f_enoch\walls\brick\brickwall_03_l_gate_f.p3d",
-        "a3\structures_f_enoch\walls\polewalls\polewall_03_5m_v1_f.p3d",
-        "a3\structures_f_enoch\walls\polewalls\polewall_03_5m_v2_f.p3d",
-        "a3\structures_f_enoch\walls\polewalls\polewall_03_end_f.p3d",
-        "ca\buildings\misc\hrobecek.p3d",
-        "ca\buildings\misc\plutek.p3d",
-        "ww2\objects_m\misc\if_coredata_m\pyatna\ww2_pyatno_big1.p3d",
-        "ww2\objects_m\misc\if_coredata_m\pyatna\ww2_pyatno_big2.p3d",
-        "ww2\objects_m\misc\if_coredata_m\pyatna\ww2_pyatno_big3.p3d",
-        "ww2\objects_m\misc\if_coredata_m\pyatna\ww2_pyatno_small01.p3d",
-        "ww2\objects_m\misc\if_coredata_m\pyatna\ww2_pyatno_small03.p3d",
-        "ww2\objects_m\misc\if_coredata_m\pyatna\ww2_pyatno_small04.p3d",
-        "ww2\objects_m\misc\if_coredata_m\pyatna\ww2_pyatno_small05.p3d",
-        "ww2\objects_m\misc\if_coredata_m\pyatna\ww2_pyatno_small06.p3d",
-        "ww2\objects_m\misc\if_coredata_m\pyatna\ww2_pyatno_small07.p3d",
         "ww2\objects_m\structures\if_buildings_m\ww2_bozemuka.p3d",
         "ww2\objects_m\structures\if_buildings_m\ww2_city_shop_1e_2_detroyed.p3d",
         "ww2\objects_m\structures\if_buildings_m\ww2_kolonka.p3d",
-        "ww2\objects_m\structures\if_buildings_m\ww2_market1.p3d",
-        "ww2\objects_m\structures\if_buildings_m\ww2_market2.p3d",
-        "ww2\objects_m\structures\if_buildings_m\ww2_market3.p3d",
         "ww2\objects_m\structures\if_buildings_m\ww2_ratusha.p3d",
-        "ww2\objects_m\structures\if_buildings_m\ww2_sarai_big.p3d",
         "ww2\objects_m\structures\if_buildings_m\ww2_sarai_big_ruins.p3d",
-        "ww2\objects_m\structures\if_buildings_m\ww2_wire_2.p3d",
-        "ww2\objects_m\structures\if_buildings_m\ww2_wire_3.p3d",
-        "ww2\objects_m\structures\if_buildingsrw_m\ww2_gryada.p3d",
-        "ww2\objects_m\structures\if_buildingsrw_m\ww2_m1.p3d",
-        "ww2\objects_m\structures\if_buildingsrw_m\ww2_m3.p3d",
-        "ww2\objects_m\structures\if_buildingsrw_m\ww2_r2_stone.p3d",
         "ww2\objects_m\structures\if_buildingsrw_m\ww2_shed_w01.p3d",
         "ww2\objects_m\structures\if_buildingsrw_m\ww2_shed_w01_ruins.p3d",
-        "ww2\objects_m\structures\if_buildingsrw_m\ww2_wicker_fence3.p3d",
         "ww2\objects_m\structures\if_buildingsrw_m\ww2_wicker_fence_short.p3d",
-        "ww2\objects_m\structures\if_buildingsrw_m\ww2_wicker_fence_short_dammage.p3d",
         "ww2\objects_m\structures\if_buildingsrw_m\ww2_zed_civil.p3d",
-        "ww2\objects_m\structures\if_buildingsrw_m\ww2_zed_civil_down.p3d",
-        "ww2\objects_m\structures\if_buildingsrw_m\ww2_zed_dira_civi.p3d"
+        "ww2\objects_m\structures\if_buildingsrw_m\ww2_zed_civil_down.p3d"
     ];
 
     ALIVE_militaryBuildingTypes = ALIVE_militaryBuildingTypes + [
@@ -218,6 +184,7 @@ ALiVE_mapCompositionType = "Woodland";
         "ww2\objects_m\structures\if_buildings_m\ww2_kladovka_1.p3d",
         "ww2\objects_m\structures\if_buildings_m\ww2_kostel_1.p3d",
         "ww2\objects_m\structures\if_buildings_m\ww2_kostel_2.p3d",
+        "ww2\objects_m\structures\if_buildings_m\ww2_sarai_big.p3d",
         "ww2\objects_m\structures\if_buildings_m\ww2_sarai_mid.p3d",
         "ww2\objects_m\structures\if_buildings_m\ww2_sarai_mid_ruins.p3d",
         "ww2\objects_m\structures\if_buildings_m\ww2_well.p3d",
