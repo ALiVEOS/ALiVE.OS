@@ -8852,7 +8852,11 @@ switch(_operation) do {
                         private _anchorDistance = _reinforcementPosition distance2D _eventPosition;
                         if (_eventType == "HELI_INSERT" && {_anchorDistance < 500} && {!_wetRoad} && {!_shipLaunch} && {!_atoRequest} && {count _testFromPos == 0}) then {
                             _eventType = "STANDARD";
-                            ["ML - Delivery type: STANDARD (event %1 departs %2 m from its destination, too close to fly)", _eventID, round _anchorDistance] call ALiVE_fnc_dump;
+                            // once per event, not on every pass while it waits for its trucks (20,000 lines in an evening on KH)
+                            if !([_event, "tooCloseLogged", false] call ALIVE_fnc_hashGet) then {
+                                [_event, "tooCloseLogged", true] call ALIVE_fnc_hashSet;
+                                ["ML - Delivery type: STANDARD (event %1 departs %2 m from its destination, too close to fly)", _eventID, round _anchorDistance] call ALiVE_fnc_dump;
+                            };
                         };
 
                         // Once per event and whenever its plan changes, not on every pass while it waits (468 times in
@@ -9338,7 +9342,9 @@ switch(_operation) do {
                         _w1 = _sd param [1, 0]; if (isNil "_w1" || typeName _w1 != "SCALAR") then { _w1 = 0; };
                         _w2 = _sd param [2, 0]; if (isNil "_w2" || typeName _w2 != "SCALAR") then { _w2 = 0; };
                         _w3 = _sd param [3, 0]; if (isNil "_w3" || typeName _w3 != "SCALAR") then { _w3 = 0; };
-                        _waitingForHeli = _eventStillActive && ((_w1 > 0 && _w1 < 200) || (_w2 > 0 && _w2 < 200) || (_w3 > 0 && _w3 < 100));
+                        // only while it is still to fly: a request that had waited for a helicopter and then went by road, as its
+                        // departure had come next to its destination, kept its count and was skipped here for good (KH 14 Dec)
+                        _waitingForHeli = _eventStillActive && {_eventType == "HELI_INSERT"} && {(_w1 > 0 && _w1 < 200) || (_w2 > 0 && _w2 < 200) || (_w3 > 0 && _w3 < 100)};
 
                         if (_debug) then {
                             if (!_eventStillActive) then {
