@@ -587,6 +587,13 @@ switch(_operation) do {
             };
             _result = [_logic,"smoothSpawn"] call ALIVE_fnc_hashGet;
     };
+    case "rightOverturned": {
+            // Right Overturned Vehicles (#1287): "off" / "unseen" / "crew" (STRING).
+            if(typeName _args == "STRING") then {
+                [_logic,"rightOverturned",_args] call ALIVE_fnc_hashSet;
+            };
+            _result = [_logic,"rightOverturned","off"] call ALIVE_fnc_hashGet;
+    };
     case "vehicleSpawnSettleSeconds": {
             if(typeName _args == "SCALAR") then {
                 [_logic,"vehicleSpawnSettleSeconds",_args] call ALIVE_fnc_hashSet;

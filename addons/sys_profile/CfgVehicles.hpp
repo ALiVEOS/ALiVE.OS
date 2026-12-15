@@ -46,6 +46,21 @@ class CfgVehicles {
                     };
                     class activeLimiter : Edit { property = "ALiVE_sys_profile_activeLimiter"; displayName = "$STR_ALIVE_PROFILE_SYSTEM_ACTIVE_LIMITER"; tooltip = "$STR_ALIVE_PROFILE_SYSTEM_ACTIVE_LIMITER_COMMENT"; defaultValue = """144"""; };
                     class zeusSpawn : Combo { property = "ALiVE_sys_profile_zeusSpawn"; displayName = "$STR_ALIVE_PROFILE_SYSTEM_ZEUSSPAWN"; tooltip = "$STR_ALIVE_PROFILE_SYSTEM_ZEUSSPAWN_COMMENT"; defaultValue = """true"""; class Values { class Yes{name="Yes";value=true;default=1;}; class No{name="No";value=false;}; }; };
+                    // crews stand an overturned vehicle up again (profileVehicle "checkOverturned", #1287)
+                    class rightOverturned : Combo
+                    {
+                            property = "ALiVE_sys_profile_rightOverturned";
+                            displayName = "$STR_ALIVE_PROFILE_SYSTEM_RIGHTOVERTURNED";
+                            tooltip = "$STR_ALIVE_PROFILE_SYSTEM_RIGHTOVERTURNED_COMMENT";
+                            typeName = "STRING";
+                            defaultValue = """off""";
+                            class Values
+                            {
+                                class Off    { name = "$STR_ALIVE_PROFILE_SYSTEM_RIGHTOVERTURNED_OFF"; value = "off"; default = 1; };
+                                class Unseen { name = "$STR_ALIVE_PROFILE_SYSTEM_RIGHTOVERTURNED_UNSEEN"; value = "unseen"; };
+                                class Crew   { name = "$STR_ALIVE_PROFILE_SYSTEM_RIGHTOVERTURNED_CREW"; value = "crew"; };
+                            };
+                    };
 
                     // ---- Profile Spawn Modes -----------------------------------------
                     class HDR_SPAWN : ALiVE_ModuleSubTitle { property = "ALiVE_sys_profile_HDR_SPAWN"; displayName = "PROFILE SPAWN MODES"; };

@@ -105,6 +105,56 @@
     <Chinesesimp>如果启用,活动的宙斯实体将在范围内生成虚拟组</Chinesesimp>
     <Spanish>Si se activa, las entidades de Zeus activas harán aparecer grupos virtuales cuando estén en rango</Spanish>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PROFILE_SYSTEM_RIGHTOVERTURNED">
+    <English>AI Crews Right Overturned Vehicles:</English>
+    <Chinese>AI 乘員扶正翻覆載具：</Chinese>
+    <Chinesesimp>AI 乘员扶正翻覆载具：</Chinesesimp>
+    <Spanish>La IA endereza vehículos volcados:</Spanish>
+    <French>L'IA redresse les véhicules retournés :</French>
+    <Portuguese>IA endireita veículos capotados:</Portuguese>
+    <Russian>ИИ ставит перевёрнутую технику на колёса:</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PROFILE_SYSTEM_RIGHTOVERTURNED_COMMENT">
+    <English>The crew of an overturned vehicle climb out and normally carry on on foot. With this on they get their vehicle back and drive on. When no player can see: it is stood up where no player could see it happen. Also in sight, by hand: where a player could see it, the crew come back, spend 40 seconds at the vehicle (90 for armoured vehicles), roll it onto its wheels and get back in. Not while the crew are fighting. Default No.</English>
+    <Chinese>翻覆載具的乘員會爬出，通常改為步行前進。開啟後，他們會取回載具並繼續行駛。「玩家看不到時」：在沒有玩家能看見的情況下將載具扶正。「看得到時也會，由乘員動手」：若玩家可能看見，乘員會返回載具旁，花 40 秒（裝甲載具為 90 秒）將其翻正，然後重新上車。乘員交戰時不會進行。預設為否。</Chinese>
+    <Chinesesimp>翻覆载具的乘员会爬出，通常改为步行前进。开启后，他们会取回载具并继续行驶。“玩家看不到时”：在没有玩家能看见的情况下将载具扶正。“看得到时也会，由乘员动手”：若玩家可能看见，乘员会返回载具旁，花 40 秒（装甲载具为 90 秒）将其翻正，然后重新上车。乘员交战时不会进行。默认为否。</Chinesesimp>
+    <Spanish>La tripulación de un vehículo volcado sale y normalmente sigue a pie. Con esta opción recupera su vehículo y sigue conduciendo. Cuando ningún jugador lo ve: se endereza donde ningún jugador pueda verlo. También a la vista, a mano: donde un jugador podría verlo, la tripulación vuelve, pasa 40 segundos junto al vehículo (90 si es blindado), lo pone sobre sus ruedas y vuelve a subir. No mientras combate. Por defecto, No.</Spanish>
+    <French>L'équipage d'un véhicule retourné en sort et continue normalement à pied. Avec cette option, il récupère son véhicule et repart. Quand aucun joueur ne le voit : le véhicule est redressé là où aucun joueur ne peut le voir. Aussi en vue, à la main : là où un joueur pourrait le voir, l'équipage revient, passe 40 secondes près du véhicule (90 pour un blindé), le remet sur ses roues et remonte à bord. Pas pendant un combat. Par défaut : Non.</French>
+    <Portuguese>A tripulação de um veículo capotado sai e normalmente segue a pé. Com esta opção, recupera o veículo e continua a conduzir. Quando nenhum jogador vê: é endireitado onde nenhum jogador possa ver. Também à vista, à mão: onde um jogador poderia ver, a tripulação volta, passa 40 segundos junto ao veículo (90 se for blindado), coloca-o sobre as rodas e volta a entrar. Não durante um combate. Padrão: Não.</Portuguese>
+    <Russian>Экипаж перевёрнутой машины выбирается наружу и обычно продолжает путь пешком. С этой настройкой он возвращает свою машину и едет дальше. Когда не видят игроки: машину ставят на колёса там, где этого не увидит ни один игрок. И на виду, вручную: если игрок может это увидеть, экипаж возвращается, проводит у машины 40 секунд (90 у бронетехники), переворачивает её на колёса и садится обратно. Не во время боя. По умолчанию: нет.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PROFILE_SYSTEM_RIGHTOVERTURNED_OFF">
+    <English>No</English>
+    <Chinese>否</Chinese>
+    <Chinesesimp>否</Chinesesimp>
+    <Spanish>No</Spanish>
+    <French>Non</French>
+    <Portuguese>Não</Portuguese>
+    <Russian>Нет</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PROFILE_SYSTEM_RIGHTOVERTURNED_UNSEEN">
+    <English>When no player can see</English>
+    <Chinese>玩家看不到時</Chinese>
+    <Chinesesimp>玩家看不到时</Chinesesimp>
+    <Spanish>Cuando ningún jugador lo ve</Spanish>
+    <French>Quand aucun joueur ne le voit</French>
+    <Portuguese>Quando nenhum jogador vê</Portuguese>
+    <Russian>Когда не видят игроки</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PROFILE_SYSTEM_RIGHTOVERTURNED_CREW">
+    <English>Also in sight, by hand</English>
+    <Chinese>看得到時也會，由乘員動手</Chinese>
+    <Chinesesimp>看得到时也会，由乘员动手</Chinesesimp>
+    <Spanish>También a la vista, a mano</Spanish>
+    <French>Aussi en vue, à la main</French>
+    <Portuguese>Também à vista, à mão</Portuguese>
+    <Russian>И на виду, вручную</Russian>
+</Key>
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_AIR_COMBAT_SPAWNING">
     <English>Air Combat</English>
     <Chinesesimp>空中战斗</Chinesesimp>

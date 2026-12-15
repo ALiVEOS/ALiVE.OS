@@ -1268,12 +1268,14 @@ switch (_operation) do {
                             private _list = ALiVE_lostWatch select [0];   // a shallow copy: the entries stay the live profiles
                             private _n = count _list;
                             private _keep = [];
+                            private _righting = [ALIVE_profileSystem, "rightOverturned"] call ALIVE_fnc_profileSystem;
                             {
                                 _x params ["_profile", "_vehicle"];
                                 if (alive _vehicle && {_profile select 2 select 1} && {(_profile select 2 select 10) isEqualTo _vehicle}) then {
                                     if ([_profile, "isLost", true] call MAINCLASS) then {
                                         [_profile, "handleLost"] call MAINCLASS;
                                     } else {
+                                        if (_righting != "off") then { [_profile, "checkOverturned", _righting] call MAINCLASS };
                                         _keep pushBack _x;
                                     };
                                 };
@@ -1646,6 +1648,247 @@ switch (_operation) do {
 
         _vehicle setVariable ["profileID", ""];
         [ALIVE_profileHandler,"unregisterProfile", _logic] call ALIVE_fnc_profileHandler;
+
+    };
+
+    case "checkOverturned": {
+
+        // Right Overturned Vehicles (#1287), called by the 10 s watch in "spawn" with the module's choice. The game has
+        // the men of an overturned vehicle climb out within 10 s and walk on to their next waypoint for good. _args:
+        // "unseen" stands it up at once when no player could see it happen; "crew" does that too, and where a player
+        // could see it the men come back to the vehicle and right it after 40 s, or 90 s for armour. The men who were
+        // aboard then get back into the seats they had. Not while they are fighting, and at most 3 times in a row.
+
+        private _vehicle = _logic select 2 select 10;   //[_logic,"vehicle"] call ALIVE_fnc_hashGet;
+        if (_vehicle getVariable ["ALiVE_righting", false]) exitWith {};
+
+        if (((vectorUp _vehicle) vectorDotProduct (surfaceNormal (getPosATL _vehicle))) > 0.35) exitWith {
+            // on its wheels: remember who is aboard and where, as they are out of it by the time it is seen to be over
+            private _aboard = (fullCrew [_vehicle, "", false]) select { alive (_x select 0) && {!isPlayer (_x select 0)} };
+            _vehicle setVariable ["ALiVE_seatsUpright", _aboard apply { [_x select 0, _x select 1, _x select 2, _x select 3] }];
+            if (!isNil { _vehicle getVariable "ALiVE_overturnedAt" }) then { _vehicle setVariable ["ALiVE_overturnedAt", nil] };
+            // driven off again: the count of tries starts over
+            if (abs (speed _vehicle) > 10) then { _vehicle setVariable ["ALiVE_rightTries", nil] };
+        };
+
+        private _seats = (_vehicle getVariable ["ALiVE_seatsUpright", []]) select { alive (_x select 0) && {!isPlayer leader (_x select 0)} };
+        if (_seats isEqualTo [] || {abs (speed _vehicle) > 3} || {!isNull attachedTo _vehicle} || {!isNull ropeAttachedTo _vehicle}
+            || {(_vehicle getVariable ["ALiVE_rightTries", 0]) >= 3} || {((crew _vehicle) findIf { isPlayer _x }) >= 0}) exitWith {};
+
+        // gone into water
+        if (surfaceIsWater (getPosATL _vehicle) && {((getPosASL _vehicle) select 2) < 1}) exitWith {};
+
+        private _men = _seats apply { _x select 0 };
+        private _since = _vehicle getVariable ["ALiVE_overturnedAt", -1];
+        // the first time it is found over, the men are still climbing out
+        if (_since < 0) exitWith { _vehicle setVariable ["ALiVE_overturnedAt", time] };
+        // fighting comes first, and the wait starts again after it
+        if ((_men findIf { (behaviour _x) == "COMBAT" }) >= 0) exitWith { _vehicle setVariable ["ALiVE_overturnedAt", time] };
+
+        // who could see it: players, and the drones they are flying, with a clear line to it inside 1200 m, or
+        // within 150 m whatever is in the way. Nobody within 12 m in any case, as it comes down where it stands
+        private _players = allPlayers - entities "HeadlessClient_F";
+        private _viewers = _players + ((_players apply { getConnectedUAV _x }) select { !isNull _x });
+        private _near = _viewers apply { _x distance _vehicle };
+        if ((_near findIf { _x < 12 }) >= 0) exitWith {};
+        private _top = (getPosASL _vehicle) vectorAdd [0, 0, 1.5];
+        private _seen = (_viewers findIf {
+            private _d = _x distance _vehicle;
+            _d < 150 || {_d < 1200 && {([_vehicle, "VIEW", vehicle _x] checkVisibility [eyePos _x, _top]) > 0.05}}
+        }) >= 0;
+
+        private _closest = selectMin (_men apply { _x distance _vehicle });
+        if (!_seen) exitWith {
+            // a crew that has walked a long way off is not called back
+            if (_closest < 300) then { [_logic, "rightVehicle", [_seats, 0]] call MAINCLASS };
+        };
+        // a drone has nobody who could come round and push
+        if (_args != "crew" || {unitIsUAV _vehicle}) exitWith {};
+
+        private _wait = [40, 90] select (_vehicle isKindOf "Tank" || {_vehicle isKindOf "Wheeled_APC_F"});
+        if (time - _since >= _wait && {_closest < 20}) exitWith { [_logic, "rightVehicle", [_seats, 3]] call MAINCLASS };
+        if (_closest < 300) then {
+            // round the vehicle, clear of where it comes down; those already there stay there
+            {
+                private _spot = _vehicle getPos [9, 360 / count _men * _forEachIndex];
+                if ((_x distance2D _spot) > 6) then { [_x, _spot] remoteExecCall ["doMove", _x] } else { _x remoteExecCall ["doStop", _x] };
+            } forEach (_men select { isNull objectParent _x });
+        };
+
+    };
+
+    case "rightVehicle": {
+
+        // stands an overturned vehicle up and sends the men back to their seats. _args: [seats as "checkOverturned"
+        // keeps them, seconds to take over rolling it upright (0: at once)]
+
+        _args params ["_seats", "_seconds"];
+        private _vehicle = _logic select 2 select 10;   //[_logic,"vehicle"] call ALIVE_fnc_hashGet;
+        private _tries = (_vehicle getVariable ["ALiVE_rightTries", 0]) + 1;
+        _vehicle setVariable ["ALiVE_rightTries", _tries];
+        _vehicle setVariable ["ALiVE_righting", true];
+
+        // what it lies on: the ground, or the deck of a bridge
+        private _from = getPosWorld _vehicle;
+        private _hit = lineIntersectsSurfaces [_from vectorAdd [0, 0, 1], _from vectorAdd [0, 0, -12], _vehicle, objNull, true, 1];
+        private _ground = [_from select 0, _from select 1, getTerrainHeightASL _from];
+        private _normal = surfaceNormal _ground;
+        if (_hit isNotEqualTo []) then { _ground = (_hit select 0) select 0; _normal = (_hit select 0) select 1 };
+        if ((_normal select 2) < 0.5) then { _normal = [0, 0, 1] };
+
+        // with nobody to see it, clear ground close by, as whatever tipped it over may still be in its way
+        private _dir = getDir _vehicle;
+        if (_seconds == 0) then {
+            private _clear = [typeOf _vehicle, ASLToATL _ground, 25, "field", _dir] call ALiVE_fnc_findVehicleSpawnPosition;
+            if (_clear isNotEqualTo [] && {(_ground select 2) - (getTerrainHeightASL _ground) < 1}) then {
+                _clear params ["_pos"];
+                if !(surfaceIsWater _pos) then {
+                    _ground = [_pos select 0, _pos select 1, getTerrainHeightASL _pos]; _normal = surfaceNormal _pos;
+                };
+            };
+        };
+
+        [[], "rollUpright", [_vehicle, _ground, _normal, _dir, _seconds]] remoteExecCall ["ALIVE_fnc_profileVehicle", _vehicle];
+
+        [_logic, _vehicle, _seats, _seconds, _tries] spawn {
+            params ["_logic", "_vehicle", "_seats", "_seconds", "_tries"];
+            sleep (_seconds + 4);
+            if (!alive _vehicle) exitWith {};
+            private _up = ((vectorUp _vehicle) select 2) > 0.5;
+            private _groups = [];
+            { _groups pushBackUnique group (_x select 0) } forEach (_seats select { alive (_x select 0) });
+            private _fnc_tell = {
+                params ["_what"];
+                {
+                    private _group = _x;
+                    [[], "backToSeats", [_vehicle, _seats select { group (_x select 0) == _group }, _what]] remoteExecCall ["ALIVE_fnc_profileVehicle", groupOwner _group];
+                } forEach (_groups select { !isNull _x });
+            };
+            // back in if it stands and can drive; otherwise the men carry on on foot
+            private _board = _up && {canMove _vehicle} && {_logic select 2 select 1};
+            if (_board) then {
+                // passengers can still be climbing out as it is righted, so they are told again until all are in
+                for "_i" from 1 to 6 do {
+                    ["in"] call _fnc_tell;
+                    sleep 8;
+                    if (!alive _vehicle || {(_seats findIf { alive (_x select 0) && {objectParent (_x select 0) != _vehicle} }) < 0}) exitWith {};
+                };
+                // with nobody to see it, one who is stuck on his way is put in his seat
+                if (_seconds == 0 && {alive _vehicle}) then { ["put"] call _fnc_tell };
+            };
+            ["on"] call _fnc_tell;
+            if (_up) then { _vehicle setVariable ["ALiVE_overturnedAt", nil] };
+            _vehicle setVariable ["ALiVE_righting", nil];
+            if ([ALIVE_profileSystem, "debug"] call ALIVE_fnc_profileSystem) then {
+                ["ALiVE Profiles: overturned vehicle %1 (%2) at %3 %4, try %5", _logic select 2 select 4, typeOf _vehicle, mapGridPosition _vehicle,
+                    ["is still over or can't drive, its crew go on foot", "was righted and its crew are getting back in"] select _board, _tries] call ALIVE_fnc_dump;
+            };
+        };
+
+    };
+
+    case "rollUpright": {
+
+        // run where the vehicle is local: rolls it about its length onto its wheels over _seconds, then sets it down.
+        // It is turned before it is placed: turned afterwards it swings down through the ground and falls off the map
+
+        _args params ["_vehicle", "_ground", "_normal", "_dir", "_seconds"];
+        if (!alive _vehicle || {!local _vehicle}) exitWith {};
+        private _protect = isDamageAllowed _vehicle;
+        _vehicle allowDamage false;
+
+        private _fwd = [sin _dir, cos _dir, 0];
+        _fwd = vectorNormalized (_fwd vectorDiff (_normal vectorMultiply (_fwd vectorDotProduct _normal)));
+        private _side = _fwd vectorCrossProduct _normal;
+        private _up = vectorUp _vehicle;
+        private _roll = (_up vectorDotProduct _side) atan2 (_up vectorDotProduct _normal);
+        private _start = getPosWorld _vehicle;
+
+        // where its middle is when it stands there
+        private _was = [vectorDir _vehicle, _up];
+        _vehicle setVectorDirAndUp [_fwd, _normal];
+        _vehicle setPosASL (_ground vectorAdd (_normal vectorMultiply 0.2));
+        private _end = getPosWorld _vehicle;
+
+        if (_seconds > 0) then {
+            _vehicle setVectorDirAndUp _was;
+            _vehicle setPosWorld _start;
+            [{
+                params ["_a", "_handle"];
+                _a params ["_vehicle", "_fwd", "_normal", "_side", "_roll", "_start", "_end", "_t0", "_seconds"];
+                if (!alive _vehicle || {!local _vehicle}) exitWith { [_handle] call CBA_fnc_removePerFrameHandler };
+                private _done = ((time - _t0) / _seconds) min 1;
+                private _ang = _roll * (1 - _done);
+                _vehicle setVectorDirAndUp [_fwd, (_normal vectorMultiply cos _ang) vectorAdd (_side vectorMultiply sin _ang)];
+                _vehicle setPosWorld ((_start vectorMultiply (1 - _done)) vectorAdd (_end vectorMultiply _done));
+                _vehicle setVelocity [0, 0, 0];
+                if (_done >= 1) then { [_handle] call CBA_fnc_removePerFrameHandler };
+            }, 0, [_vehicle, _fwd, _normal, _side, _roll, _start, _end, time, _seconds]] call CBA_fnc_addPerFrameHandler;
+        };
+        _vehicle setVelocity [0, 0, 0];
+
+        if (_protect) then {
+            [_vehicle, _seconds] spawn { params ["_vehicle", "_seconds"]; sleep (_seconds + 5); _vehicle allowDamage true };
+        };
+
+    };
+
+    case "backToSeats": {
+
+        // run where the group is local. _what: "in", its men go back to the seats they had; "put", those still
+        // out but within 50 m are put in them; "on", the group carries on with its route, in the vehicle or on foot
+
+        _args params ["_vehicle", "_seats", "_what"];
+        private _own = (_seats apply { _x select 0 }) select { alive _x && {local _x} && {!isPlayer _x} };
+        if (_own isEqualTo []) exitWith {};
+        private _group = group (_own select 0);
+
+        if (_what == "in") exitWith {
+            {
+                _x params ["_man", "_role", "_cargoIndex", "_turret"];
+                if (_man in _own && {isNull objectParent _man} && {assignedVehicle _man != _vehicle || {currentCommand _man != "GET IN"}}) then {
+                    _man doFollow leader _man;
+                    // passengers too: men of a group the vehicle isn't assigned to don't obey the order to get in
+                    if !(_vehicle in assignedVehicles _group) then { _group addVehicle _vehicle };
+                    switch (toLower _role) do {
+                        case "driver": { _man assignAsDriver _vehicle };
+                        case "cargo": { _man assignAsCargoIndex [_vehicle, _cargoIndex] };
+                        default { _man assignAsTurret [_vehicle, _turret] };
+                    };
+                    [_man] orderGetIn true;
+                };
+            } forEach _seats;
+        };
+
+        if (_what == "put") exitWith {
+            {
+                _x params ["_man", "_role", "_cargoIndex", "_turret"];
+                if (_man in _own && {isNull objectParent _man} && {_man distance _vehicle < 50}) then {
+                    switch (toLower _role) do {
+                        case "driver": { _man assignAsDriver _vehicle; _man moveInDriver _vehicle };
+                        case "cargo": { _man assignAsCargoIndex [_vehicle, _cargoIndex]; _man moveInCargo [_vehicle, _cargoIndex] };
+                        default { _man assignAsTurret [_vehicle, _turret]; _man moveInTurret [_vehicle, _turret] };
+                    };
+                };
+            } forEach _seats;
+        };
+
+        { _x doFollow leader _x } forEach _own;
+        // a crew that got out on its way and is back in has its old destination still, and sits there with it. Sent a
+        // little way ahead first, it works out its route again
+        private _leader = leader _group;
+        private _next = currentWaypoint _group;
+        if (_leader in _own && {_next < count waypoints _group} && {isNull objectParent _leader || {group effectiveCommander _vehicle == _group}}) then {
+            _leader doMove (_vehicle getPos [25, getDir _vehicle]);
+            [_group, _leader, _next] spawn {
+                params ["_group", "_leader", "_next"];
+                sleep 2;
+                // a new route in the meantime has its own orders
+                if (isNull _group || {!alive _leader} || {currentWaypoint _group != _next} || {_next >= count waypoints _group}) exitWith {};
+                _leader doMove (waypointPosition [_group, _next]);
+                _group setCurrentWaypoint [_group, _next];
+            };
+        };
 
     };
 
