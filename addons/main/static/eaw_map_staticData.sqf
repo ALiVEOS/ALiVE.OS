@@ -1,11 +1,11 @@
-// ALiVE 3 index v3.1, made 2026-11-11 by the ALiVE web indexer, building positions measured
+// ALiVE 3 index v3.1, made 2026-12-15 by the ALiVE web indexer, building positions measured
 private["_worldName"];
 
 _worldName = tolower(worldName);
 
-["SETTING UP MAP: eaw_map (ALiVE 3 index v3.1, 2026-11-11)"] call ALiVE_fnc_dump;
+["SETTING UP MAP: eaw_map (ALiVE 3 index v3.1, 2026-12-15)"] call ALiVE_fnc_dump;
 
-ALiVE_indexVersion = ["3.1", "2026-11-11", "web", true];
+ALiVE_indexVersion = ["3.1", "2026-12-15", "web", true];
 
 ALIVE_Indexing_Blacklist = [];
 ALIVE_militaryBuildingTypes = [];
@@ -77,7 +77,6 @@ ALiVE_mapCompositionType = "Woodland";
         "eaw_buildings_city\eaw_fueltank.p3d",
         "eaw_buildings_city\eaw_gardenbridge.p3d",
         "eaw_buildings_village\eaw_plaster_arch.p3d",
-        "eaw_buildings_village\eaw_plaster_building_1_1.p3d",
         "eaw_buildings_village\eaw_plaster_wall.p3d",
         "eaw_buildings_village\eaw_plaster_wall_damaged.p3d",
         "eaw_buildings_village\eaw_plaster_wall_damaged_left.p3d",
@@ -281,6 +280,7 @@ ALiVE_mapCompositionType = "Woodland";
         "eaw_buildings_village\eaw_hut_small.p3d",
         "eaw_buildings_village\eaw_pagodashort.p3d",
         "eaw_buildings_village\eaw_pagodatall.p3d",
+        "eaw_buildings_village\eaw_plaster_building_1_1.p3d",
         "eaw_buildings_village\eaw_plaster_building_1_2.p3d",
         "eaw_buildings_village\eaw_plaster_house_1_1.p3d",
         "eaw_buildings_village\eaw_plaster_house_1_2.p3d",
