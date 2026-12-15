@@ -637,8 +637,6 @@ switch(_operation) do {
                                 _ai setPosATL _pos;
                                 [_ai, _dir] remoteExecCall ["setDir", _ai];
                             } else {
-                                // the group has to own the vehicle, or AI of a player's group get straight back out
-                                [group _ai, _veh] remoteExecCall ["addVehicle", group _ai];
                                 _role params [["_r", "cargo"], ["_idx", -1], ["_path", []]];
                                 // A squadmate can change hands as the player connects (seen with AI slots on: the
                                 // server's at first, the player's a moment later), and a move sent during that is
@@ -647,6 +645,9 @@ switch(_operation) do {
                                     params ["_ai", "_veh", "_r", "_idx", "_path"];
                                     for "_try" from 1 to 5 do {
                                         if (isNull _ai || {!alive _ai} || {isNull _veh} || {vehicle _ai == _veh}) exitWith {};
+                                        // the group has to own the vehicle, or AI of a player's group get straight back out. Sent
+                                        // to its leader's machine: sent to the group itself, the order never arrived (#1304)
+                                        [group _ai, _veh] remoteExecCall ["addVehicle", leader group _ai];
                                         switch (_r) do {
                                             case "driver": {
                                                 [_ai, _veh] remoteExecCall ["assignAsDriver", _ai];
