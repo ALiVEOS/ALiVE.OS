@@ -191,6 +191,13 @@ switch(_operation) do {
     case "addEvent";
     case "addEvents": {
         PROFILE_SCOPE(EVENTLOGADDEVENT, "ALiVE eventLog: addEvent")
+
+        // An event raised before the event log is started (ALiVE_eventLog not made yet, or not on the server) has no
+        // log to go to. It was dropped already, after "Undefined variable in expression: _eventid" (#1308)
+        if (isNil "_logic" || {!(_logic isEqualType objNull)} || {isNil {_logic getVariable "eventCount"}}) exitWith {
+            _result = [-1, []] select (_operation == "addEvents");
+            PROFILE_SCOPE_END(EVENTLOGADDEVENT)
+        };
         PROFILE_SCOPE(EVENTLOGBOOKKEEPING, "ALiVE eventLog addEvent: bookkeeping")
 
         private _debug = _logic getvariable "debug";
