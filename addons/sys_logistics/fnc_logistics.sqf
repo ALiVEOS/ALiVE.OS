@@ -1911,6 +1911,7 @@ switch (_operation) do {
                         //than 50 m last session read as moved this session too, and the reset pass skipped its cargo,
                         //fuel and damage (#1202)
                         if ((_x distance2D (_x getVariable [QGVAR(STARTPOS), getPosATL _x])) <= 50) then {
+                            if (isDamageAllowed _x && {!(_x isKindOf "Man")}) then { _x allowDamage false; _x setVariable [QGVAR(LOADHELD), true] };
                             _x setposATL ([_args,QGVAR(POSITION)] call ALiVE_fnc_HashGet);
                             _x setVectorDirAndUp ([_args,QGVAR(VECDIRANDUP)] call ALiVE_fnc_HashGet);
                         } else {
@@ -2012,6 +2013,9 @@ switch (_operation) do {
                         TRACE_1("ALiVE SYS LOGISTICS Creating non existing object from store!",_x);
 
                         _object = _type createVehicle ([_args,QGVAR(POSITION)] call ALiVE_fnc_hashGet);
+                        //no damage while the load puts things back (#1306): let go below
+                        _object allowDamage false;
+                        _object setVariable [QGVAR(LOADHELD), true];
                         _object setvariable [QGVAR(ID),_x,true];
                         //made from a saved record, so the save gate keeps it (#1210)
                         _object setVariable [QGVAR(MADE),true];
@@ -2140,6 +2144,22 @@ switch (_operation) do {
             // for the load's times line: matching, making and setting the objects, placing them on vehicles, the ACE
             // cargo (only queued here: each vehicle's goes in on its own), and how many records and mission objects
             GVAR(STATETIMES) = [_stateT1 - _stateT0, _stateT2 - _stateT1, _stateT3 - _stateT2, diag_tickTime - _stateT3, _savedCount, count _startObjects, _sliceCount, _sliceMax];
+
+            //What the load made or moved into place took no damage until now (#1306), and is let go 30 s on, once it
+            //has all been put back and has settled. Each was set down at its saved spot one at a time, so a crate
+            //saved against a wall, a vehicle or another crate was knocked by it. That damage was saved, the next
+            //load added to it, and after enough restarts the crate was destroyed: it still looked whole, but had no
+            //Inventory action and lost its cargo. One the mission made undamageable itself stays that way
+            (_startObjects + _createdObjects) spawn {
+                sleep 30;
+                {
+                    if (!isNull _x && {_x getVariable [QGVAR(LOADHELD), false]}) then {
+                        _x setVariable [QGVAR(LOADHELD), nil];
+                        //whichever machine has it now, as a player may have picked it up
+                        [_x, true] remoteExecCall ["allowDamage", _x];
+                    };
+                } forEach _this;
+            };
 
             // Delay building destruction to start of mission or clients and dedicated server will be out of sync
             _buildings spawn {
