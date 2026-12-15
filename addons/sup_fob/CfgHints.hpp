@@ -37,6 +37,17 @@ class CfgHints
             image = "x\alive\addons\ui\logo_alive_square.paa";
             noImage = false;
         };
+        // Players taking an enemy FOB on foot (#1303)
+        class sup_fob_capture
+        {
+            displayName = "$STR_ALIVE_FOB_HINT_CAPTURE";
+            displayNameShort = "$STR_ALIVE_FOB_HINT_CAPTURE_SHORT";
+            description = "$STR_ALIVE_FOB_HINT_CAPTURE_DESC";
+            tip = "$STR_ALIVE_FOB_HINT_CAPTURE_TIP";
+            arguments[] = {};
+            image = "x\alive\addons\ui\logo_alive_square.paa";
+            noImage = false;
+        };
     };
 };
 

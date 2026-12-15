@@ -1282,6 +1282,43 @@
                 <Portuguese>Um engenheiro do seu lado a menos de 25 m de uma FOB com o quartel-general destruído para o tempo que lhe resta. Numa FOB danificada não se pode construir nada.</Portuguese>
                 <Russian>Инженер вашей стороны в пределах 25 м от FOB с уничтоженным штабом останавливает оставшееся время. На повреждённой FOB ничего нельзя строить.</Russian>
             </Key>
+            <!-- AI-translated; native-speaker review welcome -->
+            <Key ID="STR_ALIVE_FOB_HINT_CAPTURE">
+                <English>Taking an Enemy FOB</English>
+                <Chinesesimp>夺取敌方前沿基地</Chinesesimp>
+                <Chinese>奪取敵方前進基地</Chinese>
+                <Spanish>Tomar una FOB enemiga</Spanish>
+                <French>Prendre une FOB ennemie</French>
+                <Portuguese>Tomar uma FOB inimiga</Portuguese>
+                <Russian>Захват вражеской FOB</Russian>
+            </Key>
+            <Key ID="STR_ALIVE_FOB_HINT_CAPTURE_SHORT">
+                <English>Capturing a FOB on foot</English>
+                <Chinesesimp>徒步占领前沿基地</Chinesesimp>
+                <Chinese>徒步佔領前進基地</Chinese>
+                <Spanish>Capturar una FOB a pie</Spanish>
+                <French>Capturer une FOB à pied</French>
+                <Portuguese>Capturar uma FOB a pé</Portuguese>
+                <Russian>Захват FOB пешком</Russian>
+            </Key>
+            <Key ID="STR_ALIVE_FOB_HINT_CAPTURE_DESC">
+                <English>Players on foot can take an enemy FOB, as soldiers do.%1%2Go into the FOB with none of its side there. You are told how close to stay and for how long%1%2Stay until the time is up, and the FOB becomes your side's%1%2A defender who turns up inside starts the count again</English>
+                <Chinesesimp>徒步的玩家可以像士兵一样夺取敌方前沿基地。%1%2在没有对方人员的情况下进入前沿基地。系统会告诉你需要待在多近的范围内、待多久%1%2一直待到时间结束，前沿基地就归你方所有%1%2如果有守军进入范围，计时会重新开始</Chinesesimp>
+                <Chinese>徒步的玩家可以像士兵一樣奪取敵方前進基地。%1%2在沒有對方人員的情況下進入前進基地。系統會告訴你需要待在多近的範圍內、待多久%1%2一直待到時間結束，前進基地就歸你方所有%1%2如果有守軍進入範圍，計時會重新開始</Chinese>
+                <Spanish>Los jugadores a pie pueden tomar una FOB enemiga, como hacen los soldados.%1%2Entra en la FOB sin nadie de su bando allí. Se te dice a qué distancia quedarte y durante cuánto tiempo%1%2Quédate hasta que se acabe el tiempo y la FOB pasa a tu bando%1%2Un defensor que aparezca dentro reinicia la cuenta</Spanish>
+                <French>Les joueurs à pied peuvent prendre une FOB ennemie, comme les soldats.%1%2Entrez dans la FOB sans personne de son camp sur place. On vous dit à quelle distance rester et combien de temps%1%2Restez jusqu'à la fin du temps, et la FOB passe à votre camp%1%2Un défenseur qui arrive à l'intérieur relance le compte</French>
+                <Portuguese>Os jogadores a pé podem tomar uma FOB inimiga, como fazem os soldados.%1%2Entre na FOB sem ninguém do lado dela lá. É-lhe dito a que distância ficar e durante quanto tempo%1%2Fique até o tempo acabar e a FOB passa para o seu lado%1%2Um defensor que apareça lá dentro recomeça a contagem</Portuguese>
+                <Russian>Игроки пешком могут захватить вражескую FOB, как это делают солдаты.%1%2Войдите на FOB, когда там нет никого с её стороны. Вам скажут, как близко оставаться и сколько%1%2Продержитесь до конца отсчёта, и FOB перейдёт к вашей стороне%1%2Если внутри появится защитник, отсчёт начнётся заново</Russian>
+            </Key>
+            <Key ID="STR_ALIVE_FOB_HINT_CAPTURE_TIP">
+                <English>Players in a vehicle or aircraft, or unconscious, don't count. The mission can keep FOB capture to AI soldiers only.</English>
+                <Chinesesimp>乘坐车辆或飞机、或处于昏迷状态的玩家不计入。任务也可以设定只有 AI 士兵能占领前沿基地。</Chinesesimp>
+                <Chinese>乘坐車輛或飛機、或處於昏迷狀態的玩家不計入。任務也可以設定只有 AI 士兵能佔領前進基地。</Chinese>
+                <Spanish>Los jugadores en un vehículo o aeronave, o inconscientes, no cuentan. La misión puede dejar la captura de FOB solo a los soldados IA.</Spanish>
+                <French>Les joueurs dans un véhicule ou un aéronef, ou inconscients, ne comptent pas. La mission peut réserver la capture des FOB aux soldats IA.</French>
+                <Portuguese>Jogadores num veículo ou aeronave, ou inconscientes, não contam. A missão pode deixar a captura de FOB só para os soldados IA.</Portuguese>
+                <Russian>Игроки в машине или летательном аппарате, а также без сознания не считаются. Миссия может оставить захват FOB только солдатам ИИ.</Russian>
+            </Key>
         </Container>
     </Package>
 </Project>

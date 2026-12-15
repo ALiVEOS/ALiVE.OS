@@ -25,6 +25,28 @@ class CfgHints
             // optional parameter for not showing of image in context hint in mission (default false))
             noImage = false;
         };
+        // Enemy FPV and dropper drones, from a player's side (#1293, #1297)
+        class mil_ied_drones
+        {
+            displayName = "$STR_ALIVE_IED_HINT_DRONE";
+            displayNameShort = "$STR_ALIVE_IED_HINT_DRONE_SHORT";
+            description = "$STR_ALIVE_IED_HINT_DRONE_DESC";
+            tip = "$STR_ALIVE_IED_HINT_DRONE_TIP";
+            arguments[] = {};
+            image = "x\alive\addons\ui\logo_alive_square.paa";
+            noImage = false;
+        };
+        // Setting off an IED with its trigger man's phone (#1283)
+        class mil_ied_phone
+        {
+            displayName = "$STR_ALIVE_IED_HINT_PHONE";
+            displayNameShort = "$STR_ALIVE_IED_HINT_PHONE_SHORT";
+            description = "$STR_ALIVE_IED_HINT_PHONE_DESC";
+            tip = "$STR_ALIVE_IED_HINT_PHONE_TIP";
+            arguments[] = {};
+            image = "x\alive\addons\ui\logo_alive_square.paa";
+            noImage = false;
+        };
     };
 };
 

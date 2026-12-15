@@ -1301,4 +1301,77 @@
     <Portuguese>Coloque um módulo Ameaça militar de IED no editor e configure os níveis de ameaça (IED, VB-IED, homem-bomba) para semear perigo assimétrico pela AO. Opcional: ative «Unidades IA acionam IEDs» para tornar as forças controladas por IA também vulneráveis; ative o «Desafio de engenheiro» para desarme baseado em risco. O menu suspenso «Integração» detecta automaticamente mods de IED de terceiros compatíveis (ACE, EOD, etc.) e roteia a detonação pelo pipeline do mod escolhido. As Classes de Objeto podem ser deixadas nos padrões ou estendidas com nomes de classe de IED / entulho específicos do mod; a configuração «Fonte autodetect.» controla como a lista base interage com a integração escolhida. Os drones podem usar Classe do drone para todos, e Classe do drone lançador só para os lançadores.</Portuguese>
     <Russian>Разместите модуль «Военная угроза СВУ» в редакторе и настройте уровни угрозы (СВУ, VB-IED, смертник), чтобы распределить асимметричную опасность по зоне операций. Дополнительно: включите «Юниты ИИ подрывают СВУ», чтобы силы под управлением ИИ также становились уязвимыми; включите «Вызов сапёра» для обезвреживания на основе риска. Список «Интеграция» автоматически обнаруживает совместимые сторонние моды СВУ (ACE, EOD и т. п.) и направляет подрыв через конвейер выбранного мода. Классы объектов можно оставить по умолчанию или расширить classname, специфичными для мода (СВУ / хлам); параметр «Источник авто» управляет тем, как базовый список взаимодействует с выбранной интеграцией. Для всех дронов можно задать «Класс дрона», а для сбрасывателей отдельно «Класс дрона-сбрасывателя».</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_IED_HINT_DRONE">
+    <English>Enemy Drones</English>
+    <Chinesesimp>敌方无人机</Chinesesimp>
+    <Chinese>敵方無人機</Chinese>
+    <Spanish>Drones enemigos</Spanish>
+    <French>Drones ennemis</French>
+    <Portuguese>Drones inimigos</Portuguese>
+    <Russian>Вражеские дроны</Russian>
+</Key>
+<Key ID="STR_ALIVE_IED_HINT_DRONE_SHORT">
+    <English>Staying alive when drones come in</English>
+    <Chinesesimp>无人机来袭时如何保命</Chinesesimp>
+    <Chinese>無人機來襲時如何保命</Chinese>
+    <Spanish>Sobrevivir cuando llegan los drones</Spanish>
+    <French>Survivre quand les drones arrivent</French>
+    <Portuguese>Sobreviver quando os drones chegam</Portuguese>
+    <Russian>Как выжить, когда летят дроны</Russian>
+</Key>
+<Key ID="STR_ALIVE_IED_HINT_DRONE_DESC">
+    <English>When the mission turns them on, enemy groups launch FPV drones that dive onto their target, and dropper drones that drop grenades and then fly home.%1%2FPV drones fly fast and weave on the way in. When bullets pass close, they speed up and swerve%1%2Some climb out of reach and drop onto an armed vehicle from above, where its gun can't be raised to fire at them%1%2Soldiers on foot around a vehicle are the best answer to a drone coming in from above%1%2Drones leave prisoners alone, and leave a captured vehicle alone while their own side is in it</English>
+    <Chinesesimp>任务开启后，敌方小组会放出直接俯冲撞向目标的 FPV 无人机，以及投下手榴弹后返航的投弹无人机。%1%2FPV 无人机飞得很快，接近时会左右穿插。子弹从近处飞过时，它们会加速并急转%1%2有些会爬升到够不着的高度，再从上方扑向武装车辆，那里车上的武器无法抬高射击%1%2车辆周围的步兵是对付从上方来袭无人机的最好办法%1%2无人机不会攻击俘虏，己方人员在车内时也不会攻击被缴获的车辆</Chinesesimp>
+    <Chinese>任務開啟後，敵方小組會放出直接俯衝撞向目標的 FPV 無人機，以及投下手榴彈後返航的投彈無人機。%1%2FPV 無人機飛得很快，接近時會左右穿插。子彈從近處飛過時，它們會加速並急轉%1%2有些會爬升到搆不著的高度，再從上方撲向武裝車輛，那裡車上的武器無法抬高射擊%1%2車輛周圍的步兵是對付從上方來襲無人機的最好辦法%1%2無人機不會攻擊俘虜，己方人員在車內時也不會攻擊被繳獲的車輛</Chinese>
+    <Spanish>Cuando la misión los activa, los grupos enemigos lanzan drones FPV que se lanzan contra su objetivo, y drones que sueltan granadas y luego vuelven.%1%2Los drones FPV vuelan rápido y zigzaguean al acercarse. Cuando pasan balas cerca, aceleran y dan un quiebro%1%2Algunos suben fuera de alcance y caen sobre un vehículo armado desde arriba, donde su arma no puede elevarse para dispararles%1%2Los soldados a pie alrededor de un vehículo son la mejor respuesta a un dron que llega desde arriba%1%2Los drones no atacan a los prisioneros, ni a un vehículo capturado mientras haya gente de su bando dentro</Spanish>
+    <French>Quand la mission les active, les groupes ennemis lancent des drones FPV qui plongent sur leur cible, et des drones qui larguent des grenades puis rentrent.%1%2Les drones FPV volent vite et zigzaguent en approche. Quand des balles passent près d'eux, ils accélèrent et font un écart%1%2Certains montent hors de portée et plongent sur un véhicule armé par le dessus, là où son arme ne peut pas se lever pour tirer%1%2Des soldats à pied autour d'un véhicule sont la meilleure réponse à un drone qui arrive par le dessus%1%2Les drones épargnent les prisonniers, et un véhicule capturé tant que des gens de leur camp sont dedans</French>
+    <Portuguese>Quando a missão os ativa, os grupos inimigos lançam drones FPV que mergulham sobre o alvo, e drones que largam granadas e depois voltam.%1%2Os drones FPV voam depressa e ziguezagueiam na aproximação. Quando passam balas perto, aceleram e desviam-se%1%2Alguns sobem para fora de alcance e caem sobre um veículo armado por cima, onde a arma não consegue subir para disparar%1%2Soldados a pé à volta de um veículo são a melhor resposta a um drone que vem de cima%1%2Os drones deixam os prisioneiros em paz, e um veículo capturado enquanto houver gente do seu lado lá dentro</Portuguese>
+    <Russian>Если миссия их включает, вражеские группы запускают FPV-дроны, которые пикируют на цель, и дроны-сбросчики, которые сбрасывают гранаты и возвращаются.%1%2FPV-дроны летят быстро и маневрируют на подходе. Когда рядом проходят пули, они ускоряются и резко уходят в сторону%1%2Некоторые набирают высоту вне досягаемости и падают на вооружённую машину сверху, куда её оружие не может подняться%1%2Лучший ответ на дрон сверху — пехота вокруг машины%1%2Дроны не трогают пленных и захваченную машину, пока в ней свои</Russian>
+</Key>
+<Key ID="STR_ALIVE_IED_HINT_DRONE_TIP">
+    <English>The mission sets how often drones come, how they fly and how easily AI soldiers notice them.</English>
+    <Chinesesimp>任务决定无人机出现的频率、飞行方式，以及 AI 士兵发现它们的难易程度。</Chinesesimp>
+    <Chinese>任務決定無人機出現的頻率、飛行方式，以及 AI 士兵發現它們的難易程度。</Chinese>
+    <Spanish>La misión decide con qué frecuencia llegan los drones, cómo vuelan y lo fácil que es que los soldados IA los detecten.</Spanish>
+    <French>La mission décide à quelle fréquence les drones arrivent, comment ils volent et avec quelle facilité les soldats IA les repèrent.</French>
+    <Portuguese>A missão decide com que frequência os drones chegam, como voam e quão facilmente os soldados IA os detetam.</Portuguese>
+    <Russian>Миссия задаёт, как часто появляются дроны, как они летают и насколько легко их замечают солдаты ИИ.</Russian>
+</Key>
+<Key ID="STR_ALIVE_IED_HINT_PHONE">
+    <English>The Trigger Man's Phone</English>
+    <Chinesesimp>引爆者的手机</Chinesesimp>
+    <Chinese>引爆者的手機</Chinese>
+    <Spanish>El teléfono del detonador</Spanish>
+    <French>Le téléphone du déclencheur</French>
+    <Portuguese>O telemóvel do detonador</Portuguese>
+    <Russian>Телефон подрывника</Russian>
+</Key>
+<Key ID="STR_ALIVE_IED_HINT_PHONE_SHORT">
+    <English>Setting off an IED from a distance</English>
+    <Chinesesimp>远距离引爆 IED</Chinesesimp>
+    <Chinese>遠距離引爆 IED</Chinese>
+    <Spanish>Hacer estallar un IED a distancia</Spanish>
+    <French>Faire sauter un IED à distance</French>
+    <Portuguese>Fazer rebentar um IED à distância</Portuguese>
+    <Russian>Подрыв СВУ на расстоянии</Russian>
+</Key>
+<Key ID="STR_ALIVE_IED_HINT_PHONE_DESC">
+    <English>Some IEDs have a civilian trigger man watching from nearby, sometimes from inside a house. While he is free, he sets the IED off himself when anyone comes near.%1%2Kill him, knock him out or take him prisoner, then stand beside him and use %3Take his phone%4%1%2Get clear, then use the phone to set off his IED, from any distance%1%2The phone only works for his IED, and you keep it until the IED is gone or you die</English>
+    <Chinesesimp>有些 IED 旁边有平民引爆者在附近盯着，有时躲在房子里。他没被制住时，有人靠近就会亲自引爆。%1%2击毙他、打晕他或将他俘虏，然后站在他身旁使用%3拿走他的手机%4%1%2先撤到安全处，再用这部手机引爆他的 IED，距离不限%1%2这部手机只能引爆他的那枚 IED，在 IED 消失或你阵亡之前一直归你</Chinesesimp>
+    <Chinese>有些 IED 旁邊有平民引爆者在附近盯著，有時躲在房子裡。他沒被制住時，有人靠近就會親自引爆。%1%2擊斃他、打暈他或將他俘虜，然後站在他身旁使用%3拿走他的手機%4%1%2先撤到安全處，再用這支手機引爆他的 IED，距離不限%1%2這支手機只能引爆他的那枚 IED，在 IED 消失或你陣亡之前一直歸你</Chinese>
+    <Spanish>Algunos IED tienen un detonador civil vigilando cerca, a veces desde dentro de una casa. Mientras está libre, él mismo hace estallar el IED cuando alguien se acerca.%1%2Mátalo, déjalo inconsciente o tómalo prisionero, ponte a su lado y usa %3Coger su teléfono%4%1%2Aléjate y usa el teléfono para hacer estallar su IED, desde cualquier distancia%1%2El teléfono solo sirve para su IED, y lo conservas hasta que el IED desaparezca o mueras</Spanish>
+    <French>Certains IED ont un déclencheur civil qui guette à proximité, parfois depuis une maison. Tant qu'il est libre, il fait sauter l'IED lui-même quand quelqu'un approche.%1%2Tuez-le, assommez-le ou faites-le prisonnier, puis placez-vous à côté de lui et utilisez %3Prendre son téléphone%4%1%2Éloignez-vous, puis faites sauter son IED avec le téléphone, à n'importe quelle distance%1%2Le téléphone ne marche que pour son IED, et vous le gardez jusqu'à ce que l'IED disparaisse ou que vous mouriez</French>
+    <Portuguese>Alguns IED têm um detonador civil a vigiar por perto, às vezes de dentro de uma casa. Enquanto está livre, é ele que faz rebentar o IED quando alguém se aproxima.%1%2Mate-o, deixe-o inconsciente ou faça-o prisioneiro, ponha-se ao lado dele e use %3Tirar-lhe o telemóvel%4%1%2Afaste-se e use o telemóvel para fazer rebentar o IED dele, a qualquer distância%1%2O telemóvel só serve para o IED dele, e fica consigo até o IED desaparecer ou morrer</Portuguese>
+    <Russian>У некоторых СВУ поблизости дежурит мирный подрывник, иногда в доме. Пока он на свободе, он сам подрывает СВУ, когда кто-то подходит.%1%2Убейте его, оглушите или возьмите в плен, встаньте рядом и используйте %3Забрать его телефон%4%1%2Отойдите на безопасное расстояние и подорвите его СВУ телефоном, с любого расстояния%1%2Телефон работает только для его СВУ и остаётся у вас, пока СВУ не исчезнет или вы не погибнете</Russian>
+</Key>
+<Key ID="STR_ALIVE_IED_HINT_PHONE_TIP">
+    <English>A jammer near the IED blocks the phone, and a disarmed IED can't be set off.</English>
+    <Chinesesimp>IED 附近的干扰器会屏蔽手机，已拆除的 IED 无法引爆。</Chinesesimp>
+    <Chinese>IED 附近的干擾器會屏蔽手機，已拆除的 IED 無法引爆。</Chinese>
+    <Spanish>Un inhibidor cerca del IED bloquea el teléfono, y un IED desactivado no se puede hacer estallar.</Spanish>
+    <French>Un brouilleur près de l'IED bloque le téléphone, et un IED désamorcé ne peut pas sauter.</French>
+    <Portuguese>Um inibidor perto do IED bloqueia o telemóvel, e um IED desativado não pode rebentar.</Portuguese>
+    <Russian>Глушилка рядом с СВУ блокирует телефон, а обезвреженное СВУ подорвать нельзя.</Russian>
+</Key>
 </Container></Package></Project>

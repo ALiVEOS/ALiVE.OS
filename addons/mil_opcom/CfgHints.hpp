@@ -36,6 +36,28 @@ class CfgHints
             image = "x\alive\addons\ui\logo_alive_square.paa";
             noImage = false;
         };
+        // Digging and filling in trenches with the Fieldworks module (#1264)
+        class opcom_fieldworks
+        {
+            displayName = "$STR_ALIVE_FIELDWORKS_HINT";
+            displayNameShort = "$STR_ALIVE_FIELDWORKS_HINT_SHORT";
+            description = "$STR_ALIVE_FIELDWORKS_HINT_DESC";
+            tip = "$STR_ALIVE_FIELDWORKS_HINT_TIP";
+            arguments[] = {};
+            image = "x\alive\addons\ui\logo_alive_square.paa";
+            noImage = false;
+        };
+        // Finish Preparations Now and Ask for More Time (#1232)
+        class opcom_timing
+        {
+            displayName = "$STR_ALIVE_OPCOM_HINT_TIMING";
+            displayNameShort = "$STR_ALIVE_OPCOM_HINT_TIMING_SHORT";
+            description = "$STR_ALIVE_OPCOM_HINT_TIMING_DESC";
+            tip = "$STR_ALIVE_OPCOM_HINT_TIMING_TIP";
+            arguments[] = {};
+            image = "x\alive\addons\ui\logo_alive_square.paa";
+            noImage = false;
+        };
     };
 };
 

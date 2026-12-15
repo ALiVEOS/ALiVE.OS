@@ -58,6 +58,17 @@ class CfgHints
             image = "x\alive\addons\ui\logo_alive_square.paa";
             noImage = false;
         };
+        // Leader rally point options: one per squad, kept, respawn (#1235)
+        class sup_rally_leader
+        {
+            displayName = "$STR_ALIVE_RALLY_LEADER_HINT";
+            displayNameShort = "$STR_ALIVE_RALLY_LEADER_HINT_SHORT";
+            description = "$STR_ALIVE_RALLY_LEADER_HINT_DESC";
+            tip = "$STR_ALIVE_RALLY_LEADER_HINT_TIP";
+            arguments[] = {};
+            image = "x\alive\addons\ui\logo_alive_square.paa";
+            noImage = false;
+        };
     };
 };
 

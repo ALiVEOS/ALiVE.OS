@@ -2850,4 +2850,77 @@
     <Portuguese>Lado</Portuguese>
     <Russian>Сторона</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_FIELDWORKS_HINT">
+    <English>Digging Trenches</English>
+    <Chinesesimp>挖掘战壕</Chinesesimp>
+    <Chinese>挖掘戰壕</Chinese>
+    <Spanish>Cavar trincheras</Spanish>
+    <French>Creuser des tranchées</French>
+    <Portuguese>Cavar trincheiras</Portuguese>
+    <Russian>Рытьё окопов</Russian>
+</Key>
+<Key ID="STR_ALIVE_FIELDWORKS_HINT_SHORT">
+    <English>Fieldworks for players</English>
+    <Chinesesimp>玩家的野战工事</Chinesesimp>
+    <Chinese>玩家的野戰工事</Chinese>
+    <Spanish>Fortificaciones para jugadores</Spanish>
+    <French>Travaux de campagne pour les joueurs</French>
+    <Portuguese>Fortificações para jogadores</Portuguese>
+    <Russian>Полевые укрепления для игроков</Russian>
+</Key>
+<Key ID="STR_ALIVE_FIELDWORKS_HINT_DESC">
+    <English>With the %3ALiVE Fieldworks%4 module in the mission, players can dig trenches and fill them in.%1%2Use %3Dig Trench Here%4 from the ALiVE menu, from %3ALiVE Fieldworks%4 under ALiVE in the ACE self-interaction menu, or from the scroll menu%1%2An outline shows the trench 5 m ahead: green markers at the back and yellow at the front, which faces the enemy. Turn it, then use %3Dig Here%4%1%2Stay put while the bar counts down. Moving away, being hit, getting into a vehicle or pressing Esc stops the dig%1%2%3Fill In This Trench%4 removes a trench, if the mission lets you</English>
+    <Chinesesimp>任务中放置了%3ALiVE 野战工事%4模块时，玩家可以挖掘战壕，也可以把战壕填平。%1%2在 ALiVE 菜单、ACE 自我交互菜单中 ALiVE 下的%3ALiVE 野战工事%4，或滚轮菜单中使用%3在此挖掘壕沟%4%1%2前方 5 米处会显示战壕轮廓：后方为绿色标记，前方为黄色标记，前方朝向敌人。调整方向后使用%3在此挖掘%4%1%2进度条倒计时期间请保持不动。走开、被击中、上车或按 Esc 都会中断挖掘%1%2如果任务允许，%3填平这条壕沟%4可移除一条战壕</Chinesesimp>
+    <Chinese>任務中放置了%3ALiVE 野戰工事%4模組時，玩家可以挖掘戰壕，也可以把戰壕填平。%1%2在 ALiVE 選單、ACE 自我互動選單中 ALiVE 下的%3ALiVE 野戰工事%4，或滾輪選單中使用%3在此挖掘壕溝%4%1%2前方 5 公尺處會顯示戰壕輪廓：後方為綠色標記，前方為黃色標記，前方朝向敵人。調整方向後使用%3在此挖掘%4%1%2進度條倒數期間請保持不動。走開、被擊中、上車或按 Esc 都會中斷挖掘%1%2如果任務允許，%3填平這條壕溝%4可移除一條戰壕</Chinese>
+    <Spanish>Con el módulo %3ALiVE Fortificaciones%4 en la misión, los jugadores pueden cavar trincheras y rellenarlas.%1%2Usa %3Cavar trinchera aquí%4 desde el menú de ALiVE, desde %3ALiVE Fortificaciones%4 bajo ALiVE en el menú de autointeracción de ACE, o desde el menú de la rueda%1%2Un contorno muestra la trinchera 5 m por delante: marcas verdes detrás y amarillas delante, que mira al enemigo. Gírala y usa %3Cavar aquí%4%1%2No te muevas mientras la barra cuenta atrás. Alejarte, recibir un impacto, subir a un vehículo o pulsar Esc detiene la excavación%1%2%3Rellenar esta trinchera%4 quita una trinchera, si la misión te deja</Spanish>
+    <French>Avec le module %3ALiVE Travaux de campagne%4 dans la mission, les joueurs peuvent creuser des tranchées et les combler.%1%2Utilisez %3Creuser une tranchée ici%4 depuis le menu ALiVE, depuis %3ALiVE Travaux de campagne%4 sous ALiVE dans le menu d'auto-interaction ACE, ou depuis le menu de la molette%1%2Un contour montre la tranchée 5 m devant vous : repères verts à l'arrière et jaunes à l'avant, qui fait face à l'ennemi. Tournez-la, puis utilisez %3Creuser ici%4%1%2Restez sur place pendant que la barre se vide. S'éloigner, être touché, monter dans un véhicule ou appuyer sur Échap arrête le creusement%1%2%3Reboucher cette tranchée%4 retire une tranchée, si la mission le permet</French>
+    <Portuguese>Com o módulo %3ALiVE Fortificações%4 na missão, os jogadores podem cavar trincheiras e tapá-las.%1%2Use %3Cavar trincheira aqui%4 no menu do ALiVE, em %3ALiVE Fortificações%4 sob ALiVE no menu de autointeração do ACE, ou no menu da roda%1%2Um contorno mostra a trincheira 5 m à frente: marcas verdes atrás e amarelas à frente, que fica virada para o inimigo. Rode-a e use %3Cavar aqui%4%1%2Fique parado enquanto a barra desce. Afastar-se, ser atingido, entrar num veículo ou carregar em Esc para a escavação%1%2%3Tapar esta trincheira%4 remove uma trincheira, se a missão deixar</Portuguese>
+    <Russian>Если в миссии есть модуль %3ALiVE Полевые укрепления%4, игроки могут рыть окопы и закапывать их.%1%2Используйте %3Выкопать окоп здесь%4 в меню ALiVE, в %3ALiVE Полевые укрепления%4 под ALiVE в меню самовзаимодействия ACE или в меню колеса%1%2Контур показывает окоп в 5 м впереди: зелёные метки сзади и жёлтые спереди, обращённые к врагу. Поверните его и используйте %3Копать здесь%4%1%2Не двигайтесь, пока идёт полоса. Отход, ранение, посадка в машину или Esc прерывают работу%1%2%3Засыпать этот окоп%4 убирает окоп, если миссия разрешает</Russian>
+</Key>
+<Key ID="STR_ALIVE_FIELDWORKS_HINT_TIP">
+    <English>The mission decides who may dig, how many trenches each player and side may have, and what tools are needed. If a dig is refused, you are told why.</English>
+    <Chinesesimp>任务决定谁可以挖掘、每名玩家和每个阵营可拥有多少条战壕，以及需要什么工具。挖掘被拒绝时会告诉你原因。</Chinesesimp>
+    <Chinese>任務決定誰可以挖掘、每名玩家和每個陣營可擁有多少條戰壕，以及需要什麼工具。挖掘被拒絕時會告訴你原因。</Chinese>
+    <Spanish>La misión decide quién puede cavar, cuántas trincheras puede tener cada jugador y cada bando, y qué herramientas hacen falta. Si se rechaza una excavación, se te dice por qué.</Spanish>
+    <French>La mission décide qui peut creuser, combien de tranchées chaque joueur et chaque camp peut avoir, et quels outils il faut. Si un creusement est refusé, on vous dit pourquoi.</French>
+    <Portuguese>A missão decide quem pode cavar, quantas trincheiras cada jogador e cada lado pode ter e que ferramentas são precisas. Se uma escavação for recusada, é-lhe dito porquê.</Portuguese>
+    <Russian>Миссия решает, кто может копать, сколько окопов может быть у каждого игрока и стороны и какие нужны инструменты. Если копать нельзя, вам скажут почему.</Russian>
+</Key>
+<Key ID="STR_ALIVE_OPCOM_HINT_TIMING">
+    <English>Calling the Timing</English>
+    <Chinesesimp>掌握进攻时机</Chinesesimp>
+    <Chinese>掌握進攻時機</Chinese>
+    <Spanish>Decidir el momento</Spanish>
+    <French>Choisir le moment</French>
+    <Portuguese>Decidir o momento</Portuguese>
+    <Russian>Выбор момента</Russian>
+</Key>
+<Key ID="STR_ALIVE_OPCOM_HINT_TIMING_SHORT">
+    <English>Finishing preparations early or asking for more time</English>
+    <Chinesesimp>提前结束准备或申请更多时间</Chinesesimp>
+    <Chinese>提前結束準備或申請更多時間</Chinese>
+    <Spanish>Terminar antes los preparativos o pedir más tiempo</Spanish>
+    <French>Finir les préparatifs plus tôt ou demander plus de temps</French>
+    <Portuguese>Terminar os preparativos mais cedo ou pedir mais tempo</Portuguese>
+    <Russian>Досрочно закончить подготовку или попросить ещё времени</Russian>
+</Key>
+<Key ID="STR_ALIVE_OPCOM_HINT_TIMING_DESC">
+    <English>When the AI Commander holds an attack while players carry out preparation tasks, the mission can let players call the timing. Both choices are in the %3OPCOM Orders%4 menu, on the tablet and in the ACE menu, while their side has preparations under way.%1%2%3Finish Preparations Now%4 sends the assault in at once and cancels any preparation task still open%1%2%3Ask for More Time%4 moves the deadline on, 10 minutes by default, up to twice for each objective. HQ confirms it on the radio</English>
+    <Chinesesimp>当 AI 指挥官暂缓进攻、等待玩家完成准备任务时，任务可以让玩家决定时机。己方准备进行中时，两个选项都在平板和 ACE 菜单的%3OPCOM Orders%4菜单中。%1%2%3Finish Preparations Now%4会立刻发起进攻，并取消仍未完成的准备任务%1%2%3Ask for More Time%4会把期限延后，默认 10 分钟，每个目标最多两次。总部会通过无线电确认</Chinesesimp>
+    <Chinese>當 AI 指揮官暫緩進攻、等待玩家完成準備任務時，任務可以讓玩家決定時機。己方準備進行中時，兩個選項都在平板和 ACE 選單的%3OPCOM Orders%4選單中。%1%2%3Finish Preparations Now%4會立刻發起進攻，並取消仍未完成的準備任務%1%2%3Ask for More Time%4會把期限延後，預設 10 分鐘，每個目標最多兩次。總部會透過無線電確認</Chinese>
+    <Spanish>Cuando el comandante IA retiene un ataque mientras los jugadores hacen tareas de preparación, la misión puede dejar que los jugadores decidan el momento. Las dos opciones están en el menú %3OPCOM Orders%4, en la tableta y en el menú de ACE, mientras su bando tiene preparativos en marcha.%1%2%3Finish Preparations Now%4 lanza el asalto en el acto y cancela las tareas de preparación aún abiertas%1%2%3Ask for More Time%4 retrasa el plazo, 10 minutos por defecto, hasta dos veces por objetivo. El cuartel general lo confirma por radio</Spanish>
+    <French>Quand le commandant IA retient une attaque pendant que les joueurs font des tâches de préparation, la mission peut laisser les joueurs choisir le moment. Les deux choix sont dans le menu %3OPCOM Orders%4, sur la tablette et dans le menu ACE, tant que leur camp a des préparatifs en cours.%1%2%3Finish Preparations Now%4 lance l'assaut tout de suite et annule les tâches de préparation encore ouvertes%1%2%3Ask for More Time%4 repousse l'échéance, de 10 minutes par défaut, jusqu'à deux fois par objectif. Le QG le confirme à la radio</French>
+    <Portuguese>Quando o comandante IA segura um ataque enquanto os jogadores fazem tarefas de preparação, a missão pode deixar os jogadores decidir o momento. As duas opções estão no menu %3OPCOM Orders%4, no tablet e no menu do ACE, enquanto o lado deles tem preparativos em curso.%1%2%3Finish Preparations Now%4 lança o assalto de imediato e cancela as tarefas de preparação ainda abertas%1%2%3Ask for More Time%4 adia o prazo, 10 minutos por predefinição, até duas vezes por objetivo. O QG confirma pelo rádio</Portuguese>
+    <Russian>Когда командир ИИ придерживает атаку, пока игроки выполняют подготовительные задачи, миссия может дать игрокам выбрать момент. Оба варианта есть в меню %3OPCOM Orders%4 на планшете и в меню ACE, пока у их стороны идёт подготовка.%1%2%3Finish Preparations Now%4 сразу отправляет штурм и отменяет ещё открытые подготовительные задачи%1%2%3Ask for More Time%4 отодвигает срок, по умолчанию на 10 минут, до двух раз на каждую цель. Штаб подтверждает по радио</Russian>
+</Key>
+<Key ID="STR_ALIVE_OPCOM_HINT_TIMING_TIP">
+    <English>A preparation task cancelled from the tablet is set aside, so HQ reports the preparations as over, not failed.</English>
+    <Chinesesimp>从平板取消的准备任务会被搁置，因此总部会报告准备结束，而不是失败。</Chinesesimp>
+    <Chinese>從平板取消的準備任務會被擱置，因此總部會回報準備結束，而不是失敗。</Chinese>
+    <Spanish>Una tarea de preparación cancelada desde la tableta se deja aparte, así que el cuartel general da los preparativos por terminados, no por fallidos.</Spanish>
+    <French>Une tâche de préparation annulée depuis la tablette est mise de côté : le QG annonce les préparatifs terminés, pas échoués.</French>
+    <Portuguese>Uma tarefa de preparação cancelada no tablet é posta de lado, por isso o QG dá os preparativos como terminados, não falhados.</Portuguese>
+    <Russian>Подготовительная задача, отменённая с планшета, откладывается, и штаб сообщает, что подготовка окончена, а не провалена.</Russian>
+</Key>
 </Container></Package></Project>

@@ -1105,4 +1105,41 @@
     <Portuguese>Saia primeiro do veículo. Não pode viajar inconsciente nem capturado.</Portuguese>
     <Russian>Сначала выйдите из машины. Нельзя перемещаться без сознания или в плену.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_RALLY_LEADER_HINT">
+    <English>Squad Rally Points</English>
+    <Chinesesimp>小队集结点</Chinesesimp>
+    <Chinese>小隊集結點</Chinese>
+    <Spanish>Puntos de reunión de escuadra</Spanish>
+    <French>Points de ralliement de groupe</French>
+    <Portuguese>Pontos de reunião do grupo</Portuguese>
+    <Russian>Точки сбора отряда</Russian>
+</Key>
+<Key ID="STR_ALIVE_RALLY_LEADER_HINT_SHORT">
+    <English>A squad leader's own rally point</English>
+    <Chinesesimp>小队长自己的集结点</Chinesesimp>
+    <Chinese>小隊長自己的集結點</Chinese>
+    <Spanish>El punto de reunión propio del líder</Spanish>
+    <French>Le point de ralliement du chef de groupe</French>
+    <Portuguese>O ponto de reunião do líder</Portuguese>
+    <Russian>Собственная точка сбора командира</Russian>
+</Key>
+<Key ID="STR_ALIVE_RALLY_LEADER_HINT_DESC">
+    <English>When the mission turns on Leader Rally Points, a squad leader can use %3Deploy rally point%4 to put down the squad's own point. The mission can also change how these points work:%1%2One per squad: pick the old point up before putting down another%1%2Kept after the squad is killed, instead of going with them%1%2Used as a respawn point for the side while the point is down</English>
+    <Chinesesimp>任务开启小队长集结点后，小队长可以使用%3Deploy rally point%4放下小队自己的集结点。任务还可以改变这些集结点的规则：%1%2每个小队一个：放下新集结点前要先收起旧的%1%2小队全灭后集结点仍会保留，不会随之消失%1%2集结点放下期间可作为己方的重生点</Chinesesimp>
+    <Chinese>任務開啟小隊長集結點後，小隊長可以使用%3Deploy rally point%4放下小隊自己的集結點。任務還可以改變這些集結點的規則：%1%2每個小隊一個：放下新集結點前要先收起舊的%1%2小隊全滅後集結點仍會保留，不會隨之消失%1%2集結點放下期間可作為己方的重生點</Chinese>
+    <Spanish>Cuando la misión activa los puntos de reunión del líder, un líder de escuadra puede usar %3Deploy rally point%4 para poner el punto propio de la escuadra. La misión también puede cambiar cómo funcionan:%1%2Uno por escuadra: recoge el antiguo antes de poner otro%1%2Se mantiene cuando muere la escuadra, en vez de desaparecer con ella%1%2Sirve de punto de reaparición del bando mientras está puesto</Spanish>
+    <French>Quand la mission active les points de ralliement de chef, un chef de groupe peut utiliser %3Deploy rally point%4 pour poser le point du groupe. La mission peut aussi changer leur fonctionnement :%1%2Un par groupe : ramassez l'ancien avant d'en poser un autre%1%2Gardé après la mort du groupe, au lieu de disparaître avec lui%1%2Point de réapparition pour le camp tant qu'il est posé</French>
+    <Portuguese>Quando a missão ativa os pontos de reunião do líder, um líder de grupo pode usar %3Deploy rally point%4 para pôr o ponto do grupo. A missão também pode mudar o funcionamento:%1%2Um por grupo: recolha o antigo antes de pôr outro%1%2Mantém-se depois de o grupo morrer, em vez de desaparecer com ele%1%2Serve de ponto de renascimento do lado enquanto estiver colocado</Portuguese>
+    <Russian>Если миссия включает точки сбора командиров, командир отряда может использовать %3Deploy rally point%4, чтобы поставить точку своего отряда. Миссия может также изменить их работу:%1%2Одна на отряд: сначала заберите старую, потом ставьте новую%1%2Остаётся после гибели отряда, а не исчезает вместе с ним%1%2Служит точкой возрождения стороны, пока она стоит</Russian>
+</Key>
+<Key ID="STR_ALIVE_RALLY_LEADER_HINT_TIP">
+    <English>Use %3Pick up rally point%4 to take your point back.</English>
+    <Chinesesimp>使用%3Pick up rally point%4可收回你的集结点。</Chinesesimp>
+    <Chinese>使用%3Pick up rally point%4可收回你的集結點。</Chinese>
+    <Spanish>Usa %3Pick up rally point%4 para recuperar tu punto.</Spanish>
+    <French>Utilisez %3Pick up rally point%4 pour reprendre votre point.</French>
+    <Portuguese>Use %3Pick up rally point%4 para retirar o seu ponto.</Portuguese>
+    <Russian>Используйте %3Pick up rally point%4, чтобы забрать свою точку.</Russian>
+</Key>
 </Container></Package></Project>
