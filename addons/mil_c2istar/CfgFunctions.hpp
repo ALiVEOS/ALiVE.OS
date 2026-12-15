@@ -1,6 +1,10 @@
 class CfgFunctions {
     class PREFIX {
         class COMPONENT {
+            class frontMapReceive {
+                file = "\x\alive\addons\mil_c2istar\fnc_frontMapReceive.sqf";
+                ALIVE_RECOMPILE;
+            };
             class C2ISTAR {
                 description = "The main class";
                 file = "\x\alive\addons\mil_c2istar\fnc_C2ISTAR.sqf";

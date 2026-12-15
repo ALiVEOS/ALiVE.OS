@@ -1068,7 +1068,7 @@ switch (_operation) do {
 
                 // Dig Along the Front (Frontline)
                 if (_go && {_type == "frontline"} && {[_handler, "frontTrenches", false] call ALiVE_fnc_HashGet}) then {
-                    private _row = ((missionNamespace getVariable ["ALiVE_frontLines", []]) select { (_x select 0) == _id }) param [0, []];
+                    private _row = ((missionNamespace getVariable ["ALiVE_frontLiveRows", []]) select { (_x select 0) == _id }) param [0, []];
                     private _heldPos = (_objectives select { ([_x, "opcom_state", ""] call ALiVE_fnc_HashGet) in _heldStates }) apply { [_x, "center", [0,0,0]] call ALiVE_fnc_HashGet };
                     if (_row isNotEqualTo [] && {_heldPos isNotEqualTo []}) then {
                         private _home = [0, 0, 0];
@@ -3601,12 +3601,12 @@ switch (_operation) do {
     // Groups count only in clusters (Cluster Radius) of at least Smallest Force to Bend the Front men, tanks and
     // armoured cars weighed by Armour Weight; a cluster's force grows with its men and reaches Group Reach.
     // Worked out again when an objective changes hands or an attack starts, otherwise at most once per Front Update
-    // Interval. Published as ALiVE_frontTerritory, [serverTime, cell size, [[row, first column, last column, side],
+    // Interval. Territory in ALiVE_frontMapPublished is [serverTime, cell size, [[row, first column, last column, side],
     // ...] runs of squares wholly one side's, [[side, [x,y] from, [x,y] to], ...] attacks under way, [[side, [x1,y1,
     // x2,y2, x3,y3, ...]], ...] triangles shading the squares the front cuts through]. x and y of 0 are the world's
     // south-west corner; the squares lie between cell centres, so a run covers x from (first column + 0.5) * cell to
     // (last column + 1.5) * cell and y from (row + 0.5) * cell to (row + 1.5) * cell. A side is "WEST", "EAST" or
-    // "GUER", as in ALiVE_frontLines; the sea gets no shading. Republished only when something in it changed. Returns a
+    // "GUER", as in the commander rows. The sea gets no shading. Returns a
     // hashmap side -> its front lines [[[x,y], ...], ...]
     case "updateFront": {
         if (!isServer || {isNil "ALiVE_frontWorker"} || {isNil "_thisScript"} || {!(_thisScript isEqualTo ALiVE_frontWorker)}) exitWith {};
@@ -3621,13 +3621,21 @@ switch (_operation) do {
         // independently of the ownership runs.
         private _publishFrontSnapshot = {
             params ["_territoryCellSizeM", "_territoryRuns", "_territoryArrows", "_territoryTriangles", "_opposingSidesByLine"];
-            private _previousTerritory = missionNamespace getVariable ["ALiVE_frontTerritory", []];
+            private _previousTerritory = missionNamespace getVariable ["ALiVE_frontLiveTerritory", []];
             private _territoryChanged = (_previousTerritory param [1, 0]) != _territoryCellSizeM || {(_previousTerritory param [2, []]) isNotEqualTo _territoryRuns} || {(_previousTerritory param [3, []]) isNotEqualTo _territoryArrows} || {(_previousTerritory param [4, []]) isNotEqualTo _territoryTriangles};
             private _previousSnapshot = missionNamespace getVariable ["ALiVE_frontSnapshot", [0]];
             if (_territoryChanged || {_result isNotEqualTo (_previousSnapshot param [1, createHashMap])} || {_opposingSidesByLine isNotEqualTo (_previousSnapshot param [2, createHashMap])} || {_scopeByCommander isNotEqualTo (_previousSnapshot param [3, createHashMap])}) then {
-                missionNamespace setVariable ["ALiVE_frontSnapshot", [(_previousSnapshot select 0) + 1, _result, _opposingSidesByLine, _scopeByCommander]];
-                if (_territoryChanged) then {
-                    missionNamespace setVariable ["ALiVE_frontTerritory", [round serverTime, _territoryCellSizeM, _territoryRuns, _territoryArrows, _territoryTriangles], true];
+                private _revision = (_previousSnapshot select 0) + 1;
+                private _requiredCommanders = (keys _scopeByCommander) select {
+                    private _side = (_scopeByCommander get _x) select 0;
+                    (_result getOrDefault [_side, []]) isNotEqualTo []
+                };
+                isNil {
+                    if (_territoryChanged) then {
+                        missionNamespace setVariable ["ALiVE_frontLiveTerritory", [round serverTime, _territoryCellSizeM, _territoryRuns, _territoryArrows, _territoryTriangles]];
+                    };
+                    missionNamespace setVariable ["ALiVE_frontSnapshot", [_revision, _result, _opposingSidesByLine, _scopeByCommander]];
+                    [[], "frontMap", ["begin", _revision, _requiredCommanders]] call ALiVE_fnc_OPCOM;
                 };
             };
         };
@@ -4759,7 +4767,7 @@ switch (_operation) do {
                         _l = _m; _la = _ma;
                     };
                     _lines pushBack (_l apply { [round (_x select 0), round (_x select 1)] });
-                    // sent in runs, [first point, side] only where the side changes (ALiVE_frontLines is broadcast)
+                    // sent in runs, [first point, side] only where the side changes
                     private _runsA = []; private _lastA = -1;
                     { if (_lastA isEqualType -1 || {_x != _lastA}) then { _runsA pushBack [_forEachIndex, _x]; _lastA = _x } } forEach _la;
                     _acrLines pushBack _runsA;
@@ -4806,9 +4814,103 @@ switch (_operation) do {
         };
     };
 
+    // Server only, entered unscheduled. OPCOM keeps reading the current simulation data.
+    // The map gets one immutable pair only after every required row has read this revision.
+    case "frontMap": {
+        if (!isServer || {isRemoteExecuted && {remoteExecutedOwner != 2}}) exitWith {};
+        _args params ["_event", "_revision", "_value"];
+        private _published = localNamespace getVariable ["ALiVE_frontMapPublished", [0, 0, [], []]];
+        private _scheduledFor = missionNamespace getVariable ["ALiVE_frontMapDue", -1];
+        private _assembly = missionNamespace getVariable ["ALiVE_frontMapAssembly", []];
+        private _ready = missionNamespace getVariable ["ALiVE_frontMapReady", []];
+
+        if (_event == "wake" && {_scheduledFor != _value}) exitWith {};
+        if (_event == "begin") then {
+            // Keep the previous complete pair eligible while the next readers catch up.
+            _assembly = [_revision, _value, +_value];
+            ALiVE_frontMapAssembly = _assembly;
+        };
+        if (_event == "row") then {
+            if ((_assembly param [0, -1]) == _revision) then {
+                private _waiting = _assembly select 2;
+                private _index = _waiting find _value;
+                if (_index >= 0) then { _waiting deleteAt _index } else { _assembly = [] };
+            } else { _assembly = [] };
+        };
+        if (_event in ["begin", "row"]) then {
+            if (_assembly isNotEqualTo [] && {(_assembly select 2) isEqualTo []}) then {
+                private _required = _assembly select 1;
+                // Both producers replace records rather than mutating published arrays.
+                private _rows = (missionNamespace getVariable ["ALiVE_frontLiveRows", []]) select { (_x select 0) in _required };
+                _ready = [_revision, ALiVE_frontLiveTerritory, _rows];
+                ALiVE_frontMapReady = _ready;
+                ALiVE_frontMapAssembly = [];
+            } else { _ready = [] };
+        };
+        if (_event == "remove") then {
+            // The dirty refresh will replace the territory. Never resurrect a removed row from a timer.
+            if (_assembly isNotEqualTo [] && {_value in (_assembly select 1)}) then { ALiVE_frontMapAssembly = [] };
+            if (_ready isEqualTo []) then { _ready = _published select [1] };
+            private _remaining = (_ready select 2) select { (_x select 0) != _value };
+            if (count _remaining != count (_ready select 2)) then {
+                _ready = [_ready select 0, _ready select 1, _remaining];
+                ALiVE_frontMapReady = _ready;
+            } else { _ready = [] };
+        };
+        if (_ready isEqualTo []) exitWith {};
+        private _now = diag_tickTime;
+        private _deadline = (missionNamespace getVariable ["ALiVE_frontMapLastSent", -15]) + 15;
+        if (_now < _deadline) exitWith {
+            if (_scheduledFor < 0) then {
+                ALiVE_frontMapDue = _deadline;
+                [_deadline] spawn {
+                    params ["_deadline"];
+                    while {diag_tickTime < _deadline} do { uiSleep ((_deadline - diag_tickTime) max 0.001) };
+                    isNil { [[], "frontMap", ["wake", 0, _deadline]] call ALiVE_fnc_OPCOM };
+                };
+            };
+        };
+        ALiVE_frontMapDue = -1;
+        ALiVE_frontMapReady = [];
+        _ready params ["_sourceRevision", "_territory", "_rows"];
+        private _oldTerritory = _published select 2;
+        private _oldRows = _published select 3;
+        // Rounded server times are metadata, never a version or a reason to send a heartbeat.
+        private _territoryChanged = _oldTerritory isEqualTo [] || {(_territory select [1]) isNotEqualTo (_oldTerritory select [1])};
+        private _rowsChanged = count _rows != count _oldRows;
+        if (!_rowsChanged) then {
+            {
+                private _old = _oldRows select _forEachIndex;
+                if ((_x select [0, 4]) isNotEqualTo (_old select [0, 4]) || {(_x select [5]) isNotEqualTo (_old select [5])}) exitWith { _rowsChanged = true };
+            } forEach _rows;
+        };
+        if (!_territoryChanged && {!_rowsChanged}) exitWith {};
+
+        ALiVE_frontMapLastSent = _now;
+        // Keep the full pair private. A persistent capability flag wakes both current and
+        // joining clients. Only targeted recovery sends the full pair across the network.
+        private _packet = [(_published select 0) + 1, _sourceRevision, _territory, _rows];
+        localNamespace setVariable ["ALiVE_frontMapPublished", _packet];
+        ALiVE_frontMapPublished = _packet;
+        if ((_published select 0) == 0) then {
+            missionNamespace setVariable ["ALiVE_frontMapProtocol", 1, true];
+        } else {
+            if (isMultiplayer) then {
+                private _delta = [_published, _packet] call ALiVE_fnc_frontMapDelta;
+                _delta remoteExecCall ["ALiVE_fnc_frontMapReceive", -2];
+            };
+        };
+        private _mirror = missionNamespace getVariable ["ALiVE_frontMapLegacyClients", false];
+        missionNamespace setVariable ["ALiVE_frontTerritory", _territory, _mirror && {_territoryChanged}];
+        missionNamespace setVariable ["ALiVE_frontLines", _rows, _mirror && {_rowsChanged}];
+        // Hosts receive no public-variable event for their own transmission.
+        if (hasInterface && {!isNil "ALiVE_c2istar_fnc_drawFront"}) then { call ALiVE_c2istar_fnc_drawFront };
+    };
+
+
     // Frontline: the front line itself, for the map and the trenches: the edge of the ground this commander's side
-    // holds (frontTerritory). Published as ALiVE_frontLines, [[opcomID, side, [[[x,y], ...], ...] lines,
-    // frontObjectiveIDs, serverTime, previous lines], ...], one row per Frontline commander; the previous lines are the
+    // holds (frontTerritory). Rows in ALiVE_frontMapPublished are [[opcomID, side, [[[x,y], ...], ...] lines,
+    // frontObjectiveIDs, serverTime, previous lines, opposing side cues], ...]. The previous lines are the
     // ones before the last change, drawn faint. A commander that is not Frontline (or holds nothing) has its row taken
     // out. Returns its lines
     case "frontLine": {
@@ -4840,23 +4942,24 @@ switch (_operation) do {
         // replace just our row, preserving the other commander's update and line history.
         isNil {
             if (_completedRevision == ((missionNamespace getVariable ["ALiVE_frontSnapshot", [0]]) select 0)) then {
-                private _publishedRows = (missionNamespace getVariable ["ALiVE_frontLines", []]) select [0];
-                private _commanderRowIndex = _publishedRows findIf { (_x select 0) == _commanderID };
-                private _previousRow = if (_commanderRowIndex < 0) then { [] } else { _publishedRows select _commanderRowIndex };
+                private _liveRows = (missionNamespace getVariable ["ALiVE_frontLiveRows", []]) select [0];
+                private _commanderRowIndex = _liveRows findIf { (_x select 0) == _commanderID };
+                private _previousRow = if (_commanderRowIndex < 0) then { [] } else { _liveRows select _commanderRowIndex };
                 if (_commanderLines isEqualTo []) then {
                     if (_commanderRowIndex >= 0) then {
-                        _publishedRows deleteAt _commanderRowIndex;
-                        missionNamespace setVariable ["ALiVE_frontLines", _publishedRows, true];
+                        _liveRows deleteAt _commanderRowIndex;
+                        missionNamespace setVariable ["ALiVE_frontLiveRows", _liveRows];
                     };
                 } else {
                     private _linesChanged = (_previousRow param [2, []]) isNotEqualTo _commanderLines;
                     if (_linesChanged || {(_previousRow select 1) != _commanderSide} || {(_previousRow select 3) isNotEqualTo _frontObjectiveIDs} || {(_previousRow param [6, []]) isNotEqualTo _opposingSideCues}) then {
                         private _historyLines = if (_linesChanged) then { _previousRow param [2, []] } else { _previousRow param [5, []] };
                         if ((_previousRow param [1, ""]) != _commanderSide) then { _historyLines = [] };
-                        _publishedRows set [[_commanderRowIndex, count _publishedRows] select (_commanderRowIndex < 0), [_commanderID, _commanderSide, _commanderLines, _frontObjectiveIDs, round serverTime, _historyLines, _opposingSideCues]];
-                        missionNamespace setVariable ["ALiVE_frontLines", _publishedRows, true];
+                        _liveRows set [[_commanderRowIndex, count _liveRows] select (_commanderRowIndex < 0), [_commanderID, _commanderSide, _commanderLines, _frontObjectiveIDs, round serverTime, _historyLines, _opposingSideCues]];
+                        missionNamespace setVariable ["ALiVE_frontLiveRows", _liveRows];
                     };
                 };
+                [[], "frontMap", ["row", _completedRevision, _commanderID]] call ALiVE_fnc_OPCOM;
             };
         };
         if (_commanderLines isNotEqualTo [] && {[_logic, "debug", false] call ALiVE_fnc_HashGet}) then {
@@ -11357,11 +11460,12 @@ switch (_operation) do {
         ALiVE_frontDirty = true;
         private _removedCommanderID = [_logic, "opcomID", ""] call ALiVE_fnc_HashGet;
         isNil {
-            private _publishedRows = missionNamespace getVariable ["ALiVE_frontLines", []];
-            private _remainingRows = _publishedRows select { (_x select 0) != _removedCommanderID };
-            if (count _remainingRows < count _publishedRows) then {
-                missionNamespace setVariable ["ALiVE_frontLines", _remainingRows, true];
+            private _liveRows = missionNamespace getVariable ["ALiVE_frontLiveRows", []];
+            private _remainingRows = _liveRows select { (_x select 0) != _removedCommanderID };
+            if (count _remainingRows < count _liveRows) then {
+                missionNamespace setVariable ["ALiVE_frontLiveRows", _remainingRows];
             };
+            [[], "frontMap", ["remove", 0, _removedCommanderID]] call ALiVE_fnc_OPCOM;
         };
         // what each commander fights, published for players' tablets: on a dedicated server OPCOM_instances is the
         // server's alone, so C2ISTAR's enemy faction filter found nothing there and listed every faction (NeisAEL on
