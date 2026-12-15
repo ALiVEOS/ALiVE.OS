@@ -331,7 +331,7 @@ if(isServer) then {
     private _pathfindingDrawGrid  = (_logic getVariable ["pathfindingDrawGrid",  "false"]) == "true";
     private _pathfindingDrawPaths = (_logic getVariable ["pathfindingDrawPaths", "false"]) == "true";
     private _routeMemory = _logic getVariable ["routeMemory", "off"];
-    private _rightOverturned = toLower format ["%1", _logic getVariable ["rightOverturned", "off"]];
+    private _rightOverturned = toLower format ["%1", _logic getVariable ["rightOverturned", "crew"]];
     if !(_rightOverturned in ["unseen", "crew"]) then { _rightOverturned = "off" };
     // Sea-transport mode: Auto / Always / Never. Legacy missions stored the old
     // Yes/No combo as "true"/"false" - map those to always/never.

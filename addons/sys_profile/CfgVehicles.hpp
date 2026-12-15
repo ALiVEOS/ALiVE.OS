@@ -53,12 +53,12 @@ class CfgVehicles {
                             displayName = "$STR_ALIVE_PROFILE_SYSTEM_RIGHTOVERTURNED";
                             tooltip = "$STR_ALIVE_PROFILE_SYSTEM_RIGHTOVERTURNED_COMMENT";
                             typeName = "STRING";
-                            defaultValue = """off""";
+                            defaultValue = """crew""";
                             class Values
                             {
-                                class Off    { name = "$STR_ALIVE_PROFILE_SYSTEM_RIGHTOVERTURNED_OFF"; value = "off"; default = 1; };
+                                class Off    { name = "$STR_ALIVE_PROFILE_SYSTEM_RIGHTOVERTURNED_OFF"; value = "off"; };
                                 class Unseen { name = "$STR_ALIVE_PROFILE_SYSTEM_RIGHTOVERTURNED_UNSEEN"; value = "unseen"; };
-                                class Crew   { name = "$STR_ALIVE_PROFILE_SYSTEM_RIGHTOVERTURNED_CREW"; value = "crew"; };
+                                class Crew   { name = "$STR_ALIVE_PROFILE_SYSTEM_RIGHTOVERTURNED_CREW"; value = "crew"; default = 1; };
                             };
                     };
 

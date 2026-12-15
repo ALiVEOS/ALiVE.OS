@@ -592,7 +592,7 @@ switch(_operation) do {
             if(typeName _args == "STRING") then {
                 [_logic,"rightOverturned",_args] call ALIVE_fnc_hashSet;
             };
-            _result = [_logic,"rightOverturned","off"] call ALIVE_fnc_hashGet;
+            _result = [_logic,"rightOverturned","crew"] call ALIVE_fnc_hashGet;
     };
     case "vehicleSpawnSettleSeconds": {
             if(typeName _args == "SCALAR") then {
