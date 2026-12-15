@@ -13,9 +13,9 @@ The one server loop the FOBs run on, every 30 seconds. Each pass, for each FOB:
 - notes which enemy sides have found it (Contact targeting), so their commanders get it as an
   objective, and at tier 2 or 3 reports the enemy groups it can see to its own side's
   intelligence;
-- starts taking it for the enemy when enemy soldiers, and none of its own side, are inside the
-  Capture Radius, and hands it over when the Capture Time runs out; any defender in the radius
-  stops the count;
+- starts taking it for the enemy when enemy soldiers (and players on foot, with Players Can
+  Capture FOBs), and none of its own side, are inside the Capture Radius, and hands it over when
+  the Capture Time runs out; any defender in the radius stops the count;
 - asks the side's Military Logistics for a supply truck when it runs below the Resupply
   Threshold, at most every 10 minutes;
 - keeps a garrison at a tier 2 or 3 FOB, paying for a new one when the last is gone, and puts a
@@ -48,11 +48,12 @@ private _timers = ["captureRemaining", "alertCooldown", "resupplyCooldown"];
 private _logic = missionNamespace getVariable ["ALiVE_sup_fob", objNull];
 private _set = { [_logic, "attribute", [_this]] call ALiVE_fnc_FOB };
 
-// Who is near a FOB: [enemy soldiers in the capture radius, by side; any of its own side in the
-// capture radius; anyone hostile, players too, in the alert radius; an engineer of its side
-// within 25 m]. Virtual groups are counted where the Virtual AI System has them; spawned
-// soldiers by what's on the ground, so a spawned group isn't counted twice. Enemy players
-// don't take a FOB (they still raise the alert); its own players defend it.
+// Who is near a FOB: [enemies who can take it in the capture radius, by side; any of its own side
+// in the capture radius; anyone hostile in the alert radius; an engineer of its side within 25 m;
+// the enemy sides that have found it; the players among those taking it]. Virtual groups are
+// counted where the Virtual AI System has them; spawned soldiers by what's on the ground, so a
+// spawned group isn't counted twice. An enemy player on foot counts as a soldier does, unless Players Can Capture FOBs is No (#1303): then they
+// only raise the alert. Its own players defend it.
 private _presence = {
     params ["_entry"];
     private _pos = [_entry, "pos", [0,0,0]] call ALIVE_fnc_hashGet;
@@ -64,6 +65,8 @@ private _presence = {
     private _seen = [];
     private _enemies = ([_side] call ALiVE_fnc_getSideAllegiances) param [0, []];
     private _taking = createHashMap;
+    private _players = "fob_player_capture" call _set;
+    private _takers = [];
     private _held = false;
     private _alert = false;
     if (!isNil "ALiVE_ProfileHandler") then {
@@ -88,7 +91,12 @@ private _presence = {
             if (_us in _enemies) then {
                 if (_d <= _rAlert) then { _alert = true };
                 if (_d <= _rFind) then { _seen pushBackUnique _us };
-                if (_d <= _rCap && {!isPlayer _x}) then { _taking set [_us, (_taking getOrDefault [_us, 0]) + 1] };
+                // a player has to be standing there: not falling past it, knocked out under ACE or hidden by a spectator mode
+                // (nobody in an aircraft or a vehicle is in this list)
+                if (_d <= _rCap && {!isPlayer _x || {_players && {((getPos _x) select 2) < 5} && {!(_x getVariable ["ACE_isUnconscious", false])} && {!isObjectHidden _x}}}) then {
+                    _taking set [_us, (_taking getOrDefault [_us, 0]) + 1];
+                    if (isPlayer _x) then { _takers pushBack _x };
+                };
             };
             if (_us == _side) then {
                 if (_d <= _rCap) then { _held = true };
@@ -96,7 +104,7 @@ private _presence = {
             };
         };
     } forEach (_pos nearEntities [["CAManBase"], _rLook]);
-    [_taking, _held, _alert, _engineer, _seen]
+    [_taking, _held, _alert, _engineer, _seen, _takers]
 };
 
 private _say = {
@@ -114,7 +122,7 @@ private _tick = {
         if (isNil "_entry") then { continue };
         private _side = [_entry, "side", "WEST"] call ALIVE_fnc_hashGet;
         private _name = [_entry, "name", _id] call ALIVE_fnc_hashGet;
-        ([_entry] call _presence) params ["_taking", "_held", "_alert", "_engineer", "_seen"];
+        ([_entry] call _presence) params ["_taking", "_held", "_alert", "_engineer", "_seen", "_takers"];
         // Contact targeting: an enemy side that came within the Discovery Radius has found the FOB
         if (("fob_enemy_targeting" call _set) == "CONTACT") then {
             private _found = [_entry, "discoveredBy", []] call ALIVE_fnc_hashGet;
@@ -171,7 +179,7 @@ private _tick = {
             ["cancel", [_ck]] call ALiVE_fnc_siteClock;
         };
 
-        // Capture: enemy soldiers and none of its own in the capture radius
+        // Capture: enemies who can take it and none of its own in the capture radius
         private _capTime = "fob_capture_time" call _set;
         private _was = [_entry, "captureSide", ""] call ALIVE_fnc_hashGet;
         if (count _taking > 0 && {!_held}) then {
@@ -184,6 +192,12 @@ private _tick = {
                 [_entry, "captureRemaining", _capTime] call ALIVE_fnc_hashSet;
                 ALiVE_FOB_dirty = true;
                 [_side, "STR_ALIVE_FOB_RADIO_TAKING", [_name, round ("fob_capture_radius" call _set), round _capTime]] call _say;
+                // the players doing it are told too; the whole side hears when it is theirs
+                private _there = _takers select { (str side group _x) == _taker };
+                if (_there isNotEqualTo []) then {
+                    ["radio", ["STR_ALIVE_FOB_RADIO_CAPTURING", [_name, round ("fob_capture_radius" call _set), round _capTime]]] remoteExecCall ["ALiVE_fnc_fobClient", _there];
+                    ["ALiVE Player FOBs - %1: %2 player(s) of %3 started taking it", _id, count _there, _taker] call ALiVE_fnc_dump;
+                };
             } else {
                 private _left = [_entry, "captureRemaining", 0] call ALIVE_fnc_hashGet;
                 if (_left <= 0) then {

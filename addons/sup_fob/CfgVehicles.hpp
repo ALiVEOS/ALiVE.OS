@@ -285,6 +285,18 @@ class CfgVehicles {
                         class fob_alert_radius : Edit { property = "ALiVE_sup_fob_fob_alert_radius"; displayName = "$STR_ALIVE_FOB_ALERT_RADIUS"; tooltip = "$STR_ALIVE_FOB_ALERT_RADIUS_COMMENT"; typeName = "STRING"; defaultValue = """400"""; };
                         class fob_capture_radius : Edit { property = "ALiVE_sup_fob_fob_capture_radius"; displayName = "$STR_ALIVE_FOB_CAPTURE_RADIUS"; tooltip = "$STR_ALIVE_FOB_CAPTURE_RADIUS_COMMENT"; typeName = "STRING"; defaultValue = """100"""; };
                         class fob_capture_time : Edit { property = "ALiVE_sup_fob_fob_capture_time"; displayName = "$STR_ALIVE_FOB_CAPTURE_TIME"; tooltip = "$STR_ALIVE_FOB_CAPTURE_TIME_COMMENT"; typeName = "STRING"; defaultValue = """180"""; };
+                        class fob_player_capture : Combo
+                        {
+                                property = "ALiVE_sup_fob_fob_player_capture";
+                                displayName = "$STR_ALIVE_FOB_PLAYER_CAPTURE";
+                                tooltip = "$STR_ALIVE_FOB_PLAYER_CAPTURE_COMMENT";
+                                defaultValue = """true""";
+                                class Values
+                                {
+                                    class Yes { name = "$STR_ALIVE_FOB_YES"; value = true; default = 1; };
+                                    class No { name = "$STR_ALIVE_FOB_NO"; value = false; };
+                                };
+                        };
                         class fob_repair_time : Edit { property = "ALiVE_sup_fob_fob_repair_time"; displayName = "$STR_ALIVE_FOB_REPAIR_TIME"; tooltip = "$STR_ALIVE_FOB_REPAIR_TIME_COMMENT"; typeName = "STRING"; defaultValue = """900"""; };
                         class fob_repair_free : Combo
                         {

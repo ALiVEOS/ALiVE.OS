@@ -775,13 +775,37 @@
                 <English>Capture Radius (m)</English>
             </Key>
             <Key ID="STR_ALIVE_FOB_CAPTURE_RADIUS_COMMENT">
-                <English>Enemy soldiers inside this many metres, with none of the FOB's side, start taking the FOB. Enemy players alone don't take it.</English>
+                <English>Enemies on foot inside this many metres, with none of the FOB's side there, start taking the FOB. Players count too, unless Players Can Capture FOBs is No.</English>
+                <Chinese>敵人徒步進入此範圍（公尺），且FOB所屬陣營無人在內時，便開始佔領該FOB。玩家也算在內，除非「玩家可佔領FOB」設為否。</Chinese>
+                <Chinesesimp>敌人徒步进入此范围（米），且FOB所属阵营无人在内时，便开始占领该FOB。玩家也算在内，除非“玩家可占领FOB”设为否。</Chinesesimp>
+                <Spanish>Los enemigos a pie dentro de estos metros, sin nadie del bando de la FOB allí, empiezan a tomarla. Los jugadores también cuentan, salvo que Los jugadores pueden capturar FOB esté en No.</Spanish>
+                <French>Les ennemis à pied dans ce rayon (en mètres), sans personne du camp de la FOB, commencent à la prendre. Les joueurs comptent aussi, sauf si Les joueurs peuvent capturer les FOB est sur Non.</French>
+                <Portuguese>Os inimigos a pé dentro destes metros, sem ninguém do lado da FOB, começam a tomá-la. Os jogadores também contam, salvo se Os jogadores podem capturar FOBs estiver em Não.</Portuguese>
+                <Russian>Враги пешком в этом радиусе (в метрах), если там нет никого со стороны базы, начинают её захват. Игроки тоже считаются, если «Игроки могут захватывать FOB» не выключено.</Russian>
             </Key>
             <Key ID="STR_ALIVE_FOB_CAPTURE_TIME">
                 <English>Capture Time (s)</English>
             </Key>
             <Key ID="STR_ALIVE_FOB_CAPTURE_TIME_COMMENT">
                 <English>Seconds the enemy has to hold the FOB, unopposed, before it becomes theirs. Any defender in the capture radius starts the count again.</English>
+            </Key>
+            <Key ID="STR_ALIVE_FOB_PLAYER_CAPTURE">
+                <English>Players Can Capture FOBs</English>
+                <Chinese>玩家可佔領FOB</Chinese>
+                <Chinesesimp>玩家可占领FOB</Chinesesimp>
+                <Spanish>Los jugadores pueden capturar FOB</Spanish>
+                <French>Les joueurs peuvent capturer les FOB</French>
+                <Portuguese>Os jogadores podem capturar FOBs</Portuguese>
+                <Russian>Игроки могут захватывать FOB</Russian>
+            </Key>
+            <Key ID="STR_ALIVE_FOB_PLAYER_CAPTURE_COMMENT">
+                <English>Yes: players on foot can take an enemy FOB the way soldiers do, by holding the Capture Radius for the Capture Time with none of the FOB's side there. No: only AI soldiers can take one.</English>
+                <Chinese>是：玩家可像士兵一樣徒步佔領敵方FOB，只要在佔領半徑內守滿佔領時間，且FOB所屬陣營無人在場。否：只有AI士兵可以佔領。</Chinese>
+                <Chinesesimp>是：玩家可像士兵一样徒步占领敌方FOB，只要在占领半径内守满占领时间，且FOB所属阵营无人在场。否：只有AI士兵可以占领。</Chinesesimp>
+                <Spanish>Sí: los jugadores a pie pueden tomar una FOB enemiga como los soldados, manteniéndose en el radio de captura durante el tiempo de captura sin nadie del bando de la FOB. No: solo pueden tomarla los soldados de la IA.</Spanish>
+                <French>Oui : les joueurs à pied peuvent prendre une FOB ennemie comme les soldats, en tenant le rayon de capture pendant le temps de capture sans personne du camp de la FOB. Non : seuls les soldats IA peuvent la prendre.</French>
+                <Portuguese>Sim: os jogadores a pé podem tomar uma FOB inimiga como os soldados, mantendo-se no raio de captura durante o tempo de captura sem ninguém do lado da FOB. Não: só os soldados da IA a podem tomar.</Portuguese>
+                <Russian>Да: игроки пешком могут захватить вражескую базу так же, как солдаты, удерживая радиус захвата в течение времени захвата, пока там нет никого со стороны базы. Нет: захватить её могут только солдаты ИИ.</Russian>
             </Key>
             <Key ID="STR_ALIVE_FOB_REPAIR_TIME">
                 <English>Repair Time (s)</English>
@@ -974,6 +998,15 @@
             </Key>
             <Key ID="STR_ALIVE_FOB_RADIO_TAKING">
                 <English>%1 is being taken by the enemy. Get men back inside %2 m within %3 s.</English>
+            </Key>
+            <Key ID="STR_ALIVE_FOB_RADIO_CAPTURING">
+                <English>We're taking %1. Stay within %2 m for %3 s and keep the enemy out.</English>
+                <Chinese>我們正在佔領%1。留在%2公尺內%3秒，別讓敵人進來。</Chinese>
+                <Chinesesimp>我们正在占领%1。留在%2米内%3秒，别让敌人进来。</Chinesesimp>
+                <Spanish>Estamos tomando %1. Quedaos a menos de %2 m durante %3 s y no dejéis entrar al enemigo.</Spanish>
+                <French>Nous prenons %1. Restez à moins de %2 m pendant %3 s et tenez l'ennemi à l'écart.</French>
+                <Portuguese>Estamos a tomar %1. Fiquem a menos de %2 m durante %3 s e não deixem entrar o inimigo.</Portuguese>
+                <Russian>Мы захватываем %1. Держитесь в пределах %2 м %3 с и не подпускайте врага.</Russian>
             </Key>
             <Key ID="STR_ALIVE_FOB_RADIO_FALLING">
                 <English>%1 is about to fall: %2 s left.</English>
