@@ -1,11 +1,11 @@
-// ALiVE 3 index v3.1, made 2026-10-09 by the ALiVE web indexer, building positions measured
+// ALiVE 3 index v3.1, made 2026-12-15 by the ALiVE web indexer, building positions measured
 private["_worldName"];
 
 _worldName = tolower(worldName);
 
-["SETTING UP MAP: bornholm (ALiVE 3 index v3.1, 2026-10-09)"] call ALiVE_fnc_dump;
+["SETTING UP MAP: bornholm (ALiVE 3 index v3.1, 2026-12-15)"] call ALiVE_fnc_dump;
 
-ALiVE_indexVersion = ["3.1", "2026-10-09", "web", true];
+ALiVE_indexVersion = ["3.1", "2026-12-15", "web", true];
 
 ALIVE_Indexing_Blacklist = [];
 ALIVE_militaryBuildingTypes = [];
@@ -33,35 +33,7 @@ ALiVE_mapCompositionType = "Woodland";
 
  if (tolower(_worldName) == "bornholm") then {
     ALIVE_Indexing_Blacklist = ALIVE_Indexing_Blacklist + [
-        "a3\roads_f\runway\invisibleroadway_triangle_f.p3d",
-        "a3\roads_f\runway\runway_end02_f.p3d",
-        "a3\roads_f\runway\runway_main_f.p3d",
-        "a3\roads_f\sidewalks\sw_c_body_6m_f.p3d",
-        "a3\roads_f\sidewalks\sw_c_end_l_f.p3d",
-        "a3\roads_f\sidewalks\sw_c_turn_f.p3d",
-        "a3\structures_f\bridges\bridge_01_f.p3d",
-        "a3\structures_f\civ\lamps\lampstadium_f.p3d",
-        "a3\structures_f\dominants\amphitheater\amphitheater_f.p3d",
-        "a3\structures_f\dominants\castle\castle_01_wall_06_f.p3d",
-        "a3\structures_f\dominants\castle\castle_01_wall_09_f.p3d",
-        "a3\structures_f\ind\cargo\cargo40_color_v3_ruins_f.p3d",
-        "a3\structures_f\ind\factory\factory_conv2_f.p3d",
-        "a3\structures_f\ind\factory\factory_tunnel_f.p3d",
-        "a3\structures_f\ind\reservoirtank\reservoirtank_rust_ruins_f.p3d",
-        "a3\structures_f\ind\shed\shed_big_f.p3d",
-        "a3\structures_f\ind\solarpowerplant\solarpanel_3_f.p3d",
-        "a3\structures_f\mil\fortification\hbarrier_3_f.p3d",
-        "a3\structures_f\mil\fortification\hbarrier_big_f.p3d",
-        "a3\structures_f\mil\fortification\hbarrierwall6_f.p3d",
-        "a3\structures_f\mil\fortification\hbarrierwall_corner_f.p3d",
-        "a3\structures_f\mil\fortification\hbarrierwall_corridor_f.p3d",
-        "a3\structures_f\training\target_rail_f.p3d",
-        "es\bornholmobjects\bo_a_office01.p3d",
-        "es\bornholmobjects\bo_a_tvtower_mid.p3d",
-        "es\bornholmobjects\bo_a_tvtower_top.p3d",
-        "es\bornholmobjects\bo_housev_1i3.p3d",
-        "es\bornholmobjects\bo_housev_2t1.p3d",
-        "es\bornholmobjects\bo_stanice.p3d"
+        "a3\structures_f\training\target_rail_f.p3d"
     ];
 
     ALIVE_militaryBuildingTypes = ALIVE_militaryBuildingTypes + [
@@ -227,6 +199,7 @@ ALiVE_mapCompositionType = "Woodland";
         "a3\structures_f\ind\shed\i_shed_ind_f.p3d",
         "a3\structures_f\ind\shed\u_shed_ind_f.p3d",
         "es\bornholmobjects\bo_a_generalstore_01.p3d",
+        "es\bornholmobjects\bo_a_tvtower_mid.p3d",
         "es\bornholmobjects\bo_barn_w_01.p3d",
         "es\bornholmobjects\bo_barn_w_02.p3d",
         "es\bornholmobjects\bo_bouda3.p3d",
@@ -260,6 +233,7 @@ ALiVE_mapCompositionType = "Woodland";
         "es\bornholmobjects\bo_housev_1l1.p3d",
         "es\bornholmobjects\bo_housev_1t.p3d",
         "es\bornholmobjects\bo_housev_2i.p3d",
+        "es\bornholmobjects\bo_housev_2t1.p3d",
         "es\bornholmobjects\bo_housev_2t2.p3d",
         "es\bornholmobjects\bo_housev_3i2.p3d",
         "es\bornholmobjects\bo_housev_3i3.p3d",
