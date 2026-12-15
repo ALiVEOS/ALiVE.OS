@@ -1173,7 +1173,8 @@ switch (_operation) do {
                                 };
                                 if (_veto != "") then {
                                     if ((_veto find "player") < 0) then { _tooFew set [_x, time] };
-                                    ["OPCOM %1: no front trench at %2: %3", _log, mapGridPosition _c, _veto] call ALiVE_fnc_dump;
+                                    // tried again at every pass while the spot stays unsuitable, so only with the commander's debug on
+                                    if ([_handler, "debug", false] call ALiVE_fnc_HashGet) then { ["OPCOM %1: no front trench at %2: %3", _log, mapGridPosition _c, _veto] call ALiVE_fnc_dump };
                                 } else {
                                     if ([_plan, "front", format ["along the front at %1%2", mapGridPosition _c, ["", format [", %1 m from where the line put it, that ground being too steep", round (_c distance2D _c0)]] select ((_c distance2D _c0) > 1)]] call _fnc_dig) then { _dugLen = _dugLen + _l; _digs = _digs + 1; _frontDigTimes pushBack time };
                                 };
@@ -1218,7 +1219,8 @@ switch (_operation) do {
                                     ["OPCOM %1: group %2 sent to man the trench at %3 (%4 firing positions)", _log, _by, mapGridPosition _mid, count (_rec get "posts")] call ALiVE_fnc_dump;
                                 } else {
                                     _rec set ["manFree", time];
-                                    ["OPCOM %1: no group free to man the trench at %2", _log, mapGridPosition _mid] call ALiVE_fnc_dump;
+                                    // asked again every 5 minutes for each empty trench, so only with the commander's debug on
+                                    if ([_handler, "debug", false] call ALiVE_fnc_HashGet) then { ["OPCOM %1: no group free to man the trench at %2", _log, mapGridPosition _mid] call ALiVE_fnc_dump };
                                 };
                             };
                         };
@@ -3447,10 +3449,12 @@ switch (_operation) do {
         _state = _seen;
         [_logic, "dropIdleSeen", _state] call ALiVE_fnc_HashSet;
 
-        if (count _seen > 0) then {
+        // logged when the counts change, not every minute they stay the same
+        if (count _seen > 0 && {([_logic, "dropIdleLogged", []] call ALiVE_fnc_HashGet) isNotEqualTo [count _seen, count _idle]}) then {
             ["OPCOM %1: %2 group(s) holding a drop point, %3 of them for 10 minutes or more",
                 [_logic, "logName", _side] call ALiVE_fnc_HashGet, count _seen, count _idle] call ALiVE_fnc_dump;
         };
+        [_logic, "dropIdleLogged", [count _seen, count _idle]] call ALiVE_fnc_HashSet;
         if (_idle isEqualTo []) exitWith {};
 
         // held objectives, and how many groups each may hold in reserve: one per 100 m of its size, 2 to 6
@@ -9288,10 +9292,15 @@ switch (_operation) do {
         private _startNow = [_logic,"startForceStrength",[]] call ALiVE_fnc_HashGet;
         private _startSum = 0; { _startSum = _startSum + _x } forEach _startNow;
         private _countSum = 0; { _countSum = _countSum + _x } forEach _count;
-        ["ALiVE OPCOM %1 strength: start %2 %3, now %4 %5, ratio %6. Groups not counted as infantry: %7 listed in a vehicle (counted with it when they drive it), %8 held stationary. Infantry with a garrison order: %9",
-            [_logic,"side",""] call ALiVE_fnc_HashGet, _startSum, _startNow, _countSum, _count,
-            if (_startSum > 0) then { (_countSum / _startSum) toFixed 2 } else { "-" },
-            _skipVehicle, _skipStationary, _dropGarrison] call ALiVE_fnc_dump;
+        // logged when a figure changes, not at every scan while they stay the same
+        private _strengthNow = +[_startNow, _count, _skipVehicle, _skipStationary, _dropGarrison];
+        if (([_logic, "strengthLogged", []] call ALiVE_fnc_HashGet) isNotEqualTo _strengthNow) then {
+            [_logic, "strengthLogged", _strengthNow] call ALiVE_fnc_HashSet;
+            ["ALiVE OPCOM %1 strength: start %2 %3, now %4 %5, ratio %6. Groups not counted as infantry: %7 listed in a vehicle (counted with it when they drive it), %8 held stationary. Infantry with a garrison order: %9",
+                [_logic,"side",""] call ALiVE_fnc_HashGet, _startSum, _startNow, _countSum, _count,
+                if (_startSum > 0) then { (_countSum / _startSum) toFixed 2 } else { "-" },
+                _skipVehicle, _skipStationary, _dropGarrison] call ALiVE_fnc_dump;
+        };
 
         _result = [_inf,_mot,_mech,_arm,_air,_sea,_arty,_AAA];
     };

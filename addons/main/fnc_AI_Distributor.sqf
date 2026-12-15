@@ -125,6 +125,8 @@ GVAR(AI_DISTRIBUTOR) = [_interval] spawn {
     waitUntil {!isNil QMOD(REQUIRE_INITIALISED)};
 
     ["AI Distributor starting."] call ALiVE_fnc_dump;
+    // said once each time it finds no headless client, not at every pass while there is none
+    private _idleLogged = false;
 
     while {GVAR(AI_DISTRIBUTOR_MODE)} do {
 
@@ -143,7 +145,10 @@ GVAR(AI_DISTRIBUTOR) = [_interval] spawn {
 
         {
             // Abandon loop if no HCs connected //
-            if (GVAR(AI_DISTRIBUTOR_HCLIST) isEqualTo []) exitWith {["AI Distributor detected no HCs, idling for %1 seconds.", _delay] call ALiVE_fnc_Dump};
+            if (GVAR(AI_DISTRIBUTOR_HCLIST) isEqualTo []) exitWith {
+                if (!_idleLogged) then { _idleLogged = true; ["AI Distributor detected no HCs, idling for %1 seconds.", _delay] call ALiVE_fnc_Dump };
+            };
+            _idleLogged = false;
 
             _x call _fnc_note;
             if (_x call _fnc_eligible) then {
