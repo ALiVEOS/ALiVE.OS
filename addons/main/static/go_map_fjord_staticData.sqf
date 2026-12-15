@@ -1,11 +1,11 @@
-// ALiVE 3 index v3.1, made 2026-11-11 by the ALiVE web indexer, building positions measured
+// ALiVE 3 index v3.1, made 2026-12-15 by the ALiVE web indexer, building positions measured
 private["_worldName"];
 
 _worldName = tolower(worldName);
 
-["SETTING UP MAP: go_map_fjord (ALiVE 3 index v3.1, 2026-11-11)"] call ALiVE_fnc_dump;
+["SETTING UP MAP: go_map_fjord (ALiVE 3 index v3.1, 2026-12-15)"] call ALiVE_fnc_dump;
 
-ALiVE_indexVersion = ["3.1", "2026-11-11", "web", true];
+ALiVE_indexVersion = ["3.1", "2026-12-15", "web", true];
 
 ALIVE_Indexing_Blacklist = [];
 ALIVE_militaryBuildingTypes = [];
@@ -53,11 +53,7 @@ ALiVE_mapCompositionType = "Woodland";
         "go_structures_n\infrastructure\highway\go_n_tunnel_middle_ee.p3d",
         "go_structures_n\lakes\go_n_frozenlake_50m.p3d",
         "go_structures_n\naval\go_n_pier_straight.p3d",
-        "go_structures_n\snowaddons\go_a3_warehouse_03_f_snowaddon.p3d",
-        "go_structures_n\snowaddons\go_n_house_01_snowaddon.p3d",
-        "go_structures_n\snowaddons\go_n_house_02_snowaddon.p3d",
-        "go_structures_n\snowaddons\go_n_house_03_snowaddon.p3d",
-        "go_structures_n\snowaddons\go_n_house_04_snowaddon.p3d"
+        "go_structures_n\snowaddons\go_a3_warehouse_03_f_snowaddon.p3d"
     ];
 
     ALIVE_militaryBuildingTypes = ALIVE_militaryBuildingTypes + [
@@ -184,7 +180,11 @@ ALiVE_mapCompositionType = "Woodland";
         "go_structures_n\civilian\houses\go_n_house_03_red.p3d",
         "go_structures_n\civilian\houses\go_n_house_04_green.p3d",
         "go_structures_n\civilian\houses\go_n_house_04_yellow.p3d",
-        "go_structures_n\commercial\departmentstore\go_n_departmentstore.p3d"
+        "go_structures_n\commercial\departmentstore\go_n_departmentstore.p3d",
+        "go_structures_n\snowaddons\go_n_house_01_snowaddon.p3d",
+        "go_structures_n\snowaddons\go_n_house_02_snowaddon.p3d",
+        "go_structures_n\snowaddons\go_n_house_03_snowaddon.p3d",
+        "go_structures_n\snowaddons\go_n_house_04_snowaddon.p3d"
     ];
 
     ALIVE_civilianHQBuildingTypes = ALIVE_civilianHQBuildingTypes + [
