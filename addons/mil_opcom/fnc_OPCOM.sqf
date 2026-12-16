@@ -884,6 +884,21 @@ switch (_operation) do {
             };
         };
 
+        // an attack or defence left with none of its groups goes back to be ordered again (emptyOrderSweep)
+        [_handler] spawn {
+            params ["_handler"];
+            sleep 120;
+            while {true} do {
+                private _module = [_handler, "module", objNull] call ALiVE_fnc_HashGet;
+                if (isNull _module) exitWith {};
+                if (!([_handler, "pause", false] call ALiVE_fnc_HashGet)
+                    && {([_handler, "controltype", ""] call ALiVE_fnc_HashGet) in ["invasion", "occupation", "assault", "frontline", "dugin"]}) then {
+                    [_handler, "emptyOrderSweep"] call ALiVE_fnc_OPCOM;
+                };
+                sleep 60;
+            };
+        };
+
         // Stage Forward (#1236): every 5 minutes, after the first 10, spare groups at the rear move up to the front. Not
         // for an insurgent commander, and quiet while paused or Dug In. A Frontline commander always does it, so the loop
         // runs for any commander (one can be switched to Frontline later) and looks at the type each time
@@ -4970,6 +4985,42 @@ switch (_operation) do {
             ["OPCOM %1 front line: %2 front objective(s), %3 line(s), %4 points", [_logic, "logName", _commanderSide] call ALiVE_fnc_HashGet, count _frontObjectiveIDs, count _commanderLines, count (flatten _commanderLines) / 2] call ALiVE_fnc_dump;
         };
         _result = +_commanderLines;
+    };
+
+    // An objective left "attacking" or "defending" with none of its groups alive or still on it: KH, 16 Dec, an
+    // objective read "OPFOR Defending" on the map with its three groups over a kilometre off, two of them gone. Seen
+    // so on two checks a minute apart, an attack goes back to "attack" and a defence to "idle", so the commander can
+    // order it again, and the map stops showing an order nobody is carrying out. Returns how many were reset
+    case "emptyOrderSweep": {
+        _result = 0;
+        if (!isServer) exitWith {};
+        private _profilesById = [ALiVE_ProfileHandler, "profilesById"] call ALiVE_fnc_hashGet;
+        private _seen = [_logic, "emptyOrderSeen", createHashMap] call ALiVE_fnc_HashGet;
+        if !(_seen isEqualType createHashMap) then { _seen = createHashMap };
+        private _now = createHashMap;
+        {
+            private _state = [_x, "opcom_state", ""] call ALiVE_fnc_HashGet;
+            if (_state in ["attacking", "defending"] && {!([_x, "deleted", false] call ALiVE_fnc_HashGet)}) then {
+                private _id = [_x, "objectiveID", ""] call ALiVE_fnc_HashGet;
+                private _section = [_x, "section", []] call ALiVE_fnc_HashGet;
+                if ((_section findIf { !isNil {_profilesById get _x} }) < 0) then {
+                    if (_seen getOrDefault [_id, false]) then {
+                        private _next = ["idle", "attack"] select (_state == "attacking");
+                        if (_section isNotEqualTo []) then { [_logic, "setObjectiveSection", [_x, []]] call MAINCLASS };
+                        [_x, "opcom_state", _next] call ALiVE_fnc_HashSet;
+                        [_x, "tacom_state", "none"] call ALiVE_fnc_HashSet;
+                        [_x, "opcom_orders", "none"] call ALiVE_fnc_HashSet;
+                        ALiVE_frontDirty = true;
+                        _result = _result + 1;
+                        ["OPCOM %1: %2 was still %3 with none of its groups left, so it is %4 again", [_logic, "logName", [_logic, "side", ""] call ALiVE_fnc_HashGet] call ALiVE_fnc_HashGet,
+                            _id, _state, _next] call ALiVE_fnc_dump;
+                    } else {
+                        _now set [_id, true];
+                    };
+                };
+            };
+        } forEach ([_logic, "objectives", []] call ALiVE_fnc_HashGet);
+        [_logic, "emptyOrderSeen", _now] call ALiVE_fnc_HashSet;
     };
 
     // Stage Forward (#1236, arismagicgr: objectives 5 to 10 km on were attacked by groups setting out from the first
