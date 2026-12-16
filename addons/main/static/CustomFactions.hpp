@@ -140,9 +140,10 @@ O_CAM_typeMappings = [] call ALIVE_fnc_hashCreate;
 
 
 // FANK (I_CAM) - Forces Armee National Khmer
+// independent, as SOG has it: its groups sit under CfgGroups >> Indep >> VN_FANK. EAST made some of its men EAST.
 I_CAM_mappings = [] call ALIVE_fnc_hashCreate;
-[I_CAM_mappings, "Side", "EAST"] call ALIVE_fnc_hashSet;
-[I_CAM_mappings, "GroupSideName", "EAST"] call ALIVE_fnc_hashSet;
+[I_CAM_mappings, "Side", "INDEP"] call ALIVE_fnc_hashSet;
+[I_CAM_mappings, "GroupSideName", "INDEP"] call ALIVE_fnc_hashSet;
 [I_CAM_mappings, "FactionName", "I_CAM"] call ALIVE_fnc_hashSet;
 [I_CAM_mappings, "GroupFactionName", "VN_FANK"] call ALIVE_fnc_hashSet;
 
