@@ -1733,3 +1733,69 @@ gm_xx_army_typeMappings = [] call ALIVE_fnc_hashCreate;
 
 [gm_xx_army_mappings, "GroupFactionTypes", gm_xx_army_typeMappings] call ALIVE_fnc_hashSet;
 [ALIVE_factionCustomMappings, "gm_xx_army", gm_xx_army_mappings] call ALIVE_fnc_hashSet;
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Project OPFOR
+// ---------------------------------------------------------------------------------------------------------------------
+
+// Three factions say one side in their faction class while their soldiers and groups are on another (North Korea and
+// Syria are EAST, Turkey is independent). Without these, their groups are looked for under the wrong side, none are
+// found, and stock soldiers stand in for them.
+// LOP_NK: the faction class says WEST, but its soldiers and CfgGroups are EAST. Keep EAST here.
+LOP_NK_mappings = [] call ALIVE_fnc_hashCreate;
+[LOP_NK_mappings, "Side", "EAST"] call ALIVE_fnc_hashSet;
+[LOP_NK_mappings, "GroupSideName", "EAST"] call ALIVE_fnc_hashSet;
+[LOP_NK_mappings, "FactionName", "LOP_NK"] call ALIVE_fnc_hashSet;
+[LOP_NK_mappings, "GroupFactionName", "LOP_NK"] call ALIVE_fnc_hashSet;
+[LOP_NK_mappings, "GroupFactionTypes", [] call ALIVE_fnc_hashCreate] call ALIVE_fnc_hashSet;
+[ALIVE_factionCustomMappings, "LOP_NK", LOP_NK_mappings] call ALIVE_fnc_hashSet;
+
+// LOP_SYR: the faction class says WEST, but its soldiers and CfgGroups are EAST. Keep EAST here.
+LOP_SYR_mappings = [] call ALIVE_fnc_hashCreate;
+[LOP_SYR_mappings, "Side", "EAST"] call ALIVE_fnc_hashSet;
+[LOP_SYR_mappings, "GroupSideName", "EAST"] call ALIVE_fnc_hashSet;
+[LOP_SYR_mappings, "FactionName", "LOP_SYR"] call ALIVE_fnc_hashSet;
+[LOP_SYR_mappings, "GroupFactionName", "LOP_SYR"] call ALIVE_fnc_hashSet;
+[LOP_SYR_mappings, "GroupFactionTypes", [] call ALIVE_fnc_hashCreate] call ALIVE_fnc_hashSet;
+[ALIVE_factionCustomMappings, "LOP_SYR", LOP_SYR_mappings] call ALIVE_fnc_hashSet;
+
+// LOP_TRK: the faction class says WEST, but its soldiers and CfgGroups are independent. Keep INDEP here.
+LOP_TRK_mappings = [] call ALIVE_fnc_hashCreate;
+[LOP_TRK_mappings, "Side", "INDEP"] call ALIVE_fnc_hashSet;
+[LOP_TRK_mappings, "GroupSideName", "INDEP"] call ALIVE_fnc_hashSet;
+[LOP_TRK_mappings, "FactionName", "LOP_TRK"] call ALIVE_fnc_hashSet;
+[LOP_TRK_mappings, "GroupFactionName", "LOP_TRK"] call ALIVE_fnc_hashSet;
+[LOP_TRK_mappings, "GroupFactionTypes", [] call ALIVE_fnc_hashCreate] call ALIVE_fnc_hashSet;
+[ALIVE_factionCustomMappings, "LOP_TRK", LOP_TRK_mappings] call ALIVE_fnc_hashSet;
+
+// Project OPFOR builds on RHS, and its vehicles sit in the RHS vehicle categories, so the tablet offers those
+[ALIVE_factionDefaultResupplyVehicleOptions, "LOP_AA", ALIVE_RHSResupplyVehicleOptions] call ALIVE_fnc_hashSet;
+[ALIVE_factionDefaultResupplyVehicleOptions, "LOP_AFR", ALIVE_RHSResupplyVehicleOptions] call ALIVE_fnc_hashSet;
+[ALIVE_factionDefaultResupplyVehicleOptions, "LOP_AFR_OPF", ALIVE_RHSResupplyVehicleOptions] call ALIVE_fnc_hashSet;
+[ALIVE_factionDefaultResupplyVehicleOptions, "LOP_AM", ALIVE_RHSResupplyVehicleOptions] call ALIVE_fnc_hashSet;
+[ALIVE_factionDefaultResupplyVehicleOptions, "LOP_AM_OPF", ALIVE_RHSResupplyVehicleOptions] call ALIVE_fnc_hashSet;
+[ALIVE_factionDefaultResupplyVehicleOptions, "LOP_BH", ALIVE_RHSResupplyVehicleOptions] call ALIVE_fnc_hashSet;
+[ALIVE_factionDefaultResupplyVehicleOptions, "LOP_CDF", ALIVE_RHSResupplyVehicleOptions] call ALIVE_fnc_hashSet;
+[ALIVE_factionDefaultResupplyVehicleOptions, "LOP_ChDKZ", ALIVE_RHSResupplyVehicleOptions] call ALIVE_fnc_hashSet;
+[ALIVE_factionDefaultResupplyVehicleOptions, "LOP_GRE", ALIVE_RHSResupplyVehicleOptions] call ALIVE_fnc_hashSet;
+[ALIVE_factionDefaultResupplyVehicleOptions, "LOP_IA", ALIVE_RHSResupplyVehicleOptions] call ALIVE_fnc_hashSet;
+[ALIVE_factionDefaultResupplyVehicleOptions, "LOP_IRA", ALIVE_RHSResupplyVehicleOptions] call ALIVE_fnc_hashSet;
+[ALIVE_factionDefaultResupplyVehicleOptions, "LOP_IRAN", ALIVE_RHSResupplyVehicleOptions] call ALIVE_fnc_hashSet;
+[ALIVE_factionDefaultResupplyVehicleOptions, "LOP_ISTS", ALIVE_RHSResupplyVehicleOptions] call ALIVE_fnc_hashSet;
+[ALIVE_factionDefaultResupplyVehicleOptions, "LOP_ISTS_OPF", ALIVE_RHSResupplyVehicleOptions] call ALIVE_fnc_hashSet;
+[ALIVE_factionDefaultResupplyVehicleOptions, "LOP_NAPA", ALIVE_RHSResupplyVehicleOptions] call ALIVE_fnc_hashSet;
+[ALIVE_factionDefaultResupplyVehicleOptions, "LOP_NK", ALIVE_RHSResupplyVehicleOptions] call ALIVE_fnc_hashSet;
+[ALIVE_factionDefaultResupplyVehicleOptions, "LOP_PESH", ALIVE_RHSResupplyVehicleOptions] call ALIVE_fnc_hashSet;
+[ALIVE_factionDefaultResupplyVehicleOptions, "LOP_PESH_IND", ALIVE_RHSResupplyVehicleOptions] call ALIVE_fnc_hashSet;
+[ALIVE_factionDefaultResupplyVehicleOptions, "LOP_PMC", ALIVE_RHSResupplyVehicleOptions] call ALIVE_fnc_hashSet;
+[ALIVE_factionDefaultResupplyVehicleOptions, "LOP_RACS", ALIVE_RHSResupplyVehicleOptions] call ALIVE_fnc_hashSet;
+[ALIVE_factionDefaultResupplyVehicleOptions, "LOP_SLA", ALIVE_RHSResupplyVehicleOptions] call ALIVE_fnc_hashSet;
+[ALIVE_factionDefaultResupplyVehicleOptions, "LOP_SYR", ALIVE_RHSResupplyVehicleOptions] call ALIVE_fnc_hashSet;
+[ALIVE_factionDefaultResupplyVehicleOptions, "LOP_TKA", ALIVE_RHSResupplyVehicleOptions] call ALIVE_fnc_hashSet;
+[ALIVE_factionDefaultResupplyVehicleOptions, "LOP_TRK", ALIVE_RHSResupplyVehicleOptions] call ALIVE_fnc_hashSet;
+[ALIVE_factionDefaultResupplyVehicleOptions, "LOP_UA", ALIVE_RHSResupplyVehicleOptions] call ALIVE_fnc_hashSet;
+[ALIVE_factionDefaultResupplyVehicleOptions, "LOP_UKR", ALIVE_RHSResupplyVehicleOptions] call ALIVE_fnc_hashSet;
+[ALIVE_factionDefaultResupplyVehicleOptions, "LOP_UN", ALIVE_RHSResupplyVehicleOptions] call ALIVE_fnc_hashSet;
+[ALIVE_factionDefaultResupplyVehicleOptions, "LOP_US", ALIVE_RHSResupplyVehicleOptions] call ALIVE_fnc_hashSet;
+[ALIVE_factionDefaultResupplyVehicleOptions, "LOP_UVF", ALIVE_RHSResupplyVehicleOptions] call ALIVE_fnc_hashSet;
+
