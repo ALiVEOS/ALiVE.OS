@@ -737,7 +737,39 @@ private _fnc_resolveOrders = {
                 };
                 _out pushBack ["MOVE", _targetPos];
             };
-            case "EXECUTE":      { _out pushBack ["SAD", _targetPos] };
+            case "EXECUTE": {
+                // A helicopter on station is held off known air defence away from its target, which it chased
+                // straight into on its own (AAD3, 17 Dec: 139 m from a site 7 km out). Air defence it was sent
+                // to hit first (within a kilometre of the target, da8dcb44) or whose reach covers the target is
+                // left to it. Turned back, the group forgets the site and flies to the target before it searches
+                // again; the turn lasts until it is back within 1500 m of the target or a minute has passed.
+                if (_hasTarget && {_state isEqualTo "ON_STATION"} && {_obj isKindOf "Helicopter"}
+                    && {(_tuple select 0) isEqualTo "CAS"} && {!isNil "ALiVE_fnc_airThreatAt"}) then {
+                    private _sid = _tuple param [4, ""];
+                    private _leash = _obj getVariable ["ALiVE_mil_ato_leash", []];
+                    if !((_leash param [0, ""]) isEqualTo _sid) then { _leash = [_sid, 0, -1e9] };
+                    _leash params ["", "_turns", "_since"];
+                    if ((time - _since) < 60 && {(_obj distance2D _targetPos) > 1500}) then {
+                        _out pushBack ["MOVE", _targetPos];
+                    } else {
+                        private _near = ([side group _obj, [], 0, true] call ALiVE_fnc_airThreatAt) select {
+                            ((_x select 0) distance2D _targetPos) > 1000
+                            && {((_x select 0) distance2D _targetPos) >= (_x select 1)}
+                            && {(_obj distance2D (_x select 0)) < ((_x select 1) + DOGLEG_MARGIN)}
+                        };
+                        if (_near isNotEqualTo []) then {
+                            (_near select 0) params ["_c", "_reach", "_class"];
+                            private _grp = group effectiveCommander _obj;
+                            { _grp forgetTarget _x } forEach ((_c nearEntities [["LandVehicle", "StaticWeapon", "Man"], 150]));
+                            _turns = _turns + 1;
+                            _obj setVariable ["ALiVE_mil_ato_leash", [_sid, _turns, time]];
+                            ["ALIVE_fnc_ATOKernel - sortie %1 (CAS, %2) turns back to its target from a %3 at %4, %5 m away (turn %6)", _sid, typeOf _obj, _class, mapGridPosition _c, round (_obj distance2D _c), _turns] call ALiVE_fnc_dump;
+                            _out pushBack ["MOVE", _targetPos];
+                        };
+                    };
+                };
+                _out pushBack ["SAD", _targetPos];
+            };
             // An approach fix between the target and home, so the aircraft
             // arrives near home rather than overflying it and coming back.
             case "MOVE_APPROACH": {
