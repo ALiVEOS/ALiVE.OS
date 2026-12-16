@@ -18827,6 +18827,11 @@ switch(_operation) do {
                 _garrisonPos = _eventPosition;
             };
 
+            // A delivery whose transports were still about when they finished comes here twice. The men get their
+            // order once, at whichever comes first: given again at the end, it took a group the AI Commander had
+            // sent on since back to the drop-off point.
+            private _handedOverAlready = [_event, "aiHandedOver", false] call ALIVE_fnc_hashGet;
+
             {
                 _profile = [ALIVE_profileHandler, "getProfile", _x select 0] call ALIVE_fnc_profileHandler;
                 if!(isNil "_profile") then {
@@ -18859,7 +18864,7 @@ switch(_operation) do {
                     };
                 };
 
-            } forEach _infantryProfiles;
+            } forEach ([_infantryProfiles, []] select _handedOverAlready);
 
             {
                 {
@@ -18927,7 +18932,7 @@ switch(_operation) do {
 
 
             // A delivery whose transports were still about when they finished comes here twice: then, and again at its
-            // end. Releasing the men above is safe to repeat; the rest goes once, as for a player's request: every arrival
+            // end. The men above already go once, and the rest goes once too, as for a player's request: every arrival
             // was logged twice, about 10 s apart, with two completion events, so ATO adopted and the supply network
             // registered the same delivery twice.
             if ([_event, "aiHandedOver", false] call ALIVE_fnc_hashGet) exitWith {};
