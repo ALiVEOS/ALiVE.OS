@@ -287,7 +287,24 @@ if (isDedicated || (isServer && _pns)) then {
             };
 
             if (MOD(sys_data) getVariable ["saveDateTime","false"] == "true") then {
-                setdate ([GVAR(mission_data), "date", date] call CBA_fnc_hashGet);
+                private _saved = [GVAR(mission_data), "date", date] call CBA_fnc_hashGet;
+                setdate _saved;
+
+                // The mission's Daytime lobby setting (BIS_fnc_paramDaytime) runs with the other postInit
+                // functions, after the modules, and sets the hour again (#1318). When the mission has it,
+                // set the saved date once more after start-up has finished.
+                private _daytimeParam = (("true" configClasses (missionConfigFile >> "Params")) findIf {
+                    (getText (_x >> "function")) == "BIS_fnc_paramDaytime"
+                }) > -1;
+                if (_daytimeParam) then {
+                    _saved spawn {
+                        waitUntil { sleep 0.5; missionNamespace getVariable ["bis_fnc_init", false] };
+                        if !((date select [0, 5]) isEqualTo (_this select [0, 5])) then {
+                            setDate _this;
+                            ["SYS_DATA - Saved date restored after the Daytime setting: %1", _this] call ALIVE_fnc_dump;
+                        };
+                    };
+                };
             };
 
             // Each side's Radio Log as saved, behind anything said since the mission started; the players
