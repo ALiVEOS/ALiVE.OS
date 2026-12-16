@@ -5454,12 +5454,14 @@ switch(_operation) do {
             // is the backstop), and AI trucks rarely hold 45km/h cross-country -
             // a tight window deleted the truck mid-drive
             private _timeout = ((_distance / (45/3.6)) * 3) max 300;
+            // the straight line is walked every 50 m, and 150 m of water in a row is sea, as OPCOM judges it. One wet
+            // point used to be enough, so a pond on the line (KH, 16 Dec, #1316) sent a vehicle's resupply by helicopter
             private _waterBlocked = false;
             private _routeDir = _sourcePos getDir _targetPos;
-            private _checkPos = +_sourcePos;
-            for "_step" from 0 to _distance step 50 do {
-                _checkPos = _checkPos getPos [50, _routeDir];
-                if (surfaceIsWater _checkPos) exitWith { _waterBlocked = true };
+            private _wetRun = 0;
+            for "_d" from 50 to (_distance - 50) step 50 do {
+                if (surfaceIsWater (_sourcePos getPos [_d, _routeDir])) then { _wetRun = _wetRun + 1 } else { _wetRun = 0 };
+                if (_wetRun >= 4) exitWith { _waterBlocked = true };
             };
             if (_waterBlocked) exitWith {
                 ["ARTY_RESUPPLY: water on the route to %1, no ground convoy - battery refills on its own timer", _callsign] call ALiVE_fnc_dump;
@@ -5706,12 +5708,14 @@ switch(_operation) do {
             private _timeout = ((_distance / _resupplySpeedMPS) * 1.5) max 120;
 
             // Check route for water obstacles (existing ML pattern).
+            // the straight line is walked every 50 m, and 150 m of water in a row is sea, as OPCOM judges it. One wet
+            // point used to be enough, so a pond on the line (KH, 16 Dec, #1316) sent a vehicle's resupply by helicopter
             private _waterBlocked = false;
             private _routeDir = _sourcePos getDir _targetPos;
-            private _checkPos = +_sourcePos;
-            for "_step" from 0 to _distance step 50 do {
-                _checkPos = _checkPos getPos [50, _routeDir];
-                if (surfaceIsWater _checkPos) exitWith { _waterBlocked = true };
+            private _wetRun = 0;
+            for "_d" from 50 to (_distance - 50) step 50 do {
+                if (surfaceIsWater (_sourcePos getPos [_d, _routeDir])) then { _wetRun = _wetRun + 1 } else { _wetRun = 0 };
+                if (_wetRun >= 4) exitWith { _waterBlocked = true };
             };
 
             // Set ETA variables on target for sitrep display.
