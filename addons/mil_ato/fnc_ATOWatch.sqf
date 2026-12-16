@@ -528,8 +528,38 @@ switch(_operation) do {
                 private _due = _when < 0 || {(_now - _when) > _stagger};
                 if (_due) then {
                     private _busy = [_task, "activeInZone", [_zone, ["CAP"]]] call ALIVE_fnc_ATOTask;
-                    if (count _busy == 0) then {
-                        private _answer = [_task, "scheduleCAP", [_zone, [getMarkerPos _zone], _now]] call ALIVE_fnc_ATOTask;
+                    // The patrol circles 2.5 km round its station, so the station is moved to the nearest spot in the
+                    // airspace where that circle stays out of the reach of enemy air defence known to be there; on KH
+                    // the patrols circled straight over the launchers and were brought down (Jman, 16 Dec). With no
+                    // such spot the airspace gets no patrol this time round.
+                    private _station = getMarkerPos _zone;
+                    private _ownSide = [_task, "side", ""] call ALIVE_fnc_hashGet;
+                    if (count _busy == 0 && {!isNil "ALiVE_fnc_airThreatAt"} && {_ownSide isEqualType ""} && {_ownSide != ""}) then {
+                        private _hit = [_ownSide, _station, 2500] call ALiVE_fnc_airThreatAt;
+                        if (_hit isNotEqualTo []) then {
+                            private _centre = _station;
+                            _station = [];
+                            private _far = (((getMarkerSize _zone) select 0) max ((getMarkerSize _zone) select 1));
+                            for "_r" from 1000 to (_far max 1000) step 1000 do {
+                                {
+                                    private _p = _centre getPos [_r, _x];
+                                    if (_p inArea _zone && {([_ownSide, _p, 2500] call ALiVE_fnc_airThreatAt) isEqualTo []}) exitWith { _station = _p };
+                                } forEach [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330];
+                                if (_station isNotEqualTo []) exitWith {};
+                            };
+                            if (_station isEqualTo []) then {
+                                ["ALIVE_fnc_ATOWatch - no patrol over %1 this time: all of it is within reach of enemy air defence (a %2 at %3)", _zone, _hit select 2, mapGridPosition (_hit select 0)] call ALiVE_fnc_dump;
+                            } else {
+                                ["ALIVE_fnc_ATOWatch - the patrol over %1 circles at %2, clear of a %3 at %4", _zone, mapGridPosition _station, _hit select 2, mapGridPosition (_hit select 0)] call ALiVE_fnc_dump;
+                            };
+                        };
+                    };
+                    if (count _busy == 0 && {_station isEqualTo []}) then {
+                        [_last, _zone, _now] call ALIVE_fnc_hashSet;
+                        _raised pushBack ["CAP", _zone, 0, ["held: under enemy air defence"]];
+                    };
+                    if (count _busy == 0 && {_station isNotEqualTo []}) then {
+                        private _answer = [_task, "scheduleCAP", [_zone, [_station], _now]] call ALIVE_fnc_ATOTask;
                         // The clock is set whether or not it was accepted.
                         // Otherwise a refusal is retried on every pass, which
                         // turns a denied patrol into a denial every minute for
