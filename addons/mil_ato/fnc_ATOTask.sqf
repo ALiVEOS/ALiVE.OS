@@ -234,6 +234,28 @@ switch(_operation) do {
         private _reroutable = _type in ["DCA","CAS","SEAD"];
         private _candidates = [];
 
+        // A helicopter is not sent to a target inside the reach of enemy air defence known to be there
+        // (anti-air vehicles, sites and soldiers with anti-air launchers, spawned or not): on KH they were
+        // brought down within a kilometre of it, one after another (Jman, 16 Dec). Jets still go. Asked once
+        // per faction, since the answer depends on whose aircraft it is. A ferry brings one hull home and is let be.
+        private _aaHere = createHashMap;
+        private _fnc_aaAt = {
+            private _f = _this;
+            private _hit = _aaHere get _f;
+            if (isNil "_hit") then {
+                private _fc = configFile >> "CfgFactionClasses" >> _f;
+                _hit = [];
+                if (isClass _fc && {!isNil "ALiVE_fnc_airThreatAt"} && {count _target >= 2} && {!(_target isEqualTo [0,0,0])}) then {
+                    _hit = [[east, west, resistance, civilian] param [getNumber (_fc >> "side"), civilian], _target] call ALiVE_fnc_airThreatAt;
+                };
+                _aaHere set [_f, _hit];
+                if (_hit isNotEqualTo []) then {
+                    ["ALIVE_fnc_ATOTask - %1 %2 at %3: no helicopter is sent, it is within %4 m of a %5 at %6", _f, _type, mapGridPosition _target, round (_hit select 1), _hit select 2, mapGridPosition (_hit select 0)] call ALiVE_fnc_dump;
+                };
+            };
+            _hit isNotEqualTo []
+        };
+
         {
             private _tail = _x;
             private _rec  = [_records, _tail, []] call ALIVE_fnc_hashGet;
@@ -295,7 +317,8 @@ switch(_operation) do {
                     if (_fuel >= _minFuel
                         && {_damage < 0.6}
                         && {!_needsTeeth || {_ordnance > 0}}
-                        && {!_patrol || {_class isKindOf "Plane"}}) then {
+                        && {!_patrol || {_class isKindOf "Plane"}}
+                        && {_type isEqualTo "FERRY" || {!(_class isKindOf "Helicopter")} || {!(_recFac call _fnc_aaAt)}}) then {
                         _candidates pushBack [_tail, _class, _rec, _state];
                     };
                 };

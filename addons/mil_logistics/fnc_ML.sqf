@@ -8868,6 +8868,23 @@ switch(_operation) do {
                             };
                         };
 
+                        // A helicopter insert whose landing is inside the reach of enemy air defence known to be there
+                        // (anti-air vehicles, sites and soldiers with anti-air launchers, spawned or not) goes by road: on
+                        // KH the lifts were flown straight in and brought down (Jman, 16 Dec). Only where the road can
+                        // take it: across water, from a ship, or delivering aircraft, it still flies.
+                        if (_eventType in ["HELI_INSERT", "HELI_PARADROP"] && {!_water} && {!_wetRoad} && {!_shipLaunch} && {!_atoRequest}
+                            && {count _testFromPos == 0} && {!isNil "ALiVE_fnc_airThreatAt"}) then {
+                            private _aaHit = [_side, _eventPosition] call ALiVE_fnc_airThreatAt;
+                            if (_aaHit isNotEqualTo []) then {
+                                _eventType = "STANDARD";
+                                if !([_event, "aaRoadLogged", false] call ALIVE_fnc_hashGet) then {
+                                    [_event, "aaRoadLogged", true] call ALIVE_fnc_hashSet;
+                                    ["ML - Delivery type: STANDARD (event %1: its landing at %2 is within %3 m of a %4 at %5, so it goes by road)",
+                                        _eventID, mapGridPosition _eventPosition, round (_aaHit select 1), _aaHit select 2, mapGridPosition (_aaHit select 0)] call ALiVE_fnc_dump;
+                                };
+                            };
+                        };
+
                         // Once per event and whenever its plan changes, not on every pass while it waits (468 times in
                         // 21 minutes on 4NP)
                         private _planLine = format ["AI LOGCOM Side: %1 Type: %2 From: %3 To: %4 Dist: %5m Water: %6 Heavy: %7",

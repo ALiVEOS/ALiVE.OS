@@ -2349,6 +2349,13 @@ class isAA
 	ALIVE_RECOMPILE;
 };
 
+class airThreatAt
+{
+	file = "\x\alive\addons\x_lib\functions\vehicles\fnc_airThreatAt.sqf";
+	ext = ".sqf";
+	ALIVE_RECOMPILE;
+};
+
 class isAntiAirCapable
 {
 	file = "\x\alive\addons\x_lib\functions\vehicles\fnc_isAntiAirCapable.sqf";
