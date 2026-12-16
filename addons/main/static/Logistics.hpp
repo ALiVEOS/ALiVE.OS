@@ -204,6 +204,7 @@ ALIVE_factionDefaultContainers = [] call ALIVE_fnc_hashCreate;
 #include "logistics\ProjectOPFOR.hpp"
 #include "logistics\BWMod.hpp"
 #include "logistics\RussianArmedForces2035.hpp"
+#include "logistics\Aegis.hpp"
 
 // load from config
 
