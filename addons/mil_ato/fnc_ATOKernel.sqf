@@ -615,6 +615,114 @@ private _fnc_takeoffAim = {
     _aim
 };
 
+// A leg that passes through the reach of enemy air defence known to be there goes round it by one waypoint
+// beside the circle (Jman, 16 Dec: aircraft flew straight over the launchers on the way in and out). Only the
+// nearest circle in the way is gone round, by its shorter clear side, and only within twice the straight
+// line; otherwise the leg stays straight. A circle over either end is left alone: the target can't be avoided,
+// and a helicopter isn't sent to a covered one anyway. The point is chosen once per sortie and leg and kept on
+// the aircraft, since a chain that changes is issued again from its first point, and dropped once passed.
+// Answers the waypoint, or [].
+#define DOGLEG_MARGIN 500
+#define DOGLEG_STRETCH 2
+#define DOGLEG_REACHED 800
+private _fnc_dogleg = {
+    params ["_obj", "_from", "_to", "_leg", "_sid"];
+    if !(_sid isEqualType "" && {_sid != ""} && {!isNil "ALiVE_fnc_airThreatAt"}) exitWith { [] };
+    private _key = format ["%1_%2", _sid, _leg];
+    private _kept = _obj getVariable ["ALiVE_mil_ato_dogleg", []];
+    private _w = [];
+    if !((_kept param [0, ""]) isEqualTo _key) then { _kept = [] };
+    if (_kept isNotEqualTo []) then {
+        _w = _kept select 1;
+    } else {
+        private _segDist = {
+            params ["_c", "_a", "_b"];
+            private _ab = [(_b select 0) - (_a select 0), (_b select 1) - (_a select 1)];
+            private _len2 = ((_ab select 0) ^ 2) + ((_ab select 1) ^ 2);
+            private _t = if (_len2 > 0) then { (((((_c select 0) - (_a select 0)) * (_ab select 0)) + (((_c select 1) - (_a select 1)) * (_ab select 1))) / _len2) max 0 min 1 } else { 0 };
+            _c distance2D [(_a select 0) + (_ab select 0) * _t, (_a select 1) + (_ab select 1) * _t, 0]
+        };
+        private _side = side group _obj;
+        private _threats = ([_side, [], 0, true] call ALiVE_fnc_airThreatAt) select {
+            (_from distance2D (_x select 0)) >= ((_x select 1) + DOGLEG_MARGIN) && {(_to distance2D (_x select 0)) >= ((_x select 1) + DOGLEG_MARGIN)}
+        };
+        private _block = _threats select { ([_x select 0, _from, _to] call _segDist) < ((_x select 1) + DOGLEG_MARGIN) };
+        if (_block isNotEqualTo []) then {
+            _block = [_block, [], { _from distance2D (_x select 0) }, "ASCEND"] call BIS_fnc_sortBy;
+            (_block select 0) params ["_c", "_reach", "_class"];
+            private _straight = _from distance2D _to;
+            private _dir = _from getDir _to;
+            private _best = []; private _bestLen = 1e9; private _long = 0;
+            private _wide = _reach + DOGLEG_MARGIN;
+            {
+                // push the waypoint out from the site until both legs clear its circle, or the way round grows too long
+                private _off = _x;
+                private _h = _wide * 1.05; private _p = []; private _len = 0;
+                while {
+                    _p = _c getPos [_h, _dir + _off];
+                    _p = [_p select 0, _p select 1, 0];
+                    _len = (_from distance2D _p) + (_p distance2D _to);
+                    _len <= DOGLEG_STRETCH * _straight
+                    // the aircraft lets the waypoint go up to DOGLEG_REACHED short of it and cuts the corner, so
+                    // both legs keep half that much more room (the corner it cuts is shallow)
+                    && {([_c, _from, _p] call _segDist) < (_wide + DOGLEG_REACHED / 2) || {([_c, _p, _to] call _segDist) < (_wide + DOGLEG_REACHED / 2)}}
+                } do { _h = _h + 250 };
+                if (_len > DOGLEG_STRETCH * _straight) then { _long = _long + 1 } else {
+                    // and that side must not run into any other site
+                    private _clear = (_threats findIf {
+                        ([_x select 0, _from, _p] call _segDist) < ((_x select 1) + DOGLEG_MARGIN)
+                        || {([_x select 0, _p, _to] call _segDist) < ((_x select 1) + DOGLEG_MARGIN)}
+                    }) < 0;
+                    if (_clear && {_len < _bestLen}) then { _best = _p; _bestLen = _len };
+                };
+            } forEach [90, -90];
+            private _why = switch (_long) do {
+                case 2: { format ["the way round is over %1 m against %2 m straight", round (DOGLEG_STRETCH * _straight), round _straight] };
+                case 1: { format ["one way round is blocked and the other is over %1 m against %2 m straight", round (DOGLEG_STRETCH * _straight), round _straight] };
+                default { "both sides are blocked" };
+            };
+            _w = _best;
+            if (_w isEqualTo []) then {
+                ["ALIVE_fnc_ATOKernel - sortie %1 (%2 leg, %3) flies straight past a %4 at %5: %6", _sid, _leg, typeOf _obj, _class, mapGridPosition _c, _why] call ALiVE_fnc_dump;
+            } else {
+                ["ALIVE_fnc_ATOKernel - sortie %1 (%2 leg, %3) goes round a %4 at %5 by %6 (%7 m against %8 m straight)", _sid, _leg, typeOf _obj, _class, mapGridPosition _c, mapGridPosition _w, round _bestLen, round _straight] call ALiVE_fnc_dump;
+            };
+        };
+        // a time limit, so an aircraft that never gets to the waypoint is not held on it: 1.5 times the detour
+        // at cruise speed (three quarters of its top speed, at least 30 m/s), counted from now
+        private _limit = 0; private _wideW = 0;
+        if (_w isNotEqualTo []) then {
+            private _cruise = ((getNumber (configOf _obj >> "maxSpeed")) / 3.6 * 0.75) max 30;
+            _limit = time + 1.5 * ((_obj distance2D _w) + (_w distance2D _to)) / _cruise;
+            _wideW = ((_block select 0) select 1) + DOGLEG_MARGIN;
+        };
+        _kept = [_key, _w, false, _limit, _wideW];
+        _obj setVariable ["ALiVE_mil_ato_dogleg", _kept];
+    };
+    // passed it: the aircraft came within DOGLEG_REACHED of the waypoint once. Being nearer the end than the
+    // waypoint is says nothing when the waypoint lies well out to the side, and dropping it early turns the
+    // aircraft straight back through the circle.
+    if (_w isNotEqualTo []) then {
+        if (_kept param [2, false]) then { _w = [] } else {
+            private _why = "";
+            if ((_obj distance2D _w) < DOGLEG_REACHED) then { _why = "reached" } else {
+                // ways out for one that never gets there: pulled into a fight, a slow helicopter, a hill in the way
+                if (time > (_kept param [3, 1e9])) then { _why = "took too long to get there, so it goes straight on" } else {
+                    if (((_w distance2D _to) - (_obj distance2D _to)) > (_kept param [4, 1e9])) then { _why = "is already well past it, so it goes straight on" };
+                };
+            };
+            if (_why != "") then {
+                _obj setVariable ["ALiVE_mil_ato_dogleg", [_key, _w, true]];
+                if (_why != "reached") then {
+                    ["ALIVE_fnc_ATOKernel - sortie %1 (%2 leg, %3) lets go of its way round at %4: it %5", _sid, _leg, typeOf _obj, mapGridPosition _w, _why] call ALiVE_fnc_dump;
+                };
+                _w = [];
+            };
+        };
+    };
+    _w
+};
+
 // How the request wants its sortie flown, as an order chain the effector can
 // take: [[type, position], ...]. Order NAMES come from the tasker or the state
 // table; turning a name into a place needs the sortie and the home, and this
@@ -665,12 +773,23 @@ private _fnc_resolveOrders = {
                     _out pushBack ["MOVE", _homePos getPos [1200, _dir]];
                 };
             };
-            case "MOVE_STATION": { _out pushBack ["MOVE", _targetPos] };
+            case "MOVE_STATION": {
+                if (_hasTarget && {(_tuple select 0) isNotEqualTo "FERRY"}) then {
+                    private _w = [_obj, _homePos, _targetPos, "out", _tuple param [4, ""]] call _fnc_dogleg;
+                    if (_w isNotEqualTo []) then { _out pushBack ["MOVE", _w] };
+                };
+                _out pushBack ["MOVE", _targetPos];
+            };
             case "EXECUTE":      { _out pushBack ["SAD", _targetPos] };
             // An approach fix between the target and home, so the aircraft
             // arrives near home rather than overflying it and coming back.
             case "MOVE_APPROACH": {
-                _out pushBack ["MOVE", _homePos getPos [800, _homePos getDir _targetPos]];
+                private _fix = _homePos getPos [800, _homePos getDir _targetPos];
+                if (_hasTarget && {(_tuple select 0) isNotEqualTo "FERRY"}) then {
+                    private _w = [_obj, _targetPos, _fix, "in", _tuple param [4, ""]] call _fnc_dogleg;
+                    if (_w isNotEqualTo []) then { _out pushBack ["MOVE", _w] };
+                };
+                _out pushBack ["MOVE", _fix];
             };
             case "LOITER": {
                 if (_state in ["ENROUTE","ON_STATION"]) then {

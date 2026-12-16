@@ -26,10 +26,11 @@ Parameters:
     0: SIDE or STRING - the side whose aircraft would fly there
     1: ARRAY - the position
     2: NUMBER (optional) - extra margin in metres added to every reach (default 0)
+    3: BOOL (optional) - true to answer every known threat instead, whatever the position (default false)
 
 Returns:
     ARRAY - [position, reach, class] of the first threat that reaches the
-    position, or [] when none does
+    position, or [] when none does; with 3 true, an array of all of them
 
 Examples:
     (begin example)
@@ -48,10 +49,10 @@ Author:
 #define REACH_GUN 3000
 #define REACH_MAX 8000
 
-params [["_side", sideUnknown, [sideUnknown, ""]], ["_pos", [], [[]]], ["_margin", 0, [0]]];
+params [["_side", sideUnknown, [sideUnknown, ""]], ["_pos", [], [[]]], ["_margin", 0, [0]], ["_all", false, [false]]];
 
 if (_side isEqualType "") then { _side = [_side] call ALIVE_fnc_sideTextToObject };
-if (count _pos < 2 || {!(_side in [west, east, resistance])}) exitWith { [] };
+if ((!_all && {count _pos < 2}) || {!(_side in [west, east, resistance])}) exitWith { [] };
 
 // how far a class reaches, worked out once: 0 is not air defence
 if (isNil "ALiVE_airThreatReach") then { ALiVE_airThreatReach = createHashMap };
@@ -173,5 +174,6 @@ if (time - (_held select 0) > REFRESH) then {
     ALiVE_airThreatLists set [_key, _held];
 };
 
+if (_all) exitWith { +(_held select 1) };
 private _i = (_held select 1) findIf { (_pos distance2D (_x select 0)) < ((_x select 1) + _margin) };
 if (_i < 0) then { [] } else { +((_held select 1) select _i) }
