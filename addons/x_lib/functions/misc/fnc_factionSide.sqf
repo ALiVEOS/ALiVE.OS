@@ -40,9 +40,11 @@ if ((missionNamespace getVariable ["ALiVE_GAMEMODE", ""]) == "outbreak" && {_thi
 };
 
 // A compiled faction whose name has no faction config of its own (Override mode with a made-up name) takes the side its
-// custom mapping names, rather than reading as EAST (F244).
-if (!isClass _class && {!isNil "ALiVE_factionCustomMappings"} && {_this isEqualType ""} && {_this in (ALiVE_factionCustomMappings select 1)}) exitWith {
-    private _mapped = toUpper ([[ALiVE_factionCustomMappings, _this] call ALiVE_fnc_hashGet, "Side", ""] call ALiVE_fnc_hashGet);
+// custom mapping names, rather than reading as EAST (F244). So does a mapping marked SideFromMapping: Project OPFOR's
+// North Korea, Syria and Turkey configs say WEST while their men, vehicles and groups are EAST or independent.
+private _mapping = if (!isNil "ALiVE_factionCustomMappings" && {_this isEqualType ""} && {_this in (ALiVE_factionCustomMappings select 1)}) then { [ALiVE_factionCustomMappings, _this] call ALiVE_fnc_hashGet } else { [] };
+if (_mapping isNotEqualTo [] && {!isClass _class || {([_mapping, "SideFromMapping", false] call ALiVE_fnc_hashGet) isEqualTo true}}) exitWith {
+    private _mapped = toUpper ([_mapping, "Side", ""] call ALiVE_fnc_hashGet);
     switch (_mapped) do {
         case "WEST": {WEST};
         case "GUER";

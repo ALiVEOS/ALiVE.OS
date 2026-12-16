@@ -795,7 +795,10 @@ private _resolveGroup = {
                 if (_ft != "" && {_ft != toLower _faction} && {isClass (configFile >> "CfgFactionClasses" >> _ft)}) then {
                     _faction = configName (configFile >> "CfgFactionClasses" >> _ft);
                 };
-                private _side = [getNumber (configFile >> "CfgFactionClasses" >> _faction >> "side")] call _sideOf;
+                // the config's side, unless the faction's ALiVE mapping is marked SideFromMapping (Project OPFOR's
+                // North Korea, Syria and Turkey say WEST while their groups are EAST or independent)
+                private _fm = if (!isNil "ALIVE_factionCustomMappings" && {_faction in (ALIVE_factionCustomMappings select 1)}) then { [ALIVE_factionCustomMappings, _faction] call ALIVE_fnc_hashGet } else { [] };
+                private _side = [[getNumber (configFile >> "CfgFactionClasses" >> _faction >> "side"), [_faction call ALiVE_fnc_factionSide] call ALIVE_fnc_sideObjectToNumber] select (_fm isNotEqualTo [] && {([_fm, "SideFromMapping", false] call ALIVE_fnc_hashGet) isEqualTo true})] call _sideOf;
                 if (_side != "") then { _hits pushBack [(toLower _faction) + ">" + toLower configName _cfg, _faction, _side, _cfg, getText (_cfg >> "name")] };
             };
         };

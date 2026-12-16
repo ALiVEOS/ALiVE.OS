@@ -959,6 +959,12 @@ switch(_operation) do {
             ["_factionList", missionNamespace getVariable ["ALIVE_PR_FACTIONLIST", []]]
         ];
         private _sideNumber = [_sideText] call ALIVE_fnc_sideTextToNumber;
+        // a faction's side as its config gives it, unless its ALiVE mapping is marked SideFromMapping
+        // (Project OPFOR's North Korea, Syria and Turkey say WEST while their men and vehicles are not)
+        private _factionSideNumber = {
+            private _m = if (!isNil "ALIVE_factionCustomMappings" && {_this in (ALIVE_factionCustomMappings select 1)}) then { [ALIVE_factionCustomMappings, _this] call ALIVE_fnc_hashGet } else { [] };
+            if (_m isNotEqualTo [] && {([_m, "SideFromMapping", false] call ALIVE_fnc_hashGet) isEqualTo true}) then { [_this call ALiVE_fnc_factionSide] call ALIVE_fnc_sideObjectToNumber } else { getNumber (configFile >> "CfgFactionClasses" >> _this >> "side") }
+        };
         private _restrictionType = _logic getVariable ["pr_restrictionType", DEFAULT_RESTRICTION_TYPE];
         private _filterFriendlyFactions = missionNamespace getVariable ["ALIVE_pr_filterFriendlyFactions", DEFAULT_FILTER_FRIENDLY_FACTIONS];
         private _merged = _logic getVariable ["pr_factionWhitelist", []];
@@ -980,7 +986,7 @@ switch(_operation) do {
         // below takes in other sides' and neutral vehicles too.
         private _sideFactions = _factionList;
         if (!_filterFriendlyFactions && {count _merged == 0}) then {
-            _sideFactions = (("true" configClasses (configFile >> "CfgFactionClasses")) select {getNumber (_x >> "side") == _sideNumber}) apply {configName _x};
+            _sideFactions = (("true" configClasses (configFile >> "CfgFactionClasses")) select {((configName _x) call _factionSideNumber) == _sideNumber}) apply {configName _x};
         };
 
         // get sorted config data
@@ -1024,7 +1030,7 @@ switch(_operation) do {
                         [_sortedVehicles, _category, _list] call ALiVE_fnc_hashSet;
                     };
                 } forEach (_tempVehicles select 1);
-            } forEach (_sideFactions select { getNumber (configFile >> "CfgFactionClasses" >> _x >> "side") != _sideNumber });
+            } forEach (_sideFactions select { (_x call _factionSideNumber) != _sideNumber });
         }else{
             {
                 private _tempVehicles = [_x,_blacklist,_whitelist, _civ] call ALIVE_fnc_sortCFGVehiclesByFactionClass;
@@ -1099,7 +1105,7 @@ switch(_operation) do {
                 if (!isNil "_factionGroups" && {_factionGroups isEqualType []} && {count (_factionGroups select 1) > 0}) then {
                     [_sortedGroups, _faction, _factionGroups] call ALiVE_fnc_hashSet;
                 };
-            } forEach (_sideFactions select { !(_x in (_sortedGroups select 1)) && {getNumber (configFile >> "CfgFactionClasses" >> _x >> "side") != _sideNumber} });
+            } forEach (_sideFactions select { !(_x in (_sortedGroups select 1)) && {(_x call _factionSideNumber) != _sideNumber} });
         }else{
             {
                 private _tempGroups = [_sideText, _x] call ALIVE_fnc_sortCFGGroupsByFaction;
