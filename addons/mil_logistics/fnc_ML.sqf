@@ -6467,21 +6467,41 @@ switch(_operation) do {
 
                         // --- Phase 3: SERVICE ---
                         if (_phase == 3 && {alive _targetVeh}) then {
-                            _targetVeh setVariable ["ALIVE_resupply_state", "servicing", true];
-                            sleep 30;  // Simulate strikedown period.
+                            // A load set down well away from its pad (865 m, NUC, 16 Dec, #1315) still serviced the
+                            // vehicle as if it had arrived. One more than 150 m from the pad (or 400 m from the vehicle
+                            // if no pad was put down) now fails the delivery, so another is sent; after three failed
+                            // tries it is serviced anyway, as a timed-out delivery is.
+                            private _landed = if (!isNull _crate && {alive _crate}) then { getPos _crate } else { [] };
+                            private _offBy = -1;
+                            if (_landed isNotEqualTo []) then {
+                                _offBy = if (_dropPos isNotEqualTo []) then { _landed distance2D _dropPos } else { (_landed distance2D _targetVeh) - 250 };
+                            };
+                            private _short = _offBy > 150 && {(_targetVeh getVariable ["ALIVE_resupply_retries", 0]) < 3};
 
-                            [_targetVeh] call ALIVE_fnc_resupplyService;
+                            if (_short) then {
+                                _targetVeh setVariable ["ALIVE_resupply_state", "failed", true];
+                                _targetVeh setVariable ["ALIVE_resupply_inProgress", false, true];
+                                _targetVeh setVariable ["ALIVE_resupply_vehicle", objNull, true];
+                                _targetVeh setVariable ["ALIVE_resupply_retries", (_targetVeh getVariable ["ALIVE_resupply_retries", 0]) + 1, true];
+                                if (!isNull _crate && {alive _crate}) then { deleteVehicle _crate };
+                                ["LOGCOM_RESUPPLY HELI: the load for %1 came down %2 m from the drop point, too far to count, so the delivery failed and the heli RTB", _callsign, round (_landed distance2D (if (_dropPos isNotEqualTo []) then { _dropPos } else { getPos _targetVeh }))] call ALiVE_fnc_dump;
+                            } else {
+                                _targetVeh setVariable ["ALIVE_resupply_state", "servicing", true];
+                                sleep 30;  // Simulate strikedown period.
 
-                            _targetVeh setVariable ["ALIVE_resupply_state", "complete", true];
-                            _targetVeh setVariable ["ALIVE_resupply_inProgress", false, true];
-                            _targetVeh setVariable ["ALIVE_resupply_vehicle", objNull, true];
-                            _targetVeh setVariable ["ALIVE_resupply_lastDispatch", serverTime, true];
-                            _targetVeh setVariable ["ALIVE_resupply_retries", 0, true];
+                                [_targetVeh] call ALIVE_fnc_resupplyService;
 
-                            // Delete crate.
-                            if (!isNull _crate && {alive _crate}) then { deleteVehicle _crate };
+                                _targetVeh setVariable ["ALIVE_resupply_state", "complete", true];
+                                _targetVeh setVariable ["ALIVE_resupply_inProgress", false, true];
+                                _targetVeh setVariable ["ALIVE_resupply_vehicle", objNull, true];
+                                _targetVeh setVariable ["ALIVE_resupply_lastDispatch", serverTime, true];
+                                _targetVeh setVariable ["ALIVE_resupply_retries", 0, true];
 
-                            ["LOGCOM_RESUPPLY HELI: Service complete for %1, heli RTB", _callsign] call ALiVE_fnc_dump;
+                                // Delete crate.
+                                if (!isNull _crate && {alive _crate}) then { deleteVehicle _crate };
+
+                                ["LOGCOM_RESUPPLY HELI: Service complete for %1, heli RTB", _callsign] call ALiVE_fnc_dump;
+                            };
 
                             // Heli RTB and cleanup.
                             _heli flyInHeight PARADROP_HEIGHT;
