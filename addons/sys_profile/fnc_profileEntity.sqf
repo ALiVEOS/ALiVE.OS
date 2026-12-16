@@ -873,10 +873,114 @@ switch(_operation) do {
                     _path = _kept;
                 };
 
+                // A group on foot crosses a bridge in single file at a walk, or the men on its flanks walk off
+                // the sides of the deck (Rob_FZ1, 21 Nov). The route goes through both ends of a bridge it crosses
+                // (the pathfinder's bridgeDetour), so the point at the near end of such a pair gets a waypoint
+                // condition that, once the leader is within 60 m of it, notes the group's formation and speed and
+                // sets FILE and LIMITED. A watcher sets them back once no man of it is on a bridge, or after 90 s if
+                // it never got onto one (new orders, a fight), and always after 10 minutes, so the group is never
+                // left in single file. A group led by a player is never touched.
+                private _fileAt = [];
+                if (!_navalRoute && {count _path > 1}) then {
+                    // on foot: in no vehicle, neither commanding one nor riding in one
+                    private _onFoot = ([_logic,"vehiclesInCommandOf",[]] call ALiVE_fnc_hashGet) isEqualTo [] && {([_logic,"vehiclesInCargoOf",[]] call ALiVE_fnc_hashGet) isEqualTo []};
+                    if (_onFoot) then {
+                        private _fnc_bridgeEnd = {
+                            ((_this nearRoads 25) findIf {
+                                private _info = getRoadInfo _x;
+                                (_info select 8) && {((_info select 6) distance2D _this) < 15 || {((_info select 7) distance2D _this) < 15}}
+                            }) >= 0
+                        };
+                        // a leg that runs over a deck without stopping at its ends (a straight route along the
+                        // bridge) gets both ends put in, so the group lines up before it and spreads after it
+                        private _fnc_deckAt = {
+                            ((_this nearRoads 15) select {
+                                private _info = getRoadInfo _x;
+                                (_info select 8) && {
+                                    private _s = _info select 6;
+                                    private _vx = ((_info select 7) select 0) - (_s select 0);
+                                    private _vy = ((_info select 7) select 1) - (_s select 1);
+                                    private _len2 = _vx * _vx + _vy * _vy;
+                                    private _t = if (_len2 == 0) then {0} else {
+                                        0 max ((((_this select 0) - (_s select 0)) * _vx + ((_this select 1) - (_s select 1)) * _vy) / _len2) min 1
+                                    };
+                                    ([(_s select 0) + _t * _vx, (_s select 1) + _t * _vy] distance2D _this) < ((_info select 1) / 2 + 4)
+                                }
+                            })
+                        };
+                        private _deep = (missionNamespace getVariable ["ALiVE_pathfinding_seaLevel", 0]) - (missionNamespace getVariable ["ALiVE_pathfinding_waterMargin", 0]);
+                        private _withEnds = [_path select 0];
+                        for "_k" from 1 to (count _path - 1) do {
+                            private _a = _path select (_k - 1);
+                            private _b = _path select _k;
+                            private _d = _a distance2D _b;
+                            private _dir = _a getDir _b;
+                            private _hit = [];
+                            for "_m" from 10 to (_d - 10) step 10 do {
+                                private _q = _a getPos [_m, _dir];
+                                // only over water, where a bridge is worth checking for (cheap first)
+                                if ((getTerrainHeightASL _q) < _deep) then { _hit = [_q select 0, _q select 1] call _fnc_deckAt };
+                                if (_hit isNotEqualTo []) exitWith {};
+                            };
+                            if (_hit isNotEqualTo []) then {
+                                // the ends of the bridge pieces round about, nearest the leg's start and its end
+                                private _pts = [];
+                                {
+                                    private _info = getRoadInfo _x;
+                                    if (_info select 8) then { { _pts pushBack [_x select 0, _x select 1, 0] } forEach [_info select 6, _info select 7] };
+                                } forEach ((getPosATL (_hit select 0)) nearRoads 300);
+                                if (count _pts > 1) then {
+                                    private _near = ([_pts, [], { _x distance2D _a }, "ASCEND"] call BIS_fnc_sortBy) select 0;
+                                    private _far = ([_pts, [], { _x distance2D _b }, "ASCEND"] call BIS_fnc_sortBy) select 0;
+                                    if ((_near distance2D _far) > 10) then {
+                                        if ((_near distance2D _a) > 15) then { _withEnds pushBack _near };
+                                        if ((_far distance2D _b) > 15) then { _withEnds pushBack _far };
+                                    };
+                                };
+                            };
+                            _withEnds pushBack _b;
+                        };
+                        _path = _withEnds;
+                        private _ends = _path apply { [_x select 0, _x select 1] call _fnc_bridgeEnd };
+                        for "_i" from 0 to (count _path - 2) do {
+                            if ((_ends select _i) && {_ends select (_i + 1)}) then { _fileAt pushBack _i };
+                        };
+                    };
+                    if (_fileAt isNotEqualTo [] && {isNil "ALiVE_profile_bridgeFileWatch"}) then {
+                        ALiVE_profile_bridgeFileWatch = {
+                            params ["_g"];
+                            private _t0 = time; private _seen = false;
+                            waitUntil {
+                                sleep 3;
+                                private _s = if (isNull _g) then { nil } else { _g getVariable "ALiVE_bridgeFile" };
+                                if (isNil "_s") exitWith { true };
+                                private _onDeck = ((units _g) findIf { alive _x && {((_x nearRoads 20) findIf { (getRoadInfo _x) select 8 }) >= 0} }) >= 0;
+                                if (_onDeck) then { _seen = true };
+                                if ((!_onDeck && {_seen || {time - _t0 > 90}}) || {time - _t0 > 600}) exitWith {
+                                    if (!isPlayer leader _g) then { _g setFormation (_s select 0); _g setSpeedMode (_s select 1) };
+                                    _g setVariable ["ALiVE_bridgeFile", nil];
+                                    true
+                                };
+                                false
+                            };
+                        };
+                        publicVariable "ALiVE_profile_bridgeFileWatch";
+                    };
+                };
+
                 if (count _path > 0) then {
+                    private _onAct = [_waypointTemplate,"statements",""] call ALiVE_fnc_hashGet;
+                    _onAct = if (_onAct isEqualType [] && {count _onAct > 1}) then { _onAct select 1 } else { "" };
+                    private _n = -1;
                     _path = _path apply {
+                        _n = _n + 1;
                         private _tempWP = +_waypointTemplate;
                         [_tempWP,"position", _x] call ALiVE_fnc_hashSet;
+                        if (_n in _fileAt) then {
+                            [_tempWP,"statements", [format [
+                                "call { if (!isPlayer this && {(this distance2D %1) < 60} && {isNil {(group this) getVariable 'ALiVE_bridgeFile'}} && {!isNil 'ALiVE_profile_bridgeFileWatch'}) then { private _g = group this; _g setVariable ['ALiVE_bridgeFile', [formation _g, speedMode _g]]; _g setFormation 'FILE'; _g setSpeedMode 'LIMITED'; [_g] spawn ALiVE_profile_bridgeFileWatch }; true }",
+                                [_x select 0, _x select 1]], _onAct]] call ALiVE_fnc_hashSet;
+                        };
 
                         _tempWP
                     };
