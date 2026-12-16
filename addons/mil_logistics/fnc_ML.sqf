@@ -6205,8 +6205,8 @@ switch(_operation) do {
 
                     // Recalculate timeout for air travel (faster than truck).
                     private _airSpeedMPS = 65 / 3.6;  // ~65 km/h slingloaded.
-                    // plus the time over the spot: up to 80 s nudged over it, then the ropes paid out and the load settled
-                    private _heliTimeout = (((_distance / _airSpeedMPS) * 1.5) max SLINGLOAD_DROP_TIMEOUT) + 150;
+                    // plus the time over the spot: up to 90 s hovering and 3 min nudged over it, then the ropes paid out and the load settled
+                    private _heliTimeout = (((_distance / _airSpeedMPS) * 1.5) max SLINGLOAD_DROP_TIMEOUT) + 350;
 
                     _targetVeh setVariable ["ALIVE_resupply_eta", _heliTimeout, true];
                     _targetVeh setVariable ["ALIVE_resupply_startTime", serverTime, true];
@@ -6228,6 +6228,7 @@ switch(_operation) do {
                         private _nudge = scriptNull;
                         private _nudgeT = -1;     // serverTime the nudge began, -1 not yet
                         private _winchDone = -1;  // serverTime the ropes will have paid out, -1 not yet
+                        private _descT0 = -1;     // serverTime DESCENT began, -1 not yet
 
                         // --- Helper: cleanup and exit ---
                         private _fnc_cleanup = {
@@ -6349,6 +6350,7 @@ switch(_operation) do {
                                     _heli landAt _dropPad;
                                     _heli flyInHeight 30;
                                     _lastLandAtTime = serverTime;
+                                    _descT0 = serverTime;
 
                                     ["LOGCOM_RESUPPLY HELI: Phase DESCENT for %1, LZ at %2", _callsign, _dropPos] call ALiVE_fnc_dump;
                                 };
@@ -6374,21 +6376,28 @@ switch(_operation) do {
                                 // ground under its hover, and the load is let go once it is down.
                                 private _slungObj = getSlingLoad _heli;
                                 if (!isNull _slungObj && {_dropPos isNotEqualTo []}) then {
-                                    if (_nudgeT < 0 && {(_heli distance2D _dropPos) < 300} && {abs (speed _heli) < 15}) then {
+                                    // A CH-47 on KH hovered over its base further than 300 m from the pad (15 Dec), so the nudge
+                                    // never began and it hung there until the delivery's time limit, which then failed it and sent
+                                    // another. Once it has hovered 90 s into the descent it is nudged from wherever it stopped. One
+                                    // stopped 1.5 km out (NUC, 16 Dec) got only 700 m closer at 4 m/s, so a far one is moved at up to
+                                    // 12 m/s, slowing to 4 m/s over the last 20 m, for the time that needs (3 min at most); the load
+                                    // goes down where it gets to.
+                                    private _padD = _heli distance2D _dropPos;
+                                    if (_nudgeT < 0 && {abs (speed _heli) < 15} && {_padD < 300 || {_descT0 >= 0 && {(serverTime - _descT0) > 90}}}) then {
                                         _nudgeT = serverTime;
-                                        _nudge = [_heli, +_dropPos] spawn {
-                                            params ["_h", "_s"];
+                                        _nudge = [_heli, +_dropPos, ((_padD / 10) + 30) max 80 min 180] spawn {
+                                            params ["_h", "_s", "_for"];
                                             private _t0 = time;
-                                            while { alive _h && {!isNull getSlingLoad _h} && {(_h distance2D _s) > 8} && {(time - _t0) < 80} } do {
+                                            while { alive _h && {!isNull getSlingLoad _h} && {(_h distance2D _s) > 8} && {(time - _t0) < _for} } do {
                                                 private _dir = _h getDir _s;
-                                                private _sp = ((_h distance2D _s) / 5) min 4;
+                                                private _sp = ((_h distance2D _s) / 5) min (4 max (((_h distance2D _s) - 20) / 5) min 12);
                                                 _h setVelocity [(sin _dir) * _sp, (cos _dir) * _sp, (velocity _h) select 2];
                                                 sleep 0.1;
                                             };
                                         };
-                                        ["LOGCOM_RESUPPLY HELI: %1 stopped %2 m from its pad, nudging it over", _callsign, round (_heli distance2D _dropPos)] call ALiVE_fnc_dump;
+                                        ["LOGCOM_RESUPPLY HELI: %1 stopped %2 m from its pad, %3 s into the descent, nudging it over", _callsign, round _padD, round (serverTime - _descT0)] call ALiVE_fnc_dump;
                                     };
-                                    if (_nudgeT >= 0 && {_winchDone < 0} && {scriptDone _nudge || {(serverTime - _nudgeT) > 85}}) then {
+                                    if (_nudgeT >= 0 && {_winchDone < 0} && {scriptDone _nudge || {(serverTime - _nudgeT) > 185}}) then {
                                         if (!scriptDone _nudge) then { terminate _nudge };
                                         // getPos: above the surface, the sea included
                                         private _agl = (getPos _slungObj) select 2;
@@ -6404,6 +6413,13 @@ switch(_operation) do {
                                     if (_slungAGL <= ([SLINGLOAD_DROP_HEIGHT, 1] select (_winchDone >= 0)) || {_winchDone >= 0 && {serverTime > _winchDone}}) then {
                                         _phase = 2;
                                         ["LOGCOM_RESUPPLY HELI: Phase RELEASE for %1, AGL=%2m", _callsign, _slungAGL] call ALiVE_fnc_dump;
+                                    } else {
+                                        // still not down 6 min into the descent (circling, or never slowing enough to be
+                                        // nudged): the load goes down where it is, under a parachute if it's high up
+                                        if (_descT0 >= 0 && {(serverTime - _descT0) > 360}) then {
+                                            _phase = 2;
+                                            ["LOGCOM_RESUPPLY HELI: %1 still not down %2 s into the descent, %3 m from its pad, letting go of the load at AGL %4m", _callsign, round (serverTime - _descT0), round (_heli distance2D _dropPos), round _slungAGL] call ALiVE_fnc_dump;
+                                        };
                                     };
                                 };
                             };
