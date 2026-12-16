@@ -153,6 +153,10 @@ ALiVE_diag_kindsH = [] spawn {
             private _n = [0, 0, 0, 0, 0, 0, 0];
             private _wrecks = 0;
             private _classes = createHashMap;
+            // each kind by class, and for real vehicles and static weapons whether a profile owns them: shows whether
+            // a rise is profiles spawning round a player (they carry a profileID) or objects nothing will tidy away
+            private _byKind = _n apply { createHashMap };
+            private _noProfile = [0, 0];
             {
                 if (!isNull _x) then {
                     private _c = typeOf _x;
@@ -173,13 +177,29 @@ ALiVE_diag_kindsH = [] spawn {
                     _n set [_k, (_n select _k) + 1];
                     if (_k == 0 && {!alive _x}) then { _wrecks = _wrecks + 1 };
                     _classes set [_c, (_classes getOrDefault [_c, 0]) + 1];
+                    private _h = _byKind select _k;
+                    _h set [_c, (_h getOrDefault [_c, 0]) + 1];
+                    if (_k < 2 && {(_x getVariable ["profileID", ""]) isEqualTo ""}) then { _noProfile set [_k, (_noProfile select _k) + 1] };
                 };
             } forEach _all;
-            private _top = (keys _classes) apply { [_classes get _x, _x] };
-            _top sort false;
+            private _fnc_top = {
+                params ["_h", "_count"];
+                private _t = (keys _h) apply { [_h get _x, _x] };
+                _t sort false;
+                ((_t select [0, _count]) apply { format ["%1 x%2", _x select 1, _x select 0] }) joinString ", "
+            };
             ["Vehicle count by kind: %1 in all: %2 (wrecks among the real vehicles: %3). Most common: %4", count _all,
                 (_names apply { format ["%1 %2", _x, _n select (_names find _x)] }) joinString ", ", _wrecks,
-                ((_top select [0, 8]) apply { format ["%1 x%2", _x select 1, _x select 0] }) joinString ", "] call ALiVE_fnc_dump;
+                [_classes, 8] call _fnc_top] call ALiVE_fnc_dump;
+            ["Vehicle count, real vehicles: %1 with no ALiVE profile; most common: %2. Static weapons: %3 with no ALiVE profile; most common: %4",
+                _noProfile select 0, [_byKind select 0, 5] call _fnc_top,
+                _noProfile select 1, [_byKind select 1, 5] call _fnc_top] call ALiVE_fnc_dump;
+            // the grass cutters are left out of the props: there are about 120 of them and they stay put, so a prop
+            // that keeps growing would sit below them (they still show in the count line above)
+            private _props = +(_byKind select 3);
+            { _props deleteAt _x } forEach ["ClutterCutter_EP1", "Land_ClutterCutter_small_F", "Land_ClutterCutter_medium_F"];
+            ["Vehicle count, furniture and props most common (grass cutters left out): %1. Other most common: %2",
+                [_props, 5] call _fnc_top, [_byKind select 6, 5] call _fnc_top] call ALiVE_fnc_dump;
             sleep 600;
         } else {
             sleep 15;
