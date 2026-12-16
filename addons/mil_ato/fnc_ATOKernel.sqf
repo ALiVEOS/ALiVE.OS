@@ -3904,6 +3904,33 @@ switch(_operation) do {
                                 // side of the object, not its group: an empty vehicle reads as civilian and is left alone
                                 alive _x && {side _x != civilian} && {(_ourSide getFriend side _x) < 0.6}
                             };
+                            // Enemy air defence within a kilometre of the target is taken on first (Jman, 16 Dec): on KH the
+                            // aircraft worked the target while the launcher beside it shot them down. It is shown, and put at
+                            // the front of the planned targets, so the crew is pointed at it before anything else.
+                            if (isNil "ALiVE_ATO_aaLauncher") then { ALiVE_ATO_aaLauncher = createHashMap };
+                            private _aaNear = ((_casTuple select 1) nearEntities [["Man","LandVehicle","StaticWeapon"], 1000]) select {
+                                alive _x && {side _x != civilian} && {(_ourSide getFriend side _x) < 0.6}
+                                && {
+                                    if (_x isKindOf "Man") then {
+                                        private _wpn = secondaryWeapon _x;
+                                        _wpn != "" && {isNull objectParent _x} && {
+                                            private _r = ALiVE_ATO_aaLauncher get _wpn;
+                                            if (isNil "_r") then {
+                                                _r = (getArray (configFile >> "CfgWeapons" >> _wpn >> "magazines")) findIf {
+                                                    private _am = configFile >> "CfgAmmo" >> getText (configFile >> "CfgMagazines" >> _x >> "ammo");
+                                                    getNumber (_am >> "airLock") > 1 || {getNumber (_am >> "missileLockMaxSpeed") >= 150}
+                                                } > -1;
+                                                ALiVE_ATO_aaLauncher set [_wpn, _r];
+                                            };
+                                            _r
+                                        }
+                                    } else { [typeOf _x] call ALiVE_fnc_isAntiAirCapable }
+                                }
+                            };
+                            if (_aaNear isNotEqualTo []) then {
+                                _aaNear = [_aaNear, [], { _x distance2D (_casTuple select 1) }, "ASCEND"] call BIS_fnc_sortBy;
+                                _planned = (_aaNear + _planned) arrayIntersect (_aaNear + _planned);
+                            };
                             private _shown = (_planned + _ground) arrayIntersect (_planned + _ground);
                             if (_shown isNotEqualTo []) then {
                                 private _casEffect = [_logic, "effect"] call _fnc_piece;
