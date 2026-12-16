@@ -75,27 +75,28 @@ if (_categorySelector isEqualTo []) then {
         // longer holds a position for one caught partway through "destroy" (its keys go one at a time).
         // The side and type slots shift the same way, and comparing a list there with == throws.
         _filtered = _near select {
-            private _entry = _x select 2;
-            if !((_entry param [2, 0]) isEqualTypeParams [0,0,0] && {(_entry param [3, 0]) isEqualType ""} && {(_entry param [5, 0]) isEqualType ""}) then {false} else {
+            // copy the slots out first: a destroy can empty the entry between this check and the compares below
+            ((_x select 2) select [0, 7]) params ["", "", ["_ePos", 0], ["_eSide", 0], "", ["_eType", 0], ["_eObjType", ""]];
+            if !(_ePos isEqualTypeParams [0,0,0] && {_eSide isEqualType ""} && {_eType isEqualType ""}) then {false} else {
                 private _sideMatches = if (!_hasSideFilter) then {
                     true
                 } else {
                     if (_categorySide isEqualType []) then {
-                        (_x select 2 select 3) in _categorySide
+                        _eSide in _categorySide
                     } else {
-                        (_x select 2 select 3) == _categorySide
+                        _eSide == _categorySide
                     }
                 };
 
-                private _typeMatches = !_hasTypeFilter || {(_x select 2 select 5) == _categoryType};
+                private _typeMatches = !_hasTypeFilter || {_eType == _categoryType};
 
                 private _objectTypeMatches = if (!_hasObjectTypeFilter) then {
                     true
                 } else {
                     if (_categoryObjectType isEqualType []) then {
-                        (_x select 2 select 6) in _categoryObjectType
+                        _eObjType in _categoryObjectType
                     } else {
-                        (_x select 2 select 6) == _categoryObjectType
+                        _eObjType == _categoryObjectType
                     }
                 };
 
