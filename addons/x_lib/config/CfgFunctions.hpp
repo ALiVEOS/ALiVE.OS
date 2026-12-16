@@ -2356,6 +2356,13 @@ class airThreatAt
 	ALIVE_RECOMPILE;
 };
 
+class airWayRound
+{
+	file = "\x\alive\addons\x_lib\functions\vehicles\fnc_airWayRound.sqf";
+	ext = ".sqf";
+	ALIVE_RECOMPILE;
+};
+
 class isAntiAirCapable
 {
 	file = "\x\alive\addons\x_lib\functions\vehicles\fnc_isAntiAirCapable.sqf";

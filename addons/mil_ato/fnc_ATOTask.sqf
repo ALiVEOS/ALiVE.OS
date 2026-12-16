@@ -256,6 +256,39 @@ switch(_operation) do {
             _hit isNotEqualTo []
         };
 
+        // Nor is one sent when air defence known to be there sits on the line from its home to the target with
+        // no way round it (ALiVE_fnc_airWayRound): in flight it could only fly straight past (Jman, 17 Dec). The
+        // way back is the same line, so one check covers both legs. Asked once per faction and home, and only
+        // when the side knows of any air defence at all.
+        private _routeHere = createHashMap;
+        private _fnc_routeBlocked = {
+            params ["_f", "_home"];
+            private _from = if (count _home > 0) then { _home select 0 } else { [] };
+            private _k = format ["%1|%2", _f, _from];
+            private _no = _routeHere get _k;
+            if (isNil "_no") then {
+                _no = false;
+                private _fc = configFile >> "CfgFactionClasses" >> _f;
+                if (isClass _fc && {count _from >= 2} && {!isNil "ALiVE_fnc_airWayRound"} && {count _target >= 2} && {!(_target isEqualTo [0,0,0])}) then {
+                    private _s = [east, west, resistance, civilian] param [getNumber (_fc >> "side"), civilian];
+                    if (([_s, [], 0, true] call ALiVE_fnc_airThreatAt) isNotEqualTo []) then {
+                        private _t0 = diag_tickTime;
+                        private _r = [_s, _from, _target] call ALiVE_fnc_airWayRound;
+                        private _ms = (diag_tickTime - _t0) * 1000;
+                        _no = _r isNotEqualTo [] && {(_r select 0) isEqualTo []};
+                        private _what = switch (true) do {
+                            case (_r isEqualTo []): { "no known air defence in the way" };
+                            case (_no): { format ["no helicopter is sent, there is no way round the %1 at %2: %3", _r select 4, mapGridPosition (_r select 2), _r select 1] };
+                            default { format ["a way round the %1 at %2", _r select 4, mapGridPosition (_r select 2)] };
+                        };
+                        ["ALIVE_fnc_ATOTask - %1 %2 at %3: route from %4 checked in %5 ms, %6", _f, _type, mapGridPosition _target, mapGridPosition _from, _ms toFixed 1, _what] call ALiVE_fnc_dump;
+                    };
+                };
+                _routeHere set [_k, _no];
+            };
+            _no
+        };
+
         {
             private _tail = _x;
             private _rec  = [_records, _tail, []] call ALIVE_fnc_hashGet;
@@ -318,7 +351,7 @@ switch(_operation) do {
                         && {_damage < 0.6}
                         && {!_needsTeeth || {_ordnance > 0}}
                         && {!_patrol || {_class isKindOf "Plane"}}
-                        && {_type isEqualTo "FERRY" || {!(_class isKindOf "Helicopter")} || {!(_recFac call _fnc_aaAt)}}) then {
+                        && {_type isEqualTo "FERRY" || {!(_class isKindOf "Helicopter")} || {!(_recFac call _fnc_aaAt) && {!([_recFac, [_rec, "home", []] call ALIVE_fnc_hashGet] call _fnc_routeBlocked)}}}) then {
                         _candidates pushBack [_tail, _class, _rec, _state];
                     };
                 };
