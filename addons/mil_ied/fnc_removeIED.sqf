@@ -117,6 +117,34 @@ if (_forget isNotEqualTo []) then {
     [[GVAR(STORE), "IEDs"] call ALiVE_fnc_hashGet, _town, _IEDs] call ALiVE_fnc_hashSet;
 };
 
+// the clutter round the area's IEDs goes with them, and the next visit puts the same pieces back (#1302). An IED gone
+// by now (set off, defused, cleared) has left the store, so its clutter is not put back. A piece moved more than 3 m
+// (dragged or pushed by a player) is left where it is and not put back
+if (!isNil QGVAR(CLUTTER)) then {
+    private _gone = [];
+    {
+        private _ID = _x;
+        _y params ["_t", "_pieces"];
+        if (_t == _town) then {
+            private _rec = [_IEDs, _ID] call ALiVE_fnc_hashGet;
+            private _layout = if (isNil "_rec") then { [] } else { [_rec, "IEDclutter", []] call ALiVE_fnc_hashGet };
+            private _keep = [];
+            {
+                private _l = _layout param [_forEachIndex, []];
+                if (!isNull _x && {_l isNotEqualTo []} && {(_x distance2D (_l select 1)) > 3}) then {
+                    // moved: left as it is
+                } else {
+                    deleteVehicle _x;
+                    if (_l isNotEqualTo []) then { _keep pushBack _l };
+                };
+            } forEach _pieces;
+            if (!isNil "_rec") then { [_rec, "IEDclutter", _keep] call ALiVE_fnc_hashSet };
+            _gone pushBack _ID;
+        };
+    } forEach GVAR(CLUTTER);
+    { GVAR(CLUTTER) deleteAt _x } forEach _gone;
+};
+
 if ([ADDON, "debug"] call MAINCLASS) then {
     ["Removed IEDs at %1 (%2)", _town, _position ] call ALIVE_fnc_dump;
 };

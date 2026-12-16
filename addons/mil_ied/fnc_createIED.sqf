@@ -106,12 +106,45 @@ private _fnc_clutterPiece = {
     _clut
 };
 
-// Clutter round an IED, so it's not so obvious that there is one
+// Clutter round an IED, so it's not so obvious that there is one. Gives back the pieces it put down
 private _fnc_clutterAround = {
     params ["_at"];
-    if (_clutterPool isEqualTo []) exitWith {};
+    if (_clutterPool isEqualTo []) exitWith { [] };
     ([_at] call _fnc_clutterRule) params ["_pieces", "_spread", "_step", "_tries"];
-    for "_c" from 1 to _pieces do { [selectRandom _clutterPool, _at, _spread, _step, _tries] call _fnc_clutterPiece };
+    private _made = [];
+    for "_c" from 1 to _pieces do { _made pushBack ([selectRandom _clutterPool, _at, _spread, _step, _tries] call _fnc_clutterPiece) };
+    _made
+};
+
+// The clutter round an IED stands only while its area is on, as the IED does (#1302). It was never taken away, so
+// every town anyone had been near kept its clutter for good, about 5 pieces an IED, and on a long session they ran
+// to hundreds. Where each piece stands is kept in the IED's record ([class, position, direction]), so it is saved
+// with it; ALiVE_fnc_removeIED takes the pieces away when the area goes quiet, and the next visit puts the same ones
+// back. An IED gone by then (set off, defused or cleared) takes its clutter with it.
+private _fnc_keepClutter = {
+    params ["_ID", "_data", "_pieces"];
+    _pieces = _pieces select { !isNull _x };
+    [_data, "IEDclutter", _pieces apply {
+        private _p = getPosATL _x;
+        [typeOf _x, [(round ((_p select 0) * 100)) / 100, (round ((_p select 1) * 100)) / 100, (round ((_p select 2) * 100)) / 100], round (getDir _x)]
+    }] call ALiVE_fnc_hashSet;
+    if (isNil QGVAR(CLUTTER)) then { GVAR(CLUTTER) = createHashMap };
+    GVAR(CLUTTER) set [_ID, [_town, _pieces]];
+    // a barrel or tyre can roll a few metres as it settles, and was then taken for one a player had moved and left
+    // behind for good: where the pieces stand once they have settled is what is kept
+    [_ID, _data, _pieces] spawn {
+        params ["_ID", "_data", "_pieces"];
+        sleep 10;
+        private _now = GVAR(CLUTTER) getOrDefault [_ID, []];
+        if ((_now param [1, []]) isNotEqualTo _pieces) exitWith {};
+        private _layout = [_data, "IEDclutter", []] call ALiVE_fnc_hashGet;
+        {
+            if (!isNull _x && {_forEachIndex < count _layout}) then {
+                private _p = getPosATL _x;
+                _layout set [_forEachIndex, [typeOf _x, [(round ((_p select 0) * 100)) / 100, (round ((_p select 1) * 100)) / 100, (round ((_p select 2) * 100)) / 100], round (getDir _x)]];
+            };
+        } forEach _pieces;
+    };
 };
 
 // Decoys stand only while the area's IED trigger is on, as its IEDs do: ALiVE_fnc_removeIED takes them away when the
@@ -340,6 +373,7 @@ for "_j" from 1 to _numIEDs do {
         // If error occurred, skip IED creation for this iteration
         if (!_error) then {
         private _isRoadContext = false;
+        private _clutPieces = [];
 
         if (isOnRoad _IEDpos) then {
             _IEDskins = ADDON getVariable ["resolvedRoadIEDClasses", [ADDON, "roadIEDClasses"] call MAINCLASS];
@@ -350,14 +384,14 @@ for "_j" from 1 to _numIEDs do {
                 _IEDskins = ADDON getVariable ["resolvedUrbanIEDClasses", [ADDON, "urbanIEDClasses"] call MAINCLASS];
 
                 // Add clutter nearby so its not so obvious that there is an IED
-                [_IEDpos] call _fnc_clutterAround;
+                _clutPieces = [_IEDpos] call _fnc_clutterAround;
             } else {
                 _IEDskins = ADDON getVariable ["resolvedRoadIEDClasses", [ADDON, "roadIEDClasses"] call MAINCLASS];
                 _isRoadContext = true;
             };
         };
 
-        if (_isRoadContext) then { [_IEDpos] call _fnc_clutterAround };
+        if (_isRoadContext) then { _clutPieces = [_IEDpos] call _fnc_clutterAround };
 
         // Guard: the resolved pool could be empty if a selected integration
         // declares no classes for this category AND the user has wiped the
@@ -365,6 +399,7 @@ for "_j" from 1 to _numIEDs do {
         // rather than feeding nil to createVehicle.
         if (count _IEDskins == 0) exitWith {
             _error = true;
+            { deleteVehicle _x } forEach _clutPieces;
             ["ALIVE-%1 MIL_IED: empty class pool, skipping placement (check integrationChoice + <cat>_additional fields)", time] call ALiVE_fnc_dump;
         };
 
@@ -397,6 +432,7 @@ for "_j" from 1 to _numIEDs do {
         [_data, "IEDDud", _dud] call ALiVE_fnc_hashSet;
         [_IEDData, _ID, _data] call ALiVE_fnc_hashSet;
         GVAR(CLUTTERED) pushBackUnique _ID;
+        [_ID, _data, _clutPieces] call _fnc_keepClutter;
 
         }; // End of if (!_error) block - only create IED if no errors
 
@@ -432,11 +468,27 @@ for "_j" from 1 to _numIEDs do {
             } else {
                 [_IED, _z] call _fnc_seat;
             };
-            // a loaded save brings back its IEDs without their clutter. With decoys about, clutter would then mark the
-            // places with no IED, so it is put back round each one once
-            if ((_decoys > 0 || {_coverIED}) && {!(_ID in GVAR(CLUTTERED))}) then {
-                GVAR(CLUTTERED) pushBack _ID;
-                [getPosATL _IED] call _fnc_clutterAround;
+            // its clutter, the same pieces where they stood, unless they still stand (the area was never let go)
+            private _layout = [_data, "IEDclutter", []] call ALiVE_fnc_hashGet;
+            private _standing = ((missionNamespace getVariable [QGVAR(CLUTTER), createHashMap]) getOrDefault [_ID, ["", []]]) select 1;
+            if ((_standing findIf { !isNull _x }) < 0) then {
+                if (_layout isNotEqualTo []) then {
+                    private _pieces = _layout apply {
+                        _x params ["_class", "_at", "_dir"];
+                        private _o = createVehicle [_class, _at, [], 0, "CAN_COLLIDE"];
+                        _o setVariable [QUOTE(ADDON), true];
+                        _o setDir _dir; _o setPosATL _at;
+                        _o
+                    };
+                    [_ID, _data, _pieces] call _fnc_keepClutter;
+                } else {
+                    // a save from before the clutter was kept brings back its IEDs without it. With decoys about,
+                    // clutter would then mark the places with no IED, so it is put back round each one once
+                    if ((_decoys > 0 || {_coverIED}) && {!(_ID in GVAR(CLUTTERED))}) then {
+                        GVAR(CLUTTERED) pushBack _ID;
+                        [_ID, _data, [getPosATL _IED] call _fnc_clutterAround] call _fnc_keepClutter;
+                    };
+                };
             };
         };
     };
@@ -554,6 +606,18 @@ for "_j" from 1 to _numIEDs do {
             if (!isNull _charge) then { detach _charge; deleteVehicle _charge; };
             deleteVehicle _ied;
         }];
+        };
+        // A disguise with no damage handler of its own (a tyre, a bin) destroyed without the charge being hit, by a
+        // vehicle or a blast: the IED is taken off the store and away with its charge, so its clutter is not put back
+        // on the next visit and nothing is left armed under a wreck (#1302)
+        if (!_supportsHandleDamage) then {
+            _IED addEventHandler ["Killed", {
+                params ["_ied"];
+                if (_ied getVariable ["ALiVE_IED_Detonating", false]) exitWith {};
+                _ied setVariable ["ALiVE_IED_Detonating", true];
+                [ADDON, "removeIED", _ied] call ALiVE_fnc_IED;
+                deleteVehicle _ied;
+            }];
         };
 
         _IED setVariable ["ehID",_ehID, true];
