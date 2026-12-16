@@ -1640,6 +1640,64 @@ switch(_operation) do {
                         private _heading = getDir _jet;
                         private _hx = sin _heading;
                         private _hy = cos _heading;
+                        // What this module's own hulls left behind (see "shield"): a wreck, or what appeared
+                        // where one was deleted, such as an RHS A-10's ejection seat. In the path, a wreck is
+                        // put aside like an empty civilian vehicle and anything else is deleted; a wreck with
+                        // no clear spot is deleted only with no player within 500 m. Anything with a living
+                        // soul in it or on it stays, and the plane may then wait. Entries go from the list
+                        // once cleared, gone, or moved more than 30 m from where their hull went.
+                        private _leftObjs = [];
+                        if (!isNil "ALiVE_mil_ato_leftovers" && {!(ALiVE_mil_ato_leftovers isEqualTo [])}) then {
+                            // Also dropped: anything too small to stand in a jet's way, such as the fire logic
+                            // ACE puts on a wreck, which is not this module's to clear.
+                            ALiVE_mil_ato_leftovers = ALiVE_mil_ato_leftovers select {
+                                !isNull (_x select 0) && {((_x select 0) distance2D (_x select 1)) < 30}
+                                && {((boundingBoxReal (_x select 0)) select 2) >= 0.5}
+                            };
+                            private _cleared = [];
+                            {
+                                _x params ["_o", "_from"];
+                                private _rxL = ((getPosATL _o) select 0) - (_pos select 0);
+                                private _ryL = ((getPosATL _o) select 1) - (_pos select 1);
+                                private _aheadL = (_rxL * _hx) + (_ryL * _hy);
+                                if (!(_o isEqualTo _jet) && {!(_o in _cleared)} && {_aheadL > 0} && {_aheadL < 120} && {(abs ((_rxL * _hy) - (_ryL * _hx))) < 30}) then {
+                                    private _manned = ((crew _o) findIf { alive _x } > -1) || {((attachedObjects _o) findIf { _x isKindOf "CAManBase" && {alive _x} }) > -1};
+                                    if (_manned) then {
+                                        if !(_o getVariable ["ALiVE_mil_ato_leftMannedSaid", false]) then {
+                                            _o setVariable ["ALiVE_mil_ato_leftMannedSaid", true, false];
+                                            ["ALIVE_fnc_ATOEffect - %1 in the taxi path of %2 (%3) left where it is: somebody is in it",
+                                                typeOf _o, _tail, typeOf _jet] call ALiVE_fnc_dump;
+                                        };
+                                    } else {
+                                        private _wreck = !alive _o && {!((_o getVariable ["ALiVE_mil_ato_tail", ""]) isEqualTo "")};
+                                        private _how = "deleted";
+                                        if (_wreck) then {
+                                            private _toW = [_o, _heading, _cl] call _fnc_aside;
+                                            if (count _toW > 1) then {
+                                                [_o, _toW, "the wreck of"] call _fnc_putAside;
+                                                _how = "";
+                                            } else {
+                                                if ((allPlayers findIf { !(_x isKindOf "HeadlessClient_F") && {(_x distance2D _o) < 500} }) > -1) then { _how = "kept" };
+                                            };
+                                        };
+                                        if (_how isEqualTo "deleted") then {
+                                            ["ALIVE_fnc_ATOEffect - %1 left behind %2 m from where a hull of this module went, in the taxi path of %3 (%4), deleted",
+                                                typeOf _o, round (_o distance2D _from), _tail, typeOf _jet] call ALiVE_fnc_dump;
+                                            deleteVehicle _o;
+                                        };
+                                        if (_how isEqualTo "kept") then {
+                                            [_o] call _fnc_nowhere;
+                                        } else {
+                                            _cleared pushBack _o;
+                                        };
+                                    };
+                                };
+                            } forEach ALiVE_mil_ato_leftovers;
+                            if !(_cleared isEqualTo []) then {
+                                ALiVE_mil_ato_leftovers = ALiVE_mil_ato_leftovers select { !((_x select 0) in _cleared) };
+                            };
+                            _leftObjs = ALiVE_mil_ato_leftovers apply { _x select 0 };
+                        };
                         {
                             private _u = _x;
                             // In the aircraft's PATH: ahead of it and within thirty
@@ -1664,6 +1722,9 @@ switch(_operation) do {
                             if (alive _u && {!(_u isEqualTo _jet)} && {isNull (objectParent _u)} && {!_players}
                                 && {!(_u getVariable ["ALiVE_mil_ato_crew", false])}
                                 && {!(_u in _serving)}
+                                // what this module's hulls left behind is handled above, and stays put while
+                                // somebody is in it: an ejection seat with its pilot is never pushed aside
+                                && {!(_u in _leftObjs)}
                                 && {_isMan || {count _aboard > 0} || {_civilianEmpty}}
                                 && {_ahead > 0} && {_lateral < 30}) then {
                                 if (_civilianEmpty) then {
@@ -3009,9 +3070,42 @@ switch(_operation) do {
                             if (_dmg < 0.01 || {isNull _by} || {_by == _v} || {vehicle _by == _v} || {_by in crew _v} || {(_vs getFriend (side group _by)) >= 0.6}) exitWith {};
                             _v setVariable ["ALiVE_lastHitBy", [_src, _inst, time, str (side group _by), getText (configOf (vehicle _by) >> "displayName"), isPlayer _by || {(crew vehicle _by) findIf { isPlayer _x } >= 0}]];
                         }], false];
+                        // What a hull leaves behind on the ground, for the taxi path sweep. Its wreck when it
+                        // dies, and whatever appears within 30 m in the 3 s after it is deleted or dies: an
+                        // RHS A-10 deleted on a taxiway leaves its empty ejection seat there, and on Stratis
+                        // the next jet stopped in front of it until its launch deadline threw it into the air.
+                        // Only these are ever cleared, by where they came from and never by their class, so a
+                        // mission's objects and a player's things are never touched. Server only: the notes,
+                        // the list and the handlers live there. A hull a headless client owns is the same,
+                        // as deleteVehicle and death are seen on every machine.
+                        if (isServer) then {
+                            if (isNil "ALiVE_mil_ato_leftovers") then { ALiVE_mil_ato_leftovers = [] };
+                            if (isNil "ALiVE_mil_ato_goneNotes") then { ALiVE_mil_ato_goneNotes = [] };
+                            if (isNil "ALiVE_mil_ato_createdEH") then {
+                                ALiVE_mil_ato_createdEH = addMissionEventHandler ["EntityCreated", {
+                                    // costs nothing unless a hull has just gone
+                                    if (ALiVE_mil_ato_goneNotes isEqualTo []) exitWith {};
+                                    params ["_e"];
+                                    ALiVE_mil_ato_goneNotes = ALiVE_mil_ato_goneNotes select { (time - (_x select 1)) <= 3 };
+                                    // a thing that can stand in a taxiing jet's way: not a person, a logic, a sound or a shell
+                                    if (ALiVE_mil_ato_goneNotes isEqualTo [] || {_e isKindOf "CAManBase"} || {_e isKindOf "Logic"}
+                                        || {!isClass (configFile >> "CfgVehicles" >> typeOf _e)}) exitWith {};
+                                    // where the hull went; the sweep clears it only while it is within 30 m of there
+                                    { ALiVE_mil_ato_leftovers pushBack [_e, _x select 0] } forEach ALiVE_mil_ato_goneNotes;
+                                }];
+                            };
+                            _obj addEventHandler ["Deleted", {
+                                params ["_hull"];
+                                if (!isNil "ALiVE_mil_ato_goneNotes") then { ALiVE_mil_ato_goneNotes pushBack [getPosATL _hull, time] };
+                            }];
+                        };
                         _obj setVariable ["ALiVE_mil_ato_lossEH", _obj addMPEventHandler ["MPKilled", {
                             if (!isServer) exitWith {};
                             params ["_hull", "_killer", "_instigator"];
+                            if (!isNil "ALiVE_mil_ato_leftovers") then {
+                                ALiVE_mil_ato_goneNotes pushBack [getPosATL _hull, time];
+                                ALiVE_mil_ato_leftovers pushBack [_hull, getPosATL _hull];
+                            };
                             private _by = if (isNull _instigator) then { _killer } else { _instigator };
                             // hit and then crashed: Arma names nobody, the hull or its crew, so the last hit anyone
                             // else gave it in the last 2 minutes is the real killer
