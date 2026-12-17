@@ -633,6 +633,67 @@ switch (_taskState) do {
             } forEach +ALiVE_c2istar_csarAirframes;
         };
 
+        // ---- 1b. a rescue ended from the tablet ------------------------------------
+        // A player can set the rescue, or one of its stages, to Succeeded, Failed or Canceled with the tablet's Edit.
+        // That stops its stages being run, so the task's own end never came: the pilot stayed held where he was, no
+        // finished record was written for an AI Commander waiting on it, a stage-only change left the rescue at
+        // Assigned for good, and while it stayed listed no other pilot of that side was offered a rescue. Only a
+        // state set from outside the stages counts: the task handler notes those (ALiVE_c2istar_taskEndedByHand),
+        // so the handover from one stage to the next, however slow under load, is never taken for one. The end is
+        // then run here as its stages would run it.
+        if (isNil "ALiVE_c2istar_taskEndedByHand") then {ALiVE_c2istar_taskEndedByHand = createHashMap};
+        // notes for tasks that are gone, of any type, go
+        { if !(_x in _taskKeys) then {ALiVE_c2istar_taskEndedByHand deleteAt _x} } forEach (keys ALiVE_c2istar_taskEndedByHand);
+        private _managed = [ALIVE_taskHandler, "managedTaskParams", ["", [], [], nil]] call ALIVE_fnc_hashGet;
+        {
+            private _rootID = _x;
+            private _root = [ALIVE_taskHandler, "getTask", _rootID] call ALIVE_fnc_taskHandler;
+            if (isNil "_root" || {!(_root isEqualType [])} || {count _root < 13}) then {continue};
+            if ((([ALIVE_taskHandler, "parseTaskSource", _root select 12] call ALIVE_fnc_taskHandler) param [1, ""]) != "CSAR") then {continue};
+
+            private _tParams = [_managed, _rootID] call ALIVE_fnc_hashGet;
+            private _ids = ([_tParams, "taskIDs", [_rootID]] call ALIVE_fnc_hashGet) select {_x != _rootID};
+            private _stages = _ids apply {[ALIVE_taskHandler, "getTask", _x] call ALIVE_fnc_taskHandler} select {!isNil "_x" && {_x isEqualType []}};
+            private _active = ([ALIVE_taskHandler, "activeTasks", ["", [], [], nil]] call ALIVE_fnc_hashGet) select 1;
+            private _ended = ["Succeeded", "Failed", "Canceled"];
+            private _state = "";
+            if ((_root select 8) in _ended) then {
+                _state = _root select 8;
+            } else {
+                // no stage still running, and one of them ended by hand
+                if ((_ids findIf {_x in _active}) < 0) then {
+                    private _i = _stages findIf {(_x select 8) in _ended};
+                    if (_i > -1) then {_state = (_stages select _i) select 8};
+                };
+            };
+            if (_state == "") then {continue};
+            // set by hand, not by its own stages
+            private _byHand = ([_rootID] + _ids) select {_x in ALiVE_c2istar_taskEndedByHand};
+            if (_byHand isEqualTo []) then {continue};
+
+            // The stages' own end: markers and strobes off, the pilots retired (a rescue that succeeded) or
+            // removed, as the stages do, every stage and the rescue itself ended, the finished record, then the
+            // task deleted, which is what lets the next pilot of that side be offered a rescue.
+            { [(_x select 7) select 0, _x select 0] call ALIVE_fnc_taskDeleteMarkersForPlayers } forEach _stages;
+            [_tParams, ["delete", "retire"] select (_state == "Succeeded")] call _fnc_cleanupTask;
+            {
+                if !((_x select 8) in _ended) then {
+                    _x set [8, _state]; _x set [10, "N"];
+                    [ALIVE_taskHandler, "updateTask", _x] call ALIVE_fnc_taskHandler;
+                    [ALIVE_taskHandler, "updateTaskState", _x] call ALIVE_fnc_taskHandler;
+                };
+            } forEach _stages;
+            _root set [8, _state]; _root set [10, "N"];
+            [ALIVE_taskHandler, "updateTask", _root] call ALIVE_fnc_taskHandler;
+            [ALIVE_taskHandler, "updateTaskState", _root] call ALIVE_fnc_taskHandler;
+            private _finished = missionNamespace getVariable ["ALiVE_c2istar_finishedTasks", createHashMap];
+            _finished set [_rootID, _state];
+            ALiVE_c2istar_finishedTasks = _finished;
+            [ALIVE_taskHandler, "TASK_DELETE", [_rootID, _root select 1, _root select 2]] call ALIVE_fnc_taskHandler;
+            { ALiVE_c2istar_taskEndedByHand deleteAt _x } forEach _byHand;
+            ["C2ISTAR - Task CSAR - %1 set to %2 from the tablet: ended as its stages would end it, pilots %3", _rootID, _state, ["removed", "retired"] select (_state == "Succeeded")] call ALiVE_fnc_dump;
+        } forEach +(_managed select 1);
+
         // ---- 2. men in an ejection seat or under a canopy
         {
             private _carrier = _x;

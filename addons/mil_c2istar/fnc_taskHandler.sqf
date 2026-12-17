@@ -364,6 +364,13 @@ switch (_operation) do {
         private _state = _eventData select 8;
         private _tasks = [_logic, "getTasks"] call MAINCLASS;
 
+        // Ended from outside its own stages (the tablet's Edit, Zeus): a task whose stages are run for it
+        // reads this to run its own end (the CSAR watcher), as stages never end themselves through here
+        if (_state in ["Succeeded", "Failed", "Canceled"]) then {
+            if (isNil "ALiVE_c2istar_taskEndedByHand") then { ALiVE_c2istar_taskEndedByHand = createHashMap };
+            ALiVE_c2istar_taskEndedByHand set [_taskID, _state];
+        };
+
         [_logic, "updateTask", _eventData] call MAINCLASS;
         [_logic, "updateTaskState", _eventData] call MAINCLASS;
 
