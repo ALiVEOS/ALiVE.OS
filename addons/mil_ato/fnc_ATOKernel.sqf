@@ -768,7 +768,12 @@ private _fnc_resolveOrders = {
                         };
                     };
                 };
-                _out pushBack ["SAD", _targetPos];
+                // A gunship (ALiVE_gunshipTypes) does not dive at the target: the hold that follows is its orbit,
+                // which the gunship station flies left-hand with the side guns firing from it.
+                if !(_hasTarget && {_state isEqualTo "ON_STATION"} && {(_tuple select 0) isEqualTo "CAS"}
+                    && {!isNil "ALiVE_fnc_gunshipStation"} && {([_obj] call ALiVE_fnc_gunshipStation) isNotEqualTo []}) then {
+                    _out pushBack ["SAD", _targetPos];
+                };
             };
             // An approach fix between the target and home, so the aircraft
             // arrives near home rather than overflying it and coming back.
@@ -1666,6 +1671,20 @@ private _fnc_issueOrders = {
     private _r = [_effect, "apply", ["issueOrders", _obj, _home, [_chain, _tuple param [0, ""], _state]]] call ALIVE_fnc_ATOEffect;
     if !(_r isEqualType []) then { _r = ["refused", false, "no answer"] };
     [_logic, _tail, "issueOrders", _r, _state] call _fnc_noteRefusal;
+    // A gunship on station over a CAS target is put on its orbit with its guns working, once per sortie;
+    // the station ends when the sortie leaves ON_STATION, as the mark on the hull is cleared.
+    if (!isNil "ALiVE_fnc_gunshipStation") then {
+        private _mark = _obj getVariable ["ALiVE_mil_ato_gunship", ""];
+        if (_state isEqualTo "ON_STATION" && {(_tuple param [0, ""]) isEqualTo "CAS"} && {(_tuple param [1, []]) isEqualType []} && {count (_tuple param [1, []]) >= 2}) then {
+            if (!(_mark isEqualTo _sid) && {([_obj] call ALiVE_fnc_gunshipStation) isNotEqualTo []}) then {
+                _obj setVariable ["ALiVE_mil_ato_gunship", _sid, true];
+                ["ALIVE_fnc_ATOKernel - sortie %1 (CAS, %2) is a gunship: on its orbit over %3", _sid, typeOf _obj, [_tuple select 1] call _fnc_grid] call ALiVE_fnc_dump;
+                [_obj, _tuple select 1, { ((_this select 0) getVariable ["ALiVE_mil_ato_gunship", ""]) isEqualTo (_this select 1) }, -1, -1, true, _sid] call ALiVE_fnc_gunshipStation;
+            };
+        } else {
+            if !(_mark isEqualTo "") then { _obj setVariable ["ALiVE_mil_ato_gunship", nil, true] };
+        };
+    };
     true
 };
 

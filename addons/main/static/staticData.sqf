@@ -19,6 +19,8 @@
 
 #include "CustomFactions.hpp"
 
+#include "Gunships.hpp"
+
 // What faction mods declare about themselves (CfgALiVEFactions): after the curated entries, so those win,
 // and before inference, so a faction declared here is never inferred
 if (!isNil "ALiVE_fnc_configFactionsRegister") then { [["mappings", "tables"]] call ALiVE_fnc_configFactionsRegister };

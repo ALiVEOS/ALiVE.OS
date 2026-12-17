@@ -325,6 +325,10 @@ class FSM
                                         condition=/*%FSM<CONDITION""">*/"_task == ""LOITER""" \n
                                          ""/*%FSM</CONDITION""">*/;
                                         action=/*%FSM<ACTION""">*/"_veh setVariable [""NEO_radioCASUnitStatus"", ""MISSION"", true];" \n
+                                         "// a gunship (ALiVE_gunshipTypes) circles high with its side guns on the target: its own height and radius, or the player's if they chose more" \n
+                                         "_gunshipCas = if (isNil ""ALiVE_fnc_gunshipStation"") then { [] } else { [_veh] call ALiVE_fnc_gunshipStation };" \n
+                                         "_gunshipOn = false;" \n
+                                         "if (_gunshipCas isNotEqualTo []) then { _flyInHeight = _flyInHeight max (_gunshipCas select 0); _radiusCas = _radiusCas max (_gunshipCas select 1) };" \n
                                          "_veh flyInHeight _flyInHeight;" \n
                                          "_grp setBehaviour ""COMBAT"";" \n
                                          "_grp setCombatMode _ROE;" \n
@@ -1035,7 +1039,7 @@ class FSM
                                         priority = 0.000000;
                                         to="loiter";
                                         precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
-                                        condition=/*%FSM<CONDITION""">*/"_veh call ALiVE_fnc_unitReadyRemote"/*%FSM</CONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"(_veh call ALiVE_fnc_unitReadyRemote) || {!isNil ""_gunshipCas"" && {_gunshipCas isNotEqualTo []} && {(_veh distance2D _posCas) < (_radiusCas + 600)}}"/*%FSM</CONDITION""">*/;
                                         action=/*%FSM<ACTION""">*/"[[_veh,[""STR_ALIVE_CS_MSG_06"",_callsign],""side""],""NEO_fnc_messageBroadcast"",true,false] spawn BIS_fnc_MP;"/*%FSM</ACTION""">*/;
                                 };
                                 /*%FSM</LINK>*/
@@ -1060,13 +1064,22 @@ class FSM
                          "        if (alive _x && {side _x != civilian} && {((side _grp) getFriend (side _x)) < 0.6} && {((group _escortee) knowsAbout _x) > 1.5} && {!(_veh isKindOf ""Plane"") || {(_x distance2D _v) > 150}}) then { _grp reveal [_x, 4] };" \n
                          "    } forEach (_v nearEntities [[""Man"", ""Car"", ""Tank"", ""StaticWeapon""], 600]);" \n
                          "};" \n
+                         "if (!isNil ""_gunshipCas"" && {_gunshipCas isNotEqualTo []}) then {" \n
+                         "    // a gunship flies its own left-hand orbit round the centre and its gunners fire from it, for as long as this loiter is its task" \n
+                         "    _veh setVariable [""ALiVE_gunshipCentre"", +_posCas];" \n
+                         "    if (!_gunshipOn) then {" \n
+                         "        _gunshipOn = true;" \n
+                         "        [_veh, _posCas, { (((_this select 0) getVariable [""NEO_radioCurrentTask"", []]) param [0, """"]) == ""LOITER"" }, _flyInHeight, _radiusCas, _ROE in [""YELLOW"", ""RED""]] call ALiVE_fnc_gunshipStation;" \n
+                         "    };" \n
+                         "} else {" \n
                          "_dirCas = _dirCas + 90;" \n
                          "_posCircle = (_posCas getPos [_radiusCas, _dirCas]);" \n
                          "" \n
                          "[_veh, _posCircle] call ALiVE_fnc_doMoveRemote;" \n
                          "" \n
                          "// move the loiter point to here" \n
-                         "[_grp,0] setWaypointPosition [_posCircle,0];"/*%FSM</STATEINIT""">*/;
+                         "[_grp,0] setWaypointPosition [_posCircle,0];" \n
+                         "};"/*%FSM</STATEINIT""">*/;
                         precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
                         class Links
                         {
