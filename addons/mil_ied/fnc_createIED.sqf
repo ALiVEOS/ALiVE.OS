@@ -610,7 +610,9 @@ for "_j" from 1 to _numIEDs do {
         // A disguise with no damage handler of its own (a tyre, a bin) destroyed without the charge being hit, by a
         // vehicle or a blast: the IED is taken off the store and away with its charge, so its clutter is not put back
         // on the next visit and nothing is left armed under a wreck (#1302)
-        if (!_supportsHandleDamage) then {
+        // A disguise made from an explosive class (CfgAmmo, no CfgVehicles entry) takes no Killed handler either: each
+        // one added logged "Unknown enum value: Killed" (102 times on a server, 17 Dec), so those are left out.
+        if (!_supportsHandleDamage && {isClass (configFile >> "CfgVehicles" >> typeOf _IED)}) then {
             _IED addEventHandler ["Killed", {
                 params ["_ied"];
                 if (_ied getVariable ["ALiVE_IED_Detonating", false]) exitWith {};
