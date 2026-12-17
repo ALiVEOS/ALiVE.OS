@@ -1170,6 +1170,73 @@ switch(_operation) do {
                 if (_aim >= 0) then { (units _grp) doTarget (_new select _aim) };
                 _grp setVariable ["ALiVE_mil_ato_revealed", _held + _new, false];
                 _detail = str (count _new);
+
+                // The strike height floor (Jman, 17 Dec): a jet on station with a bomb, guided bomb or guided missile
+                // selected is kept at or above ALiVE_ATO_strikeFloor (metres, 1,000 ft unless the mission sets it;
+                // a plain bomb no higher than 2,000 ft).
+                // flyInHeight alone does not hold a jet up in an attack dive, so below the floor and descending its
+                // targeting is switched off and it climbs straight ahead; 50 m above the floor, or once it selects
+                // its gun or rockets, the targets are shown to it again. Gun and rocket runs stay low, helicopters
+                // and gunships on their orbit are left alone. One watch per aircraft, ended when it is taken home.
+                if (isNil "ALiVE_ATO_floorMags") then { ALiVE_ATO_floorMags = createHashMap };
+                if (_obj isKindOf "Plane" && {isNil { _obj getVariable "ALiVE_mil_ato_floorWatch" }}) then {
+                    _obj setVariable ["ALiVE_mil_ato_floorWatch", [_obj, _grp] call {
+                        params ["_jet", "_grp"];
+                        [{
+                            (_this select 0) params ["_jet", "_grp"];
+                            private _pilot = driver _jet;
+                            private _held = _grp getVariable "ALiVE_mil_ato_revealed";
+                            private _pulled = _jet getVariable ["ALiVE_mil_ato_floorPulled", false];
+                            if (!alive _jet || {isNull _pilot} || {!alive _pilot} || {isNil "_held"}) exitWith {
+                                if (_pulled && {!isNull _pilot}) then { { _pilot enableAI _x } forEach ["TARGET", "AUTOTARGET"] };
+                                _jet setVariable ["ALiVE_mil_ato_floorPulled", nil];
+                                _jet setVariable ["ALiVE_mil_ato_floorWatch", nil];
+                                [_this select 1] call CBA_fnc_removePerFrameHandler;
+                            };
+                            if (!isNil { _jet getVariable "ALiVE_gunshipStation" } || {(_jet getVariable ["ALiVE_mil_ato_gunship", ""]) != ""}) exitWith {};
+                            // the weapon type selected: bombs and guided missiles keep the floor, guns and rockets don't
+                            private _mag = (weaponState [_jet, [-1]]) param [3, ""];
+                            private _keep = (ALiVE_ATO_floorMags getOrDefault [_mag, -1]);
+                            if (_keep isEqualTo -1) then {
+                                private _am = configFile >> "CfgAmmo" >> getText (configFile >> "CfgMagazines" >> _mag >> "ammo");
+                                private _ammo = configName _am;
+                                private _guided = (getNumber (_am >> "irLock")) + (getNumber (_am >> "laserLock")) + (getNumber (_am >> "manualControl")) > 0
+                                    || {isClass (_am >> "Components" >> "SensorsManagerComponent")};
+                                // 0 no floor (gun, rockets, air-to-air), 1 guided bomb or missile, 2 plain bomb
+                                _keep = switch (true) do {
+                                    case (_ammo == "" || {getNumber (_am >> "airLock") >= 2}): { 0 };
+                                    case (_ammo isKindOf ["BombCore", configFile >> "CfgAmmo"]): { [2, 1] select _guided };
+                                    case (_guided && {_ammo isKindOf ["MissileCore", configFile >> "CfgAmmo"] || {_ammo isKindOf ["RocketCore", configFile >> "CfgAmmo"]}}): { 1 };
+                                    default { 0 };
+                                };
+                                ALiVE_ATO_floorMags set [_mag, _keep];
+                            };
+                            // a plain bomb is dropped from no higher than 2,000 ft (610 m): above that the AI often will not
+                            // release it; guided bombs and missiles steer themselves and keep the full height
+                            private _floor = missionNamespace getVariable ["ALiVE_ATO_strikeFloor", 305];
+                            if (_keep == 2) then { _floor = _floor min 610 };
+                            _keep = _keep > 0;
+                            private _agl = ((getPosASL _jet) select 2) - (0 max (getTerrainHeightASL (getPosATL _jet)));
+                            if (!_pulled && {_keep} && {_agl < _floor} && {((velocity _jet) select 2) < 0}) exitWith {
+                                _jet setVariable ["ALiVE_mil_ato_floorPulled", true];
+                                { _pilot disableAI _x } forEach ["TARGET", "AUTOTARGET"];
+                                _pilot doTarget objNull;
+                                _jet flyInHeight (_floor + 100);
+                                _pilot doMove (_jet getPos [2500, getDir _jet]);
+                                ["ALIVE_fnc_ATOEffect - %1 pulled up at %2 m on a bomb or guided run (floor %3 m)", typeOf _jet, round _agl, _floor] call ALiVE_fnc_dump;
+                            };
+                            if (_pulled && {_agl > _floor + 50 || {!_keep}}) then {
+                                _jet setVariable ["ALiVE_mil_ato_floorPulled", false];
+                                { _pilot enableAI _x } forEach ["TARGET", "AUTOTARGET"];
+                                { _grp reveal [_x, 4] } forEach (_held select { !isNull _x && {alive _x} });
+                                private _first = _held findIf { !isNull _x && {alive _x} };
+                                if (_first >= 0) then { _pilot doTarget (_held select _first) };
+                                // back onto its orders (the search and destroy over the target), which the climb's move replaced
+                                _grp setCurrentWaypoint [_grp, currentWaypoint _grp];
+                            };
+                        }, 0.5, [_jet, _grp]] call CBA_fnc_addPerFrameHandler
+                    }];
+                };
             };
 
             case "releaseTargets": {
