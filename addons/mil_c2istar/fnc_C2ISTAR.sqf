@@ -5208,7 +5208,7 @@ if (isServer) then {
                     _errors = false;
                     _errorMessage = "";
 
-                    if(count _newSelectedPlayerOptions == 0) then {
+                    if(count _newSelectedPlayerListOptions == 0) then {
                         _errors = true;
                         _errorMessage = "You need to select some players";
                     };
