@@ -15,6 +15,11 @@ class CfgFunctions {
                 file = "\x\alive\addons\mil_c2istar\fnc_C2ISTARSoldierInteract.sqf";
                 ALIVE_RECOMPILE;
             };
+            class C2ISTARPrisonerCollect {
+                description = "Call for pickup: a prisoner fetched back to base and questioned there";
+                file = "\x\alive\addons\mil_c2istar\fnc_C2ISTARPrisonerCollect.sqf";
+                ALIVE_RECOMPILE;
+            };
             class C2ISTARInit {
                 description = "The module initialisation function";
                 file = "\x\alive\addons\mil_c2istar\fnc_C2ISTARInit.sqf";

@@ -133,6 +133,16 @@ class ALiVE_SoldierInteraction {
             w = 0.1240 * safezoneW;
             h = 0.035 * safezoneH;
         };
+        class SoldierInteract_Collect: SoldierInteract_RscButton {
+            idc = 92616;
+            text = "$STR_ALIVE_C2ISTAR_SI_BTN_COLLECT";
+            tooltip = "$STR_ALIVE_C2ISTAR_SI_TIP_COLLECT";
+            action = "['button', 'collect'] call ALiVE_fnc_C2ISTARSoldierInteract";
+            x = 0.3100 * safezoneW + safezoneX;
+            y = 0.567 * safezoneH + safezoneY;
+            w = 0.1240 * safezoneW;
+            h = 0.035 * safezoneH;
+        };
 
         class SoldierInteract_Close: SoldierInteract_RscButton {
             idc = 92609;

@@ -2831,7 +2831,8 @@ switch(_operation) do {
                     waitUntil {
                         sleep 30;
                         !alive _u || {
-                            !isPlayer leader group _u && {
+                            // one on his way to base by Call for pickup, or delivered there, is removed by that instead
+                            !isPlayer leader group _u && {!(_u getVariable ["ALiVE_prisonerCollecting", false])} && {!(_u getVariable ["ALiVE_prisonerDelivered", false])} && {
                                 if (_u getVariable ["ace_captives_isHandcuffed", false] || {_u getVariable ["ALiVE_restrained", false]}) then {
                                     private _r = if (isNil "ALIVE_spawnRadius" || {!(ALIVE_spawnRadius isEqualType 0)}) then { 1500 } else { ALIVE_spawnRadius };
                                     !([getPosATL _u] call ALiVE_c2istar_fnc_atPrison) && {([getPosATL _u, _r max 1000] call ALiVE_fnc_anyPlayersInRange) == 0}
@@ -2971,7 +2972,8 @@ switch(_operation) do {
                 if (!(_prisoner getVariable ["ALiVE_surrendered", false]) && {[_prisoner, _caller] call ALiVE_c2istar_fnc_isHeld}) then {
                     [_prisoner, true] call ALiVE_c2istar_fnc_surrender;
                 };
-                private _atPrison = [getPosATL _prisoner] call ALiVE_c2istar_fnc_atPrison;
+                // one fetched back to base by Call for pickup is questioned as at a prison, wherever base is
+                private _atPrison = ([getPosATL _prisoner] call ALiVE_c2istar_fnc_atPrison) || {_prisoner getVariable ["ALiVE_prisonerDelivered", false]};
                 private _pSide = _prisoner getVariable ["ALiVE_prisonerSide", side group _prisoner];
                 private _sideText = str _pSide;
                 private _found = [];

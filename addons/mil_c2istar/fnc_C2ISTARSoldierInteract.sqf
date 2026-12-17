@@ -8,8 +8,8 @@ Description:
 The soldier interaction window: talk to a surrendered enemy soldier or to a friendly
 AI soldier, with or without ACE, the way Civilian Interaction talks to civilians.
 
-A prisoner can be questioned (once), restrained, told to follow you or stay, searched
-and released. A friendly soldier can be asked about the friendly units around him, what
+A prisoner can be questioned (once), restrained, told to follow you or stay, searched,
+released, or sent back to base with Call for pickup (ALiVE_fnc_C2ISTARPrisonerCollect). A friendly soldier can be asked about the friendly units around him, what
 enemy his group has seen, and where his group is headed. With ACE a prisoner is
 restrained with ACE's own handcuffs and led away with ACE's escort, so Follow me and
 Stay here are left to ACE.
@@ -40,7 +40,7 @@ Jman
 params [["_operation", "", [""]], ["_args", []]];
 
 #define SI_DISPLAY (findDisplay 9260)
-#define SI_PRISONER_BUTTONS [92610, 92611, 92612, 92613, 92614, 92615]
+#define SI_PRISONER_BUTTONS [92610, 92611, 92612, 92613, 92614, 92615, 92616]
 #define SI_FRIENDLY_BUTTONS [92620, 92621, 92622]
 
 private _hasAce = isClass (configFile >> "CfgPatches" >> "ace_captives");
@@ -107,6 +107,8 @@ switch (_operation) do {
             (SI_DISPLAY displayCtrl 92610) ctrlEnable ([_target, [getPosATL _target] call ALiVE_c2istar_fnc_atPrison] call ALiVE_c2istar_fnc_canBeQuestioned);
             // ACE leads its prisoners with its own escort
             if (_hasAce) then { { (SI_DISPLAY displayCtrl _x) ctrlShow false } forEach [92612, 92613] };
+            // one pickup at a time
+            (SI_DISPLAY displayCtrl 92616) ctrlEnable !(_target getVariable ["ALiVE_prisonerCollecting", false]);
             [["STR_ALIVE_C2ISTAR_SI_PRISONER_OPEN"]] call _fnc_say;
         } else {
             // the friendly-units report is the module's Ask About Friendlies setting
@@ -162,6 +164,11 @@ switch (_operation) do {
                 };
                 // his ID wallet says who he is, as taking it would (A. Ares on Discord, 5 Nov)
                 if (!isNil "ALiVE_fnc_readTargetPapers") then { [_target] call ALiVE_fnc_readTargetPapers };
+            };
+            case "collect": {
+                (SI_DISPLAY displayCtrl 92616) ctrlEnable false;
+                [["STR_ALIVE_C2ISTAR_SI_COLLECT_ASK"]] call _fnc_say;
+                "collect" call _fnc_order;
             };
             case "release": { "release" call _fnc_order; closeDialog 0; [localize "STR_ALIVE_C2ISTAR", format [localize "STR_ALIVE_C2ISTAR_SI_RELEASE", name _target]] call ALIVE_fnc_sendHint };
             case "friendlies": {
@@ -237,8 +244,12 @@ switch (_operation) do {
                     if (_this getVariable ["ALiVE_restrained", false]) then { [_this, "Acts_ExecutionVictim_Loop"] remoteExecCall ["switchMove", 0] } else { _this action ["Surrender", _this] };
                 }] call _fnc_onUnit;
             };
+            case "collect": {
+                if (!_prisoner || {isNil "ALiVE_fnc_C2ISTARPrisonerCollect"}) exitWith {};
+                ["request", [_target, _caller]] call ALiVE_fnc_C2ISTARPrisonerCollect;
+            };
             case "release": {
-                if (!_prisoner) exitWith {};
+                if (!_prisoner || {_target getVariable ["ALiVE_prisonerCollecting", false]}) exitWith {};
                 _target setVariable ["ALiVE_restrained", false, true];
                 [] call _fnc_ownGroup;
                 [_target, ""] remoteExecCall ["switchMove", 0];

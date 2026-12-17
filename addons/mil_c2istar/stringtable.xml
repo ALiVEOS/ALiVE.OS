@@ -2802,6 +2802,150 @@
     <Portuguese>%1 está livre para ir.</Portuguese>
     <Russian>%1 может идти.</Russian>
 </Key>
+<Key ID="STR_ALIVE_C2ISTAR_SI_BTN_COLLECT">
+    <English>Call for pickup</English>
+    <Chinesesimp>呼叫接应</Chinesesimp>
+    <Chinese>呼叫接應</Chinese>
+    <Spanish>Pedir recogida</Spanish>
+    <French>Demander un enlèvement</French>
+    <Portuguese>Pedir recolha</Portuguese>
+    <Russian>Вызвать транспорт</Russian>
+</Key>
+<Key ID="STR_ALIVE_C2ISTAR_SI_TIP_COLLECT">
+    <English>Ask base to send someone to take him away. He is questioned there.</English>
+    <Chinesesimp>请基地派人把他带走，他会在那里接受审讯。</Chinesesimp>
+    <Chinese>請基地派人把他帶走，他會在那裡接受審訊。</Chinese>
+    <Spanish>Pide a la base que envíe a alguien a llevárselo. Allí lo interrogarán.</Spanish>
+    <French>Demande à la base d'envoyer quelqu'un le chercher. Il y sera interrogé.</French>
+    <Portuguese>Pede à base que mande alguém levá-lo. Lá será interrogado.</Portuguese>
+    <Russian>Попросить базу прислать кого-нибудь за ним. Там его допросят.</Russian>
+</Key>
+<Key ID="STR_ALIVE_C2ISTAR_SI_COLLECT_ASK">
+    <English>You radio base for a pickup...</English>
+    <Chinesesimp>你用无线电呼叫基地派人接应……</Chinesesimp>
+    <Chinese>你用無線電呼叫基地派人接應……</Chinese>
+    <Spanish>Pides por radio una recogida a la base...</Spanish>
+    <French>Tu demandes un enlèvement à la base par radio...</French>
+    <Portuguese>Pedes uma recolha à base pelo rádio...</Portuguese>
+    <Russian>Вы вызываете базу по рации...</Russian>
+</Key>
+<Key ID="STR_ALIVE_C2ISTAR_SI_COLLECT_ALREADY">
+    <English>Someone is already on the way for %1.</English>
+    <Chinesesimp>已经有人在来接%1的路上了。</Chinesesimp>
+    <Chinese>已經有人在來接%1的路上了。</Chinese>
+    <Spanish>Ya viene alguien a por %1.</Spanish>
+    <French>Quelqu'un est déjà en route pour %1.</French>
+    <Portuguese>Já vem alguém buscar %1.</Portuguese>
+    <Russian>За %1 уже едут.</Russian>
+</Key>
+<Key ID="STR_ALIVE_C2ISTAR_SI_COLLECT_HOT">
+    <English>Base won't send anyone with enemies this close. Clear the area and ask again.</English>
+    <Chinesesimp>附近有敌人，基地不会派人来。先肃清区域再呼叫。</Chinesesimp>
+    <Chinese>附近有敵人，基地不會派人來。先肅清區域再呼叫。</Chinese>
+    <Spanish>La base no enviará a nadie con enemigos tan cerca. Despeja la zona y vuelve a pedirlo.</Spanish>
+    <French>La base n'enverra personne avec des ennemis si près. Sécurise la zone et redemande.</French>
+    <Portuguese>A base não manda ninguém com inimigos tão perto. Limpa a área e pede outra vez.</Portuguese>
+    <Russian>База никого не пришлёт, пока рядом противник. Зачистите район и вызовите снова.</Russian>
+</Key>
+<Key ID="STR_ALIVE_C2ISTAR_SI_COLLECT_NOBASE">
+    <English>There is no friendly base to take him to.</English>
+    <Chinesesimp>没有可以把他送去的友军基地。</Chinesesimp>
+    <Chinese>沒有可以把他送去的友軍基地。</Chinese>
+    <Spanish>No hay ninguna base aliada a la que llevarlo.</Spanish>
+    <French>Il n'y a aucune base alliée où l'emmener.</French>
+    <Portuguese>Não há nenhuma base aliada para onde o levar.</Portuguese>
+    <Russian>Нет своей базы, куда его можно доставить.</Russian>
+</Key>
+<Key ID="STR_ALIVE_C2ISTAR_SI_COLLECT_HELI">
+    <English>A helicopter is coming from %1 for %2, about %3 min. Landing zone marked on the map.</English>
+    <Chinesesimp>直升机正从%1赶来接%2，约%3分钟。降落区已在地图上标出。</Chinesesimp>
+    <Chinese>直升機正從%1趕來接%2，約%3分鐘。降落區已在地圖上標出。</Chinese>
+    <Spanish>Un helicóptero viene desde %1 a por %2, unos %3 min. Zona de aterrizaje marcada en el mapa.</Spanish>
+    <French>Un hélicoptère arrive de %1 pour %2, environ %3 min. Zone d'atterrissage marquée sur la carte.</French>
+    <Portuguese>Vem um helicóptero de %1 buscar %2, cerca de %3 min. Zona de aterragem marcada no mapa.</Portuguese>
+    <Russian>Вертолёт летит из %1 за %2, примерно %3 мин. Площадка отмечена на карте.</Russian>
+</Key>
+<Key ID="STR_ALIVE_C2ISTAR_SI_COLLECT_CAR">
+    <English>A vehicle is driving out from %1 for %2, about %3 min. Pickup point marked on the map.</English>
+    <Chinesesimp>一辆车正从%1开来接%2，约%3分钟。接应点已在地图上标出。</Chinesesimp>
+    <Chinese>一輛車正從%1開來接%2，約%3分鐘。接應點已在地圖上標出。</Chinese>
+    <Spanish>Un vehículo sale desde %1 a por %2, unos %3 min. Punto de recogida marcado en el mapa.</Spanish>
+    <French>Un véhicule part de %1 pour %2, environ %3 min. Point d'enlèvement marqué sur la carte.</French>
+    <Portuguese>Sai um veículo de %1 para buscar %2, cerca de %3 min. Ponto de recolha marcado no mapa.</Portuguese>
+    <Russian>Машина выехала из %1 за %2, примерно %3 мин. Точка посадки отмечена на карте.</Russian>
+</Key>
+<Key ID="STR_ALIVE_C2ISTAR_SI_COLLECT_WAIT">
+    <English>Base will send someone from %1 for %2, about %3 min. Keep him here.</English>
+    <Chinesesimp>基地会从%1派人来接%2，约%3分钟。把他留在这里。</Chinesesimp>
+    <Chinese>基地會從%1派人來接%2，約%3分鐘。把他留在這裡。</Chinese>
+    <Spanish>La base enviará a alguien desde %1 a por %2, unos %3 min. Mantenlo aquí.</Spanish>
+    <French>La base enverra quelqu'un de %1 pour %2, environ %3 min. Garde-le ici.</French>
+    <Portuguese>A base vai mandar alguém de %1 buscar %2, cerca de %3 min. Mantém-no aqui.</Portuguese>
+    <Russian>База пришлёт кого-нибудь из %1 за %2, примерно %3 мин. Держите его здесь.</Russian>
+</Key>
+<Key ID="STR_ALIVE_C2ISTAR_SI_COLLECT_DONE">
+    <English>%1 has been taken to %2.</English>
+    <Chinesesimp>%1已被带到%2。</Chinesesimp>
+    <Chinese>%1已被帶到%2。</Chinese>
+    <Spanish>%1 ha sido llevado a %2.</Spanish>
+    <French>%1 a été emmené à %2.</French>
+    <Portuguese>%1 foi levado para %2.</Portuguese>
+    <Russian>%1 доставлен по назначению.</Russian>
+</Key>
+<Key ID="STR_ALIVE_C2ISTAR_SI_COLLECT_FAILED">
+    <English>The pickup for %1 didn't make it. You can ask again.</English>
+    <Chinesesimp>接%1的人没能赶到。你可以再呼叫一次。</Chinesesimp>
+    <Chinese>接%1的人沒能趕到。你可以再呼叫一次。</Chinese>
+    <Spanish>La recogida de %1 no llegó. Puedes volver a pedirla.</Spanish>
+    <French>L'enlèvement de %1 n'a pas pu se faire. Tu peux redemander.</French>
+    <Portuguese>A recolha de %1 não chegou. Podes pedir outra vez.</Portuguese>
+    <Russian>Транспорт за %1 не добрался. Можно вызвать снова.</Russian>
+</Key>
+<Key ID="STR_ALIVE_C2ISTAR_SI_COLLECT_LOST">
+    <English>%1 died before reaching base.</English>
+    <Chinesesimp>%1在到达基地前死亡。</Chinesesimp>
+    <Chinese>%1在到達基地前死亡。</Chinese>
+    <Spanish>%1 murió antes de llegar a la base.</Spanish>
+    <French>%1 est mort avant d'atteindre la base.</French>
+    <Portuguese>%1 morreu antes de chegar à base.</Portuguese>
+    <Russian>%1 погиб, не добравшись до базы.</Russian>
+</Key>
+<Key ID="STR_ALIVE_C2ISTAR_SI_MARK_PICKUP">
+    <English>Pickup</English>
+    <Chinesesimp>接应点</Chinesesimp>
+    <Chinese>接應點</Chinese>
+    <Spanish>Recogida</Spanish>
+    <French>Enlèvement</French>
+    <Portuguese>Recolha</Portuguese>
+    <Russian>Посадка</Russian>
+</Key>
+<Key ID="STR_ALIVE_C2ISTAR_SI_BASE_PRISON">
+    <English>the prison</English>
+    <Chinesesimp>监狱</Chinesesimp>
+    <Chinese>監獄</Chinese>
+    <Spanish>la prisión</Spanish>
+    <French>la prison</French>
+    <Portuguese>a prisão</Portuguese>
+    <Russian>тюрьмы</Russian>
+</Key>
+<Key ID="STR_ALIVE_C2ISTAR_SI_BASE_BASE">
+    <English>base</English>
+    <Chinesesimp>基地</Chinesesimp>
+    <Chinese>基地</Chinese>
+    <Spanish>la base</Spanish>
+    <French>la base</French>
+    <Portuguese>a base</Portuguese>
+    <Russian>базы</Russian>
+</Key>
+<Key ID="STR_ALIVE_C2ISTAR_SI_BASE_AIRFIELD">
+    <English>the airfield</English>
+    <Chinesesimp>机场</Chinesesimp>
+    <Chinese>機場</Chinese>
+    <Spanish>el aeródromo</Spanish>
+    <French>l'aérodrome</French>
+    <Portuguese>o aeródromo</Portuguese>
+    <Russian>аэродрома</Russian>
+</Key>
 <Key ID="STR_ALIVE_C2ISTAR_SI_FRIENDLIES_AGAIN">
     <English>I told you a minute ago. Look at your map.</English>
     <Chinesesimp>我一分钟前刚告诉过你。看你的地图。</Chinesesimp>
