@@ -156,11 +156,44 @@ MOD(PAUSEMODULES_RESUME) = {
     };
 };
 
-// Connected players, headless clients left out, so an HC joining never starts the modules again (Jman, 17 Nov,
-// RSS7). Counted from the connected users, so a player still in the lobby counts too.
+// Players on the server, headless clients left out, so an HC joining never starts the modules again (Jman, 17 Nov,
+// RSS7). A connected player counts while they have a live unit in the world and their connection is answering, and for
+// 5 minutes after they connect or last did, so someone loading in, choosing a slot or waiting to respawn is not paused
+// out from under. A player left sitting in the lobby, or a connection that hung instead of dropping (its unit still
+// standing in the world), stopped counting after that: until then either one kept the modules running on an empty
+// server (KH, 17 Dec). Each one is logged once when it stops counting. A connection is not answering when getUserInfo's
+// network info reads no bandwidth, or a desync over PAUSEMODULES_DESYNC. On a hosted game the host (owner 2) is a
+// player and has no network info to read; on a dedicated server owner 2 is the server.
+MOD(PAUSEMODULES_DESYNC) = 20000;
+MOD(PAUSEMODULES_SEEN) = createHashMap;
 MOD(PAUSEMODULES_PLAYERS) = {
-    // a dedicated server is never a player (owner 2); on a hosted game owner 2 is the host, who is
-    { private _i = getUserInfo _x; count _i > 7 && {!(_i select 7)} && {!(isDedicated && {(_i select 1) == 2})} } count allUsers
+    private _seen = MOD(PAUSEMODULES_SEEN);
+    private _now = diag_tickTime;
+    private _ids = [];
+    private _count = 0;
+    {
+        private _i = getUserInfo _x;
+        if (count _i > 10 && {!(_i select 7)} && {!(isDedicated && {(_i select 1) == 2})}) then {
+            private _id = _i select 0;
+            _ids pushBack _id;
+            // [first seen, last seen with a live unit, logged as no longer counted]
+            private _rec = _seen getOrDefaultCall [_id, { [_now, _now, false] }, true];
+            private _unit = _i select 10;
+            (_i select 9) params [["_ping", 0], ["_bandwidth", 0], ["_desync", 0]];
+            private _answering = (_i select 1) == 2 || {_bandwidth > 0 && {_desync < MOD(PAUSEMODULES_DESYNC)}};
+            if (!isNull _unit && {alive _unit} && {_answering}) then { _rec set [1, _now]; _rec set [2, false] };
+            if (_now - (_rec select 1) < 300) then {
+                _count = _count + 1;
+            } else {
+                if !(_rec select 2) then {
+                    _rec set [2, true];
+                    ["- Auto pause: a connected player %1 for 5 min no longer counts (id %2, owner %3, state %4, ping/bandwidth/desync %5)", if (!isNull _unit && {alive _unit}) then { "whose connection has not answered" } else { "with no live unit" }, _id, _i select 1, _i select 6, _i select 9] call ALiVE_fnc_dumpR;
+                };
+            };
+        };
+    } forEach allUsers;
+    { _seen deleteAt _x } forEach ((keys _seen) - _ids);
+    _count
 };
 
 MOD(PAUSEMODULES_EH_DISCONNECTED) = addMissionEventHandler ["PlayerDisconnected", {
@@ -175,17 +208,40 @@ MOD(PAUSEMODULES_EH_CONNECTED) = addMissionEventHandler ["PlayerConnected", {
     private _info = getUserInfo _idstr;
     private _isHC = (count _info > 7 && {_info select 7}) || {(_uid select [0, 2]) isEqualTo "HC"};
     if (_isHC) exitWith {};
+    MOD(PAUSEMODULES_SEEN) set [_idstr, [diag_tickTime, diag_tickTime, false]];
     [true] call MOD(PAUSEMODULES_RESUME);
 }];
 
-// A server that starts with nobody on it pauses as well: the pause above only ever ran when someone left. Checked
-// once the mission has been going two minutes, so the modules have started, and again 30 s later before pausing.
+// An empty server always pauses. The disconnect handler checks once, 30 s after someone leaves; when that one check
+// still counted a player, nothing checked again and the modules ran on with nobody on for two hours (KH, 17 Dec).
+// This check runs every 60 s once the mission has been going two minutes, so it also pauses a server that started
+// with nobody on it, and pauses when it has found no players twice in a row. While paused, a player who counts again
+// (someone who sat in the lobby and then takes a slot, or whose connection answers again, with no new connect) starts
+// the modules again.
 [] spawn {
     waitUntil { sleep 5; time > 120 };
-    if ((call MOD(PAUSEMODULES_PLAYERS)) > 0) exitWith {};
-    sleep 30;
-    if ((call MOD(PAUSEMODULES_PLAYERS)) == 0) then {
-        ["- No players on the server since it started, so the modules pause"] call ALiVE_fnc_dumpR;
-        call MOD(PAUSEMODULES_PAUSE);
+    private _empty = 0;
+    private _everPlayer = false;
+    while { true } do {
+        private _players = call MOD(PAUSEMODULES_PLAYERS);
+        if (_players > 0) then { _everPlayer = true };
+        _empty = if (_players == 0) then { _empty + 1 } else { 0 };
+        if (isNil QGVAR(PAUSEMODULES_PAUSED)) then {
+            if (_empty >= 2) then {
+                if (_everPlayer) then {
+                    ["- No players on the server for the last two checks, so the modules pause"] call ALiVE_fnc_dumpR;
+                } else {
+                    ["- No players on the server since it started, so the modules pause"] call ALiVE_fnc_dumpR;
+                };
+                call MOD(PAUSEMODULES_PAUSE);
+            };
+        } else {
+            if (_players > 0) then {
+                ["- A player counts again while the modules are paused, so they start again"] call ALiVE_fnc_dumpR;
+                _empty = 0;
+                [true] call MOD(PAUSEMODULES_RESUME);
+            };
+        };
+        sleep 60;
     };
 };
