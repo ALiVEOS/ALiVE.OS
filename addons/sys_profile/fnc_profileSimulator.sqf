@@ -61,6 +61,37 @@ private _simulationTime = ALiVE_simulationTime;
 private _combatRange = [MOD(profileCombatHandler),"combatRange"] call ALiVE_fnc_hashGet;
 private _profilesById = [MOD(profileHandler),"profilesById"] call ALiVE_fnc_hashGet;
 
+// A spawned group moves the profiles of the vehicles it commands to where its leader is. A crew that had got out
+// on foot then dragged its parked vehicle's profile along behind it (400 m away in a test), and when a player
+// drove that vehicle off, its profile stayed with the crew on foot, 222 m from the vehicle. While the leader
+// rides in one of the group's vehicles nothing changes. When the leader is in none of
+// them, on foot or in another vehicle, each spawned vehicle's profile stays with the vehicle itself and the
+// group's own profile follows the leader.
+private _fnc_moveSpawnedCrew = {
+    params ["_profile", "_leader", "_vehicleIDs"];
+    private _ride = vehicle _leader;
+    private _vehicleProfiles = (_vehicleIDs apply { _profilesById get _x }) select { !isNil "_x" };
+    if (_ride == _leader || {(_vehicleProfiles findIf { (_x select 2 select 10) == _ride }) < 0}) then {
+        // also on foot, a vehicle not spawned (no object) still goes with the group, as before
+        {
+            private _object = _x select 2 select 10;
+            if (isNull _object) then {
+                [_x,"position", getPosATL _ride] call ALiVE_fnc_profileVehicle;
+            } else {
+                [_x,"position", getPosATL _object] call ALiVE_fnc_profileVehicle;
+            };
+        } forEach _vehicleProfiles;
+        [_profile,"position", getPosATL _ride] call ALiVE_fnc_profileEntity;
+        [_profile,"mergePositions"] call ALiVE_fnc_profileEntity;
+    } else {
+        private _newPosition = getPosATL _ride;
+        {
+            [_x,"position", _newPosition] call ALiVE_fnc_profileVehicle;
+            [_x,"mergePositions"] call ALiVE_fnc_profileVehicle;
+        } forEach _vehicleProfiles;
+    };
+};
+
 if (_profilesToSim isEqualTo []) then {
     private _profilesByType = [MOD(profileHandler),"profilesByType"] call ALiVE_fnc_hashGet;
     private _entities = [_profilesByType,"entity"] call ALiVE_fnc_hashGet;
@@ -69,11 +100,25 @@ if (_profilesToSim isEqualTo []) then {
     // A spawned vehicle that no profiled group commands (driven by a player's own AI, say) has nothing
     // above that moves its profile, which stayed where it spawned. Once the players were a spawn radius
     // from that spot the vehicle was put away from under its crew. Its profile now follows the vehicle.
+    // The same when the group that commands it rides in none of its vehicles (its crew got out and a player
+    // drove it off): the group stood still, nothing moved the profile, and it stayed 222 m behind in a test.
+    // A group riding in one of its vehicles (a convoy's lead car) still moves them all, as before.
     {
         private _vehicleProfile = _profilesById get _x;
         if (!isNil "_vehicleProfile") then {
             private _data = _vehicleProfile select 2;
-            if ((_data select 1) && {(_data select 8) isEqualTo []}) then {
+            if ((_data select 1) && {
+                (_data select 8) findIf {
+                    private _commander = _profilesById get _x;
+                    !isNil "_commander" && {
+                        private _ride = vehicle (_commander select 2 select 10);
+                        (_commander select 2 select 8) findIf {
+                            private _own = _profilesById get _x;
+                            !isNil "_own" && {(_own select 2 select 10) == _ride}
+                        } >= 0
+                    }
+                } < 0
+            }) then {
                 private _object = _data select 10;
                 if (!isNull _object && {alive _object}) then {
                     private _newPosition = getPosATL _object;
@@ -629,14 +674,7 @@ if (!_simAttacks) then {
 
                                             _newPosition = getPosATL vehicle _leader;
 
-                                            {
-                                                private _vehicleProfile = _profilesById get _x;
-
-                                                if (!isnil "_vehicleProfile") then {
-                                                    [_vehicleProfile,"position", _newPosition] call ALiVE_fnc_profileVehicle;
-                                                    [_vehicleProfile,"mergePositions"] call ALiVE_fnc_profileVehicle;
-                                                };
-                                            } forEach _vehiclesInCommandOf;
+                                            [_profile, _leader, _vehiclesInCommandOf] call _fnc_moveSpawnedCrew;
 
                                             // remove any boat if not on water anymore
                                             // if (_boatsEnabled && {_shallow} && {!isnil {[_profile,"boat"] call ALiVE_fnc_hashGet}} && {!(([_newPosition,0,50,0,0,0.5,1,[],[[0,0,0]]] call BIS_fnc_findSafePos) isEqualto [0,0,0])}) then {...};
@@ -759,13 +797,7 @@ if (!_simAttacks) then {
 
                                                 _newPosition = getPosATL vehicle _leader;
 
-                                                {
-                                                    private _vehicleProfile = _profilesById get _x;
-                                                    if (!isnil "_vehicleProfile") then {
-                                                        [_vehicleProfile,"position", _newPosition] call ALiVE_fnc_profileVehicle;
-                                                        [_vehicleProfile,"mergePositions"] call ALiVE_fnc_profileVehicle;
-                                                    };
-                                                } forEach _vehiclesInCommandOf;
+                                                [_profile, _leader, _vehiclesInCommandOf] call _fnc_moveSpawnedCrew;
                                             } else {
                                                 // set the entity position and merge all unit positions to group position
                                                 [_profile,"position", _newPosition] call ALiVE_fnc_profileEntity;
@@ -829,13 +861,7 @@ if (!_simAttacks) then {
                                     //_leader = _profile select 2 select 10; //_leader = [_profile,"leader"] call ALiVE_fnc_hashGet;
                                     _newPosition = getPosATL vehicle _leader;
 
-                                    {
-                                        private _vehicleProfile = _profilesById get _x;
-                                        if (!isnil "_vehicleProfile") then {
-                                            [_vehicleProfile,"position", _newPosition] call ALiVE_fnc_profileVehicle;
-                                            [_vehicleProfile,"mergePositions"] call ALiVE_fnc_profileVehicle;
-                                        };
-                                    } forEach _vehiclesInCommandOf;
+                                    [_profile, _leader, _vehiclesInCommandOf] call _fnc_moveSpawnedCrew;
                                 } else {
                                     _newPosition = getPosATL _leader;
 
