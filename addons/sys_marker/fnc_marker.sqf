@@ -42,6 +42,7 @@ destroy - destroys the game logic
 destroyGlobal - destroys the game logic globally
 
 onMarker - checks to see if a marker exists at a specified position
+onFreeDraw - the Free Draw stroke at a specified position, as its marker name prefix, or ""
 isAuthorized - checks to see if a player may add, edit or delete a marker
 getMarker - returns the stored marker hash or [] if unavailable
 loadMarkers - loads markers from the database
@@ -512,6 +513,8 @@ switch (_operation) do {
                                 } else {
                                     [_logic, "drawing", true] call ALIVE_fnc_marker;
                                     GVAR(freeDrawCount) = 0;
+                                    // a new Free Draw stroke: its pieces share this number, so a delete takes the whole stroke
+                                    GVAR(freeStroke) = (missionNamespace getVariable [QGVAR(freeStroke), 0]) + 1;
                                      GVAR(startpoint) = _control ctrlMapScreenToWorld [_xPos, _yPos];
                                      GVAR(endpoint) = GVAR(startpoint);
                                     [_logic, "width",1] call ALIVE_fnc_marker;
@@ -524,6 +527,14 @@ switch (_operation) do {
                         [localize "STR_ALIVE_MARKER", "You are not authorized to add/edit this marker"] call ALIVE_fnc_sendHint;
                     };
                 } else {
+                    // A Free Draw stroke is made of markers on this player's map only, never stored or sent,
+                    // so the store lookup above cannot find it. Right-click on one deletes that whole stroke here.
+                    if (typeName _check == "BOOL") then {
+                        private _stroke = [_logic, "onFreeDraw", [_pos, ctrlMapScale _control]] call ALIVE_fnc_marker;
+                        if (_stroke != "") then {
+                            { deleteMarkerLocal _x } forEach (allMapMarkers select { (_x find _stroke) == 0 });
+                        };
+                    };
                     if (typeName _check != "BOOL") then {
                         if ([_logic, "isAuthorized", [_check]] call ALIVE_fnc_marker) then {
                             // delete marker
@@ -817,7 +828,9 @@ switch (_operation) do {
                             if !( [GVAR(startpoint),GVAR(endpoint)] call BIS_fnc_areEqual ) then {
                                 private "_mkrname";
                                 // create a rectangle marker from the line info
-                                _mkrname = "FREE" + str(random time + 1);
+                                // FREE<stroke>_<piece>: the stroke number lets a delete find every piece of it
+                                GVAR(freePiece) = (missionNamespace getVariable [QGVAR(freePiece), 0]) + 1;
+                                _mkrname = format ["FREE%1_%2", missionNamespace getVariable [QGVAR(freeStroke), 0], GVAR(freePiece)];
                                 // The colour's name: _color is the RGBA drawLine takes, and a marker given
                                 // that got no colour at all.
                                 [_mkrname, GVAR(startpoint), GVAR(endpoint), _width, _colorClass, 0.8] call ALiVE_fnc_createLineMarker;
@@ -906,6 +919,29 @@ switch (_operation) do {
                 // If player owns marker, or player is admin or player is higher rank than owner
                 _result = true;
             };
+        };
+
+        // The Free Draw stroke under the cursor, as its name prefix "FREE<stroke>_", or "" for none.
+        // A piece is a thin rectangle along the line drawn, so it is hit within the same reach an icon
+        // gets at this map zoom, measured from the line itself. Args: [position, map scale].
+        case "onFreeDraw": {
+            _args params ["_pos", ["_scale", 0.05]];
+            _result = "";
+            private _reach = (_scale * 160) max 5;
+            private _best = _reach;
+            {
+                private _c = getMarkerPos _x;
+                private _d = markerDir _x;
+                private _half = (getMarkerSize _x) select 1;
+                private _vx = (_pos select 0) - (_c select 0);
+                private _vy = (_pos select 1) - (_c select 1);
+                private _along = _vx * (sin _d) + _vy * (cos _d);
+                private _across = abs (_vx * (cos _d) - _vy * (sin _d));
+                if ((abs _along) <= _half + _reach && {_across < _best}) then {
+                    _best = _across;
+                    _result = (_x select [0, (_x find "_") + 1]);
+                };
+            } forEach (allMapMarkers select { (_x find "FREE") == 0 && {(_x find "_") > 4} });
         };
 
         case "onMarker": {
