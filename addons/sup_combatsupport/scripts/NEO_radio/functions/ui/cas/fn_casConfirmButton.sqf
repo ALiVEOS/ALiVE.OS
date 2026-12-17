@@ -30,11 +30,16 @@ _isPlane = !(_veh isKindOf "Helicopter");
 _pos = getMarkerPos _marker;
 _pos set [2, 0];
 _radius = sliderPosition _casRadiusSlider;
-_flyInHeight = switch (sliderPosition _casFlyHeightSlider) do
-{
-    case 1 : { if (_isPlane) then { 150 } else { 50 } };
-    case 2 : { if (_isPlane) then { 250 } else { 100 } };
-    case 3 : { if (_isPlane) then { 500 } else { 150 } };
+// a plane's slider is in hundreds of feet (500 to 5,000 ft), turned into metres here; a helicopter's has three steps
+_flyInHeight = if (_isPlane) then {
+    round (((round (sliderPosition _casFlyHeightSlider)) max 5 min 50) * 100 * 0.3048)
+} else {
+    switch (round (sliderPosition _casFlyHeightSlider)) do
+    {
+        case 1 : { 50 };
+        case 3 : { 150 };
+        default { 100 };
+    }
 };
 // #1135: ESCORT ME is a loiter whose centre follows the player who asked for it. It goes as a LOITER, so the
 // loiter's duration, ROE and radio all apply, with the player in slot 8; cas.fsm moves the orbit with them.

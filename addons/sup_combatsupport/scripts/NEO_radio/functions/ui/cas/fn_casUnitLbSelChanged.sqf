@@ -87,26 +87,57 @@ if (_status != "KILLED") then
     _supportMarker setMarkerAlphaLocal 0;
 
     //Sliders
-    _casFlyHeighSliderText ctrlSetStructuredText parseText format ["<t color='#B4B4B4' size='0.8' font='PuristaMedium'>%1</t>", localize "STR_ALIVE_CS_UI_ALT_MEDIUM"];
+    // A plane's attack height is set in feet, 500 to 5,000 ft in 100 ft steps, 1,000 ft unless changed: only
+    // heights that work can be chosen (Jman, 17 Dec). A helicopter keeps its three steps (low, medium, high).
+    NEO_fnc_casAltText = {
+        params ["_ft"];
+        private _n = if (_ft >= 1000) then { format ["%1,%2", floor (_ft / 1000), ((str ((_ft mod 1000) + 1000)) select [1, 3])] } else { str _ft };
+        // above the plain bomb limit (2,000 ft, fn_casScriptedAttack) the label says so
+        if (_ft > 2000) exitWith {
+            format [[localize "STR_ALIVE_CS_UI_ALT_FEET_CAP", "Altitude: %1 ft (plain bombs %2 ft)"] select !(isLocalized "STR_ALIVE_CS_UI_ALT_FEET_CAP"), _n, "2,000"]
+        };
+        private _fmt = if (isLocalized "STR_ALIVE_CS_UI_ALT_FEET") then { localize "STR_ALIVE_CS_UI_ALT_FEET" } else { "Altitude: %1 ft" };
+        format [_fmt, _n]
+    };
+    private _casPlane = !(_veh isKindOf "Helicopter");
+    _casFlyHeighSliderText ctrlSetStructuredText parseText format ["<t color='#B4B4B4' size='0.8' font='PuristaMedium'>%1</t>", [localize "STR_ALIVE_CS_UI_ALT_MEDIUM", [1000] call NEO_fnc_casAltText] select _casPlane];
         _casFlyHeighSliderText ctrlSetPosition [0.397304 * _uiW + _uiX, 0.514 * _uiH + _uiY, (0.105169 * _uiW), (0.028 * _uiH)];
     _casFlyHeighSliderText ctrlCommit 0;
         _casFlyHeightSlider ctrlSetPosition [0.402708 * _uiW + _uiX, 0.5508 * _uiH + _uiY, (0.0927966 * _uiW), (0.0196 * _uiH)];
     _casFlyHeightSlider ctrlCommit 0;
 
-    _casFlyHeightSlider sliderSetRange [1, 3];
-    _casFlyHeightSlider sliderSetspeed [1, 1];
-    _casFlyHeightSlider sliderSetPosition 2;
+    // what the height does for each kind of run, on the slider and its label (blank for a helicopter)
+    private _altNote = if (!_casPlane) then { "" } else {
+        if (isLocalized "STR_ALIVE_CS_UI_ALT_NOTE") then { localize "STR_ALIVE_CS_UI_ALT_NOTE" } else {
+            "Guided bombs and missiles fly at this height, up to 5,000 ft. Plain bombs go no higher than 2,000 ft, or they may not drop. Guns and rockets always attack low."
+        }
+    };
+    { _x ctrlSetTooltip _altNote } forEach [_casFlyHeightSlider, _casFlyHeighSliderText];
+    if (_casPlane) then {
+        // hundreds of feet
+        _casFlyHeightSlider sliderSetRange [5, 50];
+        _casFlyHeightSlider sliderSetspeed [1, 5];
+        _casFlyHeightSlider sliderSetPosition 10;
+    } else {
+        _casFlyHeightSlider sliderSetRange [1, 3];
+        _casFlyHeightSlider sliderSetspeed [1, 1];
+        _casFlyHeightSlider sliderSetPosition 2;
+    };
     _casFlyHeightSlider ctrlSetEventHandler ["SliderPosChanged",
     "
         private [""_slider"", ""_pos"", ""_casFlyHeightSliderText"", ""_text""];
         _slider = _this select 0;
         _pos = round (_this select 1);
         _casFlyHeightSliderText = (findDisplay 655555) displayCtrl 655591;
-        _text = switch (_pos) do
-        {
-            case 1 : { localize ""STR_ALIVE_CS_UI_ALT_LOW"" };
-            case 2 : { localize ""STR_ALIVE_CS_UI_ALT_MEDIUM"" };
-            case 3 : { localize ""STR_ALIVE_CS_UI_ALT_HIGH"" };
+        _text = if (((sliderRange _slider) select 1) > 3) then {
+            [_pos * 100] call NEO_fnc_casAltText
+        } else {
+            switch (_pos) do
+            {
+                case 1 : { localize ""STR_ALIVE_CS_UI_ALT_LOW"" };
+                case 2 : { localize ""STR_ALIVE_CS_UI_ALT_MEDIUM"" };
+                case 3 : { localize ""STR_ALIVE_CS_UI_ALT_HIGH"" };
+            }
         };
 
         _slider sliderSetPosition _pos;

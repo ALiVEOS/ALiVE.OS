@@ -20,7 +20,7 @@
 // Author: Neo, Tupolov, Jman
 // ------------------------------------------------------------------
 
-private ["_veh","_callsign","_ammoCount","_grp","_ROE","_oldPos","_restoreAmmo","_weapon","_posCas","_radiusCas","_task","_groundAttack","_dummy","_laze","_lazeGrp","_lasedObj","_playerLaze","_casGuideEH","_guideMethod","_aceLaserUuid","_parents","_isBomb","_canLock","_guided","_bareGroundGun","_sleep","_turret","_unit","_muzzle","_firemode","_target","_isPlane","_casStart","_nextMove","_aimPos","_aimASL","_movePos","_dir","_toTgt","_noseOn","_ammoClass","_struckThisLeg","_runBearing","_legToFar","_legStart","_sideCas","_sideTxt","_enemySides","_friendlySides","_enemiesNear","_rtbNeeded","_rtbReason","_passCount","_killableNear","_usableWeapons","_setupWeapon","_retargetForWeapon","_mySortie","_myTask","_isPlaneW","_floorOn","_floorH","_pullUp"];
+private ["_veh","_callsign","_ammoCount","_grp","_ROE","_oldPos","_restoreAmmo","_weapon","_posCas","_radiusCas","_task","_groundAttack","_dummy","_laze","_lazeGrp","_lasedObj","_playerLaze","_casGuideEH","_guideMethod","_aceLaserUuid","_parents","_isBomb","_canLock","_guided","_bareGroundGun","_sleep","_turret","_unit","_muzzle","_firemode","_target","_isPlane","_casStart","_nextMove","_aimPos","_aimASL","_movePos","_dir","_toTgt","_noseOn","_ammoClass","_struckThisLeg","_runBearing","_legToFar","_legStart","_sideCas","_sideTxt","_enemySides","_friendlySides","_enemiesNear","_rtbNeeded","_rtbReason","_passCount","_killableNear","_usableWeapons","_setupWeapon","_retargetForWeapon","_mySortie","_myTask","_isPlaneW","_floorOn","_floorH","_pullUp","_floorUse"];
 
 _veh         = _this select 0;
 _callsign    = _this select 1;
@@ -80,6 +80,13 @@ _setupWeapon = {
     _bareGroundGun = _groundAttack && !_guided;
     // the run-height floor holds for bombs and guided missiles from a plane; gun and rocket runs stay low
     _floorOn = _isPlaneW && {_guided} && {!("RocketPods" in _parents)};
+    // a plain (unguided) bomb is dropped from no higher than 2,000 ft (610 m): above that the AI often will not
+    // release it, and it falls where it is dropped. Guided bombs and missiles steer themselves, so they keep the
+    // full chosen height, up to 5,000 ft (Jman, 17 Dec)
+    private _bAm = configFile >> "CfgAmmo" >> getText (configFile >> "CfgMagazines" >> ((getArray (configFile >> "CfgWeapons" >> _weapon >> "magazines")) param [0, ""]) >> "ammo");
+    _floorUse = if ((configName _bAm) isKindOf ["BombCore", configFile >> "CfgAmmo"]
+        && {(getNumber (_bAm >> "irLock")) + (getNumber (_bAm >> "laserLock")) + (getNumber (_bAm >> "manualControl")) == 0}
+        && {!isClass (_bAm >> "Components" >> "SensorsManagerComponent")}) then { _floorH min 610 } else { _floorH };
 
     // fire cadence per weapon family (governs the guided + heli branches; the plane
     // gun uses its own small frame step)
@@ -187,6 +194,7 @@ _isPlaneW = _veh isKindOf "Plane";
 _floorOn  = false;
 _floorH   = (_myTask param [3, 0]) max 0;
 _pullUp   = false;
+_floorUse = _floorH;
 call _setupWeapon;
 
 // target setup
@@ -433,23 +441,23 @@ while {
         // guides onto the laser; recomputing the bearing each pass racetracks it back over for the next bomb.
         // ATTACK GROUND only - ATTACK RUN keeps the FSM's own approach.
         // the height floor: below it and still descending, break the dive off and climb straight ahead
-        if (_floorOn && {_floorH > 0}) then {
+        if (_floorOn && {_floorUse > 0}) then {
             private _agl = ((getPosASL _veh) select 2) - (0 max (getTerrainHeightASL (getPosATL _veh)));
-            if (!_pullUp && {_agl < _floorH} && {((velocity _veh) select 2) < 0}) then {
+            if (!_pullUp && {_agl < _floorUse} && {((velocity _veh) select 2) < 0}) then {
                 _pullUp = true;
                 _veh doTarget objNull;
                 _veh doWatch objNull;
-                _veh flyInHeight (_floorH + 100);
+                _veh flyInHeight (_floorUse + 100);
                 _veh doMove (_veh getPos [2000, getDir _veh]);
                 _nextMove = time + 6;
-                if (!isNil "ALiVE_sup_combatsupport_debug" && {ALiVE_sup_combatsupport_debug}) then { ["CAS-FLOOR: %1 pulled up at %2 m (floor %3 m, %4)", _callsign, round _agl, _floorH, _weapon] call ALiVE_fnc_dump; };
+                if (!isNil "ALiVE_sup_combatsupport_debug" && {ALiVE_sup_combatsupport_debug}) then { ["CAS-FLOOR: %1 pulled up at %2 m (floor %3 m, %4)", _callsign, round _agl, _floorUse, _weapon] call ALiVE_fnc_dump; };
             };
-            if (_pullUp && {_agl > (_floorH + 50)}) then { _pullUp = false; _nextMove = 0; };
+            if (_pullUp && {_agl > (_floorUse + 50)}) then { _pullUp = false; _nextMove = 0; };
         };
 
         if (_groundAttack && {!_pullUp} && {!isNull _lasedObj} && {alive _lasedObj} && {time > _nextMove}) then {
             private _brg = _veh getDir _lasedObj;
-            _veh flyInHeight (300 max _floorH);
+            _veh flyInHeight (300 max _floorUse);
             _veh doMove (_lasedObj getPos [2500, _brg]);
             _nextMove = time + 6;
         };

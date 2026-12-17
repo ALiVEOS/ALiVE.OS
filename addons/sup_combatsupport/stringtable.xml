@@ -1572,6 +1572,33 @@
     <Portuguese>Altitude: alta</Portuguese>
     <Russian>Высота: большая</Russian>
 </Key>
+<Key ID="STR_ALIVE_CS_UI_ALT_FEET">
+    <English>Altitude: %1 ft</English>
+    <Chinesesimp>高度：%1 英尺</Chinesesimp>
+    <Chinese>高度：%1 英尺</Chinese>
+    <Spanish>Altitud: %1 pies</Spanish>
+    <French>Altitude : %1 pieds</French>
+    <Portuguese>Altitude: %1 pés</Portuguese>
+    <Russian>Высота: %1 футов</Russian>
+</Key>
+<Key ID="STR_ALIVE_CS_UI_ALT_FEET_CAP">
+    <English>Altitude: %1 ft (plain bombs %2 ft)</English>
+    <Chinesesimp>高度：%1 英尺（普通炸弹 %2 英尺）</Chinesesimp>
+    <Chinese>高度：%1 英尺（一般炸彈 %2 英尺）</Chinese>
+    <Spanish>Altitud: %1 pies (bombas normales %2 pies)</Spanish>
+    <French>Altitude : %1 pieds (bombes classiques %2 pieds)</French>
+    <Portuguese>Altitude: %1 pés (bombas comuns %2 pés)</Portuguese>
+    <Russian>Высота: %1 футов (обычные бомбы %2 футов)</Russian>
+</Key>
+<Key ID="STR_ALIVE_CS_UI_ALT_NOTE">
+    <English>Guided bombs and missiles fly at this height, up to 5,000 ft. Plain bombs go no higher than 2,000 ft, or they may not drop. Guns and rockets always attack low.</English>
+    <Chinesesimp>制导炸弹和导弹按此高度飞行，最高 5,000 英尺。普通炸弹不超过 2,000 英尺，否则可能不会投下。机炮和火箭弹始终低空攻击。</Chinesesimp>
+    <Chinese>導引炸彈與飛彈依此高度飛行，最高 5,000 英尺。一般炸彈不超過 2,000 英尺，否則可能不會投下。機砲與火箭彈一律低空攻擊。</Chinese>
+    <Spanish>Las bombas y misiles guiados vuelan a esta altura, hasta 5.000 pies. Las bombas normales no pasan de 2.000 pies, o puede que no se suelten. Cañones y cohetes siempre atacan bajo.</Spanish>
+    <French>Les bombes et missiles guidés volent à cette hauteur, jusqu'à 5 000 pieds. Les bombes classiques ne montent pas au-delà de 2 000 pieds, sinon elles risquent de ne pas être larguées. Canons et roquettes attaquent toujours à basse altitude.</French>
+    <Portuguese>Bombas e mísseis guiados voam a esta altura, até 5.000 pés. Bombas comuns não passam de 2.000 pés, ou podem não ser lançadas. Canhões e foguetes atacam sempre baixo.</Portuguese>
+    <Russian>Управляемые бомбы и ракеты летят на этой высоте, до 5000 футов. Обычные бомбы не выше 2000 футов, иначе их могут не сбросить. Пушки и неуправляемые ракеты всегда атакуют на малой высоте.</Russian>
+</Key>
 <Key ID="STR_ALIVE_CS_UI_HINT_SELECT_UNIT">
     <English>Select a support unit first</English>
     <Chinesesimp>请先选择一个支援单位</Chinesesimp>
