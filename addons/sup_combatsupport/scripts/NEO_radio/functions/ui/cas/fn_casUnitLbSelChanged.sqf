@@ -106,13 +106,17 @@ if (_status != "KILLED") then
         _casFlyHeightSlider ctrlSetPosition [0.402708 * _uiW + _uiX, 0.5508 * _uiH + _uiY, (0.0927966 * _uiW), (0.0196 * _uiH)];
     _casFlyHeightSlider ctrlCommit 0;
 
-    // what the height does for each kind of run, on the slider and its label (blank for a helicopter)
+    // what the height does for each kind of run, shown on hovering over the slider (blank for a helicopter)
     private _altNote = if (!_casPlane) then { "" } else {
         if (isLocalized "STR_ALIVE_CS_UI_ALT_NOTE") then { localize "STR_ALIVE_CS_UI_ALT_NOTE" } else {
             "Guided bombs and missiles fly at this height, up to 5,000 ft. Plain bombs go no higher than 2,000 ft, or they may not drop. Guns and rockets always attack low."
         }
     };
-    { _x ctrlSetTooltip _altNote } forEach [_casFlyHeightSlider, _casFlyHeighSliderText];
+    // one sentence to a line: on one line it ran over the map and off the screen in French and Russian
+    _altNote = (_altNote regexReplace ["\. ", "." + endl]) regexReplace ["。", "。" + endl];
+    _casFlyHeightSlider ctrlSetTooltip _altNote;
+    // this kind of slider only shows its tooltip while it has the focus, so the pointer over it gives it the focus
+    _casFlyHeightSlider ctrlSetEventHandler ["MouseMoving", "params ['_c', '', '', ['_over', false]]; if (_over && {focusedCtrl (ctrlParent _c) isNotEqualTo _c}) then { ctrlSetFocus _c }; false"];
     if (_casPlane) then {
         // hundreds of feet
         _casFlyHeightSlider sliderSetRange [5, 50];

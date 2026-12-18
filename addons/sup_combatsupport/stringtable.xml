@@ -1585,10 +1585,10 @@
     <English>Altitude: %1 ft (plain bombs %2 ft)</English>
     <Chinesesimp>高度：%1 英尺（普通炸弹 %2 英尺）</Chinesesimp>
     <Chinese>高度：%1 英尺（一般炸彈 %2 英尺）</Chinese>
-    <Spanish>Altitud: %1 pies (bombas normales %2 pies)</Spanish>
-    <French>Altitude : %1 pieds (bombes classiques %2 pieds)</French>
-    <Portuguese>Altitude: %1 pés (bombas comuns %2 pés)</Portuguese>
-    <Russian>Высота: %1 футов (обычные бомбы %2 футов)</Russian>
+    <Spanish>Altitud: %1 pies (bombas normales %2)</Spanish>
+    <French>Altitude : %1 pieds (bombes classiques %2)</French>
+    <Portuguese>Altitude: %1 pés (bombas comuns %2)</Portuguese>
+    <Russian>Высота: %1 футов (обычные бомбы %2)</Russian>
 </Key>
 <Key ID="STR_ALIVE_CS_UI_ALT_NOTE">
     <English>Guided bombs and missiles fly at this height, up to 5,000 ft. Plain bombs go no higher than 2,000 ft, or they may not drop. Guns and rockets always attack low.</English>
