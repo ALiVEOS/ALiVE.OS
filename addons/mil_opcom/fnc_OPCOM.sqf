@@ -2576,18 +2576,20 @@ switch (_operation) do {
 
         private _nearProfiles = [_pos, 800, [_sides,"entity"]] call ALIVE_fnc_getNearProfiles;
         {
-            if (_requireVisibility) then {
-                private _profileID = _x select 2 select 4;
-                private _profilePosition = _x select 2 select 2;
+            // a group wiped out since the search is an empty list by now, or one part way through being emptied, so its
+            // ID and position are copied out first and it's left out (KH, 18 Dec)
+            ((_x select 2) select [0, 5]) params ["", "", ["_profilePosition", 0], "", ["_profileID", 0]];
+            if !(_profilePosition isEqualTypeParams [0,0,0] && {_profileID isEqualType ""}) then { continue };
 
+            if (_requireVisibility) then {
                 private _profilePosASL = ATLtoASL [_profilePosition select 0, _profilePosition select 1, 0];
                 _profilePosASL set [2,(_profilePosASL select 2) + 2];
 
                 if (_profilePosition distance _pos < 500 && { !(terrainIntersectASL [_profilePosASL, _pos]) }) then {
-                    _nearEnemies pushbackunique [_x select 2 select 4, _x select 2 select 2]; // [id,pos]
+                    _nearEnemies pushbackunique [_profileID, _profilePosition]; // [id,pos]
                 };
             } else {
-                _nearEnemies pushbackunique [_x select 2 select 4, _x select 2 select 2]; // [id,pos]
+                _nearEnemies pushbackunique [_profileID, _profilePosition]; // [id,pos]
             };
         } foreach _nearProfiles;
 
@@ -2847,7 +2849,8 @@ switch (_operation) do {
                     private _profileID = [_candidateProfile,"profileID",""] call ALiVE_fnc_HashGet;
 
                     if (!isnil "_candidateProfile" && {_eligibleProfileIDs getOrDefault [_profileID, false]}) then {
-                        private _candidatePos = [_candidateProfile, "position"] call ALiVE_fnc_HashGet;
+                        private _candidatePos = [_candidateProfile, "position", []] call ALiVE_fnc_HashGet;
+                        if !(_candidatePos isEqualTypeParams [0,0,0]) then { continue }; // wiped out since the search
                         private _aaBehVal = if (!isNil "ALIVE_aaProfileBehaviour") then {
                             [ALIVE_aaProfileBehaviour, _profileID] call ALIVE_fnc_hashGet
                         } else { nil };
@@ -8692,9 +8695,10 @@ switch (_operation) do {
             private _unseenInside = false;
             private _claimR = ([_objective, "size", 150] call ALiVE_fnc_HashGet) max 100;
             {
-                private _values = _x select 2;
+                // copied out in one go: a group wiped out between the check and the lines after it empties its own list
+                private _values = (_x select 2) select [0, 6];
                 // a profile partway through "destroy" can hold a list in these slots, and == on a list throws
-                if ((_values param [5, 0]) isEqualTo "entity" && {(_values param [2, 0]) isEqualTypeParams [0,0,0]}) then {
+                if ((_values param [3, 0]) isEqualType "" && {(_values param [5, 0]) isEqualTo "entity"} && {(_values param [2, 0]) isEqualTypeParams [0,0,0]}) then {
                     private _side = _values select 3;
                     private _friendly = _side in _sidesFriendly;
                     if ((_friendly || {_side in _sidesEnemy}) && {((_values select 2) distance _pos) <= 500}) then {
@@ -8748,12 +8752,12 @@ switch (_operation) do {
             private _claimers = if (_isHeld) then { _nearFriendlies } else {
                 _nearFriendlies select {
                     private _v = _x select 2;
-                    !((_v select 4) in _reconIDs) && {_prepFor == "" || {_id != _prepFor} || {!((_v param [30, false]) isEqualTo true)}}
+                    !((_v param [4, ""]) in _reconIDs) && {_prepFor == "" || {_id != _prepFor} || {!((_v param [30, false]) isEqualTo true)}}
                 }
             };
             private _heldOrAt = _claimers isNotEqualTo [] && {
                 _isHeld || {_nearEnemies isNotEqualTo []} || {
-                    !_unseenInside && {(_claimers findIf { (((_x select 2) select 2) distance2D _pos) <= _claimR }) > -1}
+                    !_unseenInside && {(_claimers findIf { private _at = (_x select 2) param [2, 0]; _at isEqualTypeParams [0,0,0] && {(_at distance2D _pos) <= _claimR} }) > -1}
                 }
             };
             if (_heldOrAt) then {
@@ -8795,8 +8799,13 @@ switch (_operation) do {
             };
             {
                 private _id = _x select 0;
-                private _by = (((_x select 2) select 0) select 2) select 3;
+                // the side of the first enemy group still there: one wiped out since the look above is an empty list by now
+                // (KH, 18 Dec). With none left, the next look decides
+                private _sides = ((_x select 2) apply { (_x select 2) param [3, 0] }) select { _x isEqualType "" };
+                if (_sides isEqualTo []) then { continue };
+                private _by = _sides select 0;
                 private _was = _held getOrDefault [_id, ""];
+                if (isNil "_was") then { _was = "" }; // an empty value stored before
                 _held set [_id, _by];
                 // ObjectiveLost: this side held it alone at the last look, an enemy holds it alone now
                 // once per objective and side a minute: two commanders on one side each saw the same loss, and the War Room
@@ -8815,6 +8824,7 @@ switch (_operation) do {
             {
                 private _id = _x select 0;
                 private _was = _held getOrDefault [_id, ""];
+                if (isNil "_was") then { _was = "" }; // an empty value stored before
                 _held set [_id, _mySide];
                 if (!_first && {_was != ""} && {_was != _mySide}) then {
                     private _d = _id call _describe;
@@ -9026,7 +9036,8 @@ switch (_operation) do {
             private _profile = _profilesById get _x;
 
             if (!isnil "_profile") then {
-                private _pos = [_profile,"position"] call ALiVE_fnc_HashGet;
+                private _pos = [_profile,"position",[]] call ALiVE_fnc_HashGet;
+                if !(_pos isEqualTypeParams [0,0,0]) then { continue }; // wiped out a moment ago
                 private _nearEnemies = [_logic,"scanForNearEnemies", [_pos,true]] call MAINCLASS;
 
                 // Calls Need A Radio (#1189): what a group without a radio sees, with no radio group within 300 m, never

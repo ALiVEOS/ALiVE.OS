@@ -24,6 +24,7 @@ See Also:
 
 Author:
 ARJay
+Jman
 ---------------------------------------------------------------------------- */
 
 private ["_grid","_err","_profilesBySide","_sectors","_updatedSectors","_sideProfiles","_side","_profiles",
@@ -69,18 +70,22 @@ _profiles = [ALIVE_profileHandler, "profiles"] call ALIVE_fnc_hashGet;
 {
     _profile = _x;
 
-    _profileID = _profile select 2 select 4; //[_profile,"profileID"] call ALIVE_fnc_hashGet;
-    _profileType = _profile select 2 select 5; //[_profile,"type"] call ALIVE_fnc_hashGet;
-    _profileActive = _profile select 2 select 1; //[_profile, "active"] call ALIVE_fnc_hashGet;
-    _side = _profile select 2 select 3; //[_profile, "active"] call ALIVE_fnc_hashGet;
+    // active, position, side, ID, type and leader, copied out in one go: a group wiped out while this runs is an empty
+    // list, or one part way through being emptied, and is left out
+    private _values = (_profile select 2) select [0, 11];
+    _profileID = _values param [4, 0];
+    _profileType = _values param [5, 0];
+    _profileActive = _values param [1, 0];
+    _side = _values param [3, 0];
 
-    if(_profileType == "entity") then {
+    if (_profileType isEqualTo "entity" && {_profileID isEqualType ""} && {_side isEqualType ""} && {_profileActive isEqualType true}
+        && {if (_profileActive) then { (_values param [10, 0]) isEqualType objNull } else { (_values param [2, 0]) isEqualTypeParams [0,0,0] }}) then {
 
         if(_profileActive) then {
-            _leader = _profile select 2 select 10; //[_profile,"leader"] call ALIVE_fnc_hashGet;
+            _leader = _values select 10;
             _position = getPosATL _leader;
         } else {
-            _position = _profile select 2 select 2; //[_profile, "position"] call ALIVE_fnc_hashGet;
+            _position = _values select 2;
         };
 
         _sector = [_grid, "positionToSector", _position] call ALIVE_fnc_sectorGrid;
