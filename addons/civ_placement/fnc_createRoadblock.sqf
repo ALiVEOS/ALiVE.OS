@@ -519,11 +519,61 @@ for "_j" from 1 to (count _roadpoints) do {
                         if (abs ((((_centre getDir _gun) - _face) + 540) mod 360 - 180) > 90) then {
                             _face = (_face + 180) mod 360;
                         };
+                        // With something solid in front of the barrel it turns to the nearest clear way, never
+                        // back across the roadblock (#1222). Walled in all round, as it is inside a bunker, it moves to clear ground farther out
+                        // that has a view, up to 10 m on; with none of that either, it faces the way it sees furthest (#1321).
+                        _gun setDir _face;
+                        private _muzzle = _gun selectionPosition [getText (configOf _gun >> "Turrets" >> "MainTurret" >> "gunBeg"), "Memory"];
+                        private _height = if (_muzzle isEqualTo [0,0,0]) then { 1 } else { ((((_gun modelToWorldWorld _muzzle) select 2) - getTerrainHeightASL (getPosASL _gun)) max 0.4) min 2.5 };
+                        // how far it sees from a place one way, at barrel height over the ground, up to a distance
+                        private _fnc_sees = {
+                            params ["_at", "_dir", "_far", ["_up", _height]];
+                            private _from = [_at select 0, _at select 1, getTerrainHeightASL _at + _up];
+                            private _to = _from getPos [_far, _dir];
+                            _to set [2, getTerrainHeightASL _to + _up];
+                            private _hit = lineIntersectsSurfaces [_from, _to, _gun, objNull, true, 1, "GEOM", "FIRE"];
+                            if (_hit isEqualTo []) then { _far } else { _from distance ((_hit select 0) select 0) }
+                        };
+                        // the way to face from a place, and how far it sees there
+                        private _fnc_face = {
+                            params ["_at", "_ahead"];
+                            private _best = [_ahead, -1];
+                            {
+                                private _dir = (_ahead + _x + 360) mod 360;
+                                if (_x != 0 && {abs ((((_centre getDir _at) - _dir) + 540) mod 360 - 180) > 100}) then { continue };
+                                private _sees = selectMin ([0, -5, 5] apply { [_at, _dir + _x, 20] call _fnc_sees });
+                                if (_sees > (_best select 1)) then { _best = [_dir, _sees] };
+                                if (_sees >= 20) exitWith {};
+                            } forEach [0, 15, -15, 30, -30, 45, -45, 60, -60, 75, -75, 90, -90];
+                            _best
+                        };
+                        private _moved = "";
+                        ([getPosATL _gun, _face] call _fnc_face) params ["_dir", "_sees"];
+                        if (_sees < 20) then {
+                            {
+                                private _at = _centre getPos [_reach + (_x select 0), (_centre getDir _gun) + (_x select 1)];
+                                if (!isOnRoad _at && {!surfaceIsWater _at} && {((surfaceNormal _at) select 2) > 0.95}
+                                    && {private _low = AGLToASL [_at select 0, _at select 1, 0.2]; (lineIntersectsSurfaces [_low, _low vectorAdd [0, 0, 20], _gun, objNull, true, 1, "GEOM", "FIRE"]) isEqualTo []}
+                                    && {[0, 45, 90, 135, 180, 225, 270, 315] findIf { ([_at, _x, 2.5] call _fnc_sees) < 2.5 || {([_at, _x, 2.5, 0.3] call _fnc_sees) < 2.5} } < 0}) then {
+                                    private _away = _centre getDir _at;
+                                    private _ahead = if (abs (((_away - _roadDir) + 540) mod 360 - 180) > 90) then { (_roadDir + 180) mod 360 } else { _roadDir };
+                                    private _there = [_at, _ahead] call _fnc_face;
+                                    if ((_there select 1) >= 20) then {
+                                        _dir = _there select 0;
+                                        _sees = 20;
+                                        _moved = format [", moved %1 m to see out", round (_gun distance2D _at)];
+                                        _gun setPosATL [_at select 0, _at select 1, 0.1];
+                                    };
+                                };
+                                if (_moved != "") exitWith {};
+                            } forEach [[2, 0], [2, 25], [2, -25], [4, 0], [4, 25], [4, -25], [6, 0], [6, 25], [6, -25], [8, 0], [8, 25], [8, -25], [10, 0], [10, 25], [10, -25]];
+                        };
+                        _face = _dir;
                         _gun setDir _face;
                         // its gunner looks that way too, whenever the guards man it (groupGarrison)
                         _gun setVariable ["ALiVE_watchDir", _face];
                         _gun setVectorUp (surfaceNormal (getPosATL _gun));
-                        ["CMP createRoadblock [%1] - static weapon %2 at %3, facing %4, %5 deg from straight out of the roadblock, %6 m from its middle", _fac, _cls, mapGridPosition _gun, round _face, round abs ((((_centre getDir _gun) - _face) + 540) mod 360 - 180), round (_centre distance2D _gun)] call ALiVE_fnc_dump;
+                        ["CMP createRoadblock [%1] - static weapon %2 at %3, facing %4, %5 deg from straight out of the roadblock, %6 m from its middle, sees %7 m%8", _fac, _cls, mapGridPosition _gun, round _face, round abs ((((_centre getDir _gun) - _face) + 540) mod 360 - 180), round (_centre distance2D _gun), round _sees, _moved] call ALiVE_fnc_dump;
                     };
                 };
             };
