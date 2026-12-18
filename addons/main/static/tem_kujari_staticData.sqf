@@ -48,12 +48,18 @@ ALiVE_mapCompositionType = "Desert";
         "ca\structures_e\mil\mil_hangar_ep1.p3d"
     ];
 
+    // The base-game hangars are not on the terrain, but mission makers place them on its airstrips, so they are
+    // listed as on Altis (localjedi_, 17 Dec)
     ALIVE_airBuildingTypes = ALIVE_airBuildingTypes + [
-        "ca\structures_e\mil\mil_hangar_ep1.p3d"
+        "ca\structures_e\mil\mil_hangar_ep1.p3d",
+        "a3\structures_f\ind\airport\hangar_f.p3d",
+        "a3\structures_f\mil\tenthangar\tenthangar_v1_f.p3d"
     ];
 
     ALIVE_militaryAirBuildingTypes = ALIVE_militaryAirBuildingTypes + [
-        "ca\structures_e\mil\mil_hangar_ep1.p3d"
+        "ca\structures_e\mil\mil_hangar_ep1.p3d",
+        "a3\structures_f\ind\airport\hangar_f.p3d",
+        "a3\structures_f\mil\tenthangar\tenthangar_v1_f.p3d"
     ];
 
     ALIVE_civilianSettlementBuildingTypes = ALIVE_civilianSettlementBuildingTypes + [
