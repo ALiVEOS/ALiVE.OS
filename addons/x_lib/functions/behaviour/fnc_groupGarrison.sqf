@@ -238,20 +238,32 @@ private _fnc_fit = {
         && {!(_unit getVariable ["ACE_isUnconscious", false])} && {count (_unit getVariable ["ace_medical_openWounds", []]) == 0}
 };
 private _fnc_seen = {
-    params ["_unit"];
+    params ["_unit", ["_range", 150]];
     private _watchers = allPlayers - entities "HeadlessClient_F";
     if (!isNil "ALiVE_SpawnSources" && {ALiVE_SpawnSources isEqualType []}) then { _watchers append (ALiVE_SpawnSources select { _x isEqualType objNull && {!isNull _x} }) };
-    (_watchers findIf { (_x distance2D _unit) < 150 }) > -1
+    (_watchers findIf { (_x distance2D _unit) < _range }) > -1
 };
-private _fnc_roadside = {
-    params ["_unit"];
-    private _side = [];
+// A bad place to wait: on the road or in front of a static gun
+private _fnc_badSpot = {
+    params ["_p"];
+    isOnRoad [_p select 0, _p select 1, 0] || {
+        ((nearestObjects [_p, ["StaticWeapon"], 40]) findIf { alive _x && {cos ((_x getDir _p) - (_x getVariable ["ALiVE_watchDir", getDir _x])) > 0.9} }) > -1
+    }
+};
+// Somewhere clear to wait, near the place given
+private _fnc_waitSpot = {
+    params ["_near"];
+    private _spot = [];
+    private _from = random 360;
     {
         private _out = _x;
-        { private _p = _unit getPos [_out, _x]; if (!isOnRoad _p && {!surfaceIsWater _p}) exitWith { _side = [_p select 0, _p select 1, 0] } } forEach [0, 45, 90, 135, 180, 225, 270, 315];
-        if (_side isNotEqualTo []) exitWith {};
-    } forEach [3, 5, 7, 9, 12];
-    _side
+        {
+            private _p = (_near getPos [_out, _from + _x]) findEmptyPosition [0, 2, "CAManBase"];
+            if (_p isNotEqualTo [] && {!surfaceIsWater _p} && {!([_p] call _fnc_badSpot)}) exitWith { _spot = [_p select 0, _p select 1, 0] };
+        } forEach [0, 45, 90, 135, 180, 225, 270, 315];
+        if (_spot isNotEqualTo []) exitWith {};
+    } forEach [3, 5, 7, 9, 12, 16];
+    _spot
 };
 
 if (count _staticWeapons > 0) then
@@ -302,22 +314,22 @@ if (count _staticWeapons > 0) then
                 };
                 _weapon setVariable ["ALiVE_garrisonClaim", [_unit, time + 125]];
                 // A roadblock's gunner who can't walk to his gun (a gun inside a bunker or a tower) was left standing on
-                // the road. Two minutes on he's put in it. With a player near enough to see, he goes to the roadside and is
-                // put in it once they've gone.
+                // the road. Two minutes on he's put in it. With a player within 50 m he waits close by, off the road and clear
+                // of the guns, and is put in it once they've moved off.
                 // A new order for his group ends this (garrisonWalk).
                 if (_roadblockSeats isNotEqualTo []) then {
                     private _walk = (missionNamespace getVariable ["ALiVE_garrisonWalkCount", 0]) + 1;
                     missionNamespace setVariable ["ALiVE_garrisonWalkCount", _walk];
                     _unit setVariable ["ALiVE_garrisonWalk", _walk];
-                    [_unit, _weapon, _walk, _fnc_seen, _fnc_roadside, _fnc_fit] spawn {
-                        params ["_unit", "_weapon", "_walk", "_seen", "_roadside", "_fit"];
+                    [_unit, _weapon, _walk, _fnc_seen, _fnc_waitSpot, _fnc_badSpot, _fnc_fit] spawn {
+                        params ["_unit", "_weapon", "_walk", "_seen", "_waitSpot", "_fnc_badSpot", "_fit"];
                         private _end = time + 120;
                         private _fnc_done = { !alive _unit || {!isNull objectParent _unit} || {(_unit getVariable ["ALiVE_garrisonWalk", 0]) != _walk} };
                         waitUntil { sleep 3; call _fnc_done || {time > _end} };
                         if (call _fnc_done) exitWith {};
-                        private _fnc_clear = { [_unit] call _fit && {!([_unit] call _seen)} && {!([_weapon] call _seen)} };
+                        private _fnc_clear = { [_unit] call _fit && {!([_unit, 50] call _seen)} && {!([_weapon, 50] call _seen)} };
                         if !(call _fnc_clear) then {
-                            private _side = if (isOnRoad _unit && {behaviour _unit != "COMBAT"}) then { [_unit] call _roadside } else { [] };
+                            private _side = if (behaviour _unit != "COMBAT" && {(_unit distance2D _weapon) > 15 || {[getPosATL _unit] call _fnc_badSpot}}) then { [_weapon] call _waitSpot } else { [] };
                             if (_side isNotEqualTo []) then {
                                 if (local _unit) then { [_unit] orderGetIn false } else { [[_unit], false] remoteExecCall ["orderGetIn", _unit] };
                                 [_unit, _side] call ALiVE_fnc_doMoveRemote;
@@ -330,7 +342,7 @@ if (count _staticWeapons > 0) then
                         if (alive _weapon && {locked _weapon != 2} && {!_others} && {(_weapon emptyPositions "Gunner") > 0}) exitWith {
                             if (local _unit) then { _unit moveInGunner _weapon } else { [_unit, _weapon] remoteExecCall ["moveInGunner", _unit] };
                         };
-                        private _side = if (isOnRoad _unit) then { [_unit] call _roadside } else { [] };
+                        private _side = if ([getPosATL _unit] call _fnc_badSpot) then { [_unit] call _waitSpot } else { [] };
                         if (_side isNotEqualTo []) then {
                             if (local _unit) then { [_unit] orderGetIn false } else { [[_unit], false] remoteExecCall ["orderGetIn", _unit] };
                             [_unit, _side] call ALiVE_fnc_doMoveRemote;
@@ -385,20 +397,20 @@ private _fnc_startMovement = {
     // unscheduled step: a new order ends this pass wherever it has got to, and caught between the
     // hold and the walk it would leave the group locked and held for good.
     private _walker = {
-        params ["_movementGroup", "_assignments", "_unlock", "_walk", "_hold", "_fnc_seen", "_fnc_roadside", "_fnc_fit"];
+        params ["_movementGroup", "_assignments", "_unlock", "_walk", "_hold", "_fnc_seen", "_fnc_waitSpot", "_fnc_badSpot", "_fnc_fit"];
         // A man who can't reach his post mustn't hold the group's waypoints locked for as long as it's
         // spawned, so after two minutes the rest stop where they stand.
         private _giveUp = time + 120;
         // A roadblock's guards (#1184) are held on their spot. A man who stopped short of it (a fence, a post he can't
         // climb to) is put on the spot itself.
-        // Never with a player near enough to see him jump: he tries the walk up to three more times, then is stopped where he is,
-        // or walks to the roadside first if he's on the road.
+        // Never with a player near enough to see him jump: he tries the walk once more, then waits close to his
+        // spot, off the road and clear of the guns.
         private _pinAnyway = _movementGroup getVariable ["ALiVE_garrisonPinAnyway", false];
         private _fnc_closeIn = {
             params ["_unit", "_destination"];
             if ((_unit distance2D _destination) > 2.5 && {[_unit] call _fnc_fit} && {!([_unit] call _fnc_seen)} && {!([_destination] call _fnc_seen)}) then { _unit setPosATL _destination };
         };
-        // Still short when his walk is given up: he's put on his spot once no player is near enough to see it. A new order ends
+        // Still short when his walk is given up: he's put on his spot once no player is within 50 m of him or it. A new order ends
         // the wait (garrisonWalk)
         private _fnc_later = {
             params ["_unit", "_destination", "_direction"];
@@ -406,7 +418,7 @@ private _fnc_startMovement = {
             [_unit, _destination, _direction, _movementGroup, _walk, _hold, _fnc_seen, _fnc_fit] spawn {
                 params ["_unit", "_destination", "_direction", "_group", "_walk", "_hold", "_seen", "_fit"];
                 private _fnc_gone = { !alive _unit || {group _unit != _group} || {!isNull objectParent _unit} || {(_unit getVariable ["ALiVE_garrisonWalk", 0]) != _walk} };
-                waitUntil { sleep 10; call _fnc_gone || {[_unit] call _fit && {!([_unit] call _seen)} && {!([_destination] call _seen)}} };
+                waitUntil { sleep 10; call _fnc_gone || {[_unit] call _fit && {!([_unit, 50] call _seen)} && {!([_destination, 50] call _seen)}} };
                 if (call _fnc_gone) exitWith {};
                 _unit setPosATL _destination;
                 if (_direction >= 0) then { [_unit, _direction, true] call _hold } else { [_unit, nil, true] call _hold };
@@ -415,7 +427,7 @@ private _fnc_startMovement = {
         private _fnc_short = {
             params ["_unit", "_destination"];
             private _left = _unit distance2D _destination;
-            _left > 8 || {_left > 2.5 && {isOnRoad _unit}}
+            _left > 8 || {_left > 2.5 && {[getPosATL _unit] call _fnc_badSpot}}
         };
         private _ours = {
             params ["_unit"];
@@ -438,17 +450,18 @@ private _fnc_startMovement = {
                 private _stillAssigned = [_unit] call _ours;
 
                 if (!_stillAssigned || {time > (_x param [4, 0]) && {_unit call ALiVE_fnc_unitReadyRemote}}) then {
-                    // a roadblock guard who stopped short in a player's sight: up to three more tries, then to the roadside.
-                    // Each gets 10 s to set off, as he still reads as stopped just after the order
+                    // a roadblock guard who stopped short in a player's sight: one more try, then to a place to wait near
+                    // his spot, then off the road if he's still on it. Each gets 10 s to set off, as he still reads as stopped just after the order
                     if (_stillAssigned && {_pinAnyway} && {[_unit, _destination] call _fnc_short} && {[_unit] call _fnc_seen}) then {
                         private _tries = _x param [3, 0];
                         private _next = switch (true) do {
-                            case (_tries < 3): { _destination };
-                            case (_tries == 3 && {isOnRoad _unit}): { [_unit] call _fnc_roadside };
+                            case (_tries == 0): { _destination };
+                            case (_tries == 1 && {behaviour _unit != "COMBAT"}): { [_destination] call _fnc_waitSpot };
+                            case (_tries == 2 && {[getPosATL _unit] call _fnc_badSpot}): { [_unit] call _fnc_waitSpot };
                             default { [] };
                         };
                         if (_next isNotEqualTo []) then {
-                            if (count _x < 6) then { _x set [5, _destination] }; // his own spot, as the roadside can replace it
+                            if (count _x < 6) then { _x set [5, _destination] }; // his own spot, as a place to wait can replace it
                             _x set [1, _next]; _x set [2, _direction]; _x set [3, _tries + 1]; _x set [4, time + 10];
                             _giveUp = _giveUp max (time + 40);
                             [_unit, _next] call ALiVE_fnc_doMoveRemote;
@@ -457,10 +470,11 @@ private _fnc_startMovement = {
                     };
                     if (_stillAssigned) then {
                         // Pinned only on the post itself: an unreachable seat also reads ready, and he stops short of it.
-                        if (_pinAnyway) then { [_unit, _destination] call _fnc_closeIn };
-                        private _arrived = (_unit distance2D _destination) < 2.5;
+                        private _spot = _x param [5, _destination];
+                        if (_pinAnyway) then { [_unit, _spot] call _fnc_closeIn };
+                        private _arrived = ((_unit distance2D _destination) min (_unit distance2D _spot)) < 2.5;
                         if (_direction >= 0) then { [_unit, _direction, _arrived] call _hold } else { [_unit, nil, _arrived] call _hold };
-                        if (_pinAnyway) then { [_unit, _x param [5, _destination], _direction] call _fnc_later };
+                        if (_pinAnyway) then { [_unit, _spot, _direction] call _fnc_later };
                     };
                     _assignments deleteAt _forEachIndex;
                 };
@@ -471,11 +485,12 @@ private _fnc_startMovement = {
         {
             _x params ["_unit", "_destination", ["_direction", -1]];
             if (_unlock && {[_unit] call _ours}) then {
-                if (_pinAnyway) then { [_unit, _destination] call _fnc_closeIn };
-                private _arrived = _pinAnyway && {(_unit distance2D _destination) < 2.5};
-                // out of time on the road with a player looking on: he's sent to the roadside and left to walk there
-                private _side = if (_pinAnyway && {isOnRoad _unit}) then { [_unit] call _fnc_roadside } else { [] };
-                if (_pinAnyway) then { [_unit, _x param [5, _destination], _direction] call _fnc_later };
+                private _spot = _x param [5, _destination];
+                if (_pinAnyway) then { [_unit, _spot] call _fnc_closeIn };
+                private _arrived = _pinAnyway && {(_unit distance2D _spot) < 2.5};
+                // out of time on the road or in front of a gun: he's sent somewhere clear and left to walk there
+                private _side = if (_pinAnyway && {!_arrived} && {[getPosATL _unit] call _fnc_badSpot}) then { [_unit] call _fnc_waitSpot } else { [] };
+                if (_pinAnyway) then { [_unit, _spot, _direction] call _fnc_later };
                 if (_side isNotEqualTo []) then { [_unit, _side] call ALiVE_fnc_doMoveRemote; continue };
                 if (_pinAnyway && {_direction >= 0}) then { [_unit, _direction, _arrived] call _hold } else { [_unit, nil, _arrived] call _hold };
             };
@@ -509,7 +524,7 @@ private _fnc_startMovement = {
             missionNamespace setVariable ["ALiVE_garrisonWalkCount", _walk];
             { (_x select 0) setVariable ["ALiVE_garrisonWalk", _walk] } forEach _assignments;
         };
-        [_movementGroup, _assignments, !_moveInstantly, _walk, _fnc_hold, _fnc_seen, _fnc_roadside, _fnc_fit] spawn _walker;
+        [_movementGroup, _assignments, !_moveInstantly, _walk, _fnc_hold, _fnc_seen, _fnc_waitSpot, _fnc_badSpot, _fnc_fit] spawn _walker;
     };
 };
 
