@@ -748,7 +748,8 @@ switch(_operation) do {
         private _orders = +_args;
         private _pending = [_logic,"pendingWaypointPaths",[]] call ALiVE_fnc_hashGet;
         // Copy destinations before cancelling: old jobs still own their waypoint hashes.
-        private _pendingOrders = _pending apply {[_x select 1, +(_x select 3)]};
+        // An insert laid in part is in the orders already, its last point first, and the first point gets a new path below.
+        private _pendingOrders = (_pending select {!((_x select 1) == "insertWaypoint" && {count _x > 5})}) apply {[_x select 1, +(_x select 3)]};
         {_x set [1,"cancelled"]} forEach _pending;
         [_logic,"pendingWaypointPaths",[]] call ALiVE_fnc_hashSet;
         [ALiVE_Pathfinder,"cancelProfilePaths",[_logic,"profileID"] call ALiVE_fnc_hashGet] call ALiVE_fnc_pathfinder;
@@ -799,10 +800,75 @@ switch(_operation) do {
         // select -1 when the queue is empty.
         if ((count _pendingWaypoints > 0) && {(_pendingWaypoints select 0) select 0}) then {
 
+            // The pathfinder answers each waypoint of an order in a script of its own, so two or three of these runs
+            // can be going at once for one group. Each laid the whole route, mixed in with the others', and groups
+            // ended up with 176 waypoints at 64 places (F645). So the points to lay are kept on the entry (a fifth
+            // field, from the first run to work them out) and each is taken off as it's laid: whichever run takes it,
+            // every point is laid once and in order, and if a run stops half way the next one carries on from there.
+            // A few at a time, as a long route on a spawned group takes 50 ms and more; a virtual one takes about 3.
+            // The entry leaves the queue with its last point. New orders cancel it, and then the rest isn't laid on
+            // top of theirs. The sixth field says some of it has been laid.
+            private _fnc_layNext = {
+                private _insertionMethod = ["addWaypointInternal","insertWaypointInternal"] select ((_firstPending select 1) == "insertWaypoint");
+                private _more = true;
+                while {_more} do {
+                    isNil {
+                        for "_i" from 1 to ([15, 3] select (((_logic select 2) param [1, false]) isEqualTo true)) do {
+                            private _left = _firstPending select 4;
+                            if ((_firstPending select 1) == "cancelled" || {_left isEqualTo []}) exitWith { _more = false };
+
+                            private _point = _left deleteAt 0;
+                            _firstPending set [5, true];
+                            if (_left isEqualTo []) then {
+                                private _queue = [_logic,"pendingWaypointPaths",[]] call ALiVE_fnc_hashGet;
+                                private _done = _queue findIf { (_x param [4, 0]) isEqualTo [] };
+                                if (_done >= 0) then { _queue deleteAt _done };
+                            };
+                            [_logic,_insertionMethod, _point] call MAINCLASS;
+                        };
+                    };
+                };
+                // the next one, on the queue as it is now: new orders start a new one
+                _firstPending = ([_logic,"pendingWaypointPaths",[]] call ALiVE_fnc_hashGet) param [0, [false]];
+            };
+
             private _firstPending = _pendingWaypoints select 0;
-            while {!isnil "_firstPending" && {_firstPending select 0}} do {
+            while {_firstPending select 0} do {
+                // its points are worked out already: lay them
+                if ((_firstPending param [4, 0]) isEqualType []) then { call _fnc_layNext; continue };
+
+                // Another run still going is working them out: it lays them too. Two or three doing the same work side
+                // by side took as long as laying them. Until they're ready the fifth field is the script at work. This
+                // run waits for it, and takes over if it ended early.
+                private _taken = false;
+                private _by = scriptNull;
+                isNil {
+                    _by = _firstPending param [4, scriptNull];
+                    if (_by isEqualType scriptNull) then {
+                        _taken = !scriptDone _by && {isNil "_thisScript" || {_by isNotEqualTo _thisScript}};
+                        if (!_taken && {!isNil "_thisScript"}) then { _firstPending set [4, _thisScript] };
+                    };
+                };
+                // If this run is cut short with no other waiting (the rest came while the first leg was still being
+                // worked out, and left), the group would stand there until its next order. So the route is picked up
+                // once more. Only once, or a route that always fails would be tried for ever.
+                if (!_taken && {!isNil "_thisScript"} && {!(_args isEqualTo true)}) then {
+                    [_logic, _firstPending, _thisScript] spawn {
+                        params ["_logic", "_entry", "_run"];
+                        waitUntil { sleep 5; scriptDone _run || {(_entry select 1) == "cancelled"} || {(_entry param [4, 0]) isEqualTo []} };
+                        if ((_entry select 1) == "cancelled" || {(_entry param [4, 0]) isEqualTo []} || {(_logic param [2, []]) isEqualTo []}) exitWith {};
+                        [_logic,"advancePendingWaypoints",true] call ALIVE_fnc_profileEntity;
+                    };
+                };
+                if (_taken && {!canSuspend}) exitWith {};
+                if (_taken) then {
+                    waitUntil { sleep 1; scriptDone _by || {(_firstPending select 1) == "cancelled"} || {(_firstPending param [4, 0]) isEqualTo []} };
+                    _firstPending = ([_logic,"pendingWaypointPaths",[]] call ALiVE_fnc_hashGet) param [0, [false]];
+                    continue;
+                };
+
                 private _insertionMethod = if ((_firstPending select 1) == "addWaypoint") then {"addWaypointInternal"} else {"insertWaypointInternal"};
-                private _path = _firstPending select 2;
+                private _path = +(_firstPending select 2); // a copy: another run can be working on this entry too
                 private _waypoint = _firstPending select 3;
                 private _navalRoute = ([_waypoint,"name",""] call ALiVE_fnc_hashGet) == "pathfound:naval";
                 // Recapture preserves name and completion radius; placement radius resets to zero.
@@ -1010,19 +1076,8 @@ switch(_operation) do {
                 // need to reverse path so it's executed in the correct order
                 if (_insertionMethod == "insertWaypointInternal") then { reverse _path };
 
-                {
-                    [_logic,_insertionMethod, _x] call MAINCLASS;
-                } foreach _path;
-
-                _pendingWaypoints deleteat 0;
-
-                // check next pending path
-
-                if (count _pendingWaypoints > 0) then {
-                    _firstPending = _pendingWaypoints select 0;
-                } else {
-                    _firstPending = nil;
-                };
+                // ready to lay, from the next time round: the first run to get here puts them on the entry
+                isNil { if !((_firstPending param [4, 0]) isEqualType []) then { _firstPending set [4, _path] } };
             };
         };
     };
@@ -2142,31 +2197,35 @@ switch(_operation) do {
                 // Integrate: the LAMBS task ends and the commander's waypoints are noted
                 ["detach", [_group, _logic]] call ALiVE_fnc_lambs;
 
-                // update profile waypoints before despawn
-                [_logic,"clearWaypoints"] call MAINCLASS;
-
-                // A route still being pathfound when the group despawns would be laid onto the
-                // profile anyway: the pathfinder's callback runs later and drains into the waypoint
+                // A route still being pathfound when the group despawns, or one only partly laid, would be laid
+                // onto the profile anyway: the pathfinder's callback runs later and drains into the waypoint
                 // list whether or not the profile is still active. For a filler wander that means the
                 // virtual profile laps the loop until its next spawn, which is the same fault the tag
                 // in advancePendingWaypoints prevents, arriving by a different door.
                 //
-                // Only spawned-only routes are dropped. A commander's order still being computed must
-                // go on being laid, exactly as it does today. Done before the recapture so the entries
-                // it re-adds are not queued behind an abandoned job.
-                private _pending = [_logic,"pendingWaypointPaths",[]] call ALiVE_fnc_hashGet;
-                private _cancelled = 0;
-                if !(_pending isEqualTo []) then {
+                // Only spawned-only routes are dropped. A commander's order still being computed or laid must
+                // go on being laid, behind what the group already had. So the queue is set aside while the waypoints
+                // are cleared, which would cancel it, and goes back on behind the recaptured ones. In one step, as a
+                // point laid in the middle of this would be lost.
+                isNil {
+                    private _pending = [_logic,"pendingWaypointPaths",[]] call ALiVE_fnc_hashGet;
+                    [_logic,"pendingWaypointPaths",[]] call ALiVE_fnc_hashSet;
+
+                    // update profile waypoints before despawn
+                    [_logic,"clearWaypoints"] call MAINCLASS;
+                    [_logic,_group] call ALIVE_fnc_waypointsToProfileWaypoints;
+
                     private _kept = _pending select {
                         private _s = [_x select 3,"statements",""] call ALiVE_fnc_hashGet;
                         !(_s isEqualType [] && {count _s > 1} && {(_s select 1) == "_disableSimulation = true;"})
                     };
-                    _cancelled = (count _pending) - (count _kept);
-                    if (_cancelled > 0) then {
-                        [_logic,"pendingWaypointPaths",_kept] call ALiVE_fnc_hashSet;
+                    { if !(_x in _kept) then { _x set [1, "cancelled"] } } forEach _pending;
+                    if (_kept isNotEqualTo []) then {
+                        ([_logic,"pendingWaypointPaths",[]] call ALiVE_fnc_hashGet) append _kept;
+                        // one that was only waiting for a dropped one can go now
+                        [_logic,"advancePendingWaypoints"] spawn MAINCLASS;
                     };
                 };
-                [_logic,_group] call ALIVE_fnc_waypointsToProfileWaypoints;
 
                 [_logic] call ALIVE_fnc_vehicleAssignmentsToProfileVehicleAssignments;
                 // Integrate: waypoints LAMBS made, and a vehicle it took, do not come back as the profile's
