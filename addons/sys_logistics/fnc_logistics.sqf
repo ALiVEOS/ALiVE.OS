@@ -361,6 +361,10 @@ switch (_operation) do {
             // and the lookup below then failed with a script error; there is nothing saved for it yet to update
             if (isNil QGVAR(STORE)) exitWith {};
 
+            // called while the load puts a vehicle's cargo back in (set in fnc_setObjectState, so only seen from there)
+            // "dropObject", "towObject" and "liftObject" check it themselves, as they save through a script of its own
+            if (!isNil "_ALiVE_logisticsRestoring") exitWith {};
+
             private ["_objects"];
 
             switch (typeName _args) do {
@@ -905,7 +909,7 @@ switch (_operation) do {
                 detach _object;
                 _object setpos getpos _object;
                 _object setposATL [getposATL _object select 0, getposATL _object select 1, if !(isNull _container) then {getposATL _container select 2} else {getposATL _object select 2}];
-                [[_logic,"updateObject",[_container,_object]],"ALIVE_fnc_logistics", false, false] call BIS_fnc_MP;
+                if (isNil "_ALiVE_logisticsRestoring") then { [[_logic,"updateObject",[_container,_object]],"ALIVE_fnc_logistics", false, false] call BIS_fnc_MP };
                 _result = _object;
             };
             if (!isNull _container && {local _container}) then {
@@ -1082,7 +1086,7 @@ switch (_operation) do {
             _object setvariable [QGVAR(CONTAINER),_container,true];
             _container setvariable [QGVAR(CARGO_TOW),(_container getvariable [QGVAR(CARGO_TOW),[]]) + [_object],true];
 
-            [[_logic,"updateObject",[_container,_object]],"ALIVE_fnc_logistics", false, false] call BIS_fnc_MP;
+            if (isNil "_ALiVE_logisticsRestoring") then { [[_logic,"updateObject",[_container,_object]],"ALIVE_fnc_logistics", false, false] call BIS_fnc_MP };
 
             _result = _container;
         };
@@ -1132,7 +1136,7 @@ switch (_operation) do {
             _object setvariable [QGVAR(CONTAINER),_container,true];
             _container setvariable [QGVAR(CARGO_LIFT),(_container getvariable [QGVAR(CARGO_LIFT),[]]) + [_object],true];
 
-            [[_logic,"updateObject",[_container,_object]],"ALIVE_fnc_logistics", false, false] call BIS_fnc_MP;
+            if (isNil "_ALiVE_logisticsRestoring") then { [[_logic,"updateObject",[_container,_object]],"ALIVE_fnc_logistics", false, false] call BIS_fnc_MP };
 
             _result = _container;
         };

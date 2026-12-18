@@ -50,7 +50,13 @@ if (_keep isEqualTo true) then { _object setVariable [QGVAR(KEEP), true] };
 _object setposATL ([_state,QGVAR(POSITION)] call ALiVE_fnc_HashGet);
 _object setVectorDirAndUp ([_state,QGVAR(VECDIRANDUP)] call ALiVE_fnc_HashGet);
 
-[_object,([_state,QGVAR(CARGO)] call ALiVE_fnc_HashGet)] call ALiVE_fnc_setObjectCargo;
+// Nothing is saved while the cargo goes back in (see "updateObject"): stowing, towing or lifting saves both the vehicle and
+// what it carries, and at this point the vehicle has its starting fuel, damage, paint and buyer, which
+// replaced the saved ones before they are put back below. What it carries lost its mark as kept for players the same way
+call {
+    private _ALiVE_logisticsRestoring = true;
+    [_object,([_state,QGVAR(CARGO)] call ALiVE_fnc_HashGet)] call ALiVE_fnc_setObjectCargo;
+};
 // Put the saved inventory back once more after ACE has given out its ropes (#1131). With its Add Rope To
 // Vehicle Inventory setting on, ACE adds a rope to every vehicle once its settings are in force, a few
 // seconds into the mission, so a vehicle restored before that got the saved rope and a new one, and every
