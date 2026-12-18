@@ -177,7 +177,11 @@ if (isServer) then {
         GVAR(STARTPOSEH) = addMissionEventHandler ["EntityCreated", {
             params ["_object"];
             if (["Reammobox_F","Static","ThingX","LandVehicle","Air","Ship"] findIf {_object isKindOf _x} > -1
-                && {isNil {_object getVariable QGVAR(STARTPOS)}}) then {
+                && {isNil {_object getVariable QGVAR(STARTPOS)}}
+                // not while it is at the map corner: scripts make objects there and move them a moment later, and every
+                // one of a class noted there got the same key, so one saved record between them. Left out, it is keyed
+                // on where it stands when it is first needed
+                && {(_object distance2D [0, 0]) > 20}) then {
                 _object setVariable [QGVAR(STARTPOS), getPosATL _object];
             };
         }];

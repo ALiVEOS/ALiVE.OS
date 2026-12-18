@@ -1935,6 +1935,7 @@ switch (_operation) do {
 
             //creating and remapping non existing vehicles, in slices as the matching above
             private _toMake = (GVAR(STORE) select 1) - _existing;
+            private _rekeyed = createHashMap;
             _sliceAt = 0;
             while { _sliceAt < count _toMake } do { isNil {
             private _sliceT0 = diag_tickTime;
@@ -2030,13 +2031,29 @@ switch (_operation) do {
 
                         _object = _exists select 0;
 
-                        [_args,QGVAR(ID),[MOD(SYS_LOGISTICS),"id",_object] call ALiVE_fnc_logistics] call ALiVE_fnc_HashSet;
+                        //An object flagged out of Player Logistics keeps the state the mission gave it, as in the matching above
+                        if ((_object getVariable [QGVAR(DISABLE),false]) isEqualTo true) then {
+                            [_logic,"removeObject",_x] call ALiVE_fnc_logistics;
+                            continue
+                        };
+
+                        private _ownId = [MOD(SYS_LOGISTICS),"id",_object] call ALiVE_fnc_logistics;
+                        [_args,QGVAR(ID),_ownId] call ALiVE_fnc_HashSet;
+                        //The record goes under this object's own key, where the pass below looks it up: under the old one
+                        //it was not found, so a crate saved under the map corner's key (3.2 builds of 7 to 18 Dec, see
+                        //fnc_spawnComposition) came back without its contents
+                        if !(_ownId in (GVAR(STORE) select 1)) then {
+                            [GVAR(STORE),_ownId,_args] call ALiVE_fnc_HashSet;
+                            [GVAR(STORE),_x] call ALiVE_fnc_HashRem;
+                            _rekeyed set [_x, _ownId];
+                        };
                         [_args,QGVAR(POSITION),getposATL _object] call ALiVE_fnc_hashSet;
 
                         if ((!isnil QMOD(SYS_LOGISTICS) && {MOD(SYS_LOGISTICS) getvariable ["DEBUG",false]}) || {missionNamespace getVariable ["ALiVE_SYS_DATA_DEBUG_ON", false]}) then {["SYS LOGISTICS - remapped existing object %1 of type %2",_object,_type] call ALiVE_fnc_dump;};
                     };
 
-                    _createdObjects pushback _object;
+                    //one already in the list of the mission's own objects is handled once, or its ACE cargo went in twice
+                    if !(_object in _startObjects) then { _createdObjects pushback _object };
                 } else {
                     TRACE_1("ALiVE SYS LOGISTICS Removing blacklisted object from store!",_x);
 
@@ -2045,6 +2062,26 @@ switch (_operation) do {
              } foreach (_toMake select [_sliceAt, 200]);
              _sliceCount = _sliceCount + 1;
              _sliceMax = _sliceMax max (diag_tickTime - _sliceT0);
+             } };
+
+             //What is stowed, towed, lifted or placed names the other object by its key: follow the keys changed above
+             if (count _rekeyed > 0) then { isNil {
+                 {
+                     private _rec = [GVAR(STORE),_x] call ALiVE_fnc_HashGet;
+                     if (!isNil "_rec" && {_rec isEqualType []}) then {
+                         private _in = [_rec,QGVAR(CONTAINER),""] call ALiVE_fnc_HashGet;
+                         if (_in isEqualType "" && {_in in _rekeyed}) then { [_rec,QGVAR(CONTAINER),_rekeyed get _in] call ALiVE_fnc_HashSet };
+                         private _holds = [_rec,QGVAR(CARGO),[]] call ALiVE_fnc_HashGet;
+                         if (_holds isEqualType []) then {
+                             {
+                                 private _ids = _x;
+                                 if (_ids isEqualType []) then {
+                                     { if (_x isEqualType "" && {_x in _rekeyed}) then { _ids set [_forEachIndex, _rekeyed get _x] } } forEach _ids;
+                                 };
+                             } forEach (_holds select [0, 3]);
+                         };
+                     };
+                 } forEach (GVAR(STORE) select 1);
              } };
 
              private _buildings = [];

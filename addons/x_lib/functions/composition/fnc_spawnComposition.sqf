@@ -195,21 +195,33 @@ for "_i" from 0 to ((count _objects) - 1) do {
     private _newPos = [_posX + (_newRelPos select 0), _posY + (_newRelPos select 1), _z];
 
     //Create the object and make sure it's in the correct location
-    private _newObj = _object createVehicle _startPos; // TODO: simpleObject
-    if (_isFurniture) then {
-        _newObj enableSimulation false;
-        _newPos = [_newPos select 0, _newPos select 1, (_newPos select 2) + (_position select 2)];
+    // Made and moved in one go (isNil), so nothing else can run while it is still at the map corner. Player Logistics
+    // names a saved object after where it was made: pieces it saw at the corner got the corner's name, every one of a
+    // class shared one saved record, and crates lost their contents after a restart.
+    private _newObj = objNull;
+    private _wrongFaction = false;
+    isNil {
+        _newObj = _object createVehicle _startPos; // TODO: simpleObject
+        if (_isFurniture) then {
+            _newObj enableSimulation false;
+            _newPos = [_newPos select 0, _newPos select 1, (_newPos select 2) + (_position select 2)];
+        };
+
+        // if object is faction-specific
+        // and doesn't belong to passed faction
+        // delete it
+        _wrongFaction = faction _newObj != _configFaction && {_newObj iskindof "LandVehicle" || {_newObj iskindof "FlagCarrier"}};
+        if (_wrongFaction) then {
+            deleteVehicle _newObj;
+        } else {
+            _newObj setDir (_azi + _azimuth);
+            _newObj setPos _newPos;
+            // and it is named after this spot even if it is carried off before Player Logistics first needs the name
+            _newObj setVariable ["ALiVE_sys_logistics_STARTPOS", getPosATL _newObj];
+        };
     };
 
-    // if object is faction-specific
-    // and doesn't belong to passed faction
-    // delete it
-    if (faction _newObj != _configFaction && {_newObj iskindof "LandVehicle" || {_newObj iskindof "FlagCarrier"}}) then {
-        deleteVehicle _newObj;
-    } else {
-        _newObj setDir (_azi + _azimuth);
-        _newObj setPos _newPos;
-
+    if (!_wrongFaction) then {
         _created pushBack _newObj;
 
         // Composition-vehicle settle window + clip detection (#850).
