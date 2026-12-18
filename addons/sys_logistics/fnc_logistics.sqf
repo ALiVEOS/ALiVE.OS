@@ -2199,6 +2199,16 @@ switch (_operation) do {
                         //whichever machine has it now, as a player may have picked it up
                         [_x, true] remoteExecCall ["allowDamage", _x];
                     };
+                    //A crate the load stowed stayed solid where it was stowed from, hidden as it was: one set down there was
+                    //pushed away. Shown and hidden again in one go it isn't, as when it is stowed in play. One unloaded since
+                    //has no container any more and is left alone
+                    private _stowed = _x;
+                    isNil {
+                        if (!isNull _stowed && {isObjectHidden _stowed} && {!isNull (_stowed getVariable [QGVAR(CONTAINER), objNull])}) then {
+                            _stowed hideObjectGlobal false;
+                            _stowed hideObjectGlobal true;
+                        };
+                    };
                 } forEach _this;
             };
 
