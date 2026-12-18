@@ -500,11 +500,12 @@ private _gracePeriod = 15;
                                 ((1 - (_dist / _proximity)) ^ 2) max 0
                             };
 
-                            // Stance factor.
-                            private _stanceFactor = switch (unitPos _u) do {
-                                case "DOWN":   { 0.3 };
-                                case "MIDDLE": { 0.6 };
-                                default        { 1.0 };   // "UP" / "AUTO"
+                            // Stance factor, from the stance the unit is in. unitPos only gives a stance a script
+                            // has ordered, so a player always read as standing (#1321).
+                            private _stanceFactor = switch (stance _u) do {
+                                case "PRONE":  { 0.3 };
+                                case "CROUCH": { 0.6 };
+                                default        { 1.0 };   // "STAND", or none to read
                             };
 
                             // Speed factor (kph, absolute value).
