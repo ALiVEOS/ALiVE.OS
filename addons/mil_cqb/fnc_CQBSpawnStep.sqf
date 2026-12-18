@@ -685,6 +685,8 @@ switch (_phase) do {
                         } forEach [1, 2, 3, 4, 5];
                     };
                 };
+                // "holdGunCrew" in fnc_CQB.sqf keeps the men who man it on the server
+                _weapon setVariable ["ALiVE_CQB_roofGun", true];
                 _created pushBack _weapon;
                 (_context get "createdStatics") pushBack _weapon;
                 _house setVariable ["staticWeapons", _created, true];
@@ -755,6 +757,7 @@ switch (_phase) do {
                     ] call ALIVE_fnc_taskPatrol;
                     PROFILE_SCOPE_END(CQBFINALIZEPATROL)
                 } else {
+                    [_logic, "holdGunCrew", _group] call ALiVE_fnc_CQB;
                     private _fsm = "\x\alive\addons\mil_cqb\HousePatrol.fsm";
                     PROFILE_SCOPE(CQBFINALIZEFSM,"CQB finalize: FSM")
                     private _handle = [_logic, leader _group, 50, true, 60] execFSM _fsm;

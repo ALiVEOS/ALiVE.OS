@@ -1894,6 +1894,7 @@ switch(_operation) do {
                 "
                 , [_CQB_patrolMinWaitTime, _CQB_patrolMidWaitTime, _CQB_patrolMaxWaitTime]] call ALIVE_fnc_taskPatrol;
             } else { 
+                [_logic, "holdGunCrew", _grp] call ALiVE_fnc_CQB;
                 _fsm = "\x\alive\addons\mil_cqb\HousePatrol.fsm";
                 _hdl = [_logic,(leader _grp), 50, true, 60] execFSM _fsm;
                 (leader _grp) setVariable ["FSM", [_hdl,_fsm], true];
@@ -1901,6 +1902,20 @@ switch(_operation) do {
             };
         };
         _args;
+    };
+
+    // A group about to man a roof gun stays on the server: a gun goes with its gunner to a headless client, and about 1 in 40
+    // tipped over each time one changed hands (#1321). The whole group stays, as a group can't be split between machines,
+    // and for good, as HousePatrol.fsm puts another of its men on the gun when the gunner falls. Looks for guns as it does.
+    case "holdGunCrew": {
+        private _guns = nearestObjects [getPosATL leader _args, ["StaticWeapon"], 20];
+        if (_guns findIf {_x getVariable ["ALiVE_CQB_roofGun", false]} > -1) then {
+            {
+                _x setVariable ["ALiVE_ignore_HC", true, true];
+                _x setVariable ["acex_headless_blacklist", true, true];
+            } forEach units _args;
+            _args setVariable ["acex_headless_blacklist", true, true];
+        };
     };
 
     // Which way a static weapon of this class would see out from a spot, the preferred heading first: [class, position
@@ -2056,6 +2071,7 @@ switch(_operation) do {
                         private _mass = getCenterOfMass _staticWeapon;
                         _staticWeapon setCenterOfMass [_mass select 0, _mass select 1, ((boundingBoxReal _staticWeapon) select 0 select 2) + 0.15];
 
+                        _staticWeapon setVariable ["ALiVE_CQB_roofGun", true];
 			            _staticWeapons pushback _staticWeapon;
                     };
 			    } else {
