@@ -144,6 +144,8 @@ Jman
 #define QUIET_TIME           45
 #define STUCK_TIME           300
 #define RESTORE_GAP          60
+#define BOARD_TIME           60      // the group's own men near their vehicle get this long to board before it is sent on
+#define BOARD_DIST           150
 #define REINFORCE_QUIET      180
 #define REINFORCE_CAP        900
 #define HANDOVER_TIME        60
@@ -163,6 +165,8 @@ Jman
 #define FLEEING_DEFAULT      0.5
 
 #define ACTIVE               (missionNamespace getVariable ["ALiVE_lambs_on", false])
+// the group drives a vehicle of its own that can still move, and its leader is not a player or a passenger of another group
+#define DRIVES_OWN(GRP,LDR)  (!isPlayer LDR && {group driver vehicle LDR == GRP} && {((units GRP) findIf { alive _x && {driver objectParent _x == _x} && {canMove objectParent _x} }) > -1})
 #define LHAS(NAME)           (!isNil {missionNamespace getVariable NAME})
 #define LFNC(NAME)           (missionNamespace getVariable [NAME, {}])
 #define DEBUGON              (missionNamespace getVariable ["ALiVE_lambs_debug", false])
@@ -880,6 +884,10 @@ switch (_operation) do {
         } forEach units _group;
         (units _group) allowGetIn true;
         if (currentWaypoint _group < count waypoints _group) then { _group setCurrentWaypoint [_group, currentWaypoint _group] };
+        // a vehicle stays where the task left it even with its waypoint back, so the end of the task counts as an event
+        // and the tick gives the move again, leader included (#1305)
+        private _leader = leader _group;
+        if (DRIVES_OWN(_group,_leader)) then { _state set ["lastEvent", time] };
         TALLY("task_stop_" + _task);
         if (DEBUGON) then { ["ALiVE LAMBS: %1 ends %2 (%3).", _group, _task, _why] call ALiVE_fnc_dump };
     };
@@ -1033,8 +1041,36 @@ switch (_operation) do {
                     (units _group) allowGetIn true;
                     { if (alive _x && {_x != _leader}) then { _x doFollow _leader } } forEach units _group;
                     _group setCurrentWaypoint _wp;
+                    // a group that drives a vehicle needs its leader sent there as well, see below
+                    if (DRIVES_OWN(_group,_leader)) then { _state set ["sendLeader", time] };
                     TALLY("restore_issued");
                     if (DEBUGON) then { ["ALiVE LAMBS: %1 is given its waypoint %2 again after a LAMBS tactic.", _group, _cw] call ALiVE_fnc_dump };
+                };
+            };
+
+            // LAMBS orders armour about itself in a fight, and a crew told to follow again leaves it standing, so the leader, aboard or
+            // dismounted, is sent to the waypoint; from there it carries on with the next one. A leader given a lift by another group
+            // is left alone. The group's own men near their vehicle get BOARD_TIME to get back in first (#1305)
+            private _sendSince = _state getOrDefault ["sendLeader", -1];
+            if (_sendSince >= 0) then {
+                private _wp = [_group, _cw];
+                if ((_state get "lastEvent") > (_state get "lastRestore") || {_cw >= count waypoints _group} || {waypointType _wp != "MOVE"} || {time - _sendSince > BOARD_TIME * 3}) then {
+                    _state set ["sendLeader", -1];
+                } else {
+                    // only men who can still get in are waited for: awake, on foot, their vehicle whole and with a seat free
+                    private _boarding = (units _group) findIf {
+                        private _ride = assignedVehicle _x;
+                        isNull objectParent _x && {alive _ride} && {!isPlayer _x} && {lifeState _x in ["HEALTHY", "INJURED"]} && {_x distance2D _ride < BOARD_DIST}
+                            && {((fullCrew [_ride, "", true]) findIf { isNull (_x select 0) }) > -1}
+                    };
+                    if (_boarding < 0 || {time - _sendSince > BOARD_TIME}) then {
+                        _state set ["sendLeader", -1];
+                        // checked again, as the vehicle may have been lost while it waited; new orders in that time mean the new waypoint
+                        if (DRIVES_OWN(_group,_leader)) then {
+                            _leader doMove (waypointPosition _wp);
+                            if (DEBUGON) then { ["ALiVE LAMBS: %1 is sent on in its vehicle after %2 s.", _group, round (time - _sendSince)] call ALiVE_fnc_dump };
+                        };
+                    };
                 };
             };
         } forEach _visit;
