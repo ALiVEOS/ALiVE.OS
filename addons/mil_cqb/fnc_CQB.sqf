@@ -1903,6 +1903,42 @@ switch(_operation) do {
         _args;
     };
 
+    // Which way a static weapon of this class would see out from a spot, the preferred heading first: [class, position
+    // (AGL), heading]. Returns the heading, or -1 when there's a wall or parapet in front of it every way round (#1321).
+    case "staticWeaponView": {
+        _args params ["_class", "_spot", "_heading"];
+
+        // A mortar fires over walls, so it needs no view
+        if (getNumber (configFile >> "CfgVehicles" >> _class >> "artilleryScanner") == 1) exitWith { _args = _heading };
+
+        // How high the barrel stands above the weapon's feet, measured once a class
+        if (isNil QGVAR(STATICHEIGHTS)) then { GVAR(STATICHEIGHTS) = createHashMap };
+        private _height = GVAR(STATICHEIGHTS) get _class;
+        if (isNil "_height") then {
+            _height = 1;
+            private _model = _class createVehicleLocal [0,0,0];
+            if (!isNull _model) then {
+                private _muzzle = _model selectionPosition [getText (configFile >> "CfgVehicles" >> _class >> "Turrets" >> "MainTurret" >> "gunBeg"), "Memory"];
+                if (_muzzle isNotEqualTo [0,0,0]) then { _height = (((_muzzle select 2) - ((boundingBoxReal _model) select 0 select 2)) max 0.4) min 2.5 };
+                deleteVehicle _model;
+            };
+            GVAR(STATICHEIGHTS) set [_class, _height];
+        };
+
+        private _from = AGLToASL _spot;
+        _from set [2, (_from select 2) + _height];
+        // clear means nothing solid within 20 m, straight ahead and 10 degrees either side
+        private _turn = [0, 45, -45, 90, -90, 135, -135, 180] findIf {
+            private _ahead = _heading + _x;
+            ([0, -10, 10] findIf {
+                private _to = _from getPos [20, _ahead + _x];
+                _to set [2, _from select 2];
+                (lineIntersectsSurfaces [_from, _to, objNull, objNull, false, 1, "GEOM", "FIRE"]) isNotEqualTo []
+            }) < 0
+        };
+        _args = if (_turn < 0) then { -1 } else { (_heading + ([0, 45, -45, 90, -90, 135, -135, 180] select _turn) + 360) mod 360 };
+    };
+
     case "addStaticWeapons": {
 
 	    if (isNil "_args" || {count _args < 2} || {isNull (_args select 0)} || {_args select 1 <= 0}) exitWith {
@@ -1966,12 +2002,15 @@ switch(_operation) do {
 	                _placement set [2,(_placement select 2) + 0.3];
                     _placement = [_placement,1.5,_placement getdir _buildingPosition] call BIS_fnc_relPos;
 
-			    	private _staticWeapon = createVehicle [_class, _placement, [], 0, "CAN_COLLIDE"];
+                    private _facing = [_logic, "staticWeaponView", [_class, _placement, _buildingPosition getDir _placement]] call ALiVE_fnc_CQB;
+                    if (_facing >= 0) then {
+			    	    private _staticWeapon = createVehicle [_class, _placement, [], 0, "CAN_COLLIDE"];
 
-                    _staticWeapon setpos _placement;
-                    _staticWeapon setdir (_buildingPosition getDir _placement);
+                        _staticWeapon setpos _placement;
+                        _staticWeapon setdir _facing;
 
-			        _staticWeapons pushback _staticWeapon;
+			            _staticWeapons pushback _staticWeapon;
+                    };
 			    } else {
 			        breakTo "#Main"
 			    };

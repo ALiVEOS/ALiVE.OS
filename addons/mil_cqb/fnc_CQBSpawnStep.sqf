@@ -18,7 +18,8 @@ String - "running", "complete", or "failed"
 
 Per-call batches:
 Up to 256 profiles or groups within a 0.75 ms local scan budget, 64 config
-classes, 16 class/position operations, 4 rooftop ray checks, and at most one
+classes, 16 class/position operations, 4 rooftop ray checks, up to 24 view
+ray checks for a static weapon, and at most one
 created unit or static weapon. Scans always process at least one entry.
 
 Author:
@@ -642,14 +643,18 @@ switch (_phase) do {
                 private _spot = [_placement] call _fnc_clearGround;
                 if (_spot isNotEqualTo []) then { _placement = _spot };
             };
-            private _weapon = createVehicle [selectRandom (_logic getVariable ["staticWeaponsClassnames", []]), _placement, [], 0, "CAN_COLLIDE"];
+            // Facing out from the building when it can see that way, else the nearest way round that it can. With a wall
+            // or parapet in front of it whichever way it faces, the next position is tried instead (#1321).
+            private _class = selectRandom (_logic getVariable ["staticWeaponsClassnames", []]);
+            private _facing = [_logic, "staticWeaponView", [_class, _placement, _buildingPosition getDir _placement]] call ALiVE_fnc_CQB;
+            private _weapon = if (_facing < 0) then { objNull } else { createVehicle [_class, _placement, [], 0, "CAN_COLLIDE"] };
             if (!isNull _weapon) then {
                 _weapon setPos _placement;
-                _weapon setDir (_buildingPosition getDir _placement);
+                _weapon setDir _facing;
                 // For its first 15 seconds a gun moved off a bank that tips over anyway is stood level again,
                 // facing the same way, on clear ground near where it lies (or where it lies, when there is none)
                 if (_onBank) then {
-                    [_weapon, _buildingPosition getDir _placement, _fnc_under, _fnc_clearGround] spawn {
+                    [_weapon, _facing, _fnc_under, _fnc_clearGround] spawn {
                         params ["_gun", "_dir", "_fnc_under", "_fnc_clearGround"];
                         {
                             sleep _x;
