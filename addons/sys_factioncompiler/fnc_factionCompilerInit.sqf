@@ -502,6 +502,12 @@ _logic setVariable ["compiledFactionDisplayName", _displayName, true];
 _logic setVariable ["compiledFactionGroupCount", _groupIndex, true];
 _logic setVariable ["compiledFactionError", "", true];
 
+// A new faction borrows whatever its template groups don't cover from its Proxy Faction, which starts as vanilla CSAT.
+// Left there, CSAT vehicles and supply boxes can turn up with nothing in the RPT to say where they came from (F574)
+if (!_isOverride && {_proxyFaction isEqualTo "OPF_F"}) then {
+    [format ["Faction Compiler (%1)", _displayName], _proxyFaction, "its Proxy Faction setting was not changed"] call ALiVE_fnc_reportDefaultFaction;
+};
+
 if (_deleteTemplates) then {
     {
         if !(isNull _x) then {

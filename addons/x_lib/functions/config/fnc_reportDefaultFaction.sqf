@@ -6,7 +6,7 @@ Function: ALiVE_fnc_reportDefaultFaction
 
 Description:
 Writes one RPT line when a module is left on the vanilla faction it starts with in a
-mission whose commanders and placements use mod factions. It waits 90 seconds for those
+mission whose commanders and placements use mod factions, or ones made by the Faction Compiler. It waits 90 seconds for those
 modules to start, and says nothing when the mission really does use that faction, or
 uses no mod faction at all.
 
@@ -46,7 +46,8 @@ ALiVE_defaultFactionsReported set [_key, false];
 
     private _used = [] call ALiVE_fnc_listMissionFactions;
     if (((_used apply { toLower _x }) find (toLower _default)) != -1) exitWith {};
-    if ((_used findIf { !([_x] call ALiVE_fnc_factionIsVanilla) }) == -1) exitWith {};
+    // a faction made by the Faction Compiler has no config of its own, so it would read as vanilla
+    if ((_used findIf { !([_x] call ALiVE_fnc_factionIsVanilla) || {[_x] call ALiVE_fnc_factionCompilerIsCompiledFaction} }) == -1) exitWith {};
 
     ALiVE_defaultFactionsReported set [_key, [_module, _default, _reason]];
     ["ALiVE vanilla fallback: %1 is using its default faction %2, because %3", _module, _default, _reason] call ALiVE_fnc_dump;
