@@ -18,6 +18,7 @@ See Also:
 
 Author:
 Trapw0w
+Jman
 
 Peer Reviewed:
 nil
@@ -27,5 +28,5 @@ params [["_object", objNull, [objNull]]];
 
 if (isNull _object) exitwith {};
 
-_d = getAllHitPointsDamage _object;
+private _d = getAllHitPointsDamage _object;
 _d;
