@@ -584,6 +584,8 @@ switch(_operation) do {
         };
             private _heldGone = 0;
             {
+                // a walk to his post still under way ends here too, so he isn't put on it after his new order (groupGarrison)
+                if ((_x getVariable ["ALiVE_garrisonWalk", 0]) isNotEqualTo 0) then { _x setVariable ["ALiVE_garrisonWalk", 0] };
                 if (_x getVariable ["ALiVE_garrisonHeld", false]) then {
                     _heldGone = _heldGone + 1;
                     _x setVariable ["ALiVE_garrisonHeld", false, true];

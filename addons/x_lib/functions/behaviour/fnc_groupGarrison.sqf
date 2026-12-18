@@ -230,6 +230,30 @@ private _fnc_patrol = {
     };
 };
 
+// A roadblock guard is never put on his spot or in his gun with a player near enough to see him jump, nor while he's
+// fighting, wounded or unconscious (walks below)
+private _fnc_fit = {
+    params ["_unit"];
+    alive _unit && {behaviour _unit != "COMBAT"} && {lifeState _unit != "INCAPACITATED"} && {damage _unit < 0.1}
+        && {!(_unit getVariable ["ACE_isUnconscious", false])} && {count (_unit getVariable ["ace_medical_openWounds", []]) == 0}
+};
+private _fnc_seen = {
+    params ["_unit"];
+    private _watchers = allPlayers - entities "HeadlessClient_F";
+    if (!isNil "ALiVE_SpawnSources" && {ALiVE_SpawnSources isEqualType []}) then { _watchers append (ALiVE_SpawnSources select { _x isEqualType objNull && {!isNull _x} }) };
+    (_watchers findIf { (_x distance2D _unit) < 150 }) > -1
+};
+private _fnc_roadside = {
+    params ["_unit"];
+    private _side = [];
+    {
+        private _out = _x;
+        { private _p = _unit getPos [_out, _x]; if (!isOnRoad _p && {!surfaceIsWater _p}) exitWith { _side = [_p select 0, _p select 1, 0] } } forEach [0, 45, 90, 135, 180, 225, 270, 315];
+        if (_side isNotEqualTo []) exitWith {};
+    } forEach [3, 5, 7, 9, 12];
+    _side
+};
+
 if (count _staticWeapons > 0) then
 {
     {
@@ -277,6 +301,42 @@ if (count _staticWeapons > 0) then
                     [[_unit], true] remoteExecCall ["orderGetIn", _unit];
                 };
                 _weapon setVariable ["ALiVE_garrisonClaim", [_unit, time + 125]];
+                // A roadblock's gunner who can't walk to his gun (a gun inside a bunker or a tower) was left standing on
+                // the road. Two minutes on he's put in it. With a player near enough to see, he goes to the roadside and is
+                // put in it once they've gone.
+                // A new order for his group ends this (garrisonWalk).
+                if (_roadblockSeats isNotEqualTo []) then {
+                    private _walk = (missionNamespace getVariable ["ALiVE_garrisonWalkCount", 0]) + 1;
+                    missionNamespace setVariable ["ALiVE_garrisonWalkCount", _walk];
+                    _unit setVariable ["ALiVE_garrisonWalk", _walk];
+                    [_unit, _weapon, _walk, _fnc_seen, _fnc_roadside, _fnc_fit] spawn {
+                        params ["_unit", "_weapon", "_walk", "_seen", "_roadside", "_fit"];
+                        private _end = time + 120;
+                        private _fnc_done = { !alive _unit || {!isNull objectParent _unit} || {(_unit getVariable ["ALiVE_garrisonWalk", 0]) != _walk} };
+                        waitUntil { sleep 3; call _fnc_done || {time > _end} };
+                        if (call _fnc_done) exitWith {};
+                        private _fnc_clear = { [_unit] call _fit && {!([_unit] call _seen)} && {!([_weapon] call _seen)} };
+                        if !(call _fnc_clear) then {
+                            private _side = if (isOnRoad _unit && {behaviour _unit != "COMBAT"}) then { [_unit] call _roadside } else { [] };
+                            if (_side isNotEqualTo []) then {
+                                if (local _unit) then { [_unit] orderGetIn false } else { [[_unit], false] remoteExecCall ["orderGetIn", _unit] };
+                                [_unit, _side] call ALiVE_fnc_doMoveRemote;
+                            };
+                            waitUntil { sleep 10; call _fnc_done || {call _fnc_clear} };
+                        };
+                        if (call _fnc_done) exitWith {};
+                        (_weapon getVariable ["ALiVE_garrisonClaim", [objNull, 0]]) params ["_claimant", "_claimedUntil"];
+                        private _others = _claimant != _unit && {alive _claimant} && {time < _claimedUntil};
+                        if (alive _weapon && {locked _weapon != 2} && {!_others} && {(_weapon emptyPositions "Gunner") > 0}) exitWith {
+                            if (local _unit) then { _unit moveInGunner _weapon } else { [_unit, _weapon] remoteExecCall ["moveInGunner", _unit] };
+                        };
+                        private _side = if (isOnRoad _unit) then { [_unit] call _roadside } else { [] };
+                        if (_side isNotEqualTo []) then {
+                            if (local _unit) then { [_unit] orderGetIn false } else { [[_unit], false] remoteExecCall ["orderGetIn", _unit] };
+                            [_unit, _side] call ALiVE_fnc_doMoveRemote;
+                        };
+                    };
+                };
             };
 
             // A gun set to cover a way out (a roadblock's guns, each looking along the road away from it) keeps
@@ -325,16 +385,37 @@ private _fnc_startMovement = {
     // unscheduled step: a new order ends this pass wherever it has got to, and caught between the
     // hold and the walk it would leave the group locked and held for good.
     private _walker = {
-        params ["_movementGroup", "_assignments", "_unlock", "_walk", "_hold"];
+        params ["_movementGroup", "_assignments", "_unlock", "_walk", "_hold", "_fnc_seen", "_fnc_roadside", "_fnc_fit"];
         // A man who can't reach his post mustn't hold the group's waypoints locked for as long as it's
         // spawned, so after two minutes the rest stop where they stand.
         private _giveUp = time + 120;
-        // A roadblock's guards (#1184) are held where they stop when that is within 8 m of their spot; a man stuck
-        // further out (a fence, a blocked path) is put on the spot itself, so none stands guard away from the roadblock.
+        // A roadblock's guards (#1184) are held on their spot. A man who stopped short of it (a fence, a post he can't
+        // climb to) is put on the spot itself.
+        // Never with a player near enough to see him jump: he tries the walk up to three more times, then is stopped where he is,
+        // or walks to the roadside first if he's on the road.
         private _pinAnyway = _movementGroup getVariable ["ALiVE_garrisonPinAnyway", false];
         private _fnc_closeIn = {
             params ["_unit", "_destination"];
-            if ((_unit distance2D _destination) > 8) then { _unit setPosATL _destination };
+            if ((_unit distance2D _destination) > 2.5 && {[_unit] call _fnc_fit} && {!([_unit] call _fnc_seen)} && {!([_destination] call _fnc_seen)}) then { _unit setPosATL _destination };
+        };
+        // Still short when his walk is given up: he's put on his spot once no player is near enough to see it. A new order ends
+        // the wait (garrisonWalk)
+        private _fnc_later = {
+            params ["_unit", "_destination", "_direction"];
+            if ((_unit distance2D _destination) <= 2.5) exitWith {};
+            [_unit, _destination, _direction, _movementGroup, _walk, _hold, _fnc_seen, _fnc_fit] spawn {
+                params ["_unit", "_destination", "_direction", "_group", "_walk", "_hold", "_seen", "_fit"];
+                private _fnc_gone = { !alive _unit || {group _unit != _group} || {!isNull objectParent _unit} || {(_unit getVariable ["ALiVE_garrisonWalk", 0]) != _walk} };
+                waitUntil { sleep 10; call _fnc_gone || {[_unit] call _fit && {!([_unit] call _seen)} && {!([_destination] call _seen)}} };
+                if (call _fnc_gone) exitWith {};
+                _unit setPosATL _destination;
+                if (_direction >= 0) then { [_unit, _direction, true] call _hold } else { [_unit, nil, true] call _hold };
+            };
+        };
+        private _fnc_short = {
+            params ["_unit", "_destination"];
+            private _left = _unit distance2D _destination;
+            _left > 8 || {_left > 2.5 && {isOnRoad _unit}}
         };
         private _ours = {
             params ["_unit"];
@@ -356,12 +437,30 @@ private _fnc_startMovement = {
                 _x params ["_unit", "_destination", ["_direction", -1]];
                 private _stillAssigned = [_unit] call _ours;
 
-                if (!_stillAssigned || {_unit call ALiVE_fnc_unitReadyRemote}) then {
+                if (!_stillAssigned || {time > (_x param [4, 0]) && {_unit call ALiVE_fnc_unitReadyRemote}}) then {
+                    // a roadblock guard who stopped short in a player's sight: up to three more tries, then to the roadside.
+                    // Each gets 10 s to set off, as he still reads as stopped just after the order
+                    if (_stillAssigned && {_pinAnyway} && {[_unit, _destination] call _fnc_short} && {[_unit] call _fnc_seen}) then {
+                        private _tries = _x param [3, 0];
+                        private _next = switch (true) do {
+                            case (_tries < 3): { _destination };
+                            case (_tries == 3 && {isOnRoad _unit}): { [_unit] call _fnc_roadside };
+                            default { [] };
+                        };
+                        if (_next isNotEqualTo []) then {
+                            if (count _x < 6) then { _x set [5, _destination] }; // his own spot, as the roadside can replace it
+                            _x set [1, _next]; _x set [2, _direction]; _x set [3, _tries + 1]; _x set [4, time + 10];
+                            _giveUp = _giveUp max (time + 40);
+                            [_unit, _next] call ALiVE_fnc_doMoveRemote;
+                        };
+                        if (_next isNotEqualTo []) then { continue };
+                    };
                     if (_stillAssigned) then {
                         // Pinned only on the post itself: an unreachable seat also reads ready, and he stops short of it.
                         if (_pinAnyway) then { [_unit, _destination] call _fnc_closeIn };
-                        private _arrived = _pinAnyway || {(_unit distance2D _destination) < 2.5};
+                        private _arrived = (_unit distance2D _destination) < 2.5;
                         if (_direction >= 0) then { [_unit, _direction, _arrived] call _hold } else { [_unit, nil, _arrived] call _hold };
+                        if (_pinAnyway) then { [_unit, _x param [5, _destination], _direction] call _fnc_later };
                     };
                     _assignments deleteAt _forEachIndex;
                 };
@@ -370,10 +469,15 @@ private _fnc_startMovement = {
             _assignments isEqualTo [] || {time > _giveUp}
         };
         {
-            _x params ["_unit", "_destination"];
+            _x params ["_unit", "_destination", ["_direction", -1]];
             if (_unlock && {[_unit] call _ours}) then {
                 if (_pinAnyway) then { [_unit, _destination] call _fnc_closeIn };
-                [_unit, nil, _pinAnyway] call _hold;
+                private _arrived = _pinAnyway && {(_unit distance2D _destination) < 2.5};
+                // out of time on the road with a player looking on: he's sent to the roadside and left to walk there
+                private _side = if (_pinAnyway && {isOnRoad _unit}) then { [_unit] call _fnc_roadside } else { [] };
+                if (_pinAnyway) then { [_unit, _x param [5, _destination], _direction] call _fnc_later };
+                if (_side isNotEqualTo []) then { [_unit, _side] call ALiVE_fnc_doMoveRemote; continue };
+                if (_pinAnyway && {_direction >= 0}) then { [_unit, _direction, _arrived] call _hold } else { [_unit, nil, _arrived] call _hold };
             };
         } forEach _assignments;
         if (_unlock) then {
@@ -405,7 +509,7 @@ private _fnc_startMovement = {
             missionNamespace setVariable ["ALiVE_garrisonWalkCount", _walk];
             { (_x select 0) setVariable ["ALiVE_garrisonWalk", _walk] } forEach _assignments;
         };
-        [_movementGroup, _assignments, !_moveInstantly, _walk, _fnc_hold] spawn _walker;
+        [_movementGroup, _assignments, !_moveInstantly, _walk, _fnc_hold, _fnc_seen, _fnc_roadside, _fnc_fit] spawn _walker;
     };
 };
 
@@ -429,31 +533,196 @@ private _preferredClasses = _preferredHash select 1;
 private _blacklist = call ALIVE_fnc_garrisonBuildingBlacklist;
 private _excluding = !(_blacklist isEqualTo []) || {!(_areas isEqualTo [])};
 // A building no garrison may use: its class is blacklisted, or it stands in a blacklisted area.
-// A roadblock's guards (#1184): [the roadblock's middle, its own building positions]. The posts are taken first,
-// the highest first, so a tower or bunker on the roadblock is manned before anything else; the men left over
-// hold the barrier round its middle. Without this the guards were sent through the ordinary search, which
-// favours the nearest building, and on one checkpoint all four men stood on the road while both towers stood
-// empty. Every man here is held, so none goes off on patrol: the module's patrol groups do that.
+// A roadblock's guards (#1184): [the roadblock's middle, its own building positions, its own objects]. The posts are
+// taken first, the highest first, so a tower or bunker on the roadblock is manned before anything else. The men left
+// over stand behind its sandbags, barriers, walls and parked vehicles, else at the roadside, looking the way traffic
+// comes. They used to stand round its middle, which is the road (Spicy, 18 Dec). Without this the guards were sent
+// through the ordinary search, which favours the nearest building, and on one checkpoint all four men stood on the
+// road while both towers stood empty. Every man here is held, so none goes off on patrol: the module's patrol groups do that.
 if (_roadblockSeats isNotEqualTo []) exitWith {
-    _roadblockSeats params [["_middle", _position, [[]]], ["_posts", [], [[]]]];
-    _posts = [_posts select { [_x] call _fnc_outsideAreas }, [], { _x select 2 }, "DESCEND"] call BIS_fnc_sortBy;
+    _roadblockSeats params [["_middle", _position, [[]]], ["_posts", [], [[]]], ["_objects", [], [[]]]];
+
+    // The road through it: which way it runs and how wide it is
+    private _roadDir = -1;
+    private _halfRoad = 4;
+    private _roads = [_middle nearRoads 25, [], { _x distance2D _middle }, "ASCEND"] call BIS_fnc_sortBy;
+    if (_roads isNotEqualTo []) then {
+        (getRoadInfo (_roads select 0)) params ["", ["_width", 8], "", "", "", "", ["_from", [0,0,0]], ["_to", [0,0,0]]];
+        if (_width > 0) then { _halfRoad = _width / 2 };
+        if ((_from distance2D _to) > 1) then { _roadDir = _from getDir _to };
+    };
+    // The way traffic comes at a place: along the road, from whichever end of the roadblock it's nearer
+    private _fnc_outward = {
+        params ["_p"];
+        private _away = _middle getDir _p;
+        if (_roadDir < 0) exitWith { _away };
+        [_roadDir, (_roadDir + 180) % 360] select (cos (_away - _roadDir) < 0)
+    };
+    private _fnc_onRoad = {
+        params ["_p"];
+        private _far = _middle distance2D _p;
+        isOnRoad [_p select 0, _p select 1, 0] || {_roadDir >= 0 && {_far < 20} && {abs (_far * sin ((_middle getDir _p) - _roadDir)) < _halfRoad + 0.5}}
+    };
+
+    // Places other men already have or are walking to, so a second guard group doesn't stand on the first one's
+    private _taken = ((allUnits select { alive _x && {group _x != _group} && {(_x distance2D _middle) < 60} })
+        apply { _x getVariable ["ALiVE_garrisonSpot", getPosATL _x] }) select { _x isNotEqualTo [] };
+    private _fnc_free = {
+        params ["_p", "_gap"];
+        (_taken findIf { (_x distance2D _p) < _gap && {abs ((_x param [2, 0]) - (_p param [2, 0])) < 1.5} }) < 0
+    };
+    _posts = [_posts select { [_x] call _fnc_outsideAreas && {[_x, 0.5] call _fnc_free} }, [], { _x select 2 }, "DESCEND"] call BIS_fnc_sortBy;
+
+    // Where the men without a post could stand: [place, score, way to face]
+    private _places = [];
+    private _guns = [];
+    private _fnc_standing = { [] };
+    if (count _units > count _posts) then {
+        _guns = (nearestObjects [_middle, ["StaticWeapon"], 60]) select { alive _x };
+        // Where a man can stand: on the ground and off the road, clear of objects on all sides, not in front of a
+        // static gun (#1321) or right beside it. Gives the place at its floor's height, or nothing.
+        _fnc_standing = {
+            params ["_p"];
+            _p = [_p select 0, _p select 1, 0];
+            if (surfaceIsWater _p || {((surfaceNormal _p) select 2) < 0.85} || {[_p] call _fnc_onRoad} || {!([_p] call _fnc_outsideAreas)}) exitWith { [] };
+            if ((_guns findIf {
+                private _d = _x distance2D _p;
+                _d < 2 || {_d < 40 && {cos ((_x getDir _p) - (_x getVariable ["ALiVE_watchDir", getDir _x])) > 0.9}}
+            }) > -1) exitWith { [] };
+            private _asl = [_p select 0, _p select 1, getTerrainHeightASL _p];
+            // straight down from well above a man's head: anything higher than a step is an object or a roof
+            private _hit = lineIntersectsSurfaces [_asl vectorAdd [0,0,6], _asl vectorAdd [0,0,-0.2], objNull, objNull, true, 1, "GEOM", "FIRE"];
+            private _floor = if (_hit isEqualTo []) then { _asl select 2 } else { ((_hit select 0) select 0) select 2 };
+            if (_floor - (_asl select 2) > 0.35) exitWith { [] };
+            _asl set [2, _floor];
+            if (([0, 45, 90, 135, 180, 225, 270, 315] findIf {
+                private _dir = _x;
+                ([0.5, 0.9, 1.3] findIf {
+                    private _a = _asl vectorAdd [0, 0, _x];
+                    (lineIntersectsSurfaces [_a, _a vectorAdd [0.45 * sin _dir, 0.45 * cos _dir, 0], objNull, objNull, true, 1, "GEOM", "FIRE"]) isNotEqualTo []
+                }) > -1
+            }) > -1) exitWith { [] };
+            [_p select 0, _p select 1, (_floor - getTerrainHeightASL _p) max 0]
+        };
+        // Is there something solid within 2 m, at a crouching man's chest?
+        private _fnc_covered = {
+            params ["_p", "_dir"];
+            private _a = [_p select 0, _p select 1, getTerrainHeightASL _p + (_p select 2) + 0.6];
+            (lineIntersectsSurfaces [_a, _a vectorAdd [2 * sin _dir, 2 * cos _dir, 0], objNull, objNull, true, 1, "GEOM", "FIRE"]) isNotEqualTo []
+        };
+
+        // Its own objects and the vehicles parked at it, from knee height up and a metre or more long
+        private _vehicles = (nearestObjects [_middle, ["Car", "Tank"], 30]) select { alive _x && {(crew _x) isEqualTo []} };
+        private _solid = (_objects + _vehicles) select {
+            private _class = toLower typeOf _x;
+            (boundingBoxReal _x) params ["_lo", "_hi"];
+            alive _x && {!isObjectHidden _x} && {!(_x isKindOf "StaticWeapon")} && {!(_x isKindOf "CAManBase")}
+                && {(["bargate", "wire", "barrel", "fuel", "lamp", "light", "sign", "flag"] findIf { _x in _class }) < 0}
+                && {((_hi select 2) - (_lo select 2)) > 0.6} && {(((_hi select 0) - (_lo select 0)) max ((_hi select 1) - (_lo select 1))) > 1}
+        };
+        {
+            private _obj = _x;
+            private _parked = _obj in _vehicles;
+            (boundingBoxReal _obj) params ["_lo", "_hi"];
+            private _gap = [0.7, 1.2] select _parked;
+            private _around = [];
+            // every 1.5 m or so along each side; a parked vehicle only beside it, clear of where it would drive
+            {
+                _x params ["_along", "_across"];
+                private _length = (_hi select _along) - (_lo select _along);
+                private _steps = 1 max (floor (_length / 1.5)) min 8;
+                for "_i" from 1 to _steps do {
+                    private _at = (_lo select _along) + _length * _i / (_steps + 1);
+                    {
+                        private _m = [0, 0, 0];
+                        _m set [_along, _at]; _m set [_across, _x];
+                        _around pushBack (_obj modelToWorld _m);
+                    } forEach [(_lo select _across) - _gap, (_hi select _across) + _gap];
+                };
+            } forEach ([[[0, 1], [1, 0]], [[1, 0]]] select _parked);
+            {
+                private _p = [_x] call _fnc_standing;
+                if (_p isNotEqualTo []) then {
+                    private _out = [_p] call _fnc_outward;
+                    // behind it as the traffic comes, else behind it from the other way, else just beside it
+                    private _score = switch (true) do {
+                        case ([_p, _out] call _fnc_covered): { 30 };
+                        case ([_p, _out + 180] call _fnc_covered): { 20 };
+                        default { 12 };
+                    };
+                    _places pushBack [_p, _score, _out];
+                };
+            } forEach _around;
+        } forEach _solid;
+        // And along both sides of the road, for when the cover runs out
+        private _axis = [_roadDir, 0] select (_roadDir < 0);
+        {
+            private _side = _x;
+            {
+                private _along = _x;
+                {
+                    private _p = [(_middle getPos [_along, _axis]) getPos [_halfRoad + _x, _axis + _side]] call _fnc_standing;
+                    if (_p isNotEqualTo []) exitWith { _places pushBack [_p, 0, [_p] call _fnc_outward] };
+                } forEach [1.5, 3, 5, 8];
+            } forEach [3, -3, 6, -6, 9, -9, 12, -12, 16, -16, 20, -20, 25, -25];
+        } forEach [90, -90];
+    };
+
     private _walks = [];
+    private _corners = [0, 0, 0, 0];
     {
         private _unit = _x;
         private _onPost = _forEachIndex < count _posts;
-        private _dest = if (_onPost) then { _posts select _forEachIndex } else {
-            // round the barrier, a few metres out from its middle, on clear ground a man can reach
-            private _p = _middle getPos [4 + random 6, random 360];
-            _p = _p findEmptyPosition [0, 12, "CAManBase"];
-            if (_p isEqualTo []) then { _p = _middle getPos [6, random 360] };
-            [_p select 0, _p select 1, 0]
+        private _dest = [];
+        private _face = 0;
+        // chosen and noted in one step, so two groups starting together don't choose the same place
+        isNil {
+            if (_onPost) then {
+                _dest = _posts select _forEachIndex;
+                _face = [_dest] call _fnc_outward;
+            } else {
+                // the best cover nearest the middle, shared out over both ends and both sides of the road
+                _taken append (((allUnits select { alive _x && {group _x != _group} && {(_x distance2D _middle) < 60} }) apply { _x getVariable ["ALiVE_garrisonSpot", []] }) select { _x isNotEqualTo [] });
+                private _best = -1e6;
+                private _corner = 0;
+                {
+                    _x params ["_p", "_score", "_dir"];
+                    if ([_p, 2] call _fnc_free) then {
+                        private _b = (_middle getDir _p) - _roadDir;
+                        private _c = ([0, 1] select (cos _b < 0)) + ([0, 2] select (sin _b < 0));
+                        private _value = _score - 0.4 * (_p distance2D _middle) - 8 * (_corners select _c);
+                        if (_value > _best) then { _best = _value; _dest = _p; _face = _dir; _corner = _c };
+                    };
+                } forEach _places;
+                if (_dest isEqualTo []) then {
+                    // no cover or roadside left, as in a walled street: the nearest clear ground off the road
+                    for "_out" from 6 to 45 step 3 do {
+                        for "_dir" from 0 to 345 step 15 do {
+                            private _p = [_middle getPos [_out, _dir]] call _fnc_standing;
+                            if (_p isNotEqualTo [] && {[_p, 1.5] call _fnc_free}) exitWith { _dest = _p; _face = [_p] call _fnc_outward };
+                        };
+                        if (_dest isNotEqualTo []) exitWith {};
+                    };
+                };
+                if (_dest isEqualTo []) then {
+                    // nowhere at all, as on a bridge: beside the road's edge
+                    private _side = [90, -90] select (_forEachIndex % 2);
+                    _dest = (_middle getPos [3 * _forEachIndex, [_roadDir, 0] select (_roadDir < 0)]) getPos [(_halfRoad - 0.5) max 1, ([_roadDir, 0] select (_roadDir < 0)) + _side];
+                    _dest set [2, 0];
+                    _face = [_dest] call _fnc_outward;
+                } else {
+                    _corners set [_corner, (_corners select _corner) + 1];
+                };
+            };
+            _taken pushBack _dest;
+            _unit setVariable ["ALiVE_garrisonSpot", _dest];
         };
-        _unit setVariable ["ALiVE_garrisonSpot", _dest];
         if (_moveInstantly) then {
             _unit setPosATL _dest;
-            [_unit, _unit getDir _middle, true] call _fnc_hold;
+            [_unit, _face, true] call _fnc_hold;
+            // turned that way and nothing more: told to watch it, half of them never turned to an enemy behind them
         } else {
-            _walks pushBack [_unit, _dest];
+            _walks pushBack [_unit, _dest, _face];
         };
     } forEach _units;
     _group setVariable ["ALiVE_garrisonPinAnyway", true];
