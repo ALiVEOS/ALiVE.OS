@@ -4054,6 +4054,8 @@ switch(_operation) do {
                                     } else { [typeOf _x] call ALiVE_fnc_isAntiAirCapable }
                                 }
                             };
+                            // its own targets, before the air defence is added: a laser spot goes nowhere else
+                            private _own = +_planned;
                             if (_aaNear isNotEqualTo []) then {
                                 _aaNear = [_aaNear, [], { _x distance2D (_casTuple select 1) }, "ASCEND"] call BIS_fnc_sortBy;
                                 _planned = (_aaNear + _planned) arrayIntersect (_aaNear + _planned);
@@ -4062,7 +4064,7 @@ switch(_operation) do {
                             if (_shown isNotEqualTo []) then {
                                 private _casEffect = [_logic, "effect"] call _fnc_piece;
                                 if !(_casEffect isEqualTo []) then {
-                                    [_casEffect, "apply", ["revealGround", _obj, _home, [_shown, _planned]]] call ALIVE_fnc_ATOEffect;
+                                    [_casEffect, "apply", ["revealGround", _obj, _home, [_shown, _planned, [_casTuple select 1, _own]]]] call ALIVE_fnc_ATOEffect;
                                 };
                             };
                         };

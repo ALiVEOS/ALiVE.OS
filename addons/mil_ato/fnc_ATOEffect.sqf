@@ -468,58 +468,156 @@ switch(_operation) do {
         };
 
         // A bomb that only homes on a laser (a GBU-12, say) is never dropped by the AI without a laser spot to drop
-        // it on. So while the aircraft holds a building to strike and still carries such a bomb, that building has a
-        // spot on it, and the next one once it is destroyed. The spot goes with the last building, the last bomb,
-        // the aircraft, or its orders to come home (releaseTargets empties the list it reads). Buildings only: with
-        // spots on vehicles, jets left their missiles unused and an enemy jet dropped a laser bomb of its own.
-        private _fnc_laserBombs = {
-            private _o = _this;
-            if (isNil "ALiVE_ATO_laserOnly") then { ALiVE_ATO_laserOnly = createHashMap };
+        // it on. So while the aircraft holds a target and still carries such a bomb, one target has a spot on it, and
+        // the next one once that is destroyed. The spot goes with the last target, the last bomb, the aircraft, or
+        // its orders to come home (releaseTargets empties the list it reads), once any bomb already falling is down.
+        // A building to strike always gets one.
+        // A vehicle, gun or soldier only:
+        //   - once the aircraft has no missile left that finds its own target: with a spot up the crew takes the bomb
+        //     and leaves the missiles on the rails;
+        //   - with no troops or crewed vehicle of its own or an allied side, and no player whose side isn't hostile, within
+        //     ALiVE_ATO_laserSafeDistance (150 m) of it. How often that held it back is logged. If they walk
+        //     in, the spot goes, unless a bomb is already falling on it.
+        // An enemy aircraft that takes the spot as its own target is told to drop it: one let a laser bomb go over its
+        // own side's tanks. (ignoreTarget made no difference: it still took the spot.)
+        private _fnc_ordnance = {
+            // "bomb" = a bomb that needs a laser, "missile" = a guided missile for ground targets that doesn't
+            params ["_o", "_want"];
+            if (isNil "ALiVE_ATO_ordnance") then { ALiVE_ATO_ordnance = createHashMap };
             (magazinesAllTurrets _o) findIf {
                 _x params ["_mag", "", "_rounds"];
                 _rounds > 0 && {
-                    private _is = ALiVE_ATO_laserOnly get _mag;
+                    private _is = ALiVE_ATO_ordnance get _mag;
                     if (isNil "_is") then {
                         private _ammo = getText (configFile >> "CfgMagazines" >> _mag >> "ammo");
                         private _cfg = configFile >> "CfgAmmo" >> _ammo;
                         private _sensors = (configProperties [_cfg >> "Components" >> "SensorsManagerComponent" >> "Components", "isClass _x", true]) apply { getText (_x >> "componentType") };
-                        _is = _ammo isKindOf ["BombCore", configFile >> "CfgAmmo"]
-                            && {getNumber (_cfg >> "laserLock") > 0 || {"LaserSensorComponent" in _sensors}}
-                            && {(_sensors arrayIntersect ["IRSensorComponent","VisualSensorComponent","ActiveRadarSensorComponent","PassiveRadarSensorComponent","DataLinkSensorComponent"]) isEqualTo []}
-                            && {getNumber (_cfg >> "irLock") + getNumber (_cfg >> "airLock") <= 0};
-                        ALiVE_ATO_laserOnly set [_mag, _is];
+                        private _own = getNumber (_cfg >> "irLock") > 0
+                            || {(_sensors arrayIntersect ["IRSensorComponent","VisualSensorComponent","ActiveRadarSensorComponent","PassiveRadarSensorComponent","DataLinkSensorComponent"]) isNotEqualTo []};
+                        private _air = getNumber (_cfg >> "airLock");
+                        _is = switch (true) do {
+                            case (_ammo isKindOf ["BombCore", configFile >> "CfgAmmo"]): {
+                                ["", "bomb"] select (!_own && {_air <= 0} && {getNumber (_cfg >> "laserLock") > 0 || {"LaserSensorComponent" in _sensors}})
+                            };
+                            case (_own && {_air < 2} && {_ammo isKindOf ["MissileCore", configFile >> "CfgAmmo"]}): { "missile" };
+                            default { "" };
+                        };
+                        ALiVE_ATO_ordnance set [_mag, _is];
                     };
-                    _is
+                    _is isEqualTo _want
                 }
             } > -1
         };
         private _fnc_lase = {
             params ["_o", "_g"];
             if (!isNil { _g getVariable "ALiVE_mil_ato_lasing" }
-                || {((_g getVariable ["ALiVE_mil_ato_revealed", []]) findIf { _x isKindOf "House" }) < 0}
-                || {!(_o call _fnc_laserBombs)}) exitWith {};
+                || {(_g getVariable ["ALiVE_mil_ato_revealed", []]) isEqualTo []}
+                || {!([_o, "bomb"] call _fnc_ordnance)}) exitWith {};
             _g setVariable ["ALiVE_mil_ato_lasing", true, false];
+            private _fired = _o addEventHandler ["Fired", {
+                params ["_o", "", "", "", "_ammo", "_mag", "_round"];
+                if (((missionNamespace getVariable ["ALiVE_ATO_ordnance", createHashMap]) getOrDefault [_mag, ""]) isEqualTo "bomb") then {
+                    _o setVariable ["ALiVE_mil_ato_falling", _round];
+                    // let go just as the spot was taken away: it falls up to 300 m off without one, so the spot goes
+                    // back where it was until the bomb is down
+                    (_o getVariable ["ALiVE_mil_ato_spot", []]) params [["_spot", objNull], ["_on", objNull], ["_class", ""], ["_high", 0], ["_state", []]];
+                    if (isNull _spot && {!isNull _on}) then {
+                        _spot = _class createVehicle (getPosATL _on);
+                        _spot attachTo [_on, [0, 0, _high]];
+                        _round setMissileTarget _spot;
+                        _o setVariable ["ALiVE_mil_ato_spot", [_spot, _on, _class, _high, _state]];
+                        _state set [2, _spot];
+                        _state set [3, _on];
+                    };
+                };
+            }];
             [{
                 params ["_a", "_handle"];
-                _a params ["_o", "_g", "_spot", "_on", "_fnc_laserBombs"];
-                private _held = if (isNull _g || {!alive _o} || {!local _o} || {(group driver _o) isNotEqualTo _g}) then { [] } else {
-                    (_g getVariable ["ALiVE_mil_ato_revealed", []]) select { !isNull _x && {alive _x} && {_x isKindOf "House"} }
+                _a params ["_o", "_g", "_spot", "_on", "_fnc_ordnance", "_fired", "_refused", "_lased"];
+                private _side = side _g;
+                if (!isNull _spot) then {
+                    {
+                        private _crew = group driver _x;
+                        if (!isNull _crew && {(_side getFriend side _crew) < 0.6} && {(crew _x) findIf { assignedTarget _x == _spot || {getAttackTarget _x == _spot} } >= 0}) then {
+                            if (local _crew) then {
+                                _crew forgetTarget _spot;
+                                (units _crew) doTarget objNull;
+                            } else {
+                                [_crew, _spot] remoteExecCall ["forgetTarget", _crew];
+                                [units _crew, objNull] remoteExecCall ["doTarget", _crew];
+                            };
+                        };
+                    } forEach (entities [["Plane", "Helicopter"], [], false, true]);
                 };
-                if (_held isEqualTo [] || {!(_o call _fnc_laserBombs)}) exitWith {
+                // a bomb on its way down keeps its spot, also when it was the last one or the aircraft has been sent home
+                if (!isNull _spot && {alive _o} && {!isNull (_o getVariable ["ALiVE_mil_ato_falling", objNull])}) exitWith {};
+                private _held = if (isNull _g || {!alive _o} || {!local _o} || {(group driver _o) isNotEqualTo _g}) then { [] } else {
+                    (_g getVariable ["ALiVE_mil_ato_revealed", []]) select { !isNull _x && {alive _x} }
+                };
+                if (_held isEqualTo [] || {!([_o, "bomb"] call _fnc_ordnance)}) exitWith {
                     deleteVehicle _spot;
                     if (!isNull _g) then { _g setVariable ["ALiVE_mil_ato_lasing", nil, false] };
+                    if (!isNull _o) then { _o removeEventHandler ["Fired", _fired]; _o setVariable ["ALiVE_mil_ato_spot", nil] };
+                    if (_refused + _lased > 0) then {
+                        ["ALIVE_fnc_ATOEffect - laser bombs, %1: %2 targets marked, held back for %3 s by friendly troops or players near the targets", if (isNull _o) then { "aircraft gone" } else { typeOf _o }, _lased, _refused * 2] call ALiVE_fnc_dump;
+                    };
                     [_handle] call CBA_fnc_removePerFrameHandler;
                 };
-                if (!isNull _spot && {_on in _held}) exitWith {};
-                deleteVehicle _spot;
-                _on = _held select 0;
-                _spot = (["LaserTargetE", "LaserTargetW"] select (((side _g) getFriend west) > 0.6)) createVehicle (getPosATL _on);
-                _spot attachTo [_on, [0, 0, 1]];
+                private _missiles = [_o, "missile"] call _fnc_ordnance;
+                private _safe = missionNamespace getVariable ["ALiVE_ATO_laserSafeDistance", 150];
+                private _close = false;
+                // only what it was sent for, or an enemy within 200 m of that: everything hostile round the target is
+                // shown to the crew, and a crew that had left its tank or a launcher up to 1 km off was bombed instead
+                (_g getVariable ["ALiVE_mil_ato_job", []]) params [["_jobAt", [], [[]]], ["_own", [], [[]]]];
+                private _places = (_own select { _x isEqualType objNull && {!isNull _x} && {alive _x} }) + ([[], [_jobAt]] select (count _jobAt > 1));
+                private _fnc_may = {
+                    (_this isKindOf "House") || {
+                        !_missiles && {
+                            private _it = _this;
+                            _places isEqualTo [] || {(_places findIf { (_it distance2D _x) <= 200 }) >= 0}
+                        } && {
+                            private _clear = ((_this nearEntities [["Man","LandVehicle","Helicopter","Ship"], _safe]) findIf {
+                                private _near = _x;
+                                (!(_near isKindOf "Helicopter") || {isTouchingGround _near}) && {
+                                    (crew _near) findIf {
+                                        private _s = side group _x;
+                                        alive _x && {_s in [west, east, independent] || {isPlayer _x}} && {(_side getFriend _s) >= 0.6}
+                                    } >= 0
+                                }
+                            }) < 0;
+                            if (!_clear) then { _close = true };
+                            _clear
+                        }
+                    }
+                };
+                if (!isNull _spot && {_on in _held} && {_on call _fnc_may}) exitWith {};
+                if (!isNull _spot) then {
+                    // the crew is taken off it first, or it can still let a bomb go at where it was
+                    _g forgetTarget _spot;
+                    (units _g) doTarget objNull;
+                    deleteVehicle _spot;
+                };
+                // a building first, then vehicles and guns, then soldiers
+                private _next = _held findIf { (_x isKindOf "House") && {_x call _fnc_may} };
+                if (_next < 0) then { _next = _held findIf { !(_x isKindOf "Man") && {_x call _fnc_may} } };
+                if (_next < 0) then { _next = _held findIf { (_x isKindOf "Man") && {_x call _fnc_may} } };
+                if (_next < 0) exitWith {
+                    _a set [2, objNull]; _a set [3, objNull];
+                    if (_close) then { _a set [6, (_a select 6) + 1] };
+                };
+                _a set [7, (_a select 7) + 1];
+                _on = _held select _next;
+                private _class = ["LaserTargetE", "LaserTargetW"] select ((_side getFriend west) > 0.6);
+                _spot = _class createVehicle (getPosATL _on);
+                // low on a vehicle: a spot above the roof is overflown by a bomb coming in shallow, which lands 8-14 m long
+                private _high = switch (true) do { case (_on isKindOf "House"): { 1 }; case (_on isKindOf "Man"): { 0.5 }; default { -0.5 } };
+                _spot attachTo [_on, [0, 0, _high]];
+                _o setVariable ["ALiVE_mil_ato_spot", [_spot, _on, _class, _high, _a]];
                 _g reveal [_spot, 4];
                 (units _g) doTarget _spot;
                 _a set [2, _spot];
                 _a set [3, _on];
-            }, 2, [_o, _g, objNull, objNull, _fnc_laserBombs]] call CBA_fnc_addPerFrameHandler;
+            }, 2, [_o, _g, objNull, objNull, _fnc_ordnance, _fired, 0, 0]] call CBA_fnc_addPerFrameHandler;
         };
 
         // What an aircraft that has been told to land is actually doing, for the
@@ -1214,7 +1312,10 @@ switch(_operation) do {
             case "revealGround": {
                 private _targets = (_extra param [0, [], [[]]]) select { !isNull _x && {alive _x} };
                 private _planned = _extra param [1, [], [[]]];
+                // what the aircraft was sent for, [position, targets]: a laser spot goes nowhere else (_fnc_lase)
+                private _job = _extra param [2, [], [[]]];
                 private _grp = group (driver _obj);
+                if (!isNull _grp) then { _grp setVariable ["ALiVE_mil_ato_job", _job, false] };
                 if (isNull _grp) exitWith { _status = "refused"; _detail = "no group" };
                 private _held = (_grp getVariable ["ALiVE_mil_ato_revealed", []]) select { !isNull _x && {alive _x} };
                 private _new = _targets - _held;
@@ -1225,6 +1326,7 @@ switch(_operation) do {
                 private _aim = _new findIf { _x in _planned };
                 if (_aim >= 0) then { (units _grp) doTarget (_new select _aim) };
                 _grp setVariable ["ALiVE_mil_ato_revealed", _held + _new, false];
+                [_obj, _grp] call _fnc_lase;
                 _detail = str (count _new);
             };
 
@@ -1240,6 +1342,7 @@ switch(_operation) do {
                 } forEach _held;
                 (units _grp) doTarget objNull;
                 _grp setVariable ["ALiVE_mil_ato_revealed", nil, false];
+                _grp setVariable ["ALiVE_mil_ato_job", nil, false];
                 _detail = str (count _held);
             };
 
