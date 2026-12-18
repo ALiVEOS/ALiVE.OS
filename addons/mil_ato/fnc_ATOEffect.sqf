@@ -467,6 +467,61 @@ switch(_operation) do {
             true
         };
 
+        // A bomb that only homes on a laser (a GBU-12, say) is never dropped by the AI without a laser spot to drop
+        // it on. So while the aircraft holds a building to strike and still carries such a bomb, that building has a
+        // spot on it, and the next one once it is destroyed. The spot goes with the last building, the last bomb,
+        // the aircraft, or its orders to come home (releaseTargets empties the list it reads). Buildings only: with
+        // spots on vehicles, jets left their missiles unused and an enemy jet dropped a laser bomb of its own.
+        private _fnc_laserBombs = {
+            private _o = _this;
+            if (isNil "ALiVE_ATO_laserOnly") then { ALiVE_ATO_laserOnly = createHashMap };
+            (magazinesAllTurrets _o) findIf {
+                _x params ["_mag", "", "_rounds"];
+                _rounds > 0 && {
+                    private _is = ALiVE_ATO_laserOnly get _mag;
+                    if (isNil "_is") then {
+                        private _ammo = getText (configFile >> "CfgMagazines" >> _mag >> "ammo");
+                        private _cfg = configFile >> "CfgAmmo" >> _ammo;
+                        private _sensors = (configProperties [_cfg >> "Components" >> "SensorsManagerComponent" >> "Components", "isClass _x", true]) apply { getText (_x >> "componentType") };
+                        _is = _ammo isKindOf ["BombCore", configFile >> "CfgAmmo"]
+                            && {getNumber (_cfg >> "laserLock") > 0 || {"LaserSensorComponent" in _sensors}}
+                            && {(_sensors arrayIntersect ["IRSensorComponent","VisualSensorComponent","ActiveRadarSensorComponent","PassiveRadarSensorComponent","DataLinkSensorComponent"]) isEqualTo []}
+                            && {getNumber (_cfg >> "irLock") + getNumber (_cfg >> "airLock") <= 0};
+                        ALiVE_ATO_laserOnly set [_mag, _is];
+                    };
+                    _is
+                }
+            } > -1
+        };
+        private _fnc_lase = {
+            params ["_o", "_g"];
+            if (!isNil { _g getVariable "ALiVE_mil_ato_lasing" }
+                || {((_g getVariable ["ALiVE_mil_ato_revealed", []]) findIf { _x isKindOf "House" }) < 0}
+                || {!(_o call _fnc_laserBombs)}) exitWith {};
+            _g setVariable ["ALiVE_mil_ato_lasing", true, false];
+            [{
+                params ["_a", "_handle"];
+                _a params ["_o", "_g", "_spot", "_on", "_fnc_laserBombs"];
+                private _held = if (isNull _g || {!alive _o} || {!local _o} || {(group driver _o) isNotEqualTo _g}) then { [] } else {
+                    (_g getVariable ["ALiVE_mil_ato_revealed", []]) select { !isNull _x && {alive _x} && {_x isKindOf "House"} }
+                };
+                if (_held isEqualTo [] || {!(_o call _fnc_laserBombs)}) exitWith {
+                    deleteVehicle _spot;
+                    if (!isNull _g) then { _g setVariable ["ALiVE_mil_ato_lasing", nil, false] };
+                    [_handle] call CBA_fnc_removePerFrameHandler;
+                };
+                if (!isNull _spot && {_on in _held}) exitWith {};
+                deleteVehicle _spot;
+                _on = _held select 0;
+                _spot = (["LaserTargetE", "LaserTargetW"] select (((side _g) getFriend west) > 0.6)) createVehicle (getPosATL _on);
+                _spot attachTo [_on, [0, 0, 1]];
+                _g reveal [_spot, 4];
+                (units _g) doTarget _spot;
+                _a set [2, _spot];
+                _a set [3, _on];
+            }, 2, [_o, _g, objNull, objNull, _fnc_laserBombs]] call CBA_fnc_addPerFrameHandler;
+        };
+
         // What an aircraft that has been told to land is actually doing, for the
         // log. An RHS Apache on LAN hovered over its stand until the five minute
         // landing deadline put it down, in two runs (36 m up the time the height
@@ -1133,6 +1188,7 @@ switch(_operation) do {
                     (units _grp) doTarget _x;
                 } forEach _targets;
                 _grp setVariable ["ALiVE_mil_ato_revealed", _targets, false];
+                [_obj, _grp] call _fnc_lase;
                 _detail = str (count _targets);
             };
 
