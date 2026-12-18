@@ -18,8 +18,8 @@ String - "running", "complete", or "failed"
 
 Per-call batches:
 Up to 256 profiles or groups within a 0.75 ms local scan budget, 64 config
-classes, 16 class/position operations, 4 rooftop ray checks, up to 24 view
-ray checks for a static weapon, and at most one
+classes, 16 class/position operations, 4 rooftop ray checks, up to 48 view
+and 400 short footing ray checks for a static weapon, and at most one
 created unit or static weapon. Scans always process at least one entry.
 
 Author:
@@ -643,14 +643,30 @@ switch (_phase) do {
                 private _spot = [_placement] call _fnc_clearGround;
                 if (_spot isNotEqualTo []) then { _placement = _spot };
             };
+            // Anywhere else it stands on a level bit of floor clear of walls, and is let down from 0.3 m: dropped from
+            // about a metre up, against a parapet or a step, about a quarter of them tipped over (#1321)
+            private _floor = if (_onBank) then { [] } else { [_logic, "staticWeaponSpot", [_house, _positions select _cursor]] call ALiVE_fnc_CQB };
+            private _pulled = _placement;
+            if (_floor isNotEqualTo []) then { _placement = ASLToAGL _floor };
             // Facing out from the building when it can see that way, else the nearest way round that it can. With a wall
             // or parapet in front of it whichever way it faces, the next position is tried instead (#1321).
             private _class = selectRandom (_logic getVariable ["staticWeaponsClassnames", []]);
             private _facing = [_logic, "staticWeaponView", [_class, _placement, _buildingPosition getDir _placement]] call ALiVE_fnc_CQB;
+            // no view from there: the spot straight in from the position may still have one
+            if (_facing < 0 && {_floor isNotEqualTo []}) then {
+                _floor = [];
+                _placement = _pulled;
+                _facing = [_logic, "staticWeaponView", [_class, _placement, _buildingPosition getDir _placement]] call ALiVE_fnc_CQB;
+            };
             private _weapon = if (_facing < 0) then { objNull } else { createVehicle [_class, _placement, [], 0, "CAN_COLLIDE"] };
             if (!isNull _weapon) then {
-                _weapon setPos _placement;
                 _weapon setDir _facing;
+                if (_floor isEqualTo []) then { _weapon setPos _placement } else { _weapon setPosASL (_floor vectorAdd [0, 0, 0.3]) };
+                // Its weight goes down to its feet: the RHS DShKM is so top-heavy it fell over on flat ground too
+                if (!_onBank) then {
+                    private _mass = getCenterOfMass _weapon;
+                    _weapon setCenterOfMass [_mass select 0, _mass select 1, ((boundingBoxReal _weapon) select 0 select 2) + 0.15];
+                };
                 // For its first 15 seconds a gun moved off a bank that tips over anyway is stood level again,
                 // facing the same way, on clear ground near where it lies (or where it lies, when there is none)
                 if (_onBank) then {

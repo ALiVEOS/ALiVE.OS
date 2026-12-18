@@ -1939,6 +1939,43 @@ switch(_operation) do {
         _args = if (_turn < 0) then { -1 } else { (_heading + ([0, 45, -45, 90, -90, 135, -135, 180] select _turn) + 360) mod 360 };
     };
 
+    // Where a static weapon can stand near a building position: [building, position (AGL)]. Returns the floor there (ASL):
+    // level, with nothing solid within 1.4 m, as a gun touching a wall or a step tips over. The spot 1.5 m in from the
+    // position is tried first, then others within 3.5 m, in the open and not through a wall from the position; with none
+    // clear it's that first spot, or [] if it has no floor.
+    case "staticWeaponSpot": {
+        _args params ["_house", "_position"];
+        private _given = AGLToASL _position;
+        private _in = _position getDir _house;
+        // height of the floor below a point near the given one, or -1
+        private _fnc_floor = {
+            private _hit = lineIntersectsSurfaces [[_this select 0, _this select 1, (_given select 2) + 1], [_this select 0, _this select 1, (_given select 2) - 4], objNull, objNull, true, 1, "GEOM", "FIRE"];
+            if (_hit isEqualTo []) then { -1 } else { ((_hit select 0) select 0) select 2 }
+        };
+        private _spot = [];
+        private _first = [];
+        {
+            _x params ["_distance", "_turn"];
+            private _floor = _given getPos [_distance, _in + _turn];
+            private _z = _floor call _fnc_floor;
+            _floor set [2, _z];
+            if (_forEachIndex == 0 && {_z > -1}) then { _first = _floor };
+            if (_z > -1 && {abs (_z - (_given select 2)) < 0.5}
+                && {(lineIntersectsSurfaces [_floor vectorAdd [0, 0, 0.1], _floor vectorAdd [0, 0, 10], objNull, objNull, true, 1, "GEOM", "FIRE"]) isEqualTo []}
+                && {_distance == 0 || {(lineIntersectsSurfaces [_given vectorAdd [0, 0, 0.8], _floor vectorAdd [0, 0, 0.8], objNull, objNull, true, 1, "GEOM", "FIRE"]) isEqualTo []}}
+                && {[0, 45, 90, 135, 180, 225, 270, 315] findIf {
+                private _way = _x;
+                abs (((_floor getPos [0.9, _way]) call _fnc_floor) - _z) > 0.15 || {[0.25, 0.8] findIf {
+                    private _from = _floor vectorAdd [0, 0, _x];
+                    private _to = _from getPos [1.4, _way];
+                    _to set [2, _from select 2];
+                    (lineIntersectsSurfaces [_from, _to, objNull, objNull, true, 1, "GEOM", "FIRE"]) isNotEqualTo []
+                } >= 0}
+            } < 0}) exitWith { _spot = _floor };
+        } forEach [[1.5, 0], [1.5, 30], [1.5, -30], [2, 0], [1, 0], [2, 45], [2, -45], [2.5, 0], [2.5, 60], [2.5, -60], [3, 0], [0, 0], [3, 30], [3, -30], [3.5, 0]];
+        _args = if (_spot isEqualTo []) then { _first } else { _spot };
+    };
+
     case "addStaticWeapons": {
 
 	    if (isNil "_args" || {count _args < 2} || {isNull (_args select 0)} || {_args select 1 <= 0}) exitWith {
@@ -2001,13 +2038,23 @@ switch(_operation) do {
 
 	                _placement set [2,(_placement select 2) + 0.3];
                     _placement = [_placement,1.5,_placement getdir _buildingPosition] call BIS_fnc_relPos;
+                    private _floor = [_logic, "staticWeaponSpot", [_building, ASLToAGL (AGLToASL _x vectorAdd [0, 0, -0.3])]] call ALiVE_fnc_CQB;
+                    private _pulled = _placement;
+                    if (_floor isNotEqualTo []) then { _placement = ASLToAGL _floor };
 
                     private _facing = [_logic, "staticWeaponView", [_class, _placement, _buildingPosition getDir _placement]] call ALiVE_fnc_CQB;
+                    if (_facing < 0 && {_floor isNotEqualTo []}) then {
+                        _floor = [];
+                        _placement = _pulled;
+                        _facing = [_logic, "staticWeaponView", [_class, _placement, _buildingPosition getDir _placement]] call ALiVE_fnc_CQB;
+                    };
                     if (_facing >= 0) then {
 			    	    private _staticWeapon = createVehicle [_class, _placement, [], 0, "CAN_COLLIDE"];
 
-                        _staticWeapon setpos _placement;
                         _staticWeapon setdir _facing;
+                        if (_floor isEqualTo []) then { _staticWeapon setpos _placement } else { _staticWeapon setPosASL (_floor vectorAdd [0, 0, 0.3]) };
+                        private _mass = getCenterOfMass _staticWeapon;
+                        _staticWeapon setCenterOfMass [_mass select 0, _mass select 1, ((boundingBoxReal _staticWeapon) select 0 select 2) + 0.15];
 
 			            _staticWeapons pushback _staticWeapon;
                     };
