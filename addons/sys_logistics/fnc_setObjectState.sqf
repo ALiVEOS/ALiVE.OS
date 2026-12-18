@@ -44,6 +44,14 @@ if (_keep isEqualType 0) then { _keep = _keep != 0 };
 if (!(_keep isEqualTo true) && {isNil {[_state, QGVAR(KEEP)] call ALiVE_fnc_HashGet}} && {isNil {[_state, QGVAR(EDITOR)] call ALiVE_fnc_HashGet}}
     && {!((_object getVariable [QGVAR(MADE), false]) isEqualTo true)} && {!((_object getVariable [QGVAR(START), false]) isEqualTo true)}) then { _keep = true };
 if (_keep isEqualTo true) then { _object setVariable [QGVAR(KEEP), true] };
+// Placed in Eden, and saved as such: marked so again. On a dedicated server the start's own mark (XEH_postInit) comes after
+// the load and leaves out what is kept for players, so a used Eden vehicle lost the mark at the first restart. Moved in Eden
+// after that, it came back twice, and deleted in the game, it came back at the next start
+private _eden = [_state, QGVAR(EDITOR), false] call ALiVE_fnc_HashGet;
+if (_eden isEqualType "") then { _eden = (toLower _eden) in ["true", "1"] };
+if (_eden isEqualType 0) then { _eden = _eden != 0 };
+if (_eden isEqualTo true && {(_object getVariable [QGVAR(EDITOR), false]) isEqualTo true} && {!((_object getVariable [QGVAR(MADE), false]) isEqualTo true)}
+    && {(_object getVariable ["ALiVE_recruitedVehicleBy", ""]) isEqualTo ""}) then { _object setVariable [QGVAR(START), true] };
 
 [_logic,"setEH",[_object]] call ALiVE_fnc_logistics;
 
