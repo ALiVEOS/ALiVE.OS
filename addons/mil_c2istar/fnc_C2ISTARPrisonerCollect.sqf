@@ -65,11 +65,12 @@ switch (_operation) do {
         private _pSide = _prisoner getVariable ["ALiVE_prisonerSide", side group _prisoner];
         private _here = getPosATL _prisoner;
 
-        // enemies about, other than prisoners
+        // enemies about, other than prisoners; the rabbits and snakes the game puts round a player are "Man"
+        // too, on no side, which every side counts as an enemy
         private _fnc_hostiles = {
             params ["_pos", "_radius"];
             (_pos nearEntities [["Man", "LandVehicle", "StaticWeapon"], _radius]) select {
-                alive _x && {!captive _x} && {!(_x getVariable ["ALiVE_surrendered", false])}
+                alive _x && {!(_x isKindOf "Animal")} && {!captive _x} && {!(_x getVariable ["ALiVE_surrendered", false])}
                 && {(_side getFriend (side group _x)) < 0.6} && {side group _x != civilian}
                 && {_x isKindOf "Man" || {(crew _x) findIf { alive _x } > -1}}
             }
@@ -213,19 +214,25 @@ switch (_operation) do {
                 params ["_code", ["_arg", objNull]];
                 if (local _prisoner) then { [_prisoner, _arg] call _code } else { [[_prisoner, _arg], _code] remoteExecCall ["call", _prisoner] };
             };
+            // his AI is off for the ride: with it on he got straight out of the other side's vehicle, seat assigned
+            // and cargo locked or not, and it drove back without him
             private _fnc_board = {
                 [{
                     params ["_p", "_v"];
-                    _p enableAI "PATH"; _p enableAI "MOVE";
+                    _p disableAI "ALL";
                     [_p, ""] remoteExecCall ["switchMove", 0];
+                    _p assignAsCargo _v;
                     _p moveInCargo _v;
                 }, _veh] call _fnc_onPrisoner;
             };
             private _fnc_unload = {
                 [{
                     params ["_p", "_v"];
-                    moveOut _p;
                     unassignVehicle _p;
+                    moveOut _p;
+                    // his AI back on, still held where he stands and as calm as his surrender left him
+                    _p enableAI "ALL";
+                    { _p disableAI _x } forEach ["PATH", "MOVE", "AUTOTARGET", "TARGET"];
                 }, _veh] call _fnc_onPrisoner;
             };
             // the crew and their vehicle: their own group, kept off the profiles, never stopping to fight
@@ -357,7 +364,7 @@ switch (_operation) do {
             } else {
                 _prisoner setVariable ["ALiVE_prisonerCollecting", nil, true];
                 if (alive _prisoner) then {
-                    if (vehicle _prisoner != _prisoner) then { call _fnc_unload };
+                    call _fnc_unload;
                     [["STR_ALIVE_C2ISTAR_SI_COLLECT_FAILED", name _prisoner]] call _fnc_tell;
                 } else {
                     [["STR_ALIVE_C2ISTAR_SI_COLLECT_LOST", name _prisoner]] call _fnc_tell;
