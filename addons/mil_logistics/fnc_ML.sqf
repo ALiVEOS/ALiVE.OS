@@ -8204,8 +8204,24 @@ switch(_operation) do {
 
                                 if((count (_eventQueue select 2)) > 0) then {
 
+                                    // While Auto Pause holds the mission (no players on) a delivery waits where it is: its convoy
+                                    // can't move, and each pass counted against its time limit, so after an hour or so its men
+                                    // got out kilometres short and went on foot (KH, 18 Dec). Its clocks are moved on by the time
+                                    // it waited. One with a helicopter or plane still in the air goes on, to bring that down.
+                                    private _held = !isNil "ALiVE_main_PAUSEMODULES_PAUSED";
                                     {
-                                        [_logic,"monitorEvent",[_x, _reinforcementAnalysis]] call MAINCLASS;
+                                        private _heldEvent = _x;
+                                        if (_held && {(([_heldEvent, "transportProfiles", []] call ALIVE_fnc_hashGet) + ([_heldEvent, "transportVehiclesProfiles", []] call ALIVE_fnc_hashGet)) findIf {
+                                            private _profile = if (_x isEqualType "") then { [ALIVE_profileHandler, "getProfile", _x] call ALIVE_fnc_profileHandler } else { nil };
+                                            !isNil "_profile" && {(_profile select 2 select 5) == "vehicle"} && {(_profile select 2 select 1) isEqualTo true} && {(_profile select 2 select 10) isKindOf "Air"}
+                                        } < 0}) then {
+                                            {
+                                                private _clock = [_heldEvent, _x, -1] call ALIVE_fnc_hashGet;
+                                                if (_clock isEqualType 0 && {_clock >= 0}) then { [_heldEvent, _x, _clock + _waited] call ALIVE_fnc_hashSet };
+                                            } forEach ["time", "truckPoolWaitSince", "seaStartedAt"];
+                                        } else {
+                                            [_logic,"monitorEvent",[_heldEvent, _reinforcementAnalysis]] call MAINCLASS;
+                                        };
                                     } forEach (_eventQueue select 2);
 
                                 };
@@ -13395,9 +13411,11 @@ switch(_operation) do {
                             if (isNull _vehObjS || {!alive _vehObjS} || {_vehObjS isKindOf "Ship"}) exitWith {};
                             private _mark = _vehObjS getVariable ["alive_ml_stallMark", []];
                             private _posS = getPosATL _vehObjS;
-                            if (_mark isEqualTo [] || {(_posS distance2D (_mark select 0)) > STALL_MOVE} || {behaviour effectiveCommander _vehObjS == "COMBAT"}) exitWith {
-                                _vehObjS setVariable ["alive_ml_stallMark", [_posS, time]];
+                            // not looked at for a minute (the delivery was held for Auto Pause): it starts again
+                            if (_mark isEqualTo [] || {(_posS distance2D (_mark select 0)) > STALL_MOVE} || {behaviour effectiveCommander _vehObjS == "COMBAT"} || {time - (_mark select 2) > 60}) exitWith {
+                                _vehObjS setVariable ["alive_ml_stallMark", [_posS, time, time]];
                             };
+                            _mark set [2, time];
                             _stalled = time - (_mark select 1) >= STALL_TIME;
                         };
                         if (_distToDest > _DISMOUNT_RADIUS && {!_stalled}) then { continue };
