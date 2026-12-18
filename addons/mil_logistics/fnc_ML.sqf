@@ -8171,9 +8171,15 @@ switch(_operation) do {
 
                     sleep (10);
 
-                    // a paused module earns nothing, and pays no lump sum when it resumes
-                    if ([_logic, "pause"] call MAINCLASS) then {
-                        if ((_logic getVariable ["forcePoolIncomeLast", -1]) >= 0) then { _logic setVariable ["forcePoolIncomeLast", time] };
+                    // how long since the last pass, for the clocks that stand still during a pause
+                    private _waited = time - (_logic getVariable ["monitorPassAt", time]);
+                    _logic setVariable ["monitorPassAt", time];
+
+                    // a paused module earns nothing, nor does an empty server while Auto Pause holds it. No lump sum when
+                    // it resumes: the next payment comes a full interval's running time after the last one
+                    if ([_logic, "pause"] call MAINCLASS || {!isNil "ALiVE_main_PAUSEMODULES_PAUSED"}) then {
+                        private _last = _logic getVariable ["forcePoolIncomeLast", -1];
+                        if (_last >= 0) then { _logic setVariable ["forcePoolIncomeLast", _last + _waited] };
                     } else {
                         [_logic, "incomeTick"] call MAINCLASS;
                     };

@@ -516,9 +516,9 @@ Sim: os guardas dos acampamentos aleatórios do Posicionamento Militar e da comp
     <Spanish>Pausa automática:</Spanish>
 </Key>
 <Key ID="STR_ALiVE_PAUSEMODULES_COMMENT">
-    <English>Auto pauses vAI, AI Commander, CQB and Amb Civs if no players are on server.</English>
-    <Chinesesimp>当没有玩家存在时,将自动暂停vAI、AI指挥官、CQB和Amb Civs。</Chinesesimp>
-    <Spanish>Pausa automáticamente la IA virtual, el Comandante IA, CQB y los civiles ambientales si no hay jugadores en el servidor.</Spanish>
+    <English>Pauses virtual AI, the AI Commander, CQB and ambient civilians when no players are on the server. Reinforcement deliveries wait and Force Pool income stops until a player joins.</English>
+    <Chinesesimp>当没有玩家存在时,将自动暂停vAI、AI指挥官、CQB和Amb Civs。增援运送会原地等待，兵力池收入也会停止，直到有玩家加入。</Chinesesimp>
+    <Spanish>Pausa automáticamente la IA virtual, el Comandante IA, CQB y los civiles ambientales si no hay jugadores en el servidor. Las entregas de refuerzos esperan y los ingresos de la reserva de fuerzas se detienen hasta que entre un jugador.</Spanish>
 </Key>
 <Key ID="STR_ALiVE_PAUSEEASEIN">
     <English>Ease In After Idle:</English>
