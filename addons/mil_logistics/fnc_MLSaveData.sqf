@@ -71,6 +71,33 @@ if (!_isPersistent || count (_data select 1) == 0) exitwith {
 
 _result = [false,[]];
 
+// Deliveries aren't saved. One asked for but not sent yet (it waits while an empty server is paused) has its groups out of
+// the pool already, so the saved copy gets them back: a restart then loses nothing. Once its groups are being made they are
+// saved as profiles and don't count here. Only the copy changes, never the pool in play.
+isNil {
+_data = +_data;
+{
+    private _ml = _x;
+    private _queue = [_ml, "eventQueue"] call ALiVE_fnc_ML;
+    private _asked = 0;
+    if (!isNil "_queue" && {_queue isEqualType []} && {count _queue > 2}) then {
+        {
+            private _reserved = [_x, "poolReservation", 0] call ALIVE_fnc_hashGet;
+            if (_reserved isEqualType 0 && {!([_x, "poolSettling", false] call ALIVE_fnc_hashGet)}) then { _asked = _asked + _reserved };
+        } forEach (_queue select 2);
+    };
+    if (_asked > 0) then {
+        private _factions = [];
+        { { _factions pushBackUnique _x } forEach (_x select 1) } forEach (_ml getVariable ["factions", []]);
+        {
+            private _pool = [_data, _x, 0] call ALIVE_fnc_hashGet;
+            if (_pool isEqualType "") then { _pool = parseNumber _pool };
+            [_data, _x, _pool + _asked] call ALIVE_fnc_hashSet;
+        } forEach _factions;
+    };
+} forEach (entities "ALiVE_mil_logistics");
+};
+
 _message = format["ALiVE Military Logistics - Preparing to save %1 forcepools..",count(_data select 1)];
 _messages = _result select 1;
 _messages pushback _message;

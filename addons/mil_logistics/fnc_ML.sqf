@@ -9534,6 +9534,9 @@ switch(_operation) do {
 
                         if (!_heliThrottleExceeded) then {
 
+                        // its groups are being made from here on, so a save no longer gives them back to the pool (fnc_MLSaveData)
+                        [_event, "poolSettling", true] call ALIVE_fnc_hashSet;
+
                         // wait time complete create profiles
                         // get groups according to requested force makeup
 
