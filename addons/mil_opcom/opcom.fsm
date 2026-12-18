@@ -1465,6 +1465,8 @@ class FSM
                          "			};" \n
                          "			" \n
                          "            for ""_i"" from 1 to _numberOfWaves do {" \n
+                         "                // a paused commander sends no more waves: they went on being asked for with nobody on (KH, 18 Dec)" \n
+                         "                waitUntil {sleep 5; !([_opcom,""pause"",false] call ALiVE_fnc_HashGet)};" \n
                          "" \n
                          "                sleep 10;" \n
                          "				" \n
@@ -1492,7 +1494,9 @@ class FSM
                          "					_opcomFSM setFSMVariable [""_reinforcementsInProgress"", false];" \n
                          "				};" \n
                          "" \n
-                         "                sleep 200;" \n
+                         "                // counted in running time, so the waves keep their distance across a pause" \n
+                         "                private _wait = 200;" \n
+                         "                while {_wait > 0} do {sleep 5; if !([_opcom,""pause"",false] call ALiVE_fnc_HashGet) then {_wait = _wait - 5}};" \n
                          "            };" \n
                          "" \n
                          "        } else {" \n
