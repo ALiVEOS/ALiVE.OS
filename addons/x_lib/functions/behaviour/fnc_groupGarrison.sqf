@@ -290,7 +290,10 @@ if (count _staticWeapons > 0) then
         };
         if (alive _weapon && {locked _weapon != 2} && {_bodyInSeat || {(_weapon emptyPositions "Gunner") > 0}}
             && {!_claimHeld || {group _claimant == _group}}) then {
-            private _unit = [_units select 0, _claimant] select (_claimHeld && {_claimant in _units});
+            // A group's leader told to walk to a gun never sets off (he stood under the order for as long as it lasted), so
+            // another man is sent while there is one
+            private _first = if (_moveInstantly) then { 0 } else { (_units findIf { _x != leader _x }) max 0 };
+            private _unit = [_units select _first, _claimant] select (_claimHeld && {_claimant in _units});
             // The seat and get-in commands only act on a man local to the machine running them,
             // and a garrison order runs on the server, so a man a headless client owns (in a group
             // the AI Commander garrisons again, say) is seated by his own machine.
@@ -314,7 +317,7 @@ if (count _staticWeapons > 0) then
                 };
                 _weapon setVariable ["ALiVE_garrisonClaim", [_unit, time + 125]];
                 // A roadblock's gunner who can't walk to his gun (a gun inside a bunker or a tower) was left standing on
-                // the road. Two minutes on he's put in it. With a player within 50 m he waits close by, off the road and clear
+                // the road. Two minutes on, or after one if he hasn't taken a step, he's put in it. With a player within 50 m he waits close by, off the road and clear
                 // of the guns, and is put in it once they've moved off.
                 // A new order for his group ends this (garrisonWalk).
                 if (_roadblockSeats isNotEqualTo []) then {
@@ -324,28 +327,54 @@ if (count _staticWeapons > 0) then
                     [_unit, _weapon, _walk, _fnc_seen, _fnc_waitSpot, _fnc_badSpot, _fnc_fit] spawn {
                         params ["_unit", "_weapon", "_walk", "_seen", "_waitSpot", "_fnc_badSpot", "_fit"];
                         private _end = time + 120;
+                        private _still = time + 60;
+                        private _from = getPosATL _unit;
+                        // taken off the gun to wait: still assigned to it, he stayed under the order to get in and went nowhere
+                        private _fnc_wait = {
+                            params ["_unit", "_side"];
+                            if (local _unit) then { unassignVehicle _unit; [_unit] orderGetIn false } else { [_unit] remoteExecCall ["unassignVehicle", _unit]; [[_unit], false] remoteExecCall ["orderGetIn", _unit] };
+                            [_unit, _side] call ALiVE_fnc_doMoveRemote;
+                        };
                         private _fnc_done = { !alive _unit || {!isNull objectParent _unit} || {(_unit getVariable ["ALiVE_garrisonWalk", 0]) != _walk} };
-                        waitUntil { sleep 3; call _fnc_done || {time > _end} };
+                        waitUntil { sleep 3; call _fnc_done || {time > _end} || {time > _still && {(_unit distance2D _from) < 2}} };
                         if (call _fnc_done) exitWith {};
                         private _fnc_clear = { [_unit] call _fit && {!([_unit, 50] call _seen)} && {!([_weapon, 50] call _seen)} };
                         if !(call _fnc_clear) then {
                             private _side = if (behaviour _unit != "COMBAT" && {(_unit distance2D _weapon) > 15 || {[getPosATL _unit] call _fnc_badSpot}}) then { [_weapon] call _waitSpot } else { [] };
                             if (_side isNotEqualTo []) then {
-                                if (local _unit) then { [_unit] orderGetIn false } else { [[_unit], false] remoteExecCall ["orderGetIn", _unit] };
-                                [_unit, _side] call ALiVE_fnc_doMoveRemote;
+                                [_unit, _side] call _fnc_wait;
                             };
-                            waitUntil { sleep 10; call _fnc_done || {call _fnc_clear} };
+                            // told once, some never set off: still standing on the road or in front of a gun, he's sent again, up to four times
+                            private _sent = 0;
+                            private _again = time + 25;
+                            waitUntil {
+                                sleep 10;
+                                if (_sent < 4 && {time > _again} && {!(call _fnc_done)} && {behaviour _unit != "COMBAT"} && {abs speed _unit < 1} && {[getPosATL _unit] call _fnc_badSpot}) then {
+                                    _sent = _sent + 1;
+                                    _again = time + 25;
+                                    private _side = [_unit] call _waitSpot;
+                                    if (_side isNotEqualTo []) then { [_unit, _side] call _fnc_wait };
+                                };
+                                call _fnc_done || {call _fnc_clear}
+                            };
                         };
                         if (call _fnc_done) exitWith {};
                         (_weapon getVariable ["ALiVE_garrisonClaim", [objNull, 0]]) params ["_claimant", "_claimedUntil"];
                         private _others = _claimant != _unit && {alive _claimant} && {time < _claimedUntil};
                         if (alive _weapon && {locked _weapon != 2} && {!_others} && {(_weapon emptyPositions "Gunner") > 0}) exitWith {
-                            if (local _unit) then { _unit moveInGunner _weapon } else { [_unit, _weapon] remoteExecCall ["moveInGunner", _unit] };
+                            if (local _unit) then {
+                                _unit assignAsGunner _weapon;
+                                [_unit] orderGetIn true;
+                                _unit moveInGunner _weapon;
+                            } else {
+                                [_unit, _weapon] remoteExecCall ["assignAsGunner", _unit];
+                                [[_unit], true] remoteExecCall ["orderGetIn", _unit];
+                                [_unit, _weapon] remoteExecCall ["moveInGunner", _unit];
+                            };
                         };
                         private _side = if ([getPosATL _unit] call _fnc_badSpot) then { [_unit] call _waitSpot } else { [] };
                         if (_side isNotEqualTo []) then {
-                            if (local _unit) then { [_unit] orderGetIn false } else { [[_unit], false] remoteExecCall ["orderGetIn", _unit] };
-                            [_unit, _side] call ALiVE_fnc_doMoveRemote;
+                            [_unit, _side] call _fnc_wait;
                         };
                     };
                 };
@@ -451,19 +480,20 @@ private _fnc_startMovement = {
 
                 if (!_stillAssigned || {time > (_x param [4, 0]) && {_unit call ALiVE_fnc_unitReadyRemote}}) then {
                     // a roadblock guard who stopped short in a player's sight: one more try, then to a place to wait near
-                    // his spot, then off the road if he's still on it. Each gets 10 s to set off, as he still reads as stopped just after the order
+                    // his spot, then up to four times off the road or out from in front of a gun. Each gets 20 s to set off: just after the order he still
+                    // reads as stopped, and with many men walking in some take that long to find their way (at 10 s they were given up on)
                     if (_stillAssigned && {_pinAnyway} && {[_unit, _destination] call _fnc_short} && {[_unit] call _fnc_seen}) then {
                         private _tries = _x param [3, 0];
                         private _next = switch (true) do {
                             case (_tries == 0): { _destination };
                             case (_tries == 1 && {behaviour _unit != "COMBAT"}): { [_destination] call _fnc_waitSpot };
-                            case (_tries == 2 && {[getPosATL _unit] call _fnc_badSpot}): { [_unit] call _fnc_waitSpot };
+                            case (_tries > 1 && {_tries < 6} && {behaviour _unit != "COMBAT"} && {[getPosATL _unit] call _fnc_badSpot}): { [_unit] call _fnc_waitSpot };
                             default { [] };
                         };
                         if (_next isNotEqualTo []) then {
                             if (count _x < 6) then { _x set [5, _destination] }; // his own spot, as a place to wait can replace it
-                            _x set [1, _next]; _x set [2, _direction]; _x set [3, _tries + 1]; _x set [4, time + 10];
-                            _giveUp = _giveUp max (time + 40);
+                            _x set [1, _next]; _x set [2, _direction]; _x set [3, _tries + 1]; _x set [4, time + 20];
+                            _giveUp = _giveUp max (time + 60);
                             [_unit, _next] call ALiVE_fnc_doMoveRemote;
                         };
                         if (_next isNotEqualTo []) then { continue };
