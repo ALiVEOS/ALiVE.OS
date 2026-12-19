@@ -79,7 +79,10 @@ private _fnc_isHMG = {
     private _bullets = _mags select {
         private _magCfg = configFile >> "CfgMagazines" >> _x;
         private _ammoCfg = configFile >> "CfgAmmo" >> getText (_magCfg >> "ammo");
+        private _speed = getNumber (_magCfg >> "initSpeed") max getNumber (_ammoCfg >> "typicalSpeed");
+        // grenades are too slow to count (see isAntiAirCapable), so a grenade launcher beside a machine gun changes nothing
         getText (_ammoCfg >> "simulation") in ["shotBullet", "shotShell", "shotSpread", "shotSubmunitions"] && {getNumber (_ammoCfg >> "hit") > 0}
+        && {_speed <= 0 || {_speed >= 400}}
     };
     if (_bullets isEqualTo []) exitWith { false };
     if ((_bullets findIf {

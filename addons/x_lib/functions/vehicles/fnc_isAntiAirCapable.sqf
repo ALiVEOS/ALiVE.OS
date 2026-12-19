@@ -139,10 +139,25 @@ private _isArtillery = getNumber (configFile >> "CfgVehicles" >> _class >> "arti
 // launchers (Titan AT, Mini-Spike, AT-3) point near straight up and were all called air defence, so each
 // one became an air defence task (A. Ares on Discord, 16 Oct). Only a vehicle with a gun counts here.
 // (not the engine's FakeAmmo: every static launcher carries that dummy, and it is a bullet with hit 13)
+// Nor do the rounds of an automatic grenade launcher or a mortar, which leave far too slowly to meet an aircraft, or
+// of a howitzer: its direct fire version (RHS 2S1 and D-30) says it is not artillery, but the class it is built on does.
+// A heavy anti-aircraft gun fires big shells too, and stays in because nothing it is built on is artillery.
+// None of a howitzer's shells count, not even a weak one (CUP's D-30 carries white phosphorus); a machine gun on it does.
+private _isHowitzer = false;
+private _parent = configFile >> "CfgVehicles" >> _class;
+while { !isNull _parent && {!_isHowitzer} } do {
+    _isHowitzer = getNumber (_parent >> "artilleryScanner") > 0;
+    _parent = inheritsFrom _parent;
+};
 private _hasGun = (_magazines findIf {
-    private _ammo = getText (configFile >> "CfgMagazines" >> _x >> "ammo");
+    private _magCfg = configFile >> "CfgMagazines" >> _x;
+    private _ammo = getText (_magCfg >> "ammo");
+    private _ammoCfg = configFile >> "CfgAmmo" >> _ammo;
+    private _speed = getNumber (_magCfg >> "initSpeed") max getNumber (_ammoCfg >> "typicalSpeed");
     !(_ammo isKindOf ["FakeAmmo", configFile >> "CfgAmmo"])
-    && {(getText (configFile >> "CfgAmmo" >> _ammo >> "simulation")) in ["shotBullet", "shotShell", "shotSpread"]}
+    && {(getText (_ammoCfg >> "simulation")) in ["shotBullet", "shotShell", "shotSpread"]}
+    && {_speed <= 0 || {_speed >= 400}} // a config that gives no speed counts as fast enough
+    && {!_isHowitzer || {getText (_ammoCfg >> "simulation") != "shotShell" && {getNumber (_ammoCfg >> "hit") < 150}}}
 }) > -1;
 private _result = (_maxElev > 65) && {!_isArtillery} && {_hasGun};
 
