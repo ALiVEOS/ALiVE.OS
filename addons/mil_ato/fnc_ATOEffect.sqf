@@ -77,6 +77,9 @@ Jman
 // shows it first; this holds for every other caller as well.
 #define ASLEEP_REFUSED ["mintCrew","mintDroneCrew","recrewInPlace","holdOnStand","engineOn","taxiOut","catapult","forceLaunch","airborneStart","virtualLaunch"]
 
+// The sorties a jet keeps its radar for (_fnc_radar).
+#define RADAR_SORTIES ["SEAD"]
+
 // Not built in this pass. Named so a caller reaching one is told, rather than
 // finding that nothing happened. deckLaunch stays here on purpose: it would be
 // a second name for catapult, and two names for one thing is how two callers
@@ -790,6 +793,117 @@ switch(_operation) do {
             }], false];
         };
 
+        // The radar of a jet the AI flies costs the server a lot: one or two in the air took it from 47 fps to between 23 and
+        // 31, and with their radar off it was back at 46. So a jet on the Air Commander's orders flies with it off until an
+        // enemy aircraft is in the air within ALiVE_ATO_radarRange (12 km, half that for a helicopter) and about where the
+        // radar looks, and off again 10 s after there is none. It can't stay off: without its radar a fighter fired nothing
+        // at an enemy jet it had been told about, in nine fights out of nine, and switched on at 8 km it often missed its
+        // first pass. At 12 km it shot as soon and won as often as with it on all the time, met head-on, from the side or
+        // from behind. Set the range to 0 and it stays off.
+        // It keeps its radar on a sortie that looks for something on the ground with it (RADAR_SORTIES), and with a weapon
+        // for ground targets that only the radar can aim.
+        // Every pass of orders keeps this going for another five minutes: long enough for a landing, which gets no orders.
+        // When that runs out, or a player or Zeus takes the aircraft, or it moves to another machine, it gets its radar
+        // back. That is set where the aircraft lives, and again 2 s later, as it may be changing hands just then. What it
+        // gets back is the game's automatic setting, on with an alert crew and off with a careless one. The game can't be
+        // asked what a mission maker chose for it in Eden, so an aircraft set there to always on or always off doesn't go
+        // back to that. A radar that Zeus or another mod switches on meanwhile is switched off again.
+        private _fnc_radar = {
+            params ["_o", "_type"];
+            private _fnc_taken = {
+                params ["_v"];
+                ((crew _v) findIf { isPlayer _x }) >= 0
+                    || {((UAVControl _v) findIf { _x isEqualType objNull && {isPlayer _x} }) >= 0}
+                    || {!isNull ((driver _v) getVariable ["bis_fnc_moduleRemoteControl_owner", objNull])}
+            };
+            if (!local _o || {[_o] call _fnc_taken}) exitWith {};
+            // the watch below gives it back within a second
+            if (_type in RADAR_SORTIES || {[_o] call _fnc_aimsByRadar}) exitWith { _o setVariable ["ALiVE_mil_ato_radarUntil", -1, false] };
+            _o setVariable ["ALiVE_mil_ato_radarUntil", time + 300, false];
+            if (_o getVariable ["ALiVE_mil_ato_radarWatched", false]) exitWith {};
+            _o setVariable ["ALiVE_mil_ato_radarWatched", true, false];
+            _o setVehicleRadar 2;
+            // how far off its nose its radar looks, and 20 degrees over
+            private _wide = ((configProperties [configOf _o >> "Components" >> "SensorsManagerComponent" >> "Components", "isClass _x", true])
+                select { getText (_x >> "componentType") == "ActiveRadarSensorComponent" }) apply { getNumber (_x >> "angleRangeHorizontal") };
+            private _cone = (if (_wide isEqualTo []) then { 180 } else { (selectMax _wide) / 2 }) + 20;
+            [{
+                (_this select 0) params ["_o", "_fnc_taken", "_on", "_cone", "_seenAt"];
+                private _gone = isNull _o || {!alive _o};
+                if (!_gone && {local _o} && {time < (_o getVariable ["ALiVE_mil_ato_radarUntil", -1])} && {!([_o] call _fnc_taken)}) exitWith {
+                    // the aircraft in the air, listed once a second for all of them: off the ground, 20 m up over land or
+                    // sea, and no parachutes, as a patrol is told about them
+                    (missionNamespace getVariable ["ALiVE_ATO_inTheAir", [-1, []]]) params ["_at", "_air"];
+                    if (_at < 0 || {abs (time - _at) >= 1}) then {
+                        _air = (entities [["Air"], ["ParachuteBase"], false, true]) select { !isTouchingGround _x && {((getPos _x) select 2) > 20} };
+                        ALiVE_ATO_inTheAir = [time, _air];
+                    };
+                    private _range = missionNamespace getVariable ["ALiVE_ATO_radarRange", 12000];
+                    private _ours = side group driver _o;
+                    // a helicopter only from half as far, and either only while it is about where the radar looks
+                    private _near = (_air findIf {
+                        alive _x && {(_x distance _o) < (_range * ([0.5, 1] select (_x isKindOf "Plane")))} && {(_ours getFriend side _x) < 0.6}
+                            && {abs (((_o getRelDir _x) + 180) % 360 - 180) < _cone}
+                    }) >= 0;
+                    // it stays on for 10 s after that: a jet that turns away once it has fired still has a missile to guide
+                    if (_near) then { (_this select 0) set [4, time] } else { _near = _on && {time - _seenAt < 10} };
+                    // the radar itself is read too, as Zeus or another mod can switch it on
+                    if (_near isEqualTo _on) exitWith {
+                        if ((isVehicleRadarOn _o) isEqualTo _on) exitWith {};
+                        _o setVehicleRadar ([2, 1] select _on);
+                        if (_on) exitWith {};
+                        // counted for each type, and said once, five minutes after the first time
+                        if (isNil "ALiVE_ATO_radarBackOn") then { ALiVE_ATO_radarBackOn = createHashMap };
+                        private _kind = typeOf _o;
+                        private _times = (ALiVE_ATO_radarBackOn getOrDefault [_kind, 0]) + 1;
+                        ALiVE_ATO_radarBackOn set [_kind, _times];
+                        if (_times > 1) exitWith {};
+                        [{
+                            ["ALIVE_fnc_ATOEffect - something else turned the radar of %1 back on, %2 times in 5 minutes. It was switched off again each time", _this, ALiVE_ATO_radarBackOn get _this] call ALiVE_fnc_dump;
+                        }, _kind, 300] call CBA_fnc_waitAndExecute;
+                    };
+                    (_this select 0) set [2, _near];
+                    _o setVehicleRadar ([2, 1] select _near);
+                };
+                [_this select 1] call CBA_fnc_removePerFrameHandler;
+                if (_gone) exitWith {};
+                _o setVariable ["ALiVE_mil_ato_radarWatched", nil, false];
+                _o setVariable ["ALiVE_mil_ato_radarUntil", nil, false];
+                // sent over the network only if it has moved: a server may allow remoteExec for listed commands only
+                private _fnc_back = {
+                    params ["_o"];
+                    if (!alive _o || {_o getVariable ["ALiVE_mil_ato_radarWatched", false]}) exitWith {};
+                    if (local _o) then { _o setVehicleRadar 0 } else { [_o, 0] remoteExec ["setVehicleRadar", _o] };
+                };
+                [_o] call _fnc_back;
+                [_fnc_back, [_o], 2] call CBA_fnc_waitAndExecute;
+            }, 1, [_o, _fnc_taken, false, _cone, -1e9]] call CBA_fnc_addPerFrameHandler;
+        };
+
+        // Does it carry a missile or bomb for ground targets that has nothing but radar to find them by? Looked up once
+        // for each magazine. An anti-air missile doesn't count: it isn't what the aircraft was sent with.
+        private _fnc_aimsByRadar = {
+            params ["_o"];
+            if (isNil "ALiVE_ATO_radarMags") then { ALiVE_ATO_radarMags = createHashMap };
+            (magazinesAllTurrets _o) findIf {
+                _x params ["_mag", "", "_rounds"];
+                _rounds > 0 && {
+                    private _is = ALiVE_ATO_radarMags get _mag;
+                    if (isNil "_is") then {
+                        private _ammo = getText (configFile >> "CfgMagazines" >> _mag >> "ammo");
+                        private _cfg = configFile >> "CfgAmmo" >> _ammo;
+                        private _sensors = (configProperties [_cfg >> "Components" >> "SensorsManagerComponent" >> "Components", "isClass _x", true]) apply { getText (_x >> "componentType") };
+                        _is = getNumber (_cfg >> "airLock") < 2
+                            && {(["MissileCore", "BombCore"] findIf { _ammo isKindOf [_x, configFile >> "CfgAmmo"] }) >= 0}
+                            && {_sensors isNotEqualTo []} && {(_sensors - ["ActiveRadarSensorComponent"]) isEqualTo []};
+                        ALiVE_ATO_radarMags set [_mag, _is];
+                        if (_is) then { ["ALIVE_fnc_ATOEffect - %1 keeps its radar on: %2 finds its target by radar only", typeOf _o, _mag] call ALiVE_fnc_dump };
+                    };
+                    _is
+                }
+            } > -1
+        };
+
         // A strike on a building that players were asked to mark: the aircraft is not shown its targets until one of them
         // is marked, so it circles without attacking. Only while a player of its own side is within 2 km of a target,
         // since nobody further off can mark it. The wait ends, and it attacks, as soon as there is a mark, after _limit
@@ -1335,6 +1449,7 @@ switch(_operation) do {
                 // before anything below leaves early: these run with every tick's orders
                 if (_obj isKindOf "Plane") then {
                     private _state = _extra param [2, ""];
+                    [_obj, _extra param [1, ""]] call _fnc_radar;
                     if (_state in ["RTB", "LANDING"] || {!(_state in ["LAUNCHING", "ENROUTE", "ON_STATION"]) && {!isTouchingGround _obj}}) then {
                         // a hold already on stays on until it is down: a crew still set on a laser let a bomb go a second after
                         // it was sent home, and a jet can be booked as parked while it is still in the air
