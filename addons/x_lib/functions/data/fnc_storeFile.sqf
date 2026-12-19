@@ -388,10 +388,11 @@ switch (_op) do {
                                     private _v = if (_text call _fnc_odd) then { nil } else { [_text] call _fnc_readBack };
                                     if (isNil "_v") then {
                                         private _clean = _text call _fnc_readable;
-                                        if !(_clean isEqualTo _text) then {
-                                            _v = [_clean] call _fnc_readBack;
-                                            if (!isNil "_v") then { _cleaned pushBack _name };
-                                        };
+                                        // nothing to clean up means the odd word was inside quotes, a player called
+                                        // "[ABC]Smith" say, and the text is read as it is: it was given up on, and the
+                                        // whole backup with it
+                                        _v = [_clean] call _fnc_readBack;
+                                        if (!isNil "_v" && {!(_clean isEqualTo _text)}) then { _cleaned pushBack _name };
                                     };
                                     if (isNil "_v") exitWith { _why = format ["%1 does not read back", _name] };
                                     if (([_text, "#ALIVE_SIDE#", 0] call _fnc_find) > -1 || {_name in _cleaned}) then { _v = _v call _fnc_sides };
