@@ -158,7 +158,11 @@ _typesLogistics = [[_cargoR,"stowObject"],[_cargoT,"towObject"],[_cargoL,"liftOb
             _pos = [_stored,QGVAR(POSITION)] call ALiVE_fnc_HashGet;
             _type = [_stored,QGVAR(TYPE)] call ALiVE_fnc_HashGet;
             _cargo = [_stored,QGVAR(CARGO)] call ALiVE_fnc_HashGet;
-            _object = if (isNil "_pos" || {isNil "_type"}) then { objNull } else { (nearestObjects [_pos,[_type],3]) param [0, objNull] };
+            _object = if (isNil "_pos" || {isNil "_type"}) then { objNull } else {
+                // the one with this key, where several of the type stand together; else the nearest, as before
+                private _near = nearestObjects [_pos,[_type],3];
+                (_near select { (_x getVariable [QGVAR(ID), ""]) isEqualTo _id }) param [0, _near param [0, objNull]]
+            };
 
             if (!isNull _object) then {
                 if (!isNil "_cargo") then { [_object,_cargo] call ALiVE_fnc_setObjectCargo };

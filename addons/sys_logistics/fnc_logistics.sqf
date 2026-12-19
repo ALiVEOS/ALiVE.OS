@@ -373,6 +373,14 @@ switch (_operation) do {
                 default {_objects = []};
             };
 
+            //Each gets its own key before anything is written: a carrier's record lists what it holds by key
+            if (count _objects > 1) then {
+                {
+                    if (!isNil "_x" && {!isNull _x} && {typeOf _x != ""} && {!(_x getVariable [QGVAR(DISABLE),false])} && {isNil {_x getVariable "profileID"}}
+                        && {[_logic, "gate", _x] call ALiVE_fnc_logistics}) then { [_logic,"claimKey",_x] call ALiVE_fnc_logistics };
+                } forEach _objects;
+            };
+
             {
                 private ["_args","_id","_cont"];
 
@@ -383,11 +391,11 @@ switch (_operation) do {
                 //the record it had, or each load made it again beside the copy its owner makes
                 if (!(isnil "_x") && {!(isNull _x)} && {typeOf _x != ""} && {!([_logic, "gate", _x] call ALiVE_fnc_logistics)}) then {
                     private _had = _x getVariable [QGVAR(ID), ""];
-                    if (_had isEqualType "" && {_had != ""} && {_had in (GVAR(STORE) select 1)}) then { [_logic, "removeObject", _had] call ALiVE_fnc_logistics };
+                    if (_had isEqualType "" && {_had != ""} && {_had in (GVAR(STORE) select 1)} && {!([_logic, "keyTaken", _x] call ALiVE_fnc_logistics)}) then { [_logic, "removeObject", _had] call ALiVE_fnc_logistics };
                 };
                 if (!(isnil "_x") && {!(isNull _x)} && {typeOf _x != ""} && {!(_x getVariable [QGVAR(DISABLE),false])} && {isnil {_x getVariable "profileID"}}
                     && {[_logic, "gate", _x] call ALiVE_fnc_logistics}) then {
-                    _id = [_logic,"id",_x] call ALiVE_fnc_logistics;
+                    _id = [_logic,"claimKey",_x] call ALiVE_fnc_logistics;
                     _args = [GVAR(STORE),_id] call ALiVE_fnc_HashGet;
 
                     //Create objecthash and add to store if not existing yet
@@ -629,6 +637,37 @@ switch (_operation) do {
             //GVAR(STORE) call ALiVE_fnc_InspectHash;
 
             _result = GVAR(STORE) select 1;
+        };
+
+        case "keyTaken": {
+            // whether the key this object has is in use by another one (see "claimKey")
+            private _key = _args getVariable [QGVAR(ID), ""];
+            private _owner = (missionNamespace getVariable [QGVAR(KEYOWNERS), createHashMap]) getOrDefault [_key, objNull];
+            _result = !isNull _owner && {_owner isNotEqualTo _args} && {(_owner getVariable [QGVAR(ID), ""]) isEqualTo _key};
+        };
+
+        case "ownKey": {
+            // this object has the key it came with: noted at the load, so nothing made later in that square takes it
+            private _key = [_logic, "id", _args] call ALiVE_fnc_logistics;
+            if (isNil QGVAR(KEYOWNERS)) then { GVAR(KEYOWNERS) = createHashMap };
+            if !([_logic, "keyTaken", _args] call ALiVE_fnc_logistics) then { GVAR(KEYOWNERS) set [_key, _args] };
+        };
+
+        case "claimKey": {
+            // The object's key, made its own. A key is the class and the metre square the object was made in, so two crates of
+            // a class delivered to the same pad, or stacked, had one key and one saved record between them, and only the last
+            // one saved came back. The second now gets a number after its key. Not one there before the load (Eden, or a
+            // script at the start): it has to get the same key every time. Server only, where the store is, and every
+            // record is written through here
+            _result = [_logic, "id", _args] call ALiVE_fnc_logistics;
+            if (isNil QGVAR(KEYOWNERS)) then { GVAR(KEYOWNERS) = createHashMap };
+            if (!((_args getVariable [QGVAR(START), false]) isEqualTo true) && {!((_args getVariable [QGVAR(EDITOR), false]) isEqualTo true)} && {[_logic, "keyTaken", _args] call ALiVE_fnc_logistics}) then {
+                private _n = 2;
+                while { private _try = format ["%1_n%2", _result, _n]; _try in (GVAR(STORE) select 1) || {!isNull (GVAR(KEYOWNERS) getOrDefault [_try, objNull])} } do { _n = _n + 1 };
+                _result = format ["%1_n%2", _result, _n];
+                _args setVariable [QGVAR(ID), _result, true];
+            };
+            GVAR(KEYOWNERS) set [_result, _args];
         };
 
         case "id" : {
@@ -1647,7 +1686,7 @@ switch (_operation) do {
                     //one's would be, or the next load deleted the copy its owner makes
                     if !([_logic, "gate", _x] call ALiVE_fnc_logistics) then {
                         private _gid = _x getVariable [QGVAR(ID), ""];
-                        if (_gid isEqualType "" && {_gid != ""} && {_gid in _ids}) then { _gated pushBack [_gid, typeOf _x] };
+                        if (_gid isEqualType "" && {_gid != ""} && {_gid in _ids} && {!([_logic, "keyTaken", _x] call ALiVE_fnc_logistics)}) then { _gated pushBack [_gid, typeOf _x] };
                         continue
                     };
                     private _id = _x getVariable [QGVAR(ID), ""];
@@ -1666,7 +1705,9 @@ switch (_operation) do {
                                 // each save. A crate filled or emptied where it stands kept its old cargo in the save (#1202)
                                 private _rec = [GVAR(STORE), _id] call ALiVE_fnc_HashGet;
                                 private _was = if (isNil "_rec") then { [] } else { [_rec, QGVAR(POSITION), []] call ALiVE_fnc_HashGet };
-                                if (!(_was isEqualType []) || {count _was < 3} || {(_was distance (getPosATL _x)) > 0.5} || {(_x getVariable [QGVAR(PRINT), ""]) != OBJ_PRINT(_x)}) then { _fresh pushBack _x };
+                                if (!(_was isEqualType []) || {count _was < 3} || {(_was distance (getPosATL _x)) > 0.5} || {(_x getVariable [QGVAR(PRINT), ""]) != OBJ_PRINT(_x)}
+                                    // or the record is another object's, and this one has none
+                                    || {!((_x getVariable [QGVAR(EDITOR), false]) isEqualTo true) && {[_logic, "keyTaken", _x] call ALiVE_fnc_logistics}}) then { _fresh pushBack _x };
                             };
                         };
                     } else {
@@ -1692,9 +1733,14 @@ switch (_operation) do {
                 {
                     _x params ["_obj", "_carrier"];
                     [_logic, "updateObject", [_obj]] call ALiVE_fnc_logistics;
+                    // it can have been given a key of its own just now: not to be taken for a deleted one below
+                    _live set [_obj getVariable [QGVAR(ID), ""], true];
                     private _rec = [GVAR(STORE), _obj getVariable [QGVAR(ID), ""]] call ALiVE_fnc_HashGet;
                     if (!isNil "_rec") then {
                         private _at = _carrier getPos [(((boundingBoxReal _carrier) select 1) select 1) + 3, getDir _carrier + 180];
+                        // the next one from the same vehicle beside it, not in the same spot
+                        private _nth = { (_x select 1) isEqualTo _carrier } count (_inAceCargo select [0, _forEachIndex]);
+                        if (_nth > 0) then { _at = _at getPos [1.5 * _nth, getDir _carrier + 90] };
                         _at set [2, 0];
                         [_rec, QGVAR(POSITION), _at] call ALiVE_fnc_HashSet;
                         [_rec, QGVAR(VECDIRANDUP), [vectorDir _carrier, [0, 0, 1]]] call ALiVE_fnc_HashSet;
@@ -1755,7 +1801,7 @@ switch (_operation) do {
                 if (isNil {_x getVariable QGVAR(STARTPOS)}) then { _x setVariable [QGVAR(STARTPOS), getPosATL _x] };
                 //and what it holds, for the save to tell whether it has changed since (#1202)
                 if (isNil {_x getVariable QGVAR(PRINT)}) then { _x setVariable [QGVAR(PRINT), OBJ_PRINT(_x)] };
-                [_logic,"id",_x] call ALiVE_fnc_logistics;
+                [_logic,"ownKey",_x] call ALiVE_fnc_logistics;
                 [_logic,"setEH",[_x]] call ALiVE_fnc_logistics;
                 //there when the mission started: saved with a mark, so a later Eden move doesn't double it
                 _x setVariable [QGVAR(EDITOR),true];
@@ -1784,6 +1830,27 @@ switch (_operation) do {
             _blacklist = ["Man"];
             private _savedCount = count (GVAR(STORE) select 1);
             private _movedKeys = 0;
+            private _rekeyed = createHashMap;
+
+            //Saves from before 19 Nov can hold one crate twice: again under an older key, in a record whose own ID names
+            //the other one. That spare goes before anything is matched, or each of the two could give a crate
+            isNil {
+                {
+                    private _rec = [GVAR(STORE),_x] call ALiVE_fnc_HashGet;
+                    private _recId = if (isNil "_rec" || {!(_rec isEqualType [])}) then { _x } else { [_rec,QGVAR(ID),_x] call ALiVE_fnc_HashGet };
+                    if (_recId isEqualType "" && {_recId != _x}) then {
+                        private _other = [GVAR(STORE),_recId] call ALiVE_fnc_HashGet;
+                        if (!isNil "_other" && {_other isEqualType []}) then {
+                            private _at = [_rec,QGVAR(POSITION),[]] call ALiVE_fnc_HashGet;
+                            private _otherAt = [_other,QGVAR(POSITION),[]] call ALiVE_fnc_HashGet;
+                            if (_at isEqualTypeArray [0,0,0] && {_otherAt isEqualTypeArray [0,0,0]} && {(_at distance2D _otherAt) < 1}) then {
+                                [GVAR(STORE),_x] call ALiVE_fnc_HashRem;
+                                _rekeyed set [_x, _recId];
+                            };
+                        };
+                    };
+                } forEach +(GVAR(STORE) select 1);
+            };
 
             //if objectID is existing in store then reapply object state (_pos,_vecDirUp,_damage,_fuel)
             // In slices, each run in one go (isNil): up to 200 objects, ended early once it has taken 20 ms (at least one
@@ -1939,7 +2006,6 @@ switch (_operation) do {
 
             //creating and remapping non existing vehicles, in slices as the matching above
             private _toMake = (GVAR(STORE) select 1) - _existing;
-            private _rekeyed = createHashMap;
             _sliceAt = 0;
             while { _sliceAt < count _toMake } do { isNil {
             private _sliceT0 = diag_tickTime;
@@ -1991,9 +2057,19 @@ switch (_operation) do {
 
                     if !(_noRemap) then {
                         //Filter existing objects of same type in a 1m² radius
+                        //One with a saved record of its own is not this one: the upper of two stacked crates was taken for
+                        //the lower one and lost. But saves from before 19 Nov can hold one crate twice, the second time in
+                        //a record whose own ID is not the key it's under: that one still counts as there already
                         private _near = nearestObjects [_position,[_type],20];
+                        private _leftover = !(([_args,QGVAR(ID),_x] call ALiVE_fnc_hashGet) isEqualTo _x);
+                        //and a key with a number (see "claimKey") says another crate there had the plain one: never the same
+                        private _last = (_x splitString "_") param [(count (_x splitString "_")) - 1, ""];
+                        private _numbered = (_last select [0,1]) == "n" && {(_last select [1]) isEqualTo str (parseNumber (_last select [1]))};
+                        if (_numbered && {!_leftover}) then { _near = [] };
                         {
-                            if (_position distance2D _x < 1) then {
+                            if (_position distance2D _x < 1 && {
+                                _leftover || {!((_x getVariable [QGVAR(MADE),false]) isEqualTo true || {(_x getVariable [QGVAR(ID),""]) in _existing})}
+                            }) then {
                                 _exists pushback _x;
                             };
                         } foreach _near;
@@ -2022,6 +2098,7 @@ switch (_operation) do {
                         _object allowDamage false;
                         _object setVariable [QGVAR(LOADHELD), true];
                         _object setvariable [QGVAR(ID),_x,true];
+                        [_logic,"ownKey",_object] call ALiVE_fnc_logistics;
                         //made from a saved record, so the save gate keeps it (#1210)
                         _object setVariable [QGVAR(MADE),true];
                         if (_noRemap) then {_object setVariable [QGVAR(NOREMAP),true,true]};
