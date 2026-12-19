@@ -668,8 +668,9 @@ for "_j" from 1 to (count _roadpoints) do {
     // in the composition's envelope; if defenders die and attackers hold
     // for 30s, dominant attacker faction takes over via fnc_RB_recapture.
     // Anchor state stored on an invisible Logic object at the spawn pos.
-    private _watchdogEnv = ([_spawnedComp] call ALiVE_fnc_getCompositionRadius) max 15;
-    [_spawnedSafePos, _fac, _spawnedClass, _watchdogEnv, _debug, _guardPatrolPercentage]
+    private _compReach = [_spawnedComp] call ALiVE_fnc_getCompositionRadius;
+    private _watchdogEnv = _compReach max 15;
+    [_spawnedSafePos, _fac, _spawnedClass, _watchdogEnv, _debug, _guardPatrolPercentage, [_spawnedSafePos, _compReach, _compClassnames]]
         call ALIVE_fnc_RB_captureWatchdog;
 
     };

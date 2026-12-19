@@ -80,7 +80,9 @@ params [
     ["_envelope", 30, [0]],
     ["_debug", false, [true]],
     // Carried so a recaptured checkpoint raises its guards the way the original did.
-    ["_guardPatrolPercentage", 1, [0]]
+    ["_guardPatrolPercentage", 1, [0]],
+    // The roadblock itself (its middle, how far its objects reach, their classes), so a new side's guards man it too.
+    ["_roadblockPosts", [], [[]]]
 ];
 
 if (count _pos < 2) exitWith {
@@ -122,6 +124,7 @@ _anchor setVariable ["ALiVE_RB_compClass", _compClass];
 _anchor setVariable ["ALiVE_RB_lastFlap", diag_tickTime];
 _anchor setVariable ["ALiVE_RB_debug", _debug];
 _anchor setVariable ["ALiVE_RB_guardPatrolPercentage", _guardPatrolPercentage];
+_anchor setVariable ["ALiVE_RB_posts", _roadblockPosts];
 
 private _handle = [{
     params ["_args", "_h"];

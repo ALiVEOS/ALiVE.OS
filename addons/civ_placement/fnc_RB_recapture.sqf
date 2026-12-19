@@ -75,6 +75,8 @@ private _oldSide     = _anchor getVariable ["ALiVE_RB_currentSide", civilian];
 private _debug       = _anchor getVariable ["ALiVE_RB_debug", false];
 // Raised the way the checkpoint was raised originally. One when the anchor predates this.
 private _guardPatrolPercentage = _anchor getVariable ["ALiVE_RB_guardPatrolPercentage", 1];
+// Its own objects, so the new guards take its posts and cover. Empty when the anchor predates this.
+private _roadblockPosts = _anchor getVariable ["ALiVE_RB_posts", []];
 private _newSide     = _newFaction call ALiVE_fnc_factionSide;
 
 if (_debug) then {
@@ -101,8 +103,8 @@ if (_debug) then {
 // Spawned, so everything the block needs is passed in: a spawn does not inherit the
 // scope it was started from, and a missing patrol value would silently fall back to the
 // function default rather than the checkpoint's own setting.
-[_anchor, _newFaction, _pos, _newSide, _debug, _guardPatrolPercentage] spawn {
-    params ["_a", "_f", "_p", "_s", "_d", "_guardPatrolPercentage"];
+[_anchor, _newFaction, _pos, _newSide, _debug, _guardPatrolPercentage, _roadblockPosts] spawn {
+    params ["_a", "_f", "_p", "_s", "_d", "_guardPatrolPercentage", "_roadblockPosts"];
     private _safetyTimeout = diag_tickTime + 600;  // 10 min cap
 
     // Short-circuit `||` with code blocks: stops at the first true and
@@ -167,7 +169,9 @@ if (_debug) then {
                         // the mission happens to have listed nearby.
                         // The [0,0,0] centre says the same thing: the checkpoint is what they hold, so
                         // the 30 m stays drawn on them rather than on an objective (#1016).
-                        ["ALIVE_fnc_garrison", "spawn", [30, "false", [0,0,0], "", 1, _guardPatrolPercentage, "SAFE", "LIMITED", ""]]
+                        // Slot fourteen is the roadblock itself, as for its first guards (fnc_createRoadblock): its own
+                        // posts first, then cover and the roadside. The slots between are each one's default.
+                        ["ALIVE_fnc_garrison", "spawn", [30, "false", [0,0,0], "", 1, _guardPatrolPercentage, "SAFE", "LIMITED", "", true, 0, true, false, false, _roadblockPosts]]
                     ] call ALIVE_fnc_profileEntity;
                     [_x, "busy", true] call ALIVE_fnc_hashSet; [_x, "busyReason", "roadblock"] call ALIVE_fnc_hashSet;
                     // Hold the captured block: register the guard "stationary" so
