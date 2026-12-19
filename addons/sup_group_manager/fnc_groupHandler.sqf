@@ -258,6 +258,19 @@ switch(_operation) do {
 
             // A garrison guard taken into a player's group is let off his post first.
             [objNull, "releaseGarrisonHold", [_unit]] call ALIVE_fnc_profileEntity;
+            // Off a fixed gun too, when his new group is on another machine: the gun went there with him, and some tipped over
+            // as they changed hands (#1321).
+            if (!isPlayer _unit && {(objectParent _unit) isKindOf "StaticWeapon"} && {groupOwner _group != owner _unit}) then {
+                if (local _unit) then {
+                    unassignVehicle _unit;
+                    [_unit] orderGetIn false;
+                    moveOut _unit;
+                } else {
+                    [_unit] remoteExecCall ["unassignVehicle", _unit];
+                    [[_unit], false] remoteExecCall ["orderGetIn", _unit];
+                    [_unit] remoteExecCall ["moveOut", _unit];
+                };
+            };
             [_unit] joinSilent _group;
 
             _event = ['GROUPS_UPDATED', [_playerID,[]], "GROUP_HANDLER"] call ALIVE_fnc_event;
