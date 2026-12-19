@@ -380,6 +380,17 @@ if (count _staticWeapons > 0) then
                 };
             };
 
+            // A roadblock's gun crew stays on the server, as a CQB roof gun's does (fnc_CQB.sqf, holdGunCrew): a gun goes with its
+            // gunner to a headless client, and 2 of 82 tipped over on their first move (#1321). The whole group stays, as a group
+            // can't be split between machines.
+            if (_roadblockSeats isNotEqualTo []) then {
+                {
+                    _x setVariable ["ALiVE_ignore_HC", true, true];
+                    _x setVariable ["acex_headless_blacklist", true, true];
+                } forEach units _group;
+                _group setVariable ["acex_headless_blacklist", true, true];
+            };
+
             // A gun set to cover a way out (a roadblock's guns, each looking along the road away from it) keeps
             // its gunner looking that way: seated with no order, he turned it to his group's own facing, which
             // is random, and about half the roadblock guns ended up pointing back across it (#1222)
