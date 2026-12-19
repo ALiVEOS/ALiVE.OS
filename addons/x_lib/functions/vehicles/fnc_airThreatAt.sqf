@@ -18,9 +18,10 @@ Description:
       profile with a soldier whose kit includes such a launcher
 
     Each counts out to a reach: about 3 km for a shoulder-launched missile or an
-    anti-air gun, and the missile's own lock distance for a launcher vehicle
-    (up to 8 km). The list is built at most every 20 seconds per side and kept,
-    so asking often costs a distance test per threat.
+    anti-air gun, 1 km for a plain heavy machine gun (.50 cal class), and the
+    missile's own lock distance for a launcher vehicle (up to 8 km). The
+    list is built at most every 20 seconds per side and kept, so asking often costs
+    a distance test per threat.
 
 Parameters:
     0: SIDE or STRING - the side whose aircraft would fly there
@@ -47,6 +48,7 @@ Author:
 #define REFRESH 20
 #define REACH_MANPAD 3000
 #define REACH_GUN 3000
+#define REACH_HMG 1000
 #define REACH_MAX 8000
 
 params [["_side", sideUnknown, [sideUnknown, ""]], ["_pos", [], [[]]], ["_margin", 0, [0]], ["_all", false, [false]]];
@@ -66,6 +68,35 @@ private _fnc_missileReach = {
         };
     } forEach _this;
     _best
+};
+// Nothing heavier than a machine gun: its hardest hitting round is .50 cal class (those hit for about 30, a 20 or
+// 23 mm shell for 60 and up) and doesn't burst, and no gun on it is a cannon or fires as fast as a multi-barrelled
+// anti-air mount. The class of the gun matters: a single 14.5 mm anti-air gun is no faster than a .50 cal. So do
+// shells that split in the air (shotSubmunitions): they are all that tells POOK's C-RAM from the .50 cal on its cab.
+// Read from the rounds and the guns, so it holds for mods too.
+private _fnc_isHMG = {
+    params ["_class", "_mags"];
+    private _bullets = _mags select {
+        private _magCfg = configFile >> "CfgMagazines" >> _x;
+        private _ammoCfg = configFile >> "CfgAmmo" >> getText (_magCfg >> "ammo");
+        getText (_ammoCfg >> "simulation") in ["shotBullet", "shotShell", "shotSpread", "shotSubmunitions"] && {getNumber (_ammoCfg >> "hit") > 0}
+    };
+    if (_bullets isEqualTo []) exitWith { false };
+    if ((_bullets findIf {
+        private _ammoCfg = configFile >> "CfgAmmo" >> getText (configFile >> "CfgMagazines" >> _x >> "ammo");
+        getNumber (_ammoCfg >> "hit") > 40 || {getNumber (_ammoCfg >> "explosive") >= 0.5}
+    }) > -1) exitWith { false };
+    private _fits = _bullets apply { toLowerANSI _x };
+    private _guns = (if (isNil "BIS_fnc_weaponsEntityType") then { [] } else { [_class, true] call BIS_fnc_weaponsEntityType }) select {
+        ((compatibleMagazines _x) findIf { (toLowerANSI _x) in _fits }) > -1
+    };
+    (_guns findIf {
+        private _w = configFile >> "CfgWeapons" >> _x;
+        _x isKindOf ["CannonCore", configFile >> "CfgWeapons"] || {(getArray (_w >> "modes") findIf {
+            private _gap = getNumber ((if (_x == "this") then { _w } else { _w >> _x }) >> "reloadTime");
+            _gap > 0 && {_gap < 0.06}
+        }) > -1}
+    }) < 0
 };
 private _fnc_reachOf = {
     private _class = _this;
@@ -87,7 +118,7 @@ private _fnc_reachOf = {
             if ([_class] call ALiVE_fnc_isAntiAirCapable) then {
                 private _mags = if (isNil "BIS_fnc_magazinesEntityType") then { [] } else { [_class, true] call BIS_fnc_magazinesEntityType };
                 private _m = _mags call _fnc_missileReach;
-                _r = if (_m > 0) then { (_m max REACH_GUN) min REACH_MAX } else { REACH_GUN };
+                _r = if (_m > 0) then { (_m max REACH_GUN) min REACH_MAX } else { [REACH_GUN, REACH_HMG] select ([_class, _mags] call _fnc_isHMG) };
             };
         };
         ALiVE_airThreatReach set [_class, _r];
