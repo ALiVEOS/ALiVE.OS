@@ -485,7 +485,7 @@ switch (_op) do {
     // files here are still what a mission loads; the War Room keeps the newest three saves of each mission. Each copy
     // is complete: every name this session saved or loaded, split into records the War Room takes (150,000 characters
     // each, 200 at most), numbered across the whole save under an id of its own. A save is written a module at a time,
-    // so the copy goes once it is done: a few seconds after an autosave, a minute and a half after any other write,
+    // so the copy goes once it is done: a few seconds after an autosave, a minute and a half after any other write (five minutes at most while they go on),
     // and straight away at the end of a server save and exit (fnc_buttonAbort). Nothing here waits: the extension
     // queues each record on disk and delivers it in the background.
     case "warRoomBackup": {
@@ -509,6 +509,7 @@ switch (_op) do {
         isNil {
             ALiVE_storeFile_wrDirty = false;
             ALiVE_storeFile_wrDue = nil;
+            ALiVE_storeFile_wrSince = nil;
             _now = systemTimeUTC;
             {
                 private _value = if (_useMission && {!isNil {missionProfileNamespace getVariable _x}}) then { missionProfileNamespace getVariable _x } else { profileNamespace getVariable _x };
@@ -711,7 +712,10 @@ switch (_op) do {
         };
         // the War Room's copy, once the save is done (see "warRoomBackup")
         if (missionNamespace getVariable ["ALiVE_storeFile_wrDirty", false]) then {
-            ALiVE_storeFile_wrDue = diag_tickTime + ([90, 5] select ((missionNamespace getVariable ["ALiVE_storeFile_autoFlush", -1]) == diag_frameNo));
+            // five minutes after the first save not yet copied at the latest: each small save starts the wait again, and a
+            // player FOB saves once a minute, so on a busy server the copy could be put off until the next autosave
+            if (isNil "ALiVE_storeFile_wrSince") then { ALiVE_storeFile_wrSince = diag_tickTime };
+            ALiVE_storeFile_wrDue = (diag_tickTime + ([90, 5] select ((missionNamespace getVariable ["ALiVE_storeFile_autoFlush", -1]) == diag_frameNo))) min (ALiVE_storeFile_wrSince + 300);
             if (isNil "ALiVE_storeFile_wrWaiter" || {scriptDone ALiVE_storeFile_wrWaiter}) then {
                 ALiVE_storeFile_wrWaiter = [] spawn {
                     // A save written while a copy was going out gets a copy of its own when that one ends. It was only
