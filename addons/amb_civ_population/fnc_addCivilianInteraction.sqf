@@ -45,6 +45,9 @@ if (_unit getVariable ["ALiVE_civInteract_resolved", false]) exitWith {};
         (!isNil "ALiVE_civInteractHandler") || {diag_tickTime - _waitStart > 120} || {isNull _unit} || {!alive _unit}
     };
     if (isNull _unit || {!alive _unit}) exitWith {};
+    // Looked at again after the wait: an outbreak zombie made from a civilian class can still read as a civilian when
+    // he is made, and joins his own side a moment later. He was offered as someone to talk to
+    if (side _unit != CIVILIAN || {_unit getVariable ["ALiVE_zombie", false]}) exitWith {};
     if (isNil "ALiVE_civInteractHandler") exitWith {
         // Handler never arrived inside the 120 s window. On a dedicated client the module
         // handler can build minutes in (~228 s in the #959 repro), so this fires for civil-
