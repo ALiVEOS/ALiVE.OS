@@ -711,6 +711,8 @@ switch(_operation) do {
         // Only those bombs are held, so it can still fight off an enemy aircraft with its guns and missiles. The bomb is
         // taken away the moment it leaves the rail and put back on it. Nothing needs to lift this when the attack starts:
         // it looks at what each bomb is going for. Only aircraft on the Air Commander's orders get this, never one called in through Combat Support.
+        // A fighter on patrol or sent up after enemy aircraft (CAP, DCA) was sent to bomb nothing, so it keeps every one: one
+        // sent after a helicopter bombed the building a player was marking for somebody else's strike.
         // It stays on for the way home, and runs out by itself 30 minutes after the last orders.
         private _fnc_guardBombs = {
             params ["_o", "_on"];
@@ -773,13 +775,14 @@ switch(_operation) do {
                     private _left = ((magazinesAllTurrets _o) select { (_x select 0) == _mag }) param [0, []];
                     if (_left isNotEqualTo []) then { _o setMagazineTurretAmmo [_mag, (_left select 2) + 1, _left select 1] };
                 };
+                private _crewOn = [assignedTarget driver _o, getAttackTarget driver _o];
                 {
                     private _t = _x;
                     if (!isNull _t && {_t isKindOf "LaserTargetBase"} && {_t != _mine}) then { _g forgetTarget _t };
-                } forEach [assignedTarget driver _o, getAttackTarget driver _o];
-                // back to its own spot, if it has one
+                } forEach _crewOn;
+                // back to its own spot, if it has one, or to the enemy aircraft it was fighting
                 if (!isNull _mine) then { _g reveal [_mine, 4] };
-                (units _g) doTarget _mine;
+                (units _g) doTarget (if (isNull _mine) then { (_crewOn select { !isNull _x && {alive _x} && {_x isKindOf "Air"} }) param [0, objNull] } else { _mine });
                 if !(_o getVariable ["ALiVE_mil_ato_bombGuardSaid", false]) then {
                     _o setVariable ["ALiVE_mil_ato_bombGuardSaid", true, false];
                     ["ALIVE_fnc_ATOEffect - %1 (%2) kept a laser bomb aboard: its crew went for a laser that isn't on its target", typeOf _o, _o getVariable ["ALiVE_mil_ato_tail", "no tail"]] call ALiVE_fnc_dump;
@@ -1337,7 +1340,7 @@ switch(_operation) do {
                         // it was sent home, and a jet can be booked as parked while it is still in the air
                         if ((_obj getVariable ["ALiVE_mil_ato_bombGuard", -1]) >= 0) then { _obj setVariable ["ALiVE_mil_ato_bombGuardUntil", time + 1800, false] };
                     } else {
-                        [_obj, (_extra param [1, ""]) in ["Strike", "CAS"] && {_state in ["LAUNCHING", "ENROUTE", "ON_STATION"]}] call _fnc_guardBombs;
+                        [_obj, (_extra param [1, ""]) in ["Strike", "CAS", "CAP", "DCA"] && {_state in ["LAUNCHING", "ENROUTE", "ON_STATION"]}] call _fnc_guardBombs;
                     };
                 };
 
