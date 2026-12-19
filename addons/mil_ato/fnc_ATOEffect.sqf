@@ -620,6 +620,88 @@ switch(_operation) do {
             }, 2, [_o, _g, objNull, objNull, _fnc_ordnance, _fired, 0, 0]] call CBA_fnc_addPerFrameHandler;
         };
 
+        // A jet on a strike or close air support lets a laser bomb go only at what it was sent for, so from take-off until it
+        // is shown its targets it drops none. Its crew bombs any laser of its own side that it passes: a player's on the
+        // wrong building was bombed that way, by a jet on its way and by one busy with a tank 2 km off.
+        // Only those bombs are held, so it can still fight off an enemy aircraft with its guns and missiles. The bomb is
+        // taken away the moment it leaves the rail and put back on it. Nothing needs to lift this when the attack starts:
+        // it looks at what each bomb is going for. Only aircraft on the Air Commander's orders get this, never one called in through Combat Support.
+        // It stays on for the way home, and runs out by itself 30 minutes after the last orders.
+        private _fnc_guardBombs = {
+            params ["_o", "_on"];
+            private _eh = _o getVariable ["ALiVE_mil_ato_bombGuard", -1];
+            if (!_on) exitWith {
+                if (_eh >= 0) then { _o removeEventHandler ["Fired", _eh]; _o setVariable ["ALiVE_mil_ato_bombGuard", nil, false] };
+            };
+            _o setVariable ["ALiVE_mil_ato_bombGuardUntil", time + 1800, false];
+            // what it carries now, so a bomb goes back on its own pylon after a rearm too
+            if (_eh >= 0) exitWith { _o setVariable ["ALiVE_mil_ato_bombGuardLoad", getAllPylonsInfo _o, false] };
+            // "every" matches nothing, so each magazine aboard is looked at and remembered
+            if ([_o, "every"] call _fnc_ordnance || {!([_o, "bomb"] call _fnc_ordnance)}) exitWith {};
+            _o setVariable ["ALiVE_mil_ato_bombGuardLoad", getAllPylonsInfo _o, false];
+            _o setVariable ["ALiVE_mil_ato_bombGuardSaid", nil, false];
+            _o setVariable ["ALiVE_mil_ato_bombGuard", _o addEventHandler ["Fired", {
+                params ["_o", "", "", "", "", "_mag", "_round"];
+                if (isNull _round || {!local _o} || {time > (_o getVariable ["ALiVE_mil_ato_bombGuardUntil", 0])}
+                    || {((missionNamespace getVariable ["ALiVE_ATO_ordnance", createHashMap]) getOrDefault [_mag, ""]) isNotEqualTo "bomb"}
+                    || {((crew _o) findIf { isPlayer _x }) >= 0}
+                    // a drone a player has linked to, or an aircraft Zeus has taken over, drops where they say
+                    || {((UAVControl _o) findIf { _x isEqualType objNull && {isPlayer _x} }) >= 0}
+                    || {!isNull ((driver _o) getVariable ["bis_fnc_moduleRemoteControl_owner", objNull])}) exitWith {};
+                private _g = group driver _o;
+                private _load = getAllPylonsInfo _o;
+                // meant for a target of its own: its own spot, or any laser within 60 m of one. One sent for a tank 2 km off
+                // bombed the player's laser it flew past. With no laser to go by, one of its own in reach will do
+                private _own = (_g getVariable ["ALiVE_mil_ato_revealed", []]) select { !isNull _x && {alive _x} };
+                private _at = [missileTarget _round, getAttackTarget driver _o, assignedTarget driver _o] select { !isNull _x && {_x isKindOf "LaserTargetBase"} } param [0, objNull];
+                private _good = _own isNotEqualTo [] && {
+                    if (isNull _at) then {
+                        (_own findIf { (_x distance2D _o) < 2500 }) >= 0
+                    } else {
+                        _at isEqualTo ((_o getVariable ["ALiVE_mil_ato_spot", []]) param [0, objNull]) || {(_own findIf { (_x distance2D _at) < 60 }) >= 0}
+                    }
+                };
+                // its crew is on another laser, but its own spot is lit, ahead and about where a bomb let go here comes down:
+                // this one is turned onto it. Held instead, a jet with a player's laser near its target never bombed
+                private _mine = (_o getVariable ["ALiVE_mil_ato_spot", []]) param [0, objNull];
+                if (!_good && {_own isNotEqualTo []} && {!isNull _mine}) then {
+                    private _far = _o distance2D _mine;
+                    private _fall = (vectorMagnitude velocity _o) * sqrt ((2 * (((getPosASL _o) select 2) - ((getPosASL _mine) select 2) max 1)) / 9.8);
+                    if (_far > 0.4 * _fall && {_far < 1.5 * _fall} && {abs (((_o getRelDir _mine) + 180) % 360 - 180) < 25}) then {
+                        _round setMissileTarget _mine;
+                        _good = true;
+                    };
+                };
+                if (_good) exitWith {
+                    _o setVariable ["ALiVE_mil_ato_bombGuardLoad", _load, false];
+                };
+                _o setVariable ["ALiVE_mil_ato_blocked", _round, false];
+                deleteVehicle _round;
+                private _had = _o getVariable ["ALiVE_mil_ato_bombGuardLoad", []];
+                private _from = _load findIf {
+                    private _p = _x;
+                    (_p select 3) == _mag && {(_had findIf { (_x select 0) isEqualTo (_p select 0) && {(_x select 4) > (_p select 4)} }) >= 0}
+                };
+                if (_from >= 0) then {
+                    _o setAmmoOnPylon [(_load select _from) select 0, ((_load select _from) select 4) + 1];
+                } else {
+                    private _left = ((magazinesAllTurrets _o) select { (_x select 0) == _mag }) param [0, []];
+                    if (_left isNotEqualTo []) then { _o setMagazineTurretAmmo [_mag, (_left select 2) + 1, _left select 1] };
+                };
+                {
+                    private _t = _x;
+                    if (!isNull _t && {_t isKindOf "LaserTargetBase"} && {_t != _mine}) then { _g forgetTarget _t };
+                } forEach [assignedTarget driver _o, getAttackTarget driver _o];
+                // back to its own spot, if it has one
+                if (!isNull _mine) then { _g reveal [_mine, 4] };
+                (units _g) doTarget _mine;
+                if !(_o getVariable ["ALiVE_mil_ato_bombGuardSaid", false]) then {
+                    _o setVariable ["ALiVE_mil_ato_bombGuardSaid", true, false];
+                    ["ALIVE_fnc_ATOEffect - %1 (%2) kept a laser bomb aboard: its crew went for a laser that isn't on its target", typeOf _o, _o getVariable ["ALiVE_mil_ato_tail", "no tail"]] call ALiVE_fnc_dump;
+                };
+            }], false];
+        };
+
         // What an aircraft that has been told to land is actually doing, for the
         // log. An RHS Apache on LAN hovered over its stand until the five minute
         // landing deadline put it down, in two runs (36 m up the time the height
@@ -1085,6 +1167,18 @@ switch(_operation) do {
 
                 private _grp = group (driver _obj);
                 if (isNull _grp) exitWith { _status = "refused"; _detail = "no group" };
+
+                // before anything below leaves early: these run with every tick's orders
+                if (_obj isKindOf "Plane") then {
+                    private _state = _extra param [2, ""];
+                    if (_state in ["RTB", "LANDING"] || {!(_state in ["LAUNCHING", "ENROUTE", "ON_STATION"]) && {!isTouchingGround _obj}}) then {
+                        // a hold already on stays on until it is down: a crew still set on a laser let a bomb go a second after
+                        // it was sent home, and a jet can be booked as parked while it is still in the air
+                        if ((_obj getVariable ["ALiVE_mil_ato_bombGuard", -1]) >= 0) then { _obj setVariable ["ALiVE_mil_ato_bombGuardUntil", time + 1800, false] };
+                    } else {
+                        [_obj, (_extra param [1, ""]) in ["Strike", "CAS"] && {_state in ["LAUNCHING", "ENROUTE", "ON_STATION"]}] call _fnc_guardBombs;
+                    };
+                };
 
                 // Already flying exactly this? Leave it alone. Re-issuing the
                 // same chain every tick restarts the aircraft's plan each time.
