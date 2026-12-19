@@ -1067,8 +1067,16 @@ switch (_operation) do {
                         _state set ["sendLeader", -1];
                         // checked again, as the vehicle may have been lost while it waited; new orders in that time mean the new waypoint
                         if (DRIVES_OWN(_group,_leader)) then {
+                            // The game holds a vehicle for minutes for a man assigned to it who is still outside, whatever the leader is
+                            // told. So a man who hasn't made it is taken off it and follows on foot; the game gives him his seat again
+                            // by itself and he gets in where the vehicle stops, without holding it here
+                            private _left = (units _group) select {
+                                private _ride = assignedVehicle _x;
+                                alive _x && {isNull objectParent _x} && {!isPlayer _x} && {alive _ride} && {alive driver _ride} && {group driver _ride == _group}
+                            };
+                            { unassignVehicle _x; if (_x != _leader) then { _x doFollow _leader } } forEach _left;
                             _leader doMove (waypointPosition _wp);
-                            if (DEBUGON) then { ["ALiVE LAMBS: %1 is sent on in its vehicle after %2 s.", _group, round (time - _sendSince)] call ALiVE_fnc_dump };
+                            if (DEBUGON) then { ["ALiVE LAMBS: %1 is sent on in its vehicle after %2 s, %3 men following on foot.", _group, round (time - _sendSince), count _left] call ALiVE_fnc_dump };
                         };
                     };
                 };
