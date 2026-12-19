@@ -636,8 +636,35 @@ switch(_operation) do {
             };
     };
 
+    // A new order takes the group more than 100 m from a fixed gun one of its men took over: he gets off it and goes with
+    // them, or he stayed behind on it for good. A gun the group came with, and a pinned group's guns, keep their crew.
+    case "leaveBorrowedGun": {
+        if (_logic isEqualType [] && {_logic select 2 select 1}) then {
+            private _to = [_args, "position", []] call ALIVE_fnc_hashGet;
+            private _id = _logic select 2 select 4;
+            if (_to isEqualType [] && {count _to > 1} && {isNil "ALIVE_profileStationary" || {!([ALIVE_profileStationary, _id, false] call ALIVE_fnc_hashGet)}}) then {
+                private _own = ([_logic, "vehicleAssignments", ["",[],[],nil]] call ALIVE_fnc_hashGet) select 1;
+                {
+                    private _gun = vehicle _x;
+                    if (alive _x && {!isPlayer _x} && {_gun isKindOf "StaticWeapon"} && {!((_gun getVariable ["profileID", ""]) in _own)} && {(_gun distance2D _to) > 100}) then {
+                        if (local _x) then {
+                            unassignVehicle _x;
+                            [_x] orderGetIn false;
+                            _x doFollow (leader _x);
+                        } else {
+                            _x remoteExecCall ["unassignVehicle", _x];
+                            [[_x], false] remoteExecCall ["orderGetIn", _x];
+                            [_x, leader _x] remoteExecCall ["doFollow", _x];
+                        };
+                    };
+                } forEach (_logic select 2 select 21);
+            };
+        };
+    };
+
     case "insertWaypoint": {
       [_logic, "releaseGarrisonHold"] call MAINCLASS;
+      [_logic, "leaveBorrowedGun", _args] call MAINCLASS;
       private _waypoint = _args;
       private _isSPE = [_logic, "isSPE", false] call ALIVE_fnc_hashGet;
       if (isNil "_isSPE") then { _isSPE = false; };
@@ -655,6 +682,7 @@ switch(_operation) do {
 
     case "addWaypoint": {
       [_logic, "releaseGarrisonHold"] call MAINCLASS;
+      [_logic, "leaveBorrowedGun", _args] call MAINCLASS;
       private _waypoint = _args;
       private _isSPE = [_logic, "isSPE", false] call ALIVE_fnc_hashGet;
       if (isNil "_isSPE") then { _isSPE = false; };

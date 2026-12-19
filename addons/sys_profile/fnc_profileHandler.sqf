@@ -2087,6 +2087,31 @@ switch(_operation) do {
                 };
             } forEach (([_logic, "getProfiles"] call MAINCLASS) select 2);
 
+            // A squad saved as the crew of an enemy's fixed gun it had taken over never moved again (KH, 18 Dec): it's taken
+            // off the gun here. Pinned groups and gun crews held for artillery stay on theirs.
+            {
+                private _entity = _x;
+                private _entityID = _entity select 2 select 4;
+                if (!([_entity, "ALiVE_artyHold", false] call ALIVE_fnc_hashGet isEqualTo true)
+                    && {isNil "ALIVE_profileStationary" || {!([ALIVE_profileStationary, _entityID, false] call ALIVE_fnc_hashGet)}}) then {
+                    {
+                        private _gun = _loadedByID get _x;
+                        if (!isNil "_gun" && {_gun isEqualType []} && {(_gun select 2 select 5) == "vehicle"}
+                            && {(_gun select 2 select 11) isKindOf "StaticWeapon"} && {(_gun select 2 select 3) != (_entity select 2 select 3)}) then {
+                            [_entity, _gun] call ALIVE_fnc_removeProfileVehicleAssignment;
+                            // that does nothing when only the squad's own record names the gun, so its side is cleared here too
+                            [_entity select 2 select 7, _x, nil] call ALIVE_fnc_hashSet;
+                            private _gunID = _x;
+                            {
+                                private _ids = [_entity, _x, []] call ALIVE_fnc_hashGet;
+                                [_entity, _x, _ids - [_gunID]] call ALIVE_fnc_hashSet;
+                            } forEach ["vehiclesInCommandOf", "vehiclesInCargoOf"];
+                            ["ALiVE Profile System - %1 taken off %2 (%3), a gun of the other side it was saved in", _entityID, _x, _gun select 2 select 11] call ALiVE_fnc_dump;
+                        };
+                    } forEach +(([_entity, "vehicleAssignments", ["",[],[],nil]] call ALIVE_fnc_hashGet) select 1);
+                };
+            } forEach _importedEntities;
+
             // update entity profile speeds once all vehicle profiles are created
             {
                 private _assignments = [_x,"vehicleAssignments"] call ALIVE_fnc_hashGet;

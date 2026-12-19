@@ -70,6 +70,16 @@ private _ridesOnAPost = {
     }) >= 0
 };
 
+// A fixed gun a group took over where it stood (an enemy's machine gun, mostly) is not linked to it. Linked, the whole
+// squad counted as that gun's crew: once virtual it never moved, whatever its orders, and its commander stopped counting
+// it as infantry (KH, 18 Dec). The gun its group came with, and a pinned group's guns, stay linked.
+private _onBorrowedGun = {
+    params ["_vehicle", "_group", "_groupID", "_groupSide", "_gunSide", "_wasLinked"];
+    _vehicle isKindOf "StaticWeapon" && {!_wasLinked}
+    && {isNil "ALIVE_profileStationary" || {!([ALIVE_profileStationary, _groupID, false] call ALIVE_fnc_hashGet)}}
+    && {_groupSide != _gunSide || {((units _group) findIf { alive _x && {vehicle _x == _x} }) >= 0}}
+};
+
 if(_profileType == "vehicle") then {
 
     _vehicle = _profile select 2 select 10; //[_profile,"vehicle"] call ALIVE_fnc_hashGet;
@@ -93,10 +103,12 @@ if(_profileType == "vehicle") then {
 
                 _assignment = [_vehicle, _group] call ALIVE_fnc_vehicleAssignmentToProfileVehicleAssignment;
 
-                if ([_vehicle, _group, _assignment] call _ridesOnAPost) then {
+                private _borrowed = [_vehicle, _group, _entityID, _entityProfile select 2 select 3, _profile select 2 select 3,
+                    _entityID in _wasInIDs || {_profileID in (([_entityProfile,"vehicleAssignments",["",[],[],nil]] call ALIVE_fnc_hashGet) select 1)}] call _onBorrowedGun;
+                if (_borrowed || {[_vehicle, _group, _assignment] call _ridesOnAPost}) then {
                     // they get out and their group stays spawned; it despawns on its own
                     { if (vehicle _x == _vehicle) then { moveOut _x } } forEach units _group;
-                    ["ALiVE profiles - %1 left out of %2: only riding in a pinned group's vehicle", _entityID, _profileID] call ALIVE_fnc_dump;
+                    ["ALiVE profiles - %1 left out of %2: %3", _entityID, _profileID, ["only riding in a pinned group's vehicle", "a gun it took over"] select _borrowed] call ALIVE_fnc_dump;
                 } else {
                     _vehicleAssignments = [_profileID,_entityID,_assignment];
 
@@ -143,9 +155,10 @@ if(_profileType == "vehicle") then {
 
                 _assignment = [_vehicle, _group] call ALIVE_fnc_vehicleAssignmentToProfileVehicleAssignment;
 
-                if ([_vehicle, _group, _assignment] call _ridesOnAPost) then {
+                private _borrowed = [_vehicle, _group, _profileID, _profile select 2 select 3, _vehicleProfile select 2 select 3, _vehicleID in _wasInIDs] call _onBorrowedGun;
+                if (_borrowed || {[_vehicle, _group, _assignment] call _ridesOnAPost}) then {
                     // left out: the men despawn with their group and come back on foot
-                    ["ALiVE profiles - %1 left out of %2: only riding in a pinned group's vehicle", _profileID, _vehicleID] call ALIVE_fnc_dump;
+                    ["ALiVE profiles - %1 left out of %2: %3", _profileID, _vehicleID, ["only riding in a pinned group's vehicle", "a gun it took over"] select _borrowed] call ALIVE_fnc_dump;
                 } else {
                     _vehicleAssignments = [_vehicleID,_profileID,_assignment];
 
