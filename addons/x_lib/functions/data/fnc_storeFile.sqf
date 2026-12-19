@@ -499,8 +499,24 @@ switch (_op) do {
             ["[ALiVE Data] A War Room backup copy was still being written at the server save and exit, so the whole save is sent again now"] call ALiVE_fnc_dump;
         };
         if !(missionNamespace getVariable ["ALiVE_storeFile_wrDirty", false]) exitWith {};
-        ALiVE_storeFile_wrDirty = false;
-        ALiVE_storeFile_wrDue = nil;
+        // Every name is copied here together, in one frame, and the text is written from these copies. It is written over
+        // seconds on an idle server and minutes on a busy one (248 s was seen), and each name used to be read only
+        // when its turn came: a save in between left the copy with the names before it from one save and the names after
+        // from the next, offered by the War Room as one whole save. isNil runs its code in one go.
+        private _stores = [];
+        private _now = [];
+        private _copyMs = diag_tickTime;
+        isNil {
+            ALiVE_storeFile_wrDirty = false;
+            ALiVE_storeFile_wrDue = nil;
+            _now = systemTimeUTC;
+            {
+                private _value = if (_useMission && {!isNil {missionProfileNamespace getVariable _x}}) then { missionProfileNamespace getVariable _x } else { profileNamespace getVariable _x };
+                // (a plain text value needs no copy, and + would stop on it: only arrays are copied)
+                if (!isNil "_value") then { _stores pushBack [_x, if (_value isEqualType []) then { +_value } else { _value }] };
+            } forEach (keys (missionNamespace getVariable ["ALiVE_storeFile_wrAll", createHashMap]));
+        };
+        _copyMs = (diag_tickTime - _copyMs) * 1000;
         forceUnicode 1;
         // 150,000 characters of text a record: escaped for JSON it can double, and a character can take three bytes,
         // so a record stays under the War Room's 1 MB cap whatever the save holds
@@ -521,7 +537,6 @@ switch (_op) do {
             params ["_s"];
             (_s select [0, 6]) apply { [_x, 2] call CBA_fnc_formatNumber } joinString ""
         };
-        private _now = systemTimeUTC;
         ALiVE_storeFile_wrCount = (missionNamespace getVariable ["ALiVE_storeFile_wrCount", 0]) + 1;
         private _saveId = format ["%1-%2", [_now] call _digits, ALiVE_storeFile_wrCount];
         private _mission = (format ["%1.%2", missionName, worldName]) select [0, 120];
@@ -530,24 +545,18 @@ switch (_op) do {
         private _chars = 0;
         private _sizes = [];
         {
-            private _name = _x;
-            private _value = if (_useMission && {!isNil {missionProfileNamespace getVariable _name}}) then { missionProfileNamespace getVariable _name } else { profileNamespace getVariable _name };
-            if (!isNil "_value") then {
-                // copied in one step, so a module saving while the text is written (a few seconds on a large save,
-                // in the background) cannot change it halfway
-                // (a plain text value needs no copy, and + would stop on it: only arrays are copied)
-                private _text = (if (_value isEqualType []) then { +_value } else { _value }) call _fnc_exactText;
-                // a large save takes a while to write: the War Room mod keeps holding off meanwhile
-                ["busyMore"] call ALiVE_fnc_storeFile;
-                // forceUnicode holds only in the scope it is set in, so it is set again in each: without it count and
-                // select work in bytes, and a cut could split a letter that takes two or three bytes
-                forceUnicode 1;
-                private _len = count _text;
-                _chars = _chars + _len;
-                _sizes pushBack format ["%1 %2", _name, _len toFixed 0];
-                for "_p" from 0 to ((ceil (_len / _chunk) max 1) - 1) do { forceUnicode 1; _chunks pushBack [_name, _text select [_p * _chunk, _chunk]] };
-            };
-        } forEach (keys (missionNamespace getVariable ["ALiVE_storeFile_wrAll", createHashMap]));
+            _x params ["_name", "_value"];
+            private _text = _value call _fnc_exactText;
+            // a large save takes a while to write: the War Room mod keeps holding off meanwhile
+            ["busyMore"] call ALiVE_fnc_storeFile;
+            // forceUnicode holds only in the scope it is set in, so it is set again in each: without it count and
+            // select work in bytes, and a cut could split a letter that takes two or three bytes
+            forceUnicode 1;
+            private _len = count _text;
+            _chars = _chars + _len;
+            _sizes pushBack [_len, _name];
+            for "_p" from 0 to ((ceil (_len / _chunk) max 1) - 1) do { forceUnicode 1; _chunks pushBack [_name, _text select [_p * _chunk, _chunk]] };
+        } forEach _stores;
         if (_chunks isEqualTo []) exitWith {};
         private _parts = count _chunks;
         if (_parts > 200) exitWith {
@@ -575,10 +584,13 @@ switch (_op) do {
             private _reply = "alive_wr" callExtension ["send", ["saves", _json]];
             if ((_reply param [1, -1]) isEqualTo 0) then { _records = _records + 1; _ids pushBack (_reply param [0, ""]) } else { _failed = str _reply };
         } forEach _chunks;
-        ["[ALiVE Data] Backup copy of the save sent to the War Room (save %1): %2 name(s), %3 of %4 part(s) queued, %5 characters, in %6 ms%7. Characters by name: %8. Record ids: %9", _saveId,
+        // the engine cuts an RPT line at about 1,000 letters, so the largest names come first and the ids before them
+        _sizes sort false;
+        ["[ALiVE Data] Backup copy of the save sent to the War Room (save %1): %2 name(s), %3 of %4 part(s) queued, %5 characters, in %6 ms (the save itself copied in %10 ms)%7. Record ids: %9. Characters by name, largest first: %8", _saveId,
             count _sizes, _records, _parts, _chars toFixed 0,
-            round ((diag_tickTime - _t0) * 1000), ["", format ["; the extension turned some down: %1", _failed]] select (_failed != ""), _sizes joinString ", ",
-            if (count _ids > 2) then { format ["%1 to %2", _ids select 0, _ids select (count _ids - 1)] } else { _ids joinString ", " }] call ALiVE_fnc_dump;
+            round ((diag_tickTime - _t0) * 1000), ["", format ["; the extension turned some down: %1", _failed]] select (_failed != ""),
+            (_sizes apply { format ["%1 %2", _x select 1, (_x select 0) toFixed 0] }) joinString ", ",
+            if (count _ids > 2) then { format ["%1 to %2", _ids select 0, _ids select (count _ids - 1)] } else { _ids joinString ", " }, _copyMs toFixed 1] call ALiVE_fnc_dump;
     };
 
     case "delete": {
@@ -702,13 +714,24 @@ switch (_op) do {
             ALiVE_storeFile_wrDue = diag_tickTime + ([90, 5] select ((missionNamespace getVariable ["ALiVE_storeFile_autoFlush", -1]) == diag_frameNo));
             if (isNil "ALiVE_storeFile_wrWaiter" || {scriptDone ALiVE_storeFile_wrWaiter}) then {
                 ALiVE_storeFile_wrWaiter = [] spawn {
-                    waitUntil { sleep 1; isNil "ALiVE_storeFile_wrDue" || {diag_tickTime >= ALiVE_storeFile_wrDue} };
-                    ["busyStart"] call ALiVE_fnc_storeFile;
-                    // marks a copy under way, so a server save and exit knows to take it over ("final")
-                    ALiVE_storeFile_wrRunning = true;
-                    ["warRoomBackup"] call ALiVE_fnc_storeFile;
-                    ALiVE_storeFile_wrRunning = nil;
-                    ["busyEnd"] call ALiVE_fnc_storeFile;
+                    // A save written while a copy was going out gets a copy of its own when that one ends. It was only
+                    // marked as due, with nothing to look at the mark until the save after it, so after a crash the
+                    // newest copy at the War Room could be one save old.
+                    private _more = true;
+                    while { _more } do {
+                        waitUntil { sleep 1; isNil "ALiVE_storeFile_wrDue" || {diag_tickTime >= ALiVE_storeFile_wrDue} };
+                        ["busyStart"] call ALiVE_fnc_storeFile;
+                        // marks a copy under way, so a server save and exit knows to take it over ("final")
+                        ALiVE_storeFile_wrRunning = true;
+                        ["warRoomBackup"] call ALiVE_fnc_storeFile;
+                        ALiVE_storeFile_wrRunning = nil;
+                        ["busyEnd"] call ALiVE_fnc_storeFile;
+                        // asked and given up in one go, so a save written just as this ends starts a new one
+                        isNil {
+                            _more = (missionNamespace getVariable ["ALiVE_storeFile_wrDirty", false]) && {!isNil "ALiVE_storeFile_wrDue"};
+                            if (!_more) then { ALiVE_storeFile_wrWaiter = nil };
+                        };
+                    };
                 };
             };
         };
