@@ -175,6 +175,22 @@ for "_i" from 0 to ((count _config) - 1) do {
     };
 };
 
+// Loose props and static weapons, held still until everything is up: see below the loop
+private _held = [];
+private _build = [false, time];   // let go yet, and when the last piece went up
+private _letGo = {
+    params ["_held", "_build"];
+    if (_build select 0) exitWith {};
+    _build set [0, true];
+    // not one the load has put in its saved place (fnc_setObjectState), nor one stowed in a vehicle, which is off for that
+    {
+        _x params ["_piece"];
+        if (!isNull _piece && {!isNil {_piece getVariable "ALiVE_compositionHeld"}} && {!isObjectHidden _piece} && {isNull (_piece getVariable ["ALiVE_sys_logistics_CONTAINER", objNull])}) then { _piece enableSimulationGlobal true };
+    } forEach _held;
+};
+// if the build stops part way, nothing stays frozen: let go 20 s after the last piece
+[{ params ["", "_build"]; (_build select 0) || {time - (_build select 1) > 20} }, _letGo, [_held, _build]] call CBA_fnc_waitUntilAndExecute;
+
 private _startPos = [0,0,0];
 for "_i" from 0 to ((count _objects) - 1) do {
     private _object = _objects select _i;
@@ -218,6 +234,13 @@ for "_i" from 0 to ((count _objects) - 1) do {
             _newObj setPos _newPos;
             // and it is named after this spot even if it is carried off before Player Logistics first needs the name
             _newObj setVariable ["ALiVE_sys_logistics_STARTPOS", getPosATL _newObj];
+            // a loose prop or a static weapon waits, with its physics off, for the pieces it stands on or beside
+            if (!_isFurniture && {_newObj isKindOf "ThingX" || {_newObj isKindOf "StaticWeapon"}}) then {
+                _newObj enableSimulationGlobal false;
+                _newObj setVariable ["ALiVE_compositionHeld", true];
+                _build set [1, time];
+                _held pushBack [_newObj, getPosWorld _newObj, vectorDir _newObj, vectorUp _newObj];
+            };
         };
     };
 
@@ -308,6 +331,28 @@ for "_i" from 0 to ((count _objects) - 1) do {
 			deleteVehicle _newObj;
 		};
     };
+};
+
+// The pieces go up one at a time, so a static weapon listed before its tower fell to the ground, and a barrel or a water
+// pump touching the piece put up after it was thrown, up to 50 m. They are let go once everything is standing. One that
+// still ends up away from its place, or a weapon on its side, goes back, for the first ten seconds and unless it is in use
+if (_held isNotEqualTo []) then {
+    [_letGo, [_held, _build], 1] call CBA_fnc_waitAndExecute;
+    {
+        [{
+            {
+                _x params ["_piece", "_at", "_dir", "_up"];
+                if (!isNull _piece && {!isNil {_piece getVariable "ALiVE_compositionHeld"}} && {alive _piece} && {!isObjectHidden _piece} && {isNull attachedTo _piece} && {crew _piece isEqualTo []}
+                    && {!((_piece getVariable ["ALiVE_sys_logistics_KEEP", false]) isEqualTo true)}
+                    && {((getPosWorld _piece) distance _at) > 1.5 || {_piece isKindOf "StaticWeapon" && {((vectorUp _piece) vectorDotProduct _up) < 0.7}}}) then {
+                    _piece setVelocity [0, 0, 0];
+                    _piece setVectorDirAndUp [_dir, _up];
+                    _piece setPosWorld _at;
+                };
+            } forEach (_this select 0);
+        }, [_held], _x] call CBA_fnc_waitAndExecute;
+    } forEach [3, 6, 10];
+    [{ { if (!isNull (_x select 0)) then { (_x select 0) setVariable ["ALiVE_compositionHeld", nil] } } forEach (_this select 0) }, [_held], 11] call CBA_fnc_waitAndExecute;
 };
 
 if (isNil QMOD(PCOMPOSITIONS)) then {

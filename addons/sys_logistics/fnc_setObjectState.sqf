@@ -55,6 +55,13 @@ if (_eden isEqualTo true && {(_object getVariable [QGVAR(EDITOR), false]) isEqua
 
 [_logic,"setEH",[_object]] call ALiVE_fnc_logistics;
 
+// A piece of a composition still held still while the rest goes up (fnc_spawnComposition) is the load's from here: its
+// saved place counts, not its place in the composition. Not let go if it is already stowed, which is off for that
+if (!isNil {_object getVariable "ALiVE_compositionHeld"}) then {
+    _object setVariable ["ALiVE_compositionHeld", nil];
+    if (!isObjectHidden _object && {isNull (_object getVariable [QGVAR(CONTAINER), objNull])}) then { _object enableSimulationGlobal true };
+};
+
 _object setposATL ([_state,QGVAR(POSITION)] call ALiVE_fnc_HashGet);
 _object setVectorDirAndUp ([_state,QGVAR(VECDIRANDUP)] call ALiVE_fnc_HashGet);
 
