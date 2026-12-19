@@ -1723,6 +1723,10 @@ switch(_operation) do {
                     };
 
                     private _unit = _group createUnit [_x, _unitPosition, [], 0 , "CAN_COLLIDE"];
+                    // A man made in a group of another side stays on his own class's side until he joins the group again,
+                    // so an INDFOR group with an OPFOR-class crew (the Faction Compiler allows it) was shot at by its own
+                    // faction. Joined here, in the same frame, before anyone can see him and before he leads, has a rank or a seat
+                    if (side _unit != _sideObject) then { [_unit] joinSilent _group };
                     private _leader = false;
                     if (_forEachIndex == 0) then {
                         _leader = true;
