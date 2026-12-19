@@ -238,6 +238,22 @@ switch(_operation) do {
         // (anti-air vehicles, sites and soldiers with anti-air launchers, spawned or not): on KH they were
         // brought down within a kilometre of it, one after another (Jman, 16 Dec). Jets still go. Asked once
         // per faction, since the answer depends on whose aircraft it is. A ferry brings one hull home and is let be.
+        // What kept one on the ground goes back with the refusal, so the kernel can hold requests for that target
+        // while it is there: ["denied", reason, [its position, its class, the aircraft's side, the home whose way is
+        // blocked, or [] when it reaches the target itself]].
+        private _grounded = [];
+        private _fnc_none = { if (_grounded isEqualTo []) then { ["denied", _this] } else { ["denied", _this, _grounded] } };
+        private _fnc_sideOf = { [east, west, resistance, civilian] param [getNumber (configFile >> "CfgFactionClasses" >> _this >> "side"), civilian] };
+        // the same refusal comes round with every request for that target: each is said once in 10 minutes
+        private _fnc_sayNow = {
+            params ["_what", "_who"];
+            private _said = missionNamespace getVariable "ALiVE_ATO_aaSaid";
+            if (isNil "_said") then { _said = createHashMap; ALiVE_ATO_aaSaid = _said };
+            private _k = format ["%1|%2|%3|%4", _what, _who, _type, mapGridPosition _target];
+            if (time - (_said getOrDefault [_k, -1e9]) < 600) exitWith { false };
+            _said set [_k, time];
+            true
+        };
         private _aaHere = createHashMap;
         private _fnc_aaAt = {
             private _f = _this;
@@ -250,7 +266,10 @@ switch(_operation) do {
                 };
                 _aaHere set [_f, _hit];
                 if (_hit isNotEqualTo []) then {
-                    ["ALIVE_fnc_ATOTask - %1 %2 at %3: no helicopter is sent, it is within %4 m of a %5 at %6", _f, _type, mapGridPosition _target, round (_hit select 1), _hit select 2, mapGridPosition (_hit select 0)] call ALiVE_fnc_dump;
+                    _grounded = [_hit select 0, _hit select 2, _f call _fnc_sideOf, []];
+                    if (["reach", _f] call _fnc_sayNow) then {
+                        ["ALIVE_fnc_ATOTask - %1 %2 at %3: no helicopter is sent, it is within %4 m of a %5 at %6", _f, _type, mapGridPosition _target, round (_hit select 1), _hit select 2, mapGridPosition (_hit select 0)] call ALiVE_fnc_dump;
+                    };
                 };
             };
             _hit isNotEqualTo []
@@ -276,12 +295,15 @@ switch(_operation) do {
                         private _r = [_s, _from, _target] call ALiVE_fnc_airWayRound;
                         private _ms = (diag_tickTime - _t0) * 1000;
                         _no = _r isNotEqualTo [] && {(_r select 0) isEqualTo []};
+                        if (_no) then { _grounded = [_r select 2, _r select 4, _s, +_from] };
                         private _what = switch (true) do {
                             case (_r isEqualTo []): { "no known air defence in the way" };
                             case (_no): { format ["no helicopter is sent, there is no way round the %1 at %2: %3", _r select 4, mapGridPosition (_r select 2), _r select 1] };
                             default { format ["a way round the %1 at %2", _r select 4, mapGridPosition (_r select 2)] };
                         };
-                        ["ALIVE_fnc_ATOTask - %1 %2 at %3: route from %4 checked in %5 ms, %6", _f, _type, mapGridPosition _target, mapGridPosition _from, _ms toFixed 1, _what] call ALiVE_fnc_dump;
+                        if (!_no || {["route", _k] call _fnc_sayNow}) then {
+                            ["ALIVE_fnc_ATOTask - %1 %2 at %3: route from %4 checked in %5 ms, %6", _f, _type, mapGridPosition _target, mapGridPosition _from, _ms toFixed 1, _what] call ALiVE_fnc_dump;
+                        };
                     };
                 };
                 _routeHere set [_k, _no];
@@ -359,7 +381,7 @@ switch(_operation) do {
         } forEach (_records select 1);
 
         if (count _candidates == 0) exitWith {
-            _result = ["denied", "no candidate airframe"];
+            _result = "no candidate airframe" call _fnc_none;
         };
 
         // Role is a FILTER, not a preference. A transport helicopter is not a
@@ -432,7 +454,7 @@ switch(_operation) do {
             _noneFits = "no free airframe carrying anti-radar missiles";
         };
         if (count _fit == 0) exitWith {
-            _result = ["denied", _noneFits];
+            _result = _noneFits call _fnc_none;
         };
 
         // Score, then rank. Penalty dominates distance by a margin no real

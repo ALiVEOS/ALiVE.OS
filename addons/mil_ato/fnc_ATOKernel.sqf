@@ -97,6 +97,9 @@ Jman
 #define DEFAULT_FACTION "OPF_F"
 #define DEFAULT_AIRSPACE []
 #define DEFAULT_SIDE "EAST"
+// requests held while enemy air defence keeps helicopters off the target (see _fnc_aaHeld)
+#define AA_HOLD_RADIUS 500
+#define AA_HOLD_FORGET 900
 #define DEFAULT_ATO_TYPES ["CAP","DCA","SEAD","CAS","Strike","Recce","OCA"]
 #define DEFAULT_OP_HEIGHT 750
 // Minutes. Every raiser sends minutes; the pieces compare seconds.
@@ -1778,6 +1781,96 @@ private _fnc_fieldDrain = {
     _moved
 };
 
+// Planes with nowhere to take off from are left out of every plan (see _fnc_cannotTakeOff).
+private _fnc_noTakeoff = {
+    params ["_logic", "_rows", "_records"];
+    private _out = [];
+    {
+        private _rec = [_records, _x, []] call ALIVE_fnc_hashGet;
+        private _cls = if ([_rec] call ALIVE_fnc_isHash) then { [_rec, "class", ""] call ALIVE_fnc_hashGet } else { "" };
+        if (_cls isEqualType "" && {_cls != ""} && {[_logic, _x, _cls, [_rows, _x, []] call ALIVE_fnc_hashGet] call _fnc_cannotTakeOff}) then { _out pushBack _x };
+    } forEach (+(_rows select 1));
+    _out
+};
+
+// A copy of the fleet's picture is marked with the aircraft already spoken for, before a plan is made from it.
+private _fnc_markTaken = {
+    params ["_k", "_rowsProj"];
+    private _pendingCmd = [_k, "pendingCmd", []] call ALIVE_fnc_hashGet;
+    private _pendingSortie = [_k, "pendingSortie", []] call ALIVE_fnc_hashGet;
+    // Aircraft whose last command has not been picked up yet are already
+    // spoken for, from an EARLIER pass.
+    //
+    // This pass and the roster run on their own clocks and, while the fleet
+    // is parked, at the same interval, so two of these with no roster between
+    // them is ordinary scheduling rather than a corner case. The picture this
+    // reads is rebuilt from the rows, and a row does not change until the
+    // roster picks the command up, so the second pass saw the same parked
+    // aircraft and planned a second sortie onto it. The pending entry is
+    // keyed by aircraft, so the second wrote over the first, and the first
+    // sortie then sat assigned for the rest of the mission: never stepped, so
+    // never told its assignment had failed, and for a patrol its airspace
+    // counted as covered, so no replacement was ever raised.
+    {
+        private _pr = [_rowsProj, _x, []] call ALIVE_fnc_hashGet;
+        if ([_pr] call ALIVE_fnc_isHash) then {
+            private _held = [_pendingCmd, _x, ""] call ALIVE_fnc_hashGet;
+            if !(_held isEqualType "") then { _held = "" };
+            [_pr, "state", if (_held isEqualTo "REROUTE") then { "ENROUTE" } else { "ASSIGNED" }] call ALIVE_fnc_hashSet;
+        };
+    } forEach ((_pendingCmd select 1) + (_pendingSortie select 1));
+};
+
+// A ground commander asks for CAS on the same enemy every 90 s. With enemy air defence over the target and no plane
+// free, each of those was taken in, planned twice and turned down again. Once one has been turned down for that, the
+// commander's CAS requests within AA_HOLD_RADIUS of the target are held while the air defence is there: planned once,
+// quietly, and taken in again as soon as an aircraft can fly one or the air defence is gone. With the only helicopter
+// busy the plan never asks about the air defence, so it is asked here. Only CAS is held: the other kinds wait up to
+// 90 s for an aircraft to be ready once taken in, and are asked for far less often. A player's request always goes
+// through. Nothing waits for the answer to a commander's CAS request, so a held one is not answered.
+// A hold is [target, type, requests held, what keeps helicopters away (see "plan" in ATOTask), time of the last request].
+private _fnc_aaHeld = {
+    params ["_logic", "_record"];
+    private _holds = _logic getVariable ["ALiVE_ato_aaHolds", []];
+    if (_holds isEqualTo []) exitWith { false };
+    _holds = _holds select { time - (_x select 4) < AA_HOLD_FORGET };
+    _logic setVariable ["ALiVE_ato_aaHolds", _holds];
+    private _type = [_record, "type", ""] call ALIVE_fnc_hashGet;
+    private _pos = [_record, "targetPos", []] call ALIVE_fnc_hashGet;
+    private _i = _holds findIf { (_x select 1) isEqualTo _type && {((_x select 0) distance2D _pos) < AA_HOLD_RADIUS} };
+    if (_i < 0) exitWith { false };
+    private _hold = _holds select _i;
+    private _k = [_logic] call _fnc_kernel;
+    private _task = [_logic, "task"] call _fnc_piece;
+    if (_k isEqualTo [] || {_task isEqualTo []}) exitWith { false };
+    private _rows = [_k, "rows", []] call ALIVE_fnc_hashGet;
+    ([_logic] call _fnc_projections) params ["_records", "_rowsProj", "_obs"];
+    [_k, _rowsProj] call _fnc_markTaken;
+    private _ask = [_record] call ALIVE_fnc_hashCopy;
+    [_ask, "faction", ""] call ALIVE_fnc_hashSet;
+    private _plan = [_task, "plan", [_ask, _records, _rowsProj, _obs, [_logic, _rows, _records] call _fnc_noTakeoff]] call ALIVE_fnc_ATOTask;
+    private _denied = !(_plan isEqualType []) || {(_plan param [0, ""]) isEqualTo "denied"};
+    private _still = _denied && {_plan isEqualType []} && {count _plan > 2};
+    if (_denied && {!_still}) then {
+        (_hold select 3) params ["", "", "_side", "_from"];
+        _still = if (_from isEqualTo []) then {
+            ([_side, _pos] call ALiVE_fnc_airThreatAt) isNotEqualTo []
+        } else {
+            private _r = [_side, _from, _pos] call ALiVE_fnc_airWayRound;
+            _r isNotEqualTo [] && {(_r select 0) isEqualTo []}
+        };
+    };
+    if (_still) exitWith {
+        _hold set [2, (_hold select 2) + 1];
+        _hold set [4, time];
+        true
+    };
+    _holds deleteAt _i;
+    ["ALiVE ATO %1 - %2 requests near %3 are taken again, %4 held meanwhile: %5", [_logic, "side"] call MAINCLASS, _type, [_hold select 0] call _fnc_grid, _hold select 2,
+        if (!_denied) then { "an aircraft can fly it" } else { format ["the %1 no longer keeps helicopters away", (_hold select 3) select 1] }] call ALiVE_fnc_dump;
+    false
+};
+
 // ---- the planning drain ----------------------------------------------------
 // Every sortie the tasker is waiting to fly is given a plan, and the plan is
 // handed to the roster as a pending command per aircraft. The roster commits
@@ -1800,35 +1893,9 @@ private _fnc_drain = {
 
     ([_logic] call _fnc_projections) params ["_records", "_rowsProj", "_obs"];
 
-    // Aircraft whose last command has not been picked up yet are already
-    // spoken for, from an EARLIER pass.
-    //
-    // This pass and the roster run on their own clocks and, while the fleet
-    // is parked, at the same interval, so two of these with no roster between
-    // them is ordinary scheduling rather than a corner case. The picture this
-    // reads is rebuilt from the rows, and a row does not change until the
-    // roster picks the command up, so the second pass saw the same parked
-    // aircraft and planned a second sortie onto it. The pending entry is
-    // keyed by aircraft, so the second wrote over the first, and the first
-    // sortie then sat assigned for the rest of the mission: never stepped, so
-    // never told its assignment had failed, and for a patrol its airspace
-    // counted as covered, so no replacement was ever raised.
-    {
-        private _pr = [_rowsProj, _x, []] call ALIVE_fnc_hashGet;
-        if ([_pr] call ALIVE_fnc_isHash) then {
-            private _held = [_pendingCmd, _x, ""] call ALIVE_fnc_hashGet;
-            if !(_held isEqualType "") then { _held = "" };
-            [_pr, "state", if (_held isEqualTo "REROUTE") then { "ENROUTE" } else { "ASSIGNED" }] call ALIVE_fnc_hashSet;
-        };
-    } forEach ((_pendingCmd select 1) + (_pendingSortie select 1));
+    [_k, _rowsProj] call _fnc_markTaken;
 
-    // Planes with nowhere to take off from are left out of every plan this pass (see _fnc_cannotTakeOff).
-    private _noTakeoff = [];
-    {
-        private _rec = [_records, _x, []] call ALIVE_fnc_hashGet;
-        private _cls = if ([_rec] call ALIVE_fnc_isHash) then { [_rec, "class", ""] call ALIVE_fnc_hashGet } else { "" };
-        if (_cls isEqualType "" && {_cls != ""} && {[_logic, _x, _cls, [_rows, _x, []] call ALIVE_fnc_hashGet] call _fnc_cannotTakeOff}) then { _noTakeoff pushBack _x };
-    } forEach (+(_rows select 1));
+    private _noTakeoff = [_logic, _rows, _records] call _fnc_noTakeoff;
 
     private _planned = 0;
 
@@ -1893,6 +1960,17 @@ private _fnc_drain = {
                     [_task, "deny", [_sid, _reason, _now]] call ALIVE_fnc_ATOTask;
                     // in the server log too, naming the side: a refusal of the module's own patrols was nowhere to be seen
                     ["ALiVE ATO %1 - %2 request %3 denied: %4", [_logic, "side"] call MAINCLASS, _type, _sid, _reason] call ALiVE_fnc_dump;
+                    // turned down over enemy air defence: the commander's next requests there are held (see _fnc_aaHeld)
+                    private _aa = _plan param [2, []];
+                    if (_aa isNotEqualTo [] && {_type isEqualTo "CAS"} && {!(_kind in ["player", "ATO"])}) then {
+                        private _holds = _logic getVariable ["ALiVE_ato_aaHolds", []];
+                        if ((_holds findIf { (_x select 1) isEqualTo _type && {((_x select 0) distance2D _targetPos) < AA_HOLD_RADIUS} }) < 0) then {
+                            _holds pushBack [+_targetPos, _type, 0, _aa, time];
+                            _logic setVariable ["ALiVE_ato_aaHolds", _holds];
+                            ["ALiVE ATO %1 - %2 requests near %3 are held while the %4 at %5 keeps helicopters away and no plane is free", [_logic, "side"] call MAINCLASS, _type,
+                                [_targetPos] call _fnc_grid, _aa select 1, mapGridPosition (_aa select 0)] call ALiVE_fnc_dump;
+                        };
+                    };
                     // The module's own requests are not read out on the
                     // radio; a patrol that could not go up is not news.
                     if !(_kind isEqualTo "ATO") then {
@@ -3231,6 +3309,9 @@ switch(_operation) do {
             ["requester", _requester],
             ["receivedAt", time]
         ]] call ALIVE_fnc_hashCreate;
+
+        // enemy air defence still over the target and no plane free: not taken in again, and nothing said
+        if (!_byPlayer && {_type isEqualTo "CAS"} && {[_logic, _record] call _fnc_aaHeld}) exitWith {};
 
         private _r = [_task, "submit", _record] call ALIVE_fnc_ATOTask;
         if (_r isEqualType "") then {
