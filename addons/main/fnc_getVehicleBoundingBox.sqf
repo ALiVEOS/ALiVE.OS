@@ -59,15 +59,22 @@ if !(isClass (configFile >> "CfgVehicles" >> _vehicleClass)) exitWith {
 
 // Off-map spawn at high altitude (5000 m) to avoid colliding with anything
 // at ground level. CAN_COLLIDE so the engine fully resolves the model bbox.
-private _temp = createVehicle [_vehicleClass, [0, 0, 5000], [], 0, "CAN_COLLIDE"];
-if (isNull _temp) exitWith {
+// Made, measured and deleted in one uninterrupted step: called from the scheduler on a busy server, a pause
+// in between left the vehicle falling towards the map corner.
+private _temp = objNull;
+private _bbox = [];
+isNil {
+    _temp = createVehicle [_vehicleClass, [0, 0, 5000], [], 0, "CAN_COLLIDE"];
+    if (!isNull _temp) then {
+        _bbox = boundingBoxReal _temp;
+        deleteVehicle _temp;
+    };
+};
+if (_bbox isEqualTo []) exitWith {
     private _fallback = [4, 2, 2];
     ALiVE_vehicleBBoxCache set [_classLower, _fallback];
     _fallback
 };
-
-private _bbox = boundingBoxReal _temp;
-deleteVehicle _temp;
 
 // boundingBoxReal returns [[minX, minY, minZ], [maxX, maxY, maxZ]].
 // Convention in Arma: X = lateral (width), Y = forward/aft (length),

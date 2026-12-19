@@ -346,7 +346,12 @@ switch(_operation) do {
                 _direction = _spawnResult select 1;
             };
 
-            private _unit = createVehicle [_agentClass, [0,0,500 + random 500], [], 0, "NONE"];
+            // Made, protected and moved in one uninterrupted step. This runs in the scheduler, and on a
+            // busy server it could be paused between these lines: the car fell from the sky onto the map
+            // corner and blew up, or was moved to its parking place as a wreck.
+            private _unit = objNull;
+            isNil {
+            _unit = createVehicle [_agentClass, [0,0,500 + random 500], [], 0, "NONE"];
             // Suppress damage IMMEDIATELY after creation - the civilian
             // vehicle path between createVehicle and the original
             // allowDamage call (~80 lines later) was long enough for a
@@ -359,6 +364,7 @@ switch(_operation) do {
             _unit setVelocity [0,0,0];
 
             [_unit,+_position] call ALiVE_fnc_setPosAGLS;
+            };
 
             // #850 diagnostic. Mirrors the sys_profile path - tag with spawn
             // time/pos and attach Killed/HandleDamage handlers so the RPT can
@@ -501,15 +507,17 @@ switch(_operation) do {
                 unassignVehicle _civDriver;
             };
 
-            private _position = getPosATL _unit;
-            _position set [2, (_position select 2) + 1];
-
-            // update profile before despawn
-            [_logic,"position", _position] call ALIVE_fnc_hashSet;
+            // update profile before despawn. A car something else has already deleted reads as standing at
+            // [0,0,0], and was parked at the map corner from then on: keep what is stored for it instead
+            if (!isNull _unit) then {
+                private _position = getPosATL _unit;
+                _position set [2, (_position select 2) + 1];
+                [_logic,"position", _position] call ALIVE_fnc_hashSet;
+                [_logic,"direction", getDir _unit] call ALIVE_fnc_hashSet;
+                [_logic,"damage", _unit call ALIVE_fnc_vehicleGetDamage] call ALIVE_fnc_hashSet;
+                [_logic,"fuel", fuel _unit] call ALIVE_fnc_hashSet;
+            };
             [_logic,"unit",objNull] call ALIVE_fnc_hashSet;
-            [_logic,"direction", getDir _unit] call ALIVE_fnc_hashSet;
-            [_logic,"damage", _unit call ALIVE_fnc_vehicleGetDamage] call ALIVE_fnc_hashSet;
-            [_logic,"fuel", fuel _unit] call ALIVE_fnc_hashSet;
 
             // delete
             deleteVehicle _unit;
