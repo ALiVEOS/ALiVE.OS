@@ -1766,13 +1766,7 @@ switch(_operation) do {
             };
 
             // Action: restore AI
-            switch (getNumber(configFile >> "Cfgvehicles" >> _units select 0 >> "side")) do {
-                case 0 : {_side = EAST};
-                case 1 : {_side = WEST};
-                case 2 : {_side = RESISTANCE};
-                case 3 : {_side = CIVILIAN};
-                default {_side = EAST};
-            };
+            _side = [_logic, "houseSide", [_faction, _units select 0]] call ALiVE_fnc_CQB;
 
             //["CQB spawning %1 AI",count _units] call ALiVE_fnc_DumpH;
             //_grp = [getPosATL _house,_side, _units] call BIS_fnc_spawnGroup;
@@ -1783,7 +1777,8 @@ switch(_operation) do {
             _grp setVariable ["house", _house];
             _house setVariable ["group", _grp];
 
-            {if !(isnil "_x") then {_unit = _grp createUnit [_x, getPosATL _house, [], 0 , "NONE"]}} foreach _units;
+            // a man of another side's class keeps his class's side until he joins the group again
+            {if !(isnil "_x") then {_unit = _grp createUnit [_x, getPosATL _house, [], 0 , "NONE"]; if (side _unit != _side) then { [_unit] joinSilent _grp }}} foreach _units;
             ["guard", [_grp]] call ALiVE_fnc_modConflicts;
 
             if (count units _grp == 0) exitWith {
@@ -1915,6 +1910,21 @@ switch(_operation) do {
                 _x setVariable ["acex_headless_blacklist", true, true];
             } forEach units _args;
             _args setVariable ["acex_headless_blacklist", true, true];
+        };
+    };
+
+    // The side a house group is made on: [faction it was picked from, first man's class]. Read from the first man's class
+    // alone, a faction with men of two sides (OPTRE's insurrectionists) had some houses on the wrong one.
+    case "houseSide": {
+        _args params [["_faction", "", [""]], ["_class", "", [""]]];
+        // a compiled faction is on the side of its template groups, whatever the config says of its name
+        private _compiled = if (!isNil "ALiVE_fnc_factionCompilerGetFactionData" && {[_faction] call ALiVE_fnc_factionCompilerIsCompiledFaction}) then {
+            [[_faction] call ALiVE_fnc_factionCompilerGetFactionData, "side", ""] call ALiVE_fnc_hashGet
+        } else { "" };
+        _args = switch (true) do {
+            case (_compiled != ""): { [_compiled] call ALiVE_fnc_sideTextToObject };
+            case (isClass (_faction call ALiVE_fnc_configGetFactionClass)): { _faction call ALiVE_fnc_factionSide };
+            default { [east, west, resistance, civilian] param [getNumber (configFile >> "CfgVehicles" >> _class >> "side"), east] };
         };
     };
 

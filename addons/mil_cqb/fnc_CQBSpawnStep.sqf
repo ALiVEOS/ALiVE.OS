@@ -481,13 +481,7 @@ switch (_phase) do {
 
     case "group": {
         private _units = _context get "unitClasses";
-        private _side = switch (getNumber (configFile >> "CfgVehicles" >> (_units select 0) >> "side")) do {
-            case 0: {EAST};
-            case 1: {WEST};
-            case 2: {RESISTANCE};
-            case 3: {CIVILIAN};
-            default {EAST};
-        };
+        private _side = [_logic, "houseSide", [_context getOrDefault ["faction", ""], _units select 0]] call ALiVE_fnc_CQB;
         private _group = createGroup _side;
         _group setVariable ["house", _house];
         _group setVariable ["ALIVE_profileIgnore", true];
@@ -523,6 +517,8 @@ switch (_phase) do {
                     PROFILE_SCOPE_END(CREATEUNIT)
 
                     if (!isNull _unit) then {
+                        // a man of another side's class keeps his class's side until he joins the group again
+                        if (side _unit != side _group) then { [_unit] joinSilent _group };
                         private _positions = _context get "usablePositions";
                         private _unitPosition = _positions select ((count units _group) % count _positions);
                         PROFILE_SCOPE(SETPOS,"SetPosATL")
