@@ -521,6 +521,24 @@ private _fnc_clearWreck = {
     private _reach = ([_class] call _fnc_span) + 6;
     private _swept = 0;
     { if (!alive _x) then { deleteVehicle _x; _swept = _swept + 1 } } forEach (nearestObjects [_pos, ["Air"], _reach]);
+    // An RHS A-10 that is deleted can leave its empty ejection seat behind. An empty seat counts as alive, so on a stand
+    // it kept the next aircraft off it for good. Only a seat or canopy that one of this module's own aircraft left behind (the list
+    // is kept by "shield" in fnc_ATOEffect), with nobody in it: the same thing put there by a player or the mission is
+    // not on the list and stays.
+    {
+        _x params [["_o", objNull, [objNull]], ["_from", [], [[]]]];
+        if (!isNull _o && {count _from > 1} && {(_o distance2D _from) < 30} && {(_o distance2D _pos) <= _reach}
+            && {(_o getVariable ["ALiVE_mil_ato_tail", ""]) isEqualTo ""}
+            && {(((crew _o) + (attachedObjects _o)) findIf { _x isKindOf "CAManBase" && {alive _x} }) < 0}) then {
+            private _type = typeOf _o;
+            private _low = toLower _type;
+            if (_o isKindOf "Ejection_Seat_Base_F" || {_o isKindOf "Plane_Canopy_Base_F"} || {"seat" in _low} || {"canopy" in _low}) then {
+                ["ALIVE_fnc_ATOPlace - %1 left on the stand at %2 by an aircraft of this module, deleted", _type, mapGridPosition _pos] call ALiVE_fnc_dump;
+                deleteVehicle _o;
+                _swept = _swept + 1;
+            };
+        };
+    } forEach +(missionNamespace getVariable ["ALiVE_mil_ato_leftovers", []]);
     _swept > 0
 };
 
