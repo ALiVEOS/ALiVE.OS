@@ -88,6 +88,9 @@ ARJay & Jman
 #define STALL_MOVE 25
 #define STALL_TIME 180
 #define VEHICLE_LEAD_DIST 50
+// a truck lets its men out once it's down to this speed (km/h), or after this many seconds of trying to stop
+#define DISMOUNT_SPEED 5
+#define DISMOUNT_STOP_WAIT 25
 // Slingload safe-drop constants
 #define SLINGLOAD_DROP_HEIGHT  3    // metres AGL at which slung load is released (safe fall distance)
 #define SLINGLOAD_DROP_TIMEOUT 180  // seconds to wait for heli to descend before forcing release
@@ -249,6 +252,32 @@ private _fnc_spawnHook = {
             [_x, "onEachSpawnOnce", _once] call ALIVE_fnc_hashSet;
         };
     } forEach _new;
+};
+
+// Holds a moving truck so its men can get out: men put out of one at 30 to 50 km/h are knocked down, and about half of
+// them never get up again. [truck] -> true while it's still rolling and worth waiting for. Asked again at each look at
+// the delivery; after DISMOUNT_STOP_WAIT seconds the men get out whatever it's doing, and the truck is let go by itself
+// if nothing else has done so.
+private _fnc_stopForDismount = {
+    params ["_veh"];
+    if (isNull _veh || {!alive _veh} || {isNull driver _veh} || {!(_veh isKindOf "LandVehicle")}) exitWith { false };
+    private _since = _veh getVariable ["alive_ml_stopSince", -1];
+    if (_since < 0) then {
+        if (abs speed _veh <= DISMOUNT_SPEED) exitWith { false };
+        _veh setVariable ["alive_ml_stopSince", time];
+        [_veh, 0] remoteExecCall ["forceSpeed", _veh];
+        _veh spawn {
+            private _t = time + DISMOUNT_STOP_WAIT + 30;
+            waitUntil { sleep 1; isNull _this || {time > _t} || {(_this getVariable ["alive_ml_stopSince", -1]) < 0} };
+            if (!isNull _this) then {
+                _this setVariable ["alive_ml_stopSince", -1];
+                [_this, -1] remoteExecCall ["forceSpeed", _this];
+            };
+        };
+        true
+    } else {
+        abs speed _veh > DISMOUNT_SPEED && {time - _since < DISMOUNT_STOP_WAIT}
+    };
 };
 
 // Convoy air escort (Convoy Air Escort Chance, off by default): a ground convoy may get an armed helicopter of
@@ -13371,6 +13400,10 @@ switch(_operation) do {
                 private _dismountDone = _eventStateData param [1, false];
                 if (isNil "_dismountDone" || typeName _dismountDone != "BOOL") then { _dismountDone = false; };
 
+                // the crews of trucks coming to a halt for this: not arrived until their men are out (below), or the last truck in
+                // moved the delivery on while it was stopping, and its men stayed aboard
+                private _stopping = [];
+
                 // A truck stuck far out (a jam at a gap, #1147) lets its men out to walk on: under STALL_MOVE metres
                 // in STALL_TIME seconds, out of combat. Looked at even after the first dismount, as the trucks behind
                 // can be jammed too.
@@ -13437,6 +13470,10 @@ switch(_operation) do {
                         };
                         if (count _inCargo == 0) then { continue };
 
+                        // it comes to a halt first, and its men get out at the next look
+                        private _truckObj = _vehProfile select 2 select 10;
+                        if ([_truckObj] call _fnc_stopForDismount) then { _stopping append (_vehProfile select 2 select 8); continue };
+
                         if (_stalled) then {
                             ["ML - transportTravel: %1 (%2) has moved under %3 m in %4 s, %5 m from the destination, so its troops get out and go on foot. Event: %6",
                                 _vehProfID, _vehClass, STALL_MOVE, STALL_TIME, round _distToDest, _eventID] call ALiVE_fnc_dump;
@@ -13477,6 +13514,8 @@ switch(_operation) do {
                             };
 
                         } forEach _inCargo;
+                        // and it's free to drive on
+                        if (!isNull _truckObj) then { _truckObj setVariable ["alive_ml_stopSince", -1] };
 
                         // Give vehicle a waypoint VEHICLE_LEAD_DIST ahead toward objective,
                         // then continue to destination to act as overwatch
@@ -13599,7 +13638,7 @@ switch(_operation) do {
                     _profile = [ALIVE_profileHandler, "getProfile", _x] call ALIVE_fnc_profileHandler;
                     if!(isNil "_profile") then {
 
-                        _completed = ([_profile, "alive_ml_dismounted", false] call ALIVE_fnc_hashGet) || {[_logic,"checkWaypointCompleted",_profile] call MAINCLASS};
+                        _completed = !(_x in _stopping) && {([_profile, "alive_ml_dismounted", false] call ALIVE_fnc_hashGet) || {[_logic,"checkWaypointCompleted",_profile] call MAINCLASS}};
 
                         if!(_completed) then {
                             _waypointsNotCompleted = _waypointsNotCompleted + 1;
@@ -13790,7 +13829,7 @@ switch(_operation) do {
                     _eventStateData set [0, _waitIterations];
                     [_event, "stateData", _eventStateData] call ALIVE_fnc_hashSet;
 
-                    if(_waitIterations > _waitTotalIterations) then {
+                    if(_waitIterations > _waitTotalIterations && {_stopping isEqualTo []}) then {
 
                         _eventStateData set [0, 0];
                         [_event, "stateData", _eventStateData] call ALIVE_fnc_hashSet;
