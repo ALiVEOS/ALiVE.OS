@@ -1209,6 +1209,39 @@ private _fnc_transition = {
         };
     };
 
+    // A strike on a building is on its way: players on the side may mark it (fnc_taskLaze). Lost in the rewrite of this
+    // module, which kept everything but this call. The strike stays on the list below until its last aircraft has turned
+    // for home or is lost, which is how the task knows to end.
+    if (_type isEqualTo "Strike") then {
+        private _sid = [_sortieOf, _tail, ""] call ALIVE_fnc_hashGet;
+        if (isNil "ALiVE_ATO_strikesOut") then { ALiVE_ATO_strikesOut = createHashMap };
+        if (_to isEqualTo "ENROUTE" && {!(_sid isEqualTo "")} && {!(_sid in ALiVE_ATO_strikesOut)}) then {
+            private _aims = if (count _tuple > 5 && {(_tuple select 5) isEqualType []}) then { [_tuple select 5] call _fnc_objectsOf } else { [] };
+            if (_aims isNotEqualTo [] && {(_aims select 0) isKindOf "House"}) then {
+                ALiVE_ATO_strikesOut set [_sid, []];
+                private _offered = if (missionNamespace getVariable ["ALiVE_c2istar_autoPlayerTasks", true]) then {
+                    [_logic, "requestPlayerTask", ["Laze", [_aims select 0], [_aims, 1080, _sid]]] call MAINCLASS
+                } else { ["denied", "Automatic Player Tasks is off"] };
+                // asked for a mark: the aircraft waits for it when it gets there (revealTargets below)
+                if ((_offered param [0, "denied"]) isNotEqualTo "denied") then {
+                    if (isNil "ALiVE_ATO_strikesAsked") then { ALiVE_ATO_strikesAsked = createHashMap };
+                    ALiVE_ATO_strikesAsked set [_sid, true];
+                };
+                if ([_logic] call _fnc_debugOn) then { ["ALIVE_fnc_ATOKernel - laser mark task for strike %1: %2", _sid, _offered] call ALiVE_fnc_dump };
+            };
+        };
+        if (_sid in ALiVE_ATO_strikesOut) then {
+            private _flying = ALiVE_ATO_strikesOut get _sid;
+            if (_to in ["ENROUTE", "ON_STATION"]) then { _flying pushBackUnique _tail } else {
+                _flying = _flying - [_tail];
+                if (_flying isEqualTo []) then {
+                    ALiVE_ATO_strikesOut deleteAt _sid;
+                    if (!isNil "ALiVE_ATO_strikesAsked") then { ALiVE_ATO_strikesAsked deleteAt _sid };
+                } else { ALiVE_ATO_strikesOut set [_sid, _flying] };
+            };
+        };
+    };
+
     switch (_to) do {
         case "PARKED": {
             // ---- the stand ----------------------------------------------
@@ -1586,7 +1619,14 @@ private _fnc_routeEffects = {
                         case (_name isEqualTo "playerLock"): { [[_logic, "playersCanUseAircraft"] call MAINCLASS] };
                         case (_name isEqualTo "revealTargets"): {
                             private _targets = if (count _tuple > 5 && {(_tuple select 5) isEqualType []}) then { _tuple select 5 } else { [] };
-                            [[_targets] call _fnc_objectsOf]
+                            // Players were asked to mark the building: up to 3 minutes for that, less on a short
+                            // operation. An aircraft that has dropped nothing is sent home after 60% of the time
+                            // it was given, 2 minutes at least, and the attack needs the last 3 of those.
+                            private _wait = 0;
+                            if (count _tuple > 4 && {(_tuple select 4) in (missionNamespace getVariable ["ALiVE_ATO_strikesAsked", createHashMap])}) then {
+                                _wait = (180 min ((((_tuple select 2) * 0.6) max 120) - 180)) max 0;
+                            };
+                            [[_targets] call _fnc_objectsOf, _wait]
                         };
                         case (_name isEqualTo "shield"): { [_tail] };
                         default { [] };

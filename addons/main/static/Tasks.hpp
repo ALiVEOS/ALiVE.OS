@@ -546,9 +546,10 @@
 
 	_taskData = [] call ALIVE_fnc_hashCreate;
 	[_taskData,"title","Designate the Strike Target"] call ALIVE_fnc_hashSet;
-	[_taskData,"description","An air strike is inbound on the marked enemy position near %2. Get eyes on, mark the target with your laser designator and hold it on the target until the strike hits."] call ALIVE_fnc_hashSet;
+	[_taskData,"description","An air strike is inbound on the marked enemy position near %2. Get eyes on the target, put a laser on it and hold it there until the bomb is dropped. The aircraft waits up to 3 minutes for your mark, then bombs on its own."] call ALIVE_fnc_hashSet;
 	[_taskData,"chat_start",[["HQ","Air strike inbound near %2. Get your laser on the marked target and hold it steady. Over!"],["PLAYERS","Copy, moving to designate the target now, Out"]]] call ALIVE_fnc_hashSet;
-	[_taskData,"chat_laze",[["HQ","Good lase, we see your mark. Aircraft beginning the attack run. Over!"]]] call ALIVE_fnc_hashSet;
+	[_taskData,"chat_laze",[["HQ","Good lase, the aircraft has your mark. Hold it there until the bomb is dropped. Over!"]]] call ALIVE_fnc_hashSet;
+	[_taskData,"chat_wrong",[["HQ","That building isn't the target, the aircraft won't bomb it. Check your map and mark the one shown there. Over!"]]] call ALIVE_fnc_hashSet;
 	[_taskData,"chat_success",[["PLAYERS","Direct hit, target is down, Over"],["HQ","Good effect on target. Standby for further taskings, Out!"]]] call ALIVE_fnc_hashSet;
 	[_taskData,"chat_failed",[["HQ","The strike window has closed and the aircraft are returning to base. Stand down, Out!"]]] call ALIVE_fnc_hashSet;
 	[_taskData,"reward",["forcePool",30]] call ALIVE_fnc_hashSet;

@@ -338,6 +338,54 @@ switch(_operation) do {
         _result = _ok;
     };
 
+    // The lasers players of a side, or of one allied to it, are holding: from a hand-held designator, the vehicle the
+    // player is in or the drone they are flying. A laser attached to something is a script's and never counts.
+    case "playerLasers": {
+        _args params [["_side", sideUnknown, [sideUnknown]]];
+        _result = [];
+        {
+            private _s = side group _x;
+            if (alive _x && {_s in [west, east, independent]} && {(_side getFriend _s) >= 0.6}) then {
+                { if (!isNull _x && {isNull attachedTo _x}) then { _result pushBackUnique _x } } forEach [laserTarget _x, laserTarget vehicle _x, laserTarget getConnectedUAV _x];
+            };
+        } forEach (allPlayers - entities "HeadlessClient_F");
+    };
+
+    case "holdFire": {
+        // [group, true] lets nothing off the rails, [group, false] gives the crew back what it was allowed before.
+        // A crew left to itself bombs any laser of its own side that it comes across, a player's on the wrong building too.
+        _args params ["_g", "_hold"];
+        if (!isNull _g) then {
+            private _was = _g getVariable ["ALiVE_mil_ato_heldFire", ""];
+            if (_hold) then {
+                if (_was isEqualTo "") then {
+                    _g setVariable ["ALiVE_mil_ato_heldFire", combatMode _g, false];
+                    _g setCombatMode "BLUE";
+                };
+            } else {
+                if (_was isNotEqualTo "") then {
+                    _g setVariable ["ALiVE_mil_ato_heldFire", nil, false];
+                    _g setCombatMode _was;
+                };
+            };
+        };
+    };
+
+    // The one of those on a building: [building, side of the jet]. Anywhere on it or within 50 m of its walls.
+    // objNull when there is none.
+    case "playerMark": {
+        _args params [["_building", objNull, [objNull]], ["_side", sideUnknown, [sideUnknown]]];
+        _result = objNull;
+        if (isNull _building) exitWith {};
+        (boundingBoxReal _building) params ["_low", "_top"];
+        {
+            private _at = _building worldToModel (ASLToAGL getPosASL _x);
+            private _dx = (((_low select 0) - (_at select 0)) max ((_at select 0) - (_top select 0))) max 0;
+            private _dy = (((_low select 1) - (_at select 1)) max ((_at select 1) - (_top select 1))) max 0;
+            if (sqrt (_dx * _dx + _dy * _dy) <= 50) exitWith { _result = _x };
+        } forEach ([nil, "playerLasers", [_side]] call ALIVE_fnc_ATOEffect);
+    };
+
     case "vocabulary": {
         _result = ["spawnAtHome","airborneStart","mintCrew","mintDroneCrew","seatCrew","recrewInPlace",
                    "standDownCrew","takeOwnership","engineOn","engineOff","issueOrders","clearOrders",
@@ -478,6 +526,9 @@ switch(_operation) do {
         //   - with no troops or crewed vehicle of its own or an allied side, and no player whose side isn't hostile, within
         //     ALiVE_ATO_laserSafeDistance (150 m) of it. How often that held it back is logged. If they walk
         //     in, the spot goes, unless a bomb is already falling on it.
+        // A player's own laser on a building (playerMark) says which of its buildings to bomb, not where on it: the spot
+        // stays in the middle. A bomb sent to the mark itself hit near the wall and left the building standing more
+        // often than not.
         // An enemy aircraft that takes the spot as its own target is told to drop it: one let a laser bomb go over its
         // own side's tanks. (ignoreTarget made no difference: it still took the spot.)
         private _fnc_ordnance = {
@@ -521,6 +572,7 @@ switch(_operation) do {
                     // let go just as the spot was taken away: it falls up to 300 m off without one, so the spot goes
                     // back where it was until the bomb is down
                     (_o getVariable ["ALiVE_mil_ato_spot", []]) params [["_spot", objNull], ["_on", objNull], ["_class", ""], ["_high", 0], ["_state", []]];
+                    if (!isNull _spot && {_on isKindOf "House"}) then { _round setMissileTarget _spot };
                     if (isNull _spot && {!isNull _on}) then {
                         _spot = _class createVehicle (getPosATL _on);
                         _spot attachTo [_on, [0, 0, _high]];
@@ -533,8 +585,36 @@ switch(_operation) do {
             }];
             [{
                 params ["_a", "_handle"];
-                _a params ["_o", "_g", "_spot", "_on", "_fnc_ordnance", "_fired", "_refused", "_lased"];
+                _a params ["_o", "_g", "_spot", "_on", "_fnc_ordnance", "_fired", "_refused", "_lased", "_nextAt"];
                 private _side = side _g;
+                // four times a second: a building it was sent for that a player marks goes first
+                if (!isNull _spot && {alive _o} && {_on isKindOf "House"}) then {
+                    private _bomb = _o getVariable ["ALiVE_mil_ato_falling", objNull];
+                    private _falling = !isNull _bomb;
+                    // a bomb let go at another laser close by (another aircraft's, or a player's on the wrong building)
+                    if (_falling && {missileTarget _bomb != _spot}) then { _bomb setMissileTarget _spot };
+                    private _laser = [nil, "playerMark", [_on, _side]] call ALIVE_fnc_ATOEffect;
+                    if (isNull _laser && {!_falling} && {!isNull _g}) then {
+                        // on another building it was sent for
+                        private _i = (_g getVariable ["ALiVE_mil_ato_revealed", []]) findIf {
+                            !isNull _x && {_x != _on} && {alive _x} && {_x isKindOf "House"} && {
+                                _laser = [nil, "playerMark", [_x, _side]] call ALIVE_fnc_ATOEffect;
+                                !isNull _laser
+                            }
+                        };
+                        if (_i >= 0) then {
+                            _on = (_g getVariable "ALiVE_mil_ato_revealed") select _i;
+                            _a set [3, _on];
+                            (_o getVariable ["ALiVE_mil_ato_spot", []]) set [1, _on];
+                            _spot attachTo [_on, [0, 0, 1]];
+                        };
+                    };
+                    // the crew takes the player's laser for a target of its own when it gets close: back to the spot
+                    private _at = assignedTarget driver _o;
+                    if (_at != _spot && {_at isKindOf "LaserTargetBase"} && {!isNull _g}) then { (units _g) doTarget _spot };
+                };
+                if (time < _nextAt) exitWith {};
+                _a set [8, time + 2];
                 if (!isNull _spot) then {
                     {
                         private _crew = group driver _x;
@@ -556,7 +636,12 @@ switch(_operation) do {
                 };
                 if (_held isEqualTo [] || {!([_o, "bomb"] call _fnc_ordnance)}) exitWith {
                     deleteVehicle _spot;
-                    if (!isNull _g) then { _g setVariable ["ALiVE_mil_ato_lasing", nil, false] };
+                    if (!isNull _g) then {
+                        _g setVariable ["ALiVE_mil_ato_lasing", nil, false];
+                        // its buildings are down and it hasn't been sent home yet: nothing more until then
+                        private _was = _g getVariable ["ALiVE_mil_ato_revealed", []];
+                        if (alive _o && {_lased > 0} && {_held isEqualTo []} && {_was isNotEqualTo []} && {(_was findIf { !isNull _x && {!(_x isKindOf "House")} }) < 0}) then { [nil, "holdFire", [_g, true]] call ALIVE_fnc_ATOEffect; };
+                    };
                     if (!isNull _o) then { _o removeEventHandler ["Fired", _fired]; _o setVariable ["ALiVE_mil_ato_spot", nil] };
                     if (_refused + _lased > 0) then {
                         ["ALIVE_fnc_ATOEffect - laser bombs, %1: %2 targets marked, held back for %3 s by friendly troops or players near the targets", if (isNull _o) then { "aircraft gone" } else { typeOf _o }, _lased, _refused * 2] call ALiVE_fnc_dump;
@@ -617,7 +702,7 @@ switch(_operation) do {
                 (units _g) doTarget _spot;
                 _a set [2, _spot];
                 _a set [3, _on];
-            }, 2, [_o, _g, objNull, objNull, _fnc_ordnance, _fired, 0, 0]] call CBA_fnc_addPerFrameHandler;
+            }, 0.25, [_o, _g, objNull, objNull, _fnc_ordnance, _fired, 0, 0, 0]] call CBA_fnc_addPerFrameHandler;
         };
 
         // A jet on a strike or close air support lets a laser bomb go only at what it was sent for, so from take-off until it
@@ -702,6 +787,81 @@ switch(_operation) do {
             }], false];
         };
 
+        // A strike on a building that players were asked to mark: the aircraft is not shown its targets until one of them
+        // is marked, so it circles without attacking. Only while a player of its own side is within 2 km of a target,
+        // since nobody further off can mark it. The wait ends, and it attacks, as soon as there is a mark, after _limit
+        // seconds, when nobody is near any more, or when the aircraft is shot at or runs low on fuel. A mark that goes
+        // off for 8 s before anything was dropped starts the rest of the wait again. Orders home end it without an attack.
+        private _fnc_waitForMark = {
+            params ["_o", "_g", "_targets", "_limit", "_fnc_lase"];
+            private _token = str [time, random 1];
+            _g setVariable ["ALiVE_mil_ato_waiting", _token, false];
+            [nil, "holdFire", [_g, true]] call ALIVE_fnc_ATOEffect;
+            _o setVariable ["ALiVE_mil_ato_shotAt", nil, false];
+            _o setVariable ["ALiVE_mil_ato_dropped", nil, false];
+            private _ehs = [
+                ["Hit", _o addEventHandler ["Hit", { (_this select 0) setVariable ["ALiVE_mil_ato_shotAt", true, false] }]],
+                ["IncomingMissile", _o addEventHandler ["IncomingMissile", { (_this select 0) setVariable ["ALiVE_mil_ato_shotAt", true, false] }]],
+                ["Fired", _o addEventHandler ["Fired", {
+                    params ["_o", "", "", "", "_ammo", "", "_round"];
+                    // a bomb that was put back (_fnc_guardBombs) wasn't dropped
+                    if ((_o getVariable ["ALiVE_mil_ato_blocked", objNull]) isEqualTo _round) exitWith {};
+                    if ((["BombCore", "MissileCore", "RocketCore"] findIf { _ammo isKindOf [_x, configFile >> "CfgAmmo"] }) > -1) then { _o setVariable ["ALiVE_mil_ato_dropped", true, false] };
+                }]]
+            ];
+            [{
+                params ["_a", "_handle"];
+                _a params ["_o", "_g", "_targets", "_until", "_fnc_lase", "_token", "_ehs", "_side", "_phase", "_seenAt"];
+                private _live = _targets select { !isNull _x && {alive _x} };
+                private _fnc_end = {
+                    if (!isNull _o) then { { _o removeEventHandler _x } forEach _ehs };
+                    if (!isNull _g && {(_g getVariable ["ALiVE_mil_ato_waiting", ""]) isEqualTo _token}) then { _g setVariable ["ALiVE_mil_ato_waiting", nil, false]; [nil, "holdFire", [_g, false]] call ALIVE_fnc_ATOEffect; };
+                    [_handle] call CBA_fnc_removePerFrameHandler;
+                };
+                if (isNull _o || {!alive _o} || {isNull _g} || {!local _o} || {(group driver _o) isNotEqualTo _g} || {_live isEqualTo []}
+                    || {(_g getVariable ["ALiVE_mil_ato_waiting", ""]) isNotEqualTo _token}
+                    || {_phase == 1 && {_o getVariable ["ALiVE_mil_ato_dropped", false]}}) exitWith { call _fnc_end };
+                private _marked = _live findIf { _x isKindOf "House" && {!isNull ([nil, "playerMark", [_x, _side]] call ALIVE_fnc_ATOEffect)} };
+                if (_marked >= 0) then { _a set [9, time] };
+                private _why = switch (true) do {
+                    case (_marked >= 0): { "a player has marked it" };
+                    case (time >= _until): { "nobody marked it in time" };
+                    case (_o getVariable ["ALiVE_mil_ato_shotAt", false]): { "it is being shot at" };
+                    case (fuel _o < 0.3): { "it is low on fuel" };
+                    case (((allPlayers - entities "HeadlessClient_F") findIf {
+                        private _p = _x;
+                        alive _p && {side group _p isEqualTo _side} && {(_live findIf { (_x distance2D _p) < 2000 }) >= 0}
+                    }) < 0): { "no player is near enough to mark it" };
+                    default { "" };
+                };
+                if (_phase == 0) then {
+                    if (_why isEqualTo "") exitWith {};
+                    ["ALIVE_fnc_ATOEffect - %1 attacks %2 after waiting %3 s for a mark: %4", typeOf _o, typeOf (_live select (_marked max 0)), round (time - (_a select 10)), _why] call ALiVE_fnc_dump;
+                    [nil, "holdFire", [_g, false]] call ALIVE_fnc_ATOEffect;
+                    // the marked building is named last, as that is the one the crew goes for
+                    private _order = if (_marked < 0) then { _live } else { private _m = _live select _marked; (_live - [_m]) + [_m] };
+                    // circling uses up its attack order after a minute or two, and without one it never goes in: start it again
+                    private _sad = (waypoints _g) findIf { waypointType _x isEqualTo "SAD" };
+                    if (_sad >= 0 && {currentWaypoint _g > _sad}) then { _g setCurrentWaypoint [_g, _sad] };
+                    { _g reveal [_x, 4]; (units _g) doTarget _x } forEach _order;
+                    _g setVariable ["ALiVE_mil_ato_revealed", _order, false];
+                    [_o, _g] call _fnc_lase;
+                    if (_marked < 0) exitWith { call _fnc_end };
+                    _a set [8, 1];
+                } else {
+                    // attacking on a mark, nothing dropped yet
+                    if (_marked >= 0 || {time - _seenAt < 8}) exitWith {};
+                    if (_why isNotEqualTo "") exitWith { call _fnc_end };
+                    ["ALIVE_fnc_ATOEffect - %1 lost the mark before dropping anything and waits again, %2 s left", typeOf _o, round (_until - time)] call ALiVE_fnc_dump;
+                    { private _t = _x; { _x forgetTarget _t } forEach units _g } forEach _live;
+                    (units _g) doTarget objNull;
+                    [nil, "holdFire", [_g, true]] call ALIVE_fnc_ATOEffect;
+                    _g setVariable ["ALiVE_mil_ato_revealed", nil, false];
+                    _a set [8, 0];
+                };
+            }, 0.5, [_o, _g, _targets, time + _limit, _fnc_lase, _token, _ehs, side _g, 0, -1, time]] call CBA_fnc_addPerFrameHandler;
+        };
+
         // What an aircraft that has been told to land is actually doing, for the
         // log. An RHS Apache on LAN hovered over its stand until the five minute
         // landing deadline put it down, in two runs (36 m up the time the height
@@ -763,6 +923,7 @@ switch(_operation) do {
             params ["_g"];
             if (isNull _g) exitWith {};
             _g setBehaviour "AWARE";
+            _g setVariable ["ALiVE_mil_ato_heldFire", nil, false];
             _g setCombatMode "YELLOW";
             {
                 _x enableAI "AUTOTARGET";
@@ -1372,6 +1533,14 @@ switch(_operation) do {
 
                 private _held = _grp getVariable ["ALiVE_mil_ato_revealed", []];
                 if (_held isEqualTo _targets) exitWith { _matched = true; _detail = "unchanged" };
+                // [seconds] to wait for a player's mark first (_fnc_waitForMark), 0 to attack at once
+                private _limit = _extra param [1, 0, [0]];
+                if (_limit > 0 && {(_targets findIf { _x isKindOf "House" }) >= 0}) exitWith {
+                    [_obj, _grp, _targets, _limit, _fnc_lase] call _fnc_waitForMark;
+                    _detail = "waiting for a mark";
+                };
+                _grp setVariable ["ALiVE_mil_ato_waiting", nil, false];
+                [nil, "holdFire", [_grp, false]] call ALIVE_fnc_ATOEffect;
 
                 {
                     // Four is certainty. Anything less and the crew goes hunting
@@ -1393,6 +1562,7 @@ switch(_operation) do {
                 private _held = (_grp getVariable ["ALiVE_mil_ato_airPicture", []]) select { !isNull _x && {alive _x} };
                 private _new = _targets - _held;
                 if (_new isEqualTo []) exitWith { _matched = true; _detail = "nothing new" };
+                [nil, "holdFire", [_grp, false]] call ALIVE_fnc_ATOEffect;
                 { _grp reveal [_x, 4] } forEach _new;
                 _grp setVariable ["ALiVE_mil_ato_airPicture", _held + _new, false];
                 _detail = str (count _new);
@@ -1415,6 +1585,7 @@ switch(_operation) do {
                 private _new = _targets - _held;
                 private _refresh = time >= (_grp getVariable ["ALiVE_mil_ato_revealAgainAt", 0]);
                 if (_new isEqualTo [] && {!_refresh}) exitWith { _matched = true; _detail = "nothing new" };
+                [nil, "holdFire", [_grp, false]] call ALIVE_fnc_ATOEffect;
                 { _grp reveal [_x, 4] } forEach ([_new, _held + _new] select _refresh);
                 if (_refresh) then { _grp setVariable ["ALiVE_mil_ato_revealAgainAt", time + 30, false] };
                 private _aim = _new findIf { _x in _planned };
@@ -1427,6 +1598,8 @@ switch(_operation) do {
             case "releaseTargets": {
                 private _grp = group (driver _obj);
                 if (isNull _grp) exitWith { _status = "refused"; _detail = "no group" };
+                _grp setVariable ["ALiVE_mil_ato_waiting", nil, false];
+                [nil, "holdFire", [_grp, false]] call ALIVE_fnc_ATOEffect;
                 private _held = _grp getVariable ["ALiVE_mil_ato_revealed", []];
                 if (count _held == 0) exitWith { _matched = true; _detail = "nothing held" };
 

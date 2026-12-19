@@ -10,9 +10,10 @@ inbound against a building target (the aircraftStart branch that already spawns
 the LaserTargetW/E decoys). The player is asked to designate the marked building
 with a laser designator while the air strike runs. The sortie does the killing:
 the task SUCCEEDS when the tracked building is destroyed and FAILS when the strike
-window expires. The player's laser designation is an assist/spot objective only -
-it fires a one-shot radio confirmation and never gates completion. No laser-guided
-/ SALH homing is involved anywhere (the #735 scope decision).
+window expires or the strike's last aircraft has turned for home. With a player near,
+the jet waits up to 3 minutes over the target for a mark (fnc_ATOEffect,
+"revealTargets"), then bombs on its own, so marking never gates completion. A mark
+says which building to bomb; the bomb goes for the middle of it.
 
 Task data array (_task):
     0  taskID
@@ -27,7 +28,7 @@ Task data array (_task):
     9  current ("Y")
     10 applyType ("Side")
     11 [targetBuilding]
-    12 [decoyLasers, windowSeconds]   <- ATO sortie pairing payload
+    12 [buildings, windowSeconds, sortieID]   <- ATO sortie pairing payload
 
 Parameters:
     0: STRING - task state ("init" / "Parent" / "Designate")
@@ -91,7 +92,7 @@ switch (_taskState) do {
         if (isNull _targetBuilding || {!alive _targetBuilding}) exitwith {["C2ISTAR - Task Laze - Target already gone, aborting!"] call ALiVE_fnc_Dump};
 
         private _sortiePayload = _task select 12;
-        private _lazeDecoys = _sortiePayload param [0,[]];
+        private _buildings = _sortiePayload param [0,[]];
         private _windowSeconds = (_sortiePayload param [1,900]) max 900;
 
         private _targetPosition = getposATL _targetBuilding;
@@ -146,8 +147,9 @@ switch (_taskState) do {
         [_taskParams,"dialog",_dialogOption] call ALIVE_fnc_hashSet;
         [_taskParams,"enemyFaction",_taskEnemyFaction] call ALIVE_fnc_hashSet;
         [_taskParams,"targets",[_targetBuilding]] call ALIVE_fnc_hashSet;
-        [_taskParams,"lazeDecoys",_lazeDecoys] call ALIVE_fnc_hashSet;
+        [_taskParams,"strikeBuildings",_buildings] call ALIVE_fnc_hashSet;
         [_taskParams,"expiryTime",(call ALiVE_fnc_taskTime) + _windowSeconds] call ALIVE_fnc_hashSet;
+        [_taskParams,"sortieID",_sortiePayload param [2,""]] call ALIVE_fnc_hashSet;
         [_taskParams,"lazeConfirmed",false] call ALIVE_fnc_hashSet;
         [_taskParams,"lastState",""] call ALIVE_fnc_hashSet;
 
@@ -171,7 +173,6 @@ switch (_taskState) do {
         private _taskDialog = [_params,"dialog"] call ALIVE_fnc_hashGet;
         private _currentTaskDialog = [_taskDialog,_taskState] call ALIVE_fnc_hashGet;
         private _targets = [_params,"targets"] call ALIVE_fnc_hashGet;
-        private _lazeDecoys = [_params,"lazeDecoys",[]] call ALIVE_fnc_hashGet;
         private _expiryTime = [_params,"expiryTime",0] call ALIVE_fnc_hashGet;
         private _lazeConfirmed = [_params,"lazeConfirmed",false] call ALIVE_fnc_hashGet;
 
@@ -212,6 +213,17 @@ switch (_taskState) do {
 
         } else {
 
+            // the strike's last aircraft has turned for home or is lost: 45 s for a bomb still falling, then it is over
+            private _sortieID = [_params,"sortieID",""] call ALIVE_fnc_hashGet;
+            if (_sortieID != "" && {!(_sortieID in (missionNamespace getVariable ["ALiVE_ATO_strikesOut", createHashMap]))}) then {
+                private _overAt = [_params,"overAt",-1] call ALIVE_fnc_hashGet;
+                if (_overAt < 0) then {
+                    _overAt = (call ALiVE_fnc_taskTime) + 45;
+                    [_params,"overAt",_overAt] call ALIVE_fnc_hashSet;
+                };
+                _expiryTime = _expiryTime min _overAt;
+            };
+
             if ((call ALiVE_fnc_taskTime) > _expiryTime) then {
 
                 // strike window closed - the sortie was shot down, aborted, missed,
@@ -220,34 +232,41 @@ switch (_taskState) do {
 
             } else {
 
-                // ASSIST-ONLY player laze detection, adapted from
-                // sup_combatsupport/scripts/NEO_radio/functions/misc/fn_casScriptedAttack.sqf:330-351.
-                // A confirmed player designation fires a one-shot "good lase" radio
-                // only. It NEVER gates, accelerates or triggers completion, and nothing
-                // steers ordnance onto the player's laser (no SALH / homing - #735).
-                if !(_lazeConfirmed) then {
-                    private _sideObj = [_taskSide] call ALIVE_fnc_sideTextToObject;
-                    // match by class convention - `side` on a laser object is unreliable
-                    private _ownLaserClass = if (_sideObj getFriend WEST > 0.6) then {"LaserTargetW"} else {"LaserTargetE"};
-                    private _laseR = 1500;
-                    // route 1: laser objects near the target, excluding this sortie's own
-                    // decoys AND every scripted laser. A scripted laser is attachTo'd to a
-                    // dummy/vehicle; a player's designator dot never is, so isNull attachedTo
-                    // keeps only genuine player designations (closes cross-sortie / combat
-                    // support laser leakage the decoy list alone cannot see).
-                    private _pLazes = (nearestObjects [_taskPosition, ["LaserTargetBase"], _laseR]) select {
-                        !(_x in _lazeDecoys) && {isNull (attachedTo _x)} && {_x isKindOf _ownLaserClass}
-                    };
-                    // route 2: ask each same-or-allied-side player's engine laserTarget directly
-                    if (_pLazes isEqualTo []) then {
+                // A player's laser on the building gets one call on the radio, and so does one on a building that
+                // isn't a target of this strike. Neither gates completion: see the description above.
+                private _sideObj = [_taskSide] call ALIVE_fnc_sideTextToObject;
+                private _buildings = ((([_params,"strikeBuildings",[]] call ALIVE_fnc_hashGet) + _targets) select { _x isEqualType objNull }) select { !isNull _x };
+                if (!isNil "ALIVE_fnc_ATOEffect") then {
+                    // what every strike out now is going for, kept fresh by its own task: marking another strike's building is right too
+                    if (isNil "ALiVE_lazeBuildings") then { ALiVE_lazeBuildings = createHashMap };
+                    ALiVE_lazeBuildings set [_taskID, [time + 60, _buildings]];
+                    private _on = _buildings findIf { !isNull ([nil, "playerMark", [_x, _sideObj]] call ALIVE_fnc_ATOEffect) };
+                    if (_on >= 0) then {
+                        if !(_lazeConfirmed) then {
+                            [_params,"lazeConfirmed",true] call ALIVE_fnc_hashSet;
+                            ["chat_laze",_currentTaskDialog,_taskSide,_taskPlayers] call ALIVE_fnc_taskCreateRadioBroadcastForPlayers;
+                        };
+                    } else {
+                        private _told = [_params,"wrongBuildings",[]] call ALIVE_fnc_hashGet;
+                        private _others = [];
+                        { _y params ["_until", "_theirs"]; if (time < _until) then { _others append _theirs } else { ALiVE_lazeBuildings deleteAt _x } } forEach +ALiVE_lazeBuildings;
+                        private _said = false;
                         {
-                            private _lt = laserTarget _x;
-                            if (!isNull _lt && {isNull (attachedTo _lt)} && {_lt distance2D _taskPosition <= _laseR} && {!(_lt in _lazeDecoys)}) exitWith { _pLazes = [_lt]; };
-                        } forEach (allPlayers select { (side _x) == _sideObj || {(_sideObj getFriend (side _x)) >= 0.6} });
-                    };
-                    if !(_pLazes isEqualTo []) then {
-                        [_params,"lazeConfirmed",true] call ALIVE_fnc_hashSet;
-                        ["chat_laze",_currentTaskDialog,_taskSide,_taskPlayers] call ALIVE_fnc_taskCreateRadioBroadcastForPlayers;
+                            private _laser = _x;
+                            if (!_said && {(_laser distance2D (_targets select 0)) < 2000}) then {
+                                private _wrong = (nearestObjects [_laser, ["House"], 30]) select {
+                                    (boundingBoxReal _x) params ["_low", "_top"];
+                                    private _at = _x worldToModel (ASLToAGL getPosASL _laser);
+                                    (_at select 0) > (_low select 0) - 2 && {(_at select 0) < (_top select 0) + 2} && {(_at select 1) > (_low select 1) - 2} && {(_at select 1) < (_top select 1) + 2}
+                                };
+                                if (_wrong isNotEqualTo [] && {!((_wrong select 0) in _told)} && {(_wrong arrayIntersect _others) isEqualTo []}) then {
+                                    _said = true;
+                                    _told pushBack (_wrong select 0);
+                                    [_params,"wrongBuildings",_told] call ALIVE_fnc_hashSet;
+                                    ["chat_wrong",_currentTaskDialog,_taskSide,_taskPlayers] call ALIVE_fnc_taskCreateRadioBroadcastForPlayers;
+                                };
+                            };
+                        } forEach ([nil, "playerLasers", [_sideObj]] call ALIVE_fnc_ATOEffect);
                     };
                 };
 
