@@ -723,7 +723,7 @@
     <English>Convoy Air Escort Chance:</English>
 </Key>
 <Key ID="STR_ALIVE_ML_CONVOY_ESCORT_COMMENT">
-    <English>Chance that a ground resupply convoy gets an armed helicopter of its own faction flying just ahead of the lead vehicle for the whole run. The helicopter costs one unit from the force pool. Needs Allow Helicopter Reinforcement set to Yes and an armed helicopter in the faction.</English>
+    <English>Chance that a ground resupply convoy gets an armed helicopter of its own faction flying just ahead of the lead vehicle for the whole run. Runs shorter than 1500 m go without one. The helicopter costs one unit from the force pool. Needs Allow Helicopter Reinforcement set to Yes and an armed helicopter in the faction.</English>
 </Key>
 <Key ID="STR_ALIVE_ML_HINT_TITLE">
     <English>Military Logistics</English>

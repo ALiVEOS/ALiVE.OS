@@ -60,6 +60,8 @@ ARJay & Jman
 #define START_FORCE_STRENGTH_INC false
 // in the profile IDs of a convoy's escort helicopter and its crew ("BLU_F-mlescort-vehicle_12")
 #define ML_ESCORT_TAG "-mlescort"
+// no escort for a convoy with a shorter trip than this, in metres: it would be there before the helicopter was any use
+#define ML_ESCORT_MIN_TRIP 1500
 #define START_FORCE_STRENGTH_INC_FACTOR "1"
 #define START_FORCE_STRENGTH_DEC false
 #define START_FORCE_STRENGTH_DEC_FACTOR "1"
@@ -13270,6 +13272,10 @@ switch(_operation) do {
                     private _escPool = 0;
                     if !([_logic, "allowHeliReinforcement"] call MAINCLASS) then { _escWhyNot = "helicopter reinforcement isn't allowed"; };
                     if (_escWhyNot == "" && {_escLead isEqualTo []}) then { _escWhyNot = "the convoy has no truck to follow"; };
+                    if (_escWhyNot == "") then {
+                        private _escTrip = (_escLead select 2 select 2) distance2D _eventPosition;
+                        if (_escTrip < ML_ESCORT_MIN_TRIP) then { _escWhyNot = format ["its trip is only %1 m", round _escTrip]; };
+                    };
                     if (_escWhyNot == "") then {
                         _escClasses = [0,_eventFaction,"Helicopter"] call ALiVE_fnc_findVehicleType;
                         _escClasses = _escClasses - ALiVE_PLACEMENT_VEHICLEBLACKLIST;
