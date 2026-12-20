@@ -1464,7 +1464,9 @@ switch(_operation) do {
                         [_exportProfile, "ammo", _saveAmmo] call ALIVE_fnc_hashSet;
                     };
                     // its ACE cargo (#1186), read live in the same way; left out when it is ACE's own start cargo
-                    private _saveAceCargo = if (_isLive && {!isNil "ALiVE_fnc_logistics"}) then { [objNull, "aceCargoRead", _liveVehicle] call ALiVE_fnc_logistics } else { [_profile, "aceCargo", ""] call ALIVE_fnc_hashGet };
+                    // Not read while ACE is still adding its own items to a vehicle just spawned (profileVehicle, "spawn")
+                    private _settled = _isLive && {!(_liveVehicle getVariable ["ALiVE_profileInventoryPending", false])};
+                    private _saveAceCargo = if (_settled && {!isNil "ALiVE_fnc_logistics"}) then { [objNull, "aceCargoRead", _liveVehicle] call ALiVE_fnc_logistics } else { [_profile, "aceCargo", ""] call ALIVE_fnc_hashGet };
                     if (_saveAceCargo isEqualType []) then {
                         [_exportProfile, "aceCargo", _saveAceCargo] call ALIVE_fnc_hashSet;
                     } else {
@@ -1472,7 +1474,7 @@ switch(_operation) do {
                     };
                     // its inventory (#1202), read live in the same way; only once players have changed it
                     private _saveInventory = [_profile, "inventory", ""] call ALIVE_fnc_hashGet;
-                    if (_isLive) then {
+                    if (_settled) then {
                         private _now = [getWeaponCargo _liveVehicle, getMagazineCargo _liveVehicle, getItemCargo _liveVehicle, getBackpackCargo _liveVehicle];
                         if (_saveInventory isEqualType [] || {(_liveVehicle getVariable ["ALiVE_profileInventoryPrint", hashValue _now]) != hashValue _now}) then { _saveInventory = _now };
                     };

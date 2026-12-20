@@ -1002,6 +1002,9 @@ switch (_operation) do {
             // had put in it or taken out was lost when they left the area and at every restart. With none
             // saved it keeps what it comes with, and that is noted so only a changed inventory is kept.
             private _inventory = [_logic, "inventory", ""] call ALIVE_fnc_hashGet;
+            // In one go (isNil): a frame passing in the middle let ACE's rope (below) in between, and it was missed
+            private _inventoryThen = [];
+            isNil {
             if (_inventory isEqualType [] && {count _inventory == 4}) then {
                 clearWeaponCargoGlobal _vehicle; clearMagazineCargoGlobal _vehicle; clearItemCargoGlobal _vehicle; clearBackpackCargoGlobal _vehicle;
                 {
@@ -1015,7 +1018,51 @@ switch (_operation) do {
                     { params ["_v", "_t", "_n"]; _v addBackpackCargoGlobal [_t, _n] }
                 ];
             };
-            _vehicle setVariable ["ALiVE_profileInventoryPrint", hashValue [getWeaponCargo _vehicle, getMagazineCargo _vehicle, getItemCargo _vehicle, getBackpackCargo _vehicle]];
+            _inventoryThen = [getWeaponCargo _vehicle, getMagazineCargo _vehicle, getItemCargo _vehicle, getBackpackCargo _vehicle];
+            // ACE still has its rope and spare to add: until it has, a save or a despawn leaves the profile's own
+            // inventory and ACE cargo as they are ("despawn" below, and the profile handler's save)
+            if (!isNil "ace_towing_fnc_addRopeToVehicle" || {!isNil "ace_cargo_fnc_loadItem"}) then { _vehicle setVariable ["ALiVE_profileInventoryPending", true] };
+            };
+            _vehicle setVariable ["ALiVE_profileInventoryPrint", hashValue _inventoryThen];
+            // With ACE's Add Rope To Vehicle Inventory on, ACE puts a rope in a car, tank or boat the frame after it is
+            // made, so after the lines above (#1324). That counted as a change by players and was kept, and the next
+            // spawn put the kept rope back and ACE added another: one more each time it spawned and at every restart.
+            // Looked at once ACE is done: a vehicle given back a kept inventory loses the new rope, any other has the
+            // rope noted as what it comes with. Anything else put in or taken out meanwhile still counts as a change
+            if (_vehicle getVariable ["ALiVE_profileInventoryPending", false]) then {
+                [{ SLX_XEH_MACHINE select 8 }, {
+                    [{
+                        params ["_vehicle", "_then", "_kept"];
+                        if (isNull _vehicle) exitWith {};
+                        // ACE Repair's spare can come a frame after the rope
+                        [{ _this setVariable ["ALiVE_profileInventoryPending", nil] }, _vehicle] call CBA_fnc_execNextFrame;
+                        private _now = [getWeaponCargo _vehicle, getMagazineCargo _vehicle, getItemCargo _vehicle, getBackpackCargo _vehicle];
+                        (_now select 2) params ["_types", "_counts"];
+                        (_then select 2) params ["_typesThen", "_countsThen"];
+                        // the items without the rope ACE added
+                        private _typesLess = [];
+                        private _countsLess = [];
+                        private _added = false;
+                        {
+                            private _n = _counts select _forEachIndex;
+                            if (!_added && {(toLower _x) in ["ace_rope6", "ace_rope12"]}) then {
+                                private _i = _typesThen find _x;
+                                if (_n > (if (_i > -1) then { _countsThen select _i } else { 0 })) then { _added = true; _n = _n - 1 };
+                            };
+                            if (_n > 0) then { _typesLess pushBack _x; _countsLess pushBack _n };
+                        } forEach _types;
+                        if (!_added) exitWith {};
+                        if (_kept) then {
+                            clearItemCargoGlobal _vehicle;
+                            { _vehicle addItemCargoGlobal [_x, _countsLess select _forEachIndex] } forEach _typesLess;
+                        } else {
+                            if ([_now select 0, _now select 1, [_typesLess, _countsLess], _now select 3] isEqualTo _then) then {
+                                _vehicle setVariable ["ALiVE_profileInventoryPrint", hashValue _now];
+                            };
+                        };
+                    }, _this] call CBA_fnc_execNextFrame;
+                }, [_vehicle, _inventoryThen, _inventory isEqualType [] && {count _inventory == 4}]] call CBA_fnc_waitUntilAndExecute;
+            };
 
             // Profile is being slung by another profile
             If (_debug) then {
@@ -1533,7 +1580,17 @@ switch (_operation) do {
 
             if (!_despawnPrevented) then {
 
-                [_logic,"active",false] call ALIVE_fnc_hashSet;
+                // Only one despawn at a time (#1324): a second one that started before this line ran in the first carried
+                // on after the first had deleted the vehicle, read the deleted vehicle and kept that: no inventory, no
+                // ACE cargo, no damage and an empty tank. The first to get here does it, the other stops
+                private _mine = false;
+                isNil {
+                    if (_logic select 2 select 1) then {
+                        [_logic,"active",false] call ALIVE_fnc_hashSet;
+                        _mine = true;
+                    };
+                };
+                if (!_mine) exitWith {};
 
                 [_logic] call ALIVE_fnc_vehicleAssignmentsToProfileVehicleAssignments;
 
@@ -1541,28 +1598,38 @@ switch (_operation) do {
                 //[_logic,"position", getposATL _vehicle] call ALIVE_fnc_hashSet;
                 private _vehicle = _logic select 2 select 10;
 
-                [_logic,"position", getposATL _vehicle] call MAINCLASS;
-                [_logic, [
-                    ["despawnPosition", getposATL _vehicle],
-                    ["direction", getDir _vehicle],
-                    ["damage", _vehicle call ALIVE_fnc_vehicleGetDamage],
-                    ["fuel", fuel _vehicle],
-                    ["ammo", _vehicle call ALIVE_fnc_vehicleGetAmmo],
-                    ["engineOn", isEngineOn _vehicle],
-                    ["canFire", canFire _vehicle],
-                    ["canMove", canMove _vehicle],
-                    ["needReload", needReload _vehicle],
-                    ["vehicle", objNull]
-                ]] call ALIVE_fnc_hashSetMany;
+                // a vehicle something else already deleted has nothing to read: the profile keeps what it has
+                private _gone = isNull _vehicle;
+                // is ACE still adding its own items to it (see "spawn")?
+                private _pending = !_gone && {_vehicle getVariable ["ALiVE_profileInventoryPending", false]};
+                if (_gone) then {
+                    [_logic, "vehicle", objNull] call ALIVE_fnc_hashSet;
+                } else {
+                    [_logic,"position", getposATL _vehicle] call MAINCLASS;
+                    [_logic, [
+                        ["despawnPosition", getposATL _vehicle],
+                        ["direction", getDir _vehicle],
+                        ["damage", _vehicle call ALIVE_fnc_vehicleGetDamage],
+                        ["fuel", fuel _vehicle],
+                        ["ammo", _vehicle call ALIVE_fnc_vehicleGetAmmo],
+                        ["engineOn", isEngineOn _vehicle],
+                        ["canFire", canFire _vehicle],
+                        ["canMove", canMove _vehicle],
+                        ["needReload", needReload _vehicle],
+                        ["vehicle", objNull]
+                    ]] call ALIVE_fnc_hashSetMany;
 
-                // its inventory, when players changed it or one was kept before (#1202): it comes back when it next spawns
-                private _inventoryNow = [getWeaponCargo _vehicle, getMagazineCargo _vehicle, getItemCargo _vehicle, getBackpackCargo _vehicle];
-                if ("inventory" in (_logic select 1) || {(_vehicle getVariable ["ALiVE_profileInventoryPrint", hashValue _inventoryNow]) != hashValue _inventoryNow}) then {
-                    [_logic, "inventory", _inventoryNow] call ALIVE_fnc_hashSet;
+                    // its inventory, when players changed it or one was kept before (#1202): it comes back when it next spawns
+                    if (!_pending) then {
+                        private _inventoryNow = [getWeaponCargo _vehicle, getMagazineCargo _vehicle, getItemCargo _vehicle, getBackpackCargo _vehicle];
+                        if ("inventory" in (_logic select 1) || {(_vehicle getVariable ["ALiVE_profileInventoryPrint", hashValue _inventoryNow]) != hashValue _inventoryNow}) then {
+                            [_logic, "inventory", _inventoryNow] call ALIVE_fnc_hashSet;
+                        };
+                    };
                 };
 
                 private _cargo = _logic select 2 select 27;
-                if (count _cargo > 0) then {
+                if (!_gone && {count _cargo > 0}) then {
                     [ALiVE_SYS_LOGISTICS,"clearContainer", _vehicle] call ALiVE_fnc_Logistics;
                 };
 
@@ -1583,8 +1650,8 @@ switch (_operation) do {
 
                 // its ACE cargo stays with the profile (#1186), and the objects ACE keeps hidden under the vehicle
                 // go with it ("" for ACE's own start cargo)
-                if (!isNil "ace_cargo_fnc_loadItem" && {!isNil "ALiVE_fnc_logistics"}) then {
-                    [_logic, "aceCargo", [objNull, "aceCargoRead", _vehicle] call ALiVE_fnc_logistics] call ALIVE_fnc_hashSet;
+                if (!_gone && {!isNil "ace_cargo_fnc_loadItem"} && {!isNil "ALiVE_fnc_logistics"}) then {
+                    if (!_pending) then { [_logic, "aceCargo", [objNull, "aceCargoRead", _vehicle] call ALiVE_fnc_logistics] call ALIVE_fnc_hashSet };
                     { if (_x isEqualType objNull && {!isNull _x}) then { deleteVehicle _x } } forEach (_vehicle getVariable ["ace_cargo_loaded", []]);
                 };
 
