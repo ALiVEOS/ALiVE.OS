@@ -29,7 +29,7 @@ Prices before the Cost Multiplier (rounded, never below 1):
     launcher: AT 60-125, AA 90-125
     magazine 1-3 by its round, charged by the rounds taken; rockets, grenades and charges 5-25
     uniform 3, vest 3-25 and headgear 3-25 by armour, backpack 2-20 by how much it holds
-    binoculars 3, designator 40, night vision 25, thermal 60, attachment 3-10
+    binoculars 3, designator 40 and its battery 1, night vision 25, thermal 60, attachment 3-10
     first aid kit 2, medikit 10, toolkit 8, UAV terminal 25, GPS 5, radio 3, map/compass/watch 1
     ACE and KAT: bandages, tourniquets and chest seals 1, drugs 2, fluids 5, kits 10
     anything else by its mass, 1 to 25
@@ -204,7 +204,17 @@ private _classify = {
                     private _ti = (getArray (_cfg >> "visionMode")) findIf { _x isEqualType "" && {toUpper _x == "TI"} } > -1;
                     [_class, _cfg, [25, 60] select _ti, "NVG", _items] call _put;
                 };
-                if ((getArray (_cfg >> "magazines")) isNotEqualTo []) exitWith { [_class, _cfg, 40, "DESIGNATOR", _weapons] call _put };
+                if ((getArray (_cfg >> "magazines")) isNotEqualTo []) exitWith {
+                    [_class, _cfg, 40, "DESIGNATOR", _weapons] call _put;
+                    // its battery with it: the arsenal loads one by itself, and gear off the list undoes the whole visit.
+                    // Priced here, as the game files its beam as a powerful explosive
+                    {
+                        private _mcfg = configFile >> "CfgMagazines" >> _x;
+                        if (isClass _mcfg && {[_mcfg] call _visible}) then {
+                            [configName _mcfg, _mcfg, 1, "MAGAZINE", _magazines, (getNumber (_mcfg >> "count")) max 1] call _put;
+                        };
+                    } forEach ([_cfg] call _magsOf);
+                };
                 [_class, _cfg, 3, "BINOCULARS", _weapons] call _put;
             };
             case (_type == 131072): {
