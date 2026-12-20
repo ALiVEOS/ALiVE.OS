@@ -62,7 +62,7 @@ if (!_fileExists) then {
     // Altis Stratis
     // Altis and Stratis load their own ALiVE 3 index files now, like every other terrain; this list stays for the
     // worlds that still share it
-    if(_worldName == "sfp_wamako" || _worldName == "Imrali" || _worldName == "wake" || _worldName == "gorgona") then {
+    if(_worldName == "Imrali") then {
 
         ALIVE_airBuildingTypes = ALIVE_airBuildingTypes + [
             "hangar"
