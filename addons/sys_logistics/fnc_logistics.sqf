@@ -1666,6 +1666,15 @@ switch (_operation) do {
                         private _carrier = _x;
                         private _cid = _carrier getVariable [QGVAR(ID), ""];
                         private _stored = _cid isEqualType "" && {_cid in _ids};
+                        // a vehicle from the start that nobody has driven, with something loaded into it, goes in the store
+                        // too (#1324): left out, what it held was set down behind it at the load and ACE gave it a new spare
+                        if (!_stored && {isNil {_carrier getVariable "profileID"}} && {alive _carrier} && {!(_carrier isKindOf "Air" && {((getPosATL _carrier) select 2) > 2})}
+                            && {((_carrier getVariable ["ace_cargo_loaded", []]) findIf { _x isEqualType objNull && {!isNull _x} }) > -1}
+                            && {[_logic, "gate", _carrier] call ALiVE_fnc_logistics}) then {
+                            [_logic, "updateObject", [_carrier]] call ALiVE_fnc_logistics;
+                            _cid = _carrier getVariable [QGVAR(ID), ""];
+                            _stored = _cid isEqualType "" && {_cid in _ids};
+                        };
                         if (_stored || {!isNil {_carrier getVariable "profileID"}}) then {
                             { if (_x isEqualType objNull && {!isNull _x}) then { _taken pushBack _x } } forEach (_carrier getVariable ["ace_cargo_loaded", []]);
                             private _rec = if (_stored) then { [GVAR(STORE), _cid] call ALiVE_fnc_HashGet } else { nil };
@@ -1681,7 +1690,12 @@ switch (_operation) do {
                     } forEach (entities [["LandVehicle", "Air", "Ship"], [], false, false]);
                 };
                 {
-                    if (_x in _taken) then { continue };
+                    if (_x in _taken) then {
+                        // one placed in Eden and not saved before comes back with the mission, and again in the vehicle that
+                        // holds it (#1324): it gets a record here, which the pass for deleted objects below marks as gone
+                        if ((_x getVariable [QGVAR(START), false]) isEqualTo true && {!((_x getVariable [QGVAR(ID), ""]) in _ids)}) then { [_logic, "updateObject", [_x]] call ALiVE_fnc_logistics };
+                        continue
+                    };
                     //one the save gate leaves out (#1210): a record it got before goes, not marked destroyed as an Eden
                     //one's would be, or the next load deleted the copy its owner makes
                     if !([_logic, "gate", _x] call ALiVE_fnc_logistics) then {

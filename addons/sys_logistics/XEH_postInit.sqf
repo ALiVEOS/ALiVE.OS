@@ -86,7 +86,9 @@ if (isServer && {isClass (configFile >> "CfgPatches" >> "ace_cargo")}) then {
             if (isNil "ALiVE_SYS_LOGISTICS" || {isNull _item} || {!alive _item}) exitWith {};
             // out of a vehicle Player Logistics keeps, it is kept too (#1210): it was saved in that vehicle's cargo
             private _keep = _vehicle isEqualType objNull && {!isNull _vehicle} && {[ALiVE_SYS_LOGISTICS, "gate", _vehicle] call ALIVE_fnc_logistics};
-            [ALiVE_SYS_LOGISTICS, ["updateObject", "keep"] select _keep, [_item]] call ALIVE_fnc_logistics;
+            // and so is the vehicle, as one nobody has driven may have no record (#1324): without one it got a new spare
+            // wheel from ACE at each start, beside the one taken out of it
+            [ALiVE_SYS_LOGISTICS, ["updateObject", "keep"] select _keep, [[_item], [_item, _vehicle]] select _keep] call ALIVE_fnc_logistics;
         }, [_item, _vehicle], 1] call CBA_fnc_waitAndExecute;
     }] call CBA_fnc_addEventHandler;
 };
