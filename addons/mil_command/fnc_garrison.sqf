@@ -253,6 +253,19 @@ if (_type == "entity" && {count (_assignments select 1) == 0}) then {
             private _range = 500 max (_x getVariable ["ALiVE_spawnSourceRadius", 0]);
             (_x distance2D _groupPos) < _range || {(_x distance2D _searchCentre) < _range}
         }) > -1;
+        // With Share Places between Players on, a guard let go comes back round a player standing in the base, mostly 200 to 500 m off.
+        // Walking in from outside would be seen more than being there already, so one that has only just spawned is
+        // still seated at once when nobody is inside the area its buildings are taken from and nobody is looking at it.
+        if (
+            _watched &&
+            {missionNamespace getVariable ["ALiVE_fairShare", false]} &&
+            {time - ((missionNamespace getVariable ["ALiVE_fairBackAt", createHashMap]) getOrDefault [_id, -1e9]) < 30} &&
+            {!isNull _group} &&
+            {_watchers findIf { (_x distance2D _groupPos) < (200 max (_radius / 2 + 50) max (_x getVariable ["ALiVE_spawnSourceRadius", 0])) || {(_x distance2D _searchCentre) < (300 max (_searchRadius + 50))} } == -1} &&
+            // someone in a vehicle counts as looking: the line of sight test would stop at their own hull
+            {allPlayers findIf { !isNull objectParent _x && {(_x distance2D _groupPos) < 500} } == -1} &&
+            {(units _group) findIf { [_x, 500] call ALiVE_fnc_anyPlayerCanSee } == -1}
+        ) then { _watched = false };
         if (_watched) then { _moveInstantly = false };
     };
 

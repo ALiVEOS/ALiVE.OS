@@ -78,6 +78,8 @@ if(isServer) then {
     private _spawnTypeUAVRadius = parseNumber (_logic getVariable ["spawnRadiusUAV", "-1"]);
     // Vehicle Spawn Distance (#422): blank or 0 keeps vehicles at the normal spawn distance.
     ALIVE_spawnRadiusVehicle = parseNumber (_logic getVariable ["spawnRadiusVehicle", "0"]);
+    // Share Places between Players: off unless the mission turns it on
+    ALiVE_fairShare = (_logic getVariable ["fairShare", "false"]) == "true";
     // Fast Helicopter Spawn Radius: a helicopter airborne above 150 km/h only spawns AI this close. 600 when blank or
     // not set (a mission made before it had a default gets it too: a 250 km/h pass over a Takistan town held frames of
     // up to 494 ms with it off, at most 77 ms at 600, 21 Nov); 0 is off.

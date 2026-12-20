@@ -45,6 +45,7 @@ class CfgVehicles {
                             };
                     };
                     class activeLimiter : Edit { property = "ALiVE_sys_profile_activeLimiter"; displayName = "$STR_ALIVE_PROFILE_SYSTEM_ACTIVE_LIMITER"; tooltip = "$STR_ALIVE_PROFILE_SYSTEM_ACTIVE_LIMITER_COMMENT"; defaultValue = """50"""; };
+                    class fairShare : Combo { property = "ALiVE_sys_profile_fairShare"; displayName = "$STR_ALIVE_PROFILE_SYSTEM_FAIR_SHARE"; tooltip = "$STR_ALIVE_PROFILE_SYSTEM_FAIR_SHARE_COMMENT"; expression = "_this setVariable ['fairShare', _value, true];"; defaultValue = """false"""; class Values { class Yes{name="Yes";value=true;}; class No{name="No";value=false;default=1;}; }; };
                     class zeusSpawn : Combo { property = "ALiVE_sys_profile_zeusSpawn"; displayName = "$STR_ALIVE_PROFILE_SYSTEM_ZEUSSPAWN"; tooltip = "$STR_ALIVE_PROFILE_SYSTEM_ZEUSSPAWN_COMMENT"; defaultValue = """true"""; class Values { class Yes{name="Yes";value=true;default=1;}; class No{name="No";value=false;}; }; };
                     // crews stand an overturned vehicle up again (profileVehicle "checkOverturned", #1287)
                     class rightOverturned : Combo

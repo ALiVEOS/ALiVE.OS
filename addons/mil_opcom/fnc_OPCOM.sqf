@@ -8607,6 +8607,8 @@ switch (_operation) do {
 
         sleep 5;
 
+        // with Share Places between Players on, the group he is moved to comes in at once
+        _unit setVariable ["ALiVE_fairMovedTo", [_section select 0, time]];
         _unit setposATL ([_profile,"position"] call ALiVE_fnc_HashGet);
 
         waituntil {sleep 1; [_profile,"active"] call ALiVE_fnc_HashGet};

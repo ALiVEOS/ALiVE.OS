@@ -257,6 +257,24 @@
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_SPAWN_HELI_FAST_RADIUS_COMMENT">
     <English>While a player's helicopter is in the air and flying faster than 150 km/h, Virtual AI System groups only spawn this close to it, so a fast flight doesn't wake every area it passes and stall the server. Anti-air still spawns out to the helicopter radius, and AI already spawned are kept as long as they would be at normal speed. Civilians and roadblocks also spawn only this close, when it is less than their own helicopter radius. The default is 600, and a blank field uses it too. Set 0 to always use the helicopter radius.</English>
 </Key>
+<Key ID="STR_ALIVE_PROFILE_SYSTEM_FAIR_SHARE">
+    <English>Share Places between Players:</English>
+    <Chinesesimp>在玩家之间分配名额：</Chinesesimp>
+    <Chinese>在玩家之間分配名額：</Chinese>
+    <Spanish>Repartir los grupos entre jugadores:</Spanish>
+    <French>Répartir les groupes entre joueurs :</French>
+    <Portuguese>Repartir os grupos entre jogadores:</Portuguese>
+    <Russian>Делить группы между игроками:</Russian>
+</Key>
+<Key ID="STR_ALIVE_PROFILE_SYSTEM_FAIR_SHARE_COMMENT">
+    <English>For missions where some players are in a base and others fight elsewhere. When the Active Limiter is full, the next group spawns near the player who has the fewest round them. If the base filled up first, quiet guards that no player can see make room. They come back later, or at once when an enemy is near. Guards in combat, anti-air, artillery, aircraft and transport stay. Parts of a large base can look empty. With one player it changes nothing. The default is No.</English>
+    <Chinesesimp>适用于部分玩家在基地、其他玩家在别处作战的任务。活动上限已满时，下一个小组会在周围小组最少的玩家附近生成。如果基地先占满了名额，没有玩家看得见的平静守卫会让出位置，稍后再回来；有敌人靠近时会立即回来。正在交战的守卫、防空、火炮、飞机和运输小组不受影响。大型基地的部分区域可能看起来是空的。只有一名玩家时没有任何变化。默认为 No。</Chinesesimp>
+    <Chinese>適用於部分玩家在基地、其他玩家在別處作戰的任務。活動上限已滿時，下一個小組會在周圍小組最少的玩家附近生成。如果基地先佔滿了名額，沒有玩家看得見的平靜守衛會讓出位置，稍後再回來；有敵人靠近時會立即回來。正在交戰的守衛、防空、火砲、飛機和運輸小組不受影響。大型基地的部分區域可能看起來是空的。只有一名玩家時沒有任何變化。預設為 No。</Chinese>
+    <Spanish>Para misiones en las que unos jugadores están en una base y otros combaten en otro lugar. Con el límite de grupos activos lleno, el siguiente grupo aparece cerca del jugador que menos tiene a su alrededor. Si la base se llenó primero, los guardias tranquilos que ningún jugador puede ver dejan sitio. Vuelven más tarde, o enseguida si hay un enemigo cerca. Los guardias en combate, la defensa antiaérea, la artillería, las aeronaves y el transporte se quedan. Partes de una base grande pueden parecer vacías. Con un solo jugador no cambia nada. Por defecto es No.</Spanish>
+    <French>Pour les missions où des joueurs sont dans une base pendant que d'autres combattent ailleurs. Quand la limite de groupes actifs est atteinte, le groupe suivant apparaît près du joueur qui en a le moins autour de lui. Si la base s'est remplie en premier, les gardes au calme qu'aucun joueur ne peut voir laissent leur place. Ils reviennent plus tard, ou tout de suite si un ennemi approche. Les gardes au combat, la défense antiaérienne, l'artillerie, les aéronefs et le transport restent. Certaines parties d'une grande base peuvent sembler vides. Avec un seul joueur, rien ne change. No par défaut.</French>
+    <Portuguese>Para missões em que alguns jogadores estão numa base e outros combatem noutro lugar. Com o limite de grupos ativos cheio, o próximo grupo aparece perto do jogador que tem menos à sua volta. Se a base encheu primeiro, os guardas tranquilos que nenhum jogador consegue ver dão lugar. Voltam mais tarde, ou logo que haja um inimigo por perto. Guardas em combate, defesa antiaérea, artilharia, aeronaves e transporte ficam. Partes de uma base grande podem parecer vazias. Com um só jogador nada muda. O padrão é No.</Portuguese>
+    <Russian>Для миссий, где одни игроки на базе, а другие воюют в другом месте. Когда лимит активных групп заполнен, следующая группа появляется рядом с тем игроком, у которого их меньше всего. Если база заполнилась первой, спокойная охрана, которую никто из игроков не видит, уступает место. Она вернётся позже или сразу, если рядом появится враг. Охрана в бою, ПВО, артиллерия, авиация и транспорт остаются. Часть большой базы может казаться пустой. С одним игроком ничего не меняется. По умолчанию No.</Russian>
+</Key>
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_SPAWN_VEHICLE_RADIUS">
     <English>Vehicle Spawn Radius (m):</English>
 </Key>

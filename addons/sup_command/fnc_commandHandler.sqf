@@ -2093,6 +2093,8 @@ switch(_operation) do {
 
                     _player hideObjectGlobal true;
 
+                    // with Share Places between Players on, the group they watch comes in before the others waiting
+                    _player setVariable ["ALiVE_fairMovedTo", [_profileID, time]];
                     _player setPos _position;
 
                     waitUntil {_profile select 2 select 1}; // active

@@ -17,7 +17,8 @@ Notes:
       may be despawned
     - Validates queue entries immediately before executing them
     - A profile that cannot get an Active Limiter slot stays queued and virtual;
-      freed slots go to the queued profile nearest a spawn source
+      freed slots go to the queued profile nearest a spawn source, or with
+      Share Places between Players on to the player with the fewest groups up
 
 Parameters:
 HashMap - Profile activation coordinator
@@ -153,6 +154,18 @@ if !(_despawnQueue isEqualTo []) then {
             _spawnedAtByID deleteAt _profileID;
             private _profile = _profilesById get _profileID;
 
+            // Share Places between Players: a guard let go a moment ago that is in a fight by now, or near or in sight of a
+            // player, stays where it is
+            if (
+                !_ghost && {!isNil "_profile"} &&
+                {missionNamespace getVariable ["ALiVE_fairShare",false]} &&
+                {(_profile select 2) select 1} &&
+                {_profileID in (missionNamespace getVariable ["ALiVE_fairLetGo",createHashMap])}
+            ) then {
+                private _at = _activators findIf { (_x get "id") isEqualTo "playerProximity" };
+                if (_at > -1 && {[_activators select _at,"fairKeep",_profile select 2] call ALiVE_fnc_profileActivatorPlayerProximity}) then { _profile = nil };
+            };
+
             if (!isNil "_profile") then {
                 private _profileData = _profile select 2;
                 private _leader = _profileData select 10;
@@ -228,6 +241,14 @@ while {
 };
 
 _coordinator set ["spawnQueueSweepCursor",_sweepCursor];
+
+// read by the player activator while places are shared between players: what is on its way in, when each group came in
+// and since when the Active Limiter has been turning groups away
+if (missionNamespace getVariable ["ALiVE_fairShare",false]) then {
+    ALiVE_fairPending = _pendingSpawns;
+    ALiVE_fairSpawnedAt = _spawnedAtByID;
+    ALiVE_fairFullSince = _coordinator getOrDefault ["limiterFullSince",0];
+};
 
 // Contention can end by the queue draining rather than by a slot freeing, and
 // the block below never runs on an empty queue, so clear the settle timer here.
@@ -310,14 +331,30 @@ if (
         };
     };
 
-    if (_freeSlots > 0) then {
+    // Share Places between Players: one called in for an enemy near it, or that a player joined or watches, with no guard able to
+    // make room for it, comes in one over the limit. Only from exactly full, so it is never more than one
+    private _overID = "";
+    if (_freeSlots == 0 && {missionNamespace getVariable ["ALiVE_fairShare",false]}) then {
+        {
+            if (_y param [2,false] && {_x in _spawnQueueMembership} && {!(_x in _pendingSpawns)} && {!isNil {_claimCounts get _x}}) exitWith {
+                private _profile = _profilesById get _x;
+                if (!isNil "_profile" && {!((_profile select 2) select 1)} && {!([_profile,"locked",false] call ALiVE_fnc_hashGet)}) then { _overID = _x };
+            };
+        } forEach (missionNamespace getVariable ["ALiVE_fairCalled",createHashMap]);
+    };
+
+    if (_freeSlots > 0 || {_overID != ""}) then {
         private _profileToSpawn = nil;
         private _spawnIndex = 0;
+        if (_overID != "") then {
+            _spawnIndex = _spawnQueue find _overID;
+            if (_spawnIndex > -1) then { _profileToSpawn = _profilesById get _overID };
+        };
 
         // Nearest first too whenever more than a few are waiting. With spawns paced one unit at a time,
         // 25 squads claimed together take about a minute to come in, and arrival order (the spatial grid's
         // order, not distance) could leave the squad 100 m away until last.
-        if (_contended || {count _spawnQueue > 3}) then {
+        if (_overID == "" && {_contended || {count _spawnQueue > 3}}) then {
             ///////////////////////////////////////
             //   Pick the Nearest Queued Profile
             ///////////////////////////////////////
@@ -376,6 +413,8 @@ if (
             // product in the same place. Entries past the budget wait their
             // turn as the head shrinks; nothing is ever skipped for good.
             private _bestDistance = 1e10;
+            // Share Places between Players: empty with the setting off or fewer than two players, and then this is nearest first
+            private _fairAreas = if (missionNamespace getVariable ["ALiVE_fairShare",false]) then { missionNamespace getVariable ["ALiVE_fairAreas",[]] } else { [] };
             private _index = 0;
             private _scanBudget = 1 max (100 min floor (2000 / (1 max (count _sourcePositions))));
 
@@ -402,6 +441,15 @@ if (
                     {
                         _distance = _distance min (_position distance _x);
                     } forEach _sourcePositions;
+
+                    // the player with the fewest groups up goes first, then the nearest. Out of everyone's reach: last, as before
+                    if (_fairAreas isNotEqualTo []) then {
+                        private _fewest = 500;
+                        { if ((_x select 3) < _fewest && {_position distance2D (_x select 0) <= (_x select 1)}) then { _fewest = _x select 3 } } forEach _fairAreas;
+                        _distance = _distance + _fewest * 1e5;
+                        // a guard called back for an enemy near it, or the group a player was moved to, goes before everyone
+                        if (_profileID in (missionNamespace getVariable ["ALiVE_fairCalled",createHashMap])) then { _distance = -1 };
+                    };
 
                     if (isNil "_profileToSpawn" || {_distance < _bestDistance}) then {
                         // Locked is checked only on a would-be winner: it is a
@@ -431,7 +479,7 @@ if (
             // Its own budget, deliberately. The sweep above spends a separate
             // one every frame, and sharing a counter with it would leave this
             // loop nothing to spend and stop the spawner dead under the cap.
-            private _fifoChecksRemaining = 10;
+            private _fifoChecksRemaining = [0,10] select (_overID == "");
 
             while {
                 _fifoChecksRemaining > 0 &&
@@ -458,6 +506,27 @@ if (
                     _fifoChecksRemaining = _fifoChecksRemaining - 1;
                 } else {
                     _profileToSpawn = _profile;
+                };
+            };
+        };
+
+        // Share Places between Players: a guard on its way back doesn't appear where a player sees it. It was out of sight when
+        // it was put in the queue, but that can be a while ago. It is let go again for now (the activator looks every few
+        // seconds) and the next one in the queue has the place. One called back for an enemy, or joined or watched, comes in
+        if (!isNil "_profileToSpawn" && {missionNamespace getVariable ["ALiVE_fairShare",false]}) then {
+            private _data = _profileToSpawn select 2;
+            private _id = _data select 4;
+            private _back = (missionNamespace getVariable ["ALiVE_fairBack",createHashMap]) get _id;
+            if (!isNil "_back") then {
+                _back params ["_letAt","_from"];
+                [nil,"fairPlaces",_profileToSpawn] call ALiVE_fnc_profileActivatorPlayerProximity;
+                if (!(_id in ALiVE_fairCalled) && {time >= _from} && {[nil,"fairSeen",_data] call ALiVE_fnc_profileActivatorPlayerProximity}) then {
+                    _spawnQueue deleteAt _spawnIndex;
+                    _spawnQueueMembership deleteAt _id;
+                    ALiVE_fairLetGo set [_id,_letAt];
+                    _profileToSpawn = nil;
+                } else {
+                    ALiVE_fairLetGo deleteAt _id;
                 };
             };
         };
@@ -520,6 +589,20 @@ if (
             // stall every other spawn for 15 s.
             _coordinator set ["spawnGap",((_spawnCost max 1) * ALiVE_smoothSpawn / ((missionNamespace getVariable ["ALiVE_spawnStreams",1]) max 1)) min 5];
             _spawnedAtByID set [_profileID,time];
+
+            if (missionNamespace getVariable ["ALiVE_fairShare",false]) then {
+                if ((_profileData select 5) == "entity") then {
+                    // counted at once, as the areas are only listed again at the end of the activator's round
+                    { if ((_profileData select 2) distance2D (_x select 0) <= (_x select 2)) then { _x set [3,(_x select 3) + 1] } } forEach (missionNamespace getVariable ["ALiVE_fairAreas",[]]);
+                };
+                // A guard that was let go and comes back near a player: its garrison order may seat it straight away
+                // (fnc_garrison.sqf). Kept off the profile, which would be saved with a time that means nothing after a load
+                if (_profileID in (missionNamespace getVariable ["ALiVE_fairLetAt",createHashMap])) then {
+                    if (isNil "ALiVE_fairBackAt") then { ALiVE_fairBackAt = createHashMap };
+                    { if (time - (ALiVE_fairBackAt get _x) > 60) then { ALiVE_fairBackAt deleteAt _x } } forEach (keys ALiVE_fairBackAt);
+                    ALiVE_fairBackAt set [_profileID,time];
+                };
+            };
         };
     };
     // Limiter full: everything queued stays queued and virtual. lastSpawnTime

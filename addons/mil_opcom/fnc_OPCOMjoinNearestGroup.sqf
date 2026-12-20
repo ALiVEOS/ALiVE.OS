@@ -60,7 +60,8 @@ _pos = [_profile,"position"] call ALiVE_fnc_HashGet;
 
 sleep 4;
 
-{_x setposATL _pos} foreach _groupUnits;
+// with Share Places between Players on, the group they are moved to comes in at once
+{_x setVariable ["ALiVE_fairMovedTo", [_entityID, time]]; _x setposATL _pos} foreach _groupUnits;
 waituntil {sleep 1; [_profile,"active"] call ALiVE_fnc_HashGet}; 
 
 sleep 1;
