@@ -176,6 +176,16 @@ switch(_operation) do {
 
     case "handleEvent": {
 
+        // Joining, taking over and spectating wait on things, so they run in a script of their own. A spawned
+        // script still counts as sent from the player's machine but doesn't see the mark the tablet's route
+        // set, so it is named again here: what gets this far has already passed the check at the top.
+        private _runOp = {
+            [_logic, _this, _data] spawn {
+                private _ALiVE_scomTabletCaller = objNull;
+                _this call MAINCLASS;
+            };
+        };
+
         if (_args isEqualType []) then {
 
             _args params ["_type","_data"];
@@ -241,19 +251,19 @@ switch(_operation) do {
 
                     private _playerID = if (_data isEqualType [] && {count _data > 0}) then {_data select 0} else {""};
                     [_logic,format ["opsInstantJoinCancelled_%1",_playerID],false] call ALiVE_fnc_hashSet;
-                    [_logic,"opsJoinGroup", _data] spawn MAINCLASS;
+                    "opsJoinGroup" call _runOp;
 
                 };
 
                 case "OPS_TAKEOVER_UNIT": {
 
-                    [_logic,"opsTakeoverUnit",_data] spawn MAINCLASS;
+                    "opsTakeoverUnit" call _runOp;
 
                 };
 
                 case "OPS_JOIN_HANDOFF_COMPLETE": {
 
-                    [_logic,"opsJoinHandoffComplete",_data] spawn MAINCLASS;
+                    "opsJoinHandoffComplete" call _runOp;
 
                 };
 
@@ -265,7 +275,7 @@ switch(_operation) do {
 
                 case "OPS_JOIN_PLAYER_RESPAWNED": {
 
-                    [_logic,"opsJoinPlayerRespawned",_data] spawn MAINCLASS;
+                    "opsJoinPlayerRespawned" call _runOp;
 
                 };
 
@@ -273,13 +283,13 @@ switch(_operation) do {
 
                     private _playerID = if (_data isEqualType [] && {count _data > 0}) then {_data select 0} else {""};
                     [_logic,format ["opsInstantJoinCancelled_%1",_playerID],true] call ALiVE_fnc_hashSet;
-                    [_logic,"opsCancelJoinActive",_data] spawn MAINCLASS;
+                    "opsCancelJoinActive" call _runOp;
 
                 };
 
                 case "OPS_JOIN_RESTORE_COMPLETE": {
 
-                    [_logic,"opsJoinRestoreComplete",_data] spawn MAINCLASS;
+                    "opsJoinRestoreComplete" call _runOp;
 
                 };
 
@@ -293,7 +303,7 @@ switch(_operation) do {
 
                 case "OPS_SPECTATE_GROUP": {
 
-                    [_logic,"opsSpectateGroup", _data] spawn MAINCLASS;
+                    "opsSpectateGroup" call _runOp;
 
                 };
 
