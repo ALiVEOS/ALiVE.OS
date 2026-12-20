@@ -78,7 +78,6 @@ Built by Arma community veterans, the **Advanced Light Infantry Virtual Environm
 - Saving is local now. A mission that was set to save to the cloud saves on the host instead.
 - The old `@ALiVEServer` mod is no longer used.
 - The War Room uses the server mod `@alive_wr`.
-- New Virtual AI System modules start with an Active Limiter of 50 groups. Missions already saved keep their value.
 
 #### Content for other mods and CDLC
 ALiVE ships support for some mods and Creator DLC in its `addons` folder. Each part loads only when the mod it needs is loaded too, and is skipped quietly otherwise, so there is nothing to copy in or out:
