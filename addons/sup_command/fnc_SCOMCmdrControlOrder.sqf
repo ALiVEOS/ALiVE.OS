@@ -39,7 +39,8 @@ Jman
 ---------------------------------------------------------------------------- */
 
 if (!isServer) exitWith { [false, "refused"] };
-if (isRemoteExecuted) exitWith {
+// (a Zeus's own control comes this way too, once ALiVE_fnc_zeusRequest has checked who sent it)
+if (isRemoteExecuted && {isNil "_ALiVE_zeusCaller"}) exitWith {
     ["ALiVE SCOM - War Room commander control: refused a call sent by remoteExec from machine %1", remoteExecutedOwner] call ALiVE_fnc_dump;
     [false, "refused"]
 };

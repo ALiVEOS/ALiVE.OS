@@ -1238,10 +1238,11 @@ switch (_action) do {
             default { [_side, "stance", _op] };
         };
         _call pushBack format ["Zeus (%1)", name _caller];
-        // ALIVE_fnc_SCOMCmdrControlOrder refuses any call that came by remoteExec, as this one did (from the Zeus's
-        // machine, checked by zeusRequest); a script of the server's own runs it
+        // ALIVE_fnc_SCOMCmdrControlOrder refuses a call that came by remoteExec, as this one did, unless it is named as
+        // one zeusRequest has checked. A spawned script doesn't see that name, so it is named again here
         [_call, _caller, _sideName, _op] spawn {
             params ["_call", "_caller", "_sideName", "_op"];
+            private _ALiVE_zeusCaller = _caller;
             private _r = _call call ALIVE_fnc_SCOMCmdrControlOrder;
             if (_r select 0) then {
                 ["STR_ALIVE_ZEUS_CONTROL_DONE", [(_call select 0) call _sideName, _r select 1]] remoteExecCall ["ALiVE_fnc_zeusFeedback", _caller];

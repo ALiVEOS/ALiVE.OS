@@ -78,6 +78,9 @@ switch (_op) do {
         // one watch for every site, started the first time one goes down
         if (isNil "ALiVE_siteClockWatch" || {scriptDone ALiVE_siteClockWatch}) then {
             ALiVE_siteClockWatch = [] spawn {
+                // started by a player's request, the watch counts as sent from their machine for good: these names let
+                // the calls it makes when a site is due through the checks of the rally point, hub and FOB code
+                private _ALiVE_rallyInner = true;
                 while { true } do {
                     sleep 1;
                     private _t = [time, serverTime] select isMultiplayer;
@@ -94,7 +97,12 @@ switch (_op) do {
                             (_x select 1) params ["", "_fn", "_call"];
                             private _code = missionNamespace getVariable [_fn, {}];
                             // each in its own script, so one that waits holds up no other
-                            [_code, _call] spawn { params ["_code", "_call"]; _call call _code };
+                            [_code, _call] spawn {
+                                params ["_code", "_call"];
+                                private _ALiVE_rallyInner = true;
+                                private _ALiVE_fobCaller = objNull;
+                                _call call _code;
+                            };
                         } forEach _due;
                     };
                 };
