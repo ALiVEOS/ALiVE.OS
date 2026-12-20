@@ -8355,7 +8355,45 @@ class Mission
 						};
 					};
 				};
-				nAttributes=15;
+				class Attribute15
+				{
+					property="ALiVE_mil_placement_custom_fieldCount";
+					expression="_this setVariable ['fieldCount',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"STRING"
+								};
+							};
+							value="2";
+						};
+					};
+				};
+				class Attribute16
+				{
+					property="ALiVE_mil_placement_custom_fieldDuty";
+					expression="_this setVariable ['fieldDuty',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"STRING"
+								};
+							};
+							value="PATROL";
+						};
+					};
+				};
+				nAttributes=17;
 			};
 		};
 		class Item140
@@ -9050,7 +9088,26 @@ class Mission
 						};
 					};
 				};
-				nAttributes=30;
+				class Attribute30
+				{
+					property="ALiVE_MIL_C2ISTAR_frontLineShow";
+					expression="_this setVariable ['frontLineShow',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"STRING"
+								};
+							};
+							value="tablet";
+						};
+					};
+				};
+				nAttributes=31;
 			};
 		};
 		class Item142

@@ -3270,7 +3270,26 @@ class Mission
 								};
 							};
 						};
-						nAttributes=23;
+						class Attribute23
+						{
+							property="ALiVE_mil_opcom_intelChanceLeaders";
+							expression="_this setVariable ['intelChanceLeaders',_value,true];";
+							class Value
+							{
+								class data
+								{
+									class type
+									{
+										type[]=
+										{
+											"STRING"
+										};
+									};
+									value="50";
+								};
+							};
+						};
+						nAttributes=24;
 					};
 				};
 				class Item7
@@ -4413,7 +4432,26 @@ class Mission
 								};
 							};
 						};
-						nAttributes=34;
+						class Attribute34
+						{
+							property="ALiVE_MIL_C2ISTAR_frontLineShow";
+							expression="_this setVariable ['frontLineShow',_value,true];";
+							class Value
+							{
+								class data
+								{
+									class type
+									{
+										type[]=
+										{
+											"STRING"
+										};
+									};
+									value="tablet";
+								};
+							};
+						};
+						nAttributes=35;
 					};
 				};
 				class Item11
@@ -5915,7 +5953,26 @@ class Mission
 								};
 							};
 						};
-						nAttributes=22;
+						class Attribute22
+						{
+							property="ALiVE_mil_opcom_intelChanceLeaders";
+							expression="_this setVariable ['intelChanceLeaders',_value,true];";
+							class Value
+							{
+								class data
+								{
+									class type
+									{
+										type[]=
+										{
+											"STRING"
+										};
+									};
+									value="50";
+								};
+							};
+						};
+						nAttributes=23;
 					};
 				};
 				class Item15

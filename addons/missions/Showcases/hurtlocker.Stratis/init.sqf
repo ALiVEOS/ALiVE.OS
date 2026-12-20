@@ -19,7 +19,7 @@ Stratis is reeling from a brutal insurgency campaign. After the war only small p
 sleep 15;
 
 titleText ["
-Orders are to recon the towns and villages across Stratis to determine threat. Clear all enemy within boundaries in order to regain control of the island. There is an extreme threat of IEDs, VB-IEDs and highly likely that militia have established roadblocks on roads leading into towns and villages. Civilians have long since been evacuated, slaughtered or removed from the island. You must disarm, disable or destroy all IEDs to enable civilians to move back to the island. Your small team has transport support available from the local airfield.
+Orders are to recon the towns and villages across Stratis to determine threat. Clear all enemy within boundaries in order to regain control of the island. There is an extreme threat of IEDs, VB-IEDs and highly likely that militia have established roadblocks on roads leading into towns and villages. Some civilians still live there, so check your targets. Watch for explosive drones, and for ambushes near IEDs. You must disarm, disable or destroy all IEDs to make the island safe for them again. Your small team has transport support available from the local airfield.
 ", "BLACK IN",9999];
 
 sleep 30;

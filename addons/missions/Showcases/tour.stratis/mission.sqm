@@ -8,7 +8,7 @@ class EditorData
 	toggles=1;
 	class ItemIDProvider
 	{
-		nextID=106;
+		nextID=107;
 	};
 	class MarkerIDProvider
 	{
@@ -235,7 +235,7 @@ class Mission
 	};
 	class Entities
 	{
-		items=64;
+		items=65;
 		class Item0
 		{
 			dataType="Marker";
@@ -12828,7 +12828,26 @@ class Mission
 						};
 					};
 				};
-				nAttributes=1;
+				class Attribute1
+				{
+					property="ALiVE_sup_rally_leaderRallyKeep";
+					expression="_this setVariable ['leaderRallyKeep',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"STRING"
+								};
+							};
+							value="true";
+						};
+					};
+				};
+				nAttributes=2;
 			};
 		};
 		class Item62
@@ -12880,7 +12899,26 @@ class Mission
 						};
 					};
 				};
-				nAttributes=2;
+				class Attribute2
+				{
+					property="ALiVE_mil_ied_Clutter_Decoys";
+					expression="_this setVariable ['Clutter_Decoys',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"STRING"
+								};
+							};
+							value="3";
+						};
+					};
+				};
+				nAttributes=3;
 			};
 		};
 		class Item63
@@ -12892,6 +12930,16 @@ class Mission
 			};
 			id=105;
 			type="ALiVE_sys_craters";
+		};
+		class Item64
+		{
+			dataType="Logic";
+			class PositionInfo
+			{
+				position[]={600,0,6800};
+			};
+			id=106;
+			type="ALiVE_mil_fieldworks";
 		};
 	};
 	class Connections

@@ -47,7 +47,7 @@ if (hasInterface && {!isMultiplayer}) then {
 
 	_object setCaptive false;
 
-        _title = "<t size='1.5' color='#68a7b7' shadow='1'>SABOTAGE</t><br/>";
+        _title = "<t size='1.5' color='#68a7b7' shadow='1'>AIR SUPERIORITY</t><br/>";
         _text = format["%1<t>FARP has been established southeast of the main island! Arsenal and Garage is available!</t>",_title];
 
         ["openSideSmall",0.4] call ALIVE_fnc_displayMenu;
@@ -55,7 +55,7 @@ if (hasInterface && {!isMultiplayer}) then {
 
         sleep 10;
 
-        _title = "<t size='1.5' color='#68a7b7' shadow='1'>SABOTAGE</t><br/>";
+        _title = "<t size='1.5' color='#68a7b7' shadow='1'>AIR SUPERIORITY</t><br/>";
         _text = format["%1<t>Disable AAA installations along the coastline to minimize the opposing ground-to-air threat!</t>",_title];
 
         ["openSideSmall",0.4] call ALIVE_fnc_displayMenu;
@@ -63,7 +63,7 @@ if (hasInterface && {!isMultiplayer}) then {
 
         sleep 10;
 
-        _title = "<t size='1.5' color='#68a7b7' shadow='1'>SABOTAGE</t><br/>";
+        _title = "<t size='1.5' color='#68a7b7' shadow='1'>AIR SUPERIORITY</t><br/>";
         _text = format["%1<t>Enemy forces are inbound to the BLUFOR FAOB! Keeping up operational effectiveness has top priority!</t>",_title];
 
         ["openSideSmall",0.4] call ALIVE_fnc_displayMenu;
@@ -71,7 +71,7 @@ if (hasInterface && {!isMultiplayer}) then {
 
         sleep 10;
 
-        _title = "<t size='1.5' color='#68a7b7' shadow='1'>SABOTAGE</t><br/>";
+        _title = "<t size='1.5' color='#68a7b7' shadow='1'>AIR SUPERIORITY</t><br/>";
         _text = format["%1<t>Special objectives will be issued through the ALiVE task system if available! Be aware that this mission is persistent!</t>",_title];
 
         ["openSideSmall",0.4] call ALIVE_fnc_displayMenu;

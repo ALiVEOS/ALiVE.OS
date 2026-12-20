@@ -4914,7 +4914,26 @@ class Mission
 						};
 					};
 				};
-				nAttributes=14;
+				class Attribute14
+				{
+					property="ALiVE_mil_opcom_stageForward";
+					expression="_this setVariable ['stageForward',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"STRING"
+								};
+							};
+							value="true";
+						};
+					};
+				};
+				nAttributes=15;
 			};
 		};
 		class Item44

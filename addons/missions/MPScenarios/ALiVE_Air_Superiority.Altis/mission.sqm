@@ -4340,7 +4340,26 @@ class Mission
 						};
 					};
 				};
-				nAttributes=14;
+				class Attribute14
+				{
+					property="ALiVE_mil_opcom_rescueAirCrews";
+					expression="_this setVariable ['rescueAirCrews',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"STRING"
+								};
+							};
+							value="true";
+						};
+					};
+				};
+				nAttributes=15;
 			};
 		};
 		class Item25
@@ -7289,7 +7308,26 @@ class Mission
 						};
 					};
 				};
-				nAttributes=14;
+				class Attribute14
+				{
+					property="ALiVE_mil_opcom_rescueAirCrews";
+					expression="_this setVariable ['rescueAirCrews',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"STRING"
+								};
+							};
+							value="true";
+						};
+					};
+				};
+				nAttributes=15;
 			};
 		};
 		class Item87

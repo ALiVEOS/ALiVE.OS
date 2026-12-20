@@ -2294,7 +2294,26 @@ class Mission
 						};
 					};
 				};
-				nAttributes=12;
+				class Attribute12
+				{
+					property="ALiVE_mil_opcom_shipSpecOps";
+					expression="_this setVariable ['shipSpecOps',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"STRING"
+								};
+							};
+							value="2";
+						};
+					};
+				};
+				nAttributes=13;
 			};
 		};
 		class Item19
@@ -3084,7 +3103,26 @@ class Mission
 						};
 					};
 				};
-				nAttributes=18;
+				class Attribute18
+				{
+					property="ALiVE_civ_placement_roadblockStaticWeapons";
+					expression="_this setVariable ['roadblockStaticWeapons',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"STRING"
+								};
+							};
+							value="1";
+						};
+					};
+				};
+				nAttributes=19;
 			};
 		};
 		class Item21

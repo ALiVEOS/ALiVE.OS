@@ -1706,7 +1706,26 @@ class Mission
 						};
 					};
 				};
-				nAttributes=31;
+				class Attribute31
+				{
+					property="ALiVE_MIL_C2ISTAR_frontLineShow";
+					expression="_this setVariable ['frontLineShow',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"STRING"
+								};
+							};
+							value="off";
+						};
+					};
+				};
+				nAttributes=32;
 			};
 		};
 		class Item25
@@ -3310,7 +3329,83 @@ class Mission
 						};
 					};
 				};
-				nAttributes=15;
+				class Attribute15
+				{
+					property="ALiVE_mil_ied_Clutter_Decoys";
+					expression="_this setVariable ['Clutter_Decoys',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"STRING"
+								};
+							};
+							value="6";
+						};
+					};
+				};
+				class Attribute16
+				{
+					property="ALiVE_mil_ied_Clutter_Cover";
+					expression="_this setVariable ['Clutter_Cover',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"STRING"
+								};
+							};
+							value="1";
+						};
+					};
+				};
+				class Attribute17
+				{
+					property="ALiVE_mil_ied_IED_Ambush_Chance";
+					expression="_this setVariable ['IED_Ambush_Chance',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"STRING"
+								};
+							};
+							value="25";
+						};
+					};
+				};
+				class Attribute18
+				{
+					property="ALiVE_mil_ied_IED_Ambush_Waiting";
+					expression="_this setVariable ['IED_Ambush_Waiting',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"STRING"
+								};
+							};
+							value="1";
+						};
+					};
+				};
+				nAttributes=19;
 			};
 		};
 		class Item30
@@ -3795,7 +3890,26 @@ class Mission
 						};
 					};
 				};
-				nAttributes=18;
+				class Attribute18
+				{
+					property="ALiVE_civ_placement_roadblockStaticWeapons";
+					expression="_this setVariable ['roadblockStaticWeapons',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"STRING"
+								};
+							};
+							value="1";
+						};
+					};
+				};
+				nAttributes=19;
 			};
 		};
 		class Item32
@@ -4878,7 +4992,26 @@ class Mission
 						};
 					};
 				};
-				nAttributes=12;
+				class Attribute12
+				{
+					property="ALiVE_mil_opcom_asym_roadblockStatics";
+					expression="_this setVariable ['asym_roadblockStatics',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"STRING"
+								};
+							};
+							value="1";
+						};
+					};
+				};
+				nAttributes=13;
 			};
 		};
 		class Item36
@@ -4900,6 +5033,29 @@ class Mission
 			};
 			id=102;
 			type="ALiVE_amb_civ_population";
+			class CustomAttributes
+			{
+				class Attribute0
+				{
+					property="ALiVE_amb_civ_population_civTasksEnabled";
+					expression="_this setVariable ['civTasksEnabled',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"STRING"
+								};
+							};
+							value="true";
+						};
+					};
+				};
+				nAttributes=1;
+			};
 		};
 		class Item38
 		{

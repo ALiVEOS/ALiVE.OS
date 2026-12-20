@@ -515,7 +515,11 @@ SABOTAGE_fnc_initServer = {
     if !(isServer) exitwith {};
 
     //Spawn Destroy Loop - 5 secs
-    [] spawn {waitUntil {sleep 5; ["GUER",50] call SABOTAGE_fnc_destroyHideoutsServer; false}};
+    // not before ALiVE's groups are there: the combat handler is made right after the profile handler is ready
+    [] spawn {
+        waitUntil {sleep 1; !isNil "ALIVE_profileCombatHandler"};
+        waitUntil {sleep 5; ["GUER",50] call SABOTAGE_fnc_destroyHideoutsServer; false};
+    };
 
     //Spawn Save Loop - 60 secs
     [] spawn {waitUntil {sleep 60; call Sabotage_fnc_SaveServer; false}};

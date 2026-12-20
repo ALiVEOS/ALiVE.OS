@@ -3101,7 +3101,26 @@ class Mission
 						};
 					};
 				};
-				nAttributes=18;
+				class Attribute18
+				{
+					property="ALiVE_civ_placement_roadblockStaticWeapons";
+					expression="_this setVariable ['roadblockStaticWeapons',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"STRING"
+								};
+							};
+							value="1";
+						};
+					};
+				};
+				nAttributes=19;
 			};
 		};
 		class Item56
@@ -3643,7 +3662,26 @@ class Mission
 						};
 					};
 				};
-				nAttributes=12;
+				class Attribute12
+				{
+					property="ALiVE_mil_opcom_intelChanceLeaders";
+					expression="_this setVariable ['intelChanceLeaders',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"STRING"
+								};
+							};
+							value="50";
+						};
+					};
+				};
+				nAttributes=13;
 			};
 		};
 		class Item58
@@ -9143,7 +9181,26 @@ class Mission
 						};
 					};
 				};
-				nAttributes=31;
+				class Attribute31
+				{
+					property="ALiVE_MIL_C2ISTAR_frontLineShow";
+					expression="_this setVariable ['frontLineShow',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"STRING"
+								};
+							};
+							value="tablet";
+						};
+					};
+				};
+				nAttributes=32;
 			};
 		};
 		class Item90
@@ -9196,7 +9253,26 @@ class Mission
 						};
 					};
 				};
-				nAttributes=1;
+				class Attribute1
+				{
+					property="ALiVE_sup_rally_leaderRallyKeep";
+					expression="_this setVariable ['leaderRallyKeep',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"STRING"
+								};
+							};
+							value="true";
+						};
+					};
+				};
+				nAttributes=2;
 			};
 		};
 	};

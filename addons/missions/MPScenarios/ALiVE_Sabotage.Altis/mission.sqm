@@ -4252,7 +4252,26 @@ class Mission
 						};
 					};
 				};
-				nAttributes=30;
+				class Attribute30
+				{
+					property="ALiVE_MIL_C2ISTAR_frontLineShow";
+					expression="_this setVariable ['frontLineShow',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"STRING"
+								};
+							};
+							value="off";
+						};
+					};
+				};
+				nAttributes=31;
 			};
 		};
 		class Item41
@@ -5244,7 +5263,26 @@ class Mission
 						};
 					};
 				};
-				nAttributes=18;
+				class Attribute18
+				{
+					property="ALiVE_civ_placement_roadblockStaticWeapons";
+					expression="_this setVariable ['roadblockStaticWeapons',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"STRING"
+								};
+							};
+							value="1";
+						};
+					};
+				};
+				nAttributes=19;
 			};
 		};
 		class Item44
