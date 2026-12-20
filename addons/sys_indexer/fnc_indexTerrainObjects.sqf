@@ -120,7 +120,8 @@ private _tab3 = toString [9, 9, 9];
     format ["%1[""%2"",%3%1%1[%3", _tab, _model, endl] call _fnc_put;
     private _n = count _list;
     for "_i" from 0 to (_n - 1) step 2000 do {
-        private _part = (_list select [_i, 2000]) apply { format ["%1[%2,[%3,%4]]", _tab3, _x select 0, _x select 1 select 0, _x select 1 select 1] };
+        // toFixed keeps every digit of the ID: format writes 4050763 as 4.05076e+06, which is another object's ID
+        private _part = (_list select [_i, 2000]) apply { format ["%1[%2,[%3,%4]]", _tab3, (_x select 0) toFixed 0, _x select 1 select 0, _x select 1 select 1] };
         ((_part joinString ("," + endl)) + (["", "," + endl] select (_i + 2000 < _n))) call _fnc_put;
     };
     format ["%2%1%1]%2%1]%3%2", _tab, endl, ["", ","] select (_forEachIndex < count wrp_objects - 1)] call _fnc_put;
