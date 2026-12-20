@@ -1,11 +1,11 @@
-// ALiVE 3 index v3.1, made 2026-11-16 by the ALiVE web indexer, building positions measured
+// ALiVE 3 index v3.1, made 2026-12-20 by the ALiVE web indexer, building positions measured
 private["_worldName"];
 
 _worldName = tolower(worldName);
 
-["SETTING UP MAP: m_39rvp946800s409 (ALiVE 3 index v3.1, 2026-11-16)"] call ALiVE_fnc_dump;
+["SETTING UP MAP: m_39rvp946800s409 (ALiVE 3 index v3.1, 2026-12-20)"] call ALiVE_fnc_dump;
 
-ALiVE_indexVersion = ["3.1", "2026-11-16", "web", true];
+ALiVE_indexVersion = ["3.1", "2026-12-20", "web", true];
 
 ALIVE_Indexing_Blacklist = [];
 ALIVE_militaryBuildingTypes = [];

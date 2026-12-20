@@ -1,11 +1,11 @@
-// ALiVE 3 index v3.1, made 2026-11-21 by the ALiVE web indexer, building positions measured
+// ALiVE 3 index v3.1, made 2026-12-20 by the ALiVE web indexer, building positions measured
 private["_worldName"];
 
 _worldName = tolower(worldName);
 
-["SETTING UP MAP: bro_oregon (ALiVE 3 index v3.1, 2026-11-21)"] call ALiVE_fnc_dump;
+["SETTING UP MAP: bro_oregon (ALiVE 3 index v3.1, 2026-12-20)"] call ALiVE_fnc_dump;
 
-ALiVE_indexVersion = ["3.1", "2026-11-21", "web", true];
+ALiVE_indexVersion = ["3.1", "2026-12-20", "web", true];
 
 ALIVE_Indexing_Blacklist = [];
 ALIVE_militaryBuildingTypes = [];
@@ -42,7 +42,6 @@ ALiVE_mapCompositionType = "Woodland";
         "bro_structures\overhangs\bro_overhang_10m.p3d",
         "bro_structures\overhangs\bro_overhang_half_10m.p3d",
         "bro_structures\parking\bro_parking_1.p3d",
-        "bro_structures\suburb\bro_suburb_4_siding_mirror.p3d",
         "bromine\bro_oregon_assets\bro_runway_flush_white.p3d"
     ];
 
@@ -170,6 +169,7 @@ ALiVE_mapCompositionType = "Woodland";
         "bro_structures\suburb\bro_suburb_2.p3d",
         "bro_structures\suburb\bro_suburb_2_siding.p3d",
         "bro_structures\suburb\bro_suburb_4_siding.p3d",
+        "bro_structures\suburb\bro_suburb_4_siding_mirror.p3d",
         "bro_structures\suburb_2\bro_suburb_ranch_1.p3d",
         "bro_structures\suburb_2\bro_suburb_ranch_2.p3d",
         "bro_structures\suburb_2\bro_suburb_ranch_3.p3d",

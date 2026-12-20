@@ -1,11 +1,11 @@
-// ALiVE 3 index v3.1, made 2026-11-16 by the ALiVE web indexer, building positions measured
+// ALiVE 3 index v3.1, made 2026-12-20 by the ALiVE web indexer, building positions measured
 private["_worldName"];
 
 _worldName = tolower(worldName);
 
-["SETTING UP MAP: archie_w (ALiVE 3 index v3.1, 2026-11-16)"] call ALiVE_fnc_dump;
+["SETTING UP MAP: archie_w (ALiVE 3 index v3.1, 2026-12-20)"] call ALiVE_fnc_dump;
 
-ALiVE_indexVersion = ["3.1", "2026-11-16", "web", true];
+ALiVE_indexVersion = ["3.1", "2026-12-20", "web", true];
 
 ALIVE_Indexing_Blacklist = [];
 ALIVE_militaryBuildingTypes = [];
@@ -34,7 +34,6 @@ ALiVE_mapCompositionType = "Woodland";
  if (tolower(_worldName) == "archie_w") then {
     ALIVE_Indexing_Blacklist = ALIVE_Indexing_Blacklist + [
         "a3\props_f_aow\items\decorative\coffin_02_f.p3d",
-        "a3\props_f_decade\objectives\ruggedterminal_01_communications_hub_f.p3d",
         "a3\props_f_enoch\military\camps\portablelight_02_double_f.p3d",
         "a3\props_f_enoch\military\camps\portablelight_02_folded_f.p3d",
         "a3\props_f_enoch\military\camps\portablelight_02_single_f.p3d",
@@ -460,6 +459,7 @@ ALiVE_mapCompositionType = "Woodland";
     ];
 
     ALIVE_civilianCommsBuildingTypes = ALIVE_civilianCommsBuildingTypes + [
+        "a3\props_f_decade\objectives\ruggedterminal_01_communications_hub_f.p3d",
         "a3\structures_f\ind\transmitter_tower\communication_f.p3d",
         "a3\structures_f\ind\transmitter_tower\tbox_f.p3d",
         "a3\structures_f\ind\transmitter_tower\ttowerbig_1_f.p3d",

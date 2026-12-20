@@ -1,11 +1,11 @@
-// ALiVE 3 index v3.1, made 2026-11-12 by the ALiVE web indexer, building positions measured
+// ALiVE 3 index v3.1, made 2026-12-20 by the ALiVE web indexer, building positions measured
 private["_worldName"];
 
 _worldName = tolower(worldName);
 
-["SETTING UP MAP: oberlausitz (ALiVE 3 index v3.1, 2026-11-12)"] call ALiVE_fnc_dump;
+["SETTING UP MAP: oberlausitz (ALiVE 3 index v3.1, 2026-12-20)"] call ALiVE_fnc_dump;
 
-ALiVE_indexVersion = ["3.1", "2026-11-12", "web", true];
+ALiVE_indexVersion = ["3.1", "2026-12-20", "web", true];
 
 ALIVE_Indexing_Blacklist = [];
 ALIVE_militaryBuildingTypes = [];
@@ -35,7 +35,7 @@ ALiVE_mapCompositionType = "Woodland";
     ALIVE_Indexing_Blacklist = ALIVE_Indexing_Blacklist + [
         "a3\misc_f\helpers\usertexture1m.p3d",
         "a3\props_f_enoch\military\camps\tentsolar_01_f.p3d",
-        "a3\structures_f_oldman\decals\decal_roadedge_dirt_03_f.p3d",
+        "a3\structures_f\data\doorlocks\sandbags_1.p3d",
         "ca\buildings2\shed_small\shed_m02.p3d",
         "ca\roads2\kr_t_mud_mud.p3d",
         "ca\roads\asf12.p3d",
@@ -47,7 +47,6 @@ ALiVE_mapCompositionType = "Woodland";
         "ca\roads\sil10 50.p3d",
         "ca\roads\sil12.p3d",
         "ca\roads\sil6.p3d",
-        "ca\roads\sil6_prechod.p3d",
         "ca\roads\smazat6.p3d",
         "deox_obj\deox_carport_a1.p3d",
         "deox_obj\deox_carport_a2.p3d",
@@ -57,7 +56,6 @@ ALiVE_mapCompositionType = "Woodland";
         "hotze_schilder_taunus\model\70.p3d",
         "hotze_schilder_taunus\model\80.p3d",
         "kpfs_kaserne\wall\bw_wall.p3d",
-        "kpfs_kaserne\wall\bw_wall_entry.p3d",
         "mxdorfschild\mxdorfschild.p3d",
         "taunus_markierung\model\m_50km.p3d",
         "taunus_misc\sidewalks\place_1.p3d",
@@ -67,14 +65,20 @@ ALiVE_mapCompositionType = "Woodland";
     ];
 
     ALIVE_militaryBuildingTypes = ALIVE_militaryBuildingTypes + [
-        "a3\structures_f\mil\offices\miloffices_v1_f.p3d",
+        "a3\structures_f\mil\barracks\i_barracks_v2_f.p3d",
+        "a3\structures_f\mil\bunker\bunker_f.p3d",
         "a3\structures_f\mil\radar\radar_small_ruins_f.p3d",
         "a3\structures_f_enoch\industrial\farms\barn_04_f.p3d",
         "a3\structures_f_enoch\industrial\garages\garageoffice_01_f.p3d",
         "a3\structures_f_enoch\industrial\sawmills\sawmill_01_illuminati_tower_f.p3d",
         "a3\structures_f_enoch\military\airfield\servicehangar_01_l_f.p3d",
         "a3\structures_f_enoch\military\airfield\servicehangar_01_r_f.p3d",
+        "a3\structures_f_enoch\military\barracks\barracks_03_f.p3d",
+        "a3\structures_f_enoch\military\barracks\barracks_04_f.p3d",
+        "a3\structures_f_enoch\military\barracks\barracks_05_f.p3d",
+        "a3\structures_f_enoch\military\barracks\guardbox_01_smooth_f.p3d",
         "a3\structures_f_enoch\military\barracks\guardhouse_02_grey_f.p3d",
+        "a3\structures_f_enoch\military\barracks\guardhouse_03_f.p3d",
         "a3\structures_f_enoch\military\barracks\guardtower_02_f.p3d",
         "a3\structures_f_enoch\military\bunkers\bunker_02_left_f.p3d",
         "a3\structures_f_enoch\military\bunkers\bunker_02_right_f.p3d",
@@ -89,7 +93,6 @@ ALiVE_mapCompositionType = "Woodland";
         "a3\structures_f_exp\military\pillboxes\pillboxbunker_01_hex_f.p3d",
         "a3\structures_f_exp\military\pillboxes\pillboxbunker_01_rectangle_f.p3d",
         "ca\buildings\budova5.p3d",
-        "ca\buildings\garaz_s_tankem.p3d",
         "ca\buildings\hangar_2.p3d",
         "ca\buildings\hlidac_budka.p3d",
         "ca\buildings\ruins\budova5_ruins.p3d",
@@ -102,10 +105,8 @@ ALiVE_mapCompositionType = "Woodland";
         "ca\roads\ces_d10 25.p3d",
         "ca\roads\ces_d25.p3d",
         "ca\structures\mil\mil_controltower.p3d",
-        "ca\structures\mil\mil_house.p3d",
         "cup\terrains\cup_terrains_buildings\bunker\bunker_garage.p3d",
         "kpfs_kaserne\fzhalle\fzhalle.p3d",
-        "kpfs_kaserne\hausa.p3d",
         "kpfs_kaserne\sports_hall.p3d",
         "kpfs_kaserne\wachhaus.p3d",
         "mbg\mbg_celle2_objects\mbg_hangar_1.p3d",
@@ -119,9 +120,10 @@ ALiVE_mapCompositionType = "Woodland";
     ];
 
     ALIVE_militaryParkingBuildingTypes = ALIVE_militaryParkingBuildingTypes + [
-        "a3\structures_f\mil\offices\miloffices_v1_f.p3d",
+        "a3\structures_f\mil\barracks\i_barracks_v2_f.p3d",
         "a3\structures_f_enoch\industrial\farms\barn_04_f.p3d",
         "a3\structures_f_enoch\industrial\garages\garageoffice_01_f.p3d",
+        "a3\structures_f_enoch\military\barracks\barracks_05_f.p3d",
         "a3\structures_f_enoch\military\radar\radar_01_hq_f.p3d",
         "ca\buildings\hangar_2.p3d",
         "ca\roads\asf10 100.p3d",
@@ -133,26 +135,23 @@ ALiVE_mapCompositionType = "Woodland";
         "ca\roads\ces_d10 25.p3d",
         "ca\roads\ces_d25.p3d",
         "ca\structures\mil\mil_controltower.p3d",
-        "ca\structures\mil\mil_house.p3d",
         "kpfs_kaserne\fzhalle\fzhalle.p3d"
     ];
 
     ALIVE_militarySupplyBuildingTypes = ALIVE_militarySupplyBuildingTypes + [
-        "a3\structures_f\mil\offices\miloffices_v1_f.p3d",
+        "a3\structures_f\mil\barracks\i_barracks_v2_f.p3d",
         "a3\structures_f_enoch\industrial\farms\barn_04_f.p3d",
         "a3\structures_f_enoch\industrial\garages\garageoffice_01_f.p3d",
+        "a3\structures_f_enoch\military\barracks\barracks_05_f.p3d",
         "a3\structures_f_enoch\military\radar\radar_01_hq_f.p3d",
         "ca\buildings\hangar_2.p3d",
-        "ca\structures\mil\mil_controltower.p3d",
-        "ca\structures\mil\mil_house.p3d",
-        "kpfs_kaserne\hausa.p3d"
+        "ca\structures\mil\mil_controltower.p3d"
     ];
 
     ALIVE_militaryHQBuildingTypes = ALIVE_militaryHQBuildingTypes + [
-        "a3\structures_f\mil\offices\miloffices_v1_f.p3d",
+        "a3\structures_f\mil\barracks\i_barracks_v2_f.p3d",
         "a3\structures_f_enoch\military\radar\radar_01_hq_f.p3d",
         "ca\structures\mil\mil_controltower.p3d",
-        "ca\structures\mil\mil_house.p3d",
         "mbg\mbg_killhouses_a3\m\mbg_warehouse.p3d",
         "mbg_buildings_3\m\airport\mbg_atc_base.p3d"
     ];
@@ -192,13 +191,11 @@ ALiVE_mapCompositionType = "Woodland";
 
     ALiVE_HeliBuildingTypes = ALiVE_HeliBuildingTypes + [
         "a3\structures_f\mil\helipads\helipadrescue_f.p3d",
-        "a3\structures_f\mil\helipads\helipadsquare_f.p3d",
         "mbg_buildings_3\m\airport\mbg_atc_tower.p3d"
     ];
 
     ALIVE_militaryHeliBuildingTypes = ALIVE_militaryHeliBuildingTypes + [
-        "a3\structures_f\mil\helipads\helipadrescue_f.p3d",
-        "a3\structures_f\mil\helipads\helipadsquare_f.p3d"
+        "a3\structures_f\mil\helipads\helipadrescue_f.p3d"
     ];
 
     ALIVE_civilianSettlementBuildingTypes = ALIVE_civilianSettlementBuildingTypes + [
@@ -232,6 +229,7 @@ ALiVE_mapCompositionType = "Woodland";
         "a3\structures_f_enoch\civilian\houses\house_2w05_f.p3d",
         "a3\structures_f_enoch\civilian\sheds\shed_09_f.p3d",
         "a3\structures_f_enoch\civilian\sheds\shed_10_f.p3d",
+        "a3\structures_f_enoch\civilian\sheds\shed_11_f.p3d",
         "a3\structures_f_enoch\civilian\sheds\shed_14_f.p3d",
         "a3\structures_f_enoch\cultural\chapel_02\chapel_02_white_f.p3d",
         "a3\structures_f_enoch\cultural\chapel_02\chapel_02_yellow_f.p3d",
@@ -255,7 +253,6 @@ ALiVE_mapCompositionType = "Woodland";
         "a3\structures_f_enoch\industrial\garages\garagerow_01_large_f.p3d",
         "a3\structures_f_enoch\industrial\garages\garagerow_01_large_ruins_f.p3d",
         "a3\structures_f_enoch\industrial\houses\factory_02_f.p3d",
-        "a3\structures_f_enoch\industrial\houses\workshop_02_grey_f.p3d",
         "a3\structures_f_enoch\industrial\mines\mine_01_warehouse_f.p3d",
         "a3\structures_f_enoch\industrial\sawmills\sawmill_01_f.p3d",
         "a3\structures_f_enoch\industrial\sheds\industrialshed_01_f.p3d",
@@ -279,8 +276,8 @@ ALiVE_mapCompositionType = "Woodland";
         "a3\structures_f_exp\industrial\port\warehouse_01_f.p3d",
         "a3\structures_f_exp\industrial\sugarcanefactory_01\scf_01_generalbuilding_f.p3d",
         "a3\structures_f_exp\industrial\sugarcanefactory_01\scf_01_warehouse_f.p3d",
+        "a3\structures_f_exp\industrial\surfacemine_01\sm_01_shed_f.p3d",
         "ca\buildings2\a_generalstore_01\a_generalstore_01.p3d",
-        "ca\buildings2\a_generalstore_01\a_generalstore_01a.p3d",
         "ca\buildings2\farm_cowshed\farm_cowshed_a_dam.p3d",
         "ca\buildings2\farm_cowshed\farm_cowshed_b_dam.p3d",
         "ca\buildings2\farm_cowshed\farm_cowshed_c_dam.p3d",
@@ -315,6 +312,7 @@ ALiVE_mapCompositionType = "Woodland";
         "ca\roads\ces_d25.p3d",
         "ca\roads\silnice_mesto_zvs.p3d",
         "ca\structures\barn_w\barn_w_01.p3d",
+        "ca\structures\house\a_hospital\a_hospital.p3d",
         "ca\structures\house\a_office02\a_office02_dam.p3d",
         "ca\structures\house\a_stationhouse\a_stationhouse.p3d",
         "ca\structures\house\housev2\housev2_02_interier.p3d",
@@ -335,7 +333,6 @@ ALiVE_mapCompositionType = "Woodland";
         "deox_obj\deox_house_d_r4.p3d",
         "glascontainer\glascontainer.p3d",
         "hag_objects\hag_garage\hag_garage.p3d",
-        "kpfs_kaserne\guard_house.p3d",
         "mbg\mbg_celle2_objects\mbg_companybuilding_1.p3d",
         "mbg\mbg_killhouses_a3\m\mbg_killhouse_1.p3d",
         "mbg\mbg_killhouses_a3\m\mbg_killhouse_2.p3d",
@@ -373,6 +370,7 @@ ALiVE_mapCompositionType = "Woodland";
         "a3\structures_f_enoch\civilian\houses\house_2w04_f.p3d",
         "a3\structures_f_enoch\civilian\houses\house_2w05_f.p3d",
         "ca\buildings\dum_mesto_in_open.p3d",
+        "ca\structures\house\a_hospital\a_hospital.p3d",
         "ca\structures\house\a_stationhouse\a_stationhouse.p3d",
         "mbg\mbg_celle2_objects\mbg_companybuilding_1.p3d",
         "wl\wl_buildings\wl_house_02_a.p3d"
@@ -411,8 +409,8 @@ ALiVE_mapCompositionType = "Woodland";
         "a3\structures_f_exp\commercial\shop_city_07\shop_city_07_f.p3d",
         "a3\structures_f_exp\commercial\warehouses\warehouse_03_f.p3d",
         "a3\structures_f_exp\cultural\church_03\church_03_f.p3d",
+        "a3\structures_f_exp\industrial\surfacemine_01\sm_01_shed_f.p3d",
         "ca\buildings2\a_generalstore_01\a_generalstore_01.p3d",
-        "ca\buildings2\a_generalstore_01\a_generalstore_01a.p3d",
         "ca\buildings2\houseruins\r_housev2_03b.p3d",
         "ca\buildings\dum_mesto_in_open.p3d",
         "ca\buildings\sara_domek_sedy.p3d",
@@ -428,6 +426,7 @@ ALiVE_mapCompositionType = "Woodland";
         "ca\roads\ces_d10 25.p3d",
         "ca\roads\ces_d25.p3d",
         "ca\structures\barn_w\barn_w_01.p3d",
+        "ca\structures\house\a_hospital\a_hospital.p3d",
         "ca\structures\house\a_stationhouse\a_stationhouse.p3d",
         "ca\structures\house\housev2\housev2_02_interier.p3d",
         "ca\structures\house\housev2\housev2_04_interier.p3d",
@@ -441,7 +440,6 @@ ALiVE_mapCompositionType = "Woodland";
         "deox_obj\deox_house_d_r1.p3d",
         "deox_obj\deox_house_d_r3.p3d",
         "deox_obj\deox_house_d_r4.p3d",
-        "kpfs_kaserne\guard_house.p3d",
         "mbg\mbg_celle2_objects\mbg_companybuilding_1.p3d",
         "mbg\mbg_killhouses_a3\m\mbg_killhouse_1.p3d",
         "mbg\mbg_killhouses_a3\m\mbg_killhouse_2.p3d",
@@ -478,17 +476,17 @@ ALiVE_mapCompositionType = "Woodland";
         "a3\structures_f\ind\solarpowerplant\spp_panel_f.p3d",
         "a3\structures_f\ind\solarpowerplant\spp_tower_f.p3d",
         "a3\structures_f\ind\solarpowerplant\spp_transformer_f.p3d",
+        "a3\structures_f_enoch\industrial\power\substation_01_f.p3d",
         "a3\structures_f_enoch\industrial\smokestacks\smokestack_01_f.p3d",
         "a3\structures_f_enoch\military\radar\mobileradar_01_generator_f.p3d",
         "ca\buildings2\misc_powerstation\misc_powerstation.p3d",
-        "ca\buildings\trafostanica_mala.p3d",
-        "ca\buildings\trafostanica_velka.p3d",
         "ca\misc3\powergenerator\powergenerator.p3d",
         "ca\structures_e\ind\ind_powerstation\ind_powerstation_ep1.p3d",
         "ca\structures_e\misc\misc_powerline\powlines_transformer1_ep1.p3d"
     ];
 
     ALIVE_civilianCommsBuildingTypes = ALIVE_civilianCommsBuildingTypes + [
+        "a3\structures_f\ind\transmitter_tower\tbox_f.p3d",
         "a3\structures_f\ind\transmitter_tower\ttowerbig_2_f.p3d",
         "ca\buildings\telek1.p3d",
         "ca\buildings\vysilac_fm.p3d"
@@ -512,12 +510,14 @@ ALiVE_mapCompositionType = "Woodland";
     ];
 
     ALIVE_civilianFuelBuildingTypes = ALIVE_civilianFuelBuildingTypes + [
-        "a3\structures_f\ind\dieselpowerplant\dp_smalltank_f.p3d",
         "a3\structures_f\ind\fuelstation_small\fs_feed_f.p3d",
         "a3\structures_f\ind\fuelstation_small\fs_roof_f.p3d",
         "a3\structures_f\ind\reservoirtank\reservoirtank_v1_f.p3d",
+        "a3\structures_f_argo\commercial\fuelstation_01\fuelstation_01_pump_malevil_f.p3d",
         "a3\structures_f_enoch\industrial\dieselpowerplant_01\dp_bigtank_old_f.p3d",
         "a3\structures_f_enoch\industrial\dieselpowerplant_01\dp_smalltank_old_f.p3d",
+        "a3\structures_f_exp\commercial\fuelstation_02\fuelstation_02_pump_f.p3d",
+        "a3\structures_f_exp\commercial\fuelstation_02\fuelstation_02_roof_f.p3d",
         "a3\structures_f_exp\industrial\port\storagetank_01_large_f.p3d",
         "a3\structures_f_exp\industrial\port\storagetank_01_small_f.p3d",
         "a3\structures_f_exp\industrial\sugarcanefactory_01\scf_01_storagebin_medium_f.p3d",
