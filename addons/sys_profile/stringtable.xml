@@ -91,9 +91,13 @@
     <Spanish>Limitador de activos:</Spanish>
 </Key>
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_ACTIVE_LIMITER_COMMENT">
-    <English>Sets the max number of virtualized AI *groups* to spawn at any one time</English>
-    <Chinesesimp>设置任何时候要生成的虚拟化AI*组*的最大数量</Chinesesimp>
-    <Spanish>Define el número máximo de *grupos* de IA virtualizada que pueden aparecer a la vez</Spanish>
+    <English>The most AI groups that can be spawned at the same time. When it is full, groups further from players wait until a place is free. Raise it on a strong server, lower it if the server's FPS drops.</English>
+    <Chinese>同一時間最多可生成的 AI 小組數量。達到上限後，離玩家較遠的小組會等到有空位才生成。伺服器效能強可以調高；伺服器 FPS 下降時請調低。</Chinese>
+    <Chinesesimp>同一时间最多可生成的 AI 小组数量。达到上限后，离玩家较远的小组会等到有空位才生成。服务器性能强可以调高；服务器 FPS 下降时请调低。</Chinesesimp>
+    <French>Nombre maximum de groupes d'IA pouvant être présents en même temps. Une fois la limite atteinte, les groupes les plus éloignés des joueurs attendent qu'une place se libère. Augmentez-la sur un serveur puissant, baissez-la si les FPS du serveur chutent.</French>
+    <Portuguese>Número máximo de grupos de IA que podem estar presentes ao mesmo tempo. Quando o limite é atingido, os grupos mais distantes dos jogadores esperam até haver uma vaga. Aumente em um servidor potente, diminua se o FPS do servidor cair.</Portuguese>
+    <Russian>Сколько групп ИИ может быть создано одновременно. Когда предел достигнут, группы дальше от игроков ждут, пока не освободится место. Увеличьте на мощном сервере, уменьшите, если FPS сервера падает.</Russian>
+    <Spanish>Número máximo de grupos de IA que pueden estar presentes a la vez. Cuando se llena, los grupos más alejados de los jugadores esperan a que haya sitio. Súbelo en un servidor potente, bájalo si caen los FPS del servidor.</Spanish>
 </Key>
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_ZEUSSPAWN">
     <English>Zeus Spawn Virtual Groups:</English>
