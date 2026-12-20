@@ -864,6 +864,8 @@ switch (_op) do {
         // has moved, got in a vehicle or died has closed it, whatever their machine said
         if (isNil "ALiVE_FOB_arsenalLoop" || {scriptDone ALiVE_FOB_arsenalLoop}) then {
             ALiVE_FOB_arsenalLoop = [] spawn {
+                // runs on from a player's request, so it names itself for the check at the top of this function
+                private _ALiVE_fobCaller = objNull;
                 while { count ALiVE_FOB_arsenalSessions > 0 } do {
                     sleep 1;
                     private _done = [];
@@ -1050,6 +1052,8 @@ switch (_op) do {
         // it matches what they sent, three times at most, and settle on the dearest
         [_uid, _unit, _id, _before, _hint, _settle, _flatten, _bill] spawn {
             params ["_uid", "_unit", "_id", "_before", "_hint", "_settle", "_flatten", "_bill"];
+            // the same here: without it the FOB's supply refused to pay for the visit
+            private _ALiVE_fobCaller = objNull;
             private _fb = [_before] call _flatten;
             private _best = getUnitLoadout _unit;
             private _bestBill = [_fb, [_best] call _flatten] call _bill;
