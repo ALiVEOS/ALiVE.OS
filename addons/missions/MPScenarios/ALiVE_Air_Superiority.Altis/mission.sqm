@@ -3038,7 +3038,7 @@ class Mission
 									"STRING"
 								};
 							};
-							value="144";
+							value="50";
 						};
 					};
 				};
