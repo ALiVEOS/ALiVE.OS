@@ -23,7 +23,7 @@
         <img src="https://img.shields.io/badge/Discord-ALiVE-5865F2.svg" alt="ALiVE Discord">
     </a>
     <a href="https://github.com/ALiVEOS/ALiVE.OS/issues">
-        <img src="https://img.shields.io/github/issues/ALiVEOS/ALiVE.OS.svg?maxAge=2592000" alt="ALiVE Issues">
+        <img src="https://img.shields.io/github/issues/ALiVEOS/ALiVE.OS.svg" alt="ALiVE Issues">
     </a>
     <a href="https://github.com/ALiVEOS/ALiVE.OS/blob/master/LICENSE.txt">
         <img src="https://img.shields.io/badge/licence-all%20rights%20reserved-lightgrey.svg" alt="ALiVE Licence">
