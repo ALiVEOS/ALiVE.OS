@@ -1689,11 +1689,20 @@ switch (_operation) do {
                         };
                     } forEach (entities [["LandVehicle", "Air", "Ship"], [], false, false]);
                 };
+                private _standing = [];
                 {
                     if (_x in _taken) then {
                         // one placed in Eden and not saved before comes back with the mission, and again in the vehicle that
                         // holds it (#1324): it gets a record here, which the pass for deleted objects below marks as gone
-                        if ((_x getVariable [QGVAR(START), false]) isEqualTo true && {!((_x getVariable [QGVAR(ID), ""]) in _ids)}) then { [_logic, "updateObject", [_x]] call ALiVE_fnc_logistics };
+                        // Not while another one with the same key still stands there, such as the second of two stacked wheels:
+                        // the two share one record, so the load then deleted both
+                        if ((_x getVariable [QGVAR(START), false]) isEqualTo true && {!((_x getVariable [QGVAR(ID), ""]) in _ids)}) then {
+                            if (_standing isEqualType []) then {
+                                _standing = createHashMap;
+                                { if (alive _x && {!(_x in _taken)} && {(_x getVariable [QGVAR(START), false]) isEqualTo true}) then { _standing set [[_logic, "id", _x] call ALiVE_fnc_logistics, true] } } forEach (entities [_kinds, [], false, false]);
+                            };
+                            if !(([_logic, "id", _x] call ALiVE_fnc_logistics) in _standing) then { [_logic, "updateObject", [_x]] call ALiVE_fnc_logistics };
+                        };
                         continue
                     };
                     //one the save gate leaves out (#1210): a record it got before goes, not marked destroyed as an Eden

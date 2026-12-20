@@ -87,8 +87,19 @@ if (isServer && {isClass (configFile >> "CfgPatches" >> "ace_cargo")}) then {
             // out of a vehicle Player Logistics keeps, it is kept too (#1210): it was saved in that vehicle's cargo
             private _keep = _vehicle isEqualType objNull && {!isNull _vehicle} && {[ALiVE_SYS_LOGISTICS, "gate", _vehicle] call ALIVE_fnc_logistics};
             // and so is the vehicle, as one nobody has driven may have no record (#1324): without one it got a new spare
-            // wheel from ACE at each start, beside the one taken out of it
-            [ALiVE_SYS_LOGISTICS, ["updateObject", "keep"] select _keep, [[_item], [_item, _vehicle]] select _keep] call ALIVE_fnc_logistics;
+            // wheel from ACE at each start, beside the one taken out of it. Not an aircraft in the air, which drops its cargo
+            // by parachute: the save leaves one alone up there, so it kept that spot and the load put it back in mid-air
+            private _flying = { _this isKindOf "Air" && {((getPosATL _this) select 2) > 2} };
+            private _what = [[_item], [_item, _vehicle]] select (_keep && {!(_vehicle call _flying)});
+            // "keep" adds what an object stands on as well. One that stood on the aircraft before it was loaded into its
+            // cargo still names it, and has left it now
+            private _on = _item getVariable [QGVAR(CONTAINER), objNull];
+            if (_on isEqualType objNull && {!isNull _on} && {_on call _flying}) then {
+                _item setVariable [QGVAR(PLACED), nil, true];
+                _item setVariable [QGVAR(CONTAINER), nil, true];
+                _on setVariable [QGVAR(CARGO_PLACED), (_on getVariable [QGVAR(CARGO_PLACED), []]) - [_item, objNull], true];
+            };
+            [ALiVE_SYS_LOGISTICS, ["updateObject", "keep"] select _keep, _what] call ALIVE_fnc_logistics;
         }, [_item, _vehicle], 1] call CBA_fnc_waitAndExecute;
     }] call CBA_fnc_addEventHandler;
 };
