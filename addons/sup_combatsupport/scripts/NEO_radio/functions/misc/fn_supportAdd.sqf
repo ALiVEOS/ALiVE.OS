@@ -268,6 +268,7 @@ switch (_support) do
             };
 
             _artyBatteries pushback _veh;
+            [_veh] call NEO_fnc_artyKeepRounds;
 
             _veh setDir _vehDir;
             _veh setPosATL _vehPos;

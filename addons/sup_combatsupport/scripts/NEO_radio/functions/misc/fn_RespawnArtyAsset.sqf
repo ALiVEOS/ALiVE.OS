@@ -102,6 +102,7 @@ for "_i" from 1 to _unitCount do
     private ["_veh"];
     _vehPos = (_pos getPos [15, _vehDir]); _vehPos set [2, 0];
     _veh = createVehicle [_spawnClass, _vehPos, [], 0, "CAN_COLLIDE"];
+    [_veh] call NEO_fnc_artyKeepRounds;
     _veh setDir _vehDir;
     _veh setPosATL _vehPos;
     createVehicleCrew _veh;

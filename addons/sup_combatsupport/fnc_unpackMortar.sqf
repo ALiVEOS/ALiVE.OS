@@ -138,6 +138,7 @@ if (isNil "_gunner" || isNil "_assistant") exitWith {
     if (_inProgress) then { _lastDispatch = serverTime };
     if (_lastDispatch > 0) then { _weapon setVariable ["ALIVE_resupply_lastDispatch", _lastDispatch, true] };
     if (_wasPrimary) then { _weapon setVariable ["ALiVE_CS_wasPrimary", true] };
+    [_weapon] call NEO_fnc_artyKeepRounds;
     _weapon lock true;
 
     _sptarr = _grp getVariable ["supportWeaponArray",[]];

@@ -43,6 +43,25 @@ NEO_fnc_artyIsMissileLauncher = { [_this, "isLauncher"] call ALIVE_fnc_missileAr
 // to the game, and one taken over can't be fired by the radio), now, after the player respawns and for anyone joining
 // later. Called wherever a battery is built: at the start, on a respawn, and when one is added during the mission.
 NEO_fnc_artyLauncherSetup = { [_this, "setup"] call ALIVE_fnc_missileArtillery };
+// Keeps ACE's crew-served weapons from taking the rounds out of a battery's gun (#1323). In Assembly Mode ACE leaves
+// one round in a mortar, puts the rest on the ground, and after each shot has the crew load any type that lies
+// there. The gun then held smoke while the tablet still listed 19 HE, and Confirm answered "no rounds to fire".
+// ACE looks at the gun a second after it is made, so a new gun only needs its marks. A gun placed in the editor can
+// have been emptied by then: it gets its own weapon and magazines again. Call where the gun is local.
+NEO_fnc_artyKeepRounds = {
+    params ["_gun"];
+    if (getNumber (configOf _gun >> "ace_csw" >> "enabled") != 1) exitWith {};
+    private _swapped = _gun getVariable ["ace_csw_proxyHandled_[0]", false];
+    // 0 is ACE's own "Assembly Mode off" for one gun; the second mark stops it swapping the gun's weapon
+    _gun setVariable ["ace_csw_assemblyMode", 0, true];
+    _gun setVariable ["ace_csw_proxyHandled_[0]", true, true];
+    if (!_swapped) exitWith {};
+    private _turret = configOf _gun >> "Turrets" >> "MainTurret";
+    { _gun removeMagazineTurret [_x select 0, [0]] } forEach ((magazinesAllTurrets _gun) select { (_x select 1) isEqualTo [0] });
+    { _gun removeWeaponTurret [_x, [0]] } forEach (_gun weaponsTurret [0]);
+    { _gun addMagazineTurret [_x, [0]] } forEach getArray (_turret >> "magazines");
+    { _gun addWeaponTurret [_x, [0]] } forEach getArray (_turret >> "weapons");
+};
 NEO_fnc_supportDrawRing = compile preprocessFileLineNumbers "x\alive\addons\sup_combatsupport\scripts\NEO_radio\functions\misc\fn_supportDrawRing.sqf";
 NEO_fnc_supportFocusMap = compile preprocessFileLineNumbers "x\alive\addons\sup_combatsupport\scripts\NEO_radio\functions\misc\fn_supportFocusMap.sqf";
 NEO_fnc_supportSetTargetPos = compile preprocessFileLineNumbers "x\alive\addons\sup_combatsupport\scripts\NEO_radio\functions\misc\fn_supportSetTargetPos.sqf";

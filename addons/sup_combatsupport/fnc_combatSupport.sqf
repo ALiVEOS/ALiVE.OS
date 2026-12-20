@@ -1314,6 +1314,7 @@ switch(_operation) do {
 
                             if (!isNil "_veh") then {
                                 [_veh, _grp] call _fnc_shieldFromProfiler;
+                                [_veh] call NEO_fnc_artyKeepRounds;
                                 // a gun already in the mission is adopted, not made, so its crew is guarded here, as the
                                 // crews made below are
                                 ["guard", [_grp]] call ALiVE_fnc_modConflicts;
@@ -1341,6 +1342,7 @@ switch(_operation) do {
                                         _veh setVariable ["ALIVE_CombatSupport", true]; _veh setVariable ["ALIVE_profileIgnore", true]; // before its crew: the profiler must not take it in that gap (#1210)
                                         _artyBatteries pushback _veh;
                                     };
+                                    [_veh] call NEO_fnc_artyKeepRounds;
                                     _veh setDir _vehDir;
                                     _veh setPosATL _vehPos;
                                     _veh lock true;
