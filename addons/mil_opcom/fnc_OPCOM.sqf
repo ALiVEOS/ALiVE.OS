@@ -7798,7 +7798,8 @@ switch (_operation) do {
             [GVAR(DATAHANDLER), "write", ["mil_opcom", _opData, false, _opKey]] call ALIVE_fnc_Data;
 
             // the Commander seat, kept with Keep Player Objectives Across Saves (written only when it has changed)
-            if (!isNil "ALIVE_commandHandler") then { [ALIVE_commandHandler, "cmdSeatSave"] call ALiVE_fnc_commandHandler };
+            // (an admin's SERVER SAVE AND EXIT can bring the save here from their machine: the mark lets the seat be saved then too)
+            if (!isNil "ALIVE_commandHandler") then { private _ALiVE_scomTabletCaller = objNull; [ALIVE_commandHandler, "cmdSeatSave"] call ALiVE_fnc_commandHandler };
 
             // Start From Ship: the groups still aboard
             if ([_logic, "shipStart", false] call ALiVE_fnc_hashGet) then {

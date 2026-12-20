@@ -1410,7 +1410,7 @@ switch (_op) do {
     case "permSave": {
         if (!isServer || {!(["permCanSave"] call ALIVE_fnc_hub)}) exitWith {};
         if (isNil "ALiVE_hub_permStore") exitWith {
-            [] spawn { waitUntil { sleep 1; !isNil "ALiVE_hub_permStore" }; ["permSave"] call ALIVE_fnc_hub };
+            [] spawn { private _ALiVE_hubEvent = true; waitUntil { sleep 1; !isNil "ALiVE_hub_permStore" }; ["permSave"] call ALIVE_fnc_hub };
         };
         private _store = +ALiVE_hub_permStore;
         {
