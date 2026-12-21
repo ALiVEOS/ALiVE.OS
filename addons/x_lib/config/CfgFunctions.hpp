@@ -174,6 +174,62 @@ class guardPatrolPercentage
 	ALIVE_RECOMPILE;
 };
 
+class bareRoofModel
+{
+	file = "\x\alive\addons\x_lib\functions\behaviour\fnc_bareRoofModel.sqf";
+	ext = ".sqf";
+	ALIVE_RECOMPILE;
+};
+
+class bareRoofPositions
+{
+	file = "\x\alive\addons\x_lib\functions\behaviour\fnc_bareRoofPositions.sqf";
+	ext = ".sqf";
+	ALIVE_RECOMPILE;
+};
+
+class garrisonPlaces
+{
+	file = "\x\alive\addons\x_lib\functions\behaviour\fnc_garrisonPlaces.sqf";
+	ext = ".sqf";
+	ALIVE_RECOMPILE;
+};
+
+class garrisonSeatCount
+{
+	file = "\x\alive\addons\x_lib\functions\behaviour\fnc_garrisonSeatCount.sqf";
+	ext = ".sqf";
+	ALIVE_RECOMPILE;
+};
+
+class searchNearby
+{
+	file = "\x\alive\addons\x_lib\functions\behaviour\fnc_searchNearby.sqf";
+	ext = ".sqf";
+	ALIVE_RECOMPILE;
+};
+
+class onlyBareRoof
+{
+	file = "\x\alive\addons\x_lib\functions\behaviour\fnc_onlyBareRoof.sqf";
+	ext = ".sqf";
+	ALIVE_RECOMPILE;
+};
+
+class isBareRoof
+{
+	file = "\x\alive\addons\x_lib\functions\behaviour\fnc_isBareRoof.sqf";
+	ext = ".sqf";
+	ALIVE_RECOMPILE;
+};
+
+class isTower
+{
+	file = "\x\alive\addons\x_lib\functions\behaviour\fnc_isTower.sqf";
+	ext = ".sqf";
+	ALIVE_RECOMPILE;
+};
+
 class groupGarrison
 {
 	file = "\x\alive\addons\x_lib\functions\behaviour\fnc_groupGarrison.sqf";

@@ -298,7 +298,7 @@ if (_type == "entity" && {count (_assignments select 1) == 0}) then {
          private _objects = [];
          if (_classes isNotEqualTo []) then {
              _objects = nearestObjects [_middle, _classes, (_reach max 15) min 60];
-             { _posts append ((_x buildingPos -1) select { _x isNotEqualTo [0,0,0] }) } forEach _objects;
+             { private _all = _x buildingPos -1; _posts append ((([_x] call ALIVE_fnc_garrisonPlaces) select { _x < count _all }) apply { _all select _x }) } forEach _objects;
          };
          _roadblockSeats = [_middle, _posts, _objects];
      };

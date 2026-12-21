@@ -121,7 +121,11 @@ class FSM
                          "// debug ---------------------------------------" \n
                          "" \n
                          "_building = _buildings select random(count(_buildings)-1);" \n
-                         "_buildingPositions = _building buildingPos -1;" \n
+                         "// not on a bare roof, the same as his post" \n
+                         "private _bare = [_building, 0.003] call ALIVE_fnc_bareRoofPositions;" \n
+                         "_buildingPositions = [];" \n
+                         "{ if !(_forEachIndex in _bare) then { _buildingPositions pushBack _x } } forEach (_building buildingPos -1);" \n
+                         "if (_buildingPositions isEqualTo []) then { _buildingPositions = [getPosATL _unit] };" \n
                          "  _randomPos = selectRandom _buildingPositions;" \n
                          "  // debug ---------------------------------------" \n
                          "  if(_debug) then { [""Executed FSM Command - [buildingPatrol.fsm] _iteration: %4 _unit: %1, _building: %2 _randomPos: %3"",_unit, _building, _randomPos, _iteration] call ALiVE_fnc_dump; };" \n
@@ -175,7 +179,7 @@ class FSM
                          "// debug ---------------------------------------" \n
                          "dostop _unit;" \n
                          "private _searchGroup = group _unit;" \n
-                         "if (!isNull _unit && {alive _unit} && {_searchGroup != grpNull} && {count (units _searchGroup) > 0}) then { [_searchGroup] call CBA_fnc_searchNearby; };" \n
+                         "if (!isNull _unit && {alive _unit} && {_searchGroup != grpNull} && {count (units _searchGroup) > 0}) then { [_searchGroup] call ALIVE_fnc_searchNearby; };" \n
                          "_startWait = time;"/*%FSM</STATEINIT""">*/;
                         precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
                         class Links

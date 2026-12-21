@@ -183,20 +183,7 @@ private _fnc_hold = {
         // kill held there, so he's let go the first time enemy fire comes close (Ares, 30 Oct). A man
         // inside a building or behind a parapet keeps his post, as before.
         if ((((getPosATL _unit) select 2) > 1.5) && {!(_unit getVariable ["ALiVE_garrisonExposedEH", false])}) then {
-            private _eye = eyePos _unit;
-            private _roofed = (lineIntersectsSurfaces [_eye, _eye vectorAdd [0, 0, 6], _unit, objNull, true, 1]) isNotEqualTo [];
-            // Nothing at knee or chest height on any side: a tower's parapet stops at least some of these
-            // (a Cargo Patrol's top stopped 4 of 8), so only a bare roof counts
-            private _feet = getPosASL _unit;
-            private _walls = 0;
-            {
-                private _dir = _x;
-                {
-                    private _from = _feet vectorAdd [0, 0, _x];
-                    if ((lineIntersectsSurfaces [_from, _from vectorAdd [1.5 * sin _dir, 1.5 * cos _dir, 0], _unit, objNull, true, 1]) isNotEqualTo []) then { _walls = _walls + 1 };
-                } forEach [0.5, 0.9];
-            } forEach [0, 45, 90, 135, 180, 225, 270, 315];
-            if (!_roofed && {_walls == 0}) then {
+            if ([getPosASL _unit, _unit] call ALIVE_fnc_isBareRoof) then {
                 _unit setVariable ["ALiVE_garrisonExposedEH", true];
                 private _release = ["Suppressed", {
                     params ["_u", "", "_shooter"];
@@ -927,19 +914,26 @@ private _fnc_modelSpots = {
     _spots
 };
 
+// The positions the mission's own list names for a building's class. They're always kept.
+private _fnc_named = {
+    params ["_obj"];
+    private _named = [_preferredHash, toLower typeOf _obj, []] call ALiVE_fnc_hashGet;
+    if (isNil "_named" || {!(_named isEqualType [])}) then { [] } else { _named }
+};
+
 private _fnc_seatSupply = {
     params ["_list", ["_perBuilding", 0]];
     private _seats = 0;
     {
         private _obj = _x;
         if ([_obj] call _fnc_claimable) then {
-            // Only the positions the seating loop will actually offer. It throws away any
+            // Only the positions the seating loop will actually offer. It leaves out bare roofs,
+            // all but the best of a tower's places, and any
             // that read as the world origin, because seating a man there puts him at the
             // corner of the map, and counting them here made a garrison look better
             // provided for than it was: the supply said there was room, the loop then
             // found there was not, and the men left over went to ambient movement.
-            private _engine = count ((_obj buildingPos -1) select {!(_x isEqualTo [0,0,0])});
-            private _places = if (_engine > 0) then {_engine} else {(([_obj] call _fnc_ringParams) select 1) + count (ALiVE_garrisonModelSpots getOrDefault [toLower typeOf _obj, []])};
+            private _places = [_obj, [_obj] call _fnc_named] call ALIVE_fnc_garrisonSeatCount;
             // Only what the limit will let this group take out of the building. Left
             // uncapped, a group told it had plenty would never sweep for houses and
             // would then hit the limit with nowhere left to go.
@@ -1257,6 +1251,9 @@ private _fnc_claimRound = {
     if (count _units == 0 || {_twoPass && {_forEachIndex >= _preferredTierCount} && {_bankedOverflow >= count _units}}) exitWith {};
 
     private _building = _x;
+    // a building with nothing but bare roof to stand on is left alone, not claimed
+    private _usable = [_building, [_building] call _fnc_named] call ALIVE_fnc_garrisonPlaces;
+    if (_usable isEqualTo [] && {((_building buildingPos -1) findIf { _x isNotEqualTo [0,0,0] }) > -1}) then { continue };
     private _buildingClaimed = [_building, _group] call ALiVE_fnc_claimGarrisonBuilding;
 
     if (_buildingClaimed) then {
@@ -1287,7 +1284,7 @@ private _fnc_claimRound = {
         {
             // An index the model no longer carries is skipped rather than trusted. These
             // lists date from 2016 and BIS has renumbered position data underneath them.
-            if (_x isEqualType 0 && {_x >= 0} && {_x < count _all} && {!(_x in _takenIdx)}) then {
+            if (_x isEqualType 0 && {_x >= 0} && {_x < count _all} && {_x in _usable} && {!(_x in _takenIdx)}) then {
                 private _p = _all select _x;
                 if !(_p isEqualTo [0,0,0]) then {
                     _takenIdx pushBack _x;
@@ -1298,7 +1295,7 @@ private _fnc_claimRound = {
         {
             // A position that reads as the world origin is not a place to stand; seating a
             // man there puts him at the corner of the map.
-            if (!(_forEachIndex in _takenIdx) && {!(_x isEqualTo [0,0,0])}) then {
+            if (!(_forEachIndex in _takenIdx) && {_forEachIndex in _usable}) then {
                 _overflow pushBack _x;
             };
         } forEach _all;
@@ -1330,6 +1327,8 @@ private _fnc_claimRound = {
         if (_noEnginePositions) then {
             private _spots = [_building] call _fnc_modelSpots;
             if !(_areas isEqualTo []) then { _spots = _spots select { [_x select [0, 3]] call _fnc_outsideAreas } };
+            // one man in a tower, on its best spot, and none round its foot
+            if (_spots isNotEqualTo [] && {[_building] call ALIVE_fnc_isTower}) then { _spots = [_spots select 0]; _overflow = [] };
             _preferred = _spots + _preferred;
         };
 
