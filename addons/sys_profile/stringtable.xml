@@ -466,9 +466,9 @@
     <Spanish>Límite de infección zombi:</Spanish>
 </Key>
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_ZOMBIE_INFECTION_CAP_COMMENT">
-    <English>Outbreak game mode only. The most risen zombies standing at once. Risen zombies are not Virtual AI groups and are never put away when players leave, so this keeps a long fight from filling the map. While the cap is reached, the dead stay dead.</English>
-    <Chinesesimp>仅限爆发游戏模式。同时存在的复活僵尸的最大数量。复活的僵尸不是虚拟AI小组，玩家离开时也不会被收起，所以这能防止长时间的战斗让地图塞满僵尸。达到上限时，死者不会复活。</Chinesesimp>
-    <Spanish>Solo en el modo de juego Brote. El máximo de zombis resucitados en pie a la vez. Los zombis resucitados no son grupos de la IA virtual y nunca se retiran cuando los jugadores se van, así que esto evita que un combate largo llene el mapa. Mientras se alcanza el límite, los muertos siguen muertos.</Spanish>
+    <English>Outbreak game mode only. The most risen zombies standing at once. Risen zombies are not Virtual AI groups and are never virtualised when players leave, so this keeps a long fight from filling the map. While the cap is reached, the dead stay dead.</English>
+    <Chinesesimp>仅限爆发游戏模式。同时存在的复活僵尸的最大数量。复活的僵尸不是虚拟AI小组，玩家离开时也不会被虚拟化，所以这能防止长时间的战斗让地图塞满僵尸。达到上限时，死者不会复活。</Chinesesimp>
+    <Spanish>Solo en el modo de juego Brote. El máximo de zombis resucitados en pie a la vez. Los zombis resucitados no son grupos de la IA virtual y nunca se virtualizan cuando los jugadores se van, así que esto evita que un combate largo llene el mapa. Mientras se alcanza el límite, los muertos siguen muertos.</Spanish>
 </Key>
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_PATHFINDING">
     <English>Pathfinding:</English>
