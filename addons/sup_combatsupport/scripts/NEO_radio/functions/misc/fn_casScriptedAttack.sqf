@@ -267,6 +267,8 @@ _pullUp   = false;
 // on a gun or rocket run a plane slower than this stops firing and climbs: firing slows an A-164 by about 7 km/h a second, more
 // than its engine makes up, and it used to sink into the ground
 private _slow = 1.3 * getNumber (configFile >> "CfgVehicles" >> typeOf _veh >> "stallSpeed");
+private _nextLook = 0;    // when to look at the ground ahead again, on a gun or rocket run
+private _rise = 0;        // how far it rises there
 _floorUse = _floorH;
 call _setupWeapon;
 
@@ -652,9 +654,23 @@ while {
                 if (_legToFar) then { _dest = _pFar; };
             };
 
+            // The AI follows the ground beneath it and starts to climb too late where it rises: a Neophron flew into a hill at
+            // 570 km/h in the turn past its target. Once a second the run goes up by as much as the ground ahead does, 1,500 m
+            // out and 60 degrees to either side, so a turn is covered too.
+            if (time > _nextLook) then {
+                _nextLook = time + 1;
+                private _here = (getTerrainHeightASL (getPosATL _veh)) max 0;
+                private _track = (velocity _veh select 0) atan2 (velocity _veh select 1);
+                _rise = 0;
+                {
+                    private _to = _track + _x;
+                    { _rise = _rise max ((getTerrainHeightASL (_veh getPos [_x, _to])) - _here) } forEach [300, 600, 900, 1200, 1500];
+                } forEach [-60, -30, 0, 30, 60];
+                _veh flyInHeight (([_runHeight, 200] select _pullUp) + _rise);
+            };
+
             // re-issue the low run-in on a slow cadence
             if (time > _nextMove) then {
-                _veh flyInHeight ([_runHeight, 200] select _pullUp);
                 _veh doMove _dest;
                 _nextMove = time + 4;
             };
@@ -675,10 +691,10 @@ while {
             private _kmh = 3.6 * vectorMagnitude (velocity _veh);
             if (!_pullUp && {(_agl < 45 && {((velocity _veh) select 2) < -3}) || {_kmh < _slow}}) then {
                 _pullUp = true;
-                _veh flyInHeight 200;
+                _veh flyInHeight (200 + _rise);
                 if (!isNil "ALiVE_sup_combatsupport_debug" && {ALiVE_sup_combatsupport_debug}) then { ["CAS-GUNRUN: %1 stopped firing to climb at %2 m, %3 km/h (slowest allowed %4)", _callsign, round _agl, round _kmh, round _slow] call ALiVE_fnc_dump };
             };
-            if (_pullUp && {_agl > 60} && {_kmh > _slow * 1.15}) then { _pullUp = false; _nextMove = 0; };
+            if (_pullUp && {_agl > 60} && {_kmh > _slow * 1.15}) then { _pullUp = false; _nextMove = 0; _nextLook = 0; };
             if (!_pullUp && {_noseOn} && {(getPosASL _veh) distance _aimCtrASL < 2000}) then {
                 _veh setWeaponReloadingTime [_unit, _muzzle, 0];
                 _unit forceWeaponFire [_muzzle, _firemode];
