@@ -332,9 +332,15 @@ if (
     };
 
     // Share Places between Players: one called in for an enemy near it, or that a player joined or watches, with no guard able to
-    // make room for it, comes in one over the limit. Only from exactly full, so it is never more than one
+    // make room for it, comes in one over the limit. Never more than one at a time on top of what is up: the next waits until
+    // the last one is gone or the count is back within the limit. The count can already be over it, as a joining player's group
+    // counts too, and that mustn't keep out a guard with an enemy on it
     private _overID = "";
-    if (_freeSlots == 0 && {missionNamespace getVariable ["ALiVE_fairShare",false]}) then {
+    if (_freeSlots >= 0) then { ALiVE_fairOver = "" };
+    if (_freeSlots <= 0 && {missionNamespace getVariable ["ALiVE_fairShare",false]}) then {
+        private _lastOver = missionNamespace getVariable ["ALiVE_fairOver",""];
+        private _lastProfile = _profilesById get _lastOver;
+        if (!isNil "_lastProfile" && {(_lastProfile select 2) select 1 || {_lastOver in _pendingSpawns}}) exitWith {};
         {
             if (_y param [2,false] && {_x in _spawnQueueMembership} && {!(_x in _pendingSpawns)} && {!isNil {_claimCounts get _x}}) exitWith {
                 private _profile = _profilesById get _x;
@@ -534,6 +540,7 @@ if (
         if (!isNil "_profileToSpawn") then {
             private _profileID = _spawnQueue deleteAt _spawnIndex;
             _spawnQueueMembership deleteAt _profileID;
+            if (_overID != "") then { ALiVE_fairOver = _overID };
 
             private _profileData = _profileToSpawn select 2;
             private _spawnCost = 1;

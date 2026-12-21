@@ -63,6 +63,8 @@ Jman
 #define FAIR_POP_ANGLE 75
 // still up this long after it was let go: a Zeus, a drone or a kill box holds it, so it's left alone
 #define FAIR_STUCK 20
+// one called in that still isn't up this long after, though a guard made room for it, may go one over the Active Limiter
+#define FAIR_ROOM_WAIT 20
 // a player who just joined, respawned or was moved there (Spectate and the AI Commander's join orders wait for the group
 // to spawn) has the guards this close back at once
 #define FAIR_MOVED 60
@@ -499,7 +501,10 @@ switch (_operation) do {
                 if (isNil "_profile" || {(_profile select 2) select 1} || {time - ((ALiVE_fairCalled get _x) select 0) > FAIR_CALLED_FOR}) then {
                     ALiVE_fairCalled deleteAt _x;
                 } else {
-                    if (!((ALiVE_fairCalled get _x) select 1) && {!(_x in _pending)}) then {
+                    // room was made, but the count was over the limit and swallowed it: it may go over like the ones nobody made room for
+                    private _call = ALiVE_fairCalled get _x;
+                    if ((_call select 1) && {!(_x in _pending)} && {time - (_call select 0) > FAIR_ROOM_WAIT}) then { _call set [2,true] };
+                    if (!(_call select 1) && {!(_x in _pending)}) then {
                         private _position = (_profile select 2) select 2;
                         _calling pushBack _x;
                         { if (!isNull (_x select 5) && {_position distance2D (_x select 0) <= (_x select 2)}) then { _x set [6,true] } } forEach _areas;
@@ -584,7 +589,8 @@ switch (_operation) do {
                     {_calling isNotEqualTo [] || {!(_id in ALiVE_fairLetAt)}} &&
                     {_near findIf { _x call _fnc_short } == -1} &&       // one let go a moment ago may have made it level
                     {!((behaviour _leader) in ["COMBAT","STEALTH"])} &&
-                    {_players findIf { _x distance _leader < FAIR_NEAR_PLAYER } == -1} &&
+                    // every man counts, as in the last look (fairKeep): one of them can be far from the leader
+                    {(units _group) findIf { alive _x && { private _man = vehicle _x; _players findIf { _x distance _man < FAIR_NEAR_PLAYER } > -1 } } == -1} &&
                     {!([_data,_profile] call _fnc_isExempt)}
                 ) then {
                     // the costly tests, only for a guard nothing else keeps: a virtual enemy near it, a spawned one that sees it, a
@@ -689,6 +695,7 @@ switch (_operation) do {
     // player can be near or have it in sight. Asked by the spawner as it's about to put it away. _args: the profile's data
     case "fairKeep": {
         private _why = "";
+        private _men = (units (_args select 13)) select { alive _x };
         private _players = ((allPlayers - entities "HeadlessClient_F") + (ALiVE_SpawnSources select { _x isEqualType objNull && {_x getVariable ["ALiVE_fairShareSource",false]} }))
             select { alive _x };
         {
@@ -696,11 +703,15 @@ switch (_operation) do {
             if ((behaviour _x) == "COMBAT") exitWith { _why = "in combat" };
             {
                 private _distance = _x distance _target;
-                if (_distance < FAIR_NEAR_PLAYER) exitWith { _why = format ["%1 m from a player",round _distance] };
+                if (_distance < FAIR_NEAR_PLAYER) exitWith {
+                    // the nearest man is the one to log
+                    { private _man = vehicle _x; { _distance = _distance min (_x distance _man) } forEach _players } forEach _men;
+                    _why = format ["%1 m from a player",round _distance];
+                };
                 if (_distance < FAIR_VIEW_RANGE && {!isNull objectParent _x || {[_x,_target] call ALIVE_fnc_canSee}}) exitWith { _why = format ["in sight of a player %1 m away",round _distance] };
             } forEach _players;
             if (_why != "") exitWith {};
-        } forEach ((units (_args select 13)) select { alive _x });
+        } forEach _men;
         _result = _why != "";
         // it stays, and isn't looked at again for a while
         if (_result) then {
