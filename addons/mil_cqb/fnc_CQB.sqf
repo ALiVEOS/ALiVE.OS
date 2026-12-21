@@ -544,6 +544,9 @@ switch(_operation) do {
                     if (count _houses < _before) then { ["CQB [%1] - %2 houses left out by the Garrison Building Blacklist", _id, _before - count _houses] call ALiVE_fnc_dump };
                 };
 
+                // Before the pick, so the men go to another house instead
+                _houses = [_logic, "leaveOutRoofOnly", _houses] call ALiVE_fnc_CQB;
+
                 // Fieldworks the terrain's index lists (an ALiVE 3 index, v3.1 on), trenches and bunkers soldiers
                 // can stand in, are ordinary houses to CQB unless the module says otherwise: left out, or strategic.
                 // One pass with an exact model lookup, as a jungle map hands this tens of thousands of houses.
@@ -1052,6 +1055,10 @@ switch(_operation) do {
                     };
                 } forEach (_savedHouses select 2);
 
+                // a save made before storage tanks and lighting towers were left out may still list them
+                _data = [_logic, "leaveOutRoofOnly", _data] call ALiVE_fnc_CQB;
+                _disabled = _disabled select { _x in _data };
+
             //If no houselist was provided take the existing houselist
             } else {
                 _data = (values (_logic getVariable ["houses", createHashMap])) apply {_x select 0};
@@ -1295,6 +1302,26 @@ switch(_operation) do {
         _args = _near;
     };
 
+    // A class on ALiVE's platform list (guard towers, sniper trees) or on the mission's own lists was chosen on purpose
+    case "isListedHouse": {
+        _args = (typeOf _args) in (GVAR(STRATEGICPLATFORMS) + GVAR(CUSTOM_STRATEGICHOUSES));
+    };
+
+    // Takes the houses out whose every place is on a bare roof: storage tanks, lighting towers
+    case "leaveOutRoofOnly": {
+        private _left = createHashMap;
+        _args = _args select {
+            private _out = [_x] call ALIVE_fnc_onlyBareRoof && {!([_logic, "isListedHouse", _x] call ALiVE_fnc_CQB)};
+            if (_out) then { _left set [typeOf _x, (_left getOrDefault [typeOf _x, 0]) + 1] };
+            !_out
+        };
+        if (count _left > 0) then {
+            private _total = 0;
+            { _total = _total + _y } forEach _left;
+            ["CQB - %1 buildings left out, as men could only stand on their bare roofs: %2", _total, _left toArray true] call ALiVE_fnc_dump;
+        };
+    };
+
     case "houses": {
         private ["_debug"];
         _debug = _logic getVariable ["debug", false];
@@ -1404,7 +1431,7 @@ switch(_operation) do {
             ["CQB [%1] - %2 was not added to the house list: CQB has not finished starting", _logic getVariable ["id", ""], typeOf _args] call ALiVE_fnc_dump;
         };
 
-        if (!isnull _args && {!isNil "_registry"} && {!isNil "_positionGrid"}) then {
+        if (!isnull _args && {!isNil "_registry"} && {!isNil "_positionGrid"} && {([_logic, "leaveOutRoofOnly", [_args]] call ALiVE_fnc_CQB) isNotEqualTo []}) then {
             private _house = _args;
             private _houseID = hashValue _house;
             private _record = _registry get _houseID;
@@ -1644,7 +1671,7 @@ switch(_operation) do {
 
             // if a house is not enterable, you can't spawn AI on it
             // a house from a save made before its class was blacklisted is refused here too
-            if (!([_house] call ALiVE_fnc_isHouseEnterable) || {(toLower typeOf _house) in (call ALIVE_fnc_garrisonBuildingBlacklist)}) exitWith {
+            if (!([_house] call ALiVE_fnc_isHouseEnterable) || {(toLower typeOf _house) in (call ALIVE_fnc_garrisonBuildingBlacklist)} || {([_logic, "leaveOutRoofOnly", [_house]] call ALiVE_fnc_CQB) isEqualTo []}) exitWith {
                 _house setVariable ["group", _grp, true];
                 [_logic, "clearHouse", _house] call ALiVE_fnc_CQB;
             };
@@ -1793,7 +1820,10 @@ switch(_operation) do {
                 GVAR(HASCBAPOSITIONS) = !((allMissionObjects "CBA_buildingPos") isEqualTo []);
             };
 
-            private _housePositions = [_house] call ALiVE_fnc_getBuildingPositions;
+            // No man goes on a bare roof, and a tower takes one unless it has room for more
+            private _ownPositions = [_house] call ALiVE_fnc_getBuildingPositions;
+            private _all = _house buildingPos -1;
+            private _housePositions = (([_house] call ALIVE_fnc_garrisonPlaces) select { _x < count _all }) apply { _all select _x };
 
             if (GVAR(HASCBAPOSITIONS) && {!(_house isKindOf "CBA_buildingPos")}) then {
                 // CBA_fnc_buildingPositions returns engine buildingPos plus any CBA position
@@ -1805,7 +1835,7 @@ switch(_operation) do {
                 private _cbaAdded = 0;
                 {
                     private _candidate = _x;
-                    if ((_housePositions findIf {_x distance _candidate < 0.5}) == -1) then {
+                    if ((_housePositions findIf {_x distance _candidate < 0.5}) == -1 && {(_ownPositions findIf {_x distance _candidate < 0.5}) == -1}) then {
                         _housePositions pushBack _candidate;
                         _cbaAdded = _cbaAdded + 1;
                     };
@@ -1815,6 +1845,9 @@ switch(_operation) do {
                     ["CQB Population: House %1 building positions: %2 engine + %3 CBA AI Building Positions", typeof _house, (count _housePositions) - _cbaAdded, _cbaAdded] call ALiVE_fnc_Dump;
                 };
             };
+
+            // a house class the mission or ALiVE lists for CQB keeps its roof places when it has no other
+            if (_housePositions isEqualTo [] && {[_logic, "isListedHouse", _house] call ALiVE_fnc_CQB}) then { _housePositions = +_ownPositions };
 
             _positions = [_housePositions, true] call CBA_fnc_shuffle;
 
@@ -1849,6 +1882,11 @@ switch(_operation) do {
             if (_strategicPlatforms find (typeof _house) != -1) then {
                 // strategic platforms: only elevated positions qualify
                 _usablePositions = _positions select {(_x select 2) > 1};
+                if (_usablePositions isEqualTo []) then { _usablePositions = _ownPositions select {(_x select 2) > 1} };
+            };
+            // a building that lost places gets fewer men rather than two in one spot
+            if (count _usablePositions > 0 && {count _usablePositions < count _ownPositions}) then {
+                { deleteVehicle _x } forEach ((units _grp) select [count _usablePositions, count units _grp]);
             };
             if (count _usablePositions > 0) then {
                 {
@@ -1883,7 +1921,7 @@ switch(_operation) do {
                 if (random 1 <= _CQB_patrolSearchChance) then {
                     private _group = group this;
                     if (!isNull this && {alive this} && {_group != grpNull} && {count (units _group) > 0}) then {
-                        [_group] call CBA_fnc_searchNearby;
+                        [_group] call ALIVE_fnc_searchNearby;
                     };
                 };
                 "

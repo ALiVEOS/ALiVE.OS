@@ -390,6 +390,8 @@ switch (_phase) do {
     };
 
     case "positions": {
+        // The first building of a model takes a few steps to look over for bare roofs, the next ones none
+        if !(([_house, 0.002] call ALIVE_fnc_bareRoofModel) select 0) exitWith {};
         _context set ["positions", []];
         _context set ["positionCursor", 0];
         _context set ["phase", "positionEngine"];
@@ -409,6 +411,11 @@ switch (_phase) do {
 
         if (_finished) then {
             _context set ["enginePositions", +_positions];
+            // No man goes on a bare roof, and a tower takes one unless it has room for more. The roof guns
+            // still look at every position (enginePositions).
+            private _all = _house buildingPos -1;
+            _positions = (([_house] call ALIVE_fnc_garrisonPlaces) select { _x < count _all }) apply { _all select _x };
+            _context set ["positions", _positions];
             if (isNil QGVAR(HASCBAPOSITIONS)) then {
                 GVAR(HASCBAPOSITIONS) = !((allMissionObjects "CBA_buildingPos") isEqualTo []);
             };
@@ -417,6 +424,8 @@ switch (_phase) do {
                 _context set ["cbaPositions", [_house] call CBA_fnc_buildingPositions];
                 _context set ["phase", "positionMerge"];
             } else {
+                // a house class the mission or ALiVE lists for CQB keeps its roof places when it has no other
+                if (_positions isEqualTo [] && {[_logic, "isListedHouse", _house] call ALiVE_fnc_CQB}) then { _positions append (_context get "enginePositions") };
                 _context set ["shuffleCursor", count _positions - 1];
                 _context set ["phase", "positionShuffle"];
             };
@@ -426,14 +435,17 @@ switch (_phase) do {
     case "positionMerge": {
         private _positions = _context get "positions";
         private _cba = _context get "cbaPositions";
+        // the building's own positions come back in the CBA list, so the ones left out above aren't new spots
+        private _own = _context get "enginePositions";
         private _cursor = _context get "positionCursor";
         private _end = (_cursor + 16) min count _cba;
         for "_i" from _cursor to (_end - 1) do {
             private _candidate = _cba select _i;
-            if ((_positions findIf {_x distance _candidate < 0.5}) == -1) then {_positions pushBack _candidate};
+            if ((_positions findIf {_x distance _candidate < 0.5}) == -1 && {(_own findIf {_x distance _candidate < 0.5}) == -1}) then {_positions pushBack _candidate};
         };
         _context set ["positionCursor", _end];
         if (_end >= count _cba) then {
+            if (_positions isEqualTo [] && {[_logic, "isListedHouse", _house] call ALiVE_fnc_CQB}) then { _positions append _own };
             _context set ["shuffleCursor", count _positions - 1];
             _context set ["phase", "positionShuffle"];
         };
@@ -471,9 +483,15 @@ switch (_phase) do {
         };
         _context set ["positionCursor", _end];
         if (_end >= count _positions) then {
+            // a platform whose raised places were all left out keeps them
+            if (_usable isEqualTo [] && {_strategic}) then { _usable append ((_context get "enginePositions") select { (_x select 2) > 1 }) };
             if (_usable isEqualTo [] || {!([_house] call ALiVE_fnc_isHouseEnterable)} || {(toLower typeOf _house) in (call ALIVE_fnc_garrisonBuildingBlacklist)}) then {
                 _result = "failed";
             } else {
+                // a building that lost places gets fewer men rather than two in one spot
+                if (count _usable < count (_context get "enginePositions")) then {
+                    _context set ["unitClasses", (_context get "unitClasses") select [0, count _usable]];
+                };
                 _context set ["phase", "group"];
             };
         };
@@ -744,7 +762,7 @@ switch (_phase) do {
                         "YELLOW",
                         _logic getVariable ["CQB_patrol_speed", "LIMITED"],
                         "STAG COLUMN",
-                        "_module = this getVariable ['ALIVE_cqb_instance', objNull]; _chance = if (isNull _module) then {0.3} else {_module getVariable ['CQB_patrol_searchchance', 0.3]}; if (random 1 <= _chance) then {_group = group this; if (!isNull this && {alive this} && {!isNull _group} && {!((units _group) isEqualTo [])}) then {[_group] call CBA_fnc_searchNearby}};",
+                        "_module = this getVariable ['ALIVE_cqb_instance', objNull]; _chance = if (isNull _module) then {0.3} else {_module getVariable ['CQB_patrol_searchchance', 0.3]}; if (random 1 <= _chance) then {_group = group this; if (!isNull this && {alive this} && {!isNull _group} && {!((units _group) isEqualTo [])}) then {[_group] call ALIVE_fnc_searchNearby}};",
                         [
                             _logic getVariable ["CQB_patrol_minwaittime", 0],
                             _logic getVariable ["CQB_patrol_midwaittime", 15],

@@ -151,9 +151,24 @@ class FSM
        "_pos = getPosATL _leader;" \n
        "_posDespawn = _pos;" \n
        "_bldgpos = [_pos,_radius] call ALiVE_fnc_findNearHousePositions;" \n
+       "// whether they stay in the houses or walk about outside is still told by every position there is" \n
+       "private _near = count _bldgpos;" \n
+       "" \n
+       "// The men go to the highest first, so not to a bare roof, and one to a tower unless it has room for more" \n
+       "// The house itself is known by now. A few milliseconds go on models near it that aren't yet" \n
+       "private _good = [];" \n
+       "private _until = diag_tickTime + 0.004;" \n
+       "{" \n
+       "    private _all = _x buildingPos -1;" \n
+       "    private _places = ([_x, [], (_until - diag_tickTime) max 0] call ALIVE_fnc_garrisonPlaces) select { _x < count _all };" \n
+       "    // a house class the mission or ALiVE lists for CQB keeps its roof places when it has no other" \n
+       "    if (_places isEqualTo [] && {[objNull, ""isListedHouse"", _x] call ALiVE_fnc_CQB}) then { _good append (_all select { _x isNotEqualTo [0,0,0] }) };" \n
+       "    { _good pushBack (_all select _x) } forEach _places;" \n
+       "} forEach ((nearestObjects [_pos, [""House"",""Building"",""Land_vn_cave_base""], _radius]) select { !(_x isKindOf ""spe_bocage_base"") });" \n
+       "if (_good isNotEqualTo []) then { _bldgpos = _good };" \n
        "_staticWeapons = nearestObjects [_pos, [""StaticWeapon""], 20];" \n
        "" \n
-       "if ((count _bldgpos) < (count units _grp)*1.2) then {" \n
+       "if (_near < (count units _grp)*1.2) then {" \n
        "    _pat = true;" \n
        "} else {" \n
        "    _bldgpos = [_bldgpos,[],{_x select 2},""DESCEND""] call ALiVE_fnc_SortBy;" \n
