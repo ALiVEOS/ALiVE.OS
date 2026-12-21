@@ -304,6 +304,11 @@ if (_groundAttack) then {
         // tumble. On arrival (<12m) bin it + set off a real bomb ON the target + a sure kill.
         [_proj, _t] spawn {
             params ["_p", "_t"];
+            // the first bomb of an attack can come off its rack with no speed. Steered like that, its position stops being a number
+            // and it fills the log with errors. One that isn't moving within a second is left alone, and the jet makes another pass
+            private _by = time + 1;
+            waitUntil { sleep 0.02; isNull _p || {!alive _p} || {vectorMagnitude (velocity _p) > 1} || {time > _by} };
+            if (isNull _p || {vectorMagnitude (velocity _p) <= 1}) exitWith {};
             while { !isNull _p && {alive _p} && {!isNull _t} && {alive _t} } do {
                 private _to = ((getPosASL _t) vectorAdd [0, 0, 0.5]) vectorDiff (getPosASL _p);
                 private _dist = vectorMagnitude _to;
