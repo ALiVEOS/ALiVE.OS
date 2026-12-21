@@ -1648,6 +1648,8 @@ switch (_operation) do {
             [_handler, "scantroops"] call ALiVE_fnc_OPCOM;
         };
 
+        // its objectives are marked now, so the front line may count them (startFront)
+        [_handler, "firstLookDone", true] call ALiVE_fnc_HashSet;
         ["OPCOM %1 Initial analysis done...", [_handler, "logName", _side] call ALiVE_fnc_HashGet] call ALiVE_fnc_dump;
 
         // Hold Until Go: paused before its FSMs start, which read the pause when they begin, so nothing is ordered in
@@ -3558,25 +3560,26 @@ switch (_operation) do {
             ALiVE_frontDirty = true;
             if (isNil "ALiVE_frontWorker" || {scriptDone ALiVE_frontWorker}) then {
                 ALiVE_frontWorker = [] spawn {
-                    // Start early only when ALiVE and every live Frontline commander are ready.
-                    // At the original deadline, use the normal input checks even if a startup
-                    // flag is missing or stale. A flag must never strand the first revision.
-                    private _fallbackStartTime = time + 30;
+                    // The first ground waits until ALiVE is up and every commander, whatever its type, has looked at who
+                    // is where and marked what it holds. One still loading its save holds nothing yet, so the other side
+                    // was given nearly the whole map (Jman, 21 Dec, Takistan: 33 s from the first commander's start to
+                    // the last one's look, against a limit of 30). Until then no front is drawn at all. A commander whose
+                    // start ended without a look (no objectives) isn't waited for, and at 5 minutes the front starts
+                    // anyway, so a missing or stale flag never strands the first revision.
+                    private _fallbackStartTime = time + 300;
                     waitUntil {
                         time >= _fallbackStartTime || {
                             (missionNamespace getVariable [QMOD(REQUIRE_INITIALISED), false]) && {
                                 ((missionNamespace getVariable ["OPCOM_INSTANCES", []]) findIf {
                                     private _commanderModule = [_x, "module", objNull] call ALiVE_fnc_HashGet;
                                     !isNull _commanderModule
-                                    && {([_x, "controltype", ""] call ALiVE_fnc_HashGet) == "frontline"}
-                                    && {
-                                        !(_commanderModule getVariable ["startupComplete", true])
-                                        || {!([_x, "startupComplete", false] call ALiVE_fnc_HashGet)}
-                                    }
+                                    && {!([_x, "firstLookDone", false] call ALiVE_fnc_HashGet)}
+                                    && {!(_commanderModule getVariable ["startupComplete", true])}
                                 }) < 0
                             }
                         }
                     };
+                    if (time >= _fallbackStartTime) then { ["OPCOM front line: ALiVE or a commander was still starting after 5 minutes, so the front is drawn without waiting any longer"] call ALiVE_fnc_dump };
                     while {true} do {
                         // Bound the cost of a burst of assignments. A long pass can run its
                         // follow-up on the very next tick, without waiting another interval.
