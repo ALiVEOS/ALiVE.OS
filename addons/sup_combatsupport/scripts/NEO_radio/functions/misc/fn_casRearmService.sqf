@@ -23,13 +23,13 @@
 // A player-ordered RTB (no service flag) only gets the landing watchdog.
 // UAVs keep their own FSM handling (__6) and are excluded.
 //
-// Params: [_veh, _grp, _callsign, _airport, _base, _audio]
+// Params: [_veh, _grp, _callsign, _airport, _base, _audio, _standDir]
 // Returns: nothing
 //
 // Author: Jman
 // ------------------------------------------------------------------
 
-params ["_veh", "_grp", "_callsign", "_airport", "_base", "_audio"];
+params ["_veh", "_grp", "_callsign", "_airport", "_base", "_audio", ["_standDir", -1]];
 
 if (isNull _veh || {!alive _veh}) exitWith {};
 if (unitIsUAV _veh) exitWith {};
@@ -52,6 +52,102 @@ private _fnc_retasked = {
 private _t0 = time;
 private _parked = false;
 private _heldDown = false;
+
+// A gunship with tested side guns does not land, its AI flies it into the ground. It circles its base at its orbit height and is put on its stand
+// from there (NEO_fnc_casGunshipPlace): never while a player is flying it, never with anything standing where it would go,
+// not with a player aboard, and for the first five minutes not where a player would see it. With its stand still blocked
+// after those five minutes it takes level open ground close by. Nearly out of fuel it waits for none of this.
+private _orbit = [_veh] call NEO_fnc_casSideGuns;
+if (_orbit isNotEqualTo [] && {_base isEqualType []} && {count _base >= 2} && {!(_base isEqualTo [0,0,0])}) then {
+    _orbit params ["_height", "_radius"];
+    private _stand = [_base select 0, _base select 1, 0];
+    private _circling = false;
+    private _owner = -1;
+    private _reach = [_veh] call NEO_fnc_casStandReach;
+    private _tries = 0;
+    private _said = false;
+    while {alive _veh && {!_parked} && {!(call _fnc_retasked)}} do {
+        private _down = isTouchingGround _veh;
+        private _flown = [_veh] call NEO_fnc_casFlownByPlayer;
+        if (_down && {(vectorMagnitude velocity _veh) < 1} && {(_veh distance2D _stand) < 20}) exitWith { _parked = true };
+
+        if (!_down && {!_circling}) then {
+            _circling = true;
+            for "_i" from (count waypoints _grp - 1) to 0 step -1 do { deleteWaypoint [_grp, _i] };
+            private _wp = _grp addWaypoint [_stand, 0];
+            _wp setWaypointType "LOITER";
+            _wp setWaypointLoiterType "CIRCLE_L";
+            _wp setWaypointLoiterRadius _radius;
+            _grp setCurrentWaypoint _wp;
+            (driver _veh) doFollow (driver _veh);
+        };
+        // its height is an order to the machine it is local to, given again when that changes: handed to a player's machine,
+        // it went down from 850 to 100 m and circled there
+        if (_circling && {!_flown} && {(owner _veh) != _owner}) then {
+            _owner = owner _veh;
+            if (local _veh) then { _veh flyInHeight _height } else { [_veh, _height] remoteExec ["flyInHeight", _veh] };
+        };
+
+        if (!_flown && {(_veh distance2D _stand) < (_radius + 500)}) then {
+            private _players = allPlayers - entities "HeadlessClient_F";
+            private _aboard = (crew _veh) findIf { _x in _players } > -1;
+            private _seen = (_players findIf { alive _x && {(_x distance2D _stand) < 400 || {(_x distance _veh) < 1500}} }) > -1;
+            private _low = fuel _veh < 0.1;
+            private _late = time - _t0 > 300;
+            if (_low || {!_aboard && {!_seen || {_late}}}) then {
+                private _spot = [];
+                if ([_veh, _stand] call NEO_fnc_casStandFree) then {
+                    _spot = _stand;
+                } else {
+                    if (!_said) then {
+                        _said = true;
+                        ["COMBAT SUPPORT - %1 (%2) is back, but its stand at %3 is not clear: it waits up to five minutes, then goes down close by. In the way: %4", _callsign, typeOf _veh, mapGridPosition _stand,
+                            (((nearestObjects [_stand, ["Air", "LandVehicle", "Ship", "StaticWeapon", "Wreck_base", "Wreck_base_F", "CAManBase"], _reach, true]) - [_veh]) apply { typeOf _x })] call ALiVE_fnc_dump;
+                    };
+                    if (_low || {_late}) then {
+                        for "_d" from 50 to 400 step 25 do {
+                            for "_a" from 0 to 330 step 30 do {
+                                private _p = _stand getPos [_d, _a];
+                                if (_spot isEqualTo [] && {!surfaceIsWater _p} && {(_p isFlatEmpty [-1, -1, 0.1, _reach min 50, 0, false]) isNotEqualTo []}
+                                    && {(nearestTerrainObjects [_p, ["TREE", "SMALL TREE", "HOUSE", "BUILDING", "HANGAR", "WALL", "FENCE", "ROCK", "ROCKS", "POWER LINES"], _reach, false, true]) isEqualTo []}
+                                    && {(nearestObjects [_p, ["Building", "Wall"], _reach, true]) isEqualTo []}
+                                    && {[_veh, _p] call NEO_fnc_casStandFree}) then { _spot = [_p select 0, _p select 1, 0] };
+                            };
+                        };
+                    };
+                };
+                if (_spot isNotEqualTo []) then {
+                    // not out of a steep turn, if it levels off within 20 s: banked over 50 degrees it sometimes had to be put down twice
+                    private _level = time + 20;
+                    waitUntil { sleep 0.2; !alive _veh || {((vectorUp _veh) select 2) > 0.87} || {time > _level} || {[_veh] call NEO_fnc_casOrderedAway} };
+                    // a new order came in while it levelled off: it is left in the air and flies that
+                    if ([_veh] call NEO_fnc_casOrderedAway) then { sleep 1; continue };
+                    private _id = time;
+                    [_veh, _spot, _id, [-1, _standDir] select (_spot isEqualTo _stand)] remoteExecCall ["NEO_fnc_casGunshipPlace", 0];
+                    private _by = time + 70;
+                    private _answer = [];
+                    waitUntil {
+                        sleep 0.5;
+                        _answer = _veh getVariable ["ALiVE_gunshipPlaced", []];
+                        (_answer param [0, -1]) isEqualTo _id || {!alive _veh} || {time > _by}
+                    };
+                    _parked = alive _veh && {(_answer param [0, -1]) isEqualTo _id} && {_answer param [1, false]};
+                    // never still after three goes: left where it is, held like any parked plane
+                    _tries = _tries + 1;
+                    // its next take-off needs help (NEO_fnc_casTakeoffWatch)
+                    if (isTouchingGround _veh && {!([_veh] call NEO_fnc_casFlownByPlayer)}) then { _veh setVariable ["NEO_casPutDownAt", time] };
+                    // ordered away while it was held on the ground: its take-off is watched like any other. An order its FSM has not
+                    // taken up yet is left to the FSM, which starts the watch itself: started here it would watch the way home
+                    if (isTouchingGround _veh && {call _fnc_retasked}) then { [_veh, _callsign] spawn NEO_fnc_casTakeoffWatch };
+                    if (!_parked && {_tries >= 3} && {alive _veh} && {isTouchingGround _veh} && {!([_veh] call NEO_fnc_casFlownByPlayer)}) then { _parked = true };
+                    if (_parked && {!isNil "ALiVE_sup_combatsupport_debug"} && {ALiVE_sup_combatsupport_debug}) then { ["CAS-GUNSHIP: %1 put down at %2, %3 m from its stand (player aboard %4, player close %5, fuel %6)", _callsign, _spot, round (_spot distance2D _stand), _aboard, _seen, fuel _veh] call ALiVE_fnc_dump; };
+                };
+            };
+        };
+        if (!_parked) then { sleep 2 };
+    };
+};
+
 while {alive _veh && {!_parked} && {!(call _fnc_retasked)} && {time - _t0 < 300}} do {
     if (((getPos _veh) select 2) < 1 && {(abs speed _veh) < 2}) then {
         _parked = true;

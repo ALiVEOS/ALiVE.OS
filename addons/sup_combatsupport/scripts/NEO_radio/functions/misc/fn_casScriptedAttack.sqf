@@ -37,6 +37,76 @@ _task        = _this select 10;
 // nothing to fly if the asset is already gone - still lets scriptDone fire cleanly
 if (isNull _veh) exitWith {};
 
+// ---- a gunship with tested side guns (ALiVE_gunshipTypes) does not make runs at the target: its guns fire out of the side, and the run-in
+// flew it into the ground. It circles the marked area with ALiVE_fnc_gunshipStation, its gunners firing, until no
+// enemy has been left there for 20 s, it has had 5 min there, its guns are empty, or it has to go home. ----
+private _gunship = [_veh] call NEO_fnc_casSideGuns;
+if (_gunship isNotEqualTo []) exitWith {
+    private _mine = [_veh getVariable ["NEO_casSortieId", 0], _veh getVariable ["NEO_radioCurrentTask", []]];
+    private _fnc_mine = {
+        params ["_v", "_order"];
+        // an order waiting to be taken up ends this one at once: the guns ask here before every shot
+        isNil { _v getVariable "NEO_radioCasNewTask" } && {!(_v getVariable ["NEO_radioCasUnitBreakOff", false])}
+        && {[_v getVariable ["NEO_casSortieId", 0], _v getVariable ["NEO_radioCurrentTask", []]] isEqualTo _order}
+    };
+    private _area = _radiusCas max (_gunship select 2);
+    // the gunners aim and fire; the pilot goes after nothing
+    { _x enableAI "TARGET"; _x enableAI "AUTOTARGET" } forEach ((crew _veh) - [driver _veh]);
+    _grp setBehaviour "COMBAT";
+    _grp enableAttack false;
+    // the pick as it was ordered: a named gun fires alone, "AUTO" (Pilot's choice) names none and leaves every gun to the crew
+    private _height = ((_mine select 1) param [3, 0]) max (_gunship select 0);
+    private _pick = (_mine select 1) param [4, ""];
+    [_veh, _posCas, _fnc_mine, _height, _radiusCas max (_gunship select 1), true, _mine, _pick, _radiusCas] call ALiVE_fnc_gunshipStation;
+
+    private _end = time + 900; // with the way in; 5 min from when it gets there
+    private _there = -1;
+    private _clearSince = -1;
+    private _home = "";
+    waitUntil {
+        sleep 3;
+        if (alive _veh) then {
+            private _foes = (_posCas nearEntities [["Man", "Car", "Tank", "StaticWeapon", "Ship"], _area]) findIf {
+                alive _x && {!captive _x} && {!(_x isKindOf "Animal")} && {((side _grp) getFriend (side _x)) < 0.6} && {_x isKindOf "Man" || {(crew _x) findIf { alive _x } > -1}}
+            };
+            if (_there < 0 && {(((getPosATL _veh) select 2) min ((getPosASL _veh) select 2)) > 300} && {(_veh distance2D _posCas) < ((_radiusCas max (_gunship select 1)) + 800)}) then { _there = time; _end = time + 300 };
+            if (_foes > -1) then { _clearSince = -1 } else { if (_clearSince < 0) then { _clearSince = time } };
+            _home = switch (true) do {
+                case (([_veh] call NEO_fnc_casUsableWeapons) findIf { ([_veh, _x] call NEO_fnc_casWeaponAmmo) > 0 } == -1): { "AMMO" };
+                case ((fuel _veh) < 0.2): { "FUEL" };
+                case ((damage _veh) > 0.5): { "DAMAGE" };
+                default { "" };
+            };
+        };
+        !alive _veh || {_home != ""} || {time > _end} || {_clearSince >= 0 && {time - _clearSince > 20}}
+            || {_veh getVariable ["NEO_radioCasUnitBreakOff", false]} || {!([_veh, _mine] call _fnc_mine)}
+    };
+    if (!isNil "ALiVE_sup_combatsupport_debug" && {ALiVE_sup_combatsupport_debug}) then {
+        private _why = switch (true) do {
+            case (!alive _veh): { "aircraft lost" };
+            case (!([_veh, _mine] call _fnc_mine)): { "another order" };
+            case (_home != ""): { _home };
+            case (_clearSince >= 0 && {time - _clearSince > 20}): { "area clear" };
+            case (time > _end): { "5 minutes up" };
+            default { "told to break off" };
+        };
+        ["CAS-GUNSHIP: %1 attack over, %2 s over the target: %3", _callsign, [round (time - _there), -1] select (_there < 0), _why] call ALiVE_fnc_dump;
+    };
+    // lost, or given another order: that order owns the aircraft now
+    if (!alive _veh || {!([_veh, _mine] call _fnc_mine)}) exitWith {};
+    if (_home == "AMMO") then {
+        [[_veh, ["STR_ALIVE_CS_MSG_43", _callsign], "side"], "NEO_fnc_messageBroadcast", true, false] spawn BIS_fnc_MP;
+    } else {
+        [[_veh, ["STR_ALIVE_CS_MSG_44", _callsign], "side"], "NEO_fnc_messageBroadcast", true, false] spawn BIS_fnc_MP;
+    };
+    if (_home != "") then {
+        // home, as for any other CAS aircraft at the end of its attack
+        _veh setVariable ["ALIVE_resupply_needsService", true, true];
+        _veh setVariable ["NEO_radioCasNewTask", ["RTB", _veh getVariable ["ALIVE_CombatSupport_Base", _oldPos], 0, 0, "", "", objNull], true];
+        if (!isNil "ALiVE_sup_combatsupport_debug" && {ALiVE_sup_combatsupport_debug}) then { ["CAS-RTB: %1 gunship reason=%2 fuel=%3 damage=%4", _callsign, _home, fuel _veh, damage _veh] call ALiVE_fnc_dump };
+    };
+};
+
 _groundAttack = _task == "ATTACK GROUND";
 _dummy   = objNull;
 _laze    = objNull;

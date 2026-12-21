@@ -429,6 +429,155 @@ NEO_fnc_csToStand = {
         _veh allowDamage true;
     };
 };
+// A gunship flown home by its AI is put on its stand, not landed (NEO_fnc_casRearmService asks for it).
+// Is a player at the controls, in either pilot's seat?
+NEO_fnc_casFlownByPlayer = {
+    params ["_veh"];
+    private _players = allPlayers - entities "HeadlessClient_F";
+    (driver _veh) in _players || {(currentPilot _veh) in _players}
+};
+
+// Has a plane on its way home been given something else to do? An order still waiting for its FSM counts too.
+NEO_fnc_casOrderedAway = {
+    params ["_veh"];
+    [_veh getVariable ["NEO_radioCasNewTask", []], _veh getVariable ["NEO_radioCurrentTask", []]] findIf { !((_x param [0, "RTB"]) in ["", "RTB"]) } > -1
+};
+
+// The gunship settings of an aircraft whose side guns have been tested (ALiVE_gunshipTypes), or [] for every other aircraft.
+NEO_fnc_casSideGuns = {
+    params ["_veh"];
+    private _set = if (isNil "ALiVE_fnc_gunshipStation") then { [] } else { [_veh] call ALiVE_fnc_gunshipStation };
+    [[], _set] select (_set param [3, false])
+};
+
+// How far everything else has to be from the middle of its spot: half its own size and 15 m, 25 m at least (an AC-130U is
+// 40 m across the wings).
+NEO_fnc_casStandReach = {
+    params ["_veh"];
+    (boundingBoxReal _veh) params ["_a", "_b"];
+    25 max (15 + (((_b select 0) - (_a select 0)) max ((_b select 1) - (_a select 1))) / 2)
+};
+
+// Is there room for it at this spot: no vehicle, wreck, static weapon or man within that distance, its own crew aside?
+NEO_fnc_casStandFree = {
+    params ["_veh", "_p"];
+    private _reach = [_veh] call NEO_fnc_casStandReach;
+    ((nearestObjects [_p, ["Air", "LandVehicle", "Ship", "StaticWeapon", "Wreck_base", "Wreck_base_F"], _reach, true]) - [_veh]) isEqualTo []
+        && {((_p nearEntities [["CAManBase"], _reach]) - (crew _veh)) isEqualTo []}
+};
+
+// A plane held on its stand with an empty tank gets back what was in it, wherever the plane is local.
+NEO_fnc_casFuelBack = {
+    params ["_veh"];
+    private _kept = _veh getVariable ["NEO_casHeldFuel", -1];
+    if (_kept < 0) exitWith {};
+    _veh setVariable ["NEO_casHeldFuel", nil, true];
+    if (local _veh) then {
+        _veh setFuel _kept;
+        _veh allowCrewInImmobile false;
+    } else {
+        [_veh, _kept] remoteExec ["setFuel", _veh];
+        [_veh, false] remoteExec ["allowCrewInImmobile", _veh];
+    };
+};
+
+// The move itself. Run on every machine: each one keeps the aircraft and the men aboard that are its own from being hurt
+// until it is over, and the one the aircraft is local to moves it. Whoever took the controls meanwhile keeps them.
+// An aircraft put down out of flight is thrown about by the ground for some seconds: an AC-130U left to itself there sank
+// 12 m into it and blew up at its next take-off. So it is held as the air commander holds its own (fnc_ATOSurface): engine
+// off, tank empty, no drift, no spin and nothing upward, until it has stood still for three seconds. The empty tank is the
+// hold every parked CAS plane is on (NEO_fnc_casHoldWhenParked), and the next task gives the fuel back.
+// The answer is left on the aircraft: ALiVE_gunshipPlaced = [_id, is it down on the spot].
+NEO_fnc_casGunshipPlace = {
+    params ["_veh", "_spot", "_id", ["_dir", -1]];
+    if (isNull _veh || {!alive _veh}) exitWith {};
+    private _mine = ([_veh] + crew _veh) select { local _x && {isDamageAllowed _x} };
+    { _x allowDamage false } forEach _mine;
+    if (_mine isNotEqualTo []) then {
+        [_veh, _id, _mine] spawn {
+            params ["_veh", "_id", "_mine"];
+            private _by = time + 75;
+            waitUntil { sleep 0.5; isNull _veh || {((_veh getVariable ["ALiVE_gunshipPlaced", []]) param [0, -1]) isEqualTo _id} || {time > _by} };
+            { if (!isNull _x) then { if (local _x) then { _x allowDamage true } else { [_x, true] remoteExec ["allowDamage", _x] } } } forEach _mine;
+        };
+    };
+    if (!local _veh) exitWith {};
+    [_veh, _spot, _id, _dir] spawn {
+        params ["_veh", "_spot", "_id", "_dir"];
+        sleep 1;
+        private _ok = false;
+        // a new order may have come in since this was asked for: then it is not moved, its waypoints, height and pilot are the
+        // new order's, and the answer below ends the no-damage hold at once
+        if (alive _veh && {!([_veh] call NEO_fnc_casOrderedAway)} && {!([_veh] call NEO_fnc_casFlownByPlayer)} && {[_veh, _spot] call NEO_fnc_casStandFree}) then {
+            private _pilot = driver _veh;
+            private _grp = group _pilot;
+            if (!isNull _pilot) then {
+                _pilot action ["LandGear", _veh];
+                for "_i" from (count waypoints _grp - 1) to 0 step -1 do { deleteWaypoint [_grp, _i] };
+                doStop _pilot;
+            };
+            private _up = surfaceNormal _spot;
+            private _fnc_seat = {
+                _veh setVelocity [0, 0, 0];
+                _veh setAngularVelocity [0, 0, 0];
+                // level before it is moved: moved in a 61 degree bank, one had a wing in the ground and sank through it
+                _veh setDir ([getDir _veh, _dir] select (_dir >= 0)); // the way it was parked, from where it knows its way to the runway
+                _veh setVectorUp [0, 0, 1];
+                _veh setPosATL _spot;
+                _veh setVectorUp _up;
+                _veh setVelocity [0, 0, 0];
+                _veh setAngularVelocity [0, 0, 0];
+            };
+            private _fnc_hold = {
+                if (fuel _veh > 0) then {
+                    _veh setVariable ["NEO_casHeldFuel", (_veh getVariable ["NEO_casHeldFuel", 0]) max (fuel _veh), true];
+                    _veh setFuel 0;
+                };
+                _veh engineOn false;
+            };
+            _veh allowCrewInImmobile true;
+            call _fnc_hold;
+            call _fnc_seat;
+
+            private _began = time;
+            private _by = time + 60;
+            private _still = time;
+            private _at = getPosASL _veh;
+            private _seats = 0;
+            private _sunk = 0;
+            while { alive _veh && {local _veh} && {!_ok} && {time < _by} && {!([_veh] call NEO_fnc_casFlownByPlayer)} } do {
+                sleep 0.1;
+                call _fnc_hold;
+                private _now = getPosASL _veh;
+                // sinking into the ground: back on its spot at once, not once it has come to rest down there
+                if (((getPosATL _veh) select 2) < -2 && {_seats < 5}) then { _seats = _seats + 1; _sunk = _sunk + 1; call _fnc_seat; _now = getPosASL _veh; _at = _now; _still = time };
+                if ((_now vectorDistance _at) > 0.15) then {
+                    // still moving: it may only fall
+                    _at = _now;
+                    _still = time;
+                    _veh setVelocity [0, 0, ((velocity _veh) select 2) min 0];
+                    _veh setAngularVelocity [0, 0, 0];
+                } else {
+                    if (time - _still > 3) then {
+                        private _z = (getPosATL _veh) select 2;
+                        if ((_veh distance2D _spot) < 5 && {_z > -1.5} && {_z < 3.5} && {((vectorUp _veh) vectorDotProduct _up) > 0.9}) then {
+                            _ok = true;
+                        } else {
+                            // at rest somewhere wrong: put back from rest, a few times at most
+                            if (_seats >= 5) then { _by = 0 } else { _seats = _seats + 1; call _fnc_seat; _at = getPosASL _veh; _still = time };
+                        };
+                    };
+                };
+            };
+            // tasked again meanwhile, or a player has the controls: it needs its fuel now
+            private _task = (_veh getVariable ["NEO_radioCurrentTask", []]) param [0, "RTB"];
+            if (_task != "RTB" || {[_veh] call NEO_fnc_casFlownByPlayer}) then { [_veh] call NEO_fnc_casFuelBack };
+            if (!isNil "ALiVE_sup_combatsupport_debug" && {ALiVE_sup_combatsupport_debug}) then { ["CAS-GUNSHIP: %1 on the ground %2 s after it was put down, still %3, %4 m off, %5 m up, set down again %6 times, %7 of them from under the ground", typeOf _veh, round (time - _began), _ok, round (_veh distance2D _spot), ((getPosATL _veh) select 2) toFixed 1, _seats, _sunk] call ALiVE_fnc_dump };
+        };
+        _veh setVariable ["ALiVE_gunshipPlaced", [_id, _ok], true];
+    };
+};
+
 // A CAS plane parked where the game's own AI treats it as lined up for take-off (the start of a runway, facing down it)
 // starts up and takes off by itself before it has been given anything to do: two F-100Ds parked at the start of the
 // Khe Sanh SF strip were airborne 15 s into the mission, and side by side they met on the runway. Combat Support had not
@@ -442,6 +591,9 @@ NEO_fnc_casHoldWhenParked = {
     private _said = false;
     while { alive _veh } do {
         sleep 1;
+        // a gunship with a player at the controls is that player's: its fuel back, and it is not held
+        private _gunship = ([_veh] call NEO_fnc_casSideGuns) isNotEqualTo [];
+        if (_gunship && {[_veh] call NEO_fnc_casFlownByPlayer}) then { [_veh] call NEO_fnc_casFuelBack; _veh setVariable ["NEO_casPutDownAt", nil]; continue };
         if ((_veh getVariable ["NEO_radioCurrentTask", []]) isEqualTo []) then {
             private _kept = _veh getVariable ["NEO_casHeldFuel", -1];
             if (_kept >= 0) then {
@@ -458,7 +610,9 @@ NEO_fnc_casHoldWhenParked = {
                     _veh engineOn false;
                     _veh setVelocity [0, 0, 0];
                     private _stand = _veh getVariable ["ALIVE_CombatSupport_Base", []];
-                    if (_stand isEqualType [] && {count _stand >= 2} && {(_veh distance2D _stand) > 3}) then {
+                    if (_stand isEqualType [] && {count _stand >= 2} && {(_veh distance2D _stand) > 3}
+                        // a gunship is never put where something else stands
+                        && {!_gunship || {[_veh, _stand] call NEO_fnc_casStandFree}}) then {
                         _veh allowDamage false;
                         _veh setPosATL [_stand select 0, _stand select 1, 0];
                         _veh setDir _dir;
@@ -475,6 +629,22 @@ NEO_fnc_casHoldWhenParked = {
             };
         };
     };
+};
+
+// The runway nearest to a plane, the world's main airfield or one of its secondary ones: [its config, how far it is].
+NEO_fnc_casNearestRunway = {
+    params ["_veh"];
+    private _cfg = configFile >> "CfgWorlds" >> worldName;
+    private _best = configNull;
+    private _bestD = 1e10;
+    {
+        private _p = getArray (_x >> "ilsPosition");
+        if (count _p >= 2 && {count getArray (_x >> "ilsDirection") >= 3}) then {
+            private _d = _veh distance2D [_p select 0, _p select 1];
+            if (_d < _bestD) then { _bestD = _d; _best = _x };
+        };
+    } forEach ([_cfg] + configProperties [_cfg >> "SecondaryAirports", "isClass _x", true]);
+    [_best, _bestD]
 };
 
 // A CAS plane tasked while on the ground taxis out by itself, but only from a spot the game's AI can join the
@@ -496,8 +666,38 @@ NEO_fnc_casTakeoffWatch = {
     private _t0 = time;
     private _same = { (_veh getVariable ["NEO_radioCurrentTask", []]) isEqualTo _task };
     private _up = { ((getPosATL _veh) select 2) > 10 && {!isTouchingGround _veh} };
+    // A gunship put on its stand out of flight counts as just landed: left to itself it drove the whole way off the runway
+    // before it went to take off, four minutes or more. Stood where that way ends, which is where the way out begins, it takes
+    // off like any other. Asked for the first 20 s, and only with nobody near enough to see it moved and that place clear.
+    private _headBy = -1;
+    private _fnc_head = {
+        if (_headBy < 0) then { _headBy = time + 20 };
+        if (time > _headBy || {(_task param [0, "RTB"]) in ["", "RTB"]}) exitWith { _veh setVariable ["NEO_casPutDownAt", nil] };
+        if (!local _veh || {!isTouchingGround _veh} || {(_veh getVariable ["NEO_casHeldFuel", -1]) >= 0} || {[_veh] call NEO_fnc_casFlownByPlayer}) exitWith {};
+        ([_veh] call NEO_fnc_casNearestRunway) params ["_best", "_bestD"];
+        private _way = if (isNull _best) then { [] } else { getArray (_best >> "ilsTaxiOff") };
+        private _n = count _way;
+        if (_bestD > 3000 || {_n < 4}) exitWith {};
+        private _end = [_way select (_n - 2), _way select (_n - 1), 0];
+        if ((allPlayers - entities "HeadlessClient_F") findIf { (_x distance2D _veh) < 400 || {(_x distance2D _end) < 400} } > -1) exitWith {};
+        if !([_veh, _end] call NEO_fnc_casStandFree) exitWith {};
+        _veh setVariable ["NEO_casPutDownAt", nil];
+        _veh allowDamage false;
+        _veh setVelocity [0, 0, 0];
+        _veh setDir ([_way select (_n - 4), _way select (_n - 3), 0] getDir _end);
+        _veh setPosATL _end;
+        _veh setVectorUp (surfaceNormal _end);
+        _veh setVelocity [0, 0, 0];
+        _veh engineOn true;
+        [_veh] spawn { sleep 5; (_this select 0) allowDamage true };
+        _from = _end;
+        _t0 = time;
+        if (!isNil "ALiVE_sup_combatsupport_debug" && {ALiVE_sup_combatsupport_debug}) then { ["CAS-GUNSHIP: %1 stood at the start of the way out to the runway, at %2", _callsign, mapGridPosition _end] call ALiVE_fnc_dump };
+    };
     waitUntil {
         sleep 2;
+        // two seconds after it was put down: by then the hold has given it back its fuel, and its own no-damage time is over
+        if (alive _veh && {call _same} && {time > (_veh getVariable ["NEO_casPutDownAt", 1e10]) + 2}) then { call _fnc_head };
         !alive _veh || {call _up} || {!(call _same)} || {call _flown}
             || {(time - _t0) > 75 && {(_veh distance2D _from) < 40}} || {(time - _t0) > 240}
     };
@@ -505,16 +705,7 @@ NEO_fnc_casTakeoffWatch = {
     if (!alive _veh || {call _up} || {!(call _same)} || {call _flown} || {_task isEqualTo []} || {(_task param [0, ""]) == "RTB"}) exitWith {};
 
     // the nearest runway: the world's main airfield or one of its secondary ones
-    private _cfg = configFile >> "CfgWorlds" >> worldName;
-    private _best = configNull;
-    private _bestD = 1e10;
-    {
-        private _p = getArray (_x >> "ilsPosition");
-        if (count _p >= 2 && {count getArray (_x >> "ilsDirection") >= 3}) then {
-            private _d = _veh distance2D [_p select 0, _p select 1];
-            if (_d < _bestD) then { _bestD = _d; _best = _x };
-        };
-    } forEach ([_cfg] + configProperties [_cfg >> "SecondaryAirports", "isClass _x", true]);
+    ([_veh] call NEO_fnc_casNearestRunway) params ["_best", "_bestD"];
     if (isNull _best || {_bestD > 3000}) exitWith {
         ["COMBAT SUPPORT - %1 (%2) has not taken off %3 s after its task and there is no runway within 3 km to put it on", _callsign, typeOf _veh, round (time - _t0)] call ALiVE_fnc_dump;
     };

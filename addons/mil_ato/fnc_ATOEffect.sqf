@@ -1459,6 +1459,21 @@ switch(_operation) do {
                     };
                 };
 
+                // A gunship (ALiVE_gunshipTypes) sent on CAS flies out at its orbit's height, calm, its pilot after no
+                // target: free to pick one, it went down to 7 m on the way instead of climbing. Its guns are aimed for
+                // it once it is on its orbit, so its pilot stays off targets there too.
+                private _gunship = if (!isNil "ALiVE_fnc_gunshipStation" && {(_extra param [1, ""]) isEqualTo "CAS"} && {(_extra param [2, ""]) in ["ENROUTE","ON_STATION"]}) then { [_obj] call ALiVE_fnc_gunshipStation } else { [] };
+                if !(_gunship param [3, false]) then { _gunship = [] }; // only a type whose side guns have been tested
+                if (_gunship isNotEqualTo []) then {
+                    private _out = (_extra param [2, ""]) isEqualTo "ENROUTE";
+                    if (((behaviour (driver _obj)) isEqualTo "CARELESS") isNotEqualTo _out) then {
+                        _grp setBehaviour (["AWARE", "CARELESS"] select _out);
+                        _grp setCombatMode (["YELLOW", "BLUE"] select _out);
+                    };
+                    { (driver _obj) disableAI _x } forEach ["TARGET", "AUTOTARGET"];
+                    if (_out) then { (driver _obj) doWatch objNull; (driver _obj) doTarget objNull };
+                };
+
                 // Already flying exactly this? Leave it alone. Re-issuing the
                 // same chain every tick restarts the aircraft's plan each time.
                 private _signature = str _chain;
@@ -1477,12 +1492,17 @@ switch(_operation) do {
                 private _patrolHeight = -1;
                 private _loiterRadius = 2500;
                 private _isRecce = (_extra param [1, ""]) == "Recce" && {(_extra param [2, ""]) in ["ENROUTE","ON_STATION"]} && {_obj isKindOf "Air"};
-                if (_isRecce || {_obj isKindOf "Plane" && {(_extra param [1, ""]) in ["CAP","DCA"]} && {(_extra param [2, ""]) in ["ENROUTE","ON_STATION"]}}) then {
-                    _patrolHeight = if (_isRecce) then {
-                        _loiterRadius = [1000, 400] select (_obj isKindOf "Helicopter");
-                        [missionNamespace getVariable ["ALiVE_ATO_recceHeight", 800], 300] select (_obj isKindOf "Helicopter")
-                    } else {
-                        missionNamespace getVariable ["ALiVE_ATO_patrolHeight", 1500]
+                if (_isRecce || {_gunship isNotEqualTo []} || {_obj isKindOf "Plane" && {(_extra param [1, ""]) in ["CAP","DCA"]} && {(_extra param [2, ""]) in ["ENROUTE","ON_STATION"]}}) then {
+                    _patrolHeight = switch (true) do {
+                        case (_gunship isNotEqualTo []): {
+                            _loiterRadius = _gunship select 1;
+                            _gunship select 0
+                        };
+                        case (_isRecce): {
+                            _loiterRadius = [1000, 400] select (_obj isKindOf "Helicopter");
+                            [missionNamespace getVariable ["ALiVE_ATO_recceHeight", 800], 300] select (_obj isKindOf "Helicopter")
+                        };
+                        default { missionNamespace getVariable ["ALiVE_ATO_patrolHeight", 1500] };
                     };
                     _obj flyInHeight _patrolHeight;
                     _obj setVariable ["ALiVE_mil_ato_patrolHeight", true];
