@@ -3801,6 +3801,8 @@ switch (_operation) do {
                 };
             } forEach (allMapMarkers select { private _name = toLower _x; _name find _respawnPrefix == 0 || {_name find _areaPrefix == 0} });
         } forEach [["WEST", "respawn_west", "alive_base_west"], ["EAST", "respawn_east", "alive_base_east"], ["GUER", "respawn_guerrila", "alive_base_guer"]];
+        // how many times the other side's men a side needs to have an objective it does not hold alone
+        private _takeRatio = 2;
         // an objective two sides hold (each commander keeps its own list, so both can have it as defend, reserve or idle:
         // 41 of 110 on Altis, 11 Dec) goes to the side with troops in its section; with troops from both or neither it
         // is contested and held by no one, so the front runs through it
@@ -3811,9 +3813,6 @@ switch (_operation) do {
             if (count _claimingSides == 1) then { _objectivePoint set [2, _claimingSides select 0] } else {
                 _contestedLocationKeys pushBack _x;
                 private _occupiedSides = []; { if ((_x select 1) > 0 && {!((_x select 0) in _occupiedSides)}) then { _occupiedSides pushBack (_x select 0) } } forEach _locationClaims;
-                // each double-held objective logged with each side's troops there (AS 11 Dec, to confirm the rule)
-                private _nearestPlace = nearestLocation [[_objectivePoint select 0, _objectivePoint select 1], ""];
-                _contestedObjectiveLog pushBack format ["%1 (%2) %3 -> %4", mapGridPosition [_objectivePoint select 0, _objectivePoint select 1], if (isNull _nearestPlace) then { "" } else { text _nearestPlace }, _locationClaims apply { [_x select 0, _x select 1] }, ["contested", _occupiedSides param [0, ""]] select (count _occupiedSides == 1)];
                 // troops from neither: a side defending it has it over a side only keeping it in reserve or idle (Jman 14
                 // Dec: on Takistan the objective beside the BLUFOR main base, defended by BLUFOR and listed in reserve by
                 // the enemy with nobody from either on it, counted for no one, and the base lay in enemy ground). Two sides
@@ -3822,11 +3821,26 @@ switch (_operation) do {
                     private _defendingSides = []; { if (_x param [2, false] && {!((_x select 0) in _defendingSides)}) then { _defendingSides pushBack (_x select 0) } } forEach _locationClaims;
                     if (count _defendingSides == 1) then { _occupiedSides = _defendingSides };
                 };
+                // troops from both, or still nobody's: who stands there counts here too (Spicy, 21 Dec: on Korsac the power
+                // plant both commanders claimed was full of OPFOR tanks with no BLUFOR near, yet lay in BLUFOR's ground with a
+                // BLUFOR attack arrow starting on it). The side with at least twice the men of each other claimant within the
+                // objective's size has it; sides that aren't enemies of each other leave it contested
+                if (count _occupiedSides != 1) then {
+                    private _circle = [[_objectivePoint select 0, _objectivePoint select 1, 0], _objectivePoint select 3, _objectivePoint select 3, 0, false];
+                    private _menBySide = _claimingSides apply { private _men = 0; { _men = _men + (_x select 2) } forEach ((_groupSpotsBySide getOrDefault [_x, []]) inAreaArray _circle); _men };
+                    private _mostMen = selectMax _menBySide;
+                    private _strongest = _claimingSides select (_menBySide find _mostMen);
+                    private _enemies = _enemySidesBySide getOrDefault [_strongest, []];
+                    if (_mostMen > 0 && {(_claimingSides findIf { _x != _strongest && {!(_x in _enemies) || {_mostMen < _takeRatio * (_menBySide select (_claimingSides find _x))}} }) < 0}) then { _occupiedSides = [_strongest] };
+                };
                 if (count _occupiedSides == 1) then { _objectivePoint set [2, _occupiedSides select 0] } else {
                     // contested: every side that claims it pulls the same at its own spot, so the front runs through or
                     // right beside it (AS 11 Dec); no side's held ground, no pin
                     { _contestedPoints pushBack [_objectivePoint select 0, _objectivePoint select 1, _x, _objectivePoint select 3] } forEach _claimingSides;
                 };
+                // each double-held objective logged with each side's troops there (AS 11 Dec, to confirm the rule)
+                private _nearestPlace = nearestLocation [[_objectivePoint select 0, _objectivePoint select 1], ""];
+                _contestedObjectiveLog pushBack format ["%1 (%2) %3 -> %4", mapGridPosition [_objectivePoint select 0, _objectivePoint select 1], if (isNull _nearestPlace) then { "" } else { text _nearestPlace }, _locationClaims apply { [_x select 0, _x select 1] }, ["contested", _objectivePoint select 2] select (count _occupiedSides == 1)];
             };
         } forEach _claimsByLocation;
         // logged in parts, a long line being cut short in the log
@@ -3842,8 +3856,6 @@ switch (_operation) do {
         // group (a vehicle's crew with its group) where they are now, spawned or not, so a force passing through
         // counts while it is inside. Only what the front shows changes: the commanders' own lists and orders are left
         // alone
-        // how many times the holder's men there the other side needs
-        private _takeRatio = 2;
         {
             private _holderSide = _y select 2;
             if (_holderSide != "" && {!(_x in _baseAreaKeys)}) then {
