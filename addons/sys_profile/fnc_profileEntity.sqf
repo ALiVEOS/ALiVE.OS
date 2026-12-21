@@ -1672,6 +1672,22 @@ switch(_operation) do {
                             _floorSpots = _floorSpots apply { ASLToATL _x };
                         };
                     };
+                    // The same for each man's own place, which is stored as he was when the group went virtual. The check
+                    // above only reads the leader's, so one follower caught up in the air (in a helicopter, or falling)
+                    // came back there by himself with the rest of his group on the ground (Spicy, 21 Dec)
+                    _positions = _positions apply {
+                        private _own = _x;
+                        if ((_own param [2, 0]) > 2 && {!surfaceIsWater _own}) then {
+                            private _from = ATLtoASL [_own select 0, _own select 1, (_own select 2) + 1];
+                            private _to = ATLtoASL [_own select 0, _own select 1, ((_own select 2) - 1.5) max 0.2];
+                            if (((lineIntersectsSurfaces [_from, _to, objNull, objNull, true, 1, "GEOM", "NONE"]) isEqualTo [])
+                                && {(lineIntersectsSurfaces [_from, _to, objNull, objNull, true, 1, "ROADWAY", "NONE"]) isEqualTo []}) then {
+                                // with the leader on a high floor he goes on that floor too, else on the ground below him
+                                _own = if (_onFloor) then { _position } else { [_own select 0, _own select 1, 0] };
+                            };
+                        };
+                        _own
+                    };
                 };
             } else {
 
