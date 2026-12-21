@@ -264,6 +264,9 @@ _isPlaneW = _veh isKindOf "Plane";
 _floorOn  = false;
 _floorH   = (_myTask param [3, 0]) max 0;
 _pullUp   = false;
+// on a gun or rocket run a plane slower than this stops firing and climbs: firing slows an A-164 by about 7 km/h a second, more
+// than its engine makes up, and it used to sink into the ground
+private _slow = 1.3 * getNumber (configFile >> "CfgVehicles" >> typeOf _veh >> "stallSpeed");
 _floorUse = _floorH;
 call _setupWeapon;
 
@@ -646,7 +649,7 @@ while {
 
             // re-issue the low run-in on a slow cadence
             if (time > _nextMove) then {
-                _veh flyInHeight _runHeight;
+                _veh flyInHeight ([_runHeight, 200] select _pullUp);
                 _veh doMove _dest;
                 _nextMove = time + 4;
             };
@@ -662,7 +665,16 @@ while {
             _noseOn = (_dir vectorDotProduct _toTgt) > 0.8;
 
             _veh lockCameraTo [_aimCtrASL, _turret, false];
-            if (_noseOn && {(getPosASL _veh) distance _aimCtrASL < 2000}) then {
+            // low and sinking, or slow: off the trigger and up until it has height and speed again
+            private _agl = ((getPosASL _veh) select 2) - (0 max (getTerrainHeightASL (getPosATL _veh)));
+            private _kmh = 3.6 * vectorMagnitude (velocity _veh);
+            if (!_pullUp && {(_agl < 45 && {((velocity _veh) select 2) < -3}) || {_kmh < _slow}}) then {
+                _pullUp = true;
+                _veh flyInHeight 200;
+                if (!isNil "ALiVE_sup_combatsupport_debug" && {ALiVE_sup_combatsupport_debug}) then { ["CAS-GUNRUN: %1 stopped firing to climb at %2 m, %3 km/h (slowest allowed %4)", _callsign, round _agl, round _kmh, round _slow] call ALiVE_fnc_dump };
+            };
+            if (_pullUp && {_agl > 60} && {_kmh > _slow * 1.15}) then { _pullUp = false; _nextMove = 0; };
+            if (!_pullUp && {_noseOn} && {(getPosASL _veh) distance _aimCtrASL < 2000}) then {
                 _veh setWeaponReloadingTime [_unit, _muzzle, 0];
                 _unit forceWeaponFire [_muzzle, _firemode];
             };
