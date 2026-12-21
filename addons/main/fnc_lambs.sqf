@@ -1097,6 +1097,15 @@ switch (_operation) do {
 
         // a LAMBS fire mission on a gun: the server works out whether the gun is one of ALiVE's batteries
         if (_kind == "artycalled") exitWith {
+            // LAMBS asks the leader where an enemy is with getHideFrom, which answers with the map's corner for one he
+            // doesn't know about himself, and the guns shelled 0,0 (#1325). LAMBS uses this same position after the
+            // event, so moved out of any gun's range it fires nothing and the gun goes back to LAMBS' pool.
+            if (_fourth isEqualType [] && {count _fourth > 1} && {(_fourth distance2D [0,0]) < 1}) exitWith {
+                _fourth set [0, -1e6];
+                _fourth set [1, -1e6];
+                ALiVE_lambs_stats set ["arty_corner", (ALiVE_lambs_stats getOrDefault ["arty_corner", 0]) + 1];
+                ["ALiVE LAMBS: %1 held its fire: LAMBS gave the map corner as the target, asked for by %2.", _third, _unit] call ALiVE_fnc_dump;
+            };
             if !(missionNamespace getVariable ["ALiVE_lambs_pool", false]) exitWith {};
             private _gun = _third;
             if !(_gun isEqualType objNull) exitWith {};
