@@ -4797,6 +4797,7 @@ switch(_operation) do {
                                         ["ML - heliParadropWatchdog: %1 force-spawn failed, falling back to virtual drop.", _tProfID] call ALiVE_fnc_dump;
                                     };
                                     [_infProfile, "position", _destPos] call ALIVE_fnc_profileEntity;
+                                    [_infProfile,"mergePositions"] call ALIVE_fnc_profileEntity;
                                     private _wpDest = [_destPos, 100, "MOVE", "NORMAL", 60, [], "LINE"] call ALIVE_fnc_createProfileWaypoint;
                                     [_infProfile, "clearWaypoints"] call ALIVE_fnc_profileEntity;
                                     [_infProfile, "addWaypoint", _wpDest] call ALIVE_fnc_profileEntity;
@@ -4804,6 +4805,7 @@ switch(_operation) do {
                             } else {
                                 // No players near DZ -- safe to teleport profile silently
                                 [_infProfile, "position", _destPos] call ALIVE_fnc_profileEntity;
+                                [_infProfile,"mergePositions"] call ALIVE_fnc_profileEntity;
                                 private _wpDest = [_destPos, 100, "MOVE", "NORMAL", 60, [], "LINE"] call ALIVE_fnc_createProfileWaypoint;
                                 [_infProfile, "clearWaypoints"] call ALIVE_fnc_profileEntity;
                                 [_infProfile, "addWaypoint", _wpDest] call ALIVE_fnc_profileEntity;
@@ -13931,6 +13933,9 @@ switch(_operation) do {
                                         _at = if ((_at distance2D _eventPosition) < 600 && {!surfaceIsWater _at}) then { [_at select 0, _at select 1, 0] } else { _eventPosition getPos [random DESTINATION_VARIANCE, random 360] };
                                         [_infantryProfile, _vp] call ALIVE_fnc_removeProfileVehicleAssignment;
                                         [_infantryProfile, "position", _at] call ALIVE_fnc_profileEntity;
+                                        // each man's own place too: stored in the helicopter, it keeps the height he had there, and the group came
+                                        // back in the sky the next time it spawned (Spicy, 21 Dec)
+                                        [_infantryProfile,"mergePositions"] call ALIVE_fnc_profileEntity;
                                         if (_debug) then { ["ML - heliTransportUnloadWait: %1 put out of virtual %2 at %3. Event: %4", _infantryProfile select 2 select 4, _x, _at, _eventID] call ALiVE_fnc_dump; };
                                     };
                                 } forEach +_cargoOf;
@@ -17932,6 +17937,7 @@ switch(_operation) do {
                                 } forEach (_cargoProfile select 2 select 21);
                             } else {
                                 [_cargoProfile, "position", _position] call ALIVE_fnc_profileEntity;
+                                [_cargoProfile,"mergePositions"] call ALIVE_fnc_profileEntity;
                             };
 
                             _released pushBack _x;
@@ -18198,6 +18204,7 @@ switch(_operation) do {
                             if!(isNil "_cargoProfile") then {
                                 [_cargoProfile,_vehicleProfile] call ALIVE_fnc_removeProfileVehicleAssignment;
                                 [_cargoProfile,"position",_position] call ALIVE_fnc_profileEntity;
+                                [_cargoProfile,"mergePositions"] call ALIVE_fnc_profileEntity;
                             };
 
                         } forEach _inCargo;
