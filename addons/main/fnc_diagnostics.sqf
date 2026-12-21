@@ -227,6 +227,11 @@ ALiVE_diag_pfh = [{
         if (!isNil "_all") then { _profiles = count (_all select 1) };
         _active = count ([ALIVE_profileHandler, "profilesActive", []] call ALIVE_fnc_hashGet);
     };
+    // (22 Dec) the spawned groups the Active Limiter counts, and its limit: activeProfiles above holds vehicle profiles
+    // too, so it read as 70 groups up against a limit of 40
+    private _activeGroups = if (isNil "ALIVE_profileHandler") then { -1 } else { count ([ALIVE_profileHandler, "getActiveEntities"] call ALIVE_fnc_profileHandler) };
+    private _limiter = if (isNil "ALIVE_profileSystem") then { -1 } else { [ALIVE_profileSystem, "activeLimiter"] call ALIVE_fnc_profileSystem };
+    if !(_limiter isEqualType 0) then { _limiter = -1 };
 
     private _groups = [west, east, resistance, civilian] apply { private _s = _x; {side _x == _s} count allGroups };
 
@@ -281,7 +286,8 @@ ALiVE_diag_pfh = [{
         _aiOther, count vehicles, count allDead, count agents, ALiVE_diag_errors,
         count _ai - _aiOther,
         _cps, _otherSide, _mach,
-        round (ALiVE_diag_frameMax * 1000)
+        round (ALiVE_diag_frameMax * 1000),
+        _activeGroups, _limiter
     ];
     if (count ALiVE_diag_snap > 120) then { ALiVE_diag_snap deleteAt 0 };
     ALiVE_diag_spawns = 0;
