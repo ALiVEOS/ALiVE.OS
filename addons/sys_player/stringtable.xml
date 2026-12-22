@@ -48,11 +48,11 @@
 <Key ID="STR_ALIVE_player_allowReset">
     <English>Allow Player State Reset:</English>
 	<Chinesesimp>允许玩家状态重置：</Chinesesimp>
-    <Spanish>Permitir reinicio del estado del jugador:</Spanish>
+    <Spanish>Permitir reiniciar el estado:</Spanish>
     <Chinese>允許重設玩家狀態：</Chinese>
     <French>Réinitialisation de l'état:</French>
     <Portuguese>Permitir resetar o estado:</Portuguese>
-    <Russian>Разрешить сброс состояния игрока:</Russian>
+    <Russian>Сброс состояния игрока:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_player_allowReset_ENABLE">
@@ -98,11 +98,11 @@
 <Key ID="STR_ALIVE_player_allowManualSave">
     <English>Allow Player Manual Save:</English>
 	<Chinesesimp>允许玩家手动保存：</Chinesesimp>
-    <Spanish>Permitir guardado manual del jugador:</Spanish>
+    <Spanish>Permitir guardado manual:</Spanish>
     <Chinese>允許玩家手動存檔：</Chinese>
     <French>Sauvegarde manuelle joueur:</French>
     <Portuguese>Permitir salvamento manual:</Portuguese>
-    <Russian>Разрешить ручное сохранение игрока:</Russian>
+    <Russian>Ручное сохранение игрока:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_player_allowReset_ACTION_COMMENT">
@@ -169,10 +169,10 @@
     <English>Allow Players To Clear Their Own Save:</English>
     <Chinesesimp>允许玩家清除自己的存档：</Chinesesimp>
     <Chinese>允許玩家清除自己的存檔：</Chinese>
-    <Spanish>Permitir a los jugadores borrar su propio guardado:</Spanish>
-    <French>Permettre aux joueurs d'effacer leur propre sauvegarde:</French>
-    <Portuguese>Permitir que os jogadores apaguem o próprio salvamento:</Portuguese>
-    <Russian>Разрешить игрокам очищать своё сохранение:</Russian>
+    <Spanish>Jugadores borran su guardado:</Spanish>
+    <French>Joueurs: effacer leur sauvegarde:</French>
+    <Portuguese>Jogadores apagam o salvamento:</Portuguese>
+    <Russian>Игроки удаляют сохранение:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_player_allowSelfClear_COMMENT">
@@ -248,7 +248,7 @@
 <Key ID="STR_ALIVE_player_allowDiffClass">
     <English>Allow Different Class Rejoin:</English>
 	<Chinesesimp>允许不同的兵种重新加入：</Chinesesimp>
-    <Spanish>Permitir reincorporarse con otra clase:</Spanish>
+    <Spanish>Permitir volver con otra clase:</Spanish>
     <Chinese>允許以不同兵種重新加入：</Chinese>
     <French>Retour avec une autre classe:</French>
     <Portuguese>Permitir voltar com outra classe:</Portuguese>

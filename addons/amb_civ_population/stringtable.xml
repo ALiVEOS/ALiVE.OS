@@ -88,7 +88,7 @@
 
     <Chinese>噴射機生成半徑（公尺）:</Chinese>
     <Chinesesimp>喷气机生成半径（米）:</Chinesesimp>
-    <Spanish>Radio de aparición (jugador en avión) (m):</Spanish>
+    <Spanish>Radio de aparición: avión (m):</Spanish>
     <French>Rayon avions (m):</French>
     <Portuguese>Raio de spawn aviões (m):</Portuguese>
     <Russian>Радиус спавна самолётов (м):</Russian></Key>
@@ -108,7 +108,7 @@
 
     <Chinese>直升機生成半徑（公尺）:</Chinese>
     <Chinesesimp>直升机生成半径（米）:</Chinesesimp>
-    <Spanish>Radio de aparición (jugador en helicóptero) (m):</Spanish>
+    <Spanish>Radio de aparición: helicóptero (m):</Spanish>
     <French>Rayon hélicos (m):</French>
     <Portuguese>Raio de spawn helis (m):</Portuguese>
     <Russian>Радиус спавна вертолётов (м):</Russian></Key>
@@ -127,8 +127,8 @@
     <English>Spawn UAV Radius (m):</English>
     <Chinese>UAV 生成半徑 (公尺):</Chinese>
     <Chinesesimp>无人机生成半径 (米):</Chinesesimp>
-    <Spanish>Radio de aparición (jugador con UAV) (m):</Spanish>
-    <French>Rayon d'apparition autour d'un drone (m):</French>
+    <Spanish>Radio de aparición: UAV (m):</Spanish>
+    <French>Rayon d'apparition: drone (m):</French>
     <Portuguese>Raio de Surgimento por UAV (m):</Portuguese>
     <Russian>Радиус появления при БПЛА (м):</Russian>
 </Key>
@@ -330,7 +330,7 @@
     <Spanish>Hostilidad mínima BLUFOR:</Spanish>
     <French>Plancher d'hostilité BLUFOR:</French>
     <Portuguese>Hostilidade mínima BLUFOR:</Portuguese>
-    <Russian>Нижний порог враждебности BLUFOR:</Russian>
+    <Russian>Мин. враждебность BLUFOR:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_HOSTILITY_FLOOR_EAST">
@@ -340,7 +340,7 @@
     <Spanish>Hostilidad mínima OPFOR:</Spanish>
     <French>Plancher d'hostilité OPFOR:</French>
     <Portuguese>Hostilidade mínima OPFOR:</Portuguese>
-    <Russian>Нижний порог враждебности OPFOR:</Russian>
+    <Russian>Мин. враждебность OPFOR:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_HOSTILITY_FLOOR_INDEP">
@@ -350,7 +350,7 @@
     <Spanish>Hostilidad mínima independiente:</Spanish>
     <French>Plancher d'hostilité Indépendant:</French>
     <Portuguese>Hostilidade mínima Independente:</Portuguese>
-    <Russian>Нижний порог враждебности Независимых:</Russian>
+    <Russian>Мин. враждебность независимых:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_HOSTILITY_FLOOR_NONE">
@@ -495,7 +495,7 @@
     <Spanish>Interfaz de interacción civil:</Spanish>
     <French>Interface d'interaction civile:</French>
     <Portuguese>Interface de interação civil:</Portuguese>
-    <Russian>Интерфейс взаимодействия с гражданскими:</Russian>
+    <Russian>Окно разговора с жителем:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_UI_MODE_COMMENT">
@@ -595,7 +595,7 @@
     <Spanish>Facciones (anulación manual):</Spanish>
     <French>Factions (remplacement manuel):</French>
     <Portuguese>Facções (substituição manual):</Portuguese>
-    <Russian>Фракции (ручное переопределение):</Russian>
+    <Russian>Фракции (ввод вручную):</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_FACTIONS_MANUAL_COMMENT">
@@ -754,7 +754,7 @@
     <Spanish>Desactivar gritos y llantos de civiles:</Spanish>
     <French>Désactiver les cris et pleurs des civils:</French>
     <Portuguese>Desativar gritos e choro de civis:</Portuguese>
-    <Russian>Отключить крики и плач гражданских:</Russian>
+    <Russian>Отключить крики гражданских:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_DISABLE_CRIES_COMMENT">
@@ -775,7 +775,7 @@
     <Spanish>Reducción hostilidad humanitaria (%):</Spanish>
     <French>Baisse hostilité humanitaire (%):</French>
     <Portuguese>Redução hostilidade humanitária (%):</Portuguese>
-    <Russian>Снижение враждебности от помощи (%):</Russian></Key>
+    <Russian>Враждебность: от помощи (%):</Russian></Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_HOSTILITY_CHANCE_COMMENT">
     <English>Chance, 0 to 100, that giving a civilian rations or water works. When it does, that civilian's own hostility drops by 7 points, never below 0, then slowly drifts back toward 30. What players see never drops below the Hostility Floor for their side. A Defiant civilian can still be given aid, a Hostile one can't. Default 20.</English>
@@ -874,7 +874,7 @@
     <Spanish>Espera entre cajas (s):</Spanish>
     <French>Délai des caisses d'aide (s):</French>
     <Portuguese>Recarga da caixa de ajuda (s):</Portuguese>
-    <Russian>Перерыв между ящиками помощи (с):</Russian>
+    <Russian>Пауза ящиков помощи (с):</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_AIDCRATE_COOLDOWN_COMMENT">
@@ -894,7 +894,7 @@
     <Spanish>Efecto máximo de la caja (puntos):</Spanish>
     <French>Effet max caisse d'aide (points):</French>
     <Portuguese>Efeito máx. da caixa (pontos):</Portuguese>
-    <Russian>Макс. эффект ящика помощи (очки):</Russian>
+    <Russian>Макс. эффект помощи (очки):</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_AIDCRATE_MAXEFFECT_COMMENT">
@@ -5154,7 +5154,7 @@
     <English>Enable Advanced Civilians:</English>
     <French>Activer les civils avancés:</French>
     <Portuguese>Ativar Civis Avançados:</Portuguese>
-    <Russian>Включить продвинутых гражданских:</Russian>
+    <Russian>Продвинутые гражданские:</Russian>
     <Spanish>Activar Civiles Avanzados:</Spanish>
     <Chinese>啟用進階平民:</Chinese>
     <Chinesesimp>启用高级平民:</Chinesesimp>
@@ -5174,7 +5174,7 @@
     <English>Advanced Civilians Debug:</English>
     <French>Débogage civils avancés:</French>
     <Portuguese>Depuração de Civis Avançados:</Portuguese>
-    <Russian>Отладка продвинутых гражданских:</Russian>
+    <Russian>Отладка продв. гражданских:</Russian>
     <Spanish>Depuración de Civiles Avanzados:</Spanish>
     <Chinese>進階平民除錯:</Chinese>
     <Chinesesimp>高级平民调试:</Chinesesimp>
@@ -5236,8 +5236,8 @@
     <English>Unsuppressed Gunfire Range (m):</English>
     <French>Portée tirs non silencieux (m):</French>
     <Portuguese>Alcance de Tiros Sem Supressor (m):</Portuguese>
-    <Russian>Дальность неглушёной стрельбы (м):</Russian>
-    <Spanish>Alcance de disparos sin silenciador (m):</Spanish>
+    <Russian>Слышно без глушителя (м):</Russian>
+    <Spanish>Disparo sin silenciador (m):</Spanish>
     <Chinese>未消音槍聲範圍 (公尺):</Chinese>
     <Chinesesimp>无消音枪声范围(米):</Chinesesimp>
 </Key>
@@ -5257,7 +5257,7 @@
     <French>Portée tirs silencieux (m):</French>
     <Portuguese>Alcance de Tiros Com Supressor (m):</Portuguese>
     <Russian>Дальность глушёной стрельбы (м):</Russian>
-    <Spanish>Alcance de disparos con silenciador (m):</Spanish>
+    <Spanish>Alcance disparo silenciado (m):</Spanish>
     <Chinese>消音槍聲範圍 (公尺):</Chinese>
     <Chinesesimp>消音枪声范围(米):</Chinesesimp>
 </Key>
@@ -5439,7 +5439,7 @@
     <French>Chance de cascade de panique (0-1):</French>
     <Portuguese>Chance de Cascata de Pânico (0-1):</Portuguese>
     <Russian>Шанс каскада паники (0-1):</Russian>
-    <Spanish>Probabilidad de cascada de pánico (0-1):</Spanish>
+    <Spanish>Prob. de pánico en cadena (0-1):</Spanish>
     <Chinese>恐慌傳染機率 (0-1):</Chinese>
     <Chinesesimp>恐慌蔓延机率(0-1):</Chinesesimp>
 </Key>
@@ -5519,7 +5519,7 @@
     <French>Chance de se figer (0-1):</French>
     <Portuguese>Chance de Paralisar (0-1):</Portuguese>
     <Russian>Шанс замереть (0-1):</Russian>
-    <Spanish>Probabilidad de quedarse quieto (0-1):</Spanish>
+    <Spanish>Prob. de quedarse quieto (0-1):</Spanish>
     <Chinese>僵立機率 (0-1):</Chinese>
     <Chinesesimp>僵住机率(0-1):</Chinesesimp>
 </Key>
@@ -5598,7 +5598,7 @@
     <English>Prefer Buildings for Shelter:</English>
     <French>Préférer les bâtiments pour s'abriter:</French>
     <Portuguese>Preferir Prédios como Abrigo:</Portuguese>
-    <Russian>Предпочитать здания для укрытия:</Russian>
+    <Russian>Укрываться прежде в зданиях:</Russian>
     <Spanish>Preferir edificios como refugio:</Spanish>
     <Chinese>優先躲入建築物:</Chinese>
     <Chinesesimp>优先躲入建筑:</Chinesesimp>
@@ -5699,7 +5699,7 @@
     <French>Chance de renseignement (%):</French>
     <Portuguese>Chance de Coletar Informação (%):</Portuguese>
     <Russian>Шанс получить разведданные (%):</Russian>
-    <Spanish>Probabilidad de obtener inteligencia (%):</Spanish>
+    <Spanish>Prob. de obtener información (%):</Spanish>
     <Chinese>蒐集情報機率 (%):</Chinese>
     <Chinesesimp>搜集情报几率 (%):</Chinesesimp>
 </Key>
@@ -5766,10 +5766,10 @@
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_WEAPON_AIM_RANGE">
     <English>Weapon Aim Reaction Range (m):</English>
-    <French>Distance de reaction au pointage d'arme (m):</French>
-    <Portuguese>Alcance da reação à mira de arma (m):</Portuguese>
-    <Russian>Дистанция реакции на прицеливание (м):</Russian>
-    <Spanish>Distancia de reaccion al apuntar con arma (m):</Spanish>
+    <French>Distance de réaction à l'arme (m):</French>
+    <Portuguese>Alcance de reação à mira (m):</Portuguese>
+    <Russian>Реакция на прицел: радиус (м):</Russian>
+    <Spanish>Alcance de reacción al arma (m):</Spanish>
     <Chinese>武器瞄準反應距離 (m):</Chinese>
     <Chinesesimp>武器瞄准反应距离 (m):</Chinesesimp>
 </Key>
@@ -5778,7 +5778,7 @@
     <English>Maximum distance (in metres) at which a civilian will react to a player aiming a weapon at them. The weapon must be raised, the civilian must be able to see the player, and the player must keep aiming for the Weapon Aim Hold Time (default 2 seconds). Reaction varies by the civilian's hostility (Friendly civilians react with confusion and keep walking; Neutral and Wary civilians surrender; Defiant and Hostile civilians flee). The hostility used is the civilian's own, never lower than the Hostility Floor for the player's side, so with a floor of High or Extreme no civilian surrenders. Set to 0 to disable the system entirely. Default: 15. Needs Enable Advanced Civilians at Yes.</English>
     <French>Distance maximale (en mètres) à laquelle un civil réagit à un joueur qui pointe une arme sur lui. L'arme doit être levée, le civil doit pouvoir voir le joueur, et le joueur doit maintenir la visée pendant la durée de maintien de la visée (2 secondes par défaut). La réaction dépend de l'hostilité du civil (les civils amicaux réagissent avec confusion et continuent de marcher; les civils neutres et méfiants se rendent; les civils récalcitrants et hostiles s'enfuient). L'hostilité utilisée est celle du civil, jamais inférieure au plancher d'hostilité du camp du joueur: avec un plancher Élevé ou Extrême, aucun civil ne se rend. Mettez 0 pour désactiver entièrement le système. Par défaut: 15. Nécessite Activer les civils avancés sur Oui.</French>
     <Portuguese>Distância máxima (em metros) em que um civil reage quando um jogador aponta uma arma para ele. A reação depende de mais três condições: o jogador está com a arma erguida, o civil tem linha de visão para o jogador, e o jogador mantém a mira no civil durante o Tempo mantendo a mira (padrão: 2 segundos). A reação varia conforme a hostilidade do civil (civis amigáveis reagem com confusão e continuam andando; civis neutros e cautelosos se rendem; civis desafiadores e hostis fogem). A hostilidade considerada é a do próprio civil, nunca inferior à definição de hostilidade acima para o lado do jogador: em Alta ou Extrema, nenhum civil se rende. Defina 0 para desativar totalmente o sistema. Padrão: 15.</Portuguese>
-    <Russian>Наибольшая дистанция (в метрах), на которой гражданский реагирует на то, что игрок целится в него. Оружие должно быть поднято, гражданский должен видеть игрока, а игрок должен держать прицел в течение времени удержания прицела (по умолчанию 2 секунды). Реакция зависит от враждебности гражданского (дружественные растерянно идут дальше; нейтральные и настороженные сдаются; вызывающие и враждебные убегают). Берётся собственная враждебность гражданского, но не ниже нижнего порога для стороны игрока, поэтому при пороге «Высокий» или «Экстремальный» не сдаётся никто. 0 полностью отключает эту систему. По умолчанию: 15. Требуется «Включить продвинутых гражданских» со значением «Да».</Russian>
+    <Russian>Наибольшая дистанция (в метрах), на которой гражданский реагирует на то, что игрок целится в него. Оружие должно быть поднято, гражданский должен видеть игрока, а игрок должен держать прицел в течение времени удержания прицела (по умолчанию 2 секунды). Реакция зависит от враждебности гражданского (дружественные растерянно идут дальше; нейтральные и настороженные сдаются; вызывающие и враждебные убегают). Берётся собственная враждебность гражданского, но не ниже нижнего порога для стороны игрока, поэтому при пороге «Высокий» или «Экстремальный» не сдаётся никто. 0 полностью отключает эту систему. По умолчанию: 15. Требуется «Продвинутые гражданские» со значением «Да».</Russian>
     <Spanish>Distancia máxima (en metros) a la que un civil reacciona cuando un jugador le apunta con un arma. El arma debe estar levantada, el civil debe poder ver al jugador y el jugador debe seguir apuntando durante el tiempo de mantener la puntería (2 segundos por defecto). La reacción varía según la hostilidad del civil (los Amistosos reaccionan con desconcierto y siguen andando; los Neutrales y Cautelosos se rinden; los Desafiantes y Hostiles huyen). La hostilidad usada es la propia del civil, nunca inferior a la Hostilidad mínima para el bando del jugador, así que con un mínimo Alta o Extrema ningún civil se rinde. Pon 0 para desactivar todo el sistema. Por defecto: 15. Requiere Activar Civiles Avanzados en Sí.</Spanish>
     <Chinese>平民會對玩家舉槍瞄準做出反應的最大距離（公尺）。武器必須舉起，平民必須看得到玩家，且玩家必須持續瞄準達「武器瞄準持續時間」（預設 2 秒）。反應依平民敵意而異（友好的平民困惑地繼續走；中立和警戒的平民投降；反抗和敵對的平民逃跑）。所用敵意為平民個人敵意，且不低於玩家陣營的敵意下限，因此下限設為高或極高時，沒有平民會投降。設為 0 可完全停用此系統。預設：15。需要「啟用進階平民」設為是。</Chinese>
     <Chinesesimp>平民对玩家用武器瞄准自己作出反应的最大距离（米）。武器必须举起，平民必须能看到玩家，且玩家须持续瞄准达到“武器瞄准持续时间”（默认 2 秒）。反应因平民敌意而异（友好的平民会困惑地继续走；中立和警戒的平民会投降；反抗和敌对的平民会逃跑）。所用敌意为平民自身的敌意，但不低于玩家阵营的敌意下限，因此下限为“高”或“极高”时没有平民会投降。设为 0 则完全禁用此系统。默认：15。需要“启用高级平民”设为“是”。</Chinesesimp>
@@ -5808,7 +5808,7 @@
     <English>Dynamic Weapon Aim Hold Time:</English>
     <French>Duree de visee dynamique:</French>
     <Portuguese>Tempo mantendo a mira dinâmico:</Portuguese>
-    <Russian>Динамическое время удержания прицела:</Russian>
+    <Russian>Динамическое прицеливание:</Russian>
     <Spanish>Tiempo de puntería dinámico:</Spanish>
     <Chinese>動態武器瞄準持續時間:</Chinese>
     <Chinesesimp>动态武器瞄准持续时间:</Chinesesimp>
@@ -5838,7 +5838,7 @@
     <English>When a player signals a civilian-driven vehicle, the driver complies by braking, cutting the engine, dismounting, and standing by the door in surrender pose so the player can engage. Two trigger paths: aiming a raised weapon at the vehicle (range 50 metres) or playing a stop / cease-fire / freeze gesture while looking at the vehicle (range 30 metres - hand signal, COIN-friendly). The driver refuses if they are hostile (effective hostility 60 or higher). Multi-occupant vehicles only stop the driver; passengers stay seated. Default: Yes. Needs Enable Advanced Civilians at Yes.</English>
     <French>Quand un joueur fait signe à un véhicule conduit par un civil, le conducteur obéit: il freine, coupe le moteur, descend et se tient près de la portière les mains en l'air pour que le joueur puisse lui parler. Deux déclencheurs: pointer une arme levée vers le véhicule (portée de 50 mètres) ou faire un geste stop / cessez-le-feu / halte en regardant le véhicule (portée de 30 mètres - signal de la main, adapté à la contre-insurrection). Le conducteur refuse s'il est hostile (hostilité effective de 60 ou plus). Dans un véhicule à plusieurs occupants, seul le conducteur s'arrête; les passagers restent assis. Par défaut: Oui. Nécessite Activer les civils avancés sur Oui.</French>
     <Portuguese>Quando um jogador sinaliza para um veículo dirigido por um civil, o motorista obedece: freia, desliga o motor, desce e fica ao lado da porta em pose de rendição para o jogador interagir. Há duas formas de acionar: apontar uma arma erguida para o veículo (alcance de 50 metros) ou fazer um gesto de parar / cessar fogo / congelar olhando para o veículo (alcance de 30 metros, um sinal manual adequado a missões COIN). O motorista recusa se for hostil (hostilidade efetiva de 60 ou mais). Em veículos com vários ocupantes, só o motorista obedece; os passageiros continuam sentados. Padrão: Sim.</Portuguese>
-    <Russian>Когда игрок подаёт сигнал машине с гражданским за рулём, водитель подчиняется: тормозит, глушит двигатель, выходит и встаёт у двери в позе сдачи, чтобы игрок мог с ним поговорить. Сигнал можно подать двумя способами: навести поднятое оружие на машину (дальность 50 метров) или показать жест «стоп» / «прекратить огонь» / «замри», глядя на машину (дальность 30 метров, ручной сигнал, подходит для COIN). Водитель отказывается, если он враждебен (действующая враждебность 60 и выше). В машине с несколькими людьми останавливается только водитель, пассажиры остаются на местах. По умолчанию: да. Требуется «Включить продвинутых гражданских» со значением «Да».</Russian>
+    <Russian>Когда игрок подаёт сигнал машине с гражданским за рулём, водитель подчиняется: тормозит, глушит двигатель, выходит и встаёт у двери в позе сдачи, чтобы игрок мог с ним поговорить. Сигнал можно подать двумя способами: навести поднятое оружие на машину (дальность 50 метров) или показать жест «стоп» / «прекратить огонь» / «замри», глядя на машину (дальность 30 метров, ручной сигнал, подходит для COIN). Водитель отказывается, если он враждебен (действующая враждебность 60 и выше). В машине с несколькими людьми останавливается только водитель, пассажиры остаются на местах. По умолчанию: да. Требуется «Продвинутые гражданские» со значением «Да».</Russian>
     <Spanish>Cuando un jugador hace una señal a un vehículo conducido por un civil, el conductor obedece: frena, apaga el motor, se baja y se queda junto a la puerta en postura de rendición para que el jugador pueda hablarle. Se activa de dos formas: apuntando al vehículo con un arma levantada (alcance de 50 metros) o haciendo un gesto de alto / alto el fuego / quieto mientras se mira al vehículo (alcance de 30 metros, señal con la mano, apta para COIN). El conductor se niega si es hostil (hostilidad efectiva de 60 o más). En vehículos con varios ocupantes solo se detiene al conductor; los pasajeros siguen sentados. Por defecto: Sí. Requiere Activar Civiles Avanzados en Sí.</Spanish>
     <Chinese>當玩家向平民駕駛的載具示意時，駕駛會煞車、熄火、下車，並以投降姿勢站在車門旁，讓玩家上前接觸。兩種觸發方式：舉槍瞄準載具（距離 50 公尺），或看著載具做出停車／停火／不准動的手勢（距離 30 公尺，手勢信號，適合反叛亂作戰）。敵對的駕駛（實際敵意 60 以上）會拒絕。多人載具只會讓駕駛停下，乘客仍留在座位上。預設：是。需要「啟用進階平民」設為是。</Chinese>
     <Chinesesimp>当玩家向平民驾驶的载具示意时，司机会配合：刹车、熄火、下车，并以投降姿势站在车门旁，方便玩家上前交涉。触发方式有两种：将举起的武器对准载具（距离 50 米），或在看着载具时做出停车/停火/原地不动手势（距离 30 米，手势信号，适合反叛乱行动）。如果司机处于敌对状态（有效敌意 60 或更高）则会拒绝。载有多人的载具只会让司机停车，乘客仍留在座位上。默认：是。需要“启用高级平民”设为“是”。</Chinesesimp>
@@ -5848,10 +5848,10 @@
     <English>Hostility decay rate (per minute):</English>
     <Chinese>敵意衰減速率(每分鐘):</Chinese>
     <Chinesesimp>敌意衰减速率(每分钟):</Chinesesimp>
-    <French>Taux de décroissance de l'hostilité (par minute):</French>
-    <Spanish>Tasa de reduccion de hostilidad (por minuto):</Spanish>
-    <Portuguese>Taxa de redução da hostilidade (por minuto):</Portuguese>
-    <Russian>Скорость спада враждебности (в минуту):</Russian>
+    <French>Baisse d'hostilité (par minute):</French>
+    <Spanish>Baja de hostilidad (por minuto):</Spanish>
+    <Portuguese>Queda da hostilidade (por minuto):</Portuguese>
+    <Russian>Спад враждебности (в мин):</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_HOSTILITY_DECAY_RATE_COMMENT">
@@ -5970,7 +5970,7 @@
     <French>Chance de fuite en véhicule (0-1):</French>
     <Portuguese>Chance de Fuga em Veículo (0-1):</Portuguese>
     <Russian>Шанс побега на технике (0-1):</Russian>
-    <Spanish>Probabilidad de huida en vehículo (0-1):</Spanish>
+    <Spanish>Prob. de huida en vehículo (0-1):</Spanish>
     <Chinese>車輛逃離機率 (0-1):</Chinese>
     <Chinesesimp>载具逃跑机率(0-1):</Chinesesimp>
 </Key>
@@ -5989,10 +5989,10 @@
     <English>Ambient Vehicle Civ Driver Chance (0-1):</English>
     <Chinese>環境載具平民駕駛機率 (0-1):</Chinese>
     <Chinesesimp>环境车辆平民驾驶员几率 (0-1):</Chinesesimp>
-    <Spanish>Probabilidad de conductor civil en vehículo ambiental (0-1):</Spanish>
-    <French>Chance de conducteur civil pour véhicule ambiant (0-1):</French>
-    <Portuguese>Chance de Motorista Civil em Veículo Ambiente (0-1):</Portuguese>
-    <Russian>Шанс гражданского водителя в фоновой технике (0-1):</Russian>
+    <Spanish>Prob. de conductor civil (0-1):</Spanish>
+    <French>Chance de conducteur civil (0-1):</French>
+    <Portuguese>Chance de motorista civil (0-1):</Portuguese>
+    <Russian>Шанс водителя в машине (0-1):</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_AMB_VEH_DRIVER_CHANCE_COMMENT">
@@ -6027,10 +6027,10 @@
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ADVCIV_NO_STEAL_USED">
     <English>No Player-Used Vehicle Theft:</English>
-    <French>Pas de vol de véhicule utilisé par un joueur:</French>
-    <Portuguese>Sem Roubo de Veículos Usados por Jogadores:</Portuguese>
+    <French>Pas de vol de véhicule de joueur:</French>
+    <Portuguese>Não roubar veículos de jogadores:</Portuguese>
     <Russian>Запрет угона техники игроков:</Russian>
-    <Spanish>Sin robo de vehículos usados por jugador:</Spanish>
+    <Spanish>No robar vehículos de jugadores:</Spanish>
     <Chinese>禁止竊取玩家使用過的車輛:</Chinese>
     <Chinesesimp>禁止偷窃玩家使用过的载具:</Chinesesimp>
 </Key>
@@ -6049,7 +6049,7 @@
     <English>No Loaded Vehicle Theft:</English>
     <French>Pas de vol de véhicule chargé:</French>
     <Portuguese>Sem Roubo de Veículos Carregados:</Portuguese>
-    <Russian>Запрет угона загруженной техники:</Russian>
+    <Russian>Не угонять гружёную технику:</Russian>
     <Spanish>Sin robo de vehículos cargados:</Spanish>
     <Chinese>禁止竊取有載物的車輛:</Chinese>
     <Chinesesimp>禁止偷窃已装载载具:</Chinesesimp>
@@ -6079,7 +6079,7 @@
     <English>A vehicle carrying more than this many loose weapons, magazines and items is safe from civilian theft. Each one counts once; backpacks, and anything inside bags, vests or uniforms, don't count. Only used while No Loaded Vehicle Theft is on. Default: 4.</English>
     <French>Un véhicule qui transporte plus que ce nombre d'armes, de chargeurs et d'objets en vrac ne peut pas être volé par les civils. Chacun compte pour un; les sacs à dos, et tout ce qui est rangé dans des sacs, gilets ou uniformes, ne comptent pas. Utilisé seulement si Pas de vol de véhicule chargé est activé. Par défaut: 4.</French>
     <Portuguese>Um veículo que leve mais do que este número de armas, carregadores e itens soltos fica protegido contra roubo por civis. Cada um conta uma vez; mochilas, e tudo o que estiver dentro de mochilas, coletes ou uniformes, não contam. Só é usado enquanto Sem Roubo de Veículos Carregados estiver ativo. Padrão: 4.</Portuguese>
-    <Russian>Техника, в которой больше этого числа отдельных единиц оружия, магазинов и предметов, защищена от угона гражданскими. Каждая единица считается один раз; рюкзаки и всё, что лежит в рюкзаках, жилетах или униформе, не учитываются. Работает, только если включён "Запрет угона загруженной техники". По умолчанию: 4.</Russian>
+    <Russian>Техника, в которой больше этого числа отдельных единиц оружия, магазинов и предметов, защищена от угона гражданскими. Каждая единица считается один раз; рюкзаки и всё, что лежит в рюкзаках, жилетах или униформе, не учитываются. Работает, только если включён "Не угонять гружёную технику". По умолчанию: 4.</Russian>
     <Spanish>Un vehículo que lleve más de este número de armas, cargadores y objetos sueltos queda a salvo del robo por civiles. Cada uno cuenta una vez; las mochilas, y todo lo guardado en mochilas, chalecos o uniformes, no cuentan. Solo se usa mientras Sin robo de vehículos cargados esté activado. Por defecto: 4.</Spanish>
     <Chinese>車內散放的武器、彈匣與物品總數超過此數值時,平民不會竊取該車輛。每件各計 1 件;背包,以及放在背包、背心或制服內的物品都不計入。僅在「禁止竊取有載物的車輛」開啟時有效。預設值:4。</Chinese>
     <Chinesesimp>载具内散放的武器、弹匣和物品总数超过此数值时,平民不会偷窃该载具。每件各计 1 件;背包,以及放在背包、背心或制服内的物品都不计入。仅在"禁止偷窃已装载载具"开启时有效。默认:4。</Chinesesimp>
@@ -6090,9 +6090,9 @@
 <Key ID="STR_ALIVE_ADVCIV_MISSION_CRITICAL">
     <English>Mission-Critical Unit Check:</English>
     <French>Vérif. unité critique mission:</French>
-    <Portuguese>Verificação de Unidade Crítica para a Missão:</Portuguese>
+    <Portuguese>Checar unidades críticas da missão:</Portuguese>
     <Russian>Проверка критичных юнитов:</Russian>
-    <Spanish>Comprobar unidades críticas de misión:</Spanish>
+    <Spanish>Comprobar unidades críticas:</Spanish>
     <Chinese>任務關鍵單位檢查:</Chinese>
     <Chinesesimp>任务关键单位检查:</Chinesesimp>
 </Key>

@@ -205,12 +205,12 @@
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_MIN_ASSETS">
     <English>Minimum Aircraft For Offensive Missions:</English>
-    <Spanish>Aeronaves mínimas para misiones ofensivas:</Spanish>
+    <Spanish>Mín. de aeronaves ofensivas:</Spanish>
     <Chinesesimp>进攻任务所需最少航空器:</Chinesesimp>
     <Chinese>發動攻勢任務的最少飛機數：</Chinese>
     <French>Aéronefs min. pour l'offensive:</French>
-    <Portuguese>Mínimo de aeronaves p/ missões ofensivas:</Portuguese>
-    <Russian>Минимум самолётов для ударных миссий:</Russian>
+    <Portuguese>Mín. de aeronaves de ataque:</Portuguese>
+    <Russian>Мин. самолётов для ударов:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_MIN_ASSETS_COMMENT">
@@ -225,12 +225,12 @@
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_MAX_CONCURRENT_SORTIES">
     <English>Maximum Concurrent Offensive Sorties:</English>
-    <Spanish>Máximo de salidas ofensivas simultáneas:</Spanish>
+    <Spanish>Máx. de salidas simultáneas:</Spanish>
     <Chinesesimp>最大同时进攻架次:</Chinesesimp>
     <Chinese>同時攻勢出擊架次上限：</Chinese>
     <French>Sorties offensives simultanées max:</French>
-    <Portuguese>Máx. de surtidas ofensivas simultâneas:</Portuguese>
-    <Russian>Макс. одновременных ударных вылетов:</Russian>
+    <Portuguese>Máx. de surtidas simultâneas:</Portuguese>
+    <Russian>Макс. вылетов сразу:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_MAX_CONCURRENT_SORTIES_COMMENT">
@@ -287,9 +287,9 @@
             <English>Name of a map marker to fly from when this commander finds no airfield, helipad or other military site at all inside its airspace. Leave blank for no fallback: a commander with none of those inside its airspace simply does not start. Name a marker and it will instead hold its aircraft at that point and fly them from there. The marker may be anywhere, including out at sea or off the edge of the map. It is ignored when a carrier or any military site is found, even one with no runway, unless Always Fly From Ingress Marker is Yes. The aircraft are created for you at that point, as many as Ingress Aircraft asks for, whatever Place Air Assets is set to: nothing else can give this commander aircraft, because a commander flying from a marker cannot take over one that already exists. Aircraft waiting at the marker cannot be seen or flown by players: they are out of sight and stopped until they launch, so put the marker somewhere nobody expects to walk up to an aircraft.</English>
                     <Chinesesimp>当此指挥官在其空域内完全找不到机场、停机坪或其他军事场所时，作为起飞点的地图标记名称。留空表示没有备用：空域内没有上述任何设施的指挥官根本不会启动。指定标记后，它会将航空器停放在该点并从那里起飞。标记可以在任何位置，包括海上或地图边缘之外。找到航空母舰或任何军事场所（即使没有跑道）时会忽略它，除非“始终从进入点标记飞入”设为“是”。航空器会在该点为你创建，数量按“进场航空器”要求，无论“放置飞行载具”如何设置：没有别的方式能给此指挥官提供航空器，因为从标记起飞的指挥官无法接管已经存在的航空器。在标记处等待的航空器玩家看不到也无法驾驶：它们在起飞前处于视野之外并停止运作，因此请把标记放在没人会走到航空器旁的地方。</Chinesesimp>
             <Chinese>當本指揮官在其空域內完全找不到機場、直升機坪或其他軍事地點時，用來起飛的地圖標記名稱。留空代表沒有備案：空域內沒有上述任何地點的指揮官根本不會啟動。指定標記後，它會改為在該點待命飛機並由該處起飛。標記可放在任何地方，包括海上或地圖邊緣之外。找到航艦或任何軍事地點（即使沒有跑道）時會忽略此項，除非「一律從進場標記起飛」設為是。飛機會在該點為你建立，數量依「進場飛機」的要求，不論「放置空中資產」如何設定：沒有其他方法能給這位指揮官飛機，因為從標記起飛的指揮官無法接收已存在的飛機。在標記待命的飛機玩家看不到也無法駕駛：它們在起飛前不可見且靜止，因此請把標記放在沒有人會走近飛機的地方。</Chinese>
-            <Spanish>Nombre de un marcador del mapa desde el que volar cuando este comandante no encuentra ningún aeródromo, helipuerto ni otro emplazamiento militar dentro de su espacio aéreo. Déjalo en blanco para no tener alternativa: un comandante sin ninguno de ellos en su espacio aéreo simplemente no arranca. Si indicas un marcador, mantendrá sus aeronaves en ese punto y las hará volar desde allí. El marcador puede estar en cualquier sitio, incluso en alta mar o fuera del borde del mapa. Se ignora cuando se encuentra un portaaviones o cualquier emplazamiento militar, aunque no tenga pista, salvo que Volar siempre desde el marcador de entrada esté en Sí. Las aeronaves se crean para ti en ese punto, tantas como pida Aeronaves de entrada, esté como esté Colocar medios aéreos: nada más puede dar aeronaves a este comandante, porque un comandante que vuela desde un marcador no puede hacerse cargo de una que ya exista. Los jugadores no pueden ver ni pilotar las aeronaves que esperan en el marcador: están ocultas y detenidas hasta que despegan, así que pon el marcador donde nadie espere acercarse andando a una aeronave.</Spanish>
+            <Spanish>Nombre de un marcador del mapa desde el que volar cuando este comandante no encuentra ningún aeródromo, helipuerto ni otro emplazamiento militar dentro de su espacio aéreo. Déjalo en blanco para no tener alternativa: un comandante sin ninguno de ellos en su espacio aéreo simplemente no arranca. Si indicas un marcador, mantendrá sus aeronaves en ese punto y las hará volar desde allí. El marcador puede estar en cualquier sitio, incluso en alta mar o fuera del borde del mapa. Se ignora cuando se encuentra un portaaviones o cualquier emplazamiento militar, aunque no tenga pista, salvo que «Volar siempre desde la entrada» esté en Sí. Las aeronaves se crean para ti en ese punto, tantas como pida Aeronaves de entrada, esté como esté Colocar medios aéreos: nada más puede dar aeronaves a este comandante, porque un comandante que vuela desde un marcador no puede hacerse cargo de una que ya exista. Los jugadores no pueden ver ni pilotar las aeronaves que esperan en el marcador: están ocultas y detenidas hasta que despegan, así que pon el marcador donde nadie espere acercarse andando a una aeronave.</Spanish>
             <French>Nom d'un marqueur de carte d'où voler quand ce commandant ne trouve aucun aérodrome, héliport ou autre site militaire dans son espace aérien. Laissez vide pour aucune solution de repli: un commandant qui n'a rien de tout cela dans son espace aérien ne démarre tout simplement pas. Nommez un marqueur et il gardera ses aéronefs à ce point et les fera décoller de là. Le marqueur peut être n'importe où, même en mer ou hors de la carte. Il est ignoré quand un porte-avions ou un site militaire est trouvé, même sans piste, sauf si Toujours voler depuis l'arrivée est sur Oui. Les aéronefs sont créés pour vous à ce point, autant que Aéronefs d'arrivée le demande, quel que soit Placer des moyens aériens: rien d'autre ne peut fournir d'aéronefs à ce commandant, car un commandant qui vole depuis un marqueur ne peut pas en reprendre un existant. Les aéronefs qui attendent au marqueur ne peuvent être ni vus ni pilotés par les joueurs: ils sont hors de vue et immobiles jusqu'au décollage, placez donc le marqueur là où personne ne s'attend à s'approcher d'un aéronef.</French>
-            <Portuguese>Nome de um marcador de mapa de onde voar quando este comandante não encontra nenhum aeródromo, heliponto ou outro local militar dentro do seu espaço aéreo. Deixe em branco para não ter alternativa: um comandante sem nada disso no espaço aéreo simplesmente não começa. Nomeie um marcador e ele mantém as aeronaves nesse ponto e voa a partir dali. O marcador pode ficar em qualquer lugar, inclusive no mar ou fora da borda do mapa. Ele é ignorado quando se encontra um porta-aviões ou qualquer local militar, mesmo sem pista, a menos que Sempre voar do marcador de ingresso esteja em Sim. As aeronaves são criadas para você nesse ponto, tantas quantas Aeronaves de ingresso pedir, seja qual for Posicionar meios aéreos: nada mais pode dar aeronaves a este comandante, porque um comandante que voa de um marcador não pode assumir uma que já existe. As aeronaves que esperam no marcador não podem ser vistas nem voadas pelos jogadores: ficam fora de vista e paradas até decolar, então coloque o marcador onde ninguém espere chegar até uma aeronave.</Portuguese>
+            <Portuguese>Nome de um marcador de mapa de onde voar quando este comandante não encontra nenhum aeródromo, heliponto ou outro local militar dentro do seu espaço aéreo. Deixe em branco para não ter alternativa: um comandante sem nada disso no espaço aéreo simplesmente não começa. Nomeie um marcador e ele mantém as aeronaves nesse ponto e voa a partir dali. O marcador pode ficar em qualquer lugar, inclusive no mar ou fora da borda do mapa. Ele é ignorado quando se encontra um porta-aviões ou qualquer local militar, mesmo sem pista, a menos que «Sempre voar do ponto de ingresso» esteja em Sim. As aeronaves são criadas para você nesse ponto, tantas quantas Aeronaves de ingresso pedir, seja qual for Posicionar meios aéreos: nada mais pode dar aeronaves a este comandante, porque um comandante que voa de um marcador não pode assumir uma que já existe. As aeronaves que esperam no marcador não podem ser vistas nem voadas pelos jogadores: ficam fora de vista e paradas até decolar, então coloque o marcador onde ninguém espere chegar até uma aeronave.</Portuguese>
             <Russian>Имя маркера на карте, откуда летать, если этот командир вообще не находит в своём воздушном пространстве ни аэродрома, ни вертолётной площадки, ни другого военного объекта. Оставьте пустым, чтобы не было запасного варианта: без всего этого в своём пространстве командир просто не запускается. Если указать маркер, он будет держать свою авиацию в этой точке и летать оттуда. Маркер может быть где угодно, даже в море или за краем карты. Он игнорируется, если найден авианосец или любой военный объект, даже без полосы, если только «Всегда летать от маркера захода» не стоит на «Да». Авиация создаётся для вас в этой точке, столько, сколько задано в «Прибывающие самолёты», что бы ни стояло в «Размещать авиацию»: иначе дать этому командиру авиацию нечем, потому что командир, летающий от маркера, не может взять уже существующую. Машины, ждущие у маркера, игроки не видят и не могут ими управлять: они скрыты и неподвижны до запуска, поэтому ставьте маркер там, где никто не ожидает подойти к самолёту.</Russian>
 </Key>
         <!-- AI-translated; native-speaker review welcome -->
@@ -297,9 +297,9 @@
             <English>Always Fly From Ingress Marker</English>
                     <Chinesesimp>始终从进入点标记飞入</Chinesesimp>
             <Chinese>一律從進場標記起飛</Chinese>
-            <Spanish>Volar siempre desde el marcador de entrada</Spanish>
+            <Spanish>Volar siempre desde la entrada</Spanish>
             <French>Toujours voler depuis l'arrivée</French>
-            <Portuguese>Sempre voar do marcador de ingresso</Portuguese>
+            <Portuguese>Sempre voar do ponto de ingresso</Portuguese>
             <Russian>Всегда летать от маркера захода</Russian>
 </Key>
         <!-- AI-translated; native-speaker review welcome -->
@@ -320,16 +320,16 @@
             <Spanish>Pasar al aeródromo al tomarlo</Spanish>
             <French>Aller à l'aérodrome une fois pris</French>
             <Portuguese>Ir ao aeródromo quando controlado</Portuguese>
-            <Russian>Перебазироваться на аэродром после захвата</Russian>
+            <Russian>Перейти на взятый аэродром</Russian>
 </Key>
         <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_INGRESSMOVETOFIELD_COMMENT">
             <English>Used with Always Fly From Ingress Marker when this commander found an airfield or heliport and flies from the marker instead. Yes moves its aircraft onto that field once its side has taken it, one aircraft a minute, and they fly from the field from then on. The field counts as taken once it has been seen not held and the side's commander then holds it, so a field it already holds at the start is not taken. Aircraft moved there stay there if the field is lost again, and one lost there is replaced once the ground around its stand is clear. No, the default, keeps every aircraft at the marker.</English>
                     <Chinesesimp>与“始终从进入点标记飞入”配合使用，适用于此指挥官找到了机场或直升机场却改从标记起飞的情况。“是”会在其阵营占领该机场后将航空器移到上面，每分钟一架，此后从该机场起飞。当机场曾被发现未被控制、随后被该阵营指挥官控制时，才算被占领，因此开局时就已控制的机场不算占领。机场再次丢失时，已移过去的航空器仍留在那里；在那里损失的航空器会在其停机位周围地面清空后得到补充。“否”（默认）让所有航空器留在标记处。</Chinesesimp>
             <Chinese>當本指揮官找到了機場或直升機場但改從標記起飛時，與「一律從進場標記起飛」搭配使用。是：在己方拿下該機場後將飛機移至該處，每分鐘一架，之後便從機場起飛。機場需曾被見到未被佔有、之後由己方指揮官佔有才算拿下，因此一開始就佔有的機場不算。移過去的飛機在機場再度失守時仍留在原地，在那裡損失的飛機待停機位周圍淨空後補充。否（預設）：所有飛機留在標記。</Chinese>
-            <Spanish>Se usa con Volar siempre desde el marcador de entrada cuando este comandante encontró un aeródromo o helipuerto y vuela desde el marcador. Con Sí, traslada sus aeronaves a ese campo una vez que su bando lo haya tomado, una aeronave por minuto, y desde entonces vuelan desde él. El campo se considera tomado cuando se ha visto que no estaba en su poder y después el comandante del bando lo controla, así que un campo que ya controla al principio no cuenta como tomado. Las aeronaves trasladadas se quedan allí si el campo se vuelve a perder, y una que se pierda allí se sustituye en cuanto la zona de su puesto esté despejada. No, la opción por defecto, mantiene todas las aeronaves en el marcador.</Spanish>
+            <Spanish>Se usa con «Volar siempre desde la entrada» cuando este comandante encontró un aeródromo o helipuerto y vuela desde el marcador. Con Sí, traslada sus aeronaves a ese campo una vez que su bando lo haya tomado, una aeronave por minuto, y desde entonces vuelan desde él. El campo se considera tomado cuando se ha visto que no estaba en su poder y después el comandante del bando lo controla, así que un campo que ya controla al principio no cuenta como tomado. Las aeronaves trasladadas se quedan allí si el campo se vuelve a perder, y una que se pierda allí se sustituye en cuanto la zona de su puesto esté despejada. No, la opción por defecto, mantiene todas las aeronaves en el marcador.</Spanish>
             <French>Utilisé avec Toujours voler depuis l'arrivée quand ce commandant a trouvé un aérodrome ou un héliport mais vole depuis le marqueur. Oui déplace ses aéronefs sur ce terrain une fois que son camp l'a pris, un aéronef par minute, et ils volent ensuite depuis ce terrain. Le terrain compte comme pris quand il a été vu non tenu puis tenu par le commandant du camp: un terrain déjà tenu au départ n'est donc pas pris. Les aéronefs déplacés là y restent si le terrain est reperdu, et un aéronef perdu là est remplacé une fois le sol autour de son emplacement dégagé. Non, la valeur par défaut, garde tous les aéronefs au marqueur.</French>
-            <Portuguese>Usado com Sempre voar do marcador de ingresso quando este comandante encontrou um aeródromo ou heliporto e voa do marcador. Sim move as aeronaves para esse campo depois que o lado o tomar, uma aeronave por minuto, e daí em diante elas voam do campo. O campo conta como tomado depois de ter sido visto sem controle e o comandante do lado passar a mantê-lo, então um campo que ele já mantém no começo não é considerado tomado. As aeronaves movidas para lá ficam lá se o campo for perdido de novo, e uma perdida lá é reposta quando o terreno em volta da vaga dela estiver livre. Não, o padrão, mantém todas as aeronaves no marcador.</Portuguese>
+            <Portuguese>Usado com «Sempre voar do ponto de ingresso» quando este comandante encontrou um aeródromo ou heliporto e voa do marcador. Sim move as aeronaves para esse campo depois que o lado o tomar, uma aeronave por minuto, e daí em diante elas voam do campo. O campo conta como tomado depois de ter sido visto sem controle e o comandante do lado passar a mantê-lo, então um campo que ele já mantém no começo não é considerado tomado. As aeronaves movidas para lá ficam lá se o campo for perdido de novo, e uma perdida lá é reposta quando o terreno em volta da vaga dela estiver livre. Não, o padrão, mantém todas as aeronaves no marcador.</Portuguese>
             <Russian>Используется вместе с «Всегда летать от маркера захода», когда этот командир нашёл аэродром или вертодром, но летает от маркера. «Да» переводит его авиацию на этот аэродром, как только его сторона его захватит, по одной машине в минуту, и дальше она летает оттуда. Аэродром считается захваченным, когда его видели не удерживаемым, а затем командир стороны удерживает его, так что уже удерживаемый в начале захваченным не считается. Переведённая туда авиация остаётся, если аэродром снова потерян, а потерянная там машина заменяется, когда земля вокруг её стоянки чиста. «Нет», по умолчанию, оставляет всю авиацию у маркера.</Russian>
 </Key>
         <!-- AI-translated; native-speaker review welcome -->
@@ -347,9 +347,9 @@
             <English>How many aircraft to fly from the Ingress Marker, from 1 to 12. Planes and helicopters take turns when the faction has both, and the planes alternate between fighters and the faction's other planes (attack jets where it has them), a fighter first. Only used when that marker is named and this commander has no airfield, or Always Fly From Ingress Marker is Yes. Has no effect on a commander flying from a real airfield or a carrier.</English>
                     <Chinesesimp>从进入点标记起飞的航空器数量，1 到 12。当派系同时拥有飞机和直升机时两者轮流分配，飞机则在战斗机和该派系的其他飞机（有攻击机则为攻击机）之间交替，战斗机优先。仅在已指定该标记且此指挥官没有机场，或“始终从进入点标记飞入”设为“是”时使用。对从真实机场或航空母舰起飞的指挥官无效。</Chinesesimp>
             <Chinese>從進場標記起飛的飛機數量，1 到 12。派系同時有飛機和直升機時兩者輪流，固定翼在戰鬥機與派系其他飛機（有攻擊機時即攻擊機）之間交替，戰鬥機優先。僅在指定了該標記且本指揮官沒有機場，或「一律從進場標記起飛」設為是時使用。對從實際機場或航艦起飛的指揮官無效。</Chinese>
-            <Spanish>Cuántas aeronaves volarán desde el marcador de entrada, de 1 a 12. Aviones y helicópteros se alternan cuando la facción tiene ambos, y los aviones alternan entre cazas y los demás aviones de la facción (aviones de ataque si los tiene), empezando por un caza. Solo se usa cuando se indica ese marcador y este comandante no tiene aeródromo, o Volar siempre desde el marcador de entrada está en Sí. No afecta a un comandante que vuela desde un aeródromo real o un portaaviones.</Spanish>
+            <Spanish>Cuántas aeronaves volarán desde el marcador de entrada, de 1 a 12. Aviones y helicópteros se alternan cuando la facción tiene ambos, y los aviones alternan entre cazas y los demás aviones de la facción (aviones de ataque si los tiene), empezando por un caza. Solo se usa cuando se indica ese marcador y este comandante no tiene aeródromo, o «Volar siempre desde la entrada» está en Sí. No afecta a un comandante que vuela desde un aeródromo real o un portaaviones.</Spanish>
             <French>Nombre d'aéronefs à faire voler depuis le marqueur d'arrivée, de 1 à 12. Avions et hélicoptères alternent quand la faction a les deux, et les avions alternent entre chasseurs et les autres avions de la faction (avions d'attaque s'il y en a), un chasseur d'abord. Utilisé seulement quand ce marqueur est nommé et que ce commandant n'a pas d'aérodrome, ou que Toujours voler depuis l'arrivée est sur Oui. Sans effet sur un commandant volant depuis un vrai aérodrome ou un porte-avions.</French>
-            <Portuguese>Quantas aeronaves voar do Marcador de ingresso, de 1 a 12. Aviões e helicópteros se alternam quando a facção tem os dois, e os aviões se alternam entre caças e os outros aviões da facção (jatos de ataque, se houver), um caça primeiro. Só é usado quando o marcador é nomeado e este comandante não tem aeródromo, ou Sempre voar do marcador de ingresso está em Sim. Não tem efeito em um comandante que voa de um aeródromo real ou de um porta-aviões.</Portuguese>
+            <Portuguese>Quantas aeronaves voar do Marcador de ingresso, de 1 a 12. Aviões e helicópteros se alternam quando a facção tem os dois, e os aviões se alternam entre caças e os outros aviões da facção (jatos de ataque, se houver), um caça primeiro. Só é usado quando o marcador é nomeado e este comandante não tem aeródromo, ou «Sempre voar do ponto de ingresso» está em Sim. Não tem efeito em um comandante que voa de um aeródromo real ou de um porta-aviões.</Portuguese>
             <Russian>Сколько машин летает от маркера захода, от 1 до 12. Самолёты и вертолёты чередуются, если у фракции есть и те и другие, а самолёты чередуются между истребителями и другими самолётами фракции (штурмовиками, если они есть), первым идёт истребитель. Используется, только когда маркер назван и у этого командира нет аэродрома или «Всегда летать от маркера захода» стоит на «Да». Не влияет на командира, летающего с настоящего аэродрома или авианосца.</Russian>
 </Key>
         <!-- AI-translated; native-speaker review welcome -->
@@ -465,12 +465,12 @@
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_TYPES_COMMENT">
     <English>Tick the air missions this commander may fly. Ctrl-click to select more than one. With Suppression of Enemy Air Defences ticked, detected anti-air sites are attacked by one of this commander's aircraft carrying anti-radar missiles when one is ready; if none is, turn on Generate SEAD Tasks to offer the job to players instead. If Minimum Aircraft For Offensive Missions is set and the commander starts with fewer aircraft than that, only Combat Air Patrol and Defensive Counter-Air are flown.</English>
-    <Spanish>Marca las misiones aéreas que puede volar este comandante. Ctrl+clic para seleccionar más de una. Con la supresión de defensas antiaéreas enemigas marcada, los emplazamientos antiaéreos detectados los ataca una aeronave de este comandante con misiles antirradar cuando hay una lista; si no la hay, activa «Generar tareas SEAD» para ofrecer el trabajo a los jugadores. Si se ha definido «Aeronaves mínimas para misiones ofensivas» y el comandante empieza con menos aeronaves que ese número, solo se vuelan patrullas aéreas de combate y contraofensiva aérea defensiva.</Spanish>
+    <Spanish>Marca las misiones aéreas que puede volar este comandante. Ctrl+clic para seleccionar más de una. Con la supresión de defensas antiaéreas enemigas marcada, los emplazamientos antiaéreos detectados los ataca una aeronave de este comandante con misiles antirradar cuando hay una lista; si no la hay, activa «Generar tareas SEAD» para ofrecer el trabajo a los jugadores. Si se ha definido «Mín. de aeronaves ofensivas» y el comandante empieza con menos aeronaves que ese número, solo se vuelan patrullas aéreas de combate y contraofensiva aérea defensiva.</Spanish>
     <Chinesesimp>勾选此指挥官可执行的空中任务。Ctrl+单击可多选。勾选“压制敌方防空”时，发现的防空阵地会由此指挥官一架挂载反辐射导弹且就绪的航空器攻击；若没有就绪的，可开启“生成 SEAD 任务”改为把任务交给玩家。如果设置了“进攻任务所需最少航空器”而指挥官开局时航空器少于该数量，则只执行空中战斗巡逻和防御性制空。</Chinesesimp>
     <Chinese>勾選本指揮官可執行的空中任務。Ctrl+點擊可選多個。勾選防空壓制時，偵測到的防空陣地會在有飛機待命時，由本指揮官攜帶反輻射飛彈的飛機攻擊；若沒有，請開啟「產生 SEAD 任務」改把工作交給玩家。若設定了「發動攻勢任務的最少飛機數」且指揮官開始時飛機較少，就只執行戰鬥空中巡邏和防禦性防空作戰。</Chinese>
     <French>Cochez les missions aériennes que ce commandant peut effectuer. Ctrl-clic pour en sélectionner plusieurs. Avec la suppression de la défense antiaérienne (SEAD) cochée, les sites antiaériens détectés sont attaqués par un aéronef de ce commandant porteur de missiles antiradar quand il y en a un de prêt; sinon, activez Générer des tâches SEAD pour proposer le travail aux joueurs. Si Aéronefs min. pour l'offensive est défini et que le commandant démarre avec moins d'aéronefs, seules la patrouille aérienne de combat et le contre-aérien défensif sont effectués.</French>
-    <Portuguese>Marque as missões aéreas que este comandante pode voar. Ctrl+clique para selecionar mais de uma. Com a supressão de defesa aérea inimiga marcada, locais antiaéreos detectados são atacados por uma aeronave deste comandante com mísseis antirradar quando há uma pronta; se não houver, ative Gerar tarefas SEAD para oferecer o serviço aos jogadores. Se Mínimo de aeronaves p/ missões ofensivas estiver definido e o comandante começar com menos que isso, só se voa Patrulha aérea de combate e Contra-aéreo defensivo.</Portuguese>
-    <Russian>Отметьте воздушные задачи, которые может выполнять этот командир. Ctrl+щелчок выбирает несколько. Если отмечено подавление средств ПВО, обнаруженные зенитные позиции атакует одна из машин этого командира с противорадиолокационными ракетами, когда такая готова; если нет, включите «Создавать задачи SEAD», чтобы предложить эту работу игрокам. Если задан «Минимум самолётов для ударных миссий», а командир начинает с меньшим числом, выполняются только боевое воздушное патрулирование и оборонительное противовоздушное прикрытие.</Russian>
+    <Portuguese>Marque as missões aéreas que este comandante pode voar. Ctrl+clique para selecionar mais de uma. Com a supressão de defesa aérea inimiga marcada, locais antiaéreos detectados são atacados por uma aeronave deste comandante com mísseis antirradar quando há uma pronta; se não houver, ative Gerar tarefas SEAD para oferecer o serviço aos jogadores. Se «Mín. de aeronaves de ataque» estiver definido e o comandante começar com menos que isso, só se voa Patrulha aérea de combate e Contra-aéreo defensivo.</Portuguese>
+    <Russian>Отметьте воздушные задачи, которые может выполнять этот командир. Ctrl+щелчок выбирает несколько. Если отмечено подавление средств ПВО, обнаруженные зенитные позиции атакует одна из машин этого командира с противорадиолокационными ракетами, когда такая готова; если нет, включите «Создавать задачи SEAD», чтобы предложить эту работу игрокам. Если задан «Мин. самолётов для ударов», а командир начинает с меньшим числом, выполняются только боевое воздушное патрулирование и оборонительное противовоздушное прикрытие.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_AIRSPACE">
@@ -480,7 +480,7 @@
     <Chinese>空域標記：</Chinese>
     <French>Marqueurs d'espace aérien:</French>
     <Portuguese>Marcadores de espaço aéreo:</Portuguese>
-    <Russian>Маркеры воздушного пространства:</Russian>
+    <Russian>Маркеры воздушной зоны:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_EXTRA_HELIPADS">
@@ -510,7 +510,7 @@
     <Chinese>空域黑名單：</Chinese>
     <French>Liste noire d'espace aérien:</French>
     <Portuguese>Espaço aéreo vetado:</Portuguese>
-    <Russian>Чёрный список воздушного пространства:</Russian>
+    <Russian>Запретные воздушные зоны:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_AIRSPACE_BLACKLIST_COMMENT">
@@ -520,7 +520,7 @@
     <Chinese>從本模組空域中剔除的區域標記名稱，以逗號分隔，例如 marker1,marker2。其內部一切都不使用：沒有可起飛的機場、不接收飛機、那裡的敵機或防空不歸本指揮官管，也不攻擊任何東西：目標在內的近距空中支援、打擊、機場攻擊、防空壓制或偵察請求會被拒絕。可畫在對方主基地上，讓本指揮官的飛機遠離它。若空域標記留空，代表整張地圖扣除這些區域。找不到對應區域標記的名稱會略過並在 RPT 中警告。</Chinese>
     <French>Noms de marqueurs de zone retirés de l'espace aérien de ce module, séparés par des virgules, par ex. marker1,marker2. Rien à l'intérieur n'est utilisé: aucun aérodrome d'où voler, aucun aéronef adopté, aucun aéronef ni défense antiaérienne ennemie ne concerne ce commandant, et rien n'y est attaqué: une demande d'appui aérien rapproché, de frappe, d'attaque d'aérodrome, de suppression de défense antiaérienne ou de reconnaissance dont la cible s'y trouve est refusée. Dessinez-en un sur la base principale du camp adverse pour en tenir éloignés les aéronefs de ce commandant. Avec Marqueurs d'espace aérien vide, cela donne toute la carte sauf ces zones. Un nom sans marqueur de zone correspondant est ignoré avec un avertissement dans le RPT.</French>
     <Portuguese>Nomes de marcadores de área retirados do espaço aéreo deste módulo, separados por vírgulas, por exemplo marker1,marker2. Nada dentro deles é usado: nenhum aeródromo de onde voar, nenhuma aeronave adotada, nenhuma aeronave ou defesa aérea inimiga ali é da conta deste comandante, e nada ali é atacado: um pedido de apoio aéreo aproximado, ataque, ataque a aeródromo, supressão de defesa aérea ou reconhecimento com o alvo dentro é recusado. Desenhe um sobre a base principal do outro lado para manter as aeronaves deste comandante longe dela. Com os Marcadores de espaço aéreo em branco, isto dá o mapa inteiro menos essas áreas. Um nome que não corresponde a nenhum marcador de área é ignorado, com um aviso no RPT.</Portuguese>
-    <Russian>Имена маркеров областей, исключённых из воздушного пространства этого модуля, через запятую, например marker1,marker2. Ничего внутри них не используется: ни аэродром, ни принятая авиация, ни вражеская авиация или ПВО там этого командира не касаются, и ничего там не атакуется: запрос на непосредственную авиаподдержку, удар, атаку аэродрома, подавление ПВО или разведку с целью внутри отклоняется. Нарисуйте такую область над главной базой другой стороны, чтобы авиация командира туда не летала. Если «Маркеры воздушного пространства» пусты, это вся карта, кроме этих областей. Имя, не соответствующее ни одному маркеру области, пропускается с предупреждением в RPT.</Russian>
+    <Russian>Имена маркеров областей, исключённых из воздушного пространства этого модуля, через запятую, например marker1,marker2. Ничего внутри них не используется: ни аэродром, ни принятая авиация, ни вражеская авиация или ПВО там этого командира не касаются, и ничего там не атакуется: запрос на непосредственную авиаподдержку, удар, атаку аэродрома, подавление ПВО или разведку с целью внутри отклоняется. Нарисуйте такую область над главной базой другой стороны, чтобы авиация командира туда не летала. Если «Маркеры воздушной зоны» пусты, это вся карта, кроме этих областей. Имя, не соответствующее ни одному маркеру области, пропускается с предупреждением в RPT.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_AIRSPACE_COMMENT">
@@ -630,7 +630,7 @@
     <Spanish>Dejar las bases de jugadores a estos:</Spanish>
     <French>Laisser aux joueurs leurs sites:</French>
     <Portuguese>Deixar locais dos jogadores a eles:</Portuguese>
-    <Russian>Оставлять объекты игроков игрокам:</Russian>
+    <Russian>Не занимать объекты игроков:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_HOLD_SITES_COMMENT">
@@ -670,7 +670,7 @@
     <Spanish>Mostrar camiones de apoyo:</Spanish>
     <French>Montrer les camions de soutien:</French>
     <Portuguese>Mostrar caminhões de apoio:</Portuguese>
-    <Russian>Показывать грузовики поддержки:</Russian>
+    <Russian>Показать грузовики поддержки:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_SHOW_SUPPORT_TRUCKS_COMMENT">
@@ -687,10 +687,10 @@
     <English>Players Can Use ATO Aircraft:</English>
     <Chinesesimp>玩家可使用 ATO 航空器:</Chinesesimp>
     <Chinese>玩家可使用 ATO 飛機：</Chinese>
-    <Spanish>Jugadores pueden usar aeronaves ATO:</Spanish>
+    <Spanish>Jugadores usan aeronaves ATO:</Spanish>
     <French>Joueurs sur les aéronefs ATO:</French>
-    <Portuguese>Jogadores podem usar aeronaves do ATO:</Portuguese>
-    <Russian>Игроки могут использовать авиацию ATO:</Russian>
+    <Portuguese>Jogadores usam aeronaves do ATO:</Portuguese>
+    <Russian>Игрокам доступна авиация ATO:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_PLAYERS_CAN_USE_COMMENT">
@@ -707,10 +707,10 @@
     <English>Keep Commander CAS Away From Players:</English>
     <Chinesesimp>指挥官 CAS 远离玩家:</Chinesesimp>
     <Chinese>指揮官 CAS 遠離玩家：</Chinese>
-    <Spanish>CAS del comandante lejos de jugadores:</Spanish>
+    <Spanish>CAS lejos de los jugadores:</Spanish>
     <French>CAS du commandant loin des joueurs:</French>
-    <Portuguese>Manter CAS do comandante longe dos jogadores:</Portuguese>
-    <Russian>Держать CAS командира подальше от игроков:</Russian>
+    <Portuguese>CAS longe dos jogadores:</Portuguese>
+    <Russian>CAS командира вдали от игроков:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_CAS_PLAYER_CLEAR_COMMENT">

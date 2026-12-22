@@ -67,7 +67,7 @@
     <English>Max Object View Distance (m):</English>
     <Chinesesimp>最大物体可视距离 (米):</Chinesesimp>
     <Chinese>物件最大視距（公尺）：</Chinese>
-    <Spanish>Distancia máx. de visión de objetos (m):</Spanish>
+    <Spanish>Visión de objetos máx. (m):</Spanish>
     <French>Affichage des objets max (m):</French>
     <Portuguese>Distância máx. de objetos (m):</Portuguese>
     <Russian>Макс. дальность объектов (м):</Russian>
@@ -87,10 +87,10 @@
     <English>Start Object View Distance (m):</English>
     <Chinese>起始物件視距（公尺）：</Chinese>
     <Chinesesimp>起始物体可视距离 (米):</Chinesesimp>
-    <Spanish>Distancia inicial de visión de objetos (m):</Spanish>
-    <French>Distance d'affichage des objets au départ (m):</French>
-    <Portuguese>Distância inicial de visão de objetos (m):</Portuguese>
-    <Russian>Начальная дальность объектов (м):</Russian>
+    <Spanish>Visión de objetos inicial (m):</Spanish>
+    <French>Vue des objets au départ (m):</French>
+    <Portuguese>Visão de objetos inicial (m):</Portuguese>
+    <Russian>Начальный обзор объектов (м):</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_OVDIST_START_COMMENT">

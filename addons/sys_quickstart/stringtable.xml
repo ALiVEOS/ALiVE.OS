@@ -68,7 +68,7 @@
     <Spanish>Facción de vehículos ambientales:</Spanish>
     <French>Faction des véhicules d'ambiance:</French>
     <Portuguese>Facção dos veículos ambientais:</Portuguese>
-    <Russian>Фракция фоновых транспортных средств:</Russian>
+    <Russian>Фракция фоновой техники:</Russian>
 </Key>
 <Key ID="STR_ALIVE_QUICKSTART_AMBIENT_VEHICLE_FACTION_COMMENT">
     <English>Ambient vehicles pulled from this faction (e.g. CIV_F, mod_faction_name)</English>

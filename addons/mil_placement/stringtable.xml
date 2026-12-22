@@ -352,10 +352,10 @@
     <English>Reserve activation cooldown (s):</English>
     <Chinese>預備隊啟動冷卻時間（秒）：</Chinese>
     <Chinesesimp>预备队激活冷却时间（秒）：</Chinesesimp>
-    <Spanish>Tiempo de espera de activación de reservas (s):</Spanish>
+    <Spanish>Espera de reservas (s):</Spanish>
     <French>Délai d'activation des réserves (s):</French>
-    <Portuguese>Tempo de espera de ativação de reservas (s):</Portuguese>
-    <Russian>Перезарядка активации резерва (с):</Russian>
+    <Portuguese>Espera de reservas (s):</Portuguese>
+    <Russian>Пауза ввода резерва (с):</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_MP_RESERVE_ACTIVATION_COOLDOWN_COMMENT">
@@ -410,8 +410,8 @@
     <English>Lock empty force vehicles:</English>
     <Chinese>鎖定空載部隊車輛：</Chinese>
     <Chinesesimp>锁定空载部队车辆：</Chinesesimp>
-    <Spanish>Bloquear vehículos vacíos de la fuerza:</Spanish>
-    <French>Verrouiller les véhicules vides de la force:</French>
+    <Spanish>Bloquear vehículos vacíos:</Spanish>
+    <French>Verrouiller les véhicules vides:</French>
     <Portuguese>Travar veículos vazios da força:</Portuguese>
     <Russian>Блокировать пустую технику сил:</Russian>
 </Key>
@@ -429,10 +429,10 @@
     <English>Reserve crew with destroyed vehicle:</English>
     <Chinese>預備隊乘員（車輛已毀）：</Chinese>
     <Chinesesimp>预备队乘员（车辆已毁）：</Chinesesimp>
-    <Spanish>Tripulación de reserva con vehículo destruido:</Spanish>
-    <French>Équipage de réserve avec véhicule détruit:</French>
-    <Portuguese>Tripulação de reserva com veículo destruído:</Portuguese>
-    <Russian>Резервный экипаж с уничтоженной техникой:</Russian>
+    <Spanish>Tripulación sin vehículo:</Spanish>
+    <French>Équipage sans véhicule:</French>
+    <Portuguese>Tripulação sem veículo:</Portuguese>
+    <Russian>Экипаж резерва без техники:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_MP_RESERVE_ORPHAN_CREW_BEHAVIOUR_COMMENT">
@@ -703,7 +703,7 @@
     <Spanish>Sustituir mecanizadas:</Spanish>
     <French>Remplacer mécanisées:</French>
     <Portuguese>Substituir mecanizadas:</Portuguese>
-    <Russian>Переопределить механизированные:</Russian>
+    <Russian>Задать механизированные:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_MP_CUSTOM_MECHANISED_COUNT_COMMENT">
@@ -1004,7 +1004,7 @@
     <Spanish>Colocar unidades de artillería:</Spanish>
     <French>Placer des unités d'artillerie:</French>
     <Portuguese>Posicionar unidades de artilharia:</Portuguese>
-    <Russian>Разместить артиллерийские подразделения:</Russian>
+    <Russian>Разместить артиллерию:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_MP_PLACE_ARTILLERY_COMMENT">
@@ -1034,7 +1034,7 @@
     <Spanish>Facción de artillería (adscrita):</Spanish>
     <French>Faction d'artillerie (rattachée):</French>
     <Portuguese>Facção de artilharia (vinculada):</Portuguese>
-    <Russian>Фракция-донор артиллерии (приданная):</Russian>
+    <Russian>Фракция приданной артиллерии:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_MP_ARTILLERY_FACTION_COMMENT">
@@ -1051,10 +1051,10 @@
     <English>Artillery section size (guns):</English>
     <Chinese>砲兵編組規模（火砲數）:</Chinese>
     <Chinesesimp>炮兵编组规模（火炮数）:</Chinesesimp>
-    <Spanish>Tamaño de la sección de artillería (piezas):</Spanish>
-    <French>Taille de la section d'artillerie (pièces):</French>
-    <Portuguese>Tamanho da seção de artilharia (peças):</Portuguese>
-    <Russian>Размер артиллерийской секции (орудий):</Russian>
+    <Spanish>Sección de artillería (piezas):</Spanish>
+    <French>Section d'artillerie (pièces):</French>
+    <Portuguese>Seção de artilharia (peças):</Portuguese>
+    <Russian>Орудий в секции:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_MP_ARTILLERY_SECTION_SIZE_COMMENT">
@@ -1187,10 +1187,10 @@
     <English>Garrisoned Infantry Groups Per Objective:</English>
     <Chinese>每個目標駐防步兵組數：</Chinese>
     <Chinesesimp>每个目标的驻防步兵组:</Chinesesimp>
-    <Spanish>Grupos de infantería en guarnición por objetivo:</Spanish>
-    <French>Groupes d'infanterie en garnison par objectif:</French>
-    <Portuguese>Grupos de infantaria em guarnição por objetivo:</Portuguese>
-    <Russian>Групп гарнизонной пехоты на объект:</Russian>
+    <Spanish>Grupos de guarnición por objetivo:</Spanish>
+    <French>Groupes de garnison par objectif:</French>
+    <Portuguese>Grupos em guarnição por objetivo:</Portuguese>
+    <Russian>Групп гарнизона на объект:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_MP_AMBIENT_GUARD_AMOUNT_COMMENT">
@@ -1325,9 +1325,9 @@
     <Chinese>駐防建築巡邏（%）：</Chinese>
     <Chinesesimp>驻防建筑巡逻 (%):</Chinesesimp>
     <Spanish>Patrulla de edificios guarnecidos (%):</Spanish>
-    <French>Patrouille de bâtiments en garnison (%):</French>
+    <French>Patrouille des bâtiments (%):</French>
     <Portuguese>Patrulha de edifícios guarnecidos (%):</Portuguese>
-    <Russian>Патрулирование зданий гарнизоном (%):</Russian>
+    <Russian>Патруль зданий гарнизона (%):</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_MP_AMBIENT_GUARD_PATROL_PERCENT_COMMENT">
@@ -1344,10 +1344,10 @@
     <English>Camp Distance from Objectives (m):</English>
     <Chinesesimp>营地与目标的距离 (米):</Chinesesimp>
     <Chinese>營地與目標的距離（公尺）：</Chinese>
-    <Spanish>Distancia de campamentos a objetivos (m):</Spanish>
+    <Spanish>Campamentos a objetivos (m):</Spanish>
     <French>Distance camps-objectifs (m):</French>
     <Portuguese>Distância dos acampamentos (m):</Portuguese>
-    <Russian>Расстояние лагерей от объектов (м):</Russian>
+    <Russian>От лагерей до объектов (м):</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_MP_CAMP_OBJECTIVE_DISTANCE_COMMENT">
@@ -1366,7 +1366,7 @@
     <Chinesesimp>按目标大小分配群组：</Chinesesimp>
     <Spanish>Grupos según el tamaño del objetivo:</Spanish>
     <French>Groupes selon la taille de l'objectif:</French>
-    <Portuguese>Grupos conforme o tamanho do objetivo:</Portuguese>
+    <Portuguese>Grupos por tamanho do objetivo:</Portuguese>
     <Russian>Группы по размеру объекта:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
@@ -1384,10 +1384,10 @@
     <English>Groups at Camps and Fieldworks:</English>
     <Chinese>營地與野戰工事的群組數：</Chinese>
     <Chinesesimp>营地与野战工事的群组数：</Chinesesimp>
-    <Spanish>Grupos en campamentos y fortificaciones:</Spanish>
+    <Spanish>Grupos: campos/fortificaciones:</Spanish>
     <French>Groupes aux camps et fortifications:</French>
-    <Portuguese>Grupos em acampamentos e fortificações:</Portuguese>
-    <Russian>Групп в лагерях и полевых укреплениях:</Russian>
+    <Portuguese>Grupos: campos/fortificações:</Portuguese>
+    <Russian>Групп в лагерях и укреплениях:</Russian>
 </Key>
 <Key ID="STR_ALIVE_MP_SMALL_OBJECTIVE_GROUPS_COMMENT">
     <English>The most groups placed at one random camp or fieldwork objective, its garrisoned infantry included, for example 2. The groups a camp would have had beyond that go to this module's other objectives. Leave it empty (the default) to place them as at any other objective.</English>
@@ -1403,9 +1403,9 @@
     <English>Garrisoned Infantry Groups, exact:</English>
     <Chinesesimp>驻防步兵组，精确数量:</Chinesesimp>
     <Chinese>駐防步兵組（精確數量）：</Chinese>
-    <Spanish>Grupos de infantería en guarnición, exactos:</Spanish>
+    <Spanish>Grupos de guarnición, exactos:</Spanish>
     <French>Groupes en garnison, nombre exact:</French>
-    <Portuguese>Grupos de infantaria em guarnição, exato:</Portuguese>
+    <Portuguese>Grupos em guarnição, exato:</Portuguese>
     <Russian>Групп гарнизонной пехоты, точно:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
@@ -1422,9 +1422,9 @@
     <English>Garrison Patrol Behaviour:</English>
     <Chinesesimp>驻防巡逻行为：</Chinesesimp>
     <Chinese>駐防巡邏行為：</Chinese>
-    <Spanish>Comportamiento de patrulla de guarnición:</Spanish>
-    <French>Comportement de patrouille de garnison:</French>
-    <Portuguese>Comportamento de patrulha de guarnição:</Portuguese>
+    <Spanish>Patrulla de guarnición:</Spanish>
+    <French>Patrouille de garnison:</French>
+    <Portuguese>Patrulha de guarnição:</Portuguese>
     <Russian>Поведение гарнизонного патруля:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
@@ -1464,7 +1464,7 @@
     <Spanish>Edificios preferidos para guarnición:</Spanish>
     <French>Bâtiments de garnison préférés:</French>
     <Portuguese>Edifícios preferidos p/ guarnição:</Portuguese>
-    <Russian>Предпочтительные здания гарнизона:</Russian>
+    <Russian>Предпочт. здания гарнизона:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_MP_PREFERRED_GARRISON_POSITIONS_COMMENT">
@@ -1482,7 +1482,7 @@
     <Chinesesimp>驻防建筑黑名单:</Chinesesimp>
     <Chinese>駐防建築黑名單：</Chinese>
     <Spanish>Lista negra de edificios de guarnición:</Spanish>
-    <French>Liste noire des bâtiments de garnison:</French>
+    <French>Bâtiments exclus des garnisons:</French>
     <Portuguese>Edifícios vetados p/ guarnição:</Portuguese>
     <Russian>Чёрный список зданий гарнизона:</Russian>
 </Key>
@@ -1512,7 +1512,7 @@
     <Chinesesimp>任何驻军都不得放人的区域。在编辑器中放置的区域标记（矩形或椭圆）的名称，用逗号分隔：no_garrison_1, no_garrison_2。中心位于某区域内的建筑永远不会被驻守或巡逻，区域内的静态武器永远无人操作，区域内的位置会被跳过，所以边缘上的建筑仍保留区域外的位置。用它处理“驻防建筑黑名单”无法在不全图封禁某类别的情况下解决的地方，例如高脚屋下方的地面，或模组建筑会卡住人的院落。衡量目标能容纳多大驻军时也会扣除这些区域。它只管驻军：以其他方式占据房屋的单位（如 CQB 模块）不受影响。名称不区分大小写，找不到对应标记的名称会写入日志。每个部署模块的列表对整个任务生效。把标记的 alpha 设为 0 可隐藏它。由军事驻军模块放置的 Spearhead 驻军使用自己的位置，忽略此项。</Chinesesimp>
     <Chinese>任何駐軍都不得安置人員的區域。編輯器中放置的區域標記（矩形或橢圓）名稱，以逗號分隔：no_garrison_1, no_garrison_2 中心位於區域內的建築永不駐防或巡邏，區域內的固定武器永不配置人員，區域內的位置會略過，所以邊緣的建築保留區域外的位置。用於駐防建築黑名單無法處理、又不想全圖禁用某類別的地點，例如高腳屋下方地面或模組建築會困住人的院落。衡量目標可容納多大駐軍時，這些區域也會扣除。僅涵蓋駐軍：以其他方式佔據房屋的單位（例如 CQB 模組）不受影響。名稱不分大小寫，背後沒有標記的名稱會記錄在日誌。所有部署模組的清單適用於整個任務。將標記的 alpha 設為 0 即可隱藏。由軍事駐軍模組放置的 Spearhead 駐軍使用自己的位置，忽略此設定。</Chinese>
     <Spanish>Zonas donde ninguna guarnición puede poner a nadie. Los nombres de marcadores de área (rectángulos o elipses) puestos en el editor, separados por comas: no_garrison_1, no_garrison_2 Un edificio cuyo centro esté dentro de una zona nunca se guarnece ni se patrulla, un arma estática dentro nunca se tripula y una posición dentro se salta, así que un edificio en el borde conserva los puestos de fuera. Úsalo para los sitios a los que la Lista negra de edificios de guarnición no llega sin prohibir una clase en todo el mapa, como el suelo bajo cabañas sobre pilotes o un recinto donde edificios de mods atrapan a los hombres. Las zonas también se descuentan al medir un objetivo para decidir el tamaño de guarnición que admite. Solo afecta a las guarniciones: las unidades que ocupan casas por otros medios, como el módulo CQB, no se ven afectadas. Los nombres coinciden sin distinguir mayúsculas, y un nombre sin marcador detrás se notifica en el registro. Las listas de todos los módulos de colocación se aplican a toda la misión. Pon el alfa de un marcador en 0 para ocultarlo. Las guarniciones de Spearhead colocadas por un módulo Guarnición militar usan sus propias posiciones y lo ignoran.</Spanish>
-    <French>Zones où aucune garnison ne peut placer personne. Les noms de marqueurs de zone (rectangles ou ellipses) placés dans l'éditeur, séparés par des virgules: no_garrison_1, no_garrison_2 Un bâtiment dont le centre est dans l'une des zones n'est jamais mis en garnison ni patrouillé, une arme statique qui s'y trouve n'est jamais servie et une position qui s'y trouve est ignorée: un bâtiment à la limite garde ainsi ses places à l'extérieur. Utilisez-les pour les endroits que la Liste noire des bâtiments de garnison ne peut atteindre sans bannir une classe sur toute la carte, comme le sol sous les cases sur pilotis ou une enceinte où des bâtiments moddés piègent les hommes. Ces zones sont aussi retirées quand on mesure un objectif pour décider de la taille de la garnison qu'il peut accueillir. Elles ne concernent que les garnisons: les unités qui occupent des maisons par d'autres moyens, comme le module CQB, ne sont pas concernées. Les noms sont reconnus quelle que soit la casse, et un nom sans marqueur correspondant est signalé dans le journal. Les listes de tous les modules de placement s'appliquent à toute la mission. Réglez l'alpha d'un marqueur à 0 pour le masquer. Les garnisons Spearhead placées par un module Garnison militaire utilisent leurs propres positions et les ignorent.</French>
+    <French>Zones où aucune garnison ne peut placer personne. Les noms de marqueurs de zone (rectangles ou ellipses) placés dans l'éditeur, séparés par des virgules: no_garrison_1, no_garrison_2 Un bâtiment dont le centre est dans l'une des zones n'est jamais mis en garnison ni patrouillé, une arme statique qui s'y trouve n'est jamais servie et une position qui s'y trouve est ignorée: un bâtiment à la limite garde ainsi ses places à l'extérieur. Utilisez-les pour les endroits que le réglage « Bâtiments exclus des garnisons » ne peut atteindre sans bannir une classe sur toute la carte, comme le sol sous les cases sur pilotis ou une enceinte où des bâtiments moddés piègent les hommes. Ces zones sont aussi retirées quand on mesure un objectif pour décider de la taille de la garnison qu'il peut accueillir. Elles ne concernent que les garnisons: les unités qui occupent des maisons par d'autres moyens, comme le module CQB, ne sont pas concernées. Les noms sont reconnus quelle que soit la casse, et un nom sans marqueur correspondant est signalé dans le journal. Les listes de tous les modules de placement s'appliquent à toute la mission. Réglez l'alpha d'un marqueur à 0 pour le masquer. Les garnisons Spearhead placées par un module Garnison militaire utilisent leurs propres positions et les ignorent.</French>
     <Portuguese>Áreas onde nenhuma guarnição pode colocar ninguém. Os nomes de marcadores de área (retângulos ou elipses) colocados no editor, separados por vírgulas: no_garrison_1, no_garrison_2 Um edifício cujo centro está dentro de uma das áreas nunca é guarnecido nem patrulhado, uma arma estática dentro de uma nunca é tripulada, e uma posição dentro de uma é ignorada, então um edifício na borda mantém os lugares fora dela. Use para os pontos que a lista Edifícios vetados p/ guarnição não alcança sem banir uma classe no mapa inteiro, como o chão sob cabanas de palafita ou um complexo onde edifícios de mods prendem os homens. As áreas também são descontadas quando um objetivo é medido para decidir o tamanho da guarnição que comporta. Vale somente para guarnições: unidades que ocupam casas por outros meios, como o módulo CQB, não são afetadas. Os nomes valem com qualquer capitalização, e um nome sem marcador correspondente é informado no log. As listas de todos os módulos de posicionamento valem para a missão inteira. Defina o alpha de um marcador como 0 para ocultá-lo. Guarnições Spearhead colocadas por um módulo Guarnição militar usam as próprias posições e ignoram isto.</Portuguese>
     <Russian>Области, куда гарнизон никого не ставит. Имена маркеров областей (прямоугольников или эллипсов) из редактора через запятую: no_garrison_1, no_garrison_2 Здание с центром внутри области никогда не занимается и не патрулируется, стационарное оружие внутри не обслуживается, а позиция внутри пропускается, так что здание на краю сохраняет места снаружи. Используйте для мест, до которых «Чёрный список зданий гарнизона» не дотянется без запрета класса по всей карте, например земля под хижинами на сваях или двор, где модовые здания запирают людей. Эти области также не учитываются при оценке объекта для определения размера гарнизона. Касается только гарнизонов: юниты, занимающие дома другими способами, например модулем CQB, не затрагиваются. Имена совпадают независимо от регистра, а имя без маркера отмечается в журнале. Списки всех модулей размещения действуют на всю миссию. Установите альфа маркера 0, чтобы скрыть его. Гарнизоны Spearhead, размещённые модулем «Военный гарнизон», используют свои позиции и игнорируют это.</Russian>
 </Key>
@@ -1524,7 +1524,7 @@
     <Spanish>Límite de ocupación de edificios:</Spanish>
     <French>Limite d'occupation des bâtiments:</French>
     <Portuguese>Limite de ocupação por edifício:</Portuguese>
-    <Russian>Лимит заполнения зданий гарнизоном:</Russian>
+    <Russian>Лимит гарнизона в здании:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_MP_GARRISON_OCCUPANCY_LIMIT_COMMENT">
@@ -1593,7 +1593,7 @@
     <Spanish>Modo de clases personalizadas:</Spanish>
     <French>Mode classes personnalisées:</French>
     <Portuguese>Modo de classes personalizadas:</Portuguese>
-    <Russian>Режим пользовательских классов:</Russian>
+    <Russian>Режим своих классов:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_MP_CUSTOM_MODE_COMMENT">
@@ -1719,7 +1719,7 @@
     <Chinesesimp>让本模组使用地形索引中列出的战壕、掩体和其他野战工事。只有 ALiVE 3 索引（v3.1 或更高版本）会列出它们，旧索引下此项无效。忽略（默认）：不使用野战工事。优先驻防：驻军先占用野战工事位置，再占用普通建筑。加强目标：同优先驻防，且内部有野战工事的普通军事目标优先级更高。独立目标：同加强目标，且成组的野战工事也会成为目标。下面三项设置以及驻军下的“优先驻防野战工事”可分别调整这里所选的各个部分。</Chinesesimp>
     <Chinese>讓本模組使用地形索引中列出的戰壕、掩體和其他野戰工事。只有 ALiVE 3 索引（v3.1 或更高版本）會列出它們，舊索引下此項無效。忽略（預設）：不使用野戰工事。優先駐防：駐軍先佔用野戰工事位置，再佔用普通建築。加強目標：同優先駐防，且內部有野戰工事的普通軍事目標優先級更高。獨立目標：同加強目標，且成組的野戰工事也會成為目標。下面三項設定以及駐軍下的「優先駐防野戰工事」可分別調整這裡所選的各個部分。</Chinese>
     <Spanish>Permite que este módulo use las trincheras, búnkeres y demás fortificaciones de campaña que lista el índice del terreno. Solo un índice de ALiVE 3 (v3.1 o posterior) las lista, así que con un índice anterior no hace nada. Ignorar (por defecto): no se usan. Guarnición primero: las guarniciones ocupan las fortificaciones antes que los edificios normales. Reforzar objetivos: como Guarnición primero, y los objetivos militares simples con fortificaciones dentro tienen más prioridad. Objetivos propios: como Reforzar objetivos, y los grupos de fortificaciones pasan a ser objetivos propios. Los tres ajustes de abajo, y Guarnecer fortificaciones primero en Guarniciones, cambian partes concretas de lo elegido aquí.</Spanish>
-    <French>Permet à ce module d'utiliser les tranchées, bunkers et autres fortifications de campagne listés dans l'index du terrain. Seul un index ALiVE 3 (v3.1 ou plus récent) les liste: avec un index plus ancien, ce réglage ne fait rien. Ignorer (par défaut): les fortifications ne sont pas utilisées. Garnison d'abord: les garnisons occupent les fortifications avant les bâtiments ordinaires. Renforcer les objectifs: comme Garnison d'abord, et les objectifs militaires simples contenant des fortifications passent devant. Objectifs propres: comme Renforcer les objectifs, et les groupes de fortifications deviennent des objectifs à part entière. Les trois réglages ci-dessous, et Garnison dans les fortifications d'abord sous Garnisons, modifient chacun une partie du choix fait ici.</French>
+    <French>Permet à ce module d'utiliser les tranchées, bunkers et autres fortifications de campagne listés dans l'index du terrain. Seul un index ALiVE 3 (v3.1 ou plus récent) les liste: avec un index plus ancien, ce réglage ne fait rien. Ignorer (par défaut): les fortifications ne sont pas utilisées. Garnison d'abord: les garnisons occupent les fortifications avant les bâtiments ordinaires. Renforcer les objectifs: comme Garnison d'abord, et les objectifs militaires simples contenant des fortifications passent devant. Objectifs propres: comme Renforcer les objectifs, et les groupes de fortifications deviennent des objectifs à part entière. Les trois réglages ci-dessous, et « Garnison: fortifications d'abord » sous Garnisons, modifient chacun une partie du choix fait ici.</French>
     <Portuguese>Permite que este módulo use as trincheiras, bunkers e outras fortificações de campanha listadas no índice do terreno. Só um índice do ALiVE 3 (v3.1 ou posterior) as lista, então com um índice mais antigo isto não faz nada. Ignorar (padrão): as fortificações não são usadas. Guarnição primeiro: as guarnições ocupam as fortificações antes dos edifícios comuns. Reforçar objetivos: como Guarnição primeiro, e os objetivos militares simples com fortificações dentro ganham prioridade. Objetivos próprios: como Reforçar objetivos, e os grupos de fortificações viram objetivos próprios. As três configurações abaixo, e Guarnecer fortificações primeiro em Guarnições, mudam partes específicas da escolha feita aqui.</Portuguese>
     <Russian>Позволяет модулю использовать окопы, бункеры и другие полевые укрепления из индекса местности. Их содержит только индекс ALiVE 3 (v3.1 или новее), поэтому со старым индексом настройка ничего не делает. Игнорировать (по умолчанию): укрепления не используются. Сначала гарнизон: гарнизоны занимают укрепления раньше обычных зданий. Усилить цели: как «Сначала гарнизон», и простые военные объекты с укреплениями внутри получают более высокий приоритет. Собственные цели: как «Усилить цели», и группы укреплений сами становятся объектами. Три настройки ниже и «Сначала занимать укрепления» в разделе гарнизонов меняют отдельные части сделанного здесь выбора.</Russian>
 </Key>
@@ -1774,7 +1774,7 @@
     <Chinesesimp>优先驻防野战工事：</Chinesesimp>
     <Chinese>優先駐防野戰工事：</Chinese>
     <Spanish>Guarnecer fortificaciones primero:</Spanish>
-    <French>Garnison dans les fortifications d'abord:</French>
+    <French>Garnison: fortifications d'abord:</French>
     <Portuguese>Guarnecer fortificações primeiro:</Portuguese>
     <Russian>Сначала занимать укрепления:</Russian>
 </Key>
@@ -1813,9 +1813,9 @@
     <English>Fieldwork priority limit:</English>
     <Chinesesimp>野战工事优先级上限：</Chinesesimp>
     <Chinese>野戰工事優先級上限：</Chinese>
-    <Spanish>Límite de prioridad por fortificaciones:</Spanish>
+    <Spanish>Prioridad máx. de fortificación:</Spanish>
     <French>Limite de priorité des fortifications:</French>
-    <Portuguese>Limite de prioridade das fortificações:</Portuguese>
+    <Portuguese>Prioridade máx. de fortificação:</Portuguese>
     <Russian>Предел приоритета укреплений:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
@@ -1833,9 +1833,9 @@
     <English>Fieldwork objectives (percent):</English>
     <Chinesesimp>野战工事目标（百分比）：</Chinesesimp>
     <Chinese>野戰工事目標（百分比）：</Chinese>
-    <Spanish>Objetivos de fortificación (porcentaje):</Spanish>
-    <French>Objectifs de fortification (pourcentage):</French>
-    <Portuguese>Objetivos de fortificação (porcentagem):</Portuguese>
+    <Spanish>Objetivos fortificados (%):</Spanish>
+    <French>Objectifs fortifiés (%):</French>
+    <Portuguese>Objetivos fortificados (%):</Portuguese>
     <Russian>Цели из укреплений (процент):</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->

@@ -69,10 +69,10 @@
     <English>Smallest hit that leaves a crater</English>
     <Chinesesimp>留下弹坑的最小命中</Chinesesimp>
     <Chinese>留下彈坑的最小命中</Chinese>
-    <Spanish>Impacto más pequeño que deja cráter</Spanish>
+    <Spanish>Impacto mínimo con cráter</Spanish>
     <French>Plus petit impact qui laisse un cratère</French>
     <Portuguese>Menor impacto que deixa cratera</Portuguese>
-    <Russian>Наименьшее попадание, оставляющее воронку</Russian>
+    <Russian>Мин. попадание для воронки</Russian>
 </Key>
 <Key ID="STR_ALIVE_CRATERS_MIN_SIZE_COMMENT">
     <English>Grenade launchers and up, mortars and rockets and up, or artillery and bombs only. Bullets, smoke and flares never leave one.</English>
@@ -187,7 +187,7 @@
     <Chinesesimp>存档时保留弹坑</Chinesesimp>
     <Chinese>存檔時保留彈坑</Chinese>
     <Spanish>Conservar cráteres al guardar</Spanish>
-    <French>Conserver les cratères à la sauvegarde</French>
+    <French>Sauvegarder les cratères</French>
     <Portuguese>Manter crateras ao salvar</Portuguese>
     <Russian>Сохранять воронки</Russian>
 </Key>

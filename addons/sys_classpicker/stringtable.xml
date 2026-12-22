@@ -394,7 +394,7 @@ Collect classnames for settings that ask for them, by looking at things instead 
     <Spanish>Edificios preferidos para guarnición de un módulo de colocación militar. De vuelta en el editor, selecciona el módulo y aplícalo desde el menú del clic derecho.</Spanish>
     <French>Bâtiments de garnison préférés sur un module Déploiement militaire. De retour dans l'éditeur, sélectionnez le module et appliquez-le depuis le menu du clic droit.</French>
     <Portuguese>Edifícios preferidos p/ guarnição num módulo de posicionamento militar. De volta ao editor, selecione o módulo e aplique pelo menu do botão direito.</Portuguese>
-    <Russian>«Предпочтительные здания гарнизона» модуля военного размещения. Вернувшись в редактор, выберите модуль и примените через меню правой кнопки.</Russian>
+    <Russian>«Предпочт. здания гарнизона» модуля военного размещения. Вернувшись в редактор, выберите модуль и примените через меню правой кнопки.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CLASSPICKER_DEST_CIVGARRISON">
@@ -414,7 +414,7 @@ Collect classnames for settings that ask for them, by looking at things instead 
     <Spanish>Edificios preferidos para guarnición de un módulo de colocación civil. De vuelta en el editor, selecciona el módulo y aplícalo desde el menú del clic derecho.</Spanish>
     <French>Bâtiments de garnison préférés sur un module Déploiement militaire (obj. civ.). De retour dans l'éditeur, sélectionnez le module et appliquez-le depuis le menu du clic droit.</French>
     <Portuguese>Edifícios preferidos p/ guarnição num módulo de posicionamento civil. De volta ao editor, selecione o módulo e aplique pelo menu do botão direito.</Portuguese>
-    <Russian>«Предпочтительные здания гарнизона» модуля «Расстановка гражданских». Вернувшись в редактор, выберите модуль и примените через меню правой кнопки.</Russian>
+    <Russian>«Предпочт. здания гарнизона» модуля «Расстановка гражданских». Вернувшись в редактор, выберите модуль и примените через меню правой кнопки.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CLASSPICKER_MENU_EXCLUDE">
@@ -472,7 +472,7 @@ Collect classnames for settings that ask for them, by looking at things instead 
     <Chinesesimp>任何驻军都不应安排人员进入的建筑。看着建筑按 Delete 收集它，然后选择此项复制清单。Delete 维护自己的清单，与用 Home 收集的建筑分开，因此排除某个东西绝不会打乱你选取的位置。在编辑器中应用时，这些类名会写入每个放置模块的“驻防建筑黑名单”。这里不需要位置，因此收集的位置会被忽略。</Chinesesimp>
     <Chinese>任何駐軍都不應派人進入的建築物。看著建築物按 Delete 收集，然後選這個複製清單。Delete 有自己的清單，和用 Home 收集的建築物分開，因此排除某物不會打亂你挑好的位置。在編輯器中套用會把類別寫入每個部署模組的駐防建築黑名單。這裡不需要位置，收集到的位置會被忽略。</Chinese>
     <Spanish>Edificios en los que ninguna guarnición debe meter hombres. Mira un edificio y pulsa Delete para recogerlo, y luego elige esto para copiar la lista. Delete lleva su propia lista, aparte de los edificios recogidos con Home, así que excluir algo nunca altera las posiciones que elegiste. Al aplicarla en el editor, las clases van a la Lista negra de edificios de guarnición de todos los módulos de colocación. Aquí no hacen falta posiciones, así que se ignoran las que hayas recogido.</Spanish>
-    <French>Bâtiments dans lesquels aucune garnison ne doit jamais placer d'hommes. Regardez un bâtiment et appuyez sur Suppr (Delete) pour le collecter, puis choisissez ceci pour copier la liste. Suppr a sa propre liste, séparée des bâtiments collectés avec Origine, si bien qu'exclure quelque chose ne perturbe jamais les positions choisies. L'appliquer dans l'éditeur place les classes dans la Liste noire des bâtiments de garnison de chaque module de placement. Les positions ne sont pas nécessaires ici, celles que vous avez collectées sont donc ignorées.</French>
+    <French>Bâtiments dans lesquels aucune garnison ne doit jamais placer d'hommes. Regardez un bâtiment et appuyez sur Suppr (Delete) pour le collecter, puis choisissez ceci pour copier la liste. Suppr a sa propre liste, séparée des bâtiments collectés avec Origine, si bien qu'exclure quelque chose ne perturbe jamais les positions choisies. L'appliquer dans l'éditeur place les classes dans le réglage « Bâtiments exclus des garnisons » de chaque module de placement. Les positions ne sont pas nécessaires ici, celles que vous avez collectées sont donc ignorées.</French>
     <Portuguese>Edifícios onde nenhuma guarnição deve colocar homens. Olhe para um edifício e pressione Delete para coletá-lo, depois escolha isto para copiar a lista. Delete mantém a própria lista, separada dos edifícios coletados com Home, então excluir algo nunca mexe nas posições escolhidas. Aplicar no editor coloca as classes nos Edifícios vetados p/ guarnição de todos os módulos de posicionamento. Posições não são necessárias aqui, então as coletadas são ignoradas.</Portuguese>
     <Russian>Здания, в которые гарнизон не должен ставить людей. Посмотрите на здание и нажмите Delete, чтобы добавить, затем выберите это, чтобы скопировать список. У Delete свой список, отдельный от зданий, собранных через Home, поэтому исключение не нарушает выбранные позиции. Применение в редакторе вносит классы в чёрный список зданий гарнизона каждого модуля размещения. Позиции тут не нужны, поэтому собранные игнорируются.</Russian>
 </Key>

@@ -67,20 +67,20 @@
     <English>Pick the vehicle from the list of suitable classes across all loaded factions (use the Side button to narrow the list). Type a classname into Custom Vehicle Classname for vehicles the list doesn't show.</English>
     <Chinese>從所有已載入派系的適用類別清單中選取載具（使用「陣營」按鈕縮小清單範圍）。若清單未列出所需載具，可在「自訂載具類別名稱」中輸入類別名稱。</Chinese>
     <Chinesesimp>从所有已加载派系的适用类名列表中选择载具(使用阵营按钮缩小列表范围)。若列表中未显示所需载具,可在“自定义载具类名”中输入其类名。</Chinesesimp>
-    <Spanish>Elija el vehículo de la lista de clases adecuadas de todas las facciones cargadas (use el botón de Bando para acotar la lista). Escriba un nombre de clase en Nombre de clase de vehículo personalizado para vehículos que la lista no muestre.</Spanish>
-    <French>Choisissez le véhicule dans la liste des classes adaptées, toutes factions chargées confondues (utilisez le bouton Camp pour restreindre la liste). Saisissez un nom de classe dans Nom de classe de véhicule personnalisé pour les véhicules absents de la liste.</French>
-    <Portuguese>Escolha o veículo na lista de classes adequadas entre todas as facções carregadas (use o botão Lado para restringir a lista). Digite um nome de classe em Nome de Classe do Veículo Personalizado para veículos que não aparecem na lista.</Portuguese>
-    <Russian>Выберите технику из списка подходящих классов по всем загруженным фракциям (используйте кнопку "Сторона", чтобы сузить список). Введите класснейм в поле «Пользовательский класснейм техники» для техники, отсутствующей в списке.</Russian>
+    <Spanish>Elija el vehículo de la lista de clases adecuadas de todas las facciones cargadas (use el botón de Bando para acotar la lista). Escriba un nombre de clase en «Clase de vehículo propia» para vehículos que la lista no muestre.</Spanish>
+    <French>Choisissez le véhicule dans la liste des classes adaptées, toutes factions chargées confondues (utilisez le bouton Camp pour restreindre la liste). Saisissez un nom de classe dans « Classe de véhicule perso. » pour les véhicules absents de la liste.</French>
+    <Portuguese>Escolha o veículo na lista de classes adequadas entre todas as facções carregadas (use o botão Lado para restringir a lista). Digite um nome de classe em «Classe de veículo própria» para veículos que não aparecem na lista.</Portuguese>
+    <Russian>Выберите технику из списка подходящих классов по всем загруженным фракциям (используйте кнопку "Сторона", чтобы сузить список). Введите класснейм в поле «Класс своей техники» для техники, отсутствующей в списке.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_TRANSPORT_TYPE_CUSTOM">
     <English>Custom Vehicle Classname:</English>
     <Chinese>自訂載具類別名稱:</Chinese>
     <Chinesesimp>自定义载具类名:</Chinesesimp>
-    <Spanish>Nombre de clase de vehículo personalizado:</Spanish>
-    <French>Nom de classe de véhicule personnalisé:</French>
-    <Portuguese>Nome de Classe do Veículo Personalizado:</Portuguese>
-    <Russian>Пользовательский класснейм техники:</Russian>
+    <Spanish>Clase de vehículo propia:</Spanish>
+    <French>Classe de véhicule perso.:</French>
+    <Portuguese>Classe de veículo própria:</Portuguese>
+    <Russian>Класс своей техники:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_TRANSPORT_TYPE_CUSTOM_DESC">
@@ -100,7 +100,7 @@
     <Spanish>Altura de aparición (m ASL)</Spanish>
     <French>Hauteur d'apparition (m ASL)</French>
     <Portuguese>Altura de Surgimento (m ASL)</Portuguese>
-    <Russian>Высота появления (м над уровнем моря)</Russian>
+    <Russian>Высота появления (м ASL)</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_TRANSPORT_HEIGHT_DESC">
@@ -178,9 +178,9 @@
     <Chinese>使用軍事後勤模擬</Chinese>
     <Chinesesimp>使用军事后勤仿真</Chinesesimp>
     <Spanish>Usar simulación de logística militar</Spanish>
-    <French>Utiliser la simulation de logistique militaire</French>
+    <French>Utiliser la logistique militaire</French>
     <Portuguese>Usar Simulação de Logística Militar</Portuguese>
-    <Russian>Использовать военную логистическую симуляцию</Russian>
+    <Russian>Использовать логистику</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_TRANSPORT_LOGISTICS_DESC">

@@ -590,7 +590,7 @@
     <Spanish>Sustituir mecanizadas:</Spanish>
     <French>Remplacer mécanisées:</French>
     <Portuguese>Substituir mecanizadas:</Portuguese>
-    <Russian>Переопределить механизированные:</Russian>
+    <Russian>Задать механизированные:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CP_CUSTOM_MECHANISED_COUNT_COMMENT">
@@ -645,7 +645,7 @@
     <Chinese>非對稱設施覆寫：</Chinese>
     <Chinesesimp>非对称设施覆写：</Chinesesimp>
     <Spanish>Sustituciones de instalaciones asim.:</Spanish>
-    <French>Remplacements d'installations asym.:</French>
+    <French>Remplacer installations asym.:</French>
     <Portuguese>Substituições de instalações assim.:</Portuguese>
     <Russian>Переопр. асимм. установок:</Russian>
 </Key>
@@ -808,10 +808,10 @@
     <English>Use the side's HMG if the faction has none</English>
     <Chinese>派系沒有時使用該方的重機槍</Chinese>
     <Chinesesimp>派系没有时使用该方的重机枪</Chinesesimp>
-    <Spanish>Usar la ametralladora pesada del bando si la facción no tiene</Spanish>
-    <French>Utiliser la mitrailleuse lourde du camp si la faction n'en a pas</French>
-    <Portuguese>Usar a metralhadora pesada do lado se a facção não tiver</Portuguese>
-    <Russian>Брать крупнокалиберный пулемёт стороны, если у фракции его нет</Russian>
+    <Spanish>Usar la HMG del bando si no hay</Spanish>
+    <French>HMG du camp si aucune</French>
+    <Portuguese>Usar HMG do lado se não houver</Portuguese>
+    <Russian>Пулемёт стороны, если нет</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CP_ROADBLOCK_STATIC_FALLBACK_COMMENT">
@@ -907,10 +907,10 @@
     <English>Garrisoned Infantry Groups Per Objective:</English>
     <Chinese>每個目標駐防步兵組數：</Chinese>
     <Chinesesimp>每个目标的驻防步兵组:</Chinesesimp>
-    <Spanish>Grupos de infantería en guarnición por objetivo:</Spanish>
-    <French>Groupes d'infanterie en garnison par objectif:</French>
-    <Portuguese>Grupos de infantaria em guarnição por objetivo:</Portuguese>
-    <Russian>Групп гарнизонной пехоты на объект:</Russian>
+    <Spanish>Grupos de guarnición por objetivo:</Spanish>
+    <French>Groupes de garnison par objectif:</French>
+    <Portuguese>Grupos em guarnição por objetivo:</Portuguese>
+    <Russian>Групп гарнизона на объект:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CP_CUSTOM_GUARD_AMOUNT_COMMENT">
@@ -1002,9 +1002,9 @@
     <Chinese>駐防建築巡邏（%）：</Chinese>
     <Chinesesimp>驻防建筑巡逻（%）：</Chinesesimp>
     <Spanish>Patrulla de edificios guarnecidos (%):</Spanish>
-    <French>Patrouille de bâtiments en garnison (%):</French>
+    <French>Patrouille des bâtiments (%):</French>
     <Portuguese>Patrulha de edifícios guarnecidos (%):</Portuguese>
-    <Russian>Патрулирование зданий гарнизоном (%):</Russian>
+    <Russian>Патруль зданий гарнизона (%):</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CP_CUSTOM_GUARD_PATROL_PERCENT_COMMENT">
@@ -1020,9 +1020,9 @@
     <English>Garrison Patrol Behaviour:</English>
     <Chinesesimp>驻防巡逻行为：</Chinesesimp>
     <Chinese>駐防巡邏行為：</Chinese>
-    <Spanish>Comportamiento de patrulla de guarnición:</Spanish>
-    <French>Comportement de patrouille de garnison:</French>
-    <Portuguese>Comportamento de patrulha de guarnição:</Portuguese>
+    <Spanish>Patrulla de guarnición:</Spanish>
+    <French>Patrouille de garnison:</French>
+    <Portuguese>Patrulha de guarnição:</Portuguese>
     <Russian>Поведение гарнизонного патруля:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
@@ -1062,7 +1062,7 @@
     <Spanish>Edificios preferidos para guarnición:</Spanish>
     <French>Bâtiments de garnison préférés:</French>
     <Portuguese>Edifícios preferidos p/ guarnição:</Portuguese>
-    <Russian>Предпочтительные здания гарнизона:</Russian>
+    <Russian>Предпочт. здания гарнизона:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CP_PREFERRED_GARRISON_POSITIONS_COMMENT">
@@ -1080,7 +1080,7 @@
     <Chinesesimp>驻防建筑黑名单:</Chinesesimp>
     <Chinese>駐防建築黑名單：</Chinese>
     <Spanish>Lista negra de edificios de guarnición:</Spanish>
-    <French>Liste noire des bâtiments de garnison:</French>
+    <French>Bâtiments exclus des garnisons:</French>
     <Portuguese>Edifícios vetados p/ guarnição:</Portuguese>
     <Russian>Чёрный список зданий гарнизона:</Russian>
 </Key>
@@ -1110,7 +1110,7 @@
     <Chinesesimp>任何驻军都不得安置人员的区域。填写在编辑器中放置的区域标记（矩形或椭圆）名称，用逗号分隔：no_garrison_1, no_garrison_2 中心位于区域内的建筑永远不会被驻防或巡逻，区域内的静态武器永远不会有人操作，区域内的站位会被跳过，因此位于边缘的建筑仍保留区域外的站位。适用于“驻防建筑黑名单”无法在不全图禁用某类别的情况下处理的地点，例如高脚屋下方的地面，或模组建筑会困住人员的院落。在测算目标能容纳多大规模的驻军时，这些区域也会扣除。它只管驻军：通过其他方式占据房屋的单位（如 CQB 模块）不受影响。名称匹配不区分大小写，没有对应标记的名称会记录在日志中。所有放置模块的列表对整个任务生效。将标记的透明度设为 0 即可隐藏它。</Chinesesimp>
     <Chinese>任何駐軍都不得安排人員的區域。在編輯器中放置的區域標記（矩形或橢圓）名稱，以逗號分隔：no_garrison_1, no_garrison_2 中心位於這些區域內的建築絕不會被駐防或巡邏，區域內的固定武器不會有人操作，區域內的位置會被略過，因此位於邊緣的建築仍保留區域外的位置。適合用在駐防建築黑名單無法處理、又不想在整張地圖封鎖某個類別的地點，例如高腳屋下方的地面，或模組建築會把人卡住的院落。衡量目標可容納多大駐軍時也會扣除這些區域。僅適用於駐軍：以其他方式佔用房屋的單位（例如 CQB 模組）不受影響。名稱比對不分大小寫，沒有對應標記的名稱會記錄在日誌中。所有放置模組的清單套用於整個任務。將標記的透明度設為 0 即可隱藏。</Chinese>
     <Spanish>Zonas en las que ninguna guarnición puede poner a nadie. Los nombres de marcadores de área (rectángulos o elipses) colocados en el editor, separados por comas: no_garrison_1, no_garrison_2 Un edificio cuyo centro esté dentro de una de las zonas nunca se guarnece ni se patrulla, un arma estática dentro de una nunca se ocupa y una posición dentro de una se omite, así que un edificio en el borde conserva las posiciones que quedan fuera. Úsalo para los sitios que la Lista negra de edificios de guarnición no puede abarcar sin prohibir una clase en todo el mapa, como el suelo bajo las cabañas sobre pilotes o un recinto donde edificios de mods atrapan a los hombres. Las zonas también se descuentan al medir un objetivo para decidir el tamaño de guarnición que admite. Solo afecta a las guarniciones: las unidades que ocupan casas por otros medios, como el módulo CQB, no se ven afectadas. Los nombres coinciden con cualquier combinación de mayúsculas, y un nombre sin marcador detrás se anota en el registro. Las listas de todos los módulos de colocación se aplican a toda la misión. Pon el alfa de un marcador en 0 para ocultarlo.</Spanish>
-    <French>Zones où aucune garnison ne peut placer qui que ce soit. Les noms de marqueurs de zone (rectangles ou ellipses) placés dans l'éditeur, séparés par des virgules: no_garrison_1, no_garrison_2 Un bâtiment dont le centre se trouve dans l'une de ces zones n'est jamais garni ni patrouillé, une arme statique qui s'y trouve n'est jamais servie, et une position qui s'y trouve est ignorée: un bâtiment à la limite garde donc ses places situées à l'extérieur. Utilisez-les pour les endroits que la Liste noire des bâtiments de garnison ne peut pas couvrir sans interdire une classe sur toute la carte, comme le sol sous des huttes sur pilotis ou un complexe où des bâtiments moddés piègent les hommes. Ces zones sont aussi retirées quand on évalue un objectif pour décider de la taille de garnison qu'il peut accueillir. Cela ne concerne que les garnisons: les unités qui occupent des maisons par d'autres moyens, comme le module CQB, ne sont pas affectées. Les noms ne tiennent pas compte des majuscules, et un nom sans marqueur correspondant est signalé dans le journal. Les listes de tous les modules de placement s'appliquent à toute la mission. Mettez l'alpha d'un marqueur à 0 pour le masquer.</French>
+    <French>Zones où aucune garnison ne peut placer qui que ce soit. Les noms de marqueurs de zone (rectangles ou ellipses) placés dans l'éditeur, séparés par des virgules: no_garrison_1, no_garrison_2 Un bâtiment dont le centre se trouve dans l'une de ces zones n'est jamais garni ni patrouillé, une arme statique qui s'y trouve n'est jamais servie, et une position qui s'y trouve est ignorée: un bâtiment à la limite garde donc ses places situées à l'extérieur. Utilisez-les pour les endroits que le réglage « Bâtiments exclus des garnisons » ne peut pas couvrir sans interdire une classe sur toute la carte, comme le sol sous des huttes sur pilotis ou un complexe où des bâtiments moddés piègent les hommes. Ces zones sont aussi retirées quand on évalue un objectif pour décider de la taille de garnison qu'il peut accueillir. Cela ne concerne que les garnisons: les unités qui occupent des maisons par d'autres moyens, comme le module CQB, ne sont pas affectées. Les noms ne tiennent pas compte des majuscules, et un nom sans marqueur correspondant est signalé dans le journal. Les listes de tous les modules de placement s'appliquent à toute la mission. Mettez l'alpha d'un marqueur à 0 pour le masquer.</French>
     <Portuguese>Áreas onde nenhuma guarnição pode colocar ninguém. Os nomes de marcadores de área (retângulos ou elipses) colocados no editor, separados por vírgulas: no_garrison_1, no_garrison_2 Um edifício com o centro dentro de uma das áreas nunca é guarnecido nem patrulhado, uma arma estática dentro de uma nunca é operada, e uma posição dentro de uma é pulada, de modo que um edifício na borda mantém os lugares fora dela. Use para os pontos que os Edifícios vetados p/ guarnição não alcançam sem banir uma classe no mapa inteiro, como o chão sob cabanas de palafita ou um complexo onde edifícios de mods prendem homens. As áreas também são descontadas quando um objetivo é medido para decidir o tamanho da guarnição que comporta. Vale só para guarnições: unidades que ocupam casas por outros meios, como o módulo CQB, não são afetadas. Os nomes aceitam maiúsculas ou minúsculas, e um nome sem marcador correspondente é informado no log. As listas de todos os módulos de posicionamento valem para a missão inteira. Defina o alfa de um marcador como 0 para escondê-lo.</Portuguese>
     <Russian>Зоны, куда ни один гарнизон никого не ставит. Имена маркеров областей (прямоугольников или эллипсов), поставленных в редакторе, через запятую: no_garrison_1, no_garrison_2 Здание, центр которого внутри такой зоны, не занимается гарнизоном и не патрулируется, стационарное оружие внутри неё не занимают, а позиция внутри неё пропускается, поэтому у здания на краю остаются места снаружи зоны. Используйте это там, где «Чёрный список зданий гарнизона» не поможет без запрета класса по всей карте: например, для земли под домами на сваях или для двора, где модовые здания запирают людей. Эти зоны также вычитаются при измерении объекта, чтобы решить, какой гарнизон он вместит. Касается только гарнизонов: на юниты, занимающие дома другими способами, например модулем CQB, это не влияет. Имена совпадают при любом регистре букв, а имя без маркера отмечается в логе. Списки всех модулей расстановки действуют на всю миссию. Чтобы скрыть маркер, задайте ему прозрачность (alpha) 0.</Russian>
 </Key>
@@ -1122,7 +1122,7 @@
     <Spanish>Límite de ocupación de edificios:</Spanish>
     <French>Limite d'occupation des bâtiments:</French>
     <Portuguese>Limite de ocupação por edifício:</Portuguese>
-    <Russian>Лимит заполнения зданий гарнизоном:</Russian>
+    <Russian>Лимит гарнизона в здании:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CP_GARRISON_OCCUPANCY_LIMIT_COMMENT">
@@ -1132,7 +1132,7 @@
     <Spanish>Máximo de hombres que una guarnición pone en un mismo edificio. Un número entero. Déjalo vacío para no tener límite, con lo que se llena cada edificio antes de pasar al siguiente, como antes. Con un límite, un grupo ocupa esa cantidad de posiciones en un edificio y pasa al siguiente, empezando por el más cercano, así que doce hombres con un límite de 2 se reparten en seis edificios en vez de llenar uno. Un edificio cuya clase hayas indicado en Edificios preferidos para guarnición ocupa las posiciones que escribiste allí sea cual sea el límite; el límite rige en todos los edificios que no indicaste, incluidos los que tienen una lista de posiciones incluida. Cuando varios grupos guarnecen un mismo objetivo, cada uno toma su parte de los edificios, y a un grupo cuya parte no baste para alojarlo con el límite se le permiten más hombres por edificio en lugar de dejarlo fuera, lo que el registro indica cuando ocurre. Una vez que un grupo ha ocupado todos los edificios a su alcance, a los hombres sobrantes se les asigna la cuota de patrulla de edificios guarnecidos que quede libre y el resto se reparte de nuevo por esos edificios de uno en uno. Las armas estáticas y las posiciones de edificio de CBA admiten un hombre cada una y no cuentan para el límite. Se aplica a todas las guarniciones de la misión, incluidas las que el comandante ordena durante la partida, los refuerzos de reserva y los guardias de controles de carretera; si dos módulos fijan límites distintos, se aplica el más bajo. Todo lo que no sea un número entero se ignora y se anota en el registro.</Spanish>
     <French>Nombre maximal d'hommes qu'une garnison met dans un même bâtiment. Un nombre entier. Laissez vide pour aucune limite: chaque bâtiment est alors rempli avant de passer au suivant, comme avant. Avec une limite, un groupe prend ce nombre de places dans un bâtiment puis passe au suivant, en commençant par les plus proches: douze hommes avec une limite de 2 se répartissent dans six bâtiments au lieu d'en remplir un seul. Un bâtiment dont vous avez cité la classe dans Bâtiments de garnison préférés prend les positions que vous y avez indiquées, quelle que soit la limite; la limite régit tous les bâtiments que vous n'avez pas cités, y compris ceux ayant une liste de positions intégrée. Quand plusieurs groupes tiennent garnison sur un même objectif, chacun prend sa part des bâtiments, et un groupe dont la part ne peut l'accueillir avec la limite a droit à plus d'hommes par bâtiment au lieu de rester dehors, ce que le journal signale. Une fois qu'un groupe a pris tous les bâtiments qu'il peut atteindre, les hommes restants reçoivent tout quota de Patrouille de bâtiments en garnison inutilisé, et les autres sont renvoyés un par un dans ces bâtiments. Les armes statiques et les positions de bâtiments CBA prennent un homme chacune et ne comptent pas dans la limite. S'applique à toutes les garnisons de la mission, y compris celles que le commandant ordonne en cours de jeu, les renforts de réserve et les gardes de barrages; quand deux modules fixent des limites différentes, la plus petite s'applique. Tout ce qui n'est pas un nombre entier est ignoré et signalé dans le journal.</French>
     <Portuguese>Máximo de homens que uma guarnição coloca em um mesmo edifício. Um número inteiro. Deixe vazio para não ter limite, o que enche cada edifício antes de passar ao próximo, como antes. Com um limite, o grupo ocupa essa quantidade de lugares em um edifício e passa ao seguinte, o mais próximo primeiro, de modo que doze homens com limite 2 se espalham por seis edifícios em vez de encher um. Um edifício cuja classe você nomeou em Edifícios preferidos p/ guarnição usa as posições que você escreveu lá, seja qual for o limite; o limite vale para todo edifício que você não nomeou, inclusive os que têm lista de posições integrada. Quando vários grupos guarnecem um objetivo, cada um fica com sua parte dos edifícios, e um grupo cuja parte não comporta todos dentro do limite pode colocar mais homens por edifício em vez de deixá-los do lado de fora, o que o log informa quando acontece. Depois que um grupo ocupa todos os edifícios que alcança, os homens que sobram recebem a cota de Patrulha de edifícios guarnecidos que ainda não foi usada, e o resto é distribuído de volta nesses edifícios um de cada vez. Armas estáticas e posições de edifício do CBA levam um homem cada e não contam para o limite. Vale para toda guarnição da missão, inclusive as que o comandante ordena durante o jogo, reforços de reserva e guardas de bloqueios; quando dois módulos definem limites diferentes, vale o menor. Qualquer coisa que não seja um número inteiro é ignorada e informada no log.</Portuguese>
-    <Russian>Наибольшее число бойцов, которых гарнизон ставит в одно здание. Целое число. Оставьте пустым, чтобы не ограничивать: тогда каждое здание заполняется до перехода к следующему, как раньше. С ограничением группа занимает столько мест в здании и переходит к следующему, начиная с ближайшего, так что двенадцать человек при ограничении 2 распределятся по шести зданиям вместо одного. Здание, класс которого указан в «Предпочтительные здания гарнизона», получает вписанные вами позиции независимо от ограничения; ограничение действует на все неуказанные здания, в том числе на имеющие встроенный список позиций. Если объект держат несколько групп, каждая берёт свою долю зданий, а группе, чья доля не вмещает её при этом ограничении, разрешается больше людей на здание, чтобы никто не остался снаружи; об этом сообщается в логе. Когда группа заняла все доступные ей здания, оставшиеся бойцы получают неиспользованную квоту «Патрулирование зданий гарнизоном», а остальные по одному распределяются по тем же зданиям. Стационарное оружие и позиции CBA в зданиях занимают по одному человеку и в ограничение не входят. Действует на все гарнизоны миссии, включая те, что командир отдаёт приказом во время игры, резервные подкрепления и охрану блокпостов; если два модуля задают разные ограничения, действует меньшее. Всё, что не является целым числом, игнорируется, и об этом сообщается в логе.</Russian>
+    <Russian>Наибольшее число бойцов, которых гарнизон ставит в одно здание. Целое число. Оставьте пустым, чтобы не ограничивать: тогда каждое здание заполняется до перехода к следующему, как раньше. С ограничением группа занимает столько мест в здании и переходит к следующему, начиная с ближайшего, так что двенадцать человек при ограничении 2 распределятся по шести зданиям вместо одного. Здание, класс которого указан в «Предпочт. здания гарнизона», получает вписанные вами позиции независимо от ограничения; ограничение действует на все неуказанные здания, в том числе на имеющие встроенный список позиций. Если объект держат несколько групп, каждая берёт свою долю зданий, а группе, чья доля не вмещает её при этом ограничении, разрешается больше людей на здание, чтобы никто не остался снаружи; об этом сообщается в логе. Когда группа заняла все доступные ей здания, оставшиеся бойцы получают неиспользованную квоту «Патрулирование зданий гарнизоном», а остальные по одному распределяются по тем же зданиям. Стационарное оружие и позиции CBA в зданиях занимают по одному человеку и в ограничение не входят. Действует на все гарнизоны миссии, включая те, что командир отдаёт приказом во время игры, резервные подкрепления и охрану блокпостов; если два модуля задают разные ограничения, действует меньшее. Всё, что не является целым числом, игнорируется, и об этом сообщается в логе.</Russian>
 </Key>
 <Key ID="STR_ALIVE_CP_CUSTOM_PATROL_PERCENT_NONE">
     <English>None</English>
@@ -1226,9 +1226,9 @@
     <English>Garrisoned Infantry Groups, exact:</English>
     <Chinesesimp>驻防步兵组，精确数量:</Chinesesimp>
     <Chinese>駐防步兵組（精確數量）：</Chinese>
-    <Spanish>Grupos de infantería en guarnición, exactos:</Spanish>
+    <Spanish>Grupos de guarnición, exactos:</Spanish>
     <French>Groupes en garnison, nombre exact:</French>
-    <Portuguese>Grupos de infantaria em guarnição, exato:</Portuguese>
+    <Portuguese>Grupos em guarnição, exato:</Portuguese>
     <Russian>Групп гарнизонной пехоты, точно:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->

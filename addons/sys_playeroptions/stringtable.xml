@@ -106,10 +106,10 @@
     <English>Allow Fatigue And Sway Options</English>
     <Chinesesimp>允许疲劳和晃动选项</Chinesesimp>
     <Chinese>允許疲勞和晃動選項</Chinese>
-    <Spanish>Permitir opciones de fatiga y balanceo</Spanish>
-    <French>Autoriser les options de fatigue et de balancement</French>
+    <Spanish>Opciones de fatiga y balanceo</Spanish>
+    <French>Options fatigue et balancement</French>
     <Portuguese>Permitir opções de fadiga e oscilação</Portuguese>
-    <Russian>Разрешить настройки усталости и раскачки</Russian>
+    <Russian>Опции усталости и раскачки</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PLAYEROPTIONS_ALLOWACE_COMMENT">

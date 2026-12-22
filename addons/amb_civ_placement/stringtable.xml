@@ -258,10 +258,10 @@
     <English>Include Custom Civ Objectives:</English>
     <Chinese>包含自訂平民目標:</Chinese>
     <Chinesesimp>包含自定义平民目标:</Chinesesimp>
-    <Spanish>Incluir objetivos civiles personalizados:</Spanish>
-    <French>Inclure les objectifs civils personnalisés:</French>
+    <Spanish>Incluir objetivos civiles propios:</Spanish>
+    <French>Inclure objectifs civils perso.:</French>
     <Portuguese>Incluir Objetivos Civis Personalizados:</Portuguese>
-    <Russian>Включить пользовательские гражданские объекты:</Russian>
+    <Russian>Свои гражданские объекты:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_AMBCP_INCLUDE_CUSTOM_OBJECTIVES_COMMENT">
@@ -361,7 +361,7 @@
     <Spanish>Cantidad de vehículos ambientales:</Spanish>
     <French>Quantité de véhicules d'ambiance:</French>
     <Portuguese>Quantidade de veículos ambientais:</Portuguese>
-    <Russian>Количество фоновых транспортных средств:</Russian>
+    <Russian>Кол-во фонового транспорта:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_AMBCP_AMBIENT_VEHICLE_AMOUNT_COMMENT">
@@ -441,7 +441,7 @@
     <Spanish>Daño aleatorio de vehículo:</Spanish>
     <French>Dégâts aléatoires du véhicule:</French>
     <Portuguese>Dano aleatório do veículo:</Portuguese>
-    <Russian>Случайные повреждения транспорта:</Russian>
+    <Russian>Случайный урон транспорту:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_AMBCP_AMBIENT_VEHICLE_DAM_COMMENT">

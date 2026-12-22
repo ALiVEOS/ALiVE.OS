@@ -149,7 +149,7 @@
     <Spanish>Facciones (anulación manual):</Spanish>
     <French>Factions (remplacement manuel):</French>
     <Portuguese>Facções (substituição manual):</Portuguese>
-    <Russian>Фракции (ручное переопределение):</Russian>
+    <Russian>Фракции (ввод вручную):</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CQB_FACTIONS_MANUAL_COMMENT">
@@ -408,10 +408,10 @@
     <English>Patrol search chance (%):</English>
     <Chinesesimp>巡逻搜查几率 (%)</Chinesesimp>
     <Chinese>巡邏搜索機率 (%)：</Chinese>
-    <Spanish>Probabilidad de búsqueda en patrulla (%):</Spanish>
+    <Spanish>Prob. de búsqueda (%):</Spanish>
     <French>Probabilité de fouille en patrouille (%):</French>
-    <Portuguese>Probabilidade de busca em patrulha (%):</Portuguese>
-    <Russian>Вероятность обыска при патрулировании (%):</Russian>
+    <Portuguese>Prob. de busca em patrulha (%):</Portuguese>
+    <Russian>Шанс обыска патрулём (%):</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CQB_PATROLSEARCHCHANCE_COMMENT">
@@ -451,7 +451,7 @@
     <Spanish>Espera media en WP de patrulla (s):</Spanish>
     <French>Attente moy. au PdC de patrouille (s):</French>
     <Portuguese>Espera média em WP de patrulha (s):</Portuguese>
-    <Russian>Среднее ожидание на WP патруля (с):</Russian>
+    <Russian>Среднее ожидание на WP (с):</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CQB_MIDWAITTIME_COMMENT">
@@ -551,7 +551,7 @@
     <Spanish>Generación de armas estáticas (m):</Spanish>
     <French>Apparition armes statiques (m):</French>
     <Portuguese>Geração de armas estáticas (m):</Portuguese>
-    <Russian>Появление стационарного оружия (м):</Russian>
+    <Russian>Появление стац. оружия (м):</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CQB_SPAWNDISTANCESTATIC_COMMENT">
@@ -671,7 +671,7 @@
     <Spanish>Classnames de armas estáticas:</Spanish>
     <French>Classnames d'armes statiques:</French>
     <Portuguese>Classnames de armas estáticas:</Portuguese>
-    <Russian>Имена классов стационарного оружия:</Russian>
+    <Russian>Классы стац. оружия:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CQB_STATICWEAPONS_CLASSNAMES_COMMENT">

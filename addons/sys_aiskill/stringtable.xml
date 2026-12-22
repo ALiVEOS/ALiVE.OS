@@ -160,7 +160,7 @@
     <Spanish>Facciones (anulación manual):</Spanish>
     <French>Factions (remplacement manuel):</French>
     <Portuguese>Facções (substituição manual):</Portuguese>
-    <Russian>Фракции (ручное переопределение):</Russian>
+    <Russian>Фракции (ввод вручную):</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_AISKILL_FACTIONS_MANUAL_COMMENT">
@@ -520,7 +520,7 @@
     <Spanish>Compartir avistamientos:</Spanish>
     <French>Partager les repérages ennemis:</French>
     <Portuguese>Compartilhar avistamentos inimigos:</Portuguese>
-    <Russian>Делиться обнаруженным противником:</Russian>
+    <Russian>Сообщать о противнике:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_AISKILL_BEHAVIOUR_SHARE_RANGE_COMMENT">

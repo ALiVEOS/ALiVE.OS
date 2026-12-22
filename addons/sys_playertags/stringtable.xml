@@ -110,7 +110,7 @@
     <Chinese>僅在觀看時顯示玩家標籤：</Chinese>
     <French>Étiquettes seulement en vue:</French>
     <Portuguese>Etiquetas só ao olhar:</Portuguese>
-    <Russian>Метки только при взгляде на игрока:</Russian>
+    <Russian>Метки только при взгляде:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PLAYERTAGS_ONVIEW_COMMENT">
@@ -190,7 +190,7 @@
     <Chinese>僅限友軍單位：</Chinese>
     <French>Unités amies uniquement:</French>
     <Portuguese>Restringir a unidades amigas:</Portuguese>
-    <Russian>Только дружественные подразделения:</Russian>
+    <Russian>Только свои подразделения:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PLAYERTAGS_FRIENDLYUNITSONLY_COMMENT">
@@ -326,7 +326,7 @@
 <Key ID="STR_ALIVE_PLAYERTAGS_GROUPCOLOUR">
     <English>Player Tag Other Group Colour:</English>
     <Chinesesimp>玩家名牌其他组颜色:</Chinesesimp>
-    <Spanish>Color de otros grupos en las etiquetas:</Spanish>
+    <Spanish>Color de otros grupos:</Spanish>
     <Chinese>玩家標籤其他小組顏色：</Chinese>
     <French>Couleur des autres groupes:</French>
     <Portuguese>Cor de outro grupo:</Portuguese>
@@ -346,7 +346,7 @@
 <Key ID="STR_ALIVE_PLAYERTAGS_THISGROUPLEADERNAMECOLOUR">
     <English>Player Tag GL Colour:</English>
     <Chinesesimp>玩家名牌组长颜色:</Chinesesimp>
-    <Spanish>Color del jefe de grupo en las etiquetas:</Spanish>
+    <Spanish>Color del jefe de grupo:</Spanish>
     <Chinese>玩家標籤 GL 顏色：</Chinese>
     <French>Couleur GL:</French>
     <Portuguese>Cor do líder de grupo:</Portuguese>

@@ -37,10 +37,10 @@
     <English>Custom Access Items (classnames):</English>
     <Chinese>自訂存取物品（類別名稱）：</Chinese>
     <Chinesesimp>自定义访问物品 (类名):</Chinesesimp>
-    <Spanish>Artículos de acceso personalizados (nombres de clase):</Spanish>
-    <French>Objets d'accès personnalisés (noms de classe):</French>
-    <Portuguese>Itens de Acesso Personalizados (nomes de classe):</Portuguese>
-    <Russian>Дополнительные предметы доступа (классы):</Russian>
+    <Spanish>Artículos de acceso (clases):</Spanish>
+    <French>Objets d'accès (classes):</French>
+    <Portuguese>Itens de acesso (classes):</Portuguese>
+    <Russian>Предметы доступа (классы):</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_CUSTOM_ITEMS_COMMENT">
@@ -218,9 +218,9 @@
     <Chinese>選取一個或多個裝備類別。玩家只要攜帶任一勾選類別中的物品，即可呼叫戰鬥支援（例如「雷射標定器」涵蓋原版及模組供應的標定器類別）。未載入模組的類別會自動從清單中移除。預設為雷射標定器。若模組供應的物品不屬於任何已註冊類別，請使用下方的「自訂存取物品（類別名稱）」欄位直接加入其類別名稱。</Chinese>
     <Chinesesimp>选择一个或多个装备类别。玩家只要携带任一已勾选类别中的物品(例如激光指示器涵盖原版及模组自带的指示器类别),即可呼叫战斗支援。未加载模组的类别会自动从列表中移除。默认使用激光指示器。若模组自带物品不属于已注册类别,请使用下方的“自定义访问物品 (类名)”字段直接添加其类名。</Chinesesimp>
     <Spanish>Elija una o más categorías de equipo. El jugador puede solicitar Apoyo de Combate si lleva cualquier artículo de cualquier categoría marcada (p. ej. Designadores Láser cubre las clases de designadores tanto estándar como suministradas por mods). Las categorías de mods no cargados se eliminan automáticamente de la lista. Por defecto, Designadores Láser. Para artículos suministrados por mods que no pertenecen a una categoría registrada, use el campo Artículos de Acceso Personalizados (nombres de clase) más abajo para añadir sus nombres de clase directamente.</Spanish>
-    <French>Choisissez une ou plusieurs catégories d'équipement. Le joueur peut appeler le Soutien de combat s'il porte un objet de n'importe quelle catégorie cochée (ex. Désignateurs laser couvre les classes de désignateurs vanilla et fournies par des mods). Les catégories des mods non chargés disparaissent automatiquement de la liste. Par défaut Désignateurs laser. Pour les objets fournis par un mod qui n'appartiennent à aucune catégorie enregistrée, utilisez le champ Objets d'accès personnalisés (noms de classe) ci-dessous pour ajouter directement leurs noms de classe.</French>
-    <Portuguese>Escolha uma ou mais categorias de equipamento. O jogador pode acionar o Suporte de Combate se estiver portando qualquer item de qualquer categoria marcada (ex.: Designadores a Laser cobre classes de designadores vanilla e fornecidas por mods). Categorias de mods não carregados são removidas automaticamente da lista. Padrão: Designadores a Laser. Para itens fornecidos por mods que não pertencem a uma categoria registrada, use o campo Itens de Acesso Personalizados (nomes de classe) abaixo para adicioná-los diretamente.</Portuguese>
-    <Russian>Выберите одну или несколько категорий снаряжения. Игрок может вызвать боевую поддержку, если несёт при себе любой предмет из любой отмеченной категории (например, "Лазерные целеуказатели" охватывает как штатные, так и модовые классы целеуказателей). Категории из незагруженных модов автоматически исчезают из списка. По умолчанию — лазерные целеуказатели. Для предметов из модов, не подходящих ни под одну зарегистрированную категорию, используйте поле "Дополнительные предметы доступа (классы)" ниже, чтобы добавить их классы напрямую.</Russian>
+    <French>Choisissez une ou plusieurs catégories d'équipement. Le joueur peut appeler le Soutien de combat s'il porte un objet de n'importe quelle catégorie cochée (ex. Désignateurs laser couvre les classes de désignateurs vanilla et fournies par des mods). Les catégories des mods non chargés disparaissent automatiquement de la liste. Par défaut Désignateurs laser. Pour les objets fournis par un mod qui n'appartiennent à aucune catégorie enregistrée, utilisez le champ « Objets d'accès (classes) » ci-dessous pour ajouter directement leurs noms de classe.</French>
+    <Portuguese>Escolha uma ou mais categorias de equipamento. O jogador pode acionar o Suporte de Combate se estiver portando qualquer item de qualquer categoria marcada (ex.: Designadores a Laser cobre classes de designadores vanilla e fornecidas por mods). Categorias de mods não carregados são removidas automaticamente da lista. Padrão: Designadores a Laser. Para itens fornecidos por mods que não pertencem a uma categoria registrada, use o campo «Itens de acesso (classes)» abaixo para adicioná-los diretamente.</Portuguese>
+    <Russian>Выберите одну или несколько категорий снаряжения. Игрок может вызвать боевую поддержку, если несёт при себе любой предмет из любой отмеченной категории (например, "Лазерные целеуказатели" охватывает как штатные, так и модовые классы целеуказателей). Категории из незагруженных модов автоматически исчезают из списка. По умолчанию — лазерные целеуказатели. Для предметов из модов, не подходящих ни под одну зарегистрированную категорию, используйте поле "Предметы доступа (классы)" ниже, чтобы добавить их классы напрямую.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_ERROR1">
@@ -2758,10 +2758,10 @@
     <English>Ground Transport Respawn Limit</English>
     <Chinesesimp>地面运输重生上限</Chinesesimp>
     <Chinese>地面運輸重生上限</Chinese>
-    <Spanish>Límite de reapariciones del transporte terrestre</Spanish>
-    <French>Limite de réapparition du transport terrestre</French>
-    <Portuguese>Limite de reaparecimento do transporte terrestre</Portuguese>
-    <Russian>Лимит возрождений наземного транспорта</Russian>
+    <Spanish>Límite de reaparición terrestre</Spanish>
+    <French>Limite de réapparition (sol)</French>
+    <Portuguese>Limite de reaparição (terrestre)</Portuguese>
+    <Russian>Лимит возрождений (наземный)</Russian>
 </Key>
 <Key ID="STR_ALIVE_GROUND_LIMIT_COMMENT">
     <English>Total number of times destroyed ground transport vehicles can be replaced, shared across all ground transport assets. 0 disables replacement. Leave it blank, or enter a negative number, for no limit.</English>
@@ -3144,7 +3144,7 @@
     <Spanish>Compartir con bandos aliados:</Spanish>
     <French>Partager avec les camps amis:</French>
     <Portuguese>Compartilhar com lados amigos:</Portuguese>
-    <Russian>Делиться с дружественными сторонами:</Russian>
+    <Russian>Делиться с союзниками:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_SHAREFRIENDLY_COMMENT">
@@ -3201,10 +3201,10 @@
     <English>Ground Transport Avoids Known Enemy</English>
     <Chinesesimp>地面运输避开已知敌人</Chinesesimp>
     <Chinese>地面運輸避開已知敵人</Chinese>
-    <Spanish>Transporte terrestre evita al enemigo conocido</Spanish>
-    <French>Transport terrestre évite l'ennemi connu</French>
+    <Spanish>Terrestre evita enemigo conocido</Spanish>
+    <French>Terrestre évite l'ennemi connu</French>
     <Portuguese>Transporte terrestre evita inimigo</Portuguese>
-    <Russian>Наземный транспорт обходит известного противника</Russian>
+    <Russian>Наземный обходит врага</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_GROUNDAVOID_COMMENT">
@@ -3221,10 +3221,10 @@
     <English>Air Transport Avoids Known Enemy</English>
     <Chinesesimp>空中运输避开已知敌人</Chinesesimp>
     <Chinese>空中運輸避開已知敵人</Chinese>
-    <Spanish>Transporte aéreo evita al enemigo conocido</Spanish>
+    <Spanish>Aéreo evita enemigo conocido</Spanish>
     <French>Transport aérien évite l'ennemi connu</French>
     <Portuguese>Transporte aéreo evita inimigo</Portuguese>
-    <Russian>Воздушный транспорт обходит известного противника</Russian>
+    <Russian>Вертолёты обходят врага</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_AIRAVOID_COMMENT">
@@ -3270,7 +3270,7 @@
     <Chinese>指揮官火砲隨時待命</Chinese>
     <Spanish>Artillería del comandante a petición</Spanish>
     <French>Artillerie du commandant sur appel</French>
-    <Portuguese>Artilharia do comandante de prontidão</Portuguese>
+    <Portuguese>Artilharia do comandante</Portuguese>
     <Russian>Артиллерия командира по вызову</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->

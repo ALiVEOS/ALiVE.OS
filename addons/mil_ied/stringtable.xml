@@ -246,8 +246,8 @@
     <Chinesesimp>（可选）炸弹客类名：</Chinesesimp>
     <Spanish>(Opcional) Clases de terroristas:</Spanish>
     <French>(Optionnel) Classes de kamikazes:</French>
-    <Portuguese>(Opcional) Classes de homens-bomba:</Portuguese>
-    <Russian>(Необязательно) Классы смертников:</Russian>
+    <Portuguese>(Opc.) Classes de homens-bomba:</Portuguese>
+    <Russian>(Необяз.) Классы смертников:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_BOMBER_TYPE_COMMENT">
@@ -265,9 +265,9 @@
     <Chinese>（可選）炸彈客背心類別：</Chinese>
     <Chinesesimp>（可选）炸弹客背心类名：</Chinesesimp>
     <Spanish>(Opcional) Clase de chaleco suicida:</Spanish>
-    <French>(Optionnel) Classe de gilet de kamikaze:</French>
-    <Portuguese>(Opcional) Classe de colete de homem-bomba:</Portuguese>
-    <Russian>(Необязательно) Класс пояса смертника:</Russian>
+    <French>(Opt.) Classe de gilet explosif:</French>
+    <Portuguese>(Opc.) Classe de colete-bomba:</Portuguese>
+    <Russian>(Необяз.) Класс пояса:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_BOMBER_VEST_COMMENT">
@@ -284,7 +284,7 @@
     <English>Insurgents Send Bombers</English>
     <Chinesesimp>叛乱分子派出炸弹客</Chinesesimp>
     <Chinese>叛軍派出炸彈客</Chinese>
-    <Spanish>Los insurgentes envían terroristas suicidas</Spanish>
+    <Spanish>Insurgentes envían suicidas</Spanish>
     <French>Les insurgés envoient des kamikazes</French>
     <Portuguese>Insurgentes enviam homens-bomba</Portuguese>
     <Russian>Повстанцы посылают смертников</Russian>
@@ -304,16 +304,16 @@
     <English>Bomber Wait (minutes):</English>
     <Chinese>自殺炸彈客間隔（分鐘）：</Chinese>
     <Chinesesimp>自杀炸弹客间隔（分钟）：</Chinesesimp>
-    <Spanish>Espera entre terroristas suicidas (minutos):</Spanish>
+    <Spanish>Espera entre suicidas (minutos):</Spanish>
     <French>Délai entre kamikazes (minutes):</French>
-    <Portuguese>Espera entre homens-bomba (minutos):</Portuguese>
-    <Russian>Пауза между смертниками (минуты):</Russian>
+    <Portuguese>Espera de homens-bomba (min):</Portuguese>
+    <Russian>Пауза смертников (мин):</Russian>
 </Key>
 <Key ID="STR_ALIVE_IED_BOMBER_DISPATCH_WAIT_COMMENT">
     <English>Once Insurgents Send Bombers has sent a bomber at a player, how many minutes before another can be sent at them. Default 10.</English>
     <Chinese>「叛軍派出自殺炸彈客」向某名玩家派出一名自殺炸彈客後，要等多少分鐘才能再向他派出下一名。預設為 10。</Chinese>
     <Chinesesimp>“叛军派出自杀炸弹客”向某名玩家派出一名自杀炸弹客后，要等多少分钟才能再向他派出下一名。默认为 10。</Chinesesimp>
-    <Spanish>Cuando Los insurgentes envían terroristas suicidas ha enviado uno contra un jugador, cuántos minutos pasan antes de poder enviarle otro. Por defecto 10.</Spanish>
+    <Spanish>Cuando «Insurgentes envían suicidas» ha enviado uno contra un jugador, cuántos minutos pasan antes de poder enviarle otro. Por defecto 10.</Spanish>
     <French>Une fois qu'un kamikaze a été envoyé contre un joueur par Les insurgés envoient des kamikazes, combien de minutes avant qu'un autre puisse l'être. Par défaut 10.</French>
     <Portuguese>Depois que Insurgentes enviam homens-bomba enviou um contra um jogador, quantos minutos até outro poder ser enviado contra ele. Padrão 10.</Portuguese>
     <Russian>Сколько минут после отправки смертника к игроку («Повстанцы посылают смертников») должно пройти, прежде чем к нему можно отправить следующего. По умолчанию 10.</Russian>
@@ -343,9 +343,9 @@
     <English>Bomber Wait Shared Within (m):</English>
     <Chinese>共用間隔範圍（公尺）：</Chinese>
     <Chinesesimp>共用间隔范围（米）：</Chinesesimp>
-    <Spanish>Espera compartida en un radio de (m):</Spanish>
+    <Spanish>Espera compartida: radio (m):</Spanish>
     <French>Délai partagé dans un rayon de (m):</French>
-    <Portuguese>Espera compartilhada num raio de (m):</Portuguese>
+    <Portuguese>Espera compartilhada: raio (m):</Portuguese>
     <Russian>Общая пауза в радиусе (м):</Russian>
 </Key>
 <Key ID="STR_ALIVE_IED_BOMBER_DISPATCH_SHARE_COMMENT">
@@ -401,9 +401,9 @@
     <English>Drones Need A UAV Operator</English>
     <Chinese>無人機需要無人機操作員</Chinese>
     <Chinesesimp>无人机需要无人机操作员</Chinesesimp>
-    <Spanish>Los drones necesitan un operador de UAV</Spanish>
-    <French>Les drones nécessitent un opérateur de drone</French>
-    <Portuguese>Drones precisam de um operador de VANT</Portuguese>
+    <Spanish>Drones necesitan operador</Spanish>
+    <French>Drones: opérateur nécessaire</French>
+    <Portuguese>Drones precisam de operador</Portuguese>
     <Russian>Дронам нужен оператор БПЛА</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
@@ -501,7 +501,7 @@
     <English>Drone Launch Range (m):</English>
     <Chinesesimp>无人机发射距离 (米):</Chinesesimp>
     <Chinese>無人機發射距離（公尺）：</Chinese>
-    <Spanish>Alcance de lanzamiento de drones (m):</Spanish>
+    <Spanish>Alcance de drones (m):</Spanish>
     <French>Portée de lancement des drones (m):</French>
     <Portuguese>Alcance de lançamento (m):</Portuguese>
     <Russian>Дальность запуска дронов (м):</Russian>
@@ -531,7 +531,7 @@
     <English>How long a drone can fly. When it runs out the drone comes down, and Chance To Explode When Downed decides whether it goes off. Blank or under 1 keeps the default. Default 10.</English>
     <Chinesesimp>无人机最长能飞多久。时间耗尽后无人机会落地，是否爆炸由“被击落时爆炸几率”决定。留空或小于 1 则保持默认值。默认 10。</Chinesesimp>
     <Chinese>無人機可飛行的時間。時間用盡時無人機墜下，由「擊落時爆炸機率」決定是否引爆。空白或小於 1 保留預設值。預設 10。</Chinese>
-    <Spanish>Cuánto tiempo puede volar un dron. Cuando se agota, el dron cae, y Probabilidad de explotar al ser derribado decide si estalla. En blanco o menos de 1 mantiene el valor por defecto. Por defecto, 10.</Spanish>
+    <Spanish>Cuánto tiempo puede volar un dron. Cuando se agota, el dron cae, y «Prob. de explotar al caer» decide si estalla. En blanco o menos de 1 mantiene el valor por defecto. Por defecto, 10.</Spanish>
     <French>Durée de vol possible d'un drone. Quand elle est écoulée, le drone tombe, et Chance d'explosion si abattu décide s'il explose. Vide ou inférieur à 1 conserve la valeur par défaut. Par défaut 10.</French>
     <Portuguese>Quanto tempo um drone consegue voar. Quando acaba, o drone cai, e Chance de explodir ao ser abatido decide se ele detona. Em branco ou menos de 1 mantém o padrão. Padrão 10.</Portuguese>
     <Russian>Сколько дрон может летать. Когда время выходит, дрон снижается, а «Шанс взрыва при сбитии» решает, взорвётся ли он. Пустое поле или меньше 1 оставляет значение по умолчанию. По умолчанию 10.</Russian>
@@ -719,10 +719,10 @@
     <English>Drones Also Hit Abandoned Vehicles</English>
     <Chinese>無人機也攻擊被棄置的載具</Chinese>
     <Chinesesimp>无人机也攻击被弃置的载具</Chinesesimp>
-    <Spanish>Los drones también atacan vehículos abandonados</Spanish>
-    <French>Les drones frappent aussi les véhicules abandonnés</French>
-    <Portuguese>Os drones também atacam veículos abandonados</Portuguese>
-    <Russian>Дроны также атакуют брошенную технику</Russian>
+    <Spanish>Drones atacan abandonados</Spanish>
+    <French>Drones: véhicules abandonnés</French>
+    <Portuguese>Drones: veículos abandonados</Portuguese>
+    <Russian>Дроны бьют брошенную технику</Russian>
 </Key>
 <Key ID="STR_ALIVE_IED_DRONE_ABANDONED_COMMENT">
     <English>Medium and Large drones only. A searching drone also goes after an abandoned vehicle of a hostile side it can see within 300 m: empty and knocked out (can't move, engine or tracks destroyed, or left standing by ACE) but not destroyed, so it could still be repaired. Its side is the side the vehicle belongs to.</English>
@@ -738,7 +738,7 @@
     <Chinese>無人機也攻擊船隻</Chinese>
     <Chinesesimp>无人机也攻击船只</Chinesesimp>
     <Spanish>Los drones también atacan barcos</Spanish>
-    <French>Les drones attaquent aussi les bateaux</French>
+    <French>Les drones visent les bateaux</French>
     <Portuguese>Os drones também atacam barcos</Portuguese>
     <Russian>Дроны атакуют и лодки</Russian>
 </Key>
@@ -756,10 +756,10 @@
     <English>Small: a grenade, enough for a man but not a vehicle; these drones go after men only. Medium: a rocket warhead that destroys most vehicles. Large: an anti-tank warhead that destroys tanks. Medium and Large drones also go after crewed vehicles of a hostile side, AI crews included; empty ones only with Drones Also Hit Abandoned Vehicles.</English>
     <Chinesesimp>小：一枚手榴弹，足以对付人员但对付不了载具；这种无人机只攻击人员。中等：火箭弹战斗部，可摧毁大多数载具。大型：反坦克战斗部，可摧毁坦克。中等和大型无人机也会攻击敌对阵营有乘员的载具，包括 AI 乘员；空载具只有在开启“无人机也攻击被弃置的载具”时才会攻击。</Chinesesimp>
     <Chinese>小型：一枚手榴彈，足以對付人員但對付不了載具；這類無人機只追擊人員。中型：可摧毀多數載具的火箭彈頭。大型：可摧毀戰車的反戰車彈頭。中型和大型無人機也會追擊敵對陣營有乘員的載具（包括 AI 乘員）；空車僅在開啟「無人機也攻擊被棄置的載具」時。</Chinese>
-    <Spanish>Pequeña: una granada, suficiente para un hombre pero no para un vehículo; estos drones solo van a por personas. Media: una cabeza de guerra de cohete que destruye la mayoría de vehículos. Grande: una cabeza de guerra antitanque que destruye tanques. Los drones con cabeza Media o Grande también van a por vehículos tripulados de un bando hostil, tripulaciones de IA incluidas; los vacíos solo con Los drones también atacan vehículos abandonados.</Spanish>
-    <French>Petite: une grenade, suffisante contre un homme mais pas un véhicule; ces drones ne visent que les hommes. Moyen: une charge de roquette qui détruit la plupart des véhicules. Grande: une charge antichar qui détruit les chars. Les drones à charge Moyen ou Grande visent aussi les véhicules occupés d'un camp hostile, équipages IA compris; les véhicules vides seulement avec Les drones frappent aussi les véhicules abandonnés.</French>
-    <Portuguese>Pequena: uma granada, suficiente para um homem, mas não para um veículo; esses drones só vão atrás de homens. Média: uma ogiva de foguete que destrói a maioria dos veículos. Grande: uma ogiva antitanque que destrói tanques. Drones Média e Grande também vão atrás de veículos tripulados de um lado hostil, inclusive com tripulação da IA; vazios, só com Os drones também atacam veículos abandonados.</Portuguese>
-    <Russian>Малая: граната, достаточно для человека, но не для техники; такие дроны охотятся только на людей. Средний: ракетная боевая часть, уничтожающая большинство машин. Большая: противотанковая боевая часть, уничтожающая танки. Дроны с боевой частью «Средний» и «Большая» также атакуют технику враждебной стороны с экипажем, включая экипажи ИИ; пустую технику только с настройкой «Дроны также атакуют брошенную технику».</Russian>
+    <Spanish>Pequeña: una granada, suficiente para un hombre pero no para un vehículo; estos drones solo van a por personas. Media: una cabeza de guerra de cohete que destruye la mayoría de vehículos. Grande: una cabeza de guerra antitanque que destruye tanques. Los drones con cabeza Media o Grande también van a por vehículos tripulados de un bando hostil, tripulaciones de IA incluidas; los vacíos solo con «Drones atacan abandonados».</Spanish>
+    <French>Petite: une grenade, suffisante contre un homme mais pas un véhicule; ces drones ne visent que les hommes. Moyen: une charge de roquette qui détruit la plupart des véhicules. Grande: une charge antichar qui détruit les chars. Les drones à charge Moyen ou Grande visent aussi les véhicules occupés d'un camp hostile, équipages IA compris; les véhicules vides seulement avec « Drones: véhicules abandonnés ».</French>
+    <Portuguese>Pequena: uma granada, suficiente para um homem, mas não para um veículo; esses drones só vão atrás de homens. Média: uma ogiva de foguete que destrói a maioria dos veículos. Grande: uma ogiva antitanque que destrói tanques. Drones Média e Grande também vão atrás de veículos tripulados de um lado hostil, inclusive com tripulação da IA; vazios, só com «Drones: veículos abandonados».</Portuguese>
+    <Russian>Малая: граната, достаточно для человека, но не для техники; такие дроны охотятся только на людей. Средний: ракетная боевая часть, уничтожающая большинство машин. Большая: противотанковая боевая часть, уничтожающая танки. Дроны с боевой частью «Средний» и «Большая» также атакуют технику враждебной стороны с экипажем, включая экипажи ИИ; пустую технику только с настройкой «Дроны бьют брошенную технику».</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_DRONE_JAMMED">
@@ -769,7 +769,7 @@
     <Spanish>Los inhibidores frenan drones:</Spanish>
     <French>Les brouilleurs arrêtent les drones:</French>
     <Portuguese>Bloqueadores param drones:</Portuguese>
-    <Russian>Подавители останавливают дроны:</Russian>
+    <Russian>Подавители глушат дроны:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_DRONE_JAMMED_COMMENT">
@@ -786,7 +786,7 @@
     <English>Chance To Explode When Downed:</English>
     <Chinesesimp>被击落时爆炸几率:</Chinesesimp>
     <Chinese>擊落時爆炸機率：</Chinese>
-    <Spanish>Probabilidad de explotar al ser derribado:</Spanish>
+    <Spanish>Prob. de explotar al caer:</Spanish>
     <French>Chance d'explosion si abattu:</French>
     <Portuguese>Chance de explodir ao ser abatido:</Portuguese>
     <Russian>Шанс взрыва при сбитии:</Russian>
@@ -894,10 +894,10 @@
     <English>Car Bombs Show Their Load:</English>
     <Chinese>車載炸彈露出裝載物：</Chinese>
     <Chinesesimp>车载炸弹露出装载物：</Chinesesimp>
-    <Spanish>Los coches bomba muestran su carga:</Spanish>
-    <French>Les voitures piégées montrent leur chargement:</French>
+    <Spanish>Coches bomba muestran carga:</Spanish>
+    <French>Charge visible: voitures piégées:</French>
     <Portuguese>Carros-bomba mostram a carga:</Portuguese>
-    <Russian>Заминированные машины видны по грузу:</Russian>
+    <Russian>Груз машин-бомб заметен:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_VB_TELL_LOAD_COMMENT">
@@ -914,10 +914,10 @@
     <English>Car Bombs Sit Low at the Back:</English>
     <Chinese>車載炸彈車尾下沉：</Chinese>
     <Chinesesimp>车载炸弹车尾下沉：</Chinesesimp>
-    <Spanish>Los coches bomba van hundidos atrás:</Spanish>
-    <French>Les voitures piégées sont basses à l'arrière:</French>
+    <Spanish>Coches bomba van hundidos:</Spanish>
+    <French>Voitures piégées affaissées:</French>
     <Portuguese>Carros-bomba ficam baixos atrás:</Portuguese>
-    <Russian>Заминированные машины проседают сзади:</Russian>
+    <Russian>Машины-бомбы проседают:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_VB_TELL_LOW_COMMENT">
@@ -937,7 +937,7 @@
     <Spanish>Los coches bomba pitan de cerca:</Spanish>
     <French>Les voitures piégées bipent de près:</French>
     <Portuguese>Carros-bomba apitam de perto:</Portuguese>
-    <Russian>Заминированные машины пищат вблизи:</Russian>
+    <Russian>Машины-бомбы пищат вблизи:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_VB_TELL_BEEP_COMMENT">
@@ -955,9 +955,9 @@
     <Chinese>探測器可發現車載炸彈：</Chinese>
     <Chinesesimp>探测器可发现车载炸弹：</Chinesesimp>
     <Spanish>El detector encuentra coches bomba:</Spanish>
-    <French>Le détecteur trouve les voitures piégées:</French>
+    <French>Détecteur: voitures piégées:</French>
     <Portuguese>Detector encontra carros-bomba:</Portuguese>
-    <Russian>Детектор находит заминированные машины:</Russian>
+    <Russian>Детектор видит машины-бомбы:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_VB_TELL_DETECTOR_COMMENT">
@@ -974,10 +974,10 @@
     <English>Driven Car Bombs Give Themselves Away:</English>
     <Chinese>駕駛中的車載炸彈露出破綻：</Chinese>
     <Chinesesimp>驾驶中的车载炸弹露出破绽：</Chinesesimp>
-    <Spanish>Los coches bomba conducidos se delatan:</Spanish>
-    <French>Les voitures piégées conduites se trahissent:</French>
-    <Portuguese>Carros-bomba dirigidos se denunciam:</Portuguese>
-    <Russian>Едущие заминированные машины выдают себя:</Russian>
+    <Spanish>Coches bomba se delatan:</Spanish>
+    <French>Voitures piégées repérables:</French>
+    <Portuguese>Carros-bomba se denunciam:</Portuguese>
+    <Russian>Машины-бомбы выдают себя:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_VB_TELL_DRIVER_COMMENT">
@@ -994,10 +994,10 @@
     <English>Car Bomb Start Distance (m):</English>
     <Chinese>車載炸彈起始距離（公尺）：</Chinese>
     <Chinesesimp>车载炸弹起始距离（米）：</Chinesesimp>
-    <Spanish>Distancia de salida del coche bomba (m):</Spanish>
-    <French>Distance de départ de la voiture piégée (m):</French>
-    <Portuguese>Distância de partida do carro-bomba (m):</Portuguese>
-    <Russian>Дистанция появления заминированной машины (м):</Russian>
+    <Spanish>Distancia del coche bomba (m):</Spanish>
+    <French>Distance voiture piégée (m):</French>
+    <Portuguese>Distância do carro-bomba (m):</Portuguese>
+    <Russian>Дистанция машины-бомбы (м):</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_VB_MIN_DISTANCE_COMMENT">
@@ -1033,9 +1033,9 @@
     <Chinesesimp>引爆手几率 (%)</Chinesesimp>
     <Chinese>引爆者機率（%）</Chinese>
     <Spanish>Probabilidad de hombre activador (%)</Spanish>
-    <French>Probabilité de guetteur déclencheur (%)</French>
+    <French>Prob. de déclencheur (%)</French>
     <Portuguese>Chance de acionador (%)</Portuguese>
-    <Russian>Шанс подрывника-наблюдателя (%)</Russian>
+    <Russian>Шанс подрывника (%)</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_DICKER_CHANCE_COMMENT">
@@ -1092,10 +1092,10 @@
     <English>(Optional) Trigger Man Classes</English>
     <Chinesesimp>（可选）引爆手类名</Chinesesimp>
     <Chinese>（選填）引爆者類別</Chinese>
-    <Spanish>(Opcional) Clases de hombre activador</Spanish>
+    <Spanish>(Opc.) Clases de activador</Spanish>
     <French>(Facultatif) Classes du déclencheur</French>
     <Portuguese>(Opcional) Classes de acionador</Portuguese>
-    <Russian>(Необязательно) Классы подрывников</Russian>
+    <Russian>(Необяз.) Классы подрывников</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_DICKER_TYPE_COMMENT">
@@ -1175,7 +1175,7 @@
     <Spanish>Radio del inhibidor portátil (m)</Spanish>
     <French>Rayon du brouilleur porté (m)</French>
     <Portuguese>Raio do bloqueador portátil (m)</Portuguese>
-    <Russian>Радиус переносного подавителя (м)</Russian>
+    <Russian>Радиус носимого подавителя (м)</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_JAMMER_CARRIED_RADIUS_COMMENT">
@@ -1195,7 +1195,7 @@
     <Spanish>Rearmar zonas despejadas</Spanish>
     <French>Réarmer les zones nettoyées</French>
     <Portuguese>Rearmar áreas limpas</Portuguese>
-    <Russian>Повторно минировать зачищенные зоны</Russian>
+    <Russian>Снова минировать зоны</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_REARM_CLEARED_COMMENT">
@@ -1212,9 +1212,9 @@
     <English>Ambush Chance After a Blast (%)</English>
     <Chinesesimp>爆炸后伏击几率 (%)</Chinesesimp>
     <Chinese>爆炸後伏擊機率（%）</Chinese>
-    <Spanish>Probabilidad de emboscada tras explosión (%)</Spanish>
-    <French>Probabilité d'embuscade après une explosion (%)</French>
-    <Portuguese>Chance de emboscada após explosão (%)</Portuguese>
+    <Spanish>Prob. de emboscada tras IED (%)</Spanish>
+    <French>Prob. d'embuscade après IED (%)</French>
+    <Portuguese>Chance de emboscada pós-IED (%)</Portuguese>
     <Russian>Шанс засады после взрыва (%)</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
@@ -1345,7 +1345,7 @@
     <Chinese>觸發衰減率：</Chinese>
     <Chinesesimp>触发衰减率：</Chinesesimp>
     <Spanish>Tasa de decaimiento de activación:</Spanish>
-    <French>Taux de décroissance du déclenchement:</French>
+    <French>Taux de baisse déclenchement:</French>
     <Portuguese>Taxa de decaimento do acionamento:</Portuguese>
     <Russian>Скорость затухания срабатывания:</Russian>
 </Key>
@@ -1366,7 +1366,7 @@
     <Spanish>Tiempo base de desactivación (s):</Spanish>
     <French>Temps de désamorçage de base (s):</French>
     <Portuguese>Tempo base de desarme (s):</Portuguese>
-    <Russian>Базовое время обезвреживания (s):</Russian>
+    <Russian>Время обезвреживания (с):</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_ENGINEER_DISARM_BASETIME_COMMENT">
@@ -1413,7 +1413,7 @@
     <Chinese>路邊 IED - 額外類別：</Chinese>
     <Chinesesimp>路边 IED - 额外类名：</Chinesesimp>
     <Spanish>IED de carretera - Clases adicionales:</Spanish>
-    <French>IED routier - Classes supplémentaires:</French>
+    <French>IED routier - Classes suppl.:</French>
     <Portuguese>IED de estrada - Classes adicionais:</Portuguese>
     <Russian>Придорожный СВУ - доп. классы:</Russian>
 </Key>
@@ -1431,10 +1431,10 @@
     <English>Road IED - Auto-detect Source:</English>
     <Chinese>路邊 IED - 自動偵測來源：</Chinese>
     <Chinesesimp>路边 IED - 自动检测来源：</Chinesesimp>
-    <Spanish>IED de carretera - Fuente autodetect.:</Spanish>
+    <Spanish>IED de carretera - Fuente auto:</Spanish>
     <French>IED routier - Source auto-détectée:</French>
     <Portuguese>IED de estrada - Fonte autodetect.:</Portuguese>
-    <Russian>Придорожный СВУ - источник авто:</Russian>
+    <Russian>Дорожный СВУ - источник:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_ROADIED_AUTODETECT_COMMENT">

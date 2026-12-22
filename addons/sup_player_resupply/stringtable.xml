@@ -57,20 +57,20 @@
     <English>Pick one or more equipment categories. The player can access the resupply tablet if they carry any item from any ticked category (e.g. Laser Designators covers vanilla and mod-supplied designator classes). Categories from unloaded mods drop off the list automatically. Defaults to Laser Designators. With a C2ISTAR module in the mission, players open resupply from the C2ISTAR tablet instead. For mod-supplied items that don't belong to a registered category, use the Custom Trigger Items (classnames) field below to add their classnames directly.</English>
     <Chinese>挑選一或多個裝備分類。玩家攜帶任一勾選分類中的任何物品即可使用補給平板（例如雷射指示器涵蓋原版和模組提供的指示器類別）。未載入模組的分類會自動從清單中移除。預設為雷射指示器。任務中有 C2ISTAR 模組時，玩家改從 C2ISTAR 平板開啟補給。模組提供但不屬於任何已登錄分類的物品，請用下方的「自訂觸發物品（類別名稱）」欄位直接加入類別名稱。</Chinese>
     <Chinesesimp>选择一个或多个装备类别。玩家携带任一勾选类别中的任意物品即可访问补给平板（例如“激光指示器”涵盖原版和模组提供的指示器类名）。未加载模组的类别会自动从列表中消失。默认为激光指示器。任务中有 C2ISTAR 模块时，玩家改从 C2ISTAR 平板打开补给。对于不属于已注册类别的模组物品，请用下面的“自定义触发物品 (类名)”栏直接添加其类名。</Chinesesimp>
-    <Spanish>Elige una o más categorías de equipo. El jugador puede acceder a la tableta de reabastecimiento si lleva cualquier artículo de cualquier categoría marcada (p. ej., Designadores láser incluye las clases de designador vanilla y de mods). Las categorías de mods no cargados desaparecen solas de la lista. Por defecto, Designadores láser. Con un módulo C2ISTAR en la misión, los jugadores abren el reabastecimiento desde la tableta C2ISTAR. Para artículos de mods que no pertenezcan a una categoría registrada, usa abajo el campo Artículos activadores personalizados (nombres de clase) para añadir sus nombres de clase directamente.</Spanish>
-    <French>Choisissez une ou plusieurs catégories d'équipement. Le joueur peut accéder à la tablette de ravitaillement s'il porte un objet d'une catégorie cochée (par exemple, Désignateurs laser couvre les classes de désignateurs du jeu de base et des mods). Les catégories des mods non chargés disparaissent automatiquement de la liste. Désignateurs laser par défaut. Avec un module C2ISTAR dans la mission, les joueurs ouvrent plutôt le ravitaillement depuis la tablette C2ISTAR. Pour les objets de mods qui n'appartiennent à aucune catégorie enregistrée, utilisez le champ Objets déclencheurs personnalisés (noms de classe) ci-dessous pour ajouter directement leurs noms de classe.</French>
-    <Portuguese>Escolha uma ou mais categorias de equipamento. O jogador pode acessar o tablet de reabastecimento se levar qualquer item de qualquer categoria marcada (ex.: Designadores a laser cobre as classes de designador do jogo base e de mods). Categorias de mods não carregados saem da lista automaticamente. O padrão é Designadores a laser. Com um módulo C2ISTAR na missão, os jogadores abrem o reabastecimento pelo tablet do C2ISTAR. Para itens de mods que não pertencem a uma categoria registrada, use o campo Itens de Ativação Personalizados (nomes de classe) abaixo para adicionar os nomes de classe diretamente.</Portuguese>
-    <Russian>Выберите одну или несколько категорий снаряжения. Игрок получает доступ к планшету снабжения, если носит любой предмет из отмеченной категории (например, «Лазерные целеуказатели» охватывают классы целеуказателей из игры и модов). Категории из незагруженных модов сами исчезают из списка. По умолчанию - лазерные целеуказатели. Если в миссии есть модуль C2ISTAR, снабжение открывается с планшета C2ISTAR. Для предметов из модов вне зарегистрированных категорий добавьте имена классов в поле «Пользовательские предметы-триггеры (класснеймы)» ниже.</Russian>
+    <Spanish>Elige una o más categorías de equipo. El jugador puede acceder a la tableta de reabastecimiento si lleva cualquier artículo de cualquier categoría marcada (p. ej., Designadores láser incluye las clases de designador vanilla y de mods). Las categorías de mods no cargados desaparecen solas de la lista. Por defecto, Designadores láser. Con un módulo C2ISTAR en la misión, los jugadores abren el reabastecimiento desde la tableta C2ISTAR. Para artículos de mods que no pertenezcan a una categoría registrada, usa abajo el campo «Artículos activadores (clases)» para añadir sus nombres de clase directamente.</Spanish>
+    <French>Choisissez une ou plusieurs catégories d'équipement. Le joueur peut accéder à la tablette de ravitaillement s'il porte un objet d'une catégorie cochée (par exemple, Désignateurs laser couvre les classes de désignateurs du jeu de base et des mods). Les catégories des mods non chargés disparaissent automatiquement de la liste. Désignateurs laser par défaut. Avec un module C2ISTAR dans la mission, les joueurs ouvrent plutôt le ravitaillement depuis la tablette C2ISTAR. Pour les objets de mods qui n'appartiennent à aucune catégorie enregistrée, utilisez le champ « Objets déclencheurs (classes) » ci-dessous pour ajouter directement leurs noms de classe.</French>
+    <Portuguese>Escolha uma ou mais categorias de equipamento. O jogador pode acessar o tablet de reabastecimento se levar qualquer item de qualquer categoria marcada (ex.: Designadores a laser cobre as classes de designador do jogo base e de mods). Categorias de mods não carregados saem da lista automaticamente. O padrão é Designadores a laser. Com um módulo C2ISTAR na missão, os jogadores abrem o reabastecimento pelo tablet do C2ISTAR. Para itens de mods que não pertencem a uma categoria registrada, use o campo «Itens de ativação (classes)» abaixo para adicionar os nomes de classe diretamente.</Portuguese>
+    <Russian>Выберите одну или несколько категорий снаряжения. Игрок получает доступ к планшету снабжения, если носит любой предмет из отмеченной категории (например, «Лазерные целеуказатели» охватывают классы целеуказателей из игры и модов). Категории из незагруженных модов сами исчезают из списка. По умолчанию - лазерные целеуказатели. Если в миссии есть модуль C2ISTAR, снабжение открывается с планшета C2ISTAR. Для предметов из модов вне зарегистрированных категорий добавьте имена классов в поле «Предметы-триггеры (классы)» ниже.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PR_CUSTOM_ITEMS">
     <English>Custom Trigger Items (classnames):</English>
     <Chinese>自訂觸發物品（類別名稱）:</Chinese>
     <Chinesesimp>自定义触发物品 (类名):</Chinesesimp>
-    <Spanish>Artículos activadores personalizados (nombres de clase):</Spanish>
-    <French>Objets déclencheurs personnalisés (noms de classe):</French>
-    <Portuguese>Itens de Ativação Personalizados (nomes de classe):</Portuguese>
-    <Russian>Пользовательские предметы-триггеры (класснеймы):</Russian>
+    <Spanish>Artículos activadores (clases):</Spanish>
+    <French>Objets déclencheurs (classes):</French>
+    <Portuguese>Itens de ativação (classes):</Portuguese>
+    <Russian>Предметы-триггеры (классы):</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PR_CUSTOM_ITEMS_COMMENT">
@@ -170,7 +170,7 @@
     <Spanish>Facciones (anulación manual):</Spanish>
     <French>Factions (remplacement manuel):</French>
     <Portuguese>Facções (substituição manual):</Portuguese>
-    <Russian>Фракции (ручное переопределение):</Russian>
+    <Russian>Фракции (ввод вручную):</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PR_FACTION_WHITELIST_MANUAL_COMMENT">
@@ -1316,8 +1316,8 @@
     <English>Supply Point Age (min)</English>
     <Chinesesimp>补给点存续时间 (分钟)</Chinesesimp>
     <Chinese>補給點存在時間（分鐘）</Chinese>
-    <Spanish>Antigüedad de punto de suministro (min)</Spanish>
-    <French>Ancienneté du point de ravitaillement (min)</French>
+    <Spanish>Antigüedad del punto (min)</Spanish>
+    <French>Ancienneté du point (min)</French>
     <Portuguese>Idade do ponto de suprimento (min)</Portuguese>
     <Russian>Возраст пункта снабжения (мин)</Russian>
 </Key>
@@ -1336,10 +1336,10 @@
     <English>Supply Point Hubs Offer</English>
     <Chinesesimp>补给点枢纽提供</Chinesesimp>
     <Chinese>補給點樞紐提供</Chinese>
-    <Spanish>Oferta de los centros de punto de suministro</Spanish>
-    <French>Offre des centres de points de ravitaillement</French>
+    <Spanish>Oferta de estos centros</Spanish>
+    <French>Offre de ces centres</French>
     <Portuguese>Oferta dos centros de suprimento</Portuguese>
-    <Russian>Что предлагают узлы пунктов снабжения</Russian>
+    <Russian>Что предлагают эти узлы</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_BUILD_OFFER_COMMENT">
@@ -1376,10 +1376,10 @@
     <English>MCS Containers At Built Hubs</English>
     <Chinesesimp>建造枢纽处的 MCS 集装箱</Chinesesimp>
     <Chinese>已建樞紐的 MCS 貨櫃</Chinese>
-    <Spanish>Contenedores MCS en centros construidos</Spanish>
-    <French>Conteneurs MCS aux centres construits</French>
-    <Portuguese>Contêineres MCS em centros construídos</Portuguese>
-    <Russian>Контейнеры MCS на построенных узлах</Russian>
+    <Spanish>Contenedores MCS en centros</Spanish>
+    <French>Conteneurs MCS aux centres</French>
+    <Portuguese>Contêineres MCS em centros</Portuguese>
+    <Russian>Контейнеры MCS на узлах</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_BUILD_MCS_COMMENT">
@@ -1397,7 +1397,7 @@
     <Chinesesimp>最多建造枢纽数</Chinesesimp>
     <Chinese>建造樞紐上限</Chinese>
     <Spanish>Máximo de centros construidos</Spanish>
-    <French>Nombre maximum de centres construits</French>
+    <French>Nombre max. de centres</French>
     <Portuguese>Máx. de centros construídos</Portuguese>
     <Russian>Макс. построенных узлов</Russian>
 </Key>

@@ -218,10 +218,10 @@
     <English>Artillery Section Size (guns):</English>
     <Chinese>砲兵編組規模（火砲數）:</Chinese>
     <Chinesesimp>炮兵编组规模（火炮数）:</Chinesesimp>
-    <Spanish>Tamaño de la sección de artillería (piezas):</Spanish>
-    <French>Taille de la section d'artillerie (pièces):</French>
-    <Portuguese>Tamanho da seção de artilharia (peças):</Portuguese>
-    <Russian>Размер артиллерийской секции (орудий):</Russian>
+    <Spanish>Sección de artillería (piezas):</Spanish>
+    <French>Section d'artillerie (pièces):</French>
+    <Portuguese>Seção de artilharia (peças):</Portuguese>
+    <Russian>Орудий в секции:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CMP_CUSTOM_ARTILLERY_SECTION_SIZE_COMMENT">
@@ -468,7 +468,7 @@
     <English>Auto Field HQ if empty:</English>
     <Chinese>若為空則自動生成野戰指揮部:</Chinese>
     <Chinesesimp>为空时自动生成野战指挥部:</Chinesesimp>
-    <Spanish>Auto Puesto de Mando de Campaña si está vacío:</Spanish>
+    <Spanish>HQ de campaña si está vacío:</Spanish>
     <French>QG de campagne auto si vide:</French>
     <Portuguese>Auto QG de campo se vazio:</Portuguese>
     <Russian>Авто-полевой ШТАБ, если пусто:</Russian>

@@ -40,7 +40,7 @@
     <Spanish>Activa el flujo de marcadores de depuración GLOBAL del módulo: cada perfil registrado obtiene un marcador en el mapa visible para TODOS los jugadores de la misión, con color de bando e icono de tipo estilo OTAN. Útil para desarrollo / pruebas en un jugador. Para un equivalente solo-admin / solo-Zeus (marcadores invisibles para jugadores normales), usa el atributo "Depurar perfiles virtualizados" separado de abajo. Los dos sistemas se superponen cuando ambos están activos - desactiva este si solo quieres la vista de admin.</Spanish>
     <French>Active le flux de marqueurs de débogage GLOBAL du module: chaque profil enregistré reçoit un marqueur sur la carte visible par TOUS les joueurs de la mission, avec couleur de camp et icône de type style OTAN. Utile pour le développement / tests en solo. Pour un équivalent admin-uniquement / Zeus-uniquement (marqueurs invisibles aux joueurs normaux), utilisez l'attribut séparé "Déboguer profils virtualisés" ci-dessous. Les deux systèmes se chevauchent quand les deux sont activés - désactivez celui-ci si vous voulez seulement la vue admin.</French>
     <Portuguese>Ativa o fluxo de marcadores de depuração GLOBAL do módulo: cada perfil registrado recebe um marcador no mapa visível para TODOS os jogadores na missão, com cor do lado e ícone de tipo estilo OTAN. Útil para desenvolvimento / testes em jogador único. Para um equivalente apenas-admin / apenas-Zeus (marcadores invisíveis para jogadores normais), use o atributo "Depurar perfis virtualizados" separado abaixo. Os dois sistemas sobrepõem-se quando ambos estão ativos - desative este se quiser apenas a vista de admin.</Portuguese>
-    <Russian>Включает поток GLOBAL отладочных маркеров модуля: каждый зарегистрированный профиль получает маркер на карте, видимый ВСЕМ игрокам в миссии, с цветом стороны и значком типа в стиле НАТО. Полезно для разработки / одиночного тестирования. Для эквивалента только-админ / только-Zeus (маркеры невидимые для обычных игроков), используйте отдельный атрибут "Отладка виртуализированных профилей" ниже. Две системы перекрываются, когда обе включены - отключите этот, если хотите только админ-вид.</Russian>
+    <Russian>Включает поток GLOBAL отладочных маркеров модуля: каждый зарегистрированный профиль получает маркер на карте, видимый ВСЕМ игрокам в миссии, с цветом стороны и значком типа в стиле НАТО. Полезно для разработки / одиночного тестирования. Для эквивалента только-админ / только-Zeus (маркеры невидимые для обычных игроков), используйте отдельный атрибут "Отладка вирт. профилей" ниже. Две системы перекрываются, когда обе включены - отключите этот, если хотите только админ-вид.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_PERSISTENT">
@@ -159,7 +159,7 @@
     <Chinese>Zeus 生成虛擬小組：</Chinese>
     <French>Zeus fait apparaître les virtuels:</French>
     <Portuguese>Grupos virtuais surgem pelo Zeus:</Portuguese>
-    <Russian>Zeus спавнит виртуальные группы:</Russian>
+    <Russian>Zeus: виртуальные группы:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_ZEUSSPAWN_COMMENT">
@@ -179,7 +179,7 @@
     <Spanish>La IA endereza vehículos volcados:</Spanish>
     <French>L'IA redresse les véhicules retournés:</French>
     <Portuguese>IA endireita veículos capotados:</Portuguese>
-    <Russian>ИИ ставит перевёрнутую технику на колёса:</Russian>
+    <Russian>ИИ ставит технику на колёса:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_RIGHTOVERTURNED_COMMENT">
@@ -289,7 +289,7 @@
     <Chinese>固定翼載具半徑（公尺）：</Chinese>
     <French>Rayon véhicules avions (m):</French>
     <Portuguese>Raio de veículos p/ avião (m):</Portuguese>
-    <Russian>Радиус техники вокруг самолёта (м):</Russian>
+    <Russian>Радиус техники: самолёт (м):</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_AIR_COMBAT_PLANE_RADIUS_COMMENT">
@@ -345,11 +345,11 @@
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_AIR_COMBAT_HELI_RADIUS">
     <English>Helicopter Vehicle Radius (m):</English>
     <Chinesesimp>直升机载具半径 (米):</Chinesesimp>
-    <Spanish>Radio de vehículos para helicópteros (m):</Spanish>
+    <Spanish>Radio de vehículos: heli (m):</Spanish>
     <Chinese>直升機載具半徑（公尺）：</Chinese>
     <French>Rayon véhicules hélicos (m):</French>
     <Portuguese>Raio de veículos p/ heli (m):</Portuguese>
-    <Russian>Радиус техники вокруг вертолёта (м):</Russian>
+    <Russian>Радиус техники: вертолёт (м):</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_AIR_COMBAT_HELI_RADIUS_COMMENT">
@@ -365,7 +365,7 @@
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_SPAWN_JET_RADIUS">
     <English>Spawn Planes Radius (m):</English>
     <Chinesesimp>固定翼飞机生成半径 (米):</Chinesesimp>
-    <Spanish>Radio de aparición (jugador en avión) (m):</Spanish>
+    <Spanish>Radio de aparición: avión (m):</Spanish>
     <Chinese>飛機生成半徑（公尺）：</Chinese>
     <French>Rayon avions (m):</French>
     <Portuguese>Raio de spawn aviões (m):</Portuguese>
@@ -385,7 +385,7 @@
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_SPAWN_HELI_RADIUS">
     <English>Spawn Heli Radius (m):</English>
     <Chinesesimp>直升机生成半径 (米):</Chinesesimp>
-    <Spanish>Radio de aparición (jugador en helicóptero) (m):</Spanish>
+    <Spanish>Radio de aparición: helicóptero (m):</Spanish>
     <Chinese>直升機生成半徑（公尺）：</Chinese>
     <French>Rayon hélicos (m):</French>
     <Portuguese>Raio de spawn helis (m):</Portuguese>
@@ -409,7 +409,7 @@
     <Spanish>Radio aparición heli rápidos (m):</Spanish>
     <French>Rayon hélicos rapides (m):</French>
     <Portuguese>Raio de spawn helis rápidos (m):</Portuguese>
-    <Russian>Радиус спавна быстрых вертолётов (м):</Russian>
+    <Russian>Быстрые вертолёты: радиус (м):</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_SPAWN_HELI_FAST_RADIUS_COMMENT">
@@ -505,9 +505,9 @@
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_SPAWN_UAV_RADIUS">
     <English>Spawn UAV Radius (m):</English>
     <Chinesesimp>无人机生成半径 (米):</Chinesesimp>
-    <Spanish>Radio de aparición (jugador con UAV) (m):</Spanish>
+    <Spanish>Radio de aparición: UAV (m):</Spanish>
     <Chinese>UAV 生成半徑（公尺）：</Chinese>
-    <French>Rayon d'apparition autour d'un drone (m):</French>
+    <French>Rayon d'apparition: drone (m):</French>
     <Portuguese>Raio de spawn por UAV (m):</Portuguese>
     <Russian>Радиус появления при БПЛА (м):</Russian>
 </Key>
@@ -951,10 +951,10 @@
     <English>Pathfinding Grid Size/Resolution:</English>
     <Chinese>尋路網格大小／解析度:</Chinese>
     <Chinesesimp>寻路网格大小/分辨率:</Chinesesimp>
-    <Spanish>Tamaño/resolución de la cuadrícula de búsqueda de rutas:</Spanish>
-    <French>Taille/résolution de la grille de recherche de chemin:</French>
-    <Portuguese>Tamanho/Resolução da Malha de Navegação:</Portuguese>
-    <Russian>Размер/разрешение сетки поиска пути:</Russian>
+    <Spanish>Tamaño de cuadrícula de rutas:</Spanish>
+    <French>Taille de la grille de chemins:</French>
+    <Portuguese>Tamanho da malha de navegação:</Portuguese>
+    <Russian>Размер сетки поиска пути:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_PATHFINDING_GRID_COMMENT">
@@ -971,8 +971,8 @@
     <English>Draw Pathfinding Grid:</English>
     <Chinese>繪製尋路網格:</Chinese>
     <Chinesesimp>绘制寻路网格:</Chinesesimp>
-    <Spanish>Dibujar cuadrícula de búsqueda de rutas:</Spanish>
-    <French>Dessiner la grille de recherche de chemin:</French>
+    <Spanish>Dibujar cuadrícula de rutas:</Spanish>
+    <French>Dessiner la grille de chemins:</French>
     <Portuguese>Desenhar Malha de Navegação:</Portuguese>
     <Russian>Отображать сетку поиска пути:</Russian>
 </Key>
@@ -992,9 +992,9 @@
     <Chinese>繪製尋路路線:</Chinese>
     <Chinesesimp>绘制寻路路线:</Chinesesimp>
     <Spanish>Dibujar rutas de búsqueda de rutas:</Spanish>
-    <French>Dessiner les itinéraires de recherche de chemin:</French>
+    <French>Dessiner les itinéraires:</French>
     <Portuguese>Desenhar Rotas de Navegação:</Portuguese>
-    <Russian>Отображать маршруты поиска пути:</Russian>
+    <Russian>Показать маршруты пути:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_ROUTEMEMORY">
@@ -1171,10 +1171,10 @@
     <English>Player Occupant Grace (s):</English>
     <Chinese>玩家佔用寬限時間 (秒):</Chinese>
     <Chinesesimp>玩家乘员宽限时间 (秒):</Chinesesimp>
-    <Spanish>Periodo de gracia de ocupante jugador (s):</Spanish>
+    <Spanish>Gracia de ocupante jugador (s):</Spanish>
     <French>Délai de grâce occupant joueur (s):</French>
     <Portuguese>Tolerância de Ocupante Jogador (s):</Portuguese>
-    <Russian>Отсрочка для занятого игроком средства (с):</Russian>
+    <Russian>Отсрочка после игрока (с):</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_PLAYER_OCCUPANT_GRACE_COMMENT">
@@ -1254,7 +1254,7 @@
     <Spanish>Depurar perfiles virtualizados:</Spanish>
     <French>Déboguer profils virtualisés:</French>
     <Portuguese>Depurar perfis virtualizados:</Portuguese>
-    <Russian>Отладка виртуализированных профилей:</Russian>
+    <Russian>Отладка вирт. профилей:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_DEBUG_VIRT_COMMENT">

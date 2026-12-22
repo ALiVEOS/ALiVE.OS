@@ -1124,10 +1124,10 @@
     <English>Integrate: ALiVE artillery for LAMBS</English>
     <Chinesesimp>整合:供 LAMBS 使用的 ALiVE 炮兵</Chinesesimp>
     <Chinese>整合:供 LAMBS 使用的 ALiVE 砲兵</Chinese>
-    <Spanish>Integrar: artillería de ALiVE para LAMBS</Spanish>
+    <Spanish>Integrar: artillería para LAMBS</Spanish>
     <French>Intégrer: artillerie ALiVE pour LAMBS</French>
-    <Portuguese>Integrar: artilharia do ALiVE para o LAMBS</Portuguese>
-    <Russian>Интеграция: артиллерия ALiVE для LAMBS</Russian>
+    <Portuguese>Integrar: artilharia para LAMBS</Portuguese>
+    <Russian>Артиллерия ALiVE для LAMBS</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_LAMBS_ARTILLERY_POOL_COMMENT">
@@ -1144,10 +1144,10 @@
     <English>Integrate: camp guards use LAMBS camp</English>
     <Chinesesimp>整合:营地守卫使用 LAMBS 营地任务</Chinesesimp>
     <Chinese>整合:營地守衛使用 LAMBS 營地任務</Chinese>
-    <Spanish>Integrar: los guardias de campamento usan el campamento de LAMBS</Spanish>
-    <French>Intégrer: les gardes de camp utilisent le camp LAMBS</French>
-    <Portuguese>Integrar: os guardas do acampamento usam o acampamento do LAMBS</Portuguese>
-    <Russian>Интеграция: охрана лагеря использует лагерь LAMBS</Russian>
+    <Spanish>Integrar: campamento de LAMBS</Spanish>
+    <French>Intégrer: camp LAMBS</French>
+    <Portuguese>Integrar: acampamento do LAMBS</Portuguese>
+    <Russian>Интеграция: лагерь LAMBS</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_LAMBS_CAMP_TASK_COMMENT">
@@ -1229,7 +1229,7 @@ Sí: los guardias de los campamentos aleatorios de Colocación Militar y de la c
 <Key ID="STR_ALIVE_MARKERS_OWNMAP">
     <English>Adv Markers On Own Map Only:</English>
     <Chinesesimp>高级标记仅显示在自己的地图上:</Chinesesimp>
-    <Spanish>Marcadores avanzados solo en el mapa propio:</Spanish>
+    <Spanish>Marcadores: solo mapa propio:</Spanish>
     <Chinese>進階標記僅顯示於自己的地圖：</Chinese>
     <French>Marqueurs avancés: sa carte seule:</French>
     <Portuguese>Marc. avançados só no próprio mapa:</Portuguese>
@@ -1249,17 +1249,17 @@ Sí: los guardias de los campamentos aleatorios de Colocación Militar y de la c
 <Key ID="STR_ALIVE_MARKERS_OWNMAP_VANILLA">
     <English>Map Markers And Drawings Too:</English>
     <Chinesesimp>地图标记和绘图也一样:</Chinesesimp>
-    <Spanish>También marcadores y dibujos del mapa:</Spanish>
+    <Spanish>También marcas y dibujos:</Spanish>
     <Chinese>地圖標記與繪圖也一併：</Chinese>
     <French>Aussi les marqueurs et dessins:</French>
-    <Portuguese>Também marcadores e desenhos do mapa:</Portuguese>
+    <Portuguese>Também marcas e desenhos:</Portuguese>
     <Russian>Также маркеры и рисунки карты:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_MARKERS_OWNMAP_VANILLA_COMMENT">
     <English>Yes: the normal map markers and lines a player places show on their own map only. Teammates don't see them, in any channel. With "Yes, the Tablet shows all" above, they still show while the ALiVE Tablet is open. Works only when Adv Markers On Own Map Only is set.</English>
     <Chinesesimp>是：玩家放置的普通地图标记和线条只出现在自己的地图上，队友在任何频道都看不到。上方选择"是，平板显示全部"时，ALiVE 平板打开期间仍会显示。仅在设置了"高级标记仅显示在自己的地图上"时生效。</Chinesesimp>
-    <Spanish>Sí: los marcadores y líneas normales que pone un jugador solo aparecen en su propio mapa. Sus compañeros no los ven, en ningún canal. Con "Sí, la tableta muestra todos" arriba, se siguen viendo mientras la tableta ALiVE está abierta. Solo funciona si Marcadores avanzados solo en el mapa propio está activado.</Spanish>
+    <Spanish>Sí: los marcadores y líneas normales que pone un jugador solo aparecen en su propio mapa. Sus compañeros no los ven, en ningún canal. Con "Sí, la tableta muestra todos" arriba, se siguen viendo mientras la tableta ALiVE está abierta. Solo funciona si «Marcadores: solo mapa propio» está activado.</Spanish>
     <Chinese>是：玩家放置的一般地圖標記和線條只顯示在自己的地圖上。隊友在任何頻道都看不到。若上方設為「是，平板顯示全部」，開啟 ALiVE 平板時仍會顯示。僅在設定了「進階標記僅顯示於自己的地圖」時有效。</Chinese>
     <French>Oui: les marqueurs et lignes de carte normaux qu'un joueur place n'apparaissent que sur sa propre carte. Ses coéquipiers ne les voient sur aucun canal. Avec "Oui, la tablette montre tout" ci-dessus, ils s'affichent quand même tant que la tablette ALiVE est ouverte. Fonctionne seulement quand Marqueurs avancés: sa carte seule est activé.</French>
     <Portuguese>Sim: os marcadores e linhas normais que um jogador coloca no mapa aparecem só no próprio mapa. Os companheiros não os veem, em nenhum canal. Com "Sim, o tablet mostra tudo" acima, eles ainda aparecem enquanto o Tablet ALiVE está aberto. Só funciona quando Marc. avançados só no próprio mapa está definido.</Portuguese>
@@ -1362,7 +1362,7 @@ Sí: los guardias de los campamentos aleatorios de Colocación Militar y de la c
     <Spanish>Rendimiento desde el inicio:</Spanish>
     <Chinese>啟動時效能監控：</Chinese>
     <French>Suivi des performances au départ:</French>
-    <Portuguese>Monitorar desempenho desde o início:</Portuguese>
+    <Portuguese>Medir desempenho desde o início:</Portuguese>
     <Russian>Мониторинг с начала миссии:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
@@ -1379,7 +1379,7 @@ Sí: los guardias de los campamentos aleatorios de Colocación Militar y de la c
 <Key ID="STR_ALIVE_DISABLEADMINACTIONS">
     <English>Disable Admin Actions:</English>
     <Chinesesimp>禁用管理动作(Actions):</Chinesesimp>
-    <Spanish>Desactivar acciones de administrador:</Spanish>
+    <Spanish>Desactivar acciones de admin:</Spanish>
     <Chinese>停用管理員動作：</Chinese>
     <French>Désactiver les actions admin:</French>
     <Portuguese>Desativar ações de admin:</Portuguese>
@@ -1696,10 +1696,10 @@ Sí: los guardias de los campamentos aleatorios de Colocación Militar y de la c
     <English>Objective Objects Chance (%):</English>
     <Chinese>目標物件生成機率 (%):</Chinese>
     <Chinesesimp>目标物体几率 (%):</Chinesesimp>
-    <Spanish>Probabilidad de objetos de objetivo (%):</Spanish>
+    <Spanish>Prob. de objetos de objetivo (%):</Spanish>
     <French>Chance d'objets d'objectif (%):</French>
     <Portuguese>Chance de Objetos do Objetivo (%):</Portuguese>
-    <Russian>Шанс появления объектов задачи (%):</Russian>
+    <Russian>Шанс объектов задачи (%):</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_OBJECTIVE_OBJECTS_CHANCE_COMMENT">
@@ -2375,10 +2375,10 @@ Sí: los guardias de los campamentos aleatorios de Colocación Militar y de la c
     <English>%3Military Placement%4 has two settings for its small objectives.%1%2%3Groups at Camps and Fieldworks%4 sets how many groups at most go to one random camp or fieldwork, its garrison included. 2 is a good start. Any more go to the module's other objectives. Leave it empty and they are placed as at any other objective.%1%2%3Fieldworks%4 uses the trenches, bunkers and other fieldworks listed in the terrain's index. With %3Garrison first%4, garrisons move into them before ordinary buildings. %3Strengthen objectives%4 does that and also puts military objectives with fieldworks higher up the list. %3Own objectives%4 does both and also turns clusters of fieldworks into objectives of their own. %3Ignore%4 is the default.%1%2%3Military Placement (Custom Objective)%4 has Fieldworks too, with Ignore and Garrison first.</English>
     <Chinesesimp>%3军事部署%4有两项针对其小型目标的设置。%1%2%3营地与野战工事的小组数%4设置最多有多少个小组（含驻军）前往某个随机营地或野战工事。2 是个不错的起点。多出的小组会前往模块的其他目标。留空则和其他目标一样放置。%1%2%3野战工事%4使用地形索引中列出的战壕、掩体和其他野战工事。选择%3优先驻防%4时，驻军会先进入它们，再进入普通建筑。%3加强目标%4在此基础上还会将带有野战工事的军事目标在列表中排得更高。%3独立目标%4两者都做，还会将成片的野战工事变成独立目标。%3忽略%4为默认值。%1%2%3军事部署（自定义目标）%4也有“野战工事”设置，选项为“忽略”和“优先驻防”。</Chinesesimp>
     <Chinese>%3軍事部署%4有兩項針對小型目標的設定。%1%2%3營地與野戰工事的群組數%4設定最多幾個群組（含其駐軍）前往某個隨機營地或野戰工事。2 是個不錯的起點。多出的群組會分配到模組的其他目標。留空則與其他目標一樣放置。%1%2%3野戰工事%4使用地形索引中列出的戰壕、掩體和其他野戰工事。選%3優先駐防%4時，駐軍會先進駐這些工事，再進駐一般建築。%3加強目標%4除此之外還會把有野戰工事的軍事目標在清單中排得更前面。%3獨立目標%4兩者兼具，並把野戰工事群變成獨立的目標。%3忽略%4為預設。%1%2%3軍事部署（自訂目標）%4也有「野戰工事」，提供忽略和優先駐防兩個選項。</Chinese>
-    <Spanish>%3Colocación militar%4 tiene dos ajustes para sus objetivos pequeños.%1%2%3Grupos en campamentos y fortificaciones%4 fija cuántos grupos como máximo van a un campamento o fortificación al azar, incluida su guarnición. 2 es un buen comienzo. Los que sobren van a los demás objetivos del módulo. Déjalo vacío y se colocan como en cualquier otro objetivo.%1%2%3Fortificaciones de campaña%4 usa las trincheras, búnkeres y demás fortificaciones que figuran en el índice del terreno. Con %3Guarnición primero%4, las guarniciones entran en ellas antes que en los edificios normales. %3Reforzar objetivos%4 hace eso y además sube en la lista los objetivos militares con fortificaciones. %3Objetivos propios%4 hace ambas cosas y además convierte los grupos de fortificaciones en objetivos independientes. %3Ignorar%4 es la opción por defecto.%1%2%3Colocación militar (objetivo personalizado)%4 también tiene Fortificaciones de campaña, con Ignorar y Guarnición primero.</Spanish>
+    <Spanish>%3Colocación militar%4 tiene dos ajustes para sus objetivos pequeños.%1%2%3Grupos: campos/fortificaciones%4 fija cuántos grupos como máximo van a un campamento o fortificación al azar, incluida su guarnición. 2 es un buen comienzo. Los que sobren van a los demás objetivos del módulo. Déjalo vacío y se colocan como en cualquier otro objetivo.%1%2%3Fortificaciones de campaña%4 usa las trincheras, búnkeres y demás fortificaciones que figuran en el índice del terreno. Con %3Guarnición primero%4, las guarniciones entran en ellas antes que en los edificios normales. %3Reforzar objetivos%4 hace eso y además sube en la lista los objetivos militares con fortificaciones. %3Objetivos propios%4 hace ambas cosas y además convierte los grupos de fortificaciones en objetivos independientes. %3Ignorar%4 es la opción por defecto.%1%2%3Colocación militar (objetivo personalizado)%4 también tiene Fortificaciones de campaña, con Ignorar y Guarnición primero.</Spanish>
     <French>%3Déploiement militaire%4 a deux réglages pour ses petits objectifs.%1%2%3Groupes aux camps et fortifications%4 fixe le nombre maximal de groupes envoyés à un même camp ou fortification au hasard, garnison comprise. 2 est un bon début. Les groupes en surplus vont aux autres objectifs du module. Laissez vide pour les placer comme à tout autre objectif.%1%2%3Fortifications de campagne%4 utilise les tranchées, bunkers et autres ouvrages répertoriés dans l'index du terrain. Avec %3Garnison d'abord%4, les garnisons s'y installent avant les bâtiments ordinaires. %3Renforcer les objectifs%4 fait de même et place aussi plus haut dans la liste les objectifs militaires dotés de fortifications. %3Objectifs propres%4 fait les deux et transforme en plus les groupes de fortifications en objectifs à part entière. %3Ignorer%4 est la valeur par défaut.%1%2%3Déploiement militaire (obj. perso.)%4 propose aussi Fortifications de campagne, avec Ignorer et Garnison d'abord.</French>
-    <Portuguese>%3Posicionamento militar%4 tem duas configurações para os objetivos pequenos.%1%2%3Grupos em acampamentos e fortificações%4 define quantos grupos, no máximo, vão para um acampamento ou fortificação aleatória, incluindo a guarnição. 2 é um bom começo. Os demais vão para os outros objetivos do módulo. Deixe vazio e eles são posicionados como em qualquer outro objetivo.%1%2%3Fortificações de campanha%4 usa as trincheiras, bunkers e outras fortificações listadas no índice do terreno. Com %3Guarnição primeiro%4, as guarnições entram nelas antes dos edifícios comuns. %3Reforçar objetivos%4 faz isso e também sobe na lista os objetivos militares com fortificações. %3Objetivos próprios%4 faz as duas coisas e ainda transforma grupos de fortificações em objetivos próprios. %3Ignorar%4 é o padrão.%1%2%3Posicionamento militar (obj. pers.)%4 também tem Fortificações de campanha, com Ignorar e Guarnição primeiro.</Portuguese>
-    <Russian>В модуле %3Военное размещение%4 есть две настройки для малых объектов.%1%2%3Групп в лагерях и полевых укреплениях%4 задаёт, сколько групп самое большее отправляется в один случайный лагерь или на одно укрепление, считая гарнизон. Для начала хорошо подойдёт 2. Остальные уходят на другие объекты модуля. Оставьте пустым, и группы размещаются как на любом другом объекте.%1%2%3Полевые укрепления%4 использует траншеи, бункеры и другие укрепления из индекса местности. С вариантом %3Сначала гарнизон%4 гарнизоны занимают их раньше обычных зданий. %3Усилить цели%4 делает то же и ещё поднимает военные объекты с укреплениями выше в списке. %3Собственные цели%4 делает и то и другое, а также превращает скопления укреплений в отдельные объекты. %3Игнорировать%4 выбрано по умолчанию.%1%2В модуле %3Военное размещение (польз. объекты)%4 тоже есть «Полевые укрепления», с вариантами «Игнорировать» и «Сначала гарнизон».</Russian>
+    <Portuguese>%3Posicionamento militar%4 tem duas configurações para os objetivos pequenos.%1%2%3Grupos: campos/fortificações%4 define quantos grupos, no máximo, vão para um acampamento ou fortificação aleatória, incluindo a guarnição. 2 é um bom começo. Os demais vão para os outros objetivos do módulo. Deixe vazio e eles são posicionados como em qualquer outro objetivo.%1%2%3Fortificações de campanha%4 usa as trincheiras, bunkers e outras fortificações listadas no índice do terreno. Com %3Guarnição primeiro%4, as guarnições entram nelas antes dos edifícios comuns. %3Reforçar objetivos%4 faz isso e também sobe na lista os objetivos militares com fortificações. %3Objetivos próprios%4 faz as duas coisas e ainda transforma grupos de fortificações em objetivos próprios. %3Ignorar%4 é o padrão.%1%2%3Posicionamento militar (obj. pers.)%4 também tem Fortificações de campanha, com Ignorar e Guarnição primeiro.</Portuguese>
+    <Russian>В модуле %3Военное размещение%4 есть две настройки для малых объектов.%1%2%3Групп в лагерях и укреплениях%4 задаёт, сколько групп самое большее отправляется в один случайный лагерь или на одно укрепление, считая гарнизон. Для начала хорошо подойдёт 2. Остальные уходят на другие объекты модуля. Оставьте пустым, и группы размещаются как на любом другом объекте.%1%2%3Полевые укрепления%4 использует траншеи, бункеры и другие укрепления из индекса местности. С вариантом %3Сначала гарнизон%4 гарнизоны занимают их раньше обычных зданий. %3Усилить цели%4 делает то же и ещё поднимает военные объекты с укреплениями выше в списке. %3Собственные цели%4 делает и то и другое, а также превращает скопления укреплений в отдельные объекты. %3Игнорировать%4 выбрано по умолчанию.%1%2В модуле %3Военное размещение (польз. объекты)%4 тоже есть «Полевые укрепления», с вариантами «Игнорировать» и «Сначала гарнизон».</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HINT_CAMPS_TIP">
@@ -2455,7 +2455,7 @@ Sí: los guardias de los campamentos aleatorios de Colocación Militar y de la c
     <English>With %3Allow Different Class Rejoin%4 off, a player who rejoins in a different class from their saved one is turned away. An admin can let one player through.%1%2Open the ALiVE menu, then %3Admin Actions%4, then %3Player Persistence%4, and choose %3Let the next player rejoin as a different class%4.%1%2The next player who rejoins in a different class keeps their save, and the save takes the new class. The pass is then used up.%1%2An unused pass lapses after 15 minutes. %3Cancel the different class pass%4 withdraws it sooner.</English>
     <Chinesesimp>关闭%3允许不同的兵种重新加入%4时，以与存档不同的兵种重新加入的玩家会被拒绝。管理员可以放行一名玩家。%1%2打开 ALiVE 菜单，然后选%3管理行为%4，再选%3玩家持久性%4，选择%3允许下一个重新加入的玩家使用不同兵种%4。%1%2下一个以不同兵种重新加入的玩家保留其存档，存档改用新兵种。该通行许可随即用掉。%1%2未使用的许可在 15 分钟后失效。%3取消不同兵种许可%4可提前撤销。</Chinesesimp>
     <Chinese>%3允許以不同兵種重新加入%4關閉時，以與存檔不同兵種重新加入的玩家會被拒絕。管理員可以讓某一位玩家通過。%1%2開啟 ALiVE 選單，然後%3管理員操作%4，再%3玩家持久化%4，選擇%3Let the next player rejoin as a different class%4。%1%2下一位以不同兵種重新加入的玩家會保留存檔，存檔改為新兵種。該通行權隨即用完。%1%2未使用的通行權 15 分鐘後失效。%3Cancel the different class pass%4可提早撤銷。</Chinese>
-    <Spanish>Con %3Permitir reincorporarse con otra clase%4 desactivado, se rechaza al jugador que vuelve con una clase distinta de la guardada. Un admin puede dejar pasar a un jugador.%1%2Abre el menú de ALiVE, luego %3Acciones de administrador%4, luego %3Persistencia de jugador%4, y elige %3Dejar que el próximo jugador se reincorpore con otra clase%4.%1%2El próximo jugador que vuelva con otra clase conserva su partida guardada, que pasa a tener la clase nueva. El pase queda usado.%1%2Un pase sin usar caduca a los 15 minutos. %3Cancelar el pase de clase distinta%4 lo retira antes.</Spanish>
+    <Spanish>Con %3Permitir volver con otra clase%4 desactivado, se rechaza al jugador que vuelve con una clase distinta de la guardada. Un admin puede dejar pasar a un jugador.%1%2Abre el menú de ALiVE, luego %3Acciones de administrador%4, luego %3Persistencia de jugador%4, y elige %3Dejar que el próximo jugador se reincorpore con otra clase%4.%1%2El próximo jugador que vuelva con otra clase conserva su partida guardada, que pasa a tener la clase nueva. El pase queda usado.%1%2Un pase sin usar caduca a los 15 minutos. %3Cancelar el pase de clase distinta%4 lo retira antes.</Spanish>
     <French>Quand %3Retour avec une autre classe%4 est désactivé, un joueur qui revient avec une classe différente de celle sauvegardée est refusé. Un admin peut laisser passer un joueur.%1%2Ouvrez le menu ALiVE, puis %3Actions d'admin%4, puis %3Persistance des joueurs%4, et choisissez %3Let the next player rejoin as a different class%4.%1%2Le prochain joueur qui revient avec une autre classe garde sa sauvegarde, et celle-ci prend la nouvelle classe. Le laissez-passer est alors consommé.%1%2Un laissez-passer inutilisé expire au bout de 15 minutes. %3Cancel the different class pass%4 le retire plus tôt.</French>
     <Portuguese>Com %3Permitir voltar com outra classe%4 desativado, um jogador que volta com uma classe diferente da salva é recusado. Um admin pode liberar um jogador.%1%2Abra o menu do ALiVE, depois %3Ações de admin%4, depois %3Persistência do jogador%4, e escolha %3Let the next player rejoin as a different class%4.%1%2O próximo jogador que voltar com uma classe diferente mantém o save, e o save passa a ter a nova classe. O passe então é gasto.%1%2Um passe não usado expira após 15 minutos. %3Cancel the different class pass%4 o retira antes.</Portuguese>
     <Russian>Когда %3Разрешить вход с другим классом%4 выключено, игрока, вернувшегося не в том классе, что в его сохранении, не пускают. Администратор может пропустить одного игрока.%1%2Откройте меню ALiVE, затем %3Действия администратора%4, затем %3Сохранение игрока%4 и выберите %3Let the next player rejoin as a different class%4.%1%2Следующий игрок, вернувшийся в другом классе, сохраняет своё сохранение, и в нём записывается новый класс. После этого пропуск израсходован.%1%2Неиспользованный пропуск сгорает через 15 минут. %3Cancel the different class pass%4 отзывает его раньше.</Russian>
@@ -2465,7 +2465,7 @@ Sí: los guardias de los campamentos aleatorios de Colocación Militar y de la c
     <English>Only admins see these entries, and only while Player Persistence is on and Allow Different Class Rejoin is off.</English>
     <Chinesesimp>只有管理员能看到这些条目，且仅在“玩家持久性”开启且“允许不同的兵种重新加入”关闭时。</Chinesesimp>
     <Chinese>只有管理員看得到這些項目，且僅在玩家持久化開啟、允許以不同兵種重新加入關閉時顯示。</Chinese>
-    <Spanish>Solo los admins ven estas entradas, y solo mientras Persistencia de jugador está activada y Permitir reincorporarse con otra clase está desactivado.</Spanish>
+    <Spanish>Solo los admins ven estas entradas, y solo mientras Persistencia de jugador está activada y «Permitir volver con otra clase» está desactivado.</Spanish>
     <French>Seuls les admins voient ces entrées, et uniquement tant que la Persistance des joueurs est activée et Retour avec une autre classe désactivé.</French>
     <Portuguese>Só os admins veem essas entradas, e somente enquanto a Persistência do jogador está ligada e Permitir voltar com outra classe está desativado.</Portuguese>
     <Russian>Эти пункты видят только администраторы и только пока «Сохранение игрока» включено, а «Разрешить вход с другим классом» выключено.</Russian>
@@ -5522,10 +5522,10 @@ Sí: los guardias de los campamentos aleatorios de Colocación Militar y de la c
     <English>Override ALiVE ORBAT Loadout</English>
     <Chinesesimp>覆盖 ALiVE ORBAT 装备配置</Chinesesimp>
     <Chinese>覆寫 ALiVE ORBAT 裝備配置</Chinese>
-    <Spanish>Anular equipamiento ORBAT de ALiVE</Spanish>
-    <French>Remplacer l'équipement ORBAT ALiVE</French>
-    <Portuguese>Substituir equipamento do ORBAT ALiVE</Portuguese>
-    <Russian>Переопределить снаряжение ALiVE ORBAT</Russian>
+    <Spanish>Anular equipamiento ORBAT</Spanish>
+    <French>Remplacer l'équipement ORBAT</French>
+    <Portuguese>Substituir equipamento ORBAT</Portuguese>
+    <Russian>Заменить снаряжение ORBAT</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_NAME_PLASTIC_WATER_BOTTLE">
@@ -8910,7 +8910,7 @@ Sí: los guardias de los campamentos aleatorios de Colocación Militar y de la c
     <Spanish>Nombres de clase separados por comas, en texto libre, para ESTA facción (la elegida arriba). Para clases de mods que la lista no muestra. Se combinan con las casillas marcadas en la lista: ambos forman el conjunto de sustitución de esta facción. El 'Modo de clases personalizadas' de arriba decide si ese conjunto REEMPLAZA la entrada existente del registro para la facción o se AÑADE a ella. Al cambiar de facción en el selector, el campo pasa a mostrar las sustituciones guardadas de la nueva facción.</Spanish>
     <French>Noms de classes en texte libre, séparés par des virgules, pour CETTE faction (celle choisie ci-dessus). Pour les classes de mods que la liste ne propose pas. Combinés aux coches de la liste: les deux alimentent l'ensemble de remplacement de cette faction. Le réglage Mode classes personnalisées en haut décide si cet ensemble REMPLACE l'entrée existante de la faction dans le registre ou s'y AJOUTE. Changer de faction dans le sélecteur affiche dans le champ les remplacements enregistrés de la nouvelle faction.</French>
     <Portuguese>Nomes de classe em texto livre, separados por vírgulas, para ESTA facção (a escolhida acima no momento). Para classes de mods que a lista não mostra. Somados às marcações da lista: os dois contribuem para o conjunto de substituição desta facção. O 'Modo de classes personalizadas' no topo decide se esse conjunto SUBSTITUI a entrada existente da facção no registro ou é ACRESCENTADO a ela. Trocar de facção no seletor troca o campo pelas substituições salvas da nova facção.</Portuguese>
-    <Russian>Названия классов для ЭТОЙ фракции (выбранной выше) через запятую, в свободной форме. Для классов из модов, которых нет в списке. Объединяется с отметками в списке: и то и другое входит в набор переопределений этой фракции. «Режим пользовательских классов» вверху определяет, ЗАМЕНЯЕТ этот набор имеющуюся запись фракции в реестре или ДОБАВЛЯЕТСЯ к ней. При переключении фракции в поле показываются сохранённые переопределения новой фракции.</Russian>
+    <Russian>Названия классов для ЭТОЙ фракции (выбранной выше) через запятую, в свободной форме. Для классов из модов, которых нет в списке. Объединяется с отметками в списке: и то и другое входит в набор переопределений этой фракции. «Режим своих классов» вверху определяет, ЗАМЕНЯЕТ этот набор имеющуюся запись фракции в реестре или ДОБАВЛЯЕТСЯ к ней. При переключении фракции в поле показываются сохранённые переопределения новой фракции.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_TIP_FREE_TEXT_COMMA_SEPARATED_CLASS_NAMES_FOR_MO">
@@ -9160,7 +9160,7 @@ Sí: los guardias de los campamentos aleatorios de Colocación Militar y de la c
     <Spanish>Marca tipos de tarea de la lista para formar el conjunto de sustitución. El campo manual admite en texto libre nombres de tipos de tarea de mods que la lista no muestra (se combinan con las casillas marcadas). El ajuste 'Modo de clases personalizadas' determina si el conjunto combinado REEMPLAZA el registro o se AÑADE a él.</Spanish>
     <French>Cochez des types de tâches dans la liste pour composer l'ensemble de remplacement. Le champ de remplacement accepte en texte libre des noms de types de tâches de mods que la liste ne propose pas (combinés aux coches). Le réglage Mode classes personnalisées décide si l'ensemble combiné REMPLACE le registre ou s'y AJOUTE.</French>
     <Portuguese>Marque tipos de tarefa na lista para montar o conjunto de substituição. O campo de substituição aceita nomes de tipos de tarefa em texto livre para tarefas de mods que a lista não mostra (somados às marcações da lista). A configuração 'Modo de classes personalizadas' controla se o conjunto resultante SUBSTITUI o registro ou é ACRESCENTADO a ele.</Portuguese>
-    <Russian>Отмечайте типы задач в списке, чтобы составить набор переопределений. Поле «Дополнительные задачи» принимает в свободной форме названия типов задач из модов, которых нет в списке (объединяются с отметками в списке). Настройка «Режим пользовательских классов» определяет, ЗАМЕНЯЕТ этот общий набор реестр или ДОБАВЛЯЕТСЯ к нему.</Russian>
+    <Russian>Отмечайте типы задач в списке, чтобы составить набор переопределений. Поле «Дополнительные задачи» принимает в свободной форме названия типов задач из модов, которых нет в списке (объединяются с отметками в списке). Настройка «Режим своих классов» определяет, ЗАМЕНЯЕТ этот общий набор реестр или ДОБАВЛЯЕТСЯ к нему.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_TIP_USE_ARMY_NAVY_MARINES_AF_FOR_AIR_FORCE">
@@ -9917,10 +9917,10 @@ Sí: los guardias de los campamentos aleatorios de Colocación Militar y de la c
     <English>Keeps each player's state between reconnects and server restarts. An admin can clear one player's saved state with ALiVE_fnc_ProfileNameSpaceClearParts and player:&lt;UID&gt;, and with Allow Players To Clear Their Own Save players can clear their own from their ALiVE menu.</English>
     <Chinesesimp>在断线重连和服务器重启之间保留每位玩家的状态。管理员可以用 ALiVE_fnc_ProfileNameSpaceClearParts 和 player:&lt;UID&gt; 清除某位玩家的存档状态；开启“允许玩家清除自己的存档”后，玩家也可以在 ALiVE 菜单中清除自己的存档。</Chinesesimp>
     <Chinese>在重新連線和伺服器重啟之間保留每位玩家的狀態。管理員可以用 ALiVE_fnc_ProfileNameSpaceClearParts 和 player:&lt;UID&gt; 清除某位玩家的存檔狀態；開啟「允許玩家清除自己的存檔」後，玩家也能從自己的 ALiVE 選單清除存檔。</Chinese>
-    <Spanish>Conserva el estado de cada jugador entre reconexiones y reinicios del servidor. Un administrador puede borrar el estado guardado de un jugador con ALiVE_fnc_ProfileNameSpaceClearParts y player:&lt;UID&gt;, y con Permitir a los jugadores borrar su propio guardado, los jugadores pueden borrar el suyo desde su menú de ALiVE.</Spanish>
-    <French>Conserve l'état de chaque joueur entre les reconnexions et les redémarrages du serveur. Un admin peut effacer l'état enregistré d'un joueur avec ALiVE_fnc_ProfileNameSpaceClearParts et player:&lt;UID&gt;, et avec Permettre aux joueurs d'effacer leur propre sauvegarde les joueurs peuvent effacer le leur depuis leur menu ALiVE.</French>
-    <Portuguese>Mantém o estado de cada jogador entre reconexões e reinícios do servidor. Um administrador pode apagar o estado salvo de um jogador com ALiVE_fnc_ProfileNameSpaceClearParts e player:&lt;UID&gt;, e com Permitir que os jogadores apaguem o próprio salvamento, os jogadores podem apagar o próprio pelo menu ALiVE.</Portuguese>
-    <Russian>Сохраняет состояние каждого игрока между переподключениями и перезапусками сервера. Админ может стереть сохранённое состояние игрока через ALiVE_fnc_ProfileNameSpaceClearParts и player:&lt;UID&gt;, а при включённой настройке «Разрешить игрокам очищать своё сохранение» игроки могут стереть своё из меню ALiVE.</Russian>
+    <Spanish>Conserva el estado de cada jugador entre reconexiones y reinicios del servidor. Un administrador puede borrar el estado guardado de un jugador con ALiVE_fnc_ProfileNameSpaceClearParts y player:&lt;UID&gt;, y con «Jugadores borran su guardado», los jugadores pueden borrar el suyo desde su menú de ALiVE.</Spanish>
+    <French>Conserve l'état de chaque joueur entre les reconnexions et les redémarrages du serveur. Un admin peut effacer l'état enregistré d'un joueur avec ALiVE_fnc_ProfileNameSpaceClearParts et player:&lt;UID&gt;, et avec « Joueurs: effacer leur sauvegarde » les joueurs peuvent effacer le leur depuis leur menu ALiVE.</French>
+    <Portuguese>Mantém o estado de cada jogador entre reconexões e reinícios do servidor. Um administrador pode apagar o estado salvo de um jogador com ALiVE_fnc_ProfileNameSpaceClearParts e player:&lt;UID&gt;, e com «Jogadores apagam o salvamento», os jogadores podem apagar o próprio pelo menu ALiVE.</Portuguese>
+    <Russian>Сохраняет состояние каждого игрока между переподключениями и перезапусками сервера. Админ может стереть сохранённое состояние игрока через ALiVE_fnc_ProfileNameSpaceClearParts и player:&lt;UID&gt;, а при включённой настройке «Игроки удаляют сохранение» игроки могут стереть своё из меню ALiVE.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_WIN_KNEEL">

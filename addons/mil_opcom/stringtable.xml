@@ -203,10 +203,10 @@
     <English>Intel Chance from HVTs and Leaders:</English>
     <Chinese>高價值目標與隊長的情報機率：</Chinese>
     <Chinesesimp>高价值目标与队长的情报几率：</Chinesesimp>
-    <Spanish>Probabilidad de inteligencia de HVT y líderes:</Spanish>
-    <French>Chance de renseignement des HVT et chefs:</French>
-    <Portuguese>Chance de inteligência de HVTs e líderes:</Portuguese>
-    <Russian>Шанс разведданных от HVT и командиров:</Russian>
+    <Spanish>Prob. de inteligencia HVT/líder:</Spanish>
+    <French>Renseignement: chance HVT/chefs:</French>
+    <Portuguese>Inteligência de HVTs/líderes:</Portuguese>
+    <Russian>Разведданные HVT/командиров:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_OPCOM_INTELCHANCE_LEADERS_COMMENT">
@@ -332,7 +332,7 @@
     <Spanish>Mensaje de muerte, sus enemigos</Spanish>
     <French>Message de mort, ses ennemis</French>
     <Portuguese>Mensagem de morte, inimigos</Portuguese>
-    <Russian>Сообщение о гибели для его врагов</Russian>
+    <Russian>О гибели, для врагов</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_OPCOM_HVT_KILLED_TEXT_COMMENT">
@@ -352,7 +352,7 @@
     <Spanish>Mensaje de muerte, su propio bando</Spanish>
     <French>Message de mort, son camp</French>
     <Portuguese>Mensagem de morte, próprio lado</Portuguese>
-    <Russian>Сообщение о гибели для его стороны</Russian>
+    <Russian>О гибели, для своей стороны</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_OPCOM_HVT_KILLED_OWN_TEXT_COMMENT">
@@ -642,10 +642,10 @@
     <English>Preparation Tasks Before Attacks</English>
     <Chinesesimp>进攻前的准备任务</Chinesesimp>
     <Chinese>攻擊前的準備任務</Chinese>
-    <Spanish>Tareas de preparación antes de atacar</Spanish>
-    <French>Tâches de préparation avant attaques</French>
-    <Portuguese>Tarefas de preparação antes de ataques</Portuguese>
-    <Russian>Подготовительные задачи перед атаками</Russian>
+    <Spanish>Preparación antes de atacar</Spanish>
+    <French>Préparation avant attaques</French>
+    <Portuguese>Preparação antes de ataques</Portuguese>
+    <Russian>Подготовка перед атаками</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_OPCOM_PREP_COMMENT">
@@ -703,9 +703,9 @@
     <Chinesesimp>骚扰射击间隔 (分钟)</Chinesesimp>
     <Chinese>騷擾射擊間隔（分鐘）</Chinese>
     <Spanish>Intervalo de hostigamiento (min)</Spanish>
-    <French>Intervalle des tirs de harcèlement (min)</French>
-    <Portuguese>Intervalo do fogo de inquietação (min)</Portuguese>
-    <Russian>Интервал беспокоящего огня (мин)</Russian>
+    <French>Intervalle de harcèlement (min)</French>
+    <Portuguese>Intervalo de inquietação (min)</Portuguese>
+    <Russian>Интервал обстрела (мин)</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_OPCOM_ASYM_HARASS_CYCLE_COMMENT">
@@ -723,7 +723,7 @@
     <Chinesesimp>任务小组范围 (米)</Chinesesimp>
     <Chinese>任務小組距離（公尺）</Chinese>
     <Spanish>Alcance del grupo de tareas (m)</Spanish>
-    <French>Portée des groupes pour les tâches (m)</French>
+    <French>Portée des groupes (m)</French>
     <Portuguese>Alcance de grupo para tarefas (m)</Portuguese>
     <Russian>Дальность групп для задач (м)</Russian>
 </Key>
@@ -784,7 +784,7 @@
     <Chinese>準備任務頻率</Chinese>
     <Spanish>Frecuencia de tareas de preparación</Spanish>
     <French>Fréquence des tâches de préparation</French>
-    <Portuguese>Frequência das tarefas de preparação</Portuguese>
+    <Portuguese>Frequência da preparação</Portuguese>
     <Russian>Частота подготовительных задач</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
@@ -792,10 +792,10 @@
     <English>How many of the commander's attacks get preparation tasks (and the recon before them, with Tasks Only Against Known Enemy): every attack (default), many (about 2 in 3) or a few (about 1 in 3). An attack without them goes ahead as usual. A group that opts out of automatic orders in the OPCOM Orders menu gets no preparation tasks either.</English>
     <Chinesesimp>指挥官的进攻有多少会附带准备任务（开启“仅针对已知敌人派任务”时，还包括此前的侦察）：每次进攻（默认）、多数（约三分之二）或少数（约三分之一）。没有准备任务的进攻照常进行。在“OPCOM 命令”菜单中退出自动命令的小组也不会收到准备任务。</Chinesesimp>
     <Chinese>指揮官有多少攻擊會附帶準備任務（啟用僅針對已知敵人的任務時，還包括之前的偵察）：每次攻擊（預設）、多數（約三分之二）或少數（約三分之一）。沒有附帶的攻擊照常進行。在 OPCOM 命令選單中選擇不接受自動命令的小組也不會收到準備任務。</Chinese>
-    <Spanish>Cuántos ataques del comandante reciben tareas de preparación (y el reconocimiento previo, con Tareas solo contra enemigos conocidos): todos (por defecto), muchos (unos 2 de cada 3) o pocos (cerca de 1 de cada 3). Un ataque sin ellas sigue adelante como siempre. Un grupo que se excluye de las órdenes automáticas en el menú OPCOM Orders tampoco recibe tareas de preparación.</Spanish>
+    <Spanish>Cuántos ataques del comandante reciben tareas de preparación (y el reconocimiento previo, con «Solo contra enemigos conocidos»): todos (por defecto), muchos (unos 2 de cada 3) o pocos (cerca de 1 de cada 3). Un ataque sin ellas sigue adelante como siempre. Un grupo que se excluye de las órdenes automáticas en el menú OPCOM Orders tampoco recibe tareas de preparación.</Spanish>
     <French>Combien des attaques du commandant reçoivent des tâches de préparation (et la reconnaissance qui les précède, avec Tâches seulement sur ennemi connu): chaque attaque (par défaut), beaucoup (environ 2 sur 3) ou peu (environ 1 sur 3). Une attaque qui n'en a pas se déroule comme d'habitude. Un groupe qui refuse les ordres automatiques dans le menu OPCOM Orders n'a pas non plus de tâches de préparation.</French>
     <Portuguese>Quantos ataques do comandante recebem tarefas de preparação (e o reconhecimento antes delas, com Tarefas só contra inimigo conhecido): todos os ataques (padrão), muitos (cerca de 2 em 3) ou poucos (cerca de 1 em 3). Um ataque sem elas acontece normalmente. Um grupo que recusa ordens automáticas no menu OPCOM Orders também não recebe tarefas de preparação.</Portuguese>
-    <Russian>Сколько атак командира получают подготовительные задачи (и разведку перед ними при «Задачи только против известного противника»): все (по умолчанию), многие (около 2 из 3) или немногие (около 1 из 3). Атака без них идёт как обычно. Группа, отказавшаяся от автоматических приказов в меню «Приказы OPCOM», тоже не получает подготовительных задач.</Russian>
+    <Russian>Сколько атак командира получают подготовительные задачи (и разведку перед ними при «Задачи по известному врагу»): все (по умолчанию), многие (около 2 из 3) или немногие (около 1 из 3). Атака без них идёт как обычно. Группа, отказавшаяся от автоматических приказов в меню «Приказы OPCOM», тоже не получает подготовительных задач.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_OPCOM_PREP_CHOICE">
@@ -812,10 +812,10 @@
     <English>Needs Preparation Tasks and Tasks Only Against Known Enemy. When the players' reconnaissance has reported, they choose from the OPCOM Orders menu (it needs the C2ISTAR item): take the targets themselves, with further preparation tasks against any vehicles and emplacements, or hand them to the commander, which sends its own units against up to four of the targets still alive that its units can reach, while the players stay in overwatch. The assault waits up to 5 minutes for those units. Nothing found, nothing asked. No answer by the Preparation Timeout counts as handing over. With Military AI Commander Artillery present, the commander may also call fire on the targets.</English>
     <Chinesesimp>需要开启“准备任务”和“仅针对已知敌人派任务”。玩家的侦察汇报后，他们从“OPCOM 命令”菜单中选择（需要 C2ISTAR 物品）：自己拿下目标，并针对载具和炮位追加准备任务；或把目标交给指挥官，指挥官派自己的单位攻击其中最多四个仍存活且其单位能够到达的目标，玩家则担任掩护观察。突击最多等这些单位 5 分钟。什么都没发现就不询问。到“准备超时”仍无回应视为移交。如果有“AI指挥官炮兵”，指挥官还可能呼叫炮击这些目标。</Chinesesimp>
     <Chinese>需要準備任務和僅針對已知敵人的任務。玩家偵察回報後，可從 OPCOM 命令選單（需要 C2ISTAR 物品）選擇：自己拿下目標，並對任何載具和陣地追加準備任務；或交給指揮官，由它派自己的部隊攻擊最多四個仍存活且部隊到得了的目標，玩家在旁掩護監視。突擊最多等那些部隊 5 分鐘。什麼都沒發現就不會詢問。在準備逾時前未回覆視為交給指揮官。若有軍事 AI 指揮官砲兵，指揮官也可能對目標呼叫火力。</Chinese>
-    <Spanish>Necesita Tareas de preparación antes de atacar y Tareas solo contra enemigos conocidos. Cuando el reconocimiento de los jugadores ha informado, eligen desde el menú OPCOM Orders (requiere el objeto C2ISTAR): encargarse ellos de los objetivos, con más tareas de preparación contra vehículos y emplazamientos, o dejárselos al comandante, que envía sus propias unidades contra hasta cuatro de los objetivos aún vivos a los que puedan llegar, mientras los jugadores se quedan en observación. El asalto espera hasta 5 minutos a esas unidades. Si no se encuentra nada, no se pregunta nada. No responder antes del Tiempo límite de preparación cuenta como dejárselos. Si está el Comandante de IA militar de artillería, el comandante también puede pedir fuego sobre los objetivos.</Spanish>
+    <Spanish>Necesita Tareas de preparación antes de atacar y «Solo contra enemigos conocidos». Cuando el reconocimiento de los jugadores ha informado, eligen desde el menú OPCOM Orders (requiere el objeto C2ISTAR): encargarse ellos de los objetivos, con más tareas de preparación contra vehículos y emplazamientos, o dejárselos al comandante, que envía sus propias unidades contra hasta cuatro de los objetivos aún vivos a los que puedan llegar, mientras los jugadores se quedan en observación. El asalto espera hasta 5 minutos a esas unidades. Si no se encuentra nada, no se pregunta nada. No responder antes del Tiempo límite de preparación cuenta como dejárselos. Si está el Comandante de IA militar de artillería, el comandante también puede pedir fuego sobre los objetivos.</Spanish>
     <French>Nécessite Tâches de préparation avant attaques et Tâches seulement sur ennemi connu. Quand la reconnaissance des joueurs a rendu compte, ils choisissent dans le menu OPCOM Orders (il faut l'objet C2ISTAR): s'occuper eux-mêmes des cibles, avec de nouvelles tâches de préparation contre les véhicules et emplacements, ou les confier au commandant, qui envoie ses propres unités contre quatre des cibles encore en vie au plus que ses unités peuvent atteindre, pendant que les joueurs restent en appui. L'assaut attend ces unités 5 minutes au plus. Rien trouvé, rien demandé. Sans réponse avant le Délai de préparation, la mission revient au commandant. Avec Commandant IA militaire - Artillerie présent, le commandant peut aussi demander des tirs sur les cibles.</French>
     <Portuguese>Precisa de Tarefas de preparação e Tarefas só contra inimigo conhecido. Quando o reconhecimento dos jogadores é informado, eles escolhem no menu OPCOM Orders (precisa do item C2ISTAR): eliminar os alvos eles mesmos, com mais tarefas de preparação contra quaisquer veículos e posições, ou entregá-los ao comandante, que envia suas próprias unidades contra até quatro dos alvos ainda vivos que elas consigam alcançar, enquanto os jogadores ficam em cobertura. O assalto espera até 5 minutos por essas unidades. Nada encontrado, nada perguntado. Sem resposta até o Tempo limite de preparação, os alvos são considerados entregues. Com Comandante IA militar - Artilharia presente, o comandante também pode pedir fogo sobre os alvos.</Portuguese>
-    <Russian>Нужны подготовительные задачи и «Задачи только против известного противника». Когда разведка игроков доложила, они выбирают в меню «Приказы OPCOM» (нужен предмет C2ISTAR): взять цели самим, с дополнительными подготовительными задачами против любой техники и позиций, или передать их командиру, который отправит свои подразделения против не более четырёх уцелевших целей, до которых они могут добраться, а игроки останутся в прикрытии. Штурм ждёт эти подразделения до 5 минут. Если ничего не найдено, ничего не спрашивают. Нет ответа до тайм-аута подготовки считается передачей командиру. При наличии «Модуля ИИ-командующего: Артиллерия» командир может также вызвать огонь по целям.</Russian>
+    <Russian>Нужны подготовительные задачи и «Задачи по известному врагу». Когда разведка игроков доложила, они выбирают в меню «Приказы OPCOM» (нужен предмет C2ISTAR): взять цели самим, с дополнительными подготовительными задачами против любой техники и позиций, или передать их командиру, который отправит свои подразделения против не более четырёх уцелевших целей, до которых они могут добраться, а игроки останутся в прикрытии. Штурм ждёт эти подразделения до 5 минут. Если ничего не найдено, ничего не спрашивают. Нет ответа до тайм-аута подготовки считается передачей командиру. При наличии «Модуля ИИ-командующего: Артиллерия» командир может также вызвать огонь по целям.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_OPCOM_PREP_PLAYER_TIMING">
@@ -1043,7 +1043,7 @@
     <Chinesesimp>前线战壕长度 (m)</Chinesesimp>
     <Spanish>Longitud de trinchera del frente (m)</Spanish>
     <French>Longueur de tranchée du front (m)</French>
-    <Portuguese>Comprimento de trincheira da frente (m)</Portuguese>
+    <Portuguese>Comprimento de trincheira (m)</Portuguese>
     <Russian>Длина окопов фронта (м)</Russian>
 </Key>
 
@@ -1158,8 +1158,8 @@
     <Chinese>每條戰壕的兵力池消耗</Chinese>
     <Chinesesimp>每条战壕的兵力池消耗</Chinesesimp>
     <Spanish>Coste de fuerza por trinchera</Spanish>
-    <French>Coût en réserve de forces par tranchée</French>
-    <Portuguese>Custo de reserva de forças por trincheira</Portuguese>
+    <French>Coût en forces par tranchée</French>
+    <Portuguese>Custo de forças por trincheira</Portuguese>
     <Russian>Стоимость окопа из резерва сил</Russian>
 </Key>
 
@@ -1340,10 +1340,10 @@
     <English>Tasks Only Against Known Enemy</English>
     <Chinesesimp>仅针对已知敌人派任务</Chinesesimp>
     <Chinese>僅針對已知敵人的任務</Chinese>
-    <Spanish>Tareas solo contra enemigos conocidos</Spanish>
+    <Spanish>Solo contra enemigos conocidos</Spanish>
     <French>Tâches seulement sur ennemi connu</French>
     <Portuguese>Tarefas só contra inimigo conhecido</Portuguese>
-    <Russian>Задачи только против известного противника</Russian>
+    <Russian>Задачи по известному врагу</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_OPCOM_OP_TASKS_KNOWN_COMMENT">
@@ -1361,7 +1361,7 @@
     <Chinesesimp>战场侦察</Chinesesimp>
     <Spanish>Reconocimiento del campo de batalla</Spanish>
     <French>Reconnaissance du champ de bataille</French>
-    <Portuguese>Reconhecimento do campo de batalha</Portuguese>
+    <Portuguese>Reconhecimento de campo</Portuguese>
     <Russian>Разведка поля боя</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
@@ -1369,10 +1369,10 @@
     <English>No (the default) attacks as soon as the first groups have looked at the objective. Yes makes an Invasion, Occupation, Focused Assault or Frontline commander find out what is there first: once its recon groups have looked, it also sends players to reconnoitre the objective (when C2ISTAR is placed and players are on its side) and holds the assault, with its groups waiting where they are, until it knows enough (Intel Needed Before Attacking), everyone sent has reported, or the Intel Wait runs out. What it found joins what it knows of the enemy, so Tasks Only Against Known Enemy can use it.</English>
     <Chinesesimp>否（默认）：第一批小组看过目标后立即进攻。是：让入侵、占领、重点突击或前线指挥官先查清那里有什么：侦察小组看过之后，还会派玩家侦察该目标（放置了 C2ISTAR 且有本阵营玩家时），并推迟突击，各小组原地等待，直到掌握足够情报（“进攻前所需情报”）、所有派出者都已汇报，或“情报等待”时间用尽。查到的内容并入它对敌人的掌握，因此“仅针对已知敌人派任务”可以利用它。</Chinesesimp>
     <Chinese>否（預設）：首批小隊看過目標後即攻擊。是：入侵、佔領、集中突擊或前線指揮官先弄清當地情況：偵察小隊看過後，還會派玩家偵察目標（已放置 C2ISTAR 且其陣營有玩家時），並延後突擊，小隊原地等待，直到情報足夠（攻擊前所需情報）、所有派出者回報，或情報等待時間到。所得資訊併入已知敵情，因此僅針對已知敵人的任務可以使用。</Chinese>
-    <Spanish>No (por defecto) ataca en cuanto los primeros grupos han mirado el objetivo. Sí hace que un comandante de Invasión, Ocupación, Asalto concentrado o Línea del frente averigüe primero qué hay: cuando sus grupos de reconocimiento han mirado, también envía jugadores a reconocer el objetivo (si C2ISTAR está colocado y hay jugadores en su bando) y retiene el asalto, con sus grupos esperando donde están, hasta que sabe lo suficiente (Inteligencia necesaria antes de atacar), todos los enviados han informado o se agota la Espera de inteligencia. Lo que descubre se suma a lo que sabe del enemigo, así que Tareas solo contra enemigos conocidos puede usarlo.</Spanish>
+    <Spanish>No (por defecto) ataca en cuanto los primeros grupos han mirado el objetivo. Sí hace que un comandante de Invasión, Ocupación, Asalto concentrado o Línea del frente averigüe primero qué hay: cuando sus grupos de reconocimiento han mirado, también envía jugadores a reconocer el objetivo (si C2ISTAR está colocado y hay jugadores en su bando) y retiene el asalto, con sus grupos esperando donde están, hasta que sabe lo suficiente («Inteligencia antes de atacar»), todos los enviados han informado o se agota la Espera de inteligencia. Lo que descubre se suma a lo que sabe del enemigo, así que «Solo contra enemigos conocidos» puede usarlo.</Spanish>
     <French>Non (par défaut) attaque dès que les premiers groupes ont observé l'objectif. Oui fait qu'un commandant en Offensive (invasion), Défensive (occupation), Assaut concentré ou Ligne de front découvre d'abord ce qui s'y trouve: une fois ses groupes de reconnaissance passés, il envoie aussi les joueurs reconnaître l'objectif (quand C2ISTAR est placé et que les joueurs sont dans son camp) et retient l'assaut, ses groupes attendant sur place, jusqu'à en savoir assez (Renseignement requis avant l'attaque), que toutes les personnes envoyées aient fait leur rapport, ou que l'Attente du renseignement soit écoulée. Ce qu'il découvre s'ajoute à ce qu'il sait de l'ennemi, de sorte que Tâches seulement sur ennemi connu peut l'utiliser.</French>
     <Portuguese>Não (o padrão) ataca assim que os primeiros grupos olharam o objetivo. Sim faz um comandante de Invasão, Ocupação, Assalto concentrado ou Linha de frente descobrir antes o que há lá: depois que seus grupos de reconhecimento olharem, ele também envia jogadores para reconhecer o objetivo (quando o C2ISTAR está colocado e há jogadores no lado dele) e segura o assalto, com os grupos esperando onde estão, até saber o bastante (Intel necessária antes de atacar), todos os enviados terem informado, ou a Espera por intel acabar. O que ele encontrou se soma ao que sabe do inimigo, então Tarefas só contra inimigo conhecido pode usar isso.</Portuguese>
-    <Russian>Нет (по умолчанию): атакует, как только первые группы осмотрели объект. Да: командир вторжения, оккупации, сосредоточенного штурма или линии фронта сначала выясняет, что там: когда разведгруппы осмотрели объект, он также отправляет игроков на разведку (если есть C2ISTAR и на его стороне игроки) и задерживает штурм, пока его группы ждут на месте, пока не узнает достаточно («Нужная разведка перед атакой»), пока все посланные не доложат или не выйдет «Ожидание разведки». Найденное добавляется к известному о враге, так что «Задачи только против известного противника» может это использовать.</Russian>
+    <Russian>Нет (по умолчанию): атакует, как только первые группы осмотрели объект. Да: командир вторжения, оккупации, сосредоточенного штурма или линии фронта сначала выясняет, что там: когда разведгруппы осмотрели объект, он также отправляет игроков на разведку (если есть C2ISTAR и на его стороне игроки) и задерживает штурм, пока его группы ждут на месте, пока не узнает достаточно («Нужная разведка перед атакой»), пока все посланные не доложат или не выйдет «Ожидание разведки». Найденное добавляется к известному о враге, так что «Задачи по известному врагу» может это использовать.</Russian>
 </Key>
 <Key ID="STR_ALIVE_OPCOM_KNOWN_TARGETS">
     <English>Targets Only What It Knows</English>
@@ -1398,7 +1398,7 @@
     <English>Intel Needed Before Attacking</English>
     <Chinesesimp>进攻前所需情报</Chinesesimp>
     <Chinese>攻擊前所需情報</Chinese>
-    <Spanish>Inteligencia necesaria antes de atacar</Spanish>
+    <Spanish>Inteligencia antes de atacar</Spanish>
     <French>Renseignement requis avant l'attaque</French>
     <Portuguese>Intel necessária antes de atacar</Portuguese>
     <Russian>Нужная разведка перед атакой</Russian>
@@ -1410,7 +1410,7 @@
     <Chinese>指揮官在攻擊目標前必須對當地情況有多少把握，0 到 1（預設 0.5）。當它在過去 10 分鐘內看到的範圍涵蓋目標周圍至少一半地面時即為確定；不足的話算得較少，超過 30 分鐘的完全不算。關閉戰場偵察時此設定無作用。</Chinese>
     <Spanish>Cuán seguro debe estar el comandante de lo que hay en el objetivo antes de atacar, de 0 a 1 (0.5 por defecto). Está seguro cuando lo que ha visto cubre al menos la mitad del terreno alrededor del objetivo, visto en los últimos 10 minutos; menos cuenta menos, y nada cuenta pasados 30 minutos. Con Reconocimiento del campo de batalla desactivado, no hace nada.</Spanish>
     <French>À quel point le commandant doit être sûr de ce qui se trouve sur l'objectif avant d'attaquer, de 0 à 1 (0.5 par défaut). Il est sûr quand ce qu'il a vu couvre au moins la moitié du terrain autour de l'objectif, observé au cours des 10 dernières minutes; moins que cela compte moins, et plus rien ne compte après 30 minutes. Sans effet si Reconnaissance du champ de bataille est désactivée.</French>
-    <Portuguese>Quão seguro o comandante precisa estar do que há no objetivo antes de atacar, de 0 a 1 (0.5 é o padrão). Ele tem certeza quando o que viu cobre pelo menos metade do terreno em volta do objetivo, visto nos últimos 10 minutos; menos que isso vale menos, e nada conta depois de 30 minutos. Com Reconhecimento do campo de batalha desligado, isto não faz nada.</Portuguese>
+    <Portuguese>Quão seguro o comandante precisa estar do que há no objetivo antes de atacar, de 0 a 1 (0.5 é o padrão). Ele tem certeza quando o que viu cobre pelo menos metade do terreno em volta do objetivo, visto nos últimos 10 minutos; menos que isso vale menos, e nada conta depois de 30 minutos. Com «Reconhecimento de campo» desligado, isto não faz nada.</Portuguese>
     <Russian>Насколько командир должен быть уверен в том, что находится на объекте, прежде чем атаковать, от 0 до 1 (по умолчанию 0,5). Он уверен, когда увиденное за последние 10 минут покрывает хотя бы половину местности вокруг объекта; более старые данные весят меньше, а через 30 минут не учитываются. При выключенной «Разведке поля боя» ничего не делает.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
@@ -1430,7 +1430,7 @@
     <Chinese>指揮官為弄清目標情況而延後突擊的最長時間，以分鐘計（預設 20，至少 1）。時間到後按已知情報發起突擊。關閉戰場偵察時此設定無作用。</Chinese>
     <Spanish>Lo máximo que el comandante retiene un asalto mientras averigua qué hay en el objetivo, en minutos (20 por defecto, al menos 1). Cuando se agota, el asalto sigue adelante con lo que se sabe. Con Reconocimiento del campo de batalla desactivado, no hace nada.</Spanish>
     <French>Durée maximale, en minutes, pendant laquelle le commandant retient un assaut le temps de découvrir ce qui se trouve sur l'objectif (20 par défaut, au moins 1). À son terme, l'assaut a lieu avec les informations connues. Sans effet si Reconnaissance du champ de bataille est désactivée.</French>
-    <Portuguese>O máximo que o comandante segura um assalto enquanto descobre o que há no objetivo, em minutos (20 é o padrão, mínimo 1). Quando o tempo acaba, o assalto segue com o que se sabe. Com Reconhecimento do campo de batalha desligado, isto não faz nada.</Portuguese>
+    <Portuguese>O máximo que o comandante segura um assalto enquanto descobre o que há no objetivo, em minutos (20 é o padrão, mínimo 1). Quando o tempo acaba, o assalto segue com o que se sabe. Com «Reconhecimento de campo» desligado, isto não faz nada.</Portuguese>
     <Russian>Наибольшее время в минутах, на которое командир задерживает штурм, выясняя, что на объекте (по умолчанию 20, минимум 1). Когда оно выходит, штурм начинается по тому, что известно. При выключенной «Разведке поля боя» ничего не делает.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
@@ -1438,8 +1438,8 @@
     <English>Recon By Special Forces Only</English>
     <Chinesesimp>仅由特种部队侦察</Chinesesimp>
     <Chinese>僅由特種部隊偵察</Chinese>
-    <Spanish>Reconocimiento solo por fuerzas especiales</Spanish>
-    <French>Reco par les forces spéciales uniquement</French>
+    <Spanish>Reconocer: solo fuerzas especiales</Spanish>
+    <French>Reco par forces spéciales seules</French>
     <Portuguese>Recon só por Forças Especiais</Portuguese>
     <Russian>Разведка только спецназом</Russian>
 </Key>
@@ -1457,9 +1457,9 @@
     <English>Players' Recon Tasks</English>
     <Chinese>玩家偵察任務</Chinese>
     <Chinesesimp>玩家侦察任务</Chinesesimp>
-    <Spanish>Tareas de reconocimiento para jugadores</Spanish>
-    <French>Missions de reconnaissance des joueurs</French>
-    <Portuguese>Tarefas de reconhecimento dos jogadores</Portuguese>
+    <Spanish>Reconocimiento para jugadores</Spanish>
+    <French>Reconnaissance des joueurs</French>
+    <Portuguese>Reconhecimento dos jogadores</Portuguese>
     <Russian>Разведзадачи для игроков</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
@@ -1489,7 +1489,7 @@
     <Chinese>否（預設）：指揮官不公開其發現。是：在指揮官陣營玩家的地圖上顯示：每個正在偵查的目標周圍一塊區域，未有足夠把握前為黃色，之後為紅色，標示看到的小隊數與把握程度，每個看到的小隊一個點。目標被佔領或放棄後消失。關閉戰場偵察時此設定無作用。</Chinese>
     <Spanish>No (por defecto) se guarda para sí lo que descubre el comandante. Sí lo muestra en los mapas de los jugadores de su bando: un área alrededor de cada objetivo que está investigando, amarilla hasta que esté lo bastante seguro y roja después, con cuántos grupos ha visto y cuán seguro está, y un punto por cada grupo visto. Desaparecen cuando el objetivo se toma o se abandona. Con Reconocimiento del campo de batalla desactivado, no hace nada.</Spanish>
     <French>Non (par défaut) garde pour lui ce que le commandant découvre. Oui l'affiche sur les cartes des joueurs du camp du commandant: une zone autour de chaque objectif sur lequel il se renseigne, jaune tant qu'il n'est pas assez sûr et rouge ensuite, avec le nombre de groupes qu'il a vus et son degré de certitude, plus un point pour chaque groupe repéré. Ils disparaissent quand l'objectif est pris ou abandonné. Sans effet si Reconnaissance du champ de bataille est désactivée.</French>
-    <Portuguese>Não (o padrão) guarda para si o que o comandante descobre. Sim mostra nos mapas dos jogadores do lado do comandante: uma área em volta de cada objetivo que ele está investigando, amarela até ele ter certeza suficiente e vermelha depois, com quantos grupos ele viu e quão seguro está, e um ponto para cada grupo visto. Somem quando o objetivo é tomado ou abandonado. Com Reconhecimento do campo de batalha desligado, isto não faz nada.</Portuguese>
+    <Portuguese>Não (o padrão) guarda para si o que o comandante descobre. Sim mostra nos mapas dos jogadores do lado do comandante: uma área em volta de cada objetivo que ele está investigando, amarela até ele ter certeza suficiente e vermelha depois, com quantos grupos ele viu e quão seguro está, e um ponto para cada grupo visto. Somem quando o objetivo é tomado ou abandonado. Com «Reconhecimento de campo» desligado, isto não faz nada.</Portuguese>
     <Russian>Нет (по умолчанию): командир держит выясненное при себе. Да: показывает это на картах игроков своей стороны: зону вокруг каждого объекта, о котором он собирает сведения, жёлтую, пока он недостаточно уверен, и красную после, с подписью, сколько групп он видел и насколько уверен, и точку на каждую замеченную группу. Они исчезают, когда объект взят или брошен. При выключенной «Разведке поля боя» ничего не делает.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
@@ -1549,7 +1549,7 @@
     <Spanish>Solicitudes de refuerzo táctico</Spanish>
     <French>Demandes de renfort tactique</French>
     <Portuguese>Pedidos de reforço tático</Portuguese>
-    <Russian>Запросы тактического подкрепления</Russian>
+    <Russian>Запросы подкрепления</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_OPCOM_CALL_FOR_HELP_COMMENT">
@@ -1583,9 +1583,9 @@
     <English>Custom Radios (classnames)</English>
     <Chinese>自訂無線電（類別名稱）</Chinese>
     <Chinesesimp>自定义无线电（类名）</Chinesesimp>
-    <Spanish>Radios personalizadas (nombres de clase)</Spanish>
-    <French>Radios personnalisées (noms de classe)</French>
-    <Portuguese>Rádios personalizados (nomes de classe)</Portuguese>
+    <Spanish>Radios propias (clases)</Spanish>
+    <French>Radios perso. (classes)</French>
+    <Portuguese>Rádios próprios (classes)</Portuguese>
     <Russian>Свои рации (имена классов)</Russian>
 </Key>
 <Key ID="STR_ALIVE_OPCOM_PLAYER_SIGHTINGS">
@@ -1670,10 +1670,10 @@
     <English>Any commander that doesn't start the mission as Insurgency (Asymmetric). Yes sends a motorised or mechanised group to pick up the survivors when one of this commander's aircraft goes down and there is nobody on its side to give a rescue task to, then brings them back to a Logistics Hub, the HQ or a quiet objective. The nearest free group within 6 km goes, one with a free seat for each survivor first, one rescue at a time, once no known enemy is within 500 m of the survivors. Needs a C2ISTAR module, which spots the crews: pilots who eject always, and crews who come down with their aircraft only with CSAR Starts At The Crash Site on. No (the default) leaves survivors where they came down.</English>
     <Chinesesimp>适用于开局不是“叛乱（非对称）”的指挥官。是：当本指挥官的飞机坠毁而本阵营没有人可接救援任务时，派一个摩托化或机械化小组去接幸存者，再把他们送回后勤枢纽、指挥部或平静目标。6 公里内最近的空闲小组前往，优先选能让每名幸存者都有座位的，一次只执行一项救援，且要等幸存者 500 米内没有已知敌人。需要 C2ISTAR 模块来发现机组人员：弹射跳伞的飞行员总能发现，随飞机一起落地的机组只有在开启“CSAR 从坠机点开始”时才能发现。否（默认）：幸存者留在落地处。</Chinesesimp>
     <Chinese>任何任務開始時不是叛亂（不對稱）的指揮官。是：當此指揮官的飛行器墜毀且己方無人可接救援任務時，派一個摩托化或機械化小隊接走倖存者，再送回後勤樞紐、指揮部或平靜目標。派 6 公里內最近的空閒小隊，座位足夠載所有倖存者者優先，一次只做一件救援，且倖存者 500 公尺內沒有已知敵人時才出發。需要 C2ISTAR 模組來發現機組員：彈射的飛行員一律算，隨機墜地的機組員只有在啟用 CSAR 從墜機點開始時才算。否（預設）：倖存者留在墜落處。</Chinese>
-    <Spanish>Cualquier comandante que no empiece la misión como Insurgencia (asimétrica). Sí envía un grupo motorizado o mecanizado a recoger a los supervivientes cuando cae una aeronave de este comandante y no hay nadie en su bando a quien dar una tarea de rescate, y los lleva de vuelta a un Centro logístico, al cuartel general o a un objetivo tranquilo. Va el grupo libre más cercano a menos de 6 km, primero uno con un asiento libre para cada superviviente, un rescate cada vez, cuando no hay enemigos conocidos a menos de 500 m de los supervivientes. Necesita un módulo C2ISTAR, que localiza a las tripulaciones: a los pilotos que se eyectan siempre, y a las tripulaciones que caen con su aeronave solo con CSAR empieza en el lugar del siniestro activado. No (por defecto) deja a los supervivientes donde cayeron.</Spanish>
+    <Spanish>Cualquier comandante que no empiece la misión como Insurgencia (asimétrica). Sí envía un grupo motorizado o mecanizado a recoger a los supervivientes cuando cae una aeronave de este comandante y no hay nadie en su bando a quien dar una tarea de rescate, y los lleva de vuelta a un Centro logístico, al cuartel general o a un objetivo tranquilo. Va el grupo libre más cercano a menos de 6 km, primero uno con un asiento libre para cada superviviente, un rescate cada vez, cuando no hay enemigos conocidos a menos de 500 m de los supervivientes. Necesita un módulo C2ISTAR, que localiza a las tripulaciones: a los pilotos que se eyectan siempre, y a las tripulaciones que caen con su aeronave solo con «CSAR empieza en el siniestro» activado. No (por defecto) deja a los supervivientes donde cayeron.</Spanish>
     <French>Tout commandant qui ne commence pas la mission en Insurrection (asymétrique). Oui envoie un groupe motorisé ou mécanisé récupérer les survivants quand un aéronef de ce commandant est abattu et que personne dans son camp ne peut recevoir de tâche de sauvetage, puis les ramène à un Centre logistique, au QG ou à un objectif calme. Le groupe libre le plus proche à moins de 6 km y va, de préférence un groupe avec une place libre pour chaque survivant, un sauvetage à la fois, une fois qu'aucun ennemi connu n'est à moins de 500 m des survivants. Nécessite un module C2ISTAR, qui repère les équipages: toujours les pilotes qui s'éjectent, et les équipages qui tombent avec leur appareil seulement si La CSAR commence au lieu du crash est activé. Non (par défaut) laisse les survivants là où ils sont tombés.</French>
     <Portuguese>Qualquer comandante que não comece a missão como Insurgência (Assimétrica). Sim envia um grupo motorizado ou mecanizado para buscar os sobreviventes quando uma aeronave deste comandante cai e não há ninguém do lado dele para receber uma tarefa de resgate, e depois os leva a um Centro logístico, ao QG ou a um objetivo tranquilo. Vai o grupo livre mais próximo a até 6 km, de preferência um com assento livre para cada sobrevivente, um resgate por vez, quando não há inimigo conhecido a até 500 m dos sobreviventes. Precisa de um módulo C2ISTAR, que avista as tripulações: pilotos que ejetam sempre, e tripulações que caem com a aeronave somente com CSAR começa no local da queda ligado. Não (o padrão) deixa os sobreviventes onde caíram.</Portuguese>
-    <Russian>Любой командир, не начинающий миссию как «Повстанчество (асимметрия)». Да: когда самолёт или вертолёт командира сбит и на его стороне некому дать задачу спасения, он отправляет моторизованную или механизированную группу подобрать выживших и доставить их на логистический узел, в штаб или на тихий объект. Идёт ближайшая свободная группа в пределах 6 км, сначала та, где есть свободное место на каждого выжившего, по одному спасению за раз, когда в пределах 500 м от выживших нет известного врага. Нужен модуль C2ISTAR, который замечает экипажи: катапультировавшихся пилотов всегда, а экипажи, спустившиеся вместе с машиной, только при включённом «CSAR начинается на месте падения». Нет (по умолчанию): выжившие остаются там, где оказались.</Russian>
+    <Russian>Любой командир, не начинающий миссию как «Повстанчество (асимметрия)». Да: когда самолёт или вертолёт командира сбит и на его стороне некому дать задачу спасения, он отправляет моторизованную или механизированную группу подобрать выживших и доставить их на логистический узел, в штаб или на тихий объект. Идёт ближайшая свободная группа в пределах 6 км, сначала та, где есть свободное место на каждого выжившего, по одному спасению за раз, когда в пределах 500 м от выживших нет известного врага. Нужен модуль C2ISTAR, который замечает экипажи: катапультировавшихся пилотов всегда, а экипажи, спустившиеся вместе с машиной, только при включённом «CSAR с места падения». Нет (по умолчанию): выжившие остаются там, где оказались.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_OPCOM_SHIP_START">
@@ -1819,10 +1819,10 @@
     <English>Hold waves while a player is within (m)</English>
     <Chinesesimp>玩家在此距离内时暂缓波次（米）</Chinesesimp>
     <Chinese>玩家在此距離內時暫緩波次（公尺）</Chinese>
-    <Spanish>Retener oleadas si hay un jugador a menos de (m)</Spanish>
-    <French>Retenir les vagues tant qu'un joueur est à moins de (m)</French>
+    <Spanish>Retener si hay jugador a (m)</Spanish>
+    <French>Retenir si joueur à moins de (m)</French>
     <Portuguese>Reter ondas com jogador a até (m)</Portuguese>
-    <Russian>Держать волны, пока игрок в радиусе (м)</Russian>
+    <Russian>Держать волны: игрок ближе (м)</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_OPCOM_SHIP_HOLD_RADIUS_COMMENT">
@@ -2011,7 +2011,7 @@
     <Spanish>Mensajes de eventos insurgentes:</Spanish>
     <French>Messages d'événements insurgés:</French>
     <Portuguese>Mensagens de eventos insurgentes:</Portuguese>
-    <Russian>Сообщения о событиях повстанцев:</Russian>
+    <Russian>Сообщения о повстанцах:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_OPCOM_ASYM_EVENTMSG_COMMENT">
@@ -2051,7 +2051,7 @@
     <Spanish>IA amiga desactiva instalaciones:</Spanish>
     <French>L'IA amie désactive les installations:</French>
     <Portuguese>IA amiga desativa instalações:</Portuguese>
-    <Russian>Дружественный ИИ отключает установки:</Russian>
+    <Russian>Свой ИИ отключает установки:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_OPCOM_ASYM_FRIENDLY_DISABLE_COMMENT">
@@ -2059,7 +2059,7 @@
     <Chinese>僅限叛亂（不對稱）。控制友軍（非叛亂分子）AI 部隊能否在沒有玩家手動按住互動動作的情況下癱瘓此叛亂 OPCOM 的設施（IED 工廠、招募總部、武器庫）。每 30 秒檢查一次。\n\n• 關閉：只有玩家能透過按住動作癱瘓。\n• 接近：友軍 AI 在其 150 公尺內停留滿拆除前需停留的分鐘數所設時間（預設 5）後癱瘓。玩家小組中的單位不計。\n• 佔領目標：當友方 OPCOM 在設施 200 公尺內防守自己的目標時（即其部隊與敵軍都在場），目標上的設施會被癱瘓。僅僅拿下並佔著的目標不算。\n• 兩者：任一條件，先到者為準。</Chinese>
     <Chinesesimp>仅限“叛乱（非对称）”。控制友军（非叛军）AI 部队能否在没有玩家手动按住交互动作的情况下瘫痪该叛军 OPCOM 的设施（IED工厂、招募总部、武器仓库）。每 30 秒检查一次。\n\n• 关闭：只有玩家能通过按住动作瘫痪。\n• 接近：友军 AI 在设施 150 米内停留达到“拆除前需停留的分钟数”（默认 5）后瘫痪。玩家小组中的单位不算。\n• 占领目标：当友军 OPCOM 正在防守其某个位于设施 200 米内的目标时（即己方与敌方部队都在场），该目标处的设施被瘫痪。仅仅占领并守住的目标不算。\n• 两者：两种任一，以先满足者为准。</Chinesesimp>
     <Spanish>Solo Insurgencia (asimétrica). Controla si las fuerzas IA ALIADAS (no insurgentes) pueden desactivar las instalaciones de este OPCOM insurgente (fábricas de IEDs, cuarteles de reclutamiento, depósitos de armas) sin que un jugador mantenga la acción de interacción. Se comprueba cada 30 segundos.\n\n• Desactivado: solo los jugadores pueden desactivarlas, con la acción mantenida.\n• Proximidad: se desactivan cuando la IA aliada ha estado a menos de 150 m durante el tiempo fijado en Minutos cerca antes de desmantelar (5 por defecto). Las unidades del grupo de un jugador no cuentan.\n• Captura de objetivo: las instalaciones de un objetivo se desactivan mientras un OPCOM aliado defiende uno de sus objetivos a menos de 200 m, lo que ocurre cuando hay allí fuerzas suyas y enemigas. Un objetivo que simplemente ha tomado y controla no cuenta.\n• Ambos: cualquiera de las dos, lo que ocurra antes.</Spanish>
-    <French>Insurrection (asymétrique) uniquement. Détermine si les forces IA AMIES (non insurgées) peuvent désactiver les installations de cet OPCOM insurgé (fabriques d'IED, QG de recrutement, dépôts d'armes) sans qu'un joueur maintienne manuellement l'action d'interaction. Vérifié toutes les 30 secondes.\n\n• Désactivé: seuls les joueurs peuvent les désactiver, avec l'action à maintenir.\n• Proximité: désactivée une fois que l'IA amie est restée à moins de 150m pendant le temps indiqué dans Minutes à proximité avant démantèlement (5 par défaut). Les unités du groupe d'un joueur ne comptent pas.\n• Capture d'objectif: les installations d'un objectif sont désactivées pendant qu'un OPCOM ami défend l'un de ses propres objectifs à moins de 200m, ce qui arrive quand ses forces et les forces ennemies s'y trouvent toutes deux. Un objectif simplement pris et tenu ne compte pas.\n• Les deux: l'un ou l'autre, selon ce qui arrive en premier.</French>
+    <French>Insurrection (asymétrique) uniquement. Détermine si les forces IA AMIES (non insurgées) peuvent désactiver les installations de cet OPCOM insurgé (fabriques d'IED, QG de recrutement, dépôts d'armes) sans qu'un joueur maintienne manuellement l'action d'interaction. Vérifié toutes les 30 secondes.\n\n• Désactivé: seuls les joueurs peuvent les désactiver, avec l'action à maintenir.\n• Proximité: désactivée une fois que l'IA amie est restée à moins de 150m pendant le temps indiqué dans « Minutes avant démantèlement » (5 par défaut). Les unités du groupe d'un joueur ne comptent pas.\n• Capture d'objectif: les installations d'un objectif sont désactivées pendant qu'un OPCOM ami défend l'un de ses propres objectifs à moins de 200m, ce qui arrive quand ses forces et les forces ennemies s'y trouvent toutes deux. Un objectif simplement pris et tenu ne compte pas.\n• Les deux: l'un ou l'autre, selon ce qui arrive en premier.</French>
     <Portuguese>Somente Insurgência (Assimétrica). Controla se forças de IA ALIADAS (não insurgentes) podem desativar as instalações deste OPCOM insurgente (fábricas de IEDs, QGs de Recrutamento, depósitos de armas) sem que um jogador segure manualmente a ação de interação. Verificado a cada 30 segundos.\n\n• Desativado: somente jogadores podem desativá-las, pela ação de segurar.\n• Proximidade: desativada quando a IA aliada fica a até 150m dela pelo tempo definido em Minutos perto antes de desmontar (5 por padrão). Unidades no grupo de um jogador não contam.\n• Captura de objetivo: instalações em um objetivo são desativadas enquanto um OPCOM aliado está defendendo um dos próprios objetivos a até 200m dela, o que acontece quando as forças dele e as inimigas estão lá. Um objetivo que ele simplesmente tomou e controla não conta.\n• Ambos: qualquer um dos dois, o que ocorrer primeiro.</Portuguese>
     <Russian>Только повстанчество (асимметрия). Определяет, могут ли ДРУЖЕСТВЕННЫЕ (не повстанческие) силы ИИ отключать объекты этого повстанческого OPCOM (фабрики СВУ, вербовочные штабы, склады оружия) без того, чтобы игрок вручную удерживал действие. Проверяется каждые 30 секунд.\n\n• Выкл.: отключить могут только игроки удерживаемым действием.\n• Близость: отключаются, когда дружественный ИИ пробыл в пределах 150 м время, заданное в «Минут рядом до демонтажа» (по умолчанию 5). Юниты в группе игрока не считаются.\n• Захват объекта: объекты на объекте отключаются, пока дружественный OPCOM обороняет один из своих объектов в пределах 200 м, что происходит, когда там и его, и вражеские силы. Объект, просто взятый и удерживаемый, не считается.\n• Оба: любое из двух, что наступит раньше.</Russian>
 </Key>
@@ -2069,7 +2069,7 @@
     <Chinese>拆除前需停留的分鐘數：</Chinese>
     <Chinesesimp>拆除前需停留的分钟数：</Chinesesimp>
     <Spanish>Minutos cerca antes de desmantelar:</Spanish>
-    <French>Minutes à proximité avant démantèlement:</French>
+    <French>Minutes avant démantèlement:</French>
     <Portuguese>Minutos perto antes de desmontar:</Portuguese>
     <Russian>Минут рядом до демонтажа:</Russian>
 </Key>
@@ -2207,10 +2207,10 @@
     <English>Recruit only what placements place:</English>
     <Chinesesimp>仅招募部署模块放置的单位类型:</Chinesesimp>
     <Chinese>僅招募部署模組所放置的單位：</Chinese>
-    <Spanish>Reclutar solo lo que ponen las colocaciones:</Spanish>
+    <Spanish>Reclutar solo lo colocado:</Spanish>
     <French>Recruter seulement ce qui est placé:</French>
-    <Portuguese>Recrutar só o que os módulos posicionam:</Portuguese>
-    <Russian>Набирать только то, что размещают модули:</Russian>
+    <Portuguese>Recrutar só o que é posicionado:</Portuguese>
+    <Russian>Набор как в расстановке:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_OPCOM_ASYM_RECRUIT_FOLLOWS_PLACEMENTS_COMMENT">
@@ -2393,10 +2393,10 @@
     <English>Recruiter HVT Task Chance (%)</English>
     <Chinesesimp>招募者 HVT 任务几率 (%)</Chinesesimp>
     <Chinese>招募者 HVT 任務機率（%）</Chinese>
-    <Spanish>Probabilidad de tarea HVT de reclutador (%)</Spanish>
+    <Spanish>Prob. tarea de reclutador (%)</Spanish>
     <French>Chance de tâche HVT recruteur (%)</French>
-    <Portuguese>Chance de tarefa HVT do recrutador (%)</Portuguese>
-    <Russian>Шанс задачи на HVT-вербовщика (%)</Russian>
+    <Portuguese>Chance: tarefa de recrutador (%)</Portuguese>
+    <Russian>Шанс задачи: вербовщик (%)</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_OPCOM_RECRUITER_TASK_CHANCE_COMMENT">
@@ -2889,7 +2889,7 @@
     <Chinese>發射間隔（分鐘）</Chinese>
     <Chinesesimp>发射间隔（分钟）</Chinesesimp>
     <Spanish>Espera entre lanzamientos (minutos)</Spanish>
-    <French>Attente entre les lancements (minutes)</French>
+    <French>Attente entre lancements (min)</French>
     <Portuguese>Espera entre lançamentos (minutos)</Portuguese>
     <Russian>Пауза между запусками (минуты)</Russian>
 </Key>
@@ -2945,9 +2945,9 @@
     <English>Mech Inf Dismount</English>
     <Chinese>機械化步兵下車</Chinese>
     <Chinesesimp>机械化步兵下车</Chinesesimp>
-    <Spanish>Desembarco de infantería mecanizada</Spanish>
-    <French>Débarquement de l'infanterie mécanisée</French>
-    <Portuguese>Desembarque da infantaria mecanizada</Portuguese>
+    <Spanish>Desembarco mecanizado</Spanish>
+    <French>Débarquement mécanisé</French>
+    <Portuguese>Desembarque mecanizado</Portuguese>
     <Russian>Спешивание мотопехоты</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
@@ -2964,10 +2964,10 @@
     <English>Report Mission Critical Events</English>
     <Chinese>報告任務關鍵事件</Chinese>
     <Chinesesimp>报告任务关键事件</Chinesesimp>
-    <Spanish>Informar de eventos críticos de la misión</Spanish>
-    <French>Signaler les événements critiques de la mission</French>
+    <Spanish>Informar de eventos críticos</Spanish>
+    <French>Signaler événements critiques</French>
     <Portuguese>Relatar eventos críticos da missão</Portuguese>
-    <Russian>Сообщать о критических событиях миссии</Russian>
+    <Russian>Сообщать о важных событиях</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_OPCOM_KEY_MOMENTS_COMMENT">
@@ -2993,10 +2993,10 @@
     <English>Every 15, 30 or 60 minutes the commander tells its own side over the HQ radio how strong it is: its groups in the field by type (infantry, motorised, mechanised, armour, artillery, anti-air, naval; only the types it has), counted live, and the reinforcement pool Military Logistics has left for its factions. Nothing about the enemy. Works with or without Report Mission Critical Events, and says nothing while the commander is paused. Off (the default) sends no report.</English>
     <Chinese>指揮官每 15、30 或 60 分鐘透過指揮部無線電告知己方陣營其實力：野戰中的小隊按類型（步兵、摩托化、機械化、裝甲車輛、火砲、防空、海軍；僅列它擁有的類型）即時計數，以及軍事後勤為其派系剩下的增援兵力池。不提及任何敵情。無論是否啟用報告任務關鍵事件都有效，指揮官暫停時不發言。關閉（預設）則不發送。</Chinese>
     <Chinesesimp>每隔 15、30 或 60 分钟，指挥官通过指挥部无线电向己方通报实力：按类型列出战场上的小组（步兵、摩托化、机械化、装甲车辆、火炮、防空、海军；只列它拥有的类型），实时统计，以及军事后勤为其派系保留的增援兵力池。不涉及敌人情况。无论是否开启“报告任务关键事件”都有效，指挥官暂停时不通报。关闭（默认）则不发送。</Chinesesimp>
-    <Spanish>Cada 15, 30 o 60 minutos, el comandante informa a su bando por la radio del cuartel general de su fuerza: sus grupos en el terreno por tipo (infantería, motorizados, mecanizados, blindados, artillería, antiaéreos, navales; solo los tipos que tiene), contados en el momento, y la reserva de refuerzos que Logística militar tiene para sus facciones. Nada sobre el enemigo. Funciona con o sin Informar de eventos críticos de la misión, y no dice nada mientras el comandante está en pausa. Desactivado (por defecto) no envía informes.</Spanish>
-    <French>Toutes les 15, 30 ou 60 minutes, le commandant indique à son propre camp sur la radio du QG sa force: ses groupes sur le terrain par type (infanterie, motorisé, mécanisé, blindé, artillerie, antiaérien, naval; uniquement les types qu'il possède), comptés en direct, et la réserve de renforts que Logistique militaire a encore pour ses factions. Rien sur l'ennemi. Fonctionne avec ou sans Signaler les événements critiques de la mission, et ne dit rien pendant que le commandant est en pause. Désactivé (par défaut) n'envoie aucun rapport.</French>
+    <Spanish>Cada 15, 30 o 60 minutos, el comandante informa a su bando por la radio del cuartel general de su fuerza: sus grupos en el terreno por tipo (infantería, motorizados, mecanizados, blindados, artillería, antiaéreos, navales; solo los tipos que tiene), contados en el momento, y la reserva de refuerzos que Logística militar tiene para sus facciones. Nada sobre el enemigo. Funciona con o sin «Informar de eventos críticos», y no dice nada mientras el comandante está en pausa. Desactivado (por defecto) no envía informes.</Spanish>
+    <French>Toutes les 15, 30 ou 60 minutes, le commandant indique à son propre camp sur la radio du QG sa force: ses groupes sur le terrain par type (infanterie, motorisé, mécanisé, blindé, artillerie, antiaérien, naval; uniquement les types qu'il possède), comptés en direct, et la réserve de renforts que Logistique militaire a encore pour ses factions. Rien sur l'ennemi. Fonctionne avec ou sans « Signaler événements critiques », et ne dit rien pendant que le commandant est en pause. Désactivé (par défaut) n'envoie aucun rapport.</French>
     <Portuguese>A cada 15, 30 ou 60 minutos o comandante informa o seu próprio lado, pelo rádio do QG, da sua força: os seus grupos no terreno por tipo (infantaria, motorizada, mecanizada, blindados, artilharia, antiaérea, naval; só os tipos que tem), contados em tempo real, e a reserva de reforços que a Logística Militar ainda tem para as suas facções. Nada sobre o inimigo. Funciona com ou sem Anunciar momentos-chave, e não diz nada enquanto o comandante está em pausa. Desativado (padrão): não envia relatórios.</Portuguese>
-    <Russian>Каждые 15, 30 или 60 минут командир сообщает своей стороне по радио штаба о своей силе: группы в поле по типам (пехота, моторизованные, механизированные, бронетехника, артиллерия, ПВО, флот; только имеющиеся типы), подсчитанные на текущий момент, и резерв подкреплений, оставшийся у военной логистики для его фракций. Ничего о враге. Работает с «Сообщать о критических событиях миссии» и без него и молчит, пока командир на паузе. «Выкл.» (по умолчанию): отчётов нет.</Russian>
+    <Russian>Каждые 15, 30 или 60 минут командир сообщает своей стороне по радио штаба о своей силе: группы в поле по типам (пехота, моторизованные, механизированные, бронетехника, артиллерия, ПВО, флот; только имеющиеся типы), подсчитанные на текущий момент, и резерв подкреплений, оставшийся у военной логистики для его фракций. Ничего о враге. Работает с «Сообщать о важных событиях» и без него и молчит, пока командир на паузе. «Выкл.» (по умолчанию): отчётов нет.</Russian>
 </Key>
 <Key ID="STR_ALIVE_OPCOM_HINT_FORCE">
     <English>Force Report</English>
@@ -3082,9 +3082,9 @@
     <Chinese>敵意存在乘數：</Chinese>
     <Chinesesimp>敌意存在乘数：</Chinesesimp>
     <Spanish>Multiplicador de presencia hostil:</Spanish>
-    <French>Multiplicateur d'hostilité par présence:</French>
+    <French>Mult. d'hostilité par présence:</French>
     <Portuguese>Multiplicador de presença hostil:</Portuguese>
-    <Russian>Множитель присутствия враждебности:</Russian>
+    <Russian>Враждебность: присутствие:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_OPCOM_HOSTILITY_PRESENCE_MULTIPLIER_COMMENT">
@@ -3103,7 +3103,7 @@
     <Spanish>Multiplicador hostil. instalaciones:</Spanish>
     <French>Multiplicateur hostilité installations:</French>
     <Portuguese>Multiplicador hostil. instalações:</Portuguese>
-    <Russian>Множитель враждебности установок:</Russian>
+    <Russian>Враждебность: установки:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_OPCOM_HOSTILITY_INSTALLATION_MULTIPLIER_COMMENT">
@@ -3122,7 +3122,7 @@
     <Spanish>Intervalo hostil. instal. (min):</Spanish>
     <French>Intervalle hostilité install. (min):</French>
     <Portuguese>Intervalo hostil. instal. (min):</Portuguese>
-    <Russian>Интервал враждебности установок (мин):</Russian>
+    <Russian>Враждебность: интервал (мин):</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_OPCOM_HOSTILITY_INSTALLATION_INTERVAL_COMMENT">
@@ -3186,10 +3186,10 @@
     <English>Scales how strongly hearts-and-minds progress slows insurgent recruitment in a settlement (longer waits between attempts and a lower success chance). 1 = default, higher = stronger, 0 = off. With C2ISTAR's Enable Civic-State COIN Model off, only the support players earn with hearts-and-minds tasks counts, so a settlement where none have been done doesn't slow recruitment. With it on, the settlement's civic phase also lowers the success chance, even at 0.</English>
     <Chinese>縮放 Hearts and Minds 進展減緩叛亂分子在聚居地招募的強度（招募嘗試間隔更長、成功機率更低）。1 = 預設，更高 = 更強，0 = 關閉。當 C2ISTAR 的「啟用民情狀態反叛亂模型」關閉時，只計算玩家透過 Hearts and Minds 任務取得的支持度，因此尚未執行任何任務的聚居地不會減緩招募。開啟時，即使設為 0，聚居地的民意階段仍會降低招募成功機率。</Chinese>
     <Chinesesimp>缩放 Hearts and Minds 进展减缓叛乱分子在乡镇招募的强度（招募尝试间隔更长、成功几率更低）。1 = 默认，更高 = 更强，0 = 关闭。当 C2ISTAR 的“启用民情状态反叛乱模型”关闭时，只计算玩家通过 Hearts and Minds 任务获得的支持度，因此尚未执行任何任务的乡镇不会减缓招募。开启时，即使设为 0，乡镇的民意阶段仍会降低招募成功几率。</Chinesesimp>
-    <Spanish>Escala con qué fuerza el progreso de Hearts and Minds ralentiza el reclutamiento insurgente en un asentamiento (más espera entre intentos y menor probabilidad de éxito). 1 = por defecto, más alto = más fuerte, 0 = desactivado. Con Habilitar Modelo COIN de Estado Cívico de C2ISTAR desactivado, solo cuenta el apoyo que los jugadores ganan con las tareas de Hearts and Minds, así que un asentamiento donde no se ha hecho ninguna no ralentiza el reclutamiento. Si está activado, la fase cívica del asentamiento también reduce la probabilidad de éxito, incluso con 0.</Spanish>
+    <Spanish>Escala con qué fuerza el progreso de Hearts and Minds ralentiza el reclutamiento insurgente en un asentamiento (más espera entre intentos y menor probabilidad de éxito). 1 = por defecto, más alto = más fuerte, 0 = desactivado. Con «Habilitar modelo COIN cívico» de C2ISTAR desactivado, solo cuenta el apoyo que los jugadores ganan con las tareas de Hearts and Minds, así que un asentamiento donde no se ha hecho ninguna no ralentiza el reclutamiento. Si está activado, la fase cívica del asentamiento también reduce la probabilidad de éxito, incluso con 0.</Spanish>
     <French>Règle la force avec laquelle les progrès Hearts and Minds ralentissent le recrutement insurgé dans une agglomération (attente plus longue entre les tentatives et chance de réussite plus faible). 1 = par défaut, plus haut = plus fort, 0 = désactivé. Si le réglage Activer le modèle COIN d'état civique de C2ISTAR est désactivé, seul compte le soutien que les joueurs gagnent avec les tâches Hearts and Minds, donc une agglomération où aucune n'a été faite ne ralentit pas le recrutement. S'il est activé, la phase civique de l'agglomération réduit aussi la chance de réussite, même à 0.</French>
     <Portuguese>Escala a intensidade com que o progresso de Hearts and Minds desacelera o recrutamento insurgente num assentamento (esperas mais longas entre tentativas e menor chance de sucesso). 1 = padrão, mais alto = mais forte, 0 = desligado. Com Ativar Modelo COIN de Estado Cívico do C2ISTAR desligado, só conta o apoio que os jogadores ganham com as tarefas de Hearts and Minds, portanto um assentamento onde nenhuma foi feita não desacelera o recrutamento. Com ele ligado, a fase cívica do assentamento também reduz a chance de sucesso, mesmo em 0.</Portuguese>
-    <Russian>Масштабирует, насколько сильно прогресс Hearts and Minds замедляет вербовку повстанцев в поселении (дольше паузы между попытками и ниже шанс успеха). 1 = по умолчанию, больше = сильнее, 0 = выключено. Если в C2ISTAR выключена «Включить модель гражданского состояния COIN», учитывается только поддержка, которую игроки получают за задания Hearts and Minds, поэтому поселение, где ни одно задание не выполнено, вербовку не замедляет. Если она включена, гражданская фаза поселения тоже снижает шанс успеха, даже при 0.</Russian>
+    <Russian>Масштабирует, насколько сильно прогресс Hearts and Minds замедляет вербовку повстанцев в поселении (дольше паузы между попытками и ниже шанс успеха). 1 = по умолчанию, больше = сильнее, 0 = выключено. Если в C2ISTAR выключена «Модель COIN населения», учитывается только поддержка, которую игроки получают за задания Hearts and Minds, поэтому поселение, где ни одно задание не выполнено, вербовку не замедляет. Если она включена, гражданская фаза поселения тоже снижает шанс успеха, даже при 0.</Russian>
 </Key>
 <Key ID="STR_ALIVE_OPCOM_CIVIC_INSTALLATION_MULTIPLIER">
     <English>Civic installation multiplier:</English>
@@ -3224,10 +3224,10 @@
     <English>Percent chance for insurgent retaliation after a Hearts and Minds success improves a settlement. 0 disables retaliation; higher values make successful civic outcomes riskier. Only applies when C2ISTAR's Enable Civic-State COIN Model is Yes.</English>
     <Chinese>「人心爭奪」成功改善聚居地後，叛亂分子報復的百分比機率。0 禁用報復；較高的值使成功的民意成果更具風險。僅在 C2ISTAR 的「啟用民情狀態反叛亂模型」為是時生效。</Chinese>
     <Chinesesimp>「人心争夺」成功改善乡镇后，叛乱分子报复的百分比几率。0 禁用报复；较高的值使成功的民意成果更具风险。仅在 C2ISTAR 的「启用民情状态反叛乱模型」为是时生效。</Chinesesimp>
-    <Spanish>Porcentaje de probabilidad de represalia insurgente tras un éxito de «Corazones y Mentes» que mejora un asentamiento. 0 desactiva las represalias; valores mayores hacen que los buenos resultados cívicos sean más arriesgados. Solo se aplica cuando Habilitar Modelo COIN de Estado Cívico de C2ISTAR está en Sí.</Spanish>
+    <Spanish>Porcentaje de probabilidad de represalia insurgente tras un éxito de «Corazones y Mentes» que mejora un asentamiento. 0 desactiva las represalias; valores mayores hacen que los buenos resultados cívicos sean más arriesgados. Solo se aplica cuando «Habilitar modelo COIN cívico» de C2ISTAR está en Sí.</Spanish>
     <French>Pourcentage de chance de représailles insurgées après qu'un succès « Cœurs et Esprits » améliore une agglomération. 0 désactive les représailles; des valeurs plus élevées rendent les succès civiques plus risqués. Ne s'applique que lorsque Activer le modèle COIN d'état civique de C2ISTAR est sur Oui.</French>
     <Portuguese>Porcentagem de chance de retaliação insurgente após um sucesso de «Corações e Mentes» melhorar um assentamento. 0 desativa a retaliação; valores maiores tornam resultados cívicos bem-sucedidos mais arriscados. Só se aplica quando Ativar Modelo COIN de Estado Cívico do C2ISTAR está em Sim.</Portuguese>
-    <Russian>Процент вероятности повстанческого возмездия после того, как успех «Сердец и умов» улучшает поселение. 0 отключает возмездие; большие значения делают успешные гражданские итоги более рискованными. Действует, только когда в C2ISTAR параметр «Включить модель гражданского состояния COIN» установлен в «Да».</Russian>
+    <Russian>Процент вероятности повстанческого возмездия после того, как успех «Сердец и умов» улучшает поселение. 0 отключает возмездие; большие значения делают успешные гражданские итоги более рискованными. Действует, только когда в C2ISTAR параметр «Модель COIN населения» установлен в «Да».</Russian>
 </Key>
 <Key ID="STR_ALIVE_OPCOM_CIVIC_RETALIATION_INTENSITY">
     <English>Civic retaliation intensity:</English>
@@ -3243,10 +3243,10 @@
     <English>Scales the severity of insurgent backlash against improving settlements. 1 = default behaviour; higher values produce stronger retaliatory actions. Only applies when C2ISTAR's Enable Civic-State COIN Model is Yes.</English>
     <Chinese>縮放叛亂分子對改善聚居地的反彈嚴重程度。1 = 預設行為；較高的值會產生更強烈的報復行動。僅在 C2ISTAR 的「啟用民情狀態反叛亂模型」為是時生效。</Chinese>
     <Chinesesimp>缩放叛乱分子对改善乡镇的反弹严重程度。1 = 默认行为；较高的值会产生更强烈的报复行动。仅在 C2ISTAR 的「启用民情状态反叛乱模型」为是时生效。</Chinesesimp>
-    <Spanish>Escala la severidad de la reacción insurgente contra los asentamientos en mejora. 1 = comportamiento por defecto; valores mayores producen acciones de represalia más fuertes. Solo se aplica cuando Habilitar Modelo COIN de Estado Cívico de C2ISTAR está en Sí.</Spanish>
+    <Spanish>Escala la severidad de la reacción insurgente contra los asentamientos en mejora. 1 = comportamiento por defecto; valores mayores producen acciones de represalia más fuertes. Solo se aplica cuando «Habilitar modelo COIN cívico» de C2ISTAR está en Sí.</Spanish>
     <French>Mise à l'échelle de la sévérité de la réaction insurgée contre les agglomérations en cours d'amélioration. 1 = comportement par défaut; des valeurs plus élevées produisent des actions de représailles plus fortes. Ne s'applique que lorsque Activer le modèle COIN d'état civique de C2ISTAR est sur Oui.</French>
     <Portuguese>Escala a severidade da reação insurgente contra assentamentos em melhoria. 1 = comportamento padrão; valores maiores produzem ações de retaliação mais fortes. Só se aplica quando Ativar Modelo COIN de Estado Cívico do C2ISTAR está em Sim.</Portuguese>
-    <Russian>Масштабирует тяжесть повстанческой реакции против улучшающихся поселений. 1 = поведение по умолчанию; большие значения вызывают более сильные ответные действия. Действует, только когда в C2ISTAR параметр «Включить модель гражданского состояния COIN» установлен в «Да».</Russian>
+    <Russian>Масштабирует тяжесть повстанческой реакции против улучшающихся поселений. 1 = поведение по умолчанию; большие значения вызывают более сильные ответные действия. Действует, только когда в C2ISTAR параметр «Модель COIN населения» установлен в «Да».</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_OPCOM_PD_READINESS_LEVEL_COMMENT">
@@ -3553,7 +3553,7 @@
     <Spanish>Rango mínimo para rellenar</Spanish>
     <French>Grade minimum pour reboucher</French>
     <Portuguese>Patente mínima para tapar</Portuguese>
-    <Russian>Минимальное звание для засыпки</Russian>
+    <Russian>Мин. звание для засыпки</Russian>
 </Key>
 
 <!-- AI-translated; native-speaker review welcome -->
@@ -3866,9 +3866,9 @@
     <English>Force Pool Cost per Trench</English>
     <Chinese>每條戰壕的兵力池消耗</Chinese>
     <Chinesesimp>每条壕沟兵力池消耗</Chinesesimp>
-    <Spanish>Coste en reserva de fuerzas por trinchera</Spanish>
-    <French>Coût en réserve de forces par tranchée</French>
-    <Portuguese>Custo na reserva de forças por trincheira</Portuguese>
+    <Spanish>Coste de fuerzas por trinchera</Spanish>
+    <French>Coût en forces par tranchée</French>
+    <Portuguese>Custo de forças por trincheira</Portuguese>
     <Russian>Стоимость окопа из резерва сил</Russian>
 </Key>
 

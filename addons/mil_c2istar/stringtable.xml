@@ -77,20 +77,20 @@
     <English>Pick one or more equipment categories. A player gets the C2ISTAR menus if they carry any item from any ticked category (e.g. Laser Designators covers vanilla and mod-supplied designator classes); the Combat Support Tablet always counts. This only controls the menus: map intel and the COP overlay are shown whether or not the player carries an item. Categories from unloaded mods drop off the list automatically. Defaults to Laser Designators. For mod-supplied items that don't belong to a registered category, use the Custom Access Items (classnames) field below to add their classnames directly.</English>
     <Chinese>選擇一個或多個裝備類別。玩家只要攜帶任一勾選類別中的物品,即可使用 C2ISTAR 選單(例如「雷射標定器」涵蓋原版與模組提供的標定器類別);攜帶 Combat Support Tablet 一律可以使用。此設定只控制選單:無論玩家是否攜帶物品,地圖情報與 COP 疊層都會顯示。未載入模組所屬的類別會自動從清單中移除。預設為雷射標定器。若模組提供的物品不屬於任何已註冊類別,請使用下方的「自訂存取物品（類別名稱）」欄位直接加入其類別名稱。</Chinese>
     <Chinesesimp>选择一个或多个装备类别。只要玩家携带任一已勾选类别中的物品,即可使用 C2ISTAR 菜单(例如激光指示器类别涵盖原版及模组提供的指示器类);携带 Combat Support Tablet 始终可以使用。此设置只控制菜单:无论玩家是否携带物品,地图情报和 COP 叠加层都会显示。未加载模组所属的类别会自动从列表中移除。默认值为激光指示器。若模组提供的物品不属于任何已注册类别,请使用下方的自定义访问物品(类名)字段直接添加其类名。</Chinesesimp>
-    <Spanish>Seleccione una o más categorías de equipo. El jugador obtiene los menús de C2ISTAR si lleva algún ítem de cualquier categoría marcada (p. ej. Designadores Láser cubre las clases de designadores estándar y las suministradas por mods); la Combat Support Tablet siempre cuenta. Esto solo controla los menús: la inteligencia de mapa y la superposición de COP se muestran lleve o no el jugador un ítem. Las categorías de mods no cargados se eliminan automáticamente de la lista. Por defecto, Designadores Láser. Para ítems suministrados por mods que no pertenecen a una categoría registrada, use el campo Ítems de Acceso Personalizados (nombres de clase) más abajo para añadir sus nombres de clase directamente.</Spanish>
-    <French>Choisissez une ou plusieurs catégories d'équipement. Le joueur obtient les menus C2ISTAR s'il porte un objet appartenant à l'une des catégories cochées (par ex. Désignateurs laser couvre les classes de désignateurs vanilla et fournies par des mods); la Tablette de soutien de combat compte toujours. Ceci ne contrôle que les menus: le renseignement carte et la surcouche COP s'affichent que le joueur porte un objet ou non. Les catégories des mods non chargés disparaissent automatiquement de la liste. Par défaut: Désignateurs laser. Pour les objets fournis par des mods n'appartenant à aucune catégorie enregistrée, utilisez le champ Objets d'accès personnalisés (classnames) ci-dessous pour ajouter directement leurs classnames.</French>
-    <Portuguese>Escolha uma ou mais categorias de equipamento. O jogador obtém os menus do C2ISTAR se portar qualquer item de qualquer categoria marcada (por exemplo, Designadores a Laser cobre classes de designadores nativas e fornecidas por mods); a Combat Support Tablet sempre conta. Isto controla apenas os menus: a inteligência de mapa e a sobreposição COP são exibidas quer o jogador porte um item ou não. Categorias de mods não carregados são removidas da lista automaticamente. O padrão é Designadores a Laser. Para itens fornecidos por mods que não pertencem a uma categoria registrada, use o campo Itens de Acesso Personalizados (classnames) abaixo para adicionar seus classnames diretamente.</Portuguese>
-    <Russian>Выберите одну или несколько категорий снаряжения. Игрок получает меню C2ISTAR, если при себе имеет любой предмет из отмеченной категории (например, категория Лазерные целеуказатели охватывает как стандартные, так и добавленные модами классы целеуказателей); Combat Support Tablet подходит всегда. Настройка управляет только меню: разведданные на карте и наложение COP показываются независимо от того, есть ли у игрока предмет. Категории из незагруженных модов автоматически исчезают из списка. По умолчанию: лазерные целеуказатели. Для предметов из модов, не относящихся ни к одной зарегистрированной категории, используйте поле Дополнительные предметы доступа (классы) ниже, чтобы добавить их классы напрямую.</Russian>
+    <Spanish>Seleccione una o más categorías de equipo. El jugador obtiene los menús de C2ISTAR si lleva algún ítem de cualquier categoría marcada (p. ej. Designadores Láser cubre las clases de designadores estándar y las suministradas por mods); la Combat Support Tablet siempre cuenta. Esto solo controla los menús: la inteligencia de mapa y la superposición de COP se muestran lleve o no el jugador un ítem. Las categorías de mods no cargados se eliminan automáticamente de la lista. Por defecto, Designadores Láser. Para ítems suministrados por mods que no pertenecen a una categoría registrada, use el campo «Ítems de acceso (clases)» más abajo para añadir sus nombres de clase directamente.</Spanish>
+    <French>Choisissez une ou plusieurs catégories d'équipement. Le joueur obtient les menus C2ISTAR s'il porte un objet appartenant à l'une des catégories cochées (par ex. Désignateurs laser couvre les classes de désignateurs vanilla et fournies par des mods); la Tablette de soutien de combat compte toujours. Ceci ne contrôle que les menus: le renseignement carte et la surcouche COP s'affichent que le joueur porte un objet ou non. Les catégories des mods non chargés disparaissent automatiquement de la liste. Par défaut: Désignateurs laser. Pour les objets fournis par des mods n'appartenant à aucune catégorie enregistrée, utilisez le champ « Objets d'accès (classnames) » ci-dessous pour ajouter directement leurs classnames.</French>
+    <Portuguese>Escolha uma ou mais categorias de equipamento. O jogador obtém os menus do C2ISTAR se portar qualquer item de qualquer categoria marcada (por exemplo, Designadores a Laser cobre classes de designadores nativas e fornecidas por mods); a Combat Support Tablet sempre conta. Isto controla apenas os menus: a inteligência de mapa e a sobreposição COP são exibidas quer o jogador porte um item ou não. Categorias de mods não carregados são removidas da lista automaticamente. O padrão é Designadores a Laser. Para itens fornecidos por mods que não pertencem a uma categoria registrada, use o campo «Itens de acesso (classnames)» abaixo para adicionar seus classnames diretamente.</Portuguese>
+    <Russian>Выберите одну или несколько категорий снаряжения. Игрок получает меню C2ISTAR, если при себе имеет любой предмет из отмеченной категории (например, категория Лазерные целеуказатели охватывает как стандартные, так и добавленные модами классы целеуказателей); Combat Support Tablet подходит всегда. Настройка управляет только меню: разведданные на карте и наложение COP показываются независимо от того, есть ли у игрока предмет. Категории из незагруженных модов автоматически исчезают из списка. По умолчанию: лазерные целеуказатели. Для предметов из модов, не относящихся ни к одной зарегистрированной категории, используйте поле «Предметы доступа (классы)» ниже, чтобы добавить их классы напрямую.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_C2ISTAR_CUSTOM_ITEMS">
     <English>Custom Access Items (classnames):</English>
     <Chinese>自訂存取物品（類別名稱）：</Chinese>
     <Chinesesimp>自定义访问物品(类名):</Chinesesimp>
-    <Spanish>Ítems de Acceso Personalizados (nombres de clase):</Spanish>
-    <French>Objets d'accès personnalisés (classnames):</French>
-    <Portuguese>Itens de Acesso Personalizados (classnames):</Portuguese>
-    <Russian>Дополнительные предметы доступа (классы):</Russian>
+    <Spanish>Ítems de acceso (clases):</Spanish>
+    <French>Objets d'accès (classnames):</French>
+    <Portuguese>Itens de acesso (classnames):</Portuguese>
+    <Russian>Предметы доступа (классы):</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_C2ISTAR_ACCESSPOINT_CLASSES">
@@ -98,7 +98,7 @@
     <Chinesesimp>指挥点类名</Chinesesimp>
     <Chinese>指揮點類別</Chinese>
     <Spanish>Clases de puesto de mando</Spanish>
-    <French>Classes des points de commandement</French>
+    <French>Classes de poste de commandement</French>
     <Portuguese>Classes de ponto de comando</Portuguese>
     <Russian>Классы командных пунктов</Russian>
 </Key>
@@ -128,7 +128,7 @@
     <Chinesesimp>玩家须站在距“指挥点类名”对象多近（米）以内。默认 10，最大 200。</Chinesesimp>
     <Chinese>玩家需距指揮點類別的物件多近（公尺）。預設 10，最多 200。</Chinese>
     <Spanish>A qué distancia, en metros, debe estar un jugador de un objeto de las Clases de puesto de mando. Por defecto 10, como máximo 200.</Spanish>
-    <French>Distance, en mètres, à laquelle un joueur doit se trouver d'un objet des Classes des points de commandement. Par défaut 10, au plus 200.</French>
+    <French>Distance, en mètres, à laquelle un joueur doit se trouver d'un objet des « Classes de poste de commandement ». Par défaut 10, au plus 200.</French>
     <Portuguese>A que distância, em metros, um jogador precisa estar de um objeto das Classes de ponto de comando. Padrão 10, no máximo 200.</Portuguese>
     <Russian>Насколько близко в метрах игрок должен стоять к объекту из «Классы командных пунктов». По умолчанию 10, не больше 200.</Russian>
 </Key>
@@ -539,7 +539,7 @@
     <Chinese>玩家目標冷卻（秒）：</Chinese>
     <French>Délai entre objectifs joueur (s):</French>
     <Portuguese>Recarga de objetivo de jogador (s):</Portuguese>
-    <Russian>Перерыв между целями игроков (с):</Russian>
+    <Russian>Пауза между целями (с):</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_C2ISTAR_SCOM_OPS_OBJECTIVE_COOLDOWN_COMMENT">
@@ -566,9 +566,9 @@
     <English>Who may pause and resume the AI Commander, change its stance, and set its Intel Wait and how sure it must be, from the Commander &gt; button on the tablet's Commander's Picture page. Only with Commander's Picture at Read and orders, and only for players Limit Command admits. Admins only (the default): a logged-in admin, the host of a hosted game, or the player in singleplayer. Anyone allowed to give orders: every player Limit Command admits. Stance also has its own setting: with Player OPCOM Stance Control on, players with an access item and an allowed role can change it from the tablet menu, whatever is set here. Changes last until the mission is loaded from a save.</English>
     <Chinesesimp>谁可以从平板指挥官画面页的“指挥官 &gt;”按钮暂停和恢复 AI 指挥官、更改其姿态，以及设置其情报等待和所需确信度。仅在指挥官画面设为“查看并下令”时可用，且仅限“限制指挥”允许的玩家。仅限管理员（默认）：已登录的管理员、主机游戏的主机或单人游戏的玩家。任何有权下令者：“限制指挥”允许的每位玩家。姿态还有自己的设置：开启“玩家OPCOM姿态控制”时，持有访问物品且角色获准的玩家可从平板菜单更改，不受此处设置影响。更改持续到任务从存档载入为止。</Chinesesimp>
     <Chinese>誰可以從平板「指揮官視野」頁面的「指揮官 &gt;」按鈕暫停和恢復 AI 指揮官、改變其態勢，以及設定其情報等待和所需把握程度。僅在指揮官視野為「讀取與下令」時，且僅限「限制指揮範圍」允許的玩家。僅限管理員（預設）：已登入的管理員、主機遊戲的主機玩家或單人遊戲的玩家。任何可下令者：「限制指揮範圍」允許的每位玩家。態勢也有自己的設定：開啟「玩家OPCOM態勢控制」時，擁有存取物品和允許角色的玩家可從平板選單改變態勢，不論此處如何設定。變更持續到任務從存檔載入為止。</Chinese>
-    <Spanish>Quién puede pausar y reanudar el Comandante IA, cambiar su postura y fijar su espera de inteligencia y lo seguro que debe estar, desde el botón Comandante &gt; de la página Panorama del comandante de la tableta. Solo con Panorama del comandante en Leer y dar órdenes, y solo para los jugadores que admite Limitar Mando. Solo admins (por defecto): un admin con sesión iniciada, el anfitrión de una partida alojada o el jugador en un solo jugador. Cualquiera autorizado a dar órdenes: todos los jugadores que admite Limitar Mando. La postura tiene además su propio ajuste: con Control de postura del OPCOM por el jugador activado, los jugadores con un objeto de acceso y una función permitida pueden cambiarla desde el menú de la tableta, ponga lo que ponga aquí. Los cambios duran hasta que la misión se carga desde una partida guardada.</Spanish>
-    <French>Qui peut mettre en pause et relancer le commandant IA, changer sa posture, et régler son Attente du renseignement et son degré de certitude requis, depuis le bouton Commandant &gt; de la page Vue du commandant de la tablette. Seulement avec Vue du commandant sur Lecture et ordres, et seulement pour les joueurs qu'admet Limiter le commandement. Admins uniquement (par défaut): un admin connecté, l'hôte d'une partie hébergée ou le joueur en solo. Toute personne autorisée à donner des ordres: tous les joueurs qu'admet Limiter le commandement. La posture a aussi son propre réglage: avec Contrôle de la posture de l'OPCOM par le joueur activé, les joueurs disposant d'un objet d'accès et d'un rôle autorisé peuvent la changer depuis le menu de la tablette, quel que soit ce réglage. Les changements durent jusqu'au chargement de la mission depuis une sauvegarde.</French>
-    <Portuguese>Quem pode pausar e retomar o Comandante IA, mudar a postura e definir a Espera por intel e o quanto ele precisa ter certeza, pelo botão Comandante &gt; na página Visão do comandante do tablet. Só com a Visão do comandante em Leitura e ordens e só para jogadores que Limitar Comando admite. Só admins (o padrão): um admin logado, o anfitrião de um jogo hospedado ou o jogador no modo de um jogador. Qualquer um autorizado a dar ordens: todo jogador que Limitar Comando admite. A postura também tem uma configuração própria: com Controle de postura do OPCOM pelo jogador ligado, jogadores com um item de acesso e uma função permitida podem mudá-la pelo menu do tablet, seja o que for que esteja definido aqui. As mudanças duram até a missão ser carregada de um save.</Portuguese>
+    <Spanish>Quién puede pausar y reanudar el Comandante IA, cambiar su postura y fijar su espera de inteligencia y lo seguro que debe estar, desde el botón Comandante &gt; de la página Panorama del comandante de la tableta. Solo con Panorama del comandante en Leer y dar órdenes, y solo para los jugadores que admite Limitar Mando. Solo admins (por defecto): un admin con sesión iniciada, el anfitrión de una partida alojada o el jugador en un solo jugador. Cualquiera autorizado a dar órdenes: todos los jugadores que admite Limitar Mando. La postura tiene además su propio ajuste: con «Jugador controla postura OPCOM» activado, los jugadores con un objeto de acceso y una función permitida pueden cambiarla desde el menú de la tableta, ponga lo que ponga aquí. Los cambios duran hasta que la misión se carga desde una partida guardada.</Spanish>
+    <French>Qui peut mettre en pause et relancer le commandant IA, changer sa posture, et régler son Attente du renseignement et son degré de certitude requis, depuis le bouton Commandant &gt; de la page Vue du commandant de la tablette. Seulement avec Vue du commandant sur Lecture et ordres, et seulement pour les joueurs qu'admet Limiter le commandement. Admins uniquement (par défaut): un admin connecté, l'hôte d'une partie hébergée ou le joueur en solo. Toute personne autorisée à donner des ordres: tous les joueurs qu'admet Limiter le commandement. La posture a aussi son propre réglage: avec « Joueur contrôle posture OPCOM » activé, les joueurs disposant d'un objet d'accès et d'un rôle autorisé peuvent la changer depuis le menu de la tablette, quel que soit ce réglage. Les changements durent jusqu'au chargement de la mission depuis une sauvegarde.</French>
+    <Portuguese>Quem pode pausar e retomar o Comandante IA, mudar a postura e definir a Espera por intel e o quanto ele precisa ter certeza, pelo botão Comandante &gt; na página Visão do comandante do tablet. Só com a Visão do comandante em Leitura e ordens e só para jogadores que Limitar Comando admite. Só admins (o padrão): um admin logado, o anfitrião de um jogo hospedado ou o jogador no modo de um jogador. Qualquer um autorizado a dar ordens: todo jogador que Limitar Comando admite. A postura também tem uma configuração própria: com «Jogador controla postura OPCOM» ligado, jogadores com um item de acesso e uma função permitida podem mudá-la pelo menu do tablet, seja o que for que esteja definido aqui. As mudanças duram até a missão ser carregada de um save.</Portuguese>
     <Russian>Кто может ставить ИИ-командира на паузу и снимать с неё, менять его стратегию и задавать «Ожидание разведки» и нужную уверенность кнопкой «Командир &gt;» на странице планшета «Картина командира». Только если «Картина командира» стоит на «Чтение и приказы» и только для игроков, которых допускает «Ограничить командование». Только админы (по умолчанию): вошедший администратор, хост в игре с хостом или игрок в одиночной игре. Все, кому разрешено отдавать приказы: каждый игрок, которого допускает «Ограничить командование». У стратегии есть ещё своя настройка: при включённом «Управлении стратегией OPCOM игроком» игроки с предметом доступа и разрешённой ролью могут менять её из меню планшета, что бы здесь ни стояло. Изменения действуют, пока миссия не загружена из сохранения.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
@@ -838,7 +838,7 @@
     <Chinese>平板上的「指揮官視野」頁面（C2ISTAR 選單，或情報再選指揮官）。在開啟戰場偵察時，顯示你方 AI 指揮官對即將攻擊的目標掌握了什麼：把握程度、偵察進度、在那裡看到的群組（僅在其情報標記開啟時顯示在地圖上），以及目標陷落後它們的下場。「讀取與下令」為允許下令的玩家（C2ISTAR 的「限制指揮範圍」）增加「立即出擊」、「再看一次」和「打擊」按鈕。偵察中或攻擊中的目標看到載具後才會顯示「打擊」。關閉則隱藏此頁。</Chinese>
     <Spanish>La página Panorama del comandante de la tableta (menú de C2ISTAR, o Intel y luego Comandante). Muestra lo que el Comandante IA de tu bando ha averiguado sobre los objetivos que está a punto de atacar, cuando su Reconocimiento del campo de batalla está activado: lo seguro que está, hasta dónde ha llegado el reconocimiento, los grupos vistos allí (en el mapa solo si sus Marcadores de inteligencia están activados) y qué fue de ellos cuando cae un objetivo. Leer y dar órdenes añade los botones Atacar ya, Volver a mirar y Ataque para los jugadores autorizados a darle órdenes (Limitar Mando de C2ISTAR). Ataque aparece cuando se han visto vehículos en un objetivo en reconocimiento o bajo ataque. Desactivado oculta la página.</Spanish>
     <French>La page Vue du commandant sur la tablette (menu C2ISTAR, ou Renseignement puis Commandant). Elle montre ce que le commandant IA de votre camp a découvert sur les objectifs qu'il s'apprête à attaquer, quand sa Reconnaissance du champ de bataille est activée: son degré de certitude, où en est sa reco, les groupes vus sur place (sur la carte seulement si ses Marqueurs de renseignement sont activés) et ce qu'ils sont devenus quand un objectif tombe. Lecture et ordres ajoute les boutons Attaquer, Revérifier et Frappe pour les joueurs autorisés à lui donner des ordres (Limiter le commandement de C2ISTAR). Frappe s'affiche dès que des véhicules ont été vus sur un objectif en reconnaissance ou attaqué. Désactivé masque la page.</French>
-    <Portuguese>A página Visão do comandante no tablet (menu C2ISTAR, ou Informações e depois Comandante). Mostra o que o Comandante IA do seu lado descobriu sobre os objetivos que está prestes a atacar, quando o Reconhecimento do campo de batalha dele está ligado: o quanto tem certeza, até onde o reconhecimento chegou, os grupos vistos ali (no mapa só quando os Marcadores de intel dele estão ligados) e o que aconteceu com eles quando um objetivo cai. Leitura e ordens adiciona os botões Atacar já, Olhar de novo e Ataque para os jogadores autorizados a dar ordens (Limitar Comando do C2ISTAR). Ataque aparece depois que veículos são vistos em um objetivo sob reconhecimento ou sob ataque. Desativado oculta a página.</Portuguese>
+    <Portuguese>A página Visão do comandante no tablet (menu C2ISTAR, ou Informações e depois Comandante). Mostra o que o Comandante IA do seu lado descobriu sobre os objetivos que está prestes a atacar, quando o «Reconhecimento de campo» dele está ligado: o quanto tem certeza, até onde o reconhecimento chegou, os grupos vistos ali (no mapa só quando os Marcadores de intel dele estão ligados) e o que aconteceu com eles quando um objetivo cai. Leitura e ordens adiciona os botões Atacar já, Olhar de novo e Ataque para os jogadores autorizados a dar ordens (Limitar Comando do C2ISTAR). Ataque aparece depois que veículos são vistos em um objetivo sob reconhecimento ou sob ataque. Desativado oculta a página.</Portuguese>
     <Russian>Страница «Картина командира» на планшете (меню C2ISTAR или «Разведка», затем «Командир»). Показывает, что ИИ-командир вашей стороны узнал об объектах, которые собирается атаковать, когда включена его «Разведка поля боя»: насколько он уверен, где сейчас его разведка, замеченные там группы (на карте, только если включены его «Маркеры разведки») и что с ними стало после падения объекта. «Чтение и приказы» добавляет кнопки «Атаковать сейчас», «Посмотреть снова» и «Удар» для игроков, которым разрешено отдавать приказы («Ограничить командование» в C2ISTAR). «Удар» появляется, когда на разведываемом или атакуемом объекте замечена техника. «Выкл.» скрывает страницу.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
@@ -886,10 +886,10 @@
     <English>Keep Player Objectives Across Saves:</English>
     <Chinesesimp>跨存档保留玩家目标:</Chinesesimp>
     <Chinese>跨存檔保留玩家目標：</Chinese>
-    <Spanish>Guardar objetivos de jugadores entre partidas:</Spanish>
-    <French>Garder les objectifs entre sauvegardes:</French>
-    <Portuguese>Manter objetivos de jogador entre saves:</Portuguese>
-    <Russian>Хранить цели игроков между сохранениями:</Russian>
+    <Spanish>Guardar objetivos de jugadores:</Spanish>
+    <French>Garder les objectifs des joueurs:</French>
+    <Portuguese>Manter objetivos de jogadores:</Portuguese>
+    <Russian>Сохранять цели игроков:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_C2ISTAR_SCOM_OPS_KEEP_OBJECTIVES_COMMENT">
@@ -956,10 +956,10 @@
     <English>Report Enemy Aircraft Losses</English>
     <Chinesesimp>报告敌机损失</Chinesesimp>
     <Chinese>回報敵機損失</Chinese>
-    <Spanish>Informar de aeronaves enemigas perdidas</Spanish>
-    <French>Signaler les pertes aériennes ennemies</French>
+    <Spanish>Informar de pérdidas aéreas</Spanish>
+    <French>Signaler les pertes aériennes</French>
     <Portuguese>Informar perdas aéreas inimigas</Portuguese>
-    <Russian>Сообщать о потерях вражеской авиации</Russian>
+    <Russian>Потери вражеской авиации</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_C2ISTAR_REPORT_AIR_LOSS_COMMENT">
@@ -976,8 +976,8 @@
     <English>Report Enemy Air Attacks</English>
     <Chinesesimp>报告敌方空袭</Chinesesimp>
     <Chinese>回報敵方空襲</Chinese>
-    <Spanish>Informar de ataques aéreos enemigos</Spanish>
-    <French>Signaler les attaques aériennes ennemies</French>
+    <Spanish>Informar de ataques aéreos</Spanish>
+    <French>Signaler les attaques aériennes</French>
     <Portuguese>Informar ataques aéreos inimigos</Portuguese>
     <Russian>Сообщать о налётах противника</Russian>
 </Key>
@@ -1016,10 +1016,10 @@
     <English>Only Against An Enemy Air Commander</English>
     <Chinesesimp>仅针对敌方空中指挥官</Chinesesimp>
     <Chinese>僅在對抗敵方空中指揮官時</Chinese>
-    <Spanish>Solo contra un comandante aéreo enemigo</Spanish>
-    <French>Seulement contre un commandant aérien ennemi</French>
+    <Spanish>Solo si hay comandante aéreo</Spanish>
+    <French>Seulement si commandant aérien</French>
     <Portuguese>Só contra comandante aéreo inimigo</Portuguese>
-    <Russian>Только против вражеского воздушного командира</Russian>
+    <Russian>Только при авиакомандире врага</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_C2ISTAR_AIR_SITUATION_NEEDS_ATO_COMMENT">
@@ -1039,7 +1039,7 @@
     <Spanish>La situación aérea cuenta</Spanish>
     <French>Comptage de la situation aérienne</French>
     <Portuguese>A situação aérea conta</Portuguese>
-    <Russian>Что входит в воздушную обстановку</Russian>
+    <Russian>Состав воздушной обстановки</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_C2ISTAR_AIR_SITUATION_AIRCRAFT_COMMENT">
@@ -1096,10 +1096,10 @@
     <English>Ask Soldiers About Friendly Units</English>
     <Chinesesimp>向士兵询问友军单位</Chinesesimp>
     <Chinese>向士兵詢問友軍部隊</Chinese>
-    <Spanish>Preguntar a soldados por unidades aliadas</Spanish>
-    <French>Demander aux soldats les unités amies</French>
-    <Portuguese>Perguntar a soldados sobre unidades amigas</Portuguese>
-    <Russian>Спрашивать солдат о своих подразделениях</Russian>
+    <Spanish>Preguntar por unidades aliadas</Spanish>
+    <French>Demander où sont les amis</French>
+    <Portuguese>Perguntar por unidades amigas</Portuguese>
+    <Russian>Спрашивать солдат о своих</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_C2ISTAR_ASK_FRIENDLIES_COMMENT">
@@ -1138,7 +1138,7 @@
     <Chinese>戰場盤問說謊率（%）</Chinese>
     <Spanish>Mentiras en interrogatorios (%)</Spanish>
     <French>Mensonges à l'interrogatoire (%)</French>
-    <Portuguese>Mentiras no interrogatório em campo (%)</Portuguese>
+    <Portuguese>Mentiras em interrogatório (%)</Portuguese>
     <Russian>Ложь на полевом допросе (%)</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
@@ -1156,10 +1156,10 @@
     <English>Questioning Reveals Hostages and HVTs (%)</English>
     <Chinesesimp>审问揭示人质和 HVT 的几率 (%)</Chinesesimp>
     <Chinese>盤問透露人質與 HVT 機率（%）</Chinese>
-    <Spanish>El interrogatorio revela rehenes y HVT (%)</Spanish>
-    <French>L'interrogatoire révèle otages et HVT (%)</French>
-    <Portuguese>Interrogatório revela reféns e HVTs (%)</Portuguese>
-    <Russian>Допрос раскрывает заложников и HVT (%)</Russian>
+    <Spanish>Interrogar revela rehenes/HVT (%)</Spanish>
+    <French>Interroger révèle otages/HVT (%)</French>
+    <Portuguese>Interrogar revela reféns/HVTs (%)</Portuguese>
+    <Russian>Допрос: заложники и HVT (%)</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_C2ISTAR_INTEL_VARIETY_COMMENT">
@@ -1329,7 +1329,7 @@
     <Spanish>La IA asume tareas lentas (min)</Spanish>
     <French>L'IA reprend les tâches lentes (min)</French>
     <Portuguese>IA assume tarefas lentas (min)</Portuguese>
-    <Russian>ИИ берёт на себя затянутые задачи (мин)</Russian>
+    <Russian>ИИ берёт долгие задачи (мин)</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_C2ISTAR_AI_TASK_TAKEOVER_COMMENT">
@@ -1369,7 +1369,7 @@
     <Spanish>Mostrar Inteligencia en Mapa:</Spanish>
     <French>Afficher le renseignement carte:</French>
     <Portuguese>Exibir Inteligência no Mapa:</Portuguese>
-    <Russian>Отображать разведданные на карте:</Russian>
+    <Russian>Разведданные на карте:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_C2ISTAR_DISPLAY_INTEL_COMMENT">
@@ -1379,7 +1379,7 @@
     <Spanish>Muestra los sucesos del campo de batalla (bajas, logística, órdenes de los Comandantes IA) y los informes de avistamiento como marcadores en el mapa de los jugadores. No los desactiva todos. Visibilidad de Inteligencia en Mapa limita quién los ve. Con el Modo de Inteligencia del Comandante activado, los marcadores simples de avistamiento se ocultan para que los enemigos no salgan dos veces, pero las líneas de bloqueo y las flechas se siguen viendo.</Spanish>
     <French>Affiche les événements du champ de bataille (éliminations, logistique, ordres du commandant IA) et les rapports de repérage comme marqueurs sur la carte des joueurs. Non les désactive tous. Visibilité du renseignement carte restreint qui les voit. Avec le Mode de renseignement du commandant activé, les simples marqueurs de rapports de repérage sont masqués pour que les ennemis n'apparaissent pas deux fois, mais les lignes de blocage et flèches s'affichent toujours.</French>
     <Portuguese>Chave mestra para a inteligência de mapa do C2ISTAR. Quando ativado, exibe eventos de campo de batalha em toda a missão (baixas, atividade logística, mudanças de estado do OPCOM) como marcadores no mapa do jogador. Quando desativado, ambos os pipelines de inteligência são desativados — o listener de eventos não é registrado e o pump de spotrep G2 do lado do OPCOM não é executado, então nenhum marcador aparece de nenhuma das fontes. Combine com Visibilidade de Inteligência no Mapa para restringir quais jogadores veem os marcadores quando ativado. INTERAÇÃO COM O COP: quando o Modo de Inteligência do Comandante (mais abaixo) está ativado, os marcadores básicos de spotrep em chevron da OTAN dessa camada são suprimidos automaticamente para evitar duplicar a renderização por quadro de inimigos do COP. Os marcadores de linha de bloqueio TACOM Recon / Captura (retângulos FLOT + setas de avanço) continuam a renderizar junto com o COP — defina este atributo como Sim se quiser essas linhas de bloqueio sobre a sobreposição do COP.</Portuguese>
-    <Russian>Показывает события боя (убийства, логистику, приказы ИИ-командира) и SPOTREP маркерами на карте игроков. «Нет» выключает всё это. «Видимость разведданных на карте» сужает круг тех, кто их видит. При включённом режиме разведданных командира простые маркеры SPOTREP скрыты, чтобы враги не показывались дважды, но линии блокирования и стрелки по-прежнему видны.</Russian>
+    <Russian>Показывает события боя (убийства, логистику, приказы ИИ-командира) и SPOTREP маркерами на карте игроков. «Нет» выключает всё это. «Видимость разведданных» сужает круг тех, кто их видит. При включённом режиме разведданных командира простые маркеры SPOTREP скрыты, чтобы враги не показывались дважды, но линии блокирования и стрелки по-прежнему видны.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_C2ISTAR_MAP_INTEL_VISIBILITY">
@@ -1389,7 +1389,7 @@
     <Spanish>Visibilidad de Inteligencia en Mapa:</Spanish>
     <French>Visibilité du renseignement carte:</French>
     <Portuguese>Visibilidade da Inteligência no Mapa:</Portuguese>
-    <Russian>Видимость разведданных на карте:</Russian>
+    <Russian>Видимость разведданных:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_C2ISTAR_MAP_INTEL_NEEDS_RADIO">
@@ -1397,9 +1397,9 @@
     <Chinesesimp>地图情报需要无线电:</Chinesesimp>
     <Chinese>地圖情報需要無線電：</Chinese>
     <Spanish>La inteligencia del mapa exige radio:</Spanish>
-    <French>Radio requise pour le renseignement carte:</French>
+    <French>Radio requise pour la carte:</French>
     <Portuguese>Intel no mapa exige rádio:</Portuguese>
-    <Russian>Разведданные на карте только с рацией:</Russian>
+    <Russian>Разведка карты: нужна рация:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_C2ISTAR_MAP_INTEL_NEEDS_RADIO_COMMENT">
@@ -1407,7 +1407,7 @@
     <Chinesesimp>设为“是”时，地图情报标记和 COP 叠加层只向携带无线电（原版、ACE/ACRE 或 TFAR）或站在指挥点（“指挥点半径”内的“指挥点类名”对象）的玩家显示。丢下无线电的玩家会在下次更新时失去它们；捡起无线电后恢复。适合情报靠无线电传递的历史背景任务。默认“否”。</Chinesesimp>
     <Chinese>設為是時，地圖情報標記和 COP 圖層只顯示給攜帶無線電（原版、ACE/ACRE 或 TFAR）或位於指揮點（指揮點半徑內的指揮點類別）的玩家。丟掉無線電的玩家在下次更新時失去它們；撿起無線電即可恢復。適合情報靠無線電傳遞的時代任務。預設否。</Chinese>
     <Spanish>Con Sí, los marcadores de inteligencia en el mapa y la capa COP solo se muestran a los jugadores que lleven una radio (vanilla, ACE/ACRE o TFAR) o estén en un puesto de mando (Clases de puesto de mando dentro del radio del puesto de mando). Un jugador que suelte su radio los pierde en la siguiente actualización; al recoger una, vuelven. Va bien para misiones de época en las que la inteligencia llegaba por radio. Por defecto, No.</Spanish>
-    <French>Sur Oui, les marqueurs de renseignement carte et la superposition du COP ne s'affichent que pour les joueurs portant une radio (vanilla, ACE/ACRE ou TFAR) ou se tenant à un point de commandement (Classes des points de commandement dans le Command Point Radius). Un joueur qui perd sa radio les perd à la prochaine mise à jour; en ramasser une les rétablit. Convient aux missions d'époque où le renseignement passait par radio. Par défaut: Non.</French>
+    <French>Sur Oui, les marqueurs de renseignement carte et la superposition du COP ne s'affichent que pour les joueurs portant une radio (vanilla, ACE/ACRE ou TFAR) ou se tenant à un point de commandement (« Classes de poste de commandement » dans le Command Point Radius). Un joueur qui perd sa radio les perd à la prochaine mise à jour; en ramasser une les rétablit. Convient aux missions d'époque où le renseignement passait par radio. Par défaut: Non.</French>
     <Portuguese>Quando Sim, os marcadores de inteligência no mapa e a sobreposição do COP só aparecem para jogadores com um rádio (vanilla, ACE/ACRE ou TFAR) ou em um ponto de comando (Classes de ponto de comando dentro do Raio do ponto de comando). Um jogador que larga o rádio os perde na próxima atualização; pegar um os traz de volta. Combina com missões de época em que as informações chegavam pelo rádio. Padrão Não.</Portuguese>
     <Russian>Если «Да», маркеры разведданных на карте и слой COP видны только игрокам с радиостанцией (ванильной, ACE/ACRE или TFAR) или стоящим у командного пункта («Классы командных пунктов» в пределах радиуса командного пункта). Игрок, бросивший рацию, теряет их при следующем обновлении; подобрав рацию, возвращает. Подходит для миссий той эпохи, когда разведданные приходили по радио. По умолчанию: нет.</Russian>
 </Key>
@@ -1487,9 +1487,9 @@
     <Chinese>揭露非對稱設施:</Chinese>
     <Chinesesimp>显示非对称设施:</Chinesesimp>
     <Spanish>Revelar Instalaciones Asimétricas:</Spanish>
-    <French>Révéler les installations asymétriques:</French>
+    <French>Révéler installations asym.:</French>
     <Portuguese>Revelar Instalações Assimétricas:</Portuguese>
-    <Russian>Раскрывать асимметричные объекты:</Russian>
+    <Russian>Раскрывать асим. объекты:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_C2ISTAR_MAP_INTEL_REVEAL_INSTALLATIONS_COMMENT">
@@ -1536,10 +1536,10 @@
     <English>Chance that each battlefield event (a kill, a logistics arrival, an AI commander objective order) becomes a map intel report. Only used when Display Map Intel is Yes. It does not affect the spotreps from the commanders ticked in Commander Intel Sides.</English>
     <Chinese>每個戰場事件(擊殺、後勤抵達、AI 指揮官的目標命令)成為地圖情報報告的機率。僅在「顯示地圖情報」為「是」時使用。不影響「指揮官情報陣營」中勾選之指揮官的戰報。</Chinese>
     <Chinesesimp>每个战场事件(击杀、后勤抵达、AI 指挥官的目标命令)成为地图情报报告的概率。仅在显示地图情报为是时使用。不影响指挥官情报阵营中勾选的指挥官的发现报告。</Chinesesimp>
-    <Spanish>Probabilidad de que cada evento del campo de batalla (una baja, una llegada logística, una orden de objetivo de un comandante IA) se convierta en un parte de inteligencia en el mapa. Solo se usa cuando Mostrar Inteligencia en Mapa está en Sí. No afecta a los spotreps de los comandantes marcados en Bandos de Inteligencia de Comandante.</Spanish>
-    <French>Probabilité que chaque événement du champ de bataille (une élimination, une arrivée logistique, un ordre d'objectif d'un commandant IA) devienne un rapport de renseignement sur la carte. Utilisé seulement si Afficher le renseignement carte est sur Oui. N'affecte pas les spotreps des commandants cochés dans Camps du renseignement commandant.</French>
-    <Portuguese>Chance de cada evento do campo de batalha (uma baixa, uma chegada logística, uma ordem de objetivo de um comandante IA) virar um relatório de inteligência no mapa. Só é usado quando Exibir Inteligência no Mapa está em Sim. Não afeta os spotreps dos comandantes marcados em Lados de Inteligência do Comandante.</Portuguese>
-    <Russian>Вероятность того, что каждое событие на поле боя (уничтожение, прибытие логистики, приказ ИИ-командира по цели) станет разведдонесением на карте. Используется, только если настройка Отображать разведданные на карте включена. Не влияет на сводки командиров, отмеченных в настройке Стороны командирских разведданных.</Russian>
+    <Spanish>Probabilidad de que cada evento del campo de batalla (una baja, una llegada logística, una orden de objetivo de un comandante IA) se convierta en un parte de inteligencia en el mapa. Solo se usa cuando Mostrar Inteligencia en Mapa está en Sí. No afecta a los spotreps de los comandantes marcados en «Bandos de inteligencia».</Spanish>
+    <French>Probabilité que chaque événement du champ de bataille (une élimination, une arrivée logistique, un ordre d'objectif d'un commandant IA) devienne un rapport de renseignement sur la carte. Utilisé seulement si Afficher le renseignement carte est sur Oui. N'affecte pas les spotreps des commandants cochés dans « Camps du renseignement ».</French>
+    <Portuguese>Chance de cada evento do campo de batalha (uma baixa, uma chegada logística, uma ordem de objetivo de um comandante IA) virar um relatório de inteligência no mapa. Só é usado quando Exibir Inteligência no Mapa está em Sim. Não afeta os spotreps dos comandantes marcados em «Lados de inteligência».</Portuguese>
+    <Russian>Вероятность того, что каждое событие на поле боя (уничтожение, прибытие логистики, приказ ИИ-командира по цели) станет разведдонесением на карте. Используется, только если настройка «Разведданные на карте» включена. Не влияет на сводки командиров, отмеченных в настройке «Стороны разведданных».</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_C2ISTAR_INTEL_CHANCE_OFF">
@@ -1626,10 +1626,10 @@
     <English>Commander Intel Sides:</English>
     <Chinese>指揮官情報陣營:</Chinese>
     <Chinesesimp>指挥官情报阵营:</Chinesesimp>
-    <Spanish>Bandos de Inteligencia de Comandante:</Spanish>
-    <French>Camps du renseignement commandant:</French>
-    <Portuguese>Lados de Inteligência do Comandante:</Portuguese>
-    <Russian>Стороны командирских разведданных:</Russian>
+    <Spanish>Bandos de inteligencia:</Spanish>
+    <French>Camps du renseignement:</French>
+    <Portuguese>Lados de inteligência:</Portuguese>
+    <Russian>Стороны разведданных:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_C2ISTAR_OPCOM_INTEL_SIDES_COMMENT">
@@ -1639,7 +1639,7 @@
     <Spanish>De qué bandos los Comandantes IA sincronizados ponen en el mapa los avistamientos enemigos, junto con sus marcadores de órdenes y líneas de bloqueo. Los jugadores ven los informes de su propio bando. No marques ninguno para no tener informes. Los informes de bajas, logística y órdenes de los Comandantes IA se siguen mostrando para todos los comandantes. Requiere Mostrar Inteligencia en Mapa en Sí.</Spanish>
     <French>Camps dont les commandants IA synchronisés placent les observations ennemies sur la carte, avec leurs marqueurs d'ordres et de lignes de blocage. Les joueurs voient les rapports de leur propre camp. N'en cochez aucun pour n'avoir aucun rapport. Les rapports d'éliminations, de logistique et d'ordres du commandant IA s'affichent toujours pour tous les commandants. Nécessite Afficher le renseignement carte sur Oui.</French>
     <Portuguese>De quais lados os Comandantes IA sincronizados colocam no mapa os avistamentos de inimigos, junto com os marcadores de ordem e de linha de bloqueio. Os jogadores veem os relatórios do próprio lado. Não marque nenhum para não ter relatórios. Relatórios de baixas, logística e ordens do Comandante IA continuam aparecendo para todos os comandantes. Exige Exibir Inteligência no Mapa em Sim.</Portuguese>
-    <Russian>Чьи синхронизированные ИИ-командиры ставят на карту замеченных врагов, а также маркеры своих приказов и линий блокирования. Игроки видят донесения своей стороны. Не отмечайте ничего, чтобы донесений не было. Сообщения об убийствах, логистике и приказах ИИ-командира всё равно показываются для каждого командира. Нужно «Отображать разведданные на карте» со значением «Да».</Russian>
+    <Russian>Чьи синхронизированные ИИ-командиры ставят на карту замеченных врагов, а также маркеры своих приказов и линий блокирования. Игроки видят донесения своей стороны. Не отмечайте ничего, чтобы донесений не было. Сообщения об убийствах, логистике и приказах ИИ-командира всё равно показываются для каждого командира. Нужно «Разведданные на карте» со значением «Да».</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_C2ISTAR_FRIENDLY_INTEL_RADIUS">
@@ -1756,10 +1756,10 @@
     <English>Commander Intel Mode (COP):</English>
     <Chinese>指揮官情報模式 (COP):</Chinese>
     <Chinesesimp>指挥官情报模式 (COP):</Chinesesimp>
-    <Spanish>Modo de Inteligencia del Comandante (COP):</Spanish>
-    <French>Mode de renseignement du commandant (COP):</French>
-    <Portuguese>Modo de Inteligência do Comandante (COP):</Portuguese>
-    <Russian>Режим разведданных командира (COP):</Russian>
+    <Spanish>Modo de inteligencia (COP):</Spanish>
+    <French>Mode de renseignement (COP):</French>
+    <Portuguese>Modo de inteligência (COP):</Portuguese>
+    <Russian>Режим разведки (COP):</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_C2ISTAR_COP_MODE_COMMENT">
@@ -1826,20 +1826,20 @@
     <English>Commander Intel Asymmetric:</English>
     <Chinese>指揮官情報 非對稱:</Chinese>
     <Chinesesimp>指挥官情报 非对称:</Chinesesimp>
-    <Spanish>Inteligencia del Comandante Asimétrica:</Spanish>
-    <French>Intelligence du Commandant Asymétrique:</French>
-    <Portuguese>Inteligência do Comandante Assimétrica:</Portuguese>
-    <Russian>Разведданные командира Асимметричные:</Russian>
+    <Spanish>Inteligencia: asimétrico:</Spanish>
+    <French>Renseignement: asymétrique:</French>
+    <Portuguese>Inteligência: assimétrico:</Portuguese>
+    <Russian>Разведка: асимметричные:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_C2ISTAR_COP_ASYM_COMMENT">
     <English>Only used when Commander Intel Mode (COP) is above Off. Yes adds insurgent activity zones and civilian mood to the COP. Insurgent sites such as IEDs, factories and HQs stay hidden. Needs an AI Commander with Commander Strategy set to Insurgency (Asymmetric).</English>
     <Chinese>僅在指揮官情報模式 (COP) 高於關閉時使用。是：在 COP 加入叛軍活動區域和平民情緒。IED、工廠和指揮部等叛軍地點保持隱藏。需要指揮官戰略設為叛亂（不對稱）的 AI 指揮官。</Chinese>
     <Chinesesimp>仅当“指挥官情报模式 (COP)”高于关闭时使用。是会在 COP 上增加叛军活动区和平民情绪。IED、工厂和指挥部等叛军地点保持隐藏。需要“指挥官战略”设为“叛乱（非对称）”的 AI 指挥官。</Chinesesimp>
-    <Spanish>Solo se usa cuando Modo de Inteligencia del Comandante (COP) está por encima de Desactivado. Sí añade al COP las zonas de actividad insurgente y el ánimo de los civiles. Los emplazamientos insurgentes como IED, fábricas y cuarteles generales siguen ocultos. Requiere un Comandante IA con Estrategia del comandante en Insurgencia (asimétrica).</Spanish>
-    <French>Utilisé seulement quand Mode de renseignement du commandant (COP) est au-dessus de Désactivé. Oui ajoute au COP les zones d'activité insurgée et l'humeur des civils. Les sites insurgés comme les IED, usines et QG restent masqués. Nécessite un commandant IA avec Stratégie du commandant sur Insurrection (asymétrique).</French>
+    <Spanish>Solo se usa cuando «Modo de inteligencia (COP)» está por encima de Desactivado. Sí añade al COP las zonas de actividad insurgente y el ánimo de los civiles. Los emplazamientos insurgentes como IED, fábricas y cuarteles generales siguen ocultos. Requiere un Comandante IA con Estrategia del comandante en Insurgencia (asimétrica).</Spanish>
+    <French>Utilisé seulement quand « Mode de renseignement (COP) » est au-dessus de Désactivé. Oui ajoute au COP les zones d'activité insurgée et l'humeur des civils. Les sites insurgés comme les IED, usines et QG restent masqués. Nécessite un commandant IA avec Stratégie du commandant sur Insurrection (asymétrique).</French>
     <Portuguese>Quando definido como Sim e o Modo de Inteligência do Comandante não for Desativado, a camada COP assimétrica (Camada 5) é executada: zonas de atividade insurgente e sentimento civil. Os marcadores de infraestrutura insurgente (IEDs, fábricas, depósitos, QGs, bloqueios de estrada e semelhantes) permanecem ocultos; não há nenhuma configuração do editor para exibi-los. Quando definido como Não, a Camada 5 é forçadamente desativada independentemente dos padrões mestres. Não tem efeito quando o Modo de Inteligência do Comandante é Desativado. FONTE DE DADOS: requer um Comandante IA militar assimétrico (Estratégia do comandante em Insurgência (Assimétrico)) colocado na missão; sem ele, a camada Assimétrica não tem nada para exibir mesmo em Sim.</Portuguese>
-    <Russian>Используется, только когда «Режим разведданных командира (COP)» выше «Выкл.». «Да» добавляет на COP зоны активности повстанцев и настроение гражданских. Объекты повстанцев, такие как СВУ, заводы и штабы, остаются скрытыми. Нужен ИИ-командир, у которого «Стратегия командира» это «Повстанчество (асимметрия)».</Russian>
+    <Russian>Используется, только когда «Режим разведки (COP)» выше «Выкл.». «Да» добавляет на COP зоны активности повстанцев и настроение гражданских. Объекты повстанцев, такие как СВУ, заводы и штабы, остаются скрытыми. Нужен ИИ-командир, у которого «Стратегия командира» это «Повстанчество (асимметрия)».</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_C2ISTAR_COP_ASYM_YES">
@@ -1876,10 +1876,10 @@
     <English>Only used when Commander Intel Mode (COP) is above Off. Seconds between COP updates, 15 to 120. Objectives update half as often. The AI Commander itself only looks every 120 seconds, so low values mostly cost server time. 60 is the default.</English>
     <Chinese>僅在指揮官情報模式 (COP) 高於關閉時使用。COP 更新間隔秒數，15 到 120。目標的更新頻率減半。AI 指揮官本身每 120 秒才查看一次，因此低數值主要只是增加伺服器負擔。預設 60。</Chinese>
     <Chinesesimp>仅当“指挥官情报模式 (COP)”高于关闭时使用。COP 两次更新之间的秒数，15 到 120。目标的更新频率减半。AI 指挥官本身每 120 秒才查看一次，因此低数值主要消耗服务器时间。默认 60。</Chinesesimp>
-    <Spanish>Solo se usa cuando Modo de Inteligencia del Comandante (COP) está por encima de Desactivado. Segundos entre actualizaciones del COP, de 15 a 120. Los objetivos se actualizan la mitad de a menudo. El propio Comandante IA solo mira cada 120 segundos, así que los valores bajos casi solo gastan tiempo del servidor. 60 es el valor por defecto.</Spanish>
-    <French>Utilisé seulement quand Mode de renseignement du commandant (COP) est au-dessus de Désactivé. Nombre de secondes entre les mises à jour du COP, de 15 à 120. Les objectifs sont mis à jour deux fois moins souvent. Le commandant IA lui-même ne regarde que toutes les 120 secondes: des valeurs basses coûtent donc surtout du temps serveur. 60 par défaut.</French>
-    <Portuguese>Só é usado quando o Modo de Inteligência do Comandante (COP) está acima de Desativado. Segundos entre as atualizações do COP, de 15 a 120. Os objetivos são atualizados com metade da frequência. O próprio Comandante IA só olha a cada 120 segundos, então valores baixos custam principalmente tempo de servidor. 60 é o padrão.</Portuguese>
-    <Russian>Используется, только когда «Режим разведданных командира (COP)» выше «Выкл.». Сколько секунд между обновлениями COP, от 15 до 120. Объекты обновляются вдвое реже. Сам ИИ-командир смотрит лишь каждые 120 секунд, так что малые значения в основном тратят время сервера. По умолчанию 60.</Russian>
+    <Spanish>Solo se usa cuando «Modo de inteligencia (COP)» está por encima de Desactivado. Segundos entre actualizaciones del COP, de 15 a 120. Los objetivos se actualizan la mitad de a menudo. El propio Comandante IA solo mira cada 120 segundos, así que los valores bajos casi solo gastan tiempo del servidor. 60 es el valor por defecto.</Spanish>
+    <French>Utilisé seulement quand « Mode de renseignement (COP) » est au-dessus de Désactivé. Nombre de secondes entre les mises à jour du COP, de 15 à 120. Les objectifs sont mis à jour deux fois moins souvent. Le commandant IA lui-même ne regarde que toutes les 120 secondes: des valeurs basses coûtent donc surtout du temps serveur. 60 par défaut.</French>
+    <Portuguese>Só é usado quando o «Modo de inteligência (COP)» está acima de Desativado. Segundos entre as atualizações do COP, de 15 a 120. Os objetivos são atualizados com metade da frequência. O próprio Comandante IA só olha a cada 120 segundos, então valores baixos custam principalmente tempo de servidor. 60 é o padrão.</Portuguese>
+    <Russian>Используется, только когда «Режим разведки (COP)» выше «Выкл.». Сколько секунд между обновлениями COP, от 15 до 120. Объекты обновляются вдвое реже. Сам ИИ-командир смотрит лишь каждые 120 секунд, так что малые значения в основном тратят время сервера. По умолчанию 60.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_C2ISTAR_COP_UPDATE_FAST">
@@ -1936,10 +1936,10 @@
     <English>Which sides' COP intel, BFT and objectives appear on players' maps. Leave empty to show each player only their own side. If you tick any side, every player sees exactly the ticked sides and their own side is not added, so tick it too if you want it shown. Each ticked side needs its own Military AI Commander placed. Independent of Commander Intel Sides, which controls the older map intel spotreps.</English>
     <Chinese>哪些陣營的 COP 情報、BFT 與目標會顯示在玩家地圖上。留空則每位玩家只看到自己的陣營。只要勾選任何陣營,所有玩家都只會看到勾選的陣營,不會自動加入玩家自己的陣營,若要保留請一併勾選。每個勾選的陣營都需要放置自己的 Military AI Commander 模組。與「指揮官情報陣營」相互獨立,後者控制舊版地圖情報戰報。</Chinese>
     <Chinesesimp>哪些阵营的 COP 情报、BFT 和目标会显示在玩家地图上。留空则每名玩家只看到自己的阵营。只要勾选任何阵营,所有玩家都只会看到勾选的阵营,不会自动加入玩家自己的阵营,如需保留请一并勾选。每个勾选的阵营都需要放置自己的 Military AI Commander 模块。与指挥官情报阵营相互独立,后者控制旧版地图情报发现报告。</Chinesesimp>
-    <Spanish>Qué inteligencia, BFT y objetivos de COP de cada bando aparecen en los mapas de los jugadores. Déjelo vacío para que cada jugador vea solo su propio bando. Si marca algún bando, todos los jugadores ven exactamente los bandos marcados y su propio bando no se añade, así que márquelo también si quiere que se muestre. Cada bando marcado necesita su propio módulo Military AI Commander colocado. Independiente de Bandos de Inteligencia de Comandante, que controla los spotreps antiguos de inteligencia en mapa.</Spanish>
-    <French>Quels renseignements, BFT et objectifs COP de chaque camp apparaissent sur les cartes des joueurs. Laisser vide pour que chaque joueur ne voie que son propre camp. Si vous cochez un camp, tous les joueurs voient exactement les camps cochés et leur propre camp n'est pas ajouté, cochez-le donc aussi si vous voulez l'afficher. Chaque camp coché doit avoir son propre module Military AI Commander placé. Indépendant de Camps du renseignement commandant, qui contrôle les anciens spotreps du renseignement carte.</French>
-    <Portuguese>Quais inteligência, BFT e objetivos do COP de cada lado aparecem nos mapas dos jogadores. Deixe vazio para que cada jogador veja apenas o próprio lado. Se você marcar algum lado, todos os jogadores veem exatamente os lados marcados e o próprio lado não é adicionado, então marque-o também se quiser que apareça. Cada lado marcado precisa de seu próprio módulo Military AI Commander colocado. Independente de Lados de Inteligência do Comandante, que controla os spotreps antigos de inteligência no mapa.</Portuguese>
-    <Russian>Разведданные, BFT и цели COP каких сторон показываются на картах игроков. Оставьте пустым, чтобы каждый игрок видел только свою сторону. Если отметить хотя бы одну сторону, все игроки видят ровно отмеченные стороны, а их собственная сторона не добавляется, поэтому отметьте и её, если хотите её показывать. Для каждой отмеченной стороны нужен свой размещённый модуль Military AI Commander. Не зависит от настройки Стороны командирских разведданных, которая управляет старыми сводками разведданных на карте.</Russian>
+    <Spanish>Qué inteligencia, BFT y objetivos de COP de cada bando aparecen en los mapas de los jugadores. Déjelo vacío para que cada jugador vea solo su propio bando. Si marca algún bando, todos los jugadores ven exactamente los bandos marcados y su propio bando no se añade, así que márquelo también si quiere que se muestre. Cada bando marcado necesita su propio módulo Military AI Commander colocado. Independiente de «Bandos de inteligencia», que controla los spotreps antiguos de inteligencia en mapa.</Spanish>
+    <French>Quels renseignements, BFT et objectifs COP de chaque camp apparaissent sur les cartes des joueurs. Laisser vide pour que chaque joueur ne voie que son propre camp. Si vous cochez un camp, tous les joueurs voient exactement les camps cochés et leur propre camp n'est pas ajouté, cochez-le donc aussi si vous voulez l'afficher. Chaque camp coché doit avoir son propre module Military AI Commander placé. Indépendant de « Camps du renseignement », qui contrôle les anciens spotreps du renseignement carte.</French>
+    <Portuguese>Quais inteligência, BFT e objetivos do COP de cada lado aparecem nos mapas dos jogadores. Deixe vazio para que cada jogador veja apenas o próprio lado. Se você marcar algum lado, todos os jogadores veem exatamente os lados marcados e o próprio lado não é adicionado, então marque-o também se quiser que apareça. Cada lado marcado precisa de seu próprio módulo Military AI Commander colocado. Independente de «Lados de inteligência», que controla os spotreps antigos de inteligência no mapa.</Portuguese>
+    <Russian>Разведданные, BFT и цели COP каких сторон показываются на картах игроков. Оставьте пустым, чтобы каждый игрок видел только свою сторону. Если отметить хотя бы одну сторону, все игроки видят ровно отмеченные стороны, а их собственная сторона не добавляется, поэтому отметьте и её, если хотите её показывать. Для каждой отмеченной стороны нужен свой размещённый модуль Military AI Commander. Не зависит от настройки «Стороны разведданных», которая управляет старыми сводками разведданных на карте.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_C2ISTAR_COP_SHOW_BFT">
@@ -2019,7 +2019,7 @@
     <Spanish>Capa COP: Contactos Enemigos</Spanish>
     <French>Couche COP: Contacts ennemis</French>
     <Portuguese>Camada COP: Contatos Inimigos</Portuguese>
-    <Russian>Слой COP: контакты с противником</Russian>
+    <Russian>Слой COP: контакты врага</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_C2ISTAR_COP_LAYER_ENEMIES_COMMENT">
@@ -2027,8 +2027,8 @@
     <Chinese>針對敵軍情資接觸圖層(已發現敵軍標記)的個別圖層覆寫設定。上方的指揮官情資模式(COP)是主開關與整體預設值——它決定各階層開啟哪些圖層,若設為「關閉」則會停用整個 COP 疊層。此設定只在該預設值之上微調這一個圖層。自動(預設)會依指揮官情資模式的選擇而定。「開啟」會強制顯示此圖層,即使該階層通常不會顯示;「關閉」則會強制隱藏此圖層,即使該階層通常會顯示。當指揮官情資模式為「關閉」時,此設定不生效。</Chinese>
     <Chinesesimp>针对敌情接触图层(已侦测敌军标记)的逐层覆盖设置。上方的指挥官情报模式(COP)是主开关及总体预设 — 它决定各层级下哪些图层开启,若设为关闭则整个 COP 叠加层都会停用。此设置仅在该预设基础上微调这一个图层。自动(默认)跟随指挥官情报模式所选内容。开启会强制该图层显示,即使在通常会隐藏它的层级下;关闭会强制隐藏,即使在通常会显示它的层级下。当指挥官情报模式为关闭时无效。</Chinesesimp>
     <Spanish>Anulación por capa para la capa de contactos de inteligencia enemiga (los marcadores de enemigo detectado). El Modo de Inteligencia de Comandante (COP) de arriba es el interruptor maestro y el preajuste general: decide qué capas están activas en cada nivel y, cuando se ajusta a Desactivado, desactiva toda la superposición de COP. Este ajuste solo afina esta capa concreta sobre ese preajuste. Auto (por defecto) sigue lo que seleccione el Modo de Inteligencia de Comandante. Activado fuerza la capa visible incluso en un nivel que normalmente la eliminaría; Desactivado la oculta incluso en un nivel que normalmente la mostraría. No tiene efecto cuando el Modo de Inteligencia de Comandante está Desactivado.</Spanish>
-    <French>Surcharge par couche pour la couche de renseignement des contacts ennemis (les marqueurs d'ennemis repérés). Le Mode de renseignement du commandant (COP) ci-dessus est l'interrupteur maître et le préréglage global — il décide quelles couches sont actives à chaque palier et, réglé sur Désactivé, désactive toute la surcouche COP. Ce réglage ne fait qu'ajuster cette seule couche par-dessus ce préréglage. Auto (par défaut) suit ce que sélectionne le Mode de renseignement du commandant. Activé force la couche visible même à un palier qui l'aurait normalement désactivée; Désactivé la masque même à un palier qui l'aurait normalement affichée. Sans effet si le Mode de renseignement du commandant est Désactivé.</French>
-    <Portuguese>Substituição por camada para a camada de inteligência de contatos inimigos (os marcadores de inimigo avistado). O Modo de Inteligência do Comandante (COP) acima é a chave mestra e o preset geral — ele decide quais camadas ficam ativas em cada nível e, quando definido como Desativado, desativa toda a sobreposição COP. Esta configuração apenas ajusta esta camada específica sobre esse preset. Automático (padrão) segue o que o Modo de Inteligência do Comandante selecionar. Ativado força a camada a ficar visível mesmo em um nível que normalmente a ocultaria; Desativado a oculta mesmo em um nível que normalmente a exibiria. Não tem efeito quando o Modo de Inteligência do Comandante está Desativado.</Portuguese>
+    <French>Surcharge par couche pour la couche de renseignement des contacts ennemis (les marqueurs d'ennemis repérés). Le « Mode de renseignement (COP) » ci-dessus est l'interrupteur maître et le préréglage global — il décide quelles couches sont actives à chaque palier et, réglé sur Désactivé, désactive toute la surcouche COP. Ce réglage ne fait qu'ajuster cette seule couche par-dessus ce préréglage. Auto (par défaut) suit ce que sélectionne le Mode de renseignement du commandant. Activé force la couche visible même à un palier qui l'aurait normalement désactivée; Désactivé la masque même à un palier qui l'aurait normalement affichée. Sans effet si le Mode de renseignement du commandant est Désactivé.</French>
+    <Portuguese>Substituição por camada para a camada de inteligência de contatos inimigos (os marcadores de inimigo avistado). O «Modo de inteligência (COP)» acima é a chave mestra e o preset geral — ele decide quais camadas ficam ativas em cada nível e, quando definido como Desativado, desativa toda a sobreposição COP. Esta configuração apenas ajusta esta camada específica sobre esse preset. Automático (padrão) segue o que o Modo de Inteligência do Comandante selecionar. Ativado força a camada a ficar visível mesmo em um nível que normalmente a ocultaria; Desativado a oculta mesmo em um nível que normalmente a exibiria. Não tem efeito quando o Modo de Inteligência do Comandante está Desativado.</Portuguese>
     <Russian>Переопределение для слоя контактов с противником (маркеры обнаруженного противника). Режим командирских разведданных (COP) выше является главным переключателем и общим пресетом — он определяет, какие слои включены на каждом уровне, и при значении «Выкл.» отключает всё наложение COP. Эта настройка лишь точечно донастраивает данный слой поверх этого пресета. Авто (по умолчанию) следует тому, что выбрано в режиме командирских разведданных. Вкл. принудительно включает слой даже на уровне, который обычно его исключает; Выкл. скрывает его даже на уровне, который обычно его показывает. Не имеет эффекта, если режим командирских разведданных выключен.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
@@ -2037,9 +2037,9 @@
     <Chinese>COP 圖層:進攻軸箭頭</Chinese>
     <Chinesesimp>COP 图层:推进轴箭头</Chinesesimp>
     <Spanish>Capa COP: Flechas de Eje de Avance</Spanish>
-    <French>Couche COP: Flèches d'axe de progression</French>
-    <Portuguese>Camada COP: Setas de Eixo de Avanço</Portuguese>
-    <Russian>Слой COP: стрелки направления наступления</Russian>
+    <French>Couche COP: axes de progression</French>
+    <Portuguese>Camada COP: eixos de avanço</Portuguese>
+    <Russian>Слой COP: оси наступления</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_C2ISTAR_COP_LAYER_AXIS_COMMENT">
@@ -2047,8 +2047,8 @@
     <Chinese>針對從最近友軍集結點指向攻擊目標所繪製之虛線進攻軸箭頭的個別圖層覆寫設定。上方的指揮官情資模式(COP)是主開關與整體預設值;此設定只在該預設值之上微調此元素。自動(預設)會依指揮官情資模式的預設值而定。「開啟」會強制顯示箭頭,即使該階層(完整/部分/基本)通常會將其省略;「關閉」則會在「進階」階層也隱藏箭頭。當指揮官情資模式為「關閉」時,此設定不生效。</Chinese>
     <Chinesesimp>针对从最近友军集群指向进攻目标绘制的虚线推进轴箭头的逐层覆盖设置。上方的指挥官情报模式(COP)是主开关及总体预设;此设置仅在此基础上微调该元素。自动(默认)跟随指挥官情报模式预设。开启会强制显示箭头,即使在通常会隐藏它们的层级下(完整/部分/基础);关闭会在高级层级下也隐藏它们。当指挥官情报模式为关闭时无效。</Chinesesimp>
     <Spanish>Anulación por capa para las flechas discontinuas de eje de avance trazadas desde el grupo amigo más cercano hacia los objetivos de ataque. El Modo de Inteligencia de Comandante (COP) de arriba es el interruptor maestro y el preajuste general; este ajuste solo afina este elemento sobre él. Auto (por defecto) sigue el preajuste del Modo de Inteligencia de Comandante. Activado fuerza las flechas incluso en un nivel que normalmente las elimina (Completo / Parcial / Básico); Desactivado las oculta incluso en Avanzado. No tiene efecto cuando el Modo de Inteligencia de Comandante está Desactivado.</Spanish>
-    <French>Surcharge par couche pour les flèches en pointillé d'axe de progression tracées depuis le groupement ami le plus proche vers les objectifs d'attaque. Le Mode de renseignement du commandant (COP) ci-dessus est l'interrupteur maître et le préréglage global; ce réglage ne fait qu'ajuster cet élément par-dessus. Auto (par défaut) suit le préréglage du Mode de renseignement du commandant. Activé force les flèches même à un palier qui les désactive normalement (Complet / Partiel / Basique); Désactivé les masque même à Avancé. Sans effet si le Mode de renseignement du commandant est Désactivé.</French>
-    <Portuguese>Substituição por camada para as setas tracejadas de eixo de avanço desenhadas do agrupamento amigo mais próximo até os objetivos de ataque. O Modo de Inteligência do Comandante (COP) acima é a chave mestra e o preset geral; esta configuração apenas ajusta este elemento específico sobre ele. Automático (padrão) segue o preset do Modo de Inteligência do Comandante. Ativado força as setas a aparecerem mesmo em um nível que normalmente as removeria (Completo / Parcial / Básico); Desativado as oculta mesmo em Avançado. Não tem efeito quando o Modo de Inteligência do Comandante está Desativado.</Portuguese>
+    <French>Surcharge par couche pour les flèches en pointillé d'axe de progression tracées depuis le groupement ami le plus proche vers les objectifs d'attaque. Le « Mode de renseignement (COP) » ci-dessus est l'interrupteur maître et le préréglage global; ce réglage ne fait qu'ajuster cet élément par-dessus. Auto (par défaut) suit le préréglage du Mode de renseignement du commandant. Activé force les flèches même à un palier qui les désactive normalement (Complet / Partiel / Basique); Désactivé les masque même à Avancé. Sans effet si le Mode de renseignement du commandant est Désactivé.</French>
+    <Portuguese>Substituição por camada para as setas tracejadas de eixo de avanço desenhadas do agrupamento amigo mais próximo até os objetivos de ataque. O «Modo de inteligência (COP)» acima é a chave mestra e o preset geral; esta configuração apenas ajusta este elemento específico sobre ele. Automático (padrão) segue o preset do Modo de Inteligência do Comandante. Ativado força as setas a aparecerem mesmo em um nível que normalmente as removeria (Completo / Parcial / Básico); Desativado as oculta mesmo em Avançado. Não tem efeito quando o Modo de Inteligência do Comandante está Desativado.</Portuguese>
     <Russian>Переопределение для пунктирных стрелок направления наступления, проводимых от ближайшего дружественного скопления к атакуемым целям. Режим командирских разведданных (COP) выше является главным переключателем и общим пресетом; эта настройка лишь точечно донастраивает данный элемент поверх него. Авто (по умолчанию) следует пресету режима командирских разведданных. Вкл. принудительно включает стрелки даже на уровне, который обычно их исключает (Полный / Частичный / Базовый); Выкл. скрывает их даже на уровне Расширенный. Не имеет эффекта, если режим командирских разведданных выключен.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
@@ -2056,10 +2056,10 @@
     <English>COP Layer: Civilian Sentiment Heat</English>
     <Chinese>COP 圖層:平民情緒熱區</Chinese>
     <Chinesesimp>COP 图层:平民情绪热力图</Chinesesimp>
-    <Spanish>Capa COP: Mapa de Calor de Sentimiento Civil</Spanish>
-    <French>Couche COP: Carte de chaleur du sentiment civil</French>
-    <Portuguese>Camada COP: Mapa de Calor de Sentimento Civil</Portuguese>
-    <Russian>Слой COP: тепловая карта настроений гражданского населения</Russian>
+    <Spanish>Capa COP: sentimiento civil</Spanish>
+    <French>Couche COP: sentiment civil</French>
+    <Portuguese>Camada COP: sentimento civil</Portuguese>
+    <Russian>Слой COP: настроения</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_C2ISTAR_COP_LAYER_SENTIMENT_COMMENT">
@@ -2067,8 +2067,8 @@
     <Chinese>針對平民情緒熱區圖(屬於非對稱圖層的一部分)的個別圖層覆寫設定。上方的指揮官情資模式(COP)是主開關與整體預設值;此設定只在該預設值之上微調此元素。自動(預設)會依預設值而定。「開啟」會強制顯示熱區圖;「關閉」則會隱藏。需要非對稱圖層處於啟用狀態——請將指揮官情資非對稱設為「是」。當指揮官情資模式為「關閉」或非對稱圖層已停用時,此設定不生效。</Chinese>
     <Chinesesimp>针对平民情绪热力图(属于非对称图层的一部分)的逐层覆盖设置。上方的指挥官情报模式(COP)是主开关及总体预设;此设置仅在此基础上微调该元素。自动(默认)跟随预设。开启会强制显示热力图;关闭会隐藏。需要非对称图层处于激活状态 — 将指挥官情报非对称设为是。当指挥官情报模式为关闭或非对称图层被禁用时无效。</Chinesesimp>
     <Spanish>Anulación por capa para el mapa de calor de sentimiento civil (parte de la capa asimétrica). El Modo de Inteligencia de Comandante (COP) de arriba es el interruptor maestro y el preajuste general; este ajuste solo afina este elemento. Auto (por defecto) sigue el preajuste. Activado fuerza el mapa de calor; Desactivado lo oculta. Requiere que la capa asimétrica esté activa; ajuste Inteligencia de Comandante Asimétrica a Sí. No tiene efecto cuando el Modo de Inteligencia de Comandante está Desactivado o la capa asimétrica está deshabilitada.</Spanish>
-    <French>Surcharge par couche pour la carte de chaleur du sentiment civil (partie de la couche asymétrique). Le Mode de renseignement du commandant (COP) ci-dessus est l'interrupteur maître et le préréglage global; ce réglage ne fait qu'ajuster cet élément. Auto (par défaut) suit le préréglage. Activé force la carte de chaleur; Désactivé la masque. Nécessite que la couche asymétrique soit active — réglez Renseignement du Commandant Asymétrique sur Oui. Sans effet si le Mode de renseignement du commandant est Désactivé ou si la couche asymétrique est désactivée.</French>
-    <Portuguese>Substituição por camada para o mapa de calor de sentimento civil (parte da camada assimétrica). O Modo de Inteligência do Comandante (COP) acima é a chave mestra e o preset geral; esta configuração apenas ajusta este elemento específico. Automático (padrão) segue o preset. Ativado força o mapa de calor a aparecer; Desativado o oculta. Requer que a camada assimétrica esteja ativa — defina Inteligência do Comandante Assimétrica como Sim. Não tem efeito quando o Modo de Inteligência do Comandante está Desativado ou a camada assimétrica está desativada.</Portuguese>
+    <French>Surcharge par couche pour la carte de chaleur du sentiment civil (partie de la couche asymétrique). Le « Mode de renseignement (COP) » ci-dessus est l'interrupteur maître et le préréglage global; ce réglage ne fait qu'ajuster cet élément. Auto (par défaut) suit le préréglage. Activé force la carte de chaleur; Désactivé la masque. Nécessite que la couche asymétrique soit active — réglez Renseignement du Commandant Asymétrique sur Oui. Sans effet si le Mode de renseignement du commandant est Désactivé ou si la couche asymétrique est désactivée.</French>
+    <Portuguese>Substituição por camada para o mapa de calor de sentimento civil (parte da camada assimétrica). O «Modo de inteligência (COP)» acima é a chave mestra e o preset geral; esta configuração apenas ajusta este elemento específico. Automático (padrão) segue o preset. Ativado força o mapa de calor a aparecer; Desativado o oculta. Requer que a camada assimétrica esteja ativa — defina «Inteligência: assimétrico» como Sim. Não tem efeito quando o Modo de Inteligência do Comandante está Desativado ou a camada assimétrica está desativada.</Portuguese>
     <Russian>Переопределение для тепловой карты настроений гражданского населения (часть асимметричного слоя). Режим командирских разведданных (COP) выше является главным переключателем и общим пресетом; эта настройка лишь точечно донастраивает данный элемент. Авто (по умолчанию) следует пресету. Вкл. принудительно включает тепловую карту; Выкл. скрывает её. Требует активного асимметричного слоя — установите «Асимметричные командирские разведданные» в значение «Да». Не имеет эффекта, если режим командирских разведданных выключен или асимметричный слой отключён.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
@@ -2076,10 +2076,10 @@
     <English>COP Layer: Asymmetric Activity Zones</English>
     <Chinese>COP 圖層:非對稱活動區域</Chinese>
     <Chinesesimp>COP 图层:非对称活动区域</Chinesesimp>
-    <Spanish>Capa COP: Zonas de Actividad Asimétrica</Spanish>
-    <French>Couche COP: Zones d'activité asymétrique</French>
-    <Portuguese>Camada COP: Zonas de Atividade Assimétrica</Portuguese>
-    <Russian>Слой COP: зоны асимметричной активности</Russian>
+    <Spanish>Capa COP: actividad asimétrica</Spanish>
+    <French>Couche COP: activité asymétrique</French>
+    <Portuguese>Camada COP: atividade assimétrica</Portuguese>
+    <Russian>Слой COP: асим. активность</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_C2ISTAR_COP_LAYER_ACTIVITY_COMMENT">
@@ -2087,8 +2087,8 @@
     <Chinese>針對非對稱活動區域(叛亂份子活動地帶,屬於非對稱圖層的一部分)的個別圖層覆寫設定。上方的指揮官情資模式(COP)是主開關與整體預設值;此設定只在該預設值之上微調此元素。自動(預設)會依預設值而定。「開啟」會強制顯示這些區域;「關閉」則會隱藏。需要非對稱圖層處於啟用狀態——請將指揮官情資非對稱設為「是」。當指揮官情資模式為「關閉」或非對稱圖層已停用時,此設定不生效。</Chinese>
     <Chinesesimp>针对非对称活动区域(叛乱分子活动区域,属于非对称图层的一部分)的逐层覆盖设置。上方的指挥官情报模式(COP)是主开关及总体预设;此设置仅在此基础上微调该元素。自动(默认)跟随预设。开启会强制显示区域;关闭会隐藏它们。需要非对称图层处于激活状态 — 将指挥官情报非对称设为是。当指挥官情报模式为关闭或非对称图层被禁用时无效。</Chinesesimp>
     <Spanish>Anulación por capa para las zonas de actividad asimétrica (áreas de actividad insurgente, parte de la capa asimétrica). El Modo de Inteligencia de Comandante (COP) de arriba es el interruptor maestro y el preajuste general; este ajuste solo afina este elemento. Auto (por defecto) sigue el preajuste. Activado fuerza las zonas; Desactivado las oculta. Requiere que la capa asimétrica esté activa; ajuste Inteligencia de Comandante Asimétrica a Sí. No tiene efecto cuando el Modo de Inteligencia de Comandante está Desactivado o la capa asimétrica está deshabilitada.</Spanish>
-    <French>Surcharge par couche pour les zones d'activité asymétrique (secteurs d'activité insurgée, partie de la couche asymétrique). Le Mode de renseignement du commandant (COP) ci-dessus est l'interrupteur maître et le préréglage global; ce réglage ne fait qu'ajuster cet élément. Auto (par défaut) suit le préréglage. Activé force les zones; Désactivé les masque. Nécessite que la couche asymétrique soit active — réglez Renseignement du Commandant Asymétrique sur Oui. Sans effet si le Mode de renseignement du commandant est Désactivé ou si la couche asymétrique est désactivée.</French>
-    <Portuguese>Substituição por camada para as zonas de atividade assimétrica (áreas de atividade insurgente, parte da camada assimétrica). O Modo de Inteligência do Comandante (COP) acima é a chave mestra e o preset geral; esta configuração apenas ajusta este elemento específico. Automático (padrão) segue o preset. Ativado força as zonas a aparecerem; Desativado as oculta. Requer que a camada assimétrica esteja ativa — defina Inteligência do Comandante Assimétrica como Sim. Não tem efeito quando o Modo de Inteligência do Comandante está Desativado ou a camada assimétrica está desativada.</Portuguese>
+    <French>Surcharge par couche pour les zones d'activité asymétrique (secteurs d'activité insurgée, partie de la couche asymétrique). Le « Mode de renseignement (COP) » ci-dessus est l'interrupteur maître et le préréglage global; ce réglage ne fait qu'ajuster cet élément. Auto (par défaut) suit le préréglage. Activé force les zones; Désactivé les masque. Nécessite que la couche asymétrique soit active — réglez Renseignement du Commandant Asymétrique sur Oui. Sans effet si le Mode de renseignement du commandant est Désactivé ou si la couche asymétrique est désactivée.</French>
+    <Portuguese>Substituição por camada para as zonas de atividade assimétrica (áreas de atividade insurgente, parte da camada assimétrica). O «Modo de inteligência (COP)» acima é a chave mestra e o preset geral; esta configuração apenas ajusta este elemento específico. Automático (padrão) segue o preset. Ativado força as zonas a aparecerem; Desativado as oculta. Requer que a camada assimétrica esteja ativa — defina «Inteligência: assimétrico» como Sim. Não tem efeito quando o Modo de Inteligência do Comandante está Desativado ou a camada assimétrica está desativada.</Portuguese>
     <Russian>Переопределение для зон асимметричной активности (районы деятельности повстанцев, часть асимметричного слоя). Режим командирских разведданных (COP) выше является главным переключателем и общим пресетом; эта настройка лишь точечно донастраивает данный элемент. Авто (по умолчанию) следует пресету. Вкл. принудительно включает зоны; Выкл. скрывает их. Требует активного асимметричного слоя — установите «Асимметричные командирские разведданные» в значение «Да». Не имеет эффекта, если режим командирских разведданных выключен или асимметричный слой отключён.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
@@ -2096,40 +2096,40 @@
     <English>Show Friendly Order Markers:</English>
     <Chinese>顯示友軍命令標記:</Chinese>
     <Chinesesimp>显示友军命令标记:</Chinesesimp>
-    <Spanish>Mostrar Marcadores de Órdenes Amigas:</Spanish>
+    <Spanish>Mostrar órdenes aliadas:</Spanish>
     <French>Afficher les marqueurs d'ordres amis:</French>
     <Portuguese>Exibir Marcadores de Ordens Amigas:</Portuguese>
-    <Russian>Показывать маркеры дружественных приказов:</Russian>
+    <Russian>Маркеры своих приказов:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_C2ISTAR_COP_FRIENDLY_ORDERS_COMMENT">
     <English>Show or hide the friendly attack order markers from map intel: a circle on each objective a commander is attacking, labelled e.g. "BLUFOR Attacking". No (default) hides them so the COP overlay is the single source of objective intent (its own Attack / Defend rings show the same orders). Yes shows them. The recon / capture blocking lines have their own toggle below and are not affected by this. These markers only exist when Display Map Intel is Yes and this module is synced to a Military AI Commander whose side is ticked in Commander Intel Sides, and only that side's players see them. Applies whether or not Commander Intel Mode is on.</English>
     <Chinese>顯示或隱藏地圖情報中的友軍攻擊命令標記：指揮官正在攻擊的每個目標上的圓圈，標示例如 "BLUFOR Attacking"。否（預設）：隱藏它們，讓 COP 圖層成為目標意圖的唯一來源（其自身的攻擊／防守圈顯示相同命令）。是：顯示它們。下方的偵察／佔領阻擋線有自己的開關，不受此影響。這些標記僅在「顯示地圖情報」為是、且本模組同步到陣營已在「指揮官情報陣營」中勾選的軍事 AI 指揮官時存在，且只有該陣營的玩家看得到。不論指揮官情報模式是否開啟都適用。</Chinese>
     <Chinesesimp>在地图情报中显示或隐藏友军进攻命令标记：指挥官正在进攻的每个目标上画一个圆圈，标注如 "BLUFOR Attacking"。否（默认）隐藏它们，使 COP 叠加层成为目标意图的唯一来源（其自带的进攻/防御圆环显示同样的命令）。是则显示。侦察/夺取阻击线有下面单独的开关，不受此项影响。这些标记仅在“显示地图情报”为“是”、本模块同步到某个阵营已在“指挥官情报阵营”中勾选的军事人工智能指挥官时存在，且只有该阵营玩家能看到。无论是否开启指挥官情报模式都适用。</Chinesesimp>
-    <Spanish>Muestra u oculta los marcadores de órdenes de ataque amigas de la inteligencia en el mapa: un círculo en cada objetivo que un comandante está atacando, con una etiqueta como "BLUFOR Attacking". No (por defecto) los oculta para que la capa COP sea la única fuente de la intención sobre los objetivos (sus propios anillos de Ataque / Defensa muestran las mismas órdenes). Sí los muestra. Las líneas de bloqueo de reconocimiento / captura tienen su propio interruptor más abajo y no se ven afectadas. Estos marcadores solo existen cuando Mostrar Inteligencia en Mapa está en Sí y este módulo está sincronizado con un Comandante IA militar cuyo bando esté marcado en Bandos de Inteligencia de Comandante, y solo los ven los jugadores de ese bando. Se aplica tanto si el Modo de Inteligencia del Comandante está activado como si no.</Spanish>
-    <French>Affiche ou masque les marqueurs d'ordres d'attaque alliés du renseignement carte: un cercle sur chaque objectif qu'un commandant attaque, étiqueté par ex. "BLUFOR Attacking". Non (par défaut) les masque pour que la superposition du COP soit l'unique source des intentions sur les objectifs (ses propres anneaux Attack / Defend montrent les mêmes ordres). Oui les affiche. Les lignes de blocage de reco / capture ont leur propre réglage ci-dessous et ne sont pas concernées. Ces marqueurs n'existent que quand Afficher le renseignement carte est sur Oui et que ce module est synchronisé avec un commandant IA militaire dont le camp est coché dans Camps du renseignement commandant, et seuls les joueurs de ce camp les voient. S'applique que le Mode de renseignement du commandant soit activé ou non.</French>
-    <Portuguese>Mostra ou oculta os marcadores de ordem de ataque amiga da inteligência no mapa: um círculo em cada objetivo que um comandante está atacando, com um rótulo como "BLUFOR Attacking". Não (padrão) os oculta, para que a sobreposição do COP seja a única fonte da intenção sobre os objetivos (os anéis de Ataque / Defesa dela mostram as mesmas ordens). Sim os mostra. As linhas de bloqueio de reconhecimento / captura têm um botão próprio abaixo e não são afetadas. Esses marcadores só existem quando Exibir Inteligência no Mapa está em Sim e este módulo está sincronizado com um Comandante IA militar cujo lado está marcado em Lados de Inteligência do Comandante, e só os jogadores desse lado os veem. Vale com o Modo de Inteligência do Comandante ligado ou não.</Portuguese>
-    <Russian>Показывать или скрывать из разведданных на карте маркеры приказов своих на атаку: круг на каждом объекте, который атакует командир, с подписью вроде "BLUFOR Attacking". Нет (по умолчанию) скрывает их, чтобы слой COP оставался единственным источником сведений о намерениях по объектам (его кольца атаки и обороны показывают те же приказы). Да показывает их. Линии блокирования разведки и захвата имеют свой переключатель ниже, и эта настройка на них не влияет. Эти маркеры есть, только когда «Отображать разведданные на карте» стоит на «Да» и этот модуль синхронизирован с военным ИИ-командиром, чья сторона отмечена в «Стороны командирских разведданных», и их видят только игроки этой стороны. Действует независимо от того, включён ли режим разведданных командира.</Russian>
+    <Spanish>Muestra u oculta los marcadores de órdenes de ataque amigas de la inteligencia en el mapa: un círculo en cada objetivo que un comandante está atacando, con una etiqueta como "BLUFOR Attacking". No (por defecto) los oculta para que la capa COP sea la única fuente de la intención sobre los objetivos (sus propios anillos de Ataque / Defensa muestran las mismas órdenes). Sí los muestra. Las líneas de bloqueo de reconocimiento / captura tienen su propio interruptor más abajo y no se ven afectadas. Estos marcadores solo existen cuando Mostrar Inteligencia en Mapa está en Sí y este módulo está sincronizado con un Comandante IA militar cuyo bando esté marcado en «Bandos de inteligencia», y solo los ven los jugadores de ese bando. Se aplica tanto si el Modo de Inteligencia del Comandante está activado como si no.</Spanish>
+    <French>Affiche ou masque les marqueurs d'ordres d'attaque alliés du renseignement carte: un cercle sur chaque objectif qu'un commandant attaque, étiqueté par ex. "BLUFOR Attacking". Non (par défaut) les masque pour que la superposition du COP soit l'unique source des intentions sur les objectifs (ses propres anneaux Attack / Defend montrent les mêmes ordres). Oui les affiche. Les lignes de blocage de reco / capture ont leur propre réglage ci-dessous et ne sont pas concernées. Ces marqueurs n'existent que quand Afficher le renseignement carte est sur Oui et que ce module est synchronisé avec un commandant IA militaire dont le camp est coché dans « Camps du renseignement », et seuls les joueurs de ce camp les voient. S'applique que le Mode de renseignement du commandant soit activé ou non.</French>
+    <Portuguese>Mostra ou oculta os marcadores de ordem de ataque amiga da inteligência no mapa: um círculo em cada objetivo que um comandante está atacando, com um rótulo como "BLUFOR Attacking". Não (padrão) os oculta, para que a sobreposição do COP seja a única fonte da intenção sobre os objetivos (os anéis de Ataque / Defesa dela mostram as mesmas ordens). Sim os mostra. As linhas de bloqueio de reconhecimento / captura têm um botão próprio abaixo e não são afetadas. Esses marcadores só existem quando Exibir Inteligência no Mapa está em Sim e este módulo está sincronizado com um Comandante IA militar cujo lado está marcado em «Lados de inteligência», e só os jogadores desse lado os veem. Vale com o Modo de Inteligência do Comandante ligado ou não.</Portuguese>
+    <Russian>Показывать или скрывать из разведданных на карте маркеры приказов своих на атаку: круг на каждом объекте, который атакует командир, с подписью вроде "BLUFOR Attacking". Нет (по умолчанию) скрывает их, чтобы слой COP оставался единственным источником сведений о намерениях по объектам (его кольца атаки и обороны показывают те же приказы). Да показывает их. Линии блокирования разведки и захвата имеют свой переключатель ниже, и эта настройка на них не влияет. Эти маркеры есть, только когда «Разведданные на карте» стоит на «Да» и этот модуль синхронизирован с военным ИИ-командиром, чья сторона отмечена в «Стороны разведданных», и их видят только игроки этой стороны. Действует независимо от того, включён ли режим разведданных командира.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_C2ISTAR_COP_BLOCKING_LINES">
     <English>Show Blocking Line Markers:</English>
     <Chinese>顯示封鎖線標記:</Chinese>
     <Chinesesimp>显示封锁线标记:</Chinesesimp>
-    <Spanish>Mostrar Marcadores de Línea de Bloqueo:</Spanish>
-    <French>Afficher les marqueurs de lignes de blocage:</French>
-    <Portuguese>Exibir Marcadores de Linha de Bloqueio:</Portuguese>
-    <Russian>Показывать маркеры блокирующих линий:</Russian>
+    <Spanish>Mostrar líneas de bloqueo:</Spanish>
+    <French>Afficher les lignes de blocage:</French>
+    <Portuguese>Exibir linhas de bloqueio:</Portuguese>
+    <Russian>Маркеры линий блокировки:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_C2ISTAR_COP_BLOCKING_LINES_COMMENT">
     <English>Shows the blocking lines and arrows drawn where an AI Commander is scouting or taking a sector. The COP doesn't draw these, so they're still useful with it on. Needs Display Map Intel at Yes, and this module synced to an AI Commander whose side is ticked in Commander Intel Sides.</English>
     <Chinese>顯示 AI 指揮官偵察或奪取區域時繪製的阻擋線和箭頭。COP 不繪製這些，因此開啟 COP 時它們仍有用。需要「顯示地圖情報」設為是，且本模組同步到陣營已在「指揮官情報陣營」中勾選的 AI 指揮官。</Chinese>
     <Chinesesimp>显示 AI 指挥官侦察或夺取某区域时画出的阻击线和箭头。COP 不绘制这些，因此开启 COP 时它们仍有用。需要“显示地图情报”设为“是”，且本模块同步到阵营已在“指挥官情报阵营”中勾选的 AI 指挥官。</Chinesesimp>
-    <Spanish>Muestra las líneas de bloqueo y las flechas que se dibujan donde un Comandante IA está explorando o tomando un sector. El COP no las dibuja, así que siguen siendo útiles con él activado. Requiere Mostrar Inteligencia en Mapa en Sí, y que este módulo esté sincronizado con un Comandante IA cuyo bando esté marcado en Bandos de Inteligencia de Comandante.</Spanish>
-    <French>Affiche les lignes de blocage et flèches tracées là où un commandant IA reconnaît ou prend un secteur. Le COP ne les dessine pas: elles restent donc utiles quand il est activé. Nécessite Afficher le renseignement carte sur Oui, et ce module synchronisé avec un commandant IA dont le camp est coché dans Camps du renseignement commandant.</French>
-    <Portuguese>Mostra as linhas de bloqueio e setas desenhadas onde um Comandante IA está reconhecendo ou tomando um setor. O COP não as desenha, então continuam úteis com ele ligado. Exige Exibir Inteligência no Mapa em Sim e este módulo sincronizado com um Comandante IA cujo lado está marcado em Lados de Inteligência do Comandante.</Portuguese>
-    <Russian>Показывает линии блокирования и стрелки, которые рисуются там, где ИИ-командир разведывает или берёт сектор. COP их не рисует, поэтому они полезны и при включённом COP. Нужно «Отображать разведданные на карте» со значением «Да» и синхронизация этого модуля с ИИ-командиром, чья сторона отмечена в «Стороны командирских разведданных».</Russian>
+    <Spanish>Muestra las líneas de bloqueo y las flechas que se dibujan donde un Comandante IA está explorando o tomando un sector. El COP no las dibuja, así que siguen siendo útiles con él activado. Requiere Mostrar Inteligencia en Mapa en Sí, y que este módulo esté sincronizado con un Comandante IA cuyo bando esté marcado en «Bandos de inteligencia».</Spanish>
+    <French>Affiche les lignes de blocage et flèches tracées là où un commandant IA reconnaît ou prend un secteur. Le COP ne les dessine pas: elles restent donc utiles quand il est activé. Nécessite Afficher le renseignement carte sur Oui, et ce module synchronisé avec un commandant IA dont le camp est coché dans « Camps du renseignement ».</French>
+    <Portuguese>Mostra as linhas de bloqueio e setas desenhadas onde um Comandante IA está reconhecendo ou tomando um setor. O COP não as desenha, então continuam úteis com ele ligado. Exige Exibir Inteligência no Mapa em Sim e este módulo sincronizado com um Comandante IA cujo lado está marcado em «Lados de inteligência».</Portuguese>
+    <Russian>Показывает линии блокирования и стрелки, которые рисуются там, где ИИ-командир разведывает или берёт сектор. COP их не рисует, поэтому они полезны и при включённом COP. Нужно «Разведданные на карте» со значением «Да» и синхронизация этого модуля с ИИ-командиром, чья сторона отмечена в «Стороны разведданных».</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_C2ISTAR_COP_COMMAND_VIEW">
@@ -2216,10 +2216,10 @@
     <English>Only used when Commander Intel Mode (COP) is above Off. How far around each player, in metres, the COP is drawn. It doesn't change what the AI Commander knows. Large distances with many units or objectives can lower the frame rate while the map is open.</English>
     <Chinese>僅在指揮官情報模式 (COP) 高於關閉時使用。以各玩家為中心繪製 COP 的範圍（公尺）。不改變 AI 指揮官所知的內容。距離大且單位或目標多時，地圖開啟期間影格率可能下降。</Chinese>
     <Chinesesimp>仅当“指挥官情报模式 (COP)”高于关闭时使用。以每位玩家为中心绘制 COP 的范围（米）。它不改变 AI 指挥官所知的内容。在单位或目标众多时，距离过大会在地图打开时降低帧率。</Chinesesimp>
-    <Spanish>Solo se usa cuando Modo de Inteligencia del Comandante (COP) está por encima de Desactivado. Hasta qué distancia alrededor de cada jugador, en metros, se dibuja el COP. No cambia lo que sabe el Comandante IA. Las distancias grandes con muchas unidades u objetivos pueden reducir los FPS mientras el mapa está abierto.</Spanish>
-    <French>Utilisé seulement quand Mode de renseignement du commandant (COP) est au-dessus de Désactivé. Distance autour de chaque joueur, en mètres, dans laquelle le COP est dessiné. Cela ne change pas ce que sait le commandant IA. De grandes distances avec beaucoup d'unités ou d'objectifs peuvent réduire la fréquence d'images quand la carte est ouverte.</French>
-    <Portuguese>Só é usado quando o Modo de Inteligência do Comandante (COP) está acima de Desativado. A que distância ao redor de cada jogador, em metros, o COP é desenhado. Não muda o que o Comandante IA sabe. Distâncias grandes com muitas unidades ou objetivos podem reduzir a taxa de quadros com o mapa aberto.</Portuguese>
-    <Russian>Используется, только когда «Режим разведданных командира (COP)» выше «Выкл.». На каком расстоянии вокруг каждого игрока в метрах рисуется COP. На то, что знает ИИ-командир, это не влияет. Большие расстояния при большом числе юнитов или объектов могут снизить частоту кадров, пока открыта карта.</Russian>
+    <Spanish>Solo se usa cuando «Modo de inteligencia (COP)» está por encima de Desactivado. Hasta qué distancia alrededor de cada jugador, en metros, se dibuja el COP. No cambia lo que sabe el Comandante IA. Las distancias grandes con muchas unidades u objetivos pueden reducir los FPS mientras el mapa está abierto.</Spanish>
+    <French>Utilisé seulement quand « Mode de renseignement (COP) » est au-dessus de Désactivé. Distance autour de chaque joueur, en mètres, dans laquelle le COP est dessiné. Cela ne change pas ce que sait le commandant IA. De grandes distances avec beaucoup d'unités ou d'objectifs peuvent réduire la fréquence d'images quand la carte est ouverte.</French>
+    <Portuguese>Só é usado quando o «Modo de inteligência (COP)» está acima de Desativado. A que distância ao redor de cada jogador, em metros, o COP é desenhado. Não muda o que o Comandante IA sabe. Distâncias grandes com muitas unidades ou objetivos podem reduzir a taxa de quadros com o mapa aberto.</Portuguese>
+    <Russian>Используется, только когда «Режим разведки (COP)» выше «Выкл.». На каком расстоянии вокруг каждого игрока в метрах рисуется COP. На то, что знает ИИ-командир, это не влияет. Большие расстояния при большом числе юнитов или объектов могут снизить частоту кадров, пока открыта карта.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_C2ISTAR_COP_SHOW_ATTACK">
@@ -2266,9 +2266,9 @@
     <English>Show Recon Markers:</English>
     <Chinese>顯示偵察標記:</Chinese>
     <Chinesesimp>显示侦察标记:</Chinesesimp>
-    <Spanish>Mostrar Marcadores de Reconocimiento:</Spanish>
-    <French>Afficher les marqueurs de reconnaissance:</French>
-    <Portuguese>Exibir Marcadores de Reconhecimento:</Portuguese>
+    <Spanish>Mostrar marcadores de reco.:</Spanish>
+    <French>Afficher les marqueurs de reco:</French>
+    <Portuguese>Exibir marcadores de reconh.:</Portuguese>
     <Russian>Показывать маркеры разведки:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
@@ -2306,10 +2306,10 @@
     <English>Show Held Markers:</English>
     <Chinese>顯示佔領標記:</Chinese>
     <Chinesesimp>显示占领标记:</Chinesesimp>
-    <Spanish>Mostrar Marcadores de Posiciones Retenidas:</Spanish>
+    <Spanish>Mostrar posiciones retenidas:</Spanish>
     <French>Afficher les marqueurs tenus:</French>
     <Portuguese>Exibir Marcadores de Posse:</Portuguese>
-    <Russian>Показывать удерживаемые маркеры:</Russian>
+    <Russian>Маркеры удержания:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_C2ISTAR_COP_SHOW_HELD_COMMENT">
@@ -2336,10 +2336,10 @@
     <English>Only used when Commander Intel Mode (COP) is set above Off. Colour of the Attack objective ring on the COP overlay, and of the axis-of-advance arrows. Uses the standard Arma marker-colour palette. Default Red.</English>
     <Chinese>僅在指揮官情報模式 (COP) 設為關閉以上時使用。COP 圖層上攻擊目標圈以及推進軸線箭頭的顏色。使用 Arma 標準標記色盤。預設紅色。</Chinese>
     <Chinesesimp>仅当“指挥官情报模式 (COP)”设为高于关闭时使用。COP 叠加层上进攻目标圆环以及推进轴线箭头的颜色。使用标准的 Arma 标记颜色调色板。默认红色。</Chinesesimp>
-    <Spanish>Solo se usa cuando Modo de Inteligencia del Comandante (COP) está por encima de Desactivado. Color del anillo de objetivo de Ataque en la capa COP y de las flechas de eje de avance. Usa la paleta estándar de colores de marcadores de Arma. Por defecto, Rojo.</Spanish>
-    <French>Utilisé seulement quand Mode de renseignement du commandant (COP) est réglé au-dessus de Désactivé. Couleur de l'anneau d'objectif Attack sur la superposition du COP et des flèches d'axe d'avance. Utilise la palette de couleurs de marqueurs standard d'Arma. Rouge par défaut.</French>
-    <Portuguese>Só é usado quando o Modo de Inteligência do Comandante (COP) está acima de Desativado. Cor do anel de objetivo de Ataque na sobreposição do COP e das setas do eixo de avanço. Usa a paleta padrão de cores de marcador do Arma. Padrão Vermelho.</Portuguese>
-    <Russian>Используется, только когда «Режим разведданных командира (COP)» выше «Выкл.». Цвет кольца атакуемого объекта на слое COP и стрелок оси наступления. Берётся стандартная палитра цветов маркеров Arma. По умолчанию красный.</Russian>
+    <Spanish>Solo se usa cuando «Modo de inteligencia (COP)» está por encima de Desactivado. Color del anillo de objetivo de Ataque en la capa COP y de las flechas de eje de avance. Usa la paleta estándar de colores de marcadores de Arma. Por defecto, Rojo.</Spanish>
+    <French>Utilisé seulement quand « Mode de renseignement (COP) » est réglé au-dessus de Désactivé. Couleur de l'anneau d'objectif Attack sur la superposition du COP et des flèches d'axe d'avance. Utilise la palette de couleurs de marqueurs standard d'Arma. Rouge par défaut.</French>
+    <Portuguese>Só é usado quando o «Modo de inteligência (COP)» está acima de Desativado. Cor do anel de objetivo de Ataque na sobreposição do COP e das setas do eixo de avanço. Usa a paleta padrão de cores de marcador do Arma. Padrão Vermelho.</Portuguese>
+    <Russian>Используется, только когда «Режим разведки (COP)» выше «Выкл.». Цвет кольца атакуемого объекта на слое COP и стрелок оси наступления. Берётся стандартная палитра цветов маркеров Arma. По умолчанию красный.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_C2ISTAR_COP_ATTACK_ICON">
@@ -2406,8 +2406,8 @@
     <English>Recon Marker Colour:</English>
     <Chinese>偵察標記顏色:</Chinese>
     <Chinesesimp>侦察标记颜色:</Chinesesimp>
-    <Spanish>Color del Marcador de Reconocimiento:</Spanish>
-    <French>Couleur du marqueur de reconnaissance:</French>
+    <Spanish>Color de marcador de reco.:</Spanish>
+    <French>Couleur du marqueur de reco:</French>
     <Portuguese>Cor do Marcador de Reconhecimento:</Portuguese>
     <Russian>Цвет маркера разведки:</Russian>
 </Key>
@@ -2426,9 +2426,9 @@
     <English>Recon Marker Icon:</English>
     <Chinese>偵察標記圖示:</Chinese>
     <Chinesesimp>侦察标记图标:</Chinesesimp>
-    <Spanish>Icono del Marcador de Reconocimiento:</Spanish>
-    <French>Icône du marqueur de reconnaissance:</French>
-    <Portuguese>Ícone do Marcador de Reconhecimento:</Portuguese>
+    <Spanish>Icono de marcador de reco.:</Spanish>
+    <French>Icône du marqueur de reco:</French>
+    <Portuguese>Ícone do marcador de reconh.:</Portuguese>
     <Russian>Значок маркера разведки:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
@@ -2566,9 +2566,9 @@
     <English>Sector Update Time (mins):</English>
     <Chinese>扇區更新時間(分鐘):</Chinese>
     <Chinesesimp>区块更新时间(分钟):</Chinesesimp>
-    <Spanish>Tiempo de Actualización de Sector (min):</Spanish>
-    <French>Fréquence de mise à jour des secteurs (min):</French>
-    <Portuguese>Intervalo de Atualização de Setor (min):</Portuguese>
+    <Spanish>Actualización de sector (min):</Spanish>
+    <French>Mise à jour des secteurs (min):</French>
+    <Portuguese>Atualização de setor (min):</Portuguese>
     <Russian>Время обновления сектора (мин):</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
@@ -2586,10 +2586,10 @@
     <English>Place the C2ISTAR module in the editor and sync it to each AI Commander that should receive intel (spotreps, map markers, G2 reports). Commanders whose side appears in the Commander Intel Sides attribute get their intel pipeline initialised through this sync. Players require a laser designator (by default) in their inventory to access the functions from the ALiVE Action Menu. The required item can be changed in the module settings, for example the alive_tablet, which can be found in a standard support crate.</English>
     <Chinese>在編輯器中放置 C2ISTAR 模組,並將其同步至每個應接收情資(戰情回報、地圖標記、G2 報告)的 AI 指揮官。在指揮官情資陣營屬性中出現其陣營的指揮官,會透過此同步初始化其情資管線。玩家預設需要在裝備欄中攜帶雷射標定器,才能從 ALiVE 動作選單存取相關功能。所需物品可在模組設定中變更,例如可在標準補給箱中找到的 alive_tablet。</Chinese>
     <Chinesesimp>在编辑器中放置 C2ISTAR 模块,并将其同步到每个需要接收情报(发现报告、地图标记、G2 报告)的 AI 指挥官。在指挥官情报阵营属性中出现其阵营的指挥官,会通过此同步初始化其情报管线。玩家需要在其装备栏中携带激光指示器(默认)才能从 ALiVE 操作菜单访问这些功能。所需物品可在模块设置中更改,例如可在标准补给箱中找到的 alive_tablet。</Chinesesimp>
-    <Spanish>Coloque el módulo C2ISTAR en el editor y sincronícelo con cada Comandante de IA que deba recibir inteligencia (spotreps, marcadores de mapa, partes G2). Los comandantes cuyo bando aparezca en el atributo Bandos de Inteligencia de Comandante tienen su flujo de inteligencia inicializado a través de esta sincronización. Los jugadores necesitan un designador láser (por defecto) en su inventario para acceder a las funciones desde el Menú de Acciones de ALiVE. El ítem requerido puede cambiarse en los ajustes del módulo, por ejemplo el alive_tablet, que puede encontrarse en una caja de apoyo estándar.</Spanish>
+    <Spanish>Coloque el módulo C2ISTAR en el editor y sincronícelo con cada Comandante de IA que deba recibir inteligencia (spotreps, marcadores de mapa, partes G2). Los comandantes cuyo bando aparezca en el atributo «Bandos de inteligencia» tienen su flujo de inteligencia inicializado a través de esta sincronización. Los jugadores necesitan un designador láser (por defecto) en su inventario para acceder a las funciones desde el Menú de Acciones de ALiVE. El ítem requerido puede cambiarse en los ajustes del módulo, por ejemplo el alive_tablet, que puede encontrarse en una caja de apoyo estándar.</Spanish>
     <French>Placez le module C2ISTAR dans l'éditeur et synchronisez-le avec chaque Commandant IA devant recevoir le renseignement (comptes-rendus de repérage, marqueurs carte, rapports G2). Les commandants dont le camp figure dans l'attribut Camps Renseignement du Commandant voient leur pipeline de renseignement initialisé via cette synchronisation. Les joueurs ont besoin d'un désignateur laser (par défaut) dans leur inventaire pour accéder aux fonctions depuis le Menu d'Action ALiVE. L'objet requis peut être modifié dans les réglages du module, par exemple l'alive_tablet, disponible dans une caisse de soutien standard.</French>
-    <Portuguese>Coloque o módulo C2ISTAR no editor e sincronize-o com cada Comandante IA que deve receber inteligência (spotreps, marcadores de mapa, relatórios G2). Comandantes cujo lado aparece no atributo Lados de Inteligência do Comandante têm seu pipeline de inteligência inicializado através desta sincronização. Os jogadores precisam de um designador a laser (por padrão) no inventário para acessar as funções através do Menu de Ação ALiVE. O item necessário pode ser alterado nas configurações do módulo, por exemplo o alive_tablet, que pode ser encontrado em um caixote de suporte padrão.</Portuguese>
-    <Russian>Разместите модуль C2ISTAR в редакторе и синхронизируйте его с каждым ИИ-командиром, который должен получать разведданные (сводки, маркеры карты, отчёты G2). Командиры, чья сторона указана в атрибуте «Стороны командирских разведданных», получают инициализацию конвейера разведданных через эту синхронизацию. Игрокам требуется лазерный целеуказатель (по умолчанию) в снаряжении для доступа к функциям через меню действий ALiVE. Требуемый предмет можно изменить в настройках модуля, например на alive_tablet, который можно найти в стандартном ящике снабжения.</Russian>
+    <Portuguese>Coloque o módulo C2ISTAR no editor e sincronize-o com cada Comandante IA que deve receber inteligência (spotreps, marcadores de mapa, relatórios G2). Comandantes cujo lado aparece no atributo «Lados de inteligência» têm seu pipeline de inteligência inicializado através desta sincronização. Os jogadores precisam de um designador a laser (por padrão) no inventário para acessar as funções através do Menu de Ação ALiVE. O item necessário pode ser alterado nas configurações do módulo, por exemplo o alive_tablet, que pode ser encontrado em um caixote de suporte padrão.</Portuguese>
+    <Russian>Разместите модуль C2ISTAR в редакторе и синхронизируйте его с каждым ИИ-командиром, который должен получать разведданные (сводки, маркеры карты, отчёты G2). Командиры, чья сторона указана в атрибуте «Стороны разведданных», получают инициализацию конвейера разведданных через эту синхронизацию. Игрокам требуется лазерный целеуказатель (по умолчанию) в снаряжении для доступа к функциям через меню действий ALiVE. Требуемый предмет можно изменить в настройках модуля, например на alive_tablet, который можно найти в стандартном ящике снабжения.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_C2ISTAR_USAGE_MARKERS">
@@ -2629,7 +2629,7 @@
     <Spanish>Modo de clases personalizadas:</Spanish>
     <French>Mode classes personnalisées:</French>
     <Portuguese>Modo de classes personalizadas:</Portuguese>
-    <Russian>Режим пользовательских классов:</Russian>
+    <Russian>Режим своих классов:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_C2_CUSTOM_MODE_COMMENT">
@@ -2659,7 +2659,7 @@
     <Spanish>Qué tipos de tarea pueden generar los jugadores a mano desde la tableta. Todos los tipos de tarea (por defecto), o Solo los tipos de tarea elegidos: los marcados en Override tareas autogeneradas, arriba, para que los jugadores tengan las mismas opciones entre las que elige el Comandante IA. Si no hay nada elegido, se ofrecen todos los tipos.</Spanish>
     <French>Quels types de tâches les joueurs peuvent générer à la main depuis la tablette. Tous les types de tâches (par défaut), ou Seulement les types de tâches choisis: ceux cochés dans Remplacer tâches auto-générées ci-dessus, pour que les joueurs aient le même choix que celui dans lequel pioche le commandant IA. Sans rien de choisi, tous les types sont proposés.</French>
     <Portuguese>Quais tipos de tarefa os jogadores podem gerar manualmente pelo tablet. Todos os tipos de tarefa (padrão) ou Só os tipos de tarefa escolhidos: os marcados em Override tarefas autogeradas acima, para os jogadores terem as mesmas opções de que o Comandante IA sorteia. Sem nada marcado, todos os tipos são oferecidos.</Portuguese>
-    <Russian>Какие типы задач игроки могут создавать вручную с планшета. Все типы задач (по умолчанию) или только выбранные типы: отмеченные в «Перекрыть автогенерируемые задачи» выше, чтобы игроки получали тот же выбор, из которого берёт ИИ-командир. Если ничего не выбрано, предлагаются все типы.</Russian>
+    <Russian>Какие типы задач игроки могут создавать вручную с планшета. Все типы задач (по умолчанию) или только выбранные типы: отмеченные в «Заменить автозадачи» выше, чтобы игроки получали тот же выбор, из которого берёт ИИ-командир. Если ничего не выбрано, предлагаются все типы.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_C2_CUSTOM_AUTOGEN_TASKS">
@@ -2669,7 +2669,7 @@
     <Spanish>Override tareas autogeneradas:</Spanish>
     <French>Remplacer tâches auto-générées:</French>
     <Portuguese>Override tarefas autogeradas:</Portuguese>
-    <Russian>Перекрыть автогенерируемые задачи:</Russian>
+    <Russian>Заменить автозадачи:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_C2_CUSTOM_AUTOGEN_TASKS_COMMENT">
@@ -2679,7 +2679,7 @@
     <Spanish>Los tipos de tarea que el Comandante IA puede dar a los jugadores. Márcalos en la lista y escribe en el campo manual, separados por comas, los tipos de tarea de mods. El Modo de clases personalizadas decide si tu selección reemplaza la lista estándar o se añade a ella. Déjalo vacío para la lista estándar. Selección múltiple: Ctrl+clic añade o quita uno, Mayús+clic selecciona un rango.</Spanish>
     <French>Types de tâches que le commandant IA peut donner aux joueurs. Cochez-les dans la liste, et saisissez les types de tâches de mods dans Tâches manuelles, séparés par des virgules. Mode classes personnalisées décide si votre choix remplace la liste standard ou s'y ajoute. Laissez vide pour la liste standard. Sélection multiple: Ctrl+clic ajoute ou retire un élément, Maj+clic sélectionne une plage.</French>
     <Portuguese>Os tipos de tarefa que o Comandante IA pode dar aos jogadores. Marque-os na lista e digite em Override os tipos de tarefa de mods, separados por vírgulas. O Modo de classes personalizadas decide se a sua escolha substitui a lista padrão ou é acrescentada a ela. Deixe vazio para a lista padrão. Seleção múltipla: Ctrl+clique adiciona ou remove um, Shift+clique seleciona um intervalo.</Portuguese>
-    <Russian>Типы задач, которые ИИ-командир может давать игрокам. Отметьте их в списке, а типы задач из модов впишите в поле «Дополнительные задачи» через запятую. «Режим пользовательских классов» определяет, заменяет ваш выбор стандартный список или добавляется к нему. Оставьте пустым для стандартного списка. Множественный выбор: Ctrl+щелчок добавляет или убирает строку, Shift+щелчок выбирает диапазон.</Russian>
+    <Russian>Типы задач, которые ИИ-командир может давать игрокам. Отметьте их в списке, а типы задач из модов впишите в поле «Дополнительные задачи» через запятую. «Режим своих классов» определяет, заменяет ваш выбор стандартный список или добавляется к нему. Оставьте пустым для стандартного списка. Множественный выбор: Ctrl+щелчок добавляет или убирает строку, Shift+щелчок выбирает диапазон.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <!-- AI-translated; native-speaker review welcome -->
@@ -2688,9 +2688,9 @@
     <Chinese>不重複同類命令的次數:</Chinese>
     <Chinesesimp>不重复同类命令的次数:</Chinesesimp>
     <Spanish>No Repetir Un Tipo de Orden Durante:</Spanish>
-    <French>Ne pas répéter un type d'ordre pendant:</French>
-    <Portuguese>Não Repetir Um Tipo de Ordem Durante:</Portuguese>
-    <Russian>Не повторять тип приказа в течение:</Russian>
+    <French>Ne pas répéter un ordre pendant:</French>
+    <Portuguese>Não repetir tipo de ordem por:</Portuguese>
+    <Russian>Не повторять приказ в течение:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_C2ISTAR_ORDER_REPEAT_BLOCK_COMMENT">
@@ -2709,7 +2709,7 @@
     <Spanish>Distancia Mínima de Tarea (m):</Spanish>
     <French>Distance minimale de tâche (m):</French>
     <Portuguese>Distância Mínima de Tarefa (m):</Portuguese>
-    <Russian>Минимальная дистанция задачи (м):</Russian>
+    <Russian>Мин. дистанция задачи (м):</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_C2ISTAR_TASK_MIN_DISTANCE_COMMENT">
@@ -2736,10 +2736,10 @@
     <English>Tasks Only Against Known Enemy:</English>
     <Chinesesimp>仅针对已知敌人派任务:</Chinesesimp>
     <Chinese>僅針對已知敵人的任務：</Chinese>
-    <Spanish>Tareas solo contra enemigos conocidos:</Spanish>
+    <Spanish>Solo contra enemigos conocidos:</Spanish>
     <French>Tâches seulement sur ennemi connu:</French>
     <Portuguese>Tarefas só contra inimigo conhecido:</Portuguese>
-    <Russian>Задачи только против известного противника:</Russian>
+    <Russian>Задачи по известному врагу:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_C2ISTAR_TASKS_KNOWN_ONLY_COMMENT">
@@ -2767,9 +2767,9 @@
     <Chinesesimp>未完成装备任务上限:</Chinesesimp>
     <Chinese>未結資產任務上限：</Chinese>
     <Spanish>Límite de tareas de medios abiertas:</Spanish>
-    <French>Limite de tâches ouvertes sur moyens:</French>
+    <French>Limite de tâches sur moyens:</French>
     <Portuguese>Limite de tarefas de meios abertas:</Portuguese>
-    <Russian>Лимит открытых задач по объектам:</Russian>
+    <Russian>Лимит задач по объектам:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_C2ISTAR_ASSET_TASK_CAP_COMMENT">
@@ -2806,9 +2806,9 @@
     <English>Task Reward Multiplier:</English>
     <Chinesesimp>任务奖励倍率:</Chinesesimp>
     <Chinese>任務獎勵倍率：</Chinese>
-    <Spanish>Multiplicador de recompensa de tareas:</Spanish>
+    <Spanish>Mult. de recompensa de tareas:</Spanish>
     <French>Multiplicateur de récompense:</French>
-    <Portuguese>Multiplicador de recompensa de tarefa:</Portuguese>
+    <Portuguese>Mult. de recompensa de tarefa:</Portuguese>
     <Russian>Множитель награды за задачи:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
@@ -2826,7 +2826,7 @@
     <English>Recon Task OPs:</English>
     <Chinesesimp>侦察任务观察哨:</Chinesesimp>
     <Chinese>偵察任務 OP：</Chinese>
-    <Spanish>Puestos de observación de reconocimiento:</Spanish>
+    <Spanish>Puestos de observación:</Spanish>
     <French>Postes d'observation de reco:</French>
     <Portuguese>POs da tarefa de recon:</Portuguese>
     <Russian>НП для разведзадач:</Russian>
@@ -2876,7 +2876,7 @@
     <English>Recon Ends With A SITREP</English>
     <Chinesesimp>侦察以 SITREP 结束</Chinesesimp>
     <Chinese>偵察以 SITREP 結束</Chinese>
-    <Spanish>El reconocimiento acaba con un SITREP</Spanish>
+    <Spanish>Reconocimiento acaba en SITREP</Spanish>
     <French>La reco se termine par un SITREP</French>
     <Portuguese>Recon termina com um SITREP</Portuguese>
     <Russian>Разведка завершается SITREP</Russian>
@@ -3046,10 +3046,10 @@
     <English>CSAR Starts At The Crash Site:</English>
     <Chinesesimp>CSAR 从坠机点开始:</Chinesesimp>
     <Chinese>CSAR 從墜機點開始：</Chinese>
-    <Spanish>CSAR empieza en el lugar del siniestro:</Spanish>
+    <Spanish>CSAR empieza en el siniestro:</Spanish>
     <French>La CSAR commence au lieu du crash:</French>
     <Portuguese>CSAR começa no local da queda:</Portuguese>
-    <Russian>CSAR начинается на месте падения:</Russian>
+    <Russian>CSAR с места падения:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_C2ISTAR_CSAR_CRASH_FIRST_COMMENT">
@@ -3116,20 +3116,20 @@
     <English>Enable Civic-State COIN Model:</English>
     <Chinese>啟用民情狀態反叛亂模型:</Chinese>
     <Chinesesimp>启用民情状态反叛乱模型:</Chinesesimp>
-    <Spanish>Habilitar Modelo COIN de Estado Cívico:</Spanish>
+    <Spanish>Habilitar modelo COIN cívico:</Spanish>
     <French>Activer le modèle COIN d'état civique:</French>
     <Portuguese>Ativar Modelo COIN de Estado Cívico:</Portuguese>
-    <Russian>Включить модель гражданского состояния COIN:</Russian>
+    <Russian>Модель COIN населения:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_C2ISTAR_CIVIC_ENABLED_COMMENT">
     <English>Yes: each town keeps track of trust, security and services, all 10 hearts and minds tasks can come up, and towns under growing insurgent pressure are picked first. No: only the 6 basic tasks come up (Aid Delivery, Supply Convoy, Meet Local Leader, VIP Escort, Secure Community Event, Repair Critical Service), at the nearest suitable town. Set this before you pick task types here or in Enabled Civic Task Families, then reopen the window to refresh the lists.</English>
     <Chinese>是：每個城鎮記錄信任、治安和公共服務，10 種「爭取民心」任務都可能出現，叛亂壓力增加中的城鎮優先被挑選。否：只出現 6 種基本任務（援助物資運送、補給車隊、拜訪當地領袖、VIP 護送、保障社區活動安全、修復重要公共服務），地點為最近的合適城鎮。請在此處或「已啟用之民情任務家族」挑選任務類型前先設定，再重新開啟視窗以更新清單。</Chinese>
     <Chinesesimp>是：每个城镇记录信任、安全和公共服务情况，全部 10 种争取民心任务都可能出现，叛军压力不断上升的城镇会优先挑选。否：只出现 6 种基本任务（援助物资投送、补给车队、会见当地首领、VIP 护送、保障社区活动、修复关键设施），在最近的合适城镇。请在此处或“已启用的民情任务系列”中挑选任务类型之前设置好此项，然后重新打开窗口以刷新列表。</Chinesesimp>
-    <Spanish>Sí: cada pueblo lleva la cuenta de su confianza, seguridad y servicios, pueden salir las 10 tareas de corazones y mentes, y se eligen primero los pueblos con una presión insurgente creciente. No: solo salen las 6 tareas básicas (Entrega de ayuda, Convoy de suministros, Reunirse con el líder local, Escolta de VIP, Asegurar un evento comunitario, Reparar servicio crítico), en el pueblo adecuado más cercano. Ajusta esto antes de elegir tipos de tarea aquí o en Familias de Tareas Cívicas Habilitadas y después vuelve a abrir la ventana para actualizar las listas.</Spanish>
+    <Spanish>Sí: cada pueblo lleva la cuenta de su confianza, seguridad y servicios, pueden salir las 10 tareas de corazones y mentes, y se eligen primero los pueblos con una presión insurgente creciente. No: solo salen las 6 tareas básicas (Entrega de ayuda, Convoy de suministros, Reunirse con el líder local, Escolta de VIP, Asegurar un evento comunitario, Reparar servicio crítico), en el pueblo adecuado más cercano. Ajusta esto antes de elegir tipos de tarea aquí o en «Tipos de tareas cívicas» y después vuelve a abrir la ventana para actualizar las listas.</Spanish>
     <French>Oui: chaque village suit la confiance, la sécurité et les services, les 10 tâches Cœurs et esprits peuvent toutes apparaître, et les villages sous pression insurgée croissante sont choisis en premier. Non: seules les 6 tâches de base apparaissent (Livraison d'aide, Convoi de ravitaillement, Rencontrer le chef local, Escorte de VIP, Sécuriser un événement communautaire, Réparer un service essentiel), au village adapté le plus proche. Réglez ceci avant de choisir des types de tâches ici ou dans Familles de tâches civiques activées, puis rouvrez la fenêtre pour actualiser les listes.</French>
     <Portuguese>Sim: cada cidade acompanha confiança, segurança e serviços, todas as 10 tarefas de corações e mentes podem surgir, e cidades sob crescente pressão insurgente são escolhidas primeiro. Não: só as 6 tarefas básicas surgem (Entrega de ajuda, Comboio de suprimentos, Encontrar líder local, Escolta de VIP, Proteger evento comunitário, Reparar serviço essencial), na cidade adequada mais próxima. Defina isto antes de escolher tipos de tarefa aqui ou em Famílias de Tarefas Cívicas Ativadas, depois reabra a janela para atualizar as listas.</Portuguese>
-    <Russian>Да: каждое поселение отслеживает доверие, безопасность и услуги, могут появиться все 10 задач «Сердца и умы», а поселения под растущим давлением повстанцев выбираются первыми. Нет: появляются только 6 базовых задач («Доставка помощи», «Колонна снабжения», «Встреча с местным лидером», «Сопровождение VIP», «Охрана общественного мероприятия», «Ремонт важной службы») в ближайшем подходящем поселении. Задайте это до выбора типов задач здесь или во «Включённые семейства гражданских задач», затем заново откройте окно, чтобы обновить списки.</Russian>
+    <Russian>Да: каждое поселение отслеживает доверие, безопасность и услуги, могут появиться все 10 задач «Сердца и умы», а поселения под растущим давлением повстанцев выбираются первыми. Нет: появляются только 6 базовых задач («Доставка помощи», «Колонна снабжения», «Встреча с местным лидером», «Сопровождение VIP», «Охрана общественного мероприятия», «Ремонт важной службы») в ближайшем подходящем поселении. Задайте это до выбора типов задач здесь или в «Виды гражданских задач», затем заново откройте окно, чтобы обновить списки.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_C2ISTAR_CIVIC_TRUST_SUCCESS">
@@ -3137,8 +3137,8 @@
     <Chinese>信任成功倍率:</Chinese>
     <Chinesesimp>信任成功倍率:</Chinesesimp>
     <Spanish>Multiplicador de Éxito de Confianza:</Spanish>
-    <French>Multiplicateur de réussite de confiance:</French>
-    <Portuguese>Multiplicador de Sucesso de Confiança:</Portuguese>
+    <French>Mult. de réussite de confiance:</French>
+    <Portuguese>Mult. de Sucesso de Confiança:</Portuguese>
     <Russian>Множитель успеха доверия:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
@@ -3178,7 +3178,7 @@
     <Chinesesimp>安全成功倍率:</Chinesesimp>
     <Spanish>Multiplicador de Éxito de Seguridad:</Spanish>
     <French>Multiplicateur de réussite de sécurité:</French>
-    <Portuguese>Multiplicador de Sucesso de Segurança:</Portuguese>
+    <Portuguese>Mult. de Sucesso de Segurança:</Portuguese>
     <Russian>Множитель успеха безопасности:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
@@ -3199,7 +3199,7 @@
     <Spanish>Multiplicador de Fallo de Seguridad:</Spanish>
     <French>Multiplicateur d'échec de sécurité:</French>
     <Portuguese>Multiplicador de Falha de Segurança:</Portuguese>
-    <Russian>Множитель провала безопасности:</Russian>
+    <Russian>Провал безопасности: множитель:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_C2ISTAR_CIVIC_SECURITY_FAILURE_COMMENT">
@@ -3217,7 +3217,7 @@
     <Chinese>公共服務成功倍率:</Chinese>
     <Chinesesimp>公共服务成功倍率:</Chinesesimp>
     <Spanish>Multiplicador de Éxito de Servicios:</Spanish>
-    <French>Multiplicateur de réussite des services:</French>
+    <French>Mult. de réussite des services:</French>
     <Portuguese>Multiplicador de Sucesso de Serviços:</Portuguese>
     <Russian>Множитель успеха услуг:</Russian>
 </Key>
@@ -3279,7 +3279,7 @@
     <Spanish>Tiempo de mantener en tarea civil (s)</Spanish>
     <French>Durée de maintien civique (s)</French>
     <Portuguese>Tempo de ação cívica (s)</Portuguese>
-    <Russian>Время гражданского удержания (с)</Russian>
+    <Russian>Гражд. удержание (с)</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_C2ISTAR_CIVIC_HOLD_COMMENT">
@@ -3297,8 +3297,8 @@
     <Chinesesimp>民情冷却倍率:</Chinesesimp>
     <Spanish>Multiplicador de Enfriamiento Civil:</Spanish>
     <French>Multiplicateur de délai civique:</French>
-    <Portuguese>Multiplicador de Tempo de Recarga Cívico:</Portuguese>
-    <Russian>Множитель отката гражданских задач:</Russian>
+    <Portuguese>Multiplicador de recarga cívica:</Portuguese>
+    <Russian>Множитель паузы гражд. задач:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_C2ISTAR_CIVIC_COOLDOWN_COMMENT">
@@ -3315,9 +3315,9 @@
     <English>Duplicate Task Penalty (0-1):</English>
     <Chinese>重複任務懲罰(0-1):</Chinese>
     <Chinesesimp>重复任务惩罚(0-1):</Chinesesimp>
-    <Spanish>Penalización por Tarea Duplicada (0-1):</Spanish>
+    <Spanish>Penalización por duplicada (0-1):</Spanish>
     <French>Pénalité de tâche dupliquée (0-1):</French>
-    <Portuguese>Penalidade por Tarefa Duplicada (0-1):</Portuguese>
+    <Portuguese>Penalidade por duplicada (0-1):</Portuguese>
     <Russian>Штраф за повтор задачи (0-1):</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
@@ -3335,10 +3335,10 @@
     <English>Enabled Civic Task Families:</English>
     <Chinese>已啟用之民情任務家族:</Chinese>
     <Chinesesimp>已启用的民情任务系列:</Chinesesimp>
-    <Spanish>Familias de Tareas Cívicas Habilitadas:</Spanish>
+    <Spanish>Tipos de tareas cívicas:</Spanish>
     <French>Familles de tâches civiques activées:</French>
     <Portuguese>Famílias de Tarefas Cívicas Ativadas:</Portuguese>
-    <Russian>Включённые семейства гражданских задач:</Russian>
+    <Russian>Виды гражданских задач:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_C2ISTAR_CIVIC_FAMILIES_COMMENT">
@@ -3365,7 +3365,7 @@
     <English>TaskType=Weight pairs separated by commas, with no spaces. A higher weight makes that task come up more often. Weights only count with Enable Civic-State COIN Model on, but a weight of 0 removes a task either way. It's a long line, so it's easier to edit elsewhere and paste in.</English>
     <Chinese>以逗號分隔、不含空格的 TaskType=Weight 配對。權重越高，該任務出現越頻繁。權重只在開啟「啟用民情狀態反叛亂模型」時有作用，但權重 0 不論如何都會移除該任務。這是很長的一行，在別處編輯後貼上會比較容易。</Chinese>
     <Chinesesimp>TaskType=Weight 键值对，用逗号分隔，不加空格。权重越高，该任务出现越频繁。权重仅在开启“启用民情状态反叛乱模型”时生效，但权重 0 无论如何都会移除任务。这一行很长，在别处编辑好再粘贴进来更方便。</Chinesesimp>
-    <Spanish>Pares TipoDeTarea=Peso separados por comas, sin espacios. Un peso mayor hace que esa tarea salga más a menudo. Los pesos solo cuentan con Habilitar Modelo COIN de Estado Cívico activado, pero un peso de 0 quita una tarea en cualquier caso. Es una línea larga, así que es más fácil editarla en otro sitio y pegarla.</Spanish>
+    <Spanish>Pares TipoDeTarea=Peso separados por comas, sin espacios. Un peso mayor hace que esa tarea salga más a menudo. Los pesos solo cuentan con «Habilitar modelo COIN cívico» activado, pero un peso de 0 quita una tarea en cualquier caso. Es una línea larga, así que es más fácil editarla en otro sitio y pegarla.</Spanish>
     <French>Paires TaskType=Weight séparées par des virgules, sans espaces. Un poids plus élevé fait apparaître cette tâche plus souvent. Les poids ne comptent que si Activer le modèle COIN d'état civique est activé, mais un poids de 0 retire une tâche dans tous les cas. La ligne est longue: il est plus facile de la modifier ailleurs puis de la coller.</French>
     <Portuguese>Pares TaskType=Weight separados por vírgulas, sem espaços. Um peso maior faz a tarefa aparecer com mais frequência. Os pesos só contam com Ativar Modelo COIN de Estado Cívico ligado, mas um peso 0 remove a tarefa de qualquer forma. É uma linha longa, então é mais fácil editar em outro lugar e colar.</Portuguese>
     <Russian>Пары ТипЗадачи=Вес через запятую, без пробелов. Чем больше вес, тем чаще задача появляется. Веса учитываются только при включённой модели гражданского состояния COIN, но вес 0 убирает задачу в любом случае. Строка длинная, поэтому удобнее редактировать её в другом месте и вставить.</Russian>
@@ -3375,10 +3375,10 @@
     <English>Show Civic Debug Intel:</English>
     <Chinese>顯示民情除錯情資:</Chinese>
     <Chinesesimp>显示民情调试情报:</Chinesesimp>
-    <Spanish>Mostrar Inteligencia de Depuración Civil:</Spanish>
-    <French>Afficher le renseignement de débogage civique:</French>
-    <Portuguese>Exibir Inteligência de Depuração Cívica:</Portuguese>
-    <Russian>Показывать отладочные гражданские разведданные:</Russian>
+    <Spanish>Mostrar depuración cívica:</Spanish>
+    <French>Afficher le débogage civique:</French>
+    <Portuguese>Exibir depuração cívica:</Portuguese>
+    <Russian>Отладка гражд. разведки:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_C2ISTAR_CIVIC_DEBUG_INTEL_COMMENT">
@@ -3415,10 +3415,10 @@
     <English>Player OPCOM Stance Control:</English>
     <Chinese>玩家OPCOM態勢控制:</Chinese>
     <Chinesesimp>玩家OPCOM姿态控制:</Chinesesimp>
-    <Spanish>Control de postura del OPCOM por el jugador:</Spanish>
-    <French>Contrôle de la posture de l'OPCOM par le joueur:</French>
-    <Portuguese>Controle de postura do OPCOM pelo jogador:</Portuguese>
-    <Russian>Управление стратегией OPCOM игроком:</Russian>
+    <Spanish>Jugador controla postura OPCOM:</Spanish>
+    <French>Joueur contrôle posture OPCOM:</French>
+    <Portuguese>Jogador controla postura OPCOM:</Portuguese>
+    <Russian>Игрок задаёт позицию OPCOM:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_C2ISTAR_OPCOM_STANCE_ENABLED_COMMENT">
@@ -4277,9 +4277,9 @@
     <Chinesesimp>玩家可拒绝任务</Chinesesimp>
     <Chinese>玩家可拒絕任務</Chinese>
     <Spanish>Jugadores pueden rechazar tareas</Spanish>
-    <French>Les joueurs peuvent refuser des tâches</French>
+    <French>Les joueurs peuvent refuser</French>
     <Portuguese>Jogadores podem recusar tarefas</Portuguese>
-    <Russian>Игроки могут отказываться от задач</Russian>
+    <Russian>Игроки могут отказаться</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_C2_TASKDECLINE_COMMENT">
@@ -4631,10 +4631,10 @@
     <English>Front Line Minimum Width (m)</English>
     <Chinese>前線最小寬度（公尺）</Chinese>
     <Chinesesimp>前线最小宽度（米）</Chinesesimp>
-    <Spanish>Ancho mínimo de la línea del frente (m)</Spanish>
-    <French>Largeur minimale de la ligne de front (m)</French>
-    <Portuguese>Largura mínima da linha da frente (m)</Portuguese>
-    <Russian>Минимальная ширина линии фронта (м)</Russian>
+    <Spanish>Ancho mín. línea del frente (m)</Spanish>
+    <French>Largeur min. ligne de front (m)</French>
+    <Portuguese>Largura mín. da frente (m)</Portuguese>
+    <Russian>Мин. ширина линии фронта (м)</Russian>
 </Key>
 <Key ID="STR_ALIVE_C2ISTAR_FRONT_MIN_WIDTH_COMMENT">
     <!-- AI-translated; native-speaker review welcome -->
@@ -4776,7 +4776,7 @@
     <Spanish>Opacidad del terreno enemigo</Spanish>
     <French>Opacité du terrain ennemi</French>
     <Portuguese>Opacidade do terreno inimigo</Portuguese>
-    <Russian>Непрозрачность территории противника</Russian>
+    <Russian>Непрозрачность зоны врага</Russian>
 </Key>
 <Key ID="STR_ALIVE_C2ISTAR_FRONT_ENEMY_ALPHA_COMMENT">
     <!-- AI-translated; native-speaker review welcome -->
@@ -4795,7 +4795,7 @@
     <Spanish>Mostrar la línea del frente anterior</Spanish>
     <French>Afficher la ligne de front précédente</French>
     <Portuguese>Mostrar a linha da frente anterior</Portuguese>
-    <Russian>Показывать прежнюю линию фронта</Russian>
+    <Russian>Показывать прежний фронт</Russian>
 </Key>
 <Key ID="STR_ALIVE_C2ISTAR_FRONT_PREV_SHOW_COMMENT">
     <!-- AI-translated; native-speaker review welcome -->
@@ -4926,7 +4926,7 @@
     <English>Front Update Interval (s)</English>
     <Chinese>前線更新間隔（秒）</Chinese>
     <Chinesesimp>前线更新间隔（秒）</Chinesesimp>
-    <Spanish>Intervalo de actualización del frente (s)</Spanish>
+    <Spanish>Actualización del frente (s)</Spanish>
     <French>Intervalle de mise à jour du front (s)</French>
     <Portuguese>Intervalo de atualização da frente (s)</Portuguese>
     <Russian>Интервал обновления фронта (с)</Russian>
@@ -4964,10 +4964,10 @@
     <English>Smallest Force to Bend the Front (men)</English>
     <Chinese>推動前線所需最少兵力（人）</Chinese>
     <Chinesesimp>推动前线所需最少兵力（人）</Chinesesimp>
-    <Spanish>Fuerza mínima para mover el frente (hombres)</Spanish>
-    <French>Force minimale pour faire plier le front (hommes)</French>
-    <Portuguese>Força mínima para mover a frente (homens)</Portuguese>
-    <Russian>Наименьшая сила для сдвига фронта (чел.)</Russian>
+    <Spanish>Fuerza mín. para mover el frente</Spanish>
+    <French>Force min. pour plier le front</French>
+    <Portuguese>Força mín. para mover a frente</Portuguese>
+    <Russian>Мин. сила сдвига фронта (чел.)</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_C2ISTAR_FRONT_MIN_MEN_COMMENT">
@@ -5024,9 +5024,9 @@
     <English>Armour Weight (men per tank)</English>
     <Chinese>裝甲權重（每輛戰車折合人數）</Chinese>
     <Chinesesimp>装甲权重（每辆坦克折合人数）</Chinesesimp>
-    <Spanish>Peso del blindaje (hombres por tanque)</Spanish>
+    <Spanish>Peso blindado (hombres/tanque)</Spanish>
     <French>Poids des blindés (hommes par char)</French>
-    <Portuguese>Peso da blindagem (homens por carro)</Portuguese>
+    <Portuguese>Peso blindado (homens/carro)</Portuguese>
     <Russian>Вес брони (человек на танк)</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->

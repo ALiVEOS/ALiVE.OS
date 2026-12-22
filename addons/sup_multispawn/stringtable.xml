@@ -146,11 +146,11 @@ You can sync your custom vehicles of choice to the module! Keep in mind only veh
 <Key ID="STR_ALIVE_multispawn_SPAWNINGNEARENEMIESALLOWED">
     <English>Respawn Enemy Check:</English>
     <Chinesesimp>检查敌军重生</Chinesesimp>
-    <Spanish>Comprobación de enemigos al reaparecer:</Spanish>
+    <Spanish>Comprobar enemigos cercanos:</Spanish>
     <Chinese>重生敵軍檢查：</Chinese>
     <French>Vérifier les ennemis à la réapparition:</French>
     <Portuguese>Checar inimigos no respawn:</Portuguese>
-    <Russian>Проверка противника при возрождении:</Russian>
+    <Russian>Проверка врага рядом:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_multispawn_SPAWNINGNEARENEMIESALLOWED_COMMENT">

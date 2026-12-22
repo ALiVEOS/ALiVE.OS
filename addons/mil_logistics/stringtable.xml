@@ -175,7 +175,7 @@
     <Spanish>Los refuerzos igualan al enemigo</Spanish>
     <French>Renforts adaptés à l'ennemi</French>
     <Portuguese>Reforços acompanham o inimigo</Portuguese>
-    <Russian>Подкрепления под стать противнику</Russian>
+    <Russian>Подкрепления под врага</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ML_REINF_THRESHOLD_TYPED_COMMENT">
@@ -499,7 +499,7 @@
     <Chinesesimp>每个补给点保留卡车数:</Chinesesimp>
     <Chinese>每個補給點保留卡車數：</Chinese>
     <Spanish>Camiones por punto de suministro:</Spanish>
-    <French>Camions gardés par point de ravitaillement:</French>
+    <French>Camions gardés par point:</French>
     <Portuguese>Caminhões por ponto de suprimento:</Portuguese>
     <Russian>Грузовиков на пункт снабжения:</Russian>
 </Key>
@@ -577,7 +577,7 @@
     <Chinese>標記補給空投：</Chinese>
     <Chinesesimp>标记补给空投：</Chinesesimp>
     <Spanish>Marcar suministros lanzados:</Spanish>
-    <French>Marquer les largages de ravitaillement:</French>
+    <French>Marquer les largages:</French>
     <Portuguese>Marcar suprimentos lançados:</Portuguese>
     <Russian>Отмечать сброшенные грузы:</Russian>
 </Key>
@@ -596,10 +596,10 @@
     <English>Helicopters Depart From Airfields:</English>
     <Chinese>直升機從機場出發：</Chinese>
     <Chinesesimp>直升机从机场出发：</Chinesesimp>
-    <Spanish>Helicópteros despegan desde aeródromos:</Spanish>
-    <French>Hélicoptères au départ des aérodromes:</French>
+    <Spanish>Helicópteros desde aeródromos:</Spanish>
+    <French>Hélicos au départ d'aérodromes:</French>
     <Portuguese>Helicópteros partem de aeródromos:</Portuguese>
-    <Russian>Вертолёты вылетают с аэродромов:</Russian>
+    <Russian>Вертолёты с аэродромов:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ML_HELI_DEPART_AIRFIELD_COMMENT">
@@ -619,7 +619,7 @@
     <Spanish>Modo de clases personalizadas:</Spanish>
     <French>Mode classes personnalisées:</French>
     <Portuguese>Modo de classes personalizadas:</Portuguese>
-    <Russian>Режим пользовательских классов:</Russian>
+    <Russian>Режим своих классов:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ML_CUSTOM_MODE_COMMENT">
@@ -649,7 +649,7 @@
     <Spanish>Los camiones que usa cada facción para los convoyes de suministro. Márcalos en la lista o escribe otros debajo como FACTION=class1,class2;FACTION2=class3. Modo de clases personalizadas decide si sustituyen la lista habitual de la facción o se añaden a ella. Selección múltiple: Ctrl+clic añade o quita uno, Mayús+clic selecciona un rango.</Spanish>
     <French>Les camions que chaque faction utilise pour les convois de ravitaillement. Cochez-les dans la liste, ou saisissez-en d'autres en dessous sous la forme FACTION=class1,class2;FACTION2=class3. Mode classes personnalisées détermine s'ils remplacent la liste habituelle de la faction ou s'y ajoutent. Sélection multiple: Ctrl+clic ajoute ou retire un élément, Maj+clic sélectionne une plage.</French>
     <Portuguese>Os caminhões que cada facção usa para comboios de suprimento. Marque-os na lista, ou digite outros abaixo dela como FACTION=class1,class2;FACTION2=class3. O Modo de classes personalizadas decide se eles substituem a lista habitual da facção ou são somados a ela. Seleção múltipla: Ctrl+clique adiciona ou remove um, Shift+clique seleciona um intervalo.</Portuguese>
-    <Russian>Грузовики, которые каждая фракция использует для конвоев снабжения. Отметьте их в списке или введите дополнительные ниже в виде FACTION=class1,class2;FACTION2=class3. «Режим пользовательских классов» решает, заменяют они обычный список фракции или добавляются к нему. Множественный выбор: Ctrl+щелчок добавляет или убирает один, Shift+щелчок выбирает диапазон.</Russian>
+    <Russian>Грузовики, которые каждая фракция использует для конвоев снабжения. Отметьте их в списке или введите дополнительные ниже в виде FACTION=class1,class2;FACTION2=class3. «Режим своих классов» решает, заменяют они обычный список фракции или добавляются к нему. Множественный выбор: Ctrl+щелчок добавляет или убирает один, Shift+щелчок выбирает диапазон.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ML_CUSTOM_AIR_TRANSPORT">
@@ -679,7 +679,7 @@
     <Spanish>Override contenedores de paracaídas:</Spanish>
     <French>Remplacer conteneurs largués:</French>
     <Portuguese>Override contêineres de paraquedas:</Portuguese>
-    <Russian>Перекрыть десантные контейнеры:</Russian>
+    <Russian>Свои десантные контейнеры:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ML_CUSTOM_CONTAINERS_COMMENT">
@@ -891,10 +891,10 @@
     <English>Convoy Escort/Ambush Tasks:</English>
     <Chinese>車隊護送/伏擊任務：</Chinese>
     <Chinesesimp>车队护送/伏击任务：</Chinesesimp>
-    <Spanish>Tareas de escolta/emboscada de convoy:</Spanish>
-    <French>Tâches d'escorte/embuscade de convoi:</French>
-    <Portuguese>Tarefas de escolta/emboscada de comboio:</Portuguese>
-    <Russian>Задачи сопровождения/засады на конвой:</Russian>
+    <Spanish>Tareas de convoy:</Spanish>
+    <French>Tâches de convoi:</French>
+    <Portuguese>Tarefas de comboio:</Portuguese>
+    <Russian>Задачи по конвоям:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ML_CONVOY_TASKS_COMMENT">
@@ -911,10 +911,10 @@
     <English>Heli Escort/Shoot-Down Tasks:</English>
     <Chinese>直升機護送/擊落任務：</Chinese>
     <Chinesesimp>直升机护送/击落任务：</Chinesesimp>
-    <Spanish>Tareas de escolta/derribo de helicóptero:</Spanish>
-    <French>Tâches d'escorte/destruction d'hélicoptère:</French>
-    <Portuguese>Tarefas de escolta/abate de helicóptero:</Portuguese>
-    <Russian>Задачи сопровождения/уничтожения вертолёта:</Russian>
+    <Spanish>Tareas de helicóptero:</Spanish>
+    <French>Tâches d'hélicoptère:</French>
+    <Portuguese>Tarefas de helicóptero:</Portuguese>
+    <Russian>Задачи по вертолётам:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ML_HELI_TASKS_COMMENT">
@@ -931,8 +931,8 @@
     <English>Convoy Air Escort Chance:</English>
     <Chinesesimp>车队空中护航几率:</Chinesesimp>
     <Chinese>車隊空中護航機率：</Chinese>
-    <Spanish>Probabilidad de escolta aérea de convoy:</Spanish>
-    <French>Chance d'escorte aérienne des convois:</French>
+    <Spanish>Prob. de escolta aérea:</Spanish>
+    <French>Chance d'escorte aérienne:</French>
     <Portuguese>Chance de escolta aérea do comboio:</Portuguese>
     <Russian>Шанс воздушного эскорта конвоя:</Russian>
 </Key>

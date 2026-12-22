@@ -1076,10 +1076,10 @@
                 <English>MCS Containers In Build List</English>
                             <Chinesesimp>建造列表中的 MCS 集装箱</Chinesesimp>
                 <Chinese>建造清單中的 MCS 貨櫃</Chinese>
-                <Spanish>Contenedores MCS en lista de construcción</Spanish>
+                <Spanish>Contenedores MCS en la lista</Spanish>
                 <French>Conteneurs MCS dans la liste</French>
-                <Portuguese>Contêineres MCS na lista de construção</Portuguese>
-                <Russian>Контейнеры MCS в списке построек</Russian>
+                <Portuguese>Contêineres MCS na lista</Portuguese>
+                <Russian>Контейнеры MCS в списке</Russian>
 </Key>
             <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FOB_MCS_BUILD_COMMENT">

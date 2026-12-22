@@ -48,7 +48,7 @@
     <Spanish>Los reclutas ganan experiencia</Spanish>
     <French>Les recrues gagnent en expérience</French>
     <Portuguese>Os recrutas ganham experiência</Portuguese>
-    <Russian>Завербованные набираются опыта</Russian>
+    <Russian>Рекруты набираются опыта</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RECRUIT_EXPERIENCE_COMMENT">
@@ -86,7 +86,7 @@
     <Spanish>Salvo que la misión desactive %3Los reclutas ganan experiencia%4, los soldados que reclutas mejoran cuanto más tiempo sirven.%1%1%2Cada enemigo que mata un recluta sube un poco su habilidad%1%2También cada hora que sigue con vida%1%2Su habilidad se detiene en el límite que fija la misión%1%1Con la persistencia de jugadores activada, tus reclutas vuelven con la habilidad que ganaron. Un recluta nuevo empieza de nuevo con la habilidad de ingreso, así que cura y rearma a los que tienes.</Spanish>
     <French>Sauf si la mission désactive %3Les recrues gagnent en expérience%4, les soldats que vous recrutez s'améliorent à mesure qu'ils servent.%1%1%2Chaque ennemi tué par une recrue augmente un peu sa compétence%1%2Chaque heure passée en vie aussi%1%2Leur compétence s'arrête au plafond fixé par la mission%1%1Avec la persistance des joueurs activée, vos recrues reviennent avec la compétence acquise. Une nouvelle recrue repart de la compétence d'entrée: soignez et réarmez donc celles que vous avez.</French>
     <Portuguese>Salvo se a missão desligar %3Os recrutas ganham experiência%4, os soldados que recruta melhoram quanto mais tempo servem.%1%1%2Cada inimigo que um recruta mata aumenta um pouco a sua perícia%1%2Cada hora que se mantém vivo também%1%2A perícia para no limite definido pela missão%1%1Com a persistência de jogadores ativada, os seus recrutas voltam com a perícia que ganharam. Um recruta novo recomeça com a perícia de entrada, por isso trate e rearme os que tem.</Portuguese>
-    <Russian>Если в миссии не отключено %3Завербованные набираются опыта%4, завербованные вами бойцы становятся лучше, чем дольше служат.%1%1%2Каждый убитый новобранцем враг немного повышает его навык%1%2Как и каждый час, прожитый им%1%2Навык растёт до предела, заданного миссией%1%1При включённом сохранении игроков ваши новобранцы возвращаются с заработанным навыком. Новый новобранец начинает заново с исходного навыка, так что лечите и пополняйте тех, кто у вас есть.</Russian>
+    <Russian>Если в миссии не отключено %3Рекруты набираются опыта%4, завербованные вами бойцы становятся лучше, чем дольше служат.%1%1%2Каждый убитый новобранцем враг немного повышает его навык%1%2Как и каждый час, прожитый им%1%2Навык растёт до предела, заданного миссией%1%1При включённом сохранении игроков ваши новобранцы возвращаются с заработанным навыком. Новый новобранец начинает заново с исходного навыка, так что лечите и пополняйте тех, кто у вас есть.</Russian>
 </Key>
 <Key ID="STR_ALIVE_RECRUIT_HINT_XP_TIP">
     <English>Dismissing a recruit loses what it has learned.</English>
@@ -452,10 +452,10 @@
     <English>Offer Synced Units and Vehicles</English>
     <Chinesesimp>提供同步的单位和载具</Chinesesimp>
     <Chinese>提供同步的單位與載具</Chinese>
-    <Spanish>Ofrecer unidades y vehículos sincronizados</Spanish>
-    <French>Proposer unités et véhicules synchronisés</French>
-    <Portuguese>Oferecer unidades e veículos sincronizados</Portuguese>
-    <Russian>Предлагать синхронизированных юнитов и технику</Russian>
+    <Spanish>Ofrecer unidades sincronizadas</Spanish>
+    <French>Proposer unités synchronisées</French>
+    <Portuguese>Oferecer unidades sincronizadas</Portuguese>
+    <Russian>Предлагать связанных юнитов</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RECRUIT_SYNCED_COMMENT">
@@ -702,7 +702,7 @@
     <English>Force Pool Cost (Vehicle)</English>
     <Chinesesimp>兵力池消耗（载具）</Chinesesimp>
     <Chinese>兵力池消耗（載具）</Chinese>
-    <Spanish>Coste en reserva de fuerzas (vehículo)</Spanish>
+    <Spanish>Coste de fuerzas (vehículo)</Spanish>
     <French>Coût en réserve de forces (véhicule)</French>
     <Portuguese>Custo na reserva de forças (veículo)</Portuguese>
     <Russian>Расход резерва сил (техника)</Russian>
@@ -820,9 +820,9 @@
     <English>Player FOB Rally Points</English>
     <Chinesesimp>玩家 FOB 集结点</Chinesesimp>
     <Chinese>玩家 FOB 集結點</Chinese>
-    <Spanish>Puntos de reunión de FOB de jugadores</Spanish>
+    <Spanish>Reunión en FOB de jugadores</Spanish>
     <French>Points de ralliement FOB des joueurs</French>
-    <Portuguese>Pontos de reunião em FOBs de jogadores</Portuguese>
+    <Portuguese>Reunião em FOBs de jogadores</Portuguese>
     <Russian>Точки сбора на FOB игроков</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
@@ -990,9 +990,9 @@
     <English>Yes: each player sees a map marker on every rally point they can use, a Player FOB's as soon as it reaches the tier in Player FOB Rally Points.</English>
     <Chinesesimp>是：每名玩家在自己可用的每个集结点上看到地图标记；玩家 FOB 的标记在达到“玩家 FOB 集结点”中的等级时立即出现。</Chinesesimp>
     <Chinese>是：每位玩家都能看到自己可用的每個集結點的地圖標記，玩家 FOB 的集結點在達到「玩家 FOB 集結點」中的等級時就會出現。</Chinese>
-    <Spanish>Sí: cada jugador ve un marcador en el mapa en cada punto de reunión que puede usar; el de una FOB de jugadores en cuanto alcanza el nivel de Puntos de reunión de FOB de jugadores.</Spanish>
+    <Spanish>Sí: cada jugador ve un marcador en el mapa en cada punto de reunión que puede usar; el de una FOB de jugadores en cuanto alcanza el nivel de «Reunión en FOB de jugadores».</Spanish>
     <French>Oui: chaque joueur voit un marqueur de carte sur chaque point de ralliement qu'il peut utiliser, celui d'une FOB des joueurs dès qu'elle atteint le niveau fixé dans Points de ralliement FOB des joueurs.</French>
-    <Portuguese>Sim: cada jogador vê um marcador no mapa em cada ponto de reunião que pode usar, o de uma FOB do jogador assim que ela atinge o nível de Pontos de reunião em FOBs de jogadores.</Portuguese>
+    <Portuguese>Sim: cada jogador vê um marcador no mapa em cada ponto de reunião que pode usar, o de uma FOB do jogador assim que ela atinge o nível de «Reunião em FOBs de jogadores».</Portuguese>
     <Russian>Да: каждый игрок видит на карте маркер каждой доступной ему точки сбора, у FOB игроков - как только FOB достигает уровня из настройки «Точки сбора на FOB игроков».</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
@@ -1111,9 +1111,9 @@
     <Chinesesimp>队长集结点冷却 (秒)</Chinesesimp>
     <Chinese>隊長集結點冷卻（秒）</Chinese>
     <Spanish>Espera de punto de líder (s)</Spanish>
-    <French>Délai du point de ralliement du chef (s)</French>
+    <French>Délai du point du chef (s)</French>
     <Portuguese>Recarga do ponto do líder (s)</Portuguese>
-    <Russian>Перерыв точки сбора командира (с)</Russian>
+    <Russian>Пауза точки командира (с)</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_LEADERCD_COMMENT">
@@ -1130,20 +1130,20 @@
     <English>Leader Rally Point Overrun Time (s)</English>
     <Chinesesimp>队长集结点被突破时间 (秒)</Chinesesimp>
     <Chinese>隊長集結點遭突破時間（秒）</Chinese>
-    <Spanish>Tiempo de invasión de punto de líder (s)</Spanish>
+    <Spanish>Invasión de punto de líder (s)</Spanish>
     <French>Délai de perte du point du chef (s)</French>
     <Portuguese>Tempo de invasão: ponto do líder (s)</Portuguese>
-    <Russian>Время захвата точки сбора командира (с)</Russian>
+    <Russian>Захват точки командира (с)</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_POINTOVERRUN">
     <English>Placed Rally Point Overrun Time (s)</English>
     <Chinesesimp>放置的集结点被突破时间 (秒)</Chinesesimp>
     <Chinese>放置的集結點遭突破時間（秒）</Chinese>
-    <Spanish>Tiempo de invasión de punto colocado (s)</Spanish>
+    <Spanish>Invasión de punto colocado (s)</Spanish>
     <French>Délai de perte du point placé (s)</French>
     <Portuguese>Tempo de invasão: ponto fixo (s)</Portuguese>
-    <Russian>Время захвата поставленной точки (с)</Russian>
+    <Russian>Захват поставленной точки (с)</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_POINTOVERRUN_COMMENT">
@@ -1161,7 +1161,7 @@
     <Chinesesimp>小队集结点物体:</Chinesesimp>
     <Chinese>班集結點物件：</Chinese>
     <Spanish>Objeto del punto de escuadra:</Spanish>
-    <French>Objet du point de ralliement d'escouade:</French>
+    <French>Objet du point d'escouade:</French>
     <Portuguese>Objeto do ponto do esquadrão:</Portuguese>
     <Russian>Объект точки сбора отделения:</Russian>
 </Key>
@@ -1213,7 +1213,7 @@
     <Spanish>Mantener si muere la escuadra</Spanish>
     <French>Garder si l'escouade est morte</French>
     <Portuguese>Manter se o esquadrão morrer</Portuguese>
-    <Russian>Сохранять после гибели отделения</Russian>
+    <Russian>Сохранять без отделения</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_LEADERKEEP_COMMENT">
@@ -1233,7 +1233,7 @@
     <Spanish>El punto de líder es reaparición</Spanish>
     <French>Point du chef comme réapparition</French>
     <Portuguese>Ponto do líder é um respawn</Portuguese>
-    <Russian>Точка сбора командира даёт возрождение</Russian>
+    <Russian>Возрождение на точке командира</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_LEADERRESPAWN_COMMENT">
@@ -1842,7 +1842,7 @@
     <Spanish>Tiempo de reparación tras invasión</Spanish>
     <French>Temps de réparation après perte</French>
     <Portuguese>Tempo de reparo após invasão</Portuguese>
-    <Russian>Время восстановления после захвата</Russian>
+    <Russian>Время восстановления точки</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_REPAIRTIME_COMMENT">
@@ -1859,10 +1859,10 @@
     <English>Overrun Points Taken When Held</English>
     <Chinesesimp>敌方占据时夺取被突破的集结点</Chinesesimp>
     <Chinese>敵方佔據時奪取失守的集結點</Chinese>
-    <Spanish>Puntos invadidos pasan al enemigo si los ocupa</Spanish>
+    <Spanish>Puntos pasan a quien los ocupa</Spanish>
     <French>Points perdus pris si l'ennemi les tient</French>
-    <Portuguese>Pontos perdidos passam a quem os ocupa</Portuguese>
-    <Russian>Захваченные точки переходят удерживающему</Russian>
+    <Portuguese>Pontos passam a quem ocupa</Portuguese>
+    <Russian>Точки переходят врагу</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_POINTCAPTURE_COMMENT">
@@ -1880,9 +1880,9 @@
     <Chinesesimp>删除被突破的已放置物体</Chinesesimp>
     <Chinese>刪除遭突破的放置物件</Chinese>
     <Spanish>Borrar objetos colocados invadidos</Spanish>
-    <French>Supprimer les objets des points perdus</French>
+    <French>Supprimer les objets perdus</French>
     <Portuguese>Apagar objetos de pontos invadidos</Portuguese>
-    <Russian>Удалять захваченные поставленные объекты</Russian>
+    <Russian>Удалять захваченные объекты</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_DELETEOVERRUN_COMMENT">
@@ -1910,7 +1910,7 @@
     <Chinesesimp>小队队长的集结点生成每个物体时（放下时以及经过“被突破修复时间”后恢复时）在服务器上运行的代码，就像 Eden 和 Zeus 集结点有自己的 init 栏一样。_this 为 [object, group]。它在服务器上运行，因此要让玩家看到的操作需发送给他们，例如：[_this select 0, ["Arsenal", { ["Open", true] spawn BIS_fnc_arsenal }]] remoteExec ["addAction", 0, _this select 0]。常规背包是一个简单物体，没有自己的库存或操作；请把“小队集结点物体”设为能承载它们的物体。留空（默认）则不运行任何代码。</Chinesesimp>
     <Chinese>班長的集結點產生物件時（放下時，以及遭突破後修復時間過後恢復時），在伺服器上對每個物件執行的程式碼，就像 Eden 和 Zeus 的集結點有 init 欄位一樣。_this 是 [object, group]。它在伺服器上執行，所以玩家要看到的動作必須傳送給他們，例如：[_this select 0, ["Arsenal", { ["Open", true] spawn BIS_fnc_arsenal }]] remoteExec ["addAction", 0, _this select 0]。一般的背包是沒有物品欄和動作的簡單物件；請把「班集結點物件」設為能承載它們的物件。留空（預設）不執行任何程式碼。</Chinese>
     <Spanish>Código que se ejecuta en el servidor sobre cada objeto que crea el punto de reunión de un líder de escuadra, al dejarlo y cuando vuelve tras el tiempo de reparación tras invasión, igual que los puntos de Eden y Zeus tienen sus campos init. _this es [object, group]. Se ejecuta en el servidor, así que una acción que deban ver los jugadores hay que enviársela, por ejemplo: [_this select 0, ["Arsenal", { ["Open", true] spawn BIS_fnc_arsenal }]] remoteExec ["addAction", 0, _this select 0]. La mochila habitual es un objeto simple sin inventario ni acciones propias; pon en Objeto del punto de escuadra un objeto que pueda llevarlos. Vacío (por defecto) no ejecuta nada.</Spanish>
-    <French>Code exécuté sur le serveur pour chaque objet créé par le point de ralliement d'un chef d'escouade, quand il est posé et quand il revient après le Temps de réparation après perte, comme les points de ralliement Eden et Zeus ont leurs champs init. _this est [object, group]. Il s'exécute sur le serveur: une action que les joueurs doivent voir doit donc leur être envoyée, par exemple: [_this select 0, ["Arsenal", { ["Open", true] spawn BIS_fnc_arsenal }]] remoteExec ["addAction", 0, _this select 0]. Le sac à dos habituel est un objet simple sans inventaire ni actions propres; réglez Objet du point de ralliement d'escouade sur un objet capable d'en porter. Vide (par défaut) n'exécute rien.</French>
+    <French>Code exécuté sur le serveur pour chaque objet créé par le point de ralliement d'un chef d'escouade, quand il est posé et quand il revient après le Temps de réparation après perte, comme les points de ralliement Eden et Zeus ont leurs champs init. _this est [object, group]. Il s'exécute sur le serveur: une action que les joueurs doivent voir doit donc leur être envoyée, par exemple: [_this select 0, ["Arsenal", { ["Open", true] spawn BIS_fnc_arsenal }]] remoteExec ["addAction", 0, _this select 0]. Le sac à dos habituel est un objet simple sans inventaire ni actions propres; réglez « Objet du point d'escouade » sur un objet capable d'en porter. Vide (par défaut) n'exécute rien.</French>
     <Portuguese>Código executado no servidor em cada objeto que o ponto de reunião de um líder de esquadrão cria, quando é colocado e quando volta após o Tempo de reparo após invasão, como os campos init dos pontos de reunião do Eden e do Zeus. _this é [object, group]. Ele roda no servidor, então uma ação que os jogadores devam ver é enviada a eles, por exemplo: [_this select 0, ["Arsenal", { ["Open", true] spawn BIS_fnc_arsenal }]] remoteExec ["addAction", 0, _this select 0]. A mochila normal é um objeto simples sem inventário nem ações próprias; defina em Objeto do ponto do esquadrão um objeto que possa carregá-los. Vazio (padrão) não executa nada.</Portuguese>
     <Russian>Код, выполняемый на сервере для каждого объекта, который создаёт точка сбора командира отделения, при установке и при возвращении после «Времени восстановления после захвата», как поля init у точек сбора из Eden и Zeus. _this - это [объект, группа]. Код выполняется на сервере, поэтому действие, которое должны видеть игроки, нужно отправить им, например: [_this select 0, ["Arsenal", { ["Open", true] spawn BIS_fnc_arsenal }]] remoteExec ["addAction", 0, _this select 0]. Обычный рюкзак - это простой объект без собственного инвентаря и действий; чтобы они были, задайте в «Объект точки сбора отделения» объект, который их поддерживает. Пусто (по умолчанию) - ничего не выполняется.</Russian>
 </Key>
