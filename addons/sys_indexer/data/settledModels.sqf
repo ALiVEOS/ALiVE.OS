@@ -1,5 +1,5 @@
-// Generated 2026-12-20 from 200 terrain indexes in addons/main/static: every model at least two indexes list and
-// all of them categorise the same way (4209 models: 2731 categorised, 1478 blacklist only). The in-game indexer
+// Generated 2026-12-22 from 202 terrain indexes in addons/main/static: every model at least two indexes list and
+// all of them categorise the same way (4216 models: 2736 categorised, 1480 blacklist only). The in-game indexer
 // fills these in without asking when its Known Categories setting is Yes. Regenerated, not edited by hand.
 [
     ["a3\animals_f\cl_leaf2.p3d", ["ALIVE_Indexing_Blacklist"]],
@@ -1162,6 +1162,7 @@
     ["a3\structures_f_exp\commercial\addons\addon_01_f.p3d", ["ALIVE_civilianSettlementBuildingTypes"]],
     ["a3\structures_f_exp\commercial\addons\addon_01_ruins_f.p3d", ["ALIVE_civilianSettlementBuildingTypes"]],
     ["a3\structures_f_exp\commercial\addons\addon_02_f.p3d", ["ALIVE_Indexing_Blacklist"]],
+    ["a3\structures_f_exp\commercial\addons\addon_02_ruins_f.p3d", ["ALIVE_civilianSettlementBuildingTypes"]],
     ["a3\structures_f_exp\commercial\addons\addon_03_f.p3d", ["ALIVE_Indexing_Blacklist"]],
     ["a3\structures_f_exp\commercial\addons\addon_03_ruins_f.p3d", ["ALIVE_civilianSettlementBuildingTypes"]],
     ["a3\structures_f_exp\commercial\addons\addon_04_f.p3d", ["ALIVE_civilianSettlementBuildingTypes", "ALIVE_civilianPopulationBuildingTypes"]],
@@ -1728,6 +1729,7 @@
     ["ca\buildings2\misc_powerstation\misc_powerstation.p3d", ["ALIVE_civilianPowerBuildingTypes"]],
     ["ca\buildings2\misc_waterstation\misc_waterstation.p3d", ["ALIVE_Indexing_Blacklist"]],
     ["ca\buildings2\rail_house_01\rail_house_01.p3d", ["ALIVE_civilianRailBuildingTypes"]],
+    ["ca\buildings2\rail_house_01\rail_house_01_ruins.p3d", ["ALIVE_Indexing_Blacklist"]],
     ["ca\buildings2\shed_small\shed_m01.p3d", ["ALIVE_civilianSettlementBuildingTypes"]],
     ["ca\buildings2\shed_small\shed_m01_ruins.p3d", ["ALIVE_civilianSettlementBuildingTypes"]],
     ["ca\buildings2\shed_small\shed_m02.p3d", ["ALIVE_Indexing_Blacklist"]],
@@ -2129,6 +2131,7 @@
     ["ca\roads2\runway_poj_l_1_end.p3d", ["ALIVE_Indexing_Blacklist"]],
     ["ca\roads2\runway_poj_t_2.p3d", ["ALIVE_airBuildingTypes", "ALIVE_militaryAirBuildingTypes"]],
     ["ca\roads2\runwayold_40_main.p3d", ["ALIVE_Indexing_Blacklist"]],
+    ["ca\roads2\runwayold_80_dirt.p3d", ["ALIVE_airBuildingTypes", "ALIVE_militaryAirBuildingTypes"]],
     ["ca\roads\asf10 100.p3d", ["ALIVE_militaryBuildingTypes", "ALIVE_militaryParkingBuildingTypes", "ALIVE_civilianSettlementBuildingTypes", "ALIVE_civilianPopulationBuildingTypes"]],
     ["ca\roads\asf10 25.p3d", ["ALIVE_Indexing_Blacklist"]],
     ["ca\roads\asf10 50.p3d", ["ALIVE_militaryBuildingTypes", "ALIVE_militaryParkingBuildingTypes", "ALIVE_civilianSettlementBuildingTypes", "ALIVE_civilianPopulationBuildingTypes"]],
@@ -2196,6 +2199,7 @@
     ["ca\structures\house\a_fuelstation\a_fuelstation_build.p3d", ["ALIVE_civilianSettlementBuildingTypes", "ALIVE_civilianPopulationBuildingTypes", "ALIVE_civilianFuelBuildingTypes"]],
     ["ca\structures\house\a_fuelstation\a_fuelstation_feed.p3d", ["ALIVE_civilianFuelBuildingTypes"]],
     ["ca\structures\house\a_fuelstation\a_fuelstation_shed.p3d", ["ALIVE_civilianFuelBuildingTypes"]],
+    ["ca\structures\house\a_fuelstation\a_fuelstation_shed_ruins.p3d", ["ALIVE_Indexing_Blacklist"]],
     ["ca\structures\house\a_hospital\a_hospital.p3d", ["ALIVE_civilianSettlementBuildingTypes", "ALIVE_civilianHQBuildingTypes", "ALIVE_civilianPopulationBuildingTypes"]],
     ["ca\structures\house\a_hospital\a_hospital_dam.p3d", ["ALIVE_civilianSettlementBuildingTypes"]],
     ["ca\structures\house\a_hospital\a_hospital_ruins.p3d", ["ALIVE_civilianSettlementBuildingTypes"]],
@@ -2232,6 +2236,7 @@
     ["ca\structures\house\housev2\housev2_03b_ruins.p3d", ["ALIVE_civilianSettlementBuildingTypes"]],
     ["ca\structures\house\housev2\housev2_04.p3d", ["ALIVE_civilianSettlementBuildingTypes", "ALIVE_civilianPopulationBuildingTypes"]],
     ["ca\structures\house\housev2\housev2_04_interier.p3d", ["ALIVE_civilianSettlementBuildingTypes", "ALIVE_civilianPopulationBuildingTypes"]],
+    ["ca\structures\house\housev2\housev2_04_interier_dam.p3d", ["ALIVE_civilianSettlementBuildingTypes", "ALIVE_civilianPopulationBuildingTypes"]],
     ["ca\structures\house\housev2\housev2_04_ruins.p3d", ["ALIVE_civilianSettlementBuildingTypes"]],
     ["ca\structures\house\housev2\housev2_05.p3d", ["ALIVE_civilianSettlementBuildingTypes"]],
     ["ca\structures\house\housev2\housev2_05_ruins.p3d", ["ALIVE_civilianSettlementBuildingTypes"]],
@@ -2269,8 +2274,10 @@
     ["ca\structures\mil\mil_barracks_i.p3d", ["ALIVE_militaryBuildingTypes"]],
     ["ca\structures\mil\mil_barracks_l.p3d", ["ALIVE_militaryBuildingTypes"]],
     ["ca\structures\mil\mil_controltower.p3d", ["ALIVE_militaryBuildingTypes", "ALIVE_militaryParkingBuildingTypes", "ALIVE_militarySupplyBuildingTypes", "ALIVE_militaryHQBuildingTypes"]],
+    ["ca\structures\mil\mil_controltower_dam.p3d", ["ALIVE_militaryBuildingTypes"]],
     ["ca\structures\mil\mil_controltower_ruins.p3d", ["ALIVE_militaryBuildingTypes"]],
     ["ca\structures\mil\mil_guardhouse.p3d", ["ALIVE_militaryBuildingTypes"]],
+    ["ca\structures\mil\mil_guardhouse_no_interior_cup.p3d", ["ALIVE_militaryBuildingTypes"]],
     ["ca\structures\mil\mil_house.p3d", ["ALIVE_militaryBuildingTypes", "ALIVE_militaryParkingBuildingTypes", "ALIVE_militarySupplyBuildingTypes", "ALIVE_militaryHQBuildingTypes"]],
     ["ca\structures\mil\mil_house_dam.p3d", ["ALIVE_militaryBuildingTypes"]],
     ["ca\structures\mil\mil_house_ruins.p3d", ["ALIVE_militaryBuildingTypes"]],
