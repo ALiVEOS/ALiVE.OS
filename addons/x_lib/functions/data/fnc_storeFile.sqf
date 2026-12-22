@@ -23,6 +23,11 @@ copies are never removed. With the server setting ALiVE_storeClearOldCopies on (
 default), a mission whose own saves all came back from its own file removes the copies other
 missions last wrote more than 14 days ago (see "flush"). Only copies marked as also written
 to their own mission's file go; copies from before the mark (build 3.2.0.2612221) stay.
+The War Room can ask for one clearing with that setting off, limited to copies it has checked
+have a backup (ALiVE_storeFile_clearOnly, see "flush").
+With that setting off, the first write of a session says in the RPT, once, how many such copies
+there are (the line contains "[ALiVE Data] [Old saves]"; ALiVE_storeOldCopiesNote off hides it),
+unless this mission's own file could not be written or a save didn't come back from it.
 
 Parameters:
 String - what to do:
@@ -734,7 +739,12 @@ switch (_op) do {
                 // new server by itself) the copy is that campaign's only save. Even when on, nothing goes unless every
                 // save this mission loaded came back from its own file, and then only copies marked as written to their
                 // own file too, not written for 14 days, a store with all its parts or not at all.
-                if (isNil "ALiVE_storeFile_pruned" && {(missionNamespace getVariable ["ALiVE_storeClearOldCopies", false]) isEqualTo true}
+                // The War Room asks for a clearing in another way, with the setting left alone: it checks that each old copy has a
+                // backup, then sets ALiVE_storeFile_clearOnly to the ones it checked, [names, written times] as read from
+                // ALiVE_storeFile_oldCopyNames and oldCopyTimes. That list is used once, at the first write where the rules
+                // above are met, and only a copy on it, not written since, may go. No list, no clearing (unless the setting is on).
+                private _hasOnly = !isNil "ALiVE_storeFile_clearOnly";
+                if ((_hasOnly || {isNil "ALiVE_storeFile_pruned" && {(missionNamespace getVariable ["ALiVE_storeClearOldCopies", false]) isEqualTo true}})
                     && {missionNamespace getVariable ["ALiVE_storeFile_readOwn", false]} && {!(missionNamespace getVariable ["ALiVE_storeFile_notOwn", false])}) then {
                     private _world = toLower worldName;
                     private _mine = [toLower ([missionName, "%20", "-"] call CBA_fnc_replace), toLower missionName] apply { [_x + ":" + _world, _x + "_" + _world] };
@@ -758,6 +768,19 @@ switch (_op) do {
                     // a written time as a count of days, right to about a day
                     private _fnc_days = { ((_this select 0) - 2020) * 365.25 + 365 * dateToNumber [_this select 0, _this select 1, _this select 2, 0, 0] };
                     private _today = systemTimeUTC call _fnc_days;
+                    private _approved = createHashMap;
+                    if (_hasOnly) then {
+                        private _only = ALiVE_storeFile_clearOnly;
+                        ALiVE_storeFile_clearOnly = nil;
+                        if (_only isEqualType [] && {count _only == 2} && {(_only select 0) isEqualType []} && {(_only select 1) isEqualType []} && {count (_only select 0) == count (_only select 1)}) then {
+                            {
+                                private _at = (_only select 1) select _forEachIndex;
+                                if (!isNil "_x" && {!isNil "_at"} && {_x isEqualType ""}) then { _approved set [toLower _x, _at] };
+                            } forEach (_only select 0);
+                        } else {
+                            ["[ALiVE Data] The War Room's list of old copies to clear can't be read, so none was cleared"] call ALiVE_fnc_dump;
+                        };
+                    };
                     private _gone = [];
                     {
                         private _n = _x;
@@ -774,7 +797,9 @@ switch (_op) do {
                                     private _when = profileNamespace getVariable [STAMP(_x), []];
                                     !((profileNamespace getVariable [COPY(_x), false]) isEqualTo true) || {!(_when isEqualType [])} || {count _when != 7} || {(_today - (_when call _fnc_days)) < 15}
                                 };
-                                if (_parts isNotEqualTo [] && {_keep < 0}) then {
+                                private _newest = [];
+                                { private _when = profileNamespace getVariable [STAMP(_x), []]; if ([_when, _newest] call _fnc_later) then { _newest = _when } } forEach _parts;
+                                if (_parts isNotEqualTo [] && {_keep < 0} && {!_hasOnly || {(_approved getOrDefault [toLower _n, []]) isEqualTo _newest}}) then {
                                     {
                                         profileNamespace setVariable [_x, nil];
                                         profileNamespace setVariable [STAMP(_x), nil];
@@ -787,6 +812,8 @@ switch (_op) do {
                     } forEach _names;
                     if (_gone isNotEqualTo []) then {
                         ALiVE_storeFile_dirtyShared = true;
+                        // counted again below
+                        ALiVE_storeFile_oldCopies = nil;
                         ["[ALiVE Data] The shared profile file let go of %1 old copy(s) of other missions' saves, each last written over 14 days ago and to its own mission's save file too: %2", count _gone, _gone joinString ", "] call ALiVE_fnc_dump;
                     };
                 };
@@ -804,6 +831,59 @@ switch (_op) do {
                     ALiVE_storeFile_toldFailed = true;
                     ["[ALiVE Data] The mission's own save file could not be written (isMissionProfileNamespaceLoaded %1), so saves go to the shared profile file", isMissionProfileNamespaceLoaded] call ALiVE_fnc_dump;
                 };
+            };
+        };
+        // Once a session, with the clearing of old copies off, how many there are (Jman, 22 Dec). Always in English and with
+        // the same "[ALiVE Data] [Old saves]", so a server owner can search for it or filter it out. Not said where this
+        // mission's own file could not be written or a save didn't come back from it: clearing is no advice for that server.
+        // No size is given: measuring one would
+        // mean writing whole stores out as text here. The War Room mod reads the count and names from the server, in release
+        // builds too, so they are kept with the line hidden as well: ALiVE_storeFile_oldCopies is nil until this has
+        // looked, with the setting on, and where saves don't use the mission's own file; else the count, after a War Room
+        // clearing (ALiVE_storeFile_clearOnly, above) the count of what is left.
+        // ALiVE_storeFile_oldCopyNames has the save names, all of them, and ALiVE_storeFile_oldCopyTimes when
+        // each was written, in the same order (systemTimeUTC, the newest of its parts): the War Room checks each has a
+        // backup at least that new before clearing.
+        private _clearing = (missionNamespace getVariable ["ALiVE_storeClearOldCopies", false]) isEqualTo true;
+        private _count = _useMission && {!_clearing};
+        if (!_count) then { ALiVE_storeFile_oldCopies = nil; ALiVE_storeFile_oldCopyNames = nil; ALiVE_storeFile_oldCopyTimes = nil };
+        if (_count && {isNil "ALiVE_storeFile_oldCopies"}) then {
+            private _world = toLower worldName;
+            private _mine = [toLower ([missionName, "%20", "-"] call CBA_fnc_replace), toLower missionName] apply { [_x + ":" + _world, _x + "_" + _world] };
+            private _fnc_days = { ((_this select 0) - 2020) * 365.25 + 365 * dateToNumber [_this select 0, _this select 1, _this select 2, 0, 0] };
+            private _today = systemTimeUTC call _fnc_days;
+            private _names = profileNamespace getVariable [QMOD(SAVEDMISSIONS), []];
+            if !(_names isEqualType []) then { _names = [] };
+            // the same test as the clearing above: another mission's, and each of its parts (_1, _2 and on) marked and old
+            private _times = [];
+            // (a function of its own: exitWith straight inside select ends the whole select, not one name)
+            private _fnc_isOld = {
+                private _n = _this;
+                if !(_n isEqualType "") exitWith { false };
+                private _low = toLower _n;
+                if ((_mine findIf { (_low find (_x select 0)) > -1 || {(_low find (_x select 1)) > -1} }) > -1) exitWith { false };
+                private _name = _n;
+                private _part = 0;
+                private _all = true;
+                private _newest = [];
+                while { _all && {!isNil {profileNamespace getVariable _name}} } do {
+                    private _when = profileNamespace getVariable [STAMP(_name), []];
+                    _all = (profileNamespace getVariable [COPY(_name), false]) isEqualTo true && {_when isEqualType []} && {count _when == 7} && {(_today - (_when call _fnc_days)) >= 15};
+                    if (_all && {[_when, _newest] call _fnc_later}) then { _newest = _when };
+                    _part = _part + 1;
+                    _name = format ["%1_%2", _n, _part];
+                };
+                if (_all && {_part > 0}) then { _times pushBack +_newest };
+                _all && {_part > 0}
+            };
+            private _old = _names select { _x call _fnc_isOld };
+            ALiVE_storeFile_oldCopyTimes = _times;
+            ALiVE_storeFile_oldCopyNames = _old;
+            ALiVE_storeFile_oldCopies = count _old;
+            if (_old isNotEqualTo [] && {isNil "ALiVE_storeFile_toldOld"} && {(missionNamespace getVariable ["ALiVE_storeOldCopiesNote", true]) isEqualTo true}
+                && {isNil "ALiVE_storeFile_toldFailed"} && {!(missionNamespace getVariable ["ALiVE_storeFile_notOwn", false])}) then {
+                ALiVE_storeFile_toldOld = true;
+                ["[ALiVE Data] [Old saves] The shared profile file holds %1 old copy(s) of other missions' saves, last written over 14 days ago. They make the file bigger and slower to write. To have them cleared, back up the saves folder and turn on ALiVE_storeClearOldCopies, but only if every mission's campaign loads from its own .vars file on this server. To hide this line, turn off ALiVE_storeOldCopiesNote. Both are in the server's addon settings, ALiVE > Server", count _old] call ALiVE_fnc_dump;
             };
         };
         if (missionNamespace getVariable ["ALiVE_storeFile_dirtyShared", false]) then {

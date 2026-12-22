@@ -149,6 +149,24 @@
     <Portuguese>Desligado (predefinição): as cópias das gravações no ficheiro de perfil partilhado ficam até a sua própria missão as ter carregado, por isso nenhuma se perde. Ligado: quando todas as gravações desta missão tiverem sido carregadas do seu próprio ficheiro, são apagadas as cópias que outras missões escreveram pela última vez há mais de 14 dias. As cópias anteriores à versão 3.2.0.2612221 ficam. Faz uma cópia de segurança da pasta de gravações do servidor antes de ligar. O ALiVE não consegue verificar o ficheiro .vars de outra missão: se faltar, ou se existir mas não puder ser lido, a cópia apagada pode ser a única gravação dessa campanha.</Portuguese>
     <Russian>Выкл. (по умолчанию): копии сохранений в общем файле профиля остаются, пока их собственная миссия не загрузит их, поэтому ничего не теряется. Вкл.: когда все сохранения этой миссии загрузились из её собственного файла, удаляются копии, которые другие миссии записывали более 14 дней назад. Копии, сделанные до версии 3.2.0.2612221, остаются. Перед включением сделайте резервную копию папки сохранений сервера. ALiVE не может проверить файл .vars другой миссии: если его нет или он есть, но не читается, удалённая копия может оказаться единственным сохранением той кампании.</Russian>
 </Key>
+<Key ID="STR_ALIVE_SETTINGS_OLDCOPIESNOTE">
+    <English>Log old missions' copies in the shared profile file</English>
+    <Chinesesimp>在日志中提示共用配置文件里的旧任务副本</Chinesesimp>
+    <Chinese>在日誌中提示共用設定檔裡的舊任務副本</Chinese>
+    <Spanish>Avisar en el registro de las copias de misiones antiguas</Spanish>
+    <French>Signaler dans le journal les copies des anciennes missions</French>
+    <Portuguese>Indicar no registo as cópias de missões antigas</Portuguese>
+    <Russian>Сообщать в журнале о копиях старых миссий</Russian>
+</Key>
+<Key ID="STR_ALIVE_SETTINGS_OLDCOPIESNOTE_COMMENT">
+    <English>On (default): if the shared profile file holds copies of other missions' saves last written more than 14 days ago, the server's RPT says how many, once a session. The line contains [ALiVE Data] [Old saves] and is always in English, so you can search for it. Nothing is said while old copies are being cleared (the setting above), or if this mission's own save file isn't working. Off: no line.</English>
+    <Chinesesimp>开启（默认）：如果共用配置文件中有其他任务超过14天未写入的存档副本，服务器的 RPT 日志会在每次任务运行时提示一次数量。该行包含 [ALiVE Data] [Old saves]，始终为英文，便于搜索。开启清除旧副本（上一项设置）时，或本任务自己的存档文件无法正常使用时，不会提示。关闭：不提示。</Chinesesimp>
+    <Chinese>開啟（預設）：如果共用設定檔中有其他任務超過14天未寫入的存檔副本，伺服器的 RPT 日誌會在每次任務執行時提示一次數量。該行包含 [ALiVE Data] [Old saves]，始終為英文，便於搜尋。開啟清除舊副本（上一項設定）時，或本任務自己的存檔檔案無法正常使用時，不會提示。關閉：不提示。</Chinese>
+    <Spanish>Activado (por defecto): si el archivo de perfil compartido tiene copias de guardados de otras misiones escritas por última vez hace más de 14 días, el RPT del servidor dice cuántas, una vez por sesión. La línea contiene [ALiVE Data] [Old saves] y siempre está en inglés, para poder buscarla. No sale mientras se quitan las copias antiguas (el ajuste anterior) ni si el archivo propio de esta misión no funciona. Desactivado: sin línea.</Spanish>
+    <French>Activé (par défaut) : si le fichier de profil partagé contient des copies de sauvegardes d'autres missions écrites il y a plus de 14 jours, le RPT du serveur dit combien, une fois par session. La ligne contient [ALiVE Data] [Old saves] et est toujours en anglais, pour pouvoir la chercher. Elle n'apparaît pas quand les anciennes copies sont retirées (le réglage ci-dessus), ni si le fichier propre à cette mission ne fonctionne pas. Désactivé : pas de ligne.</French>
+    <Portuguese>Ligado (predefinição): se o ficheiro de perfil partilhado tiver cópias de gravações de outras missões escritas pela última vez há mais de 14 dias, o RPT do servidor diz quantas, uma vez por sessão. A linha contém [ALiVE Data] [Old saves] e está sempre em inglês, para se poder procurar. Não aparece quando as cópias antigas estão a ser removidas (a opção acima), nem se o ficheiro próprio desta missão não funcionar. Desligado: sem linha.</Portuguese>
+    <Russian>Вкл. (по умолчанию): если в общем файле профиля есть копии сохранений других миссий, записанные более 14 дней назад, RPT сервера один раз за сессию сообщает, сколько их. Строка содержит [ALiVE Data] [Old saves] и всегда на английском, чтобы её было легко найти. Строки нет, когда старые копии удаляются (настройка выше) или когда собственный файл этой миссии не работает. Выкл.: строки нет.</Russian>
+</Key>
 <Key ID="STR_ALIVE_SETTINGS_VD">
     <English>Starting view distance</English>
 </Key>

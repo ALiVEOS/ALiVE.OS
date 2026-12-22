@@ -82,6 +82,8 @@ LOG(MSG_INIT);
 ["ALiVE_storeMissionFile", "CHECKBOX", [localize "STR_ALIVE_SETTINGS_MISSIONFILE", localize "STR_ALIVE_SETTINGS_MISSIONFILE_COMMENT"], [localize "STR_ALIVE_SETTINGS_CATEGORY", localize "STR_ALIVE_SETTINGS_SERVER"], true, 1] call CBA_fnc_addSetting;
 // clears other missions' old copies out of the shared profile file, off by default: see "flush" in ALiVE_fnc_storeFile (#1193)
 ["ALiVE_storeClearOldCopies", "CHECKBOX", [localize "STR_ALIVE_SETTINGS_CLEARCOPIES", localize "STR_ALIVE_SETTINGS_CLEARCOPIES_COMMENT"], [localize "STR_ALIVE_SETTINGS_CATEGORY", localize "STR_ALIVE_SETTINGS_SERVER"], false, 1] call CBA_fnc_addSetting;
+// with that off, one RPT line a session saying how many old copies there are ("[ALiVE Data] [Old saves]")
+["ALiVE_storeOldCopiesNote", "CHECKBOX", [localize "STR_ALIVE_SETTINGS_OLDCOPIESNOTE", localize "STR_ALIVE_SETTINGS_OLDCOPIESNOTE_COMMENT"], [localize "STR_ALIVE_SETTINGS_CATEGORY", localize "STR_ALIVE_SETTINGS_SERVER"], true, 1] call CBA_fnc_addSetting;
 // ALiVE > Server: the group name a server registered with the old War Room had in its alive.cfg. ALiVEPlugIn
 // passed it on and the saves made then are named after it; the plugin is no longer called (ALIVE_fnc_DataInit).
 ["ALiVE_dataGroupName", "EDITBOX", [localize "STR_ALIVE_SETTINGS_GROUPNAME", localize "STR_ALIVE_SETTINGS_GROUPNAME_COMMENT"], [localize "STR_ALIVE_SETTINGS_CATEGORY", localize "STR_ALIVE_SETTINGS_SERVER"], "", 1] call CBA_fnc_addSetting;
