@@ -26,7 +26,7 @@
 <Key ID="STR_ALIVE_CQB_DEBUG">
     <English>Enable Debug:</English>
     <Chinesesimp>启用调试:</Chinesesimp>
-    <Chinese>啟用調試：</Chinese>
+    <Chinese>啟用除錯：</Chinese>
     <Spanish>Activar depuración:</Spanish>
     <French>Activer le débogage:</French>
     <Portuguese>Ativar depuração:</Portuguese>
@@ -50,7 +50,7 @@
     <Spanish>Persistente:</Spanish>
     <French>Persistant:</French>
     <Portuguese>Persistente:</Portuguese>
-    <Russian>Сохраняемость:</Russian>
+    <Russian>Сохраняемый:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CQB_PERSISTENT_COMMENT">
@@ -60,7 +60,7 @@
     <Spanish>Activa la persistencia de CQB (requiere el módulo ALiVE Data)</Spanish>
     <French>Active la persistance CQB (nécessite le module ALiVE Data)</French>
     <Portuguese>Ativa a persistência de CQB (requer o módulo ALiVE Data)</Portuguese>
-    <Russian>Включает сохранение CQB (требуется модуль ALiVE Data)</Russian>
+    <Russian>Включает сохранение CQB (требуется модуль «Данные ALiVE»)</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CQB_LOCALITY">
@@ -95,12 +95,12 @@
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CQB_AMOUNT_COMMENT">
     <English>Number of units per CQB group. The actual count is picked at random between 1 and this value when a house is garrisoned, and the house keeps that group while the same faction holds it; a different faction rolls a new one. At least 1. Default 2.</English>
-    <Chinese>每個 CQB 小組的單位數量。房屋被駐守時，實際數量於 1 至此數值之間隨機決定；只要由同一派系駐守，該房屋就沿用同一小組，換成其他派系則重新決定。</Chinese>
-    <Chinesesimp>每个 CQB 小组的单位数量。房屋被驻守时，实际数量于 1 至此数值之间随机决定；只要由同一派系驻守，该房屋就沿用同一小组，换成其他派系则重新决定。</Chinesesimp>
-    <Spanish>Número de unidades por grupo CQB. La cantidad real se elige al azar entre 1 y este valor cuando se guarnece una casa, y la casa conserva ese grupo mientras la ocupe la misma facción; otra facción elige uno nuevo.</Spanish>
-    <French>Nombre d'unités par groupe CQB. Le nombre réel est tiré au hasard entre 1 et cette valeur lorsqu'une maison est occupée, et la maison garde ce groupe tant que la même faction la tient; une autre faction en tire un nouveau.</French>
-    <Portuguese>Número de unidades por grupo CQB. A quantidade real é sorteada entre 1 e este valor quando uma casa é guarnecida, e a casa mantém esse grupo enquanto a mesma facção a ocupar; outra facção sorteia um novo.</Portuguese>
-    <Russian>Количество юнитов в группе CQB. Фактическое число выбирается случайно от 1 до этого значения, когда дом занимается гарнизоном, и дом сохраняет эту группу, пока его удерживает та же фракция; другая фракция выбирает новую.</Russian>
+    <Chinese>每個 CQB 群組的單位數。實際數量在房屋被駐守時從 1 到此值間隨機挑選，且在同一派系持有該房屋期間維持該群組；不同派系會重新擲一次。至少 1。預設 2。</Chinese>
+    <Chinesesimp>每个 CQB 小组的单位数量。房屋被驻守时在 1 到此值之间随机挑选实际数量，且只要同一派系占据该房屋就保留该小组；另一派系则重新抽取。至少 1。默认 2。</Chinesesimp>
+    <Spanish>Número de unidades por grupo de CQB. La cantidad real se elige al azar entre 1 y este valor cuando se guarnece una casa, y la casa conserva ese grupo mientras la siga ocupando la misma facción; una facción distinta genera uno nuevo. Como mínimo 1. Por defecto, 2.</Spanish>
+    <French>Nombre d'unités par groupe CQB. Le nombre réel est tiré au hasard entre 1 et cette valeur quand une maison reçoit une garnison, et la maison garde ce groupe tant que la même faction la tient; une autre faction en tire un nouveau. Au moins 1. Par défaut 2.</French>
+    <Portuguese>Número de unidades por grupo de CQB. A quantidade real é sorteada entre 1 e este valor quando uma casa é guarnecida, e a casa mantém esse grupo enquanto a mesma facção a domina; uma facção diferente sorteia outro. No mínimo 1. Padrão 2.</Portuguese>
+    <Russian>Число юнитов в группе CQB. Фактическое число выбирается случайно от 1 до этого значения, когда в доме появляется гарнизон, и дом сохраняет эту группу, пока его держит та же фракция; другая фракция получает новую. Не меньше 1. По умолчанию 2.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CQB_ENABLE">
@@ -141,19 +141,21 @@
     <Portuguese>Selecione uma ou mais facções para o CQB. Aplica-se apenas quando o Posicionamento está definido como Estático.</Portuguese>
     <Russian>Выберите одну или несколько фракций для CQB. Применяется только когда размещение установлено на Статическое.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CQB_FACTIONS_MANUAL">
     <English>Factions (manual override):</English>
     <Chinesesimp>派系（手动覆盖）:</Chinesesimp>
     <Chinese>派系（手動覆蓋）:</Chinese>
     <Spanish>Facciones (anulación manual):</Spanish>
-    <French>Factions (remplacement manuel)&#xa0;:</French>
+    <French>Factions (remplacement manuel):</French>
     <Portuguese>Facções (substituição manual):</Portuguese>
     <Russian>Фракции (ручное переопределение):</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CQB_FACTIONS_MANUAL_COMMENT">
     <English>Optional. Type extra faction classnames for mods not currently loaded but expected at mission time. Format: comma-separated classnames with no spaces or quotes, e.g. OPF_F,rhs_faction_msv. Combined with the Factions multi-select above at runtime.</English>
     <Chinesesimp>可选。输入当前未加载的模组派系类名，格式：逗号分隔，无空格，无引号。</Chinesesimp>
-    <Chinese>可選。輸入目前未載入的模組派系類名，格式：逗號分隔，無空格，無引號。</Chinese>
+    <Chinese>可選。輸入目前未載入的模組派系類別名稱，格式：逗號分隔，無空格，無引號。</Chinese>
     <Spanish>Opcional. Escriba classnames de facciones adicionales para mods no cargados actualmente. Formato: nombres separados por comas, sin espacios ni comillas.</Spanish>
     <French>Facultatif. Saisissez les classnames de factions supplémentaires pour les mods non chargés actuellement. Format: noms séparés par des virgules, sans espaces ni guillemets.</French>
     <Portuguese>Opcional. Digite classnames de facções adicionais para mods não carregados atualmente. Formato: nomes separados por vírgulas, sem espaços ou aspas.</Portuguese>
@@ -234,9 +236,9 @@
 <Key ID="STR_ALIVE_CQB_USAGE">
     <English>Place the CQB module and select the preferred intensity. Optionally, CQB can be synced to a Mil/Civ Placement module.</English>
     <Chinesesimp>放置CQB模块并选择首选强度。或者,CQB可以同步到Mil/Civ Placement模块。</Chinesesimp>
-    <Chinese>放置 CQB 模組並選擇偏好強度。可選地將 CQB 同步到軍事/平民放置模組。</Chinese>
+    <Chinese>放置 CQB 模組並選擇偏好強度。可選地將 CQB 同步到軍事部署或平民放置模組。</Chinese>
     <Spanish>Coloca el módulo CQB y elige la intensidad preferida. Opcionalmente, el CQB puede sincronizarse a un módulo de Colocación Militar/Civil.</Spanish>
-    <French>Placez le module CQB et choisissez l'intensité souhaitée. Le CQB peut éventuellement être synchronisé à un module de placement militaire/civil.</French>
+    <French>Placez le module CQB et choisissez l'intensité souhaitée. Le CQB peut éventuellement être synchronisé à un module Déploiement militaire (obj. mil. ou obj. civ.).</French>
     <Portuguese>Coloque o módulo CQB e selecione a intensidade preferida. Opcionalmente, o CQB pode ser sincronizado a um módulo de Posicionamento Militar/Civil.</Portuguese>
     <Russian>Разместите модуль CQB и выберите желаемую интенсивность. По желанию CQB можно синхронизировать с модулем Военного/Гражданского размещения.</Russian>
 </Key>
@@ -266,7 +268,7 @@
     <Chinesesimp>黑名单标记:</Chinesesimp>
     <Chinese>黑名單標記：</Chinese>
     <Spanish>Marcador de lista negra:</Spanish>
-    <French>Marqueur liste noire:</French>
+    <French>Marqueur de liste noire:</French>
     <Portuguese>Marcador de lista negra:</Portuguese>
     <Russian>Маркер чёрного списка:</Russian>
 </Key>
@@ -294,7 +296,7 @@
 <Key ID="STR_ALIVE_CQB_WHITELIST_COMMENT">
     <English>Restricts CQB to buildings inside this marker (or markers). Enter marker names separated by commas, no spaces, no quotes, e.g. marker1,marker2. Leave blank for no restriction. It still applies when this module is synced to a Placement module.</English>
     <Chinesesimp>将 CQB 限制在此标记（或多个标记）内的建筑。输入以逗号分隔的标记名称，无空格、无引号，例如 marker1,marker2。留空表示不限制。此模块同步至放置模块时仍然生效。</Chinesesimp>
-    <Chinese>將 CQB 限制在此標記（或多個標記）內的建築。輸入以逗號分隔的標記名稱，無空格、無引號，例如 marker1,marker2。留空表示不限制。此模組同步至放置模組時仍然生效。</Chinese>
+    <Chinese>將 CQB 限制在此標記（或多個標記）內的建築。輸入以逗號分隔的標記名稱，無空格、無引號，例如 marker1,marker2。留空表示不限制。此模組同步至部署模組時仍然生效。</Chinese>
     <Spanish>Restringe el CQB a los edificios dentro de este marcador (o marcadores). Introduce los nombres de marcador separados por comas, sin espacios, sin comillas, p. ej. marker1,marker2. Deja vacío para no aplicar restricciones. Sigue aplicándose cuando este módulo se sincroniza a un módulo de Colocación.</Spanish>
     <French>Restreint le CQB aux bâtiments à l'intérieur de ce marqueur (ou de ces marqueurs). Entrez les noms des marqueurs séparés par des virgules, sans espaces, sans guillemets, ex. marker1,marker2. Laissez vide pour aucune restriction. S'applique toujours lorsque ce module est synchronisé à un module de placement.</French>
     <Portuguese>Restringe o CQB aos edifícios dentro deste marcador (ou marcadores). Insira os nomes dos marcadores separados por vírgulas, sem espaços, sem aspas, ex. marker1,marker2. Deixe em branco para nenhuma restrição. Continua a aplicar-se quando este módulo é sincronizado a um módulo de Posicionamento.</Portuguese>
@@ -328,18 +330,18 @@
     <Spanish>Densidad (m):</Spanish>
     <French>Densité (m):</French>
     <Portuguese>Densidade (m):</Portuguese>
-    <Russian>Плотность (m):</Russian>
+    <Russian>Плотность (м):</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CQB_DENSITY_COMMENT">
     <English>Guarantees an occupied house at least every N metres: any house further than N from all existing garrisons is always occupied, while houses closer than N are decided by the Probability chance. Type the spacing in metres. 99999, the default, means no guaranteed spacing: every house is decided by Probability alone. With Type set to Strategic this setting does nothing: every strategic building is occupied, and Probability decides only those within 60 m of one already occupied.</English>
-    <Chinesesimp>保证至少每 N 米有一栋被占用的房屋：距离所有已有驻军超过 N 米的房屋必定被占用，而更近的房屋则由概率决定。无（默认）：不保证间距——每栋房屋仅由概率决定。类型设为 Strategic 时此设置无效：每栋战略建筑都会被占用，概率只决定距离已占用建筑 60 米以内的建筑。</Chinesesimp>
-    <Chinese>保證至少每 N 公尺有一棟被佔用的建築：距離所有已有駐軍超過 N 公尺的建築必定被佔用，而更近的建築則由機率決定。無（預設）：不保證間距——每棟建築僅由機率決定。類型設為 Strategic 時此設定無效：每棟戰略建築都會被佔用，機率只決定距離已佔用建築 60 公尺以內的建築。</Chinese>
-    <Spanish>Garantiza una casa ocupada al menos cada N metros: toda casa a más de N de todas las guarniciones existentes se ocupa siempre, mientras que las casas a menos de N se deciden por la Probabilidad. Ninguna (predeterminado): sin espaciado garantizado; cada casa se decide solo por la Probabilidad. Con el Tipo en Strategic este ajuste no hace nada: todos los edificios estratégicos se ocupan, y la Probabilidad solo decide los que están a menos de 60 m de uno ya ocupado.</Spanish>
-    <French>Garantit une maison occupée au moins tous les N mètres: toute maison à plus de N de toutes les garnisons existantes est toujours occupée, tandis que les maisons à moins de N sont décidées par la Probabilité. Aucune (par défaut): pas d'espacement garanti - chaque maison est décidée par la seule Probabilité. Avec le Type sur Strategic, ce réglage ne fait rien: tous les bâtiments stratégiques sont occupés, et la Probabilité ne décide que de ceux à moins de 60 m d'un bâtiment déjà occupé.</French>
-    <Portuguese>Garante uma casa ocupada pelo menos a cada N metros: qualquer casa a mais de N de todas as guarnições existentes é sempre ocupada, enquanto as casas a menos de N são decididas pela Probabilidade. Nenhuma (padrão): sem espaçamento garantido - cada casa é decidida apenas pela Probabilidade. Com o Tipo em Strategic esta definição não faz nada: todos os edifícios estratégicos são ocupados, e a Probabilidade só decide os que estão a menos de 60 m de um já ocupado.</Portuguese>
-    <Russian>Гарантирует занятый дом как минимум каждые N метров: любой дом дальше N от всех существующих гарнизонов занимается всегда, а дома ближе N определяются Вероятностью. «Нет» (по умолчанию): без гарантированного интервала — каждый дом определяется только Вероятностью. Если Тип установлен на Strategic, эта настройка ничего не делает: заняты все стратегические здания, а Вероятность решает только для зданий в пределах 60 м от уже занятого.</Russian>
+    <Chinesesimp>保证至少每隔 N 米有一栋被占据的房屋：任何距所有现有驻军超过 N 米的房屋一定被占据，而近于 N 米的房屋由“概率”决定。以米填写间距。99999（默认）表示不保证间距：每栋房屋仅由概率决定。当“类型”设为“战略”时此设置无效：每栋战略建筑都被占据，概率只决定距已占据建筑 60 米内的那些。</Chinesesimp>
+    <Chinese>保證至少每 N 公尺有一棟被佔據的房屋：距所有現有駐軍超過 N 的房屋一定會被佔據，較近的房屋則由機率決定。以公尺輸入間距。99999（預設）代表沒有保證間距：每棟房屋僅由機率決定。類型設為戰略時此設定無作用：每棟戰略建築都會被佔據，機率只決定距已佔據建築 60 公尺內者。</Chinese>
+    <Spanish>Garantiza una casa ocupada al menos cada N metros: toda casa que esté a más de N de todas las guarniciones existentes se ocupa siempre, mientras que en las que están a menos de N decide la Probabilidad. Escribe la separación en metros. 99999, el valor por defecto, significa que no hay separación garantizada: en cada casa decide solo la Probabilidad. Con Tipo en Estratégicas este ajuste no hace nada: todos los edificios estratégicos se ocupan, y la Probabilidad solo decide en los que están a menos de 60 m de uno ya ocupado.</Spanish>
+    <French>Garantit une maison occupée au moins tous les N mètres: toute maison à plus de N de toutes les garnisons existantes est toujours occupée, tandis que les maisons à moins de N sont décidées par la Probabilité. Saisissez l'espacement en mètres. 99999, la valeur par défaut, signifie aucun espacement garanti: chaque maison est décidée par la Probabilité seule. Avec Type sur Stratégique, ce réglage ne fait rien: chaque bâtiment stratégique est occupé, et la Probabilité ne décide que de ceux à moins de 60 m d'un bâtiment déjà occupé.</French>
+    <Portuguese>Garante uma casa ocupada pelo menos a cada N metros: qualquer casa a mais de N de todas as guarnições existentes é sempre ocupada, enquanto casas mais perto que N são decididas pela chance de Probabilidade. Digite o espaçamento em metros. 99999, o padrão, significa nenhum espaçamento garantido: cada casa é decidida só pela Probabilidade. Com o Tipo em Estratégicas, esta configuração não faz nada: todo edifício estratégico é ocupado, e a Probabilidade decide só os que ficam a até 60 m de um já ocupado.</Portuguese>
+    <Russian>Гарантирует занятый дом как минимум каждые N метров: любой дом дальше N от всех имеющихся гарнизонов занимается всегда, а для домов ближе N решает вероятность. Введите расстояние в метрах. 99999, по умолчанию, значит, что гарантированного шага нет: каждый дом решается только вероятностью. Если «Тип» стоит на «Стратегические», эта настройка ничего не делает: занимается каждое стратегическое здание, а вероятность решает только для тех, что в пределах 60 м от уже занятого.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CQB_PATROLCHANCE">
@@ -354,12 +356,12 @@
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CQB_PATROLCHANCE_COMMENT">
     <English>Percentage chance units might patrol around their spawn point. Type a percentage, 0 to 100 (1 is 1%); a decimal such as 0.05, as older missions stored it, is read as a fraction.</English>
-    <Chinesesimp>单位可能在刷新点附近巡逻</Chinesesimp>
-    <Chinese>單位可能在其生成點周圍巡邏的機率百分比。</Chinese>
-    <Spanish>Porcentaje de probabilidad de que las unidades patrullen alrededor de su punto de aparición.</Spanish>
-    <French>Pourcentage de chance que les unités patrouillent autour de leur point d'apparition.</French>
-    <Portuguese>Probabilidade percentual de as unidades patrulharem em torno do seu ponto de aparecimento.</Portuguese>
-    <Russian>Процентная вероятность того, что юниты будут патрулировать вокруг точки появления.</Russian>
+    <Chinesesimp>单位在出生点周围巡逻的几率百分比。输入百分比，0 到 100（1 即 1%）；像旧任务那样存储的小数（如 0.05）会按分数读取。</Chinesesimp>
+    <Chinese>單位在生成點周圍巡邏的百分比機率。輸入百分比 0 到 100（1 代表 1%）；舊任務儲存的小數（如 0.05）會視為分數。</Chinese>
+    <Spanish>Porcentaje de probabilidad de que las unidades patrullen alrededor de su punto de aparición. Escribe un porcentaje, de 0 a 100 (1 es 1 %); un decimal como 0.05, tal como lo guardaban las misiones antiguas, se lee como una fracción.</Spanish>
+    <French>Pourcentage de chance que les unités patrouillent autour de leur point d'apparition. Saisissez un pourcentage, de 0 à 100 (1 vaut 1%); un nombre décimal comme 0.05, tel que l'enregistraient les anciennes missions, est lu comme une fraction.</French>
+    <Portuguese>Chance percentual de as unidades patrulharem em volta do ponto de surgimento. Digite uma porcentagem, de 0 a 100 (1 é 1%); um decimal como 0.05, como missões antigas o salvavam, é lido como fração.</Portuguese>
+    <Russian>Вероятность в процентах, что юниты будут патрулировать вокруг точки появления. Введите процент от 0 до 100 (1 это 1%); дробное число вроде 0.05, как его хранили старые миссии, читается как доля.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CQB_PATROLBEHAVIOUR">
@@ -378,7 +380,7 @@
     <Chinese>所有 CQB 小組在未發現敵人時的戰鬥行為，包括外出巡邏的小組和留在建築內的小組。預設為安全（步行）。發現敵人時小組仍會自動轉為警戒。</Chinese>
     <Spanish>Comportamiento de combate de todos los grupos CQB cuando no hay enemigos a la vista, tanto los que salen de patrulla como los que se quedan en su edificio. Por defecto es Seguro (caminando). Los grupos siguen pasando a alerta automáticamente al detectar a un enemigo.</Spanish>
     <French>Comportement de combat de tous les groupes CQB lorsqu'aucun ennemi n'est en vue, qu'ils partent en patrouille ou restent dans leur bâtiment. Par défaut: Tranquille (marche). Les groupes passent toujours automatiquement en alerte lorsqu'ils repèrent un ennemi.</French>
-    <Portuguese>Comportamento de combate de todos os grupos CQB quando não há inimigos à vista, tanto os que saem em patrulha como os que ficam no seu edifício. Predefinição: Seguro (a andar). Os grupos continuam a mudar automaticamente para alerta ao avistar um inimigo.</Portuguese>
+    <Portuguese>Comportamento de combate de todos os grupos CQB quando não há inimigos à vista, tanto os que saem em patrulha como os que ficam no seu edifício. Padrão: Seguro (andando). Os grupos continuam a mudar automaticamente para alerta ao avistar um inimigo.</Portuguese>
     <Russian>Боевое поведение всех групп CQB, когда враг не виден: и тех, что уходят в патруль, и тех, что остаются в своём здании. По умолчанию: «Безопасно» (шагом). Группы всё равно автоматически переходят в боевую готовность, заметив противника.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
@@ -398,7 +400,7 @@
     <Chinese>所有 CQB 小組在未發現敵人時的移動速度，包括外出巡邏的小組和留在建築內的小組。預設為受限（步行）。</Chinese>
     <Spanish>Velocidad de movimiento de todos los grupos CQB cuando no hay enemigos a la vista, tanto los que salen de patrulla como los que se quedan en su edificio. Por defecto es Limitada (caminando).</Spanish>
     <French>Vitesse de déplacement de tous les groupes CQB lorsqu'aucun ennemi n'est en vue, qu'ils partent en patrouille ou restent dans leur bâtiment. Par défaut: Limitée (marche).</French>
-    <Portuguese>Velocidade de movimento de todos os grupos CQB quando não há inimigos à vista, tanto os que saem em patrulha como os que ficam no seu edifício. Predefinição: Limitada (a andar).</Portuguese>
+    <Portuguese>Velocidade de movimento de todos os grupos CQB quando não há inimigos à vista, tanto os que saem em patrulha como os que ficam no seu edifício. Padrão: Limitada (andando).</Portuguese>
     <Russian>Скорость передвижения всех групп CQB, когда враг не виден: и тех, что уходят в патруль, и тех, что остаются в своём здании. По умолчанию: «Ограниченная» (шагом).</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
@@ -414,12 +416,12 @@
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CQB_PATROLSEARCHCHANCE_COMMENT">
     <English>Percentage chance units will search nearby houses at a patrol waypoint. Type a percentage, 0 to 100 (1 is 1%); a decimal such as 0.05, as older missions stored it, is read as a fraction.</English>
-    <Chinesesimp>单位在巡逻航路点搜索附近房屋的几率</Chinesesimp>
-    <Chinese>單位於巡邏路徑點時搜索附近建築的機率百分比。</Chinese>
-    <Spanish>Porcentaje de probabilidad de que las unidades registren las casas cercanas en un waypoint de patrulla.</Spanish>
-    <French>Pourcentage de chance que les unités fouillent les maisons proches à un point de cheminement de patrouille.</French>
-    <Portuguese>Probabilidade percentual de as unidades vasculharem casas próximas num waypoint de patrulha.</Portuguese>
-    <Russian>Процентная вероятность того, что юниты будут обыскивать ближайшие дома в точке патрульного маршрута.</Russian>
+    <Chinesesimp>单位在巡逻路径点搜查附近房屋的几率百分比。输入百分比，0 到 100（1 即 1%）；像旧任务那样存储的小数（如 0.05）会按分数读取。</Chinesesimp>
+    <Chinese>單位在巡邏路徑點搜索附近房屋的百分比機率。輸入百分比 0 到 100（1 代表 1%）；舊任務儲存的小數（如 0.05）會視為分數。</Chinese>
+    <Spanish>Porcentaje de probabilidad de que las unidades registren las casas cercanas en un punto de ruta de la patrulla. Escribe un porcentaje, de 0 a 100 (1 es 1 %); un decimal como 0.05, tal como lo guardaban las misiones antiguas, se lee como una fracción.</Spanish>
+    <French>Pourcentage de chance que les unités fouillent les maisons proches à un point de passage de patrouille. Saisissez un pourcentage, de 0 à 100 (1 vaut 1%); un nombre décimal comme 0.05, tel que l'enregistraient les anciennes missions, est lu comme une fraction.</French>
+    <Portuguese>Chance percentual de as unidades vasculharem casas próximas em um waypoint de patrulha. Digite uma porcentagem, de 0 a 100 (1 é 1%); um decimal como 0.05, como missões antigas o salvavam, é lido como fração.</Portuguese>
+    <Russian>Вероятность в процентах, что юниты будут обыскивать ближайшие дома в точке патруля. Введите процент от 0 до 100 (1 это 1%); дробное число вроде 0.05, как его хранили старые миссии, читается как доля.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CQB_MINWAITTIME">
@@ -544,7 +546,7 @@
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CQB_SPAWNDISTANCESTATIC">
     <English>Spawn Static Weapon (m):</English>
-    <Chinese>靜態武器生成距離（公尺）：</Chinese>
+    <Chinese>固定武器生成距離（公尺）：</Chinese>
     <Chinesesimp>静态武器生成距离（米）：</Chinesesimp>
     <Spanish>Generación de armas estáticas (m):</Spanish>
     <French>Apparition armes statiques (m):</French>
@@ -554,7 +556,7 @@
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CQB_SPAWNDISTANCESTATIC_COMMENT">
     <English>Distance in metres around a player on foot or in a ground vehicle at which CQB buildings that got static weapons on an earlier spawn respawn their units. Spawn Ground is used instead if it's larger. A building's first spawn always uses Spawn Ground, and static weapons are only placed when Static weapons is above None. They despawn once the player is about 20% further away.</English>
-    <Chinese>玩家步行或乘坐地面載具時，先前生成時已獲得靜態武器的 CQB 建築在此距離（公尺）內重新生成其單位。若地面單位生成距離更大，則改用該距離。建築首次生成一律使用地面單位生成距離，且只有在「靜態武器」設為高於 None 時才會放置靜態武器。玩家再遠離約 20% 後單位解除生成。</Chinese>
+    <Chinese>玩家步行或乘坐地面載具時，先前生成時已獲得固定武器的 CQB 建築在此距離（公尺）內重新生成其單位。若地面單位生成距離更大，則改用該距離。建築首次生成一律使用地面單位生成距離，且只有在「固定武器」設為高於 None 時才會放置固定武器。玩家再遠離約 20% 後單位解除生成。</Chinese>
     <Chinesesimp>玩家步行或乘坐地面载具时，先前生成时已获得静态武器的 CQB 建筑在此距离（米）内重新生成其单位。若地面单位生成距离更大，则改用该距离。建筑首次生成一律使用地面单位生成距离，且只有在"静态武器"设为高于 None 时才会放置静态武器。玩家再远离约 20% 后单位解除生成。</Chinesesimp>
     <Spanish>Distancia en metros alrededor de un jugador a pie o en un vehículo terrestre a la que los edificios CQB que obtuvieron armas estáticas en una generación anterior vuelven a generar sus unidades. Si Generación terrestre es mayor, se usa esa distancia. La primera generación de un edificio siempre usa Generación terrestre, y solo se colocan armas estáticas si Armas estáticas está por encima de None. Desaparecen cuando el jugador se aleja aproximadamente un 20% más.</Spanish>
     <French>Distance en mètres autour d'un joueur à pied ou dans un véhicule terrestre à laquelle les bâtiments CQB ayant reçu des armes statiques lors d'une apparition précédente font réapparaître leurs unités. Si Apparition au sol est plus grande, c'est elle qui est utilisée. La première apparition d'un bâtiment utilise toujours Apparition au sol, et les armes statiques ne sont placées que si Armes statiques est au-dessus de None. Elles disparaissent lorsque le joueur s'éloigne d'environ 20% de plus.</French>
@@ -605,7 +607,7 @@
 <Key ID="STR_ALIVE_CQB_DEBUG_ENABLE">
     <English>Activate CQB Debug</English>
     <Chinesesimp>激活CQB调试</Chinesesimp>
-    <Chinese>啟用 CQB 調試</Chinese>
+    <Chinese>啟用 CQB 除錯</Chinese>
     <Spanish>Activar depuración CQB</Spanish>
     <French>Activer le débogage CQB</French>
     <Portuguese>Ativar depuração CQB</Portuguese>
@@ -615,7 +617,7 @@
 <Key ID="STR_ALIVE_CQB_DEBUG_ENABLE_COMMENT">
     <English>Activates CQB Debug</English>
     <Chinesesimp>激活CQB调试</Chinesesimp>
-    <Chinese>啟用 CQB 調試</Chinese>
+    <Chinese>啟用 CQB 除錯</Chinese>
     <Spanish>Activa la depuración CQB</Spanish>
     <French>Active le débogage CQB</French>
     <Portuguese>Ativa a depuração CQB</Portuguese>
@@ -625,7 +627,7 @@
 <Key ID="STR_ALIVE_CQB_DEBUG_DISABLE">
     <English>Deactivate CQB Debug</English>
     <Chinesesimp>停用CQB调试</Chinesesimp>
-    <Chinese>停用 CQB 調試</Chinese>
+    <Chinese>停用 CQB 除錯</Chinese>
     <Spanish>Desactivar depuración CQB</Spanish>
     <French>Désactiver le débogage CQB</French>
     <Portuguese>Desativar depuração CQB</Portuguese>
@@ -635,7 +637,7 @@
 <Key ID="STR_ALIVE_CQB_DEBUG_DISABLE_COMMENT">
     <English>Deactivates CQB Debug</English>
     <Chinesesimp>停用CQB调试</Chinesesimp>
-    <Chinese>停用 CQB 調試</Chinese>
+    <Chinese>停用 CQB 除錯</Chinese>
     <Spanish>Desactiva la depuración CQB</Spanish>
     <French>Désactive le débogage CQB</French>
     <Portuguese>Desativa a depuração CQB</Portuguese>
@@ -645,7 +647,7 @@
 <Key ID="STR_ALIVE_CQB_STATICWEAPONS">
     <English>Static weapons:</English>
     <Chinesesimp>静态武器:</Chinesesimp>
-    <Chinese>靜態武器：</Chinese>
+    <Chinese>固定武器：</Chinese>
     <Spanish>Armas estáticas:</Spanish>
     <French>Armes statiques:</French>
     <Portuguese>Armas estáticas:</Portuguese>
@@ -655,7 +657,7 @@
 <Key ID="STR_ALIVE_CQB_STATICWEAPONS_COMMENT">
     <English>Density of static weapon emplacements in CQB areas, such as mortars and machine guns</English>
     <Chinesesimp>CQB区域的静态武器安放密度,如迫击炮和机枪</Chinesesimp>
-    <Chinese>CQB 區域中靜態武器陣地的密度,例如迫擊砲與機槍</Chinese>
+    <Chinese>CQB 區域中固定武器陣地的密度,例如迫擊砲與機槍</Chinese>
     <Spanish>Densidad de emplazamientos de armas estáticas en áreas CQB, como morteros y ametralladoras</Spanish>
     <French>Densité des emplacements d'armes statiques dans les zones CQB, comme les mortiers et les mitrailleuses</French>
     <Portuguese>Densidade de emplazamentos de armas estáticas em áreas CQB, como morteiros e metralhadoras</Portuguese>
@@ -664,8 +666,8 @@
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CQB_STATICWEAPONS_CLASSNAMES">
     <English>Static weapon Classnames:</English>
-    <Chinesesimp>静态武器类别名称:</Chinesesimp>
-    <Chinese>靜態武器類別名稱：</Chinese>
+    <Chinesesimp>静态武器类名:</Chinesesimp>
+    <Chinese>固定武器類別名稱：</Chinese>
     <Spanish>Classnames de armas estáticas:</Spanish>
     <French>Classnames d'armes statiques:</French>
     <Portuguese>Classnames de armas estáticas:</Portuguese>
@@ -694,7 +696,7 @@
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CQB_UNIT_BLACKLIST_COMMENT">
     <English>Stops this CQB module from spawning these soldier types. Enter individual unit classnames (not group classnames), spelled exactly with matching capitals, separated by commas, no spaces, no quotes, e.g. O_G_Soldier_AR_F,O_G_Soldier_LAT_F.</English>
-    <Chinesesimp>阻止此 CQB 模块生成这些士兵类型。输入单个单位的类别名称（不是小组类别名称），拼写和大小写须完全一致，以逗号分隔，无空格、无引号，例如 O_G_Soldier_AR_F,O_G_Soldier_LAT_F。</Chinesesimp>
+    <Chinesesimp>阻止此 CQB 模块生成这些士兵类型。输入单个单位的类名（不是小组类名），拼写和大小写须完全一致，以逗号分隔，无空格、无引号，例如 O_G_Soldier_AR_F,O_G_Soldier_LAT_F。</Chinesesimp>
     <Chinese>阻止此 CQB 模組生成這些士兵類型。輸入單個單位的類別名稱（不是小組類別名稱），拼寫和大小寫須完全一致，以逗號分隔，無空格、無引號，例如 O_G_Soldier_AR_F,O_G_Soldier_LAT_F。</Chinese>
     <Spanish>Impide que este módulo CQB genere estos tipos de soldado. Introduce classnames de unidades individuales (no de grupos), escritos exactamente igual, con las mismas mayúsculas, separados por comas, sin espacios, sin comillas, p. ej. O_G_Soldier_AR_F,O_G_Soldier_LAT_F.</Spanish>
     <French>Empêche ce module CQB de faire apparaître ces types de soldats. Entrez des classnames d'unités individuelles (pas de groupes), écrits exactement, avec les mêmes majuscules, séparés par des virgules, sans espaces, sans guillemets, ex. O_G_Soldier_AR_F,O_G_Soldier_LAT_F.</French>
@@ -710,7 +712,7 @@
     <Spanish>Al generar unidad (SQF):</Spanish>
     <French>À l'apparition d'une unité (SQF):</French>
     <Portuguese>Ao gerar unidade (SQF):</Portuguese>
-    <Russian>При появлении юнита (SQF):</Russian>
+    <Russian>При создании юнита (SQF):</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CQB_ON_EACH_SPAWN_COMMENT">
@@ -741,16 +743,17 @@
     <Chinesesimp>野战工事：</Chinesesimp>
     <Chinese>野戰工事：</Chinese>
     <Spanish>Fortificaciones de campaña:</Spanish>
-    <French>Fortifications de campagne :</French>
+    <French>Fortifications de campagne:</French>
     <Portuguese>Fortificações de campanha:</Portuguese>
     <Russian>Полевые укрепления:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CQB_FIELDWORKS_COMMENT">
     <English>Trenches, bunkers and other fieldworks the terrain's index lists (an ALiVE 3 index, v3.1 or later). As houses: CQB uses them like any other building, as before. Leave out: CQB never spawns in them. Strategic: they count as strategic buildings.</English>
     <Chinesesimp>地形索引中列出的战壕、地堡等野战工事（ALiVE 3 索引，v3.1 或更高）。作为房屋：CQB 像对待其他建筑一样使用它们，保持原样。排除：CQB 不在其中生成。战略：它们算作战略建筑。</Chinesesimp>
     <Chinese>地形索引中列出的戰壕、碉堡等野戰工事（ALiVE 3 索引，v3.1 或更高）。作為房屋：CQB 像對待其他建築一樣使用它們，保持原樣。排除：CQB 不在其中生成。戰略：它們算作戰略建築。</Chinese>
     <Spanish>Trincheras, búnkeres y otras fortificaciones que lista el índice del terreno (índice de ALiVE 3, v3.1 o posterior). Como casas: CQB las usa como cualquier edificio, como antes. Excluir: CQB nunca aparece en ellas. Estratégicas: cuentan como edificios estratégicos.</Spanish>
-    <French>Tranchées, bunkers et autres fortifications listés par l'index du terrain (index ALiVE 3, v3.1 ou plus). Comme des maisons : le CQB les utilise comme tout bâtiment, comme avant. Exclure : le CQB n'y apparaît jamais. Stratégiques : elles comptent comme bâtiments stratégiques.</French>
+    <French>Tranchées, bunkers et autres fortifications listés par l'index du terrain (index ALiVE 3, v3.1 ou plus). Comme des maisons: le CQB les utilise comme tout bâtiment, comme avant. Exclure: le CQB n'y apparaît jamais. Stratégiques: elles comptent comme bâtiments stratégiques.</French>
     <Portuguese>Trincheiras, bunkers e outras fortificações listadas no índice do terreno (índice ALiVE 3, v3.1 ou posterior). Como casas: o CQB as usa como qualquer edifício, como antes. Excluir: o CQB nunca surge nelas. Estratégicas: contam como edifícios estratégicos.</Portuguese>
     <Russian>Окопы, бункеры и другие полевые укрепления из индекса местности (индекс ALiVE 3, v3.1 или новее). Как дома: CQB использует их как любые здания, как раньше. Исключить: CQB никогда не появляется в них. Стратегические: они считаются стратегическими зданиями.</Russian>
 </Key>

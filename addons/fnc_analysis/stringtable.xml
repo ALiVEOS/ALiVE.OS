@@ -5,16 +5,44 @@
 <Key ID="STR_ALIVE_INDEX_TERRAIN_MENU">
     <English>ALiVE</English>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_INDEX_TERRAIN">
     <English>Index this terrain</English>
+    <Chinesesimp>索引此地图</Chinesesimp>
+    <Chinese>為此地形建立索引</Chinese>
+    <Spanish>Indexar este terreno</Spanish>
+    <French>Indexer ce terrain</French>
+    <Portuguese>Indexar este terreno</Portuguese>
+    <Russian>Индексировать эту местность</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_INDEX_TERRAIN_REINDEX">
     <English>Re-index this terrain</English>
+    <Chinesesimp>重新索引此地图</Chinesesimp>
+    <Chinese>重新為此地形建立索引</Chinese>
+    <Spanish>Reindexar este terreno</Spanish>
+    <French>Réindexer ce terrain</French>
+    <Portuguese>Reindexar este terreno</Portuguese>
+    <Russian>Переиндексировать эту местность</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_INDEX_TERRAIN_WORKSHOP_ONLY">
     <English>Index this terrain (Workshop terrains only)</English>
+    <Chinesesimp>索引此地图（仅限创意工坊地图）</Chinesesimp>
+    <Chinese>為此地形建立索引（僅限 Workshop 地形）</Chinese>
+    <Spanish>Indexar este terreno (solo terrenos de Workshop)</Spanish>
+    <French>Indexer ce terrain (terrains du Workshop uniquement)</French>
+    <Portuguese>Indexar este terreno (só da Oficina)</Portuguese>
+    <Russian>Индексировать эту местность (только карты из Workshop)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_INDEX_TERRAIN_DONE">
     <English>Index this terrain (already indexed, v%1)</English>
+    <Chinesesimp>索引此地图（已索引，v%1）</Chinesesimp>
+    <Chinese>為此地形建立索引（已建立索引，v%1）</Chinese>
+    <Spanish>Indexar este terreno (ya indexado, v%1)</Spanish>
+    <French>Indexer ce terrain (déjà indexé, v%1)</French>
+    <Portuguese>Indexar este terreno (já indexado, v%1)</Portuguese>
+    <Russian>Индексировать эту местность (уже проиндексирована, v%1)</Russian>
 </Key>
 </Container></Package></Project>

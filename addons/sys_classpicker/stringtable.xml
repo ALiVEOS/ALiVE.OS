@@ -12,165 +12,522 @@
     <Portuguese>Seletor de classes</Portuguese>
     <Russian>Выбор классов</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CLASSPICKER_COMMENT">
     <English>Collect building, vehicle and unit classnames by looking at them. Sync it to the placement modules it is picking for. Editor preview only.</English>
+    <Chinesesimp>看向建筑、载具和单位即可收集其类名。把它同步到需要为之选取的放置模块。仅限编辑器预览。</Chinesesimp>
+    <Chinese>看著建築物、載具和單位即可收集它們的類別名稱。把它同步到要代為挑選的部署模組。僅限編輯器預覽。</Chinese>
+    <Spanish>Recoge nombres de clase de edificios, vehículos y unidades mirándolos. Sincronízalo con los módulos de colocación para los que recoge. Solo en la vista previa del editor.</Spanish>
+    <French>Collectez les noms de classe de bâtiments, véhicules et unités en les regardant. Synchronisez-le avec les modules de placement pour lesquels il collecte. Aperçu dans l'éditeur uniquement.</French>
+    <Portuguese>Colete nomes de classe de edifícios, veículos e unidades olhando para eles. Sincronize-o com os módulos de posicionamento para os quais está coletando. Somente na prévia do editor.</Portuguese>
+    <Russian>Собирайте имена классов зданий, техники и юнитов, глядя на них. Синхронизируйте с модулями размещения, для которых идёт выбор. Только в предпросмотре редактора.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CLASSPICKER_DESC">
     <English>SYNC THIS MODULE TO THE PLACEMENT MODULES IT IS PICKING FOR. The sync lines are what tell it which modules to fill in, and what it offers you in game follows them: sync it to military placement and it offers to fill military garrisons, and leaves civilian ones out. Sync it to as many as you like. Without any sync it still works, but nothing can be written back on its own, and the list has to be applied by hand to a module you select.
 
 LEAVE IT IN THE MISSION WHEN YOU ARE DONE. It works only when previewing from the editor, and hosted and dedicated sessions ignore it entirely, so a released mission is unaffected and players are never given the picker keys. Keeping it placed means its settings and its sync lines are still there the next time you want to change what gets garrisoned, instead of having to wire it all up again.
 
 Collect classnames for settings that ask for them, by looking at things instead of typing them. Every object of the chosen kind near you is labelled with its class. Home collects the one under the crosshair. On a building, End also collects the numbered position under the crosshair, so a garrison list can be built by looking at the windows you want filled. Come back to the editor and what you picked goes into the modules this one is synced to.</English>
+    <Chinesesimp>请把本模块同步到需要为之选取的放置模块。同步线告诉它要填写哪些模块，游戏中提供的选项也随之而定：同步到军事部署，它就提供填写军事驻防，而不包括平民部分。想同步多少个都可以。不同步也能用，但无法自动写回任何内容，清单需要手动应用到你选中的模块。&#10;&#10;用完后请把它留在任务中。它只在从编辑器预览时工作，主机和专用服务器会话会完全忽略它，因此发布的任务不受影响，玩家也永远不会获得选取按键。保留它意味着下次想更改驻防内容时，设置和同步线都还在，不必重新接线。&#10;&#10;为需要类名的设置收集类名：看东西即可，不必手动输入。附近所选类型的每个物体都会标出类名。按 Home 收集准星下的那个。对建筑按 End 还会收集准星下带编号的位置，这样只要看着想安排人员的窗口就能建立驻防清单。回到编辑器后，你选取的内容会进入本模块同步到的模块。</Chinesesimp>
+    <Chinese>請把本模組同步到它要代為挑選的部署模組。同步線告訴它要填寫哪些模組，遊戲中提供的選項也隨之決定：同步到軍事部署，它就提供填寫軍事駐防，不包含平民的。想同步幾個都可以。不同步也能運作，但無法自行寫回任何東西，清單必須手動套用到你選取的模組。&#10;&#10;完成後請把它留在任務中。它只在從編輯器預覽時作用，主機和專用伺服器的連線會完全忽略它，因此發布的任務不受影響，玩家也不會拿到挑選按鍵。保留它，下次想改駐防內容時設定和同步線都還在，不必重新接線。&#10;&#10;用看的方式收集需要類別名稱的設定，不必手打。你附近所選種類的每個物件都會標上類別。按 Home 收集準心指到的那個。在建築物上，按 End 也會收集準心下的編號位置，只要看著你要有人的窗戶，就能建立駐防清單。回到編輯器，你挑的內容就會寫入本模組同步的模組。</Chinese>
+    <Spanish>SINCRONIZA ESTE MÓDULO CON LOS MÓDULOS DE COLOCACIÓN PARA LOS QUE RECOGE. Las líneas de sincronización le dicen qué módulos rellenar, y lo que te ofrece en la partida depende de ellas: sincronízalo con la colocación militar y ofrecerá rellenar guarniciones militares, dejando fuera las civiles. Sincronízalo con todos los que quieras. Sin ninguna sincronización sigue funcionando, pero no puede escribir nada por sí solo y hay que aplicar la lista a mano a un módulo que selecciones.&#10;&#10;DÉJALO EN LA MISIÓN CUANDO TERMINES. Solo funciona en la vista previa desde el editor, y las sesiones alojadas y dedicadas lo ignoran por completo, así que una misión publicada no se ve afectada y los jugadores nunca reciben las teclas del selector. Si lo dejas colocado, sus ajustes y líneas de sincronización seguirán ahí la próxima vez que quieras cambiar lo que se guarnece, sin tener que volver a conectarlo todo.&#10;&#10;Recoge nombres de clase para los ajustes que los piden, mirando las cosas en vez de escribirlos. Cada objeto cercano del tipo elegido lleva una etiqueta con su clase. Home recoge el que está bajo la cruz. En un edificio, End recoge además la posición numerada bajo la cruz, así que puedes hacer una lista de guarnición mirando las ventanas que quieres ocupar. Vuelve al editor y lo que hayas elegido pasa a los módulos con los que esté sincronizado.</Spanish>
+    <French>SYNCHRONISEZ CE MODULE AVEC LES MODULES DE PLACEMENT POUR LESQUELS IL COLLECTE. Ce sont les liens de synchronisation qui lui indiquent quels modules remplir, et ce qu'il vous propose en jeu en dépend: synchronisez-le avec le Déploiement militaire et il propose de remplir les garnisons militaires, en laissant de côté les civiles. Synchronisez-le avec autant de modules que vous voulez. Sans synchronisation il fonctionne toujours, mais rien ne peut être réécrit automatiquement, et la liste doit être appliquée à la main à un module que vous sélectionnez.&#10;&#10;LAISSEZ-LE DANS LA MISSION UNE FOIS TERMINÉ. Il ne fonctionne qu'en aperçu depuis l'éditeur, et les sessions hébergées et dédiées l'ignorent complètement: une mission publiée n'est donc pas affectée et les joueurs n'ont jamais les touches du collecteur. Le garder placé conserve ses réglages et ses liens pour la prochaine fois que vous voudrez changer ce qui est mis en garnison, au lieu de devoir tout recâbler.&#10;&#10;Collectez les noms de classe pour les réglages qui les demandent, en regardant les choses au lieu de les taper. Chaque objet du type choisi près de vous est étiqueté avec sa classe. Origine (Home) collecte celui sous le réticule. Sur un bâtiment, Fin (End) collecte aussi la position numérotée sous le réticule, pour établir une liste de garnison en regardant les fenêtres à remplir. Revenez à l'éditeur et ce que vous avez choisi va dans les modules avec lesquels celui-ci est synchronisé.</French>
+    <Portuguese>SINCRONIZE ESTE MÓDULO COM OS MÓDULOS DE POSICIONAMENTO PARA OS QUAIS ESTÁ COLETANDO. As linhas de sincronização dizem a ele quais módulos preencher, e o que ele oferece no jogo segue essas linhas: sincronize-o com o posicionamento militar e ele se oferece para preencher guarnições militares, deixando as civis de fora. Sincronize-o com quantos quiser. Sem nenhuma sincronização ele ainda funciona, mas nada pode ser gravado de volta sozinho, e a lista precisa ser aplicada à mão a um módulo que você selecionar.&#10;&#10;DEIXE-O NA MISSÃO QUANDO TERMINAR. Ele só funciona na prévia a partir do editor, e sessões hospedadas e dedicadas o ignoram totalmente, então uma missão publicada não é afetada e os jogadores nunca recebem as teclas de coleta. Mantê-lo colocado faz com que as configurações e as linhas de sincronização continuem lá na próxima vez que você quiser mudar o que é guarnecido, em vez de ter que ligar tudo de novo.&#10;&#10;Colete nomes de classe para as configurações que os pedem olhando para as coisas, em vez de digitar. Todo objeto do tipo escolhido perto de você recebe um rótulo com a classe. Home coleta o que está sob a mira. Num edifício, End também coleta a posição numerada sob a mira, para montar uma lista de guarnição olhando para as janelas que você quer preenchidas. Volte ao editor e o que você escolheu vai para os módulos com os quais este está sincronizado.</Portuguese>
+    <Russian>СИНХРОНИЗИРУЙТЕ ЭТОТ МОДУЛЬ С МОДУЛЯМИ РАЗМЕЩЕНИЯ, ДЛЯ КОТОРЫХ ИДЁТ ВЫБОР. Линии синхронизации указывают, какие модули заполнять, и то, что предлагается в игре, зависит от них: синхронизируйте с военным размещением, и будут предлагаться военные гарнизоны, а гражданские - нет. Синхронизируйте со сколькими угодно. Без синхронизации модуль тоже работает, но сам ничего не запишет, и список придётся вручную применить к выбранному модулю.&#10;&#10;ОСТАВЬТЕ ЕГО В МИССИИ, КОГДА ЗАКОНЧИТЕ. Он работает только в предпросмотре из редактора, а в сессиях хоста и выделенного сервера полностью игнорируется, поэтому на выпущенную миссию не влияет, и игроки не получают клавиши выбора. Если оставить его, настройки и линии синхронизации будут на месте, когда вы снова захотите изменить гарнизоны, и не придётся всё настраивать заново.&#10;&#10;Собирайте имена классов для настроек, которые их требуют, глядя на объекты вместо набора вручную. Каждый объект выбранного вида рядом подписан своим классом. Home добавляет тот, что под прицелом. На здании End также добавляет нумерованную позицию под прицелом, так что список гарнизона можно составить, глядя на нужные окна. Вернитесь в редактор, и выбранное попадёт в модули, с которыми синхронизирован этот.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CLASSPICKER_KINDS">
     <English>Collect:</English>
+    <Chinesesimp>收集:</Chinesesimp>
+    <Chinese>收集：</Chinese>
+    <Spanish>Recoger:</Spanish>
+    <French>Collecter:</French>
+    <Portuguese>Coletar:</Portuguese>
+    <Russian>Собирать:</Russian>
 </Key>
 <Key ID="STR_ALIVE_CLASSPICKER_KINDS_COMMENT">
     <English>What to label and collect. Buildings for garrison positions and strategic house lists, Vehicles and Units for the blacklists. Aiming at a soldier also picks up the group he was spawned from.</English>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CLASSPICKER_RADIUS">
     <English>Range (m):</English>
+    <Chinesesimp>距离 (米):</Chinesesimp>
+    <Chinese>範圍（公尺）：</Chinese>
+    <Spanish>Alcance (m):</Spanish>
+    <French>Portée (m):</French>
+    <Portuguese>Alcance (m):</Portuguese>
+    <Russian>Дальность (м):</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CLASSPICKER_RADIUS_COMMENT">
     <English>How far around YOU to look, in metres. Nothing further away than this is labelled, however you are standing. Larger ranges label more at once and cost more to draw in a dense town, so 75 is a good starting point and walking to the next street is cheaper than raising it. This is not what decides what counts: when the picker is synced to placement modules with TAOR markers, only buildings, vehicles or men inside those markers are labelled, however close to you anything else is.</English>
+    <Chinesesimp>以你为中心查看多远（米）。无论你怎么站，超出此距离的东西都不会标注。范围越大，一次标注越多，在密集的城镇中绘制开销越大，所以 75 是个不错的起点，走到下一条街比调高它更划算。它并不决定什么算数：当选取器同步到带 TAOR 标记的放置模块时，只有这些标记内的建筑、载具或人员会被标注，不管其他东西离你多近。</Chinesesimp>
+    <Chinese>以你為中心往外看多少公尺。不管你怎麼站，超過這個距離的東西都不會標示。範圍越大一次標示越多，在密集城鎮中繪製成本也越高，因此 75 是不錯的起點，走到下一條街比調高它划算。這並不決定哪些算數：挑選器同步到有 TAOR 標記的部署模組時，只標示那些標記內的建築物、載具或人員，不管別的東西離你多近。</Chinese>
+    <Spanish>Hasta qué distancia de TI buscar, en metros. No se etiqueta nada más lejano, estés como estés. Los alcances grandes etiquetan más a la vez y cuestan más de dibujar en un pueblo denso, así que 75 es un buen punto de partida y andar hasta la calle siguiente es más barato que subirlo. Esto no decide qué cuenta: cuando el selector está sincronizado con módulos de colocación con marcadores TAOR, solo se etiquetan edificios, vehículos u hombres dentro de esos marcadores, por cerca que esté cualquier otra cosa.</Spanish>
+    <French>La distance autour de VOUS à examiner, en mètres. Rien de plus éloigné n'est étiqueté, quelle que soit votre posture. Une grande portée étiquette plus de choses à la fois et coûte plus cher à afficher dans une ville dense; 75 est donc un bon point de départ, et marcher jusqu'à la rue suivante coûte moins que de l'augmenter. Ce n'est pas elle qui décide de ce qui compte: quand le collecteur est synchronisé avec des modules de placement ayant des marqueurs de TAOR, seuls les bâtiments, véhicules ou hommes à l'intérieur de ces marqueurs sont étiquetés, aussi près que soit le reste.</French>
+    <Portuguese>A que distância ao redor de VOCÊ procurar, em metros. Nada além disso recebe rótulo, não importa como você esteja. Distâncias maiores rotulam mais coisas ao mesmo tempo e pesam mais para desenhar numa cidade densa, então 75 é um bom começo e andar até a rua seguinte sai mais barato que aumentar o valor. Isto não decide o que conta: quando o coletor está sincronizado com módulos de posicionamento que têm marcadores TAOR, só edifícios, veículos ou homens dentro desses marcadores são rotulados, por mais perto que o resto esteja.</Portuguese>
+    <Russian>Как далеко вокруг ВАС смотреть, в метрах. Всё дальше не подписывается, как бы вы ни стояли. Большой радиус подписывает больше сразу и дороже в плотном городе, так что 75 - хорошее начало, а пройти на соседнюю улицу дешевле, чем увеличивать его. Это не определяет, что учитывается: если модуль синхронизирован с модулями размещения с маркерами TAOR, подписываются только здания, техника и люди внутри этих маркеров, как бы близко ни было всё остальное.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CLASSPICKER_INDICES">
     <English>Show position numbers:</English>
+    <Chinesesimp>显示位置编号:</Chinesesimp>
+    <Chinese>顯示位置編號：</Chinese>
+    <Spanish>Mostrar números de posición:</Spanish>
+    <French>Montrer les numéros de position:</French>
+    <Portuguese>Mostrar números de posição:</Portuguese>
+    <Russian>Показывать номера позиций:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CLASSPICKER_INDICES_COMMENT">
     <English>Number the standing positions inside the building under the crosshair, so a position can be chosen by looking at it. Turn off when collecting classnames only.</English>
+    <Chinesesimp>给准星下建筑内的站立位置编号，以便看着它来选择位置。只收集类名时请关闭。</Chinesesimp>
+    <Chinese>為準心下建築物內的站立位置編號，讓你看著就能選位置。只收集類別名稱時請關閉。</Chinese>
+    <Spanish>Numera las posiciones de pie dentro del edificio bajo la cruz, para poder elegir una mirándola. Desactívalo si solo recoges nombres de clase.</Spanish>
+    <French>Numérote les positions debout à l'intérieur du bâtiment sous le réticule, pour choisir une position en la regardant. Désactivez si vous ne collectez que des noms de classe.</French>
+    <Portuguese>Numera as posições de pé dentro do edifício sob a mira, para que uma posição possa ser escolhida olhando para ela. Desative quando for coletar só nomes de classe.</Portuguese>
+    <Russian>Нумеровать стоячие позиции внутри здания под прицелом, чтобы позицию можно было выбрать взглядом. Отключите, если собираете только имена классов.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CLASSPICKER_AUTOSTART">
     <English>Start on preview:</English>
+    <Chinesesimp>预览时启动:</Chinesesimp>
+    <Chinese>預覽時啟動：</Chinese>
+    <Spanish>Iniciar en vista previa:</Spanish>
+    <French>Commencer en aperçu:</French>
+    <Portuguese>Começar na pré-visualização:</Portuguese>
+    <Russian>Начинать при предпросмотре:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CLASSPICKER_AUTOSTART_COMMENT">
     <English>Whether labelling begins the moment the preview starts. No by default, so nothing is drawn until you ask for it from the ALiVE menu, which keeps the labels out of the way when you are previewing for some other reason. Set to Yes to have it start on its own.</English>
+    <Chinesesimp>是否在预览开始时就开始标注。默认为否，因此在你从 ALiVE 菜单要求之前不会绘制任何东西，当你出于其他原因预览时标签不会碍事。设为是则自动开始。</Chinesesimp>
+    <Chinese>預覽開始時是否立即開始標示。預設否，在你從 ALiVE 選單要求前不繪製任何東西，因此為其他目的預覽時標籤不會礙事。設為是則自動開始。</Chinese>
+    <Spanish>Si el etiquetado empieza en cuanto arranca la vista previa. Por defecto No, así que no se dibuja nada hasta que lo pidas desde el menú de ALiVE, para que las etiquetas no estorben cuando haces una vista previa por otro motivo. Ponlo en Sí para que empiece solo.</Spanish>
+    <French>Détermine si l'étiquetage commence dès le début de l'aperçu. Non par défaut: rien n'est affiché tant que vous ne le demandez pas depuis le menu ALiVE, ce qui évite les étiquettes quand vous faites un aperçu pour une autre raison. Choisissez Oui pour qu'il démarre tout seul.</French>
+    <Portuguese>Se os rótulos aparecem assim que a prévia começa. Não por padrão, então nada é desenhado até você pedir pelo menu ALiVE, o que mantém os rótulos fora do caminho quando a prévia tem outro motivo. Defina Sim para começar sozinho.</Portuguese>
+    <Russian>Начинать ли подписывать сразу при запуске предпросмотра. По умолчанию «Нет»: ничего не рисуется, пока вы не попросите через меню ALiVE, и подписи не мешают, если вы запустили предпросмотр для другого. «Да» - начинать самостоятельно.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CLASSPICKER_ONRETURN">
     <English>On returning to the editor:</English>
+    <Chinesesimp>返回编辑器时:</Chinesesimp>
+    <Chinese>返回編輯器時：</Chinese>
+    <Spanish>Al volver al editor:</Spanish>
+    <French>Au retour dans l'éditeur:</French>
+    <Portuguese>Ao voltar para o editor:</Portuguese>
+    <Russian>При возврате в редактор:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CLASSPICKER_ONRETURN_COMMENT">
     <English>What to do with what you picked when the preview ends. Apply to synced modules writes it straight into the placement modules this picker is synced to, which is usually what you want. Remind me says what was collected and leaves it to you. Either way you can always apply it by hand from the right click menu, and Ctrl+Z takes it back.</English>
+    <Chinesesimp>预览结束时如何处理你选取的内容。“应用到同步的模块”会直接写入本选取器同步到的放置模块，这通常正是你想要的。“提醒我”只说明收集了什么，之后由你处理。无论哪种方式，你都可以随时从右键菜单手动应用，并用 Ctrl+Z 撤销。</Chinesesimp>
+    <Chinese>預覽結束時如何處理你挑選的內容。「套用到同步模組」直接寫入本挑選器同步的部署模組，通常這就是你要的。「提醒我」會告訴你收集了什麼，其餘交給你。兩種方式都可以隨時從右鍵選單手動套用，Ctrl+Z 可復原。</Chinese>
+    <Spanish>Qué hacer con lo elegido al terminar la vista previa. Aplicar a módulos sincronizados lo escribe directamente en los módulos de colocación con los que está sincronizado este selector, que suele ser lo que quieres. Recordármelo dice lo que se recogió y lo deja en tus manos. En ambos casos siempre puedes aplicarlo a mano desde el menú del clic derecho, y Ctrl+Z lo deshace.</Spanish>
+    <French>Que faire de ce que vous avez choisi à la fin de l'aperçu. Appliquer aux modules synchronisés l'écrit directement dans les modules de placement synchronisés avec ce collecteur, ce qui est en général ce que vous voulez. Me le rappeler indique ce qui a été collecté et vous laisse faire. Dans les deux cas, vous pouvez toujours l'appliquer à la main depuis le menu du clic droit, et Ctrl+Z l'annule.</French>
+    <Portuguese>O que fazer com o que você coletou quando a prévia terminar. Aplicar aos módulos sincronizados grava direto nos módulos de posicionamento com os quais este coletor está sincronizado, que costuma ser o que você quer. Lembrar-me informa o que foi coletado e deixa com você. De qualquer forma, você sempre pode aplicar à mão pelo menu do botão direito, e Ctrl+Z desfaz.</Portuguese>
+    <Russian>Что делать с выбранным после конца предпросмотра. «Применить к синхронизированным модулям» записывает всё прямо в модули размещения, синхронизированные с этим, - обычно это и нужно. «Напомнить мне» сообщает, что собрано, и оставляет остальное вам. В любом случае можно применить вручную через меню правой кнопки, а Ctrl+Z отменяет.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CLASSPICKER_LABELSIZE">
     <English>Classname size:</English>
+    <Chinesesimp>类名字号:</Chinesesimp>
+    <Chinese>類別名稱大小：</Chinese>
+    <Spanish>Tamaño del nombre de clase:</Spanish>
+    <French>Taille des noms de classe:</French>
+    <Portuguese>Tamanho da classe:</Portuguese>
+    <Russian>Размер имени класса:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CLASSPICKER_LABELSIZE_COMMENT">
     <English>Height of the classname labels. Raise it if they are hard to read against a bright sky.</English>
+    <Chinesesimp>类名标签的高度。如果在明亮天空下难以看清，请调高。</Chinesesimp>
+    <Chinese>類別名稱標籤的高度。在明亮天空下難以閱讀時調高。</Chinese>
+    <Spanish>Altura de las etiquetas de nombres de clase. Súbela si cuesta leerlas contra un cielo claro.</Spanish>
+    <French>Hauteur des étiquettes de noms de classe. Augmentez-la si elles sont difficiles à lire sur un ciel clair.</French>
+    <Portuguese>Altura dos rótulos de nome de classe. Aumente se forem difíceis de ler contra um céu claro.</Portuguese>
+    <Russian>Высота подписей с именами классов. Увеличьте, если их трудно читать на фоне яркого неба.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CLASSPICKER_INDEXSIZE">
     <English>Position number size:</English>
+    <Chinesesimp>位置编号字号:</Chinesesimp>
+    <Chinese>位置編號大小：</Chinese>
+    <Spanish>Tamaño del número de posición:</Spanish>
+    <French>Taille des numéros de position:</French>
+    <Portuguese>Tamanho do número de posição:</Portuguese>
+    <Russian>Размер номера позиции:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CLASSPICKER_INDEXSIZE_COMMENT">
     <English>Height of the position numbers. Larger than the classnames by default, since these are aimed at rather than only read.</English>
+    <Chinesesimp>位置编号的高度。默认比类名大，因为它们是用来瞄准的，而不只是阅读。</Chinesesimp>
+    <Chinese>位置編號的高度。預設比類別名稱大，因為它們是用來瞄準而不只是閱讀。</Chinese>
+    <Spanish>Altura de los números de posición. Por defecto son más grandes que los nombres de clase, porque además de leerlos hay que apuntar a ellos.</Spanish>
+    <French>Hauteur des numéros de position. Plus grande par défaut que les noms de classe, car on les vise au lieu de simplement les lire.</French>
+    <Portuguese>Altura dos números das posições. Maior que os nomes de classe por padrão, pois neles se mira, e não só se lê.</Portuguese>
+    <Russian>Высота номеров позиций. По умолчанию крупнее имён классов, так как по ним целятся, а не только читают.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CLASSPICKER_FONT">
     <English>Label font:</English>
+    <Chinesesimp>标签字体:</Chinesesimp>
+    <Chinese>標籤字型：</Chinese>
+    <Spanish>Fuente de etiquetas:</Spanish>
+    <French>Police des étiquettes:</French>
+    <Portuguese>Fonte dos rótulos:</Portuguese>
+    <Russian>Шрифт подписей:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CLASSPICKER_FONT_COMMENT">
     <English>Font the labels are drawn in. PuristaBold reads well against both sky and ground. Any font from CfgFontFamilies works.</English>
+    <Chinesesimp>绘制标签所用的字体。PuristaBold 在天空和地面背景上都清晰易读。CfgFontFamilies 中的任何字体都可用。</Chinesesimp>
+    <Chinese>標籤使用的字型。PuristaBold 在天空和地面背景上都清楚。CfgFontFamilies 中的任何字型都可以。</Chinese>
+    <Spanish>Fuente con la que se dibujan las etiquetas. PuristaBold se lee bien contra cielo y suelo. Sirve cualquier fuente de CfgFontFamilies.</Spanish>
+    <French>Police des étiquettes. PuristaBold se lit bien sur le ciel comme sur le sol. Toute police de CfgFontFamilies convient.</French>
+    <Portuguese>Fonte usada nos rótulos. PuristaBold é bem legível contra o céu e o chão. Qualquer fonte de CfgFontFamilies funciona.</Portuguese>
+    <Russian>Шрифт подписей. PuristaBold хорошо читается и на небе, и на земле. Подойдёт любой шрифт из CfgFontFamilies.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CLASSPICKER_MENU_START">
     <English>Start picking %1</English>
+    <Chinesesimp>开始拾取 %1</Chinesesimp>
+    <Chinese>開始挑選 %1</Chinese>
+    <Spanish>Empezar a elegir %1</Spanish>
+    <French>Commencer à collecter %1</French>
+    <Portuguese>Começar a coletar %1</Portuguese>
+    <Russian>Начать выбор: %1</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CLASSPICKER_MENU_START_COMMENT">
     <English>Label everything of the chosen kind nearby</English>
+    <Chinesesimp>标注附近所选类型的所有东西</Chinesesimp>
+    <Chinese>標示附近所有所選種類的物件</Chinese>
+    <Spanish>Etiquetar todo lo del tipo elegido que haya cerca</Spanish>
+    <French>Étiqueter tout ce qui est du type choisi à proximité</French>
+    <Portuguese>Rotular tudo do tipo escolhido por perto</Portuguese>
+    <Russian>Подписывать всё выбранного вида поблизости</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CLASSPICKER_MENU_STOP">
     <English>Stop picking</English>
+    <Chinesesimp>停止拾取</Chinesesimp>
+    <Chinese>停止挑選</Chinese>
+    <Spanish>Dejar de elegir</Spanish>
+    <French>Arrêter la collecte</French>
+    <Portuguese>Parar de coletar</Portuguese>
+    <Russian>Прекратить выбор</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CLASSPICKER_MENU_STOP_COMMENT">
     <English>Remove the labels. What has been collected is kept, so it can still be copied.</English>
+    <Chinesesimp>移除标签。已收集的内容保留，仍可复制。</Chinesesimp>
+    <Chinese>移除標籤。已收集的內容會保留，仍可複製。</Chinese>
+    <Spanish>Quitar las etiquetas. Lo recogido se conserva, así que aún se puede copiar.</Spanish>
+    <French>Retirer les étiquettes. Ce qui a été collecté est conservé et peut toujours être copié.</French>
+    <Portuguese>Remove os rótulos. O que foi coletado é mantido, então ainda pode ser copiado.</Portuguese>
+    <Russian>Убрать подписи. Собранное сохраняется, и его всё ещё можно скопировать.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CLASSPICKER_MENU_TAKE">
     <English>Take what I am looking at</English>
+    <Chinesesimp>收录我正在看的对象</Chinesesimp>
+    <Chinese>選取我正在看的目標</Chinese>
+    <Spanish>Tomar lo que estoy mirando</Spanish>
+    <French>Prendre ce que je regarde</French>
+    <Portuguese>Pegar o que estou olhando</Portuguese>
+    <Russian>Взять то, на что смотрю</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CLASSPICKER_MENU_DROP">
     <English>Remove what I am looking at</English>
+    <Chinesesimp>移除我正在看的对象</Chinesesimp>
+    <Chinese>移除我正在看的目標</Chinese>
+    <Spanish>Quitar lo que estoy mirando</Spanish>
+    <French>Retirer ce que je regarde</French>
+    <Portuguese>Remover o que estou olhando</Portuguese>
+    <Russian>Убрать то, на что смотрю</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CLASSPICKER_MENU_DROPPOS">
     <English>Remove position %1</English>
+    <Chinesesimp>移除位置 %1</Chinesesimp>
+    <Chinese>移除位置 %1</Chinese>
+    <Spanish>Quitar posición %1</Spanish>
+    <French>Retirer la position %1</French>
+    <Portuguese>Remover posição %1</Portuguese>
+    <Russian>Убрать позицию %1</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CLASSPICKER_MENU_TAKE_COMMENT">
     <English>Same as pressing Home. Takes what you are looking at, or gives it back if it is already held.</English>
+    <Chinesesimp>与按 Home 相同。选取你正在看的东西，如果已经选取则取消。</Chinesesimp>
+    <Chinese>和按 Home 相同。收下你看著的東西，已經收下的話則放回去。</Chinese>
+    <Spanish>Igual que pulsar Home. Toma lo que estás mirando, o lo devuelve si ya estaba tomado.</Spanish>
+    <French>Comme appuyer sur Origine (Home). Prend ce que vous regardez, ou le rend s'il est déjà pris.</French>
+    <Portuguese>O mesmo que pressionar Home. Pega o que você está olhando, ou o devolve se já estiver coletado.</Portuguese>
+    <Russian>То же, что нажать Home. Берёт то, на что вы смотрите, или возвращает, если уже взято.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CLASSPICKER_MENU_TAKEPOS">
     <English>Take the position I am looking at</English>
+    <Chinesesimp>选取我正在看的位置</Chinesesimp>
+    <Chinese>收下我看著的位置</Chinese>
+    <Spanish>Tomar la posición que estoy mirando</Spanish>
+    <French>Prendre la position que je regarde</French>
+    <Portuguese>Pegar a posição que estou olhando</Portuguese>
+    <Russian>Взять позицию, на которую я смотрю</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CLASSPICKER_MENU_TAKEPOS_COMMENT">
     <English>Same as pressing End. Takes the numbered position you are looking at, or gives it back if it is already held. The order positions are taken in is the order they get filled in.</English>
+    <Chinesesimp>与按 End 相同。选取你正在看的编号位置，如果已经选取则取消。位置的选取顺序就是填充顺序。</Chinesesimp>
+    <Chinese>和按 End 相同。收下你看著的編號位置，已經收下的話則放回去。收取順序就是填入順序。</Chinese>
+    <Spanish>Igual que pulsar End. Toma la posición numerada que estás mirando, o la devuelve si ya estaba tomada. Las posiciones se ocupan en el orden en que se toman.</Spanish>
+    <French>Comme appuyer sur Fin (End). Prend la position numérotée que vous regardez, ou la rend si elle est déjà prise. L'ordre dans lequel les positions sont prises est l'ordre dans lequel elles sont remplies.</French>
+    <Portuguese>O mesmo que pressionar End. Pega a posição numerada que você está olhando, ou a devolve se já estiver coletada. A ordem em que as posições são pegas é a ordem em que são preenchidas.</Portuguese>
+    <Russian>То же, что нажать End. Берёт нумерованную позицию, на которую вы смотрите, или возвращает, если уже взята. Порядок взятия позиций - это порядок их заполнения.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CLASSPICKER_MENU_TAKEALLPOS">
     <English>Take every position in this building</English>
+    <Chinesesimp>收录此建筑的所有位置</Chinesesimp>
+    <Chinese>選取此建築所有位置</Chinese>
+    <Spanish>Tomar todas las posiciones del edificio</Spanish>
+    <French>Prendre toutes les positions du bâtiment</French>
+    <Portuguese>Pegar toda posição deste edifício</Portuguese>
+    <Russian>Взять все позиции в этом здании</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CLASSPICKER_MENU_DROPALLPOS">
     <English>Remove every position in this building</English>
+    <Chinesesimp>移除此建筑的所有位置</Chinesesimp>
+    <Chinese>移除此建築所有位置</Chinese>
+    <Spanish>Quitar todas las posiciones del edificio</Spanish>
+    <French>Retirer toutes les positions du bâtiment</French>
+    <Portuguese>Remover toda posição deste edifício</Portuguese>
+    <Russian>Убрать все позиции в этом здании</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CLASSPICKER_MENU_TAKEALLPOS_COMMENT">
     <English>Take all the numbered positions in the building you are looking at, or give them all back if you already hold every one. Positions already taken keep the order you gave them and the rest are added after.</English>
+    <Chinesesimp>选取你正在看的建筑中所有编号位置；如果已全部选取则全部取消。已选取的位置保持你给定的顺序，其余的排在后面。</Chinesesimp>
+    <Chinese>收下你看著的建築物中所有編號位置，若已全部收下則全部放回。已收下的位置保留你給的順序，其餘排在後面。</Chinese>
+    <Spanish>Toma todas las posiciones numeradas del edificio que estás mirando, o las devuelve todas si ya las tenías todas. Las ya tomadas conservan el orden que les diste y el resto se añaden después.</Spanish>
+    <French>Prendre toutes les positions numérotées du bâtiment que vous regardez, ou les rendre toutes si vous les avez déjà toutes. Les positions déjà prises gardent l'ordre que vous leur avez donné et les autres sont ajoutées après.</French>
+    <Portuguese>Pega todas as posições numeradas do edifício que você está olhando, ou devolve todas se você já tiver todas. Posições já pegas mantêm a ordem que você deu e as demais são adicionadas depois.</Portuguese>
+    <Russian>Взять все нумерованные позиции здания, на которое вы смотрите, или вернуть все, если уже взяты все. Уже взятые сохраняют заданный порядок, остальные добавляются после.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CLASSPICKER_MENU_COPYFOR">
     <English>Copy for a setting (%1) &gt;</English>
+    <Chinesesimp>复制用于某设置（%1） &gt;</Chinesesimp>
+    <Chinese>複製供設定使用（%1）&gt;</Chinese>
+    <Spanish>Copiar para un ajuste (%1) &gt;</Spanish>
+    <French>Copier pour un réglage (%1) &gt;</French>
+    <Portuguese>Copiar para uma configuração (%1) &gt;</Portuguese>
+    <Russian>Копировать для настройки (%1) &gt;</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CLASSPICKER_MENU_COPYFOR_COMMENT">
     <English>Put what you have collected on the clipboard, in the form the setting you name wants it in</English>
+    <Chinesesimp>把收集的内容按你指定的设置所需的格式放到剪贴板</Chinesesimp>
+    <Chinese>把收集的內容以你指定的設定所需格式放到剪貼簿</Chinese>
+    <Spanish>Pone en el portapapeles lo que has recogido, en el formato que pide el ajuste que elijas</Spanish>
+    <French>Mettre ce que vous avez collecté dans le presse-papiers, sous la forme attendue par le réglage nommé</French>
+    <Portuguese>Coloca o que você coletou na área de transferência, no formato que a configuração indicada espera</Portuguese>
+    <Russian>Скопировать собранное в буфер обмена в том виде, в каком его ждёт названная настройка</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CLASSPICKER_MENU_COPYFOR_TITLE">
     <English>Copy for</English>
+    <Chinesesimp>复制用于</Chinesesimp>
+    <Chinese>複製供</Chinese>
+    <Spanish>Copiar para</Spanish>
+    <French>Copier pour</French>
+    <Portuguese>Copiar para</Portuguese>
+    <Russian>Копировать для</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CLASSPICKER_DEST_MILGARRISON">
     <English>Military Placement garrisons</English>
+    <Chinesesimp>军事部署驻防</Chinesesimp>
+    <Chinese>軍事部署駐防</Chinese>
+    <Spanish>Guarniciones de Colocación militar</Spanish>
+    <French>Garnisons Déploiement militaire</French>
+    <Portuguese>Guarnições do Posicionamento Militar</Portuguese>
+    <Russian>Гарнизоны военного размещения</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CLASSPICKER_DEST_MILGARRISON_SYNCED">
     <English>Military Placement garrisons (%1 synced)</English>
+    <Chinesesimp>军事部署驻防（%1 个已同步）</Chinesesimp>
+    <Chinese>軍事部署駐防（已同步 %1 個）</Chinese>
+    <Spanish>Guarn. de Colocación militar (%1 sinc.)</Spanish>
+    <French>Garnisons Déploiement militaire (%1 sync.)</French>
+    <Portuguese>Guarnições militares (%1 sincronizados)</Portuguese>
+    <Russian>Гарнизоны военного размещения (синхронизировано: %1)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CLASSPICKER_DEST_CIVGARRISON_SYNCED">
     <English>Civilian Placement garrisons (%1 synced)</English>
+    <Chinesesimp>平民放置驻防（%1 个已同步）</Chinesesimp>
+    <Chinese>平民放置駐防（已同步 %1 個）</Chinese>
+    <Spanish>Guarn. de Colocación de civiles (%1 sinc.)</Spanish>
+    <French>Garnisons Déploiement mil. (obj. civ.) (%1 sync.)</French>
+    <Portuguese>Guarnições civis (%1 sincronizados)</Portuguese>
+    <Russian>Гарнизоны «Расстановки гражданских» (синхронизировано: %1)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CLASSPICKER_DEST_MILGARRISON_COMMENT">
     <English>Preferred Garrison Buildings on a military placement module. Back in the editor, select the module and apply it from the right click menu.</English>
+    <Chinesesimp>军事部署模块上的“优先驻防建筑”。回到编辑器后选中该模块，从右键菜单应用。</Chinesesimp>
+    <Chinese>軍事部署模組上的優先駐防建築。回到編輯器，選取模組並從右鍵選單套用。</Chinese>
+    <Spanish>Edificios preferidos para guarnición de un módulo de colocación militar. De vuelta en el editor, selecciona el módulo y aplícalo desde el menú del clic derecho.</Spanish>
+    <French>Bâtiments de garnison préférés sur un module Déploiement militaire. De retour dans l'éditeur, sélectionnez le module et appliquez-le depuis le menu du clic droit.</French>
+    <Portuguese>Edifícios preferidos p/ guarnição num módulo de posicionamento militar. De volta ao editor, selecione o módulo e aplique pelo menu do botão direito.</Portuguese>
+    <Russian>«Предпочтительные здания гарнизона» модуля военного размещения. Вернувшись в редактор, выберите модуль и примените через меню правой кнопки.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CLASSPICKER_DEST_CIVGARRISON">
     <English>Civilian Placement garrisons</English>
+    <Chinesesimp>平民放置驻防</Chinesesimp>
+    <Chinese>平民放置駐防</Chinese>
+    <Spanish>Guarniciones de Colocación de civiles</Spanish>
+    <French>Garnisons Déploiement mil. (obj. civ.)</French>
+    <Portuguese>Guarnições do Posicionamento de Civis</Portuguese>
+    <Russian>Гарнизоны «Расстановки гражданских»</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CLASSPICKER_DEST_CIVGARRISON_COMMENT">
     <English>Preferred Garrison Buildings on a civilian placement module. Back in the editor, select the module and apply it from the right click menu.</English>
+    <Chinesesimp>平民放置模块上的“优先驻防建筑”。回到编辑器后选中该模块，从右键菜单应用。</Chinesesimp>
+    <Chinese>平民放置模組上的優先駐防建築。回到編輯器，選取模組並從右鍵選單套用。</Chinese>
+    <Spanish>Edificios preferidos para guarnición de un módulo de colocación civil. De vuelta en el editor, selecciona el módulo y aplícalo desde el menú del clic derecho.</Spanish>
+    <French>Bâtiments de garnison préférés sur un module Déploiement militaire (obj. civ.). De retour dans l'éditeur, sélectionnez le module et appliquez-le depuis le menu du clic droit.</French>
+    <Portuguese>Edifícios preferidos p/ guarnição num módulo de posicionamento civil. De volta ao editor, selecione o módulo e aplique pelo menu do botão direito.</Portuguese>
+    <Russian>«Предпочтительные здания гарнизона» модуля «Расстановка гражданских». Вернувшись в редактор, выберите модуль и примените через меню правой кнопки.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CLASSPICKER_MENU_EXCLUDE">
     <English>Keep garrisons out of this building</English>
+    <Chinesesimp>禁止驻防使用此建筑</Chinesesimp>
+    <Chinese>禁止駐防進入此建築</Chinese>
+    <Spanish>Sin guarniciones en este edificio</Spanish>
+    <French>Exclure ce bâtiment des garnisons</French>
+    <Portuguese>Sem guarnições neste edifício</Portuguese>
+    <Russian>Не пускать гарнизоны в это здание</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CLASSPICKER_MENU_UNEXCLUDE">
     <English>Let garrisons use this building again</English>
+    <Chinesesimp>允许驻防重新使用此建筑</Chinesesimp>
+    <Chinese>重新允許駐防使用此建築</Chinese>
+    <Spanish>Permitir guarniciones en este edificio</Spanish>
+    <French>Rendre ce bâtiment aux garnisons</French>
+    <Portuguese>Permitir guarnições neste edifício de novo</Portuguese>
+    <Russian>Снова разрешить это здание гарнизонам</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CLASSPICKER_MENU_EXCLUDE_COMMENT">
     <English>Adds the building you are looking at to the garrison blacklist, or takes it off again if it is already on. Same as pressing Delete. The blacklist is kept apart from the buildings you take with Home, so excluding something never disturbs the positions you picked.</English>
+    <Chinesesimp>把你正在看的建筑加入驻防黑名单，如果已在名单上则移除。与按 Delete 相同。黑名单与用 Home 选取的建筑分开保存，因此排除某个东西绝不会打乱你选取的位置。</Chinesesimp>
+    <Chinese>把你看著的建築物加入駐防黑名單，已在名單上則移除。和按 Delete 相同。黑名單和用 Home 收下的建築物分開保存，因此排除某物不會打亂你挑好的位置。</Chinese>
+    <Spanish>Añade el edificio que estás mirando a la lista negra de guarnición, o lo quita si ya está. Igual que pulsar Delete. La lista negra se guarda aparte de los edificios que tomas con Home, así que excluir algo nunca altera las posiciones que elegiste.</Spanish>
+    <French>Ajoute le bâtiment que vous regardez à la liste noire de garnison, ou le retire s'il y est déjà. Comme appuyer sur Suppr (Delete). La liste noire est séparée des bâtiments pris avec Origine, si bien qu'exclure quelque chose ne perturbe jamais les positions choisies.</French>
+    <Portuguese>Adiciona o edifício que você está olhando aos Edifícios vetados p/ guarnição, ou o retira se já estiver lá. O mesmo que pressionar Delete. A lista negra é mantida separada dos edifícios que você pega com Home, então excluir algo nunca mexe nas posições escolhidas.</Portuguese>
+    <Russian>Добавляет здание, на которое вы смотрите, в чёрный список гарнизона или убирает, если оно уже там. То же, что нажать Delete. Чёрный список хранится отдельно от зданий, взятых через Home, поэтому исключение не нарушает выбранные позиции.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CLASSPICKER_DEST_GARRISONBLACKLIST_N">
     <English>Garrison building blacklist (%1)</English>
+    <Chinesesimp>驻防建筑黑名单（%1）</Chinesesimp>
+    <Chinese>駐防建築黑名單（%1）</Chinese>
+    <Spanish>Lista negra de guarnición (%1)</Spanish>
+    <French>Liste noire bâtiments de garnison (%1)</French>
+    <Portuguese>Edifícios vetados p/ guarnição (%1)</Portuguese>
+    <Russian>Чёрный список зданий гарнизона (%1)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CLASSPICKER_DEST_GARRISONBLACKLIST">
     <English>Garrison building blacklist</English>
+    <Chinesesimp>驻防建筑黑名单</Chinesesimp>
+    <Chinese>駐防建築黑名單</Chinese>
+    <Spanish>Lista negra de edificios de guarnición</Spanish>
+    <French>Liste noire des bâtiments de garnison</French>
+    <Portuguese>Edifícios vetados p/ guarnição</Portuguese>
+    <Russian>Чёрный список зданий гарнизона</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CLASSPICKER_DEST_GARRISONBLACKLIST_COMMENT">
     <English>Buildings no garrison should ever put men in. Look at a building and press Delete to collect it, then choose this to copy the list. Delete keeps its own list, separate from the buildings collected with Home, so excluding something never disturbs the positions you picked. Applying it in the editor puts the classes into every placement module's Garrison Building Blacklist. Positions are not needed here, so any you collected are ignored.</English>
+    <Chinesesimp>任何驻军都不应安排人员进入的建筑。看着建筑按 Delete 收集它，然后选择此项复制清单。Delete 维护自己的清单，与用 Home 收集的建筑分开，因此排除某个东西绝不会打乱你选取的位置。在编辑器中应用时，这些类名会写入每个放置模块的“驻防建筑黑名单”。这里不需要位置，因此收集的位置会被忽略。</Chinesesimp>
+    <Chinese>任何駐軍都不應派人進入的建築物。看著建築物按 Delete 收集，然後選這個複製清單。Delete 有自己的清單，和用 Home 收集的建築物分開，因此排除某物不會打亂你挑好的位置。在編輯器中套用會把類別寫入每個部署模組的駐防建築黑名單。這裡不需要位置，收集到的位置會被忽略。</Chinese>
+    <Spanish>Edificios en los que ninguna guarnición debe meter hombres. Mira un edificio y pulsa Delete para recogerlo, y luego elige esto para copiar la lista. Delete lleva su propia lista, aparte de los edificios recogidos con Home, así que excluir algo nunca altera las posiciones que elegiste. Al aplicarla en el editor, las clases van a la Lista negra de edificios de guarnición de todos los módulos de colocación. Aquí no hacen falta posiciones, así que se ignoran las que hayas recogido.</Spanish>
+    <French>Bâtiments dans lesquels aucune garnison ne doit jamais placer d'hommes. Regardez un bâtiment et appuyez sur Suppr (Delete) pour le collecter, puis choisissez ceci pour copier la liste. Suppr a sa propre liste, séparée des bâtiments collectés avec Origine, si bien qu'exclure quelque chose ne perturbe jamais les positions choisies. L'appliquer dans l'éditeur place les classes dans la Liste noire des bâtiments de garnison de chaque module de placement. Les positions ne sont pas nécessaires ici, celles que vous avez collectées sont donc ignorées.</French>
+    <Portuguese>Edifícios onde nenhuma guarnição deve colocar homens. Olhe para um edifício e pressione Delete para coletá-lo, depois escolha isto para copiar a lista. Delete mantém a própria lista, separada dos edifícios coletados com Home, então excluir algo nunca mexe nas posições escolhidas. Aplicar no editor coloca as classes nos Edifícios vetados p/ guarnição de todos os módulos de posicionamento. Posições não são necessárias aqui, então as coletadas são ignoradas.</Portuguese>
+    <Russian>Здания, в которые гарнизон не должен ставить людей. Посмотрите на здание и нажмите Delete, чтобы добавить, затем выберите это, чтобы скопировать список. У Delete свой список, отдельный от зданий, собранных через Home, поэтому исключение не нарушает выбранные позиции. Применение в редакторе вносит классы в чёрный список зданий гарнизона каждого модуля размещения. Позиции тут не нужны, поэтому собранные игнорируются.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CLASSPICKER_DEST_VEHICLEBLACKLIST">
     <English>Vehicle blacklist</English>
+    <Chinesesimp>载具黑名单</Chinesesimp>
+    <Chinese>載具黑名單</Chinese>
+    <Spanish>Lista negra de vehículos</Spanish>
+    <French>Liste noire des véhicules</French>
+    <Portuguese>Veículos vetados</Portuguese>
+    <Russian>Чёрный список техники</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CLASSPICKER_DEST_VEHICLEBLACKLIST_COMMENT">
     <English>ALiVE_PLACEMENT_CUSTOM_VEHICLEBLACKLIST, pasted into the mission's init.sqf</English>
+    <Chinesesimp>ALiVE_PLACEMENT_CUSTOM_VEHICLEBLACKLIST，粘贴到任务的 init.sqf</Chinesesimp>
+    <Chinese>ALiVE_PLACEMENT_CUSTOM_VEHICLEBLACKLIST，貼到任務的 init.sqf</Chinese>
+    <Spanish>ALiVE_PLACEMENT_CUSTOM_VEHICLEBLACKLIST, pegado en el init.sqf de la misión</Spanish>
+    <French>ALiVE_PLACEMENT_CUSTOM_VEHICLEBLACKLIST, à coller dans l'init.sqf de la mission</French>
+    <Portuguese>ALiVE_PLACEMENT_CUSTOM_VEHICLEBLACKLIST, colado no init.sqf da missão</Portuguese>
+    <Russian>ALiVE_PLACEMENT_CUSTOM_VEHICLEBLACKLIST, вставьте в init.sqf миссии</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CLASSPICKER_DEST_UNITBLACKLIST">
     <English>Unit blacklist</English>
+    <Chinesesimp>单位黑名单</Chinesesimp>
+    <Chinese>單位黑名單</Chinese>
+    <Spanish>Lista negra de unidades</Spanish>
+    <French>Liste noire des unités</French>
+    <Portuguese>Unidades vetadas</Portuguese>
+    <Russian>Чёрный список юнитов</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CLASSPICKER_DEST_UNITBLACKLIST_COMMENT">
     <English>ALiVE_PLACEMENT_CUSTOM_UNITBLACKLIST, pasted into the mission's init.sqf</English>
+    <Chinesesimp>ALiVE_PLACEMENT_CUSTOM_UNITBLACKLIST，粘贴到任务的 init.sqf</Chinesesimp>
+    <Chinese>ALiVE_PLACEMENT_CUSTOM_UNITBLACKLIST，貼到任務的 init.sqf</Chinese>
+    <Spanish>ALiVE_PLACEMENT_CUSTOM_UNITBLACKLIST, pegado en el init.sqf de la misión</Spanish>
+    <French>ALiVE_PLACEMENT_CUSTOM_UNITBLACKLIST, à coller dans l'init.sqf de la mission</French>
+    <Portuguese>ALiVE_PLACEMENT_CUSTOM_UNITBLACKLIST, colado no init.sqf da missão</Portuguese>
+    <Russian>ALiVE_PLACEMENT_CUSTOM_UNITBLACKLIST, вставьте в init.sqf миссии</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CLASSPICKER_DEST_GROUPBLACKLIST">
     <English>Group blacklist</English>
+    <Chinesesimp>小组黑名单</Chinesesimp>
+    <Chinese>小組黑名單</Chinese>
+    <Spanish>Lista negra de grupos</Spanish>
+    <French>Liste noire des groupes</French>
+    <Portuguese>Grupos vetados</Portuguese>
+    <Russian>Чёрный список групп</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CLASSPICKER_DEST_GROUPBLACKLIST_COMMENT">
     <English>ALiVE_PLACEMENT_CUSTOM_GROUPBLACKLIST, pasted into the mission's init.sqf. Uses the groups picked up from soldiers.</English>
+    <Chinesesimp>ALiVE_PLACEMENT_CUSTOM_GROUPBLACKLIST，粘贴到任务的 init.sqf 中。使用从士兵身上选取的小组。</Chinesesimp>
+    <Chinese>ALiVE_PLACEMENT_CUSTOM_GROUPBLACKLIST，貼到任務的 init.sqf。使用從士兵身上記下的小組。</Chinese>
+    <Spanish>ALiVE_PLACEMENT_CUSTOM_GROUPBLACKLIST, pegado en el init.sqf de la misión. Usa los grupos recogidos de los soldados.</Spanish>
+    <French>ALiVE_PLACEMENT_CUSTOM_GROUPBLACKLIST, à coller dans l'init.sqf de la mission. Utilise les groupes relevés sur les soldats.</French>
+    <Portuguese>ALiVE_PLACEMENT_CUSTOM_GROUPBLACKLIST, para colar no init.sqf da missão. Usa os grupos capturados a partir dos soldados.</Portuguese>
+    <Russian>ALiVE_PLACEMENT_CUSTOM_GROUPBLACKLIST, вставить в init.sqf миссии. Использует группы, взятые у солдат.</Russian>
 </Key>
 <Key ID="STR_ALIVE_CLASSPICKER_MENU_COPYPAIRS">
     <English>Copy for garrison positions (%1)</English>
@@ -178,11 +535,25 @@ Collect classnames for settings that ask for them, by looking at things instead 
 <Key ID="STR_ALIVE_CLASSPICKER_MENU_COPYPAIRS_COMMENT">
     <English>Class=1,2,3;Class2=0,4 ready to paste into Preferred Garrison Buildings. Buildings with no positions taken are left out.</English>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CLASSPICKER_MENU_COPYFLAT">
     <English>Copy as a plain list</English>
+    <Chinesesimp>复制为纯列表</Chinesesimp>
+    <Chinese>複製為純清單</Chinese>
+    <Spanish>Copiar como lista simple</Spanish>
+    <French>Copier en liste simple</French>
+    <Portuguese>Copiar como lista simples</Portuguese>
+    <Russian>Копировать простым списком</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CLASSPICKER_MENU_COPYFLAT_COMMENT">
     <English>Class1,Class2 ready to paste into a text field in the editor</English>
+    <Chinesesimp>Class1,Class2，可直接粘贴到编辑器的文本栏中</Chinesesimp>
+    <Chinese>Class1,Class2，可直接貼到編輯器的文字欄位</Chinese>
+    <Spanish>Class1,Class2 listo para pegar en un campo de texto en el editor</Spanish>
+    <French>Class1,Class2 prêt à coller dans un champ de texte de l'éditeur</French>
+    <Portuguese>Class1,Class2 pronto para colar num campo de texto no editor</Portuguese>
+    <Russian>Class1,Class2 - готово для вставки в текстовое поле редактора</Russian>
 </Key>
 <Key ID="STR_ALIVE_CLASSPICKER_MENU_COPYARRAY">
     <English>Copy as an array</English>
@@ -196,11 +567,25 @@ Collect classnames for settings that ask for them, by looking at things instead 
 <Key ID="STR_ALIVE_CLASSPICKER_MENU_COPYGROUPS_COMMENT">
     <English>The group classes picked up from soldiers, ready for a group blacklist</English>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CLASSPICKER_MENU_CLEAR">
     <English>Clear everything collected</English>
+    <Chinesesimp>清除所有已收集内容</Chinesesimp>
+    <Chinese>清除所有已收集項目</Chinese>
+    <Spanish>Borrar todo lo recogido</Spanish>
+    <French>Effacer toute la collecte</French>
+    <Portuguese>Limpar tudo que foi coletado</Portuguese>
+    <Russian>Очистить всё собранное</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CLASSPICKER_MENU_CLEAR_COMMENT">
     <English>Empty the list and start again</English>
+    <Chinesesimp>清空列表并重新开始</Chinesesimp>
+    <Chinese>清空清單重新開始</Chinese>
+    <Spanish>Vaciar la lista y empezar de nuevo</Spanish>
+    <French>Vider la liste et recommencer</French>
+    <Portuguese>Esvaziar a lista e recomeçar</Portuguese>
+    <Russian>Очистить список и начать заново</Russian>
 </Key>
 </Container>
 </Package>

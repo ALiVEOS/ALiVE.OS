@@ -2,25 +2,37 @@
 <Project name="Arma3">
 <Package name="ALiVE">
 <Container name="STR_DN">
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_sitrep">
     <English>sitrep Module</English>
     <Chinesesimp>情况报告模块</Chinesesimp>
     <Spanish>Módulo SITREP</Spanish>
+    <Chinese>SITREP 模組</Chinese>
+    <French>Module sitrep</French>
+    <Portuguese>Módulo SITREP</Portuguese>
+    <Russian>Модуль sitrep</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_sitrep_COMMENT">
     <English>Send a SITREP to be stored in game and on War Room</English>
-    <Chinesesimp>发送一个情况报告存储在游戏和作战室</Chinesesimp>
+    <Chinesesimp>发送一份 SITREP，保存在游戏和 War Room 中</Chinesesimp>
     <Spanish>Envía un SITREP para almacenarlo en el juego y en la War Room</Spanish>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_sitrepPARAMS">
     <English>Template Parameters</English>
-    <Chinesesimp>模块模板</Chinesesimp>
+    <Chinesesimp>模板参数</Chinesesimp>
     <Spanish>Parámetros de la plantilla</Spanish>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_sitrep_ERROR1">
     <English>Only one module template allowed</English>
     <Chinesesimp>只允许一个模块模板</Chinesesimp>
     <Spanish>Solo se permite una plantilla de módulo</Spanish>
+    <Chinese>僅允許一個模組範本</Chinese>
+    <French>Un seul modèle de module autorisé</French>
+    <Portuguese>Só um modelo de módulo é permitido</Portuguese>
+    <Russian>Разрешён только один шаблон модуля</Russian>
 </Key>
 <Key ID="STR_ALIVE_sitrepPARAMS_COMMENT">
     <English>Over-ride default parameters for the Module Template</English>
@@ -79,111 +91,123 @@
     <Portuguese>CANCELAR</Portuguese>
     <Russian>ОТМЕНА</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SITREP_UI_SEND">
     <English>SEND SITREP</English>
-    <Chinese>發送情況報告</Chinese>
+    <Chinese>發送 SITREP</Chinese>
     <Chinesesimp>发送情况报告</Chinesesimp>
     <Spanish>ENVIAR SITREP</Spanish>
     <French>ENVOYER SITREP</French>
     <Portuguese>ENVIAR SITREP</Portuguese>
     <Russian>ОТПРАВИТЬ SITREP</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SITREP_UI_DTG">
     <English>DTG:</English>
     <Chinese>日期時間組:</Chinese>
     <Chinesesimp>日期时间组:</Chinesesimp>
     <Spanish>GDH:</Spanish>
-    <French>GDH :</French>
+    <French>GDH:</French>
     <Portuguese>GDH:</Portuguese>
     <Russian>ДВГ:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SITREP_UI_CALLSIGN">
     <English>CALLSIGN:</English>
     <Chinese>呼號:</Chinese>
     <Chinesesimp>呼号:</Chinesesimp>
     <Spanish>INDICATIVO:</Spanish>
-    <French>INDICATIF :</French>
+    <French>INDICATIF:</French>
     <Portuguese>INDICATIVO:</Portuguese>
     <Russian>ПОЗЫВНОЙ:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SITREP_UI_DATETIME">
     <English>DATE/TIME:</English>
     <Chinese>日期/時間:</Chinese>
     <Chinesesimp>日期/时间:</Chinesesimp>
     <Spanish>FECHA/HORA:</Spanish>
-    <French>DATE/HEURE :</French>
+    <French>DATE/HEURE:</French>
     <Portuguese>DATA/HORA:</Portuguese>
     <Russian>ДАТА/ВРЕМЯ:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SITREP_UI_GRID">
     <English>GRID:</English>
     <Chinese>座標:</Chinese>
     <Chinesesimp>坐标:</Chinesesimp>
     <Spanish>CUADRÍCULA:</Spanish>
-    <French>CARROYAGE :</French>
+    <French>CARROYAGE:</French>
     <Portuguese>QUADRÍCULA:</Portuguese>
     <Russian>КВАДРАТ:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SITREP_UI_EKIA">
     <English>ENEMY KIA:</English>
     <Chinese>敵軍陣亡:</Chinese>
     <Chinesesimp>敌军阵亡:</Chinesesimp>
     <Spanish>ENEMIGOS MUERTOS:</Spanish>
-    <French>ENNEMIS TUÉS :</French>
+    <French>ENNEMIS TUÉS:</French>
     <Portuguese>INIMIGOS MORTOS:</Portuguese>
     <Russian>УБИТО ПРОТИВНИКОВ:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SITREP_UI_ESTATE">
     <English>ENEMY STATE:</English>
     <Chinese>敵軍狀態:</Chinese>
     <Chinesesimp>敌军状态:</Chinesesimp>
     <Spanish>ESTADO ENEMIGO:</Spanish>
-    <French>ÉTAT ENNEMI :</French>
+    <French>ÉTAT ENNEMI:</French>
     <Portuguese>ESTADO INIMIGO:</Portuguese>
     <Russian>СОСТОЯНИЕ ПРОТИВНИКА:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SITREP_UI_CKIA">
     <English>CIVILIAN KIA:</English>
     <Chinese>平民死亡:</Chinese>
     <Chinesesimp>平民死亡:</Chinesesimp>
     <Spanish>CIVILES MUERTOS:</Spanish>
-    <French>CIVILS TUÉS :</French>
+    <French>CIVILS TUÉS:</French>
     <Portuguese>CIVIS MORTOS:</Portuguese>
     <Russian>ПОГИБЛО МИРНЫХ:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SITREP_UI_FKIA">
     <English>FRIENDLY KIA:</English>
     <Chinese>友軍陣亡:</Chinese>
     <Chinesesimp>友军阵亡:</Chinesesimp>
     <Spanish>PROPIOS MUERTOS:</Spanish>
-    <French>AMIS TUÉS :</French>
+    <French>AMIS TUÉS:</French>
     <Portuguese>ALIADOS MORTOS:</Portuguese>
     <Russian>ПОТЕРИ УБИТЫМИ:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SITREP_UI_FWIA">
     <English>FRIENDLY WIA:</English>
     <Chinese>友軍受傷:</Chinese>
     <Chinesesimp>友军受伤:</Chinesesimp>
     <Spanish>PROPIOS HERIDOS:</Spanish>
-    <French>AMIS BLESSÉS :</French>
+    <French>AMIS BLESSÉS:</French>
     <Portuguese>ALIADOS FERIDOS:</Portuguese>
     <Russian>ПОТЕРИ РАНЕНЫМИ:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SITREP_UI_FSTATE">
     <English>FRIENDLY STATE:</English>
     <Chinese>友軍狀態:</Chinese>
     <Chinesesimp>友军状态:</Chinesesimp>
     <Spanish>ESTADO PROPIO:</Spanish>
-    <French>ÉTAT AMI :</French>
+    <French>ÉTAT AMI:</French>
     <Portuguese>ESTADO ALIADO:</Portuguese>
     <Russian>СОСТОЯНИЕ СВОИХ:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SITREP_UI_REMARKS">
     <English>REMARKS / INTEL / OTHER:</English>
     <Chinese>備註 / 情報 / 其他:</Chinese>
     <Chinesesimp>备注 / 情报 / 其他:</Chinesesimp>
     <Spanish>OBSERVACIONES / INTELIGENCIA / OTROS:</Spanish>
-    <French>REMARQUES / RENSEIGNEMENT / AUTRE :</French>
+    <French>REMARQUES / RENSEIGNEMENT / AUTRE:</French>
     <Portuguese>OBSERVAÇÕES / INTELIGÊNCIA / OUTROS:</Portuguese>
     <Russian>ПРИМЕЧАНИЯ / РАЗВЕДДАННЫЕ / ПРОЧЕЕ:</Russian>
 </Key>
@@ -196,48 +220,53 @@
     <Portuguese>NÃO USE ASPAS NAS CAIXAS DE TEXTO</Portuguese>
     <Russian>НЕ ИСПОЛЬЗУЙТЕ КАВЫЧКИ В ТЕКСТОВЫХ ПОЛЯХ</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SITREP_UI_AMMO">
     <English>AMMO:</English>
     <Chinese>彈藥:</Chinese>
     <Chinesesimp>弹药:</Chinesesimp>
     <Spanish>MUNICIÓN:</Spanish>
-    <French>MUNITIONS :</French>
+    <French>MUNITIONS:</French>
     <Portuguese>MUNIÇÃO:</Portuguese>
     <Russian>БОЕПРИПАСЫ:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SITREP_UI_CASUALTIES">
     <English>CASUALTIES:</English>
     <Chinese>傷亡:</Chinese>
     <Chinesesimp>伤亡:</Chinesesimp>
     <Spanish>BAJAS:</Spanish>
-    <French>PERTES :</French>
+    <French>PERTES:</French>
     <Portuguese>BAIXAS:</Portuguese>
     <Russian>ПОТЕРИ:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SITREP_UI_VEHICLES">
     <English>VEHICLES:</English>
     <Chinese>載具:</Chinese>
     <Chinesesimp>载具:</Chinesesimp>
     <Spanish>VEHÍCULOS:</Spanish>
-    <French>VÉHICULES :</French>
+    <French>VÉHICULES:</French>
     <Portuguese>VEÍCULOS:</Portuguese>
     <Russian>ТЕХНИКА:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SITREP_UI_COMBATSPT">
     <English>COMBAT SPT:</English>
     <Chinese>戰鬥支援:</Chinese>
     <Chinesesimp>战斗支援:</Chinesesimp>
     <Spanish>APOYO DE COMBATE:</Spanish>
-    <French>APPUI FEU :</French>
+    <French>APPUI FEU:</French>
     <Portuguese>APOIO DE COMBATE:</Portuguese>
     <Russian>ОГНЕВАЯ ПОДДЕРЖКА:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SITREP_UI_EYESONLY">
     <English>EYES ONLY:</English>
     <Chinese>僅限查閱:</Chinese>
     <Chinesesimp>仅限查阅:</Chinesesimp>
     <Spanish>SOLO PARA:</Spanish>
-    <French>DIFFUSION RESTREINTE :</French>
+    <French>DIFFUSION RESTREINTE:</French>
     <Portuguese>SOMENTE PARA:</Portuguese>
     <Russian>ТОЛЬКО ДЛЯ:</Russian>
 </Key>

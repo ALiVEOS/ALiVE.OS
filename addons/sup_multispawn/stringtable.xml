@@ -12,11 +12,17 @@
     <Portuguese>Multispawn do jogador</Portuguese>
     <Russian>Мультиспавн игрока</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_multispawn_COMMENT">
     <English>ALiVE Multispawn enables some handy Respawn functionalities! Please see our WiKi for more information!</English>
     <Chinesesimp>ALiVE Multispawn支持一些方便的重生功能!请访问我们的维基获取更多信息!</Chinesesimp>
     <Spanish>¡La multirreaparición de ALiVE habilita varias funciones de reaparición muy útiles! ¡Consulta nuestra wiki para más información!</Spanish>
+    <Chinese>ALiVE Multispawn 提供一些便利的重生功能！詳情請見我們的 WiKi！</Chinese>
+    <French>ALiVE Multispawn active des fonctions de réapparition bien pratiques! Consultez notre WiKi pour plus d'informations!</French>
+    <Portuguese>O ALiVE Multispawn habilita algumas funções úteis de respawn! Veja nossa WiKi para mais informações!</Portuguese>
+    <Russian>ALiVE Multispawn даёт несколько удобных возможностей возрождения! Подробнее смотрите на нашей WiKi!</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_multispawn_USAGE">
     <English>
 Description&lt;br /&gt;
@@ -39,58 +45,62 @@ Spawn in building: ALiVE_SUP_MULTISPAWN_RESPAWNBUILDING_%FACTION%&lt;br /&gt;
 &lt;br /&gt;
 You can sync your custom vehicles of choice to the module! Keep in mind only vehicles of the same faction are used!
     </English>
-    <Chinesesimp>
-描述&lt;br /&gt;
-&lt;br /&gt;
-小队重生: BF style 重生(集体)!&lt;br /&gt;
-插入:模拟恒定的空气插入(按顺序)!&lt;br /&gt;
-车内生成: 在同步的总部车辆中生成玩家 (阵营)!&lt;br /&gt;
-在建筑中生成:在选择的建筑中生成玩家(阵营)!&lt;br /&gt;
-&lt;br /&gt;
-标记&lt;br /&gt;
-&lt;br /&gt;
-插入:&lt;br /&gt;
-ALiVE_SUP_MULTISPAWN_INSERTION_%FACTION%&lt;br /&gt;
-ALiVE_SUP_MULTISPAWN_DESTINATION_%FACTION%&lt;br /&gt;
-&lt;br /&gt;
-基于阵营: ALiVE_SUP_MULTISPAWN_RESPAWN_%FACTION%&lt;br /&gt;
-基于小组(设置小组名称): ALiVE_SUP_MULTISPAWN_RESPAWNGROUP_%GROUPID%&lt;br /&gt;
-在车辆中生成 (命名车辆): ALiVE_SUP_MULTISPAWN_RESPAWNVEHICLE_%FACTION%&lt;br /&gt;
-在建筑中生成: ALiVE_SUP_MULTISPAWN_RESPAWNBUILDING_%FACTION%&lt;br /&gt;
-&lt;br /&gt;
-你可以将你选择的自定义车辆同步到模块中!记住，只使用同一阵营的车辆!
-    </Chinesesimp>
+    <Chinesesimp>&#10;描述&lt;br /&gt;&#10;&lt;br /&gt;&#10;小队重生: BF style 重生(集体)!&lt;br /&gt;&#10;插入:模拟持续的空中投送(按派系)!&lt;br /&gt;&#10;车内生成: 在同步的总部车辆中生成玩家 (按派系)!&lt;br /&gt;&#10;在建筑中生成:在选择的建筑中生成玩家(按派系)!&lt;br /&gt;&#10;&lt;br /&gt;&#10;标记&lt;br /&gt;&#10;&lt;br /&gt;&#10;插入:&lt;br /&gt;&#10;ALiVE_SUP_MULTISPAWN_INSERTION_%FACTION%&lt;br /&gt;&#10;ALiVE_SUP_MULTISPAWN_DESTINATION_%FACTION%&lt;br /&gt;&#10;&lt;br /&gt;&#10;基于派系: ALiVE_SUP_MULTISPAWN_RESPAWN_%FACTION%&lt;br /&gt;&#10;基于小组(设置小组名称): ALiVE_SUP_MULTISPAWN_RESPAWNGROUP_%GROUPID%&lt;br /&gt;&#10;在车辆中生成 (命名车辆): ALiVE_SUP_MULTISPAWN_RESPAWNVEHICLE_%FACTION%&lt;br /&gt;&#10;在建筑中生成: ALiVE_SUP_MULTISPAWN_RESPAWNBUILDING_%FACTION%&lt;br /&gt;&#10;&lt;br /&gt;&#10;你可以将你选择的自定义车辆同步到模块中!记住，只使用同一派系的车辆!&#10;    </Chinesesimp>
     <Spanish>| Descripción&lt;br /&gt; | &lt;br /&gt; | Reaparecer en la escuadra: reaparición estilo BF (por grupo).&lt;br /&gt; | Inserción: simula una inserción aérea constante (por facción).&lt;br /&gt; | Reaparecer en vehículo: hace aparecer a los jugadores en el vehículo de HQ sincronizado (por facción).&lt;br /&gt; | Reaparecer en edificio: hace aparecer a los jugadores en un edificio a elegir (por facción).&lt;br /&gt; | &lt;br /&gt; | Nombres de marcador&lt;br /&gt; | &lt;br /&gt; | Inserción:&lt;br /&gt; | ALiVE_SUP_MULTISPAWN_INSERTION_%FACTION%&lt;br /&gt; | ALiVE_SUP_MULTISPAWN_DESTINATION_%FACTION%&lt;br /&gt; | &lt;br /&gt; | Por facción: ALiVE_SUP_MULTISPAWN_RESPAWN_%FACTION%&lt;br /&gt; | Por grupo (setGroupID): ALiVE_SUP_MULTISPAWN_RESPAWNGROUP_%GROUPID%&lt;br /&gt; | Reaparecer en vehículo (nombre del vehículo): ALiVE_SUP_MULTISPAWN_RESPAWNVEHICLE_%FACTION%&lt;br /&gt; | Reaparecer en edificio: ALiVE_SUP_MULTISPAWN_RESPAWNBUILDING_%FACTION%&lt;br /&gt; | &lt;br /&gt; | ¡Puedes sincronizar con el módulo los vehículos personalizados que quieras! ¡Ten en cuenta que solo se usan vehículos de la misma facción! |</Spanish>
+    <Chinese>&#10;說明&lt;br /&gt;&#10;&lt;br /&gt;&#10;在小隊旁重生：BF 風格重生（依小組）！&lt;br /&gt;&#10;投入：模擬持續的空中投入（依派系）！&lt;br /&gt;&#10;在載具中重生：讓玩家在同步的指揮部載具中重生（依派系）！&lt;br /&gt;&#10;在建築物中重生：讓玩家在指定建築物中重生（依派系）！&lt;br /&gt;&#10;&lt;br /&gt;&#10;標記名稱&lt;br /&gt;&#10;&lt;br /&gt;&#10;投入：&lt;br /&gt;&#10;ALiVE_SUP_MULTISPAWN_INSERTION_%FACTION%&lt;br /&gt;&#10;ALiVE_SUP_MULTISPAWN_DESTINATION_%FACTION%&lt;br /&gt;&#10;&lt;br /&gt;&#10;依派系：ALiVE_SUP_MULTISPAWN_RESPAWN_%FACTION%&lt;br /&gt;&#10;依小組（setGroupID）：ALiVE_SUP_MULTISPAWN_RESPAWNGROUP_%GROUPID%&lt;br /&gt;&#10;在載具中重生（為載具命名）：ALiVE_SUP_MULTISPAWN_RESPAWNVEHICLE_%FACTION%&lt;br /&gt;&#10;在建築物中重生：ALiVE_SUP_MULTISPAWN_RESPAWNBUILDING_%FACTION%&lt;br /&gt;&#10;&lt;br /&gt;&#10;你可以把自選的自訂載具同步到模組！請注意只會使用同一派系的載具！&#10;    </Chinese>
+    <French>&#10;Description&lt;br /&gt;&#10;&lt;br /&gt;&#10;Apparition sur l'escouade: réapparition façon BF (par groupe)!&lt;br /&gt;&#10;Insertion: simule une insertion aérienne continue (par faction)!&lt;br /&gt;&#10;Apparition dans un véhicule: fait apparaître les joueurs dans le véhicule QG synchronisé (par faction)!&lt;br /&gt;&#10;Apparition dans un bâtiment: fait apparaître les joueurs dans un bâtiment de votre choix (par faction)!&lt;br /&gt;&#10;&lt;br /&gt;&#10;Noms des marqueurs&lt;br /&gt;&#10;&lt;br /&gt;&#10;Insertion:&lt;br /&gt;&#10;ALiVE_SUP_MULTISPAWN_INSERTION_%FACTION%&lt;br /&gt;&#10;ALiVE_SUP_MULTISPAWN_DESTINATION_%FACTION%&lt;br /&gt;&#10;&lt;br /&gt;&#10;Par faction: ALiVE_SUP_MULTISPAWN_RESPAWN_%FACTION%&lt;br /&gt;&#10;Par groupe (setGroupID): ALiVE_SUP_MULTISPAWN_RESPAWNGROUP_%GROUPID%&lt;br /&gt;&#10;Apparition dans un véhicule (nommez le véhicule): ALiVE_SUP_MULTISPAWN_RESPAWNVEHICLE_%FACTION%&lt;br /&gt;&#10;Apparition dans un bâtiment: ALiVE_SUP_MULTISPAWN_RESPAWNBUILDING_%FACTION%&lt;br /&gt;&#10;&lt;br /&gt;&#10;Vous pouvez synchroniser les véhicules personnalisés de votre choix avec le module! Gardez à l'esprit que seuls les véhicules de la même faction sont utilisés!&#10;    </French>
+    <Portuguese>&#10;Descrição&lt;br /&gt;&#10;&lt;br /&gt;&#10;Surgir no esquadrão: respawn estilo BF (por grupo)!&lt;br /&gt;&#10;Inserção: simula inserção aérea constante (por facção)!&lt;br /&gt;&#10;Surgir no veículo: faz os jogadores surgirem no veículo de QG sincronizado (por facção)!&lt;br /&gt;&#10;Surgir no edifício: faz os jogadores surgirem num edifício escolhido (por facção)!&lt;br /&gt;&#10;&lt;br /&gt;&#10;Nomes de marcadores&lt;br /&gt;&#10;&lt;br /&gt;&#10;Inserção:&lt;br /&gt;&#10;ALiVE_SUP_MULTISPAWN_INSERTION_%FACTION%&lt;br /&gt;&#10;ALiVE_SUP_MULTISPAWN_DESTINATION_%FACTION%&lt;br /&gt;&#10;&lt;br /&gt;&#10;Por facção: ALiVE_SUP_MULTISPAWN_RESPAWN_%FACTION%&lt;br /&gt;&#10;Por grupo (setGroupID): ALiVE_SUP_MULTISPAWN_RESPAWNGROUP_%GROUPID%&lt;br /&gt;&#10;Surgir no veículo (nomeie o veículo): ALiVE_SUP_MULTISPAWN_RESPAWNVEHICLE_%FACTION%&lt;br /&gt;&#10;Surgir no edifício: ALiVE_SUP_MULTISPAWN_RESPAWNBUILDING_%FACTION%&lt;br /&gt;&#10;&lt;br /&gt;&#10;Você pode sincronizar os veículos personalizados que quiser com o módulo! Lembre-se de que só são usados veículos da mesma facção!&#10;    </Portuguese>
+    <Russian>&#10;Описание&lt;br /&gt;&#10;&lt;br /&gt;&#10;Возрождение на отряде: возрождение в стиле BF (по группам)!&lt;br /&gt;&#10;Высадка: имитирует постоянную высадку с воздуха (по фракциям)!&lt;br /&gt;&#10;Возрождение в машине: возрождает игроков в синхронизированной штабной машине (по фракциям)!&lt;br /&gt;&#10;Возрождение в здании: возрождает игроков в выбранном здании (по фракциям)!&lt;br /&gt;&#10;&lt;br /&gt;&#10;Имена маркеров&lt;br /&gt;&#10;&lt;br /&gt;&#10;Высадка:&lt;br /&gt;&#10;ALiVE_SUP_MULTISPAWN_INSERTION_%FACTION%&lt;br /&gt;&#10;ALiVE_SUP_MULTISPAWN_DESTINATION_%FACTION%&lt;br /&gt;&#10;&lt;br /&gt;&#10;По фракции: ALiVE_SUP_MULTISPAWN_RESPAWN_%FACTION%&lt;br /&gt;&#10;По группе (setGroupID): ALiVE_SUP_MULTISPAWN_RESPAWNGROUP_%GROUPID%&lt;br /&gt;&#10;Возрождение в машине (имя машины): ALiVE_SUP_MULTISPAWN_RESPAWNVEHICLE_%FACTION%&lt;br /&gt;&#10;Возрождение в здании: ALiVE_SUP_MULTISPAWN_RESPAWNBUILDING_%FACTION%&lt;br /&gt;&#10;&lt;br /&gt;&#10;Вы можете синхронизировать с модулем свою технику! Учтите, что используется только техника той же фракции!&#10;    </Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_multispawn_DEBUG">
     <English>Enable debug:</English>
     <Chinesesimp>启用调试:</Chinesesimp>
     <Spanish>Activar depuración:</Spanish>
+    <Chinese>啟用除錯：</Chinese>
+    <French>Activer le débogage:</French>
+    <Portuguese>Ativar depuração:</Portuguese>
+    <Russian>Включить отладку:</Russian>
 </Key>
 <Key ID="STR_ALIVE_multispawn_DEBUG_COMMENT">
     <English>Enables debug</English>
     <Chinesesimp>启用调试:</Chinesesimp>
     <Spanish>Activa la depuración</Spanish>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_multispawn_TYPE">
     <English>Respawn Type:</English>
     <Chinesesimp>重生类型:</Chinesesimp>
     <Spanish>Tipo de reaparición:</Spanish>
+    <Chinese>重生類型：</Chinese>
+    <French>Type de réapparition:</French>
+    <Portuguese>Tipo de respawn:</Portuguese>
+    <Russian>Тип возрождения:</Russian>
 </Key>
 <Key ID="STR_ALIVE_multispawn_TYPE_COMMENT">
     <English>Select where players will be respawned</English>
     <Chinesesimp>选择玩家重生的位置</Chinesesimp>
     <Spanish>Selecciona dónde reaparecerán los jugadores</Spanish>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_MULTISPAWN_TIMEOUT">
     <English>Insertion Wait (seconds):</English>
     <Chinesesimp>插入等待（秒）:</Chinesesimp>
     <Spanish>Espera de inserción (segundos):</Spanish>
+    <Chinese>投入等待時間（秒）：</Chinese>
+    <French>Attente d'insertion (secondes):</French>
+    <Portuguese>Espera de inserção (segundos):</Portuguese>
+    <Russian>Ожидание высадки (секунды):</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_MULTISPAWN_TIMEOUT_COMMENT">
     <English>How long the Insertion transport waits before lifting off. No effect on the other spawn types.</English>
     <Chinesesimp>插入运输机起飞前的等待时间。对其他生成方式无效。</Chinesesimp>
     <Spanish>Cuánto espera el transporte de Inserción antes de despegar. No afecta a los otros tipos de reaparición.</Spanish>
+    <Chinese>投入運輸機起飛前等待多久。對其他重生類型沒有影響。</Chinese>
+    <French>Combien de temps le transport d'insertion attend avant de décoller. Sans effet sur les autres types d'apparition.</French>
+    <Portuguese>Quanto tempo o transporte de inserção espera antes de decolar. Sem efeito nos outros tipos de respawn.</Portuguese>
+    <Russian>Сколько транспорт высадки ждёт перед взлётом. На другие типы возрождения не влияет.</Russian>
 </Key>
 <Key ID="STR_ALIVE_MULTISPAWN_VEHICLETYPES">
     <English>Vehicletypes:</English>
@@ -112,38 +122,58 @@ ALiVE_SUP_MULTISPAWN_DESTINATION_%FACTION%&lt;br /&gt;
     <Chinesesimp>XXXX</Chinesesimp>
     <Spanish>XXXX</Spanish>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_multispawn_ERROR1">
     <English>Only one multispawn module can be used</English>
     <Chinesesimp>只能使用一个多生成模块</Chinesesimp>
     <Spanish>Solo se puede usar un módulo de multirreaparición</Spanish>
+    <Chinese>只能使用一個多重重生模組</Chinese>
+    <French>Un seul module Multispawn peut être utilisé</French>
+    <Portuguese>Só um módulo multispawn pode ser usado</Portuguese>
+    <Russian>Можно использовать только один модуль мультиспавна</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_multispawn_SPAWNINGNEARENEMIESALLOWED">
     <English>Respawn Enemy Check:</English>
     <Chinesesimp>检查敌军重生</Chinesesimp>
     <Spanish>Comprobación de enemigos al reaparecer:</Spanish>
+    <Chinese>重生敵軍檢查：</Chinese>
+    <French>Vérifier les ennemis à la réapparition:</French>
+    <Portuguese>Checar inimigos no respawn:</Portuguese>
+    <Russian>Проверка противника при возрождении:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_multispawn_SPAWNINGNEARENEMIESALLOWED_COMMENT">
     <English>Yes stops players respawning on a squadmate who has enemies within 50 m. No lets them spawn on squadmates even if enemies are near.</English>
     <Chinesesimp>设为是时，若队友 50 米内有敌军，玩家不能在该队友身上重生。设为否时，即使敌军在附近也允许在队友身上重生。</Chinesesimp>
     <Spanish>Sí impide que los jugadores reaparezcan junto a un compañero de escuadra que tenga enemigos a menos de 50 m. No les permite reaparecer junto a compañeros aunque haya enemigos cerca.</Spanish>
+    <Chinese>是：當隊友 50 公尺內有敵人時，玩家無法在其身上重生。否：即使附近有敵人，也能在隊友身上重生。</Chinese>
+    <French>Oui empêche les joueurs de réapparaître sur un coéquipier qui a des ennemis à moins de 50 m. Non les laisse apparaître sur leurs coéquipiers même avec des ennemis proches.</French>
+    <Portuguese>Sim impede que os jogadores renasçam num colega de esquadrão que tenha inimigos a até 50 m. Não permite que renasçam em colegas mesmo com inimigos por perto.</Portuguese>
+    <Russian>«Да» не даёт игрокам возрождаться на товарище по отделению, если в пределах 50 м от него враги. «Нет» позволяет возрождаться на товарищах, даже если враги рядом.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_multispawn_RESPAWNWITHGEAR">
     <English>Respawn with Gear:</English>
     <Chinesesimp>保存装备重生：</Chinesesimp>
     <Spanish>Reaparecer con el equipo:</Spanish>
+    <Chinese>重生時保留裝備：</Chinese>
+    <French>Réapparaître avec l'équipement:</French>
+    <Portuguese>Respawn com equipamento:</Portuguese>
+    <Russian>Возрождение со снаряжением:</Russian>
 </Key>
 <Key ID="STR_ALIVE_multispawn_RESPAWNWITHGEAR_COMMENT">
     <English>Respawn with the same gear that the player carried when he was killed</English>
     <Chinesesimp>使用与玩家被杀时相同的装备重生</Chinesesimp>
     <Spanish>Reaparece con el mismo equipo que llevaba el jugador al morir</Spanish>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_multispawn_FS_PROMPT">
     <English>&lt;t size='1.2' align='center'&gt;Forward Spawn&lt;/t&gt;&lt;br/&gt;&lt;t align='center'&gt;LEFT / RIGHT: choose a squad mate&lt;br/&gt;ENTER: spawn with them&lt;br/&gt;BACKSPACE: stay here&lt;br/&gt;&lt;br/&gt;Staying here in %1 s&lt;/t&gt;</English>
     <Chinesesimp>&lt;t size='1.2' align='center'&gt;前线重生&lt;/t&gt;&lt;br/&gt;&lt;t align='center'&gt;左 / 右:选择一名队友&lt;br/&gt;回车:在其身边重生&lt;br/&gt;退格:留在此处&lt;br/&gt;&lt;br/&gt;%1 秒后留在此处&lt;/t&gt;</Chinesesimp>
     <Spanish>&lt;t size='1.2' align='center'&gt;Reaparición avanzada&lt;/t&gt;&lt;br/&gt;&lt;t align='center'&gt;IZQUIERDA / DERECHA: elegir compañero&lt;br/&gt;INTRO: reaparecer con él&lt;br/&gt;RETROCESO: quedarse aquí&lt;br/&gt;&lt;br/&gt;Te quedas aquí en %1 s&lt;/t&gt;</Spanish>
     <Chinese>&lt;t size='1.2' align='center'&gt;前線重生&lt;/t&gt;&lt;br/&gt;&lt;t align='center'&gt;左 / 右:選擇一名隊友&lt;br/&gt;Enter:在其身邊重生&lt;br/&gt;Backspace:留在此處&lt;br/&gt;&lt;br/&gt;%1 秒後留在此處&lt;/t&gt;</Chinese>
-    <French>&lt;t size='1.2' align='center'&gt;Réapparition avancée&lt;/t&gt;&lt;br/&gt;&lt;t align='center'&gt;GAUCHE / DROITE : choisir un équipier&lt;br/&gt;ENTRÉE : réapparaître avec lui&lt;br/&gt;RETOUR ARRIÈRE : rester ici&lt;br/&gt;&lt;br/&gt;Vous restez ici dans %1 s&lt;/t&gt;</French>
+    <French>&lt;t size='1.2' align='center'&gt;Réapparition avancée&lt;/t&gt;&lt;br/&gt;&lt;t align='center'&gt;GAUCHE / DROITE: choisir un équipier&lt;br/&gt;ENTRÉE: réapparaître avec lui&lt;br/&gt;RETOUR ARRIÈRE: rester ici&lt;br/&gt;&lt;br/&gt;Vous restez ici dans %1 s&lt;/t&gt;</French>
     <Portuguese>&lt;t size='1.2' align='center'&gt;Reaparecimento avançado&lt;/t&gt;&lt;br/&gt;&lt;t align='center'&gt;ESQUERDA / DIREITA: escolher um colega&lt;br/&gt;ENTER: reaparecer com ele&lt;br/&gt;BACKSPACE: ficar aqui&lt;br/&gt;&lt;br/&gt;Fica aqui em %1 s&lt;/t&gt;</Portuguese>
     <Russian>&lt;t size='1.2' align='center'&gt;Передовой респаун&lt;/t&gt;&lt;br/&gt;&lt;t align='center'&gt;ВЛЕВО / ВПРАВО: выбрать товарища&lt;br/&gt;ENTER: появиться рядом с ним&lt;br/&gt;BACKSPACE: остаться здесь&lt;br/&gt;&lt;br/&gt;Остаётесь здесь через %1 с&lt;/t&gt;</Russian>
 </Key>
@@ -156,30 +186,33 @@ ALiVE_SUP_MULTISPAWN_DESTINATION_%FACTION%&lt;br /&gt;
     <Portuguese>Nenhum colega escolhido, fica no ponto de reaparecimento.</Portuguese>
     <Russian>Товарищ не выбран, вы остаётесь в точке возрождения.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_multispawn_POS_MATE">
     <English>Squad mate: %1</English>
     <Chinesesimp>队友:%1</Chinesesimp>
     <Spanish>Compañero: %1</Spanish>
     <Chinese>隊友:%1</Chinese>
-    <French>Équipier : %1</French>
+    <French>Équipier: %1</French>
     <Portuguese>Colega: %1</Portuguese>
     <Russian>Товарищ: %1</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_multispawn_POS_RALLY">
     <English>Rally point: %1</English>
     <Chinesesimp>集结点:%1</Chinesesimp>
     <Spanish>Punto de reunión: %1</Spanish>
     <Chinese>集結點:%1</Chinese>
-    <French>Point de ralliement : %1</French>
+    <French>Point de ralliement: %1</French>
     <Portuguese>Ponto de reunião: %1</Portuguese>
     <Russian>Точка сбора: %1</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_multispawn_POS_HUB">
     <English>Hub: %1</English>
     <Chinesesimp>枢纽:%1</Chinesesimp>
     <Spanish>Centro: %1</Spanish>
     <Chinese>樞紐:%1</Chinese>
-    <French>Centre : %1</French>
+    <French>Centre: %1</French>
     <Portuguese>Centro: %1</Portuguese>
     <Russian>Узел: %1</Russian>
 </Key>

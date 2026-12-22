@@ -2,34 +2,64 @@
 <Project name="Arma3">
 <Package name="ALiVE">
 <Container name="STR_DN">
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CREWINFO">
     <English>Crew Info</English>
     <Chinesesimp>乘员信息</Chinesesimp>
     <Spanish>Info de tripulación</Spanish>
+    <Chinese>乘員資訊</Chinese>
+    <French>Infos d'équipage</French>
+    <Portuguese>Informações da tripulação</Portuguese>
+    <Russian>Информация об экипаже</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CREWINFO_DEBUG">
     <English>Enable Debug:</English>
     <Chinesesimp>启用调试:</Chinesesimp>
     <Spanish>Activar depuración:</Spanish>
+    <Chinese>啟用除錯：</Chinese>
+    <French>Activer le débogage:</French>
+    <Portuguese>Ativar depuração:</Portuguese>
+    <Russian>Включить отладку:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CREWINFO_DEBUG_COMMENT">
     <English>Enables Crew Info Module Debug</English>
     <Chinesesimp>启用乘员信息模块调试</Chinesesimp>
     <Spanish>Activa la depuración del módulo de info de tripulación</Spanish>
+    <Chinese>啟用乘員資訊模組除錯</Chinese>
+    <French>Active le débogage du module Infos d'équipage</French>
+    <Portuguese>Ativa a depuração do módulo Crew Info</Portuguese>
+    <Russian>Включает отладку модуля информации об экипаже</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CREWINFO_UI">
     <English>Crew Info (Position):</English>
     <Chinesesimp>乘员信息(位置):</Chinesesimp>
     <Spanish>Info de tripulación (posición):</Spanish>
+    <Chinese>乘員資訊（位置）：</Chinese>
+    <French>Infos d'équipage (position):</French>
+    <Portuguese>Info da tripulação (posição):</Portuguese>
+    <Russian>Информация об экипаже (позиция):</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CREWINFO_UI_COMMENT">
     <English>Crew Info Interface Location - select none to turn off</English>
     <Chinesesimp>乘员信息界面位置-选择none关闭</Chinesesimp>
     <Spanish>Ubicación de la interfaz de info de tripulación; selecciona «ninguna» para desactivarla</Spanish>
+    <Chinese>乘員資訊介面位置 - 選「無」可關閉</Chinese>
+    <French>Emplacement de l'interface d'infos d'équipage - choisissez aucun pour la désactiver</French>
+    <Portuguese>Local da interface de informações da tripulação - selecione none para desativar</Portuguese>
+    <Russian>Расположение интерфейса информации об экипаже: не выбирайте ничего, чтобы отключить</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CREWINFO_ERROR1">
     <English>Only one crew info module can be used</English>
     <Chinesesimp>只能使用一个乘员信息模块</Chinesesimp>
     <Spanish>Solo se puede usar un módulo de info de tripulación</Spanish>
+    <Chinese>只能使用一個乘員資訊模組</Chinese>
+    <French>Un seul module d'infos d'équipage peut être utilisé</French>
+    <Portuguese>Só um módulo de informações da tripulação pode ser usado</Portuguese>
+    <Russian>Можно использовать только один модуль информации об экипаже</Russian>
 </Key>
 </Container></Package></Project>

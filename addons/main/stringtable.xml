@@ -2,245 +2,678 @@
 <Project name="Arma3">
 <Package name="ALiVE">
 <Container name="STR_DN">
-        <Key ID="STR_ALIVE_SITE_WHO_APPLY">
+        <!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_SITE_WHO_APPLY">
             <English>Apply</English>
-        </Key>
-        <Key ID="STR_ALIVE_SITE_WHO_CLOSE">
+                    <Chinesesimp>应用</Chinesesimp>
+            <Chinese>套用</Chinese>
+            <Spanish>Aplicar</Spanish>
+            <French>Appliquer</French>
+            <Portuguese>Aplicar</Portuguese>
+            <Russian>Применить</Russian>
+</Key>
+        <!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_SITE_WHO_CLOSE">
             <English>Close</English>
-        </Key>
-        <Key ID="STR_ALIVE_SITE_WHO_RESET">
+                    <Chinesesimp>关闭</Chinesesimp>
+            <Chinese>關閉</Chinese>
+            <Spanish>Cerrar</Spanish>
+            <French>Fermer</French>
+            <Portuguese>Fechar</Portuguese>
+            <Russian>Закрыть</Russian>
+</Key>
+        <!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_SITE_WHO_RESET">
             <English>Use module settings</English>
-        </Key>
-        <Key ID="STR_ALIVE_SITE_WHO_RESET_COMMENT">
+                    <Chinesesimp>使用模块设置</Chinesesimp>
+            <Chinese>使用模組設定</Chinese>
+            <Spanish>Usar ajustes del módulo</Spanish>
+            <French>Utiliser les réglages du module</French>
+            <Portuguese>Usar configurações do módulo</Portuguese>
+            <Russian>Настройки модуля</Russian>
+</Key>
+        <!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_SITE_WHO_RESET_COMMENT">
             <English>Drop the change made in game, so the module's own settings apply again</English>
-        </Key>
+                    <Chinesesimp>放弃在游戏中所做的更改，让模块自身的设置重新生效</Chinesesimp>
+            <Chinese>捨棄在遊戲中所做的變更，重新套用模組本身的設定</Chinese>
+            <Spanish>Descarta el cambio hecho en la partida para que vuelvan a aplicarse los ajustes del propio módulo</Spanish>
+            <French>Abandonner la modification faite en jeu, pour que les réglages du module s'appliquent de nouveau</French>
+            <Portuguese>Descarta a mudança feita no jogo, para que as configurações do módulo voltem a valer</Portuguese>
+            <Russian>Отменить сделанное в игре изменение, чтобы снова действовали настройки модуля</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_EDEN_PICK_FIND">
     <English>Find:</English>
+    <Chinesesimp>查找:</Chinesesimp>
+    <Chinese>尋找：</Chinese>
+    <Spanish>Buscar:</Spanish>
+    <French>Chercher:</French>
+    <Portuguese>Buscar:</Portuguese>
+    <Russian>Найти:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_EDEN_PICK_FIND_COMMENT">
     <English>Type part of a name, class or mod to show only the rows that have it. Ticks on rows it hides are kept.</English>
+    <Chinesesimp>输入名称、类名或模组的一部分，只显示包含它的行。被隐藏行上的勾选会保留。</Chinesesimp>
+    <Chinese>輸入名稱、類別或模組的一部分，只顯示包含它的列。被隱藏列的勾選會保留。</Chinese>
+    <Spanish>Escribe parte de un nombre, clase o mod para mostrar solo las filas que lo contengan. Las marcas de las filas ocultas se conservan.</Spanish>
+    <French>Saisissez une partie d'un nom, d'une classe ou d'un mod pour n'afficher que les lignes qui la contiennent. Les coches des lignes masquées sont conservées.</French>
+    <Portuguese>Digite parte de um nome, classe ou mod para mostrar só as linhas que o contêm. As marcações nas linhas ocultas são mantidas.</Portuguese>
+    <Russian>Введите часть названия, класса или мода, чтобы показать только строки с ней. Отметки на скрытых строках сохраняются.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_EDEN_DOCS">
     <English>Open the online docs for this module</English>
+    <Chinesesimp>打开此模块的在线文档</Chinesesimp>
+    <Chinese>開啟本模組的線上文件</Chinese>
+    <Spanish>Abre la documentación en línea de este módulo</Spanish>
+    <French>Ouvrir la documentation en ligne de ce module</French>
+    <Portuguese>Abre a documentação online deste módulo</Portuguese>
+    <Russian>Открыть онлайн-документацию этого модуля</Russian>
 </Key>
 <Key ID="STR_ALIVE_SETTINGS_CATEGORY">
     <English>ALiVE</English>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_EDEN">
     <English>Eden Editor</English>
+    <Chinesesimp>Eden 编辑器</Chinesesimp>
+    <Chinese>Eden 編輯器</Chinese>
+    <Spanish>Editor Eden</Spanish>
+    <French>Éditeur Eden</French>
+    <Portuguese>Editor Eden</Portuguese>
+    <Russian>Редактор Eden</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_SECTIONS">
     <English>Opening a module section</English>
+    <Chinesesimp>打开模块分区时</Chinesesimp>
+    <Chinese>開啟模組區段時</Chinese>
+    <Spanish>Al abrir una sección de módulo</Spanish>
+    <French>À l'ouverture d'une section</French>
+    <Portuguese>Ao abrir uma seção do módulo</Portuguese>
+    <Russian>Открытие раздела модуля</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_SECTIONS_COMMENT">
     <English>What happens to a module's other open sections when you open one of its settings sections in Eden's attributes window.</English>
+    <Chinesesimp>在 Eden 的属性窗口中打开某模块的一个设置部分时，该模块其他已打开部分的处理方式。</Chinesesimp>
+    <Chinese>在 Eden 屬性視窗中開啟模組的某個設定區段時，其他已開啟的區段會如何處理。</Chinese>
+    <Spanish>Qué pasa con las demás secciones abiertas de un módulo cuando abres una de sus secciones de ajustes en la ventana de atributos de Eden.</Spanish>
+    <French>Ce qui arrive aux autres sections ouvertes d'un module quand vous ouvrez l'une de ses sections de réglages dans la fenêtre des attributs d'Eden.</French>
+    <Portuguese>O que acontece com as outras seções abertas de um módulo quando você abre uma das seções de configuração na janela de atributos do Eden.</Portuguese>
+    <Russian>Что происходит с остальными открытыми разделами модуля, когда вы открываете один из разделов его настроек в окне атрибутов Eden.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_SECTIONS_CLOSE">
     <English>Closes the other open sections</English>
+    <Chinesesimp>关闭其他已展开的分区</Chinesesimp>
+    <Chinese>關閉其他已開啟的區段</Chinese>
+    <Spanish>Cierra las demás secciones</Spanish>
+    <French>Ferme les autres sections ouvertes</French>
+    <Portuguese>Fecha as outras seções abertas</Portuguese>
+    <Russian>Закрывает другие разделы</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_SECTIONS_KEEP">
     <English>Leaves the other sections open</English>
+    <Chinesesimp>保持其他分区展开</Chinesesimp>
+    <Chinese>保留其他區段開啟</Chinese>
+    <Spanish>Deja las demás abiertas</Spanish>
+    <French>Laisse les autres sections ouvertes</French>
+    <Portuguese>Mantém as outras seções abertas</Portuguese>
+    <Russian>Не закрывает другие разделы</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_RULES">
     <English>Settings that don't apply</English>
+    <Chinesesimp>不适用的设置</Chinesesimp>
+    <Chinese>不適用的設定</Chinese>
+    <Spanish>Ajustes que no se aplican</Spanish>
+    <French>Réglages sans effet</French>
+    <Portuguese>Configurações que não se aplicam</Portuguese>
+    <Russian>Неприменимые настройки</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_RULES_COMMENT">
     <English>What Eden's attributes window does with a module setting that only applies to another choice, such as Zombie Side while Game Mode isn't Outbreak. A section whose settings are all hidden hides too.</English>
+    <Chinesesimp>Eden 属性窗口对只适用于另一选项的模块设置的处理方式，例如“游戏模式”不是“爆发”时的“僵尸阵营方”。其中设置全部隐藏的部分也会隐藏。</Chinesesimp>
+    <Chinese>對於只在其他選項成立時才適用的模組設定（例如遊戲模式不是爆發時的殭屍陣營），Eden 屬性視窗如何處理。設定全部被隱藏的區段也會一併隱藏。</Chinese>
+    <Spanish>Qué hace la ventana de atributos de Eden con un ajuste de módulo que solo se aplica a otra opción, como Bando zombi cuando Modo de juego no es Brote. Una sección con todos sus ajustes ocultos también se oculta.</Spanish>
+    <French>Ce que fait la fenêtre des attributs d'Eden d'un réglage de module qui ne s'applique qu'à un autre choix, comme Camp des zombies quand Mode de jeu n'est pas Épidémie. Une section dont tous les réglages sont masqués est masquée aussi.</French>
+    <Portuguese>O que a janela de atributos do Eden faz com uma configuração de módulo que só vale para outra opção, como Lado zumbi enquanto o Modo de jogo não é Surto. Uma seção com todas as configurações ocultas também é ocultada.</Portuguese>
+    <Russian>Что окно атрибутов Eden делает с настройкой модуля, которая относится только к другому варианту, например «Сторона зомби», пока «Режим игры» не «Эпидемия». Раздел, все настройки которого скрыты, тоже скрывается.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_RULES_HIDE">
     <English>Hides them</English>
+    <Chinesesimp>隐藏</Chinesesimp>
+    <Chinese>隱藏</Chinese>
+    <Spanish>Los oculta</Spanish>
+    <French>Les masque</French>
+    <Portuguese>Oculta</Portuguese>
+    <Russian>Скрывать</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_RULES_DIM">
     <English>Greys them out</English>
+    <Chinesesimp>显示为灰色</Chinesesimp>
+    <Chinese>顯示為灰色</Chinese>
+    <Spanish>Los atenúa</Spanish>
+    <French>Les grise</French>
+    <Portuguese>Deixa em cinza</Portuguese>
+    <Russian>Затенять</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_RULES_OFF">
     <English>Shows them all</English>
+    <Chinesesimp>全部显示</Chinesesimp>
+    <Chinese>全部顯示</Chinese>
+    <Spanish>Los muestra todos</Spanish>
+    <French>Les affiche tous</French>
+    <Portuguese>Mostra todas</Portuguese>
+    <Russian>Показывать все</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_FIRSTOPEN">
     <English>Sections of a module not opened before</English>
+    <Chinesesimp>此前未打开过的模块的各部分</Chinesesimp>
+    <Chinese>尚未開啟過的模組區段</Chinese>
+    <Spanish>Secciones de un módulo no abierto antes</Spanish>
+    <French>Sections d'un module jamais ouvert auparavant</French>
+    <Portuguese>Seções de um módulo ainda não aberto</Portuguese>
+    <Russian>Разделы модуля, который ещё не открывали</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_FIRSTOPEN_COMMENT">
     <English>Which sections are open the first time you open a module's attributes. After that the module remembers the sections you left open.</English>
+    <Chinesesimp>首次打开某模块属性时哪些部分处于展开状态。之后模块会记住你保持展开的部分。</Chinesesimp>
+    <Chinese>首次開啟模組屬性時哪些區段會展開。之後模組會記住你保持展開的區段。</Chinese>
+    <Spanish>Qué secciones están abiertas la primera vez que abres los atributos de un módulo. Después, el módulo recuerda las secciones que dejaste abiertas.</Spanish>
+    <French>Sections ouvertes la première fois que vous ouvrez les attributs d'un module. Ensuite, le module retient les sections que vous avez laissées ouvertes.</French>
+    <Portuguese>Quais seções ficam abertas na primeira vez que você abre os atributos de um módulo. Depois disso, o módulo lembra as seções que você deixou abertas.</Portuguese>
+    <Russian>Какие разделы открыты, когда вы впервые открываете атрибуты модуля. Потом модуль запоминает разделы, оставленные открытыми.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_FIRSTOPEN_FIRST">
     <English>First section open</English>
+    <Chinesesimp>展开第一个分区</Chinesesimp>
+    <Chinese>開啟第一個區段</Chinese>
+    <Spanish>Primera sección abierta</Spanish>
+    <French>Première section ouverte</French>
+    <Portuguese>Primeira seção aberta</Portuguese>
+    <Russian>Открыт первый раздел</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_FIRSTOPEN_NONE">
     <English>All closed</English>
+    <Chinesesimp>全部收起</Chinesesimp>
+    <Chinese>全部收合</Chinese>
+    <Spanish>Todas cerradas</Spanish>
+    <French>Toutes fermées</French>
+    <Portuguese>Todas fechadas</Portuguese>
+    <Russian>Все закрыты</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_FIRSTOPEN_ALL">
     <English>All open</English>
+    <Chinesesimp>全部展开</Chinesesimp>
+    <Chinese>全部展開</Chinese>
+    <Spanish>Todas abiertas</Spanish>
+    <French>Toutes ouvertes</French>
+    <Portuguese>Todas abertas</Portuguese>
+    <Russian>Все открыты</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_PICKERROWS">
     <English>Picker list height</English>
+    <Chinesesimp>选择列表高度</Chinesesimp>
+    <Chinese>選取清單高度</Chinese>
+    <Spanish>Altura de la lista de selección</Spanish>
+    <French>Hauteur des listes</French>
+    <Portuguese>Altura da lista de seleção</Portuguese>
+    <Russian>Высота списка выбора</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_PICKERROWS_COMMENT">
     <English>How many rows the tick lists in ALiVE's module settings show before they scroll (factions, compositions, interiors and the rest).</English>
+    <Chinesesimp>ALiVE 模块设置中的勾选列表（派系、组合设施、内部陈设等）显示多少行后开始滚动。</Chinesesimp>
+    <Chinese>ALiVE 模組設定中的勾選清單（派系、組合物、室內擺設等）在出現捲軸前顯示的列數。</Chinese>
+    <Spanish>Cuántas filas muestran las listas de casillas de los ajustes de módulos de ALiVE antes de tener que desplazarse (facciones, composiciones, interiores y demás).</Spanish>
+    <French>Nombre de lignes affichées par les listes à cocher des réglages de module ALiVE avant de devoir défiler (factions, compositions, intérieurs et le reste).</French>
+    <Portuguese>Quantas linhas as listas de marcação nas configurações de módulo do ALiVE mostram antes de rolar (facções, composições, interiores e o resto).</Portuguese>
+    <Russian>Сколько строк показывают списки с отметками в настройках модулей ALiVE до появления прокрутки (фракции, композиции, интерьеры и прочее).</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_ROWS_4">
     <English>4 rows</English>
+    <Chinesesimp>4 行</Chinesesimp>
+    <Chinese>4 列</Chinese>
+    <Spanish>4 filas</Spanish>
+    <French>4 lignes</French>
+    <Portuguese>4 linhas</Portuguese>
+    <Russian>4 строки</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_ROWS_6">
     <English>6 rows</English>
+    <Chinesesimp>6 行</Chinesesimp>
+    <Chinese>6 列</Chinese>
+    <Spanish>6 filas</Spanish>
+    <French>6 lignes</French>
+    <Portuguese>6 linhas</Portuguese>
+    <Russian>6 строк</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_ROWS_8">
     <English>8 rows</English>
+    <Chinesesimp>8 行</Chinesesimp>
+    <Chinese>8 列</Chinese>
+    <Spanish>8 filas</Spanish>
+    <French>8 lignes</French>
+    <Portuguese>8 linhas</Portuguese>
+    <Russian>8 строк</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_LOGO">
     <English>Show the ALiVE logo</English>
+    <Chinesesimp>显示 ALiVE 标志</Chinesesimp>
+    <Chinese>顯示 ALiVE 標誌</Chinese>
+    <Spanish>Mostrar el logo de ALiVE</Spanish>
+    <French>Afficher le logo ALiVE</French>
+    <Portuguese>Mostrar o logotipo ALiVE</Portuguese>
+    <Russian>Показывать логотип ALiVE</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_LOGO_COMMENT">
     <English>Shows the ALiVE logo above the settings in an ALiVE module's attributes window.</English>
+    <Chinesesimp>在 ALiVE 模块的属性窗口中，于设置上方显示 ALiVE 标志。</Chinesesimp>
+    <Chinese>在 ALiVE 模組的屬性視窗中，於設定上方顯示 ALiVE 標誌。</Chinese>
+    <Spanish>Muestra el logo de ALiVE encima de los ajustes en la ventana de atributos de un módulo de ALiVE.</Spanish>
+    <French>Affiche le logo ALiVE au-dessus des réglages dans la fenêtre des attributs d'un module ALiVE.</French>
+    <Portuguese>Mostra o logotipo ALiVE acima das configurações na janela de atributos de um módulo ALiVE.</Portuguese>
+    <Russian>Показывает логотип ALiVE над настройками в окне атрибутов модуля ALiVE.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_DIAGCAT">
     <English>Diagnostics</English>
+    <Chinesesimp>诊断</Chinesesimp>
+    <Chinese>診斷</Chinese>
+    <Spanish>Diagnósticos</Spanish>
+    <French>Diagnostics</French>
+    <Portuguese>Diagnóstico</Portuguese>
+    <Russian>Диагностика</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_DIAG">
     <English>Collect server diagnostics (development builds)</English>
+    <Chinesesimp>收集服务器诊断（开发版）</Chinesesimp>
+    <Chinese>收集伺服器診斷資料（開發版本）</Chinese>
+    <Spanish>Recoger diagnósticos del servidor (versiones de desarrollo)</Spanish>
+    <French>Collecter les diagnostics serveur (versions dev)</French>
+    <Portuguese>Coletar diagnósticos do servidor (versões de desenvolvimento)</Portuguese>
+    <Russian>Собирать диагностику сервера (дев-сборки)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_DIAG_COMMENT">
     <English>In a development build of ALiVE, the server keeps a record of its frame rate, its AI Commanders, Military Logistics and route requests, and of things that went wrong, for the War Room to show. A release build never collects any of it. The War Room's own switch takes over once it is used.</English>
+    <Chinesesimp>在 ALiVE 的开发版中，服务器会记录其帧率、AI 指挥官、军事后勤和路线请求以及出错情况，供 War Room 显示。正式版从不收集这些。一旦使用过 War Room 自己的开关，就以它为准。</Chinesesimp>
+    <Chinese>在 ALiVE 開發版本中，伺服器會記錄其影格率、AI 指揮官、軍事後勤和路徑請求，以及出錯的事項，供 War Room 顯示。正式版本絕不收集任何這類資料。War Room 自己的開關一旦使用過便會接手。</Chinese>
+    <Spanish>En una versión de desarrollo de ALiVE, el servidor guarda un registro de sus FPS, de sus Comandantes IA, de la Logística militar y las peticiones de rutas, y de las cosas que fallaron, para que lo muestre la War Room. Una versión publicada nunca recopila nada de esto. El interruptor de la propia War Room toma el control una vez que se usa.</Spanish>
+    <French>Dans une version de développement d'ALiVE, le serveur enregistre sa fréquence d'images, ses commandants IA, la Logistique militaire et les demandes d'itinéraire, ainsi que les anomalies, pour que la War Room les affiche. Une version officielle ne collecte jamais rien de tout cela. L'interrupteur de la War Room prend le relais dès qu'il est utilisé.</French>
+    <Portuguese>Em uma versão de desenvolvimento do ALiVE, o servidor guarda um registro da taxa de quadros, dos Comandantes IA, da Logística militar, dos pedidos de rota e das coisas que deram errado, para o War Room mostrar. Uma versão de lançamento nunca coleta nada disso. O próprio botão do War Room assume depois de usado.</Portuguese>
+    <Russian>В сборке ALiVE для разработки сервер записывает свою частоту кадров, запросы ИИ-командиров, военной логистики и маршрутов, а также сбои, чтобы War Room мог это показывать. Релизная сборка ничего из этого не собирает. Собственный переключатель War Room берёт управление на себя, как только его используют.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_GAME">
     <English>Game</English>
+    <Chinesesimp>游戏</Chinesesimp>
+    <Chinese>遊戲</Chinese>
+    <Spanish>Juego</Spanish>
+    <French>Jeu</French>
+    <Portuguese>Jogo</Portuguese>
+    <Russian>Игра</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_SERVER">
     <English>Server</English>
+    <Chinesesimp>服务器</Chinesesimp>
+    <Chinese>伺服器</Chinese>
+    <Spanish>Servidor</Spanish>
+    <French>Serveur</French>
+    <Portuguese>Servidor</Portuguese>
+    <Russian>Сервер</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_GROUPNAME">
     <English>Old War Room Group Name</English>
+    <Chinesesimp>旧 War Room 组名</Chinesesimp>
+    <Chinese>舊版 War Room 的群組名稱</Chinese>
+    <Spanish>Nombre antiguo de grupo de la War Room</Spanish>
+    <French>Ancien nom de groupe War Room</French>
+    <Portuguese>Nome de grupo antigo do War Room</Portuguese>
+    <Russian>Старое имя группы War Room</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_GROUPNAME_COMMENT">
     <English>Only for a server that was set up for the old War Room with @ALiVEServer and an alive.cfg file. Saves made then are named after the group in that file; enter the same name here, exactly as it was, so they keep loading. Leave it empty on any other server: saves are then named ALiVE, as they have always been without the old set-up.</English>
+    <Chinesesimp>仅适用于使用 @ALiVEServer 和 alive.cfg 文件为旧版 War Room 设置过的服务器。当时的存档以该文件中的组织名命名；请在此完全照原样输入同一名称，以便继续载入。其他任何服务器请留空：存档会命名为 ALiVE，与没有旧设置时一直以来的做法一样。</Chinesesimp>
+    <Chinese>僅適用於為舊版 War Room 架設、使用 @ALiVEServer 和 alive.cfg 檔案的伺服器。當時的存檔以該檔案中的群組命名；請在此輸入完全相同的名稱，存檔才能繼續載入。其他伺服器請留空：存檔會命名為 ALiVE，與沒有舊版架設時一向如此。</Chinese>
+    <Spanish>Solo para un servidor configurado para la antigua War Room con @ALiVEServer y un archivo alive.cfg. Las partidas guardadas entonces llevan el nombre del grupo de ese archivo; escribe aquí el mismo nombre, exactamente como era, para que se sigan cargando. Déjalo vacío en cualquier otro servidor: las partidas se guardan entonces con el nombre ALiVE, como siempre sin la configuración antigua.</Spanish>
+    <French>Uniquement pour un serveur configuré pour l'ancienne War Room avec @ALiVEServer et un fichier alive.cfg. Les sauvegardes faites alors portent le nom du groupe indiqué dans ce fichier; saisissez ici le même nom, à l'identique, pour qu'elles continuent de se charger. Laissez vide sur tout autre serveur: les sauvegardes s'appellent alors ALiVE, comme cela a toujours été le cas sans l'ancienne configuration.</French>
+    <Portuguese>Só para um servidor configurado para o War Room antigo com @ALiVEServer e um arquivo alive.cfg. Os saves feitos naquela época têm o nome do grupo nesse arquivo; digite o mesmo nome aqui, exatamente como era, para que continuem carregando. Deixe vazio em qualquer outro servidor: os saves passam a se chamar ALiVE, como sempre foi sem a configuração antiga.</Portuguese>
+    <Russian>Только для сервера, настроенного под старый War Room с @ALiVEServer и файлом alive.cfg. Сделанные тогда сохранения названы по группе из этого файла; впишите здесь то же название в точности, чтобы они продолжали загружаться. На любом другом сервере оставьте пустым: тогда сохранения называются ALiVE, как всегда было без старой настройки.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_MISSIONFILE">
     <English>Local saves in the mission's own file</English>
     <Chinesesimp>本地存档保存在任务自己的文件中</Chinesesimp>
     <Chinese>本地存檔保存在任務自己的檔案中</Chinese>
     <Spanish>Guardados locales en el archivo propio de la misión</Spanish>
     <French>Sauvegardes locales dans le fichier propre à la mission</French>
-    <Portuguese>Gravações locais no ficheiro próprio da missão</Portuguese>
+    <Portuguese>Salvamentos locais no arquivo da própria missão</Portuguese>
     <Russian>Локальные сохранения в собственном файле миссии</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_MISSIONFILE_COMMENT">
     <English>On: a mission's Local saves go in its own save file beside the server's profile, so each autosave writes only that mission's saves and pauses the server for less. Until a save has loaded back from that file once, it is also kept in the profile file every mission shares. Off: saves go in the shared profile file only, as before.</English>
     <Chinesesimp>开启：任务的本地存档保存在服务器配置文件旁边该任务自己的存档文件中，因此每次自动保存只写入该任务的存档，服务器暂停时间更短。在存档从该文件成功读回一次之前，它也会保留在所有任务共用的配置文件中。关闭：存档只保存在共用配置文件中，与以前相同。</Chinesesimp>
     <Chinese>開啟：任務的本地存檔保存在伺服器設定檔旁邊該任務自己的存檔檔案中，因此每次自動存檔只寫入該任務的存檔，伺服器暫停時間更短。在存檔從該檔案成功讀回一次之前，它也會保留在所有任務共用的設定檔中。關閉：存檔只保存在共用設定檔中，與以前相同。</Chinese>
     <Spanish>Activado: los guardados locales de una misión van a su propio archivo junto al perfil del servidor, así que cada autoguardado escribe solo los de esa misión y detiene menos el servidor. Hasta que un guardado se haya cargado una vez desde ese archivo, también se conserva en el archivo de perfil que comparten todas las misiones. Desactivado: los guardados van solo al archivo de perfil compartido, como antes.</Spanish>
-    <French>Activé : les sauvegardes locales d'une mission vont dans son propre fichier à côté du profil du serveur, donc chaque sauvegarde automatique n'écrit que celles de cette mission et bloque moins le serveur. Tant qu'une sauvegarde n'a pas été rechargée une fois depuis ce fichier, elle est aussi gardée dans le fichier de profil partagé par toutes les missions. Désactivé : les sauvegardes vont seulement dans le fichier de profil partagé, comme avant.</French>
-    <Portuguese>Ligado: as gravações locais de uma missão vão para o seu próprio ficheiro junto ao perfil do servidor, por isso cada gravação automática escreve só as dessa missão e para menos o servidor. Até uma gravação ter sido carregada uma vez desse ficheiro, também é mantida no ficheiro de perfil partilhado por todas as missões. Desligado: as gravações vão só para o ficheiro de perfil partilhado, como antes.</Portuguese>
+    <French>Activé: les sauvegardes locales d'une mission vont dans son propre fichier à côté du profil du serveur, donc chaque sauvegarde automatique n'écrit que celles de cette mission et bloque moins le serveur. Tant qu'une sauvegarde n'a pas été rechargée une fois depuis ce fichier, elle est aussi gardée dans le fichier de profil partagé par toutes les missions. Désactivé: les sauvegardes vont seulement dans le fichier de profil partagé, comme avant.</French>
+    <Portuguese>Ativado: os salvamentos locais de uma missão vão para um arquivo próprio ao lado do perfil do servidor, então cada salvamento automático grava só os dessa missão e pausa o servidor por menos tempo. Até que um salvamento tenha sido carregado uma vez desse arquivo, ele também é mantido no arquivo de perfil compartilhado por todas as missões. Desativado: os salvamentos vão só para o arquivo de perfil compartilhado, como antes.</Portuguese>
     <Russian>Вкл.: локальные сохранения миссии записываются в её собственный файл рядом с профилем сервера, поэтому каждое автосохранение пишет только сохранения этой миссии и меньше задерживает сервер. Пока сохранение хотя бы раз не загрузится из этого файла, оно также хранится в общем файле профиля всех миссий. Выкл.: сохранения записываются только в общий файл профиля, как раньше.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_CLEARCOPIES">
     <English>Clear old missions' copies from the shared profile file</English>
     <Chinesesimp>从共用配置文件中清除旧任务的副本</Chinesesimp>
     <Chinese>從共用設定檔中清除舊任務的副本</Chinese>
     <Spanish>Quitar del perfil compartido las copias de misiones antiguas</Spanish>
     <French>Retirer du profil partagé les copies des anciennes missions</French>
-    <Portuguese>Remover do perfil partilhado as cópias de missões antigas</Portuguese>
+    <Portuguese>Remover do perfil compartilhado as cópias de missões antigas</Portuguese>
     <Russian>Удалять копии старых миссий из общего файла профиля</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_CLEARCOPIES_COMMENT">
     <English>Off (default): copies of saves in the shared profile file stay until their own mission has loaded them back, so none is lost. On: once this mission's saves have all loaded from its own file, copies other missions last wrote more than 14 days ago are removed. Copies from before build 3.2.0.2612221 stay. Back up the server's saves folder before you turn this on. ALiVE can't check another mission's own .vars file: if that file is missing, or is there but can't be read, the copy removed may be that campaign's only save.</English>
     <Chinesesimp>关闭（默认）：共用配置文件中的存档副本会一直保留，直到其所属任务将其成功读回，因此不会丢失存档。开启：当本任务的存档全部从其自己的文件读回后，其他任务超过14天未写入的副本会被删除。3.2.0.2612221 版本之前的副本会保留。开启前请先备份服务器的存档文件夹。ALiVE 无法检查其他任务自己的 .vars 文件：如果该文件不存在，或者存在但无法读取，被删除的副本可能就是该战役唯一的存档。</Chinesesimp>
     <Chinese>關閉（預設）：共用設定檔中的存檔副本會一直保留，直到其所屬任務將其成功讀回，因此不會遺失存檔。開啟：當本任務的存檔全部從其自己的檔案讀回後，其他任務超過14天未寫入的副本會被刪除。3.2.0.2612221 版本之前的副本會保留。開啟前請先備份伺服器的存檔資料夾。ALiVE 無法檢查其他任務自己的 .vars 檔案：如果該檔案不存在，或者存在但無法讀取，被刪除的副本可能就是該戰役唯一的存檔。</Chinese>
     <Spanish>Desactivado (por defecto): las copias de los guardados en el archivo de perfil compartido se quedan hasta que su propia misión las haya cargado, así que no se pierde ninguna. Activado: cuando todos los guardados de esta misión se han cargado desde su propio archivo, se borran las copias que otras misiones escribieron por última vez hace más de 14 días. Las copias anteriores a la versión 3.2.0.2612221 se quedan. Haz una copia de seguridad de la carpeta de guardados del servidor antes de activarlo. ALiVE no puede comprobar el archivo .vars de otra misión: si falta, o está pero no se puede leer, la copia borrada puede ser el único guardado de esa campaña.</Spanish>
-    <French>Désactivé (par défaut) : les copies des sauvegardes dans le fichier de profil partagé restent jusqu'à ce que leur propre mission les ait rechargées, donc aucune n'est perdue. Activé : une fois toutes les sauvegardes de cette mission rechargées depuis son propre fichier, les copies que d'autres missions ont écrites il y a plus de 14 jours sont supprimées. Les copies d'avant la version 3.2.0.2612221 restent. Faites une copie du dossier de sauvegardes du serveur avant de l'activer. ALiVE ne peut pas vérifier le fichier .vars d'une autre mission : s'il manque, ou s'il est là mais illisible, la copie supprimée peut être la seule sauvegarde de cette campagne.</French>
-    <Portuguese>Desligado (predefinição): as cópias das gravações no ficheiro de perfil partilhado ficam até a sua própria missão as ter carregado, por isso nenhuma se perde. Ligado: quando todas as gravações desta missão tiverem sido carregadas do seu próprio ficheiro, são apagadas as cópias que outras missões escreveram pela última vez há mais de 14 dias. As cópias anteriores à versão 3.2.0.2612221 ficam. Faz uma cópia de segurança da pasta de gravações do servidor antes de ligar. O ALiVE não consegue verificar o ficheiro .vars de outra missão: se faltar, ou se existir mas não puder ser lido, a cópia apagada pode ser a única gravação dessa campanha.</Portuguese>
+    <French>Désactivé (par défaut): les copies des sauvegardes dans le fichier de profil partagé restent jusqu'à ce que leur propre mission les ait rechargées, donc aucune n'est perdue. Activé: une fois toutes les sauvegardes de cette mission rechargées depuis son propre fichier, les copies que d'autres missions ont écrites il y a plus de 14 jours sont supprimées. Les copies d'avant la version 3.2.0.2612221 restent. Faites une copie du dossier de sauvegardes du serveur avant de l'activer. ALiVE ne peut pas vérifier le fichier .vars d'une autre mission: s'il manque, ou s'il est là mais illisible, la copie supprimée peut être la seule sauvegarde de cette campagne.</French>
+    <Portuguese>Desativado (padrão): as cópias dos salvamentos no arquivo de perfil compartilhado ficam até que a própria missão as tenha carregado, então nenhuma se perde. Ativado: depois que todos os salvamentos desta missão forem carregados do próprio arquivo dela, são removidas as cópias que outras missões gravaram pela última vez há mais de 14 dias. As cópias anteriores à versão 3.2.0.2612221 ficam. Faça backup da pasta de salvamentos do servidor antes de ativar. O ALiVE não consegue verificar o arquivo .vars de outra missão: se ele faltar, ou existir mas não puder ser lido, a cópia removida pode ser o único salvamento dessa campanha.</Portuguese>
     <Russian>Выкл. (по умолчанию): копии сохранений в общем файле профиля остаются, пока их собственная миссия не загрузит их, поэтому ничего не теряется. Вкл.: когда все сохранения этой миссии загрузились из её собственного файла, удаляются копии, которые другие миссии записывали более 14 дней назад. Копии, сделанные до версии 3.2.0.2612221, остаются. Перед включением сделайте резервную копию папки сохранений сервера. ALiVE не может проверить файл .vars другой миссии: если его нет или он есть, но не читается, удалённая копия может оказаться единственным сохранением той кампании.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_OLDCOPIESNOTE">
     <English>Log old missions' copies in the shared profile file</English>
     <Chinesesimp>在日志中提示共用配置文件里的旧任务副本</Chinesesimp>
     <Chinese>在日誌中提示共用設定檔裡的舊任務副本</Chinese>
     <Spanish>Avisar en el registro de las copias de misiones antiguas</Spanish>
     <French>Signaler dans le journal les copies des anciennes missions</French>
-    <Portuguese>Indicar no registo as cópias de missões antigas</Portuguese>
+    <Portuguese>Registrar no log as cópias de missões antigas no perfil compartilhado</Portuguese>
     <Russian>Сообщать в журнале о копиях старых миссий</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_OLDCOPIESNOTE_COMMENT">
     <English>On (default): if the shared profile file holds copies of other missions' saves last written more than 14 days ago, the server's RPT says how many, once a session. The line contains [ALiVE Data] [Old saves] and is always in English, so you can search for it. Nothing is said while old copies are being cleared (the setting above), or if this mission's own save file isn't working. Off: no line.</English>
     <Chinesesimp>开启（默认）：如果共用配置文件中有其他任务超过14天未写入的存档副本，服务器的 RPT 日志会在每次任务运行时提示一次数量。该行包含 [ALiVE Data] [Old saves]，始终为英文，便于搜索。开启清除旧副本（上一项设置）时，或本任务自己的存档文件无法正常使用时，不会提示。关闭：不提示。</Chinesesimp>
     <Chinese>開啟（預設）：如果共用設定檔中有其他任務超過14天未寫入的存檔副本，伺服器的 RPT 日誌會在每次任務執行時提示一次數量。該行包含 [ALiVE Data] [Old saves]，始終為英文，便於搜尋。開啟清除舊副本（上一項設定）時，或本任務自己的存檔檔案無法正常使用時，不會提示。關閉：不提示。</Chinese>
     <Spanish>Activado (por defecto): si el archivo de perfil compartido tiene copias de guardados de otras misiones escritas por última vez hace más de 14 días, el RPT del servidor dice cuántas, una vez por sesión. La línea contiene [ALiVE Data] [Old saves] y siempre está en inglés, para poder buscarla. No sale mientras se quitan las copias antiguas (el ajuste anterior) ni si el archivo propio de esta misión no funciona. Desactivado: sin línea.</Spanish>
-    <French>Activé (par défaut) : si le fichier de profil partagé contient des copies de sauvegardes d'autres missions écrites il y a plus de 14 jours, le RPT du serveur dit combien, une fois par session. La ligne contient [ALiVE Data] [Old saves] et est toujours en anglais, pour pouvoir la chercher. Elle n'apparaît pas quand les anciennes copies sont retirées (le réglage ci-dessus), ni si le fichier propre à cette mission ne fonctionne pas. Désactivé : pas de ligne.</French>
-    <Portuguese>Ligado (predefinição): se o ficheiro de perfil partilhado tiver cópias de gravações de outras missões escritas pela última vez há mais de 14 dias, o RPT do servidor diz quantas, uma vez por sessão. A linha contém [ALiVE Data] [Old saves] e está sempre em inglês, para se poder procurar. Não aparece quando as cópias antigas estão a ser removidas (a opção acima), nem se o ficheiro próprio desta missão não funcionar. Desligado: sem linha.</Portuguese>
+    <French>Activé (par défaut): si le fichier de profil partagé contient des copies de sauvegardes d'autres missions écrites il y a plus de 14 jours, le RPT du serveur dit combien, une fois par session. La ligne contient [ALiVE Data] [Old saves] et est toujours en anglais, pour pouvoir la chercher. Elle n'apparaît pas quand les anciennes copies sont retirées (le réglage ci-dessus), ni si le fichier propre à cette mission ne fonctionne pas. Désactivé: pas de ligne.</French>
+    <Portuguese>Ativado (padrão): se o arquivo de perfil compartilhado tiver cópias de salvamentos de outras missões gravadas pela última vez há mais de 14 dias, o RPT do servidor diz quantas, uma vez por sessão. A linha contém [ALiVE Data] [Old saves] e está sempre em inglês, para que você possa procurá-la. Nada aparece enquanto as cópias antigas estão sendo removidas (a configuração acima), nem se o arquivo de salvamento desta missão não estiver funcionando. Desativado: nenhuma linha.</Portuguese>
     <Russian>Вкл. (по умолчанию): если в общем файле профиля есть копии сохранений других миссий, записанные более 14 дней назад, RPT сервера один раз за сессию сообщает, сколько их. Строка содержит [ALiVE Data] [Old saves] и всегда на английском, чтобы её было легко найти. Строки нет, когда старые копии удаляются (настройка выше) или когда собственный файл этой миссии не работает. Выкл.: строки нет.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_VD">
     <English>Starting view distance</English>
+    <Chinesesimp>初始视距</Chinesesimp>
+    <Chinese>初始視距</Chinese>
+    <Spanish>Distancia de visión inicial</Spanish>
+    <French>Distance d'affichage au départ</French>
+    <Portuguese>Distância de visão inicial</Portuguese>
+    <Russian>Начальная дальность видимости</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_VD_COMMENT">
     <English>Your view distance when a mission with ALiVE's Player Options starts, kept inside the mission's minimum and maximum. 0 keeps the game's own setting.</English>
+    <Chinesesimp>当带有 ALiVE 玩家选项的任务开始时你的视距，保持在任务的最小值和最大值之内。0 保留游戏自身的设置。</Chinesesimp>
+    <Chinese>帶有 ALiVE 玩家選項的任務開始時你的視距，限制在任務的最小值與最大值之間。0 保留遊戲本身的設定。</Chinese>
+    <Spanish>Tu distancia de visión cuando empieza una misión con las Opciones de jugador de ALiVE, dentro del mínimo y el máximo de la misión. Con 0 se mantiene el ajuste del juego.</Spanish>
+    <French>Votre distance d'affichage au démarrage d'une mission avec les Options du joueur d'ALiVE, maintenue entre le minimum et le maximum de la mission. 0 conserve le réglage du jeu.</French>
+    <Portuguese>Sua distância de visão quando começa uma missão com as Opções do jogador do ALiVE, mantida entre o mínimo e o máximo da missão. 0 mantém a configuração do próprio jogo.</Portuguese>
+    <Russian>Ваша дальность видимости при старте миссии с настройками игрока ALiVE, в пределах минимума и максимума миссии. 0 оставляет настройку самой игры.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_OVD">
     <English>Starting object view distance</English>
+    <Chinesesimp>初始物体视距</Chinesesimp>
+    <Chinese>初始物件視距</Chinese>
+    <Spanish>Distancia inicial de visión de objetos</Spanish>
+    <French>Affichage des objets au départ</French>
+    <Portuguese>Distância inicial de objetos</Portuguese>
+    <Russian>Начальная дальность объектов</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_OVD_COMMENT">
     <English>How far away you see objects such as buildings, trees and vehicles when a mission with ALiVE's Player Options starts, kept inside the mission's limits and never past your view distance. 0 keeps the game's own setting.</English>
+    <Chinesesimp>当带有 ALiVE 玩家选项的任务开始时，你能看到建筑、树木和载具等对象的距离，保持在任务限制之内且绝不超过你的视距。0 保留游戏自身的设置。</Chinesesimp>
+    <Chinese>帶有 ALiVE 玩家選項的任務開始時，你能看見建築、樹木和載具等物件的距離，限制在任務範圍內且絕不超過你的視距。0 保留遊戲本身的設定。</Chinese>
+    <Spanish>A qué distancia ves objetos como edificios, árboles y vehículos cuando empieza una misión con las Opciones de jugador de ALiVE, dentro de los límites de la misión y nunca más allá de tu distancia de visión. Con 0 se mantiene el ajuste del juego.</Spanish>
+    <French>Distance à laquelle vous voyez les objets comme les bâtiments, les arbres et les véhicules au démarrage d'une mission avec les Options du joueur d'ALiVE, maintenue dans les limites de la mission et jamais au-delà de votre distance d'affichage. 0 conserve le réglage du jeu.</French>
+    <Portuguese>A que distância você vê objetos como edifícios, árvores e veículos quando começa uma missão com as Opções do jogador do ALiVE, mantida dentro dos limites da missão e nunca além da sua distância de visão. 0 mantém a configuração do próprio jogo.</Portuguese>
+    <Russian>Как далеко вы видите объекты, например здания, деревья и технику, при старте миссии с настройками игрока ALiVE, в пределах миссии и не дальше вашей дальности видимости. 0 оставляет настройку самой игры.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_TG">
     <English>Starting terrain detail</English>
+    <Chinesesimp>初始地形细节</Chinesesimp>
+    <Chinese>初始地形細節</Chinese>
+    <Spanish>Detalle inicial del terreno</Spanish>
+    <French>Détail du terrain au départ</French>
+    <Portuguese>Detalhe de terreno inicial</Portuguese>
+    <Russian>Начальная детализация местности</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_TG_COMMENT">
     <English>Your terrain detail when a mission with ALiVE's Player Options starts, kept inside the mission's minimum and maximum. Higher detail shows the ground's shape further out, at some cost to frame rate. "As the mission sets" keeps the mission's own starting level.</English>
+    <Chinesesimp>当带有 ALiVE 玩家选项的任务开始时你的地形细节，保持在任务的最小值和最大值之内。细节越高，远处地面形状显示得越清楚，但会损失一些帧率。“按任务设定”保留任务自身的初始级别。</Chinesesimp>
+    <Chinese>帶有 ALiVE 玩家選項的任務開始時你的地形細節，限制在任務的最小值與最大值之間。細節越高，能在越遠處顯示地面起伏，但會犧牲一些影格率。「依任務設定」保留任務本身的起始等級。</Chinese>
+    <Spanish>Tu detalle de terreno cuando empieza una misión con las Opciones de jugador de ALiVE, dentro del mínimo y el máximo de la misión. Un detalle mayor muestra el relieve del suelo más lejos, a costa de algunos FPS. "Según la misión" mantiene el nivel inicial de la propia misión.</Spanish>
+    <French>Votre niveau de détail du terrain au démarrage d'une mission avec les Options du joueur d'ALiVE, maintenu entre le minimum et le maximum de la mission. Un détail plus élevé montre le relief plus loin, au prix d'un peu de fréquence d'images. "Selon la mission" conserve le niveau de départ de la mission.</French>
+    <Portuguese>Seu detalhe de terreno quando começa uma missão com as Opções do jogador do ALiVE, mantido entre o mínimo e o máximo da missão. Mais detalhe mostra o relevo mais longe, ao custo de um pouco de taxa de quadros. "Como a missão define" mantém o nível inicial da própria missão.</Portuguese>
+    <Russian>Ваша детализация местности при старте миссии с настройками игрока ALiVE, в пределах минимума и максимума миссии. Более высокая детализация показывает рельеф дальше, но немного снижает частоту кадров. «Как задано в миссии» сохраняет начальный уровень миссии.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_TG_1">
     <English>1 - Low</English>
+    <Chinesesimp>1 - 低</Chinesesimp>
+    <Chinese>1 - 低</Chinese>
+    <Spanish>1 - Bajo</Spanish>
+    <French>1 - Faible</French>
+    <Portuguese>1 - Baixo</Portuguese>
+    <Russian>1 - Низкая</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_TG_2">
     <English>2 - Standard</English>
+    <Chinesesimp>2 - 标准</Chinesesimp>
+    <Chinese>2 - 標準</Chinese>
+    <Spanish>2 - Estándar</Spanish>
+    <French>2 - Standard</French>
+    <Portuguese>2 - Padrão</Portuguese>
+    <Russian>2 - Стандартная</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_TG_3">
     <English>3 - High</English>
+    <Chinesesimp>3 - 高</Chinesesimp>
+    <Chinese>3 - 高</Chinese>
+    <Spanish>3 - Alto</Spanish>
+    <French>3 - Élevé</French>
+    <Portuguese>3 - Alto</Portuguese>
+    <Russian>3 - Высокая</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_TG_4">
     <English>4 - Very high</English>
+    <Chinesesimp>4 - 很高</Chinesesimp>
+    <Chinese>4 - 非常高</Chinese>
+    <Spanish>4 - Muy alto</Spanish>
+    <French>4 - Très élevé</French>
+    <Portuguese>4 - Muito alto</Portuguese>
+    <Russian>4 - Очень высокая</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_TG_5">
     <English>5 - Ultra</English>
+    <Chinesesimp>5 - 极高</Chinesesimp>
+    <Chinese>5 - 極高</Chinese>
+    <Spanish>5 - Ultra</Spanish>
+    <French>5 - Ultra</French>
+    <Portuguese>5 - Ultra</Portuguese>
+    <Russian>5 - Ультра</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_TAGSHIDE">
     <English>Hide player tags</English>
+    <Chinesesimp>隐藏玩家名牌</Chinesesimp>
+    <Chinese>隱藏玩家標籤</Chinese>
+    <Spanish>Ocultar etiquetas de jugadores</Spanish>
+    <French>Masquer les noms des joueurs</French>
+    <Portuguese>Ocultar nomes dos jogadores</Portuguese>
+    <Russian>Скрыть метки игроков</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_TAGSHIDE_COMMENT">
     <English>Hides ALiVE's player name tags on your screen, whatever the mission sets.</English>
+    <Chinesesimp>在你的屏幕上隐藏 ALiVE 的玩家名牌，无论任务如何设定。</Chinesesimp>
+    <Chinese>在你的畫面上隱藏 ALiVE 的玩家名稱標籤，不論任務如何設定。</Chinese>
+    <Spanish>Oculta en tu pantalla las etiquetas de nombre de los jugadores de ALiVE, sea lo que sea lo que fije la misión.</Spanish>
+    <French>Masque sur votre écran les étiquettes de nom des joueurs d'ALiVE, quoi que la mission définisse.</French>
+    <Portuguese>Oculta na sua tela as etiquetas de nome de jogadores do ALiVE, seja qual for a configuração da missão.</Portuguese>
+    <Russian>Скрывает на вашем экране метки игроков ALiVE, что бы ни задавала миссия.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_TAGDIST">
     <English>Player tag distance (m)</English>
+    <Chinesesimp>玩家名牌距离 (米)</Chinesesimp>
+    <Chinese>玩家標籤距離（公尺）</Chinese>
+    <Spanish>Distancia de etiquetas (m)</Spanish>
+    <French>Distance des noms de joueurs (m)</French>
+    <Portuguese>Distância dos nomes (m)</Portuguese>
+    <Russian>Дальность меток игроков (м)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_TAGDIST_COMMENT">
     <English>Shows player tags only this close. It can only shorten the mission's distance, never lengthen it. 0 uses the mission's.</English>
+    <Chinesesimp>仅在此距离内显示玩家名牌。它只能缩短任务设定的距离，绝不会加长。0 使用任务的设定。</Chinesesimp>
+    <Chinese>只在這個距離內顯示玩家標籤。只能縮短任務設定的距離，無法加長。0 使用任務的設定。</Chinese>
+    <Spanish>Muestra las etiquetas de jugadores solo a esta distancia o menos. Solo puede acortar la distancia de la misión, nunca ampliarla. Con 0 se usa la de la misión.</Spanish>
+    <French>N'affiche les étiquettes des joueurs qu'à cette distance au maximum. Peut seulement réduire la distance de la mission, jamais l'augmenter. 0 utilise celle de la mission.</French>
+    <Portuguese>Mostra as etiquetas de jogadores só a esta distância. Só pode encurtar a distância da missão, nunca aumentar. 0 usa a da missão.</Portuguese>
+    <Russian>Показывает метки игроков только на таком расстоянии. Может только сократить дистанцию миссии, но не увеличить. 0 использует значение миссии.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_CREW">
     <English>Vehicle crew list</English>
+    <Chinesesimp>载具乘员列表</Chinesesimp>
+    <Chinese>載具乘員清單</Chinese>
+    <Spanish>Lista de tripulación del vehículo</Spanish>
+    <French>Liste d'équipage du véhicule</French>
+    <Portuguese>Lista de tripulação</Portuguese>
+    <Russian>Список экипажа техники</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_CREW_COMMENT">
     <English>Where ALiVE's vehicle crew list sits on your screen. If the mission turns the crew list off, it stays off.</English>
+    <Chinesesimp>ALiVE 的载具乘员列表在屏幕上的位置。如果任务关闭了乘员列表，它将保持关闭。</Chinesesimp>
+    <Chinese>ALiVE 載具乘員清單在你畫面上的位置。若任務關閉乘員清單，它就保持關閉。</Chinese>
+    <Spanish>Dónde aparece en tu pantalla la lista de tripulación de vehículos de ALiVE. Si la misión desactiva la lista de tripulación, sigue desactivada.</Spanish>
+    <French>Emplacement de la liste d'équipage du véhicule d'ALiVE sur votre écran. Si la mission désactive la liste d'équipage, elle reste désactivée.</French>
+    <Portuguese>Onde fica na sua tela a lista de tripulação de veículos do ALiVE. Se a missão desativar a lista, ela continua desativada.</Portuguese>
+    <Russian>Где на вашем экране находится список экипажа техники ALiVE. Если миссия выключает список экипажа, он остаётся выключенным.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_TABLET">
     <English>Tablet style</English>
+    <Chinesesimp>平板样式</Chinesesimp>
+    <Chinese>平板樣式</Chinese>
+    <Spanish>Estilo de tableta</Spanish>
+    <French>Style de tablette</French>
+    <Portuguese>Estilo do tablet</Portuguese>
+    <Russian>Стиль планшета</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_TABLET_COMMENT">
     <English>The look of ALiVE's tablets on your screen. As the mission sets is usually Automatic, which picks by scenario: Vietnam for S.O.G. Prairie Fire, WW2 for Spearhead 1944, Cold War for CUP, Global Mobilization and CSLA terrains, Modern anywhere else. Pick one to always see that one. Modern uses a wider screen where your monitor has room for it.</English>
+    <Chinesesimp>ALiVE 平板在你屏幕上的外观。“按任务设定”通常为“自动”，按场景选择：S.O.G. Prairie Fire 用越南风格，Spearhead 1944 用二战风格，CUP、Global Mobilization 和 CSLA 地形用冷战风格，其他地方用现代风格。选定其中一种即可始终看到它。现代风格在显示器有空间时使用更宽的屏幕。</Chinesesimp>
+    <Chinese>ALiVE 平板在你畫面上的外觀。「依任務設定」通常是「自動」，依場景挑選：S.O.G. Prairie Fire 用越戰，Spearhead 1944 用二戰，CUP、Global Mobilization 和 CSLA 地形用冷戰，其他地方用現代。挑選其中一種即可永遠看到那一種。若你的螢幕有空間，現代樣式會使用較寬的畫面。</Chinese>
+    <Spanish>El aspecto de las tabletas de ALiVE en tu pantalla. Según la misión suele ser Automático, que elige según el escenario: Vietnam para S.O.G. Prairie Fire, Segunda Guerra Mundial para Spearhead 1944, Guerra Fría para terrenos de CUP, Global Mobilization y CSLA, y Moderno en cualquier otro. Elige uno para ver siempre ese. Moderno usa una pantalla más ancha cuando tu monitor tiene espacio para ella.</Spanish>
+    <French>Apparence des tablettes ALiVE sur votre écran. Selon la mission correspond en général à Automatique, qui choisit selon le décor: Vietnam pour S.O.G. Prairie Fire, WW2 pour Spearhead 1944, Guerre froide pour les terrains CUP, Global Mobilization et CSLA, Moderne partout ailleurs. Choisissez-en une pour toujours voir celle-ci. Moderne utilise un écran plus large quand votre moniteur en a la place.</French>
+    <Portuguese>A aparência dos tablets do ALiVE na sua tela. Como a missão define geralmente é Automático, que escolhe pelo cenário: Vietnã no S.O.G. Prairie Fire, WW2 no Spearhead 1944, Guerra Fria em terrenos do CUP, Global Mobilization e CSLA, Moderno em qualquer outro. Escolha um para ver sempre esse. Moderno usa uma tela mais larga quando seu monitor tem espaço.</Portuguese>
+    <Russian>Внешний вид планшетов ALiVE на вашем экране. «Как задано в миссии» обычно означает «Авто (по сценарию)», то есть выбор по сценарию: Вьетнам для S.O.G. Prairie Fire, Вторая мировая для Spearhead 1944, холодная война для местностей CUP, Global Mobilization и CSLA, современный везде ещё. Выберите один, чтобы всегда видеть его. Современный использует более широкий экран, если на вашем мониторе есть место.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_MISSION">
     <English>As the mission sets</English>
+    <Chinesesimp>按任务设定</Chinesesimp>
+    <Chinese>依任務設定</Chinese>
+    <Spanish>Según la misión</Spanish>
+    <French>Selon la mission</French>
+    <Portuguese>Como a missão define</Portuguese>
+    <Russian>Как задано в миссии</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_RIGHT">
     <English>Right</English>
+    <Chinesesimp>右</Chinesesimp>
+    <Chinese>右</Chinese>
+    <Spanish>Derecha</Spanish>
+    <French>Droite</French>
+    <Portuguese>Direita</Portuguese>
+    <Russian>Справа</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_LEFT">
     <English>Left</English>
+    <Chinesesimp>左</Chinesesimp>
+    <Chinese>左</Chinese>
+    <Spanish>Izquierda</Spanish>
+    <French>Gauche</French>
+    <Portuguese>Esquerda</Portuguese>
+    <Russian>Слева</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_OFF">
     <English>Off</English>
+    <Chinesesimp>关闭</Chinesesimp>
+    <Chinese>關閉</Chinese>
+    <Spanish>Desactivado</Spanish>
+    <French>Désactivé</French>
+    <Portuguese>Desativado</Portuguese>
+    <Russian>Выкл.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_MSG">
     <English>Task and radio updates</English>
+    <Chinesesimp>任务与无线电更新</Chinesesimp>
+    <Chinese>任務與無線電更新</Chinese>
+    <Spanish>Avisos de tareas y radio</Spanish>
+    <French>Infos de tâches et radio</French>
+    <Portuguese>Atualizações de tarefas e rádio</Portuguese>
+    <Russian>Обновления задач и радио</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_MSG_COMMENT">
     <English>How C2ISTAR task updates, the Hearts and Minds hold countdown and Combat Support's radio messages reach you. Chat lines keep the radio in side chat, as it always was.</English>
+    <Chinesesimp>C2ISTAR 任务更新、争取民心的坚守倒计时和战斗支援的无线电消息以何种方式传达给你。“聊天消息”让无线电仍像以往一样显示在阵营频道。</Chinesesimp>
+    <Chinese>C2ISTAR 任務更新、「爭取民心」固守倒數以及戰鬥支援無線電訊息傳達給你的方式。聊天訊息會像以往一樣讓無線電訊息顯示在陣營頻道。</Chinese>
+    <Spanish>Cómo te llegan las actualizaciones de tareas de C2ISTAR, la cuenta atrás de control de Corazones y mentes y los mensajes de radio de Apoyo de combate. Líneas de chat mantiene la radio en el chat de bando, como siempre.</Spanish>
+    <French>Façon dont vous recevez les mises à jour de tâches C2ISTAR, le compte à rebours de tenue des Cœurs et esprits et les messages radio du Soutien de combat joueur. Lignes de chat garde la radio dans le canal de camp, comme depuis toujours.</French>
+    <Portuguese>Como chegam até você as atualizações de tarefas do C2ISTAR, a contagem regressiva de Corações e Mentes e as mensagens de rádio do Apoio de Combate. Linhas de chat mantém o rádio no chat do lado, como sempre foi.</Portuguese>
+    <Russian>Как до вас доходят обновления задач C2ISTAR, отсчёт удержания «Сердца и умы» и радиосообщения боевой поддержки. «Строки чата» оставляют радио в чате стороны, как было всегда.</Russian>
 </Key>
 <Key ID="STR_ALIVE_SETTINGS_CMDMSG">
     <English>AI Commander announcements</English>
@@ -251,142 +684,395 @@
     <Portuguese>Anúncios do Comandante IA</Portuguese>
     <Russian>Объявления ИИ-командира</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_CMDMSG_COMMENT">
     <English>How your AI Commander's key moments (an objective taken or lost, an attack on one it holds, reinforcements arriving, an assault going in together, the landing ashore) and its Force Report reach you, when the mission maker has turned them on. Chat lines keep them in side chat from HQ, as before.</English>
     <Chinese>當任務製作者開啟這些功能時，己方AI指揮官的關鍵時刻（奪取或失去目標、己方據點遭到攻擊、增援抵達、突擊同時展開、登陸完成）以及兵力報告以何種方式顯示給你。聊天選項會將其保留在來自總部的陣營頻道中，與以前相同。</Chinese>
     <Chinesesimp>当任务制作者开启这些功能时，己方AI指挥官的关键时刻（夺取或失去目标、己方据点遭到攻击、增援抵达、突击同时展开、登陆完成）以及兵力报告以何种方式显示给你。聊天选项会将其保留在来自总部的阵营频道中，与以前相同。</Chinesesimp>
     <Spanish>Cómo te llegan los momentos clave de tu Comandante IA (un objetivo tomado o perdido, un ataque contra uno que controla, la llegada de refuerzos, un asalto que entra a la vez, el desembarco completado) y su Informe de fuerzas, cuando el creador de la misión los activa. Las líneas de chat los mantienen en el chat de bando desde el cuartel general, como antes.</Spanish>
     <French>Comment vous parviennent les moments clés de votre commandant IA (un objectif pris ou perdu, une attaque contre un objectif qu'il tient, l'arrivée de renforts, un assaut lancé ensemble, le débarquement terminé) et son Rapport des forces, quand le créateur de la mission les a activés. Les lignes de discussion les gardent dans le canal de camp, depuis le QG, comme avant.</French>
-    <Portuguese>Como te chegam os momentos-chave do teu Comandante IA (um objetivo tomado ou perdido, um ataque a um que ele controla, a chegada de reforços, um assalto que avança em conjunto, o desembarque concluído) e o seu Relatório de forças, quando o criador da missão os ativa. As linhas de chat mantêm-nos no chat do lado, vindos do QG, como antes.</Portuguese>
+    <Portuguese>Como chegam até você os momentos-chave do seu Comandante IA (um objetivo tomado ou perdido, um ataque a um que ele controla, a chegada de reforços, um assalto que avança em conjunto, o desembarque concluído) e o Relatório de forças dele, quando o criador da missão os ativa. As linhas de chat os mantêm no chat do lado, vindos do QG, como antes.</Portuguese>
     <Russian>Как до вас доходят ключевые моменты вашего ИИ-командира (взятый или потерянный объект, атака на удерживаемый объект, прибытие подкреплений, одновременный штурм, завершённая высадка) и его «Доклад о силах», если автор миссии их включил. Строки чата оставляют их в чате стороны от штаба, как раньше.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_MSG_SUB">
     <English>Subtitles</English>
+    <Chinesesimp>字幕</Chinesesimp>
+    <Chinese>字幕</Chinese>
+    <Spanish>Subtítulos</Spanish>
+    <French>Sous-titres</French>
+    <Portuguese>Legendas</Portuguese>
+    <Russian>Субтитры</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_MSG_HINT">
     <English>Hints</English>
+    <Chinesesimp>提示</Chinesesimp>
+    <Chinese>提示</Chinese>
+    <Spanish>Avisos</Spanish>
+    <French>Astuces</French>
+    <Portuguese>Dicas</Portuguese>
+    <Russian>Подсказки</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_MSG_CHAT">
     <English>Chat lines</English>
+    <Chinesesimp>聊天消息</Chinesesimp>
+    <Chinese>聊天訊息</Chinese>
+    <Spanish>Líneas de chat</Spanish>
+    <French>Lignes de chat</French>
+    <Portuguese>Linhas de chat</Portuguese>
+    <Russian>Строки чата</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_TASKGROUP">
     <English>Group target tasks</English>
+    <Chinesesimp>小组目标任务</Chinesesimp>
+    <Chinese>小隊目標任務</Chinese>
+    <Spanish>Agrupar tareas de objetivos</Spanish>
+    <French>Tâches de cibles du groupe</French>
+    <Portuguese>Tarefas de alvo do grupo</Portuguese>
+    <Russian>Группировать задачи по целям</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_WIDELIST">
     <English>Wider task list</English>
+    <Chinesesimp>加宽任务列表</Chinesesimp>
+    <Chinese>加寬任務清單</Chinese>
+    <Spanish>Lista de tareas más ancha</Spanish>
+    <French>Liste des tâches élargie</French>
+    <Portuguese>Lista de tarefas mais larga</Portuguese>
+    <Russian>Широкий список задач</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_WIDELIST_COMMENT">
     <English>Makes the list of tasks, notes and log pages on the map screen wider, so long task names aren't cut off. The text beside it moves right to make room. Turn it off if another mod also rearranges the map screen.</English>
+    <Chinesesimp>加宽地图界面上的任务、笔记和日志页列表，使长任务名不被截断。旁边的文字会右移以腾出空间。如果另一个模组也在重新排布地图界面，请关闭此项。</Chinesesimp>
+    <Chinese>加寬地圖畫面上的任務、筆記和日誌頁面清單，讓長任務名稱不被截斷。旁邊的文字會右移讓出空間。若另一個模組也重排地圖畫面，請關閉此項。</Chinese>
+    <Spanish>Ensancha la lista de tareas, notas y páginas de registro en la pantalla del mapa para que los nombres largos de las tareas no se corten. El texto de al lado se desplaza a la derecha para dejar sitio. Desactívalo si otro mod también reorganiza la pantalla del mapa.</Spanish>
+    <French>Élargit la liste des tâches, notes et pages de journal de l'écran de carte, pour que les longs noms de tâches ne soient pas coupés. Le texte à côté se décale vers la droite pour faire de la place. Désactivez-le si un autre mod réorganise aussi l'écran de carte.</French>
+    <Portuguese>Deixa mais larga a lista de tarefas, notas e páginas de registro na tela do mapa, para nomes longos de tarefas não serem cortados. O texto ao lado vai para a direita para abrir espaço. Desative se outro mod também reorganizar a tela do mapa.</Portuguese>
+    <Russian>Делает список задач, заметок и страниц журнала на экране карты шире, чтобы длинные названия задач не обрезались. Текст рядом сдвигается вправо, освобождая место. Выключите, если экран карты перестраивает и другой мод.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_TASKGROUP_COMMENT">
     <English>Puts target tasks of one kind (air defences to suppress, high-value targets, vehicles, infantry, insurgent assets) under one entry in your task list, each target a task under it. Off gives every target its own entry. Tasks you already have stay where they are.</English>
+    <Chinesesimp>将同一类目标任务（需压制的防空设施、高价值目标、载具、步兵、叛军设施）归在任务列表的一个条目下，每个目标作为其下的一个任务。关闭则每个目标单独成条。你已有的任务保持原位。</Chinesesimp>
+    <Chinese>將同一類的目標任務（要壓制的防空、高價值目標、載具、步兵、叛軍資產）放在任務清單的單一條目下，每個目標是其下的一項任務。關閉則每個目標各有自己的條目。你已經接到的任務維持原位。</Chinese>
+    <Spanish>Agrupa las tareas de objetivos de un mismo tipo (defensas aéreas que suprimir, objetivos de alto valor, vehículos, infantería, recursos insurgentes) bajo una sola entrada en tu lista de tareas, con cada objetivo como una tarea dentro. Desactivado, cada objetivo tiene su propia entrada. Las tareas que ya tienes se quedan donde están.</Spanish>
+    <French>Regroupe les tâches de cibles d'un même type (défenses antiaériennes à neutraliser, cibles de haute valeur, véhicules, infanterie, ressources insurgées) sous une seule entrée de votre liste de tâches, chaque cible étant une tâche en dessous. Désactivé, chaque cible a sa propre entrée. Les tâches que vous avez déjà restent où elles sont.</French>
+    <Portuguese>Coloca as tarefas de alvo do mesmo tipo (defesas aéreas a suprimir, alvos de alto valor, veículos, infantaria, meios insurgentes) sob uma única entrada na sua lista de tarefas, com cada alvo como uma tarefa dentro dela. Desativado, cada alvo tem sua própria entrada. As tarefas que você já tem ficam onde estão.</Portuguese>
+    <Russian>Помещает задачи по целям одного вида (подавление ПВО, важные цели, техника, пехота, средства повстанцев) под одной записью в списке задач, каждая цель отдельной задачей под ней. Если выключено, у каждой цели своя запись. Уже имеющиеся задачи остаются на месте.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_PINS">
     <English>Map pins and markers</English>
+    <Chinesesimp>地图图钉和标记</Chinesesimp>
+    <Chinese>地圖標記點與標記</Chinese>
+    <Spanish>Chinchetas y marcadores del mapa</Spanish>
+    <French>Repères et marqueurs de carte</French>
+    <Portuguese>Pinos e marcadores do mapa</Portuguese>
+    <Russian>Значки и маркеры на карте</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_PINS_COMMENT">
     <English>How ALiVE's markers look on the map: tasks (also in the task list), units, FOBs, rally points and soldiers' reports. ALiVE pins, the default, show Arma's own icon for each kind of task, place or unit in white on your side's NATO frame: a blue box for BLUFOR, a red diamond for OPFOR, a green square for Independent and a purple box for civilians. Arma default uses the game's own markers instead. Pins that mark the enemy, such as a threat or an ambush, use the enemy's frame. Tasks you already have keep their pin until they change.</English>
+    <Chinesesimp>ALiVE 标记在地图上的外观：任务（任务列表中亦然）、单位、FOB、集结点和士兵的报告。默认的 ALiVE 图钉会在你方的 NATO 边框上用白色显示 Arma 自带的各类任务、地点或单位图标：BLUFOR 为蓝色方框，OPFOR 为红色菱形，独立军为绿色正方形，平民为紫色方框。Arma 默认则改用游戏自带标记。标记敌情（如威胁或伏击）的图钉使用敌方边框。你已有的任务在变化前保留原图钉。</Chinesesimp>
+    <Chinese>ALiVE 標記在地圖上的外觀：任務（任務清單中也一樣）、單位、FOB、集結點和士兵回報。ALiVE 標記點（預設）以白色顯示 Arma 本身的各類任務、地點或單位圖示，外框為你陣營的 NATO 框：BLUFOR 為藍色方框，OPFOR 為紅色菱形，獨立陣營為綠色正方形，平民為紫色方框。Arma 預設則改用遊戲本身的標記。標示敵方的標記點（例如威脅或伏擊）使用敵方外框。你已經接到的任務會保留其標記點直到任務變動。</Chinese>
+    <Spanish>Cómo se ven en el mapa los marcadores de ALiVE: tareas (también en la lista de tareas), unidades, FOB, puntos de reunión e informes de soldados. Chinchetas de ALiVE, la opción por defecto, muestra el icono propio de Arma de cada tipo de tarea, lugar o unidad en blanco sobre el marco NATO de tu bando: un cuadro azul para BLUFOR, un rombo rojo para OPFOR, un cuadrado verde para Independiente y un cuadro morado para civiles. Predeterminado de Arma usa en su lugar los marcadores del juego. Las chinchetas que marcan al enemigo, como una amenaza o una emboscada, usan el marco del enemigo. Las tareas que ya tienes conservan su chincheta hasta que cambien.</Spanish>
+    <French>Apparence des marqueurs d'ALiVE sur la carte: tâches (aussi dans la liste des tâches), unités, FOB, points de ralliement et rapports des soldats. Repères ALiVE, le choix par défaut, affiche en blanc l'icône d'Arma correspondant à chaque type de tâche, de lieu ou d'unité, sur le cadre OTAN de votre camp: un rectangle bleu pour BLUFOR, un losange rouge pour OPFOR, un carré vert pour Indépendant et un rectangle violet pour les civils. Par défaut d'Arma utilise à la place les marqueurs du jeu. Les repères désignant l'ennemi, comme une menace ou une embuscade, utilisent le cadre ennemi. Les tâches que vous avez déjà gardent leur repère jusqu'à ce qu'elles changent.</French>
+    <Portuguese>Como os marcadores do ALiVE aparecem no mapa: tarefas (também na lista de tarefas), unidades, FOBs, pontos de reunião e relatórios dos soldados. Pinos ALiVE, o padrão, mostram o ícone do próprio Arma para cada tipo de tarefa, local ou unidade em branco sobre a moldura NATO do seu lado: caixa azul para BLUFOR, losango vermelho para OPFOR, quadrado verde para Independente e caixa roxa para civis. Padrão do Arma usa os marcadores do próprio jogo. Pinos que marcam o inimigo, como uma ameaça ou uma emboscada, usam a moldura do inimigo. As tarefas que você já tem mantêm o pino até mudarem.</Portuguese>
+    <Russian>Как выглядят маркеры ALiVE на карте: задачи (и в списке задач), юниты, FOB, точки сбора и донесения солдат. «Значки ALiVE», по умолчанию, показывают собственный значок Arma для каждого вида задачи, места или юнита белым на рамке NATO вашей стороны: синий квадрат для BLUFOR, красный ромб для OPFOR, зелёный квадрат для Независимых и фиолетовый прямоугольник для гражданских. «Как в Arma» использует стандартные маркеры игры. Значки, отмечающие противника, например угрозу или засаду, используют рамку противника. Уже имеющиеся задачи сохраняют свой значок, пока не изменятся.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_PINS_ALIVE">
     <English>ALiVE pins</English>
+    <Chinesesimp>ALiVE 图钉</Chinesesimp>
+    <Chinese>ALiVE 標記點</Chinese>
+    <Spanish>Chinchetas de ALiVE</Spanish>
+    <French>Repères ALiVE</French>
+    <Portuguese>Pinos ALiVE</Portuguese>
+    <Russian>Значки ALiVE</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_PINS_DEFAULT">
     <English>Arma default</English>
+    <Chinesesimp>Arma 默认</Chinesesimp>
+    <Chinese>Arma 預設</Chinese>
+    <Spanish>Predeterminado de Arma</Spanish>
+    <French>Par défaut d'Arma</French>
+    <Portuguese>Padrão do Arma</Portuguese>
+    <Russian>Как в Arma</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_MAPLAYER">
     <English>Tidy map labels</English>
+    <Chinesesimp>整理地图标签</Chinesesimp>
+    <Chinese>整理地圖標籤</Chinese>
+    <Spanish>Ordenar etiquetas del mapa</Spanish>
+    <French>Étiquettes de carte ordonnées</French>
+    <Portuguese>Organizar rótulos do mapa</Portuguese>
+    <Russian>Опрятные подписи на карте</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_MAPLAYER_COMMENT">
     <English>ALiVE writes the names of its own map markers (FOBs, rally points, tasks) itself and moves each one to a free spot beside its marker, so names don't print over each other. A name with no room beside its marker is left off until you zoom in, apart from FOBs, which always keep theirs. With Task pins on, FOBs and rally points use ALiVE's pins too. Off shows them the way Arma draws them.</English>
+    <Chinesesimp>ALiVE 自行书写其地图标记（FOB、集结点、任务）的名称，并将每个名称移到标记旁的空位，以免名称相互重叠。标记旁没有空间放名称时，名称会暂不显示，直到你放大地图，但 FOB 除外，它始终保留名称。开启任务图钉时，FOB 和集结点也使用 ALiVE 的图钉。关闭则按 Arma 的方式绘制。</Chinesesimp>
+    <Chinese>ALiVE 會自行寫出其地圖標記（FOB、集結點、任務）的名稱，並將每個名稱移到標記旁的空位，避免名稱互相重疊。標記旁沒有空間的名稱會在你放大前不顯示，FOB 例外，一律保留名稱。任務標記點開啟時，FOB 和集結點也使用 ALiVE 的標記點。關閉則照 Arma 的方式顯示。</Chinese>
+    <Spanish>ALiVE escribe él mismo los nombres de sus marcadores de mapa (FOB, puntos de reunión, tareas) y mueve cada uno a un hueco libre junto a su marcador para que no se superpongan. Un nombre sin sitio junto a su marcador se omite hasta que acerques el zoom, salvo los de las FOB, que siempre se conservan. Con las chinchetas de tarea activadas, las FOB y los puntos de reunión también usan las chinchetas de ALiVE. Desactivado, se muestran como los dibuja Arma.</Spanish>
+    <French>ALiVE écrit lui-même les noms de ses marqueurs de carte (FOB, points de ralliement, tâches) et déplace chacun vers un emplacement libre à côté de son marqueur, pour que les noms ne se chevauchent pas. Un nom sans place à côté de son marqueur n'est pas affiché tant que vous ne zoomez pas, sauf pour les FOB, qui gardent toujours le leur. Avec les repères de tâche activés, les FOB et points de ralliement utilisent aussi les repères ALiVE. Désactivé, ils s'affichent comme Arma les dessine.</French>
+    <Portuguese>O próprio ALiVE escreve os nomes dos seus marcadores no mapa (FOBs, pontos de reunião, tarefas) e move cada um para um espaço livre ao lado do marcador, para os nomes não se sobreporem. Um nome sem espaço ao lado do marcador fica de fora até você aproximar o zoom, exceto os de FOBs, que sempre aparecem. Com os pinos de tarefa ligados, FOBs e pontos de reunião também usam pinos ALiVE. Desativado, aparecem como o Arma os desenha.</Portuguese>
+    <Russian>ALiVE сам подписывает свои маркеры на карте (FOB, точки сбора, задачи) и переносит каждую подпись на свободное место рядом с маркером, чтобы названия не накладывались. Подпись, для которой рядом нет места, не показывается, пока вы не приблизите карту, кроме FOB: их названия есть всегда. Если включены значки задач, FOB и точки сбора тоже используют значки ALiVE. Если выключено, они показываются так, как их рисует Arma.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_PINALPHA">
     <English>Map pin opacity (%)</English>
+    <Chinesesimp>地图图钉不透明度 (%)</Chinesesimp>
+    <Chinese>地圖標記點不透明度（%）</Chinese>
+    <Spanish>Opacidad de chinchetas (%)</Spanish>
+    <French>Opacité des repères (%)</French>
+    <Portuguese>Opacidade dos pinos (%)</Portuguese>
+    <Russian>Непрозрачность значков карты (%)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_PINALPHA_COMMENT">
     <English>How solid ALiVE's pins and unit markers look on the map. Lower lets more of the terrain show through them; their names stay fully readable. 100 is fully solid.</English>
+    <Chinesesimp>ALiVE 图钉和单位标记在地图上的不透明度。数值越低，越能透出地形；名称保持完全可读。100 为完全不透明。</Chinesesimp>
+    <Chinese>ALiVE 標記點和單位標記在地圖上的不透明程度。數值越低，越能透出下方地形；名稱仍完全可讀。100 為完全不透明。</Chinese>
+    <Spanish>La opacidad de las chinchetas y marcadores de unidades de ALiVE en el mapa. Un valor bajo deja ver más el terreno a través de ellos; sus nombres se siguen leyendo perfectamente. 100 es totalmente opaco.</Spanish>
+    <French>Opacité des repères et marqueurs d'unités ALiVE sur la carte. Une valeur plus basse laisse davantage voir le terrain à travers; leurs noms restent parfaitement lisibles. 100 est totalement opaque.</French>
+    <Portuguese>O quão sólidos os pinos e marcadores de unidade do ALiVE aparecem no mapa. Menor deixa ver mais o terreno através deles; os nomes continuam totalmente legíveis. 100 é totalmente sólido.</Portuguese>
+    <Russian>Насколько плотными выглядят на карте значки ALiVE и маркеры юнитов. Чем меньше, тем сильнее сквозь них видна местность; подписи остаются полностью читаемыми. 100 даёт полную непрозрачность.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_UI">
     <English>Interaction menu</English>
+    <Chinesesimp>互动菜单</Chinesesimp>
+    <Chinese>互動選單</Chinese>
+    <Spanish>Menú de interacción</Spanish>
+    <French>Menu d'interaction</French>
+    <Portuguese>Menu de interação</Portuguese>
+    <Russian>Меню взаимодействия</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_UI_COMMENT">
     <English>Scroll wheel, ACE interaction menu or both for rally points, talking to soldiers and FOBs. ACE without ACE loaded falls back to the scroll wheel. Applies when the mission starts.</English>
+    <Chinesesimp>集结点、与士兵交谈和 FOB 使用鼠标滚轮、ACE 互动菜单还是两者。未加载 ACE 时选 ACE 会回退到鼠标滚轮。任务开始时生效。</Chinesesimp>
+    <Chinese>集結點、與士兵交談和 FOB 使用滑鼠滾輪、ACE 互動選單或兩者。未載入 ACE 時選 ACE 會改用滑鼠滾輪。於任務開始時套用。</Chinese>
+    <Spanish>Rueda del ratón, menú de interacción ACE o ambos para los puntos de reunión, hablar con soldados y las FOB. ACE sin ACE cargado recurre a la rueda del ratón. Se aplica al empezar la misión.</Spanish>
+    <French>Molette de la souris, menu d'interaction ACE ou les deux pour les points de ralliement, la discussion avec les soldats et les FOB. ACE sans ACE chargé revient à la molette. S'applique au démarrage de la mission.</French>
+    <Portuguese>Roda do mouse, menu de interação ACE ou ambos para pontos de reunião, conversa com soldados e FOBs. ACE sem o ACE carregado volta para a roda do mouse. Vale quando a missão começa.</Portuguese>
+    <Russian>Колесо мыши, меню взаимодействия ACE или оба варианта для точек сбора, разговоров с солдатами и FOB. Вариант ACE без загруженного ACE заменяется колесом мыши. Применяется при старте миссии.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_ACTCOL_ON">
     <English>Colour ALiVE actions</English>
+    <Chinesesimp>为 ALiVE 操作上色</Chinesesimp>
+    <Chinese>ALiVE 動作上色</Chinese>
+    <Spanish>Colorear acciones de ALiVE</Spanish>
+    <French>Colorer les actions ALiVE</French>
+    <Portuguese>Colorir ações ALiVE</Portuguese>
+    <Russian>Цветные действия ALiVE</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_ACTCOL_ON_COMMENT">
     <English>Show ALiVE's scroll-wheel actions in the colour below, so they stand out from the game's and other mods' actions. Actions that already have their own colour keep it. Applies to actions added after the change, so after a respawn or at the next mission.</English>
+    <Chinesesimp>用下面的颜色显示 ALiVE 的鼠标滚轮操作，使其区别于游戏和其他模组的操作。已有自身颜色的操作保持原色。仅适用于更改后添加的操作，因此需重生后或下一个任务才生效。</Chinesesimp>
+    <Chinese>以下方顏色顯示 ALiVE 的滾輪動作，使其有別於遊戲和其他模組的動作。本身已有顏色的動作維持原色。套用於變更之後新增的動作，也就是重生後或下一場任務。</Chinese>
+    <Spanish>Muestra las acciones de ALiVE en la rueda del ratón en el color de abajo, para que destaquen sobre las del juego y las de otros mods. Las acciones que ya tienen color propio lo conservan. Se aplica a las acciones añadidas después del cambio, es decir, tras reaparecer o en la próxima misión.</Spanish>
+    <French>Affiche les actions à la molette d'ALiVE dans la couleur ci-dessous, pour les distinguer de celles du jeu et des autres mods. Les actions qui ont déjà leur propre couleur la gardent. S'applique aux actions ajoutées après la modification, donc après une réapparition ou à la prochaine mission.</French>
+    <Portuguese>Mostra as ações do ALiVE na roda do mouse na cor abaixo, para se destacarem das ações do jogo e de outros mods. Ações que já têm cor própria a mantêm. Vale para ações adicionadas depois da mudança, ou seja, após um respawn ou na próxima missão.</Portuguese>
+    <Russian>Показывать действия ALiVE в колесе мыши цветом, указанным ниже, чтобы они выделялись среди действий игры и других модов. Действия, у которых уже есть свой цвет, сохраняют его. Применяется к действиям, добавленным после изменения, то есть после возрождения или в следующей миссии.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_ACTCOL">
     <English>Action colour</English>
+    <Chinesesimp>操作颜色</Chinesesimp>
+    <Chinese>動作顏色</Chinese>
+    <Spanish>Color de acciones</Spanish>
+    <French>Couleur des actions</French>
+    <Portuguese>Cor da ação</Portuguese>
+    <Russian>Цвет действий</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_ACTCOL_COMMENT">
     <English>The colour of ALiVE's scroll-wheel actions when Colour ALiVE actions is ticked.</English>
+    <Chinesesimp>勾选“为 ALiVE 操作上色”时，ALiVE 鼠标滚轮操作的颜色。</Chinesesimp>
+    <Chinese>勾選「ALiVE 動作上色」時，ALiVE 滾輪動作的顏色。</Chinese>
+    <Spanish>El color de las acciones de ALiVE en la rueda del ratón cuando Colorear acciones de ALiVE está marcado.</Spanish>
+    <French>Couleur des actions à la molette d'ALiVE quand Colorer les actions ALiVE est coché.</French>
+    <Portuguese>A cor das ações do ALiVE na roda do mouse quando Colorir ações ALiVE está marcado.</Portuguese>
+    <Russian>Цвет действий ALiVE в колесе мыши, когда отмечено «Цветные действия ALiVE».</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_HINTTIME">
     <English>ALiVE hint time on screen</English>
+    <Chinesesimp>ALiVE 提示停留时间</Chinesesimp>
+    <Chinese>ALiVE 提示顯示時間</Chinese>
+    <Spanish>Duración de avisos de ALiVE</Spanish>
+    <French>Durée des astuces ALiVE</French>
+    <Portuguese>Tempo das dicas ALiVE na tela</Portuguese>
+    <Russian>Время подсказки ALiVE на экране</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_HINTTIME_COMMENT">
     <English>Seconds an ALiVE hint stays on screen before ALiVE clears it. 0 leaves it to the game. Where the hint box sits and how big it is are set in the game's Options, Game, Layout (Hints).</English>
+    <Chinesesimp>ALiVE 提示在屏幕上停留多少秒后被 ALiVE 清除。0 则交给游戏决定。提示框的位置和大小在游戏的 选项 &gt; 游戏 &gt; 布局（提示）中设置。</Chinesesimp>
+    <Chinese>ALiVE 提示在畫面上停留幾秒後由 ALiVE 清除。0 代表交由遊戲處理。提示框的位置與大小在遊戲的「選項」、「遊戲」、「版面配置」（提示）中設定。</Chinese>
+    <Spanish>Segundos que un aviso de ALiVE permanece en pantalla antes de que ALiVE lo borre. Con 0 lo decide el juego. La posición y el tamaño del cuadro de avisos se ajustan en Opciones, Juego, Disposición (Consejos) del juego.</Spanish>
+    <French>Nombre de secondes pendant lesquelles une astuce ALiVE reste à l'écran avant qu'ALiVE l'efface. 0 laisse le jeu décider. L'emplacement et la taille du cadre d'astuce se règlent dans Options, Jeu, Disposition (Astuces) du jeu.</French>
+    <Portuguese>Segundos que uma dica do ALiVE fica na tela antes de o ALiVE removê-la. 0 deixa por conta do jogo. A posição e o tamanho da caixa de dicas são definidos em Opções, Jogo, Layout (Dicas) do jogo.</Portuguese>
+    <Russian>Сколько секунд подсказка ALiVE остаётся на экране, пока ALiVE её не уберёт. 0 оставляет это игре. Положение и размер окна подсказок задаются в настройках игры: Options, Game, Layout (Hints).</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_HINTSIZE">
     <English>ALiVE hint text size</English>
+    <Chinesesimp>ALiVE 提示文字大小</Chinesesimp>
+    <Chinese>ALiVE 提示文字大小</Chinese>
+    <Spanish>Tamaño de texto de avisos</Spanish>
+    <French>Taille du texte des astuces ALiVE</French>
+    <Portuguese>Tamanho do texto das dicas</Portuguese>
+    <Russian>Размер текста подсказок ALiVE</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_HINTSIZE_COMMENT">
     <English>The size of the text, and of the logo, in ALiVE's hints.</English>
+    <Chinesesimp>ALiVE 提示中文字和标志的大小。</Chinesesimp>
+    <Chinese>ALiVE 提示中文字和標誌的大小。</Chinese>
+    <Spanish>El tamaño del texto, y del logo, en los avisos de ALiVE.</Spanish>
+    <French>Taille du texte, et du logo, dans les astuces d'ALiVE.</French>
+    <Portuguese>O tamanho do texto, e do logotipo, nas dicas do ALiVE.</Portuguese>
+    <Russian>Размер текста и логотипа в подсказках ALiVE.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_HINTSIZE_NORMAL">
     <English>Normal</English>
+    <Chinesesimp>正常</Chinesesimp>
+    <Chinese>正常</Chinese>
+    <Spanish>Normal</Spanish>
+    <French>Normal</French>
+    <Portuguese>Normal</Portuguese>
+    <Russian>Обычный</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_HINTSIZE_SMALL">
     <English>Small</English>
+    <Chinesesimp>小</Chinesesimp>
+    <Chinese>小</Chinese>
+    <Spanish>Pequeño</Spanish>
+    <French>Petite</French>
+    <Portuguese>Pequena</Portuguese>
+    <Russian>Малый</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_HINTLOGO">
     <English>Show the ALiVE logo in hints</English>
+    <Chinesesimp>在提示中显示 ALiVE 标志</Chinesesimp>
+    <Chinese>在提示中顯示 ALiVE 標誌</Chinese>
+    <Spanish>Logo de ALiVE en los avisos</Spanish>
+    <French>Logo ALiVE dans les astuces</French>
+    <Portuguese>Logotipo ALiVE nas dicas</Portuguese>
+    <Russian>Логотип ALiVE в подсказках</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_HINTLOGO_COMMENT">
     <English>Show the ALiVE logo at the top of ALiVE's hints. Untick it for a shorter hint.</English>
+    <Chinesesimp>在 ALiVE 提示顶部显示 ALiVE 标志。取消勾选可让提示更短。</Chinesesimp>
+    <Chinese>在 ALiVE 提示頂端顯示 ALiVE 標誌。取消勾選可讓提示更短。</Chinese>
+    <Spanish>Muestra el logo de ALiVE en la parte superior de los avisos de ALiVE. Desmárcalo para que el aviso sea más corto.</Spanish>
+    <French>Affiche le logo ALiVE en haut des astuces d'ALiVE. Décochez pour une astuce plus courte.</French>
+    <Portuguese>Mostra o logotipo ALiVE no topo das dicas do ALiVE. Desmarque para uma dica mais curta.</Portuguese>
+    <Russian>Показывать логотип ALiVE вверху подсказок ALiVE. Снимите отметку, чтобы подсказка стала короче.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_UI_SCROLL">
     <English>Scroll wheel</English>
+    <Chinesesimp>鼠标滚轮</Chinesesimp>
+    <Chinese>滑鼠滾輪</Chinese>
+    <Spanish>Rueda del ratón</Spanish>
+    <French>Molette de la souris</French>
+    <Portuguese>Roda do mouse</Portuguese>
+    <Russian>Колесо мыши</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_UI_ACE">
     <English>ACE interaction menu</English>
+    <Chinesesimp>ACE 互动菜单</Chinesesimp>
+    <Chinese>ACE 互動選單</Chinese>
+    <Spanish>Menú de interacción ACE</Spanish>
+    <French>Menu d'interaction ACE</French>
+    <Portuguese>Menu de interação ACE</Portuguese>
+    <Russian>Меню взаимодействия ACE</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_UI_BOTH">
     <English>Both</English>
+    <Chinesesimp>两者</Chinesesimp>
+    <Chinese>兩者</Chinese>
+    <Spanish>Ambos</Spanish>
+    <French>Les deux</French>
+    <Portuguese>Ambos</Portuguese>
+    <Russian>Оба</Russian>
 </Key>
 <Key ID="STR_ALIVE_MODULE">
     <English>ALiVE</English>
     <Chinesesimp>ALiVE</Chinesesimp>
     <Spanish>ALiVE</Spanish>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RADIO_LOG">
     <English>Radio Log</English>
     <Chinesesimp>无线电记录</Chinesesimp>
     <Spanish>Registro de radio</Spanish>
+    <Chinese>無線電紀錄</Chinese>
+    <French>Journal radio</French>
+    <Portuguese>Registro de rádio</Portuguese>
+    <Russian>Радиожурнал</Russian>
 </Key>
 <Key ID="STR_ALIVE_SYSTEM">
     <English>ALiVE System</English>
     <Chinesesimp>ALiVE 系统</Chinesesimp>
     <Spanish>Sistema ALiVE</Spanish>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_DEBUG">
     <English>Enable Debug:</English>
     <Chinesesimp>启用调试:</Chinesesimp>
     <Spanish>Activar depuración:</Spanish>
+    <Chinese>啟用除錯：</Chinese>
+    <French>Activer le débogage:</French>
+    <Portuguese>Ativar depuração:</Portuguese>
+    <Russian>Включить отладку:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_DEBUG_COMMENT">
     <English>Turns on debug for the garbage collector only, which then writes its progress to the RPT log. Other ALiVE modules have their own debug settings.</English>
     <Chinesesimp>仅对垃圾回收器启用调试，启用后它会将运行进度写入 RPT 日志。其他 ALiVE 模块有各自的调试设置。</Chinesesimp>
     <Spanish>Activa la depuración solo del recolector de basura, que entonces escribe su progreso en el registro RPT. Los demás módulos de ALiVE tienen sus propios ajustes de depuración.</Spanish>
+    <Chinese>僅開啟垃圾清理器的除錯，之後它會將進度寫入 RPT 日誌。其他 ALiVE 模組有自己的除錯設定。</Chinese>
+    <French>Active le débogage du ramasse-miettes uniquement, qui écrit alors sa progression dans le journal RPT. Les autres modules ALiVE ont leurs propres réglages de débogage.</French>
+    <Portuguese>Ativa a depuração só do coletor de lixo, que então grava o progresso no log RPT. Outros módulos do ALiVE têm suas próprias configurações de depuração.</Portuguese>
+    <Russian>Включает отладку только для сборщика мусора, который затем пишет о ходе работы в лог RPT. У других модулей ALiVE свои настройки отладки.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_DEBUG_ALL">
     <English>Debug All Modules:</English>
+    <Chinesesimp>调试所有模块:</Chinesesimp>
+    <Chinese>所有模組除錯：</Chinese>
+    <Spanish>Depurar todos los módulos:</Spanish>
+    <French>Déboguer tous les modules:</French>
+    <Portuguese>Depurar todos os módulos:</Portuguese>
+    <Russian>Отладка всех модулей:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_DEBUG_ALL_COMMENT">
     <English>When Yes, every ALiVE module in the mission starts with its debug on, whatever its own debug setting says: markers on the map and progress in the RPT log. When No, each module keeps its own setting. Debug costs performance on a big mission, so use it for testing. Default No.</English>
+    <Chinesesimp>设为“是”时，任务中每个 ALiVE 模块启动时都开启调试，无论其自身的调试设置如何：地图上显示标记，RPT 日志记录进度。设为“否”时，每个模块保留自己的设置。调试在大型任务中会消耗性能，因此请仅用于测试。默认“否”。</Chinesesimp>
+    <Chinese>設為是時，任務中每個 ALiVE 模組啟動時都會開啟除錯，不論其自身的除錯設定如何：地圖上的標記和 RPT 日誌中的進度。設為否時，各模組沿用自己的設定。除錯在大型任務上會影響效能，請用於測試。預設否。</Chinese>
+    <Spanish>Con Sí, todos los módulos de ALiVE de la misión empiezan con la depuración activada, diga lo que diga su propio ajuste: marcadores en el mapa y progreso en el registro RPT. Con No, cada módulo mantiene su ajuste. La depuración cuesta rendimiento en una misión grande, así que úsala para hacer pruebas. Por defecto, No.</Spanish>
+    <French>Sur Oui, chaque module ALiVE de la mission démarre avec son débogage activé, quel que soit son propre réglage: marqueurs sur la carte et progression dans le journal RPT. Sur Non, chaque module garde son réglage. Le débogage coûte en performances sur une grande mission: utilisez-le pour tester. Par défaut: Non.</French>
+    <Portuguese>Quando Sim, todo módulo ALiVE da missão começa com a depuração ligada, seja qual for a configuração de depuração dele: marcadores no mapa e progresso no log RPT. Quando Não, cada módulo mantém a própria configuração. A depuração custa desempenho em uma missão grande, então use para testes. Padrão Não.</Portuguese>
+    <Russian>Если «Да», каждый модуль ALiVE в миссии запускается с включённой отладкой, что бы ни стояло в его настройке отладки: маркеры на карте и ход работы в логе RPT. Если «Нет», у каждого модуля остаётся своя настройка. Отладка снижает производительность в большой миссии, поэтому используйте её для проверки. По умолчанию: нет.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_REQUIRES_ALIVE">
@@ -403,10 +1089,15 @@
     <Chinese>ALiVE (必需)</Chinese>
     <Portuguese>ALiVE (obrigatório)</Portuguese>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_REQUIRES_ALIVE_VERSIONING">
     <English>ALiVE Versioning:</English>
     <Chinesesimp>ALiVE 的版本:</Chinesesimp>
     <Spanish>Control de versión de ALiVE:</Spanish>
+    <Chinese>ALiVE 版本檢查：</Chinese>
+    <French>Versions ALiVE:</French>
+    <Portuguese>Versionamento do ALiVE:</Portuguese>
+    <Russian>Версионирование ALiVE:</Russian>
 </Key>
 <Key ID="STR_ALIVE_REQUIRES_ALIVE_VERSIONING_COMMENT">
     <English>Will output a warning or kick players on version mismatch.</English>
@@ -429,7 +1120,7 @@
     <Chinesesimp>整合:供 LAMBS 使用的 ALiVE 炮兵</Chinesesimp>
     <Chinese>整合:供 LAMBS 使用的 ALiVE 砲兵</Chinese>
     <Spanish>Integrar: artillería de ALiVE para LAMBS</Spanish>
-    <French>Intégrer : artillerie ALiVE pour LAMBS</French>
+    <French>Intégrer: artillerie ALiVE pour LAMBS</French>
     <Portuguese>Integrar: artilharia do ALiVE para o LAMBS</Portuguese>
     <Russian>Интеграция: артиллерия ALiVE для LAMBS</Russian>
 </Key>
@@ -439,7 +1130,7 @@
     <Chinesesimp>“其他 AI 模组”设为“整合”时有效。否(默认):LAMBS 的火力请求按 ALiVE 自己的规则交给 ALiVE 军事炮兵。\n是:此外,ALiVE 空闲且有弹药的炮兵连也提供给 LAMBS 自行射击。LAMBS 打出的炮弹从该连的弹药数中扣除,之后该连进入冷却。</Chinesesimp>
     <Chinese>「其他 AI 模組」設為「整合」時有效。否(預設):LAMBS 的火力請求依 ALiVE 自己的規則交給 ALiVE 軍事砲兵。\n是:此外,ALiVE 閒置且有彈藥的砲兵連也提供給 LAMBS 自行射擊。LAMBS 打出的砲彈從該連的彈藥數中扣除,之後該連進入冷卻。</Chinese>
     <Spanish>Con Otros mods de IA en Integrar. No (por defecto): las peticiones de fuego de LAMBS van a la Artillería Militar de ALiVE con las reglas de ALiVE.\nSí: además, las baterías de ALiVE libres y con munición se ofrecen a LAMBS para que dispare él mismo. Los proyectiles que dispara LAMBS se descuentan de la batería, que después se enfría.</Spanish>
-    <French>Avec Autres mods d'IA sur Intégrer. Non (par défaut) : les demandes de tir de LAMBS vont à l'Artillerie militaire d'ALiVE selon les règles d'ALiVE.\nOui : en plus, les batteries ALiVE libres et approvisionnées sont proposées à LAMBS pour qu'il tire lui-même. Les obus tirés par LAMBS sont décomptés de la batterie, qui refroidit ensuite.</French>
+    <French>Avec Autres mods d'IA sur Intégrer. Non (par défaut): les demandes de tir de LAMBS vont à l'Artillerie militaire d'ALiVE selon les règles d'ALiVE.\nOui: en plus, les batteries ALiVE libres et approvisionnées sont proposées à LAMBS pour qu'il tire lui-même. Les obus tirés par LAMBS sont décomptés de la batterie, qui refroidit ensuite.</French>
     <Portuguese>Com Outros mods de IA em Integrar. Não (padrão): os pedidos de fogo do LAMBS vão para a Artilharia Militar do ALiVE segundo as regras do ALiVE.\nSim: além disso, as baterias do ALiVE livres e com munição são oferecidas ao LAMBS para disparar por conta própria. Os projéteis que o LAMBS dispara são descontados da bateria, que depois arrefece.</Portuguese>
     <Russian>Когда «Другие моды ИИ» в режиме «Интеграция». Нет (по умолчанию): запросы огня от LAMBS идут в Военную артиллерию ALiVE по правилам ALiVE.\nДа: кроме того, свободные батареи ALiVE с боезапасом предлагаются LAMBS, чтобы он вёл огонь сам. Выпущенные LAMBS снаряды списываются с батареи, после чего она остывает.</Russian>
 </Key>
@@ -449,7 +1140,7 @@
     <Chinesesimp>整合:营地守卫使用 LAMBS 营地任务</Chinesesimp>
     <Chinese>整合:營地守衛使用 LAMBS 營地任務</Chinese>
     <Spanish>Integrar: los guardias de campamento usan el campamento de LAMBS</Spanish>
-    <French>Intégrer : les gardes de camp utilisent le camp LAMBS</French>
+    <French>Intégrer: les gardes de camp utilisent le camp LAMBS</French>
     <Portuguese>Integrar: os guardas do acampamento usam o acampamento do LAMBS</Portuguese>
     <Russian>Интеграция: охрана лагеря использует лагерь LAMBS</Russian>
 </Key>
@@ -464,10 +1155,8 @@ Yes: guards at Military Placement's random camps, and at a custom objective's co
 是:軍事部署隨機營地以及自訂目標的建築群或野戰指揮部的守衛改用 LAMBS 營地任務在營地周圍休整:圍在中央、操作那裡的武器、部分進入帳篷和小屋,直到遭到射擊。他們仍然守住營地。</Chinese>
     <Spanish>Con Otros mods de IA en Integrar. No (por defecto): los guardias de un campamento lo guarnecen como los guardias de ALiVE.
 Sí: los guardias de los campamentos aleatorios de Colocación Militar y de la composición o el cuartel de campaña de un objetivo personalizado descansan en el campamento con la tarea de campamento de LAMBS: alrededor del centro, en las armas que haya, algunos en tiendas y casetas, hasta que reciben fuego. Siguen defendiendo el campamento.</Spanish>
-    <French>Avec Autres mods d'IA sur Intégrer. Non (par défaut) : les gardes d'un camp le tiennent en garnison comme les gardes ALiVE.
-Oui : les gardes des camps aléatoires du Placement militaire et de la composition ou du QG de campagne d'un objectif personnalisé se reposent au camp avec la tâche de camp de LAMBS : autour du centre, sur les armes présentes, certains dans les tentes et cabanes, jusqu'à ce qu'ils soient pris sous le feu. Ils tiennent toujours le camp.</French>
-    <Portuguese>Com Outros mods de IA em Integrar. Não (padrão): os guardas de um acampamento guarnecem-no como os guardas do ALiVE.
-Sim: os guardas dos acampamentos aleatórios do Posicionamento Militar e da composição ou QG de campanha de um objetivo personalizado descansam no acampamento com a tarefa de acampamento do LAMBS: à volta do centro, nas armas que houver, alguns nas tendas e cabanas, até ficarem sob fogo. Continuam a defender o acampamento.</Portuguese>
+    <French>Avec Autres mods d'IA sur Intégrer. Non (par défaut): les gardes d'un camp le tiennent en garnison comme les gardes ALiVE.&#10;Oui: les gardes des camps aléatoires du Déploiement militaire et de la composition ou du QG de campagne d'un objectif personnalisé se reposent au camp avec la tâche de camp de LAMBS: autour du centre, sur les armes présentes, certains dans les tentes et cabanes, jusqu'à ce qu'ils soient pris sous le feu. Ils tiennent toujours le camp.</French>
+    <Portuguese>Precisa de Outros mods de IA em Integrar.&#10;Não (padrão): os guardas de um acampamento o guarnecem como os guardas do ALiVE sempre fazem.&#10;Sim: os guardas dos acampamentos aleatórios do Posicionamento militar, e da composição ou do QG de campo de um objetivo personalizado, usam a tarefa de acampamento do LAMBS: ficam ao redor do centro, nas armas que houver, alguns nas tendas e cabanas, até ficarem sob fogo. Continuam defendendo o acampamento.</Portuguese>
     <Russian>Когда «Другие моды ИИ» в режиме «Интеграция». Нет (по умолчанию): охрана лагеря занимает его как гарнизон ALiVE.
 Да: охрана случайных лагерей Военного размещения и композиции или полевого штаба пользовательской цели отдыхает в лагере по задаче лагеря LAMBS: вокруг центра, у имеющегося оружия, часть в палатках и хижинах, пока не попадёт под огонь. Они по-прежнему удерживают лагерь.</Russian>
 </Key>
@@ -477,7 +1166,7 @@ Sim: os guardas dos acampamentos aleatórios do Posicionamento Militar e da comp
     <Chinesesimp>整合:调试</Chinesesimp>
     <Chinese>整合:除錯</Chinese>
     <Spanish>Integrar: depuración</Spanish>
-    <French>Intégrer : débogage</French>
+    <French>Intégrer: débogage</French>
     <Portuguese>Integrar: depuração</Portuguese>
     <Russian>Интеграция: отладка</Russian>
 </Key>
@@ -488,100 +1177,198 @@ Sim: os guardas dos acampamentos aleatórios do Posicionamento Militar e da comp
     <Chinese>「其他 AI 模組」設為「整合」時,把 ALiVE 對 LAMBS Danger 所做的事記錄到 RPT(行首為 ALiVE LAMBS:)。[&quot;stats&quot;] call ALiVE_fnc_lambs 記錄計數器。</Chinese>
     <Spanish>Con Otros mods de IA en Integrar, registra en el RPT lo que ALiVE hace con LAMBS Danger (las líneas empiezan por ALiVE LAMBS:). [&quot;stats&quot;] call ALiVE_fnc_lambs registra los contadores.</Spanish>
     <French>Avec Autres mods d'IA sur Intégrer, consigne dans le RPT ce qu'ALiVE fait avec LAMBS Danger (les lignes commencent par ALiVE LAMBS:). [&quot;stats&quot;] call ALiVE_fnc_lambs consigne les compteurs.</French>
-    <Portuguese>Com Outros mods de IA em Integrar, regista no RPT o que o ALiVE faz com o LAMBS Danger (as linhas começam por ALiVE LAMBS:). [&quot;stats&quot;] call ALiVE_fnc_lambs regista os contadores.</Portuguese>
+    <Portuguese>Com Outros mods de IA em Integrar, registra no RPT o que o ALiVE faz com o LAMBS Danger (as linhas começam por ALiVE LAMBS:). ["stats"] call ALiVE_fnc_lambs registra os contadores.</Portuguese>
     <Russian>Когда «Другие моды ИИ» в режиме «Интеграция», записывает в RPT, что ALiVE делает с LAMBS Danger (строки начинаются с ALiVE LAMBS:). [&quot;stats&quot;] call ALiVE_fnc_lambs записывает счётчики.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_DISABLESAVE">
     <English>Disable Default SP Save:</English>
     <Chinesesimp>禁用默认SP(偏好设定?)保存:</Chinesesimp>
     <Spanish>Desactivar guardado SP por defecto:</Spanish>
+    <Chinese>停用預設單人存檔：</Chinese>
+    <French>Désactiver la sauvegarde solo:</French>
+    <Portuguese>Desativar save padrão no SP:</Portuguese>
+    <Russian>Отключить стандартное SP-сохранение:</Russian>
 </Key>
 <Key ID="STR_ALIVE_DISABLESAVE_COMMENT">
     <English>Default SP saving can cause out memory crashes.  Use local saving in ALiVE Data instead.</English>
     <Chinesesimp>默认SP保存可能会导致内存崩溃。使用本地保存ALiVE数据代替前者。</Chinesesimp>
     <Spanish>El guardado SP por defecto puede provocar cierres por falta de memoria. Usa en su lugar el guardado local del módulo ALiVE Data.</Spanish>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_DISABLEMARKERS">
     <English>Disable Adv Markers:</English>
     <Chinesesimp>禁用高级标记:</Chinesesimp>
     <Spanish>Desactivar marcadores avanzados:</Spanish>
+    <Chinese>停用進階標記：</Chinese>
+    <French>Désactiver les marqueurs avancés:</French>
+    <Portuguese>Desativar marcadores avançados:</Portuguese>
+    <Russian>Отключить расширенные маркеры:</Russian>
 </Key>
 <Key ID="STR_ALIVE_DISABLEMARKERS_COMMENT">
     <English>Disable persistent advanced Markers.</English>
     <Chinesesimp>禁用持久的高级标记。</Chinesesimp>
     <Spanish>Desactiva los marcadores avanzados persistentes.</Spanish>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_MARKERS_OWNMAP">
     <English>Adv Markers On Own Map Only:</English>
     <Chinesesimp>高级标记仅显示在自己的地图上:</Chinesesimp>
     <Spanish>Marcadores avanzados solo en el mapa propio:</Spanish>
+    <Chinese>進階標記僅顯示於自己的地圖：</Chinese>
+    <French>Marqueurs avancés: sa carte seule:</French>
+    <Portuguese>Marc. avançados só no próprio mapa:</Portuguese>
+    <Russian>Расш. маркеры только на своей карте:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_MARKERS_OWNMAP_COMMENT">
     <English>Each player's Advanced Markers appear on their own map only, so information has to be passed by radio. With the Tablet option, the ALiVE Tablet still shows every marker the player could normally see while it is open.</English>
     <Chinesesimp>每名玩家的高级标记只出现在自己的地图上，信息需要通过无线电传达。选择平板选项时，ALiVE 平板打开期间仍会显示该玩家通常可见的所有标记。</Chinesesimp>
     <Spanish>Los marcadores avanzados de cada jugador solo aparecen en su propio mapa, así que la información debe pasarse por radio. Con la opción de la tableta, la tableta ALiVE sigue mostrando, mientras está abierta, todos los marcadores que el jugador vería normalmente.</Spanish>
+    <Chinese>每位玩家的進階標記只顯示在自己的地圖上，因此情報必須透過無線電傳遞。使用平板選項時，開啟 ALiVE 平板期間仍會顯示玩家平常能看到的所有標記。</Chinese>
+    <French>Les marqueurs avancés de chaque joueur n'apparaissent que sur sa propre carte: les informations doivent donc passer par radio. Avec l'option tablette, la tablette ALiVE montre quand même, tant qu'elle est ouverte, tous les marqueurs que le joueur pourrait normalement voir.</French>
+    <Portuguese>Os Marcadores avançados de cada jogador aparecem só no próprio mapa, então a informação precisa ser passada por rádio. Com a opção do tablet, o Tablet ALiVE ainda mostra, enquanto aberto, todos os marcadores que o jogador normalmente veria.</Portuguese>
+    <Russian>Расширенные маркеры каждого игрока видны только на его карте, поэтому сведения приходится передавать по радио. С вариантом для планшета планшет ALiVE, пока открыт, по-прежнему показывает все маркеры, которые игрок мог бы видеть обычно.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_MARKERS_OWNMAP_VANILLA">
     <English>Map Markers And Drawings Too:</English>
     <Chinesesimp>地图标记和绘图也一样:</Chinesesimp>
     <Spanish>También marcadores y dibujos del mapa:</Spanish>
+    <Chinese>地圖標記與繪圖也一併：</Chinese>
+    <French>Aussi les marqueurs et dessins:</French>
+    <Portuguese>Também marcadores e desenhos do mapa:</Portuguese>
+    <Russian>Также маркеры и рисунки карты:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_MARKERS_OWNMAP_VANILLA_COMMENT">
     <English>Yes: the normal map markers and lines a player places show on their own map only. Teammates don't see them, in any channel. With "Yes, the Tablet shows all" above, they still show while the ALiVE Tablet is open. Works only when Adv Markers On Own Map Only is set.</English>
     <Chinesesimp>是：玩家放置的普通地图标记和线条只出现在自己的地图上，队友在任何频道都看不到。上方选择"是，平板显示全部"时，ALiVE 平板打开期间仍会显示。仅在设置了"高级标记仅显示在自己的地图上"时生效。</Chinesesimp>
     <Spanish>Sí: los marcadores y líneas normales que pone un jugador solo aparecen en su propio mapa. Sus compañeros no los ven, en ningún canal. Con "Sí, la tableta muestra todos" arriba, se siguen viendo mientras la tableta ALiVE está abierta. Solo funciona si Marcadores avanzados solo en el mapa propio está activado.</Spanish>
+    <Chinese>是：玩家放置的一般地圖標記和線條只顯示在自己的地圖上。隊友在任何頻道都看不到。若上方設為「是，平板顯示全部」，開啟 ALiVE 平板時仍會顯示。僅在設定了「進階標記僅顯示於自己的地圖」時有效。</Chinese>
+    <French>Oui: les marqueurs et lignes de carte normaux qu'un joueur place n'apparaissent que sur sa propre carte. Ses coéquipiers ne les voient sur aucun canal. Avec "Oui, la tablette montre tout" ci-dessus, ils s'affichent quand même tant que la tablette ALiVE est ouverte. Fonctionne seulement quand Marqueurs avancés: sa carte seule est activé.</French>
+    <Portuguese>Sim: os marcadores e linhas normais que um jogador coloca no mapa aparecem só no próprio mapa. Os companheiros não os veem, em nenhum canal. Com "Sim, o tablet mostra tudo" acima, eles ainda aparecem enquanto o Tablet ALiVE está aberto. Só funciona quando Marc. avançados só no próprio mapa está definido.</Portuguese>
+    <Russian>Да: обычные маркеры и линии на карте, поставленные игроком, видны только на его карте. Товарищи их не видят ни в одном канале. С вариантом выше «Да, планшет показывает всё» они всё же видны, пока открыт планшет ALiVE. Работает, только если задано «Расш. маркеры только на своей карте».</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_MARKERS_OWNMAP_OFF">
     <English>No</English>
     <Chinesesimp>否</Chinesesimp>
     <Spanish>No</Spanish>
+    <Chinese>否</Chinese>
+    <French>Non</French>
+    <Portuguese>Não</Portuguese>
+    <Russian>Нет</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_MARKERS_OWNMAP_TABLET">
     <English>Yes, the Tablet shows all</English>
     <Chinesesimp>是，平板显示全部</Chinesesimp>
     <Spanish>Sí, la tableta muestra todos</Spanish>
+    <Chinese>是，平板顯示全部</Chinese>
+    <French>Oui, la tablette montre tout</French>
+    <Portuguese>Sim, o tablet mostra tudo</Portuguese>
+    <Russian>Да, планшет показывает всё</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_MARKERS_OWNMAP_OWN">
     <English>Yes, the Tablet too</English>
     <Chinesesimp>是，平板也一样</Chinesesimp>
     <Spanish>Sí, también la tableta</Spanish>
+    <Chinese>是，平板也一併</Chinese>
+    <French>Oui, la tablette aussi</French>
+    <Portuguese>Sim, o tablet também</Portuguese>
+    <Russian>Да, и планшет тоже</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALiVE_PAUSEMODULES">
     <English>Auto Pause:</English>
     <Chinesesimp>自动暂停:</Chinesesimp>
     <Spanish>Pausa automática:</Spanish>
+    <Chinese>自動暫停：</Chinese>
+    <French>Pause automatique:</French>
+    <Portuguese>Pausa automática:</Portuguese>
+    <Russian>Автопауза:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALiVE_PAUSEMODULES_COMMENT">
     <English>Pauses virtual AI, the AI Commander, CQB and ambient civilians when no players are on the server. Reinforcement deliveries wait and Force Pool income stops until a player joins.</English>
     <Chinesesimp>当没有玩家存在时,将自动暂停vAI、AI指挥官、CQB和Amb Civs。增援运送会原地等待，兵力池收入也会停止，直到有玩家加入。</Chinesesimp>
     <Spanish>Pausa automáticamente la IA virtual, el Comandante IA, CQB y los civiles ambientales si no hay jugadores en el servidor. Las entregas de refuerzos esperan y los ingresos de la reserva de fuerzas se detienen hasta que entre un jugador.</Spanish>
+    <Chinese>伺服器上沒有玩家時，暫停虛擬 AI、AI 指揮官、CQB 和環境平民。增援運送會等待，兵力池收入停止，直到有玩家加入。</Chinese>
+    <French>Met en pause l'IA virtualisée, le commandant IA, le CQB et les civils d'ambiance quand aucun joueur n'est sur le serveur. Les livraisons de renforts attendent et les revenus de la Réserve de forces s'arrêtent jusqu'à l'arrivée d'un joueur.</French>
+    <Portuguese>Pausa a IA virtual, o Comandante IA, o CQB e os civis ambientais quando não há jogadores no servidor. As entregas de reforços esperam e a renda da Reserva de forças para até um jogador entrar.</Portuguese>
+    <Russian>Ставит на паузу виртуальный ИИ, ИИ-командира, CQB и фоновых гражданских, когда на сервере нет игроков. Доставка подкреплений ждёт, а доход резерва сил останавливается, пока кто-нибудь не подключится.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALiVE_PAUSEEASEIN">
     <English>Ease In After Idle:</English>
+    <Chinesesimp>空闲后渐进启动:</Chinesesimp>
+    <Chinese>閒置後緩和恢復：</Chinese>
+    <Spanish>Arranque suave tras inactividad:</Spanish>
+    <French>Reprise en douceur après pause:</French>
+    <Portuguese>Retomada suave após ociosidade:</Portuguese>
+    <Russian>Плавный старт после простоя:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALiVE_PAUSEEASEIN_COMMENT">
     <English>With Auto Pause on: when the first player joins a paused server, the AI around them start at once and the other modules follow in stages (CQB and civilians, then the AI Commanders and FOBs, then air tasking) over the Ease In Time. Military Logistics holds vehicle convoys and deliveries that would fly (1500 m or more, or over water) until then. Spreads out the work that otherwise all starts in the same minute.</English>
+    <Chinesesimp>开启“自动暂停”时：第一名玩家加入暂停的服务器后，他们周围的 AI 立即启动，其他模块在“渐进启动时间”内分阶段跟进（先是 CQB 和平民，然后是 AI 指挥官和 FOB，最后是空中任务）。在此之前，军事后勤会暂缓载具车队和原本要空运的运输（距离 1500 米及以上或跨水域）。这样可分散原本会在同一分钟启动的工作量。</Chinesesimp>
+    <Chinese>開啟自動暫停時：當第一位玩家加入暫停中的伺服器，其周圍的 AI 立即啟動，其他模組則在「緩和恢復時間」內分階段跟上（先是 CQB 和平民，接著 AI 指揮官和 FOB，最後空中任務派遣）。在此之前，軍事後勤會暫緩載具車隊以及需要空運的運送（1500 公尺以上或跨水域）。這能分散原本全在同一分鐘啟動的工作。</Chinese>
+    <Spanish>Con la Pausa automática activada: cuando el primer jugador se une a un servidor en pausa, la IA a su alrededor arranca enseguida y los demás módulos siguen por fases (CQB y civiles, después los Comandantes IA y las FOB, después las órdenes aéreas) a lo largo del tiempo de arranque suave. La Logística militar retiene hasta entonces los convoyes de vehículos y las entregas que irían por aire (1500 m o más, o sobre el agua). Reparte el trabajo que de otro modo empezaría todo en el mismo minuto.</Spanish>
+    <French>Avec Pause automatique activée: quand le premier joueur rejoint un serveur en pause, l'IA autour de lui démarre immédiatement et les autres modules suivent par étapes (CQB et civils, puis commandants IA et FOB, puis missions aériennes) sur la Durée de la reprise. La Logistique militaire retient jusque-là les convois de véhicules et les livraisons qui se feraient par les airs (à 1500 m ou plus, ou au-dessus de l'eau). Cela étale le travail qui démarrerait sinon en entier dans la même minute.</French>
+    <Portuguese>Com a Pausa automática ligada: quando o primeiro jogador entra em um servidor pausado, a IA ao redor dele começa na hora e os outros módulos vêm em etapas (CQB e civis, depois os Comandantes IA e FOBs, depois as tarefas aéreas) ao longo do Tempo de retomada. A Logística militar segura comboios de veículos e entregas que iriam pelo ar (1500 m ou mais, ou sobre água) até lá. Isso distribui o trabalho que de outra forma começaria todo no mesmo minuto.</Portuguese>
+    <Russian>Когда «Автопауза» включена: первый игрок, подключившийся к приостановленному серверу, сразу запускает ИИ вокруг себя, а остальные модули включаются поэтапно (CQB и гражданские, затем ИИ-командиры и FOB, затем воздушные задания) за «Время плавного старта». Военная логистика до этого придерживает колонны техники и доставки, которые полетели бы по воздуху (от 1500 м или через воду). Это распределяет работу, которая иначе вся начиналась бы в одну минуту.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALiVE_PAUSEEASEDELAY">
     <English>Ease In Time (s):</English>
+    <Chinesesimp>渐进启动时间 (秒):</Chinesesimp>
+    <Chinese>緩和恢復時間（秒）：</Chinese>
+    <Spanish>Tiempo de arranque suave (s):</Spanish>
+    <French>Durée de la reprise (s):</French>
+    <Portuguese>Tempo de retomada (s):</Portuguese>
+    <Russian>Время плавного старта (с):</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALiVE_PAUSEEASEDELAY_COMMENT">
     <English>Seconds over which the modules start after an idle pause, and how long logistics holds vehicle convoys and deliveries that would fly. 30 to 1800, default 180.</English>
+    <Chinesesimp>空闲暂停后各模块启动所用的秒数，以及后勤暂缓载具车队和原本要空运的运输的时间。30 到 1800，默认 180。</Chinesesimp>
+    <Chinese>閒置暫停後各模組啟動所需的秒數，以及後勤暫緩載具車隊和需空運之運送的時間。30 到 1800，預設 180。</Chinese>
+    <Spanish>Segundos a lo largo de los cuales arrancan los módulos tras una pausa por inactividad, y cuánto tiempo retiene la logística los convoyes de vehículos y las entregas que irían por aire. De 30 a 1800; por defecto, 180.</Spanish>
+    <French>Nombre de secondes sur lequel les modules redémarrent après une pause pour inactivité, et durée pendant laquelle la logistique retient les convois de véhicules et les livraisons par les airs. De 30 à 1800, 180 par défaut.</French>
+    <Portuguese>Segundos ao longo dos quais os módulos começam depois de uma pausa por ociosidade, e por quanto tempo a logística segura comboios de veículos e entregas que iriam pelo ar. De 30 a 1800, padrão 180.</Portuguese>
+    <Russian>Сколько секунд запускаются модули после паузы из-за пустого сервера и сколько логистика придерживает колонны техники и воздушные доставки. От 30 до 1800, по умолчанию 180.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PERFATSTART">
     <English>Performance Monitoring at Start:</English>
     <Chinesesimp>开局时进行性能监测:</Chinesesimp>
     <Spanish>Supervisión de rendimiento al inicio:</Spanish>
+    <Chinese>啟動時效能監控：</Chinese>
+    <French>Suivi des performances au départ:</French>
+    <Portuguese>Monitorar desempenho desde o início:</Portuguese>
+    <Russian>Мониторинг производительности на старте:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PERFATSTART_COMMENT">
     <English>Start sampling the server's performance when the mission starts, every 60 seconds, written to the server RPT as lines starting ALiVE PERF. Admins can also start and stop it from the ALiVE menu (Perf), and Show Perf displays the latest sample.</English>
     <Chinesesimp>任务开始时开始采样服务器性能，每 60 秒一次，以 ALiVE PERF 开头的行写入服务器 RPT。管理员也可以在 ALiVE 菜单（Perf）中开始或停止，“显示性能”会显示最新的采样。</Chinesesimp>
     <Spanish>Empieza a medir el rendimiento del servidor al iniciar la misión, cada 60 segundos, y lo escribe en el RPT del servidor en líneas que empiezan por ALiVE PERF. Los administradores también pueden iniciarlo y detenerlo desde el menú de ALiVE (Perf), y Mostrar rendimiento enseña la última medición.</Spanish>
+    <Chinese>任務開始時開始對伺服器效能取樣，每 60 秒一次，寫入伺服器 RPT，各行以 ALiVE PERF 開頭。管理員也可從 ALiVE 選單（效能）啟動和停止，「顯示效能」會顯示最新取樣。</Chinese>
+    <French>Commence à mesurer les performances du serveur au démarrage de la mission, toutes les 60 secondes, et les écrit dans le RPT du serveur sous forme de lignes commençant par ALiVE PERF. Les admins peuvent aussi démarrer et arrêter la mesure depuis le menu ALiVE (Perf), et Afficher Perf montre la dernière mesure.</French>
+    <Portuguese>Começa a medir o desempenho do servidor quando a missão inicia, a cada 60 segundos, gravando no RPT do servidor em linhas que começam com ALiVE PERF. Os admins também podem iniciar e parar pelo menu do ALiVE (Desempenho), e Mostrar Desempenho exibe a última medição.</Portuguese>
+    <Russian>Начать замерять производительность сервера при старте миссии, каждые 60 секунд; данные пишутся в RPT сервера строками, начинающимися с ALiVE PERF. Администраторы также могут запускать и останавливать это из меню ALiVE (Производительность), а «Показать производительность» выводит последний замер.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_DISABLEADMINACTIONS">
     <English>Disable Admin Actions:</English>
     <Chinesesimp>禁用管理动作(Actions):</Chinesesimp>
     <Spanish>Desactivar acciones de administrador:</Spanish>
+    <Chinese>停用管理員動作：</Chinese>
+    <French>Désactiver les actions admin:</French>
+    <Portuguese>Desativar ações de admin:</Portuguese>
+    <Russian>Отключить действия админа:</Russian>
 </Key>
 <Key ID="STR_ALIVE_DISABLEADMINACTIONS_COMMENT">
     <English>Disable the ALiVE Admin Action functions.</English>
@@ -598,80 +1385,145 @@ Sim: os guardas dos acampamentos aleatórios do Posicionamento Militar e da comp
     <Chinesesimp>禁用玩家后勤,如拾取和移动板条箱,物品等。</Chinesesimp>
     <Spanish>Desactiva la logística de jugador, como recoger y mover cajas, objetos, etc.</Spanish>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_REQUIRES_ALIVE_AI_DISTRIBUTION">
     <English>AI Distribution:</English>
     <Chinesesimp>AI智能分布:</Chinesesimp>
     <Spanish>Distribución de IA:</Spanish>
+    <Chinese>AI 分配：</Chinese>
+    <French>Répartition de l'IA:</French>
+    <Portuguese>Distribuição da IA:</Portuguese>
+    <Russian>Распределение ИИ:</Russian>
 </Key>
 <Key ID="STR_ALIVE_REQUIRES_ALIVE_AI_DISTRIBUTION_COMMENT">
     <English>Activates dynamic AI distribution of all AI to any available headless clients.</English>
     <Chinesesimp>激活动态AI分布,对于所有AI到任何可用的无头客户端。</Chinesesimp>
     <Spanish>Activa la distribución dinámica de toda la IA entre los headless clients disponibles.</Spanish>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALiVE_TABLET_MODEL">
     <English>Tablet Style</English>
     <Chinesesimp>平板样式</Chinesesimp>
     <Spanish>Estilo de tableta</Spanish>
+    <Chinese>平板樣式</Chinese>
+    <French>Style de tablette</French>
+    <Portuguese>Estilo do tablet</Portuguese>
+    <Russian>Стиль планшета</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALiVE_TABLET_MODEL_COMMENT">
     <English>The look of every ALiVE tablet in this mission. Automatic picks it by scenario: Vietnam on S.O.G. Prairie Fire terrains, WW2 on Spearhead 1944 terrains, otherwise by the player's own soldier, then Cold War on CUP, Global Mobilization and CSLA terrains, and Modern anywhere else. Each player can still choose their own in Addon Options.</English>
     <Chinesesimp>本任务中所有ALiVE平板的外观。自动：按场景选择，S.O.G. Prairie Fire地形为越南，Spearhead 1944地形为二战，其次按玩家自己的士兵，再其次CUP、Global Mobilization和CSLA地形为冷战，其他为现代。每位玩家仍可在插件选项中自行选择。</Chinesesimp>
     <Spanish>El aspecto de todas las tabletas ALiVE de esta misión. Automático lo elige según el escenario: Vietnam en terrenos de S.O.G. Prairie Fire, Segunda Guerra Mundial en terrenos de Spearhead 1944, si no según el soldado del propio jugador, luego Guerra Fría en terrenos CUP, Global Mobilization y CSLA, y Moderno en cualquier otro. Cada jugador puede elegir el suyo en las opciones de addons.</Spanish>
+    <Chinese>本任務中所有 ALiVE 平板的外觀。自動依場景挑選：S.O.G. Prairie Fire 地形用越戰，Spearhead 1944 地形用二戰，否則依玩家自己的士兵判斷，接著 CUP、Global Mobilization 和 CSLA 地形用冷戰，其他地方用現代。每位玩家仍可在附加元件選項中自行選擇。</Chinese>
+    <French>Apparence de toutes les tablettes ALiVE de cette mission. Automatique choisit selon le décor: Vietnam sur les terrains S.O.G. Prairie Fire, WW2 sur les terrains Spearhead 1944, sinon selon le soldat du joueur, puis Guerre froide sur les terrains CUP, Global Mobilization et CSLA, et Moderne partout ailleurs. Chaque joueur peut toujours choisir la sienne dans les Options des addons.</French>
+    <Portuguese>A aparência de todos os tablets ALiVE nesta missão. Automático escolhe pelo cenário: Vietnã em terrenos do S.O.G. Prairie Fire, WW2 em terrenos do Spearhead 1944, senão pelo próprio soldado do jogador, depois Guerra Fria em terrenos do CUP, Global Mobilization e CSLA, e Moderno em qualquer outro. Cada jogador ainda pode escolher o seu em Addon Options.</Portuguese>
+    <Russian>Внешний вид всех планшетов ALiVE в этой миссии. «Авто (по сценарию)» выбирает по сценарию: Вьетнам на местностях S.O.G. Prairie Fire, Вторая мировая на местностях Spearhead 1944, иначе по солдату самого игрока, затем холодная война на местностях CUP, Global Mobilization и CSLA и современный везде ещё. Каждый игрок всё равно может выбрать свой в Addon Options.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALiVE_TABLET_AUTO">
     <English>Automatic (by scenario)</English>
     <Chinesesimp>自动（按场景）</Chinesesimp>
     <Spanish>Automático (según el escenario)</Spanish>
+    <Chinese>自動（依情境）</Chinese>
+    <French>Automatique (selon le scénario)</French>
+    <Portuguese>Automático (pelo cenário)</Portuguese>
+    <Russian>Авто (по сценарию)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALiVE_TABLET_MODERN">
     <English>Modern</English>
     <Chinesesimp>现代</Chinesesimp>
     <Spanish>Moderno</Spanish>
+    <Chinese>現代</Chinese>
+    <French>Moderne</French>
+    <Portuguese>Moderno</Portuguese>
+    <Russian>Современный</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALiVE_TABLET_COLDWAR">
     <English>Cold War</English>
     <Chinesesimp>冷战</Chinesesimp>
     <Spanish>Guerra Fría</Spanish>
+    <Chinese>冷戰</Chinese>
+    <French>Guerre froide</French>
+    <Portuguese>Guerra Fria</Portuguese>
+    <Russian>Холодная война</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALiVE_TABLET_VIETNAM">
     <English>Vietnam</English>
     <Chinesesimp>越南</Chinesesimp>
     <Spanish>Vietnam</Spanish>
+    <Chinese>越戰</Chinese>
+    <French>Vietnam</French>
+    <Portuguese>Vietnã</Portuguese>
+    <Russian>Вьетнам</Russian>
 </Key>
 <Key ID="STR_ALiVE_TABLET_WW2">
     <English>WW2</English>
     <Chinesesimp>二战</Chinesesimp>
     <Spanish>Segunda Guerra Mundial</Spanish>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALiVE_GAMEMODE">
     <English>Game Mode</English>
     <Chinesesimp>游戏模式</Chinesesimp>
     <Spanish>Modo de juego</Spanish>
+    <Chinese>遊戲模式</Chinese>
+    <French>Mode de jeu</French>
+    <Portuguese>Modo de jogo</Portuguese>
+    <Russian>Режим игры</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALiVE_GAMEMODE_COMMENT">
     <English>Standard is ALiVE as it has always been. Outbreak is a zombie outbreak, and needs WebKnight's Zombies and Creatures and Improved Melee System (or their DEV versions) loaded: without them the mission does not start, and says which mod is missing. The zombie settings are under OUTBREAK GAME MODE on the Virtual AI System module, which Eden shows once Outbreak is picked here.</English>
-    <Chinesesimp>标准：一直以来的ALiVE。爆发：僵尸爆发模式，需要加载WebKnight's Zombies and Creatures和Improved Melee System（或其DEV版本）；缺少它们时任务不会开始，并会说明缺少哪个模组。</Chinesesimp>
-    <Spanish>Estándar es ALiVE como siempre ha sido. Brote es un brote zombi y necesita cargados WebKnight's Zombies and Creatures e Improved Melee System (o sus versiones DEV): sin ellos la misión no empieza e indica qué mod falta.</Spanish>
+    <Chinesesimp>“标准”即一直以来的 ALiVE。“爆发”是僵尸爆发模式，需要加载 WebKnight's Zombies and Creatures 和 Improved Melee System（或其 DEV 版本）：没有它们任务不会启动，并会说明缺少哪个模组。僵尸设置位于虚拟人工智能系统模块的“爆发游戏模式”下，在此选择“爆发”后 Eden 才会显示。</Chinesesimp>
+    <Spanish>Estándar es ALiVE como siempre ha sido. Brote es un brote zombi y necesita tener cargados Zombies and Creatures e Improved Melee System de WebKnight (o sus versiones DEV): sin ellos la misión no empieza e indica qué mod falta. Los ajustes de zombis están en MODO DE JUEGO BROTE en el módulo Sistema de IA virtual, que Eden muestra cuando aquí se elige Brote.</Spanish>
+    <Chinese>標準就是一向以來的 ALiVE。爆發是殭屍爆發模式，需要載入 WebKnight's Zombies and Creatures 和 Improved Melee System（或其 DEV 版本）：缺少時任務不會啟動，並會指出缺少哪個模組。殭屍設定位於虛擬 AI 系統模組的「爆發遊戲模式」下，在此選擇爆發後 Eden 才會顯示。</Chinese>
+    <French>Standard correspond à ALiVE tel qu'il a toujours été. Épidémie est une invasion de zombies et nécessite le chargement de Zombies and Creatures et d'Improved Melee System de WebKnight (ou leurs versions DEV): sans eux, la mission ne démarre pas et indique le mod manquant. Les réglages des zombies se trouvent sous MODE DE JEU ÉPIDÉMIE dans le module Système d'IA virtuelle, qu'Eden affiche une fois Épidémie choisie ici.</French>
+    <Portuguese>Padrão é o ALiVE como sempre foi. Surto é um apocalipse zumbi e exige WebKnight's Zombies and Creatures e Improved Melee System (ou as versões DEV) carregados: sem eles, a missão não começa e informa qual mod está faltando. As configurações de zumbi ficam em MODO DE JOGO SURTO no módulo Sistema de IA virtual, que o Eden mostra quando Surto é escolhido aqui.</Portuguese>
+    <Russian>«Стандартный» это ALiVE, каким он был всегда. «Эпидемия» это нашествие зомби, для него должны быть загружены WebKnight's Zombies and Creatures и Improved Melee System (или их DEV-версии): без них миссия не запускается и сообщает, какого мода не хватает. Настройки зомби находятся в разделе РЕЖИМ ИГРЫ «ЭПИДЕМИЯ» модуля системы виртуального ИИ; Eden показывает его, когда здесь выбрана «Эпидемия».</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALiVE_ZOMBIESIDE">
     <English>Zombie Side</English>
     <Chinesesimp>僵尸阵营方</Chinesesimp>
     <Spanish>Bando zombi</Spanish>
+    <Chinese>殭屍陣營</Chinese>
+    <French>Camp des zombies</French>
+    <Portuguese>Lado zumbi</Portuguese>
+    <Russian>Сторона зомби</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALiVE_ZOMBIESIDE_COMMENT">
     <English>Outbreak game mode only. The side the zombie factions are on. It is made hostile to every other side except civilians, and ALiVE sends the zombies after civilians itself. Give the zombies a side no human faction uses: humans on the zombie side are bitten too but can't shoot back, and that side's relations with the others are overruled.</English>
-    <Chinesesimp>仅限爆发游戏模式。僵尸阵营所属的一方。它会与除平民外的所有其他方敌对，ALiVE会自行让僵尸追击平民。请给僵尸一个没有人类阵营使用的一方：与僵尸同一方的人类也会被咬，但无法还击，而且该方与其他方的关系会被覆盖。</Chinesesimp>
+    <Chinesesimp>仅限爆发游戏模式。僵尸派系所属的一方。它会与除平民外的所有其他方敌对，ALiVE会自行让僵尸追击平民。请给僵尸一个没有人类派系使用的一方：与僵尸同一方的人类也会被咬，但无法还击，而且该方与其他方的关系会被覆盖。</Chinesesimp>
     <Spanish>Solo en el modo de juego Brote. El bando de las facciones zombi. Se vuelve hostil a todos los demás bandos salvo los civiles, y ALiVE lanza a los zombis contra los civiles por su cuenta. Da a los zombis un bando que no use ninguna facción humana: los humanos del bando zombi también reciben mordiscos pero no pueden devolver el fuego, y las relaciones de ese bando con los demás quedan anuladas.</Spanish>
+    <Chinese>僅限爆發遊戲模式。殭屍派系所在的陣營。它會與平民以外的所有陣營敵對，ALiVE 也會自行派殭屍追捕平民。請給殭屍一個沒有人類派系使用的陣營：殭屍陣營上的人類同樣會被咬，卻無法還擊，而該陣營與其他陣營的關係會被覆蓋。</Chinese>
+    <French>Mode de jeu Épidémie uniquement. Le camp des factions de zombies. Il est rendu hostile à tous les autres camps sauf les civils, et ALiVE envoie lui-même les zombies contre les civils. Donnez aux zombies un camp qu'aucune faction humaine n'utilise: les humains du camp des zombies sont mordus aussi mais ne peuvent pas riposter, et les relations de ce camp avec les autres sont écrasées.</French>
+    <Portuguese>Somente no modo de jogo Surto. O lado em que estão as facções zumbis. Ele fica hostil a todos os outros lados, exceto civis, e o próprio ALiVE manda os zumbis atrás dos civis. Dê aos zumbis um lado que nenhuma facção humana use: humanos no lado zumbi também são mordidos, mas não podem revidar, e as relações desse lado com os outros são anuladas.</Portuguese>
+    <Russian>Только для режима «Эпидемия». Сторона, на которой находятся фракции зомби. Она становится враждебной всем сторонам, кроме гражданских, а за гражданскими ALiVE отправляет зомби сам. Дайте зомби сторону, которую не занимает ни одна человеческая фракция: людей на стороне зомби тоже кусают, но они не могут отстреливаться, а отношения этой стороны с остальными перезаписываются.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALiVE_GAMEMODE_STANDARD">
     <English>Standard</English>
     <Chinesesimp>标准</Chinesesimp>
     <Spanish>Estándar</Spanish>
+    <Chinese>標準</Chinese>
+    <French>Standard</French>
+    <Portuguese>Padrão</Portuguese>
+    <Russian>Стандартный</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALiVE_GAMEMODE_OUTBREAK">
     <English>Outbreak</English>
     <Chinesesimp>爆发</Chinesesimp>
     <Spanish>Brote</Spanish>
+    <Chinese>爆發</Chinese>
+    <French>Épidémie</French>
+    <Portuguese>Surto</Portuguese>
+    <Russian>Эпидемия</Russian>
 </Key>
 <Key ID="STR_ALiVE_TABLET_KEY_BACK">
     <English>Back</English>
@@ -733,6 +1585,7 @@ Sim: os guardas dos acampamentos aleatórios do Posicionamento Militar e da comp
     <Chinesesimp>状态</Chinesesimp>
     <Chinese>狀態</Chinese>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALiVE_TABLET_KEY_SITREP">
     <English>SITREP</English>
     <German>SITREP</German>
@@ -740,13 +1593,18 @@ Sim: os guardas dos acampamentos aleatórios do Posicionamento Militar e da comp
     <Spanish>SITREP</Spanish>
     <Portuguese>SITREP</Portuguese>
     <Russian>СВОДКА</Russian>
-    <Chinesesimp>态势</Chinesesimp>
-    <Chinese>態勢</Chinese>
+    <Chinesesimp>情况报告</Chinesesimp>
+    <Chinese>SITREP</Chinese>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_REQUIRES_USAGE">
     <English>Simply place ALiVE (Required) in the editor and choose the settings as desired. Do not sync it to anything.</English>
     <Chinesesimp>只需在编辑器中放置ALiVE (必需)并根据需要选择设置。不要将它同步到任何东西。</Chinesesimp>
     <Spanish>Simplemente coloca ALiVE (Requerido) en el editor y elige los ajustes que desees. No lo sincronices con nada.</Spanish>
+    <Chinese>只要在編輯器中放置「ALiVE (必需)」並按需要選擇設定即可。不要將它同步到任何物件。</Chinese>
+    <French>Placez simplement ALiVE (Requis) dans l'éditeur et choisissez les réglages voulus. Ne le synchronisez avec rien.</French>
+    <Portuguese>Basta colocar o ALiVE (obrigatório) no editor e escolher as configurações desejadas. Não o sincronize com nada.</Portuguese>
+    <Russian>Просто поставьте ALiVE (обязательный) в редакторе и выберите нужные настройки. Не синхронизируйте его ни с чем.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_MOD_LAUNCHER_ACTION">
@@ -898,12 +1756,13 @@ Sim: os guardas dos acampamentos aleatórios do Posicionamento Militar e da comp
     <Portuguese>Identidade confirmada</Portuguese>
     <Russian>Личность установлена</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_TARGETID_TEXT">
     <English>%1: %2.</English>
     <Chinese>%1：%2。</Chinese>
     <Chinesesimp>%1：%2。</Chinesesimp>
     <Spanish>%1: %2.</Spanish>
-    <French>%1 : %2.</French>
+    <French>%1: %2.</French>
     <Portuguese>%1: %2.</Portuguese>
     <Russian>%1: %2.</Russian>
 </Key>
@@ -970,8 +1829,15 @@ Sim: os guardas dos acampamentos aleatórios do Posicionamento Militar e da comp
     <Portuguese>o informante</Portuguese>
     <Russian>информатор</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_TARGETID_SABOTEUR">
     <English>the saboteur</English>
+    <Chinesesimp>破坏分子</Chinesesimp>
+    <Chinese>破壞者</Chinese>
+    <Spanish>el saboteador</Spanish>
+    <French>le saboteur</French>
+    <Portuguese>o sabotador</Portuguese>
+    <Russian>диверсант</Russian>
 </Key>
 <Key ID="STR_ALIVE_TARGETID_LEADER">
     <English>the local leader</English>
@@ -982,149 +1848,445 @@ Sim: os guardas dos acampamentos aleatórios do Posicionamento Militar e da comp
     <Portuguese>o líder local</Portuguese>
     <Russian>местный лидер</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_TARGETID_TRIGGERMAN">
     <English>the trigger man for an IED near %1</English>
     <Chinese>%1 附近一枚簡易爆炸裝置的引爆者</Chinese>
-    <Chinesesimp>%1 附近一枚简易爆炸装置的引爆者</Chinesesimp>
+    <Chinesesimp>%1 附近一枚简易爆炸装置的引爆手</Chinesesimp>
     <Spanish>el que activa un IED cerca de %1</Spanish>
     <French>l'homme qui déclenche un EEI près de %1</French>
-    <Portuguese>o homem que aciona um IED perto de %1</Portuguese>
+    <Portuguese>o acionador de um IED perto de %1</Portuguese>
     <Russian>тот, кто подрывает СВУ около %1</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_TARGETID_CONTACT">
     <English>the contact you were sent to meet</English>
     <Chinese>你被派去會見的聯絡人</Chinese>
     <Chinesesimp>你被派去会见的联络人</Chinesesimp>
     <Spanish>el contacto con el que debías reunirte</Spanish>
     <French>le contact que vous deviez rencontrer</French>
-    <Portuguese>o contacto que deviam encontrar</Portuguese>
+    <Portuguese>o contato que vocês deviam encontrar</Portuguese>
     <Russian>связной, с которым вас послали встретиться</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_LISTS_NOTSET">
     <English>Not set (use the lists below)</English>
+    <Chinesesimp>未设置（使用下面的列表）</Chinesesimp>
+    <Chinese>未設定（使用下方清單）</Chinese>
+    <Spanish>Sin definir (usar las listas de abajo)</Spanish>
+    <French>Non défini (listes ci-dessous)</French>
+    <Portuguese>Não definido (usar as listas abaixo)</Portuguese>
+    <Russian>Не задано (см. списки ниже)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_LISTS_ALL">
     <English>Everything</English>
+    <Chinesesimp>全部</Chinesesimp>
+    <Chinese>全部</Chinese>
+    <Spanish>Todo</Spanish>
+    <French>Tout</French>
+    <Portuguese>Tudo</Portuguese>
+    <Russian>Всё</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_LISTS_SUPPLIES">
     <English>Supplies only</English>
+    <Chinesesimp>仅补给</Chinesesimp>
+    <Chinese>僅補給品</Chinese>
+    <Spanish>Solo suministros</Spanish>
+    <French>Ravitaillement uniquement</French>
+    <Portuguese>Somente suprimentos</Portuguese>
+    <Russian>Только припасы</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_LISTS_LIGHT">
     <English>Light forces (supplies, cars, trucks, boats, light static weapons, troops)</English>
+    <Chinesesimp>轻装部队（补给、轿车、卡车、船只、轻型固定武器、部队）</Chinesesimp>
+    <Chinese>輕型部隊（補給、汽車、卡車、船艇、輕型固定武器、部隊）</Chinese>
+    <Spanish>Fuerzas ligeras (suministros, coches, camiones, barcos, armas estáticas ligeras, tropas)</Spanish>
+    <French>Forces légères (ravitaillement, voitures, camions, bateaux, armes statiques légères, troupes)</French>
+    <Portuguese>Forças leves (suprimentos, carros, caminhões, barcos, armas estáticas leves, tropas)</Portuguese>
+    <Russian>Лёгкие силы (припасы, легковые машины, грузовики, катера, лёгкое стационарное оружие, бойцы)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_LISTS_STATICS_SUPPLIES">
     <English>Static weapons and supplies</English>
+    <Chinesesimp>固定武器和补给</Chinesesimp>
+    <Chinese>固定武器與補給品</Chinese>
+    <Spanish>Armas estáticas y suministros</Spanish>
+    <French>Armes statiques et ravitaillement</French>
+    <Portuguese>Armas estáticas e suprimentos</Portuguese>
+    <Russian>Стационарное оружие и припасы</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_LISTS_TROOPS">
     <English>Troops only</English>
+    <Chinesesimp>仅部队</Chinesesimp>
+    <Chinese>僅部隊</Chinese>
+    <Spanish>Solo tropas</Spanish>
+    <French>Troupes uniquement</French>
+    <Portuguese>Somente tropas</Portuguese>
+    <Russian>Только войска</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_LISTS_INFANTRY">
     <English>Infantry (supplies, defences, cars, trucks, light static weapons, troops)</English>
+    <Chinesesimp>步兵（补给、防御设施、轿车、卡车、轻型固定武器、部队）</Chinesesimp>
+    <Chinese>步兵（補給、防禦工事、汽車、卡車、輕型固定武器、部隊）</Chinese>
+    <Spanish>Infantería (suministros, defensas, coches, camiones, armas estáticas ligeras, tropas)</Spanish>
+    <French>Infanterie (ravitaillement, défenses, voitures, camions, armes statiques légères, troupes)</French>
+    <Portuguese>Infantaria (suprimentos, defesas, carros, caminhões, armas estáticas leves, tropas)</Portuguese>
+    <Russian>Пехота (припасы, укрепления, легковые машины, грузовики, лёгкое стационарное оружие, бойцы)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_LISTS_MECHANISED">
     <English>Mechanised (Infantry plus APCs and IFVs)</English>
+    <Chinesesimp>机械化（步兵加装甲运兵车和步兵战车）</Chinesesimp>
+    <Chinese>機械化（步兵加 APC 與 IFV）</Chinese>
+    <Spanish>Mecanizado (infantería más APC e IFV)</Spanish>
+    <French>Mécanisé (infanterie, VTT et VCI)</French>
+    <Portuguese>Mecanizado (infantaria mais APCs e IFVs)</Portuguese>
+    <Russian>Механизированные (пехота плюс БТР и БМП)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_LISTS_ARMOURED">
     <English>Armoured (everything but artillery and aircraft)</English>
+    <Chinesesimp>装甲（除火炮和航空器外的全部）</Chinesesimp>
+    <Chinese>裝甲（除火砲與飛機外的全部）</Chinese>
+    <Spanish>Blindado (todo salvo artillería y aeronaves)</Spanish>
+    <French>Blindé (tout sauf artillerie et aéronefs)</French>
+    <Portuguese>Blindado (tudo menos artilharia e aeronaves)</Portuguese>
+    <Russian>Бронетехника (всё, кроме артиллерии и авиации)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_LISTS_AIRFIELD">
     <English>Airfield (supplies, defences, trucks, aircraft)</English>
+    <Chinesesimp>机场（补给、防御、卡车、航空器）</Chinesesimp>
+    <Chinese>機場（補給品、防禦、卡車、飛機）</Chinese>
+    <Spanish>Aeródromo (suministros, defensas, camiones, aeronaves)</Spanish>
+    <French>Aérodrome (ravitaillement, défenses, camions, aéronefs)</French>
+    <Portuguese>Aeródromo (suprimentos, defesas, caminhões, aeronaves)</Portuguese>
+    <Russian>Аэродром (припасы, оборона, грузовики, авиация)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_LISTS_CHECK">
     <English>Check The Lists</English>
+    <Chinesesimp>检查列表</Chinesesimp>
+    <Chinese>檢查各份清單</Chinese>
+    <Spanish>Revisar las listas</Spanish>
+    <French>Vérifier les listes</French>
+    <Portuguese>Verificar as listas</Portuguese>
+    <Russian>Проверить списки</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_LISTS_CHECK_COMMENT">
     <English>Says which list this module uses, what its lists keep, and which names in them aren't a vehicle, crate, soldier, gear item or group in this game. It reads the settings as last saved with OK. What players are finally offered depends on their side and the AI Commanders, so the mission's RPT reports that when it starts.</English>
+    <Chinesesimp>列出本模块使用哪个列表、其列表保留哪些内容，以及其中哪些名称在本游戏中不是载具、箱子、士兵、装备物品或小组。读取的是上次按确定保存的设置。玩家最终能获得什么取决于他们的阵营和 AI 指挥官，因此任务的 RPT 会在任务开始时报告。</Chinesesimp>
+    <Chinese>說明本模組使用哪份清單、其清單保留什麼，以及其中哪些名稱不是本遊戲中的載具、箱子、士兵、裝備物品或群組。讀取最後按「確定」儲存的設定。玩家最終可取得什麼取決於其陣營和 AI 指揮官，因此任務開始時 RPT 會回報。</Chinese>
+    <Spanish>Indica qué lista usa este módulo, qué conservan sus listas y qué nombres de ellas no son un vehículo, caja, soldado, objeto de equipo o grupo de este juego. Lee los ajustes tal como se guardaron por última vez con OK. Lo que finalmente se ofrece a los jugadores depende de su bando y de los Comandantes IA, así que el RPT de la misión lo indica al empezar.</Spanish>
+    <French>Indique quelle liste ce module utilise, ce que ses listes conservent et quels noms qu'elles contiennent ne désignent pas un véhicule, une caisse, un soldat, un objet d'équipement ou un groupe de ce jeu. Il lit les réglages tels qu'enregistrés avec OK. Ce qui est finalement proposé aux joueurs dépend de leur camp et des commandants IA: le RPT de la mission l'indique donc à son démarrage.</French>
+    <Portuguese>Informa qual lista este módulo usa, o que as listas mantêm e quais nomes nelas não são veículo, caixa, soldado, equipamento ou grupo deste jogo. Lê as configurações como foram salvas por último com OK. O que é oferecido aos jogadores no fim depende do lado deles e dos Comandantes IA, então o RPT da missão informa isso quando ela começa.</Portuguese>
+    <Russian>Показывает, какой список использует этот модуль, что хранится в его списках и каких названий из них в этой игре нет среди техники, ящиков, солдат, предметов снаряжения и групп. Читает настройки в том виде, в каком они последний раз сохранены кнопкой OK. Что в итоге предложат игрокам, зависит от их стороны и ИИ-командиров, поэтому об этом сообщается в RPT миссии при её запуске.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_LISTS_CUSTOM">
     <English>Custom (named below)</English>
+    <Chinesesimp>自定义（在下面指定）</Chinesesimp>
+    <Chinese>自訂（下方指定）</Chinese>
+    <Spanish>Personalizado (indicado abajo)</Spanish>
+    <French>Personnalisé (nommé ci-dessous)</French>
+    <Portuguese>Personalizado (nomeado abaixo)</Portuguese>
+    <Russian>Свой набор (указан ниже)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_LISTS_LOGISTICS">
     <English>Logistics (supplies, defences, trucks, boats)</English>
+    <Chinesesimp>后勤（补给、防御、卡车、船只）</Chinesesimp>
+    <Chinese>後勤（補給品、防禦、卡車、船艇）</Chinese>
+    <Spanish>Logística (suministros, defensas, camiones, botes)</Spanish>
+    <French>Logistique (ravitaillement, défenses, camions, bateaux)</French>
+    <Portuguese>Logística (suprimentos, defesas, caminhões, barcos)</Portuguese>
+    <Russian>Логистика (припасы, оборона, грузовики, лодки)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_LISTS_STANDARD_DEFAULT">
     <English>Standard: light forces, one of each model (default)</English>
+    <Chinesesimp>标准：轻装部队，每种型号一个（默认）</Chinesesimp>
+    <Chinese>標準：輕型部隊，每種型號各一（預設）</Chinese>
+    <Spanish>Estándar: fuerzas ligeras, uno de cada modelo (por defecto)</Spanish>
+    <French>Standard: forces légères, un de chaque modèle (par défaut)</French>
+    <Portuguese>Padrão: forças leves, um de cada modelo (padrão)</Portuguese>
+    <Russian>Стандарт: лёгкие силы, по одному экземпляру каждой модели (по умолчанию)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_LISTS_FOB_STANDARD_DEFAULT">
     <English>Standard FOB: infantry, one of each model (default)</English>
+    <Chinesesimp>标准 FOB：步兵，每种型号一个（默认）</Chinesesimp>
+    <Chinese>標準 FOB：步兵，每種型號各一（預設）</Chinese>
+    <Spanish>FOB estándar: infantería, uno de cada modelo (por defecto)</Spanish>
+    <French>FOB standard: infanterie, un de chaque modèle (par défaut)</French>
+    <Portuguese>FOB padrão: infantaria, um de cada modelo (padrão)</Portuguese>
+    <Russian>Стандартный FOB: пехота, по одному экземпляру каждой модели (по умолчанию)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SITE_DOWN_BACK">
     <English>%1 is down. It comes back in about %2 min.</English>
+    <Chinesesimp>%1 已停用。大约 %2 分钟后恢复。</Chinesesimp>
+    <Chinese>%1 已失效。約 %2 分鐘後恢復。</Chinese>
+    <Spanish>%1 está fuera de servicio. Volverá en unos %2 min.</Spanish>
+    <French>%1 est hors service. Retour dans environ %2 min.</French>
+    <Portuguese>%1 foi derrubado. Volta em cerca de %2 min.</Portuguese>
+    <Russian>%1 выведен из строя. Вернётся примерно через %2 мин.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SITE_DOWN_REPAIR">
     <English>%1 is down. Repair it within %2 min or it is lost.</English>
+    <Chinesesimp>%1 已停用。请在 %2 分钟内修复，否则将永久失去。</Chinesesimp>
+    <Chinese>%1 已失效。請在 %2 分鐘內修復，否則將永久失去。</Chinese>
+    <Spanish>%1 está fuera de servicio. Repáralo en %2 min o se perderá.</Spanish>
+    <French>%1 est hors service. Réparez dans les %2 min, sinon ce sera perdu.</French>
+    <Portuguese>%1 foi derrubado. Conserte em até %2 min ou será perdido.</Portuguese>
+    <Russian>%1 выведен из строя. Отремонтируйте за %2 мин, иначе он будет потерян.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SITE_LOST">
     <English>%1 is lost.</English>
+    <Chinesesimp>%1已丢失。</Chinesesimp>
+    <Chinese>%1 已永久失去。</Chinese>
+    <Spanish>%1 se ha perdido.</Spanish>
+    <French>%1 est perdu.</French>
+    <Portuguese>%1 foi perdido.</Portuguese>
+    <Russian>%1 потерян.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SITE_BACK">
     <English>%1 is back.</English>
+    <Chinesesimp>%1回来了。</Chinesesimp>
+    <Chinese>%1 已恢復。</Chinese>
+    <Spanish>%1 vuelve a estar disponible.</Spanish>
+    <French>%1 est de retour.</French>
+    <Portuguese>%1 voltou.</Portuguese>
+    <Russian>%1 снова в строю.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SITE_TAKEN">
     <English>%1 is ours now.</English>
+    <Chinesesimp>%1现在归我们了。</Chinesesimp>
+    <Chinese>%1 現在歸我們了。</Chinese>
+    <Spanish>%1 ahora es nuestro.</Spanish>
+    <French>%1 est à nous maintenant.</French>
+    <Portuguese>%1 agora é nosso.</Portuguese>
+    <Russian>%1 теперь наш.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SITE_MARK_BACK">
     <English>%1: down, back in %2 min</English>
+    <Chinesesimp>%1：已停用，%2 分钟后恢复</Chinesesimp>
+    <Chinese>%1：已失效，%2 分鐘後回來</Chinese>
+    <Spanish>%1: fuera de servicio, vuelve en %2 min</Spanish>
+    <French>%1: hors service, retour dans %2 min</French>
+    <Portuguese>%1: fora, volta em %2 min</Portuguese>
+    <Russian>%1: выведен из строя, вернётся через %2 мин</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SITE_MARK_REPAIR">
     <English>%1: down, repair within %2 min</English>
+    <Chinesesimp>%1：已停用，%2 分钟内抢修</Chinesesimp>
+    <Chinese>%1：已失效，%2 分鐘內修復</Chinese>
+    <Spanish>%1: fuera de servicio, reparar en %2 min</Spanish>
+    <French>%1: hors service, réparation sous %2 min</French>
+    <Portuguese>%1: fora, reparo em até %2 min</Portuguese>
+    <Russian>%1: выведен из строя, ремонт в течение %2 мин</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SITE_MARK_PAUSED">
     <English>%1: down, repair under way (%2 min left)</English>
+    <Chinesesimp>%1：已停用，正在修理（剩余 %2 分钟）</Chinesesimp>
+    <Chinese>%1：已失效，修復中（剩餘 %2 分鐘）</Chinese>
+    <Spanish>%1: fuera de servicio, reparación en curso (quedan %2 min)</Spanish>
+    <French>%1: hors service, réparation en cours (%2 min restantes)</French>
+    <Portuguese>%1: fora de ação, reparo em andamento (faltam %2 min)</Portuguese>
+    <Russian>%1: выведен из строя, идёт ремонт (осталось %2 мин)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SITE_HUB">
     <English>The logistics hub at grid %1</English>
+    <Chinesesimp>网格 %1 处的后勤枢纽</Chinesesimp>
+    <Chinese>座標 %1 的後勤樞紐</Chinese>
+    <Spanish>El centro logístico en la cuadrícula %1</Spanish>
+    <French>Le centre logistique en %1</French>
+    <Portuguese>O centro logístico na grade %1</Portuguese>
+    <Russian>Логистический узел в квадрате %1</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SITE_HUB_NAMED">
     <English>Logistics hub %1</English>
+    <Chinesesimp>后勤枢纽 %1</Chinesesimp>
+    <Chinese>後勤樞紐 %1</Chinese>
+    <Spanish>Centro logístico %1</Spanish>
+    <French>Centre logistique %1</French>
+    <Portuguese>Centro logístico %1</Portuguese>
+    <Russian>Логистический узел %1</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SITE_RALLY">
     <English>Rally point %1</English>
+    <Chinesesimp>集结点 %1</Chinesesimp>
+    <Chinese>集結點 %1</Chinese>
+    <Spanish>Punto de reunión %1</Spanish>
+    <French>Point de ralliement %1</French>
+    <Portuguese>Ponto de reunião %1</Portuguese>
+    <Russian>Точка сбора %1</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ACCESS_TITLE">
     <English>Access</English>
+    <Chinesesimp>使用权限</Chinesesimp>
+    <Chinese>存取</Chinese>
+    <Spanish>Acceso</Spanish>
+    <French>Accès</French>
+    <Portuguese>Acesso</Portuguese>
+    <Russian>Доступ</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ACCESS_DENIED">
     <English>This mission keeps it for %1.</English>
+    <Chinesesimp>本任务将其保留给%1。</Chinesesimp>
+    <Chinese>本任務僅限 %1 使用。</Chinese>
+    <Spanish>Esta misión lo reserva para %1.</Spanish>
+    <French>Cette mission en réserve l'accès à: %1.</French>
+    <Portuguese>Esta missão reserva isso para %1.</Portuguese>
+    <Russian>В этой миссии это только для: %1.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ACCESS_DENIED_MISSION">
     <English>This mission doesn't let you use it.</English>
+    <Chinesesimp>此任务不允许你使用它。</Chinesesimp>
+    <Chinese>本任務不允許你使用它。</Chinese>
+    <Spanish>Esta misión no te permite usarlo.</Spanish>
+    <French>Cette mission ne vous permet pas de l'utiliser.</French>
+    <Portuguese>Esta missão não permite que você use isto.</Portuguese>
+    <Russian>Эта миссия не позволяет вам это использовать.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ACCESS_OR">
     <English> or </English>
+    <Chinesesimp> 或 </Chinesesimp>
+    <Chinese> 或 </Chinese>
+    <Spanish> o </Spanish>
+    <French> ou </French>
+    <Portuguese> ou </Portuguese>
+    <Russian> или </Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ACCESS_WHO_LEADER">
     <English>group leaders</English>
+    <Chinesesimp>小队长</Chinesesimp>
+    <Chinese>小隊長</Chinese>
+    <Spanish>líderes de grupo</Spanish>
+    <French>chefs de groupe</French>
+    <Portuguese>líderes de grupo</Portuguese>
+    <Russian>командиры групп</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ACCESS_WHO_RANK">
     <English>%1 and above</English>
+    <Chinesesimp>%1及以上</Chinesesimp>
+    <Chinese>%1 以上</Chinese>
+    <Spanish>%1 o superior</Spanish>
+    <French>%1 et plus</French>
+    <Portuguese>%1 e acima</Portuguese>
+    <Russian>%1 и выше</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ACCESS_WHO_SLOTS">
     <English>these slots: %1</English>
+    <Chinesesimp>这些位置：%1</Chinesesimp>
+    <Chinese>這些欄位：%1</Chinese>
+    <Spanish>estos puestos: %1</Spanish>
+    <French>ces emplacements: %1</French>
+    <Portuguese>estas vagas: %1</Portuguese>
+    <Russian>эти слоты: %1</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ACCESS_RANK">
     <English>Minimum Rank</English>
+    <Chinesesimp>最低军衔</Chinesesimp>
+    <Chinese>最低階級</Chinese>
+    <Spanish>Rango mínimo</Spanish>
+    <French>Grade minimum</French>
+    <Portuguese>Patente mínima</Portuguese>
+    <Russian>Минимальное звание</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ACCESS_RANK_COMMENT">
     <English>Who may use this module by rank. Any: everyone. Group leaders only: the leader of each group. A rank: that rank and above. With Allowed Slots set as well, meeting either one is enough. A logged-in admin always may.</English>
+    <Chinesesimp>按军衔决定谁可使用此模块。任意：所有人。仅限小队长：各小组的队长。某军衔：该军衔及以上。如同时设置了“允许的位置”，满足其一即可。已登录的管理员始终可以。</Chinesesimp>
+    <Chinese>依階級決定誰可使用此模組。任意：所有人。僅小隊長：各小組的領導者。指定階級：該階級及以上。若另外設定了「允許的欄位」，符合其一即可。已登入的管理員永遠可以。</Chinese>
+    <Spanish>Quién puede usar este módulo según su rango. Cualquiera: todos. Solo líderes de grupo: el líder de cada grupo. Un rango: ese rango y superiores. Si además se indican Puestos permitidos, basta con cumplir una de las dos condiciones. Un admin con sesión iniciada siempre puede.</Spanish>
+    <French>Qui peut utiliser ce module selon le grade. Tous: tout le monde. Chefs de groupe uniquement: le chef de chaque groupe. Un grade: ce grade et les supérieurs. Si Emplacements autorisés est aussi défini, remplir l'une des deux conditions suffit. Un admin connecté le peut toujours.</French>
+    <Portuguese>Quem pode usar este módulo por patente. Qualquer: todos. Somente líderes de grupo: o líder de cada grupo. Uma patente: essa patente e acima. Com Vagas permitidas também definidas, atender a qualquer uma basta. Um admin logado sempre pode.</Portuguese>
+    <Russian>Кто может пользоваться этим модулем по званию. Любой: все. Только командиры групп: командир каждой группы. Конкретное звание: это звание и выше. Если заданы и «Разрешённые слоты», достаточно выполнить любое из двух условий. Вошедший администратор может всегда.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ACCESS_RANK_ANY">
     <English>Any</English>
+    <Chinesesimp>任意</Chinesesimp>
+    <Chinese>任意</Chinese>
+    <Spanish>Cualquiera</Spanish>
+    <French>Tous</French>
+    <Portuguese>Qualquer</Portuguese>
+    <Russian>Любой</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ACCESS_RANK_LEADER">
     <English>Group leaders only</English>
+    <Chinesesimp>仅限小队长</Chinesesimp>
+    <Chinese>僅小隊長</Chinese>
+    <Spanish>Solo líderes de grupo</Spanish>
+    <French>Chefs de groupe uniquement</French>
+    <Portuguese>Somente líderes de grupo</Portuguese>
+    <Russian>Только командиры групп</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ACCESS_SLOTS">
     <English>Allowed Slots</English>
+    <Chinesesimp>允许的位置</Chinesesimp>
+    <Chinese>允許的欄位</Chinese>
+    <Spanish>Puestos permitidos</Spanish>
+    <French>Emplacements autorisés</French>
+    <Portuguese>Vagas permitidas</Portuguese>
+    <Russian>Разрешённые слоты</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ACCESS_SLOTS_COMMENT">
     <English>Slots that may use this module, comma separated. Each entry matches a unit's variable name, its role description (part of it is enough) or its group's callsign, ignoring case: for example jtac1, Platoon Lead, Alpha 1-1. Empty: no slot limit. With Minimum Rank set as well, meeting either one is enough.</English>
+    <Chinesesimp>可使用此模块的位置，用逗号分隔。每一项匹配单位的变量名、角色描述（匹配部分即可）或其小组呼号，不区分大小写：例如 jtac1, Platoon Lead, Alpha 1-1。留空：不限位置。如同时设置了“最低军衔”，满足其一即可。</Chinesesimp>
+    <Chinese>可使用此模組的欄位，以逗號分隔。每個項目可比對單位的變數名稱、角色說明（部分相符即可）或其小組呼號，不分大小寫：例如 jtac1、Platoon Lead、Alpha 1-1。留空：不限欄位。若另外設定了「最低階級」，符合其一即可。</Chinese>
+    <Spanish>Puestos que pueden usar este módulo, separados por comas. Cada entrada coincide con el nombre de variable de una unidad, la descripción de su función (basta una parte) o el indicativo de su grupo, sin distinguir mayúsculas: por ejemplo jtac1, Platoon Lead, Alpha 1-1. Vacío: sin límite de puestos. Si además se indica un Rango mínimo, basta con cumplir una de las dos condiciones.</Spanish>
+    <French>Emplacements autorisés à utiliser ce module, séparés par des virgules. Chaque entrée correspond au nom de variable d'une unité, à sa description de rôle (une partie suffit) ou à l'indicatif de son groupe, sans tenir compte des majuscules: par exemple jtac1, Platoon Lead, Alpha 1-1. Vide: aucune limite d'emplacement. Si Grade minimum est aussi défini, remplir l'une des deux conditions suffit.</French>
+    <Portuguese>Vagas que podem usar este módulo, separadas por vírgulas. Cada entrada corresponde ao nome de variável da unidade, à descrição da função (uma parte basta) ou ao indicativo do grupo, sem diferenciar maiúsculas: por exemplo jtac1, Platoon Lead, Alpha 1-1. Vazio: sem limite de vaga. Com Patente mínima também definida, atender a qualquer uma basta.</Portuguese>
+    <Russian>Слоты, которым разрешён этот модуль, через запятую. Каждая запись сравнивается с именем переменной юнита, описанием его роли (достаточно части) или позывным группы, без учёта регистра: например jtac1, Platoon Lead, Alpha 1-1. Пусто: без ограничения по слотам. Если задано и «Минимальное звание», достаточно выполнить любое из двух условий.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ACCESS_COND">
     <English>Access Condition</English>
+    <Chinesesimp>访问条件</Chinesesimp>
+    <Chinese>存取條件</Chinese>
+    <Spanish>Condición de acceso</Spanish>
+    <French>Condition d'accès</French>
+    <Portuguese>Condição de acesso</Portuguese>
+    <Russian>Условие доступа</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ACCESS_COND_COMMENT">
     <English>Optional SQF that must return true for a player to use this module, on top of rank and slot. It runs on the player's own machine, with _caller as the player. Example: _caller getVariable ["canRecruit", false]. A condition with an error lets nobody in and is written once to the RPT. A logged-in admin always may.</English>
+    <Chinesesimp>可选的 SQF，除军衔和位置外，玩家要使用此模块还必须让它返回 true。它在玩家本机上运行，_caller 为该玩家。示例：_caller getVariable ["canRecruit", false]。出错的条件会拒绝所有人进入，并向 RPT 写入一次。已登录的管理员始终可以。</Chinesesimp>
+    <Chinese>選填的 SQF，除階級和欄位外，玩家必須使其回傳 true 才能使用此模組。在玩家自己的機器上執行，_caller 為該玩家。範例：_caller getVariable ["canRecruit", false]。出錯的條件會讓任何人都無法使用，並在 RPT 中記錄一次。已登入的管理員永遠可以。</Chinese>
+    <Spanish>SQF opcional que debe devolver true para que un jugador use este módulo, además del rango y el puesto. Se ejecuta en la máquina del jugador, con _caller como el jugador. Ejemplo: _caller getVariable ["canRecruit", false]. Una condición con un error no deja entrar a nadie y se anota una vez en el RPT. Un admin con sesión iniciada siempre puede.</Spanish>
+    <French>SQF facultatif qui doit renvoyer true pour qu'un joueur utilise ce module, en plus du grade et de l'emplacement. Il s'exécute sur la machine du joueur, avec _caller comme joueur. Exemple: _caller getVariable ["canRecruit", false]. Une condition avec une erreur ne laisse entrer personne et est écrite une fois dans le RPT. Un admin connecté le peut toujours.</French>
+    <Portuguese>SQF opcional que precisa retornar true para um jogador usar este módulo, além de patente e vaga. Roda na máquina do próprio jogador, com _caller sendo o jogador. Exemplo: _caller getVariable ["canRecruit", false]. Uma condição com erro não deixa ninguém entrar e é gravada uma vez no RPT. Um admin logado sempre pode.</Portuguese>
+    <Russian>Необязательный SQF, который должен вернуть true, чтобы игрок мог пользоваться этим модулем, сверх звания и слота. Выполняется на компьютере самого игрока, _caller это игрок. Пример: _caller getVariable ["canRecruit", false]. Условие с ошибкой не пускает никого, и об этом один раз пишется в RPT. Вошедший администратор может всегда.</Russian>
 </Key>
 <Key ID="STR_ALIVE_HINT_ACCESS_TITLE">
     <English>Module Access</English>
@@ -1144,13 +2306,14 @@ Sim: os guardas dos acampamentos aleatórios do Posicionamento Militar e da comp
     <Portuguese>Reservar um módulo para uma patente, um slot ou uma condição</Portuguese>
     <Russian>Ограничить модуль званием, слотом или условием</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HINT_ACCESS_DESC">
     <English>%3C2ISTAR%4, %3Player Logistics%4, %3Combat Support%4 and %3Recruitment%4 each have three access settings in Eden. Left at their defaults, every player can use the module.%1%1%2%3Minimum Rank%4: Any lets everyone in. Group leaders only keeps it for the leader of each group. A rank keeps it for that rank and above.%1%2%3Allowed Slots%4: a comma separated list. Each entry matches a unit's variable name, its role description (part of it is enough) or its group's callsign, ignoring case.%1%2%3Access Condition%4: optional SQF that must also return true. It runs on the player's own machine, with _caller as the player.%1%1With both Minimum Rank and Allowed Slots set, meeting either one is enough. A player who is refused is told who the module is kept for.</English>
     <Chinesesimp>%3C2ISTAR%4、%3玩家战斗后勤%4、%3玩家战斗支援%4和%3招募%4在 Eden 中各有三项访问设置。保持默认值时，所有玩家都可以使用该模块。%1%1%2%3Minimum Rank%4：Any 允许所有人使用。Group leaders only 仅限每个小组的组长使用。选择某个军衔则仅限该军衔及以上使用。%1%2%3Allowed Slots%4：以逗号分隔的列表。每一项匹配单位的变量名、其角色描述（部分即可）或其小组呼号，不区分大小写。%1%2%3Access Condition%4：可选的 SQF，也必须返回 true。它在玩家自己的机器上运行，_caller 即该玩家。%1%1同时设置 Minimum Rank 和 Allowed Slots 时，满足其中之一即可。被拒绝的玩家会被告知该模块限定给谁使用。</Chinesesimp>
     <Chinese>%3C2ISTAR%4、%3玩家戰鬥後勤%4、%3玩家戰鬥支援%4和%3招募%4在 Eden 中各有三項存取設定。保持預設值時，所有玩家都可以使用該模組。%1%1%2%3Minimum Rank%4：Any 允許所有人使用。Group leaders only 僅限每個小組的組長使用。選擇某個軍銜則僅限該軍銜及以上使用。%1%2%3Allowed Slots%4：以逗號分隔的清單。每一項比對單位的變數名稱、其角色描述（部分即可）或其小組呼號，不區分大小寫。%1%2%3Access Condition%4：選用的 SQF，也必須傳回 true。它在玩家自己的電腦上執行，_caller 即該玩家。%1%1同時設定 Minimum Rank 與 Allowed Slots 時，符合其中之一即可。被拒絕的玩家會被告知該模組限定給誰使用。</Chinese>
     <Spanish>%3C2ISTAR%4, %3Logística de combate del jugador%4, %3Apoyo de combate%4 y %3Reclutamiento%4 tienen cada uno tres ajustes de acceso en Eden. Con los valores por defecto, cualquier jugador puede usar el módulo.%1%1%2%3Minimum Rank%4: Any deja entrar a todos. Group leaders only lo reserva al líder de cada grupo. Un rango lo reserva a ese rango y superiores.%1%2%3Allowed Slots%4: una lista separada por comas. Cada entrada coincide con el nombre de variable de la unidad, su descripción de rol (basta una parte) o el indicativo de su grupo, sin distinguir mayúsculas.%1%2%3Access Condition%4: SQF opcional que también debe devolver true. Se ejecuta en la máquina del propio jugador, con _caller como el jugador.%1%1Con Minimum Rank y Allowed Slots configurados, basta con cumplir uno de los dos. A un jugador rechazado se le indica para quién está reservado el módulo.</Spanish>
-    <French>%3C2ISTAR%4, %3Logistique de combat joueur%4, %3Soutien de combat%4 et %3Recrutement%4 ont chacun trois réglages d'accès dans Eden. Avec les valeurs par défaut, tout joueur peut utiliser le module.%1%1%2%3Minimum Rank%4 : Any laisse entrer tout le monde. Group leaders only le réserve au chef de chaque groupe. Un grade le réserve à ce grade et au-dessus.%1%2%3Allowed Slots%4 : une liste séparée par des virgules. Chaque entrée correspond au nom de variable d'une unité, à sa description de rôle (une partie suffit) ou à l'indicatif de son groupe, sans tenir compte de la casse.%1%2%3Access Condition%4 : SQF facultatif qui doit aussi renvoyer true. Il s'exécute sur la machine du joueur, avec _caller pour le joueur.%1%1Si Minimum Rank et Allowed Slots sont tous deux réglés, remplir l'un des deux suffit. Un joueur refusé apprend à qui le module est réservé.</French>
-    <Portuguese>%3C2ISTAR%4, %3Logística de combate do jogador%4, %3Apoio de combate%4 e %3Recrutamento%4 têm cada um três configurações de acesso no Eden. Com os valores padrão, qualquer jogador pode usar o módulo.%1%1%2%3Minimum Rank%4: Any deixa todos entrarem. Group leaders only reserva o módulo ao líder de cada grupo. Uma patente o reserva para essa patente e acima.%1%2%3Allowed Slots%4: uma lista separada por vírgulas. Cada entrada corresponde ao nome de variável da unidade, à sua descrição de função (basta uma parte) ou ao indicativo do seu grupo, sem diferenciar maiúsculas.%1%2%3Access Condition%4: SQF opcional que também deve retornar true. É executado na máquina do próprio jogador, com _caller como o jogador.%1%1Com Minimum Rank e Allowed Slots definidos, basta cumprir um dos dois. Um jogador recusado é informado para quem o módulo está reservado.</Portuguese>
+    <French>%3C2ISTAR%4, %3Logistique de combat joueur%4, %3Soutien de combat%4 et %3Recrutement%4 ont chacun trois réglages d'accès dans Eden. Avec les valeurs par défaut, tout joueur peut utiliser le module.%1%1%2%3Minimum Rank%4: Any laisse entrer tout le monde. Group leaders only le réserve au chef de chaque groupe. Un grade le réserve à ce grade et au-dessus.%1%2%3Allowed Slots%4: une liste séparée par des virgules. Chaque entrée correspond au nom de variable d'une unité, à sa description de rôle (une partie suffit) ou à l'indicatif de son groupe, sans tenir compte de la casse.%1%2%3Access Condition%4: SQF facultatif qui doit aussi renvoyer true. Il s'exécute sur la machine du joueur, avec _caller pour le joueur.%1%1Si Minimum Rank et Allowed Slots sont tous deux réglés, remplir l'un des deux suffit. Un joueur refusé apprend à qui le module est réservé.</French>
+    <Portuguese>%3C2ISTAR%4, %3Logística de combate do jogador%4, %3Apoio de combate%4 e %3Recrutamento%4 têm cada um três configurações de acesso no Eden. Com os valores padrão, qualquer jogador pode usar o módulo.%1%1%2%3Patente mínima%4: Qualquer deixa todos entrarem. Somente líderes de grupo reserva o módulo ao líder de cada grupo. Uma patente o reserva para essa patente e acima.%1%2%3Vagas permitidas%4: uma lista separada por vírgulas. Cada entrada corresponde ao nome de variável da unidade, à sua descrição de função (basta uma parte) ou ao indicativo do seu grupo, sem diferenciar maiúsculas.%1%2%3Condição de acesso%4: SQF opcional que também deve retornar true. É executado na máquina do próprio jogador, com _caller como o jogador.%1%1Com Patente mínima e Vagas permitidas definidas, basta cumprir um dos dois. Um jogador recusado é informado para quem o módulo está reservado.</Portuguese>
     <Russian>%3C2ISTAR%4, %3Боевое снабжение игрока%4, %3Боевая поддержка%4 и %3Вербовка%4 имеют по три настройки доступа в Eden. По умолчанию модулем может пользоваться любой игрок.%1%1%2%3Minimum Rank%4: Any пускает всех. Group leaders only оставляет модуль командиру каждой группы. Звание оставляет его для этого звания и выше.%1%2%3Allowed Slots%4: список через запятую. Каждая запись совпадает с именем переменной юнита, описанием его роли (достаточно части) или позывным его группы, без учёта регистра.%1%2%3Access Condition%4: необязательный SQF, который тоже должен вернуть true. Он выполняется на машине самого игрока, где _caller означает игрока.%1%1Если заданы и Minimum Rank, и Allowed Slots, достаточно выполнить одно из двух. Игроку, получившему отказ, сообщают, для кого предназначен модуль.</Russian>
 </Key>
 <Key ID="STR_ALIVE_HINT_ACCESS_TIP">
@@ -1162,53 +2325,165 @@ Sim: os guardas dos acampamentos aleatórios do Posicionamento Militar e da comp
     <Portuguese>Um administrador logado sempre pode usar o módulo, assim uma missão não consegue bloquear o seu criador. Uma condição com erro não deixa ninguém entrar e é registrada uma vez no RPT.</Portuguese>
     <Russian>Вошедший администратор всегда может пользоваться модулем, поэтому миссия не может закрыть доступ своему автору. Условие с ошибкой не пускает никого и один раз записывается в RPT.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HINT_CAMPS_TITLE">
     <English>Groups at Camps and Fieldworks</English>
+    <Chinesesimp>营地与野战工事的小组数:</Chinesesimp>
+    <Chinese>營地與野戰工事的群組數</Chinese>
+    <Spanish>Grupos en campamentos y fortificaciones</Spanish>
+    <French>Groupes aux camps et fortifications</French>
+    <Portuguese>Grupos em acampamentos e fortificações</Portuguese>
+    <Russian>Групп в лагерях и полевых укреплениях</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HINT_CAMPS_SHORT">
     <English>Military Placement</English>
+    <Chinesesimp>军事部署</Chinesesimp>
+    <Chinese>軍事部署</Chinese>
+    <Spanish>Colocación militar</Spanish>
+    <French>Déploiement militaire</French>
+    <Portuguese>Posicionamento militar</Portuguese>
+    <Russian>Военное размещение</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HINT_CAMPS_DESC">
     <English>%3Military Placement%4 has two settings for its small objectives.%1%2%3Groups at Camps and Fieldworks%4 sets how many groups at most go to one random camp or fieldwork, its garrison included. 2 is a good start. Any more go to the module's other objectives. Leave it empty and they are placed as at any other objective.%1%2%3Fieldworks%4 uses the trenches, bunkers and other fieldworks listed in the terrain's index. With %3Garrison first%4, garrisons move into them before ordinary buildings. %3Strengthen objectives%4 does that and also puts military objectives with fieldworks higher up the list. %3Own objectives%4 does both and also turns clusters of fieldworks into objectives of their own. %3Ignore%4 is the default.%1%2%3Military Placement (Custom Objective)%4 has Fieldworks too, with Ignore and Garrison first.</English>
+    <Chinesesimp>%3军事部署%4有两项针对其小型目标的设置。%1%2%3营地与野战工事的小组数%4设置最多有多少个小组（含驻军）前往某个随机营地或野战工事。2 是个不错的起点。多出的小组会前往模块的其他目标。留空则和其他目标一样放置。%1%2%3野战工事%4使用地形索引中列出的战壕、掩体和其他野战工事。选择%3优先驻防%4时，驻军会先进入它们，再进入普通建筑。%3加强目标%4在此基础上还会将带有野战工事的军事目标在列表中排得更高。%3独立目标%4两者都做，还会将成片的野战工事变成独立目标。%3忽略%4为默认值。%1%2%3军事部署（自定义目标）%4也有“野战工事”设置，选项为“忽略”和“优先驻防”。</Chinesesimp>
+    <Chinese>%3軍事部署%4有兩項針對小型目標的設定。%1%2%3營地與野戰工事的群組數%4設定最多幾個群組（含其駐軍）前往某個隨機營地或野戰工事。2 是個不錯的起點。多出的群組會分配到模組的其他目標。留空則與其他目標一樣放置。%1%2%3野戰工事%4使用地形索引中列出的戰壕、掩體和其他野戰工事。選%3優先駐防%4時，駐軍會先進駐這些工事，再進駐一般建築。%3加強目標%4除此之外還會把有野戰工事的軍事目標在清單中排得更前面。%3獨立目標%4兩者兼具，並把野戰工事群變成獨立的目標。%3忽略%4為預設。%1%2%3軍事部署（自訂目標）%4也有「野戰工事」，提供忽略和優先駐防兩個選項。</Chinese>
+    <Spanish>%3Colocación militar%4 tiene dos ajustes para sus objetivos pequeños.%1%2%3Grupos en campamentos y fortificaciones%4 fija cuántos grupos como máximo van a un campamento o fortificación al azar, incluida su guarnición. 2 es un buen comienzo. Los que sobren van a los demás objetivos del módulo. Déjalo vacío y se colocan como en cualquier otro objetivo.%1%2%3Fortificaciones de campaña%4 usa las trincheras, búnkeres y demás fortificaciones que figuran en el índice del terreno. Con %3Guarnición primero%4, las guarniciones entran en ellas antes que en los edificios normales. %3Reforzar objetivos%4 hace eso y además sube en la lista los objetivos militares con fortificaciones. %3Objetivos propios%4 hace ambas cosas y además convierte los grupos de fortificaciones en objetivos independientes. %3Ignorar%4 es la opción por defecto.%1%2%3Colocación militar (objetivo personalizado)%4 también tiene Fortificaciones de campaña, con Ignorar y Guarnición primero.</Spanish>
+    <French>%3Déploiement militaire%4 a deux réglages pour ses petits objectifs.%1%2%3Groupes aux camps et fortifications%4 fixe le nombre maximal de groupes envoyés à un même camp ou fortification au hasard, garnison comprise. 2 est un bon début. Les groupes en surplus vont aux autres objectifs du module. Laissez vide pour les placer comme à tout autre objectif.%1%2%3Fortifications de campagne%4 utilise les tranchées, bunkers et autres ouvrages répertoriés dans l'index du terrain. Avec %3Garnison d'abord%4, les garnisons s'y installent avant les bâtiments ordinaires. %3Renforcer les objectifs%4 fait de même et place aussi plus haut dans la liste les objectifs militaires dotés de fortifications. %3Objectifs propres%4 fait les deux et transforme en plus les groupes de fortifications en objectifs à part entière. %3Ignorer%4 est la valeur par défaut.%1%2%3Déploiement militaire (obj. perso.)%4 propose aussi Fortifications de campagne, avec Ignorer et Garnison d'abord.</French>
+    <Portuguese>%3Posicionamento militar%4 tem duas configurações para os objetivos pequenos.%1%2%3Grupos em acampamentos e fortificações%4 define quantos grupos, no máximo, vão para um acampamento ou fortificação aleatória, incluindo a guarnição. 2 é um bom começo. Os demais vão para os outros objetivos do módulo. Deixe vazio e eles são posicionados como em qualquer outro objetivo.%1%2%3Fortificações de campanha%4 usa as trincheiras, bunkers e outras fortificações listadas no índice do terreno. Com %3Guarnição primeiro%4, as guarnições entram nelas antes dos edifícios comuns. %3Reforçar objetivos%4 faz isso e também sobe na lista os objetivos militares com fortificações. %3Objetivos próprios%4 faz as duas coisas e ainda transforma grupos de fortificações em objetivos próprios. %3Ignorar%4 é o padrão.%1%2%3Posicionamento militar (obj. pers.)%4 também tem Fortificações de campanha, com Ignorar e Guarnição primeiro.</Portuguese>
+    <Russian>В модуле %3Военное размещение%4 есть две настройки для малых объектов.%1%2%3Групп в лагерях и полевых укреплениях%4 задаёт, сколько групп самое большее отправляется в один случайный лагерь или на одно укрепление, считая гарнизон. Для начала хорошо подойдёт 2. Остальные уходят на другие объекты модуля. Оставьте пустым, и группы размещаются как на любом другом объекте.%1%2%3Полевые укрепления%4 использует траншеи, бункеры и другие укрепления из индекса местности. С вариантом %3Сначала гарнизон%4 гарнизоны занимают их раньше обычных зданий. %3Усилить цели%4 делает то же и ещё поднимает военные объекты с укреплениями выше в списке. %3Собственные цели%4 делает и то и другое, а также превращает скопления укреплений в отдельные объекты. %3Игнорировать%4 выбрано по умолчанию.%1%2В модуле %3Военное размещение (польз. объекты)%4 тоже есть «Полевые укрепления», с вариантами «Игнорировать» и «Сначала гарнизон».</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HINT_CAMPS_TIP">
     <English>Fieldworks need an ALiVE 3 terrain index, version 3.1 or later. With an older index the setting does nothing.</English>
+    <Chinesesimp>野战工事需要 ALiVE 3 地形索引，版本 3.1 或更高。使用更旧的索引时此设置无效。</Chinesesimp>
+    <Chinese>野戰工事需要 ALiVE 3 的地形索引，版本 3.1 或更新。使用較舊的索引時此設定沒有作用。</Chinese>
+    <Spanish>Las fortificaciones de campaña necesitan un índice de terreno de ALiVE 3, versión 3.1 o posterior. Con un índice anterior, el ajuste no hace nada.</Spanish>
+    <French>Les fortifications de campagne nécessitent un index de terrain ALiVE 3, version 3.1 ou ultérieure. Avec un index plus ancien, le réglage n'a aucun effet.</French>
+    <Portuguese>As fortificações de campanha precisam de um índice de terreno do ALiVE 3, versão 3.1 ou posterior. Com um índice mais antigo, a configuração não faz nada.</Portuguese>
+    <Russian>Для полевых укреплений нужен индекс местности ALiVE 3 версии 3.1 или новее. Со старым индексом настройка ничего не делает.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HINT_KILLBOX_TITLE">
     <English>Kill Box</English>
+    <Chinesesimp>杀伤区</Chinesesimp>
+    <Chinese>獵殺區</Chinese>
+    <Spanish>Zona de fuego</Spanish>
+    <French>Zone de frappe</French>
+    <Portuguese>Kill Box</Portuguese>
+    <Russian>Зона поражения</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HINT_KILLBOX_SHORT">
     <English>Keep an area spawned for air attack</English>
+    <Chinesesimp>让某个区域保持生成以便空中攻击</Chinesesimp>
+    <Chinese>讓某區域保持生成以供空中攻擊</Chinese>
+    <Spanish>Mantener generada una zona para ataques aéreos</Spanish>
+    <French>Garder l'IA d'une zone apparue pour l'attaque aérienne</French>
+    <Portuguese>Manter uma área gerada para ataque aéreo</Portuguese>
+    <Russian>Держать район загруженным для авиаудара</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HINT_KILLBOX_DESC">
     <English>A kill box keeps the AI in an area spawned so aircraft can attack it, even with no one on the ground nearby.%1%2The mission maker turns on %3Kill Box Markers%4 on the %3Virtual AI System%4 module. It is off by default, as a big box spawns a lot of AI.%1%2Place a map marker whose text starts with %3KILLBOX%4. You can add a radius after it, for example KILLBOX 2000 or KILLBOX 2km, up to 5 km. With no radius it uses the Spawn Radius.%1%2Everything inside stays spawned while the marker is there and a player is within 10 km of it. Delete the marker to end it.%1%2%3Kill Box Markers by%4 sets who may place one. Leave it empty to let any player, or list admin and Steam IDs. A KILLBOX marker from anyone else is ignored.</English>
+    <Chinesesimp>杀伤区让某区域内的 AI 保持生成状态，即使附近地面上没有任何人，也能让航空器攻击。%1%2任务制作者在%3虚拟人工智能系统%4模块上开启%3杀伤区标记%4。默认关闭，因为大型区域会生成大量 AI。%1%2放置一个文字以%3KILLBOX%4开头的地图标记。可以在后面加半径，例如 KILLBOX 2000 或 KILLBOX 2km，最大 5 公里。不填半径则使用“生成半径”。%1%2只要标记存在且有玩家在其 10 公里内，里面的一切都保持生成。删除标记即结束。%1%2%3可放置杀伤区标记者%4设置谁可以放置。留空表示任何玩家均可，或填写管理员和 Steam ID 列表。其他人放的 KILLBOX 标记会被忽略。</Chinesesimp>
+    <Chinese>獵殺區讓某區域的 AI 保持生成，使飛機可以攻擊它，即使附近地面沒有任何人。%1%2任務製作者需在%3虛擬 AI 系統%4模組上開啟%3獵殺區標記%4。預設為關閉，因為大範圍的區域會生成大量 AI。%1%2放置一個文字以%3KILLBOX%4開頭的地圖標記。後面可以加上半徑，例如 KILLBOX 2000 或 KILLBOX 2km，最大 5 公里。未指定半徑時使用生成半徑。%1%2只要標記存在且有玩家在 10 公里內，其中的一切都會保持生成。刪除標記即可結束。%1%2%3獵殺區標記依據%4設定誰可以放置。留空代表任何玩家，或列出管理員和 Steam ID。其他人放置的 KILLBOX 標記會被忽略。</Chinese>
+    <Spanish>Una zona de fuego mantiene generada la IA de un área para que las aeronaves puedan atacarla, aunque no haya nadie cerca en tierra.%1%2El creador de la misión activa %3Marcadores de zona de fuego%4 en el módulo %3Sistema de IA virtual%4. Está desactivado por defecto, porque una zona grande genera mucha IA.%1%2Coloca un marcador en el mapa cuyo texto empiece por %3KILLBOX%4. Puedes añadir detrás un radio, por ejemplo KILLBOX 2000 o KILLBOX 2km, de hasta 5 km. Sin radio usa el radio de aparición.%1%2Todo lo que esté dentro sigue generado mientras exista el marcador y haya un jugador a menos de 10 km. Borra el marcador para terminar.%1%2%3Marcadores de zona de fuego por%4 define quién puede colocar uno. Déjalo vacío para permitirlo a cualquier jugador, o indica admin e ID de Steam. Un marcador KILLBOX de cualquier otra persona se ignora.</Spanish>
+    <French>Une zone de frappe maintient l'IA d'une zone apparue pour que les aéronefs puissent l'attaquer, même sans personne au sol à proximité.%1%2Le créateur de mission active %3Marqueurs de zone de frappe%4 sur le module %3Système d'IA virtuelle%4. C'est désactivé par défaut, car une grande zone fait apparaître beaucoup d'IA.%1%2Placez un marqueur de carte dont le texte commence par %3KILLBOX%4. Vous pouvez ajouter un rayon ensuite, par exemple KILLBOX 2000 ou KILLBOX 2km, jusqu'à 5 km. Sans rayon, il utilise le rayon d'apparition.%1%2Tout ce qui est à l'intérieur reste apparu tant que le marqueur existe et qu'un joueur est à moins de 10 km. Supprimez le marqueur pour y mettre fin.%1%2%3Marqueurs de frappe par%4 définit qui peut en placer un. Laissez vide pour autoriser tous les joueurs, ou listez des ID d'admins et Steam. Un marqueur KILLBOX de quelqu'un d'autre est ignoré.</French>
+    <Portuguese>Uma kill box mantém a IA de uma área gerada para que aeronaves possam atacá-la, mesmo sem ninguém por perto no solo.%1%2O criador da missão ativa %3Marcadores de Kill Box%4 no módulo %3Sistema de IA virtual%4. Vem desativado, pois uma caixa grande gera muita IA.%1%2Coloque um marcador de mapa cujo texto comece com %3KILLBOX%4. Você pode adicionar um raio depois, por exemplo KILLBOX 2000 ou KILLBOX 2km, até 5 km. Sem raio, usa o Raio de spawn.%1%2Tudo dentro fica gerado enquanto o marcador estiver lá e um jogador estiver a até 10 km dele. Exclua o marcador para encerrar.%1%2%3Marcadores de Kill Box por%4 define quem pode colocar um. Deixe vazio para permitir qualquer jogador, ou liste admin e Steam IDs. Um marcador KILLBOX de qualquer outra pessoa é ignorado.</Portuguese>
+    <Russian>Зона поражения держит ИИ в районе загруженным, чтобы авиация могла его атаковать, даже если на земле поблизости никого нет.%1%2Создатель миссии включает %3Маркеры зон поражения%4 в модуле %3Система виртуального ИИ%4. По умолчанию это выключено, так как большая зона создаёт много ИИ.%1%2Поставьте на карте маркер, текст которого начинается с %3KILLBOX%4. После него можно указать радиус, например KILLBOX 2000 или KILLBOX 2km, до 5 км. Без радиуса берётся радиус спавна.%1%2Всё внутри остаётся загруженным, пока стоит маркер и в пределах 10 км от него есть игрок. Удалите маркер, чтобы закончить.%1%2%3Кто ставит зоны поражения%4 определяет, кому можно ставить такие маркеры. Оставьте пустым, чтобы разрешить любому игроку, или перечислите admin и Steam ID. Маркер KILLBOX от кого-то другого игнорируется.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HINT_KILLBOX_TIP">
     <English>The radius comes from the marker text, not the marker's shape.</English>
+    <Chinesesimp>半径取自标记文字，而非标记形状。</Chinesesimp>
+    <Chinese>半徑取自標記文字，而非標記的形狀。</Chinese>
+    <Spanish>El radio sale del texto del marcador, no de su forma.</Spanish>
+    <French>Le rayon vient du texte du marqueur, pas de sa forme.</French>
+    <Portuguese>O raio vem do texto do marcador, não da forma dele.</Portuguese>
+    <Russian>Радиус берётся из текста маркера, а не из его формы.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HINT_REJOIN_TITLE">
     <English>Rejoin Pass</English>
+    <Chinesesimp>重新加入许可</Chinesesimp>
+    <Chinese>重新加入許可</Chinese>
+    <Spanish>Pase de reingreso</Spanish>
+    <French>Laissez-passer de reconnexion</French>
+    <Portuguese>Passe de reentrada</Portuguese>
+    <Russian>Пропуск на повторный вход</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HINT_REJOIN_SHORT">
     <English>Keep a save in a different slot</English>
+    <Chinesesimp>换到其他槽位后仍保留存档</Chinesesimp>
+    <Chinese>換兵種重新加入仍保留存檔</Chinese>
+    <Spanish>Conservar la partida guardada en otro puesto</Spanish>
+    <French>Conserver une sauvegarde dans un autre emplacement</French>
+    <Portuguese>Manter um save em um espaço diferente</Portuguese>
+    <Russian>Перенести сохранение в другой слот</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HINT_REJOIN_DESC">
     <English>With %3Allow Different Class Rejoin%4 off, a player who rejoins in a different class from their saved one is turned away. An admin can let one player through.%1%2Open the ALiVE menu, then %3Admin Actions%4, then %3Player Persistence%4, and choose %3Let the next player rejoin as a different class%4.%1%2The next player who rejoins in a different class keeps their save, and the save takes the new class. The pass is then used up.%1%2An unused pass lapses after 15 minutes. %3Cancel the different class pass%4 withdraws it sooner.</English>
+    <Chinesesimp>关闭%3允许不同的兵种重新加入%4时，以与存档不同的兵种重新加入的玩家会被拒绝。管理员可以放行一名玩家。%1%2打开 ALiVE 菜单，然后选%3管理行为%4，再选%3玩家持久性%4，选择%3允许下一个重新加入的玩家使用不同兵种%4。%1%2下一个以不同兵种重新加入的玩家保留其存档，存档改用新兵种。该通行许可随即用掉。%1%2未使用的许可在 15 分钟后失效。%3取消不同兵种许可%4可提前撤销。</Chinesesimp>
+    <Chinese>%3允許以不同兵種重新加入%4關閉時，以與存檔不同兵種重新加入的玩家會被拒絕。管理員可以讓某一位玩家通過。%1%2開啟 ALiVE 選單，然後%3管理員操作%4，再%3玩家持久化%4，選擇%3Let the next player rejoin as a different class%4。%1%2下一位以不同兵種重新加入的玩家會保留存檔，存檔改為新兵種。該通行權隨即用完。%1%2未使用的通行權 15 分鐘後失效。%3Cancel the different class pass%4可提早撤銷。</Chinese>
+    <Spanish>Con %3Permitir reincorporarse con otra clase%4 desactivado, se rechaza al jugador que vuelve con una clase distinta de la guardada. Un admin puede dejar pasar a un jugador.%1%2Abre el menú de ALiVE, luego %3Acciones de administrador%4, luego %3Persistencia de jugador%4, y elige %3Dejar que el próximo jugador se reincorpore con otra clase%4.%1%2El próximo jugador que vuelva con otra clase conserva su partida guardada, que pasa a tener la clase nueva. El pase queda usado.%1%2Un pase sin usar caduca a los 15 minutos. %3Cancelar el pase de clase distinta%4 lo retira antes.</Spanish>
+    <French>Quand %3Retour avec une autre classe%4 est désactivé, un joueur qui revient avec une classe différente de celle sauvegardée est refusé. Un admin peut laisser passer un joueur.%1%2Ouvrez le menu ALiVE, puis %3Actions d'admin%4, puis %3Persistance des joueurs%4, et choisissez %3Let the next player rejoin as a different class%4.%1%2Le prochain joueur qui revient avec une autre classe garde sa sauvegarde, et celle-ci prend la nouvelle classe. Le laissez-passer est alors consommé.%1%2Un laissez-passer inutilisé expire au bout de 15 minutes. %3Cancel the different class pass%4 le retire plus tôt.</French>
+    <Portuguese>Com %3Permitir voltar com outra classe%4 desativado, um jogador que volta com uma classe diferente da salva é recusado. Um admin pode liberar um jogador.%1%2Abra o menu do ALiVE, depois %3Ações de admin%4, depois %3Persistência do jogador%4, e escolha %3Let the next player rejoin as a different class%4.%1%2O próximo jogador que voltar com uma classe diferente mantém o save, e o save passa a ter a nova classe. O passe então é gasto.%1%2Um passe não usado expira após 15 minutos. %3Cancel the different class pass%4 o retira antes.</Portuguese>
+    <Russian>Когда %3Разрешить вход с другим классом%4 выключено, игрока, вернувшегося не в том классе, что в его сохранении, не пускают. Администратор может пропустить одного игрока.%1%2Откройте меню ALiVE, затем %3Действия администратора%4, затем %3Сохранение игрока%4 и выберите %3Let the next player rejoin as a different class%4.%1%2Следующий игрок, вернувшийся в другом классе, сохраняет своё сохранение, и в нём записывается новый класс. После этого пропуск израсходован.%1%2Неиспользованный пропуск сгорает через 15 минут. %3Cancel the different class pass%4 отзывает его раньше.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HINT_REJOIN_TIP">
     <English>Only admins see these entries, and only while Player Persistence is on and Allow Different Class Rejoin is off.</English>
+    <Chinesesimp>只有管理员能看到这些条目，且仅在“玩家持久性”开启且“允许不同的兵种重新加入”关闭时。</Chinesesimp>
+    <Chinese>只有管理員看得到這些項目，且僅在玩家持久化開啟、允許以不同兵種重新加入關閉時顯示。</Chinese>
+    <Spanish>Solo los admins ven estas entradas, y solo mientras Persistencia de jugador está activada y Permitir reincorporarse con otra clase está desactivado.</Spanish>
+    <French>Seuls les admins voient ces entrées, et uniquement tant que la Persistance des joueurs est activée et Retour avec une autre classe désactivé.</French>
+    <Portuguese>Só os admins veem essas entradas, e somente enquanto a Persistência do jogador está ligada e Permitir voltar com outra classe está desativado.</Portuguese>
+    <Russian>Эти пункты видят только администраторы и только пока «Сохранение игрока» включено, а «Разрешить вход с другим классом» выключено.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HINT_ACEC2_TITLE">
     <English>C2ISTAR from the ACE Menu</English>
+    <Chinesesimp>从 ACE 菜单打开 C2ISTAR</Chinesesimp>
+    <Chinese>從 ACE 選單開啟 C2ISTAR</Chinese>
+    <Spanish>C2ISTAR desde el menú ACE</Spanish>
+    <French>C2ISTAR depuis le menu ACE</French>
+    <Portuguese>C2ISTAR pelo menu ACE</Portuguese>
+    <Russian>C2ISTAR из меню ACE</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HINT_ACEC2_SHORT">
     <English>Open the tablets with ACE</English>
+    <Chinesesimp>用 ACE 打开平板</Chinesesimp>
+    <Chinese>用 ACE 開啟平板</Chinese>
+    <Spanish>Abrir las tabletas con ACE</Spanish>
+    <French>Ouvrir les tablettes avec ACE</French>
+    <Portuguese>Abrir os tablets com ACE</Portuguese>
+    <Russian>Открывать планшеты через ACE</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HINT_ACEC2_DESC">
     <English>With ACE loaded, C2ISTAR is also in the ACE self-interaction menu, under %3ALiVE%4, then %3C2ISTAR%4.%1%2Select C2ISTAR itself to open its menu of tablets, or go straight to one: %3Personnel%4, %3Intel%4, %3Tasks%4 or %3Operations%4.%1%2The same access rules apply as in the ALiVE menu. The player needs an allowed role and an access item. That can be the item set on the C2ISTAR module, a laser designator by default, a custom access item or the ALiVE tablet.</English>
+    <Chinesesimp>加载 ACE 时，C2ISTAR 也位于 ACE 自我互动菜单中，在%3ALiVE%4下的%3C2ISTAR%4。%1%2选择 C2ISTAR 本身可打开其平板菜单，或直接进入某一项：%3人员%4、%3情报%4、%3任务%4或%3行动%4。%1%2访问规则与 ALiVE 菜单相同。玩家需要拥有允许的角色和访问物品。访问物品可以是 C2ISTAR 模块上设定的物品（默认为激光指示器）、自定义访问物品或 ALiVE 平板。</Chinesesimp>
+    <Chinese>載入 ACE 時，C2ISTAR 也位於 ACE 自我互動選單中，在%3ALiVE%4下的%3C2ISTAR%4。%1%2選取 C2ISTAR 本身可開啟其平板選單，或直接前往：%3人員%4、%3情報%4、%3任務%4或%3行動%4。%1%2存取規則與 ALiVE 選單相同。玩家需要允許的角色和一件存取物品。可以是 C2ISTAR 模組上設定的物品（預設為雷射指示器）、自訂存取物品或 ALiVE 平板。</Chinese>
+    <Spanish>Con ACE cargado, C2ISTAR también está en el menú de autointeracción de ACE, en %3ALiVE%4 y luego %3C2ISTAR%4.%1%2Selecciona C2ISTAR para abrir su menú de tabletas, o ve directamente a una: %3Personnel%4, %3Intel%4, %3Tasks%4 u %3Operations%4.%1%2Se aplican las mismas reglas de acceso que en el menú de ALiVE. El jugador necesita una función permitida y un objeto de acceso. Puede ser el objeto fijado en el módulo C2ISTAR (por defecto un designador láser), un objeto de acceso personalizado o la tableta de ALiVE.</Spanish>
+    <French>Avec ACE chargé, C2ISTAR figure aussi dans le menu d'interaction sur soi ACE, sous %3ALiVE%4, puis %3C2ISTAR%4.%1%2Sélectionnez C2ISTAR lui-même pour ouvrir son menu de tablettes, ou allez directement à l'une d'elles: %3Personnel%4, %3Intel%4, %3Tasks%4 ou %3Operations%4.%1%2Les mêmes règles d'accès que dans le menu ALiVE s'appliquent. Le joueur a besoin d'un rôle autorisé et d'un objet d'accès. Il peut s'agir de l'objet défini sur le module C2ISTAR, un désignateur laser par défaut, d'un objet d'accès personnalisé ou de la tablette ALiVE.</French>
+    <Portuguese>Com o ACE carregado, o C2ISTAR também fica no menu de autointeração do ACE, em %3ALiVE%4, depois %3C2ISTAR%4.%1%2Selecione o próprio C2ISTAR para abrir o menu de tablets, ou vá direto a um: %3Personnel%4, %3Intel%4, %3Tasks%4 ou %3Operations%4.%1%2Valem as mesmas regras de acesso do menu do ALiVE. O jogador precisa de uma função permitida e de um item de acesso. Pode ser o item definido no módulo C2ISTAR, um designador laser por padrão, um item de acesso personalizado ou o tablet ALiVE.</Portuguese>
+    <Russian>Если загружен ACE, C2ISTAR есть и в меню взаимодействия ACE с собой, в разделе %3ALiVE%4, затем %3C2ISTAR%4.%1%2Выберите сам C2ISTAR, чтобы открыть его меню планшетов, или перейдите сразу к одному: %3Личный состав%4, %3Разведка%4, %3Задачи%4 или %3Операции%4.%1%2Действуют те же правила доступа, что и в меню ALiVE. Игроку нужна разрешённая роль и предмет доступа. Это может быть предмет, заданный в модуле C2ISTAR (по умолчанию лазерный целеуказатель), свой предмет доступа или планшет ALiVE.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HINT_ACEC2_TIP">
     <English>The entry is there only when the mission has the C2ISTAR module.</English>
+    <Chinesesimp>仅当任务中有 C2ISTAR 模块时才有该条目。</Chinesesimp>
+    <Chinese>僅當任務有 C2ISTAR 模組時才有此項目。</Chinese>
+    <Spanish>La entrada solo está cuando la misión tiene el módulo C2ISTAR.</Spanish>
+    <French>L'entrée n'existe que si la mission possède le module C2ISTAR.</French>
+    <Portuguese>A entrada só aparece quando a missão tem o módulo C2ISTAR.</Portuguese>
+    <Russian>Пункт есть, только когда в миссии стоит модуль C2ISTAR.</Russian>
 </Key>
 <Key ID="STR_ALIVE_HINT_MODCONFLICTS_TITLE">
     <English>Other AI Mods</English>
@@ -1228,13 +2503,14 @@ Sim: os guardas dos acampamentos aleatórios do Posicionamento Militar e da comp
     <Portuguese>Jogar ALiVE junto com mods de IA</Portuguese>
     <Russian>ALiVE вместе с модами ИИ</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HINT_MODCONFLICTS_DESC">
     <English>Some mods change how AI soldiers fight, drive or fly, such as LAMBS Danger, VCOM AI, ASR AI3 and Drongo's mods. ALiVE's commanders give their own groups orders, and a mod that takes those groups over can pull them away from their objectives.%1The %3Other AI mods%4 setting on the %3ALiVE (Required)%4 module decides what ALiVE does when one of these mods is loaded:%1%2%3Guard%4 (the default): ALiVE's own groups and vehicles are kept out of the mod, where the mod allows it. Groups ALiVE doesn't run, such as the players' own, still get the mod.%1%2%3Integrate%4: as Guard, but LAMBS Danger fights ALiVE's ground groups while ALiVE's commanders still give the orders.%1%2%3Warn%4: ALiVE only tells admins and players which mods it found.%1%2%3Off%4: ALiVE does nothing.%1Admins are told which mods were found when the mission starts. A mod with no way to leave groups out is only warned about.</English>
     <Chinesesimp>有些模组会改变 AI 士兵的战斗、驾驶或飞行方式，例如 LAMBS Danger、VCOM AI、ASR AI3 和 Drongo 的模组。ALiVE 的指挥官会给自己的小组下达命令，而接管这些小组的模组可能会把它们从目标上拉走。%1%3ALiVE (Required)%4 模块上的 %3Other AI mods%4 设置决定了加载这类模组时 ALiVE 的做法：%1%2%3Guard%4（默认）：在模组允许的情况下，ALiVE 自己的小组和载具不受该模组影响。不由 ALiVE 控制的小组，例如玩家自己的小组，仍会受该模组影响。%1%2%3Integrate%4：与 Guard 相同，但由 LAMBS Danger 负责 ALiVE 地面小组的战斗，命令仍由 ALiVE 的指挥官下达。%1%2%3Warn%4：ALiVE 只告诉管理员和玩家找到了哪些模组。%1%2%3Off%4：ALiVE 不做任何处理。%1任务开始时，管理员会收到找到了哪些模组的消息。无法排除小组的模组只会收到警告。</Chinesesimp>
     <Chinese>有些模組會改變 AI 士兵的戰鬥、駕駛或飛行方式，例如 LAMBS Danger、VCOM AI、ASR AI3 和 Drongo 的模組。ALiVE 的指揮官會給自己的小組下達命令，而接管這些小組的模組可能會把它們從目標上拉走。%1%3ALiVE (Required)%4 模組上的 %3Other AI mods%4 設定決定了載入這類模組時 ALiVE 的做法：%1%2%3Guard%4（預設）：在模組允許的情況下，ALiVE 自己的小組和載具不受該模組影響。不由 ALiVE 控制的小組，例如玩家自己的小組，仍會受該模組影響。%1%2%3Integrate%4：與 Guard 相同，但由 LAMBS Danger 負責 ALiVE 地面小組的戰鬥，命令仍由 ALiVE 的指揮官下達。%1%2%3Warn%4：ALiVE 只告訴管理員和玩家找到了哪些模組。%1%2%3Off%4：ALiVE 不做任何處理。%1任務開始時，管理員會收到找到了哪些模組的訊息。無法排除小組的模組只會收到警告。</Chinese>
     <Spanish>Algunos mods cambian cómo luchan, conducen o vuelan los soldados de la IA, como LAMBS Danger, VCOM AI, ASR AI3 y los mods de Drongo. Los comandantes de ALiVE dan órdenes a sus propios grupos, y un mod que se hace con esos grupos puede apartarlos de sus objetivos.%1El ajuste %3Other AI mods%4 del módulo %3ALiVE (Required)%4 decide qué hace ALiVE cuando se carga uno de estos mods:%1%2%3Guard%4 (por defecto): los grupos y vehículos de ALiVE quedan fuera del mod, cuando el mod lo permite. Los grupos que ALiVE no dirige, como los de los jugadores, siguen usando el mod.%1%2%3Integrate%4: como Guard, pero LAMBS Danger combate con los grupos terrestres de ALiVE mientras los comandantes de ALiVE siguen dando las órdenes.%1%2%3Warn%4: ALiVE solo avisa a los administradores y jugadores de qué mods ha encontrado.%1%2%3Off%4: ALiVE no hace nada.%1Al empezar la misión se avisa a los administradores de qué mods se encontraron. De un mod que no permite dejar grupos fuera solo se avisa.</Spanish>
-    <French>Certains mods changent la façon dont les soldats IA combattent, conduisent ou volent, comme LAMBS Danger, VCOM AI, ASR AI3 et les mods de Drongo. Les commandants d'ALiVE donnent des ordres à leurs propres groupes, et un mod qui prend ces groupes en main peut les détourner de leurs objectifs.%1Le réglage %3Other AI mods%4 du module %3ALiVE (Required)%4 décide de ce que fait ALiVE quand l'un de ces mods est chargé :%1%2%3Guard%4 (par défaut) : les groupes et véhicules d'ALiVE sont tenus à l'écart du mod, quand le mod le permet. Les groupes qu'ALiVE ne dirige pas, comme ceux des joueurs, gardent le mod.%1%2%3Integrate%4 : comme Guard, mais LAMBS Danger mène le combat des groupes terrestres d'ALiVE pendant que les commandants d'ALiVE donnent toujours les ordres.%1%2%3Warn%4 : ALiVE indique seulement aux admins et aux joueurs quels mods il a trouvés.%1%2%3Off%4 : ALiVE ne fait rien.%1Au début de la mission, les admins sont informés des mods trouvés. Un mod qui ne permet pas d'exclure des groupes fait seulement l'objet d'un avertissement.</French>
-    <Portuguese>Alguns mods mudam a forma como os soldados da IA combatem, conduzem ou voam, como LAMBS Danger, VCOM AI, ASR AI3 e os mods do Drongo. Os comandantes do ALiVE dão ordens aos seus próprios grupos, e um mod que assume esses grupos pode afastá-los dos seus objetivos.%1A opção %3Other AI mods%4 do módulo %3ALiVE (Required)%4 decide o que o ALiVE faz quando um destes mods está carregado:%1%2%3Guard%4 (padrão): os grupos e veículos do ALiVE ficam fora do mod, quando o mod o permite. Os grupos que o ALiVE não comanda, como os dos jogadores, continuam a usar o mod.%1%2%3Integrate%4: como Guard, mas o LAMBS Danger combate com os grupos terrestres do ALiVE enquanto os comandantes do ALiVE continuam a dar as ordens.%1%2%3Warn%4: o ALiVE apenas avisa os administradores e jogadores de quais mods encontrou.%1%2%3Off%4: o ALiVE não faz nada.%1No início da missão, os administradores são avisados de quais mods foram encontrados. Um mod que não permite deixar grupos de fora recebe apenas um aviso.</Portuguese>
+    <French>Certains mods changent la façon dont les soldats IA combattent, conduisent ou volent, comme LAMBS Danger, VCOM AI, ASR AI3 et les mods de Drongo. Les commandants d'ALiVE donnent des ordres à leurs propres groupes, et un mod qui prend ces groupes en main peut les détourner de leurs objectifs.%1Le réglage %3Other AI mods%4 du module %3ALiVE (Required)%4 décide de ce que fait ALiVE quand l'un de ces mods est chargé:%1%2%3Guard%4 (par défaut): les groupes et véhicules d'ALiVE sont tenus à l'écart du mod, quand le mod le permet. Les groupes qu'ALiVE ne dirige pas, comme ceux des joueurs, gardent le mod.%1%2%3Integrate%4: comme Guard, mais LAMBS Danger mène le combat des groupes terrestres d'ALiVE pendant que les commandants d'ALiVE donnent toujours les ordres.%1%2%3Warn%4: ALiVE indique seulement aux admins et aux joueurs quels mods il a trouvés.%1%2%3Off%4: ALiVE ne fait rien.%1Au début de la mission, les admins sont informés des mods trouvés. Un mod qui ne permet pas d'exclure des groupes fait seulement l'objet d'un avertissement.</French>
+    <Portuguese>Alguns mods mudam a forma como os soldados da IA combatem, dirigem ou voam, como LAMBS Danger, VCOM AI, ASR AI3 e os mods do Drongo. Os comandantes do ALiVE dão ordens aos seus próprios grupos, e um mod que assume esses grupos pode afastá-los dos seus objetivos.%1A opção %3Outros mods de IA%4 do módulo %3ALiVE (obrigatório)%4 decide o que o ALiVE faz quando um destes mods está carregado:%1%2%3Guarda%4 (padrão): os grupos e veículos do ALiVE ficam fora do mod, quando o mod o permite. Os grupos que o ALiVE não comanda, como os dos jogadores, continuam a usar o mod.%1%2%3Integrar%4: como Guarda, mas o LAMBS Danger combate com os grupos terrestres do ALiVE enquanto os comandantes do ALiVE continuam a dar as ordens.%1%2%3Avisar%4: o ALiVE apenas avisa os administradores e jogadores de quais mods encontrou.%1%2%3Desativado%4: o ALiVE não faz nada.%1No início da missão, os administradores são avisados de quais mods foram encontrados. Um mod que não permite deixar grupos de fora recebe apenas um aviso.</Portuguese>
     <Russian>Некоторые моды меняют то, как солдаты ИИ сражаются, водят технику или летают, например LAMBS Danger, VCOM AI, ASR AI3 и моды Drongo. Командиры ALiVE отдают приказы своим группам, а мод, который берёт эти группы под себя, может увести их от целей.%1Настройка %3Other AI mods%4 в модуле %3ALiVE (Required)%4 определяет, что делает ALiVE, когда загружен один из таких модов:%1%2%3Guard%4 (по умолчанию): группы и техника ALiVE не попадают под мод, если мод это позволяет. Группы, которыми ALiVE не управляет, например группы игроков, по-прежнему работают с модом.%1%2%3Integrate%4: как Guard, но бой наземных групп ALiVE ведёт LAMBS Danger, а приказы по-прежнему отдают командиры ALiVE.%1%2%3Warn%4: ALiVE только сообщает администраторам и игрокам, какие моды найдены.%1%2%3Off%4: ALiVE ничего не делает.%1В начале миссии администраторам сообщается, какие моды найдены. О моде, который не позволяет исключить группы, только предупреждают.</Russian>
 </Key>
 <Key ID="STR_ALIVE_HINT_MODCONFLICTS_TIP">

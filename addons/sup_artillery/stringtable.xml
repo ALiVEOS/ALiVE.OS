@@ -12,30 +12,45 @@
     <Portuguese>Apoio de combate do jogador (artilharia)</Portuguese>
     <Russian>Боевая поддержка игрока (артиллерия)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ARTILLERY_COMMENT">
     <English>Artillery Module for ALiVE Combat Support</English>
     <Chinesesimp>用于ALiVE作战支持的火炮模块</Chinesesimp>
     <Spanish>Módulo de artillería para el apoyo de combate de ALiVE</Spanish>
+    <Chinese>ALiVE 戰鬥支援用火砲模組</Chinese>
+    <French>Module d'artillerie pour le Soutien de combat ALiVE</French>
+    <Portuguese>Módulo de Artilharia do ALiVE Combat Support</Portuguese>
+    <Russian>Модуль артиллерии для боевой поддержки ALiVE</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ARTILLERY_USAGE">
     <English>Place the module and sync it to a Player Combat Support module. The battery is built at the module, or sync a gun you placed to this module and the first synced gun and its group become the battery where they stand. An empty gun is given a crew.</English>
-    <Chinese>放置此模組並將其同步至玩家戰鬥支援模組。</Chinese>
-    <Chinesesimp>放置该模块并将其同步至玩家战斗支援模块。</Chinesesimp>
-    <Spanish>Coloque el módulo y sincronícelo con un módulo de Apoyo de Combate para Jugadores.</Spanish>
-    <French>Placez le module et synchronisez-le avec un module Soutien au combat joueur.</French>
-    <Portuguese>Posicione o módulo e sincronize-o a um módulo de Suporte de Combate do Jogador.</Portuguese>
-    <Russian>Разместите модуль и синхронизируйте его с модулем поддержки игрока в бою.</Russian>
+    <Chinese>放置此模組並同步到玩家戰鬥支援模組。砲兵連建在模組處，或把你放置的火砲同步到此模組，第一門同步的砲及其小組即成為原地的砲兵連。空砲會配上乘員。</Chinese>
+    <Chinesesimp>放置本模块并同步到玩家战斗支援模块。炮兵连会在模块处生成；或把你放置的火炮同步到本模块，第一门同步的火炮及其小组就在原地成为炮兵连。无人的火炮会配上乘员。</Chinesesimp>
+    <Spanish>Coloca el módulo y sincronízalo con un módulo Apoyo de combate para jugadores. La batería se construye en el módulo, o sincroniza con este módulo un cañón que hayas colocado y el primer cañón sincronizado y su grupo forman la batería donde están. Un cañón vacío recibe tripulación.</Spanish>
+    <French>Placez le module et synchronisez-le avec un module Soutien de combat joueur. La batterie est construite sur le module, ou synchronisez avec ce module une pièce que vous avez placée: la première pièce synchronisée et son groupe deviennent la batterie là où ils se trouvent. Une pièce vide reçoit un équipage.</French>
+    <Portuguese>Coloque o módulo e sincronize-o a um módulo Apoio de combate do jogador. A bateria é montada no módulo, ou sincronize a este módulo uma peça que você colocou, e a primeira peça sincronizada e o grupo dela viram a bateria onde estiverem. Uma peça vazia recebe uma tripulação.</Portuguese>
+    <Russian>Разместите модуль и синхронизируйте его с модулем «Боевая поддержка игрока». Батарея строится у модуля, или синхронизируйте с этим модулем своё орудие, и первое синхронизированное орудие и его группа становятся батареей там, где стоят. Пустому орудию дают экипаж.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ARTILLERY_CALLSIGN">
     <English>Callsign</English>
     <Chinesesimp>呼号</Chinesesimp>
     <Spanish>Indicativo</Spanish>
+    <Chinese>呼號</Chinese>
+    <French>Indicatif</French>
+    <Portuguese>Indicativo</Portuguese>
+    <Russian>Позывной</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ARTILLERY_CALLSIGN_DESC">
     <English>Enter the Callsign, ensure that it is unique</English>
     <Chinesesimp>输入呼号，确保它是唯一的</Chinesesimp>
     <Spanish>Introduce el indicativo; asegúrate de que sea único</Spanish>
+    <Chinese>輸入呼號，確保它是唯一的</Chinese>
+    <French>Saisissez l'indicatif et vérifiez qu'il est unique</French>
+    <Portuguese>Digite o Indicativo e garanta que seja único</Portuguese>
+    <Russian>Введите позывной, убедитесь, что он уникален</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ARTILLERY_TYPE">
@@ -50,8 +65,8 @@
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ARTILLERY_TYPE_DESC">
     <English>Pick the vehicle from the list of suitable classes across all loaded factions (use the Side button to narrow the list). Type a classname into Custom Vehicle Classname for vehicles the list doesn't show. A gun synced to this module is used in place of this setting.</English>
-    <Chinese>從所有已載入陣營的適用類別清單中選取載具（使用「陣營」按鈕縮小清單範圍）。若清單未列出所需載具，可在「自訂載具類別名稱」中輸入類別名稱。</Chinese>
-    <Chinesesimp>从所有已加载阵营的适用类别列表中选择载具(使用阵营按钮缩小列表范围)。若列表中未显示所需载具,可在“自定义载具类名”中输入其类名。</Chinesesimp>
+    <Chinese>從所有已載入派系的適用類別清單中選取載具（使用「陣營」按鈕縮小清單範圍）。若清單未列出所需載具，可在「自訂載具類別名稱」中輸入類別名稱。</Chinese>
+    <Chinesesimp>从所有已加载派系的适用类名列表中选择载具(使用阵营按钮缩小列表范围)。若列表中未显示所需载具,可在“自定义载具类名”中输入其类名。</Chinesesimp>
     <Spanish>Elija el vehículo de la lista de clases adecuadas de todas las facciones cargadas (use el botón de Bando para acotar la lista). Escriba un nombre de clase en Nombre de clase de vehículo personalizado para vehículos que la lista no muestre.</Spanish>
     <French>Choisissez le véhicule dans la liste des classes adaptées, toutes factions chargées confondues (utilisez le bouton Camp pour restreindre la liste). Saisissez un nom de classe dans Nom de classe de véhicule personnalisé pour les véhicules absents de la liste.</French>
     <Portuguese>Escolha o veículo na lista de classes adequadas entre todas as facções carregadas (use o botão Lado para restringir a lista). Digite um nome de classe em Nome de Classe do Veículo Personalizado para veículos que não aparecem na lista.</Portuguese>
@@ -77,50 +92,90 @@
     <Portuguese>Substituição opcional. Digite qualquer nome de classe de veículo para usar em vez da seleção acima - quando preenchido, sempre prevalece. Use isto para veículos que a lista não mostra. Deixe vazio para usar a seleção.</Portuguese>
     <Russian>Необязательное переопределение. Введите любой класснейм техники для использования вместо выбора выше — если поле заполнено, оно всегда имеет приоритет. Используйте для техники, отсутствующей в списке. Оставьте пустым, чтобы использовать выбор.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ARTILLERY_HE">
     <English>Number of HE Rounds</English>
     <Chinesesimp>高爆弹数量</Chinesesimp>
     <Spanish>Número de proyectiles HE</Spanish>
+    <Chinese>HE 砲彈數</Chinese>
+    <French>Nombre d'obus HE</French>
+    <Portuguese>Número de disparos HE</Portuguese>
+    <Russian>Количество снарядов HE</Russian>
 </Key>
 <Key ID="STR_ALIVE_ARTILLERY_HE_DESC">
     <English>Set the number of rounds of HE available for the asset - Used by all Arty\Mortar Assets</English>
     <Chinesesimp>设置物资可用的高爆弹数量 - 由所有火炮\迫击炮使用</Chinesesimp>
     <Spanish>Define cuántos proyectiles HE tiene disponibles el medio - Lo usan todos los medios de artillería\mortero</Spanish>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ARTILLERY_ILLUM">
     <English>Number of ILLUM Rounds</English>
     <Chinesesimp>照明弹数量</Chinesesimp>
     <Spanish>Número de proyectiles de iluminación</Spanish>
+    <Chinese>照明彈數</Chinese>
+    <French>Nombre d'obus ILLUM</French>
+    <Portuguese>Número de disparos ILLUM</Portuguese>
+    <Russian>Количество снарядов ILLUM</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ARTILLERY_ILLUM_DESC">
     <English>Set the number of rounds of ILLUM available for the asset - Used by all Arty\Mortar Assets</English>
     <Chinesesimp>设置物资可用的照明弹数量 - 由所有火炮\迫击炮使用</Chinesesimp>
     <Spanish>Define cuántos proyectiles de iluminación tiene disponibles el medio - Lo usan todos los medios de artillería\mortero</Spanish>
+    <Chinese>設定此資產可用的照明彈數量 - 所有火砲\迫擊砲資產使用</Chinese>
+    <French>Nombre d'obus éclairants (ILLUM) disponibles pour ce moyen - Utilisé par tous les moyens d'artillerie et de mortiers</French>
+    <Portuguese>Define o número de disparos ILLUM disponíveis para o meio - usado por todos os meios de Artilharia\Morteiro</Portuguese>
+    <Russian>Задайте число осветительных (ILLUM) снарядов для этого средства. Используется всеми артиллерийскими и миномётными средствами</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ARTILLERY_SMOKE">
     <English>Number of SMOKE Rounds</English>
     <Chinesesimp>烟雾弹数量</Chinesesimp>
     <Spanish>Número de proyectiles de humo</Spanish>
+    <Chinese>煙霧彈數</Chinese>
+    <French>Nombre d'obus fumigènes</French>
+    <Portuguese>Número de disparos SMOKE</Portuguese>
+    <Russian>Количество снарядов SMOKE</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ARTILLERY_SMOKE_DESC">
     <English>Set the number of rounds of SMOKE available for the asset - Used by all Arty\Mortar Assets</English>
     <Chinesesimp>设置物资可用的烟雾弹数量 - 由所有火炮\迫击炮使用</Chinesesimp>
     <Spanish>Define cuántos proyectiles de humo tiene disponibles el medio - Lo usan todos los medios de artillería\mortero</Spanish>
+    <Chinese>設定此資產可用的煙霧彈數量 - 所有火砲\迫擊砲資產使用</Chinese>
+    <French>Nombre d'obus fumigènes (SMOKE) disponibles pour ce moyen - Utilisé par tous les moyens d'artillerie et de mortiers</French>
+    <Portuguese>Define o número de disparos SMOKE disponíveis para o meio - usado por todos os meios de Artilharia\Morteiro</Portuguese>
+    <Russian>Задайте число дымовых (SMOKE) снарядов для этого средства. Используется всеми артиллерийскими и миномётными средствами</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ARTILLERY_WP">
     <English>Number of WP Rounds</English>
     <Chinesesimp>白磷弹数量</Chinesesimp>
     <Spanish>Número de proyectiles de fósforo blanco</Spanish>
+    <Chinese>WP 彈數</Chinese>
+    <French>Nombre d'obus WP</French>
+    <Portuguese>Número de disparos WP</Portuguese>
+    <Russian>Количество снарядов WP</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ARTILLERY_WP_DESC">
     <English>Set the number of White Phosphorus rounds available for the asset. Only a gun that carries WP will offer it - most artillery has none, and vanilla artillery has none at all.</English>
     <Spanish>Define cuántos proyectiles de fósforo blanco tiene disponibles el medio. Solo lo ofrecerá una pieza que lleve fósforo blanco: la mayoría de la artillería no tiene, y la artillería original del juego no tiene ninguno.</Spanish>
+    <Chinesesimp>设定该资产可用的白磷弹数量。只有携带白磷弹的火炮才提供，大多数火炮没有，原版火炮完全没有。</Chinesesimp>
+    <Chinese>設定此資產可用的白磷彈數量。只有攜帶 WP 的火砲會提供 - 大多數火砲沒有，原版火砲完全沒有。</Chinese>
+    <French>Nombre d'obus au phosphore blanc disponibles pour ce moyen. Seule une pièce qui en emporte les proposera: la plupart de l'artillerie n'en a pas, et l'artillerie vanilla n'en a aucun.</French>
+    <Portuguese>Define o número de disparos de fósforo branco disponíveis para o meio. Só uma peça que leva WP os oferece: a maior parte da artilharia não tem, e a artilharia vanilla não tem nenhum.</Portuguese>
+    <Russian>Задайте число снарядов с белым фосфором для этого средства. Предлагает их только орудие с WP: у большинства артиллерии их нет, а у ванильной нет вовсе.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ARTILLERY_GUIDED">
     <English>Number of GUIDED Rounds</English>
     <Chinesesimp>制导导弹数量</Chinesesimp>
     <Spanish>Número de proyectiles guiados</Spanish>
+    <Chinese>導引彈數</Chinese>
+    <French>Nombre d'obus guidés</French>
+    <Portuguese>Número de disparos GUIDED</Portuguese>
+    <Russian>Количество управляемых снарядов</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ARTILLERY_GUIDED_DESC">
@@ -132,60 +187,90 @@
     <Portuguese>Define o número de projéteis GUIADOS (SADARM) disponíveis para o ativo - Usado apenas por MBT</Portuguese>
     <Russian>Задайте количество доступных УПРАВЛЯЕМЫХ (SADARM) снарядов для этого средства — используется только у ОБТ</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ARTILLERY_CLUSTER">
     <English>Number of CLUSTER Rounds</English>
     <Chinesesimp>子母弹数量</Chinesesimp>
     <Spanish>Número de proyectiles de racimo</Spanish>
+    <Chinese>集束彈數</Chinese>
+    <French>Nombre d'obus à sous-munitions</French>
+    <Portuguese>Número de disparos CLUSTER</Portuguese>
+    <Russian>Количество кассетных снарядов</Russian>
 </Key>
 <Key ID="STR_ALIVE_ARTILLERY_CLUSTER_DESC">
     <English>Set the number of rounds of CLUSTERS available for the asset - Only used by MBT</English>
     <Chinesesimp>设置物资可用的子母弹数量 - 仅主战坦克使用</Chinesesimp>
     <Spanish>Define cuántos proyectiles de racimo tiene disponibles el medio - Solo lo usa el MBT</Spanish>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ARTILLERY_LG">
     <English>Number of Laser Guided Rounds</English>
     <Chinesesimp>激光制导导弹数量</Chinesesimp>
     <Spanish>Número de proyectiles guiados por láser</Spanish>
+    <Chinese>雷射導引彈數</Chinese>
+    <French>Nombre d'obus à guidage laser</French>
+    <Portuguese>Número de disparos guiados a laser</Portuguese>
+    <Russian>Количество снарядов с лазерным наведением</Russian>
 </Key>
 <Key ID="STR_ALIVE_ARTILLERY_LG_DESC">
     <English>Set the number of rounds of LG available for the asset - Only used by MBT</English>
     <Chinesesimp>设置物资可用的激光制导导弹数量 - 仅主战坦克使用</Chinesesimp>
     <Spanish>Define cuántos proyectiles guiados por láser tiene disponibles el medio - Solo lo usa el MBT</Spanish>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ARTILLERY_MINE">
     <English>Number of MINE Rounds</English>
     <Chinesesimp>布雷弹数量</Chinesesimp>
     <Spanish>Número de proyectiles de minas</Spanish>
+    <Chinese>布雷彈數</Chinese>
+    <French>Nombre d'obus de mines</French>
+    <Portuguese>Número de disparos MINE</Portuguese>
+    <Russian>Количество минных снарядов</Russian>
 </Key>
 <Key ID="STR_ALIVE_ARTILLERY_MINE_DESC">
     <English>Set the number of rounds of MINE available for the asset - Only used by MBT</English>
     <Chinesesimp>设置物资可用的布雷弹数量 - 仅主战坦克使用</Chinesesimp>
     <Spanish>Define cuántos proyectiles de minas tiene disponibles el medio - Solo lo usa el MBT</Spanish>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ARTILLERY_ATMINE">
     <English>Number of AT MINE Rounds</English>
     <Chinesesimp>反坦克布雷弹数量</Chinesesimp>
     <Spanish>Número de proyectiles de minas AT</Spanish>
+    <Chinese>反戰車雷彈數</Chinese>
+    <French>Nombre d'obus de mines antichars</French>
+    <Portuguese>Número de disparos AT MINE</Portuguese>
+    <Russian>Количество противотанковых минных снарядов</Russian>
 </Key>
 <Key ID="STR_ALIVE_ARTILLERY_ATMINE_DESC">
     <English>Set the number of rounds of AT MINES available for the asset - Only used by MBT</English>
     <Chinesesimp>设置物资可用的反坦克布雷弹数量 - 仅主战坦克使用</Chinesesimp>
     <Spanish>Define cuántos proyectiles de minas AT tiene disponibles el medio - Solo lo usa el MBT</Spanish>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ARTILLERY_ROCKETS">
     <English>Number of ROCKET Rounds</English>
     <Chinesesimp>火箭弹数量</Chinesesimp>
     <Spanish>Número de cohetes</Spanish>
+    <Chinese>火箭彈數</Chinese>
+    <French>Nombre de roquettes</French>
+    <Portuguese>Número de disparos ROCKET</Portuguese>
+    <Russian>Количество реактивных снарядов</Russian>
 </Key>
 <Key ID="STR_ALIVE_ARTILLERY_ROCKETS_DESC">
     <English>Set the number of rounds of 230mm Titan Missile available for the asset - Only used by MLRS</English>
     <Chinesesimp>设置物资可用的230毫米泰坦导弹数量 - 仅多管火箭发射系统使用</Chinesesimp>
     <Spanish>Define cuántos misiles Titan de 230 mm tiene disponibles el medio - Solo lo usa el MLRS</Spanish>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ARTILLERY_CODE">
     <English>Code</English>
     <Chinesesimp>代码</Chinesesimp>
     <Spanish>Código</Spanish>
+    <Chinese>程式碼</Chinese>
+    <French>Code</French>
+    <Portuguese>Código</Portuguese>
+    <Russian>Код</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ARTILLERY_CODE_DESC">
@@ -210,11 +295,11 @@
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ARTILLERY_RELOCATE_DESC">
     <English>Whether this battery may move to a new firing position when a target is out of range. It never moves on its own: it asks over the radio and keeps asking until you answer, and moves only if you press Get in Range on the Combat Support tablet - Don't Move refuses. Only offered for batteries that can physically move; a towed or emplaced gun stays put regardless.</English>
-    <Chinese>當目標超出射程時，此砲兵單位是否可以移動到新的射擊位置。它絕不會自行移動：它會透過無線電請求並持續詢問直到您回覆，只有在您於戰鬥支援平板上按下 Get in Range 後才會移動，按下不要移動則拒絕。僅適用於能夠實際移動的砲兵；牽引式或固定式火砲不會移動。</Chinese>
+    <Chinese>當目標超出射程時，此砲兵單位是否可以移動到新的射擊位置。它絕不會自行移動：它會透過無線電請求並持續詢問直到你回覆，只有在你於戰鬥支援平板上按下 Get in Range 後才會移動，按下不要移動則拒絕。僅適用於能夠實際移動的砲兵；牽引式或固定式火砲不會移動。</Chinese>
     <Chinesesimp>当目标超出射程时，此炮兵单位是否可以移动到新的射击位置。它绝不会自行移动：它会通过无线电请求并持续询问直到您回复，只有在您于战斗支援平板上按下 Get in Range 后才会移动，按下不要移动则拒绝。仅适用于能够实际移动的炮兵；牵引式或固定式火炮不会移动。</Chinesesimp>
     <Spanish>Si esta batería puede desplazarse a una nueva posición de tiro cuando un objetivo está fuera de alcance. Nunca se mueve por su cuenta: lo pide por radio y sigue preguntando hasta que responda, y solo se desplaza si pulsa Get in Range en la tablet de Apoyo de Combate; No mover lo rechaza. Solo se ofrece a baterías que puedan moverse físicamente; un cañón remolcado o emplazado no se moverá.</Spanish>
-    <French>Si cette batterie peut se déplacer vers un nouveau site de tir lorsqu'une cible est hors de portée. Elle ne se déplace jamais d'elle-même : elle en fait la demande par radio et répète jusqu'à votre réponse, et ne se déplace que si vous appuyez sur Get in Range sur la tablette d'appui au combat ; Ne pas déplacer refuse. Proposé uniquement aux batteries capables de se déplacer ; un canon tracté ou en position fixe ne bougera pas.</French>
-    <Portuguese>Se esta bateria pode deslocar-se para uma nova posição de tiro quando um alvo está fora de alcance. Nunca se desloca sozinha: pede por rádio e continua a perguntar até responder, e só se desloca se premir Get in Range no tablet de Apoio de Combate; Não mover recusa. Apenas disponível para baterias que se possam deslocar; uma peça rebocada ou fixa não sai do lugar.</Portuguese>
+    <French>Si cette batterie peut se déplacer vers un nouveau site de tir lorsqu'une cible est hors de portée. Elle ne se déplace jamais d'elle-même: elle en fait la demande par radio et répète jusqu'à votre réponse, et ne se déplace que si vous appuyez sur Get in Range sur la tablette de soutien de combat; Ne pas déplacer refuse. Proposé uniquement aux batteries capables de se déplacer; un canon tracté ou en position fixe ne bougera pas.</French>
+    <Portuguese>Se esta bateria pode deslocar-se para uma nova posição de tiro quando um alvo está fora de alcance. Nunca se desloca sozinha: pede por rádio e continua perguntando até você responder, e só se desloca se você pressionar Entrar no alcance no tablet de Apoio de Combate; Não mover recusa. Apenas disponível para baterias que se possam deslocar; uma peça rebocada ou fixa não sai do lugar.</Portuguese>
     <Russian>Может ли эта батарея сменить огневую позицию, если цель вне досягаемости. Она никогда не перемещается сама: она запрашивает разрешение по радио и повторяет запрос, пока вы не ответите, и перемещается только если вы нажмёте Get in Range на планшете боевой поддержки; Не перемещать - отказ. Доступно только для батарей, способных передвигаться; буксируемое или стационарное орудие останется на месте.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
@@ -235,7 +320,7 @@
     <Spanish>Cuando está activado, este activo solicitará reabastecimiento a LOGCOM al alcanzar los umbrales de munición, combustible o daño. Cada reabastecimiento se extrae del fondo de fuerzas de la Logística Militar, el mismo fondo usado para los refuerzos de OPCOM. Requiere un módulo de Logística Militar.</Spanish>
     <French>Une fois activé, cet élément demandera un ravitaillement au LOGCOM lorsque les seuils de munitions, de carburant ou de dommages sont atteints. Chaque ravitaillement puise dans le pool de forces de la Logistique militaire - le même pool que celui utilisé pour les renforts OPCOM. Nécessite un module Logistique militaire.</French>
     <Portuguese>Quando ativado, este ativo solicitará ressuprimento ao LOGCOM quando os limiares de munição, combustível ou dano forem atingidos. Cada ressuprimento é retirado do conjunto de forças da Logística Militar - o mesmo conjunto usado para reforços do OPCOM. Requer um módulo de Logística Militar.</Portuguese>
-    <Russian>При включении это средство будет запрашивать снабжение у LOGCOM при достижении пороговых значений боезапаса, топлива или повреждений. Каждая поставка снабжения расходует пул сил военной логистики — тот же пул, что используется для подкреплений OPCOM. Требуется модуль военной логистики.</Russian>
+    <Russian>При включении это средство будет запрашивать снабжение у LOGCOM при достижении пороговых значений боезапаса, топлива или повреждений. Каждая поставка снабжения расходует резерв сил военной логистики — тот же резерв, что используется для подкреплений OPCOM. Требуется модуль военной логистики.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ARTILLERY_LOGISTICSSOURCE">

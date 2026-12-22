@@ -5,31 +5,42 @@
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CMP">
     <English>Military Placement (Cust. Obj.)</English>
-    <Chinesesimp>军事安置（自定义目标）</Chinesesimp>
+    <Chinesesimp>军事部署（自定义目标）</Chinesesimp>
     <Spanish>Colocación militar (obj. personalizado)</Spanish>
     <Chinese>軍事部署（自訂目標）</Chinese>
     <French>Déploiement militaire (obj. perso.)</French>
     <Portuguese>Posicionamento militar (obj. pers.)</Portuguese>
     <Russian>Военное размещение (польз. объекты)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CMP_COMMENT">
     <English>Custom Military Objective</English>
     <Chinesesimp>自定义军事目标</Chinesesimp>
     <Spanish>Objetivo militar personalizado</Spanish>
+    <Chinese>自訂軍事目標</Chinese>
+    <French>Objectif militaire personnalisé</French>
+    <Portuguese>Objetivo militar personalizado</Portuguese>
+    <Russian>Свой военный объект</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CMP_DEBUG">
     <English>Enable Debug:</English>
-    <Chinesesimp>启用测试</Chinesesimp>
+    <Chinesesimp>启用调试:</Chinesesimp>
     <Spanish>Activar depuración:</Spanish>
+    <Chinese>啟用除錯：</Chinese>
+    <French>Activer le débogage:</French>
+    <Portuguese>Ativar depuração:</Portuguese>
+    <Russian>Включить отладку:</Russian>
 </Key>
 <Key ID="STR_ALIVE_CMP_DEBUG_COMMENT">
     <English>Enables CMP Module Debug</English>
     <Chinesesimp>启用CMP模块调试</Chinesesimp>
     <Spanish>Activa la depuración del módulo CMP</Spanish>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CMP_FACTION">
     <English>Force Faction:</English>
-    <Chinesesimp>武力势力</Chinesesimp>
+    <Chinesesimp>武装力量派系：</Chinesesimp>
     <Spanish>Facción de la fuerza:</Spanish>
 </Key>
 <Key ID="STR_ALIVE_CMP_FACTION_COMMENT">
@@ -37,21 +48,35 @@
     <Chinesesimp>待放置单元的系数(BLU_F、OPF_F、IND_F、BLU_G_F)</Chinesesimp>
     <Spanish>Facción de las unidades que se van a colocar (BLU_F, OPF_F, IND_F, BLU_G_F)</Spanish>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CMP_PRIORITY">
     <English>Objective priority:</English>
     <Chinesesimp>目标优先级</Chinesesimp>
     <Spanish>Prioridad del objetivo:</Spanish>
+    <Chinese>目標優先級：</Chinese>
+    <French>Priorité de l'objectif:</French>
+    <Portuguese>Prioridade do objetivo:</Portuguese>
+    <Russian>Приоритет объекта:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CMP_PRIORITY_COMMENT">
     <English>Priority of the custom objective. Occupation and Dug In commanders use it when choosing targets, together with size, height and distance. An Assault commander attacks the highest priority first, the nearest first among equals, unless Assault Targets names its targets. Offensive (Invasion) and Insurgency (Asymmetric) commanders go by distance. Military Logistics also sends reinforcements toward the highest-priority objectives the commander holds. Create as HQ can raise it to 1000, whatever is typed here: see that row.</English>
     <Chinesesimp>自定义目标的优先级。只有占领型指挥官在选择目标时使用它（与大小、高度和距离一起考虑）；进攻（入侵）型和叛乱（非对称）型指挥官按距离选择。军事后勤也会将增援送往指挥官所控制的最高优先级目标。</Chinesesimp>
     <Spanish>Prioridad del objetivo personalizado. Solo un comandante de Ocupación la usa al elegir objetivos, junto con el tamaño, la altura y la distancia; los comandantes de Ofensiva (Invasión) e Insurgencia (Asimétrico) se guían por la distancia. La Logística militar también envía refuerzos hacia los objetivos de mayor prioridad que controla el comandante.</Spanish>
+    <Chinese>自訂目標的優先級。佔領與固守工事指揮官挑目標時連同大小、高度和距離一起考量。集中突擊指揮官先攻擊最高優先級，同級時最近者先，除非突擊目標指定了目標。攻勢（入侵）和叛亂（不對稱）指揮官以距離決定。軍事後勤也會向指揮官佔領的最高優先級目標派增援。建立為指揮部可能將它提高到 1000，不論此處填什麼：見該列。</Chinese>
+    <French>Priorité de l'objectif personnalisé. Les commandants en Défensive (occupation) et en Défense statique (retranchée) l'utilisent pour choisir leurs cibles, avec la taille, l'altitude et la distance. Un commandant en Assaut attaque d'abord la priorité la plus haute, les plus proches en premier à égalité, sauf si Cibles d'assaut désigne ses cibles. Les commandants en Offensive (invasion) et en Insurrection (asymétrique) se basent sur la distance. Logistique militaire envoie aussi des renforts vers les objectifs tenus les plus prioritaires du commandant. Créer comme QG peut la porter à 1000, quoi qu'on saisisse ici: voir cette ligne.</French>
+    <Portuguese>Prioridade do objetivo personalizado. Comandantes de Ocupação e entrincheirados a usam ao escolher alvos, junto com tamanho, altura e distância. Um comandante de Assalto ataca primeiro a maior prioridade, o mais próximo primeiro entre iguais, a menos que Alvos de assalto indique os alvos. Comandantes de Ofensiva (Invasão) e Insurgência (Assimétrica) se guiam pela distância. A Logística militar também envia reforços para os objetivos de maior prioridade que o comandante controla. Criar como QG pode elevá-la a 1000, não importa o que esteja digitado aqui: veja aquela linha.</Portuguese>
+    <Russian>Приоритет пользовательского объекта. Командиры оккупации и «окопались» используют его при выборе целей вместе с размером, высотой и расстоянием. Командир штурма атакует сначала наивысший приоритет, из равных ближайший, если «Цели штурма» не задают цели. Командиры наступления (вторжения) и повстанчества (асимметрии) смотрят на расстояние. Военная логистика также шлёт подкрепления к удерживаемым объектам с наивысшим приоритетом. «Создать как штаб» может поднять его до 1000, что бы здесь ни было введено: см. ту строку.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CMP_SIZE">
     <English>Objective size (m):</English>
     <Chinesesimp>目标大小 (m)</Chinesesimp>
     <Spanish>Tamaño del objetivo (m):</Spanish>
+    <Chinese>目標大小（公尺）：</Chinese>
+    <French>Taille de l'objectif (m):</French>
+    <Portuguese>Tamanho do objetivo (m):</Portuguese>
+    <Russian>Размер объекта (м):</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CMP_SIZE_COMMENT">
@@ -63,45 +88,85 @@
     <Portuguese>Raio (em metros) do objetivo personalizado. Define a área dentro da qual são colocados a composição selecionada, as posições AA, os suprimentos e os objetos decorativos do objetivo. Também usado pelo OPCOM e inteligência para avaliação de objetivos.</Portuguese>
     <Russian>Радиус (в метрах) пользовательской цели. Определяет область, внутри которой размещаются выбранная композиция, ПВО, припасы и декоративные объекты цели. Также используется OPCOM и разведкой для оценки целей.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CMP_CUSTOM_INFANTRY_COUNT">
     <English>Infantry Count:</English>
     <Chinesesimp>步兵计数</Chinesesimp>
     <Spanish>Cantidad de infantería:</Spanish>
+    <Chinese>步兵數量：</Chinese>
+    <French>Nombre d'infanterie:</French>
+    <Portuguese>Qtd. de infantaria:</Portuguese>
+    <Russian>Количество пехоты:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CMP_CUSTOM_INFANTRY_COUNT_COMMENT">
     <English>Set count of Infantry groups to be spawned, set to 0 for none</English>
     <Chinesesimp>设置要生成的步兵组计数,如果没有则设置为0</Chinesesimp>
     <Spanish>Define cuántos grupos de infantería se generan; 0 para ninguno</Spanish>
+    <Chinese>設定要生成的步兵小隊數量，0 表示不生成</Chinese>
+    <French>Nombre de groupes d'infanterie à faire apparaître, 0 pour aucun</French>
+    <Portuguese>Define a quantidade de grupos de infantaria a gerar; 0 para nenhum</Portuguese>
+    <Russian>Задайте число пехотных групп для спавна, 0: ни одной</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CMP_CUSTOM_MOTORISED_COUNT">
     <English>Motorised Count:</English>
     <Chinesesimp>摩托化小组计数</Chinesesimp>
     <Spanish>Cantidad de motorizados:</Spanish>
+    <Chinese>摩托化數量：</Chinese>
+    <French>Nombre de motorisés:</French>
+    <Portuguese>Qtd. de motorizados:</Portuguese>
+    <Russian>Количество моторизованных:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CMP_CUSTOM_MOTORISED_COUNT_COMMENT">
     <English>Set count of Motorised groups to be spawned, set to 0 for none</English>
     <Chinesesimp>设置要生成的摩托化小组的计数,如果没有,则设置为0</Chinesesimp>
     <Spanish>Define cuántos grupos motorizados se generan; 0 para ninguno</Spanish>
+    <Chinese>設定要生成的摩托化小隊數量，0 表示不生成</Chinese>
+    <French>Nombre de groupes motorisés à faire apparaître, 0 pour aucun</French>
+    <Portuguese>Define a quantidade de grupos motorizados a gerar; 0 para nenhum</Portuguese>
+    <Russian>Задайте число моторизованных групп для спавна, 0: ни одной</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CMP_CUSTOM_MECHANISED_COUNT">
     <English>Mechanised Count:</English>
     <Chinesesimp>机械化小组计数</Chinesesimp>
     <Spanish>Cantidad de mecanizados:</Spanish>
+    <Chinese>機械化數量：</Chinese>
+    <French>Nombre de mécanisés:</French>
+    <Portuguese>Qtd. de mecanizados:</Portuguese>
+    <Russian>Количество механизированных:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CMP_CUSTOM_MECHANISED_COUNT_COMMENT">
     <English>Set count of Mechanised groups to be spawned, set to 0 for none</English>
     <Chinesesimp>设置要生成的机械化小组的计数,如果没有,则设置为0</Chinesesimp>
     <Spanish>Define cuántos grupos mecanizados se generan; 0 para ninguno</Spanish>
+    <Chinese>設定要生成的機械化小隊數量，0 表示不生成</Chinese>
+    <French>Nombre de groupes mécanisés à faire apparaître, 0 pour aucun</French>
+    <Portuguese>Define a quantidade de grupos mecanizados a gerar; 0 para nenhum</Portuguese>
+    <Russian>Задайте число механизированных групп для спавна, 0: ни одной</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CMP_CUSTOM_ARMOUR_COUNT">
     <English>Armour Count:</English>
     <Chinesesimp>装甲小组计数</Chinesesimp>
     <Spanish>Cantidad de blindados:</Spanish>
+    <Chinese>裝甲數量：</Chinese>
+    <French>Nombre de blindés:</French>
+    <Portuguese>Qtd. de blindados:</Portuguese>
+    <Russian>Количество бронетехники:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CMP_CUSTOM_ARMOUR_COUNT_COMMENT">
     <English>Set count of Armour groups to be spawned, set to 0 for none</English>
     <Chinesesimp>设置要生成的装甲小组计数,如果没有则设置为0</Chinesesimp>
     <Spanish>Define cuántos grupos blindados se generan; 0 para ninguno</Spanish>
+    <Chinese>設定要生成的裝甲小隊數量，0 表示不生成</Chinese>
+    <French>Nombre de groupes blindés à faire apparaître, 0 pour aucun</French>
+    <Portuguese>Define a quantidade de grupos blindados a gerar; 0 para nenhum</Portuguese>
+    <Russian>Задайте число бронегрупп для спавна, 0: ни одной</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CMP_CUSTOM_ARTILLERY_COUNT">
@@ -117,7 +182,7 @@
 <Key ID="STR_ALIVE_CMP_CUSTOM_ARTILLERY_COUNT_COMMENT">
     <English>Set count of artillery sections to be spawned, set to 0 for none. Drawn from the faction's artillery groups; factions without artillery groups get batteries composed directly from their artillery vehicles instead (self-propelled guns preferred). To choose where the guns go, place a rectangle or ellipse area marker named ALiVE_artillery (or ALiVE_artillery_1, ALiVE_artillery_2 and so on) with its centre within 200 m of the objective or inside it.</English>
     <Chinese>設定要生成的砲兵分隊數量，設為0則不生成。取自該派系的砲兵小隊；若派系沒有砲兵小隊，則改由該派系的砲兵載具直接編成砲兵連(優先採用自走砲)。 若要指定火砲位置,請放置一個名為 ALiVE_artillery(或 ALiVE_artillery_1、ALiVE_artillery_2 等)的矩形或橢圓區域標記,其中心須在目標 200 公尺內或目標範圍內。</Chinese>
-    <Chinesesimp>设置生成的炮兵分队数量,设为0则不生成。取自该阵营编制内的炮兵小队;若阵营没有炮兵小队,则改由其炮兵车辆直接组成炮兵连(优先选用自行火炮)。 若要指定火炮位置,请放置一个名为 ALiVE_artillery(或 ALiVE_artillery_1、ALiVE_artillery_2 等)的矩形或椭圆区域标记,其中心须在目标 200 米内或目标范围内。</Chinesesimp>
+    <Chinesesimp>设置生成的炮兵分队数量,设为0则不生成。取自该派系编制内的炮兵小队;若派系没有炮兵小队,则改由其炮兵车辆直接组成炮兵连(优先选用自行火炮)。 若要指定火炮位置,请放置一个名为 ALiVE_artillery(或 ALiVE_artillery_1、ALiVE_artillery_2 等)的矩形或椭圆区域标记,其中心须在目标 200 米内或目标范围内。</Chinesesimp>
     <Spanish>Establece el número de secciones de artillería que se generarán; establezca 0 para ninguna. Se toman de los grupos de artillería de la facción; las facciones sin grupos de artillería reciben en su lugar baterías compuestas directamente a partir de sus vehículos de artillería (se prefieren las piezas autopropulsadas). Para elegir dónde van las piezas, coloca un marcador de área rectangular o elíptico llamado ALiVE_artillery (o ALiVE_artillery_1, ALiVE_artillery_2, etc.) con su centro a menos de 200 m del objetivo o dentro de él.</Spanish>
     <French>Définit le nombre de sections d'artillerie à faire apparaître, mettre à 0 pour aucune. Tirées des groupes d'artillerie de la faction; les factions dépourvues de groupes d'artillerie reçoivent à la place des batteries composées directement à partir de leurs véhicules d'artillerie (canons automoteurs privilégiés). Pour choisir où vont les pièces, placez un marqueur de zone rectangulaire ou elliptique nommé ALiVE_artillery (ou ALiVE_artillery_1, ALiVE_artillery_2, etc.) dont le centre est à moins de 200 m de l'objectif ou à l'intérieur.</French>
     <Portuguese>Define a quantidade de seções de artilharia a serem geradas; defina 0 para nenhuma. Extraídas dos grupos de artilharia da facção; facções sem grupos de artilharia recebem baterias compostas diretamente a partir de seus veículos de artilharia (canhões autopropulsados preferidos). Para escolher onde ficam as peças, coloque um marcador de área retangular ou elíptico chamado ALiVE_artillery (ou ALiVE_artillery_1, ALiVE_artillery_2 etc.) com o centro a até 200 m do objetivo ou dentro dele.</Portuguese>
@@ -127,7 +192,7 @@
 <Key ID="STR_ALIVE_CMP_CUSTOM_ARTILLERY_FACTION">
     <English>Artillery Faction:</English>
     <Chinese>砲兵派系:</Chinese>
-    <Chinesesimp>炮兵阵营:</Chinesesimp>
+    <Chinesesimp>炮兵派系:</Chinesesimp>
     <Spanish>Facción de artillería:</Spanish>
     <French>Faction d'artillerie:</French>
     <Portuguese>Facção de Artilharia:</Portuguese>
@@ -137,7 +202,7 @@
 <Key ID="STR_ALIVE_CMP_CUSTOM_ARTILLERY_FACTION_COMMENT">
     <English>Optional. Draw the placed artillery from this donor faction instead of the composition factions - models batteries attached from a sister branch, for example RHS Tank Troops guns supporting Motor Rifles. Only factions that field artillery are listed; the donor must fight for the same side. Uses the donor's artillery groups when it defines them, otherwise composes batteries from its artillery vehicles. Select (none) to use the composition factions.</English>
     <Chinese>可選。改由此支援派系提供放置的砲兵，而非編組派系——模擬由友軍分支支援的砲兵連，例如以RHS戰車部隊的火砲支援機械化步兵。僅列出擁有砲兵的派系，且支援派系須與同一陣營作戰。若支援派系有定義砲兵小隊則優先採用，否則改由其砲兵載具編成砲兵連。選擇「(無)」則使用編組派系。</Chinese>
-    <Chinesesimp>可选。改从此供体阵营抽取部署的炮兵,而非使用编组阵营——用于模拟由友邻兵种附属支援的炮兵连,例如RHS坦克部队的火炮支援摩托化步兵。仅列出拥有炮兵编制的阵营,且供体阵营须与本方同一阵营作战。若供体阵营定义了炮兵小队则优先使用,否则由其炮兵车辆组成炮兵连。选择“(无)”则使用编组阵营。</Chinesesimp>
+    <Chinesesimp>可选。改从此供体派系抽取部署的炮兵,而非使用编组派系——用于模拟由友邻兵种附属支援的炮兵连,例如RHS坦克部队的火炮支援摩托化步兵。仅列出拥有炮兵编制的派系,且供体派系须与本方同一阵营作战。若供体派系定义了炮兵小队则优先使用,否则由其炮兵车辆组成炮兵连。选择“(无)”则使用编组派系。</Chinesesimp>
     <Spanish>Opcional. Obtiene la artillería colocada de esta facción donante en lugar de las facciones de la composición; representa baterías adscritas de una rama hermana, por ejemplo piezas de los Cuerpos de Tanques RHS apoyando a Infantería Motorizada. Solo se listan las facciones que disponen de artillería; la donante debe combatir por el mismo bando. Usa los grupos de artillería de la donante cuando los define, o en su defecto compone baterías a partir de sus vehículos de artillería. Seleccione (ninguna) para usar las facciones de la composición.</Spanish>
     <French>Facultatif. Tire l'artillerie déployée de cette faction donneuse plutôt que des factions de la composition - modélise des batteries rattachées d'une branche sœur, par exemple des pièces des troupes blindées RHS appuyant l'infanterie motorisée. Seules les factions disposant d'artillerie sont listées; la faction donneuse doit combattre dans le même camp. Utilise les groupes d'artillerie de la faction donneuse lorsqu'elle en définit, sinon compose les batteries à partir de ses véhicules d'artillerie. Sélectionnez (aucune) pour utiliser les factions de la composition.</French>
     <Portuguese>Opcional. Extrai a artilharia posicionada desta facção doadora em vez das facções da composição - representa baterias vinculadas de um ramo irmão, por exemplo canhões das Tropas de Tanques da RHS apoiando os Fuzileiros Motorizados. Somente facções que possuem artilharia são listadas; a doadora deve lutar pelo mesmo lado. Usa os grupos de artilharia da doadora quando definidos, ou compõe baterias a partir de seus veículos de artilharia. Selecione (nenhuma) para usar as facções da composição.</Portuguese>
@@ -157,17 +222,31 @@
 <Key ID="STR_ALIVE_CMP_CUSTOM_ARTILLERY_SECTION_SIZE_COMMENT">
     <English>Number of guns per battery when artillery is composed from vehicles (factions whose guns have no dedicated artillery group, for example RHS M252/M119). A realistic mortar section or howitzer battery is 4 guns. Larger sections place more guns and crews. Factions that field their own artillery groups keep the group's own size.</English>
     <Chinese>當砲兵以載具編成時（其火砲未定義專屬砲兵小隊的派系，例如RHS的M252/M119），每個砲兵連的火砲數量。真實的迫擊砲排或榴彈砲連為4門。編組越大，放置的火砲與乘員也越多。擁有自身砲兵小隊的派系仍沿用該小隊的既有規模。</Chinese>
-    <Chinesesimp>当炮兵由车辆组成时（其火炮未定义专属炮兵小队的阵营，例如RHS的M252/M119），每个炮兵连的火炮数量。真实的迫击炮排或榴弹炮连为4门。编组越大，放置的火炮与乘员也越多。拥有自身炮兵小队的阵营仍沿用该小队的既有规模。</Chinesesimp>
+    <Chinesesimp>当炮兵由车辆组成时（其火炮未定义专属炮兵小队的派系，例如RHS的M252/M119），每个炮兵连的火炮数量。真实的迫击炮排或榴弹炮连为4门。编组越大，放置的火炮与乘员也越多。拥有自身炮兵小队的派系仍沿用该小队的既有规模。</Chinesesimp>
     <Spanish>Número de piezas por batería cuando la artillería se compone a partir de vehículos (facciones cuyas piezas no tienen un grupo de artillería propio, por ejemplo el M252/M119 de RHS). Una sección de morteros o batería de obuses realista tiene 4 piezas. Las secciones más grandes colocan más piezas y dotaciones. Las facciones que disponen de sus propios grupos de artillería conservan el tamaño del grupo.</Spanish>
     <French>Nombre de pièces par batterie lorsque l'artillerie est composée à partir de véhicules (factions dont les pièces n'ont pas de groupe d'artillerie dédié, par exemple les M252/M119 de RHS). Une section de mortiers ou une batterie d'obusiers réaliste compte 4 pièces. Les sections plus grandes déploient plus de pièces et leurs équipages. Les factions disposant de leurs propres groupes d'artillerie conservent la taille du groupe.</French>
     <Portuguese>Número de peças por bateria quando a artilharia é composta a partir de veículos (facções cujas peças não têm um grupo de artilharia próprio, por exemplo o M252/M119 da RHS). Uma seção de morteiros ou bateria de obuses realista tem 4 peças. Seções maiores posicionam mais peças e guarnições. Facções que possuem seus próprios grupos de artilharia mantêm o tamanho do grupo.</Portuguese>
     <Russian>Количество орудий в батарее, когда артиллерия формируется из машин (фракции, чьи орудия не имеют выделенной артиллерийской группы, например M252/M119 из RHS). Реалистичный миномётный взвод или гаубичная батарея — 4 орудия. Более крупные секции размещают больше орудий и расчётов. Фракции с собственными артиллерийскими группами сохраняют размер группы.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CMP_CUSTOM_ARTILLERY_TYPE">
     <English>Artillery type:</English>
+    <Chinesesimp>火炮类型:</Chinesesimp>
+    <Chinese>火砲類型：</Chinese>
+    <Spanish>Tipo de artillería:</Spanish>
+    <French>Type d'artillerie:</French>
+    <Portuguese>Tipo de artilharia:</Portuguese>
+    <Russian>Тип артиллерии:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CMP_CUSTOM_ARTILLERY_TYPE_COMMENT">
     <English>What kind of guns the placed artillery batteries use. Any (the default) keeps things as they are: the faction's artillery groups where it has them, otherwise batteries built from its artillery vehicles, self-propelled first. Mortars, Towed guns and Self-propelled draw each battery from the faction's (or the artillery faction's) artillery groups of that kind, and where there is no such group, build it from the faction's vehicles of that kind with crews and the section size above. Mortar and towed batteries can't move once placed. If the faction has no guns of that kind at all, the module places what it has, as Any, and says so in the RPT.</English>
+    <Chinesesimp>放置的炮兵连使用哪种火炮。“任意”（默认）保持原样：派系有炮兵组时用其炮兵组，否则用其火炮载具组建，自行火炮优先。迫击炮、牵引火炮和自行火炮则从派系（或炮兵派系）该类型的炮兵组中抽取每个炮兵连；没有这样的组时，用派系该类型的载具加乘员和上面的分排规模来组建。迫击炮和牵引火炮连放置后无法移动。如果派系完全没有该类型的火炮，模块按“任意”放置现有的，并在 RPT 中说明。</Chinesesimp>
+    <Chinese>放置的砲兵連使用哪種火砲。任意（預設）維持原狀：派系有火砲小隊就用，否則由其火砲載具組成砲兵連，自走砲優先。迫擊砲、牽引火砲和自走砲讓每個砲兵連取自派系（或火砲派系）該類型的火砲小隊，沒有時則用派系該類型載具加乘員和上方分隊規模組成。迫擊砲和牽引砲兵連放下後無法移動。若派系完全沒有該類火砲，模組依任意放置其現有的，並在 RPT 說明。</Chinese>
+    <Spanish>Qué tipo de cañones usan las baterías de artillería colocadas. Cualquiera (por defecto) lo deja como está: los grupos de artillería de la facción donde los tenga, y si no, baterías formadas con sus vehículos de artillería, primero los autopropulsados. Morteros, cañones remolcados y autopropulsados sacan cada batería de los grupos de artillería de ese tipo de la facción (o de la facción de artillería), y donde no hay tal grupo la forman con los vehículos de ese tipo, con tripulaciones y el tamaño de sección de arriba. Las baterías de mortero y remolcadas no pueden moverse una vez colocadas. Si la facción no tiene ningún cañón de ese tipo, el módulo coloca lo que tiene, como Cualquiera, y lo indica en el RPT.</Spanish>
+    <French>Le type de pièces qu'utilisent les batteries d'artillerie placées. Tous (par défaut) ne change rien: les groupes d'artillerie de la faction quand elle en a, sinon des batteries formées de ses véhicules d'artillerie, les automoteurs en premier. Mortiers, Canons tractés et Automoteurs tirent chaque batterie des groupes d'artillerie de ce type de la faction (ou de la faction d'artillerie) et, à défaut de groupe, la forment à partir des véhicules de ce type de la faction, avec équipages et la taille de section ci-dessus. Les batteries de mortiers et de canons tractés ne peuvent plus bouger une fois placées. Si la faction n'a aucune pièce de ce type, le module place ce qu'elle a, comme avec Tous, et l'indique dans le RPT.</French>
+    <Portuguese>Que tipo de peças as baterias de artilharia colocadas usam. Qualquer (o padrão) mantém tudo como está: os grupos de artilharia da facção, onde houver, senão baterias montadas com os veículos de artilharia dela, autopropulsados primeiro. Morteiros, Canhões rebocados e Autopropulsada tiram cada bateria dos grupos de artilharia da facção (ou da facção de artilharia) daquele tipo e, onde não há tal grupo, montam com os veículos da facção daquele tipo, com tripulações e o tamanho de seção acima. Baterias de morteiros e rebocadas não podem se mover depois de colocadas. Se a facção não tiver nenhuma peça desse tipo, o módulo coloca o que ela tem, como em Qualquer, e informa no RPT.</Portuguese>
+    <Russian>Какие орудия используют размещаемые артиллерийские батареи. «Любые» (по умолчанию) оставляет всё как есть: артиллерийские группы фракции, где они есть, иначе батареи из её артиллерийской техники, сначала самоходной. «Миномёты», «Буксируемые орудия» и «Самоходные» берут каждую батарею из артиллерийских групп фракции (или артиллерийской фракции) этого вида, а если такой группы нет, строят из техники фракции этого вида с экипажами и размером секции выше. Миномётные и буксируемые батареи после размещения не перемещаются. Если орудий такого вида у фракции нет вовсе, модуль размещает то, что есть, как «Любые», и пишет об этом в RPT.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CMP_GARRISON_COMPOSITIONS">
@@ -185,8 +264,8 @@
     <Chinese>將此目標的部分守衛兵力調派至生成的營地、野戰指揮部及目標組合設施駐守。守衛會堅守崗位，不會被AI指揮官重新指派任務。調派比例依組合設施的可防禦位置數量而定；守衛總數維持不變。</Chinese>
     <Chinesesimp>将此目标的部分守卫兵力调派至生成的营地、野战指挥部及目标组合设施驻守。守卫会坚守岗位,不会被AI指挥官重新指派任务。调派比例依组合设施的可防御位置数量而定;守卫总数保持不变。</Chinesesimp>
     <Spanish>Desvía parte de la fuerza de guardia de este objetivo para dotar los campamentos, puestos de mando de campaña y composiciones del objetivo generados. Los guardias mantienen sus puestos y el comandante de IA no les reasigna tareas. La proporción desviada se ajusta a las posiciones defendibles de la composición; el total de guardias no cambia.</Spanish>
-    <French>Détourne une partie de la force de garde de cet objectif pour occuper les camps, PC de campagne et compositions d'objectif générés. Les gardes tiennent leurs postes et ne sont pas réaffectés par le commandant IA. La part détournée est dimensionnée selon les positions défendables de la composition; le total de gardes reste inchangé.</French>
-    <Portuguese>Desvia parte da força de guarda deste objetivo para ocupar os acampamentos, QGs de campanha e composições de objetivo gerados. Os guardas mantêm seus postos e não são redirecionados pelo comandante de IA. A parcela desviada é dimensionada pelas posições defensáveis da composição; o total de guardas permanece inalterado.</Portuguese>
+    <French>Détourne une partie de la force de garde de cet objectif pour occuper les camps, QG de campagne et compositions d'objectif générés. Les gardes tiennent leurs postes et ne sont pas réaffectés par le commandant IA. La part détournée est dimensionnée selon les positions défendables de la composition; le total de gardes reste inchangé.</French>
+    <Portuguese>Desvia parte da força de guarda deste objetivo para ocupar os acampamentos, QGs de campanha e composições de objetivo gerados. Os guardas mantêm seus postos e não são redirecionados pelo comandante IA. A parcela desviada é dimensionada pelas posições defensáveis da composição; o total de guardas permanece inalterado.</Portuguese>
     <Russian>Направляет часть охранных сил этой цели в созданные лагеря, полевые штабы и композиции цели. Гарнизоны удерживают свои посты и не переназначаются ИИ-командующим. Доля рассчитывается по числу оборонительных позиций композиции; общее число охраны не меняется.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
@@ -199,15 +278,25 @@
     <Portuguese>Grupos de infantaria separados da Contagem de infantaria deste objetivo para guarnecer e patrulhar seus edifícios, portanto não se somam à força. Baixo separa cerca de 1-2 grupos e Alto 5-6 quando a contagem permite, mas pelo menos um grupo sempre fica fora da guarnição, então uma Contagem de infantaria de 0 ou 1 não gera guarnição.</Portuguese>
     <Russian>Группы пехоты, выделяемые из "Количества пехоты" этой цели для гарнизона и патрулирования её зданий, поэтому они не увеличивают силы. Низко забирает около 1-2 групп, Высоко 5-6, если позволяет количество, но хотя бы одна группа всегда остаётся вне гарнизона, поэтому при количестве пехоты 0 или 1 гарнизона не будет.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CMP_CUSTOM_SPECOPS_COUNT">
     <English>SpecOps Count:</English>
     <Chinesesimp>特战小组计数</Chinesesimp>
     <Spanish>Cantidad de fuerzas especiales:</Spanish>
+    <Chinese>特戰數量：</Chinese>
+    <French>Nombre de forces spéciales:</French>
+    <Portuguese>Qtd. de operações especiais:</Portuguese>
+    <Russian>Количество спецназа:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CMP_CUSTOM_SPECOPS_COUNT_COMMENT">
     <English>Set count of SpecOps groups to be spawned, set to 0 for none</English>
     <Chinesesimp>设置要生成的特战小组计数,如果没有则设置为0</Chinesesimp>
     <Spanish>Define cuántos grupos de fuerzas especiales se generan; 0 para ninguno</Spanish>
+    <Chinese>設定要生成的特種部隊小隊數量，0 表示不生成</Chinese>
+    <French>Nombre de groupes de forces spéciales à faire apparaître, 0 pour aucun</French>
+    <Portuguese>Define a quantidade de grupos de operações especiais a gerar; 0 para nenhum</Portuguese>
+    <Russian>Задайте число групп спецназа для спавна, 0: ни одной</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CMP_HDR_ANTIAIR">
@@ -252,7 +341,7 @@
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CMP_AA_BEHAVIOUR_COMMENT">
     <English>Static = AA stays at its initial spawn position; OPCOM cannot reposition it. Suitable for fixed defensive emplacements. Roaming = AA participates in OPCOM movement orders alongside other force units; commanders can shift it as the battle develops.</English>
-    <Chinese>靜止 = 防空保持在初始生成位置；OPCOM無法重新部署。適用於固定防禦工事。流動 = 防空與其他部隊一同參與OPCOM移動命令；指揮官可隨戰局調整。</Chinese>
+    <Chinese>靜態 = 防空保持在初始生成位置；OPCOM無法重新部署。適用於固定防禦工事。流動 = 防空與其他部隊一同參與OPCOM移動命令；指揮官可隨戰局調整。</Chinese>
     <Chinesesimp>静止 = 防空保持在初始生成位置；OPCOM无法重新部署。适用于固定防御工事。流动 = 防空与其他部队一同参与OPCOM移动命令；指挥官可随战局调整。</Chinesesimp>
     <Spanish>Estático = la AA permanece en su posición inicial de aparición; OPCOM no puede reposicionarla. Adecuado para emplazamientos defensivos fijos. Móvil = la AA participa en las órdenes de movimiento de OPCOM junto con otras unidades; los comandantes pueden moverla conforme avanza la batalla.</Spanish>
     <French>Statique = l'AA reste à sa position d'apparition initiale; OPCOM ne peut pas la repositionner. Adapté aux emplacements défensifs fixes. Mobile = l'AA participe aux ordres de mouvement OPCOM aux côtés des autres unités; les commandants peuvent la déplacer au fil de la bataille.</French>
@@ -262,7 +351,7 @@
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CMP_AA_BEHAVIOUR_STATIC">
     <English>Static</English>
-    <Chinese>靜止</Chinese>
+    <Chinese>靜態</Chinese>
     <Chinesesimp>静止</Chinesesimp>
     <Spanish>Estático</Spanish>
     <French>Statique</French>
@@ -292,17 +381,22 @@
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CMP_AA_CLASSES_COMMENT">
     <English>Multi-select listbox of AA-shape vehicle classes for this faction. Filter cycle: All / Vehicle / Static (StaticWeapon descendants). Default selection is empty - leave empty to use the per-faction fallback list (ALIVE_factionDefaultAA). The Override Entries field accepts comma-separated mod classnames the listbox doesn't surface. Multi-select: left-click selects one row; Ctrl+left-click toggles individual rows; Shift+left-click selects a range. NOTE: this is a per-module override - any selection here always wins over ALIVE_factionDefaultAA. Mission staticData.sqf hashSet calls on ALIVE_factionDefaultAA only affect runtime when this picker is empty.</English>
-    <Chinese>適用於此派系的防空形態載具類別多選清單。篩選循環: 全部 / 載具 / 靜止（StaticWeapon子類）。預設選擇為空 - 留空以使用每派系後備清單（ALIVE_factionDefaultAA）。Override Entries 欄位接受逗號分隔的、清單未列出的模組類別名稱。多選: 左鍵點擊選擇一行；Ctrl+左鍵切換單行；Shift+左鍵選擇範圍。注意：這是模組層級的覆寫，此處的任何選擇一律優先於 ALIVE_factionDefaultAA。任務 staticData.sqf 中對 ALIVE_factionDefaultAA 的 hashSet 呼叫，只有在此選擇器為空時才會生效。</Chinese>
+    <Chinese>適用於此派系的防空形態載具類別多選清單。篩選循環: 全部 / 載具 / 靜態（StaticWeapon子類）。預設選擇為空 - 留空以使用每派系後備清單（ALIVE_factionDefaultAA）。Override Entries 欄位接受逗號分隔的、清單未列出的模組類別名稱。多選: 左鍵點擊選擇一行；Ctrl+左鍵切換單行；Shift+左鍵選擇範圍。注意：這是模組層級的覆寫，此處的任何選擇一律優先於 ALIVE_factionDefaultAA。任務 staticData.sqf 中對 ALIVE_factionDefaultAA 的 hashSet 呼叫，只有在此選擇器為空時才會生效。</Chinese>
     <Chinesesimp>适用于此派系的防空形态载具类别多选列表。筛选循环: 全部 / 载具 / 静止（StaticWeapon子类）。默认选择为空 - 留空以使用每派系备用列表（ALIVE_factionDefaultAA）。Override Entries 字段接受逗号分隔的、列表未呈现的模组类名。多选: 左键点击选择一行；Ctrl+左键切换单行；Shift+左键选择范围。注意：这是模块层级的覆写，此处的任何选择一律优先于 ALIVE_factionDefaultAA。任务 staticData.sqf 中对 ALIVE_factionDefaultAA 的 hashSet 调用，只有在此选择器为空时才会生效。</Chinesesimp>
     <Spanish>Listbox multiselección de clases de vehículos con forma AA para esta facción. Ciclo de filtro: Todo / Vehículo / Estático (descendientes de StaticWeapon). La selección por defecto está vacía - déjala vacía para usar la lista de respaldo por facción (ALIVE_factionDefaultAA). El campo Override Entries acepta classnames de mods separados por comas que el listbox no muestra. Multiselección: clic-izquierdo selecciona una fila; Ctrl+clic-izquierdo alterna filas individuales; Shift+clic-izquierdo selecciona un rango. NOTA: es una anulación por módulo; cualquier selección aquí siempre prevalece sobre ALIVE_factionDefaultAA. Las llamadas hashSet a ALIVE_factionDefaultAA en el staticData.sqf de la misión solo tienen efecto cuando este selector está vacío.</Spanish>
-    <French>Listbox multi-sélection des classes de véhicules de forme AA pour cette faction. Cycle de filtre: Tout / Véhicule / Statique (descendants de StaticWeapon). La sélection par défaut est vide - laissez vide pour utiliser la liste de repli par faction (ALIVE_factionDefaultAA). Le champ Override Entries accepte des classnames de mods séparés par des virgules que la listbox n'affiche pas. Multi-sélection: clic-gauche sélectionne une ligne; Ctrl+clic-gauche bascule les lignes individuelles; Shift+clic-gauche sélectionne une plage. NOTE : il s'agit d'un remplacement propre au module ; toute sélection ici l'emporte toujours sur ALIVE_factionDefaultAA. Les appels hashSet à ALIVE_factionDefaultAA dans le staticData.sqf de la mission n'ont d'effet que lorsque ce sélecteur est vide.</French>
+    <French>Listbox multi-sélection des classes de véhicules de forme AA pour cette faction. Cycle de filtre: Tout / Véhicule / Statique (descendants de StaticWeapon). La sélection par défaut est vide - laissez vide pour utiliser la liste de repli par faction (ALIVE_factionDefaultAA). Le champ Entrées manuelles accepte des classnames de mods séparés par des virgules que la listbox n'affiche pas. Multi-sélection: clic-gauche sélectionne une ligne; Ctrl+clic-gauche bascule les lignes individuelles; Shift+clic-gauche sélectionne une plage. NOTE: il s'agit d'un remplacement propre au module; toute sélection ici l'emporte toujours sur ALIVE_factionDefaultAA. Les appels hashSet à ALIVE_factionDefaultAA dans le staticData.sqf de la mission n'ont d'effet que lorsque ce sélecteur est vide.</French>
     <Portuguese>Listbox de seleção múltipla de classes de veículos em forma de AA para esta facção. Ciclo de filtro: Todos / Veículo / Estático (descendentes de StaticWeapon). A seleção padrão está vazia - deixe vazia para usar a lista de fallback por facção (ALIVE_factionDefaultAA). O campo Override Entries aceita classnames de mods separados por vírgulas que a listbox não mostra. Seleção múltipla: clique-esquerdo seleciona uma linha; Ctrl+clique-esquerdo alterna linhas individuais; Shift+clique-esquerdo seleciona um intervalo. NOTA: esta é uma substituição por módulo; qualquer seleção aqui sempre prevalece sobre ALIVE_factionDefaultAA. Chamadas hashSet a ALIVE_factionDefaultAA no staticData.sqf da missão só têm efeito quando este seletor está vazio.</Portuguese>
-    <Russian>Список с множественным выбором классов техники формы ПВО для этой фракции. Цикл фильтра: Все / Транспорт / Стационарные (потомки StaticWeapon). Выбор по умолчанию пуст - оставьте пустым для использования резервного списка по фракции (ALIVE_factionDefaultAA). Поле Override Entries принимает имена классов модов через запятую, которые список не отображает. Множественный выбор: левый клик выбирает одну строку; Ctrl+левый клик переключает отдельные строки; Shift+левый клик выбирает диапазон. ПРИМЕЧАНИЕ: это переопределение на уровне модуля, любой выбор здесь всегда имеет приоритет над ALIVE_factionDefaultAA. Вызовы hashSet для ALIVE_factionDefaultAA в staticData.sqf миссии действуют, только когда этот список пуст.</Russian>
+    <Russian>Список с множественным выбором классов техники формы ПВО для этой фракции. Цикл фильтра: Все / Транспорт / Стационарные (потомки StaticWeapon). Выбор по умолчанию пуст - оставьте пустым для использования резервного списка по фракции (ALIVE_factionDefaultAA). Поле «Дополнительные записи» принимает имена классов модов через запятую, которые список не отображает. Множественный выбор: левый клик выбирает одну строку; Ctrl+левый клик переключает отдельные строки; Shift+левый клик выбирает диапазон. ПРИМЕЧАНИЕ: это переопределение на уровне модуля, любой выбор здесь всегда имеет приоритет над ALIVE_factionDefaultAA. Вызовы hashSet для ALIVE_factionDefaultAA в staticData.sqf миссии действуют, только когда этот список пуст.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CMP_COMPOSITION">
     <English>Spawn Composition:</English>
-    <Chinesesimp>平民放置</Chinesesimp>
+    <Chinesesimp>生成组合设施:</Chinesesimp>
     <Spanish>Composición a generar:</Spanish>
+    <Chinese>生成組合物：</Chinese>
+    <French>Faire apparaître la composition:</French>
+    <Portuguese>Composição a gerar:</Portuguese>
+    <Russian>Композиция при спавне:</Russian>
 </Key>
 <Key ID="STR_ALIVE_CMP_COMPOSITION_COMMENT">
     <English>Multi-select listbox of compositions valid for the module's faction (Military for WEST/EAST, Guerrilla for RESISTANCE). At spawn time the validator tries the ticked compositions in shuffled order at three search tiers (50m / 150m / 300m) and uses the first that fits the surrounding terrain, so a tight site can still get a spawn from an alternative pick in the pool. The Override field accepts free-text class names for mod compositions the listbox doesn't surface. Empty selection = no composition spawn. Multi-select: Ctrl+click toggles individual rows, Shift+click selects a range, plain click replaces with just that one row.</English>
@@ -339,16 +433,25 @@
     <Chinesesimp>BIS-Fortitude营地</Chinesesimp>
     <Spanish>BIS - Campamento Fortitude</Spanish>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CMP_CREATE_HQ">
     <English>Create as HQ:</English>
     <Chinesesimp>创建为总部</Chinesesimp>
     <Spanish>Crear como HQ:</Spanish>
+    <Chinese>建立為指揮部：</Chinese>
+    <French>Créer comme QG:</French>
+    <Portuguese>Criar como QG:</Portuguese>
+    <Russian>Создать как штаб:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CMP_CREATE_HQ_COMMENT">
     <English>Picks the nearest HQ-type building in the objective area, or an object from the spawned composition, as the HQ and raises this objective's priority to 1000. It never spawns an HQ composition itself, and the priority boost doesn't apply when the HQ picked is part of an Auto Field HQ.</English>
     <Chinesesimp>选择目标区域内最近的总部类建筑，或已生成组合中的某个物体，作为总部，并将此目标的优先级提高到1000。它本身不会生成总部组合；如果选中的总部属于自动野战指挥部，则不会提高优先级。</Chinesesimp>
     <Spanish>Elige como HQ el edificio de tipo HQ más cercano dentro del área del objetivo, o un objeto de la composición generada, y sube la prioridad de este objetivo a 1000. Nunca genera una composición de HQ por sí mismo, y la subida de prioridad no se aplica cuando el HQ elegido forma parte de un Puesto de Mando de Campaña automático.</Spanish>
+    <Chinese>在目標區域挑選最近的指揮部類建築，或生成組合物中的物件作為指揮部，並將此目標優先級提高到 1000。它本身不會生成指揮部組合物，且挑到的指揮部屬於自動野戰指揮部時不套用優先級加成。</Chinese>
+    <French>Choisit comme QG le bâtiment de type QG le plus proche dans la zone de l'objectif, ou un objet de la composition apparue, et porte la priorité de cet objectif à 1000. Il ne fait jamais apparaître lui-même une composition de QG, et le bonus de priorité ne s'applique pas quand le QG choisi fait partie d'un QG de campagne auto.</French>
+    <Portuguese>Escolhe como QG o edifício do tipo QG mais próximo na área do objetivo, ou um objeto da composição gerada, e eleva a prioridade deste objetivo para 1000. Nunca gera uma composição de QG por conta própria, e o aumento de prioridade não se aplica quando o QG escolhido faz parte de um Auto QG de campo.</Portuguese>
+    <Russian>Выбирает ближайшее здание штабного типа в зоне объекта или объект из появившейся композиции в качестве штаба и поднимает приоритет объекта до 1000. Сам композицию штаба не создаёт, и прибавка приоритета не действует, когда выбранный штаб является частью авто-полевого штаба.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CMP_CREATE_FIELD_HQ">
@@ -356,8 +459,8 @@
     <Chinese>若為空則自動生成野戰指揮部:</Chinese>
     <Chinesesimp>为空时自动生成野战指挥部:</Chinesesimp>
     <Spanish>Auto Puesto de Mando de Campaña si está vacío:</Spanish>
-    <French>PC de campagne auto si vide:</French>
-    <Portuguese>Auto QG de Campanha se vazio:</Portuguese>
+    <French>QG de campagne auto si vide:</French>
+    <Portuguese>Auto QG de campo se vazio:</Portuguese>
     <Russian>Авто-полевой ШТАБ, если пусто:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
@@ -379,39 +482,43 @@
     <Portuguese>GRUPOS DE EMBOSCADA E PATRULHA</Portuguese>
     <Russian>ГРУППЫ ЗАСАД И ПАТРУЛЕЙ</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CMP_FIELD_COUNT">
     <English>Number of Groups:</English>
     <Chinese>小組數量:</Chinese>
     <Chinesesimp>小组数量:</Chinesesimp>
     <Spanish>Número de grupos:</Spanish>
-    <French>Nombre de groupes :</French>
+    <French>Nombre de groupes:</French>
     <Portuguese>Número de grupos:</Portuguese>
     <Russian>Количество групп:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CMP_FIELD_COUNT_COMMENT">
     <English>How many extra groups lie in ambush or patrol around this module, on top of the force above. They never garrison buildings, and AI Commanders leave them where they are. They are saved with the mission. 0 places none.</English>
     <Chinese>除上方兵力外,在此模組周圍埋伏或巡邏的額外小組數量。它們不會駐守建築,AI 指揮官也不會調動它們,並會隨任務存檔。0 表示不放置。</Chinese>
     <Chinesesimp>除上方兵力外,在此模块周围埋伏或巡逻的额外小组数量。它们不会驻守建筑,AI 指挥官也不会调动它们,并会随任务存档。0 表示不放置。</Chinesesimp>
     <Spanish>Cuántos grupos adicionales esperan en emboscada o patrullan alrededor de este módulo, además de la fuerza de arriba. Nunca ocupan edificios y los Comandantes IA los dejan donde están. Se guardan con la misión. 0 no coloca ninguno.</Spanish>
     <French>Nombre de groupes supplémentaires qui tendent une embuscade ou patrouillent autour de ce module, en plus des forces ci-dessus. Ils n'occupent jamais de bâtiments et les Commandants IA les laissent sur place. Ils sont sauvegardés avec la mission. 0 n'en place aucun.</French>
-    <Portuguese>Quantos grupos extra ficam de emboscada ou patrulham à volta deste módulo, além da força acima. Nunca ocupam edifícios e os Comandantes IA deixam-nos onde estão. São salvos com a missão. 0 não coloca nenhum.</Portuguese>
+    <Portuguese>Quantos grupos extra ficam de emboscada ou patrulham ao redor deste módulo, além da força acima. Nunca ocupam edifícios e os Comandantes IA deixam-nos onde estão. São salvos com a missão. 0 não coloca nenhum.</Portuguese>
     <Russian>Сколько дополнительных групп сидят в засаде или патрулируют вокруг этого модуля сверх сил, указанных выше. Они не занимают здания, и ИИ-командиры их не забирают. Сохраняются вместе с миссией. 0 — не размещать.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CMP_FIELD_DUTY">
     <English>What They Do:</English>
     <Chinese>任務:</Chinese>
     <Chinesesimp>任务:</Chinesesimp>
     <Spanish>Qué hacen:</Spanish>
-    <French>Leur rôle :</French>
+    <French>Leur rôle:</French>
     <Portuguese>O que fazem:</Portuguese>
     <Russian>Что они делают:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CMP_FIELD_DUTY_COMMENT">
     <English>Wait in Ambush: each group lies near a road within the radius, facing it and holding its fire until it sees an enemy close by. Patrol the Area: each group walks or drives round points within the radius. Ambush groups that find no spot near a road patrol instead.</English>
     <Chinese>埋伏等待:每個小組在半徑內的道路旁臥倒,面向道路並停火,直到發現敵人接近。巡邏區域:每個小組在半徑內的各點之間步行或駕車巡邏。找不到路旁位置的伏擊小組會改為巡邏。</Chinese>
     <Chinesesimp>埋伏等待:每个小组在半径内的道路旁卧倒,面向道路并停火,直到发现敌人接近。巡逻区域:每个小组在半径内的各点之间步行或驾车巡逻。找不到路旁位置的伏击小组会改为巡逻。</Chinesesimp>
     <Spanish>Esperar en emboscada: cada grupo se tumba cerca de una carretera dentro del radio, mirando hacia ella y sin disparar hasta que ve un enemigo cerca. Patrullar la zona: cada grupo recorre a pie o en vehículo puntos dentro del radio. Los grupos de emboscada que no encuentran sitio junto a una carretera patrullan.</Spanish>
-    <French>Attendre en embuscade : chaque groupe se couche près d'une route dans le rayon, face à elle, sans tirer tant qu'il ne voit pas d'ennemi proche. Patrouiller dans la zone : chaque groupe parcourt à pied ou en véhicule des points situés dans le rayon. Les groupes d'embuscade qui ne trouvent pas de place près d'une route patrouillent.</French>
+    <French>Attendre en embuscade: chaque groupe se couche près d'une route dans le rayon, face à elle, sans tirer tant qu'il ne voit pas d'ennemi proche. Patrouiller dans la zone: chaque groupe parcourt à pied ou en véhicule des points situés dans le rayon. Les groupes d'embuscade qui ne trouvent pas de place près d'une route patrouillent.</French>
     <Portuguese>Esperar em emboscada: cada grupo deita-se perto de uma estrada dentro do raio, virado para ela e sem disparar até ver um inimigo por perto. Patrulhar a área: cada grupo percorre a pé ou de veículo pontos dentro do raio. Os grupos de emboscada que não encontram lugar junto a uma estrada patrulham.</Portuguese>
     <Russian>Ждать в засаде: каждая группа залегает у дороги в пределах радиуса, лицом к ней, и не стреляет, пока не увидит врага рядом. Патрулировать район: каждая группа обходит или объезжает точки в пределах радиуса. Группы, не нашедшие места у дороги, патрулируют.</Russian>
 </Key>
@@ -433,21 +540,23 @@
     <Portuguese>Patrulhar a área</Portuguese>
     <Russian>Патрулировать район</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CMP_FIELD_TYPE">
     <English>Group Type:</English>
     <Chinese>小組類型:</Chinese>
     <Chinesesimp>小组类型:</Chinesesimp>
     <Spanish>Tipo de grupo:</Spanish>
-    <French>Type de groupe :</French>
+    <French>Type de groupe:</French>
     <Portuguese>Tipo de grupo:</Portuguese>
     <Russian>Тип группы:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CMP_FIELD_TYPE_COMMENT">
     <English>The kind of group, taken from this module's factions. An ambush is always on foot, so a motorised group leaves its vehicles out of one.</English>
-    <Chinese>小組種類,取自此模組的陣營。伏擊一律徒步進行,因此摩托化小組不會帶載具參與伏擊。</Chinese>
-    <Chinesesimp>小组种类,取自此模块的阵营。伏击一律徒步进行,因此摩托化小组不会带载具参与伏击。</Chinesesimp>
+    <Chinese>小組種類,取自此模組的派系。伏擊一律徒步進行,因此摩托化小組不會帶載具參與伏擊。</Chinese>
+    <Chinesesimp>小组种类,取自此模块的派系。伏击一律徒步进行,因此摩托化小组不会带载具参与伏击。</Chinesesimp>
     <Spanish>El tipo de grupo, tomado de las facciones de este módulo. Una emboscada es siempre a pie, así que un grupo motorizado la hace sin sus vehículos.</Spanish>
-    <French>Le type de groupe, pris dans les factions de ce module. Une embuscade se fait toujours à pied : un groupe motorisé y va sans ses véhicules.</French>
+    <French>Le type de groupe, pris dans les factions de ce module. Une embuscade se fait toujours à pied: un groupe motorisé y va sans ses véhicules.</French>
     <Portuguese>O tipo de grupo, retirado das facções deste módulo. Uma emboscada é sempre a pé, por isso um grupo motorizado vai sem os seus veículos.</Portuguese>
     <Russian>Вид группы из фракций этого модуля. Засада всегда пешая, поэтому моторизованная группа идёт в неё без машин.</Russian>
 </Key>
@@ -478,19 +587,21 @@
     <Portuguese>Motorizada</Portuguese>
     <Russian>Моторизованная</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CMP_FIELD_SIZE">
     <English>Group Size:</English>
     <Chinese>小組規模:</Chinese>
     <Chinesesimp>小组规模:</Chinesesimp>
     <Spanish>Tamaño del grupo:</Spanish>
-    <French>Taille du groupe :</French>
+    <French>Taille du groupe:</French>
     <Portuguese>Tamanho do grupo:</Portuguese>
     <Russian>Размер группы:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CMP_FIELD_SIZE_COMMENT">
     <English>Pick from all of the faction's groups of that type, or only the small or the larger ones. If it has none of that size, any of them is used.</English>
-    <Chinese>從該陣營此類型的所有小組中挑選,或只選較小或較大的。若沒有該規模的小組,則使用任意一個。</Chinese>
-    <Chinesesimp>从该阵营此类型的所有小组中挑选,或只选较小或较大的。若没有该规模的小组,则使用任意一个。</Chinesesimp>
+    <Chinese>從該派系此類型的所有小組中挑選,或只選較小或較大的。若沒有該規模的小組,則使用任意一個。</Chinese>
+    <Chinesesimp>从该派系此类型的所有小组中挑选,或只选较小或较大的。若没有该规模的小组,则使用任意一个。</Chinesesimp>
     <Spanish>Elige entre todos los grupos de ese tipo de la facción, o solo los pequeños o los grandes. Si no tiene ninguno de ese tamaño, se usa cualquiera.</Spanish>
     <French>Choisit parmi tous les groupes de ce type de la faction, ou seulement les petits ou les grands. Si elle n'en a aucun de cette taille, n'importe lequel est utilisé.</French>
     <Portuguese>Escolhe entre todos os grupos desse tipo da facção, ou só os pequenos ou os maiores. Se não houver nenhum desse tamanho, é usado qualquer um.</Portuguese>
@@ -523,12 +634,13 @@
     <Portuguese>Grande (6 ou mais)</Portuguese>
     <Russian>Крупная (от 6)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CMP_FIELD_RADIUS">
     <English>Radius (m):</English>
     <Chinese>半徑(公尺):</Chinese>
     <Chinesesimp>半径(米):</Chinesesimp>
     <Spanish>Radio (m):</Spanish>
-    <French>Rayon (m) :</French>
+    <French>Rayon (m):</French>
     <Portuguese>Raio (m):</Portuguese>
     <Russian>Радиус (м):</Russian>
 </Key>
@@ -541,12 +653,13 @@
     <Portuguese>A que distância do módulo os grupos podem esperar ou patrulhar, de 50 a 5000 m.</Portuguese>
     <Russian>На каком расстоянии от модуля группы могут сидеть в засаде или патрулировать, от 50 до 5000 м.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CMP_FIELD_CHANCE">
     <English>Chance of Each Group (%):</English>
     <Chinese>每個小組的機率 (%):</Chinese>
     <Chinesesimp>每个小组的概率 (%):</Chinesesimp>
     <Spanish>Probabilidad de cada grupo (%):</Spanish>
-    <French>Probabilité de chaque groupe (%) :</French>
+    <French>Probabilité de chaque groupe (%):</French>
     <Portuguese>Probabilidade de cada grupo (%):</Portuguese>
     <Russian>Вероятность каждой группы (%):</Russian>
 </Key>
@@ -559,30 +672,45 @@
     <Portuguese>A probabilidade de cada grupo estar lá quando a missão começa, para os jogadores não contarem com isso. 100 coloca-os sempre todos.</Portuguese>
     <Russian>Вероятность того, что группа будет на месте в начале миссии, чтобы игроки не могли знать заранее. 100 — размещать всегда все.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CMP_USAGE">
     <English>Place the Custom Military Objective module in the editor and set the size, priority and force composition you want. Choose one or more factions in Force Factions, or leave it empty to take them from a synced AI Commander. To use a faction of your own, sync a Custom Faction Compiler module to this one.</English>
-    <Chinese>在編輯器中放置自訂軍事目標模組，設定所需的大小、優先級與兵力組成。在「兵力陣營」中選擇一個或多個陣營，或留空以沿用同步的AI指揮官的陣營。若要使用自訂陣營，請將自訂陣營編譯器模組同步至此模組。</Chinese>
-    <Chinesesimp>在编辑器中放置自定义军事目标模块，设定所需的大小、优先级与兵力组成。在“兵力阵营”中选择一个或多个阵营，或留空以沿用同步的AI指挥官的阵营。若要使用自定义阵营，请将自定义阵营编译器模块同步至此模块。</Chinesesimp>
+    <Chinese>在編輯器中放置自訂軍事目標模組，設定所需的大小、優先級與兵力組成。在「部隊派系」中選擇一個或多個派系，或留空以沿用同步的AI指揮官的派系。若要使用自訂派系，請將自訂派系編譯器模組同步至此模組。</Chinese>
+    <Chinesesimp>在编辑器中放置自定义军事目标模块，设定所需的大小、优先级与兵力组成。在“武装力量派系”中选择一个或多个派系，或留空以沿用同步的AI指挥官的派系。若要使用自定义派系，请将自定义派系编译器模块同步至此模块。</Chinesesimp>
     <Spanish>Coloque el módulo Objetivo Militar Personalizado en el editor y ajuste el tamaño, la prioridad y la composición de fuerzas que desee. Elija una o más facciones en Facciones de la Fuerza, o déjelo vacío para tomarlas de un Comandante IA sincronizado. Para usar una facción propia, sincronice un módulo Compilador de Facciones Personalizadas con este.</Spanish>
     <French>Placez le module Objectif militaire personnalisé dans l'éditeur et réglez la taille, la priorité et la composition des forces voulues. Choisissez une ou plusieurs factions dans Factions de la force, ou laissez vide pour les reprendre d'un Commandant IA synchronisé. Pour utiliser votre propre faction, synchronisez un module Compilateur de factions personnalisées avec celui-ci.</French>
     <Portuguese>Coloque o módulo Objetivo Militar Personalizado no editor e defina o tamanho, a prioridade e a composição de forças pretendidos. Escolha uma ou mais facções em Facções da Força, ou deixe vazio para as obter de um Comandante IA sincronizado. Para usar uma facção própria, sincronize um módulo Compilador de Facções Personalizadas com este.</Portuguese>
     <Russian>Разместите модуль Custom Military Objective в редакторе и задайте нужные размер, приоритет и состав сил. Выберите одну или несколько фракций в поле фракций сил или оставьте его пустым, чтобы взять их у синхронизированного ИИ-командующего. Чтобы использовать свою фракцию, синхронизируйте с этим модулем модуль компилятора пользовательских фракций.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CMP_READINESS_LEVEL">
     <English>Readiness (%):</English>
     <Chinesesimp>准备就绪 (%):</Chinesesimp>
-    <Spanish>Nivel de alerta (%):</Spanish>
+    <Spanish>Disponibilidad (%):</Spanish>
+    <Chinese>戰備（%）：</Chinese>
+    <French>Disponibilité (%):</French>
+    <Portuguese>Prontidão (%):</Portuguese>
+    <Russian>Готовность (%):</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CMP_READINESS_LEVEL_COMMENT">
     <English>Share of this objective's infantry and vehicle groups that are active at mission start; its Garrisoned Infantry Groups and any group with a static weapon or artillery piece always start active. Garrisoned Infantry Groups and groups with guns take no share of Readiness and don't count as the active force, so they never keep a reserve waiting. The rest wait in reserve and wake to defend the objective once the active force takes losses (see Reserve activation threshold) and players are near, or as soon as players are near if none started active. Active patrol (%) sets how much of the active infantry patrols. Type a percentage, 0 to 100; 1 or less is read as a fraction, as older missions stored it (1 is 100%). Leave blank to use the AI Commander's setting for placement areas, or 100 when it sets none.</English>
     <Chinesesimp>此目标的步兵和载具群组中在任务开始时即处于活动状态的比例；其驻防步兵组以及任何带有固定武器或火炮的群组始终在开始时处于活动状态。驻防步兵组和带有火炮的群组不占用准备就绪比例，也不计入活动部队，因此不会让预备队延迟出动。其余部队留作预备队，当活动部队遭受损失（见「预备队激活阈值」）且玩家在附近时，才会出动防守目标；若开始时没有任何部队处于活动状态，则玩家一接近就会出动。活动步兵中巡逻的比例由「现役巡逻 (%)」设定。留空则采用AI指挥官对部署区域的设置;若其未设置,则为 100。</Chinesesimp>
-    <Spanish>Proporción de los grupos de infantería y vehículos de este objetivo que están activos al inicio de la misión; sus grupos de infantería de guarnición y cualquier grupo con un arma estática o una pieza de artillería siempre empiezan activos. Los grupos de infantería de guarnición y los grupos con armas no ocupan parte del Nivel de alerta ni cuentan como fuerza activa, así que nunca hacen esperar a una reserva. El resto espera en reserva y se activa para defender el objetivo cuando la fuerza activa sufre bajas (ver Umbral de activación de reservas) y hay jugadores cerca, o en cuanto hay jugadores cerca si nada empezó activo. Patrulla activa (%) fija cuánta de la infantería activa patrulla. Déjalo en blanco para usar el ajuste del Comandante de IA para las zonas de despliegue, o 100 si no fija ninguno.</Spanish>
+    <Spanish>Proporción de los grupos de infantería y vehículos de este objetivo que están activos al inicio de la misión; sus grupos de infantería de guarnición y cualquier grupo con un arma estática o una pieza de artillería siempre empiezan activos. Los grupos de infantería de guarnición y los grupos con armas no ocupan parte de la Disponibilidad ni cuentan como fuerza activa, así que nunca hacen esperar a una reserva. El resto espera en reserva y se activa para defender el objetivo cuando la fuerza activa sufre bajas (ver Umbral de activación de reservas) y hay jugadores cerca, o en cuanto hay jugadores cerca si nada empezó activo. Patrulla activa (%) fija cuánta de la infantería activa patrulla. Escribe un porcentaje, de 0 a 100; 1 o menos se lee como fracción, como lo guardaban las misiones antiguas (1 es el 100%). Déjalo en blanco para usar el ajuste del Comandante de IA para las zonas de despliegue, o 100 si no fija ninguno.</Spanish>
+    <Chinese>此目標的步兵與載具小隊中任務開始時啟用的比例；其駐防步兵小隊及任何有固定武器或火砲的小隊一律啟用。駐防步兵小隊和帶砲小隊不佔戰備比例，也不算啟用兵力，因此永遠不會讓預備隊一直等待。其餘在預備隊中等待，啟用兵力受損（見預備隊啟動閾值）且玩家接近時，或若一開始沒有啟用部隊則玩家一接近時，醒來防守目標。現役巡邏 (%) 設定啟用步兵中巡邏的比例。請輸入百分比，0 到 100；1 或更小視為小數，舊任務即如此儲存（1 即 100%）。留空使用部署區域的 AI 指揮官設定；若它未設定則為 100。</Chinese>
+    <French>Part des groupes d'infanterie et de véhicules de cet objectif actifs au début de la mission; ses Groupes d'infanterie en garnison et tout groupe avec une arme statique ou une pièce d'artillerie démarrent toujours actifs. Les Groupes d'infanterie en garnison et les groupes avec des canons ne prennent aucune part de Disponibilité et ne comptent pas comme force active: ils ne font donc jamais attendre une réserve. Les autres attendent en réserve et se réveillent pour défendre l'objectif une fois que la force active subit des pertes (voir Seuil d'activation des réserves) et que des joueurs sont proches, ou dès que des joueurs sont proches si aucun n'a démarré actif. Patrouille active (%) règle la part de l'infanterie active qui patrouille. Saisissez un pourcentage, de 0 à 100; 1 ou moins est lu comme une fraction, tel que l'enregistraient les anciennes missions (1 vaut 100 %). Laissez vide pour utiliser le réglage du Commandant IA pour les zones de déploiement, ou 100 s'il n'en définit aucun.</French>
+    <Portuguese>Parte dos grupos de infantaria e veículos deste objetivo que está ativa no início da missão; os Grupos de infantaria em guarnição e qualquer grupo com arma estática ou peça de artilharia sempre começam ativos. Grupos de infantaria em guarnição e grupos com arma estática ou peça de artilharia não entram na Prontidão e não contam como força ativa, então nunca deixam uma reserva esperando. O restante espera em reserva e desperta para defender o objetivo quando a força ativa sofre perdas (veja Limite de ativação de reservas) e há jogadores perto, ou assim que há jogadores perto se nenhum começou ativo. Patrulha ativa (%) define quanto da infantaria ativa patrulha. Digite uma porcentagem, de 0 a 100; 1 ou menos é lido como fração, como missões antigas armazenavam (1 é 100%). Deixe em branco para usar a configuração do Comandante IA para áreas de posicionamento, ou 100 quando ele não define nenhuma.</Portuguese>
+    <Russian>Доля пехотных групп и групп на технике объекта, активных в начале миссии; его гарнизонные пехотные группы и любые группы со стационарным оружием или артиллерией всегда активны. Гарнизонные пехотные группы и группы с орудиями не занимают долю готовности и не считаются активными силами, так что не держат резерв в ожидании. Остальные ждут в резерве и пробуждаются для обороны объекта, когда активные силы несут потери (см. «Порог активации резерва») и игроки рядом, или сразу, как игроки рядом, если активными никто не начинал. «Активное патрулирование (%)» задаёт, какая часть активной пехоты патрулирует. Введите процент от 0 до 100; 1 и меньше читается как доля, как хранили старые миссии (1 это 100%). Оставьте пустым, чтобы взять настройку ИИ-командира для областей размещения или 100, если он её не задаёт.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CMP_ALLOW_PLAYER_TASK">
     <English>Allow player tasking:</English>
     <Chinesesimp>允许玩家任务:</Chinesesimp>
     <Spanish>Permitir tareas de jugador:</Spanish>
+    <Chinese>允許指派玩家任務：</Chinese>
+    <French>Autoriser les tâches des joueurs:</French>
+    <Portuguese>Permitir tarefas de jogador:</Portuguese>
+    <Russian>Разрешить задачи игрокам:</Russian>
 </Key>
 <Key ID="STR_ALIVE_CMP_ALLOW_PLAYER_TASK_COMMENT">
     <English>MilAssault/MilDefend C2ISTAR tasks</English>

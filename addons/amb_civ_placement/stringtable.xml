@@ -46,7 +46,7 @@
 <Key ID="STR_ALIVE_AMBCP_TAOR">
     <English>TAOR Marker:</English>
     <Chinesesimp>TAOR标记</Chinesesimp>
-    <Chinese>戰術區標記:</Chinese>
+    <Chinese>TAOR 標記：</Chinese>
     <Spanish>Marcador TAOR:</Spanish>
     <French>Marqueur TAOR:</French>
     <Portuguese>Marcador TAOR:</Portuguese>
@@ -86,7 +86,7 @@
 <Key ID="STR_ALIVE_AMBCP_SIZE_FILTER">
     <English>Objective Size Filter:</English>
     <Chinesesimp>目标大小筛选器</Chinesesimp>
-    <Chinese>目標大小篩選:</Chinese>
+    <Chinese>目標大小篩選器：</Chinese>
     <Spanish>Filtro de tamaño de objetivo:</Spanish>
     <French>Filtre de taille d'objectif:</French>
     <Portuguese>Filtro de tamanho do objetivo:</Portuguese>
@@ -109,7 +109,7 @@
     <Chinese>不篩選</Chinese>
     <Spanish>Sin filtro</Spanish>
     <French>Aucun filtre</French>
-    <Portuguese>Sem filtro</Portuguese>
+    <Portuguese>Não filtrar</Portuguese>
     <Russian>Без фильтра</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
@@ -138,7 +138,7 @@
     <Chinesesimp>忽略中小型目标</Chinesesimp>
     <Chinese>忽略中小目標</Chinese>
     <Spanish>Ignorar objetivos pequeños y medianos</Spanish>
-    <French>Ignorer les objectifs petits et moyens</French>
+    <French>Ignorer les petits et moyens objectifs</French>
     <Portuguese>Ignorar objetivos pequenos e médios</Portuguese>
     <Russian>Игнорировать малые и средние объекты</Russian>
 </Key>
@@ -180,23 +180,23 @@
     <Spanish>Solo objetivos medianos y menores</Spanish>
     <French>Uniquement les objectifs moyens et plus petits</French>
     <Portuguese>Apenas objetivos médios e menores</Portuguese>
-    <Russian>Только средние и меньше</Russian>
+    <Russian>Только средние и меньшие объекты</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_AMBCP_SIZE_FILTER_LARGE_INVERSE">
     <English>Only huge and smaller objectives</English>
-    <Chinesesimp>只有大型和小型目标</Chinesesimp>
+    <Chinesesimp>只有巨大及更小的目标</Chinesesimp>
     <Chinese>僅限巨大與更小目標</Chinese>
     <Spanish>Solo objetivos enormes y menores</Spanish>
     <French>Uniquement les objectifs gigantesques et plus petits</French>
     <Portuguese>Apenas objetivos enormes e menores</Portuguese>
-    <Russian>Только огромные и меньше</Russian>
+    <Russian>Только огромные и меньшие объекты</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_AMBCP_PRIORITY_FILTER">
     <English>Objective Priority Filter:</English>
     <Chinesesimp>目标优先级筛选器</Chinesesimp>
-    <Chinese>目標優先級篩選:</Chinese>
+    <Chinese>目標優先級篩選器：</Chinese>
     <Spanish>Filtro de prioridad del objetivo:</Spanish>
     <French>Filtre de priorité d'objectif:</French>
     <Portuguese>Filtro de prioridade do objetivo:</Portuguese>
@@ -219,7 +219,7 @@
     <Chinese>不篩選</Chinese>
     <Spanish>Sin filtro</Spanish>
     <French>Aucun filtre</French>
-    <Portuguese>Sem filtro</Portuguese>
+    <Portuguese>Não filtrar</Portuguese>
     <Russian>Без фильтра</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
@@ -276,22 +276,22 @@
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_AMBCP_FACTION">
     <English>Civilian Faction(s):</English>
-    <Chinese>平民派系:</Chinese>
+    <Chinese>平民派系：</Chinese>
     <Chinesesimp>平民派系:</Chinesesimp>
-    <Spanish>Facción civil:</Spanish>
-    <French>Faction civile:</French>
-    <Portuguese>Facção civil:</Portuguese>
-    <Russian>Гражданская фракция:</Russian>
+    <Spanish>Facciones civiles:</Spanish>
+    <French>Faction(s) civile(s):</French>
+    <Portuguese>Facção(ões) civil(is):</Portuguese>
+    <Russian>Фракции гражданских:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_AMBCP_FACTION_COMMENT">
     <English>Factions of the civilians to be placed. Tick one or more; each civilian is picked from all the ticked factions.</English>
-    <Chinese>要放置的平民所屬派系 (例如 CIV_F、mod_faction_name)</Chinese>
-    <Chinesesimp>要放置的平民所属派系 (例如 CIV_F、mod_faction_name)</Chinesesimp>
-    <Spanish>Facción de los civiles que se colocarán (p. ej. CIV_F, mod_faction_name)</Spanish>
-    <French>Faction des civils à placer (p. ex. CIV_F, mod_faction_name)</French>
-    <Portuguese>Facção dos civis a serem posicionados (ex.: CIV_F, mod_faction_name)</Portuguese>
-    <Russian>Фракция размещаемых гражданских (например, CIV_F, mod_faction_name)</Russian>
+    <Chinese>要放置的平民所屬派系。勾選一個或多個；每位平民會從所有勾選的派系中挑選。</Chinese>
+    <Chinesesimp>要放置的平民所属派系。勾选一个或多个；每个平民会从所有已勾选的派系中挑选。</Chinesesimp>
+    <Spanish>Facciones de los civiles que se colocarán. Marca una o varias; cada civil se elige entre todas las facciones marcadas.</Spanish>
+    <French>Factions des civils à placer. Cochez-en une ou plusieurs; chaque civil est tiré parmi toutes les factions cochées.</French>
+    <Portuguese>Facções dos civis a serem posicionados. Marque uma ou mais; cada civil é sorteado entre todas as facções marcadas.</Portuguese>
+    <Russian>Фракции гражданских, которых нужно разместить. Отметьте одну или несколько; каждый гражданский выбирается из всех отмеченных фракций.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_AMBCP_PLACEMENT_MULTIPLIER">
@@ -416,22 +416,22 @@
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_AMBCP_AMBIENT_VEHICLE_FACTION">
     <English>Ambient Vehicle Faction(s):</English>
-    <Chinesesimp>周围的环境车辆势力</Chinesesimp>
-    <Chinese>環境車輛派系:</Chinese>
-    <Spanish>Facción de vehículos ambientales:</Spanish>
-    <French>Faction des véhicules d'ambiance:</French>
-    <Portuguese>Facção dos veículos ambientais:</Portuguese>
-    <Russian>Фракция фоновых транспортных средств:</Russian>
+    <Chinesesimp>环境载具派系:</Chinesesimp>
+    <Chinese>環境車輛派系：</Chinese>
+    <Spanish>Facciones de vehículos ambientales:</Spanish>
+    <French>Faction(s) des véhicules d'ambiance:</French>
+    <Portuguese>Facção(ões) de veículos ambientais:</Portuguese>
+    <Russian>Фракции фоновой техники:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_AMBCP_AMBIENT_VEHICLE_FACTION_COMMENT">
     <English>Parked vehicles are picked from all the ticked factions.</English>
-    <Chinese>環境車輛將從此派系取用 (例如 CIV_F、mod_faction_name)</Chinese>
-    <Chinesesimp>环境车辆将从此派系取用 (例如 CIV_F、mod_faction_name)</Chinesesimp>
-    <Spanish>Los vehículos ambientales se tomarán de esta facción (p. ej. CIV_F, mod_faction_name)</Spanish>
-    <French>Les véhicules d'ambiance sont tirés de cette faction (p. ex. CIV_F, mod_faction_name)</French>
-    <Portuguese>Veículos ambientais retirados desta facção (ex.: CIV_F, mod_faction_name)</Portuguese>
-    <Russian>Фоновые транспортные средства берутся из этой фракции (например, CIV_F, mod_faction_name)</Russian>
+    <Chinese>停放的載具會從所有勾選的派系中挑選。</Chinese>
+    <Chinesesimp>停放的载具会从所有已勾选的派系中挑选。</Chinesesimp>
+    <Spanish>Los vehículos aparcados se eligen entre todas las facciones marcadas.</Spanish>
+    <French>Les véhicules garés sont tirés parmi toutes les factions cochées.</French>
+    <Portuguese>Os veículos estacionados são sorteados entre todas as facções marcadas.</Portuguese>
+    <Russian>Припаркованная техника выбирается из всех отмеченных фракций.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_AMBCP_AMBIENT_VEHICLE_DAM">
@@ -467,7 +467,7 @@
 <Key ID="STR_ALIVE_AMBCP_AMBIENT_ANIMAL_AMOUNT_COMMENT">
     <English>How many ambient farm animals spawn at civilian objectives. Two species pools placed differently: poultry (hens, cocks) appear near civilian buildings inside towns as backyard birds, in groups of 1-4 with a per-building chance. Herd animals (goats, sheep) appear in fields outside the town footprint, in flocks of 2-5; per-cluster herd count - Low: 1 (guaranteed), Medium: 2-4, High: 3-7. Animals are decorative ambient life and don't register with the cluster handler or agent system. Default: None (opt-in).</English>
     <French>Quantité d'animaux d'élevage d'ambiance générés dans les objectifs civils. Deux groupes d'espèces placés différemment: la volaille (poules, coqs) apparaît près des bâtiments civils à l'intérieur des villes, comme des poules de basse-cour, en groupes de 1 à 4 avec une probabilité par bâtiment. Les animaux de troupeau (chèvres, moutons) apparaissent dans les champs en dehors de l'emprise urbaine, en troupeaux de 2 à 5; nombre de troupeaux par objectif - Faible: 1 (garanti), Moyen: 2 à 4, Élevé: 3 à 7. Les animaux constituent une vie d'ambiance décorative et ne s'enregistrent pas auprès du gestionnaire de clusters ni du système d'agents. Par défaut: Aucun (activation explicite).</French>
-    <Portuguese>Quantos animais de fazenda ambientais surgem nos objetivos civis. Dois grupos de espécies colocados de forma diferente: aves de capoeira (galinhas, galos) aparecem perto dos edifícios civis dentro das vilas, como aves de quintal, em grupos de 1 a 4 com uma probabilidade por edifício. Animais de rebanho (cabras, ovelhas) aparecem nos campos fora da área urbana, em rebanhos de 2 a 5; número de rebanhos por objetivo - Baixo: 1 (garantido), Médio: 2 a 4, Alto: 3 a 7. Os animais são vida ambiental decorativa e não se registam no gestor de clusters nem no sistema de agentes. Padrão: Nenhum (opção explícita).</Portuguese>
+    <Portuguese>Quantos animais de fazenda ambientais surgem nos objetivos civis. Dois grupos de espécies colocados de forma diferente: aves domésticas (galinhas, galos) aparecem perto dos edifícios civis dentro das vilas, como aves de quintal, em grupos de 1 a 4 com uma probabilidade por edifício. Animais de rebanho (cabras, ovelhas) aparecem nos campos fora da área urbana, em rebanhos de 2 a 5; número de rebanhos por objetivo - Baixo: 1 (garantido), Médio: 2 a 4, Alto: 3 a 7. Os animais são vida ambiental decorativa e não se registram no gestor de clusters nem no sistema de agentes. Padrão: Nenhum (opção explícita).</Portuguese>
     <Russian>Сколько фоновых сельскохозяйственных животных появляется в гражданских целях. Два пула видов размещаются по-разному: домашняя птица (куры, петухи) появляется у гражданских зданий внутри городов как дворовая птица группами по 1-4 с вероятностью на каждое здание. Стадные животные (козы, овцы) появляются на полях за пределами городской застройки стадами по 2-5; количество стад на цель - Мало: 1 (гарантировано), Средне: 2-4, Много: 3-7. Животные - декоративная фоновая жизнь, не регистрирующаяся в обработчике кластеров или системе агентов. По умолчанию: Нет (включается вручную).</Russian>
     <Spanish>Cuántos animales de granja ambientales aparecen en los objetivos civiles. Dos grupos de especies colocados de forma distinta: las aves de corral (gallinas, gallos) aparecen cerca de los edificios civiles dentro de los pueblos, como aves de patio trasero, en grupos de 1 a 4 con probabilidad por edificio. Los animales de rebaño (cabras, ovejas) aparecen en los campos fuera del casco urbano, en rebaños de 2 a 5; número de rebaños por objetivo - Bajo: 1 (garantizado), Medio: 2 a 4, Alto: 3 a 7. Los animales son vida ambiental decorativa y no se registran en el gestor de clústeres ni en el sistema de agentes. Predeterminado: Ninguno (activación explícita).</Spanish>
     <Chinese>在平民目標處生成多少環境農場動物。兩個物種池採用不同的放置方式:家禽(母雞、公雞)在村鎮內的平民建築附近以後院家禽形式生成,每群 1-4 隻,依每棟建築獨立判定機率。畜群動物(山羊、綿羊)出現在村鎮範圍以外的田野,每群 2-5 隻;每個目標的畜群數量 — 低:1 群 (保證),中:2-4 群,高:3-7 群。動物是裝飾性的環境生命,不會註冊到群集處理器或代理系統。預設:無 (需手動啟用)。</Chinese>
@@ -527,31 +527,31 @@
 <Key ID="STR_ALIVE_AMBCP_ANIMAL_CLASSES_COMMENT">
     <English>Animal classnames spawned as ambient civilian fauna. Filter cycles between All / Poultry / Herd; ticks survive cycling so the cumulative selection set is what gets used at runtime. Poultry spawn near civilian buildings inside towns; herd spawn in open countryside outside town footprints. Auto-detected entries from loaded mods (gated by CfgALiVEAmbientAnimals registry). Vanilla A3 hens, cockerels, goats and sheep are pre-ticked on first placement. The Override Entries field accepts free-text comma-separated class names for mod entries not in the registry; combined with listbox ticks at save time. Multi-select: left-click selects one row; Ctrl+left-click toggles individual rows; Shift+left-click selects a range.</English>
     <Chinese>作為環境平民動物群生成的動物類別名稱。篩選器在 全部 / 家禽 / 牲畜 之間循環；勾選在切換間保留，所以最終使用的是累積選擇集。家禽在城鎮內的平民建築附近生成；牲畜在城鎮足跡之外的開闊鄉村生成。從已載入模組自動偵測的條目（由 CfgALiVEAmbientAnimals 登記表把關）。原生 A3 母雞、公雞、山羊、綿羊在首次放置時預設勾選。Override Entries 欄位接受逗號分隔的、登記表未包含的模組類別名稱自由文字；保存時與清單勾選合併。多選：左鍵點擊選擇一行；Ctrl+左鍵切換單行；Shift+左鍵選擇範圍。</Chinese>
-    <Chinesesimp>作为环境平民动物群生成的动物类别名称。筛选器在 全部 / 家禽 / 牲畜 之间循环；勾选在切换间保留，所以最终使用的是累积选择集。家禽在城镇内的平民建筑附近生成；牲畜在城镇足迹之外的开阔乡村生成。从已加载模组自动检测的条目（由 CfgALiVEAmbientAnimals 注册表把关）。原生 A3 母鸡、公鸡、山羊、绵羊在首次放置时预先勾选。Override Entries 字段接受逗号分隔的、注册表未包含的模组类名自由文本；保存时与列表勾选合并。多选：左键点击选择一行；Ctrl+左键切换单行；Shift+左键选择范围。</Chinesesimp>
+    <Chinesesimp>作为环境平民动物群生成的动物类名。筛选器在 全部 / 家禽 / 牲畜 之间循环；勾选在切换间保留，所以最终使用的是累积选择集。家禽在城镇内的平民建筑附近生成；牲畜在城镇足迹之外的开阔乡村生成。从已加载模组自动检测的条目（由 CfgALiVEAmbientAnimals 注册表把关）。原生 A3 母鸡、公鸡、山羊、绵羊在首次放置时预先勾选。Override Entries 字段接受逗号分隔的、注册表未包含的模组类名自由文本；保存时与列表勾选合并。多选：左键点击选择一行；Ctrl+左键切换单行；Shift+左键选择范围。</Chinesesimp>
     <Spanish>Classnames de animales generados como fauna civil ambiental. El filtro cicla entre Todos / Aves de corral / Rebaño; los ticks sobreviven al ciclo de filtro, así que el conjunto acumulado es lo que se usa en tiempo de ejecución. Las aves de corral aparecen cerca de edificios civiles dentro de los pueblos; el rebaño aparece en campo abierto fuera de la huella urbana. Entradas auto-detectadas de los mods cargados (filtrado por el registro CfgALiVEAmbientAnimals). Las gallinas, gallos, cabras y ovejas vanilla de A3 están pre-marcados en la primera colocación. El campo Override Entries acepta nombres de clase libres separados por comas para entradas de mod no en el registro; combinados con los ticks del listbox al guardar. Multiselección: clic-izquierdo selecciona una fila; Ctrl+clic-izquierdo alterna filas individuales; Shift+clic-izquierdo selecciona un rango.</Spanish>
-    <French>Classnames d'animaux faisant apparaître la faune civile d'ambiance. Le filtre cycle entre Tout / Volaille / Troupeau; les coches survivent au cycle de filtre, donc l'ensemble cumulé est ce qui est utilisé à l'exécution. Les volailles apparaissent près des bâtiments civils dans les villes; le troupeau apparaît en pleine campagne hors de l'empreinte urbaine. Entrées auto-détectées des mods chargés (filtrées par le registre CfgALiVEAmbientAnimals). Les poules, coqs, chèvres et moutons vanilla d'A3 sont pré-cochés au premier placement. Le champ Override Entries accepte des noms de classe libres séparés par des virgules pour les entrées de mods absents du registre; combinés avec les coches de la listbox à la sauvegarde. Multi-sélection: clic-gauche sélectionne une ligne; Ctrl+clic-gauche bascule des lignes individuelles; Shift+clic-gauche sélectionne une plage.</French>
+    <French>Classnames d'animaux faisant apparaître la faune civile d'ambiance. Le filtre cycle entre Tout / Volaille / Troupeau; les coches survivent au cycle de filtre, donc l'ensemble cumulé est ce qui est utilisé à l'exécution. Les volailles apparaissent près des bâtiments civils dans les villes; le troupeau apparaît en pleine campagne hors de l'empreinte urbaine. Entrées auto-détectées des mods chargés (filtrées par le registre CfgALiVEAmbientAnimals). Les poules, coqs, chèvres et moutons vanilla d'A3 sont pré-cochés au premier placement. Le champ Entrées manuelles accepte des noms de classe libres séparés par des virgules pour les entrées de mods absents du registre; combinés avec les coches de la listbox à la sauvegarde. Multi-sélection: clic-gauche sélectionne une ligne; Ctrl+clic-gauche bascule des lignes individuelles; Shift+clic-gauche sélectionne une plage.</French>
     <Portuguese>Classnames de animais gerados como fauna civil ambiente. O filtro cicla entre Todos / Aves / Rebanho; as marcações sobrevivem ao ciclo de filtro, portanto o conjunto cumulativo é o que é usado em tempo de execução. As aves aparecem perto de edifícios civis dentro das vilas; o rebanho aparece em campo aberto fora da pegada urbana. Entradas auto-detectadas dos mods carregados (filtradas pelo registro CfgALiVEAmbientAnimals). As galinhas, galos, cabras e ovelhas vanilla de A3 são pré-marcadas no primeiro posicionamento. O campo Override Entries aceita nomes de classe livres separados por vírgulas para entradas de mods não no registro; combinados com as marcações do listbox ao salvar. Seleção múltipla: clique-esquerdo seleciona uma linha; Ctrl+clique-esquerdo alterna linhas individuais; Shift+clique-esquerdo seleciona um intervalo.</Portuguese>
-    <Russian>Классы животных, появляющиеся как окружающая гражданская фауна. Фильтр циклически переключается между Все / Птица / Стадо; галочки сохраняются между переключениями, поэтому накопленный набор - это то, что используется во время выполнения. Птица появляется рядом с гражданскими зданиями внутри городов; стадо появляется в открытой сельской местности за пределами городской застройки. Автоматически обнаруженные записи из загруженных модов (отфильтровано через реестр CfgALiVEAmbientAnimals). Стандартные A3 куры, петухи, козы и овцы предварительно отмечены при первом размещении. Поле Override Entries принимает имена классов через запятую для записей модов, отсутствующих в реестре; объединяется с галочками в списке при сохранении. Множественный выбор: левый клик выбирает одну строку; Ctrl+левый клик переключает отдельные строки; Shift+левый клик выбирает диапазон.</Russian>
+    <Russian>Классы животных, появляющиеся как окружающая гражданская фауна. Фильтр циклически переключается между Все / Птица / Стадо; галочки сохраняются между переключениями, поэтому накопленный набор - это то, что используется во время выполнения. Птица появляется рядом с гражданскими зданиями внутри городов; стадо появляется в открытой сельской местности за пределами городской застройки. Автоматически обнаруженные записи из загруженных модов (отфильтровано через реестр CfgALiVEAmbientAnimals). Стандартные A3 куры, петухи, козы и овцы предварительно отмечены при первом размещении. Поле «Дополнительные записи» принимает имена классов через запятую для записей модов, отсутствующих в реестре; объединяется с галочками в списке при сохранении. Множественный выбор: левый клик выбирает одну строку; Ctrl+левый клик переключает отдельные строки; Shift+левый клик выбирает диапазон.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_AMBCP_POULTRY_CLASSES">
     <English>Poultry Classes:</English>
     <French>Classes de volaille:</French>
-    <Portuguese>Classes de aves de capoeira:</Portuguese>
+    <Portuguese>Classes de aves domésticas:</Portuguese>
     <Russian>Классы домашней птицы:</Russian>
     <Spanish>Clases de aves de corral:</Spanish>
     <Chinese>家禽類別:</Chinese>
-    <Chinesesimp>家禽类别:</Chinesesimp>
+    <Chinesesimp>家禽类名:</Chinesesimp>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_AMBCP_POULTRY_CLASSES_COMMENT">
     <English>Animal classnames spawned as urban poultry near civilian buildings inside towns. Auto-detected entries from loaded mods (gated by CfgALiVEAmbientAnimals registry); deselect any to exclude. Vanilla A3 hens and cockerels are pre-ticked on first placement. Leaving the listbox empty AND the manual override field empty falls back to the vanilla pool. Multi-select: left-click selects one row; Ctrl+left-click toggles individual rows; Shift+left-click selects a range.</English>
     <French>Noms de classes des animaux apparaissant comme volaille urbaine près des bâtiments civils à l'intérieur des villes. Entrées détectées automatiquement à partir des mods chargés (filtrées par le registre CfgALiVEAmbientAnimals); décochez celles à exclure. Les poules et coqs vanille d'Arma 3 sont pré-cochés au premier placement. Laisser la liste ET le champ manuel vides revient au pool vanille. Sélection multiple: clic gauche sélectionne une ligne; Ctrl+clic gauche active/désactive des lignes individuelles; Shift+clic gauche sélectionne une plage.</French>
-    <Portuguese>Nomes de classes de animais que aparecem como aves de capoeira urbanas perto dos edifícios civis dentro das vilas. Entradas detetadas automaticamente nos mods carregados (filtradas pelo registo CfgALiVEAmbientAnimals); desmarque as que pretende excluir. As galinhas e galos vanilla do Arma 3 estão pré-selecionados no primeiro posicionamento. Deixar a lista E o campo manual vazios reverte para o conjunto vanilla. Seleção múltipla: clique esquerdo seleciona uma linha; Ctrl+clique esquerdo alterna linhas individuais; Shift+clique esquerdo seleciona um intervalo.</Portuguese>
+    <Portuguese>Nomes de classes de animais que aparecem como aves domésticas urbanas perto dos edifícios civis dentro das vilas. Entradas detectadas automaticamente nos mods carregados (filtradas pelo registro CfgALiVEAmbientAnimals); desmarque as que pretende excluir. As galinhas e galos vanilla do Arma 3 estão pré-selecionados no primeiro posicionamento. Deixar a lista E o campo manual vazios reverte para o conjunto vanilla. Seleção múltipla: clique esquerdo seleciona uma linha; Ctrl+clique esquerdo alterna linhas individuais; Shift+clique esquerdo seleciona um intervalo.</Portuguese>
     <Russian>Имена классов животных, появляющихся как городская домашняя птица у гражданских зданий внутри городов. Записи автоматически определяются из загруженных модов (фильтруются реестром CfgALiVEAmbientAnimals); снимите отметки с тех, что нужно исключить. Куры и петухи Arma 3 отмечены по умолчанию при первом размещении. Если оставить и список, и ручное поле пустыми - используется ванильный пул. Множественный выбор: левый клик выбирает одну строку; Ctrl+левый клик переключает отдельные строки; Shift+левый клик выбирает диапазон.</Russian>
     <Spanish>Nombres de clase de animales que aparecen como aves de corral urbanas cerca de los edificios civiles dentro de los pueblos. Entradas detectadas automáticamente a partir de los mods cargados (filtradas por el registro CfgALiVEAmbientAnimals); desmarque las que quiera excluir. Las gallinas y gallos vanilla de Arma 3 están preseleccionados en la primera colocación. Dejar la lista Y el campo manual vacíos vuelve al conjunto vanilla. Selección múltiple: clic izquierdo selecciona una fila; Ctrl+clic izquierdo alterna filas individuales; Shift+clic izquierdo selecciona un rango.</Spanish>
     <Chinese>於村鎮內平民建築附近以城市家禽形式生成的動物類別名稱。從已載入的模組自動偵測 (依 CfgALiVEAmbientAnimals 註冊表過濾);取消勾選即可排除。第一次放置時,Arma 3 原生的母雞與公雞已預先勾選。若清單與手動欄位都留空,將回退至原生資源池。 多選:左鍵點擊選取單一項目;Ctrl+左鍵點擊切換個別項目;Shift+左鍵點擊選取範圍。</Chinese>
-    <Chinesesimp>于村镇内平民建筑附近以城市家禽形式生成的动物类别名称。从已加载的模组自动检测 (依 CfgALiVEAmbientAnimals 注册表过滤);取消勾选即可排除。第一次放置时,Arma 3 原生的母鸡与公鸡已预先勾选。若清单与手动栏位都留空,将回退至原生资源池。 多选:左键点击选取单一项目;Ctrl+左键点击切换个别项目;Shift+左键点击选取范围。</Chinesesimp>
+    <Chinesesimp>于村镇内平民建筑附近以城市家禽形式生成的动物类名。从已加载的模组自动检测 (依 CfgALiVEAmbientAnimals 注册表过滤);取消勾选即可排除。第一次放置时,Arma 3 原生的母鸡与公鸡已预先勾选。若清单与手动栏位都留空,将回退至原生资源池。 多选:左键点击选取单一项目;Ctrl+左键点击切换个别项目;Shift+左键点击选取范围。</Chinesesimp>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_AMBCP_POULTRY_CLASSES_MANUAL">
@@ -561,7 +561,7 @@
     <Russian>Классы домашней птицы (вручную):</Russian>
     <Spanish>Clases de aves (manual):</Spanish>
     <Chinese>家禽類別 (手動):</Chinese>
-    <Chinesesimp>家禽类别 (手动):</Chinesesimp>
+    <Chinesesimp>家禽类名 (手动):</Chinesesimp>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_AMBCP_POULTRY_CLASSES_MANUAL_COMMENT">
@@ -571,7 +571,7 @@
     <Russian>Необязательный список имён дополнительных классов домашней птицы, отсутствующих в выпадающем меню, через запятую. Полезно для модов, ещё не добавленных в CfgALiVEAmbientAnimals. В рантайме они добавляются к тому, что выбрано в меню выше. Оставьте пустым, если все ваши животные есть в меню.</Russian>
     <Spanish>Lista opcional separada por comas de nombres de clase de aves adicionales no incluidos en el menú desplegable. Útil para contenido de mod a medida que aún no se haya añadido a CfgALiVEAmbientAnimals. El runtime las suma a lo seleccionado en el menú anterior. Déjelo en blanco si todos sus animales están en el menú.</Spanish>
     <Chinese>可選用,列出未列於下拉清單中的額外家禽類別名稱,以逗號分隔。適用於尚未加入 CfgALiVEAmbientAnimals 註冊表的客製化模組內容。執行時會將其加入上方下拉清單的選取結果中。如果你的動物都已在下拉清單中,留空即可。</Chinese>
-    <Chinesesimp>可选用,列出未列于下拉清单中的额外家禽类别名称,以逗号分隔。适用于尚未加入 CfgALiVEAmbientAnimals 注册表的定制化模组内容。执行时会将其加入上方下拉清单的选取结果中。如果你的动物都已在下拉清单中,留空即可。</Chinesesimp>
+    <Chinesesimp>可选用,列出未列于下拉清单中的额外家禽类名,以逗号分隔。适用于尚未加入 CfgALiVEAmbientAnimals 注册表的定制化模组内容。执行时会将其加入上方下拉清单的选取结果中。如果你的动物都已在下拉清单中,留空即可。</Chinesesimp>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_AMBCP_HERD_CLASSES">
@@ -581,17 +581,17 @@
     <Russian>Классы стадных животных:</Russian>
     <Spanish>Clases de rebaño:</Spanish>
     <Chinese>畜群類別:</Chinese>
-    <Chinesesimp>畜群类别:</Chinesesimp>
+    <Chinesesimp>畜群类名:</Chinesesimp>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_AMBCP_HERD_CLASSES_COMMENT">
     <English>Animal classnames spawned as field herds in the open countryside outside town footprints. Auto-detected entries from loaded mods (gated by CfgALiVEAmbientAnimals registry); deselect any to exclude. Vanilla A3 goats and sheep are pre-ticked on first placement. Leaving the listbox empty AND the manual override field empty falls back to the vanilla pool. Multi-select: left-click selects one row; Ctrl+left-click toggles individual rows; Shift+left-click selects a range.</English>
     <French>Noms de classes des animaux apparaissant en troupeaux dans les champs en dehors des villes. Entrées détectées automatiquement à partir des mods chargés (filtrées par le registre CfgALiVEAmbientAnimals); décochez celles à exclure. Les chèvres et moutons vanille d'Arma 3 sont pré-cochés au premier placement. Laisser la liste ET le champ manuel vides revient au pool vanille. Sélection multiple: clic gauche sélectionne une ligne; Ctrl+clic gauche active/désactive des lignes individuelles; Shift+clic gauche sélectionne une plage.</French>
-    <Portuguese>Nomes de classes de animais que aparecem em rebanhos no campo aberto fora dos limites das vilas. Entradas detetadas automaticamente nos mods carregados (filtradas pelo registo CfgALiVEAmbientAnimals); desmarque as que pretende excluir. As cabras e ovelhas vanilla do Arma 3 estão pré-selecionadas no primeiro posicionamento. Deixar a lista E o campo manual vazios reverte para o conjunto vanilla. Seleção múltipla: clique esquerdo seleciona uma linha; Ctrl+clique esquerdo alterna linhas individuais; Shift+clique esquerdo seleciona um intervalo.</Portuguese>
+    <Portuguese>Nomes de classes de animais que aparecem em rebanhos no campo aberto fora dos limites das vilas. Entradas detectadas automaticamente nos mods carregados (filtradas pelo registro CfgALiVEAmbientAnimals); desmarque as que pretende excluir. As cabras e ovelhas vanilla do Arma 3 estão pré-selecionadas no primeiro posicionamento. Deixar a lista E o campo manual vazios reverte para o conjunto vanilla. Seleção múltipla: clique esquerdo seleciona uma linha; Ctrl+clique esquerdo alterna linhas individuais; Shift+clique esquerdo seleciona um intervalo.</Portuguese>
     <Russian>Имена классов животных, появляющихся стадами в открытой местности за пределами городов. Записи автоматически определяются из загруженных модов (фильтруются реестром CfgALiVEAmbientAnimals); снимите отметки с тех, что нужно исключить. Козы и овцы Arma 3 отмечены по умолчанию при первом размещении. Если оставить и список, и ручное поле пустыми - используется ванильный пул. Множественный выбор: левый клик выбирает одну строку; Ctrl+левый клик переключает отдельные строки; Shift+левый клик выбирает диапазон.</Russian>
     <Spanish>Nombres de clase de animales que aparecen como rebaños en el campo abierto fuera del casco urbano. Entradas detectadas automáticamente a partir de los mods cargados (filtradas por el registro CfgALiVEAmbientAnimals); desmarque las que quiera excluir. Las cabras y ovejas vanilla de Arma 3 están preseleccionadas en la primera colocación. Dejar la lista Y el campo manual vacíos vuelve al conjunto vanilla. Selección múltiple: clic izquierdo selecciona una fila; Ctrl+clic izquierdo alterna filas individuales; Shift+clic izquierdo selecciona un rango.</Spanish>
     <Chinese>於村鎮範圍以外的開闊鄉野以畜群形式生成的動物類別名稱。從已載入的模組自動偵測 (依 CfgALiVEAmbientAnimals 註冊表過濾);取消勾選即可排除。第一次放置時,Arma 3 原生的山羊與綿羊已預先勾選。若清單與手動欄位都留空,將回退至原生資源池。 多選:左鍵點擊選取單一項目;Ctrl+左鍵點擊切換個別項目;Shift+左鍵點擊選取範圍。</Chinese>
-    <Chinesesimp>于村镇范围以外的开阔乡野以畜群形式生成的动物类别名称。从已加载的模组自动检测 (依 CfgALiVEAmbientAnimals 注册表过滤);取消勾选即可排除。第一次放置时,Arma 3 原生的山羊与绵羊已预先勾选。若清单与手动栏位都留空,将回退至原生资源池。 多选:左键点击选取单一项目;Ctrl+左键点击切换个别项目;Shift+左键点击选取范围。</Chinesesimp>
+    <Chinesesimp>于村镇范围以外的开阔乡野以畜群形式生成的动物类名。从已加载的模组自动检测 (依 CfgALiVEAmbientAnimals 注册表过滤);取消勾选即可排除。第一次放置时,Arma 3 原生的山羊与绵羊已预先勾选。若清单与手动栏位都留空,将回退至原生资源池。 多选:左键点击选取单一项目;Ctrl+左键点击切换个别项目;Shift+左键点击选取范围。</Chinesesimp>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_AMBCP_HERD_CLASSES_MANUAL">
@@ -601,7 +601,7 @@
     <Russian>Классы стадных животных (вручную):</Russian>
     <Spanish>Clases de rebaño (manual):</Spanish>
     <Chinese>畜群類別 (手動):</Chinese>
-    <Chinesesimp>畜群类别 (手动):</Chinesesimp>
+    <Chinesesimp>畜群类名 (手动):</Chinesesimp>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_AMBCP_HERD_CLASSES_MANUAL_COMMENT">
@@ -611,7 +611,7 @@
     <Russian>Необязательный список имён дополнительных классов стадных животных, отсутствующих в выпадающем меню, через запятую. Полезно для модов, ещё не добавленных в CfgALiVEAmbientAnimals. В рантайме они добавляются к тому, что выбрано в меню выше. Оставьте пустым, если все ваши животные есть в меню.</Russian>
     <Spanish>Lista opcional separada por comas de nombres de clase de animales de rebaño adicionales no incluidos en el menú desplegable. Útil para contenido de mod a medida que aún no se haya añadido a CfgALiVEAmbientAnimals. El runtime las suma a lo seleccionado en el menú anterior. Déjelo en blanco si todos sus animales están en el menú.</Spanish>
     <Chinese>可選用,列出未列於下拉清單中的額外畜群動物類別名稱,以逗號分隔。適用於尚未加入 CfgALiVEAmbientAnimals 註冊表的客製化模組內容。執行時會將其加入上方下拉清單的選取結果中。如果你的動物都已在下拉清單中,留空即可。</Chinese>
-    <Chinesesimp>可选用,列出未列于下拉清单中的额外畜群动物类别名称,以逗号分隔。适用于尚未加入 CfgALiVEAmbientAnimals 注册表的定制化模组内容。执行时会将其加入上方下拉清单的选取结果中。如果你的动物都已在下拉清单中,留空即可。</Chinesesimp>
+    <Chinesesimp>可选用,列出未列于下拉清单中的额外畜群动物类名,以逗号分隔。适用于尚未加入 CfgALiVEAmbientAnimals 注册表的定制化模组内容。执行时会将其加入上方下拉清单的选取结果中。如果你的动物都已在下拉清单中,留空即可。</Chinesesimp>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_AMBCP_USAGE">
@@ -623,39 +623,43 @@
     <Portuguese>Defina as configurações no módulo e coloque marcadores TAOR / Lista negra opcionais!</Portuguese>
     <Russian>Настройте параметры модуля и расставьте опциональные маркеры TAOR / чёрного списка!</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_AMBCP_MAX_CIVILIANS">
     <English>Max Civilians:</English>
     <Chinese>平民上限:</Chinese>
     <Chinesesimp>平民上限:</Chinesesimp>
     <Spanish>Máximo de civiles:</Spanish>
-    <French>Civils maximum :</French>
+    <French>Civils maximum:</French>
     <Portuguese>Máximo de civis:</Portuguese>
     <Russian>Макс. гражданских:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_AMBCP_MAX_CIVILIANS_COMMENT">
     <English>The most civilians this module places in all its towns together. When the buildings chosen come to more, civilians are dropped at random across the towns. 0 means no limit. Default: 0.</English>
     <Chinese>此模組在所有城鎮中放置的平民總數上限。若選中的建築物超過此數,會在各城鎮中隨機刪減。0 表示不限制。預設值:0。</Chinese>
     <Chinesesimp>此模块在所有城镇中放置的平民总数上限。若选中的建筑超过此数,会在各城镇中随机删减。0 表示不限制。默认:0。</Chinesesimp>
     <Spanish>El máximo de civiles que este módulo coloca en todas sus ciudades juntas. Si los edificios elegidos superan esa cifra, se quitan civiles al azar entre las ciudades. 0 significa sin límite. Por defecto: 0.</Spanish>
-    <French>Le nombre maximal de civils que ce module place dans toutes ses villes réunies. Si les bâtiments choisis sont plus nombreux, des civils sont retirés au hasard dans les villes. 0 signifie aucune limite. Par défaut : 0.</French>
+    <French>Le nombre maximal de civils que ce module place dans toutes ses villes réunies. Si les bâtiments choisis sont plus nombreux, des civils sont retirés au hasard dans les villes. 0 signifie aucune limite. Par défaut: 0.</French>
     <Portuguese>O máximo de civis que este módulo coloca em todas as suas cidades juntas. Se os edifícios escolhidos passarem desse número, civis são retirados ao acaso entre as cidades. 0 significa sem limite. Padrão: 0.</Portuguese>
     <Russian>Наибольшее число гражданских, которое модуль размещает во всех своих населённых пунктах вместе. Если выбранных зданий больше, лишние гражданские убираются случайно по всем пунктам. 0 — без ограничения. По умолчанию: 0.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_AMBCP_MAX_CIVILIANS_TOWN">
     <English>Max Civilians Per Town:</English>
     <Chinese>每城鎮平民上限:</Chinese>
     <Chinesesimp>每城镇平民上限:</Chinesesimp>
     <Spanish>Máximo de civiles por ciudad:</Spanish>
-    <French>Civils maximum par ville :</French>
+    <French>Civils maximum par ville:</French>
     <Portuguese>Máximo de civis por cidade:</Portuguese>
     <Russian>Макс. гражданских на пункт:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_AMBCP_MAX_CIVILIANS_TOWN_COMMENT">
     <English>The most civilians placed in any one town. A town whose chosen buildings come to more gets a random selection of them. 0 means no limit. Default: 0.</English>
     <Chinese>任一城鎮放置的平民上限。若某城鎮選中的建築物超過此數,會從中隨機挑選。0 表示不限制。預設值:0。</Chinese>
     <Chinesesimp>任一城镇放置的平民上限。若某城镇选中的建筑超过此数,会从中随机挑选。0 表示不限制。默认:0。</Chinesesimp>
     <Spanish>El máximo de civiles en una sola ciudad. Si una ciudad tiene más edificios elegidos, se escoge una parte al azar. 0 significa sin límite. Por defecto: 0.</Spanish>
-    <French>Le nombre maximal de civils dans une même ville. Une ville dont les bâtiments choisis sont plus nombreux en reçoit une sélection au hasard. 0 signifie aucune limite. Par défaut : 0.</French>
+    <French>Le nombre maximal de civils dans une même ville. Une ville dont les bâtiments choisis sont plus nombreux en reçoit une sélection au hasard. 0 signifie aucune limite. Par défaut: 0.</French>
     <Portuguese>O máximo de civis em uma única cidade. Uma cidade com mais edifícios escolhidos recebe uma seleção ao acaso. 0 significa sem limite. Padrão: 0.</Portuguese>
     <Russian>Наибольшее число гражданских в одном населённом пункте. Если выбранных зданий больше, берётся случайная часть. 0 — без ограничения. По умолчанию: 0.</Russian>
 </Key>

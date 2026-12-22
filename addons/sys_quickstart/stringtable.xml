@@ -22,10 +22,15 @@
     <Chinesesimp>启用外部数据库来持久化您的任务</Chinesesimp>
     <Spanish>Activa la base de datos externa para hacer persistente tu misión</Spanish>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_QUICKSTART_ERROR1">
     <English>Only one Quick Start Module allowed</English>
     <Chinesesimp>只允许一个快速启动模块</Chinesesimp>
     <Spanish>Solo se permite un módulo de inicio rápido</Spanish>
+    <Chinese>僅允許一個快速開始模組</Chinese>
+    <French>Un seul module Quick Start autorisé</French>
+    <Portuguese>Só um módulo Quick Start é permitido</Portuguese>
+    <Russian>Разрешён только один модуль Quick Start</Russian>
 </Key>
 <Key ID="STR_ALIVE_QUICKSTART_DEBUG">
     <English>Debug:</English>
@@ -55,9 +60,10 @@
     <Portuguese>Facção dos civis a serem posicionados (ex.: CIV_F, mod_faction_name)</Portuguese>
     <Russian>Фракция размещаемых гражданских (например, CIV_F, mod_faction_name)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_QUICKSTART_AMBIENT_VEHICLE_FACTION">
     <English>Ambient Vehicle Faction:</English>
-    <Chinesesimp>周围的环境车辆势力</Chinesesimp>
+    <Chinesesimp>周围的环境车辆派系</Chinesesimp>
     <Chinese>環境車輛派系:</Chinese>
     <Spanish>Facción de vehículos ambientales:</Spanish>
     <French>Faction des véhicules d'ambiance:</French>

@@ -2,10 +2,15 @@
 <Project name="Arma3">
 <Package name="ALiVE">
 <Container name="STR_DN">
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_spotrep">
     <English>spotrep Module</English>
-    <Chinesesimp>更新日志模块</Chinesesimp>
+    <Chinesesimp>发现报告模块</Chinesesimp>
     <Spanish>Módulo SPOTREP</Spanish>
+    <Chinese>SPOTREP 模組</Chinese>
+    <French>Module spotrep</French>
+    <Portuguese>Módulo SPOTREP</Portuguese>
+    <Russian>Модуль spotrep</Russian>
 </Key>
 <Key ID="STR_ALIVE_spotrep_COMMENT">
     <English>Autostarting ALiVE Module template (uses additional module to configure parameters)</English>
@@ -17,10 +22,15 @@
     <Chinesesimp>模板参数</Chinesesimp>
     <Spanish>Parámetros de la plantilla</Spanish>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_spotrep_ERROR1">
     <English>Only one module template allowed</English>
-    <Chinesesimp>Only one module template allowed</Chinesesimp>
+    <Chinesesimp>只允许一个模块模板</Chinesesimp>
     <Spanish>Solo se permite una plantilla de módulo</Spanish>
+    <Chinese>僅允許一個模組範本</Chinese>
+    <French>Un seul modèle de module autorisé</French>
+    <Portuguese>Só um modelo de módulo é permitido</Portuguese>
+    <Russian>Разрешён только один шаблон модуля</Russian>
 </Key>
 <Key ID="STR_ALIVE_spotrepPARAMS_COMMENT">
     <English>Over-ride default parameters for the Module Template</English>
@@ -42,14 +52,16 @@
     <Chinesesimp>启用调试</Chinesesimp>
     <Spanish>Activar depuración</Spanish>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_spotrep_DIALOG_TITLE">
     <English>ADVANCED spotrep</English>
-    <Chinesesimp>高级日志更新</Chinesesimp>
+    <Chinesesimp>高级发现报告</Chinesesimp>
     <Spanish>SPOTREP AVANZADO</Spanish>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_spotrep_DIALOG_spotrep">
     <English>spotrep</English>
-    <Chinesesimp>更新日志</Chinesesimp>
+    <Chinesesimp>发现报告</Chinesesimp>
     <Spanish>spotrep</Spanish>
 </Key>
 </Container></Package></Project>

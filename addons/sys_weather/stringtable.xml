@@ -12,38 +12,77 @@
     <Portuguese>Clima dinâmico ambiente</Portuguese>
     <Russian>Динамическая погода</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_WEATHER_PRECIPITATION">
     <English>Precipitation</English>
+    <Chinesesimp>降水</Chinesesimp>
+    <Chinese>降水</Chinese>
+    <Spanish>Precipitación</Spanish>
+    <French>Précipitations</French>
+    <Portuguese>Precipitação</Portuguese>
+    <Russian>Осадки</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_WEATHER_PRECIPITATION_COMMENT">
     <English>Snow draws the module's rain as falling snow, using the game's own snow, so it doesn't fall indoors. How heavily it falls still follows the rain the module sets. Rain leaves it as rain.</English>
+    <Chinesesimp>雪天气会用游戏自带的雪花把模块的降雨绘制成降雪，因此不会落到室内。降雪强度仍取决于模块设置的降雨量。雨天气则保持为雨。</Chinesesimp>
+    <Chinese>「雪」使用遊戲自己的雪把模組的雨畫成落雪，因此不會下進室內。下多大仍跟著模組設定的降雨量。「雨」則維持下雨。</Chinese>
+    <Spanish>Nieve dibuja la lluvia del módulo como nieve que cae, usando la nieve del propio juego, así que no nieva en interiores. La intensidad sigue dependiendo de la lluvia que fije el módulo. Lluvia la deja como lluvia.</Spanish>
+    <French>Neige affiche la pluie du module sous forme de chutes de neige, avec la neige du jeu, qui ne tombe donc pas à l'intérieur. L'intensité suit toujours la pluie réglée par le module. Pluie la laisse en pluie.</French>
+    <Portuguese>Neve desenha a chuva do módulo como neve caindo, usando a neve do próprio jogo, então não cai dentro de casa. A intensidade continua seguindo a chuva definida pelo módulo. Chuva a mantém como chuva.</Portuguese>
+    <Russian>«Снег» рисует дождь модуля падающим снегом средствами игры, так что в помещениях он не идёт. Сила по-прежнему зависит от дождя, заданного модулем. «Дождь» оставляет дождь.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_WEATHER_COMMENT">
     <English>Dynamic Weather module</English>
     <Chinesesimp>动态天气模块</Chinesesimp>
     <Spanish>Módulo de meteorología dinámica</Spanish>
+    <Chinese>動態天氣模組</Chinese>
+    <French>Module de météo dynamique</French>
+    <Portuguese>Módulo de clima dinâmico</Portuguese>
+    <Russian>Модуль динамической погоды</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_WEATHER_USAGE">
     <English>Place the Dynamic Weather module and choose between different climates! Find a high detailed set of adjustment options on the module to refine your mission!</English>
     <Chinesesimp>放置动态天气模块和选择不同的气候,在模块上找到一组高度详细的调整选项来完善你的任务！</Chinesesimp>
     <Spanish>¡Coloca el módulo de meteorología dinámica y elige entre distintos climas! ¡Encontrarás en el módulo un conjunto detallado de opciones de ajuste para afinar tu misión!</Spanish>
+    <Chinese>放置動態天氣模組，從不同氣候中挑選！模組上有一套非常詳細的調整選項，可讓你精修任務！</Chinese>
+    <French>Placez le Module de météo dynamique et choisissez entre différents climats! Trouvez sur le module un ensemble d'options d'ajustement très détaillé pour peaufiner votre mission!</French>
+    <Portuguese>Coloque o Módulo de clima dinâmico e escolha entre diferentes climas! Há um conjunto detalhado de opções de ajuste no módulo para refinar sua missão!</Portuguese>
+    <Russian>Поставьте модуль динамической погоды и выберите один из климатов! Подробный набор настроек модуля поможет довести вашу миссию!</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_WEATHER_DEBUG">
     <English>Enable Debug:</English>
     <Chinesesimp>启用调试:</Chinesesimp>
     <Spanish>Activar depuración:</Spanish>
+    <Chinese>啟用除錯：</Chinese>
+    <French>Activer le débogage:</French>
+    <Portuguese>Ativar depuração:</Portuguese>
+    <Russian>Включить отладку:</Russian>
 </Key>
 
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_WEATHER_DEBUG_COMMENT">
     <English>Enables dynamic weather module debug mode</English>
     <Chinesesimp>启用动态天气模块调试模式</Chinesesimp>
     <Spanish>Activa el modo de depuración del módulo de meteorología dinámica</Spanish>
+    <Chinese>啟用動態天氣模組除錯模式</Chinese>
+    <French>Active le débogage de la météo dynamique</French>
+    <Portuguese>Ativa a depuração do módulo de clima dinâmico</Portuguese>
+    <Russian>Включает режим отладки динамической погоды</Russian>
 </Key>
 
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_WEATHER_DEBUG_CYCLE">
     <English>Debug Output Delay (s):</English>
     <Chinesesimp>调试输出延迟 (s):</Chinesesimp>
     <Spanish>Intervalo de salida de depuración (s):</Spanish>
+    <Chinese>除錯輸出延遲（秒）：</Chinese>
+    <French>Délai des messages de débogage (s):</French>
+    <Portuguese>Atraso da saída de depuração (s):</Portuguese>
+    <Russian>Задержка вывода отладки (с):</Russian>
 </Key>
 
 <Key ID="STR_ALIVE_WEATHER_DEBUG_CYCLE_COMMENT">
@@ -52,26 +91,48 @@
     <Spanish>Espera en segundos entre cada salida al RPT (hay que activar «Activar depuración»)</Spanish>
 </Key>
 
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_WEATHER_ERROR1">
     <English>Only one dynamic weather module can be used</English>
     <Chinesesimp>只能使用一个动态天气模块</Chinesesimp>
     <Spanish>Solo se puede usar un módulo de meteorología dinámica</Spanish>
+    <Chinese>只能使用一個動態天氣模組</Chinese>
+    <French>Un seul module de météo dynamique peut être utilisé</French>
+    <Portuguese>Só um Módulo de clima dinâmico pode ser usado</Portuguese>
+    <Russian>Можно использовать только один модуль динамической погоды</Russian>
 </Key>
 
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_WEATHER_INITIAL">
     <English>Weather Climate:</English>
     <Chinesesimp>天气气候:</Chinesesimp>
     <Spanish>Clima:</Spanish>
+    <Chinese>天氣氣候：</Chinese>
+    <French>Climat:</French>
+    <Portuguese>Clima:</Portuguese>
+    <Russian>Климат:</Russian>
 </Key>
 
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_WEATHER_INITIAL_COMMENT">
     <English>Sets the cloud and fog range, which for Continental, Tropical and Mediterranean follows the month of the mission date, and how often a weather change brings rain: Continental half the time, Tropical most of the time, Mediterranean a quarter of the time, Arid and Fair never. A month whose cloud stays light, as in their summers, stays dry, and one whose cloud stays heavy, as in the Tropical monsoon, rains regardless. Lightning comes with heavy cloud on its own.</English>
+    <Chinesesimp>设置云量和雾的范围（大陆性、热带和地中海气候会随任务日期的月份变化），以及天气变化带来降雨的频率：大陆性一半时间，热带大部分时间，地中海四分之一时间，干旱和晴朗从不。云量一直偏少的月份（如它们的夏季）保持干燥；云量一直偏多的月份（如热带季风）则无论如何都会下雨。浓云会自动带来闪电。</Chinesesimp>
+    <Chinese>設定雲量和霧的範圍（大陸性、熱帶和地中海氣候會隨任務日期的月份變化），以及天氣變化帶來降雨的頻率：大陸性一半時間、熱帶大部分時間、地中海四分之一時間、乾燥和晴朗永不。雲量一直偏少的月份（如夏季）保持無雨，雲量一直偏多的月份（如熱帶季風）則照樣下雨。閃電會隨厚雲自行出現。</Chinese>
+    <Spanish>Define el rango de nubes y niebla, que en Continental, Tropical y Mediterráneo sigue el mes de la fecha de la misión, y con qué frecuencia un cambio de tiempo trae lluvia: en Continental la mitad de las veces, en Tropical casi siempre, en Mediterráneo una cuarta parte de las veces, en Árido y Despejado nunca. Un mes cuya nubosidad se mantiene baja, como sus veranos, es seco, y uno cuya nubosidad se mantiene alta, como el monzón tropical, tiene lluvia de todos modos. Los rayos llegan solos con mucha nubosidad.</Spanish>
+    <French>Définit la plage de nuages et de brouillard, qui pour Continental, Tropical et Méditerranéen suit le mois de la date de la mission, et la fréquence à laquelle un changement de météo apporte la pluie: Continental une fois sur deux, Tropical la plupart du temps, Méditerranéen un quart du temps, Aride et Beau temps jamais. Un mois où les nuages restent légers, comme leurs étés, reste sec, et un mois où ils restent épais, comme la mousson tropicale, est pluvieux de toute façon. Les éclairs accompagnent d'eux-mêmes les gros nuages.</French>
+    <Portuguese>Define a faixa de nuvens e neblina, que para Continental, Tropical e Mediterrâneo segue o mês da data da missão, e com que frequência uma mudança de tempo traz chuva: Continental metade das vezes, Tropical na maioria das vezes, Mediterrâneo um quarto das vezes, Árido e Bom nunca. Um mês em que as nuvens ficam leves, como no verão deles, continua seco, e um em que as nuvens ficam pesadas, como na monção Tropical, chove de qualquer forma. Raios surgem sozinhos com nuvens pesadas.</Portuguese>
+    <Russian>Задаёт диапазон облачности и тумана (для континентального, тропического и средиземноморского климата он зависит от месяца даты миссии) и то, как часто смена погоды приносит дождь: континентальный - в половине случаев, тропический - в большинстве, средиземноморский - в четверти, засушливый и ясный - никогда. Месяц с лёгкой облачностью, как летом в этих климатах, остаётся сухим, а с плотной, как в тропический муссон, идёт дождь в любом случае. Молнии возникают сами при плотной облачности.</Russian>
 </Key>
 
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_WEATHER_OVERRIDE">
     <English>Weather Override:</English>
     <Chinesesimp>天气覆盖:</Chinesesimp>
     <Spanish>Anulación de la meteorología:</Spanish>
+    <Chinese>天氣覆寫：</Chinese>
+    <French>Forçage météo:</French>
+    <Portuguese>Substituição de clima:</Portuguese>
+    <Russian>Переопределение погоды:</Russian>
 </Key>
 
 <!-- AI-translated; native-speaker review welcome -->
@@ -79,12 +140,21 @@
     <English>Forces Clear, Overcast, Stormy or Foggy skies for the whole mission: it replaces the climate's cloud and fog range for the starting weather and later changes.</English>
     <Chinesesimp>在整个任务中强制使用晴朗、阴天、暴风雨或雾天:它会替换气候在初始天气和之后变化中的云量与雾范围。</Chinesesimp>
     <Spanish>Fuerza cielos despejados, nublados, tormentosos o con niebla durante toda la misión: sustituye el rango de nubes y niebla del clima para la meteorología inicial y los cambios posteriores.</Spanish>
+    <Chinese>強制整個任務為晴朗、陰天、暴風雨或起霧的天空：取代氣候的雲量和霧範圍，用於起始天氣和之後的變化。</Chinese>
+    <French>Impose un ciel Dégagé, Couvert, Orageux ou Brumeux pendant toute la mission: il remplace la plage de nuages et de brouillard du climat pour la météo de départ et les changements suivants.</French>
+    <Portuguese>Força céu Limpo, Encoberto, Tempestuoso ou com Neblina durante toda a missão: substitui a faixa de nuvens e neblina do clima no tempo inicial e nas mudanças seguintes.</Portuguese>
+    <Russian>Задаёт ясное, пасмурное, штормовое или туманное небо на всю миссию: заменяет диапазон облачности и тумана климата для начальной погоды и дальнейших изменений.</Russian>
 </Key>
 
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_WEATHER_CYCLE_VARIANCE">
     <English>Cycle Variance:</English>
     <Chinesesimp>周期方差:</Chinesesimp>
     <Spanish>Variación entre ciclos:</Spanish>
+    <Chinese>週期變異：</Chinese>
+    <French>Variation du cycle:</French>
+    <Portuguese>Variação do ciclo:</Portuguese>
+    <Russian>Разброс цикла:</Russian>
 </Key>
 
 <Key ID="STR_ALIVE_WEATHER_CYCLE_VARIANCE_COMMENT">
@@ -93,16 +163,26 @@
     <Spanish>Cantidad de variación meteorológica entre ciclos</Spanish>
 </Key>
 
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_WEATHER_CYCLE_DELAY">
     <English>Cycle Delay (s):</English>
     <Chinesesimp>周期延迟 (s):</Chinesesimp>
     <Spanish>Duración del ciclo (s):</Spanish>
+    <Chinese>週期延遲（秒）：</Chinese>
+    <French>Délai du cycle (s):</French>
+    <Portuguese>Atraso do ciclo (s):</Portuguese>
+    <Russian>Задержка цикла (с):</Russian>
 </Key>
 
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_WEATHER_CYCLE_DELAY_COMMENT">
     <English>How long, in seconds, each weather change takes to blend in. The weather then holds for the same time before the next change, so a new one starts at roughly double this interval. Default 1800.</English>
     <Chinesesimp>每次天气变化逐渐完成所需的秒数。完成后天气会保持同样长的时间，再开始下一次变化，因此新的变化大约每隔此值的两倍时间开始一次。默认 1800。</Chinesesimp>
     <Spanish>Cuántos segundos tarda cada cambio de clima en completarse. Después, el clima se mantiene ese mismo tiempo antes del siguiente cambio, así que cada cambio nuevo empieza aproximadamente al doble de este intervalo. Por defecto 1800.</Spanish>
+    <Chinese>每次天氣變化漸變完成需要多少秒。天氣接著維持同樣時間才發生下一次變化，因此新變化大約每隔此值兩倍開始。預設 1800。</Chinese>
+    <French>Durée, en secondes, sur laquelle chaque changement de météo s'installe. La météo se maintient ensuite aussi longtemps avant le changement suivant, un nouveau commence donc environ au double de cet intervalle. 1800 par défaut.</French>
+    <Portuguese>Quanto tempo, em segundos, cada mudança de tempo leva para acontecer. O tempo então se mantém pelo mesmo período até a próxima mudança, então uma nova começa em cerca do dobro deste intervalo. Padrão 1800.</Portuguese>
+    <Russian>За сколько секунд проявляется каждая смена погоды. Затем погода держится столько же до следующей смены, так что новая начинается примерно через двойной интервал. По умолчанию 1800.</Russian>
 </Key>
 
 

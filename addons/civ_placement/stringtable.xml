@@ -20,9 +20,10 @@
     <Portuguese>Posicionamento militar estratégico em objetivos civis</Portuguese>
     <Russian>Стратегическое размещение военных сил на гражданских объектах</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CP_DEBUG">
     <English>Enable Debug:</English>
-    <Chinese>啟用調試：</Chinese>
+    <Chinese>啟用除錯：</Chinese>
     <Chinesesimp>启用调试：</Chinesesimp>
     <Spanish>Activar depuración:</Spanish>
     <French>Activer le débogage:</French>
@@ -174,27 +175,30 @@
     <Portuguese>Filtro de tamanho de objetivo:</Portuguese>
     <Russian>Фильтр размера объекта:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CP_SIZE_FILTER_COMMENT">
     <English>Restrict placement to objectives of certain sizes. The "Ignore..." options exclude objectives at or below the chosen size; the "Only..." options keep objectives at or above (or for the inverse "Only ... and smaller" entries, keep objectives at or below). Filtering nothing on a populous map is expensive, so pick a sensible cap. With Objective Type set to one kind of site (HQ, Power, Comms, Marine, Rail, Fuel or Construction), the smallest Ignore option filters nothing, as those sites are all small.</English>
-    <Chinese>將部署限制在特定大小的目標。「忽略...」選項排除選定大小及以下的目標；「只有...」選項保留選定大小及以上的目標（或對於反向的「只有...及更小」項目，保留選定大小及以下）。在密集地圖上不過濾代價高昂 — 選擇合理上限。若目標類型限定為單一種類的地點(總部、電力、通訊、海事、鐵路、燃料或建設),最小的「忽略...」選項不會過濾任何目標,因為這些地點都很小。</Chinese>
+    <Chinese>將部署限制在特定大小的目標。「忽略...」選項排除選定大小及以下的目標；「僅限...」選項保留選定大小及以上的目標（或對於反向的「僅限...與更小」項目，保留選定大小及以下）。在密集地圖上不過濾代價高昂 — 選擇合理上限。若目標類型限定為單一種類的地點(總部、電力、通訊、海事、鐵路、燃料或建設),最小的「忽略...」選項不會過濾任何目標,因為這些地點都很小。</Chinese>
     <Chinesesimp>将部署限制在特定大小的目标。「忽略...」选项排除选定大小及以下的目标；「只有...」选项保留选定大小及以上的目标（或对于反向的「只有...及更小」项目，保留选定大小及以下）。在密集地图上不过滤代价高昂 — 选择合理上限。若目标类型限定为单一种类的地点(总部、电力、通讯、海事、铁路、燃料或建设),最小的「忽略...」选项不会过滤任何目标,因为这些地点都很小。</Chinesesimp>
     <Spanish>Restringe el despliegue a objetivos de ciertos tamaños. Las opciones "Ignorar..." excluyen objetivos del tamaño elegido o inferior; las opciones "Solo..." mantienen objetivos del tamaño elegido o superior (o, en las inversas "Solo ... y menores", mantienen los del tamaño elegido o inferior). No filtrar nada en un mapa poblado es costoso — elige un límite razonable. Con el Tipo de objetivo limitado a un solo tipo de sitio (cuartel general, energía, comunicaciones, marítimo, ferrocarril, combustible o construcción), la opción «Ignorar...» más pequeña no filtra nada, ya que esos sitios son todos pequeños.</Spanish>
     <French>Restreint le déploiement aux objectifs de certaines tailles. Les options « Ignorer... » excluent les objectifs de la taille choisie ou inférieure; les options « Uniquement... » conservent les objectifs de la taille choisie ou supérieure (ou, pour les inverses « Uniquement ... et plus petits », conservent ceux de la taille choisie ou inférieure). Ne rien filtrer sur une carte peuplée coûte cher — choisissez une limite raisonnable. Avec un Type d'objectif limité à un seul genre de site (QG, énergie, communications, maritime, rail, carburant ou construction), la plus petite option « Ignorer... » ne filtre rien, car ces sites sont tous petits.</French>
     <Portuguese>Restringe o posicionamento a objetivos de certos tamanhos. As opções "Ignorar..." excluem objetivos do tamanho escolhido ou menor; as opções "Apenas..." mantêm objetivos do tamanho escolhido ou maior (ou, nas inversas "Apenas ... e menores", mantêm os do tamanho escolhido ou menor). Não filtrar nada num mapa populoso é caro — escolha um limite razoável. Com o Tipo de objetivo limitado a um só tipo de local (QG, energia, comunicações, marítimo, ferrovia, combustível ou construção), a opção «Ignorar...» mais pequena não filtra nada, pois esses locais são todos pequenos.</Portuguese>
-    <Russian>Ограничивает размещение объектами определённых размеров. Варианты «Игнорировать...» исключают объекты выбранного размера и меньше; варианты «Только...» сохраняют объекты выбранного размера и больше (или для обратных «Только ... и меньше» — сохраняют объекты выбранного размера и меньше). Полное отсутствие фильтра на густонаселённой карте дорого обходится — задайте разумный предел. Если Тип объектива ограничен одним видом объектов (штаб, энергетика, связь, морские, железная дорога, топливо или стройка), самая малая опция «Игнорировать...» ничего не отсеивает, так как такие объекты все небольшие.</Russian>
+    <Russian>Ограничивает размещение объектами определённых размеров. Варианты «Игнорировать...» исключают объекты выбранного размера и меньше; варианты «Только...» сохраняют объекты выбранного размера и больше (или для обратных «Только ... и меньше» — сохраняют объекты выбранного размера и меньше). Полное отсутствие фильтра на густонаселённой карте дорого обходится — задайте разумный предел. Если Тип объекта ограничен одним видом объектов (штаб, энергетика, связь, морские, железная дорога, топливо или стройка), самая малая опция «Игнорировать...» ничего не отсеивает, так как такие объекты все небольшие.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CP_SIZE_FILTER_NONE">
     <English>Do not filter</English>
     <Chinese>不篩選</Chinese>
     <Chinesesimp>不筛选</Chinesesimp>
     <Spanish>No filtrar</Spanish>
-    <French>Ne pas filtrer</French>
+    <French>Aucun filtre</French>
     <Portuguese>Não filtrar</Portuguese>
     <Russian>Не фильтровать</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CP_SIZE_FILTER_VERYSMALL">
     <English>Ignore tiny objectives</English>
-    <Chinese>忽略微小目標</Chinese>
+    <Chinese>忽略極小目標</Chinese>
     <Chinesesimp>忽略微小目标</Chinesesimp>
     <Spanish>Ignorar objetivos diminutos</Spanish>
     <French>Ignorer les objectifs minuscules</French>
@@ -210,59 +214,65 @@
     <Portuguese>Ignorar objetivos pequenos</Portuguese>
     <Russian>Игнорировать малые объекты</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CP_SIZE_FILTER_MEDIUM">
     <English>Ignore small + medium objectives</English>
-    <Chinese>忽略中小型目標</Chinese>
+    <Chinese>忽略中小目標</Chinese>
     <Chinesesimp>忽略中小型目标</Chinesesimp>
     <Spanish>Ignorar objetivos pequeños y medianos</Spanish>
     <French>Ignorer les petits et moyens objectifs</French>
     <Portuguese>Ignorar objetivos pequenos e médios</Portuguese>
     <Russian>Игнорировать малые и средние объекты</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CP_SIZE_FILTER_LARGE">
     <English>Only huge objectives</English>
-    <Chinese>只有大型目標</Chinese>
-    <Chinesesimp>只有大型目标</Chinesesimp>
+    <Chinese>僅限巨大目標</Chinese>
+    <Chinesesimp>只有巨大的目标</Chinesesimp>
     <Spanish>Solo objetivos enormes</Spanish>
-    <French>Uniquement les énormes objectifs</French>
+    <French>Uniquement les objectifs gigantesques</French>
     <Portuguese>Apenas objetivos enormes</Portuguese>
-    <Russian>Только крупные объекты</Russian>
+    <Russian>Только огромные объекты</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CP_SIZE_FILTER_VERYSMALL_INVERSE">
     <English>Only tiny objectives</English>
-    <Chinese>只有微小目標</Chinese>
+    <Chinese>僅限極小目標</Chinese>
     <Chinesesimp>只有微小目标</Chinesesimp>
     <Spanish>Solo objetivos diminutos</Spanish>
-    <French>Uniquement les minuscules objectifs</French>
+    <French>Uniquement les objectifs minuscules</French>
     <Portuguese>Apenas objetivos minúsculos</Portuguese>
     <Russian>Только крошечные объекты</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CP_SIZE_FILTER_SMALL_INVERSE">
     <English>Only tiny + small objectives</English>
-    <Chinese>只有微小和小型目標</Chinese>
+    <Chinese>僅限極小與小目標</Chinese>
     <Chinesesimp>只有微小和小型目标</Chinesesimp>
     <Spanish>Solo objetivos diminutos y pequeños</Spanish>
-    <French>Uniquement les minuscules et petits objectifs</French>
+    <French>Uniquement les objectifs minuscules et petits</French>
     <Portuguese>Apenas objetivos minúsculos e pequenos</Portuguese>
     <Russian>Только крошечные и малые объекты</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CP_SIZE_FILTER_MEDIUM_INVERSE">
     <English>Only medium and smaller objectives</English>
-    <Chinese>只有中型和較小目標</Chinese>
+    <Chinese>僅限中型與更小目標</Chinese>
     <Chinesesimp>只有中型和较小目标</Chinesesimp>
     <Spanish>Solo objetivos medianos y menores</Spanish>
     <French>Uniquement les objectifs moyens et plus petits</French>
     <Portuguese>Apenas objetivos médios e menores</Portuguese>
     <Russian>Только средние и меньшие объекты</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CP_SIZE_FILTER_LARGE_INVERSE">
     <English>Only huge and smaller objectives</English>
-    <Chinese>只有大型和較小目標</Chinese>
-    <Chinesesimp>只有大型和较小目标</Chinesesimp>
+    <Chinese>僅限巨大與更小目標</Chinese>
+    <Chinesesimp>只有巨大及更小的目标</Chinesesimp>
     <Spanish>Solo objetivos enormes y menores</Spanish>
-    <French>Uniquement les énormes objectifs et plus petits</French>
+    <French>Uniquement les objectifs gigantesques et plus petits</French>
     <Portuguese>Apenas objetivos enormes e menores</Portuguese>
-    <Russian>Только крупные и меньшие объекты</Russian>
+    <Russian>Только огромные и меньшие объекты</Russian>
 </Key>
 <Key ID="STR_ALIVE_CP_PRIORITY_FILTER">
     <English>Objective Priority Filter:</English>
@@ -282,12 +292,13 @@
     <Portuguese>Filtra objetivos abaixo da prioridade selecionada — apenas objetivos com prioridade igual ou superior à escolhida receberão posicionamento.</Portuguese>
     <Russian>Фильтрует объекты ниже выбранного приоритета — размещение получат только объекты с приоритетом, равным выбранному или выше.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CP_PRIORITY_FILTER_NONE">
     <English>Do not filter</English>
     <Chinese>不篩選</Chinese>
     <Chinesesimp>不筛选</Chinesesimp>
     <Spanish>No filtrar</Spanish>
-    <French>Ne pas filtrer</French>
+    <French>Aucun filtre</French>
     <Portuguese>Não filtrar</Portuguese>
     <Russian>Не фильтровать</Russian>
 </Key>
@@ -300,21 +311,23 @@
     <Portuguese>Ignorar objetivos de baixa prioridade</Portuguese>
     <Russian>Игнорировать объекты низкого приоритета</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CP_PRIORITY_FILTER_MEDIUM">
     <English>Ignore low + medium priority objectives</English>
-    <Chinese>忽略低和中優先級目標</Chinese>
+    <Chinese>忽略低與中優先級目標</Chinese>
     <Chinesesimp>忽略低和中优先级目标</Chinesesimp>
     <Spanish>Ignorar objetivos de prioridad baja y media</Spanish>
     <French>Ignorer les objectifs de priorité faible et moyenne</French>
     <Portuguese>Ignorar objetivos de prioridade baixa e média</Portuguese>
     <Russian>Игнорировать объекты низкого и среднего приоритета</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CP_PRIORITY_FILTER_HIGH">
     <English>Only high priority objectives</English>
-    <Chinese>僅高優先級目標</Chinese>
+    <Chinese>僅限高優先級目標</Chinese>
     <Chinesesimp>仅高优先级目标</Chinesesimp>
     <Spanish>Solo objetivos de alta prioridad</Spanish>
-    <French>Uniquement les objectifs de haute priorité</French>
+    <French>Uniquement les objectifs de priorité élevée</French>
     <Portuguese>Apenas objetivos de alta prioridade</Portuguese>
     <Russian>Только объекты высокого приоритета</Russian>
 </Key>
@@ -327,14 +340,15 @@
     <Portuguese>Posicionar unidades:</Portuguese>
     <Russian>Размещать юниты:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CP_PLACEMENT_COMMENT">
     <English>Place Units: spawns both units and registers objectives. Objectives Only: registers objectives for an AI Commander without placing any units, which is useful when OPCOM manages forces separately. Placement Only: places the units but gives no synced AI Commander its objectives, for example when one whole-map module supplies the objectives and per-faction modules supply the forces. With Objectives Only, Eden hides the unit sections from Force Composition down; Addon Options &gt; ALiVE &gt; Eden Editor can show them all.</English>
-    <Chinese>放置單位：同時生成單位並註冊目標。僅目標：為 AI 指揮官註冊目標但不放置任何單位 — 當 OPCOM 單獨管理部隊時很有用。</Chinese>
-    <Chinesesimp>放置单位：同时生成单位并注册目标。仅目标：为 AI 指挥官注册目标但不放置任何单位 — 当 OPCOM 单独管理部队时很有用。</Chinesesimp>
-    <Spanish>Colocar unidades: genera unidades y registra objetivos. Solo objetivos: registra objetivos para un comandante IA sin colocar unidades — útil cuando OPCOM gestiona las fuerzas por separado.</Spanish>
-    <French>Placer les unités: fait apparaître les unités et enregistre les objectifs. Objectifs uniquement: enregistre les objectifs pour un commandant IA sans placer d'unités — utile lorsque l'OPCOM gère les forces séparément.</French>
-    <Portuguese>Posicionar unidades: gera unidades e registra objetivos. Apenas objetivos: registra objetivos para um Comandante IA sem posicionar unidades — útil quando o OPCOM gerencia as forças separadamente.</Portuguese>
-    <Russian>Размещать юниты: создаёт юниты и регистрирует объекты. Только объекты: регистрирует объекты для ИИ-командира без размещения юнитов — полезно, когда OPCOM управляет силами отдельно.</Russian>
+    <Chinese>放置單位：生成單位並登錄目標。僅目標：為 AI 指揮官登錄目標但不放置任何單位，適合由 OPCOM 另外管理部隊時使用。僅放置：放置單位，但不把目標交給任何同步的 AI 指揮官，例如由一個涵蓋全圖的模組提供目標、各派系模組提供部隊時。選擇「僅目標」時，Eden 會隱藏「兵力編組」以下的單位區段；可在附加元件選項 &gt; ALiVE &gt; Eden 編輯器中顯示全部。</Chinese>
+    <Chinesesimp>放置单位：既生成单位，也登记目标。仅目标：为 AI 指挥官登记目标但不放置任何单位，适用于由 OPCOM 单独管理兵力的情况。仅放置：放置单位，但不向同步的 AI 指挥官提供其目标，例如由一个覆盖全图的模块提供目标、各派系模块提供兵力时。选择“仅目标”时，Eden 会隐藏从“兵力组成”往下的单位部分；可在 插件选项 &gt; ALiVE &gt; Eden 编辑器 中让它们全部显示。</Chinesesimp>
+    <Spanish>Colocar unidades: genera las unidades y además registra los objetivos. Solo objetivos: registra objetivos para un Comandante IA sin colocar ninguna unidad, útil cuando OPCOM gestiona las fuerzas por separado. Solo colocación: coloca las unidades pero no entrega sus objetivos a ningún Comandante IA sincronizado, por ejemplo cuando un módulo de todo el mapa aporta los objetivos y los módulos por facción aportan las fuerzas. Con Solo objetivos, Eden oculta las secciones de unidades desde Composición de la fuerza hacia abajo; Opciones de addons &gt; ALiVE &gt; Editor Eden puede mostrarlas todas.</Spanish>
+    <French>Placer les unités: fait apparaître les unités et enregistre les objectifs. Objectifs uniquement: enregistre des objectifs pour un commandant IA sans placer d'unités, utile quand l'OPCOM gère les forces à part. Placement seul: place les unités mais ne donne pas ses objectifs au commandant IA synchronisé, par exemple quand un module couvrant toute la carte fournit les objectifs et que des modules par faction fournissent les forces. Avec Objectifs uniquement, Eden masque les sections d'unités à partir de Composition de la force; Options des addons &gt; ALiVE &gt; Éditeur Eden permet de toutes les afficher.</French>
+    <Portuguese>Posicionar unidades: gera as unidades e registra os objetivos. Apenas objetivos: registra objetivos para um Comandante IA sem posicionar unidades, útil quando o OPCOM gerencia as forças à parte. Somente posicionamento: posiciona as unidades, mas não entrega seus objetivos a nenhum Comandante IA sincronizado, por exemplo quando um módulo de mapa inteiro fornece os objetivos e módulos por facção fornecem as forças. Com Apenas objetivos, o Eden oculta as seções de unidades de Composição da Força para baixo; Addon Options &gt; ALiVE &gt; Editor Eden pode mostrar todas.</Portuguese>
+    <Russian>«Размещать юниты»: создаёт юниты и регистрирует объекты. «Только объекты»: регистрирует объекты для ИИ-командира, не размещая юниты; это полезно, когда OPCOM управляет силами отдельно. «Только расстановка»: размещает юниты, но не передаёт свои объекты синхронизированному ИИ-командиру, например когда один модуль на всю карту даёт объекты, а модули по фракциям дают силы. При «Только объекты» Eden скрывает разделы о юнитах начиная с «Состав сил»; показать их все можно в Addon Options &gt; ALiVE &gt; Редактор Eden.</Russian>
 </Key>
 <Key ID="STR_ALIVE_CP_PLACEMENT_YES">
     <English>Place Units</English>
@@ -354,26 +368,35 @@
     <Portuguese>Apenas objetivos</Portuguese>
     <Russian>Только объекты</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CP_PLACEMENT_UNITS">
     <English>Placement Only</English>
+    <Chinesesimp>仅放置</Chinesesimp>
+    <Chinese>僅放置</Chinese>
+    <Spanish>Solo colocación</Spanish>
+    <French>Placement seul</French>
+    <Portuguese>Somente posicionamento</Portuguese>
+    <Russian>Только расстановка</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CP_SIZE">
     <English>Force Size:</English>
-    <Chinese>武裝力量大小：</Chinese>
+    <Chinese>武力等級：</Chinese>
     <Chinesesimp>武装力量大小：</Chinesesimp>
     <Spanish>Tamaño de fuerza:</Spanish>
     <French>Taille de la force:</French>
     <Portuguese>Tamanho da força:</Portuguese>
     <Russian>Размер сил:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CP_SIZE_COMMENT">
     <English>Scaling value used to calculate group profile counts from the selected Weighting. This is not a soldier count or hard cap: e.g. Company x2 (200) is converted into infantry, motorised, mechanised, armour, spec ops and air group counts, then spread across matched objectives. Garrisoned Infantry Groups are added per objective and can raise the final unit total significantly.</English>
-    <Chinese>跨所有匹配目標填充的虛擬單位槽位總數。根據目標的大小和優先級按比例分配。</Chinese>
-    <Chinesesimp>跨所有匹配目标填充的虚拟单位槽位总数。根据目标的大小和优先级按比例分配。</Chinesesimp>
-    <Spanish>Número total de plazas de unidad virtual a rellenar entre todos los objetivos coincidentes. Se distribuyen proporcionalmente entre los objetivos según su tamaño y prioridad.</Spanish>
-    <French>Nombre total d'emplacements d'unités virtuelles à remplir sur l'ensemble des objectifs correspondants. Réparti proportionnellement entre les objectifs selon leur taille et leur priorité.</French>
-    <Portuguese>Número total de vagas de unidades virtuais a preencher entre todos os objetivos correspondentes. Distribuído proporcionalmente entre os objetivos com base no tamanho e prioridade.</Portuguese>
-    <Russian>Общее число слотов виртуальных юнитов, которые нужно заполнить по всем подходящим объектам. Распределяется пропорционально между объектами с учётом их размера и приоритета.</Russian>
+    <Chinese>依所選「武力權重」計算群組 Profile 數量的縮放值。這不是士兵人數或硬性上限：例如連 x2 (200) 會換算成步兵、摩托化、機械化、裝甲、特種部隊和空中群組的數量，再分散到符合的目標。駐防步兵群組是按每個目標額外增加，可能讓最終單位總數大幅提高。</Chinese>
+    <Chinesesimp>根据所选武装力量权重计算小组配置数量时使用的缩放值。它不是士兵人数，也不是硬性上限：例如 连 x2（200）会换算为步兵、摩托化、机械化、装甲、特种部队和空中小组的数量，再分配到匹配的目标上。驻防步兵小组按每个目标额外添加，可能大幅提高最终单位总数。</Chinesesimp>
+    <Spanish>Valor de escala que se usa para calcular el número de perfiles de grupo a partir de la ponderación elegida. No es un número de soldados ni un límite estricto: por ejemplo, Compañía x2 (200) se convierte en cantidades de grupos de infantería, motorizados, mecanizados, blindados, de operaciones especiales y aéreos, que luego se reparten entre los objetivos que correspondan. Los grupos de infantería en guarnición se añaden por objetivo y pueden aumentar mucho el total final de unidades.</Spanish>
+    <French>Valeur d'échelle servant à calculer le nombre de profils de groupes à partir de la pondération choisie. Ce n'est ni un nombre de soldats ni un plafond strict: par exemple, Company x2 (200) est convertie en nombres de groupes d'infanterie, motorisés, mécanisés, blindés, de forces spéciales et aériens, puis répartie entre les objectifs correspondants. Les groupes d'infanterie en garnison sont ajoutés par objectif et peuvent augmenter nettement le total final d'unités.</French>
+    <Portuguese>Valor de escala usado para calcular a quantidade de grupos de perfis a partir da Ponderação escolhida. Não é uma contagem de soldados nem um limite rígido: por exemplo, Companhia x2 (200) é convertido em grupos de infantaria, motorizados, mecanizados, blindados, operações especiais e aéreos, depois distribuídos pelos objetivos compatíveis. Os Grupos de infantaria em guarnição são somados por objetivo e podem aumentar bastante o total final de unidades.</Portuguese>
+    <Russian>Значение масштаба, по которому из выбранного весового состава сил рассчитывается число групп-профилей. Это не число солдат и не жёсткий предел: например, рота x2 (200) превращается в числа групп пехоты, моторизованных, механизированных, бронетехники, спецназа и авиации, которые затем распределяются по подходящим объектам. Группы гарнизонной пехоты добавляются на каждый объект и могут заметно увеличить итоговое число юнитов.</Russian>
 </Key>
 <Key ID="STR_ALIVE_CP_SIZE_BNx3">
     <English>Battalion (1200)</English>
@@ -438,9 +461,10 @@
     <Portuguese>Pelotão (30)</Portuguese>
     <Russian>Взвод (30)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CP_TYPE">
     <English>Force Weighting:</English>
-    <Chinese>武裝力量權重：</Chinese>
+    <Chinese>武力權重：</Chinese>
     <Chinesesimp>武装力量权重：</Chinesesimp>
     <Spanish>Ponderación de fuerza:</Spanish>
     <French>Pondération de la force:</French>
@@ -450,7 +474,7 @@
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CP_TYPE_COMMENT">
     <English>Preferred composition of the force, weighted towards the selected type. Infantry and spec ops groups are always part of it; other vehicle types, and air unless you pick Air or Spec Ops, are only added in small random numbers, so they may not appear at all, especially at smaller force sizes. Random picks one of Armoured, Mechanised, Motorised, Light Infantry or Air.</English>
-    <Chinese>部隊的首選組成，偏向所選類型。步兵和特種部隊組總是包含在內；其他車輛類型，以及空中單位（除非選擇空軍或特種部隊），只會以少量隨機數量加入，因此可能完全不出現，尤其是在較小的部隊規模下。隨機會從裝甲、機械化、摩托化、輕步兵或空軍中選一種。</Chinese>
+    <Chinese>部隊的首選組成，偏向所選類型。步兵和特種部隊組總是包含在內；其他車輛類型，以及空中單位（除非選擇空軍或特種部隊），只會以少量隨機數量加入，因此可能完全不出現，尤其是在較小的部隊規模下。隨機會從裝甲、機械化、摩托化、輕型步兵或空軍中選一種。</Chinese>
     <Chinesesimp>部队的首选组成，偏向所选类型。步兵和特种部队组总是包含在内；其他车辆类型，以及空中单位（除非选择空军或特种部队），只会以少量随机数量加入，因此可能完全不出现，尤其是在较小的部队规模下。随机会从装甲、机械化、摩托化、轻步兵或空军中选一种。</Chinesesimp>
     <Spanish>Composición preferida de la fuerza, ponderada hacia el tipo seleccionado. Los grupos de infantería y de operaciones especiales siempre forman parte de ella; los demás tipos de vehículos, y los aéreos salvo que elijas Aéreo u Operaciones especiales, solo se añaden en pequeñas cantidades aleatorias, así que pueden no aparecer en absoluto, sobre todo con tamaños de fuerza pequeños. Aleatorio elige uno entre Acorazado, Mecanizado, Motorizado, Infantería ligera o Aéreo.</Spanish>
     <French>Composition préférée de la force, pondérée vers le type sélectionné. Les groupes d'infanterie et de forces spéciales en font toujours partie; les autres types de véhicules, et l'aérien sauf si vous choisissez Aérien ou Forces spéciales, ne sont ajoutés qu'en petits nombres aléatoires, ils peuvent donc ne pas apparaître du tout, surtout avec de petites tailles de force. Aléatoire choisit l'un des types Blindé, Mécanisé, Motorisé, Infanterie légère ou Aérien.</French>
@@ -493,9 +517,10 @@
     <Portuguese>Motorizado</Portuguese>
     <Russian>Моторизованный</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CP_TYPE_LIGHT">
     <English>Light Infantry</English>
-    <Chinese>輕步兵</Chinese>
+    <Chinese>輕型步兵</Chinese>
     <Chinesesimp>轻步兵</Chinesesimp>
     <Spanish>Infantería ligera</Spanish>
     <French>Infanterie légère</French>
@@ -529,9 +554,10 @@
     <Portuguese>Substituir infantaria:</Portuguese>
     <Russian>Переопределить пехоту:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CP_CUSTOM_INFANTRY_COUNT_COMMENT">
     <English>Override the calculated infantry group count. Enter a whole number. Leave blank to use the calculated value from Force Size and Weighting. Set to 0 to spawn no infantry groups.</English>
-    <Chinese>覆寫計算出的步兵組數量。輸入整數。留空表示使用根據武裝力量大小和權重計算的值。設為 0 表示不生成步兵組。</Chinese>
+    <Chinese>覆寫計算出的步兵組數量。輸入整數。留空表示使用根據武力等級和權重計算的值。設為 0 表示不生成步兵組。</Chinese>
     <Chinesesimp>覆写计算出的步兵组数量。输入整数。留空表示使用根据武装力量大小和权重计算的值。设为 0 表示不生成步兵组。</Chinesesimp>
     <Spanish>Sustituye el número calculado de grupos de infantería. Introduce un número entero. Déjalo en blanco para usar el valor calculado a partir del tamaño y la ponderación de la fuerza. Pon 0 para no generar grupos de infantería.</Spanish>
     <French>Remplace le nombre calculé de groupes d'infanterie. Saisissez un nombre entier. Laissez vide pour utiliser la valeur calculée à partir de la taille et de la pondération de la force. Mettez 0 pour ne générer aucun groupe d'infanterie.</French>
@@ -547,9 +573,10 @@
     <Portuguese>Substituir motorizadas:</Portuguese>
     <Russian>Переопределить моторизованные:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CP_CUSTOM_MOTORISED_COUNT_COMMENT">
     <English>Override the calculated motorised group count. Enter a whole number. Leave blank to use the calculated value from Force Size and Weighting. Set to 0 to spawn no motorised groups.</English>
-    <Chinese>覆寫計算出的摩托化組數量。輸入整數。留空表示使用根據武裝力量大小和權重計算的值。設為 0 表示不生成摩托化組。</Chinese>
+    <Chinese>覆寫計算出的摩托化組數量。輸入整數。留空表示使用根據武力等級和權重計算的值。設為 0 表示不生成摩托化組。</Chinese>
     <Chinesesimp>覆写计算出的摩托化组数量。输入整数。留空表示使用根据武装力量大小和权重计算的值。设为 0 表示不生成摩托化组。</Chinesesimp>
     <Spanish>Sustituye el número calculado de grupos motorizados. Introduce un número entero. Déjalo en blanco para usar el valor calculado a partir del tamaño y la ponderación de la fuerza. Pon 0 para no generar grupos motorizados.</Spanish>
     <French>Remplace le nombre calculé de groupes motorisés. Saisissez un nombre entier. Laissez vide pour utiliser la valeur calculée à partir de la taille et de la pondération de la force. Mettez 0 pour ne générer aucun groupe motorisé.</French>
@@ -565,9 +592,10 @@
     <Portuguese>Substituir mecanizadas:</Portuguese>
     <Russian>Переопределить механизированные:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CP_CUSTOM_MECHANISED_COUNT_COMMENT">
     <English>Override the calculated mechanised group count. Enter a whole number. Leave blank to use the calculated value from Force Size and Weighting. Set to 0 to spawn no mechanised groups.</English>
-    <Chinese>覆寫計算出的機械化組數量。輸入整數。留空表示使用根據武裝力量大小和權重計算的值。設為 0 表示不生成機械化組。</Chinese>
+    <Chinese>覆寫計算出的機械化組數量。輸入整數。留空表示使用根據武力等級和權重計算的值。設為 0 表示不生成機械化組。</Chinese>
     <Chinesesimp>覆写计算出的机械化组数量。输入整数。留空表示使用根据武装力量大小和权重计算的值。设为 0 表示不生成机械化组。</Chinesesimp>
     <Spanish>Sustituye el número calculado de grupos mecanizados. Introduce un número entero. Déjalo en blanco para usar el valor calculado a partir del tamaño y la ponderación de la fuerza. Pon 0 para no generar grupos mecanizados.</Spanish>
     <French>Remplace le nombre calculé de groupes mécanisés. Saisissez un nombre entier. Laissez vide pour utiliser la valeur calculée à partir de la taille et de la pondération de la force. Mettez 0 pour ne générer aucun groupe mécanisé.</French>
@@ -583,9 +611,10 @@
     <Portuguese>Substituir blindados:</Portuguese>
     <Russian>Переопределить бронетехнику:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CP_CUSTOM_ARMOUR_COUNT_COMMENT">
     <English>Override the calculated armour group count. Enter a whole number. Leave blank to use the calculated value from Force Size and Weighting. Set to 0 to spawn no armour groups.</English>
-    <Chinese>覆寫計算出的裝甲組數量。輸入整數。留空表示使用根據武裝力量大小和權重計算的值。設為 0 表示不生成裝甲組。</Chinese>
+    <Chinese>覆寫計算出的裝甲組數量。輸入整數。留空表示使用根據武力等級和權重計算的值。設為 0 表示不生成裝甲組。</Chinese>
     <Chinesesimp>覆写计算出的装甲组数量。输入整数。留空表示使用根据武装力量大小和权重计算的值。设为 0 表示不生成装甲组。</Chinesesimp>
     <Spanish>Sustituye el número calculado de grupos blindados. Introduce un número entero. Déjalo en blanco para usar el valor calculado a partir del tamaño y la ponderación de la fuerza. Pon 0 para no generar grupos blindados.</Spanish>
     <French>Remplace le nombre calculé de groupes blindés. Saisissez un nombre entier. Laissez vide pour utiliser la valeur calculée à partir de la taille et de la pondération de la force. Mettez 0 pour ne générer aucun groupe blindé.</French>
@@ -601,9 +630,10 @@
     <Portuguese>Substituir operações especiais:</Portuguese>
     <Russian>Переопределить спецназ:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CP_CUSTOM_SPECOPS_COUNT_COMMENT">
     <English>Override the calculated spec ops group count. Enter a whole number. Leave blank to use the calculated value from Force Size and Weighting. Set to 0 to spawn no spec ops groups.</English>
-    <Chinese>覆寫計算出的特種部隊組數量。輸入整數。留空表示使用根據武裝力量大小和權重計算的值。設為 0 表示不生成特種部隊組。</Chinese>
+    <Chinese>覆寫計算出的特種部隊組數量。輸入整數。留空表示使用根據武力等級和權重計算的值。設為 0 表示不生成特種部隊組。</Chinese>
     <Chinesesimp>覆写计算出的特种部队组数量。输入整数。留空表示使用根据武装力量大小和权重计算的值。设为 0 表示不生成特种部队组。</Chinesesimp>
     <Spanish>Sustituye el número calculado de grupos de operaciones especiales. Introduce un número entero. Déjalo en blanco para usar el valor calculado a partir del tamaño y la ponderación de la fuerza. Pon 0 para no generar grupos de operaciones especiales.</Spanish>
     <French>Remplace le nombre calculé de groupes de forces spéciales. Saisissez un nombre entier. Laissez vide pour utiliser la valeur calculée à partir de la taille et de la pondération de la force. Mettez 0 pour ne générer aucun groupe de forces spéciales.</French>
@@ -628,28 +658,31 @@
     <Portuguese>Array SQF opcional de pares [instalação,quantidade] para a inicialização do OPCOM assimétrico nos objetivos deste módulo. Tipos suportados: HQ, depot, factory, IED e roadblocks. Deixe em branco para manter o comportamento padrão. Exemplo: [[&quot;HQ&quot;,1],[&quot;factory&quot;,2],[&quot;ied&quot;,3]].</Portuguese>
     <Russian>Необязательный SQF-массив пар [установка,количество] для запуска асимметричного OPCOM на объектах этого модуля. Поддерживаемые типы: HQ, depot, factory, IED и roadblocks. Оставьте пустым для поведения по умолчанию. Пример: [[&quot;HQ&quot;,1],[&quot;factory&quot;,2],[&quot;ied&quot;,3]].</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CP_FACTION">
     <English>Force Faction:</English>
-    <Chinese>武裝力量陣營：</Chinese>
-    <Chinesesimp>武装力量阵营：</Chinesesimp>
+    <Chinese>部隊派系：</Chinese>
+    <Chinesesimp>武装力量派系：</Chinesesimp>
     <Spanish>Facción de fuerza:</Spanish>
     <French>Faction de la force:</French>
     <Portuguese>Facção da força:</Portuguese>
     <Russian>Фракция сил:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CP_FACTION_COMMENT">
     <English>The faction whose unit roster this module will draw from. Pick from the auto-populated dropdown (currently-loaded factions filtered to the chosen side). For multiple factions on the same side use the Factions multi-select on the synced AI Commander instead.</English>
-    <Chinese>此模組將從中抽取單位名冊的陣營。從自動填充的下拉選單中選擇（目前已加載的陣營，依選定方過濾）。如需同一方的多個陣營，請改用同步的 AI 指揮官上的「陣營」多選。</Chinese>
-    <Chinesesimp>此模块将从中抽取单位名册的阵营。从自动填充的下拉菜单中选择（当前已加载的阵营，按选定方过滤）。如需同一方的多个阵营，请改用同步的 AI 指挥官上的「阵营」多选。</Chinesesimp>
+    <Chinese>此模組將從中抽取單位名冊的派系。從自動填充的下拉選單中選擇（目前已載入的派系，依選定方過濾）。如需同一方的多個派系，請改用同步的 AI 指揮官上的「派系」多選。</Chinese>
+    <Chinesesimp>此模块将从中抽取单位名册的派系。从自动填充的下拉菜单中选择（当前已加载的派系，按选定方过滤）。如需同一方的多个派系，请改用同步的 AI 指挥官上的「派系」多选。</Chinesesimp>
     <Spanish>La facción de cuyo plantel de unidades este módulo extraerá. Selecciónala del menú desplegable autollenado (facciones actualmente cargadas, filtradas por el bando elegido). Para varias facciones del mismo bando, usa el selector múltiple Facciones del Comandante IA sincronizado.</Spanish>
     <French>La faction dont ce module utilisera l'effectif. Choisissez dans la liste déroulante auto-remplie (factions actuellement chargées, filtrées selon le camp choisi). Pour plusieurs factions du même camp, utilisez plutôt la sélection multiple Factions du Commandant IA synchronisé.</French>
     <Portuguese>A facção de cujo efetivo de unidades este módulo extrairá. Escolha no menu suspenso autopreenchido (facções atualmente carregadas, filtradas pelo lado escolhido). Para várias facções do mesmo lado, use a seleção múltipla Facções no Comandante IA sincronizado.</Portuguese>
     <Russian>Фракция, из чьего ростера юнитов этот модуль будет брать состав. Выберите из автоматически заполняемого списка (загруженные сейчас фракции, отфильтрованные по выбранной стороне). Для нескольких фракций одной стороны используйте мультивыбор «Фракции» на синхронизированном ИИ-командире.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CP_USAGE">
     <English>Place a Civilian-Objectives Placement module in the editor to seed military forces at towns and civilian infrastructure clusters (HQ, Power, Comms, Fuel, Marine, Construction, Settlement). Pick a Force Size, Weighting and Faction (the Faction dropdown is auto-populated from currently-loaded mods). Use TAOR / Blacklist markers to constrain coverage, and the Cluster Type / Size / Priority filters to choose which civilian objectives qualify. For multi-faction control, sync to a Military AI Commander whose Factions multi-select holds the additional factions.</English>
-    <Chinese>在編輯器中放置「民用目標部署」模組，以在城鎮和民用基礎設施集群（指揮部、電力、通訊、燃料、海洋、建設、聚居地）上部署軍事力量。選擇武裝力量大小、權重和陣營（陣營下拉選單會根據當前加載的模組自動填充）。使用 TAOR／黑名單標記限制覆蓋範圍，並使用集群類型／大小／優先級篩選器選擇符合條件的民用目標。如需多陣營控制，請同步到軍事 AI 指揮官，其「陣營」多選中包含額外的陣營。</Chinese>
-    <Chinesesimp>在编辑器中放置「民用目标部署」模块，以在城镇和民用基础设施集群（指挥部、电力、通讯、燃料、海洋、建设、乡镇）上部署军事力量。选择武装力量大小、权重和阵营（阵营下拉菜单会根据当前加载的模组自动填充）。使用 TAOR／黑名单标记限制覆盖范围，并使用集群类型／大小／优先级筛选器选择符合条件的民用目标。如需多阵营控制，请同步到军事 AI 指挥官，其「阵营」多选中包含额外的阵营。</Chinesesimp>
+    <Chinese>在編輯器中放置「民用目標部署」模組，以在城鎮和民用基礎設施集群（指揮部、電力、通訊、燃料、海洋、建設、聚居地）上部署軍事力量。選擇武力等級、權重和派系（派系下拉選單會根據目前載入的模組自動填充）。使用 TAOR／黑名單標記限制覆蓋範圍，並使用集群類型／大小／優先級篩選器選擇符合條件的民用目標。如需多派系控制，請同步到軍事 AI 指揮官，其「派系」多選中包含額外的派系。</Chinese>
+    <Chinesesimp>在编辑器中放置「民用目标部署」模块，以在城镇和民用基础设施集群（指挥部、电力、通讯、燃料、海洋、建设、乡镇）上部署军事力量。选择武装力量大小、权重和派系（派系下拉菜单会根据当前加载的模组自动填充）。使用 TAOR／黑名单标记限制覆盖范围，并使用集群类型／大小／优先级筛选器选择符合条件的民用目标。如需多派系控制，请同步到军事 AI 指挥官，其「派系」多选中包含额外的派系。</Chinesesimp>
     <Spanish>Coloca un módulo Despliegue militar (objetivos civiles) en el editor para sembrar fuerzas militares en ciudades y clústeres de infraestructura civil (Cuartel general, Energía, Comunicaciones, Combustible, Marítimo, Construcción, Asentamiento). Elige Tamaño de fuerza, Ponderación y Facción (el desplegable de Facción se autollena desde los mods cargados). Usa los marcadores TAOR / Lista negra para limitar la cobertura y los filtros de Tipo / Tamaño / Prioridad para elegir qué objetivos civiles califican. Para control multi-facción, sincroniza con un Comandante IA cuya selección múltiple Facciones contenga las facciones adicionales.</Spanish>
     <French>Placez un module Déploiement militaire (objectifs civils) dans l'éditeur pour déployer des forces militaires dans les villes et les clusters d'infrastructure civile (QG, Énergie, Communications, Carburant, Maritime, Construction, Agglomération). Choisissez la Taille de la force, la Pondération et la Faction (la liste déroulante Faction est auto-remplie à partir des mods chargés). Utilisez les marqueurs TAOR / Liste noire pour restreindre la couverture, et les filtres Type / Taille / Priorité pour choisir quels objectifs civils sont éligibles. Pour le contrôle multi-faction, synchronisez avec un Commandant IA dont la sélection multiple Factions contient les factions supplémentaires.</French>
     <Portuguese>Coloque um módulo Posicionamento militar (obj. civil) no editor para semear forças militares em cidades e clusters de infraestrutura civil (QG, Energia, Comunicações, Combustível, Marítimo, Construção, Assentamento). Escolha Tamanho da força, Ponderação e Facção (o menu suspenso Facção é autopreenchido a partir dos mods carregados). Use os marcadores TAOR / Lista negra para restringir a cobertura, e os filtros de Tipo / Tamanho / Prioridade para escolher quais objetivos civis se qualificam. Para controle multi-facção, sincronize com um Comandante IA cuja seleção múltipla Facções contenha as facções adicionais.</Portuguese>
@@ -664,13 +697,14 @@
     <Portuguese>Prontidão (%):</Portuguese>
     <Russian>Готовность (%):</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CP_READINESS_LEVEL_COMMENT">
     <English>Share of this module's infantry and armoured, mechanised and motorised groups at each objective that start active, taking up positions in buildings or patrolling the objective. The rest are held in reserve, their vehicles parked and empty, and wake to defend the objective when players are near and the active force there has dropped to the Reserve activation threshold, or as soon as players are near if nothing there started active. Air and Spec Ops groups, Garrisoned Infantry Groups and any group with a static weapon or artillery piece are never held in reserve. Air groups, Garrisoned Infantry Groups and groups with guns don't count as the active force either, so they never hold a reserve back. Type a percentage, 0 to 100; 1 or less is read as a fraction, as older missions stored it (1 is 100%). Leave blank to use the setting of the synced AI Commander on its own side, or 100% (all active) when it sets none.</English>
     <Chinese>此模組在每個目標的步兵以及裝甲、機械化和摩托化組中，任務開始時處於現役的比例；現役部隊會進駐建築物或在目標周圍巡邏。其餘部隊作為預備隊（其車輛空載停放），當玩家在附近且該目標的現役部隊已降至預備隊啟動閾值時，或該目標沒有任何部隊以現役開始而玩家一到附近時，便會被喚醒保衛目標。空中組與特種作戰組、駐守步兵組，以及任何帶有固定武器或火炮的組永遠不會被列為預備隊。空中組、駐守步兵組和帶有火炮的組也不計入現役部隊，因此不會讓預備隊延遲出動。 輸入 0 到 100 的百分比；1 或以下按小數讀取，與舊任務的儲存方式相同（1 即 100%）。 留空則使用同步的己方 AI 指揮官的設定；若其未設定，則為 100%（全部現役）。</Chinese>
     <Chinesesimp>此模块在每个目标的步兵以及装甲、机械化和摩托化组中，任务开始时处于现役的比例；现役部队会进驻建筑物或在目标周围巡逻。其余部队作为预备队（其车辆空载停放），当玩家在附近且该目标的现役部队已降至预备队激活阈值时，或该目标没有任何部队以现役开始而玩家一到附近时，便会被唤醒保卫目标。空中组与特种作战组、驻守步兵组，以及任何带有固定武器或火炮的组永远不会被列为预备队。空中组、驻守步兵组和带有火炮的组也不计入现役部队，因此不会让预备队延迟出动。 输入 0 到 100 的百分比；1 或以下按小数读取，与旧任务的存储方式相同（1 即 100%）。 留空则使用同步的己方 AI 指挥官的设置；若其未设置，则为 100%（全部现役）。</Chinesesimp>
     <Spanish>Proporción de grupos de infantería, blindados, mecanizados y motorizados de este módulo en cada objetivo que empiezan activos, ocupando posiciones en edificios o patrullando el objetivo. El resto queda en reserva, con sus vehículos aparcados y vacíos, y se activa para defender el objetivo cuando hay jugadores cerca y la fuerza activa allí ha bajado al Umbral de activación de reservas, o en cuanto hay jugadores cerca si allí nada empezó activo. Los grupos aéreos y de operaciones especiales, los Grupos de Infantería de Guarnición y cualquier grupo con un arma fija o pieza de artillería nunca quedan en reserva. Los grupos aéreos, los Grupos de Infantería de Guarnición y los grupos con armas pesadas tampoco cuentan como fuerza activa, así que nunca retienen una reserva. Escribe un porcentaje, de 0 a 100; 1 o menos se lee como fracción, como lo guardaban las misiones antiguas (1 es 100%). Déjalo en blanco para usar el ajuste del Comandante IA sincronizado de su propio bando, o 100% (todos activos) si no fija ninguno.</Spanish>
-    <French>Part des groupes d'infanterie, blindés, mécanisés et motorisés de ce module à chaque objectif qui commencent actifs, en prenant position dans les bâtiments ou en patrouillant l'objectif. Le reste est tenu en réserve, véhicules garés et vides, et se réveille pour défendre l'objectif quand des joueurs sont proches et que la force active y est tombée au Seuil d'activation des réserves, ou dès que des joueurs sont proches si rien n'y a commencé actif. Les groupes aériens et des forces spéciales, les Groupes d'infanterie en garnison et tout groupe doté d'une arme fixe ou d'une pièce d'artillerie ne sont jamais tenus en réserve. Les groupes aériens, les Groupes d'infanterie en garnison et les groupes avec des armes lourdes ne comptent pas non plus comme force active, ils ne retiennent donc jamais une réserve. Saisissez un pourcentage, de 0 à 100 ; 1 ou moins est lu comme une fraction, comme les anciennes missions l'enregistraient (1 vaut 100 %). Laissez vide pour utiliser le réglage du Commandant IA synchronisé de son propre camp, ou 100 % (tous actifs) s'il n'en fixe aucun.</French>
-    <Portuguese>Parcela de grupos de infantaria, blindados, mecanizados e motorizados deste módulo em cada objetivo que começam ativos, ocupando posições em edifícios ou patrulhando o objetivo. O restante fica na reserva, com os veículos estacionados e vazios, e é ativado para defender o objetivo quando há jogadores por perto e a força ativa ali caiu ao Limite de ativação de reservas, ou assim que há jogadores por perto se nada ali começou ativo. Grupos aéreos e de operações especiais, Grupos de Infantaria de Guarnição e qualquer grupo com uma arma fixa ou peça de artilharia nunca ficam na reserva. Grupos aéreos, Grupos de Infantaria de Guarnição e grupos com armas pesadas também não contam como força ativa, então nunca seguram uma reserva. Digite uma porcentagem, de 0 a 100; 1 ou menos é lido como fração, como as missões antigas guardavam (1 é 100%). Deixe em branco para usar a configuração do Comandante de IA sincronizado do seu próprio lado, ou 100% (todos ativos) quando ele não definir nenhuma.</Portuguese>
+    <French>Part des groupes d'infanterie, blindés, mécanisés et motorisés de ce module à chaque objectif qui commencent actifs, en prenant position dans les bâtiments ou en patrouillant l'objectif. Le reste est tenu en réserve, véhicules garés et vides, et se réveille pour défendre l'objectif quand des joueurs sont proches et que la force active y est tombée au Seuil d'activation des réserves, ou dès que des joueurs sont proches si rien n'y a commencé actif. Les groupes aériens et des forces spéciales, les Groupes d'infanterie en garnison et tout groupe doté d'une arme fixe ou d'une pièce d'artillerie ne sont jamais tenus en réserve. Les groupes aériens, les Groupes d'infanterie en garnison et les groupes avec des armes lourdes ne comptent pas non plus comme force active, ils ne retiennent donc jamais une réserve. Saisissez un pourcentage, de 0 à 100; 1 ou moins est lu comme une fraction, comme les anciennes missions l'enregistraient (1 vaut 100 %). Laissez vide pour utiliser le réglage du Commandant IA synchronisé de son propre camp, ou 100 % (tous actifs) s'il n'en fixe aucun.</French>
+    <Portuguese>Parcela de grupos de infantaria, blindados, mecanizados e motorizados deste módulo em cada objetivo que começam ativos, ocupando posições em edifícios ou patrulhando o objetivo. O restante fica na reserva, com os veículos estacionados e vazios, e é ativado para defender o objetivo quando há jogadores por perto e a força ativa ali caiu ao Limite de ativação de reservas, ou assim que há jogadores por perto se nada ali começou ativo. Grupos aéreos e de operações especiais, Grupos de Infantaria de Guarnição e qualquer grupo com uma arma fixa ou peça de artilharia nunca ficam na reserva. Grupos aéreos, Grupos de Infantaria de Guarnição e grupos com armas pesadas também não contam como força ativa, então nunca seguram uma reserva. Digite uma porcentagem, de 0 a 100; 1 ou menos é lido como fração, como as missões antigas guardavam (1 é 100%). Deixe em branco para usar a configuração do Comandante IA sincronizado do seu próprio lado, ou 100% (todos ativos) quando ele não definir nenhuma.</Portuguese>
     <Russian>Доля пехотных, бронетанковых, механизированных и моторизованных групп этого модуля на каждой цели, которые начинают активными: занимают позиции в зданиях или патрулируют цель. Остальные держатся в резерве (их техника стоит пустой) и поднимаются на защиту цели, когда рядом игроки и активные силы там упали до порога активации резерва, или сразу, как игроки рядом, если там никто не начал активным. Авиагруппы и группы спецназа, гарнизонные пехотные группы и любые группы со стационарным оружием или артиллерийским орудием никогда не уходят в резерв. Авиагруппы, гарнизонные пехотные группы и группы с орудиями также не считаются активными силами, поэтому никогда не задерживают резерв. Введите процент от 0 до 100; 1 и меньше читается как доля, как это хранили старые миссии (1 = 100%). Оставьте пустым, чтобы взять настройку синхронизированного ИИ-командира своей стороны, или 100% (все активны), если он её не задаёт.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
@@ -749,6 +783,7 @@
     <Portuguese>Quantos grupos patrulham o terreno em volta de cada bloqueio. Ficam com ele e o Comandante IA nunca os manda para outro lugar.</Portuguese>
     <Russian>Сколько групп патрулирует местность вокруг каждого блокпоста. Они остаются при нём, и ИИ-командир никогда не отправляет их в другое место.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CP_ROADBLOCK_STATIC_WEAPONS">
     <English>Roadblock static weapons</English>
     <Chinese>路障固定武器</Chinese>
@@ -756,34 +791,37 @@
     <Spanish>Armas estáticas del control</Spanish>
     <French>Armes fixes du barrage</French>
     <Portuguese>Armas estáticas do bloqueio</Portuguese>
-    <Russian>Станковое оружие блокпоста</Russian>
+    <Russian>Стационарное оружие блокпоста</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CP_ROADBLOCK_STATIC_WEAPONS_COMMENT">
     <English>How many static weapons are set up beside each roadblock, facing along the road. The roadblock's guards man them. They come from the faction's own static weapons, so a faction with none gets no guns unless the setting below is on.</English>
-    <Chinese>每個路障旁架設多少門固定武器，朝向道路方向，由路障守衛操作。武器取自該陣營自己的固定武器，因此沒有固定武器的陣營不會得到任何武器，除非開啟下方的設定。</Chinese>
-    <Chinesesimp>每个路障旁架设多少门固定武器，朝向道路方向，由路障守卫操作。武器取自该阵营自己的固定武器，因此没有固定武器的阵营不会得到任何武器，除非开启下方的设置。</Chinesesimp>
+    <Chinese>每個路障旁架設多少門固定武器，朝向道路方向，由路障守衛操作。武器取自該派系自己的固定武器，因此沒有固定武器的派系不會得到任何武器，除非開啟下方的設定。</Chinese>
+    <Chinesesimp>每个路障旁架设多少门固定武器，朝向道路方向，由路障守卫操作。武器取自该派系自己的固定武器，因此没有固定武器的派系不会得到任何武器，除非开启下方的设置。</Chinesesimp>
     <Spanish>Cuántas armas estáticas se montan junto a cada control, apuntando a lo largo de la carretera. Las manejan los guardias del control. Salen de las armas estáticas propias de la facción, así que una facción sin ninguna no recibe armas salvo que actives el ajuste de abajo.</Spanish>
     <French>Combien d'armes fixes sont installées à côté de chaque barrage, tournées le long de la route. Les gardes du barrage les servent. Elles viennent des armes fixes de la faction, donc une faction qui n'en a pas n'en reçoit aucune, sauf si le réglage ci-dessous est activé.</French>
     <Portuguese>Quantas armas estáticas são montadas ao lado de cada bloqueio, voltadas ao longo da estrada. Os guardas do bloqueio as operam. Vêm das armas estáticas da própria facção, então uma facção sem nenhuma não recebe armas, a menos que a opção abaixo esteja ligada.</Portuguese>
-    <Russian>Сколько единиц станкового оружия ставится у каждого блокпоста, стволом вдоль дороги. Их занимает охрана блокпоста. Оружие берётся из собственного станкового оружия фракции, так что фракция без него не получит ничего, если не включить настройку ниже.</Russian>
+    <Russian>Сколько единиц стационарного оружия ставится у каждого блокпоста, стволом вдоль дороги. Их занимает охрана блокпоста. Оружие берётся из собственного стационарного оружия фракции, так что фракция без него не получит ничего, если не включить настройку ниже.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CP_ROADBLOCK_STATIC_FALLBACK">
     <English>Use the side's HMG if the faction has none</English>
-    <Chinese>陣營沒有時使用該方的重機槍</Chinese>
-    <Chinesesimp>阵营没有时使用该方的重机枪</Chinesesimp>
+    <Chinese>派系沒有時使用該方的重機槍</Chinese>
+    <Chinesesimp>派系没有时使用该方的重机枪</Chinesesimp>
     <Spanish>Usar la ametralladora pesada del bando si la facción no tiene</Spanish>
     <French>Utiliser la mitrailleuse lourde du camp si la faction n'en a pas</French>
     <Portuguese>Usar a metralhadora pesada do lado se a facção não tiver</Portuguese>
     <Russian>Брать крупнокалиберный пулемёт стороны, если у фракции его нет</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CP_ROADBLOCK_STATIC_FALLBACK_COMMENT">
     <English>For a faction with no static weapons of its own. Yes sets up its side's standard Arma 3 HMG at the roadblock instead. No (the default) leaves that roadblock without guns, which suits factions that shouldn't have modern weapons.</English>
-    <Chinese>適用於沒有自己固定武器的陣營。選「是」會改在路障架設該方的 Arma 3 標準重機槍。選「否」（預設）則該路障不設武器，適合不該擁有現代武器的陣營。</Chinese>
-    <Chinesesimp>适用于没有自己固定武器的阵营。选“是”会改在路障架设该方的 Arma 3 标准重机枪。选“否”（默认）则该路障不设武器，适合不该拥有现代武器的阵营。</Chinesesimp>
+    <Chinese>適用於沒有自己固定武器的派系。選「是」會改在路障架設該方的 Arma 3 標準重機槍。選「否」（預設）則該路障不設武器，適合不該擁有現代武器的派系。</Chinese>
+    <Chinesesimp>适用于没有自己固定武器的派系。选“是”会改在路障架设该方的 Arma 3 标准重机枪。选“否”（默认）则该路障不设武器，适合不该拥有现代武器的派系。</Chinesesimp>
     <Spanish>Para una facción sin armas estáticas propias. Sí monta en el control la ametralladora pesada estándar de Arma 3 de su bando. No (por defecto) deja ese control sin armas, lo que conviene a facciones que no deberían tener armamento moderno.</Spanish>
     <French>Pour une faction sans armes fixes à elle. Oui installe au barrage la mitrailleuse lourde standard d'Arma 3 de son camp. Non (par défaut) laisse ce barrage sans armes, ce qui convient aux factions qui ne devraient pas avoir d'armes modernes.</French>
     <Portuguese>Para uma facção sem armas estáticas próprias. Sim monta no bloqueio a metralhadora pesada padrão do Arma 3 do seu lado. Não (padrão) deixa esse bloqueio sem armas, o que serve para facções que não deveriam ter armamento moderno.</Portuguese>
-    <Russian>Для фракции без собственного станкового оружия. «Да» ставит на блокпост стандартный крупнокалиберный пулемёт Arma 3 её стороны. «Нет» (по умолчанию) оставляет блокпост без оружия — это подходит фракциям, которым не положено современное вооружение.</Russian>
+    <Russian>Для фракции без собственного стационарного оружия. «Да» ставит на блокпост стандартный крупнокалиберный пулемёт Arma 3 её стороны. «Нет» (по умолчанию) оставляет блокпост без оружия — это подходит фракциям, которым не положено современное вооружение.</Russian>
 </Key>
 <Key ID="STR_ALIVE_CP_ROADBLOCKS">
     <English>Roadblocks:</English>
@@ -804,53 +842,85 @@
     <Portuguese>Chance de cada objetivo receber bloqueios de estrada: Nenhum = desativado, Baixo = 15%, Médio = 35%, Alto = 50%, Extremo = 75%, Todos = todos os objetivos. Um objetivo que os recebe tem até 1 bloqueio em Baixo, 2 em Médio ou Alto, 3 em Extremo e 4 em Todos, colocados em estradas dentro do seu raio mais 150 m quando jogadores se aproximam e guarnecidos pela própria facção do módulo (uma delas, se tiver várias). Nenhum bloqueio é colocado quando Posicionar unidades está em Apenas objetivos. Independente do tipo de comandante do OPCOM.</Portuguese>
     <Russian>Шанс, что у объекта появятся блокпосты: Нет = выкл., Низко = 15%, Средне = 35%, Высоко = 50%, Экстрим = 75%, Все = у каждого объекта. У такого объекта будет до 1 блокпоста при Низко, 2 при Средне или Высоко, 3 при Экстрим и 4 при Все, на дорогах в пределах его радиуса плюс 150 м, когда рядом появляются игроки; их занимает собственная фракция модуля (одна из них, если у модуля их несколько). Блокпосты не размещаются, если для "Размещать юниты" выбрано "Только объекты". Не зависит от типа командира OPCOM.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CP_SEAPATROL_TASKS">
     <English>Sea Patrol Tasks</English>
+    <Chinesesimp>海上巡逻任务</Chinesesimp>
+    <Chinese>海上巡邏任務</Chinese>
+    <Spanish>Tareas de patrulla marítima</Spanish>
+    <French>Tâches de patrouille maritime</French>
+    <Portuguese>Tarefas de patrulha naval</Portuguese>
+    <Russian>Задачи морского патруля</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CP_SEAPATROL_TASKS_COMMENT">
     <English>With Yes, every ten minutes each side with players is given a task to destroy the nearest hostile patrol boat from this module that is within 3 km of one of them, one such task at a time per side. Needs a C2ISTAR module.</English>
+    <Chinesesimp>设为“是”时，每十分钟，每个有玩家的阵营会收到一项任务：摧毁本模块生成的、距其某名玩家 3 公里内最近的敌方巡逻艇。每个阵营同时只有一项此类任务。需要 C2ISTAR 模块。</Chinesesimp>
+    <Chinese>設為是時，每十分鐘，每個有玩家的陣營會收到一項任務：摧毀本模組中距其某位玩家 3 公里內最近的敵方巡邏艇，每個陣營同時只有一項此類任務。需要 C2ISTAR 模組。</Chinese>
+    <Spanish>Con Sí, cada diez minutos cada bando con jugadores recibe una tarea para destruir la patrullera hostil más cercana de este módulo que esté a menos de 3 km de alguno de ellos, con una sola tarea de este tipo a la vez por bando. Requiere un módulo C2ISTAR.</Spanish>
+    <French>Sur Oui, toutes les dix minutes, chaque camp comptant des joueurs reçoit la tâche de détruire le patrouilleur hostile de ce module le plus proche situé à moins de 3 km de l'un d'eux, une seule tâche de ce type à la fois par camp. Nécessite un module C2ISTAR.</French>
+    <Portuguese>Com Sim, a cada dez minutos cada lado com jogadores recebe a tarefa de destruir o barco de patrulha hostil mais próximo deste módulo que esteja a até 3 km de um deles, uma tarefa dessas por vez para cada lado. Exige um módulo C2ISTAR.</Portuguese>
+    <Russian>При значении «Да» каждые десять минут каждой стороне с игроками даётся задача уничтожить ближайший вражеский патрульный катер из этого модуля, если он в пределах 3 км от кого-то из них; на сторону не больше одной такой задачи одновременно. Требуется модуль C2ISTAR.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CP_SEAPATROL_FACTION">
     <English>Sea Patrol Faction:</English>
+    <Chinesesimp>海上巡逻派系:</Chinesesimp>
+    <Chinese>海上巡邏派系：</Chinese>
+    <Spanish>Facción de patrulla marítima:</Spanish>
+    <French>Faction des patrouilles maritimes:</French>
+    <Portuguese>Facção da patrulha naval:</Portuguese>
+    <Russian>Фракция морского патруля:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CP_SEAPATROL_FACTION_COMMENT">
     <English>Most factions have no boats. Put another faction's class name here, on the same side, and the sea patrols use its boats instead: OPF_F (CSAT) for an FIA objective, say. Leave it empty to use the objective's own factions. A faction on another side, or one that isn't loaded, is ignored and the log says so.</English>
+    <Chinesesimp>大多数派系没有船只。在此填入同一阵营的另一个派系类名，海上巡逻便会改用它的船：例如 FIA 目标可填 OPF_F (CSAT)。留空则使用目标自身的派系。属于其他阵营或未加载的派系会被忽略，并在日志中注明。</Chinesesimp>
+    <Chinese>大多數派系沒有船艇。在此填入同一陣營另一個派系的類別名稱，海上巡邏就會改用它的船：例如 FIA 的目標可填 OPF_F (CSAT)。留空則使用目標本身的派系。填入其他陣營或未載入的派系會被忽略，並記錄在日誌中。</Chinese>
+    <Spanish>La mayoría de las facciones no tienen barcos. Pon aquí el nombre de clase de otra facción del mismo bando y las patrullas marítimas usarán sus barcos: OPF_F (CSAT) para un objetivo de FIA, por ejemplo. Déjalo vacío para usar las facciones del propio objetivo. Una facción de otro bando, o una que no esté cargada, se ignora y el registro lo indica.</Spanish>
+    <French>La plupart des factions n'ont pas de bateaux. Indiquez ici le nom de classe d'une autre faction du même camp, et les patrouilles maritimes utiliseront ses bateaux à la place: par exemple OPF_F (CSAT) pour un objectif FIA. Laissez vide pour utiliser les factions de l'objectif. Une faction d'un autre camp, ou non chargée, est ignorée et le journal le signale.</French>
+    <Portuguese>A maioria das facções não tem barcos. Coloque aqui o nome de classe de outra facção, do mesmo lado, e as patrulhas navais usam os barcos dela: OPF_F (CSAT) para um objetivo da FIA, por exemplo. Deixe vazio para usar as facções do próprio objetivo. Uma facção de outro lado, ou uma que não esteja carregada, é ignorada e o log avisa.</Portuguese>
+    <Russian>У большинства фракций нет катеров. Впишите сюда название класса другой фракции той же стороны, и морские патрули будут использовать её катера: например, OPF_F (CSAT) для объекта FIA. Оставьте пустым, чтобы использовать фракции самого объекта. Фракция другой стороны или не загруженная фракция игнорируется, о чём сообщается в логе.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CP_PLACE_SEAPATROLS">
     <English>Sea Patrols:</English>
     <Chinese>海上巡邏隊：</Chinese>
     <Chinesesimp>海上巡逻队：</Chinesesimp>
     <Spanish>Patrullas marítimas:</Spanish>
     <French>Patrouilles maritimes:</French>
-    <Portuguese>Patrulhas marítimas:</Portuguese>
+    <Portuguese>Patrulhas navais:</Portuguese>
     <Russian>Морские патрули:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CP_PLACE_SEAPATROLS_COMMENT">
     <English>Probability that naval units will patrol near marine-type objectives. None = off, Low = 20%, Medium = 33%, High = 55%, Extreme = 75%, All = every marine objective gets a patrol. On Civ. Obj. every harbour in the TAOR can get one, whatever the Objective Type and size filter; Cust. Civ. Obj. patrols the sea nearest its objective, when there's sea nearby.</English>
     <Chinese>海軍單位在海洋類目標附近巡邏的機率。無 = 關閉，低 = 20%，中 = 33%，高 = 55%，極高 = 75%，全部 = 每個海洋目標都獲得巡邏。民用目標模組中，TAOR 內的每個港口都可能獲得巡邏，不受目標類型與大小篩選影響；自訂平民目標模組則在附近有海時，巡邏離其目標最近的海域。</Chinese>
     <Chinesesimp>海军单位在海洋类目标附近巡逻的几率。无 = 关闭，低 = 20%，中 = 33%，高 = 55%，极高 = 75%，全部 = 每个海洋目标都获得巡逻。民用目标模块中，TAOR 内的每个港口都可能获得巡逻，不受目标类型与大小筛选影响；自定义平民目标模块则在附近有海时，巡逻离其目标最近的海域。</Chinesesimp>
     <Spanish>Probabilidad de que unidades navales patrullen cerca de objetivos de tipo marítimo. Ninguno = desactivado, Bajo = 20%, Medio = 33%, Alto = 55%, Extremo = 75%, Todos = cada objetivo marítimo recibe una patrulla. En Obj. civil cada puerto de la TAOR puede recibir una, sean cuales sean el Tipo de objetivo y el filtro de tamaño; Obj. Civ. Pers. patrulla el mar más cercano a su objetivo, si hay mar cerca.</Spanish>
-    <French>Probabilité que des unités navales patrouillent près des objectifs de type maritime. Aucune = désactivée, Faible = 20 %, Moyenne = 33 %, Élevée = 55 %, Extrême = 75 %, Toutes = chaque objectif maritime reçoit une patrouille. En obj. civ., chaque port de la TAOR peut en recevoir une, quels que soient le Type d'objectif et le filtre de taille ; Obj. civ. pers. patrouille la mer la plus proche de son objectif, s'il y a la mer à proximité.</French>
+    <French>Probabilité que des unités navales patrouillent près des objectifs de type maritime. Aucune = désactivée, Faible = 20 %, Moyenne = 33 %, Élevée = 55 %, Extrême = 75 %, Toutes = chaque objectif maritime reçoit une patrouille. En obj. civ., chaque port de la TAOR peut en recevoir une, quels que soient le Type d'objectif et le filtre de taille; Obj. civ. pers. patrouille la mer la plus proche de son objectif, s'il y a la mer à proximité.</French>
     <Portuguese>Probabilidade de unidades navais patrulharem perto de objetivos do tipo marítimo. Nenhuma = desativada, Baixa = 20%, Média = 33%, Alta = 55%, Extrema = 75%, Todas = cada objetivo marítimo recebe uma patrulha. Em Obj. civil cada porto da TAOR pode receber uma, sejam quais forem o Tipo de objetivo e o filtro de tamanho; Obj. civ. pers. patrulha o mar mais próximo do seu objetivo, quando há mar por perto.</Portuguese>
-    <Russian>Вероятность того, что военно-морские юниты будут патрулировать рядом с морскими объектами. Нет = выкл., Низко = 20%, Средне = 33%, Высоко = 55%, Экстрим = 75%, Все = каждый морской объект получает патруль. Для гражд. объектов патруль может получить каждая гавань в TAOR независимо от типа объекта и фильтра размера; поль. гражд. цель патрулирует ближайшее к своему объекту море, если оно рядом.</Russian>
+    <Russian>Вероятность того, что военно-морские юниты будут патрулировать рядом с морскими объектами. Нет = выкл., Низко = 20%, Средне = 33%, Высоко = 55%, Экстрим = 75%, Все = каждый морской объект получает патруль. Для гражд. объектов патруль может получить каждая гавань в TAOR независимо от типа объекта и фильтра размера; в модуле с польз. гражд. объектами патруль ходит в ближайшем к объекту море, если оно рядом.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CP_CUSTOM_GUARD_AMOUNT">
     <English>Garrisoned Infantry Groups Per Objective:</English>
-    <Chinese>駐防步兵組：</Chinese>
-    <Chinesesimp>驻防步兵组：</Chinesesimp>
-    <Spanish>Grupos de infantería de guarnición:</Spanish>
-    <French>Groupes d'infanterie en garnison:</French>
-    <Portuguese>Grupos de infantaria de guarnição:</Portuguese>
-    <Russian>Группы пехоты гарнизона:</Russian>
+    <Chinese>每個目標駐防步兵組數：</Chinese>
+    <Chinesesimp>每个目标的驻防步兵组:</Chinesesimp>
+    <Spanish>Grupos de infantería en guarnición por objetivo:</Spanish>
+    <French>Groupes d'infanterie en garnison par objectif:</French>
+    <Portuguese>Grupos de infantaria em guarnição por objetivo:</Portuguese>
+    <Russian>Групп гарнизонной пехоты на объект:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CP_CUSTOM_GUARD_AMOUNT_COMMENT">
     <English>Additional infantry groups spawned at each objective to garrison and patrol buildings. Levels resolve to roughly 1-2 (Low) up to 5-6 (High) groups per objective when enough infantry groups exist. These are not a Force Size cap and can multiply the final unit count across many objectives.</English>
-    <Chinese>分配到每個目標內駐防和巡邏建築物的步兵組數量。如果沒有生成步兵組，則沒有效果。</Chinese>
-    <Chinesesimp>分配到每个目标内驻防和巡逻建筑物的步兵组数量。如果没有生成步兵组，则没有效果。</Chinesesimp>
-    <Spanish>Número de grupos de infantería asignados a guarnecer y patrullar edificios dentro de cada objetivo. No tiene efecto si no se generan grupos de infantería.</Spanish>
-    <French>Nombre de groupes d'infanterie affectés à la garnison et à la patrouille des bâtiments à l'intérieur de chaque objectif. Sans effet si aucun groupe d'infanterie n'est généré.</French>
-    <Portuguese>Quantidade de grupos de infantaria designados a guarnição e patrulha de edifícios dentro de cada objetivo. Sem efeito se nenhum grupo de infantaria for gerado.</Portuguese>
-    <Russian>Количество групп пехоты, назначенных гарнизонировать и патрулировать здания внутри каждого объекта. Не действует, если группы пехоты не созданы.</Russian>
+    <Chinese>在每個目標額外生成、用於駐防和巡邏建築的步兵群組。在步兵群組足夠時，各等級約為每個目標 1-2 組（低）到 5-6 組（高）。這不受武力等級上限限制，目標很多時可能使最終單位數倍增。</Chinese>
+    <Chinesesimp>在每个目标额外生成的步兵小组，用于驻防和巡逻建筑。当步兵小组充足时，各档位大致对应每个目标 1-2 组（低）到 5-6 组（高）。它们不受武装力量大小上限限制，在目标众多时可能使最终单位数量成倍增加。</Chinesesimp>
+    <Spanish>Grupos de infantería adicionales que aparecen en cada objetivo para guarnecer y patrullar edificios. Los niveles equivalen aproximadamente a entre 1-2 (Baja) y 5-6 (Alta) grupos por objetivo cuando hay suficientes grupos de infantería. No están limitados por el Tamaño de fuerza y pueden multiplicar el total final de unidades cuando hay muchos objetivos.</Spanish>
+    <French>Groupes d'infanterie supplémentaires créés à chaque objectif pour tenir garnison et patrouiller dans les bâtiments. Les niveaux correspondent à environ 1-2 (Faible) jusqu'à 5-6 (Élevé) groupes par objectif quand il y a assez de groupes d'infanterie. Ce n'est pas un plafond de Taille de la force, et cela peut multiplier le total final d'unités sur de nombreux objectifs.</French>
+    <Portuguese>Grupos de infantaria extras gerados em cada objetivo para guarnecer e patrulhar edifícios. Os níveis equivalem a cerca de 1-2 (Baixo) até 5-6 (Alto) grupos por objetivo quando há grupos de infantaria suficientes. Não são um limite de Tamanho da força e podem multiplicar o total final de unidades em muitos objetivos.</Portuguese>
+    <Russian>Дополнительные группы пехоты, которые появляются на каждом объекте, занимают здания и патрулируют. Уровни дают примерно от 1-2 (Низкий) до 5-6 (Высокий) групп на объект, если пехотных групп хватает. Это не предел размера сил: при большом числе объектов итоговое число юнитов может вырасти в разы.</Russian>
 </Key>
 <Key ID="STR_ALIVE_CP_CUSTOM_GUARD_AMOUNT_NONE">
     <English>None</English>
@@ -917,14 +987,15 @@
     <Portuguese>Raio da infantaria de guarnição (m):</Portuguese>
     <Russian>Радиус пехоты гарнизона (м):</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CP_CUSTOM_GUARD_RADIUS_COMMENT">
     <English>Smallest radius in metres within which a garrison group searches for buildings to occupy. A garrison placed at an objective searches the whole objective when that is larger than this, so guards scattered across a big airfield still reach the buildings in the middle of it. Raise this to let a garrison reach buildings beyond its objective; lowering it no longer narrows a garrison below its own objective. It still sets how far guards wander when they have somewhere to patrol, and how far they look for ordinary houses once the good positions are taken.</English>
-    <Chinese>駐防組搜索可進入建築物以佔領的半徑（米）。對於大型分散目標應增大。</Chinese>
-    <Chinesesimp>驻防组搜索可进入建筑物以占领的半径（米）。对于大型分散目标应增大。</Chinesesimp>
-    <Spanish>Radio en metros dentro del cual los grupos de guarnición buscan edificios accesibles para ocupar. Aumenta el valor para objetivos grandes y dispersos.</Spanish>
-    <French>Rayon en mètres dans lequel les groupes de garnison cherchent des bâtiments accessibles à occuper. Augmentez pour les grands objectifs étendus.</French>
-    <Portuguese>Raio em metros dentro do qual os grupos de guarnição procuram edifícios acessíveis para ocupar. Aumente para objetivos grandes e dispersos.</Portuguese>
-    <Russian>Радиус в метрах, в пределах которого гарнизонные группы ищут здания для занятия. Увеличьте для больших разбросанных объектов.</Russian>
+    <Chinese>駐防群組搜尋可佔據建築的最小半徑（公尺）。當目標大於此值時，放在目標上的駐軍會搜尋整個目標，因此分散在大型機場各處的守衛仍能抵達中央的建築。提高此值可讓駐軍前往目標以外的建築；降低此值不再會讓駐軍範圍小於其目標。它仍決定守衛有地方巡邏時走多遠，以及好位置被佔滿後搜尋一般房屋的距離。</Chinese>
+    <Chinesesimp>驻防小组搜索可占据建筑的最小半径（米）。当目标范围大于此值时，部署在目标处的驻军会搜索整个目标，因此散布在大型机场各处的守卫仍能到达机场中部的建筑。提高此值可让驻军到达目标以外的建筑；降低此值不会再让驻军的搜索范围缩小到其自身目标以内。它仍决定守卫在有地方可巡逻时游走多远，以及好位置占满后向多远处寻找普通房屋。</Chinesesimp>
+    <Spanish>Radio mínimo en metros dentro del cual un grupo de guarnición busca edificios que ocupar. Una guarnición colocada en un objetivo registra todo el objetivo cuando este es más grande, así que los guardias repartidos por un gran aeródromo también llegan a los edificios del centro. Súbelo para que una guarnición alcance edificios fuera de su objetivo; bajarlo ya no la reduce por debajo de su propio objetivo. Sigue determinando hasta dónde se alejan los guardias cuando tienen algún sitio que patrullar, y hasta dónde buscan casas corrientes cuando las buenas posiciones ya están ocupadas.</Spanish>
+    <French>Rayon minimal, en mètres, dans lequel un groupe de garnison cherche des bâtiments à occuper. Une garnison placée sur un objectif fouille tout l'objectif quand celui-ci est plus grand que cette valeur: ainsi, les gardes dispersés sur un grand aérodrome atteignent quand même les bâtiments du centre. Augmentez-la pour permettre à une garnison d'atteindre des bâtiments au-delà de son objectif; la réduire ne restreint plus une garnison en deçà de son propre objectif. Elle fixe toujours jusqu'où les gardes s'éloignent quand ils ont où patrouiller, et jusqu'où ils cherchent des maisons ordinaires une fois les bonnes positions prises.</French>
+    <Portuguese>Menor raio, em metros, em que um grupo de guarnição procura edifícios para ocupar. Uma guarnição posicionada em um objetivo procura no objetivo inteiro quando ele é maior que isto, de modo que guardas espalhados por um aeródromo grande ainda alcançam os edifícios no meio dele. Aumente para a guarnição alcançar edifícios além do objetivo; diminuir não estreita mais uma guarnição abaixo do próprio objetivo. Ainda define até onde os guardas vagam quando têm onde patrulhar e até onde procuram casas comuns depois que as boas posições são ocupadas.</Portuguese>
+    <Russian>Наименьший радиус в метрах, в котором гарнизонная группа ищет здания, чтобы их занять. Гарнизон, размещённый на объекте, обыскивает весь объект, если тот больше этого радиуса, поэтому часовые, разбросанные по большому аэродрому, всё равно дойдут до зданий в его середине. Увеличьте значение, чтобы гарнизон мог занимать здания за пределами объекта; уменьшение больше не сужает гарнизон внутри его собственного объекта. Значение по-прежнему задаёт, как далеко часовые уходят, когда им есть где патрулировать, и как далеко они ищут обычные дома, когда хорошие позиции заняты.</Russian>
 </Key>
 <Key ID="STR_ALIVE_CP_CUSTOM_GUARD_PATROL_PERCENT">
     <English>Garrisoned Building Patrol (%):</English>
@@ -938,12 +1009,12 @@
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CP_CUSTOM_GUARD_PATROL_PERCENT_COMMENT">
     <English>Share of the men in each garrison group who patrol between nearby buildings instead of holding a position; reserve infantry that wakes during play and roadblock guards have at most one man patrolling. Higher values create more visible activity but increase CPU load. Also governs every garrison placed without a module of its own (the ones the commander orders during play, insurgent and airbase guards, task camp guards, Military Logistics and SPE placement garrisons), but only when the mission has no Military Placement (Mil. Obj.) or (Cust. Obj.) module: any of those takes over, even with its own setting left at the default. Where several civilian modules set different values the smallest applies to those, and None holds them all at their posts. Type a percentage, 0 to 100.</English>
-    <Chinese>每個駐防組中在附近建築物之間巡邏、而非堅守位置的人員比例；遊戲中被喚醒的預備步兵與路障守衛最多只有一人巡邏。較高的值會產生更多可見活動但會增加 CPU 負載。也控制所有沒有自身模組的駐防（指揮官在遊戲中下令的駐防、叛軍與空軍基地守衛、任務營地守衛、軍事後勤以及 SPE 部署的駐防），但僅在任務中沒有軍事部署（軍事目標）或（自訂目標）模組時才生效：只要有其中任何一個，即使其設定保持預設值也會取而代之。若多個民用模組設定不同的值，則對這些駐防採用最小值，而「無」會讓它們全部堅守崗位。</Chinese>
-    <Chinesesimp>每个驻防组中在附近建筑物之间巡逻、而非坚守位置的人员比例；游戏中被唤醒的预备步兵与路障守卫最多只有一人巡逻。较高的值会产生更多可见活动但会增加 CPU 负载。也控制所有没有自身模块的驻防（指挥官在游戏中下令的驻防、叛军与空军基地守卫、任务营地守卫、军事后勤以及 SPE 部署的驻防），但仅在任务中没有军事部署（军事目标）或（自定义目标）模块时才生效：只要有其中任何一个，即使其设置保持默认值也会取而代之。若多个民用模块设置了不同的值，则对这些驻防采用最小值，而「无」会让它们全部坚守岗位。</Chinesesimp>
-    <Spanish>Proporción de los hombres de cada grupo de guarnición que patrullan entre los edificios cercanos en lugar de mantener una posición; la infantería de reserva que despierta durante la partida y los guardias de los controles de carretera tienen como máximo un hombre patrullando. Valores mayores generan más actividad visible pero aumentan la carga de CPU. También rige cada guarnición colocada sin un módulo propio (las que el comandante ordena durante la partida, los guardias insurgentes y de base aérea, los guardias de campamentos de tareas, Logística Militar y las guarniciones de colocación SPE), pero solo cuando la misión no tiene ningún módulo de despliegue militar (obj. mil. u obj. personalizado): cualquiera de ellos toma el control, aunque su propio ajuste quede en el valor por defecto. Si varios módulos civiles fijan valores distintos, a esas guarniciones se les aplica el menor, y Ninguno las mantiene a todas en sus puestos.</Spanish>
-    <French>Part des hommes de chaque groupe de garnison qui patrouillent entre les bâtiments voisins au lieu de tenir une position; l'infanterie de réserve qui se réveille en cours de partie et les gardes des barrages routiers n'ont au plus qu'un homme en patrouille. Des valeurs plus élevées génèrent plus d'activité visible mais augmentent la charge CPU. Régit aussi chaque garnison placée sans module propre (celles que le commandant ordonne en cours de partie, les gardes insurgés et de base aérienne, les gardes des camps de tâches, la Logistique militaire et les garnisons du placement SPE), mais seulement quand la mission n'a aucun module de déploiement militaire (obj. mil. ou obj. personnalisé) : n'importe lequel prend le relais, même si son propre réglage est laissé par défaut. Si plusieurs modules civils fixent des valeurs différentes, la plus petite s'applique à ces garnisons, et Aucun les maintient toutes à leur poste.</French>
-    <Portuguese>Proporção dos homens de cada grupo de guarnição que patrulham entre os edifícios próximos em vez de manter uma posição; a infantaria de reserva que desperta durante o jogo e os guardas dos bloqueios de estrada têm no máximo um homem patrulhando. Valores mais altos geram mais atividade visível mas aumentam a carga de CPU. Também rege toda guarnição posicionada sem um módulo próprio (as que o comandante ordena durante o jogo, guardas insurgentes e de base aérea, guardas de acampamentos de tarefas, Logística Militar e guarnições do posicionamento SPE), mas só quando a missão não tem nenhum módulo de posicionamento militar (obj. mil. ou obj. personalizado): qualquer um deles assume, mesmo com a própria configuração no padrão. Se vários módulos civis definirem valores diferentes, o menor vale para essas guarnições, e Nenhum mantém todas em seus postos.</Portuguese>
-    <Russian>Доля бойцов в каждой гарнизонной группе, которые патрулируют между ближайшими зданиями, а не удерживают позицию; у резервной пехоты, пробуждающейся во время игры, и у охраны блокпостов патрулирует не больше одного бойца. Более высокие значения создают больше видимой активности, но увеличивают нагрузку на CPU. Также действует на все гарнизоны, размещённые без собственного модуля (приказанные командиром во время игры, охрану повстанцев и авиабаз, охрану лагерей заданий, военную логистику и гарнизоны размещения SPE), но только если в миссии нет модуля военного размещения (воен. объекты или польз. объекты): любой такой модуль берёт управление на себя, даже если его собственная настройка оставлена по умолчанию. Если несколько гражданских модулей задают разные значения, для этих гарнизонов действует наименьшее, а "Нет" держит их всех на постах.</Russian>
+    <Chinese>每個駐防群組中在附近建築之間巡邏而非固守位置的人員比例；遊戲中途甦醒的預備步兵和路障守衛最多只有一人巡邏。數值越高，可見的活動越多，但 CPU 負擔也越大。此設定也管理所有沒有自身模組的駐軍（指揮官在遊戲中下令部署的、叛軍與空軍基地守衛、任務營地守衛、軍事後勤和 SPE 放置的駐軍），但僅限任務中沒有軍事部署（軍事目標）或（自訂目標）模組時：只要有其中任何一個，即使它保留預設值也會接手。多個平民模組設定不同數值時，對上述駐軍套用最小值，而「無」會讓他們全部固守崗位。請輸入百分比，0 到 100。</Chinese>
+    <Chinesesimp>每个驻防小组中在附近建筑间巡逻、而不固守位置的人员比例；游戏中被唤醒的后备步兵和路障守卫最多只有一人巡逻。数值越高，活动越明显，但会增加 CPU 负载。它同时管辖所有没有自己模块的驻军（指挥官在游戏中下令的驻军、叛军和空军基地守卫、任务营地守卫、军事后勤和 SPE 放置驻军），但仅当任务中没有军事部署（军事目标）或（自定义目标）模块时才如此：只要有其中任一模块，就由它接管，即使其设置保持默认。当多个平民模块设置了不同的值时，对上述驻军取最小值；“无”则让他们全部留守岗位。输入百分比，0 到 100。</Chinesesimp>
+    <Spanish>Proporción de hombres de cada grupo de guarnición que patrullan entre edificios cercanos en lugar de mantener una posición; la infantería de reserva que despierta durante la partida y los guardias de controles de carretera tienen como mucho un hombre patrullando. Los valores altos dan más actividad visible pero aumentan la carga de la CPU. También rige todas las guarniciones colocadas sin un módulo propio (las que el comandante ordena durante la partida, los guardias insurgentes y de bases aéreas, los guardias de campamentos de tareas y las guarniciones de Logística militar y de colocación SPE), pero solo cuando la misión no tiene ningún módulo Despliegue militar (obj. mil.) ni Colocación militar (objetivo personalizado): cualquiera de ellos toma el control, aunque su ajuste siga en el valor por defecto. Si varios módulos civiles fijan valores distintos, a esas guarniciones se les aplica el más bajo, y Ninguno las mantiene a todas en sus puestos. Escribe un porcentaje, de 0 a 100.</Spanish>
+    <French>Part des hommes de chaque groupe de garnison qui patrouillent entre les bâtiments proches au lieu de tenir une position; l'infanterie de réserve activée en cours de jeu et les gardes de barrages n'ont au plus qu'un homme en patrouille. Des valeurs élevées donnent plus d'activité visible mais augmentent la charge CPU. Régit aussi toute garnison placée sans module propre (celles ordonnées par le commandant en cours de jeu, les gardes d'insurgés et de bases aériennes, les gardes de camps de tâches, les garnisons de la Logistique militaire et des placements SPE), mais seulement si la mission n'a aucun module Déploiement militaire (obj. mil.) ou (obj. perso.): l'un de ceux-ci prend le dessus, même avec son réglage laissé par défaut. Quand plusieurs modules civils fixent des valeurs différentes, la plus petite s'applique à ces garnisons, et Aucun les maintient toutes à leur poste. Saisissez un pourcentage, de 0 à 100.</French>
+    <Portuguese>Parcela dos homens de cada grupo de guarnição que patrulha entre edifícios próximos em vez de manter posição; a infantaria de reserva que desperta durante o jogo e os guardas de bloqueios têm no máximo um homem patrulhando. Valores maiores criam mais atividade visível, mas aumentam o uso de CPU. Também vale para toda guarnição posicionada sem módulo próprio (as que o comandante ordena durante o jogo, guardas insurgentes e de base aérea, guardas de acampamentos de tarefa, guarnições de Logística militar e do posicionamento SPE), mas só quando a missão não tem módulo de Posicionamento militar (obj. mil.) ou (obj. pers.): qualquer um deles assume, mesmo com a própria configuração no padrão. Quando vários módulos civis definem valores diferentes, o menor vale para essas, e Nenhum mantém todos em seus postos. Digite uma porcentagem, de 0 a 100.</Portuguese>
+    <Russian>Доля бойцов в каждой гарнизонной группе, которые патрулируют между соседними зданиями, а не стоят на позиции; в резервной пехоте, оживающей по ходу игры, и в охране блокпостов патрулирует не больше одного человека. Чем выше значение, тем заметнее активность, но тем больше нагрузка на процессор. Действует и на все гарнизоны, размещённые без своего модуля (те, что командир отдаёт приказом во время игры, охрану повстанцев и авиабаз, охрану лагерей задач, гарнизоны Военной логистики и расстановки SPE), но только если в миссии нет модуля «Военное размещение (воен. объекты)» или «(польз. объекты)»: любой из них берёт это на себя, даже с настройкой по умолчанию. Если несколько гражданских модулей задают разные значения, к этим гарнизонам применяется наименьшее, а «Нет» оставляет всех на постах. Введите процент от 0 до 100.</Russian>
 </Key>
 <Key ID="STR_ALIVE_CP_GARRISON_PATROL_BEHAVIOUR">
     <English>Garrison Patrol Behaviour:</English>
@@ -961,7 +1032,7 @@
     <Chinese>駐防小組在未發現敵人時於建築物之間巡邏的戰鬥行為。預設為安全（步行）。發現敵人時小組仍會自動反應。</Chinese>
     <Spanish>Comportamiento de combate de los grupos de guarnición que patrullan entre edificios cuando no hay enemigos a la vista. Por defecto es Seguro (caminando). Los grupos siguen reaccionando automáticamente al detectar a un enemigo.</Spanish>
     <French>Comportement de combat des groupes de garnison patrouillant entre les bâtiments lorsqu'aucun ennemi n'est en vue. Par défaut: Tranquille (marche). Les groupes réagissent toujours automatiquement lorsqu'ils repèrent un ennemi.</French>
-    <Portuguese>Comportamento de combate dos grupos de guarnição que patrulham entre edifícios quando não há inimigos à vista. Predefinição: Seguro (a andar). Os grupos continuam a reagir automaticamente ao avistar um inimigo.</Portuguese>
+    <Portuguese>Comportamento de combate dos grupos de guarnição que patrulham entre edifícios quando não há inimigos à vista. Padrão: Seguro (andando). Os grupos continuam a reagir automaticamente ao avistar um inimigo.</Portuguese>
     <Russian>Боевое поведение гарнизонных групп, патрулирующих между зданиями, когда враг не виден. По умолчанию — «Безопасно» (шагом). Группы всё равно реагируют автоматически, заметив противника.</Russian>
 </Key>
 <Key ID="STR_ALIVE_CP_GARRISON_PATROL_SPEED">
@@ -980,32 +1051,88 @@
     <Chinese>駐防小組在未發現敵人時於建築物之間巡邏的移動速度。預設為受限（步行）。</Chinese>
     <Spanish>Velocidad de movimiento de los grupos de guarnición que patrullan entre edificios cuando no hay enemigos a la vista. Por defecto es Limitada (caminando).</Spanish>
     <French>Vitesse de déplacement des groupes de garnison patrouillant entre les bâtiments lorsqu'aucun ennemi n'est en vue. Par défaut: Limitée (marche).</French>
-    <Portuguese>Velocidade de movimento dos grupos de guarnição que patrulham entre edifícios quando não há inimigos à vista. Predefinição: Limitada (a andar).</Portuguese>
+    <Portuguese>Velocidade de movimento dos grupos de guarnição que patrulham entre edifícios quando não há inimigos à vista. Padrão: Limitada (andando).</Portuguese>
     <Russian>Скорость передвижения гарнизонных групп, патрулирующих между зданиями, когда враг не виден. По умолчанию — «Ограниченная» (шагом).</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CP_PREFERRED_GARRISON_POSITIONS">
     <English>Preferred Garrison Buildings:</English>
+    <Chinesesimp>优先驻防建筑:</Chinesesimp>
+    <Chinese>優先駐防建築：</Chinese>
+    <Spanish>Edificios preferidos para guarnición:</Spanish>
+    <French>Bâtiments de garnison préférés:</French>
+    <Portuguese>Edifícios preferidos p/ guarnição:</Portuguese>
+    <Russian>Предпочтительные здания гарнизона:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CP_PREFERRED_GARRISON_POSITIONS_COMMENT">
     <English>Buildings and positions to garrison first. One entry per building class, on its own line or separated by semicolons: Classname=position indices, in the order you want them filled. Example: Land_vn_hut_01=1,2,3;Land_vn_bunker_01=0,4 Buildings listed here fill before any others, and a class listed here uses your indices instead of the built-in list. Classnames match in any capitalisation but must be exact: a subclass of a listed class does not match. Indices are the building's buildingPos numbers. Rather than typing this out, preview the mission and run ["start"] call ALIVE_fnc_classPicker in the debug console: buildings around you are labelled with their class, Home collects the one you are looking at, End collects the numbered position you are looking at, and ["copy", "classIndexPairs"] call ALIVE_fnc_classPicker puts the finished line on the clipboard to paste here. Applies to this module's objective garrisons and reserve reinforcements. Garrisons the commander orders during play, and the guards at captured airbases, have no module to read this from, so they borrow the positions from every placement module's list. They only borrow which positions to stand in: a class listed here never pulls them away from the objective they were sent to hold. Roadblock and task camp guards are left out entirely, because they have a structure of their own to man. Leaving this empty keeps the built-in list for this module's own garrisons.</English>
+    <Chinesesimp>优先驻防的建筑和位置。每个建筑类别一条，单独成行或用分号分隔：类名=位置索引，按你希望填充的顺序排列。示例：Land_vn_hut_01=1,2,3;Land_vn_bunker_01=0,4 这里列出的建筑会先于其他建筑填满，列出的类别使用你的索引而非内置列表。类名匹配不区分大小写，但必须完全一致：所列类别的子类不会匹配。索引是建筑的 buildingPos 编号。与其手动输入，不如预览任务，在调试控制台运行 ["start"] call ALIVE_fnc_classPicker：周围的建筑会标出类名，按 Home 收集你正在看的建筑，按 End 收集你正在看的编号位置，再运行 ["copy", "classIndexPairs"] call ALIVE_fnc_classPicker 即可将完成的那一行复制到剪贴板，粘贴到这里。适用于本模块的目标驻军和后备增援。指挥官在游戏中下令的驻军以及被占领空军基地的守卫没有可读取此项的模块，因此会借用所有放置模块列表中的位置。它们只借用站位：这里列出的类别绝不会把它们从受命防守的目标处引开。路障和任务营地守卫完全不受此项影响，因为他们有自己的建筑需要驻守。留空则本模块自身的驻军沿用内置列表。</Chinesesimp>
+    <Chinese>要優先駐防的建築與位置。每個建築類別一筆，各自一行或以分號分隔：Classname=位置索引，依你想填入的順序排列。範例：Land_vn_hut_01=1,2,3;Land_vn_bunker_01=0,4 此處列出的建築會比其他建築先填入，列出的類別會使用你的索引而非內建清單。類別名稱比對不分大小寫，但必須完全一致：所列類別的子類別不算符合。索引是建築的 buildingPos 編號。與其手動輸入，可以預覽任務後在除錯主控台執行 ["start"] call ALIVE_fnc_classPicker：周圍建築會標示類別，Home 收集你正在看的建築，End 收集你正在看的編號位置，再用 ["copy", "classIndexPairs"] call ALIVE_fnc_classPicker 把完成的內容複製到剪貼簿，貼到這裡。套用於本模組的目標駐軍與預備增援。指揮官在遊戲中下令部署的駐軍，以及佔領空軍基地的守衛，沒有模組可讀取此設定，因此會借用所有放置模組清單中的位置。它們只借用要站的位置：此處列出的類別不會把它們從奉命固守的目標拉走。路障和任務營地守衛完全不受影響，因為它們有自己要駐守的工事。留空則本模組的駐軍沿用內建清單。</Chinese>
+    <Spanish>Edificios y posiciones que se guarnecen primero. Una entrada por clase de edificio, cada una en su línea o separadas por punto y coma: Classname=índices de posición, en el orden en que quieres que se ocupen. Ejemplo: Land_vn_hut_01=1,2,3;Land_vn_bunker_01=0,4 Los edificios de esta lista se ocupan antes que los demás, y una clase de la lista usa tus índices en lugar de la lista incluida. Los nombres de clase coinciden con cualquier combinación de mayúsculas, pero deben ser exactos: una subclase de una clase de la lista no coincide. Los índices son los números de buildingPos del edificio. En vez de escribirlo a mano, previsualiza la misión y ejecuta ["start"] call ALIVE_fnc_classPicker en la consola de depuración: los edificios de tu alrededor se etiquetan con su clase, Home recoge el que estás mirando, End recoge la posición numerada que estás mirando, y ["copy", "classIndexPairs"] call ALIVE_fnc_classPicker copia la línea terminada al portapapeles para pegarla aquí. Se aplica a las guarniciones de objetivos y a los refuerzos de reserva de este módulo. Las guarniciones que el comandante ordena durante la partida, y los guardias de las bases aéreas capturadas, no tienen un módulo del que leer esto, así que toman las posiciones de las listas de todos los módulos de colocación. Solo toman en qué posiciones situarse: una clase de la lista nunca los aleja del objetivo que se les ha ordenado defender. Los guardias de controles de carretera y de campamentos de tareas quedan totalmente fuera, porque tienen su propia estructura que ocupar. Si lo dejas vacío, las guarniciones de este módulo usan la lista incluida.</Spanish>
+    <French>Bâtiments et positions à garnir en priorité. Une entrée par classe de bâtiment, sur sa propre ligne ou séparées par des points-virgules: Classname=indices de positions, dans l'ordre où vous voulez les remplir. Exemple: Land_vn_hut_01=1,2,3;Land_vn_bunker_01=0,4 Les bâtiments listés ici se remplissent avant tous les autres, et une classe listée ici utilise vos indices au lieu de la liste intégrée. Les noms de classes ne tiennent pas compte des majuscules mais doivent être exacts: une sous-classe d'une classe listée ne correspond pas. Les indices sont les numéros buildingPos du bâtiment. Plutôt que de taper tout cela, lancez l'aperçu de la mission et exécutez ["start"] call ALIVE_fnc_classPicker dans la console de débogage: les bâtiments autour de vous sont étiquetés avec leur classe, Home relève celui que vous regardez, End relève la position numérotée que vous regardez, et ["copy", "classIndexPairs"] call ALIVE_fnc_classPicker place la ligne terminée dans le presse-papiers pour la coller ici. S'applique aux garnisons d'objectifs et aux renforts de réserve de ce module. Les garnisons que le commandant ordonne en cours de jeu, et les gardes des bases aériennes capturées, n'ont aucun module d'où lire cela: elles empruntent donc les positions aux listes de tous les modules de placement. Elles empruntent seulement les positions à occuper: une classe listée ici ne les détourne jamais de l'objectif qu'on les a envoyées tenir. Les gardes de barrages et de camps de tâches sont entièrement exclus, car ils ont leur propre structure à tenir. Laisser vide conserve la liste intégrée pour les garnisons de ce module.</French>
+    <Portuguese>Edifícios e posições a guarnecer primeiro. Uma entrada por classe de edifício, em linha própria ou separadas por ponto e vírgula: Classname=índices de posição, na ordem em que devem ser preenchidos. Exemplo: Land_vn_hut_01=1,2,3;Land_vn_bunker_01=0,4 Os edifícios listados aqui são preenchidos antes dos demais, e uma classe listada usa os seus índices em vez da lista integrada. Os nomes de classe aceitam maiúsculas ou minúsculas, mas precisam ser exatos: uma subclasse de uma classe listada não conta. Os índices são os números de buildingPos do edifício. Em vez de digitar tudo, faça o preview da missão e execute ["start"] call ALIVE_fnc_classPicker no console de depuração: os edifícios ao redor ganham um rótulo com a classe, Home coleta o que você está olhando, End coleta a posição numerada que você está olhando, e ["copy", "classIndexPairs"] call ALIVE_fnc_classPicker coloca a linha pronta na área de transferência para colar aqui. Vale para as guarnições de objetivo e os reforços de reserva deste módulo. As guarnições que o comandante ordena durante o jogo, e os guardas de bases aéreas capturadas, não têm um módulo de onde ler isso, então pegam as posições das listas de todos os módulos de posicionamento. Eles só pegam em quais posições ficar: uma classe listada aqui nunca os afasta do objetivo que foram enviados para manter. Guardas de bloqueios e de acampamentos de tarefa ficam totalmente de fora, porque têm uma estrutura própria para ocupar. Deixar isto vazio mantém a lista integrada para as guarnições deste módulo.</Portuguese>
+    <Russian>Здания и позиции, которые гарнизон занимает в первую очередь. По одной записи на класс здания, с новой строки или через точку с запятой: Classname=индексы позиций в порядке их заполнения. Пример: Land_vn_hut_01=1,2,3;Land_vn_bunker_01=0,4 Перечисленные здания заполняются раньше всех остальных, и для перечисленного класса берутся ваши индексы вместо встроенного списка. Названия классов совпадают при любом регистре букв, но должны быть точными: подкласс перечисленного класса не подходит. Индексы это номера buildingPos здания. Чтобы не набирать всё вручную, запустите предпросмотр миссии и выполните в консоли отладки ["start"] call ALIVE_fnc_classPicker: здания вокруг вас будут подписаны своими классами, Home добавляет то здание, на которое вы смотрите, End добавляет пронумерованную позицию, на которую вы смотрите, а ["copy", "classIndexPairs"] call ALIVE_fnc_classPicker копирует готовую строку в буфер обмена, чтобы вставить сюда. Действует на гарнизоны объектов и резервные подкрепления этого модуля. У гарнизонов, которые командир отдаёт приказом во время игры, и у охраны захваченных авиабаз нет модуля, откуда это взять, поэтому они берут позиции из списков всех модулей расстановки. Берутся только позиции, где встать: перечисленный класс никогда не уводит их от объекта, который им поручено держать. Охрана блокпостов и лагерей задач не учитывается вовсе, потому что ей нужно занимать собственную постройку. Если оставить пустым, для гарнизонов этого модуля действует встроенный список.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CP_GARRISON_BUILDING_BLACKLIST">
     <English>Garrison Building Blacklist:</English>
+    <Chinesesimp>驻防建筑黑名单:</Chinesesimp>
+    <Chinese>駐防建築黑名單：</Chinese>
+    <Spanish>Lista negra de edificios de guarnición:</Spanish>
+    <French>Liste noire des bâtiments de garnison:</French>
+    <Portuguese>Edifícios vetados p/ guarnição:</Portuguese>
+    <Russian>Чёрный список зданий гарнизона:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CP_GARRISON_BUILDING_BLACKLIST_COMMENT">
     <English>Buildings no garrison may ever use. One class name per line, or separated by semicolons or commas: Land_vn_latrine_01;Land_vn_shed_01 A class listed here is skipped when a garrison picks buildings, and is also left out when an objective is measured to decide how big a garrison it can hold, so a camp is no longer sized to fill buildings its guards will refuse. It covers garrisons only: units that occupy houses by other means, such as the CQB module, are not affected by it. Class names match in any capitalisation but must be exact: a subclass of a listed class is not excluded. The blacklist wins over Preferred Garrison Buildings, so a class named in both is skipped. Lists from every placement module apply to the whole mission, as does an ALIVE_Building_Blacklist array set from the mission's init.sqf, which is how this was done before there was a setting. Rather than typing class names out, place a Class Picker module, preview the mission, look at a building you want excluded and press Delete, then choose Garrison building blacklist from the ALiVE menu. On returning to the editor the classes are written into this field for you. Delete is used rather than Home because a building with nowhere to stand inside it can still gather men around it, and those are exactly the ones worth excluding.</English>
+    <Chinesesimp>任何驻军都不得使用的建筑。每行一个类名，或用分号或逗号分隔：Land_vn_latrine_01;Land_vn_shed_01 这里列出的类别在驻军挑选建筑时会被跳过，在测算目标能容纳多大规模的驻军时也不计入，因此营地规模不再按守卫会拒绝进入的建筑来计算。它只管驻军：通过其他方式占据房屋的单位（如 CQB 模块）不受影响。类名匹配不区分大小写，但必须完全一致：所列类别的子类不会被排除。黑名单优先于“优先驻防建筑”，因此两处都列出的类别会被跳过。所有放置模块的列表对整个任务生效，从任务 init.sqf 设置的 ALIVE_Building_Blacklist 数组也同样生效，在有此设置项之前就是这么做的。与其手动输入类名，不如放置一个类别选择器模块，预览任务，看着想排除的建筑按 Delete，然后从 ALiVE 菜单中选择“驻防建筑黑名单”。返回编辑器时，这些类名会自动写入此栏。之所以用 Delete 而不是 Home，是因为内部没有站位的建筑仍可能让人聚集在它周围，而这些正是值得排除的建筑。</Chinesesimp>
+    <Chinese>任何駐軍都不得使用的建築。每行一個類別名稱，或以分號或逗號分隔：Land_vn_latrine_01;Land_vn_shed_01 駐軍挑選建築時會略過此處列出的類別，衡量目標可容納多大駐軍時也會排除，因此營地不會再按守衛根本不會進去的建築來決定規模。僅適用於駐軍：以其他方式佔用房屋的單位（例如 CQB 模組）不受影響。類別名稱比對不分大小寫，但必須完全一致：所列類別的子類別不會被排除。黑名單優先於優先駐防建築，因此兩邊都列出的類別會被略過。所有放置模組的清單套用於整個任務，任務的 init.sqf 設定的 ALIVE_Building_Blacklist 陣列也一樣，這是沒有此設定之前的做法。與其手動輸入類別名稱，可以放置類別選擇器模組，預覽任務，看著要排除的建築按下 Delete，然後在 ALiVE 選單中選擇「駐防建築黑名單」。返回編輯器時，類別會自動寫入此欄位。使用 Delete 而非 Home，是因為內部沒有站立位置的建築仍可能讓人員聚集在周圍，而這正是值得排除的建築。</Chinese>
+    <Spanish>Edificios que ninguna guarnición puede usar nunca. Un nombre de clase por línea, o separados por punto y coma o comas: Land_vn_latrine_01;Land_vn_shed_01 Una clase de esta lista se omite cuando una guarnición elige edificios, y tampoco cuenta al medir un objetivo para decidir el tamaño de guarnición que admite, así que un campamento ya no se dimensiona para llenar edificios que sus guardias rechazarán. Solo afecta a las guarniciones: las unidades que ocupan casas por otros medios, como el módulo CQB, no se ven afectadas. Los nombres de clase coinciden con cualquier combinación de mayúsculas, pero deben ser exactos: una subclase de una clase de la lista no queda excluida. La lista negra tiene prioridad sobre Edificios preferidos para guarnición, así que una clase incluida en ambas se omite. Las listas de todos los módulos de colocación se aplican a toda la misión, igual que un array ALIVE_Building_Blacklist definido en el init.sqf de la misión, que es como se hacía antes de existir este ajuste. En lugar de escribir los nombres de clase, coloca un módulo Selector de clases, previsualiza la misión, mira un edificio que quieras excluir y pulsa Delete; después elige Lista negra de edificios de guarnición en el menú de ALiVE. Al volver al editor, las clases se escriben en este campo automáticamente. Se usa Delete en vez de Home porque un edificio sin sitio donde estar de pie dentro puede seguir reuniendo hombres a su alrededor, y esos son justo los que conviene excluir.</Spanish>
+    <French>Bâtiments qu'aucune garnison ne doit jamais utiliser. Un nom de classe par ligne, ou séparés par des points-virgules ou des virgules: Land_vn_latrine_01;Land_vn_shed_01 Une classe listée ici est ignorée quand une garnison choisit ses bâtiments, et elle est aussi écartée quand on évalue un objectif pour décider de la taille de garnison qu'il peut accueillir, de sorte qu'un camp n'est plus dimensionné pour remplir des bâtiments que ses gardes refuseront. Elle ne concerne que les garnisons: les unités qui occupent des maisons par d'autres moyens, comme le module CQB, ne sont pas affectées. Les noms de classes ne tiennent pas compte des majuscules mais doivent être exacts: une sous-classe d'une classe listée n'est pas exclue. La liste noire l'emporte sur Bâtiments de garnison préférés: une classe citée dans les deux est ignorée. Les listes de tous les modules de placement s'appliquent à toute la mission, tout comme un tableau ALIVE_Building_Blacklist défini dans le init.sqf de la mission, comme on le faisait avant que ce réglage existe. Plutôt que de taper les noms de classes, placez un module Sélecteur de classes, lancez l'aperçu de la mission, regardez un bâtiment à exclure et appuyez sur Delete, puis choisissez Liste noire des bâtiments de garnison dans le menu ALiVE. Au retour dans l'éditeur, les classes sont inscrites dans ce champ pour vous. Delete est utilisé plutôt que Home car un bâtiment sans endroit où se tenir à l'intérieur peut quand même rassembler des hommes autour de lui, et ce sont justement ceux qu'il vaut la peine d'exclure.</French>
+    <Portuguese>Edifícios que nenhuma guarnição pode usar. Um nome de classe por linha, ou separados por ponto e vírgula ou vírgulas: Land_vn_latrine_01;Land_vn_shed_01 Uma classe listada aqui é pulada quando a guarnição escolhe edifícios e também fica de fora quando um objetivo é medido para decidir o tamanho da guarnição que comporta, de modo que um acampamento não é mais dimensionado para encher edifícios que os guardas vão recusar. Vale só para guarnições: unidades que ocupam casas por outros meios, como o módulo CQB, não são afetadas. Os nomes de classe aceitam maiúsculas ou minúsculas, mas precisam ser exatos: uma subclasse de uma classe listada não é excluída. A lista de veto prevalece sobre os Edifícios preferidos p/ guarnição, então uma classe nas duas é pulada. As listas de todos os módulos de posicionamento valem para a missão inteira, assim como um array ALIVE_Building_Blacklist definido no init.sqf da missão, que é como isso era feito antes de existir a configuração. Em vez de digitar nomes de classe, coloque um módulo Seletor de classes, faça o preview da missão, olhe para um edifício que quer excluir e pressione Delete, depois escolha Edifícios vetados p/ guarnição no menu do ALiVE. Ao voltar para o editor, as classes são gravadas neste campo para você. Usa-se Delete em vez de Home porque um edifício sem lugar para ficar dentro ainda pode juntar homens ao redor, e são justamente esses que vale excluir.</Portuguese>
+    <Russian>Здания, которые не может занимать ни один гарнизон. По одному названию класса в строке или через точку с запятой или запятую: Land_vn_latrine_01;Land_vn_shed_01 Перечисленный здесь класс пропускается, когда гарнизон выбирает здания, и не учитывается при измерении объекта, чтобы решить, какой гарнизон он вместит, поэтому лагерь больше не рассчитывается на заполнение зданий, от которых часовые откажутся. Касается только гарнизонов: на юниты, занимающие дома другими способами, например модулем CQB, это не влияет. Названия классов совпадают при любом регистре букв, но должны быть точными: подкласс перечисленного класса не исключается. Чёрный список важнее предпочтительных зданий гарнизона, поэтому класс, указанный в обоих, пропускается. Списки всех модулей расстановки действуют на всю миссию, как и массив ALIVE_Building_Blacklist, заданный в init.sqf миссии (так делали до появления этой настройки). Чтобы не набирать названия классов, поставьте модуль «Выбор классов», запустите предпросмотр миссии, посмотрите на здание, которое хотите исключить, и нажмите Delete, затем выберите в меню ALiVE «Чёрный список зданий гарнизона». При возврате в редактор классы будут вписаны в это поле за вас. Используется Delete, а не Home, потому что здание, внутри которого негде стоять, всё равно может собирать вокруг себя людей, и именно такие здания стоит исключать.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CP_GARRISON_AREA_BLACKLIST">
     <English>Garrison Area Blacklist:</English>
+    <Chinesesimp>驻防区域黑名单:</Chinesesimp>
+    <Chinese>駐防區域黑名單：</Chinese>
+    <Spanish>Lista negra de zonas de guarnición:</Spanish>
+    <French>Liste noire des zones de garnison:</French>
+    <Portuguese>Áreas vetadas p/ guarnição:</Portuguese>
+    <Russian>Чёрный список зон гарнизона:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CP_GARRISON_AREA_BLACKLIST_COMMENT">
     <English>Areas no garrison may put anyone in. The names of area markers (rectangles or ellipses) placed in the editor, separated by commas: no_garrison_1, no_garrison_2 A building whose centre is inside one of the areas is never garrisoned or patrolled, a static weapon inside one is never manned, and a position inside one is skipped, so a building on the edge keeps the places outside it. Use it for the spots the Garrison Building Blacklist can't reach without banning a class across the whole map, such as the ground under stilt huts or a compound where modded buildings trap men. The areas also come off when an objective is measured to decide how big a garrison it can hold. It covers garrisons only: units that occupy houses by other means, such as the CQB module, are not affected. Names match in any capitalisation, and a name with no marker behind it is reported in the log. Lists from every placement module apply to the whole mission. Set a marker's alpha to 0 to hide it.</English>
+    <Chinesesimp>任何驻军都不得安置人员的区域。填写在编辑器中放置的区域标记（矩形或椭圆）名称，用逗号分隔：no_garrison_1, no_garrison_2 中心位于区域内的建筑永远不会被驻防或巡逻，区域内的静态武器永远不会有人操作，区域内的站位会被跳过，因此位于边缘的建筑仍保留区域外的站位。适用于“驻防建筑黑名单”无法在不全图禁用某类别的情况下处理的地点，例如高脚屋下方的地面，或模组建筑会困住人员的院落。在测算目标能容纳多大规模的驻军时，这些区域也会扣除。它只管驻军：通过其他方式占据房屋的单位（如 CQB 模块）不受影响。名称匹配不区分大小写，没有对应标记的名称会记录在日志中。所有放置模块的列表对整个任务生效。将标记的透明度设为 0 即可隐藏它。</Chinesesimp>
+    <Chinese>任何駐軍都不得安排人員的區域。在編輯器中放置的區域標記（矩形或橢圓）名稱，以逗號分隔：no_garrison_1, no_garrison_2 中心位於這些區域內的建築絕不會被駐防或巡邏，區域內的固定武器不會有人操作，區域內的位置會被略過，因此位於邊緣的建築仍保留區域外的位置。適合用在駐防建築黑名單無法處理、又不想在整張地圖封鎖某個類別的地點，例如高腳屋下方的地面，或模組建築會把人卡住的院落。衡量目標可容納多大駐軍時也會扣除這些區域。僅適用於駐軍：以其他方式佔用房屋的單位（例如 CQB 模組）不受影響。名稱比對不分大小寫，沒有對應標記的名稱會記錄在日誌中。所有放置模組的清單套用於整個任務。將標記的透明度設為 0 即可隱藏。</Chinese>
+    <Spanish>Zonas en las que ninguna guarnición puede poner a nadie. Los nombres de marcadores de área (rectángulos o elipses) colocados en el editor, separados por comas: no_garrison_1, no_garrison_2 Un edificio cuyo centro esté dentro de una de las zonas nunca se guarnece ni se patrulla, un arma estática dentro de una nunca se ocupa y una posición dentro de una se omite, así que un edificio en el borde conserva las posiciones que quedan fuera. Úsalo para los sitios que la Lista negra de edificios de guarnición no puede abarcar sin prohibir una clase en todo el mapa, como el suelo bajo las cabañas sobre pilotes o un recinto donde edificios de mods atrapan a los hombres. Las zonas también se descuentan al medir un objetivo para decidir el tamaño de guarnición que admite. Solo afecta a las guarniciones: las unidades que ocupan casas por otros medios, como el módulo CQB, no se ven afectadas. Los nombres coinciden con cualquier combinación de mayúsculas, y un nombre sin marcador detrás se anota en el registro. Las listas de todos los módulos de colocación se aplican a toda la misión. Pon el alfa de un marcador en 0 para ocultarlo.</Spanish>
+    <French>Zones où aucune garnison ne peut placer qui que ce soit. Les noms de marqueurs de zone (rectangles ou ellipses) placés dans l'éditeur, séparés par des virgules: no_garrison_1, no_garrison_2 Un bâtiment dont le centre se trouve dans l'une de ces zones n'est jamais garni ni patrouillé, une arme statique qui s'y trouve n'est jamais servie, et une position qui s'y trouve est ignorée: un bâtiment à la limite garde donc ses places situées à l'extérieur. Utilisez-les pour les endroits que la Liste noire des bâtiments de garnison ne peut pas couvrir sans interdire une classe sur toute la carte, comme le sol sous des huttes sur pilotis ou un complexe où des bâtiments moddés piègent les hommes. Ces zones sont aussi retirées quand on évalue un objectif pour décider de la taille de garnison qu'il peut accueillir. Cela ne concerne que les garnisons: les unités qui occupent des maisons par d'autres moyens, comme le module CQB, ne sont pas affectées. Les noms ne tiennent pas compte des majuscules, et un nom sans marqueur correspondant est signalé dans le journal. Les listes de tous les modules de placement s'appliquent à toute la mission. Mettez l'alpha d'un marqueur à 0 pour le masquer.</French>
+    <Portuguese>Áreas onde nenhuma guarnição pode colocar ninguém. Os nomes de marcadores de área (retângulos ou elipses) colocados no editor, separados por vírgulas: no_garrison_1, no_garrison_2 Um edifício com o centro dentro de uma das áreas nunca é guarnecido nem patrulhado, uma arma estática dentro de uma nunca é operada, e uma posição dentro de uma é pulada, de modo que um edifício na borda mantém os lugares fora dela. Use para os pontos que os Edifícios vetados p/ guarnição não alcançam sem banir uma classe no mapa inteiro, como o chão sob cabanas de palafita ou um complexo onde edifícios de mods prendem homens. As áreas também são descontadas quando um objetivo é medido para decidir o tamanho da guarnição que comporta. Vale só para guarnições: unidades que ocupam casas por outros meios, como o módulo CQB, não são afetadas. Os nomes aceitam maiúsculas ou minúsculas, e um nome sem marcador correspondente é informado no log. As listas de todos os módulos de posicionamento valem para a missão inteira. Defina o alfa de um marcador como 0 para escondê-lo.</Portuguese>
+    <Russian>Зоны, куда ни один гарнизон никого не ставит. Имена маркеров областей (прямоугольников или эллипсов), поставленных в редакторе, через запятую: no_garrison_1, no_garrison_2 Здание, центр которого внутри такой зоны, не занимается гарнизоном и не патрулируется, стационарное оружие внутри неё не занимают, а позиция внутри неё пропускается, поэтому у здания на краю остаются места снаружи зоны. Используйте это там, где «Чёрный список зданий гарнизона» не поможет без запрета класса по всей карте: например, для земли под домами на сваях или для двора, где модовые здания запирают людей. Эти зоны также вычитаются при измерении объекта, чтобы решить, какой гарнизон он вместит. Касается только гарнизонов: на юниты, занимающие дома другими способами, например модулем CQB, это не влияет. Имена совпадают при любом регистре букв, а имя без маркера отмечается в логе. Списки всех модулей расстановки действуют на всю миссию. Чтобы скрыть маркер, задайте ему прозрачность (alpha) 0.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CP_GARRISON_OCCUPANCY_LIMIT">
     <English>Garrison Building Occupancy Limit:</English>
+    <Chinesesimp>驻防建筑占用上限:</Chinesesimp>
+    <Chinese>駐防建築容納上限：</Chinese>
+    <Spanish>Límite de ocupación de edificios:</Spanish>
+    <French>Limite d'occupation des bâtiments:</French>
+    <Portuguese>Limite de ocupação por edifício:</Portuguese>
+    <Russian>Лимит заполнения зданий гарнизоном:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CP_GARRISON_OCCUPANCY_LIMIT_COMMENT">
     <English>Most men a garrison puts in any one building. A whole number. Leave it empty for no limit, which fills each building before moving to the next, as before. With a limit a group takes that many places in a building and moves on to the next, nearest first, so twelve men with a limit of 2 spread across six buildings instead of filling one. A building whose class you named in Preferred Garrison Buildings takes the positions you wrote there whatever the limit; the limit governs every building you did not name, including those carrying a built-in position list. Where several groups garrison one objective each takes its share of the buildings, and a group whose share cannot seat it at the limit is allowed more men per building rather than left standing outside, which the log reports when it happens. Once a group has taken every building it can reach, men left over are given any unused Garrisoned Building Patrol quota and the rest are dealt back into those buildings one at a time. Static weapons and CBA building positions take one man each and do not count towards it. Applies to every garrison in the mission, including the ones the commander orders during play, reserve reinforcements and roadblock guards; where two modules set different limits the smallest applies. Anything that is not a whole number is ignored and reported in the log.</English>
+    <Chinesesimp>驻军在任一建筑中最多安置的人数。填整数。留空表示不限，即像以前一样先填满一栋建筑再去下一栋。设了上限后，小组在一栋建筑中占用这么多位置，然后按由近到远前往下一栋，因此上限为 2 时，十二人会分散到六栋建筑，而不是填满一栋。你在“优先驻防建筑”中指定了类别的建筑，无论上限如何都使用你在那里写的位置；上限管辖所有未指定的建筑，包括带有内置位置列表的建筑。当多个小组驻防同一目标时，各组分得一部分建筑；如果某组分到的建筑按上限坐不下全组，则允许每栋建筑多放一些人，而不是让他们站在外面，发生这种情况时日志会报告。当某组占用了所有能到达的建筑后，剩下的人会分配到尚未用完的驻防建筑巡逻名额，其余的再逐一分回这些建筑。静态武器和 CBA 建筑位置各占一人，不计入上限。适用于任务中的所有驻军，包括指挥官在游戏中下令的驻军、后备增援和路障守卫；当两个模块设置了不同的上限时，取较小值。任何非整数的内容都会被忽略并记录在日志中。</Chinesesimp>
+    <Chinese>駐軍在任一建築內最多安排的人數。填整數。留空代表不限制，會像以往一樣先填滿一棟再換下一棟。設定上限後，群組在一棟建築佔用該數量的位置就換到下一棟，由近到遠，因此 12 人、上限 2 時會分散到六棟建築，而不是塞滿一棟。你在優先駐防建築中指定類別的建築，不論上限如何都使用你寫的位置；上限管理所有你沒有指定的建築，包括帶有內建位置清單的建築。多個群組駐防同一目標時各分得一部分建築，若某群組分到的建築在此上限下坐不下，會允許每棟多放幾人而不是讓人站在外面，發生時會記錄在日誌中。群組佔滿所有能到達的建築後，剩下的人會先分配到未使用的駐防建築巡邏名額，其餘再逐一分回這些建築。固定武器和 CBA 建築位置各佔一人，不計入上限。套用於任務中的所有駐軍，包括指揮官在遊戲中下令部署的、預備增援和路障守衛；兩個模組設定不同上限時取最小值。非整數的值會被忽略並記錄在日誌中。</Chinese>
+    <Spanish>Máximo de hombres que una guarnición pone en un mismo edificio. Un número entero. Déjalo vacío para no tener límite, con lo que se llena cada edificio antes de pasar al siguiente, como antes. Con un límite, un grupo ocupa esa cantidad de posiciones en un edificio y pasa al siguiente, empezando por el más cercano, así que doce hombres con un límite de 2 se reparten en seis edificios en vez de llenar uno. Un edificio cuya clase hayas indicado en Edificios preferidos para guarnición ocupa las posiciones que escribiste allí sea cual sea el límite; el límite rige en todos los edificios que no indicaste, incluidos los que tienen una lista de posiciones incluida. Cuando varios grupos guarnecen un mismo objetivo, cada uno toma su parte de los edificios, y a un grupo cuya parte no baste para alojarlo con el límite se le permiten más hombres por edificio en lugar de dejarlo fuera, lo que el registro indica cuando ocurre. Una vez que un grupo ha ocupado todos los edificios a su alcance, a los hombres sobrantes se les asigna la cuota de patrulla de edificios guarnecidos que quede libre y el resto se reparte de nuevo por esos edificios de uno en uno. Las armas estáticas y las posiciones de edificio de CBA admiten un hombre cada una y no cuentan para el límite. Se aplica a todas las guarniciones de la misión, incluidas las que el comandante ordena durante la partida, los refuerzos de reserva y los guardias de controles de carretera; si dos módulos fijan límites distintos, se aplica el más bajo. Todo lo que no sea un número entero se ignora y se anota en el registro.</Spanish>
+    <French>Nombre maximal d'hommes qu'une garnison met dans un même bâtiment. Un nombre entier. Laissez vide pour aucune limite: chaque bâtiment est alors rempli avant de passer au suivant, comme avant. Avec une limite, un groupe prend ce nombre de places dans un bâtiment puis passe au suivant, en commençant par les plus proches: douze hommes avec une limite de 2 se répartissent dans six bâtiments au lieu d'en remplir un seul. Un bâtiment dont vous avez cité la classe dans Bâtiments de garnison préférés prend les positions que vous y avez indiquées, quelle que soit la limite; la limite régit tous les bâtiments que vous n'avez pas cités, y compris ceux ayant une liste de positions intégrée. Quand plusieurs groupes tiennent garnison sur un même objectif, chacun prend sa part des bâtiments, et un groupe dont la part ne peut l'accueillir avec la limite a droit à plus d'hommes par bâtiment au lieu de rester dehors, ce que le journal signale. Une fois qu'un groupe a pris tous les bâtiments qu'il peut atteindre, les hommes restants reçoivent tout quota de Patrouille de bâtiments en garnison inutilisé, et les autres sont renvoyés un par un dans ces bâtiments. Les armes statiques et les positions de bâtiments CBA prennent un homme chacune et ne comptent pas dans la limite. S'applique à toutes les garnisons de la mission, y compris celles que le commandant ordonne en cours de jeu, les renforts de réserve et les gardes de barrages; quand deux modules fixent des limites différentes, la plus petite s'applique. Tout ce qui n'est pas un nombre entier est ignoré et signalé dans le journal.</French>
+    <Portuguese>Máximo de homens que uma guarnição coloca em um mesmo edifício. Um número inteiro. Deixe vazio para não ter limite, o que enche cada edifício antes de passar ao próximo, como antes. Com um limite, o grupo ocupa essa quantidade de lugares em um edifício e passa ao seguinte, o mais próximo primeiro, de modo que doze homens com limite 2 se espalham por seis edifícios em vez de encher um. Um edifício cuja classe você nomeou em Edifícios preferidos p/ guarnição usa as posições que você escreveu lá, seja qual for o limite; o limite vale para todo edifício que você não nomeou, inclusive os que têm lista de posições integrada. Quando vários grupos guarnecem um objetivo, cada um fica com sua parte dos edifícios, e um grupo cuja parte não comporta todos dentro do limite pode colocar mais homens por edifício em vez de deixá-los do lado de fora, o que o log informa quando acontece. Depois que um grupo ocupa todos os edifícios que alcança, os homens que sobram recebem a cota de Patrulha de edifícios guarnecidos que ainda não foi usada, e o resto é distribuído de volta nesses edifícios um de cada vez. Armas estáticas e posições de edifício do CBA levam um homem cada e não contam para o limite. Vale para toda guarnição da missão, inclusive as que o comandante ordena durante o jogo, reforços de reserva e guardas de bloqueios; quando dois módulos definem limites diferentes, vale o menor. Qualquer coisa que não seja um número inteiro é ignorada e informada no log.</Portuguese>
+    <Russian>Наибольшее число бойцов, которых гарнизон ставит в одно здание. Целое число. Оставьте пустым, чтобы не ограничивать: тогда каждое здание заполняется до перехода к следующему, как раньше. С ограничением группа занимает столько мест в здании и переходит к следующему, начиная с ближайшего, так что двенадцать человек при ограничении 2 распределятся по шести зданиям вместо одного. Здание, класс которого указан в «Предпочтительные здания гарнизона», получает вписанные вами позиции независимо от ограничения; ограничение действует на все неуказанные здания, в том числе на имеющие встроенный список позиций. Если объект держат несколько групп, каждая берёт свою долю зданий, а группе, чья доля не вмещает её при этом ограничении, разрешается больше людей на здание, чтобы никто не остался снаружи; об этом сообщается в логе. Когда группа заняла все доступные ей здания, оставшиеся бойцы получают неиспользованную квоту «Патрулирование зданий гарнизоном», а остальные по одному распределяются по тем же зданиям. Стационарное оружие и позиции CBA в зданиях занимают по одному человеку и в ограничение не входят. Действует на все гарнизоны миссии, включая те, что командир отдаёт приказом во время игры, резервные подкрепления и охрану блокпостов; если два модуля задают разные ограничения, действует меньшее. Всё, что не является целым числом, игнорируется, и об этом сообщается в логе.</Russian>
 </Key>
 <Key ID="STR_ALIVE_CP_CUSTOM_PATROL_PERCENT_NONE">
     <English>None</English>
@@ -1074,22 +1201,37 @@
     <Portuguese>Código SQF executado a cada vez que uma unidade deste módulo é gerada. _this = [unit, profileID, side, faction]. Executa no servidor em uma thread agendada. Para afetar todos os clientes use remoteExec ou publicVariable. hint e comandos de jogador não terão efeito. Exemplo: _this params ["_unit"]; ["fnc_mySetup", _unit] remoteExec ["BIS_fnc_call"];</Portuguese>
     <Russian>Код SQF, выполняемый каждый раз при создании юнита этим модулем. _this = [unit, profileID, side, faction]. Выполняется на стороне сервера в запланированном потоке. Чтобы повлиять на всех клиентов, используйте remoteExec или publicVariable. hint и команды игрока не действуют. Пример: _this params ["_unit"]; ["fnc_mySetup", _unit] remoteExec ["BIS_fnc_call"];</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CP_ON_EACH_SPAWN_ONCE">
     <English>Run once per group:</English>
     <Chinese>每個小組執行一次：</Chinese>
     <Chinesesimp>每个小组执行一次：</Chinesesimp>
     <Spanish>Ejecutar una vez por grupo:</Spanish>
-    <French>Exécuter une fois par groupe :</French>
+    <French>Exécuter une fois par groupe:</French>
     <Portuguese>Executar uma vez por grupo:</Portuguese>
     <Russian>Выполнить один раз для группы:</Russian>
 </Key>
 <Key ID="STR_ALIVE_CP_ON_EACH_SPAWN_ONCE_COMMENT">
     <English>Yes (the default): the SQF hook runs once for each group, when it first spawns, and not again when the group spawns back in after being virtual or after a load. No: it runs every time the group spawns, which keeps anything it adds to the soldiers, such as event handlers, in place, since each spawn creates new soldiers.</English>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CP_AMBIENT_GUARD_COUNT">
     <English>Garrisoned Infantry Groups, exact:</English>
+    <Chinesesimp>驻防步兵组，精确数量:</Chinesesimp>
+    <Chinese>駐防步兵組（精確數量）：</Chinese>
+    <Spanish>Grupos de infantería en guarnición, exactos:</Spanish>
+    <French>Groupes en garnison, nombre exact:</French>
+    <Portuguese>Grupos de infantaria em guarnição, exato:</Portuguese>
+    <Russian>Групп гарнизонной пехоты, точно:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CP_AMBIENT_GUARD_COUNT_COMMENT">
     <English>Type an exact number of garrisoned infantry groups per objective to use instead of the setting above. Leave it empty to use the setting above. It is never more than the objective's infantry allows, as with the setting above.</English>
+    <Chinesesimp>输入每个目标的驻防步兵小组确切数量，以代替上面的设置。留空则使用上面的设置。和上面的设置一样，它绝不会超过该目标步兵数量所允许的上限。</Chinesesimp>
+    <Chinese>輸入每個目標的駐防步兵群組確切數量，以取代上方設定。留空則使用上方設定。與上方設定相同，絕不會超過目標步兵所允許的數量。</Chinese>
+    <Spanish>Escribe un número exacto de grupos de infantería en guarnición por objetivo para usarlo en lugar del ajuste de arriba. Déjalo vacío para usar el ajuste de arriba. Nunca supera lo que permite la infantería del objetivo, igual que con el ajuste de arriba.</Spanish>
+    <French>Saisissez un nombre exact de groupes d'infanterie en garnison par objectif à utiliser à la place du réglage ci-dessus. Laissez vide pour utiliser le réglage ci-dessus. Il ne dépasse jamais ce que permet l'infanterie de l'objectif, comme pour le réglage ci-dessus.</French>
+    <Portuguese>Digite o número exato de grupos de infantaria em guarnição por objetivo para usar no lugar da configuração acima. Deixe vazio para usar a configuração acima. Nunca passa do que a infantaria do objetivo permite, como na configuração acima.</Portuguese>
+    <Russian>Введите точное число групп гарнизонной пехоты на объект вместо настройки выше. Оставьте пустым, чтобы действовала настройка выше. Их никогда не больше, чем позволяет пехота объекта, как и с настройкой выше.</Russian>
 </Key>
 </Container></Package></Project>

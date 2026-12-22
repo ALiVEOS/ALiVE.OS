@@ -2,14 +2,24 @@
 <Project name="Arma3">
 <Package name="ALiVE">
 <Container name="STR_DN">
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_UI_TOOLTIP_LOGO_ABOUT">
     <English>ALiVE is an Arma 3 Mod that enhances MP play with a more strategic enemy, enhanced combat ambience, combat support, logistics and revolutionary mission persistence and online statistics. Please Donate at http://alivemod.com/#Donate</English>
     <Chinesesimp>ALiVE是Arma3的一个Mod 增强了MP玩法 一个更具战略意义的敌人，增强了战斗氛围 战斗支持 后勤和革命任务的持久性和在线统计。请在http://alivemod.com/#Donate上捐款</Chinesesimp>
     <Spanish>ALiVE es un mod de Arma 3 que mejora el juego multijugador con un enemigo más estratégico, una ambientación de combate mejorada, apoyo de combate, logística y una revolucionaria persistencia de misiones y estadísticas en línea. Dona en http://alivemod.com/#Donate</Spanish>
+    <Chinese>ALiVE 是一款 Arma 3 模組，以更有策略的敵人、更豐富的戰鬥氛圍、戰鬥支援、後勤，以及革命性的任務持久化和線上統計強化多人遊戲。歡迎到 http://alivemod.com/#Donate 贊助</Chinese>
+    <French>ALiVE est un mod Arma 3 qui enrichit le jeu multijoueur avec un ennemi plus stratégique, une ambiance de combat renforcée, un soutien de combat, de la logistique, une persistance de mission révolutionnaire et des statistiques en ligne. Faites un don sur http://alivemod.com/#Donate</French>
+    <Portuguese>ALiVE é um mod de Arma 3 que melhora o jogo multiplayer com um inimigo mais estratégico, ambientação de combate aprimorada, apoio de combate, logística e uma revolucionária persistência de missão e estatísticas online. Faça uma doação em http://alivemod.com/#Donate</Portuguese>
+    <Russian>ALiVE - это мод для Arma 3, который улучшает мультиплеер: более стратегичный противник, более насыщенная боевая обстановка, боевая поддержка, логистика, революционное сохранение миссий и онлайн-статистика. Поддержите проект: http://alivemod.com/#Donate</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_UI_TOOLTIP_JOHARI_ABOUT">
     <English>A massive thank you to Johari, the band that created two incredible and exclusive tracks for ALiVE - This is War and Everest. Go to www.johariofficial.com for more!</English>
     <Chinesesimp>非常感谢Johari乐队 他们为《ALiVE》创作了两首不可思议的独家曲目——《This is War》和《Everest》。登录www.johariofficial.com了解更多信息!</Chinesesimp>
     <Spanish>Un enorme agradecimiento a Johari, la banda que creó dos temas increíbles y exclusivos para ALiVE: This is War y Everest. ¡Visita www.johariofficial.com para más!</Spanish>
+    <Chinese>衷心感謝 Johari 樂團，他們為 ALiVE 創作了兩首精彩的獨家曲目：This is War 和 Everest。詳情請見 www.johariofficial.com！</Chinese>
+    <French>Un immense merci à Johari, le groupe qui a créé deux titres incroyables et exclusifs pour ALiVE - This is War et Everest. Rendez-vous sur www.johariofficial.com pour en découvrir plus!</French>
+    <Portuguese>Um enorme obrigado à Johari, a banda que criou duas faixas incríveis e exclusivas para o ALiVE: This is War e Everest. Acesse www.johariofficial.com para saber mais!</Portuguese>
+    <Russian>Огромное спасибо Johari - группе, создавшей для ALiVE два потрясающих эксклюзивных трека: This is War и Everest. Больше на www.johariofficial.com!</Russian>
 </Key>
 </Container></Package></Project>

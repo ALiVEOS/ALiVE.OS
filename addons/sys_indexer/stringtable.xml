@@ -12,55 +12,105 @@
     <Portuguese>Indexador de mapas</Portuguese>
     <Russian>Индексатор карты</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_INDEXER_COMMENT">
     <English>Index the current map</English>
     <Chinesesimp>为当前映射建立索引</Chinesesimp>
     <Spanish>Indexa el mapa actual</Spanish>
+    <Chinese>為目前地圖建立索引</Chinese>
+    <French>Indexer la carte actuelle</French>
+    <Portuguese>Indexar o mapa atual</Portuguese>
+    <Russian>Индексировать текущую карту</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_INDEXER_STATICDATA">
     <English>Object Categorization:</English>
     <Chinesesimp>对象分类:</Chinesesimp>
     <Spanish>Categorización de objetos:</Spanish>
+    <Chinese>物件分類：</Chinese>
+    <French>Catégorisation des objets:</French>
+    <Portuguese>Categorização de objetos:</Portuguese>
+    <Russian>Классификация объектов:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_INDEXER_STATICDATA_COMMENT">
     <English>If enabled, each unique object on the map will need to be categorised</English>
     <Chinesesimp>如果启用，地图上的每个唯一对象都需要分类</Chinesesimp>
     <Spanish>Si se activa, habrá que categorizar cada objeto único del mapa</Spanish>
+    <Chinese>啟用後，地圖上每個不重複的物件都需要分類</Chinese>
+    <French>Si activé, chaque objet unique de la carte devra être classé</French>
+    <Portuguese>Se ativado, cada objeto único do mapa precisará ser categorizado</Portuguese>
+    <Russian>Если включено, каждый уникальный объект на карте придётся отнести к категории</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_INDEXER_KNOWNCATEGORIES">
     <English>Known Categories:</English>
     <Chinesesimp>已知分类:</Chinesesimp>
     <Spanish>Categorías conocidas:</Spanish>
+    <Chinese>已知類別：</Chinese>
+    <French>Catégories connues:</French>
+    <Portuguese>Categorias conhecidas:</Portuguese>
+    <Russian>Известные категории:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_INDEXER_KNOWNCATEGORIES_COMMENT">
     <English>When categorising objects yourself, objects the shipped terrain indexes all categorise the same way are filled in for you and skipped, so you only categorise the rest. Set to No to categorise every object.</English>
     <Chinesesimp>自行分类对象时，所有随附地形索引分类一致的对象会自动填入并跳过，因此只需分类其余对象。设为“否”则逐一分类每个对象。</Chinesesimp>
     <Spanish>Al categorizar los objetos tú mismo, los objetos que todos los índices de terreno incluidos categorizan igual se rellenan por ti y se omiten, así que solo categorizas el resto. Ponlo en No para categorizar cada objeto.</Spanish>
+    <Chinese>自己分類物件時，內建地形索引全都以相同方式分類的物件會自動填好並略過，你只需分類其餘的。設為否則要分類每一個物件。</Chinese>
+    <French>Quand vous classez vous-même les objets, ceux que les index de terrain fournis classent tous de la même façon sont remplis pour vous et ignorés, vous ne classez donc que le reste. Choisissez Non pour classer chaque objet.</French>
+    <Portuguese>Ao categorizar objetos você mesmo, os objetos que os índices de terreno incluídos categorizam todos do mesmo jeito são preenchidos para você e pulados, então você só categoriza o resto. Defina Não para categorizar todos os objetos.</Portuguese>
+    <Russian>При самостоятельной категоризации объекты, которые все поставляемые индексы местности относят к одной категории, заполняются за вас и пропускаются, так что вы разбираете только остальные. «Нет» - категоризировать каждый объект.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_INDEXER_MAPPATH">
     <English>Map PBO file path:</English>
     <Chinesesimp>地图PBO文件路径:</Chinesesimp>
     <Spanish>Ruta del archivo PBO del mapa:</Spanish>
+    <Chinese>地圖 PBO 檔案路徑：</Chinese>
+    <French>Chemin du PBO de la carte:</French>
+    <Portuguese>Caminho do arquivo PBO do mapa:</Portuguese>
+    <Russian>Путь к PBO карты:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_INDEXER_MAPPATH_COMMENT">
     <English>Enter the path and filename of the map pbo relative to Arma 3 root directory.</English>
     <Chinesesimp>输入映射pbo相对于Arma 3根目录的路径和文件名。</Chinesesimp>
     <Spanish>Introduce la ruta y el nombre del PBO del mapa relativos al directorio raíz de Arma 3.</Spanish>
+    <Chinese>輸入地圖 pbo 相對於 Arma 3 根目錄的路徑和檔名。</Chinese>
+    <French>Saisissez le chemin et le nom du fichier pbo de la carte, relatifs au dossier racine d'Arma 3.</French>
+    <Portuguese>Digite o caminho e o nome do arquivo pbo do mapa em relação à pasta raiz do Arma 3.</Portuguese>
+    <Russian>Введите путь и имя файла pbo карты относительно корневой папки Arma 3.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_INDEXER_MAPBOUND">
     <English>Custom MapBound:</English>
     <Chinesesimp>自定义MapBound:</Chinesesimp>
     <Spanish>Límite de mapa personalizado:</Spanish>
+    <Chinese>自訂 MapBound：</Chinese>
+    <French>Limites de carte personnalisées:</French>
+    <Portuguese>MapBound personalizado:</Portuguese>
+    <Russian>Свой MapBound:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_INDEXER_MAPBOUND_COMMENT">
     <English>Map bound value must cover the entire map and be rounded up to nearest 1000. By default uses worldSize/mapSize. Only used when the terrain has no static data yet: a re-index keeps the bound already in it.</English>
-    <Chinesesimp>地图绑定值必须覆盖整个地图,并四舍五入到最接近1000。默认使用worldSize/mapSize</Chinesesimp>
-    <Spanish>El valor del límite de mapa debe cubrir todo el mapa y redondearse al alza al millar más próximo. Por defecto usa worldSize/mapSize</Spanish>
+    <Chinesesimp>地图边界值必须覆盖整张地图，并向上取整到最近的 1000。默认使用 worldSize/mapSize。仅在地形还没有静态数据时使用：重新索引会保留其中已有的边界。</Chinesesimp>
+    <Spanish>El valor de límite del mapa debe abarcar todo el mapa y redondearse hacia arriba al millar más cercano. Por defecto usa worldSize/mapSize. Solo se usa si el terreno aún no tiene datos estáticos: al reindexar se conserva el límite que ya tiene.</Spanish>
+    <Chinese>地圖邊界值必須涵蓋整張地圖，並無條件進位到最接近的 1000。預設使用 worldSize/mapSize。僅在地形尚無靜態資料時使用：重新索引會保留其中已有的邊界值。</Chinese>
+    <French>La limite de la carte doit couvrir toute la carte et être arrondie au millier supérieur. Par défaut, worldSize/mapSize est utilisé. Sert uniquement quand le terrain n'a pas encore de données statiques: une réindexation conserve la limite déjà présente.</French>
+    <Portuguese>O valor do limite do mapa precisa cobrir o mapa inteiro e ser arredondado para o próximo 1000. Por padrão usa worldSize/mapSize. Só usado quando o terreno ainda não tem dados estáticos: uma reindexação mantém o limite que já está neles.</Portuguese>
+    <Russian>Значение границы карты должно покрывать всю карту и быть округлено вверх до ближайшей 1000. По умолчанию берётся worldSize/mapSize. Используется, только когда для местности ещё нет статических данных: при переиндексации сохраняется уже записанная граница.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_INDEXER_ERROR1">
     <English>Only one Map Indexer module can be used</English>
     <Chinesesimp>只能使用一个地图索引器模块</Chinesesimp>
     <Spanish>Solo se puede usar un módulo de indexador de mapas</Spanish>
+    <Chinese>只能使用一個地圖索引器模組</Chinese>
+    <French>Un seul module Indexeur de carte peut être utilisé</French>
+    <Portuguese>Só um módulo Indexador de mapas pode ser usado</Portuguese>
+    <Russian>Можно использовать только один модуль «Индексатор карты»</Russian>
 </Key>
 <Key ID="STR_ALIVE_INDEXER_OS">
     <English>Operating System:</English>
@@ -72,15 +122,25 @@
     <Chinesesimp>如果映射索引器崩溃，请尝试在这里更改操作系统选择。</Chinesesimp>
     <Spanish>Si el indexador de mapas falla, prueba a cambiar aquí la selección de sistema operativo.</Spanish>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_INDEXER_ENVIRONMENT">
     <English>Composition Environment:</English>
     <Chinesesimp>阵地布局环境:</Chinesesimp>
     <Spanish>Entorno de composiciones:</Spanish>
+    <Chinese>組合物環境：</Chinese>
+    <French>Environnement des compositions:</French>
+    <Portuguese>Ambiente de composições:</Portuguese>
+    <Russian>Окружение композиций:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_INDEXER_ENVIRONMENT_COMMENT">
     <English>Environment used to select ALiVE compositions on this map. Written to the exported static data, so it no longer needs to be added by hand after indexing. Only used when the terrain has no static data yet: a re-index keeps the environment already in it.</English>
-    <Chinesesimp>用于在此地图上选择ALiVE阵地布局的环境。会写入导出的静态数据，索引后无需再手动添加。</Chinesesimp>
-    <Spanish>Entorno usado para elegir las composiciones de ALiVE en este mapa. Se escribe en los datos estáticos exportados, así que ya no hay que añadirlo a mano después de indexar.</Spanish>
+    <Chinesesimp>在此地图上用于选择 ALiVE 组合设施的环境。会写入导出的静态数据，因此索引后无需再手动添加。仅在地形还没有静态数据时使用：重新索引会保留其中已有的环境。</Chinesesimp>
+    <Spanish>Entorno usado para elegir las composiciones de ALiVE en este mapa. Se escribe en los datos estáticos exportados, así que ya no hay que añadirlo a mano tras indexar. Solo se usa si el terreno aún no tiene datos estáticos: al reindexar se conserva el entorno que ya tiene.</Spanish>
+    <Chinese>用於在這張地圖上挑選 ALiVE 組合設施的環境。會寫入匯出的靜態資料，索引後不必再手動加入。僅在地形尚無靜態資料時使用：重新索引會保留其中已有的環境。</Chinese>
+    <French>Environnement utilisé pour choisir les compositions ALiVE sur cette carte. Écrit dans les données statiques exportées, il n'est donc plus nécessaire de l'ajouter à la main après l'indexation. Sert uniquement quand le terrain n'a pas encore de données statiques: une réindexation conserve l'environnement déjà présent.</French>
+    <Portuguese>Ambiente usado para selecionar as composições ALiVE neste mapa. É gravado nos dados estáticos exportados, então não precisa mais ser adicionado à mão após a indexação. Só usado quando o terreno ainda não tem dados estáticos: uma reindexação mantém o ambiente que já está neles.</Portuguese>
+    <Russian>Окружение, по которому выбираются композиции ALiVE на этой карте. Записывается в экспортируемые статические данные, поэтому добавлять вручную после индексации больше не нужно. Используется, только когда статических данных для местности ещё нет: при переиндексации сохраняется уже записанное окружение.</Russian>
 </Key>
 
 </Container></Package></Project>

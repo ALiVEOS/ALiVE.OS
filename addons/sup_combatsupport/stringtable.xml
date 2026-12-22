@@ -12,16 +12,21 @@
     <Portuguese>Apoio de combate do jogador</Portuguese>
     <Russian>Боевая поддержка игрока</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_COMMENT">
     <English>ALiVE Combat Support System (CAS/Artillery/Transport)</English>
     <Chinesesimp>现役作战支持系统（空对地/火炮/运输）</Chinesesimp>
     <Spanish>Sistema de apoyo de combate de ALiVE (CAS/artillería/transporte)</Spanish>
+    <Chinese>ALiVE 戰鬥支援系統（CAS/火砲/運輸）</Chinese>
+    <French>Système de Soutien de combat ALiVE (CAS/Artillerie/Transport)</French>
+    <Portuguese>ALiVE Combat Support (CAS/Artilharia/Transporte)</Portuguese>
+    <Russian>Система боевой поддержки ALiVE (CAS/артиллерия/транспорт)</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_ALLOW">
     <English>Access Item Categories:</English>
-    <Chinese>可用物品類別:</Chinese>
-    <Chinesesimp>可用物资类别:</Chinesesimp>
+    <Chinese>存取物品類別：</Chinese>
+    <Chinesesimp>访问物品类别:</Chinesesimp>
     <Spanish>Categorías de artículos de acceso:</Spanish>
     <French>Catégories d'objets d'accès:</French>
     <Portuguese>Categorias de Itens de Acesso:</Portuguese>
@@ -30,12 +35,12 @@
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_CUSTOM_ITEMS">
     <English>Custom Access Items (classnames):</English>
-    <Chinese>自訂可用物品（類別名稱）:</Chinese>
-    <Chinesesimp>自定义可用物资 (类名):</Chinesesimp>
+    <Chinese>自訂存取物品（類別名稱）：</Chinese>
+    <Chinesesimp>自定义访问物品 (类名):</Chinesesimp>
     <Spanish>Artículos de acceso personalizados (nombres de clase):</Spanish>
     <French>Objets d'accès personnalisés (noms de classe):</French>
     <Portuguese>Itens de Acesso Personalizados (nomes de classe):</Portuguese>
-    <Russian>Пользовательские предметы доступа (класснеймы):</Russian>
+    <Russian>Дополнительные предметы доступа (классы):</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_CUSTOM_ITEMS_COMMENT">
@@ -54,13 +59,18 @@
     <Chinesesimp>被摧毁的近距空中支援飞机可被替补的总次数,由所有近距空中支援单位共享。0 表示禁止替补。留空或输入负数则不设上限。</Chinesesimp>
     <Spanish>Número total de veces que las aeronaves de CAS destruidas pueden reemplazarse, compartido entre todos los activos de CAS. 0 desactiva el reemplazo. Déjalo en blanco, o pon un número negativo, para que no haya límite.</Spanish>
     <French>Nombre total de fois où les aéronefs CAS détruits peuvent être remplacés, partagé entre toutes les unités CAS. 0 désactive le remplacement. Laisser vide, ou saisir un nombre négatif, pour aucune limite.</French>
-    <Portuguese>Número total de vezes que aeronaves CAS destruídas podem ser substituídas, compartilhado entre todos os ativos CAS. 0 desativa a substituição. Deixe em branco, ou introduza um número negativo, para não haver limite.</Portuguese>
+    <Portuguese>Número total de vezes que aeronaves CAS destruídas podem ser substituídas, compartilhado entre todos os ativos CAS. 0 desativa a substituição. Deixe em branco, ou digite um número negativo, para não haver limite.</Portuguese>
     <Russian>Общее число раз, которое уничтоженные самолёты CAS могут быть заменены, общее для всех средств CAS. 0 отключает замену. Оставьте поле пустым или введите отрицательное число, чтобы снять ограничение.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CAS_LIMIT">
     <English>CAS Respawn Limit:</English>
     <Chinesesimp>空中支援限额</Chinesesimp>
     <Spanish>Límite de reaparición de CAS:</Spanish>
+    <Chinese>CAS 重生上限：</Chinese>
+    <French>Limite de réapparition CAS:</French>
+    <Portuguese>Limite de retorno do CAS:</Portuguese>
+    <Russian>Лимит возрождений CAS:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_TRANS_LIMIT_COMMENT">
@@ -69,7 +79,7 @@
     <Chinesesimp>被摧毁的运输机可被替补的总次数,由所有运输单位共享。0 表示禁止替补。留空或输入负数则不设上限。</Chinesesimp>
     <Spanish>Número total de veces que las aeronaves de transporte destruidas pueden reemplazarse, compartido entre todos los activos de transporte. 0 desactiva el reemplazo. Déjalo en blanco, o pon un número negativo, para que no haya límite.</Spanish>
     <French>Nombre total de fois où les aéronefs de transport détruits peuvent être remplacés, partagé entre toutes les unités de transport. 0 désactive le remplacement. Laisser vide, ou saisir un nombre négatif, pour aucune limite.</French>
-    <Portuguese>Número total de vezes que aeronaves de transporte destruídas podem ser substituídas, compartilhado entre todos os ativos de transporte. 0 desativa a substituição. Deixe em branco, ou introduza um número negativo, para não haver limite.</Portuguese>
+    <Portuguese>Número total de vezes que aeronaves de transporte destruídas podem ser substituídas, compartilhado entre todos os ativos de transporte. 0 desativa a substituição. Deixe em branco, ou digite um número negativo, para não haver limite.</Portuguese>
     <Russian>Общее число раз, которое уничтоженные транспортные самолёты могут быть заменены, общее для всех транспортных средств. 0 отключает замену. Оставьте поле пустым или введите отрицательное число, чтобы снять ограничение.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
@@ -89,7 +99,7 @@
     <Chinesesimp>被摧毁的炮兵单位可被替补的总次数,由所有火炮单位共享。0 表示禁止替补。留空或输入负数则不设上限。</Chinesesimp>
     <Spanish>Número total de veces que las baterías de artillería destruidas pueden reemplazarse, compartido entre todos los activos de artillería. 0 desactiva el reemplazo. Déjalo en blanco, o pon un número negativo, para que no haya límite.</Spanish>
     <French>Nombre total de fois où les batteries d'artillerie détruites peuvent être remplacées, partagé entre toutes les unités d'artillerie. 0 désactive le remplacement. Laisser vide, ou saisir un nombre négatif, pour aucune limite.</French>
-    <Portuguese>Número total de vezes que baterias de artilharia destruídas podem ser substituídas, compartilhado entre todos os ativos de artilharia. 0 desativa a substituição. Deixe em branco, ou introduza um número negativo, para não haver limite.</Portuguese>
+    <Portuguese>Número total de vezes que baterias de artilharia destruídas podem ser substituídas, compartilhado entre todos os ativos de artilharia. 0 desativa a substituição. Deixe em branco, ou digite um número negativo, para não haver limite.</Portuguese>
     <Russian>Общее число раз, которое уничтоженные артиллерийские батареи могут быть заменены, общее для всех артиллерийских средств. 0 отключает замену. Оставьте поле пустым или введите отрицательное число, чтобы снять ограничение.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
@@ -108,76 +118,129 @@
     <Chinese>將戰鬥支援除錯記錄寫入 RPT（CAS 交戰、導引投射、返航及降落補給循環）。</Chinese>
     <Chinesesimp>将战斗支援诊断日志写入 RPT(近距空中支援交战、制导投放、返航及着陆再武装循环)。</Chinesesimp>
     <Spanish>Escribe el registro de diagnóstico del Apoyo de Combate en el RPT (enganches de CAS, entrega guiada, RTB y el ciclo de rearme por aterrizaje).</Spanish>
-    <French>Écrit dans le RPT les journaux de diagnostic du Soutien au combat (engagements CAS, largage guidé, RTB et cycle de réarmement à l'atterrissage).</French>
+    <French>Écrit dans le RPT les journaux de diagnostic du Soutien de combat (engagements CAS, largage guidé, RTB et cycle de réarmement à l'atterrissage).</French>
     <Portuguese>Grava no RPT os registros de diagnóstico do Suporte de Combate (engajamentos de CAS, entrega guiada, RTB e o ciclo de rearmamento por pouso).</Portuguese>
     <Russian>Записывает диагностические логи боевой поддержки в RPT (атаки CAS, наведение управляемых боеприпасов, возврат на базу и цикл дозаправки посадкой).</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_AUDIO">
     <English>Radio Messages (Audio):</English>
     <Chinesesimp>无线电信息（音频）</Chinesesimp>
     <Spanish>Mensajes de radio (audio):</Spanish>
+    <Chinese>無線電訊息（語音）：</Chinese>
+    <French>Messages radio (audio):</French>
+    <Portuguese>Mensagens de Rádio (Áudio):</Portuguese>
+    <Russian>Радиосообщения (аудио):</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_AUDIO_COMMENT">
     <English>Uses audible radio messages for support requests</English>
     <Chinesesimp>使用音频无线电信息请求支持</Chinesesimp>
     <Spanish>Usa mensajes de radio audibles para las peticiones de apoyo</Spanish>
+    <Chinese>支援請求使用可聽見的無線電訊息</Chinese>
+    <French>Utilise des messages radio audibles pour les demandes de soutien</French>
+    <Portuguese>Usa mensagens de rádio audíveis para pedidos de apoio</Portuguese>
+    <Russian>Использует слышимые радиосообщения для запросов поддержки</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_TRANS_LIMIT">
     <English>Transport Respawn Limit:</English>
     <Chinesesimp>运输支援限额</Chinesesimp>
     <Spanish>Límite de reaparición de transporte:</Spanish>
+    <Chinese>運輸重生上限：</Chinese>
+    <French>Limite de réapparition transport:</French>
+    <Portuguese>Limite de retorno do transporte:</Portuguese>
+    <Russian>Лимит возрождений транспорта:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_RESPAWN_COMMENT">
     <English>Seconds before a lost support asset is replaced, for every asset that doesn't set its own Respawn Time on its CAS, Transport, Artillery or Ground Transport module. 600 is 10 minutes.</English>
-    <Chinese>被摧毀的 CAS、運輸或火砲資產被替補前的等待時間。</Chinese>
-    <Chinesesimp>被摧毁的近距空中支援、运输或火炮单位被替补前所需的时间。</Chinesesimp>
-    <Spanish>Tiempo antes de que un activo destruido de CAS, Transporte o Artillería sea reemplazado.</Spanish>
-    <French>Délai avant qu'une unité CAS, Transport ou Artillerie détruite ne soit remplacée.</French>
-    <Portuguese>Tempo até que um ativo de CAS, Transporte ou Artilharia destruído seja substituído.</Portuguese>
-    <Russian>Время до замены уничтоженного средства CAS, транспорта или артиллерии.</Russian>
+    <Chinese>損失的支援資產補充前的秒數，適用於所有未在其 CAS、運輸、火砲或地面運輸模組設定自身重生時間的資產。600 為 10 分鐘。</Chinese>
+    <Chinesesimp>损失的支援资产在多少秒后补充，适用于未在其 CAS、运输、炮兵或地面运输模块上单独设置重生时间的资产。600 即 10 分钟。</Chinesesimp>
+    <Spanish>Segundos antes de sustituir un medio de apoyo perdido, para todos los que no fijan su propio Tiempo de reaparición en su módulo de CAS, transporte, artillería o transporte terrestre. 600 son 10 minutos.</Spanish>
+    <French>Secondes avant qu'un moyen de soutien perdu soit remplacé, pour chaque moyen qui ne définit pas son propre Délai de réapparition sur son module CAS, transport, artillerie ou transport terrestre. 600 correspond à 10 minutes.</French>
+    <Portuguese>Segundos antes de um meio de apoio perdido ser reposto, para todo meio que não define o próprio Tempo de retorno no módulo de CAS, Transporte, Artilharia ou Transporte terrestre. 600 são 10 minutos.</Portuguese>
+    <Russian>Секунды до замены потерянного средства поддержки, для каждого средства без своего «Времени возрождения» в модуле CAS, транспорта, артиллерии или наземного транспорта. 600 это 10 минут.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_ASSET_RESPAWN_TIME">
     <English>Respawn Time (s)</English>
+    <Chinesesimp>重生时间 (秒)</Chinesesimp>
+    <Chinese>重生時間（秒）</Chinese>
+    <Spanish>Tiempo de reaparición (s)</Spanish>
+    <French>Délai de réapparition (s)</French>
+    <Portuguese>Tempo de retorno (s)</Portuguese>
+    <Russian>Время возрождения (с)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_ASSET_RESPAWN_TIME_COMMENT">
     <English>Seconds before this asset is replaced once lost. Leave empty to use the Combat Support module's Respawn Time.</English>
+    <Chinesesimp>本资产损失后多少秒补充。留空则使用战斗支援模块的重生时间。</Chinesesimp>
+    <Chinese>此資產損失後補充前的秒數。留空使用戰鬥支援模組的重生時間。</Chinese>
+    <Spanish>Segundos antes de sustituir este medio si se pierde. Déjalo vacío para usar el Tiempo de reaparición del módulo de apoyo de combate.</Spanish>
+    <French>Secondes avant que ce moyen soit remplacé une fois perdu. Laissez vide pour utiliser le Délai de réapparition du module Soutien de combat.</French>
+    <Portuguese>Segundos antes de este meio ser reposto depois de perdido. Deixe vazio para usar o Tempo de retorno do módulo Apoio de Combate.</Portuguese>
+    <Russian>Секунды до замены этого средства после потери. Оставьте пустым, чтобы взять «Время возрождения» модуля боевой поддержки.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_ASSET_RESPAWN_LIMIT">
     <English>Respawn Limit</English>
+    <Chinesesimp>重生次数上限</Chinesesimp>
+    <Chinese>重生上限</Chinese>
+    <Spanish>Límite de reapariciones</Spanish>
+    <French>Limite de réapparition</French>
+    <Portuguese>Limite de retorno</Portuguese>
+    <Russian>Лимит возрождений</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_ASSET_RESPAWN_LIMIT_COMMENT">
     <English>How many times this asset is replaced, counted for this asset alone. Leave empty to share the Combat Support module's limit for its kind; 0 means it is never replaced.</English>
+    <Chinesesimp>本资产补充多少次，单独计数。留空则与同类资产共享战斗支援模块的上限；0 表示永不补充。</Chinesesimp>
+    <Chinese>此資產可補充的次數，僅計此資產。留空則與戰鬥支援模組共用該類上限；0 表示永不補充。</Chinese>
+    <Spanish>Cuántas veces se sustituye este medio, contadas solo para él. Déjalo vacío para compartir el límite de su tipo del módulo de apoyo de combate; 0 significa que nunca se sustituye.</Spanish>
+    <French>Nombre de fois que ce moyen est remplacé, compté pour ce seul moyen. Laissez vide pour partager la limite du module Soutien de combat pour son type; 0 signifie qu'il n'est jamais remplacé.</French>
+    <Portuguese>Quantas vezes este meio é reposto, contadas só para ele. Deixe vazio para compartilhar o limite do módulo Apoio de Combate para o tipo dele; 0 significa que nunca é reposto.</Portuguese>
+    <Russian>Сколько раз заменяется это средство, считается только для него. Оставьте пустым, чтобы делить лимит модуля боевой поддержки для его вида; 0 значит не заменяется никогда.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_RESPAWN">
     <English>Respawn Time (s)</English>
-    <Chinesesimp>支援间隔时间</Chinesesimp>
-    <Spanish>Tiempo de reaparición:</Spanish>
+    <Chinesesimp>重生时间 (秒)</Chinesesimp>
+    <Spanish>Tiempo de reaparición (s)</Spanish>
+    <Chinese>重生時間（秒）</Chinese>
+    <French>Délai de réapparition (s)</French>
+    <Portuguese>Tempo de retorno (s)</Portuguese>
+    <Russian>Время возрождения (с)</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_ALLOW_COMMENT">
     <English>Pick one or more equipment categories. The player can call in Combat Support if they carry any item from any ticked category (e.g. Laser Designators covers vanilla and mod-supplied designator classes). Categories from unloaded mods drop off the list automatically. Defaults to Laser Designators. For mod-supplied items that don't belong to a registered category, use the Custom Access Items (classnames) field below to add their classnames directly.</English>
-    <Chinese>選取一個或多個裝備類別。玩家只要攜帶任一勾選類別中的物品，即可呼叫戰鬥支援（例如「雷射標定器」涵蓋原版及模組供應的標定器類別）。未載入模組的類別會自動從清單中移除。預設為雷射標定器。若模組供應的物品不屬於任何已註冊類別，請使用下方的「自訂可用物品（類別名稱）」欄位直接加入其類別名稱。</Chinese>
-    <Chinesesimp>选择一个或多个装备类别。玩家只要携带任一已勾选类别中的物品(例如激光指示器涵盖原版及模组自带的指示器类别),即可呼叫战斗支援。未加载模组的类别会自动从列表中移除。默认使用激光指示器。若模组自带物品不属于已注册类别,请使用下方的“自定义可用物资 (类名)”字段直接添加其类名。</Chinesesimp>
+    <Chinese>選取一個或多個裝備類別。玩家只要攜帶任一勾選類別中的物品，即可呼叫戰鬥支援（例如「雷射標定器」涵蓋原版及模組供應的標定器類別）。未載入模組的類別會自動從清單中移除。預設為雷射標定器。若模組供應的物品不屬於任何已註冊類別，請使用下方的「自訂存取物品（類別名稱）」欄位直接加入其類別名稱。</Chinese>
+    <Chinesesimp>选择一个或多个装备类别。玩家只要携带任一已勾选类别中的物品(例如激光指示器涵盖原版及模组自带的指示器类别),即可呼叫战斗支援。未加载模组的类别会自动从列表中移除。默认使用激光指示器。若模组自带物品不属于已注册类别,请使用下方的“自定义访问物品 (类名)”字段直接添加其类名。</Chinesesimp>
     <Spanish>Elija una o más categorías de equipo. El jugador puede solicitar Apoyo de Combate si lleva cualquier artículo de cualquier categoría marcada (p. ej. Designadores Láser cubre las clases de designadores tanto estándar como suministradas por mods). Las categorías de mods no cargados se eliminan automáticamente de la lista. Por defecto, Designadores Láser. Para artículos suministrados por mods que no pertenecen a una categoría registrada, use el campo Artículos de Acceso Personalizados (nombres de clase) más abajo para añadir sus nombres de clase directamente.</Spanish>
-    <French>Choisissez une ou plusieurs catégories d'équipement. Le joueur peut appeler le Soutien au combat s'il porte un objet de n'importe quelle catégorie cochée (ex. Désignateurs laser couvre les classes de désignateurs vanilla et fournies par des mods). Les catégories des mods non chargés disparaissent automatiquement de la liste. Par défaut Désignateurs laser. Pour les objets fournis par un mod qui n'appartiennent à aucune catégorie enregistrée, utilisez le champ Objets d'accès personnalisés (noms de classe) ci-dessous pour ajouter directement leurs noms de classe.</French>
+    <French>Choisissez une ou plusieurs catégories d'équipement. Le joueur peut appeler le Soutien de combat s'il porte un objet de n'importe quelle catégorie cochée (ex. Désignateurs laser couvre les classes de désignateurs vanilla et fournies par des mods). Les catégories des mods non chargés disparaissent automatiquement de la liste. Par défaut Désignateurs laser. Pour les objets fournis par un mod qui n'appartiennent à aucune catégorie enregistrée, utilisez le champ Objets d'accès personnalisés (noms de classe) ci-dessous pour ajouter directement leurs noms de classe.</French>
     <Portuguese>Escolha uma ou mais categorias de equipamento. O jogador pode acionar o Suporte de Combate se estiver portando qualquer item de qualquer categoria marcada (ex.: Designadores a Laser cobre classes de designadores vanilla e fornecidas por mods). Categorias de mods não carregados são removidas automaticamente da lista. Padrão: Designadores a Laser. Para itens fornecidos por mods que não pertencem a uma categoria registrada, use o campo Itens de Acesso Personalizados (nomes de classe) abaixo para adicioná-los diretamente.</Portuguese>
-    <Russian>Выберите одну или несколько категорий снаряжения. Игрок может вызвать боевую поддержку, если несёт при себе любой предмет из любой отмеченной категории (например, "Лазерные целеуказатели" охватывает как штатные, так и модовые классы целеуказателей). Категории из незагруженных модов автоматически исчезают из списка. По умолчанию — лазерные целеуказатели. Для предметов из модов, не подходящих ни под одну зарегистрированную категорию, используйте поле "Пользовательские предметы доступа (класснеймы)" ниже, чтобы добавить их класснеймы напрямую.</Russian>
+    <Russian>Выберите одну или несколько категорий снаряжения. Игрок может вызвать боевую поддержку, если несёт при себе любой предмет из любой отмеченной категории (например, "Лазерные целеуказатели" охватывает как штатные, так и модовые классы целеуказателей). Категории из незагруженных модов автоматически исчезают из списка. По умолчанию — лазерные целеуказатели. Для предметов из модов, не подходящих ни под одну зарегистрированную категорию, используйте поле "Дополнительные предметы доступа (классы)" ниже, чтобы добавить их классы напрямую.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_ERROR1">
     <English>Only one Combat Support module can be used</English>
     <Chinesesimp>只能使用一个作战支持模块</Chinesesimp>
     <Spanish>Solo se puede usar un módulo de apoyo de combate</Spanish>
+    <Chinese>只能使用一個戰鬥支援模組</Chinese>
+    <French>Un seul module Soutien de combat peut être utilisé</French>
+    <Portuguese>Só é possível usar um módulo Apoio de Combate</Portuguese>
+    <Russian>Можно использовать только один модуль боевой поддержки</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_USAGE">
     <English>Place the module and sync it to SUP CAS, SUP Transport and/or SUP Artillery modules. You can also sync your own placed vehicle to it and set its role in its init: this setVariable ["CS_TYPE", "transport"] (or "CAS", "arty", or "hybrid" for one aircraft that both carries troops and flies CAS).</English>
-    <Chinese>放置此模組並將其同步至 SUP CAS、SUP 運輸及／或 SUP 火砲模組。</Chinese>
-    <Chinesesimp>放置该模块并将其同步至近距空中支援、运输及/或火炮支援模块。</Chinesesimp>
-    <Spanish>Coloque el módulo y sincronícelo con los módulos SUP CAS, SUP Transporte y/o SUP Artillería.</Spanish>
-    <French>Placez le module et synchronisez-le avec des modules SUP CAS, SUP Transport et/ou SUP Artillerie.</French>
-    <Portuguese>Posicione o módulo e sincronize-o aos módulos SUP CAS, SUP Transporte e/ou SUP Artilharia.</Portuguese>
-    <Russian>Разместите модуль и синхронизируйте его с модулями SUP CAS, SUP Transport и/или SUP Artillery.</Russian>
+    <Chinese>放置此模組並同步到 SUP CAS、SUP Transport 和／或 SUP Artillery 模組。也可以同步你放置的載具，並在其 init 設定角色：this setVariable ["CS_TYPE", "transport"]（或 "CAS"、"arty"、"hybrid"，hybrid 代表一架同時運兵又執行 CAS 的飛行器）。</Chinese>
+    <Chinesesimp>放置本模块并同步到 SUP CAS、SUP Transport 和/或 SUP Artillery 模块。也可以把你自己放置的载具同步到它，并在载具 init 中设定角色：this setVariable ["CS_TYPE", "transport"]（或 "CAS"、"arty"，或 "hybrid" 表示既载兵又执行 CAS 的同一架飞机）。</Chinesesimp>
+    <Spanish>Coloca el módulo y sincronízalo con módulos SUP CAS, SUP Transport y/o SUP Artillery. También puedes sincronizar un vehículo tuyo y fijar su función en su init: this setVariable ["CS_TYPE", "transport"] (o "CAS", "arty", o "hybrid" para una aeronave que transporta tropas y hace CAS).</Spanish>
+    <French>Placez le module et synchronisez-le avec des modules SUP CAS, SUP Transport et/ou SUP Artillery. Vous pouvez aussi synchroniser avec lui un véhicule que vous avez placé et définir son rôle dans son init: this setVariable ["CS_TYPE", "transport"] (ou "CAS", "arty", ou "hybrid" pour un aéronef qui transporte des troupes et fait aussi du CAS).</French>
+    <Portuguese>Coloque o módulo e sincronize-o aos módulos SUP CAS, SUP Transport e/ou SUP Artillery. Você também pode sincronizar a ele um veículo colocado por você e definir o papel no init: this setVariable ["CS_TYPE", "transport"] (ou "CAS", "arty", ou "hybrid" para uma aeronave que leva tropas e faz CAS).</Portuguese>
+    <Russian>Разместите модуль и синхронизируйте его с модулями SUP CAS, SUP Transport и/или SUP Artillery. Можно также синхронизировать с ним свою размещённую технику и задать роль в её init: this setVariable ["CS_TYPE", "transport"] (или "CAS", "arty", или "hybrid" для одного самолёта, который и возит войска, и выполняет CAS).</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_SINGLEOP">
@@ -202,10 +265,10 @@
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_NOTOPERATOR">
     <English>You are not the assigned Combat Support operator.</English>
-    <Chinese>您不是指定的戰鬥支援操作員。</Chinese>
+    <Chinese>你不是指定的戰鬥支援操作員。</Chinese>
     <Chinesesimp>你不是指定的战斗支援操作员。</Chinesesimp>
     <Spanish>No es el operador de Apoyo de Combate asignado.</Spanish>
-    <French>Vous n'êtes pas l'opérateur assigné du Soutien au combat.</French>
+    <French>Vous n'êtes pas l'opérateur assigné du Soutien de combat.</French>
     <Portuguese>Você não é o operador de Suporte de Combate designado.</Portuguese>
     <Russian>Вы не являетесь назначенным оператором боевой поддержки.</Russian>
 </Key>
@@ -219,12 +282,13 @@
     <Portuguese>MENU DE APOIO</Portuguese>
     <Russian>МЕНЮ ПОДДЕРЖКИ</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_UI_AVAILABLE">
     <English>Combat Support Available</English>
     <Chinesesimp>可用战斗支援</Chinesesimp>
     <Chinese>可用戰鬥支援</Chinese>
     <Spanish>Apoyo de combate disponible</Spanish>
-    <French>Soutien au combat disponible</French>
+    <French>Soutien de combat disponible</French>
     <Portuguese>Apoio de combate disponível</Portuguese>
     <Russian>Доступная огневая поддержка</Russian>
 </Key>
@@ -255,19 +319,34 @@
     <Portuguese>Confirmar</Portuguese>
     <Russian>Подтвердить</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_UI_RELOCATE">
     <English>Relocate Battery</English>
+    <Chinesesimp>转移炮兵连</Chinesesimp>
+    <Chinese>轉移砲兵連</Chinese>
+    <Spanish>Reubicar batería</Spanish>
+    <French>Déplacer la batterie</French>
+    <Portuguese>Realocar bateria</Portuguese>
+    <Russian>Переместить батарею</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_UI_RELOCATE_CLICK">
     <English>Click the map where the battery is to go, then Relocate Battery.</English>
+    <Chinesesimp>在地图上单击炮兵连要去的位置，然后点“转移炮兵连”。</Chinesesimp>
+    <Chinese>在地圖上點選砲兵連要部署的位置，然後按轉移砲兵連。</Chinese>
+    <Spanish>Haz clic en el mapa donde deba ir la batería y luego en Reubicar batería.</Spanish>
+    <French>Cliquez sur la carte à l'endroit où doit aller la batterie, puis sur Déplacer la batterie.</French>
+    <Portuguese>Clique no mapa onde a bateria deve ir e depois em Realocar bateria.</Portuguese>
+    <Russian>Щёлкните на карте, куда переместить батарею, затем «Переместить батарею».</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_UI_NOROUND">
     <English>This battery has no rounds to fire. Pick another battery.</English>
     <Chinesesimp>该炮兵连没有可发射的弹药。请选择其他炮兵连。</Chinesesimp>
     <Chinese>該砲兵連沒有可發射的彈藥。請選擇其他砲兵連。</Chinese>
     <Spanish>Esta batería no tiene munición para disparar. Elige otra batería.</Spanish>
     <French>Cette batterie n'a aucune munition à tirer. Choisissez une autre batterie.</French>
-    <Portuguese>Esta bateria não tem munições para disparar. Escolha outra bateria.</Portuguese>
+    <Portuguese>Esta bateria não tem munição para disparar. Escolha outra bateria.</Portuguese>
     <Russian>У этой батареи нет снарядов. Выберите другую батарею.</Russian>
 </Key>
 <Key ID="STR_ALIVE_CS_UI_RELOCATE_TOO_CLOSE">
@@ -279,34 +358,44 @@
     <Portuguese>Demasiado perto do alvo. Escolha um local mais atrás.</Portuguese>
     <Russian>Слишком близко к цели. Выберите точку подальше.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_UI_RELOCATE_WATER">
     <English>A battery can't set up in the water: pick a spot on land.</English>
+    <Chinesesimp>炮兵连不能在水里布置：请选陆地上的位置。</Chinesesimp>
+    <Chinese>砲兵連無法在水中架設：請在陸地上選點。</Chinese>
+    <Spanish>Una batería no puede instalarse en el agua: elige un punto en tierra.</Spanish>
+    <French>Une batterie ne peut pas s'installer dans l'eau: choisissez un point sur la terre ferme.</French>
+    <Portuguese>Uma bateria não pode se instalar na água: escolha um ponto em terra.</Portuguese>
+    <Russian>Батарею нельзя развернуть в воде: выберите место на суше.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_UI_RTB">
     <English>Order Unit RTB</English>
     <Chinesesimp>命令单位返回基地</Chinesesimp>
     <Chinese>命令單位返回基地</Chinese>
     <Spanish>Ordenar regreso a base</Spanish>
     <French>Ordonner le retour à la base</French>
-    <Portuguese>Ordenar regresso à base</Portuguese>
+    <Portuguese>Ordenar retorno à base</Portuguese>
     <Russian>Приказать вернуться на базу</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_UI_CONFIRM_SMOKE">
     <English>Confirm Smoke</English>
     <Chinesesimp>确认烟雾</Chinesesimp>
     <Chinese>確認煙霧</Chinese>
     <Spanish>Confirmar humo</Spanish>
     <French>Confirmer la fumée</French>
-    <Portuguese>Confirmar fumo</Portuguese>
+    <Portuguese>Confirmar fumaça</Portuguese>
     <Russian>Подтвердить дым</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_UI_NEW_SMOKE">
     <English>New Smoke</English>
     <Chinesesimp>新烟雾</Chinesesimp>
     <Chinese>新煙霧</Chinese>
     <Spanish>Nuevo humo</Spanish>
     <French>Nouvelle fumée</French>
-    <Portuguese>Novo fumo</Portuguese>
+    <Portuguese>Nova fumaça</Portuguese>
     <Russian>Новый дым</Russian>
 </Key>
 <Key ID="STR_ALIVE_CS_UI_BEHAVIOUR">
@@ -318,12 +407,13 @@
     <Portuguese>Comportamento</Portuguese>
     <Russian>Поведение</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_UI_SITREP">
     <English>SITREP</English>
-    <Chinesesimp>态势报告</Chinesesimp>
-    <Chinese>態勢報告</Chinese>
+    <Chinesesimp>情况报告</Chinesesimp>
+    <Chinese>SITREP</Chinese>
     <Spanish>INFORME</Spanish>
-    <French>RAPPORT</French>
+    <French>SITREP</French>
     <Portuguese>RELATÓRIO</Portuguese>
     <Russian>СВОДКА</Russian>
 </Key>
@@ -462,31 +552,34 @@
     <Portuguese>A bateria desloca-se para ter o alvo ao alcance</Portuguese>
     <Russian>Батарея выдвигается, чтобы цель оказалась в зоне досягаемости</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_UI_ARTY_RTB">
     <English>Battery is returning to base</English>
     <Chinesesimp>炮兵连正在返回基地</Chinesesimp>
     <Chinese>砲兵連正在返回基地</Chinese>
     <Spanish>La batería regresa a la base</Spanish>
     <French>La batterie rentre à la base</French>
-    <Portuguese>A bateria regressa à base</Portuguese>
+    <Portuguese>A bateria está retornando à base</Portuguese>
     <Russian>Батарея возвращается на базу</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_UI_ARTY_OUT_OF_RANGE">
     <English>Battery is out of range - order it to reposition below</English>
     <Chinesesimp>炮兵连超出射程，请在下方命令其转移阵地</Chinesesimp>
     <Chinese>砲兵連超出射程，請在下方命令其轉移陣地</Chinese>
     <Spanish>La batería está fuera de alcance: ordénale reposicionarse abajo</Spanish>
-    <French>La batterie est hors de portée : ordonnez-lui de se repositionner ci-dessous</French>
+    <French>La batterie est hors de portée: ordonnez-lui de se repositionner ci-dessous</French>
     <Portuguese>A bateria está fora de alcance: ordene-lhe que se reposicione abaixo</Portuguese>
     <Russian>Батарея вне досягаемости — прикажите ей сменить позицию ниже</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_UI_ARTY_NO_AMMO">
     <English>Battery is out of ammunition</English>
     <Chinesesimp>炮兵连弹药耗尽</Chinesesimp>
     <Chinese>砲兵連彈藥耗盡</Chinese>
     <Spanish>La batería se ha quedado sin munición</Spanish>
     <French>La batterie est à court de munitions</French>
-    <Portuguese>A bateria ficou sem munições</Portuguese>
+    <Portuguese>A bateria ficou sem munição</Portuguese>
     <Russian>У батареи кончились боеприпасы</Russian>
 </Key>
 <Key ID="STR_ALIVE_CS_UI_ORDNANCE">
@@ -498,35 +591,45 @@
     <Portuguese>MUNIÇÕES</Portuguese>
     <Russian>БОЕПРИПАСЫ</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_UI_CAS_DESC_ATTACK">
     <English>Unit will move to location, provide Close Air Support and engage all painted targets</English>
     <Chinesesimp>单位将前往该位置，提供近距离空中支援并攻击所有标定目标</Chinesesimp>
-    <Chinese>單位將前往該位置，提供近距離空中支援並攻擊所有標定目標</Chinese>
+    <Chinese>單位將前往該位置，提供近距空中支援並攻擊所有標定目標</Chinese>
     <Spanish>La unidad irá a la ubicación, dará apoyo aéreo cercano y atacará todos los objetivos marcados</Spanish>
     <French>L'unité se rendra sur place, fournira un appui aérien rapproché et attaquera toutes les cibles désignées</French>
     <Portuguese>A unidade irá ao local, dará apoio aéreo próximo e atacará todos os alvos marcados</Portuguese>
     <Russian>Подразделение выдвинется к месту, обеспечит непосредственную авиаподдержку и атакует все отмеченные цели</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_UI_CAS_DESC_LOITER">
     <English>Orbits the location at the chosen altitude. On Hold fire it only watches; on Fire at will it engages hostiles it sees</English>
-    <Chinesesimp>单位将前往该位置并在所选高度盘旋。停火时只观察；自由开火时会掩护该区域并攻击发现的敌人</Chinesesimp>
-    <Chinese>單位將前往該位置並在所選高度盤旋。停火時只觀察；自由開火時會掩護該區域並攻擊發現的敵人</Chinese>
-    <Spanish>La unidad irá a la ubicación y la orbitará a la altitud elegida. Con Alto el fuego solo observa; con Fuego a discreción cubre la zona y ataca a los hostiles que vea</Spanish>
-    <French>L'unité se rendra sur place et tournera au-dessus à l'altitude choisie. En Cessez-le-feu elle observe seulement ; en Feu à volonté elle couvre la zone et attaque les ennemis qu'elle voit</French>
-    <Portuguese>A unidade irá ao local e orbitará à altitude escolhida. Com Cessar fogo apenas observa; com Fogo à vontade cobre a área e ataca os hostis que vir</Portuguese>
-    <Russian>Подразделение выдвинется к месту и будет кружить на выбранной высоте. При «Не стрелять» только наблюдает; при «Огонь по готовности» прикрывает район и атакует замеченного противника</Russian>
+    <Chinesesimp>以选定高度在该位置上空盘旋。“禁止开火”时只观察；“自由开火”时攻击它发现的敌人</Chinesesimp>
+    <Chinese>在指定高度繞該位置盤旋。禁止開火時只觀察；自由開火時攻擊看到的敵人</Chinese>
+    <Spanish>Orbita el lugar a la altitud elegida. Con No abrir fuego solo observa; con Fuego a discreción ataca a los hostiles que ve</Spanish>
+    <French>Orbite autour du lieu à l'altitude choisie. Sur Ne pas tirer, il se contente d'observer; sur Feu à volonté, il engage les hostiles qu'il voit</French>
+    <Portuguese>Orbita o local na altitude escolhida. Em Não abrir fogo apenas observa; em Fogo à vontade engaja os hostis que vê</Portuguese>
+    <Russian>Кружит над местом на выбранной высоте. На «Не стрелять» только наблюдает; на «Огонь по готовности» атакует замеченных врагов</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_UI_CAS_DESC_ESCORT">
     <English>Flies to you and circles you as you move, on foot or in a vehicle, a little ahead of your direction of travel. Ends when you are killed, when it is given another task or when the time runs out</English>
+    <Chinesesimp>飞到你身边，在你步行或乘车移动时绕着你盘旋，略偏向你前进方向。当你阵亡、它接到其他任务或时间用尽时结束</Chinesesimp>
+    <Chinese>飛到你身邊並隨你移動盤旋，不論步行或乘車，略超前於你的行進方向。在你陣亡、它接到其他任務或時間到時結束</Chinese>
+    <Spanish>Vuela hasta ti y te orbita mientras te mueves, a pie o en un vehículo, un poco por delante en tu dirección de marcha. Termina cuando mueres, cuando recibe otra tarea o cuando se acaba el tiempo</Spanish>
+    <French>Vient vers vous et tourne autour de vous pendant que vous vous déplacez, à pied ou en véhicule, un peu en avant de votre direction de marche. Prend fin quand vous êtes tué, qu'une autre tâche lui est donnée ou que le temps est écoulé</French>
+    <Portuguese>Voa até você e circula enquanto você se move, a pé ou em veículo, um pouco à frente da sua direção. Termina quando você morre, quando recebe outra tarefa ou quando o tempo acaba</Portuguese>
+    <Russian>Летит к вам и кружит над вами, пока вы движетесь, пешком или в машине, чуть впереди по направлению движения. Прекращает, когда вас убивают, когда получает другую задачу или когда выходит время</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_UI_CAS_DESC_ROE">
     <English>Engages every hostile in the area, drones included. Lase a target and the pilot hits it first. Pick a weapon below to force it</English>
-    <Chinesesimp>单位攻击目标区域内所有敌人，包括无人载具。用激光标定目标即可手动指定，飞行员会优先攻击你的激光。自动模式先用最合适的武器，弹药耗尽时切换；在下方选择具体武器可强制使用</Chinesesimp>
-    <Chinese>單位攻擊目標區域內所有敵人，包括無人載具。用雷射標定目標即可手動指定，飛行員會優先攻擊你的雷射。自動模式先用最合適的武器，彈藥耗盡時切換；在下方選擇具體武器可強制使用</Chinese>
-    <Spanish>La unidad ataca a todos los hostiles de la zona objetivo, incluidos los vehículos no tripulados. Ilumina un objetivo con láser para designarlo: el piloto dará prioridad a tu láser. Automático usa primero la mejor arma y cambia al agotarse la munición; elige un arma abajo para forzarla</Spanish>
-    <French>L'unité attaque tous les ennemis de la zone cible, véhicules sans équipage compris. Désignez une cible au laser pour la choisir : le pilote donnera la priorité à votre laser. Automatique utilise d'abord la meilleure arme et change quand les munitions s'épuisent ; choisissez une arme ci-dessous pour l'imposer</French>
-    <Portuguese>A unidade ataca todos os hostis na área alvo, incluindo veículos não tripulados. Marque um alvo com laser para o designar: o piloto dará prioridade ao seu laser. Automático usa primeiro a melhor arma e troca quando as munições acabam; escolha uma arma abaixo para a forçar</Portuguese>
-    <Russian>Подразделение атакует всех противников в районе цели, включая беспилотную технику. Подсветите цель лазером, чтобы указать её вручную — пилот отдаст приоритет вашему лазеру. «Автоматически» — сначала лучшее оружие, затем смена по мере расхода; выберите оружие ниже, чтобы задать его</Russian>
+    <Chinesesimp>攻击区域内所有敌人，包括无人机。用激光照射目标，飞行员会优先打它。在下方选择武器可强制使用</Chinesesimp>
+    <Chinese>攻擊區域內所有敵人，包括無人機。用雷射照射目標，飛行員會先打它。在下方選武器可強制使用</Chinese>
+    <Spanish>Ataca a todos los hostiles de la zona, drones incluidos. Marca un objetivo con láser y el piloto lo ataca primero. Elige un arma abajo para forzarla</Spanish>
+    <French>Engage tous les hostiles de la zone, drones compris. Désignez une cible au laser et le pilote la frappe en premier. Choisissez une arme ci-dessous pour l'imposer</French>
+    <Portuguese>A unidade ataca todos os hostis na área alvo, incluindo veículos não tripulados. Marque um alvo com laser para o designar: o piloto dará prioridade ao seu laser. Automático usa primeiro a melhor arma e troca quando a munição acaba; escolha uma arma abaixo para a forçar</Portuguese>
+    <Russian>Атакует все враждебные цели в зоне, включая дроны. Подсветите цель лазером, и пилот ударит по ней первой. Выберите оружие ниже, чтобы приказать применить его</Russian>
 </Key>
 <Key ID="STR_ALIVE_CS_UI_ROE">
     <English>RULES OF ENGAGEMENT</English>
@@ -573,22 +676,24 @@
     <Portuguese>A unidade está fora de combate</Portuguese>
     <Russian>Подразделение небоеспособно</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_UI_UNIT_ON_MISSION">
     <English>Unit is on a mission, you may abort or change the current task</English>
     <Chinesesimp>单位正在执行任务，你可以中止或更改当前任务</Chinesesimp>
     <Chinese>單位正在執行任務，你可以中止或更改目前任務</Chinese>
     <Spanish>La unidad está en una misión; puedes cancelar o cambiar la tarea actual</Spanish>
-    <French>L'unité est en mission ; vous pouvez annuler ou changer la tâche en cours</French>
+    <French>L'unité est en mission; vous pouvez annuler ou changer la tâche en cours</French>
     <Portuguese>A unidade está numa missão; pode cancelar ou mudar a tarefa atual</Portuguese>
     <Russian>Подразделение на задании, можно отменить или изменить текущую задачу</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_UI_UNIT_RTB">
     <English>Unit is RTB</English>
     <Chinesesimp>单位正在返回基地</Chinesesimp>
     <Chinese>單位正在返回基地</Chinese>
     <Spanish>La unidad regresa a la base</Spanish>
     <French>L'unité rentre à la base</French>
-    <Portuguese>A unidade regressa à base</Portuguese>
+    <Portuguese>A unidade está retornando à base</Portuguese>
     <Russian>Подразделение возвращается на базу</Russian>
 </Key>
 <Key ID="STR_ALIVE_CS_UI_TASK">
@@ -609,31 +714,34 @@
     <Portuguese>Selecione uma tarefa</Portuguese>
     <Russian>Выберите задачу</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_UI_TR_PICKUP">
     <English>Unit will move to location and wait for a smoke visual and confirmation (EVAC)</English>
     <Chinesesimp>单位将前往该位置，等待看到烟雾并确认（撤离）</Chinesesimp>
     <Chinese>單位將前往該位置，等待看到煙霧並確認（撤離）</Chinese>
     <Spanish>La unidad irá a la ubicación y esperará a ver humo y la confirmación (EVAC)</Spanish>
     <French>L'unité se rendra sur place et attendra de voir la fumée et la confirmation (EVAC)</French>
-    <Portuguese>A unidade irá ao local e aguardará ver fumo e a confirmação (EVAC)</Portuguese>
+    <Portuguese>A unidade irá ao local e aguardará ver fumaça e a confirmação (EVAC)</Portuguese>
     <Russian>Подразделение выдвинется к месту и будет ждать дыма и подтверждения (ЭВАКУАЦИЯ)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_UI_TR_LAND">
     <English>Unit will move to coordinates and land the helicopter at the pilot's discretion (DROP)</English>
     <Chinesesimp>单位将前往坐标，由飞行员自行决定降落直升机（投送）</Chinesesimp>
     <Chinese>單位將前往座標，由飛行員自行決定降落直升機（投送）</Chinese>
     <Spanish>La unidad irá a las coordenadas y aterrizará el helicóptero a criterio del piloto (DESEMBARCO)</Spanish>
     <French>L'unité se rendra aux coordonnées et posera l'hélicoptère à la discrétion du pilote (DÉPOSE)</French>
-    <Portuguese>A unidade irá às coordenadas e aterrará o helicóptero a critério do piloto (LARGADA)</Portuguese>
+    <Portuguese>A unidade irá às coordenadas e pousará o helicóptero a critério do piloto (LARGADA)</Portuguese>
     <Russian>Подразделение выдвинется к координатам и посадит вертолёт на усмотрение пилота (ВЫСАДКА)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_UI_TR_LAND_ENG_OFF">
     <English>Unit will move to coordinates, land the helicopter at the pilot's discretion and shut down its engine (DROP)</English>
     <Chinesesimp>单位将前往坐标，由飞行员自行决定降落直升机并关闭引擎（投送）</Chinesesimp>
     <Chinese>單位將前往座標，由飛行員自行決定降落直升機並關閉引擎（投送）</Chinese>
     <Spanish>La unidad irá a las coordenadas, aterrizará el helicóptero a criterio del piloto y apagará el motor (DESEMBARCO)</Spanish>
     <French>L'unité se rendra aux coordonnées, posera l'hélicoptère à la discrétion du pilote et coupera le moteur (DÉPOSE)</French>
-    <Portuguese>A unidade irá às coordenadas, aterrará o helicóptero a critério do piloto e desligará o motor (LARGADA)</Portuguese>
+    <Portuguese>A unidade irá às coordenadas, pousará o helicóptero a critério do piloto e desligará o motor (LARGADA)</Portuguese>
     <Russian>Подразделение выдвинется к координатам, посадит вертолёт на усмотрение пилота и заглушит двигатель (ВЫСАДКА)</Russian>
 </Key>
 <Key ID="STR_ALIVE_CS_UI_TR_MOVE">
@@ -681,31 +789,34 @@
     <Portuguese>A unidade irá às coordenadas indicadas e soltará a carga içada</Portuguese>
     <Russian>Подразделение выдвинется к указанным координатам и отцепит груз</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_UI_TR_MEDEVAC">
     <English>Unit will land at the marked position; load your wounded and clear it to leave. They're treated at base and flown back to you</English>
     <Chinesesimp>单位将降落在标记位置；装载伤员并允许其离开。伤员会在基地接受治疗后被送回你身边</Chinesesimp>
     <Chinese>單位將降落在標記位置；裝載傷員並允許其離開。傷員會在基地接受治療後被送回你身邊</Chinese>
     <Spanish>La unidad aterrizará en la posición marcada; carga a tus heridos y autorízala a partir. Se les trata en la base y se les trae de vuelta</Spanish>
-    <French>L'unité se posera à la position marquée ; chargez vos blessés et autorisez-la à partir. Ils sont soignés à la base et vous sont ramenés</French>
-    <Portuguese>A unidade aterrará na posição marcada; carregue os feridos e autorize a partida. São tratados na base e trazidos de volta</Portuguese>
+    <French>L'unité se posera à la position marquée; chargez vos blessés et autorisez-la à partir. Ils sont soignés à la base et vous sont ramenés</French>
+    <Portuguese>A unidade pousará na posição marcada; carregue os feridos e autorize a partida. São tratados na base e trazidos de volta</Portuguese>
     <Russian>Подразделение сядет в отмеченной точке; погрузите раненых и разрешите взлёт. Их вылечат на базе и привезут обратно</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_UI_TR_WAIT_SMOKE">
     <English>Unit is waiting for smoke</English>
     <Chinesesimp>单位正在等待烟雾</Chinesesimp>
     <Chinese>單位正在等待煙霧</Chinese>
     <Spanish>La unidad espera el humo</Spanish>
     <French>L'unité attend la fumée</French>
-    <Portuguese>A unidade aguarda o fumo</Portuguese>
+    <Portuguese>A unidade aguarda a fumaça</Portuguese>
     <Russian>Подразделение ждёт дыма</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_UI_TR_WAIT_SMOKE_CONFIRM">
     <English>Unit is waiting for smoke confirmation</English>
     <Chinesesimp>单位正在等待烟雾确认</Chinesesimp>
     <Chinese>單位正在等待煙霧確認</Chinese>
     <Spanish>La unidad espera la confirmación del humo</Spanish>
     <French>L'unité attend la confirmation de la fumée</French>
-    <Portuguese>A unidade aguarda a confirmação do fumo</Portuguese>
+    <Portuguese>A unidade aguarda a confirmação da fumaça</Portuguese>
     <Russian>Подразделение ждёт подтверждения дыма</Russian>
 </Key>
 <Key ID="STR_ALIVE_CS_UI_TR_WAIT_CARGO">
@@ -727,678 +838,786 @@
     <Russian>Подразделение выполняет медэвакуацию</Russian>
 </Key>
 <!-- Combat Support radio messages (AI-translated; native-speaker review welcome) -->
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_01">
     <English>Copy that, %1 is moving to %2%3 to provide CAS. Out.</English>
     <Chinesesimp>收到，%1 正前往 %2%3 提供近距离空中支援。完毕。</Chinesesimp>
-    <Chinese>收到，%1 正前往 %2%3 提供近距離空中支援。完畢。</Chinese>
+    <Chinese>收到，%1 正前往 %2%3 提供近距空中支援。通話完畢。</Chinese>
     <Spanish>Recibido, %1 se dirige a %2%3 para dar apoyo aéreo cercano. Corto.</Spanish>
     <French>Bien reçu, %1 se dirige vers %2%3 pour l'appui aérien rapproché. Terminé.</French>
-    <Portuguese>Entendido, %1 dirige-se a %2%3 para dar apoio aéreo próximo. Terminado.</Portuguese>
+    <Portuguese>Entendido, %1 dirige-se a %2%3 para dar apoio aéreo próximo. Câmbio final.</Portuguese>
     <Russian>Вас понял, %1 выдвигается к %2%3 для непосредственной авиаподдержки. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_02">
     <English>%1 is RTB. Out.</English>
     <Chinesesimp>%1 正在返回基地。完毕。</Chinesesimp>
-    <Chinese>%1 正在返回基地。完畢。</Chinese>
+    <Chinese>%1 正在返回基地。通話完畢。</Chinese>
     <Spanish>%1 regresa a la base. Corto.</Spanish>
     <French>%1 rentre à la base. Terminé.</French>
-    <Portuguese>%1 regressa à base. Terminado.</Portuguese>
+    <Portuguese>%1 está retornando à base. Câmbio final.</Portuguese>
     <Russian>%1 возвращается на базу. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_03">
     <English>%1 is at parking position. Out.</English>
     <Chinesesimp>%1 已到达停机位。完毕。</Chinesesimp>
-    <Chinese>%1 已到達停機位。完畢。</Chinese>
+    <Chinese>%1 已到達停機位。通話完畢。</Chinese>
     <Spanish>%1 está en su posición de estacionamiento. Corto.</Spanish>
     <French>%1 est à sa place de stationnement. Terminé.</French>
-    <Portuguese>%1 está na posição de estacionamento. Terminado.</Portuguese>
+    <Portuguese>%1 está na posição de estacionamento. Câmbio final.</Portuguese>
     <Russian>%1 на стоянке. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_04">
     <English>%1 is at base. Out.</English>
     <Chinesesimp>%1 已在基地。完毕。</Chinesesimp>
-    <Chinese>%1 已在基地。完畢。</Chinese>
+    <Chinese>%1 已在基地。通話完畢。</Chinese>
     <Spanish>%1 está en la base. Corto.</Spanish>
     <French>%1 est à la base. Terminé.</French>
-    <Portuguese>%1 está na base. Terminado.</Portuguese>
+    <Portuguese>%1 está na base. Câmbio final.</Portuguese>
     <Russian>%1 на базе. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_05">
     <English>Copy that, %1 is moving to %2%3 to loiter. Out.</English>
     <Chinesesimp>收到，%1 正前往 %2%3 盘旋待命。完毕。</Chinesesimp>
-    <Chinese>收到，%1 正前往 %2%3 盤旋待命。完畢。</Chinese>
+    <Chinese>收到，%1 正前往 %2%3 盤旋待命。通話完畢。</Chinese>
     <Spanish>Recibido, %1 se dirige a %2%3 para mantenerse en espera. Corto.</Spanish>
     <French>Bien reçu, %1 se dirige vers %2%3 pour tourner en attente. Terminé.</French>
-    <Portuguese>Entendido, %1 dirige-se a %2%3 para ficar em espera. Terminado.</Portuguese>
+    <Portuguese>Entendido, %1 dirige-se a %2%3 para ficar em espera. Câmbio final.</Portuguese>
     <Russian>Вас понял, %1 выдвигается к %2%3 для барражирования. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_06">
     <English>%1 is holding position and waiting for further orders. Out.</English>
     <Chinesesimp>%1 正在原地待命，等待进一步命令。完毕。</Chinesesimp>
-    <Chinese>%1 正在原地待命，等待進一步命令。完畢。</Chinese>
+    <Chinese>%1 正在原地待命，等待進一步命令。通話完畢。</Chinese>
     <Spanish>%1 mantiene la posición y espera nuevas órdenes. Corto.</Spanish>
     <French>%1 tient sa position et attend de nouveaux ordres. Terminé.</French>
-    <Portuguese>%1 mantém a posição e aguarda novas ordens. Terminado.</Portuguese>
+    <Portuguese>%1 mantém a posição e aguarda novas ordens. Câmbio final.</Portuguese>
     <Russian>%1 удерживает позицию и ждёт дальнейших приказов. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_07">
     <English>Copy that, %1 is moving into position to engage target area at %2%3. Out.</English>
     <Chinesesimp>收到，%1 正进入阵位攻击 %2%3 的目标区域。完毕。</Chinesesimp>
-    <Chinese>收到，%1 正進入陣位攻擊 %2%3 的目標區域。完畢。</Chinese>
+    <Chinese>收到，%1 正進入陣位攻擊 %2%3 的目標區域。通話完畢。</Chinese>
     <Spanish>Recibido, %1 se coloca en posición para atacar la zona objetivo en %2%3. Corto.</Spanish>
     <French>Bien reçu, %1 se met en position pour attaquer la zone cible en %2%3. Terminé.</French>
-    <Portuguese>Entendido, %1 posiciona-se para atacar a área alvo em %2%3. Terminado.</Portuguese>
+    <Portuguese>Entendido, %1 posiciona-se para atacar a área alvo em %2%3. Câmbio final.</Portuguese>
     <Russian>Вас понял, %1 занимает позицию для атаки района цели в %2%3. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_08">
     <English>Copy that, %1 is moving into position to start attack run at %2%3. Out.</English>
     <Chinesesimp>收到，%1 正进入阵位，准备在 %2%3 开始攻击航路。完毕。</Chinesesimp>
-    <Chinese>收到，%1 正進入陣位，準備在 %2%3 開始攻擊航路。完畢。</Chinese>
+    <Chinese>收到，%1 正進入陣位，準備在 %2%3 開始攻擊航路。通話完畢。</Chinese>
     <Spanish>Recibido, %1 se coloca en posición para iniciar la pasada de ataque en %2%3. Corto.</Spanish>
     <French>Bien reçu, %1 se met en position pour commencer sa passe d'attaque en %2%3. Terminé.</French>
-    <Portuguese>Entendido, %1 posiciona-se para iniciar a passagem de ataque em %2%3. Terminado.</Portuguese>
+    <Portuguese>Entendido, %1 posiciona-se para iniciar a passagem de ataque em %2%3. Câmbio final.</Portuguese>
     <Russian>Вас понял, %1 занимает позицию для захода на атаку в %2%3. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_09">
     <English>%1 is engaging the target area. Out.</English>
     <Chinesesimp>%1 正在攻击目标区域。完毕。</Chinesesimp>
-    <Chinese>%1 正在攻擊目標區域。完畢。</Chinese>
+    <Chinese>%1 正在攻擊目標區域。通話完畢。</Chinese>
     <Spanish>%1 ataca la zona objetivo. Corto.</Spanish>
     <French>%1 attaque la zone cible. Terminé.</French>
-    <Portuguese>%1 ataca a área alvo. Terminado.</Portuguese>
+    <Portuguese>%1 ataca a área alvo. Câmbio final.</Portuguese>
     <Russian>%1 атакует район цели. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_10">
     <English>%1 is locating enemy target. Out.</English>
     <Chinesesimp>%1 正在搜索敌方目标。完毕。</Chinesesimp>
-    <Chinese>%1 正在搜索敵方目標。完畢。</Chinese>
+    <Chinese>%1 正在搜索敵方目標。通話完畢。</Chinese>
     <Spanish>%1 busca el objetivo enemigo. Corto.</Spanish>
     <French>%1 recherche la cible ennemie. Terminé.</French>
-    <Portuguese>%1 procura o alvo inimigo. Terminado.</Portuguese>
+    <Portuguese>%1 procura o alvo inimigo. Câmbio final.</Portuguese>
     <Russian>%1 ищет цель противника. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_11">
     <English>Copy that, %1 is inbound to provide overwatch at %2 %3. Out.</English>
     <Chinesesimp>收到，%1 正前往 %2 %3 提供警戒掩护。完毕。</Chinesesimp>
-    <Chinese>收到，%1 正前往 %2 %3 提供警戒掩護。完畢。</Chinese>
+    <Chinese>收到，%1 正前往 %2 %3 提供警戒掩護。通話完畢。</Chinese>
     <Spanish>Recibido, %1 va de camino para dar cobertura en %2 %3. Corto.</Spanish>
     <French>Bien reçu, %1 arrive pour assurer la couverture en %2 %3. Terminé.</French>
-    <Portuguese>Entendido, %1 a caminho para dar cobertura em %2 %3. Terminado.</Portuguese>
+    <Portuguese>Entendido, %1 a caminho para dar cobertura em %2 %3. Câmbio final.</Portuguese>
     <Russian>Вас понял, %1 выдвигается для прикрытия в %2 %3. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_12">
     <English>%1 is moving to %2%3 for pickup. Out.</English>
     <Chinesesimp>%1 正前往 %2%3 接人。完毕。</Chinesesimp>
-    <Chinese>%1 正前往 %2%3 接人。完畢。</Chinese>
+    <Chinese>%1 正前往 %2%3 接人。通話完畢。</Chinese>
     <Spanish>%1 se dirige a %2%3 para la recogida. Corto.</Spanish>
     <French>%1 se dirige vers %2%3 pour l'embarquement. Terminé.</French>
-    <Portuguese>%1 dirige-se a %2%3 para a recolha. Terminado.</Portuguese>
+    <Portuguese>%1 dirige-se a %2%3 para o embarque. Câmbio final.</Portuguese>
     <Russian>%1 выдвигается к %2%3 для подбора. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_13">
     <English>%1 has arrived at pickup point, deploy IR marker to confirm landing position. Over.</English>
     <Chinesesimp>%1 已到达接人点，请放置红外标记确认降落位置。请回答。</Chinesesimp>
     <Chinese>%1 已到達接人點，請放置紅外標記確認降落位置。請回答。</Chinese>
     <Spanish>%1 ha llegado al punto de recogida; despliega un marcador IR para confirmar la zona de aterrizaje. Cambio.</Spanish>
     <French>%1 est arrivé au point d'embarquement, déployez un marqueur IR pour confirmer la zone d'atterrissage. À vous.</French>
-    <Portuguese>%1 chegou ao ponto de recolha; coloque um marcador IV para confirmar a zona de aterragem. Escuto.</Portuguese>
+    <Portuguese>%1 chegou ao ponto de embarque; coloque um marcador IV para confirmar a zona de pouso. Câmbio.</Portuguese>
     <Russian>%1 прибыл в точку подбора, поставьте ИК-маркер для подтверждения места посадки. Приём.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_14">
     <English>%1 has arrived at pickup point, pop smoke to confirm landing position. Over.</English>
     <Chinesesimp>%1 已到达接人点，请放烟确认降落位置。请回答。</Chinesesimp>
     <Chinese>%1 已到達接人點，請放煙確認降落位置。請回答。</Chinese>
     <Spanish>%1 ha llegado al punto de recogida; lanza humo para confirmar la zona de aterrizaje. Cambio.</Spanish>
     <French>%1 est arrivé au point d'embarquement, lancez une fumigène pour confirmer la zone d'atterrissage. À vous.</French>
-    <Portuguese>%1 chegou ao ponto de recolha; lance fumo para confirmar a zona de aterragem. Escuto.</Portuguese>
+    <Portuguese>%1 chegou ao ponto de embarque; lance fumaça para confirmar a zona de pouso. Câmbio.</Portuguese>
     <Russian>%1 прибыл в точку подбора, бросьте дым для подтверждения места посадки. Приём.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_15">
     <English>%1 is still waiting for that IR marker. Over.</English>
     <Chinesesimp>%1 仍在等待红外标记。请回答。</Chinesesimp>
     <Chinese>%1 仍在等待紅外標記。請回答。</Chinese>
     <Spanish>%1 sigue esperando ese marcador IR. Cambio.</Spanish>
     <French>%1 attend toujours ce marqueur IR. À vous.</French>
-    <Portuguese>%1 continua à espera desse marcador IV. Escuto.</Portuguese>
+    <Portuguese>%1 continua esperando esse marcador IV. Câmbio.</Portuguese>
     <Russian>%1 всё ещё ждёт ИК-маркер. Приём.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_16">
     <English>%1 is still waiting for that smoke. Over.</English>
     <Chinesesimp>%1 仍在等待烟雾。请回答。</Chinesesimp>
     <Chinese>%1 仍在等待煙霧。請回答。</Chinese>
     <Spanish>%1 sigue esperando ese humo. Cambio.</Spanish>
     <French>%1 attend toujours cette fumée. À vous.</French>
-    <Portuguese>%1 continua à espera desse fumo. Escuto.</Portuguese>
+    <Portuguese>%1 continua esperando essa fumaça. Câmbio.</Portuguese>
     <Russian>%1 всё ещё ждёт дым. Приём.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_17">
     <English>We see %1 marker, do you confirm? Over.</English>
     <Chinesesimp>我们看到 %1 标记，请确认？请回答。</Chinesesimp>
     <Chinese>我們看到 %1 標記，請確認？請回答。</Chinese>
     <Spanish>Vemos un marcador %1, ¿lo confirmas? Cambio.</Spanish>
-    <French>Nous voyons un marqueur %1, confirmez-vous ? À vous.</French>
-    <Portuguese>Vemos um marcador %1, confirma? Escuto.</Portuguese>
+    <French>Nous voyons un marqueur %1, confirmez-vous? À vous.</French>
+    <Portuguese>Vemos um marcador %1, confirma? Câmbio.</Portuguese>
     <Russian>Видим маркер: %1, подтверждаете? Приём.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_18">
     <English>We see %1 smoke, do you confirm? Over.</English>
     <Chinesesimp>我们看到 %1 烟雾，请确认？请回答。</Chinesesimp>
     <Chinese>我們看到 %1 煙霧，請確認？請回答。</Chinese>
     <Spanish>Vemos humo %1, ¿lo confirmas? Cambio.</Spanish>
-    <French>Nous voyons une fumée %1, confirmez-vous ? À vous.</French>
-    <Portuguese>Vemos fumo %1, confirma? Escuto.</Portuguese>
+    <French>Nous voyons une fumée %1, confirmez-vous? À vous.</French>
+    <Portuguese>Vemos fumaça %1, confirma? Câmbio.</Portuguese>
     <Russian>Видим дым: %1, подтверждаете? Приём.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_19">
     <English>This is %1, please respond, is that %2 marker yours? Over.</English>
     <Chinesesimp>这里是 %1，请回答，那个 %2 标记是你们的吗？请回答。</Chinesesimp>
     <Chinese>這裡是 %1，請回答，那個 %2 標記是你們的嗎？請回答。</Chinese>
-    <Spanish>Aquí %1, responde, ¿ese marcador %2 es vuestro? Cambio.</Spanish>
-    <French>Ici %1, répondez, ce marqueur %2 est-il le vôtre ? À vous.</French>
-    <Portuguese>Aqui %1, responda, esse marcador %2 é vosso? Escuto.</Portuguese>
+    <Spanish>Aquí %1, responde, ¿ese marcador %2 es tuyo? Cambio.</Spanish>
+    <French>Ici %1, répondez, ce marqueur %2 est-il le vôtre? À vous.</French>
+    <Portuguese>Aqui %1, responda, esse marcador %2 é de vocês? Câmbio.</Portuguese>
     <Russian>Говорит %1, ответьте, маркер %2 ваш? Приём.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_20">
     <English>This is %1, please respond, is that %2 smoke yours? Over.</English>
     <Chinesesimp>这里是 %1，请回答，那个 %2 烟雾是你们的吗？请回答。</Chinesesimp>
     <Chinese>這裡是 %1，請回答，那個 %2 煙霧是你們的嗎？請回答。</Chinese>
-    <Spanish>Aquí %1, responde, ¿ese humo %2 es vuestro? Cambio.</Spanish>
-    <French>Ici %1, répondez, cette fumée %2 est-elle la vôtre ? À vous.</French>
-    <Portuguese>Aqui %1, responda, esse fumo %2 é vosso? Escuto.</Portuguese>
+    <Spanish>Aquí %1, responde, ¿ese humo %2 es tuyo? Cambio.</Spanish>
+    <French>Ici %1, répondez, cette fumée %2 est-elle la vôtre? À vous.</French>
+    <Portuguese>Aqui %1, responda, essa fumaça %2 é de vocês? Câmbio.</Portuguese>
     <Russian>Говорит %1, ответьте, дым %2 ваш? Приём.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_21">
     <English>Copy that, pop another marker to confirm LZ. Out.</English>
     <Chinesesimp>收到，请再放一个标记确认降落区。完毕。</Chinesesimp>
-    <Chinese>收到，請再放一個標記確認降落區。完畢。</Chinese>
+    <Chinese>收到，請再放一個標記確認降落區。通話完畢。</Chinese>
     <Spanish>Recibido, lanza otro marcador para confirmar la zona de aterrizaje. Corto.</Spanish>
     <French>Bien reçu, posez un autre marqueur pour confirmer la zone d'atterrissage. Terminé.</French>
-    <Portuguese>Entendido, coloque outro marcador para confirmar a zona de aterragem. Terminado.</Portuguese>
+    <Portuguese>Entendido, coloque outro marcador para confirmar a zona de pouso. Câmbio final.</Portuguese>
     <Russian>Вас понял, поставьте ещё один маркер для подтверждения площадки. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_22">
     <English>Copy that, secure LZ. Out.</English>
     <Chinesesimp>收到，请确保降落区安全。完毕。</Chinesesimp>
-    <Chinese>收到，請確保降落區安全。完畢。</Chinese>
-    <Spanish>Recibido, asegurad la zona de aterrizaje. Corto.</Spanish>
+    <Chinese>收到，請確保降落區安全。通話完畢。</Chinese>
+    <Spanish>Recibido, aseguren la zona de aterrizaje. Corto.</Spanish>
     <French>Bien reçu, sécurisez la zone d'atterrissage. Terminé.</French>
-    <Portuguese>Entendido, garantam a segurança da zona de aterragem. Terminado.</Portuguese>
+    <Portuguese>Entendido, garantam a segurança da zona de pouso. Câmbio final.</Portuguese>
     <Russian>Вас понял, обеспечьте безопасность площадки. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_23">
     <English>Copy that, %1 is RTB. Out.</English>
     <Chinesesimp>收到，%1 正在返回基地。完毕。</Chinesesimp>
-    <Chinese>收到，%1 正在返回基地。完畢。</Chinese>
+    <Chinese>收到，%1 正在返回基地。通話完畢。</Chinese>
     <Spanish>Recibido, %1 regresa a la base. Corto.</Spanish>
     <French>Bien reçu, %1 rentre à la base. Terminé.</French>
-    <Portuguese>Entendido, %1 regressa à base. Terminado.</Portuguese>
+    <Portuguese>Entendido, %1 está retornando à base. Câmbio final.</Portuguese>
     <Russian>Вас понял, %1 возвращается на базу. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_24">
     <English>Copy that, %1 is landing at %2 %3. Out.</English>
     <Chinesesimp>收到，%1 正在 %2 %3 降落。完毕。</Chinesesimp>
-    <Chinese>收到，%1 正在 %2 %3 降落。完畢。</Chinese>
+    <Chinese>收到，%1 正在 %2 %3 降落。通話完畢。</Chinese>
     <Spanish>Recibido, %1 aterriza en %2 %3. Corto.</Spanish>
     <French>Bien reçu, %1 atterrit en %2 %3. Terminé.</French>
-    <Portuguese>Entendido, %1 aterra em %2 %3. Terminado.</Portuguese>
+    <Portuguese>Entendido, %1 está pousando em %2 %3. Câmbio final.</Portuguese>
     <Russian>Вас понял, %1 садится в %2 %3. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_25">
     <English>%1 is unable to land at the coordinates. Out.</English>
-    <Chinesesimp>%1 无法在该坐标降落。完毕。</Chinesesimp>
-    <Chinese>%1 無法在該座標降落。完畢。</Chinese>
-    <Spanish>%1 no puede aterrizar en esas coordenadas. Corto.</Spanish>
-    <French>%1 ne peut pas atterrir à ces coordonnées. Terminé.</French>
-    <Portuguese>%1 não consegue aterrar nessas coordenadas. Terminado.</Portuguese>
-    <Russian>%1 не может сесть в этих координатах. Конец связи.</Russian>
+    <Chinesesimp>%1无法在该坐标着陆。完毕。</Chinesesimp>
+    <Chinese>%1 無法在該座標降落。通話完畢。</Chinese>
+    <Spanish>%1 no puede aterrizar en las coordenadas. Corto.</Spanish>
+    <French>%1 ne peut pas se poser aux coordonnées. Terminé.</French>
+    <Portuguese>%1 não consegue pousar nessas coordenadas. Câmbio final.</Portuguese>
+    <Russian>%1 не может приземлиться по координатам. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_26">
     <English>%1 is awaiting new orders. Out.</English>
     <Chinesesimp>%1 正在等待新命令。完毕。</Chinesesimp>
-    <Chinese>%1 正在等待新命令。完畢。</Chinese>
+    <Chinese>%1 正在等待新命令。通話完畢。</Chinese>
     <Spanish>%1 espera nuevas órdenes. Corto.</Spanish>
     <French>%1 attend de nouveaux ordres. Terminé.</French>
-    <Portuguese>%1 aguarda novas ordens. Terminado.</Portuguese>
+    <Portuguese>%1 aguarda novas ordens. Câmbio final.</Portuguese>
     <Russian>%1 ждёт новых приказов. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_27">
     <English>%1 is landing at coordinates. Out.</English>
     <Chinesesimp>%1 正在该坐标降落。完毕。</Chinesesimp>
-    <Chinese>%1 正在該座標降落。完畢。</Chinese>
+    <Chinese>%1 正在該座標降落。通話完畢。</Chinese>
     <Spanish>%1 aterriza en las coordenadas. Corto.</Spanish>
     <French>%1 atterrit aux coordonnées. Terminé.</French>
-    <Portuguese>%1 aterra nas coordenadas. Terminado.</Portuguese>
+    <Portuguese>%1 está pousando nas coordenadas. Câmbio final.</Portuguese>
     <Russian>%1 садится в указанных координатах. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_28">
     <English>Copy that, %1 is moving to %2%3. Out.</English>
     <Chinesesimp>收到，%1 正前往 %2%3。完毕。</Chinesesimp>
-    <Chinese>收到，%1 正前往 %2%3。完畢。</Chinese>
+    <Chinese>收到，%1 正前往 %2%3。通話完畢。</Chinese>
     <Spanish>Recibido, %1 se dirige a %2%3. Corto.</Spanish>
     <French>Bien reçu, %1 se dirige vers %2%3. Terminé.</French>
-    <Portuguese>Entendido, %1 dirige-se a %2%3. Terminado.</Portuguese>
+    <Portuguese>Entendido, %1 dirige-se a %2%3. Câmbio final.</Portuguese>
     <Russian>Вас понял, %1 выдвигается к %2%3. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_29">
     <English>This is %1, we are at %2 %3, circling the AO. Out.</English>
     <Chinesesimp>这里是 %1，我们在 %2 %3，正在作战区域上空盘旋。完毕。</Chinesesimp>
-    <Chinese>這裡是 %1，我們在 %2 %3，正在作戰區域上空盤旋。完畢。</Chinese>
+    <Chinese>這裡是 %1，我們在 %2 %3，正在作戰區域上空盤旋。通話完畢。</Chinese>
     <Spanish>Aquí %1, estamos en %2 %3, sobrevolando la zona de operaciones. Corto.</Spanish>
     <French>Ici %1, nous sommes en %2 %3 et tournons au-dessus de la zone. Terminé.</French>
-    <Portuguese>Aqui %1, estamos em %2 %3, a circular sobre a área de operações. Terminado.</Portuguese>
+    <Portuguese>Aqui %1, estamos em %2 %3, circulando sobre a área de operações. Câmbio final.</Portuguese>
     <Russian>Говорит %1, мы в %2 %3, кружим над районом. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_30">
     <English>Copy that, %1 is moving to %2%3 for Insertion. Out.</English>
     <Chinesesimp>收到，%1 正前往 %2%3 进行索降。完毕。</Chinesesimp>
-    <Chinese>收到，%1 正前往 %2%3 進行索降。完畢。</Chinese>
+    <Chinese>收到，%1 正前往 %2%3 進行索降。通話完畢。</Chinese>
     <Spanish>Recibido, %1 se dirige a %2%3 para la inserción. Corto.</Spanish>
     <French>Bien reçu, %1 se dirige vers %2%3 pour l'insertion. Terminé.</French>
-    <Portuguese>Entendido, %1 dirige-se a %2%3 para a inserção. Terminado.</Portuguese>
+    <Portuguese>Entendido, %1 dirige-se a %2%3 para a inserção. Câmbio final.</Portuguese>
     <Russian>Вас понял, %1 выдвигается к %2%3 для высадки. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_31">
     <English>Prepare for Insertion. Out.</English>
     <Chinesesimp>准备索降。完毕。</Chinesesimp>
-    <Chinese>準備索降。完畢。</Chinese>
-    <Spanish>Preparaos para la inserción. Corto.</Spanish>
+    <Chinese>準備索降。通話完畢。</Chinese>
+    <Spanish>Prepárense para la inserción. Corto.</Spanish>
     <French>Préparez-vous à l'insertion. Terminé.</French>
-    <Portuguese>Preparem-se para a inserção. Terminado.</Portuguese>
+    <Portuguese>Preparem-se para a inserção. Câmbio final.</Portuguese>
     <Russian>Приготовиться к высадке. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_32">
     <English>Go! Go! Go!</English>
     <Chinesesimp>出发！出发！出发！</Chinesesimp>
     <Chinese>出發！出發！出發！</Chinese>
     <Spanish>¡Vamos! ¡Vamos! ¡Vamos!</Spanish>
-    <French>Go ! Go ! Go !</French>
+    <French>Go! Go! Go!</French>
     <Portuguese>Vai! Vai! Vai!</Portuguese>
     <Russian>Пошёл! Пошёл! Пошёл!</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_33">
     <English>Copy that, %1 is moving to %2%3 to provide air lift capability. Out.</English>
     <Chinesesimp>收到，%1 正前往 %2%3 提供空运支援。完毕。</Chinesesimp>
-    <Chinese>收到，%1 正前往 %2%3 提供空運支援。完畢。</Chinese>
+    <Chinese>收到，%1 正前往 %2%3 提供空運支援。通話完畢。</Chinese>
     <Spanish>Recibido, %1 se dirige a %2%3 para dar capacidad de transporte aéreo. Corto.</Spanish>
     <French>Bien reçu, %1 se dirige vers %2%3 pour assurer le transport aérien. Terminé.</French>
-    <Portuguese>Entendido, %1 dirige-se a %2%3 para dar capacidade de transporte aéreo. Terminado.</Portuguese>
+    <Portuguese>Entendido, %1 dirige-se a %2%3 para dar capacidade de transporte aéreo. Câmbio final.</Portuguese>
     <Russian>Вас понял, %1 выдвигается к %2%3 для воздушной перевозки. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_34">
     <English>Copy that, %1 is moving to %2%3 to deliver supply drop. Out.</English>
     <Chinesesimp>收到，%1 正前往 %2%3 投送补给。完毕。</Chinesesimp>
-    <Chinese>收到，%1 正前往 %2%3 投送補給。完畢。</Chinese>
+    <Chinese>收到，%1 正前往 %2%3 投送補給。通話完畢。</Chinese>
     <Spanish>Recibido, %1 se dirige a %2%3 para entregar el suministro. Corto.</Spanish>
     <French>Bien reçu, %1 se dirige vers %2%3 pour livrer le ravitaillement. Terminé.</French>
-    <Portuguese>Entendido, %1 dirige-se a %2%3 para entregar o abastecimento. Terminado.</Portuguese>
+    <Portuguese>Entendido, %1 dirige-se a %2%3 para lançar os suprimentos. Câmbio final.</Portuguese>
     <Russian>Вас понял, %1 выдвигается к %2%3 для доставки груза. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_35">
     <English>%1 has the cargo attached and they are ready to move. Over.</English>
     <Chinesesimp>%1 已挂好货物，准备出发。请回答。</Chinesesimp>
     <Chinese>%1 已掛好貨物，準備出發。請回答。</Chinese>
     <Spanish>%1 tiene la carga enganchada y está listo para moverse. Cambio.</Spanish>
     <French>%1 a la charge accrochée et est prêt à partir. À vous.</French>
-    <Portuguese>%1 tem a carga presa e está pronto para avançar. Escuto.</Portuguese>
+    <Portuguese>%1 tem a carga presa e está pronto para avançar. Câmbio.</Portuguese>
     <Russian>%1 взял груз на подвес и готов к движению. Приём.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_36">
     <English>%1 has delivered the payload. Holding position and waiting for further orders. Out.</English>
     <Chinesesimp>%1 已投送货物。原地待命，等待进一步命令。完毕。</Chinesesimp>
-    <Chinese>%1 已投送貨物。原地待命，等待進一步命令。完畢。</Chinese>
+    <Chinese>%1 已投送貨物。原地待命，等待進一步命令。通話完畢。</Chinese>
     <Spanish>%1 ha entregado la carga. Mantiene la posición y espera nuevas órdenes. Corto.</Spanish>
     <French>%1 a livré la charge. Tient sa position et attend de nouveaux ordres. Terminé.</French>
-    <Portuguese>%1 entregou a carga. Mantém a posição e aguarda novas ordens. Terminado.</Portuguese>
+    <Portuguese>%1 entregou a carga. Mantém a posição e aguarda novas ordens. Câmbio final.</Portuguese>
     <Russian>%1 доставил груз. Удерживает позицию и ждёт дальнейших приказов. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_37">
     <English>%1 cannot comply with your request, they are already slingloading cargo. Out.</English>
     <Chinesesimp>%1 无法执行你的请求，已在吊运货物。完毕。</Chinesesimp>
-    <Chinese>%1 無法執行你的請求，已在吊運貨物。完畢。</Chinese>
+    <Chinese>%1 無法執行你的請求，已在吊運貨物。通話完畢。</Chinese>
     <Spanish>%1 no puede cumplir tu petición, ya lleva carga en eslinga. Corto.</Spanish>
     <French>%1 ne peut pas répondre à votre demande, il transporte déjà une charge élinguée. Terminé.</French>
-    <Portuguese>%1 não pode cumprir o pedido, já transporta carga içada. Terminado.</Portuguese>
+    <Portuguese>%1 não pode cumprir o pedido, já transporta carga içada. Câmbio final.</Portuguese>
     <Russian>%1 не может выполнить запрос, уже несёт груз на подвесе. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_38">
     <English>%1 cannot comply with your request, they are not slingloading any cargo. Out.</English>
     <Chinesesimp>%1 无法执行你的请求，当前没有吊运货物。完毕。</Chinesesimp>
-    <Chinese>%1 無法執行你的請求，目前沒有吊運貨物。完畢。</Chinese>
+    <Chinese>%1 無法執行你的請求，目前沒有吊運貨物。通話完畢。</Chinese>
     <Spanish>%1 no puede cumplir tu petición, no lleva carga en eslinga. Corto.</Spanish>
     <French>%1 ne peut pas répondre à votre demande, il ne transporte aucune charge élinguée. Terminé.</French>
-    <Portuguese>%1 não pode cumprir o pedido, não transporta carga içada. Terminado.</Portuguese>
+    <Portuguese>%1 não pode cumprir o pedido, não transporta carga içada. Câmbio final.</Portuguese>
     <Russian>%1 не может выполнить запрос, груза на подвесе нет. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_39">
     <English>%1 is at base. Out.</English>
     <Chinesesimp>%1 已在基地。完毕。</Chinesesimp>
-    <Chinese>%1 已在基地。完畢。</Chinese>
+    <Chinese>%1 已在基地。通話完畢。</Chinese>
     <Spanish>%1 está en la base. Corto.</Spanish>
     <French>%1 est à la base. Terminé.</French>
-    <Portuguese>%1 está na base. Terminado.</Portuguese>
+    <Portuguese>%1 está na base. Câmbio final.</Portuguese>
     <Russian>%1 на базе. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_40">
     <English>%1 is rearmed, refuelled and ready for tasking. Out.</English>
     <Chinesesimp>%1 已完成补弹和加油，可接受任务。完毕。</Chinesesimp>
-    <Chinese>%1 已完成補彈和加油，可接受任務。完畢。</Chinese>
+    <Chinese>%1 已完成補彈和加油，可接受任務。通話完畢。</Chinese>
     <Spanish>%1 está rearmado, repostado y listo para tareas. Corto.</Spanish>
     <French>%1 est réarmé, ravitaillé et prêt pour une mission. Terminé.</French>
-    <Portuguese>%1 está rearmado, reabastecido e pronto para tarefas. Terminado.</Portuguese>
+    <Portuguese>%1 está rearmado, reabastecido e pronto para tarefas. Câmbio final.</Portuguese>
     <Russian>%1 перевооружён, заправлен и готов к заданию. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_41">
     <English>%1 is airborne and available for tasking. Out.</English>
     <Chinesesimp>%1 已升空，可接受任务。完毕。</Chinesesimp>
-    <Chinese>%1 已升空，可接受任務。完畢。</Chinese>
+    <Chinese>%1 已升空，可接受任務。通話完畢。</Chinese>
     <Spanish>%1 está en el aire y disponible para tareas. Corto.</Spanish>
     <French>%1 est en vol et disponible pour une mission. Terminé.</French>
-    <Portuguese>%1 está no ar e disponível para tarefas. Terminado.</Portuguese>
+    <Portuguese>%1 está no ar e disponível para tarefas. Câmbio final.</Portuguese>
     <Russian>%1 в воздухе и готов к заданию. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_42">
     <English>%1 is out of %2, switching to %3. Out.</English>
     <Chinesesimp>%1 的 %2 已用尽，切换到 %3。完毕。</Chinesesimp>
-    <Chinese>%1 的 %2 已用盡，切換到 %3。完畢。</Chinese>
+    <Chinese>%1 的 %2 已用盡，切換到 %3。通話完畢。</Chinese>
     <Spanish>%1 se ha quedado sin %2, cambia a %3. Corto.</Spanish>
     <French>%1 n'a plus de %2, passe à %3. Terminé.</French>
-    <Portuguese>%1 ficou sem %2, muda para %3. Terminado.</Portuguese>
+    <Portuguese>%1 ficou sem %2, muda para %3. Câmbio final.</Portuguese>
     <Russian>У %1 кончились %2, переход на %3. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_43">
     <English>%1 is Winchester, all weapons expended. Returning to base. Out.</English>
     <Chinesesimp>%1 弹药耗尽，所有武器已用完。返回基地。完毕。</Chinesesimp>
-    <Chinese>%1 彈藥耗盡，所有武器已用完。返回基地。完畢。</Chinese>
+    <Chinese>%1 彈藥耗盡，所有武器已用完。返回基地。通話完畢。</Chinese>
     <Spanish>%1 está Winchester, todas las armas agotadas. Regresa a la base. Corto.</Spanish>
     <French>%1 est Winchester, toutes les armes épuisées. Retour à la base. Terminé.</French>
-    <Portuguese>%1 está Winchester, todas as armas esgotadas. Regressa à base. Terminado.</Portuguese>
+    <Portuguese>%1 está Winchester, todas as armas esgotadas. Retornando à base. Câmbio final.</Portuguese>
     <Russian>%1 «Винчестер», боекомплект израсходован. Возвращаюсь на базу. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_44">
     <English>%1 has finished engaging the target area, will loiter until further orders. Out.</English>
     <Chinesesimp>%1 已完成对目标区域的攻击，将盘旋待命。完毕。</Chinesesimp>
-    <Chinese>%1 已完成對目標區域的攻擊，將盤旋待命。完畢。</Chinese>
+    <Chinese>%1 已完成對目標區域的攻擊，將盤旋待命。通話完畢。</Chinese>
     <Spanish>%1 ha terminado de atacar la zona objetivo y se mantendrá en espera. Corto.</Spanish>
     <French>%1 a fini d'attaquer la zone cible et reste en attente. Terminé.</French>
-    <Portuguese>%1 terminou o ataque à área alvo e fica em espera. Terminado.</Portuguese>
+    <Portuguese>%1 terminou o ataque à área alvo e fica em espera. Câmbio final.</Portuguese>
     <Russian>%1 завершил атаку района цели, барражирует до дальнейших приказов. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_45">
     <English>%1 cannot engage any targets in the AO. Out.</English>
     <Chinesesimp>%1 无法攻击作战区域内的任何目标。完毕。</Chinesesimp>
-    <Chinese>%1 無法攻擊作戰區域內的任何目標。完畢。</Chinese>
+    <Chinese>%1 無法攻擊作戰區域內的任何目標。通話完畢。</Chinese>
     <Spanish>%1 no puede atacar ningún objetivo en la zona. Corto.</Spanish>
     <French>%1 ne peut attaquer aucune cible dans la zone. Terminé.</French>
-    <Portuguese>%1 não consegue atacar nenhum alvo na área. Terminado.</Portuguese>
+    <Portuguese>%1 não consegue atacar nenhum alvo na área. Câmbio final.</Portuguese>
     <Russian>%1 не может атаковать ни одну цель в районе. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_46">
     <English>%1 has completed attack run, will loiter until further orders. Out.</English>
     <Chinesesimp>%1 已完成攻击航路，将盘旋待命。完毕。</Chinesesimp>
-    <Chinese>%1 已完成攻擊航路，將盤旋待命。完畢。</Chinese>
+    <Chinese>%1 已完成攻擊航路，將盤旋待命。通話完畢。</Chinese>
     <Spanish>%1 ha completado la pasada de ataque y se mantendrá en espera. Corto.</Spanish>
     <French>%1 a terminé sa passe d'attaque et reste en attente. Terminé.</French>
-    <Portuguese>%1 concluiu a passagem de ataque e fica em espera. Terminado.</Portuguese>
+    <Portuguese>%1 concluiu a passagem de ataque e fica em espera. Câmbio final.</Portuguese>
     <Russian>%1 завершил заход на атаку, барражирует до дальнейших приказов. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_RELOCATE">
     <English>%1. Relocate to grid %3 and set up there. Over.</English>
+    <Chinesesimp>%1。转移到网格 %3 并在那里布置。请回答。</Chinesesimp>
+    <Chinese>%1。轉移到座標 %3 並在那裡架設。請回答。</Chinese>
+    <Spanish>%1. Reubícate en la cuadrícula %3 e instálate allí. Cambio.</Spanish>
+    <French>%1. Déplacez-vous à la grille %3 et installez-vous là-bas. À vous.</French>
+    <Portuguese>%1. Realoque para a grade %3 e instale-se lá. Câmbio.</Portuguese>
+    <Russian>%1. Переместитесь в квадрат %3 и развернитесь там. Приём.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_47">
     <English>%1. Abort fire mission and return to base. Over.</English>
     <Chinesesimp>%1。中止射击任务并返回基地。请回答。</Chinesesimp>
     <Chinese>%1。中止射擊任務並返回基地。請回答。</Chinese>
     <Spanish>%1. Cancela la misión de fuego y regresa a la base. Cambio.</Spanish>
     <French>%1. Annulez la mission de tir et rentrez à la base. À vous.</French>
-    <Portuguese>%1. Cancele a missão de fogo e regresse à base. Escuto.</Portuguese>
-    <Russian>%1. Отменить огневую задачу и вернуться на базу. Приём.</Russian>
+    <Portuguese>%1. Cancele a missão de fogo e retorne à base. Câmbio.</Portuguese>
+    <Russian>%1. Прекратите огневую задачу и возвращайтесь на базу. Приём.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_48">
     <English>%1, %2 needs an %5 %7 round %6 strike at grid %3%4 with %8m dispersion and %9s delay. Over.</English>
     <Chinesesimp>%1，%2 需要在坐标 %3%4 进行 %5 %7 发 %6 打击，散布 %8 米，延迟 %9 秒。请回答。</Chinesesimp>
     <Chinese>%1，%2 需要在座標 %3%4 進行 %5 %7 發 %6 打擊，散佈 %8 公尺，延遲 %9 秒。請回答。</Chinese>
     <Spanish>%1, %2 necesita un ataque %5 de %7 proyectiles %6 en la cuadrícula %3%4 con %8 m de dispersión y %9 s de retardo. Cambio.</Spanish>
     <French>%1, %2 demande une frappe %5 de %7 obus %6 en grille %3%4, dispersion %8 m et délai %9 s. À vous.</French>
-    <Portuguese>%1, %2 precisa de um ataque %5 de %7 tiros %6 na quadrícula %3%4 com %8 m de dispersão e %9 s de atraso. Escuto.</Portuguese>
+    <Portuguese>%1, %2 precisa de um ataque %5 de %7 tiros %6 na quadrícula %3%4 com %8 m de dispersão e %9 s de atraso. Câmbio.</Portuguese>
     <Russian>%1, %2 запрашивает удар: %5, %7 выстр. %6 по квадрату %3%4, рассеивание %8 м, задержка %9 с. Приём.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_49">
     <English>%1, this is %2, return to base. Over.</English>
     <Chinesesimp>%1，这里是 %2，返回基地。请回答。</Chinesesimp>
     <Chinese>%1，這裡是 %2，返回基地。請回答。</Chinese>
     <Spanish>%1, aquí %2, regresa a la base. Cambio.</Spanish>
     <French>%1, ici %2, rentrez à la base. À vous.</French>
-    <Portuguese>%1, aqui %2, regresse à base. Escuto.</Portuguese>
-    <Russian>%1, говорит %2, вернуться на базу. Приём.</Russian>
+    <Portuguese>%1, aqui %2, retorne à base. Câmbio.</Portuguese>
+    <Russian>%1, говорит %2, возвращайтесь на базу. Приём.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_50">
     <English>%1, %2 needs immediate CAS at %3%4. Over.</English>
     <Chinesesimp>%1，%2 需要在 %3%4 立即提供近距离空中支援。请回答。</Chinesesimp>
-    <Chinese>%1，%2 需要在 %3%4 立即提供近距離空中支援。請回答。</Chinese>
+    <Chinese>%1，%2 需要在 %3%4 立即提供近距空中支援。請回答。</Chinese>
     <Spanish>%1, %2 necesita apoyo aéreo cercano inmediato en %3%4. Cambio.</Spanish>
     <French>%1, %2 demande un appui aérien rapproché immédiat en %3%4. À vous.</French>
-    <Portuguese>%1, %2 precisa de apoio aéreo próximo imediato em %3%4. Escuto.</Portuguese>
+    <Portuguese>%1, %2 precisa de apoio aéreo próximo imediato em %3%4. Câmbio.</Portuguese>
     <Russian>%1, %2 запрашивает немедленную авиаподдержку в %3%4. Приём.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_51">
     <English>%1, return to base. Over.</English>
     <Chinesesimp>%1，返回基地。请回答。</Chinesesimp>
     <Chinese>%1，返回基地。請回答。</Chinese>
     <Spanish>%1, regresa a la base. Cambio.</Spanish>
     <French>%1, rentrez à la base. À vous.</French>
-    <Portuguese>%1, regresse à base. Escuto.</Portuguese>
-    <Russian>%1, вернуться на базу. Приём.</Russian>
+    <Portuguese>%1, retorne à base. Câmbio.</Portuguese>
+    <Russian>%1, возвращайтесь на базу. Приём.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_52">
     <English>%1, fly at %2 metres. Out.</English>
-    <Chinesesimp>%1 在 %2 米高度飞行。完毕。</Chinesesimp>
-    <Chinese>%1 在 %2 公尺高度飛行。完畢。</Chinese>
-    <Spanish>%1, vuela a %2 metros de altura. Corto.</Spanish>
-    <French>%1, volez à %2 mètres d'altitude. Terminé.</French>
-    <Portuguese>%1, voe a %2 metros de altura. Terminado.</Portuguese>
+    <Chinesesimp>%1，以 %2 米高度飞行。完毕。</Chinesesimp>
+    <Chinese>%1，以 %2 公尺高度飛行。通話完畢。</Chinese>
+    <Spanish>%1, vuela a %2 metros. Corto.</Spanish>
+    <French>%1, volez à %2 mètres. Terminé.</French>
+    <Portuguese>%1, voe a %2 metros de altura. Câmbio final.</Portuguese>
     <Russian>%1, высота полёта %2 метров. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_53">
     <English>%1, fly at %2 speed. Out.</English>
-    <Chinesesimp>%1 以 %2 速度飞行。完毕。</Chinesesimp>
-    <Chinese>%1 以 %2 速度飛行。完畢。</Chinese>
+    <Chinesesimp>%1，以 %2 速度飞行。完毕。</Chinesesimp>
+    <Chinese>%1，以 %2 速度飛行。通話完畢。</Chinese>
     <Spanish>%1, vuela a velocidad %2. Corto.</Spanish>
-    <French>%1, volez à vitesse %2. Terminé.</French>
-    <Portuguese>%1, voe a velocidade %2. Terminado.</Portuguese>
-    <Russian>%1, скорость полёта: %2. Конец связи.</Russian>
+    <French>%1, volez à la vitesse %2. Terminé.</French>
+    <Portuguese>%1, voe a velocidade %2. Câmbio final.</Portuguese>
+    <Russian>%1, скорость %2. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_54">
     <English>%1 you are free to engage. Out.</English>
     <Chinesesimp>%1 可以自由开火。完毕。</Chinesesimp>
-    <Chinese>%1 可以自由開火。完畢。</Chinese>
+    <Chinese>%1 可以自由開火。通話完畢。</Chinese>
     <Spanish>%1, tienes vía libre para atacar. Corto.</Spanish>
     <French>%1, vous êtes libre d'engager. Terminé.</French>
-    <Portuguese>%1, tem permissão para atacar. Terminado.</Portuguese>
+    <Portuguese>%1, tem permissão para atacar. Câmbio final.</Portuguese>
     <Russian>%1, огонь по готовности. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_55">
     <English>%1 hold fire. Out.</English>
     <Chinesesimp>%1 停止射击。完毕。</Chinesesimp>
-    <Chinese>%1 停止射擊。完畢。</Chinese>
+    <Chinese>%1 停止射擊。通話完畢。</Chinese>
     <Spanish>%1, alto el fuego. Corto.</Spanish>
     <French>%1, cessez le feu. Terminé.</French>
-    <Portuguese>%1, cessar fogo. Terminado.</Portuguese>
+    <Portuguese>%1, cessar fogo. Câmbio final.</Portuguese>
     <Russian>%1, огонь не открывать. Конец связи.</Russian>
 </Key>
 <!-- Combat Support artillery reports (AI-translated; native-speaker review welcome) -->
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_ARTY_MSG_01">
     <English>%1, Stand by for fire mission from %2. Out.</English>
     <Chinesesimp>%1，准备接收来自 %2 的射击任务。完毕。</Chinesesimp>
-    <Chinese>%1，準備接收來自 %2 的射擊任務。完畢。</Chinese>
+    <Chinese>%1，準備接收來自 %2 的射擊任務。通話完畢。</Chinese>
     <Spanish>%1, preparados para la misión de fuego de %2. Corto.</Spanish>
     <French>%1, attendez la mission de tir de %2. Terminé.</French>
-    <Portuguese>%1, aguardem a missão de fogo de %2. Terminado.</Portuguese>
+    <Portuguese>%1, aguardem a missão de fogo de %2. Câmbio final.</Portuguese>
     <Russian>%1, ожидайте огневую задачу от %2. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_ARTY_MSG_02">
     <English>%1, %2 is firing on target. Out.</English>
     <Chinesesimp>%1，%2 正在向目标开火。完毕。</Chinesesimp>
-    <Chinese>%1，%2 正在向目標開火。完畢。</Chinese>
+    <Chinese>%1，%2 正在向目標開火。通話完畢。</Chinese>
     <Spanish>%1, %2 está disparando sobre el objetivo. Corto.</Spanish>
     <French>%1, %2 tire sur la cible. Terminé.</French>
-    <Portuguese>%1, %2 está a disparar sobre o alvo. Terminado.</Portuguese>
+    <Portuguese>%1, %2 está disparando sobre o alvo. Câmbio final.</Portuguese>
     <Russian>%1, %2 ведёт огонь по цели. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_ARTY_MSG_NOFIRE">
     <English>%1, %2 could not fire on that target, nothing left the guns. Choose another battery or round. Out.</English>
+    <Chinesesimp>%1，%2无法向该目标开火，炮管一发未出。请换一个炮兵连或弹种。完毕。</Chinesesimp>
+    <Chinese>%1，%2 無法對該目標射擊，火砲沒有打出任何砲彈。請選擇其他砲兵連或彈種。通話完畢。</Chinese>
+    <Spanish>%1, %2 no pudo disparar a ese objetivo, los cañones no soltaron nada. Elige otra batería o munición. Corto.</Spanish>
+    <French>%1, %2 n'a pas pu tirer sur cette cible, rien n'est sorti des pièces. Choisissez une autre batterie ou un autre type d'obus. Terminé.</French>
+    <Portuguese>%1, %2 não conseguiu disparar naquele alvo, nada saiu das peças. Escolha outra bateria ou munição. Câmbio final.</Portuguese>
+    <Russian>%1, %2 не смог открыть огонь по этой цели, ни один снаряд не вышел. Выберите другую батарею или боеприпас. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_ARTY_MSG_03">
     <English>%1, Splash. Out.</English>
     <Chinesesimp>%1，弹着。完毕。</Chinesesimp>
-    <Chinese>%1，彈著。完畢。</Chinese>
+    <Chinese>%1，彈著。通話完畢。</Chinese>
     <Spanish>%1, impacto. Corto.</Spanish>
     <French>%1, impact. Terminé.</French>
-    <Portuguese>%1, impacto. Terminado.</Portuguese>
+    <Portuguese>%1, impacto. Câmbio final.</Portuguese>
     <Russian>%1, разрыв. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_ARTY_MSG_04">
     <English>%1, Battery %2 is rounds complete. Out.</English>
     <Chinesesimp>%1，炮兵连 %2 射击完毕。完毕。</Chinesesimp>
-    <Chinese>%1，砲兵連 %2 射擊完畢。完畢。</Chinese>
+    <Chinese>%1，砲兵連 %2 射擊完畢。通話完畢。</Chinese>
     <Spanish>%1, la batería %2 ha terminado de disparar. Corto.</Spanish>
     <French>%1, la batterie %2 a terminé son tir. Terminé.</French>
-    <Portuguese>%1, a bateria %2 terminou os disparos. Terminado.</Portuguese>
+    <Portuguese>%1, a bateria %2 terminou os disparos. Câmbio final.</Portuguese>
     <Russian>%1, батарея %2 стрельбу закончила. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_ARTY_MSG_05">
     <English>%1, %2 hasn't the men left to carry its mortars back to base, staying put. Out.</English>
     <Chinesesimp>%1，%2 已没有足够人手将迫击炮运回基地，原地留守。完毕。</Chinesesimp>
-    <Chinese>%1，%2 已沒有足夠人手將迫擊砲運回基地，原地留守。完畢。</Chinese>
+    <Chinese>%1，%2 已沒有足夠人手將迫擊砲運回基地，原地留守。通話完畢。</Chinese>
     <Spanish>%1, a %2 no le quedan hombres para llevar sus morteros a la base, se queda donde está. Corto.</Spanish>
     <French>%1, %2 n'a plus assez d'hommes pour ramener ses mortiers à la base, il reste sur place. Terminé.</French>
-    <Portuguese>%1, %2 já não tem homens para levar os morteiros para a base, fica onde está. Terminado.</Portuguese>
+    <Portuguese>%1, %2 já não tem homens para levar os morteiros para a base, fica onde está. Câmbio final.</Portuguese>
     <Russian>%1, у %2 не осталось людей, чтобы унести миномёты на базу, остаётся на месте. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_ARTY_MSG_RELOCATING">
     <English>%1, Battery %2 is relocating to the new position. Out.</English>
+    <Chinesesimp>%1，炮兵连 %2 正在向新阵地转移。完毕。</Chinesesimp>
+    <Chinese>%1，%2 砲兵連正在轉移到新位置。通話完畢。</Chinese>
+    <Spanish>%1, la batería %2 se está reubicando en la nueva posición. Corto.</Spanish>
+    <French>%1, la batterie %2 se déplace vers la nouvelle position. Terminé.</French>
+    <Portuguese>%1, a bateria %2 está se realocando para a nova posição. Câmbio final.</Portuguese>
+    <Russian>%1, батарея %2 перемещается на новую позицию. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_ARTY_MSG_RELOCATE_REFUSED">
     <English>%1, Battery %2 has too few men to carry its mortars and stays where it is. Out.</English>
+    <Chinesesimp>%1，炮兵连 %2 人手太少，无法搬运迫击炮，原地不动。完毕。</Chinesesimp>
+    <Chinese>%1，%2 砲兵連人手不足，無法搬運迫擊砲，留在原地。通話完畢。</Chinese>
+    <Spanish>%1, la batería %2 tiene muy pocos hombres para cargar sus morteros y se queda donde está. Corto.</Spanish>
+    <French>%1, la batterie %2 a trop peu d'hommes pour porter ses mortiers et reste où elle est. Terminé.</French>
+    <Portuguese>%1, a bateria %2 tem homens de menos para carregar os morteiros e fica onde está. Câmbio final.</Portuguese>
+    <Russian>%1, в батарее %2 слишком мало людей, чтобы нести миномёты, она остаётся на месте. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_ARTY_MSG_RELOCATED">
     <English>%1, Battery %2 is set up at its new position and ready for fire mission. Out.</English>
+    <Chinesesimp>%1，炮兵连 %2 已在新阵地布置完毕，可以执行火力任务。完毕。</Chinesesimp>
+    <Chinese>%1，%2 砲兵連已在新位置架設完畢，可執行射擊任務。通話完畢。</Chinese>
+    <Spanish>%1, la batería %2 está instalada en su nueva posición y lista para misión de fuego. Corto.</Spanish>
+    <French>%1, la batterie %2 est installée à sa nouvelle position et prête pour une mission de tir. Terminé.</French>
+    <Portuguese>%1, a bateria %2 está instalada na nova posição e pronta para missão de fogo. Câmbio final.</Portuguese>
+    <Russian>%1, батарея %2 развёрнута на новой позиции и готова к огневой задаче. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_ARTY_MSG_06">
     <English>%1, Battery %2 is moving back to Base. Out.</English>
     <Chinesesimp>%1，炮兵连 %2 正在返回基地。完毕。</Chinesesimp>
-    <Chinese>%1，砲兵連 %2 正在返回基地。完畢。</Chinese>
+    <Chinese>%1，砲兵連 %2 正在返回基地。通話完畢。</Chinese>
     <Spanish>%1, la batería %2 regresa a la base. Corto.</Spanish>
     <French>%1, la batterie %2 rentre à la base. Terminé.</French>
-    <Portuguese>%1, a bateria %2 regressa à base. Terminado.</Portuguese>
+    <Portuguese>%1, a bateria %2 está retornando à base. Câmbio final.</Portuguese>
     <Russian>%1, батарея %2 возвращается на базу. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_ARTY_MSG_07">
     <English>%2, Battery %1 is out of ammo. Out.</English>
     <Chinesesimp>%2，炮兵连 %1 弹药耗尽。完毕。</Chinesesimp>
-    <Chinese>%2，砲兵連 %1 彈藥耗盡。完畢。</Chinese>
+    <Chinese>%2，砲兵連 %1 彈藥耗盡。通話完畢。</Chinese>
     <Spanish>%2, la batería %1 se ha quedado sin munición. Corto.</Spanish>
     <French>%2, la batterie %1 est à court de munitions. Terminé.</French>
-    <Portuguese>%2, a bateria %1 ficou sem munições. Terminado.</Portuguese>
+    <Portuguese>%2, a bateria %1 ficou sem munição. Câmbio final.</Portuguese>
     <Russian>%2, у батареи %1 кончились боеприпасы. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_ARTY_MSG_08">
     <English>%2, Battery %1 is ready for fire mission. Out.</English>
     <Chinesesimp>%2，炮兵连 %1 准备好执行射击任务。完毕。</Chinesesimp>
-    <Chinese>%2，砲兵連 %1 準備好執行射擊任務。完畢。</Chinese>
+    <Chinese>%2，砲兵連 %1 準備好執行射擊任務。通話完畢。</Chinese>
     <Spanish>%2, la batería %1 está lista para una misión de fuego. Corto.</Spanish>
     <French>%2, la batterie %1 est prête pour une mission de tir. Terminé.</French>
-    <Portuguese>%2, a bateria %1 está pronta para uma missão de fogo. Terminado.</Portuguese>
+    <Portuguese>%2, a bateria %1 está pronta para uma missão de fogo. Câmbio final.</Portuguese>
     <Russian>%2, батарея %1 готова к огневой задаче. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_ARTY_MSG_09">
     <English>%1, Target is out of range of battery %2, would you like them to move into a good position? Over.</English>
     <Chinesesimp>%1，目标超出炮兵连 %2 的射程，是否让其转移到合适位置？请回答。</Chinesesimp>
     <Chinese>%1，目標超出砲兵連 %2 的射程，是否讓其轉移到合適位置？請回答。</Chinese>
     <Spanish>%1, el objetivo está fuera del alcance de la batería %2, ¿quieres que se mueva a una buena posición? Cambio.</Spanish>
-    <French>%1, la cible est hors de portée de la batterie %2, voulez-vous qu'elle se déplace vers une bonne position ? À vous.</French>
-    <Portuguese>%1, o alvo está fora do alcance da bateria %2, quer que se mova para uma boa posição? Escuto.</Portuguese>
+    <French>%1, la cible est hors de portée de la batterie %2, voulez-vous qu'elle se déplace vers une bonne position? À vous.</French>
+    <Portuguese>%1, o alvo está fora do alcance da bateria %2, quer que se mova para uma boa posição? Câmbio.</Portuguese>
     <Russian>%1, цель вне досягаемости батареи %2, сменить ей позицию? Приём.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_ARTY_MSG_10">
     <English>%1, Should %2 move in range? Please respond. Over.</English>
     <Chinesesimp>%1，%2 是否应进入射程？请回复。请回答。</Chinesesimp>
     <Chinese>%1，%2 是否應進入射程？請回覆。請回答。</Chinese>
     <Spanish>%1, ¿debe %2 moverse para tener alcance? Responde, por favor. Cambio.</Spanish>
-    <French>%1, %2 doit-il se mettre à portée ? Répondez. À vous.</French>
-    <Portuguese>%1, %2 deve mover-se para ficar ao alcance? Responda, por favor. Escuto.</Portuguese>
+    <French>%1, %2 doit-il se mettre à portée? Répondez. À vous.</French>
+    <Portuguese>%1, %2 deve mover-se para ficar ao alcance? Responda, por favor. Câmbio.</Portuguese>
     <Russian>%1, выдвигать %2 на дальность огня? Ответьте. Приём.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_ARTY_MSG_11">
     <English>%1, Target is out of range of battery %2, choose another target. Out.</English>
     <Chinesesimp>%1，目标超出炮兵连 %2 的射程，请选择其他目标。完毕。</Chinesesimp>
-    <Chinese>%1，目標超出砲兵連 %2 的射程，請選擇其他目標。完畢。</Chinese>
+    <Chinese>%1，目標超出砲兵連 %2 的射程，請選擇其他目標。通話完畢。</Chinese>
     <Spanish>%1, el objetivo está fuera del alcance de la batería %2, elige otro objetivo. Corto.</Spanish>
     <French>%1, la cible est hors de portée de la batterie %2, choisissez une autre cible. Terminé.</French>
-    <Portuguese>%1, o alvo está fora do alcance da bateria %2, escolha outro alvo. Terminado.</Portuguese>
+    <Portuguese>%1, o alvo está fora do alcance da bateria %2, escolha outro alvo. Câmbio final.</Portuguese>
     <Russian>%1, цель вне досягаемости батареи %2, выберите другую цель. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_ARTY_MSG_12">
     <English>%1, %2 hasn't the men left to carry its mortars, staying put. Out.</English>
     <Chinesesimp>%1，%2 已没有足够人手搬运迫击炮，原地留守。完毕。</Chinesesimp>
-    <Chinese>%1，%2 已沒有足夠人手搬運迫擊砲，原地留守。完畢。</Chinese>
+    <Chinese>%1，%2 已沒有足夠人手搬運迫擊砲，原地留守。通話完畢。</Chinese>
     <Spanish>%1, a %2 no le quedan hombres para llevar sus morteros, se queda donde está. Corto.</Spanish>
     <French>%1, %2 n'a plus assez d'hommes pour porter ses mortiers, il reste sur place. Terminé.</French>
-    <Portuguese>%1, %2 já não tem homens para levar os morteiros, fica onde está. Terminado.</Portuguese>
+    <Portuguese>%1, %2 já não tem homens para levar os morteiros, fica onde está. Câmbio final.</Portuguese>
     <Russian>%1, у %2 не осталось людей, чтобы нести миномёты, остаётся на месте. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_ARTY_MSG_13">
     <English>Copy that %1, %2 moving in range of target, stand by. Out.</English>
     <Chinesesimp>收到 %1，%2 正在进入目标射程，请稍候。完毕。</Chinesesimp>
-    <Chinese>收到 %1，%2 正在進入目標射程，請稍候。完畢。</Chinese>
+    <Chinese>收到 %1，%2 正在進入目標射程，請稍候。通話完畢。</Chinese>
     <Spanish>Recibido %1, %2 se mueve para tener el objetivo a su alcance, espera. Corto.</Spanish>
     <French>Bien reçu %1, %2 se met à portée de la cible, patientez. Terminé.</French>
-    <Portuguese>Entendido %1, %2 move-se para ter o alvo ao alcance, aguarde. Terminado.</Portuguese>
+    <Portuguese>Entendido %1, %2 move-se para ter o alvo ao alcance, aguarde. Câmbio final.</Portuguese>
     <Russian>Вас понял, %1, %2 выходит на дальность огня, ожидайте. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_ARTY_MSG_14">
     <English>Copy that %1, %2 aborting fire mission. Out.</English>
     <Chinesesimp>收到 %1，%2 中止射击任务。完毕。</Chinesesimp>
-    <Chinese>收到 %1，%2 中止射擊任務。完畢。</Chinese>
+    <Chinese>收到 %1，%2 中止射擊任務。通話完畢。</Chinese>
     <Spanish>Recibido %1, %2 cancela la misión de fuego. Corto.</Spanish>
     <French>Bien reçu %1, %2 annule la mission de tir. Terminé.</French>
-    <Portuguese>Entendido %1, %2 cancela a missão de fogo. Terminado.</Portuguese>
+    <Portuguese>Entendido %1, %2 cancela a missão de fogo. Câmbio final.</Portuguese>
     <Russian>Вас понял, %1, %2 отменяет огневую задачу. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_ARTY_MSG_15">
     <English>%1, Battery %2 is at Base and out of ammo. Out.</English>
     <Chinesesimp>%1，炮兵连 %2 已在基地，弹药耗尽。完毕。</Chinesesimp>
-    <Chinese>%1，砲兵連 %2 已在基地，彈藥耗盡。完畢。</Chinese>
+    <Chinese>%1，砲兵連 %2 已在基地，彈藥耗盡。通話完畢。</Chinese>
     <Spanish>%1, la batería %2 está en la base y sin munición. Corto.</Spanish>
     <French>%1, la batterie %2 est à la base et à court de munitions. Terminé.</French>
-    <Portuguese>%1, a bateria %2 está na base e sem munições. Terminado.</Portuguese>
+    <Portuguese>%1, a bateria %2 está na base e sem munição. Câmbio final.</Portuguese>
     <Russian>%1, батарея %2 на базе, боеприпасов нет. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_ARTY_MSG_16">
     <English>%1, Battery %2 is at Base and ready for fire mission. Out.</English>
     <Chinesesimp>%1，炮兵连 %2 已在基地，准备好执行射击任务。完毕。</Chinesesimp>
-    <Chinese>%1，砲兵連 %2 已在基地，準備好執行射擊任務。完畢。</Chinese>
+    <Chinese>%1，砲兵連 %2 已在基地，準備好執行射擊任務。通話完畢。</Chinese>
     <Spanish>%1, la batería %2 está en la base y lista para una misión de fuego. Corto.</Spanish>
     <French>%1, la batterie %2 est à la base et prête pour une mission de tir. Terminé.</French>
-    <Portuguese>%1, a bateria %2 está na base e pronta para uma missão de fogo. Terminado.</Portuguese>
+    <Portuguese>%1, a bateria %2 está na base e pronta para uma missão de fogo. Câmbio final.</Portuguese>
     <Russian>%1, батарея %2 на базе и готова к огневой задаче. Конец связи.</Russian>
 </Key>
 <!-- Combat Support medevac calls (AI-translated; native-speaker review welcome) -->
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MEDEVAC_01">
     <English>%1, couldn't set down with %2 aboard; they're coming back to base with me.</English>
     <Chinesesimp>%1，无法降落，机上有 %2 人；他们会随我返回基地。</Chinesesimp>
     <Chinese>%1，無法降落，機上有 %2 人；他們會隨我返回基地。</Chinese>
     <Spanish>%1, no pude aterrizar con %2 a bordo; vuelven conmigo a la base.</Spanish>
-    <French>%1, impossible de me poser avec %2 à bord ; ils rentrent à la base avec moi.</French>
-    <Portuguese>%1, não consegui aterrar com %2 a bordo; voltam comigo para a base.</Portuguese>
+    <French>%1, impossible de me poser avec %2 à bord; ils rentrent à la base avec moi.</French>
+    <Portuguese>%1, não consegui pousar com %2 a bordo; eles voltam comigo para a base.</Portuguese>
     <Russian>%1, не могу сесть, на борту %2; возвращаются со мной на базу.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MEDEVAC_02">
     <English>%1, couldn't set down, returning to base.</English>
     <Chinesesimp>%1，无法降落，返回基地。</Chinesesimp>
     <Chinese>%1，無法降落，返回基地。</Chinese>
     <Spanish>%1, no pude aterrizar, regreso a la base.</Spanish>
     <French>%1, impossible de me poser, retour à la base.</French>
-    <Portuguese>%1, não consegui aterrar, regresso à base.</Portuguese>
+    <Portuguese>%1, não consegui pousar, retornando à base.</Portuguese>
     <Russian>%1, сесть не могу, возвращаюсь на базу.</Russian>
 </Key>
 <Key ID="STR_ALIVE_CS_MEDEVAC_03">
@@ -1410,58 +1629,64 @@
     <Portuguese>%1, evacuação médica a caminho da posição marcada.</Portuguese>
     <Russian>%1, медэвакуация следует к отмеченной вами точке.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MEDEVAC_04">
     <English>%1, on the ground. Load your wounded and give the word when we're clear to leave.</English>
     <Chinesesimp>%1，已着陆。装载伤员，可以离开时告诉我们。</Chinesesimp>
     <Chinese>%1，已著陸。裝載傷員，可以離開時告訴我們。</Chinese>
-    <Spanish>%1, en tierra. Cargad a vuestros heridos y avisad cuando podamos salir.</Spanish>
+    <Spanish>%1, en tierra. Suban a sus heridos y avisen cuando podamos salir.</Spanish>
     <French>%1, au sol. Chargez vos blessés et prévenez-nous quand nous pouvons partir.</French>
     <Portuguese>%1, no solo. Carreguem os feridos e avisem quando pudermos partir.</Portuguese>
     <Russian>%1, на земле. Грузите раненых и дайте знать, когда можно взлетать.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MEDEVAC_05">
     <English>%1, nobody aboard, returning to base.</English>
     <Chinesesimp>%1，机上无人，返回基地。</Chinesesimp>
     <Chinese>%1，機上無人，返回基地。</Chinese>
     <Spanish>%1, nadie a bordo, regreso a la base.</Spanish>
     <French>%1, personne à bord, retour à la base.</French>
-    <Portuguese>%1, ninguém a bordo, regresso à base.</Portuguese>
+    <Portuguese>%1, ninguém a bordo, retornando à base.</Portuguese>
     <Russian>%1, на борту никого, возвращаюсь на базу.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MEDEVAC_06">
     <English>%1, lifting off with %2 aboard, heading for base.</English>
     <Chinesesimp>%1，载着 %2 人起飞，飞往基地。</Chinesesimp>
     <Chinese>%1，載著 %2 人起飛，飛往基地。</Chinese>
     <Spanish>%1, despegando con %2 a bordo, rumbo a la base.</Spanish>
     <French>%1, décollage avec %2 à bord, cap sur la base.</French>
-    <Portuguese>%1, a descolar com %2 a bordo, rumo à base.</Portuguese>
+    <Portuguese>%1, decolando com %2 a bordo, rumo à base.</Portuguese>
     <Russian>%1, взлетаю, на борту %2, курс на базу.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MEDEVAC_07">
     <English>%1, at base, the wounded are being treated.</English>
     <Chinesesimp>%1，已到达基地，伤员正在接受治疗。</Chinesesimp>
     <Chinese>%1，已到達基地，傷員正在接受治療。</Chinese>
     <Spanish>%1, en la base, se está atendiendo a los heridos.</Spanish>
     <French>%1, à la base, les blessés sont soignés.</French>
-    <Portuguese>%1, na base, os feridos estão a ser tratados.</Portuguese>
+    <Portuguese>%1, na base, os feridos estão sendo tratados.</Portuguese>
     <Russian>%1, на базе, раненым оказывают помощь.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MEDEVAC_08">
     <English>%1, treatment done, bringing them back to you.</English>
     <Chinesesimp>%1，治疗完毕，正把他们送回你身边。</Chinesesimp>
     <Chinese>%1，治療完畢，正把他們送回你身邊。</Chinese>
-    <Spanish>%1, tratamiento terminado, os los traemos de vuelta.</Spanish>
+    <Spanish>%1, tratamiento terminado, se los traemos de vuelta.</Spanish>
     <French>%1, soins terminés, nous vous les ramenons.</French>
     <Portuguese>%1, tratamento concluído, vamos trazê-los de volta.</Portuguese>
     <Russian>%1, лечение закончено, возвращаем их к вам.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MEDEVAC_09">
     <English>%1, they're back with you. Returning to base.</English>
     <Chinesesimp>%1，他们已回到你身边。返回基地。</Chinesesimp>
     <Chinese>%1，他們已回到你身邊。返回基地。</Chinese>
     <Spanish>%1, ya están contigo. Regreso a la base.</Spanish>
     <French>%1, ils sont de retour avec vous. Retour à la base.</French>
-    <Portuguese>%1, já estão convosco. Regresso à base.</Portuguese>
+    <Portuguese>%1, eles já estão de volta com vocês. Retornando à base.</Portuguese>
     <Russian>%1, они снова с вами. Возвращаюсь на базу.</Russian>
 </Key>
 <Key ID="STR_ALIVE_CS_WORD_IMMEDIATE">
@@ -1500,22 +1725,24 @@
     <Portuguese>máxima</Portuguese>
     <Russian>максимальной</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_ARTY_MOVE">
     <English>Copy that, move into a good fire position. Over.</English>
     <Chinesesimp>收到，转移到合适的射击阵地。请回答。</Chinesesimp>
     <Chinese>收到，轉移到合適的射擊陣地。請回答。</Chinese>
     <Spanish>Recibido, muévete a una buena posición de fuego. Cambio.</Spanish>
     <French>Bien reçu, placez-vous en bonne position de tir. À vous.</French>
-    <Portuguese>Entendido, mova-se para uma boa posição de tiro. Escuto.</Portuguese>
+    <Portuguese>Entendido, mova-se para uma boa posição de tiro. Câmbio.</Portuguese>
     <Russian>Вас понял, займите хорошую огневую позицию. Приём.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_ARTY_HOLD">
     <English>Negative, hold position. Over.</English>
     <Chinesesimp>否定，原地待命。请回答。</Chinesesimp>
     <Chinese>否定，原地待命。請回答。</Chinese>
     <Spanish>Negativo, mantén la posición. Cambio.</Spanish>
     <French>Négatif, tenez votre position. À vous.</French>
-    <Portuguese>Negativo, mantenha a posição. Escuto.</Portuguese>
+    <Portuguese>Negativo, mantenha a posição. Câmbio.</Portuguese>
     <Russian>Отставить, оставайтесь на позиции. Приём.</Russian>
 </Key>
 <Key ID="STR_ALIVE_CS_UI_DISPERSION">
@@ -1536,57 +1763,63 @@
     <Portuguese>ATRASO - %1/30 s</Portuguese>
     <Russian>ЗАДЕРЖКА - %1/30 с</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_UI_CAS_RADIUS">
     <English>CAS Radius: %1m</English>
     <Chinesesimp>CAS半径：%1米</Chinesesimp>
     <Chinese>CAS半徑：%1公尺</Chinese>
     <Spanish>Radio de CAS: %1 m</Spanish>
-    <French>Rayon CAS : %1 m</French>
+    <French>Rayon CAS: %1 m</French>
     <Portuguese>Raio de CAS: %1 m</Portuguese>
     <Russian>Радиус CAS: %1 м</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_UI_ALT_LOW">
     <English>Altitude: Low</English>
     <Chinesesimp>高度：低</Chinesesimp>
     <Chinese>高度：低</Chinese>
     <Spanish>Altitud: baja</Spanish>
-    <French>Altitude : basse</French>
+    <French>Altitude: basse</French>
     <Portuguese>Altitude: baixa</Portuguese>
     <Russian>Высота: малая</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_UI_ALT_MEDIUM">
     <English>Altitude: Medium</English>
     <Chinesesimp>高度：中</Chinesesimp>
     <Chinese>高度：中</Chinese>
     <Spanish>Altitud: media</Spanish>
-    <French>Altitude : moyenne</French>
+    <French>Altitude: moyenne</French>
     <Portuguese>Altitude: média</Portuguese>
     <Russian>Высота: средняя</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_UI_ALT_HIGH">
     <English>Altitude: High</English>
     <Chinesesimp>高度：高</Chinesesimp>
     <Chinese>高度：高</Chinese>
     <Spanish>Altitud: alta</Spanish>
-    <French>Altitude : haute</French>
+    <French>Altitude: haute</French>
     <Portuguese>Altitude: alta</Portuguese>
     <Russian>Высота: большая</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_UI_ALT_FEET">
     <English>Altitude: %1 ft</English>
     <Chinesesimp>高度：%1 英尺</Chinesesimp>
     <Chinese>高度：%1 英尺</Chinese>
     <Spanish>Altitud: %1 pies</Spanish>
-    <French>Altitude : %1 pieds</French>
+    <French>Altitude: %1 pieds</French>
     <Portuguese>Altitude: %1 pés</Portuguese>
     <Russian>Высота: %1 футов</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_UI_ALT_FEET_CAP">
     <English>Altitude: %1 ft (plain bombs %2 ft)</English>
     <Chinesesimp>高度：%1 英尺（普通炸弹 %2 英尺）</Chinesesimp>
     <Chinese>高度：%1 英尺（一般炸彈 %2 英尺）</Chinese>
     <Spanish>Altitud: %1 pies (bombas normales %2)</Spanish>
-    <French>Altitude : %1 pieds (bombes classiques %2)</French>
+    <French>Altitude: %1 pieds (bombes classiques %2)</French>
     <Portuguese>Altitude: %1 pés (bombas comuns %2)</Portuguese>
     <Russian>Высота: %1 футов (обычные бомбы %2)</Russian>
 </Key>
@@ -1626,30 +1859,33 @@
     <Portuguese>Essa grade está fora do mapa</Portuguese>
     <Russian>Этот квадрат за пределами карты</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_UI_TR_RADIUS">
     <English>Radius: %1/300</English>
     <Chinesesimp>半径：%1/300</Chinesesimp>
     <Chinese>半徑：%1/300</Chinese>
     <Spanish>Radio: %1/300</Spanish>
-    <French>Rayon : %1/300</French>
+    <French>Rayon: %1/300</French>
     <Portuguese>Raio: %1/300</Portuguese>
     <Russian>Радиус: %1/300</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_UI_TR_HEIGHT">
     <English>Height: %1/50</English>
     <Chinesesimp>高度：%1/50</Chinesesimp>
     <Chinese>高度：%1/50</Chinese>
     <Spanish>Altura: %1/50</Spanish>
-    <French>Hauteur : %1/50</French>
+    <French>Hauteur: %1/50</French>
     <Portuguese>Altura: %1/50</Portuguese>
     <Russian>Высота: %1/50</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_UI_TR_SELECT_CARGO">
     <English>Select cargo to lift:</English>
     <Chinesesimp>选择要吊运的货物：</Chinesesimp>
     <Chinese>選擇要吊運的貨物：</Chinese>
     <Spanish>Selecciona la carga a elevar:</Spanish>
-    <French>Choisissez la charge à élinguer :</French>
+    <French>Choisissez la charge à élinguer:</French>
     <Portuguese>Selecione a carga a içar:</Portuguese>
     <Russian>Выберите груз для подъёма:</Russian>
 </Key>
@@ -1689,39 +1925,83 @@
     <Portuguese>Velocidade - rápida</Portuguese>
     <Russian>Скорость - высокая</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_UI_TR_ROE_HOLD">
     <English>ROE: Hold fire</English>
     <Chinesesimp>交战规则：禁止开火</Chinesesimp>
     <Chinese>交戰規則：禁止開火</Chinese>
     <Spanish>ROE: no abrir fuego</Spanish>
-    <French>ROE : ne pas tirer</French>
+    <French>ROE: ne pas tirer</French>
     <Portuguese>ROE: não abrir fogo</Portuguese>
     <Russian>Режим огня: не стрелять</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_UI_ESCORT_NONE">
     <English>Escort: none</English>
+    <Chinesesimp>护航：无</Chinesesimp>
+    <Chinese>護航：無</Chinese>
+    <Spanish>Escolta: ninguna</Spanish>
+    <French>Escorte: aucune</French>
+    <Portuguese>Escolta: nenhuma</Portuguese>
+    <Russian>Эскорт: нет</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_UI_ROUTE_DIRECT">
     <English>Route: direct</English>
+    <Chinesesimp>航线：直飞</Chinesesimp>
+    <Chinese>路線：直飛</Chinese>
+    <Spanish>Ruta: directa</Spanish>
+    <French>Itinéraire: direct</French>
+    <Portuguese>Rota: direta</Portuguese>
+    <Russian>Маршрут: прямой</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_UI_ROUTE_AVOID">
     <English>Route: avoid known enemy</English>
+    <Chinesesimp>航线：避开已知敌人</Chinesesimp>
+    <Chinese>路線：避開已知敵人</Chinese>
+    <Spanish>Ruta: evitar enemigo conocido</Spanish>
+    <French>Itinéraire: éviter l'ennemi connu</French>
+    <Portuguese>Rota: evitar inimigo conhecido</Portuguese>
+    <Russian>Маршрут: обходить известного противника</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_UI_ESCORT">
     <English>Escort: %1</English>
+    <Chinesesimp>护航：%1</Chinesesimp>
+    <Chinese>護航：%1</Chinese>
+    <Spanish>Escolta: %1</Spanish>
+    <French>Escorte: %1</French>
+    <Portuguese>Escolta: %1</Portuguese>
+    <Russian>Эскорт: %1</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_ESCORT_BUSY">
     <English>That escort is no longer standing by. Pick another.</English>
+    <Chinesesimp>该护航机已不再待命。请另选一架。</Chinesesimp>
+    <Chinese>該護航已不再待命。請另選一個。</Chinese>
+    <Spanish>Esa escolta ya no está disponible. Elige otra.</Spanish>
+    <French>Cette escorte n'est plus en attente. Choisissez-en une autre.</French>
+    <Portuguese>Essa escolta não está mais de prontidão. Escolha outra.</Portuguese>
+    <Russian>Этого эскорта больше нет в готовности. Выберите другой.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_ESCORT">
     <English>%1, escort %2. Weapons free. Over.</English>
+    <Chinesesimp>%1，护航 %2。自由开火。请回答。</Chinesesimp>
+    <Chinese>%1，護航 %2。自由開火。請回答。</Chinese>
+    <Spanish>%1, escolta a %2. Fuego libre. Cambio.</Spanish>
+    <French>%1, escortez %2. Feu à volonté. À vous.</French>
+    <Portuguese>%1, escolte %2. Fogo livre. Câmbio.</Portuguese>
+    <Russian>%1, сопровождайте %2. Огонь разрешён. Приём.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_UI_TR_ROE_FREE">
     <English>ROE: Fire at will</English>
     <Chinesesimp>交战规则：自由开火</Chinesesimp>
     <Chinese>交戰規則：自由開火</Chinese>
     <Spanish>ROE: fuego a discreción</Spanish>
-    <French>ROE : feu à volonté</French>
+    <French>ROE: feu à volonté</French>
     <Portuguese>ROE: fogo à vontade</Portuguese>
     <Russian>Режим огня: по готовности</Russian>
 </Key>
@@ -1734,23 +2014,25 @@
     <Portuguese>Não abrir fogo</Portuguese>
     <Russian>Не стрелять</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_UI_ROE_GREEN">
     <English>Hold fire, defend only</English>
-    <Chinesesimp>禁止开火 - 防御</Chinesesimp>
-    <Chinese>禁止開火 - 防禦</Chinese>
-    <Spanish>No abrir fuego - defender</Spanish>
-    <French>Ne pas tirer - défendre</French>
-    <Portuguese>Não abrir fogo - defender</Portuguese>
-    <Russian>Не стрелять - оборона</Russian>
+    <Chinesesimp>禁止开火，仅作防御</Chinesesimp>
+    <Chinese>禁止開火，僅作防禦</Chinese>
+    <Spanish>Alto el fuego, solo defender</Spanish>
+    <French>Tir interdit, défense seule</French>
+    <Portuguese>Segurar fogo, só defender</Portuguese>
+    <Russian>Не стрелять, только защищаться</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_UI_ROE_WHITE">
     <English>Return fire only</English>
-    <Chinesesimp>禁止开火 - 还击</Chinesesimp>
-    <Chinese>禁止開火 - 還擊</Chinese>
-    <Spanish>No abrir fuego - responder al fuego</Spanish>
-    <French>Ne pas tirer - riposter</French>
-    <Portuguese>Não abrir fogo - revidar</Portuguese>
-    <Russian>Не стрелять - ответный огонь</Russian>
+    <Chinesesimp>仅还击</Chinesesimp>
+    <Chinese>僅還擊</Chinese>
+    <Spanish>Solo devolver el fuego</Spanish>
+    <French>Riposte uniquement</French>
+    <Portuguese>Só revidar o fogo</Portuguese>
+    <Russian>Только ответный огонь</Russian>
 </Key>
 <Key ID="STR_ALIVE_CS_UI_ROE_YELLOW">
     <English>Fire at will</English>
@@ -1779,12 +2061,13 @@
     <Portuguese>Automático (escolha do piloto)</Portuguese>
     <Russian>Автоматически (на выбор пилота)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_UI_MARKER_LAST_FIRE">
     <English>Last fire: %1</English>
     <Chinesesimp>上次射击：%1</Chinesesimp>
     <Chinese>上次射擊：%1</Chinese>
     <Spanish>Último disparo: %1</Spanish>
-    <French>Dernier tir : %1</French>
+    <French>Dernier tir: %1</French>
     <Portuguese>Último disparo: %1</Portuguese>
     <Russian>Последний залп: %1</Russian>
 </Key>
@@ -1800,12 +2083,13 @@
 <Key ID="STR_ALIVE_CS_UI_MARKER_CAS">
     <English>CAS</English>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_UI_MARKER_STRIKE">
     <English>Strike</English>
     <Chinesesimp>打击</Chinesesimp>
     <Chinese>打擊</Chinese>
     <Spanish>ATAQUE</Spanish>
-    <French>FRAPPE</French>
+    <French>Frappe</French>
     <Portuguese>ATAQUE</Portuguese>
     <Russian>УДАР</Russian>
 </Key>
@@ -1890,8 +2174,15 @@
     <Portuguese>ESPERA EM VOO</Portuguese>
     <Russian>БАРРАЖИРОВАНИЕ</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_UI_CAS_TASK_ESCORT">
     <English>ESCORT ME</English>
+    <Chinesesimp>为我护航</Chinesesimp>
+    <Chinese>護航我</Chinese>
+    <Spanish>ESCÓLTAME</Spanish>
+    <French>ESCORTEZ-MOI</French>
+    <Portuguese>ME ESCOLTE</Portuguese>
+    <Russian>СОПРОВОЖДАЙ МЕНЯ</Russian>
 </Key>
 <Key ID="STR_ALIVE_CS_UI_FAM_GUN">
     <English>GUN</English>
@@ -2103,26 +2394,75 @@
 <Key ID="STR_ALIVE_CS_UI_TRTASK_PARADROP">
     <English>PARADROP</English>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_UI_TR_PARADROP">
     <English>Unit will fly over the designated coordinates at the chosen height and drop its passengers on static-line parachutes, backpacks and all</English>
+    <Chinesesimp>单位将以选定高度飞越指定坐标，让乘客用固定拉绳降落伞跳下，背包也一并带着</Chinesesimp>
+    <Chinese>單位將以選定高度飛越指定座標，讓乘客以固定拉繩傘降落，連背包一起</Chinese>
+    <Spanish>La unidad sobrevolará las coordenadas indicadas a la altura elegida y lanzará a sus pasajeros en paracaídas de apertura automática, con mochilas y todo</Spanish>
+    <French>L'unité survole les coordonnées désignées à la hauteur choisie et largue ses passagers avec des parachutes à ouverture automatique, sacs à dos compris</French>
+    <Portuguese>A unidade voará sobre as coordenadas indicadas na altura escolhida e lançará os passageiros com paraquedas de linha estática, com mochilas e tudo</Portuguese>
+    <Russian>Подразделение пролетит над указанными координатами на выбранной высоте и сбросит пассажиров на парашютах с вытяжным фалом, с рюкзаками и всем прочим</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_UI_TR_DROPHEIGHT">
     <English>Drop height: %1 m</English>
+    <Chinesesimp>空投高度：%1 米</Chinesesimp>
+    <Chinese>空投高度：%1 公尺</Chinese>
+    <Spanish>Altura de lanzamiento: %1 m</Spanish>
+    <French>Hauteur de largage: %1 m</French>
+    <Portuguese>Altura do lançamento: %1 m</Portuguese>
+    <Russian>Высота сброса: %1 м</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_TR_PARADROP">
     <English>%1, %2 requesting a parachute drop over %3 %4. Over.</English>
+    <Chinesesimp>%1，%2请求在 %3 %4 上空伞降。请回答。</Chinesesimp>
+    <Chinese>%1，%2 請求在 %3 %4 上空傘降。請回答。</Chinese>
+    <Spanish>%1, %2 solicita un lanzamiento en paracaídas sobre %3 %4. Cambio.</Spanish>
+    <French>%1, %2 demande un parachutage sur %3 %4. À vous.</French>
+    <Portuguese>%1, %2 solicitando um lançamento de paraquedas sobre %3 %4. Câmbio.</Portuguese>
+    <Russian>%1, %2 запрашивает парашютный сброс над %3 %4. Приём.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_PARADROP_GO">
     <English>%1: over the drop zone. Green light, go, go, go!</English>
+    <Chinesesimp>%1：已到达空降区上空。绿灯，跳，跳，跳！</Chinesesimp>
+    <Chinese>%1：已抵達空降區上空。綠燈，跳、跳、跳！</Chinese>
+    <Spanish>%1: sobre la zona de lanzamiento. Luz verde, ¡adelante, adelante, adelante!</Spanish>
+    <French>%1: au-dessus de la zone de largage. Feu vert, allez, allez, allez!</French>
+    <Portuguese>%1: sobre a zona de lançamento. Luz verde, vai, vai, vai!</Portuguese>
+    <Russian>%1: над зоной сброса. Зелёный свет, пошли, пошли, пошли!</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_PARADROP_ABORT">
     <English>%1: can't make a safe drop over the drop zone, nobody jumps. Holding position and waiting for further orders. Out.</English>
+    <Chinesesimp>%1：无法在空降区安全空投，无人跳伞。原地待命，等待进一步指令。完毕。</Chinesesimp>
+    <Chinese>%1：無法在空降區安全空投，無人跳傘。保持位置等待進一步命令。通話完畢。</Chinese>
+    <Spanish>%1: no puedo hacer un lanzamiento seguro sobre la zona, no salta nadie. Mantengo posición y espero órdenes. Corto.</Spanish>
+    <French>%1: largage impossible en sécurité sur la zone, personne ne saute. Nous tenons la position en attendant de nouveaux ordres. Terminé.</French>
+    <Portuguese>%1: não dá para fazer um salto seguro na zona de lançamento, ninguém salta. Mantendo posição e aguardando novas ordens. Câmbio final.</Portuguese>
+    <Russian>%1: безопасный сброс над зоной невозможен, никто не прыгает. Удерживаю позицию и жду приказов. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_PARADROP_EMPTY">
     <English>%1: over the drop zone, but there's nobody aboard to drop. Holding position and waiting for further orders. Out.</English>
+    <Chinesesimp>%1：已到达空降区上空，但机上无人可投。原地待命，等待进一步指令。完毕。</Chinesesimp>
+    <Chinese>%1：已抵達空降區上空，但機上沒人可投下。保持位置等待進一步命令。通話完畢。</Chinese>
+    <Spanish>%1: sobre la zona de lanzamiento, pero no hay nadie a bordo para saltar. Mantengo posición y espero órdenes. Corto.</Spanish>
+    <French>%1: au-dessus de la zone de largage, mais il n'y a personne à bord à larguer. Nous tenons la position en attendant de nouveaux ordres. Terminé.</French>
+    <Portuguese>%1: sobre a zona de lançamento, mas não há ninguém a bordo para lançar. Mantendo posição e aguardando novas ordens. Câmbio final.</Portuguese>
+    <Russian>%1: над зоной сброса, но на борту некого сбрасывать. Удерживаю позицию и жду приказов. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_PARADROP_HINT">
     <English>Static line: your parachute is open. Steer it down to the drop zone.</English>
+    <Chinesesimp>固定拉绳：你的降落伞已打开。操控它降落到空降区。</Chinesesimp>
+    <Chinese>固定拉繩：你的降落傘已打開。操控它降落到空降區。</Chinese>
+    <Spanish>Apertura automática: tu paracaídas está abierto. Dirígelo a la zona de lanzamiento.</Spanish>
+    <French>Ouverture automatique: votre parachute est ouvert. Dirigez-le vers la zone de largage.</French>
+    <Portuguese>Linha estática: seu paraquedas está aberto. Conduza-o até a zona de lançamento.</Portuguese>
+    <Russian>Вытяжной фал: ваш парашют раскрыт. Направьте его в зону сброса.</Russian>
 </Key>
 <Key ID="STR_ALIVE_CS_MSG_TR_MEDEVAC">
     <English>%1, %2 requesting medevac at %3 %4. Over.</English>
@@ -2151,57 +2491,63 @@
     <Portuguese>Negativo, lançando outra fumaça. Câmbio.</Portuguese>
     <Russian>Отрицательно, бросаю ещё дым. Приём.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_SITREP_REQUEST">
     <English>%1 this is %2, send SITREP. Over.</English>
     <Chinesesimp>%1，这里是 %2，报告情况。请回答。</Chinesesimp>
-    <Chinese>%1，這裡是 %2，報告情況。請回答。</Chinese>
+    <Chinese>%1，這裡是 %2，請發送 SITREP。請回答。</Chinese>
     <Spanish>%1, aquí %2, envíe SITREP. Cambio.</Spanish>
     <French>%1, ici %2, envoyez un SITREP. À vous.</French>
     <Portuguese>%1, aqui é %2, envie SITREP. Câmbio.</Portuguese>
     <Russian>%1, я %2, доложите обстановку. Приём.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_SITREP">
     <English>%1 this is %2! Location: %3, %4: %5, Ammo: %6, Condition: %7, Fuel: %8%9</English>
     <Chinesesimp>%1，这里是 %2！位置：%3，%4：%5，弹药：%6，状态：%7，燃油：%8%9</Chinesesimp>
     <Chinese>%1，這裡是 %2！位置：%3，%4：%5，彈藥：%6，狀態：%7，燃油：%8%9</Chinese>
     <Spanish>%1, aquí %2. Posición: %3, %4: %5, munición: %6, estado: %7, combustible: %8%9</Spanish>
-    <French>%1, ici %2 ! Position : %3, %4 : %5, munitions : %6, état : %7, carburant : %8%9</French>
+    <French>%1, ici %2! Position: %3, %4: %5, munitions: %6, état: %7, carburant: %8%9</French>
     <Portuguese>%1, aqui é %2! Posição: %3, %4: %5, munição: %6, condição: %7, combustível: %8%9</Portuguese>
     <Russian>%1, я %2! Позиция: %3, %4: %5, боекомплект: %6, состояние: %7, топливо: %8%9</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_OUT_OF_ARTY">
     <English>All units! We are out of arty assets</English>
     <Chinesesimp>全体单位！我们已没有炮兵力量</Chinesesimp>
     <Chinese>全體單位！我們已沒有砲兵力量</Chinese>
     <Spanish>¡A todas las unidades! Nos hemos quedado sin artillería</Spanish>
-    <French>À toutes les unités ! Nous n'avons plus d'artillerie</French>
+    <French>À toutes les unités! Nous n'avons plus d'artillerie</French>
     <Portuguese>Todas as unidades! Estamos sem artilharia</Portuguese>
     <Russian>Всем подразделениям! Артиллерии больше нет</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_OUT_OF_CAS">
     <English>All units! We are out of CAS assets</English>
     <Chinesesimp>全体单位！我们已没有近距离空中支援力量</Chinesesimp>
-    <Chinese>全體單位！我們已沒有近距離空中支援力量</Chinese>
+    <Chinese>全體單位！我們已沒有近距空中支援力量</Chinese>
     <Spanish>¡A todas las unidades! Nos hemos quedado sin apoyo aéreo cercano</Spanish>
-    <French>À toutes les unités ! Nous n'avons plus d'appui aérien rapproché</French>
+    <French>À toutes les unités! Nous n'avons plus d'appui aérien rapproché</French>
     <Portuguese>Todas as unidades! Estamos sem apoio aéreo aproximado</Portuguese>
     <Russian>Всем подразделениям! Авиаподдержки больше нет</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_OUT_OF_TRANSPORT">
     <English>All units! We are out of transport assets</English>
     <Chinesesimp>全体单位！我们已没有运输力量</Chinesesimp>
     <Chinese>全體單位！我們已沒有運輸力量</Chinese>
     <Spanish>¡A todas las unidades! Nos hemos quedado sin transporte</Spanish>
-    <French>À toutes les unités ! Nous n'avons plus de transport</French>
+    <French>À toutes les unités! Nous n'avons plus de transport</French>
     <Portuguese>Todas as unidades! Estamos sem transporte</Portuguese>
     <Russian>Всем подразделениям! Транспорта больше нет</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_BACK_ON_STATION">
     <English>All units this is %1! We are back on station and are ready for tasking</English>
     <Chinesesimp>全体单位，这里是 %1！我们已重新就位，随时待命</Chinesesimp>
     <Chinese>全體單位，這裡是 %1！我們已重新就位，隨時待命</Chinese>
     <Spanish>¡A todas las unidades, aquí %1! Volvemos a estar en posición y listos para recibir tareas</Spanish>
-    <French>À toutes les unités, ici %1 ! Nous sommes de retour en position et prêts à être engagés</French>
+    <French>À toutes les unités, ici %1! Nous sommes de retour en position et prêts à être engagés</French>
     <Portuguese>Todas as unidades, aqui é %1! Estamos de volta em posição e prontos para missões</Portuguese>
     <Russian>Всем подразделениям, я %1! Снова на позиции и готовы к заданиям</Russian>
 </Key>
@@ -2358,48 +2704,53 @@
     <Portuguese>, %1</Portuguese>
     <Russian>, %1</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_LOG_READY">
     <English>Logistics: Ready</English>
     <Chinesesimp>后勤：就绪</Chinesesimp>
     <Chinese>後勤：就緒</Chinese>
     <Spanish>Logística: lista</Spanish>
-    <French>Logistique : prête</French>
+    <French>Logistique: prête</French>
     <Portuguese>Logística: pronta</Portuguese>
     <Russian>Снабжение: готово</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_LOG_ENROUTE">
     <English>Logistics: Resupply en route (ETA %1:%2)</English>
     <Chinesesimp>后勤：补给在途（预计 %1:%2）</Chinesesimp>
     <Chinese>後勤：補給在途（預計 %1:%2）</Chinese>
     <Spanish>Logística: reabastecimiento en camino (ETA %1:%2)</Spanish>
-    <French>Logistique : ravitaillement en route (ETA %1:%2)</French>
+    <French>Logistique: ravitaillement en route (ETA %1:%2)</French>
     <Portuguese>Logística: reabastecimento a caminho (ETA %1:%2)</Portuguese>
     <Russian>Снабжение: в пути (прибытие через %1:%2)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_LOG_SERVICING">
     <English>Logistics: Servicing...</English>
     <Chinesesimp>后勤：正在维护……</Chinesesimp>
     <Chinese>後勤：正在維護……</Chinese>
     <Spanish>Logística: en servicio...</Spanish>
-    <French>Logistique : entretien en cours...</French>
+    <French>Logistique: entretien en cours...</French>
     <Portuguese>Logística: em manutenção...</Portuguese>
     <Russian>Снабжение: обслуживание...</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_LOG_COMPLETE">
     <English>Logistics: Complete</English>
     <Chinesesimp>后勤：完成</Chinesesimp>
     <Chinese>後勤：完成</Chinese>
     <Spanish>Logística: completada</Spanish>
-    <French>Logistique : terminée</French>
+    <French>Logistique: terminée</French>
     <Portuguese>Logística: concluída</Portuguese>
     <Russian>Снабжение: завершено</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_LOG_FAILED">
     <English>Logistics: Failed - retrying...</English>
     <Chinesesimp>后勤：失败，正在重试……</Chinesesimp>
     <Chinese>後勤：失敗，正在重試……</Chinese>
     <Spanish>Logística: fallida, reintentando...</Spanish>
-    <French>Logistique : échec, nouvelle tentative...</French>
+    <French>Logistique: échec, nouvelle tentative...</French>
     <Portuguese>Logística: falhou, tentando de novo...</Portuguese>
     <Russian>Снабжение: сбой, повторная попытка...</Russian>
 </Key>
@@ -2421,12 +2772,13 @@
     <Portuguese>Número total de vezes que veículos de transporte terrestre destruídos podem ser substituídos, compartilhado entre todos os recursos de transporte terrestre. 0 desativa a substituição. Deixe vazio, ou digite um número negativo, para sem limite.</Portuguese>
     <Russian>Общее число замен уничтоженного наземного транспорта, общее для всех наземных транспортных средств поддержки. 0 отключает замену. Оставьте пустым или введите отрицательное число — без ограничения.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_OUT_OF_GROUND">
     <English>All units! We are out of ground transport</English>
     <Chinesesimp>全体单位！我们已没有地面运输</Chinesesimp>
     <Chinese>全體單位！我們已沒有地面運輸</Chinese>
     <Spanish>¡A todas las unidades! Nos hemos quedado sin transporte terrestre</Spanish>
-    <French>À toutes les unités ! Nous n'avons plus de transport terrestre</French>
+    <French>À toutes les unités! Nous n'avons plus de transport terrestre</French>
     <Portuguese>Todas as unidades! Estamos sem transporte terrestre</Portuguese>
     <Russian>Всем подразделениям! Наземного транспорта больше нет</Russian>
 </Key>
@@ -2439,31 +2791,34 @@
     <Portuguese>%1 está em %2, aguardando ordens. Câmbio.</Portuguese>
     <Russian>%1 в квадрате %2, ждём приказа. Приём.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_GR_WAITING">
     <English>%1 is at %2. Load up, then give us our next order. Over.</English>
     <Chinesesimp>%1 已到达 %2。请上车，然后下达下一个命令。请回答。</Chinesesimp>
     <Chinese>%1 已到達 %2。請上車，然後下達下一個命令。請回答。</Chinese>
-    <Spanish>%1 está en %2. Subid y dadnos la siguiente orden. Cambio.</Spanish>
+    <Spanish>%1 está en %2. Suban y dennos la siguiente orden. Cambio.</Spanish>
     <French>%1 est en %2. Embarquez, puis donnez-nous l'ordre suivant. À vous.</French>
     <Portuguese>%1 está em %2. Embarquem e deem a próxima ordem. Câmbio.</Portuguese>
     <Russian>%1 в квадрате %2. Грузитесь и дайте следующий приказ. Приём.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_GR_HOME">
     <English>%1 is back at base. Out.</English>
     <Chinesesimp>%1 已返回基地。完毕。</Chinesesimp>
-    <Chinese>%1 已返回基地。完畢。</Chinese>
+    <Chinese>%1 已返回基地。通話完畢。</Chinese>
     <Spanish>%1 ha vuelto a la base. Corto.</Spanish>
     <French>%1 est de retour à la base. Terminé.</French>
-    <Portuguese>%1 está de volta à base. Desligo.</Portuguese>
+    <Portuguese>%1 está de volta à base. Câmbio final.</Portuguese>
     <Russian>%1 вернулся на базу. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_GR_PATROL_START">
     <English>%1 patrolling the road between %2 and %3. Out.</English>
     <Chinesesimp>%1 正在 %2 和 %3 之间巡逻道路。完毕。</Chinesesimp>
-    <Chinese>%1 正在 %2 和 %3 之間巡邏道路。完畢。</Chinese>
+    <Chinese>%1 正在 %2 和 %3 之間巡邏道路。通話完畢。</Chinese>
     <Spanish>%1 patrulla la carretera entre %2 y %3. Corto.</Spanish>
     <French>%1 patrouille la route entre %2 et %3. Terminé.</French>
-    <Portuguese>%1 patrulhando a estrada entre %2 e %3. Desligo.</Portuguese>
+    <Portuguese>%1 patrulhando a estrada entre %2 e %3. Câmbio final.</Portuguese>
     <Russian>%1 патрулирует дорогу между %2 и %3. Конец связи.</Russian>
 </Key>
 <Key ID="STR_ALIVE_CS_MSG_GR_STUCK">
@@ -2484,49 +2839,54 @@
     <Portuguese>%1 não consegue se mover. Precisamos de reparos. Câmbio.</Portuguese>
     <Russian>%1 не может двигаться. Нужен ремонт. Приём.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_GR_MOBILE">
     <English>%1 is moving again. Out.</English>
     <Chinesesimp>%1 已恢复行驶。完毕。</Chinesesimp>
-    <Chinese>%1 已恢復行駛。完畢。</Chinese>
+    <Chinese>%1 已恢復行駛。通話完畢。</Chinese>
     <Spanish>%1 vuelve a moverse. Corto.</Spanish>
     <French>%1 roule de nouveau. Terminé.</French>
-    <Portuguese>%1 está se movendo de novo. Desligo.</Portuguese>
+    <Portuguese>%1 está se movendo de novo. Câmbio final.</Portuguese>
     <Russian>%1 снова на ходу. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_GR_RESUPPLYING">
     <English>%1 is being resupplied and stays put until that's done. Out.</English>
     <Chinesesimp>%1 正在补给，完成前原地待命。完毕。</Chinesesimp>
-    <Chinese>%1 正在補給，完成前原地待命。完畢。</Chinese>
+    <Chinese>%1 正在補給，完成前原地待命。通話完畢。</Chinese>
     <Spanish>%1 se está reabasteciendo y no se mueve hasta terminar. Corto.</Spanish>
     <French>%1 est en cours de ravitaillement et ne bouge pas avant la fin. Terminé.</French>
-    <Portuguese>%1 está sendo reabastecido e fica parado até terminar. Desligo.</Portuguese>
+    <Portuguese>%1 está sendo reabastecido e fica parado até terminar. Câmbio final.</Portuguese>
     <Russian>%1 на пополнении и стоит, пока не закончим. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_GR_DEVICE_FOUND">
     <English>%1 has spotted a device on the road at %2. Stopping to deal with it. Out.</English>
     <Chinesesimp>%1 在 %2 的道路上发现一个爆炸装置。停车处理。完毕。</Chinesesimp>
-    <Chinese>%1 在 %2 的道路上發現一個爆炸裝置。停車處理。完畢。</Chinese>
+    <Chinese>%1 在 %2 的道路上發現一個爆炸裝置。停車處理。通話完畢。</Chinese>
     <Spanish>%1 ha detectado un artefacto en la carretera en %2. Nos detenemos para ocuparnos. Corto.</Spanish>
     <French>%1 a repéré un engin sur la route en %2. On s'arrête pour s'en occuper. Terminé.</French>
-    <Portuguese>%1 avistou um artefato na estrada em %2. Parando para cuidar disso. Desligo.</Portuguese>
+    <Portuguese>%1 avistou um artefato na estrada em %2. Parando para cuidar disso. Câmbio final.</Portuguese>
     <Russian>%1 обнаружил устройство на дороге в квадрате %2. Останавливаемся, чтобы разобраться. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_GR_DISARMED">
     <English>%1: device made safe. Moving on. Out.</English>
     <Chinesesimp>%1：装置已拆除。继续前进。完毕。</Chinesesimp>
-    <Chinese>%1：裝置已拆除。繼續前進。完畢。</Chinese>
+    <Chinese>%1：裝置已拆除。繼續前進。通話完畢。</Chinese>
     <Spanish>%1: artefacto neutralizado. Seguimos. Corto.</Spanish>
-    <French>%1 : engin neutralisé. On continue. Terminé.</French>
-    <Portuguese>%1: artefato neutralizado. Seguindo. Desligo.</Portuguese>
+    <French>%1: engin neutralisé. On continue. Terminé.</French>
+    <Portuguese>%1: artefato neutralizado. Seguindo. Câmbio final.</Portuguese>
     <Russian>%1: устройство обезврежено. Продолжаем движение. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_GR_DETONATED">
     <English>%1: it went off! Checking our damage. Out.</English>
     <Chinesesimp>%1：它爆炸了！正在检查损伤。完毕。</Chinesesimp>
-    <Chinese>%1：它爆炸了！正在檢查損傷。完畢。</Chinese>
+    <Chinese>%1：它爆炸了！正在檢查損傷。通話完畢。</Chinese>
     <Spanish>%1: ¡ha estallado! Revisando daños. Corto.</Spanish>
-    <French>%1 : ça a sauté ! On vérifie les dégâts. Terminé.</French>
-    <Portuguese>%1: explodiu! Verificando os danos. Desligo.</Portuguese>
+    <French>%1: ça a sauté! On vérifie les dégâts. Terminé.</French>
+    <Portuguese>%1: explodiu! Verificando os danos. Câmbio final.</Portuguese>
     <Russian>%1: сработало! Проверяем повреждения. Конец связи.</Russian>
 </Key>
 <Key ID="STR_ALIVE_CS_UI_GRTASK_PICKUP">
@@ -2556,11 +2916,12 @@
     <Portuguese>PATRULHA DE ESTRADA</Portuguese>
     <Russian>ПАТРУЛИРОВАНИЕ ДОРОГИ</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_UI_GR_DESC_PICKUP">
     <English>Drives to the marked point and waits there for you to board, until you give it the next order.</English>
     <Chinesesimp>驶往标记点并在那里等你上车，直到你下达下一个命令。</Chinesesimp>
     <Chinese>駛往標記點並在那裡等你上車，直到你下達下一個命令。</Chinese>
-    <Spanish>Va al punto marcado y espera a que subáis, hasta la siguiente orden.</Spanish>
+    <Spanish>Va al punto marcado y espera a que suban, hasta la siguiente orden.</Spanish>
     <French>Se rend au point marqué et attend que vous embarquiez, jusqu'à l'ordre suivant.</French>
     <Portuguese>Vai ao ponto marcado e espera vocês embarcarem, até a próxima ordem.</Portuguese>
     <Russian>Едет к отмеченной точке и ждёт посадки до следующего приказа.</Russian>
@@ -2655,21 +3016,23 @@
     <Portuguese>%1, %2 solicita embarque em %3. Câmbio.</Portuguese>
     <Russian>%1, %2 запрашивает подбор в квадрате %3. Приём.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_GR_ORDER_MOVE">
     <English>%1, %2: move to %3 and wait for orders. Over.</English>
     <Chinesesimp>%1，%2：前往 %3 待命。请回答。</Chinesesimp>
     <Chinese>%1，%2：前往 %3 待命。請回答。</Chinese>
     <Spanish>%1, %2: muévete a %3 y espera órdenes. Cambio.</Spanish>
-    <French>%1, %2 : rendez-vous en %3 et attendez les ordres. À vous.</French>
+    <French>%1, %2: rendez-vous en %3 et attendez les ordres. À vous.</French>
     <Portuguese>%1, %2: vá para %3 e aguarde ordens. Câmbio.</Portuguese>
     <Russian>%1, %2: выдвигайтесь в квадрат %3 и ждите приказа. Приём.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_GR_ORDER_PATROL">
     <English>%1, %2: patrol the road between %3 and %4. Over.</English>
     <Chinesesimp>%1，%2：在 %3 和 %4 之间巡逻道路。请回答。</Chinesesimp>
     <Chinese>%1，%2：在 %3 和 %4 之間巡邏道路。請回答。</Chinese>
     <Spanish>%1, %2: patrulla la carretera entre %3 y %4. Cambio.</Spanish>
-    <French>%1, %2 : patrouillez la route entre %3 et %4. À vous.</French>
+    <French>%1, %2: patrouillez la route entre %3 et %4. À vous.</French>
     <Portuguese>%1, %2: patrulhe a estrada entre %3 e %4. Câmbio.</Portuguese>
     <Russian>%1, %2: патрулируйте дорогу между %3 и %4. Приём.</Russian>
 </Key>
@@ -2745,13 +3108,14 @@
     <Portuguese>desarmando um artefato</Portuguese>
     <Russian>обезвреживаем устройство</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_GR_SPEED">
     <English>%1, drive at %2 speed. Out.</English>
     <Chinesesimp>%1，%2行驶。完毕。</Chinesesimp>
-    <Chinese>%1，%2行駛。完畢。</Chinese>
+    <Chinese>%1，%2行駛。通話完畢。</Chinese>
     <Spanish>%1, conduce a velocidad %2. Corto.</Spanish>
     <French>%1, roulez à vitesse %2. Terminé.</French>
-    <Portuguese>%1, dirija em velocidade %2. Desligo.</Portuguese>
+    <Portuguese>%1, dirija em velocidade %2. Câmbio final.</Portuguese>
     <Russian>%1, двигайтесь на %2 скорости. Конец связи.</Russian>
 </Key>
 <Key ID="STR_ALIVE_CS_UI_GR_MARKER_A">
@@ -2772,59 +3136,105 @@
     <Portuguese>Ponto B</Portuguese>
     <Russian>Точка B</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_SHAREFRIENDLY">
     <English>Share With Friendly Sides:</English>
+    <Chinesesimp>与友方阵营共享:</Chinesesimp>
+    <Chinese>與友方陣營共享：</Chinese>
+    <Spanish>Compartir con bandos aliados:</Spanish>
+    <French>Partager avec les camps amis:</French>
+    <Portuguese>Compartilhar com lados amigos:</Portuguese>
+    <Russian>Делиться с дружественными сторонами:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_SHAREFRIENDLY_COMMENT">
     <English>Yes (the default) lets players call on the transport, CAS, artillery and ground support of any side friendly to theirs, as well as their own. No keeps each side's supports to that side's own players, so allied sides each have their own.</English>
+    <Chinesesimp>是（默认）：玩家可呼叫任何与己方友好阵营的运输、CAS、火炮和地面支援，以及本阵营的。否：各阵营的支援只供本阵营玩家使用，因此盟友阵营各用各的。</Chinesesimp>
+    <Chinese>是（預設）：玩家可以呼叫任何友方陣營的運輸、CAS、火砲和地面支援，以及自己陣營的。否：各陣營的支援僅限該陣營玩家使用，所以盟友陣營各有各的。</Chinese>
+    <Spanish>Sí (por defecto) permite que los jugadores pidan transporte, CAS, artillería y apoyo terrestre de cualquier bando aliado del suyo, además del propio. No reserva los apoyos de cada bando para sus propios jugadores, así cada bando aliado tiene los suyos.</Spanish>
+    <French>Oui (par défaut) permet aux joueurs de faire appel au transport, au CAS, à l'artillerie et au soutien terrestre de tout camp allié au leur, ainsi que du leur. Non réserve les soutiens de chaque camp à ses propres joueurs: les camps alliés ont chacun les leurs.</French>
+    <Portuguese>Sim (o padrão) permite que os jogadores chamem o transporte, CAS, artilharia e apoio terrestre de qualquer lado amigo do seu, além do próprio. Não mantém o apoio de cada lado só para os jogadores dele, então lados aliados têm cada um o seu.</Portuguese>
+    <Russian>Да (по умолчанию): игроки могут вызывать транспорт, CAS, артиллерию и наземную поддержку любой дружественной им стороны, а не только своей. Нет: поддержка каждой стороны только для её игроков, и у союзных сторон у каждой своя.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_HINT_GROUNDPATROL">
     <English>Combat Support - Ground Transport patrol</English>
     <Chinesesimp>战斗支援 - 地面运输巡逻</Chinesesimp>
     <Chinese>戰鬥支援 - 地面運輸巡邏</Chinese>
     <Spanish>Apoyo de combate - Patrulla de transporte terrestre</Spanish>
-    <French>Soutien au combat - Patrouille du transport terrestre</French>
+    <French>Soutien de combat - Patrouille du transport terrestre</French>
     <Portuguese>Apoio de combate - Patrulha do transporte terrestre</Portuguese>
     <Russian>Боевая поддержка - патруль наземного транспорта</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_HINT_GROUNDPATROL_SHORT">
     <English>Riding a patrolling truck</English>
     <Chinesesimp>乘坐巡逻卡车</Chinesesimp>
     <Chinese>乘坐巡邏卡車</Chinese>
     <Spanish>Subir a un camión de patrulla</Spanish>
     <French>Monter dans un camion en patrouille</French>
-    <Portuguese>Embarcar num camião de patrulha</Portuguese>
+    <Portuguese>Embarcar num caminhão de patrulha</Portuguese>
     <Russian>Поездка на патрульном грузовике</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_HINT_GROUNDPATROL_DESC">
     <English>A Ground Transport on a %3Patrol%4 order drives along the roads between two points and back until it gets another order, so it can run as a taxi between your base and the front.%1%1%2At each end it stops for the time the mission sets (30 seconds unless changed)%1%2While you or your AI are still getting in or out, it waits longer, up to 2 minutes%1%2Order your AI to get in as soon as it stops, so they are aboard before it moves off</English>
     <Chinesesimp>执行%3巡逻%4命令的地面运输会沿道路在两点之间往返，直到收到新的命令，因此可以作为基地与前线之间的接驳车。%1%1%2在每一端，它会停靠任务设定的时间（未更改时为30秒）%1%2当你或你的AI仍在上下车时，它会多等一会儿，最多2分钟%1%2车一停下就命令你的AI上车，这样他们能在车开走前上车</Chinesesimp>
     <Chinese>執行%3巡邏%4命令的地面運輸會沿道路在兩點之間往返，直到收到新的命令，因此可以作為基地與前線之間的接駁車。%1%1%2在每一端，它會停靠任務設定的時間（未更改時為30秒）%1%2當你或你的AI仍在上下車時，它會多等一會兒，最多2分鐘%1%2車一停下就命令你的AI上車，這樣他們能在車開走前上車</Chinese>
-    <Spanish>Un transporte terrestre con una orden de %3Patrulla%4 recorre las carreteras entre dos puntos, ida y vuelta, hasta recibir otra orden, así que puede servir de lanzadera entre tu base y el frente.%1%1%2En cada extremo se detiene el tiempo que fija la misión (30 segundos si no se cambia)%1%2Mientras tú o tu IA aún estáis subiendo o bajando, espera más, hasta 2 minutos%1%2Ordena a tu IA que suba en cuanto se detenga, para que esté a bordo antes de que arranque</Spanish>
-    <French>Un transport terrestre sous un ordre de %3Patrouille%4 roule sur les routes entre deux points, aller et retour, jusqu'à recevoir un autre ordre : il peut donc servir de navette entre votre base et le front.%1%1%2À chaque extrémité, il s'arrête le temps fixé par la mission (30 secondes par défaut)%1%2Tant que vous ou votre IA montez ou descendez encore, il attend plus longtemps, jusqu'à 2 minutes%1%2Ordonnez à votre IA de monter dès qu'il s'arrête, pour qu'elle soit à bord avant son départ</French>
-    <Portuguese>Um transporte terrestre com uma ordem de %3Patrulha%4 percorre as estradas entre dois pontos, ida e volta, até receber outra ordem, por isso pode servir de vaivém entre a sua base e a frente.%1%1%2Em cada extremo para durante o tempo definido pela missão (30 segundos se não for alterado)%1%2Enquanto você ou a sua IA ainda estão a entrar ou a sair, espera mais, até 2 minutos%1%2Mande a sua IA entrar assim que ele parar, para que esteja a bordo antes de partir</Portuguese>
+    <Spanish>Un transporte terrestre con una orden de %3Patrulla%4 recorre las carreteras entre dos puntos, ida y vuelta, hasta recibir otra orden, así que puede servir de lanzadera entre tu base y el frente.%1%1%2En cada extremo se detiene el tiempo que fija la misión (30 segundos si no se cambia)%1%2Mientras tú o tu IA aún están subiendo o bajando, espera más, hasta 2 minutos%1%2Ordena a tu IA que suba en cuanto se detenga, para que esté a bordo antes de que arranque</Spanish>
+    <French>Un transport terrestre sous un ordre de %3Patrouille%4 roule sur les routes entre deux points, aller et retour, jusqu'à recevoir un autre ordre: il peut donc servir de navette entre votre base et le front.%1%1%2À chaque extrémité, il s'arrête le temps fixé par la mission (30 secondes par défaut)%1%2Tant que vous ou votre IA montez ou descendez encore, il attend plus longtemps, jusqu'à 2 minutes%1%2Ordonnez à votre IA de monter dès qu'il s'arrête, pour qu'elle soit à bord avant son départ</French>
+    <Portuguese>Um transporte terrestre com uma ordem de %3Patrulha%4 percorre as estradas entre dois pontos, ida e volta, até receber outra ordem, por isso pode servir de táxi entre a sua base e a frente.%1%1%2Em cada ponta ele para durante o tempo definido pela missão (30 segundos se não for alterado)%1%2Enquanto você ou a sua IA ainda estão entrando ou saindo, espera mais, até 2 minutos%1%2Mande a sua IA entrar assim que ele parar, para que esteja a bordo antes de partir</Portuguese>
     <Russian>Наземный транспорт с приказом %3Патруль%4 ездит по дорогам между двумя точками туда и обратно, пока не получит другой приказ, поэтому может служить челноком между базой и передовой.%1%1%2На каждом конце он стоит время, заданное миссией (30 секунд, если не изменено)%1%2Пока вы или ваши ИИ ещё садитесь или выходите, он ждёт дольше, до 2 минут%1%2Прикажите своим ИИ сесть, как только он остановится, чтобы они были на борту до отъезда</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_HINT_GROUNDPATROL_TIP">
     <English>The mission maker can start a patrol at mission start, so the truck runs without anyone using the tablet.</English>
     <Chinesesimp>任务制作者可以在任务开始时启动巡逻，这样无需任何人使用平板，卡车就会运行。</Chinesesimp>
-    <Chinese>任務製作者可以在任務開始時啟動巡邏，這樣無需任何人使用平板，卡車就會運行。</Chinese>
+    <Chinese>任務製作者可以在任務開始時啟動巡邏，這樣無需任何人使用平板，卡車就會出發。</Chinese>
     <Spanish>El creador de la misión puede iniciar una patrulla al empezar la misión, para que el camión funcione sin que nadie use la tableta.</Spanish>
     <French>Le créateur de la mission peut lancer une patrouille dès le début, pour que le camion circule sans que personne n'utilise la tablette.</French>
-    <Portuguese>O criador da missão pode iniciar uma patrulha no começo da missão, para que o camião circule sem ninguém usar o tablet.</Portuguese>
+    <Portuguese>O criador da missão pode iniciar uma patrulha no começo da missão, para que o caminhão circule sem ninguém usar o tablet.</Portuguese>
     <Russian>Автор миссии может запустить патруль в начале миссии, чтобы грузовик ездил без использования планшета.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_GROUNDAVOID">
     <English>Ground Transport Avoids Known Enemy</English>
+    <Chinesesimp>地面运输避开已知敌人</Chinesesimp>
+    <Chinese>地面運輸避開已知敵人</Chinese>
+    <Spanish>Transporte terrestre evita al enemigo conocido</Spanish>
+    <French>Transport terrestre évite l'ennemi connu</French>
+    <Portuguese>Transporte terrestre evita inimigo</Portuguese>
+    <Russian>Наземный транспорт обходит известного противника</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_GROUNDAVOID_COMMENT">
     <English>Yes: a ground transport sent somewhere plans its way on the roads around the places its side's AI Commander has seen the enemy in the last 30 minutes, and drives it in stages. Where there is no other way it still goes through. Needs an AI Commander for the side, and Pathfinding switched on in the Virtual AI System module. No, the default: the game's driver picks the way. This is where the Route box on each ground transport request in the tablet starts.</English>
+    <Chinesesimp>是：派往某地的地面运输沿道路规划路线绕开本阵营 AI 指挥官在过去 30 分钟内见到敌人的地方，分段行驶。没有别的路时仍会穿过。需要本阵营有 AI 指挥官，且虚拟人工智能系统模块开启了寻路。否（默认）：由游戏的驾驶员选路。平板上每个地面运输请求中的“航线”框以此为初始值。</Chinesesimp>
+    <Chinese>是：派往某處的地面運輸會沿道路規劃路線，避開其陣營 AI 指揮官在過去 30 分鐘看到敵人的地方，分段行駛。沒有其他路時仍會通過。需要該陣營有 AI 指揮官，且虛擬 AI 系統模組開啟尋路。否（預設）：由遊戲的駕駛自行選路。平板中每個地面運輸請求的路線框以此為初始值。</Chinese>
+    <Spanish>Sí: un transporte terrestre enviado a algún sitio planifica su ruta por carretera rodeando los lugares donde el comandante IA de su bando ha visto al enemigo en los últimos 30 minutos, y la recorre por etapas. Si no hay otro camino, pasa igualmente. Necesita un comandante IA del bando y la Búsqueda de rutas activada en el módulo Sistema de IA virtual. No, por defecto: el conductor del juego elige el camino. Es el valor con el que empieza la casilla Ruta de cada petición de transporte terrestre en la tableta.</Spanish>
+    <French>Oui: un transport terrestre envoyé quelque part prévoit son trajet par les routes en contournant les endroits où le Commandant IA de son camp a vu l'ennemi au cours des 30 dernières minutes, et le parcourt par étapes. S'il n'y a pas d'autre chemin, il passe quand même. Nécessite un Commandant IA pour le camp, et la Recherche de chemin activée dans le module Système d'IA virtuelle. Non, par défaut: le conducteur du jeu choisit le chemin. C'est la valeur initiale de la case Itinéraire de chaque demande de transport terrestre dans la tablette.</French>
+    <Portuguese>Sim: um transporte terrestre enviado a algum lugar traça o caminho pelas estradas contornando os locais onde o Comandante IA do lado viu o inimigo nos últimos 30 minutos, e dirige em etapas. Onde não há outro caminho, ainda atravessa. Precisa de um Comandante IA para o lado e de Busca de caminho ligada no módulo Sistema de IA virtual. Não, o padrão: o motorista do jogo escolhe o caminho. É daqui que começa a caixa Rota de cada pedido de transporte terrestre no tablet.</Portuguese>
+    <Russian>Да: наземный транспорт, посланный куда-то, прокладывает путь по дорогам в обход мест, где ИИ-командир его стороны видел врага за последние 30 минут, и проезжает его этапами. Где другого пути нет, он всё равно проезжает. Нужен ИИ-командир стороны и включённый поиск пути в модуле «Система виртуального ИИ». Нет (по умолчанию): путь выбирает водитель игры. Отсюда начинается значение поля «Маршрут» в каждом запросе наземного транспорта на планшете.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_AIRAVOID">
     <English>Air Transport Avoids Known Enemy</English>
+    <Chinesesimp>空中运输避开已知敌人</Chinesesimp>
+    <Chinese>空中運輸避開已知敵人</Chinese>
+    <Spanish>Transporte aéreo evita al enemigo conocido</Spanish>
+    <French>Transport aérien évite l'ennemi connu</French>
+    <Portuguese>Transporte aéreo evita inimigo</Portuguese>
+    <Russian>Воздушный транспорт обходит известного противника</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_AIRAVOID_COMMENT">
     <English>Yes: a helicopter sent somewhere flies a dogleg round the places its side's AI Commander has seen the enemy in the last 30 minutes, then carries on with its task. Where there is no way round it still goes through. Needs an AI Commander for the side. No, the default: it flies straight there. This is where the Route box on each helicopter request in the tablet starts.</English>
+    <Chinesesimp>是：派往某地的直升机走折线绕开本阵营 AI 指挥官在过去 30 分钟内见到敌人的地方，然后继续执行任务。无法绕开时仍会飞过。需要本阵营有 AI 指挥官。否（默认）：直飞目的地。平板上每个直升机请求中的“航线”框以此为初始值。</Chinesesimp>
+    <Chinese>是：派往某處的直升機會繞個彎避開其陣營 AI 指揮官在過去 30 分鐘看到敵人的地方，然後繼續任務。無法繞開時仍會通過。需要該陣營有 AI 指揮官。否（預設）：直接飛過去。平板中每個直升機請求的路線框以此為初始值。</Chinese>
+    <Spanish>Sí: un helicóptero enviado a algún sitio da un rodeo alrededor de los lugares donde el comandante IA de su bando ha visto al enemigo en los últimos 30 minutos y luego sigue con su tarea. Si no hay forma de rodear, pasa igualmente. Necesita un comandante IA del bando. No, por defecto: vuela directo. Es el valor con el que empieza la casilla Ruta de cada petición de helicóptero en la tableta.</Spanish>
+    <French>Oui: un hélicoptère envoyé quelque part fait un détour autour des endroits où le Commandant IA de son camp a vu l'ennemi au cours des 30 dernières minutes, puis poursuit sa tâche. S'il n'y a pas de moyen de contourner, il passe quand même. Nécessite un Commandant IA pour le camp. Non, par défaut: il vole tout droit. C'est la valeur initiale de la case Itinéraire de chaque demande d'hélicoptère dans la tablette.</French>
+    <Portuguese>Sim: um helicóptero enviado a algum lugar faz um desvio em volta dos locais onde o Comandante IA do lado viu o inimigo nos últimos 30 minutos e depois segue com a tarefa. Onde não há como contornar, ainda atravessa. Precisa de um Comandante IA para o lado. Não, o padrão: voa direto. É daqui que começa a caixa Rota de cada pedido de helicóptero no tablet.</Portuguese>
+    <Russian>Да: посланный куда-то вертолёт летит крюком в обход мест, где ИИ-командир его стороны видел врага за последние 30 минут, и затем продолжает задачу. Где обойти нельзя, он всё равно пролетает. Нужен ИИ-командир стороны. Нет (по умолчанию): летит прямо. Отсюда начинается значение поля «Маршрут» в каждом запросе вертолёта на планшете.</Russian>
 </Key>
 <Key ID="STR_ALIVE_CS_ORDERMARKERS">
     <English>Keep Order Markers</English>
@@ -2853,75 +3263,203 @@
     <Portuguese>A unidade aguarda o embarque dos passageiros</Portuguese>
     <Russian>Подразделение ждёт посадки пассажиров</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_ARTYCOMMANDER">
     <English>Commander artillery on call</English>
+    <Chinesesimp>指挥官火炮随时待命</Chinesesimp>
+    <Chinese>指揮官火砲隨時待命</Chinese>
+    <Spanish>Artillería del comandante a petición</Spanish>
+    <French>Artillerie du commandant sur appel</French>
+    <Portuguese>Artilharia do comandante de prontidão</Portuguese>
+    <Russian>Артиллерия командира по вызову</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_ARTYCOMMANDER_COMMENT">
     <English>Lets the tablet call the AI Commander's own batteries at a grid. Off keeps the tablet to its own batteries. Mortars only offers the commander's mortar teams. All offers every battery, rockets included (an Insurgency commander still answers with mortars only). The commander's cooldown, ammunition and friendly check still apply, and each call spends the commander's rounds.</English>
+    <Chinesesimp>让平板呼叫 AI 指挥官自己的炮兵连打击指定网格。关闭则平板只能用自己的炮兵连。“仅迫击炮”提供指挥官的迫击炮组。“全部”提供所有炮兵连，含火箭炮（叛军指挥官仍只用迫击炮回应）。指挥官的冷却、弹药和友军检查照样适用，每次呼叫消耗指挥官的炮弹。</Chinesesimp>
+    <Chinese>讓平板可以向某座標呼叫 AI 指揮官自己的砲兵連。關閉則平板只用自己的砲兵連。僅迫擊砲提供指揮官的迫擊砲組。全部提供所有砲兵連，包括火箭（叛亂指揮官仍只用迫擊砲回應）。指揮官的冷卻、彈藥和友軍檢查仍然適用，每次呼叫消耗指揮官的彈藥。</Chinese>
+    <Spanish>Permite que la tableta pida fuego a las baterías del comandante IA en una cuadrícula. Desactivado deja la tableta con sus propias baterías. Solo morteros ofrece los equipos de morteros del comandante. Todos ofrece todas las baterías, cohetes incluidos (un comandante de insurgencia sigue respondiendo solo con morteros). El tiempo de espera, la munición y la comprobación de aliados del comandante siguen aplicándose, y cada petición gasta sus proyectiles.</Spanish>
+    <French>Permet à la tablette de demander les batteries du Commandant IA sur une grille. Désactivé limite la tablette à ses propres batteries. Mortiers uniquement ne propose que les équipes de mortiers du commandant. Tous propose toutes les batteries, roquettes comprises (un commandant insurrectionnel répond tout de même uniquement avec des mortiers). Le temps de recharge, les munitions et la vérification des alliés du commandant s'appliquent toujours, et chaque demande consomme les obus du commandant.</French>
+    <Portuguese>Permite que o tablet peça fogo das baterias do próprio Comandante IA em uma grade. Desativado mantém o tablet com as próprias baterias. Só morteiros oferece as equipes de morteiro do comandante. Todas oferece todas as baterias, foguetes inclusos (um comandante de Insurgência ainda responde só com morteiros). O tempo de espera, a munição e a verificação de aliados do comandante continuam valendo, e cada pedido gasta a munição do comandante.</Portuguese>
+    <Russian>Позволяет планшету вызывать по квадрату собственные батареи ИИ-командира. «Выкл.» оставляет планшет при своих батареях. «Только миномёты» предлагает миномётные расчёты командира. «Все» предлагает все батареи, включая реактивные (повстанческий командир всё равно отвечает только миномётами). Перезарядка, боеприпасы и проверка своих у командира действуют, и каждый вызов расходует его снаряды.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_ARTYCOMMANDER_OFF">
     <English>Off</English>
+    <Chinesesimp>关闭</Chinesesimp>
+    <Chinese>關閉</Chinese>
+    <Spanish>Desactivado</Spanish>
+    <French>Désactivé</French>
+    <Portuguese>Desativado</Portuguese>
+    <Russian>Выкл.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_ARTYCOMMANDER_MORTARS">
     <English>Mortars only</English>
+    <Chinesesimp>仅迫击炮</Chinesesimp>
+    <Chinese>僅迫擊砲</Chinese>
+    <Spanish>Solo morteros</Spanish>
+    <French>Mortiers uniquement</French>
+    <Portuguese>Só morteiros</Portuguese>
+    <Russian>Только миномёты</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_ARTYCOMMANDER_ALL">
     <English>All</English>
+    <Chinesesimp>全部</Chinesesimp>
+    <Chinese>全部</Chinese>
+    <Spanish>Todos</Spanish>
+    <French>Toutes</French>
+    <Portuguese>Todas</Portuguese>
+    <Russian>Все</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_UI_CMDR_GUNS">
     <English>Commander's guns</English>
+    <Chinesesimp>指挥官火炮</Chinesesimp>
+    <Chinese>指揮官火砲</Chinese>
+    <Spanish>Cañones del comandante</Spanish>
+    <French>Canons du commandant</French>
+    <Portuguese>Peças do comandante</Portuguese>
+    <Russian>Орудия командира</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_UI_CMDR_HELP">
     <English>The AI Commander's batteries. Pick a round and click the map: Confirm comes on when one of them reaches that grid. The rings are the battery nearest you.</English>
+    <Chinesesimp>AI 指挥官的炮兵连。选一种弹药并在地图上单击：当其中某个能打到该网格时，“确认”会亮起。圆圈表示离你最近的炮兵连。</Chinesesimp>
+    <Chinese>AI 指揮官的砲兵連。選彈種並點擊地圖：有砲兵連能打到該座標時確認才會亮起。圓圈是離你最近的砲兵連。</Chinese>
+    <Spanish>Las baterías del comandante IA. Elige una munición y haz clic en el mapa: Confirmar se activa cuando una de ellas llega a esa cuadrícula. Los anillos son de la batería más cercana a ti.</Spanish>
+    <French>Les batteries du Commandant IA. Choisissez un type d'obus et cliquez sur la carte: Confirmer s'active quand l'une d'elles atteint cette grille. Les cercles montrent la batterie la plus proche de vous.</French>
+    <Portuguese>As baterias do Comandante IA. Escolha uma munição e clique no mapa: Confirmar acende quando uma delas alcança aquela grade. Os anéis são da bateria mais próxima de você.</Portuguese>
+    <Russian>Батареи ИИ-командира. Выберите боеприпас и щёлкните по карте: «Подтвердить» включается, когда одна из них достаёт до этого квадрата. Кольца показывают ближайшую к вам батарею.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_UI_CMDR_BUSY">
     <English>A commander battery reaches that grid, but none is free right now</English>
+    <Chinesesimp>有指挥官炮兵连能打到该网格，但目前没有空闲的</Chinesesimp>
+    <Chinese>有指揮官砲兵連打得到該座標，但目前沒有空閒的</Chinese>
+    <Spanish>Una batería del comandante llega a esa cuadrícula, pero ninguna está libre ahora mismo</Spanish>
+    <French>Une batterie du commandant atteint cette grille, mais aucune n'est libre pour le moment</French>
+    <Portuguese>Uma bateria do comando alcança essa grade, mas nenhuma está livre agora</Portuguese>
+    <Russian>Батарея командира достаёт до этого квадрата, но сейчас свободных нет</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_UI_CMDR_OUT_OF_RANGE">
     <English>No commander battery reaches that grid</English>
+    <Chinesesimp>没有指挥官炮兵连能打到该网格</Chinesesimp>
+    <Chinese>指揮官的砲兵連都打不到該座標</Chinese>
+    <Spanish>Ninguna batería del comandante llega a esa cuadrícula</Spanish>
+    <French>Aucune batterie du commandant n'atteint cette grille</French>
+    <Portuguese>Nenhuma bateria do comando alcança a grade</Portuguese>
+    <Russian>Ни одна батарея командира не достаёт до этого квадрата</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_UI_CMDR_NONE">
     <English>The AI Commander has no batteries left</English>
+    <Chinesesimp>AI 指挥官已没有炮兵连</Chinesesimp>
+    <Chinese>AI 指揮官已沒有剩餘砲兵連</Chinese>
+    <Spanish>Al comandante IA no le quedan baterías</Spanish>
+    <French>Le Commandant IA n'a plus de batteries</French>
+    <Portuguese>O Comandante IA não tem mais baterias</Portuguese>
+    <Russian>У ИИ-командира не осталось батарей</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_UI_CMDR_SENT">
     <English>Request sent, waiting for the commander's answer</English>
+    <Chinesesimp>请求已发送，等待指挥官答复</Chinesesimp>
+    <Chinese>請求已送出，等待指揮官回覆</Chinese>
+    <Spanish>Petición enviada, esperando la respuesta del comandante</Spanish>
+    <French>Demande envoyée, en attente de la réponse du commandant</French>
+    <Portuguese>Pedido enviado, aguardando a resposta do comandante</Portuguese>
+    <Russian>Запрос отправлен, ждём ответа командира</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_UI_CMDR_DISPERSION">
     <English>Dispersion is set by the commander</English>
+    <Chinesesimp>散布由指挥官设定</Chinesesimp>
+    <Chinese>散布由指揮官設定</Chinese>
+    <Spanish>El comandante fija la dispersión</Spanish>
+    <French>La dispersion est réglée par le commandant</French>
+    <Portuguese>A dispersão é definida pelo comandante</Portuguese>
+    <Russian>Рассеивание задаёт командир</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_CMDR_REQUEST_1">
     <English>%1, %2 requests 1 round of %4 at grid %5%6. Over.</English>
+    <Chinesesimp>%1，%2请求对网格 %5%6 发射 1 发%4。请回答。</Chinesesimp>
+    <Chinese>%1，%2 請求對座標 %5%6 射擊 1 發 %4。請回答。</Chinese>
+    <Spanish>%1, %2 solicita 1 proyectil de %4 en la cuadrícula %5%6. Cambio.</Spanish>
+    <French>%1, %2 demande 1 obus %4 à la grille %5%6. À vous.</French>
+    <Portuguese>%1, %2 solicita 1 disparo de %4 na grade %5%6. Câmbio.</Portuguese>
+    <Russian>%1, %2 запрашивает 1 снаряд %4 по квадрату %5%6. Приём.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_CMDR_REQUEST">
     <English>%1, %2 requests %3 rounds of %4 at grid %5%6. Over.</English>
+    <Chinesesimp>%1，%2请求对网格 %5%6 发射 %3 发%4。请回答。</Chinesesimp>
+    <Chinese>%1，%2 請求對座標 %5%6 射擊 %3 發 %4。請回答。</Chinese>
+    <Spanish>%1, %2 solicita %3 proyectiles de %4 en la cuadrícula %5%6. Cambio.</Spanish>
+    <French>%1, %2 demande %3 obus %4 à la grille %5%6. À vous.</French>
+    <Portuguese>%1, %2 solicita %3 disparos de %4 na grade %5%6. Câmbio.</Portuguese>
+    <Russian>%1, %2 запрашивает %3 снарядов %4 по квадрату %5%6. Приём.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_CMDR_NOGUNS">
     <English>%1, no guns available for grid %2. Out.</English>
+    <Chinesesimp>%1，网格 %2 没有可用火炮。完毕。</Chinesesimp>
+    <Chinese>%1，座標 %2 沒有可用的火砲。通話完畢。</Chinese>
+    <Spanish>%1, no hay cañones disponibles para la cuadrícula %2. Corto.</Spanish>
+    <French>%1, aucune pièce disponible pour la grille %2. Terminé.</French>
+    <Portuguese>%1, nenhuma peça disponível para a grade %2. Câmbio final.</Portuguese>
+    <Russian>%1, для квадрата %2 нет свободных орудий. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_CMDR_NOBATTERY">
     <English>%1, the commander has no batteries left. Out.</English>
+    <Chinesesimp>%1，指挥官已没有炮兵连。完毕。</Chinesesimp>
+    <Chinese>%1，指揮官已沒有剩餘砲兵連。通話完畢。</Chinese>
+    <Spanish>%1, al comandante no le quedan baterías. Corto.</Spanish>
+    <French>%1, le commandant n'a plus de batteries. Terminé.</French>
+    <Portuguese>%1, o comandante não tem mais baterias. Câmbio final.</Portuguese>
+    <Russian>%1, у командира не осталось батарей. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_CMDR_FRIENDLIES">
     <English>%1, cannot fire on grid %2, friendlies are too close. Out.</English>
+    <Chinesesimp>%1，无法向网格 %2 开火，友军太近。完毕。</Chinesesimp>
+    <Chinese>%1，無法射擊座標 %2，友軍太近。通話完畢。</Chinese>
+    <Spanish>%1, no se puede disparar a la cuadrícula %2, hay aliados demasiado cerca. Corto.</Spanish>
+    <French>%1, impossible de tirer sur la grille %2, des alliés sont trop près. Terminé.</French>
+    <Portuguese>%1, impossível disparar na grade %2, aliados perto demais. Câmbio final.</Portuguese>
+    <Russian>%1, не могу стрелять по квадрату %2, свои слишком близко. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_MSG_CMDR_STANDBY">
     <English>%1, the commander's guns are laying on grid %2, stand by. Out.</English>
+    <Chinesesimp>%1，指挥官的火炮正在瞄准网格 %2，待命。完毕。</Chinesesimp>
+    <Chinese>%1，指揮官的火砲正在瞄準座標 %2，請待命。通話完畢。</Chinese>
+    <Spanish>%1, los cañones del comandante apuntan a la cuadrícula %2, espera. Corto.</Spanish>
+    <French>%1, les pièces du commandant pointent sur la grille %2, patientez. Terminé.</French>
+    <Portuguese>%1, as peças do comandante estão apontando para a grade %2, aguarde. Câmbio final.</Portuguese>
+    <Russian>%1, орудия командира наводятся на квадрат %2, ждите. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_UI_ESCORT_AHEAD">
     <English>Escort ahead: %1</English>
     <Chinesesimp>前方护航：%1</Chinesesimp>
     <Chinese>前方護航：%1</Chinese>
     <Spanish>Escolta en vanguardia: %1</Spanish>
-    <French>Escorte en tête : %1</French>
+    <French>Escorte en tête: %1</French>
     <Portuguese>Escolta à frente: %1</Portuguese>
     <Russian>Эскорт впереди: %1</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_HINT_ESCORT">
     <English>Combat Support - Escorting a transport</English>
     <Chinesesimp>战斗支援 - 为运输护航</Chinesesimp>
     <Chinese>戰鬥支援 - 為運輸護航</Chinese>
     <Spanish>Apoyo de combate - Escoltar un transporte</Spanish>
-    <French>Soutien au combat - Escorter un transport</French>
+    <French>Soutien de combat - Escorter un transport</French>
     <Portuguese>Apoio de combate - Escoltar um transporte</Portuguese>
     <Russian>Боевая поддержка - сопровождение транспорта</Russian>
 </Key>
@@ -2934,13 +3472,14 @@
     <Portuguese>Atrás do transporte, ou à frente dele</Portuguese>
     <Russian>Позади транспорта или впереди него</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CS_HINT_ESCORT_DESC">
     <English>When you order a Transport, the %3Escort%4 box sends an armed support vehicle with it, weapons free.%1%1%2%3Escort%4: an air escort flies 150 m behind the transport, and a ground escort drives 40 m behind%1%2%3Escort ahead%4: an air escort flies out in front, gets to where you sent the transport first and circles 250 m out, so it can deal with the enemy before the transport arrives%1%2While the transport is slow or on the ground, an air escort circles it 250 m out and never takes the landing spot%1%1The escort goes home when the transport heads home or stands down.</English>
     <Chinesesimp>下达运输命令时，%3护航%4选项会派出一辆武装支援载具随行，自由开火。%1%1%2%3护航%4：空中护航在运输后方 150 米飞行，地面护航在后方 40 米行驶%1%2%3前方护航%4：空中护航在前方飞行，先抵达你派运输前往的地点并在 250 米外盘旋，以便在运输抵达前对付敌人%1%2运输减速或着陆时，空中护航在其 250 米外盘旋，绝不占用着陆点%1%1运输返航或待命时，护航也会返航。</Chinesesimp>
     <Chinese>下達運輸命令時，%3護航%4選項會派出一輛武裝支援載具隨行，自由開火。%1%1%2%3護航%4：空中護航在運輸後方 150 公尺飛行，地面護航在後方 40 公尺行駛%1%2%3前方護航%4：空中護航在前方飛行，先抵達你派運輸前往的地點並在 250 公尺外盤旋，以便在運輸抵達前對付敵人%1%2運輸減速或著陸時，空中護航在其 250 公尺外盤旋，絕不佔用著陸點%1%1運輸返航或待命時，護航也會返航。</Chinese>
     <Spanish>Al pedir un Transporte, la casilla %3Escort%4 envía con él un vehículo de apoyo armado, con fuego libre.%1%1%2%3Escort%4: una escolta aérea vuela 150 m detrás del transporte, y una terrestre conduce 40 m detrás%1%2%3Escort ahead%4: una escolta aérea vuela por delante, llega antes al lugar al que enviaste el transporte y orbita a 250 m, para ocuparse del enemigo antes de que llegue el transporte%1%2Mientras el transporte va lento o está en tierra, la escolta aérea orbita a 250 m y nunca ocupa la zona de aterrizaje%1%1La escolta vuelve a la base cuando el transporte regresa o queda en espera.</Spanish>
-    <French>Quand vous commandez un Transport, la case %3Escort%4 envoie avec lui un véhicule de soutien armé, en tir libre.%1%1%2%3Escort%4 : une escorte aérienne vole 150 m derrière le transport, et une escorte terrestre roule 40 m derrière%1%2%3Escort ahead%4 : une escorte aérienne vole devant, arrive la première là où vous avez envoyé le transport et tourne à 250 m, pour traiter l'ennemi avant l'arrivée du transport%1%2Tant que le transport est lent ou au sol, l'escorte aérienne tourne à 250 m et ne prend jamais la zone d'atterrissage%1%1L'escorte rentre quand le transport rentre ou se met en attente.</French>
-    <Portuguese>Ao pedir um Transporte, a caixa %3Escort%4 envia com ele um veículo de apoio armado, com fogo livre.%1%1%2%3Escort%4: uma escolta aérea voa 150 m atrás do transporte, e uma terrestre conduz 40 m atrás%1%2%3Escort ahead%4: uma escolta aérea voa à frente, chega primeiro ao local para onde enviou o transporte e circula a 250 m, para tratar do inimigo antes de o transporte chegar%1%2Enquanto o transporte vai devagar ou está no chão, a escolta aérea circula a 250 m e nunca ocupa a zona de aterragem%1%1A escolta regressa à base quando o transporte regressa ou fica em espera.</Portuguese>
+    <French>Quand vous commandez un Transport, la case %3Escort%4 envoie avec lui un véhicule de soutien armé, en tir libre.%1%1%2%3Escort%4: une escorte aérienne vole 150 m derrière le transport, et une escorte terrestre roule 40 m derrière%1%2%3Escort ahead%4: une escorte aérienne vole devant, arrive la première là où vous avez envoyé le transport et tourne à 250 m, pour traiter l'ennemi avant l'arrivée du transport%1%2Tant que le transport est lent ou au sol, l'escorte aérienne tourne à 250 m et ne prend jamais la zone d'atterrissage%1%1L'escorte rentre quand le transport rentre ou se met en attente.</French>
+    <Portuguese>Ao pedir um Transporte, a caixa %3Escort%4 envia com ele um veículo de apoio armado, com fogo livre.%1%1%2%3Escort%4: uma escolta aérea voa 150 m atrás do transporte, e uma terrestre dirige 40 m atrás%1%2%3Escort ahead%4: uma escolta aérea voa à frente, chega primeiro ao local para onde você enviou o transporte e circula a 250 m, para cuidar do inimigo antes que o transporte chegue%1%2Enquanto o transporte vai devagar ou está no chão, a escolta aérea circula a 250 m e nunca ocupa a zona de pouso%1%1A escolta retorna à base quando o transporte retorna ou fica em espera.</Portuguese>
     <Russian>Когда вы заказываете Transport, поле %3Escort%4 отправляет с ним вооружённую машину поддержки с разрешением на огонь.%1%1%2%3Escort%4: воздушный эскорт летит в 150 м позади транспорта, наземный едет в 40 м позади%1%2%3Escort ahead%4: воздушный эскорт летит впереди, первым прибывает туда, куда вы отправили транспорт, и кружит в 250 м, чтобы разобраться с противником до прибытия транспорта%1%2Пока транспорт идёт медленно или стоит на земле, воздушный эскорт кружит в 250 м и никогда не занимает площадку посадки%1%1Эскорт возвращается на базу, когда транспорт возвращается или переходит в ожидание.</Russian>
 </Key>
 <Key ID="STR_ALIVE_CS_HINT_ESCORT_TIP">

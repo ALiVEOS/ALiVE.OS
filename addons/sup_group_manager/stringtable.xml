@@ -11,31 +11,34 @@
     <Portuguese>Recrutamento</Portuguese>
     <Russian>Вербовка</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RECRUIT_COMMENT">
     <English>Sync to one or more objects, such as a flagpole or an officer. Players at those objects can recruit AI soldiers into their own group, up to the group size set here. Recruits are not part of any AI Commander's forces. With player saves on, they are saved with the player who recruited them.</English>
     <Chinesesimp>同步到一个或多个物体，例如旗杆或军官。玩家在这些物体处可以招募 AI 士兵加入自己的小组，直到此处设定的小组人数。招募的士兵不属于任何 AI 指挥官的部队。开启玩家保存时，他们会与招募他们的玩家一起保存。</Chinesesimp>
     <Chinese>同步到一個或多個物體，例如旗桿或軍官。玩家在這些物體處可以招募 AI 士兵加入自己的小組，直到此處設定的小組人數。招募的士兵不屬於任何 AI 指揮官的部隊。開啟玩家保存時，他們會與招募他們的玩家一起保存。</Chinese>
     <Spanish>Sincronízalo con uno o más objetos, como un mástil o un oficial. Los jugadores en esos objetos pueden reclutar soldados de la IA para su propio grupo, hasta el tamaño de grupo fijado aquí. Los reclutas no forman parte de las fuerzas de ningún comandante de IA. Con el guardado de jugadores activado, se guardan con el jugador que los reclutó.</Spanish>
     <French>Synchronisez-le avec un ou plusieurs objets, comme un mât ou un officier. Les joueurs près de ces objets peuvent recruter des soldats IA dans leur propre groupe, jusqu'à la taille de groupe fixée ici. Les recrues ne font partie des forces d'aucun commandant IA. Avec la sauvegarde des joueurs activée, elles sont sauvegardées avec le joueur qui les a recrutées.</French>
-    <Portuguese>Sincronize com um ou mais objetos, como um mastro ou um oficial. Os jogadores nesses objetos podem recrutar soldados da IA para o seu próprio grupo, até ao tamanho de grupo definido aqui. Os recrutas não fazem parte das forças de nenhum comandante de IA. Com o guardar de jogadores ativo, são guardados com o jogador que os recrutou.</Portuguese>
+    <Portuguese>Sincronize com um ou mais objetos, como um mastro ou um oficial. Os jogadores nesses objetos podem recrutar soldados da IA para o seu próprio grupo, até ao tamanho de grupo definido aqui. Os recrutas não fazem parte das forças de nenhum comandante IA. Com o guardar de jogadores ativo, são guardados com o jogador que os recrutou.</Portuguese>
     <Russian>Синхронизируйте с одним или несколькими объектами, например флагштоком или офицером. Игроки у этих объектов могут вербовать солдат ИИ в свою группу до заданного здесь размера группы. Завербованные не входят в силы ни одного командира ИИ. При включённом сохранении игроков они сохраняются вместе с завербовавшим их игроком.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RECRUIT_CLASSES">
     <English>Unit Classes</English>
-    <Chinesesimp>单位类别</Chinesesimp>
+    <Chinesesimp>单位类名</Chinesesimp>
     <Chinese>單位類別</Chinese>
     <Spanish>Clases de unidad</Spanish>
     <French>Classes d'unités</French>
     <Portuguese>Classes de unidade</Portuguese>
     <Russian>Классы бойцов</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RECRUIT_CLASSES_COMMENT">
     <English>Class names of the soldiers players can recruit, separated by commas. Leave empty for up to eight common infantry roles of each player's own faction.</English>
-    <Chinesesimp>玩家可以招募的士兵类名，用逗号分隔。留空则为每位玩家自己阵营最多八种常见步兵角色。</Chinesesimp>
-    <Chinese>玩家可以招募的士兵類名，用逗號分隔。留空則為每位玩家自己陣營最多八種常見步兵角色。</Chinese>
+    <Chinesesimp>玩家可以招募的士兵类名，用逗号分隔。留空则为每位玩家自己派系最多八种常见步兵角色。</Chinesesimp>
+    <Chinese>玩家可以招募的士兵類別名稱，用逗號分隔。留空則為每位玩家自己派系最多八種常見步兵角色。</Chinese>
     <Spanish>Nombres de clase de los soldados que los jugadores pueden reclutar, separados por comas. Déjalo vacío para hasta ocho funciones de infantería comunes de la facción de cada jugador.</Spanish>
     <French>Noms de classe des soldats que les joueurs peuvent recruter, séparés par des virgules. Laissez vide pour jusqu'à huit rôles d'infanterie courants de la faction de chaque joueur.</French>
-    <Portuguese>Nomes de classe dos soldados que os jogadores podem recrutar, separados por vírgulas. Deixe vazio para até oito funções de infantaria comuns da fação de cada jogador.</Portuguese>
+    <Portuguese>Nomes de classe dos soldados que os jogadores podem recrutar, separados por vírgulas. Deixe vazio para até oito funções de infantaria comuns da facção de cada jogador.</Portuguese>
     <Russian>Имена классов солдат, которых могут вербовать игроки, через запятую. Оставьте пустым — до восьми обычных пехотных ролей фракции каждого игрока.</Russian>
 </Key>
 <Key ID="STR_ALIVE_RECRUIT_EXPERIENCE">
@@ -47,12 +50,13 @@
     <Portuguese>Os recrutas ganham experiência</Portuguese>
     <Russian>Завербованные набираются опыта</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RECRUIT_EXPERIENCE_COMMENT">
     <English>Yes, the default: a recruit in a player's group gets better as it fights. Each enemy it kills raises its skill by 0.02 and each hour it stays alive by 0.03, up to the Skill Cap. With player persistence on, the skill is kept across restarts. No: recruits keep the skill they joined with.</English>
-    <Chinesesimp>是（默认）：玩家小队中的招募士兵会在战斗中成长。每击杀一名敌人技能提高 0.02，每存活一小时提高 0.03，直至技能上限。开启玩家持久化时，技能在重启后保留。否：招募士兵保持加入时的技能。</Chinesesimp>
+    <Chinesesimp>是（默认）：玩家小队中的招募士兵会在战斗中成长。每击杀一名敌人技能提高 0.02，每存活一小时提高 0.03，直至技能上限。开启玩家持久性时，技能在重启后保留。否：招募士兵保持加入时的技能。</Chinesesimp>
     <Chinese>是（預設）：玩家小隊中的招募士兵會在戰鬥中成長。每擊殺一名敵人技能提高 0.02，每存活一小時提高 0.03，直至技能上限。開啟玩家持久化時，技能在重啟後保留。否：招募士兵保持加入時的技能。</Chinese>
     <Spanish>Sí, por defecto: un recluta del grupo de un jugador mejora al combatir. Cada enemigo que mata sube su habilidad 0,02 y cada hora que sigue vivo 0,03, hasta el Límite de habilidad. Con la persistencia de jugadores activada, la habilidad se conserva entre reinicios. No: los reclutas mantienen la habilidad con la que llegaron.</Spanish>
-    <French>Oui, par défaut : une recrue du groupe d'un joueur progresse en combattant. Chaque ennemi tué augmente sa compétence de 0,02 et chaque heure en vie de 0,03, jusqu'au Plafond de compétence. Avec la persistance des joueurs, la compétence est conservée entre les redémarrages. Non : les recrues gardent leur compétence d'arrivée.</French>
+    <French>Oui, par défaut: une recrue du groupe d'un joueur progresse en combattant. Chaque ennemi tué augmente sa compétence de 0,02 et chaque heure en vie de 0,03, jusqu'au Plafond de compétence. Avec la persistance des joueurs, la compétence est conservée entre les redémarrages. Non: les recrues gardent leur compétence d'arrivée.</French>
     <Portuguese>Sim, o padrão: um recruta no grupo de um jogador melhora ao combater. Cada inimigo que mata aumenta a habilidade em 0,02 e cada hora vivo em 0,03, até o Limite de habilidade. Com a persistência de jogadores ligada, a habilidade é mantida entre reinícios. Não: os recrutas mantêm a habilidade com que entraram.</Portuguese>
     <Russian>Да, по умолчанию: завербованный в группе игрока становится лучше в бою. Каждый убитый враг повышает навык на 0,02, каждый час жизни на 0,03, до предела навыка. При включённом сохранении игроков навык сохраняется между перезапусками. Нет: завербованные сохраняют навык, с которым пришли.</Russian>
 </Key>
@@ -74,12 +78,13 @@
     <Portuguese>Manter os seus soldados vivos compensa</Portuguese>
     <Russian>Беречь своих бойцов выгодно</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RECRUIT_HINT_XP_DESC">
     <English>Unless the mission turns %3Recruits Gain Experience%4 off, the soldiers you recruit get better the longer they serve.%1%1%2Each enemy a recruit kills raises its skill a little%1%2So does each hour it stays alive%1%2Their skill stops at the cap the mission sets%1%1With player persistence on, your recruits come back with the skill they earned. A fresh recruit starts again at the skill recruits join with, so heal and rearm the ones you have.</English>
-    <Chinesesimp>除非任务关闭了%3招募士兵积累经验%4，你招募的士兵服役越久就越出色。%1%1%2新兵每击杀一名敌人，技能就会提高一点%1%2每存活一小时也会提高%1%2技能在任务设定的上限处停止%1%1开启玩家持久化时，你的新兵会带着他们获得的技能回来。新招募的士兵从初始技能重新开始，所以要为现有的士兵治疗和补给。</Chinesesimp>
+    <Chinesesimp>除非任务关闭了%3招募士兵积累经验%4，你招募的士兵服役越久就越出色。%1%1%2新兵每击杀一名敌人，技能就会提高一点%1%2每存活一小时也会提高%1%2技能在任务设定的上限处停止%1%1开启玩家持久性时，你的新兵会带着他们获得的技能回来。新招募的士兵从初始技能重新开始，所以要为现有的士兵治疗和补给。</Chinesesimp>
     <Chinese>除非任務關閉了%3招募士兵累積經驗%4，你招募的士兵服役越久就越出色。%1%1%2新兵每擊殺一名敵人，技能就會提高一點%1%2每存活一小時也會提高%1%2技能在任務設定的上限處停止%1%1開啟玩家持久化時，你的新兵會帶著他們獲得的技能回來。新招募的士兵從初始技能重新開始，所以要為現有的士兵治療和補給。</Chinese>
     <Spanish>Salvo que la misión desactive %3Los reclutas ganan experiencia%4, los soldados que reclutas mejoran cuanto más tiempo sirven.%1%1%2Cada enemigo que mata un recluta sube un poco su habilidad%1%2También cada hora que sigue con vida%1%2Su habilidad se detiene en el límite que fija la misión%1%1Con la persistencia de jugadores activada, tus reclutas vuelven con la habilidad que ganaron. Un recluta nuevo empieza de nuevo con la habilidad de ingreso, así que cura y rearma a los que tienes.</Spanish>
-    <French>Sauf si la mission désactive %3Les recrues gagnent en expérience%4, les soldats que vous recrutez s'améliorent à mesure qu'ils servent.%1%1%2Chaque ennemi tué par une recrue augmente un peu sa compétence%1%2Chaque heure passée en vie aussi%1%2Leur compétence s'arrête au plafond fixé par la mission%1%1Avec la persistance des joueurs activée, vos recrues reviennent avec la compétence acquise. Une nouvelle recrue repart de la compétence d'entrée : soignez et réarmez donc celles que vous avez.</French>
+    <French>Sauf si la mission désactive %3Les recrues gagnent en expérience%4, les soldats que vous recrutez s'améliorent à mesure qu'ils servent.%1%1%2Chaque ennemi tué par une recrue augmente un peu sa compétence%1%2Chaque heure passée en vie aussi%1%2Leur compétence s'arrête au plafond fixé par la mission%1%1Avec la persistance des joueurs activée, vos recrues reviennent avec la compétence acquise. Une nouvelle recrue repart de la compétence d'entrée: soignez et réarmez donc celles que vous avez.</French>
     <Portuguese>Salvo se a missão desligar %3Os recrutas ganham experiência%4, os soldados que recruta melhoram quanto mais tempo servem.%1%1%2Cada inimigo que um recruta mata aumenta um pouco a sua perícia%1%2Cada hora que se mantém vivo também%1%2A perícia para no limite definido pela missão%1%1Com a persistência de jogadores ativada, os seus recrutas voltam com a perícia que ganharam. Um recruta novo recomeça com a perícia de entrada, por isso trate e rearme os que tem.</Portuguese>
     <Russian>Если в миссии не отключено %3Завербованные набираются опыта%4, завербованные вами бойцы становятся лучше, чем дольше служат.%1%1%2Каждый убитый новобранцем враг немного повышает его навык%1%2Как и каждый час, прожитый им%1%2Навык растёт до предела, заданного миссией%1%1При включённом сохранении игроков ваши новобранцы возвращаются с заработанным навыком. Новый новобранец начинает заново с исходного навыка, так что лечите и пополняйте тех, кто у вас есть.</Russian>
 </Key>
@@ -119,30 +124,33 @@
     <Portuguese>Habilidade dos recrutas</Portuguese>
     <Russian>Навык завербованных</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RECRUIT_SKILL_COMMENT">
     <English>How good recruits are. Game default leaves them at the skill the game gives any new soldier (set by the difficulty settings); the other choices set every recruit's skill to that level.</English>
     <Chinesesimp>招募士兵的水平。游戏默认保持游戏赋予任何新士兵的技能（由难度设置决定）；其他选项会把每名招募士兵的技能设为该等级。</Chinesesimp>
     <Chinese>招募士兵的水平。遊戲預設保持遊戲賦予任何新士兵的技能（由難度設定決定）；其他選項會把每名招募士兵的技能設為該等級。</Chinese>
     <Spanish>Lo buenos que son los reclutas. Predeterminado del juego los deja con la habilidad que el juego da a cualquier soldado nuevo (según la dificultad); las demás opciones fijan la habilidad de todos los reclutas en ese nivel.</Spanish>
-    <French>Le niveau des recrues. Par défaut du jeu leur laisse la compétence que le jeu donne à tout nouveau soldat (selon la difficulté) ; les autres choix fixent la compétence de chaque recrue à ce niveau.</French>
-    <Portuguese>Quão bons são os recrutas. Predefinição do jogo deixa-os com a habilidade que o jogo dá a qualquer soldado novo (definida pela dificuldade); as outras opções definem a habilidade de cada recruta nesse nível.</Portuguese>
+    <French>Le niveau des recrues. Par défaut du jeu leur laisse la compétence que le jeu donne à tout nouveau soldat (selon la difficulté); les autres choix fixent la compétence de chaque recrue à ce niveau.</French>
+    <Portuguese>Quão bons são os recrutas. Padrão do jogo deixa-os com a habilidade que o jogo dá a qualquer soldado novo (definida pela dificuldade); as outras opções definem a habilidade de cada recruta nesse nível.</Portuguese>
     <Russian>Насколько хороши завербованные. «По умолчанию» оставляет навык, который игра даёт любому новому солдату (зависит от сложности); остальные варианты задают этот уровень навыка каждому завербованному.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RECRUIT_VEHICLES">
     <English>Vehicle Classes</English>
     <Chinesesimp>载具类名</Chinesesimp>
-    <Chinese>載具類名</Chinese>
+    <Chinese>載具類別名稱</Chinese>
     <Spanish>Clases de vehículos</Spanish>
     <French>Classes de véhicules</French>
     <Portuguese>Classes de veículos</Portuguese>
     <Russian>Классы техники</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RECRUIT_VEHICLES_COMMENT">
     <English>Vehicles players can take here, as class names separated by commas. They come empty: the players crew them. Leave it empty for none.</English>
     <Chinesesimp>玩家可在此领取的载具，以逗号分隔的类名填写。载具为空载，由玩家自行驾驶。留空则不提供。</Chinesesimp>
-    <Chinese>玩家可在此領取的載具，以逗號分隔的類名填寫。載具為空載，由玩家自行駕駛。留空則不提供。</Chinese>
+    <Chinese>玩家可在此領取的載具，以逗號分隔的類別名稱填寫。載具為空載，由玩家自行駕駛。留空則不提供。</Chinese>
     <Spanish>Vehículos que los jugadores pueden tomar aquí, como nombres de clase separados por comas. Llegan vacíos: los tripulan los jugadores. Déjalo vacío para ninguno.</Spanish>
-    <French>Véhicules que les joueurs peuvent prendre ici, en noms de classe séparés par des virgules. Ils arrivent vides : les joueurs forment l'équipage. Laissez vide pour aucun.</French>
+    <French>Véhicules que les joueurs peuvent prendre ici, en noms de classe séparés par des virgules. Ils arrivent vides: les joueurs forment l'équipage. Laissez vide pour aucun.</French>
     <Portuguese>Veículos que os jogadores podem levar aqui, como nomes de classe separados por vírgulas. Chegam vazios: são os jogadores que os tripulam. Deixe vazio para nenhum.</Portuguese>
     <Russian>Техника, которую игроки могут взять здесь, — имена классов через запятую. Она пустая: экипаж — сами игроки. Оставьте пустым, если не нужна.</Russian>
 </Key>
@@ -173,15 +181,17 @@
     <Portuguese>Pontos de aparecimento</Portuguese>
     <Russian>Точки появления</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RECRUIT_SPAWN_POINTS_COMMENT">
     <English>Where recruits and vehicles appear: marker names or object variable names, separated by commas, one picked at random each time. An object gives its own height, so a ship's deck or a rooftop works. Give a marker its own height as name:height, for example deck:12. Leave it empty and they appear beside the object recruited at.</English>
     <Chinesesimp>招募士兵和载具出现的位置：标记名或物体变量名，以逗号分隔，每次随机选一个。物体会提供自身高度，因此可用船甲板或屋顶。留空则出现在招募物体旁边。</Chinesesimp>
     <Chinese>招募士兵和載具出現的位置：標記名或物體變數名，以逗號分隔，每次隨機選一個。物體會提供自身高度，因此可用船甲板或屋頂。留空則出現在招募物體旁邊。</Chinese>
     <Spanish>Dónde aparecen reclutas y vehículos: nombres de marcadores o de variables de objetos, separados por comas; cada vez se elige uno al azar. Un objeto da su propia altura, así que vale la cubierta de un barco o una azotea. Si se deja vacío, aparecen junto al objeto donde se recluta.</Spanish>
-    <French>Où apparaissent recrues et véhicules : noms de marqueurs ou de variables d'objets, séparés par des virgules, un tiré au hasard à chaque fois. Un objet donne sa propre hauteur, donc le pont d'un navire ou un toit conviennent. Laissez vide et ils apparaissent près de l'objet de recrutement.</French>
+    <French>Où apparaissent recrues et véhicules: noms de marqueurs ou de variables d'objets, séparés par des virgules, un tiré au hasard à chaque fois. Un objet donne sa propre hauteur, donc le pont d'un navire ou un toit conviennent. Laissez vide et ils apparaissent près de l'objet de recrutement.</French>
     <Portuguese>Onde aparecem recrutas e veículos: nomes de marcadores ou de variáveis de objetos, separados por vírgulas, um escolhido ao acaso de cada vez. Um objeto dá a sua própria altura, por isso o convés de um navio ou um telhado servem. Vazio, aparecem junto ao objeto onde se recruta.</Portuguese>
     <Russian>Где появляются новобранцы и техника: имена маркеров или переменных объектов через запятую, каждый раз выбирается случайная. Объект задаёт свою высоту, так что подойдут палуба корабля или крыша. Если пусто — появляются рядом с объектом вербовки.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RECRUIT_SPAWN_HEIGHT">
     <English>Marker Height (m)</English>
     <Chinesesimp>标记高度 (m)</Chinesesimp>
@@ -189,7 +199,7 @@
     <Spanish>Altura del marcador (m)</Spanish>
     <French>Hauteur du marqueur (m)</French>
     <Portuguese>Altura do marcador (m)</Portuguese>
-    <Russian>Высота маркера (m)</Russian>
+    <Russian>Высота маркера (м)</Russian>
 </Key>
 <Key ID="STR_ALIVE_RECRUIT_SPAWN_HEIGHT_COMMENT">
     <English>Metres above the ground (or the sea) at a marker spawn point, for a marker on a ship or a building. 0 puts them on the ground. Objects used as spawn points give their own height instead.</English>
@@ -209,12 +219,13 @@
     <Portuguese>Código em cada um</Portuguese>
     <Russian>Код для каждого</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RECRUIT_CODE_COMMENT">
     <English>Code run on each new recruit and vehicle, with _this the new soldier or vehicle: loadouts, event handlers, traits, variables, cargo. Runs on the recruiting player's machine.</English>
     <Chinesesimp>对每名新招募士兵和每辆载具执行的代码，_this 为该士兵或载具：装备、事件处理、特性、变量、货物。在招募玩家的机器上运行。</Chinesesimp>
     <Chinese>對每名新招募士兵和每輛載具執行的程式碼，_this 為該士兵或載具：裝備、事件處理、特性、變數、貨物。在招募玩家的機器上執行。</Chinese>
     <Spanish>Código ejecutado en cada recluta y vehículo nuevo, con _this el soldado o vehículo: equipos, manejadores de eventos, rasgos, variables, carga. Se ejecuta en la máquina del jugador que recluta.</Spanish>
-    <French>Code exécuté sur chaque nouvelle recrue et chaque véhicule, avec _this le soldat ou le véhicule : équipements, gestionnaires d'événements, traits, variables, cargaison. S'exécute sur la machine du joueur qui recrute.</French>
+    <French>Code exécuté sur chaque nouvelle recrue et chaque véhicule, avec _this le soldat ou le véhicule: équipements, gestionnaires d'événements, traits, variables, cargaison. S'exécute sur la machine du joueur qui recrute.</French>
     <Portuguese>Código executado em cada novo recruta e veículo, com _this o soldado ou veículo: equipamentos, event handlers, traços, variáveis, carga. Corre na máquina do jogador que recruta.</Portuguese>
     <Russian>Код, выполняемый для каждого новобранца и машины, _this — солдат или машина: снаряжение, обработчики событий, черты, переменные, груз. Выполняется на машине вербующего игрока.</Russian>
 </Key>
@@ -227,12 +238,13 @@
     <Portuguese>Interface</Portuguese>
     <Russian>Интерфейс</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RECRUIT_INTERFACE_COMMENT">
     <English>Window: one Recruitment action opens a window listing everything on offer. Actions: a scroll-wheel action for each soldier and vehicle, as before.</English>
     <Chinesesimp>窗口：一个 Recruitment 动作打开列出所有可选项的窗口。动作：每名士兵和每辆载具各有一个滚轮动作，与以前相同。</Chinesesimp>
     <Chinese>視窗：一個 Recruitment 動作開啟列出所有可選項的視窗。動作：每名士兵和每輛載具各有一個滾輪動作，與以前相同。</Chinese>
     <Spanish>Ventana: una acción Recruitment abre una ventana con todo lo disponible. Acciones: una acción de rueda por cada soldado y vehículo, como antes.</Spanish>
-    <French>Fenêtre : une action Recruitment ouvre une fenêtre listant tout ce qui est proposé. Actions : une action de molette par soldat et véhicule, comme avant.</French>
+    <French>Fenêtre: une action Recruitment ouvre une fenêtre listant tout ce qui est proposé. Actions: une action de molette par soldat et véhicule, comme avant.</French>
     <Portuguese>Janela: uma ação Recruitment abre uma janela com tudo o que há. Ações: uma ação da roda por cada soldado e veículo, como antes.</Portuguese>
     <Russian>Окно: одно действие «Recruitment» открывает окно со всем доступным. Действия: по действию колеса на каждого солдата и машину, как раньше.</Russian>
 </Key>
@@ -272,27 +284,38 @@
     <Portuguese>O máximo de homens que um grupo pode ter, jogadores incluídos, antes de o recrutamento parar. Dois jogadores num grupo com este valor em 8 podem recrutar 6.</Portuguese>
     <Russian>Наибольшее число бойцов в группе, включая игроков, после которого вербовка прекращается. Два игрока в группе при значении 8 могут завербовать 6.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_GM">
     <English>Player Command/Control (C2ISTAR)</English>
     <Chinesesimp>玩家命令/控制(C2ISTAR)</Chinesesimp>
     <Spanish>Mando y control para jugadores (C2ISTAR)</Spanish>
+    <Chinese>玩家指揮管制（C2ISTAR）</Chinese>
+    <French>Commandement/Contrôle joueur (C2ISTAR)</French>
+    <Portuguese>Comando/Controle do Jogador (C2ISTAR)</Portuguese>
+    <Russian>Управление и контроль игрока (C2ISTAR)</Russian>
 </Key>
 <Key ID="STR_ALIVE_GM_MENU">
     <English>Player C2ISTAR</English>
     <Chinesesimp>玩家(C2ISTAR)</Chinesesimp>
     <Spanish>C2ISTAR de jugador</Spanish>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_GM_COMMENT">
     <English>Group Management</English>
     <Chinesesimp>团队管理</Chinesesimp>
     <Spanish>Gestión de grupos</Spanish>
+    <Chinese>小組管理</Chinese>
+    <French>Gestion des groupes</French>
+    <Portuguese>Gerenciamento de grupo</Portuguese>
+    <Russian>Управление группой</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RECRUIT_UI_GROUP_FULL">
     <English>Your group is full: %1 is the most it can have.</English>
     <Chinesesimp>你的小队已满：最多 %1 人。</Chinesesimp>
     <Chinese>你的小隊已滿：最多 %1 人。</Chinese>
     <Spanish>Tu grupo está completo: %1 es el máximo.</Spanish>
-    <French>Votre groupe est complet : %1 au maximum.</French>
+    <French>Votre groupe est complet: %1 au maximum.</French>
     <Portuguese>Seu grupo está cheio: o máximo é %1.</Portuguese>
     <Russian>Ваша группа укомплектована: не больше %1.</Russian>
 </Key>
@@ -314,65 +337,191 @@
     <Portuguese>Ninguém está disponível para se juntar a você.</Portuguese>
     <Russian>Никто не может присоединиться к вам.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RECRUIT_DISMISS">
     <English>Allow Dismiss</English>
+    <Chinesesimp>允许解散</Chinesesimp>
+    <Chinese>允許解散</Chinese>
+    <Spanish>Permitir despedir</Spanish>
+    <French>Autoriser le renvoi</French>
+    <Portuguese>Permitir dispensar</Portuguese>
+    <Russian>Разрешить увольнение</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RECRUIT_DISMISS_COMMENT">
     <English>Yes: a player can dismiss a recruit or vehicle they recruited by mistake, with Dismiss on its scroll menu or in the Recruitment window. It goes, and what it cost goes back to the force pool. At the recruitment point or a hub: only within 50 m of one of this module's recruitment objects, or inside a Logistics Hub of the player's side that trades in vehicles, so a squad can't be cashed in out in the field. No: recruits can't be dismissed.</English>
+    <Chinesesimp>是：玩家可以用载具或人员滚轮菜单上的“解散”，或在招募窗口中，解散自己误招的新兵或载具。它会离开，花费返还到兵力池。“在招募点或枢纽”：仅限距本模块某个招募物体 50 米内，或在玩家阵营可折价回收载具的后勤枢纽内，因此小队无法在野外变现。否：无法解散新兵。</Chinesesimp>
+    <Chinese>是：玩家可以解散誤招募的新兵或載具，使用它的滾輪選單或招募視窗中的「解散」。它會消失，花費退回兵力池。招募點或樞紐：只能在本模組招募物件 50 公尺內，或在玩家陣營有折抵載具的後勤樞紐內，避免小隊在野外把人兌現。否：新兵無法解散。</Chinese>
+    <Spanish>Sí: un jugador puede despedir a un recluta o un vehículo que haya reclutado por error, con Despedir en su menú de rueda o en la ventana de Reclutamiento. Desaparece y lo que costó vuelve a la reserva de fuerzas. En el punto de reclutamiento o un centro: solo a menos de 50 m de uno de los objetos de reclutamiento de este módulo, o dentro de un centro logístico del bando del jugador que canjee vehículos, para que no se pueda canjear una escuadra en pleno campo. No: no se puede despedir a los reclutas.</Spanish>
+    <French>Oui: un joueur peut renvoyer une recrue ou un véhicule recruté par erreur, avec Renvoyer dans son menu à la molette ou dans la fenêtre de Recrutement. Il disparaît, et son coût retourne à la réserve de forces. Au point de recrutement ou à un centre: seulement à moins de 50 m d'un objet de recrutement de ce module, ou dans un Centre logistique du camp du joueur qui reprend les véhicules, afin qu'une escouade ne puisse pas être monnayée sur le terrain. Non: les recrues ne peuvent pas être renvoyées.</French>
+    <Portuguese>Sim: um jogador pode dispensar um recruta ou veículo que recrutou por engano, com Dispensar no menu de rolagem dele ou na janela de Recrutamento. Ele vai embora, e o que custou volta para a reserva de forças. No ponto de recrutamento ou num centro: só a até 50 m de um dos objetos de recrutamento deste módulo, ou dentro de um Centro logístico do lado do jogador que aceite veículos na troca, para que um esquadrão não possa ser convertido em dinheiro no meio do campo. Não: os recrutas não podem ser dispensados.</Portuguese>
+    <Russian>Да: игрок может уволить по ошибке нанятого новобранца или технику командой «Уволить» в меню колёсика мыши или в окне вербовки. Он исчезает, а потраченное возвращается в резерв сил. «На пункте вербовки или узле»: только в пределах 50 м от одного из объектов вербовки этого модуля или внутри логистического узла своей стороны, принимающего технику, чтобы отделение нельзя было «обналичить» в поле. Нет: новобранцев увольнять нельзя.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RECRUIT_DISMISS_BASE">
     <English>At the recruitment point or a hub</English>
+    <Chinesesimp>在招募点或枢纽</Chinesesimp>
+    <Chinese>在招募點或樞紐</Chinese>
+    <Spanish>En el punto de reclutamiento o un centro</Spanish>
+    <French>Au point de recrutement ou à un centre</French>
+    <Portuguese>No ponto de recrutamento ou num centro</Portuguese>
+    <Russian>На пункте вербовки или узле</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RECRUIT_REFUND">
     <English>Refund At A Hub</English>
+    <Chinesesimp>在枢纽退款</Chinesesimp>
+    <Chinese>在樞紐退款</Chinese>
+    <Spanish>Reembolso en un centro</Spanish>
+    <French>Remboursement à un centre</French>
+    <Portuguese>Reembolso em um centro</Portuguese>
+    <Russian>Возврат средств на узле</Russian>
 </Key>
 <Key ID="STR_ALIVE_RECRUIT_REFUND_COMMENT">
     <English>What a recruit or recruited vehicle dismissed at a Logistics Hub gives back to the force pool. Full: all it cost. The hub's trade-in rate: the share the hub pays for a vehicle of the player's own side (Own Vehicles Pay). At a recruitment point the refund is always full.</English>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RECRUIT_REFUND_FULL">
     <English>Full</English>
+    <Chinesesimp>全额</Chinesesimp>
+    <Chinese>全額</Chinese>
+    <Spanish>Completo</Spanish>
+    <French>Complet</French>
+    <Portuguese>Total</Portuguese>
+    <Russian>Полностью</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RECRUIT_REFUND_HUB">
     <English>The hub's trade-in rate</English>
+    <Chinesesimp>枢纽的折价比例</Chinesesimp>
+    <Chinese>樞紐的折抵比率</Chinese>
+    <Spanish>La tasa de canje del centro</Spanish>
+    <French>Taux de reprise du centre</French>
+    <Portuguese>A taxa de troca do centro</Portuguese>
+    <Russian>Ставка выкупа узла</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RECRUIT_REARM">
     <English>Rearm Recruits</English>
+    <Chinesesimp>为新兵重新配装</Chinesesimp>
+    <Chinese>為新兵重新配裝</Chinese>
+    <Spanish>Rearmar reclutas</Spanish>
+    <French>Réarmer les recrues</French>
+    <Portuguese>Rearmar recrutas</Portuguese>
+    <Russian>Перевооружать новобранцев</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RECRUIT_REARM_COMMENT">
     <English>Yes: a recruit standing within 50 m of a recruitment object, or inside a Logistics Hub of the player's side, can be rearmed from its scroll menu. It gets back the kit it was recruited with, free. No: recruits can't be rearmed.</English>
+    <Chinesesimp>是：站在招募物体 50 米内，或在玩家阵营后勤枢纽内的新兵，可以从其滚轮菜单重新配装。免费恢复招募时的装备。否：新兵无法重新配装。</Chinesesimp>
+    <Chinese>是：站在招募物件 50 公尺內，或在玩家陣營後勤樞紐內的新兵，可以從它的滾輪選單重新配裝。免費取回招募時的裝備。否：新兵無法重新配裝。</Chinese>
+    <Spanish>Sí: un recluta que esté a menos de 50 m de un objeto de reclutamiento, o dentro de un centro logístico del bando del jugador, puede rearmarse desde su menú de rueda. Recupera gratis el equipo con el que se reclutó. No: los reclutas no se pueden rearmar.</Spanish>
+    <French>Oui: une recrue située à moins de 50 m d'un objet de recrutement, ou dans un Centre logistique du camp du joueur, peut être réarmée depuis son menu à la molette. Elle récupère gratuitement l'équipement avec lequel elle a été recrutée. Non: les recrues ne peuvent pas être réarmées.</French>
+    <Portuguese>Sim: um recruta a até 50 m de um objeto de recrutamento, ou dentro de um Centro logístico do lado do jogador, pode ser rearmado pelo menu de rolagem dele. Ele recebe de volta, de graça, o equipamento com que foi recrutado. Não: os recrutas não podem ser rearmados.</Portuguese>
+    <Russian>Да: новобранца, стоящего в пределах 50 м от объекта вербовки или внутри логистического узла стороны игрока, можно перевооружить из меню колёсика мыши. Он бесплатно получает снаряжение, с которым был нанят. Нет: новобранцев перевооружать нельзя.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RECRUIT_UI_REARM">
     <English>Rearm %1</English>
+    <Chinesesimp>为 %1 重新配装</Chinesesimp>
+    <Chinese>為 %1 重新配裝</Chinese>
+    <Spanish>Rearmar %1</Spanish>
+    <French>Réarmer %1</French>
+    <Portuguese>Rearmar %1</Portuguese>
+    <Russian>Перевооружить %1</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RECRUIT_UI_REARMED">
     <English>%1 has the kit they were recruited with again.</English>
+    <Chinesesimp>%1已恢复招募时的装备。</Chinesesimp>
+    <Chinese>%1 已拿回招募時的裝備。</Chinese>
+    <Spanish>%1 vuelve a tener el equipo con el que se reclutó.</Spanish>
+    <French>%1 a retrouvé l'équipement avec lequel la recrue a été engagée.</French>
+    <Portuguese>%1 está de novo com o equipamento com que foi recrutado.</Portuguese>
+    <Russian>%1 снова получил снаряжение, с которым был нанят.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RECRUIT_SYNCED">
     <English>Offer Synced Units and Vehicles</English>
+    <Chinesesimp>提供同步的单位和载具</Chinesesimp>
+    <Chinese>提供同步的單位與載具</Chinese>
+    <Spanish>Ofrecer unidades y vehículos sincronizados</Spanish>
+    <French>Proposer unités et véhicules synchronisés</French>
+    <Portuguese>Oferecer unidades e veículos sincronizados</Portuguese>
+    <Russian>Предлагать синхронизированных юнитов и технику</Russian>
 </Key>
 <Key ID="STR_ALIVE_RECRUIT_SYNCED_COMMENT">
     <English>Yes: every man and vehicle synced to this module is offered for recruitment as placed, the man with his own loadout and the vehicle with its own paint, named by the man's Description when he has one. The placed ones are removed when the mission starts; a group mate who isn't synced stays. Don't sync a vehicle a player's slot sits in, or it is taken as an offer. Sync a flag, crate or other object as the recruitment point. The unit and vehicle classes above are still offered if filled, but not the player's faction's soldiers. No: everything synced is a recruitment point.</English>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RECRUIT_UI_DISMISS">
     <English>Dismiss %1</English>
+    <Chinesesimp>解散 %1</Chinesesimp>
+    <Chinese>解散 %1</Chinese>
+    <Spanish>Despedir %1</Spanish>
+    <French>Renvoyer %1</French>
+    <Portuguese>Dispensar %1</Portuguese>
+    <Russian>Уволить %1</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RECRUIT_UI_BUTTON_DISMISS">
     <English>Dismiss</English>
+    <Chinesesimp>解散</Chinesesimp>
+    <Chinese>解散</Chinese>
+    <Spanish>Despedir</Spanish>
+    <French>Renvoyer</French>
+    <Portuguese>Dispensar</Portuguese>
+    <Russian>Уволить</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RECRUIT_UI_YOURS">
     <English>Your recruits</English>
+    <Chinesesimp>你的新兵</Chinesesimp>
+    <Chinese>你的新兵</Chinese>
+    <Spanish>Tus reclutas</Spanish>
+    <French>Vos recrues</French>
+    <Portuguese>Seus recrutas</Portuguese>
+    <Russian>Ваши новобранцы</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RECRUIT_UI_YOURS_HINT">
     <English>Your recruits and recruited vehicles. Pick one and Dismiss sends it away; what it cost goes back to the force pool.</English>
+    <Chinesesimp>你的新兵和招募载具。选中一个后按“解散”将其遣走；花费返还到兵力池。</Chinesesimp>
+    <Chinese>你的新兵和招募載具。挑一個後按「解散」就會讓它離開；花費會退回兵力池。</Chinese>
+    <Spanish>Tus reclutas y vehículos reclutados. Elige uno y Despedir lo envía fuera; lo que costó vuelve a la reserva de fuerzas.</Spanish>
+    <French>Vos recrues et véhicules recrutés. Choisissez-en un et Renvoyer le congédie; son coût retourne à la réserve de forces.</French>
+    <Portuguese>Seus recrutas e veículos recrutados. Escolha um e Dispensar o manda embora; o que custou volta para a reserva de forças.</Portuguese>
+    <Russian>Ваши новобранцы и нанятая техника. Выберите кого-нибудь, и «Уволить» отправит его прочь; потраченное вернётся в резерв сил.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RECRUIT_UI_YOURS_AWAY">
     <English>%1 m from you. Dismiss sends it away; what it cost goes back to the force pool.</English>
+    <Chinesesimp>距你 %1 米。“解散”将其遣走；花费返还到兵力池。</Chinesesimp>
+    <Chinese>距離你 %1 公尺。按「解散」會讓它離開；花費會退回兵力池。</Chinese>
+    <Spanish>A %1 m de ti. Despedir lo envía fuera; lo que costó vuelve a la reserva de fuerzas.</Spanish>
+    <French>À %1 m de vous. Renvoyer le congédie; son coût retourne à la réserve de forces.</French>
+    <Portuguese>A %1 m de você. Dispensar o manda embora; o que custou volta para a reserva de forças.</Portuguese>
+    <Russian>В %1 м от вас. «Уволить» отправит прочь; потраченное вернётся в резерв сил.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RECRUIT_UI_DISMISSED">
     <English>%1 dismissed.</English>
+    <Chinesesimp>%1已解散。</Chinesesimp>
+    <Chinese>%1 已解散。</Chinese>
+    <Spanish>%1 despedido.</Spanish>
+    <French>%1 renvoyé.</French>
+    <Portuguese>%1 dispensado.</Portuguese>
+    <Russian>%1 уволен.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RECRUIT_UI_DISMISSED_REFUND">
     <English>%1 dismissed; %2 back to the force pool.</English>
+    <Chinesesimp>%1已解散；返还 %2 到兵力池。</Chinesesimp>
+    <Chinese>已解散 %1；%2 退回兵力池。</Chinese>
+    <Spanish>%1 despedido; %2 devueltos a la reserva de fuerzas.</Spanish>
+    <French>%1 renvoyé; %2 retournés à la réserve de forces.</French>
+    <Portuguese>%1 dispensado; %2 devolvido à reserva de forças.</Portuguese>
+    <Russian>%1 уволен; %2 возвращено в резерв сил.</Russian>
 </Key>
 <Key ID="STR_ALIVE_RECRUIT_UI_JOINED">
     <English>%1 has joined your group (%2 of %3).</English>
@@ -383,11 +532,12 @@
     <Portuguese>%1 entrou no seu grupo (%2 de %3).</Portuguese>
     <Russian>%1 присоединился к вашей группе (%2 из %3).</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RECRUIT_UI_VEH_FULL">
     <English>You have %1 of %2 vehicles already. One has to be destroyed before you can take another.</English>
     <Chinesesimp>你已经有 %1/%2 辆载具。必须先损毁一辆才能再领取。</Chinesesimp>
     <Chinese>你已經有 %1/%2 輛載具。必須先損毀一輛才能再領取。</Chinese>
-    <Spanish>Ya tienes %1 de %2 vehículos. Uno debe ser destruido antes de que puedas coger otro.</Spanish>
+    <Spanish>Ya tienes %1 de %2 vehículos. Uno debe ser destruido antes de que puedas tomar otro.</Spanish>
     <French>Vous avez déjà %1 véhicules sur %2. L'un d'eux doit être détruit avant d'en prendre un autre.</French>
     <Portuguese>Você já tem %1 de %2 veículos. Um precisa ser destruído antes de pegar outro.</Portuguese>
     <Russian>У вас уже %1 из %2 машин. Чтобы взять ещё, одна должна быть уничтожена.</Russian>
@@ -428,48 +578,53 @@
     <Portuguese>Recrutar %1</Portuguese>
     <Russian>Нанять: %1</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RECRUIT_UI_ACTION_TAKE">
     <English>Take %1</English>
     <Chinesesimp>领取 %1</Chinesesimp>
     <Chinese>領取 %1</Chinese>
-    <Spanish>Coger %1</Spanish>
+    <Spanish>Tomar %1</Spanish>
     <French>Prendre %1</French>
     <Portuguese>Pegar %1</Portuguese>
     <Russian>Взять: %1</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RECRUIT_UI_STATUS_GROUP">
     <English>Your group: %1 of %2</English>
     <Chinesesimp>你的小队：%1/%2</Chinesesimp>
     <Chinese>你的小隊：%1/%2</Chinese>
     <Spanish>Tu grupo: %1 de %2</Spanish>
-    <French>Votre groupe : %1 sur %2</French>
+    <French>Votre groupe: %1 sur %2</French>
     <Portuguese>Seu grupo: %1 de %2</Portuguese>
     <Russian>Ваша группа: %1 из %2</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RECRUIT_UI_STATUS_VEHICLES">
     <English>Your vehicles: %1 of %2</English>
     <Chinesesimp>你的载具：%1/%2</Chinesesimp>
     <Chinese>你的載具：%1/%2</Chinese>
     <Spanish>Tus vehículos: %1 de %2</Spanish>
-    <French>Vos véhicules : %1 sur %2</French>
+    <French>Vos véhicules: %1 sur %2</French>
     <Portuguese>Seus veículos: %1 de %2</Portuguese>
     <Russian>Ваши машины: %1 из %2</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RECRUIT_UI_DESC_VEHICLE">
     <English>A vehicle, empty: crew it yourselves.</English>
     <Chinesesimp>一辆空载具：需自行乘员。</Chinesesimp>
     <Chinese>一輛空載具：需自行乘員。</Chinese>
-    <Spanish>Un vehículo vacío: tripuladlo vosotros.</Spanish>
-    <French>Un véhicule vide : à vous de l'équiper.</French>
+    <Spanish>Un vehículo vacío: ustedes lo tripulan.</Spanish>
+    <French>Un véhicule vide: à vous de l'équiper.</French>
     <Portuguese>Um veículo vazio: a tripulação é com vocês.</Portuguese>
     <Russian>Пустая машина: экипаж ваш.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RECRUIT_UI_DESC_SEATS">
     <English>Seats for passengers: %1</English>
     <Chinesesimp>乘客座位：%1</Chinesesimp>
     <Chinese>乘客座位：%1</Chinese>
     <Spanish>Asientos para pasajeros: %1</Spanish>
-    <French>Places passagers : %1</French>
+    <French>Places passagers: %1</French>
     <Portuguese>Assentos para passageiros: %1</Portuguese>
     <Russian>Мест для пассажиров: %1</Russian>
 </Key>
@@ -482,12 +637,13 @@
     <Portuguese>Um soldado para o seu grupo.</Portuguese>
     <Russian>Солдат для вашей группы.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RECRUIT_UI_DESC_CARRIES">
     <English>Carries: %1</English>
     <Chinesesimp>携带：%1</Chinesesimp>
     <Chinese>攜帶：%1</Chinese>
     <Spanish>Lleva: %1</Spanish>
-    <French>Équipement : %1</French>
+    <French>Équipement: %1</French>
     <Portuguese>Carrega: %1</Portuguese>
     <Russian>Снаряжение: %1</Russian>
 </Key>
@@ -518,12 +674,13 @@
     <Portuguese>Custo na reserva de forças (soldado)</Portuguese>
     <Russian>Расход резерва сил (солдат)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RECRUIT_UNIT_COST_COMMENT">
     <English>How much each recruited soldier takes from the force pool of the player's faction. 0 is free. The force pool is kept by Military Logistics; a faction it doesn't keep recruits free.</English>
-    <Chinesesimp>每招募一名士兵从玩家阵营兵力池中扣除的数量。0 为免费。兵力池由军事后勤模块维护；它不维护的阵营可免费招募。</Chinesesimp>
-    <Chinese>每招募一名士兵從玩家陣營兵力池中扣除的數量。0 為免費。兵力池由軍事後勤模組維護；它不維護的陣營可免費招募。</Chinese>
+    <Chinesesimp>每招募一名士兵从玩家派系兵力池中扣除的数量。0 为免费。兵力池由军事后勤模块维护；它不维护的派系可免费招募。</Chinesesimp>
+    <Chinese>每招募一名士兵從玩家派系兵力池中扣除的數量。0 為免費。兵力池由軍事後勤模組維護；它不維護的派系可免費招募。</Chinese>
     <Spanish>Cuánto resta cada soldado reclutado de la reserva de fuerzas de la facción del jugador. 0 es gratis. La reserva la lleva Logística Militar; una facción que no lleva recluta gratis.</Spanish>
-    <French>Ce que chaque soldat recruté retire de la réserve de forces de la faction du joueur. 0 = gratuit. La réserve est tenue par Logistique militaire ; une faction qu'elle ne tient pas recrute gratuitement.</French>
+    <French>Ce que chaque soldat recruté retire de la réserve de forces de la faction du joueur. 0 = gratuit. La réserve est tenue par Logistique militaire; une faction qu'elle ne tient pas recrute gratuitement.</French>
     <Portuguese>Quanto cada soldado recrutado tira da reserva de forças da facção do jogador. 0 é grátis. A reserva é mantida pela Logística Militar; uma facção que ela não mantém recruta de graça.</Portuguese>
     <Russian>Сколько каждый нанятый солдат забирает из резерва сил фракции игрока. 0 — бесплатно. Резерв ведёт модуль военной логистики; фракция без резерва нанимает бесплатно.</Russian>
 </Key>
@@ -536,39 +693,43 @@
     <Portuguese>Custo na reserva de forças (veículo)</Portuguese>
     <Russian>Расход резерва сил (техника)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RECRUIT_COST_CLASSES">
     <English>Force Pool Cost per Class</English>
     <Chinesesimp>按类名的兵力池消耗</Chinesesimp>
-    <Chinese>按類名的兵力池消耗</Chinese>
+    <Chinese>按類別名稱的兵力池消耗</Chinese>
     <Spanish>Coste en reserva de fuerzas por clase</Spanish>
     <French>Coût en réserve de forces par classe</French>
     <Portuguese>Custo na reserva de forças por classe</Portuguese>
     <Russian>Расход резерва сил по классу</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RECRUIT_COST_CLASSES_COMMENT">
     <English>A cost for particular soldiers or vehicles, in place of the two costs above. Class=cost pairs separated by commas, such as B_Soldier_AT_F=3, B_MRAP_01_F=10, or an array such as [["B_Soldier_AT_F", 3], ["B_MRAP_01_F", 10]]. A synced soldier or vehicle goes by its class. Anything not listed costs the soldier or vehicle cost.</English>
     <Chinesesimp>为特定士兵或载具单独设定消耗，取代上面两项消耗。用逗号分隔的 类名=消耗 对，例如 B_Soldier_AT_F=3, B_MRAP_01_F=10，或数组，例如 [["B_Soldier_AT_F", 3], ["B_MRAP_01_F", 10]]。同步的士兵或载具按其类名计算。未列出的按士兵或载具消耗计算。</Chinesesimp>
-    <Chinese>為特定士兵或載具單獨設定消耗，取代上面兩項消耗。用逗號分隔的 類名=消耗 對，例如 B_Soldier_AT_F=3, B_MRAP_01_F=10，或陣列，例如 [["B_Soldier_AT_F", 3], ["B_MRAP_01_F", 10]]。同步的士兵或載具按其類名計算。未列出的按士兵或載具消耗計算。</Chinese>
+    <Chinese>為特定士兵或載具單獨設定消耗，取代上面兩項消耗。用逗號分隔的 類別名稱=消耗 對，例如 B_Soldier_AT_F=3, B_MRAP_01_F=10，或陣列，例如 [["B_Soldier_AT_F", 3], ["B_MRAP_01_F", 10]]。同步的士兵或載具按其類別名稱計算。未列出的按士兵或載具消耗計算。</Chinese>
     <Spanish>Un coste para soldados o vehículos concretos, en lugar de los dos costes de arriba. Pares clase=coste separados por comas, como B_Soldier_AT_F=3, B_MRAP_01_F=10, o una matriz como [["B_Soldier_AT_F", 3], ["B_MRAP_01_F", 10]]. Un soldado o vehículo sincronizado cuenta por su clase. Lo que no figure cuesta el coste de soldado o de vehículo.</Spanish>
     <French>Un coût pour certains soldats ou véhicules, à la place des deux coûts ci-dessus. Paires classe=coût séparées par des virgules, comme B_Soldier_AT_F=3, B_MRAP_01_F=10, ou un tableau comme [["B_Soldier_AT_F", 3], ["B_MRAP_01_F", 10]]. Un soldat ou véhicule synchronisé compte selon sa classe. Ce qui n'est pas listé coûte le coût soldat ou véhicule.</French>
     <Portuguese>Um custo para soldados ou veículos específicos, no lugar dos dois custos acima. Pares classe=custo separados por vírgulas, como B_Soldier_AT_F=3, B_MRAP_01_F=10, ou uma matriz como [["B_Soldier_AT_F", 3], ["B_MRAP_01_F", 10]]. Um soldado ou veículo sincronizado conta pela sua classe. O que não estiver listado custa o custo de soldado ou de veículo.</Portuguese>
     <Russian>Отдельная стоимость для конкретных солдат или техники вместо двух стоимостей выше. Пары класс=стоимость через запятую, например B_Soldier_AT_F=3, B_MRAP_01_F=10, или массив, например [["B_Soldier_AT_F", 3], ["B_MRAP_01_F", 10]]. Синхронизированный солдат или техника считается по своему классу. Всё, чего нет в списке, стоит как солдат или техника.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RECRUIT_VEHICLE_COST_COMMENT">
     <English>How much each vehicle taken costs from the force pool of the player's faction. 0 is free.</English>
-    <Chinesesimp>每领取一辆载具从玩家阵营兵力池中扣除的数量。0 为免费。</Chinesesimp>
-    <Chinese>每領取一輛載具從玩家陣營兵力池中扣除的數量。0 為免費。</Chinese>
+    <Chinesesimp>每领取一辆载具从玩家派系兵力池中扣除的数量。0 为免费。</Chinesesimp>
+    <Chinese>每領取一輛載具從玩家派系兵力池中扣除的數量。0 為免費。</Chinese>
     <Spanish>Cuánto cuesta cada vehículo de la reserva de fuerzas de la facción del jugador. 0 es gratis.</Spanish>
     <French>Ce que coûte chaque véhicule pris dans la réserve de forces de la faction du joueur. 0 = gratuit.</French>
     <Portuguese>Quanto cada veículo custa da reserva de forças da facção do jogador. 0 é grátis.</Portuguese>
     <Russian>Сколько каждая взятая машина стоит из резерва сил фракции игрока. 0 — бесплатно.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RECRUIT_UI_POOL_SHORT">
     <English>Not enough in the force pool: %1 left, and this costs %2.</English>
     <Chinesesimp>兵力池不足：剩余 %1，此项需要 %2。</Chinesesimp>
     <Chinese>兵力池不足：剩餘 %1，此項需要 %2。</Chinese>
     <Spanish>No hay suficiente en la reserva de fuerzas: quedan %1 y esto cuesta %2.</Spanish>
-    <French>Réserve de forces insuffisante : il reste %1, et ceci coûte %2.</French>
+    <French>Réserve de forces insuffisante: il reste %1, et ceci coûte %2.</French>
     <Portuguese>Reserva de forças insuficiente: restam %1 e isto custa %2.</Portuguese>
     <Russian>В резерве сил не хватает: осталось %1, а нужно %2.</Russian>
 </Key>
@@ -581,12 +742,13 @@
     <Portuguese>A reserva de forças não respondeu. Tente de novo em instantes.</Portuguese>
     <Russian>Резерв сил не ответил. Попробуйте ещё раз чуть позже.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RECRUIT_UI_STATUS_POOL">
     <English>Force pool: %1</English>
     <Chinesesimp>兵力池：%1</Chinesesimp>
     <Chinese>兵力池：%1</Chinese>
     <Spanish>Reserva de fuerzas: %1</Spanish>
-    <French>Réserve de forces : %1</French>
+    <French>Réserve de forces: %1</French>
     <Portuguese>Reserva de forças: %1</Portuguese>
     <Russian>Резерв сил: %1</Russian>
 </Key>
@@ -609,212 +771,688 @@
     <Portuguese>Pontos de reunião</Portuguese>
     <Russian>Точки сбора</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_COMMENT">
     <English>Sync to one or more objects, such as a flagpole or a tent. A player standing at one gets a Rally Points action to travel to any of the others, and a group leader brings the AI of their group. Each side's HQs and its Player FOBs can be rally points too, as set below. Name one with this setVariable ["ALiVE_rallyName", "Alpha"] in its init.</English>
+    <Chinesesimp>同步到一个或多个物体，例如旗杆或帐篷。站在其中一处的玩家会获得“集结点”操作，可前往任何其他集结点，小队队长还会带上小组中的 AI。各阵营的指挥部及其玩家 FOB 也可以作为集结点，见下方设置。在其 init 中用 this setVariable ["ALiVE_rallyName", "Alpha"] 给它命名。</Chinesesimp>
+    <Chinese>同步到一個或多個物件，例如旗桿或帳篷。站在其中一個旁的玩家會出現「集結點」動作，可以前往其他任何一個；小隊長會帶上自己小組的 AI。各陣營的指揮部和玩家 FOB 也可以作為集結點，依下方設定。可在物件 init 中用 this setVariable ["ALiVE_rallyName", "Alpha"] 命名。</Chinese>
+    <Spanish>Sincronízalo con uno o más objetos, como un mástil o una tienda. Un jugador junto a uno recibe una acción Puntos de reunión para viajar a cualquiera de los otros, y un líder de grupo lleva consigo a la IA de su grupo. Los cuarteles generales de cada bando y sus FOB de jugadores también pueden ser puntos de reunión, según se configure abajo. Ponle nombre a uno con this setVariable ["ALiVE_rallyName", "Alpha"] en su init.</Spanish>
+    <French>Synchronisez avec un ou plusieurs objets, comme un mât ou une tente. Un joueur près de l'un d'eux obtient une action Points de ralliement pour rejoindre n'importe lequel des autres, et un chef de groupe emmène l'IA de son groupe. Les QG de chaque camp et ses FOB des joueurs peuvent aussi être des points de ralliement, selon les réglages ci-dessous. Nommez-en un avec ce setVariable ["ALiVE_rallyName", "Alpha"] dans son init.</French>
+    <Portuguese>Sincronize com um ou mais objetos, como um mastro ou uma barraca. Um jogador junto a um deles recebe a ação Pontos de reunião para viajar para qualquer um dos outros, e um líder de grupo leva a IA do grupo dele. Os QGs de cada lado e as FOBs do jogador também podem ser pontos de reunião, conforme definido abaixo. Dê nome a um com this setVariable ["ALiVE_rallyName", "Alpha"] no init dele.</Portuguese>
+    <Russian>Синхронизируйте с одним или несколькими объектами, например флагштоком или палаткой. Игрок, стоящий у такого, получает действие «Точки сбора», чтобы перебраться к любому другому, а командир группы берёт с собой ИИ своей группы. Штабы каждой стороны и FOB игроков тоже могут быть точками сбора, как задано ниже. Назвать точку можно так: this setVariable ["ALiVE_rallyName", "Alpha"] в её init.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_CLASSES">
     <English>Rally Point Classes</English>
+    <Chinesesimp>集结点类名</Chinesesimp>
+    <Chinese>集結點類別</Chinese>
+    <Spanish>Clases de punto de reunión</Spanish>
+    <French>Classes de points de ralliement</French>
+    <Portuguese>Classes de ponto de reunião</Portuguese>
+    <Russian>Классы точек сбора</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_CLASSES_COMMENT">
     <English>Class names, separated by commas. Every object of these classes is a rally point too, including ones placed or built during the mission (looked for every 30 seconds). Leave empty for synced objects only.</English>
+    <Chinesesimp>类名，用逗号分隔。这些类的每个物体也都是集结点，包括任务中放置或建造的（每 30 秒查找一次）。留空则只使用同步的物体。</Chinesesimp>
+    <Chinese>類別名稱，以逗號分隔。這些類別的每個物件也都是集結點，包括任務中放置或建造的（每 30 秒搜尋一次）。留空則只用同步的物件。</Chinese>
+    <Spanish>Nombres de clase separados por comas. Todo objeto de estas clases es también un punto de reunión, incluidos los colocados o construidos durante la misión (se buscan cada 30 segundos). Déjalo vacío para usar solo los objetos sincronizados.</Spanish>
+    <French>Noms de classe, séparés par des virgules. Chaque objet de ces classes est aussi un point de ralliement, y compris ceux placés ou construits pendant la mission (recherchés toutes les 30 secondes). Laissez vide pour les objets synchronisés uniquement.</French>
+    <Portuguese>Nomes de classe separados por vírgulas. Todo objeto dessas classes também é um ponto de reunião, inclusive os posicionados ou construídos durante a missão (procurados a cada 30 segundos). Deixe vazio para usar só os objetos sincronizados.</Portuguese>
+    <Russian>Имена классов через запятую. Каждый объект этих классов тоже является точкой сбора, в том числе поставленный или построенный во время миссии (поиск каждые 30 секунд). Оставьте пустым, чтобы использовать только синхронизированные объекты.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_FOBS">
     <English>Player FOB Rally Points</English>
+    <Chinesesimp>玩家 FOB 集结点</Chinesesimp>
+    <Chinese>玩家 FOB 集結點</Chinese>
+    <Spanish>Puntos de reunión de FOB de jugadores</Spanish>
+    <French>Points de ralliement FOB des joueurs</French>
+    <Portuguese>Pontos de reunião em FOBs de jogadores</Portuguese>
+    <Russian>Точки сбора на FOB игроков</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_FOBS_COMMENT">
     <English>With the Player FOBs module placed, each FOB is a rally point for its own side from the tier chosen here. Off leaves FOBs out.</English>
+    <Chinesesimp>放置玩家 FOB 模块后，每个 FOB 从此处选定的等级起成为其所属阵营的集结点。“关闭”则不包括 FOB。</Chinesesimp>
+    <Chinese>有放置玩家 FOB 模組時，每個 FOB 從這裡選的等級起就是己方的集結點。關閉則不包含 FOB。</Chinese>
+    <Spanish>Con el módulo FOB de jugadores colocado, cada FOB es un punto de reunión para su propio bando a partir del nivel elegido aquí. Desactivado deja fuera las FOB.</Spanish>
+    <French>Avec le module FOB des joueurs placé, chaque FOB est un point de ralliement pour son propre camp à partir du niveau choisi ici. Désactivé exclut les FOB.</French>
+    <Portuguese>Com o módulo FOBs do jogador colocado, cada FOB é um ponto de reunião para o próprio lado a partir do nível escolhido aqui. Desativado deixa as FOBs de fora.</Portuguese>
+    <Russian>Если стоит модуль «FOB игроков», каждый FOB служит точкой сбора для своей стороны с выбранного здесь уровня. «Выкл.» исключает FOB.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_HQS">
     <English>Side HQs</English>
+    <Chinesesimp>阵营指挥部</Chinesesimp>
+    <Chinese>陣營指揮部</Chinese>
+    <Spanish>Cuarteles generales de bando</Spanish>
+    <French>QG de camp</French>
+    <Portuguese>QGs dos lados</Portuguese>
+    <Russian>Штабы сторон</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_HQS_COMMENT">
     <English>Yes: the HQ and Field HQ that Military Placement, Custom Military Placement and the air commander pick for their faction are rally points for that faction's side, found within a minute of the mission starting.</English>
+    <Chinesesimp>是：军事部署、自定义军事部署和空中指挥官为其派系选定的指挥部和野战指挥部，将作为该派系阵营的集结点，任务开始后一分钟内找到。</Chinesesimp>
+    <Chinese>是：軍事部署、自訂軍事部署和空中指揮官為其派系挑選的指揮部與野戰指揮部，會成為該派系所屬陣營的集結點，任務開始後一分鐘內找出。</Chinese>
+    <Spanish>Sí: el cuartel general y el cuartel de campaña que Colocación militar, Colocación militar personalizada y el comandante aéreo eligen para su facción son puntos de reunión para el bando de esa facción, y se detectan en el primer minuto de la misión.</Spanish>
+    <French>Oui: le QG et le QG de campagne que le Déploiement militaire, le Déploiement militaire (obj. perso.) et le commandant aérien choisissent pour leur faction sont des points de ralliement pour le camp de cette faction, trouvés moins d'une minute après le début de la mission.</French>
+    <Portuguese>Sim: o QG e o QG de campo que o Posicionamento militar, o Posicionamento militar personalizado e o comandante aéreo escolhem para a facção deles são pontos de reunião para o lado dessa facção, encontrados até um minuto depois do início da missão.</Portuguese>
+    <Russian>Да: штаб и полевой штаб, которые военное размещение, пользовательское военное размещение и командующий авиацией выбирают для своей фракции, служат точками сбора для стороны этой фракции; они находятся в течение минуты после старта миссии.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_HQ_NAME">
     <English>%1 HQ</English>
+    <Chinesesimp>%1指挥部</Chinesesimp>
+    <Chinese>%1 指揮部</Chinese>
+    <Spanish>Cuartel general de %1</Spanish>
+    <French>QG %1</French>
+    <Portuguese>QG %1</Portuguese>
+    <Russian>Штаб %1</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_FIELDHQ_NAME">
     <English>%1 Field HQ</English>
+    <Chinesesimp>%1野战指挥部</Chinesesimp>
+    <Chinese>%1 野戰指揮部</Chinese>
+    <Spanish>Cuartel de campaña de %1</Spanish>
+    <French>QG de campagne %1</French>
+    <Portuguese>QG de campo %1</Portuguese>
+    <Russian>Полевой штаб %1</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_SIDE">
     <English>Side</English>
+    <Chinesesimp>阵营</Chinesesimp>
+    <Chinese>陣營</Chinese>
+    <Spanish>Bando</Spanish>
+    <French>Camp</French>
+    <Portuguese>Lado</Portuguese>
+    <Russian>Сторона</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_SIDE_COMMENT">
     <English>Which side may use the synced and class-matched rally points. Any side lets the enemy use them too.</English>
+    <Chinesesimp>哪个阵营可以使用同步的和按类名匹配的集结点。“任意阵营”则敌人也可以使用。</Chinesesimp>
+    <Chinese>哪個陣營可以使用同步的和依類別比對的集結點。「任何陣營」表示敵人也能使用。</Chinese>
+    <Spanish>Qué bando puede usar los puntos de reunión sincronizados y los que coinciden por clase. Cualquier bando permite que el enemigo también los use.</Spanish>
+    <French>Quel camp peut utiliser les points de ralliement synchronisés et ceux correspondant aux classes. N'importe quel camp permet aussi à l'ennemi de les utiliser.</French>
+    <Portuguese>Qual lado pode usar os pontos de reunião sincronizados e os de classe correspondente. Qualquer lado permite que o inimigo também os use.</Portuguese>
+    <Russian>Какая сторона может пользоваться синхронизированными и подобранными по классу точками сбора. «Любая сторона» разрешает пользоваться ими и противнику.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_SQUAD">
     <English>Squad Radius (m)</English>
+    <Chinesesimp>小队半径 (米)</Chinesesimp>
+    <Chinese>班集結半徑（公尺）</Chinese>
+    <Spanish>Radio de escuadra (m)</Spanish>
+    <French>Rayon de l'escouade (m)</French>
+    <Portuguese>Raio do esquadrão (m)</Portuguese>
+    <Russian>Радиус отделения (м)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_SQUAD_COMMENT">
     <English>A group leader brings the AI of their group that are on foot within this distance. Other players always travel on their own.</English>
+    <Chinesesimp>小队队长会带上本组中在此距离内步行的 AI。其他玩家始终自行前往。</Chinesesimp>
+    <Chinese>小隊長會帶上此距離內步行的小組 AI。其他玩家一律自行移動。</Chinese>
+    <Spanish>Un líder de grupo lleva consigo a la IA de su grupo que esté a pie dentro de esta distancia. Los demás jugadores siempre viajan por su cuenta.</Spanish>
+    <French>Un chef de groupe emmène les IA à pied de son groupe situées à moins de cette distance. Les autres joueurs voyagent toujours seuls.</French>
+    <Portuguese>Um líder de grupo leva a IA do grupo que esteja a pé dentro desta distância. Os outros jogadores sempre viajam por conta própria.</Portuguese>
+    <Russian>Командир группы берёт с собой пешие ИИ-юниты своей группы, находящиеся в пределах этого расстояния. Остальные игроки всегда перемещаются сами.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_ENEMYCHECK">
     <English>Enemy Check</English>
+    <Chinesesimp>敌人检查</Chinesesimp>
+    <Chinese>敵軍檢查</Chinese>
+    <Spanish>Comprobar enemigos</Spanish>
+    <French>Vérification des ennemis</French>
+    <Portuguese>Checagem de inimigos</Portuguese>
+    <Russian>Проверка противника</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_ENEMYCHECK_COMMENT">
     <English>Where enemies stop a trip. Both ends: enemies near the player stop them leaving, and enemies near the rally point stop them arriving. Destination only lets players rally out of a fight but not into one. ALiVE's virtual groups count too.</English>
+    <Chinesesimp>敌人在哪一端会阻止传送。两端：玩家附近有敌人时无法离开，集结点附近有敌人时无法抵达。仅目的地：玩家可以从交战中脱身，但不能传送进交战区。ALiVE 的虚拟小组也计算在内。</Chinesesimp>
+    <Chinese>敵人在哪裡會阻止移動。兩端：玩家附近有敵人就不能離開，集結點附近有敵人就不能抵達。只看目的地：玩家可以撤出戰鬥，但不能傳進戰鬥。ALiVE 的虛擬化小組也算在內。</Chinese>
+    <Spanish>Dónde impiden los enemigos un viaje. En ambos extremos: los enemigos cerca del jugador le impiden salir y los enemigos cerca del punto de reunión le impiden llegar. Solo en destino permite salir de un combate reuniéndose, pero no entrar en uno. Los grupos virtuales de ALiVE también cuentan.</Spanish>
+    <French>Où les ennemis empêchent un trajet. Les deux bouts: des ennemis près du joueur l'empêchent de partir, et des ennemis près du point de ralliement l'empêchent d'arriver. Destination seulement permet aux joueurs de quitter un combat par ralliement, mais pas d'en rejoindre un. Les groupes virtualisés d'ALiVE comptent aussi.</French>
+    <Portuguese>Onde os inimigos impedem uma viagem. Nas duas pontas: inimigos perto do jogador o impedem de sair, e inimigos perto do ponto de reunião o impedem de chegar. Só no destino permite que os jogadores saiam de um combate, mas não entrem em um. Os grupos virtuais do ALiVE também contam.</Portuguese>
+    <Russian>Где противник мешает перемещению. «Оба конца»: враги рядом с игроком не дают ему уйти, а враги рядом с точкой сбора не дают прибыть. «Только пункт назначения» позволяет вырваться из боя, но не переместиться в него. Виртуальные группы ALiVE тоже учитываются.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_ENEMY">
     <English>Enemy Radius (m)</English>
+    <Chinesesimp>敌人半径 (米)</Chinesesimp>
+    <Chinese>敵軍半徑（公尺）</Chinese>
+    <Spanish>Radio de enemigos (m)</Spanish>
+    <French>Rayon ennemi (m)</French>
+    <Portuguese>Raio de inimigos (m)</Portuguese>
+    <Russian>Радиус противника (м)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_ENEMY_COMMENT">
     <English>How close an enemy has to be to stop a trip, at the ends Enemy Check names. 0 turns the check off.</English>
+    <Chinesesimp>敌人要多近才会阻止传送，作用于“敌人检查”指定的那一端。0 为关闭检查。</Chinesesimp>
+    <Chinese>敵人要多近才會在「敵軍檢查」指定的端點阻止移動。0 表示關閉檢查。</Chinese>
+    <Spanish>A qué distancia tiene que estar un enemigo para impedir un viaje, en los extremos que indica Comprobar enemigos. 0 desactiva la comprobación.</Spanish>
+    <French>La proximité à laquelle un ennemi doit se trouver pour empêcher un trajet, aux extrémités désignées par Vérification des ennemis. 0 désactive la vérification.</French>
+    <Portuguese>A que distância um inimigo precisa estar para impedir uma viagem, nas pontas indicadas em Checagem de inimigos. 0 desativa a checagem.</Portuguese>
+    <Russian>Насколько близко должен быть противник, чтобы помешать перемещению, на концах, указанных в «Проверка противника». 0 отключает проверку.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_COOLDOWN">
     <English>Wait Between Trips (s)</English>
+    <Chinesesimp>两次传送间隔 (秒)</Chinesesimp>
+    <Chinese>兩次移動間隔（秒）</Chinese>
+    <Spanish>Espera entre viajes (s)</Spanish>
+    <French>Attente entre trajets (s)</French>
+    <Portuguese>Espera entre viagens (s)</Portuguese>
+    <Russian>Пауза между поездками (с)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_COOLDOWN_COMMENT">
     <English>How long a player waits after one trip before the next.</English>
+    <Chinesesimp>玩家一次传送后要等多久才能进行下一次。</Chinesesimp>
+    <Chinese>玩家移動一次後要等多久才能再移動。</Chinese>
+    <Spanish>Cuánto espera un jugador entre un viaje y el siguiente.</Spanish>
+    <French>Combien de temps un joueur attend après un trajet avant le suivant.</French>
+    <Portuguese>Quanto tempo um jogador espera depois de uma viagem até a próxima.</Portuguese>
+    <Russian>Сколько игрок ждёт после одного перемещения до следующего.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_MARKERS">
     <English>Show On Map</English>
+    <Chinesesimp>在地图上显示</Chinesesimp>
+    <Chinese>在地圖上顯示</Chinese>
+    <Spanish>Mostrar en el mapa</Spanish>
+    <French>Montrer sur la carte</French>
+    <Portuguese>Mostrar no mapa</Portuguese>
+    <Russian>Показывать на карте</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_MARKERS_COMMENT">
     <English>Yes: each player sees a map marker on every rally point they can use, a Player FOB's as soon as it reaches the tier in Player FOB Rally Points.</English>
+    <Chinesesimp>是：每名玩家在自己可用的每个集结点上看到地图标记；玩家 FOB 的标记在达到“玩家 FOB 集结点”中的等级时立即出现。</Chinesesimp>
+    <Chinese>是：每位玩家都能看到自己可用的每個集結點的地圖標記，玩家 FOB 的集結點在達到「玩家 FOB 集結點」中的等級時就會出現。</Chinese>
+    <Spanish>Sí: cada jugador ve un marcador en el mapa en cada punto de reunión que puede usar; el de una FOB de jugadores en cuanto alcanza el nivel de Puntos de reunión de FOB de jugadores.</Spanish>
+    <French>Oui: chaque joueur voit un marqueur de carte sur chaque point de ralliement qu'il peut utiliser, celui d'une FOB des joueurs dès qu'elle atteint le niveau fixé dans Points de ralliement FOB des joueurs.</French>
+    <Portuguese>Sim: cada jogador vê um marcador no mapa em cada ponto de reunião que pode usar, o de uma FOB do jogador assim que ela atinge o nível de Pontos de reunião em FOBs de jogadores.</Portuguese>
+    <Russian>Да: каждый игрок видит на карте маркер каждой доступной ему точки сбора, у FOB игроков - как только FOB достигает уровня из настройки «Точки сбора на FOB игроков».</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_MARKER">
     <English>Rally: %1</English>
+    <Chinesesimp>集结：%1</Chinesesimp>
+    <Chinese>集結點：%1</Chinese>
+    <Spanish>Reunión: %1</Spanish>
+    <French>Ralliement: %1</French>
+    <Portuguese>Reunião: %1</Portuguese>
+    <Russian>Сбор: %1</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_INTERFACE">
     <English>Interface</English>
+    <Chinesesimp>界面</Chinesesimp>
+    <Chinese>介面</Chinese>
+    <Spanish>Interfaz</Spanish>
+    <French>Interface</French>
+    <Portuguese>Interface</Portuguese>
+    <Russian>Интерфейс</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_INTERFACE_COMMENT">
     <English>Where the Rally Points action goes. Auto uses the ACE interaction menu when ACE is loaded and the scroll wheel when it isn't.</English>
+    <Chinesesimp>“集结点”操作放在哪里。“自动”在加载了 ACE 时使用 ACE 互动菜单，未加载时使用滚轮菜单。</Chinesesimp>
+    <Chinese>「集結點」動作出現在哪裡。自動：有載入 ACE 時用 ACE 互動選單，沒有時用滾輪選單。</Chinese>
+    <Spanish>Dónde aparece la acción Puntos de reunión. Auto usa el menú de interacción ACE si ACE está cargado y la rueda del ratón si no.</Spanish>
+    <French>Où va l'action Points de ralliement. Auto utilise le menu d'interaction ACE quand ACE est chargé, et la molette sinon.</French>
+    <Portuguese>Onde fica a ação Pontos de reunião. Auto usa o menu de interação ACE quando o ACE está carregado e a roda do mouse quando não está.</Portuguese>
+    <Russian>Куда помещается действие «Точки сбора». «Авто» использует меню взаимодействия ACE, если ACE загружен, иначе колёсико мыши.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_ACTION">
     <English>Rally Points</English>
+    <Chinesesimp>集结点</Chinesesimp>
+    <Chinese>集結點</Chinese>
+    <Spanish>Puntos de reunión</Spanish>
+    <French>Points de ralliement</French>
+    <Portuguese>Pontos de reunião</Portuguese>
+    <Russian>Точки сбора</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_UI_TITLE">
     <English>Rally Points: %1</English>
+    <Chinesesimp>集结点：%1</Chinesesimp>
+    <Chinese>集結點：%1</Chinese>
+    <Spanish>Puntos de reunión: %1</Spanish>
+    <French>Points de ralliement: %1</French>
+    <Portuguese>Pontos de reunião: %1</Portuguese>
+    <Russian>Точки сбора: %1</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_UI_BUTTON_TRAVEL">
     <English>Travel</English>
+    <Chinesesimp>前往</Chinesesimp>
+    <Chinese>移動</Chinese>
+    <Spanish>Viajar</Spanish>
+    <French>Voyager</French>
+    <Portuguese>Viajar</Portuguese>
+    <Russian>Отправиться</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_UI_DETAILS">
     <English>&lt;t size='1.1'&gt;%1&lt;/t&gt;&lt;br/&gt;Grid %2&lt;br/&gt;Travelling with you: %3</English>
+    <Chinesesimp>&lt;t size='1.1'&gt;%1&lt;/t&gt;&lt;br/&gt;网格 %2&lt;br/&gt;与你同行：%3</Chinesesimp>
+    <Chinese>&lt;t size='1.1'&gt;%1&lt;/t&gt;&lt;br/&gt;座標 %2&lt;br/&gt;與你同行：%3</Chinese>
+    <Spanish>&lt;t size='1.1'&gt;%1&lt;/t&gt;&lt;br/&gt;Cuadrícula %2&lt;br/&gt;Viajan contigo: %3</Spanish>
+    <French>&lt;t size='1.1'&gt;%1&lt;/t&gt;&lt;br/&gt;Grille %2&lt;br/&gt;Voyagent avec vous: %3</French>
+    <Portuguese>&lt;t size='1.1'&gt;%1&lt;/t&gt;&lt;br/&gt;Grade %2&lt;br/&gt;Viajando com você: %3</Portuguese>
+    <Russian>&lt;t size='1.1'&gt;%1&lt;/t&gt;&lt;br/&gt;Квадрат %2&lt;br/&gt;С вами отправляются: %3</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_LEADER">
     <English>Leader Rally Points</English>
+    <Chinesesimp>队长集结点</Chinesesimp>
+    <Chinese>隊長集結點</Chinese>
+    <Spanish>Puntos de reunión de líder</Spanish>
+    <French>Points de ralliement des chefs</French>
+    <Portuguese>Pontos de reunião do líder</Portuguese>
+    <Russian>Точки сбора командира группы</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_LEADER_COMMENT">
     <English>Lets a player squad leader put down the squad's own rally point where they stand, a pack on the ground, to travel to like any other. One per squad: putting down a new one picks up the old. Refused with enemies within Enemy Radius. Squad only: just that squad can use it. Whole side: every player of the side.</English>
+    <Chinesesimp>允许玩家小队队长在所站位置放下本小队自己的集结点（地上的一个背包），像其他集结点一样可以传送过去。每个小队一个：放下新的会收回旧的。敌人在“敌人半径”内时拒绝放置。仅限小队：只有该小队可以使用。整个阵营：该阵营的所有玩家都可以使用。</Chinesesimp>
+    <Chinese>讓玩家班長在原地放下自己班的集結點（地上的一個背包），可像其他集結點一樣前往。每班一個：放下新的就收回舊的。敵軍半徑內有敵人時無法放置。僅限班：只有該班能用。整個陣營：該陣營的所有玩家都能用。</Chinese>
+    <Spanish>Permite que un jugador líder de escuadra deje el punto de reunión propio de la escuadra donde está, un bulto en el suelo, al que se viaja como a cualquier otro. Uno por escuadra: al dejar uno nuevo se recoge el anterior. Se rechaza si hay enemigos dentro del Radio de enemigos. Solo la escuadra: solo esa escuadra puede usarlo. Todo el bando: todos los jugadores del bando.</Spanish>
+    <French>Permet à un chef d'escouade joueur de poser le point de ralliement de son escouade là où il se tient, un sac au sol, pour le rejoindre comme les autres. Un par escouade: en poser un nouveau ramasse l'ancien. Refusé avec des ennemis dans le Rayon ennemi. Escouade uniquement: seule cette escouade peut l'utiliser. Tout le camp: tous les joueurs du camp.</French>
+    <Portuguese>Permite que o líder de esquadrão jogador ponha no chão, onde estiver, o ponto de reunião do próprio esquadrão, uma mochila no chão, para o qual se viaja como para qualquer outro. Um por esquadrão: colocar um novo recolhe o antigo. Recusado com inimigos dentro do Raio de inimigos. Só o esquadrão: apenas esse esquadrão pode usá-lo. Lado inteiro: todos os jogadores do lado.</Portuguese>
+    <Russian>Позволяет командиру отделения игроков установить на месте своей позиции точку сбора отделения - рюкзак на земле, к которому можно перемещаться, как к любой другой. Одна на отделение: установка новой снимает старую. Нельзя, если враги в пределах радиуса противника. «Только отделение»: пользуется только это отделение. «Вся сторона»: все игроки стороны.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_LEADER_GROUP">
     <English>Squad only</English>
+    <Chinesesimp>仅限小队</Chinesesimp>
+    <Chinese>僅限班</Chinese>
+    <Spanish>Solo la escuadra</Spanish>
+    <French>Escouade uniquement</French>
+    <Portuguese>Só o esquadrão</Portuguese>
+    <Russian>Только отделение</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_LEADER_SIDE">
     <English>Whole side</English>
+    <Chinesesimp>整个阵营</Chinesesimp>
+    <Chinese>整個陣營</Chinese>
+    <Spanish>Todo el bando</Spanish>
+    <French>Tout le camp</French>
+    <Portuguese>Lado inteiro</Portuguese>
+    <Russian>Вся сторона</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_LEADERCD">
     <English>Leader Rally Point Cooldown (s)</English>
+    <Chinesesimp>队长集结点冷却 (秒)</Chinesesimp>
+    <Chinese>隊長集結點冷卻（秒）</Chinese>
+    <Spanish>Espera de punto de líder (s)</Spanish>
+    <French>Délai du point de ralliement du chef (s)</French>
+    <Portuguese>Recarga do ponto do líder (s)</Portuguese>
+    <Russian>Перерыв точки сбора командира (с)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_LEADERCD_COMMENT">
     <English>Seconds before a squad can put down another rally point.</English>
+    <Chinesesimp>小队要等多少秒才能再放下一个集结点。</Chinesesimp>
+    <Chinese>一個班要過多少秒才能放下另一個集結點。</Chinese>
+    <Spanish>Segundos antes de que una escuadra pueda dejar otro punto de reunión.</Spanish>
+    <French>Secondes avant qu'une escouade puisse poser un autre point de ralliement.</French>
+    <Portuguese>Segundos até um esquadrão poder colocar outro ponto de reunião.</Portuguese>
+    <Russian>Сколько секунд должно пройти, прежде чем отделение сможет поставить ещё одну точку сбора.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_LEADEROVERRUN">
     <English>Leader Rally Point Overrun Time (s)</English>
+    <Chinesesimp>队长集结点被突破时间 (秒)</Chinesesimp>
+    <Chinese>隊長集結點遭突破時間（秒）</Chinese>
+    <Spanish>Tiempo de invasión de punto de líder (s)</Spanish>
+    <French>Délai de perte du point du chef (s)</French>
+    <Portuguese>Tempo de invasão: ponto do líder (s)</Portuguese>
+    <Russian>Время захвата точки сбора командира (с)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_POINTOVERRUN">
     <English>Placed Rally Point Overrun Time (s)</English>
+    <Chinesesimp>放置的集结点被突破时间 (秒)</Chinesesimp>
+    <Chinese>放置的集結點遭突破時間（秒）</Chinese>
+    <Spanish>Tiempo de invasión de punto colocado (s)</Spanish>
+    <French>Délai de perte du point placé (s)</French>
+    <Portuguese>Tempo de invasão: ponto fixo (s)</Portuguese>
+    <Russian>Время захвата поставленной точки (с)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_POINTOVERRUN_COMMENT">
     <English>A rally point synced to this module, or of a class in Rally Point Classes, is lost once enemies have been within Enemy Radius of it for this many seconds: AI, players or ALiVE's virtual groups. It works only for a side's own points (Side not set to Any side); the object stays where it is, but it is no longer a rally point and that side's players are told. 0 (the default) means placed points are never overrun. With more than one Rally Points module, the first one's time applies to all of them. One object can have its own time from its init field, this setVariable ["ALiVE_rallyOverrun", 60], and 0 there keeps that one safe.</English>
+    <Chinesesimp>同步到本模块的集结点，或属于“集结点类名”中某个类的集结点，在敌人（AI、玩家或 ALiVE 的虚拟小组）进入其“敌人半径”内达到这么多秒后即丢失。只对某一阵营专属的点生效（“阵营”未设为任意阵营）；物体留在原地，但不再是集结点，该阵营玩家会收到通知。0（默认）表示放置的点永远不会被突破。若有多个集结点模块，第一个模块的时间适用于全部。单个物体可以在其 init 栏中设置自己的时间：this setVariable ["ALiVE_rallyOverrun", 60]，设为 0 则使该点始终安全。</Chinesesimp>
+    <Chinese>同步到本模組的集結點，或屬於「集結點類別」中類別的集結點，敵人在敵軍半徑內持續這麼多秒後就會失去：AI、玩家或 ALiVE 的虛擬化小組都算。僅適用於屬於某一陣營的點（陣營不是「任何陣營」）；物件留在原地，但不再是集結點，該陣營的玩家會收到通知。0（預設）表示放置的點永遠不會被突破。有多個集結點模組時，以第一個的時間套用到全部。單一物件可以在 init 欄位設定自己的時間：this setVariable ["ALiVE_rallyOverrun", 60]，設為 0 可讓它保持安全。</Chinese>
+    <Spanish>Un punto de reunión sincronizado con este módulo, o de una clase de Clases de punto de reunión, se pierde cuando los enemigos llevan estos segundos dentro de su Radio de enemigos: IA, jugadores o grupos virtuales de ALiVE. Solo funciona con los puntos propios de un bando (Bando distinto de Cualquier bando); el objeto se queda donde está, pero deja de ser punto de reunión y se avisa a los jugadores de ese bando. 0 (por defecto) significa que los puntos colocados nunca se invaden. Con más de un módulo de Puntos de reunión, el tiempo del primero vale para todos. Un objeto puede tener su propio tiempo desde su campo init, this setVariable ["ALiVE_rallyOverrun", 60], y un 0 ahí lo mantiene a salvo.</Spanish>
+    <French>Un point de ralliement synchronisé avec ce module, ou d'une classe de Classes de points de ralliement, est perdu quand des ennemis sont restés dans son Rayon ennemi pendant ce nombre de secondes: IA, joueurs ou groupes virtualisés d'ALiVE. Cela ne fonctionne que pour les points d'un camp (Camp différent de N'importe quel camp); l'objet reste en place, mais ce n'est plus un point de ralliement et les joueurs de ce camp en sont informés. 0 (par défaut) signifie que les points placés ne sont jamais perdus. Avec plusieurs modules de Points de ralliement, le temps du premier s'applique à tous. Un objet peut avoir son propre temps depuis son champ init, this setVariable ["ALiVE_rallyOverrun", 60], et la valeur 0 à cet endroit le protège.</French>
+    <Portuguese>Um ponto de reunião sincronizado com este módulo, ou de uma classe em Classes de ponto de reunião, é perdido quando houve inimigos dentro do Raio de inimigos dele por esta quantidade de segundos: IA, jogadores ou grupos virtuais do ALiVE. Só funciona para os pontos de um lado (Lado não definido como Qualquer lado); o objeto continua onde está, mas deixa de ser um ponto de reunião e os jogadores desse lado são avisados. 0 (o padrão) significa que pontos posicionados nunca são invadidos. Com mais de um módulo Pontos de reunião, o tempo do primeiro vale para todos. Um objeto pode ter o próprio tempo pelo campo init, this setVariable ["ALiVE_rallyOverrun", 60], e 0 ali mantém aquele a salvo.</Portuguese>
+    <Russian>Точка сбора, синхронизированная с этим модулем или класса из «Классы точек сбора», теряется, если противник находился в радиусе противника от неё столько секунд: ИИ, игроки или виртуальные группы ALiVE. Работает только для точек конкретной стороны (сторона не «Любая сторона»); объект остаётся на месте, но перестаёт быть точкой сбора, а игроки этой стороны получают сообщение. 0 (по умолчанию) означает, что расставленные точки никогда не захватываются. Если модулей «Точки сбора» несколько, время первого действует для всех. Объект может задать своё время в поле init: this setVariable ["ALiVE_rallyOverrun", 60], а 0 там защищает его.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_LEADERCLASS">
     <English>Squad Rally Point Object:</English>
+    <Chinesesimp>小队集结点物体:</Chinesesimp>
+    <Chinese>班集結點物件：</Chinese>
+    <Spanish>Objeto del punto de escuadra:</Spanish>
+    <French>Objet du point de ralliement d'escouade:</French>
+    <Portuguese>Objeto do ponto do esquadrão:</Portuguese>
+    <Russian>Объект точки сбора отделения:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_LEADERCLASS_COMMENT">
     <English>What a squad leader's rally point is, in place of the backpack: one class name for every side, or one per side with the side first, for example WEST=Land_TentDome_F, EAST=Land_TentA_F, GUER=Land_TentA_F (WEST is BLUFOR, EAST OPFOR, GUER Independent; a side left out uses a class given without a side, if there is one). A backpack is laid on the ground as the usual one is; any other object stands there itself. Empty (default) keeps the backpack, and a class the game doesn't have falls back to it.</English>
+    <Chinesesimp>用什么代替背包作为小队队长的集结点：一个适用于所有阵营的类名，或每个阵营一个（先写阵营），例如 WEST=Land_TentDome_F, EAST=Land_TentA_F, GUER=Land_TentA_F（WEST 是 BLUFOR，EAST 是 OPFOR，GUER 是独立军；未列出的阵营使用不带阵营的类名，如果有的话）。背包像通常那样放在地上；其他物体则直接立在那里。留空（默认）保持使用背包，游戏中不存在的类名也会改用背包。</Chinesesimp>
+    <Chinese>班長的集結點用什麼取代背包：一個類別名稱供所有陣營使用，或每個陣營一個並以陣營開頭，例如 WEST=Land_TentDome_F, EAST=Land_TentA_F, GUER=Land_TentA_F（WEST 是 BLUFOR，EAST 是 OPFOR，GUER 是獨立陣營；沒列出的陣營使用未指定陣營的類別（如果有））。背包會像平常一樣放在地上；其他物件則直接立在那裡。留空（預設）維持背包，遊戲中沒有的類別也會改用背包。</Chinese>
+    <Spanish>Qué es el punto de reunión de un líder de escuadra, en lugar de la mochila: un nombre de clase para todos los bandos, o uno por bando con el bando delante, por ejemplo WEST=Land_TentDome_F, EAST=Land_TentA_F, GUER=Land_TentA_F (WEST es BLUFOR, EAST OPFOR, GUER Independiente; un bando omitido usa una clase dada sin bando, si la hay). Una mochila se deja en el suelo como la habitual; cualquier otro objeto se coloca tal cual. Vacío (por defecto) mantiene la mochila, y una clase que el juego no tenga recurre a ella.</Spanish>
+    <French>Ce qu'est le point de ralliement d'un chef d'escouade à la place du sac à dos: un nom de classe pour tous les camps, ou un par camp en indiquant le camp d'abord, par exemple WEST=Land_TentDome_F, EAST=Land_TentA_F, GUER=Land_TentA_F (WEST est BLUFOR, EAST OPFOR, GUER Indépendant; un camp omis utilise une classe donnée sans camp, s'il y en a une). Un sac à dos est posé au sol comme le sac habituel; tout autre objet se dresse lui-même à cet endroit. Vide (par défaut) conserve le sac à dos, et une classe inconnue du jeu y revient aussi.</French>
+    <Portuguese>O que é o ponto de reunião de um líder de esquadrão, no lugar da mochila: um nome de classe para todos os lados, ou um por lado com o lado primeiro, por exemplo WEST=Land_TentDome_F, EAST=Land_TentA_F, GUER=Land_TentA_F (WEST é BLUFOR, EAST OPFOR, GUER Independente; um lado omitido usa uma classe dada sem lado, se houver). Uma mochila é posta no chão como a normal; qualquer outro objeto é colocado ali como ele é. Vazio (padrão) mantém a mochila, e uma classe que o jogo não tenha volta a ela.</Portuguese>
+    <Russian>Чем является точка сбора командира отделения вместо рюкзака: одно имя класса для всех сторон или по одному на сторону с указанием стороны, например WEST=Land_TentDome_F, EAST=Land_TentA_F, GUER=Land_TentA_F (WEST - BLUFOR, EAST - OPFOR, GUER - независимые; для неуказанной стороны берётся класс без стороны, если он есть). Рюкзак кладётся на землю, как обычный; любой другой объект просто ставится. Пусто (по умолчанию) - остаётся рюкзак, и при отсутствии класса в игре используется он же.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_LEADEROVERRUN_COMMENT">
     <English>A squad's rally point is lost once enemies have been within Enemy Radius of it for this many seconds. 0 means it is never overrun.</English>
+    <Chinesesimp>敌人进入小队集结点的“敌人半径”内达到这么多秒后，该点即丢失。0 表示永远不会被突破。</Chinesesimp>
+    <Chinese>敵人在敵軍半徑內持續這麼多秒後，班的集結點就會失去。0 表示永遠不會被突破。</Chinese>
+    <Spanish>El punto de reunión de una escuadra se pierde cuando los enemigos llevan estos segundos dentro de su Radio de enemigos. 0 significa que nunca se invade.</Spanish>
+    <French>Le point de ralliement d'une escouade est perdu quand des ennemis sont restés dans son Rayon ennemi pendant ce nombre de secondes. 0 signifie qu'il n'est jamais perdu.</French>
+    <Portuguese>O ponto de reunião de um esquadrão é perdido quando houve inimigos dentro do Raio de inimigos dele por esta quantidade de segundos. 0 significa que ele nunca é invadido.</Portuguese>
+    <Russian>Точка сбора отделения теряется, если противник находился в радиусе противника от неё столько секунд. 0 означает, что она никогда не захватывается.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_LEADERONE">
     <English>Pick Up Before Moving</English>
+    <Chinesesimp>移动前需先收起</Chinesesimp>
+    <Chinese>移動前先收起</Chinese>
+    <Spanish>Recoger antes de mover</Spanish>
+    <French>Ramasser avant de déplacer</French>
+    <Portuguese>Recolher antes de mover</Portuguese>
+    <Russian>Убирать перед переносом</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_LEADERONE_COMMENT">
     <English>Yes: a squad leader with a rally point already down has to pick it up before putting down another. No: putting down a new one takes the old one away.</English>
+    <Chinesesimp>是：已放下集结点的小队队长必须先收回它，才能放下另一个。否：放下新的会移除旧的。</Chinesesimp>
+    <Chinese>是：已放下集結點的班長必須先收回它，才能放下另一個。否：放下新的會直接收走舊的。</Chinese>
+    <Spanish>Sí: un líder de escuadra que ya tenga un punto de reunión colocado debe recogerlo antes de dejar otro. No: al dejar uno nuevo se retira el anterior.</Spanish>
+    <French>Oui: un chef d'escouade ayant déjà un point de ralliement posé doit le ramasser avant d'en poser un autre. Non: en poser un nouveau retire l'ancien.</French>
+    <Portuguese>Sim: um líder de esquadrão com um ponto de reunião já no chão precisa recolhê-lo antes de colocar outro. Não: colocar um novo retira o antigo.</Portuguese>
+    <Russian>Да: командир отделения, у которого уже стоит точка сбора, должен убрать её, прежде чем ставить другую. Нет: установка новой убирает старую.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_LEADERKEEP">
     <English>Keep When Squad Is Dead</English>
+    <Chinesesimp>小队阵亡后保留</Chinesesimp>
+    <Chinese>全班陣亡時保留</Chinese>
+    <Spanish>Mantener si muere la escuadra</Spanish>
+    <French>Garder si l'escouade est morte</French>
+    <Portuguese>Manter se o esquadrão morrer</Portuguese>
+    <Russian>Сохранять после гибели отделения</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_LEADERKEEP_COMMENT">
     <English>Yes: a squad's rally point stays after every man in the squad has died, so a player who respawns at base can go back to it. No: it goes when the squad is dead.</English>
+    <Chinesesimp>是：小队全员阵亡后集结点仍然保留，在基地重生的玩家可以返回那里。否：小队全灭时它随之消失。</Chinesesimp>
+    <Chinese>是：班內所有人陣亡後，班的集結點仍然保留，在基地重生的玩家可以回到那裡。否：全班陣亡時集結點消失。</Chinese>
+    <Spanish>Sí: el punto de reunión de una escuadra se mantiene aunque mueran todos sus hombres, para que un jugador que reaparezca en la base pueda volver a él. No: desaparece cuando muere la escuadra.</Spanish>
+    <French>Oui: le point de ralliement d'une escouade reste après la mort de tous ses membres, pour qu'un joueur qui réapparaît à la base puisse y retourner. Non: il disparaît quand l'escouade est morte.</French>
+    <Portuguese>Sim: o ponto de reunião de um esquadrão continua depois que todos os homens do esquadrão morrem, então um jogador que renasce na base pode voltar a ele. Não: ele some quando o esquadrão está morto.</Portuguese>
+    <Russian>Да: точка сбора отделения остаётся и после гибели всех его бойцов, чтобы игрок, возродившийся на базе, мог к ней вернуться. Нет: она пропадает, когда отделение погибает.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_LEADERRESPAWN">
     <English>Leader Rally Point Is A Respawn</English>
+    <Chinesesimp>队长集结点作为重生点</Chinesesimp>
+    <Chinese>隊長集結點可作為重生點</Chinese>
+    <Spanish>El punto de líder es reaparición</Spanish>
+    <French>Point du chef comme réapparition</French>
+    <Portuguese>Ponto do líder é um respawn</Portuguese>
+    <Russian>Точка сбора командира даёт возрождение</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_LEADERRESPAWN_COMMENT">
     <English>Yes: each squad leader's rally point is also a respawn position for its side in the game's respawn menu (the mission needs the MenuPosition respawn template). Multispawn already lists rally points in its own menu.</English>
+    <Chinesesimp>是：每个小队队长的集结点也会在游戏的重生菜单中作为其阵营的重生位置（任务需要 MenuPosition 重生模板）。Multispawn 已经在自己的菜单中列出集结点。</Chinesesimp>
+    <Chinese>是：每位班長的集結點同時也是遊戲重生選單中己方的重生位置（任務需要 MenuPosition 重生範本）。Multispawn 在自己的選單中已經列出集結點。</Chinese>
+    <Spanish>Sí: el punto de reunión de cada líder de escuadra es también una posición de reaparición para su bando en el menú de reaparición del juego (la misión necesita la plantilla de reaparición MenuPosition). Multirreaparición ya muestra los puntos de reunión en su propio menú.</Spanish>
+    <French>Oui: le point de ralliement de chaque chef d'escouade est aussi une position de réapparition pour son camp dans le menu de réapparition du jeu (la mission a besoin du modèle de réapparition MenuPosition). Multispawn liste déjà les points de ralliement dans son propre menu.</French>
+    <Portuguese>Sim: o ponto de reunião de cada líder de esquadrão também é uma posição de respawn para o lado dele no menu de respawn do jogo (a missão precisa do modelo de respawn MenuPosition). O Multispawn já lista os pontos de reunião no próprio menu.</Portuguese>
+    <Russian>Да: точка сбора каждого командира отделения также служит позицией возрождения своей стороны в игровом меню возрождения (в миссии нужен шаблон возрождения MenuPosition). Мультиспавн уже перечисляет точки сбора в своём меню.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_UI_DEPLOY_PICKUP">
     <English>Your squad already has a rally point down. Pick it up first.</English>
+    <Chinesesimp>你的小队已经放下了一个集结点。请先收回它。</Chinesesimp>
+    <Chinese>你的班已經放下一個集結點。請先收回它。</Chinese>
+    <Spanish>Tu escuadra ya tiene un punto de reunión colocado. Recógelo primero.</Spanish>
+    <French>Votre escouade a déjà un point de ralliement posé. Ramassez-le d'abord.</French>
+    <Portuguese>O seu esquadrão já tem um ponto de reunião no chão. Recolha-o primeiro.</Portuguese>
+    <Russian>У вашего отделения уже стоит точка сбора. Сначала уберите её.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_DEPLOY">
     <English>Deploy rally point</English>
+    <Chinesesimp>部署集结点</Chinesesimp>
+    <Chinese>部署集結點</Chinese>
+    <Spanish>Desplegar punto de reunión</Spanish>
+    <French>Déployer le point de ralliement</French>
+    <Portuguese>Montar ponto de reunião</Portuguese>
+    <Russian>Развернуть точку сбора</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_PICKUP">
     <English>Pick up rally point</English>
+    <Chinesesimp>收起集结点</Chinesesimp>
+    <Chinese>收起集結點</Chinese>
+    <Spanish>Recoger punto de reunión</Spanish>
+    <French>Ramasser le point de ralliement</French>
+    <Portuguese>Recolher ponto de reunião</Portuguese>
+    <Russian>Убрать точку сбора</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_LEADER_NAME">
     <English>%1 rally point</English>
+    <Chinesesimp>%1 集结点</Chinesesimp>
+    <Chinese>%1 集結點</Chinese>
+    <Spanish>Punto de reunión %1</Spanish>
+    <French>Point de ralliement de %1</French>
+    <Portuguese>Ponto de reunião %1</Portuguese>
+    <Russian>Точка сбора %1</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_UI_DEPLOY_WAIT">
     <English>Your squad can put down another rally point in %1 s.</English>
+    <Chinesesimp>你的小队要过 %1 秒才能再放下一个集结点。</Chinesesimp>
+    <Chinese>你的班要再等 %1 秒才能放下另一個集結點。</Chinese>
+    <Spanish>Tu escuadra podrá dejar otro punto de reunión en %1 s.</Spanish>
+    <French>Votre escouade pourra poser un autre point de ralliement dans %1 s.</French>
+    <Portuguese>O seu esquadrão pode colocar outro ponto de reunião em %1 s.</Portuguese>
+    <Russian>Ваше отделение сможет поставить ещё одну точку сбора через %1 с.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_UI_DEPLOY_ENEMY">
     <English>Enemies within %1 m: no rally point here.</English>
+    <Chinesesimp>%1 米内有敌人：这里不能设集结点。</Chinesesimp>
+    <Chinese>%1 公尺內有敵人：這裡不能放置集結點。</Chinese>
+    <Spanish>Enemigos a menos de %1 m: aquí no puede haber punto de reunión.</Spanish>
+    <French>Ennemis à moins de %1 m: pas de point de ralliement ici.</French>
+    <Portuguese>Inimigos a menos de %1 m: nada de ponto de reunião aqui.</Portuguese>
+    <Russian>Противник в пределах %1 м: точку сбора здесь не поставить.</Russian>
 </Key>
 <Key ID="STR_ALIVE_RALLY_UI_DEPLOYED">
     <English>Rally point down.</English>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_UI_GRID">
     <English>Grid %1</English>
+    <Chinesesimp>网格 %1</Chinesesimp>
+    <Chinese>座標 %1</Chinese>
+    <Spanish>Cuadrícula %1</Spanish>
+    <French>Grille %1</French>
+    <Portuguese>Grade %1</Portuguese>
+    <Russian>Квадрат %1</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_UI_NONE">
     <English>There are no other rally points you can travel to.</English>
+    <Chinesesimp>没有其他可以前往的集结点。</Chinesesimp>
+    <Chinese>沒有其他可前往的集結點。</Chinese>
+    <Spanish>No hay otros puntos de reunión a los que puedas viajar.</Spanish>
+    <French>Il n'y a aucun autre point de ralliement que vous puissiez rejoindre.</French>
+    <Portuguese>Não há outros pontos de reunião para onde você possa viajar.</Portuguese>
+    <Russian>Других точек сбора, к которым можно переместиться, нет.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_UI_NOT_FIT">
     <English>You can't travel while you're unconscious or captive.</English>
+    <Chinesesimp>昏迷或被俘时无法传送。</Chinesesimp>
+    <Chinese>昏迷或被俘時無法移動。</Chinese>
+    <Spanish>No puedes viajar si estás inconsciente o en cautiverio.</Spanish>
+    <French>Vous ne pouvez pas voyager si vous êtes inconscient ou captif.</French>
+    <Portuguese>Você não pode viajar enquanto está inconsciente ou capturado.</Portuguese>
+    <Russian>Нельзя перемещаться без сознания или в плену.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_UI_ON_FOOT">
     <English>Get out of the vehicle to travel.</English>
+    <Chinesesimp>请下车后再传送。</Chinesesimp>
+    <Chinese>請先下車再移動。</Chinese>
+    <Spanish>Baja del vehículo para viajar.</Spanish>
+    <French>Sortez du véhicule pour voyager.</French>
+    <Portuguese>Saia do veículo para viajar.</Portuguese>
+    <Russian>Чтобы переместиться, выйдите из техники.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_UI_WAIT">
     <English>You can travel again in %1 s.</English>
+    <Chinesesimp>%1 秒后可以再次传送。</Chinesesimp>
+    <Chinese>%1 秒後才能再次移動。</Chinese>
+    <Spanish>Podrás volver a viajar en %1 s.</Spanish>
+    <French>Vous pourrez voyager à nouveau dans %1 s.</French>
+    <Portuguese>Você pode viajar de novo em %1 s.</Portuguese>
+    <Russian>Снова переместиться можно через %1 с.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_UI_ENEMY_HERE">
     <English>There are enemies too close to you to leave.</English>
+    <Chinesesimp>敌人离你太近，无法离开。</Chinesesimp>
+    <Chinese>敵人離你太近，無法離開。</Chinese>
+    <Spanish>Hay enemigos demasiado cerca de ti para marcharte.</Spanish>
+    <French>Des ennemis sont trop près de vous pour que vous puissiez partir.</French>
+    <Portuguese>Há inimigos perto demais de você para sair.</Portuguese>
+    <Russian>Противник слишком близко к вам, уйти нельзя.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_UI_ENEMY_THERE">
     <English>There are enemies too close to that rally point.</English>
+    <Chinesesimp>敌人离那个集结点太近。</Chinesesimp>
+    <Chinese>敵人離那個集結點太近。</Chinese>
+    <Spanish>Hay enemigos demasiado cerca de ese punto de reunión.</Spanish>
+    <French>Des ennemis sont trop près de ce point de ralliement.</French>
+    <Portuguese>Há inimigos perto demais desse ponto de reunião.</Portuguese>
+    <Russian>Противник слишком близко к этой точке сбора.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_UI_GONE">
     <English>That rally point is no longer there.</English>
+    <Chinesesimp>那个集结点已经不存在了。</Chinesesimp>
+    <Chinese>那個集結點已經不在了。</Chinese>
+    <Spanish>Ese punto de reunión ya no está ahí.</Spanish>
+    <French>Ce point de ralliement n'existe plus.</French>
+    <Portuguese>Esse ponto de reunião não está mais lá.</Portuguese>
+    <Russian>Этой точки сбора больше нет.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_ADMIN_MOVED">
     <English>%1 moved to %2.</English>
+    <Chinesesimp>%1已移动到 %2。</Chinesesimp>
+    <Chinese>%1 已移至 %2。</Chinese>
+    <Spanish>%1 movido a %2.</Spanish>
+    <French>%1 déplacé vers %2.</French>
+    <Portuguese>%1 movido para %2.</Portuguese>
+    <Russian>%1 перемещён в %2.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_ADMIN_PICKED">
     <English>%1 picked up.</English>
+    <Chinesesimp>%1已收起。</Chinesesimp>
+    <Chinese>%1 已收起。</Chinese>
+    <Spanish>%1 recogido.</Spanish>
+    <French>%1 ramassé.</French>
+    <Portuguese>%1 recolhido.</Portuguese>
+    <Russian>%1 убрана.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_ADMIN_NOMOVE">
     <English>%1 is one of the mission's own rally points, so it stays where it is.</English>
+    <Chinesesimp>%1是任务自带的集结点，因此保持原位。</Chinesesimp>
+    <Chinese>%1 是任務本身的集結點，所以會留在原地。</Chinese>
+    <Spanish>%1 es uno de los puntos de reunión propios de la misión, así que se queda donde está.</Spanish>
+    <French>%1 est l'un des points de ralliement propres à la mission, il reste donc où il est.</French>
+    <Portuguese>%1 é um dos pontos de reunião da própria missão, então fica onde está.</Portuguese>
+    <Russian>%1 - одна из собственных точек сбора миссии, поэтому она остаётся на месте.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_ADMIN_NOPICKUP">
     <English>%1 is one of the mission's own rally points, so it can't be picked up.</English>
+    <Chinesesimp>%1是任务自带的集结点，因此无法收回。</Chinesesimp>
+    <Chinese>%1 是任務本身的集結點，所以無法收回。</Chinese>
+    <Spanish>%1 es uno de los puntos de reunión propios de la misión, así que no se puede recoger.</Spanish>
+    <French>%1 est l'un des points de ralliement propres à la mission, il ne peut donc pas être ramassé.</French>
+    <Portuguese>%1 é um dos pontos de reunião da própria missão, então não pode ser recolhido.</Portuguese>
+    <Russian>%1 - одна из собственных точек сбора миссии, поэтому убрать её нельзя.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_ADMIN_NORENAME">
     <English>%1 takes its name from its headquarters.</English>
+    <Chinesesimp>%1的名称取自其指挥部。</Chinesesimp>
+    <Chinese>%1 使用它指揮部的名稱。</Chinese>
+    <Spanish>%1 toma su nombre de su cuartel general.</Spanish>
+    <French>%1 tient son nom de son quartier général.</French>
+    <Portuguese>%1 usa o nome do quartel-general dele.</Portuguese>
+    <Russian>%1 получает название от своего штаба.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_UI_NO_ROOM">
     <English>There's no room to arrive at that rally point.</English>
+    <Chinesesimp>那个集结点没有可供抵达的空间。</Chinesesimp>
+    <Chinese>那個集結點沒有空間可讓你抵達。</Chinese>
+    <Spanish>No hay sitio para llegar a ese punto de reunión.</Spanish>
+    <French>Il n'y a pas de place pour arriver à ce point de ralliement.</French>
+    <Portuguese>Não há espaço para chegar nesse ponto de reunião.</Portuguese>
+    <Russian>У этой точки сбора нет места для прибытия.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_UI_ARRIVED">
     <English>You're at %1.</English>
+    <Chinesesimp>你在%1。</Chinesesimp>
+    <Chinese>你在 %1。</Chinese>
+    <Spanish>Estás en %1.</Spanish>
+    <French>Vous êtes à %1.</French>
+    <Portuguese>Você está em %1.</Portuguese>
+    <Russian>Вы в %1.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_UI_ARRIVED_WITH">
     <English>You're at %1, with %2 of your group.</English>
+    <Chinesesimp>你已到达%1，同行的小组成员：%2。</Chinesesimp>
+    <Chinese>你位於 %1，帶著小組中的 %2 人。</Chinese>
+    <Spanish>Estás en %1, con %2 de tu grupo.</Spanish>
+    <French>Vous êtes à %1, avec %2 membres de votre groupe.</French>
+    <Portuguese>Você está em %1, com %2 do seu grupo.</Portuguese>
+    <Russian>Вы у %1, с вами %2 из вашей группы.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_GM_UI_TITLE">
@@ -925,104 +1563,335 @@
     <Portuguese>Terreno</Portuguese>
     <Russian>Местность</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_MANAGE_WHO">
     <English>Who can manage</English>
+    <Chinesesimp>谁可以管理</Chinesesimp>
+    <Chinese>誰可以管理</Chinese>
+    <Spanish>Quién puede gestionar</Spanish>
+    <French>Qui peut gérer</French>
+    <Portuguese>Quem pode gerenciar</Portuguese>
+    <Russian>Кто может управлять</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_MANAGE_WHO_COMMENT">
     <English>Who may rename or pick up a squad leader's rally point, and rename a rally point synced to this module, standing at it. Any ticked row lets a player in; with none ticked only admins can. Admins always can. Owner, the default, is the leader of the squad that put the point down, as before; a synced point has no owner, so it can only be renamed by the other rows.</English>
+    <Chinesesimp>谁可以站在集结点处重命名或收回小队队长的集结点，以及重命名同步到本模块的集结点。任意勾选的一项都可放行玩家；什么都不勾选时只有管理员可以。管理员始终可以。默认的“所有者”即放下该点的小队的队长，与以往相同；同步的点没有所有者，因此只能由其他项的玩家重命名。</Chinesesimp>
+    <Chinese>誰可以重新命名或收回班長的集結點，以及站在旁邊時重新命名同步到本模組的集結點。任何勾選的列都能讓玩家通過；全部未勾選時只有管理員可以。管理員一律可以。擁有者（預設）是放下該點的班的班長，和以前一樣；同步的點沒有擁有者，只能由其他列的人重新命名。</Chinese>
+    <Spanish>Quién puede renombrar o recoger el punto de reunión de un líder de escuadra, y renombrar un punto sincronizado con este módulo, estando junto a él. Cualquier casilla marcada deja pasar a un jugador; sin ninguna marcada, solo los administradores. Los administradores siempre pueden. Propietario, el valor por defecto, es el líder de la escuadra que dejó el punto, como antes; un punto sincronizado no tiene propietario, así que solo las otras casillas permiten renombrarlo.</Spanish>
+    <French>Qui peut renommer ou ramasser le point de ralliement d'un chef d'escouade, et renommer un point de ralliement synchronisé avec ce module, en se tenant à côté. Toute case cochée autorise un joueur; si aucune n'est cochée, seuls les admins le peuvent. Les admins le peuvent toujours. Propriétaire, la valeur par défaut, désigne le chef de l'escouade qui a posé le point, comme avant; un point synchronisé n'a pas de propriétaire et ne peut donc être renommé que par les autres cases.</French>
+    <Portuguese>Quem pode renomear ou recolher o ponto de reunião de um líder de esquadrão, e renomear um ponto de reunião sincronizado com este módulo, estando junto a ele. Qualquer linha marcada libera o jogador; sem nenhuma marcada, só admins podem. Admins sempre podem. Dono, o padrão, é o líder do esquadrão que colocou o ponto, como antes; um ponto sincronizado não tem dono, então só pode ser renomeado pelas outras linhas.</Portuguese>
+    <Russian>Кто может переименовать или убрать точку сбора командира отделения и переименовать точку, синхронизированную с этим модулем, стоя у неё. Достаточно одной отмеченной строки, чтобы впустить игрока; если не отмечено ничего, могут только администраторы. Администраторы могут всегда. «Владелец» (по умолчанию) - командир отделения, поставившего точку, как раньше; у синхронизированной точки владельца нет, поэтому переименовать её можно только по другим строкам.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_MANAGE_LIST">
     <English>Who can manage: names</English>
+    <Chinesesimp>谁可以管理：名单</Chinesesimp>
+    <Chinese>可管理者：名單</Chinese>
+    <Spanish>Quién puede gestionar: nombres</Spanish>
+    <French>Qui peut gérer: noms</French>
+    <Portuguese>Quem pode gerenciar: nomes</Portuguese>
+    <Russian>Кто может управлять: имена</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_MANAGE_LIST_COMMENT">
     <English>The players Named on the list (the List row) may manage: player IDs, unit classes or the slots' variable names, separated by commas.</English>
+    <Chinesesimp>“名单上指定”的玩家（即“列表”一栏）可以管理：玩家 ID、单位类名或槽位变量名，用逗号分隔。</Chinesesimp>
+    <Chinese>「清單上指定者」（清單那一列）可以管理：玩家 ID、單位類別或欄位的變數名稱，以逗號分隔。</Chinese>
+    <Spanish>Los jugadores que pueden gestionar con Nombrado en la lista (la casilla Lista): ID de jugadores, clases de unidad o nombres de variable de los puestos, separados por comas.</Spanish>
+    <French>Les joueurs Nommés dans la liste (la ligne Liste) peuvent gérer: identifiants de joueurs, classes d'unités ou noms de variables des emplacements, séparés par des virgules.</French>
+    <Portuguese>Os jogadores de Nomeado na lista (a linha Lista) podem gerenciar: IDs de jogadores, classes de unidade ou os nomes de variável das vagas, separados por vírgulas.</Portuguese>
+    <Russian>Управлять могут игроки из настройки «Названные в списке» (строка «Список»): ID игроков, классы юнитов или имена переменных слотов через запятую.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_WHO_SIDE">
     <English>Own side</English>
+    <Chinesesimp>己方阵营</Chinesesimp>
+    <Chinese>己方</Chinese>
+    <Spanish>Bando propio</Spanish>
+    <French>Son camp</French>
+    <Portuguese>Próprio lado</Portuguese>
+    <Russian>Своя сторона</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_WHO_SIDE_COMMENT">
     <English>Anyone who can use the rally point: its side, and for a point kept to one squad, that squad.</English>
+    <Chinesesimp>任何能使用该集结点的人：其所属阵营；仅限某小队的点则为该小队。</Chinesesimp>
+    <Chinese>任何可使用該集結點的人：所屬陣營；若該點只給某個班，則為該班。</Chinese>
+    <Spanish>Cualquiera que pueda usar el punto de reunión: su bando y, en un punto reservado a una escuadra, esa escuadra.</Spanish>
+    <French>Toute personne pouvant utiliser le point de ralliement: son camp, et pour un point réservé à une escouade, cette escouade.</French>
+    <Portuguese>Qualquer um que possa usar o ponto de reunião: o lado dele e, para um ponto reservado a um esquadrão, esse esquadrão.</Portuguese>
+    <Russian>Любой, кто может пользоваться точкой сбора: её сторона, а для точки одного отделения - это отделение.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_WHO_LEADER">
     <English>Group leaders</English>
+    <Chinesesimp>小队长</Chinesesimp>
+    <Chinese>小隊長</Chinese>
+    <Spanish>Líderes de grupo</Spanish>
+    <French>Chefs de groupe</French>
+    <Portuguese>Líderes de grupo</Portuguese>
+    <Russian>Командиры групп</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_WHO_LEADER_COMMENT">
     <English>Anyone leading a group with another player in it.</English>
+    <Chinesesimp>任何担任队长且小组中还有其他玩家的人。</Chinesesimp>
+    <Chinese>任何帶領含有其他玩家之小組的人。</Chinese>
+    <Spanish>Cualquiera que lidere un grupo con otro jugador dentro.</Spanish>
+    <French>Toute personne dirigeant un groupe comptant un autre joueur.</French>
+    <Portuguese>Qualquer um que lidere um grupo com outro jogador nele.</Portuguese>
+    <Russian>Любой командир группы, в которой есть ещё один игрок.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_WHO_OWNER">
     <English>Owner</English>
+    <Chinesesimp>所有者</Chinesesimp>
+    <Chinese>擁有者</Chinese>
+    <Spanish>Propietario</Spanish>
+    <French>Propriétaire</French>
+    <Portuguese>Dono</Portuguese>
+    <Russian>Владелец</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_WHO_OWNER_COMMENT">
     <English>The leader of the squad that put the point down. A synced point has none.</English>
+    <Chinesesimp>放下该点的小队的队长。同步的点没有。</Chinesesimp>
+    <Chinese>放下該點的班的班長。同步的點沒有班長。</Chinese>
+    <Spanish>El líder de la escuadra que dejó el punto. Un punto sincronizado no tiene.</Spanish>
+    <French>Le chef de l'escouade qui a posé le point. Un point synchronisé n'en a pas.</French>
+    <Portuguese>O líder do esquadrão que colocou o ponto. Um ponto sincronizado não tem nenhum.</Portuguese>
+    <Russian>Командир отделения, поставившего точку. У синхронизированной точки его нет.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_WHO_ITEM">
     <English>Access item</English>
+    <Chinesesimp>访问物品</Chinesesimp>
+    <Chinese>存取物品</Chinese>
+    <Spanish>Objeto de acceso</Spanish>
+    <French>Objet d'accès</French>
+    <Portuguese>Item de acesso</Portuguese>
+    <Russian>Предмет доступа</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_WHO_ITEM_COMMENT">
     <English>Anyone carrying one of Player Combat Logistics' access items, or the ALiVE tablet.</English>
+    <Chinesesimp>任何携带玩家战斗后勤访问物品或 ALiVE 平板的人。</Chinesesimp>
+    <Chinese>任何攜帶玩家戰鬥後勤存取物品之一或 ALiVE 平板的人。</Chinese>
+    <Spanish>Cualquiera que lleve uno de los artículos de acceso de Logística de combate del jugador, o la tableta ALiVE.</Spanish>
+    <French>Toute personne portant l'un des objets d'accès de la Logistique de combat joueur, ou la tablette ALiVE.</French>
+    <Portuguese>Qualquer um que carregue um dos itens de acesso da Logística de combate do jogador, ou o tablet ALiVE.</Portuguese>
+    <Russian>Любой, кто носит один из предметов доступа модуля «Боевое снабжение игрока» или планшет ALiVE.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_WHO_LIST">
     <English>Named on the list</English>
+    <Chinesesimp>名单上指定</Chinesesimp>
+    <Chinese>清單上指定者</Chinese>
+    <Spanish>Nombrado en la lista</Spanish>
+    <French>Nommés dans la liste</French>
+    <Portuguese>Nomeado na lista</Portuguese>
+    <Russian>Названные в списке</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_WHO_LIST_COMMENT">
     <English>Anyone named in Who can manage: names.</English>
+    <Chinesesimp>“谁可以管理：名单”中指定的任何人。</Chinesesimp>
+    <Chinese>「可管理者：名單」中指定的任何人。</Chinese>
+    <Spanish>Cualquiera nombrado en Quién puede gestionar: nombres.</Spanish>
+    <French>Toute personne nommée dans Qui peut gérer: noms.</French>
+    <Portuguese>Qualquer um citado em Quem pode gerenciar: nomes.</Portuguese>
+    <Russian>Любой, кто назван в «Кто может управлять: имена».</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_RENAME">
     <English>Rename rally point</English>
+    <Chinesesimp>重命名集结点</Chinesesimp>
+    <Chinese>重新命名集結點</Chinese>
+    <Spanish>Renombrar punto de reunión</Spanish>
+    <French>Renommer le point de ralliement</French>
+    <Portuguese>Renomear ponto de reunião</Portuguese>
+    <Russian>Переименовать точку сбора</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_UI_BUTTON_RENAME">
     <English>Rename</English>
+    <Chinesesimp>重命名</Chinesesimp>
+    <Chinese>重新命名</Chinese>
+    <Spanish>Renombrar</Spanish>
+    <French>Renommer</French>
+    <Portuguese>Renomear</Portuguese>
+    <Russian>Переименовать</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_UI_BUTTON_CANCEL">
     <English>Cancel</English>
+    <Chinesesimp>取消</Chinesesimp>
+    <Chinese>取消</Chinese>
+    <Spanish>Cancelar</Spanish>
+    <French>Annuler</French>
+    <Portuguese>Cancelar</Portuguese>
+    <Russian>Отмена</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_UI_RENAMED">
     <English>Rally point renamed to %1.</English>
+    <Chinesesimp>集结点已重命名为 %1。</Chinesesimp>
+    <Chinese>集結點已重新命名為 %1。</Chinese>
+    <Spanish>Punto de reunión renombrado a %1.</Spanish>
+    <French>Point de ralliement renommé %1.</French>
+    <Portuguese>Ponto de reunião renomeado para %1.</Portuguese>
+    <Russian>Точка сбора переименована в %1.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_UI_RENAME_EMPTY">
     <English>Give the rally point a name of up to %1 characters.</English>
+    <Chinesesimp>给集结点起一个不超过 %1 个字符的名称。</Chinesesimp>
+    <Chinese>為集結點取一個名稱，最多 %1 個字元。</Chinese>
+    <Spanish>Ponle al punto de reunión un nombre de hasta %1 caracteres.</Spanish>
+    <French>Donnez au point de ralliement un nom de %1 caractères au maximum.</French>
+    <Portuguese>Dê ao ponto de reunião um nome de até %1 caracteres.</Portuguese>
+    <Russian>Дайте точке сбора название длиной до %1 символов.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_UI_BUTTON_PERM">
     <English>Permissions</English>
+    <Chinesesimp>权限</Chinesesimp>
+    <Chinese>權限</Chinese>
+    <Spanish>Permisos</Spanish>
+    <French>Autorisations</French>
+    <Portuguese>Permissões</Portuguese>
+    <Russian>Права доступа</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_UI_PERM_TITLE">
     <English>Rally points: permissions</English>
+    <Chinesesimp>集结点：权限</Chinesesimp>
+    <Chinese>集結點：權限</Chinese>
+    <Spanish>Puntos de reunión: permisos</Spanish>
+    <French>Points de ralliement: autorisations</French>
+    <Portuguese>Pontos de reunião: permissões</Portuguese>
+    <Russian>Точки сбора: права доступа</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_UI_PERM_NOTE">
     <English>Changes who can pick up and rename rally points, on every rally point in this mission. Kept over a restart when the mission saves, with ALiVE Data or with Player FOBs set to Persistent, until Use module settings is pressed. Admins always can.</English>
+    <Chinesesimp>更改本任务中每个集结点的收回和重命名权限。任务保存时（使用 ALiVE 数据，或玩家 FOB 设为持久性）重启后仍会保留，直到按下“使用模块设置”。管理员始终可以。</Chinesesimp>
+    <Chinese>變更本任務中所有集結點的收回與重新命名權限。任務有存檔時（使用 ALiVE 資料，或玩家 FOB 設為持久化）重啟後仍保留，直到按下「使用模組設定」。管理員一律可以。</Chinese>
+    <Spanish>Cambia quién puede recoger y renombrar puntos de reunión, en todos los puntos de reunión de esta misión. Se conserva tras un reinicio si la misión guarda, con ALiVE Data o con FOB de jugadores en Persistente, hasta que se pulse Usar ajustes del módulo. Los administradores siempre pueden.</Spanish>
+    <French>Change qui peut ramasser et renommer les points de ralliement, pour tous ceux de cette mission. Conservé après un redémarrage quand la mission sauvegarde, avec les Données ALiVE ou avec FOB des joueurs en Persistant, jusqu'à ce que vous appuyiez sur Utiliser les réglages du module. Les admins le peuvent toujours.</French>
+    <Portuguese>Muda quem pode recolher e renomear pontos de reunião, em todos os pontos de reunião desta missão. Mantido após um reinício quando a missão salva, com o módulo Dados do ALiVE ou com FOBs do jogador definido como Persistente, até que Usar configurações do módulo seja pressionado. Admins sempre podem.</Portuguese>
+    <Russian>Меняет, кто может убирать и переименовывать точки сбора, для всех точек сбора этой миссии. Сохраняется после перезапуска, когда миссия сохраняется («Данные ALiVE» или «FOB игроков» в режиме «Сохраняемый»), пока не нажато «Настройки модуля». Администраторы могут всегда.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_PERM_REFUSED">
     <English>Only an admin can change who can manage rally points.</English>
+    <Chinesesimp>只有管理员可以更改谁可以管理集结点。</Chinesesimp>
+    <Chinese>只有管理員能變更誰可以管理集結點。</Chinese>
+    <Spanish>Solo un administrador puede cambiar quién puede gestionar los puntos de reunión.</Spanish>
+    <French>Seul un admin peut changer qui peut gérer les points de ralliement.</French>
+    <Portuguese>Só um admin pode mudar quem pode gerenciar pontos de reunião.</Portuguese>
+    <Russian>Только администратор может менять, кто управляет точками сбора.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_PERM_SET">
     <English>Who can manage rally points is changed.</English>
+    <Chinesesimp>“谁可以管理集结点”已更改。</Chinesesimp>
+    <Chinese>集結點的管理權限已變更。</Chinese>
+    <Spanish>Se ha cambiado quién puede gestionar los puntos de reunión.</Spanish>
+    <French>La liste de ceux qui peuvent gérer les points de ralliement a été modifiée.</French>
+    <Portuguese>Quem pode gerenciar pontos de reunião foi alterado.</Portuguese>
+    <Russian>Право управления точками сбора изменено.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_PERM_RESET">
     <English>Who can manage rally points is back to the module's settings.</English>
+    <Chinesesimp>“谁可以管理集结点”已恢复为模块的设置。</Chinesesimp>
+    <Chinese>集結點的管理權限已恢復為模組設定。</Chinese>
+    <Spanish>Quién puede gestionar los puntos de reunión ha vuelto a los ajustes del módulo.</Spanish>
+    <French>La gestion des points de ralliement est revenue aux réglages du module.</French>
+    <Portuguese>Quem pode gerenciar pontos de reunião voltou às configurações do módulo.</Portuguese>
+    <Russian>Право управления точками сбора снова по настройкам модуля.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_REPAIRTIME">
     <English>Overrun repair time</English>
+    <Chinesesimp>被突破修复时间</Chinesesimp>
+    <Chinese>遭突破後修復時間</Chinese>
+    <Spanish>Tiempo de reparación tras invasión</Spanish>
+    <French>Temps de réparation après perte</French>
+    <Portuguese>Tempo de reparo após invasão</Portuguese>
+    <Russian>Время восстановления после захвата</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_REPAIRTIME_COMMENT">
     <English>Seconds after a rally point is overrun before it comes back, as a Logistics Hub does. A squad leader's comes back where it stood, unless the squad has put another one down or is gone by then; a placed one comes back if its object still stands. 0, the default, is never.</English>
+    <Chinesesimp>集结点被突破后多少秒重新出现，与后勤枢纽相同。小队队长的点会在原位恢复，除非届时小队已放下另一个或小队已不存在；放置的点在其物体仍然完好时恢复。0（默认）为永不恢复。</Chinesesimp>
+    <Chinese>集結點遭突破後過多少秒才會恢復，和後勤樞紐一樣。班長的點會在原地恢復，除非該班到時已放下另一個或班已不在；放置的點只要物件還在就會恢復。0（預設）表示永不。</Chinese>
+    <Spanish>Segundos tras ser invadido un punto de reunión antes de que vuelva, como hace un centro logístico. El de un líder de escuadra vuelve donde estaba, salvo que la escuadra haya dejado otro o ya no exista; uno colocado vuelve si su objeto sigue en pie. 0, por defecto, es nunca.</Spanish>
+    <French>Secondes après qu'un point de ralliement est perdu avant qu'il revienne, comme un Centre logistique. Celui d'un chef d'escouade revient là où il était, sauf si l'escouade en a posé un autre ou n'existe plus d'ici là; un point placé revient si son objet est encore debout. 0, la valeur par défaut, signifie jamais.</French>
+    <Portuguese>Segundos depois que um ponto de reunião é invadido até ele voltar, como faz um Centro logístico. O de um líder de esquadrão volta onde estava, a menos que o esquadrão já tenha colocado outro ou não exista mais; um posicionado volta se o objeto dele ainda estiver de pé. 0, o padrão, é nunca.</Portuguese>
+    <Russian>Через сколько секунд после захвата точка сбора восстанавливается, как логистический узел. Точка командира отделения возвращается туда, где стояла, если отделение к тому времени не поставило другую и не погибло; расставленная возвращается, если её объект цел. 0 (по умолчанию) - никогда.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_POINTCAPTURE">
     <English>Overrun Points Taken When Held</English>
+    <Chinesesimp>敌方占据时夺取被突破的集结点</Chinesesimp>
+    <Chinese>敵方佔據時奪取失守的集結點</Chinese>
+    <Spanish>Puntos invadidos pasan al enemigo si los ocupa</Spanish>
+    <French>Points perdus pris si l'ennemi les tient</French>
+    <Portuguese>Pontos perdidos passam a quem os ocupa</Portuguese>
+    <Russian>Захваченные точки переходят удерживающему</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_POINTCAPTURE_COMMENT">
     <English>Yes: when an overrun placed rally point's Overrun Repair Time is up and the enemy holds the ground within Enemy Radius, with none of its own side there, it comes back as the enemy's rally point, for anyone of that side. Needs an Overrun Repair Time. A squad leader's own point always comes back to the squad. A point synced or listed in Eden is its own side's again after a restart. No, the default: it always comes back for its own side.</English>
+    <Chinesesimp>是：当被突破的放置集结点的“被突破修复时间”到期，且敌人占据“敌人半径”内的地面而己方无人在场时，它会作为敌人的集结点重新出现，供该阵营任何人使用。需要设置被突破修复时间。小队队长自己的点始终归还给该小队。在 Eden 中同步或列出的点在重启后重新归原阵营。否（默认）：始终为原阵营恢复。</Chinesesimp>
+    <Chinese>是：遭突破的放置集結點在修復時間到時，如果敵人佔據敵軍半徑內的地面、己方沒有任何人在場，它會以敵方集結點的身分恢復，供該陣營所有人使用。需要設定遭突破後修復時間。班長自己的點一律回到原班。在 Eden 中同步或列出的點，重啟後會回到原陣營。否（預設）：一律恢復給原陣營。</Chinese>
+    <Spanish>Sí: cuando se cumple el tiempo de reparación tras invasión de un punto de reunión colocado e invadido y el enemigo controla el terreno dentro del Radio de enemigos, sin nadie de su propio bando allí, vuelve como punto de reunión del enemigo, para cualquiera de ese bando. Necesita un tiempo de reparación tras invasión. El punto propio de un líder de escuadra siempre vuelve a la escuadra. Un punto sincronizado o incluido en Eden vuelve a ser de su bando tras un reinicio. No, por defecto: siempre vuelve para su propio bando.</Spanish>
+    <French>Oui: quand le Temps de réparation après perte d'un point de ralliement placé est écoulé et que l'ennemi tient le terrain dans le Rayon ennemi, sans personne de son propre camp, il revient comme point de ralliement de l'ennemi, pour tous ceux de ce camp. Nécessite un Temps de réparation après perte. Le point d'un chef d'escouade revient toujours à l'escouade. Un point synchronisé ou listé dans Eden redevient celui de son camp après un redémarrage. Non, la valeur par défaut: il revient toujours pour son propre camp.</French>
+    <Portuguese>Sim: quando o Tempo de reparo após invasão de um ponto de reunião posicionado e invadido termina e o inimigo domina o terreno dentro do Raio de inimigos, sem ninguém do próprio lado ali, ele volta como ponto de reunião do inimigo, para qualquer um desse lado. Exige um Tempo de reparo após invasão. O ponto de um líder de esquadrão sempre volta para o esquadrão. Um ponto sincronizado ou listado no Eden volta a ser do próprio lado após um reinício. Não, o padrão: ele sempre volta para o próprio lado.</Portuguese>
+    <Russian>Да: когда у захваченной расставленной точки сбора истекает «Время восстановления после захвата», а противник удерживает местность в радиусе противника и там нет никого из своей стороны, она возвращается точкой сбора противника для любого из этой стороны. Требуется «Время восстановления после захвата». Собственная точка командира отделения всегда возвращается отделению. Точка, синхронизированная или указанная в Eden, после перезапуска снова принадлежит своей стороне. Нет (по умолчанию): она всегда возвращается своей стороне.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_DELETEOVERRUN">
     <English>Delete Overrun Placed Objects</English>
+    <Chinesesimp>删除被突破的已放置物体</Chinesesimp>
+    <Chinese>刪除遭突破的放置物件</Chinese>
+    <Spanish>Borrar objetos colocados invadidos</Spanish>
+    <French>Supprimer les objets des points perdus</French>
+    <Portuguese>Apagar objetos de pontos invadidos</Portuguese>
+    <Russian>Удалять захваченные поставленные объекты</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_DELETEOVERRUN_COMMENT">
     <English>Yes: when a placed rally point (synced to the module or of a class in Rally Point Classes) is overrun, its object is deleted, so it never comes back and Overrun Repair Time does not apply to it. No, the default: the object stays where it is. One object can have its own answer from its init field, this setVariable ["ALiVE_rallyDeleteOverrun", true] (or false to keep it), and that works for any kind of rally point with an overrun time.</English>
+    <Chinesesimp>是：放置的集结点（同步到模块的或属于“集结点类名”中某个类的）被突破时，其物体会被删除，因此永远不会恢复，“被突破修复时间”对它不适用。否（默认）：物体留在原地。单个物体可以在其 init 栏中单独设置：this setVariable ["ALiVE_rallyDeleteOverrun", true]（设为 false 则保留），这对任何带被突破时间的集结点都有效。</Chinesesimp>
+    <Chinese>是：放置的集結點（同步到模組或屬於「集結點類別」中的類別）遭突破時，物件會被刪除，因此永遠不會恢復，遭突破後修復時間也不適用。否（預設）：物件留在原地。單一物件可以在 init 欄位給自己的答案：this setVariable ["ALiVE_rallyDeleteOverrun", true]（或 false 以保留），任何有突破時間的集結點都適用。</Chinese>
+    <Spanish>Sí: cuando se invade un punto de reunión colocado (sincronizado con el módulo o de una clase de Clases de punto de reunión), su objeto se elimina, así que nunca vuelve y el tiempo de reparación tras invasión no se le aplica. No, por defecto: el objeto se queda donde está. Un objeto puede tener su propia respuesta desde su campo init, this setVariable ["ALiVE_rallyDeleteOverrun", true] (o false para conservarlo), y eso sirve para cualquier tipo de punto de reunión con tiempo de invasión.</Spanish>
+    <French>Oui: quand un point de ralliement placé (synchronisé avec le module ou d'une classe de Classes de points de ralliement) est perdu, son objet est supprimé; il ne revient donc jamais et le Temps de réparation après perte ne s'applique pas à lui. Non, la valeur par défaut: l'objet reste où il est. Un objet peut avoir sa propre réponse depuis son champ init, this setVariable ["ALiVE_rallyDeleteOverrun", true] (ou false pour le garder), et cela fonctionne pour tout type de point de ralliement ayant un délai de perte.</French>
+    <Portuguese>Sim: quando um ponto de reunião posicionado (sincronizado com o módulo ou de uma classe em Classes de ponto de reunião) é invadido, o objeto dele é apagado, então ele nunca volta e o Tempo de reparo após invasão não se aplica a ele. Não, o padrão: o objeto continua onde está. Um objeto pode ter a própria resposta pelo campo init, this setVariable ["ALiVE_rallyDeleteOverrun", true] (ou false para mantê-lo), e isso vale para qualquer tipo de ponto de reunião com tempo de invasão.</Portuguese>
+    <Russian>Да: когда расставленная точка сбора (синхронизированная с модулем или класса из «Классы точек сбора») захвачена, её объект удаляется, поэтому она не вернётся и «Время восстановления после захвата» на неё не действует. Нет (по умолчанию): объект остаётся на месте. Объект может задать свой ответ в поле init: this setVariable ["ALiVE_rallyDeleteOverrun", true] (или false, чтобы сохранить), и это работает для любой точки сбора с временем захвата.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_LEADERINIT">
     <English>Leader Rally Point Init</English>
+    <Chinesesimp>队长集结点 Init</Chinesesimp>
+    <Chinese>隊長集結點 Init</Chinese>
+    <Spanish>Init del punto de líder</Spanish>
+    <French>Init du point de ralliement du chef</French>
+    <Portuguese>Init do ponto de reunião do líder</Portuguese>
+    <Russian>Init точки сбора командира</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_LEADERINIT_COMMENT">
     <English>Code run on the server on each object a squad leader's rally point makes, when it is put down and when it comes back after Overrun Repair Time, as Eden and Zeus rally points have their init fields. _this is [object, group]. It runs on the server, so an action players should see goes out to them, for example: [_this select 0, ["Arsenal", { ["Open", true] spawn BIS_fnc_arsenal }]] remoteExec ["addAction", 0, _this select 0]. The usual backpack is a simple object with no inventory or actions of its own; set Squad Rally Point Object to an object that can carry them. Empty (default) runs nothing.</English>
+    <Chinesesimp>小队队长的集结点生成每个物体时（放下时以及经过“被突破修复时间”后恢复时）在服务器上运行的代码，就像 Eden 和 Zeus 集结点有自己的 init 栏一样。_this 为 [object, group]。它在服务器上运行，因此要让玩家看到的操作需发送给他们，例如：[_this select 0, ["Arsenal", { ["Open", true] spawn BIS_fnc_arsenal }]] remoteExec ["addAction", 0, _this select 0]。常规背包是一个简单物体，没有自己的库存或操作；请把“小队集结点物体”设为能承载它们的物体。留空（默认）则不运行任何代码。</Chinesesimp>
+    <Chinese>班長的集結點產生物件時（放下時，以及遭突破後修復時間過後恢復時），在伺服器上對每個物件執行的程式碼，就像 Eden 和 Zeus 的集結點有 init 欄位一樣。_this 是 [object, group]。它在伺服器上執行，所以玩家要看到的動作必須傳送給他們，例如：[_this select 0, ["Arsenal", { ["Open", true] spawn BIS_fnc_arsenal }]] remoteExec ["addAction", 0, _this select 0]。一般的背包是沒有物品欄和動作的簡單物件；請把「班集結點物件」設為能承載它們的物件。留空（預設）不執行任何程式碼。</Chinese>
+    <Spanish>Código que se ejecuta en el servidor sobre cada objeto que crea el punto de reunión de un líder de escuadra, al dejarlo y cuando vuelve tras el tiempo de reparación tras invasión, igual que los puntos de Eden y Zeus tienen sus campos init. _this es [object, group]. Se ejecuta en el servidor, así que una acción que deban ver los jugadores hay que enviársela, por ejemplo: [_this select 0, ["Arsenal", { ["Open", true] spawn BIS_fnc_arsenal }]] remoteExec ["addAction", 0, _this select 0]. La mochila habitual es un objeto simple sin inventario ni acciones propias; pon en Objeto del punto de escuadra un objeto que pueda llevarlos. Vacío (por defecto) no ejecuta nada.</Spanish>
+    <French>Code exécuté sur le serveur pour chaque objet créé par le point de ralliement d'un chef d'escouade, quand il est posé et quand il revient après le Temps de réparation après perte, comme les points de ralliement Eden et Zeus ont leurs champs init. _this est [object, group]. Il s'exécute sur le serveur: une action que les joueurs doivent voir doit donc leur être envoyée, par exemple: [_this select 0, ["Arsenal", { ["Open", true] spawn BIS_fnc_arsenal }]] remoteExec ["addAction", 0, _this select 0]. Le sac à dos habituel est un objet simple sans inventaire ni actions propres; réglez Objet du point de ralliement d'escouade sur un objet capable d'en porter. Vide (par défaut) n'exécute rien.</French>
+    <Portuguese>Código executado no servidor em cada objeto que o ponto de reunião de um líder de esquadrão cria, quando é colocado e quando volta após o Tempo de reparo após invasão, como os campos init dos pontos de reunião do Eden e do Zeus. _this é [object, group]. Ele roda no servidor, então uma ação que os jogadores devam ver é enviada a eles, por exemplo: [_this select 0, ["Arsenal", { ["Open", true] spawn BIS_fnc_arsenal }]] remoteExec ["addAction", 0, _this select 0]. A mochila normal é um objeto simples sem inventário nem ações próprias; defina em Objeto do ponto do esquadrão um objeto que possa carregá-los. Vazio (padrão) não executa nada.</Portuguese>
+    <Russian>Код, выполняемый на сервере для каждого объекта, который создаёт точка сбора командира отделения, при установке и при возвращении после «Времени восстановления после захвата», как поля init у точек сбора из Eden и Zeus. _this - это [объект, группа]. Код выполняется на сервере, поэтому действие, которое должны видеть игроки, нужно отправить им, например: [_this select 0, ["Arsenal", { ["Open", true] spawn BIS_fnc_arsenal }]] remoteExec ["addAction", 0, _this select 0]. Обычный рюкзак - это простой объект без собственного инвентаря и действий; чтобы они были, задайте в «Объект точки сбора отделения» объект, который их поддерживает. Пусто (по умолчанию) - ничего не выполняется.</Russian>
 </Key>
 <Key ID="STR_ALIVE_RECRUIT_UI_INVENTORY">
     <English>Open this soldier's inventory</English>
@@ -1051,10 +1920,11 @@
     <Portuguese>Rearmar e reequipar a sua IA</Portuguese>
     <Russian>Пополнение и переоснащение ваших ИИ</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RECRUIT_HINT_INV_DESC">
     <English>With a Recruitment module in the mission, you can open the whole inventory of an AI soldier in your group, not only the backpack.%1%1%2Stand within 3 m of the soldier, look at them and use %3Open this soldier's inventory%4%1%2Their uniform, vest and backpack are shown, with what lies on the ground beside them%1%2To hand them something, put it on the ground first, then take it from their inventory%1%1This works while you lead the group.</English>
     <Chinesesimp>任务中有招募模块时，你可以打开你小组中AI士兵的全部物品栏，而不仅仅是背包。%1%1%2站在士兵3米以内，看着他们并使用%3打开该士兵的物品栏%4%1%2会显示他们的制服、背心和背包，以及他们身旁地上的物品%1%2要交给他们某样东西，先把它放在地上，再从他们的物品栏中拿取%1%1此功能在你担任小组队长时可用。</Chinesesimp>
-    <Chinese>任務中有招募模組時，你可以打開你小組中AI士兵的全部物品欄，而不僅僅是背包。%1%1%2站在士兵3公尺以內，看著他們並使用%3打開該士兵的物品欄%4%1%2會顯示他們的制服、背心和背包，以及他們身旁地上的物品%1%2要交給他們某樣東西，先把它放在地上，再從他們的物品欄中拿取%1%1此功能在你擔任小組隊長時可用。</Chinese>
+    <Chinese>任務中有招募模組時，你可以打開你小組中AI士兵的全部物品欄，而不僅僅是背包。%1%1%2站在士兵3公尺以內，看著他們並使用%3打開該士兵的物品欄%4%1%2會顯示他們的制服、背心和背包，以及他們身旁地上的物品%1%2要交給他們某樣東西，先把它放在地上，再從他們的物品欄中拿取%1%1此功能在你擔任小隊長時可用。</Chinese>
     <Spanish>Con un módulo de Reclutamiento en la misión, puedes abrir todo el inventario de un soldado IA de tu grupo, no solo la mochila.%1%1%2Ponte a menos de 3 m del soldado, míralo y usa %3Abrir el inventario de este soldado%4%1%2Se muestran su uniforme, chaleco y mochila, junto con lo que hay en el suelo a su lado%1%2Para darle algo, déjalo primero en el suelo y luego cógelo desde su inventario%1%1Funciona mientras lideras el grupo.</Spanish>
     <French>Avec un module de Recrutement dans la mission, vous pouvez ouvrir tout l'inventaire d'un soldat IA de votre groupe, pas seulement le sac à dos.%1%1%2Placez-vous à moins de 3 m du soldat, regardez-le et utilisez %3Ouvrir l'inventaire de ce soldat%4%1%2Son uniforme, son gilet et son sac à dos s'affichent, avec ce qui se trouve au sol à côté de lui%1%2Pour lui donner quelque chose, posez-le d'abord au sol, puis prenez-le depuis son inventaire%1%1Cela fonctionne tant que vous dirigez le groupe.</French>
     <Portuguese>Com um módulo de Recrutamento na missão, pode abrir todo o inventário de um soldado IA do seu grupo, não só a mochila.%1%1%2Fique a menos de 3 m do soldado, olhe para ele e use %3Abrir o inventário deste soldado%4%1%2São mostrados o uniforme, o colete e a mochila, com o que está no chão ao lado dele%1%2Para lhe dar algo, ponha-o primeiro no chão e depois tire-o a partir do inventário dele%1%1Funciona enquanto lidera o grupo.</Portuguese>
@@ -1087,13 +1957,14 @@
     <Portuguese>Levar o seu grupo para onde é preciso</Portuguese>
     <Russian>Доставить отряд туда, где он нужен</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_HINT_DESC">
     <English>Rally points are places the mission lets you travel between, such as a flagpole or a tent, your side's HQs and its Player FOBs.%1%1%2Stand at one and use %3Rally Points%4. A window lists the others you can reach, with their grid%1%2Pick one and use %3Travel%4. A group leader brings the AI of their group that are on foot nearby%1%2Enemies near you or near the one you picked can stop the trip, and there may be a wait before the next one%1%1When the mission turns on Leader Rally Points, a squad leader can use %3Deploy rally point%4 to put down the squad's own point where they stand. Putting down a new one picks up the old, and %3Pick up rally point%4 takes it back.</English>
     <Chinesesimp>集结点是任务允许你在其间移动的地点，例如旗杆或帐篷、你方的指挥部及其玩家前沿基地。%1%1%2站在集结点旁使用%3Rally Points%4。窗口会列出你能到达的其他集结点及其坐标%1%2选择一个并使用%3Travel%4。小组长会带上附近步行的本组 AI%1%2你身边或所选集结点附近有敌人时，移动可能被阻止，下次移动前也可能需要等待%1%1任务开启 Leader Rally Points 时，小队长可以使用%3Deploy rally point%4在所站位置放下本小队的集结点。放下新的会收起旧的，%3Pick up rally point%4可将其收回。</Chinesesimp>
-    <Chinese>集結點是任務允許你在其間移動的地點，例如旗桿或帳篷、你方的指揮部及其玩家前進基地。%1%1%2站在集結點旁使用%3Rally Points%4。視窗會列出你能到達的其他集結點及其座標%1%2選擇一個並使用%3Travel%4。小組長會帶上附近步行的本組 AI%1%2你身邊或所選集結點附近有敵人時，移動可能被阻止，下次移動前也可能需要等待%1%1任務開啟 Leader Rally Points 時，小隊長可以使用%3Deploy rally point%4在所站位置放下本小隊的集結點。放下新的會收起舊的，%3Pick up rally point%4可將其收回。</Chinese>
+    <Chinese>集結點是任務允許你在其間移動的地點，例如旗桿或帳篷、你方的指揮部及其玩家前進基地。%1%1%2站在集結點旁使用%3Rally Points%4。視窗會列出你能到達的其他集結點及其座標%1%2選擇一個並使用%3Travel%4。小隊長會帶上附近步行的本組 AI%1%2你身邊或所選集結點附近有敵人時，移動可能被阻止，下次移動前也可能需要等待%1%1任務開啟 Leader Rally Points 時，小隊長可以使用%3Deploy rally point%4在所站位置放下本小隊的集結點。放下新的會收起舊的，%3Pick up rally point%4可將其收回。</Chinese>
     <Spanish>Los puntos de reunión son lugares entre los que la misión te deja viajar, como un mástil o una tienda, los cuarteles generales de tu bando y sus FOB de jugadores.%1%1%2Ponte junto a uno y usa %3Rally Points%4. Una ventana muestra los demás a los que puedes llegar, con su cuadrícula%1%2Elige uno y usa %3Travel%4. Un líder de grupo se lleva a la IA de su grupo que esté a pie cerca%1%2Los enemigos cerca de ti o del punto elegido pueden impedir el viaje, y puede haber una espera antes del siguiente%1%1Cuando la misión activa Leader Rally Points, un líder de escuadra puede usar %3Deploy rally point%4 para poner el punto propio de la escuadra donde está. Poner uno nuevo recoge el anterior, y %3Pick up rally point%4 lo recoge.</Spanish>
     <French>Les points de ralliement sont des lieux entre lesquels la mission vous laisse voyager, comme un mât ou une tente, les QG de votre camp et ses FOB de joueurs.%1%1%2Placez-vous à l'un d'eux et utilisez %3Rally Points%4. Une fenêtre liste les autres que vous pouvez atteindre, avec leur carré%1%2Choisissez-en un et utilisez %3Travel%4. Un chef de groupe emmène l'IA de son groupe qui est à pied à proximité%1%2Des ennemis près de vous ou du point choisi peuvent empêcher le voyage, et il peut y avoir une attente avant le suivant%1%1Quand la mission active Leader Rally Points, un chef d'escouade peut utiliser %3Deploy rally point%4 pour poser le point de son escouade là où il se trouve. En poser un nouveau ramasse l'ancien, et %3Pick up rally point%4 le reprend.</French>
-    <Portuguese>Os pontos de reunião são locais entre os quais a missão o deixa viajar, como um mastro ou uma tenda, os quartéis-generais do seu lado e as suas FOB de jogadores.%1%1%2Fique junto a um e use %3Rally Points%4. Uma janela lista os outros que pode alcançar, com a sua quadrícula%1%2Escolha um e use %3Travel%4. Um líder de grupo leva a IA do seu grupo que esteja a pé por perto%1%2Inimigos perto de si ou do ponto escolhido podem impedir a viagem, e pode haver uma espera antes da seguinte%1%1Quando a missão liga Leader Rally Points, um líder de esquadra pode usar %3Deploy rally point%4 para pôr o ponto da própria esquadra onde está. Pôr um novo recolhe o antigo, e %3Pick up rally point%4 recolhe-o.</Portuguese>
+    <Portuguese>Os pontos de reunião são locais entre os quais a missão deixa você viajar, como um mastro ou uma tenda, os QGs do seu lado e as FOBs de jogadores dele.%1%1%2Fique junto a um e use %3Pontos de reunião%4. Uma janela lista os outros que você pode alcançar, com a grade de cada um%1%2Escolha um e use %3Viajar%4. Um líder de grupo leva a IA do grupo dele que esteja a pé por perto%1%2Inimigos perto de você ou do ponto escolhido podem impedir a viagem, e pode haver uma espera antes da próxima%1%1Quando a missão ativa Pontos de reunião do líder, um líder de esquadrão pode usar %3Montar ponto de reunião%4 para colocar o ponto do próprio esquadrão onde está. Colocar um novo recolhe o antigo, e %3Recolher ponto de reunião%4 o retira.</Portuguese>
     <Russian>Точки сбора — это места, между которыми миссия позволяет перемещаться: например, флагшток или палатка, штабы вашей стороны и её FOB игроков.%1%1%2Встаньте у точки и используйте %3Rally Points%4. В окне перечислены другие точки, куда можно попасть, с их квадратом%1%2Выберите одну и используйте %3Travel%4. Командир группы берёт с собой пеших ИИ своей группы, находящихся рядом%1%2Враги рядом с вами или с выбранной точкой могут помешать перемещению, а перед следующим может быть ожидание%1%1Когда миссия включает Leader Rally Points, командир отделения может использовать %3Deploy rally point%4, чтобы поставить точку своего отделения там, где он стоит. Новая точка снимает старую, а %3Pick up rally point%4 забирает её.</Russian>
 </Key>
 <Key ID="STR_ALIVE_RALLY_HINT_TIP">
@@ -1124,22 +1995,24 @@
     <Portuguese>O ponto de reunião do líder</Portuguese>
     <Russian>Собственная точка сбора командира</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_LEADER_HINT_DESC">
     <English>When the mission turns on Leader Rally Points, a squad leader can use %3Deploy rally point%4 to put down the squad's own point. The mission can also change how these points work:%1%2One per squad: pick the old point up before putting down another%1%2Kept after the squad is killed, instead of going with them%1%2Used as a respawn point for the side while the point is down</English>
     <Chinesesimp>任务开启小队长集结点后，小队长可以使用%3Deploy rally point%4放下小队自己的集结点。任务还可以改变这些集结点的规则：%1%2每个小队一个：放下新集结点前要先收起旧的%1%2小队全灭后集结点仍会保留，不会随之消失%1%2集结点放下期间可作为己方的重生点</Chinesesimp>
     <Chinese>任務開啟小隊長集結點後，小隊長可以使用%3Deploy rally point%4放下小隊自己的集結點。任務還可以改變這些集結點的規則：%1%2每個小隊一個：放下新集結點前要先收起舊的%1%2小隊全滅後集結點仍會保留，不會隨之消失%1%2集結點放下期間可作為己方的重生點</Chinese>
     <Spanish>Cuando la misión activa los puntos de reunión del líder, un líder de escuadra puede usar %3Deploy rally point%4 para poner el punto propio de la escuadra. La misión también puede cambiar cómo funcionan:%1%2Uno por escuadra: recoge el antiguo antes de poner otro%1%2Se mantiene cuando muere la escuadra, en vez de desaparecer con ella%1%2Sirve de punto de reaparición del bando mientras está puesto</Spanish>
-    <French>Quand la mission active les points de ralliement de chef, un chef de groupe peut utiliser %3Deploy rally point%4 pour poser le point du groupe. La mission peut aussi changer leur fonctionnement :%1%2Un par groupe : ramassez l'ancien avant d'en poser un autre%1%2Gardé après la mort du groupe, au lieu de disparaître avec lui%1%2Point de réapparition pour le camp tant qu'il est posé</French>
-    <Portuguese>Quando a missão ativa os pontos de reunião do líder, um líder de grupo pode usar %3Deploy rally point%4 para pôr o ponto do grupo. A missão também pode mudar o funcionamento:%1%2Um por grupo: recolha o antigo antes de pôr outro%1%2Mantém-se depois de o grupo morrer, em vez de desaparecer com ele%1%2Serve de ponto de renascimento do lado enquanto estiver colocado</Portuguese>
+    <French>Quand la mission active les points de ralliement de chef, un chef de groupe peut utiliser %3Deploy rally point%4 pour poser le point du groupe. La mission peut aussi changer leur fonctionnement:%1%2Un par groupe: ramassez l'ancien avant d'en poser un autre%1%2Gardé après la mort du groupe, au lieu de disparaître avec lui%1%2Point de réapparition pour le camp tant qu'il est posé</French>
+    <Portuguese>Quando a missão ativa os pontos de reunião do líder, um líder de grupo pode usar %3Montar ponto de reunião%4 para colocar o ponto do grupo. A missão também pode mudar o funcionamento:%1%2Um por grupo: recolha o antigo antes de colocar outro%1%2Permanece depois que o grupo morre, em vez de desaparecer com ele%1%2Serve de ponto de renascimento do lado enquanto estiver colocado</Portuguese>
     <Russian>Если миссия включает точки сбора командиров, командир отряда может использовать %3Deploy rally point%4, чтобы поставить точку своего отряда. Миссия может также изменить их работу:%1%2Одна на отряд: сначала заберите старую, потом ставьте новую%1%2Остаётся после гибели отряда, а не исчезает вместе с ним%1%2Служит точкой возрождения стороны, пока она стоит</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_LEADER_HINT_TIP">
     <English>Use %3Pick up rally point%4 to take your point back.</English>
     <Chinesesimp>使用%3Pick up rally point%4可收回你的集结点。</Chinesesimp>
     <Chinese>使用%3Pick up rally point%4可收回你的集結點。</Chinese>
     <Spanish>Usa %3Pick up rally point%4 para recuperar tu punto.</Spanish>
     <French>Utilisez %3Pick up rally point%4 pour reprendre votre point.</French>
-    <Portuguese>Use %3Pick up rally point%4 para retirar o seu ponto.</Portuguese>
+    <Portuguese>Use %3Recolher ponto de reunião%4 para retirar o seu ponto.</Portuguese>
     <Russian>Используйте %3Pick up rally point%4, чтобы забрать свою точку.</Russian>
 </Key>
 </Container></Package></Project>

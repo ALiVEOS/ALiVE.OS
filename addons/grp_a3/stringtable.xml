@@ -2,373 +2,738 @@
 <Project name="Arma3">
 <Package name="ALiVE">
 <Container name="STR_DN">
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="str_a3_cfggroups_east_opf_f_infantry_oia_infwepteam0">
     <English>Weapons Team</English>
     <Chinesesimp>武器小组</Chinesesimp>
     <Spanish>Equipo de armas</Spanish>
+    <Chinese>武器小組</Chinese>
+    <French>Équipe d'armes d'appui</French>
+    <Portuguese>Equipe de armas</Portuguese>
+    <Russian>Группа вооружения</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="str_a3_cfggroups_east_opf_f_infantry_oia_infsupteam0">
     <English>Support Team</English>
     <Chinesesimp>支援小组</Chinesesimp>
     <Spanish>Equipo de apoyo</Spanish>
+    <Chinese>支援小組</Chinese>
+    <French>Équipe de soutien</French>
+    <Portuguese>Equipe de apoio</Portuguese>
+    <Russian>Группа поддержки</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="str_a3_cfggroups_east_opf_f_infantry_oia_infhq0">
     <English>Infantry HQ</English>
     <Chinesesimp>步兵师指挥部</Chinesesimp>
     <Spanish>HQ de infantería</Spanish>
+    <Chinese>步兵指揮部</Chinese>
+    <French>QG d'infanterie</French>
+    <Portuguese>QG de infantaria</Portuguese>
+    <Russian>Штаб пехоты</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="str_a3_cfggroups_east_opf_f_infantry_oia_infsniper0">
     <English>Sniper Team</English>
     <Chinesesimp>狙击小组</Chinesesimp>
     <Spanish>Equipo de francotiradores</Spanish>
+    <Chinese>狙擊小組</Chinese>
+    <French>Équipe de tireurs d'élite</French>
+    <Portuguese>Equipe de atiradores de elite</Portuguese>
+    <Russian>Снайперская группа</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_A3_CfgGroups_East_OPF_F_Motorized_MTP_OIA_MotInfSection0">
     <English>Motorized Section</English>
     <Chinesesimp>机动部队</Chinesesimp>
     <Spanish>Sección motorizada</Spanish>
+    <Chinese>摩托化分隊</Chinese>
+    <French>Section motorisée</French>
+    <Portuguese>Seção motorizada</Portuguese>
+    <Russian>Моторизованная секция</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_A3_CfgGroups_East_OPF_F_Motorized_MTP_OIA_MotInf_ATV0">
     <English>Motorized ATV Team</English>
     <Chinesesimp>全地形机动小组</Chinesesimp>
     <Spanish>Equipo motorizado de quads</Spanish>
+    <Chinese>摩托化 ATV 小組</Chinese>
+    <French>Équipe motorisée en quad</French>
+    <Portuguese>Equipe motorizada em ATV</Portuguese>
+    <Russian>Моторизованная группа на квадроциклах</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_A3_CfgGroups_East_OPF_F_Motorized_MTP_OIA_MotInf_HQ0">
     <English>Motorized HQ</English>
     <Chinesesimp>机动指挥部</Chinesesimp>
     <Spanish>HQ motorizado</Spanish>
+    <Chinese>摩托化指揮部</Chinese>
+    <French>QG motorisé</French>
+    <Portuguese>QG motorizado</Portuguese>
+    <Russian>Моторизованный штаб</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_A3_CfgGroups_East_OPF_F_Motorized_MTP_OIA_MotInf_Transport0">
     <English>Motorized Transport</English>
     <Chinesesimp>机动运输</Chinesesimp>
     <Spanish>Transporte motorizado</Spanish>
+    <Chinese>摩托化運輸</Chinese>
+    <French>Transport motorisé</French>
+    <Portuguese>Transporte motorizado</Portuguese>
+    <Russian>Моторизованный транспорт</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_A3_CfgGroups_East_OPF_F_Mechanize_OIA_MechInf_Section10">
     <English>Mechanized 1st Rifle Section</English>
     <Chinesesimp>机械化第一步枪队</Chinesesimp>
     <Spanish>1.ª sección de fusileros mecanizada</Spanish>
+    <Chinese>機械化第 1 步槍分隊</Chinese>
+    <French>1re section de fusiliers mécanisée</French>
+    <Portuguese>1ª Seção de fuzileiros mecanizada</Portuguese>
+    <Russian>1-я мех. стрелковая секция</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_A3_CfgGroups_East_OPF_F_Mechanize_OIA_MechInf_Section20">
     <English>Mechanized 2nd Rifle Section</English>
     <Chinesesimp>机械化第二步枪队</Chinesesimp>
     <Spanish>2.ª sección de fusileros mecanizada</Spanish>
+    <Chinese>機械化第 2 步槍分隊</Chinese>
+    <French>2e section de fusiliers mécanisée</French>
+    <Portuguese>2ª Seção de fuzileiros mecanizada</Portuguese>
+    <Russian>2-я мех. стрелковая секция</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_A3_CfgGroups_East_OPF_F_Mechanize_OIA_MechInf_Section30">
     <English>Mechanized 3rd Rifle Section</English>
     <Chinesesimp>机械化第三步枪队</Chinesesimp>
     <Spanish>3.ª sección de fusileros mecanizada</Spanish>
+    <Chinese>機械化第 3 步槍分隊</Chinese>
+    <French>3e section de fusiliers mécanisée</French>
+    <Portuguese>3ª Seção de fuzileiros mecanizada</Portuguese>
+    <Russian>3-я мех. стрелковая секция</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_A3_CfgGroups_East_OPF_F_Mechanize_OIA_MechInf_CoyHQ0">
     <English>Mechanized Company HQ</English>
     <Chinesesimp>机械化指挥连队</Chinesesimp>
     <Spanish>HQ de compañía mecanizada</Spanish>
+    <Chinese>機械化連指揮部</Chinese>
+    <French>QG de compagnie mécanisée</French>
+    <Portuguese>QG de companhia mecanizada</Portuguese>
+    <Russian>Штаб мех. роты</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_A3_CfgGroups_East_OPF_F_Mechanize_OIA_MechInf_SectionAT0">
     <English>Mechanized Anti-Tank Section</English>
     <Chinesesimp>机械化反坦克部队</Chinesesimp>
     <Spanish>Sección antitanque mecanizada</Spanish>
+    <Chinese>機械化反戰車分隊</Chinese>
+    <French>Section antichar mécanisée</French>
+    <Portuguese>Seção anticarro mecanizada</Portuguese>
+    <Russian>Мех. противотанковая секция</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_A3_CfgGroups_East_OPF_F_Mechanize_OIA_MechInf_SectionMG0">
     <English>Mechanized Weapons Section</English>
     <Chinesesimp>机械化步兵部队</Chinesesimp>
     <Spanish>Sección de armas mecanizada</Spanish>
+    <Chinese>機械化武器分隊</Chinese>
+    <French>Section d'armes mécanisée</French>
+    <Portuguese>Seção de armas mecanizada</Portuguese>
+    <Russian>Мех. секция вооружения</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_A3_CfgGroups_East_OPF_F_Air_OIA_PO30_Squadron0">
     <English>PO-30 Squadron</English>
     <Chinesesimp>PO-30中队</Chinesesimp>
     <Spanish>Escuadrón PO-30</Spanish>
+    <Chinese>PO-30 中隊</Chinese>
+    <French>Escadron PO-30</French>
+    <Portuguese>Esquadrão PO-30</Portuguese>
+    <Russian>Эскадрилья PO-30</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_A3_CfgGroups_East_OPF_F_Air_OIA_PO30_Transport0">
     <English>PO-30 Transport</English>
     <Chinesesimp>PO-30运输队</Chinesesimp>
     <Spanish>Transporte PO-30</Spanish>
+    <Chinese>PO-30 運輸</Chinese>
+    <French>Transport PO-30</French>
+    <Portuguese>Transporte PO-30</Portuguese>
+    <Russian>Транспорт PO-30</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_A3_CfgGroups_East_OPF_F_Mech0">
     <English>Mechanized Infantry</English>
     <Chinesesimp>机械化步兵</Chinesesimp>
     <Spanish>Infantería mecanizada</Spanish>
+    <Chinese>機械化步兵</Chinese>
+    <French>Infanterie mécanisée</French>
+    <Portuguese>Infantaria mecanizada</Portuguese>
+    <Russian>Механизированная пехота</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_A3_CfgGroups_East_OPF_F_Air0">
     <English>Air</English>
     <Chinesesimp>空军</Chinesesimp>
     <Spanish>Aéreo</Spanish>
+    <Chinese>空軍</Chinese>
+    <French>Aérien</French>
+    <Portuguese>Aéreo</Portuguese>
+    <Russian>Авиация</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_A3_CfgVehicles_Quadbike_Light_F0">
     <English>Quadbike (Light)</English>
     <Chinesesimp>四轮摩托车(Light)</Chinesesimp>
     <Spanish>Quad (ligero)</Spanish>
+    <Chinese>四輪機車（輕型）</Chinese>
+    <French>Quad (léger)</French>
+    <Portuguese>Quadriciclo (leve)</Portuguese>
+    <Russian>Квадроцикл (лёгкий)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_A3_CfgGroups_East_OPF_G_F_Infantry_ORG_InfSentry0">
     <English>Sentry</English>
     <Chinesesimp>岗哨</Chinesesimp>
     <Spanish>Centinela</Spanish>
+    <Chinese>哨兵</Chinese>
+    <French>Sentinelle</French>
+    <Portuguese>Sentinela</Portuguese>
+    <Russian>Дозор</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_A3_CfgGroups_East_OPF_G_F_Infantry_ORG_InfSquad0">
     <English>Rifle Squad</English>
     <Chinesesimp>步兵班</Chinesesimp>
     <Spanish>Escuadra de fusileros</Spanish>
+    <Chinese>步槍班</Chinese>
+    <French>Groupe de fusiliers</French>
+    <Portuguese>Esquadra de fuzileiros</Portuguese>
+    <Russian>Стрелковое отделение</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_A3_CfgGroups_East_OPF_G_F_Infantry_ORG_InfSquad_Weapons0">
     <English>Weapons Squad</English>
     <Chinesesimp>武器班</Chinesesimp>
     <Spanish>Escuadra de armas</Spanish>
+    <Chinese>武器班</Chinese>
+    <French>Groupe d'armes d'appui</French>
+    <Portuguese>Esquadra de armas</Portuguese>
+    <Russian>Отделение вооружения</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_A3_CfgGroups_East_OPF_G_F_Infantry_ORG_InfTeam0">
     <English>Fire Team</English>
     <Chinesesimp>火力小组</Chinesesimp>
     <Spanish>Equipo de fuego</Spanish>
+    <Chinese>火力小組</Chinese>
+    <French>Équipe de tir</French>
+    <Portuguese>Equipe de fogo</Portuguese>
+    <Russian>Огневая группа</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_A3_CfgGroups_East_OPF_G_F_Infantry_ORG_InfTeam_AA0">
     <English>Air-defense Team</English>
     <Chinesesimp>防空小组</Chinesesimp>
     <Spanish>Equipo de defensa antiaérea</Spanish>
+    <Chinese>防空小組</Chinese>
+    <French>Équipe antiaérienne</French>
+    <Portuguese>Equipe antiaérea</Portuguese>
+    <Russian>Группа ПВО</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_A3_CfgGroups_East_OPF_G_F_Infantry_ORG_InfTeam_AT0">
     <English>Anti-armor Team</English>
     <Chinesesimp>反装甲小组</Chinesesimp>
     <Spanish>Equipo antiblindaje</Spanish>
+    <Chinese>反裝甲小組</Chinese>
+    <French>Équipe antichar</French>
+    <Portuguese>Equipe anticarro</Portuguese>
+    <Russian>Противотанковая группа</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_A3_CfgGroups_East_OPF_G_F_Infantry_ORG_InfWepTeam0">
     <English>Weapons Team</English>
     <Chinesesimp>武器小组</Chinesesimp>
     <Spanish>Equipo de armas</Spanish>
+    <Chinese>武器小組</Chinese>
+    <French>Équipe d'armes d'appui</French>
+    <Portuguese>Equipe de armas</Portuguese>
+    <Russian>Группа вооружения</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_A3_CfgGroups_East_OPF_G_F_Infantry_ORG_InfSupTeam0">
     <English>Support Team</English>
     <Chinesesimp>支援小组</Chinesesimp>
     <Spanish>Equipo de apoyo</Spanish>
+    <Chinese>支援小組</Chinese>
+    <French>Équipe de soutien</French>
+    <Portuguese>Equipe de apoio</Portuguese>
+    <Russian>Группа поддержки</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_A3_CfgGroups_East_OPF_G_F_Infantry_ORG_InfHQ0">
     <English>Infantry HQ</English>
     <Chinesesimp>步兵师指挥部</Chinesesimp>
     <Spanish>HQ de infantería</Spanish>
+    <Chinese>步兵指揮部</Chinese>
+    <French>QG d'infanterie</French>
+    <Portuguese>QG de infantaria</Portuguese>
+    <Russian>Штаб пехоты</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_A3_CfgGroups_East_OPF_G_F_Infantry_ORG_ReconSentry0">
     <English>Recon Sentry</English>
     <Chinesesimp>侦察哨兵</Chinesesimp>
     <Spanish>Centinela de reconocimiento</Spanish>
+    <Chinese>偵察哨兵</Chinese>
+    <French>Sentinelle de reco</French>
+    <Portuguese>Sentinela de reconhecimento</Portuguese>
+    <Russian>Разведдозор</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_A3_CfgGroups_East_OPF_F_Motorized_MTP_ORG_MotInf_Team0">
     <English>Motorized Patrol</English>
     <Chinesesimp>机动巡逻</Chinesesimp>
     <Spanish>Patrulla motorizada</Spanish>
+    <Chinese>摩托化巡邏隊</Chinese>
+    <French>Patrouille motorisée</French>
+    <Portuguese>Patrulha motorizada</Portuguese>
+    <Russian>Моторизованный патруль</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_A3_CfgGroups_East_OPF_F_Motorized_MTP_ORG_Technicals0">
     <English>Technicals</English>
-    <Chinesesimp>非标准战术车辆</Chinesesimp>
+    <Chinesesimp>武装皮卡</Chinesesimp>
     <Spanish>Technicals</Spanish>
+    <Chinese>武裝皮卡</Chinese>
+    <French>Technicals</French>
+    <Portuguese>Technicals</Portuguese>
+    <Russian>Вооружённые пикапы</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_A3_CfgGroups_East_OPF_G_F_Infantry_ORG_Support_CLS0">
     <English>Support Team (CLS)</English>
     <Chinesesimp>支援小组(CLS)</Chinesesimp>
     <Spanish>Equipo de apoyo (CLS)</Spanish>
+    <Chinese>支援小組（CLS）</Chinese>
+    <French>Équipe de soutien (secouriste)</French>
+    <Portuguese>Equipe de apoio (CLS)</Portuguese>
+    <Russian>Группа поддержки (CLS)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_A3_CfgGroups_East_OPF_G_F_Infantry_ORG_Support_ENG0">
     <English>Support Team (Engineer)</English>
     <Chinesesimp>支援小组(工程维护)</Chinesesimp>
     <Spanish>Equipo de apoyo (ingeniero)</Spanish>
+    <Chinese>支援小組（工兵）</Chinese>
+    <French>Équipe de soutien (génie)</French>
+    <Portuguese>Equipe de apoio (engenheiro)</Portuguese>
+    <Russian>Группа поддержки (инженер)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_A3_CfgGroups_East_OPF_G_F_Infantry_ORG_Support_EOD0">
     <English>Support Team (EOD)</English>
     <Chinesesimp>支援小组(爆炸物处理)</Chinesesimp>
     <Spanish>Equipo de apoyo (EOD)</Spanish>
+    <Chinese>支援小組（EOD）</Chinese>
+    <French>Équipe de soutien (EOD)</French>
+    <Portuguese>Equipe de apoio (EOD)</Portuguese>
+    <Russian>Группа поддержки (сапёры)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_A3_CfgGroups_East_OPF_F_Naval">
     <English>Naval</English>
     <Chinesesimp>海军</Chinesesimp>
     <Spanish>Naval</Spanish>
+    <Chinese>海軍</Chinese>
+    <French>Naval</French>
+    <Portuguese>Naval</Portuguese>
+    <Russian>Флот</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_A3_CfgGroups_West_BLU_F_Naval">
     <English>Naval</English>
     <Chinesesimp>海军</Chinesesimp>
     <Spanish>Naval</Spanish>
+    <Chinese>海軍</Chinese>
+    <French>Naval</French>
+    <Portuguese>Naval</Portuguese>
+    <Russian>Флот</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_A3_CfgGroups_East_OPF_F_Naval_OIA_sentryTeam_Boat0">
     <English>Sentry Team (Speed Boat)</English>
     <Chinesesimp>巡逻队(快艇)</Chinesesimp>
     <Spanish>Equipo centinela (lancha rápida)</Spanish>
+    <Chinese>哨兵小組（快艇）</Chinese>
+    <French>Équipe de sentinelles (hors-bord)</French>
+    <Portuguese>Equipe de sentinela (lancha)</Portuguese>
+    <Russian>Дозорная группа (катер)</Russian>
 </Key>
 
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_A3_CfgGroups_Independant_IND_G_F_Infantry_HRG_InfSentry0">
 	<English>Sentry</English>
     <Chinesesimp>岗哨</Chinesesimp>
 	<Spanish>Centinela</Spanish>
+	<Chinese>哨兵</Chinese>
+	<French>Sentinelle</French>
+	<Portuguese>Sentinela</Portuguese>
+	<Russian>Дозор</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_A3_CfgGroups_Independant_IND_G_F_Infantry_HRG_InfSquad0">
 	<English>Rifle Squad</English>
     <Chinesesimp>步兵班</Chinesesimp>
 	<Spanish>Escuadra de fusileros</Spanish>
+	<Chinese>步槍班</Chinese>
+	<French>Groupe de fusiliers</French>
+	<Portuguese>Esquadra de fuzileiros</Portuguese>
+	<Russian>Стрелковое отделение</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_A3_CfgGroups_Independant_IND_G_F_Infantry_HRG_InfSquad_Weapons0">
 	<English>Weapons Squad</English>
     <Chinesesimp>武器班</Chinesesimp>
 	<Spanish>Escuadra de armas</Spanish>
+	<Chinese>武器班</Chinese>
+	<French>Groupe d'armes d'appui</French>
+	<Portuguese>Esquadra de armas</Portuguese>
+	<Russian>Отделение вооружения</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_A3_CfgGroups_Independant_IND_G_F_Infantry_HRG_InfTeam0">
 	<English>Fire Team</English>
     <Chinesesimp>火力小组</Chinesesimp>
 	<Spanish>Equipo de fuego</Spanish>
+	<Chinese>火力小組</Chinese>
+	<French>Équipe de tir</French>
+	<Portuguese>Equipe de fogo</Portuguese>
+	<Russian>Огневая группа</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_A3_CfgGroups_Independant_IND_G_F_Infantry_HRG_InfTeam_AA0">
 	<English>Air-defense Team</English>
     <Chinesesimp>防空小组</Chinesesimp>
 	<Spanish>Equipo de defensa antiaérea</Spanish>
+	<Chinese>防空小組</Chinese>
+	<French>Équipe antiaérienne</French>
+	<Portuguese>Equipe antiaérea</Portuguese>
+	<Russian>Группа ПВО</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_A3_CfgGroups_Independant_IND_G_F_Infantry_HRG_InfTeam_AT0">
 	<English>Anti-armor Team</English>
     <Chinesesimp>反装甲小组</Chinesesimp>
 	<Spanish>Equipo antiblindaje</Spanish>
+	<Chinese>反裝甲小組</Chinese>
+	<French>Équipe antichar</French>
+	<Portuguese>Equipe anticarro</Portuguese>
+	<Russian>Противотанковая группа</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_A3_CfgGroups_Independant_IND_G_F_Infantry_HRG_InfWepTeam0">
 	<English>Weapons Team</English>
     <Chinesesimp>武器小组</Chinesesimp>
 	<Spanish>Equipo de armas</Spanish>
+	<Chinese>武器小組</Chinese>
+	<French>Équipe d'armes d'appui</French>
+	<Portuguese>Equipe de armas</Portuguese>
+	<Russian>Группа вооружения</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_A3_CfgGroups_Independant_IND_G_F_Infantry_HRG_InfSupTeam0">
 	<English>Support Team</English>
     <Chinesesimp>支援小组</Chinesesimp>
 	<Spanish>Equipo de apoyo</Spanish>
+	<Chinese>支援小組</Chinese>
+	<French>Équipe de soutien</French>
+	<Portuguese>Equipe de apoio</Portuguese>
+	<Russian>Группа поддержки</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_A3_CfgGroups_Independant_IND_G_F_Infantry_HRG_InfHQ0">
 	<English>Infantry HQ</English>
     <Chinesesimp>步兵师指挥部</Chinesesimp>
 	<Spanish>HQ de infantería</Spanish>
+	<Chinese>步兵指揮部</Chinese>
+	<French>QG d'infanterie</French>
+	<Portuguese>QG de infantaria</Portuguese>
+	<Russian>Штаб пехоты</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_A3_CfgGroups_Independant_IND_G_F_Infantry_HRG_ReconSentry0">
 	<English>Recon Sentry</English>
     <Chinesesimp>侦察哨兵</Chinesesimp>
 	<Spanish>Centinela de reconocimiento</Spanish>
+	<Chinese>偵察哨兵</Chinese>
+	<French>Sentinelle de reco</French>
+	<Portuguese>Sentinela de reconhecimento</Portuguese>
+	<Russian>Разведдозор</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_A3_CfgGroups_Independant_IND_G_F_Infantry_HRG_Support_CLS0">
 	<English>Support Team (CLS)</English>
     <Chinesesimp>支援小组(外包?)</Chinesesimp>
 	<Spanish>Equipo de apoyo (CLS)</Spanish>
+	<Chinese>支援小組（CLS）</Chinese>
+	<French>Équipe de soutien (secouriste)</French>
+	<Portuguese>Equipe de apoio (CLS)</Portuguese>
+	<Russian>Группа поддержки (CLS)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_A3_CfgGroups_Independant_IND_G_F_Infantry_HRG_Support_ENG0">
 	<English>Support Team (Engineer)</English>
     <Chinesesimp>支援小组(工程维护)</Chinesesimp>
 	<Spanish>Equipo de apoyo (ingeniero)</Spanish>
+	<Chinese>支援小組（工兵）</Chinese>
+	<French>Équipe de soutien (génie)</French>
+	<Portuguese>Equipe de apoio (engenheiro)</Portuguese>
+	<Russian>Группа поддержки (инженер)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_A3_CfgGroups_Independant_IND_G_F_Infantry_HRG_Support_EOD0">
 	<English>Support Team (EOD)</English>
     <Chinesesimp>支援小组(爆炸物处理)</Chinesesimp>
 	<Spanish>Equipo de apoyo (EOD)</Spanish>
+	<Chinese>支援小組（EOD）</Chinese>
+	<French>Équipe de soutien (EOD)</French>
+	<Portuguese>Equipe de apoio (EOD)</Portuguese>
+	<Russian>Группа поддержки (сапёры)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_A3_CfgGroups_Independant_IND_G_F_Motorized_MTP_HRG_MotInf_Team0">
     <English>Motorized Patrol</English>
     <Chinesesimp>机动巡逻</Chinesesimp>
     <Spanish>Patrulla motorizada</Spanish>
+    <Chinese>摩托化巡邏隊</Chinese>
+    <French>Patrouille motorisée</French>
+    <Portuguese>Patrulha motorizada</Portuguese>
+    <Russian>Моторизованный патруль</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_A3_CfgGroups_Independant_IND_G_F_Motorized_MTP_HRG_Technicals0">
     <English>Technicals</English>
-    <Chinesesimp>主要参数</Chinesesimp>
+    <Chinesesimp>武装皮卡</Chinesesimp>
     <Spanish>Technicals</Spanish>
+    <Chinese>武裝皮卡</Chinese>
+    <French>Technicals</French>
+    <Portuguese>Technicals</Portuguese>
+    <Russian>Вооружённые пикапы</Russian>
 </Key>
 
 // APEX
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="str_a3_cfggroups_east_OPF_T_F_infantry_O_T_infwepteam0">
     <English>Weapons Team</English>
     <Chinesesimp>武器小组</Chinesesimp>
     <Spanish>Equipo de armas</Spanish>
+    <Chinese>武器小組</Chinese>
+    <French>Équipe d'armes d'appui</French>
+    <Portuguese>Equipe de armas</Portuguese>
+    <Russian>Группа вооружения</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="str_a3_cfggroups_east_OPF_T_F_infantry_O_T_infsupteam0">
     <English>Support Team</English>
     <Chinesesimp>支援小组</Chinesesimp>
     <Spanish>Equipo de apoyo</Spanish>
+    <Chinese>支援小組</Chinese>
+    <French>Équipe de soutien</French>
+    <Portuguese>Equipe de apoio</Portuguese>
+    <Russian>Группа поддержки</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="str_a3_cfggroups_east_OPF_T_F_infantry_O_T_infhq0">
     <English>Infantry HQ</English>
     <Chinesesimp>步兵师指挥部</Chinesesimp>
     <Spanish>HQ de infantería</Spanish>
+    <Chinese>步兵指揮部</Chinese>
+    <French>QG d'infanterie</French>
+    <Portuguese>QG de infantaria</Portuguese>
+    <Russian>Штаб пехоты</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="str_a3_cfggroups_east_OPF_T_F_infantry_O_T_infsniper0">
     <English>Sniper Team</English>
     <Chinesesimp>狙击小组</Chinesesimp>
     <Spanish>Equipo de francotiradores</Spanish>
+    <Chinese>狙擊小組</Chinese>
+    <French>Équipe de tireurs d'élite</French>
+    <Portuguese>Equipe de atiradores de elite</Portuguese>
+    <Russian>Снайперская группа</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_A3_CfgGroups_East_OPF_T_F_Motorized_MTP_O_T_MotInfSection0">
     <English>Motorized Section</English>
     <Chinesesimp>机动部队</Chinesesimp>
     <Spanish>Sección motorizada</Spanish>
+    <Chinese>摩托化分隊</Chinese>
+    <French>Section motorisée</French>
+    <Portuguese>Seção motorizada</Portuguese>
+    <Russian>Моторизованная секция</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_A3_CfgGroups_East_OPF_T_F_Motorized_MTP_O_T_MotInf_ATV0">
     <English>Motorized ATV Team</English>
     <Chinesesimp>全地形机动小组</Chinesesimp>
     <Spanish>Equipo motorizado de quads</Spanish>
+    <Chinese>摩托化 ATV 小組</Chinese>
+    <French>Équipe motorisée en quad</French>
+    <Portuguese>Equipe motorizada em ATV</Portuguese>
+    <Russian>Моторизованная группа на квадроциклах</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_A3_CfgGroups_East_OPF_T_F_Motorized_MTP_O_T_MotInf_HQ0">
     <English>Motorized HQ</English>
     <Chinesesimp>机动指挥部</Chinesesimp>
     <Spanish>HQ motorizado</Spanish>
+    <Chinese>摩托化指揮部</Chinese>
+    <French>QG motorisé</French>
+    <Portuguese>QG motorizado</Portuguese>
+    <Russian>Моторизованный штаб</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_A3_CfgGroups_East_OPF_T_F_Motorized_MTP_O_T_MotInf_Transport0">
     <English>Motorized Transport</English>
     <Chinesesimp>机动运输</Chinesesimp>
     <Spanish>Transporte motorizado</Spanish>
+    <Chinese>摩托化運輸</Chinese>
+    <French>Transport motorisé</French>
+    <Portuguese>Transporte motorizado</Portuguese>
+    <Russian>Моторизованный транспорт</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_A3_CfgGroups_East_OPF_T_F_Mechanize_O_T_MechInf_Section10">
     <English>Mechanized 1st Rifle Section</English>
     <Chinesesimp>机械化第一步枪队</Chinesesimp>
     <Spanish>1.ª sección de fusileros mecanizada</Spanish>
+    <Chinese>機械化第 1 步槍分隊</Chinese>
+    <French>1re section de fusiliers mécanisée</French>
+    <Portuguese>1ª Seção de fuzileiros mecanizada</Portuguese>
+    <Russian>1-я мех. стрелковая секция</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_A3_CfgGroups_East_OPF_T_F_Mechanize_O_T_MechInf_Section20">
     <English>Mechanized 2nd Rifle Section</English>
     <Chinesesimp>机械化第二步枪队</Chinesesimp>
     <Spanish>2.ª sección de fusileros mecanizada</Spanish>
+    <Chinese>機械化第 2 步槍分隊</Chinese>
+    <French>2e section de fusiliers mécanisée</French>
+    <Portuguese>2ª Seção de fuzileiros mecanizada</Portuguese>
+    <Russian>2-я мех. стрелковая секция</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_A3_CfgGroups_East_OPF_T_F_Mechanize_O_T_MechInf_Section30">
     <English>Mechanized 3rd Rifle Section</English>
     <Chinesesimp>机械化第三步枪队</Chinesesimp>
     <Spanish>3.ª sección de fusileros mecanizada</Spanish>
+    <Chinese>機械化第 3 步槍分隊</Chinese>
+    <French>3e section de fusiliers mécanisée</French>
+    <Portuguese>3ª Seção de fuzileiros mecanizada</Portuguese>
+    <Russian>3-я мех. стрелковая секция</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_A3_CfgGroups_East_OPF_T_F_Mechanize_O_T_MechInf_CoyHQ0">
     <English>Mechanized Company HQ</English>
     <Chinesesimp>机械化指挥连队</Chinesesimp>
     <Spanish>HQ de compañía mecanizada</Spanish>
+    <Chinese>機械化連指揮部</Chinese>
+    <French>QG de compagnie mécanisée</French>
+    <Portuguese>QG de companhia mecanizada</Portuguese>
+    <Russian>Штаб мех. роты</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_A3_CfgGroups_East_OPF_T_F_Mechanize_O_T_MechInf_SectionAT0">
     <English>Mechanized Anti-Tank Section</English>
     <Chinesesimp>机械化反坦克部队</Chinesesimp>
     <Spanish>Sección antitanque mecanizada</Spanish>
+    <Chinese>機械化反戰車分隊</Chinese>
+    <French>Section antichar mécanisée</French>
+    <Portuguese>Seção anticarro mecanizada</Portuguese>
+    <Russian>Мех. противотанковая секция</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_A3_CfgGroups_East_OPF_T_F_Mechanize_O_T_MechInf_SectionMG0">
     <English>Mechanized Weapons Section</English>
     <Chinesesimp>机械化步兵部队</Chinesesimp>
     <Spanish>Sección de armas mecanizada</Spanish>
+    <Chinese>機械化武器分隊</Chinese>
+    <French>Section d'armes mécanisée</French>
+    <Portuguese>Seção de armas mecanizada</Portuguese>
+    <Russian>Мех. секция вооружения</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_A3_CfgGroups_East_OPF_T_F_Air_O_T_PO30_Squadron0">
     <English>PO-30 Squadron</English>
     <Chinesesimp>PO-30中队</Chinesesimp>
     <Spanish>Escuadrón PO-30</Spanish>
+    <Chinese>PO-30 中隊</Chinese>
+    <French>Escadron PO-30</French>
+    <Portuguese>Esquadrão PO-30</Portuguese>
+    <Russian>Эскадрилья PO-30</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_A3_CfgGroups_East_OPF_T_F_Air_O_T_VTOL_Transport0">
     <English>Y-32 (VTOL) Transport</English>
     <Chinesesimp>Y-32 (垂直起降) 运输</Chinesesimp>
     <Spanish>Transporte Y-32 (VTOL)</Spanish>
+    <Chinese>Y-32（VTOL）運輸</Chinese>
+    <French>Transport Y-32 (VTOL)</French>
+    <Portuguese>Transporte Y-32 (VTOL)</Portuguese>
+    <Russian>Транспорт Y-32 (СВВП)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_A3_CfgGroups_East_OPF_T_F_Mech0">
     <English>Mechanized Infantry</English>
-    <Chinesesimp>机械化运输</Chinesesimp>
+    <Chinesesimp>机械化步兵</Chinesesimp>
     <Spanish>Infantería mecanizada</Spanish>
+    <Chinese>機械化步兵</Chinese>
+    <French>Infanterie mécanisée</French>
+    <Portuguese>Infantaria mecanizada</Portuguese>
+    <Russian>Механизированная пехота</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_A3_CfgGroups_East_OPF_T_F_Air0">
     <English>Air</English>
     <Chinesesimp>空军</Chinesesimp>
     <Spanish>Aéreo</Spanish>
+    <Chinese>空軍</Chinese>
+    <French>Aérien</French>
+    <Portuguese>Aéreo</Portuguese>
+    <Russian>Авиация</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_A3_CfgGroups_East_OPF_T_F_Naval">
     <English>Naval (Pacific)</English>
     <Chinesesimp>海军(太平洋)</Chinesesimp>
     <Spanish>Naval (Pacífico)</Spanish>
+    <Chinese>海軍（太平洋）</Chinese>
+    <French>Naval (Pacifique)</French>
+    <Portuguese>Naval (Pacífico)</Portuguese>
+    <Russian>Флот (Тихий океан)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_A3_CfgGroups_West_BLU_T_F_Naval">
     <English>Naval (Pacific)</English>
     <Chinesesimp>海军(太平洋)</Chinesesimp>
     <Spanish>Naval (Pacífico)</Spanish>
+    <Chinese>海軍（太平洋）</Chinese>
+    <French>Naval (Pacifique)</French>
+    <Portuguese>Naval (Pacífico)</Portuguese>
+    <Russian>Флот (Тихий океан)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_A3_CfgGroups_East_OPF_T_F_Naval_O_T_sentryTeam_Boat0">
     <English>Sentry Team (Speed Boat)</English>
     <Chinesesimp>巡逻队(快艇)</Chinesesimp>
     <Spanish>Equipo centinela (lancha rápida)</Spanish>
+    <Chinese>哨兵小組（快艇）</Chinese>
+    <French>Équipe de sentinelles (hors-bord)</French>
+    <Portuguese>Equipe de sentinela (lancha)</Portuguese>
+    <Russian>Дозорная группа (катер)</Russian>
 </Key>
         </Container>
     </Package>

@@ -5,20 +5,21 @@
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_MIL_ARTILLERY">
     <English>Military AI Commander Artillery</English>
-    <Chinese>軍事AI指揮官砲兵</Chinese>
+    <Chinese>軍事 AI 指揮官砲兵</Chinese>
     <Chinesesimp>AI指挥官炮兵</Chinesesimp>
     <Spanish>Comandante de IA militar de artillería</Spanish>
     <French>Commandant IA militaire - Artillerie</French>
-    <Portuguese>Comandante de IA Militar - Artilharia</Portuguese>
+    <Portuguese>Comandante IA militar - Artilharia</Portuguese>
     <Russian>Модуль ИИ-командующего: Артиллерия</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_MIL_ARTILLERY_DESCRIPTION">
     <English>Lets AI commanders run artillery fire missions. Sync the module to an AI Commander (OPCOM) to serve that commander's side with these settings - place one per commander for per-side tuning. Left unsynced, a single module serves every commander. The module controls behaviour but places no guns itself: enable "Place artillery units" on a Military Placement module (or "Artillery Count" on a Custom Objective), or place and profile artillery in the editor. Fire missions are throttled by battery cooldowns, limited ammunition, extra dispersion and targeting rules.</English>
     <Chinese>讓AI指揮官執行砲兵射擊任務。將此模組同步至一名AI指揮官(OPCOM)，即可用這些設定為該指揮官所屬陣營提供服務——每位指揮官可放置一個模組以進行陣營別調校。若未同步，單一模組將服務所有指揮官。本模組僅控制行為，不會自行放置火砲：請在軍事部署模組上啟用「放置砲兵單位」(或在自訂目標上設定「砲兵數量」)，或於編輯器中放置並設定砲兵。射擊任務會受到砲兵連冷卻時間、有限彈藥、額外散佈及瞄準規則的限制。</Chinese>
     <Chinesesimp>使AI指挥官能够执行炮兵火力任务。将本模块与一名AI指挥官(OPCOM)同步,即可用这些设置为该指挥官所属阵营服务——如需按阵营分别调校,请每名指挥官放置一个模块。若不同步,则单个模块将服务于所有指挥官。本模块只负责控制炮兵行为,不会自行部署火炮:请在军事部署模块上启用“部署炮兵单位”(或在自定义目标上设置“炮兵数量”),或在编辑器中手动放置并配置炮兵。火力任务受炮兵连冷却时间、弹药限量、额外散布及瞄准规则的限制。</Chinesesimp>
     <Spanish>Permite a los comandantes de IA ejecutar misiones de fuego de artillería. Sincronice el módulo con un Comandante de IA (OPCOM) para que estos ajustes sirvan al bando de ese comandante; coloque uno por comandante para un ajuste por bando. Sin sincronizar, un único módulo sirve a todos los comandantes. El módulo controla el comportamiento pero no coloca piezas por sí mismo: active "Colocar unidades de artillería" en un módulo de Colocación Militar (o "Número de piezas de artillería" en un Objetivo Personalizado), o coloque y configure la artillería en el editor. Las misiones de fuego están limitadas por los tiempos de reutilización de las baterías, la munición limitada, la dispersión adicional y las reglas de designación de blancos.</Spanish>
     <French>Permet aux commandants IA de mener des missions de tir d'artillerie. Synchronisez le module à un commandant IA (OPCOM) pour appliquer ces réglages à ce commandant - placez-en un par commandant pour un réglage propre à chaque camp. Non synchronisé, un seul module dessert tous les commandants. Le module contrôle le comportement mais ne place aucune pièce lui-même: activez « Placer des unités d'artillerie » dans un module de déploiement militaire (ou « Nombre de pièces d'artillerie » dans un objectif personnalisé), ou placez et profilez l'artillerie dans l'éditeur. Les missions de tir sont limitées par les délais de récupération des batteries, les munitions limitées, une dispersion accrue et les règles de ciblage.</French>
-    <Portuguese>Permite que comandantes de IA conduzam missões de tiro de artilharia. Sincronize o módulo a um Comandante de IA (OPCOM) para aplicar estas configurações ao lado desse comandante - coloque um módulo por comandante para ajuste individual por lado. Se deixado sem sincronizar, um único módulo atende a todos os comandantes. O módulo controla o comportamento, mas não posiciona canhões por conta própria: ative "Posicionar unidades de artilharia" em um módulo de Posicionamento Militar (ou "Contagem de Artilharia" em um Objetivo Personalizado), ou posicione e configure a artilharia no editor. As missões de tiro são limitadas por tempo de recarga das baterias, munição limitada, dispersão extra e regras de seleção de alvo.</Portuguese>
+    <Portuguese>Permite que comandantes IA conduzam missões de tiro de artilharia. Sincronize o módulo a um Comandante IA (OPCOM) para aplicar estas configurações ao lado desse comandante - coloque um módulo por comandante para ajuste individual por lado. Se deixado sem sincronizar, um único módulo atende a todos os comandantes. O módulo controla o comportamento, mas não posiciona canhões por conta própria: ative "Posicionar unidades de artilharia" em um módulo de Posicionamento Militar (ou "Contagem de Artilharia" em um Objetivo Personalizado), ou posicione e configure a artilharia no editor. As missões de tiro são limitadas por tempo de recarga das baterias, munição limitada, dispersão extra e regras de seleção de alvo.</Portuguese>
     <Russian>Позволяет ИИ-командующим проводить артиллерийские огневые задачи. Синхронизируйте модуль с ИИ-командующим (OPCOM), чтобы применить эти настройки к его стороне - размещайте по одному модулю на командующего для индивидуальной настройки каждой стороны. Без синхронизации один модуль обслуживает всех командующих. Модуль управляет поведением, но сам орудия не размещает: включите "Разместить артиллерийские подразделения" в модуле военного развёртывания (или "Количество артиллерии" в пользовательской задаче), либо разместите и настройте артиллерию вручную в редакторе. Огневые задачи ограничиваются временем перезарядки батарей, запасом боеприпасов, дополнительным рассеиванием и правилами выбора целей.</Russian>
 </Key>
 <Key ID="STR_ALIVE_MIL_ARTILLERY_DEBUG">
@@ -48,14 +49,15 @@
     <Portuguese>Intensidade da missão de tiro:</Portuguese>
     <Russian>Интенсивность огневых задач:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_MIL_ARTILLERY_INTENSITY_COMMENT">
     <English>One setting that scales everything: how often each battery may fire, shell spread, rounds per mission, how many known enemies must be near a target before a strike is called, and battery ammunition stocks. Low keeps artillery an occasional threat and waits for 3 enemies near a target, Medium for 2; High makes it a constant presence and fires on 1; Extreme saturates the battlefield, fires on 1 too, and lets more guns fire at once as more batteries are in play.</English>
-    <Chinese>一個可調整所有參數的設定：每個砲兵連可開火的頻率、彈著散佈範圍、每次任務發射的砲彈數量、下令攻擊前所需的敵軍接觸數量，以及砲兵連的彈藥存量。低會讓砲兵成為偶發威脅；高則讓砲兵持續構成威脅。</Chinese>
-    <Chinesesimp>一个统一调节所有参数的设置:每个炮兵连的开火频率、炮弹散布范围、每次任务发射的弹数、发起打击所需的敌方接触目标数量,以及炮兵连的弹药储量。低强度使炮兵仅偶尔构成威胁;高强度则使其持续存在。</Chinesesimp>
-    <Spanish>Un único ajuste que escala todo lo demás: la frecuencia con la que puede disparar cada batería, la dispersión de los proyectiles, el número de disparos por misión, cuántos contactos enemigos se necesitan antes de ordenar un ataque, y las reservas de munición de las baterías. Baja mantiene la artillería como una amenaza ocasional; Alta la convierte en una presencia constante.</Spanish>
-    <French>Un seul réglage qui module tout: la fréquence de tir autorisée par batterie, la dispersion des obus, le nombre de coups par mission, le nombre de contacts ennemis requis avant qu'une frappe soit déclenchée, et les stocks de munitions des batteries. Faible maintient l'artillerie comme une menace occasionnelle; Élevée en fait une présence constante.</French>
-    <Portuguese>Uma única configuração que ajusta tudo: com que frequência cada bateria pode atirar, a dispersão dos projéteis, o número de disparos por missão, quantos contatos inimigos são necessários para acionar um ataque e o estoque de munição das baterias. Baixa mantém a artilharia como uma ameaça ocasional; Alta a torna uma presença constante.</Portuguese>
-    <Russian>Единая настройка, масштабирующая всё сразу: частоту огня каждой батареи, рассеивание снарядов, количество выстрелов на задачу, необходимое число обнаруженных целей для вызова удара и запасы боеприпасов батарей. Низкая делает артиллерию эпизодической угрозой; Высокая - постоянным фактором боя.</Russian>
+    <Chinese>一項縮放所有項目的設定：各砲兵連射擊頻率、彈著散布、每次任務的發數、目標附近需有多少已知敵人才呼叫砲擊，以及砲兵連彈藥庫存。低讓砲兵維持偶爾的威脅，目標附近需有 3 名敵人，中需 2 名；高讓砲兵持續存在，1 名即開火；極高讓戰場飽受轟炸，同樣 1 名即開火，且參戰的砲兵連越多，可同時射擊的火砲越多。</Chinese>
+    <Chinesesimp>一项整体缩放的设置：每个炮兵连开火频率、炮弹散布、每次任务的弹数、呼叫打击前目标附近须有多少已知敌人，以及炮兵连弹药储备。低让炮兵只是偶尔的威胁，须目标附近有 3 名敌人，中须 2 名；高使其持续存在，有 1 名即开火；极高让炮火遍布战场，同样 1 名即开火，并且随着投入的炮兵连增多，让更多火炮同时开火。</Chinesesimp>
+    <Spanish>Un único ajuste que lo escala todo: con qué frecuencia puede disparar cada batería, la dispersión de los proyectiles, los proyectiles por misión, cuántos enemigos conocidos debe haber cerca de un objetivo para pedir un ataque y la munición de las baterías. Baja hace de la artillería una amenaza ocasional y espera a que haya 3 enemigos cerca del objetivo, Media a que haya 2; Alta la convierte en una presencia constante y dispara con 1; Extrema satura el campo de batalla, también dispara con 1 y permite que disparen más piezas a la vez cuantas más baterías haya en juego.</Spanish>
+    <French>Un seul réglage qui ajuste tout: la fréquence de tir de chaque batterie, la dispersion des obus, le nombre de coups par mission, le nombre d'ennemis connus qu'il faut près d'une cible pour déclencher une frappe et les stocks de munitions des batteries. Faible fait de l'artillerie une menace occasionnelle et attend 3 ennemis près d'une cible, Moyenne 2; Élevée en fait une présence constante et tire dès 1; Extrême sature le champ de bataille, tire aussi dès 1 et laisse plus de pièces tirer en même temps à mesure que plus de batteries sont engagées.</French>
+    <Portuguese>Uma configuração que ajusta tudo: com que frequência cada bateria pode atirar, a dispersão dos projéteis, os disparos por missão, quantos inimigos conhecidos precisam estar perto de um alvo antes de um ataque ser pedido e os estoques de munição das baterias. Baixa mantém a artilharia como ameaça ocasional e espera 3 inimigos perto do alvo, Média espera 2; Alta a torna uma presença constante e atira com 1; Extrema satura o campo de batalha, também atira com 1 e permite que mais peças atirem ao mesmo tempo, já que há mais baterias em jogo.</Portuguese>
+    <Russian>Одна настройка, масштабирующая всё: как часто стреляет каждая батарея, разброс снарядов, число выстрелов за задачу, сколько известных противников должно быть у цели, чтобы вызвать удар, и запас боеприпасов батарей. «Низкий» оставляет артиллерию редкой угрозой и ждёт 3 противников у цели, «Средний» 2; «Высокий» делает её постоянной и открывает огонь по 1; «Экстремальный» засыпает поле боя снарядами, тоже стреляет по 1 и позволяет большему числу орудий стрелять одновременно, когда в деле больше батарей.</Russian>
 </Key>
 <Key ID="STR_ALIVE_MIL_ARTILLERY_INTENSITY_LOW">
     <English>Low</English>
@@ -166,11 +168,12 @@
     <Portuguese>Quão dispersos os projéteis caem em torno do ponto de mira. Baixa é uma dispersão ampla de 100m, Alta é uma dispersão fechada de 50m. Substitui a predefinição de intensidade apenas para este parâmetro.</Portuguese>
     <Russian>Насколько широко снаряды рассеиваются вокруг точки прицеливания. Низкая даёт широкое рассеивание 100 м, Высокая - плотное 50 м. Переопределяет только этот параметр пресета интенсивности.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_MIL_ARTILLERY_ROUNDS">
     <English>Rounds per fire mission:</English>
     <Chinese>每次射擊任務發射數:</Chinese>
     <Chinesesimp>每次任务发射弹数:</Chinesesimp>
-    <Spanish>Disparos por misión de fuego:</Spanish>
+    <Spanish>Proyectiles por misión de fuego:</Spanish>
     <French>Coups par mission de tir:</French>
     <Portuguese>Disparos por missão de tiro:</Portuguese>
     <Russian>Выстрелов на огневую задачу:</Russian>
@@ -240,6 +243,7 @@
     <Portuguese>Alta (300 s)</Portuguese>
     <Russian>Высокая (300 s)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_MIL_ARTILLERY_SPREAD_LOW">
     <English>Low (100 m)</English>
     <Chinese>低 (100 m)</Chinese>
@@ -247,8 +251,9 @@
     <Spanish>Baja (100 m)</Spanish>
     <French>Faible (100 m)</French>
     <Portuguese>Baixa (100 m)</Portuguese>
-    <Russian>Низкая (100 m)</Russian>
+    <Russian>Низкая (100 м)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_MIL_ARTILLERY_SPREAD_MED">
     <English>Medium (75 m)</English>
     <Chinese>中 (75 m)</Chinese>
@@ -256,8 +261,9 @@
     <Spanish>Media (75 m)</Spanish>
     <French>Moyenne (75 m)</French>
     <Portuguese>Média (75 m)</Portuguese>
-    <Russian>Средняя (75 m)</Russian>
+    <Russian>Средняя (75 м)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_MIL_ARTILLERY_SPREAD_HIGH">
     <English>High (50 m)</English>
     <Chinese>高 (50 m)</Chinese>
@@ -265,7 +271,7 @@
     <Spanish>Alta (50 m)</Spanish>
     <French>Élevée (50 m)</French>
     <Portuguese>Alta (50 m)</Portuguese>
-    <Russian>Высокая (50 m)</Russian>
+    <Russian>Высокая (50 м)</Russian>
 </Key>
 <Key ID="STR_ALIVE_MIL_ARTILLERY_ROUNDS_LOW">
     <English>Low (4)</English>
@@ -366,17 +372,45 @@
     <Portuguese>Alta (18%)</Portuguese>
     <Russian>Высокая (18%)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_MIL_ARTILLERY_NIGHTILLUM">
     <English>Night illumination:</English>
+    <Chinesesimp>夜间照明:</Chinesesimp>
+    <Chinese>夜間照明：</Chinese>
+    <Spanish>Iluminación nocturna:</Spanish>
+    <French>Éclairage nocturne:</French>
+    <Portuguese>Iluminação noturna:</Portuguese>
+    <Russian>Ночное освещение:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_MIL_ARTILLERY_NIGHTILLUM_COMMENT">
     <English>When it's dark, the guns put a flare over a fight their own side's men are in, where a player can see it. One flare from one gun at a time, only while a fire mission slot is free, never twice within 600 m in 150 seconds, and 12 an hour at most. Each flare takes the battery out of action for a minute or two. Only guns that carry flares fire them. Default No.</English>
+    <Chinesesimp>天黑时，火炮会在己方人员参与、且玩家能看到的交战上空打出照明弹。每次由一门炮打出一发，仅在有空闲射击任务槽时进行，150 秒内 600 米范围内不会重复，每小时最多 12 发。每发照明弹会让该炮兵连停止行动一两分钟。只有携带照明弹的火炮才会发射。默认“否”。</Chinesesimp>
+    <Chinese>天黑時，火砲會在己方人員正在交戰、且玩家看得到的地點上方施放照明彈。一次一門火砲一發，僅在有空閒的射擊任務名額時，150 秒內不在 600 公尺內重複，每小時最多 12 發。每發照明彈會讓砲兵連停擺一兩分鐘。只有攜帶照明彈的火砲會發射。預設否。</Chinese>
+    <Spanish>Cuando está oscuro, las piezas lanzan una bengala sobre un combate en el que participen hombres de su bando, donde un jugador pueda verla. Una bengala de una pieza cada vez, solo mientras haya libre un hueco de misión de fuego, nunca dos veces a menos de 600 m en 150 segundos y como máximo 12 por hora. Cada bengala deja la batería fuera de acción uno o dos minutos. Solo las disparan las piezas que llevan bengalas. Por defecto, No.</Spanish>
+    <French>La nuit, les pièces tirent une fusée éclairante au-dessus d'un combat impliquant des hommes de leur camp, là où un joueur peut la voir. Une fusée d'une seule pièce à la fois, seulement quand un créneau de mission de tir est libre, jamais deux fois à moins de 600 m en 150 secondes, et 12 par heure au maximum. Chaque fusée met la batterie hors action pendant une minute ou deux. Seules les pièces dotées de fusées les tirent. Par défaut: Non.</French>
+    <Portuguese>Quando está escuro, as peças lançam um foguete iluminativo sobre um combate com homens do próprio lado, onde um jogador possa vê-lo. Um foguete de uma peça por vez, só enquanto há vaga livre para missão de tiro, nunca duas vezes num raio de 600 m em 150 segundos, e no máximo 12 por hora. Cada foguete tira a bateria de ação por um ou dois minutos. Só peças que carregam iluminativos os disparam. Padrão Não.</Portuguese>
+    <Russian>В темноте орудия вешают осветительный снаряд над боем, в котором участвуют бойцы их стороны, там, где игрок может его увидеть. По одному снаряду от одного орудия за раз, только пока есть свободный слот огневой задачи, не чаще раза за 150 секунд в пределах 600 м и не больше 12 в час. Каждый такой выстрел выводит батарею из действия на минуту-две. Стреляют только орудия, у которых есть осветительные снаряды. По умолчанию: нет.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_MIL_ARTILLERY_MISSILELAUNCHERS">
     <English>Missile launchers:</English>
+    <Chinesesimp>导弹发射器:</Chinesesimp>
+    <Chinese>飛彈發射器：</Chinese>
+    <Spanish>Lanzamisiles:</Spanish>
+    <French>Lance-missiles:</French>
+    <Portuguese>Lançadores de mísseis:</Portuguese>
+    <Russian>Ракетные установки:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_MIL_ARTILLERY_MISSILELAUNCHERS_COMMENT">
     <English>Lets the commander use missile launchers that have no artillery computer, such as the MK41 VLS. Each round is one guided missile aimed by a laser put on the target. Players cannot take the launcher over from a UAV terminal. Default No.</English>
+    <Chinesesimp>让指挥官使用没有火炮计算机的导弹发射器，例如 MK41 VLS。每一发是一枚制导导弹，由照射在目标上的激光引导。玩家无法从 UAV 终端接管该发射器。默认“否”。</Chinesesimp>
+    <Chinese>讓指揮官使用沒有火砲電腦的飛彈發射器，例如 MK41 VLS。每一發是一枚由照射目標的雷射導引的飛彈。玩家無法從 UAV 終端接管該發射器。預設否。</Chinese>
+    <Spanish>Permite al comandante usar lanzadores de misiles sin ordenador de artillería, como el MK41 VLS. Cada disparo es un misil guiado dirigido por un láser puesto sobre el objetivo. Los jugadores no pueden tomar el control del lanzador desde un terminal UAV. Por defecto, No.</Spanish>
+    <French>Permet au commandant d'utiliser des lance-missiles sans calculateur d'artillerie, comme le MK41 VLS. Chaque coup est un missile guidé visant un laser placé sur la cible. Les joueurs ne peuvent pas prendre le contrôle du lanceur depuis un terminal UAV. Par défaut: Non.</French>
+    <Portuguese>Permite que o comandante use lançadores de mísseis sem computador de artilharia, como o MK41 VLS. Cada disparo é um míssil guiado, apontado por um laser colocado no alvo. Os jogadores não podem assumir o lançador por um terminal de UAV. Padrão Não.</Portuguese>
+    <Russian>Позволяет командиру использовать пусковые установки без артиллерийского вычислителя, например MK41 VLS. Каждый выстрел это одна управляемая ракета, наводимая лазером на цель. Игроки не могут перехватить управление пусковой с терминала БПЛА. По умолчанию: нет.</Russian>
 </Key>
 <Key ID="STR_ALIVE_MIL_ARTILLERY_DANGERCLOSE">
     <English>Ignore nearby friendlies:</English>
@@ -405,6 +439,7 @@
     <Portuguese>Quantos contatos inimigos os comandantes atacam por varredura. Normal mantém o comportamento atual: apenas o contato principal, cerca de um pedido a cada 90 s. High distribui fogo por até 3 contatos conhecidos por varredura com 45 s de recarga; Surge até 6 contatos com 20 s - barragens simultâneas mais densas. Requer baterias de artilharia de IA e um OPCOM.</Portuguese>
     <Russian>Сколько целей противника командиры берут под огонь за одно сканирование. Normal сохраняет текущее поведение - только ведущая цель, примерно один запрос каждые 90 с. High распределяет огонь по 3 известным целям за сканирование с откатом 45 с; Surge до 6 целей с откатом 20 с - более плотные одновременные заградительные огни. Требуются ИИ-батареи и OPCOM.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_MIL_ARTILLERY_VISUALRANGE">
     <English>Visible-fire range (m):</English>
     <Chinese>可見射擊範圍 (m):</Chinese>
@@ -412,13 +447,27 @@
     <Spanish>Alcance de fuego visible (m):</Spanish>
     <French>Portée de tir visible (m):</French>
     <Portuguese>Alcance de fogo visível (m):</Portuguese>
-    <Russian>Дальность видимого огня (m):</Russian>
+    <Russian>Дальность видимого огня (м):</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_MIL_ARTILLERY_EXTRA">
     <English>Extra artillery classes:</English>
+    <Chinesesimp>额外火炮类名:</Chinesesimp>
+    <Chinese>額外火砲類別：</Chinese>
+    <Spanish>Clases de artillería adicionales:</Spanish>
+    <French>Classes d'artillerie en plus:</French>
+    <Portuguese>Classes extras de artilharia:</Portuguese>
+    <Russian>Доп. классы артиллерии:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_MIL_ARTILLERY_EXTRA_COMMENT">
     <English>Vehicle class names, separated by commas, that ALiVE should treat as artillery, for mod guns it doesn't recognise. A class also covers every class that inherits from it. They count everywhere ALiVE looks for artillery: the commander's batteries, placed artillery and guns synced to Player Combat Support. At your own risk: these are counted as artillery whatever they carry, and a vehicle without an artillery computer can't fire a fire mission. Leave empty for none.</English>
+    <Chinesesimp>ALiVE 应视为火炮的载具类名，用逗号分隔，用于它无法识别的模组火炮。一个类也涵盖所有继承自它的类。它们在 ALiVE 查找火炮的所有地方都计入：指挥官的炮兵连、放置的火炮以及同步到玩家战斗支援的火炮。风险自负：无论携带什么，它们都会被算作火炮，而没有火炮计算机的载具无法执行射击任务。留空表示无。</Chinesesimp>
+    <Chinese>ALiVE 應視為火砲的載具類別名稱，以逗號分隔，用於它無法辨識的模組火砲。一個類別也涵蓋所有繼承它的類別。在 ALiVE 尋找火砲的所有地方都算數：指揮官的砲兵連、放置的火砲以及同步到玩家戰鬥支援的火砲。風險自負：不論攜帶什麼，它們都會算作火砲，而沒有火砲電腦的載具無法執行射擊任務。留空代表無。</Chinese>
+    <Spanish>Nombres de clase de vehículos, separados por comas, que ALiVE debe tratar como artillería, para piezas de mods que no reconoce. Una clase incluye también todas las que hereden de ella. Cuentan en todos los sitios donde ALiVE busca artillería: las baterías del comandante, la artillería colocada y las piezas sincronizadas con Apoyo de combate para jugadores. Bajo tu responsabilidad: cuentan como artillería lleven lo que lleven, y un vehículo sin ordenador de artillería no puede ejecutar una misión de fuego. Déjalo vacío para no añadir ninguno.</Spanish>
+    <French>Noms de classes de véhicules, séparés par des virgules, qu'ALiVE doit traiter comme de l'artillerie, pour les pièces de mods qu'il ne reconnaît pas. Une classe couvre aussi toutes les classes qui en héritent. Ils comptent partout où ALiVE cherche de l'artillerie: batteries du commandant, artillerie placée et pièces synchronisées avec le Soutien de combat joueur. À vos risques: ils sont comptés comme artillerie quoi qu'ils transportent, et un véhicule sans calculateur d'artillerie ne peut pas exécuter de mission de tir. Laissez vide pour aucun.</French>
+    <Portuguese>Nomes de classe de veículos, separados por vírgulas, que o ALiVE deve tratar como artilharia, para peças de mods que ele não reconhece. Uma classe também cobre todas as que herdam dela. Contam em todo lugar em que o ALiVE procura artilharia: baterias do comandante, artilharia posicionada e peças sincronizadas com o Apoio de combate do jogador. Por sua conta e risco: eles contam como artilharia seja o que for que carreguem, e um veículo sem computador de artilharia não consegue cumprir uma missão de tiro. Deixe vazio para nenhum.</Portuguese>
+    <Russian>Названия классов техники через запятую, которую ALiVE должен считать артиллерией, для модовых орудий, которые он не распознаёт. Класс охватывает и все классы, наследующие от него. Они учитываются везде, где ALiVE ищет артиллерию: батареи командира, размещённая артиллерия и орудия, синхронизированные с боевой поддержкой игрока. На ваш риск: они считаются артиллерией, что бы ни несли, а техника без артиллерийского вычислителя не может выполнить огневую задачу. Оставьте пустым, если таких нет.</Russian>
 </Key>
 <Key ID="STR_ALIVE_MIL_ARTILLERY_BLACKLIST">
     <English>Blacklist Marker:</English>
@@ -429,23 +478,25 @@
     <Portuguese>Marcador de lista negra:</Portuguese>
     <Russian>Маркер чёрного списка:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_MIL_ARTILLERY_BLACKLIST_COMMENT">
     <English>The batteries never fire into this area marker (or markers), whether the guns fire or the mission is only counted. A target close enough for shells to land inside is refused too. A player's own call from the Combat Support tablet isn't held back. Enter the marker name exactly as placed in the editor. Multiple markers: separate with a comma, e.g. marker1,marker2.</English>
     <Chinese>砲兵連絕不射入此區域標記（或多個標記），無論是實際開火或僅記帳結算。目標近到砲彈可能落入其中時也會被拒絕。玩家從戰鬥支援平板自行呼叫的射擊不受限制。輸入編輯器中放置的標記的確切名稱。多個標記：用逗號分隔，例如 marker1,marker2。</Chinese>
     <Chinesesimp>炮兵连绝不射入此区域标记（或多个标记），无论是实际开火还是仅记账结算。目标近到炮弹可能落入其中时也会被拒绝。玩家从战斗支援平板自行呼叫的射击不受限制。输入编辑器中放置的标记的确切名称。多个标记：用逗号分隔，例如 marker1,marker2。</Chinesesimp>
     <Spanish>Las baterías nunca disparan dentro de este marcador de área (o marcadores), tanto si los cañones disparan como si la misión solo se cuenta. También se rechaza un objetivo tan cerca que los proyectiles podrían caer dentro. La petición propia de un jugador desde la tableta de Apoyo de Combate no se bloquea. Escriba el nombre del marcador tal como está en el editor. Varios marcadores: sepárelos con una coma, p. ej. marker1,marker2.</Spanish>
-    <French>Les batteries ne tirent jamais dans ce marqueur de zone (ou ces marqueurs), que les pièces tirent réellement ou que la mission soit seulement comptée. Une cible assez proche pour que les obus y tombent est aussi refusée. L'appel d'un joueur depuis la tablette d'appui-feu n'est pas bloqué. Saisissez le nom du marqueur tel que placé dans l'éditeur. Plusieurs marqueurs : séparez-les par une virgule, par ex. marker1,marker2.</French>
+    <French>Les batteries ne tirent jamais dans ce marqueur de zone (ou ces marqueurs), que les pièces tirent réellement ou que la mission soit seulement comptée. Une cible assez proche pour que les obus y tombent est aussi refusée. L'appel d'un joueur depuis la tablette d'appui-feu n'est pas bloqué. Saisissez le nom du marqueur tel que placé dans l'éditeur. Plusieurs marqueurs: séparez-les par une virgule, par ex. marker1,marker2.</French>
     <Portuguese>As baterias nunca disparam dentro deste marcador de área (ou marcadores), quer os canhões disparem, quer a missão seja apenas contabilizada. Um alvo perto o bastante para os projéteis caírem dentro também é recusado. O pedido de um jogador pelo tablet de Apoio de Combate não é bloqueado. Digite o nome do marcador exatamente como colocado no editor. Vários marcadores: separe com vírgula, ex. marker1,marker2.</Portuguese>
     <Russian>Батареи никогда не стреляют по этому маркеру зоны (или маркерам), будут ли орудия стрелять на самом деле или задача только учитывается. Цель так близко, что снаряды могут упасть внутри, тоже отклоняется. Вызов игрока с планшета огневой поддержки не блокируется. Введите имя маркера точно как в редакторе. Несколько маркеров: через запятую, например marker1,marker2.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_MIL_ARTILLERY_VISUALRANGE_COMMENT">
     <English>How close a player must be to the target or the firing battery for real shells to spawn and be seen. Beyond this range a mission resolves on the ledger with no visible shells, to save performance. Raise it for large maps or Zeus/spectator observation. Type the range in metres, at least 500. Default 3000.</English>
-    <Chinese>玩家需距離目標或開火砲兵連多近，實體砲彈才會生成並可見。超出此範圍，射擊任務將僅在帳目上結算、不產生可見砲彈，以節省效能。大型地圖或Zeus／觀戰觀察時可調高。預設3公里。</Chinese>
-    <Chinesesimp>玩家需距离目标或开火炮兵连多近,实体炮弹才会生成并可见。超出此范围,射击任务将仅在账目上结算、不产生可见炮弹,以节省性能。大型地图或Zeus／观战观察时可调高。默认3公里。</Chinesesimp>
-    <Spanish>Lo cerca que debe estar un jugador del objetivo o de la batería que dispara para que se generen proyectiles reales y visibles. Más allá de este alcance, la misión se resuelve en el registro sin proyectiles visibles, para ahorrar rendimiento. Auméntelo para mapas grandes u observación con Zeus/espectador. 3 km por defecto.</Spanish>
-    <French>À quelle distance un joueur doit se trouver de la cible ou de la batterie qui tire pour que de vrais obus apparaissent et soient visibles. Au-delà de cette portée, la mission se résout sur le registre sans obus visibles, pour préserver les performances. Augmentez-la pour les grandes cartes ou l'observation Zeus/spectateur. 3 km par défaut.</French>
-    <Portuguese>Quão perto um jogador deve estar do alvo ou da bateria que dispara para que projéteis reais surjam e sejam vistos. Além deste alcance, a missão é resolvida no registro sem projéteis visíveis, para poupar desempenho. Aumente-o para mapas grandes ou observação com Zeus/espectador. 3 km por padrão.</Portuguese>
-    <Russian>Насколько близко игрок должен находиться к цели или стреляющей батарее, чтобы появились реальные видимые снаряды. За пределами этой дальности задача выполняется по ведомости без видимых снарядов — для экономии производительности. Увеличьте для больших карт или наблюдения через Zeus/спектатора. По умолчанию 3 км.</Russian>
+    <Chinese>玩家需距目標或射擊中的砲兵連多近，才會生成並看見實際砲彈。超出此距離時，任務僅在帳面上結算而不出現可見砲彈，以節省效能。大型地圖或 Zeus／觀戰觀察時請調高。以公尺輸入距離，至少 500。預設 3000。</Chinese>
+    <Chinesesimp>玩家须距目标或开火的炮兵连多近，才会生成并看到实际炮弹。超出此距离时，任务只在后台结算而没有可见炮弹，以节省性能。大型地图或 Zeus/观战视角可调高。以米为单位填写距离，至少 500。默认 3000。</Chinesesimp>
+    <Spanish>Lo cerca que debe estar un jugador del objetivo o de la batería que dispara para que se generen proyectiles reales y visibles. Más allá de este alcance, la misión se resuelve sobre el papel, sin proyectiles visibles, para ahorrar rendimiento. Súbelo en mapas grandes o para observar con Zeus o como espectador. Escribe el alcance en metros, al menos 500. Por defecto, 3000.</Spanish>
+    <French>Distance à laquelle un joueur doit se trouver de la cible ou de la batterie qui tire pour que de vrais obus apparaissent et soient visibles. Au-delà, une mission est résolue sur le registre sans obus visibles, pour économiser les performances. Augmentez-la pour les grandes cartes ou l'observation via Zeus/spectateur. Saisissez la distance en mètres, au moins 500. Par défaut: 3000.</French>
+    <Portuguese>A que distância um jogador precisa estar do alvo ou da bateria que atira para os projéteis reais serem gerados e vistos. Além desse alcance, a missão é resolvida nos cálculos, sem projéteis visíveis, para poupar desempenho. Aumente para mapas grandes ou observação por Zeus/espectador. Digite o alcance em metros, no mínimo 500. Padrão 3000.</Portuguese>
+    <Russian>Как близко игрок должен быть к цели или стреляющей батарее, чтобы настоящие снаряды появлялись и были видны. За этой дистанцией задача рассчитывается по учётным данным без видимых снарядов, ради производительности. Увеличьте для больших карт или наблюдения из Zeus или режима зрителя. Введите дистанцию в метрах, не меньше 500. По умолчанию 3000.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_MIL_ARTILLERY_DANGERCLOSE_COMMENT">
@@ -466,13 +517,14 @@
     <Portuguese>Seletividade de alvo:</Portuguese>
     <Russian>Избирательность целей:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_MIL_ARTILLERY_SELECTIVITY_COMMENT">
     <English>How many known enemy groups or vehicles must be clustered within 200m of a target before a fire mission is spent on it. Loose 1 (even lone targets are shelled), Standard 2, Strict 3. Counted from the AI commander's own intel, not ground truth. Overrides the intensity preset for this parameter only.</English>
     <Chinese>在對目標發動射擊任務前，需要在該目標200公尺範圍內集結多少已知敵軍小隊或載具。寬鬆1(即使單一目標也會遭到砲擊)、標準2、嚴格3。此數量依AI指揮官自身的情報計算，而非依實際戰場真相。此設定僅覆蓋強度預設值中的此項參數。</Chinese>
     <Chinesesimp>在对目标发起火力任务前,需要在其200米范围内聚集多少已知敌方小队或车辆。宽松为1(即使单个孤立目标也会遭到炮击),标准为2,严格为3。该数量依据AI指挥官自身掌握的情报计算,而非战场真实情况。此设置仅覆盖强度预设中的该项参数。</Chinesesimp>
     <Spanish>Número de grupos o vehículos enemigos conocidos que deben estar agrupados en un radio de 200 m de un blanco antes de emplear en él una misión de fuego. Laxa 1 (incluso blancos aislados son bombardeados), Estándar 2, Estricta 3. Se cuenta a partir de la inteligencia propia del comandante de IA, no de la información real sobre el terreno. Sobrescribe el preajuste de intensidad solo para este parámetro.</Spanish>
     <French>Nombre de groupes ou véhicules ennemis connus devant être regroupés dans un rayon de 200 m d'une cible avant qu'une mission de tir ne lui soit consacrée. Souple 1 (même un contact isolé est pilonné), Standard 2, Stricte 3. Décompté à partir du renseignement propre au commandant IA, pas de la vérité terrain. Remplace le préréglage d'intensité pour ce seul paramètre.</French>
-    <Portuguese>Quantos grupos ou veículos inimigos conhecidos devem estar agrupados dentro de 200m de um alvo antes que uma missão de tiro seja empregada contra ele. Flexível 1 (até alvos isolados são bombardeados), Padrão 2, Rigorosa 3. Contado a partir da inteligência do próprio comandante de IA, não da verdade absoluta do terreno. Substitui a predefinição de intensidade apenas para este parâmetro.</Portuguese>
+    <Portuguese>Quantos grupos ou veículos inimigos conhecidos devem estar agrupados dentro de 200m de um alvo antes que uma missão de tiro seja empregada contra ele. Flexível 1 (até alvos isolados são bombardeados), Padrão 2, Rigorosa 3. Contado a partir da inteligência do próprio comandante IA, não da verdade absoluta do terreno. Substitui a predefinição de intensidade apenas para este parâmetro.</Portuguese>
     <Russian>Сколько известных вражеских групп или машин должно быть сосредоточено в радиусе 200 м от цели, прежде чем на неё будет израсходована огневая задача. Свободная - 1 (обстреливаются даже одиночные цели), Стандартная - 2, Строгая - 3. Подсчёт ведётся по данным разведки самого ИИ-командующего, а не по фактическому положению дел. Переопределяет только этот параметр пресета интенсивности.</Russian>
 </Key>
 <Key ID="STR_ALIVE_MIL_ARTILLERY_SEL_LOOSE">
@@ -511,22 +563,24 @@
     <Portuguese>Fogo de contrabateria:</Portuguese>
     <Russian>Контрбатарейная стрельба:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_MIL_ARTILLERY_CB_COMMENT">
     <English>How readily each AI commander locates an enemy battery from its firing and answers with a fire mission of its own. The chance is rolled per enemy volley and scales with the number of shells fired; a located battery is engaged through the normal fire-mission rules (cooldowns, range, ammunition, concurrency). Low 5%, Medium 10%, High 18% per shell. Off disables counter-battery fire. Overrides the intensity preset for this parameter only. Only fire from guns ALiVE tracks is seen: an editor-placed gun it doesn't track is never located.</English>
     <Chinese>各AI指揮官依敵方開火情況鎖定敵軍砲兵連，並以自身的射擊任務予以還擊的機率。此機率會針對敵方每輪齊射進行判定，並隨發射砲彈數量而提升；一旦鎖定敵軍砲兵連，將依一般射擊任務規則(冷卻時間、射程、彈藥、同時任務數)進行交戰。低每發5%、中10%、高18%。關閉將停用反砲兵射擊功能。此設定僅覆蓋強度預設值中的此項參數。僅能偵測 ALiVE 追蹤之火砲的射擊:在編輯器中放置且未被追蹤的火砲永遠不會被鎖定。</Chinese>
     <Chinesesimp>每名AI指挥官根据敌方炮击定位其炮兵连并以己方火力还击的概率。该概率在敌方每轮齐射时判定一次,并随发射炮弹数量而提高;被定位的炮兵连将按常规火力任务规则(冷却时间、射程、弹药、并发限制)遭到打击。低为每发5%,中为10%,高为18%。关闭则禁用反炮兵火力。此设置仅覆盖强度预设中的该项参数。仅能侦测 ALiVE 追踪之火炮的射击:在编辑器中放置且未被追踪的火炮永远不会被锁定。</Chinesesimp>
     <Spanish>Con qué facilidad cada comandante de IA localiza una batería enemiga a partir de sus disparos y responde con una misión de fuego propia. La probabilidad se calcula por cada salva enemiga y aumenta con el número de proyectiles disparados; una batería localizada es atacada siguiendo las reglas normales de misión de fuego (tiempos de reutilización, alcance, munición, concurrencia). Baja 5 %, Media 10 %, Alta 18 % por proyectil. Desactivado deshabilita el fuego de contrabatería. Sobrescribe el preajuste de intensidad solo para este parámetro. Solo se detecta el fuego de piezas que ALiVE sigue: una pieza colocada en el editor que no sigue nunca se localiza.</Spanish>
-    <French>Probabilité que chaque commandant IA localise une batterie ennemie d'après ses tirs et riposte par une mission de tir. La chance est tirée au sort à chaque salve ennemie et augmente avec le nombre d'obus tirés; une batterie localisée est engagée selon les règles normales de mission de tir (délais de récupération, portée, munitions, tirs simultanés). Faible 5 %, Moyenne 10 %, Élevée 18 % par obus. Désactivé supprime le tir de contre-batterie. Remplace le préréglage d'intensité pour ce seul paramètre. Seuls les tirs des pièces suivies par ALiVE sont vus : une pièce placée dans l'éditeur qu'il ne suit pas n'est jamais localisée.</French>
-    <Portuguese>Com que facilidade cada comandante de IA localiza uma bateria inimiga a partir de seus disparos e responde com uma missão de tiro própria. A chance é sorteada por salva inimiga e aumenta com o número de projéteis disparados; uma bateria localizada é engajada seguindo as regras normais de missão de tiro (tempo de recarga, alcance, munição, concorrência). Baixa 5%, Média 10%, Alta 18% por disparo. Desligado desativa o fogo de contrabateria. Substitui a predefinição de intensidade apenas para este parâmetro. Só é detetado o fogo de peças que o ALiVE acompanha: uma peça colocada no editor que ele não acompanha nunca é localizada.</Portuguese>
+    <French>Probabilité que chaque commandant IA localise une batterie ennemie d'après ses tirs et riposte par une mission de tir. La chance est tirée au sort à chaque salve ennemie et augmente avec le nombre d'obus tirés; une batterie localisée est engagée selon les règles normales de mission de tir (délais de récupération, portée, munitions, tirs simultanés). Faible 5 %, Moyenne 10 %, Élevée 18 % par obus. Désactivé supprime le tir de contre-batterie. Remplace le préréglage d'intensité pour ce seul paramètre. Seuls les tirs des pièces suivies par ALiVE sont vus: une pièce placée dans l'éditeur qu'il ne suit pas n'est jamais localisée.</French>
+    <Portuguese>Com que facilidade cada comandante IA localiza uma bateria inimiga a partir de seus disparos e responde com uma missão de tiro própria. A chance é sorteada por salva inimiga e aumenta com o número de projéteis disparados; uma bateria localizada é engajada seguindo as regras normais de missão de tiro (tempo de recarga, alcance, munição, concorrência). Baixa 5%, Média 10%, Alta 18% por disparo. Desativado desliga o fogo de contrabateria. Substitui a predefinição de intensidade apenas para este parâmetro. Só é detectado o fogo de peças que o ALiVE acompanha: uma peça colocada no editor que ele não acompanha nunca é localizada.</Portuguese>
     <Russian>Насколько охотно каждый ИИ-командующий обнаруживает вражескую батарею по её стрельбе и отвечает собственной огневой задачей. Вероятность рассчитывается на каждый вражеский залп и растёт с числом выпущенных снарядов; обнаруженная батарея поражается по обычным правилам огневых задач (время перезарядки, дальность, боеприпасы, одновременность). Низкая - 5%, Средняя - 10%, Высокая - 18% на снаряд. Выключено отключает контрбатарейную стрельбу. Переопределяет только этот параметр пресета интенсивности. Учитывается только огонь орудий, которые отслеживает ALiVE: орудие, размещённое в редакторе и не отслеживаемое им, никогда не обнаруживается.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_MIL_ARTILLERY_CB_OFF">
     <English>Off</English>
     <Chinese>關閉</Chinese>
     <Chinesesimp>关闭</Chinesesimp>
     <Spanish>Desactivado</Spanish>
     <French>Désactivé</French>
-    <Portuguese>Desligado</Portuguese>
+    <Portuguese>Desativado</Portuguese>
     <Russian>Выключено</Russian>
 </Key>
 <Key ID="STR_ALIVE_MIL_ARTILLERY_TASKS">
@@ -547,38 +601,75 @@
     <Portuguese>Quando os jogadores são bombardeados pela artilharia da IA, atribui ao seu lado uma tarefa de destruir a bateria responsável pelo disparo (requer o módulo C2ISTAR). Uma tarefa por bateria. O aviso de rádio de fogo entrante não é afetado por esta configuração.</Portuguese>
     <Russian>Когда игроков обстреливает вражеская артиллерия, их стороне выдаётся задача уничтожить стреляющую батарею (требуется модуль C2ISTAR). Одна задача на батарею. На радиопредупреждение о входящем огне эта настройка не влияет.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_MIL_ARTILLERY_INCOMING">
     <English>%1: All callsigns be advised, incoming artillery fire in the vicinity of grid %2. Take cover. Out.</English>
     <Chinese>%1: 各呼號注意，座標%2附近有敵方砲兵來襲，立即尋找掩護。通話完畢。</Chinese>
     <Chinesesimp>%1:所有呼号注意,%2 网格附近有炮弹来袭。立即隐蔽。完毕。</Chinesesimp>
     <Spanish>%1: Atención todos los indicativos, fuego de artillería entrante en las proximidades de la cuadrícula %2. Busquen cobertura. Corto.</Spanish>
-    <French>%1: à tous les indicatifs, tir d'artillerie entrant à proximité du carroyage %2. Mettez-vous à couvert. Terminé.</French>
+    <French>%1: à tous les indicatifs, tir d'artillerie entrant à proximité de la grille %2. Mettez-vous à couvert. Terminé.</French>
     <Portuguese>%1: Atenção a todos os indicativos, fogo de artilharia entrante nas proximidades da grade %2. Buscar cobertura. Câmbio, desligo.</Portuguese>
     <Russian>%1: Внимание всем позывным, в районе квадрата %2 - входящий артиллерийский огонь. Занять укрытия. Приём окончен.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_MIL_ARTILLERY_FIRE_SUPPORT">
     <English>%1: All callsigns, fire mission in progress. Friendly artillery engaging grid %2. Keep clear of the target area. Out.</English>
     <Chinese>%1: 各呼號注意，射擊任務執行中。友軍砲兵正在打擊座標%2，請遠離目標區域。通話完畢。</Chinese>
     <Chinesesimp>%1:所有呼号注意,火力任务正在进行。友军炮兵正打击 %2 网格。请远离目标区域。完毕。</Chinesesimp>
     <Spanish>%1: Atención todos los indicativos, misión de fuego en curso. Artillería amiga batiendo la cuadrícula %2. Manténganse alejados de la zona de impacto. Corto.</Spanish>
-    <French>%1: à tous les indicatifs, mission de tir en cours. Notre artillerie engage le carroyage %2. Restez à l'écart de la zone cible. Terminé.</French>
+    <French>%1: à tous les indicatifs, mission de tir en cours. Notre artillerie engage la grille %2. Restez à l'écart de la zone cible. Terminé.</French>
     <Portuguese>%1: Atenção a todos os indicativos, missão de tiro em andamento. Artilharia amiga engajando a grade %2. Manter distância da área alvo. Câmbio, desligo.</Portuguese>
     <Russian>%1: Внимание всем позывным, выполняется огневая задача. Своя артиллерия ведёт огонь по квадрату %2. Держаться в стороне от района цели. Приём окончен.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_MIL_ARTILLERY_CALL_SHOT">
     <English>%1: Shot, over. Rounds on the way to grid %2.</English>
+    <Chinesesimp>%1：已发射，请回答。炮弹正飞向网格 %2。</Chinesesimp>
+    <Chinese>%1：已發射，請回答。砲彈正飛往座標 %2。</Chinese>
+    <Spanish>%1: Disparo, cambio. Proyectiles en camino a la cuadrícula %2.</Spanish>
+    <French>%1: coup parti, à vous. Obus en route vers la grille %2.</French>
+    <Portuguese>%1: Disparo, câmbio. Projéteis a caminho da grade %2.</Portuguese>
+    <Russian>%1: Выстрел. Снаряды летят в квадрат %2.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_MIL_ARTILLERY_CALL_COMPLETE">
     <English>%1: Rounds complete on grid %2. Out.</English>
+    <Chinesesimp>%1：网格 %2 射击结束。完毕。</Chinesesimp>
+    <Chinese>%1：座標 %2 射擊完畢。通話完畢。</Chinese>
+    <Spanish>%1: Fuego terminado en la cuadrícula %2. Corto.</Spanish>
+    <French>%1: tir terminé sur la grille %2. Terminé.</French>
+    <Portuguese>%1: Disparos concluídos na grade %2. Câmbio final.</Portuguese>
+    <Russian>%1: Стрельба по квадрату %2 закончена. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_MIL_ARTILLERY_CALL_NOGUNS">
     <English>%1: No guns available for grid %2. Out.</English>
+    <Chinesesimp>%1：网格 %2 无可用火炮。完毕。</Chinesesimp>
+    <Chinese>%1：座標 %2 無可用火砲。通話完畢。</Chinese>
+    <Spanish>%1: No hay piezas disponibles para la cuadrícula %2. Corto.</Spanish>
+    <French>%1: aucune pièce disponible pour la grille %2. Terminé.</French>
+    <Portuguese>%1: Nenhuma peça disponível para a grade %2. Câmbio final.</Portuguese>
+    <Russian>%1: Нет свободных орудий для квадрата %2. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_MIL_ARTILLERY_CALL_RANGE">
     <English>%1: Grid %2 is out of range of the guns. Out.</English>
+    <Chinesesimp>%1：网格 %2 超出火炮射程。完毕。</Chinesesimp>
+    <Chinese>%1：座標 %2 超出火砲射程。通話完畢。</Chinese>
+    <Spanish>%1: La cuadrícula %2 está fuera del alcance de las piezas. Corto.</Spanish>
+    <French>%1: la grille %2 est hors de portée des pièces. Terminé.</French>
+    <Portuguese>%1: A grade %2 está fora do alcance das peças. Câmbio final.</Portuguese>
+    <Russian>%1: Квадрат %2 вне досягаемости орудий. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_MIL_ARTILLERY_CALL_FRIENDLIES">
     <English>%1: Cannot fire on grid %2, friendlies are inside the impact area. Out.</English>
+    <Chinesesimp>%1：无法向网格 %2 开火，弹着区内有友军。完毕。</Chinesesimp>
+    <Chinese>%1：無法向座標 %2 開火，彈著區內有友軍。通話完畢。</Chinese>
+    <Spanish>%1: No podemos disparar sobre la cuadrícula %2, hay tropas propias en la zona de impacto. Corto.</Spanish>
+    <French>%1: tir impossible sur la grille %2, des alliés sont dans la zone d'impact. Terminé.</French>
+    <Portuguese>%1: Impossível atirar na grade %2, há forças amigas dentro da área de impacto. Câmbio final.</Portuguese>
+    <Russian>%1: Не могу стрелять по квадрату %2, в зоне поражения свои. Конец связи.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_MIL_ARTILLERY_PLACE_DEFAULT">
@@ -586,16 +677,17 @@
     <Chinese>放置砲兵:</Chinese>
     <Chinesesimp>放置炮兵:</Chinesesimp>
     <Spanish>Colocar artillería:</Spanish>
-    <French>Placer l'artillerie :</French>
+    <French>Placer l'artillerie:</French>
     <Portuguese>Posicionar artilharia:</Portuguese>
     <Russian>Размещать артиллерию:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_MIL_ARTILLERY_PLACE_DEFAULT_COMMENT">
     <English>Whether Military Placement and Civ Obj. modules served by this module place artillery when their own Place Artillery is left at Default. A placement area set to Yes or No keeps its own choice.</English>
     <Chinese>當由本模組服務的軍事部署與民用目標模組,其「放置砲兵」保留為「預設」時,是否放置砲兵。設為「是」或「否」的部署區域保留自己的選擇。</Chinese>
     <Chinesesimp>当由本模块服务的军事部署与民用目标模块,其“放置炮兵”保留为“默认”时,是否放置炮兵。设为“是”或“否”的部署区域保留自己的选择。</Chinesesimp>
     <Spanish>Si los módulos de despliegue militar y objetivos civiles atendidos por este módulo colocan artillería cuando su propio Colocar artillería se deja en Predeterminado. Una zona fijada en Sí o No conserva su elección.</Spanish>
-    <French>Indique si les modules de placement militaire et d'objectifs civils servis par ce module placent de l'artillerie lorsque leur propre réglage Placer l'artillerie est laissé sur Par défaut. Une zone réglée sur Oui ou Non garde son propre choix.</French>
+    <French>Indique si les modules Déploiement militaire (obj. mil.) et (obj. civ.) servis par ce module placent de l'artillerie lorsque leur propre réglage Placer l'artillerie est laissé sur Par défaut. Une zone réglée sur Oui ou Non garde son propre choix.</French>
     <Portuguese>Se os módulos de posicionamento militar e de objetivos civis atendidos por este módulo posicionam artilharia quando o seu próprio Posicionar artilharia fica em Padrão. Uma área definida como Sim ou Não mantém a sua escolha.</Portuguese>
     <Russian>Размещают ли артиллерию модули военного размещения и гражданских целей, обслуживаемые этим модулем, когда их собственная настройка «Размещать артиллерию» оставлена «По умолчанию». Зона, где выбрано «Да» или «Нет», сохраняет свой выбор.</Russian>
 </Key>

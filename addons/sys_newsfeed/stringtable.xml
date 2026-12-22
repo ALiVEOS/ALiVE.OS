@@ -2,25 +2,40 @@
 <Project name="Arma3">
 <Package name="ALiVE">
 <Container name="STR_DN">
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_NEWSFEED">
     <English>Newsfeed</English>
     <Chinesesimp>新闻源</Chinesesimp>
     <Spanish>Noticias</Spanish>
+    <Chinese>新聞快訊</Chinese>
+    <French>Fil d'actualités</French>
+    <Portuguese>Feed de notícias</Portuguese>
+    <Russian>Лента новостей</Russian>
 </Key>
 <Key ID="STR_ALIVE_NEWSFEED_COMMENT">
     <English>ALiVE Newsfeed direct to in Game</English>
     <Chinesesimp>将ALiVE新闻源接入到游戏中</Chinesesimp>
     <Spanish>Noticias de ALiVE directamente en el juego</Spanish>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_NEWSFEED_ALLOW">
     <English>Enable Newsfeed:</English>
     <Chinesesimp>启用新闻源：</Chinesesimp>
     <Spanish>Activar noticias:</Spanish>
+    <Chinese>啟用新聞快訊：</Chinese>
+    <French>Activer le fil d'actualités:</French>
+    <Portuguese>Ativar feed de notícias:</Portuguese>
+    <Russian>Включить ленту новостей:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_NEWSFEED_ALLOW_COMMENT">
     <English>Allow the option to get the latest ALiVE News in Game</English>
     <Chinesesimp>允许选择在游戏中获取最新的ALiVE新闻</Chinesesimp>
     <Spanish>Permite la opción de recibir las últimas noticias de ALiVE en el juego</Spanish>
+    <Chinese>開放在遊戲中取得最新 ALiVE 消息的選項</Chinese>
+    <French>Permet d'obtenir les dernières actualités d'ALiVE en jeu</French>
+    <Portuguese>Permite a opção de receber as últimas notícias do ALiVE no jogo</Portuguese>
+    <Russian>Разрешить получать последние новости ALiVE в игре</Russian>
 </Key>
 <Key ID="STR_ALIVE_NEWSFEED_ENABLE">
     <English>Enable Newsfeed</English>

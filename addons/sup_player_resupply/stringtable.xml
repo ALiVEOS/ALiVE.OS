@@ -35,8 +35,8 @@
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PR_DEBUG_COMMENT">
     <English>Writes Player Combat Logistics diagnostic lines to each player's RPT: which factions the tablet offers and how its lists are built.</English>
-    <Chinese>將玩家戰鬥後勤的診斷記錄寫入每位玩家的 RPT：平板提供哪些陣營，以及其清單如何建立。</Chinese>
-    <Chinesesimp>将玩家战斗后勤的诊断记录写入每位玩家的 RPT：平板提供哪些阵营，以及其列表如何建立。</Chinesesimp>
+    <Chinese>將玩家戰鬥後勤的診斷記錄寫入每位玩家的 RPT：平板提供哪些派系，以及其清單如何建立。</Chinese>
+    <Chinesesimp>将玩家战斗后勤的诊断记录写入每位玩家的 RPT：平板提供哪些派系，以及其列表如何建立。</Chinesesimp>
     <Spanish>Escribe en el RPT de cada jugador las líneas de diagnóstico de la Logística de Combate para Jugadores: qué facciones ofrece la tableta y cómo se construyen sus listas.</Spanish>
     <French>Écrit dans le RPT de chaque joueur les lignes de diagnostic de la Logistique de combat joueur: les factions que la tablette propose et la façon dont ses listes sont construites.</French>
     <Portuguese>Grava no RPT de cada jogador as linhas de diagnóstico da Logística de Combate do Jogador: quais facções o tablet oferece e como suas listas são montadas.</Portuguese>
@@ -46,7 +46,7 @@
 <Key ID="STR_ALIVE_PR_ALLOW">
     <English>Trigger Item Categories:</English>
     <Chinese>觸發物品類別:</Chinese>
-    <Chinesesimp>触发物资类别:</Chinesesimp>
+    <Chinesesimp>触发物品类别:</Chinesesimp>
     <Spanish>Categorías de artículos activadores:</Spanish>
     <French>Catégories d'objets déclencheurs:</French>
     <Portuguese>Categorias de Itens de Ativação:</Portuguese>
@@ -66,7 +66,7 @@
 <Key ID="STR_ALIVE_PR_CUSTOM_ITEMS">
     <English>Custom Trigger Items (classnames):</English>
     <Chinese>自訂觸發物品（類別名稱）:</Chinese>
-    <Chinesesimp>自定义触发物资 (类名):</Chinesesimp>
+    <Chinesesimp>自定义触发物品 (类名):</Chinesesimp>
     <Spanish>Artículos activadores personalizados (nombres de clase):</Spanish>
     <French>Objets déclencheurs personnalisés (noms de classe):</French>
     <Portuguese>Itens de Ativação Personalizados (nomes de classe):</Portuguese>
@@ -115,12 +115,12 @@
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PR_RESTRICTION_TYPE_COMMENT">
     <English>Controls which vehicles and groups are available to the player.\n\n• Faction (default): shows assets from the player's own faction, or from the factions ticked in the Factions list below. With no factions ticked, civilian vehicles are offered too.\n• Side: shows the player's side-wide assets, narrowed to the active friendly factions (see Filter Friendly Factions below).</English>
-    <Chinese>控制玩家可使用哪些載具與編組。\n\n• 陣營 -- 顯示玩家所屬陣營全體的資產，並縮限至現役友軍派系（見下方「篩選友軍派系」）。\n• 派系 -- 僅顯示玩家所屬派系的資產，或下方「派系」清單中勾選的派系資產。</Chinese>
-    <Chinesesimp>控制玩家可用的载具与队伍。\n\n• 阵营 — 显示玩家整个阵营的资产,并缩小至当前活跃的友方派系(参见下方的“过滤友方派系”)。\n• 派系 — 仅显示玩家自身派系的资产,或下方派系列表中勾选的派系。</Chinesesimp>
-    <Spanish>Controla qué vehículos y grupos están disponibles para el jugador.\n\n• Bando — muestra los activos de todo el bando del jugador, acotados a las facciones amigas activas (ver Filtrar Facciones Amigas más abajo).\n• Facción — muestra solo los activos de la facción propia del jugador, o de las facciones marcadas en la lista de Facciones más abajo.</Spanish>
-    <French>Contrôle les véhicules et groupes disponibles pour le joueur.\n\n• Camp - affiche les unités du camp entier du joueur, restreintes aux factions amies actives (voir Filtrer les factions amies ci-dessous).\n• Faction - affiche uniquement les unités de la propre faction du joueur, ou des factions cochées dans la liste Factions ci-dessous.</French>
-    <Portuguese>Controla quais veículos e grupos ficam disponíveis para o jogador.\n\n• Lado — mostra os ativos gerais do lado do jogador, restringidos às facções amigas ativas (ver Filtrar Facções Amigas abaixo).\n• Facção — mostra apenas ativos da própria facção do jogador, ou das facções marcadas na lista de Facções abaixo.</Portuguese>
-    <Russian>Определяет, какая техника и группы доступны игроку.\n\n• Сторона — показывает средства всей стороны игрока, ограниченные активными дружественными фракциями (см. "Фильтр дружественных фракций" ниже).\n• Фракция — показывает только средства собственной фракции игрока или фракций, отмеченных в списке фракций ниже.</Russian>
+    <Chinese>控制玩家可使用哪些載具和小組。\n\n• 派系（預設）：顯示玩家自己派系的資產，或下方派系清單中勾選的派系。若沒有勾選任何派系，也會提供平民載具。\n• 陣營：顯示玩家整個陣營的資產，並縮限為作用中的友軍派系（見下方的「篩選友軍派系」）。</Chinese>
+    <Chinesesimp>控制玩家可以获得哪些载具和小组。\n\n• 派系（默认）：显示玩家自己派系的资产，或下方“派系”列表中勾选的派系的资产。未勾选任何派系时，也会提供平民载具。\n• 阵营：显示玩家整个阵营的资产，并缩小到活跃的友军派系（见下方“筛选友军派系”）。</Chinesesimp>
+    <Spanish>Controla qué vehículos y grupos tiene disponibles el jugador.\n\n• Facción (por defecto): muestra los medios de la facción del propio jugador, o de las facciones marcadas en la lista Facciones de abajo. Sin ninguna facción marcada, también se ofrecen vehículos civiles.\n• Bando: muestra los medios de todo el bando del jugador, limitados a las facciones aliadas activas (ver Filtrar facciones aliadas, abajo).</Spanish>
+    <French>Détermine les véhicules et groupes accessibles au joueur.\n\n• Faction (par défaut): affiche les moyens de la faction du joueur, ou des factions cochées dans la liste Factions ci-dessous. Sans faction cochée, les véhicules civils sont aussi proposés.\n• Camp: affiche les moyens de tout le camp du joueur, limités aux factions alliées actives (voir Filtrer les factions alliées ci-dessous).</French>
+    <Portuguese>Controla quais veículos e grupos ficam disponíveis para o jogador.\n\n• Facção (padrão): mostra recursos da própria facção do jogador, ou das facções marcadas na lista Facções abaixo. Sem nenhuma facção marcada, veículos civis também são oferecidos.\n• Lado: mostra os recursos de todo o lado do jogador, restritos às facções aliadas ativas (veja Filtrar facções aliadas abaixo).</Portuguese>
+    <Russian>Определяет, какая техника и группы доступны игроку.\n\n• Фракция (по умолчанию): то, что есть у фракции игрока или у фракций, отмеченных в списке «Фракции» ниже. Если не отмечено ничего, предлагается и гражданская техника.\n• Сторона: то, что есть у всей стороны игрока, в пределах действующих дружественных фракций (см. «Фильтр дружественных фракций» ниже).</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PR_RESTRICTION_TYPE_SIDE">
@@ -162,18 +162,20 @@
     <Portuguese>Selecione as facções cujos veículos e grupos estão disponíveis para reabastecimento. Se deixado vazio, recorre à facção do jogador em tempo de execução. Use o campo manual abaixo para facções não exibidas na lista. Seleção múltipla: clique esquerdo seleciona uma linha; Ctrl+clique esquerdo alterna linhas individuais; Shift+clique esquerdo seleciona um intervalo.</Portuguese>
     <Russian>Выберите фракции, чьи техника и группы доступны для пополнения. Если оставить пустым, по умолчанию используется фракция игрока в рантайме. Используйте поле ручного ввода ниже для фракций, не показанных в списке. Множественный выбор: левый клик выбирает одну строку; Ctrl+левый клик переключает отдельные строки; Shift+левый клик выбирает диапазон.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PR_FACTION_WHITELIST_MANUAL">
     <English>Factions (manual override):</English>
     <Chinese>派系（手動覆蓋）：</Chinese>
     <Chinesesimp>派系（手动覆盖）：</Chinesesimp>
     <Spanish>Facciones (anulación manual):</Spanish>
-    <French>Factions (remplacement manuel)&#xa0;:</French>
+    <French>Factions (remplacement manuel):</French>
     <Portuguese>Facções (substituição manual):</Portuguese>
     <Russian>Фракции (ручное переопределение):</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PR_FACTION_WHITELIST_MANUAL_COMMENT">
     <English>Optional. Type extra faction classnames for mods not currently loaded but expected at mission time. Format: comma-separated classnames with no spaces or quotes, e.g. OPF_F,rhs_faction_msv. Combined with the Factions multi-select above at runtime.</English>
-    <Chinese>可選。輸入目前未載入的模組派系類名，格式：逗號分隔，無空格，無引號。</Chinese>
+    <Chinese>可選。輸入目前未載入的模組派系類別名稱，格式：逗號分隔，無空格，無引號。</Chinese>
     <Chinesesimp>可选。输入当前未加载的模组派系类名，格式：逗号分隔，无空格，无引号。</Chinesesimp>
     <Spanish>Opcional. Escriba classnames de facciones adicionales para mods no cargados actualmente. Formato: nombres separados por comas, sin espacios ni comillas.</Spanish>
     <French>Facultatif. Saisissez les classnames de factions supplémentaires pour les mods non chargés actuellement. Format: noms séparés par des virgules, sans espaces ni guillemets.</French>
@@ -193,12 +195,12 @@
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PR_FILTER_FRIENDLY_FACTIONS_COMMENT">
     <English>Side mode only. When enabled, both the Supply List (vehicles) and the Reinforce List (groups) only show factions actively commanded by OPCOM modules friendly to the player's side. Disable to show all config factions. Has no effect if the Factions list above is set.</English>
-    <Chinese>啟用後，補給清單（載具）與增援清單（編組）都只會顯示由對玩家陣營友善的 OPCOM 模組實際指揮的派系。停用則顯示所有設定檔中的派系。若上方已設定「派系」清單，則此設定無效。</Chinese>
-    <Chinesesimp>启用后,补给列表(载具)与增援列表(队伍)都只显示由友方 OPCOM 模块实际指挥、且与玩家阵营友好的派系。禁用则显示所有已配置派系。若上方已设置派系列表,此项将不起作用。</Chinesesimp>
-    <Spanish>Cuando está activado, tanto la Lista de Suministro (vehículos) como la Lista de Refuerzo (grupos) solo muestran facciones comandadas activamente por módulos OPCOM amigos del bando del jugador. Desactive para mostrar todas las facciones de la configuración. No tiene efecto si la lista de Facciones anterior está definida.</Spanish>
-    <French>Une fois activé, la Liste d'approvisionnement (véhicules) et la Liste de renfort (groupes) n'affichent que les factions activement commandées par des modules OPCOM amis du camp du joueur. Désactiver pour afficher toutes les factions configurées. Sans effet si la liste Factions ci-dessus est définie.</French>
-    <Portuguese>Quando ativado, tanto a Lista de Suprimentos (veículos) quanto a Lista de Reforços (grupos) só mostram facções ativamente comandadas por módulos OPCOM aliados ao lado do jogador. Desative para mostrar todas as facções configuradas. Não tem efeito se a lista de Facções acima estiver definida.</Portuguese>
-    <Russian>При включении список поставок (техника) и список подкреплений (группы) показывают только фракции, реально управляемые модулями OPCOM, дружественными стороне игрока. Отключите, чтобы показать все фракции из конфига. Не действует, если выше задан список фракций.</Russian>
+    <Chinese>僅限陣營模式。啟用時，補給清單（載具）和增援清單（小組）只顯示由與玩家陣營友好的 OPCOM 模組實際指揮的派系。停用則顯示所有設定檔派系。上方派系清單有設定時無效。</Chinese>
+    <Chinesesimp>仅用于“阵营”模式。启用后，“补给清单”（载具）和“增援清单”（小组）都只显示由与玩家阵营友好的 OPCOM 模块实际指挥的派系。禁用则显示配置中的所有派系。如果上面设置了“派系”列表，此项无效。</Chinesesimp>
+    <Spanish>Solo en el modo Bando. Si está activado, la Lista de suministros (vehículos) y la Lista de refuerzos (grupos) solo muestran facciones dirigidas activamente por módulos OPCOM aliados del bando del jugador. Desactívalo para mostrar todas las facciones de la configuración. No tiene efecto si se ha rellenado la lista Facciones de arriba.</Spanish>
+    <French>Mode Camp uniquement. Activé, la Liste de ravitaillement (véhicules) et la liste de renforts (groupes) ne montrent que les factions activement commandées par des modules OPCOM amis du camp du joueur. Désactivez pour afficher toutes les factions de la config. Sans effet si la liste Factions ci-dessus est remplie.</French>
+    <Portuguese>Só no modo Lado. Quando ativado, tanto a Lista de suprimentos (veículos) quanto a Lista de reforços (grupos) mostram só as facções comandadas ativamente por módulos OPCOM aliados ao lado do jogador. Desative para mostrar todas as facções da config. Sem efeito se a lista Facções acima estiver preenchida.</Portuguese>
+    <Russian>Только в режиме «Сторона». Если включено, список снабжения (техника) и список подкреплений (группы) показывают только фракции, которыми реально командуют модули OPCOM, дружественные стороне игрока. Отключите, чтобы показывать все фракции из конфига. Не действует, если задан список «Фракции» выше.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PR_RESTRICTION_DELIVERY_AIRDROP">
@@ -260,17 +262,45 @@
     <Portuguese>Permite aos jogadores solicitar suprimentos via comboio</Portuguese>
     <Russian>Разрешает игрокам запрашивать припасы через конвой</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PR_RESTRICTION_BLACKLIST">
     <English>Never Requisition</English>
+    <Chinesesimp>永不可申领</Chinesesimp>
+    <Chinese>永不徵用</Chinese>
+    <Spanish>Nunca solicitar</Spanish>
+    <French>Ne jamais réquisitionner</French>
+    <Portuguese>Nunca requisitar</Portuguese>
+    <Russian>Никогда не запрашивать</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PR_RESTRICTION_BLACKLIST_COMMENT">
     <English>Names separated by commas that the tablet never offers, even when another list names them: vehicles, crates, soldiers and groups, as the Tablet Catalogue page shows them.</English>
+    <Chinesesimp>用逗号分隔的名称，平板永远不提供它们，即使其他列表中写了也一样：载具、箱子、士兵和小组，按“平板目录”页面显示的名称。</Chinesesimp>
+    <Chinese>以逗號分隔的名稱，平板永遠不會提供，即使其他清單列出它們：載具、箱子、士兵和小組，依平板型錄頁面顯示的名稱。</Chinese>
+    <Spanish>Nombres separados por comas que la tableta nunca ofrece, aunque otra lista los incluya: vehículos, cajas, soldados y grupos, tal como los muestra la página del Catálogo de la tableta.</Spanish>
+    <French>Noms séparés par des virgules que la tablette ne propose jamais, même si une autre liste les nomme: véhicules, caisses, soldats et groupes, tels que la page Catalogue de la tablette les affiche.</French>
+    <Portuguese>Nomes separados por vírgulas que o tablet nunca oferece, mesmo que outra lista os cite: veículos, caixas, soldados e grupos, como a página do Catálogo do tablet os mostra.</Portuguese>
+    <Russian>Названия через запятую, которые планшет никогда не предлагает, даже если они есть в другом списке: техника, ящики, солдаты и группы, как они названы на странице каталога планшета.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PR_RESTRICTION_WHITELIST">
     <English>Requisition Only These</English>
+    <Chinesesimp>仅可申领这些</Chinesesimp>
+    <Chinese>僅徵用這些</Chinese>
+    <Spanish>Solicitar solo estos</Spanish>
+    <French>Réquisitionner uniquement ceux-ci</French>
+    <Portuguese>Requisitar só estes</Portuguese>
+    <Russian>Запрашивать только это</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PR_RESTRICTION_WHITELIST_COMMENT">
     <English>Names separated by commas: vehicles, crates, soldiers and groups, as the Tablet Catalogue page shows them. When filled in, the tablet offers only these out of what your side or factions would normally get. Groups are narrowed only when this list names a group. Leave it empty for the full catalogue.</English>
+    <Chinesesimp>用逗号分隔的名称：载具、箱子、士兵和小组，按“平板目录”页面显示的名称。填写后，平板只从你的阵营或派系原本可获得的内容中提供这些。只有当此列表写有某个小组时，小组才会被缩减。留空则提供完整目录。</Chinesesimp>
+    <Chinese>以逗號分隔的名稱：載具、箱子、士兵和小組，依平板型錄頁面顯示的名稱。填寫後，平板只提供你方陣營或派系原本能取得的項目中的這些。只有清單列出某個小組時，小組才會被縮限。留空則為完整型錄。</Chinese>
+    <Spanish>Nombres separados por comas: vehículos, cajas, soldados y grupos, tal como los muestra la página del Catálogo de la tableta. Si se rellena, la tableta solo ofrece estos de lo que tu bando o facciones recibirían normalmente. Los grupos solo se limitan si esta lista nombra un grupo. Déjalo vacío para el catálogo completo.</Spanish>
+    <French>Noms séparés par des virgules: véhicules, caisses, soldats et groupes, tels que la page Catalogue de la tablette les affiche. Une fois rempli, la tablette ne propose que ceux-ci parmi ce que votre camp ou vos factions obtiendraient normalement. Les groupes ne sont restreints que si cette liste nomme un groupe. Laissez vide pour le catalogue complet.</French>
+    <Portuguese>Nomes separados por vírgulas: veículos, caixas, soldados e grupos, como a página do Catálogo do tablet os mostra. Quando preenchido, o tablet oferece só estes entre o que o seu lado ou facções receberiam normalmente. Os grupos só são restringidos quando esta lista cita um grupo. Deixe vazio para o catálogo completo.</Portuguese>
+    <Russian>Названия через запятую: техника, ящики, солдаты и группы, как они названы на странице каталога планшета. Если заполнено, планшет предлагает только их из того, что обычно доступно вашей стороне или фракциям. Группы сужаются, только если в списке названа группа. Оставьте пустым для полного каталога.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PR_SENDHOME">
@@ -299,7 +329,7 @@
     <Chinese>%1 名增援士兵正在返回。</Chinese>
     <Spanish>%1 refuerzos regresan.</Spanish>
     <French>%1 renforts repartent.</French>
-    <Portuguese>%1 reforços estão a regressar.</Portuguese>
+    <Portuguese>%1 reforços estão voltando para a base.</Portuguese>
     <Russian>Подкрепление (%1) возвращается.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
@@ -309,16 +339,17 @@
     <Chinese>請稍候，正在載入資料...</Chinese>
     <Spanish>Espera, cargando datos...</Spanish>
     <French>Veuillez patienter, chargement des données...</French>
-    <Portuguese>Aguarde, a carregar dados...</Portuguese>
+    <Portuguese>Aguarde, carregando dados...</Portuguese>
     <Russian>Подождите, загрузка данных...</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PR_UI_LOADING_PCT">
     <English>Please wait, loading %1%%...</English>
     <Chinesesimp>请稍候，正在加载 %1%%...</Chinesesimp>
     <Chinese>請稍候，正在載入 %1%%...</Chinese>
     <Spanish>Espera, cargando %1%%...</Spanish>
     <French>Veuillez patienter, chargement %1%%...</French>
-    <Portuguese>Aguarde, a carregar %1%%...</Portuguese>
+    <Portuguese>Aguarde, carregando %1%%...</Portuguese>
     <Russian>Подождите, загрузка %1%%...</Russian>
 </Key>
 <Key ID="STR_ALIVE_PR_UI_SENDING">
@@ -375,21 +406,23 @@
     <Portuguese>Ocultar detalhes</Portuguese>
     <Russian>Скрыть детали</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PR_UI_FORCEPOOL_FETCHING">
     <English>Current Force Pool: Fetching...</English>
     <Chinesesimp>当前兵力池：获取中...</Chinesesimp>
     <Chinese>目前兵力池：取得中...</Chinese>
     <Spanish>Reserva de fuerzas actual: obteniendo...</Spanish>
-    <French>Réserve de forces actuelle : récupération...</French>
+    <French>Réserve de forces actuelle: récupération...</French>
     <Portuguese>Reserva de forças atual: a obter...</Portuguese>
     <Russian>Текущий резерв сил: получение...</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PR_UI_FORCEPOOL">
     <English>Current Force Pool: %1</English>
     <Chinesesimp>当前兵力池：%1</Chinesesimp>
     <Chinese>目前兵力池：%1</Chinese>
     <Spanish>Reserva de fuerzas actual: %1</Spanish>
-    <French>Réserve de forces actuelle : %1</French>
+    <French>Réserve de forces actuelle: %1</French>
     <Portuguese>Reserva de forças atual: %1</Portuguese>
     <Russian>Текущий резерв сил: %1</Russian>
 </Key>
@@ -456,21 +489,23 @@
     <Portuguese>Tipo de entrega  -  Como o seu pedido será transportado</Portuguese>
     <Russian>Способ доставки  -  Как будет доставлен ваш запрос</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PR_UI_SUPPLY_HDR">
     <English>Supply List</English>
     <Chinesesimp>补给清单</Chinesesimp>
     <Chinese>補給清單</Chinese>
     <Spanish>Lista de suministros</Spanish>
     <French>Liste de ravitaillement</French>
-    <Portuguese>Lista de abastecimentos</Portuguese>
+    <Portuguese>Lista de suprimentos</Portuguese>
     <Russian>Список снабжения</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PR_UI_SEARCH_TIP">
     <English>Search every folder: type part of a name</English>
     <Chinesesimp>搜索所有文件夹：输入名称的一部分</Chinesesimp>
     <Chinese>搜尋所有資料夾：輸入名稱的一部分</Chinese>
     <Spanish>Buscar en todas las carpetas: escribe parte de un nombre</Spanish>
-    <French>Chercher dans tous les dossiers : tapez une partie du nom</French>
+    <French>Chercher dans tous les dossiers: tapez une partie du nom</French>
     <Portuguese>Procurar em todas as pastas: escreva parte de um nome</Portuguese>
     <Russian>Поиск по всем папкам: введите часть названия</Russian>
 </Key>
@@ -492,13 +527,14 @@
     <Portuguese>Carros</Portuguese>
     <Russian>Автомобили</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PR_KIND_TRUCK">
     <English>Trucks</English>
     <Chinesesimp>卡车</Chinesesimp>
     <Chinese>卡車</Chinese>
     <Spanish>Camiones</Spanish>
     <French>Camions</French>
-    <Portuguese>Camiões</Portuguese>
+    <Portuguese>Caminhões</Portuguese>
     <Russian>Грузовики</Russian>
 </Key>
 <Key ID="STR_ALIVE_PR_KIND_ARMOUR">
@@ -555,13 +591,14 @@
     <Portuguese>Fortificações</Portuguese>
     <Russian>Укрепления</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PR_KIND_SUPPLY">
     <English>Supply crates</English>
     <Chinesesimp>补给箱</Chinesesimp>
     <Chinese>補給箱</Chinese>
     <Spanish>Cajas de suministros</Spanish>
     <French>Caisses de ravitaillement</French>
-    <Portuguese>Caixas de abastecimento</Portuguese>
+    <Portuguese>Caixas de suprimentos</Portuguese>
     <Russian>Ящики снабжения</Russian>
 </Key>
 <Key ID="STR_ALIVE_PR_KIND_GEAR">
@@ -645,29 +682,65 @@
     <Portuguese>Remove o item selecionado da carga</Portuguese>
     <Russian>Убрать выбранное из груза</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PR_UI_DELETE">
     <English>Delete</English>
     <Chinesesimp>删除</Chinesesimp>
     <Chinese>刪除</Chinese>
     <Spanish>Eliminar</Spanish>
     <French>Supprimer</French>
-    <Portuguese>Eliminar</Portuguese>
+    <Portuguese>Excluir</Portuguese>
     <Russian>Удалить</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PR_RESTRICTION_ALSO">
     <English>Also Requisition</English>
+    <Chinesesimp>额外可申领</Chinesesimp>
+    <Chinese>額外徵用</Chinese>
+    <Spanish>Solicitar también</Spanish>
+    <French>Réquisitionner aussi</French>
+    <Portuguese>Também requisitar</Portuguese>
+    <Russian>Также запрашивать</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PR_RESTRICTION_ALSO_COMMENT">
     <English>Names separated by commas that the tablet offers on top of your side or faction catalogue, for example a crate or vehicle from another faction. Also gets past Requisition Only These; Never Requisition still wins. A group must be from your side and needs its faction too, written Faction&gt;Group as the Tablet Catalogue page shows it.</English>
+    <Chinesesimp>用逗号分隔的名称，平板在你的阵营或派系目录之外额外提供它们，例如其他派系的箱子或载具。也可以突破“仅可申领这些”；“永不可申领”仍然优先。小组必须来自你的阵营，并且还要写上其派系，按“平板目录”页面的显示写成 Faction&gt;Group。</Chinesesimp>
+    <Chinese>以逗號分隔的名稱，平板會在你方陣營或派系型錄之外額外提供，例如其他派系的箱子或載具。也能越過「僅徵用這些」；「永不徵用」仍然優先。小組必須屬於你方陣營，且要附上派系，寫成 Faction&gt;Group，如平板型錄頁面所示。</Chinese>
+    <Spanish>Nombres separados por comas que la tableta ofrece además del catálogo de tu bando o facción, por ejemplo una caja o un vehículo de otra facción. También se saltan Solicitar solo estos; Nunca solicitar sigue mandando. Un grupo debe ser de tu bando y también necesita su facción, escrito Facción&gt;Grupo como lo muestra la página del Catálogo de la tableta.</Spanish>
+    <French>Noms séparés par des virgules que la tablette propose en plus du catalogue de votre camp ou faction, par exemple une caisse ou un véhicule d'une autre faction. Passe aussi outre Réquisitionner uniquement ceux-ci; Ne jamais réquisitionner l'emporte toujours. Un groupe doit être de votre camp et nécessite aussi sa faction, écrite Faction&gt;Groupe comme la page Catalogue de la tablette l'affiche.</French>
+    <Portuguese>Nomes separados por vírgulas que o tablet oferece além do catálogo do seu lado ou facção, por exemplo uma caixa ou veículo de outra facção. Também passa por cima de Requisitar só estes; Nunca requisitar ainda prevalece. Um grupo precisa ser do seu lado e também precisa da facção, escrito Facção&gt;Grupo como a página do Catálogo do tablet mostra.</Portuguese>
+    <Russian>Названия через запятую, которые планшет предлагает сверх каталога вашей стороны или фракции, например ящик или технику другой фракции. Обходит и «Запрашивать только это»; «Никогда не запрашивать» по-прежнему сильнее. Группа должна быть вашей стороны и требует указать фракцию в виде Faction&gt;Group, как на странице каталога планшета.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PR_CATALOGUE">
     <English>Tablet Catalogue</English>
+    <Chinesesimp>平板目录</Chinesesimp>
+    <Chinese>平板型錄</Chinese>
+    <Spanish>Catálogo de la tableta</Spanish>
+    <French>Catalogue de la tablette</French>
+    <Portuguese>Catálogo do tablet</Portuguese>
+    <Russian>Каталог планшета</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PR_CATALOGUE_COMMENT">
     <English>Nothing to fill in here. This opens the Build and Supply Catalogue in your browser: every vehicle, crate, soldier and group the tablet can offer, with the names to put in Requisition Only These, Never Requisition and Also Requisition, further down this section.</English>
+    <Chinesesimp>这里无需填写。它会在浏览器中打开建造与补给目录：平板可提供的所有载具、箱子、士兵和小组，以及要填写到本节下方“仅可申领这些”“永不可申领”和“额外可申领”中的名称。</Chinesesimp>
+    <Chinese>這裡不用填任何東西。它會在瀏覽器中開啟建造與補給型錄：平板能提供的每一種載具、箱子、士兵和小組，以及要填入本區段下方「僅徵用這些」、「永不徵用」和「額外徵用」的名稱。</Chinese>
+    <Spanish>Aquí no hay nada que rellenar. Abre en tu navegador el Catálogo de construcción y suministros: todos los vehículos, cajas, soldados y grupos que puede ofrecer la tableta, con los nombres que puedes poner en Solicitar solo estos, Nunca solicitar y Solicitar también, más abajo en esta sección.</Spanish>
+    <French>Rien à remplir ici. Ceci ouvre le Catalogue de construction et de ravitaillement dans votre navigateur: chaque véhicule, caisse, soldat et groupe que la tablette peut proposer, avec les noms à mettre dans Réquisitionner uniquement ceux-ci, Ne jamais réquisitionner et Réquisitionner aussi, plus bas dans cette section.</French>
+    <Portuguese>Nada para preencher aqui. Isto abre o Catálogo de construção e suprimentos no seu navegador: todo veículo, caixa, soldado e grupo que o tablet pode oferecer, com os nomes para colocar em Requisitar só estes, Nunca requisitar e Também requisitar, mais abaixo nesta seção.</Portuguese>
+    <Russian>Здесь ничего заполнять не нужно. Открывает в браузере каталог построек и снабжения: вся техника, ящики, солдаты и группы, которые может предложить планшет, с названиями для полей «Запрашивать только это», «Никогда не запрашивать» и «Также запрашивать» ниже в этом разделе.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PR_CATALOGUE_OPEN">
     <English>Open the catalogue (fill in below)</English>
+    <Chinesesimp>打开目录（在下面填写）</Chinesesimp>
+    <Chinese>開啟型錄（在下方填寫）</Chinese>
+    <Spanish>Abrir el catálogo (rellenar abajo)</Spanish>
+    <French>Ouvrir le catalogue (à remplir ci-dessous)</French>
+    <Portuguese>Abrir o catálogo (preencha abaixo)</Portuguese>
+    <Russian>Открыть каталог (заполните ниже)</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB">
@@ -676,149 +749,471 @@
     <Chinese>後勤樞紐</Chinese>
     <Spanish>Centro logístico</Spanish>
     <French>Centre logistique</French>
-    <Portuguese>Hub de logística</Portuguese>
+    <Portuguese>Centro logístico</Portuguese>
     <Russian>Логистический узел</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_UI_MANAGE">
     <English>Manage Hub</English>
+    <Chinesesimp>管理枢纽</Chinesesimp>
+    <Chinese>管理樞紐</Chinese>
+    <Spanish>Gestionar centro</Spanish>
+    <French>Gérer le centre</French>
+    <Portuguese>Gerenciar centro</Portuguese>
+    <Russian>Управление узлом</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_UI_NAME">
     <English>Name</English>
+    <Chinesesimp>名称</Chinesesimp>
+    <Chinese>名稱</Chinese>
+    <Spanish>Nombre</Spanish>
+    <French>Nom</French>
+    <Portuguese>Nome</Portuguese>
+    <Russian>Название</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_UI_NAME_TIP">
     <English>Shown on the map and in this window. Leave it empty for the grid.</English>
+    <Chinesesimp>显示在地图上和此窗口中。留空则显示网格坐标。</Chinesesimp>
+    <Chinese>顯示在地圖上和這個視窗中。留空則使用座標。</Chinese>
+    <Spanish>Aparece en el mapa y en esta ventana. Déjalo vacío para usar la cuadrícula.</Spanish>
+    <French>Affiché sur la carte et dans cette fenêtre. Laissez vide pour afficher la grille.</French>
+    <Portuguese>Mostrado no mapa e nesta janela. Deixe vazio para usar a grade.</Portuguese>
+    <Russian>Показывается на карте и в этом окне. Оставьте пустым, чтобы был квадрат.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_UI_RENAME">
     <English>Rename</English>
+    <Chinesesimp>重命名</Chinesesimp>
+    <Chinese>重新命名</Chinese>
+    <Spanish>Renombrar</Spanish>
+    <French>Renommer</French>
+    <Portuguese>Renomear</Portuguese>
+    <Russian>Переименовать</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_UI_PERMISSIONS">
     <English>Permissions</English>
+    <Chinesesimp>权限</Chinesesimp>
+    <Chinese>權限</Chinese>
+    <Spanish>Permisos</Spanish>
+    <French>Autorisations</French>
+    <Portuguese>Permissões</Portuguese>
+    <Russian>Права доступа</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_UI_COLLECT">
     <English>Collect</English>
+    <Chinesesimp>领取</Chinesesimp>
+    <Chinese>領取</Chinese>
+    <Spanish>Recoger</Spanish>
+    <French>Récupérer</French>
+    <Portuguese>Coletar</Portuguese>
+    <Russian>Забрать</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_UI_COLLECT_TIP_OFF">
     <English>This hub isn't synced to Player Combat Logistics, so nothing can be collected here</English>
+    <Chinesesimp>此枢纽未同步到玩家战斗后勤，因此无法在此领取任何东西</Chinesesimp>
+    <Chinese>這個樞紐沒有同步到玩家戰鬥後勤，所以這裡無法領取任何東西</Chinese>
+    <Spanish>Este centro no está sincronizado con Logística de combate del jugador, así que aquí no se puede recoger nada</Spanish>
+    <French>Ce centre n'est pas synchronisé avec la Logistique de combat joueur, rien ne peut donc y être récupéré</French>
+    <Portuguese>Este centro não está sincronizado com a Logística de combate do jogador, então nada pode ser coletado aqui</Portuguese>
+    <Russian>Этот узел не синхронизирован с модулем «Боевое снабжение игрока», поэтому забрать здесь ничего нельзя</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_UI_COLLECT_TIP_DOWN">
     <English>The hub is down until it's repaired</English>
+    <Chinesesimp>枢纽在修复之前处于停用状态</Chinesesimp>
+    <Chinese>樞紐已停擺，修復後才能使用</Chinese>
+    <Spanish>El centro está fuera de servicio hasta que lo reparen</Spanish>
+    <French>Le centre est hors service jusqu'à sa réparation</French>
+    <Portuguese>O centro está fora de operação até ser reparado</Portuguese>
+    <Russian>Узел не работает, пока его не отремонтируют</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_UI_COLLECT_TIP_NOT_YOU">
     <English>Who Can Collect doesn't let you collect here</English>
+    <Chinesesimp>“谁可以领取”不允许你在此领取</Chinesesimp>
+    <Chinese>「誰可以領取」不允許你在此領取</Chinese>
+    <Spanish>Quién puede recoger no te permite recoger aquí</Spanish>
+    <French>Le réglage Qui peut récupérer ne vous permet pas de récupérer ici</French>
+    <Portuguese>Quem pode coletar não permite que você colete aqui</Portuguese>
+    <Russian>Настройка «Кто может забирать» не позволяет вам забирать здесь</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_UI_DISMANTLE">
     <English>Dismantle</English>
+    <Chinesesimp>拆除</Chinesesimp>
+    <Chinese>拆除</Chinese>
+    <Spanish>Desmontar</Spanish>
+    <French>Démonter</French>
+    <Portuguese>Desmontar</Portuguese>
+    <Russian>Разобрать</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_UI_DISMANTLE_AGAIN">
     <English>Press again</English>
+    <Chinesesimp>再按一次</Chinesesimp>
+    <Chinese>再按一次</Chinese>
+    <Spanish>Pulsa otra vez</Spanish>
+    <French>Appuyez encore</French>
+    <Portuguese>Aperte de novo</Portuguese>
+    <Russian>Нажмите ещё раз</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_UI_DISMANTLE_CONFIRM">
     <English>Press Dismantle again within 10 s to take %1 down. Nothing can be collected there until it is repaired.</English>
+    <Chinesesimp>在 10 秒内再次按“拆除”即可拆掉%1。修复之前无法在那里领取任何东西。</Chinesesimp>
+    <Chinese>10 秒內再按一次「拆除」即可拆掉 %1。修復前那裡無法領取任何東西。</Chinese>
+    <Spanish>Pulsa Desmontar otra vez antes de 10 s para retirar %1. No se podrá recoger nada allí hasta que se repare.</Spanish>
+    <French>Appuyez à nouveau sur Démonter dans les 10 s pour démonter %1. Rien ne pourra y être récupéré tant qu'il n'est pas réparé.</French>
+    <Portuguese>Pressione Desmontar de novo em até 10 s para desmontar %1. Nada poderá ser coletado ali até que seja reparado.</Portuguese>
+    <Russian>Нажмите «Разобрать» ещё раз в течение 10 с, чтобы снести %1. Пока его не отремонтируют, забрать там ничего нельзя.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_UI_CLOSE">
     <English>Close</English>
+    <Chinesesimp>关闭</Chinesesimp>
+    <Chinese>關閉</Chinese>
+    <Spanish>Cerrar</Spanish>
+    <French>Fermer</French>
+    <Portuguese>Fechar</Portuguese>
+    <Russian>Закрыть</Russian>
 </Key>
 <Key ID="STR_ALIVE_HUB_UI_APPLY">
     <English>Apply</English>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_UI_NOT_ALLOWED">
     <English>Only admins, and players Who Can Dismantle lets in, can change this hub</English>
+    <Chinesesimp>只有管理员以及“谁可以拆除”放行的玩家可以更改此枢纽</Chinesesimp>
+    <Chinese>只有管理員和「誰可以拆除」允許的玩家能變更這個樞紐</Chinese>
+    <Spanish>Solo los administradores y los jugadores que Quién puede desmontar deja pasar pueden cambiar este centro</Spanish>
+    <French>Seuls les admins, et les joueurs autorisés par Qui peut démonter, peuvent modifier ce centre</French>
+    <Portuguese>Só admins, e jogadores liberados por Quem pode desmontar, podem alterar este centro</Portuguese>
+    <Russian>Изменить этот узел могут только администраторы и игроки, которых допускает «Кто может свернуть»</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_UI_STATUS">
     <English>Side: %1&lt;br/&gt;State: %2&lt;br/&gt;Who can collect: %3&lt;br/&gt;Offers: %4&lt;br/&gt;AI Commanders supply from it: %5&lt;br/&gt;Grid: %6</English>
+    <Chinesesimp>阵营：%1&lt;br/&gt;状态：%2&lt;br/&gt;谁可以领取：%3&lt;br/&gt;提供：%4&lt;br/&gt;AI 指挥官从此补给：%5&lt;br/&gt;网格：%6</Chinesesimp>
+    <Chinese>陣營：%1&lt;br/&gt;狀態：%2&lt;br/&gt;誰可以領取：%3&lt;br/&gt;提供：%4&lt;br/&gt;AI 指揮官是否由此補給：%5&lt;br/&gt;座標：%6</Chinese>
+    <Spanish>Bando: %1&lt;br/&gt;Estado: %2&lt;br/&gt;Pueden recoger: %3&lt;br/&gt;Ofrece: %4&lt;br/&gt;Los comandantes IA se abastecen de él: %5&lt;br/&gt;Cuadrícula: %6</Spanish>
+    <French>Camp: %1&lt;br/&gt;État: %2&lt;br/&gt;Qui peut récupérer: %3&lt;br/&gt;Propose: %4&lt;br/&gt;Les commandants IA s'y ravitaillent: %5&lt;br/&gt;Grille: %6</French>
+    <Portuguese>Lado: %1&lt;br/&gt;Estado: %2&lt;br/&gt;Quem pode coletar: %3&lt;br/&gt;Oferece: %4&lt;br/&gt;Comandantes IA abastecem a partir dele: %5&lt;br/&gt;Grade: %6</Portuguese>
+    <Russian>Сторона: %1&lt;br/&gt;Состояние: %2&lt;br/&gt;Кто может забирать: %3&lt;br/&gt;Предлагает: %4&lt;br/&gt;ИИ-командиры снабжаются из него: %5&lt;br/&gt;Квадрат: %6</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_UI_WORKING">
     <English>working</English>
+    <Chinesesimp>处理中</Chinesesimp>
+    <Chinese>處理中</Chinese>
+    <Spanish>operativo</Spanish>
+    <French>en service</French>
+    <Portuguese>funcionando</Portuguese>
+    <Russian>работает</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_UI_DOWN">
     <English>down</English>
+    <Chinesesimp>停用</Chinesesimp>
+    <Chinese>停用</Chinese>
+    <Spanish>fuera de servicio</Spanish>
+    <French>hors service</French>
+    <Portuguese>fora de serviço</Portuguese>
+    <Russian>не работает</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_UI_DOWN_BACK">
     <English>down, back in about %1 min</English>
+    <Chinesesimp>停用，约 %1 分钟后恢复</Chinesesimp>
+    <Chinese>停用，約 %1 分鐘後恢復</Chinese>
+    <Spanish>fuera de servicio, vuelve en unos %1 min</Spanish>
+    <French>hors service, retour dans environ %1 min</French>
+    <Portuguese>fora, volta em cerca de %1 min</Portuguese>
+    <Russian>не работает, вернётся примерно через %1 мин</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_UI_DOWN_SOON">
     <English>down, back any moment</English>
+    <Chinesesimp>停用，随时可能恢复</Chinesesimp>
+    <Chinese>停用，即將恢復</Chinese>
+    <Spanish>fuera de servicio, a punto de volver</Spanish>
+    <French>hors service, retour imminent</French>
+    <Portuguese>fora, volta a qualquer momento</Portuguese>
+    <Russian>не работает, вернётся с минуты на минуту</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_UI_COLLECT_OFF">
     <English>nobody (not synced to Player Combat Logistics)</English>
+    <Chinesesimp>无人（未同步到玩家战斗后勤）</Chinesesimp>
+    <Chinese>沒有人（未同步到玩家戰鬥後勤）</Chinese>
+    <Spanish>nadie (sin sincronizar con Logística de combate del jugador)</Spanish>
+    <French>personne (non synchronisé avec la Logistique de combat joueur)</French>
+    <Portuguese>ninguém (não sincronizado com a Logística de combate do jogador)</Portuguese>
+    <Russian>никто (не синхронизирован с модулем «Боевое снабжение игрока»)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_UI_WHO_SIDE">
     <English>Anyone on the side</English>
+    <Chinesesimp>阵营内任何人</Chinesesimp>
+    <Chinese>陣營內任何人</Chinese>
+    <Spanish>Cualquiera del bando</Spanish>
+    <French>N'importe qui du camp</French>
+    <Portuguese>Qualquer um do lado</Portuguese>
+    <Russian>Любой на стороне</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_UI_WHO_LEADER">
     <English>Group leaders</English>
+    <Chinesesimp>小队长</Chinesesimp>
+    <Chinese>小隊長</Chinese>
+    <Spanish>Líderes de grupo</Spanish>
+    <French>Chefs de groupe</French>
+    <Portuguese>Líderes de grupo</Portuguese>
+    <Russian>Командиры групп</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_UI_WHO_OWNER">
     <English>Whoever placed it</English>
+    <Chinesesimp>放置它的人</Chinesesimp>
+    <Chinese>放置它的人</Chinese>
+    <Spanish>Quien lo colocó</Spanish>
+    <French>Celui qui l'a placé</French>
+    <Portuguese>Quem o colocou</Portuguese>
+    <Russian>Тот, кто его поставил</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_UI_WHO_ITEM">
     <English>Access item carriers</English>
+    <Chinesesimp>携带访问物品者</Chinesesimp>
+    <Chinese>持有存取物品者</Chinese>
+    <Spanish>Quienes lleven objeto de acceso</Spanish>
+    <French>Porteurs d'un objet d'accès</French>
+    <Portuguese>Quem carrega o item de acesso</Portuguese>
+    <Russian>Носители предмета доступа</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_UI_WHO_LIST">
     <English>Players on the list</English>
+    <Chinesesimp>名单上的玩家</Chinesesimp>
+    <Chinese>清單上的玩家</Chinese>
+    <Spanish>Jugadores de la lista</Spanish>
+    <French>Joueurs de la liste</French>
+    <Portuguese>Jogadores da lista</Portuguese>
+    <Russian>Игроки из списка</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_UI_WHO_NOBODY">
     <English>admins only</English>
+    <Chinesesimp>仅限管理员</Chinesesimp>
+    <Chinese>僅限管理員</Chinese>
+    <Spanish>solo admins</Spanish>
+    <French>admins uniquement</French>
+    <Portuguese>só admins</Portuguese>
+    <Russian>только админы</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_UI_YOU_MAY">
     <English>you can</English>
+    <Chinesesimp>你可以</Chinesesimp>
+    <Chinese>你可以</Chinese>
+    <Spanish>tú puedes</Spanish>
+    <French>vous pouvez</French>
+    <Portuguese>você pode</Portuguese>
+    <Russian>вы можете</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_UI_YOU_MAY_NOT">
     <English>not you</English>
+    <Chinesesimp>你不行</Chinesesimp>
+    <Chinese>你不行</Chinese>
+    <Spanish>tú no</Spanish>
+    <French>pas vous</French>
+    <Portuguese>você não pode</Portuguese>
+    <Russian>вам нельзя</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_UI_CAT_ALL">
     <English>everything the tablet offers</English>
+    <Chinesesimp>平板提供的全部内容</Chinesesimp>
+    <Chinese>平板提供的所有項目</Chinese>
+    <Spanish>todo lo que ofrece la tableta</Spanish>
+    <French>tout ce que la tablette propose</French>
+    <Portuguese>tudo o que o tablet oferece</Portuguese>
+    <Russian>всё, что предлагает планшет</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_UI_CAT_RULES">
     <English>the tablet's catalogue with %1 in Only These, %2 in Never, %3 in Also</English>
+    <Chinesesimp>平板目录（“仅这些”中 %1 项，“从不”中 %2 项，“额外”中 %3 项）</Chinesesimp>
+    <Chinese>平板型錄，其中「僅這些」有 %1 項、「永不」有 %2 項、「另外」有 %3 項</Chinese>
+    <Spanish>el catálogo de la tableta con %1 en Solo estos, %2 en Nunca y %3 en También</Spanish>
+    <French>le catalogue de la tablette avec %1 dans Uniquement ceux-ci, %2 dans Jamais, %3 dans Aussi</French>
+    <Portuguese>o catálogo do tablet com %1 em Só estes, %2 em Nunca, %3 em Também</Portuguese>
+    <Russian>каталог планшета: %1 в «Только это», %2 в «Никогда», %3 в «Также»</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_UI_YES">
     <English>yes</English>
+    <Chinesesimp>是</Chinesesimp>
+    <Chinese>是</Chinese>
+    <Spanish>sí</Spanish>
+    <French>oui</French>
+    <Portuguese>sim</Portuguese>
+    <Russian>да</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_UI_NO">
     <English>no</English>
+    <Chinesesimp>否</Chinesesimp>
+    <Chinese>否</Chinese>
+    <Spanish>no</Spanish>
+    <French>non</French>
+    <Portuguese>não</Portuguese>
+    <Russian>нет</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_UI_PERM_TITLE">
     <English>Permissions: %1</English>
+    <Chinesesimp>权限：%1</Chinesesimp>
+    <Chinese>權限：%1</Chinese>
+    <Spanish>Permisos: %1</Spanish>
+    <French>Autorisations: %1</French>
+    <Portuguese>Permissões: %1</Portuguese>
+    <Russian>Права доступа: %1</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_UI_PERM_NOTE">
     <English>Changes every hub of this module (%1). Kept over a restart when the mission saves, with ALiVE Data or with Player FOBs set to Persistent, until Use module settings is pressed. Admins can always collect and dismantle.</English>
+    <Chinesesimp>更改此模块的所有枢纽（%1 个）。任务保存时（使用 ALiVE 数据，或玩家 FOB 设为持久性）重启后仍会保留，直到按下“使用模块设置”。管理员始终可以领取和拆除。</Chinesesimp>
+    <Chinese>變更本模組的每個樞紐（%1 個）。任務有存檔時（使用 ALiVE 資料，或玩家 FOB 設為持久化）重啟後仍保留，直到按下「使用模組設定」。管理員一律可以領取和拆除。</Chinese>
+    <Spanish>Cambia todos los centros de este módulo (%1). Se conserva tras un reinicio si la misión guarda, con ALiVE Data o con FOB de jugadores en Persistente, hasta que se pulse Usar ajustes del módulo. Los administradores siempre pueden recoger y desmontar.</Spanish>
+    <French>Change tous les centres de ce module (%1). Conservé après un redémarrage quand la mission sauvegarde, avec les Données ALiVE ou avec FOB des joueurs en Persistant, jusqu'à ce que vous appuyiez sur Utiliser les réglages du module. Les admins peuvent toujours récupérer et démonter.</French>
+    <Portuguese>Altera todos os centros deste módulo (%1). Mantido após um reinício quando a missão salva, com o módulo Dados do ALiVE ou com FOBs do jogador definido como Persistente, até que Usar configurações do módulo seja pressionado. Admins sempre podem coletar e desmontar.</Portuguese>
+    <Russian>Меняет все узлы этого модуля (%1). Сохраняется после перезапуска, когда миссия сохраняется («Данные ALiVE» или «FOB игроков» в режиме «Сохраняемый»), пока не нажато «Настройки модуля». Администраторы всегда могут забирать и разбирать.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_RENAMED">
     <English>The hub is now called %1</English>
+    <Chinesesimp>该枢纽现在名为 %1</Chinesesimp>
+    <Chinese>此樞紐現在名為 %1</Chinese>
+    <Spanish>El centro ahora se llama %1</Spanish>
+    <French>Le centre s'appelle maintenant %1</French>
+    <Portuguese>O centro agora se chama %1</Portuguese>
+    <Russian>Узел теперь называется %1</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_RENAME_CLEARED">
     <English>The hub's name is cleared; it shows its grid again</English>
+    <Chinesesimp>枢纽名称已清除；重新显示其网格坐标</Chinesesimp>
+    <Chinese>樞紐名稱已清除；它會重新顯示座標</Chinese>
+    <Spanish>Se ha borrado el nombre del centro; vuelve a mostrar su cuadrícula</Spanish>
+    <French>Le nom du centre est effacé; il affiche à nouveau sa grille</French>
+    <Portuguese>O nome do centro foi apagado; ele mostra a grade de novo</Portuguese>
+    <Russian>Название узла сброшено; он снова показывает свой квадрат</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_REFUSED_ADMIN">
     <English>Only an admin can change who can collect at and dismantle Logistics Hubs.</English>
+    <Chinesesimp>只有管理员可以更改谁可以在后勤枢纽领取和拆除。</Chinesesimp>
+    <Chinese>只有管理員能變更誰可以在後勤樞紐領取和拆除。</Chinese>
+    <Spanish>Solo un administrador puede cambiar quién puede recoger y desmontar en los centros logísticos.</Spanish>
+    <French>Seul un admin peut changer qui peut récupérer aux Centres logistiques et les démonter.</French>
+    <Portuguese>Só um admin pode mudar quem pode coletar e desmontar Centros logísticos.</Portuguese>
+    <Russian>Только администратор может менять, кто забирает на логистических узлах и разбирает их.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_UI_PERM_ADMIN">
     <English>Only admins can change who can collect and dismantle</English>
+    <Chinesesimp>只有管理员可以更改谁可以领取和拆除</Chinesesimp>
+    <Chinese>只有管理員能變更誰可以領取和拆除</Chinese>
+    <Spanish>Solo los administradores pueden cambiar quién puede recoger y desmontar</Spanish>
+    <French>Seuls les admins peuvent changer qui peut récupérer et démonter</French>
+    <Portuguese>Só admins podem mudar quem pode coletar e desmontar</Portuguese>
+    <Russian>Только администраторы могут менять, кто может забирать и разбирать</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_REFUSED_NOT_ALLOWED">
     <English>You can't change this hub: only admins, and players Who Can Dismantle lets in, can</English>
+    <Chinesesimp>你无法更改此枢纽：只有管理员以及“谁可以拆除”放行的玩家可以</Chinesesimp>
+    <Chinese>你無法變更這個樞紐：只有管理員和「誰可以拆除」允許的玩家可以</Chinese>
+    <Spanish>No puedes cambiar este centro: solo pueden los administradores y los jugadores que Quién puede desmontar deja pasar</Spanish>
+    <French>Vous ne pouvez pas modifier ce centre: seuls les admins, et les joueurs autorisés par Qui peut démonter, le peuvent</French>
+    <Portuguese>Você não pode alterar este centro: só admins, e jogadores liberados por Quem pode desmontar, podem</Portuguese>
+    <Russian>Вы не можете изменить этот узел: это могут только администраторы и игроки, которых допускает «Кто может свернуть»</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_PERMISSIONS_SET_BOTH">
     <English>Who can collect and who can dismantle are changed on %1 Logistics Hub module(s)</English>
+    <Chinesesimp>已在 %1 个后勤枢纽模块上更改谁可以领取和谁可以拆除</Chinesesimp>
+    <Chinese>%1 個後勤樞紐模組的領取和拆除權限已變更</Chinese>
+    <Spanish>Se ha cambiado quién puede recoger y quién puede desmontar en %1 módulo(s) de Centro logístico</Spanish>
+    <French>Qui peut récupérer et qui peut démonter ont été modifiés sur %1 module(s) Centre logistique</French>
+    <Portuguese>Quem pode coletar e quem pode desmontar são alterados em %1 módulo(s) Centro logístico</Portuguese>
+    <Russian>Права на получение и разборку изменены на %1 модулях логистических узлов</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_MARKER">
     <English>Logistics Hub %1</English>
+    <Chinesesimp>后勤枢纽 %1</Chinesesimp>
+    <Chinese>後勤樞紐 %1</Chinese>
+    <Spanish>Centro logístico %1</Spanish>
+    <French>Centre logistique %1</French>
+    <Portuguese>Centro logístico %1</Portuguese>
+    <Russian>Логистический узел %1</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_COMMENT">
     <English>The objects synced to this module are logistics hubs. A player of the hub's side standing at one can choose Collect at a Hub on the Player Logistics tablet: the requisition is set out beside them straight away, with no convoy and no wait, and paid from the force pool as a delivery would be. Sync the hub objects (static objects, not vehicles) and Player Combat Logistics to this module. Military Logistics must serve the hub's side, as it pays for what is collected. Sync Military Logistics to this module too and the hubs become supply points: AI convoys and helicopter inserts set out from whichever is nearer, a hub or the HQ.</English>
+    <Chinesesimp>同步到本模块的物体就是后勤枢纽。站在某个枢纽处的己方玩家可以在玩家后勤平板上选择“在枢纽领取”：申领的物资立即摆放在其身旁，无需车队，无需等待，并像送货一样从兵力池支付。请把枢纽物体（静态物体，不是载具）和玩家战斗后勤同步到本模块。军事后勤必须为枢纽所属阵营服务，因为由它支付领取的物资。把军事后勤也同步到本模块，枢纽就会成为补给点：AI 车队和直升机投送会从枢纽与指挥部中较近者出发。</Chinesesimp>
+    <Chinese>同步到本模組的物件就是後勤樞紐。站在樞紐旁的該陣營玩家可以在玩家後勤平板上選擇「在樞紐領取」：徵用品會立刻放在身旁，不需車隊也不用等待，費用和運送一樣從兵力池支付。把樞紐物件（靜態物件，不是載具）和玩家戰鬥後勤同步到本模組。軍事後勤必須服務該樞紐的陣營，因為領取的東西由它支付。也把軍事後勤同步到本模組，樞紐就會成為補給點：AI 車隊和直升機投入會從較近的那一處（樞紐或指揮部）出發。</Chinese>
+    <Spanish>Los objetos sincronizados con este módulo son centros logísticos. Un jugador del bando del centro que esté junto a uno puede elegir Recoger en un centro en la tableta de Logística del Jugador: el pedido se deja a su lado al momento, sin convoy ni espera, y se paga de la reserva de fuerzas como una entrega. Sincroniza con este módulo los objetos del centro (objetos estáticos, no vehículos) y Logística de combate del jugador. La Logística militar debe servir al bando del centro, ya que paga lo que se recoge. Sincroniza también Logística militar con este módulo y los centros pasan a ser puntos de suministro: los convoyes de IA y las inserciones en helicóptero salen del que esté más cerca, un centro o el cuartel general.</Spanish>
+    <French>Les objets synchronisés avec ce module sont des centres logistiques. Un joueur du camp du centre qui se tient à côté peut choisir Récupérer à un centre sur la tablette Logistique Joueur: la réquisition est disposée aussitôt à côté de lui, sans convoi ni attente, et payée sur la réserve de forces comme le serait une livraison. Synchronisez les objets du centre (objets statiques, pas des véhicules) et la Logistique de combat joueur avec ce module. La Logistique militaire doit servir le camp du centre, puisqu'elle paie ce qui est récupéré. Synchronisez aussi la Logistique militaire avec ce module et les centres deviennent des points de ravitaillement: les convois et insertions par hélicoptère de l'IA partent du plus proche, un centre ou le QG.</French>
+    <Portuguese>Os objetos sincronizados com este módulo são centros logísticos. Um jogador do lado do centro junto a um deles pode escolher Coletar em um centro no tablet de Logística do Jogador: a requisição é colocada ao lado dele na hora, sem comboio e sem espera, e paga com a reserva de forças como uma entrega seria. Sincronize os objetos do centro (objetos estáticos, não veículos) e a Logística de combate do jogador com este módulo. A Logística militar precisa atender o lado do centro, pois paga pelo que é coletado. Sincronize também a Logística militar com este módulo e os centros viram pontos de suprimento: comboios de IA e inserções por helicóptero partem do que estiver mais perto, um centro ou o QG.</Portuguese>
+    <Russian>Объекты, синхронизированные с этим модулем, становятся логистическими узлами. Игрок стороны узла, стоящий у него, может выбрать «Забрать на узле» на планшете логистики игрока: заказ выставляется рядом сразу, без конвоя и ожидания, и оплачивается из резерва сил, как при доставке. Синхронизируйте с модулем объекты узла (статичные объекты, не технику) и модуль «Боевое снабжение игрока». Военная логистика должна обслуживать сторону узла, так как она платит за полученное. Если синхронизировать с этим модулем и военную логистику, узлы станут пунктами снабжения: конвои ИИ и вертолётные поставки будут выходить из того, что ближе, - узла или штаба.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_SIDE">
     <English>Side</English>
+    <Chinesesimp>阵营</Chinesesimp>
+    <Chinese>陣營</Chinese>
+    <Spanish>Bando</Spanish>
+    <French>Camp</French>
+    <Portuguese>Lado</Portuguese>
+    <Russian>Сторона</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_SIDE_COMMENT">
     <English>The side the hubs belong to. Only that side's players can collect at them, and only from that side's factions.</English>
+    <Chinesesimp>枢纽所属的阵营。只有该阵营的玩家能在此领取，且只能领取该阵营派系的物资。</Chinesesimp>
+    <Chinese>樞紐所屬的陣營。只有該陣營的玩家能在此領取，且只能領取該陣營派系的物品。</Chinese>
+    <Spanish>El bando al que pertenecen los centros. Solo los jugadores de ese bando pueden recoger en ellos, y solo de facciones de ese bando.</Spanish>
+    <French>Le camp auquel appartiennent les centres. Seuls les joueurs de ce camp peuvent y récupérer, et uniquement depuis les factions de ce camp.</French>
+    <Portuguese>O lado a que os centros pertencem. Só os jogadores desse lado podem coletar neles, e só das facções desse lado.</Portuguese>
+    <Russian>Сторона, которой принадлежат узлы. Забирать на них могут только игроки этой стороны и только из фракций этой стороны.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_RADIUS">
     <English>Collect Radius (m)</English>
+    <Chinesesimp>领取半径 (米)</Chinesesimp>
+    <Chinese>領取半徑（公尺）</Chinese>
+    <Spanish>Radio de recogida (m)</Spanish>
+    <French>Rayon de collecte (m)</French>
+    <Portuguese>Raio de coleta (m)</Portuguese>
+    <Russian>Радиус получения (м)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_RADIUS_COMMENT">
     <English>How close to a hub a player must stand to collect there, from 2 to 200 metres (30 if left alone). Within it the tablet opens without an access item, if Who Can Collect lets the player in.</English>
+    <Chinesesimp>玩家须站在距枢纽多近才能在那里领取，2 到 200 米（不改动则为 30）。在此范围内，只要“谁可以领取”放行该玩家，无需访问物品即可打开平板。</Chinesesimp>
+    <Chinese>玩家要離樞紐多近才能在那裡領取，2 到 200 公尺（不改則為 30）。在此範圍內，只要「誰可以領取」允許，即使沒有存取物品也能開啟平板。</Chinese>
+    <Spanish>A qué distancia de un centro debe estar un jugador para recoger en él, de 2 a 200 metros (30 si no se cambia). Dentro de ella la tableta se abre sin artículo de acceso, si Quién puede recoger deja pasar al jugador.</Spanish>
+    <French>À quelle distance d'un centre un joueur doit se tenir pour y récupérer, de 2 à 200 mètres (30 si non modifié). Dans ce rayon, la tablette s'ouvre sans objet d'accès, si Qui peut récupérer autorise le joueur.</French>
+    <Portuguese>A que distância de um centro o jogador precisa estar para coletar ali, de 2 a 200 metros (30 se não for alterado). Dentro dessa distância o tablet abre sem item de acesso, se Quem pode coletar deixar o jogador entrar.</Portuguese>
+    <Russian>Насколько близко игрок должен стоять к узлу, чтобы забирать, от 2 до 200 метров (по умолчанию 30). В этих пределах планшет открывается без предмета доступа, если «Кто может забирать» допускает игрока.</Russian>
 </Key>
 <Key ID="STR_ALIVE_HUB_HINT_TRADE">
     <English>Logistics - Trade In at a hub</English>
@@ -838,14 +1233,15 @@
     <Portuguese>Veículos e canhões para a reserva de forças</Portuguese>
     <Russian>Техника и орудия в резерв сил</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_HINT_TRADE_DESC">
     <English>Where the mission lets a hub take trade-ins, a vehicle or an artillery piece brought to one of your side's hubs can be given up for the force pool. A captured one is worth less than your own.%1%1%2A vehicle: stop it at the hub and use %3Trade In%4 from the driver's seat%1%2A towed gun or mortar: use %3Trade In%4 from the gunner's seat, or, with nobody in it, stand beside it and look at it. A gun folded for towing can be traded in that way too%1%2Static machine guns, and anything made at a hub or a FOB, can't be traded in%1%1What you collect at a hub is set down around it, or at the spot the mission has marked for it.</English>
     <Chinesesimp>当任务允许枢纽接收交易时，带到你方枢纽的车辆或火炮可以交出以充实兵力池。缴获的价值低于你方自己的。%1%1%2车辆：停在枢纽，从驾驶座使用%3交易%4%1%2牵引火炮或迫击炮：从炮手座使用%3交易%4，或在无人乘坐时站在旁边看着它使用。折叠牵引状态的火炮也可以这样交易%1%2固定机枪以及在枢纽或前哨基地制造的任何东西都不能交易%1%1你在枢纽领取的物资会放在其周围，或放在任务为其标记的地点。</Chinesesimp>
     <Chinese>當任務允許樞紐接收交易時，帶到你方樞紐的車輛或火砲可以交出以充實兵力池。繳獲的價值低於你方自己的。%1%1%2車輛：停在樞紐，從駕駛座使用%3交易%4%1%2牽引火砲或迫擊砲：從砲手座使用%3交易%4，或在無人乘坐時站在旁邊看著它使用。折疊牽引狀態的火砲也可以這樣交易%1%2固定機槍以及在樞紐或前哨基地製造的任何東西都不能交易%1%1你在樞紐領取的物資會放在其周圍，或放在任務為其標記的地點。</Chinese>
     <Spanish>Si la misión permite que un centro acepte entregas, un vehículo o una pieza de artillería llevados a uno de los centros de tu bando pueden entregarse a cambio de la reserva de fuerzas. Uno capturado vale menos que uno propio.%1%1%2Un vehículo: detenlo en el centro y usa %3Entregar%4 desde el asiento del conductor%1%2Un cañón remolcado o un mortero: usa %3Entregar%4 desde el asiento del artillero o, si nadie va en él, ponte a su lado y míralo. Un cañón plegado para remolque también se puede entregar así%1%2Las ametralladoras estáticas, y todo lo fabricado en un centro o una FOB, no se pueden entregar%1%1Lo que recoges en un centro se deja a su alrededor, o en el punto que la misión le haya marcado.</Spanish>
-    <French>Si la mission permet à un dépôt d'accepter des cessions, un véhicule ou une pièce d'artillerie amené à l'un des dépôts de votre camp peut être cédé pour la réserve de forces. Une prise de guerre vaut moins qu'un des vôtres.%1%1%2Un véhicule : arrêtez-le au dépôt et utilisez %3Céder%4 depuis le siège du conducteur%1%2Un canon tracté ou un mortier : utilisez %3Céder%4 depuis le siège du tireur ou, s'il est vide, placez-vous à côté et regardez-le. Un canon replié pour le remorquage peut aussi être cédé ainsi%1%2Les mitrailleuses fixes, et tout ce qui a été fabriqué à un dépôt ou une FOB, ne peuvent pas être cédés%1%1Ce que vous récupérez à un dépôt est déposé autour de lui, ou à l'endroit que la mission lui a marqué.</French>
-    <Portuguese>Se a missão permitir que um centro aceite entregas, um veículo ou uma peça de artilharia levados a um dos centros do seu lado podem ser entregues em troca da reserva de forças. Um capturado vale menos do que um seu.%1%1%2Um veículo: pare-o no centro e use %3Entregar%4 a partir do lugar do condutor%1%2Um canhão rebocado ou um morteiro: use %3Entregar%4 a partir do lugar do artilheiro ou, sem ninguém nele, fique ao lado e olhe para ele. Um canhão dobrado para reboque também pode ser entregue assim%1%2Metralhadoras estáticas, e tudo o que foi feito num centro ou numa FOB, não podem ser entregues%1%1O que recolhe num centro é deixado à volta dele, ou no ponto que a missão lhe marcou.</Portuguese>
-    <Russian>Если миссия позволяет узлу принимать сдачу, технику или артиллерийское орудие, доставленные на узел вашей стороны, можно сдать в резерв сил. Трофейное стоит меньше вашего.%1%1%2Техника: остановитесь у узла и используйте %3Сдать%4 с места водителя%1%2Буксируемое орудие или миномёт: используйте %3Сдать%4 с места наводчика или, если в нём никого нет, встаньте рядом и посмотрите на него. Орудие, сложенное для буксировки, тоже можно сдать так%1%2Станковые пулемёты и всё, что сделано на узле или FOB, сдать нельзя%1%1То, что вы получаете на узле, выгружается вокруг него или в точке, которую миссия для него отметила.</Russian>
+    <French>Si la mission permet à un dépôt d'accepter des cessions, un véhicule ou une pièce d'artillerie amené à l'un des dépôts de votre camp peut être cédé pour la réserve de forces. Une prise de guerre vaut moins qu'un des vôtres.%1%1%2Un véhicule: arrêtez-le au dépôt et utilisez %3Céder%4 depuis le siège du conducteur%1%2Un canon tracté ou un mortier: utilisez %3Céder%4 depuis le siège du tireur ou, s'il est vide, placez-vous à côté et regardez-le. Un canon replié pour le remorquage peut aussi être cédé ainsi%1%2Les mitrailleuses fixes, et tout ce qui a été fabriqué à un dépôt ou une FOB, ne peuvent pas être cédés%1%1Ce que vous récupérez à un dépôt est déposé autour de lui, ou à l'endroit que la mission lui a marqué.</French>
+    <Portuguese>Se a missão permitir que um centro aceite entregas, um veículo ou uma peça de artilharia levados a um dos centros do seu lado podem ser entregues em troca da reserva de forças. Um capturado vale menos do que um do seu lado.%1%1%2Um veículo: pare-o no centro e use %3Entregar%4 a partir do lugar do motorista%1%2Um canhão rebocado ou um morteiro: use %3Entregar%4 a partir do lugar do artilheiro ou, sem ninguém nele, fique ao lado e olhe para ele. Um canhão dobrado para reboque também pode ser entregue assim%1%2Metralhadoras estáticas, e tudo o que foi feito num centro ou numa FOB, não podem ser entregues%1%1O que você coleta num centro é deixado ao redor dele, ou no ponto que a missão marcou para ele.</Portuguese>
+    <Russian>Если миссия позволяет узлу принимать сдачу, технику или артиллерийское орудие, доставленные на узел вашей стороны, можно сдать в резерв сил. Трофейное стоит меньше вашего.%1%1%2Техника: остановитесь у узла и используйте %3Сдать%4 с места водителя%1%2Буксируемое орудие или миномёт: используйте %3Сдать%4 с места наводчика или, если в нём никого нет, встаньте рядом и посмотрите на него. Орудие, сложенное для буксировки, тоже можно сдать так%1%2Стационарные пулемёты и всё, что сделано на узле или FOB, сдать нельзя%1%1То, что вы получаете на узле, выгружается вокруг него или в точке, которую миссия для него отметила.</Russian>
 </Key>
 <Key ID="STR_ALIVE_HUB_HINT_TRADE_TIP">
     <English>Nobody else may be in the vehicle or gun when you trade it in.</English>
@@ -865,340 +1261,1090 @@
     <Chinesesimp>投放地点</Chinesesimp>
     <Chinese>投放地點</Chinese>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PR_SETDOWN_COMMENT">
     <English>Where deliveries are set down: marker names or object class names separated by commas (for example Land_HelipadEmpty_F). When a player picks a spot within 300 m of one of them, the delivery goes to the nearest one instead. Leave empty to deliver to the spot the player picks.</English>
     <Spanish>Dónde se dejan las entregas: nombres de marcadores o nombres de clase de objetos separados por comas (por ejemplo Land_HelipadEmpty_F). Si un jugador elige un punto a menos de 300 m de uno de ellos, la entrega va al más cercano. Déjalo vacío para entregar en el punto que elija el jugador.</Spanish>
-    <French>Où les livraisons sont déposées : noms de marqueurs ou noms de classe d'objets séparés par des virgules (par exemple Land_HelipadEmpty_F). Si un joueur choisit un point à moins de 300 m de l'un d'eux, la livraison va au plus proche. Laissez vide pour livrer au point choisi par le joueur.</French>
+    <French>Où les livraisons sont déposées: noms de marqueurs ou noms de classe d'objets séparés par des virgules (par exemple Land_HelipadEmpty_F). Si un joueur choisit un point à moins de 300 m de l'un d'eux, la livraison va au plus proche. Laissez vide pour livrer au point choisi par le joueur.</French>
     <Portuguese>Onde as entregas são deixadas: nomes de marcadores ou nomes de classe de objetos separados por vírgulas (por exemplo Land_HelipadEmpty_F). Quando um jogador escolhe um ponto a menos de 300 m de um deles, a entrega vai para o mais próximo. Deixe vazio para entregar no ponto que o jogador escolher.</Portuguese>
     <Russian>Куда доставляются грузы: имена маркеров или классов объектов через запятую (например, Land_HelipadEmpty_F). Если игрок выбирает точку в пределах 300 м от одного из них, груз доставляется к ближайшему. Оставьте пустым, чтобы доставлять в точку, выбранную игроком.</Russian>
     <Chinesesimp>补给的投放位置：用逗号分隔的标记名称或物体类名（例如 Land_HelipadEmpty_F）。玩家选择的位置在其中某个 300 米以内时，补给会改投到最近的那个。留空则投放到玩家选择的位置。</Chinesesimp>
     <Chinese>補給的投放位置：以逗號分隔的標記名稱或物件類別名稱（例如 Land_HelipadEmpty_F）。玩家選擇的位置在其中某個 300 公尺以內時，補給會改投到最近的那個。留空則投放到玩家選擇的位置。</Chinese>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_SETDOWN">
     <English>Set Down At</English>
+    <Chinesesimp>投放地点</Chinesesimp>
+    <Chinese>投放地點</Chinese>
+    <Spanish>Dejar en</Spanish>
+    <French>Déposer à</French>
+    <Portuguese>Deixar em</Portuguese>
+    <Russian>Место выгрузки</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_SETDOWN_COMMENT">
     <English>Where what players collect here is set down: a marker name, or object class names separated by commas (for example Land_HelipadEmpty_F), and it goes beside the nearest of those objects within the Collect Radius. Leave empty to set it down around the hub. One hub can have its own spot: put this setVariable ["ALiVE_hub_setDown", "marker_name"]; in the hub object's init.</English>
+    <Chinesesimp>玩家在此领取的物资摆放在哪里：一个标记名称，或用逗号分隔的物体类名（例如 Land_HelipadEmpty_F），物资会放在“领取半径”内这些物体中最近一个的旁边。留空则摆放在枢纽周围。单个枢纽可以有自己的位置：在枢纽物体的 init 中写 this setVariable ["ALiVE_hub_setDown", "marker_name"];。</Chinesesimp>
+    <Chinese>玩家在此領取的東西放在哪裡：標記名稱，或以逗號分隔的物件類別名稱（例如 Land_HelipadEmpty_F），會放在領取半徑內最近的這類物件旁。留空則放在樞紐周圍。單一樞紐可以有自己的位置：在樞紐物件的 init 中放入 this setVariable ["ALiVE_hub_setDown", "marker_name"];</Chinese>
+    <Spanish>Dónde se deja lo que los jugadores recogen aquí: el nombre de un marcador, o nombres de clase de objetos separados por comas (por ejemplo Land_HelipadEmpty_F), y va junto al más cercano de esos objetos dentro del Radio de recogida. Déjalo vacío para dejarlo alrededor del centro. Un centro puede tener su propio punto: pon this setVariable ["ALiVE_hub_setDown", "marker_name"]; en el init del objeto del centro.</Spanish>
+    <French>Où est déposé ce que les joueurs récupèrent ici: un nom de marqueur, ou des noms de classe d'objets séparés par des virgules (par exemple Land_HelipadEmpty_F), et le dépôt se fait à côté du plus proche de ces objets dans le Rayon de collecte. Laissez vide pour déposer autour du centre. Un centre peut avoir son propre emplacement: mettez this setVariable ["ALiVE_hub_setDown", "marker_name"]; dans l'init de l'objet du centre.</French>
+    <Portuguese>Onde o que os jogadores coletam aqui é colocado: um nome de marcador, ou nomes de classe de objetos separados por vírgulas (por exemplo Land_HelipadEmpty_F), e vai ao lado do mais próximo desses objetos dentro do Raio de coleta. Deixe vazio para colocar em volta do centro. Um centro pode ter o próprio local: coloque this setVariable ["ALiVE_hub_setDown", "marker_name"]; no init do objeto do centro.</Portuguese>
+    <Russian>Куда ставится то, что забирают здесь игроки: имя маркера или имена классов объектов через запятую (например Land_HelipadEmpty_F) - тогда всё ставится рядом с ближайшим из этих объектов в радиусе получения. Оставьте пустым, чтобы ставить вокруг узла. У отдельного узла может быть своё место: впишите this setVariable ["ALiVE_hub_setDown", "marker_name"]; в init объекта узла.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_BUILD">
     <English>Build Hubs</English>
+    <Chinesesimp>建造枢纽</Chinesesimp>
+    <Chinese>建造樞紐</Chinese>
+    <Spanish>Construir centros</Spanish>
+    <French>Construire des centres</French>
+    <Portuguese>Construir centros</Portuguese>
+    <Russian>Строить узлы</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_BUILD_COMMENT">
     <English>Hubs this module builds itself: a small supplies layout, one of whose crates becomes a hub with all the settings above. At Field HQ: beside each Field HQ Military Placement sets out for this module's side (the Military Placement modules synced to this module, or with none synced, every one of the side). At HQ: at each AI Commander of the side, where its logistics sets off from (the commanders synced to this module, else those synced to its Military Logistics, else every one of the side). At Supply Points: where this module's Military Logistics has delivered troops who are still there, once they have held the place for the Supply Point Age (the module must be synced to Military Logistics). Off: only the synced objects are hubs.</English>
+    <Chinesesimp>本模块自行建造的枢纽：一小组补给布置，其中一个箱子成为带有上述全部设置的枢纽。在野战指挥部：在军事部署为本模块阵营设置的每个野战指挥部旁（同步到本模块的军事部署模块；若没有同步任何一个，则为该阵营的全部）。在指挥部：在该阵营每个 AI 指挥官处，即其后勤出发地（同步到本模块的指挥官；否则为同步到其军事后勤的指挥官；再否则为该阵营的全部）。在补给点：本模块的军事后勤运送部队到达且部队仍在原地的位置，当他们守住该处达到“补给点存续时间”后（模块必须同步到军事后勤）。关闭：只有同步的物体是枢纽。</Chinesesimp>
+    <Chinese>本模組自行建造的樞紐：一個小型補給配置，其中一個箱子成為樞紐，套用以上所有設定。野戰指揮部旁：軍事部署為本模組陣營擺出的每個野戰指揮部旁（同步到本模組的軍事部署模組；若沒有同步任何一個，則為該陣營的每一個）。指揮部：在該陣營每位 AI 指揮官處，即其後勤出發的地方（同步到本模組的指揮官，否則是同步到其軍事後勤的，再否則是該陣營的所有指揮官）。補給點：本模組的軍事後勤已運抵且仍在當地的部隊，守住該地達到補給點存在時間後建造（本模組必須同步到軍事後勤）。關閉：只有同步的物件是樞紐。</Chinese>
+    <Spanish>Centros que este módulo construye por sí mismo: una pequeña disposición de suministros, una de cuyas cajas pasa a ser un centro con todos los ajustes de arriba. En cuarteles de campaña: junto a cada cuartel de campaña que Colocación militar monta para el bando de este módulo (los módulos de Colocación militar sincronizados con este módulo o, si no hay ninguno, todos los del bando). En cuarteles generales: en cada comandante IA del bando, desde donde parte su logística (los comandantes sincronizados con este módulo; si no, los sincronizados con su Logística militar; si no, todos los del bando). En puntos de suministro: donde la Logística militar de este módulo ha entregado tropas que siguen allí, una vez que han mantenido el lugar durante la Antigüedad de punto de suministro (el módulo debe estar sincronizado con Logística militar). Desactivado: solo los objetos sincronizados son centros.</Spanish>
+    <French>Centres que ce module construit lui-même: une petite installation de ravitaillement, dont une des caisses devient un centre avec tous les réglages ci-dessus. Au QG de campagne: à côté de chaque QG de campagne que le Déploiement militaire installe pour le camp de ce module (les modules de Déploiement militaire synchronisés avec ce module ou, sans synchronisation, tous ceux du camp). Au QG: à chaque commandant IA du camp, là d'où part sa logistique (les commandants synchronisés avec ce module, sinon ceux synchronisés avec sa Logistique militaire, sinon tous ceux du camp). Aux points de ravitaillement: là où la Logistique militaire de ce module a livré des troupes toujours présentes, une fois qu'elles ont tenu la position pendant l'Ancienneté du point de ravitaillement (le module doit être synchronisé avec la Logistique militaire). Désactivé: seuls les objets synchronisés sont des centres.</French>
+    <Portuguese>Centros que este módulo constrói sozinho: um pequeno arranjo de suprimentos, do qual uma das caixas vira um centro com todas as configurações acima. No QG de campo: ao lado de cada QG de campo que o Posicionamento militar monta para o lado deste módulo (os módulos de Posicionamento militar sincronizados com este módulo ou, sem nenhum sincronizado, todos os do lado). No QG: em cada Comandante IA do lado, de onde parte a logística dele (os comandantes sincronizados com este módulo, senão os sincronizados com a Logística militar dele, senão todos os do lado). Nos pontos de suprimento: onde a Logística militar deste módulo entregou tropas que ainda estão lá, depois que mantiveram o local pela Idade do ponto de suprimento (o módulo precisa estar sincronizado com a Logística militar). Desativado: só os objetos sincronizados são centros.</Portuguese>
+    <Russian>Узлы, которые модуль строит сам: небольшая планировка с припасами, один из ящиков которой становится узлом со всеми настройками выше. «В полевом штабе»: рядом с каждым полевым штабом, который военное размещение выставляет для стороны этого модуля (модули военного размещения, синхронизированные с этим модулем, а если таких нет, все модули стороны). «В штабе»: у каждого ИИ-командира стороны, откуда выезжает его логистика (командиры, синхронизированные с этим модулем, иначе синхронизированные с его военной логистикой, иначе все командиры стороны). «На пунктах снабжения»: там, куда военная логистика этого модуля доставила войска, которые всё ещё там, после того как они удерживали место в течение возраста пункта снабжения (модуль должен быть синхронизирован с военной логистикой). «Выкл.»: узлами служат только синхронизированные объекты.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_BUILD_AGE">
     <English>Supply Point Age (min)</English>
+    <Chinesesimp>补给点存续时间 (分钟)</Chinesesimp>
+    <Chinese>補給點存在時間（分鐘）</Chinese>
+    <Spanish>Antigüedad de punto de suministro (min)</Spanish>
+    <French>Ancienneté du point de ravitaillement (min)</French>
+    <Portuguese>Idade do ponto de suprimento (min)</Portuguese>
+    <Russian>Возраст пункта снабжения (мин)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_BUILD_AGE_COMMENT">
     <English>How many minutes troops delivered by Military Logistics must hold a place before a hub is built there. 1 to 120, default 10.</English>
+    <Chinesesimp>军事后勤运送的部队必须守住某处多少分钟，才会在那里建造枢纽。1 到 120，默认 10。</Chinesesimp>
+    <Chinese>軍事後勤運送的部隊要守住某地多少分鐘，才會在那裡建造樞紐。1 到 120，預設 10。</Chinese>
+    <Spanish>Cuántos minutos deben mantener un lugar las tropas entregadas por Logística militar antes de que se construya allí un centro. De 1 a 120, por defecto 10.</Spanish>
+    <French>Combien de minutes les troupes livrées par la Logistique militaire doivent tenir une position avant qu'un centre y soit construit. De 1 à 120, 10 par défaut.</French>
+    <Portuguese>Por quantos minutos as tropas entregues pela Logística militar precisam manter um local antes que um centro seja construído ali. De 1 a 120, padrão 10.</Portuguese>
+    <Russian>Сколько минут войска, доставленные военной логистикой, должны удерживать место, прежде чем там построят узел. От 1 до 120, по умолчанию 10.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_BUILD_OFFER">
     <English>Supply Point Hubs Offer</English>
+    <Chinesesimp>补给点枢纽提供</Chinesesimp>
+    <Chinese>補給點樞紐提供</Chinese>
+    <Spanish>Oferta de los centros de punto de suministro</Spanish>
+    <French>Offre des centres de points de ravitaillement</French>
+    <Portuguese>Oferta dos centros de suprimento</Portuguese>
+    <Russian>Что предлагают узлы пунктов снабжения</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_BUILD_OFFER_COMMENT">
     <English>What a hub built at a supply point offers. Supplies and ammo only (the default): what the module offers, cut to supplies and ammo crates. Everything the module offers: the same as its other hubs.</English>
+    <Chinesesimp>在补给点建造的枢纽提供什么。仅补给品和弹药（默认）：模块所提供内容中只保留补给品和弹药箱。模块提供的全部内容：与它的其他枢纽相同。</Chinesesimp>
+    <Chinese>補給點建造的樞紐提供什麼。僅補給品和彈藥（預設）：模組所提供的內容中只保留補給品和彈藥箱。模組提供的一切：和它的其他樞紐相同。</Chinese>
+    <Spanish>Qué ofrece un centro construido en un punto de suministro. Solo suministros y munición (por defecto): lo que ofrece el módulo, reducido a cajas de suministros y munición. Todo lo que ofrece el módulo: igual que sus otros centros.</Spanish>
+    <French>Ce que propose un centre construit à un point de ravitaillement. Ravitaillement et munitions uniquement (par défaut): l'offre du module, réduite aux caisses de ravitaillement et de munitions. Tout ce que propose le module: la même chose que ses autres centres.</French>
+    <Portuguese>O que um centro construído num ponto de suprimento oferece. Somente suprimentos e munição (o padrão): o que o módulo oferece, restrito a caixas de suprimentos e munição. Tudo o que o módulo oferece: o mesmo que os outros centros dele.</Portuguese>
+    <Russian>Что предлагает узел, построенный на пункте снабжения. Только припасы и боеприпасы (по умолчанию): предложение модуля, урезанное до ящиков с припасами и боеприпасами. Всё, что предлагает модуль: то же, что и другие его узлы.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_BUILD_BUILDINGS">
     <English>Hubs In Buildings</English>
+    <Chinesesimp>建筑内的枢纽</Chinesesimp>
+    <Chinese>建築物內的樞紐</Chinese>
+    <Spanish>Centros en edificios</Spanish>
+    <French>Centres dans des bâtiments</French>
+    <Portuguese>Centros em edifícios</Portuguese>
+    <Russian>Узлы в зданиях</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_BUILD_BUILDINGS_COMMENT">
     <English>Where a built hub goes. Never (the default): a small supplies layout on open ground. Prefer: inside the nearest building that can hold one (enterable, can be destroyed, not a tower, and with no insurgent installation or other hub in it), with its crates indoors; a layout when there is none. Only: in a building or not at all.</English>
+    <Chinesesimp>建造的枢纽放在哪里。从不（默认）：在开阔地上的一小组补给布置。优先：放在能容纳它的最近建筑内（可进入、可摧毁、不是塔楼，且里面没有叛军设施或其他枢纽），箱子放在室内；没有这样的建筑时使用露天布置。仅：建在建筑内，否则不建。</Chinesesimp>
+    <Chinese>建造的樞紐放在哪裡。永不（預設）：在空地上擺一個小型補給配置。優先：放在最近可容納它的建築物內（可進入、可被摧毀、不是塔樓，且裡面沒有叛亂設施或其他樞紐），箱子放在室內；沒有這種建築時用配置。僅限：只放在建築物內，否則不建造。</Chinese>
+    <Spanish>Dónde va un centro construido. Nunca (por defecto): una pequeña disposición de suministros en terreno abierto. Preferir: dentro del edificio más cercano que pueda alojar uno (accesible, destructible, que no sea una torre y sin instalación insurgente ni otro centro dentro), con las cajas en el interior; una disposición si no lo hay. Solo: en un edificio o nada.</Spanish>
+    <French>Où va un centre construit. Jamais (par défaut): une petite installation de ravitaillement en terrain dégagé. De préférence: à l'intérieur du bâtiment le plus proche pouvant en accueillir un (accessible, destructible, pas une tour, et sans installation insurgée ni autre centre), avec ses caisses à l'intérieur; une installation s'il n'y en a pas. Uniquement: dans un bâtiment ou pas du tout.</French>
+    <Portuguese>Onde um centro construído é colocado. Nunca (o padrão): um pequeno arranjo de suprimentos em terreno aberto. Preferir: dentro do edifício mais próximo que possa abrigá-lo (acessível, destrutível, que não seja torre e sem instalação insurgente nem outro centro), com as caixas lá dentro; um arranjo quando não houver nenhum. Somente: num edifício ou nada.</Portuguese>
+    <Russian>Где ставится построенный узел. Никогда (по умолчанию): небольшая площадка припасов на открытой местности. Предпочтительно: внутри ближайшего подходящего здания (в него можно войти, его можно разрушить, это не вышка, и в нём нет объекта повстанцев или другого узла), ящики внутри; если такого нет - площадка. Только: в здании или нигде.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_BUILD_MCS">
     <English>MCS Containers At Built Hubs</English>
+    <Chinesesimp>建造枢纽处的 MCS 集装箱</Chinesesimp>
+    <Chinese>已建樞紐的 MCS 貨櫃</Chinese>
+    <Spanish>Contenedores MCS en centros construidos</Spanish>
+    <French>Conteneurs MCS aux centres construits</French>
+    <Portuguese>Contêineres MCS em centros construídos</Portuguese>
+    <Russian>Контейнеры MCS на построенных узлах</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_BUILD_MCS_COMMENT">
     <English>With the MCS containers mod loaded, a hub built on open ground is an MCS command post, with an MCS medical container beside it, both working without a generator. The layout's crates stay. A hub built inside a building is unchanged. No (the default) keeps the layout's crate as the hub. Does nothing without MCS.</English>
+    <Chinesesimp>加载了 MCS 集装箱模组时，建在开阔地的枢纽是一个 MCS 指挥所，旁边有一个 MCS 医疗集装箱，两者无需发电机即可工作。布置中的箱子保留。建在建筑内的枢纽不变。否（默认）：仍以布置中的箱子作为枢纽。没有 MCS 时此项无效。</Chinesesimp>
+    <Chinese>載入 MCS 貨櫃模組時，建在空地上的樞紐是一座 MCS 指揮所，旁邊有一個 MCS 醫療貨櫃，兩者不需發電機即可運作。配置中的箱子仍保留。建在建築物內的樞紐不受影響。否（預設）以配置的箱子作為樞紐。沒有 MCS 時不起作用。</Chinese>
+    <Spanish>Con el mod MCS containers cargado, un centro construido en terreno abierto es un puesto de mando MCS, con un contenedor médico MCS al lado, y ambos funcionan sin generador. Las cajas de la disposición se quedan. Un centro construido dentro de un edificio no cambia. No (por defecto) mantiene la caja de la disposición como centro. No hace nada sin MCS.</Spanish>
+    <French>Avec le mod MCS containers chargé, un centre construit en terrain dégagé est un poste de commandement MCS, avec un conteneur médical MCS à côté, les deux fonctionnant sans générateur. Les caisses de l'installation restent. Un centre construit dans un bâtiment ne change pas. Non (par défaut) garde la caisse de l'installation comme centre. Sans effet sans MCS.</French>
+    <Portuguese>Com o mod MCS containers carregado, um centro construído em terreno aberto é um posto de comando MCS, com um contêiner médico MCS ao lado, ambos funcionando sem gerador. As caixas do arranjo continuam. Um centro construído dentro de um edifício não muda. Não (o padrão) mantém a caixa do arranjo como centro. Sem MCS, não faz nada.</Portuguese>
+    <Russian>При загруженном моде MCS containers узел, построенный на открытой местности, - это командный пункт MCS с медицинским контейнером MCS рядом, оба работают без генератора. Ящики площадки остаются. Узел внутри здания не меняется. Нет (по умолчанию) оставляет ящик площадки узлом. Без MCS не действует.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_BUILD_MAX">
     <English>Most Built Hubs</English>
+    <Chinesesimp>最多建造枢纽数</Chinesesimp>
+    <Chinese>建造樞紐上限</Chinese>
+    <Spanish>Máximo de centros construidos</Spanish>
+    <French>Nombre maximum de centres construits</French>
+    <Portuguese>Máx. de centros construídos</Portuguese>
+    <Russian>Макс. построенных узлов</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_BUILD_MAX_COMMENT">
     <English>The most hubs this module builds, Field HQs first, then HQs, then supply points as they come. 1 to 20, default 3. A hub lost for good no longer counts.</English>
+    <Chinesesimp>本模块最多建造的枢纽数，先是野战指挥部，然后是指挥部，之后按补给点出现顺序。1 到 20，默认 3。永久丢失的枢纽不再计数。</Chinesesimp>
+    <Chinese>本模組最多建造幾個樞紐，先野戰指揮部，再指揮部，然後依序是補給點。1 到 20，預設 3。永久失去的樞紐不再計入。</Chinese>
+    <Spanish>El máximo de centros que construye este módulo: primero los cuarteles de campaña, luego los cuarteles generales y después los puntos de suministro según surjan. De 1 a 20, por defecto 3. Un centro perdido para siempre ya no cuenta.</Spanish>
+    <French>Le nombre maximal de centres que ce module construit, les QG de campagne d'abord, puis les QG, puis les points de ravitaillement à mesure qu'ils apparaissent. De 1 à 20, 3 par défaut. Un centre perdu pour de bon ne compte plus.</French>
+    <Portuguese>O máximo de centros que este módulo constrói, primeiro os QGs de campo, depois os QGs, depois os pontos de suprimento conforme surgirem. De 1 a 20, padrão 3. Um centro perdido de vez não conta mais.</Portuguese>
+    <Russian>Максимум узлов, которые строит этот модуль: сначала полевые штабы, затем штабы, затем пункты снабжения по мере появления. От 1 до 20, по умолчанию 3. Потерянный навсегда узел не учитывается.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_BUILD_SPACING">
     <English>Spacing (m)</English>
+    <Chinesesimp>间距 (米)</Chinesesimp>
+    <Chinese>間距（公尺）</Chinese>
+    <Spanish>Separación (m)</Spanish>
+    <French>Espacement (m)</French>
+    <Portuguese>Espaçamento (m)</Portuguese>
+    <Russian>Интервал (м)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_BUILD_SPACING_COMMENT">
     <English>No hub is built within this distance of another hub of the side, synced or built. 0 for no limit, default 1000. A supply point hub is never built within 500 m of one.</English>
+    <Chinesesimp>距离该阵营另一个枢纽（同步的或建造的）在此距离内不会建造枢纽。0 为不限，默认 1000。补给点枢纽永远不会建在另一个枢纽的 500 米内。</Chinesesimp>
+    <Chinese>在同陣營另一個樞紐（同步或建造的）的這個距離內不建造樞紐。0 表示不限，預設 1000。補給點樞紐永遠不會建在任一樞紐 500 公尺內。</Chinese>
+    <Spanish>No se construye ningún centro a menos de esta distancia de otro centro del bando, sincronizado o construido. 0 sin límite, por defecto 1000. Nunca se construye un centro de punto de suministro a menos de 500 m de otro.</Spanish>
+    <French>Aucun centre n'est construit à moins de cette distance d'un autre centre du camp, synchronisé ou construit. 0 pour aucune limite, 1000 par défaut. Un centre de point de ravitaillement n'est jamais construit à moins de 500 m d'un autre.</French>
+    <Portuguese>Nenhum centro é construído a menos desta distância de outro centro do lado, sincronizado ou construído. 0 para sem limite, padrão 1000. Um centro de ponto de suprimento nunca é construído a menos de 500 m de um.</Portuguese>
+    <Russian>Узел не строится ближе этого расстояния от другого узла своей стороны, синхронизированного или построенного. 0 - без ограничения, по умолчанию 1000. Узел пункта снабжения никогда не строится ближе 500 м к другому.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_FIELD_NAME">
     <English>Field Hub</English>
+    <Chinesesimp>野战枢纽</Chinesesimp>
+    <Chinese>野戰樞紐</Chinese>
+    <Spanish>Centro de campaña</Spanish>
+    <French>Centre de campagne</French>
+    <Portuguese>Centro de campo</Portuguese>
+    <Russian>Полевой узел</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_SUPPLY_NAME">
     <English>Supply Point Hub</English>
+    <Chinesesimp>补给点枢纽</Chinesesimp>
+    <Chinese>補給點樞紐</Chinese>
+    <Spanish>Centro de punto de suministro</Spanish>
+    <French>Centre de point de ravitaillement</French>
+    <Portuguese>Centro de ponto de suprimento</Portuguese>
+    <Russian>Узел пункта снабжения</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_HQ_NAME">
     <English>HQ Hub</English>
+    <Chinesesimp>指挥部枢纽</Chinesesimp>
+    <Chinese>指揮部樞紐</Chinese>
+    <Spanish>Centro del cuartel general</Spanish>
+    <French>Centre du QG</French>
+    <Portuguese>Centro do QG</Portuguese>
+    <Russian>Штабной узел</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_DEBUG">
     <English>Debug</English>
+    <Chinesesimp>调试</Chinesesimp>
+    <Chinese>除錯</Chinese>
+    <Spanish>Depuración</Spanish>
+    <French>Débogage</French>
+    <Portuguese>Depuração</Portuguese>
+    <Russian>Отладка</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_DEBUG_COMMENT">
     <English>Writes what the hubs do to the RPT: the hubs found, the side's catalogue, and each requisition collected.</English>
+    <Chinesesimp>把枢纽的运作写入 RPT：找到的枢纽、该阵营的目录，以及每次领取的申领。</Chinesesimp>
+    <Chinese>把樞紐的行為寫入 RPT：找到的樞紐、陣營的型錄，以及每次領取的徵用品。</Chinese>
+    <Spanish>Escribe en el RPT lo que hacen los centros: los centros encontrados, el catálogo del bando y cada pedido recogido.</Spanish>
+    <French>Écrit dans le RPT ce que font les centres: les centres trouvés, le catalogue du camp et chaque réquisition récupérée.</French>
+    <Portuguese>Grava no RPT o que os centros fazem: os centros encontrados, o catálogo do lado e cada requisição coletada.</Portuguese>
+    <Russian>Записывает в RPT, что делают узлы: найденные узлы, каталог стороны и каждый полученный заказ.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_COLLECT_WHO">
     <English>Who Can Collect</English>
+    <Chinesesimp>谁可以领取</Chinesesimp>
+    <Chinese>誰可以領取</Chinese>
+    <Spanish>Quién puede recoger</Spanish>
+    <French>Qui peut récupérer</French>
+    <Portuguese>Quem pode coletar</Portuguese>
+    <Russian>Кто может забирать</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_COLLECT_WHO_COMMENT">
     <English>Who on the hub's side may collect a requisition at these hubs. Tick any number of rows: any ticked row lets a player in. Admins always can, so with nothing ticked only admins can.</English>
+    <Chinesesimp>枢纽所属阵营中谁可以在这些枢纽领取申领物资。可勾选任意多项：任意勾选的一项都可放行玩家。管理员始终可以，因此什么都不勾选时只有管理员可以。</Chinesesimp>
+    <Chinese>樞紐所屬陣營中誰可以在這些樞紐領取徵用品。可勾選任意多列：任何勾選的列都能讓玩家通過。管理員一律可以，因此什麼都沒勾時只有管理員可以。</Chinese>
+    <Spanish>Quién del bando del centro puede recoger pedidos en estos centros. Marca las casillas que quieras: cualquiera marcada deja pasar a un jugador. Los administradores siempre pueden, así que sin nada marcado solo pueden ellos.</Spanish>
+    <French>Qui, dans le camp du centre, peut récupérer une réquisition à ces centres. Cochez autant de cases que vous voulez: toute case cochée autorise un joueur. Les admins le peuvent toujours, donc si rien n'est coché seuls les admins le peuvent.</French>
+    <Portuguese>Quem do lado do centro pode coletar uma requisição nestes centros. Marque quantas linhas quiser: qualquer linha marcada libera o jogador. Admins sempre podem, então sem nada marcado só admins podem.</Portuguese>
+    <Russian>Кто из стороны узла может забирать заказы на этих узлах. Отметьте любое число строк: достаточно одной, чтобы впустить игрока. Администраторы могут всегда, поэтому при отсутствии отметок могут только они.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_WHO_SIDE">
     <English>Anyone on the side</English>
+    <Chinesesimp>阵营内任何人</Chinesesimp>
+    <Chinese>陣營內任何人</Chinese>
+    <Spanish>Cualquiera del bando</Spanish>
+    <French>N'importe qui du camp</French>
+    <Portuguese>Qualquer um do lado</Portuguese>
+    <Russian>Любой на стороне</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_WHO_SIDE_COMMENT">
     <English>Every player of the hub's side.</English>
+    <Chinesesimp>枢纽所属阵营的所有玩家。</Chinesesimp>
+    <Chinese>樞紐所屬陣營的每位玩家。</Chinese>
+    <Spanish>Todos los jugadores del bando del centro.</Spanish>
+    <French>Tous les joueurs du camp du centre.</French>
+    <Portuguese>Todos os jogadores do lado do centro.</Portuguese>
+    <Russian>Любой игрок стороны узла.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_WHO_LEADER">
     <English>Group leaders</English>
+    <Chinesesimp>小队长</Chinesesimp>
+    <Chinese>小隊長</Chinese>
+    <Spanish>Líderes de grupo</Spanish>
+    <French>Chefs de groupe</French>
+    <Portuguese>Líderes de grupo</Portuguese>
+    <Russian>Командиры групп</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_WHO_LEADER_COMMENT">
     <English>A player who leads a group with another player in it.</English>
+    <Chinesesimp>担任队长且小组中还有其他玩家的玩家。</Chinesesimp>
+    <Chinese>帶領含其他玩家之小組的玩家。</Chinese>
+    <Spanish>Un jugador que lidera un grupo con otro jugador dentro.</Spanish>
+    <French>Un joueur qui dirige un groupe comprenant un autre joueur.</French>
+    <Portuguese>Um jogador que lidera um grupo com outro jogador nele.</Portuguese>
+    <Russian>Игрок, командующий группой, в которой есть другой игрок.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_WHO_OWNER">
     <English>The player who placed it</English>
+    <Chinesesimp>放置它的玩家</Chinesesimp>
+    <Chinese>放置它的玩家</Chinese>
+    <Spanish>El jugador que lo colocó</Spanish>
+    <French>Le joueur qui l'a placé</French>
+    <Portuguese>O jogador que o colocou</Portuguese>
+    <Russian>Игрок, поставивший его</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_WHO_OWNER_COMMENT">
     <English>The Zeus who made it a hub. For a hub synced in Eden: group leaders.</English>
+    <Chinesesimp>把它设为枢纽的 Zeus。在 Eden 中同步的枢纽：小队长。</Chinesesimp>
+    <Chinese>把它設為樞紐的 Zeus。在 Eden 中同步的樞紐：小隊長。</Chinese>
+    <Spanish>El Zeus que lo convirtió en centro. En un centro sincronizado en Eden: los líderes de grupo.</Spanish>
+    <French>Le Zeus qui en a fait un centre. Pour un centre synchronisé dans Eden: les chefs de groupe.</French>
+    <Portuguese>O Zeus que o transformou em centro. Para um centro sincronizado no Eden: líderes de grupo.</Portuguese>
+    <Russian>Zeus, сделавший объект узлом. Для узла, синхронизированного в Eden: командиры групп.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_WHO_ITEM">
     <English>Players carrying an access item</English>
+    <Chinesesimp>携带访问物品的玩家</Chinesesimp>
+    <Chinese>攜帶存取物品的玩家</Chinese>
+    <Spanish>Jugadores con objeto de acceso</Spanish>
+    <French>Joueurs portant un objet d'accès</French>
+    <Portuguese>Jogadores com um item de acesso</Portuguese>
+    <Russian>Игроки с предметом доступа</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_WHO_ITEM_COMMENT">
     <English>Carrying a Player Combat Logistics access item or an ALiVE tablet.</English>
+    <Chinesesimp>携带玩家战斗后勤访问物品或 ALiVE 平板的玩家。</Chinesesimp>
+    <Chinese>攜帶玩家戰鬥後勤存取物品或 ALiVE 平板。</Chinese>
+    <Spanish>Con un objeto de acceso de Logística de combate del jugador o una tableta ALiVE.</Spanish>
+    <French>Porter un objet d'accès Logistique de combat joueur ou une tablette ALiVE.</French>
+    <Portuguese>Carregando um item de acesso de Logística de combate do jogador ou um tablet ALiVE.</Portuguese>
+    <Russian>С предметом доступа «Боевое снабжение игрока» или планшетом ALiVE.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_WHO_LIST">
     <English>Players on the list</English>
+    <Chinesesimp>名单上的玩家</Chinesesimp>
+    <Chinese>清單上的玩家</Chinese>
+    <Spanish>Jugadores de la lista</Spanish>
+    <French>Joueurs de la liste</French>
+    <Portuguese>Jogadores da lista</Portuguese>
+    <Russian>Игроки из списка</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_WHO_LIST_COMMENT">
     <English>The players named in Allowed Players, just below.</English>
+    <Chinesesimp>下方“允许的玩家”中指定的玩家。</Chinesesimp>
+    <Chinese>「允許的玩家」（就在下方）中指定的玩家。</Chinese>
+    <Spanish>Los jugadores nombrados en Jugadores permitidos, justo debajo.</Spanish>
+    <French>Les joueurs nommés dans Joueurs autorisés, juste en dessous.</French>
+    <Portuguese>Os jogadores nomeados em Jogadores permitidos, logo abaixo.</Portuguese>
+    <Russian>Игроки, названные в поле «Разрешённые игроки» чуть ниже.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_COLLECT_LIST">
     <English>Allowed Players</English>
+    <Chinesesimp>允许的玩家</Chinesesimp>
+    <Chinese>允許的玩家</Chinese>
+    <Spanish>Jugadores permitidos</Spanish>
+    <French>Joueurs autorisés</French>
+    <Portuguese>Jogadores permitidos</Portuguese>
+    <Russian>Разрешённые игроки</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_COLLECT_LIST_COMMENT">
     <English>For Players on the List: player IDs, unit class names or the slots' variable names from Eden (P1, jtac), separated by commas.</English>
+    <Chinesesimp>用于“名单上的玩家”：玩家 ID、单位类名或 Eden 中槽位的变量名（P1, jtac），用逗号分隔。</Chinesesimp>
+    <Chinese>供「清單上的玩家」使用：玩家 ID、單位類別名稱或 Eden 中欄位的變數名稱（P1、jtac），以逗號分隔。</Chinese>
+    <Spanish>Para Jugadores de la lista: ID de jugadores, nombres de clase de unidad o los nombres de variable de los puestos en Eden (P1, jtac), separados por comas.</Spanish>
+    <French>Pour Joueurs de la liste: identifiants de joueurs, noms de classe d'unités ou noms de variables des emplacements dans Eden (P1, jtac), séparés par des virgules.</French>
+    <Portuguese>Para Jogadores da lista: IDs de jogadores, nomes de classe de unidade ou os nomes de variável das vagas no Eden (P1, jtac), separados por vírgulas.</Portuguese>
+    <Russian>Для «Игроки из списка»: ID игроков, имена классов юнитов или имена переменных слотов из Eden (P1, jtac) через запятую.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_LIST">
     <English>Hub Catalogue</English>
+    <Chinesesimp>枢纽目录</Chinesesimp>
+    <Chinese>樞紐型錄</Chinese>
+    <Spanish>Catálogo del centro</Spanish>
+    <French>Catalogue du centre</French>
+    <Portuguese>Catálogo do centro</Portuguese>
+    <Russian>Каталог узла</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_LIST_COMMENT">
     <English>Nothing to fill in here. This opens the Build and Supply Catalogue in your browser: everything the tablet can offer, with its name. Put the names you want in Only These, Never or Also, further down this section.</English>
+    <Chinesesimp>这里无需填写。它会在浏览器中打开建造与补给目录：平板可提供的全部内容及其名称。把想要的名称填到本节下方的“仅这些”“从不”或“额外”中。</Chinesesimp>
+    <Chinese>這裡不用填任何東西。它會在瀏覽器中開啟建造與補給型錄：平板能提供的一切及其名稱。把你要的名稱填入本區段下方的「僅這些」、「永不」或「另外」。</Chinese>
+    <Spanish>Aquí no hay nada que rellenar. Abre en tu navegador el Catálogo de construcción y suministros: todo lo que puede ofrecer la tableta, con su nombre. Pon los nombres que quieras en Solo estos, Nunca o También, más abajo en esta sección.</Spanish>
+    <French>Rien à remplir ici. Ceci ouvre le Catalogue de construction et de ravitaillement dans votre navigateur: tout ce que la tablette peut proposer, avec son nom. Mettez les noms voulus dans Uniquement ceux-ci, Jamais ou Aussi, plus bas dans cette section.</French>
+    <Portuguese>Nada para preencher aqui. Isto abre o Catálogo de construção e suprimentos no seu navegador: tudo o que o tablet pode oferecer, com o nome. Coloque os nomes que quiser em Só estes, Nunca ou Também, mais abaixo nesta seção.</Portuguese>
+    <Russian>Здесь ничего заполнять не нужно. Открывает в браузере каталог построек и снабжения: всё, что может предложить планшет, с названиями. Внесите нужные названия в «Только это», «Никогда» или «Также» ниже в этом разделе.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_LIST_OPEN">
     <English>Open the catalogue (fill in below)</English>
+    <Chinesesimp>打开目录（在下面填写）</Chinesesimp>
+    <Chinese>開啟型錄（在下方填寫）</Chinese>
+    <Spanish>Abrir el catálogo (rellenar abajo)</Spanish>
+    <French>Ouvrir le catalogue (à remplir ci-dessous)</French>
+    <Portuguese>Abrir o catálogo (preencha abaixo)</Portuguese>
+    <Russian>Открыть каталог (заполните ниже)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_ONLY">
     <English>Only These</English>
+    <Chinesesimp>仅这些</Chinesesimp>
+    <Chinese>僅這些</Chinese>
+    <Spanish>Solo estos</Spanish>
+    <French>Uniquement ceux-ci</French>
+    <Portuguese>Só estes</Portuguese>
+    <Russian>Только это</Russian>
 </Key>
 <Key ID="STR_ALIVE_HUB_ONLY_COMMENT">
     <English>Names separated by commas. When set, a hub offers only these of what the tablet would offer, plus anything in Also; Never still wins. Vehicle, crate and soldier class names and group names, as the catalogue page shows them. Empty: the tablet's whole catalogue.</English>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_NEVER">
     <English>Never</English>
+    <Chinesesimp>从不</Chinesesimp>
+    <Chinese>永不</Chinese>
+    <Spanish>Nunca</Spanish>
+    <French>Jamais</French>
+    <Portuguese>Nunca</Portuguese>
+    <Russian>Никогда</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_NEVER_COMMENT">
     <English>Names separated by commas that are never offered at these hubs, whatever the other lists say. The tablet's own Never Requisition applies here too.</English>
+    <Chinesesimp>用逗号分隔的名称，这些枢纽永远不提供它们，无论其他列表怎么写。平板自身的“永不可申领”在这里同样适用。</Chinesesimp>
+    <Chinese>以逗號分隔的名稱，不管其他清單怎麼寫，這些樞紐永遠不提供。平板自己的「永不徵用」在這裡同樣適用。</Chinese>
+    <Spanish>Nombres separados por comas que nunca se ofrecen en estos centros, digan lo que digan las demás listas. El Nunca solicitar de la propia tableta también se aplica aquí.</Spanish>
+    <French>Noms séparés par des virgules qui ne sont jamais proposés à ces centres, quoi que disent les autres listes. Le Ne jamais réquisitionner de la tablette s'applique aussi ici.</French>
+    <Portuguese>Nomes separados por vírgulas que nunca são oferecidos nesses centros, não importa o que as outras listas digam. O Nunca requisitar do próprio tablet também vale aqui.</Portuguese>
+    <Russian>Названия через запятую, которые никогда не предлагаются на этих узлах, что бы ни говорили другие списки. «Никогда не запрашивать» самого планшета действует и здесь.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_ALSO">
     <English>Also</English>
+    <Chinesesimp>额外</Chinesesimp>
+    <Chinese>另外</Chinese>
+    <Spanish>También</Spanish>
+    <French>Aussi</French>
+    <Portuguese>Também</Portuguese>
+    <Russian>Также</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_ALSO_COMMENT">
     <English>Names separated by commas offered at these hubs on top of the tablet's catalogue, even past Only These and the List; the tablet's Never and this hub's Never still win. A group must be from the hub's side and needs its faction too, written Faction&gt;Group as the catalogue page shows it.</English>
+    <Chinesesimp>用逗号分隔的名称，这些枢纽在平板目录之外额外提供它们，甚至可以突破“仅这些”和“列表”；平板的“从不”和本枢纽的“从不”仍然优先。小组必须来自枢纽所属阵营，并且还要写上其派系，按目录页面的显示写成 Faction&gt;Group。</Chinesesimp>
+    <Chinese>以逗號分隔的名稱，在平板型錄之外由這些樞紐提供，即使超出「僅這些」和清單；平板和本樞紐的「永不」清單仍然優先。小組必須屬於樞紐所屬陣營，且要附上派系，寫成 Faction&gt;Group，如型錄頁面所示。</Chinese>
+    <Spanish>Nombres separados por comas que se ofrecen en estos centros además del catálogo de la tableta, incluso saltándose Solo estos y la Lista; el Nunca de la tableta y el Nunca de este centro siguen mandando. Un grupo debe ser del bando del centro y también necesita su facción, escrito Facción&gt;Grupo como lo muestra la página del catálogo.</Spanish>
+    <French>Noms séparés par des virgules proposés à ces centres en plus du catalogue de la tablette, même au-delà de Uniquement ceux-ci et de la Liste; le Jamais de la tablette et celui de ce centre l'emportent toujours. Un groupe doit être du camp du centre et nécessite aussi sa faction, écrite Faction&gt;Groupe comme la page Catalogue l'affiche.</French>
+    <Portuguese>Nomes separados por vírgulas oferecidos nestes centros além do catálogo do tablet, mesmo passando de Só estes e da Lista; o Nunca do tablet e o Nunca deste centro ainda prevalecem. Um grupo precisa ser do lado do centro e também precisa da facção, escrito Facção&gt;Grupo como a página do catálogo mostra.</Portuguese>
+    <Russian>Названия через запятую, предлагаемые на этих узлах сверх каталога планшета, даже помимо «Только это» и списка; «Никогда» планшета и этого узла по-прежнему сильнее. Группа должна быть стороны узла и требует указать фракцию в виде Faction&gt;Group, как на странице каталога.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_OPTION">
     <English>Collect at a hub  -  Set out beside you, no delivery</English>
+    <Chinesesimp>在枢纽领取  -  摆放在你身旁，无需运送</Chinesesimp>
+    <Chinese>在樞紐領取  -  直接放在你身旁，不用運送</Chinese>
+    <Spanish>Recoger en un centro  -  Se deja a tu lado, sin entrega</Spanish>
+    <French>Récupérer à un centre  -  Déposé à côté de vous, sans livraison</French>
+    <Portuguese>Coletar em um centro  -  Colocado ao seu lado, sem entrega</Portuguese>
+    <Russian>Забрать на узле  -  выставляется рядом, без доставки</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_STAND_AT">
     <English>Stand at one of your side's logistics hubs to collect a requisition</English>
+    <Chinesesimp>请站在己方的某个后勤枢纽处领取申领物资</Chinesesimp>
+    <Chinese>請站在己方的某個後勤樞紐旁領取徵用品</Chinese>
+    <Spanish>Ponte junto a uno de los centros logísticos de tu bando para recoger un pedido</Spanish>
+    <French>Tenez-vous à l'un des centres logistiques de votre camp pour récupérer une réquisition</French>
+    <Portuguese>Fique junto a um dos centros logísticos do seu lado para coletar uma requisição</Portuguese>
+    <Russian>Встаньте у одного из логистических узлов своей стороны, чтобы забрать заказ</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_NOT_ALLOWED">
     <English>You are not allowed to collect requisitions at this hub</English>
+    <Chinesesimp>你不被允许在此枢纽领取申领物资</Chinesesimp>
+    <Chinese>你沒有權限在此樞紐領取徵用品</Chinese>
+    <Spanish>No tienes permiso para recoger pedidos en este centro</Spanish>
+    <French>Vous n'êtes pas autorisé à récupérer des réquisitions à ce centre</French>
+    <Portuguese>Você não tem permissão para coletar requisições neste centro</Portuguese>
+    <Russian>Вам не разрешено забирать заказы на этом узле</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_REFUSED">
     <English>Your requisition was refused: you are not at a hub you may collect from, something in it is not offered at this hub, or it is over a convoy's load</English>
+    <Chinesesimp>你的申领被拒绝：你不在可领取的枢纽处、其中有此枢纽不提供的物品，或超出了一个车队的装载量</Chinesesimp>
+    <Chinese>你的徵用遭拒：你不在可領取的樞紐、其中有項目本樞紐不提供，或超過車隊的載量</Chinese>
+    <Spanish>Tu pedido se ha rechazado: no estás en un centro donde puedas recoger, algo del pedido no se ofrece en este centro o supera la carga de un convoy</Spanish>
+    <French>Votre réquisition a été refusée: vous n'êtes pas à un centre où vous pouvez récupérer, elle contient quelque chose que ce centre ne propose pas, ou elle dépasse la charge d'un convoi</French>
+    <Portuguese>Sua requisição foi recusada: você não está num centro onde possa coletar, algo nela não é oferecido neste centro, ou ela passa da carga de um comboio</Portuguese>
+    <Russian>Ваш заказ отклонён: вы не у узла, где можете забирать, что-то из него здесь не предлагается или он превышает грузоподъёмность конвоя</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_COLLECTED">
     <English>Requisition collected at the hub</English>
+    <Chinesesimp>在枢纽领取的申领物资</Chinesesimp>
+    <Chinese>徵用品在樞紐領取</Chinese>
+    <Spanish>Pedido recogido en el centro</Spanish>
+    <French>Réquisition récupérée au centre</French>
+    <Portuguese>Requisição coletada no centro</Portuguese>
+    <Russian>Заказ получен на узле</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_ADMIN_PAUSED">
     <English>%1 is paused: nothing is collected there and it supplies nothing until it is resumed</English>
+    <Chinesesimp>%1已暂停：在恢复之前无法在那里领取，它也不提供任何补给</Chinesesimp>
+    <Chinese>%1 已暫停：恢復前那裡無法領取任何東西，也不供應任何補給</Chinese>
+    <Spanish>%1 está en pausa: no se puede recoger nada allí y no abastece nada hasta que se reanude</Spanish>
+    <French>%1 est en pause: rien n'y est récupéré et il ne ravitaille rien tant qu'il n'est pas relancé</French>
+    <Portuguese>%1 está em pausa: nada é coletado ali e ele não abastece nada até ser retomado</Portuguese>
+    <Russian>%1 приостановлен: там ничего не забрать и он ничего не снабжает, пока его не возобновят</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_ADMIN_RESUMED">
     <English>%1 works again</English>
+    <Chinesesimp>%1恢复运作</Chinesesimp>
+    <Chinese>%1 已恢復運作</Chinese>
+    <Spanish>%1 vuelve a funcionar</Spanish>
+    <French>%1 fonctionne à nouveau</French>
+    <Portuguese>%1 voltou a funcionar</Portuguese>
+    <Russian>%1 снова работает</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_ADMIN_MOVED">
     <English>%1 moved to %2</English>
+    <Chinesesimp>%1已移动到 %2</Chinesesimp>
+    <Chinese>%1 已移至 %2</Chinese>
+    <Spanish>%1 movido a %2</Spanish>
+    <French>%1 déplacé vers %2</French>
+    <Portuguese>%1 movido para %2</Portuguese>
+    <Russian>%1 перемещён в %2</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_ADMIN_DOWN">
     <English>%1 is down, so it can't be moved</English>
+    <Chinesesimp>%1已停用，因此无法移动</Chinesesimp>
+    <Chinese>%1 已停擺，無法移動</Chinese>
+    <Spanish>%1 está fuera de servicio, así que no se puede mover</Spanish>
+    <French>%1 est hors service, il ne peut donc pas être déplacé</French>
+    <Portuguese>%1 está fora de operação, então não pode ser movido</Portuguese>
+    <Russian>%1 не работает, поэтому переместить его нельзя</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_ADMIN_REMOVED">
     <English>%1 is no longer a logistics hub</English>
+    <Chinesesimp>%1不再是后勤枢纽</Chinesesimp>
+    <Chinese>%1 不再是後勤樞紐</Chinese>
+    <Spanish>%1 ya no es un centro logístico</Spanish>
+    <French>%1 n'est plus un centre logistique</French>
+    <Portuguese>%1 não é mais um centro logístico</Portuguese>
+    <Russian>%1 больше не является логистическим узлом</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_PERMISSIONS_NONE">
     <English>That is not a logistics hub, so nothing changed</English>
+    <Chinesesimp>那不是后勤枢纽，因此没有任何改动</Chinesesimp>
+    <Chinese>那不是後勤樞紐，所以沒有任何變更</Chinese>
+    <Spanish>Eso no es un centro logístico, así que no se ha cambiado nada</Spanish>
+    <French>Ce n'est pas un centre logistique, rien n'a donc changé</French>
+    <Portuguese>Isso não é um centro logístico, então nada mudou</Portuguese>
+    <Russian>Это не логистический узел, поэтому ничего не изменилось</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_PERMISSIONS_SET">
     <English>Who can collect is changed on %1 Logistics Hub module(s)</English>
+    <Chinesesimp>已在 %1 个后勤枢纽模块上更改谁可以领取</Chinesesimp>
+    <Chinese>%1 個後勤樞紐模組的領取權限已變更</Chinese>
+    <Spanish>Se ha cambiado quién puede recoger en %1 módulo(s) de Centro logístico</Spanish>
+    <French>Qui peut récupérer a été modifié sur %1 module(s) Centre logistique</French>
+    <Portuguese>Quem pode coletar foi alterado em %1 módulo(s) Centro logístico</Portuguese>
+    <Russian>Право получения изменено на %1 модулях логистических узлов</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_DISMANTLE">
     <English>Enemy Can Dismantle</English>
+    <Chinesesimp>敌人可拆除</Chinesesimp>
+    <Chinese>敵人可拆除</Chinese>
+    <Spanish>El enemigo puede desmontar</Spanish>
+    <French>L'ennemi peut démonter</French>
+    <Portuguese>Inimigo pode desmontar</Portuguese>
+    <Russian>Противник может разобрать</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_DISMANTLE_COMMENT">
     <English>Whether an enemy player can dismantle a hub with a hold action, when none of the hub's side is within 60 metres. While a hub is down nothing is collected there and it supplies nothing.</English>
+    <Chinesesimp>当枢纽所属阵营无人在 60 米内时，敌方玩家能否用长按操作拆除枢纽。枢纽停用期间无法在那里领取，它也不提供任何补给。</Chinesesimp>
+    <Chinese>敵方玩家能否在 60 公尺內沒有樞紐所屬陣營人員時，用長按動作拆除樞紐。樞紐停擺期間那裡無法領取，也不供應任何補給。</Chinese>
+    <Spanish>Si un jugador enemigo puede desmontar un centro con una acción de mantener pulsado, cuando no hay nadie del bando del centro a menos de 60 metros. Mientras un centro está fuera de servicio, no se recoge nada allí y no abastece nada.</Spanish>
+    <French>Détermine si un joueur ennemi peut démonter un centre avec une action maintenue, quand personne du camp du centre n'est à moins de 60 mètres. Tant qu'un centre est hors service, rien n'y est récupéré et il ne ravitaille rien.</French>
+    <Portuguese>Se um jogador inimigo pode desmontar um centro com uma ação de segurar, quando ninguém do lado do centro está a até 60 metros. Enquanto um centro está fora de operação, nada é coletado ali e ele não abastece nada.</Portuguese>
+    <Russian>Может ли игрок противника разобрать узел удерживаемым действием, когда в пределах 60 метров никого из стороны узла нет. Пока узел не работает, там ничего не забрать и он ничего не снабжает.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_TRADE_IN">
     <English>Trade In Vehicles</English>
+    <Chinesesimp>载具折价回收</Chinesesimp>
+    <Chinese>載具折抵</Chinese>
+    <Spanish>Canjear vehículos</Spanish>
+    <French>Reprise de véhicules</French>
+    <Portuguese>Entregar veículos na troca</Portuguese>
+    <Russian>Сдавать технику</Russian>
 </Key>
 <Key ID="STR_ALIVE_HUB_TRADE_IN_COMMENT">
     <English>A player who drives a vehicle to this hub can trade it in from the action menu, for a share of the one point a vehicle takes from his faction's force pool. Enemy vehicles: only vehicles of a side at war with his. Any vehicle: anything with wheels, tracks, rotors, wings or a hull. An artillery gun or mortar counts as a vehicle and is traded in from its gunner seat. Anything not of his own side pays half; his own side's pay Own Side Pays. Damage takes its share off, so repair it first. What doesn't make a whole point is kept for his faction toward the next trade-in. Vehicles made at a hub or a FOB, or recruited, go back with Recycle or Dismiss instead. The player must be allowed to collect here (Who Can Collect). Off, the default, offers nothing.</English>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_TRADE_IN_OFF">
     <English>Off</English>
+    <Chinesesimp>关闭</Chinesesimp>
+    <Chinese>關閉</Chinese>
+    <Spanish>Desactivado</Spanish>
+    <French>Désactivé</French>
+    <Portuguese>Desativado</Portuguese>
+    <Russian>Выкл.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_TRADE_IN_ENEMY">
     <English>Enemy vehicles</English>
+    <Chinesesimp>敌方载具</Chinesesimp>
+    <Chinese>敵方載具</Chinese>
+    <Spanish>Vehículos enemigos</Spanish>
+    <French>Véhicules ennemis</French>
+    <Portuguese>Veículos inimigos</Portuguese>
+    <Russian>Техника противника</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_TRADE_IN_ANY">
     <English>Any vehicle</English>
+    <Chinesesimp>任何载具</Chinesesimp>
+    <Chinese>任何載具</Chinese>
+    <Spanish>Cualquier vehículo</Spanish>
+    <French>Tout véhicule</French>
+    <Portuguese>Qualquer veículo</Portuguese>
+    <Russian>Любая техника</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_TRADE_OWN">
     <English>Own Side Pays</English>
+    <Chinesesimp>己方载具返还比例</Chinesesimp>
+    <Chinese>己方載具折抵比率</Chinese>
+    <Spanish>El bando propio paga</Spanish>
+    <French>Paiement à son camp</French>
+    <Portuguese>Próprio lado paga</Portuguese>
+    <Russian>Своя сторона платит</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_TRADE_OWN_COMMENT">
     <English>What a vehicle of the player's own side or faction pays when traded in, as a share of a force pool point, before damage. Only with Trade In Vehicles at Any vehicle. Enemy and other vehicles always pay half.</English>
+    <Chinesesimp>玩家自己阵营或派系的载具折价回收时返还多少，以兵力池点数的比例计，尚未扣减损伤。仅当“载具折价回收”设为任何载具时有效。敌方和其他载具始终返还一半。</Chinesesimp>
+    <Chinese>玩家自己陣營或派系的載具折抵時支付多少，以兵力池一點的比例計算（扣除損傷前）。僅在「載具折抵」設為任何載具時有效。敵方和其他載具一律支付一半。</Chinese>
+    <Spanish>Lo que paga, como parte de un punto de la reserva de fuerzas y antes de contar los daños, un vehículo del propio bando o facción del jugador al canjearlo. Solo con Canjear vehículos en Cualquier vehículo. Los vehículos enemigos y de otros bandos siempre pagan la mitad.</Spanish>
+    <French>La part d'un point de réserve de forces, avant dégâts, que rapporte à la reprise un véhicule du camp ou de la faction du joueur. Uniquement avec Reprise de véhicules sur Tout véhicule. Les véhicules ennemis et les autres rapportent toujours la moitié.</French>
+    <Portuguese>O que um veículo do próprio lado ou facção do jogador paga ao ser entregue na troca, como fração de um ponto da reserva de forças, antes do dano. Só com Entregar veículos na troca em Qualquer veículo. Veículos inimigos e outros sempre pagam metade.</Portuguese>
+    <Russian>Сколько платят при сдаче за технику своей стороны или фракции игрока, долей очка резерва сил, до учёта повреждений. Только при «Сдавать технику» в значении «Любая техника». За технику противника и прочую всегда платят половину.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_TRADE_OWN_HALF">
     <English>Half</English>
+    <Chinesesimp>一半</Chinesesimp>
+    <Chinese>一半</Chinese>
+    <Spanish>La mitad</Spanish>
+    <French>Moitié</French>
+    <Portuguese>Metade</Portuguese>
+    <Russian>Половину</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_TRADE_OWN_3Q">
     <English>Three quarters</English>
+    <Chinesesimp>四分之三</Chinesesimp>
+    <Chinese>四分之三</Chinese>
+    <Spanish>Tres cuartos</Spanish>
+    <French>Trois quarts</French>
+    <Portuguese>Três quartos</Portuguese>
+    <Russian>Три четверти</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_TRADE_OWN_FULL">
     <English>Full</English>
+    <Chinesesimp>全额</Chinesesimp>
+    <Chinese>全額</Chinese>
+    <Spanish>Completo</Spanish>
+    <French>Complet</French>
+    <Portuguese>Total</Portuguese>
+    <Russian>Полностью</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_UI_TRADE_IN">
     <English>Trade in this vehicle</English>
+    <Chinesesimp>折价回收此载具</Chinesesimp>
+    <Chinese>折抵這輛載具</Chinese>
+    <Spanish>Canjear este vehículo</Spanish>
+    <French>Céder ce véhicule</French>
+    <Portuguese>Entregar este veículo</Portuguese>
+    <Russian>Сдать эту технику</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_TRADE_REFUSED_WHAT">
     <English>Only a vehicle can be traded in.</English>
+    <Chinesesimp>只有载具可以折价回收。</Chinesesimp>
+    <Chinese>只有載具可以折抵。</Chinese>
+    <Spanish>Solo se puede canjear un vehículo.</Spanish>
+    <French>Seul un véhicule peut être repris.</French>
+    <Portuguese>Só um veículo pode ser entregue na troca.</Portuguese>
+    <Russian>Сдать можно только технику.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_TRADE_REFUSED_FAR">
     <English>Drive it to one of your side's Logistics Hubs first.</English>
+    <Chinesesimp>请先把它开到己方的某个后勤枢纽。</Chinesesimp>
+    <Chinese>請先把它開到己方的某個後勤樞紐。</Chinese>
+    <Spanish>Llévalo primero a uno de los centros logísticos de tu bando.</Spanish>
+    <French>Amenez-le d'abord à l'un des Centres logistiques de votre camp.</French>
+    <Portuguese>Primeiro leve-o a um dos centros logísticos do seu lado.</Portuguese>
+    <Russian>Сначала доставьте её на один из логистических узлов своей стороны.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_TRADE_REFUSED_OFF">
     <English>This hub doesn't take trade-ins.</English>
+    <Chinesesimp>此枢纽不接受折价回收。</Chinesesimp>
+    <Chinese>此樞紐不接受折抵。</Chinese>
+    <Spanish>Este centro no admite canjes.</Spanish>
+    <French>Ce centre ne reprend pas de véhicules.</French>
+    <Portuguese>Este centro não aceita trocas.</Portuguese>
+    <Russian>Этот узел не принимает технику.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_TRADE_REFUSED_CREWED">
     <English>Everyone else has to get out first.</English>
+    <Chinesesimp>其他人必须先下车。</Chinesesimp>
+    <Chinese>其他人必須先下車。</Chinese>
+    <Spanish>Todos los demás tienen que bajar primero.</Spanish>
+    <French>Tous les autres doivent d'abord sortir.</French>
+    <Portuguese>Todos os outros precisam sair primeiro.</Portuguese>
+    <Russian>Все остальные должны сначала выйти.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_TRADE_REFUSED_MADE">
     <English>It was made or recruited for your side: use Recycle or Dismiss instead.</English>
+    <Chinesesimp>它是为你方阵营制造或招募的：请改用“回收”或“解散”。</Chinesesimp>
+    <Chinese>它是為你方製造或招募的：請改用回收或解散。</Chinese>
+    <Spanish>Se fabricó o reclutó para tu bando: usa Reciclar o Despedir.</Spanish>
+    <French>Il a été créé ou recruté pour votre camp: utilisez plutôt Recycler ou Renvoyer.</French>
+    <Portuguese>Ele foi feito ou recrutado para o seu lado: use Reciclar ou Dispensar.</Portuguese>
+    <Russian>Она создана или нанята для вашей стороны: используйте «Утилизировать» или «Уволить».</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_TRADE_REFUSED_NOTENEMY">
     <English>This hub only takes enemy vehicles.</English>
+    <Chinesesimp>此枢纽只接受敌方载具。</Chinesesimp>
+    <Chinese>此樞紐只接受敵方載具。</Chinese>
+    <Spanish>Este centro solo admite vehículos enemigos.</Spanish>
+    <French>Ce centre ne reprend que les véhicules ennemis.</French>
+    <Portuguese>Este centro só aceita veículos inimigos.</Portuguese>
+    <Russian>Этот узел принимает только технику противника.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_TRADE_REFUSED_NOPOOL">
     <English>Your faction has no force pool to pay into.</English>
+    <Chinesesimp>你的派系没有可存入的兵力池。</Chinesesimp>
+    <Chinese>你的派系沒有可存入的兵力池。</Chinese>
+    <Spanish>Tu facción no tiene reserva de fuerzas a la que pagar.</Spanish>
+    <French>Votre faction n'a pas de réserve de forces où verser le paiement.</French>
+    <Portuguese>Sua facção não tem reserva de forças para receber o valor.</Portuguese>
+    <Russian>У вашей фракции нет резерва сил, куда платить.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_TRADE_REFUSED_WRECK">
     <English>It's too badly damaged to be worth anything.</English>
+    <Chinesesimp>它损坏太严重，已经不值钱了。</Chinesesimp>
+    <Chinese>損壞太嚴重，一文不值。</Chinese>
+    <Spanish>Está demasiado dañado para valer nada.</Spanish>
+    <French>Il est trop endommagé pour valoir quoi que ce soit.</French>
+    <Portuguese>Está danificado demais para valer alguma coisa.</Portuguese>
+    <Russian>Она слишком сильно повреждена и ничего не стоит.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_TRADED">
     <English>Traded in for %1 of a point. %2 added to the force pool, now %3; %4 kept toward the next.</English>
+    <Chinesesimp>折价回收得到 %1 点。兵力池增加 %2，现为 %3；%4 保留计入下次。</Chinesesimp>
+    <Chinese>已折抵，得 %1 點。%2 存入兵力池，目前 %3；%4 保留到下次。</Chinese>
+    <Spanish>Canjeado por %1 de un punto. %2 añadido a la reserva de fuerzas, ahora %3; %4 guardado para el siguiente.</Spanish>
+    <French>Repris pour %1 d'un point. %2 ajouté à la réserve de forces, désormais %3; %4 gardé pour la prochaine fois.</French>
+    <Portuguese>Entregue por %1 de um ponto. %2 adicionado à reserva de forças, agora %3; %4 guardado para o próximo.</Portuguese>
+    <Russian>Сдано за %1 очка. %2 добавлено в резерв сил, теперь %3; %4 сохранено до следующего раза.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_DISMANTLE_TIME">
     <English>Dismantle Time (s)</English>
+    <Chinesesimp>拆除时间 (秒)</Chinesesimp>
+    <Chinese>拆除時間（秒）</Chinese>
+    <Spanish>Tiempo de desmontaje (s)</Spanish>
+    <French>Durée de démontage (s)</French>
+    <Portuguese>Tempo de desmontagem (s)</Portuguese>
+    <Russian>Время разборки (с)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_DISMANTLE_TIME_COMMENT">
     <English>How long the enemy's dismantle hold action takes, from 1 to 120 seconds. The hub's own side dismantles it from Manage Hub instead, with no wait.</English>
+    <Chinesesimp>敌人的长按拆除操作需要多长时间，1 到 120 秒。枢纽所属阵营则通过“管理枢纽”拆除，无需等待。</Chinesesimp>
+    <Chinese>敵人長按拆除動作需要多久，1 到 120 秒。樞紐所屬陣營則改從「管理樞紐」拆除，不需等待。</Chinese>
+    <Spanish>Cuánto dura la acción de mantener pulsado del enemigo para desmontar, de 1 a 120 segundos. El propio bando del centro lo desmonta desde Gestionar centro, sin espera.</Spanish>
+    <French>Durée de l'action maintenue de démontage par l'ennemi, de 1 à 120 secondes. Le camp du centre le démonte plutôt depuis Gérer le centre, sans attente.</French>
+    <Portuguese>Quanto tempo leva a ação de segurar do inimigo para desmontar, de 1 a 120 segundos. O próprio lado do centro o desmonta por Gerenciar centro, sem espera.</Portuguese>
+    <Russian>Сколько длится удерживаемое действие разборки противником, от 1 до 120 секунд. Сторона узла разбирает его через «Управление узлом», без ожидания.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_REPAIR_TIME">
     <English>Repair Time (s)</English>
+    <Chinesesimp>修复时间 (秒)</Chinesesimp>
+    <Chinese>修復時間（秒）</Chinese>
+    <Spanish>Tiempo de reparación (s)</Spanish>
+    <French>Temps de réparation (s)</French>
+    <Portuguese>Tempo de reparo (s)</Portuguese>
+    <Russian>Время ремонта (с)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_REPAIR_TIME_COMMENT">
     <English>Seconds after a hub is destroyed or dismantled before it works again. 0: it stays down for the rest of the mission. A destroyed hub that can't be mended is replaced by a new object of the same kind, without anything set on the old one in Eden. A hub placed with damage off can't be destroyed, only dismantled.</English>
+    <Chinesesimp>枢纽被摧毁或拆除后多少秒重新运作。0：本任务剩余时间一直停用。无法修复的被毁枢纽会替换为同类新物体，在 Eden 中对旧物体所做的任何设置都不保留。关闭了伤害的枢纽无法被摧毁，只能拆除。</Chinesesimp>
+    <Chinese>樞紐被摧毀或拆除後過多少秒才能再次運作。0：任務剩下的時間都保持停擺。無法修復的被毀樞紐會換成同類的新物件，不帶舊物件在 Eden 中設定的任何內容。放置時關閉損傷的樞紐無法摧毀，只能拆除。</Chinese>
+    <Spanish>Segundos tras destruirse o desmontarse un centro antes de que vuelva a funcionar. 0: sigue fuera de servicio el resto de la misión. Un centro destruido que no se pueda arreglar se sustituye por un objeto nuevo del mismo tipo, sin nada de lo configurado en el anterior en Eden. Un centro colocado con los daños desactivados no se puede destruir, solo desmontar.</Spanish>
+    <French>Secondes après la destruction ou le démontage d'un centre avant qu'il fonctionne à nouveau. 0: il reste hors service jusqu'à la fin de la mission. Un centre détruit qui ne peut pas être réparé est remplacé par un nouvel objet du même type, sans rien de ce qui avait été réglé sur l'ancien dans Eden. Un centre placé avec les dégâts désactivés ne peut pas être détruit, seulement démonté.</French>
+    <Portuguese>Segundos depois que um centro é destruído ou desmontado até ele voltar a funcionar. 0: fica fora de operação pelo resto da missão. Um centro destruído que não possa ser consertado é substituído por um novo objeto do mesmo tipo, sem nada do que foi definido no antigo no Eden. Um centro colocado com dano desligado não pode ser destruído, só desmontado.</Portuguese>
+    <Russian>Через сколько секунд после уничтожения или разборки узел снова заработает. 0: не работает до конца миссии. Уничтоженный узел, который нельзя починить, заменяется новым объектом того же вида без того, что было задано старому в Eden. Узел с отключённым уроном нельзя уничтожить, только разобрать.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_GROUPS">
     <English>Offer AI Groups</English>
+    <Chinesesimp>提供 AI 小组</Chinesesimp>
+    <Chinese>提供 AI 小組</Chinese>
+    <Spanish>Ofrecer grupos IA</Spanish>
+    <French>Proposer des groupes d'IA</French>
+    <Portuguese>Oferecer grupos de IA</Portuguese>
+    <Russian>Предлагать группы ИИ</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_GROUPS_COMMENT">
     <English>Yes, the default: the hub offers AI groups as its lists allow. No: it offers no AI groups at all, whatever Only These or Also name, so a hub can hand out just the vehicles and supplies named in Only These. No on the resupply tablet does the same for every hub.</English>
+    <Chinesesimp>是（默认）：枢纽按其列表的允许范围提供 AI 小组。否：无论“仅这些”或“额外”写了什么，都完全不提供 AI 小组，因此枢纽可以只发放“仅这些”中写明的载具和补给品。补给平板上设为否则对所有枢纽同样生效。</Chinesesimp>
+    <Chinese>是（預設）：樞紐按清單允許的範圍提供 AI 小組。否：不管「僅這些」或「另外」寫了什麼，完全不提供 AI 小組，因此樞紐可以只發放「僅這些」中列出的載具和補給品。補給平板上的否對每個樞紐都有同樣效果。</Chinese>
+    <Spanish>Sí, por defecto: el centro ofrece grupos de IA según permitan sus listas. No: no ofrece ningún grupo de IA, digan lo que digan Solo estos o También, así que un centro puede repartir solo los vehículos y suministros nombrados en Solo estos. No en la tableta de reabastecimiento hace lo mismo en todos los centros.</Spanish>
+    <French>Oui, la valeur par défaut: le centre propose des groupes d'IA selon ce que ses listes permettent. Non: il ne propose aucun groupe d'IA, quoi que nomment Uniquement ceux-ci ou Aussi, de sorte qu'un centre peut ne distribuer que les véhicules et le ravitaillement nommés dans Uniquement ceux-ci. Non sur la tablette de ravitaillement fait de même pour tous les centres.</French>
+    <Portuguese>Sim, o padrão: o centro oferece grupos de IA conforme as listas permitirem. Não: não oferece nenhum grupo de IA, seja o que for que Só estes ou Também citem, então um centro pode entregar só os veículos e suprimentos citados em Só estes. Não no tablet de reabastecimento faz o mesmo para todos os centros.</Portuguese>
+    <Russian>Да (по умолчанию): узел предлагает группы ИИ согласно своим спискам. Нет: групп ИИ не предлагает вовсе, что бы ни было в «Только это» или «Также», поэтому узел может выдавать только технику и припасы из «Только это». «Нет» на планшете снабжения делает то же для всех узлов.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PR_GROUPS">
     <English>Offer AI Groups</English>
+    <Chinesesimp>提供 AI 小组</Chinesesimp>
+    <Chinese>提供 AI 小組</Chinese>
+    <Spanish>Ofrecer grupos IA</Spanish>
+    <French>Proposer des groupes d'IA</French>
+    <Portuguese>Oferecer grupos de IA</Portuguese>
+    <Russian>Предлагать группы ИИ</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PR_GROUPS_COMMENT">
     <English>Yes, the default: the tablet offers AI groups as its lists allow. No: it offers no AI groups at all, whatever Only These or Also name, and neither does any Logistics Hub.</English>
+    <Chinesesimp>是（默认）：平板按其列表的允许范围提供 AI 小组。否：无论“仅这些”或“额外”写了什么，都完全不提供 AI 小组，任何后勤枢纽也一样。</Chinesesimp>
+    <Chinese>是（預設）：平板按清單允許的範圍提供 AI 小組。否：不管「僅這些」或「另外」寫了什麼，完全不提供 AI 小組，任何後勤樞紐也一樣。</Chinese>
+    <Spanish>Sí, por defecto: la tableta ofrece grupos de IA según permitan sus listas. No: no ofrece ningún grupo de IA, digan lo que digan Solo estos o También, y ningún centro logístico tampoco.</Spanish>
+    <French>Oui, la valeur par défaut: la tablette propose des groupes d'IA selon ce que ses listes permettent. Non: elle ne propose aucun groupe d'IA, quoi que nomment Uniquement ceux-ci ou Aussi, et aucun Centre logistique non plus.</French>
+    <Portuguese>Sim, o padrão: o tablet oferece grupos de IA conforme as listas permitirem. Não: não oferece nenhum grupo de IA, seja o que for que Só estes ou Também citem, e nenhum Centro logístico oferece também.</Portuguese>
+    <Russian>Да (по умолчанию): планшет предлагает группы ИИ согласно своим спискам. Нет: групп ИИ не предлагает вовсе, что бы ни было в «Только это» или «Также», как и ни один логистический узел.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_CAPTURE">
     <English>Taken When Held</English>
+    <Chinesesimp>敌方占据时夺取</Chinesesimp>
+    <Chinese>敵方佔據時奪取</Chinese>
+    <Spanish>Se toman al ocuparlos</Spanish>
+    <French>Pris quand l'ennemi le tient</French>
+    <Portuguese>Passa ao inimigo se ele ocupar</Portuguese>
+    <Russian>Переходит при захвате</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_CAPTURE_COMMENT">
     <English>Yes: when a down hub's Repair Time is up and the enemy holds the ground within 60 m, with none of its own side there, it comes back as the enemy's hub. Needs a Repair Time. Anyone of the side that took it may use it, under the hub's own lists, so a hub listing only its side's kit has little for them. A hub placed in Eden is its own side's again after a restart; one a Zeus made keeps the new side. No, the default: it always comes back for its own side.</English>
+    <Chinesesimp>是：当停用枢纽的修复时间到期，且敌人占据 60 米内的地面而己方无人在场时，它会作为敌人的枢纽恢复。需要设置修复时间。夺取它的阵营中任何人都可使用，但沿用该枢纽自身的列表，因此只列出原阵营装备的枢纽对他们用处不大。在 Eden 中放置的枢纽重启后重新归原阵营；Zeus 设立的则保留新阵营。否（默认）：始终为原阵营恢复。</Chinesesimp>
+    <Chinese>是：停擺樞紐的修復時間到時，如果敵人佔據 60 公尺內的地面、己方沒有任何人在場，它會以敵方樞紐的身分恢復。需要設定修復時間。奪下它的陣營任何人都能使用，仍依樞紐自己的清單，因此只列出原陣營裝備的樞紐對他們用處不大。在 Eden 中放置的樞紐重啟後回到原陣營；Zeus 製造的保留新陣營。否（預設）：一律恢復給原陣營。</Chinese>
+    <Spanish>Sí: cuando se cumple el tiempo de reparación de un centro fuera de servicio y el enemigo controla el terreno a menos de 60 m, sin nadie de su propio bando allí, vuelve como centro del enemigo. Necesita un tiempo de reparación. Cualquiera del bando que lo tomó puede usarlo, con las listas propias del centro, así que un centro que solo incluya equipo de su bando les sirve de poco. Un centro colocado en Eden vuelve a ser de su bando tras un reinicio; uno creado por un Zeus conserva el nuevo bando. No, por defecto: siempre vuelve para su propio bando.</Spanish>
+    <French>Oui: quand le Temps de réparation d'un centre hors service est écoulé et que l'ennemi tient le terrain à moins de 60 m, sans personne de son propre camp, il revient comme centre de l'ennemi. Nécessite un Temps de réparation. Tous ceux du camp qui l'a pris peuvent l'utiliser, avec les listes propres au centre, si bien qu'un centre qui ne liste que l'équipement de son camp leur offre peu. Un centre placé dans Eden redevient celui de son camp après un redémarrage; un centre créé par un Zeus garde le nouveau camp. Non, la valeur par défaut: il revient toujours pour son propre camp.</French>
+    <Portuguese>Sim: quando o Tempo de reparo de um centro fora de operação termina e o inimigo domina o terreno a até 60 m, sem ninguém do próprio lado ali, ele volta como centro do inimigo. Exige um Tempo de reparo. Qualquer um do lado que o tomou pode usá-lo, sob as listas do próprio centro, então um centro que só lista o equipamento do lado dele tem pouco para eles. Um centro colocado no Eden volta a ser do próprio lado após um reinício; um criado por um Zeus mantém o novo lado. Não, o padrão: ele sempre volta para o próprio lado.</Portuguese>
+    <Russian>Да: когда у неработающего узла истекает время ремонта, а противник удерживает местность в пределах 60 м и там нет никого из своей стороны, он возвращается узлом противника. Требуется время ремонта. Им может пользоваться любой из захватившей стороны по собственным спискам узла, поэтому узел, перечисляющий только снаряжение своей стороны, мало что им даст. Узел, поставленный в Eden, после перезапуска снова принадлежит своей стороне; созданный Zeus остаётся у новой. Нет (по умолчанию): всегда возвращается своей стороне.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_DISMANTLE_WHO">
     <English>Who Can Dismantle</English>
+    <Chinesesimp>谁可以拆除</Chinesesimp>
+    <Chinese>誰可以拆除</Chinese>
+    <Spanish>Quién puede desmontar</Spanish>
+    <French>Qui peut démonter</French>
+    <Portuguese>Quem pode desmontar</Portuguese>
+    <Russian>Кто может свернуть</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_DISMANTLE_WHO_COMMENT">
     <English>Who on the hub's own side may dismantle it, from the Dismantle button in Manage Hub (pressed twice within 10 seconds). Tick any number of rows: any ticked row lets a player in. Admins always can, so with nothing ticked only admins can. Left at its default, anyone on the hub's side can, as on FOBs. Only admins can change the hub's permissions, from Manage Hub. The enemy's hold action is Enemy Can Dismantle, above.</English>
+    <Chinesesimp>枢纽所属阵营中谁可以用“管理枢纽”中的“拆除”按钮拆除它（10 秒内按两次）。可勾选任意多项：任意勾选的一项都可放行玩家。管理员始终可以，因此什么都不勾选时只有管理员可以。保持默认时，枢纽所属阵营的任何人都可以，与 FOB 相同。只有管理员可以在“管理枢纽”中更改枢纽权限。敌人的长按操作由上面的“敌人可拆除”控制。</Chinesesimp>
+    <Chinese>樞紐所屬陣營中誰可以用「管理樞紐」中的「拆除」按鈕拆除它（10 秒內按兩次）。可勾選任意多列：任何勾選的列都能讓玩家通過。管理員一律可以，因此什麼都沒勾時只有管理員可以。保持預設時，樞紐所屬陣營任何人都可以，和 FOB 一樣。只有管理員能從「管理樞紐」變更樞紐權限。敵人的長按動作由上方的「敵人可拆除」控制。</Chinese>
+    <Spanish>Quién del propio bando del centro puede desmontarlo, con el botón Desmontar de Gestionar centro (pulsado dos veces en menos de 10 segundos). Marca las casillas que quieras: cualquiera marcada deja pasar a un jugador. Los administradores siempre pueden, así que sin nada marcado solo pueden ellos. Con el valor por defecto, puede cualquiera del bando del centro, como en las FOB. Solo los administradores pueden cambiar los permisos del centro, desde Gestionar centro. La acción de mantener pulsado del enemigo es El enemigo puede desmontar, arriba.</Spanish>
+    <French>Qui, dans le camp du centre, peut le démonter avec le bouton Démonter de Gérer le centre (appuyé deux fois en 10 secondes). Cochez autant de cases que vous voulez: toute case cochée autorise un joueur. Les admins le peuvent toujours, donc si rien n'est coché seuls les admins le peuvent. Laissé par défaut, tout le monde dans le camp du centre le peut, comme pour les FOB. Seuls les admins peuvent changer les permissions du centre, depuis Gérer le centre. L'action maintenue de l'ennemi est L'ennemi peut démonter, ci-dessus.</French>
+    <Portuguese>Quem do próprio lado do centro pode desmontá-lo, pelo botão Desmontar em Gerenciar centro (pressionado duas vezes em até 10 segundos). Marque quantas linhas quiser: qualquer linha marcada libera o jogador. Admins sempre podem, então sem nada marcado só admins podem. Se mantido no padrão, qualquer um do lado do centro pode, como nas FOBs. Só admins podem mudar as permissões do centro, por Gerenciar centro. A ação de segurar do inimigo é Inimigo pode desmontar, acima.</Portuguese>
+    <Russian>Кто из стороны узла может разобрать его кнопкой «Разобрать» в окне «Управление узлом» (нажать дважды за 10 секунд). Отметьте любое число строк: достаточно одной, чтобы впустить игрока. Администраторы могут всегда, поэтому при отсутствии отметок могут только они. По умолчанию может любой из стороны узла, как на FOB. Права узла меняют только администраторы из «Управление узлом». Удерживаемое действие противника - это «Противник может разобрать» выше.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_DISMANTLE_LIST">
     <English>Allowed Players</English>
+    <Chinesesimp>允许的玩家</Chinesesimp>
+    <Chinese>允許的玩家</Chinese>
+    <Spanish>Jugadores permitidos</Spanish>
+    <French>Joueurs autorisés</French>
+    <Portuguese>Jogadores permitidos</Portuguese>
+    <Russian>Разрешённые игроки</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_DISMANTLE_LIST_COMMENT">
     <English>For Players on the List under Who Can Dismantle: player IDs, unit class names or the slots' variable names from Eden (P1, jtac), separated by commas.</English>
+    <Chinesesimp>用于“谁可以拆除”下的“名单上的玩家”：玩家 ID、单位类名或 Eden 中槽位的变量名（P1, jtac），用逗号分隔。</Chinesesimp>
+    <Chinese>供「誰可以拆除」中的「清單上的玩家」使用：玩家 ID、單位類別名稱或 Eden 中欄位的變數名稱（P1、jtac），以逗號分隔。</Chinese>
+    <Spanish>Para Jugadores de la lista en Quién puede desmontar: ID de jugadores, nombres de clase de unidad o los nombres de variable de los puestos en Eden (P1, jtac), separados por comas.</Spanish>
+    <French>Pour Joueurs de la liste sous Qui peut démonter: identifiants de joueurs, noms de classe d'unités ou noms de variables des emplacements dans Eden (P1, jtac), séparés par des virgules.</French>
+    <Portuguese>Para Jogadores da lista em Quem pode desmontar: IDs de jogadores, nomes de classe de unidade ou os nomes de variável das vagas no Eden (P1, jtac), separados por vírgulas.</Portuguese>
+    <Russian>Для «Игроки из списка» в настройке «Кто может свернуть»: ID игроков, имена классов юнитов или имена переменных слотов из Eden (P1, jtac) через запятую.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_ACTION_DISMANTLE">
     <English>Dismantle the logistics hub</English>
+    <Chinesesimp>拆除后勤枢纽</Chinesesimp>
+    <Chinese>拆除後勤樞紐</Chinese>
+    <Spanish>Desmontar el centro logístico</Spanish>
+    <French>Démonter le centre logistique</French>
+    <Portuguese>Desmontar o centro logístico</Portuguese>
+    <Russian>Разобрать логистический узел</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_DISMANTLED">
     <English>The logistics hub at grid %1 has been dismantled by the enemy</English>
+    <Chinesesimp>网格 %1 处的后勤枢纽已被敌人拆除</Chinesesimp>
+    <Chinese>座標 %1 的後勤樞紐已被敵人拆除</Chinese>
+    <Spanish>El enemigo ha desmontado el centro logístico de la cuadrícula %1</Spanish>
+    <French>Le centre logistique en %1 a été démonté par l'ennemi</French>
+    <Portuguese>O centro logístico na grade %1 foi desmontado pelo inimigo</Portuguese>
+    <Russian>Противник разобрал логистический узел в квадрате %1</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_DISMANTLED_OWN">
     <English>The logistics hub at grid %1 has been dismantled by %2</English>
+    <Chinesesimp>网格 %1 处的后勤枢纽已被 %2 拆除</Chinesesimp>
+    <Chinese>座標 %1 的後勤樞紐已被 %2 拆除</Chinese>
+    <Spanish>%2 ha desmontado el centro logístico de la cuadrícula %1</Spanish>
+    <French>Le centre logistique en %1 a été démonté par %2</French>
+    <Portuguese>O centro logístico na grade %1 foi desmontado por %2</Portuguese>
+    <Russian>Логистический узел в квадрате %1 разобран: %2</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_DISMANTLED_BY_US">
     <English>The enemy logistics hub at grid %1 has been dismantled</English>
+    <Chinesesimp>网格 %1 处的敌方后勤枢纽已被拆除</Chinesesimp>
+    <Chinese>座標 %1 的敵方後勤樞紐已被拆除</Chinese>
+    <Spanish>Se ha desmontado el centro logístico enemigo de la cuadrícula %1</Spanish>
+    <French>Le centre logistique ennemi en %1 a été démonté</French>
+    <Portuguese>O centro logístico inimigo na grade %1 foi desmontado</Portuguese>
+    <Russian>Логистический узел противника в квадрате %1 разобран</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_DISMANTLE_DEFENDED">
     <English>The hub's side is still close by, so it can't be dismantled yet</English>
+    <Chinesesimp>枢纽所属阵营仍有人在附近，暂时无法拆除</Chinesesimp>
+    <Chinese>樞紐所屬陣營的人還在附近，暫時無法拆除</Chinese>
+    <Spanish>El bando del centro sigue cerca, así que aún no se puede desmontar</Spanish>
+    <French>Le camp du centre est encore proche, il ne peut donc pas encore être démonté</French>
+    <Portuguese>O lado do centro ainda está por perto, então ele não pode ser desmontado ainda</Portuguese>
+    <Russian>Сторона узла всё ещё рядом, поэтому разобрать его пока нельзя</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_PERMISSIONS_SET_DISMANTLE">
     <English>Who can dismantle is changed on %1 Logistics Hub module(s)</English>
+    <Chinesesimp>已在 %1 个后勤枢纽模块上更改谁可以拆除</Chinesesimp>
+    <Chinese>%1 個後勤樞紐模組的拆除權限已變更</Chinese>
+    <Spanish>Se ha cambiado quién puede desmontar en %1 módulo(s) de Centro logístico</Spanish>
+    <French>Qui peut démonter a été modifié sur %1 module(s) Centre logistique</French>
+    <Portuguese>Quem pode desmontar foi alterado em %1 módulo(s) Centro logístico</Portuguese>
+    <Russian>Право разборки изменено на %1 модулях логистических узлов</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_PERMISSIONS_RESET">
     <English>Who can collect and who can dismantle are back to the module's settings</English>
+    <Chinesesimp>“谁可以领取”和“谁可以拆除”已恢复为模块的设置</Chinesesimp>
+    <Chinese>領取和拆除權限已恢復為模組設定</Chinese>
+    <Spanish>Quién puede recoger y quién puede desmontar han vuelto a los ajustes del módulo</Spanish>
+    <French>Qui peut récupérer et qui peut démonter sont revenus aux réglages du module</French>
+    <Portuguese>Quem pode coletar e quem pode desmontar voltaram às configurações do módulo</Portuguese>
+    <Russian>Права на получение и разборку снова по настройкам модуля</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PR_LIST">
     <English>List</English>
+    <Chinesesimp>列表</Chinesesimp>
+    <Chinese>清單</Chinese>
+    <Spanish>Lista</Spanish>
+    <French>Liste</French>
+    <Portuguese>Lista</Portuguese>
+    <Russian>Список</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PR_LIST_COMMENT">
     <English>A ready-made list that cuts what the tablet offers by kind, so it suits any mod: Supplies only; Light forces (supplies, cars, trucks, boats, machine guns, grenade launchers, troops); Static weapons and supplies (no mortars or howitzers); Troops only; Infantry (as Light forces without boats, plus Defence Stores); Mechanised (Infantry plus APCs and IFVs); Armoured (everything but artillery and aircraft); Airfield (supplies, Defence Stores, trucks, aircraft); or Everything. Light forces, Static weapons and supplies, Supplies only and Troops only leave Defence Stores empty. Custom uses a list of your own from CfgALiVELists in description.ext, named in List Name. Never, Only These and Also below still apply on top: Never always wins, Also adds past the list, and an Only These list of vehicles or crates replaces its cut. Standard, the default, is Light forces plus Defence Stores, showing one of each vehicle, static weapon and crate model rather than every camo and loadout variant.</English>
+    <Chinesesimp>按种类缩减平板提供内容的现成列表，因此适用于任何模组：仅补给；轻装部队（补给品、汽车、卡车、船只、机枪、榴弹发射器、部队）；固定武器和补给（不含迫击炮或榴弹炮）；仅部队；步兵（同轻装部队但不含船只，外加防御物资）；机械化（步兵加装甲运兵车和步兵战车）；装甲（除火炮和航空器外的全部）；机场（补给、防御物资、卡车、航空器）；或全部。轻装部队、固定武器和补给、仅补给和仅部队不含防御物资。“自定义”使用 description.ext 中 CfgALiVELists 里你自己的列表，在“列表名称”中填写名称。下面的“从不”“仅这些”和“额外”仍在此基础上生效：“从不”始终优先，“额外”在列表之外添加，由载具或箱子组成的“仅这些”列表会取代该列表的筛选结果。默认的“标准”即轻装部队加防御物资，每种载具、固定武器和箱子模型只显示一个，而不是所有迷彩和装备变体。</Chinesesimp>
+    <Chinese>依種類篩減平板提供內容的現成清單，因此適用任何模組：僅補給品；輕裝部隊（補給品、汽車、卡車、船艇、機槍、榴彈發射器、部隊）；固定武器與補給品（不含迫擊砲和榴彈砲）；僅部隊；步兵（同輕裝部隊但不含船艇，另加防禦物資）；機械化（步兵加 APC 與 IFV）；裝甲（除火砲與飛機外的全部）；機場（補給品、防禦物資、卡車、飛機）；或全部。輕裝部隊、固定武器與補給品、僅補給品和僅部隊不含防禦物資。自訂使用你在 description.ext 的 CfgALiVELists 中定義的清單，名稱填在「清單名稱」。下方的「永不」、「僅這些」和「另外」仍然另外生效：「永不」一律優先，「另外」會超出清單加入項目，列出載具或箱子的「僅這些」清單會取代它的篩減。標準（預設）是輕裝部隊加防禦物資，每種載具、固定武器和箱子模型只顯示一個，而不是所有迷彩和裝備配置變體。</Chinese>
+    <Spanish>Una lista ya preparada que recorta por tipo lo que ofrece la tableta, así que sirve con cualquier mod: Solo suministros; Fuerzas ligeras (suministros, coches, camiones, botes, ametralladoras, lanzagranadas, tropas); Armas estáticas y suministros (sin morteros ni obuses); Solo tropas; Infantería (como Fuerzas ligeras sin botes, más Pertrechos de defensa); Mecanizado (infantería más APC e IFV); Blindado (todo salvo artillería y aeronaves); Aeródromo (suministros, Pertrechos de defensa, camiones, aeronaves); o Todo. Fuerzas ligeras, Armas estáticas y suministros, Solo suministros y Solo tropas dejan vacíos los Pertrechos de defensa. Personalizado usa una lista propia de CfgALiVELists en description.ext, indicada en Nombre de la lista. Nunca, Solo estos y También, abajo, se siguen aplicando encima: Nunca siempre manda, También añade por encima de la lista y una lista de vehículos o cajas en Solo estos sustituye su recorte. Estándar, por defecto, es Fuerzas ligeras más Pertrechos de defensa, y muestra uno de cada modelo de vehículo, arma estática y caja en vez de todas las variantes de camuflaje y equipamiento.</Spanish>
+    <French>Une liste toute prête qui restreint par catégorie ce que propose la tablette, donc adaptée à tous les mods: Ravitaillement uniquement; Forces légères (ravitaillement, voitures, camions, bateaux, mitrailleuses, lance-grenades, troupes); Armes statiques et ravitaillement (sans mortiers ni obusiers); Troupes uniquement; Infanterie (comme Forces légères sans les bateaux, plus Matériel de défense); Mécanisé (infanterie, VTT et VCI); Blindé (tout sauf artillerie et aéronefs); Aérodrome (ravitaillement, Matériel de défense, camions, aéronefs); ou Tout. Forces légères, Armes statiques et ravitaillement, Ravitaillement uniquement et Troupes uniquement laissent Matériel de défense vide. Personnalisé utilise votre propre liste de CfgALiVELists dans description.ext, nommée dans Nom de la liste. Jamais, Uniquement ceux-ci et Aussi ci-dessous s'appliquent toujours par-dessus: Jamais l'emporte toujours, Aussi ajoute au-delà de la liste, et une liste Uniquement ceux-ci de véhicules ou de caisses remplace sa restriction. Standard, la valeur par défaut, correspond à Forces légères plus Matériel de défense, en montrant un seul modèle de chaque véhicule, arme statique et caisse plutôt que chaque variante de camouflage et d'équipement.</French>
+    <Portuguese>Uma lista pronta que restringe por tipo o que o tablet oferece, para servir a qualquer mod: Somente suprimentos; Forças leves (suprimentos, carros, caminhões, barcos, metralhadoras, lança-granadas, tropas); Armas estáticas e suprimentos (sem morteiros nem obuseiros); Somente tropas; Infantaria (como Forças leves sem barcos, mais Material de defesa); Mecanizado (infantaria mais APCs e IFVs); Blindado (tudo menos artilharia e aeronaves); Aeródromo (suprimentos, Material de defesa, caminhões, aeronaves); ou Tudo. Forças leves, Armas estáticas e suprimentos, Somente suprimentos e Somente tropas deixam o Material de defesa vazio. Personalizado usa uma lista sua de CfgALiVELists no description.ext, indicada em Nome da lista. Nunca, Só estes e Também abaixo ainda se aplicam por cima: Nunca sempre prevalece, Também adiciona além da lista, e uma lista Só estes com veículos ou caixas substitui o corte dela. Padrão, o valor padrão, é Forças leves mais Material de defesa, mostrando um modelo de cada veículo, arma estática e caixa em vez de todas as variantes de camuflagem e equipamento.</Portuguese>
+    <Russian>Готовый список, урезающий предложение планшета по видам, поэтому подходит для любого мода: только припасы; лёгкие силы (припасы, легковые машины, грузовики, лодки, пулемёты, гранатомёты, войска); стационарное оружие и припасы (без миномётов и гаубиц); только войска; пехота (как лёгкие силы без лодок плюс оборонительные припасы); механизированные (пехота плюс БТР и БМП); бронетехника (всё, кроме артиллерии и авиации); аэродром (припасы, оборонительные припасы, грузовики, авиация); или всё. «Лёгкие силы», «Стационарное оружие и припасы», «Только припасы» и «Только войска» оставляют оборонительные припасы пустыми. «Свой» использует ваш список из CfgALiVELists в description.ext, названный в поле «Название списка». «Никогда», «Только это» и «Также» ниже всё равно применяются сверху: «Никогда» всегда сильнее, «Также» добавляет помимо списка, а список техники или ящиков в «Только это» заменяет его урезание. «Стандартный» (по умолчанию) - это лёгкие силы плюс оборонительные припасы, где показано по одной модели каждой машины, стационарного оружия и ящика, а не все варианты камуфляжа и снаряжения.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PR_LIST_NAME">
     <English>List Name</English>
+    <Chinesesimp>列表名称</Chinesesimp>
+    <Chinese>清單名稱</Chinese>
+    <Spanish>Nombre de la lista</Spanish>
+    <French>Nom de la liste</French>
+    <Portuguese>Nome da lista</Portuguese>
+    <Russian>Название списка</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PR_LIST_NAME_COMMENT">
     <English>With List set to Custom, the name of a list in CfgALiVELists in your description.ext. It can start from a built-in list with inherit = "SUPPLIES";, then only[], never[] and also[] add to it and a kinds[] of its own replaces the list's kinds. An unknown name is reported in the RPT and the tablet uses the Standard list.</English>
+    <Chinesesimp>当“列表”设为自定义时，填写 description.ext 中 CfgALiVELists 里某个列表的名称。它可以用 inherit = "SUPPLIES"; 从内置列表开始，然后用 only[]、never[] 和 also[] 进行添加，自带的 kinds[] 会取代该列表的种类。名称未知时会在 RPT 中报告，平板使用“标准”列表。</Chinesesimp>
+    <Chinese>清單設為自訂時，填入 description.ext 中 CfgALiVELists 的清單名稱。它可以用 inherit = "SUPPLIES"; 從內建清單開始，再用 only[]、never[] 和 also[] 加以增減，自己的 kinds[] 會取代原清單的種類。名稱不存在時會記在 RPT 中，平板改用標準清單。</Chinese>
+    <Spanish>Con Lista en Personalizado, el nombre de una lista de CfgALiVELists en tu description.ext. Puede partir de una lista integrada con inherit = "SUPPLIES";, y entonces only[], never[] y also[] se le suman y un kinds[] propio sustituye los tipos de la lista. Un nombre desconocido se anota en el RPT y la tableta usa la lista Estándar.</Spanish>
+    <French>Avec Liste sur Personnalisé, le nom d'une liste de CfgALiVELists dans votre description.ext. Elle peut partir d'une liste intégrée avec inherit = "SUPPLIES";, puis only[], never[] et also[] la complètent et son propre kinds[] remplace les catégories de la liste. Un nom inconnu est signalé dans le RPT et la tablette utilise la liste Standard.</French>
+    <Portuguese>Com Lista definida como Personalizado, o nome de uma lista em CfgALiVELists no seu description.ext. Ela pode partir de uma lista embutida com inherit = "SUPPLIES";, depois only[], never[] e also[] adicionam a ela e um kinds[] próprio substitui os tipos da lista. Um nome desconhecido é informado no RPT e o tablet usa a lista Padrão.</Portuguese>
+    <Russian>Если список - «Свой», имя списка из CfgALiVELists в вашем description.ext. Он может начинаться со встроенного через inherit = "SUPPLIES";, затем only[], never[] и also[] дополняют его, а свой kinds[] заменяет виды списка. Неизвестное имя пишется в RPT, и планшет использует стандартный список.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_NAMEDLIST">
     <English>List</English>
+    <Chinesesimp>列表</Chinesesimp>
+    <Chinese>清單</Chinese>
+    <Spanish>Lista</Spanish>
+    <French>Liste</French>
+    <Portuguese>Lista</Portuguese>
+    <Russian>Список</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_NAMEDLIST_COMMENT">
     <English>A ready-made list that cuts what these hubs offer by kind: Supplies only, Light forces, Static weapons and supplies, Troops only, Infantry, Mechanised (Infantry plus APCs and IFVs), Armoured (everything but artillery and aircraft), Airfield (supplies, defences, trucks, aircraft) or Logistics (supplies, defences, trucks, boats). Custom uses a list of your own from CfgALiVELists in description.ext, named in List Name. The tablet's lists apply here too: its Never always wins, and a hub list keeps only the kinds the tablet's List keeps. Also, the tablet's or this hub's, adds past both lists. Not set leaves these hubs offering what the tablet does, less their own Never.</English>
+    <Chinesesimp>按种类缩减这些枢纽提供内容的现成列表：仅补给、轻装部队、固定武器和补给、仅部队、步兵、机械化（步兵加装甲运兵车和步兵战车）、装甲（除火炮和航空器外的全部）、机场（补给、防御、卡车、航空器）或后勤（补给、防御、卡车、船只）。“自定义”使用 description.ext 中 CfgALiVELists 里你自己的列表，在“列表名称”中填写名称。平板的列表在这里同样适用：它的“从不”始终优先，枢纽列表只保留平板“列表”所保留的种类。平板或本枢纽的“额外”则在两个列表之外添加。“未设置”使这些枢纽提供与平板相同的内容，但扣除它们自己的“从不”。</Chinesesimp>
+    <Chinese>依種類篩減這些樞紐提供內容的現成清單：僅補給品、輕裝部隊、固定武器與補給品、僅部隊、步兵、機械化（步兵加 APC 與 IFV）、裝甲（除火砲與飛機外的全部）、機場（補給品、防禦、卡車、飛機）或後勤（補給品、防禦、卡車、船艇）。自訂使用你在 description.ext 的 CfgALiVELists 中定義的清單，名稱填在「清單名稱」。平板的清單在這裡同樣適用：它的「永不」一律優先，樞紐清單只保留平板清單保留的種類。平板或本樞紐的「另外」會超出兩份清單加入項目。「未設定」讓這些樞紐提供和平板相同的內容，再扣除自己的「永不」。</Chinese>
+    <Spanish>Una lista ya preparada que recorta por tipo lo que ofrecen estos centros: Solo suministros, Fuerzas ligeras, Armas estáticas y suministros, Solo tropas, Infantería, Mecanizado (infantería más APC e IFV), Blindado (todo salvo artillería y aeronaves), Aeródromo (suministros, defensas, camiones, aeronaves) o Logística (suministros, defensas, camiones, botes). Personalizado usa una lista propia de CfgALiVELists en description.ext, indicada en Nombre de la lista. Las listas de la tableta también se aplican aquí: su Nunca siempre manda, y una lista de centro solo conserva los tipos que conserva la Lista de la tableta. También, el de la tableta o el de este centro, añade por encima de ambas listas. Sin definir deja que estos centros ofrezcan lo que ofrece la tableta, menos su propio Nunca.</Spanish>
+    <French>Une liste toute prête qui restreint par catégorie ce que proposent ces centres: Ravitaillement uniquement, Forces légères, Armes statiques et ravitaillement, Troupes uniquement, Infanterie, Mécanisé (infanterie, VTT et VCI), Blindé (tout sauf artillerie et aéronefs), Aérodrome (ravitaillement, défenses, camions, aéronefs) ou Logistique (ravitaillement, défenses, camions, bateaux). Personnalisé utilise votre propre liste de CfgALiVELists dans description.ext, nommée dans Nom de la liste. Les listes de la tablette s'appliquent aussi ici: son Jamais l'emporte toujours, et la liste d'un centre ne garde que les catégories que garde la Liste de la tablette. Aussi, celui de la tablette ou de ce centre, ajoute au-delà des deux listes. Non défini laisse ces centres proposer ce que propose la tablette, moins leur propre Jamais.</French>
+    <Portuguese>Uma lista pronta que restringe por tipo o que estes centros oferecem: Somente suprimentos, Forças leves, Armas estáticas e suprimentos, Somente tropas, Infantaria, Mecanizado (infantaria mais APCs e IFVs), Blindado (tudo menos artilharia e aeronaves), Aeródromo (suprimentos, defesas, caminhões, aeronaves) ou Logística (suprimentos, defesas, caminhões, barcos). Personalizado usa uma lista sua de CfgALiVELists no description.ext, indicada em Nome da lista. As listas do tablet também valem aqui: o Nunca dele sempre prevalece, e uma lista de centro só mantém os tipos que a Lista do tablet mantém. Também, do tablet ou deste centro, adiciona além das duas listas. Não definido deixa estes centros oferecendo o que o tablet oferece, menos o próprio Nunca deles.</Portuguese>
+    <Russian>Готовый список, урезающий предложение этих узлов по видам: только припасы, лёгкие силы, стационарное оружие и припасы, только войска, пехота, механизированные (пехота плюс БТР и БМП), бронетехника (всё, кроме артиллерии и авиации), аэродром (припасы, оборона, грузовики, авиация) или логистика (припасы, оборона, грузовики, лодки). «Свой» использует ваш список из CfgALiVELists в description.ext, названный в поле «Название списка». Списки планшета действуют и здесь: его «Никогда» всегда сильнее, а список узла сохраняет только виды, которые сохраняет список планшета. «Также» планшета или этого узла добавляет помимо обоих списков. «Не задано» оставляет узлы с тем же предложением, что у планшета, минус их собственное «Никогда».</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_NAMEDLIST_NAME">
     <English>List Name</English>
+    <Chinesesimp>列表名称</Chinesesimp>
+    <Chinese>清單名稱</Chinese>
+    <Spanish>Nombre de la lista</Spanish>
+    <French>Nom de la liste</French>
+    <Portuguese>Nome da lista</Portuguese>
+    <Russian>Название списка</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_NAMEDLIST_NAME_COMMENT">
     <English>With List set to Custom, the name of a list in CfgALiVELists in your description.ext. An unknown name is reported in the RPT and leaves these hubs as Not set.</English>
+    <Chinesesimp>当“列表”设为自定义时，填写 description.ext 中 CfgALiVELists 里某个列表的名称。名称未知时会在 RPT 中报告，这些枢纽按“未设置”处理。</Chinesesimp>
+    <Chinese>清單設為自訂時，填入 description.ext 中 CfgALiVELists 的清單名稱。名稱不存在時會記在 RPT 中，這些樞紐視為「未設定」。</Chinese>
+    <Spanish>Con Lista en Personalizado, el nombre de una lista de CfgALiVELists en tu description.ext. Un nombre desconocido se anota en el RPT y deja estos centros como Sin definir.</Spanish>
+    <French>Avec Liste sur Personnalisé, le nom d'une liste de CfgALiVELists dans votre description.ext. Un nom inconnu est signalé dans le RPT et laisse ces centres sur Non défini.</French>
+    <Portuguese>Com Lista definida como Personalizado, o nome de uma lista em CfgALiVELists no seu description.ext. Um nome desconhecido é informado no RPT e deixa estes centros como Não definido.</Portuguese>
+    <Russian>Если список - «Свой», имя списка из CfgALiVELists в вашем description.ext. Неизвестное имя пишется в RPT, и узлы остаются как при «Не задано».</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_UI_CAT_LIST">
     <English>the %1 list, then %2</English>
+    <Chinesesimp>先用 %1 列表，再用 %2</Chinesesimp>
+    <Chinese>%1 清單，接著 %2</Chinese>
+    <Spanish>la lista %1 y después %2</Spanish>
+    <French>la liste %1, puis %2</French>
+    <Portuguese>a lista %1, depois %2</Portuguese>
+    <Russian>список %1, затем %2</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_UI_CAT_LIST_ONLY">
     <English>the %1 list within the tablet's catalogue</English>
+    <Chinesesimp>平板目录中的%1列表</Chinesesimp>
+    <Chinese>平板型錄中的 %1 清單</Chinese>
+    <Spanish>la lista %1 dentro del catálogo de la tableta</Spanish>
+    <French>la liste %1 au sein du catalogue de la tablette</French>
+    <Portuguese>a lista %1 dentro do catálogo do tablet</Portuguese>
+    <Russian>список %1 в пределах каталога планшета</Russian>
 </Key>
 </Container></Package></Project>

@@ -17,16 +17,26 @@
                 <Chinesesimp>用于性能监视、统计和持久性的数据模块</Chinesesimp>
                 <Spanish>Módulo de datos para monitorización de rendimiento, estadísticas y persistencia</Spanish>
             </Key>
-            <Key ID="STR_ALIVE_Data_DEBUG">
+            <!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_Data_DEBUG">
                 <English>Enable Debug:</English>
-                <Chinesesimp>启用调试DEBUG:</Chinesesimp>
+                <Chinesesimp>启用调试:</Chinesesimp>
                 <Spanish>Activar depuración:</Spanish>
-            </Key>
-            <Key ID="STR_ALIVE_Data_DEBUG_COMMENT">
+                            <Chinese>啟用除錯：</Chinese>
+                <French>Activer le débogage:</French>
+                <Portuguese>Ativar depuração:</Portuguese>
+                <Russian>Включить отладку:</Russian>
+</Key>
+            <!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_Data_DEBUG_COMMENT">
                 <English>Enables Data Module Debug</English>
                 <Chinesesimp>启用数据模块调试</Chinesesimp>
                 <Spanish>Activa la depuración del módulo de datos</Spanish>
-            </Key>
+                            <Chinese>啟用資料模組除錯</Chinese>
+                <French>Active le débogage du module de données</French>
+                <Portuguese>Ativa a depuração do módulo de Dados</Portuguese>
+                <Russian>Включает отладку модуля данных</Russian>
+</Key>
             <Key ID="STR_ALIVE_Data_ENABLE">
                 <English>Enable Database</English>
                 <Chinesesimp>启用数据库</Chinesesimp>
@@ -47,16 +57,26 @@
                 <Chinesesimp>禁用数据库</Chinesesimp>
                 <Spanish>Desactiva el módulo de base de datos</Spanish>
             </Key>
-            <Key ID="STR_ALIVE_Data_Source">
+            <!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_Data_Source">
                 <English>Database Source</English>
                 <Chinesesimp>数据库源</Chinesesimp>
                 <Spanish>Origen de la base de datos</Spanish>
-            </Key>
-            <Key ID="STR_ALIVE_Data_Source_COMMENT">
+                            <Chinese>資料庫來源</Chinese>
+                <French>Source de la base de données</French>
+                <Portuguese>Fonte do banco de dados</Portuguese>
+                <Russian>Источник базы данных</Russian>
+</Key>
+            <!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_Data_Source_COMMENT">
                 <English>Choose an available Database Source</English>
                 <Chinesesimp>选择一个可用的数据库源</Chinesesimp>
                 <Spanish>Elige un origen de base de datos disponible</Spanish>
-            </Key>
+                            <Chinese>選擇可用的資料庫來源</Chinese>
+                <French>Choisissez une source de base de données</French>
+                <Portuguese>Escolha uma fonte de banco de dados disponível</Portuguese>
+                <Russian>Выберите доступный источник базы данных</Russian>
+</Key>
             <Key ID="STR_ALIVE_Data_DATABASENAME">
                 <English>Database Name</English>
                 <Chinesesimp>数据库名称</Chinesesimp>
@@ -67,92 +87,181 @@
                 <Chinesesimp>输入数据库的名称</Chinesesimp>
                 <Spanish>Introduce el nombre de la base de datos</Spanish>
             </Key>
-            <Key ID="STR_ALIVE_Data_ERROR1">
+            <!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_Data_ERROR1">
                 <English>Only one Data module can be used</English>
                 <Chinesesimp>只能使用一个数据模块</Chinesesimp>
                 <Spanish>Solo se puede usar un módulo de datos</Spanish>
-            </Key>
-            <Key ID="STR_ALIVE_Data_SAVEDATETIME">
+                            <Chinese>只能使用一個資料模組</Chinese>
+                <French>Un seul module de données peut être utilisé</French>
+                <Portuguese>Só um módulo Dados do ALiVE pode ser usado</Portuguese>
+                <Russian>Можно использовать только один модуль «Данные ALiVE»</Russian>
+</Key>
+            <!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_Data_SAVEDATETIME">
                 <English>Save Mission Time:</English>
                 <Chinesesimp>保存任务时间:</Chinesesimp>
                 <Spanish>Guardar hora de la misión:</Spanish>
-            </Key>
-            <Key ID="STR_ALIVE_Data_SAVEDATETIME_COMMENT">
+                            <Chinese>儲存任務時間：</Chinese>
+                <French>Sauvegarder l'heure de la mission:</French>
+                <Portuguese>Salvar hora da missão:</Portuguese>
+                <Russian>Сохранять время миссии:</Russian>
+</Key>
+            <!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_Data_SAVEDATETIME_COMMENT">
                 <English>Enable/disable saving date and time of the mission</English>
                 <Chinesesimp>启用/禁用保存任务的日期和时间 </Chinesesimp>
                 <Spanish>Activa o desactiva el guardado de la fecha y la hora de la misión</Spanish>
-            </Key>
-            <Key ID="STR_ALIVE_Data_SAVECOMPOSITIONS">
+                            <Chinese>啟用／停用儲存任務的日期和時間</Chinese>
+                <French>Activer/désactiver la sauvegarde de la date et de l'heure de la mission</French>
+                <Portuguese>Ativa/desativa o salvamento de data e hora da missão</Portuguese>
+                <Russian>Вкл./выкл. сохранение даты и времени миссии</Russian>
+</Key>
+            <!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_Data_SAVECOMPOSITIONS">
                 <English>Save Roadblocks/Outposts:</English>
                 <Chinesesimp>保存路障/前哨:</Chinesesimp>
                 <Spanish>Guardar controles y puestos avanzados:</Spanish>
-            </Key>
-            <Key ID="STR_ALIVE_data_AUTOSAVEINTERVAL">
+                            <Chinese>儲存路障/前哨：</Chinese>
+                <French>Sauvegarder barrages/avant-postes:</French>
+                <Portuguese>Salvar bloqueios/postos:</Portuguese>
+                <Russian>Сохранять блокпосты/аванпосты:</Russian>
+</Key>
+            <!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_data_AUTOSAVEINTERVAL">
                 <English>Autosave (min):</English>
-            </Key>
-            <Key ID="STR_ALIVE_data_AUTOSAVEINTERVAL_COMMENT">
+                            <Chinesesimp>自动保存 (分钟):</Chinesesimp>
+                <Chinese>自動存檔（分鐘）：</Chinese>
+                <Spanish>Autoguardado (min):</Spanish>
+                <French>Sauvegarde auto (min):</French>
+                <Portuguese>Salvamento automático (min):</Portuguese>
+                <Russian>Автосохранение (мин):</Russian>
+</Key>
+            <!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_data_AUTOSAVEINTERVAL_COMMENT">
                 <English>How often the server saves the mission on its own: the AI forces, objectives, players and the air commander, as Save and Exit does. Local storage only, on a dedicated or hosted server. Off by default. A mission that already calls ALiVE_fnc_AutoSave_PNS itself keeps working; whichever starts last sets the interval. Type the minutes between saves; 0 is off.</English>
-            </Key>
-            <Key ID="STR_ALIVE_Data_SAVECOMPOSITIONS_COMMENT">
+                            <Chinesesimp>服务器多久自动保存一次任务：AI 部队、目标、玩家和空中指挥官，与“保存并退出”相同。仅限本地存储，适用于专用服务器或主机。默认关闭。已经自行调用 ALiVE_fnc_AutoSave_PNS 的任务照常工作；以最后启动的那个决定间隔。输入两次保存之间的分钟数；0 为关闭。</Chinesesimp>
+                <Chinese>伺服器多久自動儲存一次任務：AI 兵力、目標、玩家和空中指揮官，和「伺服器存檔並離開」相同。僅限本機儲存，且在專用或主機伺服器上。預設關閉。自己呼叫 ALiVE_fnc_AutoSave_PNS 的任務仍照常運作；後啟動者決定間隔。輸入兩次儲存之間的分鐘數；0 表示關閉。</Chinese>
+                <Spanish>Cada cuánto guarda el servidor la misión por su cuenta: las fuerzas de IA, los objetivos, los jugadores y el comandante aéreo, como hace Guardar y salir. Solo almacenamiento local, en un servidor dedicado o alojado. Desactivado por defecto. Una misión que ya llame ella misma a ALiVE_fnc_AutoSave_PNS sigue funcionando; el que arranque último fija el intervalo. Escribe los minutos entre guardados; 0 es desactivado.</Spanish>
+                <French>À quelle fréquence le serveur sauvegarde seul la mission: les forces IA, les objectifs, les joueurs et le commandant aérien, comme Sauvegarder et quitter. Stockage local uniquement, sur serveur dédié ou hébergé. Désactivé par défaut. Une mission qui appelle déjà ALiVE_fnc_AutoSave_PNS elle-même continue de fonctionner; le dernier à démarrer fixe l'intervalle. Tapez le nombre de minutes entre les sauvegardes; 0 désactive.</French>
+                <Portuguese>Com que frequência o servidor salva a missão sozinho: as forças de IA, objetivos, jogadores e o comandante aéreo, como Salvar e fechar servidor faz. Só com armazenamento local, em servidor dedicado ou hospedado. Desativado por padrão. Uma missão que já chame ALiVE_fnc_AutoSave_PNS continua funcionando; o que começar por último define o intervalo. Digite os minutos entre salvamentos; 0 desativa.</Portuguese>
+                <Russian>Как часто сервер сам сохраняет миссию: силы ИИ, объекты, игроков и командующего авиацией, как при «СОХРАНИТЬ И ЗАКРЫТЬ СЕРВЕР». Только локальное хранилище, на выделенном сервере или хосте. По умолчанию выключено. Миссия, которая сама вызывает ALiVE_fnc_AutoSave_PNS, работает по-прежнему; интервал задаёт то, что запустилось последним. Введите минуты между сохранениями; 0 - выключено.</Russian>
+</Key>
+            <!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_Data_SAVECOMPOSITIONS_COMMENT">
                 <English>Enable/disable saving any compositions that are spawned for camps, checkpoints etc</English>
                 <Chinesesimp>启用/禁用保存为营地、检查点等生成的任何合成</Chinesesimp>
                 <Spanish>Activa o desactiva el guardado de las composiciones generadas para campamentos, controles, etc.</Spanish>
-            </Key>    
-            <Key ID="STR_ALIVE_Data_killFeed">
+                            <Chinese>啟用／停用儲存為營地、檢查哨等生成的組合設施</Chinese>
+                <French>Activer/désactiver la sauvegarde des compositions créées pour les camps, points de contrôle, etc.</French>
+                <Portuguese>Ativa/desativa o salvamento de composições geradas para acampamentos, postos de controle etc.</Portuguese>
+                <Russian>Вкл./выкл. сохранение композиций, создаваемых для лагерей, блокпостов и т. п.</Russian>
+</Key>    
+            <!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_Data_killFeed">
                 <English>Enable Chat Kill Feed:</English>
                 <Chinesesimp>启用击杀消息:</Chinesesimp>
                 <Spanish>Activar registro de bajas en el chat:</Spanish>
-            </Key>
-            <Key ID="STR_ALIVE_Data_killFeed_COMMENT">
+                            <Chinese>啟用聊天擊殺訊息：</Chinese>
+                <French>Fil des éliminations dans le chat:</French>
+                <Portuguese>Ativar registro de mortes no chat:</Portuguese>
+                <Russian>Включить ленту убийств в чате:</Russian>
+</Key>
+            <!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_Data_killFeed_COMMENT">
                 <English>Enable kill feed in players group or side chat.</English>
                 <Chinesesimp>在玩家群组或阵营频道中启用击杀消息。</Chinesesimp>
                 <Spanish>Activa el registro de bajas en el chat de grupo o de bando de los jugadores.</Spanish>
-            </Key>                    
-            <Key ID="STR_ALIVE_Data_disableStats">
+                            <Chinese>在玩家的小組或陣營聊天中啟用擊殺訊息。</Chinese>
+                <French>Activer le fil des éliminations dans le canal de groupe ou de camp des joueurs.</French>
+                <Portuguese>Ativa o registro de abates no chat de grupo ou de lado dos jogadores.</Portuguese>
+                <Russian>Включить ленту убийств в чате группы или стороны игрока.</Russian>
+</Key>                    
+            <!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_Data_disableStats">
                 <English>Disable Stats:</English>
                 <Chinesesimp>禁用统计:</Chinesesimp>
                 <Spanish>Desactivar estadísticas:</Spanish>
-            </Key>
-            <Key ID="STR_ALIVE_Data_disableStats_COMMENT">
+                            <Chinese>停用統計：</Chinese>
+                <French>Désactiver les stats:</French>
+                <Portuguese>Desativar estatísticas:</Portuguese>
+                <Russian>Отключить статистику:</Russian>
+</Key>
+            <!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_Data_disableStats_COMMENT">
                 <English>Disable the recording of player/operation stats to the War Room</English>
                 <Chinesesimp>禁止记录作战室的玩家/操作数据</Chinesesimp>
                 <Spanish>Desactiva el registro de estadísticas de jugador y de operación en la War Room</Spanish>
-            </Key>
-            <Key ID="STR_ALIVE_Data_disableAAR">
+                            <Chinese>停用將玩家／行動統計記錄到 War Room</Chinese>
+                <French>Désactiver l'enregistrement des statistiques de joueurs/opérations sur la War Room</French>
+                <Portuguese>Desativa o registro de estatísticas de jogadores/operações no War Room</Portuguese>
+                <Russian>Отключить запись статистики игроков и операций в War Room</Russian>
+</Key>
+            <!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_Data_disableAAR">
                 <English>Disable AAR:</English>
                 <Chinesesimp>禁用AAR:</Chinesesimp>
                 <Spanish>Desactivar AAR:</Spanish>
-            </Key>
-            <Key ID="STR_ALIVE_Data_disableAAR_COMMENT">
+                            <Chinese>停用 AAR：</Chinese>
+                <French>Désactiver l'AAR:</French>
+                <Portuguese>Desativar AAR:</Portuguese>
+                <Russian>Отключить AAR:</Russian>
+</Key>
+            <!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_Data_disableAAR_COMMENT">
                 <English>Disable player tracking for AAR on War Room</English>
                 <Chinesesimp>在作战室中禁用AAR的玩家追踪功能</Chinesesimp>
                 <Spanish>Desactiva el seguimiento de jugadores para el AAR de la War Room</Spanish>
-            </Key>            
-            <Key ID="STR_ALIVE_Data_disablePerf">
+                            <Chinese>停用 War Room 上供 AAR 使用的玩家追蹤</Chinese>
+                <French>Désactiver le suivi des joueurs pour l'AAR sur la War Room</French>
+                <Portuguese>Desativa o rastreamento de jogadores para o AAR no War Room</Portuguese>
+                <Russian>Отключить отслеживание игроков для разбора операции в War Room</Russian>
+</Key>            
+            <!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_Data_disablePerf">
                 <English>Disable PerfMon:</English>
                 <Chinesesimp>禁用性能数据</Chinesesimp>
                 <Spanish>Desactivar PerfMon:</Spanish>
-            </Key>
+                            <Chinese>停用 PerfMon：</Chinese>
+                <French>Désactiver PerfMon:</French>
+                <Portuguese>Desativar PerfMon:</Portuguese>
+                <Russian>Отключить PerfMon:</Russian>
+</Key>
             <Key ID="STR_ALIVE_Data_disablePerf_COMMENT">
                 <English>Disable the recording of server performance data to War Room </English>
                 <Chinesesimp>禁止向作战室记录服务器性能数据</Chinesesimp>
                 <Spanish>Desactiva el registro de datos de rendimiento del servidor en la War Room</Spanish>
             </Key>
-            <Key ID="STR_ALIVE_Data_disablePerfMon">
+            <!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_Data_disablePerfMon">
                 <English>Disable OS PerfMon:</English>
                 <Chinesesimp>禁用OS性能数据</Chinesesimp>
                 <Spanish>Desactivar PerfMon del SO:</Spanish>
-            </Key>
-            <Key ID="STR_ALIVE_Data_disablePerfMon_COMMENT">
+                            <Chinese>停用 OS PerfMon：</Chinese>
+                <French>Désactiver PerfMon OS:</French>
+                <Portuguese>Desativar PerfMon do SO:</Portuguese>
+                <Russian>Отключить OS PerfMon:</Russian>
+</Key>
+            <!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_Data_disablePerfMon_COMMENT">
                 <English>Disable OS Performance Statistics such as %CPU, Threads, Memory Usage etc</English>
                 <Chinesesimp>禁用操作系统性能统计,如%CPU,线程,内存使用率等</Chinesesimp>
                 <Spanish>Desactiva las estadísticas de rendimiento del sistema operativo, como %CPU, hilos, uso de memoria, etc.</Spanish>
-            </Key>    
-            <Key ID="STR_ALIVE_Data_customPerfMonCode">
+                            <Chinese>停用作業系統效能統計，例如 %CPU、執行緒、記憶體用量等</Chinese>
+                <French>Désactiver les statistiques de performances du système comme %CPU, threads, mémoire utilisée, etc.</French>
+                <Portuguese>Desativa as estatísticas de desempenho do sistema, como %CPU, threads, uso de memória etc.</Portuguese>
+                <Russian>Отключить статистику производительности ОС: %CPU, потоки, память и т. п.</Russian>
+</Key>    
+            <!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_Data_customPerfMonCode">
                 <English>Custom Perf Monitors:</English>
                 <Chinesesimp>自定义性能监控:</Chinesesimp>
                 <Spanish>Monitores de rendimiento personalizados:</Spanish>
-            </Key>
+                            <Chinese>自訂效能監控：</Chinese>
+                <French>Moniteurs de perf. personnalisés:</French>
+                <Portuguese>Monitores de desempenho personalizados:</Portuguese>
+                <Russian>Свои мониторы производительности:</Russian>
+</Key>
             <Key ID="STR_ALIVE_Data_customPerfMonCode_COMMENT">
                 <English>Customize objects counted and intervals. Ensure interval values are in ascending order. 'triggers' will count allMissionObjects "EmptyDetector", 'entities' will count entities "All", 'objects' will count allMissionObjects "All", 'activeScripts' will count all active scripts. Any thing else will be count YOURPARAM i.e. count allDead.</English>
                 <Chinesesimp>自定义对象计数和间隔。确保间隔值按升序排列。'triggers'将计算所有的missionobjects "EmptyDetector", 'entities'将计算实体"All", 'objects'将计算所有的missionobjects "All", 'activeScripts'将计算所有的活动脚本。其他的将被计算为YOURPARAM,也就是计算allDead。</Chinesesimp>
@@ -163,13 +272,21 @@
                 <English>Save Server Allowlist:</English>
                 <Chinesesimp>服务器保存白名单:</Chinesesimp>
                 <Spanish>Lista de permitidos para guardar el servidor:</Spanish>
-            </Key>
+                            <Chinese>儲存伺服器允許清單：</Chinese>
+                <French>Liste d'autorisation des serveurs:</French>
+                <Portuguese>Lista de servidores permitidos p/ salvar:</Portuguese>
+                <Russian>Кому можно сохранять сервер:</Russian>
+</Key>
             <!-- AI-translated; native-speaker review welcome -->
             <Key ID="STR_ALIVE_Data_saveAllowlist_COMMENT">
                 <English>Comma separated list of Steam UIDs allowed to use the Save Server button without being logged in as admin. Leave empty to restrict saving to admins.</English>
                 <Chinesesimp>允许在未以管理员身份登录的情况下使用"保存服务器"按钮的Steam UID列表(逗号分隔)。留空则仅限管理员保存。</Chinesesimp>
                 <Spanish>Lista separada por comas de UID de Steam autorizados a usar el botón de guardar el servidor sin estar identificados como administradores. Déjala vacía para restringir el guardado a los administradores.</Spanish>
-            </Key>
+                            <Chinese>允許未以管理員登入即可使用「儲存伺服器」按鈕的 Steam UID，以逗號分隔。留空則只有管理員可以儲存。</Chinese>
+                <French>Liste d'UID Steam, séparés par des virgules, autorisés à utiliser le bouton Sauvegarder le serveur sans être connectés comme admin. Laissez vide pour réserver la sauvegarde aux admins.</French>
+                <Portuguese>Lista separada por vírgulas de UIDs do Steam que podem usar o botão Salvar servidor sem estar logados como admin. Deixe vazio para restringir o salvamento a admins.</Portuguese>
+                <Russian>Список Steam UID через запятую, которым разрешено пользоваться кнопкой «СОХРАНИТЬ И ЗАКРЫТЬ СЕРВЕР» без входа администратором. Оставьте пустым, чтобы сохранять могли только администраторы.</Russian>
+</Key>
             <!-- AI-translated; native-speaker review welcome -->
             <Key ID="STR_ALIVE_DATA_MENU">
                 <English>Persistent Data</English>
@@ -183,7 +300,7 @@
             <!-- AI-translated; native-speaker review welcome -->
             <Key ID="STR_ALIVE_DATA_MENU_COMMENT">
                 <English>Wipe ALiVE persistence data (current mission or all data)</English>
-                <Chinese>清除ALiVE持久化資料(當前任務或全部資料)</Chinese>
+                <Chinese>清除ALiVE持久化資料(目前任務或全部資料)</Chinese>
                 <Chinesesimp>清除ALiVE持久化数据(当前任务或全部数据)</Chinesesimp>
                 <French>Effacer les données de persistance ALiVE (mission actuelle ou toutes les données)</French>
                 <Spanish>Borrar datos de persistencia de ALiVE (misión actual o todos los datos)</Spanish>
@@ -193,7 +310,7 @@
             <!-- AI-translated; native-speaker review welcome -->
             <Key ID="STR_ALIVE_DATA_CLEAR_MISSION">
                 <English>Clear Current Mission's Data</English>
-                <Chinese>清除當前任務的資料</Chinese>
+                <Chinese>清除目前任務的資料</Chinese>
                 <Chinesesimp>清除当前任务的数据</Chinesesimp>
                 <French>Effacer les données de la mission actuelle</French>
                 <Spanish>Borrar datos de la misión actual</Spanish>
@@ -203,12 +320,12 @@
             <!-- AI-translated; native-speaker review welcome -->
             <Key ID="STR_ALIVE_DATA_CLEAR_MISSION_COMMENT">
                 <English>Removes only the current mission's saved ALiVE data. Nothing more is saved until the mission restarts. Cannot be undone.</English>
-                <Chinese>僅刪除當前任務的ALiVE存檔資料。無法撤銷。</Chinese>
-                <Chinesesimp>仅删除当前任务的ALiVE存档数据。无法撤销。</Chinesesimp>
-                <French>Supprime uniquement les données sauvegardées d'ALiVE pour la mission actuelle. Action irréversible.</French>
-                <Spanish>Elimina solo los datos guardados de ALiVE de la misión actual. No se puede deshacer.</Spanish>
-                <Portuguese>Remove apenas os dados salvos do ALiVE da missão atual. Não pode ser desfeito.</Portuguese>
-                <Russian>Удаляет только сохранённые данные ALiVE текущей миссии. Отменить невозможно.</Russian>
+                <Chinese>只移除目前任務已儲存的 ALiVE 資料。任務重啟前不再儲存任何資料。無法復原。</Chinese>
+                <Chinesesimp>仅删除当前任务已保存的 ALiVE 数据。任务重新启动前不会再保存任何内容。无法撤销。</Chinesesimp>
+                <French>Supprime uniquement les données ALiVE sauvegardées de la mission actuelle. Plus rien n'est sauvegardé jusqu'au redémarrage de la mission. Irréversible.</French>
+                <Spanish>Elimina solo los datos de ALiVE guardados de la misión actual. No se guarda nada más hasta que se reinicie la misión. No se puede deshacer.</Spanish>
+                <Portuguese>Remove apenas os dados ALiVE salvos da missão atual. Nada mais é salvo até a missão reiniciar. Não pode ser desfeito.</Portuguese>
+                <Russian>Удаляет только сохранённые данные ALiVE текущей миссии. Больше ничего не сохраняется до перезапуска миссии. Отменить нельзя.</Russian>
             </Key>
             <!-- AI-translated; native-speaker review welcome -->
             <Key ID="STR_ALIVE_DATA_CLEAR_LOGI">
@@ -235,7 +352,7 @@
                 <English>Confirm: Clear Vehicles and Buildings</English>
                 <Chinese>確認：清除載具和建築</Chinese>
                 <Chinesesimp>确认：清除载具和建筑</Chinesesimp>
-                <French>Confirmer : effacer véhicules et bâtiments</French>
+                <French>Confirmer: effacer véhicules et bâtiments</French>
                 <Spanish>Confirmar: borrar vehículos y edificios</Spanish>
                 <Portuguese>Confirmar: apagar veículos e construções</Portuguese>
                 <Russian>Подтвердите: очистить технику и постройки</Russian>
@@ -255,7 +372,7 @@
                 <English>ALiVE: Cleared %1 saved vehicles and buildings. They stay in game and are not saved again; restart the mission to start without them.</English>
                 <Chinese>ALiVE：已清除 %1 個已儲存的載具和建築。它們仍留在遊戲中且不會再被儲存；重新開始任務即可不帶它們開始。</Chinese>
                 <Chinesesimp>ALiVE：已清除 %1 个已保存的载具和建筑。它们仍留在游戏中且不会再被保存；重新开始任务即可不带它们开始。</Chinesesimp>
-                <French>ALiVE : %1 véhicules et bâtiments sauvegardés effacés. Ils restent en jeu et ne sont plus sauvegardés ; redémarrez la mission pour repartir sans eux.</French>
+                <French>ALiVE: %1 véhicules et bâtiments sauvegardés effacés. Ils restent en jeu et ne sont plus sauvegardés; redémarrez la mission pour repartir sans eux.</French>
                 <Spanish>ALiVE: %1 vehículos y edificios guardados borrados. Siguen en el juego y no se vuelven a guardar; reinicia la misión para empezar sin ellos.</Spanish>
                 <Portuguese>ALiVE: %1 veículos e construções salvos apagados. Continuam no jogo e não são salvos de novo; reinicie a missão para começar sem eles.</Portuguese>
                 <Russian>ALiVE: очищено сохранённых единиц техники и построек: %1. Они остаются в игре и больше не сохраняются; перезапустите миссию, чтобы начать без них.</Russian>
@@ -303,12 +420,12 @@
             <!-- AI-translated; native-speaker review welcome -->
             <Key ID="STR_ALIVE_DATA_CLEAR_CONFIRM_YES_COMMENT">
                 <English>Permanently clears the current mission's saved data. Nothing more is saved until the mission restarts. Cannot be undone.</English>
-                <Chinese>永久清除當前任務的存檔資料。無法撤銷。</Chinese>
-                <Chinesesimp>永久清除当前任务的存档数据。无法撤销。</Chinesesimp>
-                <French>Efface définitivement les données sauvegardées de la mission actuelle. Action irréversible.</French>
-                <Spanish>Borra permanentemente los datos guardados de la misión actual. No se puede deshacer.</Spanish>
-                <Portuguese>Apaga permanentemente os dados salvos da missão atual. Não pode ser desfeito.</Portuguese>
-                <Russian>Безвозвратно очищает сохранённые данные текущей миссии. Отменить невозможно.</Russian>
+                <Chinese>永久清除目前任務已儲存的資料。任務重啟前不再儲存任何資料。無法復原。</Chinese>
+                <Chinesesimp>永久清除当前任务已保存的数据。任务重新启动前不会再保存任何内容。无法撤销。</Chinesesimp>
+                <French>Efface définitivement les données sauvegardées de la mission actuelle. Plus rien n'est sauvegardé jusqu'au redémarrage de la mission. Irréversible.</French>
+                <Spanish>Borra para siempre los datos guardados de la misión actual. No se guarda nada más hasta que se reinicie la misión. No se puede deshacer.</Spanish>
+                <Portuguese>Apaga permanentemente os dados salvos da missão atual. Nada mais é salvo até a missão reiniciar. Não pode ser desfeito.</Portuguese>
+                <Russian>Навсегда очищает сохранённые данные текущей миссии. Больше ничего не сохраняется до перезапуска миссии. Отменить нельзя.</Russian>
             </Key>
             <!-- AI-translated; native-speaker review welcome -->
             <Key ID="STR_ALIVE_DATA_WIPE_CONFIRM_TITLE">
@@ -333,12 +450,12 @@
             <!-- AI-translated; native-speaker review welcome -->
             <Key ID="STR_ALIVE_DATA_WIPE_CONFIRM_YES_COMMENT">
                 <English>Permanently wipes all ALiVE saved data across every mission. Your saved presets are kept. Nothing more is saved for this mission until it restarts. Cannot be undone.</English>
-                <Chinese>永久清除所有任務的全部ALiVE存檔資料。你儲存的預設會保留。無法撤銷。</Chinese>
-                <Chinesesimp>永久清除所有任务的全部ALiVE存档数据。你保存的预设会保留。无法撤销。</Chinesesimp>
-                <French>Efface définitivement toutes les données sauvegardées d'ALiVE pour toutes les missions. Vos préréglages enregistrés sont conservés. Action irréversible.</French>
-                <Spanish>Borra permanentemente todos los datos guardados de ALiVE de todas las misiones. Tus preajustes guardados se conservan. No se puede deshacer.</Spanish>
-                <Portuguese>Apaga permanentemente todos os dados salvos do ALiVE em todas as missões. As suas predefinições salvas são mantidas. Não pode ser desfeito.</Portuguese>
-                <Russian>Безвозвратно удаляет все сохранённые данные ALiVE во всех миссиях. Ваши сохранённые пресеты остаются. Отменить невозможно.</Russian>
+                <Chinese>永久清除所有任務中所有已儲存的 ALiVE 資料。你儲存的預設組會保留。任務重啟前本任務不再儲存任何資料。無法復原。</Chinese>
+                <Chinesesimp>永久清除所有任务中的全部 ALiVE 存档数据。你保存的预设会保留。本任务重新启动前不会再保存任何内容。无法撤销。</Chinesesimp>
+                <French>Efface définitivement toutes les données ALiVE sauvegardées, pour toutes les missions. Vos préréglages enregistrés sont conservés. Plus rien n'est sauvegardé pour cette mission jusqu'à son redémarrage. Irréversible.</French>
+                <Spanish>Borra para siempre todos los datos guardados de ALiVE de todas las misiones. Tus presets guardados se conservan. No se guarda nada más de esta misión hasta que se reinicie. No se puede deshacer.</Spanish>
+                <Portuguese>Apaga permanentemente todos os dados salvos do ALiVE em todas as missões. As suas predefinições salvas são mantidas. Nada mais é salvo para esta missão até ela reiniciar. Não pode ser desfeito.</Portuguese>
+                <Russian>Навсегда стирает все сохранённые данные ALiVE всех миссий. Ваши сохранённые пресеты остаются. Для этой миссии ничего не сохраняется до перезапуска. Отменить нельзя.</Russian>
             </Key>
             <!-- AI-translated; native-speaker review welcome -->
             <Key ID="STR_ALIVE_DATA_CONFIRM_CANCEL">
@@ -363,22 +480,22 @@
             <!-- AI-translated; native-speaker review welcome -->
             <Key ID="STR_ALIVE_DATA_CLEAR_DONE">
                 <English>ALiVE: Current mission's data cleared. Nothing more is saved until the mission restarts.</English>
-                <Chinese>ALiVE:當前任務資料已清除</Chinese>
-                <Chinesesimp>ALiVE:当前任务数据已清除</Chinesesimp>
-                <French>ALiVE: données de la mission actuelle effacées</French>
-                <Spanish>ALiVE: datos de la misión actual eliminados</Spanish>
-                <Portuguese>ALiVE: dados da missão atual apagados</Portuguese>
-                <Russian>ALiVE: данные текущей миссии очищены</Russian>
+                <Chinese>ALiVE：目前任務的資料已清除。任務重啟前不再儲存任何資料。</Chinese>
+                <Chinesesimp>ALiVE：当前任务的数据已清除。任务重新启动前不会再保存任何内容。</Chinesesimp>
+                <French>ALiVE: données de la mission actuelle effacées. Plus rien n'est sauvegardé jusqu'au redémarrage de la mission.</French>
+                <Spanish>ALiVE: datos de la misión actual borrados. No se guarda nada más hasta que se reinicie la misión.</Spanish>
+                <Portuguese>ALiVE: dados da missão atual apagados. Nada mais é salvo até a missão reiniciar.</Portuguese>
+                <Russian>ALiVE: данные текущей миссии удалены. Больше ничего не сохраняется до перезапуска миссии.</Russian>
             </Key>
             <!-- AI-translated; native-speaker review welcome -->
             <Key ID="STR_ALIVE_DATA_WIPE_DONE">
                 <English>ALiVE: Wiped %1 saved-data entries. Your saved presets are kept. Nothing more is saved for this mission until it restarts.</English>
-                <Chinese>ALiVE:已清除 %1 筆存檔資料。你儲存的預設會保留。除非你不存檔直接重新啟動,否則這個任務會再次自行存檔。</Chinese>
-                <Chinesesimp>ALiVE:已清除 %1 条存档数据。你保存的预设会保留。除非你不存档直接重新启动,否则这个任务会再次自行存档。</Chinesesimp>
-                <French>ALiVE: %1 entrées de sauvegarde effacées. Vos préréglages enregistrés sont conservés. Cette mission s'enregistre de nouveau, sauf si vous la redémarrez sans enregistrer.</French>
-                <Spanish>ALiVE: %1 entradas de guardado borradas. Tus preajustes guardados se conservan. Esta misión vuelve a guardarse, salvo que la reinicies sin guardar.</Spanish>
-                <Portuguese>ALiVE: %1 entradas salvas apagadas. As suas predefinições salvas são mantidas. Esta missão volta a salvar-se, a menos que a reinicie sem salvar.</Portuguese>
-                <Russian>ALiVE: удалено записей сохранения: %1. Ваши сохранённые пресеты остались. Эта миссия снова сохранит себя, если не перезапустить её без сохранения.</Russian>
+                <Chinese>ALiVE：已清除 %1 筆儲存資料。你儲存的預設組會保留。任務重啟前本任務不再儲存任何資料。</Chinese>
+                <Chinesesimp>ALiVE：已清除 %1 条存档数据。你保存的预设已保留。本任务重新启动前不会再保存任何内容。</Chinesesimp>
+                <French>ALiVE: %1 entrées de données sauvegardées effacées. Vos préréglages enregistrés sont conservés. Plus rien n'est sauvegardé pour cette mission jusqu'à son redémarrage.</French>
+                <Spanish>ALiVE: se han borrado %1 entradas de datos guardados. Tus presets guardados se conservan. No se guarda nada más de esta misión hasta que se reinicie.</Spanish>
+                <Portuguese>ALiVE: %1 entradas salvas apagadas. As suas predefinições salvas são mantidas. Nada mais é salvo para esta missão até ela reiniciar.</Portuguese>
+                <Russian>ALiVE: удалено записей сохранённых данных: %1. Ваши сохранённые пресеты остались. Для этой миссии ничего не сохраняется до перезапуска.</Russian>
             </Key>
             <!-- AI-translated; native-speaker review welcome -->
             <Key ID="STR_ALIVE_DATA_WIPE_DONE_OLDER">

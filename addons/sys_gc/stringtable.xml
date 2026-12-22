@@ -2,30 +2,50 @@
 <Project name="Arma3">
 <Package name="ALiVE">
 <Container name="STR_DN">
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_GC">
     <English>Garbage Collector</English>
     <Chinesesimp>垃圾回收(GC)</Chinesesimp>
     <Spanish>Recolector de basura</Spanish>
+    <Chinese>垃圾清理器</Chinese>
+    <French>Ramasse-miettes</French>
+    <Portuguese>Coletor de lixo</Portuguese>
+    <Russian>Сборщик мусора</Russian>
 </Key>
 <Key ID="STR_ALIVE_GC_COMMENT">
     <English>Cleans up dead objects and improves performance</English>
     <Chinesesimp>清除死亡对象并提高性能</Chinesesimp>
     <Spanish>Limpia los objetos muertos y mejora el rendimiento</Spanish>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_GC_DEBUG">
     <English>Enable Debug:</English>
-    <Chinesesimp>启用调试DEBUG:</Chinesesimp>
+    <Chinesesimp>启用调试:</Chinesesimp>
     <Spanish>Activar depuración:</Spanish>
+    <Chinese>啟用除錯：</Chinese>
+    <French>Activer le débogage:</French>
+    <Portuguese>Ativar depuração:</Portuguese>
+    <Russian>Включить отладку:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_GC_DEBUG_COMMENT">
     <English>Enables GC Module Debug</English>
     <Chinesesimp>开启GC模块调试</Chinesesimp>
     <Spanish>Activa la depuración del módulo GC</Spanish>
+    <Chinese>啟用 GC 模組除錯</Chinese>
+    <French>Active le débogage du module GC</French>
+    <Portuguese>Ativa a depuração do módulo GC</Portuguese>
+    <Russian>Включает отладку модуля GC</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_GC_INDIVIDUALTYPES">
     <English>Garbage Collector Clutter Types</English>
     <Chinesesimp>垃圾收集器杂波类型</Chinesesimp>
     <Spanish>Tipos de objeto del recolector de basura</Spanish>
+    <Chinese>垃圾清理器雜物類型</Chinese>
+    <French>Types de débris à ramasser</French>
+    <Portuguese>Tipos de entulho do coletor de lixo</Portuguese>
+    <Russian>Типы мусора для сборщика</Russian>
 </Key>
 <Key ID="STR_ALIVE_GC_EJECTION">
     <English>Clean Up Ejection Seats And Canopies</English>
@@ -45,52 +65,125 @@
     <Portuguese>Sim (o padrão) remove os assentos e canopis deixados no chão após a ejeção de um piloto, de aviões vanilla, DLC e mods: a configuração de cada avião indica-os. Um é removido depois de 3 minutos parado, sem ninguém dentro e sem jogadores a menos de 1700 m. Não deixa-os onde caem.</Portuguese>
     <Russian>Да (по умолчанию): убирает кресла и фонари, оставшиеся на земле после катапультирования пилота, у ванильных самолётов, самолётов DLC и модов: их называет конфиг каждого самолёта. Объект убирается, когда пролежал неподвижно 3 минуты, в нём никого нет и в пределах 1700 м нет игроков. Нет: они остаются там, где упали.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_GC_ABANDONED">
     <English>Abandoned Vehicles</English>
+    <Chinesesimp>废弃载具</Chinesesimp>
+    <Chinese>棄置載具</Chinese>
+    <Spanish>Vehículos abandonados</Spanish>
+    <French>Véhicules abandonnés</French>
+    <Portuguese>Veículos abandonados</Portuguese>
+    <Russian>Брошенная техника</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_GC_ABANDONED_COMMENT">
     <English>What happens to enemy vehicles left with no crew that are knocked out (can't move, engine or tracks destroyed, or a hull ACE left standing after the crew bailed out) or whose crew has been gone longer than the delay. Only when no player is within the distance. Player-side, civilian, logistics and player-used vehicles are never touched.</English>
+    <Chinesesimp>如何处理无乘员且已瘫痪（无法移动、发动机或履带损毁，或乘员弃车后被 ACE 留下的车体）或乘员离开时间超过延迟时间的敌方载具。仅当距离内没有玩家时处理。玩家阵营、平民、后勤和玩家用过的载具绝不会被触碰。</Chinesesimp>
+    <Chinese>敵方無人且被擊毀的載具（無法移動、引擎或履帶毀壞，或乘員棄車後 ACE 仍留下的車體），或乘員離開超過延遲時間的載具會怎麼處理。僅在距離內沒有玩家時。絕不動到玩家陣營、平民、後勤和玩家使用過的載具。</Chinese>
+    <Spanish>Qué pasa con los vehículos enemigos sin tripulación que están inutilizados (no pueden moverse, motor u orugas destruidos, o un casco que ACE dejó en pie tras saltar la tripulación) o cuya tripulación lleva ausente más que el retardo. Solo si no hay ningún jugador dentro de la distancia. Nunca se tocan los vehículos del bando de los jugadores, los civiles, los de logística ni los usados por jugadores.</Spanish>
+    <French>Ce qui arrive aux véhicules ennemis laissés sans équipage qui sont hors de combat (immobilisés, moteur ou chenilles détruits, ou coque qu'ACE a laissée debout après l'évacuation de l'équipage) ou dont l'équipage est parti depuis plus longtemps que le délai. Seulement quand aucun joueur n'est dans la distance. Les véhicules du camp des joueurs, civils, logistiques et utilisés par des joueurs ne sont jamais touchés.</French>
+    <Portuguese>O que acontece com veículos inimigos deixados sem tripulação que estão inutilizados (não andam, motor ou lagartas destruídos, ou uma carcaça que o ACE deixou de pé depois que a tripulação saiu) ou cuja tripulação sumiu há mais tempo que o definido. Só quando nenhum jogador está dentro da distância. Veículos do lado dos jogadores, civis, de logística e usados por jogadores nunca são tocados.</Portuguese>
+    <Russian>Что происходит с брошенной техникой противника без экипажа, которая выведена из строя (не может ехать, разбит двигатель или гусеницы, или корпус, оставленный ACE после бегства экипажа) или экипаж которой отсутствует дольше задержки. Только когда в пределах расстояния нет игроков. Техника стороны игроков, гражданская, логистическая и использованная игроками не трогается.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_GC_ABANDONED_OFF">
     <English>Leave them</English>
+    <Chinesesimp>保留</Chinesesimp>
+    <Chinese>保留</Chinese>
+    <Spanish>Dejarlos</Spanish>
+    <French>Les laisser</French>
+    <Portuguese>Deixar</Portuguese>
+    <Russian>Оставлять</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_GC_ABANDONED_REMOVE">
     <English>Remove them</English>
+    <Chinesesimp>移除</Chinesesimp>
+    <Chinese>移除</Chinese>
+    <Spanish>Eliminarlos</Spanish>
+    <French>Les retirer</French>
+    <Portuguese>Remover</Portuguese>
+    <Russian>Удалять</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_GC_ABANDONED_WRECK">
     <English>Turn them into wrecks</English>
+    <Chinesesimp>变为残骸</Chinesesimp>
+    <Chinese>變成殘骸</Chinese>
+    <Spanish>Convertirlos en restos</Spanish>
+    <French>En faire des épaves</French>
+    <Portuguese>Transformar em destroços</Portuguese>
+    <Russian>Превращать в обломки</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_GC_ABANDONED_DELAY">
     <English>Abandoned After (minutes)</English>
+    <Chinesesimp>废弃判定时间 (分钟)</Chinesesimp>
+    <Chinese>棄置多久後（分鐘）</Chinese>
+    <Spanish>Abandonados tras (minutos)</Spanish>
+    <French>Abandonnés après (minutes)</French>
+    <Portuguese>Abandonado após (min)</Portuguese>
+    <Russian>Считается брошенной через (минуты)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_GC_ABANDONED_DELAY_COMMENT">
     <English>How long an undamaged vehicle must stand without its crew before it counts as abandoned. A knocked-out one counts straight away.</English>
+    <Chinesesimp>完好的载具无乘员停放多久后才算被遗弃。瘫痪的载具立即算作遗弃。</Chinesesimp>
+    <Chinese>未受損的載具要無人多久才算遭棄置。被擊毀的則立即算。</Chinese>
+    <Spanish>Cuánto tiempo debe estar sin tripulación un vehículo intacto para considerarse abandonado. Uno inutilizado cuenta de inmediato.</Spanish>
+    <French>Combien de temps un véhicule intact doit rester sans équipage avant d'être considéré comme abandonné. Un véhicule hors de combat compte immédiatement.</French>
+    <Portuguese>Por quanto tempo um veículo sem danos precisa ficar sem tripulação para contar como abandonado. Um inutilizado conta na hora.</Portuguese>
+    <Russian>Сколько неповреждённая машина должна стоять без экипажа, чтобы считаться брошенной. Выведенная из строя считается сразу.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_GC_ABANDONED_DISTANCE">
     <English>No Player Within (m)</English>
+    <Chinesesimp>范围内无玩家 (米)</Chinesesimp>
+    <Chinese>範圍內無玩家（公尺）</Chinese>
+    <Spanish>Sin jugadores a menos de (m)</Spanish>
+    <French>Aucun joueur à moins de (m)</French>
+    <Portuguese>Nenhum jogador dentro de (m)</Portuguese>
+    <Russian>Нет игроков в радиусе (м)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_GC_ABANDONED_DISTANCE_COMMENT">
     <English>An abandoned vehicle is only removed or wrecked when no player is this close to it.</English>
+    <Chinesesimp>只有当这么近的范围内没有玩家时，遗弃的载具才会被移除或毁为残骸。</Chinesesimp>
+    <Chinese>只有在沒有玩家距離這麼近時，才會移除或擊毀遭棄置的載具。</Chinese>
+    <Spanish>Un vehículo abandonado solo se elimina o se convierte en chatarra cuando no hay ningún jugador a esta distancia.</Spanish>
+    <French>Un véhicule abandonné n'est retiré ou détruit que si aucun joueur n'est aussi proche de lui.</French>
+    <Portuguese>Um veículo abandonado só é removido ou destruído quando nenhum jogador está a menos desta distância.</Portuguese>
+    <Russian>Брошенная машина удаляется или превращается в обломки, только когда рядом, на этом расстоянии, нет игроков.</Russian>
 </Key>
 <Key ID="STR_ALIVE_GC_INDIVIDUALTYPES_COMMENT">
     <English>Include certain non-unit or non-vehicle objects in collection eg: ["Box_NATO_Wps_F","Box_NATO_AmmoOrd_F"]</English>
     <Chinesesimp>在集合中包含某些非单位或非车辆对象,例如:["Box_NATO_Wps_F","Box_NATO_AmmoOrd_F"]</Chinesesimp>
     <Spanish>Incluye en la recolección ciertos objetos que no son unidades ni vehículos, p. ej.: ["Box_NATO_Wps_F","Box_NATO_AmmoOrd_F"]</Spanish>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_GC_INTERVAL">
     <English>Garbage Collector Interval (s):</English>
     <Chinesesimp>垃圾回收间隔 (s):</Chinesesimp>
     <Spanish>Intervalo del recolector de basura (s):</Spanish>
+    <Chinese>垃圾清理間隔（秒）：</Chinese>
+    <French>Intervalle du ramasse-miettes (s):</French>
+    <Portuguese>Intervalo do coletor de lixo (s):</Portuguese>
+    <Russian>Интервал сборщика мусора (с):</Russian>
 </Key>
 <Key ID="STR_ALIVE_GC_INTERVAL_COMMENT">
     <English>Interval in which to clean killed objects! Use 0 to turn off GC completely!</English>
     <Chinesesimp>清理已杀死对象的时间间隔!使用0完全关闭GC!</Chinesesimp>
     <Spanish>¡Intervalo con el que se limpian los objetos destruidos! ¡Usa 0 para desactivar por completo el GC!</Spanish>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_GC_THRESHHOLD">
     <English>Garbage Collector Limiter:</English>
     <Chinesesimp>垃圾收集器限制器:</Chinesesimp>
     <Spanish>Limitador del recolector de basura:</Spanish>
+    <Chinese>垃圾清理上限：</Chinese>
+    <French>Limiteur du ramasse-miettes:</French>
+    <Portuguese>Limitador do coletor de lixo:</Portuguese>
+    <Russian>Ограничитель сборщика мусора:</Russian>
 </Key>
 <Key ID="STR_ALIVE_GC_THRESHHOLD_COMMENT">
     <English>Will remove all dead objects and groups if this limit is met (count allDead)</English>

@@ -12,55 +12,95 @@
     <Portuguese>Opções do jogador do ALiVE</Portuguese>
     <Russian>Настройки игрока ALiVE</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PLAYEROPTIONS_SHORT">
     <English>Player Options</English>
     <Chinesesimp>玩家选项</Chinesesimp>
     <Spanish>Opciones de jugador</Spanish>
+    <Chinese>玩家選項</Chinese>
+    <French>Options du joueur</French>
+    <Portuguese>Opções do jogador</Portuguese>
+    <Russian>Настройки игрока</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_playeroptions_COMMENT">
     <English>Set in game player options such as view distance, respawn, player persistence, crew info, player tags and more</English>
-    <Chinesesimp>设置游戏玩家选项,如视野距离,重生,玩家持久性,乘员信息,玩家标签等</Chinesesimp>
+    <Chinesesimp>设置游戏玩家选项,如视野距离,重生,玩家持久性,乘员信息,玩家名牌等</Chinesesimp>
     <Spanish>Configura opciones de jugador en el juego, como la distancia de visión, la reaparición, la persistencia de jugador, la info de tripulación, las etiquetas de jugador y más</Spanish>
+    <Chinese>設定遊戲內的玩家選項，例如視距、重生、玩家持久化、乘員資訊、玩家標籤等</Chinese>
+    <French>Réglez les options des joueurs en jeu, comme la distance d'affichage, la réapparition, la persistance, les infos d'équipage, les étiquettes de joueurs et plus encore</French>
+    <Portuguese>Define opções do jogador no jogo, como distância de visão, respawn, persistência do jogador, informações da tripulação, etiquetas de jogador e mais</Portuguese>
+    <Russian>Задаёт внутриигровые настройки игрока: дальность обзора, возрождение, сохранение игрока, информацию об экипаже, метки игроков и прочее</Russian>
 </Key>
 <Key ID="STR_ALIVE_playeroptionsPARAMS">
     <English>Template Parameters</English>
     <Chinesesimp>模板参数</Chinesesimp>
     <Spanish>Parámetros de la plantilla</Spanish>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_playeroptions_ERROR1">
     <English>Only one module template allowed</English>
     <Chinesesimp>只允许一个模块模板</Chinesesimp>
     <Spanish>Solo se permite una plantilla de módulo</Spanish>
+    <Chinese>僅允許一個模組範本</Chinese>
+    <French>Un seul modèle de module autorisé</French>
+    <Portuguese>Só um modelo de módulo é permitido</Portuguese>
+    <Russian>Разрешён только один шаблон модуля</Russian>
 </Key>
 <Key ID="STR_ALIVE_playeroptionsPARAMS_COMMENT">
     <English>Over-ride default parameters for the Module Template</English>
     <Chinesesimp>覆盖模块模板的默认参数</Chinesesimp>
     <Spanish>Anula los parámetros por defecto de la plantilla de módulo</Spanish>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_playeroptions_DEBUG">
     <English>Debug:</English>
     <Chinesesimp>调试:</Chinesesimp>
     <Spanish>Depuración:</Spanish>
+    <Chinese>除錯：</Chinese>
+    <French>Débogage:</French>
+    <Portuguese>Depuração:</Portuguese>
+    <Russian>Отладка:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_playeroptions_DEBUG_COMMENT">
     <English>Enable Debug</English>
-    <Chinesesimp>启用调试DEBUG:</Chinesesimp>
+    <Chinesesimp>启用调试</Chinesesimp>
     <Spanish>Activar depuración</Spanish>
+    <Chinese>啟用除錯</Chinese>
+    <French>Activer le débogage</French>
+    <Portuguese>Ativar depuração</Portuguese>
+    <Russian>Включить отладку</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_playeroptions_USAGE">
     <English>Simply place the ALiVE Player Options module and set the appropriate parameters. You do not need to sync, position or orientate this module.</English>
     <Chinesesimp>简单地放置ALIVE玩家选项模块,并设置适当的参数。你不需要同步,或定位这个模块。</Chinesesimp>
     <Spanish>Simplemente coloca el módulo Opciones de jugador de ALiVE y ajusta los parámetros correspondientes. No necesitas sincronizarlo, colocarlo ni orientarlo de ninguna forma concreta.</Spanish>
+    <Chinese>只要放置 ALiVE 玩家選項模組並設定相應參數即可。這個模組不需要同步、定位或調整方向。</Chinese>
+    <French>Placez simplement le module Options joueur ALiVE et réglez les paramètres voulus. Il n'est pas nécessaire de synchroniser, positionner ou orienter ce module.</French>
+    <Portuguese>Basta colocar o módulo Opções do jogador do ALiVE e definir os parâmetros. Não é preciso sincronizar, posicionar nem orientar este módulo.</Portuguese>
+    <Russian>Просто поставьте модуль ALiVE «Настройки игрока» и задайте нужные параметры. Синхронизировать, располагать или поворачивать его не нужно.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_player_RESTORE_MARKERS">
     <English>Restore ALiVE Markers</English>
     <Chinesesimp>恢复ALIVE标记</Chinesesimp>
     <Spanish>Restaurar marcadores de ALiVE</Spanish>
+    <Chinese>還原 ALiVE 標記</Chinese>
+    <French>Restaurer les marqueurs ALiVE</French>
+    <Portuguese>Restaurar os marcadores do ALiVE</Portuguese>
+    <Russian>Восстановить маркеры ALiVE</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_player_RESTORE_MARKERS_COMMENT">
     <English>Reinitialise the ALiVE SYS Marker Store locally</English>
     <Chinesesimp>在本地重新初始化ALIVE SYS标记存储</Chinesesimp>
     <Spanish>Reinicializa localmente el almacén de marcadores de ALiVE</Spanish>
+    <Chinese>在本機重新初始化 ALiVE SYS 標記儲存</Chinese>
+    <French>Réinitialiser localement le stockage de marqueurs ALiVE SYS</French>
+    <Portuguese>Reinicializa localmente o armazenamento de marcadores do ALiVE SYS</Portuguese>
+    <Russian>Локально переинициализировать хранилище маркеров ALiVE SYS</Russian>
 </Key>
 <Key ID="STR_ALIVE_PLAYEROPTIONS_ALLOWACE">
     <English>Allow Fatigue And Sway Options</English>
@@ -71,12 +111,13 @@
     <Portuguese>Permitir opções de fadiga e oscilação</Portuguese>
     <Russian>Разрешить настройки усталости и раскачки</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PLAYEROPTIONS_ALLOWACE_COMMENT">
     <English>Players get a menu in Player Options to lighten their own fatigue and weapon sway: ACE's when ACE runs them, the game's stamina and sway otherwise. Settings the server or mission forces always win. A choice is put back on after a respawn, over the mission's own respawn settings; stamina a mission turns off stays off. Choices last until the player leaves.</English>
     <Chinesesimp>玩家可在玩家选项中减轻自己的疲劳和武器晃动：ACE运行时使用ACE的设置，否则使用游戏自带的耐力和晃动。服务器或任务强制的设置始终优先。重生后会重新应用玩家的选择，覆盖任务自身的重生设置；任务关闭的耐力保持关闭。选择持续到玩家离开。</Chinesesimp>
-    <Chinese>玩家可在玩家選項中減輕自己的疲勞和武器晃動：ACE運行時使用ACE的設定，否則使用遊戲內建的耐力和晃動。伺服器或任務強制的設定始終優先。重生後會重新套用玩家的選擇，覆蓋任務自身的重生設定；任務關閉的耐力保持關閉。選擇持續到玩家離開。</Chinese>
+    <Chinese>玩家可在玩家選項中減輕自己的疲勞和武器晃動：ACE 執行時使用ACE的設定，否則使用遊戲內建的耐力和晃動。伺服器或任務強制的設定始終優先。重生後會重新套用玩家的選擇，覆蓋任務自身的重生設定；任務關閉的耐力保持關閉。選擇持續到玩家離開。</Chinese>
     <Spanish>Los jugadores tienen un menú en Opciones de jugador para reducir su propia fatiga y el balanceo del arma: los de ACE cuando ACE los gestiona y, si no, la resistencia y el balanceo del juego. Los ajustes que fuerza el servidor o la misión siempre prevalecen. La elección se vuelve a aplicar tras reaparecer, por encima de los ajustes de reaparición de la misión; la resistencia que la misión desactiva sigue desactivada. Las elecciones duran hasta que el jugador sale.</Spanish>
-    <French>Les joueurs disposent d'un menu dans les Options joueur pour alléger leur propre fatigue et le balancement de leur arme : ceux d'ACE quand ACE les gère, sinon l'endurance et le balancement du jeu. Les réglages imposés par le serveur ou la mission l'emportent toujours. Le choix est réappliqué après une réapparition, par-dessus les réglages de réapparition de la mission ; l'endurance désactivée par la mission reste désactivée. Les choix durent jusqu'au départ du joueur.</French>
+    <French>Les joueurs disposent d'un menu dans les Options joueur pour alléger leur propre fatigue et le balancement de leur arme: ceux d'ACE quand ACE les gère, sinon l'endurance et le balancement du jeu. Les réglages imposés par le serveur ou la mission l'emportent toujours. Le choix est réappliqué après une réapparition, par-dessus les réglages de réapparition de la mission; l'endurance désactivée par la mission reste désactivée. Les choix durent jusqu'au départ du joueur.</French>
     <Portuguese>Os jogadores têm um menu nas Opções do jogador para reduzir a própria fadiga e a oscilação da arma: as do ACE quando o ACE as controla, caso contrário a estamina e a oscilação do jogo. As definições impostas pelo servidor ou pela missão prevalecem sempre. A escolha é reaplicada após o renascimento, por cima das definições de renascimento da missão; a estamina que a missão desliga continua desligada. As escolhas duram até o jogador sair.</Portuguese>
     <Russian>Игроки получают меню в настройках игрока, чтобы облегчить собственную усталость и раскачку оружия: настройки ACE, если ими управляет ACE, иначе выносливость и раскачка самой игры. Настройки, заданные сервером или миссией, всегда в приоритете. Выбор применяется снова после возрождения, поверх собственных настроек миссии; выносливость, отключённая миссией, остаётся отключённой. Выбор действует, пока игрок не выйдет.</Russian>
 </Key>
@@ -98,42 +139,93 @@
     <Portuguese>A sua própria fadiga e oscilação da arma, se a missão permitir</Portuguese>
     <Russian>Ваша собственная усталость и раскачка оружия, если миссия позволяет</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PLAYEROPTIONS_ACE_FATIGUE_LIGHT">
     <English>Fatigue: make it light</English>
+    <Chinesesimp>疲劳：调轻</Chinesesimp>
+    <Chinese>疲勞：調為輕微</Chinese>
+    <Spanish>Fatiga: hacerla ligera</Spanish>
+    <French>Fatigue: l'alléger</French>
+    <Portuguese>Cansaço: deixar leve</Portuguese>
+    <Russian>Усталость: лёгкая</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PLAYEROPTIONS_ACE_FATIGUE_NORMAL">
     <English>Fatigue: back to normal</English>
+    <Chinesesimp>疲劳：恢复正常</Chinesesimp>
+    <Chinese>疲勞：恢復正常</Chinese>
+    <Spanish>Fatiga: volver a normal</Spanish>
+    <French>Fatigue: normale</French>
+    <Portuguese>Cansaço: voltar ao normal</Portuguese>
+    <Russian>Усталость: обычная</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PLAYEROPTIONS_ACE_FATIGUE_COMMENT">
     <English>Light fatigue gives your soldier the fitness ACE allows at most: you still tire, but recover very quickly</English>
+    <Chinesesimp>“轻度疲劳”让你的士兵拥有 ACE 允许的最高体能：仍会疲劳，但恢复非常快</Chinesesimp>
+    <Chinese>「輕度疲勞」讓你的士兵擁有 ACE 允許的最大體能：仍會疲勞，但恢復非常快</Chinese>
+    <Spanish>La fatiga ligera da a tu soldado la máxima forma física que permite ACE: sigues cansándote, pero te recuperas muy rápido</Spanish>
+    <French>La fatigue légère donne à votre soldat la forme physique maximale permise par ACE: vous vous fatiguez toujours, mais récupérez très vite</French>
+    <Portuguese>Fadiga leve dá ao seu soldado o máximo de preparo físico que o ACE permite: você ainda se cansa, mas se recupera muito rápido</Portuguese>
+    <Russian>Лёгкая усталость даёт вашему солдату максимальную выносливость, допускаемую ACE: вы всё равно устаёте, но восстанавливаетесь очень быстро</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PLAYEROPTIONS_ACE_SWAY_NORMAL">
     <English>Weapon sway: normal</English>
+    <Chinesesimp>武器晃动：正常</Chinesesimp>
+    <Chinese>武器晃動：正常</Chinese>
+    <Spanish>Balanceo del arma: normal</Spanish>
+    <French>Balancement de l'arme: normal</French>
+    <Portuguese>Balanço da arma: normal</Portuguese>
+    <Russian>Покачивание оружия: обычное</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PLAYEROPTIONS_ACE_SWAY_REDUCED">
     <English>Weapon sway: half</English>
+    <Chinesesimp>武器晃动：减半</Chinesesimp>
+    <Chinese>武器晃動：一半</Chinese>
+    <Spanish>Balanceo del arma: mitad</Spanish>
+    <French>Balancement de l'arme: moitié</French>
+    <Portuguese>Balanço da arma: metade</Portuguese>
+    <Russian>Покачивание оружия: половинное</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PLAYEROPTIONS_ACE_SWAY_OFF">
     <English>Weapon sway: none</English>
+    <Chinesesimp>武器晃动：无</Chinesesimp>
+    <Chinese>武器晃動：無</Chinese>
+    <Spanish>Balanceo del arma: ninguno</Spanish>
+    <French>Balancement de l'arme: aucun</French>
+    <Portuguese>Balanço da arma: nenhum</Portuguese>
+    <Russian>Покачивание оружия: нет</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PLAYEROPTIONS_ACE_SWAY_COMMENT">
     <English>Scales your own weapon sway on top of the server setting</English>
+    <Chinesesimp>在服务器设置之上缩放你自己的武器晃动</Chinesesimp>
+    <Chinese>在伺服器設定之上調整你自己的武器晃動幅度</Chinese>
+    <Spanish>Ajusta el balanceo de tu propia arma además del ajuste del servidor</Spanish>
+    <French>Module le balancement de votre arme en plus du réglage du serveur</French>
+    <Portuguese>Ajusta o balanço da sua própria arma por cima da configuração do servidor</Portuguese>
+    <Russian>Масштабирует покачивание вашего оружия поверх настройки сервера</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PLAYEROPTIONS_STAMINA_OFF">
     <English>Stamina: off</English>
     <Chinesesimp>耐力：关闭</Chinesesimp>
     <Chinese>耐力：關閉</Chinese>
     <Spanish>Resistencia: desactivada</Spanish>
-    <French>Endurance : désactivée</French>
+    <French>Endurance: désactivée</French>
     <Portuguese>Estamina: desligada</Portuguese>
     <Russian>Выносливость: выкл.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PLAYEROPTIONS_STAMINA_NORMAL">
     <English>Stamina: back to normal</English>
     <Chinesesimp>耐力：恢复正常</Chinesesimp>
     <Chinese>耐力：恢復正常</Chinese>
     <Spanish>Resistencia: volver a la normal</Spanish>
-    <French>Endurance : revenir à la normale</French>
+    <French>Endurance: revenir à la normale</French>
     <Portuguese>Estamina: voltar ao normal</Portuguese>
     <Russian>Выносливость: как обычно</Russian>
 </Key>
@@ -146,7 +238,14 @@
     <Portuguese>Desliga a estamina do jogo para o seu soldado, e volta a ligá-la. Mantém-se após renascer</Portuguese>
     <Russian>Отключает выносливость игры для вашего бойца и включает обратно. Сохраняется после возрождения</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PLAYEROPTIONS_ACE_FORCED">
     <English>Set by the server or mission</English>
+    <Chinesesimp>由服务器或任务设定</Chinesesimp>
+    <Chinese>由伺服器或任務設定</Chinese>
+    <Spanish>Fijado por el servidor o la misión</Spanish>
+    <French>Fixé par le serveur ou la mission</French>
+    <Portuguese>Definido pelo servidor ou missão</Portuguese>
+    <Russian>Задано сервером или миссией</Russian>
 </Key>
 </Container></Package></Project>

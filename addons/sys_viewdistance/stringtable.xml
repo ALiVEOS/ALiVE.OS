@@ -2,57 +2,100 @@
 <Project name="Arma3">
 <Package name="ALiVE">
 <Container name="STR_DN">
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_VDIST">
     <English>View Settings</English>
     <Chinesesimp>视野设置</Chinesesimp>
     <Spanish>Ajustes de visión</Spanish>
+    <Chinese>視距設定</Chinese>
+    <French>Réglages d'affichage</French>
+    <Portuguese>Configurações de visão</Portuguese>
+    <Russian>Настройки обзора</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_VDIST_COMMENT">
     <English>View Distance Settings in Game</English>
     <Chinesesimp>在游戏中修改视距设置</Chinesesimp>
     <Spanish>Ajustes de distancia de visión en el juego</Spanish>
+    <Chinese>遊戲內視距設定</Chinese>
+    <French>Réglages de distance d'affichage en jeu</French>
+    <Portuguese>Configurações de distância de visão no jogo</Portuguese>
+    <Russian>Настройки дальности видимости в игре</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_VDIST_USAGE">
     <English>View Settings module allows you to dynamically change the appropriate view and terrain grid distance in game. You can also force a fixed View Distance by setting max and min values the same!</English>
     <Chinesesimp>视图设置模块允许您在游戏中动态更改适当的视图和地形网格距离。您还可以通过将最大值和最小值设置为相同来强制设置固定的“视距”！</Chinesesimp>
     <Spanish>El módulo de ajustes de visión te permite cambiar dinámicamente la distancia de visión y la cuadrícula de terreno durante la partida. ¡También puedes forzar una distancia de visión fija poniendo el mismo valor máximo y mínimo!</Spanish>
+    <Chinese>視距設定模組讓你在遊戲中動態調整適當的視距和地形網格距離。把最大值和最小值設成相同，也能強制固定視距！</Chinese>
+    <French>Le module Réglages d'affichage permet de modifier en jeu la distance d'affichage et la grille de terrain appropriées. Vous pouvez aussi imposer une distance d'affichage fixe en donnant la même valeur au maximum et au minimum!</French>
+    <Portuguese>O módulo Configurações de visão permite alterar no jogo a distância de visão e da grade do terreno. Você também pode forçar uma distância de visão fixa definindo os mesmos valores máximo e mínimo!</Portuguese>
+    <Russian>Модуль настроек обзора позволяет динамически менять дальность обзора и сетку местности в игре. Можно задать фиксированную дальность, указав одинаковые максимум и минимум!</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_VDIST_MAX">
     <English>Max View Distance (m):</English>
     <Chinesesimp>最大视距 (m)：</Chinesesimp>
     <Spanish>Distancia de visión máxima (m):</Spanish>
+    <Chinese>最大視距（公尺）：</Chinese>
+    <French>Distance d'affichage max (m):</French>
+    <Portuguese>Distância máx. de visão (m):</Portuguese>
+    <Russian>Макс. дальность видимости (м):</Russian>
 </Key>
 <Key ID="STR_ALIVE_VDIST_MAX_COMMENT">
     <English>Maximum view distance allowed in Game</English>
     <Chinesesimp>在游戏中允许的视距最大值</Chinesesimp>
     <Spanish>Distancia de visión máxima permitida en el juego</Spanish>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_OVDIST">
     <English>Object View Distance</English>
+    <Chinesesimp>物体可视距离</Chinesesimp>
+    <Chinese>物件視距</Chinese>
+    <Spanish>Distancia de visión de objetos</Spanish>
+    <French>Distance d'affichage des objets</French>
+    <Portuguese>Distância de visão de objetos</Portuguese>
+    <Russian>Дальность объектов</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_OVDIST_MAX">
     <English>Max Object View Distance (m):</English>
+    <Chinesesimp>最大物体可视距离 (米):</Chinesesimp>
+    <Chinese>物件最大視距（公尺）：</Chinese>
+    <Spanish>Distancia máx. de visión de objetos (m):</Spanish>
+    <French>Affichage des objets max (m):</French>
+    <Portuguese>Distância máx. de objetos (m):</Portuguese>
+    <Russian>Макс. дальность объектов (м):</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_OVDIST_MAX_COMMENT">
     <English>Furthest players can set how far away they see objects (buildings, trees, vehicles) on the View Settings window. It is never more than their view distance. Lower it to save frames on a busy map.</English>
+    <Chinesesimp>玩家在“视野设置”窗口中能把物体（建筑、树木、载具）的可见距离设置到多远。永远不超过其视距。在繁忙的地图上调低可节省帧数。</Chinesesimp>
+    <Chinese>玩家在視距設定視窗中能把物件（建築物、樹木、載具）可見距離設到多遠。它永遠不會超過他們的視距。在繁忙的地圖上調低可節省影格。</Chinese>
+    <Spanish>La distancia máxima a la que los jugadores pueden ajustar la visión de objetos (edificios, árboles, vehículos) en la ventana Ajustes de visión. Nunca es mayor que su distancia de visión. Bájala para ganar fotogramas en un mapa cargado.</Spanish>
+    <French>La distance maximale à laquelle les joueurs peuvent régler l'affichage des objets (bâtiments, arbres, véhicules) dans la fenêtre Réglages d'affichage. Elle ne dépasse jamais leur distance d'affichage. Baissez-la pour gagner des images par seconde sur une carte chargée.</French>
+    <Portuguese>A maior distância que os jogadores podem definir para ver objetos (edifícios, árvores, veículos) na janela Configurações de visão. Nunca é maior que a distância de visão deles. Reduza para ganhar quadros num mapa movimentado.</Portuguese>
+    <Russian>Максимум, который игроки могут задать для дальности видимости объектов (зданий, деревьев, техники) в окне настроек обзора. Не бывает больше их дальности обзора. Уменьшите, чтобы сберечь кадры на загруженной карте.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_OVDIST_START">
     <English>Start Object View Distance (m):</English>
-    <Chinese>起始物件可視距離 (公尺):</Chinese>
+    <Chinese>起始物件視距（公尺）：</Chinese>
     <Chinesesimp>起始物体可视距离 (米):</Chinesesimp>
     <Spanish>Distancia inicial de visión de objetos (m):</Spanish>
-    <French>Distance d'affichage des objets au départ (m) :</French>
+    <French>Distance d'affichage des objets au départ (m):</French>
     <Portuguese>Distância inicial de visão de objetos (m):</Portuguese>
-    <Russian>Начальная дальность прорисовки объектов (м):</Russian>
+    <Russian>Начальная дальность объектов (м):</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_OVDIST_START_COMMENT">
     <English>How far away players see objects (buildings, trees, vehicles) when the mission starts, unless they have set their own value in Addon Options > ALiVE > Game. Kept within the minimum view distance and the Max Object View Distance. 0 leaves the game's own setting.</English>
-    <Chinese>任務開始時玩家看見物件(建築物、樹木、載具)的距離,除非玩家已在 Addon Options > ALiVE > Game 中設定自己的數值。會保持在最小可視距離與最大物件可視距離之間。0 表示沿用遊戲本身的設定。</Chinese>
+    <Chinese>任務開始時玩家看見物件(建築物、樹木、載具)的距離,除非玩家已在 Addon Options &gt; ALiVE &gt; Game 中設定自己的數值。會保持在最小視距與物件最大視距之間。0 表示沿用遊戲本身的設定。</Chinese>
     <Chinesesimp>任务开始时玩家看见物体(建筑、树木、载具)的距离,除非玩家已在 Addon Options > ALiVE > Game 中设置了自己的数值。会保持在最小可视距离与最大物体可视距离之间。0 表示沿用游戏本身的设置。</Chinesesimp>
     <Spanish>A qué distancia ven los jugadores los objetos (edificios, árboles, vehículos) al empezar la misión, salvo que hayan fijado su propio valor en Addon Options > ALiVE > Game. Se mantiene entre la distancia de visión mínima y la distancia máxima de visión de objetos. 0 deja el ajuste del propio juego.</Spanish>
-    <French>La distance à laquelle les joueurs voient les objets (bâtiments, arbres, véhicules) au début de la mission, sauf s'ils ont réglé leur propre valeur dans Addon Options > ALiVE > Game. Reste entre la distance de vue minimale et la distance d'affichage maximale des objets. 0 garde le réglage du jeu.</French>
+    <French>La distance à laquelle les joueurs voient les objets (bâtiments, arbres, véhicules) au début de la mission, sauf s'ils ont réglé leur propre valeur dans Addon Options &gt; ALiVE &gt; Game. Reste entre la distance d'affichage minimale et la distance d'affichage maximale des objets. 0 garde le réglage du jeu.</French>
     <Portuguese>A que distância os jogadores veem objetos (edifícios, árvores, veículos) quando a missão começa, a menos que tenham definido seu próprio valor em Addon Options > ALiVE > Game. Fica entre a distância de visão mínima e a distância máxima de visão de objetos. 0 mantém a configuração do próprio jogo.</Portuguese>
-    <Russian>На каком расстоянии игроки видят объекты (здания, деревья, технику) в начале миссии, если они не задали своё значение в Addon Options > ALiVE > Game. Остаётся в пределах минимальной дальности обзора и максимальной дальности прорисовки объектов. 0 — оставить настройку игры.</Russian>
+    <Russian>На каком расстоянии игроки видят объекты (здания, деревья, технику) в начале миссии, если они не задали своё значение в Addon Options &gt; ALiVE &gt; Game. Остаётся в пределах минимальной дальности обзора и «Макс. дальность объектов». 0 — оставить настройку игры.</Russian>
 </Key>
 <Key ID="STR_ALIVE_VDIST_ENABLED">
     <English>Set View Settings</English>
@@ -64,51 +107,80 @@
     <Chinesesimp>在游戏中修改视距</Chinesesimp>
     <Spanish>Configura tu distancia de visión en el juego</Spanish>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_VDIST_MIN">
     <English>Min View Distance:</English>
     <Chinesesimp>最小视距：</Chinesesimp>
     <Spanish>Distancia de visión mínima:</Spanish>
+    <Chinese>最小視距：</Chinese>
+    <French>Distance d'affichage min:</French>
+    <Portuguese>Distância mín. de visão:</Portuguese>
+    <Russian>Мин. дальность видимости:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_VDIST_MIN_COMMENT">
     <English>Lowest view distance players can pick on the view distance slider. It isn't applied at mission start.</English>
     <Chinesesimp>玩家在视距滑块上可选的最小视距。任务开始时不会套用此值。</Chinesesimp>
     <Spanish>Distancia de visión más baja que los jugadores pueden elegir en el control deslizante de distancia de visión. No se aplica al inicio de la misión.</Spanish>
+    <Chinese>玩家在視距滑桿上能選的最低視距。任務開始時不套用。</Chinese>
+    <French>La distance d'affichage la plus basse que les joueurs peuvent choisir sur le curseur. Elle n'est pas appliquée au début de la mission.</French>
+    <Portuguese>A menor distância de visão que os jogadores podem escolher no controle deslizante. Não é aplicada no início da missão.</Portuguese>
+    <Russian>Минимальная дальность обзора на ползунке, которую могут выбрать игроки. На старте миссии не применяется.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_TGRID">
     <English>Terrain Grid</English>
     <Chinesesimp>地形网格</Chinesesimp>
     <Spanish>Cuadrícula de terreno</Spanish>
+    <Chinese>地形網格</Chinese>
+    <French>Grille du terrain</French>
+    <Portuguese>Grade do terreno</Portuguese>
+    <Russian>Сетка местности</Russian>
 </Key>
 <Key ID="STR_ALIVE_TGRID_COMMENT">
     <English>Terrain Grid Settings in Game</English>
     <Chinesesimp>在游戏中修改地形网格</Chinesesimp>
     <Spanish>Ajustes de la cuadrícula de terreno en el juego</Spanish>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_TGRID_MAX">
     <English>Max Terrain Grid:</English>
     <Chinesesimp>最大地形网格：</Chinesesimp>
     <Spanish>Cuadrícula de terreno máxima:</Spanish>
+    <Chinese>最大地形網格：</Chinese>
+    <French>Grille de terrain max:</French>
+    <Portuguese>Grade máx. do terreno:</Portuguese>
+    <Russian>Макс. сетка местности:</Russian>
 </Key>
 <Key ID="STR_ALIVE_TGRID_MAX_COMMENT">
     <English>Maximum Terrain Grid allowed in Game 1 Low -> 5 High</English>
     <Chinesesimp>游戏中允许的最大地形网格 1低 -> 5高</Chinesesimp>
     <Spanish>Cuadrícula de terreno máxima permitida en el juego, 1 baja -> 5 alta</Spanish>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_TGRID_MIN">
     <English>Min Terrain Grid:</English>
     <Chinesesimp>最小地形网格：</Chinesesimp>
     <Spanish>Cuadrícula de terreno mínima:</Spanish>
+    <Chinese>最小地形網格：</Chinese>
+    <French>Grille de terrain min:</French>
+    <Portuguese>Grade mín. do terreno:</Portuguese>
+    <Russian>Мин. сетка местности:</Russian>
 </Key>
 <Key ID="STR_ALIVE_TGRID_MIN_COMMENT">
     <English>Minimum Terrain Grid allowed in Game 1 Low -> 5 High</English>
     <Chinesesimp>游戏中允许的最小地形网格 1低 -> 5高</Chinesesimp>
     <Spanish>Cuadrícula de terreno mínima permitida en el juego, 1 baja -> 5 alta</Spanish>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_VDIST_ERROR1">
     <English>Only one View Distance module can be used</English>
     <Chinesesimp>只能使用一个视距模块</Chinesesimp>
     <Spanish>Solo se puede usar un módulo de distancia de visión</Spanish>
+    <Chinese>只能使用一個視距模組</Chinese>
+    <French>Un seul module de distance d'affichage peut être utilisé</French>
+    <Portuguese>Só um módulo de distância de visão pode ser usado</Portuguese>
+    <Russian>Можно использовать только один модуль дальности обзора</Russian>
 </Key>
 
 </Container></Package></Project>

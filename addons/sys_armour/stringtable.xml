@@ -2,41 +2,125 @@
 <Project name="Arma3">
 <Package name="ALiVE">
 <Container name="sys_armour">
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ARMOUR_CATEGORY">
     <English>Armour</English>
+    <Chinesesimp>装甲车辆</Chinesesimp>
+    <Chinese>裝甲車輛</Chinese>
+    <Spanish>Blindados</Spanish>
+    <French>Blindés</French>
+    <Portuguese>Blindagem</Portuguese>
+    <Russian>Бронетехника</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ARMOUR_RHS">
     <English>RHS armour and ammo values</English>
+    <Chinesesimp>RHS 装甲和弹药数值</Chinesesimp>
+    <Chinese>RHS 裝甲與彈藥數值</Chinese>
+    <Spanish>Valores RHS de blindaje y munición</Spanish>
+    <French>Valeurs de blindage et munitions RHS</French>
+    <Portuguese>Valores de blindagem e munição do RHS</Portuguese>
+    <Russian>Значения брони и боеприпасов RHS</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ARMOUR_RHS_COMMENT">
     <English>Use ALiVE's own values for RHS vests and rifle rounds, so soldiers in RHS body armour go down to a reasonable number of hits. On by default when an RHS mod is loaded. Needs ACE medical with its alternate armour penetration option on (ACE's default); without ACE nothing changes. Off: stock RHS and ACE values. Applies from the next mission start.</English>
+    <Chinesesimp>对 RHS 防弹背心和步枪弹使用 ALiVE 自己的数值，使穿 RHS 防弹衣的士兵在合理的命中次数后倒下。加载了 RHS 模组时默认开启。需要 ACE 医疗并开启其替代装甲穿透选项（ACE 默认开启）；没有 ACE 则没有任何变化。关闭：使用原版的 RHS 和 ACE 数值。下次任务开始时生效。</Chinesesimp>
+    <Chinese>對 RHS 背心和步槍彈使用 ALiVE 自己的數值，讓穿 RHS 防彈衣的士兵在合理的中彈次數後倒下。載入 RHS 模組時預設開啟。需要 ACE 醫療系統並啟用其替代裝甲穿透選項（ACE 預設）；沒有 ACE 時不會有任何變化。關閉：使用 RHS 和 ACE 原本的數值。下次任務開始時生效。</Chinese>
+    <Spanish>Usa los valores propios de ALiVE para los chalecos y la munición de fusil de RHS, de modo que los soldados con chaleco antibalas de RHS caigan con un número razonable de impactos. Activado por defecto si hay un mod RHS cargado. Necesita el sistema médico de ACE con su opción de penetración de blindaje alternativa activada (la predeterminada de ACE); sin ACE no cambia nada. Desactivado: valores originales de RHS y ACE. Se aplica desde el próximo inicio de misión.</Spanish>
+    <French>Utilise les valeurs propres à ALiVE pour les gilets RHS et les balles de fusil, pour que les soldats en gilet pare-balles RHS tombent après un nombre raisonnable d'impacts. Activé par défaut quand un mod RHS est chargé. Nécessite ACE medical avec son option de pénétration d'armure alternative activée (par défaut dans ACE); sans ACE, rien ne change. Désactivé: valeurs RHS et ACE d'origine. S'applique à partir du prochain lancement de mission.</French>
+    <Portuguese>Usa os valores do próprio ALiVE para coletes e munições de rifle do RHS, para que soldados com proteção balística do RHS caiam com um número razoável de acertos. Ativado por padrão quando um mod RHS está carregado. Exige o sistema médico ACE com a opção de penetração alternativa de blindagem ativada (padrão do ACE); sem ACE nada muda. Desativado: valores originais do RHS e do ACE. Vale a partir do próximo início de missão.</Portuguese>
+    <Russian>Использовать значения ALiVE для жилетов и винтовочных патронов RHS, чтобы солдаты в бронежилетах RHS падали от разумного числа попаданий. Включено по умолчанию при загруженном моде RHS. Нужна медицина ACE с включённой альтернативной пробиваемостью брони (так по умолчанию в ACE); без ACE ничего не меняется. Выкл.: стандартные значения RHS и ACE. Действует со следующего запуска миссии.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ARMOUR_RHSAMMO">
     <English>RHS rifle round penetration</English>
+    <Chinesesimp>RHS 步枪弹穿透</Chinesesimp>
+    <Chinese>RHS 步槍彈穿透力</Chinese>
+    <Spanish>Penetración de balas de fusil RHS</Spanish>
+    <French>Pénétration des balles de fusil RHS</French>
+    <Portuguese>Penetração de munição de fuzil do RHS</Portuguese>
+    <Russian>Пробиваемость винтовочных патронов RHS</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ARMOUR_RHSAMMO_COMMENT">
     <English>With the RHS values on, also give RHS rifle rounds the armour penetration of the matching vanilla cartridge (armour-piercing rounds keep their edge). Off: only the vests change.</English>
+    <Chinesesimp>开启 RHS 数值时，同时让 RHS 步枪弹拥有对应原版弹药的装甲穿透力（穿甲弹仍保留优势）。关闭：只改变背心。</Chinesesimp>
+    <Chinese>啟用 RHS 數值時，也讓 RHS 步槍彈具有對應原版彈藥的穿甲力（穿甲彈仍保有優勢）。關閉：只變更背心。</Chinese>
+    <Spanish>Con los valores de RHS activados, da además a la munición de fusil de RHS la penetración de blindaje del cartucho vanilla equivalente (las balas perforantes conservan su ventaja). Desactivado: solo cambian los chalecos.</Spanish>
+    <French>Avec les valeurs RHS activées, donne aussi aux balles de fusil RHS la pénétration d'armure de la cartouche d'origine équivalente (les balles perforantes gardent leur avantage). Désactivé: seuls les gilets changent.</French>
+    <Portuguese>Com os valores do RHS ativados, também dá às munições de rifle do RHS a penetração de blindagem do cartucho vanilla correspondente (munições perfurantes mantêm a vantagem). Desativado: só os coletes mudam.</Portuguese>
+    <Russian>При включённых значениях RHS также давать винтовочным патронам RHS бронепробиваемость соответствующего ванильного патрона (бронебойные сохраняют преимущество). Выкл.: меняются только жилеты.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ARMOUR_RHSAPS">
     <English>T-14 / T-15 active protection</English>
+    <Chinesesimp>T-14 / T-15 主动防护</Chinesesimp>
+    <Chinese>T-14 / T-15 主動防護系統</Chinese>
+    <Spanish>Protección activa del T-14 / T-15</Spanish>
+    <French>Protection active T-14 / T-15</French>
+    <Portuguese>Proteção ativa T-14 / T-15</Portuguese>
+    <Russian>Активная защита T-14 / T-15</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ARMOUR_RHSAPS_COMMENT">
     <English>With the RHS values on: how the T-14 and T-15 deal with incoming rockets and missiles. RHS stops every one, without limit.</English>
+    <Chinesesimp>开启 RHS 数值时：T-14 和 T-15 如何应对来袭的火箭弹和导弹。RHS 原设定会无限制地拦截每一发。</Chinesesimp>
+    <Chinese>啟用 RHS 數值時：T-14 和 T-15 如何應對來襲的火箭彈和飛彈。RHS 原本可以無限攔截每一發。</Chinese>
+    <Spanish>Con los valores de RHS activados: cómo se defienden el T-14 y el T-15 de los cohetes y misiles que les llegan. RHS los detiene todos, sin límite.</Spanish>
+    <French>Avec les valeurs RHS activées: comment le T-14 et le T-15 gèrent les roquettes et missiles entrants. RHS les arrête tous, sans limite.</French>
+    <Portuguese>Com os valores do RHS ativados: como o T-14 e o T-15 lidam com foguetes e mísseis que se aproximam. O RHS para todos, sem limite.</Portuguese>
+    <Russian>При включённых значениях RHS: как Т-14 и Т-15 справляются с летящими ракетами. RHS останавливает все без ограничения.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ARMOUR_RHSAPS_RHS">
     <English>RHS default (unlimited)</English>
+    <Chinesesimp>RHS 默认（无限）</Chinesesimp>
+    <Chinese>RHS 預設（無限）</Chinese>
+    <Spanish>Predeterminado de RHS (ilimitado)</Spanish>
+    <French>Défaut RHS (illimité)</French>
+    <Portuguese>Padrão do RHS (ilimitado)</Portuguese>
+    <Russian>По умолчанию RHS (без лимита)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ARMOUR_RHSAPS_LIMITED">
     <English>Limited charges, restored on rearm</English>
+    <Chinesesimp>有限次数，重新武装时补满</Chinesesimp>
+    <Chinese>有限充能，整補時恢復</Chinese>
+    <Spanish>Cargas limitadas, se reponen al rearmar</Spanish>
+    <French>Charges limitées, rendues au réarmement</French>
+    <Portuguese>Cargas limitadas, repostas ao rearmar</Portuguese>
+    <Russian>Ограниченные заряды, восстанавливаются при перезарядке</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ARMOUR_RHSAPS_OFF">
     <English>Off</English>
+    <Chinesesimp>关闭</Chinesesimp>
+    <Chinese>關閉</Chinese>
+    <Spanish>Desactivado</Spanish>
+    <French>Désactivé</French>
+    <Portuguese>Desativado</Portuguese>
+    <Russian>Выкл.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ARMOUR_RHSAPSCHARGES">
     <English>T-14 / T-15 protection charges</English>
+    <Chinesesimp>T-14 / T-15 防护次数</Chinesesimp>
+    <Chinese>T-14 / T-15 防護充能數</Chinese>
+    <Spanish>Cargas de protección del T-14 / T-15</Spanish>
+    <French>Charges de protection T-14 / T-15</French>
+    <Portuguese>Cargas de proteção do T-14 / T-15</Portuguese>
+    <Russian>Заряды защиты T-14 / T-15</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ARMOUR_RHSAPSCHARGES_COMMENT">
     <English>With limited active protection: how many rockets or missiles each tank stops before it must be rearmed.</English>
+    <Chinesesimp>使用有限主动防护时：每辆坦克在需要重新武装前能拦截多少发火箭弹或导弹。</Chinesesimp>
+    <Chinese>使用有限主動防護時：每輛戰車在需要重新裝彈前能攔截多少發火箭彈或飛彈。</Chinese>
+    <Spanish>Con protección activa limitada: cuántos cohetes o misiles detiene cada tanque antes de tener que rearmarse.</Spanish>
+    <French>Avec la protection active limitée: combien de roquettes ou missiles chaque char arrête avant de devoir être réarmé.</French>
+    <Portuguese>Com proteção ativa limitada: quantos foguetes ou mísseis cada tanque para antes de precisar ser rearmado.</Portuguese>
+    <Russian>При ограниченной активной защите: сколько ракет останавливает каждый танк, прежде чем его нужно перевооружить.</Russian>
 </Key>
 </Container>
 </Package>

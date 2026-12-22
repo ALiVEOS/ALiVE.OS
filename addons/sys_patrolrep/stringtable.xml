@@ -2,14 +2,20 @@
 <Project name="Arma3">
 <Package name="ALiVE">
 <Container name="STR_DN">
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_patrolrep">
     <English>patrolrep Module</English>
     <Chinesesimp>巡逻模块</Chinesesimp>
     <Spanish>Módulo PATROLREP</Spanish>
+    <Chinese>PATROLREP 模組</Chinese>
+    <French>Module patrolrep</French>
+    <Portuguese>Módulo PATROLREP</Portuguese>
+    <Russian>Модуль patrolrep</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_patrolrep_COMMENT">
     <English>Send a PATROLREP to be stored in game and on War Room</English>
-    <Chinesesimp>派遣一个巡逻人员藏在游戏和作战室里</Chinesesimp>
+    <Chinesesimp>发送一份 PATROLREP，保存在游戏和 War Room 中</Chinesesimp>
     <Spanish>Envía un PATROLREP para almacenarlo en el juego y en la War Room</Spanish>
 </Key>
 <Key ID="STR_ALIVE_patrolrepPARAMS">
@@ -17,10 +23,15 @@
     <Chinesesimp>模板参数</Chinesesimp>
     <Spanish>Parámetros de la plantilla</Spanish>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_patrolrep_ERROR1">
     <English>Only one module template allowed</English>
     <Chinesesimp>只允许一个模块模板</Chinesesimp>
     <Spanish>Solo se permite una plantilla de módulo</Spanish>
+    <Chinese>僅允許一個模組範本</Chinese>
+    <French>Un seul modèle de module autorisé</French>
+    <Portuguese>Só um modelo de módulo é permitido</Portuguese>
+    <Russian>Разрешён только один шаблон модуля</Russian>
 </Key>
 <Key ID="STR_ALIVE_patrolrepPARAMS_COMMENT">
     <English>Over-ride default parameters for the Module Template</English>
@@ -42,14 +53,16 @@
     <Chinesesimp>启用调试</Chinesesimp>
     <Spanish>Activar depuración</Spanish>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_patrolrep_DIALOG_TITLE">
     <English>ADVANCED patrolrep</English>
-    <Chinesesimp>高级巡逻人员</Chinesesimp>
+    <Chinesesimp>高级巡逻报告</Chinesesimp>
     <Spanish>PATROLREP AVANZADO</Spanish>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_patrolrep_DIALOG_patrolrep">
     <English>patrolrep</English>
-    <Chinesesimp>巡逻人员</Chinesesimp>
+    <Chinesesimp>巡逻报告</Chinesesimp>
     <Spanish>patrolrep</Spanish>
 </Key>
 <Key ID="STR_ALIVE_PATROLREP_UI_TITLE">
@@ -79,120 +92,133 @@
     <Portuguese>CANCELAR</Portuguese>
     <Russian>ОТМЕНА</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PATROLREP_UI_SEND">
     <English>SEND PATROLREP</English>
-    <Chinese>發送巡邏報告</Chinese>
+    <Chinese>發送 PATROLREP</Chinese>
     <Chinesesimp>发送巡逻报告</Chinesesimp>
     <Spanish>ENVIAR PATROLREP</Spanish>
     <French>ENVOYER PATROLREP</French>
     <Portuguese>ENVIAR PATROLREP</Portuguese>
     <Russian>ОТПРАВИТЬ PATROLREP</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PATROLREP_UI_DTG">
     <English>DTG:</English>
     <Chinese>日期時間組:</Chinese>
     <Chinesesimp>日期时间组:</Chinesesimp>
     <Spanish>GDH:</Spanish>
-    <French>GDH :</French>
+    <French>GDH:</French>
     <Portuguese>GDH:</Portuguese>
     <Russian>ДВГ:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PATROLREP_UI_CALLSIGN">
     <English>CALLSIGN:</English>
     <Chinese>呼號:</Chinese>
     <Chinesesimp>呼号:</Chinesesimp>
     <Spanish>INDICATIVO:</Spanish>
-    <French>INDICATIF :</French>
+    <French>INDICATIF:</French>
     <Portuguese>INDICATIVO:</Portuguese>
     <Russian>ПОЗЫВНОЙ:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PATROLREP_UI_STARTTIME">
     <English>START TIME:</English>
     <Chinese>開始時間:</Chinese>
     <Chinesesimp>开始时间:</Chinesesimp>
     <Spanish>HORA DE INICIO:</Spanish>
-    <French>HEURE DE DÉBUT :</French>
+    <French>HEURE DE DÉBUT:</French>
     <Portuguese>HORA DE INÍCIO:</Portuguese>
     <Russian>ВРЕМЯ НАЧАЛА:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PATROLREP_UI_STARTGRID">
     <English>START GRID:</English>
     <Chinese>起點座標:</Chinese>
     <Chinesesimp>起点坐标:</Chinesesimp>
     <Spanish>CUADRÍCULA DE INICIO:</Spanish>
-    <French>CARROYAGE DE DÉPART :</French>
+    <French>CARROYAGE DE DÉPART:</French>
     <Portuguese>QUADRÍCULA DE INÍCIO:</Portuguese>
     <Russian>КВАДРАТ НАЧАЛА:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PATROLREP_UI_ENDTIME">
     <English>END TIME:</English>
     <Chinese>結束時間:</Chinese>
     <Chinesesimp>结束时间:</Chinesesimp>
     <Spanish>HORA DE FIN:</Spanish>
-    <French>HEURE DE FIN :</French>
+    <French>HEURE DE FIN:</French>
     <Portuguese>HORA DE TÉRMINO:</Portuguese>
     <Russian>ВРЕМЯ ОКОНЧАНИЯ:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PATROLREP_UI_ENDGRID">
     <English>END GRID:</English>
     <Chinese>終點座標:</Chinese>
     <Chinesesimp>终点坐标:</Chinesesimp>
     <Spanish>CUADRÍCULA DE FIN:</Spanish>
-    <French>CARROYAGE D'ARRIVÉE :</French>
+    <French>CARROYAGE D'ARRIVÉE:</French>
     <Portuguese>QUADRÍCULA DE TÉRMINO:</Portuguese>
     <Russian>КВАДРАТ ОКОНЧАНИЯ:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PATROLREP_UI_COMPOSITION">
     <English>PATROL COMPOSITION:</English>
     <Chinese>巡邏編組:</Chinese>
     <Chinesesimp>巡逻编组:</Chinesesimp>
     <Spanish>COMPOSICIÓN DE LA PATRULLA:</Spanish>
-    <French>COMPOSITION DE LA PATROUILLE :</French>
+    <French>COMPOSITION DE LA PATROUILLE:</French>
     <Portuguese>COMPOSIÇÃO DA PATRULHA:</Portuguese>
     <Russian>СОСТАВ ПАТРУЛЯ:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PATROLREP_UI_TASKSUMMARY">
     <English>TASK SUMMARY:</English>
     <Chinese>任務摘要:</Chinese>
     <Chinesesimp>任务摘要:</Chinesesimp>
     <Spanish>RESUMEN DE LA TAREA:</Spanish>
-    <French>RÉSUMÉ DE LA MISSION :</French>
+    <French>RÉSUMÉ DE LA MISSION:</French>
     <Portuguese>RESUMO DA TAREFA:</Portuguese>
     <Russian>КРАТКО О ЗАДАЧЕ:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PATROLREP_UI_SPOTREPS">
     <English>SPOTREPS:</English>
     <Chinese>即時報告:</Chinese>
-    <Chinesesimp>即时报告:</Chinesesimp>
+    <Chinesesimp>发现报告:</Chinesesimp>
     <Spanish>SPOTREPS:</Spanish>
-    <French>SPOTREPS :</French>
+    <French>SPOTREPS:</French>
     <Portuguese>SPOTREPS:</Portuguese>
     <Russian>SPOTREP:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PATROLREP_UI_SITREPS">
     <English>SITREPS:</English>
-    <Chinese>情況報告:</Chinese>
+    <Chinese>SITREP：</Chinese>
     <Chinesesimp>情况报告:</Chinesesimp>
     <Spanish>SITREPS:</Spanish>
-    <French>SITREPS :</French>
+    <French>SITREPS:</French>
     <Portuguese>SITREPS:</Portuguese>
     <Russian>SITREP:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PATROLREP_UI_ENEMYBDA">
     <English>ENEMY/BDA:</English>
     <Chinese>敵軍/戰損評估:</Chinese>
     <Chinesesimp>敌军/战损评估:</Chinesesimp>
     <Spanish>ENEMIGO/EVALUACIÓN DE DAÑOS:</Spanish>
-    <French>ENNEMI/ÉVALUATION DES DÉGÂTS :</French>
+    <French>ENNEMI/ÉVALUATION DES DÉGÂTS:</French>
     <Portuguese>INIMIGO/AVALIAÇÃO DE DANOS:</Portuguese>
     <Russian>ПРОТИВНИК/ОЦЕНКА УЩЕРБА:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PATROLREP_UI_RESULTS">
     <English>RESULTS:</English>
     <Chinese>結果:</Chinese>
     <Chinesesimp>结果:</Chinesesimp>
     <Spanish>RESULTADOS:</Spanish>
-    <French>RÉSULTATS :</French>
+    <French>RÉSULTATS:</French>
     <Portuguese>RESULTADOS:</Portuguese>
     <Russian>РЕЗУЛЬТАТЫ:</Russian>
 </Key>
@@ -205,48 +231,53 @@
     <Portuguese>NÃO USE ASPAS NAS CAIXAS DE TEXTO</Portuguese>
     <Russian>НЕ ИСПОЛЬЗУЙТЕ КАВЫЧКИ В ТЕКСТОВЫХ ПОЛЯХ</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PATROLREP_UI_AMMO">
     <English>AMMO:</English>
     <Chinese>彈藥:</Chinese>
     <Chinesesimp>弹药:</Chinesesimp>
     <Spanish>MUNICIÓN:</Spanish>
-    <French>MUNITIONS :</French>
+    <French>MUNITIONS:</French>
     <Portuguese>MUNIÇÃO:</Portuguese>
     <Russian>БОЕПРИПАСЫ:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PATROLREP_UI_CASUALTIES">
     <English>CASUALTIES:</English>
     <Chinese>傷亡:</Chinese>
     <Chinesesimp>伤亡:</Chinesesimp>
     <Spanish>BAJAS:</Spanish>
-    <French>PERTES :</French>
+    <French>PERTES:</French>
     <Portuguese>BAIXAS:</Portuguese>
     <Russian>ПОТЕРИ:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PATROLREP_UI_VEHICLES">
     <English>VEHICLES:</English>
     <Chinese>載具:</Chinese>
     <Chinesesimp>载具:</Chinesesimp>
     <Spanish>VEHÍCULOS:</Spanish>
-    <French>VÉHICULES :</French>
+    <French>VÉHICULES:</French>
     <Portuguese>VEÍCULOS:</Portuguese>
     <Russian>ТЕХНИКА:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PATROLREP_UI_COMBATSPT">
     <English>COMBAT SPT:</English>
     <Chinese>戰鬥支援:</Chinese>
     <Chinesesimp>战斗支援:</Chinesesimp>
     <Spanish>APOYO DE COMBATE:</Spanish>
-    <French>APPUI FEU :</French>
+    <French>APPUI FEU:</French>
     <Portuguese>APOIO DE COMBATE:</Portuguese>
     <Russian>ОГНЕВАЯ ПОДДЕРЖКА:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PATROLREP_UI_EYESONLY">
     <English>EYES ONLY:</English>
     <Chinese>僅限查閱:</Chinese>
     <Chinesesimp>仅限查阅:</Chinesesimp>
     <Spanish>SOLO PARA:</Spanish>
-    <French>DIFFUSION RESTREINTE :</French>
+    <French>DIFFUSION RESTREINTE:</French>
     <Portuguese>SOMENTE PARA:</Portuguese>
     <Russian>ТОЛЬКО ДЛЯ:</Russian>
 </Key>

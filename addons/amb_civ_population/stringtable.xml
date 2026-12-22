@@ -29,7 +29,7 @@
     <Portuguese>Ativar Depuração:</Portuguese>
     <Russian>Включить отладку:</Russian>
     <Spanish>Activar depuración:</Spanish>
-    <Chinese>啟用偵錯:</Chinese>
+    <Chinese>啟用除錯:</Chinese>
     <Chinesesimp>启用调试:</Chinesesimp>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
@@ -88,7 +88,7 @@
 
     <Chinese>噴射機生成半徑（公尺）:</Chinese>
     <Chinesesimp>喷气机生成半径（米）:</Chinesesimp>
-    <Spanish>Radio aparición aviones (m):</Spanish>
+    <Spanish>Radio de aparición (jugador en avión) (m):</Spanish>
     <French>Rayon avions (m):</French>
     <Portuguese>Raio de spawn aviões (m):</Portuguese>
     <Russian>Радиус спавна самолётов (м):</Russian></Key>
@@ -108,7 +108,7 @@
 
     <Chinese>直升機生成半徑（公尺）:</Chinese>
     <Chinesesimp>直升机生成半径（米）:</Chinesesimp>
-    <Spanish>Radio aparición helis (m):</Spanish>
+    <Spanish>Radio de aparición (jugador en helicóptero) (m):</Spanish>
     <French>Rayon hélicos (m):</French>
     <Portuguese>Raio de spawn helis (m):</Portuguese>
     <Russian>Радиус спавна вертолётов (м):</Russian></Key>
@@ -127,7 +127,7 @@
     <English>Spawn UAV Radius (m):</English>
     <Chinese>UAV 生成半徑 (公尺):</Chinese>
     <Chinesesimp>无人机生成半径 (米):</Chinesesimp>
-    <Spanish>Radio de aparición para UAV (m):</Spanish>
+    <Spanish>Radio de aparición (jugador con UAV) (m):</Spanish>
     <French>Rayon d'apparition autour d'un drone (m):</French>
     <Portuguese>Raio de Surgimento por UAV (m):</Portuguese>
     <Russian>Радиус появления при БПЛА (м):</Russian>
@@ -427,24 +427,59 @@
     <Chinese>極高</Chinese>
     <Chinesesimp>极大</Chinesesimp>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_HOSTILITY_FLOOR_WEST">
     <English>BLUFOR Hostility Floor:</English>
+    <Chinesesimp>BLUFOR 敌意下限:</Chinesesimp>
+    <Chinese>BLUFOR 敵意下限：</Chinese>
+    <Spanish>Hostilidad mínima BLUFOR:</Spanish>
+    <French>Plancher d'hostilité BLUFOR:</French>
+    <Portuguese>Hostilidade mínima BLUFOR:</Portuguese>
+    <Russian>Нижний порог враждебности BLUFOR:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_HOSTILITY_FLOOR_EAST">
     <English>OPFOR Hostility Floor:</English>
+    <Chinesesimp>OPFOR 敌意下限:</Chinesesimp>
+    <Chinese>OPFOR 敵意下限：</Chinese>
+    <Spanish>Hostilidad mínima OPFOR:</Spanish>
+    <French>Plancher d'hostilité OPFOR:</French>
+    <Portuguese>Hostilidade mínima OPFOR:</Portuguese>
+    <Russian>Нижний порог враждебности OPFOR:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_HOSTILITY_FLOOR_INDEP">
     <English>Independent Hostility Floor:</English>
+    <Chinesesimp>独立阵营敌意下限:</Chinesesimp>
+    <Chinese>獨立陣營敵意下限：</Chinese>
+    <Spanish>Hostilidad mínima independiente:</Spanish>
+    <French>Plancher d'hostilité Indépendant:</French>
+    <Portuguese>Hostilidade mínima Independente:</Portuguese>
+    <Russian>Нижний порог враждебности Независимых:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_HOSTILITY_FLOOR_NONE">
     <English>None</English>
+    <Chinesesimp>无</Chinesesimp>
+    <Chinese>無</Chinese>
+    <Spanish>Ninguno</Spanish>
+    <French>Aucun</French>
+    <Portuguese>Nenhum</Portuguese>
+    <Russian>Нет</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_HOSTILITY_FLOOR_COMMENT">
     <English>The friendliest a civilian ever shows this side, whatever their own mood. The Hostility setting above is where each town starts; this is a floor under every civilian.
 
 • None (default): no floor, civilians can be won over all the way.
 • Medium (30) / High (60): civilians never show friendlier than this.
 • Extreme (130): always hostile.</English>
+    <Chinesesimp>无论平民自身心情如何，对该阵营表现出的最友好程度。上面的敌意设置决定每个城镇的初始状态；这里则是每个平民的敌意下限。&#10;&#10;• 无（默认）：没有下限，可以把平民完全争取过来。&#10;• 中 (30) / 高 (60)：平民表现出的友好程度不会超过此值。&#10;• 极高 (130)：始终敌对。</Chinesesimp>
+    <Chinese>平民對此陣營所表現出的最友善程度，不論他們本身的心情如何。上方的敵意設定是各城鎮的起始值；這裡則是每位平民的下限。&#10;&#10;• 無（預設）：沒有下限，可以完全贏得平民的心。&#10;• 中 (30)／高 (60)：平民表現出的友善程度不會超過這個值。&#10;• 極高 (130)：永遠敵對。</Chinese>
+    <Spanish>Lo más amistoso que un civil se mostrará jamás con este bando, sea cual sea su propio estado de ánimo. El ajuste de hostilidad de arriba es el punto de partida de cada pueblo; este es un mínimo para todos los civiles.&#10;&#10;• Ninguno (por defecto): sin mínimo, se puede ganar por completo a los civiles.&#10;• Media (30) / Alta (60): los civiles nunca se muestran más amistosos que esto.&#10;• Extrema (130): siempre hostiles.</Spanish>
+    <French>Le comportement le plus amical qu'un civil puisse montrer envers ce camp, quelle que soit son humeur. Le réglage d'hostilité ci-dessus fixe le point de départ de chaque ville; ceci est un plancher appliqué à chaque civil.&#10;&#10;• Aucun (par défaut): pas de plancher, les civils peuvent être entièrement ralliés.&#10;• Moyen (30) / Élevé (60): les civils ne se montrent jamais plus amicaux que cela.&#10;• Extrême (130): toujours hostiles.</French>
+    <Portuguese>O máximo de simpatia que um civil demonstra a este lado, seja qual for o humor dele. A configuração de hostilidade acima é onde cada cidade começa; esta é um piso para todos os civis.&#10;&#10;• Nenhum (padrão): sem piso, os civis podem ser totalmente conquistados.&#10;• Médio (30) / Alto (60): os civis nunca se mostram mais amigáveis que isso.&#10;• Extrema (130): sempre hostis.</Portuguese>
+    <Russian>Самое дружелюбное отношение, которое гражданский вообще проявляет к этой стороне, каким бы ни было его настроение. Настройка враждебности выше задаёт, с чего начинает каждое поселение, а это нижняя граница для каждого гражданского.&#10;&#10;• Нет (по умолчанию): границы нет, гражданских можно расположить к себе полностью.&#10;• Средний (30) / Высокий (60): гражданские никогда не выглядят дружелюбнее этого.&#10;• Экстремальный (130): всегда враждебны.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_ERROR1">
@@ -514,7 +549,7 @@
     <Portuguese>Ativar Depuração de Civis</Portuguese>
     <Russian>Включить отладку гражданских</Russian>
     <Spanish>Activar depuración de civiles</Spanish>
-    <Chinese>啟用平民偵錯</Chinese>
+    <Chinese>啟用平民除錯</Chinese>
     <Chinesesimp>激活平民调试</Chinesesimp>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
@@ -524,7 +559,7 @@
     <Portuguese>Desativar Depuração de Civis</Portuguese>
     <Russian>Отключить отладку гражданских</Russian>
     <Spanish>Desactivar depuración de civiles</Spanish>
-    <Chinese>停用平民偵錯</Chinese>
+    <Chinese>停用平民除錯</Chinese>
     <Chinesesimp>禁用平民调试</Chinesesimp>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
@@ -534,7 +569,7 @@
     <Portuguese>Alterna o modo de depuração do sistema de civis</Portuguese>
     <Russian>Переключает режим отладки системы гражданского населения</Russian>
     <Spanish>Alterna el modo de depuración del sistema civil</Spanish>
-    <Chinese>切換平民系統的偵錯模式</Chinese>
+    <Chinese>切換平民系統的除錯模式</Chinese>
     <Chinesesimp>切换民用系统的调试模式</Chinesesimp>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
@@ -642,7 +677,7 @@
     <English>Insurgent Factions:</English>
 
     <Chinese>叛軍派系:</Chinese>
-    <Chinesesimp>叛乱阵营:</Chinesesimp>
+    <Chinesesimp>叛军派系:</Chinesesimp>
     <Spanish>Facciones insurgentes:</Spanish>
     <French>Factions insurgées:</French>
     <Portuguese>Facções insurgentes:</Portuguese>
@@ -651,24 +686,26 @@
 <Key ID="STR_ALIVE_CIV_POP_INSURGENT_FACTION_COMMENT">
     <English>Select one or more factions treated as the hostile insurgent force. Civilians will warn players about these factions during interactions, and nearby units of these factions count as insurgents in dialogue responses. Use the manual field below for factions from mods not currently loaded. Multi-select: left-click selects one row; Ctrl+left-click toggles individual rows; Shift+left-click selects a range. Only used with Enable Interaction at Yes.</English>
 
-    <Chinese>選擇一個或多個被視為敵對叛亂勢力的派系。互動時平民會向玩家提及這些派系，附近屬於這些派系的單位在對話回應中會視為叛亂分子。對於目前未載入的模組派系，使用下方手動欄位。 多選:左鍵點擊選取單一項目;Ctrl+左鍵點擊切換個別項目;Shift+左鍵點擊選取範圍。</Chinese>
-    <Chinesesimp>选择一个或多个被视为敌对叛乱势力的阵营。互动时平民会向玩家提及这些阵营，附近属于这些阵营的单位在对话回应中会视为叛乱分子。对于当前未加载的模组阵营，使用下方手动字段。 多选:左键点击选取单一项目;Ctrl+左键点击切换个别项目;Shift+左键点击选取范围。</Chinesesimp>
-    <Spanish>Selecciona una o varias facciones tratadas como fuerza insurgente hostil. Los civiles advertirán a los jugadores sobre estas facciones durante las interacciones, y las unidades cercanas de estas facciones cuentan como insurgentes en las respuestas de diálogo. Usa el campo manual de abajo para facciones de mods no cargados actualmente. Selección múltiple: clic izquierdo selecciona una fila; Ctrl+clic izquierdo alterna filas individuales; Shift+clic izquierdo selecciona un rango.</Spanish>
-    <French>Sélectionnez une ou plusieurs factions considérées comme force insurgée hostile. Les civils avertiront les joueurs de ces factions lors des interactions, et les unités proches de ces factions comptent comme des insurgés dans les réponses de dialogue. Utilisez le champ manuel ci-dessous pour les factions de mods non chargés. Sélection multiple: clic gauche sélectionne une ligne; Ctrl+clic gauche active/désactive des lignes individuelles; Shift+clic gauche sélectionne une plage.</French>
-    <Portuguese>Selecione uma ou mais facções tratadas como força insurgente hostil. Os civis avisarão os jogadores sobre essas facções durante as interações, e as unidades próximas dessas facções contam como insurgentes nas respostas de diálogo. Use o campo manual abaixo para facções de mods não carregados. Seleção múltipla: clique esquerdo seleciona uma linha; Ctrl+clique esquerdo alterna linhas individuais; Shift+clique esquerdo seleciona um intervalo.</Portuguese>
-    <Russian>Выберите одну или несколько фракций, считаемых враждебными повстанческими силами. Гражданские будут предупреждать игроков об этих фракциях во время взаимодействий, а ближайшие подразделения этих фракций считаются повстанцами в ответах диалогов. Для фракций из незагруженных модов используйте ручное поле ниже. Множественный выбор: левый клик выбирает одну строку; Ctrl+левый клик переключает отдельные строки; Shift+левый клик выбирает диапазон.</Russian></Key>
+    <Chinese>選擇一個或多個視為敵對叛軍的派系。平民在互動時會向玩家警告這些派系，附近屬於這些派系的單位在對話回應中會算作叛軍。目前未載入的模組派系，請使用下方的手動欄位。可多選：左鍵選取單一列；Ctrl+左鍵切換個別列；Shift+左鍵選取範圍。僅在「啟用互動」設為是時使用。</Chinese>
+    <Chinesesimp>选择一个或多个被视为敌方叛军的派系。平民在互动时会向玩家警告这些派系的情况，对话回应中附近属于这些派系的单位会被算作叛军。当前未加载的模组中的派系，请使用下面的手动输入框。多选：左键单击选中一行；Ctrl+左键单击切换单独的行；Shift+左键单击选择一个范围。仅在“启用互动”设为“是”时使用。</Chinesesimp>
+    <Spanish>Selecciona una o más facciones que se tratarán como la fuerza insurgente hostil. Los civiles avisarán a los jugadores sobre estas facciones durante las interacciones, y las unidades cercanas de estas facciones cuentan como insurgentes en las respuestas de los diálogos. Usa el campo manual de abajo para facciones de mods que no estén cargados ahora. Selección múltiple: clic izquierdo selecciona una fila; Ctrl+clic izquierdo activa o desactiva filas sueltas; Mayús+clic izquierdo selecciona un rango. Solo se usa con Activar interacción en Sí.</Spanish>
+    <French>Sélectionnez une ou plusieurs factions considérées comme la force insurgée hostile. Les civils avertiront les joueurs au sujet de ces factions lors des interactions, et les unités proches de ces factions comptent comme insurgées dans les réponses de dialogue. Utilisez le champ manuel ci-dessous pour les factions de mods non chargés actuellement. Sélection multiple: un clic gauche sélectionne une ligne; Ctrl+clic gauche coche ou décoche une ligne; Maj+clic gauche sélectionne une plage. Utilisé seulement avec Activer l'interaction sur Oui.</French>
+    <Portuguese>Selecione uma ou mais facções tratadas como a força insurgente hostil. Os civis avisam os jogadores sobre essas facções durante as interações, e unidades próximas dessas facções contam como insurgentes nas respostas do diálogo. Use o campo manual abaixo para facções de mods que não estão carregados agora. Seleção múltipla: clique esquerdo seleciona uma linha; Ctrl+clique esquerdo alterna linhas individuais; Shift+clique esquerdo seleciona um intervalo. Só é usado com Ativar interação em Sim.</Portuguese>
+    <Russian>Выберите одну или несколько фракций, которые считаются враждебными повстанцами. При взаимодействии гражданские предупреждают игроков об этих фракциях, а их юниты поблизости считаются в ответах диалога повстанцами. Для фракций из модов, не загруженных сейчас, используйте поле ручного ввода ниже. Множественный выбор: щелчок левой кнопкой выбирает одну строку; Ctrl+щелчок переключает отдельные строки; Shift+щелчок выбирает диапазон. Используется, только если «Включить взаимодействие» стоит на «Да».</Russian></Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_FACTIONS_MANUAL">
     <English>Factions (manual override):</English>
     <Chinese>派系（手動覆蓋）:</Chinese>
     <Chinesesimp>派系（手动覆盖）:</Chinesesimp>
     <Spanish>Facciones (anulación manual):</Spanish>
-    <French>Factions (remplacement manuel)&#xa0;:</French>
+    <French>Factions (remplacement manuel):</French>
     <Portuguese>Facções (substituição manual):</Portuguese>
     <Russian>Фракции (ручное переопределение):</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_FACTIONS_MANUAL_COMMENT">
     <English>Optional. Type extra faction classnames for mods not currently loaded but expected at mission time. Format: comma-separated classnames with no spaces or quotes, e.g. OPF_F,rhs_faction_msv. Combined with the Factions multi-select above at runtime.</English>
-    <Chinese>可選。輸入目前未載入的模組派系類名，格式：逗號分隔，無空格，無引號。</Chinese>
+    <Chinese>可選。輸入目前未載入的模組派系類別名稱，格式：逗號分隔，無空格，無引號。</Chinese>
     <Chinesesimp>可选。输入当前未加载的模组派系类名，格式：逗号分隔，无空格，无引号。</Chinesesimp>
     <Spanish>Opcional. Escriba classnames de facciones adicionales para mods no cargados actualmente. Formato: nombres separados por comas, sin espacios ni comillas.</Spanish>
     <French>Facultatif. Saisissez les classnames de factions supplémentaires pour les mods non chargés actuellement. Format: noms séparés par des virgules, sans espaces ni guillemets.</French>
@@ -739,34 +776,61 @@
 <Key ID="STR_ALIVE_CIV_POP_CROWD_FACTION">
     <English>Crowd Faction(s):</English>
 
-    <Chinese>人群派系:</Chinese>
+    <Chinese>人群派系：</Chinese>
     <Chinesesimp>人群派系:</Chinesesimp>
-    <Spanish>Facción de multitudes:</Spanish>
-    <French>Faction des foules:</French>
-    <Portuguese>Facção da multidão:</Portuguese>
-    <Russian>Фракция толпы:</Russian></Key>
+    <Spanish>Facciones de multitudes:</Spanish>
+    <French>Faction(s) des foules:</French>
+    <Portuguese>Facção(ões) da multidão:</Portuguese>
+    <Russian>Фракции толпы:</Russian></Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_CROWD_FACTION_COMMENT">
     <English>Optional. Tick the civilian factions to use for ambient crowd spawns. Ticking factions improves performance; leave them all unticked to have the crowd activator pick a faction per building from nearby civilians. Factions from mods not currently loaded appear as "(unrecognised)", but the stored value is preserved regardless.</English>
 
-    <Chinese>選填。選擇一個單一平民派系用於環境人群生成。指定派系可提升效能；留空則由人群啟動器依附近平民為每棟建築選擇派系。目前未載入的模組派系會顯示為「(unrecognised)」——無論如何會保留儲存值。</Chinese>
-    <Chinesesimp>可选。选择一个单一平民阵营用于环境人群生成。指定阵营可提升性能；留空则由人群启动器按附近平民为每栋建筑选择阵营。当前未加载的模组阵营会显示为「(unrecognised)」——无论如何都会保留存储值。</Chinesesimp>
-    <Spanish>Opcional. Selecciona una única facción civil para las apariciones de multitudes ambientales. Especificar una facción mejora el rendimiento; déjalo sin marcar para que el activador de multitudes elija una facción por edificio a partir de los civiles cercanos. Las facciones de mods no cargados aparecen como «(unrecognised)» — el valor guardado se conserva igualmente.</Spanish>
-    <French>Facultatif. Sélectionnez une seule faction civile pour les apparitions de foules ambiantes. Spécifier une faction améliore les performances; laissez vide pour que l'activateur de foules choisisse une faction par bâtiment à partir des civils à proximité. Les factions de mods non chargés apparaissent comme «(unrecognised)» — la valeur enregistrée est préservée dans tous les cas.</French>
-    <Portuguese>Opcional. Selecione uma única facção civil para os spawns de multidões ambientais. Especificar uma facção melhora o desempenho; deixe em branco para que o ativador de multidões escolha uma facção por edifício a partir dos civis próximos. Facções de mods não carregados aparecem como «(unrecognised)» — o valor armazenado é preservado de qualquer forma.</Portuguese>
-    <Russian>Необязательно. Выберите одну гражданскую фракцию для спавна окружающих толп. Указание фракции повышает производительность; оставьте пустым, чтобы активатор толп выбирал фракцию по зданию из ближайших гражданских. Фракции из незагруженных модов отображаются как «(unrecognised)» — сохранённое значение сохраняется в любом случае.</Russian></Key>
+    <Chinese>選填。勾選用於環境人群生成的平民派系。勾選派系可提升效能；全部不勾選時，人群啟動器會依附近平民替每棟建築挑選派系。目前未載入的模組派系會顯示為「(unrecognised)」，但儲存的值仍會保留。</Chinese>
+    <Chinesesimp>可选。勾选用于环境人群生成的平民派系。勾选派系可提升性能；如果全部不勾选，人群生成器会根据附近的平民为每栋建筑挑选一个派系。当前未加载的模组中的派系会显示为“(unrecognised)”，但保存的值仍会保留。</Chinesesimp>
+    <Spanish>Opcional. Marca las facciones civiles que se usarán para generar multitudes de ambiente. Marcar facciones mejora el rendimiento; déjalas todas sin marcar para que el generador de multitudes elija una facción por edificio según los civiles cercanos. Las facciones de mods que no estén cargados ahora aparecen como "(unrecognised)", pero el valor guardado se conserva igualmente.</Spanish>
+    <French>Facultatif. Cochez les factions civiles à utiliser pour les foules d'ambiance. Cocher des factions améliore les performances; laissez tout décoché pour que l'activateur de foule choisisse une faction par bâtiment d'après les civils proches. Les factions de mods non chargés actuellement apparaissent comme "(unrecognised)", mais la valeur enregistrée est conservée dans tous les cas.</French>
+    <Portuguese>Opcional. Marque as facções civis usadas para gerar multidões ambientais. Marcar facções melhora o desempenho; deixe todas desmarcadas para que o ativador de multidões escolha uma facção por edifício a partir dos civis próximos. Facções de mods não carregados aparecem como "(unrecognised)", mas o valor salvo é preservado mesmo assim.</Portuguese>
+    <Russian>Необязательно. Отметьте гражданские фракции для появления фоновой толпы. Отмеченные фракции улучшают производительность; если не отмечать ничего, активатор толпы сам выберет фракцию для каждого здания по ближайшим гражданским. Фракции из модов, не загруженных сейчас, показаны как "(unrecognised)", но сохранённое значение в любом случае не пропадает.</Russian></Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_ON_EACH_SPAWN">
     <English>On Each Spawn</English>
+    <Chinesesimp>每次生成时</Chinesesimp>
+    <Chinese>每次生成時</Chinese>
+    <Spanish>En cada aparición</Spanish>
+    <French>À chaque apparition</French>
+    <Portuguese>A cada surgimento</Portuguese>
+    <Russian>При каждом спавне</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_ON_EACH_SPAWN_COMMENT">
     <English>SQF code run for every civilian as it spawns. _this = [unit, agentID]. Runs on the server in its own thread; use remoteExec to reach players. Example: _this params ["_unit"]; _unit addItem "FirstAidKit";</English>
+    <Chinesesimp>每个平民生成时运行的 SQF 代码。_this = [unit, agentID]。在服务器上以单独线程运行；要影响玩家请用 remoteExec。示例：_this params ["_unit"]; _unit addItem "FirstAidKit";</Chinesesimp>
+    <Chinese>每位平民生成時執行的 SQF 程式碼。_this = [unit, agentID]。在伺服器上以獨立執行緒執行；要作用到玩家請使用 remoteExec。範例：_this params ["_unit"]; _unit addItem "FirstAidKit";</Chinese>
+    <Spanish>Código SQF que se ejecuta para cada civil al aparecer. _this = [unit, agentID]. Se ejecuta en el servidor en su propio hilo; usa remoteExec para llegar a los jugadores. Ejemplo: _this params ["_unit"]; _unit addItem "FirstAidKit";</Spanish>
+    <French>Code SQF exécuté pour chaque civil à son apparition. _this = [unit, agentID]. S'exécute sur le serveur dans son propre thread; utilisez remoteExec pour atteindre les joueurs. Exemple: _this params ["_unit"]; _unit addItem "FirstAidKit";</French>
+    <Portuguese>Código SQF executado para cada civil quando ele surge. _this = [unit, agentID]. Roda no servidor em uma thread própria; use remoteExec para alcançar os jogadores. Exemplo: _this params ["_unit"]; _unit addItem "FirstAidKit";</Portuguese>
+    <Russian>SQF-код, который выполняется для каждого гражданского при его появлении. _this = [unit, agentID]. Выполняется на сервере в отдельном потоке; чтобы обратиться к игрокам, используйте remoteExec. Пример: _this params ["_unit"]; _unit addItem "FirstAidKit";</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_AMBIENT_VOLUME">
     <English>Ambient Sound Volume:</English>
+    <Chinesesimp>环境音效音量:</Chinesesimp>
+    <Chinese>環境音效音量：</Chinese>
+    <Spanish>Volumen de sonido ambiental:</Spanish>
+    <French>Volume des sons ambiants:</French>
+    <Portuguese>Volume do som ambiente:</Portuguese>
+    <Russian>Громкость окружающих звуков:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_AMBIENT_VOLUME_COMMENT">
     <English>How loud the town sounds are: markets, homes, calls to prayer and the rest. Normal plays them as before; 2x to 5x makes a busy place sound busy. Disable Ambient Sounds still turns them all off.</English>
+    <Chinesesimp>城镇声音的音量：集市、民居、礼拜召唤等等。“正常”按原来的方式播放；2x 到 5x 让热闹的地方听起来更热闹。“禁用环境音效”仍可将它们全部关闭。</Chinesesimp>
+    <Chinese>城鎮聲音的音量：市集、住家、喚拜聲等等。正常會照以往方式播放；2x 到 5x 讓熱鬧的地方聽起來更熱鬧。「停用環境音效」仍可全部關閉。</Chinese>
+    <Spanish>El volumen de los sonidos del pueblo: mercados, casas, llamadas a la oración y demás. Normal los reproduce como antes; de 2x a 5x hace que un lugar concurrido suene concurrido. Desactivar sonidos ambientales sigue apagándolos todos.</Spanish>
+    <French>Volume des bruits de la ville: marchés, habitations, appels à la prière et le reste. Normal les joue comme avant; de 2x à 5x, un lieu animé s'entend comme tel. Désactiver sons ambiants les coupe toujours tous.</French>
+    <Portuguese>O volume dos sons da cidade: mercados, casas, chamados à oração e o resto. Normal toca como antes; de 2x a 5x faz um lugar movimentado soar movimentado. Desativar sons ambientais continua desligando todos.</Portuguese>
+    <Russian>Громкость звуков поселения: рынки, дома, призывы на молитву и прочее. «Обычный» воспроизводит их как раньше; от 2x до 5x оживлённое место и звучит оживлённо. «Отключить окружающие звуки» по-прежнему выключает их все.</Russian>
 </Key>
 <Key ID="STR_ALIVE_CIV_POP_DISABLE_AMBIENT_SOUNDS">
     <English>Disable Ambient Sounds:</English>
@@ -780,7 +844,7 @@
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_DISABLE_AMBIENT_SOUNDS_COMMENT">
     <English>Turns off the per-building ambient sounds played from civilian buildings (radio, TV, prayer calls, etc.). Enable this if the built-in sound pool doesn't match your mission locale (e.g. Greek radio on a Middle Eastern map) or when you want full audio control via other mods. Does not affect crowd noise, panic shouts, or AdvCiv voice lines.</English>
-    <Chinese>關閉從平民建築播放的每棟建築環境音效（廣播、電視、禮拜呼喚等）。若內建音效池與任務在地環境不符（例如中東地圖上的希臘廣播），或您想透過其他模組完全掌控音訊時，請啟用此選項。不影響人群聲響、恐慌呼喊或 AdvCiv 語音行。</Chinese>
+    <Chinese>關閉從平民建築播放的每棟建築環境音效（廣播、電視、禮拜呼喚等）。若內建音效池與任務在地環境不符（例如中東地圖上的希臘廣播），或你想透過其他模組完全掌控音訊時，請啟用此選項。不影響人群聲響、恐慌呼喊或 AdvCiv 語音行。</Chinese>
     <Chinesesimp>关闭从平民建筑播放的每栋建筑环境音效（广播、电视、礼拜呼唤等）。若内建音效池与任务所在地环境不符（例如中东地图上的希腊广播），或您想通过其他模组完全掌控音频时，请启用此选项。不影响人群声响、恐慌呼喊或 AdvCiv 语音行。</Chinesesimp>
     <Spanish>Desactiva los sonidos ambientales por edificio reproducidos desde los edificios civiles (radio, TV, llamadas a la oración, etc.). Habilítalo si el grupo de sonidos integrado no coincide con el escenario de tu misión (p. ej. radio griega en un mapa de Oriente Medio) o cuando quieras control de audio completo mediante otros mods. No afecta al ruido de la multitud, gritos de pánico ni líneas de voz de AdvCiv.</Spanish>
     <French>Désactive les sons ambiants par bâtiment joués depuis les bâtiments civils (radio, TV, appels à la prière, etc.). Activez-le si le pool de sons intégré ne correspond pas au contexte de votre mission (p. ex. radio grecque sur une carte du Moyen-Orient) ou si vous souhaitez un contrôle audio complet via d'autres mods. N'affecte pas le bruit de la foule, les cris de panique ni les lignes vocales AdvCiv.</French>
@@ -793,7 +857,7 @@
     <Chinese>停用平民哭喊聲：</Chinese>
     <Chinesesimp>禁用平民哭喊声：</Chinesesimp>
     <Spanish>Desactivar gritos y llantos de civiles:</Spanish>
-    <French>Désactiver les cris et pleurs des civils :</French>
+    <French>Désactiver les cris et pleurs des civils:</French>
     <Portuguese>Desativar gritos e choro de civis:</Portuguese>
     <Russian>Отключить крики и плач гражданских:</Russian>
 </Key>
@@ -922,23 +986,58 @@
     <Chinese>單位平民可接收人道口糧/飲水瓶的最大數量</Chinese>
     <Chinesesimp>一个平民最多可以得到多少人道主义口粮/水瓶</Chinesesimp>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_AIDCRATE_ENABLED">
     <English>Aid Crates:</English>
+    <Chinesesimp>援助箱:</Chinesesimp>
+    <Chinese>援助箱：</Chinese>
+    <Spanish>Cajas de ayuda:</Spanish>
+    <French>Caisses d'aide:</French>
+    <Portuguese>Caixas de ajuda:</Portuguese>
+    <Russian>Ящики с помощью:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_AIDCRATE_ENABLED_COMMENT">
     <English>Lets players hand a box of food and water to the nearest town, with no C2ISTAR task needed. Any ammo or supply box holding at least 10 of the Humanitarian Items (the ALiVE Humanitarian Crate comes stocked) offers Hand over aid to the town, and so do the dialog, the ACE menu and the classic scroll menu on a civilian within 15 m of one. The town's centre must be within 200 m of the box. Tension towards the giver's side drops across the sector as a successful Negotiate does, and everyone living in that town calms down a little. The food and water are taken out; anything else stays in the box. Default: Yes.</English>
+    <Chinesesimp>让玩家把一箱食物和水交给最近的城镇，无需 C2ISTAR 任务。任何装有至少 10 件人道物资的弹药箱或补给箱（ALiVE 人道援助箱出厂即装满）都会提供“向城镇交付援助”选项；距箱子 15 米内平民身上的对话框、ACE 菜单和经典滚轮菜单同样提供。城镇中心必须在箱子 200 米以内。与谈判成功时一样，整个区域对赠送方阵营的紧张度会下降，住在该城镇的所有人也会稍微平静下来。食物和水会被取走，其他物品仍留在箱中。默认：是。</Chinesesimp>
+    <Chinese>讓玩家把一箱食物和水交給最近的城鎮，不需要 C2ISTAR 任務。任何裝有至少 10 件人道物資的彈藥箱或補給箱（ALiVE 人道援助箱本身就備有物資）都會提供「將援助物資交給城鎮」選項，在箱子 15 公尺內的平民身上，對話框、ACE 選單和經典滾輪選單也同樣提供。城鎮中心必須在箱子 200 公尺內。整個區域對捐贈方陣營的緊張情勢會像成功談判一樣下降，住在該城鎮的每個人也會稍微冷靜下來。食物和水會被取走，其他物品留在箱內。預設：是。</Chinese>
+    <Spanish>Permite a los jugadores entregar una caja con comida y agua al pueblo más cercano, sin necesidad de ninguna tarea de C2ISTAR. Cualquier caja de munición o de suministros que contenga al menos 10 Artículos humanitarios (la Caja humanitaria de ALiVE ya viene surtida) ofrece Entregar ayuda al pueblo, y también lo hacen el diálogo, el menú de ACE y el menú de rueda clásico de un civil que esté a menos de 15 m de una. El centro del pueblo debe estar a menos de 200 m de la caja. La tensión hacia el bando de quien entrega baja en todo el sector como con una Negociación con éxito, y todos los que viven en ese pueblo se calman un poco. La comida y el agua se retiran de la caja; todo lo demás se queda dentro. Por defecto: Sí.</Spanish>
+    <French>Permet aux joueurs de remettre une caisse de nourriture et d'eau au village le plus proche, sans tâche C2ISTAR. Toute caisse de munitions ou de ravitaillement contenant au moins 10 des Articles humanitaires (la Caisse humanitaire ALiVE est déjà garnie) propose Remettre de l'aide au village, tout comme le dialogue, le menu ACE et le menu classique à la molette sur un civil situé à moins de 15 m d'une caisse. Le centre du village doit être à moins de 200 m de la caisse. La tension envers le camp du donateur baisse dans tout le secteur, comme après une négociation réussie, et tous les habitants de ce village se calment un peu. La nourriture et l'eau sont retirées; tout le reste demeure dans la caisse. Par défaut: Oui.</French>
+    <Portuguese>Permite que os jogadores entreguem uma caixa de comida e água à cidade mais próxima, sem precisar de tarefa do C2ISTAR. Qualquer caixa de munição ou suprimentos com pelo menos 10 dos Itens humanitários (a Caixa humanitária ALiVE já vem abastecida) oferece Entregar ajuda à cidade, assim como o diálogo, o menu do ACE e o menu clássico da roda do mouse em um civil a até 15 m de uma delas. O centro da cidade precisa estar a até 200 m da caixa. A tensão contra o lado de quem entrega cai em todo o setor, como em uma negociação bem-sucedida, e todos os moradores daquela cidade se acalmam um pouco. A comida e a água são retiradas; o resto fica na caixa. Padrão: Sim.</Portuguese>
+    <Russian>Позволяет игрокам передать ящик с едой и водой ближайшему поселению без всякой задачи C2ISTAR. Любой ящик с боеприпасами или припасами, где есть не менее 10 предметов из списка «Гуманитарная помощь» (гуманитарный ящик ALiVE уже наполнен), предлагает действие «Передать помощь поселению». То же предлагают диалог, меню ACE и классическое меню прокрутки у гражданского в пределах 15 м от ящика. Центр поселения должен быть не дальше 200 м от ящика. Напряжённость по отношению к стороне дарителя падает по всему сектору, как после успешных переговоров, и все жители этого поселения немного успокаиваются. Еду и воду забирают, всё остальное остаётся в ящике. По умолчанию: да.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_AIDCRATE_COOLDOWN_LABEL">
     <English>Aid Crate Cooldown (s):</English>
+    <Chinesesimp>援助箱冷却 (秒):</Chinesesimp>
+    <Chinese>援助箱冷卻（秒）：</Chinese>
+    <Spanish>Espera entre cajas (s):</Spanish>
+    <French>Délai des caisses d'aide (s):</French>
+    <Portuguese>Recarga da caixa de ajuda (s):</Portuguese>
+    <Russian>Перерыв между ящиками помощи (с):</Russian>
 </Key>
 <Key ID="STR_ALIVE_CIV_POP_AIDCRATE_COOLDOWN_COMMENT">
     <English>How long a town waits after taking an aid crate before it takes another, in seconds. Default: 1800 (30 minutes).</English>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_AIDCRATE_MAXEFFECT">
     <English>Aid Crate Max Effect (points):</English>
+    <Chinesesimp>援助箱最大效果 (点数):</Chinesesimp>
+    <Chinese>援助箱最大效果（點）：</Chinese>
+    <Spanish>Efecto máximo de la caja (puntos):</Spanish>
+    <French>Effet max caisse d'aide (points):</French>
+    <Portuguese>Efeito máx. da caixa (pontos):</Portuguese>
+    <Russian>Макс. эффект ящика помощи (очки):</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_AIDCRATE_MAXEFFECT_COMMENT">
     <English>The most one aid crate can lower the town's hostility towards the giver's side, in points; the other sides' goes up by the same, as with Negotiate. A crate is worth 5 points plus 1 for every 5 food and water items in it, up to this figure: 10 items give 7, 25 give 10, and a full ALiVE Humanitarian Crate reaches the cap. Each civilian living in the town also calms by a fifth of it. Default: 35, the same as a successful Negotiate with a town elder.</English>
+    <Chinesesimp>一个援助箱最多能让城镇对赠送方阵营的敌意降低多少点；其他阵营的敌意会增加同样的点数，和谈判一样。一个箱子价值 5 点，箱内每 5 件食物和水再加 1 点，最高不超过此数值：10 件得 7 点，25 件得 10 点，装满的 ALiVE 人道援助箱可达上限。住在该城镇的每个平民还会按此值的五分之一平静下来。默认：35，与和城镇长老谈判成功相同。</Chinesesimp>
+    <Chinese>單一援助箱最多能讓城鎮對捐贈方陣營的敵意降低多少點；其他陣營的敵意會增加相同點數，與談判相同。一箱的價值是 5 點，箱內每 5 件食物和水再加 1 點，最高到此數值：10 件給 7 點，25 件給 10 點，滿載的 ALiVE 人道援助箱會達到上限。住在該城鎮的每位平民也會按其五分之一冷靜下來。預設：35，與和鎮中耆老成功談判相同。</Chinese>
+    <Spanish>Lo máximo que una caja de ayuda puede reducir la hostilidad del pueblo hacia el bando de quien entrega, en puntos; la de los demás bandos sube lo mismo, como con Negociar. Una caja vale 5 puntos más 1 por cada 5 artículos de comida y agua que contenga, hasta esta cifra: 10 artículos dan 7, 25 dan 10 y una Caja humanitaria de ALiVE llena alcanza el máximo. Además, cada civil que vive en el pueblo se calma en una quinta parte de ese valor. Por defecto: 35, lo mismo que una Negociación con éxito con un anciano del pueblo.</Spanish>
+    <French>La baisse maximale, en points, de l'hostilité du village envers le camp du donateur qu'une caisse d'aide peut apporter; celle des autres camps augmente d'autant, comme avec une négociation. Une caisse vaut 5 points plus 1 par tranche de 5 articles de nourriture et d'eau qu'elle contient, jusqu'à ce maximum: 10 articles donnent 7, 25 donnent 10, et une Caisse humanitaire ALiVE pleine atteint le plafond. Chaque civil habitant le village se calme aussi d'un cinquième de cette valeur. Par défaut: 35, comme une négociation réussie avec un ancien du village.</French>
+    <Portuguese>O máximo que uma caixa de ajuda pode reduzir a hostilidade da cidade contra o lado de quem entrega, em pontos; a dos outros lados sobe na mesma medida, como em Negociar. Uma caixa vale 5 pontos mais 1 a cada 5 itens de comida e água dentro dela, até este valor: 10 itens dão 7, 25 dão 10, e uma Caixa humanitária ALiVE cheia atinge o limite. Cada civil que mora na cidade também se acalma em um quinto disso. Padrão: 35, o mesmo que uma negociação bem-sucedida com um ancião da cidade.</Portuguese>
+    <Russian>Наибольшее число пунктов, на которое один ящик помощи может снизить враждебность поселения к стороне дарителя; враждебность к другим сторонам растёт на столько же, как при переговорах. Ящик даёт 5 пунктов плюс 1 за каждые 5 предметов еды и воды в нём, но не больше этого числа: 10 предметов дают 7, 25 дают 10, а полный гуманитарный ящик ALiVE достигает предела. Каждый житель поселения также успокаивается на пятую часть этой величины. По умолчанию: 35, столько же, сколько дают успешные переговоры со старейшиной поселения.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_HUMANITARIAN_ITEMS">
@@ -965,7 +1064,7 @@
     <English>Custom Water Classes:</English>
 
     <Chinese>自訂飲水類別:</Chinese>
-    <Chinesesimp>自定义饮水类别:</Chinesesimp>
+    <Chinesesimp>自定义饮水类名:</Chinesesimp>
     <Spanish>Clases de agua personalizadas:</Spanish>
     <French>Classes d'eau personnalisées:</French>
     <Portuguese>Classes de água personalizadas:</Portuguese>
@@ -974,18 +1073,18 @@
 <Key ID="STR_ALIVE_CIV_POP_WATER_ITEMS_COMMENT">
     <English>Select water items civilians may receive as humanitarian aid. The list shows items from loaded mods (ACE3, MGM Foods, KSS, S.O.G. Prairie Fire, vanilla), and these are added to ALiVE's built-in defaults. Use the manual field below to include items from mods not currently loaded but expected at mission time. Multi-select: left-click selects one row; Ctrl+left-click toggles individual rows; Shift+left-click selects a range.</English>
 
-    <Chinese>選擇平民可作為人道援助接收的飲水物品。清單顯示已載入模組（ACE3、MGM Foods、KSS、S.O.G. Prairie Fire、原版）提供的物品 — 這些項目會加到 ALiVE 內建預設之上。對於目前未載入但預期於任務時存在的模組物品，使用下方手動欄位。 多選:左鍵點擊選取單一項目;Ctrl+左鍵點擊切換個別項目;Shift+左鍵點擊選取範圍。</Chinese>
-    <Chinesesimp>选择平民可作为人道援助接收的饮水物品。列表显示已加载模组（ACE3、MGM Foods、KSS、S.O.G. Prairie Fire、原版）提供的物品 — 这些项目会加到 ALiVE 内置默认之上。对于当前未加载但预期于任务时存在的模组物品，使用下方手动字段。 多选:左键点击选取单一项目;Ctrl+左键点击切换个别项目;Shift+左键点击选取范围。</Chinesesimp>
-    <Spanish>Selecciona los objetos de agua que los civiles pueden recibir como ayuda humanitaria. La lista muestra objetos de los mods cargados (ACE3, MGM Foods, KSS, S.O.G. Prairie Fire, vanilla) — se añaden a los predeterminados integrados de ALiVE. Usa el campo manual de abajo para incluir objetos de mods no cargados actualmente pero esperados al momento de la misión. Selección múltiple: clic izquierdo selecciona una fila; Ctrl+clic izquierdo alterna filas individuales; Shift+clic izquierdo selecciona un rango.</Spanish>
-    <French>Sélectionnez les objets d'eau que les civils peuvent recevoir comme aide humanitaire. La liste affiche les objets des mods chargés (ACE3, MGM Foods, KSS, S.O.G. Prairie Fire, vanilla) — ils s'ajoutent aux valeurs par défaut intégrées d'ALiVE. Utilisez le champ manuel ci-dessous pour inclure des objets de mods non chargés actuellement mais attendus au moment de la mission. Sélection multiple: clic gauche sélectionne une ligne; Ctrl+clic gauche active/désactive des lignes individuelles; Shift+clic gauche sélectionne une plage.</French>
-    <Portuguese>Selecione os itens de água que os civis podem receber como ajuda humanitária. A lista mostra itens dos mods carregados (ACE3, MGM Foods, KSS, S.O.G. Prairie Fire, vanilla) — estes são adicionados aos padrões integrados do ALiVE. Use o campo manual abaixo para incluir itens de mods não carregados atualmente, mas esperados no momento da missão. Seleção múltipla: clique esquerdo seleciona uma linha; Ctrl+clique esquerdo alterna linhas individuais; Shift+clique esquerdo seleciona um intervalo.</Portuguese>
-    <Russian>Выберите предметы воды, которые гражданские могут получить в качестве гуманитарной помощи. В списке показаны предметы из загруженных модов (ACE3, MGM Foods, KSS, S.O.G. Prairie Fire, vanilla) — они добавляются к встроенным по умолчанию ALiVE. Используйте ручное поле ниже, чтобы включить предметы из модов, не загруженных в настоящее время, но ожидаемых во время миссии. Множественный выбор: левый клик выбирает одну строку; Ctrl+левый клик переключает отдельные строки; Shift+левый клик выбирает диапазон.</Russian></Key>
+    <Chinese>選擇平民可以作為人道援助接收的飲水物品。清單顯示已載入模組（ACE3、MGM Foods、KSS、S.O.G. Prairie Fire、原版）的物品，這些會加入 ALiVE 的內建預設。目前未載入、但任務時預期會有的模組物品，請使用下方的手動欄位。可多選：左鍵選取單一列；Ctrl+左鍵切換個別列；Shift+左鍵選取範圍。</Chinese>
+    <Chinesesimp>选择平民可作为人道援助接收的饮水物品。列表显示已加载模组（ACE3、MGM Foods、KSS、S.O.G. Prairie Fire、原版）中的物品，这些会添加到 ALiVE 的内置默认项中。当前未加载但任务中会用到的模组物品，请使用下面的手动输入框添加。多选：左键单击选中一行；Ctrl+左键单击切换单独的行；Shift+左键单击选择一个范围。</Chinesesimp>
+    <Spanish>Selecciona los artículos de agua que los civiles pueden recibir como ayuda humanitaria. La lista muestra los artículos de los mods cargados (ACE3, MGM Foods, KSS, S.O.G. Prairie Fire, vanilla), y se añaden a los que ALiVE trae por defecto. Usa el campo manual de abajo para incluir artículos de mods que no estén cargados ahora pero que se esperen en la misión. Selección múltiple: clic izquierdo selecciona una fila; Ctrl+clic izquierdo activa o desactiva filas sueltas; Mayús+clic izquierdo selecciona un rango.</Spanish>
+    <French>Sélectionnez les articles d'eau que les civils peuvent recevoir comme aide humanitaire. La liste montre les objets des mods chargés (ACE3, MGM Foods, KSS, S.O.G. Prairie Fire, vanilla), et ils s'ajoutent à ceux intégrés à ALiVE. Utilisez le champ manuel ci-dessous pour ajouter des objets de mods non chargés actuellement mais prévus pendant la mission. Sélection multiple: un clic gauche sélectionne une ligne; Ctrl+clic gauche coche ou décoche une ligne; Maj+clic gauche sélectionne une plage.</French>
+    <Portuguese>Selecione os itens de água que os civis podem receber como ajuda humanitária. A lista mostra itens de mods carregados (ACE3, MGM Foods, KSS, S.O.G. Prairie Fire, vanilla), e eles são somados aos padrões do ALiVE. Use o campo manual abaixo para incluir itens de mods que não estão carregados agora, mas esperados na hora da missão. Seleção múltipla: clique esquerdo seleciona uma linha; Ctrl+clique esquerdo alterna linhas individuais; Shift+clique esquerdo seleciona um intervalo.</Portuguese>
+    <Russian>Выберите предметы воды, которые гражданские могут получать как гуманитарную помощь. В списке показаны предметы из загруженных модов (ACE3, MGM Foods, KSS, S.O.G. Prairie Fire, ваниль), и они добавляются к встроенному набору ALiVE. Чтобы включить предметы из модов, которые сейчас не загружены, но будут в миссии, используйте поле ручного ввода ниже. Множественный выбор: щелчок левой кнопкой выбирает одну строку; Ctrl+щелчок переключает отдельные строки; Shift+щелчок выбирает диапазон.</Russian></Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_HUMRAT_ITEMS">
     <English>Custom Ration Classes:</English>
 
     <Chinese>自訂口糧類別:</Chinese>
-    <Chinesesimp>自定义口粮类别:</Chinesesimp>
+    <Chinesesimp>自定义口粮类名:</Chinesesimp>
     <Spanish>Clases de raciones personalizadas:</Spanish>
     <French>Classes de rations personnalisées:</French>
     <Portuguese>Classes de ração personalizadas:</Portuguese>
@@ -994,18 +1093,18 @@
 <Key ID="STR_ALIVE_CIV_POP_HUMRAT_ITEMS_COMMENT">
     <English>Select ration items civilians may receive as humanitarian aid. The list shows items from loaded mods (ACE3, MGM Foods, KSS, S.O.G. Prairie Fire, vanilla), and these are added to ALiVE's built-in defaults. Use the manual field below to include items from mods not currently loaded but expected at mission time. Multi-select: left-click selects one row; Ctrl+left-click toggles individual rows; Shift+left-click selects a range.</English>
 
-    <Chinese>選擇平民可作為人道援助接收的口糧物品。清單顯示已載入模組（ACE3、MGM Foods、KSS、S.O.G. Prairie Fire、原版）提供的物品 — 這些項目會加到 ALiVE 內建預設之上。對於目前未載入但預期於任務時存在的模組物品，使用下方手動欄位。 多選:左鍵點擊選取單一項目;Ctrl+左鍵點擊切換個別項目;Shift+左鍵點擊選取範圍。</Chinese>
-    <Chinesesimp>选择平民可作为人道援助接收的口粮物品。列表显示已加载模组（ACE3、MGM Foods、KSS、S.O.G. Prairie Fire、原版）提供的物品 — 这些项目会加到 ALiVE 内置默认之上。对于当前未加载但预期于任务时存在的模组物品，使用下方手动字段。 多选:左键点击选取单一项目;Ctrl+左键点击切换个别项目;Shift+左键点击选取范围。</Chinesesimp>
-    <Spanish>Selecciona los objetos de ración que los civiles pueden recibir como ayuda humanitaria. La lista muestra objetos de los mods cargados (ACE3, MGM Foods, KSS, S.O.G. Prairie Fire, vanilla) — se añaden a los predeterminados integrados de ALiVE. Usa el campo manual de abajo para incluir objetos de mods no cargados actualmente pero esperados al momento de la misión. Selección múltiple: clic izquierdo selecciona una fila; Ctrl+clic izquierdo alterna filas individuales; Shift+clic izquierdo selecciona un rango.</Spanish>
-    <French>Sélectionnez les objets de ration que les civils peuvent recevoir comme aide humanitaire. La liste affiche les objets des mods chargés (ACE3, MGM Foods, KSS, S.O.G. Prairie Fire, vanilla) — ils s'ajoutent aux valeurs par défaut intégrées d'ALiVE. Utilisez le champ manuel ci-dessous pour inclure des objets de mods non chargés actuellement mais attendus au moment de la mission. Sélection multiple: clic gauche sélectionne une ligne; Ctrl+clic gauche active/désactive des lignes individuelles; Shift+clic gauche sélectionne une plage.</French>
-    <Portuguese>Selecione os itens de ração que os civis podem receber como ajuda humanitária. A lista mostra itens dos mods carregados (ACE3, MGM Foods, KSS, S.O.G. Prairie Fire, vanilla) — estes são adicionados aos padrões integrados do ALiVE. Use o campo manual abaixo para incluir itens de mods não carregados atualmente, mas esperados no momento da missão. Seleção múltipla: clique esquerdo seleciona uma linha; Ctrl+clique esquerdo alterna linhas individuais; Shift+clique esquerdo seleciona um intervalo.</Portuguese>
-    <Russian>Выберите предметы пайков, которые гражданские могут получить в качестве гуманитарной помощи. В списке показаны предметы из загруженных модов (ACE3, MGM Foods, KSS, S.O.G. Prairie Fire, vanilla) — они добавляются к встроенным по умолчанию ALiVE. Используйте ручное поле ниже, чтобы включить предметы из модов, не загруженных в настоящее время, но ожидаемых во время миссии. Множественный выбор: левый клик выбирает одну строку; Ctrl+левый клик переключает отдельные строки; Shift+левый клик выбирает диапазон.</Russian></Key>
+    <Chinese>選擇平民可以作為人道援助接收的口糧物品。清單顯示已載入模組（ACE3、MGM Foods、KSS、S.O.G. Prairie Fire、原版）的物品，這些會加入 ALiVE 的內建預設。目前未載入、但任務時預期會有的模組物品，請使用下方的手動欄位。可多選：左鍵選取單一列；Ctrl+左鍵切換個別列；Shift+左鍵選取範圍。</Chinese>
+    <Chinesesimp>选择平民可作为人道援助接收的口粮物品。列表显示已加载模组（ACE3、MGM Foods、KSS、S.O.G. Prairie Fire、原版）中的物品，这些会添加到 ALiVE 的内置默认项中。当前未加载但任务中会用到的模组物品，请使用下面的手动输入框添加。多选：左键单击选中一行；Ctrl+左键单击切换单独的行；Shift+左键单击选择一个范围。</Chinesesimp>
+    <Spanish>Selecciona las raciones que los civiles pueden recibir como ayuda humanitaria. La lista muestra los artículos de los mods cargados (ACE3, MGM Foods, KSS, S.O.G. Prairie Fire, vanilla), y se añaden a los que ALiVE trae por defecto. Usa el campo manual de abajo para incluir artículos de mods que no estén cargados ahora pero que se esperen en la misión. Selección múltiple: clic izquierdo selecciona una fila; Ctrl+clic izquierdo activa o desactiva filas sueltas; Mayús+clic izquierdo selecciona un rango.</Spanish>
+    <French>Sélectionnez les rations que les civils peuvent recevoir comme aide humanitaire. La liste montre les objets des mods chargés (ACE3, MGM Foods, KSS, S.O.G. Prairie Fire, vanilla), et ils s'ajoutent à ceux intégrés à ALiVE. Utilisez le champ manuel ci-dessous pour ajouter des objets de mods non chargés actuellement mais prévus pendant la mission. Sélection multiple: un clic gauche sélectionne une ligne; Ctrl+clic gauche coche ou décoche une ligne; Maj+clic gauche sélectionne une plage.</French>
+    <Portuguese>Selecione os itens de ração que os civis podem receber como ajuda humanitária. A lista mostra itens de mods carregados (ACE3, MGM Foods, KSS, S.O.G. Prairie Fire, vanilla), e eles são somados aos padrões do ALiVE. Use o campo manual abaixo para incluir itens de mods que não estão carregados agora, mas esperados na hora da missão. Seleção múltipla: clique esquerdo seleciona uma linha; Ctrl+clique esquerdo alterna linhas individuais; Shift+clique esquerdo seleciona um intervalo.</Portuguese>
+    <Russian>Выберите пайки, которые гражданские могут получать как гуманитарную помощь. В списке показаны предметы из загруженных модов (ACE3, MGM Foods, KSS, S.O.G. Prairie Fire, ваниль), и они добавляются к встроенному набору ALiVE. Чтобы включить предметы из модов, которые сейчас не загружены, но будут в миссии, используйте поле ручного ввода ниже. Множественный выбор: щелчок левой кнопкой выбирает одну строку; Ctrl+щелчок переключает отдельные строки; Shift+щелчок выбирает диапазон.</Russian></Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_ITEMS_MANUAL">
     <English>Classes (manual override):</English>
 
     <Chinese>類別（手動覆蓋）:</Chinese>
-    <Chinesesimp>类别（手动覆盖）:</Chinesesimp>
+    <Chinesesimp>类名（手动覆盖）:</Chinesesimp>
     <Spanish>Clases (anulación manual):</Spanish>
     <French>Classes (remplacement manuel):</French>
     <Portuguese>Classes (substituição manual):</Portuguese>
@@ -1014,7 +1113,7 @@
 <Key ID="STR_ALIVE_CIV_POP_ITEMS_MANUAL_COMMENT">
     <English>Optional. Type extra item classnames for mods not currently loaded but expected at mission time. Format: comma-separated classnames with no spaces or quotes, e.g. mod_item_01,mod_item_02. Combined with the selection above at runtime.</English>
 
-    <Chinese>可選。輸入目前未載入但預期於任務時存在的模組物品類名。格式：逗號分隔的類名，無空格無引號 — 例如 mod_item_01,mod_item_02。執行時與上方選擇合併。</Chinese>
+    <Chinese>可選。輸入目前未載入但預期於任務時存在的模組物品類別名稱。格式：逗號分隔的類別名稱，無空格無引號 — 例如 mod_item_01,mod_item_02。執行時與上方選擇合併。</Chinese>
     <Chinesesimp>可选。输入当前未加载但预期于任务时存在的模组物品类名。格式：逗号分隔的类名，无空格无引号 — 例如 mod_item_01,mod_item_02。运行时与上方选择合并。</Chinesesimp>
     <Spanish>Opcional. Escribe classnames de objeto adicionales para mods no cargados actualmente pero esperados al momento de la misión. Formato: classnames separados por comas, sin espacios ni comillas — p. ej. mod_item_01,mod_item_02. Combinado con la selección de arriba en tiempo de ejecución.</Spanish>
     <French>Facultatif. Saisissez les classnames d'objets supplémentaires pour les mods non chargés actuellement mais attendus au moment de la mission. Format: classnames séparés par des virgules, sans espaces ni guillemets — p. ex. mod_item_01,mod_item_02. Combinés avec la sélection ci-dessus au moment de l'exécution.</French>
@@ -1048,7 +1147,7 @@
     <French>ancien du village</French>
     <Portuguese>ancião</Portuguese>
     <Russian>старейшина</Russian>
-    <Spanish>jeque</Spanish>
+    <Spanish>anciano del pueblo</Spanish>
     <Chinese>鎮中耆老</Chinese>
     <Chinesesimp>镇中耆老</Chinesesimp>
 </Key>
@@ -1059,7 +1158,7 @@
     <Portuguese>prefeito</Portuguese>
     <Russian>мэр</Russian>
     <Spanish>alcalde</Spanish>
-    <Chinese>鎮長</Chinese>
+    <Chinese>市長</Chinese>
     <Chinesesimp>镇长</Chinesesimp>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
@@ -1109,9 +1208,9 @@
     <Russian>Стоять</Russian>
     <Spanish>Detener</Spanish>
     <Chinese>停下</Chinese>
-    <Chinesesimp>扣留</Chinesesimp>
+    <Chinesesimp>停下</Chinesesimp>
 
-    <French>Arrêter</French></Key>
+    <French>Halte</French></Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_INTERACT_ACTIONS_DETAIN">
     <English>Detain</English>
@@ -1186,7 +1285,7 @@
 <Key ID="STR_ALIVE_CIV_INTERACT_REFUSES_TOOLTIP">
     <English>Civilian refuses cooperation</English>
     <French>Le civil refuse la cooperation</French>
-    <Portuguese>O civil recusa cooperacao</Portuguese>
+    <Portuguese>O civil recusa cooperação</Portuguese>
     <Russian>Гражданский отказывается от сотрудничества</Russian>
     <Spanish>El civil rechaza la cooperacion</Spanish>
     <Chinese>平民拒絕合作</Chinese>
@@ -1196,11 +1295,11 @@
 <Key ID="STR_ALIVE_CIV_INTERACT_DETAIN_NEED_CUFFS">
     <English>You need a Cable Tie to detain a civilian.</English>
     <French>Vous avez besoin d'un collier de serrage pour detenir un civil.</French>
-    <Portuguese>Precisa de uma abracadeira para deter um civil.</Portuguese>
+    <Portuguese>Você precisa de uma abraçadeira para deter um civil.</Portuguese>
     <Russian>Чтобы задержать гражданского, нужна стяжка.</Russian>
     <Spanish>Necesitas una brida para detener a un civil.</Spanish>
     <Chinese>需要束線帶才能拘留平民。</Chinese>
-    <Chinesesimp>需要扎线带才能拘留平民。</Chinesesimp>
+    <Chinesesimp>需要扎线带才能扣留平民。</Chinesesimp>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_INTERACT_QUESTIONS_HOME">
@@ -1242,20 +1341,55 @@
     <Chinese>最近有看到叛軍活動嗎?</Chinese>
     <Chinesesimp>你最近看到叛乱活动了吗？</Chinesesimp>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_INTERACT_QUESTIONS_SOLDIERS">
     <English>Have you seen any soldiers nearby?</English>
+    <Chinesesimp>你在附近见过士兵吗？</Chinesesimp>
+    <Chinese>你有看到附近有士兵嗎？</Chinese>
+    <Spanish>¿Has visto soldados por aquí?</Spanish>
+    <French>Avez-vous vu des soldats dans le coin?</French>
+    <Portuguese>Viu algum soldado por perto?</Portuguese>
+    <Russian>Вы видели поблизости солдат?</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_INTERACT_SOLDIERS_PRESENCE_1">
     <English>Some soldiers are near %1.</English>
+    <Chinesesimp>一些士兵在%1附近。</Chinesesimp>
+    <Chinese>有些士兵在 %1 附近。</Chinese>
+    <Spanish>Hay soldados cerca de %1.</Spanish>
+    <French>Il y a des soldats près de %1.</French>
+    <Portuguese>Tem uns soldados perto de %1.</Portuguese>
+    <Russian>Возле %1 есть солдаты.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_INTERACT_SOLDIERS_PRESENCE_2">
     <English>Don't tell them it was me (Soldiers marked on map).</English>
+    <Chinesesimp>别告诉他们是我说的（地图上标出了士兵）。</Chinesesimp>
+    <Chinese>別告訴他們是我說的（士兵會標記在地圖上）。</Chinese>
+    <Spanish>No les digas que he sido yo (soldados marcados en el mapa).</Spanish>
+    <French>Ne leur dites pas que c'est moi (soldats marqués sur la carte).</French>
+    <Portuguese>Não conte a eles que fui eu (soldados marcados no mapa).</Portuguese>
+    <Russian>Не говорите им, что это я (солдаты отмечены на карте).</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_INTERACT_SOLDIERS_PRESENCE_3">
     <English>Yes, let me show you where I saw them (Soldiers marked on map).</English>
+    <Chinesesimp>好的，我给你指一下我在哪里见过他们（地图上标出了士兵）。</Chinesesimp>
+    <Chinese>好，讓我指給你看我在哪裡看到他們（士兵會標記在地圖上）。</Chinese>
+    <Spanish>Sí, te enseño dónde los vi (soldados marcados en el mapa).</Spanish>
+    <French>Oui, laissez-moi vous montrer où je les ai vus (soldats marqués sur la carte).</French>
+    <Portuguese>Sim, deixe-me mostrar onde os vi (soldados marcados no mapa).</Portuguese>
+    <Russian>Да, давайте покажу, где я их видел (солдаты отмечены на карте).</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_INTERACT_SOLDIERS_PRESENCE_4">
     <English>Yes, but you must keep this secret (Soldiers marked on map).</English>
+    <Chinesesimp>好的，但你必须保密（地图上标出了士兵）。</Chinesesimp>
+    <Chinese>好，但你一定要保密（士兵會標記在地圖上）。</Chinese>
+    <Spanish>Sí, pero guarda el secreto (soldados marcados en el mapa).</Spanish>
+    <French>Oui, mais vous devez garder le secret (soldats marqués sur la carte).</French>
+    <Portuguese>Sim, mas você precisa guardar segredo (soldados marcados no mapa).</Portuguese>
+    <Russian>Да, но это должно остаться в тайне (солдаты отмечены на карте).</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_INTERACT_QUESTIONS_HIDEOUTS">
@@ -1303,7 +1437,7 @@
     <French>De quoi avez-vous besoin?</French>
     <Portuguese>Do que precisa?</Portuguese>
     <Russian>Что вам нужно?</Russian>
-    <Spanish>Que necesita?</Spanish>
+    <Spanish>¿Qué necesitas?</Spanish>
     <Chinese>你需要什麼?</Chinese>
     <Chinesesimp>你需要什么?</Chinesesimp>
 </Key>
@@ -1311,74 +1445,207 @@
 <Key ID="STR_ALIVE_CIV_INTERACT_QUESTIONS_PRESSURE">
     <English>Has anyone been pressuring you?</English>
     <French>Quelqu'un vous a-t-il fait pression?</French>
-    <Portuguese>Alguem anda a pressiona-lo?</Portuguese>
+    <Portuguese>Alguém anda pressionando você?</Portuguese>
     <Russian>Вас кто-нибудь принуждал?</Russian>
-    <Spanish>Alguien lo ha estado presionando?</Spanish>
+    <Spanish>¿Alguien te ha estado presionando?</Spanish>
     <Chinese>有人在向你施壓嗎?</Chinese>
     <Chinesesimp>有人在向你施压吗?</Chinesesimp>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_INTERACT_QUESTIONS_FINDROLE">
     <English>Where can I find the %1?</English>
+    <Chinesesimp>我在哪里能找到%1？</Chinesesimp>
+    <Chinese>哪裡可以找到%1？</Chinese>
+    <Spanish>¿Dónde puedo encontrar a %1?</Spanish>
+    <French>Où puis-je trouver le %1?</French>
+    <Portuguese>Onde posso encontrar o %1?</Portuguese>
+    <Russian>Где мне найти: %1?</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_INTERACT_FINDROLE_NOTHOSTILE_1">
     <English>%1, our %2, lives in the house I've marked for you.</English>
+    <Chinesesimp>%1是我们的%2，住在我给你标出的房子里。</Chinesesimp>
+    <Chinese>%1 是我們的%2，住在我幫你標記的房子裡。</Chinese>
+    <Spanish>%1, nuestro %2, vive en la casa que te he marcado.</Spanish>
+    <French>%1, notre %2, habite la maison que j'ai marquée pour vous.</French>
+    <Portuguese>%1, nosso %2, mora na casa que marquei para você.</Portuguese>
+    <Russian>%1, наш %2, живёт в доме, который я вам отметил.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_INTERACT_FINDROLE_NOTHOSTILE_2">
     <English>%1, our %2, can help you. I've marked the house on your map.</English>
+    <Chinesesimp>%1是我们的%2，能帮到你。我在你的地图上标出了那栋房子。</Chinesesimp>
+    <Chinese>%1 是我們的%2，可以幫你。我已經在你的地圖上標記了那間房子。</Chinese>
+    <Spanish>%1, nuestro %2, puede ayudarte. He marcado la casa en tu mapa.</Spanish>
+    <French>%1, notre %2, peut vous aider. J'ai marqué la maison sur votre carte.</French>
+    <Portuguese>%1, nosso %2, pode ajudar você. Marquei a casa no seu mapa.</Portuguese>
+    <Russian>%1, наш %2, может вам помочь. Дом отмечен на вашей карте.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_INTERACT_FINDROLE_NOTHOSTILE_3">
     <English>%1 is our %2. I'll show you the house on your map.</English>
+    <Chinesesimp>%1就是我们的%2。我在地图上给你指出那栋房子。</Chinesesimp>
+    <Chinese>%1 是我們的%2。我在你的地圖上指給你看那間房子。</Chinese>
+    <Spanish>%1 es nuestro %2. Te enseñaré la casa en tu mapa.</Spanish>
+    <French>%1 est notre %2. Je vous montre la maison sur votre carte.</French>
+    <Portuguese>%1 é nosso %2. Vou mostrar a casa no seu mapa.</Portuguese>
+    <Russian>%1 у нас %2. Я покажу вам дом на карте.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_INTERACT_FINDROLE_HOSTILE_1">
     <English>I won't send you to our %1.</English>
+    <Chinesesimp>我不会让你去找我们的%1。</Chinesesimp>
+    <Chinese>我不會帶你去找我們的%1。</Chinese>
+    <Spanish>No voy a enviarte a ver a nuestro %1.</Spanish>
+    <French>Je ne vous enverrai pas chez notre %1.</French>
+    <Portuguese>Não vou mandar você até o nosso %1.</Portuguese>
+    <Russian>Где наш %1, я вам не скажу.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_INTERACT_FINDROLE_HOSTILE_2">
     <English>Find our %1 yourself.</English>
+    <Chinesesimp>我们的%1，你自己去找。</Chinesesimp>
+    <Chinese>我們的%1你自己找。</Chinese>
+    <Spanish>Busca tú a nuestro %1.</Spanish>
+    <French>Trouvez notre %1 vous-même.</French>
+    <Portuguese>Encontre o nosso %1 você mesmo.</Portuguese>
+    <Russian>Наш %1? Ищите сами.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_INTERACT_FINDROLE_HOSTILE_3">
     <English>Leave our %1 out of this.</English>
+    <Chinesesimp>别把我们的%1扯进来。</Chinesesimp>
+    <Chinese>別把我們的%1扯進來。</Chinese>
+    <Spanish>No metas a nuestro %1 en esto.</Spanish>
+    <French>Laissez notre %1 en dehors de ça.</French>
+    <Portuguese>Deixe o nosso %1 fora disso.</Portuguese>
+    <Russian>Наш %1 тут ни при чём, не впутывайте.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_INTERACT_FINDROLE_NONE_1">
     <English>There's no %1 here.</English>
+    <Chinesesimp>这里没有%1。</Chinesesimp>
+    <Chinese>這裡沒有%1。</Chinese>
+    <Spanish>Aquí no hay ningún %1.</Spanish>
+    <French>Il n'y a pas de %1 ici.</French>
+    <Portuguese>Não há nenhum %1 aqui.</Portuguese>
+    <Russian>Здесь нет: %1.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_INTERACT_FINDROLE_NONE_2">
     <English>We don't have a %1 in this town.</English>
+    <Chinesesimp>我们这个城镇没有%1。</Chinesesimp>
+    <Chinese>我們鎮上沒有%1。</Chinese>
+    <Spanish>En este pueblo no tenemos %1.</Spanish>
+    <French>Nous n'avons pas de %1 dans ce village.</French>
+    <Portuguese>Não temos um %1 nesta cidade.</Portuguese>
+    <Russian>В этом поселении нет такого человека, как %1.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_INTERACT_FINDROLE_NONE_3">
     <English>No %1 lives around here.</English>
+    <Chinesesimp>这一带没住着什么%1。</Chinesesimp>
+    <Chinese>這附近沒有%1住。</Chinese>
+    <Spanish>Por aquí no vive ningún %1.</Spanish>
+    <French>Aucun %1 n'habite dans le coin.</French>
+    <Portuguese>Nenhum %1 mora por aqui.</Portuguese>
+    <Russian>%1 здесь не живёт.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_AIDCRATE_ACTION">
     <English>Hand over aid to the town</English>
+    <Chinesesimp>向城镇交付援助</Chinesesimp>
+    <Chinese>將援助物資交給城鎮</Chinese>
+    <Spanish>Entregar ayuda al pueblo</Spanish>
+    <French>Remettre de l'aide au village</French>
+    <Portuguese>Entregar ajuda à cidade</Portuguese>
+    <Russian>Передать помощь поселению</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_AIDCRATE_BUTTON">
     <English>Hand Over Aid</English>
+    <Chinesesimp>交付援助</Chinesesimp>
+    <Chinese>交付援助物資</Chinese>
+    <Spanish>Entregar ayuda</Spanish>
+    <French>Remettre l'aide</French>
+    <Portuguese>Entregar ajuda</Portuguese>
+    <Russian>Передать помощь</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_AIDCRATE_TITLE">
     <English>HUMANITARIAN AID</English>
+    <Chinesesimp>人道援助</Chinesesimp>
+    <Chinese>人道援助</Chinese>
+    <Spanish>AYUDA HUMANITARIA</Spanish>
+    <French>AIDE HUMANITAIRE</French>
+    <Portuguese>AJUDA HUMANITÁRIA</Portuguese>
+    <Russian>ГУМАНИТАРНАЯ ПОМОЩЬ</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_AIDCRATE_DELIVERED">
     <English>The people of %1 accept the aid. Tension towards your forces eases.</English>
+    <Chinesesimp>%1的居民接受了援助。他们对你方部队的紧张情绪缓和了。</Chinesesimp>
+    <Chinese>%1 的居民收下了援助物資。對你方部隊的緊張情勢緩和了。</Chinese>
+    <Spanish>La gente de %1 acepta la ayuda. La tensión hacia tus fuerzas disminuye.</Spanish>
+    <French>Les habitants de %1 acceptent l'aide. La tension envers vos forces s'apaise.</French>
+    <Portuguese>O povo de %1 aceita a ajuda. A tensão contra as suas forças diminui.</Portuguese>
+    <Russian>Жители поселения %1 принимают помощь. Напряжённость по отношению к вашим силам спадает.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_AIDCRATE_COOLDOWN">
     <English>This town has had aid recently.</English>
+    <Chinesesimp>这个城镇最近已经得到过援助。</Chinesesimp>
+    <Chinese>這個城鎮最近才收過援助。</Chinese>
+    <Spanish>Este pueblo ya ha recibido ayuda hace poco.</Spanish>
+    <French>Ce village a reçu de l'aide récemment.</French>
+    <Portuguese>Esta cidade recebeu ajuda há pouco.</Portuguese>
+    <Russian>Это поселение недавно получало помощь.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_AIDCRATE_NOTOWN">
     <English>There is no town close enough to hand this to.</English>
+    <Chinesesimp>附近没有可以交付的城镇。</Chinesesimp>
+    <Chinese>附近沒有可以交付的城鎮。</Chinese>
+    <Spanish>No hay ningún pueblo lo bastante cerca para entregar esto.</Spanish>
+    <French>Il n'y a aucun village assez proche pour lui remettre ceci.</French>
+    <Portuguese>Não há cidade perto o bastante para entregar isto.</Portuguese>
+    <Russian>Поблизости нет поселения, которому это можно передать.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_AIDCRATE_TOOFEW">
     <English>There isn't enough food or water in here to make a difference.</English>
+    <Chinesesimp>这里面的食物和水不够，起不了什么作用。</Chinesesimp>
+    <Chinese>這裡面的食物或水不夠，起不了什麼作用。</Chinese>
+    <Spanish>Aquí dentro no hay comida ni agua suficientes para que sirva de algo.</Spanish>
+    <French>Il n'y a pas assez de nourriture ni d'eau là-dedans pour changer quoi que ce soit.</French>
+    <Portuguese>Não há comida ou água suficiente aqui para fazer diferença.</Portuguese>
+    <Russian>Здесь слишком мало еды и воды, чтобы это что-то изменило.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_AIDCRATE_GONE">
     <English>That aid has already been handed over, or you're too far from it.</English>
+    <Chinesesimp>这批援助已经交付过了，或者你离它太远。</Chinesesimp>
+    <Chinese>那份援助已經交出去了，或者你離它太遠。</Chinese>
+    <Spanish>Esa ayuda ya se ha entregado, o estás demasiado lejos de ella.</Spanish>
+    <French>Cette aide a déjà été remise, ou vous en êtes trop loin.</French>
+    <Portuguese>Essa ajuda já foi entregue, ou você está longe demais dela.</Portuguese>
+    <Russian>Эту помощь уже передали, или вы слишком далеко от неё.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_AIDCRATE_NOCRATE_TOOLTIP">
     <English>Bring a box holding at least 10 food or water items within 15 m of this civilian.</English>
+    <Chinesesimp>把装有至少 10 件食物或水的箱子带到距这位平民 15 米以内。</Chinesesimp>
+    <Chinese>請把裝有至少 10 件食物或水的箱子搬到這位平民 15 公尺內。</Chinese>
+    <Spanish>Lleva una caja con al menos 10 artículos de comida o agua a menos de 15 m de este civil.</Spanish>
+    <French>Apportez une caisse contenant au moins 10 articles de nourriture ou d'eau à moins de 15 m de ce civil.</French>
+    <Portuguese>Traga uma caixa com pelo menos 10 itens de comida ou água a até 15 m deste civil.</Portuguese>
+    <Russian>Принесите ящик хотя бы с 10 предметами еды или воды на расстояние 15 м от этого гражданского.</Russian>
 </Key>
 <!-- ==== Town tasks (ALiVE_fnc_civTask) ==== -->
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_TASK_ENABLED">
     <English>Town Tasks:</English>
-    <French>Tâches de village :</French>
+    <French>Tâches de village:</French>
     <Portuguese>Tarefas da cidade:</Portuguese>
     <Russian>Задания поселения:</Russian>
     <Spanish>Tareas del pueblo:</Spanish>
@@ -1398,7 +1665,7 @@
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_TASK_CHANCE">
     <English>Town Task Chance (%):</English>
-    <French>Chance de tâche (%) :</French>
+    <French>Chance de tâche (%):</French>
     <Portuguese>Chance de tarefa (%):</Portuguese>
     <Russian>Шанс задания (%):</Russian>
     <Spanish>Probabilidad de tarea (%):</Spanish>
@@ -1408,7 +1675,7 @@
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_TASK_CHANCE_COMMENT">
     <English>How likely a civilian is to have a task when asked, from 0 to 100. Asking the same person again gives the same answer until the cooldown has passed. Default: 50.</English>
-    <French>La probabilité qu'un civil ait une tâche quand on lui demande, de 0 à 100. Redemander à la même personne donne la même réponse jusqu'à la fin du délai. Par défaut : 50.</French>
+    <French>La probabilité qu'un civil ait une tâche quand on lui demande, de 0 à 100. Redemander à la même personne donne la même réponse jusqu'à la fin du délai. Par défaut: 50.</French>
     <Portuguese>A chance de um civil ter uma tarefa quando perguntado, de 0 a 100. Perguntar de novo à mesma pessoa dá a mesma resposta até o fim da espera. Padrão: 50.</Portuguese>
     <Russian>Вероятность того, что у жителя есть задание, от 0 до 100. Повторный вопрос тому же человеку даёт тот же ответ, пока не пройдёт перерыв. По умолчанию: 50.</Russian>
     <Spanish>La probabilidad de que un civil tenga una tarea cuando se le pregunta, de 0 a 100. Volver a preguntar a la misma persona da la misma respuesta hasta que pase la espera. Por defecto: 50.</Spanish>
@@ -1418,7 +1685,7 @@
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_TASK_COOLDOWN">
     <English>Town Task Cooldown (s):</English>
-    <French>Délai entre tâches (s) :</French>
+    <French>Délai entre tâches (s):</French>
     <Portuguese>Espera entre tarefas (s):</Portuguese>
     <Russian>Перерыв между заданиями (с):</Russian>
     <Spanish>Espera entre tareas (s):</Spanish>
@@ -1428,7 +1695,7 @@
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_TASK_COOLDOWN_COMMENT">
     <English>How long a town waits after a task is done before it asks for another, in seconds. Default: 1800 (30 minutes).</English>
-    <French>Combien de temps un village attend après une tâche accomplie avant d'en demander une autre, en secondes. Par défaut : 1800 (30 minutes).</French>
+    <French>Combien de temps un village attend après une tâche accomplie avant d'en demander une autre, en secondes. Par défaut: 1800 (30 minutes).</French>
     <Portuguese>Quanto tempo uma cidade espera depois de uma tarefa feita antes de pedir outra, em segundos. Padrão: 1800 (30 minutos).</Portuguese>
     <Russian>Сколько поселение ждёт после выполненного задания, прежде чем попросить новое, в секундах. По умолчанию: 1800 (30 минут).</Russian>
     <Spanish>Cuánto espera un pueblo después de una tarea hecha antes de pedir otra, en segundos. Por defecto: 1800 (30 minutos).</Spanish>
@@ -1438,7 +1705,7 @@
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_TASK_AUDIENCE">
     <English>Who Hears Town Tasks:</English>
-    <French>Qui entend les tâches :</French>
+    <French>Qui entend les tâches:</French>
     <Portuguese>Quem ouve as tarefas:</Portuguese>
     <Russian>Кто слышит задания:</Russian>
     <Spanish>Quién oye las tareas:</Spanish>
@@ -1448,7 +1715,7 @@
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_TASK_AUDIENCE_COMMENT">
     <English>Which players hear a town task on the radio and get it on the map's Briefing page. Whole side: everyone on the side, as before. Asking player's group: only the group of the player who asked. Players near the town: the side's players within the range below. Default: Whole side.</English>
-    <French>Quels joueurs entendent une tâche de village à la radio et la trouvent dans la page Briefing de la carte. Tout le camp : tout le monde dans le camp, comme avant. Groupe du demandeur : seulement le groupe du joueur qui a demandé. Joueurs près du village : les joueurs du camp à la distance ci-dessous. Par défaut : Tout le camp.</French>
+    <French>Quels joueurs entendent une tâche de village à la radio et la trouvent dans la page Briefing de la carte. Tout le camp: tout le monde dans le camp, comme avant. Groupe du demandeur: seulement le groupe du joueur qui a demandé. Joueurs près du village: les joueurs du camp à la distance ci-dessous. Par défaut: Tout le camp.</French>
     <Portuguese>Quais jogadores ouvem uma tarefa da cidade no rádio e a recebem na página Briefing do mapa. Lado inteiro: todos do lado, como antes. Grupo de quem pediu: só o grupo do jogador que pediu. Jogadores perto da cidade: os jogadores do lado dentro da distância abaixo. Padrão: Lado inteiro.</Portuguese>
     <Russian>Какие игроки слышат задание поселения по радио и видят его на странице Briefing карты. Вся сторона: все игроки стороны, как раньше. Группа спросившего: только группа игрока, который спросил. Игроки рядом с поселением: игроки стороны в пределах расстояния ниже. По умолчанию: Вся сторона.</Russian>
     <Spanish>Qué jugadores oyen una tarea del pueblo por radio y la reciben en la página Briefing del mapa. Todo el bando: todos los del bando, como antes. Grupo de quien preguntó: solo el grupo del jugador que preguntó. Jugadores cerca del pueblo: los jugadores del bando dentro de la distancia de abajo. Por defecto: Todo el bando.</Spanish>
@@ -1488,7 +1755,7 @@
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_TASK_AUDIENCE_RANGE">
     <English>Town Task Range (m):</English>
-    <French>Distance des tâches (m) :</French>
+    <French>Distance des tâches (m):</French>
     <Portuguese>Distância das tarefas (m):</Portuguese>
     <Russian>Дальность заданий (м):</Russian>
     <Spanish>Distancia de las tareas (m):</Spanish>
@@ -1498,7 +1765,7 @@
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_TASK_AUDIENCE_RANGE_COMMENT">
     <English>How close to the town a player must be to hear its tasks, in metres. Default: 1000.</English>
-    <French>À quelle distance du village un joueur doit être pour entendre ses tâches, en mètres. Par défaut : 1000.</French>
+    <French>À quelle distance du village un joueur doit être pour entendre ses tâches, en mètres. Par défaut: 1000.</French>
     <Portuguese>A que distância da cidade um jogador precisa estar para ouvir as tarefas dela, em metros. Padrão: 1000.</Portuguese>
     <Russian>Насколько близко к поселению должен быть игрок, чтобы слышать его задания, в метрах. По умолчанию: 1000.</Russian>
     <Spanish>A qué distancia del pueblo debe estar un jugador para oír sus tareas, en metros. Por defecto: 1000.</Spanish>
@@ -1508,7 +1775,7 @@
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_TASK_DIARY_TITLE">
     <English>Town task: %1</English>
-    <French>Tâche de village : %1</French>
+    <French>Tâche de village: %1</French>
     <Portuguese>Tarefa da cidade: %1</Portuguese>
     <Russian>Задание поселения: %1</Russian>
     <Spanish>Tarea del pueblo: %1</Spanish>
@@ -1568,7 +1835,7 @@
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_TASK_RADIO_OFFER">
     <English>%1 (grid %2) is asking for %3: %4 in one box, handed to %5.</English>
-    <French>%1 (carré %2) demande des %3 : %4 dans une seule caisse, à remettre à %5.</French>
+    <French>%1 (carré %2) demande des %3: %4 dans une seule caisse, à remettre à %5.</French>
     <Portuguese>%1 (grade %2) está pedindo %3: %4 em uma caixa, entregues a %5.</Portuguese>
     <Russian>%1 (квадрат %2) просит: %3, %4 шт. в одном ящике, передать: %5.</Russian>
     <Spanish>%1 (cuadrícula %2) pide %3: %4 en una sola caja, entregados a %5.</Spanish>
@@ -1581,7 +1848,7 @@
     <French>%1 a reçu ce qu'il demandait. Le village vous remercie.</French>
     <Portuguese>%1 recebeu o que pediu. A cidade agradece.</Portuguese>
     <Russian>%1 получило то, что просило. Поселение благодарит вас.</Russian>
-    <Spanish>%1 tiene lo que pidió. El pueblo os da las gracias.</Spanish>
+    <Spanish>%1 tiene lo que pidió. El pueblo les da las gracias.</Spanish>
     <Chinese>%1 已收到所需物資。城鎮向你們致謝。</Chinese>
     <Chinesesimp>%1 已收到所需物资。城镇向你们致谢。</Chinesesimp>
 </Key>
@@ -1661,7 +1928,7 @@
     <French>Vous en avez assez fait pour nous ces derniers temps. Revenez une autre fois.</French>
     <Portuguese>Vocês já fizeram bastante por nós ultimamente. Voltem outra hora.</Portuguese>
     <Russian>Вы и так много для нас сделали. Приходите в другой раз.</Russian>
-    <Spanish>Ya habéis hecho bastante por nosotros últimamente. Volved en otro momento.</Spanish>
+    <Spanish>Ya han hecho bastante por nosotros últimamente. Vuelvan en otro momento.</Spanish>
     <Chinese>你們最近已為我們做了很多。改天再來吧。</Chinese>
     <Chinesesimp>你们最近已为我们做了很多。改天再来吧。</Chinesesimp>
 </Key>
@@ -1671,7 +1938,7 @@
     <French>Nous ne vous avons rien demandé.</French>
     <Portuguese>Não pedimos nada a vocês.</Portuguese>
     <Russian>Мы у вас ничего не просили.</Russian>
-    <Spanish>No os hemos pedido nada.</Spanish>
+    <Spanish>No les hemos pedido nada.</Spanish>
     <Chinese>我們沒有向你們要求什麼。</Chinese>
     <Chinesesimp>我们没有向你们要求什么。</Chinesesimp>
 </Key>
@@ -1681,7 +1948,7 @@
     <French>Voyez notre ancien du village pour ça.</French>
     <Portuguese>Fale com o nosso ancião sobre isso.</Portuguese>
     <Russian>Поговорите об этом с нашим старейшиной.</Russian>
-    <Spanish>Hablad con nuestro anciano de eso.</Spanish>
+    <Spanish>Hablen con nuestro anciano de eso.</Spanish>
     <Chinese>這件事請找我們的鎮長。</Chinese>
     <Chinesesimp>这件事请找我们的镇长。</Chinesesimp>
 </Key>
@@ -1691,7 +1958,7 @@
     <French>Voyez notre maire pour ça.</French>
     <Portuguese>Fale com o nosso prefeito sobre isso.</Portuguese>
     <Russian>Поговорите об этом с нашим главой.</Russian>
-    <Spanish>Hablad con nuestro alcalde de eso.</Spanish>
+    <Spanish>Hablen con nuestro alcalde de eso.</Spanish>
     <Chinese>這件事請找我們的市長。</Chinese>
     <Chinesesimp>这件事请找我们的市长。</Chinesesimp>
 </Key>
@@ -1731,7 +1998,7 @@
     <French>Nous n'avons rien pour soigner les malades. Apportez %1 trousses de premiers soins dans une seule caisse.</French>
     <Portuguese>Não temos nada para tratar os doentes. Tragam %1 kits de primeiros socorros em uma caixa.</Portuguese>
     <Russian>Нам нечем лечить больных. Привезите %1 аптечек первой помощи в одном ящике.</Russian>
-    <Spanish>No tenemos nada para curar a los enfermos. Traed %1 botiquines de primeros auxilios en una sola caja.</Spanish>
+    <Spanish>No tenemos nada para curar a los enfermos. Traigan %1 botiquines de primeros auxilios en una sola caja.</Spanish>
     <Chinese>我們沒有東西可以治療病人。請用一個箱子送來 %1 個急救包。</Chinese>
     <Chinesesimp>我们没有东西可以治疗病人。请用一个箱子送来 %1 个急救包。</Chinesesimp>
 </Key>
@@ -1751,7 +2018,7 @@
     <French>Notre dispensaire n'a pas de vrai matériel. Apportez %1 trousse médicale dans une caisse.</French>
     <Portuguese>Nossa clínica não tem um kit de verdade. Tragam %1 kit médico em uma caixa.</Portuguese>
     <Russian>В нашей больнице нет нормального набора. Привезите %1 медицинский набор в ящике.</Russian>
-    <Spanish>Nuestra clínica no tiene material de verdad. Traed %1 kit médico en una caja.</Spanish>
+    <Spanish>Nuestra clínica no tiene material de verdad. Traigan %1 kit médico en una caja.</Spanish>
     <Chinese>我們的診所沒有像樣的醫療用品。請用箱子送來 %1 個醫療包。</Chinese>
     <Chinesesimp>我们的诊所没有像样的医疗用品。请用箱子送来 %1 个医疗包。</Chinesesimp>
 </Key>
@@ -1771,7 +2038,7 @@
     <French>Nous ne pouvons pas réparer nos pompes ni nos groupes électrogènes. Apportez %1 boîtes à outils dans une seule caisse.</French>
     <Portuguese>Não conseguimos consertar nossas bombas e geradores. Tragam %1 caixas de ferramentas em uma caixa.</Portuguese>
     <Russian>Мы не можем починить насосы и генераторы. Привезите %1 ящика с инструментами в одном ящике.</Russian>
-    <Spanish>No podemos arreglar nuestras bombas ni generadores. Traed %1 cajas de herramientas en una sola caja.</Spanish>
+    <Spanish>No podemos arreglar nuestras bombas ni generadores. Traigan %1 cajas de herramientas en una sola caja.</Spanish>
     <Chinese>我們無法修理水泵和發電機。請用一個箱子送來 %1 個工具箱。</Chinese>
     <Chinesesimp>我们无法修理水泵和发电机。请用一个箱子送来 %1 个工具箱。</Chinesesimp>
 </Key>
@@ -1781,7 +2048,7 @@
     <French>Notre puits est en mauvais état. Apportez %1 boîtes à outils dans une seule caisse et nous le réparerons.</French>
     <Portuguese>O nosso poço está em mau estado. Tragam %1 caixas de ferramentas em uma caixa e nós o consertaremos.</Portuguese>
     <Russian>Наш колодец совсем плох. Привезите %1 ящика с инструментами в одном ящике, и мы его починим.</Russian>
-    <Spanish>Nuestro pozo está en mal estado. Traed %1 cajas de herramientas en una sola caja y lo arreglaremos.</Spanish>
+    <Spanish>Nuestro pozo está en mal estado. Traigan %1 cajas de herramientas en una sola caja y lo arreglaremos.</Spanish>
     <Chinese>我們的水井壞得厲害。用一個箱子帶來 %1 個工具箱，我們就能把它修好。</Chinese>
     <Chinesesimp>我们的水井坏得厉害。用一个箱子带来 %1 个工具箱，我们就能把它修好。</Chinesesimp>
 </Key>
@@ -1791,14 +2058,14 @@
     <French>Le village n'a pas d'eau potable. Apportez %1 boîtes à outils dans une seule caisse et nous creuserons un puits.</French>
     <Portuguese>A aldeia não tem água limpa. Tragam %1 caixas de ferramentas em uma caixa e nós cavaremos um poço.</Portuguese>
     <Russian>В деревне нет чистой воды. Привезите %1 ящика с инструментами в одном ящике, и мы выкопаем колодец.</Russian>
-    <Spanish>El pueblo no tiene agua limpia. Traed %1 cajas de herramientas en una sola caja y cavaremos un pozo.</Spanish>
+    <Spanish>El pueblo no tiene agua limpia. Traigan %1 cajas de herramientas en una sola caja y cavaremos un pozo.</Spanish>
     <Chinese>村裡沒有乾淨的水。用一個箱子帶來 %1 個工具箱，我們就挖一口井。</Chinese>
     <Chinesesimp>村里没有干净的水。用一个箱子带来 %1 个工具箱，我们就挖一口井。</Chinesesimp>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_TASK_RADIO_OFFER_REPAIR">
     <English>%1 (grid %2) needs its well mended: %4 %3 in one box, handed to %5.</English>
-    <French>%1 (carré %2) doit réparer son puits : %4 %3 dans une seule caisse, à remettre à %5.</French>
+    <French>%1 (carré %2) doit réparer son puits: %4 %3 dans une seule caisse, à remettre à %5.</French>
     <Portuguese>%1 (quadrícula %2) precisa de consertar o poço: %4 %3 numa só caixa, entregues a %5.</Portuguese>
     <Russian>%1 (квадрат %2) нужно починить колодец: %4 %3 в одном ящике, передать: %5.</Russian>
     <Spanish>%1 (cuadrícula %2) necesita arreglar su pozo: %4 %3 en una sola caja, entregadas a %5.</Spanish>
@@ -1808,7 +2075,7 @@
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_TASK_RADIO_OFFER_BUILD">
     <English>%1 (grid %2) has no clean water and wants to dig a well: %4 %3 in one box, handed to %5.</English>
-    <French>%1 (carré %2) n'a pas d'eau potable et veut creuser un puits : %4 %3 dans une seule caisse, à remettre à %5.</French>
+    <French>%1 (carré %2) n'a pas d'eau potable et veut creuser un puits: %4 %3 dans une seule caisse, à remettre à %5.</French>
     <Portuguese>%1 (quadrícula %2) não tem água limpa e quer cavar um poço: %4 %3 numa só caixa, entregues a %5.</Portuguese>
     <Russian>В %1 (квадрат %2) нет чистой воды, там хотят выкопать колодец: %4 %3 в одном ящике, передать: %5.</Russian>
     <Spanish>%1 (cuadrícula %2) no tiene agua limpia y quiere cavar un pozo: %4 %3 en una sola caja, entregadas a %5.</Spanish>
@@ -1872,7 +2139,7 @@
 <Key ID="STR_ALIVE_CIV_INTERACT_NEEDS_BOTH_1">
     <English>Anything you can spare. We've got nothing - no food, no clean water.</English>
     <French>Tout ce que vous pouvez nous donner. Nous n'avons rien - ni nourriture, ni eau propre.</French>
-    <Portuguese>Qualquer coisa que possa dispensar. Nao temos nada - nem comida, nem agua limpa.</Portuguese>
+    <Portuguese>Qualquer coisa que vocês possam dar. Não temos nada: nem comida, nem água limpa.</Portuguese>
     <Russian>Всё, что можете уделить. У нас ничего нет - ни еды, ни чистой воды.</Russian>
     <Spanish>Cualquier cosa que pueda darnos. No tenemos nada: ni comida, ni agua limpia.</Spanish>
     <Chinese>任何能給的我們都需要。我們什麼都沒有 - 沒有食物,沒有乾淨的水。</Chinese>
@@ -1882,7 +2149,7 @@
 <Key ID="STR_ALIVE_CIV_INTERACT_NEEDS_BOTH_2">
     <English>Food and water, please. The children are suffering.</English>
     <French>De la nourriture et de l'eau, s'il vous plait. Les enfants souffrent.</French>
-    <Portuguese>Comida e agua, por favor. As criancas estao a sofrer.</Portuguese>
+    <Portuguese>Comida e água, por favor. As crianças estão sofrendo.</Portuguese>
     <Russian>Еду и воду, пожалуйста. Дети страдают.</Russian>
     <Spanish>Comida y agua, por favor. Los ninos estan sufriendo.</Spanish>
     <Chinese>食物和水,拜託。孩子們在受苦。</Chinese>
@@ -1892,7 +2159,7 @@
 <Key ID="STR_ALIVE_CIV_INTERACT_NEEDS_BOTH_3">
     <English>We're hungry and thirsty. Anything would help.</English>
     <French>Nous avons faim et soif. N'importe quoi nous aiderait.</French>
-    <Portuguese>Temos fome e sede. Qualquer coisa ajudara.</Portuguese>
+    <Portuguese>Estamos com fome e com sede. Qualquer coisa ajudaria.</Portuguese>
     <Russian>Мы голодны и испытываем жажду. Любая помощь пригодится.</Russian>
     <Spanish>Tenemos hambre y sed. Cualquier cosa nos ayudaria.</Spanish>
     <Chinese>我們又餓又渴。任何東西都有幫助。</Chinese>
@@ -1902,7 +2169,7 @@
 <Key ID="STR_ALIVE_CIV_INTERACT_NEEDS_FOOD_1">
     <English>We could really use some food. Haven't had a proper meal in days.</English>
     <French>Nous aurions vraiment besoin de nourriture. Pas un vrai repas depuis des jours.</French>
-    <Portuguese>Estamos mesmo a precisar de comida. Ha dias que nao fazemos uma refeicao decente.</Portuguese>
+    <Portuguese>Estamos precisando mesmo de comida. Faz dias que não temos uma refeição decente.</Portuguese>
     <Russian>Нам очень нужна еда. Уже несколько дней не было нормальной еды.</Russian>
     <Spanish>Nos vendria muy bien algo de comida. Hace dias que no comemos algo decente.</Spanish>
     <Chinese>我們真的很需要食物。已經好幾天沒有像樣的一餐了。</Chinese>
@@ -1912,7 +2179,7 @@
 <Key ID="STR_ALIVE_CIV_INTERACT_NEEDS_FOOD_2">
     <English>Food, if you have any. We're getting by on water but the cupboards are bare.</English>
     <French>De la nourriture, si vous en avez. Nous nous debrouillons avec l'eau, mais les placards sont vides.</French>
-    <Portuguese>Comida, se tiver. Vamos aguentando com agua, mas os armarios estao vazios.</Portuguese>
+    <Portuguese>Comida, se você tiver. Vamos aguentando com água, mas os armários estão vazios.</Portuguese>
     <Russian>Еду, если есть. Воду мы кое-как находим, но шкафы пусты.</Russian>
     <Spanish>Comida, si tiene. Vamos tirando con el agua, pero los armarios estan vacios.</Spanish>
     <Chinese>食物,如果你有的話。水還勉強夠,但櫥櫃裡什麼都沒了。</Chinese>
@@ -1922,7 +2189,7 @@
 <Key ID="STR_ALIVE_CIV_INTERACT_NEEDS_FOOD_3">
     <English>A ration would mean a lot. We're hungry but at least the well still runs.</English>
     <French>Une ration nous aiderait beaucoup. Nous avons faim, mais au moins le puits coule encore.</French>
-    <Portuguese>Uma racao faria muita diferenca. Temos fome, mas pelo menos o poco ainda da agua.</Portuguese>
+    <Portuguese>Uma ração faria muita diferença. Estamos com fome, mas pelo menos o poço ainda dá água.</Portuguese>
     <Russian>Паёк очень бы пригодился. Голодаем, но хоть колодец ещё работает.</Russian>
     <Spanish>Una racion significaria mucho. Tenemos hambre, pero al menos el pozo sigue dando agua.</Spanish>
     <Chinese>一份口糧就幫了大忙。我們很餓,但至少井水還能用。</Chinese>
@@ -1932,7 +2199,7 @@
 <Key ID="STR_ALIVE_CIV_INTERACT_NEEDS_WATER_1">
     <English>Water, please. The supply has been bad for weeks.</English>
     <French>De l'eau, s'il vous plait. L'approvisionnement est mauvais depuis des semaines.</French>
-    <Portuguese>Agua, por favor. O abastecimento esta mau ha semanas.</Portuguese>
+    <Portuguese>Água, por favor. O abastecimento está ruim há semanas.</Portuguese>
     <Russian>Воды, пожалуйста. Уже несколько недель с водой плохо.</Russian>
     <Spanish>Agua, por favor. El suministro lleva semanas mal.</Spanish>
     <Chinese>水,拜託。供水已經不好好幾週了。</Chinese>
@@ -1942,7 +2209,7 @@
 <Key ID="STR_ALIVE_CIV_INTERACT_NEEDS_WATER_2">
     <English>Clean water, if you can spare any. Food we can manage.</English>
     <French>De l'eau propre, si vous en avez a donner. La nourriture, on s'en sort.</French>
-    <Portuguese>Agua limpa, se puder dispensar. Comida, conseguimos arranjar.</Portuguese>
+    <Portuguese>Água limpa, se você puder dar. Com a comida a gente se vira.</Portuguese>
     <Russian>Чистую воду, если есть. С едой мы справляемся.</Russian>
     <Spanish>Agua limpia, si puede dejarnos. Comida nos arreglamos.</Spanish>
     <Chinese>乾淨的水,如果你能省出一些。食物我們還能應付。</Chinese>
@@ -1952,7 +2219,7 @@
 <Key ID="STR_ALIVE_CIV_INTERACT_NEEDS_WATER_3">
     <English>We're thirsty - the wells are running dry.</English>
     <French>Nous avons soif - les puits s'assechent.</French>
-    <Portuguese>Estamos com sede - os pocos estao a secar.</Portuguese>
+    <Portuguese>Estamos com sede. Os poços estão secando.</Portuguese>
     <Russian>Хочется пить - колодцы пересыхают.</Russian>
     <Spanish>Tenemos sed: los pozos se estan secando.</Spanish>
     <Chinese>我們很渴 - 井水快乾了。</Chinese>
@@ -1982,7 +2249,7 @@
 <Key ID="STR_ALIVE_CIV_INTERACT_NEEDS_NOTHING_3">
     <English>We have enough for now. Bless you for offering.</English>
     <French>Nous avons assez pour l'instant. Soyez beni pour votre proposition.</French>
-    <Portuguese>Temos o suficiente por agora. Que Deus o abencoe por oferecer.</Portuguese>
+    <Portuguese>Temos o suficiente por agora. Que Deus o abençoe por oferecer.</Portuguese>
     <Russian>Пока у нас всего достаточно. Спасибо вам за предложение.</Russian>
     <Spanish>Tenemos suficiente por ahora. Que Dios te bendiga por ofrecerlo.</Spanish>
     <Chinese>我們目前夠用了。願神保佑你的好意。</Chinese>
@@ -1993,7 +2260,7 @@
 <Key ID="STR_ALIVE_CIV_INTERACT_PRESSURE_NONE_1">
     <English>No, no one has come around. Things have been quiet.</English>
     <French>Non, personne n'est venu. Tout est calme.</French>
-    <Portuguese>Nao, ninguem apareceu. Tem estado tudo calmo.</Portuguese>
+    <Portuguese>Não, ninguém apareceu. Tem estado tudo calmo.</Portuguese>
     <Russian>Нет, никто не приходил. Всё спокойно.</Russian>
     <Spanish>No, no ha venido nadie. Todo ha estado tranquilo.</Spanish>
     <Chinese>沒有,沒人來過。一直很平靜。</Chinese>
@@ -2003,7 +2270,7 @@
 <Key ID="STR_ALIVE_CIV_INTERACT_PRESSURE_NONE_2">
     <English>Not lately. The neighbours would say the same.</English>
     <French>Pas recemment. Les voisins diraient la meme chose.</French>
-    <Portuguese>Ultimamente nao. Os vizinhos diriam o mesmo.</Portuguese>
+    <Portuguese>Ultimamente não. Os vizinhos diriam o mesmo.</Portuguese>
     <Russian>В последнее время нет. Соседи скажут то же самое.</Russian>
     <Spanish>Ultimamente no. Los vecinos dirian lo mismo.</Spanish>
     <Chinese>最近沒有。鄰居們也會這麼說。</Chinese>
@@ -2013,7 +2280,7 @@
 <Key ID="STR_ALIVE_CIV_INTERACT_PRESSURE_NONE_3">
     <English>No - we keep our heads down and they leave us alone.</English>
     <French>Non - nous restons discrets et ils nous laissent tranquilles.</French>
-    <Portuguese>Nao - mantemo-nos discretos e eles deixam-nos em paz.</Portuguese>
+    <Portuguese>Não. Ficamos na nossa, e eles nos deixam em paz.</Portuguese>
     <Russian>Нет - мы держимся тихо, и нас не трогают.</Russian>
     <Spanish>No: mantenemos un perfil bajo y nos dejan en paz.</Spanish>
     <Chinese>沒有 - 我們低調行事,他們也不來找麻煩。</Chinese>
@@ -2023,7 +2290,7 @@
 <Key ID="STR_ALIVE_CIV_INTERACT_PRESSURE_YES_1">
     <English>Yes. Men came through, asking questions. We told them nothing.</English>
     <French>Oui. Des hommes sont venus, ils ont pose des questions. Nous ne leur avons rien dit.</French>
-    <Portuguese>Sim. Vieram ca uns homens, a fazer perguntas. Nao lhes dissemos nada.</Portuguese>
+    <Portuguese>Sim. Uns homens vieram aqui fazendo perguntas. Não dissemos nada a eles.</Portuguese>
     <Russian>Да. Приходили какие-то люди, задавали вопросы. Мы им ничего не сказали.</Russian>
     <Spanish>Si. Vinieron unos hombres haciendo preguntas. No les dijimos nada.</Spanish>
     <Chinese>有。有些人來問問題。我們什麼都沒告訴他們。</Chinese>
@@ -2033,7 +2300,7 @@
 <Key ID="STR_ALIVE_CIV_INTERACT_PRESSURE_YES_2">
     <English>They were here. Said we'd regret it if we spoke to soldiers like you.</English>
     <French>Ils sont passes. Ils ont dit qu'on le regretterait si on parlait a des soldats comme vous.</French>
-    <Portuguese>Estiveram aqui. Disseram que iamos arrepender-nos se falassemos com soldados como voces.</Portuguese>
+    <Portuguese>Estiveram aqui. Disseram que íamos nos arrepender se falássemos com soldados como vocês.</Portuguese>
     <Russian>Они были здесь. Сказали, мы пожалеем, если будем разговаривать с такими солдатами, как вы.</Russian>
     <Spanish>Estuvieron aqui. Dijeron que lo lamentariamos si hablabamos con soldados como ustedes.</Spanish>
     <Chinese>他們來過。說如果我們跟你們這樣的士兵講話,我們會後悔的。</Chinese>
@@ -2043,7 +2310,7 @@
 <Key ID="STR_ALIVE_CIV_INTERACT_PRESSURE_YES_3">
     <English>A few of them came around. Took what they wanted, made threats. We're frightened.</English>
     <French>Quelques-uns sont passes. Ils ont pris ce qu'ils voulaient, fait des menaces. Nous avons peur.</French>
-    <Portuguese>Vieram ca uns quantos. Levaram o que quiseram, fizeram ameacas. Estamos com medo.</Portuguese>
+    <Portuguese>Alguns deles vieram aqui. Levaram o que quiseram, fizeram ameaças. Estamos com medo.</Portuguese>
     <Russian>Несколько их приходили. Забрали что хотели, угрожали. Нам страшно.</Russian>
     <Spanish>Vinieron unos cuantos. Se llevaron lo que quisieron, nos amenazaron. Tenemos miedo.</Spanish>
     <Chinese>他們有幾個人來過。拿走了想要的東西,還威脅我們。我們很害怕。</Chinese>
@@ -2054,7 +2321,7 @@
 <Key ID="STR_ALIVE_CIV_INTERACT_NEEDS_HOSTILE_1">
     <English>I don't want anything from you. Just leave.</English>
     <French>Je ne veux rien de vous. Partez, c'est tout.</French>
-    <Portuguese>Nao quero nada de si. Va-se embora.</Portuguese>
+    <Portuguese>Não quero nada de você. Vá embora.</Portuguese>
     <Russian>Мне от вас ничего не нужно. Уходите.</Russian>
     <Spanish>No quiero nada de usted. Largese.</Spanish>
     <Chinese>我不要你的任何東西。走開就是了。</Chinese>
@@ -2064,7 +2331,7 @@
 <Key ID="STR_ALIVE_CIV_INTERACT_NEEDS_HOSTILE_2">
     <English>Keep your handouts. We'll manage on our own.</English>
     <French>Gardez vos aumones. Nous nous debrouillerons seuls.</French>
-    <Portuguese>Guarde a sua esmola. Ca nos arranjamos.</Portuguese>
+    <Portuguese>Guarde a sua esmola. A gente se vira sozinho.</Portuguese>
     <Russian>Оставьте свои подачки себе. Мы справимся сами.</Russian>
     <Spanish>Quedese con sus limosnas. Nos las arreglaremos solos.</Spanish>
     <Chinese>把你的施捨收起來。我們自己會應付。</Chinese>
@@ -2074,7 +2341,7 @@
 <Key ID="STR_ALIVE_CIV_INTERACT_NEEDS_HOSTILE_3">
     <English>Nothing. Take your charity somewhere it's wanted.</English>
     <French>Rien. Allez offrir votre charite la ou elle est appreciee.</French>
-    <Portuguese>Nada. Leve a sua caridade para onde a queiram.</Portuguese>
+    <Portuguese>Nada. Leve a sua caridade para quem quiser.</Portuguese>
     <Russian>Ничего. Несите свою благотворительность туда, где её ждут.</Russian>
     <Spanish>Nada. Lleve su caridad a donde la quieran.</Spanish>
     <Chinese>不需要。把你的慈善帶到別人歡迎的地方去。</Chinese>
@@ -2084,7 +2351,7 @@
 <Key ID="STR_ALIVE_CIV_INTERACT_PRESSURE_HOSTILE_1">
     <English>That's not your business.</English>
     <French>Ca ne vous regarde pas.</French>
-    <Portuguese>Isso nao e da sua conta.</Portuguese>
+    <Portuguese>Isso não é da sua conta.</Portuguese>
     <Russian>Это не ваше дело.</Russian>
     <Spanish>Eso no es asunto suyo.</Spanish>
     <Chinese>這不關你的事。</Chinese>
@@ -2094,7 +2361,7 @@
 <Key ID="STR_ALIVE_CIV_INTERACT_PRESSURE_HOSTILE_2">
     <English>I'm not talking about that with you.</English>
     <French>Je ne vais pas parler de ca avec vous.</French>
-    <Portuguese>Nao vou falar disso consigo.</Portuguese>
+    <Portuguese>Não vou falar disso com você.</Portuguese>
     <Russian>Я с вами об этом разговаривать не буду.</Russian>
     <Spanish>No voy a hablar de eso con usted.</Spanish>
     <Chinese>這個話題我不會跟你談。</Chinese>
@@ -2104,7 +2371,7 @@
 <Key ID="STR_ALIVE_CIV_INTERACT_PRESSURE_HOSTILE_3">
     <English>Ask someone else. I've got nothing to say.</English>
     <French>Demandez a quelqu'un d'autre. Je n'ai rien a dire.</French>
-    <Portuguese>Pergunte a outra pessoa. Nao tenho nada a dizer.</Portuguese>
+    <Portuguese>Pergunte a outra pessoa. Não tenho nada a dizer.</Portuguese>
     <Russian>Спросите у кого-нибудь другого. Мне сказать нечего.</Russian>
     <Spanish>Preguntele a otra persona. No tengo nada que decir.</Spanish>
     <Chinese>去問別人吧。我沒什麼好說的。</Chinese>
@@ -2256,9 +2523,9 @@
     <French>sur le point d'attaquer vos forces à la bombe</French>
     <Portuguese>prestes a atacar suas forças</Portuguese>
     <Russian>вот-вот атакует ваши силы</Russian>
-    <Spanish>apunto de hacer un atentado explosivo contra tus fuerzas</Spanish>
+    <Spanish>a punto de hacer un atentado explosivo contra tus fuerzas</Spanish>
     <Chinese>即將對你的部隊發動爆炸攻擊</Chinese>
-    <Chinesesimp>关于轰炸你的部队</Chinesesimp>
+    <Chinesesimp>准备轰炸你的部队</Chinesesimp>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_INTERACT_ACTIVEPLAN_SUICIDETARGET_1">
@@ -2266,7 +2533,7 @@
     <French>prévoit de commettre un attentat-suicide</French>
     <Portuguese>planejando realizar um atentado suicida</Portuguese>
     <Russian>планирует совершить теракт-самоподрыв</Russian>
-    <Spanish>planeando en llevar a cabo un atentado explosivo suicida</Spanish>
+    <Spanish>planeando llevar a cabo un atentado explosivo suicida</Spanish>
     <Chinese>計劃進行自殺炸彈攻擊</Chinese>
     <Chinesesimp>计划进行自杀式爆炸</Chinesesimp>
 </Key>
@@ -2306,7 +2573,7 @@
     <French>sur le point d'attaquer vos forces à la bombe</French>
     <Portuguese>prestes a atacar suas forças</Portuguese>
     <Russian>вот-вот атакует ваши силы</Russian>
-    <Spanish>apunto de hacer un atentado explosivo contra tus fuerzas</Spanish>
+    <Spanish>a punto de hacer un atentado explosivo contra tus fuerzas</Spanish>
     <Chinese>即將對你的部隊發動爆炸攻擊</Chinese>
     <Chinesesimp>准备轰炸你的部队</Chinesesimp>
 </Key>
@@ -2336,7 +2603,7 @@
     <French>prévoit de tirer sur une patrouille</French>
     <Portuguese>planejando atirar em uma patrulha</Portuguese>
     <Russian>планирует обстрел патруля</Russian>
-    <Spanish>planeando en disparar a una patrulla</Spanish>
+    <Spanish>planeando disparar a una patrulla</Spanish>
     <Chinese>計劃射擊巡邏隊</Chinese>
     <Chinesesimp>计划射击巡逻队</Chinesesimp>
 </Key>
@@ -2386,7 +2653,7 @@
     <French>prévoit de tirer sur une patrouille</French>
     <Portuguese>planejando atirar em uma patrulha</Portuguese>
     <Russian>планирует обстрел патруля</Russian>
-    <Spanish>planeando en disparar a una patrulla</Spanish>
+    <Spanish>planeando disparar a una patrulla</Spanish>
     <Chinese>計劃射擊巡邏隊</Chinese>
     <Chinesesimp>计划射击巡逻队</Chinesesimp>
 </Key>
@@ -2436,7 +2703,7 @@
     <French>en train de poser des explosifs à proximité</French>
     <Portuguese>plantando explosivos por perto</Portuguese>
     <Russian>закладывает взрывчатку поблизости</Russian>
-    <Spanish>plantando explosivos en los al rededores</Spanish>
+    <Spanish>plantando explosivos en los alrededores</Spanish>
     <Chinese>正在附近放置炸藥</Chinese>
     <Chinesesimp>炸毁建筑物</Chinesesimp>
 </Key>
@@ -2468,7 +2735,7 @@
     <Russian>забирает оружие из ближайшего склада</Russian>
     <Spanish>consiguiendo armas desde un depósito de armamento cercano</Spanish>
     <Chinese>正從附近的武器庫取出武器</Chinese>
-    <Chinesesimp>从附近的武器库取回武器</Chinesesimp>
+    <Chinesesimp>从附近的武器仓库取回武器</Chinesesimp>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_INTERACT_ACTIVEPLAN_GETWEAPONS_2">
@@ -2476,7 +2743,7 @@
     <French>prévoit de rejoindre les insurgés</French>
     <Portuguese>planejando se juntar aos insurgentes</Portuguese>
     <Russian>планирует вступить в ряды повстанцев</Russian>
-    <Spanish>planeando en unirse a los insurgentes</Spanish>
+    <Spanish>planeando unirse a los insurgentes</Spanish>
     <Chinese>計劃加入叛軍</Chinese>
     <Chinesesimp>计划加入叛乱分子</Chinesesimp>
 </Key>
@@ -2656,7 +2923,7 @@
     <French>Juste là-bas. (La maison est marquée sur la carte).</French>
     <Portuguese>Logo ali. (A casa está marcada no mapa).</Portuguese>
     <Russian>Вон там. (Дом отмечен на карте).</Russian>
-    <Spanish>Allí nada más. (La casa de %1 se ha marcado en el mapa).</Spanish>
+    <Spanish>Allí nada más. (La casa se ha marcado en el mapa).</Spanish>
     <Chinese>就在那邊。(住處已標記在地圖上)。</Chinese>
     <Chinesesimp>就在那边。（房子在地图上有标记）。</Chinesesimp>
 </Key>
@@ -3448,7 +3715,7 @@
     <Russian>Здесь нет никаких объектов.</Russian>
     <Spanish>No hay instalaciones aquí.</Spanish>
     <Chinese>這裡沒有設施。</Chinese>
-    <Chinesesimp>此处没有安装。</Chinesesimp>
+    <Chinesesimp>这里没有设施。</Chinesesimp>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_INTERACT_HIDEOUTS_NOPRESENCE_NOTHOSTILE_9">
@@ -3603,9 +3870,22 @@
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_INTERACT_HIDEOUTS_TYPENAME_DRUGLAB">
     <English>Drug Lab</English>
+    <Chinesesimp>制毒实验室</Chinesesimp>
+    <Chinese>毒品工廠</Chinese>
+    <Spanish>Laboratorio de drogas</Spanish>
+    <French>Laboratoire de drogue</French>
+    <Portuguese>Laboratório de drogas</Portuguese>
+    <Russian>Нарколаборатория</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_INTERACT_HIDEOUTS_TYPE_DRUGLAB">
     <English>drug lab</English>
+    <Chinesesimp>制毒实验室</Chinesesimp>
+    <Chinese>毒品工廠</Chinese>
+    <Spanish>laboratorio de drogas</Spanish>
+    <French>laboratoire de drogue</French>
+    <Portuguese>laboratório de drogas</Portuguese>
+    <Russian>нарколаборатория</Russian>
 </Key>
 <Key ID="STR_ALIVE_CIV_INTERACT_HIDEOUTS_TYPENAME_IEDFACTORY">
     <English>IED Factory</English>
@@ -3619,21 +3899,35 @@
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_INTERACT_HIDEOUTS_RECRUITER_IN">
     <English>The man who does their recruiting is in there right now.</English>
+    <Chinesesimp>替他们招兵的那个人现在就在里面。</Chinesesimp>
+    <Chinese>幫他們招募人手的那個人現在就在裡面。</Chinese>
+    <Spanish>El que se encarga de reclutar para ellos está ahí dentro ahora mismo.</Spanish>
+    <French>L'homme qui s'occupe de leur recrutement est là-dedans en ce moment.</French>
+    <Portuguese>O homem que recruta para eles está lá dentro agora mesmo.</Portuguese>
+    <Russian>Тот, кто у них вербует людей, сейчас там внутри.</Russian>
 </Key>
 <Key ID="STR_ALIVE_CIV_INTERACT_HIDEOUTS_RECRUITER_WALKING">
     <English>The man who does their recruiting is out on the streets with his minders as we speak.</English>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_INTERACT_HIDEOUTS_RECRUITER_MARK">
     <English>Recruiter</English>
+    <Chinesesimp>招募者</Chinesesimp>
+    <Chinese>招募者</Chinese>
+    <Spanish>Reclutador</Spanish>
+    <French>Recruteur</French>
+    <Portuguese>Recrutador</Portuguese>
+    <Russian>Вербовщик</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_INTERACT_HIDEOUTS_TYPENAME_RECRUITMENTHQ">
     <English>Recruitment HQ</English>
     <French>QG de recrutement</French>
     <Portuguese>QG de Recrutamento</Portuguese>
     <Russian>Вербовочный штаб</Russian>
-    <Spanish>Cantón de reclutamiento</Spanish>
+    <Spanish>Cuartel de reclutamiento</Spanish>
     <Chinese>招募總部</Chinese>
-    <Chinesesimp>招聘总部</Chinesesimp>
+    <Chinesesimp>招募总部</Chinesesimp>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_INTERACT_HIDEOUTS_TYPENAME_MUNITIONSDEPOT">
@@ -3651,7 +3945,7 @@
     <French>Barrages routiers</French>
     <Portuguese>Bloqueios de Estrada</Portuguese>
     <Russian>Блокпосты</Russian>
-    <Spanish>Bloqueo de carretera</Spanish>
+    <Spanish>Bloqueos de carretera</Spanish>
     <Chinese>路障</Chinese>
     <Chinesesimp>路障</Chinesesimp>
 </Key>
@@ -3672,9 +3966,9 @@
     <French>QG de recrutement</French>
     <Portuguese>QG de recrutamento</Portuguese>
     <Russian>вербовочный штаб</Russian>
-    <Spanish>cantón de reclutamiento</Spanish>
+    <Spanish>cuartel de reclutamiento</Spanish>
     <Chinese>招募總部</Chinese>
-    <Chinesesimp>招聘总部</Chinesesimp>
+    <Chinesesimp>招募总部</Chinesesimp>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_INTERACT_HIDEOUTS_TYPE_MUNITIONSDEPOT">
@@ -3692,7 +3986,7 @@
     <French>barrages routiers</French>
     <Portuguese>bloqueios de estrada</Portuguese>
     <Russian>блокпосты</Russian>
-    <Spanish>bloqueo de carretera</Spanish>
+    <Spanish>bloqueos de carretera</Spanish>
     <Chinese>路障</Chinese>
     <Chinesesimp>路障</Chinesesimp>
 </Key>
@@ -3984,7 +4278,7 @@
     <Russian>Нет, не видел.</Russian>
     <Spanish>No, no he visto nada.</Spanish>
     <Chinese>不,我沒見過。</Chinese>
-    <Chinesesimp>对不起，我没有。</Chinesesimp>
+    <Chinesesimp>不，我没有。</Chinesesimp>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_INTERACT_STRANGEBEHAVIOR_NOPRESENCE_NOTHOSTILE_4">
@@ -5008,7 +5302,7 @@
     <Portuguese>Depuração de Civis Avançados:</Portuguese>
     <Russian>Отладка продвинутых гражданских:</Russian>
     <Spanish>Depuración de Civiles Avanzados:</Spanish>
-    <Chinese>進階平民偵錯:</Chinese>
+    <Chinese>進階平民除錯:</Chinese>
     <Chinesesimp>高级平民调试:</Chinesesimp>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
@@ -5569,7 +5863,7 @@
 <Key ID="STR_ALIVE_CIV_POP_HOSTILITY_INDICATOR_OFF">
     <English>Off</English>
     <French>Désactivé</French>
-    <Portuguese>Desligado</Portuguese>
+    <Portuguese>Desativado</Portuguese>
     <Russian>Выключено</Russian>
     <Spanish>Desactivado</Spanish>
     <Chinese>關閉</Chinese>
@@ -5599,7 +5893,7 @@
 <Key ID="STR_ALIVE_CIV_POP_WEAPON_AIM_RANGE">
     <English>Weapon Aim Reaction Range (m):</English>
     <French>Distance de reaction au pointage d'arme (m):</French>
-    <Portuguese>Alcance de reacao a mira de arma (m):</Portuguese>
+    <Portuguese>Alcance da reação à mira de arma (m):</Portuguese>
     <Russian>Дистанция реакции на прицеливание (м):</Russian>
     <Spanish>Distancia de reaccion al apuntar con arma (m):</Spanish>
     <Chinese>武器瞄準反應距離 (m):</Chinese>
@@ -5619,9 +5913,9 @@
 <Key ID="STR_ALIVE_CIV_POP_WEAPON_AIM_HOLD_TIME">
     <English>Weapon Aim Hold Time (s):</English>
     <French>Duree de maintien de la visee (s):</French>
-    <Portuguese>Tempo de manutencao da mira (s):</Portuguese>
+    <Portuguese>Tempo mantendo a mira (s):</Portuguese>
     <Russian>Время удержания прицела (с):</Russian>
-    <Spanish>Tiempo de mantener la punteria (s):</Spanish>
+    <Spanish>Tiempo de mantener la puntería (s):</Spanish>
     <Chinese>武器瞄準持續時間 (秒):</Chinese>
     <Chinesesimp>武器瞄准持续时间 (秒):</Chinesesimp>
 </Key>
@@ -5629,9 +5923,9 @@
 <Key ID="STR_ALIVE_CIV_POP_WEAPON_AIM_HOLD_TIME_COMMENT">
     <English>How long (in seconds) a player must hold sustained weapon aim on a civilian before the civilian reacts. Set to 0 for an instant reaction. Default: 2.</English>
     <French>Duree (en secondes) pendant laquelle un joueur doit maintenir sa visee sur un civil avant que celui-ci ne reagisse. Mettre a 0 pour une reaction instantanee. Par defaut: 2.</French>
-    <Portuguese>Tempo (em segundos) durante o qual um jogador deve manter a mira num civil antes de o civil reagir. Definir 0 para uma reacao instantanea. Padrao: 2.</Portuguese>
+    <Portuguese>Por quanto tempo (em segundos) um jogador deve manter a arma apontada para um civil antes que ele reaja. Defina 0 para uma reação instantânea. Padrão: 2.</Portuguese>
     <Russian>Как долго (в секундах) игрок должен удерживать прицел на гражданском, прежде чем тот отреагирует. Установите 0 для мгновенной реакции. По умолчанию: 2.</Russian>
-    <Spanish>Tiempo (en segundos) que un jugador debe mantener la punteria sobre un civil antes de que este reaccione. Pon 0 para una reaccion instantanea. Predeterminado: 2.</Spanish>
+    <Spanish>Tiempo (en segundos) que un jugador debe mantener la puntería sobre un civil antes de que este reaccione. Pon 0 para una reacción instantánea. Predeterminado: 2.</Spanish>
     <Chinese>玩家必須持續瞄準平民多久(以秒計),平民才會做出反應。設為 0 則立即反應。預設:2。</Chinese>
     <Chinesesimp>玩家必须持续瞄准平民多久(以秒计),平民才会做出反应。设为 0 则立即反应。默认:2。</Chinesesimp>
 </Key>
@@ -5639,9 +5933,9 @@
 <Key ID="STR_ALIVE_CIV_POP_WEAPON_AIM_HOLD_TIME_DYNAMIC">
     <English>Dynamic Weapon Aim Hold Time:</English>
     <French>Duree de visee dynamique:</French>
-    <Portuguese>Tempo de mira dinamico:</Portuguese>
+    <Portuguese>Tempo mantendo a mira dinâmico:</Portuguese>
     <Russian>Динамическое время удержания прицела:</Russian>
-    <Spanish>Tiempo de punteria dinamico:</Spanish>
+    <Spanish>Tiempo de puntería dinámico:</Spanish>
     <Chinese>動態武器瞄準持續時間:</Chinese>
     <Chinesesimp>动态武器瞄准持续时间:</Chinesesimp>
 </Key>
@@ -5668,21 +5962,21 @@
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_VEHICLE_STOP_ON_AIM_COMMENT">
     <English>When a player signals a civilian-driven vehicle, the driver complies by braking, cutting the engine, dismounting, and standing by the door in surrender pose so the player can engage. Two trigger paths: aiming a raised weapon at the vehicle (range 50 metres) or playing a stop / cease-fire / freeze gesture while looking at the vehicle (range 30 metres - hand signal, COIN-friendly). The driver refuses if they are hostile (effective hostility 60 or higher). Multi-occupant vehicles only stop the driver; passengers stay seated. Default: Yes. Needs Enable Advanced Civilians at Yes.</English>
-    <French>Lorsqu'un joueur signale un vehicule conduit par un civil, le conducteur obtempere: il freine, coupe le moteur, descend du vehicule et reste pres de la portiere en posture de reddition pour que le joueur puisse interagir. Deux declencheurs: pointer une arme levee sur le vehicule (portee 50 metres) ou executer un geste d'arret / cessez-le-feu / halte en regardant le vehicule (portee 30 metres - signal manuel adapte aux missions COIN). Le conducteur refuse s'il est hostile (hostilite effective de 60 ou plus). Sur les vehicules a plusieurs occupants, seul le conducteur s'arrete; les passagers restent en place. Par defaut: Oui.</French>
-    <Portuguese>Quando um jogador sinaliza um veiculo conduzido por civis, o condutor cumpre: trava, desliga o motor, desmonta e fica junto da porta em pose de rendicao para o jogador interagir. Duas formas de acionar: apontar uma arma erguida ao veiculo (alcance 50 metros) ou executar um gesto de parar / cessar fogo / congelar enquanto olha para o veiculo (alcance 30 metros - sinal manual, adequado a missoes COIN). O condutor recusa se estiver hostil (hostilidade efetiva de 60 ou superior). Em veiculos com varios ocupantes apenas o condutor para; os passageiros permanecem sentados. Padrao: Sim.</Portuguese>
-    <Russian>Когда игрок подаёт сигнал гражданскому транспорту, водитель подчиняется: тормозит, глушит двигатель, выходит и встаёт у двери в позе сдачи, чтобы игрок мог взаимодействовать. Два способа: навести поднятое оружие на транспорт (дистанция 50 метров) или выполнить жест 'стоп / прекратить огонь / стой', глядя на транспорт (дистанция 30 метров - ручной сигнал, удобный в COIN-операциях). Водитель отказывается, если он враждебен (эффективная враждебность 60 и выше). В транспорте с несколькими людьми останавливается только водитель; пассажиры остаются на местах. По умолчанию: Да.</Russian>
-    <Spanish>Cuando un jugador hace una senal a un vehiculo conducido por un civil, el conductor obedece: frena, apaga el motor, se baja y se queda junto a la puerta en pose de rendicion para que el jugador pueda interactuar. Dos disparadores: apuntar con un arma alzada al vehiculo (alcance 50 metros) o realizar un gesto de alto / alto el fuego / congelar mientras se mira al vehiculo (alcance 30 metros - senal manual, idonea para misiones COIN). El conductor se niega si esta hostil (hostilidad efectiva de 60 o mas). En vehiculos con varios ocupantes solo el conductor se detiene; los pasajeros se quedan sentados. Predeterminado: Si.</Spanish>
-    <Chinese>當玩家對平民駕駛的車輛發出信號時,駕駛會配合:踩煞車、熄火、下車,並以投降姿勢站在車門旁讓玩家進行互動。兩種觸發方式:以舉起的武器瞄準車輛(範圍 50 公尺),或在注視車輛的同時做出停止 / 停火 / 凍結手勢(範圍 30 公尺 — 手勢示意,適合 COIN 任務)。如果駕駛處於敵對狀態(實際敵意 60 或以上)則拒絕。多人載具只有駕駛會停車;乘客留在座位上。預設:是。</Chinese>
-    <Chinesesimp>当玩家对平民驾驶的车辆发出信号时,驾驶会配合:踩刹车、熄火、下车,并以投降姿势站在车门旁让玩家进行互动。两种触发方式:以举起的武器瞄准车辆(范围 50 米),或在注视车辆的同时做出停止 / 停火 / 冻结手势(范围 30 米 — 手势示意,适合 COIN 任务)。如果驾驶处于敌对状态(实际敌意 60 或以上)则拒绝。多人载具只有驾驶会停车;乘客留在座位上。默认:是。</Chinesesimp>
+    <French>Quand un joueur fait signe à un véhicule conduit par un civil, le conducteur obéit: il freine, coupe le moteur, descend et se tient près de la portière les mains en l'air pour que le joueur puisse lui parler. Deux déclencheurs: pointer une arme levée vers le véhicule (portée de 50 mètres) ou faire un geste stop / cessez-le-feu / halte en regardant le véhicule (portée de 30 mètres - signal de la main, adapté à la contre-insurrection). Le conducteur refuse s'il est hostile (hostilité effective de 60 ou plus). Dans un véhicule à plusieurs occupants, seul le conducteur s'arrête; les passagers restent assis. Par défaut: Oui. Nécessite Activer les civils avancés sur Oui.</French>
+    <Portuguese>Quando um jogador sinaliza para um veículo dirigido por um civil, o motorista obedece: freia, desliga o motor, desce e fica ao lado da porta em pose de rendição para o jogador interagir. Há duas formas de acionar: apontar uma arma erguida para o veículo (alcance de 50 metros) ou fazer um gesto de parar / cessar fogo / congelar olhando para o veículo (alcance de 30 metros, um sinal manual adequado a missões COIN). O motorista recusa se for hostil (hostilidade efetiva de 60 ou mais). Em veículos com vários ocupantes, só o motorista obedece; os passageiros continuam sentados. Padrão: Sim.</Portuguese>
+    <Russian>Когда игрок подаёт сигнал машине с гражданским за рулём, водитель подчиняется: тормозит, глушит двигатель, выходит и встаёт у двери в позе сдачи, чтобы игрок мог с ним поговорить. Сигнал можно подать двумя способами: навести поднятое оружие на машину (дальность 50 метров) или показать жест «стоп» / «прекратить огонь» / «замри», глядя на машину (дальность 30 метров, ручной сигнал, подходит для COIN). Водитель отказывается, если он враждебен (действующая враждебность 60 и выше). В машине с несколькими людьми останавливается только водитель, пассажиры остаются на местах. По умолчанию: да. Требуется «Включить продвинутых гражданских» со значением «Да».</Russian>
+    <Spanish>Cuando un jugador hace una señal a un vehículo conducido por un civil, el conductor obedece: frena, apaga el motor, se baja y se queda junto a la puerta en postura de rendición para que el jugador pueda hablarle. Se activa de dos formas: apuntando al vehículo con un arma levantada (alcance de 50 metros) o haciendo un gesto de alto / alto el fuego / quieto mientras se mira al vehículo (alcance de 30 metros, señal con la mano, apta para COIN). El conductor se niega si es hostil (hostilidad efectiva de 60 o más). En vehículos con varios ocupantes solo se detiene al conductor; los pasajeros siguen sentados. Por defecto: Sí. Requiere Activar Civiles Avanzados en Sí.</Spanish>
+    <Chinese>當玩家向平民駕駛的載具示意時，駕駛會煞車、熄火、下車，並以投降姿勢站在車門旁，讓玩家上前接觸。兩種觸發方式：舉槍瞄準載具（距離 50 公尺），或看著載具做出停車／停火／不准動的手勢（距離 30 公尺，手勢信號，適合反叛亂作戰）。敵對的駕駛（實際敵意 60 以上）會拒絕。多人載具只會讓駕駛停下，乘客仍留在座位上。預設：是。需要「啟用進階平民」設為是。</Chinese>
+    <Chinesesimp>当玩家向平民驾驶的载具示意时，司机会配合：刹车、熄火、下车，并以投降姿势站在车门旁，方便玩家上前交涉。触发方式有两种：将举起的武器对准载具（距离 50 米），或在看着载具时做出停车/停火/原地不动手势（距离 30 米，手势信号，适合反叛乱行动）。如果司机处于敌对状态（有效敌意 60 或更高）则会拒绝。载有多人的载具只会让司机停车，乘客仍留在座位上。默认：是。需要“启用高级平民”设为“是”。</Chinesesimp>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_HOSTILITY_DECAY_RATE">
     <English>Hostility decay rate (per minute):</English>
     <Chinese>敵意衰減速率(每分鐘):</Chinese>
     <Chinesesimp>敌意衰减速率(每分钟):</Chinesesimp>
-    <French>Taux de decroissance de l'hostilite (par minute):</French>
+    <French>Taux de décroissance de l'hostilité (par minute):</French>
     <Spanish>Tasa de reduccion de hostilidad (por minuto):</Spanish>
-    <Portuguese>Taxa de reducao da hostilidade (por minuto):</Portuguese>
+    <Portuguese>Taxa de redução da hostilidade (por minuto):</Portuguese>
     <Russian>Скорость спада враждебности (в минуту):</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
@@ -5759,7 +6053,7 @@
 <Key ID="STR_ALIVE_CIV_INTERACT_INTEL_NOTHING">
     <English>The civilian has nothing useful to share about enemy positions.</English>
     <French>Le civil n'a rien d'utile à partager sur les positions ennemies.</French>
-    <Portuguese>O civil não tem nada de útil para partilhar sobre posições inimigas.</Portuguese>
+    <Portuguese>O civil não tem nada de útil para contar sobre posições inimigas.</Portuguese>
     <Russian>Гражданскому нечего рассказать о позициях противника.</Russian>
     <Spanish>El civil no tiene nada útil que compartir sobre las posiciones enemigas.</Spanish>
     <Chinese>該平民對敵軍位置一無所知。</Chinese>
@@ -5957,18 +6251,20 @@
     <Portuguese>Perguntas, ordens, ajuda e informações</Portuguese>
     <Russian>Вопросы, приказы, помощь и разведданные</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_HINT_DESC">
     <English>Look at a civilian and use %3Talk to Civilian%4, or the ACE interaction menu, to open the conversation window.%1%1%2%3Questions%4 ask where they live, whether they have seen IEDs, soldiers or insurgents, and what they think of your forces%1%2Orders such as %3Follow%4, %3Stay%4, %3Go Home%4, %3Hands Up%4 and %3Get In%4 work only on a civilian willing to listen%1%2%3Give Ration%4 and %3Give Water%4 hand over food or water you carry. %3Hand Over Aid%4 gives them an aid crate standing nearby%1%2%3Gather Intel%4 can mark enemy positions near you on your map%1%1Each civilian has a mood. Threats and gunfire make it worse, aid can make it better, and over time it drifts back to neutral. An angry civilian refuses orders and may not tell you the truth.</English>
     <Chinesesimp>看着一名平民并使用%3Talk to Civilian%4或 ACE 互动菜单，打开对话窗口。%1%1%2%3Questions%4可以询问他们住在哪里、是否见过 IED、士兵或叛乱分子，以及他们对你方部队的看法%1%2%3Follow%4、%3Stay%4、%3Go Home%4、%3Hands Up%4和%3Get In%4等命令只对愿意听从的平民有效%1%2%3Give Ration%4和%3Give Water%4交出你携带的食物或水。%3Hand Over Aid%4把附近的援助箱交给他们%1%2%3Gather Intel%4可能会在你的地图上标出附近的敌方位置%1%1每个平民都有自己的情绪。威胁和枪声会让情绪变差，援助可以让它变好，随着时间推移会回到中立。愤怒的平民会拒绝命令，也可能不说实话。</Chinesesimp>
     <Chinese>看著一名平民並使用%3Talk to Civilian%4或 ACE 互動選單，開啟對話視窗。%1%1%2%3Questions%4可以詢問他們住在哪裡、是否見過 IED、士兵或叛亂分子，以及他們對你方部隊的看法%1%2%3Follow%4、%3Stay%4、%3Go Home%4、%3Hands Up%4和%3Get In%4等命令只對願意聽從的平民有效%1%2%3Give Ration%4和%3Give Water%4交出你攜帶的食物或水。%3Hand Over Aid%4把附近的援助箱交給他們%1%2%3Gather Intel%4可能會在你的地圖上標出附近的敵方位置%1%1每個平民都有自己的情緒。威脅和槍聲會讓情緒變差，援助可以讓它變好，隨著時間推移會回到中立。憤怒的平民會拒絕命令，也可能不說實話。</Chinese>
     <Spanish>Mira a un civil y usa %3Talk to Civilian%4, o el menú de interacción de ACE, para abrir la ventana de conversación.%1%1%2%3Questions%4 pregunta dónde vive, si ha visto IED, soldados o insurgentes, y qué opina de tus fuerzas%1%2Órdenes como %3Follow%4, %3Stay%4, %3Go Home%4, %3Hands Up%4 y %3Get In%4 solo funcionan con un civil dispuesto a escuchar%1%2%3Give Ration%4 y %3Give Water%4 le dan comida o agua que lleves. %3Hand Over Aid%4 le entrega una caja de ayuda que esté cerca%1%2%3Gather Intel%4 puede marcar en tu mapa posiciones enemigas cercanas%1%1Cada civil tiene un estado de ánimo. Las amenazas y los disparos lo empeoran, la ayuda puede mejorarlo y con el tiempo vuelve a neutral. Un civil enfadado rechaza órdenes y puede no decirte la verdad.</Spanish>
     <French>Regardez un civil et utilisez %3Talk to Civilian%4, ou le menu d'interaction ACE, pour ouvrir la fenêtre de conversation.%1%1%2%3Questions%4 lui demande où il vit, s'il a vu des IED, des soldats ou des insurgés, et ce qu'il pense de vos forces%1%2Des ordres comme %3Follow%4, %3Stay%4, %3Go Home%4, %3Hands Up%4 et %3Get In%4 ne marchent qu'avec un civil prêt à écouter%1%2%3Give Ration%4 et %3Give Water%4 lui donnent de la nourriture ou de l'eau que vous portez. %3Hand Over Aid%4 lui remet une caisse d'aide posée à proximité%1%2%3Gather Intel%4 peut marquer sur votre carte des positions ennemies proches%1%1Chaque civil a une humeur. Les menaces et les tirs l'aggravent, l'aide peut l'améliorer, et avec le temps elle revient à neutre. Un civil en colère refuse les ordres et peut ne pas vous dire la vérité.</French>
-    <Portuguese>Olhe para um civil e use %3Talk to Civilian%4, ou o menu de interação do ACE, para abrir a janela de conversa.%1%1%2%3Questions%4 pergunta onde vive, se viu IED, soldados ou insurgentes, e o que pensa das suas forças%1%2Ordens como %3Follow%4, %3Stay%4, %3Go Home%4, %3Hands Up%4 e %3Get In%4 só funcionam com um civil disposto a ouvir%1%2%3Give Ration%4 e %3Give Water%4 entregam comida ou água que leve consigo. %3Hand Over Aid%4 entrega-lhe uma caixa de ajuda que esteja perto%1%2%3Gather Intel%4 pode marcar no seu mapa posições inimigas próximas%1%1Cada civil tem um estado de espírito. Ameaças e tiros pioram-no, a ajuda pode melhorá-lo e com o tempo volta a neutro. Um civil zangado recusa ordens e pode não lhe dizer a verdade.</Portuguese>
+    <Portuguese>Olhe para um civil e use %3Talk to Civilian%4, ou o menu de interação do ACE, para abrir a janela de conversa.%1%1%2%3Perguntas%4 pergunta onde ele mora, se viu IEDs, soldados ou insurgentes, e o que pensa das suas forças%1%2Ordens como %3Siga-me%4, %3Fique aqui%4, %3Vá para casa%4, %3Mãos ao alto%4 e %3Entre%4 só funcionam com um civil disposto a ouvir%1%2%3Dar ração%4 e %3Dar água%4 entregam comida ou água que você carrega. %3Entregar ajuda%4 dá a ele uma caixa de ajuda que esteja por perto%1%2%3Coletar Informações%4 pode marcar no seu mapa posições inimigas próximas%1%1Cada civil tem um estado de espírito. Ameaças e tiros o pioram, a ajuda pode melhorá-lo, e com o tempo ele volta ao neutro. Um civil irritado recusa ordens e pode não dizer a verdade.</Portuguese>
     <Russian>Посмотрите на мирного жителя и используйте %3Talk to Civilian%4 или меню взаимодействия ACE, чтобы открыть окно разговора.%1%1%2%3Questions%4 спрашивает, где он живёт, видел ли он СВУ, солдат или боевиков и что он думает о ваших силах%1%2Приказы вроде %3Follow%4, %3Stay%4, %3Go Home%4, %3Hands Up%4 и %3Get In%4 действуют только на жителя, готового слушать%1%2%3Give Ration%4 и %3Give Water%4 отдают ему еду или воду, которые у вас есть. %3Hand Over Aid%4 передаёт ему ящик помощи, стоящий рядом%1%2%3Gather Intel%4 может отметить на вашей карте вражеские позиции поблизости%1%1У каждого жителя есть настроение. Угрозы и стрельба ухудшают его, помощь может улучшить, а со временем оно возвращается к нейтральному. Рассерженный житель отказывается выполнять приказы и может сказать неправду.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_HINT_TIP">
     <English>Detaining a civilian takes a Cable Tie. At night most civilians are indoors asleep.</English>
-    <Chinesesimp>拘留平民需要扎带。夜里大多数平民都在室内睡觉。</Chinesesimp>
+    <Chinesesimp>扣留平民需要扎带。夜里大多数平民都在室内睡觉。</Chinesesimp>
     <Chinese>拘留平民需要束線帶。夜裡大多數平民都在室內睡覺。</Chinese>
     <Spanish>Para detener a un civil hace falta una brida. De noche la mayoría de los civiles duermen en casa.</Spanish>
     <French>Il faut un serre-câble pour arrêter un civil. La nuit, la plupart des civils dorment chez eux.</French>

@@ -2,35 +2,60 @@
 <Project name="Arma3">
 <Package name="ALiVE">
 <Container name="STR_DN">
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_STATISTICS">
     <English>Statistics</English>
     <Chinesesimp>统计数据</Chinesesimp>
     <Spanish>Estadísticas</Spanish>
+    <Chinese>統計</Chinese>
+    <French>Statistiques</French>
+    <Portuguese>Estatísticas</Portuguese>
+    <Russian>Статистика</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_DISABLE_STATISTICS">
     <English>Disable Statistics</English>
     <Chinesesimp>禁用统计数据</Chinesesimp>
     <Spanish>Desactivar estadísticas</Spanish>
+    <Chinese>停用統計</Chinese>
+    <French>Désactiver les statistiques</French>
+    <Portuguese>Desativar estatísticas</Portuguese>
+    <Russian>Отключить статистику</Russian>
 </Key>
 <Key ID="STR_ALIVE_STATISTICS_COMMENT">
     <English>Disable MP Statistics recorded to ALiVE web service</English>
     <Chinesesimp>禁用记录到ALiVE web服务的MP统计信息</Chinesesimp>
     <Spanish>Desactiva el registro de estadísticas multijugador en el servicio web de ALiVE</Spanish>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_STATISTICS_ENABLE">
     <English>Enable Statistics</English>
     <Chinesesimp>启用统计数据</Chinesesimp>
     <Spanish>Activar estadísticas</Spanish>
+    <Chinese>啟用統計</Chinese>
+    <French>Activer les statistiques</French>
+    <Portuguese>Ativar estatísticas</Portuguese>
+    <Russian>Включить статистику</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_STATISTICS_ENABLE_COMMENT">
     <English>Enable/Disable events/statistics recording to the ALiVE web service</English>
     <Chinesesimp>启用/禁用ALiVE web服务的事件/统计记录</Chinesesimp>
     <Spanish>Activa o desactiva el registro de eventos y estadísticas en el servicio web de ALiVE</Spanish>
+    <Chinese>啟用／停用將事件／統計記錄到 ALiVE 網路服務</Chinese>
+    <French>Activer/désactiver l'enregistrement des événements/statistiques sur le service web ALiVE</French>
+    <Portuguese>Ativa/desativa o registro de eventos/estatísticas no serviço web do ALiVE</Portuguese>
+    <Russian>Вкл./выкл. запись событий и статистики в веб-сервис ALiVE</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_STATISTICS_ERROR1">
     <English>Only one statistics module can be used</English>
     <Chinesesimp>只能使用一个统计模块</Chinesesimp>
     <Spanish>Solo se puede usar un módulo de estadísticas</Spanish>
+    <Chinese>只能使用一個統計模組</Chinese>
+    <French>Un seul module de statistiques peut être utilisé</French>
+    <Portuguese>Só um módulo de estatísticas pode ser usado</Portuguese>
+    <Russian>Можно использовать только один модуль статистики</Russian>
 </Key>
 
 </Container></Package></Project>

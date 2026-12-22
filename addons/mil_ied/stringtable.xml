@@ -2,12 +2,13 @@
 <Project name="Arma3">
 <Package name="ALiVE">
 <Container name="STR_DN">
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_DETAIN_TRIGGERMAN">
     <English>Detain</English>
     <Chinese>拘留</Chinese>
-    <Chinesesimp>拘留</Chinesesimp>
+    <Chinesesimp>扣留</Chinesesimp>
     <Spanish>Detener</Spanish>
-    <French>Arrêter</French>
+    <French>Détenir</French>
     <Portuguese>Deter</Portuguese>
     <Russian>Задержать</Russian>
 </Key>
@@ -29,9 +30,10 @@
     <Portuguese>IEDs ambientais, VB-IEDs e homens-bomba</Portuguese>
     <Russian>Фоновые СВУ, СВУ на ТС и смертники</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_DEBUG">
     <English>Enable debug:</English>
-    <Chinese>啟用調試：</Chinese>
+    <Chinese>啟用除錯：</Chinese>
     <Chinesesimp>启用调试：</Chinesesimp>
     <Spanish>Activar depuración:</Spanish>
     <French>Activer le débogage:</French>
@@ -194,10 +196,11 @@
     <Portuguese>Escolha como um jogador que carrega o dispositivo de detecção é alertado quando um IED é detectado. Nenhuma = silencioso. Texto = dica na tela com a distância. Áudio = apenas sinal sonoro (sem dica).</Portuguese>
     <Russian>Выберите, как оповещается игрок с устройством обнаружения при обнаружении СВУ. Нет = без звука. Текст = подсказка на экране с расстоянием. Аудио = только звуковой сигнал (без подсказки).</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_IED_DETECTION_DEVICE">
     <English>IED Detector Class:</English>
     <Chinese>IED 偵測器類別：</Chinese>
-    <Chinesesimp>IED 检测器类别：</Chinesesimp>
+    <Chinesesimp>IED 检测器类名：</Chinesesimp>
     <Spanish>Clase del detector de IED:</Spanish>
     <French>Classe du détecteur IED:</French>
     <Portuguese>Classe do detector de IED:</Portuguese>
@@ -231,28 +234,31 @@
     <Portuguese>Chance (em %) de cada povoado da área ter um homem-bomba. Nenhum = 0, Baixo = 10, Médio = 20, Alto = 30, Extremo = 50.</Portuguese>
     <Russian>Вероятность (в %) того, что в каждом населённом пункте района появится смертник. Нет = 0, Низко = 10, Средне = 20, Высоко = 30, Экстрим = 50.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_BOMBER_TYPE">
     <English>(Optional) Bomber Classes:</English>
     <Chinese>（可選）炸彈客類別：</Chinese>
-    <Chinesesimp>（可选）炸弹客类别：</Chinesesimp>
+    <Chinesesimp>（可选）炸弹客类名：</Chinesesimp>
     <Spanish>(Opcional) Clases de terroristas:</Spanish>
     <French>(Optionnel) Classes de kamikazes:</French>
     <Portuguese>(Opcional) Classes de homens-bomba:</Portuguese>
     <Russian>(Необязательно) Классы смертников:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_BOMBER_TYPE_COMMENT">
     <English>Optionally specify a list of bomber classes here, e.g. ["C_Nikos","C_Nikos_aged"]. Leave blank to use the synced civilian-faction defaults.</English>
-    <Chinese>可在此處選擇性指定炸彈客類別清單，例如 ["C_Nikos","C_Nikos_aged"]。留空表示使用同步民用陣營的預設值。</Chinese>
-    <Chinesesimp>可在此处选择性指定炸弹客类别列表，例如 ["C_Nikos","C_Nikos_aged"]。留空表示使用同步民用阵营的默认值。</Chinesesimp>
+    <Chinese>可在此處選擇性指定炸彈客類別清單，例如 ["C_Nikos","C_Nikos_aged"]。留空表示使用同步民用派系的預設值。</Chinese>
+    <Chinesesimp>可在此处选择性指定炸弹客类名列表，例如 ["C_Nikos","C_Nikos_aged"]。留空表示使用同步民用派系的默认值。</Chinesesimp>
     <Spanish>Especifica opcionalmente una lista de clases de terroristas aquí, p. ej. ["C_Nikos","C_Nikos_aged"]. Déjalo en blanco para usar los valores por defecto de la facción civil sincronizada.</Spanish>
     <French>Spécifiez éventuellement une liste de classes de kamikazes ici, p. ex. ["C_Nikos","C_Nikos_aged"]. Laissez vide pour utiliser les valeurs par défaut de la faction civile synchronisée.</French>
     <Portuguese>Opcionalmente especifique uma lista de classes de homens-bomba aqui, ex. ["C_Nikos","C_Nikos_aged"]. Deixe em branco para usar os padrões da facção civil sincronizada.</Portuguese>
     <Russian>По желанию укажите список классов смертников, например ["C_Nikos","C_Nikos_aged"]. Оставьте пустым, чтобы использовать значения по умолчанию синхронизированной гражданской фракции.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_BOMBER_VEST">
     <English>(Optional) Bomber Vest Class:</English>
     <Chinese>（可選）炸彈客背心類別：</Chinese>
-    <Chinesesimp>（可选）炸弹客背心类别：</Chinesesimp>
+    <Chinesesimp>（可选）炸弹客背心类名：</Chinesesimp>
     <Spanish>(Opcional) Clase de chaleco suicida:</Spanish>
     <French>(Optionnel) Classe de gilet de kamikaze:</French>
     <Portuguese>(Opcional) Classe de colete de homem-bomba:</Portuguese>
@@ -267,18 +273,26 @@
     <Portuguese>Classe de colete colocada nos homens-bomba. Aceita um único nome de classe ou uma lista separada por vírgulas, e um é escolhido aleatoriamente por homem-bomba. No valor padrão, usa o colete suicida de um mod carregado se houver, senão o colete suicida do ALiVE. Com qualquer colete exceto o colete suicida próprio de um mod, o homem-bomba leva cargas explosivas no peito. Exemplo: V_ALiVE_Suicide_Vest,V_Chestrig_khk,V_BandollierB_cbr</Portuguese>
     <Russian>Класс жилета, надеваемый на смертников. Принимает одно classname или список через запятую, и для каждого смертника выбирается один случайно. По умолчанию используется пояс смертника из загруженного мода, если он есть, иначе пояс смертника ALiVE. В любом жилете, кроме собственного пояса смертника мода, у смертника на груди видны заряды. Пример: V_ALiVE_Suicide_Vest,V_Chestrig_khk,V_BandollierB_cbr</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_BOMBER_DISPATCH">
     <English>Insurgents Send Bombers</English>
+    <Chinesesimp>叛乱分子派出炸弹客</Chinesesimp>
+    <Chinese>叛軍派出炸彈客</Chinese>
+    <Spanish>Los insurgentes envían terroristas suicidas</Spanish>
+    <French>Les insurgés envoient des kamikazes</French>
+    <Portuguese>Insurgentes enviam homens-bomba</Portuguese>
+    <Russian>Повстанцы посылают смертников</Russian>
 </Key>
 <Key ID="STR_ALIVE_IED_BOMBER_DISPATCH_COMMENT">
     <English>With an asymmetric AI Commander and a Bomber Threat above None: an insurgent group that has spotted a player 150 to 800 m away may send a suicide bomber at him, and with a VB-IED Threat above None, half the time a car bomb driven at him. At most one at a time for each player, then none for him, or for the players near him, for Bomber Wait minutes.</English>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_BOMBER_DISPATCH_WAIT">
     <English>Bomber Wait (minutes):</English>
     <Chinese>自殺炸彈客間隔（分鐘）：</Chinese>
     <Chinesesimp>自杀炸弹客间隔（分钟）：</Chinesesimp>
     <Spanish>Espera entre terroristas suicidas (minutos):</Spanish>
-    <French>Délai entre kamikazes (minutes) :</French>
+    <French>Délai entre kamikazes (minutes):</French>
     <Portuguese>Espera entre homens-bomba (minutos):</Portuguese>
     <Russian>Пауза между смертниками (минуты):</Russian>
 </Key>
@@ -297,26 +311,27 @@
     <Chinese>炸彈客間隔隨機幅度（%）：</Chinese>
     <Chinesesimp>炸弹客间隔随机幅度（%）：</Chinesesimp>
     <Spanish>Variación aleatoria de la espera (%):</Spanish>
-    <French>Variation aléatoire de l'attente (%) :</French>
+    <French>Variation aléatoire de l'attente (%):</French>
     <Portuguese>Variação aleatória da espera (%):</Portuguese>
     <Russian>Случайный разброс ожидания (%):</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_BOMBER_DISPATCH_SPREAD_COMMENT">
     <English>How much Bomber Wait varies, in percent, so players cannot time the next bomber. Each wait is picked at random up to this much shorter or longer: with Bomber Wait 10, a spread of 50 gives anything from 5 to 15 minutes. 0 to 100. Default 50. 0 is always the same wait.</English>
-    <Chinese>炸彈客間隔的變動幅度（百分比），讓玩家無法算準下一名炸彈客何時出現。每次間隔會在此幅度內隨機縮短或延長：間隔為 10 時，幅度 50 表示 5 到 15 分鐘之間。範圍 0 到 100。預設為 0（間隔固定不變）。</Chinese>
-    <Chinesesimp>炸弹客间隔的变动幅度（百分比），让玩家无法算准下一名炸弹客何时出现。每次间隔会在此幅度内随机缩短或延长：间隔为 10 时，幅度 50 表示 5 到 15 分钟之间。范围 0 到 100。默认为 0（间隔固定不变）。</Chinesesimp>
-    <Spanish>Cuánto varía la espera entre terroristas suicidas, en porcentaje, para que los jugadores no puedan prever el siguiente. Cada espera se elige al azar, hasta ese porcentaje más corta o más larga: con una espera de 10, una variación de 50 da entre 5 y 15 minutos. De 0 a 100. Por defecto 0 (siempre la misma espera).</Spanish>
-    <French>De combien varie l'attente entre deux kamikazes, en pourcentage, pour que les joueurs ne puissent pas prévoir le suivant. Chaque attente est tirée au hasard, jusqu'à ce pourcentage plus courte ou plus longue : avec une attente de 10, une variation de 50 donne entre 5 et 15 minutes. De 0 à 100. Par défaut 0 (toujours la même attente).</French>
-    <Portuguese>Quanto varia a espera entre homens-bomba, em percentagem, para que os jogadores não consigam prever o próximo. Cada espera é sorteada, até essa percentagem mais curta ou mais longa: com uma espera de 10, uma variação de 50 dá entre 5 e 15 minutos. De 0 a 100. Padrão 0 (sempre a mesma espera).</Portuguese>
-    <Russian>Насколько меняется ожидание между смертниками, в процентах, чтобы игроки не могли рассчитать появление следующего. Каждое ожидание выбирается случайно, короче или длиннее не более чем на этот процент: при ожидании 10 разброс 50 даёт от 5 до 15 минут. От 0 до 100. По умолчанию 0 (ожидание всегда одинаковое).</Russian>
+    <Chinese>炸彈客間隔的變動百分比，讓玩家無法預測下一個炸彈客。每次等待隨機最多延長或縮短此幅度：炸彈客間隔 10、幅度 50 時為 5 到 15 分鐘。0 到 100。預設 50。0 代表每次相同。</Chinese>
+    <Chinesesimp>自杀炸弹客间隔的浮动百分比，使玩家无法掐准下一个炸弹客。每次间隔在此幅度内随机缩短或延长：间隔为 10、浮动 50 时可得 5 到 15 分钟之间的任意值。0 到 100。默认 50。0 表示间隔始终相同。</Chinesesimp>
+    <Spanish>Cuánto varía la Espera entre terroristas suicidas, en porcentaje, para que los jugadores no puedan calcular cuándo llega el siguiente. Cada espera se elige al azar, hasta esa proporción más corta o más larga: con una espera de 10, una variación de 50 da entre 5 y 15 minutos. De 0 a 100. Por defecto, 50. Con 0 la espera es siempre la misma.</Spanish>
+    <French>Variation du Délai entre kamikazes, en pourcentage, pour que les joueurs ne puissent pas prévoir le prochain kamikaze. Chaque attente est tirée au hasard, plus courte ou plus longue d'au plus cette valeur: avec un délai de 10, une variation de 50 donne de 5 à 15 minutes. De 0 à 100. Par défaut 50. 0 donne toujours la même attente.</French>
+    <Portuguese>Quanto varia a espera entre homens-bomba, em porcentagem, para que os jogadores não consigam prever o próximo. Cada espera é sorteada, até essa porcentagem mais curta ou mais longa: com uma espera de 10, uma variação de 50 dá entre 5 e 15 minutos. De 0 a 100. Padrão 0 (sempre a mesma espera).</Portuguese>
+    <Russian>Насколько в процентах колеблется пауза между смертниками, чтобы игроки не могли угадать следующего. Каждая пауза выбирается случайно, короче или длиннее не более чем на это значение: при паузе 10 разброс 50 даёт от 5 до 15 минут. От 0 до 100. По умолчанию 50. 0 это всегда одна и та же пауза.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_BOMBER_DISPATCH_SHARE">
     <English>Bomber Wait Shared Within (m):</English>
     <Chinese>共用間隔範圍（公尺）：</Chinese>
     <Chinesesimp>共用间隔范围（米）：</Chinesesimp>
     <Spanish>Espera compartida en un radio de (m):</Spanish>
-    <French>Délai partagé dans un rayon de (m) :</French>
+    <French>Délai partagé dans un rayon de (m):</French>
     <Portuguese>Espera compartilhada num raio de (m):</Portuguese>
     <Russian>Общая пауза в радиусе (м):</Russian>
 </Key>
@@ -329,17 +344,45 @@
     <Portuguese>Quando um homem-bomba é enviado contra um jogador, todos os jogadores a esta distância em metros dele recebem a mesma espera, assim um grupo atrai um só e não um para cada. 0 para só o jogador visado. Padrão 150.</Portuguese>
     <Russian>Когда к игроку отправлен смертник, все игроки в этом радиусе (в метрах) от него получают ту же паузу, так что группа привлекает одного смертника, а не по одному на каждого. 0 — только для самого игрока. По умолчанию 150.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_DRONE_THREAT">
     <English>FPV Drone Threat:</English>
+    <Chinesesimp>FPV 无人机威胁:</Chinesesimp>
+    <Chinese>FPV 無人機威脅：</Chinese>
+    <Spanish>Amenaza de drones FPV:</Spanish>
+    <French>Menace de drones FPV:</French>
+    <Portuguese>Ameaça de drones FPV:</Portuguese>
+    <Russian>Угроза FPV-дронов:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_DRONE_THREAT_COMMENT">
     <English>Chance, checked every 30 seconds, that an AI Commander's group that has spotted a player of a hostile side launches an explosive quadcopter at them (with a Medium or Large warhead, at a crewed vehicle of a hostile side too, AI crews included). Within 150 m it swings in from a random side, weaving, and dives. None switches FPV drones off. Drones Launched By picks which AI Commanders' groups can launch them.</English>
+    <Chinesesimp>每 30 秒检查一次：发现敌对阵营玩家的 AI 指挥官小组向其放出爆炸四旋翼无人机的几率（中等或大型战斗部时，也会针对敌对阵营有人操作的载具，包括 AI 机组）。在 150 米内它从随机方向蛇形切入并俯冲。“无”关闭 FPV 无人机。“无人机发射者”决定哪些 AI 指挥官的小组可以发射。</Chinesesimp>
+    <Chinese>每 30 秒檢查一次：發現敵對陣營玩家的 AI 指揮官群組向其發射爆炸四軸無人機的機率（中型或大型彈頭時，也會針對敵對陣營有乘員的載具，包括 AI 乘員）。在 150 公尺內從隨機方向迂迴接近後俯衝。無則關閉 FPV 無人機。「無人機發射者」決定哪些 AI 指揮官的群組能發射。</Chinese>
+    <Spanish>Probabilidad, comprobada cada 30 segundos, de que un grupo de un Comandante IA que haya avistado a un jugador de un bando hostil le lance un cuadricóptero explosivo (con cabeza de guerra Media o Grande, también a un vehículo tripulado de un bando hostil, tripulaciones de IA incluidas). A menos de 150 m entra desde un lado aleatorio, zigzagueando, y se lanza en picado. Ninguno desactiva los drones FPV. Drones lanzados por elige qué grupos de Comandantes IA pueden lanzarlos.</Spanish>
+    <French>Chance, vérifiée toutes les 30 secondes, que le groupe d'un commandant IA qui a repéré un joueur d'un camp hostile lance sur lui un quadricoptère explosif (avec une charge Moyen ou Grande, aussi sur un véhicule occupé d'un camp hostile, équipages IA compris). À moins de 150 m, il arrive par un côté aléatoire en zigzaguant puis plonge. Aucun désactive les drones FPV. Drones lancés par choisit les commandants IA dont les groupes peuvent les lancer.</French>
+    <Portuguese>Chance, verificada a cada 30 segundos, de um grupo de um Comandante IA que avistou um jogador de um lado hostil lançar um quadricóptero explosivo contra ele (com ogiva Média ou Grande, também contra um veículo tripulado de um lado hostil, inclusive com tripulação da IA). A até 150 m, ele vem de um lado aleatório, ziguezagueando, e mergulha. Nenhum desativa os drones FPV. Drones lançados por define de quais Comandantes IA os grupos podem lançá-los.</Portuguese>
+    <Russian>Шанс, проверяемый каждые 30 секунд, что группа ИИ-командира, заметившая игрока враждебной стороны, запустит по нему взрывающийся квадрокоптер (с боевой частью «Средний» или «Большая» также по технике враждебной стороны с экипажем, включая экипажи ИИ). Ближе 150 м он заходит со случайной стороны, виляя, и пикирует. «Нет» выключает FPV-дроны. «Кто запускает дроны» определяет, группы каких ИИ-командиров могут их запускать.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_DRONE_LAUNCHERS">
     <English>Drones Launched By:</English>
+    <Chinesesimp>无人机发射者:</Chinesesimp>
+    <Chinese>無人機發射者：</Chinese>
+    <Spanish>Drones lanzados por:</Spanish>
+    <French>Drones lancés par:</French>
+    <Portuguese>Drones lançados por:</Portuguese>
+    <Russian>Кто запускает дроны:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_DRONE_LAUNCHERS_COMMENT">
     <English>Every AI Commander: groups of any AI Commander's side, whatever its control type, launch drones at players of a side hostile to theirs. Insurgent commanders only: only groups of AI Commanders set to Insurgency do. Suicide bombers always come from insurgents only.</English>
+    <Chinesesimp>所有 AI 指挥官：任何控制类型的 AI 指挥官阵营的小组都会向敌对阵营玩家发射无人机。仅叛军指挥官：只有设为叛乱的 AI 指挥官的小组会发射。自杀炸弹客始终只来自叛军。</Chinesesimp>
+    <Chinese>所有 AI 指揮官：任何控制類型的 AI 指揮官陣營之群組，向與其敵對陣營的玩家發射無人機。僅叛亂指揮官：只有設為叛亂的 AI 指揮官群組會這麼做。自殺炸彈客一律只來自叛軍。</Chinese>
+    <Spanish>Todos los Comandantes IA: los grupos del bando de cualquier Comandante IA, sea cual sea su tipo de control, lanzan drones contra jugadores de un bando hostil al suyo. Solo comandantes insurgentes: solo lo hacen los grupos de Comandantes IA en Insurgencia. Los terroristas suicidas vienen siempre solo de los insurgentes.</Spanish>
+    <French>Tous les commandants IA: les groupes de tout camp de commandant IA, quel que soit son type de contrôle, lancent des drones sur les joueurs d'un camp hostile au leur. Commandants insurgés uniquement: seuls les groupes des commandants IA réglés sur Insurrection le font. Les kamikazes viennent toujours des insurgés uniquement.</French>
+    <Portuguese>Todo Comandante IA: grupos do lado de qualquer Comandante IA, seja qual for o tipo de controle, lançam drones contra jogadores de um lado hostil. Só comandantes insurgentes: só grupos de Comandantes IA definidos como Insurgência fazem isso. Homens-bomba sempre vêm apenas de insurgentes.</Portuguese>
+    <Russian>Все ИИ-командиры: группы стороны любого ИИ-командира, каким бы ни был его тип управления, запускают дроны по игрокам враждебной им стороны. Только командиры повстанцев: только группы ИИ-командиров со стратегией «Повстанчество». Смертники всегда только от повстанцев.</Russian>
 </Key>
 <Key ID="STR_ALIVE_IED_DRONE_OPERATORS">
     <English>Drones Need A UAV Operator</English>
@@ -350,53 +393,145 @@
     <Portuguese>Drones precisam de um operador de VANT</Portuguese>
     <Russian>Дронам нужен оператор БПЛА</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_DRONE_OPERATORS_COMMENT">
     <English>Yes: only AI groups with a UAV operator in them launch drones. A soldier counts as one if they carry a UAV terminal or a drone in their backpack, or their class is a UAV operator, so modded factions work too. No: any group that has spotted a player can launch one. Roaming drones, launched from an objective, are not affected.</English>
-    <Chinese>是：只有編組中有無人機操作員的 AI 小隊才會發射無人機。攜帶無人機終端或背包裡裝著無人機，或兵種本身是無人機操作員的士兵都算，所以模組陣營也適用。否：任何發現玩家的小隊都可以發射。從據點發射的巡遊無人機不受影響。</Chinese>
-    <Chinesesimp>是：只有编组中有无人机操作员的 AI 小队才会发射无人机。携带无人机终端或背包里装着无人机，或兵种本身是无人机操作员的士兵都算，所以模组阵营也适用。否：任何发现玩家的小队都可以发射。从据点发射的巡游无人机不受影响。</Chinesesimp>
-    <Spanish>Sí: solo los grupos de IA con un operador de UAV lanzan drones. Cuenta como operador quien lleva una terminal de UAV o un dron en la mochila, o cuya clase es de operador de UAV, así que también funciona con facciones de mods. No: cualquier grupo que haya visto a un jugador puede lanzar uno. Los drones errantes, lanzados desde un objetivo, no cambian.</Spanish>
-    <French>Oui : seuls les groupes d'IA avec un opérateur de drone lancent des drones. Compte comme opérateur un soldat qui porte un terminal de drone ou un drone dans son sac à dos, ou dont la classe est opérateur de drone, donc les factions de mods fonctionnent aussi. Non : tout groupe qui a repéré un joueur peut en lancer un. Les drones errants, lancés depuis un objectif, ne changent pas.</French>
+    <Chinese>是：只有編組中有無人機操作員的 AI 小隊才會發射無人機。攜帶無人機終端或背包裡裝著無人機，或兵種本身是無人機操作員的士兵都算，所以模組派系也適用。否：任何發現玩家的小隊都可以發射。從據點發射的巡遊無人機不受影響。</Chinese>
+    <Chinesesimp>是：只有编组中有无人机操作员的 AI 小队才会发射无人机。携带无人机终端或背包里装着无人机，或兵种本身是无人机操作员的士兵都算，所以模组派系也适用。否：任何发现玩家的小队都可以发射。从据点发射的巡游无人机不受影响。</Chinesesimp>
+    <Spanish>Sí: solo los grupos de IA con un operador de UAV lanzan drones. Cuenta como operador quien lleva una terminal de UAV o un dron en la mochila, o cuya clase es de operador de UAV, así que también funciona con facciones de mods. No: cualquier grupo que haya visto a un jugador puede lanzar uno. Los drones merodeadores, lanzados desde un objetivo, no cambian.</Spanish>
+    <French>Oui: seuls les groupes d'IA avec un opérateur de drone lancent des drones. Compte comme opérateur un soldat qui porte un terminal de drone ou un drone dans son sac à dos, ou dont la classe est opérateur de drone, donc les factions de mods fonctionnent aussi. Non: tout groupe qui a repéré un joueur peut en lancer un. Les drones errants, lancés depuis un objectif, ne changent pas.</French>
     <Portuguese>Sim: só grupos de IA com um operador de VANT lançam drones. Conta como operador quem leva um terminal de VANT ou um drone na mochila, ou cuja classe é de operador de VANT, por isso facções de mods também funcionam. Não: qualquer grupo que tenha visto um jogador pode lançar um. Drones errantes, lançados de um objetivo, não mudam.</Portuguese>
     <Russian>Да: дроны запускают только группы ИИ с оператором БПЛА. Оператором считается боец с терминалом БПЛА или дроном в рюкзаке, а также боец класса оператора БПЛА, поэтому это работает и для фракций из модов. Нет: дрон может запустить любая группа, заметившая игрока. Бродячих дронов, запускаемых с объекта, это не касается.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_DRONE_ROAM">
     <English>Roaming Drones:</English>
+    <Chinesesimp>游荡无人机:</Chinesesimp>
+    <Chinese>遊蕩無人機：</Chinese>
+    <Spanish>Drones merodeadores:</Spanish>
+    <French>Drones en maraude:</French>
+    <Portuguese>Drones errantes:</Portuguese>
+    <Russian>Барражирующие дроны:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_DRONE_ROAM_COMMENT">
     <English>Chance, checked every 30 seconds for each player, of a drone launched from an objective held by a side hostile to them, 400 m to 2 km away. It searches the ground round the objective, then round where its side last knew a player to be, and goes after the first hostile player it sees within 300 m (or, with a Medium or Large warhead, the first crewed hostile vehicle). It uses the same limits as the other drones (Most Drones At Once, Drone Wait, Drones Launched By). None switches roaming drones off.</English>
+    <Chinesesimp>每 30 秒对每名玩家检查一次：从敌对阵营控制、距其 400 米到 2 公里的目标发射无人机的几率。它先搜索目标周围地面，再搜索其阵营最后获知有玩家的位置周围，追击 300 米内看到的第一名敌对玩家（中等或大型战斗部时，或第一辆有人操作的敌对载具）。它使用与其他无人机相同的限制（同时最多无人机数、无人机等待、无人机发射者）。“无”关闭游荡无人机。</Chinesesimp>
+    <Chinese>每 30 秒對每位玩家檢查一次：從敵對陣營佔據的目標（400 公尺到 2 公里外）發射無人機的機率。它先搜索目標周圍，再搜索己方最後得知玩家位置的周圍，追擊 300 公尺內發現的第一個敵方玩家（中型或大型彈頭時則為第一輛有乘員的敵方載具）。與其他無人機使用相同限制（同時無人機上限、無人機等待時間、無人機發射者）。無則關閉遊蕩無人機。</Chinese>
+    <Spanish>Probabilidad, comprobada cada 30 segundos para cada jugador, de que se lance un dron desde un objetivo controlado por un bando hostil a él, a entre 400 m y 2 km. Registra el terreno alrededor del objetivo, después alrededor de donde su bando supo por última vez que había un jugador, y va a por el primer jugador hostil que vea a menos de 300 m (o, con cabeza de guerra Media o Grande, el primer vehículo hostil tripulado). Usa los mismos límites que los demás drones (Máximo de drones a la vez, Espera de drones, Drones lanzados por). Ninguno desactiva los drones merodeadores.</Spanish>
+    <French>Chance, vérifiée toutes les 30 secondes pour chaque joueur, qu'un drone soit lancé depuis un objectif tenu par un camp hostile à ce joueur, à une distance de 400 m à 2 km. Il fouille le terrain autour de l'objectif, puis là où son camp a repéré un joueur en dernier, et s'en prend au premier joueur hostile qu'il voit à moins de 300 m (ou, avec une charge Moyen ou Grande, au premier véhicule hostile occupé). Il obéit aux mêmes limites que les autres drones (Nombre de drones max à la fois, Attente entre drones, Drones lancés par). Aucun désactive les drones en maraude.</French>
+    <Portuguese>Chance, verificada a cada 30 segundos para cada jogador, de um drone ser lançado de um objetivo mantido por um lado hostil, a 400 m a 2 km de distância. Ele vasculha o terreno em volta do objetivo, depois em volta de onde o lado dele sabia pela última vez que havia um jogador, e vai atrás do primeiro jogador hostil que vê num raio de 300 m (ou, com ogiva Média ou Grande, do primeiro veículo hostil tripulado). Usa os mesmos limites dos outros drones (Máx. de drones ao mesmo tempo, Espera entre drones, Drones lançados por). Nenhum desativa os drones errantes.</Portuguese>
+    <Russian>Шанс, проверяемый каждые 30 секунд для каждого игрока, что с объекта враждебной ему стороны в 400 м - 2 км будет запущен дрон. Он обыскивает местность вокруг объекта, затем вокруг места, где его сторона в последний раз видела игрока, и идёт на первого замеченного враждебного игрока в пределах 300 м (или, с боевой частью «Средний» или «Большая», на первую вражескую технику с экипажем). Действуют те же ограничения, что и для других дронов («Макс. дронов одновременно», «Пауза между дронами», «Кто запускает дроны»). «Нет» выключает барражирующие дроны.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_DRONE_DROPPER">
     <English>Dropper Drones:</English>
+    <Chinesesimp>投弹无人机:</Chinesesimp>
+    <Chinese>投彈無人機：</Chinese>
+    <Spanish>Drones lanzadores:</Spanish>
+    <French>Drones largueurs:</French>
+    <Portuguese>Drones lançadores de granadas:</Portuguese>
+    <Russian>Сбрасывающие дроны:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_DRONE_DROPPER_COMMENT">
     <English>How many of the drones launched are droppers instead of FPV drones. A dropper flies to its target the same way, then hovers about 30 m over it and drops 2 or 3 grenades, leading a moving target, then flies back to where it was launched, in sight and open to fire on the way, and is removed there. It holds a drop while anyone friendly to its side is within 15 m of where it would land, or while its target is under a roof. Jammers stop it as they stop an FPV drone: a jammed dropper falls with its grenades still on it. It uses the same limits as the other drones. None makes every drone an FPV drone.</English>
+    <Chinesesimp>发射的无人机中有多少是投弹机而非 FPV 无人机。投弹机以同样方式飞向目标，然后在目标上方约 30 米悬停，投下 2 或 3 枚手榴弹（对移动目标打提前量），之后飞回发射点，途中处于可见状态并可被射击，到达后移除。当落点 15 米内有任何己方友军，或目标处于屋顶下时，它会暂不投弹。干扰器对它和对 FPV 无人机一样有效：被干扰的投弹机连同身上的手榴弹一起坠落。它使用与其他无人机相同的限制。“无”则所有无人机都是 FPV 无人机。</Chinesesimp>
+    <Chinese>發射的無人機中有多少是投彈機而非 FPV 無人機。投彈機以相同方式飛向目標，然後在上方約 30 公尺懸停，投下 2 或 3 枚手榴彈並對移動目標做提前量，接著飛回發射點（途中可見且可被射擊）並在那裡移除。若彈著點 15 公尺內有友軍，或目標在屋頂下，它會暫緩投彈。干擾器對它的阻擋方式與 FPV 無人機相同：被干擾的投彈機會帶著未投的手榴彈墜落。使用與其他無人機相同的限制。無代表每架都是 FPV 無人機。</Chinese>
+    <Spanish>Cuántos de los drones lanzados son lanzadores en lugar de drones FPV. Un dron lanzador vuela hasta su objetivo del mismo modo, se queda suspendido a unos 30 m sobre él y suelta 2 o 3 granadas, adelantándose a un objetivo en movimiento; después vuelve al punto desde el que se lanzó, a la vista y expuesto al fuego por el camino, y allí se elimina. Retiene la granada mientras haya alguien aliado de su bando a menos de 15 m de donde caería, o mientras el objetivo esté bajo techo. Los inhibidores lo detienen igual que a un dron FPV: un lanzador inhibido cae con las granadas aún encima. Usa los mismos límites que los demás drones. Ninguno convierte todos los drones en drones FPV.</Spanish>
+    <French>Proportion des drones lancés qui sont des largueurs au lieu de drones FPV. Un largueur vole jusqu'à sa cible de la même façon, puis reste en vol stationnaire à environ 30 m au-dessus et lâche 2 ou 3 grenades en anticipant une cible en mouvement, puis retourne à son point de lancement, à découvert et exposé aux tirs en chemin, où il est retiré. Il retient son largage tant qu'un allié de son camp est à moins de 15 m du point d'impact prévu, ou tant que sa cible est sous un toit. Les brouilleurs l'arrêtent comme un drone FPV: un largueur brouillé tombe avec ses grenades encore accrochées. Il obéit aux mêmes limites que les autres drones. Aucun fait de chaque drone un drone FPV.</French>
+    <Portuguese>Quantos dos drones lançados são lançadores de granadas em vez de drones FPV. Um lançador voa até o alvo do mesmo jeito, depois paira cerca de 30 m acima e solta 2 ou 3 granadas, compensando um alvo em movimento, então volta para onde foi lançado, à vista e exposto a tiros no caminho, e é removido lá. Ele segura o lançamento enquanto alguém amigo do seu lado estiver a até 15 m de onde a granada cairia, ou enquanto o alvo estiver sob um teto. Bloqueadores o param como param um drone FPV: um lançador bloqueado cai com as granadas ainda nele. Usa os mesmos limites dos outros drones. Nenhum torna todo drone um FPV.</Portuguese>
+    <Russian>Сколько из запущенных дронов сбрасывают гранаты вместо того, чтобы быть FPV-дронами. Такой дрон летит к цели так же, затем зависает примерно в 30 м над ней и сбрасывает 2 или 3 гранаты с упреждением по движущейся цели, потом летит назад к месту запуска, на виду и под огнём по пути, и там удаляется. Он не сбрасывает, пока кто-то дружественный его стороне находится в 15 м от точки падения или пока цель под крышей. Подавители останавливают его, как FPV-дрон: заглушенный дрон падает с гранатами на борту. Действуют те же ограничения, что и для других дронов. «Нет» делает каждый дрон FPV-дроном.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_DRONE_MAX">
     <English>Most Drones At Once:</English>
+    <Chinesesimp>同时最多无人机数:</Chinesesimp>
+    <Chinese>同時無人機上限：</Chinese>
+    <Spanish>Máximo de drones a la vez:</Spanish>
+    <French>Nombre de drones max à la fois:</French>
+    <Portuguese>Máx. de drones ao mesmo tempo:</Portuguese>
+    <Russian>Макс. дронов одновременно:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_DRONE_MAX_COMMENT">
     <English>The most FPV drones in the air at one time across the mission. Blank or below zero keeps the default. Default 2.</English>
+    <Chinesesimp>整个任务中同一时间空中最多的 FPV 无人机数量。留空或小于零则保持默认值。默认 2。</Chinesesimp>
+    <Chinese>整場任務中同時在空中的 FPV 無人機上限。空白或小於零保留預設值。預設 2。</Chinese>
+    <Spanish>El máximo de drones FPV en el aire a la vez en toda la misión. En blanco o por debajo de cero mantiene el valor por defecto. Por defecto, 2.</Spanish>
+    <French>Nombre maximal de drones FPV en vol en même temps sur toute la mission. Vide ou inférieur à zéro conserve la valeur par défaut. Par défaut 2.</French>
+    <Portuguese>O máximo de drones FPV no ar ao mesmo tempo na missão. Em branco ou abaixo de zero mantém o padrão. Padrão 2.</Portuguese>
+    <Russian>Наибольшее число FPV-дронов в воздухе одновременно по всей миссии. Пустое поле или значение ниже нуля оставляет значение по умолчанию. По умолчанию 2.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_DRONE_WAIT">
     <English>Drone Wait (minutes):</English>
+    <Chinesesimp>无人机等待 (分钟):</Chinesesimp>
+    <Chinese>無人機等待時間（分鐘）：</Chinese>
+    <Spanish>Espera de drones (minutos):</Spanish>
+    <French>Attente entre drones (minutes):</French>
+    <Portuguese>Espera entre drones (min):</Portuguese>
+    <Russian>Пауза между дронами (минуты):</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_DRONE_WAIT_COMMENT">
     <English>Minutes before the same player, or anyone within Bomber Wait Shared Within of them, can be sent another drone; the group that launched it waits as long. Default 10.</English>
+    <Chinesesimp>同一名玩家，或其“共用间隔范围”内的任何人，要过多少分钟才会再次被派出无人机攻击；放飞无人机的小组也要等同样长的时间。默认 10。</Chinesesimp>
+    <Chinese>同一玩家（或在「共用間隔範圍」內的任何人）再次被派無人機前的分鐘數；發射它的群組也要等同樣時間。預設 10。</Chinese>
+    <Spanish>Minutos antes de que al mismo jugador, o a cualquiera dentro de la distancia de Espera compartida de él, se le pueda enviar otro dron; el grupo que lo lanzó espera lo mismo. Por defecto, 10.</Spanish>
+    <French>Nombre de minutes avant que le même joueur, ou quiconque dans le Délai partagé dans un rayon de lui, puisse se voir envoyer un autre drone; le groupe qui l'a lancé attend autant. Par défaut 10.</French>
+    <Portuguese>Minutos antes que o mesmo jogador, ou qualquer um a até a distância de Espera compartilhada dele, possa receber outro drone; o grupo que o lançou espera o mesmo tempo. Padrão 10.</Portuguese>
+    <Russian>Сколько минут должно пройти, прежде чем по тому же игроку или по любому в радиусе «Общая пауза в радиусе» от него можно отправить другой дрон; запустившая группа ждёт столько же. По умолчанию 10.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_DRONE_RANGE">
     <English>Drone Launch Range (m):</English>
+    <Chinesesimp>无人机发射距离 (米):</Chinesesimp>
+    <Chinese>無人機發射距離（公尺）：</Chinese>
+    <Spanish>Alcance de lanzamiento de drones (m):</Spanish>
+    <French>Portée de lancement des drones (m):</French>
+    <Portuguese>Alcance de lançamento (m):</Portuguese>
+    <Russian>Дальность запуска дронов (м):</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_DRONE_RANGE_COMMENT">
     <English>Groups further than this from a player do not launch a drone. They never launch from closer than 300 m, so 300 or less means no drones. Default 2000.</English>
+    <Chinesesimp>距离玩家超过此距离的小组不会放飞无人机。小组也从不在 300 米以内放飞，因此设为 300 或更小就不会有无人机。默认 2000。</Chinesesimp>
+    <Chinese>距玩家超過此距離的群組不發射無人機。它們絕不在 300 公尺內發射，因此 300 或更小代表沒有無人機。預設 2000。</Chinese>
+    <Spanish>Los grupos que estén más lejos que esto de un jugador no lanzan drones. Nunca los lanzan desde menos de 300 m, así que 300 o menos significa que no hay drones. Por defecto, 2000.</Spanish>
+    <French>Les groupes plus éloignés que cela d'un joueur ne lancent pas de drone. Ils ne lancent jamais à moins de 300 m: 300 ou moins signifie donc aucun drone. Par défaut 2000.</French>
+    <Portuguese>Grupos mais longe que isto de um jogador não lançam drone. Eles nunca lançam a menos de 300 m, então 300 ou menos significa nenhum drone. Padrão 2000.</Portuguese>
+    <Russian>Группы дальше этого расстояния от игрока дрон не запускают. Ближе 300 м они не запускают никогда, так что 300 и меньше означает отсутствие дронов. По умолчанию 2000.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_DRONE_BATTERY">
     <English>Drone Battery (minutes):</English>
+    <Chinesesimp>无人机电池 (分钟):</Chinesesimp>
+    <Chinese>無人機電池（分鐘）：</Chinese>
+    <Spanish>Batería del dron (minutos):</Spanish>
+    <French>Autonomie des drones (minutes):</French>
+    <Portuguese>Bateria do drone (min):</Portuguese>
+    <Russian>Батарея дрона (минуты):</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_DRONE_BATTERY_COMMENT">
     <English>How long a drone can fly. When it runs out the drone comes down, and Chance To Explode When Downed decides whether it goes off. Blank or under 1 keeps the default. Default 10.</English>
+    <Chinesesimp>无人机最长能飞多久。时间耗尽后无人机会落地，是否爆炸由“被击落时爆炸几率”决定。留空或小于 1 则保持默认值。默认 10。</Chinesesimp>
+    <Chinese>無人機可飛行的時間。時間用盡時無人機墜下，由「擊落時爆炸機率」決定是否引爆。空白或小於 1 保留預設值。預設 10。</Chinese>
+    <Spanish>Cuánto tiempo puede volar un dron. Cuando se agota, el dron cae, y Probabilidad de explotar al ser derribado decide si estalla. En blanco o menos de 1 mantiene el valor por defecto. Por defecto, 10.</Spanish>
+    <French>Durée de vol possible d'un drone. Quand elle est écoulée, le drone tombe, et Chance d'explosion si abattu décide s'il explose. Vide ou inférieur à 1 conserve la valeur par défaut. Par défaut 10.</French>
+    <Portuguese>Quanto tempo um drone consegue voar. Quando acaba, o drone cai, e Chance de explodir ao ser abatido decide se ele detona. Em branco ou menos de 1 mantém o padrão. Padrão 10.</Portuguese>
+    <Russian>Сколько дрон может летать. Когда время выходит, дрон снижается, а «Шанс взрыва при сбитии» решает, взорвётся ли он. Пустое поле или меньше 1 оставляет значение по умолчанию. По умолчанию 10.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_DRONE_CHARGE">
     <English>Drone Warhead:</English>
+    <Chinesesimp>无人机战斗部:</Chinesesimp>
+    <Chinese>無人機彈頭：</Chinese>
+    <Spanish>Cabeza de guerra del dron:</Spanish>
+    <French>Charge du drone:</French>
+    <Portuguese>Ogiva do drone:</Portuguese>
+    <Russian>Боевая часть дрона:</Russian>
 </Key>
 <Key ID="STR_ALIVE_IED_DRONE_TARGETS">
     <English>Drone Targets</English>
@@ -470,13 +605,14 @@
     <Portuguese>Alta (ataca veículos por cima)</Portuguese>
     <Russian>Высокое (атакует технику сверху)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_DRONE_EVASION_OFF">
     <English>Off</English>
     <Chinese>關閉</Chinese>
     <Chinesesimp>关闭</Chinesesimp>
     <Spanish>Desactivada</Spanish>
     <French>Désactivé</French>
-    <Portuguese>Desligada</Portuguese>
+    <Portuguese>Desativada</Portuguese>
     <Russian>Выключено</Russian>
 </Key>
 <Key ID="STR_ALIVE_IED_DRONE_LEVEL_NORMAL">
@@ -488,22 +624,24 @@
     <Portuguese>Normal</Portuguese>
     <Russian>Обычное</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_DRONE_DETECT">
     <English>Drone Detectability</English>
     <Chinese>無人機被發現的難易度</Chinese>
     <Chinesesimp>无人机被发现的难易度</Chinesesimp>
     <Spanish>Detectabilidad de los drones</Spanish>
     <French>Détectabilité des drones</French>
-    <Portuguese>Detetabilidade dos drones</Portuguese>
+    <Portuguese>Detectabilidade dos drones</Portuguese>
     <Russian>Заметность дронов</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_DRONE_DETECT_COMMENT">
     <English>How soon AI soldiers notice a drone. Very low: most only notice it when it is almost on them. Vehicle gunners still pick it up from 400 m away, and players see and hear it the same at both settings.</English>
     <Chinese>AI士兵多快會發現無人機。非常低：大多數人要等它幾乎到面前才會發現。載具砲手仍會在400公尺外發現它，而無論哪個設定，玩家看到和聽到的都一樣。</Chinese>
     <Chinesesimp>AI士兵多快会发现无人机。非常低：大多数人要等它几乎到面前才会发现。载具炮手仍会在400米外发现它，而无论哪个设置，玩家看到和听到的都一样。</Chinesesimp>
     <Spanish>Lo pronto que los soldados de la IA detectan un dron. Muy baja: la mayoría solo lo nota cuando ya lo tiene encima. Los artilleros de vehículos lo siguen detectando a 400 m, y los jugadores lo ven y lo oyen igual con los dos ajustes.</Spanish>
     <French>À quel moment les soldats IA remarquent un drone. Très faible: la plupart ne le remarquent que lorsqu'il est presque sur eux. Les tireurs de véhicules le repèrent toujours à 400 m, et les joueurs le voient et l'entendent de la même façon avec les deux réglages.</French>
-    <Portuguese>Quando é que os soldados da IA dão por um drone. Muito baixa: a maioria só dá por ele quando já está quase em cima. Os atiradores dos veículos continuam a detetá-lo a 400 m, e os jogadores veem-no e ouvem-no da mesma forma nas duas opções.</Portuguese>
+    <Portuguese>Quando os soldados da IA percebem um drone. Muito baixa: a maioria só o percebe quando já está quase em cima. Os atiradores dos veículos continuam a detectá-lo a 400 m, e os jogadores veem-no e ouvem-no da mesma forma nas duas opções.</Portuguese>
     <Russian>Как скоро солдаты ИИ замечают дрон. Очень низкая: большинство замечает его, только когда он почти рядом. Стрелки техники по-прежнему замечают его с 400 м, а игроки видят и слышат его одинаково при обеих настройках.</Russian>
 </Key>
 <Key ID="STR_ALIVE_IED_DRONE_DETECT_NORMAL">
@@ -533,13 +671,14 @@
     <Portuguese>Drones FPV com o LAFS carregado</Portuguese>
     <Russian>FPV-дроны при загруженном LAFS</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_DRONE_LAFS_OFF">
     <English>Off (LAFS only)</English>
     <Chinese>關閉（僅LAFS）</Chinese>
     <Chinesesimp>关闭（仅LAFS）</Chinesesimp>
     <Spanish>Desactivados (solo LAFS)</Spanish>
     <French>Désactivés (LAFS seul)</French>
-    <Portuguese>Desligados (apenas LAFS)</Portuguese>
+    <Portuguese>Desativados (apenas LAFS)</Portuguese>
     <Russian>Выкл. (только LAFS)</Russian>
 </Key>
 <Key ID="STR_ALIVE_IED_DRONE_LAFS_BOTH">
@@ -551,13 +690,14 @@
     <Portuguese>Ambos</Portuguese>
     <Russian>Оба</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_DRONE_LAFS_COMMENT">
     <English>Only matters when the Light AI Fire Support mod (LAFS) is loaded, which has FPV drones of its own. Off (the default) launches no ALiVE FPV drones, so the two mods do not both send drones at the players. Both keeps the ALiVE drones as set above alongside the LAFS ones. Without LAFS this setting does nothing.</English>
     <Chinese>僅在載入Light AI Fire Support模組（LAFS）時有效，該模組有自己的FPV無人機。關閉（預設）：ALiVE不發射FPV無人機，兩個模組不會同時向玩家派出無人機。兩者：保留上方設定的ALiVE無人機，與LAFS的無人機並存。未載入LAFS時此設定無作用。</Chinese>
     <Chinesesimp>仅在加载Light AI Fire Support模组（LAFS）时有效，该模组有自己的FPV无人机。关闭（默认）：ALiVE不发射FPV无人机，两个模组不会同时向玩家派出无人机。两者：保留上方设置的ALiVE无人机，与LAFS的无人机并存。未加载LAFS时此设置无作用。</Chinesesimp>
     <Spanish>Solo importa cuando está cargado el mod Light AI Fire Support (LAFS), que tiene sus propios drones FPV. Desactivados (por defecto) no lanza drones FPV de ALiVE, para que los dos mods no envíen drones a la vez contra los jugadores. Ambos mantiene los drones de ALiVE configurados arriba junto a los de LAFS. Sin LAFS este ajuste no hace nada.</Spanish>
     <French>Ne compte que lorsque le mod Light AI Fire Support (LAFS) est chargé, qui a ses propres drones FPV. Désactivés (par défaut) ne lance aucun drone FPV d'ALiVE, pour que les deux mods n'envoient pas tous deux des drones sur les joueurs. Les deux garde les drones d'ALiVE réglés ci-dessus à côté de ceux de LAFS. Sans LAFS ce réglage ne fait rien.</French>
-    <Portuguese>Só conta quando o mod Light AI Fire Support (LAFS) está carregado, que tem os seus próprios drones FPV. Desligados (o padrão) não lança drones FPV do ALiVE, para que os dois mods não enviem drones ao mesmo tempo contra os jogadores. Ambos mantém os drones do ALiVE definidos acima ao lado dos do LAFS. Sem o LAFS esta opção não faz nada.</Portuguese>
+    <Portuguese>Só conta quando o mod Light AI Fire Support (LAFS) está carregado, que tem os seus próprios drones FPV. Desativados (o padrão) não lança drones FPV do ALiVE, para que os dois mods não enviem drones ao mesmo tempo contra os jogadores. Ambos mantém os drones do ALiVE definidos acima ao lado dos do LAFS. Sem o LAFS esta opção não faz nada.</Portuguese>
     <Russian>Действует только при загруженном моде Light AI Fire Support (LAFS), у которого есть свои FPV-дроны. Выкл. (по умолчанию): ALiVE не запускает FPV-дроны, чтобы два мода не отправляли дроны на игроков одновременно. Оба: дроны ALiVE с настройками выше работают вместе с дронами LAFS. Без LAFS эта настройка ничего не делает.</Russian>
 </Key>
 <Key ID="STR_ALIVE_IED_DRONE_ABANDONED">
@@ -596,47 +736,105 @@
     <Portuguese>Apenas drones médios e grandes. Um drone pode ser enviado contra um jogador num barco, e um drone em busca também ataca barcos tripulados de um lado hostil que veja a menos de 300 m. Um drone que não se aproxima 100 m de um barco num minuto desiste e cai.</Portuguese>
     <Russian>Только средние и большие дроны. Дрон может быть отправлен на игрока в лодке, а ищущий дрон также атакует лодки с экипажем враждебной стороны, которые видит в пределах 300 м. Дрон, не сблизившийся с лодкой на 100 м за минуту, прекращает погоню и падает.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_DRONE_CHARGE_COMMENT">
     <English>Small: a grenade, enough for a man but not a vehicle; these drones go after men only. Medium: a rocket warhead that destroys most vehicles. Large: an anti-tank warhead that destroys tanks. Medium and Large drones also go after crewed vehicles of a hostile side, AI crews included; empty ones only with Drones Also Hit Abandoned Vehicles.</English>
+    <Chinesesimp>小：一枚手榴弹，足以对付人员但对付不了载具；这种无人机只攻击人员。中等：火箭弹战斗部，可摧毁大多数载具。大型：反坦克战斗部，可摧毁坦克。中等和大型无人机也会攻击敌对阵营有乘员的载具，包括 AI 乘员；空载具只有在开启“无人机也攻击被弃置的载具”时才会攻击。</Chinesesimp>
+    <Chinese>小型：一枚手榴彈，足以對付人員但對付不了載具；這類無人機只追擊人員。中型：可摧毀多數載具的火箭彈頭。大型：可摧毀戰車的反戰車彈頭。中型和大型無人機也會追擊敵對陣營有乘員的載具（包括 AI 乘員）；空車僅在開啟「無人機也攻擊被棄置的載具」時。</Chinese>
+    <Spanish>Pequeña: una granada, suficiente para un hombre pero no para un vehículo; estos drones solo van a por personas. Media: una cabeza de guerra de cohete que destruye la mayoría de vehículos. Grande: una cabeza de guerra antitanque que destruye tanques. Los drones con cabeza Media o Grande también van a por vehículos tripulados de un bando hostil, tripulaciones de IA incluidas; los vacíos solo con Los drones también atacan vehículos abandonados.</Spanish>
+    <French>Petite: une grenade, suffisante contre un homme mais pas un véhicule; ces drones ne visent que les hommes. Moyen: une charge de roquette qui détruit la plupart des véhicules. Grande: une charge antichar qui détruit les chars. Les drones à charge Moyen ou Grande visent aussi les véhicules occupés d'un camp hostile, équipages IA compris; les véhicules vides seulement avec Les drones frappent aussi les véhicules abandonnés.</French>
+    <Portuguese>Pequena: uma granada, suficiente para um homem, mas não para um veículo; esses drones só vão atrás de homens. Média: uma ogiva de foguete que destrói a maioria dos veículos. Grande: uma ogiva antitanque que destrói tanques. Drones Média e Grande também vão atrás de veículos tripulados de um lado hostil, inclusive com tripulação da IA; vazios, só com Os drones também atacam veículos abandonados.</Portuguese>
+    <Russian>Малая: граната, достаточно для человека, но не для техники; такие дроны охотятся только на людей. Средний: ракетная боевая часть, уничтожающая большинство машин. Большая: противотанковая боевая часть, уничтожающая танки. Дроны с боевой частью «Средний» и «Большая» также атакуют технику враждебной стороны с экипажем, включая экипажи ИИ; пустую технику только с настройкой «Дроны также атакуют брошенную технику».</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_DRONE_JAMMED">
     <English>Jammers Stop Drones:</English>
+    <Chinesesimp>干扰器可阻止无人机:</Chinesesimp>
+    <Chinese>干擾器可阻擋無人機：</Chinese>
+    <Spanish>Los inhibidores frenan drones:</Spanish>
+    <French>Les brouilleurs arrêtent les drones:</French>
+    <Portuguese>Bloqueadores param drones:</Portuguese>
+    <Russian>Подавители останавливают дроны:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_DRONE_JAMMED_COMMENT">
     <English>A working jammer near the drone (a vehicle's within Jammer Radius, a carried one within Carried Jammer Radius, see IED THREAT, a Crows Electronic Warfare drone jammer, a Sania or Volnorez that Sania &amp; Volnorez EW or Electronic Warfare REDUX has switched on, an EW Drone Jammer jamming it, or Grouse's Counter-Drone Suite knocking it out) makes it lose its signal and drop without exploding. A drone whose AI pilot is killed or whose fuel is drained by another mod's jammer drops the same way, whatever this is set to.</English>
+    <Chinesesimp>无人机附近有正在工作的干扰器（载具上的在“干扰器半径”内，随身携带的在“随身干扰器半径”内，见 IED 威胁；Crows Electronic Warfare 的无人机干扰器；由 Sania &amp; Volnorez EW 或 Electronic Warfare REDUX 开启的 Sania 或 Volnorez；正在干扰它的 EW Drone Jammer；或将它击落的 Grouse 的 Counter-Drone Suite）时，它会失去信号并坠落，但不爆炸。无论此项如何设置，AI 操作手被击杀、或电量被其他模组的干扰器耗尽的无人机也会以同样方式坠落。</Chinesesimp>
+    <Chinese>無人機附近運作中的干擾器（載具的在「干擾器半徑」內、隨身的在「隨身干擾器半徑」內，見「IED 威脅」、Crows Electronic Warfare 無人機干擾器、由 Sania &amp; Volnorez EW 或 Electronic Warfare REDUX 開啟的 Sania 或 Volnorez、正在干擾它的 EW Drone Jammer，或將其擊落的 Grouse's Counter-Drone Suite）會使它失去訊號並墜落而不爆炸。AI 操作員被擊殺或燃料被其他模組的干擾器耗盡的無人機同樣墜落，不論此項如何設定。</Chinese>
+    <Spanish>Un inhibidor en funcionamiento cerca del dron (el de un vehículo dentro del radio del inhibidor, uno portátil dentro del radio del inhibidor portátil, ver AMENAZA DE IED, un inhibidor de drones de Crows Electronic Warfare, un Sania o Volnorez que Sania &amp; Volnorez EW o Electronic Warfare REDUX tenga encendido, un EW Drone Jammer que lo esté inhibiendo, o la Counter-Drone Suite de Grouse dejándolo fuera de combate) le hace perder la señal y caer sin explotar. Un dron cuyo piloto de IA muere o cuyo combustible agota el inhibidor de otro mod cae del mismo modo, sea cual sea este ajuste.</Spanish>
+    <French>Un brouilleur en marche près du drone (celui d'un véhicule dans le Rayon du brouilleur, un brouilleur porté dans le Rayon du brouilleur porté, voir MENACE IED, un brouilleur de drones Crows Electronic Warfare, un Sania ou Volnorez activé par Sania &amp; Volnorez EW ou Electronic Warfare REDUX, un EW Drone Jammer qui le brouille, ou le Counter-Drone Suite de Grouse qui le neutralise) lui fait perdre son signal et tomber sans exploser. Un drone dont le pilote IA est tué ou dont le carburant est vidé par le brouilleur d'un autre mod tombe de la même façon, quel que soit ce réglage.</French>
+    <Portuguese>Um bloqueador em funcionamento perto do drone (o de um veículo dentro do Raio do bloqueador, um portátil dentro do Raio do bloqueador portátil, veja AMEAÇA DE IED, um bloqueador de drones do Crows Electronic Warfare, um Sania ou Volnorez ligado pelo Sania &amp; Volnorez EW ou Electronic Warfare REDUX, um EW Drone Jammer interferindo nele, ou o Counter-Drone Suite do Grouse derrubando-o) faz o drone perder o sinal e cair sem explodir. Um drone cujo piloto de IA é morto, ou cujo combustível é drenado pelo bloqueador de outro mod, cai do mesmo jeito, seja qual for esta configuração.</Portuguese>
+    <Russian>Работающий подавитель рядом с дроном (на технике в пределах «Радиус подавителя», переносной в пределах «Радиус переносного подавителя», см. УГРОЗА СВУ, подавитель дронов Crows Electronic Warfare, Sania или Volnorez, включённые Sania &amp; Volnorez EW или Electronic Warfare REDUX, глушащий его EW Drone Jammer или сбивающий его Grouse's Counter-Drone Suite) заставляет дрон потерять сигнал и упасть без взрыва. Дрон, чей пилот ИИ убит или чьё топливо слито подавителем другого мода, падает так же, что бы здесь ни стояло.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_DRONE_SHOTDOWN">
     <English>Chance To Explode When Downed:</English>
+    <Chinesesimp>被击落时爆炸几率:</Chinesesimp>
+    <Chinese>擊落時爆炸機率：</Chinese>
+    <Spanish>Probabilidad de explotar al ser derribado:</Spanish>
+    <French>Chance d'explosion si abattu:</French>
+    <Portuguese>Chance de explodir ao ser abatido:</Portuguese>
+    <Russian>Шанс взрыва при сбитии:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_DRONE_SHOTDOWN_COMMENT">
     <English>The chance that a drone brought down explodes where it hits the ground: shot down at any point, crashed, stuck, or out of battery. A jammed drone, or one taken over with a UAV terminal, never explodes. Default 50 %.</English>
+    <Chinesesimp>无人机被打下来后在落地处爆炸的几率：在任何阶段被击落、坠毁、卡住或电量耗尽都算。被干扰的无人机，或被人用无人机终端接管的无人机，永远不会爆炸。默认 50 %。</Chinesesimp>
+    <Chinese>無人機被擊落後，在撞地處爆炸的機率：不論是在任何一刻被擊落、墜毀、卡住或電池耗盡。被干擾的無人機，或被人用 UAV 終端機接管的無人機，永遠不會爆炸。預設 50%。</Chinese>
+    <Spanish>La probabilidad de que un dron derribado explote donde toque el suelo: abatido a tiros en cualquier punto, estrellado, atascado o sin batería. Un dron inhibido, o uno tomado con un terminal UAV, nunca explota. Por defecto, 50 %.</Spanish>
+    <French>Probabilité qu'un drone abattu explose en touchant le sol, à quelque moment que ce soit: touché par un tir, écrasé, coincé ou à court de batterie. Un drone brouillé, ou pris en main avec un terminal UAV, n'explose jamais. Par défaut 50 %.</French>
+    <Portuguese>A chance de um drone abatido explodir onde atinge o chão: derrubado a tiros em qualquer ponto, acidentado, preso ou sem bateria. Um drone bloqueado, ou tomado com um terminal de UAV, nunca explode. Padrão 50 %.</Portuguese>
+    <Russian>Шанс, что сбитый дрон взорвётся там, где ударится о землю: в любом случае, будь то сбит, разбился, застрял или разрядился. Подавленный дрон или дрон, перехваченный через UAV-терминал, не взрывается никогда. По умолчанию 50 %.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_DRONE_CLASS">
     <English>Drone Class:</English>
+    <Chinesesimp>无人机类名:</Chinesesimp>
+    <Chinese>無人機類別：</Chinese>
+    <Spanish>Clase de dron:</Spanish>
+    <French>Classe du drone:</French>
+    <Portuguese>Classe do drone:</Portuguese>
+    <Russian>Класс дрона:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_DRONE_CLASS_COMMENT">
     <English>Class name of the drone. It must be a UAV with an AI crew seat. Empty or a wrong name uses the launching group's side's own drone: with the Crocus FPV drone mod loaded a Crocus (AP for a Small charge, AT for Medium), otherwise the vanilla quadcopter.</English>
+    <Chinesesimp>无人机的类名。必须是带 AI 乘员位的无人机。留空或名称错误时，使用放飞小组所属阵营自己的无人机：加载了 Crocus FPV 无人机模组时用 Crocus（小装药用 AP，中等装药用 AT），否则用原版四旋翼。</Chinesesimp>
+    <Chinese>無人機的類別名稱。必須是有 AI 乘員座位的 UAV。留空或名稱錯誤時，使用發射小隊所屬陣營自己的無人機：若載入 Crocus FPV 無人機模組就用 Crocus（小型裝藥用 AP，中型裝藥用 AT），否則用原版四軸無人機。</Chinese>
+    <Spanish>Nombre de clase del dron. Debe ser un UAV con un puesto de tripulación de IA. Vacío o con un nombre erróneo usa el dron propio del bando del grupo que lanza: con el mod de drones Crocus FPV cargado, un Crocus (AP para carga Pequeña, AT para Media); si no, el cuadricóptero vanilla.</Spanish>
+    <French>Nom de classe du drone. Ce doit être un UAV avec un siège d'équipage IA. Vide ou erroné, le drone propre au camp du groupe qui le lance est utilisé: un Crocus si le mod de drones FPV Crocus est chargé (AP pour une charge Petite, AT pour Moyen), sinon le quadricoptère vanilla.</French>
+    <Portuguese>Nome da classe do drone. Precisa ser um UAV com assento de tripulação IA. Vazio ou um nome errado usa o drone do próprio lado do grupo que o lança: com o mod de drones Crocus FPV carregado, um Crocus (AP para carga Pequena, AT para Média); caso contrário, o quadricóptero vanilla.</Portuguese>
+    <Russian>Имя класса дрона. Это должен быть БПЛА с местом для ИИ-экипажа. Пустое или неверное имя означает собственный дрон стороны запускающей группы: с модом Crocus FPV drone это Crocus (AP для малого заряда, AT для среднего), иначе ванильный квадрокоптер.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_DRONE_DROPPERCLASS">
     <English>Dropper Drone Class:</English>
     <Chinese>投彈無人機類別：</Chinese>
-    <Chinesesimp>投弹无人机类别：</Chinesesimp>
+    <Chinesesimp>投弹无人机类名：</Chinesesimp>
     <Spanish>Clase de dron lanzador:</Spanish>
-    <French>Classe du drone largueur :</French>
+    <French>Classe du drone largueur:</French>
     <Portuguese>Classe do drone lançador:</Portuguese>
     <Russian>Класс дрона-сбрасывателя:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_DRONE_DROPPERCLASS_COMMENT">
     <English>Class name of the dropper drone. It must be a UAV with an AI crew seat. Empty, or a wrong name, uses Drone Class for droppers as well.</English>
     <Chinese>投彈無人機的類別名稱。必須是具有 AI 乘員座位的 UAV。留空或名稱錯誤時，投彈無人機也使用「無人機類別」。</Chinese>
-    <Chinesesimp>投弹无人机的类别名称。必须是带有 AI 乘员座位的 UAV。留空或名称错误时，投弹无人机也使用「无人机类别」。</Chinesesimp>
+    <Chinesesimp>投弹无人机的类名。必须是带有 AI 乘员座位的 UAV。留空或名称错误时，投弹无人机也使用「无人机类名」。</Chinesesimp>
     <Spanish>Nombre de clase del dron lanzador. Debe ser un UAV con un asiento para tripulación IA. Vacío, o un nombre erróneo, hace que los lanzadores usen también la Clase de dron.</Spanish>
     <French>Nom de classe du drone largueur. Ce doit être un drone avec un siège d'équipage IA. Vide, ou un nom erroné, fait utiliser la Classe de drone aux largueurs aussi.</French>
     <Portuguese>Nome de classe do drone lançador. Deve ser um UAV com um assento de tripulação IA. Vazio, ou um nome errado, faz os lançadores usarem também a Classe do drone.</Portuguese>
     <Russian>Имя класса дрона-сбрасывателя. Это должен быть БПЛА с местом для экипажа ИИ. Пустое или неверное имя означает, что сбрасыватели тоже используют «Класс дрона».</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_DRONE_THREAT_LEVEL">
     <English>FPV Drone Threat</English>
+    <Chinesesimp>FPV 无人机威胁</Chinesesimp>
+    <Chinese>FPV 無人機威脅</Chinese>
+    <Spanish>Amenaza de drones FPV</Spanish>
+    <French>Menace de drones FPV</French>
+    <Portuguese>Ameaça de drones FPV</Portuguese>
+    <Russian>Угроза FPV-дронов</Russian>
 </Key>
 <Key ID="STR_ALIVE_IED_VB_IED_THREAT">
     <English>Vehicle Borne IED Threat:</English>
@@ -666,21 +864,23 @@
     <Portuguese>Lado do VB-IED:</Portuguese>
     <Russian>Сторона VB-IED:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_VB_IED_SIDE_COMMENT">
     <English>Which side's vehicles will carry VB-IEDs. CIV (default) draws from civilian-faction vehicles; EAST / WEST / IND draw from the corresponding side's military vehicles.</English>
-    <Chinese>哪一方的車輛將攜帶 VB-IED。CIV（預設）從民用陣營車輛中抽取；EAST／WEST／IND 從對應方的軍用車輛中抽取。</Chinese>
-    <Chinesesimp>哪一方的车辆将携带 VB-IED。CIV（默认）从民用阵营车辆中抽取；EAST／WEST／IND 从对应方的军用车辆中抽取。</Chinesesimp>
+    <Chinese>哪一方的車輛將攜帶 VB-IED。CIV（預設）從民用派系車輛中抽取；EAST／WEST／IND 從對應方的軍用車輛中抽取。</Chinese>
+    <Chinesesimp>哪一方的车辆将携带 VB-IED。CIV（默认）从平民派系车辆中抽取；EAST／WEST／IND 从对应方的军用车辆中抽取。</Chinesesimp>
     <Spanish>Los vehículos de qué bando portarán VB-IED. CIV (predeterminado) toma vehículos de facción civil; EAST / WEST / IND toman vehículos militares del bando correspondiente.</Spanish>
     <French>Les véhicules de quel camp porteront des VB-IED. CIV (par défaut) utilise les véhicules de faction civile; EAST / WEST / IND utilisent les véhicules militaires du camp correspondant.</French>
     <Portuguese>Os veículos de qual lado carregarão VB-IEDs. CIV (padrão) retira dos veículos de facção civil; EAST / WEST / IND retiram dos veículos militares do lado correspondente.</Portuguese>
     <Russian>Транспорт какой стороны будет нести VB-IED. CIV (по умолчанию) берёт из транспорта гражданской фракции; EAST / WEST / IND — из военного транспорта соответствующей стороны.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_VB_TELL_LOAD">
     <English>Car Bombs Show Their Load:</English>
     <Chinese>車載炸彈露出裝載物：</Chinese>
     <Chinesesimp>车载炸弹露出装载物：</Chinesesimp>
     <Spanish>Los coches bomba muestran su carga:</Spanish>
-    <French>Les voitures piégées montrent leur chargement :</French>
+    <French>Les voitures piégées montrent leur chargement:</French>
     <Portuguese>Carros-bomba mostram a carga:</Portuguese>
     <Russian>Заминированные машины видны по грузу:</Russian>
 </Key>
@@ -690,16 +890,17 @@
     <Chinese>「是」會把炸彈綁在車底兩軸之間：三枚砲彈和一個炸藥捆在一起，旁邊還有一個炸藥包。查看車底的玩家會看到它，所有玩家看到的裝載物都一樣。機車和自行車不適用。預設為「是」。</Chinese>
     <Chinesesimp>“是”会把炸弹绑在车底两轴之间：三枚炮弹和一个炸药捆在一起，旁边还有一个炸药包。查看车底的玩家会看到它，所有玩家看到的装载物都一样。摩托车和自行车不适用。默认为“是”。</Chinesesimp>
     <Spanish>Sí sujeta la bomba bajo el coche, entre los ejes: tres proyectiles atados con una carga y una mochila explosiva al lado. Un jugador que mire por debajo la ve, y todos los jugadores ven la misma carga. No en motos ni bicicletas. Por defecto Sí.</Spanish>
-    <French>Oui fixe la bombe sous la voiture, entre les essieux : trois obus liés avec une charge, et une sacoche d'explosifs à côté. Un joueur qui regarde dessous la voit, et tous les joueurs voient le même chargement. Pas sur les motos ni les vélos. Par défaut Oui.</French>
+    <French>Oui fixe la bombe sous la voiture, entre les essieux: trois obus liés avec une charge, et une sacoche d'explosifs à côté. Un joueur qui regarde dessous la voit, et tous les joueurs voient le même chargement. Pas sur les motos ni les vélos. Par défaut Oui.</French>
     <Portuguese>Sim prende a bomba debaixo do carro, entre os eixos: três projéteis amarrados com uma carga e uma mochila explosiva ao lado. Um jogador que olhe por baixo a vê, e todos os jogadores veem a mesma carga. Não em motos nem bicicletas. Padrão Sim.</Portuguese>
     <Russian>«Да» крепит бомбу под днищем машины, между осями: три снаряда, связанные с зарядом, и рядом подрывной ранец. Игрок, заглянувший под машину, её увидит, и все игроки видят один и тот же груз. Не на мотоциклах и велосипедах. По умолчанию «Да».</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_VB_TELL_LOW">
     <English>Car Bombs Sit Low at the Back:</English>
     <Chinese>車載炸彈車尾下沉：</Chinese>
     <Chinesesimp>车载炸弹车尾下沉：</Chinesesimp>
     <Spanish>Los coches bomba van hundidos atrás:</Spanish>
-    <French>Les voitures piégées sont basses à l'arrière :</French>
+    <French>Les voitures piégées sont basses à l'arrière:</French>
     <Portuguese>Carros-bomba ficam baixos atrás:</Portuguese>
     <Russian>Заминированные машины проседают сзади:</Russian>
 </Key>
@@ -709,16 +910,17 @@
     <Chinese>「是」會讓車載炸彈重三分之一，重心往後移，所以車尾比空車低幾公分、車頭較高。駕駛時操控會稍重。預設為「否」。</Chinese>
     <Chinesesimp>“是”会让车载炸弹重三分之一，重心后移，所以车尾比空车低几厘米、车头更高。驾驶时操控会稍重。默认为“否”。</Chinesesimp>
     <Spanish>Sí hace un coche bomba un tercio más pesado, con el peso más atrás, así que la parte trasera queda unos centímetros más baja y el morro más alto que el mismo coche vacío. Al conducirlo se nota algo más pesado. Por defecto No.</Spanish>
-    <French>Oui rend une voiture piégée plus lourde d'un tiers, avec le poids plus en arrière : l'arrière est quelques centimètres plus bas et l'avant plus haut que la même voiture vide. Elle se conduit un peu plus lourdement. Par défaut Non.</French>
+    <French>Oui rend une voiture piégée plus lourde d'un tiers, avec le poids plus en arrière: l'arrière est quelques centimètres plus bas et l'avant plus haut que la même voiture vide. Elle se conduit un peu plus lourdement. Par défaut Non.</French>
     <Portuguese>Sim deixa o carro-bomba um terço mais pesado, com o peso mais atrás, então a traseira fica alguns centímetros mais baixa e a frente mais alta que o mesmo carro vazio. Fica um pouco mais pesado de dirigir. Padrão Não.</Portuguese>
     <Russian>«Да» делает заминированную машину на треть тяжелее со смещением веса назад: корма сидит на несколько сантиметров ниже, а нос выше, чем у той же пустой машины. Управляется она чуть тяжелее. По умолчанию «Нет».</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_VB_TELL_BEEP">
     <English>Car Bombs Beep Up Close:</English>
     <Chinese>車載炸彈近距離發出嗶聲：</Chinese>
     <Chinesesimp>车载炸弹近距离发出哔声：</Chinesesimp>
     <Spanish>Los coches bomba pitan de cerca:</Spanish>
-    <French>Les voitures piégées bipent de près :</French>
+    <French>Les voitures piégées bipent de près:</French>
     <Portuguese>Carros-bomba apitam de perto:</Portuguese>
     <Russian>Заминированные машины пищат вблизи:</Russian>
 </Key>
@@ -732,12 +934,13 @@
     <Portuguese>Sim faz um temporizador apitar no carro-bomba enquanto um jogador estiver a menos de 25 m. Padrão Sim.</Portuguese>
     <Russian>«Да» включает писк таймера в заминированной машине, пока игрок ближе 25 м. По умолчанию «Да».</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_VB_TELL_DETECTOR">
     <English>Detector Finds Car Bombs:</English>
     <Chinese>探測器可發現車載炸彈：</Chinese>
     <Chinesesimp>探测器可发现车载炸弹：</Chinesesimp>
     <Spanish>El detector encuentra coches bomba:</Spanish>
-    <French>Le détecteur trouve les voitures piégées :</French>
+    <French>Le détecteur trouve les voitures piégées:</French>
     <Portuguese>Detector encontra carros-bomba:</Portuguese>
     <Russian>Детектор находит заминированные машины:</Russian>
 </Key>
@@ -751,12 +954,13 @@
     <Portuguese>Sim avisa o jogador que leva o detector de IED e chega a menos de 10 m de um carro-bomba, do jeito definido no alerta de detecção de IED (em texto quando estiver em Nenhum). Os detectores de minas do ACE encontram a carga sob o carro independentemente desta opção. Padrão Sim.</Portuguese>
     <Russian>«Да» предупреждает игрока с детектором СВУ, подошедшего к заминированной машине ближе 10 м, так, как задано в оповещении об обнаружении СВУ (текстом, если там «Нет»). Миноискатели ACE находят заряд под машиной при любом значении. По умолчанию «Да».</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_VB_TELL_DRIVER">
     <English>Driven Car Bombs Give Themselves Away:</English>
     <Chinese>駕駛中的車載炸彈露出破綻：</Chinese>
     <Chinesesimp>驾驶中的车载炸弹露出破绽：</Chinesesimp>
     <Spanish>Los coches bomba conducidos se delatan:</Spanish>
-    <French>Les voitures piégées conduites se trahissent :</French>
+    <French>Les voitures piégées conduites se trahissent:</French>
     <Portuguese>Carros-bomba dirigidos se denunciam:</Portuguese>
     <Russian>Едущие заминированные машины выдают себя:</Russian>
 </Key>
@@ -770,21 +974,23 @@
     <Portuguese>Para os carros-bomba que os insurgentes mandam contra os jogadores. Sim: o motorista, sozinho, vem a toda velocidade o caminho todo e ignora tudo ao redor. Não: ele dirige como qualquer outro até ficar a 80 m do alvo e então acelera tudo. Padrão Sim.</Portuguese>
     <Russian>Для заминированных машин, которые повстанцы направляют на игроков. «Да»: водитель-одиночка всю дорогу несётся на полной скорости и ни на что не обращает внимания. «Нет»: он едет как все, пока до цели не останется 80 м, а затем жмёт газ до упора. По умолчанию «Да».</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_VB_MIN_DISTANCE">
     <English>Car Bomb Start Distance (m):</English>
     <Chinese>車載炸彈起始距離（公尺）：</Chinese>
     <Chinesesimp>车载炸弹起始距离（米）：</Chinesesimp>
     <Spanish>Distancia de salida del coche bomba (m):</Spanish>
-    <French>Distance de départ de la voiture piégée (m) :</French>
+    <French>Distance de départ de la voiture piégée (m):</French>
     <Portuguese>Distância de partida do carro-bomba (m):</Portuguese>
     <Russian>Дистанция появления заминированной машины (м):</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_VB_MIN_DISTANCE_COMMENT">
     <English>How far from its target, and from every player, a car bomb driven at a player starts. Further gives the players more warning; in a tight town a short distance can mean just round the corner. Default 300.</English>
     <Chinese>向玩家駛來的車載炸彈起始時與目標及所有玩家的距離。距離越遠，玩家預警時間越多；在狹窄的城鎮裡，距離太短可能就在轉角處。預設為 300。</Chinese>
     <Chinesesimp>向玩家驶来的车载炸弹起始时与目标及所有玩家的距离。距离越远，玩家预警时间越多；在狭窄的城镇里，距离太短可能就在拐角处。默认为 300。</Chinesesimp>
     <Spanish>A qué distancia de su objetivo, y de cualquier jugador, sale un coche bomba conducido contra un jugador. Más lejos da más aviso a los jugadores; en un pueblo estrecho una distancia corta puede ser justo a la vuelta de la esquina. Por defecto 300.</Spanish>
-    <French>À quelle distance de sa cible, et de tout joueur, part une voiture piégée conduite vers un joueur. Plus loin laisse plus de temps aux joueurs ; dans une ville serrée, une courte distance peut être juste au coin de la rue. Par défaut 300.</French>
+    <French>À quelle distance de sa cible, et de tout joueur, part une voiture piégée conduite vers un joueur. Plus loin laisse plus de temps aux joueurs; dans une ville serrée, une courte distance peut être juste au coin de la rue. Par défaut 300.</French>
     <Portuguese>A que distância do alvo, e de qualquer jogador, parte um carro-bomba dirigido contra um jogador. Mais longe dá mais aviso aos jogadores; numa cidade apertada uma distância curta pode ser logo ali na esquina. Padrão 300.</Portuguese>
     <Russian>На каком расстоянии от цели и от всех игроков появляется заминированная машина, едущая к игроку. Дальше — больше времени на реакцию; в тесном городе малая дистанция может означать прямо за углом. По умолчанию 300.</Russian>
 </Key>
@@ -806,8 +1012,15 @@
     <Portuguese>Onde IEDs, VB-IEDs e homens-bomba podem ser colocados. Aleatório = qualquer cidade da área. Áreas ocupadas pelo inimigo = apenas cidades onde o comandante IA inimigo tem forças depois de iniciado: o comandante sincronizado com este módulo, ou todo comandante hostil aos jogadores. Enquanto ainda não tiver forças posicionadas, como uma insurgência no início, são colocados como em Aleatório. Desocupados = apenas cidades onde nenhum comandante IA tem forças.</Portuguese>
     <Russian>Где могут размещаться СВУ, VB-IED и смертники. Случайно = любой населённый пункт в зоне. Территории, занятые противником = только населённые пункты, где у вражеского ИИ-командира есть силы после его запуска: командира, синхронизированного с этим модулем, или любого командира, враждебного игрокам. Пока у него ещё нет сил на местах, как у повстанцев в начале, размещение идёт как при «Случайно». Не занятые = только населённые пункты, где ни у одного ИИ-командира нет сил.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_DICKER_CHANCE">
     <English>Trigger Man Chance (%)</English>
+    <Chinesesimp>引爆手几率 (%)</Chinesesimp>
+    <Chinese>引爆者機率（%）</Chinese>
+    <Spanish>Probabilidad de hombre activador (%)</Spanish>
+    <French>Probabilité de guetteur déclencheur (%)</French>
+    <Portuguese>Chance de acionador (%)</Portuguese>
+    <Russian>Шанс подрывника-наблюдателя (%)</Russian>
 </Key>
 <Key ID="STR_ALIVE_IED_DICKER_CHANCE_COMMENT">
     <English>How many IEDs get a civilian trigger man watching from 40 to 150 m away, from inside a house among the civilians where there is one. While he is free he sets the IED off himself when anyone comes near, so a careful approach won't save you. Kill him, detain him or make him surrender and it won't go off when approached; disarm it as usual, or take his phone and set it off from a safe distance. ALiVE IEDs only. Type a percentage, 0 to 100.</English>
@@ -821,13 +1034,14 @@
     <Portuguese>Tirar-lhe o telemóvel</Portuguese>
     <Russian>Забрать его телефон</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_PHONE_RING">
     <English>Set off the IED with %1's phone</English>
     <Chinese>用%1的手機引爆IED</Chinese>
     <Chinesesimp>用%1的手机引爆IED</Chinesesimp>
     <Spanish>Detonar el IED con el teléfono de %1</Spanish>
     <French>Déclencher l'IED avec le téléphone de %1</French>
-    <Portuguese>Detonar o IED com o telemóvel de %1</Portuguese>
+    <Portuguese>Detonar o IED com o celular de %1</Portuguese>
     <Russian>Подорвать СВУ с телефона (%1)</Russian>
 </Key>
 <Key ID="STR_ALIVE_IED_PHONE_TAKEN">
@@ -839,56 +1053,141 @@
     <Portuguese>Tens o telemóvel do detonador. Afasta-te e usa-o para detonar o IED dele.</Portuguese>
     <Russian>Телефон подрывника у вас. Отойдите и подорвите с него его СВУ.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_PHONE_JAMMED">
     <English>No signal: a jammer near the IED is blocking the phone.</English>
     <Chinese>沒有訊號：IED附近的干擾器擋住了手機。</Chinese>
     <Chinesesimp>没有信号：IED附近的干扰器挡住了手机。</Chinesesimp>
     <Spanish>Sin señal: un inhibidor cerca del IED bloquea el teléfono.</Spanish>
-    <French>Pas de réseau : un brouilleur près de l'IED bloque le téléphone.</French>
-    <Portuguese>Sem sinal: um bloqueador perto do IED está a cortar o telemóvel.</Portuguese>
+    <French>Pas de réseau: un brouilleur près de l'IED bloque le téléphone.</French>
+    <Portuguese>Sem sinal: um bloqueador perto do IED está bloqueando o celular.</Portuguese>
     <Russian>Нет сигнала: глушитель рядом с СВУ блокирует телефон.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_DICKER_TYPE">
     <English>(Optional) Trigger Man Classes</English>
+    <Chinesesimp>（可选）引爆手类名</Chinesesimp>
+    <Chinese>（選填）引爆者類別</Chinese>
+    <Spanish>(Opcional) Clases de hombre activador</Spanish>
+    <French>(Facultatif) Classes du déclencheur</French>
+    <Portuguese>(Opcional) Classes de acionador</Portuguese>
+    <Russian>(Необязательно) Классы подрывников</Russian>
 </Key>
 <Key ID="STR_ALIVE_IED_DICKER_TYPE_COMMENT">
     <English>The unit classes a trigger man is made from, e.g. ["C_man_polo_1_F","C_man_1"]. Leave blank and he's dressed like a civilian already in the area. He stays a civilian whatever class you pick.</English>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_JAMMER_RADIUS">
     <English>Jammer Radius (m)</English>
+    <Chinesesimp>干扰器半径 (米)</Chinesesimp>
+    <Chinese>干擾器半徑（公尺）</Chinese>
+    <Spanish>Radio del inhibidor (m)</Spanish>
+    <French>Rayon du brouilleur (m)</French>
+    <Portuguese>Raio do bloqueador (m)</Portuguese>
+    <Russian>Радиус подавителя (м)</Russian>
 </Key>
 <Key ID="STR_ALIVE_IED_JAMMER_RADIUS_COMMENT">
     <English>A trigger man can't set his IED off while a vehicle with a working jammer is this close to it: he waits, and tries again once it has gone. A jammer works while the vehicle is alive with its engine on. RHS vehicles fitted with a DUKE count, unless the DUKE is hidden or destroyed, and so do the classes listed in Jammer Vehicles. With Crows Electronic Warfare loaded, its jammers count too, at the range set in the mod, while switched on there. So do the Sania and Volnorez jammers of Sania &amp; Volnorez EW and Electronic Warfare REDUX, while switched on, out to the range where the mod jams fully. IEDs without a trigger man go off as usual. 0 turns jammers off.</English>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_JAMMER_VEHICLES">
     <English>Jammer Vehicles</English>
+    <Chinesesimp>干扰载具</Chinesesimp>
+    <Chinese>帶干擾器的載具</Chinese>
+    <Spanish>Vehículos con inhibidor</Spanish>
+    <French>Véhicules à brouilleur</French>
+    <Portuguese>Veículos com bloqueador</Portuguese>
+    <Russian>Машины с подавителем</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_JAMMER_VEHICLES_COMMENT">
     <English>Vehicle classes, beyond the RHS vehicles fitted with a DUKE, that carry a jammer, separated by commas. In a script, a vehicle can be given or denied one with setVariable ["ALiVE_IED_Jammer", true] (or false).</English>
+    <Chinesesimp>除装有 DUKE 的 RHS 载具外，其他带有干扰器的载具类名，用逗号分隔。在脚本中，可以用 setVariable ["ALiVE_IED_Jammer", true]（或 false）给某辆载具添加或取消干扰器。</Chinesesimp>
+    <Chinese>除了裝有 DUKE 的 RHS 載具以外，帶有干擾器的載具類別，以逗號分隔。在腳本中，可以用 setVariable ["ALiVE_IED_Jammer", true]（或 false）讓某輛載具帶有或不帶干擾器。</Chinese>
+    <Spanish>Clases de vehículos que llevan inhibidor, además de los vehículos de RHS equipados con un DUKE, separadas por comas. En un script se puede dar o quitar uno a un vehículo con setVariable ["ALiVE_IED_Jammer", true] (o false).</Spanish>
+    <French>Classes de véhicules, en plus des véhicules RHS équipés d'un DUKE, qui portent un brouilleur, séparées par des virgules. Dans un script, on peut en donner ou en retirer un à un véhicule avec setVariable ["ALiVE_IED_Jammer", true] (ou false).</French>
+    <Portuguese>Classes de veículo, além dos veículos RHS equipados com um DUKE, que carregam um bloqueador, separadas por vírgulas. Em um script, um veículo pode receber ou perder o bloqueador com setVariable ["ALiVE_IED_Jammer", true] (ou false).</Portuguese>
+    <Russian>Классы машин с подавителем, помимо машин RHS с DUKE, через запятую. В скрипте машине можно дать или запретить подавитель через setVariable ["ALiVE_IED_Jammer", true] (или false).</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_JAMMER_CARRIED">
     <English>Carried Jammers</English>
+    <Chinesesimp>随身干扰器</Chinesesimp>
+    <Chinese>隨身干擾器</Chinese>
+    <Spanish>Inhibidores portátiles</Spanish>
+    <French>Brouilleurs portés</French>
+    <Portuguese>Bloqueadores portáteis</Portuguese>
+    <Russian>Переносные подавители</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_JAMMER_CARRIED_COMMENT">
     <English>Backpack, weapon or item classes that are a jammer a man carries, separated by commas, for mods ALiVE doesn't know. A carried jammer works while the man carrying it is alive, player or AI, within Carried Jammer Radius, and stops trigger men and drones the same way a vehicle's does. In a script, a man can be given or denied one with setVariable ["ALiVE_IED_Jammer", true] (or false).</English>
+    <Chinesesimp>作为单兵携带干扰器的背包、武器或物品类名，用逗号分隔，用于 ALiVE 不认识的模组。只要携带者存活（无论玩家还是 AI），随身干扰器就在“随身干扰器半径”内生效，像载具干扰器一样阻止引爆手和无人机。在脚本中，可以用 setVariable ["ALiVE_IED_Jammer", true]（或 false）给某个人添加或取消干扰器。</Chinesesimp>
+    <Chinese>屬於單兵攜帶干擾器的背包、武器或物品類別，以逗號分隔，用於 ALiVE 不認識的模組。攜帶式干擾器在攜帶者（玩家或 AI）存活時，於隨身干擾器半徑內運作，阻止引爆者和無人機的方式與載具干擾器相同。在腳本中，可以用 setVariable ["ALiVE_IED_Jammer", true]（或 false）讓某個人帶有或不帶干擾器。</Chinese>
+    <Spanish>Clases de mochila, arma u objeto que son un inhibidor que lleva un hombre, separadas por comas, para mods que ALiVE no conoce. Un inhibidor portátil funciona mientras quien lo lleva está vivo, jugador o IA, dentro del radio del inhibidor portátil, y detiene a los hombres activadores y a los drones igual que el de un vehículo. En un script se puede dar o quitar uno a un hombre con setVariable ["ALiVE_IED_Jammer", true] (o false).</Spanish>
+    <French>Classes de sacs à dos, d'armes ou d'objets qui sont des brouilleurs portés par un homme, séparées par des virgules, pour les mods qu'ALiVE ne connaît pas. Un brouilleur porté fonctionne tant que son porteur est en vie, joueur ou IA, dans le Rayon du brouilleur porté, et bloque les déclencheurs et les drones comme celui d'un véhicule. Dans un script, on peut en donner ou en retirer un à un homme avec setVariable ["ALiVE_IED_Jammer", true] (ou false).</French>
+    <Portuguese>Classes de mochila, arma ou item que são um bloqueador carregado por um homem, separadas por vírgulas, para mods que o ALiVE não conhece. Um bloqueador portátil funciona enquanto quem o carrega estiver vivo, jogador ou IA, dentro do Raio do bloqueador portátil, e detém acionadores e drones do mesmo jeito que o de um veículo. Em um script, um homem pode receber ou perder o bloqueador com setVariable ["ALiVE_IED_Jammer", true] (ou false).</Portuguese>
+    <Russian>Классы рюкзаков, оружия или предметов, которые являются переносным подавителем, через запятую, для модов, о которых ALiVE не знает. Переносной подавитель работает, пока тот, кто его несёт, жив, будь то игрок или ИИ, в пределах радиуса переносного подавителя и останавливает подрывников и дроны так же, как подавитель на машине. В скрипте человеку можно дать или запретить подавитель через setVariable ["ALiVE_IED_Jammer", true] (или false).</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_JAMMER_CARRIED_RADIUS">
     <English>Carried Jammer Radius (m)</English>
+    <Chinesesimp>随身干扰器半径 (米)</Chinesesimp>
+    <Chinese>隨身干擾器半徑（公尺）</Chinese>
+    <Spanish>Radio del inhibidor portátil (m)</Spanish>
+    <French>Rayon du brouilleur porté (m)</French>
+    <Portuguese>Raio do bloqueador portátil (m)</Portuguese>
+    <Russian>Радиус переносного подавителя (м)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_JAMMER_CARRIED_RADIUS_COMMENT">
     <English>How close a carried jammer must be to an IED or a drone to stop it. Smaller than a vehicle's, as a man-pack jammer is weaker: 50 m covers a section spread out around the man carrying it. 0 turns carried jammers off.</English>
+    <Chinesesimp>随身干扰器要离 IED 或无人机多近才能阻止它。单兵背负的干扰器较弱，所以比载具的小：50 米足以覆盖在携带者周围散开的一个班。0 表示关闭随身干扰器。</Chinesesimp>
+    <Chinese>攜帶式干擾器要多接近 IED 或無人機才能阻止它。單兵背負的干擾器較弱，所以範圍比載具的小：50 公尺可涵蓋分散在攜帶者周圍的一個班。設為 0 則關閉隨身干擾器。</Chinese>
+    <Spanish>A qué distancia de un IED o de un dron debe estar un inhibidor portátil para frenarlo. Es menor que la de un vehículo, porque un inhibidor de mochila es más débil: 50 m cubren una sección desplegada alrededor de quien lo lleva. Con 0 se desactivan los inhibidores portátiles.</Spanish>
+    <French>Distance à laquelle un brouilleur porté doit se trouver d'un IED ou d'un drone pour le bloquer. Plus faible que pour un véhicule, car un brouilleur portatif est moins puissant: 50 m couvrent une section déployée autour de son porteur. 0 désactive les brouilleurs portés.</French>
+    <Portuguese>A que distância um bloqueador portátil precisa estar de um IED ou de um drone para detê-lo. Menor que a de um veículo, pois um bloqueador de mochila é mais fraco: 50 m cobrem uma seção espalhada em volta de quem o carrega. 0 desliga os bloqueadores portáteis.</Portuguese>
+    <Russian>Насколько близко к СВУ или дрону должен быть переносной подавитель, чтобы их остановить. Меньше, чем у машины, так как ранцевый подавитель слабее: 50 м покрывают отделение, рассредоточенное вокруг несущего. 0 отключает переносные подавители.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_REARM_CLEARED">
     <English>Re-arm Cleared Areas</English>
+    <Chinesesimp>在已清理区域重新布设</Chinesesimp>
+    <Chinese>重新佈置已清除區域</Chinese>
+    <Spanish>Rearmar zonas despejadas</Spanish>
+    <French>Réarmer les zones nettoyées</French>
+    <Portuguese>Rearmar áreas limpas</Portuguese>
+    <Russian>Повторно минировать зачищенные зоны</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_REARM_CLEARED_COMMENT">
     <English>Once every IED in an area has been cleared (disarmed, set off or destroyed), the area stays clear: going back there finds none. Choose a time here and an area that was found clear is armed again with new IEDs once that many in-game hours have passed. Saved with the IEDs when IED persistence is on.</English>
+    <Chinesesimp>某区域内的所有 IED 都被清除（拆除、引爆或摧毁）后，该区域会一直保持安全：再回去也不会有 IED。在这里选一个时间，被清空的区域在经过这么多游戏内小时后会重新布设新的 IED。开启 IED 持久化时会与 IED 一起保存。</Chinesesimp>
+    <Chinese>一旦某區域內所有 IED 都已清除（拆除、引爆或摧毀），該區域就保持安全：再回去也不會發現任何 IED。在這裡選擇一段時間，被確認安全的區域在經過相應的遊戲內小時數後，會重新佈設新的 IED。開啟 IED 持久化時，會與 IED 一起儲存。</Chinese>
+    <Spanish>Cuando se han despejado todos los IED de una zona (desactivados, detonados o destruidos), la zona queda limpia: si vuelves, no encuentras ninguno. Elige aquí un tiempo y una zona que se encontró limpia se volverá a armar con nuevos IED cuando pasen esas horas de juego. Se guarda con los IED cuando su persistencia está activada.</Spanish>
+    <French>Une fois que tous les IED d'une zone ont été neutralisés (désamorcés, déclenchés ou détruits), la zone reste sûre: en y retournant, on n'en trouve aucun. Choisissez ici un délai et une zone trouvée nettoyée sera de nouveau piégée avec de nouveaux IED après autant d'heures de jeu. Sauvegardé avec les IED quand la persistance des IED est activée.</French>
+    <Portuguese>Depois que todos os IEDs de uma área são eliminados (desarmados, detonados ou destruídos), a área continua limpa: voltar lá não revela nenhum. Escolha um tempo aqui e uma área encontrada limpa é armada de novo com novos IEDs depois que essa quantidade de horas no jogo passar. Salvo com os IEDs quando a persistência de IED está ativada.</Portuguese>
+    <Russian>Когда все СВУ в районе убраны (обезврежены, взорваны или уничтожены), район остаётся чистым: при возвращении там ничего не будет. Выберите здесь время, и по прошествии стольких игровых часов очищенный район снова заминируют новыми СВУ. Сохраняется вместе с СВУ, если включено сохранение СВУ.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_AMBUSH_CHANCE">
     <English>Ambush Chance After a Blast (%)</English>
+    <Chinesesimp>爆炸后伏击几率 (%)</Chinesesimp>
+    <Chinese>爆炸後伏擊機率（%）</Chinese>
+    <Spanish>Probabilidad de emboscada tras explosión (%)</Spanish>
+    <French>Probabilité d'embuscade après une explosion (%)</French>
+    <Portuguese>Chance de emboscada após explosão (%)</Portuguese>
+    <Russian>Шанс засады после взрыва (%)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_AMBUSH_CHANCE_COMMENT">
     <English>How often a squad comes in after an IED goes off near players, to finish the survivors. It is the nearest hostile force's, so it matches whoever holds the area. It appears 150 to 300 m away out of sight, attacks, then pulls back after a few minutes or once half of it is down. Needs the profile system and a hostile force within 3 km; costs the commander nothing. Type a percentage, 0 to 100.</English>
+    <Chinesesimp>IED 在玩家附近爆炸后，有一个班前来解决幸存者的几率。该班来自最近的敌对部队，因此与控制该区域的一方一致。它会出现在 150 到 300 米外的视线之外，发起攻击，几分钟后或减员一半时撤退。需要配置文件系统，且 3 公里内有敌对部队；不消耗指挥官任何资源。填写百分比，0 到 100。</Chinesesimp>
+    <Chinese>玩家附近的 IED 爆炸後，有小隊進場清理倖存者的頻率。派出的是最近的敵對勢力，因此與實際控制該區的勢力一致。小隊會在 150 到 300 公尺外視線之外出現、發動攻擊，幾分鐘後或半數倒下時撤退。需要 Profile 系統，且 3 公里內有敵對勢力；不消耗指揮官任何資源。請輸入百分比，0 到 100。</Chinese>
+    <Spanish>Con qué frecuencia llega una escuadra para rematar a los supervivientes después de que un IED explote cerca de jugadores. Es de la fuerza hostil más cercana, así que coincide con quien controle la zona. Aparece de 150 a 300 m fuera de la vista, ataca y se retira a los pocos minutos o cuando ha caído la mitad. Necesita el sistema de perfiles y una fuerza hostil a menos de 3 km; al comandante no le cuesta nada. Escribe un porcentaje, de 0 a 100.</Spanish>
+    <French>Fréquence à laquelle un groupe arrive après l'explosion d'un IED près des joueurs, pour achever les survivants. Il appartient à la force hostile la plus proche et correspond donc à celui qui tient la zone. Il apparaît à 150 à 300 m, hors de vue, attaque, puis se replie après quelques minutes ou une fois la moitié de ses hommes à terre. Nécessite le système de profils et une force hostile à moins de 3 km; ne coûte rien au commandant. Saisissez un pourcentage, de 0 à 100.</French>
+    <Portuguese>Com que frequência um esquadrão chega depois que um IED explode perto de jogadores, para acabar com os sobreviventes. É da força hostil mais próxima, então corresponde a quem controla a área. Surge a 150 a 300 m, fora de vista, ataca e recua depois de alguns minutos ou quando metade cai. Precisa do sistema de perfis e de uma força hostil a até 3 km; não custa nada ao comandante. Digite uma porcentagem, de 0 a 100.</Portuguese>
+    <Russian>Как часто после взрыва СВУ рядом с игроками приходит отделение, чтобы добить выживших. Это ближайшие враждебные силы, так что оно соответствует тому, кто держит район. Появляется в 150-300 м вне поля зрения, атакует, а через несколько минут или после потери половины состава отходит. Нужны система профилей и враждебные силы в пределах 3 км; командиру это ничего не стоит. Введите процент от 0 до 100.</Russian>
 </Key>
 <Key ID="STR_ALIVE_IED_AMBUSH_WAITING">
     <English>Ambush Squad</English>
@@ -917,13 +1216,14 @@
     <Portuguese>Espera perto do IED</Portuguese>
     <Russian>Ждёт рядом с СВУ</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_AMBUSH_WAITING_COMMENT">
     <English>Where the squad is when the IED goes off. Comes in after the blast: it appears 150 to 300 m away once the IED has gone off. Waits near the IED: it lies hidden 80 to 180 m from the IED and attacks when it goes off, or sooner if you shoot at it or walk into it. Disarm the IED and it slips away. Ambush Chance sets how often there is a squad. At most two wait at once, only while players are near, and an IED without one can still get a squad after the blast.</English>
     <Chinese>IED爆炸時小隊的位置。爆炸後才趕來：IED爆炸後，在150至300米外出現。在IED附近埋伏：藏在距IED 80至180米處，爆炸時發動攻擊；若你向它開火或走近，會提早攻擊。解除IED後，它會悄悄離開。出現的機率由伏擊機率決定。同時最多兩個小隊埋伏，且只在玩家附近出現；沒有埋伏小隊的IED，爆炸後仍可能有小隊趕來。</Chinese>
     <Chinesesimp>IED爆炸时小队的位置。爆炸后才赶来：IED爆炸后，在150至300米外出现。在IED附近埋伏：藏在距IED 80至180米处，爆炸时发动攻击；若你向它开火或走近，会提前攻击。解除IED后，它会悄悄离开。出现的几率由伏击几率决定。同时最多两个小队埋伏，且只在玩家附近出现；没有埋伏小队的IED，爆炸后仍可能有小队赶来。</Chinesesimp>
     <Spanish>Dónde está la escuadra cuando estalla el IED. Llega después de la explosión: aparece a entre 150 y 300 m cuando el IED ya ha estallado. Espera cerca del IED: se oculta a entre 80 y 180 m y ataca cuando estalla, o antes si le disparas o te topas con ella. Si desactivas el IED, se retira sin ruido. La probabilidad de emboscada decide cada cuánto hay una escuadra. Esperan dos como máximo a la vez, solo con jugadores cerca, y un IED sin escuadra aún puede recibir una tras la explosión.</Spanish>
-    <French>Où se trouve le groupe quand l'IED explose. Arrive après l'explosion : il apparaît à 150 à 300 m une fois l'IED explosé. Attend près de l'IED : il se cache à 80 à 180 m et attaque à l'explosion, ou plus tôt si vous lui tirez dessus ou tombez sur lui. Désamorcez l'IED et il s'éclipse. La probabilité d'embuscade règle la fréquence. Deux groupes au plus attendent en même temps, seulement quand des joueurs sont proches, et un IED sans groupe peut encore en attirer un après l'explosion.</French>
-    <Portuguese>Onde está a esquadra quando o IED explode. Chega depois da explosão: aparece a 150 a 300 m depois de o IED explodir. Espera perto do IED: fica escondida a 80 a 180 m e ataca quando ele explode, ou antes se disparares contra ela ou deres de caras com ela. Se desarmares o IED, retira-se em silêncio. A probabilidade de emboscada define a frequência. No máximo duas esperam ao mesmo tempo, só com jogadores por perto, e um IED sem esquadra ainda pode atrair uma depois da explosão.</Portuguese>
+    <French>Où se trouve le groupe quand l'IED explose. Arrive après l'explosion: il apparaît à 150 à 300 m une fois l'IED explosé. Attend près de l'IED: il se cache à 80 à 180 m et attaque à l'explosion, ou plus tôt si vous lui tirez dessus ou tombez sur lui. Désamorcez l'IED et il s'éclipse. La probabilité d'embuscade règle la fréquence. Deux groupes au plus attendent en même temps, seulement quand des joueurs sont proches, et un IED sans groupe peut encore en attirer un après l'explosion.</French>
+    <Portuguese>Onde está o esquadrão quando o IED explode. Chega depois da explosão: aparece a uma distância de 150 a 300 m depois que o IED explode. Espera perto do IED: fica escondido a uma distância de 80 a 180 m do IED e ataca quando ele explode, ou antes, se você atirar nele ou der de cara com ele. Se você desarmar o IED, ele se retira em silêncio. A probabilidade de emboscada define a frequência. No máximo dois esperam ao mesmo tempo, só com jogadores por perto, e um IED sem esquadrão ainda pode atrair um depois da explosão.</Portuguese>
     <Russian>Где находится группа, когда СВУ взрывается. Приходит после взрыва: появляется в 150–300 м уже после подрыва. Ждёт рядом с СВУ: прячется в 80–180 м и атакует при взрыве или раньше, если вы по ней стреляете или наткнулись на неё. Если обезвредить СВУ, группа тихо уходит. Как часто появляется группа, задаёт вероятность засады. Одновременно ждут не больше двух групп и только когда рядом игроки; к СВУ без группы она всё ещё может прийти после взрыва.</Russian>
 </Key>
 <Key ID="STR_ALIVE_IED_ENGINEER_CHALLENGE">
@@ -935,14 +1235,15 @@
     <Portuguese>Desafio de engenheiro:</Portuguese>
     <Russian>Вызов сапёра:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_ENGINEER_CHALLENGE_COMMENT">
     <English>If No, engineers (mine detector / Explosive Specialist / CBA EOD trait) are fully immune to IED proximity detonation (legacy behaviour). If Yes, engineers accumulate trip pressure based on distance, stance, movement speed and skill, so a careless approach can detonate the IED before they defuse.</English>
-    <Chinese>如果為 否，工兵（地雷偵測器／爆破專家／CBA EOD 特性）完全免疫 IED 近距引爆（傳統行為）。如果為 是，工兵會根據距離、姿勢、移動速度和技能累積觸發壓力 — 粗心接近可能在解除之前引爆 IED。</Chinese>
-    <Chinesesimp>如果为 否，工兵（地雷检测器／爆破专家／CBA EOD 特性）完全免疫 IED 近距引爆（传统行为）。如果为 是，工兵会根据距离、姿势、移动速度和技能累积触发压力 — 粗心接近可能在解除之前引爆 IED。</Chinesesimp>
-    <Spanish>Si es No, los ingenieros (detector de minas / Especialista en explosivos / rasgo CBA EOD) son totalmente inmunes a la detonación por proximidad de IED (comportamiento antiguo). Si es Sí, los ingenieros acumulan presión de activación según distancia, postura, velocidad de movimiento y habilidad — una aproximación descuidada puede detonar el IED antes de desactivarlo.</Spanish>
-    <French>Si Non, les ingénieurs (détecteur de mines / Spécialiste des explosifs / trait CBA EOD) sont totalement immunisés contre la détonation par proximité d'IED (ancien comportement). Si Oui, les ingénieurs accumulent une pression de déclenchement selon la distance, la posture, la vitesse de déplacement et la compétence — une approche imprudente peut déclencher l'IED avant le désamorçage.</French>
-    <Portuguese>Se Não, engenheiros (detector de minas / Especialista em explosivos / traço CBA EOD) são totalmente imunes à detonação por proximidade de IED (comportamento legado). Se Sim, engenheiros acumulam pressão de acionamento com base em distância, postura, velocidade de movimento e habilidade — uma aproximação descuidada pode detonar o IED antes do desarme.</Portuguese>
-    <Russian>Если Нет, сапёры (детектор мин / Explosive Specialist / трейт CBA EOD) полностью защищены от подрыва СВУ по близости (устаревшее поведение). Если Да, сапёры накапливают давление срабатывания на основе расстояния, позы, скорости движения и навыка — неосторожное приближение может подорвать СВУ до обезвреживания.</Russian>
+    <Chinese>若選否，工兵（持有地雷探測器／爆破專家／CBA EOD 特性）完全免疫 IED 的接近引爆（舊版行為）。若選是，工兵會依距離、姿勢、移動速度和技能累積觸發壓力，因此魯莽接近可能在拆除前引爆 IED。</Chinese>
+    <Chinesesimp>选“否”时，工兵（探雷器 / 爆炸物专家 / CBA EOD 特性）完全不会触发 IED 的接近引爆（旧版行为）。选“是”时，工兵会根据距离、姿势、移动速度和技能积累触发压力，粗心接近可能在拆除前就引爆 IED。</Chinesesimp>
+    <Spanish>Si es No, los ingenieros (detector de minas / Especialista en explosivos / rasgo EOD de CBA) son totalmente inmunes a la detonación de IED por proximidad (comportamiento antiguo). Si es Sí, los ingenieros acumulan presión de activación según la distancia, la postura, la velocidad de movimiento y la habilidad, así que un acercamiento descuidado puede detonar el IED antes de desactivarlo.</Spanish>
+    <French>Si Non, les sapeurs (détecteur de mines / Spécialiste en explosifs / trait CBA EOD) sont totalement insensibles au déclenchement des IED par proximité (ancien comportement). Si Oui, les sapeurs accumulent une pression de déclenchement selon la distance, la posture, la vitesse de déplacement et la compétence: une approche négligente peut donc faire sauter l'IED avant qu'ils le désamorcent.</French>
+    <Portuguese>Se Não, engenheiros (detector de minas / Especialista em Explosivos / característica EOD do CBA) são totalmente imunes à detonação de IED por proximidade (comportamento antigo). Se Sim, os engenheiros acumulam pressão de disparo com base em distância, postura, velocidade de movimento e habilidade, então uma aproximação descuidada pode detonar o IED antes de o desarmarem.</Portuguese>
+    <Russian>Если «Нет», инженеры (миноискатель / Explosive Specialist / черта CBA EOD) полностью защищены от подрыва СВУ по близости (старое поведение). Если «Да», инженеры накапливают давление на взрыватель в зависимости от расстояния, позы, скорости движения и навыка, так что неосторожный подход может взорвать СВУ раньше, чем его обезвредят.</Russian>
 </Key>
 <Key ID="STR_ALIVE_IED_ENGINEER_TRIP_BASE">
     <English>Trip Rate:</English>
@@ -1053,32 +1354,35 @@
     <Portuguese>Limiar base para o minijogo 'novo dispositivo' de adivinhar fio. Taxa de acionamento efetiva: ~10%% em habilidade 1.0, ~25%% em habilidade 0, limitado a [0,70; 0,90]. Valor menor = o minijogo dispara com mais frequência.</Portuguese>
     <Russian>Базовый порог мини-игры «новое устройство» с угадыванием провода. Эффективная частота срабатывания: ~10%% при навыке 1.0, ~25%% при навыке 0, ограничено [0,70; 0,90]. Меньшее значение = угадывание срабатывает чаще.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_ROAD_IED_CLASSES">
     <English>Roadside IED Classes:</English>
     <Chinese>路邊 IED 類別：</Chinese>
-    <Chinesesimp>路边 IED 类别：</Chinesesimp>
+    <Chinesesimp>路边 IED 类名：</Chinesesimp>
     <Spanish>Clases de IED de carretera:</Spanish>
     <French>Classes d'IED routiers:</French>
     <Portuguese>Classes de IED de estrada:</Portuguese>
     <Russian>Классы придорожных СВУ:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_ROADIED_ADDITIONAL">
     <English>Road IED - Additional Classes:</English>
     <Chinese>路邊 IED - 額外類別：</Chinese>
-    <Chinesesimp>路边 IED - 额外类别：</Chinesesimp>
+    <Chinesesimp>路边 IED - 额外类名：</Chinesesimp>
     <Spanish>IED de carretera - Clases adicionales:</Spanish>
     <French>IED routier - Classes supplémentaires:</French>
     <Portuguese>IED de estrada - Classes adicionais:</Portuguese>
     <Russian>Придорожный СВУ - доп. классы:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_ROADIED_ADDITIONAL_COMMENT">
     <English>Comma-separated extra classes ALWAYS appended on top of the road IED pool, regardless of what 'Auto-detect Source' does to the base list. Use this (instead of editing the base list) when you want your custom classnames preserved even if auto-detect swaps the base to a 3rd-party integration's classes. Example: Auto-detect Source = Auto, ALiVE picks an IED-providing mod, base list gets replaced with that mod's classes, and entries here are still merged on top.</English>
-    <Chinese>要合併到路邊 IED 池中的額外類別，以逗號分隔。始終附加在當前整合的類別之上（若未選擇整合，則附加到 ALiVE 預設值之上）。</Chinese>
-    <Chinesesimp>要合并到路边 IED 池中的额外类别，以逗号分隔。始终附加在当前集成的类别之上（若未选择集成，则附加到 ALiVE 默认值之上）。</Chinesesimp>
-    <Spanish>Clases adicionales separadas por comas para fusionar con el pool de IED de carretera. Siempre se añaden encima de las clases de la integración activa (o los valores predeterminados de ALiVE si no se selecciona integración).</Spanish>
-    <French>Classes supplémentaires séparées par des virgules à fusionner dans le pool d'IED routiers. Toujours ajoutées au-dessus des classes de l'intégration active (ou des valeurs par défaut ALiVE si aucune intégration n'est sélectionnée).</French>
-    <Portuguese>Classes extras separadas por vírgula para mesclar no pool de IED de estrada. Sempre adicionadas por cima das classes da integração ativa (ou dos padrões do ALiVE se nenhuma integração for selecionada).</Portuguese>
-    <Russian>Дополнительные классы через запятую для слияния с пулом придорожных СВУ. Всегда добавляются поверх классов активной интеграции (или значений ALiVE по умолчанию, если интеграция не выбрана).</Russian>
+    <Chinese>以逗號分隔的額外類別，一律附加在路邊 IED 清單之上，不論「自動偵測來源」對基礎清單做了什麼。若你想在自動偵測把基礎清單換成第三方整合的類別時仍保留自訂類別名稱，請用這裡（而不是編輯基礎清單）。例如：自動偵測來源 = 自動，ALiVE 選中提供 IED 的模組，基礎清單被換成該模組的類別，這裡的項目仍會合併在上面。</Chinese>
+    <Chinesesimp>无论“自动检测来源”对基础列表做什么，这里用逗号分隔的额外类名总会追加到路边 IED 池中。如果想在自动检测把基础列表换成第三方整合类别时仍保留自定义类名，请用这里（而不是编辑基础列表）。例如：自动检测来源 = 自动，ALiVE 选中一个提供 IED 的模组，基础列表换成该模组的类别，这里的条目仍会合并进去。</Chinesesimp>
+    <Spanish>Clases extra separadas por comas que SIEMPRE se añaden encima de la lista de IED de carretera, sin importar lo que 'Fuente autodetect.' haga con la lista base. Úsalo (en vez de editar la lista base) cuando quieras conservar tus nombres de clase propios aunque la autodetección cambie la base por las clases de una integración de terceros. Ejemplo: Fuente autodetect. = Auto, ALiVE elige un mod que aporta IED, la lista base se sustituye por las clases de ese mod y las entradas de aquí se siguen añadiendo encima.</Spanish>
+    <French>Classes supplémentaires séparées par des virgules, TOUJOURS ajoutées à la réserve d'IED de route, quoi que fasse le réglage Source auto-détectée à la liste de base. Utilisez ce champ (plutôt que de modifier la liste de base) pour conserver vos noms de classe personnalisés même si la détection automatique remplace la base par les classes d'une intégration tierce. Exemple: Source auto-détectée = Auto, ALiVE choisit un mod qui fournit des IED, la liste de base est remplacée par les classes de ce mod, et les entrées saisies ici sont tout de même ajoutées.</French>
+    <Portuguese>Classes extras separadas por vírgulas SEMPRE acrescentadas ao conjunto de IEDs de estrada, independentemente do que a 'Fonte autodetect.' faça com a lista base. Use isto (em vez de editar a lista base) quando quiser que suas classes personalizadas sejam mantidas mesmo que a autodetecção troque a base pelas classes de uma integração de terceiros. Exemplo: Fonte autodetect. = Auto, o ALiVE escolhe um mod que fornece IEDs, a lista base é substituída pelas classes desse mod, e as entradas daqui continuam sendo somadas por cima.</Portuguese>
+    <Russian>Дополнительные классы через запятую, ВСЕГДА добавляемые поверх пула придорожных СВУ независимо от того, что «Источник авто» делает с базовым списком. Используйте это (вместо правки базового списка), если хотите сохранить свои классы, даже когда автоопределение заменяет базу классами интеграции со сторонним модом. Пример: Источник авто = Авто, ALiVE выбирает мод с СВУ, список базы заменяется классами этого мода, а записи отсюда всё равно добавляются сверху.</Russian>
 </Key>
 <Key ID="STR_ALIVE_IED_ROADIED_AUTODETECT">
     <English>Road IED - Auto-detect Source:</English>
@@ -1098,32 +1402,35 @@
     <Portuguese>Se o pool de IED de estrada deve retirar classes da integração de terceiros ativa. Auto: segue a escolha de integração (substitui os padrões quando a integração está ativa e você não editou a lista base; respeita suas edições caso contrário). Sim: sempre mescla as classes da integração (união, independente da escolha ou edições). Não: nunca usa classes de integração para esta categoria — sempre a lista base.</Portuguese>
     <Russian>Должен ли пул придорожных СВУ брать классы из активной сторонней интеграции. Авто: следует выбору интеграции (заменяет значения по умолчанию, когда интеграция активна и вы не редактировали базовый список; иначе уважает ваши правки). Да: всегда объединяет классы интеграции (объединение, независимо от выбора или правок). Нет: никогда не использует классы интеграции для этой категории — всегда базовый список.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_URBAN_IED_CLASSES">
     <English>Urban IED Classes:</English>
     <Chinese>城市 IED 類別：</Chinese>
-    <Chinesesimp>城市 IED 类别：</Chinesesimp>
+    <Chinesesimp>城市 IED 类名：</Chinesesimp>
     <Spanish>Clases de IED urbano:</Spanish>
     <French>Classes d'IED urbains:</French>
     <Portuguese>Classes de IED urbano:</Portuguese>
     <Russian>Классы городских СВУ:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_URBANIED_ADDITIONAL">
     <English>Urban IED - Additional Classes:</English>
     <Chinese>城市 IED - 額外類別：</Chinese>
-    <Chinesesimp>城市 IED - 额外类别：</Chinesesimp>
+    <Chinesesimp>城市 IED - 额外类名：</Chinesesimp>
     <Spanish>IED urbano - Clases adicionales:</Spanish>
     <French>IED urbain - Classes supplémentaires:</French>
     <Portuguese>IED urbano - Classes adicionais:</Portuguese>
     <Russian>Городской СВУ - доп. классы:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_URBANIED_ADDITIONAL_COMMENT">
     <English>Comma-separated extra classes ALWAYS appended on top of the urban IED pool, regardless of what 'Auto-detect Source' does to the base list. Use this (instead of editing the base list) when you want your custom classnames preserved even if auto-detect swaps the base to a 3rd-party integration's classes. Example: Auto-detect Source = Auto, ALiVE picks an IED-providing mod, base list gets replaced with that mod's classes, and entries here are still merged on top.</English>
-    <Chinese>要合併到城市 IED 池中的額外類別，以逗號分隔。始終附加在當前整合的類別之上（若未選擇整合，則附加到 ALiVE 預設值之上）。</Chinese>
-    <Chinesesimp>要合并到城市 IED 池中的额外类别，以逗号分隔。始终附加在当前集成的类别之上（若未选择集成，则附加到 ALiVE 默认值之上）。</Chinesesimp>
-    <Spanish>Clases adicionales separadas por comas para fusionar con el pool de IED urbano. Siempre se añaden encima de las clases de la integración activa (o los valores predeterminados de ALiVE si no se selecciona integración).</Spanish>
-    <French>Classes supplémentaires séparées par des virgules à fusionner dans le pool d'IED urbains. Toujours ajoutées au-dessus des classes de l'intégration active (ou des valeurs par défaut ALiVE si aucune intégration n'est sélectionnée).</French>
-    <Portuguese>Classes extras separadas por vírgula para mesclar no pool de IED urbano. Sempre adicionadas por cima das classes da integração ativa (ou dos padrões do ALiVE se nenhuma integração for selecionada).</Portuguese>
-    <Russian>Дополнительные классы через запятую для слияния с пулом городских СВУ. Всегда добавляются поверх классов активной интеграции (или значений ALiVE по умолчанию, если интеграция не выбрана).</Russian>
+    <Chinese>以逗號分隔的額外類別，一律附加在城市 IED 清單之上，不論「自動偵測來源」對基礎清單做了什麼。若你想在自動偵測把基礎清單換成第三方整合的類別時仍保留自訂類別名稱，請用這裡（而不是編輯基礎清單）。例如：自動偵測來源 = 自動，ALiVE 選中提供 IED 的模組，基礎清單被換成該模組的類別，這裡的項目仍會合併在上面。</Chinese>
+    <Chinesesimp>无论“自动检测来源”对基础列表做什么，这里用逗号分隔的额外类名总会追加到城市 IED 池中。如果想在自动检测把基础列表换成第三方整合类别时仍保留自定义类名，请用这里（而不是编辑基础列表）。例如：自动检测来源 = 自动，ALiVE 选中一个提供 IED 的模组，基础列表换成该模组的类别，这里的条目仍会合并进去。</Chinesesimp>
+    <Spanish>Clases extra separadas por comas que SIEMPRE se añaden encima de la lista de IED urbanos, sin importar lo que 'Fuente autodetect.' haga con la lista base. Úsalo (en vez de editar la lista base) cuando quieras conservar tus nombres de clase propios aunque la autodetección cambie la base por las clases de una integración de terceros. Ejemplo: Fuente autodetect. = Auto, ALiVE elige un mod que aporta IED, la lista base se sustituye por las clases de ese mod y las entradas de aquí se siguen añadiendo encima.</Spanish>
+    <French>Classes supplémentaires séparées par des virgules, TOUJOURS ajoutées à la réserve d'IED urbains, quoi que fasse le réglage Source auto-détectée à la liste de base. Utilisez ce champ (plutôt que de modifier la liste de base) pour conserver vos noms de classe personnalisés même si la détection automatique remplace la base par les classes d'une intégration tierce. Exemple: Source auto-détectée = Auto, ALiVE choisit un mod qui fournit des IED, la liste de base est remplacée par les classes de ce mod, et les entrées saisies ici sont tout de même ajoutées.</French>
+    <Portuguese>Classes extras separadas por vírgulas SEMPRE acrescentadas ao conjunto de IEDs urbanos, independentemente do que a 'Fonte autodetect.' faça com a lista base. Use isto (em vez de editar a lista base) quando quiser que suas classes personalizadas sejam mantidas mesmo que a autodetecção troque a base pelas classes de uma integração de terceiros. Exemplo: Fonte autodetect. = Auto, o ALiVE escolhe um mod que fornece IEDs, a lista base é substituída pelas classes desse mod, e as entradas daqui continuam sendo somadas por cima.</Portuguese>
+    <Russian>Дополнительные классы через запятую, ВСЕГДА добавляемые поверх пула городских СВУ независимо от того, что «Источник авто» делает с базовым списком. Используйте это (вместо правки базового списка), если хотите сохранить свои классы, даже когда автоопределение заменяет базу классами интеграции со сторонним модом. Пример: Источник авто = Авто, ALiVE выбирает мод с СВУ, список базы заменяется классами этого мода, а записи отсюда всё равно добавляются сверху.</Russian>
 </Key>
 <Key ID="STR_ALIVE_IED_URBANIED_AUTODETECT">
     <English>Urban IED - Auto-detect Source:</English>
@@ -1149,9 +1456,9 @@
     <Chinese>誘餌雜物：</Chinese>
     <Chinesesimp>诱饵杂物：</Chinesesimp>
     <Spanish>Desechos señuelo:</Spanish>
-    <French>Débris leurres :</French>
+    <French>Débris leurres:</French>
     <Portuguese>Entulho de engodo:</Portuguese>
-    <Russian>Ложный мусор:</Russian>
+    <Russian>Ложный хлам:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_CLUTTER_DECOYS_COMMENT">
@@ -1161,7 +1468,7 @@
     <Spanish>Pone desechos también en sitios donde no hay ningún IED, junto a las carreteras y las casas de cada zona de IED, para que un montón de basura ya no delate un IED. Elige cuántos de esos sitios tiene cada zona. Aparecen y desaparecen con los IED de la zona cuando los jugadores llegan y se van, con un máximo de 150 piezas a la vez en el mapa. Por defecto, ninguno.</Spanish>
     <French>Place aussi des débris là où il n'y a pas d'IED, le long des routes et près des maisons de chaque zone d'IED, pour qu'un tas d'ordures ne trahisse plus un IED. Choisissez combien d'endroits de ce type compte chaque zone. Ils apparaissent et disparaissent avec les IED de la zone quand les joueurs arrivent et repartent, avec au plus 150 objets à la fois sur la carte. Aucun par défaut.</French>
     <Portuguese>Coloca entulho também em lugares sem IED, ao longo das estradas e junto às casas de cada área de IED, para que um monte de lixo deixe de denunciar um IED. Escolha quantos desses lugares cada área recebe. Aparecem e somem com os IEDs da área quando os jogadores chegam e saem, com no máximo 150 peças no mapa ao mesmo tempo. Padrão: nenhum.</Portuguese>
-    <Russian>Размещает мусор и там, где СВУ нет: вдоль дорог и у домов каждой зоны СВУ, чтобы куча хлама больше не выдавала СВУ. Выберите, сколько таких мест будет в каждой зоне. Они появляются и исчезают вместе с СВУ зоны, когда игроки приходят и уходят; одновременно на карте не больше 150 предметов. По умолчанию нет.</Russian>
+    <Russian>Размещает хлам и там, где СВУ нет: вдоль дорог и у домов каждой зоны СВУ, чтобы куча мусора больше не выдавала СВУ. Выберите, сколько таких мест будет в каждой зоне. Они появляются и исчезают вместе с СВУ зоны, когда игроки приходят и уходят; одновременно на карте не больше 150 предметов. По умолчанию нет.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_CLUTTER_COVER">
@@ -1169,9 +1476,9 @@
     <Chinese>IED 上方覆蓋雜物：</Chinese>
     <Chinesesimp>IED 上方覆盖杂物：</Chinesesimp>
     <Spanish>Desechos encima de los IED:</Spanish>
-    <French>Débris sur les IED :</French>
+    <French>Débris sur les IED:</French>
     <Portuguese>Entulho em cima dos IEDs:</Portuguese>
-    <Russian>Мусор поверх СВУ:</Russian>
+    <Russian>Хлам поверх СВУ:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_CLUTTER_COVER_COMMENT">
@@ -1181,34 +1488,37 @@
     <Spanish>Sí pone también una pieza de desechos encima de cada IED, además de alrededor, para que cueste más verlo. Se puede detectar y desactivar como siempre, y la pieza desaparece cuando el IED se desactiva o explota. Solo se usan clases de desechos del tamaño adecuado. Por defecto, No.</Spanish>
     <French>Oui place aussi un débris sur chaque IED, en plus de ceux autour, pour le rendre plus difficile à voir. Il peut toujours être détecté et désamorcé comme d'habitude, et le débris disparaît quand l'IED est désamorcé ou explose. Seules les classes de débris de taille adaptée sont utilisées. Non par défaut.</French>
     <Portuguese>Sim coloca também uma peça de entulho em cima de cada IED, além das que ficam em volta, para que seja mais difícil vê-lo. Ele ainda pode ser detectado e desarmado como sempre, e a peça some quando o IED é desarmado ou explode. Só são usadas classes de entulho de tamanho adequado. Padrão: Não.</Portuguese>
-    <Russian>«Да» кладёт предмет мусора и поверх каждого СВУ, а не только вокруг, чтобы его было труднее заметить. Обнаружить и обезвредить СВУ можно как обычно, а мусор исчезает, когда СВУ обезврежено или взорвалось. Используются только классы мусора подходящего размера. По умолчанию «Нет».</Russian>
+    <Russian>«Да» кладёт предмет хлама и поверх каждого СВУ, а не только вокруг, чтобы его было труднее заметить. Обнаружить и обезвредить СВУ можно как обычно, а хлам исчезает, когда СВУ обезврежено или взорвалось. Используются только классы хлама подходящего размера. По умолчанию «Нет».</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_CLUTTER_CLASSES">
     <English>Clutter Object Classes:</English>
     <Chinese>雜物物件類別：</Chinese>
-    <Chinesesimp>杂物对象类别：</Chinesesimp>
+    <Chinesesimp>杂物对象类名：</Chinesesimp>
     <Spanish>Clases de objetos de relleno:</Spanish>
     <French>Classes d'objets de décor:</French>
     <Portuguese>Classes de objetos de entulho:</Portuguese>
     <Russian>Классы объектов-хлама:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_CLUTTER_ADDITIONAL">
     <English>Clutter - Additional Classes:</English>
     <Chinese>雜物 - 額外類別：</Chinese>
-    <Chinesesimp>杂物 - 额外类别：</Chinesesimp>
+    <Chinesesimp>杂物 - 额外类名：</Chinesesimp>
     <Spanish>Relleno - Clases adicionales:</Spanish>
     <French>Décor - Classes supplémentaires:</French>
     <Portuguese>Entulho - Classes adicionais:</Portuguese>
     <Russian>Хлам - доп. классы:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_CLUTTER_ADDITIONAL_COMMENT">
     <English>Comma-separated extra classes ALWAYS appended on top of the camouflage clutter pool placed near IEDs, regardless of what 'Auto-detect Source' does to the base list. Use this (instead of editing the base list) when you want your custom classnames preserved even if auto-detect swaps the base to a 3rd-party integration's classes. Example: Auto-detect Source = Auto, ALiVE picks an IED-providing mod, base list gets replaced with that mod's clutter classes, and entries here are still merged on top.</English>
-    <Chinese>要合併到 IED 附近放置的偽裝雜物池中的額外類別，以逗號分隔。始終附加在當前整合的類別之上（若未選擇整合，則附加到 ALiVE 預設值之上）。</Chinese>
-    <Chinesesimp>要合并到 IED 附近放置的伪装杂物池中的额外类别，以逗号分隔。始终附加在当前集成的类别之上（若未选择集成，则附加到 ALiVE 默认值之上）。</Chinesesimp>
-    <Spanish>Clases adicionales separadas por comas para fusionar con el pool de relleno de camuflaje colocado cerca de los IED. Siempre se añaden encima de las clases de la integración activa (o los valores predeterminados de ALiVE si no se selecciona integración).</Spanish>
-    <French>Classes supplémentaires séparées par des virgules à fusionner dans le pool de décor de camouflage placé près des IED. Toujours ajoutées au-dessus des classes de l'intégration active (ou des valeurs par défaut ALiVE si aucune intégration n'est sélectionnée).</French>
-    <Portuguese>Classes extras separadas por vírgula para mesclar no pool de entulho de camuflagem colocado perto dos IEDs. Sempre adicionadas por cima das classes da integração ativa (ou dos padrões do ALiVE se nenhuma integração for selecionada).</Portuguese>
-    <Russian>Дополнительные классы через запятую для слияния с пулом маскирующего хлама, размещаемого рядом с СВУ. Всегда добавляются поверх классов активной интеграции (или значений ALiVE по умолчанию, если интеграция не выбрана).</Russian>
+    <Chinese>以逗號分隔的額外類別，一律附加在 IED 附近的偽裝雜物清單之上，不論「自動偵測來源」對基礎清單做了什麼。若你想在自動偵測把基礎清單換成第三方整合的類別時仍保留自訂類別名稱，請用這裡（而不是編輯基礎清單）。例如：自動偵測來源 = 自動，ALiVE 選中提供 IED 的模組，基礎清單被換成該模組的雜物類別，這裡的項目仍會合併在上面。</Chinese>
+    <Chinesesimp>无论“自动检测来源”对基础列表做什么，这里用逗号分隔的额外类名总会追加到放在 IED 附近的伪装杂物池中。如果想在自动检测把基础列表换成第三方整合类别时仍保留自定义类名，请用这里（而不是编辑基础列表）。例如：自动检测来源 = 自动，ALiVE 选中一个提供 IED 的模组，基础列表换成该模组的杂物类别，这里的条目仍会合并进去。</Chinesesimp>
+    <Spanish>Clases extra separadas por comas que SIEMPRE se añaden encima de la lista de relleno de camuflaje colocado junto a los IED, sin importar lo que 'Fuente autodetect.' haga con la lista base. Úsalo (en vez de editar la lista base) cuando quieras conservar tus nombres de clase propios aunque la autodetección cambie la base por las clases de una integración de terceros. Ejemplo: Fuente autodetect. = Auto, ALiVE elige un mod que aporta IED, la lista base se sustituye por las clases de relleno de ese mod y las entradas de aquí se siguen añadiendo encima.</Spanish>
+    <French>Classes supplémentaires séparées par des virgules, TOUJOURS ajoutées à la réserve de décor de camouflage placé près des IED, quoi que fasse le réglage Source auto-détectée à la liste de base. Utilisez ce champ (plutôt que de modifier la liste de base) pour conserver vos noms de classe personnalisés même si la détection automatique remplace la base par les classes d'une intégration tierce. Exemple: Source auto-détectée = Auto, ALiVE choisit un mod qui fournit des IED, la liste de base est remplacée par les classes de décor de ce mod, et les entrées saisies ici sont tout de même ajoutées.</French>
+    <Portuguese>Classes extras separadas por vírgulas SEMPRE acrescentadas ao conjunto de entulho de camuflagem colocado perto dos IEDs, independentemente do que a 'Fonte autodetect.' faça com a lista base. Use isto (em vez de editar a lista base) quando quiser que suas classes personalizadas sejam mantidas mesmo que a autodetecção troque a base pelas classes de uma integração de terceiros. Exemplo: Fonte autodetect. = Auto, o ALiVE escolhe um mod que fornece IEDs, a lista base é substituída pelas classes de entulho desse mod, e as entradas daqui continuam sendo somadas por cima.</Portuguese>
+    <Russian>Дополнительные классы через запятую, ВСЕГДА добавляемые поверх пула маскировочного хлама, размещаемого у СВУ, независимо от того, что «Источник авто» делает с базовым списком. Используйте это (вместо правки базового списка), если хотите сохранить свои классы, даже когда автоопределение заменяет базу классами интеграции со сторонним модом. Пример: Источник авто = Авто, ALiVE выбирает мод с СВУ, список базы заменяется классами хлама этого мода, а записи отсюда всё равно добавляются сверху.</Russian>
 </Key>
 <Key ID="STR_ALIVE_IED_CLUTTER_AUTODETECT">
     <English>Clutter - Auto-detect Source:</English>
@@ -1228,10 +1538,11 @@
     <Portuguese>Se o pool de entulho deve retirar classes da integração de terceiros ativa. Auto: segue a escolha de integração (substitui os padrões quando a integração está ativa e você não editou a lista base; respeita suas edições caso contrário). Sim: sempre mescla as classes da integração (união, independente da escolha ou edições). Não: nunca usa classes de integração para esta categoria — sempre a lista base.</Portuguese>
     <Russian>Должен ли пул хлама брать классы из активной сторонней интеграции. Авто: следует выбору интеграции (заменяет значения по умолчанию, когда интеграция активна и вы не редактировали базовый список; иначе уважает ваши правки). Да: всегда объединяет классы интеграции (объединение, независимо от выбора или правок). Нет: никогда не использует классы интеграции для этой категории — всегда базовый список.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_CLASSES_COMMENT">
     <English>Classnames of objects used for IEDs and clutter. Separate multiple classnames with commas, no spaces, no quotes, e.g. ALIVE_IEDUrbanSmall_Remote_Ammo,Land_JunkPile_F. IED classnames must be valid ammo box or object classnames that function as proximity mines.&#10;&#10;BASE vs ADDITIONAL: this is the BASE list, the one that 'Auto-detect Source' acts on. The matching 'Additional Classes' field is ALWAYS appended on top, regardless of auto-detect. If you want your custom classnames to survive auto-detect swapping the base list to a mod's classes, put them in Additional instead of editing this list.&#10;&#10;OVERRIDE BEHAVIOUR: depending on the matching 'Auto-detect Source' setting below, this base list may be REPLACED or AUGMENTED by the picked 3rd-party integration's classes.&#10;  Auto + unedited list → REPLACED by integration's classes (if any).&#10;  Auto + edited list   → Your edits stand; integration is ignored.&#10;  Yes  + unedited list → REPLACED by integration's classes.&#10;  Yes  + edited list   → Your edits UNION integration's classes.&#10;  No                   → Always uses this exact list; integration ignored.&#10;Set Auto-detect Source = No to lock this list as the sole source.</English>
-    <Chinese>用於 IED 和雜物的物件類別名稱。多個類別名稱用逗號分隔，無空格，無引號 — 例如 ALIVE_IEDUrbanSmall_Remote_Ammo,Land_JunkPile_F。IED 類別名稱必須是有效的彈藥箱或作為近距地雷的物件類別名稱。&#10;&#10;覆寫行為：取決於下方對應的「自動偵測來源」設定，此基礎清單可能會被所選第三方整合的類別「取代」或「擴充」。&#10;  自動 + 未編輯清單 → 被整合的類別「取代」（如有）。&#10;  自動 + 已編輯清單 → 您的編輯保留；忽略整合。&#10;  是   + 未編輯清單 → 被整合的類別「取代」。&#10;  是   + 已編輯清單 → 您的編輯與整合的類別「聯合」。&#10;  否                   → 始終使用此精確清單；忽略整合。&#10;設 自動偵測來源 = 否 可將此清單鎖為唯一來源。</Chinese>
-    <Chinesesimp>用于 IED 和杂物的对象类别名称。多个类别名称用逗号分隔，无空格，无引号 — 例如 ALIVE_IEDUrbanSmall_Remote_Ammo,Land_JunkPile_F。IED 类别名称必须是有效的弹药箱或作为近距地雷的对象类别名称。&#10;&#10;覆写行为：取决于下方对应的「自动检测来源」设置，此基础列表可能会被所选第三方集成的类别「替换」或「扩充」。&#10;  自动 + 未编辑列表 → 被集成的类别「替换」（如有）。&#10;  自动 + 已编辑列表 → 您的编辑保留；忽略集成。&#10;  是   + 未编辑列表 → 被集成的类别「替换」。&#10;  是   + 已编辑列表 → 您的编辑与集成的类别「联合」。&#10;  否                   → 始终使用此精确列表；忽略集成。&#10;设 自动检测来源 = 否 可将此列表锁为唯一来源。</Chinesesimp>
+    <Chinese>用於 IED 和雜物的物件類別名稱。多個類別名稱用逗號分隔，無空格，無引號 — 例如 ALIVE_IEDUrbanSmall_Remote_Ammo,Land_JunkPile_F。IED 類別名稱必須是有效的彈藥箱或作為近距地雷的物件類別名稱。&#10;&#10;覆寫行為：取決於下方對應的「自動偵測來源」設定，此基礎清單可能會被所選第三方整合的類別「取代」或「擴充」。&#10;  自動 + 未編輯清單 → 被整合的類別「取代」（如有）。&#10;  自動 + 已編輯清單 → 你的編輯保留；忽略整合。&#10;  是   + 未編輯清單 → 被整合的類別「取代」。&#10;  是   + 已編輯清單 → 你的編輯與整合的類別「聯合」。&#10;  否                   → 始終使用此精確清單；忽略整合。&#10;設 自動偵測來源 = 否 可將此清單鎖為唯一來源。</Chinese>
+    <Chinesesimp>用于 IED 和杂物的对象类名。多个类名用逗号分隔，无空格，无引号 — 例如 ALIVE_IEDUrbanSmall_Remote_Ammo,Land_JunkPile_F。IED 类名必须是有效的弹药箱或作为近距地雷的对象类名。&#10;&#10;覆写行为：取决于下方对应的「自动检测来源」设置，此基础列表可能会被所选第三方集成的类名「替换」或「扩充」。&#10;  自动 + 未编辑列表 → 被集成的类名「替换」（如有）。&#10;  自动 + 已编辑列表 → 您的编辑保留；忽略集成。&#10;  是   + 未编辑列表 → 被集成的类名「替换」。&#10;  是   + 已编辑列表 → 您的编辑与集成的类名「联合」。&#10;  否                   → 始终使用此精确列表；忽略集成。&#10;设 自动检测来源 = 否 可将此列表锁为唯一来源。</Chinesesimp>
     <Spanish>Nombres de clase de los objetos usados para IED y relleno. Separa varios nombres de clase con comas, sin espacios ni comillas — p. ej. ALIVE_IEDUrbanSmall_Remote_Ammo,Land_JunkPile_F. Los nombres de clase de IED deben ser cajas de munición u objetos válidos que funcionen como minas de proximidad.&#10;&#10;COMPORTAMIENTO DE SUSTITUCIÓN: según la opción de «Fuente autodetect.» correspondiente debajo, esta lista base puede ser REEMPLAZADA o AMPLIADA por las clases de la integración de terceros elegida.&#10;  Auto + lista sin editar → REEMPLAZADA por las clases de la integración (si las hay).&#10;  Auto + lista editada    → Se mantienen tus ediciones; la integración se ignora.&#10;  Sí   + lista sin editar → REEMPLAZADA por las clases de la integración.&#10;  Sí   + lista editada    → Tus ediciones UNIÓN con las clases de la integración.&#10;  No                        → Siempre usa esta lista exacta; la integración se ignora.&#10;Pon «Fuente autodetect.» = No para bloquear esta lista como fuente única.</Spanish>
     <French>Noms de classe des objets utilisés pour les IED et le décor. Séparez plusieurs noms de classe par des virgules, sans espace ni guillemets — p. ex. ALIVE_IEDUrbanSmall_Remote_Ammo,Land_JunkPile_F. Les noms de classe d'IED doivent être des caisses de munitions ou objets valides fonctionnant comme mines de proximité.&#10;&#10;COMPORTEMENT DE REMPLACEMENT: selon le paramètre « Source auto-détectée » correspondant ci-dessous, cette liste de base peut être REMPLACÉE ou AUGMENTÉE par les classes de l'intégration tierce choisie.&#10;  Auto + liste non modifiée → REMPLACÉE par les classes de l'intégration (le cas échéant).&#10;  Auto + liste modifiée     → Vos modifications sont conservées; l'intégration est ignorée.&#10;  Oui  + liste non modifiée → REMPLACÉE par les classes de l'intégration.&#10;  Oui  + liste modifiée     → Vos modifications EN UNION avec les classes de l'intégration.&#10;  Non                          → Utilise toujours cette liste exacte; l'intégration est ignorée.&#10;Définissez « Source auto-détectée » = Non pour verrouiller cette liste comme source unique.</French>
     <Portuguese>Nomes de classe dos objetos usados para IEDs e entulho. Separe vários nomes de classe com vírgulas, sem espaços nem aspas — ex. ALIVE_IEDUrbanSmall_Remote_Ammo,Land_JunkPile_F. Os nomes de classe de IED devem ser caixas de munição ou objetos válidos que funcionem como minas de proximidade.&#10;&#10;COMPORTAMENTO DE SUBSTITUIÇÃO: dependendo da configuração «Fonte autodetect.» correspondente abaixo, esta lista base pode ser SUBSTITUÍDA ou AMPLIADA pelas classes da integração de terceiros escolhida.&#10;  Auto + lista não editada → SUBSTITUÍDA pelas classes da integração (se houver).&#10;  Auto + lista editada     → Suas edições permanecem; a integração é ignorada.&#10;  Sim  + lista não editada → SUBSTITUÍDA pelas classes da integração.&#10;  Sim  + lista editada     → Suas edições UNIÃO com as classes da integração.&#10;  Não                         → Sempre usa esta lista exata; a integração é ignorada.&#10;Defina «Fonte autodetect.» = Não para travar esta lista como fonte única.</Portuguese>
@@ -1246,18 +1557,20 @@
     <Portuguese>Apenas um módulo de IED pode ser usado</Portuguese>
     <Russian>Можно использовать только один модуль СВУ</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_DEBUG_ENABLE">
     <English>Activate IED Debug</English>
-    <Chinese>啟用 IED 調試</Chinese>
+    <Chinese>啟用 IED 除錯</Chinese>
     <Chinesesimp>启用 IED 调试</Chinesesimp>
     <Spanish>Activar depuración de IED</Spanish>
     <French>Activer le débogage IED</French>
     <Portuguese>Ativar depuração de IED</Portuguese>
     <Russian>Включить отладку СВУ</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_DEBUG_DISABLE">
     <English>Deactivate IED Debug</English>
-    <Chinese>停用 IED 調試</Chinese>
+    <Chinese>停用 IED 除錯</Chinese>
     <Chinesesimp>停用 IED 调试</Chinesesimp>
     <Spanish>Desactivar depuración de IED</Spanish>
     <French>Désactiver le débogage IED</French>
@@ -1295,7 +1608,7 @@
 <Key ID="STR_ALIVE_IED_USAGE">
     <English>Place a Military IED Threat module in the editor and configure the threat levels (IED, VB-IED, suicide bomber) to seed asymmetric danger across the AO. Optional: enable AI Units Trigger IEDs to make AI-controlled forces vulnerable too; enable the Engineer Challenge for risk-based defusing. The Integration dropdown auto-detects compatible 3rd-party IED mods (ACE, EOD, etc) and routes detonation through the picked mod's pipeline. Object Classes can be left at defaults or extended with mod-specific IED / clutter classnames; the Auto-detect Source setting controls how the base list interacts with the picked integration. Drones can use Drone Class for every drone, and Dropper Drone Class for droppers only.</English>
     <Chinese>在編輯器中放置軍事 IED 威脅模組，並配置威脅等級（IED、VB-IED、自殺炸彈客）以在 AO 中植入非對稱危險。可選：啟用「AI 單位觸發 IED」使 AI 控制的部隊也變得脆弱；啟用「工兵挑戰」進行基於風險的解除。「整合」下拉選單會自動偵測相容的第三方 IED 模組（ACE、EOD 等），並透過所選模組的管線引爆。物件類別可保留預設值或以模組專屬的 IED／雜物類別名稱擴充；「自動偵測來源」設定控制基礎清單如何與所選整合互動。無人機可用「無人機類別」設定所有無人機，並用「投彈無人機類別」只設定投彈無人機。</Chinese>
-    <Chinesesimp>在编辑器中放置军事 IED 威胁模块，并配置威胁等级（IED、VB-IED、自杀炸弹客）以在 AO 中植入非对称危险。可选：启用「AI 单位触发 IED」使 AI 控制的部队也变得脆弱；启用「工兵挑战」进行基于风险的解除。「集成」下拉菜单会自动检测兼容的第三方 IED 模组（ACE、EOD 等），并通过所选模组的管线引爆。对象类别可保留默认值或以模组专属的 IED／杂物类别名称扩充；「自动检测来源」设置控制基础列表如何与所选集成交互。无人机可用「无人机类别」设置所有无人机，并用「投弹无人机类别」只设置投弹无人机。</Chinesesimp>
+    <Chinesesimp>在编辑器中放置军事 IED 威胁模块，并配置威胁等级（IED、VB-IED、自杀炸弹客）以在 AO 中植入非对称危险。可选：启用「AI 单位触发 IED」使 AI 控制的部队也变得脆弱；启用「工兵挑战」进行基于风险的解除。「集成」下拉菜单会自动检测兼容的第三方 IED 模组（ACE、EOD 等），并通过所选模组的管线引爆。对象类名可保留默认值或以模组专属的 IED／杂物类名扩充；「自动检测来源」设置控制基础列表如何与所选集成交互。无人机可用「无人机类名」设置所有无人机，并用「投弹无人机类名」只设置投弹无人机。</Chinesesimp>
     <Spanish>Coloca un módulo Amenaza militar de IED en el editor y configura los niveles de amenaza (IED, VB-IED, terrorista suicida) para sembrar peligro asimétrico por la ZO. Opcional: activa «Unidades IA activan IED» para hacer vulnerables también a las fuerzas controladas por IA; activa el «Desafío de ingeniero» para desactivado basado en riesgo. El desplegable «Integración» detecta automáticamente mods de IED compatibles de terceros (ACE, EOD, etc.) y enruta la detonación por la canalización del mod elegido. Las Clases de objetos pueden dejarse por defecto o ampliarse con nombres de clase de IED / relleno específicos del mod; la opción «Fuente autodetect.» controla cómo interactúa la lista base con la integración elegida. Los drones pueden usar Clase de dron para todos y Clase de dron lanzador solo para los lanzadores.</Spanish>
     <French>Placez un module Menace IED militaire dans l'éditeur et configurez les niveaux de menace (IED, VB-IED, kamikaze) pour semer un danger asymétrique sur la ZO. Optionnel: activez « Unités IA déclenchent les IED » pour rendre les forces contrôlées par l'IA également vulnérables; activez le « Défi d'ingénieur » pour un désamorçage basé sur le risque. La liste déroulante « Intégration » détecte automatiquement les mods IED tiers compatibles (ACE, EOD, etc.) et achemine la détonation via le pipeline du mod choisi. Les classes d'objets peuvent être laissées par défaut ou étendues avec des noms de classe IED / décor spécifiques au mod; le paramètre « Source auto-détectée » contrôle comment la liste de base interagit avec l'intégration choisie. Les drones peuvent utiliser Classe de drone pour tous, et Classe du drone largueur pour les largueurs seulement.</French>
     <Portuguese>Coloque um módulo Ameaça militar de IED no editor e configure os níveis de ameaça (IED, VB-IED, homem-bomba) para semear perigo assimétrico pela AO. Opcional: ative «Unidades IA acionam IEDs» para tornar as forças controladas por IA também vulneráveis; ative o «Desafio de engenheiro» para desarme baseado em risco. O menu suspenso «Integração» detecta automaticamente mods de IED de terceiros compatíveis (ACE, EOD, etc.) e roteia a detonação pelo pipeline do mod escolhido. As Classes de Objeto podem ser deixadas nos padrões ou estendidas com nomes de classe de IED / entulho específicos do mod; a configuração «Fonte autodetect.» controla como a lista base interage com a integração escolhida. Os drones podem usar Classe do drone para todos, e Classe do drone lançador só para os lançadores.</Portuguese>
@@ -1320,40 +1633,44 @@
     <Portuguese>Sobreviver quando os drones chegam</Portuguese>
     <Russian>Как выжить, когда летят дроны</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_HINT_DRONE_DESC">
     <English>When the mission turns them on, enemy groups launch FPV drones that dive onto their target, and dropper drones that drop grenades and then fly home.%1%2FPV drones fly fast and weave on the way in. When bullets pass close, they speed up and swerve%1%2Some climb out of reach and drop onto an armed vehicle from above, where its gun can't be raised to fire at them%1%2Soldiers on foot around a vehicle are the best answer to a drone coming in from above%1%2Drones leave prisoners alone, and leave a captured vehicle alone while their own side is in it</English>
     <Chinesesimp>任务开启后，敌方小组会放出直接俯冲撞向目标的 FPV 无人机，以及投下手榴弹后返航的投弹无人机。%1%2FPV 无人机飞得很快，接近时会左右穿插。子弹从近处飞过时，它们会加速并急转%1%2有些会爬升到够不着的高度，再从上方扑向武装车辆，那里车上的武器无法抬高射击%1%2车辆周围的步兵是对付从上方来袭无人机的最好办法%1%2无人机不会攻击俘虏，己方人员在车内时也不会攻击被缴获的车辆</Chinesesimp>
     <Chinese>任務開啟後，敵方小組會放出直接俯衝撞向目標的 FPV 無人機，以及投下手榴彈後返航的投彈無人機。%1%2FPV 無人機飛得很快，接近時會左右穿插。子彈從近處飛過時，它們會加速並急轉%1%2有些會爬升到搆不著的高度，再從上方撲向武裝車輛，那裡車上的武器無法抬高射擊%1%2車輛周圍的步兵是對付從上方來襲無人機的最好辦法%1%2無人機不會攻擊俘虜，己方人員在車內時也不會攻擊被繳獲的車輛</Chinese>
     <Spanish>Cuando la misión los activa, los grupos enemigos lanzan drones FPV que se lanzan contra su objetivo, y drones que sueltan granadas y luego vuelven.%1%2Los drones FPV vuelan rápido y zigzaguean al acercarse. Cuando pasan balas cerca, aceleran y dan un quiebro%1%2Algunos suben fuera de alcance y caen sobre un vehículo armado desde arriba, donde su arma no puede elevarse para dispararles%1%2Los soldados a pie alrededor de un vehículo son la mejor respuesta a un dron que llega desde arriba%1%2Los drones no atacan a los prisioneros, ni a un vehículo capturado mientras haya gente de su bando dentro</Spanish>
     <French>Quand la mission les active, les groupes ennemis lancent des drones FPV qui plongent sur leur cible, et des drones qui larguent des grenades puis rentrent.%1%2Les drones FPV volent vite et zigzaguent en approche. Quand des balles passent près d'eux, ils accélèrent et font un écart%1%2Certains montent hors de portée et plongent sur un véhicule armé par le dessus, là où son arme ne peut pas se lever pour tirer%1%2Des soldats à pied autour d'un véhicule sont la meilleure réponse à un drone qui arrive par le dessus%1%2Les drones épargnent les prisonniers, et un véhicule capturé tant que des gens de leur camp sont dedans</French>
-    <Portuguese>Quando a missão os ativa, os grupos inimigos lançam drones FPV que mergulham sobre o alvo, e drones que largam granadas e depois voltam.%1%2Os drones FPV voam depressa e ziguezagueiam na aproximação. Quando passam balas perto, aceleram e desviam-se%1%2Alguns sobem para fora de alcance e caem sobre um veículo armado por cima, onde a arma não consegue subir para disparar%1%2Soldados a pé à volta de um veículo são a melhor resposta a um drone que vem de cima%1%2Os drones deixam os prisioneiros em paz, e um veículo capturado enquanto houver gente do seu lado lá dentro</Portuguese>
+    <Portuguese>Quando a missão os ativa, grupos inimigos lançam drones FPV que mergulham sobre o alvo, e drones que soltam granadas e depois voltam.%1%2Os drones FPV voam rápido e em zigue-zague na aproximação. Quando balas passam perto, aceleram e desviam%1%2Alguns sobem para fora de alcance e caem por cima sobre um veículo armado, onde a arma não consegue subir para atirar%1%2Soldados a pé ao redor de um veículo são a melhor resposta a um drone que vem de cima%1%2Os drones deixam os prisioneiros em paz, e também um veículo capturado enquanto houver gente do lado deles dentro</Portuguese>
     <Russian>Если миссия их включает, вражеские группы запускают FPV-дроны, которые пикируют на цель, и дроны-сбросчики, которые сбрасывают гранаты и возвращаются.%1%2FPV-дроны летят быстро и маневрируют на подходе. Когда рядом проходят пули, они ускоряются и резко уходят в сторону%1%2Некоторые набирают высоту вне досягаемости и падают на вооружённую машину сверху, куда её оружие не может подняться%1%2Лучший ответ на дрон сверху — пехота вокруг машины%1%2Дроны не трогают пленных и захваченную машину, пока в ней свои</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_HINT_DRONE_TIP">
     <English>The mission sets how often drones come, how they fly and how easily AI soldiers notice them.</English>
     <Chinesesimp>任务决定无人机出现的频率、飞行方式，以及 AI 士兵发现它们的难易程度。</Chinesesimp>
     <Chinese>任務決定無人機出現的頻率、飛行方式，以及 AI 士兵發現它們的難易程度。</Chinese>
     <Spanish>La misión decide con qué frecuencia llegan los drones, cómo vuelan y lo fácil que es que los soldados IA los detecten.</Spanish>
     <French>La mission décide à quelle fréquence les drones arrivent, comment ils volent et avec quelle facilité les soldats IA les repèrent.</French>
-    <Portuguese>A missão decide com que frequência os drones chegam, como voam e quão facilmente os soldados IA os detetam.</Portuguese>
+    <Portuguese>A missão decide com que frequência os drones chegam, como voam e quão facilmente os soldados IA os detectam.</Portuguese>
     <Russian>Миссия задаёт, как часто появляются дроны, как они летают и насколько легко их замечают солдаты ИИ.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_HINT_PHONE">
     <English>The Trigger Man's Phone</English>
-    <Chinesesimp>引爆者的手机</Chinesesimp>
+    <Chinesesimp>引爆手的手机</Chinesesimp>
     <Chinese>引爆者的手機</Chinese>
-    <Spanish>El teléfono del detonador</Spanish>
+    <Spanish>El teléfono del activador</Spanish>
     <French>Le téléphone du déclencheur</French>
-    <Portuguese>O telemóvel do detonador</Portuguese>
+    <Portuguese>O celular do acionador</Portuguese>
     <Russian>Телефон подрывника</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_HINT_PHONE_SHORT">
     <English>Setting off an IED from a distance</English>
     <Chinesesimp>远距离引爆 IED</Chinesesimp>
     <Chinese>遠距離引爆 IED</Chinese>
     <Spanish>Hacer estallar un IED a distancia</Spanish>
     <French>Faire sauter un IED à distance</French>
-    <Portuguese>Fazer rebentar um IED à distância</Portuguese>
+    <Portuguese>Detonar um IED à distância</Portuguese>
     <Russian>Подрыв СВУ на расстоянии</Russian>
 </Key>
 <Key ID="STR_ALIVE_IED_HINT_PHONE_DESC">
@@ -1365,13 +1682,14 @@
     <Portuguese>Alguns IED têm um detonador civil a vigiar por perto, às vezes de dentro de uma casa. Enquanto está livre, é ele que faz rebentar o IED quando alguém se aproxima.%1%2Mate-o, deixe-o inconsciente ou faça-o prisioneiro, ponha-se ao lado dele e use %3Tirar-lhe o telemóvel%4%1%2Afaste-se e use o telemóvel para fazer rebentar o IED dele, a qualquer distância%1%2O telemóvel só serve para o IED dele, e fica consigo até o IED desaparecer ou morrer</Portuguese>
     <Russian>У некоторых СВУ поблизости дежурит мирный подрывник, иногда в доме. Пока он на свободе, он сам подрывает СВУ, когда кто-то подходит.%1%2Убейте его, оглушите или возьмите в плен, встаньте рядом и используйте %3Забрать его телефон%4%1%2Отойдите на безопасное расстояние и подорвите его СВУ телефоном, с любого расстояния%1%2Телефон работает только для его СВУ и остаётся у вас, пока СВУ не исчезнет или вы не погибнете</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_IED_HINT_PHONE_TIP">
     <English>A jammer near the IED blocks the phone, and a disarmed IED can't be set off.</English>
     <Chinesesimp>IED 附近的干扰器会屏蔽手机，已拆除的 IED 无法引爆。</Chinesesimp>
     <Chinese>IED 附近的干擾器會屏蔽手機，已拆除的 IED 無法引爆。</Chinese>
     <Spanish>Un inhibidor cerca del IED bloquea el teléfono, y un IED desactivado no se puede hacer estallar.</Spanish>
     <French>Un brouilleur près de l'IED bloque le téléphone, et un IED désamorcé ne peut pas sauter.</French>
-    <Portuguese>Um inibidor perto do IED bloqueia o telemóvel, e um IED desativado não pode rebentar.</Portuguese>
+    <Portuguese>Um bloqueador perto do IED bloqueia o celular, e um IED desarmado não pode ser detonado.</Portuguese>
     <Russian>Глушилка рядом с СВУ блокирует телефон, а обезвреженное СВУ подорвать нельзя.</Russian>
 </Key>
 </Container></Package></Project>

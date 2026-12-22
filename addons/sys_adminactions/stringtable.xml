@@ -2,123 +2,247 @@
 <Project name="Arma3">
 <Package name="ALiVE">
 <Container name="STR_DN">
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ADMINACTIONS">
     <English>Admin Actions</English>
     <German>Admin Aktionen</German>
     <Italian>Azioni Admin</Italian>
     <Chinesesimp>管理行为</Chinesesimp>
     <Spanish>Acciones de administrador</Spanish>
+    <Chinese>管理員操作</Chinese>
+    <French>Actions d'admin</French>
+    <Portuguese>Ações de admin</Portuguese>
+    <Russian>Действия администратора</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ADMINACTIONS_COMMENT">
     <English>Server admin functions</English>
 	<Chinesesimp>服务器管理功能</Chinesesimp>
     <Spanish>Funciones de administrador del servidor</Spanish>
+    <Chinese>伺服器管理功能</Chinese>
+    <French>Fonctions d'administration du serveur</French>
+    <Portuguese>Funções de admin do servidor</Portuguese>
+    <Russian>Функции администратора сервера</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ADMINACTIONS_OPTIONS">
     <English>Module Settings</English>
 	<Chinesesimp>模块设置</Chinesesimp>
     <Spanish>Ajustes del módulo</Spanish>
+    <Chinese>模組設定</Chinese>
+    <French>Réglages du module</French>
+    <Portuguese>Configurações do módulo</Portuguese>
+    <Russian>Настройки модуля</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ADMINACTIONS_OPTIONS_COMMENT">
     <English>Adjust ALiVE module settings, i.e. debug, as necessary</English>
 	<Chinesesimp>当必要时,调整ALIVE模快设置,即调试排错(debug)</Chinesesimp>
     <Spanish>Ajusta los parámetros de los módulos de ALiVE, como la depuración, según sea necesario</Spanish>
+    <Chinese>視需要調整 ALiVE 模組設定，例如除錯</Chinese>
+    <French>Ajustez au besoin les réglages des modules ALiVE, par exemple le débogage</French>
+    <Portuguese>Ajuste as configurações dos módulos ALiVE, ex.: depuração, conforme necessário</Portuguese>
+    <Russian>Настройте параметры модулей ALiVE, например отладку, по необходимости</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ADMINACTIONS_GHOST_ENABLE">
     <English>Enable Ghosting</English>
 	<Chinesesimp>启用备份还原(GHOST)</Chinesesimp>
     <Spanish>Activar modo fantasma</Spanish>
+    <Chinese>啟用幽靈模式</Chinese>
+    <French>Activer le mode fantôme</French>
+    <Portuguese>Ativar modo fantasma</Portuguese>
+    <Russian>Включить призрачный режим</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ADMINACTIONS_GHOST_DISABLE">
     <English>Disable Ghosting</English>
 	<Chinesesimp>禁用备份还原(GHOST)</Chinesesimp>
     <Spanish>Desactivar modo fantasma</Spanish>
+    <Chinese>停用幽靈模式</Chinese>
+    <French>Désactiver le mode fantôme</French>
+    <Portuguese>Desativar modo fantasma</Portuguese>
+    <Russian>Отключить призрачный режим</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ADMINACTIONS_GHOST_COMMENT">
     <English>Allow server admins to be ignored by AI</English>
 	<Chinesesimp>允许服务器管理员被AI忽略</Chinesesimp>
     <Spanish>Permite que la IA ignore a los administradores del servidor</Spanish>
+    <Chinese>讓 AI 忽略伺服器管理員</Chinese>
+    <French>Permet que l'IA ignore les admins du serveur</French>
+    <Portuguese>Permite que os admins do servidor sejam ignorados pela IA</Portuguese>
+    <Russian>Позволяет ИИ не замечать администраторов сервера</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ADMINACTIONS_TELEPORT_ENABLE">
     <English>Enable Teleporting</English>
 	<Chinesesimp>启用传送：</Chinesesimp>
     <Spanish>Activar teletransporte</Spanish>
+    <Chinese>啟用傳送</Chinese>
+    <French>Activer la téléportation</French>
+    <Portuguese>Ativar teleporte</Portuguese>
+    <Russian>Включить телепортацию</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ADMINACTIONS_TELEPORTUNITS">
     <English>Teleport Units</English>
 	<Chinesesimp>传送单位</Chinesesimp>
     <Spanish>Teletransportar unidades</Spanish>
+    <Chinese>傳送單位</Chinese>
+    <French>Téléporter des unités</French>
+    <Portuguese>Teleportar unidades</Portuguese>
+    <Russian>Телепортировать юниты</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ADMINACTIONS_TELEPORTUNITS_COMMENT">
     <English>Teleports the given units to the desired position</English>
 	<Chinesesimp>传送给定的单位到所需的位置</Chinesesimp>
     <Spanish>Teletransporta las unidades indicadas a la posición deseada</Spanish>
+    <Chinese>將指定單位傳送到目標位置</Chinese>
+    <French>Téléporte les unités choisies à la position voulue</French>
+    <Portuguese>Teletransporta as unidades escolhidas para a posição desejada</Portuguese>
+    <Russian>Телепортирует указанных юнитов в нужное место</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ADMINACTIONS_TELEPORT_DISABLE">
     <English>Disable Teleporting</English>
 	<Chinesesimp>禁用传送</Chinesesimp>
     <Spanish>Desactivar teletransporte</Spanish>
+    <Chinese>停用傳送</Chinese>
+    <French>Désactiver la téléportation</French>
+    <Portuguese>Desativar teleporte</Portuguese>
+    <Russian>Отключить телепортацию</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ADMINACTIONS_TELEPORT_COMMENT">
     <English>Allow server admins to teleport anywhere on the map</English>
 	<Chinesesimp>允许服务器管理员传送到地图上任意位置</Chinesesimp>
     <Spanish>Permite a los administradores del servidor teletransportarse a cualquier punto del mapa</Spanish>
+    <Chinese>允許伺服器管理員傳送到地圖任何地方</Chinese>
+    <French>Permet aux admins du serveur de se téléporter partout sur la carte</French>
+    <Portuguese>Permite que os admins do servidor se teletransportem para qualquer lugar do mapa</Portuguese>
+    <Russian>Позволяет администраторам сервера телепортироваться в любое место карты</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ADMINACTIONS_MARK_UNITS_ENABLE">
     <English>Activate Marking Units</English>
 	<Chinesesimp>激活标记单位</Chinesesimp>
     <Spanish>Activar el marcado de unidades</Spanish>
+    <Chinese>啟用單位標記</Chinese>
+    <French>Activer le marquage des unités</French>
+    <Portuguese>Ativar marcação de unidades</Portuguese>
+    <Russian>Включить маркировку юнитов</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ADMINACTIONS_MARK_UNITS_COMMENT">
     <English>Allow server admins to mark units positions for 30 seconds</English>
 	<Chinesesimp>允许服务器管理员标记单位位置30秒</Chinesesimp>
     <Spanish>Permite a los administradores del servidor marcar las posiciones de las unidades durante 30 segundos</Spanish>
+    <Chinese>允許伺服器管理員標示單位位置 30 秒</Chinese>
+    <French>Permet aux admins du serveur de marquer la position des unités pendant 30 secondes</French>
+    <Portuguese>Permite que os admins do servidor marquem a posição das unidades por 30 segundos</Portuguese>
+    <Russian>Позволяет администраторам сервера на 30 секунд отмечать позиции юнитов</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ADMINACTIONS_CREATE_PROFILES_ENABLE">
     <English>Profile Non-Profiled Units</English>
 	<Chinesesimp>编辑非配置单位</Chinesesimp>
     <Spanish>Perfilar unidades sin perfil</Spanish>
+    <Chinese>為未建檔單位建立 Profile</Chinese>
+    <French>Profiler les unités non profilées</French>
+    <Portuguese>Criar perfil de unidades sem perfil</Portuguese>
+    <Russian>Профилировать юниты без профиля</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ADMINACTIONS_CREATE_PROFILES_COMMENT">
     <English>Create profiles from non profiles units and vehicles.</English>
 	<Chinesesimp>从非配置单位和载具创建配置文件。</Chinesesimp>
     <Spanish>Crea perfiles a partir de unidades y vehículos sin perfil.</Spanish>
+    <Chinese>為尚未建檔的單位和載具建立 Profile。</Chinese>
+    <French>Créer des profils à partir des unités et véhicules sans profil.</French>
+    <Portuguese>Cria perfis a partir de unidades e veículos sem perfil.</Portuguese>
+    <Russian>Создать профили из юнитов и техники без профиля.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ADMINACTIONS_CONSOLE_ENABLE">
     <English>Debug Console</English>
 	<Chinesesimp>调试控制台</Chinesesimp>
     <Spanish>Consola de depuración</Spanish>
+    <Chinese>除錯主控台</Chinese>
+    <French>Console de débogage</French>
+    <Portuguese>Console de depuração</Portuguese>
+    <Russian>Консоль отладки</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ADMINACTIONS_CONSOLE_COMMENT">
     <English>Open the debug console</English>
 	<Chinesesimp>打开调试控制台</Chinesesimp>
     <Spanish>Abre la consola de depuración</Spanish>
+    <Chinese>開啟除錯主控台</Chinese>
+    <French>Ouvrir la console de débogage</French>
+    <Portuguese>Abrir o console de depuração</Portuguese>
+    <Russian>Открыть консоль отладки</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ADMINACTIONS_ERROR1">
     <English>Only one Admin Actions module can be used</English>
 	<Chinesesimp>仅使用一个管理员操作模块</Chinesesimp>
     <Spanish>Solo se puede usar un módulo de acciones de administrador</Spanish>
+    <Chinese>只能使用一個管理員操作模組</Chinese>
+    <French>Un seul module Actions d'admin peut être utilisé</French>
+    <Portuguese>Só um módulo Ações de admin pode ser usado</Portuguese>
+    <Russian>Можно использовать только один модуль «Действия администратора»</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ADMINACTIONS_USAGE">
     <English>Admin Actions starts automatically whenever ALiVE runs; there is no module to place. It gives the server admin, or the host in singleplayer, functions like teleport, ghost and running scripts.</English>
 	<Chinesesimp>管理动作随 ALiVE 自动启动，无需放置模块。它为服务器管理员或单人游戏主机提供传送、备份还原(GHOST)和运行脚本等功能。</Chinesesimp>
     <Spanish>Acciones de administrador se inicia automáticamente con ALiVE; no hay módulo que colocar. Da al administrador del servidor, o al jugador en un jugador, funciones como teletransporte, modo fantasma y ejecución de scripts.</Spanish>
+    <Chinese>只要 ALiVE 執行，管理員操作就會自動啟動；不需要放置模組。它讓伺服器管理員（單人模式下為主機）使用傳送、幽靈和執行腳本等功能。</Chinese>
+    <French>Les Actions d'admin démarrent automatiquement dès qu'ALiVE tourne; il n'y a pas de module à placer. Elles donnent à l'admin du serveur, ou à l'hôte en solo, des fonctions comme la téléportation, le mode fantôme et l'exécution de scripts.</French>
+    <Portuguese>As Ações de admin começam automaticamente sempre que o ALiVE roda; não há módulo para colocar. Elas dão ao admin do servidor, ou ao host no modo de um jogador, funções como teletransporte, fantasma e execução de scripts.</Portuguese>
+    <Russian>Действия администратора включаются сами при каждом запуске ALiVE; модуль ставить не нужно. Они дают администратору сервера (или хосту в одиночной игре) такие функции, как телепорт, режим призрака и запуск скриптов.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ADMINACTIONS_OPCOM_TOGGLEINSTALLATIONS">
     <English>Show OPCOM Installations</English>
 	<Chinesesimp>显示 OPCOM 设施</Chinesesimp>
     <Spanish>Mostrar instalaciones de OPCOM</Spanish>
+    <Chinese>顯示 OPCOM 設施</Chinese>
+    <French>Montrer les installations OPCOM</French>
+    <Portuguese>Mostrar instalações do OPCOM</Portuguese>
+    <Russian>Показать объекты OPCOM</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ADMINACTIONS_OPCOM_TOGGLEINSTALLATIONS_COMMENT">
     <English>Shows every AI commander's objectives and installations on the map for about 40 seconds, then they fade</English>
 	<Chinesesimp>在地图上显示所有 AI 指挥官的目标与设施约 40 秒,之后逐渐消失</Chinesesimp>
     <Spanish>Muestra en el mapa los objetivos e instalaciones de todos los comandantes IA durante unos 40 segundos; luego se desvanecen</Spanish>
+    <Chinese>在地圖上顯示每位 AI 指揮官的目標和設施約 40 秒，然後淡出</Chinese>
+    <French>Affiche sur la carte les objectifs et installations de chaque commandant IA pendant environ 40 secondes, puis ils s'estompent</French>
+    <Portuguese>Mostra no mapa os objetivos e instalações de todos os comandantes IA por cerca de 40 segundos, depois eles somem</Portuguese>
+    <Russian>Показывает на карте объекты и установки каждого ИИ-командира примерно на 40 секунд, затем они исчезают</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ADMINACTIONS_FOB_PERMISSIONS">
     <English>FOB Permissions</English>
+    <Chinesesimp>FOB 权限</Chinesesimp>
+    <Chinese>FOB 權限</Chinese>
+    <Spanish>Permisos de FOB</Spanish>
+    <French>Autorisations FOB</French>
+    <Portuguese>Permissões de FOB</Portuguese>
+    <Russian>Права доступа FOB</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ADMINACTIONS_FOB_PERMISSIONS_COMMENT">
     <English>Choose who can dismantle FOBs, recycle at them and rename them, for every FOB, from anywhere on the map</English>
+    <Chinesesimp>从地图任意位置选择每个 FOB 由谁可以拆除、回收和重命名</Chinesesimp>
+    <Chinese>在地圖任何位置選擇每個 FOB 由誰拆除、回收和重新命名</Chinese>
+    <Spanish>Elige quién puede desmontar FOB, reciclar en ellas y renombrarlas, para todas las FOB, desde cualquier punto del mapa</Spanish>
+    <French>Choisissez qui peut démonter les FOB, y recycler et les renommer, pour toutes les FOB, depuis n'importe où sur la carte</French>
+    <Portuguese>Escolha quem pode desmontar FOBs, reciclar nelas e renomeá-las, para todas as FOBs, de qualquer lugar do mapa</Portuguese>
+    <Russian>Выбрать, кто может сворачивать FOB, утилизировать на них и переименовывать их, для всех FOB, из любой точки карты</Russian>
 </Key>
 <Key ID="STR_ALIVE_ADMINACTIONS_FIELDWORKS_PERMISSIONS">
     <English>Fieldworks Permissions</English>
@@ -130,9 +254,10 @@
     <Russian>Права на полевые укрепления</Russian>
 </Key>
 
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ADMINACTIONS_FIELDWORKS_PERMISSIONS_COMMENT">
     <English>Choose who can dig trenches and who can fill them in, for every player, from anywhere on the map</English>
-    <Chinese>從地圖任何地方選擇誰可挖掘壕溝、誰可填平壕溝，適用於所有玩家</Chinese>
+    <Chinese>從地圖任何地方選擇誰可挖掘戰壕、誰可填平戰壕，適用於所有玩家</Chinese>
     <Chinesesimp>从地图任何地方选择谁可挖掘壕沟、谁可填平壕沟，适用于所有玩家</Chinesesimp>
     <Spanish>Elige quién puede cavar trincheras y quién puede rellenarlas, para todos los jugadores, desde cualquier punto del mapa</Spanish>
     <French>Choisissez qui peut creuser des tranchées et qui peut les combler, pour tous les joueurs, depuis n'importe où sur la carte</French>

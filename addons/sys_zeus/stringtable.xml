@@ -2,101 +2,325 @@
 <Project name="Arma3">
 <Package name="ALiVE">
 <Container name="STR_DN">
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_SAVE">
     <English>Save Now</English>
+    <Chinesesimp>立即保存</Chinesesimp>
+    <Chinese>立即儲存</Chinese>
+    <Spanish>Guardar ahora</Spanish>
+    <French>Sauvegarder maintenant</French>
+    <Portuguese>Salvar agora</Portuguese>
+    <Russian>Сохранить сейчас</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_DEBUG">
     <English>Profile Debug Markers</English>
+    <Chinesesimp>配置文件调试标记</Chinesesimp>
+    <Chinese>Profile 除錯標記</Chinese>
+    <Spanish>Marcadores de depuración de perfiles</Spanish>
+    <French>Marqueurs de débogage des profils</French>
+    <Portuguese>Marcadores de depuração de perfis</Portuguese>
+    <Russian>Отладочные маркеры профилей</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_SOLOTEST">
     <English>Solo Test (Zeus Is a Target)</English>
+    <Chinesesimp>单人测试（Zeus 作为目标）</Chinesesimp>
+    <Chinese>單人測試（Zeus 也是目標）</Chinese>
+    <Spanish>Prueba en solitario (Zeus es objetivo)</Spanish>
+    <French>Test solo (Zeus est une cible)</French>
+    <Portuguese>Teste solo (Zeus é um alvo)</Portuguese>
+    <Russian>Одиночный тест (Zeus как цель)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_SPOTREPORT">
     <English>Spot Report</English>
+    <Chinesesimp>发现报告</Chinesesimp>
+    <Chinese>目標回報</Chinese>
+    <Spanish>Informe de avistamiento</Spanish>
+    <French>Rapport de repérage</French>
+    <Portuguese>Relatório de avistamento</Portuguese>
+    <Russian>Донесение о наблюдении</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_HANDGROUP">
     <English>Hand Group To AI Commander</English>
+    <Chinesesimp>将小组交给 AI 指挥官</Chinesesimp>
+    <Chinese>將小組交給 AI 指揮官</Chinese>
+    <Spanish>Entregar grupo al comandante IA</Spanish>
+    <French>Confier le groupe au commandant IA</French>
+    <Portuguese>Entregar grupo ao comandante IA</Portuguese>
+    <Russian>Передать группу ИИ-командиру</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_BOMBER">
     <English>Suicide Bomber</English>
+    <Chinesesimp>自杀炸弹客</Chinesesimp>
+    <Chinese>自殺炸彈客</Chinese>
+    <Spanish>Terrorista suicida</Spanish>
+    <French>Kamikaze</French>
+    <Portuguese>Homem-bomba</Portuguese>
+    <Russian>Смертник</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_TELL_SIDE">
     <English>Tell the AI Commander of</English>
+    <Chinesesimp>告知哪个 AI 指挥官</Chinesesimp>
+    <Chinese>通知 AI 指揮官</Chinese>
+    <Spanish>Avisar al comandante IA de</Spanish>
+    <French>Signaler au commandant IA de</French>
+    <Portuguese>Avisar o comandante IA de</Portuguese>
+    <Russian>Сообщить ИИ-командиру</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_ALL_COMMANDERS">
     <English>Every side with an AI Commander</English>
+    <Chinesesimp>所有有 AI 指挥官的阵营</Chinesesimp>
+    <Chinese>每個有 AI 指揮官的陣營</Chinese>
+    <Spanish>Todos los bandos con comandante IA</Spanish>
+    <French>Tout camp avec un commandant IA</French>
+    <Portuguese>Todo lado com comandante IA</Portuguese>
+    <Russian>Каждой стороне с ИИ-командиром</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_FACTION">
     <English>Faction</English>
+    <Chinesesimp>派系</Chinesesimp>
+    <Chinese>派系</Chinese>
+    <Spanish>Facción</Spanish>
+    <French>Faction</French>
+    <Portuguese>Facção</Portuguese>
+    <Russian>Фракция</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_FACTION_TIP">
     <English>The bomber's faction. The first choice is the Military IED module's bomber faction.</English>
+    <Chinesesimp>炸弹客的派系。第一个选项是军事简易爆炸装置威胁模块的炸弹客派系。</Chinesesimp>
+    <Chinese>炸彈客的派系。第一個選項是軍事 IED 模組的炸彈客派系。</Chinese>
+    <Spanish>La facción del terrorista. La primera opción es la facción terrorista del módulo IED militar.</Spanish>
+    <French>La faction du kamikaze. Le premier choix est la faction des kamikazes du module IED militaire.</French>
+    <Portuguese>A facção do homem-bomba. A primeira opção é a facção de homens-bomba do módulo Ameaça militar de IED.</Portuguese>
+    <Russian>Фракция смертника. Первый вариант - фракция смертников модуля «Военная угроза СВУ».</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_FACTION_IED">
     <English>The Military IED module's bomber faction</English>
+    <Chinesesimp>军事简易爆炸装置威胁模块的炸弹客派系</Chinesesimp>
+    <Chinese>軍事 IED 模組的炸彈客派系</Chinese>
+    <Spanish>La facción terrorista del módulo IED militar</Spanish>
+    <French>Faction des kamikazes du module IED militaire</French>
+    <Portuguese>Facção de homens-bomba do módulo Ameaça militar de IED</Portuguese>
+    <Russian>Фракция смертников модуля «Военная угроза СВУ»</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_START_RADIUS">
     <English>Starts within (m)</English>
+    <Chinesesimp>启动距离 (米)</Chinesesimp>
+    <Chinese>起始距離（公尺內）</Chinese>
+    <Spanish>Empieza a menos de (m)</Spanish>
+    <French>Départ à moins de (m)</French>
+    <Portuguese>Começa a menos de (m)</Portuguese>
+    <Russian>Стартует в пределах (м)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_NEED_UNIT">
     <English>ALiVE: place this module on a man of the group, or within 25 m of one.</English>
+    <Chinesesimp>ALiVE：请把本模块放在小组中的某个人身上，或其 25 米内。</Chinesesimp>
+    <Chinese>ALiVE：請把本模組放在該小組的某名人員身上，或其 25 公尺內。</Chinese>
+    <Spanish>ALiVE: coloca este módulo sobre un hombre del grupo, o a menos de 25 m de uno.</Spanish>
+    <French>ALiVE: placez ce module sur un homme du groupe, ou à moins de 25 m de l'un d'eux.</French>
+    <Portuguese>ALiVE: coloque este módulo num homem do grupo, ou a até 25 m de um.</Portuguese>
+    <Russian>ALiVE: поставьте этот модуль на бойца группы или в пределах 25 м от него.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_NEED_PNS">
     <English>ALiVE: saving needs the Data module set to local persistence.</English>
+    <Chinesesimp>ALiVE：保存需要数据模块设置为本地持久化。</Chinesesimp>
+    <Chinese>ALiVE：儲存需要資料模組設為本機持久化。</Chinese>
+    <Spanish>ALiVE: para guardar, el módulo ALiVE Data debe estar en persistencia local.</Spanish>
+    <French>ALiVE: la sauvegarde nécessite le module de données réglé sur la persistance locale.</French>
+    <Portuguese>ALiVE: salvar exige o módulo Dados do ALiVE configurado para persistência local.</Portuguese>
+    <Russian>ALiVE: для сохранения у модуля «Данные ALiVE» должно быть локальное сохранение.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_NEED_PROFILES">
     <English>ALiVE: this needs the Virtual AI System (Profile System) module.</English>
+    <Chinesesimp>ALiVE：这需要虚拟人工智能系统（配置文件系统）模块。</Chinesesimp>
+    <Chinese>ALiVE：這需要虛擬 AI 系統（Profile 系統）模組。</Chinese>
+    <Spanish>ALiVE: esto necesita el módulo del Sistema de IA virtual (perfiles).</Spanish>
+    <French>ALiVE: ceci nécessite le module Système d'IA virtuelle (profils).</French>
+    <Portuguese>ALiVE: isto exige o módulo Sistema de IA Virtual (Sistema de perfis).</Portuguese>
+    <Russian>ALiVE: нужен модуль «Система виртуального ИИ» (система профилей).</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_NEED_COMMANDER">
     <English>ALiVE: no AI Commander for that side in this mission.</English>
+    <Chinesesimp>ALiVE：本任务中没有该阵营的 AI 指挥官。</Chinesesimp>
+    <Chinese>ALiVE：本任務中該陣營沒有 AI 指揮官。</Chinese>
+    <Spanish>ALiVE: no hay comandante IA para ese bando en esta misión.</Spanish>
+    <French>ALiVE: aucun commandant IA pour ce camp dans cette mission.</French>
+    <Portuguese>ALiVE: não há Comandante IA para esse lado nesta missão.</Portuguese>
+    <Russian>ALiVE: в этой миссии нет ИИ-командира этой стороны.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_NEED_IED">
     <English>ALiVE: this needs the Military IED module.</English>
+    <Chinesesimp>ALiVE：这需要军事简易爆炸装置威胁模块。</Chinesesimp>
+    <Chinese>ALiVE：這需要軍事 IED 模組。</Chinese>
+    <Spanish>ALiVE: esto necesita el módulo IED militar.</Spanish>
+    <French>ALiVE: ceci nécessite le module IED militaire.</French>
+    <Portuguese>ALiVE: isto exige o módulo Ameaça militar de IED.</Portuguese>
+    <Russian>ALiVE: нужен модуль «Военная угроза СВУ».</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_BAD_FACTION">
     <English>ALiVE: there is no faction called %1.</English>
+    <Chinesesimp>ALiVE：没有名为 %1 的派系。</Chinesesimp>
+    <Chinese>ALiVE：沒有名為 %1 的派系。</Chinese>
+    <Spanish>ALiVE: no hay ninguna facción llamada %1.</Spanish>
+    <French>ALiVE: aucune faction ne s'appelle %1.</French>
+    <Portuguese>ALiVE: não existe facção chamada %1.</Portuguese>
+    <Russian>ALiVE: нет фракции с названием %1.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_SAVE_DONE">
     <English>ALiVE: saving the mission now.</English>
+    <Chinesesimp>ALiVE：正在保存任务。</Chinesesimp>
+    <Chinese>ALiVE：正在儲存任務。</Chinese>
+    <Spanish>ALiVE: guardando la misión ahora.</Spanish>
+    <French>ALiVE: sauvegarde de la mission.</French>
+    <Portuguese>ALiVE: salvando a missão agora.</Portuguese>
+    <Russian>ALiVE: сохраняем миссию.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_DEBUG_ON">
     <English>ALiVE: profile debug markers on.</English>
+    <Chinesesimp>ALiVE：配置文件调试标记已开启。</Chinesesimp>
+    <Chinese>ALiVE：Profile 除錯標記開啟。</Chinese>
+    <Spanish>ALiVE: marcadores de depuración de perfiles activados.</Spanish>
+    <French>ALiVE: marqueurs des profils activés.</French>
+    <Portuguese>ALiVE: marcadores de depuração ligados.</Portuguese>
+    <Russian>ALiVE: отладочные маркеры профилей включены.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_DEBUG_OFF">
     <English>ALiVE: profile debug markers off.</English>
+    <Chinesesimp>ALiVE：配置文件调试标记已关闭。</Chinesesimp>
+    <Chinese>ALiVE：Profile 除錯標記關閉。</Chinese>
+    <Spanish>ALiVE: marcadores de depuración de perfiles desactivados.</Spanish>
+    <French>ALiVE: marqueurs des profils désactivés.</French>
+    <Portuguese>ALiVE: marcadores de depuração desligados.</Portuguese>
+    <Russian>ALiVE: отладочные маркеры профилей выключены.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_SOLOTEST_ON">
     <English>ALiVE: solo test on. Zeus modules now pick a Zeus as their target like any other player: bombers, informants, angry crowds and so on. Place it again to turn it off.</English>
+    <Chinesesimp>ALiVE：单人测试已开启。Zeus 模块现在会像对待其他玩家一样把 Zeus 选为目标：炸弹客、线人、愤怒人群等等。再次放置即可关闭。</Chinesesimp>
+    <Chinese>ALiVE：單人測試開啟。Zeus 模組現在會像對任何玩家一樣把 Zeus 當作目標：炸彈客、線人、憤怒群眾等。再放置一次即可關閉。</Chinese>
+    <Spanish>ALiVE: prueba en solitario activada. Los módulos de Zeus ahora eligen a un Zeus como objetivo como a cualquier otro jugador: terroristas, informantes, multitudes enfadadas, etc. Vuelve a colocarlo para desactivarla.</Spanish>
+    <French>ALiVE: test solo activé. Les modules Zeus choisissent désormais un Zeus comme cible au même titre qu'un autre joueur: kamikazes, informateurs, foules en colère, etc. Placez-le à nouveau pour le désactiver.</French>
+    <Portuguese>ALiVE: teste solo ativado. Os módulos do Zeus agora escolhem um Zeus como alvo como qualquer outro jogador: homens-bomba, informantes, multidões furiosas e assim por diante. Coloque-o de novo para desativar.</Portuguese>
+    <Russian>ALiVE: одиночный тест включён. Модули Zeus теперь выбирают Zeus целью, как любого игрока: смертники, информаторы, разъярённые толпы и так далее. Поставьте модуль снова, чтобы выключить.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_SOLOTEST_OFF">
     <English>ALiVE: solo test off. Zeus modules leave a Zeus out again.</English>
+    <Chinesesimp>ALiVE：单人测试已关闭。Zeus 模块重新忽略 Zeus。</Chinesesimp>
+    <Chinese>ALiVE：單人測試關閉。Zeus 模組再次排除 Zeus。</Chinese>
+    <Spanish>ALiVE: prueba en solitario desactivada. Los módulos de Zeus vuelven a excluir a los Zeus.</Spanish>
+    <French>ALiVE: test solo désactivé. Les modules Zeus excluent à nouveau les Zeus.</French>
+    <Portuguese>ALiVE: teste solo desativado. Os módulos do Zeus voltam a deixar o Zeus de fora.</Portuguese>
+    <Russian>ALiVE: одиночный тест выключен. Модули Zeus снова не трогают Zeus.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_SPOTREPORT_DONE">
     <English>ALiVE: spot report at grid %2 passed to the AI Commander of %1.</English>
+    <Chinesesimp>ALiVE：网格 %2 处的发现报告已传给%1的 AI 指挥官。</Chinesesimp>
+    <Chinese>ALiVE：座標 %2 的目標回報已轉給 %1 的 AI 指揮官。</Chinese>
+    <Spanish>ALiVE: informe de avistamiento en la cuadrícula %2 pasado al comandante IA de %1.</Spanish>
+    <French>ALiVE: rapport de repérage à la grille %2 transmis au commandant IA de %1.</French>
+    <Portuguese>ALiVE: relatório de avistamento na grade %2 passado ao Comandante IA de %1.</Portuguese>
+    <Russian>ALiVE: донесение о наблюдении в квадрате %2 передано ИИ-командиру %1.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_HANDGROUP_PLAYERS">
     <English>ALiVE: a group with players in it can't be handed over.</English>
+    <Chinesesimp>ALiVE：含玩家的小组无法移交。</Chinesesimp>
+    <Chinese>ALiVE：含有玩家的小組無法移交。</Chinese>
+    <Spanish>ALiVE: no se puede entregar un grupo con jugadores.</Spanish>
+    <French>ALiVE: un groupe contenant des joueurs ne peut pas être confié.</French>
+    <Portuguese>ALiVE: um grupo com jogadores não pode ser entregue.</Portuguese>
+    <Russian>ALiVE: группу с игроками передать нельзя.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_HANDGROUP_ALREADY">
     <English>ALiVE: that group is already an ALiVE profile.</English>
+    <Chinesesimp>ALiVE：该小组已经是 ALiVE 配置文件。</Chinesesimp>
+    <Chinese>ALiVE：該小組已經是 ALiVE Profile。</Chinese>
+    <Spanish>ALiVE: ese grupo ya es un perfil de ALiVE.</Spanish>
+    <French>ALiVE: ce groupe est déjà un profil ALiVE.</French>
+    <Portuguese>ALiVE: esse grupo já é um perfil ALiVE.</Portuguese>
+    <Russian>ALiVE: эта группа уже является профилем ALiVE.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_HANDGROUP_FAILED">
     <English>ALiVE: that group couldn't be made into a profile.</English>
+    <Chinesesimp>ALiVE：无法把该小组做成配置文件。</Chinesesimp>
+    <Chinese>ALiVE：無法把該小組轉成 Profile。</Chinese>
+    <Spanish>ALiVE: no se ha podido convertir ese grupo en un perfil.</Spanish>
+    <French>ALiVE: ce groupe n'a pas pu être transformé en profil.</French>
+    <Portuguese>ALiVE: não foi possível transformar esse grupo em um perfil.</Portuguese>
+    <Russian>ALiVE: эту группу не удалось сделать профилем.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_HANDGROUP_DONE">
     <English>ALiVE: the group is now an ALiVE profile, and the AI Commander of faction %1 will take it on. Its men are made again, so they are no longer under your Zeus control.</English>
+    <Chinesesimp>ALiVE：该小组现在是 ALiVE 配置文件，派系 %1 的 AI 指挥官会接手它。其人员会重新生成，因此不再受你的 Zeus 控制。</Chinesesimp>
+    <Chinese>ALiVE：該小組現在是 ALiVE Profile，派系 %1 的 AI 指揮官會接手。它的人員會重新產生，因此不再受你的 Zeus 控制。</Chinese>
+    <Spanish>ALiVE: el grupo es ahora un perfil de ALiVE, y el comandante IA de la facción %1 se hará cargo de él. Sus hombres se crean de nuevo, así que ya no están bajo tu control como Zeus.</Spanish>
+    <French>ALiVE: le groupe est maintenant un profil ALiVE, et le commandant IA de la faction %1 le prendra en charge. Ses hommes sont recréés, ils ne sont donc plus sous votre contrôle Zeus.</French>
+    <Portuguese>ALiVE: o grupo agora é um perfil ALiVE, e o Comandante IA da facção %1 vai assumi-lo. Os homens dele são recriados, então não estão mais sob seu controle de Zeus.</Portuguese>
+    <Russian>ALiVE: группа теперь профиль ALiVE, и ИИ-командир фракции %1 возьмёт её. Её бойцы создаются заново, поэтому они больше не под вашим управлением Zeus.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_HANDGROUP_NOCOMMANDER">
     <English>ALiVE: the group is now an ALiVE profile, but no AI Commander has faction %1, so none will give it orders. Its men are made again, so they are no longer under your Zeus control.</English>
+    <Chinesesimp>ALiVE：该小组现在是 ALiVE 配置文件，但没有 AI 指挥官拥有派系 %1，因此不会有人向它下令。其人员会重新生成，因此不再受你的 Zeus 控制。</Chinesesimp>
+    <Chinese>ALiVE：該小組現在是 ALiVE Profile，但沒有 AI 指揮官擁有派系 %1，所以不會有人給它下令。它的人員會重新產生，因此不再受你的 Zeus 控制。</Chinese>
+    <Spanish>ALiVE: el grupo es ahora un perfil de ALiVE, pero ningún comandante IA tiene la facción %1, así que nadie le dará órdenes. Sus hombres se crean de nuevo, así que ya no están bajo tu control como Zeus.</Spanish>
+    <French>ALiVE: le groupe est maintenant un profil ALiVE, mais aucun commandant IA n'a la faction %1, personne ne lui donnera donc d'ordres. Ses hommes sont recréés, ils ne sont donc plus sous votre contrôle Zeus.</French>
+    <Portuguese>ALiVE: o grupo agora é um perfil ALiVE, mas nenhum Comandante IA tem a facção %1, então ninguém dará ordens a ele. Os homens dele são recriados, então não estão mais sob seu controle de Zeus.</Portuguese>
+    <Russian>ALiVE: группа теперь профиль ALiVE, но у фракции %1 нет ИИ-командира, поэтому приказов ей никто не даст. Её бойцы создаются заново, поэтому они больше не под вашим управлением Zeus.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_BOMBER_NOVICTIM">
     <English>ALiVE: a bomber needs a player (not a Zeus) within 300 m to go after.</English>
+    <Chinesesimp>ALiVE：炸弹客需要 300 米内有可追击的玩家（非 Zeus）。</Chinesesimp>
+    <Chinese>ALiVE：炸彈客需要 300 公尺內有一名玩家（非 Zeus）作為目標。</Chinese>
+    <Spanish>ALiVE: un terrorista necesita un jugador (no un Zeus) a menos de 300 m al que perseguir.</Spanish>
+    <French>ALiVE: un kamikaze a besoin d'un joueur (pas un Zeus) à moins de 300 m à viser.</French>
+    <Portuguese>ALiVE: um homem-bomba precisa de um jogador (que não seja Zeus) a até 300 m para perseguir.</Portuguese>
+    <Russian>ALiVE: смертнику нужен игрок (не Zeus) в пределах 300 м.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_BOMBER_DONE">
     <English>ALiVE: a suicide bomber is on the way to %1.</English>
+    <Chinesesimp>ALiVE：一名自杀炸弹客正在前往%1。</Chinesesimp>
+    <Chinese>ALiVE：一名自殺炸彈客正朝 %1 前進。</Chinese>
+    <Spanish>ALiVE: un terrorista suicida va hacia %1.</Spanish>
+    <French>ALiVE: un kamikaze se dirige vers %1.</French>
+    <Portuguese>ALiVE: um homem-bomba está a caminho de %1.</Portuguese>
+    <Russian>ALiVE: смертник идёт к %1.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_HANDGROUP_SHARED">
     <English>ALiVE: that group is riding in a vehicle another group crews. Get it out first.</English>
+    <Chinesesimp>ALiVE：该小组正乘坐由另一小组操纵的载具。请先让它下车。</Chinesesimp>
+    <Chinese>ALiVE：該小組正乘坐由另一小組操作的載具。請先讓它下車。</Chinese>
+    <Spanish>ALiVE: ese grupo viaja en un vehículo que tripula otro grupo. Sácalo primero.</Spanish>
+    <French>ALiVE: ce groupe voyage dans un véhicule dont un autre groupe est l'équipage. Faites-le d'abord sortir.</French>
+    <Portuguese>ALiVE: esse grupo está num veículo tripulado por outro grupo. Tire-o de lá primeiro.</Portuguese>
+    <Russian>ALiVE: эта группа едет в машине, которой управляет другая группа. Сначала высадите её.</Russian>
 </Key>
 <Key ID="STR_ALIVE_ZEUS_SIDE_WEST">
     <English>BLUFOR</English>
@@ -104,353 +328,1144 @@
 <Key ID="STR_ALIVE_ZEUS_SIDE_EAST">
     <English>OPFOR</English>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_SIDE_GUER">
     <English>Independent</English>
+    <Chinesesimp>独立军</Chinesesimp>
+    <Chinese>獨立陣營</Chinese>
+    <Spanish>Independiente</Spanish>
+    <French>Indépendant</French>
+    <Portuguese>Independente</Portuguese>
+    <Russian>Независимые</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_TOO_FAST">
     <English>ALiVE: that came too soon after the last one. Place the module again.</English>
+    <Chinesesimp>ALiVE：距上一次太近。请重新放置模块。</Chinesesimp>
+    <Chinese>ALiVE：距離上一次太近了。請再放置一次模組。</Chinese>
+    <Spanish>ALiVE: demasiado pronto desde el anterior. Vuelve a colocar el módulo.</Spanish>
+    <French>ALiVE: trop tôt après le précédent. Placez à nouveau le module.</French>
+    <Portuguese>ALiVE: isso veio cedo demais depois do anterior. Coloque o módulo de novo.</Portuguese>
+    <Russian>ALiVE: слишком скоро после прошлого раза. Поставьте модуль снова.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_CONVERTBOMBER">
     <English>Turn Man Into Bomber</English>
+    <Chinesesimp>把此人变为炸弹客</Chinesesimp>
+    <Chinese>將人員變成炸彈客</Chinese>
+    <Spanish>Convertir hombre en terrorista</Spanish>
+    <French>Transformer en kamikaze</French>
+    <Portuguese>Transformar em homem-bomba</Portuguese>
+    <Russian>Превратить человека в смертника</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_CARBOMB">
     <English>Car Bomb</English>
+    <Chinesesimp>汽车炸弹</Chinesesimp>
+    <Chinese>汽車炸彈</Chinese>
+    <Spanish>Coche bomba</Spanish>
+    <French>Voiture piégée</French>
+    <Portuguese>Carro-bomba</Portuguese>
+    <Russian>Заминированный автомобиль</Russian>
 </Key>
 <Key ID="STR_ALIVE_ZEUS_IED">
     <English>IED</English>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_IEDAMBUSH">
     <English>IED Ambush Squad</English>
+    <Chinesesimp>IED 伏击班</Chinesesimp>
+    <Chinese>IED 伏擊班</Chinese>
+    <Spanish>Escuadra de emboscada con IED</Spanish>
+    <French>Équipe d'embuscade à l'IED</French>
+    <Portuguese>Esquadrão de emboscada com IED</Portuguese>
+    <Russian>Группа засады с СВУ</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_SPAWNGROUP">
     <English>Spawn ALiVE Group</English>
+    <Chinesesimp>生成 ALiVE 小组</Chinesesimp>
+    <Chinese>生成 ALiVE 小組</Chinese>
+    <Spanish>Generar grupo ALiVE</Spanish>
+    <French>Faire apparaître un groupe ALiVE</French>
+    <Portuguese>Gerar grupo ALiVE</Portuguese>
+    <Russian>Создать группу ALiVE</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_REMOVEGROUP">
     <English>Remove ALiVE Group</English>
+    <Chinesesimp>移除 ALiVE 小组</Chinesesimp>
+    <Chinese>移除 ALiVE 小組</Chinese>
+    <Spanish>Quitar grupo ALiVE</Spanish>
+    <French>Retirer un groupe ALiVE</French>
+    <Portuguese>Remover grupo ALiVE</Portuguese>
+    <Russian>Убрать группу ALiVE</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_IED_COUNT">
     <English>How many</English>
+    <Chinesesimp>数量</Chinesesimp>
+    <Chinese>數量</Chinese>
+    <Spanish>Cuántos</Spanish>
+    <French>Combien</French>
+    <Portuguese>Quantidade</Portuguese>
+    <Russian>Сколько</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_IED_RADIUS">
     <English>Spread over (m)</English>
+    <Chinesesimp>分散范围 (米)</Chinesesimp>
+    <Chinese>分散範圍（公尺）</Chinese>
+    <Spanish>Repartir en (m)</Spanish>
+    <French>Réparti sur (m)</French>
+    <Portuguese>Espalhar por (m)</Portuguese>
+    <Russian>Разброс (м)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_IED_RADIUS_TIP">
     <English>With more than one, they go where the Military IED module would put them within this distance: roads and near buildings. One goes exactly where the module is placed.</English>
+    <Chinesesimp>多于一个时，它们会放在军事简易爆炸装置威胁模块在此距离内会放置的位置：道路和建筑附近。只有一个时精确放在模块放置处。</Chinesesimp>
+    <Chinese>數量超過一個時，會放在軍事 IED 模組在此距離內會放的位置：道路和建築物附近。單一個則正好放在模組放置處。</Chinese>
+    <Spanish>Con más de uno, van donde los pondría el módulo IED militar dentro de esta distancia: carreteras y cerca de edificios. Si es uno, va exactamente donde se coloca el módulo.</Spanish>
+    <French>S'il y en a plusieurs, ils sont placés là où le module IED militaire les mettrait dans cette distance: routes et près des bâtiments. Un seul va exactement là où le module est placé.</French>
+    <Portuguese>Com mais de um, eles vão para onde o módulo Ameaça militar de IED os colocaria dentro desta distância: estradas e perto de edifícios. Um só vai exatamente onde o módulo é colocado.</Portuguese>
+    <Russian>Если больше одного, они ставятся там, где их поставил бы модуль «Военная угроза СВУ» в пределах этого расстояния: на дорогах и у зданий. Один ставится точно на месте модуля.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_GROUP">
     <English>Group</English>
+    <Chinesesimp>小组</Chinesesimp>
+    <Chinese>小組</Chinese>
+    <Spanish>Grupo</Spanish>
+    <French>Groupe</French>
+    <Portuguese>Grupo</Portuguese>
+    <Russian>Группа</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_REMOVE_HOW">
     <English>Do</English>
+    <Chinesesimp>执行</Chinesesimp>
+    <Chinese>執行</Chinese>
+    <Spanish>Hacer</Spanish>
+    <French>Action</French>
+    <Portuguese>Fazer</Portuguese>
+    <Russian>Действие</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_REMOVE_DESPAWN">
     <English>Despawn</English>
+    <Chinesesimp>消除生成</Chinesesimp>
+    <Chinese>解除生成</Chinese>
+    <Spanish>Desaparecer</Spanish>
+    <French>Faire disparaître</French>
+    <Portuguese>Remover do mapa</Portuguese>
+    <Russian>Деспавн</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_REMOVE_DELETE">
     <English>Delete for good</English>
+    <Chinesesimp>永久删除</Chinesesimp>
+    <Chinese>永久刪除</Chinese>
+    <Spanish>Eliminar para siempre</Spanish>
+    <French>Supprimer définitivement</French>
+    <Portuguese>Excluir de vez</Portuguese>
+    <Russian>Удалить навсегда</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_NEED_PERSON">
     <English>ALiVE: place this module on a man on foot who isn't a player, or within 25 m of one.</English>
+    <Chinesesimp>ALiVE：请把本模块放在步行且不是玩家的人身上，或其 25 米内。</Chinesesimp>
+    <Chinese>ALiVE：請把本模組放在一名非玩家的徒步人員身上，或其 25 公尺內。</Chinese>
+    <Spanish>ALiVE: coloca este módulo sobre un hombre a pie que no sea un jugador, o a menos de 25 m de uno.</Spanish>
+    <French>ALiVE: placez ce module sur un homme à pied qui n'est pas un joueur, ou à moins de 25 m de l'un d'eux.</French>
+    <Portuguese>ALiVE: coloque este módulo num homem a pé que não seja jogador, ou a até 25 m de um.</Portuguese>
+    <Russian>ALiVE: поставьте этот модуль на пешего бойца, не являющегося игроком, или в пределах 25 м от него.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_NEED_ZEN">
     <English>ALiVE: this module needs Zeus Enhanced to choose its options.</English>
+    <Chinesesimp>ALiVE：本模块需要 Zeus Enhanced 来选择其选项。</Chinesesimp>
+    <Chinese>ALiVE：本模組需要 Zeus Enhanced 才能選擇選項。</Chinese>
+    <Spanish>ALiVE: este módulo necesita Zeus Enhanced para elegir sus opciones.</Spanish>
+    <French>ALiVE: ce module a besoin de Zeus Enhanced pour choisir ses options.</French>
+    <Portuguese>ALiVE: este módulo precisa do Zeus Enhanced para escolher as opções.</Portuguese>
+    <Russian>ALiVE: для выбора параметров этому модулю нужен Zeus Enhanced.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_NO_GROUPS">
     <English>ALiVE: faction %1 has no groups to spawn.</English>
+    <Chinesesimp>ALiVE：派系 %1 没有可生成的小组。</Chinesesimp>
+    <Chinese>ALiVE：派系 %1 沒有可生成的小組。</Chinese>
+    <Spanish>ALiVE: la facción %1 no tiene grupos que hacer aparecer.</Spanish>
+    <French>ALiVE: la faction %1 n'a aucun groupe à faire apparaître.</French>
+    <Portuguese>ALiVE: a facção %1 não tem grupos para gerar.</Portuguese>
+    <Russian>ALiVE: у фракции %1 нет групп для спавна.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_CONVERT_FAILED">
     <English>ALiVE: that man couldn't be made a bomber.</English>
+    <Chinesesimp>ALiVE：无法把那个人变成炸弹客。</Chinesesimp>
+    <Chinese>ALiVE：無法把那個人變成炸彈客。</Chinese>
+    <Spanish>ALiVE: no se ha podido convertir a ese hombre en terrorista.</Spanish>
+    <French>ALiVE: impossible de faire de cet homme un kamikaze.</French>
+    <Portuguese>ALiVE: não foi possível transformar esse homem em homem-bomba.</Portuguese>
+    <Russian>ALiVE: этого человека не удалось сделать смертником.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_CARBOMB_BADCAR">
     <English>ALiVE: that vehicle can't be rigged: it's wrecked or a player is in it.</English>
+    <Chinesesimp>ALiVE：该载具无法装上炸弹：它已损毁或里面有玩家。</Chinesesimp>
+    <Chinese>ALiVE：該載具無法安裝炸彈：它已成殘骸，或裡面有玩家。</Chinese>
+    <Spanish>ALiVE: no se puede poner una bomba en ese vehículo: está destrozado o hay un jugador dentro.</Spanish>
+    <French>ALiVE: ce véhicule ne peut pas être piégé: il est détruit ou un joueur est à bord.</French>
+    <Portuguese>ALiVE: não é possível armar esse veículo: está destruído ou há um jogador nele.</Portuguese>
+    <Russian>ALiVE: эту машину нельзя заминировать: она уничтожена или в ней игрок.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_CARBOMB_ALREADY">
     <English>ALiVE: that vehicle is already rigged.</English>
+    <Chinesesimp>ALiVE：那辆载具已经装了炸弹。</Chinesesimp>
+    <Chinese>ALiVE：該載具已裝設炸彈。</Chinese>
+    <Spanish>ALiVE: ese vehículo ya lleva una bomba.</Spanish>
+    <French>ALiVE: ce véhicule est déjà piégé.</French>
+    <Portuguese>ALiVE: esse veículo já está armadilhado.</Portuguese>
+    <Russian>ALiVE: эта техника уже заминирована.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_CARBOMB_RIGGED">
     <English>ALiVE: the vehicle is rigged and goes off when it's hit hard or blown up.</English>
+    <Chinesesimp>ALiVE：载具已装上炸弹，受到重击或被炸时爆炸。</Chinesesimp>
+    <Chinese>ALiVE：載具已安裝炸彈，遭受重擊或被炸毀時會引爆。</Chinese>
+    <Spanish>ALiVE: el vehículo lleva una bomba y estalla si recibe un golpe fuerte o lo hacen volar.</Spanish>
+    <French>ALiVE: le véhicule est piégé et explose s'il est violemment touché ou détruit.</French>
+    <Portuguese>ALiVE: o veículo está armado e explode quando for atingido com força ou destruído.</Portuguese>
+    <Russian>ALiVE: машина заминирована и взорвётся при сильном ударе или подрыве.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_CARBOMB_NOVICTIM">
     <English>ALiVE: a car bomb needs a player (not a Zeus) within 1.5 km to go after.</English>
+    <Chinesesimp>ALiVE：汽车炸弹需要 1.5 km 内有可追击的玩家（非 Zeus）。</Chinesesimp>
+    <Chinese>ALiVE：汽車炸彈需要 1.5 公里內有一名玩家（非 Zeus）作為目標。</Chinese>
+    <Spanish>ALiVE: un coche bomba necesita un jugador (no un Zeus) a menos de 1,5 km al que perseguir.</Spanish>
+    <French>ALiVE: une voiture piégée a besoin d'un joueur (pas un Zeus) à moins de 1,5 km à viser.</French>
+    <Portuguese>ALiVE: um carro-bomba precisa de um jogador (que não seja Zeus) a até 1,5 km para perseguir.</Portuguese>
+    <Russian>ALiVE: заминированной машине нужен игрок (не Zeus) в пределах 1,5 км.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_CARBOMB_FAILED">
     <English>ALiVE: no car bomb made. It needs a clear road within 300 m that is at least 150 m from the player, and faction %1 needs a car and a driver.</English>
+    <Chinesesimp>ALiVE：未制造汽车炸弹。需要 300 米内有一条畅通且距玩家至少 150 米的道路，并且派系 %1 需要有汽车和驾驶员。</Chinesesimp>
+    <Chinese>ALiVE：未製造汽車炸彈。需要 300 公尺內有距玩家至少 150 公尺的暢通道路，且派系 %1 需要一輛汽車和一名駕駛。</Chinese>
+    <Spanish>ALiVE: no se ha creado ningún coche bomba. Necesita una carretera despejada a menos de 300 m que esté al menos a 150 m del jugador, y la facción %1 necesita un coche y un conductor.</Spanish>
+    <French>ALiVE: aucune voiture piégée créée. Il faut une route dégagée à moins de 300 m et à au moins 150 m du joueur, et la faction %1 a besoin d'une voiture et d'un conducteur.</French>
+    <Portuguese>ALiVE: nenhum carro-bomba criado. É preciso uma estrada livre a até 300 m que esteja a pelo menos 150 m do jogador, e a facção %1 precisa de um carro e um motorista.</Portuguese>
+    <Russian>ALiVE: заминированная машина не создана. Нужна свободная дорога в пределах 300 м, не ближе 150 м к игроку, а фракции %1 нужны машина и водитель.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_IED_NONE">
     <English>ALiVE: no IED placed. A spread skips spots within 75 m of a player (a Zeus too), on water or within 12 m of another IED, and there may be no road or building spot there.</English>
+    <Chinesesimp>ALiVE：未放置 IED。分散放置会跳过距玩家（含 Zeus）75 米内、水上或距另一个 IED 12 米内的位置，而那里可能没有道路或建筑位置。</Chinesesimp>
+    <Chinese>ALiVE：沒有放置任何 IED。散布會略過距玩家（Zeus 也算）75 公尺內、水上或距另一個 IED 12 公尺內的位置，而且那裡可能沒有道路或建築點。</Chinese>
+    <Spanish>ALiVE: no se ha colocado ningún IED. La dispersión evita puntos a menos de 75 m de un jugador (también un Zeus), en el agua o a menos de 12 m de otro IED, y puede que no haya ahí carretera ni edificio.</Spanish>
+    <French>ALiVE: aucun IED placé. La dispersion évite les endroits à moins de 75 m d'un joueur (Zeus compris), sur l'eau ou à moins de 12 m d'un autre IED, et il n'y a peut-être aucune route ni aucun bâtiment à cet endroit.</French>
+    <Portuguese>ALiVE: nenhum IED colocado. A dispersão pula pontos a menos de 75 m de um jogador (inclusive Zeus), na água ou a menos de 12 m de outro IED, e pode não haver estrada ou ponto em edifício ali.</Portuguese>
+    <Russian>ALiVE: СВУ не установлены. Разброс пропускает места в 75 м от игрока (и Zeus), на воде или в 12 м от другого СВУ, а подходящей дороги или здания там может не быть.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_IED_DONE">
     <English>ALiVE: %1 IED(s) placed. A spread skips spots within 75 m of a player, so it can place fewer than asked.</English>
+    <Chinesesimp>ALiVE：已放置 %1 个 IED。分散放置会跳过距玩家 75 米内的位置，因此放置数量可能少于要求。</Chinesesimp>
+    <Chinese>ALiVE：已放置 %1 個 IED。散布會略過距玩家 75 公尺內的位置，因此放置數可能少於要求。</Chinese>
+    <Spanish>ALiVE: %1 IED colocado(s). La dispersión evita puntos a menos de 75 m de un jugador, así que puede colocar menos de los pedidos.</Spanish>
+    <French>ALiVE: %1 IED placé(s). La dispersion évite les endroits à moins de 75 m d'un joueur, elle peut donc en placer moins que demandé.</French>
+    <Portuguese>ALiVE: %1 IED(s) colocado(s). A dispersão pula pontos a menos de 75 m de um jogador, então pode colocar menos que o pedido.</Portuguese>
+    <Russian>ALiVE: установлено СВУ: %1. Разброс пропускает места в 75 м от игрока, поэтому может поставить меньше, чем просили.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_AMBUSH_NOTARGET">
     <English>ALiVE: an ambush needs a player (not a Zeus) within 300 m.</English>
+    <Chinesesimp>ALiVE：伏击需要 300 米内有玩家（非 Zeus）。</Chinesesimp>
+    <Chinese>ALiVE：伏擊需要 300 公尺內有一名玩家（非 Zeus）。</Chinese>
+    <Spanish>ALiVE: una emboscada necesita un jugador (no un Zeus) a menos de 300 m.</Spanish>
+    <French>ALiVE: une embuscade a besoin d'un joueur (pas un Zeus) à moins de 300 m.</French>
+    <Portuguese>ALiVE: uma emboscada precisa de um jogador (que não seja Zeus) a até 300 m.</Portuguese>
+    <Russian>ALiVE: для засады нужен игрок (не Zeus) в пределах 300 м.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_AMBUSH_DONE">
     <English>ALiVE: an ambush squad is on its way, if a hostile ALiVE group is within 3 km to send it.</English>
+    <Chinesesimp>ALiVE：如果 3 km 内有敌对 ALiVE 小组可派，一支伏击小队正在赶来。</Chinesesimp>
+    <Chinese>ALiVE：若 3 公里內有敵對 ALiVE 小組可派出，一支伏擊班正在前往。</Chinese>
+    <Spanish>ALiVE: una escuadra de emboscada va de camino, si hay un grupo ALiVE hostil a menos de 3 km para enviarla.</Spanish>
+    <French>ALiVE: une escouade d'embuscade est en route, s'il y a un groupe ALiVE hostile à moins de 3 km pour l'envoyer.</French>
+    <Portuguese>ALiVE: um esquadrão de emboscada está a caminho, se houver um grupo ALiVE hostil a até 3 km para enviá-lo.</Portuguese>
+    <Russian>ALiVE: засадный отряд в пути, если в пределах 3 км есть враждебная группа ALiVE, которую можно послать.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_SPAWNGROUP_FAILED">
     <English>ALiVE: no group called %1 could be made.</English>
+    <Chinesesimp>ALiVE：无法生成名为 %1 的小组。</Chinesesimp>
+    <Chinese>ALiVE：無法建立名為 %1 的小組。</Chinese>
+    <Spanish>ALiVE: no se ha podido crear ningún grupo llamado %1.</Spanish>
+    <French>ALiVE: aucun groupe nommé %1 n'a pu être créé.</French>
+    <Portuguese>ALiVE: não foi possível criar um grupo chamado %1.</Portuguese>
+    <Russian>ALiVE: не удалось создать группу %1.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_SPAWNGROUP_DONE">
     <English>ALiVE: the group is made as an ALiVE profile, and the AI Commander of faction %1 can give it orders.</English>
+    <Chinesesimp>ALiVE：该小组已作为 ALiVE 配置文件生成，派系 %1 的 AI 指挥官可以向它下令。</Chinesesimp>
+    <Chinese>ALiVE：小組已建立為 ALiVE Profile，派系 %1 的 AI 指揮官可以對它下令。</Chinese>
+    <Spanish>ALiVE: el grupo se ha creado como perfil de ALiVE, y el comandante IA de la facción %1 puede darle órdenes.</Spanish>
+    <French>ALiVE: le groupe est créé comme profil ALiVE, et le commandant IA de la faction %1 peut lui donner des ordres.</French>
+    <Portuguese>ALiVE: o grupo é criado como perfil ALiVE, e o Comandante IA da facção %1 pode dar ordens a ele.</Portuguese>
+    <Russian>ALiVE: группа создана как профиль ALiVE, и ИИ-командир фракции %1 может отдавать ей приказы.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_SPAWNGROUP_NOCOMMANDER">
     <English>ALiVE: the group is made as an ALiVE profile. No AI Commander has faction %1, so none will give it orders.</English>
+    <Chinesesimp>ALiVE：该小组已作为 ALiVE 配置文件生成。没有 AI 指挥官拥有派系 %1，因此不会有人向它下令。</Chinesesimp>
+    <Chinese>ALiVE：小組已建立為 ALiVE Profile。沒有 AI 指揮官擁有派系 %1，所以不會有人給它下令。</Chinese>
+    <Spanish>ALiVE: el grupo se ha creado como perfil de ALiVE. Ningún comandante IA tiene la facción %1, así que nadie le dará órdenes.</Spanish>
+    <French>ALiVE: le groupe est créé comme profil ALiVE. Aucun commandant IA n'a la faction %1, personne ne lui donnera donc d'ordres.</French>
+    <Portuguese>ALiVE: o grupo é criado como perfil ALiVE. Nenhum Comandante IA tem a facção %1, então ninguém dará ordens a ele.</Portuguese>
+    <Russian>ALiVE: группа создана как профиль ALiVE. У фракции %1 нет ИИ-командира, поэтому приказов ей никто не даст.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_NOT_PROFILE">
     <English>ALiVE: that unit isn't in an ALiVE group.</English>
+    <Chinesesimp>ALiVE：该单位不在 ALiVE 小组中。</Chinesesimp>
+    <Chinese>ALiVE：該單位不在任何 ALiVE 小組中。</Chinese>
+    <Spanish>ALiVE: esa unidad no está en un grupo de ALiVE.</Spanish>
+    <French>ALiVE: cette unité n'est pas dans un groupe ALiVE.</French>
+    <Portuguese>ALiVE: essa unidade não está num grupo ALiVE.</Portuguese>
+    <Russian>ALiVE: этот юнит не входит в группу ALiVE.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_REMOVE_DELETED">
     <English>ALiVE: the group is deleted from the mission.</English>
+    <Chinesesimp>ALiVE：该小组已从任务中删除。</Chinesesimp>
+    <Chinese>ALiVE：小組已從任務中刪除。</Chinese>
+    <Spanish>ALiVE: el grupo se ha eliminado de la misión.</Spanish>
+    <French>ALiVE: le groupe est supprimé de la mission.</French>
+    <Portuguese>ALiVE: o grupo foi excluído da missão.</Portuguese>
+    <Russian>ALiVE: группа удалена из миссии.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_REMOVE_DESPAWNED">
     <English>ALiVE: the group is despawned. It spawns again as soon as a player or the Zeus camera is within spawn distance, so move the camera away first.</English>
+    <Chinesesimp>ALiVE：该小组已消除生成。一旦玩家或 Zeus 视角进入生成距离，它会重新生成，因此请先把视角移开。</Chinesesimp>
+    <Chinese>ALiVE：小組已解除生成。玩家或 Zeus 攝影機一進入生成距離就會再次生成，請先移開攝影機。</Chinese>
+    <Spanish>ALiVE: el grupo se ha hecho desaparecer. Vuelve a aparecer en cuanto un jugador o la cámara de Zeus esté a distancia de aparición, así que aleja antes la cámara.</Spanish>
+    <French>ALiVE: le groupe est retiré du jeu. Il réapparaît dès qu'un joueur ou la caméra Zeus est à distance d'apparition, éloignez donc d'abord la caméra.</French>
+    <Portuguese>ALiVE: o grupo foi removido do mapa. Ele surge de novo assim que um jogador ou a câmera do Zeus estiver dentro da distância de spawn, então afaste a câmera primeiro.</Portuguese>
+    <Russian>ALiVE: группа деспавнена. Она заспавнится снова, как только игрок или камера Zeus окажется в радиусе спавна, так что сначала отведите камеру.</Russian>
 </Key>
 <Key ID="STR_ALIVE_ZEUS_CONVERT_DONE">
     <English>ALiVE: he is a suicide bomber now, and goes for %1 within a minute.</English>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_OBJECTIVE">
     <English>AI Commander Objective</English>
+    <Chinesesimp>AI 指挥官目标</Chinesesimp>
+    <Chinese>AI 指揮官目標</Chinese>
+    <Spanish>Objetivo del comandante IA</Spanish>
+    <French>Objectif du commandant IA</French>
+    <Portuguese>Objetivo do comandante IA</Portuguese>
+    <Russian>Цель ИИ-командира</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_REVEAL">
     <English>Reveal Insurgent Sites</English>
+    <Chinesesimp>揭示叛军据点</Chinesesimp>
+    <Chinese>揭露叛軍據點</Chinese>
+    <Spanish>Revelar bases insurgentes</Spanish>
+    <French>Révéler les sites insurgés</French>
+    <Portuguese>Revelar locais insurgentes</Portuguese>
+    <Russian>Раскрыть объекты повстанцев</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_DISABLE">
     <English>Disable Insurgent Installation</English>
+    <Chinesesimp>瘫痪叛军设施</Chinesesimp>
+    <Chinese>停用叛亂設施</Chinese>
+    <Spanish>Desactivar instalación insurgente</Spanish>
+    <French>Désactiver l'installation insurgée</French>
+    <Portuguese>Desativar instalação insurgente</Portuguese>
+    <Russian>Отключить объект повстанцев</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_CREATETASK">
     <English>Create Task</English>
+    <Chinesesimp>创建任务</Chinesesimp>
+    <Chinese>建立任務</Chinese>
+    <Spanish>Crear tarea</Spanish>
+    <French>Créer la tâche</French>
+    <Portuguese>Criar tarefa</Portuguese>
+    <Russian>Создать задачу</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_CLOSETASK">
     <English>Close Task</English>
+    <Chinesesimp>关闭任务</Chinesesimp>
+    <Chinese>結束任務</Chinese>
+    <Spanish>Cerrar tarea</Spanish>
+    <French>Fermer la tâche</French>
+    <Portuguese>Encerrar tarefa</Portuguese>
+    <Russian>Закрыть задачу</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_AIRSTRIKE">
     <English>Air Strike</English>
+    <Chinesesimp>空袭</Chinesesimp>
+    <Chinese>空襲</Chinese>
+    <Spanish>Ataque aéreo</Spanish>
+    <French>Frappe aérienne</French>
+    <Portuguese>Ataque aéreo</Portuguese>
+    <Russian>Авиаудар</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_RESUPPLY">
     <English>Reinforcements</English>
+    <Chinesesimp>增援部队</Chinesesimp>
+    <Chinese>增援</Chinese>
+    <Spanish>Refuerzos</Spanish>
+    <French>Renforts</French>
+    <Portuguese>Reforços</Portuguese>
+    <Russian>Подкрепления</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_SIDE_CIV">
     <English>Civilians</English>
+    <Chinesesimp>平民</Chinesesimp>
+    <Chinese>平民</Chinese>
+    <Spanish>Civiles</Spanish>
+    <French>Civils</French>
+    <Portuguese>Civis</Portuguese>
+    <Russian>Гражданские</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_NEED_SIDE">
     <English>ALiVE: no player nearby to pick a side from. With Zeus Enhanced you can choose the side.</English>
+    <Chinesesimp>ALiVE：附近没有可据以选择阵营的玩家。使用 Zeus Enhanced 可以自选阵营。</Chinesesimp>
+    <Chinese>ALiVE：附近沒有可供判斷陣營的玩家。使用 Zeus Enhanced 可以選擇陣營。</Chinese>
+    <Spanish>ALiVE: no hay ningún jugador cerca del que tomar el bando. Con Zeus Enhanced puedes elegirlo.</Spanish>
+    <French>ALiVE: aucun joueur à proximité pour choisir un camp. Avec Zeus Enhanced, vous pouvez choisir le camp.</French>
+    <Portuguese>ALiVE: não há jogador por perto para definir o lado. Com o Zeus Enhanced você pode escolher o lado.</Portuguese>
+    <Russian>ALiVE: рядом нет игрока, по которому выбрать сторону. С Zeus Enhanced сторону можно выбрать.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_FOR_SIDE">
     <English>For side</English>
+    <Chinesesimp>阵营</Chinesesimp>
+    <Chinese>適用陣營</Chinese>
+    <Spanish>Para el bando</Spanish>
+    <French>Pour le camp</French>
+    <Portuguese>Para o lado</Portuguese>
+    <Russian>Для стороны</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_FOR_SIDE_OR_COMMANDER">
     <English>For side or AI Commander</English>
+    <Chinesesimp>阵营或 AI 指挥官</Chinesesimp>
+    <Chinese>適用陣營或 AI 指揮官</Chinese>
+    <Spanish>Para bando o comandante IA</Spanish>
+    <French>Pour un camp ou un commandant IA</French>
+    <Portuguese>Para lado ou comandante IA</Portuguese>
+    <Russian>Для стороны или ИИ-командира</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_SIDE_NEAREST">
     <English>The nearest player's side</English>
+    <Chinesesimp>最近玩家的阵营</Chinesesimp>
+    <Chinese>最近玩家的陣營</Chinese>
+    <Spanish>El bando del jugador más cercano</Spanish>
+    <French>Camp du joueur le plus proche</French>
+    <Portuguese>O lado do jogador mais próximo</Portuguese>
+    <Russian>Сторона ближайшего игрока</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_RADIUS">
     <English>Radius</English>
+    <Chinesesimp>半径</Chinesesimp>
+    <Chinese>半徑</Chinese>
+    <Spanish>Radio</Spanish>
+    <French>Rayon</French>
+    <Portuguese>Raio</Portuguese>
+    <Russian>Радиус</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_INTEL_SIDE">
     <English>Add to the Intel Log of</English>
+    <Chinesesimp>添加到情报记录的阵营</Chinesesimp>
+    <Chinese>加入情報紀錄至</Chinese>
+    <Spanish>Añadir al registro de inteligencia de</Spanish>
+    <French>Ajouter au journal de renseignement de</French>
+    <Portuguese>Adicionar ao registro de intel de</Portuguese>
+    <Russian>Добавить в журнал разведки</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_INTEL_NONE">
     <English>No side</English>
+    <Chinesesimp>不指定阵营</Chinesesimp>
+    <Chinese>無陣營</Chinese>
+    <Spanish>Sin bando</Spanish>
+    <French>Aucun camp</French>
+    <Portuguese>Nenhum lado</Portuguese>
+    <Russian>Без стороны</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_NEED_C2ISTAR">
     <English>ALiVE: needs the C2ISTAR module in the mission.</English>
+    <Chinesesimp>ALiVE：需要任务中有 C2ISTAR 模块。</Chinesesimp>
+    <Chinese>ALiVE：任務中需要 C2ISTAR 模組。</Chinese>
+    <Spanish>ALiVE: necesita el módulo C2ISTAR en la misión.</Spanish>
+    <French>ALiVE: nécessite le module C2ISTAR dans la mission.</French>
+    <Portuguese>ALiVE: exige o módulo C2ISTAR na missão.</Portuguese>
+    <Russian>ALiVE: нужен модуль C2ISTAR в миссии.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_NEED_ATO">
     <English>ALiVE: needs a Military Air Component Commander in the mission, and it hasn't started yet.</English>
+    <Chinesesimp>ALiVE：需要任务中有军事空中部队指挥官，且它尚未启动。</Chinesesimp>
+    <Chinese>ALiVE：任務中需要軍事空軍部隊指揮官，而它尚未啟動。</Chinese>
+    <Spanish>ALiVE: necesita un Comandante del componente aéreo militar en la misión, y aún no se ha iniciado.</Spanish>
+    <French>ALiVE: nécessite un Commandant de la composante aérienne militaire dans la mission, et il n'a pas encore démarré.</French>
+    <Portuguese>ALiVE: exige um Comandante do componente aéreo militar na missão, e ele ainda não começou.</Portuguese>
+    <Russian>ALiVE: нужен командующий военно-воздушным компонентом в миссии, и он ещё не запущен.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_NEED_LOGISTICS">
     <English>ALiVE: needs a Military Logistics module in the mission, and it hasn't started yet.</English>
+    <Chinesesimp>ALiVE：需要任务中有军事后勤模块，且它尚未启动。</Chinesesimp>
+    <Chinese>ALiVE：任務中需要軍事後勤模組，而它尚未啟動。</Chinese>
+    <Spanish>ALiVE: necesita un módulo de Logística militar en la misión, y aún no se ha iniciado.</Spanish>
+    <French>ALiVE: nécessite un module de Logistique militaire dans la mission, et il n'a pas encore démarré.</French>
+    <Portuguese>ALiVE: exige um módulo Logística militar na missão, e ele ainda não começou.</Portuguese>
+    <Russian>ALiVE: нужен модуль военной логистики в миссии, и он ещё не запущен.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_OBJECTIVE_HOW">
     <English>Order</English>
+    <Chinesesimp>命令</Chinesesimp>
+    <Chinese>命令</Chinese>
+    <Spanish>Orden</Spanish>
+    <French>Ordre</French>
+    <Portuguese>Ordem</Portuguese>
+    <Russian>Приказ</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_OBJECTIVE_TAKE_LABEL">
     <English>Take it</English>
+    <Chinesesimp>占领它</Chinesesimp>
+    <Chinese>佔領它</Chinese>
+    <Spanish>Tomarlo</Spanish>
+    <French>Le prendre</French>
+    <Portuguese>Tomar</Portuguese>
+    <Russian>Захватить</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_OBJECTIVE_HOLD_LABEL">
     <English>Hold it</English>
+    <Chinesesimp>守住它</Chinesesimp>
+    <Chinese>守住它</Chinese>
+    <Spanish>Mantenerlo</Spanish>
+    <French>Le tenir</French>
+    <Portuguese>Manter</Portuguese>
+    <Russian>Удерживать</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_OBJECTIVE_TAKE">
     <English>ALiVE: the %1 AI Commander will send groups to take grid %2.</English>
+    <Chinesesimp>ALiVE：%1的 AI 指挥官将派小组夺取网格 %2。</Chinesesimp>
+    <Chinese>ALiVE：%1 AI 指揮官會派小組奪取座標 %2。</Chinese>
+    <Spanish>ALiVE: el comandante IA %1 enviará grupos a tomar la cuadrícula %2.</Spanish>
+    <French>ALiVE: le commandant IA %1 enverra des groupes prendre la grille %2.</French>
+    <Portuguese>ALiVE: o Comandante IA %1 vai enviar grupos para tomar a grade %2.</Portuguese>
+    <Russian>ALiVE: ИИ-командир %1 пошлёт группы захватить квадрат %2.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_OBJECTIVE_HOLD">
     <English>ALiVE: the %1 AI Commander will send groups to hold grid %2.</English>
+    <Chinesesimp>ALiVE：%1的 AI 指挥官将派小组守住网格 %2。</Chinesesimp>
+    <Chinese>ALiVE：%1 AI 指揮官會派小組據守座標 %2。</Chinese>
+    <Spanish>ALiVE: el comandante IA %1 enviará grupos a defender la cuadrícula %2.</Spanish>
+    <French>ALiVE: le commandant IA %1 enverra des groupes tenir la grille %2.</French>
+    <Portuguese>ALiVE: o Comandante IA %1 vai enviar grupos para manter a grade %2.</Portuguese>
+    <Russian>ALiVE: ИИ-командир %1 пошлёт группы удерживать квадрат %2.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_OBJECTIVE_ASYM">
     <English>ALiVE: an insurgent AI Commander picks its own towns, so it can't be given an objective.</English>
+    <Chinesesimp>ALiVE：叛军 AI 指挥官自行挑选城镇，因此无法给它指派目标。</Chinesesimp>
+    <Chinese>ALiVE：叛亂勢力的 AI 指揮官自行挑選城鎮，無法指派目標。</Chinese>
+    <Spanish>ALiVE: un comandante IA insurgente elige sus propios pueblos, así que no se le puede dar un objetivo.</Spanish>
+    <French>ALiVE: un commandant IA insurgé choisit ses propres villes, on ne peut donc pas lui donner d'objectif.</French>
+    <Portuguese>ALiVE: um Comandante IA insurgente escolhe as próprias cidades, então não pode receber um objetivo.</Portuguese>
+    <Russian>ALiVE: ИИ-командир повстанцев сам выбирает города, поэтому задать ему цель нельзя.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_OBJECTIVE_FAILED">
     <English>ALiVE: the AI Commander didn't take the objective. The RPT has the reason.</English>
+    <Chinesesimp>ALiVE：AI 指挥官没有接受该目标。原因见 RPT。</Chinesesimp>
+    <Chinese>ALiVE：AI 指揮官沒有接受該目標。原因記在 RPT 中。</Chinese>
+    <Spanish>ALiVE: el comandante IA no ha aceptado el objetivo. El RPT explica el motivo.</Spanish>
+    <French>ALiVE: le commandant IA n'a pas accepté l'objectif. La raison est dans le RPT.</French>
+    <Portuguese>ALiVE: o Comandante IA não aceitou o objetivo. O RPT diz o motivo.</Portuguese>
+    <Russian>ALiVE: ИИ-командир не принял цель. Причина в RPT.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_REVEAL_NOINSURGENTS">
     <English>ALiVE: no insurgent AI Commander in this mission.</English>
+    <Chinesesimp>ALiVE：本任务中没有叛军 AI 指挥官。</Chinesesimp>
+    <Chinese>ALiVE：本任務沒有叛亂勢力的 AI 指揮官。</Chinese>
+    <Spanish>ALiVE: no hay ningún comandante IA insurgente en esta misión.</Spanish>
+    <French>ALiVE: aucun commandant IA insurgé dans cette mission.</French>
+    <Portuguese>ALiVE: não há Comandante IA insurgente nesta missão.</Portuguese>
+    <Russian>ALiVE: в этой миссии нет ИИ-командира повстанцев.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_REVEAL_NONE">
     <English>ALiVE: no insurgent installations within %1 m.</English>
+    <Chinesesimp>ALiVE：%1 米内没有叛军设施。</Chinesesimp>
+    <Chinese>ALiVE：%1 公尺內沒有叛亂設施。</Chinese>
+    <Spanish>ALiVE: no hay instalaciones insurgentes a menos de %1 m.</Spanish>
+    <French>ALiVE: aucune installation insurgée à moins de %1 m.</French>
+    <Portuguese>ALiVE: não há instalações insurgentes a até %1 m.</Portuguese>
+    <Russian>ALiVE: в пределах %1 м нет объектов повстанцев.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_REVEAL_DONE">
     <English>ALiVE: installations in %1 insurgent towns within %2 m are on the map.</English>
+    <Chinesesimp>ALiVE：%2 米内 %1 个叛军城镇的设施已标在地图上。</Chinesesimp>
+    <Chinese>ALiVE：%2 公尺內 %1 個叛亂城鎮的設施已標示在地圖上。</Chinese>
+    <Spanish>ALiVE: las instalaciones de %1 pueblos insurgentes a menos de %2 m están en el mapa.</Spanish>
+    <French>ALiVE: les installations de %1 villes insurgées à moins de %2 m sont sur la carte.</French>
+    <Portuguese>ALiVE: as instalações em %1 cidades insurgentes a até %2 m estão no mapa.</Portuguese>
+    <Russian>ALiVE: объекты в городах повстанцев (%1) в пределах %2 м отмечены на карте.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_DISABLE_NONE">
     <English>ALiVE: no recruitment HQ, IED factory or weapons depot within %1 m.</English>
+    <Chinesesimp>ALiVE：%1 米内没有招募总部、IED工厂或武器仓库。</Chinesesimp>
+    <Chinese>ALiVE：%1 公尺內沒有招募總部、IED 工廠或武器庫。</Chinese>
+    <Spanish>ALiVE: no hay ningún cuartel de reclutamiento, fábrica de IEDs ni depósito de armas a menos de %1 m.</Spanish>
+    <French>ALiVE: aucun QG de recrutement, fabrique d'IED ou dépôt d'armes à moins de %1 m.</French>
+    <Portuguese>ALiVE: não há QG de recrutamento, fábrica de IEDs ou depósito de armas a até %1 m.</Portuguese>
+    <Russian>ALiVE: в пределах %1 м нет вербовочного штаба, фабрики СВУ или склада оружия.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_DISABLE_DONE">
     <English>ALiVE: %1 insurgent installation(s) within %2 m disabled.</English>
+    <Chinesesimp>ALiVE：已瘫痪 %2 米内的 %1 处叛军设施。</Chinesesimp>
+    <Chinese>ALiVE：已停用 %2 公尺內的 %1 個叛亂設施。</Chinese>
+    <Spanish>ALiVE: %1 instalación(es) insurgente(s) a menos de %2 m desactivada(s).</Spanish>
+    <French>ALiVE: %1 installation(s) insurgée(s) à moins de %2 m désactivée(s).</French>
+    <Portuguese>ALiVE: %1 instalação(ões) insurgente(s) a até %2 m desativada(s).</Portuguese>
+    <Russian>ALiVE: отключено объектов повстанцев: %1 в пределах %2 м.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_TASK_TITLE">
     <English>Move to grid %1</English>
+    <Chinesesimp>前往网格 %1</Chinesesimp>
+    <Chinese>移動至座標 %1</Chinese>
+    <Spanish>Ir a la cuadrícula %1</Spanish>
+    <French>Aller à la grille %1</French>
+    <Portuguese>Ir até a grade %1</Portuguese>
+    <Russian>Двигаться в квадрат %1</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_TASK_DESCRIPTION">
     <English>Move to grid %1 and await further orders.</English>
+    <Chinesesimp>前往网格 %1 并等待进一步命令。</Chinesesimp>
+    <Chinese>移動至座標 %1 並等候進一步命令。</Chinese>
+    <Spanish>Ve a la cuadrícula %1 y espera nuevas órdenes.</Spanish>
+    <French>Rendez-vous à la grille %1 et attendez de nouveaux ordres.</French>
+    <Portuguese>Vá até a grade %1 e aguarde novas ordens.</Portuguese>
+    <Russian>Двигаться в квадрат %1 и ждать дальнейших приказов.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_TASK_TITLE_LABEL">
     <English>Title</English>
+    <Chinesesimp>标题</Chinesesimp>
+    <Chinese>標題</Chinese>
+    <Spanish>Título</Spanish>
+    <French>Titre</French>
+    <Portuguese>Título</Portuguese>
+    <Russian>Название</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_TASK_DESCRIPTION_LABEL">
     <English>Description</English>
+    <Chinesesimp>描述</Chinesesimp>
+    <Chinese>描述</Chinese>
+    <Spanish>Descripción</Spanish>
+    <French>Description</French>
+    <Portuguese>Descrição</Portuguese>
+    <Russian>Описание</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_TASK_NOPLAYERS">
     <English>ALiVE: no players on that side to give a task to.</English>
+    <Chinesesimp>ALiVE：该阵营没有可指派任务的玩家。</Chinesesimp>
+    <Chinese>ALiVE：該陣營沒有可指派任務的玩家。</Chinese>
+    <Spanish>ALiVE: no hay jugadores de ese bando a quienes dar una tarea.</Spanish>
+    <French>ALiVE: aucun joueur de ce camp à qui donner une tâche.</French>
+    <Portuguese>ALiVE: não há jogadores desse lado para receber uma tarefa.</Portuguese>
+    <Russian>ALiVE: на этой стороне нет игроков, которым дать задание.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_TASK_DONE">
     <English>ALiVE: task "%1" given to %2.</English>
+    <Chinesesimp>ALiVE：任务“%1”已交给 %2。</Chinesesimp>
+    <Chinese>ALiVE：任務 "%1" 已交給 %2。</Chinese>
+    <Spanish>ALiVE: tarea "%1" asignada a %2.</Spanish>
+    <French>ALiVE: tâche "%1" donnée à %2.</French>
+    <Portuguese>ALiVE: tarefa "%1" dada a %2.</Portuguese>
+    <Russian>ALiVE: задача "%1" выдана: %2.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_TASK_NONE">
     <English>ALiVE: no open task there. Place it on a player, or within 500 m of a task's marker.</English>
+    <Chinesesimp>ALiVE：那里没有进行中的任务。请放在玩家身上，或任务标记 500 米内。</Chinesesimp>
+    <Chinese>ALiVE：那裡沒有進行中的任務。請放在玩家身上，或任務標記 500 公尺內。</Chinese>
+    <Spanish>ALiVE: ahí no hay ninguna tarea abierta. Colócalo sobre un jugador o a menos de 500 m del marcador de una tarea.</Spanish>
+    <French>ALiVE: aucune tâche ouverte ici. Placez-le sur un joueur, ou à moins de 500 m du marqueur d'une tâche.</French>
+    <Portuguese>ALiVE: não há tarefa aberta ali. Coloque-o num jogador, ou a até 500 m do marcador de uma tarefa.</Portuguese>
+    <Russian>ALiVE: там нет открытого задания. Поставьте на игрока или в пределах 500 м от маркера задания.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_TASK_OUTCOME">
     <English>Outcome</English>
+    <Chinesesimp>结果</Chinesesimp>
+    <Chinese>結果</Chinese>
+    <Spanish>Resultado</Spanish>
+    <French>Résultat</French>
+    <Portuguese>Resultado</Portuguese>
+    <Russian>Исход</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_TASK_OUTCOME_SUCCEEDED">
     <English>Succeeded</English>
+    <Chinesesimp>成功</Chinesesimp>
+    <Chinese>成功</Chinese>
+    <Spanish>Cumplida</Spanish>
+    <French>Réussie</French>
+    <Portuguese>Sucesso</Portuguese>
+    <Russian>Выполнено</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_TASK_OUTCOME_FAILED">
     <English>Failed</English>
+    <Chinesesimp>失败</Chinesesimp>
+    <Chinese>失敗</Chinese>
+    <Spanish>Fallida</Spanish>
+    <French>Échouée</French>
+    <Portuguese>Falhou</Portuguese>
+    <Russian>Провалено</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_TASK_OUTCOME_CANCELED">
     <English>Cancelled</English>
+    <Chinesesimp>已取消</Chinesesimp>
+    <Chinese>已取消</Chinese>
+    <Spanish>Cancelada</Spanish>
+    <French>Annulée</French>
+    <Portuguese>Cancelada</Portuguese>
+    <Russian>Отменено</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_TASK_SUCCEEDED">
     <English>ALiVE: task "%1" succeeded.</English>
+    <Chinesesimp>ALiVE：任务“%1”成功。</Chinesesimp>
+    <Chinese>ALiVE：任務 "%1" 成功。</Chinese>
+    <Spanish>ALiVE: tarea "%1" cumplida.</Spanish>
+    <French>ALiVE: tâche "%1" réussie.</French>
+    <Portuguese>ALiVE: tarefa "%1" concluída com sucesso.</Portuguese>
+    <Russian>ALiVE: задача "%1" выполнена.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_TASK_FAILED">
     <English>ALiVE: task "%1" failed.</English>
+    <Chinesesimp>ALiVE：任务“%1”失败。</Chinesesimp>
+    <Chinese>ALiVE：任務 "%1" 失敗。</Chinese>
+    <Spanish>ALiVE: tarea "%1" fallida.</Spanish>
+    <French>ALiVE: tâche "%1" échouée.</French>
+    <Portuguese>ALiVE: tarefa "%1" falhou.</Portuguese>
+    <Russian>ALiVE: задача "%1" провалена.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_TASK_CANCELED">
     <English>ALiVE: task "%1" was cancelled.</English>
+    <Chinesesimp>ALiVE：任务“%1”已取消。</Chinesesimp>
+    <Chinese>ALiVE：任務 "%1" 已取消。</Chinese>
+    <Spanish>ALiVE: tarea "%1" cancelada.</Spanish>
+    <French>ALiVE: tâche "%1" annulée.</French>
+    <Portuguese>ALiVE: tarefa "%1" foi cancelada.</Portuguese>
+    <Russian>ALiVE: задача "%1" отменена.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_AIRSTRIKE_TYPE">
     <English>Sortie</English>
+    <Chinesesimp>出动类型</Chinesesimp>
+    <Chinese>出擊任務</Chinese>
+    <Spanish>Salida</Spanish>
+    <French>Sortie</French>
+    <Portuguese>Surtida</Portuguese>
+    <Russian>Боевой вылет</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_AIRSTRIKE_CAS">
     <English>Close air support</English>
+    <Chinesesimp>近距离空中支援</Chinesesimp>
+    <Chinese>近距空中支援</Chinese>
+    <Spanish>Apoyo aéreo cercano</Spanish>
+    <French>Appui aérien rapproché</French>
+    <Portuguese>Apoio aéreo aproximado</Portuguese>
+    <Russian>Непосредственная авиационная поддержка</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_AIRSTRIKE_STRIKE">
     <English>Strike</English>
+    <Chinesesimp>打击</Chinesesimp>
+    <Chinese>打擊</Chinese>
+    <Spanish>Ataque</Spanish>
+    <French>Frappe</French>
+    <Portuguese>Ataque</Portuguese>
+    <Russian>Удар</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_AIRSTRIKE_SEAD">
     <English>Air defence suppression</English>
+    <Chinesesimp>防空压制</Chinesesimp>
+    <Chinese>防空壓制</Chinese>
+    <Spanish>Supresión de defensas aéreas</Spanish>
+    <French>Suppression de la défense antiaérienne</French>
+    <Portuguese>Supressão de defesa aérea</Portuguese>
+    <Russian>Подавление ПВО</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_AIRSTRIKE_RECCE">
     <English>Reconnaissance</English>
+    <Chinesesimp>侦察</Chinesesimp>
+    <Chinese>偵察</Chinese>
+    <Spanish>Reconocimiento</Spanish>
+    <French>Reconnaissance</French>
+    <Portuguese>Reconhecimento</Portuguese>
+    <Russian>Разведка</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_AIRSTRIKE_NOSIDE">
     <English>ALiVE: no air commander for %1 in this mission.</English>
+    <Chinesesimp>ALiVE：本任务中没有%1的空中指挥官。</Chinesesimp>
+    <Chinese>ALiVE：本任務沒有 %1 的空中指揮官。</Chinese>
+    <Spanish>ALiVE: no hay comandante aéreo para %1 en esta misión.</Spanish>
+    <French>ALiVE: aucun commandant aérien pour %1 dans cette mission.</French>
+    <Portuguese>ALiVE: não há comandante aéreo para %1 nesta missão.</Portuguese>
+    <Russian>ALiVE: в этой миссии нет командующего авиацией для %1.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_AIRSTRIKE_NOTYPE">
     <English>ALiVE: that air commander doesn't fly %1 sorties.</English>
+    <Chinesesimp>ALiVE：该空中指挥官不执行%1架次任务。</Chinesesimp>
+    <Chinese>ALiVE：該空中指揮官不執行 %1 出擊。</Chinese>
+    <Spanish>ALiVE: ese comandante aéreo no vuela salidas %1.</Spanish>
+    <French>ALiVE: ce commandant aérien n'effectue pas de sorties %1.</French>
+    <Portuguese>ALiVE: esse comandante aéreo não faz surtidas de %1.</Portuguese>
+    <Russian>ALiVE: этот командующий авиацией не выполняет вылеты %1.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_AIRSTRIKE_DONE">
     <English>ALiVE: %1 asked of the %2 air commander at grid %3. Its answer goes out on that side's radio.</English>
+    <Chinesesimp>ALiVE：已向%2空中指挥官请求在网格 %3 处进行%1。其答复会通过该阵营的无线电发出。</Chinesesimp>
+    <Chinese>ALiVE：已向 %2 空中指揮官要求 %1，座標 %3。它的回覆會透過該陣營的無線電發出。</Chinese>
+    <Spanish>ALiVE: %1 pedido al comandante aéreo %2 en la cuadrícula %3. Su respuesta sale por la radio de ese bando.</Spanish>
+    <French>ALiVE: %1 demandé au commandant aérien %2 à la grille %3. Sa réponse passe sur la radio de ce camp.</French>
+    <Portuguese>ALiVE: %1 pedido ao comandante aéreo %2 na grade %3. A resposta sai no rádio desse lado.</Portuguese>
+    <Russian>ALiVE: у командующего авиацией %2 запрошено: %1, квадрат %3. Ответ придёт по радио этой стороны.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_RESUPPLY_INF">
     <English>Infantry groups</English>
+    <Chinesesimp>步兵小组</Chinesesimp>
+    <Chinese>步兵組</Chinese>
+    <Spanish>Grupos de infantería</Spanish>
+    <French>Groupes d'infanterie</French>
+    <Portuguese>Grupos de infantaria</Portuguese>
+    <Russian>Группы пехоты</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_RESUPPLY_MOT">
     <English>Motorised groups</English>
+    <Chinesesimp>摩托化小组</Chinesesimp>
+    <Chinese>摩托化組</Chinese>
+    <Spanish>Grupos motorizados</Spanish>
+    <French>Groupes motorisés</French>
+    <Portuguese>Grupos motorizados</Portuguese>
+    <Russian>Моторизованные группы</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_RESUPPLY_MECH">
     <English>Mechanised groups</English>
+    <Chinesesimp>机械化小组</Chinesesimp>
+    <Chinese>機械化組</Chinese>
+    <Spanish>Grupos mecanizados</Spanish>
+    <French>Groupes mécanisés</French>
+    <Portuguese>Grupos mecanizados</Portuguese>
+    <Russian>Механизированные группы</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_RESUPPLY_ARMOUR">
     <English>Armour groups</English>
+    <Chinesesimp>装甲小组</Chinesesimp>
+    <Chinese>裝甲組</Chinese>
+    <Spanish>Grupos blindados</Spanish>
+    <French>Groupes blindés</French>
+    <Portuguese>Grupos blindados</Portuguese>
+    <Russian>Бронегруппы</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_RESUPPLY_HOW">
     <English>Delivery</English>
+    <Chinesesimp>送达</Chinesesimp>
+    <Chinese>運送</Chinese>
+    <Spanish>Entrega</Spanish>
+    <French>Livraison</French>
+    <Portuguese>Entrega</Portuguese>
+    <Russian>Доставка</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_RESUPPLY_ROAD">
     <English>By road</English>
+    <Chinesesimp>走公路</Chinesesimp>
+    <Chinese>走公路</Chinese>
+    <Spanish>Por carretera</Spanish>
+    <French>Par la route</French>
+    <Portuguese>Por estrada</Portuguese>
+    <Russian>По дороге</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_RESUPPLY_AIRDROP">
     <English>Air drop</English>
+    <Chinesesimp>空投</Chinesesimp>
+    <Chinese>空投</Chinese>
+    <Spanish>Lanzamiento aéreo</Spanish>
+    <French>Largage aérien</French>
+    <Portuguese>Lançamento aéreo</Portuguese>
+    <Russian>Сброс с воздуха</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_RESUPPLY_HELI">
     <English>Helicopter insertion</English>
+    <Chinesesimp>直升机投送</Chinesesimp>
+    <Chinese>直升機投入</Chinese>
+    <Spanish>Inserción en helicóptero</Spanish>
+    <French>Insertion par hélicoptère</French>
+    <Portuguese>Inserção por helicóptero</Portuguese>
+    <Russian>Высадка с вертолёта</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_RESUPPLY_NOTHING">
     <English>ALiVE: pick at least one group to send.</English>
+    <Chinesesimp>ALiVE：请至少选择一个要派出的小组。</Chinesesimp>
+    <Chinese>ALiVE：請至少挑選一個要派出的小組。</Chinese>
+    <Spanish>ALiVE: elige al menos un grupo que enviar.</Spanish>
+    <French>ALiVE: choisissez au moins un groupe à envoyer.</French>
+    <Portuguese>ALiVE: escolha pelo menos um grupo para enviar.</Portuguese>
+    <Russian>ALiVE: выберите хотя бы одну группу для отправки.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_RESUPPLY_NOSIDE">
     <English>ALiVE: no Military Logistics module for %1 in this mission.</English>
+    <Chinesesimp>ALiVE：本任务中没有%1的军事后勤模块。</Chinesesimp>
+    <Chinese>ALiVE：本任務沒有 %1 的軍事後勤模組。</Chinese>
+    <Spanish>ALiVE: no hay ningún módulo de Logística militar para %1 en esta misión.</Spanish>
+    <French>ALiVE: aucun module de Logistique militaire pour %1 dans cette mission.</French>
+    <Portuguese>ALiVE: não há módulo Logística militar para %1 nesta missão.</Portuguese>
+    <Russian>ALiVE: в этой миссии нет модуля военной логистики для %1.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_RESUPPLY_NOPOOL">
     <English>ALiVE: that side's force pool is empty, so no reinforcements can be sent.</English>
+    <Chinesesimp>ALiVE：该阵营的兵力池为空，因此无法派出增援。</Chinesesimp>
+    <Chinese>ALiVE：該陣營的兵力池是空的，無法派出增援。</Chinese>
+    <Spanish>ALiVE: la reserva de fuerzas de ese bando está vacía, así que no se pueden enviar refuerzos.</Spanish>
+    <French>ALiVE: la réserve de forces de ce camp est vide, aucun renfort ne peut être envoyé.</French>
+    <Portuguese>ALiVE: a reserva de forças desse lado está vazia, então não é possível enviar reforços.</Portuguese>
+    <Russian>ALiVE: резерв сил этой стороны пуст, поэтому отправить подкрепление нельзя.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_RESUPPLY_DONE">
     <English>ALiVE: %1 groups of %2 are on their way to grid %3, if the logistics module allows that kind.</English>
+    <Chinesesimp>ALiVE：%2的 %1 个小组正在前往网格 %3，前提是后勤模块允许该类型。</Chinesesimp>
+    <Chinese>ALiVE：若後勤模組允許該類型，%2 的 %1 個小組正前往座標 %3。</Chinese>
+    <Spanish>ALiVE: %1 grupos de %2 van camino de la cuadrícula %3, si el módulo de logística permite ese tipo.</Spanish>
+    <French>ALiVE: %1 groupes de %2 sont en route vers la grille %3, si le module de logistique autorise ce type.</French>
+    <Portuguese>ALiVE: %1 grupos de %2 estão a caminho da grade %3, se o módulo de logística permitir esse tipo.</Portuguese>
+    <Russian>ALiVE: групп в пути: %1 (%2), в квадрат %3, если модуль логистики разрешает этот вид.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_TOWNMOOD">
     <English>Town Mood</English>
+    <Chinesesimp>城镇情绪</Chinesesimp>
+    <Chinese>城鎮情緒</Chinese>
+    <Spanish>Ánimo del pueblo</Spanish>
+    <French>Humeur de la ville</French>
+    <Portuguese>Humor da cidade</Portuguese>
+    <Russian>Настроение города</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_TIPOFF">
     <English>Civilian Tip-off</English>
+    <Chinesesimp>平民通风报信</Chinesesimp>
+    <Chinese>平民密報</Chinese>
+    <Spanish>Soplo de civiles</Spanish>
+    <French>Tuyau d'un civil</French>
+    <Portuguese>Denúncia de civil</Portuguese>
+    <Russian>Наводка от гражданского</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_ANGRYCROWD">
     <English>Angry Crowd</English>
+    <Chinesesimp>愤怒的人群</Chinesesimp>
+    <Chinese>憤怒群眾</Chinese>
+    <Spanish>Multitud enfadada</Spanish>
+    <French>Foule en colère</French>
+    <Portuguese>Multidão furiosa</Portuguese>
+    <Russian>Разъярённая толпа</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_NEED_CIVPOP">
     <English>ALiVE: needs Civilian Placement and Civilian Population in the mission.</English>
+    <Chinesesimp>ALiVE：需要任务中有平民放置和平民人口。</Chinesesimp>
+    <Chinese>ALiVE：任務中需要平民放置和平民人口。</Chinese>
+    <Spanish>ALiVE: necesita Colocación de Civiles y Población Civil en la misión.</Spanish>
+    <French>ALiVE: nécessite le Placement des civils et la Population civile dans la mission.</French>
+    <Portuguese>ALiVE: exige Posicionamento de Civis e População Civil na missão.</Portuguese>
+    <Russian>ALiVE: в миссии нужны «Расстановка гражданских» и «Гражданское население».</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_TOWARDS_SIDE">
     <English>Towards side</English>
+    <Chinesesimp>针对阵营</Chinesesimp>
+    <Chinese>針對陣營</Chinese>
+    <Spanish>Hacia el bando</Spanish>
+    <French>Envers le camp</French>
+    <Portuguese>Em relação ao lado</Portuguese>
+    <Russian>К стороне</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_SIDE_ALL">
     <English>All sides</English>
+    <Chinesesimp>所有阵营</Chinesesimp>
+    <Chinese>所有陣營</Chinese>
+    <Spanish>Todos los bandos</Spanish>
+    <French>Tous les camps</French>
+    <Portuguese>Todos os lados</Portuguese>
+    <Russian>Все стороны</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_MOOD">
     <English>Mood</English>
+    <Chinesesimp>情绪</Chinesesimp>
+    <Chinese>情緒</Chinese>
+    <Spanish>Ánimo</Spanish>
+    <French>Humeur</French>
+    <Portuguese>Humor</Portuguese>
+    <Russian>Настроение</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_MOOD_TIP">
     <English>-100 is friendly, 0 neutral, 100 hostile. From 70 the town's crowds protest and throw things at that side.</English>
+    <Chinesesimp>-100 为友好，0 中立，100 敌对。从 70 起，城镇人群会对该阵营抗议并扔东西。</Chinesesimp>
+    <Chinese>-100 為友好，0 為中立，100 為敵對。從 70 起，城鎮群眾會抗議該陣營並投擲物品。</Chinese>
+    <Spanish>-100 es amistoso, 0 neutral, 100 hostil. A partir de 70, las multitudes del pueblo protestan y lanzan cosas a ese bando.</Spanish>
+    <French>-100 est amical, 0 neutre, 100 hostile. À partir de 70, les foules de la ville manifestent et jettent des objets sur ce camp.</French>
+    <Portuguese>-100 é amigável, 0 neutro, 100 hostil. A partir de 70, as multidões da cidade protestam e atiram coisas nesse lado.</Portuguese>
+    <Russian>-100 - дружелюбно, 0 - нейтрально, 100 - враждебно. С 70 толпы города протестуют и бросают предметы в эту сторону.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_MOOD_NOTOWN">
     <English>ALiVE: no town within %1 m.</English>
+    <Chinesesimp>ALiVE：%1 米内没有城镇。</Chinesesimp>
+    <Chinese>ALiVE：%1 公尺內沒有城鎮。</Chinese>
+    <Spanish>ALiVE: no hay pueblos a menos de %1 m.</Spanish>
+    <French>ALiVE: aucun village à moins de %1 m.</French>
+    <Portuguese>ALiVE: nenhuma cidade a menos de %1 m.</Portuguese>
+    <Russian>ALiVE: в пределах %1 м нет городов.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_MOOD_DONE">
     <English>ALiVE: %1 towns around %2 are now at %3 (-100 friendly, 100 hostile) towards %4. The people who live there keep their own mood; set all sides to change it.</English>
+    <Chinesesimp>ALiVE：%2周围的 %1 个城镇对%4的态度现在为 %3（-100 友好，100 敌对）。当地居民保持自己的情绪；设为所有阵营即可改变。</Chinesesimp>
+    <Chinese>ALiVE：%2 周圍 %1 個城鎮對 %4 的態度現在是 %3（-100 友好，100 敵對）。住在那裡的人保有自己的情緒；要改變它請設定所有陣營。</Chinese>
+    <Spanish>ALiVE: %1 pueblos alrededor de %2 están ahora en %3 (-100 amistoso, 100 hostil) hacia %4. Sus habitantes conservan su propio ánimo; elige todos los bandos para cambiarlo.</Spanish>
+    <French>ALiVE: %1 villes autour de %2 sont maintenant à %3 (-100 amical, 100 hostile) envers %4. Les habitants gardent leur propre humeur; choisissez tous les camps pour la changer.</French>
+    <Portuguese>ALiVE: %1 cidades em volta de %2 agora estão em %3 (-100 amigável, 100 hostil) em relação a %4. As pessoas que moram nelas mantêm o próprio humor; defina todos os lados para mudá-lo.</Portuguese>
+    <Russian>ALiVE: городов вокруг %2: %1, настрой теперь %3 (-100 дружелюбный, 100 враждебный) по отношению к %4. Жители сохраняют своё настроение; чтобы изменить его, задайте все стороны.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_MOOD_DONE_ALL">
     <English>ALiVE: %1 towns around %2 and the people living there are now at %3 (-100 friendly, 100 hostile) towards %4.</English>
+    <Chinesesimp>ALiVE：%2周围的 %1 个城镇及其居民对%4的态度现在为 %3（-100 友好，100 敌对）。</Chinesesimp>
+    <Chinese>ALiVE：%2 周圍 %1 個城鎮及其居民對 %4 的態度現在是 %3（-100 友好，100 敵對）。</Chinese>
+    <Spanish>ALiVE: %1 pueblos alrededor de %2 y sus habitantes están ahora en %3 (-100 amistoso, 100 hostil) hacia %4.</Spanish>
+    <French>ALiVE: %1 villes autour de %2 et leurs habitants sont maintenant à %3 (-100 amical, 100 hostile) envers %4.</French>
+    <Portuguese>ALiVE: %1 cidades em volta de %2 e as pessoas que moram nelas agora estão em %3 (-100 amigável, 100 hostil) em relação a %4.</Portuguese>
+    <Russian>ALiVE: городов вокруг %2: %1, и у них, и у жителей настрой теперь %3 (-100 дружелюбный, 100 враждебный) по отношению к %4.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_TIPOFF_NOCIV">
     <English>ALiVE: no civilian within 300 m to give the tip-off. Place it on one, or nearer one.</English>
+    <Chinesesimp>ALiVE：300 米内没有可通风报信的平民。请放在平民身上或靠近一个平民处。</Chinesesimp>
+    <Chinese>ALiVE：300 公尺內沒有可通風報信的平民。請放在平民身上或靠近一些。</Chinese>
+    <Spanish>ALiVE: no hay ningún civil a menos de 300 m que dé el soplo. Colócalo sobre uno o más cerca de uno.</Spanish>
+    <French>ALiVE: aucun civil à moins de 300 m pour donner le tuyau. Placez-le sur un civil, ou plus près de l'un d'eux.</French>
+    <Portuguese>ALiVE: não há civil a até 300 m para dar a dica. Coloque-o em um, ou mais perto de um.</Portuguese>
+    <Russian>ALiVE: в пределах 300 м нет гражданского, чтобы передать наводку. Поставьте на него или ближе к нему.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_TIPOFF_NOPLAYER">
     <English>ALiVE: no player within 300 m of that civilian to tell.</English>
+    <Chinesesimp>ALiVE：该平民 300 米内没有可告知的玩家。</Chinesesimp>
+    <Chinese>ALiVE：該平民 300 公尺內沒有可告知的玩家。</Chinese>
+    <Spanish>ALiVE: no hay ningún jugador a menos de 300 m de ese civil a quien avisar.</Spanish>
+    <French>ALiVE: aucun joueur à moins de 300 m de ce civil à informer.</French>
+    <Portuguese>ALiVE: não há jogador a até 300 m desse civil para avisar.</Portuguese>
+    <Russian>ALiVE: в 300 м от этого гражданского нет игрока, которому сообщить.</Russian>
 </Key>
 <Key ID="STR_ALIVE_ZEUS_TIPOFF_BUSY">
     <English>ALiVE: that civilian is already on his way to a player.</English>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_TIPOFF_SENT">
     <English>ALiVE: a civilian is walking over to %1 with a tip-off.</English>
+    <Chinesesimp>ALiVE：一名平民正带着情报走向%1。</Chinesesimp>
+    <Chinese>ALiVE：一名平民正走向 %1 通風報信。</Chinese>
+    <Spanish>ALiVE: un civil va andando hacia %1 con un soplo.</Spanish>
+    <French>ALiVE: un civil se dirige vers %1 avec un tuyau.</French>
+    <Portuguese>ALiVE: um civil está indo até %1 com uma dica.</Portuguese>
+    <Russian>ALiVE: гражданский идёт к %1 с наводкой.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_TIPOFF_FAILED">
     <English>ALiVE: the civilian didn't reach the player in time, so the tip-off is off.</English>
+    <Chinesesimp>ALiVE：平民没能及时找到玩家，因此这次通风报信取消。</Chinesesimp>
+    <Chinese>ALiVE：平民沒能及時找到玩家，情報作廢。</Chinese>
+    <Spanish>ALiVE: el civil no ha llegado a tiempo al jugador, así que se cancela el soplo.</Spanish>
+    <French>ALiVE: le civil n'a pas atteint le joueur à temps, le tuyau est donc annulé.</French>
+    <Portuguese>ALiVE: o civil não chegou ao jogador a tempo, então a dica foi cancelada.</Portuguese>
+    <Russian>ALiVE: гражданский не добрался до игрока вовремя, наводка отменена.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_TIPOFF_TOLD_INSTALLATIONS">
     <English>A civilian points out insurgent installations nearby. They're marked on the map for a short while.</English>
+    <Chinesesimp>一名平民指出附近的叛军设施。它们会在地图上短时间标记。</Chinesesimp>
+    <Chinese>一名平民指出附近的叛亂設施。它們會在地圖上短暫標示。</Chinese>
+    <Spanish>Un civil señala instalaciones insurgentes cercanas. Se marcan en el mapa durante un rato.</Spanish>
+    <French>Un civil signale des installations insurgées à proximité. Elles sont marquées sur la carte pendant un court moment.</French>
+    <Portuguese>Um civil aponta instalações insurgentes por perto. Elas ficam marcadas no mapa por um curto período.</Portuguese>
+    <Russian>Гражданский указывает на объекты повстанцев поблизости. Они ненадолго отмечаются на карте.</Russian>
 </Key>
 <Key ID="STR_ALIVE_ZEUS_TIPOFF_TOLD_ENEMY">
     <English>A civilian tells you he saw enemy near grid %1.</English>
@@ -458,198 +1473,639 @@
 <Key ID="STR_ALIVE_ZEUS_TIPOFF_TOLD_NOTHING">
     <English>A civilian comes up to you, but he has nothing useful to share about enemy positions.</English>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_TIPOFF_DONE">
     <English>ALiVE: the civilian told %1 about %2 insurgent towns with installations and %3 places the enemy were seen.</English>
+    <Chinesesimp>ALiVE：平民告诉了%1：%2 个有设施的叛军城镇和 %3 处发现敌人的地点。</Chinesesimp>
+    <Chinese>ALiVE：平民向 %1 透露了 %2 個設有設施的叛亂城鎮和 %3 處目擊敵人的地點。</Chinese>
+    <Spanish>ALiVE: el civil ha informado a %1 de %2 pueblos insurgentes con instalaciones y %3 lugares donde se vio al enemigo.</Spanish>
+    <French>ALiVE: le civil a parlé à %1 de %2 villes insurgées avec des installations et de %3 endroits où l'ennemi a été vu.</French>
+    <Portuguese>ALiVE: o civil contou a %1 sobre %2 cidades insurgentes com instalações e %3 lugares onde o inimigo foi visto.</Portuguese>
+    <Russian>ALiVE: гражданский сообщил %1 о городах повстанцев с объектами (%2) и местах, где видели противника (%3).</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_TIPOFF_NOTHING">
     <English>ALiVE: the civilian reached %1, but there are no insurgents or enemy groups within 2 km to tell of.</English>
+    <Chinesesimp>ALiVE：平民找到了%1，但 2 km 内没有可告知的叛乱分子或敌方小组。</Chinesesimp>
+    <Chinese>ALiVE：平民找到了 %1，但 2 公里內沒有叛亂分子或敵方小組可通報。</Chinese>
+    <Spanish>ALiVE: el civil ha llegado hasta %1, pero no hay insurgentes ni grupos enemigos a menos de 2 km de los que informar.</Spanish>
+    <French>ALiVE: le civil a rejoint %1, mais il n'y a ni insurgés ni groupes ennemis à moins de 2 km à signaler.</French>
+    <Portuguese>ALiVE: o civil chegou até %1, mas não há insurgentes nem grupos inimigos a até 2 km para contar.</Portuguese>
+    <Russian>ALiVE: гражданский добрался до %1, но в пределах 2 км нет повстанцев или вражеских групп, о которых сообщить.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_CROWD_SIZE">
     <English>People</English>
+    <Chinesesimp>人数</Chinesesimp>
+    <Chinese>人員</Chinese>
+    <Spanish>Personas</Spanish>
+    <French>Personnes</French>
+    <Portuguese>Pessoas</Portuguese>
+    <Russian>Люди</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_CROWD_MINUTES">
     <English>Minutes</English>
+    <Chinesesimp>分钟</Chinesesimp>
+    <Chinese>分鐘</Chinese>
+    <Spanish>Minutos</Spanish>
+    <French>Minutes</French>
+    <Portuguese>Minutos</Portuguese>
+    <Russian>Минуты</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_CROWD_VIOLENT">
     <English>Some turn violent</English>
+    <Chinesesimp>部分人转为暴力</Chinesesimp>
+    <Chinese>部分會訴諸暴力</Chinese>
+    <Spanish>Algunos se vuelven violentos</Spanish>
+    <French>Certains deviennent violents</French>
+    <Portuguese>Alguns ficam violentos</Portuguese>
+    <Russian>Часть прибегает к насилию</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_CROWD_VIOLENT_TIP">
     <English>Up to one in four may pull a gun and fight players who come near.</English>
+    <Chinesesimp>最多有四分之一的人可能拔枪与靠近的玩家交战。</Chinesesimp>
+    <Chinese>最多每四人有一人可能拔槍攻擊靠近的玩家。</Chinese>
+    <Spanish>Hasta uno de cada cuatro puede sacar un arma y atacar a los jugadores que se acerquen.</Spanish>
+    <French>Jusqu'à une personne sur quatre peut sortir une arme et combattre les joueurs qui s'approchent.</French>
+    <Portuguese>Até um em cada quatro pode sacar uma arma e lutar contra jogadores que se aproximem.</Portuguese>
+    <Russian>До одного из четырёх может достать оружие и напасть на подошедших игроков.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_CROWD_DONE">
     <English>ALiVE: an angry crowd of %1 gathers for %2 minutes. They throw things at players who come within 40 m.</English>
+    <Chinesesimp>ALiVE：一群 %1 人的愤怒人群聚集，持续 %2 分钟。他们会向靠近 40 米内的玩家扔东西。</Chinesesimp>
+    <Chinese>ALiVE：%1 人的憤怒群眾聚集 %2 分鐘。他們會朝進入 40 公尺內的玩家投擲物品。</Chinese>
+    <Spanish>ALiVE: una multitud enfadada de %1 se reúne durante %2 minutos. Lanzan cosas a los jugadores que se acerquen a menos de 40 m.</Spanish>
+    <French>ALiVE: une foule en colère de %1 personnes se rassemble pendant %2 minutes. Elle jette des objets sur les joueurs qui approchent à moins de 40 m.</French>
+    <Portuguese>ALiVE: uma multidão furiosa de %1 pessoas se reúne por %2 minutos. Elas atiram coisas nos jogadores que chegarem a até 40 m.</Portuguese>
+    <Russian>ALiVE: разъярённая толпа из %1 человек собирается на %2 минут. Они бросают предметы в игроков, подошедших ближе 40 м.</Russian>
 </Key>
 </Container>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_CREATEHUB">
     <English>Create Hub</English>
+    <Chinesesimp>创建枢纽</Chinesesimp>
+    <Chinese>建立樞紐</Chinese>
+    <Spanish>Crear centro</Spanish>
+    <French>Créer un centre</French>
+    <Portuguese>Criar centro</Portuguese>
+    <Russian>Создать узел</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_REMOVEHUB">
     <English>Remove Hub</English>
+    <Chinesesimp>移除枢纽</Chinesesimp>
+    <Chinese>移除樞紐</Chinese>
+    <Spanish>Eliminar centro</Spanish>
+    <French>Retirer un centre</French>
+    <Portuguese>Remover centro</Portuguese>
+    <Russian>Убрать узел</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_CREATEFOB">
     <English>Create FOB</English>
+    <Chinesesimp>创建 FOB</Chinesesimp>
+    <Chinese>建立 FOB</Chinese>
+    <Spanish>Crear FOB</Spanish>
+    <French>Créer une FOB</French>
+    <Portuguese>Criar FOB</Portuguese>
+    <Russian>Создать FOB</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_REMOVEFOB">
     <English>Remove FOB</English>
+    <Chinesesimp>移除 FOB</Chinesesimp>
+    <Chinese>移除 FOB</Chinese>
+    <Spanish>Eliminar FOB</Spanish>
+    <French>Retirer une FOB</French>
+    <Portuguese>Remover FOB</Portuguese>
+    <Russian>Убрать FOB</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_CREATERALLY">
     <English>Create Rally Point</English>
+    <Chinesesimp>创建集结点</Chinesesimp>
+    <Chinese>建立集結點</Chinese>
+    <Spanish>Crear punto de reunión</Spanish>
+    <French>Créer un point de ralliement</French>
+    <Portuguese>Criar ponto de reunião</Portuguese>
+    <Russian>Создать точку сбора</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_REMOVERALLY">
     <English>Remove Rally Point</English>
+    <Chinesesimp>移除集结点</Chinesesimp>
+    <Chinese>移除集結點</Chinese>
+    <Spanish>Eliminar punto de reunión</Spanish>
+    <French>Retirer un point de ralliement</French>
+    <Portuguese>Remover ponto de reunião</Portuguese>
+    <Russian>Убрать точку сбора</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_FOB_TYPE">
     <English>FOB type</English>
+    <Chinesesimp>FOB 类型</Chinesesimp>
+    <Chinese>FOB 類型</Chinese>
+    <Spanish>Tipo de FOB</Spanish>
+    <French>Type de FOB</French>
+    <Portuguese>Tipo de FOB</Portuguese>
+    <Russian>Тип FOB</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_FOB_PLAIN">
     <English>Plain FOB</English>
+    <Chinesesimp>普通 FOB</Chinesesimp>
+    <Chinese>一般 FOB</Chinese>
+    <Spanish>FOB simple</Spanish>
+    <French>FOB simple</French>
+    <Portuguese>FOB simples</Portuguese>
+    <Russian>Обычный FOB</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_RALLY_NAME">
     <English>Name</English>
+    <Chinesesimp>名称</Chinesesimp>
+    <Chinese>名稱</Chinese>
+    <Spanish>Nombre</Spanish>
+    <French>Nom</French>
+    <Portuguese>Nome</Portuguese>
+    <Russian>Название</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_RALLY_NAME_TIP">
     <English>As players see it. Leave empty for the nearest place name.</English>
+    <Chinesesimp>玩家看到的名称。留空则使用最近的地名。</Chinesesimp>
+    <Chinese>玩家所見的名稱。留空則使用最近的地名。</Chinese>
+    <Spanish>Tal como lo ven los jugadores. Déjalo vacío para usar el nombre del lugar más cercano.</Spanish>
+    <French>Tel que les joueurs le voient. Laissez vide pour utiliser le nom du lieu le plus proche.</French>
+    <Portuguese>Como os jogadores o veem. Deixe vazio para usar o nome do lugar mais próximo.</Portuguese>
+    <Russian>Как это видят игроки. Оставьте пустым для названия ближайшего места.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_NEED_HUB">
     <English>ALiVE: Needs a Logistics Hub module in the mission.</English>
+    <Chinesesimp>ALiVE：需要任务中有后勤枢纽模块。</Chinesesimp>
+    <Chinese>ALiVE：任務中需要後勤樞紐模組。</Chinese>
+    <Spanish>ALiVE: necesita un módulo de Centro logístico en la misión.</Spanish>
+    <French>ALiVE: nécessite un module Centre logistique dans la mission.</French>
+    <Portuguese>ALiVE: exige um módulo Centro logístico na missão.</Portuguese>
+    <Russian>ALiVE: нужен модуль «Логистический узел» в миссии.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_NEED_HUB_SIDE">
     <English>ALiVE: Needs a Logistics Hub module for %1 in the mission: a new hub takes its rules from one.</English>
+    <Chinesesimp>ALiVE：需要任务中有%1的后勤枢纽模块：新枢纽从中取得规则。</Chinesesimp>
+    <Chinese>ALiVE：任務中需要 %1 的後勤樞紐模組：新樞紐沿用它的規則。</Chinese>
+    <Spanish>ALiVE: necesita un módulo de Centro logístico para %1 en la misión: un centro nuevo toma de él sus reglas.</Spanish>
+    <French>ALiVE: nécessite un module Centre logistique pour %1 dans la mission: un nouveau centre reprend ses règles d'un module.</French>
+    <Portuguese>ALiVE: exige um módulo Centro logístico para %1 na missão: um novo centro pega as regras de um.</Portuguese>
+    <Russian>ALiVE: нужен модуль «Логистический узел» для %1 в миссии: новый узел берёт из него правила.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_HUB_NOT_OBJECT">
     <English>ALiVE: A hub has to be a building or crate, not a vehicle or a man. Place it on the ground for a container.</English>
+    <Chinesesimp>ALiVE：枢纽必须是建筑或箱子，不能是载具或人。放在地面上可得到一个集装箱。</Chinesesimp>
+    <Chinese>ALiVE：樞紐必須是建築物或箱子，不能是載具或人員。放在地面上可生成貨櫃。</Chinese>
+    <Spanish>ALiVE: un centro tiene que ser un edificio o una caja, no un vehículo ni un hombre. Colócalo sobre el suelo para un contenedor.</Spanish>
+    <French>ALiVE: un centre doit être un bâtiment ou une caisse, pas un véhicule ni un homme. Placez-le au sol pour obtenir un conteneur.</French>
+    <Portuguese>ALiVE: um centro precisa ser um edifício ou caixa, não um veículo ou um homem. Coloque-o no chão para um contêiner.</Portuguese>
+    <Russian>ALiVE: узлом может быть здание или ящик, а не техника или человек. Поставьте на землю, чтобы получить контейнер.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_HUB_ALREADY">
     <English>ALiVE: That object is a Logistics Hub already.</English>
+    <Chinesesimp>ALiVE：该物体已经是后勤枢纽。</Chinesesimp>
+    <Chinese>ALiVE：該物件已經是後勤樞紐。</Chinese>
+    <Spanish>ALiVE: ese objeto ya es un centro logístico.</Spanish>
+    <French>ALiVE: cet objet est déjà un Centre logistique.</French>
+    <Portuguese>ALiVE: esse objeto já é um Centro logístico.</Portuguese>
+    <Russian>ALiVE: этот объект уже является логистическим узлом.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_HUB_DONE">
     <English>ALiVE: A %1 Logistics Hub is set up at grid %2.</English>
+    <Chinesesimp>ALiVE：已在网格 %2 设立%1后勤枢纽。</Chinesesimp>
+    <Chinese>ALiVE：已在座標 %2 設立一個 %1 後勤樞紐。</Chinese>
+    <Spanish>ALiVE: se ha montado un centro logístico %1 en la cuadrícula %2.</Spanish>
+    <French>ALiVE: un Centre logistique %1 est installé à la grille %2.</French>
+    <Portuguese>ALiVE: um Centro logístico de %1 foi montado na grade %2.</Portuguese>
+    <Russian>ALiVE: логистический узел %1 установлен в квадрате %2.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_NO_HUB">
     <English>ALiVE: No Logistics Hub within %1 m.</English>
+    <Chinesesimp>ALiVE：%1 米内没有后勤枢纽。</Chinesesimp>
+    <Chinese>ALiVE：%1 公尺內沒有後勤樞紐。</Chinese>
+    <Spanish>ALiVE: no hay ningún centro logístico a menos de %1 m.</Spanish>
+    <French>ALiVE: aucun Centre logistique à moins de %1 m.</French>
+    <Portuguese>ALiVE: não há Centro logístico a até %1 m.</Portuguese>
+    <Russian>ALiVE: в пределах %1 м нет логистического узла.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_HUB_REMOVED">
     <English>ALiVE: The Logistics Hub at grid %1 is gone.</English>
+    <Chinesesimp>ALiVE：网格 %1 处的后勤枢纽已移除。</Chinesesimp>
+    <Chinese>ALiVE：座標 %1 的後勤樞紐已移除。</Chinese>
+    <Spanish>ALiVE: el centro logístico de la cuadrícula %1 ya no existe.</Spanish>
+    <French>ALiVE: le Centre logistique à la grille %1 n'existe plus.</French>
+    <Portuguese>ALiVE: o Centro logístico na grade %1 não existe mais.</Portuguese>
+    <Russian>ALiVE: логистический узел в квадрате %1 убран.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_NEED_FOB">
     <English>ALiVE: Needs the Player FOBs module in the mission, started.</English>
+    <Chinesesimp>ALiVE：需要任务中有已启动的玩家 FOB 模块。</Chinesesimp>
+    <Chinese>ALiVE：任務中需要已啟動的玩家 FOB 模組。</Chinese>
+    <Spanish>ALiVE: necesita el módulo FOB de jugadores en la misión, ya iniciado.</Spanish>
+    <French>ALiVE: nécessite le module FOB des joueurs dans la mission, démarré.</French>
+    <Portuguese>ALiVE: exige o módulo FOBs do jogador na missão, já iniciado.</Portuguese>
+    <Russian>ALiVE: нужен запущенный модуль «FOB игроков» в миссии.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_FOB_DONE">
     <English>ALiVE: %1 is deployed for %2.</English>
+    <Chinesesimp>ALiVE：已为 %2 部署%1。</Chinesesimp>
+    <Chinese>ALiVE：%1 已為 %2 部署。</Chinese>
+    <Spanish>ALiVE: %1 desplegada para %2.</Spanish>
+    <French>ALiVE: %1 est déployée pour %2.</French>
+    <Portuguese>ALiVE: %1 montada para %2.</Portuguese>
+    <Russian>ALiVE: %1 развёрнут для: %2.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_NO_FOB">
     <English>ALiVE: No FOB within %1 m.</English>
+    <Chinesesimp>ALiVE：%1 米内没有 FOB。</Chinesesimp>
+    <Chinese>ALiVE：%1 公尺內沒有 FOB。</Chinese>
+    <Spanish>ALiVE: no hay FOB a menos de %1 m.</Spanish>
+    <French>ALiVE: aucune FOB à moins de %1 m.</French>
+    <Portuguese>ALiVE: Nenhuma FOB a menos de %1 m.</Portuguese>
+    <Russian>ALiVE: в пределах %1 м нет FOB.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_FOB_REMOVED">
     <English>ALiVE: %1 is taken down, with everything built at it.</English>
+    <Chinesesimp>ALiVE：%1已拆除，连同那里建造的所有东西。</Chinesesimp>
+    <Chinese>ALiVE：%1 及在其上建造的一切已拆除。</Chinese>
+    <Spanish>ALiVE: se ha retirado %1, con todo lo construido en ella.</Spanish>
+    <French>ALiVE: %1 est démontée, avec tout ce qui y a été construit.</French>
+    <Portuguese>ALiVE: %1 foi desmontada, com tudo o que foi construído nela.</Portuguese>
+    <Russian>ALiVE: %1 снесён со всем, что на нём построено.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_NEED_RALLY">
     <English>ALiVE: Needs the Rally Points module in the mission.</English>
+    <Chinesesimp>ALiVE：需要任务中有集结点模块。</Chinesesimp>
+    <Chinese>ALiVE：任務中需要集結點模組。</Chinese>
+    <Spanish>ALiVE: necesita el módulo Puntos de reunión en la misión.</Spanish>
+    <French>ALiVE: nécessite le module Points de ralliement dans la mission.</French>
+    <Portuguese>ALiVE: exige o módulo Pontos de reunião na missão.</Portuguese>
+    <Russian>ALiVE: нужен модуль «Точки сбора» в миссии.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_RALLY_DONE">
     <English>ALiVE: Rally point %1 is set up for %2.</English>
+    <Chinesesimp>ALiVE：已为%2设立集结点 %1。</Chinesesimp>
+    <Chinese>ALiVE：已為 %2 設立集結點 %1。</Chinese>
+    <Spanish>ALiVE: se ha montado el punto de reunión %1 para %2.</Spanish>
+    <French>ALiVE: le point de ralliement %1 est installé pour %2.</French>
+    <Portuguese>ALiVE: ponto de reunião %1 montado para %2.</Portuguese>
+    <Russian>ALiVE: точка сбора %1 установлена для %2.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_HUB_NAME">
     <English>Name</English>
+    <Chinesesimp>名称</Chinesesimp>
+    <Chinese>名稱</Chinese>
+    <Spanish>Nombre</Spanish>
+    <French>Nom</French>
+    <Portuguese>Nome</Portuguese>
+    <Russian>Название</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_HUB_NAME_TIP">
     <English>Shown on the map and in the Manage Hub window. Leave it empty for the grid.</English>
+    <Chinesesimp>显示在地图上和“管理枢纽”窗口中。留空则显示网格坐标。</Chinesesimp>
+    <Chinese>顯示在地圖上和管理樞紐視窗中。留空則使用座標。</Chinese>
+    <Spanish>Aparece en el mapa y en la ventana Gestionar centro. Déjalo vacío para usar la cuadrícula.</Spanish>
+    <French>Affiché sur la carte et dans la fenêtre Gérer le centre. Laissez vide pour afficher la grille.</French>
+    <Portuguese>Mostrado no mapa e na janela Gerenciar centro. Deixe vazio para usar a grade.</Portuguese>
+    <Russian>Показывается на карте и в окне «Управление узлом». Оставьте пустым для квадрата.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_HANDGROUP_CANT">
     <English>ALiVE: that group can't be handed over. Civilians, crowds and support crews stay as they are.</English>
+    <Chinesesimp>ALiVE：该小组无法移交。平民、人群和支援组员保持原样。</Chinesesimp>
+    <Chinese>ALiVE：該小組無法移交。平民、群眾和支援乘員保持原狀。</Chinese>
+    <Spanish>ALiVE: ese grupo no se puede entregar. Los civiles, las multitudes y las tripulaciones de apoyo se quedan como están.</Spanish>
+    <French>ALiVE: ce groupe ne peut pas être confié. Les civils, les foules et les équipages de soutien restent tels quels.</French>
+    <Portuguese>ALiVE: esse grupo não pode ser entregue. Civis, multidões e tripulações de apoio ficam como estão.</Portuguese>
+    <Russian>ALiVE: эту группу передать нельзя. Гражданские, толпы и расчёты поддержки остаются как есть.</Russian>
 </Key>
 <Key ID="STR_ALIVE_ZEUS_BOMBER_NOT_HIM">
     <English>ALiVE: he can't be made a bomber. Pick a man who isn't in a player's group or held by ALiVE.</English>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_NO_FACTIONS">
     <English>ALiVE: no faction with groups to spawn was found.</English>
+    <Chinesesimp>ALiVE：没有找到有可生成小组的派系。</Chinesesimp>
+    <Chinese>ALiVE：找不到有可生成小組的派系。</Chinese>
+    <Spanish>ALiVE: no se ha encontrado ninguna facción con grupos que hacer aparecer.</Spanish>
+    <French>ALiVE: aucune faction avec des groupes à faire apparaître n'a été trouvée.</French>
+    <Portuguese>ALiVE: não foi encontrada nenhuma facção com grupos para gerar.</Portuguese>
+    <Russian>ALiVE: не найдено фракции с группами для спавна.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_NO_RALLY">
     <English>ALiVE: No rally point within %1 m.</English>
+    <Chinesesimp>ALiVE：%1 米内没有集结点。</Chinesesimp>
+    <Chinese>ALiVE：%1 公尺內沒有集結點。</Chinese>
+    <Spanish>ALiVE: no hay ningún punto de reunión a menos de %1 m.</Spanish>
+    <French>ALiVE: aucun point de ralliement à moins de %1 m.</French>
+    <Portuguese>ALiVE: não há ponto de reunião a até %1 m.</Portuguese>
+    <Russian>ALiVE: в пределах %1 м нет точки сбора.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_RALLY_REMOVED">
     <English>ALiVE: Rally point %1 is gone.</English>
+    <Chinesesimp>ALiVE：集结点 %1 已移除。</Chinesesimp>
+    <Chinese>ALiVE：集結點 %1 已不存在。</Chinese>
+    <Spanish>ALiVE: el punto de reunión %1 ya no está.</Spanish>
+    <French>ALiVE: le point de ralliement %1 n'existe plus.</French>
+    <Portuguese>ALiVE: o ponto de reunião %1 não existe mais.</Portuguese>
+    <Russian>ALiVE: точка сбора %1 убрана.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_OBJECTIVE_RECON_LABEL">
     <English>Send a group to recon it</English>
+    <Chinesesimp>派一个小组去侦察</Chinesesimp>
+    <Chinese>派小組前往偵察</Chinese>
+    <Spanish>Enviar un grupo a reconocerlo</Spanish>
+    <French>Envoyer un groupe en reconnaissance</French>
+    <Portuguese>Enviar um grupo para reconhecer</Portuguese>
+    <Russian>Отправить группу на разведку</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_OBJECTIVE_SAD_LABEL">
     <English>Search and destroy (10 min)</English>
+    <Chinesesimp>搜索并摧毁（10 分钟）</Chinesesimp>
+    <Chinese>搜索並摧毀（10 分鐘）</Chinese>
+    <Spanish>Buscar y destruir (10 min)</Spanish>
+    <French>Rechercher et détruire (10 min)</French>
+    <Portuguese>Buscar e destruir (10 min)</Portuguese>
+    <Russian>Найти и уничтожить (10 мин)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_OBJECTIVE_AMBUSH_LABEL">
     <English>Ambush (10 min)</English>
+    <Chinesesimp>伏击（10 分钟）</Chinesesimp>
+    <Chinese>伏擊（10 分鐘）</Chinese>
+    <Spanish>Emboscada (10 min)</Spanish>
+    <French>Embuscade (10 min)</French>
+    <Portuguese>Emboscada (10 min)</Portuguese>
+    <Russian>Засада (10 мин)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_ORDER_DONE">
     <English>ALiVE: %1 AI Commander: %2.</English>
+    <Chinesesimp>ALiVE：%1 AI 指挥官：%2。</Chinesesimp>
+    <Chinese>ALiVE：%1 AI 指揮官：%2。</Chinese>
+    <Spanish>ALiVE: comandante IA %1: %2.</Spanish>
+    <French>ALiVE: commandant IA %1: %2.</French>
+    <Portuguese>ALiVE: Comandante IA %1: %2.</Portuguese>
+    <Russian>ALiVE: ИИ-командир %1: %2.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_ORDER_REFUSED">
     <English>ALiVE: the %1 AI Commander didn't take the order: %2.</English>
+    <Chinesesimp>ALiVE：%1的 AI 指挥官没有接受命令：%2。</Chinesesimp>
+    <Chinese>ALiVE：%1 AI 指揮官沒有接受命令：%2。</Chinese>
+    <Spanish>ALiVE: el comandante IA %1 no ha aceptado la orden: %2.</Spanish>
+    <French>ALiVE: le commandant IA %1 n'a pas accepté l'ordre: %2.</French>
+    <Portuguese>ALiVE: o Comandante IA %1 não aceitou a ordem: %2.</Portuguese>
+    <Russian>ALiVE: ИИ-командир %1 не принял приказ: %2.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_CANCELOBJECTIVE">
     <English>Cancel AI Commander Objective</English>
+    <Chinesesimp>取消 AI 指挥官目标</Chinesesimp>
+    <Chinese>取消 AI 指揮官目標</Chinese>
+    <Spanish>Cancelar objetivo del comandante IA</Spanish>
+    <French>Annuler l'objectif du commandant IA</French>
+    <Portuguese>Cancelar objetivo do comandante IA</Portuguese>
+    <Russian>Отменить цель ИИ-командира</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_CANCEL_NONE">
     <English>ALiVE: no objective set by Zeus within %1 m. Objectives set by players or the War Room are cancelled where they were set.</English>
+    <Chinesesimp>ALiVE：%1 米内没有 Zeus 设置的目标。玩家或 War Room 设置的目标需在设置处取消。</Chinesesimp>
+    <Chinese>ALiVE：%1 公尺內沒有 Zeus 設定的目標。玩家或 War Room 設定的目標請在設定處取消。</Chinese>
+    <Spanish>ALiVE: no hay ningún objetivo fijado por Zeus a menos de %1 m. Los objetivos fijados por jugadores o por la War Room se cancelan donde se fijaron.</Spanish>
+    <French>ALiVE: aucun objectif fixé par Zeus à moins de %1 m. Les objectifs fixés par les joueurs ou la War Room s'annulent là où ils ont été fixés.</French>
+    <Portuguese>ALiVE: não há objetivo definido pelo Zeus a até %1 m. Objetivos definidos por jogadores ou pelo War Room são cancelados onde foram definidos.</Portuguese>
+    <Russian>ALiVE: в пределах %1 м нет цели, заданной Zeus. Цели, заданные игроками или из War Room, отменяются там, где были заданы.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_CANCEL_DONE">
     <English>ALiVE: the %1 AI Commander's objective at grid %2 is cancelled.</English>
+    <Chinesesimp>ALiVE：%1的 AI 指挥官在网格 %2 处的目标已取消。</Chinesesimp>
+    <Chinese>ALiVE：%1 AI 指揮官在座標 %2 的目標已取消。</Chinese>
+    <Spanish>ALiVE: se ha cancelado el objetivo del comandante IA %1 en la cuadrícula %2.</Spanish>
+    <French>ALiVE: l'objectif du commandant IA %1 à la grille %2 est annulé.</French>
+    <Portuguese>ALiVE: o objetivo do Comandante IA %1 na grade %2 foi cancelado.</Portuguese>
+    <Russian>ALiVE: цель ИИ-командира %1 в квадрате %2 отменена.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_COMMANDERSEAT">
     <English>Commander Seat</English>
+    <Chinesesimp>指挥官席位</Chinesesimp>
+    <Chinese>指揮官席位</Chinese>
+    <Spanish>Puesto de comandante</Spanish>
+    <French>Poste de commandant</French>
+    <Portuguese>Posto de comandante</Portuguese>
+    <Russian>Кресло командира</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_SEAT_FREE_FOR">
     <English>Free the seat of</English>
+    <Chinesesimp>释放席位：</Chinesesimp>
+    <Chinese>釋出下列席位</Chinese>
+    <Spanish>Liberar el puesto de</Spanish>
+    <French>Libérer le poste de</French>
+    <Portuguese>Liberar o posto de</Portuguese>
+    <Russian>Освободить кресло</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_NEED_SEAT">
     <English>ALiVE: needs Commander Seat set to One per side on the C2ISTAR module.</English>
+    <Chinesesimp>ALiVE：需要把 C2ISTAR 模块上的“指挥官席位”设为每方一个。</Chinesesimp>
+    <Chinese>ALiVE：需要在 C2ISTAR 模組上把指揮官席位設為每個陣營一個。</Chinese>
+    <Spanish>ALiVE: necesita Puesto de comandante en Uno por bando en el módulo C2ISTAR.</Spanish>
+    <French>ALiVE: nécessite Poste de commandant réglé sur Un par camp sur le module C2ISTAR.</French>
+    <Portuguese>ALiVE: exige Posto de comandante definido como Um por lado no módulo C2ISTAR.</Portuguese>
+    <Russian>ALiVE: на модуле C2ISTAR «Кресло командира» должно быть «По одному на сторону».</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_SEAT_GIVEN">
     <English>ALiVE: %1 now holds command of %2.</English>
+    <Chinesesimp>ALiVE：%1现在掌握%2的指挥权。</Chinesesimp>
+    <Chinese>ALiVE：%1 現在掌握 %2 的指揮權。</Chinese>
+    <Spanish>ALiVE: %1 tiene ahora el mando de %2.</Spanish>
+    <French>ALiVE: %1 détient maintenant le commandement de %2.</French>
+    <Portuguese>ALiVE: %1 agora detém o comando de %2.</Portuguese>
+    <Russian>ALiVE: %1 теперь командует %2.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_SEAT_EMPTY">
     <English>ALiVE: nobody holds command of %1.</English>
+    <Chinesesimp>ALiVE：%1 无人掌握指挥权。</Chinesesimp>
+    <Chinese>ALiVE：%1 目前無人指揮。</Chinese>
+    <Spanish>ALiVE: nadie tiene el mando de %1.</Spanish>
+    <French>ALiVE: personne ne commande %1.</French>
+    <Portuguese>ALiVE: ninguém tem o comando de %1.</Portuguese>
+    <Russian>ALiVE: стороной %1 никто не командует.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_SEAT_FREED">
     <English>ALiVE: %1's command seat is free again (%2 has been relieved).</English>
+    <Chinesesimp>ALiVE：%1的指挥席位已重新空出（%2 已被解职）。</Chinesesimp>
+    <Chinese>ALiVE：%1 的指揮席位再次空出（%2 已解除職務）。</Chinese>
+    <Spanish>ALiVE: el puesto de mando de %1 vuelve a estar libre (%2 ha sido relevado).</Spanish>
+    <French>ALiVE: le poste de commandant de %1 est à nouveau libre (%2 a été relevé de ses fonctions).</French>
+    <Portuguese>ALiVE: o posto de comando de %1 está livre de novo (%2 foi dispensado).</Portuguese>
+    <Russian>ALiVE: кресло командира %1 снова свободно (%2 освобождён от должности).</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_COMMANDERCONTROL">
     <English>AI Commander Control</English>
+    <Chinesesimp>AI 指挥官控制</Chinesesimp>
+    <Chinese>AI 指揮官控制</Chinese>
+    <Spanish>Control del comandante IA</Spanish>
+    <French>Contrôle du commandant IA</French>
+    <Portuguese>Controle do comandante IA</Portuguese>
+    <Russian>Управление ИИ-командиром</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_CONTROL_WHAT">
     <English>Order</English>
+    <Chinesesimp>命令</Chinesesimp>
+    <Chinese>命令</Chinese>
+    <Spanish>Orden</Spanish>
+    <French>Ordre</French>
+    <Portuguese>Ordem</Portuguese>
+    <Russian>Приказ</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_CONTROL_PAUSE">
     <English>Pause</English>
+    <Chinesesimp>暂停</Chinesesimp>
+    <Chinese>暫停</Chinese>
+    <Spanish>Pausar</Spanish>
+    <French>Pause</French>
+    <Portuguese>Pausar</Portuguese>
+    <Russian>Пауза</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_CONTROL_RESUME">
     <English>Resume</English>
+    <Chinesesimp>继续</Chinesesimp>
+    <Chinese>繼續</Chinese>
+    <Spanish>Reanudar</Spanish>
+    <French>Reprendre</French>
+    <Portuguese>Retomar</Portuguese>
+    <Russian>Продолжить</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_CONTROL_GO">
     <English>Go (start a war held until Go)</English>
+    <Chinesesimp>开始（让等待开始命令的战争开打）</Chinesesimp>
+    <Chinese>開始（啟動等待中的戰爭）</Chinese>
+    <Spanish>Dar la salida (inicia una guerra en espera)</Spanish>
+    <French>Go (lance une guerre retenue jusqu'au Go)</French>
+    <Portuguese>Dar o sinal (começa uma guerra que aguarda o sinal)</Portuguese>
+    <Russian>Вперёд (начать войну, ожидающую «Вперёд»)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_CONTROL_INVASION">
     <English>Stance: Offensive (Invasion)</English>
+    <Chinesesimp>姿态：进攻（入侵）</Chinesesimp>
+    <Chinese>態勢：攻勢（入侵）</Chinese>
+    <Spanish>Postura: ofensiva (invasión)</Spanish>
+    <French>Posture: offensive (invasion)</French>
+    <Portuguese>Postura: Ofensiva (Invasão)</Portuguese>
+    <Russian>Стратегия: наступление (вторжение)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_CONTROL_OCCUPATION">
     <English>Stance: Defensive (Occupation)</English>
+    <Chinesesimp>姿态：防御（占领）</Chinesesimp>
+    <Chinese>態勢：守勢（佔領）</Chinese>
+    <Spanish>Postura: defensiva (ocupación)</Spanish>
+    <French>Posture: défensive (occupation)</French>
+    <Portuguese>Postura: Defensiva (Ocupação)</Portuguese>
+    <Russian>Стратегия: оборона (оккупация)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_CONTROL_ASYMMETRIC">
     <English>Stance: Insurgency (Asymmetric)</English>
+    <Chinesesimp>姿态：叛乱（非对称）</Chinesesimp>
+    <Chinese>態勢：叛亂（不對稱）</Chinese>
+    <Spanish>Postura: insurgencia (asimétrica)</Spanish>
+    <French>Posture: insurrection (asymétrique)</French>
+    <Portuguese>Postura: Insurgência (Assimétrica)</Portuguese>
+    <Russian>Стратегия: повстанчество (асимметрия)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_CONTROL_DUGIN">
     <English>Stance: Static Defence (Dug In)</English>
+    <Chinesesimp>姿态：静态防御（固守）</Chinesesimp>
+    <Chinese>態勢：靜態防禦（固守工事）</Chinese>
+    <Spanish>Postura: defensa estática (atrincherada)</Spanish>
+    <French>Posture: défense statique (retranchée)</French>
+    <Portuguese>Postura: Defesa estática (entrincheirada)</Portuguese>
+    <Russian>Стратегия: статичная оборона (окопались)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_CONTROL_ASSAULT">
     <English>Stance: Focused Assault</English>
+    <Chinesesimp>姿态：重点突击</Chinesesimp>
+    <Chinese>態勢：集中突擊</Chinese>
+    <Spanish>Postura: asalto concentrado</Spanish>
+    <French>Posture: assaut concentré</French>
+    <Portuguese>Postura: Assalto concentrado</Portuguese>
+    <Russian>Стратегия: сосредоточенный штурм</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_CONTROL_FRONTLINE">
     <English>Stance: Frontline</English>
+    <Chinesesimp>姿态：前线</Chinesesimp>
+    <Chinese>態勢：前線</Chinese>
+    <Spanish>Postura: línea del frente</Spanish>
+    <French>Posture: ligne de front</French>
+    <Portuguese>Postura: Linha de frente</Portuguese>
+    <Russian>Стратегия: линия фронта</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_CONTROL_DONE">
     <English>ALiVE: %1 AI Commander: %2</English>
+    <Chinesesimp>ALiVE：%1 AI 指挥官：%2</Chinesesimp>
+    <Chinese>ALiVE：%1 AI 指揮官：%2</Chinese>
+    <Spanish>ALiVE: comandante IA %1: %2</Spanish>
+    <French>ALiVE: commandant IA %1: %2</French>
+    <Portuguese>ALiVE: Comandante IA %1: %2</Portuguese>
+    <Russian>ALiVE: ИИ-командир %1: %2</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_CONTROL_REFUSED">
     <English>ALiVE: the %1 AI Commander didn't take %2 (%3).</English>
+    <Chinesesimp>ALiVE：%1的 AI 指挥官没有接受%2（%3）。</Chinesesimp>
+    <Chinese>ALiVE：%1 AI 指揮官沒有接受 %2（%3）。</Chinese>
+    <Spanish>ALiVE: el comandante IA %1 no ha aceptado %2 (%3).</Spanish>
+    <French>ALiVE: le commandant IA %1 n'a pas accepté %2 (%3).</French>
+    <Portuguese>ALiVE: o Comandante IA %1 não aceitou %2 (%3).</Portuguese>
+    <Russian>ALiVE: ИИ-командир %1 не принял %2 (%3).</Russian>
 </Key>
 </Package>
 </Project>

@@ -5,8 +5,8 @@
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FACTIONCOMPILER">
     <English>ALiVE Custom Faction Compiler</English>
-    <Chinesesimp>ALiVE 自定义阵营编译器</Chinesesimp>
-    <Chinese>ALiVE 自訂陣營編譯器</Chinese>
+    <Chinesesimp>ALiVE 自定义派系编译器</Chinesesimp>
+    <Chinese>ALiVE 自訂派系編譯器</Chinese>
     <Spanish>Compilador de facciones personalizadas de ALiVE</Spanish>
     <French>Compilateur de factions personnalisées ALiVE</French>
     <Portuguese>Compilador de facções personalizadas do ALiVE</Portuguese>
@@ -15,8 +15,8 @@
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FACTIONCOMPILER_CATEGORY">
     <English>ALiVE Custom Faction Group Category</English>
-    <Chinesesimp>ALiVE 自定义阵营小组类别</Chinesesimp>
-    <Chinese>ALiVE 自訂陣營小組類別</Chinese>
+    <Chinesesimp>ALiVE 自定义派系小组类别</Chinesesimp>
+    <Chinese>ALiVE 自訂派系小組類別</Chinese>
     <Spanish>Categoría de grupos de facción personalizada de ALiVE</Spanish>
     <French>Catégorie de groupes de faction personnalisée ALiVE</French>
     <Portuguese>Categoria de grupos de facção personalizada do ALiVE</Portuguese>

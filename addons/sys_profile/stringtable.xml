@@ -10,12 +10,17 @@
     <Chinese>ALiVE 虛擬 AI 系統</Chinese>
     <French>Système d'IA virtuelle ALiVE</French>
     <Portuguese>Sistema de IA virtual do ALiVE</Portuguese>
-    <Russian>Виртуальная система ИИ ALiVE</Russian>
+    <Russian>Система виртуального ИИ ALiVE</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_COMMENT">
     <English>Virtual AI System (Profiles)</English>
     <Chinesesimp>虚拟人工智能系统（配置文件）</Chinesesimp>
     <Spanish>Sistema de IA virtual (perfiles)</Spanish>
+    <Chinese>虛擬 AI 系統（Profile）</Chinese>
+    <French>Système d'IA virtuelle (profils)</French>
+    <Portuguese>Sistema de IA Virtual (Perfis)</Portuguese>
+    <Russian>Система виртуального ИИ (профили)</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_DEBUG">
@@ -34,13 +39,18 @@
     <Chinesesimp>启用模块的「全局」调试标记流：每个已注册的配置文件都会获得一个地图标记，所有任务中的玩家都能看到，带有阵营颜色和北约风格的类型图示。对于开发/单人测试很有用。如需仅管理员/仅Zeus的等效功能（普通玩家看不到的标记），请使用下方独立的「调试虚拟化配置文件」属性。两个系统同时启用时会重叠 - 如果只想要管理员视图，请关闭此项。</Chinesesimp>
     <Spanish>Activa el flujo de marcadores de depuración GLOBAL del módulo: cada perfil registrado obtiene un marcador en el mapa visible para TODOS los jugadores de la misión, con color de bando e icono de tipo estilo OTAN. Útil para desarrollo / pruebas en un jugador. Para un equivalente solo-admin / solo-Zeus (marcadores invisibles para jugadores normales), usa el atributo "Depurar perfiles virtualizados" separado de abajo. Los dos sistemas se superponen cuando ambos están activos - desactiva este si solo quieres la vista de admin.</Spanish>
     <French>Active le flux de marqueurs de débogage GLOBAL du module: chaque profil enregistré reçoit un marqueur sur la carte visible par TOUS les joueurs de la mission, avec couleur de camp et icône de type style OTAN. Utile pour le développement / tests en solo. Pour un équivalent admin-uniquement / Zeus-uniquement (marqueurs invisibles aux joueurs normaux), utilisez l'attribut séparé "Déboguer profils virtualisés" ci-dessous. Les deux systèmes se chevauchent quand les deux sont activés - désactivez celui-ci si vous voulez seulement la vue admin.</French>
-    <Portuguese>Ativa o fluxo de marcadores de depuração GLOBAL do módulo: cada perfil registado recebe um marcador no mapa visível para TODOS os jogadores na missão, com cor do lado e ícone de tipo estilo OTAN. Útil para desenvolvimento / testes em jogador único. Para um equivalente apenas-admin / apenas-Zeus (marcadores invisíveis para jogadores normais), use o atributo "Depurar perfis virtualizados" separado abaixo. Os dois sistemas sobrepõem-se quando ambos estão ativos - desative este se quiser apenas a vista de admin.</Portuguese>
+    <Portuguese>Ativa o fluxo de marcadores de depuração GLOBAL do módulo: cada perfil registrado recebe um marcador no mapa visível para TODOS os jogadores na missão, com cor do lado e ícone de tipo estilo OTAN. Útil para desenvolvimento / testes em jogador único. Para um equivalente apenas-admin / apenas-Zeus (marcadores invisíveis para jogadores normais), use o atributo "Depurar perfis virtualizados" separado abaixo. Os dois sistemas sobrepõem-se quando ambos estão ativos - desative este se quiser apenas a vista de admin.</Portuguese>
     <Russian>Включает поток GLOBAL отладочных маркеров модуля: каждый зарегистрированный профиль получает маркер на карте, видимый ВСЕМ игрокам в миссии, с цветом стороны и значком типа в стиле НАТО. Полезно для разработки / одиночного тестирования. Для эквивалента только-админ / только-Zeus (маркеры невидимые для обычных игроков), используйте отдельный атрибут "Отладка виртуализированных профилей" ниже. Две системы перекрываются, когда обе включены - отключите этот, если хотите только админ-вид.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_PERSISTENT">
     <English>Persistent:</English>
     <Chinesesimp>持久性:</Chinesesimp>
     <Spanish>Persistente:</Spanish>
+    <Chinese>持久化：</Chinese>
+    <French>Persistant:</French>
+    <Portuguese>Persistente:</Portuguese>
+    <Russian>Сохраняемый:</Russian>
 </Key>
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_PERSISTENT_COMMENT">
     <English>Enables external Database persistence for Virtual AI</English>
@@ -57,38 +67,75 @@
     <Chinesesimp>根据单位存在启用扇区着色</Chinesesimp>
     <Spanish>Activa el coloreado de sectores según la presencia de unidades</Spanish>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_SYNC">
     <English>Synchronisation Options:</English>
     <Chinesesimp>同步选项：</Chinesesimp>
     <Spanish>Opciones de sincronización:</Spanish>
+    <Chinese>同步選項：</Chinese>
+    <French>Options de synchronisation:</French>
+    <Portuguese>Opções de sincronização:</Portuguese>
+    <Russian>Параметры синхронизации:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_SYNC_COMMENT">
     <English>Decides which editor-placed units the Virtual AI System takes over.\n\nOnly virtualize synced units (default): the groups of the units synced here, with the vehicles they sit in, so syncing one soldier takes their whole squad.\nVirtualize all editor placed units except synced units: every other group and vehicle.\n\nA group holding a playable unit is always left alone at the start, so players keep their own squads. One case slips through when Enable AI is off in the mission's Multiplayer attributes: a slot has no unit until its player joins, so a squad whose player joins after the start is taken over as an ordinary AI group (saved as one when this module is persistent) and kept apart from them. To avoid that, leave the players' squads unsynced with the first option, and sync them with the second.</English>
+    <Chinesesimp>决定虚拟人工智能系统接管哪些编辑器放置的单位。\n\n仅虚拟化同步单位（默认）：同步到这里的单位所在的小组及其乘坐的载具，因此同步一名士兵会带走其整个班。\n虚拟化除同步单位外的所有编辑器放置单位：其他所有小组和载具。\n\n开局时，含可操控单位的小组始终保持原样，因此玩家保留自己的班。当任务多人属性中的 Enable AI 关闭时有一种情况会漏掉：槽位在其玩家加入之前没有单位，因此开局后才加入的玩家所在的班会被当作普通 AI 小组接管（本模块为持久性时也作为普通小组保存），并与玩家分开。要避免这种情况，使用第一个选项时不要同步玩家的班，使用第二个选项时要同步它们。</Chinesesimp>
+    <Chinese>決定虛擬 AI 系統接管哪些編輯器中放置的單位。\n\n僅虛擬化已同步的單位（預設）：同步到這裡的單位所屬小組，連同他們乘坐的載具，因此同步一名士兵就接管整個班。\n虛擬化除已同步單位外的所有編輯器放置單位：其他所有小組和載具。\n\n開始時含有可玩單位的小組一律不動，讓玩家保有自己的班。有一種情況例外：任務多人屬性中的 Enable AI 關閉時，欄位在玩家加入前沒有單位，因此在開始後才有玩家加入的班會被當成一般 AI 小組接管（本模組持久化時也照此儲存），並與該玩家分開。要避免這種情況：使用第一個選項時不要同步玩家的班，使用第二個選項時則同步它們。</Chinese>
+    <Spanish>Decide de qué unidades colocadas en el editor se hace cargo el Sistema de IA virtual.\n\nVirtualizar solo las unidades sincronizadas (por defecto): los grupos de las unidades sincronizadas aquí, con los vehículos en los que vayan, así que sincronizar un soldado se lleva a toda su escuadra.\nVirtualizar todas las unidades colocadas en el editor salvo las sincronizadas: todos los demás grupos y vehículos.\n\nUn grupo con una unidad jugable nunca se toca al empezar, así que los jugadores conservan sus escuadras. Se escapa un caso cuando Activar IA está desactivado en los atributos Multijugador de la misión: un puesto no tiene unidad hasta que se une su jugador, así que una escuadra cuyo jugador se una después del inicio se toma como un grupo de IA normal (se guarda como tal si este módulo es persistente) y queda separada de él. Para evitarlo, deja sin sincronizar las escuadras de los jugadores con la primera opción y sincronízalas con la segunda.</Spanish>
+    <French>Détermine quelles unités placées dans l'éditeur le Système d'IA virtuelle prend en charge.\n\nVirtualiser seulement les unités synchro (par défaut): les groupes des unités synchronisées ici, avec les véhicules qu'elles occupent; synchroniser un soldat prend donc toute son escouade.\nVirtualiser toutes les unités placées dans l'éditeur sauf les unités synchronisées: tous les autres groupes et véhicules.\n\nUn groupe contenant une unité jouable est toujours laissé tel quel au départ, les joueurs gardent donc leurs escouades. Un cas échappe à la règle quand Enable AI est désactivé dans les attributs Multiplayer de la mission: un emplacement n'a pas d'unité tant que son joueur n'a pas rejoint, une escouade dont le joueur rejoint après le début est donc prise comme un groupe d'IA ordinaire (sauvegardée comme tel quand ce module est persistant) et tenue à l'écart de ce joueur. Pour l'éviter, laissez les escouades des joueurs non synchronisées avec la première option, et synchronisez-les avec la seconde.</French>
+    <Portuguese>Decide quais unidades colocadas no editor o Sistema de IA Virtual assume.\n\nVirtualizar só unidades sincronizadas (padrão): os grupos das unidades sincronizadas aqui, com os veículos em que estão, então sincronizar um soldado leva o esquadrão inteiro dele.\nVirtualizar todas as unidades do editor exceto as sincronizadas: todos os outros grupos e veículos.\n\nUm grupo com uma unidade jogável é sempre deixado em paz no início, então os jogadores mantêm os próprios esquadrões. Um caso escapa quando Enable AI está desativado nos atributos Multiplayer da missão: uma vaga não tem unidade até o jogador entrar, então um esquadrão cujo jogador entra depois do início é assumido como um grupo de IA comum (salvo como tal quando este módulo é persistente) e mantido separado deles. Para evitar isso, deixe os esquadrões dos jogadores sem sincronizar com a primeira opção, e sincronize-os com a segunda.</Portuguese>
+    <Russian>Решает, какие расставленные в редакторе юниты берёт под управление система виртуального ИИ.\n\n«Виртуализировать только синхронизированных» (по умолчанию): группы синхронизированных здесь юнитов вместе с техникой, в которой они сидят, так что синхронизация одного солдата берёт всё его отделение.\n«Виртуализировать все расставленные в редакторе юниты, кроме синхронизированных»: все остальные группы и технику.\n\nГруппа с играбельным юнитом на старте всегда не трогается, так что у игроков остаются свои отделения. Один случай ускользает, когда в атрибутах мультиплеера миссии отключён Enable AI: у слота нет юнита, пока не войдёт игрок, поэтому отделение игрока, вошедшего после старта, берётся как обычная группа ИИ (и сохраняется как таковая, когда модуль сохраняемый) и держится отдельно от них. Чтобы этого избежать, не синхронизируйте отделения игроков в первом варианте и синхронизируйте во втором.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_SYNC_ADD">
     <English>Only virtualize synced units</English>
     <Chinesesimp>仅虚拟化同步单位</Chinesesimp>
     <Spanish>Virtualizar solo las unidades sincronizadas</Spanish>
+    <Chinese>僅虛擬化已同步的單位</Chinese>
+    <French>Virtualiser seulement les unités synchro</French>
+    <Portuguese>Virtualizar só unidades sincronizadas</Portuguese>
+    <Russian>Виртуализировать только синхронизированных</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_SYNC_IGNORE">
     <English>Virtualize all editor placed units except synced units</English>
     <Chinesesimp>虚拟化除同步单位外的所有编辑器放置单位</Chinesesimp>
     <Spanish>Virtualizar todas las unidades colocadas en el editor salvo las sincronizadas</Spanish>
+    <Chinese>虛擬化除已同步單位外的所有編輯器放置單位</Chinese>
+    <French>Virtualiser toutes les unités placées dans l'éditeur sauf les unités synchronisées</French>
+    <Portuguese>Virtualizar todas as unidades do editor exceto as sincronizadas</Portuguese>
+    <Russian>Виртуализировать все расставленные в редакторе юниты, кроме синхронизированных</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_SPAWN_RADIUS">
     <English>Spawn Radius (m):</English>
-    <Chinesesimp>生成半径:</Chinesesimp>
+    <Chinesesimp>生成半径 (米):</Chinesesimp>
     <Spanish>Radio de aparición (m):</Spanish>
+    <Chinese>生成半徑（公尺）：</Chinese>
+    <French>Rayon d'apparition (m):</French>
+    <Portuguese>Raio de spawn (m):</Portuguese>
+    <Russian>Радиус спавна (м):</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_SPAWN_RADIUS_COMMENT">
     <English>Sets the distance from players to spawn AI units</English>
     <Chinesesimp>设置玩家与AI单位生成的距离</Chinesesimp>
     <Spanish>Define a qué distancia de los jugadores aparecen las unidades de IA</Spanish>
+    <Chinese>設定距離玩家多遠時生成 AI 單位</Chinese>
+    <French>Règle la distance aux joueurs à laquelle les unités IA apparaissent</French>
+    <Portuguese>Define a distância dos jogadores para gerar unidades de IA</Portuguese>
+    <Russian>Задаёт расстояние от игроков, на котором спавнятся юниты ИИ</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_ACTIVE_LIMITER">
     <English>Active Limiter:</English>
     <Chinesesimp>活动限制:</Chinesesimp>
     <Spanish>Limitador de activos:</Spanish>
+    <Chinese>活動上限：</Chinese>
+    <French>Limite active:</French>
+    <Portuguese>Limitador de ativos:</Portuguese>
+    <Russian>Активный лимит:</Russian>
 </Key>
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_ACTIVE_LIMITER_COMMENT">
     <English>The most AI groups that can be spawned at the same time. When it is full, groups further from players wait until a place is free. Raise it on a strong server, lower it if the server's FPS drops.</English>
@@ -99,10 +146,15 @@
     <Russian>Сколько групп ИИ может быть создано одновременно. Когда предел достигнут, группы дальше от игроков ждут, пока не освободится место. Увеличьте на мощном сервере, уменьшите, если FPS сервера падает.</Russian>
     <Spanish>Número máximo de grupos de IA que pueden estar presentes a la vez. Cuando se llena, los grupos más alejados de los jugadores esperan a que haya sitio. Súbelo en un servidor potente, bájalo si caen los FPS del servidor.</Spanish>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_ZEUSSPAWN">
     <English>Zeus Spawn Virtual Groups:</English>
     <Chinesesimp>宙斯生成虚拟组：</Chinesesimp>
     <Spanish>Zeus genera grupos virtuales:</Spanish>
+    <Chinese>Zeus 生成虛擬小組：</Chinese>
+    <French>Zeus fait apparaître les virtuels:</French>
+    <Portuguese>Grupos virtuais surgem pelo Zeus:</Portuguese>
+    <Russian>Zeus спавнит виртуальные группы:</Russian>
 </Key>
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_ZEUSSPAWN_COMMENT">
     <English>If enabled, active zeus entities will spawn virtual groups when in range</English>
@@ -115,19 +167,19 @@
     <Chinese>AI 乘員扶正翻覆載具：</Chinese>
     <Chinesesimp>AI 乘员扶正翻覆载具：</Chinesesimp>
     <Spanish>La IA endereza vehículos volcados:</Spanish>
-    <French>L'IA redresse les véhicules retournés :</French>
+    <French>L'IA redresse les véhicules retournés:</French>
     <Portuguese>IA endireita veículos capotados:</Portuguese>
     <Russian>ИИ ставит перевёрнутую технику на колёса:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_RIGHTOVERTURNED_COMMENT">
     <English>The crew of an overturned vehicle climb out and normally carry on on foot. With this on they get their vehicle back and drive on. When no player can see: it is stood up where no player could see it happen. Also in sight, by hand: where a player could see it, the crew come back, spend 40 seconds at the vehicle (90 for armoured vehicles), roll it onto its wheels and get back in. Not while the crew are fighting. Default: also in sight, by hand.</English>
-    <Chinese>翻覆載具的乘員會爬出，通常改為步行前進。開啟後，他們會取回載具並繼續行駛。「玩家看不到時」：在沒有玩家能看見的情況下將載具扶正。「看得到時也會，由乘員動手」：若玩家可能看見，乘員會返回載具旁，花 40 秒（裝甲載具為 90 秒）將其翻正，然後重新上車。乘員交戰時不會進行。預設為否。</Chinese>
-    <Chinesesimp>翻覆载具的乘员会爬出，通常改为步行前进。开启后，他们会取回载具并继续行驶。“玩家看不到时”：在没有玩家能看见的情况下将载具扶正。“看得到时也会，由乘员动手”：若玩家可能看见，乘员会返回载具旁，花 40 秒（装甲载具为 90 秒）将其翻正，然后重新上车。乘员交战时不会进行。默认为否。</Chinesesimp>
-    <Spanish>La tripulación de un vehículo volcado sale y normalmente sigue a pie. Con esta opción recupera su vehículo y sigue conduciendo. Cuando ningún jugador lo ve: se endereza donde ningún jugador pueda verlo. También a la vista, a mano: donde un jugador podría verlo, la tripulación vuelve, pasa 40 segundos junto al vehículo (90 si es blindado), lo pone sobre sus ruedas y vuelve a subir. No mientras combate. Por defecto, No.</Spanish>
-    <French>L'équipage d'un véhicule retourné en sort et continue normalement à pied. Avec cette option, il récupère son véhicule et repart. Quand aucun joueur ne le voit : le véhicule est redressé là où aucun joueur ne peut le voir. Aussi en vue, à la main : là où un joueur pourrait le voir, l'équipage revient, passe 40 secondes près du véhicule (90 pour un blindé), le remet sur ses roues et remonte à bord. Pas pendant un combat. Par défaut : Non.</French>
-    <Portuguese>A tripulação de um veículo capotado sai e normalmente segue a pé. Com esta opção, recupera o veículo e continua a conduzir. Quando nenhum jogador vê: é endireitado onde nenhum jogador possa ver. Também à vista, à mão: onde um jogador poderia ver, a tripulação volta, passa 40 segundos junto ao veículo (90 se for blindado), coloca-o sobre as rodas e volta a entrar. Não durante um combate. Padrão: Não.</Portuguese>
-    <Russian>Экипаж перевёрнутой машины выбирается наружу и обычно продолжает путь пешком. С этой настройкой он возвращает свою машину и едет дальше. Когда не видят игроки: машину ставят на колёса там, где этого не увидит ни один игрок. И на виду, вручную: если игрок может это увидеть, экипаж возвращается, проводит у машины 40 секунд (90 у бронетехники), переворачивает её на колёса и садится обратно. Не во время боя. По умолчанию: нет.</Russian>
+    <Chinese>翻覆載具的乘員通常會爬出來徒步前進。啟用後他們會把載具扶正繼續開。玩家看不到時：在沒有玩家看得到的地方扶正。看得到時也會，由乘員動手：玩家看得到的地方，乘員會回來，在載具旁花 40 秒（裝甲車輛 90 秒），把它翻回車輪著地後上車。乘員交戰時不會這麼做。預設：看得到時也會，由乘員動手。</Chinese>
+    <Chinesesimp>翻车载具的乘员会爬出来，通常步行继续。开启此项后，他们会取回载具继续行驶。玩家看不到时：在没有玩家能看到的情况下把车扶正。看得到时也会，由乘员动手：在玩家可能看到的地方，乘员返回，在载具旁花 40 秒（装甲载具 90 秒），把它翻正后重新上车。乘员交战时不进行。默认：看得到时也会，由乘员动手。</Chinesesimp>
+    <Spanish>La tripulación de un vehículo volcado baja y normalmente sigue a pie. Con esto activado, recupera su vehículo y continúa. Cuando ningún jugador lo ve: se endereza donde ningún jugador pueda verlo. También a la vista, a mano: donde un jugador pueda verlo, la tripulación vuelve, pasa 40 segundos junto al vehículo (90 en blindados), lo pone sobre las ruedas y sube de nuevo. No mientras la tripulación esté combatiendo. Por defecto: también a la vista, a mano.</Spanish>
+    <French>L'équipage d'un véhicule renversé en sort et continue normalement à pied. Avec cette option, il récupère son véhicule et reprend la route. Quand aucun joueur ne le voit: le véhicule est redressé là où aucun joueur ne pourrait le voir. Aussi en vue, à la main: là où un joueur pourrait le voir, l'équipage revient, passe 40 secondes au véhicule (90 pour les blindés), le remet sur ses roues et remonte. Pas tant que l'équipage combat. Par défaut: aussi en vue, à la main.</French>
+    <Portuguese>A tripulação de um veículo capotado sai e normalmente segue a pé. Com esta opção, recupera o veículo e continua dirigindo. Quando nenhum jogador vê: é endireitado onde nenhum jogador possa ver. Também à vista, à mão: onde um jogador poderia ver, a tripulação volta, passa 40 segundos junto ao veículo (90 se for blindado), coloca-o sobre as rodas e volta a entrar. Não durante um combate. Padrão: Não.</Portuguese>
+    <Russian>Экипаж перевёрнутой машины выбирается и обычно идёт дальше пешком. С этим они возвращают машину и едут дальше. Когда не видят игроки: машину ставят на колёса там, где никто из игроков этого не увидит. И на виду, вручную: если игрок может это видеть, экипаж возвращается, проводит у машины 40 секунд (90 у бронетехники), ставит её на колёса и садится обратно. Не во время боя. По умолчанию: и на виду, вручную.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_RIGHTOVERTURNED_OFF">
@@ -184,321 +236,708 @@
     <Chinesesimp>接近</Chinesesimp>
     <Spanish>Proximidad</Spanish>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_PROXIMITY_SPAWNING_COMMENT">
     <English>Proximity Spawn activates profiles in a radius around the player. The spawn radius can be adjusted based on the type of vehicle a player is in. This cannot be disabled.</English>
     <Chinesesimp>接近生成会在玩家周围半径内激活配置文件。生成半径可根据玩家所乘载具类型调整。此功能无法禁用。</Chinesesimp>
     <Spanish>La aparición por proximidad activa los perfiles en un radio alrededor del jugador. El radio se puede ajustar según el tipo de vehículo en el que vaya el jugador. No se puede desactivar.</Spanish>
+    <Chinese>接近生成會啟用玩家周圍半徑內的 Profile。生成半徑可依玩家所乘載具類型調整。此功能無法停用。</Chinese>
+    <French>L'apparition par proximité active les profils dans un rayon autour du joueur. Le rayon d'apparition peut être ajusté selon le type de véhicule du joueur. Cela ne peut pas être désactivé.</French>
+    <Portuguese>O Spawn por proximidade ativa perfis num raio em volta do jogador. O raio de spawn pode ser ajustado conforme o tipo de veículo em que o jogador está. Isto não pode ser desativado.</Portuguese>
+    <Russian>Спавн по близости активирует профили в радиусе вокруг игрока. Радиус спавна можно настроить в зависимости от типа техники, в которой игрок. Отключить это нельзя.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_PROXIMITY_SETTINGS">
     <English>Proximity Spawn</English>
     <Chinesesimp>接近生成</Chinesesimp>
     <Spanish>Aparición por proximidad</Spanish>
+    <Chinese>接近生成</Chinese>
+    <French>Apparition par proximité</French>
+    <Portuguese>Spawn por proximidade</Portuguese>
+    <Russian>Спавн по близости</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_AIR_COMBAT_SETTINGS">
     <English>Air Combat Spawn</English>
     <Chinesesimp>空战生成</Chinesesimp>
     <Spanish>Aparición por combate aéreo</Spanish>
+    <Chinese>空戰生成</Chinese>
+    <French>Apparition pour combat aérien</French>
+    <Portuguese>Spawn em combate aéreo</Portuguese>
+    <Russian>Спавн для воздушного боя</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_AIR_COMBAT_PLANE_RADIUS">
     <English>Plane Vehicle Radius (m):</English>
     <Chinesesimp>飞机载具半径 (米):</Chinesesimp>
     <Spanish>Radio de vehículos para aviones (m):</Spanish>
+    <Chinese>固定翼載具半徑（公尺）：</Chinese>
+    <French>Rayon véhicules avions (m):</French>
+    <Portuguese>Raio de veículos p/ avião (m):</Portuguese>
+    <Russian>Радиус техники вокруг самолёта (м):</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_AIR_COMBAT_PLANE_RADIUS_COMMENT">
     <English>Distance around a player-controlled plane that ground vehicles spawn. Set to 0 to disable.</English>
     <Chinesesimp>玩家控制的飞机周围生成地面载具的距离。设为0可禁用。</Chinesesimp>
     <Spanish>Distancia alrededor de un avión controlado por un jugador a la que aparecen los vehículos terrestres. Ponlo a 0 para desactivarlo.</Spanish>
+    <Chinese>玩家操控的飛機周圍多遠內生成地面載具。設為 0 停用。</Chinese>
+    <French>Distance autour d'un avion piloté par un joueur à laquelle les véhicules terrestres apparaissent. Mettez 0 pour désactiver.</French>
+    <Portuguese>Distância em volta de um avião controlado por jogador em que veículos terrestres surgem. Defina 0 para desativar.</Portuguese>
+    <Russian>Расстояние вокруг самолёта под управлением игрока, на котором спавнится наземная техника. 0 - отключить.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_AIR_DEFENCE_SPAWNING">
     <English>Air Defence Spawning</English>
+    <Chinesesimp>防空单位生成</Chinesesimp>
+    <Chinese>防空生成</Chinese>
+    <Spanish>Aparición de defensa aérea</Spanish>
+    <French>Apparition de la défense aérienne</French>
+    <Portuguese>Spawn pela defesa antiaérea</Portuguese>
+    <Russian>Спавн для ПВО</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_AIR_DEFENCE_SPAWNING_COMMENT">
     <English>While an AI Commander's aircraft is in the air, the enemy's anti-air vehicles near it are spawned with their crews so they can shoot at it, with no player needed nearby, as the Active Limiter allows. Only the anti-air is spawned, and it goes back to virtual a minute and a half after the aircraft has gone. Without this, anti-air nobody is near stays virtual and can't touch a flying aircraft. Default on.</English>
+    <Chinesesimp>当 AI 指挥官的航空器在空中时，其附近的敌方防空载具会连同乘员一起生成，以便向它开火，无需附近有玩家，并受活动限制约束。只生成防空单位，航空器离开一分半钟后它们重新变为虚拟。没有此项时，附近无人的防空单位保持虚拟状态，无法伤到飞行中的航空器。默认开启。</Chinesesimp>
+    <Chinese>AI 指揮官的飛機在空中時，附近敵方的防空載具會連同乘員一起生成以便射擊它，不需要附近有玩家，受活動上限限制。只生成防空車輛，飛機離開一分半鐘後恢復虛擬化。沒有這個功能，附近無人的防空單位會保持虛擬化，碰不到飛行中的飛機。預設開啟。</Chinese>
+    <Spanish>Mientras una aeronave de un comandante IA está en el aire, los vehículos antiaéreos enemigos cercanos aparecen con sus tripulaciones para poder dispararle, sin necesidad de ningún jugador cerca, según permita el Limitador de activos. Solo aparece la antiaérea, y vuelve a ser virtual un minuto y medio después de que se haya ido la aeronave. Sin esto, la antiaérea sin nadie cerca sigue siendo virtual y no puede tocar a una aeronave en vuelo. Activado por defecto.</Spanish>
+    <French>Tant qu'un aéronef d'un commandant IA est en l'air, les véhicules antiaériens ennemis proches apparaissent avec leur équipage pour pouvoir lui tirer dessus, sans qu'un joueur soit nécessaire à proximité, dans la limite de la Limite active. Seule la défense antiaérienne apparaît, et elle redevient virtuelle une minute et demie après le départ de l'aéronef. Sans cela, la défense antiaérienne loin de tous reste virtuelle et ne peut pas toucher un aéronef en vol. Activé par défaut.</French>
+    <Portuguese>Enquanto uma aeronave de um Comandante IA está no ar, os veículos antiaéreos inimigos perto dela são gerados com as tripulações para poderem atirar, sem precisar de um jogador por perto, conforme o Limitador de ativos permitir. Só a antiaérea é gerada, e ela volta a ser virtual um minuto e meio depois que a aeronave se vai. Sem isto, a antiaérea sem ninguém por perto continua virtual e não atinge uma aeronave em voo. Ativado por padrão.</Portuguese>
+    <Russian>Пока самолёт или вертолёт ИИ-командира в воздухе, зенитные машины противника рядом спавнятся с экипажами, чтобы стрелять по нему без игроков поблизости, в пределах активного лимита. Спавнятся только зенитки и возвращаются в виртуальное состояние через полторы минуты после его ухода. Без этого зенитки, рядом с которыми никого нет, остаются виртуальными и не достают летящую авиацию. По умолчанию включено.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_AIR_DEFENCE_RADIUS">
     <English>Air Defence Radius (m)</English>
+    <Chinesesimp>防空生成半径 (米)</Chinesesimp>
+    <Chinese>防空半徑（公尺）</Chinese>
+    <Spanish>Radio de defensa aérea (m)</Spanish>
+    <French>Rayon de la défense aérienne (m)</French>
+    <Portuguese>Raio da defesa antiaérea (m)</Portuguese>
+    <Russian>Радиус ПВО (м)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_AIR_DEFENCE_RADIUS_COMMENT">
     <English>How close, in metres, an enemy anti-air vehicle has to be to an AI Commander's aircraft in the air to be spawned. Default 4000. Set to 0 to disable.</English>
+    <Chinesesimp>敌方防空载具距离 AI 指挥官在空中的航空器多近（米）时才生成。默认 4000。设为 0 则禁用。</Chinesesimp>
+    <Chinese>敵方防空載具要離空中的 AI 指揮官飛機多近（公尺）才會生成。預設 4000。設為 0 停用。</Chinese>
+    <Spanish>A qué distancia, en metros, tiene que estar un vehículo antiaéreo enemigo de una aeronave en vuelo de un comandante IA para que aparezca. Por defecto 4000. Pon 0 para desactivarlo.</Spanish>
+    <French>La distance, en mètres, à laquelle un véhicule antiaérien ennemi doit se trouver d'un aéronef en vol d'un commandant IA pour apparaître. 4000 par défaut. Mettez 0 pour désactiver.</French>
+    <Portuguese>A que distância, em metros, um veículo antiaéreo inimigo precisa estar da aeronave de um Comandante IA no ar para ser gerado. Padrão 4000. Defina 0 para desativar.</Portuguese>
+    <Russian>Насколько близко, в метрах, зенитная машина противника должна быть к самолёту или вертолёту ИИ-командира в воздухе, чтобы заспавниться. По умолчанию 4000. 0 - отключить.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_AIR_COMBAT_HELI_RADIUS">
     <English>Helicopter Vehicle Radius (m):</English>
     <Chinesesimp>直升机载具半径 (米):</Chinesesimp>
     <Spanish>Radio de vehículos para helicópteros (m):</Spanish>
+    <Chinese>直升機載具半徑（公尺）：</Chinese>
+    <French>Rayon véhicules hélicos (m):</French>
+    <Portuguese>Raio de veículos p/ heli (m):</Portuguese>
+    <Russian>Радиус техники вокруг вертолёта (м):</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_AIR_COMBAT_HELI_RADIUS_COMMENT">
     <English>Distance around a player-controlled helicopter that ground vehicles spawn. Set to 0 to disable.</English>
     <Chinesesimp>玩家控制的直升机周围生成地面载具的距离。设为0可禁用。</Chinesesimp>
     <Spanish>Distancia alrededor de un helicóptero controlado por un jugador a la que aparecen los vehículos terrestres. Ponlo a 0 para desactivarlo.</Spanish>
+    <Chinese>玩家操控的直升機周圍多遠內生成地面載具。設為 0 停用。</Chinese>
+    <French>Distance autour d'un hélicoptère piloté par un joueur à laquelle les véhicules terrestres apparaissent. Mettez 0 pour désactiver.</French>
+    <Portuguese>Distância em volta de um helicóptero controlado por jogador em que veículos terrestres surgem. Defina 0 para desativar.</Portuguese>
+    <Russian>Расстояние вокруг вертолёта под управлением игрока, на котором спавнится наземная техника. 0 - отключить.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_SPAWN_JET_RADIUS">
     <English>Spawn Planes Radius (m):</English>
-    <Chinesesimp>平面生成半径</Chinesesimp>
-    <Spanish>Radio de aparición en avión (m):</Spanish>
+    <Chinesesimp>固定翼飞机生成半径 (米):</Chinesesimp>
+    <Spanish>Radio de aparición (jugador en avión) (m):</Spanish>
+    <Chinese>飛機生成半徑（公尺）：</Chinese>
+    <French>Rayon avions (m):</French>
+    <Portuguese>Raio de spawn aviões (m):</Portuguese>
+    <Russian>Радиус спавна самолётов (м):</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_SPAWN_JET_RADIUS_COMMENT">
     <English>The radius around player in planes to spawn AI. Set to 0 to disable spawning while in planes</English>
     <Chinesesimp>玩家在平面上生成AI的半径。设置为0可禁用在平面中生成</Chinesesimp>
     <Spanish>Radio alrededor del jugador en avión en el que aparece la IA. Ponlo a 0 para desactivar la aparición mientras se vuela en avión</Spanish>
+    <Chinese>玩家在飛機上時生成 AI 的周圍半徑。設為 0 可在飛機上時停用生成</Chinese>
+    <French>Le rayon autour d'un joueur en avion dans lequel faire apparaître l'IA. Mettez 0 pour désactiver l'apparition en avion</French>
+    <Portuguese>O raio em volta do jogador em aviões para gerar IA. Defina 0 para desativar o spawn enquanto em aviões</Portuguese>
+    <Russian>Радиус вокруг игрока в самолёте, в котором спавнится ИИ. 0 - не спавнить, пока игрок в самолёте</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_SPAWN_HELI_RADIUS">
     <English>Spawn Heli Radius (m):</English>
-    <Chinesesimp>直升机生成半径:</Chinesesimp>
-    <Spanish>Radio de aparición en helicóptero (m):</Spanish>
+    <Chinesesimp>直升机生成半径 (米):</Chinesesimp>
+    <Spanish>Radio de aparición (jugador en helicóptero) (m):</Spanish>
+    <Chinese>直升機生成半徑（公尺）：</Chinese>
+    <French>Rayon hélicos (m):</French>
+    <Portuguese>Raio de spawn helis (m):</Portuguese>
+    <Russian>Радиус спавна вертолётов (м):</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_SPAWN_HELI_RADIUS_COMMENT">
     <English>The radius around player in helicopters to spawn AI. Set to 0 to disable spawning while in helicopters</English>
     <Chinesesimp>玩家在直升机上生成人工智能的半径。设置为0可在直升机中禁用生成</Chinesesimp>
     <Spanish>Radio alrededor del jugador en helicóptero en el que aparece la IA. Ponlo a 0 para desactivar la aparición mientras se vuela en helicóptero</Spanish>
+    <Chinese>玩家在直升機上時生成 AI 的周圍半徑。設為 0 可在直升機上時停用生成</Chinese>
+    <French>Le rayon autour d'un joueur en hélicoptère dans lequel faire apparaître l'IA. Mettez 0 pour désactiver l'apparition en hélicoptère</French>
+    <Portuguese>O raio em volta do jogador em helicópteros para gerar IA. Defina 0 para desativar o spawn enquanto em helicópteros</Portuguese>
+    <Russian>Радиус вокруг игрока в вертолёте, в котором спавнится ИИ. 0 - не спавнить, пока игрок в вертолёте</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_SPAWN_HELI_FAST_RADIUS">
     <English>Fast Helicopter Spawn Radius (m):</English>
+    <Chinesesimp>高速直升机生成半径 (米):</Chinesesimp>
+    <Chinese>快速直升機生成半徑（公尺）：</Chinese>
+    <Spanish>Radio aparición heli rápidos (m):</Spanish>
+    <French>Rayon hélicos rapides (m):</French>
+    <Portuguese>Raio de spawn helis rápidos (m):</Portuguese>
+    <Russian>Радиус спавна быстрых вертолётов (м):</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_SPAWN_HELI_FAST_RADIUS_COMMENT">
     <English>While a player's helicopter is in the air and flying faster than 150 km/h, Virtual AI System groups only spawn this close to it, so a fast flight doesn't wake every area it passes and stall the server. Anti-air still spawns out to the helicopter radius, and AI already spawned are kept as long as they would be at normal speed. Civilians and roadblocks also spawn only this close, when it is less than their own helicopter radius. The default is 600, and a blank field uses it too. Set 0 to always use the helicopter radius.</English>
+    <Chinesesimp>当玩家的直升机在空中且飞行速度超过 150 km/h 时，虚拟人工智能系统的小组只在距其这么近时生成，使快速飞行不会唤醒经过的每个区域而拖垮服务器。防空仍在直升机半径内生成，已生成的 AI 保留时间与正常速度时相同。当它小于平民和路障自身的直升机半径时，它们也只在这么近时生成。默认 600，留空也使用该值。设为 0 则始终使用直升机半径。</Chinesesimp>
+    <Chinese>玩家的直升機在空中且時速超過 150 km/h 時，虛擬 AI 系統的小組只在這麼近的範圍內生成，避免快速飛行喚醒所經的每個區域而拖垮伺服器。防空單位仍按直升機半徑生成，已生成的 AI 會像正常速度時一樣保留。當此值小於平民和路障自己的直升機半徑時，它們也只在這麼近處生成。預設 600，欄位留空也用它。設為 0 則一律使用直升機半徑。</Chinese>
+    <Spanish>Mientras el helicóptero de un jugador está en el aire y vuela a más de 150 km/h, los grupos del Sistema de IA virtual solo aparecen a esta distancia de él, para que un vuelo rápido no despierte cada zona que cruza y atasque el servidor. La antiaérea sigue apareciendo hasta el radio de helicóptero, y la IA ya aparecida se mantiene tanto como a velocidad normal. Los civiles y controles de carretera también aparecen solo a esta distancia, cuando es menor que su propio radio de helicóptero. Por defecto son 600, y un campo en blanco usa también ese valor. Pon 0 para usar siempre el radio de helicóptero.</Spanish>
+    <French>Tant que l'hélicoptère d'un joueur est en l'air et vole à plus de 150 km/h, les groupes du Système d'IA virtuelle n'apparaissent que dans ce rayon, pour qu'un vol rapide ne réveille pas chaque zone survolée et ne fasse pas ramer le serveur. La défense antiaérienne apparaît toujours jusqu'au rayon des hélicoptères, et l'IA déjà apparue est conservée aussi longtemps qu'à vitesse normale. Les civils et les barrages n'apparaissent aussi que dans ce rayon, quand il est inférieur à leur propre rayon d'hélicoptère. La valeur par défaut est 600, également utilisée si le champ est vide. Mettez 0 pour toujours utiliser le rayon des hélicoptères.</French>
+    <Portuguese>Enquanto o helicóptero de um jogador está no ar e voando a mais de 150 km/h, os grupos do Sistema de IA Virtual só surgem a esta distância dele, para que um voo rápido não acorde todas as áreas por onde passa e trave o servidor. A antiaérea ainda surge até o raio de helicópteros, e a IA já gerada é mantida pelo mesmo tempo que seria em velocidade normal. Civis e bloqueios de estrada também só surgem a esta distância, quando ela é menor que o próprio raio de helicópteros deles. O padrão é 600, e um campo em branco também o usa. Defina 0 para sempre usar o raio de helicópteros.</Portuguese>
+    <Russian>Пока вертолёт игрока в воздухе и летит быстрее 150 км/ч, группы системы виртуального ИИ спавнятся только в этих пределах, чтобы быстрый полёт не будил каждый пролетаемый район и не тормозил сервер. Зенитки всё равно спавнятся до радиуса вертолёта, а уже заспавненный ИИ держится столько же, сколько при обычной скорости. Гражданские и блокпосты тоже спавнятся только так близко, если это меньше их радиуса для вертолёта. По умолчанию 600, пустое поле тоже. 0 - всегда использовать радиус вертолёта.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_FAIR_SHARE">
     <English>Share Places between Players:</English>
     <Chinesesimp>在玩家之间分配名额：</Chinesesimp>
     <Chinese>在玩家之間分配名額：</Chinese>
     <Spanish>Repartir los grupos entre jugadores:</Spanish>
-    <French>Répartir les groupes entre joueurs :</French>
+    <French>Répartir les groupes entre joueurs:</French>
     <Portuguese>Repartir os grupos entre jogadores:</Portuguese>
     <Russian>Делить группы между игроками:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_FAIR_SHARE_COMMENT">
     <English>For missions where some players are in a base and others fight elsewhere. When the Active Limiter is full, the next group spawns near the player who has the fewest round them. If the base filled up first, quiet guards that no player can see make room. They come back later, or at once when an enemy is near. Guards in combat, anti-air, artillery, aircraft and transport stay. Parts of a large base can look empty. With one player it changes nothing. The default is No.</English>
     <Chinesesimp>适用于部分玩家在基地、其他玩家在别处作战的任务。活动上限已满时，下一个小组会在周围小组最少的玩家附近生成。如果基地先占满了名额，没有玩家看得见的平静守卫会让出位置，稍后再回来；有敌人靠近时会立即回来。正在交战的守卫、防空、火炮、飞机和运输小组不受影响。大型基地的部分区域可能看起来是空的。只有一名玩家时没有任何变化。默认为 No。</Chinesesimp>
     <Chinese>適用於部分玩家在基地、其他玩家在別處作戰的任務。活動上限已滿時，下一個小組會在周圍小組最少的玩家附近生成。如果基地先佔滿了名額，沒有玩家看得見的平靜守衛會讓出位置，稍後再回來；有敵人靠近時會立即回來。正在交戰的守衛、防空、火砲、飛機和運輸小組不受影響。大型基地的部分區域可能看起來是空的。只有一名玩家時沒有任何變化。預設為 No。</Chinese>
     <Spanish>Para misiones en las que unos jugadores están en una base y otros combaten en otro lugar. Con el límite de grupos activos lleno, el siguiente grupo aparece cerca del jugador que menos tiene a su alrededor. Si la base se llenó primero, los guardias tranquilos que ningún jugador puede ver dejan sitio. Vuelven más tarde, o enseguida si hay un enemigo cerca. Los guardias en combate, la defensa antiaérea, la artillería, las aeronaves y el transporte se quedan. Partes de una base grande pueden parecer vacías. Con un solo jugador no cambia nada. Por defecto es No.</Spanish>
     <French>Pour les missions où des joueurs sont dans une base pendant que d'autres combattent ailleurs. Quand la limite de groupes actifs est atteinte, le groupe suivant apparaît près du joueur qui en a le moins autour de lui. Si la base s'est remplie en premier, les gardes au calme qu'aucun joueur ne peut voir laissent leur place. Ils reviennent plus tard, ou tout de suite si un ennemi approche. Les gardes au combat, la défense antiaérienne, l'artillerie, les aéronefs et le transport restent. Certaines parties d'une grande base peuvent sembler vides. Avec un seul joueur, rien ne change. No par défaut.</French>
-    <Portuguese>Para missões em que alguns jogadores estão numa base e outros combatem noutro lugar. Com o limite de grupos ativos cheio, o próximo grupo aparece perto do jogador que tem menos à sua volta. Se a base encheu primeiro, os guardas tranquilos que nenhum jogador consegue ver dão lugar. Voltam mais tarde, ou logo que haja um inimigo por perto. Guardas em combate, defesa antiaérea, artilharia, aeronaves e transporte ficam. Partes de uma base grande podem parecer vazias. Com um só jogador nada muda. O padrão é No.</Portuguese>
+    <Portuguese>Para missões em que alguns jogadores estão numa base e outros combatem noutro lugar. Com o limite de grupos ativos cheio, o próximo grupo aparece perto do jogador que tem menos ao seu redor. Se a base encheu primeiro, os guardas tranquilos que nenhum jogador consegue ver dão lugar. Voltam mais tarde, ou logo que haja um inimigo por perto. Guardas em combate, defesa antiaérea, artilharia, aeronaves e transporte ficam. Partes de uma base grande podem parecer vazias. Com um só jogador nada muda. O padrão é Não.</Portuguese>
     <Russian>Для миссий, где одни игроки на базе, а другие воюют в другом месте. Когда лимит активных групп заполнен, следующая группа появляется рядом с тем игроком, у которого их меньше всего. Если база заполнилась первой, спокойная охрана, которую никто из игроков не видит, уступает место. Она вернётся позже или сразу, если рядом появится враг. Охрана в бою, ПВО, артиллерия, авиация и транспорт остаются. Часть большой базы может казаться пустой. С одним игроком ничего не меняется. По умолчанию No.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_SPAWN_VEHICLE_RADIUS">
     <English>Vehicle Spawn Radius (m):</English>
+    <Chinesesimp>载具生成半径 (米):</Chinesesimp>
+    <Chinese>載具生成半徑（公尺）：</Chinese>
+    <Spanish>Radio de aparición de vehículos (m):</Spanish>
+    <French>Rayon d'apparition des véhicules (m):</French>
+    <Portuguese>Raio de spawn de veículos (m):</Portuguese>
+    <Russian>Радиус спавна техники (м):</Russian>
 </Key>
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_SPAWN_VEHICLE_RADIUS_COMMENT">
     <English>How far from a player on the ground vehicles, and the groups riding or crewing them, spawn. Set it above Spawn Radius so vehicles are seen driving in rather than appearing; infantry still uses Spawn Radius. Leave it blank, or set it no higher than Spawn Radius, to spawn vehicles at Spawn Radius as before.</English>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_KILLBOX">
     <English>Kill Box Markers:</English>
+    <Chinesesimp>杀伤区标记:</Chinesesimp>
+    <Chinese>獵殺區標記：</Chinese>
+    <Spanish>Marcadores de zona de fuego:</Spanish>
+    <French>Marqueurs de zone de frappe:</French>
+    <Portuguese>Marcadores de Kill Box:</Portuguese>
+    <Russian>Маркеры зон поражения:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_KILLBOX_COMMENT">
     <English>Lets players keep an area's AI spawned for aircraft to attack. Place a map marker whose text starts with KILLBOX, with a radius after it if you like (KILLBOX 2000 or KILLBOX 2km, at most 5 km; without one it uses Spawn Radius). The radius comes from the text, not the marker's shape. Everything inside stays spawned while the marker is there and a player is within 10 km of it; delete the marker to end it. A marker from any side counts. Off by default, because a big box spawns a lot of AI.</English>
+    <Chinesesimp>让玩家保持某一区域的 AI 处于生成状态，供航空器攻击。放置一个文本以 KILLBOX 开头的地图标记，后面可写半径（KILLBOX 2000 或 KILLBOX 2km，最多 5 km；不写则使用生成半径）。半径取自文本，而不是标记的形状。只要标记存在且有玩家在 10 km 内，其中的一切就保持生成；删除标记即结束。任何阵营的标记都有效。默认关闭，因为大范围会生成大量 AI。</Chinesesimp>
+    <Chinese>讓玩家保持某區域的 AI 生成狀態供飛機攻擊。放置一個文字以 KILLBOX 開頭的地圖標記，可在後面加半徑（KILLBOX 2000 或 KILLBOX 2km，最多 5 公里；沒寫則使用生成半徑）。半徑來自文字，不是標記的形狀。標記存在且有玩家在 10 公里內時，範圍內的一切保持生成；刪除標記即結束。任何陣營的標記都算。預設關閉，因為大範圍會生成大量 AI。</Chinese>
+    <Spanish>Permite a los jugadores mantener aparecida la IA de una zona para que la ataquen las aeronaves. Coloca un marcador en el mapa cuyo texto empiece por KILLBOX, seguido de un radio si quieres (KILLBOX 2000 o KILLBOX 2km, como mucho 5 km; sin él usa el Radio de aparición). El radio sale del texto, no de la forma del marcador. Todo lo de dentro sigue aparecido mientras el marcador esté ahí y haya un jugador a menos de 10 km; borra el marcador para terminar. Cuenta un marcador de cualquier bando. Desactivado por defecto, porque una zona grande hace aparecer mucha IA.</Spanish>
+    <French>Permet aux joueurs de maintenir apparue l'IA d'une zone pour que des aéronefs l'attaquent. Placez un marqueur de carte dont le texte commence par KILLBOX, suivi d'un rayon si vous voulez (KILLBOX 2000 ou KILLBOX 2km, 5 km au plus; sans rayon, le Rayon d'apparition est utilisé). Le rayon vient du texte, pas de la forme du marqueur. Tout ce qui est à l'intérieur reste apparu tant que le marqueur est là et qu'un joueur est à moins de 10 km; supprimez le marqueur pour y mettre fin. Un marqueur de n'importe quel camp compte. Désactivé par défaut, car une grande zone fait apparaître beaucoup d'IA.</French>
+    <Portuguese>Permite que os jogadores mantenham a IA de uma área gerada para as aeronaves atacarem. Coloque um marcador no mapa cujo texto comece com KILLBOX, com um raio depois se quiser (KILLBOX 2000 ou KILLBOX 2km, no máximo 5 km; sem raio, usa o Raio de spawn). O raio vem do texto, não do formato do marcador. Tudo dentro dele fica gerado enquanto o marcador existir e um jogador estiver a até 10 km; apague o marcador para encerrar. Um marcador de qualquer lado conta. Desativado por padrão, porque uma área grande gera muita IA.</Portuguese>
+    <Russian>Позволяет игрокам держать ИИ в районе заспавненным для атак с воздуха. Поставьте на карте маркер, текст которого начинается с KILLBOX, при желании с радиусом после (KILLBOX 2000 или KILLBOX 2km, не более 5 км; без него берётся радиус спавна). Радиус берётся из текста, не из формы маркера. Всё внутри остаётся заспавненным, пока маркер стоит и игрок в 10 км от него; удалите маркер, чтобы закончить. Учитывается маркер любой стороны. По умолчанию выключено, так как большая зона спавнит много ИИ.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_KILLBOX_USERS">
     <English>Kill Box Markers by:</English>
+    <Chinesesimp>可放置杀伤区标记者:</Chinesesimp>
+    <Chinese>獵殺區標記依據：</Chinese>
+    <Spanish>Marcadores de zona de fuego por:</Spanish>
+    <French>Marqueurs de frappe par:</French>
+    <Portuguese>Marcadores de Kill Box por:</Portuguese>
+    <Russian>Кто ставит зоны поражения:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_KILLBOX_USERS_COMMENT">
     <English>Who may make a kill box. Leave it empty (the default) to let any player. Type admin for the logged-in admin (or the host), and/or players' Steam IDs (17 digits), separated by commas: for example admin, 76561190000000000. A KILLBOX marker anyone else draws is ignored. Markers the mission makes always count.</English>
+    <Chinesesimp>谁可以创建杀伤区。留空（默认）则任何玩家都可以。填 admin 表示已登录的管理员（或主机），和/或玩家的 Steam ID（17 位），用逗号分隔：例如 admin, 76561190000000000。其他人画的 KILLBOX 标记会被忽略。任务自身制作的标记始终有效。</Chinesesimp>
+    <Chinese>誰可以建立獵殺區。留空（預設）表示任何玩家。輸入 admin 代表已登入的管理員（或主機），和／或玩家的 Steam ID（17 位數字），以逗號分隔：例如 admin, 76561190000000000。其他人畫的 KILLBOX 標記會被忽略。任務建立的標記一律有效。</Chinese>
+    <Spanish>Quién puede crear una zona de fuego. Déjalo vacío (por defecto) para que pueda cualquier jugador. Escribe admin para el administrador conectado (o el anfitrión) y/o los Steam ID de jugadores (17 dígitos), separados por comas: por ejemplo admin, 76561190000000000. Un marcador KILLBOX dibujado por cualquier otro se ignora. Los marcadores creados por la misión siempre cuentan.</Spanish>
+    <French>Qui peut créer une zone de frappe. Laissez vide (par défaut) pour autoriser tout joueur. Tapez admin pour l'admin connecté (ou l'hôte), et/ou les identifiants Steam des joueurs (17 chiffres), séparés par des virgules: par exemple admin, 76561190000000000. Un marqueur KILLBOX dessiné par quelqu'un d'autre est ignoré. Les marqueurs créés par la mission comptent toujours.</French>
+    <Portuguese>Quem pode criar uma kill box. Deixe vazio (o padrão) para permitir qualquer jogador. Digite admin para o admin logado (ou o host), e/ou os Steam IDs dos jogadores (17 dígitos), separados por vírgulas: por exemplo admin, 76561190000000000. Um marcador KILLBOX desenhado por qualquer outra pessoa é ignorado. Marcadores feitos pela missão sempre contam.</Portuguese>
+    <Russian>Кто может ставить зону поражения. Оставьте пустым (по умолчанию) - любой игрок. Введите admin для вошедшего администратора (или хоста) и/или Steam ID игроков (17 цифр) через запятую, например: admin, 76561190000000000. Маркер KILLBOX от кого-то другого игнорируется. Маркеры, сделанные миссией, всегда учитываются.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_SPAWN_UAV_RADIUS">
     <English>Spawn UAV Radius (m):</English>
-    <Chinesesimp>无人机生成半径:</Chinesesimp>
-    <Spanish>Radio de aparición con UAV (m):</Spanish>
+    <Chinesesimp>无人机生成半径 (米):</Chinesesimp>
+    <Spanish>Radio de aparición (jugador con UAV) (m):</Spanish>
+    <Chinese>UAV 生成半徑（公尺）：</Chinese>
+    <French>Rayon d'apparition autour d'un drone (m):</French>
+    <Portuguese>Raio de spawn por UAV (m):</Portuguese>
+    <Russian>Радиус появления при БПЛА (м):</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_SPAWN_UAV_RADIUS_COMMENT">
     <English>The radius around player controlled UAV to spawn AI. Set to 0 to disable spawning while controlling UAVs. Set to -1 to default to (Infantry) Spawn Radius + 800.</English>
     <Chinesesimp>玩家控制的无人机周围的半径生产出AI。设置为0禁用生成时控制无人机。设置为-1默认为(步兵)生成半径 + 800.</Chinesesimp>
     <Spanish>Radio alrededor del UAV controlado por el jugador en el que aparece la IA. Ponlo a 0 para desactivar la aparición mientras se controla un UAV. Ponlo a -1 para usar por defecto el radio de aparición (de infantería) + 800.</Spanish>
+    <Chinese>玩家操控的 UAV 周圍生成 AI 的半徑。設為 0 可在操控 UAV 時停用生成。設為 -1 則使用（步兵）生成半徑 + 800。</Chinese>
+    <French>Le rayon autour d'un drone contrôlé par un joueur dans lequel faire apparaître l'IA. Mettez 0 pour désactiver l'apparition pendant le contrôle de drones. Mettez -1 pour utiliser par défaut le rayon d'apparition (infanterie) + 800.</French>
+    <Portuguese>O raio em volta de um UAV controlado por jogador para gerar IA. Defina 0 para desativar o spawn enquanto controla UAVs. Defina -1 para usar o padrão de Raio de spawn (infantaria) + 800.</Portuguese>
+    <Russian>Радиус вокруг БПЛА под управлением игрока, в котором спавнится ИИ. 0 - не спавнить при управлении БПЛА. -1 - радиус спавна (пехоты) + 800.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_SPEED_MODIFIER">
     <English>Virtual Unit Speed:</English>
     <Chinesesimp>虚拟单位速度:</Chinesesimp>
     <Spanish>Velocidad de las unidades virtuales:</Spanish>
+    <Chinese>虛擬單位速度：</Chinese>
+    <French>Vitesse des unités virtuelles:</French>
+    <Portuguese>Velocidade das unidades virtuais:</Portuguese>
+    <Russian>Скорость виртуальных юнитов:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_SPEED_MODIFIER_COMMENT">
     <English>Alters how fast virtual AI move across the map. 0.25 means 25% of a unit's normal speed</English>
-    <Chinesesimp>改变虚拟AI在地图上移动的速度。25%是指单位正常速度的25%</Chinesesimp>
+    <Chinesesimp>改变虚拟 AI 在地图上移动的速度。0.25 表示单位正常速度的 25%</Chinesesimp>
     <Spanish>Modifica la rapidez con la que la IA virtual se desplaza por el mapa. 0.25 significa el 25 % de la velocidad normal de una unidad</Spanish>
+    <Chinese>調整虛擬化 AI 在地圖上移動的速度。0.25 表示單位正常速度的 25%</Chinese>
+    <French>Modifie la vitesse de déplacement de l'IA virtuelle sur la carte. 0.25 signifie 25% de la vitesse normale d'une unité</French>
+    <Portuguese>Altera a velocidade com que a IA virtual se move pelo mapa. 0.25 significa 25% da velocidade normal de uma unidade</Portuguese>
+    <Russian>Меняет скорость движения виртуального ИИ по карте. 0.25 означает 25% обычной скорости юнита</Russian>
 </Key>
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_ERROR1">
     <English>Only one Virtual AI System module can be used</English>
     <Chinesesimp>只能使用一个虚拟AI系统模块</Chinesesimp>
     <Spanish>Solo se puede usar un módulo de sistema de IA virtual</Spanish>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_DEBUG_ENABLE">
     <English>Activate Profiles Debug</English>
     <Chinesesimp>激活配置文件调试</Chinesesimp>
     <Spanish>Activar depuración de perfiles</Spanish>
+    <Chinese>啟用 Profile 除錯</Chinese>
+    <French>Activer le débogage des profils</French>
+    <Portuguese>Ativar depuração de Perfis</Portuguese>
+    <Russian>Включить отладку профилей</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_DEBUG_DISABLE">
     <English>Deactivate Profiles Debug</English>
     <Chinesesimp>关闭配置文件调试</Chinesesimp>
     <Spanish>Desactivar depuración de perfiles</Spanish>
+    <Chinese>停用 Profile 除錯</Chinese>
+    <French>Désactiver le débogage des profils</French>
+    <Portuguese>Desativar depuração de Perfis</Portuguese>
+    <Russian>Отключить отладку профилей</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_DEBUG1_COMMENT">
     <English>Toggle debug mode on the profile system</English>
     <Chinesesimp>切换配置文件系统上的调试模式</Chinesesimp>
     <Spanish>Activa o desactiva el modo de depuración del sistema de perfiles</Spanish>
+    <Chinese>切換 Profile 系統的除錯模式</Chinese>
+    <French>Activer/désactiver le mode débogage du système de profils</French>
+    <Portuguese>Liga/desliga o modo de depuração do sistema de perfis</Portuguese>
+    <Russian>Переключить режим отладки системы профилей</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_VIRTUAL_COMBAT_SPEED_MODIFIER">
     <English>Virtual Combat Speed:</English>
     <Chinesesimp>虚拟作战速度：</Chinesesimp>
     <Spanish>Velocidad del combate virtual:</Spanish>
+    <Chinese>虛擬交戰速度：</Chinese>
+    <French>Vitesse des combats virtuels:</French>
+    <Portuguese>Velocidade do combate virtual:</Portuguese>
+    <Russian>Скорость виртуального боя:</Russian>
 </Key>
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_VIRTUAL_COMBAT_SPEED_MODIFIER_COMMENT">
     <English>Sets the pace of virtual combat. Fastest combat resolves twice as quickly as regular.</English>
     <Chinesesimp>设置虚拟战斗的节奏.最快的战斗解决速度是普通战斗的两倍.</Chinesesimp>
     <Spanish>Define el ritmo del combate virtual. El más rápido resuelve el combate el doble de rápido que el normal.</Spanish>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_VIRTUAL_COMBAT_RANGE_MODIFIER">
     <English>Virtual Combat Range (m):</English>
     <Chinesesimp>虚拟单位战斗距离 (m)</Chinesesimp>
     <Spanish>Alcance del combate virtual (m):</Spanish>
+    <Chinese>虛擬交戰距離（公尺）：</Chinese>
+    <French>Portée des combats virtuels (m):</French>
+    <Portuguese>Alcance do combate virtual (m):</Portuguese>
+    <Russian>Дальность виртуального боя (м):</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_VIRTUAL_COMBAT_RANGE_MODIFIER_COMMENT">
     <English>Sets the range of virtual combat in metres.</English>
     <Chinesesimp>以米为单位设置虚拟战斗的范围</Chinesesimp>
     <Spanish>Define el alcance del combate virtual en metros.</Spanish>
+    <Chinese>設定虛擬戰鬥的距離（公尺）。</Chinese>
+    <French>Règle la portée du combat virtuel en mètres.</French>
+    <Portuguese>Define o alcance do combate virtual em metros.</Portuguese>
+    <Russian>Задаёт дальность виртуального боя в метрах.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_ZOMBIE_FACTIONS">
     <English>Zombie Factions:</English>
-    <Chinesesimp>僵尸阵营：</Chinesesimp>
+    <Chinesesimp>僵尸派系：</Chinesesimp>
     <Spanish>Facciones zombi:</Spanish>
+    <Chinese>殭屍派系：</Chinese>
+    <French>Factions zombies:</French>
+    <Portuguese>Facções zumbis:</Portuguese>
+    <Russian>Фракции зомби:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_ZOMBIE_FACTIONS_COMMENT">
     <English>Outbreak game mode only. Faction classnames, separated by commas, whose groups are zombies: driven by the zombie mod once spawned, and fighting hand to hand in virtual combat. Any faction works, including a compiled one.</English>
-    <Chinesesimp>仅限爆发游戏模式。以逗号分隔的阵营类名，这些阵营的小组是僵尸：生成后由僵尸模组控制，在虚拟战斗中进行近战。任何阵营都可以，包括编译的阵营。</Chinesesimp>
+    <Chinesesimp>仅限爆发游戏模式。以逗号分隔的派系类名，这些派系的小组是僵尸：生成后由僵尸模组控制，在虚拟战斗中进行近战。任何派系都可以，包括编译的派系。</Chinesesimp>
     <Spanish>Solo en el modo de juego Brote. Nombres de clase de facciones, separados por comas, cuyos grupos son zombis: los controla el mod de zombis al aparecer y luchan cuerpo a cuerpo en el combate virtual. Sirve cualquier facción, incluida una compilada.</Spanish>
+    <Chinese>僅限爆發遊戲模式。以逗號分隔的派系類別名稱，其小組是殭屍：生成後由殭屍模組操控，在虛擬戰鬥中近身肉搏。任何派系都可以，包括已編譯的。</Chinese>
+    <French>Mode de jeu Épidémie uniquement. Noms de classe de factions, séparés par des virgules, dont les groupes sont des zombies: pilotés par le mod de zombies une fois apparus, et combattant au corps à corps en combat virtuel. Toute faction convient, y compris une faction compilée.</French>
+    <Portuguese>Só no modo de jogo Surto. Nomes de classe de facções, separados por vírgulas, cujos grupos são zumbis: controlados pelo mod de zumbis depois de gerados, e lutando corpo a corpo no combate virtual. Qualquer facção serve, inclusive uma compilada.</Portuguese>
+    <Russian>Только для режима «Эпидемия». Классы фракций через запятую, группы которых - зомби: после спавна ими управляет мод зомби, а в виртуальном бою они дерутся врукопашную. Подойдёт любая фракция, включая скомпилированную.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_ZOMBIE_MELEE">
     <English>Zombie Melee Damage:</English>
     <Chinesesimp>僵尸近战伤害：</Chinesesimp>
     <Spanish>Daño cuerpo a cuerpo zombi:</Spanish>
+    <Chinese>殭屍近戰傷害：</Chinese>
+    <French>Dégâts de mêlée des zombies:</French>
+    <Portuguese>Dano corpo a corpo do zumbi:</Portuguese>
+    <Russian>Урон зомби в ближнем бою:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_ZOMBIE_MELEE_COMMENT">
     <English>Outbreak game mode only. Damage one zombie does each round of virtual combat against an infantry group. 0.015 matches a rifleman; 0 means zombies never hurt anyone in virtual combat. Zombies can't hurt anyone inside a vehicle.</English>
     <Chinesesimp>仅限爆发游戏模式。每只僵尸在每轮虚拟战斗中对步兵小组造成的伤害。0.015相当于一名步枪手；0表示僵尸在虚拟战斗中不造成伤害。僵尸无法伤害车内人员。</Chinesesimp>
     <Spanish>Solo en el modo de juego Brote. Daño que hace un zombi en cada ronda de combate virtual contra un grupo de infantería. 0.015 equivale a un fusilero; 0 significa que los zombis nunca hieren a nadie en combate virtual. Los zombis no pueden herir a nadie dentro de un vehículo.</Spanish>
+    <Chinese>僅限爆發遊戲模式。一隻殭屍在每輪虛擬戰鬥中對步兵小組造成的傷害。0.015 相當於一名步槍兵；0 表示殭屍在虛擬戰鬥中不會傷到任何人。殭屍傷不到載具內的人。</Chinese>
+    <French>Mode de jeu Épidémie uniquement. Dégâts qu'un zombie inflige à chaque tour de combat virtuel contre un groupe d'infanterie. 0.015 équivaut à un fusilier; 0 signifie que les zombies ne blessent jamais personne en combat virtuel. Les zombies ne peuvent blesser personne à l'intérieur d'un véhicule.</French>
+    <Portuguese>Só no modo de jogo Surto. Dano que um zumbi causa a cada rodada de combate virtual contra um grupo de infantaria. 0.015 equivale a um fuzileiro; 0 significa que os zumbis nunca ferem ninguém no combate virtual. Zumbis não ferem quem está dentro de um veículo.</Portuguese>
+    <Russian>Только для режима «Эпидемия». Урон одного зомби за раунд виртуального боя против пехотной группы. 0.015 равен стрелку; 0 - зомби никогда не наносят урона в виртуальном бою. Зомби не могут навредить тем, кто в технике.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_ZOMBIE_HUNT_RANGE">
     <English>Zombie Hunt Range:</English>
     <Chinesesimp>僵尸猎杀范围：</Chinesesimp>
     <Spanish>Alcance de caza zombi:</Spanish>
+    <Chinese>殭屍獵殺距離：</Chinese>
+    <French>Portée de chasse des zombies:</French>
+    <Portuguese>Alcance de caça do zumbi:</Portuguese>
+    <Russian>Дальность охоты зомби:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_ZOMBIE_HUNT_RANGE_COMMENT">
     <English>Outbreak game mode only. How far in metres a zombie group looks for civilians to attack, players in civilian slots included, and anyone on the zombies' own side. The zombie mod only attacks enemies, so ALiVE sends the zombies after these itself; an enemy soldier nearby still comes first. 0 turns this off.</English>
     <Chinesesimp>仅限爆发游戏模式。僵尸小组寻找平民以及僵尸同一阵营人员攻击的距离（米），包括平民位置上的玩家。僵尸模组只攻击敌人，因此由ALiVE让僵尸追击他们；附近的敌方士兵仍然优先。0表示关闭此功能。</Chinesesimp>
     <Spanish>Solo en el modo de juego Brote. Distancia en metros a la que un grupo zombi busca civiles para atacar, incluidos los jugadores en puestos civiles, y a cualquiera del mismo bando que los zombis. El mod de zombis solo ataca a enemigos, así que ALiVE lanza a los zombis contra ellos; un soldado enemigo cercano sigue teniendo prioridad. 0 lo desactiva.</Spanish>
+    <Chinese>僅限爆發遊戲模式。殭屍小組在多遠公尺內尋找平民攻擊，包括平民欄位的玩家和與殭屍同陣營的任何人。殭屍模組只攻擊敵人，因此 ALiVE 自行派殭屍追這些目標；附近的敵方士兵仍優先。0 表示關閉。</Chinese>
+    <French>Mode de jeu Épidémie uniquement. Jusqu'à quelle distance en mètres un groupe de zombies cherche des civils à attaquer, joueurs en emplacement civil compris, et toute personne du camp des zombies. Le mod de zombies n'attaque que les ennemis, ALiVE envoie donc lui-même les zombies contre ceux-ci; un soldat ennemi proche reste prioritaire. 0 désactive cette option.</French>
+    <Portuguese>Só no modo de jogo Surto. A que distância em metros um grupo de zumbis procura civis para atacar, incluindo jogadores em vagas civis e qualquer um do próprio lado dos zumbis. O mod de zumbis só ataca inimigos, então o ALiVE manda os zumbis atrás destes por conta própria; um soldado inimigo por perto ainda tem prioridade. 0 desativa isto.</Portuguese>
+    <Russian>Только для режима «Эпидемия». Как далеко, в метрах, группа зомби ищет гражданских для нападения, включая игроков в гражданских слотах и всех на стороне самих зомби. Мод зомби нападает только на врагов, поэтому ALiVE сама направляет зомби на этих; вражеский солдат рядом всё равно в приоритете. 0 отключает.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_ZOMBIE_BITE">
     <English>Zombie Bite Damage:</English>
     <Chinesesimp>僵尸咬伤伤害：</Chinesesimp>
     <Spanish>Daño del mordisco zombi:</Spanish>
+    <Chinese>殭屍啃咬傷害：</Chinese>
+    <French>Dégâts de morsure des zombies:</French>
+    <Portuguese>Dano da mordida do zumbi:</Portuguese>
+    <Russian>Урон от укуса зомби:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_ZOMBIE_BITE_COMMENT">
     <English>Outbreak game mode only. Damage each bite ALiVE lands on a civilian, or on someone of the zombies' own side, from 0 to 1. The default 0.3 kills in four bites. The zombie is named as the killer.</English>
     <Chinesesimp>仅限爆发游戏模式。ALiVE每次咬伤平民或僵尸同一阵营人员造成的伤害，范围0到1。默认值0.3咬四次致死。僵尸被记为击杀者。</Chinesesimp>
     <Spanish>Solo en el modo de juego Brote. Daño de cada mordisco que ALiVE da a un civil, o a alguien del mismo bando que los zombis, de 0 a 1. El valor por defecto 0.3 mata en cuatro mordiscos. El zombi figura como el que lo mató.</Spanish>
+    <Chinese>僅限爆發遊戲模式。ALiVE 讓每一次咬擊對平民或殭屍同陣營者造成的傷害，0 到 1。預設 0.3，四口致命。殭屍會記為兇手。</Chinese>
+    <French>Mode de jeu Épidémie uniquement. Dégâts de chaque morsure qu'ALiVE inflige à un civil, ou à quelqu'un du camp des zombies, de 0 à 1. La valeur par défaut de 0.3 tue en quatre morsures. Le zombie est désigné comme le tueur.</French>
+    <Portuguese>Só no modo de jogo Surto. Dano de cada mordida que o ALiVE aplica a um civil, ou a alguém do próprio lado dos zumbis, de 0 a 1. O padrão 0.3 mata em quatro mordidas. O zumbi é indicado como o autor da morte.</Portuguese>
+    <Russian>Только для режима «Эпидемия». Урон от каждого укуса, который ALiVE наносит гражданскому или кому-то со стороны зомби, от 0 до 1. По умолчанию 0.3 - смерть за четыре укуса. Убийцей числится зомби.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_ZOMBIE_INFECTION">
     <English>Zombie Infection:</English>
     <Chinesesimp>僵尸感染：</Chinesesimp>
     <Spanish>Infección zombi:</Spanish>
+    <Chinese>殭屍感染：</Chinese>
+    <French>Infection zombie:</French>
+    <Portuguese>Infecção zumbi:</Portuguese>
+    <Russian>Заражение зомби:</Russian>
 </Key>
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_ZOMBIE_INFECTION_COMMENT">
     <English>Outbreak game mode only. Anyone a zombie kills gets up again as a zombie a few seconds later, in the same clothes: civilians, soldiers of any side and players. A player still respawns as the mission is set up, and the zombie of his body can go after other players.</English>
     <Chinesesimp>仅限爆发游戏模式。被僵尸杀死的任何人几秒后会穿着同样的衣服作为僵尸重新站起来：平民、任何一方的士兵以及玩家。玩家仍按任务设置重生，他尸体变成的僵尸可以去攻击其他玩家。</Chinesesimp>
     <Spanish>Solo en el modo de juego Brote. Quien muere a manos de un zombi se levanta como zombi unos segundos después, con la misma ropa: civiles, soldados de cualquier bando y jugadores. El jugador reaparece según lo configurado en la misión, y el zombi de su cuerpo puede ir a por otros jugadores.</Spanish>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_OUTBREAK_CACHES">
     <English>Supply Caches:</English>
+    <Chinesesimp>补给藏匿点:</Chinesesimp>
+    <Chinese>補給藏匿點：</Chinese>
+    <Spanish>Alijos de suministros:</Spanish>
+    <French>Caches de ravitaillement:</French>
+    <Portuguese>Esconderijos de suprimentos:</Portuguese>
+    <Russian>Тайники с припасами:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_OUTBREAK_CACHES_COMMENT">
     <English>Outbreak game mode only. Hide supply caches in towns for players to find: crates in houses holding weapons and magazines of the mission's own AI Commanders' factions, first aid kits, food and water.</English>
+    <Chinesesimp>仅“爆发”游戏模式。在城镇中藏匿供玩家寻找的补给藏匿点：房屋中装有本任务 AI 指挥官各派系的武器和弹匣、急救包、食物和水的箱子。</Chinesesimp>
+    <Chinese>僅限爆發遊戲模式。在城鎮中藏補給藏匿點供玩家尋找：屋內的箱子，裝有任務中 AI 指揮官派系的武器和彈匣、急救包、食物和水。</Chinese>
+    <Spanish>Solo en el modo de juego Brote. Esconde alijos de suministros en los pueblos para que los encuentren los jugadores: cajas en casas con armas y cargadores de las facciones de los comandantes IA de la propia misión, botiquines de primeros auxilios, comida y agua.</Spanish>
+    <French>Mode de jeu Épidémie uniquement. Cache des réserves de ravitaillement dans les villes pour que les joueurs les trouvent: des caisses dans des maisons contenant des armes et chargeurs des factions des commandants IA de la mission, des trousses de premiers secours, de la nourriture et de l'eau.</French>
+    <Portuguese>Só no modo de jogo Surto. Esconde esconderijos de suprimentos nas cidades para os jogadores encontrarem: caixas em casas com armas e carregadores das facções dos próprios Comandantes IA da missão, kits de primeiros socorros, comida e água.</Portuguese>
+    <Russian>Только для режима «Эпидемия». Прятать в городах тайники с припасами: ящики в домах с оружием и магазинами фракций ИИ-командиров миссии, аптечками, едой и водой.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_OUTBREAK_CACHE_COUNT">
     <English>Number of Caches:</English>
+    <Chinesesimp>藏匿点数量:</Chinesesimp>
+    <Chinese>藏匿點數量：</Chinese>
+    <Spanish>Número de alijos:</Spanish>
+    <French>Nombre de caches:</French>
+    <Portuguese>Número de esconderijos:</Portuguese>
+    <Russian>Количество тайников:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_OUTBREAK_CACHE_COUNT_COMMENT">
     <English>Outbreak game mode only. How many supply caches are hidden at once, 1 to 50. One town holds one cache at most.</English>
+    <Chinesesimp>仅“爆发”游戏模式。同时藏匿多少个补给藏匿点，1 到 50。一个城镇最多一个。</Chinesesimp>
+    <Chinese>僅限爆發遊戲模式。同時藏多少個補給藏匿點，1 到 50。每個城鎮最多一個。</Chinese>
+    <Spanish>Solo en el modo de juego Brote. Cuántos alijos de suministros hay escondidos a la vez, de 1 a 50. Un pueblo tiene como mucho un alijo.</Spanish>
+    <French>Mode de jeu Épidémie uniquement. Combien de caches sont dissimulées en même temps, de 1 à 50. Une ville n'en contient qu'une au plus.</French>
+    <Portuguese>Só no modo de jogo Surto. Quantos esconderijos de suprimentos ficam escondidos ao mesmo tempo, de 1 a 50. Uma cidade tem no máximo um.</Portuguese>
+    <Russian>Только для режима «Эпидемия». Сколько тайников спрятано одновременно, от 1 до 50. В одном городе не более одного.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_OUTBREAK_CACHE_WHERE">
     <English>Caches Hidden In:</English>
+    <Chinesesimp>藏匿点所在地:</Chinesesimp>
+    <Chinese>藏匿點位置：</Chinese>
+    <Spanish>Alijos escondidos en:</Spanish>
+    <French>Caches cachées dans:</French>
+    <Portuguese>Esconderijos em:</Portuguese>
+    <Russian>Где спрятаны тайники:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_OUTBREAK_CACHE_WHERE_COMMENT">
     <English>Outbreak game mode only. Fallen Towns: only towns where fewer than a quarter of the people are left, or zombies are in the town and fewer than 60% are left, so caches appear as the outbreak spreads. Any Town: every town from the start.</English>
+    <Chinesesimp>仅“爆发”游戏模式。沦陷的城镇：只有剩余人口不足四分之一的城镇，或镇中有僵尸且剩余不足 60% 的城镇，因此藏匿点随爆发扩散而出现。任意城镇：从一开始就是所有城镇。</Chinesesimp>
+    <Chinese>僅限爆發遊戲模式。淪陷城鎮：只限居民剩不到四分之一，或鎮中有殭屍且居民剩不到 60% 的城鎮，讓藏匿點隨爆發擴散而出現。任何城鎮：從一開始就是每個城鎮。</Chinese>
+    <Spanish>Solo en el modo de juego Brote. Pueblos caídos: solo pueblos donde quede menos de una cuarta parte de la gente, o haya zombis en el pueblo y quede menos del 60 %, así que los alijos aparecen a medida que se extiende el brote. Cualquier pueblo: todos los pueblos desde el principio.</Spanish>
+    <French>Mode de jeu Épidémie uniquement. Villes tombées: seulement les villes où il reste moins d'un quart des habitants, ou où des zombies sont présents et il en reste moins de 60%, si bien que les caches apparaissent à mesure que l'épidémie s'étend. N'importe quelle ville: toutes les villes dès le départ.</French>
+    <Portuguese>Só no modo de jogo Surto. Cidades caídas: só cidades onde restam menos de um quarto das pessoas, ou onde há zumbis e restam menos de 60%, então os esconderijos surgem conforme o surto se espalha. Qualquer cidade: todas as cidades desde o início.</Portuguese>
+    <Russian>Только для режима «Эпидемия». Павшие города: только города, где осталось меньше четверти людей или где есть зомби и осталось меньше 60%, так что тайники появляются по мере эпидемии. Любой город: все города с самого начала.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_OUTBREAK_CACHE_WHERE_FALLEN">
     <English>Fallen Towns</English>
+    <Chinesesimp>沦陷的城镇</Chinesesimp>
+    <Chinese>淪陷城鎮</Chinese>
+    <Spanish>Pueblos caídos</Spanish>
+    <French>Villes tombées</French>
+    <Portuguese>Cidades caídas</Portuguese>
+    <Russian>Павшие города</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_OUTBREAK_CACHE_WHERE_ANY">
     <English>Any Town</English>
+    <Chinesesimp>任意城镇</Chinesesimp>
+    <Chinese>任何城鎮</Chinese>
+    <Spanish>Cualquier pueblo</Spanish>
+    <French>N'importe quelle ville</French>
+    <Portuguese>Qualquer cidade</Portuguese>
+    <Russian>Любой город</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_OUTBREAK_CACHE_REFILL">
     <English>Cache Refill (minutes):</English>
+    <Chinesesimp>藏匿点补充时间 (分钟):</Chinesesimp>
+    <Chinese>藏匿點補充時間（分鐘）：</Chinese>
+    <Spanish>Rellenado de alijos (minutos):</Spanish>
+    <French>Remplissage des caches (minutes):</French>
+    <Portuguese>Reposição do esconderijo (min):</Portuguese>
+    <Russian>Пополнение тайников (минуты):</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_OUTBREAK_CACHE_REFILL_COMMENT">
     <English>Outbreak game mode only. Minutes after players empty a cache before it is taken away and a new one is hidden in another town. 0 leaves an emptied cache where it is and hides no new one.</English>
+    <Chinesesimp>仅“爆发”游戏模式。玩家搜空藏匿点后多少分钟将其移除，并在另一城镇藏匿新的一个。0 则把搜空的藏匿点留在原处，也不藏匿新的。</Chinesesimp>
+    <Chinese>僅限爆發遊戲模式。玩家清空藏匿點後過幾分鐘移除它，並在另一城鎮藏新的。0 表示清空的藏匿點留在原地，且不藏新的。</Chinese>
+    <Spanish>Solo en el modo de juego Brote. Minutos desde que los jugadores vacían un alijo hasta que se retira y se esconde uno nuevo en otro pueblo. 0 deja el alijo vacío donde está y no esconde otro.</Spanish>
+    <French>Mode de jeu Épidémie uniquement. Minutes après que les joueurs ont vidé une cache avant qu'elle soit retirée et qu'une nouvelle soit cachée dans une autre ville. 0 laisse la cache vidée en place et n'en cache pas de nouvelle.</French>
+    <Portuguese>Só no modo de jogo Surto. Minutos depois que os jogadores esvaziam um esconderijo até ele ser retirado e um novo ser escondido em outra cidade. 0 deixa o esconderijo vazio onde está e não esconde outro.</Portuguese>
+    <Russian>Только для режима «Эпидемия». Через сколько минут после опустошения тайника игроками он убирается и в другом городе прячется новый. 0 оставляет пустой тайник и не прячет новый.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_OUTBREAK_CACHE_MARKERS">
     <English>Cache Markers:</English>
+    <Chinesesimp>藏匿点标记:</Chinesesimp>
+    <Chinese>藏匿點標記：</Chinese>
+    <Spanish>Marcadores de alijos:</Spanish>
+    <French>Marqueurs de caches:</French>
+    <Portuguese>Marcadores de esconderijo:</Portuguese>
+    <Russian>Маркеры тайников:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_OUTBREAK_CACHE_MARKERS_COMMENT">
     <English>Outbreak game mode only. When a cache shows on the map: once a player has found it, never, or as soon as it is hidden.</English>
+    <Chinesesimp>仅“爆发”游戏模式。藏匿点何时显示在地图上：玩家发现后、从不，或一藏好就显示。</Chinesesimp>
+    <Chinese>僅限爆發遊戲模式。藏匿點何時顯示在地圖上：玩家發現後、永不，或一藏好就顯示。</Chinese>
+    <Spanish>Solo en el modo de juego Brote. Cuándo aparece un alijo en el mapa: cuando un jugador lo ha encontrado, nunca o en cuanto se esconde.</Spanish>
+    <French>Mode de jeu Épidémie uniquement. Quand une cache apparaît sur la carte: une fois trouvée par un joueur, jamais, ou dès qu'elle est cachée.</French>
+    <Portuguese>Só no modo de jogo Surto. Quando um esconderijo aparece no mapa: depois que um jogador o encontra, nunca, ou assim que é escondido.</Portuguese>
+    <Russian>Только для режима «Эпидемия». Когда тайник показывается на карте: после того как игрок нашёл его, никогда или сразу после того, как спрятан.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_OUTBREAK_CACHE_MARKERS_FOUND">
     <English>Once Found</English>
+    <Chinesesimp>发现后</Chinesesimp>
+    <Chinese>發現後</Chinese>
+    <Spanish>Al encontrarlos</Spanish>
+    <French>Une fois trouvée</French>
+    <Portuguese>Depois de achado</Portuguese>
+    <Russian>После обнаружения</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_OUTBREAK_CACHE_MARKERS_HIDDEN">
     <English>Never</English>
+    <Chinesesimp>从不</Chinesesimp>
+    <Chinese>永不</Chinese>
+    <Spanish>Nunca</Spanish>
+    <French>Jamais</French>
+    <Portuguese>Nunca</Portuguese>
+    <Russian>Никогда</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_OUTBREAK_CACHE_MARKERS_ALL">
     <English>Always</English>
+    <Chinesesimp>始终</Chinesesimp>
+    <Chinese>一律</Chinese>
+    <Spanish>Siempre</Spanish>
+    <French>Toujours</French>
+    <Portuguese>Sempre</Portuguese>
+    <Russian>Всегда</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_OUTBREAK_CACHE_LOOT">
     <English>Cache Loot:</English>
+    <Chinesesimp>藏匿点物资:</Chinesesimp>
+    <Chinese>藏匿點物資：</Chinese>
+    <Spanish>Botín del alijo:</Spanish>
+    <French>Butin des caches:</French>
+    <Portuguese>Itens do esconderijo:</Portuguese>
+    <Russian>Добыча в тайниках:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_OUTBREAK_CACHE_LOOT_COMMENT">
     <English>Outbreak game mode only. Leave empty for the automatic loot. Or list what every cache holds, separated by commas, as a class name or class:min-max, for example arifle_MX_F:1-1, 30Rnd_65x39_caseless_mag:3-6, FirstAidKit:2-4. Classes this game doesn't have are left out.</English>
+    <Chinesesimp>仅“爆发”游戏模式。留空则自动生成战利品。或者用逗号分隔列出每个藏匿点的内容，写成类名或 class:min-max，例如 arifle_MX_F:1-1, 30Rnd_65x39_caseless_mag:3-6, FirstAidKit:2-4。本游戏中没有的类会被忽略。</Chinesesimp>
+    <Chinese>僅限爆發遊戲模式。留空使用自動戰利品。或列出每個藏匿點的內容，以逗號分隔，格式為類別名稱或 class:min-max，例如 arifle_MX_F:1-1, 30Rnd_65x39_caseless_mag:3-6, FirstAidKit:2-4。本遊戲沒有的類別會略過。</Chinese>
+    <Spanish>Solo en el modo de juego Brote. Déjalo vacío para el botín automático. O enumera lo que contiene cada alijo, separado por comas, como nombre de clase o clase:mín-máx, por ejemplo arifle_MX_F:1-1, 30Rnd_65x39_caseless_mag:3-6, FirstAidKit:2-4. Las clases que este juego no tenga se omiten.</Spanish>
+    <French>Mode de jeu Épidémie uniquement. Laissez vide pour le butin automatique. Ou listez ce que contient chaque cache, séparé par des virgules, sous la forme d'un nom de classe ou classe:min-max, par exemple arifle_MX_F:1-1, 30Rnd_65x39_caseless_mag:3-6, FirstAidKit:2-4. Les classes absentes de ce jeu sont ignorées.</French>
+    <Portuguese>Só no modo de jogo Surto. Deixe vazio para o saque automático. Ou liste o que cada esconderijo contém, separado por vírgulas, como nome de classe ou classe:mín-máx, por exemplo arifle_MX_F:1-1, 30Rnd_65x39_caseless_mag:3-6, FirstAidKit:2-4. Classes que este jogo não tem ficam de fora.</Portuguese>
+    <Russian>Только для режима «Эпидемия». Оставьте пустым для автоматической добычи. Или перечислите содержимое каждого тайника через запятую: имя класса или класс:мин-макс, например arifle_MX_F:1-1, 30Rnd_65x39_caseless_mag:3-6, FirstAidKit:2-4. Классы, которых нет в игре, пропускаются.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_OUTBREAK_CACHE_MARKER">
     <English>Supply cache</English>
+    <Chinesesimp>补给藏匿点</Chinesesimp>
+    <Chinese>補給藏匿點</Chinese>
+    <Spanish>Alijo de suministros</Spanish>
+    <French>Cache de ravitaillement</French>
+    <Portuguese>Esconderijo de suprimentos</Portuguese>
+    <Russian>Тайник с припасами</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_OUTBREAK_CACHE_MARKER_EMPTY">
     <English>Supply cache (empty)</English>
+    <Chinesesimp>补给藏匿点（空）</Chinesesimp>
+    <Chinese>補給藏匿點（已空）</Chinese>
+    <Spanish>Alijo de suministros (vacío)</Spanish>
+    <French>Cache de ravitaillement (vide)</French>
+    <Portuguese>Esconderijo de suprimentos (vazio)</Portuguese>
+    <Russian>Тайник с припасами (пуст)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_ZOMBIE_INFECTION_CAP">
     <English>Zombie Infection Cap:</English>
     <Chinesesimp>僵尸感染上限：</Chinesesimp>
     <Spanish>Límite de infección zombi:</Spanish>
+    <Chinese>殭屍感染上限：</Chinese>
+    <French>Plafond d'infection zombie:</French>
+    <Portuguese>Limite de infecção zumbi:</Portuguese>
+    <Russian>Лимит заражения зомби:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_ZOMBIE_INFECTION_CAP_COMMENT">
     <English>Outbreak game mode only. The most risen zombies standing at once. Risen zombies are not Virtual AI groups and are never virtualised when players leave, so this keeps a long fight from filling the map. While the cap is reached, the dead stay dead.</English>
     <Chinesesimp>仅限爆发游戏模式。同时存在的复活僵尸的最大数量。复活的僵尸不是虚拟AI小组，玩家离开时也不会被虚拟化，所以这能防止长时间的战斗让地图塞满僵尸。达到上限时，死者不会复活。</Chinesesimp>
     <Spanish>Solo en el modo de juego Brote. El máximo de zombis resucitados en pie a la vez. Los zombis resucitados no son grupos de la IA virtual y nunca se virtualizan cuando los jugadores se van, así que esto evita que un combate largo llene el mapa. Mientras se alcanza el límite, los muertos siguen muertos.</Spanish>
+    <Chinese>僅限爆發遊戲模式。同時最多有多少復活殭屍站著。復活的殭屍不是虛擬 AI 小組，玩家離開時永遠不會虛擬化，因此這能避免長時間戰鬥把地圖塞滿。達到上限時，死者就保持死亡。</Chinese>
+    <French>Mode de jeu Épidémie uniquement. Nombre maximal de zombies relevés debout en même temps. Les zombies relevés ne sont pas des groupes d'IA virtuelle et ne sont jamais virtualisés quand les joueurs partent, ceci évite donc qu'un long combat remplisse la carte. Tant que la limite est atteinte, les morts restent morts.</French>
+    <Portuguese>Só no modo de jogo Surto. O máximo de zumbis ressuscitados de pé ao mesmo tempo. Zumbis ressuscitados não são grupos de IA Virtual e nunca são virtualizados quando os jogadores vão embora, então isto evita que um combate longo encha o mapa. Enquanto o limite estiver atingido, os mortos continuam mortos.</Portuguese>
+    <Russian>Только для режима «Эпидемия». Максимум восставших зомби одновременно. Восставшие не входят в группы виртуального ИИ и не виртуализируются, когда игроки уходят, поэтому это не даёт долгому бою заполнить карту. Пока лимит достигнут, мёртвые остаются мёртвыми.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_PATHFINDING">
     <English>Pathfinding:</English>
-    <Chinesesimp>实验路径查找：</Chinesesimp>
+    <Chinesesimp>寻路:</Chinesesimp>
     <Spanish>Búsqueda de rutas:</Spanish>
+    <Chinese>尋路：</Chinese>
+    <French>Recherche de chemin:</French>
+    <Portuguese>Busca de caminho:</Portuguese>
+    <Russian>Поиск пути:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_PATHFINDING_COMMENT">
     <English>Profiles use intelligent pathing to reach their destinations, routing around terrain, water and dense areas instead of travelling in straight lines.\nEnabled by default. Set to No to fall back to straight-line movement if you prefer, or if you encounter an issue.</English>
-    <Chinesesimp>实验的!\n这项功能是高度实验性的,可能会破坏任务.\n如果发现任何问题,请禁用.\n配置文件将使用智能路径到达目的地.</Chinesesimp>
+    <Chinesesimp>配置文件使用智能寻路到达目的地，绕开地形、水域和密集区域，而不是直线行进。\n默认启用。如果你更喜欢直线移动，或遇到问题，设为否即可回退。</Chinesesimp>
     <Spanish>Los perfiles usan rutas inteligentes para llegar a su destino, rodeando el terreno, el agua y las zonas densas en lugar de ir en línea recta.\nActivado por defecto. Ponlo en No para volver al movimiento en línea recta si lo prefieres o si encuentras algún problema.</Spanish>
+    <Chinese>Profile 使用智慧尋路抵達目的地，繞過地形、水域和密集區域，而不是走直線。\n預設啟用。如果偏好直線移動或遇到問題，設為否即可改回直線。</Chinese>
+    <French>Les profils utilisent une recherche de chemin intelligente pour atteindre leurs destinations, en contournant le relief, l'eau et les zones denses au lieu d'aller en ligne droite.\nActivé par défaut. Choisissez Non pour revenir au déplacement en ligne droite si vous préférez, ou en cas de problème.</French>
+    <Portuguese>Os perfis usam busca de caminho inteligente para chegar aos destinos, contornando terreno, água e áreas densas em vez de viajar em linha reta.\nAtivado por padrão. Defina Não para voltar ao movimento em linha reta se preferir, ou se encontrar algum problema.</Portuguese>
+    <Russian>Профили используют умный поиск пути, обходя рельеф, воду и плотную застройку, а не двигаясь по прямой.\nВключено по умолчанию. «Нет» возвращает движение по прямой, если вы так хотите или столкнулись с проблемой.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_PATHFINDING_GRID">
     <English>Pathfinding Grid Size/Resolution:</English>
-    <Chinese>路徑搜尋網格大小／解析度:</Chinese>
+    <Chinese>尋路網格大小／解析度:</Chinese>
     <Chinesesimp>寻路网格大小/分辨率:</Chinesesimp>
     <Spanish>Tamaño/resolución de la cuadrícula de búsqueda de rutas:</Spanish>
     <French>Taille/résolution de la grille de recherche de chemin:</French>
     <Portuguese>Tamanho/Resolução da Malha de Navegação:</Portuguese>
     <Russian>Размер/разрешение сетки поиска пути:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_PATHFINDING_GRID_COMMENT">
     <English>Controls the resolution of the pathfinding grid.\n\nAuto (recommended) sizes the grid to this map automatically - no need to match a map size by hand. High detail / Balanced / Performance trade path accuracy against server load. (An exact grid size can still be forced from init.sqf if ever needed.)</English>
-    <Chinesesimp>实验的!\n这项功能是高度实验性的,可能会破坏任务.\n如果发现任何问题,请禁用.\n配置文件将使用智能路径到达目的地.</Chinesesimp>
+    <Chinesesimp>控制寻路网格的分辨率。\n\n自动（推荐）会根据本地图自动确定网格大小，无需手动匹配地图尺寸。高精度 / 均衡 / 性能在路径精度和服务器负载之间取舍。（如有需要，仍可在 init.sqf 中强制指定精确的网格大小。）</Chinesesimp>
     <Spanish>Controla la resolución de la cuadrícula de búsqueda de rutas.\n\nAutomática (recomendada) ajusta la cuadrícula a este mapa por sí sola, sin necesidad de igualar a mano el tamaño del mapa. Detalle alto / Equilibrado / Rendimiento equilibran la precisión de las rutas frente a la carga del servidor. (Si alguna vez hiciera falta, todavía se puede forzar un tamaño de cuadrícula exacto desde init.sqf.)</Spanish>
+    <Chinese>控制尋路網格的解析度。\n\n自動（建議）會依地圖自動決定網格大小，不必手動配合地圖尺寸。高細節／均衡／效能優先在路徑精確度和伺服器負載之間取捨。（需要時仍可從 init.sqf 強制指定確切網格大小。）</Chinese>
+    <French>Règle la résolution de la grille de recherche de chemin.\n\nAuto (recommandé) dimensionne automatiquement la grille sur cette carte - inutile de faire correspondre une taille de carte à la main. Haut niveau de détail / Équilibré / Performance arbitrent entre précision des trajets et charge du serveur. (Une taille de grille exacte peut toujours être imposée depuis init.sqf si nécessaire.)</French>
+    <Portuguese>Controla a resolução da grade de busca de caminho.\n\nAuto (recomendado) dimensiona a grade para este mapa automaticamente, sem precisar ajustar o tamanho do mapa à mão. Alto detalhe / Equilibrado / Desempenho trocam precisão do caminho por carga no servidor. (Um tamanho exato de grade ainda pode ser forçado pelo init.sqf, se um dia for preciso.)</Portuguese>
+    <Russian>Задаёт разрешение сетки поиска пути.\n\n«Авто» (рекомендуется) подбирает сетку под карту само - подбирать размер вручную не нужно. Варианты «высокая детализация», «баланс» и «производительность» задают соотношение точности пути и нагрузки на сервер. (Точный размер сетки по-прежнему можно задать из init.sqf, если понадобится.)</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_PATHFINDING_DRAWGRID">
     <English>Draw Pathfinding Grid:</English>
-    <Chinese>繪製路徑搜尋網格:</Chinese>
+    <Chinese>繪製尋路網格:</Chinese>
     <Chinesesimp>绘制寻路网格:</Chinesesimp>
     <Spanish>Dibujar cuadrícula de búsqueda de rutas:</Spanish>
     <French>Dessiner la grille de recherche de chemin:</French>
@@ -518,18 +957,32 @@
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_PATHFINDING_DRAWPATHS">
     <English>Draw Pathfinding Routes:</English>
-    <Chinese>繪製路徑搜尋路線:</Chinese>
+    <Chinese>繪製尋路路線:</Chinese>
     <Chinesesimp>绘制寻路路线:</Chinesesimp>
     <Spanish>Dibujar rutas de búsqueda de rutas:</Spanish>
     <French>Dessiner les itinéraires de recherche de chemin:</French>
     <Portuguese>Desenhar Rotas de Navegação:</Portuguese>
     <Russian>Отображать маршруты поиска пути:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_ROUTEMEMORY">
     <English>Route Memory:</English>
+    <Chinesesimp>路线记忆:</Chinesesimp>
+    <Chinese>路徑記憶：</Chinese>
+    <Spanish>Memoria de rutas:</Spanish>
+    <French>Mémoire des itinéraires:</French>
+    <Portuguese>Memória de rotas:</Portuguese>
+    <Russian>Память маршрутов:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_ROUTEMEMORY_COMMENT">
     <English>Routes on foot and by land vehicle remember where their side has lost men or vehicles, or come under attack, and go round those places for a while. The memory fades by half every two hours and starts empty when a saved game is loaded. Each route also varies a little, so groups sent the same way don't all walk the same line. Low: a little variation, dangerous ground up to three times dearer. High: more variation, up to five times dearer. Needs Pathfinding on. Default Off, which routes exactly as before.</English>
+    <Chinesesimp>步行和陆地载具的路线会记住己方损失人员或载具、或遭到攻击的地点，并在一段时间内绕开它们。记忆每两小时衰减一半，载入存档时从空白开始。每条路线还会略有变化，因此派往同一路线的小组不会都走同一条线。低：略有变化，危险区域代价最高为三倍。高：变化更多，最高为五倍。需要开启寻路。默认关闭，路线与以前完全一样。</Chinesesimp>
+    <Chinese>步行和陸上載具的路線會記住己方在哪裡損失人員或載具、或遭到攻擊，並在一段時間內繞開那些地方。記憶每兩小時減半，載入存檔時為空。每條路線也略有變化，讓派往同一處的小組不會全走同一條線。低：略有變化，危險地帶代價最多三倍。高：變化更大，最多五倍。需要啟用尋路。預設關閉，路線與以前完全相同。</Chinese>
+    <Spanish>Las rutas a pie y en vehículo terrestre recuerdan dónde su bando ha perdido hombres o vehículos, o ha sido atacado, y rodean esos lugares durante un tiempo. El recuerdo se reduce a la mitad cada dos horas y empieza vacío al cargar una partida guardada. Además, cada ruta varía un poco, para que los grupos enviados por el mismo camino no sigan todos la misma línea. Baja: poca variación, terreno peligroso hasta tres veces más caro. Alta: más variación, hasta cinco veces más caro. Necesita Búsqueda de rutas activada. Por defecto Desactivado, que traza las rutas exactamente como antes.</Spanish>
+    <French>Les trajets à pied et en véhicule terrestre retiennent les endroits où leur camp a perdu des hommes ou des véhicules, ou a été attaqué, et les contournent pendant un temps. La mémoire s'estompe de moitié toutes les deux heures et repart vide au chargement d'une partie sauvegardée. Chaque trajet varie aussi un peu, pour que des groupes envoyés au même endroit ne suivent pas tous la même ligne. Faible: peu de variation, terrain dangereux jusqu'à trois fois plus coûteux. Élevé: plus de variation, jusqu'à cinq fois plus coûteux. Nécessite la Recherche de chemin. Désactivé par défaut, ce qui trace les trajets exactement comme avant.</French>
+    <Portuguese>Rotas a pé e em veículos terrestres lembram onde o lado deles perdeu homens ou veículos, ou foi atacado, e contornam esses lugares por um tempo. A memória cai pela metade a cada duas horas e começa vazia quando um jogo salvo é carregado. Cada rota também varia um pouco, para que grupos enviados pelo mesmo caminho não andem todos na mesma linha. Baixo: pouca variação, terreno perigoso até três vezes mais caro. Alto: mais variação, até cinco vezes mais caro. Precisa de Busca de caminho ativada. Padrão Desativado, que traça as rotas exatamente como antes.</Portuguese>
+    <Russian>Маршруты пешком и на наземной технике помнят, где их сторона теряла людей или технику или попадала под атаку, и какое-то время обходят эти места. Память убывает вдвое каждые два часа и пуста после загрузки сохранения. Каждый маршрут ещё немного отличается, чтобы отправленные одним путём группы не шли по одной линии. Низкий: немного разброса, опасная местность до трёх раз «дороже». Высокий: больше разброса, до пяти раз дороже. Нужен включённый поиск пути. По умолчанию выключено - маршруты как раньше.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_PATHFINDING_DRAWPATHS_COMMENT">
@@ -544,7 +997,7 @@
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_PATHFINDING_DRAWGRID_ENABLE">
     <English>Activate Pathfinding Grid Drawing</English>
-    <Chinese>啟動路徑搜尋網格繪製</Chinese>
+    <Chinese>啟動尋路網格繪製</Chinese>
     <Chinesesimp>启用寻路网格绘制</Chinesesimp>
     <Spanish>Activar dibujo de la cuadrícula de búsqueda de rutas</Spanish>
     <French>Activer l'affichage de la grille de recherche de chemin</French>
@@ -554,7 +1007,7 @@
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_PATHFINDING_DRAWGRID_DISABLE">
     <English>Deactivate Pathfinding Grid Drawing</English>
-    <Chinese>關閉路徑搜尋網格繪製</Chinese>
+    <Chinese>關閉尋路網格繪製</Chinese>
     <Chinesesimp>关闭寻路网格绘制</Chinesesimp>
     <Spanish>Desactivar dibujo de la cuadrícula de búsqueda de rutas</Spanish>
     <French>Désactiver l'affichage de la grille de recherche de chemin</French>
@@ -564,7 +1017,7 @@
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_PATHFINDING_DRAWPATHS_ENABLE">
     <English>Activate Pathfinding Routes Drawing</English>
-    <Chinese>啟動路徑搜尋路線繪製</Chinese>
+    <Chinese>啟動尋路路線繪製</Chinese>
     <Chinesesimp>启用寻路路线绘制</Chinesesimp>
     <Spanish>Activar dibujo de rutas de búsqueda de rutas</Spanish>
     <French>Activer l'affichage des itinéraires de recherche de chemin</French>
@@ -574,17 +1027,22 @@
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_PATHFINDING_DRAWPATHS_DISABLE">
     <English>Deactivate Pathfinding Routes Drawing</English>
-    <Chinese>關閉路徑搜尋路線繪製</Chinese>
+    <Chinese>關閉尋路路線繪製</Chinese>
     <Chinesesimp>关闭寻路路线绘制</Chinesesimp>
     <Spanish>Desactivar dibujo de rutas de búsqueda de rutas</Spanish>
     <French>Désactiver l'affichage des itinéraires de recherche de chemin</French>
     <Portuguese>Desativar Desenho das Rotas de Navegação</Portuguese>
     <Russian>Деактивировать отображение маршрутов поиска пути</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_SEATRANSPORT">
     <English>Infantry Sea Transport:</English>
     <Chinesesimp>步兵海上运输：</Chinesesimp>
     <Spanish>Transporte marítimo de infantería:</Spanish>
+    <Chinese>步兵海上運輸：</Chinese>
+    <French>Transport maritime de l'infanterie:</French>
+    <Portuguese>Transporte marítimo de infantaria:</Portuguese>
+    <Russian>Морская перевозка пехоты:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_SEATRANSPORT_COMMENT">
@@ -596,10 +1054,15 @@
     <Portuguese>Permite que infantaria virtualizada atravesse águas abertas de barco quando não há rota terrestre até o objetivo. Automático: usa um barco apenas se a facção do grupo possuir um. Sempre: caso contrário, recorre a um barco genérico. Nunca: mantém a infantaria em terra e contorna a água. Padrão Automático.</Portuguese>
     <Russian>Позволяет виртуализированной пехоте пересекать открытую воду на лодке, если к их задаче нет сухопутного маршрута. Авто: использовать лодку, только если у фракции группы она есть. Всегда: иначе использовать обычную лодку. Никогда: держать пехоту на суше и прокладывать маршрут в обход воды. По умолчанию Авто.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_SMOOTHSPAWN">
     <English>Smooth Spawn:</English>
     <Chinesesimp>丝滑生成</Chinesesimp>
     <Spanish>Aparición progresiva:</Spanish>
+    <Chinese>平滑生成：</Chinese>
+    <French>Apparition fluide:</French>
+    <Portuguese>Spawn suave:</Portuguese>
+    <Russian>Плавный спавн:</Russian>
 </Key>
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_SMOOTHSPAWN_COMMENT">
     <English>Sleep values between spawning units to not overload engine</English>
@@ -610,7 +1073,7 @@
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_VEH_SETTLE">
     <English>Vehicle Spawn Settle (s):</English>
     <French>Stabilisation au spawn (s):</French>
-    <Portuguese>Estabilizacao no spawn (s):</Portuguese>
+    <Portuguese>Estabilização no spawn (s):</Portuguese>
     <Russian>Стабилизация при спавне (с):</Russian>
     <Spanish>Estabilizacion al spawn (s):</Spanish>
     <Chinese>車輛生成穩定 (秒):</Chinese>
@@ -620,7 +1083,7 @@
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_VEH_SETTLE_COMMENT">
     <English>Seconds of damage immunity granted to a profile-spawned vehicle after creation. The engine needs a brief window to resolve collisions and settle the vehicle's pose before damage takes effect; without it, vehicles spawning near terrain features sometimes explode immediately. The unified spawn-position validator covers the common cases by finding clear spots beforehand; this window catches residual edge cases where no clear spot was available and the vehicle landed on its original profile position. Higher values are safer but mean newly-spawned enemy vehicles are briefly invulnerable. Default 15 s.</English>
     <French>Nombre de secondes d'immunite aux degats accordees a un vehicule issu d'un profil apres sa creation. Le moteur a besoin d'une breve fenetre pour resoudre les collisions et stabiliser la pose du vehicule avant que les degats prennent effet; sans cela, les vehicules apparaissant pres d'elements de terrain explosent parfois immediatement. Le validateur unifie de position de spawn couvre les cas courants en trouvant des emplacements degages au prealable; cette fenetre rattrape les cas residuels ou aucun emplacement n'a ete trouve et le vehicule a atterri sur sa position de profil initiale. Des valeurs plus elevees sont plus surs mais signifient que les vehicules ennemis fraichement apparus sont brievement invulnerables. Par defaut: 15 s.</French>
-    <Portuguese>Segundos de imunidade a danos concedidos a um veiculo gerado a partir de um perfil apos a sua criacao. O motor precisa de uma breve janela para resolver colisoes e estabilizar a pose do veiculo antes de o dano produzir efeito ; sem ela, veiculos que surgem proximos de elementos do terreno por vezes explodem imediatamente. O validador unificado de posicao de spawn cobre os casos comuns ao encontrar pontos livres com antecedencia ; esta janela apanha os casos residuais em que nao havia ponto livre e o veiculo aterrou na sua posicao original de perfil. Valores mais altos sao mais seguros mas significam que os veiculos inimigos recem-criados ficam brevemente invulneraveis. Padrao: 15 s.</Portuguese>
+    <Portuguese>Segundos de imunidade a danos concedidos a um veículo gerado a partir de um perfil após a sua criação. O motor do jogo precisa de uma breve janela para resolver colisões e estabilizar a posição do veículo antes que o dano tenha efeito; sem ela, veículos que surgem perto de elementos do terreno às vezes explodem imediatamente. O validador unificado de posição de spawn cobre os casos comuns ao encontrar pontos livres com antecedência; esta janela cobre os casos restantes em que não havia ponto livre e o veículo ficou na posição original do perfil. Valores mais altos são mais seguros, mas deixam os veículos inimigos recém-criados brevemente invulneráveis. Padrão: 15 s.</Portuguese>
     <Russian>Сколько секунд защиты от урона получает транспорт, появившийся из профиля, сразу после создания. Движку нужно небольшое окно, чтобы разрешить коллизии и стабилизировать позу транспорта до того, как урон начнёт действовать ; без этого транспорт, появляющийся рядом с элементами местности, иногда взрывается сразу. Единый валидатор позиции спавна покрывает обычные случаи, заранее находя свободные точки ; это окно ловит остаточные случаи, когда свободной точки не нашлось, и транспорт оказался на своей исходной позиции профиля. Большие значения безопаснее, но означают, что только что появившийся вражеский транспорт ненадолго неуязвим. По умолчанию 15 с.</Russian>
     <Spanish>Segundos de inmunidad al dano concedidos a un vehiculo generado desde un perfil tras su creacion. El motor necesita una breve ventana para resolver colisiones y estabilizar la pose del vehiculo antes de que el dano surta efecto ; sin ella, los vehiculos que aparecen cerca de elementos del terreno a veces explotan de inmediato. El validador unificado de posicion de spawn cubre los casos comunes al encontrar puntos despejados con antelacion ; esta ventana captura los casos residuales en los que no habia punto despejado y el vehiculo aterrizo en su posicion original de perfil. Valores mas altos son mas seguros, pero significa que los vehiculos enemigos recien aparecidos son brevemente invulnerables. Predeterminado: 15 s.</Spanish>
     <Chinese>由設定檔生成車輛時,生成後給予的傷害免疫秒數。引擎需要短暫窗口來處理碰撞並使車輛姿態穩定,之後傷害才會生效;若無此窗口,在地形物件附近生成的車輛偶爾會立即爆炸。統一生成位置驗證器透過事先尋找乾淨位置覆蓋常見情況;此窗口處理殘餘狀況 — 找不到乾淨位置時,車輛落在原始設定檔位置。較高的值更安全,但代表剛生成的敵方車輛短暫無敵。預設:15 秒。</Chinese>
@@ -650,7 +1113,7 @@
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_VEH_SETTLE_15">
     <English>15 seconds (default)</English>
     <French>15 secondes (par defaut)</French>
-    <Portuguese>15 segundos (padrao)</Portuguese>
+    <Portuguese>15 segundos (padrão)</Portuguese>
     <Russian>15 секунд (по умолчанию)</Russian>
     <Spanish>15 segundos (predeterminado)</Spanish>
     <Chinese>15 秒 (預設)</Chinese>
@@ -766,28 +1229,64 @@
     <Portuguese>Quando ativado, marcadores periódicos no mapa APENAS PARA ADMIN / ZEUS mostram a posição de cada perfil virtualizado + ativo com cor do lado, ícone de tipo e etiqueta detalhada (estado ativo/virtualizado, veículo ou unidade, lado, classe, contagem de waypoints). Jogadores não-admin / não-Zeus não veem nada. Desativado em produção - sem custo quando desativado. Atualização a cada 5s. NOTA: isto é separado do atributo "Ativar depuração" acima, que emite marcadores GLOBAIS visíveis para todos os jogadores. Se ambos estiverem ativos, os dois conjuntos de marcadores sobrepõem-se; desative "Ativar depuração" se quiser apenas a vista de admin. Alternar em tempo real com: ALiVE_debugVirtualisedProfiles = true; publicVariable "ALiVE_debugVirtualisedProfiles";</Portuguese>
     <Russian>Когда включено, периодические маркеры на карте ТОЛЬКО ДЛЯ АДМИНОВ / ZEUS показывают позицию каждого виртуализированного + активного профиля с цветом стороны, значком типа и подробной меткой (состояние активный/виртуализированный, транспорт или единица, сторона, класс, количество маршрутных точек). Игроки не-админы / не-Zeus ничего не видят. Отключено в продакшене - не имеет затрат, когда отключено. Обновление каждые 5с. ПРИМЕЧАНИЕ: это отдельно от атрибута "Включить отладку" выше, который испускает ГЛОБАЛЬНЫЕ маркеры, видимые всем игрокам. Если оба включены, два набора маркеров перекрываются; отключите "Включить отладку", если нужен только админ-вид. Переключать вживую: ALiVE_debugVirtualisedProfiles = true; publicVariable "ALiVE_debugVirtualisedProfiles";</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_VIRTUALISE">
     <English>Virtualise Groups In Radius</English>
     <Spanish>Virtualizar grupos en un radio</Spanish>
+    <Chinesesimp>虚拟化半径内的小组</Chinesesimp>
+    <Chinese>虛擬化半徑內的小組</Chinese>
+    <French>Virtualiser les groupes dans un rayon</French>
+    <Portuguese>Virtualizar grupos no raio</Portuguese>
+    <Russian>Виртуализировать группы в радиусе</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_VIRTUALISE_PROMPT">
     <English>Virtualise unprofiled AI groups in this area.</English>
     <Spanish>Virtualiza los grupos de IA sin perfil de esta zona.</Spanish>
+    <Chinesesimp>虚拟化此区域内未建档的 AI 小组。</Chinesesimp>
+    <Chinese>虛擬化此區域內未建檔的 AI 小組。</Chinese>
+    <French>Virtualiser les groupes d'IA sans profil dans cette zone.</French>
+    <Portuguese>Virtualiza os grupos de IA sem perfil nesta área.</Portuguese>
+    <Russian>Виртуализировать в этом районе группы ИИ без профиля.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_VIRTUALISE_RADIUS">
     <English>Radius (m):</English>
     <Spanish>Radio (m):</Spanish>
+    <Chinesesimp>半径 (米):</Chinesesimp>
+    <Chinese>半徑（公尺）：</Chinese>
+    <French>Rayon (m):</French>
+    <Portuguese>Raio (m):</Portuguese>
+    <Russian>Радиус (м):</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_VIRTUALISE_INVALID_RADIUS">
     <English>Enter a radius greater than zero.</English>
     <Spanish>Introduce un radio mayor que cero.</Spanish>
+    <Chinesesimp>请输入大于零的半径。</Chinesesimp>
+    <Chinese>請輸入大於零的半徑。</Chinese>
+    <French>Saisissez un rayon supérieur à zéro.</French>
+    <Portuguese>Digite um raio maior que zero.</Portuguese>
+    <Russian>Введите радиус больше нуля.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_VIRTUALISE_NO_PROFILE_SYSTEM">
     <English>Virtual AI System is not running.</English>
     <Spanish>El sistema de IA virtual no está en funcionamiento.</Spanish>
+    <Chinesesimp>虚拟人工智能系统未运行。</Chinesesimp>
+    <Chinese>虛擬 AI 系統未運作。</Chinese>
+    <French>Le système d'IA virtuelle n'est pas actif.</French>
+    <Portuguese>O Sistema de IA Virtual não está ativo.</Portuguese>
+    <Russian>Система виртуального ИИ не запущена.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_VIRTUALISE_COMPLETE">
     <English>ALiVE: Virtualised %1 group(s) and %2 vehicle(s).</English>
     <Spanish>ALiVE: virtualizados %1 grupo(s) y %2 vehículo(s).</Spanish>
+    <Chinesesimp>ALiVE：已虚拟化 %1 个小组和 %2 辆载具。</Chinesesimp>
+    <Chinese>ALiVE：已虛擬化 %1 個小組和 %2 輛載具。</Chinese>
+    <French>ALiVE: %1 groupe(s) et %2 véhicule(s) virtualisés.</French>
+    <Portuguese>ALiVE: %1 grupo(s) e %2 veículo(s) virtualizados.</Portuguese>
+    <Russian>ALiVE: виртуализировано групп: %1, техники: %2.</Russian>
 </Key>
 </Container></Package></Project>

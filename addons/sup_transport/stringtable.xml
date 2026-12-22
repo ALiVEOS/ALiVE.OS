@@ -12,41 +12,61 @@
     <Portuguese>Apoio de combate do jogador (transporte)</Portuguese>
     <Russian>Боевая поддержка игрока (транспорт)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_TRANSPORT_COMMENT">
     <English>Transport Module for ALiVE Combat Support</English>
     <Chinesesimp>用于ALiVE战斗支援的运输模块</Chinesesimp>
     <Spanish>Módulo de transporte para el apoyo de combate de ALiVE</Spanish>
+    <Chinese>ALiVE 戰鬥支援用運輸模組</Chinese>
+    <French>Module de transport pour le Soutien de combat ALiVE</French>
+    <Portuguese>Módulo de Transporte do ALiVE Combat Support</Portuguese>
+    <Russian>Транспортный модуль для боевой поддержки ALiVE</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_TRANSPORT_USAGE">
     <English>Place the module and sync it to a Player Combat Support module. The aircraft is built at the module, or sync an aircraft you placed to this module and it is used where it stands. An empty one is given a crew.</English>
-    <Chinese>放置此模組並將其同步至玩家戰鬥支援模組。</Chinese>
-    <Chinesesimp>放置该模块并将其同步至玩家战斗支援模块。</Chinesesimp>
-    <Spanish>Coloque el módulo y sincronícelo con un módulo de Apoyo de Combate para Jugadores.</Spanish>
-    <French>Placez le module et synchronisez-le avec un module Soutien au combat joueur.</French>
-    <Portuguese>Posicione o módulo e sincronize-o a um módulo de Suporte de Combate do Jogador.</Portuguese>
-    <Russian>Разместите модуль и синхронизируйте его с модулем поддержки игрока в бою.</Russian>
+    <Chinese>放置此模組並同步到玩家戰鬥支援模組。飛行器在模組處建立，或把你放置的飛行器同步到此模組，就在原地使用。空機會配上乘員。</Chinese>
+    <Chinesesimp>放置本模块并同步到玩家战斗支援模块。飞机会在模块处生成；或把你放置的飞机同步到本模块，就在原地使用它。无人的飞机会配上乘员。</Chinesesimp>
+    <Spanish>Coloca el módulo y sincronízalo con un módulo Apoyo de combate para jugadores. La aeronave se construye en el módulo, o sincroniza con este módulo una que hayas colocado y se usará donde está. Una vacía recibe tripulación.</Spanish>
+    <French>Placez le module et synchronisez-le avec un module Soutien de combat joueur. L'aéronef est construit sur le module, ou synchronisez avec ce module un aéronef que vous avez placé: il est utilisé là où il se trouve. Un appareil vide reçoit un équipage.</French>
+    <Portuguese>Coloque o módulo e sincronize-o a um módulo Apoio de combate do jogador. A aeronave é montada no módulo, ou sincronize a este módulo uma aeronave que você colocou, e ela é usada onde estiver. Uma vazia recebe uma tripulação.</Portuguese>
+    <Russian>Разместите модуль и синхронизируйте его с модулем «Боевая поддержка игрока». Самолёт строится у модуля, или синхронизируйте с этим модулем свой самолёт, и он используется там, где стоит. Пустому дают экипаж.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_TRANSPORT_CALLSIGN">
     <English>Callsign</English>
     <Chinesesimp>呼号</Chinesesimp>
     <Spanish>Indicativo</Spanish>
+    <Chinese>呼號</Chinese>
+    <French>Indicatif</French>
+    <Portuguese>Indicativo</Portuguese>
+    <Russian>Позывной</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_TRANSPORT_CALLSIGN_DESC">
     <English>Enter the Callsign, ensure that it is unique</English>
     <Chinesesimp>输入呼号,确保它是唯一的</Chinesesimp>
     <Spanish>Introduce el indicativo; asegúrate de que sea único</Spanish>
+    <Chinese>輸入呼號，確保它是唯一的</Chinese>
+    <French>Saisissez l'indicatif et vérifiez qu'il est unique</French>
+    <Portuguese>Digite o Indicativo e garanta que seja único</Portuguese>
+    <Russian>Введите позывной, убедитесь, что он уникален</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_TRANSPORT_TYPE">
     <English>Transport Vehicle Type</English>
     <Chinesesimp>运输车辆类型</Chinesesimp>
     <Spanish>Tipo de vehículo de transporte</Spanish>
+    <Chinese>運輸載具類型</Chinese>
+    <French>Type de véhicule de transport</French>
+    <Portuguese>Tipo de veículo de transporte</Portuguese>
+    <Russian>Тип транспортной машины</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_TRANSPORT_TYPE_DESC">
     <English>Pick the vehicle from the list of suitable classes across all loaded factions (use the Side button to narrow the list). Type a classname into Custom Vehicle Classname for vehicles the list doesn't show.</English>
-    <Chinese>從所有已載入陣營的適用類別清單中選取載具（使用「陣營」按鈕縮小清單範圍）。若清單未列出所需載具，可在「自訂載具類別名稱」中輸入類別名稱。</Chinese>
-    <Chinesesimp>从所有已加载阵营的适用类别列表中选择载具(使用阵营按钮缩小列表范围)。若列表中未显示所需载具,可在“自定义载具类名”中输入其类名。</Chinesesimp>
+    <Chinese>從所有已載入派系的適用類別清單中選取載具（使用「陣營」按鈕縮小清單範圍）。若清單未列出所需載具，可在「自訂載具類別名稱」中輸入類別名稱。</Chinese>
+    <Chinesesimp>从所有已加载派系的适用类名列表中选择载具(使用阵营按钮缩小列表范围)。若列表中未显示所需载具,可在“自定义载具类名”中输入其类名。</Chinesesimp>
     <Spanish>Elija el vehículo de la lista de clases adecuadas de todas las facciones cargadas (use el botón de Bando para acotar la lista). Escriba un nombre de clase en Nombre de clase de vehículo personalizado para vehículos que la lista no muestre.</Spanish>
     <French>Choisissez le véhicule dans la liste des classes adaptées, toutes factions chargées confondues (utilisez le bouton Camp pour restreindre la liste). Saisissez un nom de classe dans Nom de classe de véhicule personnalisé pour les véhicules absents de la liste.</French>
     <Portuguese>Escolha o veículo na lista de classes adequadas entre todas as facções carregadas (use o botão Lado para restringir a lista). Digite um nome de classe em Nome de Classe do Veículo Personalizado para veículos que não aparecem na lista.</Portuguese>
@@ -92,10 +112,15 @@
     <Portuguese>Altura de surgimento acima do nível do mar, para conveses de porta-aviões (ex.: o addon Nimitz). Valores de 0 ou menores fazem o ativo surgir no solo.</Portuguese>
     <Russian>Высота появления над уровнем моря, для палуб авианосцев (например, аддон Nimitz). Значения 0 или ниже создают средство на земле.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_TRANSPORT_CODE">
     <English>Code</English>
     <Chinesesimp>代码</Chinesesimp>
     <Spanish>Código</Spanish>
+    <Chinese>程式碼</Chinese>
+    <French>Code</French>
+    <Portuguese>Código</Portuguese>
+    <Russian>Код</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_TRANSPORT_CODE_DESC">
@@ -107,10 +132,15 @@
     <Portuguese>Código executado no veículo gerado; use "this" para referenciá-lo. Comandos separados por ; são executados de forma independente.</Portuguese>
     <Russian>Код, выполняемый на появившейся технике; используйте "this" для ссылки на неё. Операторы, разделённые ";", выполняются независимо друг от друга.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_TRANSPORT_SLINGLOADING">
     <English>Slingloading</English>
     <Chinesesimp>绳索吊装</Chinesesimp>
     <Spanish>Carga suspendida</Spanish>
+    <Chinese>吊掛</Chinese>
+    <French>Transport sous élingue</French>
+    <Portuguese>Carga externa</Portuguese>
+    <Russian>Внешняя подвеска грузов</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_TRANSPORT_SLINGLOADING_DESC">
@@ -160,7 +190,7 @@
     <Spanish>Cuando está activado, este activo solicitará reabastecimiento a LOGCOM al alcanzar los umbrales de munición, combustible o daño. Cada reabastecimiento se extrae del fondo de fuerzas de la Logística Militar, el mismo fondo usado para los refuerzos de OPCOM. Requiere un módulo de Logística Militar.</Spanish>
     <French>Une fois activé, cet élément demandera un ravitaillement au LOGCOM lorsque les seuils de munitions, de carburant ou de dommages sont atteints. Chaque ravitaillement puise dans le pool de forces de la Logistique militaire - le même pool que celui utilisé pour les renforts OPCOM. Nécessite un module Logistique militaire.</French>
     <Portuguese>Quando ativado, este ativo solicitará ressuprimento ao LOGCOM quando os limiares de munição, combustível ou dano forem atingidos. Cada ressuprimento é retirado do conjunto de forças da Logística Militar - o mesmo conjunto usado para reforços do OPCOM. Requer um módulo de Logística Militar.</Portuguese>
-    <Russian>При включении это средство будет запрашивать снабжение у LOGCOM при достижении пороговых значений боезапаса, топлива или повреждений. Каждая поставка снабжения расходует пул сил военной логистики — тот же пул, что используется для подкреплений OPCOM. Требуется модуль военной логистики.</Russian>
+    <Russian>При включении это средство будет запрашивать снабжение у LOGCOM при достижении пороговых значений боезапаса, топлива или повреждений. Каждая поставка снабжения расходует резерв сил военной логистики — тот же резерв, что используется для подкреплений OPCOM. Требуется модуль военной логистики.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_TRANSPORT_LOGISTICSSOURCE">

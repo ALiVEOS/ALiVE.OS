@@ -2,29 +2,85 @@
 <Project name="Arma3">
 <Package name="ALiVE">
 <Container name="STR_DN">
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ML_FORCE_POOL_TYPED">
     <English>Typed (set below)</English>
+    <Chinesesimp>手动填写（在下面设置）</Chinesesimp>
+    <Chinese>手動輸入（下方設定）</Chinese>
+    <Spanish>Escrito (definido abajo)</Spanish>
+    <French>Saisi (réglé ci-dessous)</French>
+    <Portuguese>Digitado (defina abaixo)</Portuguese>
+    <Russian>Заданный вручную (ниже)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ML_FORCE_POOL_DYNAMIC_TYPED">
     <English>Dynamic, from typed (set below)</English>
+    <Chinesesimp>动态，基于手动数值（在下面设置）</Chinesesimp>
+    <Chinese>動態，以輸入值為起點（下方設定）</Chinese>
+    <Spanish>Dinámico, desde lo escrito (abajo)</Spanish>
+    <French>Dynamique, à partir du saisi (ci-dessous)</French>
+    <Portuguese>Dinâmico, a partir do digitado (abaixo)</Portuguese>
+    <Russian>Динамический, от заданного (ниже)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ML_FORCE_POOL_TYPED_VALUE">
     <English>Force Pool (typed):</English>
+    <Chinesesimp>兵力池（手动）:</Chinesesimp>
+    <Chinese>兵力池（手動輸入）：</Chinese>
+    <Spanish>Reserva de fuerzas (escrita):</Spanish>
+    <French>Réserve de forces (saisie):</French>
+    <Portuguese>Reserva de forças (digitada):</Portuguese>
+    <Russian>Резерв сил (вручную):</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ML_FORCE_POOL_TYPED_VALUE_COMMENT">
     <English>The force pool to start with when Force Pool is set to Typed or to Dynamic, from typed: any number, 0 or more. With Dynamic, from typed it then rises or falls as objectives are taken or lost. Ignored for the other Force Pool choices.</English>
+    <Chinesesimp>当“兵力池”设为“手动填写”或“动态，基于手动数值”时，开局使用的兵力池：任意数字，0 或更大。设为“动态，基于手动数值”时，之后会随目标的占领或丢失而增减。其他“兵力池”选项忽略此项。</Chinesesimp>
+    <Chinese>當兵力池設為手動輸入或「動態，以輸入值為起點」時的起始兵力池：任意數字，0 以上。使用「動態，以輸入值為起點」時，之後會隨目標的佔領或失去而增減。其他兵力池選項會忽略此值。</Chinese>
+    <Spanish>La reserva de fuerzas inicial cuando Reserva de fuerzas está en Escrito o en Dinámico, desde lo escrito: cualquier número, 0 o más. Con Dinámico, desde lo escrito, luego sube o baja según se toman o pierden objetivos. Se ignora en las demás opciones de Reserva de fuerzas.</Spanish>
+    <French>Réserve de forces de départ quand Réserve de forces est réglée sur Saisi ou sur Dynamique, à partir du saisi: n'importe quel nombre, 0 ou plus. Avec Dynamique, à partir du saisi, elle monte ou descend ensuite selon les objectifs pris ou perdus. Ignoré pour les autres choix de Réserve de forces.</French>
+    <Portuguese>A reserva de forças inicial quando a Reserva de forças está definida como Digitado ou como Dinâmico, a partir do digitado: qualquer número, 0 ou mais. Com Dinâmico, a partir do digitado, ela depois sobe ou desce conforme objetivos são tomados ou perdidos. Ignorada nas outras opções de Reserva de forças.</Portuguese>
+    <Russian>Начальный резерв сил, когда «Резерв сил» стоит на «Заданный вручную» или «Динамический, от заданного»: любое число от 0. В динамическом от заданного он затем растёт или падает по мере захвата и потери объектов. Для остальных вариантов резерва сил не учитывается.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ML_ON_EACH_SPAWN">
     <English>On unit spawn (SQF):</English>
+    <Chinesesimp>单位生成时 (SQF):</Chinesesimp>
+    <Chinese>單位生成時（SQF）：</Chinese>
+    <Spanish>Al generar unidad (SQF):</Spanish>
+    <French>À l'apparition d'une unité (SQF):</French>
+    <Portuguese>Ao gerar unidade (SQF):</Portuguese>
+    <Russian>При создании юнита (SQF):</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ML_ON_EACH_SPAWN_COMMENT">
     <English>SQF code run on each soldier of the reinforcements, crews and resupply groups this module sends, as Military Placement does for its forces. _this = [unit, profileID, side, faction]. Runs on the server in a scheduled thread, so use remoteExec for anything players should see. Example: _this params ["_unit"]; _unit setSkill 0.6;</English>
+    <Chinesesimp>对本模块派出的增援、乘员和补给小组中的每名士兵运行的 SQF 代码，就像军事部署对其部队所做的一样。_this = [unit, profileID, side, faction]。在服务器的调度线程中运行，所以玩家应看到的效果请用 remoteExec。例如：_this params ["_unit"]; _unit setSkill 0.6;</Chinesesimp>
+    <Chinese>在此模組派出的增援、乘員和補給小隊的每名士兵身上執行的 SQF 程式碼，如同軍事部署對其部隊所做的一樣。_this = [unit, profileID, side, faction]。在伺服器上以排程執行緒執行，因此玩家要看到的內容請使用 remoteExec。例如：_this params ["_unit"]; _unit setSkill 0.6;</Chinese>
+    <Spanish>Código SQF que se ejecuta en cada soldado de los grupos de refuerzo, tripulaciones y reabastecimiento que envía este módulo, como hace Colocación militar con sus fuerzas. _this = [unit, profileID, side, faction]. Se ejecuta en el servidor en un hilo programado, así que usa remoteExec para todo lo que deban ver los jugadores. Ejemplo: _this params ["_unit"]; _unit setSkill 0.6;</Spanish>
+    <French>Code SQF exécuté sur chaque soldat des renforts, équipages et groupes de ravitaillement envoyés par ce module, comme le fait Déploiement militaire pour ses forces. _this = [unit, profileID, side, faction]. S'exécute sur le serveur dans un thread planifié: utilisez donc remoteExec pour tout ce que les joueurs doivent voir. Exemple: _this params ["_unit"]; _unit setSkill 0.6;</French>
+    <Portuguese>Código SQF executado em cada soldado dos reforços, tripulações e grupos de reabastecimento que este módulo envia, como o Posicionamento militar faz com as forças dele. _this = [unit, profileID, side, faction]. Roda no servidor em uma thread agendada, então use remoteExec para qualquer coisa que os jogadores devam ver. Exemplo: _this params ["_unit"]; _unit setSkill 0.6;</Portuguese>
+    <Russian>Код SQF, выполняемый для каждого солдата подкреплений, экипажей и групп снабжения, отправляемых этим модулем, так же как «Военное размещение» делает для своих сил. _this = [unit, profileID, side, faction]. Выполняется на сервере в планируемом потоке, поэтому для всего, что должны видеть игроки, используйте remoteExec. Пример: _this params ["_unit"]; _unit setSkill 0.6;</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ML_ON_EACH_SPAWN_ONCE">
     <English>Run once per group:</English>
+    <Chinesesimp>每个小组执行一次:</Chinesesimp>
+    <Chinese>每個小組執行一次：</Chinese>
+    <Spanish>Ejecutar una vez por grupo:</Spanish>
+    <French>Exécuter une fois par groupe:</French>
+    <Portuguese>Executar uma vez por grupo:</Portuguese>
+    <Russian>Выполнить один раз для группы:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ML_ON_EACH_SPAWN_ONCE_COMMENT">
     <English>Yes (the default): the code runs once for each group, when it first spawns. No: it runs every time the group spawns back in from being virtual, which keeps anything it adds to the soldiers in place.</English>
+    <Chinesesimp>是（默认）：代码对每个小组只在首次生成时运行一次。否：小组每次从虚拟状态重新生成时都运行，这样代码给士兵添加的东西会一直保留。</Chinesesimp>
+    <Chinese>是（預設）：程式碼在每個小隊首次生成時執行一次。否：每次小隊從虛擬狀態重新生成時都執行，可讓它加到士兵身上的東西持續存在。</Chinese>
+    <Spanish>Sí (por defecto): el código se ejecuta una vez por grupo, cuando aparece por primera vez. No: se ejecuta cada vez que el grupo vuelve a aparecer tras estar virtualizado, lo que mantiene todo lo que añade a los soldados.</Spanish>
+    <French>Oui (par défaut): le code s'exécute une fois par groupe, à sa première apparition. Non: il s'exécute chaque fois que le groupe réapparaît après avoir été virtuel, ce qui conserve sur les soldats tout ce qu'il ajoute.</French>
+    <Portuguese>Sim (o padrão): o código roda uma vez para cada grupo, quando ele surge pela primeira vez. Não: roda toda vez que o grupo ressurge depois de virtual, o que mantém no lugar o que ele adiciona aos soldados.</Portuguese>
+    <Russian>Да (по умолчанию): код выполняется один раз для каждой группы при первом появлении. Нет: выполняется каждый раз, когда группа снова появляется из виртуального состояния, и всё, что код добавляет солдатам, сохраняется.</Russian>
 </Key>
 <Key ID="STR_ALIVE_ML">
     <English>Military Logistics</English>
@@ -44,9 +100,10 @@
     <Portuguese>Logística militar estratégica</Portuguese>
     <Russian>Стратегическая военная логистика</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ML_DEBUG">
     <English>Enable Debug:</English>
-    <Chinese>啟用調試：</Chinese>
+    <Chinese>啟用除錯：</Chinese>
     <Chinesesimp>启用调试：</Chinesesimp>
     <Spanish>Activar depuración:</Spanish>
     <French>Activer le débogage:</French>
@@ -62,10 +119,11 @@
     <Portuguese>Ativa a depuração do módulo de Logística militar — registra no diag_log solicitações de reforço, deduções do pool e atribuições de transporte.</Portuguese>
     <Russian>Включает отладку модуля «Военная логистика» — запись в diag_log запросов подкреплений, списаний из пула и назначений транспорта.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ML_PERSISTENT">
     <English>Persistent:</English>
     <Chinese>持久化：</Chinese>
-    <Chinesesimp>持久变量：</Chinesesimp>
+    <Chinesesimp>持久性：</Chinesesimp>
     <Spanish>Persistente:</Spanish>
     <French>Persistant:</French>
     <Portuguese>Persistente:</Portuguese>
@@ -98,14 +156,35 @@
     <Portuguese>Usado pelos Comandantes IA sincronizados com este módulo. Define o limite de força no qual o Comandante IA solicita reforços. Agressivo (90%) = solicita cedo, ainda perto da força total. Moderado (75%) = solicita quando notavelmente enfraquecido. Conservador (50%) = só solicita quando muito reduzido. Não é usado por um comandante de Insurgência (Assimétrico). Padrão (75%) mantém a configuração que um comandante tenha de uma missão anterior, ou então 75%.</Portuguese>
     <Russian>Используется ИИ-командирами, синхронизированными с этим модулем. Задаёт порог силы, при котором ИИ-командир запрашивает подкрепления. Агрессивно (90%) = запрашивает рано, ещё при почти полной силе. Умеренно (75%) = запрашивает при заметном ослаблении. Консервативно (50%) = запрашивает только при сильном истощении. Командир в режиме «Повстанцы (асимметричный)» этот параметр не использует. «По умолчанию (75%)» сохраняет настройку командира из старой миссии, иначе 75%.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ML_REINF_THRESHOLD_TYPED">
     <English>Reinforcements, exact (%):</English>
+    <Chinesesimp>增援，精确值 (%):</Chinesesimp>
+    <Chinese>增援（精確值，%）：</Chinese>
+    <Spanish>Refuerzos, exactos (%):</Spanish>
+    <French>Renforts, valeur exacte (%):</French>
+    <Portuguese>Reforços, exato (%):</Portuguese>
+    <Russian>Подкрепления, точно (%):</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ML_REINF_MATCH_ENEMY">
     <English>Reinforcements Match the Enemy</English>
+    <Chinesesimp>增援匹配敌军</Chinesesimp>
+    <Chinese>增援比照敵軍</Chinese>
+    <Spanish>Los refuerzos igualan al enemigo</Spanish>
+    <French>Renforts adaptés à l'ennemi</French>
+    <Portuguese>Reforços acompanham o inimigo</Portuguese>
+    <Russian>Подкрепления под стать противнику</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ML_REINF_THRESHOLD_TYPED_COMMENT">
     <English>Used by the AI Commanders synced to this module. Type the force strength, 0 to 100, at which the AI Commander asks for reinforcements, to use instead of the setting above. Leave it empty to use the setting above. 1 or less is read as a fraction (0.8 is 80%).</English>
+    <Chinesesimp>供同步到本模块的 AI 指挥官使用。填写 AI 指挥官请求增援时的部队兵力（0 到 100），用来代替上面的设置。留空则使用上面的设置。1 或更小按小数处理（0.8 即 80%）。</Chinesesimp>
+    <Chinese>供同步到此模組的 AI 指揮官使用。輸入 AI 指揮官請求增援時的兵力強度，0 到 100，用來取代上方設定。留空則使用上方設定。1 或更小視為小數（0.8 即 80%）。</Chinese>
+    <Spanish>Lo usan los comandantes IA sincronizados con este módulo. Escribe la fuerza, de 0 a 100, a la que el comandante IA pide refuerzos, para usarla en lugar del ajuste de arriba. Déjalo vacío para usar el ajuste de arriba. 1 o menos se lee como una fracción (0.8 es 80%).</Spanish>
+    <French>Utilisé par les Commandants IA synchronisés avec ce module. Saisissez l'effectif, de 0 à 100, à partir duquel le Commandant IA demande des renforts, pour remplacer le réglage ci-dessus. Laissez vide pour utiliser le réglage ci-dessus. 1 ou moins est lu comme une fraction (0.8 vaut 80 %).</French>
+    <Portuguese>Usado pelos Comandantes IA sincronizados a este módulo. Digite a força, de 0 a 100, na qual o Comandante IA pede reforços, para usar no lugar da configuração acima. Deixe vazio para usar a configuração acima. 1 ou menos é lido como fração (0.8 é 80%).</Portuguese>
+    <Russian>Используется ИИ-командирами, синхронизированными с этим модулем. Введите силу войск от 0 до 100, при которой ИИ-командир просит подкрепление, вместо настройки выше. Оставьте пустым, чтобы использовать настройку выше. 1 и меньше читается как доля (0,8 это 80%).</Russian>
 </Key>
 <Key ID="STR_ALIVE_ML_REINF_MATCH_ENEMY_COMMENT">
     <English>Used by the AI Commanders synced to this module. Any commander that doesn't start the mission as Insurgency (Asymmetric). No (the default) replaces losses type for type: lose three tanks and it asks for three tanks. Yes shapes each request around what this commander's units have seen of the enemy in the last 30 minutes. Half still replaces its own losses and the other half follows the enemy mix, so a commander facing tanks asks for armour even if it only lost infantry. It can ask for a type it didn't start with, as long as its faction has groups of that type and Military Logistics is allowed to send them. It never asks for more groups than it has lost, nor more than it is short of its starting strength. With nothing seen it replaces losses as before. Aircraft are left to the Military Air Component Commander, and landing from a ship is not affected.</English>
@@ -146,24 +225,25 @@
     <Portuguese>Estática</Portuguese>
     <Russian>Статическая</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ML_FORCE_POOL">
     <English>Force Pool (groups):</English>
     <Chinese>力量池（組）：</Chinese>
-    <Chinesesimp>力量池（组）：</Chinesesimp>
+    <Chinesesimp>兵力池（组）：</Chinesesimp>
     <Spanish>Pool de fuerzas (grupos):</Spanish>
     <French>Réserve de forces (groupes):</French>
     <Portuguese>Pool de forças (grupos):</Portuguese>
-    <Russian>Пул сил (группы):</Russian>
+    <Russian>Резерв сил (группы):</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ML_FORCE_POOL_COMMENT">
     <English>Total reinforcement budget in groups, shared by every faction this module serves. Each group sent comes out of the pool, and so does each resupply convoy sent to artillery, combat support or air commander assets (1 to 10, about 2% of what is left); once it's empty, reinforcement requests are refused. Dynamic = the pool is set from the total priority of the objectives the side holds, and rises or falls as objectives are taken or lost. Dynamic, from typed = the same, but it starts at the number in Force Pool (typed). Infinite = effectively unlimited (100000). Fixed numeric values cap reinforcements at that group total.</English>
-    <Chinese>以「組」為單位的增援總預算，由此模組服務的所有陣營共用。每派出一個組就從力量池中扣除，派往砲兵、戰鬥支援或空中指揮官資產的每支補給車隊也會扣除（1 到 10，約為剩餘量的 2%）；池耗盡後，增援請求將被拒絕。動態 = 力量池依己方所持目標的總優先級設定，並隨目標的奪取或失去而增減。無限 = 實際上無上限（100000）。固定數值將增援限制在該組總數。</Chinese>
-    <Chinesesimp>以「组」为单位的增援总预算，由此模块服务的所有阵营共用。每派出一个组就从力量池中扣除，派往炮兵、战斗支援或空中指挥官资产的每支补给车队也会扣除（1 到 10，约为剩余量的 2%）；池耗尽后，增援请求将被拒绝。动态 = 力量池依己方所持目标的总优先级设定，并随目标的夺取或失去而增减。无限 = 实际上无上限（100000）。固定数值将增援限制在该组总数。</Chinesesimp>
-    <Spanish>Presupuesto total de refuerzos en grupos, compartido por todas las facciones a las que sirve este módulo. Cada grupo enviado se descuenta del pool, y también cada convoy de reabastecimiento enviado a artillería, apoyo de combate o medios del comandante aéreo (de 1 a 10, aproximadamente el 2% de lo que queda); cuando se vacía, se rechazan las solicitudes de refuerzo. Dinámica = el pool se fija según la prioridad total de los objetivos que controla el bando, y sube o baja al tomar o perder objetivos. Infinita = prácticamente ilimitada (100000). Los valores numéricos fijos limitan los refuerzos a ese total de grupos.</Spanish>
-    <French>Budget total de renforts en groupes, partagé par toutes les factions que sert ce module. Chaque groupe envoyé est déduit de la réserve, tout comme chaque convoi de ravitaillement envoyé à l'artillerie, au soutien de combat ou aux moyens du commandant aérien (de 1 à 10, environ 2% de ce qui reste); une fois celle-ci épuisée, les demandes de renforts sont refusées. Dynamique = la réserve est fixée d'après la priorité totale des objectifs tenus par le camp, et augmente ou diminue quand des objectifs sont pris ou perdus. Illimitée = pratiquement sans limite (100000). Les valeurs numériques fixes plafonnent les renforts à ce total de groupes.</French>
-    <Portuguese>Orçamento total de reforços em grupos, compartilhado por todas as facções que este módulo atende. Cada grupo enviado é descontado do pool, assim como cada comboio de reabastecimento enviado à artilharia, ao apoio de combate ou aos meios do comandante aéreo (de 1 a 10, cerca de 2% do que resta); quando ele se esgota, os pedidos de reforço são recusados. Dinâmico = o pool é definido pela prioridade total dos objetivos que o lado controla, e sobe ou desce conforme objetivos são tomados ou perdidos. Infinito = praticamente ilimitado (100000). Valores numéricos fixos limitam os reforços a esse total de grupos.</Portuguese>
-    <Russian>Общий бюджет подкреплений в группах, общий для всех фракций, которые обслуживает этот модуль. Каждая отправленная группа вычитается из пула, как и каждая колонна снабжения, отправленная к артиллерии, средствам боевой поддержки или авиации воздушного командира (от 1 до 10, около 2% от остатка); когда пул исчерпан, запросы подкреплений отклоняются. Динамический = пул задаётся по суммарному приоритету удерживаемых стороной объектов и растёт или уменьшается по мере захвата или потери объектов. Бесконечный = практически без ограничений (100000). Фиксированные числовые значения ограничивают подкрепления этим количеством групп.</Russian>
+    <Chinese>以小隊計的增援總預算，由此模組服務的所有派系共用。每派出一個小隊都從兵力池扣除，派往砲兵、戰鬥支援或空中指揮官資產的每支補給車隊也一樣（1 到 10，約剩餘量的 2%）；一旦用完，增援請求會被拒絕。動態 = 兵力池依該陣營佔領目標的總優先級設定，並隨目標的佔領或失去而增減。動態，以輸入值為起點 = 同上，但起始值為兵力池（手動輸入）中的數字。無限 = 實際上不設限（100000）。固定數值會將增援上限定在該小隊總數。</Chinese>
+    <Chinesesimp>增援总预算（以小组计），本模块服务的所有派系共用。每派出一个小组都从兵力池扣除，向炮兵、战斗支援或空中指挥官资产派出的每支补给车队也一样（1 到 10，约为剩余量的 2%）；兵力池耗尽后，增援请求会被拒绝。动态 = 兵力池根据本阵营占领目标的总优先级设定，并随目标的占领或丢失而增减。动态，基于手动数值 = 相同，但从“兵力池（手动）”中的数字开始。无限的 = 实际上没有上限（100000）。固定数值则把增援限制在该小组总数。</Chinesesimp>
+    <Spanish>Presupuesto total de refuerzos en grupos, compartido por todas las facciones que atiende este módulo. Cada grupo enviado sale de la reserva, igual que cada convoy de reabastecimiento enviado a la artillería, al apoyo de combate o a los medios del comandante aéreo (de 1 a 10, en torno al 2% de lo que quede); cuando se agota, se rechazan las peticiones de refuerzos. Dinámica = la reserva se fija según la prioridad total de los objetivos que controla el bando, y sube o baja según se toman o pierden objetivos. Dinámico, desde lo escrito = lo mismo, pero empieza en el número de Reserva de fuerzas (escrita). Infinita = ilimitada a efectos prácticos (100000). Los valores numéricos fijos limitan los refuerzos a ese total de grupos.</Spanish>
+    <French>Budget total de renforts en groupes, partagé par toutes les factions que ce module sert. Chaque groupe envoyé est prélevé sur la réserve, tout comme chaque convoi de ravitaillement envoyé à l'artillerie, au soutien de combat ou aux moyens du commandant aérien (1 à 10, environ 2 % de ce qui reste); une fois la réserve vide, les demandes de renforts sont refusées. Dynamique = la réserve est fixée d'après la priorité totale des objectifs tenus par le camp, et monte ou descend selon les objectifs pris ou perdus. Dynamique, à partir du saisi = identique, mais elle démarre au nombre indiqué dans Réserve de forces (saisie). Illimitée = pratiquement sans limite (100000). Les valeurs numériques fixes plafonnent les renforts à ce total de groupes.</French>
+    <Portuguese>Orçamento total de reforços em grupos, compartilhado por todas as facções atendidas por este módulo. Cada grupo enviado sai da reserva, assim como cada comboio de reabastecimento enviado a meios de artilharia, apoio de combate ou do comandante do componente aéreo (1 a 10, cerca de 2% do que resta); quando ela se esgota, os pedidos de reforço são recusados. Dinâmico = a reserva é definida pela prioridade total dos objetivos que o lado controla, e sobe ou desce conforme objetivos são tomados ou perdidos. Dinâmico, a partir do digitado = o mesmo, mas começa com o número em Reserva de forças (digitada). Infinito = praticamente ilimitado (100000). Valores numéricos fixos limitam os reforços a esse total de grupos.</Portuguese>
+    <Russian>Общий бюджет подкреплений в группах, общий для всех фракций этого модуля. Каждая отправленная группа расходует резерв, как и каждый конвой снабжения артиллерии, боевой поддержки или средств воздушного командующего (от 1 до 10, около 2% остатка); когда он пуст, в подкреплениях отказывают. «Динамический» = резерв задаётся суммарным приоритетом удерживаемых стороной объектов и растёт или падает при их захвате и потере. «Динамический, от заданного» = то же, но начинается с числа из «Резерв сил (вручную)». «Бесконечный» = практически без ограничений (100000). Фиксированные числа ограничивают подкрепления этим количеством групп.</Russian>
 </Key>
 <Key ID="STR_ALIVE_ML_FORCE_POOL_DYNAMIC">
     <English>Dynamic</English>
@@ -345,41 +425,45 @@
     <Portuguese>Permite reforços blindados</Portuguese>
     <Russian>Разрешает бронетанковые подкрепления</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ML_ALLOW_HELI">
     <English>Reinforce with Helicopters:</English>
-    <Chinese>允許直升機：</Chinese>
-    <Chinesesimp>允许直升机：</Chinesesimp>
-    <Spanish>Permitir helicópteros:</Spanish>
-    <French>Autoriser hélicoptères:</French>
-    <Portuguese>Permitir helicópteros:</Portuguese>
-    <Russian>Разрешить вертолёты:</Russian>
+    <Chinese>使用直升機增援：</Chinese>
+    <Chinesesimp>使用直升机增援：</Chinesesimp>
+    <Spanish>Reforzar con helicópteros:</Spanish>
+    <French>Renforcer par hélicoptère:</French>
+    <Portuguese>Reforçar com helicópteros:</Portuguese>
+    <Russian>Подкрепления на вертолётах:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ML_ALLOW_HELI_COMMENT">
     <English>Whether an AI commander's reinforcement request may include helicopters as delivered assets. This does not affect helicopters used to fly troops in, which are chosen separately. MACC (Air Tasking Orders) aircraft replacements are also delivered regardless of this setting.</English>
-    <Chinese>允許直升機增援</Chinese>
-    <Chinesesimp>允许直升机增援</Chinesesimp>
-    <Spanish>Permite refuerzos en helicóptero</Spanish>
-    <French>Autorise les renforts en hélicoptère</French>
-    <Portuguese>Permite reforços de helicóptero</Portuguese>
-    <Russian>Разрешает подкрепления на вертолётах</Russian>
+    <Chinese>AI 指揮官的增援請求是否可以包含作為交付資產的直升機。這不影響用來運送部隊的直升機，那些是另外選擇的。MACC（空中任務命令）的飛行器補充無論此設定如何都會交付。</Chinese>
+    <Chinesesimp>AI 指挥官的增援请求是否可以把直升机作为交付资产。这不影响用于空运部队的直升机，那些另行选择。无论此项如何设置，MACC（空中任务指令）的飞机补充也照常交付。</Chinesesimp>
+    <Spanish>Si la petición de refuerzos de un comandante IA puede incluir helicópteros como medios entregados. No afecta a los helicópteros usados para transportar tropas, que se eligen aparte. Las sustituciones de aeronaves del MACC (órdenes de tareas aéreas) también se entregan sea cual sea este ajuste.</Spanish>
+    <French>Indique si la demande de renforts d'un commandant IA peut inclure des hélicoptères parmi les moyens livrés. Cela ne concerne pas les hélicoptères servant à transporter les troupes, choisis séparément. Les remplacements d'appareils du MACC (ordres de mission aérienne) sont aussi livrés quel que soit ce réglage.</French>
+    <Portuguese>Se o pedido de reforços de um comandante IA pode incluir helicópteros como meios entregues. Isto não afeta os helicópteros usados para levar tropas, que são escolhidos à parte. As reposições de aeronaves do MACC (Air Tasking Orders) também são entregues independentemente desta configuração.</Portuguese>
+    <Russian>Может ли запрос подкрепления от ИИ-командира включать вертолёты в качестве доставляемой техники. Не влияет на вертолёты для переброски войск, они выбираются отдельно. Замена авиации MACC (Air Tasking Orders) доставляется независимо от этой настройки.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ML_ALLOW_PLANE">
     <English>Reinforce with Planes:</English>
-    <Chinese>允許飛機：</Chinese>
-    <Chinesesimp>允许飞机：</Chinesesimp>
-    <Spanish>Permitir aviones:</Spanish>
-    <French>Autoriser avions:</French>
-    <Portuguese>Permitir aviões:</Portuguese>
-    <Russian>Разрешить самолёты:</Russian>
+    <Chinese>使用飛機增援：</Chinese>
+    <Chinesesimp>使用固定翼增援:</Chinesesimp>
+    <Spanish>Reforzar con aviones:</Spanish>
+    <French>Renforts par avions:</French>
+    <Portuguese>Reforçar com aviões:</Portuguese>
+    <Russian>Подкрепления на самолётах:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ML_ALLOW_PLANE_COMMENT">
     <English>Whether an AI commander's reinforcement request may include planes as delivered assets. This does not affect aircraft used to airdrop or transport troops, which are chosen separately. MACC (Air Tasking Orders) aircraft replacements are also delivered regardless of this setting.</English>
-    <Chinese>允許飛機增援</Chinese>
-    <Chinesesimp>允许飞机增援</Chinesesimp>
-    <Spanish>Permite refuerzos en avión</Spanish>
-    <French>Autorise les renforts en avion</French>
-    <Portuguese>Permite reforços de avião</Portuguese>
-    <Russian>Разрешает подкрепления на самолётах</Russian>
+    <Chinese>AI 指揮官的增援請求是否可以包含作為交付資產的飛機。這不影響用來空投或運送部隊的飛行器，那些是另外選擇的。MACC（空中任務命令）的飛行器補充無論此設定如何都會交付。</Chinese>
+    <Chinesesimp>AI 指挥官的增援请求是否可以把固定翼飞机作为交付资产。这不影响用于空投或运输部队的飞机，那些另行选择。无论此项如何设置，MACC（空中任务指令）的飞机补充也照常交付。</Chinesesimp>
+    <Spanish>Si la petición de refuerzos de un comandante IA puede incluir aviones como medios entregados. No afecta a las aeronaves usadas para lanzar o transportar tropas, que se eligen aparte. Las sustituciones de aeronaves del MACC (órdenes de tareas aéreas) también se entregan sea cual sea este ajuste.</Spanish>
+    <French>Indique si la demande de renforts d'un commandant IA peut inclure des avions parmi les moyens livrés. Cela ne concerne pas les appareils servant à parachuter ou transporter les troupes, choisis séparément. Les remplacements d'appareils du MACC (ordres de mission aérienne) sont aussi livrés quel que soit ce réglage.</French>
+    <Portuguese>Se o pedido de reforços de um comandante IA pode incluir aviões como meios entregues. Isto não afeta as aeronaves usadas para lançar ou transportar tropas, que são escolhidas à parte. As reposições de aeronaves do MACC (Air Tasking Orders) também são entregues independentemente desta configuração.</Portuguese>
+    <Russian>Может ли запрос подкрепления от ИИ-командира включать самолёты в качестве доставляемой техники. Не влияет на самолёты для десантирования и переброски войск, они выбираются отдельно. Замена авиации MACC (Air Tasking Orders) доставляется независимо от этой настройки.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ML_EXCLUDE_KINDS">
@@ -395,23 +479,51 @@
 <Key ID="STR_ALIVE_ML_EXCLUDE_KINDS_COMMENT">
     <English>Comma-separated list of CfgVehicles class names. Each entry can be either a broad parent kind (e.g. Tank, Plane, Helicopter) OR a specific vehicle classname (e.g. B_MBT_01_TUSK_F). Any reinforcement group containing a unit whose vehicle matches or inherits from one of the listed classes is excluded from the candidate pool. Mix freely to block whole categories or pick off individual problem vehicles, without disabling the higher-level Allow toggles above. Empty = nothing excluded.</English>
     <Chinese>以逗號分隔的 CfgVehicles 類別名稱清單。每一項可填入廣泛的父類別 (例如 Tank、Plane、Helicopter),或特定的載具類別名稱 (例如 B_MBT_01_TUSK_F)。任何增援小組若包含載具符合或繼承自所列類別的單位,將從候選池中排除。可自由混用,以封鎖整個類別或針對個別問題載具,無需停用上方的允許開關。留空 = 不排除任何項目。</Chinese>
-    <Chinesesimp>以逗号分隔的 CfgVehicles 类别名称清单。每一项可填入广泛的父类别 (例如 Tank、Plane、Helicopter),或特定的载具类别名称 (例如 B_MBT_01_TUSK_F)。任何增援小组若包含载具符合或继承自所列类别的单位,将从候选池中排除。可自由混用,以封锁整个类别或针对个别问题载具,无需停用上方的允许开关。留空 = 不排除任何项目。</Chinesesimp>
+    <Chinesesimp>以逗号分隔的 CfgVehicles 类名清单。每一项可填入广泛的父类别 (例如 Tank、Plane、Helicopter),或特定的载具类名 (例如 B_MBT_01_TUSK_F)。任何增援小组若包含载具符合或继承自所列类别的单位,将从候选池中排除。可自由混用,以封锁整个类别或针对个别问题载具,无需停用上方的允许开关。留空 = 不排除任何项目。</Chinesesimp>
     <Spanish>Lista separada por comas de nombres de clases de CfgVehicles. Cada entrada puede ser una categoría padre amplia (p. ej. Tank, Plane, Helicopter) O un classname de vehículo específico (p. ej. B_MBT_01_TUSK_F). Cualquier grupo de refuerzo que contenga una unidad cuyo vehículo coincida o herede de una de las clases listadas queda excluido del conjunto de candidatos. Mezcla libremente para bloquear categorías enteras o vehículos problemáticos individuales, sin desactivar los conmutadores Permitir de arriba. Vacío = nada excluido.</Spanish>
     <French>Liste séparée par des virgules de noms de classes CfgVehicles. Chaque entrée peut être soit une catégorie parente large (ex. Tank, Plane, Helicopter), soit un classname de véhicule spécifique (ex. B_MBT_01_TUSK_F). Tout groupe de renfort contenant une unité dont le véhicule correspond ou hérite de l'une des classes listées est exclu du vivier de candidats. Mélangez librement pour bloquer des catégories entières ou cibler des véhicules problématiques précis, sans désactiver les bascules Autoriser ci-dessus. Vide = rien d'exclu.</French>
     <Portuguese>Lista separada por vírgulas de nomes de classes do CfgVehicles. Cada entrada pode ser uma categoria pai ampla (ex. Tank, Plane, Helicopter) OU um classname de veículo específico (ex. B_MBT_01_TUSK_F). Qualquer grupo de reforço que contenha uma unidade cujo veículo corresponda ou herde de uma das classes listadas é excluído do conjunto de candidatos. Misture livremente para bloquear categorias inteiras ou alvejar veículos problemáticos específicos, sem desativar os interruptores Permitir acima. Vazio = nada excluído.</Portuguese>
     <Russian>Список через запятую имён классов CfgVehicles. Каждая запись может быть как широкой родительской категорией (например, Tank, Plane, Helicopter), так и конкретным именем класса техники (например, B_MBT_01_TUSK_F). Любая группа подкрепления, содержащая юнит, чей транспорт совпадает или наследуется от одного из перечисленных классов, исключается из пула кандидатов. Свободно сочетайте, чтобы заблокировать целые категории или отдельные проблемные машины, не отключая переключатели «Разрешить» выше. Пусто = ничего не исключено.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ML_TRUCK_POOL_CAP">
     <English>Trucks Kept per Supply Point:</English>
+    <Chinesesimp>每个补给点保留卡车数:</Chinesesimp>
+    <Chinese>每個補給點保留卡車數：</Chinese>
+    <Spanish>Camiones por punto de suministro:</Spanish>
+    <French>Camions gardés par point de ravitaillement:</French>
+    <Portuguese>Caminhões por ponto de suprimento:</Portuguese>
+    <Russian>Грузовиков на пункт снабжения:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ML_TRUCK_POOL_CAP_COMMENT">
     <English>0 (default): every ground delivery brings new trucks, which go once it's done. Above 0: each faction keeps up to this many trucks at each supply point. They drive back after a delivery and carry the next one, a delivery waits for enough of them to be free, and a truck that's lost is replaced at a cost of 1 to the force pool.</English>
+    <Chinesesimp>0（默认）：每次地面运送都使用新卡车，任务完成后卡车消失。大于 0：每个派系在每个补给点最多保留这么多辆卡车。它们送完货后开回来运下一批，运送任务会等到有足够的空闲卡车；损失的卡车会以兵力池 1 点的代价补充。</Chinesesimp>
+    <Chinese>0（預設）：每次地面運送都調來新卡車，完成後離開。大於 0：每個派系在每個補給點最多保有這麼多卡車。卡車送完貨後開回來載下一批，運送會等到有足夠的卡車空出來，損失的卡車會以兵力池 1 點的代價補充。</Chinese>
+    <Spanish>0 (por defecto): cada entrega terrestre trae camiones nuevos, que se van al terminar. Más de 0: cada facción mantiene hasta ese número de camiones en cada punto de suministro. Regresan tras una entrega y llevan la siguiente, una entrega espera a que haya suficientes libres, y un camión perdido se sustituye con un coste de 1 de la reserva de fuerzas.</Spanish>
+    <French>0 (par défaut): chaque livraison terrestre amène de nouveaux camions, qui repartent une fois la livraison faite. Au-dessus de 0: chaque faction garde jusqu'à ce nombre de camions à chaque point de ravitaillement. Ils rentrent après une livraison et assurent la suivante, une livraison attend qu'assez d'entre eux soient libres, et un camion perdu est remplacé pour un coût de 1 sur la réserve de forces.</French>
+    <Portuguese>0 (padrão): cada entrega terrestre traz caminhões novos, que somem quando ela termina. Acima de 0: cada facção mantém até essa quantidade de caminhões em cada ponto de suprimento. Eles voltam após uma entrega e levam a próxima, uma entrega espera até haver caminhões livres suficientes, e um caminhão perdido é substituído ao custo de 1 da reserva de forças.</Portuguese>
+    <Russian>0 (по умолчанию): каждая наземная доставка приводит новые грузовики, которые исчезают после выполнения. Больше 0: каждая фракция держит до стольких грузовиков на каждом пункте снабжения. После доставки они возвращаются и везут следующую, доставка ждёт, пока освободится достаточно грузовиков, а потерянный заменяется за 1 из резерва сил.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ML_TRUCK_POOL_MAX_WAIT">
     <English>Longest Wait for Trucks (s):</English>
+    <Chinesesimp>卡车最长等待时间 (秒):</Chinesesimp>
+    <Chinese>等待卡車最長時間（秒）：</Chinese>
+    <Spanish>Espera máxima de camiones (s):</Spanish>
+    <French>Attente maximale de camions (s):</French>
+    <Portuguese>Espera máxima por caminhões (s):</Portuguese>
+    <Russian>Макс. ожидание грузовиков (с):</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ML_TRUCK_POOL_MAX_WAIT_COMMENT">
     <English>With trucks kept per supply point, the longest a ground delivery waits for enough of them to be free, in seconds. After that it brings its own extra trucks, which go once it's done. Default 600.</English>
+    <Chinesesimp>当每个补给点保留卡车时，地面运送最多等待足够空闲卡车的秒数。超时后改用自己额外的卡车，任务完成后这些卡车消失。默认 600。</Chinesesimp>
+    <Chinese>在每個補給點保有卡車時，地面運送最多等待足夠卡車空出多少秒。之後改用自己額外的卡車，完成後離開。預設 600。</Chinese>
+    <Spanish>Cuando se mantienen camiones por punto de suministro, el tiempo máximo, en segundos, que una entrega terrestre espera a que haya suficientes libres. Después trae sus propios camiones extra, que se van al terminar. Por defecto 600.</Spanish>
+    <French>Quand des camions sont gardés par point de ravitaillement, temps maximal en secondes qu'une livraison terrestre attend qu'assez d'entre eux soient libres. Passé ce délai, elle amène ses propres camions supplémentaires, qui repartent une fois la livraison faite. Par défaut 600.</French>
+    <Portuguese>Com caminhões mantidos por ponto de suprimento, o máximo que uma entrega terrestre espera, em segundos, até haver caminhões livres suficientes. Depois disso, ela traz caminhões extras próprios, que somem quando ela termina. Padrão 600.</Portuguese>
+    <Russian>Если на пунктах снабжения держатся грузовики: наибольшее время в секундах, которое наземная доставка ждёт освобождения нужного числа. После этого она приводит дополнительные свои грузовики, которые исчезают после выполнения. По умолчанию 600.</Russian>
 </Key>
 <Key ID="STR_ALIVE_ML_ENABLE_AIR_TRANSPORT">
     <English>Enable Air Transport:</English>
@@ -447,7 +559,7 @@
     <Chinese>運送可使用哪些飛機。陣營與派系（預設）：使用派系自己的直升機與運輸機，只有在派系沒有可勝任的機型時才使用同方的飛機。僅派系：只用派系自己的，絕不使用同方的；沒有時，AI 指揮官的增援改走陸路，玩家的請求則不派飛機，以降落傘或直接放置在目的地送達。下方的「覆寫空運載具」清單以派系為鍵，因此其項目在兩種設定下都算作派系自己的飛機。</Chinese>
     <Chinesesimp>运送可使用哪些飞机。阵营与派系（默认）：使用派系自己的直升机与运输机，只有在派系没有可胜任的机型时才使用同方的飞机。仅派系：只用派系自己的，绝不使用同方的；没有时，AI 指挥官的增援改走陆路，玩家的请求则不派飞机，以降落伞或直接放置在目的地送达。下方的“覆写空运载具”清单以派系为键，因此其项目在两种设置下都算作派系自己的飞机。</Chinesesimp>
     <Spanish>Qué aeronaves puede usar una entrega. Bando y facción (predeterminado): los helicópteros y aviones de transporte de la propia facción, y los del bando solo cuando la facción no tiene ninguno propio para la tarea. Solo facción: los de la propia facción y nunca los del bando; sin ninguno, los refuerzos del comandante IA llegan por tierra y el pedido de un jugador llega sin aeronave, en paracaídas o colocado en el destino. La lista Override transporte aéreo de abajo va por facción, así que sus entradas cuentan como propias de la facción en ambos casos.</Spanish>
-    <French>Quels aéronefs une livraison peut utiliser. Camp et Faction (par défaut): les hélicoptères et avions de transport de la faction elle-même, et ceux du camp seulement si la faction n'en a aucun pour la tâche. Faction uniquement: ceux de la faction et jamais ceux du camp; sans aucun, les renforts du commandant IA arrivent par la route et la commande d'un joueur arrive sans aéronef, en parachute ou posée à destination. La liste Override transport aérien ci-dessous est indexée par faction, ses entrées comptent donc comme celles de la faction dans les deux cas.</French>
+    <French>Quels aéronefs une livraison peut utiliser. Camp et Faction (par défaut): les hélicoptères et avions de transport de la faction elle-même, et ceux du camp seulement si la faction n'en a aucun pour la tâche. Faction uniquement: ceux de la faction et jamais ceux du camp; sans aucun, les renforts du commandant IA arrivent par la route et la commande d'un joueur arrive sans aéronef, en parachute ou posée à destination. La liste Remplacer transport aérien ci-dessous est indexée par faction, ses entrées comptent donc comme celles de la faction dans les deux cas.</French>
     <Portuguese>Que aeronaves uma entrega pode usar. Lado e facção (padrão): os helicópteros e aviões de transporte da própria facção, e os do lado apenas quando a facção não tem nenhum próprio para a tarefa. Apenas facção: os da própria facção e nunca os do lado; sem nenhum, os reforços do comandante IA chegam por terra e o pedido de um jogador chega sem aeronave, de paraquedas ou colocado no destino. A lista Override transporte aéreo abaixo é por facção, por isso as suas entradas contam como da própria facção em ambos os casos.</Portuguese>
     <Russian>Какие летательные аппараты может использовать доставка. Сторона и фракция (по умолчанию): собственные вертолёты и транспортные самолёты фракции, а технику стороны только тогда, когда у фракции нет своей подходящей. Только фракция: только своя техника фракции и никогда техника стороны; если её нет, подкрепления ИИ-командира идут по земле, а заказ игрока прибывает без летательного аппарата, на парашюте или сразу в точке назначения. Список «Перекрыть авиатранспорт» ниже задаётся по фракциям, поэтому его записи в обоих случаях считаются собственными для фракции.</Russian>
 </Key>
@@ -484,6 +596,12 @@
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ML_HELI_DEPART_AIRFIELD_COMMENT">
     <English>No (default): transport helicopters launch from the supply network's held objective nearest the force HQ, as before. Yes: helicopter insertions and combat paradrops launch from, and return to, the nearest friendly airfield instead (a held objective within 1000m of a runway), when one exists; if none qualifies the default departure is used.</English>
+    <Chinesesimp>否（默认）：运输直升机照旧从补给网络中离部队指挥部最近的占领目标起飞。是：直升机投送和战斗伞降改从最近的友方机场（跑道 1000 米内的占领目标）起飞并返回（如果有）；没有符合条件的则使用默认出发点。</Chinesesimp>
+    <Chinese>否（預設）：運輸直升機和以往一樣，從最靠近部隊指揮部的補給網佔領目標起飛。是：直升機投送與戰鬥空降改由最近的友方機場起飛並返回（佔領目標位於跑道 1000 公尺內），若有的話；若沒有符合條件的機場，使用預設起飛點。</Chinese>
+    <Spanish>No (por defecto): los helicópteros de transporte despegan desde el objetivo controlado de la red de suministro más cercano al cuartel general de la fuerza, como antes. Sí: las inserciones en helicóptero y los saltos de combate despegan desde el aeródromo aliado más cercano, y regresan a él (un objetivo controlado a menos de 1000 m de una pista), cuando existe; si ninguno cumple, se usa la salida por defecto.</Spanish>
+    <French>Non (par défaut): les hélicoptères de transport décollent, comme avant, de l'objectif tenu du réseau de ravitaillement le plus proche du QG de la force. Oui: les insertions héliportées et les parachutages de combat partent de l'aérodrome ami le plus proche (un objectif tenu à moins de 1000 m d'une piste), et y reviennent, quand il y en a un; si aucun ne convient, le point de départ par défaut est utilisé.</French>
+    <Portuguese>Não (padrão): os helicópteros de transporte decolam do objetivo controlado da rede de suprimento mais próximo do QG da força, como antes. Sim: inserções por helicóptero e lançamentos de paraquedistas decolam do aeródromo amigo mais próximo, e voltam para lá (um objetivo controlado a até 1000m de uma pista), quando existe um; se nenhum servir, usa-se a partida padrão.</Portuguese>
+    <Russian>Нет (по умолчанию): транспортные вертолёты вылетают с удерживаемого объекта сети снабжения, ближайшего к штабу сил, как раньше. Да: высадки с вертолётов и боевые десантирования вылетают с ближайшего дружественного аэродрома (удерживаемый объект в пределах 1000 м от ВПП) и возвращаются туда, если он есть; если подходящего нет, используется обычная точка вылета.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ML_CUSTOM_MODE">
@@ -511,7 +629,7 @@
     <Chinese>覆寫陸運載具：</Chinese>
     <Chinesesimp>覆写陆运载具：</Chinesesimp>
     <Spanish>Override transporte terrestre:</Spanish>
-    <French>Override transport terrestre:</French>
+    <French>Remplacer transport terrestre:</French>
     <Portuguese>Override transporte terrestre:</Portuguese>
     <Russian>Перекрыть наземный транспорт:</Russian>
 </Key>
@@ -531,7 +649,7 @@
     <Chinese>覆寫空運載具：</Chinese>
     <Chinesesimp>覆写空运载具：</Chinesesimp>
     <Spanish>Override transporte aéreo:</Spanish>
-    <French>Override transport aérien:</French>
+    <French>Remplacer transport aérien:</French>
     <Portuguese>Override transporte aéreo:</Portuguese>
     <Russian>Перекрыть авиатранспорт:</Russian>
 </Key>
@@ -551,7 +669,7 @@
     <Chinese>覆寫空投容器：</Chinese>
     <Chinesesimp>覆写空投容器：</Chinesesimp>
     <Spanish>Override contenedores de paracaídas:</Spanish>
-    <French>Override conteneurs largués:</French>
+    <French>Remplacer conteneurs largués:</French>
     <Portuguese>Override contêineres de paraquedas:</Portuguese>
     <Russian>Перекрыть десантные контейнеры:</Russian>
 </Key>
@@ -574,38 +692,115 @@
     <Portuguese>Coloque um módulo de Logística militar para reforçar e reabastecer as facções sob o controle do módulo Comandante IA militar sincronizado.</Portuguese>
     <Russian>Разместите модуль «Военная логистика», чтобы пополнять и снабжать фракции под управлением синхронизированного модуля «Военный ИИ-командир».</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ML_FORCE_POOL_INCOME">
     <English>Income per Held Objective:</English>
+    <Chinesesimp>每个占领目标的收入:</Chinesesimp>
+    <Chinese>每個佔領目標的收入：</Chinese>
+    <Spanish>Ingresos por objetivo tomado:</Spanish>
+    <French>Revenu par objectif tenu:</French>
+    <Portuguese>Renda por objetivo mantido:</Portuguese>
+    <Russian>Доход за удерживаемый объект:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ML_FORCE_POOL_INCOME_COMMENT">
     <English>Force pool added for each objective this side holds, every Income Interval. 0 turns income off. Not paid with an Infinite force pool.</English>
+    <Chinesesimp>每个“收入间隔”内，本阵营每占领一个目标就向兵力池增加的数量。0 表示关闭收入。兵力池为无限时不发放。</Chinesesimp>
+    <Chinese>本陣營每佔領一個目標，每個收入間隔增加的兵力池。0 表示關閉收入。兵力池為無限時不發放。</Chinese>
+    <Spanish>Reserva de fuerzas que se añade por cada objetivo que controla este bando, en cada intervalo de ingresos. 0 desactiva los ingresos. No se paga con una reserva de fuerzas infinita.</Spanish>
+    <French>Réserve de forces ajoutée pour chaque objectif tenu par ce camp, à chaque Intervalle de revenu. 0 désactive le revenu. Non versé avec une réserve de forces Illimitée.</French>
+    <Portuguese>Reserva de forças somada por cada objetivo que este lado controla, a cada Intervalo de renda. 0 desliga a renda. Não é paga com uma Reserva de forças infinita.</Portuguese>
+    <Russian>Резерв сил, добавляемый за каждый удерживаемый этой стороной объект в каждый интервал дохода. 0 отключает доход. Не начисляется при бесконечном резерве сил.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ML_FORCE_POOL_INCOME_INTERVAL">
     <English>Income Interval (minutes):</English>
+    <Chinesesimp>收入间隔 (分钟):</Chinesesimp>
+    <Chinese>收入間隔（分鐘）：</Chinese>
+    <Spanish>Intervalo de ingresos (minutos):</Spanish>
+    <French>Intervalle de revenu (minutes):</French>
+    <Portuguese>Intervalo de renda (min):</Portuguese>
+    <Russian>Интервал дохода (минуты):</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ML_FORCE_POOL_INCOME_INTERVAL_COMMENT">
     <English>How often the income is paid. Pausing the module pauses the income too.</English>
+    <Chinesesimp>发放收入的频率。暂停模块时收入也暂停。</Chinesesimp>
+    <Chinese>發放收入的頻率。暫停模組時收入也會暫停。</Chinese>
+    <Spanish>Cada cuánto se pagan los ingresos. Pausar el módulo pausa también los ingresos.</Spanish>
+    <French>Fréquence de versement du revenu. Mettre le module en pause met aussi le revenu en pause.</French>
+    <Portuguese>Com que frequência a renda é paga. Pausar o módulo também pausa a renda.</Portuguese>
+    <Russian>Как часто начисляется доход. Пауза модуля приостанавливает и доход.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ML_FORCE_POOL_INCOME_OBJECTIVES">
     <English>Income From:</English>
+    <Chinesesimp>收入来源:</Chinesesimp>
+    <Chinese>收入來源：</Chinese>
+    <Spanish>Ingresos de:</Spanish>
+    <French>Source de revenu:</French>
+    <Portuguese>Renda de:</Portuguese>
+    <Russian>Источник дохода:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ML_FORCE_POOL_INCOME_OBJECTIVES_COMMENT">
     <English>Which held objectives pay income.</English>
+    <Chinesesimp>哪些占领目标提供收入。</Chinesesimp>
+    <Chinese>哪些佔領的目標會帶來收入。</Chinese>
+    <Spanish>Qué objetivos tomados dan ingresos.</Spanish>
+    <French>Quels objectifs tenus rapportent.</French>
+    <Portuguese>Quais objetivos mantidos geram renda.</Portuguese>
+    <Russian>Какие удерживаемые объекты приносят доход.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ML_FORCE_POOL_INCOME_OBJECTIVES_ALL">
     <English>All objectives</English>
+    <Chinesesimp>所有目标</Chinesesimp>
+    <Chinese>所有目標</Chinese>
+    <Spanish>Todos los objetivos</Spanish>
+    <French>Tous les objectifs</French>
+    <Portuguese>Todos os objetivos</Portuguese>
+    <Russian>Все объекты</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ML_FORCE_POOL_INCOME_OBJECTIVES_MIL">
     <English>Military objectives only</English>
+    <Chinesesimp>仅军事目标</Chinesesimp>
+    <Chinese>僅軍事目標</Chinese>
+    <Spanish>Solo objetivos militares</Spanish>
+    <French>Objectifs militaires uniquement</French>
+    <Portuguese>Somente objetivos militares</Portuguese>
+    <Russian>Только военные объекты</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ML_FORCE_POOL_INCOME_OBJECTIVES_MILCUS">
     <English>Military and custom objectives</English>
+    <Chinesesimp>军事和自定义目标</Chinesesimp>
+    <Chinese>軍事與自訂目標</Chinese>
+    <Spanish>Objetivos militares y personalizados</Spanish>
+    <French>Objectifs militaires et personnalisés</French>
+    <Portuguese>Objetivos militares e personalizados</Portuguese>
+    <Russian>Военные и пользовательские объекты</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ML_FORCE_POOL_INCOME_CAP">
     <English>Income Cap:</English>
+    <Chinesesimp>收入上限:</Chinesesimp>
+    <Chinese>收入上限：</Chinese>
+    <Spanish>Límite de ingresos:</Spanish>
+    <French>Plafond de revenu:</French>
+    <Portuguese>Limite de renda:</Portuguese>
+    <Russian>Лимит дохода:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ML_FORCE_POOL_INCOME_CAP_COMMENT">
     <English>Income stops once the force pool reaches this number. 0 means no cap. A pool already above it is left as it is.</English>
+    <Chinesesimp>兵力池达到此数值后停止收入。0 表示无上限。已经超过上限的兵力池保持原样。</Chinesesimp>
+    <Chinese>兵力池達到此數值後停止收入。0 表示無上限。已超過上限的兵力池保持不變。</Chinese>
+    <Spanish>Los ingresos se detienen cuando la reserva de fuerzas llega a este número. 0 significa sin límite. Una reserva que ya lo supera se deja como está.</Spanish>
+    <French>Le revenu cesse quand la réserve de forces atteint ce nombre. 0 signifie aucun plafond. Une réserve qui le dépasse déjà est laissée telle quelle.</French>
+    <Portuguese>A renda para quando a reserva de forças atinge este número. 0 significa sem limite. Uma reserva já acima dele fica como está.</Portuguese>
+    <Russian>Доход прекращается, когда резерв сил достигает этого числа. 0 значит без лимита. Резерв, уже превышающий лимит, не меняется.</Russian>
 </Key>
 <Key ID="STR_ALIVE_ML_START_FORCE_STRENGTH_INC">
     <English>Inc. Force Strength (Obj. Capture):</English>
@@ -616,14 +811,15 @@
     <Portuguese>Aumentar força (captura obj.):</Portuguese>
     <Russian>Увеличить силу (захват объекта):</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ML_START_FORCE_STRENGTH_INC_COMMENT">
     <English>Yes: each objective the AI Commander captures raises the strength it brings its forces back up to with replacements, by Inc. Force Strength Factor. It doesn't add to the Force Pool, the budget replacements are paid from.</English>
-    <Chinese>佔領目標時，OPCOM 會提高用於引入「補充兵」的兵力上限以達到滿編</Chinese>
-    <Chinesesimp>占领目标时，OPCOM 会提高用于引入「补充兵」的兵力上限以达到满编</Chinesesimp>
-    <Spanish>Al capturar un objetivo, OPCOM aumentará el límite de fuerza usado para traer «reemplazos» y alcanzar la dotación</Spanish>
-    <French>Lorsqu'un objectif est capturé, OPCOM augmente le plafond de force utilisé pour amener des « remplaçants » jusqu'à pleine puissance</French>
-    <Portuguese>Quando um objetivo é capturado, o OPCOM aumenta o limite de força usado para trazer «substitutos» até atingir a dotação</Portuguese>
-    <Russian>При захвате объекта OPCOM увеличивает предел сил, используемый для ввода «пополнений» до полной численности</Russian>
+    <Chinese>是：AI 指揮官每佔領一個目標，它以補充兵力回復的目標強度就提高一次，幅度為兵力增加係數。這不會增加兵力池，即支付補充兵力的預算。</Chinese>
+    <Chinesesimp>是：AI 指挥官每占领一个目标，它用补员恢复部队时的目标兵力就按“兵力增加系数”提高。这不会增加兵力池（支付补员的预算）。</Chinesesimp>
+    <Spanish>Sí: cada objetivo que captura el comandante IA sube la fuerza hasta la que repone sus tropas con reemplazos, según Factor de aumento de fuerza. No suma a la reserva de fuerzas, el presupuesto del que se pagan los reemplazos.</Spanish>
+    <French>Oui: chaque objectif capturé par le Commandant IA augmente l'effectif jusqu'auquel il reconstitue ses forces avec des remplacements, selon le Facteur d'augmentation de force. Cela n'ajoute rien à la Réserve de forces, le budget qui paie les remplacements.</French>
+    <Portuguese>Sim: cada objetivo que o Comandante IA captura aumenta a força até a qual ele recompõe suas tropas com reposições, conforme o Fator de aumento de força. Não adiciona nada à Reserva de forças, o orçamento de onde as reposições são pagas.</Portuguese>
+    <Russian>Да: каждый захваченный ИИ-командиром объект повышает силу, до которой он восполняет войска заменами, на «Коэф. увеличения силы». Это не добавляется в «Резерв сил», бюджет, из которого оплачиваются замены.</Russian>
 </Key>
 <Key ID="STR_ALIVE_ML_START_FORCE_STRENGTH_INC_FACTOR">
     <English>Inc. Force Strength Factor (%):</English>
@@ -652,14 +848,15 @@
     <Portuguese>Reduzir força (perda obj.):</Portuguese>
     <Russian>Уменьшить силу (потеря объекта):</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ML_START_FORCE_STRENGTH_DEC_COMMENT">
     <English>Yes: each objective the AI Commander loses lowers the strength it brings its forces back up to with replacements, by Dec. Force Strength Factor. It doesn't take from the Force Pool, the budget replacements are paid from.</English>
-    <Chinese>失去目標時，OPCOM 會降低用於引入「補充兵」的兵力上限 — 隨著領土被放棄，可用兵力縮減。</Chinese>
-    <Chinesesimp>失去目标时，OPCOM 会降低用于引入「补充兵」的兵力上限 — 随着领土被放弃，可用兵力缩减。</Chinesesimp>
-    <Spanish>Cuando se pierde un objetivo, OPCOM reducirá el límite de fuerza usado para traer «reemplazos» — encogiendo la fuerza disponible a medida que se cede territorio.</Spanish>
-    <French>Lorsqu'un objectif est perdu, OPCOM réduit le plafond de force utilisé pour amener des « remplaçants » — la force disponible diminue à mesure que du territoire est cédé.</French>
-    <Portuguese>Quando um objetivo é perdido, o OPCOM reduz o limite de força usado para trazer «substitutos» — encolhendo a força disponível à medida que se cede território.</Portuguese>
-    <Russian>При потере объекта OPCOM уменьшает предел сил, используемый для ввода «пополнений» — доступные силы сокращаются по мере уступки территории.</Russian>
+    <Chinese>是：AI 指揮官每失去一個目標，它以補充兵力回復的目標強度就降低一次，幅度為兵力減少係數。這不會從兵力池扣除，即支付補充兵力的預算。</Chinese>
+    <Chinesesimp>是：AI 指挥官每丢失一个目标，它用补员恢复部队时的目标兵力就按“兵力减少系数”降低。这不会扣减兵力池（支付补员的预算）。</Chinesesimp>
+    <Spanish>Sí: cada objetivo que pierde el comandante IA baja la fuerza hasta la que repone sus tropas con reemplazos, según Factor de reducción de fuerza. No resta de la reserva de fuerzas, el presupuesto del que se pagan los reemplazos.</Spanish>
+    <French>Oui: chaque objectif perdu par le Commandant IA abaisse l'effectif jusqu'auquel il reconstitue ses forces avec des remplacements, selon le Facteur de réduction de force. Cela ne retire rien à la Réserve de forces, le budget qui paie les remplacements.</French>
+    <Portuguese>Sim: cada objetivo que o Comandante IA perde reduz a força até a qual ele recompõe suas tropas com reposições, conforme o Fator de redução de força. Não tira nada da Reserva de forças, o orçamento de onde as reposições são pagas.</Portuguese>
+    <Russian>Да: каждый потерянный ИИ-командиром объект понижает силу, до которой он восполняет войска заменами, на «Коэф. уменьшения силы». Это не вычитается из «Резерва сил», бюджета, из которого оплачиваются замены.</Russian>
 </Key>
 <Key ID="STR_ALIVE_ML_START_FORCE_STRENGTH_DEC_FACTOR">
     <English>Dec. Force Strength Factor (%):</English>
@@ -719,8 +916,15 @@
     <Portuguese>Gera tarefas C2ISTAR sobre voos reais de helicópteros de reforço: pede-se ao lado que entrega para proteger o helicóptero e aos lados hostis para abatê-lo antes da entrega. Apenas voos acima de 1 km geram uma tarefa. Requer um módulo C2ISTAR.</Portuguese>
     <Russian>Создаёт задачи C2ISTAR на реальных рейсах вертолётов подкрепления: доставляющей стороне поручается защитить вертолёт, враждебным сторонам — сбить его до доставки. Задача создаётся только для рейсов длиннее 1 км. Требуется модуль C2ISTAR.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ML_CONVOY_ESCORT">
     <English>Convoy Air Escort Chance:</English>
+    <Chinesesimp>车队空中护航几率:</Chinesesimp>
+    <Chinese>車隊空中護航機率：</Chinese>
+    <Spanish>Probabilidad de escolta aérea de convoy:</Spanish>
+    <French>Chance d'escorte aérienne des convois:</French>
+    <Portuguese>Chance de escolta aérea do comboio:</Portuguese>
+    <Russian>Шанс воздушного эскорта конвоя:</Russian>
 </Key>
 <Key ID="STR_ALIVE_ML_CONVOY_ESCORT_COMMENT">
     <English>Chance that a ground resupply convoy gets an armed helicopter of its own faction flying just ahead of the lead vehicle for the whole run. Runs shorter than 1500 m go without one. The helicopter costs one unit from the force pool. Needs Allow Helicopter Reinforcement set to Yes and an armed helicopter in the faction.</English>
@@ -734,31 +938,34 @@
     <Portuguese>Logística militar</Portuguese>
     <Russian>Военная логистика</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ML_HINT_SHORT">
     <English>How AI Commanders get reinforcements</English>
     <Chinesesimp>AI 指挥官如何获得增援</Chinesesimp>
     <Chinese>AI 指揮官如何獲得增援</Chinese>
     <Spanish>Cómo reciben refuerzos los comandantes de IA</Spanish>
     <French>Comment les commandants IA reçoivent des renforts</French>
-    <Portuguese>Como os comandantes de IA recebem reforços</Portuguese>
+    <Portuguese>Como os comandantes IA recebem reforços</Portuguese>
     <Russian>Как ИИ-командиры получают подкрепления</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ML_HINT_DESC">
     <English>With the %3Military Logistics%4 module, an AI Commander replaces the groups and vehicles it loses. Each group sent comes out of its force pool, a budget that runs down as reinforcements go out.%1%2Reinforcements travel from a depot behind the lines to the front by truck convoy, by helicopter, by parachute drop or by sea, depending on what the side has and how far they have to go.%1%2Every delivery can be stopped. Ambush a convoy or shoot down a helicopter before it delivers and those reinforcements never arrive. While its pool is empty, the commander's requests are turned down.%1%2If the mission allows it, C2ISTAR gives players tasks on real deliveries: protect your side's convoys and helicopters, or ambush the enemy's.</English>
     <Chinesesimp>有了 %3Military Logistics%4 模块，AI 指挥官会补充它损失的小组和载具。每派出一个小组都会从它的兵力池中扣除，兵力池会随着增援的派出而减少。%1%2增援会从后方的补给站前往前线，方式有卡车车队、直升机、伞降或海运，取决于该方拥有什么以及距离多远。%1%2每次运送都可以被阻止。在车队送达前伏击它或击落直升机，这些增援就永远不会到达。当兵力池为空时，指挥官的请求会被拒绝。%1%2如果任务允许，C2ISTAR 会针对真实的运送给玩家分配任务：保护本方的车队和直升机，或伏击敌方的。</Chinesesimp>
     <Chinese>有了 %3Military Logistics%4 模組，AI 指揮官會補充它損失的小組和載具。每派出一個小組都會從它的兵力池中扣除，兵力池會隨著增援的派出而減少。%1%2增援會從後方的補給站前往前線，方式有卡車車隊、直升機、傘降或海運，取決於該方擁有什麼以及距離多遠。%1%2每次運送都可以被阻止。在車隊送達前伏擊它或擊落直升機，這些增援就永遠不會到達。當兵力池為空時，指揮官的請求會被拒絕。%1%2如果任務允許，C2ISTAR 會針對真實的運送給玩家分配任務：保護本方的車隊和直升機，或伏擊敵方的。</Chinese>
     <Spanish>Con el módulo %3Military Logistics%4, un comandante de IA repone los grupos y vehículos que pierde. Cada grupo enviado sale de su reserva de fuerzas, un presupuesto que baja a medida que salen refuerzos.%1%2Los refuerzos viajan desde un depósito en la retaguardia hasta el frente en convoy de camiones, en helicóptero, lanzados en paracaídas o por mar, según lo que tenga el bando y la distancia que deban recorrer.%1%2Cada entrega se puede detener. Embosca un convoy o derriba un helicóptero antes de que entregue y esos refuerzos nunca llegan. Mientras su reserva esté vacía, se rechazan las peticiones del comandante.%1%2Si la misión lo permite, C2ISTAR da a los jugadores tareas sobre entregas reales: proteger los convoyes y helicópteros de tu bando o emboscar los del enemigo.</Spanish>
-    <French>Avec le module %3Military Logistics%4, un commandant IA remplace les groupes et véhicules qu'il perd. Chaque groupe envoyé est pris sur sa réserve de forces, un budget qui baisse à mesure que les renforts partent.%1%2Les renforts vont d'un dépôt à l'arrière jusqu'au front en convoi de camions, en hélicoptère, largués en parachute ou par la mer, selon ce dont dispose le camp et la distance à parcourir.%1%2Chaque livraison peut être arrêtée. Prenez un convoi en embuscade ou abattez un hélicoptère avant qu'il ne livre, et ces renforts n'arrivent jamais. Tant que sa réserve est vide, les demandes du commandant sont refusées.%1%2Si la mission le permet, C2ISTAR donne aux joueurs des tâches sur de vraies livraisons : protéger les convois et hélicoptères de votre camp, ou tendre une embuscade à ceux de l'ennemi.</French>
-    <Portuguese>Com o módulo %3Military Logistics%4, um comandante de IA repõe os grupos e veículos que perde. Cada grupo enviado sai da sua reserva de forças, um orçamento que desce à medida que os reforços partem.%1%2Os reforços viajam de um depósito na retaguarda até à frente em coluna de camiões, de helicóptero, lançados de paraquedas ou por mar, conforme o que o lado tem e a distância a percorrer.%1%2Cada entrega pode ser travada. Embosca uma coluna ou abate um helicóptero antes de entregar e esses reforços nunca chegam. Enquanto a reserva estiver vazia, os pedidos do comandante são recusados.%1%2Se a missão o permitir, o C2ISTAR dá aos jogadores tarefas sobre entregas reais: proteger as colunas e helicópteros do teu lado ou emboscar os do inimigo.</Portuguese>
+    <French>Avec le module %3Military Logistics%4, un commandant IA remplace les groupes et véhicules qu'il perd. Chaque groupe envoyé est pris sur sa réserve de forces, un budget qui baisse à mesure que les renforts partent.%1%2Les renforts vont d'un dépôt à l'arrière jusqu'au front en convoi de camions, en hélicoptère, largués en parachute ou par la mer, selon ce dont dispose le camp et la distance à parcourir.%1%2Chaque livraison peut être arrêtée. Prenez un convoi en embuscade ou abattez un hélicoptère avant qu'il ne livre, et ces renforts n'arrivent jamais. Tant que sa réserve est vide, les demandes du commandant sont refusées.%1%2Si la mission le permet, C2ISTAR donne aux joueurs des tâches sur de vraies livraisons: protéger les convois et hélicoptères de votre camp, ou tendre une embuscade à ceux de l'ennemi.</French>
+    <Portuguese>Com o módulo %3Logística militar%4, um Comandante IA repõe os grupos e veículos que perde. Cada grupo enviado sai da reserva de forças dele, um orçamento que diminui à medida que os reforços partem.%1%2Os reforços viajam de um depósito na retaguarda até a frente em coluna de caminhões, de helicóptero, lançados de paraquedas ou por mar, conforme o que o lado tem e a distância a percorrer.%1%2Toda entrega pode ser impedida. Embosque uma coluna ou abata um helicóptero antes da entrega, e esses reforços nunca chegam. Enquanto a reserva estiver vazia, os pedidos do comandante são recusados.%1%2Se a missão permitir, o C2ISTAR dá aos jogadores tarefas sobre entregas reais: proteger as colunas e os helicópteros do seu lado ou emboscar os do inimigo.</Portuguese>
     <Russian>С модулем %3Military Logistics%4 ИИ-командир восполняет потерянные группы и технику. Каждая отправленная группа берётся из его резерва сил, который уменьшается по мере отправки подкреплений.%1%2Подкрепления идут со склада в тылу на фронт автоколонной, вертолётом, парашютным десантом или морем, в зависимости от того, что есть у стороны и как далеко нужно добираться.%1%2Любую доставку можно сорвать. Устройте засаду колонне или собьёте вертолёт до доставки, и эти подкрепления так и не прибудут. Пока резерв пуст, запросы командира отклоняются.%1%2Если миссия позволяет, C2ISTAR даёт игрокам задачи по настоящим доставкам: защищать колонны и вертолёты своей стороны или устраивать засады на вражеские.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ML_HINT_TIP">
     <English>A convoy can have an armed helicopter of its own side flying just ahead of the lead truck.</English>
     <Chinesesimp>车队可能有一架本方武装直升机在领头卡车前方飞行护航。</Chinesesimp>
     <Chinese>車隊可能有一架本方武裝直升機在領頭卡車前方飛行護航。</Chinese>
     <Spanish>Un convoy puede llevar un helicóptero armado de su bando volando justo delante del primer camión.</Spanish>
     <French>Un convoi peut avoir un hélicoptère armé de son camp volant juste devant le camion de tête.</French>
-    <Portuguese>Uma coluna pode ter um helicóptero armado do seu lado a voar logo à frente do camião da frente.</Portuguese>
+    <Portuguese>Uma coluna pode ter um helicóptero armado do próprio lado voando logo à frente do primeiro caminhão.</Portuguese>
     <Russian>Колонну может сопровождать вооружённый вертолёт своей стороны, летящий прямо перед головным грузовиком.</Russian>
 </Key>
 </Container></Package></Project>

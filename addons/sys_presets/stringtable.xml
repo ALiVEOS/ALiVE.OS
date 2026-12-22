@@ -2,17 +2,45 @@
 <Project name="Arma3">
 <Package name="ALiVE">
 <Container name="STR_DN">
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PRESETS_SHARE">
     <English>Share as Preset</English>
+    <Chinesesimp>作为预设分享</Chinesesimp>
+    <Chinese>分享為預設組</Chinese>
+    <Spanish>Compartir como preset</Spanish>
+    <French>Partager en préréglage</French>
+    <Portuguese>Compartilhar como predefinição</Portuguese>
+    <Russian>Поделиться как пресетом</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PRESETS_LOAD">
     <English>Load Preset from Clipboard</English>
+    <Chinesesimp>从剪贴板载入预设</Chinesesimp>
+    <Chinese>從剪貼簿載入預設組</Chinese>
+    <Spanish>Cargar preset del portapapeles</Spanish>
+    <French>Charger un préréglage du presse-papiers</French>
+    <Portuguese>Carregar predefinição copiada</Portuguese>
+    <Russian>Загрузить пресет из буфера</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PRESETS_LIBRARY">
     <English>ALiVE Presets...</English>
+    <Chinesesimp>ALiVE 预设...</Chinesesimp>
+    <Chinese>ALiVE 預設組...</Chinese>
+    <Spanish>Presets de ALiVE...</Spanish>
+    <French>Préréglages ALiVE...</French>
+    <Portuguese>Predefinições ALiVE...</Portuguese>
+    <Russian>Пресеты ALiVE...</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PRESETS_MISSION_BUILDER">
     <English>Online Mission Builder...</English>
+    <Chinesesimp>在线任务编辑器...</Chinesesimp>
+    <Chinese>線上任務編輯器...</Chinese>
+    <Spanish>Creador de misiones online...</Spanish>
+    <French>Créateur de missions en ligne...</French>
+    <Portuguese>Mission Builder online...</Portuguese>
+    <Russian>Онлайн-конструктор миссий...</Russian>
 </Key>
 </Container>
 </Package>

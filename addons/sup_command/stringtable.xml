@@ -2,10 +2,15 @@
 <Project name="Arma3">
 <Package name="ALiVE">
 <Container name="STR_DN">
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM">
     <English>Player Command/Control (C2ISTAR)</English>
     <Chinesesimp>玩家命令/控制(C2ISTAR)</Chinesesimp>
     <Spanish>Mando y control para jugadores (C2ISTAR)</Spanish>
+    <Chinese>玩家指揮管制（C2ISTAR）</Chinese>
+    <French>Commandement/Contrôle joueur (C2ISTAR)</French>
+    <Portuguese>Comando/Controle do Jogador (C2ISTAR)</Portuguese>
+    <Russian>Управление и контроль игрока (C2ISTAR)</Russian>
 </Key>
 <Key ID="STR_ALIVE_SCOM_MENU">
     <English>Player C2ISTAR</English>
@@ -17,15 +22,25 @@
     <Chinesesimp>小组管理</Chinesesimp>
     <Spanish>Gestión de grupos</Spanish>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_INTEL_COMMENT">
     <English>Battlefield Intelligence</English>
     <Chinesesimp>战场情报</Chinesesimp>
     <Spanish>Inteligencia del campo de batalla</Spanish>
+    <Chinese>戰場情報</Chinese>
+    <French>Renseignement de combat</French>
+    <Portuguese>Inteligência de campo de batalha</Portuguese>
+    <Russian>Разведка поля боя</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_OPS_COMMENT">
     <English>Command/Control</English>
     <Chinesesimp>命令/控制</Chinesesimp>
     <Spanish>Mando y control</Spanish>
+    <Chinese>指揮管制</Chinese>
+    <French>Commandement/Contrôle</French>
+    <Portuguese>Comando/Controle</Portuguese>
+    <Russian>Управление</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_UI_CLICK_FOCUS">
@@ -136,12 +151,13 @@
     <Portuguese>Térmica</Portuguese>
     <Russian>Тепловизор</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_UI_PREPARING_JOIN">
     <English>Operations: Preparing Instant Join</English>
     <Chinesesimp>行动：正在准备立即加入</Chinesesimp>
     <Chinese>行動：正在準備立即加入</Chinese>
     <Spanish>Operaciones: preparando la unión inmediata</Spanish>
-    <French>Opérations : préparation du ralliement immédiat</French>
+    <French>Opérations: préparation du ralliement immédiat</French>
     <Portuguese>Operações: a preparar a entrada imediata</Portuguese>
     <Russian>Операции: подготовка мгновенного вступления</Russian>
 </Key>
@@ -163,13 +179,14 @@
     <Portuguese>Cancelar</Portuguese>
     <Russian>Отмена</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_UI_TAKE_CONTROL">
     <English>Take Control</English>
     <Chinesesimp>接管控制</Chinesesimp>
     <Chinese>接管控制</Chinese>
     <Spanish>Tomar el control</Spanish>
     <French>Prendre le contrôle</French>
-    <Portuguese>Assumir o controlo</Portuguese>
+    <Portuguese>Assumir o controle</Portuguese>
     <Russian>Взять управление</Russian>
 </Key>
 <Key ID="STR_ALIVE_SCOM_UI_CLOSE">
@@ -190,12 +207,13 @@
     <Portuguese>Ver unidades</Portuguese>
     <Russian>Показать бойцов</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_UI_ORDERS_TITLE">
     <English>Operations: Orders - click map to add; select an order to edit</English>
     <Chinesesimp>行动：命令 - 点击地图添加；选择命令进行编辑</Chinesesimp>
     <Chinese>行動：命令 - 點擊地圖新增；選擇命令進行編輯</Chinese>
     <Spanish>Operaciones: órdenes - clic en el mapa para añadir; elige una orden para editarla</Spanish>
-    <French>Opérations : ordres - cliquez sur la carte pour ajouter ; choisissez un ordre pour le modifier</French>
+    <French>Opérations: ordres - cliquez sur la carte pour ajouter; choisissez un ordre pour le modifier</French>
     <Portuguese>Operações: ordens - clique no mapa para adicionar; escolha uma ordem para editar</Portuguese>
     <Russian>Операции: приказы - щелчок по карте добавляет, выберите приказ для правки</Russian>
 </Key>
@@ -217,20 +235,55 @@
     <Portuguese>Aplicar ordens</Portuguese>
     <Russian>Применить приказы</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_UI_TAKE_POSITION">
     <English>Take Position</English>
+    <Chinesesimp>占据位置</Chinesesimp>
+    <Chinese>進駐位置</Chinese>
+    <Spanish>Tomar posición</Spanish>
+    <French>Prendre position</French>
+    <Portuguese>Tomar posição</Portuguese>
+    <Russian>Занять позицию</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_UI_HOLD_POSITION">
     <English>Hold Position</English>
+    <Chinesesimp>坚守位置</Chinesesimp>
+    <Chinese>固守位置</Chinese>
+    <Spanish>Mantener posición</Spanish>
+    <French>Tenir la position</French>
+    <Portuguese>Manter posição</Portuguese>
+    <Russian>Удерживать позицию</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_UI_RECON_POSITION">
     <English>Recon Position</English>
+    <Chinesesimp>侦察位置</Chinesesimp>
+    <Chinese>偵察位置</Chinese>
+    <Spanish>Reconocer posición</Spanish>
+    <French>Reconnaître la position</French>
+    <Portuguese>Reconhecer posição</Portuguese>
+    <Russian>Разведать позицию</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_UI_SAD_POSITION">
     <English>Search and Destroy</English>
+    <Chinesesimp>搜索并摧毁</Chinesesimp>
+    <Chinese>搜索並摧毀</Chinese>
+    <Spanish>Buscar y destruir</Spanish>
+    <French>Rechercher et détruire</French>
+    <Portuguese>Buscar e destruir</Portuguese>
+    <Russian>Найти и уничтожить</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_UI_AMBUSH_POSITION">
     <English>Ambush Position</English>
+    <Chinesesimp>伏击位置</Chinesesimp>
+    <Chinese>伏擊位置</Chinese>
+    <Spanish>Posición de emboscada</Spanish>
+    <French>Tendre une embuscade</French>
+    <Portuguese>Posição de emboscada</Portuguese>
+    <Russian>Устроить засаду</Russian>
 </Key>
 <Key ID="STR_ALIVE_SCOM_UI_CONFIRM_POSITION">
     <English>Confirm Position</English>
@@ -322,12 +375,13 @@
     <Portuguese>Cancelar a observação</Portuguese>
     <Russian>Прекратить наблюдение</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_UI_SELECT_COMMANDER_TITLE">
     <English>Operations: Select Commander</English>
     <Chinesesimp>行动：选择指挥官</Chinesesimp>
     <Chinese>行動：選擇指揮官</Chinese>
     <Spanish>Operaciones: elegir comandante</Spanish>
-    <French>Opérations : choisir le commandant</French>
+    <French>Opérations: choisir le commandant</French>
     <Portuguese>Operações: escolher o comandante</Portuguese>
     <Russian>Операции: выбор командира</Russian>
 </Key>
@@ -340,12 +394,13 @@
     <Portuguese>Escolha o comandante a usar</Portuguese>
     <Russian>Выберите командира</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_UI_GROUPS_TITLE">
     <English>Operations: Groups - double-click a group to issue orders</English>
     <Chinesesimp>行动：小组 - 双击小组下达命令</Chinesesimp>
     <Chinese>行動：小組 - 雙擊小組下達命令</Chinese>
     <Spanish>Operaciones: grupos - doble clic en un grupo para dar órdenes</Spanish>
-    <French>Opérations : groupes - double-cliquez sur un groupe pour donner des ordres</French>
+    <French>Opérations: groupes - double-cliquez sur un groupe pour donner des ordres</French>
     <Portuguese>Operações: grupos - duplo clique num grupo para dar ordens</Portuguese>
     <Russian>Операции: группы - двойной щелчок по группе отдаёт приказы</Russian>
 </Key>
@@ -376,12 +431,13 @@
     <Portuguese>Ver objetivos</Portuguese>
     <Russian>Показать цели</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_UI_OBJECTIVES_TITLE">
     <English>Operations: Commander Objectives</English>
     <Chinesesimp>行动：指挥官目标</Chinesesimp>
     <Chinese>行動：指揮官目標</Chinese>
     <Spanish>Operaciones: objetivos del comandante</Spanish>
-    <French>Opérations : objectifs du commandant</French>
+    <French>Opérations: objectifs du commandant</French>
     <Portuguese>Operações: objetivos do comandante</Portuguese>
     <Russian>Операции: цели командира</Russian>
 </Key>
@@ -394,14 +450,35 @@
     <Portuguese>Designar objetivo</Portuguese>
     <Russian>Назначить цель</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_UI_INTEL_LOG">
     <English>Intel Log</English>
+    <Chinesesimp>情报记录</Chinesesimp>
+    <Chinese>情報紀錄</Chinese>
+    <Spanish>Registro de inteligencia</Spanish>
+    <French>Journal de renseignement</French>
+    <Portuguese>Registro de intel</Portuguese>
+    <Russian>Журнал разведки</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_UI_INTEL_LOG_EMPTY">
     <English>No intel reported yet</English>
+    <Chinesesimp>尚无情报报告</Chinesesimp>
+    <Chinese>尚無回報情報</Chinese>
+    <Spanish>Aún no hay inteligencia</Spanish>
+    <French>Aucun renseignement signalé</French>
+    <Portuguese>Nenhuma intel informada ainda</Portuguese>
+    <Russian>Разведданных пока нет</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_UI_INTEL_LOG_COUNT">
     <English>%1 reports, newest first. Pick one to see it on the map</English>
+    <Chinesesimp>%1 份报告，最新的在前。选一份可在地图上查看</Chinesesimp>
+    <Chinese>%1 回報，最新的在前。選一則即可在地圖上查看</Chinese>
+    <Spanish>Informes de %1, los más recientes primero. Elige uno para verlo en el mapa</Spanish>
+    <French>%1 rapports, les plus récents d'abord. Choisissez-en un pour le voir sur la carte</French>
+    <Portuguese>%1 relatórios, os mais novos primeiro. Escolha um para vê-lo no mapa</Portuguese>
+    <Russian>%1: донесения, сначала новые. Выберите, чтобы увидеть на карте</Russian>
 </Key>
 <Key ID="STR_ALIVE_SCOM_UI_REFRESH">
     <English>Refresh</English>
@@ -475,23 +552,25 @@
     <Portuguese>Observar grupo</Portuguese>
     <Russian>Наблюдать за группой</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_UI_UNLOCK_GROUP">
     <English>Unlock Group for AI Commander</English>
-    <Chinesesimp>解锁小组供 AI 指挥官控制</Chinesesimp>
-    <Chinese>解鎖小組供 AI 指揮官控制</Chinese>
-    <Spanish>Desbloquear el grupo para el comandante IA</Spanish>
-    <French>Rendre le groupe au commandant IA</French>
-    <Portuguese>Desbloquear o grupo para o comandante IA</Portuguese>
-    <Russian>Вернуть группу ИИ-командиру</Russian>
+    <Chinesesimp>解锁小组供 AI 指挥官使用</Chinesesimp>
+    <Chinese>解除小組鎖定，交給 AI 指揮官</Chinese>
+    <Spanish>Desbloquear grupo para el comandante IA</Spanish>
+    <French>Libérer le groupe pour le commandant IA</French>
+    <Portuguese>Liberar grupo para o comandante IA</Portuguese>
+    <Russian>Передать группу ИИ-командиру</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_UI_LOCK_GROUP">
     <English>Lock Group from AI Commander</English>
-    <Chinesesimp>锁定小组不受 AI 指挥官控制</Chinesesimp>
-    <Chinese>鎖定小組不受 AI 指揮官控制</Chinese>
-    <Spanish>Bloquear el grupo al comandante IA</Spanish>
-    <French>Soustraire le groupe au commandant IA</French>
-    <Portuguese>Bloquear o grupo ao comandante IA</Portuguese>
-    <Russian>Закрыть группу от ИИ-командира</Russian>
+    <Chinesesimp>锁定小组不受 AI 指挥官调用</Chinesesimp>
+    <Chinese>鎖定小組，不受 AI 指揮官控制</Chinese>
+    <Spanish>Bloquear grupo al comandante IA</Spanish>
+    <French>Retirer le groupe au commandant IA</French>
+    <Portuguese>Bloquear grupo do comandante IA</Portuguese>
+    <Russian>Забрать группу у ИИ-командира</Russian>
 </Key>
 <Key ID="STR_ALIVE_SCOM_UI_CLEAR_ORDERS">
     <English>Clear All Orders</English>
@@ -502,30 +581,33 @@
     <Portuguese>Limpar todas as ordens</Portuguese>
     <Russian>Очистить все приказы</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_UI_DELETE">
     <English>Delete</English>
     <Chinesesimp>删除</Chinesesimp>
     <Chinese>刪除</Chinese>
     <Spanish>Eliminar</Spanish>
     <French>Supprimer</French>
-    <Portuguese>Eliminar</Portuguese>
+    <Portuguese>Excluir</Portuguese>
     <Russian>Удалить</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_UI_DELETE_ORDER_TIP">
     <English>Delete Selected Order</English>
     <Chinesesimp>删除所选命令</Chinesesimp>
     <Chinese>刪除所選命令</Chinese>
     <Spanish>Eliminar la orden seleccionada</Spanish>
     <French>Supprimer l'ordre sélectionné</French>
-    <Portuguese>Eliminar a ordem selecionada</Portuguese>
+    <Portuguese>Excluir a ordem selecionada</Portuguese>
     <Russian>Удалить выбранный приказ</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_UI_JOIN_UNIT_TITLE">
     <English>Operations: Choose Instant Join Unit</English>
     <Chinesesimp>行动：选择立即加入的单位</Chinesesimp>
     <Chinese>行動：選擇立即加入的單位</Chinese>
     <Spanish>Operaciones: elegir unidad para unirse ya</Spanish>
-    <French>Opérations : choisir l'unité du ralliement immédiat</French>
+    <French>Opérations: choisir l'unité du ralliement immédiat</French>
     <Portuguese>Operações: escolher a unidade para entrar já</Portuguese>
     <Russian>Операции: выбор бойца для мгновенного вступления</Russian>
 </Key>
@@ -538,8 +620,15 @@
     <Portuguese>Terreno</Portuguese>
     <Russian>Местность</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_CMD_TAB_COMMANDER">
     <English>Commander</English>
+    <Chinesesimp>指挥官</Chinesesimp>
+    <Chinese>指揮官</Chinese>
+    <Spanish>Comandante</Spanish>
+    <French>Commandant</French>
+    <Portuguese>Comandante</Portuguese>
+    <Russian>Командир</Russian>
 </Key>
 <Key ID="STR_ALIVE_SCOM_CMD_TAB_COMMANDER_COMMENT">
     <English>The objectives under recon by your AI Commander</English>
@@ -550,140 +639,428 @@
     <Portuguese>Os objetivos em reconhecimento pelo seu comandante IA</Portuguese>
     <Russian>Цели, которые разведывает ваш ИИ-командир</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_CMD_TAB_RADIO">
     <English>Radio</English>
+    <Chinesesimp>无线电</Chinesesimp>
+    <Chinese>無線電</Chinese>
+    <Spanish>Radio</Spanish>
+    <French>Radio</French>
+    <Portuguese>Rádio</Portuguese>
+    <Russian>Радио</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_CMD_TAB_RADIO_COMMENT">
     <English>What you have heard on the radio</English>
+    <Chinesesimp>你在无线电中听到的内容</Chinesesimp>
+    <Chinese>你在無線電上聽到的內容</Chinese>
+    <Spanish>Lo que has oído por la radio</Spanish>
+    <French>Ce que vous avez entendu à la radio</French>
+    <Portuguese>O que você ouviu no rádio</Portuguese>
+    <Russian>Что вы услышали по радио</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_CMD_TAB_AIR">
     <English>Air</English>
+    <Chinesesimp>空军</Chinesesimp>
+    <Chinese>空軍</Chinese>
+    <Spanish>Aéreo</Spanish>
+    <French>Aérien</French>
+    <Portuguese>Aéreo</Portuguese>
+    <Russian>Авиация</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_CMD_TAB_AIR_COMMENT">
     <English>The air picture reports</English>
+    <Chinesesimp>空情报告</Chinesesimp>
+    <Chinese>空情回報</Chinese>
+    <Spanish>Informes de la situación aérea</Spanish>
+    <French>Les rapports de la situation aérienne</French>
+    <Portuguese>Relatórios da situação aérea</Portuguese>
+    <Russian>Что сообщает воздушная обстановка</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_CMD_WAITING">
     <English>Waiting...</English>
+    <Chinesesimp>等待中...</Chinesesimp>
+    <Chinese>等待中</Chinese>
+    <Spanish>Esperando...</Spanish>
+    <French>En attente...</French>
+    <Portuguese>Aguardando...</Portuguese>
+    <Russian>Ожидание...</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_CMD_TITLE">
     <English>Commander's Picture</English>
+    <Chinesesimp>指挥官画面</Chinesesimp>
+    <Chinese>指揮官視野</Chinese>
+    <Spanish>Panorama del comandante</Spanish>
+    <French>Vue du commandant</French>
+    <Portuguese>Visão do comandante</Portuguese>
+    <Russian>Картина командира</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_CMD_AIR_TITLE">
     <English>Air Picture</English>
+    <Chinesesimp>空情</Chinesesimp>
+    <Chinese>空情</Chinese>
+    <Spanish>Panorama aéreo</Spanish>
+    <French>Situation aérienne</French>
+    <Portuguese>Panorama aéreo</Portuguese>
+    <Russian>Воздушная обстановка</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_CMD_RADIO_TITLE">
     <English>Radio Log</English>
+    <Chinesesimp>无线电记录</Chinesesimp>
+    <Chinese>無線電紀錄</Chinese>
+    <Spanish>Registro de radio</Spanish>
+    <French>Journal radio</French>
+    <Portuguese>Registro de rádio</Portuguese>
+    <Russian>Радиожурнал</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_CMD_AIR_EMPTY">
     <English>No air reports since you joined.</English>
+    <Chinesesimp>你加入后还没有空情报告。</Chinesesimp>
+    <Chinese>你加入後尚無空情回報。</Chinese>
+    <Spanish>No hay informes aéreos desde que entraste.</Spanish>
+    <French>Aucun rapport aérien depuis votre arrivée.</French>
+    <Portuguese>Sem relatórios aéreos desde que entrou.</Portuguese>
+    <Russian>С вашего подключения докладов о воздухе нет.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_CMD_RADIO_EMPTY">
     <English>Nothing heard on the radio since you joined.</English>
+    <Chinesesimp>加入以来没有从无线电听到任何内容。</Chinesesimp>
+    <Chinese>你加入後無線電上沒有聽到任何內容。</Chinese>
+    <Spanish>No se ha oído nada por la radio desde que te uniste.</Spanish>
+    <French>Rien entendu à la radio depuis que vous avez rejoint la partie.</French>
+    <Portuguese>Nada ouvido no rádio desde que você entrou.</Portuguese>
+    <Russian>С вашего присоединения по радио ничего не слышно.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_CMD_LINES">
     <English>%1 messages, newest first.</English>
+    <Chinesesimp>%1 条消息，最新的在前。</Chinesesimp>
+    <Chinese>%1 則訊息，最新在前。</Chinese>
+    <Spanish>%1 mensajes, los más recientes primero.</Spanish>
+    <French>%1 messages, les plus récents en premier.</French>
+    <Portuguese>%1 mensagens, mais recentes primeiro.</Portuguese>
+    <Russian>Сообщений: %1, сначала новые.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_CMD_LINE">
     <English>1 message.</English>
+    <Chinesesimp>1 条消息。</Chinesesimp>
+    <Chinese>1 則訊息。</Chinese>
+    <Spanish>1 mensaje.</Spanish>
+    <French>1 message.</French>
+    <Portuguese>1 mensagem.</Portuguese>
+    <Russian>1 сообщение.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_CMD_ORDER_SENT">
     <English>Order sent, waiting for the commander...</English>
+    <Chinesesimp>命令已发送，等待指挥官...</Chinesesimp>
+    <Chinese>命令已送出，等待指揮官...</Chinese>
+    <Spanish>Orden enviada, esperando al comandante...</Spanish>
+    <French>Ordre envoyé, en attente du commandant...</French>
+    <Portuguese>Ordem enviada, aguardando o comandante...</Portuguese>
+    <Russian>Приказ отправлен, ждём командира...</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_CMD_BUTTON_COMMENT">
     <English>What your AI Commander has found out about the objectives it is about to attack</English>
+    <Chinesesimp>你的 AI 指挥官对其即将进攻的目标掌握的情况</Chinesesimp>
+    <Chinese>你的 AI 指揮官對即將攻擊的目標掌握了哪些情報</Chinese>
+    <Spanish>Lo que tu Comandante IA ha averiguado sobre los objetivos que está a punto de atacar</Spanish>
+    <French>Ce que votre commandant IA a découvert sur les objectifs qu'il s'apprête à attaquer</French>
+    <Portuguese>O que o seu Comandante IA descobriu sobre os objetivos que está prestes a atacar</Portuguese>
+    <Russian>Что ваш ИИ-командир узнал об объектах, которые собирается атаковать</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_CMD_STRIKE">
     <English>Strike</English>
+    <Chinesesimp>打击</Chinesesimp>
+    <Chinese>打擊</Chinese>
+    <Spanish>Ataque</Spanish>
+    <French>Frappe</French>
+    <Portuguese>Ataque</Portuguese>
+    <Russian>Удар</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_CMD_STRIKE_COMMENT">
     <English>Ask for close air support on the latest vehicle seen at %1</English>
+    <Chinesesimp>请求对在 %1 发现的最新载具进行近距空中支援</Chinesesimp>
+    <Chinese>對 %1 最後目擊的載具請求近距空中支援</Chinese>
+    <Spanish>Pedir apoyo aéreo cercano contra el último vehículo visto en %1</Spanish>
+    <French>Demander un appui aérien rapproché sur le dernier véhicule vu à %1</French>
+    <Portuguese>Pedir apoio aéreo aproximado no último veículo visto em %1</Portuguese>
+    <Russian>Запросить непосредственную авиационную поддержку по последней замеченной машине у %1</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_SET_BUTTON">
     <English>Commander &gt;</English>
+    <Chinesesimp>指挥官 &gt;</Chinesesimp>
+    <Chinese>指揮官 &gt;</Chinese>
+    <Spanish>Comandante &gt;</Spanish>
+    <French>Commandant &gt;</French>
+    <Portuguese>Comandante &gt;</Portuguese>
+    <Russian>Командир &gt;</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_SET_BUTTON_COMMENT">
     <English>Pause, resume or change your side's AI Commander</English>
+    <Chinesesimp>暂停、恢复或更改本阵营的 AI 指挥官</Chinesesimp>
+    <Chinese>暫停、恢復或變更你陣營的 AI 指揮官</Chinese>
+    <Spanish>Pausa, reanuda o cambia el comandante IA de tu bando</Spanish>
+    <French>Mettre en pause, reprendre ou modifier le Commandant IA de votre camp</French>
+    <Portuguese>Pausar, retomar ou mudar o Comandante IA do seu lado</Portuguese>
+    <Russian>Приостановить, возобновить или изменить ИИ-командира вашей стороны</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_SET_TITLE">
     <English>AI Commander settings</English>
+    <Chinesesimp>AI 指挥官设置</Chinesesimp>
+    <Chinese>AI 指揮官設定</Chinese>
+    <Spanish>Ajustes del comandante IA</Spanish>
+    <French>Réglages du commandant IA</French>
+    <Portuguese>Configurações do comandante IA</Portuguese>
+    <Russian>Настройки ИИ-командира</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_SET_RUNNING">
     <English>running</English>
+    <Chinesesimp>运行中</Chinesesimp>
+    <Chinese>進行中</Chinese>
+    <Spanish>en marcha</Spanish>
+    <French>en cours</French>
+    <Portuguese>em andamento</Portuguese>
+    <Russian>работает</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_SET_PAUSED">
     <English>paused</English>
+    <Chinesesimp>已暂停</Chinesesimp>
+    <Chinese>已暫停</Chinese>
+    <Spanish>en pausa</Spanish>
+    <French>en pause</French>
+    <Portuguese>pausado</Portuguese>
+    <Russian>на паузе</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_SET_HELD">
     <English>holding until Go</English>
+    <Chinesesimp>等待开始命令</Chinesesimp>
+    <Chinese>按兵不動，等待出發令</Chinese>
+    <Spanish>en espera de la orden</Spanish>
+    <French>en attente du feu vert</French>
+    <Portuguese>aguardando o sinal</Portuguese>
+    <Russian>ждёт «Вперёд»</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_SET_CHANGING">
     <English>changing stance</English>
+    <Chinesesimp>正在改变姿态</Chinesesimp>
+    <Chinese>變更態勢中</Chinese>
+    <Spanish>cambiando de postura</Spanish>
+    <French>change de posture</French>
+    <Portuguese>mudando de postura</Portuguese>
+    <Russian>смена стратегии</Russian>
 </Key>
 <Key ID="STR_ALIVE_SCOM_SET_STATE_ROW">
     <English>%1: %2</English>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_SET_STANCE_ROW">
     <English>    Stance: %1</English>
+    <Chinesesimp>    姿态：%1</Chinesesimp>
+    <Chinese>    態勢：%1</Chinese>
+    <Spanish>    Postura: %1</Spanish>
+    <French>    Posture: %1</French>
+    <Portuguese>    Postura: %1</Portuguese>
+    <Russian>    Стратегия: %1</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_SET_STANCE_NOW">
     <English>    Stance: %1 (now)</English>
+    <Chinesesimp>    姿态：%1（当前）</Chinesesimp>
+    <Chinese>    態勢：%1（目前）</Chinese>
+    <Spanish>    Postura: %1 (ahora)</Spanish>
+    <French>    Posture: %1 (actuelle)</French>
+    <Portuguese>    Postura: %1 (agora)</Portuguese>
+    <Russian>    Стратегия: %1 (сейчас)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_SET_WAIT_ROW">
     <English>    Intel Wait: %1 min</English>
+    <Chinesesimp>    情报等待：%1 分钟</Chinesesimp>
+    <Chinese>    情報等待：%1 分鐘</Chinese>
+    <Spanish>    Espera de inteligencia: %1 min</Spanish>
+    <French>    Attente du renseignement: %1 min</French>
+    <Portuguese>    Espera por intel: %1 min</Portuguese>
+    <Russian>    Ожидание разведки: %1 мин</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_SET_SURE_ROW">
     <English>    Confidence to attack: %1%2</English>
     <Chinese>    進攻所需置信度：%1%2</Chinese>
     <Chinesesimp>    进攻所需置信度：%1%2</Chinesesimp>
     <Spanish>    Confianza para atacar: %1%2</Spanish>
-    <French>    Confiance pour attaquer : %1%2</French>
+    <French>    Confiance pour attaquer: %1%2</French>
     <Portuguese>    Confiança para atacar: %1%2</Portuguese>
     <Russian>    Уверенность для атаки: %1%2</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_SET_INVASION">
     <English>Offensive (Invasion)</English>
+    <Chinesesimp>进攻（入侵）</Chinesesimp>
+    <Chinese>攻勢（入侵）</Chinese>
+    <Spanish>Ofensiva (invasión)</Spanish>
+    <French>Offensive (invasion)</French>
+    <Portuguese>Ofensiva (Invasão)</Portuguese>
+    <Russian>Наступление (вторжение)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_SET_OCCUPATION">
     <English>Defensive (Occupation)</English>
+    <Chinesesimp>防御（占领）</Chinesesimp>
+    <Chinese>守勢（佔領）</Chinese>
+    <Spanish>Defensiva (ocupación)</Spanish>
+    <French>Défensive (occupation)</French>
+    <Portuguese>Defensiva (Ocupação)</Portuguese>
+    <Russian>Оборона (оккупация)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_SET_ASYMMETRIC">
     <English>Insurgency (Asymmetric)</English>
+    <Chinesesimp>叛乱（非对称）</Chinesesimp>
+    <Chinese>叛亂（不對稱）</Chinese>
+    <Spanish>Insurgencia (asimétrica)</Spanish>
+    <French>Insurrection (asymétrique)</French>
+    <Portuguese>Insurgência (Assimétrica)</Portuguese>
+    <Russian>Повстанчество (асимметрия)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_SET_DUGIN">
     <English>Static Defence (Dug In)</English>
+    <Chinesesimp>静态防御（固守）</Chinesesimp>
+    <Chinese>靜態防禦（固守工事）</Chinese>
+    <Spanish>Defensa estática (atrincherada)</Spanish>
+    <French>Défense statique (retranchée)</French>
+    <Portuguese>Defesa estática (entrincheirada)</Portuguese>
+    <Russian>Статичная оборона (окопались)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_SET_ASSAULT">
     <English>Focused Assault</English>
+    <Chinesesimp>重点突击</Chinesesimp>
+    <Chinese>集中突擊</Chinese>
+    <Spanish>Asalto concentrado</Spanish>
+    <French>Assaut concentré</French>
+    <Portuguese>Assalto concentrado</Portuguese>
+    <Russian>Сосредоточенный штурм</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_SET_FRONTLINE">
     <English>Frontline</English>
+    <Chinesesimp>前线</Chinesesimp>
+    <Chinese>前線</Chinese>
+    <Spanish>Línea del frente</Spanish>
+    <French>Ligne de front</French>
+    <Portuguese>Linha de frente</Portuguese>
+    <Russian>Линия фронта</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_SET_PAUSE">
     <English>Pause</English>
+    <Chinesesimp>暂停</Chinesesimp>
+    <Chinese>暫停</Chinese>
+    <Spanish>Pausar</Spanish>
+    <French>Pause</French>
+    <Portuguese>Pausar</Portuguese>
+    <Russian>Пауза</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_SET_PAUSE_COMMENT">
     <English>Stop the commander giving new orders. Groups already moving carry on.</English>
+    <Chinesesimp>阻止指挥官下达新命令。已经在移动的小组继续行动。</Chinesesimp>
+    <Chinese>讓指揮官停止下達新命令。已在移動的小隊繼續行動。</Chinese>
+    <Spanish>El comandante deja de dar órdenes nuevas. Los grupos que ya se mueven siguen.</Spanish>
+    <French>Empêche le commandant de donner de nouveaux ordres. Les groupes déjà en mouvement continuent.</French>
+    <Portuguese>Impede o comandante de dar novas ordens. Os grupos já em movimento continuam.</Portuguese>
+    <Russian>Остановить выдачу командиром новых приказов. Уже идущие группы продолжают.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_SET_RESUME">
     <English>Resume</English>
+    <Chinesesimp>继续</Chinesesimp>
+    <Chinese>繼續</Chinese>
+    <Spanish>Reanudar</Spanish>
+    <French>Reprendre</French>
+    <Portuguese>Retomar</Portuguese>
+    <Russian>Продолжить</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_SET_RESUME_COMMENT">
     <English>Let the commander give orders again</English>
+    <Chinesesimp>让指挥官重新下达命令</Chinesesimp>
+    <Chinese>讓指揮官重新下達命令</Chinese>
+    <Spanish>Permitir que el comandante vuelva a dar órdenes</Spanish>
+    <French>Laisser le commandant redonner des ordres</French>
+    <Portuguese>Deixar o comandante voltar a dar ordens</Portuguese>
+    <Russian>Разрешить командиру снова отдавать приказы</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_SET_STANCE">
     <English>Set stance</English>
+    <Chinesesimp>设置姿态</Chinesesimp>
+    <Chinese>設定態勢</Chinese>
+    <Spanish>Fijar postura</Spanish>
+    <French>Choisir la posture</French>
+    <Portuguese>Definir postura</Portuguese>
+    <Russian>Задать стратегию</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_SET_STANCE_COMMENT">
     <English>Change the commander's stance to %1. It takes about a minute.</English>
+    <Chinesesimp>将指挥官的姿态改为 %1。大约需要一分钟。</Chinesesimp>
+    <Chinese>將指揮官態勢改為 %1。大約需要一分鐘。</Chinese>
+    <Spanish>Cambiar la postura del comandante a %1. Tarda un minuto aproximadamente.</Spanish>
+    <French>Changer la posture du commandant en %1. Cela prend environ une minute.</French>
+    <Portuguese>Muda a postura do comandante para %1. Leva cerca de um minuto.</Portuguese>
+    <Russian>Изменить стратегию командира на %1. Это займёт около минуты.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_SET_WAIT_UP">
     <English>+5 min</English>
+    <Chinesesimp>+5 分钟</Chinesesimp>
+    <Chinese>+5 分鐘</Chinese>
+    <Spanish>+5 min</Spanish>
+    <French>+5 min</French>
+    <Portuguese>+5 min</Portuguese>
+    <Russian>+5 мин</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_SET_WAIT_DOWN">
     <English>-5 min</English>
+    <Chinesesimp>-5 分钟</Chinesesimp>
+    <Chinese>-5 分鐘</Chinese>
+    <Spanish>-5 min</Spanish>
+    <French>-5 min</French>
+    <Portuguese>-5 min</Portuguese>
+    <Russian>-5 мин</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_SET_WAIT_COMMENT">
     <English>How long the commander tries to find out about an objective before it attacks anyway, 1 to 120 min. A mission loaded from a save goes back to the module's setting.</English>
+    <Chinesesimp>指挥官花多长时间查探目标，之后无论如何都进攻，1 到 120 分钟。读取存档的任务会恢复为模块的设置。</Chinesesimp>
+    <Chinese>指揮官在攻擊前嘗試弄清目標情況的時間，逾時仍會攻擊，1 到 120 分鐘。從存檔載入的任務會回到模組設定。</Chinese>
+    <Spanish>Cuánto intenta averiguar el comandante sobre un objetivo antes de atacar de todos modos, de 1 a 120 min. Una misión cargada desde un guardado vuelve al ajuste del módulo.</Spanish>
+    <French>Durée pendant laquelle le commandant cherche à se renseigner sur un objectif avant d'attaquer quand même, de 1 à 120 min. Une mission chargée depuis une sauvegarde revient au réglage du module.</French>
+    <Portuguese>Quanto tempo o comandante tenta descobrir sobre um objetivo antes de atacar mesmo assim, de 1 a 120 min. Uma missão carregada de um save volta à configuração do módulo.</Portuguese>
+    <Russian>Сколько командир пытается выяснить об объекте, прежде чем всё равно атаковать, от 1 до 120 мин. Миссия, загруженная из сохранения, возвращается к настройке модуля.</Russian>
 </Key>
 <Key ID="STR_ALIVE_SCOM_SET_SURE_UP">
     <English>+10%</English>
@@ -691,155 +1068,498 @@
 <Key ID="STR_ALIVE_SCOM_SET_SURE_DOWN">
     <English>-10%</English>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_SET_SURE_COMMENT">
     <English>How sure the commander must be of what's at an objective before it attacks, 10 to 100%. A mission loaded from a save goes back to the module's setting.</English>
+    <Chinesesimp>指挥官进攻前对目标处情况要有多大把握，10 到 100%。读取存档的任务会恢复为模块的设置。</Chinesesimp>
+    <Chinese>指揮官攻擊目標前對當地情況需要多少把握，10 到 100%。從存檔載入的任務會回到模組設定。</Chinese>
+    <Spanish>Cuán seguro debe estar el comandante de lo que hay en un objetivo antes de atacar, del 10 al 100%. Una misión cargada desde un guardado vuelve al ajuste del módulo.</Spanish>
+    <French>À quel point le commandant doit être sûr de ce qui se trouve sur un objectif avant d'attaquer, de 10 à 100%. Une mission chargée depuis une sauvegarde revient au réglage du module.</French>
+    <Portuguese>Quão seguro o comandante precisa estar do que há em um objetivo antes de atacar, de 10 a 100%. Uma missão carregada de um save volta à configuração do módulo.</Portuguese>
+    <Russian>Насколько командир должен быть уверен в том, что находится на объекте, прежде чем атаковать, от 10 до 100%. Миссия, загруженная из сохранения, возвращается к настройке модуля.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_SET_PICK">
     <English>Pick a setting to change it.</English>
+    <Chinesesimp>选择一项设置进行更改。</Chinesesimp>
+    <Chinese>選擇要變更的設定。</Chinese>
+    <Spanish>Elige un ajuste para cambiarlo.</Spanish>
+    <French>Choisissez un réglage à modifier.</French>
+    <Portuguese>Escolha uma configuração para mudar.</Portuguese>
+    <Russian>Выберите настройку, чтобы изменить её.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_SET_READONLY">
     <English>You can't change the commander from your tablet.</English>
+    <Chinesesimp>你无法用自己的平板更改指挥官。</Chinesesimp>
+    <Chinese>你無法從平板更改指揮官。</Chinese>
+    <Spanish>No puedes cambiar al comandante desde tu tableta.</Spanish>
+    <French>Vous ne pouvez pas modifier le commandant depuis votre tablette.</French>
+    <Portuguese>Você não pode mudar o comandante pelo seu tablet.</Portuguese>
+    <Russian>Вы не можете менять командира со своего планшета.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_SET_READONLY_PICTURE">
     <English>Read only: set Commander's Picture on the C2ISTAR module to Read and orders to change it here.</English>
+    <Chinesesimp>只读：在 C2ISTAR 模块上将“指挥官画面”设为“查看并下令”才能在此更改。</Chinesesimp>
+    <Chinese>唯讀：將 C2ISTAR 模組上的指揮官視野設為「讀取與下令」，才能在此變更。</Chinese>
+    <Spanish>Solo lectura: para cambiarlo aquí, pon Panorama del comandante en el módulo C2ISTAR en Leer y dar órdenes.</Spanish>
+    <French>Lecture seule: réglez Vue du commandant sur le module C2ISTAR sur Lecture et ordres pour le modifier ici.</French>
+    <Portuguese>Somente leitura: defina Visão do comandante no módulo C2ISTAR como Leitura e ordens para alterar aqui.</Portuguese>
+    <Russian>Только чтение: чтобы менять здесь, установите «Картину командира» в модуле C2ISTAR на «Чтение и приказы».</Russian>
 </Key>
 <Key ID="STR_ALIVE_SCOM_SET_READONLY_OPS">
     <English>Read only: the Ops limit on the C2ISTAR module doesn't let you change this commander.</English>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_SET_READONLY_CONTROLS">
     <English>Read only: only admins can change it here (Commander Controls on the C2ISTAR module).</English>
+    <Chinesesimp>只读：只有管理员能在此更改（C2ISTAR 模块上的“指挥官控制”）。</Chinesesimp>
+    <Chinese>唯讀：此處僅管理員可變更（C2ISTAR 模組上的指揮官操控）。</Chinese>
+    <Spanish>Solo lectura: solo los admins pueden cambiarlo aquí (Controles del comandante en el módulo C2ISTAR).</Spanish>
+    <French>Lecture seule: seuls les administrateurs peuvent le modifier ici (Commandes du commandant sur le module C2ISTAR).</French>
+    <Portuguese>Somente leitura: só admins podem alterar aqui (Controles do comandante no módulo C2ISTAR).</Portuguese>
+    <Russian>Только чтение: менять здесь могут только админы («Управление командованием» в модуле C2ISTAR).</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_SET_NONE">
     <English>No AI Commander on your side to show.</English>
+    <Chinesesimp>你的阵营没有可显示的 AI 指挥官。</Chinesesimp>
+    <Chinese>你的陣營沒有可顯示的 AI 指揮官。</Chinese>
+    <Spanish>No hay ningún comandante IA de tu bando que mostrar.</Spanish>
+    <French>Aucun Commandant IA à afficher dans votre camp.</French>
+    <Portuguese>Nenhum Comandante IA do seu lado para mostrar.</Portuguese>
+    <Russian>На вашей стороне нет ИИ-командира для показа.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_SET_NO_STANCE">
     <English>The mission maker hasn't allowed stance changes.</English>
+    <Chinesesimp>任务制作者未允许更改姿态。</Chinesesimp>
+    <Chinese>任務製作者未允許變更態勢。</Chinese>
+    <Spanish>El creador de la misión no ha permitido cambios de postura.</Spanish>
+    <French>Le créateur de la mission n'a pas autorisé les changements de posture.</French>
+    <Portuguese>O criador da missão não permitiu mudanças de postura.</Portuguese>
+    <Russian>Создатель миссии не разрешил смену стратегии.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_SET_HELD_NOTE">
     <English>This commander is holding until Go.</English>
+    <Chinesesimp>该指挥官正在等待开始命令。</Chinesesimp>
+    <Chinese>這位指揮官按兵不動，等待出發令。</Chinese>
+    <Spanish>Este comandante espera la orden.</Spanish>
+    <French>Ce commandant attend le feu vert.</French>
+    <Portuguese>Este comandante está aguardando o sinal.</Portuguese>
+    <Russian>Этот командир ждёт сигнала.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_SET_CHANGING_NOTE">
     <English>The commander is changing stance. Its settings come back when it has finished.</English>
+    <Chinesesimp>指挥官正在改变姿态。完成后其设置会恢复显示。</Chinesesimp>
+    <Chinese>指揮官正在變更態勢。完成後其設定會回來。</Chinese>
+    <Spanish>El comandante está cambiando de postura. Sus ajustes vuelven cuando termine.</Spanish>
+    <French>Le commandant change de posture. Ses réglages reviennent quand il a terminé.</French>
+    <Portuguese>O comandante está mudando de postura. As configurações dele voltam quando terminar.</Portuguese>
+    <Russian>Командир меняет стратегию. Его настройки вернутся, когда он закончит.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_AIR_MINE">
     <English>Your air requests:</English>
+    <Chinesesimp>你的空中请求:</Chinesesimp>
+    <Chinese>你的空中支援請求：</Chinese>
+    <Spanish>Tus peticiones aéreas:</Spanish>
+    <French>Vos demandes aériennes:</French>
+    <Portuguese>Seus pedidos aéreos:</Portuguese>
+    <Russian>Ваши запросы авиации:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_AIR_ROW">
     <English>    %1 at %2: %3</English>
+    <Chinesesimp>    %1 位于 %2：%3</Chinesesimp>
+    <Chinese>    %2 的 %1：%3</Chinese>
+    <Spanish>    %1 a las %2: %3</Spanish>
+    <French>    %1 en %2: %3</French>
+    <Portuguese>    %1 em %2: %3</Portuguese>
+    <Russian>    %1 в %2: %3</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_AIR_PLANNING">
     <English>being planned</English>
+    <Chinesesimp>计划中</Chinesesimp>
+    <Chinese>規劃中</Chinese>
+    <Spanish>en planificación</Spanish>
+    <French>en préparation</French>
+    <Portuguese>em planejamento</Portuguese>
+    <Russian>планируется</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_AIR_QUEUED">
     <English>waiting for an aircraft</English>
+    <Chinesesimp>等待航空器</Chinesesimp>
+    <Chinese>等待飛機</Chinese>
+    <Spanish>esperando una aeronave</Spanish>
+    <French>en attente d'un aéronef</French>
+    <Portuguese>aguardando uma aeronave</Portuguese>
+    <Russian>ждёт самолёт</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_AIR_FLYING">
     <English>under way</English>
+    <Chinesesimp>执行中</Chinesesimp>
+    <Chinese>執行中</Chinese>
+    <Spanish>en curso</Spanish>
+    <French>en cours</French>
+    <Portuguese>em andamento</Portuguese>
+    <Russian>выполняется</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_AIR_ASSIGNED">
     <English>aircraft on the way</English>
+    <Chinesesimp>航空器正在途中</Chinesesimp>
+    <Chinese>飛機前往中</Chinese>
+    <Spanish>aeronave en camino</Spanish>
+    <French>aéronef en route</French>
+    <Portuguese>aeronave a caminho</Portuguese>
+    <Russian>самолёт в пути</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_AIR_RETURNING">
     <English>aircraft heading home</English>
+    <Chinesesimp>航空器返航中</Chinesesimp>
+    <Chinese>飛機返航中</Chinese>
+    <Spanish>aeronave regresando</Spanish>
+    <French>aéronef sur le retour</French>
+    <Portuguese>aeronave voltando para a base</Portuguese>
+    <Russian>самолёт возвращается</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_AIR_OVER">
     <English>over</English>
+    <Chinesesimp>结束</Chinesesimp>
+    <Chinese>已結束</Chinese>
+    <Spanish>terminada</Spanish>
+    <French>terminée</French>
+    <Portuguese>encerrado</Portuguese>
+    <Russian>завершён</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_AIR_REFUSED">
     <English>refused</English>
+    <Chinesesimp>已拒绝</Chinesesimp>
+    <Chinese>已拒絕</Chinese>
+    <Spanish>rechazada</Spanish>
+    <French>refusée</French>
+    <Portuguese>recusado</Portuguese>
+    <Russian>отклонён</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_AIR_CANCEL">
     <English>Cancel</English>
+    <Chinesesimp>取消</Chinesesimp>
+    <Chinese>取消</Chinese>
+    <Spanish>Cancelar</Spanish>
+    <French>Annuler</French>
+    <Portuguese>Cancelar</Portuguese>
+    <Russian>Отмена</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_AIR_CANCEL_COMMENT">
     <English>Cancel your %1 request at %2.</English>
+    <Chinesesimp>取消你在 %2 的 %1 请求。</Chinesesimp>
+    <Chinese>取消在 %2 的 %1 請求。</Chinese>
+    <Spanish>Cancelar tu petición de %1 en %2.</Spanish>
+    <French>Annuler votre demande de %1 en %2.</French>
+    <Portuguese>Cancelar seu pedido de %1 em %2.</Portuguese>
+    <Russian>Отменить запрос %1 в %2.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_CMD_WARGO">
     <English>Start the war</English>
+    <Chinesesimp>开战</Chinesesimp>
+    <Chinese>開戰</Chinese>
+    <Spanish>Iniciar la guerra</Spanish>
+    <French>Lancer la guerre</French>
+    <Portuguese>Começar a guerra</Portuguese>
+    <Russian>Начать войну</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_CMD_WARGO_COMMENT">
     <English>Give Go: every AI Commander holding until Go starts, and the air commander with them</English>
+    <Chinesesimp>下达开始：所有等待开始命令的 AI 指挥官启动，空中指挥官随之启动</Chinesesimp>
+    <Chinese>下出發令：所有等待出發令的 AI 指揮官開始行動，空中指揮官也一起</Chinese>
+    <Spanish>Dar la salida: arrancan todos los comandantes IA que esperan, y el comandante aéreo con ellos</Spanish>
+    <French>Donner le feu vert: tous les Commandants IA en attente démarrent, et le commandant aérien avec eux</French>
+    <Portuguese>Dar o sinal: todo Comandante IA que aguarda o sinal começa, e o comandante aéreo junto</Portuguese>
+    <Russian>Дать «Вперёд»: все ожидающие этого ИИ-командиры начинают, а с ними и командующий авиацией</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_CMD_HELD">
     <English>The AI Commanders are holding until an admin gives Go.</English>
+    <Chinesesimp>AI 指挥官正在等待管理员下达开始命令。</Chinesesimp>
+    <Chinese>AI 指揮官按兵不動，直到管理員下出發令。</Chinese>
+    <Spanish>Los comandantes IA esperan hasta que un admin dé la salida.</Spanish>
+    <French>Les Commandants IA attendent qu'un administrateur donne le feu vert.</French>
+    <Portuguese>Os Comandantes IA estão aguardando um admin dar o sinal.</Portuguese>
+    <Russian>ИИ-командиры ждут, пока админ не даст «Вперёд».</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_CMD_HELD_CANGO">
     <English>The AI Commanders are holding until Go. Press Start the war when everyone is ready.</English>
+    <Chinesesimp>AI 指挥官正在等待开始命令。大家准备好后按“开战”。</Chinesesimp>
+    <Chinese>AI 指揮官按兵不動，等待出發令。所有人準備好後按開戰。</Chinese>
+    <Spanish>Los comandantes IA esperan la salida. Pulsa Iniciar la guerra cuando todos estén listos.</Spanish>
+    <French>Les Commandants IA attendent le feu vert. Appuyez sur Lancer la guerre quand tout le monde est prêt.</French>
+    <Portuguese>Os Comandantes IA estão aguardando o sinal. Pressione Começar a guerra quando todos estiverem prontos.</Portuguese>
+    <Russian>ИИ-командиры ждут «Вперёд». Нажмите «Начать войну», когда все готовы.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_CMD_OCC_HOLD">
     <English>Holding after taking %1: no new attack for up to %2 min, or until its tasks are done.</English>
+    <Chinesesimp>占领 %1 后暂缓：最多 %2 分钟内不发起新进攻，或直到其任务完成。</Chinesesimp>
+    <Chinese>佔領 %1 後按兵不動：最多 %2 分鐘內不發起新攻擊，或直到其任務完成。</Chinese>
+    <Spanish>En espera tras tomar %1: sin ataques nuevos durante un máximo de %2 min, o hasta completar sus tareas.</Spanish>
+    <French>En attente après la prise de %1: aucune nouvelle attaque pendant %2 min au plus, ou jusqu'à la fin de ses tâches.</French>
+    <Portuguese>Retido após tomar %1: nenhum novo ataque por até %2 min, ou até as tarefas serem concluídas.</Portuguese>
+    <Russian>Пауза после взятия %1: новых атак нет до %2 мин или пока не выполнены задачи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_CMD_OCC_SOMEWHERE">
     <English>an objective</English>
+    <Chinesesimp>一个目标</Chinesesimp>
+    <Chinese>一個目標</Chinese>
+    <Spanish>un objetivo</Spanish>
+    <French>un objectif</French>
+    <Portuguese>um objetivo</Portuguese>
+    <Russian>объект</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_CMD_FP">
     <English>Force pool: %1.</English>
+    <Chinesesimp>兵力池：%1。</Chinesesimp>
+    <Chinese>兵力池：%1。</Chinese>
+    <Spanish>Reserva de fuerzas: %1.</Spanish>
+    <French>Réserve de forces: %1.</French>
+    <Portuguese>Reserva de forças: %1.</Portuguese>
+    <Russian>Резерв сил: %1.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_CMD_FP_INCOME">
     <English>Force pool: %1, with %2 more every %3 min from held objectives.</English>
+    <Chinesesimp>兵力池：%1，占领目标每 %3 分钟再增加 %2。</Chinesesimp>
+    <Chinese>兵力池：%1，佔領的目標每 %3 分鐘再增加 %2。</Chinese>
+    <Spanish>Reserva de fuerzas: %1, con %2 más cada %3 min de los objetivos controlados.</Spanish>
+    <French>Réserve de forces: %1, avec %2 de plus toutes les %3 min grâce aux objectifs tenus.</French>
+    <Portuguese>Reserva de forças: %1, com mais %2 a cada %3 min vindos de objetivos controlados.</Portuguese>
+    <Russian>Резерв сил: %1, и ещё %2 каждые %3 мин с удерживаемых объектов.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_CMD_FP_PAUSED">
     <English>Force pool: %1. Logistics is paused, so no income comes in.</English>
+    <Chinesesimp>兵力池：%1。后勤已暂停，因此没有收入。</Chinesesimp>
+    <Chinese>兵力池：%1。後勤已暫停，因此沒有收入。</Chinese>
+    <Spanish>Reserva de fuerzas: %1. Logística está en pausa, así que no entran ingresos.</Spanish>
+    <French>Réserve de forces: %1. La logistique est en pause, aucun revenu n'arrive.</French>
+    <Portuguese>Reserva de forças: %1. A logística está pausada, então não entra renda.</Portuguese>
+    <Russian>Резерв сил: %1. Логистика на паузе, дохода нет.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_CMD_FP_INFINITE">
     <English>Force pool: unlimited.</English>
+    <Chinesesimp>兵力池：无限。</Chinesesimp>
+    <Chinese>兵力池：無限。</Chinese>
+    <Spanish>Reserva de fuerzas: ilimitada.</Spanish>
+    <French>Réserve de forces: illimitée.</French>
+    <Portuguese>Reserva de forças: ilimitada.</Portuguese>
+    <Russian>Резерв сил: без ограничений.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_CMD_ASSAULT">
     <English>Assault: wave %1 is on %2, the next in %3 min.</English>
+    <Chinesesimp>突击：第 %1 波正在攻打 %2，下一波在 %3 分钟后。</Chinesesimp>
+    <Chinese>突擊：第 %1 波正在攻擊 %2，下一波 %3 分鐘後。</Chinese>
+    <Spanish>Asalto: la oleada %1 va sobre %2, la siguiente en %3 min.</Spanish>
+    <French>Assaut: la vague %1 attaque %2, la prochaine dans %3 min.</French>
+    <Portuguese>Assalto: a onda %1 está em %2, a próxima em %3 min.</Portuguese>
+    <Russian>Штурм: волна %1 идёт на %2, следующая через %3 мин.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_SET_WAVE_ROW">
     <English>    Next Assault wave: in %1 min</English>
+    <Chinesesimp>    下一波突击：%1 分钟后</Chinesesimp>
+    <Chinese>    下一波突擊：%1 分鐘後</Chinese>
+    <Spanish>    Próxima oleada de asalto: en %1 min</Spanish>
+    <French>    Prochaine vague d'assaut: dans %1 min</French>
+    <Portuguese>    Próxima onda de assalto: em %1 min</Portuguese>
+    <Russian>    Следующая волна штурма: через %1 мин</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_SET_WAVE_NOW">
     <English>Send now</English>
+    <Chinesesimp>立即派出</Chinesesimp>
+    <Chinese>立即派出</Chinese>
+    <Spanish>Enviar ahora</Spanish>
+    <French>Envoyer</French>
+    <Portuguese>Enviar agora</Portuguese>
+    <Russian>Отправить сейчас</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_SET_WAVE_COMMENT">
     <English>Sends the next wave at the current target now, rather than waiting out the Wave Interval. It still takes only groups that are free.</English>
+    <Chinesesimp>立即向当前目标派出下一波，而不是等“波次间隔”走完。仍然只调用空闲的小组。</Chinesesimp>
+    <Chinese>立即向目前目標派出下一波，不等波次間隔。仍只會派空閒的小隊。</Chinese>
+    <Spanish>Envía ya la siguiente oleada contra el objetivo actual, sin esperar el Intervalo entre oleadas. Sigue tomando solo grupos libres.</Spanish>
+    <French>Envoie maintenant la prochaine vague sur la cible actuelle, sans attendre l'Intervalle entre vagues. Elle ne prend toujours que des groupes libres.</French>
+    <Portuguese>Envia agora a próxima onda ao alvo atual, em vez de esperar o Intervalo entre ondas. Ainda pega somente grupos livres.</Portuguese>
+    <Russian>Отправляет следующую волну на текущую цель сейчас, не дожидаясь интервала волн. Берёт всё равно только свободные группы.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_CMD_PREP">
     <English>Preparing to assault %1: %2 tasks asked for, %3 min until it goes ahead.</English>
+    <Chinesesimp>正在准备突击 %1：已请求 %2 项任务，%3 分钟后发起。</Chinesesimp>
+    <Chinese>準備突擊 %1：已要求 %2 個任務，%3 分鐘後發起。</Chinese>
+    <Spanish>Preparando el asalto a %1: %2 tareas pedidas, %3 min hasta que siga adelante.</Spanish>
+    <French>Préparation de l'assaut sur %1: %2 tâches demandées, %3 min avant qu'il soit lancé.</French>
+    <Portuguese>Preparando o assalto a %1: %2 tarefas solicitadas, %3 min até acontecer.</Portuguese>
+    <Russian>Подготовка к штурму %1: запрошено задач: %2, до начала %3 мин.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_CMD_GO">
     <English>Go now</English>
+    <Chinesesimp>立即出击</Chinesesimp>
+    <Chinese>立即出擊</Chinese>
+    <Spanish>Atacar ya</Spanish>
+    <French>Attaquer</French>
+    <Portuguese>Atacar já</Portuguese>
+    <Russian>Атаковать сейчас</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_CMD_GO_COMMENT">
     <English>Tell the commander to attack %1 now with what it knows</English>
+    <Chinesesimp>命令指挥官立即按已知情况进攻 %1</Chinesesimp>
+    <Chinese>命令指揮官依現有情報立即攻擊 %1</Chinese>
+    <Spanish>Ordena al comandante atacar %1 ahora con lo que sabe</Spanish>
+    <French>Dire au commandant d'attaquer %1 maintenant avec ce qu'il sait</French>
+    <Portuguese>Mandar o comandante atacar %1 agora com o que ele sabe</Portuguese>
+    <Russian>Приказать командиру атаковать %1 сейчас с тем, что он знает</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_CMD_LOOK">
     <English>Look again</English>
+    <Chinesesimp>再次侦察</Chinesesimp>
+    <Chinese>再看一次</Chinese>
+    <Spanish>Volver a mirar</Spanish>
+    <French>Revérifier</French>
+    <Portuguese>Olhar de novo</Portuguese>
+    <Russian>Посмотреть снова</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_CMD_LOOK_COMMENT">
     <English>Ask the commander to find out more at %1 for up to 10 minutes (%2 of 2 used)</English>
+    <Chinesesimp>请指挥官花最多 10 分钟进一步查探 %1（已用 %2/2 次）</Chinesesimp>
+    <Chinese>請指揮官在 %1 再偵察最多 10 分鐘（已用 %2 次，共 2 次）</Chinese>
+    <Spanish>Pide al comandante que averigüe más en %1 durante un máximo de 10 minutos (%2 de 2 usados)</Spanish>
+    <French>Demander au commandant d'en apprendre davantage à %1 pendant 10 minutes au plus (%2 sur 2 utilisées)</French>
+    <Portuguese>Pedir ao comandante que descubra mais em %1 por até 10 minutos (%2 de 2 usados)</Portuguese>
+    <Russian>Попросить командира узнать больше о %1, до 10 минут (использовано %2 из 2)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_CMD_JUST_NOW">
     <English>just now</English>
+    <Chinesesimp>刚刚</Chinesesimp>
+    <Chinese>剛剛</Chinese>
+    <Spanish>ahora mismo</Spanish>
+    <French>à l'instant</French>
+    <Portuguese>agora mesmo</Portuguese>
+    <Russian>только что</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_CMD_MIN_AGO">
     <English>%1 min ago</English>
+    <Chinesesimp>%1 分钟前</Chinesesimp>
+    <Chinese>%1 分鐘前</Chinese>
+    <Spanish>hace %1 min</Spanish>
+    <French>il y a %1 min</French>
+    <Portuguese>há %1 min</Portuguese>
+    <Russian>%1 мин назад</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_CMD_AIR_ASKED">
     <English>asked</English>
+    <Chinesesimp>已请求</Chinesesimp>
+    <Chinese>已請求</Chinese>
+    <Spanish>pedido</Spanish>
+    <French>demandé</French>
+    <Portuguese>pedido</Portuguese>
+    <Russian>запрошено</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_CMD_AIR_ACCEPTED">
     <English>accepted</English>
+    <Chinesesimp>已接受</Chinesesimp>
+    <Chinese>已接受</Chinese>
+    <Spanish>aceptado</Spanish>
+    <French>accepté</French>
+    <Portuguese>aceito</Portuguese>
+    <Russian>принято</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_CMD_AIR_WATCHING">
     <English>on station</English>
+    <Chinesesimp>到达空域</Chinesesimp>
+    <Chinese>已就位</Chinese>
+    <Spanish>en zona</Spanish>
+    <French>en position</French>
+    <Portuguese>em posição</Portuguese>
+    <Russian>в зоне задания</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_CMD_AIR_DONE">
     <English>watched, done</English>
+    <Chinesesimp>已监视，完成</Chinesesimp>
+    <Chinese>已觀察，完成</Chinese>
+    <Spanish>vigilado, hecho</Spanish>
+    <French>observé, terminé</French>
+    <Portuguese>observado, concluído</Portuguese>
+    <Russian>наблюдали, готово</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_CMD_AIR_DENIED">
     <English>turned down</English>
+    <Chinesesimp>被拒绝</Chinesesimp>
+    <Chinese>被拒絕</Chinese>
+    <Spanish>rechazado</Spanish>
+    <French>refusé</French>
+    <Portuguese>recusado</Portuguese>
+    <Russian>отклонено</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_CMD_AIR_UNANSWERED">
     <English>no answer</English>
+    <Chinesesimp>没有回应</Chinesesimp>
+    <Chinese>沒有回應</Chinese>
+    <Spanish>sin respuesta</Spanish>
+    <French>pas de réponse</French>
+    <Portuguese>sem resposta</Portuguese>
+    <Russian>нет ответа</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_CMD_AIR_CLOSED">
     <English>not asked</English>
+    <Chinesesimp>未请求</Chinesesimp>
+    <Chinese>未詢問</Chinese>
+    <Spanish>no pedido</Spanish>
+    <French>non demandé</French>
+    <Portuguese>não pedido</Portuguese>
+    <Russian>не запрошено</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_CMD_HEADER">
     <English>Commander's Picture: %1, Intel Wait %2 min</English>
+    <Chinesesimp>指挥官画面：%1，情报等待 %2 分钟</Chinesesimp>
+    <Chinese>指揮官視野：%1，情報等待 %2 分鐘</Chinese>
+    <Spanish>Panorama del comandante: %1, Espera de inteligencia %2 min</Spanish>
+    <French>Vue du commandant: %1, Attente du renseignement %2 min</French>
+    <Portuguese>Visão do comandante: %1, Espera por intel %2 min</Portuguese>
+    <Russian>Картина командира: %1, ожидание разведки %2 мин</Russian>
 </Key>
 <Key ID="STR_ALIVE_SCOM_CMD_SURE">
     <English>confidence %1%2</English>
@@ -886,29 +1606,85 @@
     <Portuguese>retirado</Portuguese>
     <Russian>оставлен</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_CMD_SOURCES">
     <English>Air: %1. Ground recon: %2. Players: %3.</English>
+    <Chinesesimp>空中：%1。地面侦察：%2。玩家：%3。</Chinesesimp>
+    <Chinese>空中：%1。地面偵察：%2。玩家：%3。</Chinese>
+    <Spanish>Aire: %1. Reconocimiento terrestre: %2. Jugadores: %3.</Spanish>
+    <French>Air: %1. Reco au sol: %2. Joueurs: %3.</French>
+    <Portuguese>Ar: %1. Reconhecimento terrestre: %2. Jogadores: %3.</Portuguese>
+    <Russian>Воздух: %1. Наземная разведка: %2. Игроки: %3.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_CMD_REPORTED">
     <English>reported</English>
+    <Chinesesimp>已报告</Chinesesimp>
+    <Chinese>已回報</Chinese>
+    <Spanish>informado</Spanish>
+    <French>signalé</French>
+    <Portuguese>informado</Portuguese>
+    <Russian>доложено</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_CMD_ON_THE_WAY">
     <English>on the way</English>
+    <Chinesesimp>途中</Chinesesimp>
+    <Chinese>途中</Chinese>
+    <Spanish>de camino</Spanish>
+    <French>en route</French>
+    <Portuguese>a caminho</Portuguese>
+    <Russian>в пути</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_CMD_TASK_OUT_NAMED">
     <English>task out (%1)</English>
+    <Chinesesimp>任务已派出（%1）</Chinesesimp>
+    <Chinese>任務已派出（%1）</Chinese>
+    <Spanish>tarea emitida (%1)</Spanish>
+    <French>tâche donnée (%1)</French>
+    <Portuguese>tarefa emitida (%1)</Portuguese>
+    <Russian>задача выдана (%1)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_CMD_TASK_OUT">
     <English>task out</English>
+    <Chinesesimp>任务已派出</Chinesesimp>
+    <Chinese>任務已派出</Chinese>
+    <Spanish>tarea emitida</Spanish>
+    <French>tâche donnée</French>
+    <Portuguese>tarefa emitida</Portuguese>
+    <Russian>задача выдана</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_CMD_NONE">
     <English>none</English>
+    <Chinesesimp>无</Chinesesimp>
+    <Chinese>無</Chinese>
+    <Spanish>ninguno</Spanish>
+    <French>aucun</French>
+    <Portuguese>nenhum</Portuguese>
+    <Russian>нет</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_CMD_NOBODY_SEEN">
     <English>Nobody seen there yet.</English>
+    <Chinesesimp>那里还没有发现任何人。</Chinesesimp>
+    <Chinese>目前那裡尚未發現任何人。</Chinese>
+    <Spanish>Aún no se ha visto a nadie allí.</Spanish>
+    <French>Personne n'y a encore été vu.</French>
+    <Portuguese>Ninguém visto lá ainda.</Portuguese>
+    <Russian>Там пока никого не видели.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_CMD_SEEN">
     <English>%1 seen (%2 with vehicles), newest %3.</English>
+    <Chinesesimp>发现 %1 个（其中 %2 个带载具），最新 %3。</Chinesesimp>
+    <Chinese>已目擊 %1（其中 %2 有載具），最新 %3。</Chinese>
+    <Spanish>%1 vistos (%2 con vehículos), el más reciente %3.</Spanish>
+    <French>%1 vus (dont %2 avec véhicules), dernière observation %3.</French>
+    <Portuguese>%1 vistos (%2 com veículos), o mais recente %3.</Portuguese>
+    <Russian>Замечено: %1 (из них с техникой: %2), последнее %3.</Russian>
 </Key>
 <Key ID="STR_ALIVE_SCOM_CMD_FINDING_OUT">
     <English>Recon for %1 min. %2</English>
@@ -919,12 +1695,13 @@
     <Portuguese>Reconhecimento há %1 min. %2</Portuguese>
     <Russian>Разведка %1 мин. %2</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_CMD_WENT_IN">
     <English>Attacking: %1. %2</English>
     <Chinese>進攻：%1。%2</Chinese>
     <Chinesesimp>进攻：%1。%2</Chinesesimp>
     <Spanish>Atacando: %1. %2</Spanish>
-    <French>En attaque : %1. %2</French>
+    <French>En attaque: %1. %2</French>
     <Portuguese>Atacando: %1. %2</Portuguese>
     <Russian>Атака: %1. %2</Russian>
 </Key>
@@ -946,145 +1723,398 @@
     <Portuguese>Retirado. %1</Portuguese>
     <Russian>Оставлен. %1</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_CMD_DANGER">
     <English>Looks dangerous: %1.</English>
+    <Chinesesimp>看起来很危险：%1。</Chinesesimp>
+    <Chinese>看起來很危險：%1。</Chinese>
+    <Spanish>Parece peligroso: %1.</Spanish>
+    <French>Semble dangereux: %1.</French>
+    <Portuguese>Parece perigoso: %1.</Portuguese>
+    <Russian>Выглядит опасно: %1.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_CMD_NO_POSITIONS_HEADER">
     <English>, positions not shared</English>
+    <Chinesesimp>，位置未共享</Chinesesimp>
+    <Chinese>，位置不共享</Chinese>
+    <Spanish>, posiciones no compartidas</Spanish>
+    <French>, positions non partagées</French>
+    <Portuguese>, posições não compartilhadas</Portuguese>
+    <Russian>, позиции не переданы</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_CMD_OFF">
     <English>The mission maker has turned the Commander's Picture off.</English>
+    <Chinesesimp>任务制作者已关闭指挥官画面。</Chinesesimp>
+    <Chinese>任務製作者已關閉指揮官視野。</Chinese>
+    <Spanish>El creador de la misión ha desactivado el Panorama del comandante.</Spanish>
+    <French>Le créateur de la mission a désactivé la Vue du commandant.</French>
+    <Portuguese>O criador da missão desligou a Visão do comandante.</Portuguese>
+    <Russian>Создатель миссии отключил «Картину командира».</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_CMD_NO_CYCLE">
     <English>Your side's AI Commander isn't set to Battlefield Recon, so there's nothing to show.</English>
+    <Chinesesimp>本阵营的 AI 指挥官未开启战场侦察，因此没有可显示的内容。</Chinesesimp>
+    <Chinese>你陣營的 AI 指揮官未設為戰場偵察，因此沒有可顯示的內容。</Chinese>
+    <Spanish>El comandante IA de tu bando no tiene Reconocimiento del campo de batalla, así que no hay nada que mostrar.</Spanish>
+    <French>Le Commandant IA de votre camp n'est pas réglé sur Reconnaissance du champ de bataille: il n'y a donc rien à afficher.</French>
+    <Portuguese>O Comandante IA do seu lado não está com Reconhecimento do campo de batalha ativado, então não há nada para mostrar.</Portuguese>
+    <Russian>ИИ-командир вашей стороны не настроен на «Разведку поля боя», показывать нечего.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_CMD_NO_ROWS">
     <English>Nothing to show: your AI Commander has no objective under recon right now.</English>
     <Chinese>沒有可顯示的內容：你的 AI 指揮官目前沒有在偵察任何目標。</Chinese>
     <Chinesesimp>没有可显示的内容：你的 AI 指挥官目前没有在侦察任何目标。</Chinesesimp>
     <Spanish>Nada que mostrar: tu comandante IA no tiene ningún objetivo en reconocimiento ahora mismo.</Spanish>
-    <French>Rien à afficher : votre commandant IA n'a aucun objectif en reconnaissance pour le moment.</French>
+    <French>Rien à afficher: votre commandant IA n'a aucun objectif en reconnaissance pour le moment.</French>
     <Portuguese>Nada para mostrar: o seu comandante IA não tem nenhum objetivo em reconhecimento agora.</Portuguese>
     <Russian>Нечего показать: ваш ИИ-командир сейчас не ведёт разведку ни одной цели.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_CMD_ROWS_NO_POSITIONS">
     <English>%1 objectives. This commander doesn't share positions with players.</English>
+    <Chinesesimp>%1 个目标。这名指挥官不向玩家共享位置。</Chinesesimp>
+    <Chinese>%1 個目標。此指揮官不向玩家分享位置。</Chinese>
+    <Spanish>%1 objetivos. Este comandante no comparte posiciones con los jugadores.</Spanish>
+    <French>%1 objectifs. Ce commandant ne partage pas ses positions avec les joueurs.</French>
+    <Portuguese>%1 objetivos. Este comandante não compartilha posições com os jogadores.</Portuguese>
+    <Russian>Объектов: %1. Этот командир не делится позициями с игроками.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_CMD_ROWS_ORDERS">
     <English>%1 objectives. Pick one to see it on the map, or to give the commander an order about it.</English>
+    <Chinesesimp>%1 个目标。选一个可在地图上查看，或就它给指挥官下命令。</Chinesesimp>
+    <Chinese>%1 個目標。選一個即可在地圖上查看，或對指揮官下達相關命令。</Chinese>
+    <Spanish>%1 objetivos. Elige uno para verlo en el mapa, o para dar al comandante una orden sobre él.</Spanish>
+    <French>%1 objectifs. Choisissez-en un pour le voir sur la carte, ou pour donner un ordre à son sujet au commandant.</French>
+    <Portuguese>%1 objetivos. Escolha um para vê-lo no mapa ou para dar ao comandante uma ordem sobre ele.</Portuguese>
+    <Russian>Объектов: %1. Выберите один, чтобы увидеть на карте или отдать командиру приказ о нём.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_CMD_ROWS">
     <English>%1 objectives. Pick one to see it on the map.</English>
+    <Chinesesimp>%1 个目标。选一个可在地图上查看。</Chinesesimp>
+    <Chinese>%1 個目標。選一個即可在地圖上查看。</Chinese>
+    <Spanish>%1 objetivos. Elige uno para verlo en el mapa.</Spanish>
+    <French>%1 objectifs. Choisissez-en un pour le voir sur la carte.</French>
+    <Portuguese>%1 objetivos. Escolha um para vê-lo no mapa.</Portuguese>
+    <Russian>Объектов: %1. Выберите один, чтобы увидеть на карте.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_SEAT_BUTTON">
     <English>Command &gt;</English>
+    <Chinesesimp>指挥 &gt;</Chinesesimp>
+    <Chinese>指揮 &gt;</Chinese>
+    <Spanish>Mando &gt;</Spanish>
+    <French>Commandement &gt;</French>
+    <Portuguese>Comando &gt;</Portuguese>
+    <Russian>Командование &gt;</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_SEAT_BUTTON_COMMENT">
     <English>Who holds command of your side, and taking it, handing it over or standing down.</English>
+    <Chinesesimp>谁掌握本阵营的指挥权，以及接管、移交或卸任。</Chinesesimp>
+    <Chinese>誰握有你陣營的指揮權，以及接任、交出或卸任。</Chinese>
+    <Spanish>Quién tiene el mando de tu bando, y cómo tomarlo, entregarlo o dejarlo.</Spanish>
+    <French>Qui détient le commandement de votre camp, et comment le prendre, le transmettre ou y renoncer.</French>
+    <Portuguese>Quem detém o comando do seu lado, e como assumi-lo, passá-lo ou renunciar a ele.</Portuguese>
+    <Russian>Кто командует вашей стороной, а также принятие, передача и сложение командования.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_SEAT_TITLE">
     <English>Commander Seat</English>
+    <Chinesesimp>指挥官席位</Chinesesimp>
+    <Chinese>指揮官席位</Chinese>
+    <Spanish>Puesto de comandante</Spanish>
+    <French>Poste de commandant</French>
+    <Portuguese>Posto de comandante</Portuguese>
+    <Russian>Кресло командира</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_SEAT_OFF">
     <English>The mission maker hasn't turned the Commander seat on.</English>
+    <Chinesesimp>任务制作者未开启指挥官席位。</Chinesesimp>
+    <Chinese>任務製作者未開啟指揮官席位。</Chinese>
+    <Spanish>El creador de la misión no ha activado el Puesto de comandante.</Spanish>
+    <French>Le créateur de la mission n'a pas activé le Poste de commandant.</French>
+    <Portuguese>O criador da missão não ativou o Posto de comandante.</Portuguese>
+    <Russian>Создатель миссии не включил «Кресло командира».</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_SEAT_YOURS">
     <English>You hold command of your side.</English>
+    <Chinesesimp>你掌握着本阵营的指挥权。</Chinesesimp>
+    <Chinese>你握有本陣營指揮權。</Chinese>
+    <Spanish>Tienes el mando de tu bando.</Spanish>
+    <French>Vous commandez votre camp.</French>
+    <Portuguese>Você tem o comando do seu lado.</Portuguese>
+    <Russian>Вы командуете своей стороной.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_SEAT_EMPTY">
     <English>Nobody holds command of your side.</English>
+    <Chinesesimp>本阵营无人掌握指挥权。</Chinesesimp>
+    <Chinese>本陣營目前無人指揮。</Chinese>
+    <Spanish>Nadie tiene el mando de tu bando.</Spanish>
+    <French>Personne ne commande votre camp.</French>
+    <Portuguese>Ninguém tem o comando do seu lado.</Portuguese>
+    <Russian>Вашей стороной никто не командует.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_SEAT_HELD">
     <English>%1 holds command of your side.</English>
+    <Chinesesimp>%1掌握着本阵营的指挥权。</Chinesesimp>
+    <Chinese>%1 握有本陣營指揮權。</Chinese>
+    <Spanish>%1 tiene el mando de tu bando.</Spanish>
+    <French>%1 commande votre camp.</French>
+    <Portuguese>%1 tem o comando do seu lado.</Portuguese>
+    <Russian>Вашей стороной командует %1.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_SEAT_MAY_ORDER">
     <English>You can give the AI Commander orders.</English>
+    <Chinesesimp>你可以给 AI 指挥官下命令。</Chinesesimp>
+    <Chinese>你可以對 AI 指揮官下令。</Chinese>
+    <Spanish>Puedes dar órdenes al comandante IA.</Spanish>
+    <French>Vous pouvez donner des ordres au Commandant IA.</French>
+    <Portuguese>Você pode dar ordens ao Comandante IA.</Portuguese>
+    <Russian>Вы можете отдавать приказы ИИ-командиру.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_SEAT_MAY_NOT_TAKE">
     <English>The mission maker hasn't let you take command.</English>
+    <Chinesesimp>任务制作者未允许你接管指挥。</Chinesesimp>
+    <Chinese>任務製作者未讓你接任指揮。</Chinese>
+    <Spanish>El creador de la misión no te ha permitido tomar el mando.</Spanish>
+    <French>Le créateur de la mission ne vous a pas autorisé à prendre le commandement.</French>
+    <Portuguese>O criador da missão não permitiu que você assuma o comando.</Portuguese>
+    <Russian>Создатель миссии не разрешил вам принимать командование.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_SEAT_OFFERED">
     <English>%1 offers you command of your side.</English>
+    <Chinesesimp>%1 邀请你指挥本阵营。</Chinesesimp>
+    <Chinese>%1 要把你陣營的指揮權交給你。</Chinese>
+    <Spanish>%1 te ofrece el mando de tu bando.</Spanish>
+    <French>%1 vous propose le commandement de votre camp.</French>
+    <Portuguese>%1 oferece a você o comando do seu lado.</Portuguese>
+    <Russian>%1 предлагает вам командование вашей стороной.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_SEAT_HAND_ROW">
     <English>Hand command to %1</English>
+    <Chinesesimp>将指挥权移交给 %1</Chinesesimp>
+    <Chinese>將指揮權交給 %1</Chinese>
+    <Spanish>Ceder el mando a %1</Spanish>
+    <French>Confier le commandement à %1</French>
+    <Portuguese>Passar o comando para %1</Portuguese>
+    <Russian>Передать командование: %1</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_CMD_OBJECTIVES">
     <English>Objectives</English>
+    <Chinesesimp>目标</Chinesesimp>
+    <Chinese>目標</Chinese>
+    <Spanish>Objetivos</Spanish>
+    <French>Objectifs</French>
+    <Portuguese>Objetivos</Portuguese>
+    <Russian>Объекты</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_CMD_OBJECTIVES_COMMENT">
     <English>The commander's objectives on the map, in its order. Add one, cancel your own or change the order, as on the Operations page.</English>
+    <Chinesesimp>地图上指挥官的目标，按其顺序排列。可像在“行动”页面上一样添加目标、取消自己的目标或调整顺序。</Chinesesimp>
+    <Chinese>地圖上指揮官的目標，依其順序。可新增、取消自己的或調整順序，同行動頁面。</Chinese>
+    <Spanish>Los objetivos del comandante en el mapa, en su orden. Añade uno, cancela los tuyos o cambia el orden, como en la página Operaciones.</Spanish>
+    <French>Les objectifs du commandant sur la carte, dans son ordre. Ajoutez-en un, annulez le vôtre ou changez l'ordre, comme sur la page Opérations.</French>
+    <Portuguese>Os objetivos do comandante no mapa, na ordem dele. Adicione um, cancele o seu ou mude a ordem, como na página Operações.</Portuguese>
+    <Russian>Объекты командира на карте в его порядке. Добавьте свой, отмените свой или измените порядок, как на странице «Операции».</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_CMD_OBJ_NONE">
     <English>No commander of your side takes objectives from you.</English>
+    <Chinesesimp>本阵营没有指挥官接受你指定的目标。</Chinesesimp>
+    <Chinese>你陣營沒有指揮官接受你的目標。</Chinese>
+    <Spanish>Ningún comandante de tu bando acepta objetivos tuyos.</Spanish>
+    <French>Aucun commandant de votre camp n'accepte d'objectifs de vous.</French>
+    <Portuguese>Nenhum comandante do seu lado aceita objetivos seus.</Portuguese>
+    <Russian>Ни один командир вашей стороны не принимает от вас целей.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_SEAT_DEPUTY_ROW_ADD">
     <English>Name %1 as deputy</English>
+    <Chinesesimp>任命 %1 为副指挥</Chinesesimp>
+    <Chinese>任命 %1 為副手</Chinese>
+    <Spanish>Nombrar a %1 suplente</Spanish>
+    <French>Nommer %1 adjoint</French>
+    <Portuguese>Nomear %1 como substituto</Portuguese>
+    <Russian>Назначить %1 заместителем</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_SEAT_DEPUTY_ROW_DROP">
     <English>Remove %1 as deputy</English>
+    <Chinesesimp>撤销 %1 的副指挥职务</Chinesesimp>
+    <Chinese>解除 %1 的副手職務</Chinese>
+    <Spanish>Quitar a %1 como suplente</Spanish>
+    <French>Retirer %1 des adjoints</French>
+    <Portuguese>Remover %1 dos substitutos</Portuguese>
+    <Russian>Снять %1 с должности заместителя</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_SEAT_YOU_DEPUTY">
     <English>You are a deputy commander: you can set objectives and give the AI Commander orders.</English>
+    <Chinesesimp>你是副指挥：可以设定目标并给 AI 指挥官下命令。</Chinesesimp>
+    <Chinese>你是副指揮官：可以設定目標並對 AI 指揮官下令。</Chinese>
+    <Spanish>Eres suplente del comandante: puedes fijar objetivos y dar órdenes al comandante IA.</Spanish>
+    <French>Vous êtes commandant adjoint: vous pouvez fixer des objectifs et donner des ordres au Commandant IA.</French>
+    <Portuguese>Você é um comandante substituto: pode definir objetivos e dar ordens ao Comandante IA.</Portuguese>
+    <Russian>Вы заместитель командира: можете задавать объекты и отдавать приказы ИИ-командиру.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_SEAT_DEPUTIES">
     <English>Deputies: %1</English>
+    <Chinesesimp>副指挥：%1</Chinesesimp>
+    <Chinese>副手：%1</Chinese>
+    <Spanish>Suplentes: %1</Spanish>
+    <French>Adjoints: %1</French>
+    <Portuguese>Substitutos: %1</Portuguese>
+    <Russian>Заместители: %1</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_SEAT_DEPUTY_ADD">
     <English>Name deputy</English>
+    <Chinesesimp>任命副指挥</Chinesesimp>
+    <Chinese>任命副手</Chinese>
+    <Spanish>Nombrar suplente</Spanish>
+    <French>Nommer un adjoint</French>
+    <Portuguese>Nomear substituto</Portuguese>
+    <Russian>Назначить заместителя</Russian>
 </Key>
 <Key ID="STR_ALIVE_SCOM_SEAT_DEPUTY_ADD_COMMENT">
     <English>Let this player set objectives and give the AI Commander orders beside you (up to two deputies).</English>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_SEAT_DEPUTY_DROP">
     <English>Remove deputy</English>
+    <Chinesesimp>撤销副指挥</Chinesesimp>
+    <Chinese>解除副手</Chinese>
+    <Spanish>Quitar suplente</Spanish>
+    <French>Retirer un adjoint</French>
+    <Portuguese>Remover substituto</Portuguese>
+    <Russian>Снять заместителя</Russian>
 </Key>
 <Key ID="STR_ALIVE_SCOM_SEAT_DEPUTY_DROP_COMMENT">
     <English>This player stops being a deputy and can no longer give the AI Commander orders.</English>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_SEAT_ANSWER_HINT">
     <English>Accept or decline within a minute.</English>
+    <Chinesesimp>请在一分钟内接受或拒绝。</Chinesesimp>
+    <Chinese>請在一分鐘內接受或拒絕。</Chinese>
+    <Spanish>Acepta o rechaza en un minuto.</Spanish>
+    <French>Acceptez ou refusez d'ici une minute.</French>
+    <Portuguese>Aceite ou recuse em até um minuto.</Portuguese>
+    <Russian>Примите или отклоните в течение минуты.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_SEAT_HAND_HINT">
     <English>Pick a player to hand command to, or stand down.</English>
+    <Chinesesimp>选一名玩家移交指挥权，或卸任。</Chinesesimp>
+    <Chinese>選一名玩家交出指揮權，或卸任。</Chinese>
+    <Spanish>Elige un jugador a quien entregar el mando, o deja el mando.</Spanish>
+    <French>Choisissez un joueur à qui transmettre le commandement, ou renoncez-y.</French>
+    <Portuguese>Escolha um jogador para passar o comando, ou renuncie.</Portuguese>
+    <Russian>Выберите игрока, чтобы передать командование, или сложите его.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_SEAT_TAKE">
     <English>Take command</English>
+    <Chinesesimp>接管指挥</Chinesesimp>
+    <Chinese>接任指揮</Chinese>
+    <Spanish>Tomar el mando</Spanish>
+    <French>Prendre le commandement</French>
+    <Portuguese>Assumir o comando</Portuguese>
+    <Russian>Принять командование</Russian>
 </Key>
 <Key ID="STR_ALIVE_SCOM_SEAT_TAKE_COMMENT">
     <English>Become your side's commander. While you hold command, only you (and admins) give the AI Commander objectives and orders.</English>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_SEAT_STAND_DOWN">
     <English>Stand down</English>
+    <Chinesesimp>卸任</Chinesesimp>
+    <Chinese>卸任</Chinese>
+    <Spanish>Dejar el mando</Spanish>
+    <French>Quitter le commandement</French>
+    <Portuguese>Deixar o comando</Portuguese>
+    <Russian>Сложить командование</Russian>
 </Key>
 <Key ID="STR_ALIVE_SCOM_SEAT_STAND_DOWN_COMMENT">
     <English>Give up command, so someone else can take it.</English>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_SEAT_RELIEVE">
     <English>Relieve</English>
+    <Chinesesimp>解除指挥权</Chinesesimp>
+    <Chinese>解除其指揮</Chinese>
+    <Spanish>Relevar</Spanish>
+    <French>Relever</French>
+    <Portuguese>Destituir</Portuguese>
+    <Russian>Отстранить</Russian>
 </Key>
 <Key ID="STR_ALIVE_SCOM_SEAT_RELIEVE_COMMENT">
     <English>Admins: take command away from the current commander.</English>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_SEAT_HAND_OVER">
     <English>Hand over</English>
+    <Chinesesimp>移交</Chinesesimp>
+    <Chinese>移交</Chinese>
+    <Spanish>Entregar</Spanish>
+    <French>Passer la main</French>
+    <Portuguese>Passar</Portuguese>
+    <Russian>Передать</Russian>
 </Key>
 <Key ID="STR_ALIVE_SCOM_SEAT_HAND_OVER_COMMENT">
     <English>Offer command to the picked player. They have a minute to accept.</English>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_SEAT_ACCEPT">
     <English>Accept</English>
+    <Chinesesimp>接受</Chinesesimp>
+    <Chinese>接受</Chinese>
+    <Spanish>Aceptar</Spanish>
+    <French>Accepter</French>
+    <Portuguese>Aceitar</Portuguese>
+    <Russian>Принять</Russian>
 </Key>
 <Key ID="STR_ALIVE_SCOM_SEAT_ACCEPT_COMMENT">
     <English>Take command of your side.</English>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_SEAT_DECLINE">
     <English>Decline</English>
+    <Chinesesimp>拒绝</Chinesesimp>
+    <Chinese>拒絕</Chinese>
+    <Spanish>Rechazar</Spanish>
+    <French>Refuser</French>
+    <Portuguese>Recusar</Portuguese>
+    <Russian>Отклонить</Russian>
 </Key>
 <Key ID="STR_ALIVE_SCOM_SEAT_DECLINE_COMMENT">
     <English>Turn the offer down.</English>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_SET_READONLY_SEAT">
     <English>Read only: another player holds command of your side (see Command).</English>
+    <Chinesesimp>只读：另一名玩家掌握着本阵营的指挥权（见“指挥”）。</Chinesesimp>
+    <Chinese>唯讀：另一名玩家握有你陣營的指揮權（見指揮）。</Chinese>
+    <Spanish>Solo lectura: otro jugador tiene el mando de tu bando (ver Mando).</Spanish>
+    <French>Lecture seule: un autre joueur détient le commandement de votre camp (voir Commandement).</French>
+    <Portuguese>Somente leitura: outro jogador detém o comando do seu lado (veja Command).</Portuguese>
+    <Russian>Только чтение: командованием вашей стороны владеет другой игрок (см. «Командование»).</Russian>
 </Key>
 </Container></Package></Project>

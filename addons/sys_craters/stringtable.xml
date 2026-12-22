@@ -191,6 +191,7 @@
     <Portuguese>Manter crateras ao salvar</Portuguese>
     <Russian>Сохранять воронки</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CRATERS_PERSISTENT_COMMENT">
     <English>Saved with the mission and put back on load. Uses ALiVE Data when the mission has it, otherwise the server's profile.</English>
     <Chinesesimp>随任务一起保存，加载时恢复。任务有 ALiVE Data 时使用它，否则使用服务器的配置文件。</Chinesesimp>
@@ -198,7 +199,7 @@
     <Spanish>Se guardan con la misión y se restauran al cargar. Usa ALiVE Data si la misión lo tiene; si no, el perfil del servidor.</Spanish>
     <French>Sauvegardés avec la mission et remis au chargement. Utilise ALiVE Data si la mission l'a, sinon le profil du serveur.</French>
     <Portuguese>Salvas com a missão e restauradas ao carregar. Usa ALiVE Data se a missão tiver; senão, o perfil do servidor.</Portuguese>
-    <Russian>Сохраняются с миссией и восстанавливаются при загрузке. Используется ALiVE Data, если он есть в миссии, иначе профиль сервера.</Russian>
+    <Russian>Сохраняются с миссией и восстанавливаются при загрузке. Используется модуль «Данные ALiVE», если он есть в миссии, иначе профиль сервера.</Russian>
 </Key>
 <Key ID="STR_ALIVE_CRATERS_SAVE_INTERVAL">
     <English>Save interval (seconds)</English>
@@ -209,6 +210,7 @@
     <Portuguese>Intervalo de salvamento (segundos)</Portuguese>
     <Russian>Интервал сохранения (секунды)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CRATERS_SAVE_INTERVAL_COMMENT">
     <English>Saved this often when something changed. Autosave and Save and Exit always save.</English>
     <Chinesesimp>有变化时按此间隔保存。自动保存和保存并退出总会保存。</Chinesesimp>
@@ -216,6 +218,6 @@
     <Spanish>Se guarda con esta frecuencia si algo cambió. El autoguardado y Guardar y salir siempre guardan.</Spanish>
     <French>Sauvegarde à cette fréquence si quelque chose a changé. La sauvegarde auto et Sauvegarder et quitter sauvegardent toujours.</French>
     <Portuguese>Salva com esta frequência quando algo mudou. O salvamento automático e Salvar e sair sempre salvam.</Portuguese>
-    <Russian>Сохраняется с этой частотой, если что-то изменилось. Автосохранение и «Сохранить и выйти» сохраняют всегда.</Russian>
+    <Russian>Сохраняется с этой частотой, если что-то изменилось. Автосохранение и «СОХРАНИТЬ И ЗАКРЫТЬ СЕРВЕР» сохраняют всегда.</Russian>
 </Key>
 </Container></Package></Project>

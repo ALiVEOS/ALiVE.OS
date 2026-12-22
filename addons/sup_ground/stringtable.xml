@@ -2,32 +2,35 @@
 <Project name="Arma3">
 <Package name="ALiVE">
 <Container name="STR_DN">
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_GROUND">
     <English>Player Combat Support (Ground Transport)</English>
-    <Chinesesimp>地面运输</Chinesesimp>
-    <Chinese>地面運輸</Chinese>
-    <Spanish>Transporte terrestre</Spanish>
-    <French>Transport terrestre</French>
-    <Portuguese>Transporte terrestre</Portuguese>
-    <Russian>Наземный транспорт</Russian>
+    <Chinesesimp>玩家战斗支援（地面运输）</Chinesesimp>
+    <Chinese>玩家戰鬥支援（地面運輸）</Chinese>
+    <Spanish>Apoyo de combate (transporte terrestre)</Spanish>
+    <French>Soutien de combat joueur (transport terrestre)</French>
+    <Portuguese>Apoio de Combate (Transporte Terrestre)</Portuguese>
+    <Russian>Боевая поддержка игрока (наземный транспорт)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_GROUND_COMMENT">
     <English>A crewed ground vehicle (truck, armoured car or APC) that players order from the Combat Support tablet: pick up, move, patrol a road between two points, or return to base. While driving, the crew checks the road ahead for IEDs and mines and tries to disarm what it finds; a failed attempt sets the device off.</English>
     <Chinesesimp>一辆有乘员的地面载具（卡车、装甲车或装甲运兵车），玩家通过战斗支援平板下达命令：接人、移动、在两点之间巡逻道路或返回基地。行驶时乘员会检查前方道路上的简易爆炸装置和地雷，并尝试拆除；失败会引爆装置。</Chinesesimp>
     <Chinese>一輛有乘員的地面載具（卡車、裝甲車或裝甲運兵車），玩家透過戰鬥支援平板下達命令：接人、移動、在兩點之間巡邏道路或返回基地。行駛時乘員會檢查前方道路上的簡易爆炸裝置和地雷，並嘗試拆除；失敗會引爆裝置。</Chinese>
     <Spanish>Un vehículo terrestre tripulado (camión, blindado o transporte de tropas) al que los jugadores dan órdenes desde la tableta de Apoyo de combate: recoger, moverse, patrullar una carretera entre dos puntos o volver a la base. Mientras conduce, la tripulación revisa la carretera en busca de IED y minas e intenta desactivar lo que encuentra; un intento fallido lo hace estallar.</Spanish>
-    <French>Un véhicule terrestre avec équipage (camion, blindé ou transport de troupes) que les joueurs commandent depuis la tablette d'Appui de combat : récupération, déplacement, patrouille routière entre deux points ou retour à la base. En roulant, l'équipage inspecte la route devant lui à la recherche d'EEI et de mines et tente de désamorcer ce qu'il trouve ; un échec déclenche l'engin.</French>
+    <French>Un véhicule terrestre avec équipage (camion, blindé ou transport de troupes) que les joueurs commandent depuis la tablette d'Appui de combat: récupération, déplacement, patrouille routière entre deux points ou retour à la base. En roulant, l'équipage inspecte la route devant lui à la recherche d'EEI et de mines et tente de désamorcer ce qu'il trouve; un échec déclenche l'engin.</French>
     <Portuguese>Um veículo terrestre tripulado (caminhão, blindado ou transporte de tropas) que os jogadores comandam pelo tablet de Apoio de combate: buscar, mover, patrulhar uma estrada entre dois pontos ou voltar à base. Enquanto dirige, a tripulação verifica a estrada à frente em busca de IEDs e minas e tenta desarmar o que encontra; uma falha detona o artefato.</Portuguese>
     <Russian>Наземная машина с экипажем (грузовик, бронеавтомобиль или БТР), которой игроки отдают приказы с планшета боевой поддержки: забрать, выдвинуться, патрулировать дорогу между двумя точками или вернуться на базу. В движении экипаж проверяет дорогу впереди на СВУ и мины и пытается их обезвредить; неудача приводит к подрыву.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_GROUND_USAGE">
     <English>Place the module where the vehicle should start and sync it to the Combat Support module, or sync a vehicle you placed to this module and it is used where it stands (an empty one is given a crew). Orders are given from the Combat Support tablet only.</English>
-    <Chinesesimp>将模块放在载具出发的位置，并与战斗支援模块同步。命令只能通过战斗支援平板下达。</Chinesesimp>
-    <Chinese>將模組放在載具出發的位置，並與戰鬥支援模組同步。命令只能透過戰鬥支援平板下達。</Chinese>
-    <Spanish>Coloca el módulo donde debe empezar el vehículo y sincronízalo con el módulo de Apoyo de combate. Las órdenes se dan solo desde la tableta de Apoyo de combate.</Spanish>
-    <French>Placez le module là où le véhicule doit démarrer et synchronisez-le avec le module Appui de combat. Les ordres se donnent uniquement depuis la tablette d'Appui de combat.</French>
-    <Portuguese>Coloque o módulo onde o veículo deve começar e sincronize-o com o módulo de Apoio de combate. As ordens são dadas apenas pelo tablet de Apoio de combate.</Portuguese>
-    <Russian>Поставьте модуль там, где машина должна начинать, и синхронизируйте его с модулем боевой поддержки. Приказы отдаются только с планшета боевой поддержки.</Russian>
+    <Chinesesimp>把模块放在载具应出发的位置并同步到战斗支援模块，或将你放置的载具同步到本模块，即可就地使用该载具（空载具会配备乘员）。命令只能通过战斗支援平板下达。</Chinesesimp>
+    <Chinese>把模組放在載具要出發的位置並同步到戰鬥支援模組；或把你放置的載具同步到本模組，它就會在原地使用（空車會配上乘員）。指令只能從戰鬥支援平板下達。</Chinese>
+    <Spanish>Coloca el módulo donde deba empezar el vehículo y sincronízalo con el módulo de Apoyo de combate, o sincroniza con este módulo un vehículo que hayas colocado y se usará donde está (si está vacío, recibe tripulación). Las órdenes se dan solo desde la tableta de Apoyo de combate.</Spanish>
+    <French>Placez le module là où le véhicule doit démarrer et synchronisez-le avec le module Soutien de combat, ou synchronisez avec ce module un véhicule que vous avez placé et il sera utilisé là où il se trouve (un véhicule vide reçoit un équipage). Les ordres se donnent uniquement depuis la tablette du Soutien de combat.</French>
+    <Portuguese>Coloque o módulo onde o veículo deve começar e sincronize-o com o módulo Apoio de Combate, ou sincronize com este módulo um veículo que você posicionou e ele será usado onde está (um vazio recebe tripulação). As ordens são dadas só pelo tablet de Apoio de Combate.</Portuguese>
+    <Russian>Поставьте модуль там, откуда должна начинать техника, и синхронизируйте его с модулем «Боевая поддержка», или синхронизируйте с этим модулем поставленную вами технику, и она будет использоваться там, где стоит (пустой дадут экипаж). Приказы отдаются только с планшета боевой поддержки.</Russian>
 </Key>
 <Key ID="STR_ALIVE_GROUND_CALLSIGN">
     <English>Callsign</English>
@@ -65,19 +68,21 @@
     <Portuguese>O caminhão, blindado ou transporte de tropas a usar. A lista mostra veículos terrestres que levam passageiros.</Portuguese>
     <Russian>Грузовик, бронеавтомобиль или БТР. В списке наземные машины, перевозящие пассажиров.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_GROUND_TYPE_CUSTOM">
     <English>Vehicle (Class Name)</English>
     <Chinesesimp>载具（类名）</Chinesesimp>
-    <Chinese>載具（類名）</Chinese>
+    <Chinese>載具（類別名稱）</Chinese>
     <Spanish>Vehículo (nombre de clase)</Spanish>
     <French>Véhicule (nom de classe)</French>
     <Portuguese>Veículo (nome de classe)</Portuguese>
     <Russian>Машина (имя класса)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_GROUND_TYPE_CUSTOM_DESC">
     <English>A vehicle class name to use instead of the list choice, for vehicles the list doesn't show.</English>
     <Chinesesimp>用于替代列表选项的载具类名，适用于列表中没有的载具。</Chinesesimp>
-    <Chinese>用於替代清單選項的載具類名，適用於清單中沒有的載具。</Chinese>
+    <Chinese>用於替代清單選項的載具類別名稱，適用於清單中沒有的載具。</Chinese>
     <Spanish>Un nombre de clase de vehículo que sustituye a la elección de la lista, para vehículos que la lista no muestra.</Spanish>
     <French>Un nom de classe de véhicule à utiliser à la place du choix de la liste, pour les véhicules qu'elle n'affiche pas.</French>
     <Portuguese>Um nome de classe de veículo a usar no lugar da escolha da lista, para veículos que ela não mostra.</Portuguese>
@@ -92,12 +97,13 @@
     <Portuguese>Código</Portuguese>
     <Russian>Код</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_GROUND_CODE_DESC">
     <English>Code run on the vehicle when it is created, with this the vehicle.</English>
     <Chinesesimp>载具创建时运行的代码，this 为该载具。</Chinesesimp>
     <Chinese>載具建立時執行的代碼，this 為該載具。</Chinese>
     <Spanish>Código que se ejecuta sobre el vehículo al crearlo; this es el vehículo.</Spanish>
-    <French>Code exécuté sur le véhicule à sa création ; this est le véhicule.</French>
+    <French>Code exécuté sur le véhicule à sa création; this est le véhicule.</French>
     <Portuguese>Código executado no veículo ao ser criado; this é o veículo.</Portuguese>
     <Russian>Код, выполняемый при создании машины; this — сама машина.</Russian>
 </Key>
@@ -173,12 +179,13 @@
     <Portuguese>A Logística militar envia um caminhão de suprimentos para reabastecer, rearmar e reparar o veículo na base.</Portuguese>
     <Russian>Военная логистика присылает грузовик снабжения для заправки, пополнения боекомплекта и ремонта машины на базе.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_GROUND_LOGISTICSSOURCE">
     <English>Logistics Source</English>
     <Chinesesimp>后勤来源</Chinesesimp>
     <Chinese>後勤來源</Chinese>
     <Spanish>Origen de la logística</Spanish>
-    <French>Origine de la logistique</French>
+    <French>Source logistique</French>
     <Portuguese>Origem da logística</Portuguese>
     <Russian>Источник снабжения</Russian>
 </Key>

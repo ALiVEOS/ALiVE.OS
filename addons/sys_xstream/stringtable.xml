@@ -2,20 +2,35 @@
 <Project name="Arma3">
 <Package name="ALiVE">
 <Container name="STR_DN">
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_XSTREAM">
     <English>xStream</English>
     <Chinesesimp>xStream</Chinesesimp>
     <Spanish>xStream</Spanish>
+    <Chinese>xStream</Chinese>
+    <French>xStream</French>
+    <Portuguese>xStream</Portuguese>
+    <Russian>xStream</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_XSTREAM_COMMENT">
     <English>ALiVE xStream service for streaming live operations to the ALiVE War Room</English>
     <Chinesesimp>ALiVE xStream服务 用于向ALiVE作战室传输实时操作</Chinesesimp>
     <Spanish>Servicio xStream de ALiVE para retransmitir operaciones en directo a la War Room de ALiVE</Spanish>
+    <Chinese>ALiVE xStream 服務，用於把進行中的行動串流到 ALiVE War Room</Chinese>
+    <French>Service ALiVE xStream pour diffuser les opérations en direct sur la War Room ALiVE</French>
+    <Portuguese>Serviço ALiVE xStream para transmitir operações ao vivo para o ALiVE War Room</Portuguese>
+    <Russian>Служба ALiVE xStream для трансляции операций в ALiVE War Room</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_XSTREAM_DEBUG">
     <English>Enable Debug:</English>
     <Chinesesimp>启用调试:</Chinesesimp>
     <Spanish>Activar depuración:</Spanish>
+    <Chinese>啟用除錯：</Chinese>
+    <French>Activer le débogage:</French>
+    <Portuguese>Ativar depuração:</Portuguese>
+    <Russian>Включить отладку:</Russian>
 </Key>
 <Key ID="STR_ALIVE_XSTREAM_DEBUG_COMMENT">
     <English>Enables xStream Module Debug</English>
@@ -27,70 +42,130 @@
     <Chinesesimp>启用Twitch:</Chinesesimp>
     <Spanish>Activar Twitch:</Spanish>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_XSTREAM_enableTwitch_COMMENT">
     <English>Allow twitch streams for this operation in the ALiVE War Room</English>
     <Chinesesimp>允许在ALiVE 作战指挥室中执行此操作</Chinesesimp>
     <Spanish>Permite retransmisiones de Twitch para esta operación en la War Room de ALiVE</Spanish>
+    <Chinese>允許在 ALiVE War Room 中為本行動顯示 Twitch 直播</Chinese>
+    <French>Autoriser les diffusions Twitch de cette opération dans la War Room ALiVE</French>
+    <Portuguese>Permite transmissões da Twitch desta operação no ALiVE War Room</Portuguese>
+    <Russian>Разрешить трансляции Twitch для этой операции в ALiVE War Room</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_XSTREAM_enableTwitch_ENABLE">
     <English>Enable Twitch Steaming</English>
     <Chinesesimp>启用Twitch steaming</Chinesesimp>
     <Spanish>Activar retransmisión por Twitch</Spanish>
+    <Chinese>啟用 Twitch 直播</Chinese>
+    <French>Activer le streaming Twitch</French>
+    <Portuguese>Ativar transmissão na Twitch</Portuguese>
+    <Russian>Включить стриминг Twitch</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_XSTREAM_enableTwitch_DISABLE">
     <English>Disable Twitch Steaming</English>
     <Chinesesimp>禁用Twitch Steaming</Chinesesimp>
     <Spanish>Desactivar retransmisión por Twitch</Spanish>
+    <Chinese>停用 Twitch 直播</Chinese>
+    <French>Désactiver le streaming Twitch</French>
+    <Portuguese>Desativar transmissão na Twitch</Portuguese>
+    <Russian>Отключить стриминг Twitch</Russian>
 </Key>
 <Key ID="STR_ALIVE_XSTREAM_enableLiveMap">
     <English>Enable Live Map:</English>
     <Chinesesimp>启用实时地图：</Chinesesimp>
     <Spanish>Activar mapa en directo:</Spanish>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_XSTREAM_enableLiveMap_COMMENT">
     <English>Stream live in-game BLUFOR data to the ALiVE War Room Map</English>
     <Chinesesimp>将游戏中BLUFOR实时数据流传输到ALiVE 作战指挥室地图</Chinesesimp>
     <Spanish>Retransmite en directo los datos BLUFOR de la partida al mapa de la War Room de ALiVE</Spanish>
+    <Chinese>把遊戲中的即時 BLUFOR 資料串流到 ALiVE War Room 地圖</Chinese>
+    <French>Diffuser en direct les données BLUFOR en jeu sur la carte de la War Room ALiVE</French>
+    <Portuguese>Transmite dados BLUFOR do jogo ao vivo para o mapa do ALiVE War Room</Portuguese>
+    <Russian>Передавать данные BLUFOR из игры на карту ALiVE War Room в реальном времени</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_XSTREAM_enableLiveMap_ENABLE">
     <English>Enable Live Map</English>
     <Chinesesimp>启用实时地图</Chinesesimp>
     <Spanish>Activar mapa en directo</Spanish>
+    <Chinese>啟用即時地圖</Chinese>
+    <French>Activer la carte en direct</French>
+    <Portuguese>Ativar Live Map</Portuguese>
+    <Russian>Включить живую карту</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_XSTREAM_enableLiveMap_DISABLE">
     <English>Disable Live Map</English>
     <Chinesesimp>禁用实时地图</Chinesesimp>
     <Spanish>Desactivar mapa en directo</Spanish>
+    <Chinese>停用即時地圖</Chinese>
+    <French>Désactiver la carte en direct</French>
+    <Portuguese>Desativar Live Map</Portuguese>
+    <Russian>Отключить живую карту</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_XSTREAM_enableCamera">
     <English>Enable xStream Camera:</English>
     <Chinesesimp>启用xStream摄像机:</Chinesesimp>
     <Spanish>Activar cámara xStream:</Spanish>
+    <Chinese>啟用 xStream 攝影機：</Chinese>
+    <French>Activer la caméra xStream:</French>
+    <Portuguese>Ativar câmera xStream:</Portuguese>
+    <Russian>Включить камеру xStream:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_XSTREAM_enableCamera_COMMENT">
     <English>Enable xStream camera system for streaming purposes</English>
     <Chinesesimp>为流媒体目的启用xStream相机系统</Chinesesimp>
     <Spanish>Activa el sistema de cámara xStream para retransmisiones</Spanish>
+    <Chinese>啟用 xStream 攝影機系統供串流使用</Chinese>
+    <French>Activer le système de caméra xStream pour la diffusion</French>
+    <Portuguese>Ativa o sistema de câmera xStream para transmissão</Portuguese>
+    <Russian>Включить систему камер xStream для трансляций</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_XSTREAM_enableCamera_ENABLE">
     <English>Enable xStream Camera</English>
     <Chinesesimp>启用xStream摄像机</Chinesesimp>
     <Spanish>Activar cámara xStream</Spanish>
+    <Chinese>啟用 xStream 攝影機</Chinese>
+    <French>Activer la caméra xStream</French>
+    <Portuguese>Ativar câmera xStream</Portuguese>
+    <Russian>Включить камеру xStream</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_XSTREAM_enableCamera_DISABLE">
     <English>Disable xStream Camera</English>
     <Chinesesimp>禁用xStream摄像机</Chinesesimp>
     <Spanish>Desactivar cámara xStream</Spanish>
+    <Chinese>停用 xStream 攝影機</Chinese>
+    <French>Désactiver la caméra xStream</French>
+    <Portuguese>Desativar câmera xStream</Portuguese>
+    <Russian>Отключить камеру xStream</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_XSTREAM_startCamera">
     <English>Start xStream Camera</English>
     <Chinesesimp>开始xStream摄像机</Chinesesimp>
     <Spanish>Iniciar cámara xStream</Spanish>
+    <Chinese>啟動 xStream 攝影機</Chinese>
+    <French>Démarrer la caméra xStream</French>
+    <Portuguese>Iniciar câmera xStream</Portuguese>
+    <Russian>Запустить камеру xStream</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_XSTREAM_stopCamera">
     <English>Stop xStream Camera</English>
     <Chinesesimp>停止xStream摄像机</Chinesesimp>
     <Spanish>Detener cámara xStream</Spanish>
+    <Chinese>停止 xStream 攝影機</Chinese>
+    <French>Arrêter la caméra xStream</French>
+    <Portuguese>Parar câmera xStream</Portuguese>
+    <Russian>Остановить камеру xStream</Russian>
 </Key>
 <Key ID="STR_ALIVE_XSTREAM_acreChannel">
     <English>ACRE Channel:</English>
@@ -162,14 +237,24 @@
     <Chinesesimp>仅允许摄影师查看ALiVE xStream摄像机</Chinesesimp>
     <Spanish>Permite únicamente la vista de cámara para la cámara xStream de ALiVE</Spanish>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_XSTREAM_clientID">
     <English>Client IDs</English>
     <Chinesesimp>客户端ID</Chinesesimp>
     <Spanish>ID de cliente</Spanish>
+    <Chinese>用戶端 ID</Chinese>
+    <French>ID des clients</French>
+    <Portuguese>IDs de cliente</Portuguese>
+    <Russian>ID клиентов</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_XSTREAM_clientID_COMMENT">
     <English>Specify a list of usernames that are allowed to act as camera clients, separated by commas (Tupolov,Wolffy,Highhead etc)</English>
     <Chinesesimp>指定允许充当摄像机客户端的用户名列表,用逗号分隔(Tupolov、Wolffy、Highhead等)</Chinesesimp>
     <Spanish>Especifica una lista de nombres de usuario autorizados a actuar como clientes de cámara, separados por comas (Tupolov,Wolffy,Highhead, etc.)</Spanish>
+    <Chinese>指定允許擔任攝影機用戶端的使用者名稱清單，以逗號分隔（Tupolov,Wolffy,Highhead 等）</Chinese>
+    <French>Indiquez les noms d'utilisateur autorisés à servir de clients caméra, séparés par des virgules (Tupolov,Wolffy,Highhead, etc.)</French>
+    <Portuguese>Informe uma lista de nomes de usuário que podem atuar como clientes de câmera, separados por vírgulas (Tupolov,Wolffy,Highhead etc.)</Portuguese>
+    <Russian>Укажите через запятую имена пользователей, которым разрешено быть клиентами-камерами (Tupolov,Wolffy,Highhead и т. д.)</Russian>
 </Key>
 </Container></Package></Project>

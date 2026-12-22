@@ -55,7 +55,7 @@
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_LOGISTICSDISABLE_USAGE">
     <English>Place this module to configure ALiVE player logistics for your mission. Toggle individual features on or off, extend the carry list via the whitelist, or exclude object classes via the blacklist. Sync individual objects to this module to exclude them from all logistics interactions regardless of class.</English>
-    <Chinese>放置此模組以為您的任務設定 ALiVE 玩家後勤。逐項開啟或關閉功能、透過白名單延伸攜帶清單，或透過黑名單排除物件類別。將個別物件同步至此模組，以不論類別一律排除其所有後勤互動。</Chinese>
+    <Chinese>放置此模組以為你的任務設定 ALiVE 玩家後勤。逐項開啟或關閉功能、透過白名單延伸攜帶清單，或透過黑名單排除物件類別。將個別物件同步至此模組，以不論類別一律排除其所有後勤互動。</Chinese>
     <Chinesesimp>放置此模块以为您的任务配置 ALiVE 玩家后勤。逐项开启或关闭功能、通过白名单扩展携带列表，或通过黑名单排除物件类别。将个别物件同步至此模块，以不论类别一律排除其所有后勤交互。</Chinesesimp>
     <Spanish>Coloca este módulo para configurar la logística del jugador ALiVE en tu misión. Activa o desactiva funciones individuales, amplía la lista de transporte mediante la lista blanca o excluye clases de objetos mediante la lista negra. Sincroniza objetos individuales a este módulo para excluirlos de todas las interacciones logísticas independientemente de su clase.</Spanish>
     <French>Placez ce module pour configurer la logistique joueur ALiVE dans votre mission. Activez ou désactivez des fonctionnalités individuelles, étendez la liste de transport via la liste blanche, ou excluez des classes d'objets via la liste noire. Synchronisez des objets individuels à ce module pour les exclure de toutes les interactions logistiques quelle que soit leur classe.</French>
@@ -125,7 +125,7 @@
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_LOGISTICS_DISABLEACTIONS_COMMENT">
     <English>Remove the scroll-wheel logistics actions from your player until re-enabled.</English>
-    <Chinese>從您的玩家身上移除滑鼠滾輪後勤操作,直到再次啟用。</Chinese>
+    <Chinese>從你的玩家身上移除滑鼠滾輪後勤操作,直到再次啟用。</Chinese>
     <Chinesesimp>从您的玩家身上移除滑鼠滚轮后勤操作,直到再次启用。</Chinesesimp>
     <Spanish>Quita las acciones de logística de la rueda del ratón de tu jugador hasta que se reactiven.</Spanish>
     <French>Retire les actions de logistique à la roulette du joueur jusqu'à réactivation.</French>
@@ -228,24 +228,58 @@
     <Chinesesimp>禁止玩家将物件装入车辆与箱子。ALiVE 放入其中的货物（例如从平板呼叫的补给空投）仍可卸载。</Chinesesimp>
     <Spanish>Impide que los jugadores carguen objetos en vehículos y cajas. La carga que pone ALiVE, como un suministro lanzado desde la tableta, se puede seguir descargando.</Spanish>
     <French>Empêche les joueurs de charger des objets dans les véhicules et les caisses. La cargaison qu'y place ALiVE, comme un largage de ravitaillement demandé depuis la tablette, peut toujours être déchargée.</French>
-    <Portuguese>Impede os jogadores de carregar objetos em veículos e caixas. A carga que o ALiVE lá coloca, como um lançamento de abastecimento pedido pelo tablet, pode continuar a ser descarregada.</Portuguese>
+    <Portuguese>Impede os jogadores de carregar objetos em veículos e caixas. A carga que o ALiVE lá coloca, como um lançamento de suprimentos pedido pelo tablet, ainda pode ser descarregada.</Portuguese>
     <Russian>Запрещает игрокам загружать объекты в машины и ящики. Груз, который туда кладёт ALiVE, например сброс снабжения, вызванный с планшета, по-прежнему можно выгрузить.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_LOGISTICS_ACTIONSATSTART">
     <English>Player Actions at Start</English>
+    <Chinesesimp>开局时的玩家操作</Chinesesimp>
+    <Chinese>開場時的玩家動作</Chinese>
+    <Spanish>Acciones de jugador al empezar</Spanish>
+    <French>Actions joueur au départ</French>
+    <Portuguese>Ações do jogador no início</Portuguese>
+    <Russian>Действия игрока на старте</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_LOGISTICS_ACTIONSATSTART_COMMENT">
     <English>Whether players get the logistics scroll actions (carry, load, tow, lift) as soon as they join, and back after every respawn. Off: each player turns them on in Player Options. On without ACE: on, unless ACE is loaded, as ACE has its own carry and cargo. Players can still turn them off in Player Options.</English>
+    <Chinesesimp>玩家加入时是否立即获得后勤滚轮操作（搬运、装载、拖曳、吊运），并在每次重生后恢复。关闭：每个玩家在“玩家选项”中自行开启。不装 ACE 时开启：开启，除非加载了 ACE，因为 ACE 有自己的搬运和货物系统。玩家仍可在“玩家选项”中关闭。</Chinesesimp>
+    <Chinese>玩家是否在加入時立即取得後勤滾輪動作（搬運、裝載、拖曳、吊掛），並在每次重生後恢復。關閉：每位玩家在玩家選項中自行開啟。開啟但不含 ACE：開啟，除非載入了 ACE（ACE 有自己的搬運和貨物系統）。玩家仍可在玩家選項中關閉。</Chinese>
+    <Spanish>Si los jugadores reciben las acciones de logística del menú de rueda (llevar, cargar, remolcar, elevar) al unirse, y de nuevo tras cada reaparición. Desactivado: cada jugador las activa en Opciones de jugador. Activadas sin ACE: activadas, salvo que ACE esté cargado, ya que ACE tiene su propio transporte y carga. Los jugadores pueden desactivarlas en Opciones de jugador.</Spanish>
+    <French>Détermine si les joueurs reçoivent les actions logistiques à la molette (porter, charger, remorquer, soulever) dès leur connexion, et à nouveau après chaque réapparition. Désactivé: chaque joueur les active dans les Options du joueur. Activé sans ACE: activé, sauf si ACE est chargé, puisqu'ACE a son propre portage et chargement. Les joueurs peuvent toujours les désactiver dans les Options du joueur.</French>
+    <Portuguese>Se os jogadores recebem as ações de logística na roda do mouse (carregar, carregar no veículo, rebocar, içar) assim que entram, e de volta após cada respawn. Desativado: cada jogador as ativa em Opções do jogador. Ativado sem ACE: ativado, a menos que o ACE esteja carregado, pois o ACE tem o próprio sistema de carregar e de carga. Os jogadores ainda podem desativá-las em Opções do jogador.</Portuguese>
+    <Russian>Получают ли игроки действия логистики в меню колёсика (нести, грузить, буксировать, поднимать) сразу при входе и после каждого возрождения. Выкл.: каждый игрок включает их в настройках игрока. «Вкл. без ACE»: включено, если не загружен ACE, так как у ACE есть свои переноска и груз. Игроки всё равно могут отключить их в настройках игрока.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_LOGISTICS_ACTIONSATSTART_OFF">
     <English>Off (turned on in Player Options)</English>
+    <Chinesesimp>关闭（在玩家选项中开启）</Chinesesimp>
+    <Chinese>關閉（可在玩家選項中開啟）</Chinese>
+    <Spanish>Desactivadas (activar en opciones)</Spanish>
+    <French>Désactivé (Options du joueur)</French>
+    <Portuguese>Desativado (ativar nas Opções do jogador)</Portuguese>
+    <Russian>Выкл. (включаются в настройках игрока)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_LOGISTICS_ACTIONSATSTART_NOACE">
     <English>On without ACE</English>
+    <Chinesesimp>不装 ACE 时开启</Chinesesimp>
+    <Chinese>開啟但不含 ACE</Chinese>
+    <Spanish>Activadas sin ACE</Spanish>
+    <French>Activé sans ACE</French>
+    <Portuguese>Ativado sem ACE</Portuguese>
+    <Russian>Вкл. без ACE</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_LOGISTICS_ACTIONSATSTART_ON">
     <English>On</English>
+    <Chinesesimp>开启</Chinesesimp>
+    <Chinese>開啟</Chinese>
+    <Spanish>Activado</Spanish>
+    <French>Activé</French>
+    <Portuguese>Ativado</Portuguese>
+    <Russian>Вкл.</Russian>
 </Key>
 <Key ID="STR_ALIVE_LOGISTICS_DISABLEPERSISTENCE">
     <English>Disable Persistence:</English>
@@ -280,7 +314,7 @@
 <Key ID="STR_ALIVE_LOGISTICS_BLACKLIST_COMMENT">
     <English>Comma-separated list of config class names to exclude from all ALiVE logistics interactions. Any object whose type matches or inherits from a listed class cannot be carried, towed, lifted or loaded. Example: B_MRAP_01_F,Box_NATO_Ammo_F</English>
     <Chinese>以逗號分隔的設定類別名稱清單，將從所有 ALiVE 後勤互動中排除。任何類型符合或繼承自列出類別的物件皆無法被攜帶、牽引、吊運或裝載。範例：B_MRAP_01_F,Box_NATO_Ammo_F</Chinese>
-    <Chinesesimp>以逗号分隔的配置类别名称列表，将从所有 ALiVE 后勤交互中排除。任何类型符合或继承自列出类别的物件皆无法被携带、牵引、吊运或装载。示例：B_MRAP_01_F,Box_NATO_Ammo_F</Chinesesimp>
+    <Chinesesimp>以逗号分隔的配置类名列表，将从所有 ALiVE 后勤交互中排除。任何类型符合或继承自列出类别的物件皆无法被携带、牵引、吊运或装载。示例：B_MRAP_01_F,Box_NATO_Ammo_F</Chinesesimp>
     <Spanish>Lista de nombres de clase de configuración separada por comas que se excluirán de todas las interacciones de logística ALiVE. Cualquier objeto cuyo tipo coincida o herede de una clase listada no podrá ser transportado, remolcado, elevado ni cargado. Ejemplo: B_MRAP_01_F,Box_NATO_Ammo_F</Spanish>
     <French>Liste de noms de classe de configuration séparés par virgules à exclure de toutes les interactions de logistique ALiVE. Tout objet dont le type correspond à ou hérite d'une classe listée ne peut pas être transporté, remorqué, élingué ou chargé. Exemple: B_MRAP_01_F,Box_NATO_Ammo_F</French>
     <Portuguese>Lista de nomes de classe de configuração separados por vírgulas a serem excluídos de todas as interações de logística ALiVE. Qualquer objeto cujo tipo corresponda ou herde de uma classe listada não pode ser carregado, rebocado, içado ou carregado em veículo. Exemplo: B_MRAP_01_F,Box_NATO_Ammo_F</Portuguese>
@@ -300,7 +334,7 @@
 <Key ID="STR_ALIVE_LOGISTICS_WHITELIST_COMMENT">
     <English>Comma-separated list of additional config class names (and their child classes) to allow carrying and loading, beyond the built-in defaults, which already cover ammo boxes, static weapons and most props. Buildings can't be added. Example: B_Quadbike_01_F</English>
     <Chinese>以逗號分隔的額外設定類別名稱清單（含其子類別），允許攜帶與裝載，超出內建預設值；預設值已涵蓋彈藥箱、固定式武器與大部分道具。建築物無法加入。範例：B_Quadbike_01_F</Chinese>
-    <Chinesesimp>以逗号分隔的额外配置类别名称列表（含其子类别），允许携带与装载，超出内建默认值；默认值已涵盖弹药箱、固定式武器与大部分道具。建筑物无法加入。示例：B_Quadbike_01_F</Chinesesimp>
+    <Chinesesimp>以逗号分隔的额外配置类名列表（含其子类别），允许携带与装载，超出内建默认值；默认值已涵盖弹药箱、固定式武器与大部分道具。建筑物无法加入。示例：B_Quadbike_01_F</Chinesesimp>
     <Spanish>Lista separada por comas de nombres de clase de configuración adicionales (y sus clases hijas) que se permitirán transportar y cargar, más allá de los predeterminados, que ya incluyen cajas de munición, armas estáticas y la mayoría de los objetos. No se pueden añadir edificios. Ejemplo: B_Quadbike_01_F</Spanish>
     <French>Liste séparée par virgules de noms de classe de configuration supplémentaires (et de leurs classes enfants) à autoriser au portage et au chargement, au-delà des valeurs par défaut intégrées, qui couvrent déjà les caisses de munitions, les armes statiques et la plupart des objets. Les bâtiments ne peuvent pas être ajoutés. Exemple: B_Quadbike_01_F</French>
     <Portuguese>Lista separada por vírgulas de nomes de classe de configuração adicionais (e suas classes filhas) a permitir transportar e carregar em veículos, além dos padrões embutidos, que já incluem caixas de munição, armas estáticas e a maioria dos objetos. Não é possível adicionar edifícios. Exemplo: B_Quadbike_01_F</Portuguese>

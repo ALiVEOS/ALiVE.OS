@@ -5,386 +5,880 @@
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO">
     <English>Military Air Component Commander</English>
-    <Chinesesimp>军事空军部队指挥官</Chinesesimp>
+    <Chinesesimp>军事空中部队指挥官</Chinesesimp>
     <Spanish>Comandante del componente aéreo militar</Spanish>
     <Chinese>軍事空軍部隊指揮官</Chinese>
     <French>Commandant de la composante aérienne militaire</French>
     <Portuguese>Comandante do componente aéreo militar</Portuguese>
     <Russian>Командующий военно-воздушным компонентом</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_COMMENT">
     <English>Joint Forces Air Component Commander</English>
     <Chinesesimp>联合部队空中部队指挥官</Chinesesimp>
     <Spanish>Comandante del componente aéreo de fuerzas conjuntas</Spanish>
+    <Chinese>聯合部隊空中指揮官</Chinese>
+    <French>Commandant interarmées de la composante aérienne</French>
+    <Portuguese>Comandante do Componente Aéreo Conjunto</Portuguese>
+    <Russian>Командующий объединённым воздушным компонентом</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_DEBUG">
     <English>Enable Debug:</English>
     <Chinesesimp>启用调试</Chinesesimp>
     <Spanish>Activar depuración:</Spanish>
+    <Chinese>啟用除錯：</Chinese>
+    <French>Activer le débogage:</French>
+    <Portuguese>Ativar depuração:</Portuguese>
+    <Russian>Включить отладку:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_DEBUG_COMMENT">
     <English>Verbose logging to the RPT file, plus map markers at this module's HQ (the field HQ if one was built) and at each objective object it places. These markers are global (every player sees them, not just admins) and are never removed, so leave this off for live missions.</English>
     <Spanish>Registro detallado en el archivo RPT, además de marcadores en el mapa en el HQ de este módulo (el HQ de campaña si se construyó uno) y en cada objeto del objetivo que coloque. Esos marcadores son globales (los ve todo el mundo, no solo los administradores) y no se eliminan nunca, así que déjalo desactivado en misiones reales.</Spanish>
+    <Chinesesimp>向 RPT 文件写入详细日志，并在本模块的指挥部（若建有野战指挥部 则在该处）及其放置的每个目标对象处添加地图标记。这些标记是全局的（所有玩家可见，不仅是管理员）且永远不会移除，因此正式任务请保持关闭。</Chinesesimp>
+    <Chinese>詳細記錄到 RPT 檔案，並在本模組的指揮部（若已建造野戰指揮部則為該處）以及它放置的每個目標物件上加上地圖標記。這些標記是全域的（所有玩家都看得到，不只管理員），且永遠不會移除，因此正式任務請關閉。</Chinese>
+    <French>Journalisation détaillée dans le fichier RPT, plus des marqueurs de carte au QG de ce module (le QG de campagne s'il a été construit) et à chaque objet d'objectif qu'il place. Ces marqueurs sont globaux (tous les joueurs les voient, pas seulement les admins) et ne sont jamais retirés: laissez donc ceci désactivé pour les missions réelles.</French>
+    <Portuguese>Registro detalhado no arquivo RPT, além de marcadores de mapa no QG deste módulo (o QG de campo, se foi construído) e em cada objeto de objetivo que ele coloca. Os marcadores são globais (todos os jogadores veem, não só os admins) e nunca são removidos, então deixe desativado em missões valendo.</Portuguese>
+    <Russian>Подробный лог в файл RPT, а также маркеры на карте у штаба этого модуля (полевого штаба, если он построен) и у каждого размещённого им объекта. Эти маркеры глобальные (их видят все игроки, а не только администраторы) и никогда не удаляются, поэтому в боевых миссиях оставляйте это выключенным.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_PERSISTENT">
     <English>Persistent:</English>
-    <Chinesesimp>持久的</Chinesesimp>
+    <Chinesesimp>持久性:</Chinesesimp>
     <Spanish>Persistente:</Spanish>
+    <Chinese>持久化：</Chinese>
+    <French>Persistant:</French>
+    <Portuguese>Persistente:</Portuguese>
+    <Russian>Сохраняемый:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_PERSISTENT_COMMENT">
     <English>Loads this commander's aircraft roster (which aircraft exist and which airspace each belongs to) back from the ALiVE database at mission start. Each commander's roster is saved separately when the mission is saved, whatever this is set to. If more than one commander of this faction is placed, give this one a variable name in Eden or its roster will not be saved. The HQ, runway overrides and any tasking in progress are never saved and are worked out fresh on every load.</English>
     <Spanish>Vuelve a cargar desde la base de datos de ALiVE, al inicio de la misión, la lista de aeronaves de este comandante (qué aeronaves existen y a qué espacio aéreo pertenece cada una). La lista de cada comandante se guarda por separado al guardar la misión, sea cual sea este ajuste. Si hay más de un comandante de esta facción, da a este un nombre de variable en Eden o su lista no se guardará. El HQ, las anulaciones de pista y cualquier asignación en curso no se guardan nunca y se recalculan en cada carga.</Spanish>
+    <Chinesesimp>任务开始时从 ALiVE 数据库读回此指挥官的航空器名册（有哪些航空器以及各属哪个空域）。无论此项如何设置，保存任务时每个指挥官的名册都单独保存。如果放置了同一派系的多个指挥官，请在 Eden 中给此指挥官设置变量名，否则其名册不会保存。指挥部、跑道覆写和进行中的任务从不保存，每次载入都重新计算。</Chinesesimp>
+    <Chinese>任務開始時從 ALiVE 資料庫讀回本指揮官的飛機名冊（有哪些飛機、各屬於哪個空域）。不論此設定如何，任務存檔時各指揮官的名冊都會分別儲存。若放置了同一派系的多位指揮官，請在 Eden 中給這一位一個變數名稱，否則其名冊不會儲存。指揮部、跑道覆寫和進行中的任務派遣永遠不儲存，每次載入時重新計算。</Chinese>
+    <French>Recharge depuis la base de données ALiVE, au démarrage de la mission, le tableau des aéronefs de ce commandant (quels aéronefs existent et à quel espace aérien chacun appartient). Le tableau de chaque commandant est sauvegardé séparément à la sauvegarde de la mission, quel que soit ce réglage. Si plusieurs commandants de cette faction sont placés, donnez à celui-ci un nom de variable dans Eden, sinon son tableau ne sera pas sauvegardé. Le QG, les remplacements de piste et les missions en cours ne sont jamais sauvegardés et sont recalculés à chaque chargement.</French>
+    <Portuguese>Carrega de volta do banco de dados do ALiVE, no início da missão, a lista de aeronaves deste comandante (quais aeronaves existem e a que espaço aéreo cada uma pertence). A lista de cada comandante é salva separadamente quando a missão é salva, seja qual for esta configuração. Se houver mais de um comandante desta facção, dê a este um nome de variável no Eden, senão a lista não será salva. O QG, as substituições de pista e as tarefas em andamento nunca são salvos e são calculados de novo a cada carregamento.</Portuguese>
+    <Russian>Загружает при старте миссии список авиации этого командира (какие машины есть и к какому воздушному пространству относится каждая) из базы данных ALiVE. Список каждого командира сохраняется отдельно при сохранении миссии, что бы здесь ни стояло. Если командиров этой фракции несколько, дайте этому имя переменной в Eden, иначе его список не сохранится. Штаб, переопределения полосы и текущие задания не сохраняются и рассчитываются заново при каждой загрузке.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_BROADCASTONRADIO">
     <English>Radio Messages:</English>
     <Chinesesimp>无线电信息</Chinesesimp>
     <Spanish>Mensajes de radio:</Spanish>
+    <Chinese>無線電訊息：</Chinese>
+    <French>Messages radio:</French>
+    <Portuguese>Mensagens de rádio:</Portuguese>
+    <Russian>Радиосообщения:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_BROADCASTONRADIO_COMMENT">
     <English>HQ radio traffic, heard only by players on this module's own side: the airbase call at mission start, missions acknowledged or denied, aircraft scrambling, on station and heading home, missions complete and aircraft lost. No silences all of it.</English>
     <Spanish>Tráfico de radio del HQ, oído solo por los jugadores del bando de este módulo: el aviso de la base aérea al inicio de la misión, misiones aceptadas o denegadas, aeronaves que despegan, en posición y de regreso, misiones completadas y aeronaves perdidas. «No» lo silencia todo.</Spanish>
+    <Chinesesimp>指挥部无线电通话，仅本模块所属阵营的玩家能听到：任务开始时的空军基地呼叫、任务确认或拒绝、航空器紧急起飞、到位和返航、任务完成以及航空器损失。选“否”则全部静音。</Chinesesimp>
+    <Chinese>指揮部無線電通訊，僅本模組所屬陣營的玩家聽得到：任務開始時的空軍基地呼叫、任務確認或拒絕、飛機緊急升空、到達定位與返航、任務完成和飛機損失。選否則全部靜音。</Chinese>
+    <French>Trafic radio du QG, entendu seulement par les joueurs du camp de ce module: l'annonce de la base aérienne au démarrage, les missions acceptées ou refusées, les aéronefs qui décollent, arrivent sur zone et rentrent, les missions terminées et les aéronefs perdus. Non coupe tout.</French>
+    <Portuguese>Comunicações de rádio do QG, ouvidas só pelos jogadores do lado deste módulo: a chamada da base aérea no início da missão, missões confirmadas ou negadas, aeronaves decolando, em posição e voltando, missões concluídas e aeronaves perdidas. Não silencia tudo.</Portuguese>
+    <Russian>Радиопереговоры штаба, слышны только игрокам стороны этого модуля: вызов с авиабазы в начале миссии, подтверждение или отказ по задачам, подъём авиации, выход в район и возвращение домой, выполнение задач и потери самолётов. «Нет» выключает всё.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_AIRCRAFT_WHITELIST">
     <English>Aircraft Types:</English>
+    <Chinesesimp>航空器类型:</Chinesesimp>
+    <Chinese>飛機類型：</Chinese>
+    <Spanish>Tipos de aeronave:</Spanish>
+    <French>Types d'aéronefs:</French>
+    <Portuguese>Tipos de aeronave:</Portuguese>
+    <Russian>Типы самолётов:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_AIRCRAFT_WHITELIST_COMMENT">
     <English>Class names of the only helicopters and planes this commander places, separated by commas, for example B_Heli_Attack_01_dynamicLoadout_F, B_Plane_CAS_01_dynamicLoadout_F. They can be from any faction. Leave it blank to use the aircraft the faction itself lists, which is the usual choice. Drones are set in Drone Types. Aircraft already restored from a save are kept.</English>
+    <Chinesesimp>此指挥官唯一会放置的直升机和飞机类名，用逗号分隔，例如 B_Heli_Attack_01_dynamicLoadout_F, B_Plane_CAS_01_dynamicLoadout_F。它们可以来自任何派系。留空则使用该派系自身列出的航空器，这是通常的选择。无人机在“无人机类型”中设置。从存档恢复的航空器会保留。</Chinesesimp>
+    <Chinese>本指揮官只放置這些直升機和飛機的類別名稱，以逗號分隔，例如 B_Heli_Attack_01_dynamicLoadout_F, B_Plane_CAS_01_dynamicLoadout_F。可來自任何派系。留空則使用派系本身列出的飛機，這是一般的選擇。無人機在「無人機類型」中設定。已從存檔還原的飛機會保留。</Chinese>
+    <Spanish>Nombres de clase de los únicos helicópteros y aviones que coloca este comandante, separados por comas, por ejemplo B_Heli_Attack_01_dynamicLoadout_F, B_Plane_CAS_01_dynamicLoadout_F. Pueden ser de cualquier facción. Déjalo en blanco para usar las aeronaves que incluye la propia facción, que es lo habitual. Los drones se ajustan en Tipos de dron. Las aeronaves ya restauradas de una partida guardada se conservan.</Spanish>
+    <French>Noms de classes des seuls hélicoptères et avions que ce commandant place, séparés par des virgules, par exemple B_Heli_Attack_01_dynamicLoadout_F, B_Plane_CAS_01_dynamicLoadout_F. Ils peuvent venir de n'importe quelle faction. Laissez vide pour utiliser les aéronefs listés par la faction, le choix habituel. Les drones se règlent dans Types de drones. Les aéronefs déjà restaurés d'une sauvegarde sont conservés.</French>
+    <Portuguese>Nomes de classe dos únicos helicópteros e aviões que este comandante posiciona, separados por vírgulas, por exemplo B_Heli_Attack_01_dynamicLoadout_F, B_Plane_CAS_01_dynamicLoadout_F. Podem ser de qualquer facção. Deixe em branco para usar as aeronaves que a própria facção lista, que é a escolha comum. Os drones são definidos em Tipos de drone. Aeronaves já restauradas de um save são mantidas.</Portuguese>
+    <Russian>Названия классов единственных вертолётов и самолётов, которые размещает этот командир, через запятую, например B_Heli_Attack_01_dynamicLoadout_F, B_Plane_CAS_01_dynamicLoadout_F. Они могут быть из любой фракции. Оставьте пустым, чтобы использовать авиацию, указанную самой фракцией, это обычный выбор. Дроны задаются в «Типы дронов». Уже восстановленная из сохранения авиация остаётся.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_AIRCRAFT_BLACKLIST">
     <English>Excluded Aircraft:</English>
+    <Chinesesimp>排除的航空器:</Chinesesimp>
+    <Chinese>排除的飛機：</Chinese>
+    <Spanish>Aeronaves excluidas:</Spanish>
+    <French>Aéronefs exclus:</French>
+    <Portuguese>Aeronaves excluídas:</Portuguese>
+    <Russian>Исключённые самолёты:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_AIRCRAFT_BLACKLIST_COMMENT">
     <English>Class names of aircraft this commander never places, separated by commas: helicopters, planes and drones. Use it to drop one aircraft from the faction's list, such as one too big for your hangars. Aircraft already restored from a save are kept.</English>
+    <Chinesesimp>此指挥官永远不会放置的航空器类名，用逗号分隔：直升机、飞机和无人机。可用于从派系列表中剔除某个航空器，例如对你的机库来说过大的。从存档恢复的航空器会保留。</Chinesesimp>
+    <Chinese>本指揮官絕不放置的飛機類別名稱，以逗號分隔：直升機、飛機和無人機。用於從派系清單中剔除某架飛機，例如機庫容不下的大型機。已從存檔還原的飛機會保留。</Chinese>
+    <Spanish>Nombres de clase de las aeronaves que este comandante nunca coloca, separados por comas: helicópteros, aviones y drones. Úsalo para quitar una aeronave de la lista de la facción, por ejemplo una demasiado grande para tus hangares. Las aeronaves ya restauradas de una partida guardada se conservan.</Spanish>
+    <French>Noms de classes d'aéronefs que ce commandant ne place jamais, séparés par des virgules: hélicoptères, avions et drones. Sert à retirer un aéronef de la liste de la faction, par exemple trop grand pour vos hangars. Les aéronefs déjà restaurés d'une sauvegarde sont conservés.</French>
+    <Portuguese>Nomes de classe de aeronaves que este comandante nunca posiciona, separados por vírgulas: helicópteros, aviões e drones. Use para tirar uma aeronave da lista da facção, como uma grande demais para os seus hangares. Aeronaves já restauradas de um save são mantidas.</Portuguese>
+    <Russian>Названия классов авиации, которую этот командир никогда не размещает, через запятую: вертолёты, самолёты и дроны. Используйте, чтобы убрать из списка фракции одну машину, например слишком большую для ваших ангаров. Уже восстановленная из сохранения авиация остаётся.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_DRONE_TYPES">
     <English>Drone Types:</English>
     <Spanish>Tipos de dron:</Spanish>
+    <Chinesesimp>无人机类型:</Chinesesimp>
+    <Chinese>無人機類型：</Chinese>
+    <French>Types de drones:</French>
+    <Portuguese>Tipos de drone:</Portuguese>
+    <Russian>Типы дронов:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_DRONE_TYPES_COMMENT">
     <English>Tick the drones this commander may place. Ctrl-click to select more than one. Leave everything unticked to use whatever drones the faction itself lists, which is the usual choice. Worth setting when a faction has none of its own, which is common even where the mod provides them. The list covers every drone the loaded content offers.</English>
     <Spanish>Marca los drones que este comandante puede colocar. Ctrl+clic para seleccionar más de uno. Deja todo sin marcar para usar los drones que indique la propia facción, que es lo habitual. Conviene ajustarlo cuando una facción no tiene ninguno propio, algo frecuente incluso cuando el mod los proporciona. La lista incluye todos los drones que ofrece el contenido cargado.</Spanish>
+    <Chinesesimp>勾选此指挥官可放置的无人机。Ctrl+单击可多选。全部不勾选则使用该派系自身列出的无人机，这是通常的选择。当派系没有自己的无人机时值得设置，即使模组提供了无人机，这种情况也很常见。列表涵盖已加载内容提供的所有无人机。</Chinesesimp>
+    <Chinese>勾選本指揮官可以放置的無人機。Ctrl+點擊可選多個。全部不勾選則使用派系本身列出的無人機，這是一般的選擇。當派系沒有自己的無人機時值得設定，即使模組有提供，這種情況也很常見。清單涵蓋已載入內容提供的所有無人機。</Chinese>
+    <French>Cochez les drones que ce commandant peut placer. Ctrl-clic pour en sélectionner plusieurs. Laissez tout décoché pour utiliser les drones listés par la faction, le choix habituel. Utile quand une faction n'en a aucun en propre, ce qui est fréquent même quand le mod en fournit. La liste couvre tous les drones proposés par le contenu chargé.</French>
+    <Portuguese>Marque os drones que este comandante pode posicionar. Ctrl+clique para selecionar mais de um. Deixe tudo desmarcado para usar os drones que a própria facção lista, que é a escolha comum. Vale definir quando a facção não tem nenhum, o que é comum mesmo quando o mod os fornece. A lista abrange todos os drones que o conteúdo carregado oferece.</Portuguese>
+    <Russian>Отметьте дроны, которые может размещать этот командир. Ctrl+щелчок выбирает несколько. Оставьте всё без отметок, чтобы использовать дроны самой фракции, это обычный выбор. Стоит задать, когда у фракции нет своих дронов, а это бывает часто, даже если мод их предоставляет. В списке все дроны из загруженного контента.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_PLACE_DRONES">
     <English>Place Drones:</English>
     <Spanish>Colocar drones:</Spanish>
+    <Chinesesimp>放置无人机:</Chinesesimp>
+    <Chinese>放置無人機：</Chinese>
+    <French>Placer des drones:</French>
+    <Portuguese>Posicionar drones:</Portuguese>
+    <Russian>Размещать дроны:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_PLACE_DRONES_COMMENT">
     <English>Places one of the faction's drones at the base at mission start, on a helipad if there is one. Separate from Place Air Assets, so an air component can consist of drones alone. Unarmed reconnaissance drones count - they are the ones most worth having. Does nothing if Use Drones is set to No.</English>
     <Spanish>Coloca uno de los drones de la facción en la base al inicio de la misión, en un helipuerto si lo hay. Es independiente de «Colocar medios aéreos», así que un componente aéreo puede estar formado solo por drones. Los drones de reconocimiento desarmados cuentan: son los más útiles. No hace nada si «Usar drones» está en No.</Spanish>
+    <Chinesesimp>任务开始时在基地放置一架该派系的无人机，有停机坪则放在停机坪上。与“放置飞行载具”分开设置，因此空中部队可以只由无人机组成。非武装侦察无人机也算，它们最值得拥有。“使用无人机”设为“否”时无效。</Chinesesimp>
+    <Chinese>任務開始時在基地放置一架派系無人機，有直升機坪時放在坪上。與「放置空中資產」分開，因此空中部隊可以只由無人機組成。非武裝偵察無人機也算，它們正是最值得擁有的。若「使用無人機」設為否則無作用。</Chinese>
+    <French>Place l'un des drones de la faction à la base au démarrage de la mission, sur un héliport s'il y en a un. Distinct de Placer des moyens aériens: une composante aérienne peut donc se composer uniquement de drones. Les drones de reconnaissance non armés comptent, ce sont les plus utiles à avoir. Sans effet si Utiliser des drones est sur Non.</French>
+    <Portuguese>Coloca um dos drones da facção na base no início da missão, em um heliponto se houver. É separado de Posicionar meios aéreos, então um componente aéreo pode ser formado só de drones. Drones de reconhecimento desarmados contam: são os que mais vale a pena ter. Não faz nada se Usar drones estiver em Não.</Portuguese>
+    <Russian>Размещает один из дронов фракции на базе в начале миссии, на вертолётной площадке, если она есть. Это не связано с «Размещать авиацию», так что авиационный компонент может состоять из одних дронов. Невооружённые разведывательные дроны учитываются, и они самые полезные. Ничего не делает, если «Использовать дроны» стоит на «Нет».</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_USE_UAVS">
     <English>Use Drones:</English>
     <Spanish>Usar drones:</Spanish>
+    <Chinesesimp>使用无人机:</Chinesesimp>
+    <Chinese>使用無人機：</Chinese>
+    <French>Utiliser des drones:</French>
+    <Portuguese>Usar drones:</Portuguese>
+    <Russian>Использовать дроны:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_USE_UAVS_COMMENT">
     <English>Whether this commander may fly unmanned aircraft. They are adopted from the airspace like any other aircraft and need no aircrew, so a reconnaissance drone can be tasked while every pilot is busy. Set to No and drones in this airspace are left alone entirely, for anyone else to use.</English>
     <Spanish>Si este comandante puede operar aeronaves no tripuladas. Se adoptan del espacio aéreo como cualquier otra aeronave y no necesitan tripulación, así que se puede asignar un dron de reconocimiento aunque todos los pilotos estén ocupados. Con No, los drones de este espacio aéreo se dejan intactos para que los use cualquier otro.</Spanish>
+    <Chinesesimp>此指挥官是否可以出动无人航空器。它们像其他航空器一样从空域中接管，且不需要机组，因此在所有飞行员都忙碌时仍可派侦察无人机执行任务。设为“否”则完全不动此空域中的无人机，留给他人使用。</Chinesesimp>
+    <Chinese>本指揮官是否可以飛無人機。它們和其他飛機一樣從空域中接收，不需要機組人員，因此在所有飛行員都忙碌時仍可派遣偵察無人機。設為否時，本空域的無人機完全不動，留給其他人使用。</Chinese>
+    <French>Indique si ce commandant peut faire voler des aéronefs sans pilote. Ils sont adoptés depuis l'espace aérien comme tout autre aéronef et n'ont pas besoin d'équipage: un drone de reconnaissance peut donc recevoir une mission pendant que tous les pilotes sont occupés. Sur Non, les drones de cet espace aérien sont totalement ignorés et laissés à d'autres.</French>
+    <Portuguese>Se este comandante pode voar aeronaves não tripuladas. Elas são adotadas do espaço aéreo como qualquer outra e não precisam de tripulação, então um drone de reconhecimento pode receber tarefa enquanto todos os pilotos estão ocupados. Defina Não e os drones deste espaço aéreo são deixados totalmente de lado, para outros usarem.</Portuguese>
+    <Russian>Может ли этот командир использовать беспилотную авиацию. Дроны берутся из воздушного пространства, как любая другая авиация, и им не нужен экипаж, поэтому разведывательный дрон можно отправить на задание, пока все пилоты заняты. При значении «Нет» дроны в этом пространстве не трогаются вовсе и остаются для других.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_SORTIE_DURATION">
     <English>Sortie Duration:</English>
     <Spanish>Duración de la salida:</Spanish>
+    <Chinesesimp>出动持续时间:</Chinesesimp>
+    <Chinese>出擊持續時間：</Chinese>
+    <French>Durée des sorties:</French>
+    <Portuguese>Duração da surtida:</Portuguese>
+    <Russian>Длительность вылета:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_SORTIE_DURATION_COMMENT">
     <English>Minutes a sortie is allowed to run before the aircraft is recalled, in whole minutes. This also sets how long an aircraft waits for its pilot and how long it loiters on task. Leave blank to use what the requesting commander asks for, usually 10, or 25 minutes for the air commander's own patrols, interceptions, SEAD sorties and ferry flights.</English>
     <Spanish>Minutos que puede durar una salida antes de que se llame de vuelta a la aeronave, en minutos enteros. También define cuánto espera una aeronave a su piloto y cuánto permanece en órbita sobre el objetivo. Déjalo en blanco para usar lo que pida el comandante solicitante, normalmente 10, o 25 minutos para las patrullas, interceptaciones, salidas SEAD y vuelos de traslado propios del comandante aéreo.</Spanish>
+    <Chinesesimp>一次出动在航空器被召回前允许持续的分钟数，为整数分钟。它也决定航空器等待飞行员多久以及在任务区盘旋多久。留空则使用请求方指挥官的要求，通常为 10 分钟；空中指挥官自己的巡逻、拦截、SEAD 出动和转场飞行为 25 分钟。</Chinesesimp>
+    <Chinese>一次出擊在飛機被召回前允許執行的分鐘數，以整分鐘計。此值也決定飛機等待飛行員和在任務區盤旋的時間。留空則使用提出請求的指揮官要求的時間，通常為 10 分鐘，空中指揮官自己的巡邏、攔截、SEAD 出擊和轉場飛行為 25 分鐘。</Chinese>
+    <French>Durée en minutes d'une sortie avant le rappel de l'aéronef, en minutes entières. Elle fixe aussi la durée pendant laquelle un aéronef attend son pilote et reste en attente sur zone. Laissez vide pour utiliser ce que demande le commandant demandeur, généralement 10, ou 25 minutes pour les patrouilles, interceptions, sorties SEAD et vols de convoyage du commandant aérien.</French>
+    <Portuguese>Minutos que uma surtida pode durar antes de a aeronave ser chamada de volta, em minutos inteiros. Também define quanto tempo a aeronave espera o piloto e quanto tempo fica sobre a área da tarefa. Deixe em branco para usar o que o comandante solicitante pedir, geralmente 10, ou 25 minutos para as patrulhas, interceptações, surtidas SEAD e voos de translado do próprio comandante aéreo.</Portuguese>
+    <Russian>Сколько минут может длиться вылет до отзыва самолёта, целое число минут. Это также задаёт, как долго самолёт ждёт пилота и как долго барражирует на задаче. Оставьте пустым, чтобы использовать то, что запрашивает командир, обычно 10, или 25 минут для собственных патрулей, перехватов, вылетов SEAD и перегоночных полётов воздушного командира.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_MIN_ASSETS">
     <English>Minimum Aircraft For Offensive Missions:</English>
     <Spanish>Aeronaves mínimas para misiones ofensivas:</Spanish>
+    <Chinesesimp>进攻任务所需最少航空器:</Chinesesimp>
+    <Chinese>發動攻勢任務的最少飛機數：</Chinese>
+    <French>Aéronefs min. pour l'offensive:</French>
+    <Portuguese>Mínimo de aeronaves p/ missões ofensivas:</Portuguese>
+    <Russian>Минимум самолётов для ударных миссий:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_MIN_ASSETS_COMMENT">
     <English>If this commander has fewer than this many aircraft when it finishes setting up at mission start, it turns down every offensive mission (Strike, Reconnaissance, CAS, OCA, SEAD) and flies only Combat Air Patrol and Defensive Counter-Air. The count is taken once, so later losses and replacements do not change it. Leave blank for no minimum.</English>
     <Spanish>Si este comandante tiene menos aeronaves que este número cuando termina de prepararse al inicio de la misión, rechaza todas las misiones ofensivas (ataque, reconocimiento, CAS, OCA, SEAD) y solo vuela patrulla aérea de combate y contraofensiva aérea defensiva. El recuento se hace una sola vez, así que las pérdidas y reposiciones posteriores no lo cambian. Déjalo en blanco para no poner mínimo.</Spanish>
+    <Chinesesimp>如果任务开始时此指挥官完成设置后航空器少于此数量，它会拒绝所有进攻任务（打击、侦察、CAS、OCA、SEAD），只执行空中战斗巡逻和防御性制空。此计数只做一次，之后的损失和补充不会改变它。留空表示无下限。</Chinesesimp>
+    <Chinese>若本指揮官在任務開始完成設置時，飛機少於此數量，就會拒絕所有攻勢任務（打擊、偵察、CAS、OCA、SEAD），只執行戰鬥空中巡邏和防禦性防空作戰。數量只清點一次，因此之後的損失和補充不會改變結果。留空代表沒有最低數量。</Chinese>
+    <French>Si ce commandant a moins d'aéronefs que cette valeur à la fin de sa mise en place au démarrage de la mission, il refuse toute mission offensive (Frappe, Reconnaissance, CAS, OCA, SEAD) et ne fait que de la patrouille aérienne de combat et du contre-aérien défensif. Le compte est fait une seule fois: les pertes et remplacements ultérieurs ne le changent pas. Laissez vide pour aucun minimum.</French>
+    <Portuguese>Se este comandante tiver menos aeronaves que este número quando terminar de se preparar no início da missão, ele recusa toda missão ofensiva (ATAQUE, Reconhecimento, CAS, OCA, SEAD) e só voa Patrulha aérea de combate e Contra-aéreo defensivo. A contagem é feita uma vez, então perdas e reposições posteriores não a mudam. Deixe em branco para não ter mínimo.</Portuguese>
+    <Russian>Если после настройки в начале миссии у этого командира меньше стольких машин, он отклоняет все ударные миссии (удар, разведка, CAS, OCA, SEAD) и выполняет только боевое воздушное патрулирование и оборонительное противовоздушное прикрытие. Подсчёт делается один раз, поэтому дальнейшие потери и замены его не меняют. Оставьте пустым, чтобы не было минимума.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_MAX_CONCURRENT_SORTIES">
     <English>Maximum Concurrent Offensive Sorties:</English>
     <Spanish>Máximo de salidas ofensivas simultáneas:</Spanish>
+    <Chinesesimp>最大同时进攻架次:</Chinesesimp>
+    <Chinese>同時攻勢出擊架次上限：</Chinese>
+    <French>Sorties offensives simultanées max:</French>
+    <Portuguese>Máx. de surtidas ofensivas simultâneas:</Portuguese>
+    <Russian>Макс. одновременных ударных вылетов:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_MAX_CONCURRENT_SORTIES_COMMENT">
     <English>How many offensive missions (Strike, Reconnaissance, CAS, OCA, SEAD) this commander may have running at once. Each offensive mission keeps its target present in the world until the mission ends, so this limit also bounds how many of those targets exist at any time. Requests beyond the limit are turned down and the requesting commander simply asks again later. Combat Air Patrol and Defensive Counter-Air are never limited. Leave blank for no limit.</English>
     <Spanish>Cuántas misiones ofensivas (ataque, reconocimiento, CAS, OCA, SEAD) puede tener este comandante en curso a la vez. Cada misión ofensiva mantiene su objetivo presente en el mundo hasta que termina, así que este límite también acota cuántos de esos objetivos existen en cada momento. Las peticiones que superen el límite se rechazan y el comandante solicitante simplemente vuelve a pedirlo más tarde. La patrulla aérea de combate y la contraofensiva aérea defensiva no se limitan nunca. Déjalo en blanco para no poner límite.</Spanish>
+    <Chinesesimp>此指挥官可同时进行的进攻任务（打击、侦察、CAS、OCA、SEAD）数量。每个进攻任务会让其目标在任务结束前一直存在于世界中，因此该上限也限制了任一时刻存在的此类目标数量。超出上限的请求会被拒绝，请求方指挥官稍后会再次请求。空中战斗巡逻和防御性制空从不受限。留空表示无上限。</Chinesesimp>
+    <Chinese>本指揮官可同時進行的攻勢任務（打擊、偵察、CAS、OCA、SEAD）數量。每個攻勢任務在結束前會讓其目標一直存在於世界中，因此此上限也限制了同時存在的目標數量。超出上限的請求會被拒絕，提出請求的指揮官稍後會再詢問。戰鬥空中巡邏和防禦性防空作戰永遠不受限。留空代表不限。</Chinese>
+    <French>Nombre de missions offensives (Frappe, Reconnaissance, CAS, OCA, SEAD) que ce commandant peut mener en même temps. Chaque mission offensive maintient sa cible présente dans le monde jusqu'à la fin de la mission: cette limite borne donc aussi le nombre de ces cibles existant à tout moment. Les demandes au-delà de la limite sont refusées et le commandant demandeur redemande simplement plus tard. La patrouille aérienne de combat et le contre-aérien défensif ne sont jamais limités. Laissez vide pour aucune limite.</French>
+    <Portuguese>Quantas missões ofensivas (ATAQUE, Reconhecimento, CAS, OCA, SEAD) este comandante pode ter em andamento ao mesmo tempo. Cada missão ofensiva mantém o alvo presente no mundo até terminar, então este limite também define quantos desses alvos existem ao mesmo tempo. Pedidos além do limite são recusados e o comandante solicitante simplesmente pede de novo mais tarde. Patrulha aérea de combate e Contra-aéreo defensivo nunca são limitados. Deixe em branco para não ter limite.</Portuguese>
+    <Russian>Сколько ударных миссий (удар, разведка, CAS, OCA, SEAD) этот командир может вести одновременно. Каждая ударная миссия держит свою цель в мире до конца миссии, поэтому это ограничение задаёт и то, сколько таких целей может существовать одновременно. Запросы сверх предела отклоняются, и запрашивающий командир просто повторит позже. Боевое воздушное патрулирование и оборонительное противовоздушное прикрытие не ограничиваются. Оставьте пустым, чтобы не было предела.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_PILOTBUILDING">
     <English>Pilot Ready Room:</English>
     <Chinesesimp>飞行员准备室</Chinesesimp>
     <Spanish>Sala de pilotos:</Spanish>
+    <Chinese>飛行員待命室：</Chinese>
+    <French>Salle d'alerte des pilotes:</French>
+    <Portuguese>Sala de prontidão dos pilotos:</Portuguese>
+    <Russian>Комната готовности пилотов:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_PILOTBUILDING_COMMENT">
     <English>Classname of a building within 50 m of this module where replacement aircrew appear, for example Land_Cargo_House_V3_F. Leave blank to pick a nearby building automatically. A classname that matches nothing within 50 m puts the crew out in the open at the module's own position, which is worse than leaving it blank.</English>
     <Spanish>Classname de un edificio situado a menos de 50 m de este módulo donde aparecerá la tripulación de reemplazo, por ejemplo Land_Cargo_House_V3_F. Déjalo en blanco para elegir automáticamente un edificio cercano. Un classname que no coincida con nada en 50 m deja a la tripulación a la intemperie en la posición del módulo, lo cual es peor que dejarlo en blanco.</Spanish>
+    <Chinesesimp>距本模块 50 米内、补充机组出现的建筑类名，例如 Land_Cargo_House_V3_F。留空则自动挑选附近建筑。如果类名在 50 米内匹配不到任何建筑，机组会出现在模块自身位置的露天处，这比留空还糟。</Chinesesimp>
+    <Chinese>本模組 50 公尺內、補充機組人員出現的建築類別名稱，例如 Land_Cargo_House_V3_F。留空則自動挑選附近建築。若類別名稱在 50 公尺內找不到對應建築，機組人員會直接出現在模組位置的露天處，比留空更糟。</Chinese>
+    <French>Nom de classe d'un bâtiment à moins de 50 m de ce module où apparaissent les équipages de remplacement, par exemple Land_Cargo_House_V3_F. Laissez vide pour choisir automatiquement un bâtiment proche. Un nom de classe qui ne correspond à rien dans les 50 m fait apparaître l'équipage à découvert à la position du module, ce qui est pire que de laisser le champ vide.</French>
+    <Portuguese>Nome de classe de um edifício a até 50 m deste módulo onde surgem as tripulações de reposição, por exemplo Land_Cargo_House_V3_F. Deixe em branco para escolher um edifício próximo automaticamente. Um nome de classe que não corresponde a nada em 50 m coloca a tripulação ao ar livre na posição do próprio módulo, o que é pior que deixar em branco.</Portuguese>
+    <Russian>Название класса здания в пределах 50 м от этого модуля, где появляется сменный экипаж, например Land_Cargo_House_V3_F. Оставьте пустым, чтобы здание поблизости выбиралось автоматически. Если название класса ничему не соответствует в пределах 50 м, экипаж появится под открытым небом на позиции самого модуля, а это хуже, чем оставить поле пустым.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_ESTABLISHED_INGRESS">
             <English>All callsigns, this is %1, %2 air support is flying from grid %3. No forward airbase. Air Tasking Orders to follow. Out.</English>
-        </Key>
-        <Key ID="STR_ALIVE_ATO_INGRESSMARKER">
+                    <Chinesesimp>所有呼号注意，这里是%1，%2 空中支援从网格 %3 起飞。无前进空军基地。空中任务指令随后下达。完毕。</Chinesesimp>
+            <Chinese>各單位注意，這裡是 %1，%2 空中支援將從座標 %3 起飛。沒有前進空軍基地。空中任務命令隨後下達。通話完畢。</Chinese>
+            <Spanish>A todas las unidades, aquí %1: el apoyo aéreo %2 opera desde la cuadrícula %3. No hay base aérea avanzada. Las órdenes de misión aérea llegarán a continuación. Corto.</Spanish>
+            <French>À tous les indicatifs, ici %1, le soutien aérien %2 décolle depuis la grille %3. Pas de base aérienne avancée. Ordres de mission aérienne à suivre. Terminé.</French>
+            <Portuguese>Atenção a todos os indicativos, aqui é %1, o apoio aéreo %2 está voando a partir da grade %3. Sem base aérea avançada. Ordens de Tarefas Aéreas a seguir. Câmbio final.</Portuguese>
+            <Russian>Всем позывным, это %1, авиаподдержка %2 работает из квадрата %3. Передового аэродрома нет. Приказы на воздушные задания последуют. Конец связи.</Russian>
+</Key>
+        <!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_ATO_INGRESSMARKER">
             <English>Ingress Marker</English>
-        </Key>
-        <Key ID="STR_ALIVE_ATO_INGRESSMARKER_COMMENT">
+                    <Chinesesimp>进入点标记</Chinesesimp>
+            <Chinese>進場標記</Chinese>
+            <Spanish>Marcador de entrada</Spanish>
+            <French>Marqueur d'arrivée</French>
+            <Portuguese>Marcador de ingresso</Portuguese>
+            <Russian>Маркер захода</Russian>
+</Key>
+        <!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_ATO_INGRESSMARKER_COMMENT">
             <English>Name of a map marker to fly from when this commander finds no airfield, helipad or other military site at all inside its airspace. Leave blank for no fallback: a commander with none of those inside its airspace simply does not start. Name a marker and it will instead hold its aircraft at that point and fly them from there. The marker may be anywhere, including out at sea or off the edge of the map. It is ignored when a carrier or any military site is found, even one with no runway, unless Always Fly From Ingress Marker is Yes. The aircraft are created for you at that point, as many as Ingress Aircraft asks for, whatever Place Air Assets is set to: nothing else can give this commander aircraft, because a commander flying from a marker cannot take over one that already exists. Aircraft waiting at the marker cannot be seen or flown by players: they are out of sight and stopped until they launch, so put the marker somewhere nobody expects to walk up to an aircraft.</English>
-        </Key>
-        <Key ID="STR_ALIVE_ATO_INGRESSALWAYS">
+                    <Chinesesimp>当此指挥官在其空域内完全找不到机场、停机坪或其他军事场所时，作为起飞点的地图标记名称。留空表示没有备用：空域内没有上述任何设施的指挥官根本不会启动。指定标记后，它会将航空器停放在该点并从那里起飞。标记可以在任何位置，包括海上或地图边缘之外。找到航空母舰或任何军事场所（即使没有跑道）时会忽略它，除非“始终从进入点标记飞入”设为“是”。航空器会在该点为你创建，数量按“进场航空器”要求，无论“放置飞行载具”如何设置：没有别的方式能给此指挥官提供航空器，因为从标记起飞的指挥官无法接管已经存在的航空器。在标记处等待的航空器玩家看不到也无法驾驶：它们在起飞前处于视野之外并停止运作，因此请把标记放在没人会走到航空器旁的地方。</Chinesesimp>
+            <Chinese>當本指揮官在其空域內完全找不到機場、直升機坪或其他軍事地點時，用來起飛的地圖標記名稱。留空代表沒有備案：空域內沒有上述任何地點的指揮官根本不會啟動。指定標記後，它會改為在該點待命飛機並由該處起飛。標記可放在任何地方，包括海上或地圖邊緣之外。找到航艦或任何軍事地點（即使沒有跑道）時會忽略此項，除非「一律從進場標記起飛」設為是。飛機會在該點為你建立，數量依「進場飛機」的要求，不論「放置空中資產」如何設定：沒有其他方法能給這位指揮官飛機，因為從標記起飛的指揮官無法接收已存在的飛機。在標記待命的飛機玩家看不到也無法駕駛：它們在起飛前不可見且靜止，因此請把標記放在沒有人會走近飛機的地方。</Chinese>
+            <Spanish>Nombre de un marcador del mapa desde el que volar cuando este comandante no encuentra ningún aeródromo, helipuerto ni otro emplazamiento militar dentro de su espacio aéreo. Déjalo en blanco para no tener alternativa: un comandante sin ninguno de ellos en su espacio aéreo simplemente no arranca. Si indicas un marcador, mantendrá sus aeronaves en ese punto y las hará volar desde allí. El marcador puede estar en cualquier sitio, incluso en alta mar o fuera del borde del mapa. Se ignora cuando se encuentra un portaaviones o cualquier emplazamiento militar, aunque no tenga pista, salvo que Volar siempre desde el marcador de entrada esté en Sí. Las aeronaves se crean para ti en ese punto, tantas como pida Aeronaves de entrada, esté como esté Colocar medios aéreos: nada más puede dar aeronaves a este comandante, porque un comandante que vuela desde un marcador no puede hacerse cargo de una que ya exista. Los jugadores no pueden ver ni pilotar las aeronaves que esperan en el marcador: están ocultas y detenidas hasta que despegan, así que pon el marcador donde nadie espere acercarse andando a una aeronave.</Spanish>
+            <French>Nom d'un marqueur de carte d'où voler quand ce commandant ne trouve aucun aérodrome, héliport ou autre site militaire dans son espace aérien. Laissez vide pour aucune solution de repli: un commandant qui n'a rien de tout cela dans son espace aérien ne démarre tout simplement pas. Nommez un marqueur et il gardera ses aéronefs à ce point et les fera décoller de là. Le marqueur peut être n'importe où, même en mer ou hors de la carte. Il est ignoré quand un porte-avions ou un site militaire est trouvé, même sans piste, sauf si Toujours voler depuis l'arrivée est sur Oui. Les aéronefs sont créés pour vous à ce point, autant que Aéronefs d'arrivée le demande, quel que soit Placer des moyens aériens: rien d'autre ne peut fournir d'aéronefs à ce commandant, car un commandant qui vole depuis un marqueur ne peut pas en reprendre un existant. Les aéronefs qui attendent au marqueur ne peuvent être ni vus ni pilotés par les joueurs: ils sont hors de vue et immobiles jusqu'au décollage, placez donc le marqueur là où personne ne s'attend à s'approcher d'un aéronef.</French>
+            <Portuguese>Nome de um marcador de mapa de onde voar quando este comandante não encontra nenhum aeródromo, heliponto ou outro local militar dentro do seu espaço aéreo. Deixe em branco para não ter alternativa: um comandante sem nada disso no espaço aéreo simplesmente não começa. Nomeie um marcador e ele mantém as aeronaves nesse ponto e voa a partir dali. O marcador pode ficar em qualquer lugar, inclusive no mar ou fora da borda do mapa. Ele é ignorado quando se encontra um porta-aviões ou qualquer local militar, mesmo sem pista, a menos que Sempre voar do marcador de ingresso esteja em Sim. As aeronaves são criadas para você nesse ponto, tantas quantas Aeronaves de ingresso pedir, seja qual for Posicionar meios aéreos: nada mais pode dar aeronaves a este comandante, porque um comandante que voa de um marcador não pode assumir uma que já existe. As aeronaves que esperam no marcador não podem ser vistas nem voadas pelos jogadores: ficam fora de vista e paradas até decolar, então coloque o marcador onde ninguém espere chegar até uma aeronave.</Portuguese>
+            <Russian>Имя маркера на карте, откуда летать, если этот командир вообще не находит в своём воздушном пространстве ни аэродрома, ни вертолётной площадки, ни другого военного объекта. Оставьте пустым, чтобы не было запасного варианта: без всего этого в своём пространстве командир просто не запускается. Если указать маркер, он будет держать свою авиацию в этой точке и летать оттуда. Маркер может быть где угодно, даже в море или за краем карты. Он игнорируется, если найден авианосец или любой военный объект, даже без полосы, если только «Всегда летать от маркера захода» не стоит на «Да». Авиация создаётся для вас в этой точке, столько, сколько задано в «Прибывающие самолёты», что бы ни стояло в «Размещать авиацию»: иначе дать этому командиру авиацию нечем, потому что командир, летающий от маркера, не может взять уже существующую. Машины, ждущие у маркера, игроки не видят и не могут ими управлять: они скрыты и неподвижны до запуска, поэтому ставьте маркер там, где никто не ожидает подойти к самолёту.</Russian>
+</Key>
+        <!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_ATO_INGRESSALWAYS">
             <English>Always Fly From Ingress Marker</English>
-        </Key>
-        <Key ID="STR_ALIVE_ATO_INGRESSALWAYS_COMMENT">
+                    <Chinesesimp>始终从进入点标记飞入</Chinesesimp>
+            <Chinese>一律從進場標記起飛</Chinese>
+            <Spanish>Volar siempre desde el marcador de entrada</Spanish>
+            <French>Toujours voler depuis l'arrivée</French>
+            <Portuguese>Sempre voar do marcador de ingresso</Portuguese>
+            <Russian>Всегда летать от маркера захода</Russian>
+</Key>
+        <!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_ATO_INGRESSALWAYS_COMMENT">
             <English>Yes flies this commander from the Ingress Marker even when it finds an airfield, so you choose where its aircraft come from. It then has no airbase on the map: no HQ, no guards and no parked aircraft, just the Ingress Aircraft held at the marker. A carrier is still used if the module is on one. Needs an Ingress Marker; with the marker missing it flies from the airfield it found. No, the default, uses the marker only when no airfield is found.</English>
-        </Key>
-        <Key ID="STR_ALIVE_ATO_INGRESSMOVETOFIELD">
+                    <Chinesesimp>设为“是”时，即使此指挥官找到了机场，也从进入点标记起飞，这样由你决定其航空器来自哪里。此时它在地图上没有空军基地：没有 指挥部、守卫和停放的航空器，只有在标记处待命的进场航空器。如果模块位于航空母舰上，仍会使用航空母舰。需要进入点标记；标记缺失时从找到的机场起飞。“否”（默认）仅在找不到机场时使用标记。</Chinesesimp>
+            <Chinese>是：即使找到機場，也從進場標記起飛，讓你決定飛機從哪裡來。它在地圖上就沒有空軍基地：沒有指揮部、守衛和停放的飛機，只有在標記待命的進場飛機。若模組位於航艦上，仍會使用航艦。需要進場標記；標記不存在時會從找到的機場起飛。否（預設）：僅在找不到機場時使用標記。</Chinese>
+            <Spanish>Con Sí, este comandante vuela desde el marcador de entrada aunque encuentre un aeródromo, así tú eliges de dónde vienen sus aeronaves. En ese caso no tiene base aérea en el mapa: sin cuartel general, sin guardias y sin aeronaves aparcadas, solo las Aeronaves de entrada que esperan en el marcador. Si el módulo está sobre un portaaviones, se sigue usando. Requiere un Marcador de entrada; si falta, vuela desde el aeródromo que haya encontrado. No, la opción por defecto, usa el marcador solo cuando no se encuentra ningún aeródromo.</Spanish>
+            <French>Oui fait voler ce commandant depuis le marqueur d'arrivée même quand il trouve un aérodrome: vous choisissez ainsi d'où viennent ses aéronefs. Il n'a alors aucune base aérienne sur la carte: pas de QG, pas de gardes et pas d'aéronefs garés, seulement les aéronefs d'arrivée tenus au marqueur. Un porte-avions reste utilisé si le module est dessus. Nécessite un marqueur d'arrivée; s'il manque, le commandant vole depuis l'aérodrome trouvé. Non, la valeur par défaut, n'utilise le marqueur que si aucun aérodrome n'est trouvé.</French>
+            <Portuguese>Sim faz este comandante voar do Marcador de ingresso mesmo quando encontra um aeródromo, para você escolher de onde vêm as aeronaves. Ele então não tem base aérea no mapa: sem QG, sem guardas e sem aeronaves estacionadas, só as Aeronaves de ingresso mantidas no marcador. Um porta-aviões ainda é usado se o módulo estiver sobre um. Exige um Marcador de ingresso; sem o marcador, ele voa do aeródromo que encontrou. Não, o padrão, usa o marcador só quando nenhum aeródromo é encontrado.</Portuguese>
+            <Russian>«Да» заставляет этого командира летать от маркера захода, даже если он находит аэродром, так что вы сами выбираете, откуда появляется его авиация. Тогда у него нет авиабазы на карте: ни штаба, ни охраны, ни стоящих машин, только прибывающая авиация у маркера. Авианосец всё равно используется, если модуль стоит на нём. Нужен маркер захода; если маркер не найден, командир летает с найденного аэродрома. «Нет», по умолчанию, использует маркер, только когда аэродром не найден.</Russian>
+</Key>
+        <!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_ATO_INGRESSMOVETOFIELD">
             <English>Move To Airfield Once Held</English>
-        </Key>
-        <Key ID="STR_ALIVE_ATO_INGRESSMOVETOFIELD_COMMENT">
+                    <Chinesesimp>占领机场后转场</Chinesesimp>
+            <Chinese>佔領後移往機場</Chinese>
+            <Spanish>Pasar al aeródromo al tomarlo</Spanish>
+            <French>Aller à l'aérodrome une fois pris</French>
+            <Portuguese>Ir ao aeródromo quando controlado</Portuguese>
+            <Russian>Перебазироваться на аэродром после захвата</Russian>
+</Key>
+        <!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_ATO_INGRESSMOVETOFIELD_COMMENT">
             <English>Used with Always Fly From Ingress Marker when this commander found an airfield or heliport and flies from the marker instead. Yes moves its aircraft onto that field once its side has taken it, one aircraft a minute, and they fly from the field from then on. The field counts as taken once it has been seen not held and the side's commander then holds it, so a field it already holds at the start is not taken. Aircraft moved there stay there if the field is lost again, and one lost there is replaced once the ground around its stand is clear. No, the default, keeps every aircraft at the marker.</English>
-        </Key>
-        <Key ID="STR_ALIVE_ATO_VIRTUALSLOTS">
+                    <Chinesesimp>与“始终从进入点标记飞入”配合使用，适用于此指挥官找到了机场或直升机场却改从标记起飞的情况。“是”会在其阵营占领该机场后将航空器移到上面，每分钟一架，此后从该机场起飞。当机场曾被发现未被控制、随后被该阵营指挥官控制时，才算被占领，因此开局时就已控制的机场不算占领。机场再次丢失时，已移过去的航空器仍留在那里；在那里损失的航空器会在其停机位周围地面清空后得到补充。“否”（默认）让所有航空器留在标记处。</Chinesesimp>
+            <Chinese>當本指揮官找到了機場或直升機場但改從標記起飛時，與「一律從進場標記起飛」搭配使用。是：在己方拿下該機場後將飛機移至該處，每分鐘一架，之後便從機場起飛。機場需曾被見到未被佔有、之後由己方指揮官佔有才算拿下，因此一開始就佔有的機場不算。移過去的飛機在機場再度失守時仍留在原地，在那裡損失的飛機待停機位周圍淨空後補充。否（預設）：所有飛機留在標記。</Chinese>
+            <Spanish>Se usa con Volar siempre desde el marcador de entrada cuando este comandante encontró un aeródromo o helipuerto y vuela desde el marcador. Con Sí, traslada sus aeronaves a ese campo una vez que su bando lo haya tomado, una aeronave por minuto, y desde entonces vuelan desde él. El campo se considera tomado cuando se ha visto que no estaba en su poder y después el comandante del bando lo controla, así que un campo que ya controla al principio no cuenta como tomado. Las aeronaves trasladadas se quedan allí si el campo se vuelve a perder, y una que se pierda allí se sustituye en cuanto la zona de su puesto esté despejada. No, la opción por defecto, mantiene todas las aeronaves en el marcador.</Spanish>
+            <French>Utilisé avec Toujours voler depuis l'arrivée quand ce commandant a trouvé un aérodrome ou un héliport mais vole depuis le marqueur. Oui déplace ses aéronefs sur ce terrain une fois que son camp l'a pris, un aéronef par minute, et ils volent ensuite depuis ce terrain. Le terrain compte comme pris quand il a été vu non tenu puis tenu par le commandant du camp: un terrain déjà tenu au départ n'est donc pas pris. Les aéronefs déplacés là y restent si le terrain est reperdu, et un aéronef perdu là est remplacé une fois le sol autour de son emplacement dégagé. Non, la valeur par défaut, garde tous les aéronefs au marqueur.</French>
+            <Portuguese>Usado com Sempre voar do marcador de ingresso quando este comandante encontrou um aeródromo ou heliporto e voa do marcador. Sim move as aeronaves para esse campo depois que o lado o tomar, uma aeronave por minuto, e daí em diante elas voam do campo. O campo conta como tomado depois de ter sido visto sem controle e o comandante do lado passar a mantê-lo, então um campo que ele já mantém no começo não é considerado tomado. As aeronaves movidas para lá ficam lá se o campo for perdido de novo, e uma perdida lá é reposta quando o terreno em volta da vaga dela estiver livre. Não, o padrão, mantém todas as aeronaves no marcador.</Portuguese>
+            <Russian>Используется вместе с «Всегда летать от маркера захода», когда этот командир нашёл аэродром или вертодром, но летает от маркера. «Да» переводит его авиацию на этот аэродром, как только его сторона его захватит, по одной машине в минуту, и дальше она летает оттуда. Аэродром считается захваченным, когда его видели не удерживаемым, а затем командир стороны удерживает его, так что уже удерживаемый в начале захваченным не считается. Переведённая туда авиация остаётся, если аэродром снова потерян, а потерянная там машина заменяется, когда земля вокруг её стоянки чиста. «Нет», по умолчанию, оставляет всю авиацию у маркера.</Russian>
+</Key>
+        <!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_ATO_VIRTUALSLOTS">
             <English>Ingress Aircraft</English>
-        </Key>
-        <Key ID="STR_ALIVE_ATO_VIRTUALSLOTS_COMMENT">
+                    <Chinesesimp>进场航空器</Chinesesimp>
+            <Chinese>進場飛機</Chinese>
+            <Spanish>Aeronaves de entrada</Spanish>
+            <French>Aéronefs d'arrivée</French>
+            <Portuguese>Aeronaves de ingresso</Portuguese>
+            <Russian>Прибывающие самолёты</Russian>
+</Key>
+        <!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_ATO_VIRTUALSLOTS_COMMENT">
             <English>How many aircraft to fly from the Ingress Marker, from 1 to 12. Planes and helicopters take turns when the faction has both, and the planes alternate between fighters and the faction's other planes (attack jets where it has them), a fighter first. Only used when that marker is named and this commander has no airfield, or Always Fly From Ingress Marker is Yes. Has no effect on a commander flying from a real airfield or a carrier.</English>
-        </Key>
-        <Key ID="STR_ALIVE_ATO_VIRTUALSLOTTYPES">
+                    <Chinesesimp>从进入点标记起飞的航空器数量，1 到 12。当派系同时拥有飞机和直升机时两者轮流分配，飞机则在战斗机和该派系的其他飞机（有攻击机则为攻击机）之间交替，战斗机优先。仅在已指定该标记且此指挥官没有机场，或“始终从进入点标记飞入”设为“是”时使用。对从真实机场或航空母舰起飞的指挥官无效。</Chinesesimp>
+            <Chinese>從進場標記起飛的飛機數量，1 到 12。派系同時有飛機和直升機時兩者輪流，固定翼在戰鬥機與派系其他飛機（有攻擊機時即攻擊機）之間交替，戰鬥機優先。僅在指定了該標記且本指揮官沒有機場，或「一律從進場標記起飛」設為是時使用。對從實際機場或航艦起飛的指揮官無效。</Chinese>
+            <Spanish>Cuántas aeronaves volarán desde el marcador de entrada, de 1 a 12. Aviones y helicópteros se alternan cuando la facción tiene ambos, y los aviones alternan entre cazas y los demás aviones de la facción (aviones de ataque si los tiene), empezando por un caza. Solo se usa cuando se indica ese marcador y este comandante no tiene aeródromo, o Volar siempre desde el marcador de entrada está en Sí. No afecta a un comandante que vuela desde un aeródromo real o un portaaviones.</Spanish>
+            <French>Nombre d'aéronefs à faire voler depuis le marqueur d'arrivée, de 1 à 12. Avions et hélicoptères alternent quand la faction a les deux, et les avions alternent entre chasseurs et les autres avions de la faction (avions d'attaque s'il y en a), un chasseur d'abord. Utilisé seulement quand ce marqueur est nommé et que ce commandant n'a pas d'aérodrome, ou que Toujours voler depuis l'arrivée est sur Oui. Sans effet sur un commandant volant depuis un vrai aérodrome ou un porte-avions.</French>
+            <Portuguese>Quantas aeronaves voar do Marcador de ingresso, de 1 a 12. Aviões e helicópteros se alternam quando a facção tem os dois, e os aviões se alternam entre caças e os outros aviões da facção (jatos de ataque, se houver), um caça primeiro. Só é usado quando o marcador é nomeado e este comandante não tem aeródromo, ou Sempre voar do marcador de ingresso está em Sim. Não tem efeito em um comandante que voa de um aeródromo real ou de um porta-aviões.</Portuguese>
+            <Russian>Сколько машин летает от маркера захода, от 1 до 12. Самолёты и вертолёты чередуются, если у фракции есть и те и другие, а самолёты чередуются между истребителями и другими самолётами фракции (штурмовиками, если они есть), первым идёт истребитель. Используется, только когда маркер назван и у этого командира нет аэродрома или «Всегда летать от маркера захода» стоит на «Да». Не влияет на командира, летающего с настоящего аэродрома или авианосца.</Russian>
+</Key>
+        <!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_ATO_VIRTUALSLOTTYPES">
             <English>Ingress Aircraft Types</English>
-        </Key>
-        <Key ID="STR_ALIVE_ATO_VIRTUALSLOTTYPES_COMMENT">
+                    <Chinesesimp>进场航空器类型</Chinesesimp>
+            <Chinese>進場飛機類型</Chinese>
+            <Spanish>Tipos de aeronaves de entrada</Spanish>
+            <French>Types d'aéronefs d'arrivée</French>
+            <Portuguese>Tipos de aeronave de ingresso</Portuguese>
+            <Russian>Типы прибывающих самолётов</Russian>
+</Key>
+        <!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_ATO_VIRTUALSLOTTYPES_COMMENT">
             <English>Which aircraft fly in each Ingress Aircraft slot, by class name. Separate the slots with ; and the choices within one slot with , (one is picked at random), for example: B_Plane_CAS_01_dynamicLoadout_F;B_Heli_Attack_01_dynamicLoadout_F,B_Heli_Light_01_dynamicLoadout_F;;B_Plane_Fighter_01_F. A slot left empty, and any slot past the list, gets the usual pick from the faction. A class that isn't an armed aircraft of the commander's side that ALiVE can fly is skipped with a warning in the RPT naming its slot. Aircraft from any faction on the commander's side can be named. Only used when this commander flies from the Ingress Marker.</English>
-        </Key>
-        <Key ID="STR_ALIVE_ATO_RUNWAYSTARTPOS">
+                    <Chinesesimp>每个进场航空器位置由哪些航空器起飞，按类名填写。各位置用 ; 分隔，同一位置内的可选项用 , 分隔（随机挑选一个），例如：B_Plane_CAS_01_dynamicLoadout_F;B_Heli_Attack_01_dynamicLoadout_F,B_Heli_Light_01_dynamicLoadout_F;;B_Plane_Fighter_01_F。留空的位置以及超出列表的位置，按通常方式从派系中挑选。如果某个类不是指挥官阵营中 ALiVE 能驾驶的武装航空器，就会被跳过，并在 RPT 中给出注明其位置的警告。可以指定指挥官阵营任何派系的航空器。仅在此指挥官从进入点标记起飞时使用。</Chinesesimp>
+            <Chinese>每個進場飛機欄位飛哪些飛機，以類別名稱指定。欄位以 ; 分隔，同一欄位內的選項以 , 分隔（隨機挑一個），例如：B_Plane_CAS_01_dynamicLoadout_F;B_Heli_Attack_01_dynamicLoadout_F,B_Heli_Light_01_dynamicLoadout_F;;B_Plane_Fighter_01_F。留空的欄位以及超出清單的欄位會照常從派系挑選。若某類別不是指揮官陣營中 ALiVE 能駕駛的武裝飛機，會略過並在 RPT 中警告並指出欄位。可指定指揮官陣營中任何派系的飛機。僅在本指揮官從進場標記起飛時使用。</Chinese>
+            <Spanish>Qué aeronaves vuelan en cada hueco de Aeronaves de entrada, por nombre de clase. Separa los huecos con ; y las opciones de un mismo hueco con , (se elige una al azar), por ejemplo: B_Plane_CAS_01_dynamicLoadout_F;B_Heli_Attack_01_dynamicLoadout_F,B_Heli_Light_01_dynamicLoadout_F;;B_Plane_Fighter_01_F. Un hueco vacío, y cualquier hueco más allá de la lista, recibe la elección habitual de la facción. Una clase que no sea una aeronave armada del bando del comandante que ALiVE pueda pilotar se omite, con un aviso en el RPT que indica su hueco. Se pueden nombrar aeronaves de cualquier facción del bando del comandante. Solo se usa cuando este comandante vuela desde el marcador de entrada.</Spanish>
+            <French>Quels aéronefs volent dans chaque emplacement des aéronefs d'arrivée, par nom de classe. Séparez les emplacements par des points-virgules (;) et les choix d'un même emplacement par des virgules (,) (l'un est tiré au hasard), par exemple: B_Plane_CAS_01_dynamicLoadout_F;B_Heli_Attack_01_dynamicLoadout_F,B_Heli_Light_01_dynamicLoadout_F;;B_Plane_Fighter_01_F. Un emplacement laissé vide, et tout emplacement au-delà de la liste, reçoit le choix habituel parmi la faction. Une classe qui n'est pas un aéronef armé du camp du commandant qu'ALiVE peut faire voler est ignorée avec un avertissement dans le RPT nommant son emplacement. Les aéronefs de toute faction du camp du commandant peuvent être nommés. Utilisé seulement quand ce commandant vole depuis le marqueur d'arrivée.</French>
+            <Portuguese>Quais aeronaves voam em cada vaga de Aeronaves de ingresso, por nome de classe. Separe as vagas com ; e as opções de uma vaga com , (uma é sorteada), por exemplo: B_Plane_CAS_01_dynamicLoadout_F;B_Heli_Attack_01_dynamicLoadout_F,B_Heli_Light_01_dynamicLoadout_F;;B_Plane_Fighter_01_F. Uma vaga vazia, e qualquer vaga além da lista, recebe a escolha comum da facção. Uma classe que não seja uma aeronave armada do lado do comandante que o ALiVE consiga voar é ignorada, com um aviso no RPT citando a vaga. Pode-se citar aeronaves de qualquer facção do lado do comandante. Só é usado quando este comandante voa do Marcador de ingresso.</Portuguese>
+            <Russian>Какие машины летают в каждом слоте прибывающей авиации, по названиям классов. Слоты разделяйте знаком ; а варианты внутри одного слота знаком , (один выбирается случайно), например: B_Plane_CAS_01_dynamicLoadout_F;B_Heli_Attack_01_dynamicLoadout_F,B_Heli_Light_01_dynamicLoadout_F;;B_Plane_Fighter_01_F. Пустой слот и любой слот за пределами списка получает обычный выбор из фракции. Класс, не являющийся вооружённой машиной стороны командира, которой ALiVE умеет управлять, пропускается с предупреждением в RPT с номером слота. Можно называть авиацию любой фракции стороны командира. Используется, только когда этот командир летает от маркера захода.</Russian>
+</Key>
+        <!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_ATO_RUNWAYSTARTPOS">
     <English>Runway start position:</English>
     <Chinesesimp>跑道起始位置:</Chinesesimp>
     <Spanish>Posición inicial de la pista:</Spanish>
+    <Chinese>跑道起點位置：</Chinese>
+    <French>Début de la piste:</French>
+    <Portuguese>Posição inicial da pista:</Portuguese>
+    <Russian>Начало взлётной полосы:</Russian>
 </Key>
 <Key ID="STR_ALIVE_ATO_RUNWAYSTARTPOS_COMMENT">
     <English>Advanced override. One end of the runway centreline, format [x,y,z]. Stops other ALiVE systems placing compositions on the runway - it does not affect where aircraft take off or land. Leave blank: ALiVE detects real runways and taxiways on its own.</English>
     <Spanish>Anulación avanzada. Un extremo del eje de pista, en formato [x,y,z]. Impide que otros sistemas de ALiVE coloquen composiciones sobre la pista; no afecta a dónde despegan o aterrizan las aeronaves. Déjalo en blanco: ALiVE detecta por sí solo las pistas y calles de rodaje reales.</Spanish>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_RUNWAYENDPOS">
     <English>Runway end position:</English>
     <Chinesesimp>跑道终点位置:</Chinesesimp>
     <Spanish>Posición final de la pista:</Spanish>
+    <Chinese>跑道終點位置：</Chinese>
+    <French>Fin de la piste:</French>
+    <Portuguese>Posição final da pista:</Portuguese>
+    <Russian>Конец взлётной полосы:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_RUNWAYENDPOS_COMMENT">
     <English>Advanced override. The other end of the runway centreline, format [x,y,z]. Pairs with Runway start position, see that tooltip.</English>
     <Spanish>Anulación avanzada. El otro extremo del eje de pista, en formato [x,y,z]. Va emparejado con «Posición inicial de la pista»; consulta esa descripción.</Spanish>
+    <Chinesesimp>高级覆写。跑道中心线的另一端，格式 [x,y,z]。与“跑道起始位置”配对，见该项提示。</Chinesesimp>
+    <Chinese>進階覆寫。跑道中心線的另一端，格式 [x,y,z]。與跑道起點位置搭配，請見該提示。</Chinese>
+    <French>Remplacement avancé. L'autre extrémité de l'axe de la piste, au format [x,y,z]. Va de pair avec Début de la piste, voir son infobulle.</French>
+    <Portuguese>Substituição avançada. A outra ponta da linha central da pista, formato [x,y,z]. Forma par com Posição inicial da pista, veja a dica dela.</Portuguese>
+    <Russian>Расширенное переопределение. Другой конец осевой линии полосы в формате [x,y,z]. В паре с «Начало взлётной полосы», см. его подсказку.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_RUNWAYWIDTH">
     <English>Runway width:</English>
     <Chinesesimp>跑道宽度:</Chinesesimp>
     <Spanish>Anchura de la pista:</Spanish>
+    <Chinese>跑道寬度：</Chinese>
+    <French>Largeur de la piste:</French>
+    <Portuguese>Largura da pista:</Portuguese>
+    <Russian>Ширина полосы:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_RUNWAYWIDTH_COMMENT">
     <English>Advanced override. Width in metres of the no-placement zone around the centreline above. Leave blank if start and end position are blank. If those are set and this is not, a 24 m zone is used - the same as a vanilla runway.</English>
     <Spanish>Anulación avanzada. Anchura en metros de la zona sin colocación alrededor del eje anterior. Déjalo en blanco si las posiciones inicial y final están en blanco. Si esas sí están definidas y esta no, se usa una zona de 24 m, la misma que una pista original del juego.</Spanish>
+    <Chinesesimp>高级覆写。上述中心线周围禁止放置区域的宽度（米）。起点和终点位置留空时此项也留空。如果它们已设置而此项未设置，则使用 24 米区域，与原版跑道相同。</Chinesesimp>
+    <Chinese>進階覆寫。上述中心線周圍禁止放置區域的寬度（公尺）。起點和終點位置留空時請留空。若已設定位置但此項未設，使用 24 公尺的區域，與原版跑道相同。</Chinese>
+    <French>Remplacement avancé. Largeur, en mètres, de la zone sans placement autour de l'axe ci-dessus. Laissez vide si les positions de début et de fin sont vides. Si elles sont définies mais pas ceci, une zone de 24 m est utilisée, comme pour une piste vanilla.</French>
+    <Portuguese>Substituição avançada. Largura em metros da zona sem posicionamento em volta da linha central acima. Deixe em branco se as posições inicial e final estiverem em branco. Se elas estiverem definidas e isto não, usa-se uma zona de 24 m, a mesma de uma pista vanilla.</Portuguese>
+    <Russian>Расширенное переопределение. Ширина в метрах зоны без расстановки вокруг указанной выше осевой линии. Оставьте пустым, если начальная и конечная позиции пусты. Если они заданы, а это нет, используется зона 24 м, как у стандартной полосы.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_FACTION">
     <English>Faction:</English>
-    <Chinesesimp>阵营</Chinesesimp>
+    <Chinesesimp>派系</Chinesesimp>
     <Spanish>Facción:</Spanish>
+    <Chinese>派系：</Chinese>
+    <French>Faction:</French>
+    <Portuguese>Facção:</Portuguese>
+    <Russian>Фракция:</Russian>
 </Key>
 <Key ID="STR_ALIVE_ATO_FACTION_COMMENT">
     <English>Seeds this module's aircraft list and permanently fixes its side, e.g. OPF_F. Factions from synced AI Commanders are added automatically, but only from Commanders whose side is friendly to this one; the rest are dropped without warning. An unrecognised classname does not error, it falls back to EAST. A synced Faction Compiler overrides this.</English>
     <Spanish>Inicializa la lista de aeronaves de este módulo y fija de forma permanente su bando, p. ej. OPF_F. Las facciones de los Comandantes IA sincronizados se añaden automáticamente, pero solo las de Comandantes cuyo bando sea aliado de este; el resto se descartan sin aviso. Un classname no reconocido no da error, sino que recurre a EAST. Un Compilador de facciones sincronizado tiene prioridad sobre esto.</Spanish>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_TYPES">
     <English>Available ATOs:</English>
     <Chinesesimp>可用的ATO</Chinesesimp>
     <Spanish>ATO disponibles:</Spanish>
+    <Chinese>可用的 ATO：</Chinese>
+    <French>ATO disponibles:</French>
+    <Portuguese>ATOs disponíveis:</Portuguese>
+    <Russian>Доступные ATO:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_TYPES_COMMENT">
     <English>Tick the air missions this commander may fly. Ctrl-click to select more than one. With Suppression of Enemy Air Defences ticked, detected anti-air sites are attacked by one of this commander's aircraft carrying anti-radar missiles when one is ready; if none is, turn on Generate SEAD Tasks to offer the job to players instead. If Minimum Aircraft For Offensive Missions is set and the commander starts with fewer aircraft than that, only Combat Air Patrol and Defensive Counter-Air are flown.</English>
     <Spanish>Marca las misiones aéreas que puede volar este comandante. Ctrl+clic para seleccionar más de una. Con la supresión de defensas antiaéreas enemigas marcada, los emplazamientos antiaéreos detectados los ataca una aeronave de este comandante con misiles antirradar cuando hay una lista; si no la hay, activa «Generar tareas SEAD» para ofrecer el trabajo a los jugadores. Si se ha definido «Aeronaves mínimas para misiones ofensivas» y el comandante empieza con menos aeronaves que ese número, solo se vuelan patrullas aéreas de combate y contraofensiva aérea defensiva.</Spanish>
+    <Chinesesimp>勾选此指挥官可执行的空中任务。Ctrl+单击可多选。勾选“压制敌方防空”时，发现的防空阵地会由此指挥官一架挂载反辐射导弹且就绪的航空器攻击；若没有就绪的，可开启“生成 SEAD 任务”改为把任务交给玩家。如果设置了“进攻任务所需最少航空器”而指挥官开局时航空器少于该数量，则只执行空中战斗巡逻和防御性制空。</Chinesesimp>
+    <Chinese>勾選本指揮官可執行的空中任務。Ctrl+點擊可選多個。勾選防空壓制時，偵測到的防空陣地會在有飛機待命時，由本指揮官攜帶反輻射飛彈的飛機攻擊；若沒有，請開啟「產生 SEAD 任務」改把工作交給玩家。若設定了「發動攻勢任務的最少飛機數」且指揮官開始時飛機較少，就只執行戰鬥空中巡邏和防禦性防空作戰。</Chinese>
+    <French>Cochez les missions aériennes que ce commandant peut effectuer. Ctrl-clic pour en sélectionner plusieurs. Avec la suppression de la défense antiaérienne (SEAD) cochée, les sites antiaériens détectés sont attaqués par un aéronef de ce commandant porteur de missiles antiradar quand il y en a un de prêt; sinon, activez Générer des tâches SEAD pour proposer le travail aux joueurs. Si Aéronefs min. pour l'offensive est défini et que le commandant démarre avec moins d'aéronefs, seules la patrouille aérienne de combat et le contre-aérien défensif sont effectués.</French>
+    <Portuguese>Marque as missões aéreas que este comandante pode voar. Ctrl+clique para selecionar mais de uma. Com a supressão de defesa aérea inimiga marcada, locais antiaéreos detectados são atacados por uma aeronave deste comandante com mísseis antirradar quando há uma pronta; se não houver, ative Gerar tarefas SEAD para oferecer o serviço aos jogadores. Se Mínimo de aeronaves p/ missões ofensivas estiver definido e o comandante começar com menos que isso, só se voa Patrulha aérea de combate e Contra-aéreo defensivo.</Portuguese>
+    <Russian>Отметьте воздушные задачи, которые может выполнять этот командир. Ctrl+щелчок выбирает несколько. Если отмечено подавление средств ПВО, обнаруженные зенитные позиции атакует одна из машин этого командира с противорадиолокационными ракетами, когда такая готова; если нет, включите «Создавать задачи SEAD», чтобы предложить эту работу игрокам. Если задан «Минимум самолётов для ударных миссий», а командир начинает с меньшим числом, выполняются только боевое воздушное патрулирование и оборонительное противовоздушное прикрытие.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_AIRSPACE">
     <English>Airspace Markers:</English>
     <Chinesesimp>空域标记</Chinesesimp>
     <Spanish>Marcadores de espacio aéreo:</Spanish>
+    <Chinese>空域標記：</Chinese>
+    <French>Marqueurs d'espace aérien:</French>
+    <Portuguese>Marcadores de espaço aéreo:</Portuguese>
+    <Russian>Маркеры воздушного пространства:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_EXTRA_HELIPADS">
     <English>Extra Helipads:</English>
     <Spanish>Helipuertos adicionales:</Spanish>
+    <Chinesesimp>额外直升机停机坪:</Chinesesimp>
+    <Chinese>額外直升機停機坪：</Chinese>
+    <French>Héliports supplémentaires:</French>
+    <Portuguese>Helipontos extras:</Portuguese>
+    <Russian>Доп. вертолётные площадки:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_EXTRA_HELIPADS_COMMENT">
     <English>Helipads the air commander doesn't find by itself, comma-separated: class names of a map's or a mod's own pads, and marker names for pads that are only painted on the ground. Each one gets an invisible helipad, so helicopters park on it. Blank (the default) adds none.</English>
     <Spanish>Helipuertos que el comandante aéreo no encuentra por sí mismo, separados por comas: nombres de clase de los helipuertos propios de un mapa o de un mod, y nombres de marcadores para helipuertos que solo están pintados en el suelo. Cada uno recibe un helipuerto invisible, así que los helicópteros aparcan en él. En blanco (por defecto) no añade ninguno.</Spanish>
+    <Chinesesimp>空中指挥官自己找不到的停机坪，用逗号分隔：地图或模组自带停机坪的类名，以及只画在地面上的停机坪的标记名称。每个都会放置一个隐形停机坪，让直升机停在上面。留空（默认）则不添加。</Chinesesimp>
+    <Chinese>空中指揮官自己找不到的直升機坪，以逗號分隔：地圖或模組自己停機坪的類別名稱，以及僅畫在地面上的停機坪的標記名稱。每個都會放一個隱形直升機坪，讓直升機停在上面。留空（預設）不新增任何。</Chinese>
+    <French>Héliports que le commandant aérien ne trouve pas seul, séparés par des virgules: noms de classes des héliports d'une carte ou d'un mod, et noms de marqueurs pour les aires seulement peintes au sol. Chacun reçoit un héliport invisible pour que les hélicoptères s'y garent. Vide (par défaut) n'en ajoute aucun.</French>
+    <Portuguese>Helipontos que o comandante aéreo não encontra sozinho, separados por vírgulas: nomes de classe de helipontos próprios de um mapa ou mod, e nomes de marcadores para helipontos apenas pintados no chão. Cada um recebe um heliponto invisível, para que helicópteros estacionem nele. Em branco (o padrão) não adiciona nenhum.</Portuguese>
+    <Russian>Вертолётные площадки, которые воздушный командир не находит сам, через запятую: названия классов площадок карты или мода и имена маркеров для площадок, только нарисованных на земле. На каждой ставится невидимая площадка, чтобы вертолёты на неё садились. Пусто (по умолчанию) ничего не добавляет.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_AIRSPACE_BLACKLIST">
     <English>Airspace Blacklist:</English>
     <Spanish>Lista negra del espacio aéreo:</Spanish>
+    <Chinesesimp>空域黑名单:</Chinesesimp>
+    <Chinese>空域黑名單：</Chinese>
+    <French>Liste noire d'espace aérien:</French>
+    <Portuguese>Espaço aéreo vetado:</Portuguese>
+    <Russian>Чёрный список воздушного пространства:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_AIRSPACE_BLACKLIST_COMMENT">
     <English>Area marker names taken out of this module's airspace, comma-separated, e.g. marker1,marker2. Nothing inside them is used: no airfield to fly from, no aircraft adopted, no enemy aircraft or air defence there is this commander's concern, and nothing there is attacked: a close air support, strike, airfield attack, air defence suppression or reconnaissance request with its target inside is refused. Draw one over the other side's main base to keep this commander's aircraft off it. With the Airspace Markers left blank, this gives the whole map except these areas. A name that matches no area marker is skipped with a warning in the RPT.</English>
     <Spanish>Nombres de marcadores de área que se excluyen del espacio aéreo de este módulo, separados por comas, p. ej. marker1,marker2. No se usa nada de lo que hay dentro: ningún aeródromo desde el que despegar, ninguna aeronave adoptada, y ninguna aeronave enemiga ni defensa antiaérea de esa zona concierne a este comandante; tampoco se ataca nada allí: se rechaza cualquier petición de apoyo aéreo cercano, ataque, ataque a aeródromo, supresión de defensas antiaéreas o reconocimiento cuyo objetivo esté dentro. Dibuja uno sobre la base principal del otro bando para mantener alejadas de ella las aeronaves de este comandante. Con los marcadores de espacio aéreo en blanco, esto abarca todo el mapa salvo estas zonas. Un nombre que no corresponde a ningún marcador de área se omite con un aviso en el RPT.</Spanish>
+    <Chinesesimp>从本模块空域中扣除的区域标记名称，用逗号分隔，例如 marker1,marker2。区域内的任何东西都不使用：没有可起飞的机场，不接管航空器，其中的敌方航空器和防空与此指挥官无关，也不会攻击其中任何目标：目标在区域内的近距离空中支援、打击、机场攻击、防空压制或侦察请求都会被拒绝。在对方主基地上画一个，可让此指挥官的航空器远离它。“空域标记”留空时，这表示除这些区域外的整张地图。匹配不到任何区域标记的名称会被跳过，并在 RPT 中给出警告。</Chinesesimp>
+    <Chinese>從本模組空域中剔除的區域標記名稱，以逗號分隔，例如 marker1,marker2。其內部一切都不使用：沒有可起飛的機場、不接收飛機、那裡的敵機或防空不歸本指揮官管，也不攻擊任何東西：目標在內的近距空中支援、打擊、機場攻擊、防空壓制或偵察請求會被拒絕。可畫在對方主基地上，讓本指揮官的飛機遠離它。若空域標記留空，代表整張地圖扣除這些區域。找不到對應區域標記的名稱會略過並在 RPT 中警告。</Chinese>
+    <French>Noms de marqueurs de zone retirés de l'espace aérien de ce module, séparés par des virgules, par ex. marker1,marker2. Rien à l'intérieur n'est utilisé: aucun aérodrome d'où voler, aucun aéronef adopté, aucun aéronef ni défense antiaérienne ennemie ne concerne ce commandant, et rien n'y est attaqué: une demande d'appui aérien rapproché, de frappe, d'attaque d'aérodrome, de suppression de défense antiaérienne ou de reconnaissance dont la cible s'y trouve est refusée. Dessinez-en un sur la base principale du camp adverse pour en tenir éloignés les aéronefs de ce commandant. Avec Marqueurs d'espace aérien vide, cela donne toute la carte sauf ces zones. Un nom sans marqueur de zone correspondant est ignoré avec un avertissement dans le RPT.</French>
+    <Portuguese>Nomes de marcadores de área retirados do espaço aéreo deste módulo, separados por vírgulas, por exemplo marker1,marker2. Nada dentro deles é usado: nenhum aeródromo de onde voar, nenhuma aeronave adotada, nenhuma aeronave ou defesa aérea inimiga ali é da conta deste comandante, e nada ali é atacado: um pedido de apoio aéreo aproximado, ataque, ataque a aeródromo, supressão de defesa aérea ou reconhecimento com o alvo dentro é recusado. Desenhe um sobre a base principal do outro lado para manter as aeronaves deste comandante longe dela. Com os Marcadores de espaço aéreo em branco, isto dá o mapa inteiro menos essas áreas. Um nome que não corresponde a nenhum marcador de área é ignorado, com um aviso no RPT.</Portuguese>
+    <Russian>Имена маркеров областей, исключённых из воздушного пространства этого модуля, через запятую, например marker1,marker2. Ничего внутри них не используется: ни аэродром, ни принятая авиация, ни вражеская авиация или ПВО там этого командира не касаются, и ничего там не атакуется: запрос на непосредственную авиаподдержку, удар, атаку аэродрома, подавление ПВО или разведку с целью внутри отклоняется. Нарисуйте такую область над главной базой другой стороны, чтобы авиация командира туда не летала. Если «Маркеры воздушного пространства» пусты, это вся карта, кроме этих областей. Имя, не соответствующее ни одному маркеру области, пропускается с предупреждением в RPT.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_AIRSPACE_COMMENT">
     <English>Marker names bounding this module's airspace, comma-separated, no spaces or quotes, e.g. marker1,marker2. Aircraft are never synced to this module: any armed aircraft of a managed faction already sitting inside one of these markers is adopted, and so is any drone, armed or not, unless Use Drones is No. Leave blank for the whole map. A name that matches no marker is skipped with a warning in the RPT, and if none match, the whole map is used, so check the spelling.</English>
     <Spanish>Nombres de los marcadores que delimitan el espacio aéreo de este módulo, separados por comas, sin espacios ni comillas, p. ej. marker1,marker2. Las aeronaves nunca se sincronizan con este módulo: se adopta cualquier aeronave armada de una facción gestionada que ya se encuentre dentro de uno de estos marcadores, y también cualquier dron, armado o no, salvo que «Usar drones» esté en No. Déjalo en blanco para todo el mapa. Un nombre que no corresponde a ningún marcador se omite con un aviso en el RPT, y si no coincide ninguno se usa todo el mapa, así que revisa la ortografía.</Spanish>
+    <Chinesesimp>界定本模块空域的标记名称，用逗号分隔，不加空格或引号，例如 marker1,marker2。航空器从不同步到本模块：已位于这些标记内、属于所管理派系的任何武装航空器都会被接管，任何无人机（无论有无武装）也一样，除非“使用无人机”设为“否”。留空表示整张地图。匹配不到任何标记的名称会被跳过并在 RPT 中给出警告，若全部不匹配则使用整张地图，因此请检查拼写。</Chinesesimp>
+    <Chinese>界定本模組空域的標記名稱，以逗號分隔，不含空格或引號，例如 marker1,marker2。飛機永遠不需同步到本模組：任何已在這些標記內、屬於受管派系的武裝飛機都會被接收，無人機不論是否武裝也一樣，除非「使用無人機」為否。留空代表整張地圖。找不到對應標記的名稱會略過並在 RPT 中警告，若全部都找不到則使用整張地圖，因此請檢查拼寫。</Chinese>
+    <French>Noms des marqueurs délimitant l'espace aérien de ce module, séparés par des virgules, sans espaces ni guillemets, par ex. marker1,marker2. Les aéronefs ne sont jamais synchronisés avec ce module: tout aéronef armé d'une faction gérée déjà situé dans l'un de ces marqueurs est adopté, tout comme tout drone, armé ou non, sauf si Utiliser des drones est sur Non. Laissez vide pour toute la carte. Un nom sans marqueur correspondant est ignoré avec un avertissement dans le RPT, et si aucun ne correspond, toute la carte est utilisée: vérifiez l'orthographe.</French>
+    <Portuguese>Nomes de marcadores que delimitam o espaço aéreo deste módulo, separados por vírgulas, sem espaços nem aspas, por exemplo marker1,marker2. Aeronaves nunca são sincronizadas com este módulo: qualquer aeronave armada de uma facção gerenciada que já esteja dentro de um desses marcadores é adotada, e também qualquer drone, armado ou não, a menos que Usar drones esteja em Não. Deixe em branco para o mapa inteiro. Um nome que não corresponde a nenhum marcador é ignorado, com um aviso no RPT, e se nenhum corresponder, o mapa inteiro é usado, então confira a grafia.</Portuguese>
+    <Russian>Имена маркеров, ограничивающих воздушное пространство этого модуля, через запятую, без пробелов и кавычек, например marker1,marker2. Авиация никогда не синхронизируется с этим модулем: берётся любая вооружённая машина управляемой фракции, уже находящаяся внутри одного из этих маркеров, а также любой дрон, вооружённый или нет, если только «Использовать дроны» не стоит на «Нет». Оставьте пустым для всей карты. Имя без соответствующего маркера пропускается с предупреждением в RPT, а если не совпало ни одно, используется вся карта, так что проверьте написание.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_USAGE">
     <English>Place a MACC module to provide Combat Air Patrol and Defensive Counter-Air over your airspace. Sync it to an AI Commander module to enable Recce, Strike, Close Air Support and OCA requests.</English>
     <Spanish>Coloca un módulo MACC para proporcionar patrulla aérea de combate y contraofensiva aérea defensiva sobre tu espacio aéreo. Sincronízalo con un módulo de Comandante IA para habilitar peticiones de reconocimiento, ataque, apoyo aéreo cercano y OCA.</Spanish>
+    <Chinesesimp>放置一个 MACC 模块，为你的空域提供空中战斗巡逻和防御性制空。将其同步到 AI 指挥官模块，即可启用侦察、打击、近距离空中支援和 OCA 请求。</Chinesesimp>
+    <Chinese>放置 MACC 模組以在你的空域提供戰鬥空中巡邏和防禦性防空作戰。將其同步到 AI 指揮官模組即可啟用偵察、打擊、近距空中支援和 OCA 請求。</Chinese>
+    <French>Placez un module MACC pour assurer la patrouille aérienne de combat et le contre-aérien défensif au-dessus de votre espace aérien. Synchronisez-le avec un module Commandant IA pour activer les demandes de reconnaissance, de frappe, d'appui aérien rapproché et d'OCA.</French>
+    <Portuguese>Coloque um módulo MACC para ter Patrulha aérea de combate e Contra-aéreo defensivo sobre o seu espaço aéreo. Sincronize-o com um módulo de Comandante IA para permitir pedidos de reconhecimento, ataque, apoio aéreo aproximado e OCA.</Portuguese>
+    <Russian>Поставьте модуль MACC, чтобы обеспечить боевое воздушное патрулирование и оборонительное прикрытие вашего воздушного пространства. Синхронизируйте его с модулем ИИ-командира, чтобы включить запросы разведки, ударов, непосредственной авиаподдержки и OCA.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_CREATE_HQ">
     <English>Build HQ If Needed:</English>
     <Spanish>Construir HQ si hace falta:</Spanish>
+    <Chinesesimp>需要时建造指挥部:</Chinesesimp>
+    <Chinese>必要時建造指揮部：</Chinese>
+    <French>Créer un QG si nécessaire:</French>
+    <Portuguese>Construir QG se necessário:</Portuguese>
+    <Russian>Строить штаб при необходимости:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_CREATE_HQ_COMMENT">
     <English>MACC always takes a military or headquarters building within 750 m of the module as its command post. This only decides what happens when there is none: Yes spawns a garrisoned field HQ composition, No falls back to a building at the nearest airbase with no garrison. A carrier-based MACC always uses the fallback. Either way air tasking stops while the enemy holds the ground around the HQ, and stops for good if it is destroyed.</English>
     <Spanish>MACC siempre toma como puesto de mando un edificio militar o de cuartel general situado a menos de 750 m del módulo. Esto solo decide qué pasa cuando no hay ninguno: «Sí» genera una composición de HQ de campaña con guarnición; «No» recurre a un edificio de la base aérea más cercana sin guarnición. Un MACC embarcado siempre usa la alternativa. En cualquier caso, la asignación aérea se detiene mientras el enemigo domine el terreno alrededor del HQ, y se detiene definitivamente si este es destruido.</Spanish>
+    <Chinesesimp>MACC 总是把模块 750 米内的军事建筑或指挥部建筑作为其指挥所。此项只决定没有时怎么办：“是”生成一个带驻军的野战指挥部 组合设施，“否”退而使用最近空军基地的一栋建筑且无驻军。基于航空母舰的 MACC 总是使用备用方式。无论哪种方式，当敌人控制指挥部周围地面时空中任务都会停止，指挥部被摧毁后永久停止。</Chinesesimp>
+    <Chinese>MACC 一律佔用模組 750 公尺內的軍事或指揮部建築作為指揮所。此項僅決定沒有這種建築時的作法：是生成一個有駐軍的野戰指揮部組合物，否則退而使用最近空軍基地中沒有駐軍的建築。以航艦為基地的 MACC 一律使用後備方式。無論如何，敵人佔據指揮部周圍地面時空中任務派遣會停止，指揮部被摧毀則永久停止。</Chinese>
+    <French>Le MACC prend toujours comme poste de commandement un bâtiment militaire ou de QG à moins de 750 m du module. Ce réglage ne décide que de ce qui se passe quand il n'y en a pas: Oui fait apparaître une composition de QG de campagne avec garnison, Non se rabat sur un bâtiment de la base aérienne la plus proche, sans garnison. Un MACC sur porte-avions utilise toujours la solution de repli. Dans les deux cas, les missions aériennes s'arrêtent tant que l'ennemi tient le terrain autour du QG, et définitivement s'il est détruit.</French>
+    <Portuguese>O MACC sempre usa como posto de comando um edifício militar ou de comando a até 750 m do módulo. Isto só decide o que acontece quando não há nenhum: Sim gera uma composição de QG de campo guarnecida, Não recorre a um edifício na base aérea mais próxima, sem guarnição. Um MACC em porta-aviões sempre usa a alternativa. De qualquer forma, as tarefas aéreas param enquanto o inimigo domina o terreno em volta do QG, e param de vez se ele for destruído.</Portuguese>
+    <Russian>MACC всегда берёт командным пунктом военное или штабное здание в пределах 750 м от модуля. Здесь решается только, что происходит, если такого нет: «Да» создаёт композицию полевого штаба с гарнизоном, «Нет» использует здание на ближайшей авиабазе без гарнизона. MACC на авианосце всегда использует запасной вариант. В любом случае воздушные задания прекращаются, пока противник удерживает местность вокруг штаба, и навсегда, если он уничтожен.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_PLACE_AIR">
     <English>Place Air Assets:</English>
     <Chinesesimp>放置飞行载具</Chinesesimp>
     <Spanish>Colocar medios aéreos:</Spanish>
+    <Chinese>放置空中資產：</Chinese>
+    <French>Placer des moyens aériens:</French>
+    <Portuguese>Posicionar meios aéreos:</Portuguese>
+    <Russian>Размещать авиацию:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_PLACE_AIR_COMMENT">
     <English>If fewer than two armed aircraft are found inside this module's airspace at the start, the commander stocks its base with the faction's armed aircraft: a helicopter on every free helipad (one at the centre if there is none), and planes at the air buildings ALiVE's index lists for the airfield, usually its hangars: one at the first and a 70% chance of one at each of the others, up to 8, or a single plane near the HQ when the index lists none. Planes alternate between fighters and the faction's other planes (attack jets where it has them), a fighter first, because only a fighter flies patrols and interceptions. Startup only; replacing later losses is what Resupply does. Has no effect on a commander flying from an Ingress Marker, which always creates its own aircraft at that marker because it can use no others. Beware: with this off and no armed aircraft at all in the airspace, a commander flying from an airfield never starts and nothing is tasked for the whole mission.</English>
     <Spanish>Si al inicio hay menos de dos aeronaves armadas dentro del espacio aéreo de este módulo, el comandante dota a su base de aeronaves armadas de la facción: un helicóptero en cada helipuerto libre (uno en el centro si no hay ninguno), y aviones en los edificios aéreos que el índice de ALiVE registra para el aeródromo, normalmente sus hangares: uno en el primero y un 70% de probabilidad de otro en cada uno de los demás, hasta 8, o un solo avión cerca del cuartel general si el índice no registra ninguno. Los aviones se alternan entre cazas y los demás aviones de la facción (aviones de ataque si los tiene), empezando por un caza, porque solo un caza vuela patrullas e interceptaciones. Solo al arrancar; reponer pérdidas posteriores es cosa del Reabastecimiento. No tiene efecto en un comandante que vuela desde un Ingress Marker, que siempre crea sus propias aeronaves en ese marcador porque no puede usar otras. Atención: con esto desactivado y sin ninguna aeronave armada en el espacio aéreo, un comandante que vuela desde un aeródromo no arranca nunca y no se asigna nada en toda la misión.</Spanish>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_GENERATE_TASKS">
     <English>Generate Player Tasks:</English>
     <Chinesesimp>生成玩家任务</Chinesesimp>
     <Spanish>Generar tareas de jugador:</Spanish>
+    <Chinese>產生玩家任務：</Chinese>
+    <French>Générer des tâches joueurs:</French>
+    <Portuguese>Gerar tarefas de jogador:</Portuguese>
+    <Russian>Создавать задачи игрокам:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_GENERATE_TASKS_COMMENT">
     <English>Hands some air work to players as tasks, using the C2ISTAR module: a rescue for a downed crew when enemy forces are within about 3 km of the crash, an interception when two or more hostile aircraft enter the airspace (needs Defensive Counter-Air ticked), and a laser mark on a building the commander's jets are on their way to strike (needs Automatic Player Tasks on in C2ISTAR). It must also be on for Generate SEAD Tasks to work. AI tasking is unaffected either way; with No these are simply dropped, not held for later.</English>
     <Spanish>Entrega parte del trabajo aéreo a los jugadores como tareas, usando el módulo C2ISTAR: un rescate de la tripulación de una aeronave derribada cuando hay fuerzas enemigas a menos de unos 3 km del lugar del derribo, una interceptación cuando entran en el espacio aéreo dos o más aeronaves hostiles (requiere marcar la contraofensiva aérea defensiva), y marcar con láser un edificio que los aviones del comandante van a atacar (requiere las tareas automáticas para jugadores activadas en C2ISTAR). También debe estar activado para que funcione «Generar tareas SEAD». La asignación a la IA no se ve afectada en ningún caso; con «No» estas tareas simplemente se descartan, no se guardan para después.</Spanish>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_GENERATE_SEADTASKS">
     <English>Generate SEAD Tasks:</English>
     <Spanish>Generar tareas SEAD:</Spanish>
+    <Chinesesimp>生成 SEAD 任务:</Chinesesimp>
+    <Chinese>產生 SEAD 任務：</Chinese>
+    <French>Générer des tâches SEAD:</French>
+    <Portuguese>Gerar tarefas SEAD:</Portuguese>
+    <Russian>Создавать задачи SEAD:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_GENERATE_SEADTASKS_COMMENT">
     <English>When anti-air sites are detected and this commander has no aircraft with anti-radar missiles ready to attack them itself, offers them to players as a task instead. Needs Generate Player Tasks set to Yes, Suppression of Enemy Air Defences ticked in Available ATOs, and the C2ISTAR module. Aircraft that can attack the sites do so whatever this is set to.</English>
     <Spanish>Cuando se detectan emplazamientos antiaéreos y este comandante no tiene ninguna aeronave con misiles antirradar lista para atacarlos, los ofrece a los jugadores como tarea. Requiere «Generar tareas de jugador» en «Sí», la supresión de defensas antiaéreas enemigas marcada en «ATO disponibles» y el módulo C2ISTAR. Las aeronaves capaces de atacar los emplazamientos lo hacen sea cual sea este ajuste.</Spanish>
+    <Chinesesimp>当发现防空阵地而此指挥官没有挂载反辐射导弹、可立即自行攻击的航空器时，改为将其作为任务提供给玩家。需要“生成玩家任务”设为“是”、在“可用的ATO”中勾选“压制敌方防空”，并有 C2ISTAR 模块。能够攻击这些阵地的航空器无论此项如何设置都会照常攻击。</Chinesesimp>
+    <Chinese>偵測到防空陣地、而本指揮官沒有攜帶反輻射飛彈的飛機可自行攻擊時，改以任務形式交給玩家。需要「產生玩家任務」設為是、「可用的 ATO」中勾選防空壓制，以及 C2ISTAR 模組。無論此項如何設定，能攻擊陣地的飛機仍會照做。</Chinese>
+    <French>Quand des sites antiaériens sont détectés et que ce commandant n'a aucun aéronef porteur de missiles antiradar prêt à les attaquer lui-même, les propose aux joueurs sous forme de tâche. Nécessite Générer des tâches joueurs sur Oui, la suppression de la défense antiaérienne cochée dans ATO disponibles, et le module C2ISTAR. Les aéronefs capables d'attaquer les sites le font quel que soit ce réglage.</French>
+    <Portuguese>Quando locais antiaéreos são detectados e este comandante não tem aeronave com mísseis antirradar pronta para atacá-los, oferece-os aos jogadores como tarefa. Exige Gerar tarefas de jogador em Sim, a supressão de defesa aérea inimiga marcada em ATOs disponíveis e o módulo C2ISTAR. Aeronaves que podem atacar os locais o fazem seja qual for esta configuração.</Portuguese>
+    <Russian>Когда обнаружены зенитные позиции, а у этого командира нет машин с противорадиолокационными ракетами, готовых атаковать их самим, предлагает это игрокам как задачу. Требуется «Создавать задачи игрокам» со значением «Да», отмеченное в «Доступные ATO» подавление средств ПВО и модуль C2ISTAR. Машины, способные атаковать позиции, делают это независимо от этой настройки.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_HOLD_SITES">
     <English>Leave Players' Sites to Players:</English>
+    <Chinesesimp>玩家的阵地留给玩家:</Chinesesimp>
+    <Chinese>玩家的據點留給玩家：</Chinese>
+    <Spanish>Dejar las bases de jugadores a estos:</Spanish>
+    <French>Laisser aux joueurs leurs sites:</French>
+    <Portuguese>Deixar locais dos jogadores a eles:</Portuguese>
+    <Russian>Оставлять объекты игроков игрокам:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_HOLD_SITES_COMMENT">
     <English>Yes (the default): once an air defence site has been given to players as a Destroy AA task, this commander's own SEAD jets leave it, and anything within 500 m of it, alone while the task stands. No: the jets go after it anyway. Either way, if someone else destroys it first, the players are told who did and get no reward for it.</English>
+    <Chinesesimp>是（默认）：一旦某防空阵地以“摧毁防空”任务交给玩家，在任务有效期间，此指挥官自己的 SEAD 喷气机会放过它以及其周围 500 米内的任何东西。否：喷气机照样攻击。无论哪种情况，如果别人先摧毁了它，玩家会被告知是谁做的，并且不获得奖励。</Chinesesimp>
+    <Chinese>是（預設）：一旦防空陣地以「摧毀防空」任務交給玩家，本指揮官自己的 SEAD 噴射機在任務有效期間就不再碰它及其 500 公尺內的任何東西。否：噴射機仍照樣攻擊。無論哪種，若他人先摧毀了它，玩家會被告知是誰做的，且得不到獎勵。</Chinese>
+    <Spanish>Sí (por defecto): una vez que un emplazamiento de defensa antiaérea se ha asignado a los jugadores como tarea de destruir AA, los reactores SEAD de este comandante lo dejan en paz, junto con todo lo que esté a menos de 500 m, mientras la tarea siga en pie. No: los reactores van a por él de todas formas. En ambos casos, si otro lo destruye primero, se informa a los jugadores de quién fue y no reciben recompensa.</Spanish>
+    <French>Oui (par défaut): une fois qu'un site de défense antiaérienne a été confié aux joueurs comme tâche Destroy AA, les jets SEAD de ce commandant le laissent tranquille, ainsi que tout ce qui est à moins de 500 m, tant que la tâche existe. Non: les jets l'attaquent quand même. Dans les deux cas, si quelqu'un d'autre le détruit en premier, les joueurs sont informés de qui l'a fait et ne reçoivent aucune récompense.</French>
+    <Portuguese>Sim (o padrão): depois que um local de defesa aérea é dado aos jogadores como tarefa de destruir AA, os jatos SEAD deste comandante o deixam, e tudo num raio de 500 m dele, em paz enquanto a tarefa existir. Não: os jatos vão atrás dele mesmo assim. De qualquer forma, se outro o destruir primeiro, os jogadores são avisados de quem foi e não ganham recompensa.</Portuguese>
+    <Russian>Да (по умолчанию): как только позиция ПВО выдана игрокам задачей на уничтожение ПВО, собственные самолёты SEAD этого командира не трогают ни её, ни что-либо в пределах 500 м, пока задача действует. Нет: самолёты всё равно её атакуют. В любом случае, если её первым уничтожит кто-то другой, игрокам сообщают, кто это сделал, и награды они не получают.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_RESUPPLY">
     <English>Resupply:</English>
     <Chinesesimp>重新补给</Chinesesimp>
     <Spanish>Reabastecimiento:</Spanish>
+    <Chinese>補給：</Chinese>
+    <French>Ravitaillement:</French>
+    <Portuguese>Reabastecimento:</Portuguese>
+    <Russian>Снабжение:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_RESUPPLY_COMMENT">
     <English>Replaces lost aircraft. If a Logistics Commander for the same faction is anywhere in the mission it flies the replacement in; otherwise MACC creates one itself at the original parking spot. Either way the new aircraft sits out a few minutes of maintenance before it can be tasked. With No, losses are permanent and the roster only ever shrinks.</English>
     <Spanish>Repone las aeronaves perdidas. Si hay un Comandante de logística de la misma facción en cualquier punto de la misión, este trae el reemplazo por aire; si no, MACC lo crea él mismo en la plaza de estacionamiento original. En ambos casos la nueva aeronave pasa unos minutos en mantenimiento antes de poder ser asignada. Con «No», las pérdidas son permanentes y la lista solo se reduce.</Spanish>
+    <Chinesesimp>补充损失的航空器。如果任务中任何地方有同一派系的后勤指挥官，由它飞来补充；否则 MACC 在原停机位自行创建一架。无论哪种方式，新航空器需先维护几分钟才能接任务。选“否”时损失是永久的，名册只会减少。</Chinesesimp>
+    <Chinese>補充損失的飛機。若任務中任何地方有同派系的後勤指揮官，由它把替換機飛來；否則 MACC 自行在原停機位建立一架。無論如何，新飛機需先經過幾分鐘維護才能派遣。選否則損失是永久的，名冊只會縮減。</Chinese>
+    <French>Remplace les aéronefs perdus. S'il existe un commandant logistique de la même faction quelque part dans la mission, il fait venir le remplaçant par les airs; sinon le MACC en crée un lui-même à la place de stationnement d'origine. Dans les deux cas, le nouvel aéronef reste quelques minutes en maintenance avant de pouvoir recevoir une mission. Sur Non, les pertes sont définitives et le tableau ne fait que diminuer.</French>
+    <Portuguese>Repõe aeronaves perdidas. Se houver um Comandante de Logística da mesma facção em qualquer lugar da missão, ele traz a reposição voando; senão, o próprio MACC cria uma na vaga de estacionamento original. Em ambos os casos, a aeronave nova fica alguns minutos em manutenção antes de poder receber tarefa. Com Não, as perdas são permanentes e a lista só diminui.</Portuguese>
+    <Russian>Заменяет потерянную авиацию. Если в миссии есть командир логистики той же фракции, он доставляет замену по воздуху; иначе MACC сам создаёт её на исходной стоянке. В любом случае новая машина несколько минут проходит техобслуживание, прежде чем получить задание. При значении «Нет» потери постоянны, и парк только сокращается.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_SHOW_SUPPORT_TRUCKS">
     <English>Show Support Trucks:</English>
+    <Chinesesimp>显示支援卡车:</Chinesesimp>
+    <Chinese>顯示支援卡車：</Chinese>
+    <Spanish>Mostrar camiones de apoyo:</Spanish>
+    <French>Montrer les camions de soutien:</French>
+    <Portuguese>Mostrar caminhões de apoio:</Portuguese>
+    <Russian>Показывать грузовики поддержки:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_SHOW_SUPPORT_TRUCKS_COMMENT">
     <English>When an aircraft lands, a supply truck from the Logistics Commander drives out to it and refuels, rearms and repairs it. With No, no truck is sent and the aircraft is serviced where it stands straight away. Without a Logistics Commander in the mission, aircraft are always serviced where they stand.</English>
+    <Chinesesimp>航空器降落后，后勤指挥官派出补给卡车开过去为其加油、补弹和修理。选“否”则不派卡车，航空器就地立即得到整备。任务中没有后勤指挥官时，航空器总是就地整备。</Chinesesimp>
+    <Chinese>飛機降落時，後勤指揮官的補給卡車會開到它旁邊加油、補彈並修理。選否則不派卡車，飛機就地立即完成整備。任務中沒有後勤指揮官時，飛機一律就地整備。</Chinese>
+    <Spanish>Cuando una aeronave aterriza, un camión de suministros del Comandante de Logística va hasta ella para repostarla, rearmarla y repararla. Con No, no se envía ningún camión y la aeronave se atiende al momento donde está. Sin un Comandante de Logística en la misión, las aeronaves siempre se atienden donde están.</Spanish>
+    <French>Quand un aéronef atterrit, un camion de ravitaillement du commandant logistique vient jusqu'à lui pour le ravitailler en carburant, le réarmer et le réparer. Sur Non, aucun camion n'est envoyé et l'aéronef est remis en état sur place immédiatement. Sans commandant logistique dans la mission, les aéronefs sont toujours remis en état sur place.</French>
+    <Portuguese>Quando uma aeronave pousa, um caminhão de suprimentos do Comandante de Logística vai até ela e a reabastece, rearma e repara. Com Não, nenhum caminhão é enviado e a aeronave é atendida onde está, na hora. Sem um Comandante de Logística na missão, as aeronaves são sempre atendidas onde estão.</Portuguese>
+    <Russian>Когда самолёт садится, к нему выезжает грузовик снабжения командира логистики и заправляет, перевооружает и ремонтирует его. При значении «Нет» грузовик не отправляется, и машину обслуживают на месте сразу. Без командира логистики в миссии авиация всегда обслуживается на месте.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_PLAYERS_CAN_USE">
     <English>Players Can Use ATO Aircraft:</English>
+    <Chinesesimp>玩家可使用 ATO 航空器:</Chinesesimp>
+    <Chinese>玩家可使用 ATO 飛機：</Chinese>
+    <Spanish>Jugadores pueden usar aeronaves ATO:</Spanish>
+    <French>Joueurs sur les aéronefs ATO:</French>
+    <Portuguese>Jogadores podem usar aeronaves do ATO:</Portuguese>
+    <Russian>Игроки могут использовать авиацию ATO:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_PLAYERS_CAN_USE_COMMENT">
     <English>With Yes, players can get into this commander's aircraft and fly them, and an aircraft goes back to the commander once they have got out. With No, every aircraft of this commander is locked to players. AI crews are not affected.</English>
+    <Chinesesimp>选“是”时玩家可以进入并驾驶此指挥官的航空器，玩家下机后航空器归还指挥官。选“否”时此指挥官的所有航空器对玩家锁定。AI 机组不受影响。</Chinesesimp>
+    <Chinese>是：玩家可以登上本指揮官的飛機並駕駛，離開後飛機歸還指揮官。否：本指揮官的所有飛機都對玩家上鎖。AI 機組不受影響。</Chinese>
+    <Spanish>Con Sí, los jugadores pueden subir a las aeronaves de este comandante y pilotarlas, y la aeronave vuelve a manos del comandante cuando se bajan. Con No, todas las aeronaves de este comandante están bloqueadas para los jugadores. Las tripulaciones de IA no se ven afectadas.</Spanish>
+    <French>Sur Oui, les joueurs peuvent monter dans les aéronefs de ce commandant et les piloter, et un aéronef revient au commandant une fois qu'ils en sont sortis. Sur Non, tous les aéronefs de ce commandant sont verrouillés pour les joueurs. Les équipages IA ne sont pas concernés.</French>
+    <Portuguese>Com Sim, os jogadores podem entrar nas aeronaves deste comandante e voá-las, e a aeronave volta ao comandante depois que eles saem. Com Não, todas as aeronaves deste comandante ficam trancadas para os jogadores. As tripulações da IA não são afetadas.</Portuguese>
+    <Russian>При значении «Да» игроки могут садиться в машины этого командира и летать на них, а после того как они выйдут, машина возвращается командиру. При значении «Нет» все машины этого командира закрыты для игроков. На экипажи ИИ это не влияет.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_CAS_PLAYER_CLEAR">
     <English>Keep Commander CAS Away From Players:</English>
+    <Chinesesimp>指挥官 CAS 远离玩家:</Chinesesimp>
+    <Chinese>指揮官 CAS 遠離玩家：</Chinese>
+    <Spanish>CAS del comandante lejos de jugadores:</Spanish>
+    <French>CAS du commandant loin des joueurs:</French>
+    <Portuguese>Manter CAS do comandante longe dos jogadores:</Portuguese>
+    <Russian>Держать CAS командира подальше от игроков:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_CAS_PLAYER_CLEAR_COMMENT">
     <English>The AI Commander asks this commander for CAS on enemy armour and aircraft it knows about. With a distance set, such a request is turned down, without a radio call, while a friendly player is that close to its target, so players working quietly or running their own JTAC aren't joined by aircraft they didn't ask for. CAS goes on everywhere else, and a player's own request always goes through. The commander may ask again once the players have moved on. Off: the commander's CAS goes wherever it's asked.</English>
+    <Chinesesimp>AI 指挥官会就其已知的敌方装甲和航空器向此指挥官请求 CAS。设定距离后，当有友方玩家距目标这么近时，此类请求会被拒绝且不发无线电通话，这样正在隐蔽行动或自己担任 JTAC 的玩家不会遇到未曾请求的航空器。其他地方的 CAS 照常进行，玩家自己的请求始终通过。玩家离开后指挥官可再次请求。关闭：指挥官的 CAS 哪里请求就去哪里。</Chinesesimp>
+    <Chinese>AI 指揮官會針對它知道的敵方裝甲和飛機向本指揮官要求 CAS。設定距離後，當友方玩家距目標在此距離內時，此類請求會被拒絕且不發無線電呼叫，讓悄悄行動或自行擔任 JTAC 的玩家不會被沒要求的飛機干擾。其他地方 CAS 照常，玩家自己的請求一律通過。玩家離開後指揮官可再次請求。關閉：指揮官的 CAS 要到哪就到哪。</Chinese>
+    <Spanish>El Comandante IA pide CAS a este comandante contra los blindados y aeronaves enemigos que conoce. Con una distancia fijada, esa petición se rechaza, sin aviso por radio, mientras un jugador aliado esté así de cerca de su objetivo, para que los jugadores que actúan con sigilo o con su propio JTAC no reciban aeronaves que no han pedido. El CAS sigue en todos los demás sitios, y una petición del propio jugador siempre se atiende. El comandante puede volver a pedirlo cuando los jugadores se hayan ido. Desactivado: el CAS del comandante va donde se le pida.</Spanish>
+    <French>Le commandant IA demande à ce commandant un CAS sur les blindés et aéronefs ennemis qu'il connaît. Avec une distance définie, une telle demande est refusée, sans appel radio, tant qu'un joueur allié est aussi près de sa cible: ainsi, les joueurs qui agissent discrètement ou mènent leur propre JTAC ne sont pas rejoints par des aéronefs qu'ils n'ont pas demandés. Le CAS continue partout ailleurs, et la demande d'un joueur passe toujours. Le commandant peut redemander une fois les joueurs partis. Désactivé: le CAS du commandant va partout où il est demandé.</French>
+    <Portuguese>O Comandante IA pede a este comandante CAS contra blindados e aeronaves inimigas que ele conhece. Com uma distância definida, esse pedido é recusado, sem chamada de rádio, enquanto um jogador amigo estiver a essa distância do alvo, para que jogadores agindo em silêncio ou com o próprio JTAC não recebam aeronaves que não pediram. O CAS continua em todo o resto, e o pedido do próprio jogador sempre passa. O comandante pode pedir de novo depois que os jogadores saírem. Desativado: o CAS do comandante vai aonde for pedido.</Portuguese>
+    <Russian>ИИ-командир запрашивает у этого командира CAS по известной ему вражеской бронетехнике и авиации. Если задана дистанция, такой запрос отклоняется без радиосообщения, пока дружественный игрок находится так близко к цели, чтобы к игрокам, работающим тихо или ведущим своего JTAC, не присоединялась авиация, о которой они не просили. Везде в остальных местах CAS продолжается, а запрос самого игрока всегда проходит. Командир может повторить запрос, когда игроки уйдут. Выключено: CAS командира летит, куда бы ни просили.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_CAS_PLAYER_CLEAR_OFF">
     <English>Off</English>
+    <Chinesesimp>关闭</Chinesesimp>
+    <Chinese>關閉</Chinese>
+    <Spanish>Desactivado</Spanish>
+    <French>Désactivé</French>
+    <Portuguese>Desativado</Portuguese>
+    <Russian>Выкл.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_RETURN_AFTER">
     <English>Return To ATO After (s):</English>
+    <Chinesesimp>返回 ATO 时间 (秒):</Chinesesimp>
+    <Chinese>返回 ATO 時間（秒）：</Chinese>
+    <Spanish>Volver a ATO tras (s):</Spanish>
+    <French>Retour à l'ATO après (s):</French>
+    <Portuguese>Voltar ao ATO após (s):</Portuguese>
+    <Russian>Возврат в ATO через (с):</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_RETURN_AFTER_COMMENT">
     <English>How long an aircraft waits after a player gets out of it on the ground before the commander takes it back, in seconds. Leave blank to use the Profile System's setting, 5 minutes unless changed there. 0 takes it back at once. An aircraft a player leaves in the air is taken back at once whatever this says.</English>
+    <Chinesesimp>玩家在地面上离开航空器后，指挥官收回它之前等待的秒数。留空则使用配置文件系统的设置，未更改时为 5 分钟。0 表示立即收回。玩家在空中离开的航空器无论此项如何设置都立即收回。</Chinesesimp>
+    <Chinese>玩家在地面離開飛機後，指揮官收回它前等待的時間（秒）。留空則使用 Profile 系統的設定，除非在那裡改過否則為 5 分鐘。0 立即收回。玩家在空中離開的飛機不論此值如何都立即收回。</Chinese>
+    <Spanish>Cuántos segundos espera el comandante para recuperar una aeronave después de que un jugador se baje de ella en tierra. Déjalo en blanco para usar el ajuste del Sistema de perfiles, 5 minutos salvo que se cambie allí. Con 0 la recupera de inmediato. Una aeronave que un jugador abandona en el aire se recupera al momento, diga lo que diga este ajuste.</Spanish>
+    <French>Durée en secondes, après qu'un joueur est sorti d'un aéronef au sol, avant que le commandant le reprenne. Laissez vide pour utiliser le réglage du système de profils, 5 minutes sauf modification. 0 le reprend immédiatement. Un aéronef abandonné en vol par un joueur est repris immédiatement quel que soit ce réglage.</French>
+    <Portuguese>Quanto tempo uma aeronave espera, depois que um jogador sai dela no solo, antes de o comandante retomá-la, em segundos. Deixe em branco para usar a configuração do Sistema de Perfis, 5 minutos se não foi mudada. 0 a retoma na hora. Uma aeronave que um jogador abandona no ar é retomada na hora, seja qual for este valor.</Portuguese>
+    <Russian>Сколько секунд самолёт ждёт после того, как игрок вышел из него на земле, прежде чем командир заберёт его обратно. Оставьте пустым, чтобы использовать настройку системы профилей, 5 минут, если там не изменено. 0 забирает сразу. Самолёт, оставленный игроком в воздухе, забирается сразу, что бы здесь ни стояло.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_NOT_ESTABLISHED">
     <English>All callsigns, this is %1, %2 forward airbase has not been established. No air assets available for tasking. Out.</English>
     <Chinesesimp>所有呼号,这是%1,%2前方空军基地尚未建立。没有可用于任务的飞行载具。完毕。</Chinesesimp>
     <Spanish>A todos los indicativos, aquí %1, la base aérea avanzada %2 no ha sido establecida. No hay medios aéreos disponibles para asignación. Corto.</Spanish>
+    <Chinese>各單位注意，這裡是 %1，%2 前進空軍基地尚未建立。沒有可派遣的空中資產。通話完畢。</Chinese>
+    <French>À tous les indicatifs, ici %1, la base aérienne avancée %2 n'a pas été établie. Aucun moyen aérien disponible pour les missions. Terminé.</French>
+    <Portuguese>Atenção a todos os indicativos, aqui é %1, a base aérea avançada %2 não foi estabelecida. Nenhum meio aéreo disponível para tarefas. Câmbio final.</Portuguese>
+    <Russian>Всем позывным, это %1, передовой аэродром %2 не развёрнут. Авиации для заданий нет. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_ESTABLISHED">
     <English>All callsigns, this is %1, %2 forward airbase established at grid %3, Air Tasking Orders to follow. Out.</English>
     <Chinesesimp>所有呼号,这是%1,%2前方空军基地,在网格%3建立,空中任务命令如下。完毕。</Chinesesimp>
     <Spanish>A todos los indicativos, aquí %1, base aérea avanzada %2 establecida en la cuadrícula %3, a la espera de órdenes de misión aérea. Corto.</Spanish>
+    <Chinese>各單位注意，這裡是 %1，%2 前進空軍基地已在座標 %3 建立，空中任務命令隨後下達。通話完畢。</Chinese>
+    <French>À tous les indicatifs, ici %1, base aérienne avancée %2 établie à la grille %3, ordres de mission aérienne à suivre. Terminé.</French>
+    <Portuguese>Atenção a todos os indicativos, aqui é %1, base aérea avançada %2 estabelecida na grade %3, Ordens de Tarefas Aéreas a seguir. Câmbio final.</Portuguese>
+    <Russian>Всем позывным, это %1, передовой аэродром %2 развёрнут в квадрате %3, приказы на воздушные задания последуют. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_UNDER_ATTACK">
     <English>All callsigns, this is %1, %2 forward airbase at grid %3 is under attack by enemy forces, request immediate support. Out.</English>
     <Chinesesimp>所有呼号,这里是%1,位于网格%3的%2前方空军基地正受到敌军的攻击,请求立即支援。完毕。</Chinesesimp>
     <Spanish>A todos los indicativos, aquí %1, la base aérea avanzada %2 en la cuadrícula %3 está siendo atacada por fuerzas enemigas, solicitamos apoyo inmediato. Corto.</Spanish>
+    <Chinese>各單位注意，這裡是 %1，%2 位於座標 %3 的前進空軍基地正遭敵軍攻擊，請求立即支援。通話完畢。</Chinese>
+    <French>À tous les indicatifs, ici %1, la base aérienne avancée %2 à la grille %3 est attaquée par des forces ennemies, appui immédiat demandé. Terminé.</French>
+    <Portuguese>Atenção a todos os indicativos, aqui é %1, a base aérea avançada %2 na grade %3 está sob ataque de forças inimigas, solicitamos apoio imediato. Câmbio final.</Portuguese>
+    <Russian>Всем позывным, это %1, передовой аэродром %2 в квадрате %3 атакован противником, срочно требуется поддержка. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_OVERRUN">
     <English>All callsigns, this is %1, %2 forward airbase at grid %3 is compromised. Relocating to alternate. Air combat operations unavailable until further notice. Out.</English>
     <Chinesesimp>所有呼号,这是%1,位于网格%3的%2前方空军基地已被攻破。重新定位到备用位置。空战行动在另行通知前不可用。完毕。</Chinesesimp>
     <Spanish>A todos los indicativos, aquí %1, la base aérea avanzada %2 en la cuadrícula %3 está comprometida. Nos reubicamos a la alternativa. Operaciones aéreas de combate no disponibles hasta nuevo aviso. Corto.</Spanish>
+    <Chinese>各單位注意，這裡是 %1，%2 位於座標 %3 的前進空軍基地已失守。正在轉移至備用地點。空中作戰暫停直至另行通知。通話完畢。</Chinese>
+    <French>À tous les indicatifs, ici %1, la base aérienne avancée %2 à la grille %3 est compromise. Repli vers une base de rechange. Opérations aériennes de combat indisponibles jusqu'à nouvel ordre. Terminé.</French>
+    <Portuguese>Atenção a todos os indicativos, aqui é %1, a base aérea avançada %2 na grade %3 está comprometida. Mudando para a alternativa. Operações aéreas de combate indisponíveis até segunda ordem. Câmbio final.</Portuguese>
+    <Russian>Всем позывным, это %1, передовой аэродром %2 в квадрате %3 скомпрометирован. Перебазируемся на запасной. Боевые воздушные операции недоступны до особого распоряжения. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_REQUEST_ACKNOWLEDGED">
     <English>All callsigns, this is %1, %2 has requested %3 at grid %4. Air Tasking Order to follow. Out.</English>
     <Chinesesimp>所有呼号，这是%1, %2 已在网格 %4 请求 %3。执行空中任务命令。完毕。</Chinesesimp>
     <Spanish>A todos los indicativos, aquí %1, %2 ha solicitado %3 en la cuadrícula %4. A la espera de la orden de misión aérea. Corto.</Spanish>
+    <Chinese>各單位注意，這裡是 %1，%2 已在座標 %4 請求 %3。空中任務命令隨後下達。通話完畢。</Chinese>
+    <French>À tous les indicatifs, ici %1, %2 a demandé %3 à la grille %4. Ordre de mission aérienne à suivre. Terminé.</French>
+    <Portuguese>Atenção a todos os indicativos, aqui é %1, %2 solicitou %3 na grade %4. Ordem de Tarefas Aéreas a seguir. Câmbio final.</Portuguese>
+    <Russian>Всем позывным, это %1, %2 запросил %3 в квадрате %4. Приказ на воздушное задание последует. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_UNAVAILABLE">
     <English>All callsigns, this is %1, aircraft unavailable, air combat operations suspended. Requesting replen. Out.</English>
     <Chinesesimp>所有呼号，这里是 %1 ,飞机无法使用,空战行动暂停。请求重新规划。完毕。</Chinesesimp>
     <Spanish>A todos los indicativos, aquí %1, no hay aeronaves disponibles, operaciones aéreas de combate suspendidas. Solicitando reposición. Corto.</Spanish>
+    <Chinese>各單位注意，這裡是 %1，沒有可用飛機，空中作戰暫停。請求補給。通話完畢。</Chinese>
+    <French>À tous les indicatifs, ici %1, aéronef indisponible, opérations aériennes de combat suspendues. Demande de ravitaillement. Terminé.</French>
+    <Portuguese>Atenção a todos os indicativos, aqui é %1, aeronave indisponível, operações aéreas de combate suspensas. Solicitando ressuprimento. Câmbio final.</Portuguese>
+    <Russian>Всем позывным, это %1, самолётов нет, боевые воздушные операции приостановлены. Запрашиваю пополнение. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_REQUEST_DENIED">
     <English>All callsigns, this is %1, request for %2 at grid %3 denied. Aircraft not available. Out.</English>
     <Chinesesimp>所有呼号,这是%1,对网格%3上的%2的请求被拒绝。飞机不可用。完毕。</Chinesesimp>
     <Spanish>A todos los indicativos, aquí %1, petición de %2 en la cuadrícula %3 denegada. No hay aeronaves disponibles. Corto.</Spanish>
+    <Chinese>各單位注意，這裡是 %1，%2 於座標 %3 的請求遭拒。沒有可用飛機。通話完畢。</Chinese>
+    <French>À tous les indicatifs, ici %1, demande de %2 à la grille %3 refusée. Aéronef non disponible. Terminé.</French>
+    <Portuguese>Atenção a todos os indicativos, aqui é %1, pedido de %2 na grade %3 negado. Aeronave não disponível. Câmbio final.</Portuguese>
+    <Russian>Всем позывным, это %1, в запросе %2 в квадрате %3 отказано. Самолётов нет. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_START">
     <English>All callsigns, this is %1, scrambling %2 on ATO %3 at grid %4. Out.</English>
-    <Chinesesimp>所有呼号,这是 %1 ,正在对网格 %4 处的ATO %3 上的 %2 进行抢夺。完毕。</Chinesesimp>
+    <Chinesesimp>所有呼号注意，这里是 %1，%2 正在紧急起飞，执行 ATO %3，网格 %4。完毕。</Chinesesimp>
     <Spanish>A todos los indicativos, aquí %1, despegue inmediato de %2 en la ATO %3, cuadrícula %4. Corto.</Spanish>
+    <Chinese>各單位注意，這裡是 %1，%2 正緊急升空執行 ATO %3，座標 %4。通話完畢。</Chinese>
+    <French>À tous les indicatifs, ici %1, décollage d'urgence de %2 pour l'ATO %3 à la grille %4. Terminé.</French>
+    <Portuguese>Atenção a todos os indicativos, aqui é %1, decolando %2 na ATO %3 para a grade %4. Câmbio final.</Portuguese>
+    <Russian>Всем позывным, это %1, поднимаю %2 по ATO %3 в квадрате %4. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_AIRCRAFT_LOST">
     <English>All callsigns, this is %1, we've lost radar contact with a %2 on %3. Out.</English>
     <Chinesesimp>所有呼号，这里是%1,我们与 %3 上的 %2 失去雷达联系。完毕。</Chinesesimp>
     <Spanish>A todos los indicativos, aquí %1, hemos perdido el contacto por radar con un %2 en %3. Corto.</Spanish>
+    <Chinese>各單位注意，這裡是 %1，我們失去了對 %3 上一架 %2 的雷達接觸。通話完畢。</Chinese>
+    <French>À tous les indicatifs, ici %1, nous avons perdu le contact radar avec un %2 sur %3. Terminé.</French>
+    <Portuguese>Atenção a todos os indicativos, aqui é %1, perdemos contato de radar com um %2 em %3. Câmbio final.</Portuguese>
+    <Russian>Всем позывным, это %1, потерян радиолокационный контакт с %2 на %3. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_ON_STATION">
     <English>All callsigns, this is %1, %2 on station at grid %3. Commencing %4 now. Out.</English>
     <Chinesesimp>所有呼号,我是%1,%2,位于网格%3上的电台。现在开始%4。完毕。</Chinesesimp>
     <Spanish>A todos los indicativos, aquí %1, %2 en posición en la cuadrícula %3. Iniciando %4 ahora. Corto.</Spanish>
+    <Chinese>各單位注意，這裡是 %1，%2 已抵達座標 %3。現在開始 %4。通話完畢。</Chinese>
+    <French>À tous les indicatifs, ici %1, %2 sur zone à la grille %3. Début de %4 maintenant. Terminé.</French>
+    <Portuguese>Atenção a todos os indicativos, aqui é %1, %2 em posição na grade %3. Iniciando %4 agora. Câmbio final.</Portuguese>
+    <Russian>Всем позывным, это %1, %2 в районе, квадрат %3. Приступаю к %4. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_RETURN">
     <English>on %1. Air tasking complete, I am RTB. Out.</English>
     <Chinesesimp>%1。空中任务完成,这里是RTB。完毕</Chinesesimp>
     <Spanish>en %1. Misión aérea completada, regreso a base. Corto.</Spanish>
+    <Chinese>對 %1 的行動。空中任務完成，我正在返航。通話完畢。</Chinese>
+    <French>sur %1. Mission aérienne terminée, je rentre à la base. Terminé.</French>
+    <Portuguese>em %1. Tarefa aérea concluída, retornando à base. Câmbio final.</Portuguese>
+    <Russian>на %1. Воздушное задание выполнено, возвращаюсь на базу. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_RETURN_FUEL">
     <English>Bingo fuel, I am RTB. Out.</English>
     <Chinesesimp>油量已达最低限度,这里RTB。完毕。</Chinesesimp>
     <Spanish>Combustible mínimo, regreso a base. Corto.</Spanish>
+    <Chinese>燃油見底，返航。通話完畢。</Chinese>
+    <French>Carburant bingo, je rentre. Terminé.</French>
+    <Portuguese>Combustível bingo, retornando à base. Câmbio final.</Portuguese>
+    <Russian>Топливо на исходе, возвращаюсь на базу. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_RETURN_AMMO">
     <English>Winchester, I am RTB. Out.</English>
     <Chinesesimp>温彻斯特,这里是RTB,完毕。</Chinesesimp>
     <Spanish>Sin munición, regreso a base. Corto.</Spanish>
+    <Chinese>彈藥耗盡，返航。通話完畢。</Chinese>
+    <French>Winchester, je rentre. Terminé.</French>
+    <Portuguese>Winchester, retornando à base. Câmbio final.</Portuguese>
+    <Russian>Боезапас пуст, возвращаюсь на базу. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_RETURN_DAMAGE">
     <English>We've been hit, critical damage sustained, I am RTB. Out.</English>
     <Chinesesimp>我们被击中了,受到严重伤害,我是RTB。完毕。</Chinesesimp>
     <Spanish>Nos han alcanzado, daños críticos, regreso a base. Corto.</Spanish>
+    <Chinese>我們中彈了，受損嚴重，我正在返航。通話完畢。</Chinese>
+    <French>Nous sommes touchés, dégâts critiques, je rentre à la base. Terminé.</French>
+    <Portuguese>Fomos atingidos, danos críticos, retornando à base. Câmbio final.</Portuguese>
+    <Russian>В нас попали, получены критические повреждения, возвращаюсь на базу. Конец связи.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_MISSION_COMPLETE">
     <English>All callsigns, this is %1, %2 is back at base, %3 mission complete. Out.</English>
     <Chinesesimp>所有呼号,这是 %1 , %2 已返回基地, %3 任务完成。完毕。</Chinesesimp>
     <Spanish>A todos los indicativos, aquí %1, %2 ha regresado a la base, misión %3 completada. Corto.</Spanish>
+    <Chinese>各單位注意，這裡是 %1，%2 已返回基地，%3 任務完成。通話完畢。</Chinese>
+    <French>À tous les indicatifs, ici %1, %2 est de retour à la base, mission %3 terminée. Terminé.</French>
+    <Portuguese>Atenção a todos os indicativos, aqui é %1, %2 está de volta à base, missão %3 concluída. Câmbio final.</Portuguese>
+    <Russian>Всем позывным, это %1, %2 вернулся на базу, задание %3 выполнено. Конец связи.</Russian>
 </Key>
 <Key ID="STR_ALIVE_ATO_HINT_TITLE">
     <English>Air Operations</English>
@@ -395,22 +889,24 @@
     <Portuguese>Operações aéreas</Portuguese>
     <Russian>Воздушные операции</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_HINT_SHORT">
     <English>The Air Component Commander</English>
-    <Chinesesimp>空军部队指挥官</Chinesesimp>
+    <Chinesesimp>空中部队指挥官</Chinesesimp>
     <Chinese>空軍部隊指揮官</Chinese>
     <Spanish>El comandante del componente aéreo</Spanish>
     <French>Le commandant de la composante aérienne</French>
     <Portuguese>O comandante do componente aéreo</Portuguese>
     <Russian>Командующий воздушным компонентом</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_HINT_DESC">
     <English>With the %3Military Air Component Commander%4 module, a commander flies its side's aircraft and drones from its airbases. It plans its own missions: close air support, strikes, air defence, reconnaissance, transport and rescue. The AI Commanders on its side ask it for support too.%1%2To ask for close air support yourself, open the ALiVE menu, then %3C2ISTAR%4, choose %3Request CAS%4 and click the target on the map. The radio tells your side whether it was accepted or turned down.%1%2If the mission allows it, you can fly the commander's aircraft. It takes an aircraft back once you get out.%1%2It can hand players tasks through C2ISTAR: rescue a downed crew, intercept hostile aircraft, or destroy an air defence site its own jets can't attack.%1%2With its radio on, players on its side hear the airbase: aircraft scrambling, on station, heading home and lost.</English>
     <Chinesesimp>有了 %3Military Air Component Commander%4 模块，一名指挥官会从其空军基地出动本方的飞机和无人机。它会自行规划任务：近距离空中支援、打击、防空、侦察、运输和救援。本方的 AI 指挥官也会向它请求支援。%1%2要自己请求近距离空中支援，打开 ALiVE 菜单，然后选择 %3C2ISTAR%4，选择 %3Request CAS%4 并在地图上点击目标。无线电会告诉你方请求是被接受还是被拒绝。%1%2如果任务允许，你可以驾驶这名指挥官的飞机。你下机后，它会收回该飞机。%1%2它可以通过 C2ISTAR 给玩家分配任务：营救被击落的机组、拦截敌方飞机，或摧毁它自己的喷气机无法攻击的防空阵地。%1%2开启其无线电后，本方玩家会听到空军基地的通话：飞机紧急起飞、到达阵位、返航和损失。</Chinesesimp>
-    <Chinese>有了 %3Military Air Component Commander%4 模組，一名指揮官會從其空軍基地出動本方的飛機和無人機。它會自行規劃任務：近距離空中支援、打擊、防空、偵察、運輸和救援。本方的 AI 指揮官也會向它請求支援。%1%2要自己請求近距離空中支援，打開 ALiVE 選單，然後選擇 %3C2ISTAR%4，選擇 %3Request CAS%4 並在地圖上點擊目標。無線電會告訴你方請求是被接受還是被拒絕。%1%2如果任務允許，你可以駕駛這名指揮官的飛機。你下機後，它會收回該飛機。%1%2它可以透過 C2ISTAR 給玩家分配任務：營救被擊落的機組、攔截敵方飛機，或摧毀它自己的噴射機無法攻擊的防空陣地。%1%2開啟其無線電後，本方玩家會聽到空軍基地的通話：飛機緊急起飛、到達陣位、返航和損失。</Chinese>
+    <Chinese>有了 %3Military Air Component Commander%4 模組，一名指揮官會從其空軍基地出動本方的飛機和無人機。它會自行規劃任務：近距空中支援、打擊、防空、偵察、運輸和救援。本方的 AI 指揮官也會向它請求支援。%1%2要自己請求近距空中支援，打開 ALiVE 選單，然後選擇 %3C2ISTAR%4，選擇 %3Request CAS%4 並在地圖上點擊目標。無線電會告訴你方請求是被接受還是被拒絕。%1%2如果任務允許，你可以駕駛這名指揮官的飛機。你下機後，它會收回該飛機。%1%2它可以透過 C2ISTAR 給玩家分配任務：營救被擊落的機組、攔截敵方飛機，或摧毀它自己的噴射機無法攻擊的防空陣地。%1%2開啟其無線電後，本方玩家會聽到空軍基地的通話：飛機緊急起飛、到達陣位、返航和損失。</Chinese>
     <Spanish>Con el módulo %3Military Air Component Commander%4, un comandante hace volar los aviones y drones de su bando desde sus bases aéreas. Planea sus propias misiones: apoyo aéreo cercano, ataques, defensa aérea, reconocimiento, transporte y rescate. Los comandantes de IA de su bando también le piden apoyo.%1%2Para pedir apoyo aéreo cercano tú mismo, abre el menú de ALiVE, luego %3C2ISTAR%4, elige %3Request CAS%4 y haz clic en el objetivo en el mapa. La radio le dice a tu bando si se ha aceptado o rechazado.%1%2Si la misión lo permite, puedes pilotar los aviones del comandante. Recupera un avión en cuanto te bajas.%1%2Puede dar tareas a los jugadores a través de C2ISTAR: rescatar a una tripulación derribada, interceptar aviones enemigos o destruir una defensa antiaérea que sus propios cazas no pueden atacar.%1%2Con su radio activada, los jugadores de su bando oyen a la base aérea: aviones despegando, en posición, volviendo a la base y perdidos.</Spanish>
-    <French>Avec le module %3Military Air Component Commander%4, un commandant fait voler les avions et drones de son camp depuis ses bases aériennes. Il planifie ses propres missions : appui aérien rapproché, frappes, défense aérienne, reconnaissance, transport et sauvetage. Les commandants IA de son camp lui demandent aussi de l'appui.%1%2Pour demander vous-même un appui aérien rapproché, ouvrez le menu ALiVE, puis %3C2ISTAR%4, choisissez %3Request CAS%4 et cliquez sur la cible sur la carte. La radio indique à votre camp si la demande est acceptée ou refusée.%1%2Si la mission le permet, vous pouvez piloter les avions du commandant. Il reprend un avion dès que vous en descendez.%1%2Il peut confier des tâches aux joueurs via C2ISTAR : secourir un équipage abattu, intercepter des avions ennemis ou détruire un site de défense aérienne que ses propres chasseurs ne peuvent pas attaquer.%1%2Avec sa radio activée, les joueurs de son camp entendent la base aérienne : avions qui décollent, en position, qui rentrent et perdus.</French>
-    <Portuguese>Com o módulo %3Military Air Component Commander%4, um comandante faz voar os aviões e drones do seu lado a partir das suas bases aéreas. Planeia as suas próprias missões: apoio aéreo próximo, ataques, defesa aérea, reconhecimento, transporte e resgate. Os comandantes de IA do seu lado também lhe pedem apoio.%1%2Para pedir apoio aéreo próximo, abre o menu do ALiVE, depois %3C2ISTAR%4, escolhe %3Request CAS%4 e clica no alvo no mapa. O rádio diz ao teu lado se o pedido foi aceite ou recusado.%1%2Se a missão o permitir, podes pilotar os aviões do comandante. Ele recupera um avião assim que sais dele.%1%2Pode dar tarefas aos jogadores através do C2ISTAR: resgatar uma tripulação abatida, intercetar aviões inimigos ou destruir uma defesa antiaérea que os seus próprios caças não conseguem atacar.%1%2Com o rádio ligado, os jogadores do seu lado ouvem a base aérea: aviões a descolar, em posição, a regressar e perdidos.</Portuguese>
+    <French>Avec le module %3Military Air Component Commander%4, un commandant fait voler les avions et drones de son camp depuis ses bases aériennes. Il planifie ses propres missions: appui aérien rapproché, frappes, défense aérienne, reconnaissance, transport et sauvetage. Les commandants IA de son camp lui demandent aussi de l'appui.%1%2Pour demander vous-même un appui aérien rapproché, ouvrez le menu ALiVE, puis %3C2ISTAR%4, choisissez %3Request CAS%4 et cliquez sur la cible sur la carte. La radio indique à votre camp si la demande est acceptée ou refusée.%1%2Si la mission le permet, vous pouvez piloter les avions du commandant. Il reprend un avion dès que vous en descendez.%1%2Il peut confier des tâches aux joueurs via C2ISTAR: secourir un équipage abattu, intercepter des avions ennemis ou détruire un site de défense aérienne que ses propres chasseurs ne peuvent pas attaquer.%1%2Avec sa radio activée, les joueurs de son camp entendent la base aérienne: avions qui décollent, en position, qui rentrent et perdus.</French>
+    <Portuguese>Com o módulo %3Comandante do componente aéreo militar%4, um comandante comanda os aviões e drones do seu lado a partir das bases aéreas dele. Ele planeja as próprias missões: apoio aéreo próximo, ataques, defesa aérea, reconhecimento, transporte e resgate. Os Comandantes IA do lado dele também lhe pedem apoio.%1%2Para pedir apoio aéreo próximo, abra o menu do ALiVE, depois %3C2ISTAR%4, escolha %3Request CAS%4 e clique no alvo no mapa. O rádio informa ao seu lado se o pedido foi aceito ou recusado.%1%2Se a missão permitir, você pode pilotar os aviões do comandante. Ele recupera um avião assim que você sai dele.%1%2Ele pode dar tarefas aos jogadores pelo C2ISTAR: resgatar uma tripulação abatida, interceptar aviões inimigos ou destruir uma defesa antiaérea que os próprios caças dele não conseguem atacar.%1%2Com o rádio ligado, os jogadores do lado ouvem a base aérea: aviões decolando, em posição, retornando e perdidos.</Portuguese>
     <Russian>С модулем %3Military Air Component Commander%4 командующий поднимает самолёты и дроны своей стороны со своих авиабаз. Он сам планирует задачи: непосредственная авиаподдержка, удары, ПВО, разведка, транспорт и спасение. ИИ-командиры его стороны тоже запрашивают у него поддержку.%1%2Чтобы самому запросить авиаподдержку, откройте меню ALiVE, затем %3C2ISTAR%4, выберите %3Request CAS%4 и нажмите на цель на карте. По радио ваша сторона узнает, принят запрос или отклонён.%1%2Если миссия позволяет, вы можете летать на самолётах командующего. Он забирает самолёт, как только вы из него выходите.%1%2Он может давать игрокам задачи через C2ISTAR: спасти сбитый экипаж, перехватить вражеские самолёты или уничтожить позицию ПВО, которую его самолёты атаковать не могут.%1%2Когда его радио включено, игроки его стороны слышат авиабазу: взлёт, выход на позицию, возвращение и потери.</Russian>
 </Key>
 <Key ID="STR_ALIVE_ATO_HINT_TIP">

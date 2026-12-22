@@ -12,35 +12,65 @@
     <Chinesesimp>军事车队模块-已弃用！从任务中删除</Chinesesimp>
     <Spanish>Módulo de convoyes militares - ¡OBSOLETO! ELIMÍNALO DE TUS MISIONES</Spanish>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CONVOY_DEBUG">
     <English>Enable Debug:</English>
     <Chinesesimp>启用调试：</Chinesesimp>
     <Spanish>Activar depuración:</Spanish>
+    <Chinese>啟用除錯：</Chinese>
+    <French>Activer le débogage:</French>
+    <Portuguese>Ativar depuração:</Portuguese>
+    <Russian>Включить отладку:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CONVOY_DEBUG_COMMENT">
     <English>Enables CONVOY Module Debug</English>
     <Chinesesimp>启用CONVOY模块调试</Chinesesimp>
     <Spanish>Activa la depuración del módulo CONVOY</Spanish>
+    <Chinese>啟用 CONVOY 模組除錯</Chinese>
+    <French>Active le débogage du module CONVOY</French>
+    <Portuguese>Ativa a depuração do módulo CONVOY</Portuguese>
+    <Russian>Включает отладку модуля CONVOY</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CONVOY_INTENSITY">
     <English>Convoy Intensity</English>
     <Chinesesimp>车队强度</Chinesesimp>
     <Spanish>Intensidad de convoyes</Spanish>
+    <Chinese>車隊密度</Chinese>
+    <French>Intensité des convois</French>
+    <Portuguese>Intensidade dos comboios</Portuguese>
+    <Russian>Интенсивность конвоев</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CONVOY_INTENSITY_DESC">
     <English>Intensity setting of convoys - Low\Med\High</English>
     <Chinesesimp>车队强度设置-低\中\高</Chinesesimp>
     <Spanish>Ajuste de intensidad de los convoyes - Baja\Media\Alta</Spanish>
+    <Chinese>車隊密度設定 - 低\中\高</Chinese>
+    <French>Intensité des convois - Faible\Moyenne\Élevée</French>
+    <Portuguese>Intensidade dos comboios: Low\Med\High</Portuguese>
+    <Russian>Интенсивность конвоев: Low\Med\High</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CONVOY_FACTIONS">
     <English>Convoy Faction</English>
     <Chinesesimp>车队派别</Chinesesimp>
     <Spanish>Facción del convoy</Spanish>
+    <Chinese>車隊派系</Chinese>
+    <French>Faction des convois</French>
+    <Portuguese>Facção dos comboios</Portuguese>
+    <Russian>Фракция конвоев</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CONVOY_FACTIONS_COMMENT">
     <English>Faction of Convoy's! Will be overridden if synced to an OPCOM!</English>
-    <Chinesesimp>车队的势力!如果同步到OPCOM,将被覆盖!</Chinesesimp>
+    <Chinesesimp>车队的派系!如果同步到OPCOM,将被覆盖!</Chinesesimp>
     <Spanish>¡Facción de los convoyes! ¡Se ignorará si está sincronizado con un OPCOM!</Spanish>
+    <Chinese>車隊的派系！若同步到 OPCOM 則會被覆蓋！</Chinese>
+    <French>Faction des convois! Sera remplacée en cas de synchronisation avec un OPCOM!</French>
+    <Portuguese>Facção dos comboios! Será substituída se sincronizado com um OPCOM!</Portuguese>
+    <Russian>Фракция конвоев! Будет переопределена при синхронизации с OPCOM!</Russian>
 </Key>
 <Key ID="STR_ALIVE_CONV_ERROR1">
     <English>Only one Convoy module can be used</English>

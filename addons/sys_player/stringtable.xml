@@ -2,231 +2,469 @@
 <Project name="Arma3">
 <Package name="ALiVE">
 <Container name="STR_DN">
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_player">
     <English>Player Persistence</English>
     <German>Player Persistence</German>
     <Italian>Player Persistence</Italian>
-	<Chinesesimp>玩家持续性</Chinesesimp>
+	<Chinesesimp>玩家持久性</Chinesesimp>
     <Spanish>Persistencia de jugador</Spanish>
+    <Chinese>玩家持久化</Chinese>
+    <French>Persistance des joueurs</French>
+    <Portuguese>Persistência do jogador</Portuguese>
+    <Russian>Сохранение игрока</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_player_COMMENT">
     <English>Player Persistence Module</English>
-	<Chinesesimp>玩家持续性模组</Chinesesimp>
+	<Chinesesimp>玩家持久性模块</Chinesesimp>
     <Spanish>Módulo de persistencia de jugador</Spanish>
+    <Chinese>玩家持久化模組</Chinese>
+    <French>Module de persistance des joueurs</French>
+    <Portuguese>Módulo de Persistência do Jogador</Portuguese>
+    <Russian>Модуль сохранения игрока</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_player_ENABLE">
     <English>Persist Player State</English>
 	<Chinesesimp>保持玩家状态</Chinesesimp>
     <Spanish>Conservar el estado del jugador</Spanish>
+    <Chinese>保存玩家狀態</Chinese>
+    <French>Conserver l'état des joueurs</French>
+    <Portuguese>Persistir estado do jogador</Portuguese>
+    <Russian>Сохранять состояние игрока</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_player_ENABLE_COMMENT">
     <English>Persist Player State between server disconnects and/or server restarts</English>
 	<Chinesesimp>在服务器断开连接和/或服务器重新启动之间保持玩家状态</Chinesesimp>
     <Spanish>Conserva el estado del jugador entre desconexiones y reinicios del servidor</Spanish>
+    <Chinese>在伺服器斷線和／或重啟之間保存玩家狀態</Chinese>
+    <French>Conserver l'état des joueurs entre les déconnexions et/ou les redémarrages du serveur</French>
+    <Portuguese>Persistir o estado do jogador entre desconexões do servidor e/ou reinícios do servidor</Portuguese>
+    <Russian>Сохранять состояние игрока между отключениями и/или перезапусками сервера</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_player_allowReset">
     <English>Allow Player State Reset:</English>
 	<Chinesesimp>允许玩家状态重置：</Chinesesimp>
     <Spanish>Permitir reinicio del estado del jugador:</Spanish>
+    <Chinese>允許重設玩家狀態：</Chinese>
+    <French>Réinitialisation de l'état:</French>
+    <Portuguese>Permitir resetar o estado:</Portuguese>
+    <Russian>Разрешить сброс состояния игрока:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_player_allowReset_ENABLE">
     <English>Enable Player Reset</English>
 	<Chinesesimp>启用玩家重置</Chinesesimp>
     <Spanish>Activar reinicio del jugador</Spanish>
+    <Chinese>啟用玩家重設</Chinese>
+    <French>Activer la réinitialisation joueur</French>
+    <Portuguese>Ativar reset do jogador</Portuguese>
+    <Russian>Включить сброс игрока</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_player_allowReset_DISABLE">
     <English>Disable Player Reset</English>
 	<Chinesesimp>禁用玩家重置</Chinesesimp>
     <Spanish>Desactivar reinicio del jugador</Spanish>
+    <Chinese>停用玩家重設</Chinese>
+    <French>Désactiver la réinitialisation joueur</French>
+    <Portuguese>Desativar reset do jogador</Portuguese>
+    <Russian>Отключить сброс игрока</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_player_allowReset_COMMENT">
     <English>Allow players to reset themselves to their current session starting state or manual save point</English>
 	<Chinesesimp>允许玩家将自己重置为当前会话开始状态或手动保存点</Chinesesimp>
     <Spanish>Permite a los jugadores volver al estado con el que empezaron la sesión actual o al último punto de guardado manual</Spanish>
+    <Chinese>允許玩家把自己重設為本次連線的起始狀態或手動存檔點</Chinese>
+    <French>Permettre aux joueurs de se réinitialiser à leur état de début de session ou à leur point de sauvegarde manuel</French>
+    <Portuguese>Permite que os jogadores voltem ao estado inicial da sessão atual ou ao ponto de salvamento manual</Portuguese>
+    <Russian>Разрешить игрокам сбрасывать себя к начальному состоянию текущей сессии или к точке ручного сохранения</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_player_allowReset_ACTION">
     <English>Reset to Previous Session State</English>
 	<Chinesesimp>重置为上一个会话状态</Chinesesimp>
     <Spanish>Volver al estado de la sesión anterior</Spanish>
+    <Chinese>重設為上次任務階段狀態</Chinese>
+    <French>Revenir à l'état de la session précédente</French>
+    <Portuguese>Voltar ao estado da sessão anterior</Portuguese>
+    <Russian>Сбросить к состоянию прошлой сессии</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_player_allowManualSave">
     <English>Allow Player Manual Save:</English>
 	<Chinesesimp>允许玩家手动保存：</Chinesesimp>
     <Spanish>Permitir guardado manual del jugador:</Spanish>
+    <Chinese>允許玩家手動存檔：</Chinese>
+    <French>Sauvegarde manuelle joueur:</French>
+    <Portuguese>Permitir salvamento manual:</Portuguese>
+    <Russian>Разрешить ручное сохранение игрока:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_player_allowReset_ACTION_COMMENT">
     <English>Reset yourself to the last current session starting state or manual save point</English>
 	<Chinesesimp>将自己重置为上一个当前会话开始状态或手动保存点</Chinesesimp>
     <Spanish>Vuelve al estado con el que empezaste la sesión actual o al último punto de guardado manual</Spanish>
+    <Chinese>把自己重設為本次連線的起始狀態或手動存檔點</Chinese>
+    <French>Vous réinitialiser au dernier état de début de session ou point de sauvegarde manuel</French>
+    <Portuguese>Volte ao último estado inicial da sessão atual ou ponto de salvamento manual</Portuguese>
+    <Russian>Сбросить себя к начальному состоянию текущей сессии или к последней точке ручного сохранения</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_player_allowManualSave_ENABLE">
     <English>Enable Player Manual Save</English>
 	<Chinesesimp>启用玩家手动保存</Chinesesimp>
     <Spanish>Activar guardado manual del jugador</Spanish>
+    <Chinese>啟用玩家手動存檔</Chinese>
+    <French>Activer la sauvegarde manuelle</French>
+    <Portuguese>Ativar salvamento manual</Portuguese>
+    <Russian>Включить ручное сохранение игрока</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_player_allowManualSave_DISABLE">
     <English>Disable Player Manual Save</English>
 	<Chinesesimp>禁用玩家手动保存</Chinesesimp>
     <Spanish>Desactivar guardado manual del jugador</Spanish>
+    <Chinese>停用玩家手動存檔</Chinese>
+    <French>Désactiver la sauvegarde manuelle</French>
+    <Portuguese>Desativar salvamento manual</Portuguese>
+    <Russian>Отключить ручное сохранение игрока</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_player_allowManualSave_COMMENT">
     <English>Allow players to manually save their current state</English>
 	<Chinesesimp>允许玩家手动保存当前状态</Chinesesimp>
     <Spanish>Permite a los jugadores guardar manualmente su estado actual</Spanish>
+    <Chinese>允許玩家手動儲存目前狀態</Chinese>
+    <French>Permettre aux joueurs de sauvegarder manuellement leur état actuel</French>
+    <Portuguese>Permite que os jogadores salvem manualmente o estado atual</Portuguese>
+    <Russian>Разрешить игрокам вручную сохранять своё текущее состояние</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_player_allowManualSave_ACTION">
     <English>Save Player Data</English>
 	<Chinesesimp>保存玩家数据</Chinesesimp>
     <Spanish>Guardar datos del jugador</Spanish>
+    <Chinese>儲存玩家資料</Chinese>
+    <French>Sauvegarder les données joueur</French>
+    <Portuguese>Salvar dados do jogador</Portuguese>
+    <Russian>Сохранить данные игрока</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_player_allowManualSave_ACTION_COMMENT">
     <English>Save your player data between disconnect and reconnect. If DB is enabled, will store player state between server restarts.</English>
 	<Chinesesimp>在断开连接和重新连接之间保存您的播放器数据。 如果启用 DB,将在服务器重新启动之间存储玩家状态。</Chinesesimp>
     <Spanish>Guarda tus datos de jugador entre la desconexión y la reconexión. Si la base de datos está activada, conservará el estado del jugador entre reinicios del servidor.</Spanish>
+    <Chinese>在斷線和重新連線之間保存你的玩家資料。若啟用資料庫，伺服器重啟後也會保留玩家狀態。</Chinese>
+    <French>Sauvegarder vos données de joueur entre la déconnexion et la reconnexion. Si la base de données est activée, l'état du joueur est conservé entre les redémarrages du serveur.</French>
+    <Portuguese>Salva os dados do jogador entre desconectar e reconectar. Se o banco de dados estiver ativado, guarda o estado do jogador entre reinícios do servidor.</Portuguese>
+    <Russian>Сохранять данные игрока между отключением и повторным входом. Если включена БД, состояние сохраняется и между перезапусками сервера.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_player_allowSelfClear">
     <English>Allow Players To Clear Their Own Save:</English>
+    <Chinesesimp>允许玩家清除自己的存档：</Chinesesimp>
+    <Chinese>允許玩家清除自己的存檔：</Chinese>
+    <Spanish>Permitir a los jugadores borrar su propio guardado:</Spanish>
+    <French>Permettre aux joueurs d'effacer leur propre sauvegarde:</French>
+    <Portuguese>Permitir que os jogadores apaguem o próprio salvamento:</Portuguese>
+    <Russian>Разрешить игрокам очищать своё сохранение:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_player_allowSelfClear_COMMENT">
     <English>Players can clear their own saved state from their ALiVE menu (Player Options). They keep playing as they are and start afresh the next time they join. Every other player's save is kept.</English>
+    <Chinesesimp>玩家可以从 ALiVE 菜单（玩家选项）清除自己保存的状态。他们保持现状继续游戏，下次加入时从头开始。其他玩家的存档保留。</Chinesesimp>
+    <Chinese>玩家可從 ALiVE 選單（玩家選項）清除自己儲存的狀態。他們照目前狀態繼續玩，下次加入時重新開始。其他玩家的存檔全部保留。</Chinese>
+    <Spanish>Los jugadores pueden borrar su propio estado guardado desde su menú de ALiVE (Opciones de jugador). Siguen jugando como están y empiezan de cero la próxima vez que se unan. Se conserva el guardado de todos los demás.</Spanish>
+    <French>Les joueurs peuvent effacer leur état sauvegardé depuis leur menu ALiVE (Options du joueur). Ils continuent de jouer tels quels et repartent de zéro à leur prochaine connexion. Les sauvegardes des autres joueurs sont conservées.</French>
+    <Portuguese>Os jogadores podem apagar o próprio estado salvo pelo menu ALiVE (Opções do jogador). Eles continuam jogando como estão e começam do zero na próxima vez que entrarem. O salvamento dos outros jogadores é mantido.</Portuguese>
+    <Russian>Игроки могут очистить своё сохранённое состояние из меню ALiVE (настройки игрока). Они продолжают играть как есть и начинают заново при следующем входе. Сохранения остальных игроков остаются.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_player_allowSelfClear_ACTION">
     <English>Clear My Saved State</English>
+    <Chinesesimp>清除我保存的状态</Chinesesimp>
+    <Chinese>清除我的存檔狀態</Chinese>
+    <Spanish>Borrar mi estado guardado</Spanish>
+    <French>Effacer mon état enregistré</French>
+    <Portuguese>Limpar meu estado salvo</Portuguese>
+    <Russian>Очистить моё сохранение</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_player_allowSelfClear_ACTION_COMMENT">
     <English>Remove your saved gear, position and the rest. You keep playing as you are, and start afresh the next time you join.</English>
+    <Chinesesimp>移除你保存的装备、位置等内容。你保持现状继续游戏，下次加入时从头开始。</Chinesesimp>
+    <Chinese>移除你儲存的裝備、位置和其他資料。你照目前狀態繼續玩，下次加入時重新開始。</Chinese>
+    <Spanish>Elimina tu equipo, posición y demás guardados. Sigues jugando como estás y empiezas de cero la próxima vez que te unas.</Spanish>
+    <French>Supprime votre équipement, votre position et le reste de vos données sauvegardées. Vous continuez à jouer tel quel, et repartez de zéro à votre prochaine connexion.</French>
+    <Portuguese>Remove seu equipamento, posição e o resto salvos. Você continua jogando como está e começa do zero na próxima vez que entrar.</Portuguese>
+    <Russian>Удалить ваше сохранённое снаряжение, позицию и прочее. Вы продолжите играть как есть и начнёте заново при следующем входе.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_player_allowSelfClear_CONFIRM">
     <English>Clear your saved state? You keep playing as you are now, and start afresh the next time you join. This can't be undone.</English>
+    <Chinesesimp>清除你保存的状态吗？你保持现状继续游戏，下次加入时从头开始。此操作无法撤销。</Chinesesimp>
+    <Chinese>要清除你儲存的狀態嗎？你照目前狀態繼續玩，下次加入時重新開始。無法復原。</Chinese>
+    <Spanish>¿Borrar tu estado guardado? Sigues jugando como estás ahora y empiezas de cero la próxima vez que te unas. No se puede deshacer.</Spanish>
+    <French>Effacer votre état sauvegardé? Vous continuez à jouer tel quel, et repartez de zéro à votre prochaine connexion. Irréversible.</French>
+    <Portuguese>Apagar seu estado salvo? Você continua jogando como está agora e começa do zero na próxima vez que entrar. Isso não pode ser desfeito.</Portuguese>
+    <Russian>Очистить ваше сохранённое состояние? Вы продолжите играть как есть сейчас и начнёте заново при следующем входе. Отменить нельзя.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_player_allowSelfClear_DONE">
     <English>Your saved state is cleared. You start afresh the next time you join.</English>
+    <Chinesesimp>你保存的状态已清除。下次加入时从头开始。</Chinesesimp>
+    <Chinese>你儲存的狀態已清除。下次加入時重新開始。</Chinese>
+    <Spanish>Tu estado guardado se ha borrado. Empiezas de cero la próxima vez que te unas.</Spanish>
+    <French>Votre état sauvegardé est effacé. Vous repartirez de zéro à votre prochaine connexion.</French>
+    <Portuguese>Seu estado salvo foi apagado. Você começa do zero na próxima vez que entrar.</Portuguese>
+    <Russian>Ваше сохранённое состояние очищено. При следующем входе вы начнёте заново.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_player_persistBy">
     <English>Persist By</English>
+    <Chinesesimp>持久化依据</Chinesesimp>
+    <Chinese>持久化依據</Chinese>
+    <Spanish>Persistir por</Spanish>
+    <French>Conserver par</French>
+    <Portuguese>Persistir por</Portuguese>
+    <Russian>Сохранять по</Russian>
 </Key>
 <Key ID="STR_ALIVE_player_persistBy_COMMENT">
     <English>Player keeps each player's own kit, position and health, whichever slot he takes. Slot keeps them with the slot instead, for units whose players change slots from one session to the next: whoever takes a slot gets its kit, position and health, while name, face, rank and scores stay with the player and the class check doesn't apply. Name the playable units in Eden (Variable Name) for Slot; a slot with no name is saved by player. Switching keeps the other mode's saves untouched, and on switching to Slot each player's own save is carried over, once, to the first slot he takes that has no save yet. Player and side keeps one save for each player on each side, for a campaign where players play both sides (TvT): joining OPFOR gives back the OPFOR kit, position and health, joining BLUFOR the BLUFOR ones, and every slot can stay open to everyone. On switching to it, each player's own save is carried over once, to the side it was made on; on the other side the player starts fresh.</English>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_player_allowDiffClass">
     <English>Allow Different Class Rejoin:</English>
 	<Chinesesimp>允许不同的兵种重新加入：</Chinesesimp>
     <Spanish>Permitir reincorporarse con otra clase:</Spanish>
+    <Chinese>允許以不同兵種重新加入：</Chinese>
+    <French>Retour avec une autre classe:</French>
+    <Portuguese>Permitir voltar com outra classe:</Portuguese>
+    <Russian>Разрешить вход с другим классом:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_player_allowDiffClass_ENABLE">
     <English>Enable Different Class Rejoin</English>
 	<Chinesesimp>启用不同的兵种重新加入</Chinesesimp>
     <Spanish>Activar reincorporación con otra clase</Spanish>
+    <Chinese>啟用不同兵種重新加入</Chinese>
+    <French>Activer le retour avec une autre classe</French>
+    <Portuguese>Ativar volta com outra classe</Portuguese>
+    <Russian>Включить вход с другим классом</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_player_allowDiffClass_DISABLE">
     <English>Disable Different Class Rejoin</English>
 	<Chinesesimp>停用不同的兵种重新加入</Chinesesimp>
     <Spanish>Desactivar reincorporación con otra clase</Spanish>
+    <Chinese>停用不同兵種重新加入</Chinese>
+    <French>Désactiver le retour avec une autre classe</French>
+    <Portuguese>Desativar volta com outra classe</Portuguese>
+    <Russian>Отключить вход с другим классом</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_player_allowDiffClass_COMMENT">
     <English>Allow players to rejoin the mission as a different class from their saved one. If not allowed, the mission ends for a player who rejoins as a different class.</English>
 	<Chinesesimp>允许玩家以不同于存档的兵种重新加入任务。若不允许，以不同兵种重新加入的玩家的任务将被结束。</Chinesesimp>
     <Spanish>Permite a los jugadores volver a la misión con una clase distinta de la guardada. Si no se permite, la misión termina para el jugador que vuelva con una clase distinta.</Spanish>
+    <Chinese>允許玩家以和存檔不同的兵種類別重新加入任務。若不允許，以不同類別重新加入的玩家任務會結束。</Chinese>
+    <French>Permettre aux joueurs de rejoindre la mission avec une classe différente de celle sauvegardée. Sinon, la mission se termine pour un joueur qui la rejoint avec une autre classe.</French>
+    <Portuguese>Permite que os jogadores voltem à missão com uma classe diferente da salva. Se não for permitido, a missão termina para o jogador que voltar com uma classe diferente.</Portuguese>
+    <Russian>Разрешить игрокам возвращаться в миссию другим классом, чем в сохранении. Если не разрешено, для игрока, вернувшегося другим классом, миссия заканчивается.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_player_storeToDB">
     <English>Save to Database:</English>
 	<Chinesesimp>保存到数据库：</Chinesesimp>
     <Spanish>Guardar en base de datos:</Spanish>
+    <Chinese>儲存至資料庫：</Chinese>
+    <French>Sauvegarder en base:</French>
+    <Portuguese>Salvar no banco de dados:</Portuguese>
+    <Russian>Сохранять в базу данных:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_player_storeToDB_ENABLE">
     <English>Enable external database</English>
 	<Chinesesimp>启用外部数据库</Chinesesimp>
     <Spanish>Activar base de datos externa</Spanish>
+    <Chinese>啟用外部資料庫</Chinese>
+    <French>Activer la base de données externe</French>
+    <Portuguese>Ativar banco de dados externo</Portuguese>
+    <Russian>Включить внешнюю базу данных</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_player_storeToDB_DISABLE">
     <English>Disable External Database</English>
 	<Chinesesimp>禁用外部数据库</Chinesesimp>
     <Spanish>Desactivar base de datos externa</Spanish>
+    <Chinese>停用外部資料庫</Chinese>
+    <French>Désactiver la base de données externe</French>
+    <Portuguese>Desativar banco de dados externo</Portuguese>
+    <Russian>Отключить внешнюю базу данных</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_player_storeToDB_COMMENT">
     <English>Yes also writes player data to the ALiVE Data module's store when an admin uses Server Save and Exit, and every Auto Save Interval, so it can survive a server restart. Nothing is written when a mission simply ends. With No it's only kept in server memory, for players who rejoin while the mission is still running.</English>
 	<Chinesesimp>选择“Yes”时，在管理员使用“Server Save and Exit”时以及每个自动保存间隔，玩家数据还会写入 ALiVE 数据模块的存储，因此可以在服务器重启后保留。任务直接结束时不会写入。选择“No”时，数据只保存在服务器内存中，供任务仍在进行时重新加入的玩家使用。</Chinesesimp>
     <Spanish>Con Yes, los datos del jugador también se escriben en el almacenamiento del módulo ALiVE Data cuando un administrador usa Server Save and Exit y en cada intervalo de guardado automático, así que pueden sobrevivir a un reinicio del servidor. No se escribe nada cuando la misión simplemente termina. Con No solo se guardan en la memoria del servidor, para los jugadores que vuelvan mientras la misión sigue en marcha.</Spanish>
+    <Chinese>是：當管理員使用「伺服器存檔並離開」以及每次自動儲存間隔時，也把玩家資料寫入 ALiVE 資料模組的儲存區，讓資料能在伺服器重啟後保留。任務單純結束時不寫入任何東西。否：只保留在伺服器記憶體中，供任務仍在執行時重新加入的玩家使用。</Chinese>
+    <French>Oui écrit aussi les données des joueurs dans le stockage du module Données ALiVE quand un admin utilise Sauvegarder et quitter, et à chaque intervalle de sauvegarde auto, pour qu'elles survivent à un redémarrage du serveur. Rien n'est écrit quand une mission se termine simplement. Avec Non, elles ne sont gardées qu'en mémoire du serveur, pour les joueurs qui rejoignent pendant que la mission tourne encore.</French>
+    <Portuguese>Sim também grava os dados dos jogadores no armazenamento do módulo Dados do ALiVE quando um admin usa Salvar e fechar servidor, e a cada Intervalo de salvamento auto, para que sobrevivam a um reinício do servidor. Nada é gravado quando a missão simplesmente termina. Com Não, eles ficam só na memória do servidor, para jogadores que voltam enquanto a missão ainda está rodando.</Portuguese>
+    <Russian>«Да» также записывает данные игроков в хранилище модуля «Данные ALiVE», когда администратор использует «СОХРАНИТЬ И ЗАКРЫТЬ СЕРВЕР», и с каждым интервалом автосохранения, чтобы они пережили перезапуск сервера. Когда миссия просто заканчивается, ничего не пишется. При «Нет» данные хранятся только в памяти сервера для вернувшихся, пока миссия идёт.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_player_SAVELOADOUT">
     <English>Store Loadout:</English>
 	<Chinesesimp>储存装备：</Chinesesimp>
     <Spanish>Guardar equipo:</Spanish>
+    <Chinese>儲存裝備配置：</Chinese>
+    <French>Conserver l'équipement:</French>
+    <Portuguese>Armazenar equipamento:</Portuguese>
+    <Russian>Сохранять снаряжение:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_player_SAVELOADOUT_COMMENT">
     <English>Enable/disable giving players back their saved load-out when they rejoin</English>
 	<Chinesesimp>启用/停用玩家重新加入时恢复其已保存的装备</Chinesesimp>
     <Spanish>Activa o desactiva la devolución del equipo guardado a los jugadores cuando vuelven a unirse</Spanish>
+    <Chinese>啟用／停用玩家重新加入時歸還其儲存的裝備配置</Chinese>
+    <French>Activer/désactiver la restitution de l'équipement sauvegardé aux joueurs quand ils rejoignent</French>
+    <Portuguese>Ativa/desativa a devolução do equipamento salvo aos jogadores quando voltam</Portuguese>
+    <Russian>Вкл./выкл. возврат игрокам сохранённого снаряжения при повторном входе</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_player_SAVEAMMO">
     <English>Store Ammo Count:</English>
 	<Chinesesimp>储存弹药数量</Chinesesimp>
     <Spanish>Guardar munición:</Spanish>
+    <Chinese>儲存彈藥數量：</Chinese>
+    <French>Conserver les munitions:</French>
+    <Portuguese>Armazenar munição:</Portuguese>
+    <Russian>Сохранять патроны:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_player_SAVEAMMO_COMMENT">
     <English>Enable/disable saving player ammo count</English>
 	<Chinesesimp>启用/停用储存玩家弹药数量</Chinesesimp>
     <Spanish>Activa o desactiva el guardado del recuento de munición del jugador</Spanish>
+    <Chinese>啟用/停用儲存玩家彈藥數量</Chinese>
+    <French>Active/désactive la sauvegarde des munitions</French>
+    <Portuguese>Ativar/desativar o salvamento da munição</Portuguese>
+    <Russian>Вкл./выкл. сохранение патронов игрока</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_player_SAVEHEALTH">
     <English>Store Health:</English>
 	<Chinesesimp>储存健康：</Chinesesimp>
     <Spanish>Guardar salud:</Spanish>
+    <Chinese>儲存生命狀態：</Chinese>
+    <French>Conserver la santé:</French>
+    <Portuguese>Armazenar saúde:</Portuguese>
+    <Russian>Сохранять здоровье:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_player_SAVEHEALTH_COMMENT">
     <English>Enable/disable saving player health data</English>
 	<Chinesesimp>启用/停用储存玩家健康数据</Chinesesimp>
     <Spanish>Activa o desactiva el guardado de los datos de salud del jugador</Spanish>
+    <Chinese>啟用/停用儲存玩家生命資料</Chinese>
+    <French>Active/désactive la sauvegarde de la santé</French>
+    <Portuguese>Ativar/desativar o salvamento da saúde</Portuguese>
+    <Russian>Вкл./выкл. сохранение здоровья игрока</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_player_SAVEPOSITION">
     <English>Store Position:</English>
 	<Chinesesimp>储存位置：</Chinesesimp>
     <Spanish>Guardar posición:</Spanish>
+    <Chinese>儲存位置：</Chinese>
+    <French>Conserver la position:</French>
+    <Portuguese>Armazenar posição:</Portuguese>
+    <Russian>Сохранять позицию:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_player_SAVEPOSITION_COMMENT">
     <English>Enable/disable saving player position data</English>
 	<Chinesesimp>启用/停用保存玩家位置数据</Chinesesimp>
     <Spanish>Activa o desactiva el guardado de la posición del jugador</Spanish>
+    <Chinese>啟用/停用儲存玩家位置資料</Chinese>
+    <French>Active/désactive la sauvegarde de la position</French>
+    <Portuguese>Ativar/desativar o salvamento da posição</Portuguese>
+    <Russian>Вкл./выкл. сохранение позиции игрока</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_player_SAVESCORES">
     <English>Store Scores:</English>
 	<Chinesesimp>储存积分：</Chinesesimp>
     <Spanish>Guardar puntuación:</Spanish>
+    <Chinese>儲存分數：</Chinese>
+    <French>Conserver les scores:</French>
+    <Portuguese>Armazenar pontuações:</Portuguese>
+    <Russian>Сохранять очки:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_player_SAVESCORES_COMMENT">
     <English>Enable/disable saving player score for the current mission</English>
 	<Chinesesimp>启用/停用保存玩家当前任务的积分</Chinesesimp>
     <Spanish>Activa o desactiva el guardado de la puntuación del jugador en la misión actual</Spanish>
+    <Chinese>啟用／停用儲存本任務的玩家分數</Chinese>
+    <French>Activer/désactiver la sauvegarde du score des joueurs pour la mission actuelle</French>
+    <Portuguese>Ativa/desativa o salvamento da pontuação dos jogadores na missão atual</Portuguese>
+    <Russian>Вкл./выкл. сохранение счёта игрока в текущей миссии</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_player_autoSaveTime">
     <English>Auto Save Interval (s):</English>
 	<Chinesesimp>自动保存间隔 (s)</Chinesesimp>
     <Spanish>Intervalo de guardado automático (s):</Spanish>
+    <Chinese>自動存檔間隔（秒）：</Chinese>
+    <French>Intervalle de sauvegarde auto (s):</French>
+    <Portuguese>Intervalo de salvamento auto (s):</Portuguese>
+    <Russian>Интервал автосохранения (с):</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_player_autoSaveTime_SET">
     <English>Set Auto Save Interval</English>
 	<Chinesesimp>设定自动保存间隔</Chinesesimp>
     <Spanish>Definir el intervalo de guardado automático</Spanish>
+    <Chinese>設定自動存檔間隔</Chinese>
+    <French>Régler la sauvegarde auto</French>
+    <Portuguese>Definir intervalo de salvamento auto</Portuguese>
+    <Russian>Задать интервал автосохранения</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_player_autoSaveTime_COMMENT">
     <English>How often, in seconds, player data is also written to the database while the mission runs. Needs Save to Database on and the ALiVE Data module with Database Source set to Local; it's checked every 10 seconds. 0 or blank turns these timed writes off, leaving the Data module's Autosave and Server Save and Exit. Each timed write saves the mission's whole save file, which can freeze a large mission's server for up to about a second, so 1800 or more is better on a busy server. After a server crash, players lose what they did since the last write: up to 5 minutes at 300, up to 30 at 1800.</English>
 	<Chinesesimp>任务运行期间玩家数据写入数据库的间隔（秒）。需要开启“保存到数据库”，并放置 ALiVE 数据模块且将“数据库源”设为“Local”；每 10 秒检查一次。0 或留空会关闭这些定时写入，只保留数据模块的自动保存和“Server Save and Exit”。每次定时写入都会保存任务的整个存档文件，在大型任务中可能使服务器卡顿最多约一秒，因此繁忙的服务器最好设为 1800 或更大。服务器崩溃后，玩家会丢失上次写入之后的进度：设为 300 时最多 5 分钟，设为 1800 时最多 30 分钟。</Chinesesimp>
     <Spanish>Cada cuántos segundos se escriben también los datos del jugador en la base de datos mientras dura la misión. Necesita Guardar en base de datos activado y el módulo ALiVE Data con Origen de la base de datos en Local; se comprueba cada 10 segundos. 0 o vacío desactiva estas escrituras periódicas y deja el autoguardado del módulo ALiVE Data y Server Save and Exit. Cada escritura periódica guarda el archivo completo de la misión, lo que en una misión grande puede congelar el servidor hasta cerca de un segundo, así que 1800 o más es mejor en un servidor con mucha actividad. Si el servidor se cae, los jugadores pierden lo hecho desde la última escritura: hasta 5 minutos con 300, hasta 30 con 1800.</Spanish>
+    <Chinese>任務執行中每隔幾秒也把玩家資料寫入資料庫。需要啟用「儲存至資料庫」，且 ALiVE 資料模組的資料庫來源設為本機；每 10 秒檢查一次。0 或空白表示關閉定時寫入，只保留資料模組的自動儲存和「伺服器存檔並離開」。每次定時寫入都會儲存整個任務存檔，大型任務的伺服器可能因此停頓最多約一秒，繁忙的伺服器最好設 1800 以上。伺服器當機後，玩家會失去上次寫入後的進度：設 300 時最多 5 分鐘，設 1800 時最多 30 分鐘。</Chinese>
+    <French>À quelle fréquence, en secondes, les données des joueurs sont aussi écrites dans la base pendant que la mission tourne. Nécessite Sauvegarder en base activé et le module Données ALiVE avec Source de la base de données sur Local; vérifié toutes les 10 secondes. 0 ou vide désactive ces écritures périodiques, en laissant la sauvegarde auto du module de données et Sauvegarder et quitter. Chaque écriture périodique enregistre tout le fichier de sauvegarde de la mission, ce qui peut figer le serveur d'une grosse mission jusqu'à environ une seconde; 1800 ou plus est donc préférable sur un serveur chargé. Après un plantage du serveur, les joueurs perdent ce qu'ils ont fait depuis la dernière écriture: jusqu'à 5 minutes à 300, jusqu'à 30 à 1800.</French>
+    <Portuguese>Com que frequência, em segundos, os dados dos jogadores também são gravados no banco de dados enquanto a missão roda. Precisa de Salvar no banco de dados ativado e do módulo Dados do ALiVE com Fonte do banco de dados em Local; é verificado a cada 10 segundos. 0 ou em branco desativa essas gravações periódicas, ficando o Salvamento automático e o Salvar e fechar servidor do módulo Dados do ALiVE. Cada gravação periódica salva o arquivo de salvamento inteiro da missão, o que pode travar o servidor de uma missão grande por até cerca de um segundo, então 1800 ou mais é melhor num servidor cheio. Depois de uma queda do servidor, os jogadores perdem o que fizeram desde a última gravação: até 5 minutos em 300, até 30 em 1800.</Portuguese>
+    <Russian>Как часто, в секундах, данные игроков также пишутся в базу во время миссии. Нужны включённое «Сохранять в базу данных» и модуль «Данные ALiVE» с источником базы данных «Локально»; проверяется каждые 10 секунд. 0 или пусто отключает эти записи, остаются автосохранение модуля «Данные ALiVE» и «СОХРАНИТЬ И ЗАКРЫТЬ СЕРВЕР». Каждая такая запись сохраняет весь файл сохранения миссии, что может подвесить сервер большой миссии примерно на секунду, поэтому на нагруженном сервере лучше 1800 и больше. После сбоя сервера игроки теряют сделанное с последней записи: до 5 минут при 300, до 30 при 1800.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_player_ERROR1">
     <English>Only one Player Persistence module can be used</English>
-	<Chinesesimp>只有一个玩家持续性模组可以被使用</Chinesesimp>
+	<Chinesesimp>只有一个玩家持久性模块可以被使用</Chinesesimp>
     <Spanish>Solo se puede usar un módulo de persistencia de jugador</Spanish>
+    <Chinese>只能使用一個玩家持久化模組</Chinese>
+    <French>Un seul module Persistance des joueurs peut être utilisé</French>
+    <Portuguese>Só um módulo Persistência do jogador pode ser usado</Portuguese>
+    <Russian>Можно использовать только один модуль «Сохранение игрока»</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PLAYER_HINT_SQUAD">
     <English>Player Persistence - Your squad and High Command teams</English>
-    <Chinesesimp>玩家持续性 - 你的小队与高级指挥小组</Chinesesimp>
+    <Chinesesimp>玩家持久性 - 你的小队与高级指挥小组</Chinesesimp>
     <Chinese>玩家持續性 - 你的小隊與高級指揮小組</Chinese>
     <Spanish>Persistencia del jugador - Tu escuadra y tus equipos de Alto Mando</Spanish>
     <French>Persistance du joueur - Votre escouade et vos équipes du Haut commandement</French>
-    <Portuguese>Persistência do jogador - O seu esquadrão e as suas equipas de Alto Comando</Portuguese>
+    <Portuguese>Persistência do jogador - O seu esquadrão e as suas equipes de Alto Comando</Portuguese>
     <Russian>Сохранение игрока - ваше отделение и группы высшего командования</Russian>
 </Key>
 <Key ID="STR_ALIVE_PLAYER_HINT_SQUAD_SHORT">
@@ -238,22 +476,24 @@
     <Portuguese>O que um save guarda dos soldados que lidera</Portuguese>
     <Russian>Что сохраняется о бойцах, которыми вы командуете</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PLAYER_HINT_SQUAD_DESC">
     <English>With %3Store Position%4 on in %3Player Persistence%4, a save keeps the AI soldiers you lead as well as yourself.%1%1%2The AI in a group you lead come back with their kit, place, health and seat%1%2So do the teams you command through the High Command module, each soldier in their own team%1%2A soldier who was dead at the save stays gone, and one who joined during play is made again%1%1High Command teams stay live groups the whole mission, so the AI Commander never gives them orders.</English>
-    <Chinesesimp>在%3玩家持续性%4中开启%3储存位置%4后，存档除了保存你自己，也会保存你所带领的 AI 士兵。%1%1%2你所带领小组中的 AI 会恢复装备、位置、伤势和座位%1%2你通过高级指挥模组指挥的小组也是如此，每名士兵都回到自己的小组%1%2存档时已阵亡的士兵不会回来，游戏中加入的士兵会被重新生成%1%1高级指挥小组在整个任务中都保持为实时小组，因此 AI 指挥官永远不会向它们下达命令。</Chinesesimp>
+    <Chinesesimp>在%3玩家持久性%4中开启%3储存位置%4后，存档除了保存你自己，也会保存你所带领的 AI 士兵。%1%1%2你所带领小组中的 AI 会恢复装备、位置、伤势和座位%1%2你通过高级指挥模组指挥的小组也是如此，每名士兵都回到自己的小组%1%2存档时已阵亡的士兵不会回来，游戏中加入的士兵会被重新生成%1%1高级指挥小组在整个任务中都保持为实时小组，因此 AI 指挥官永远不会向它们下达命令。</Chinesesimp>
     <Chinese>在%3玩家持續性%4中開啟%3儲存位置%4後，存檔除了保存你自己，也會保存你所帶領的 AI 士兵。%1%1%2你所帶領小組中的 AI 會恢復裝備、位置、傷勢和座位%1%2你透過高級指揮模組指揮的小組也是如此，每名士兵都回到自己的小組%1%2存檔時已陣亡的士兵不會回來，遊戲中加入的士兵會被重新生成%1%1高級指揮小組在整個任務中都保持為即時小組，因此 AI 指揮官永遠不會向它們下達命令。</Chinese>
     <Spanish>Con %3Store Position%4 activado en %3Player Persistence%4, una partida guardada conserva a los soldados IA que diriges además de a ti.%1%1%2La IA de un grupo que diriges vuelve con su equipo, posición, salud y asiento%1%2Lo mismo ocurre con los equipos que mandas mediante el módulo High Command, cada soldado en su propio equipo%1%2Un soldado que estaba muerto al guardar no vuelve, y uno que se unió durante la partida se crea de nuevo%1%1Los equipos de Alto Mando siguen siendo grupos vivos toda la misión, así que el Comandante IA nunca les da órdenes.</Spanish>
     <French>Avec %3Store Position%4 activé dans %3Player Persistence%4, une sauvegarde garde les soldats IA que vous menez en plus de vous-même.%1%1%2L'IA d'un groupe que vous menez revient avec son équipement, sa position, sa santé et sa place%1%2Il en va de même pour les équipes que vous commandez avec le module High Command, chaque soldat dans sa propre équipe%1%2Un soldat mort au moment de la sauvegarde ne revient pas, et un soldat arrivé en cours de partie est recréé%1%1Les équipes du Haut commandement restent des groupes actifs pendant toute la mission, donc le Commandant IA ne leur donne jamais d'ordres.</French>
-    <Portuguese>Com %3Store Position%4 ativado em %3Player Persistence%4, um save guarda os soldados IA que lidera, além de si próprio.%1%1%2A IA de um grupo que lidera volta com o equipamento, a posição, a saúde e o lugar%1%2O mesmo acontece com as equipas que comanda através do módulo High Command, cada soldado na sua própria equipa%1%2Um soldado que estava morto no save não volta, e um que se juntou durante o jogo é criado de novo%1%1As equipas de Alto Comando continuam a ser grupos ativos durante toda a missão, por isso o Comandante IA nunca lhes dá ordens.</Portuguese>
+    <Portuguese>Com %3Armazenar posição%4 ativado em %3Persistência do jogador%4, um save guarda os soldados IA que você lidera, além de você mesmo.%1%1%2A IA de um grupo que você lidera volta com o equipamento, a posição, a saúde e o lugar%1%2O mesmo acontece com as equipes que você comanda através do módulo High Command, cada soldado na sua própria equipe%1%2Um soldado que estava morto no save não volta, e um que se juntou durante o jogo é criado de novo%1%1As equipes de Alto Comando continuam a ser grupos ativos durante toda a missão, por isso o Comandante IA nunca lhes dá ordens.</Portuguese>
     <Russian>Если в %3Player Persistence%4 включено %3Store Position%4, сохранение запоминает не только вас, но и бойцов ИИ, которыми вы командуете.%1%1%2ИИ в группе, которую вы ведёте, возвращаются со своим снаряжением, местом, здоровьем и местом в машине%1%2То же касается групп, которыми вы командуете через модуль High Command: каждый боец возвращается в свою группу%1%2Боец, погибший к моменту сохранения, не вернётся, а присоединившийся по ходу игры будет создан заново%1%1Группы высшего командования всю миссию остаются живыми группами, поэтому Командир ИИ никогда не отдаёт им приказы.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PLAYER_HINT_SQUAD_TIP">
     <English>A High Command team is kept when it is synced to a High Command - Subordinate module in the editor.</English>
     <Chinesesimp>在编辑器中与“High Command - Subordinate”模组同步的高级指挥小组才会被保留。</Chinesesimp>
     <Chinese>在編輯器中與「High Command - Subordinate」模組同步的高級指揮小組才會被保留。</Chinese>
     <Spanish>Un equipo de Alto Mando se conserva cuando está sincronizado en el editor con un módulo High Command - Subordinate.</Spanish>
     <French>Une équipe du Haut commandement est gardée lorsqu'elle est synchronisée dans l'éditeur avec un module High Command - Subordinate.</French>
-    <Portuguese>Uma equipa de Alto Comando é guardada quando está sincronizada no editor com um módulo High Command - Subordinate.</Portuguese>
+    <Portuguese>Uma equipe de Alto Comando é guardada quando está sincronizada no editor com um módulo High Command - Subordinate.</Portuguese>
     <Russian>Группа высшего командования сохраняется, если в редакторе она синхронизирована с модулем High Command - Subordinate.</Russian>
 </Key>
 </Container></Package></Project>
