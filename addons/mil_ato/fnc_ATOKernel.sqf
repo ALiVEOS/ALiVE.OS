@@ -1618,7 +1618,9 @@ private _fnc_routeEffects = {
                         // Whether players may use the aircraft, the module's setting.
                         case (_name isEqualTo "playerLock"): { [[_logic, "playersCanUseAircraft"] call MAINCLASS] };
                         case (_name isEqualTo "revealTargets"): {
-                            private _targets = if (count _tuple > 5 && {(_tuple select 5) isEqualType []}) then { _tuple select 5 } else { [] };
+                            // A recce only looks: the building it is sent to is where to look, not something to attack.
+                            // Handed over as a target, a jet with laser-guided bombs would bomb it.
+                            private _targets = if (count _tuple > 5 && {!((_tuple select 0) isEqualTo "Recce")} && {(_tuple select 5) isEqualType []}) then { _tuple select 5 } else { [] };
                             // Players were asked to mark the building: up to 3 minutes for that, less on a short
                             // operation. An aircraft that has dropped nothing is sent home after 60% of the time
                             // it was given, 2 minutes at least, and the attack needs the last 3 of those.
