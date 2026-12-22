@@ -196,7 +196,20 @@ switch(_operation) do {
                             params ["_vClass", ["_veh", objNull]];
                             if (_vClass == "") exitWith { ["HE"] };
                             private _ords = ALiVE_CS_cmdrOrdCache get _vClass;
-                            if (isNil "_ords" || {_ords isEqualTo [] && {!isNull _veh}}) then {
+                            // an empty answer asks the live gun again (#950) only when its kinds of magazine or its gunner
+                            // have changed since it was last asked: a rocket battery's rounds are none of HE, SMOKE or ILLUM,
+                            // so asking it on every 10 s pass held a frame for up to 0.7 s
+                            private _ask = isNil "_ords";
+                            private _seen = [];
+                            if (!isNull _veh && {_ask || {_ords isEqualTo []}}) then {
+                                private _mags = (magazinesAllTurrets _veh) apply { _x select 0 };
+                                _mags = _mags arrayIntersect _mags;
+                                _mags sort true;
+                                _seen = [_mags, alive gunner _veh];
+                                if (!(_seen isEqualTo (_veh getVariable ["ALiVE_CS_ordAsked", []]))) then { _ask = true };
+                            };
+                            if (_ask) then {
+                                if (!isNull _veh) then { _veh setVariable ["ALiVE_CS_ordAsked", _seen] };
                                 _ords = ([_vClass, _veh] select (!isNull _veh)) call ALiVE_fnc_GetArtyRounds;
                                 _ords = ["HE", "SMOKE", "ILLUM"] select { _x in _ords };
                                 ALiVE_CS_cmdrOrdCache set [_vClass, _ords];
