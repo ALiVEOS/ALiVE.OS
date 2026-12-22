@@ -96,6 +96,10 @@ if (_tested) then {
     _height = _height min (_typeRadius max _typeHeight);
     _area = _area max _wide;
 };
+if ((_settings param [4, 0]) > 0) then {
+    _height = _height min (_typeRadius max _typeHeight);
+    _area = _area max _wide;
+};
 
 // The guns, read once per class: every turret weapon that fires bullets or shells (not the
 // laser, not the flares), lightest round first, with the muzzle and fire mode to pull.
@@ -146,8 +150,8 @@ private _combatMode = combatMode _grp;
 
 // A type whose guns have not been tested with the aiming below keeps the plain station: the gunner aims by himself.
 if (!_tested) exitWith {
-    [_veh, _grp, _token, _keep, _keepArg, _height, _radius, _area, _fire, _guns, _combatMode] spawn {
-        params ["_veh", "_grp", "_token", "_keep", ["_keepArg", ""], "_height", "_radius", "_area", "_fire", "_guns", "_combatMode"];
+    [_veh, _grp, _token, _keep, _keepArg, _height, _radius, _area, _fire, _guns, _combatMode, _settings param [4, 0]] spawn {
+        params ["_veh", "_grp", "_token", "_keep", ["_keepArg", ""], "_height", "_radius", "_area", "_fire", "_guns", "_combatMode", "_below"];
 
         private _mySide = side _grp;
         private _busy = createHashMap;     // turret path (as text) -> time it is free again
@@ -186,6 +190,181 @@ if (!_tested) exitWith {
             };
         };
 
+        // The pilot's own guns, fixed out of the left side (the AC-47's miniguns). No gunner can point them, so they fire each time
+        // the turn brings them to within 1.5 degrees of an enemy, and each round is turned that last bit onto them.
+        // Where they point comes from the type's settings: weaponDirection answers [0,0,0] for them on a server.
+        _veh setVariable ["ALiVE_gunshipTrim", nil];
+        _veh setVariable ["ALiVE_gunshipRing", nil];
+        if (_fire && {_below > 0}) then {
+            [_veh, _token, _keep, _keepArg, _area, _mySide, _below, _height, _radius] spawn {
+                params ["_veh", "_token", "_keep", ["_keepArg", ""], "_area", "_mySide", "_below", "_height", "_radius"];
+                private _line = [-(cos _below), 0, -(sin _below)];
+                private _guns = [];
+                {
+                    private _wc = configFile >> "CfgWeapons" >> _x;
+                    private _mags = compatibleMagazines _x;
+                    private _mag = configFile >> "CfgMagazines" >> (_mags param [0, ""]);
+                    private _ammo = configFile >> "CfgAmmo" >> getText (_mag >> "ammo");
+                    if ((toLower getText (_ammo >> "simulation")) isEqualTo "shotbullet") then {
+                        private _speed = getNumber (_mag >> "initSpeed");
+                        private _own = getNumber (_wc >> "initSpeed");
+                        if (_own > 0) then { _speed = _own };
+                        if (_own < 0) then { _speed = _speed * abs _own };
+                        _guns pushBack [_x, (getArray (_wc >> "modes")) param [0, "this"], _speed max 100, _mags, (abs getNumber (_ammo >> "airFriction")) max 0.00001];
+                    };
+                } forEach (_veh weaponsTurret [-1]);
+
+                _veh setVariable ["ALiVE_gunshipAim", nil];
+                private _handler = _veh addEventHandler ["Fired", {
+                    params ["_veh", "_weapon", "", "", "", "", "_round"];
+                    (_veh getVariable ["ALiVE_gunshipAim", []]) params [["_tgt", objNull], ["_guns", []], ["_drag", 0.001], ["_until", 0]];
+                    // only the fixed guns, only at the enemy they were just fired at, and never one that is down or has given up
+                    if (isNull _round || {!local _round} || {isNull _tgt} || {!alive _tgt} || {captive _tgt} || {time > _until} || {!(_weapon in _guns)}
+                        || {isPlayer driver _veh} || {isPlayer currentPilot _veh}) exitWith {};
+                    private _vel = velocity _veh;
+                    private _own = (velocity _round) vectorDiff _vel;
+                    private _speed = vectorMagnitude _own;
+                    if (_speed < 100) exitWith {};
+                    private _from = getPosASL _round;
+                    private _aim = aimPos _tgt;
+                    private _d = _from distance _aim;
+                    private _tof = ((exp (_drag * _d)) - 1) / (_drag * _speed);
+                    private _dir = vectorNormalized (((_aim vectorAdd ((velocity _tgt) vectorMultiply _tof)) vectorAdd [0, 0, 3.8 * _tof * _tof]) vectorDiff ((_vel vectorMultiply (_d / _speed)) vectorAdd _from));
+                    // never more than 2 degrees: a round further off than that flies as it left the gun
+                    if ((_dir vectorDotProduct vectorNormalized _own) < cos 2) exitWith {};
+                    // some spread, within 0.3 degrees: 5 m at 900 m
+                    private _across = vectorNormalized (_dir vectorCrossProduct [0, 0, 1]);
+                    private _angle = random 360;
+                    private _wide = (tan 0.3) * sqrt random 1;
+                    _dir = vectorNormalized ((_dir vectorAdd (_across vectorMultiply (_wide * cos _angle))) vectorAdd ((_across vectorCrossProduct _dir) vectorMultiply (_wide * sin _angle)));
+                    _round setVelocity (_vel vectorAdd (_dir vectorMultiply _speed));
+                }];
+
+                private _enemies = [];
+                private _next = 0;
+                private _gaps = [];
+                private _wanted = 30;
+                private _laps = 0;
+                private _foe = objNull;
+                private _last = objNull;
+                private _names = _guns apply { _x select 0 };
+                private _foeAt = time;
+                while {
+                    alive _veh && {alive driver _veh}
+                    && {(_veh getVariable ["ALiVE_gunshipStation", []]) isEqualTo _token}
+                    && {[_veh, _keepArg] call _keep}
+                } do {
+                    private _pilot = driver _veh;
+                    if (time > _next) then {
+                        _next = time + 1;
+                        private _centre = _veh getVariable ["ALiVE_gunshipCentre", getPosATL _veh];
+                        // the area has moved on (an escort): so does the circle
+                        if (((_veh getVariable ["ALiVE_gunshipRing", _centre]) distance2D _centre) > _area + 200) then { _veh setVariable ["ALiVE_gunshipRing", nil]; _gaps = [] };
+                        // no friendly troops or crewed friendly vehicles within 100 m, and no civilians within 50 m
+                        _enemies = if (isPlayer _pilot || {(_veh distance2D _centre) > 1500}) then { [] } else {
+                            (_centre nearEntities [["CAManBase", "Car", "Tank", "StaticWeapon", "Ship"], _area]) select {
+                                alive _x && {!captive _x} && {(_mySide getFriend (side _x)) < 0.6}
+                                && {_x isKindOf "CAManBase" || {(crew _x) findIf { alive _x && {!captive _x} } > -1}}
+                                && {((_x nearEntities [["CAManBase", "LandVehicle", "StaticWeapon", "Air", "Ship"], 100]) findIf {
+                                    alive _x && {side _x != civilian} && {(_mySide getFriend (side _x)) >= 0.6}
+                                    && {_x isKindOf "CAManBase" || {(crew _x) findIf { alive _x } > -1}}
+                                }) == -1}
+                                // an enemy who has given up counts as a civilian too, and does not shield the rest of the squad
+                                && {((_x nearEntities [["CAManBase", "LandVehicle", "Air", "Ship"], 50]) findIf { alive _x && {side _x == civilian}
+                                    && {!captive _x || {(_mySide getFriend ([east, west, independent] param [getNumber (configOf _x >> "side"), civilian])) >= 0.6}}
+                                    && {_x isKindOf "CAManBase" || {(crew _x) findIf { alive _x } > -1}} }) == -1}
+                            }
+                        };
+                        // rifle rounds do nothing to a tank, so it is fired at only when there is nothing else
+                        private _soft = _enemies select { !(_x isKindOf "Tank") };
+                        if (_soft isNotEqualTo []) then { _enemies = _soft };
+                        // none to fire at with the guns empty
+                        if ((magazinesAllTurrets _veh) findIf { private _m = _x; (_m select 1) isEqualTo [-1] && {(_m select 2) > 0} && {(_guns findIf { (_m select 0) in (_x select 3) }) > -1} } == -1) then { _enemies = [] };
+                        if (_enemies isEqualTo []) then {
+                            // a minute without an enemy and it is back at the height and circle it was given
+                            _gaps = [];
+                            if (time - _foeAt > 60) then { _veh setVariable ["ALiVE_gunshipTrim", nil]; _veh setVariable ["ALiVE_gunshipRing", nil] };
+                        } else {
+                            _foeAt = time;
+                            (_guns select 0) params ["", "", "_speed", "", "_drag"];
+                            // The rounds keep the aircraft's own speed, so on an even circle they come down on a ring round its
+                            // middle (68 m at 226 km/h) and never on the middle. The circle is moved over by that much, so that
+                            // the ring runs through one of the enemies. Two laps for each, one when that enemy is gone.
+                            private _ring = _veh getVariable ["ALiVE_gunshipRing", []];
+                            if ((_veh distance2D _centre) < _radius + ([400, 100] select (_ring isEqualTo [])) && {_ring isEqualTo [] || {_laps >= 2} || {_laps == 1 && {!(_foe in _enemies)}}}) then {
+                                _foe = selectRandom _enemies;
+                                _laps = 0;
+                                private _wide = (vectorMagnitude velocity _veh) * (sqrt (_radius * _radius + _height * _height)) / _speed;
+                                _ring = _foe getPos [_wide min 90, _foe getDir _centre];
+                                _veh setVariable ["ALiVE_gunshipRing", _ring];
+                            };
+                            // How far the guns point above (minus) or below the middle of its circle, in degrees. The bank is the
+                            // pilot's, and a degree or two of it had the guns pass over everybody on every lap: a lap's average
+                            // moves it up or down until they cross. A degree is about 20 m of height.
+                            private _flat = if (_ring isEqualTo []) then { 1 } else { (_veh distance2D _ring) max 1 };
+                            if (_ring isNotEqualTo [] && {_flat < _radius + 300} && {abs ((_veh getRelDir _ring) - 270) < 25}) then {
+                                private _down = ((getPosASL _veh) select 2) - ((getTerrainHeightASL _ring) max 0);
+                                private _d = sqrt (_flat * _flat + _down * _down);
+                                private _tof = ((exp (_drag * _d)) - 1) / (_drag * _speed);
+                                _gaps pushBack ((asin -((_veh vectorModelToWorldVisual _line) select 2)) - ((_down - 4 * _tof * _tof) atan2 _flat));
+                                if (count _gaps >= _wanted) then {
+                                    // the first time after half a lap, then a whole one, as sloping ground evens out over a lap
+                                    if (_wanted == 70) then { _laps = _laps + 1 };
+                                    _wanted = 70;
+                                    private _mean = 0;
+                                    { _mean = _mean + _x / count _gaps } forEach _gaps;
+                                    _gaps = [];
+                                    _veh setVariable ["ALiVE_gunshipTrim", (((_veh getVariable ["ALiVE_gunshipTrim", 0]) + 15 * _mean) max -150) min 60];
+                                };
+                            };
+                        };
+                    };
+                    if (_enemies isNotEqualTo [] && {!isPlayer _pilot} && {!isPlayer currentPilot _veh}) then {
+                        private _dir = _veh vectorModelToWorldVisual _line;
+                        private _from = getPosASL _veh;
+                        private _vel = velocity _veh;
+                        {
+                            _x params ["_w", "_mode", "_speed", "_mags", "_drag"];
+                            // where it has to point: its rounds leave with the aircraft's own speed, and the air slows them on the
+                            // way, so they take longer and drop further. 1 degree is 16 m at 940 m
+                            private _fnc_on = {
+                                private _aim = aimPos _x;
+                                private _d = _from distance _aim;
+                                private _tof = ((exp (_drag * _d)) - 1) / (_drag * _speed);
+                                private _lead = ((_aim vectorAdd ((velocity _x) vectorMultiply _tof)) vectorDiff (_vel vectorMultiply (_d / _speed))) vectorAdd [0, 0, 3.8 * _tof * _tof];
+                                alive _x && {!captive _x} && {(_dir vectorDotProduct (vectorNormalized (_lead vectorDiff _from))) > cos 1.5}
+                            };
+                            // the one it is already firing at for as long as the gun is on them, then the next
+                            private _on = _enemies find _last;
+                            if (_on > -1 && {!(_last call { private _x = _this; call _fnc_on })}) then { _on = -1 };
+                            if (_on == -1) then { _on = _enemies findIf _fnc_on };
+                            // rounds left are read from the magazines: the ammo command answers 0 for these guns
+                            if (_on > -1 && {(magazinesAllTurrets _veh) findIf { (_x select 1) isEqualTo [-1] && {(_x select 2) > 0} && {(_x select 0) in _mags} } > -1}) then {
+                                _last = _enemies select _on;
+                                _veh setVariable ["ALiVE_gunshipTarget", [_last, _w]];
+                                _veh setVariable ["ALiVE_gunshipAim", [_last, _names, _drag, time + 0.5]];
+                                _pilot forceWeaponFire [_w, _mode];
+                            };
+                        } forEach _guns;
+                    };
+                    sleep 0.02;
+                };
+                if (!isNull _veh) then {
+                    _veh removeEventHandler ["Fired", _handler];
+                    if ((_veh getVariable ["ALiVE_gunshipStation", _token]) isEqualTo _token) then { _veh setVariable ["ALiVE_gunshipAim", nil] };
+                };
+                // back to the height it was given. Not when a newer station has it, nor on an order that sets a height of its own
+                if (alive _veh && {!isNil { _veh getVariable "ALiVE_gunshipTrim" }}
+                    && {_veh getVariable ["ALIVE_CombatSupport", false]} // the Air Commander sets its own heights
+                    && {(_veh getVariable ["ALiVE_gunshipStation", _token]) isEqualTo _token}
+                    && {!((((_veh getVariable ["NEO_radioCurrentTask", []]) param [0, ""])) in ["ATTACK RUN", "ATTACK GROUND", "SAD"])}) then {
+                    _veh setVariable ["ALiVE_gunshipTrim", nil];
+                    _veh flyInHeight _height;
+                };
+            };
+        };
+
+        private _placed = []; // where its circle was last put, as the game may move a waypoint a little
         while {
             alive _veh
             && {canMove _veh}
@@ -196,18 +375,23 @@ if (!_tested) exitWith {
             private _centre = _veh getVariable ["ALiVE_gunshipCentre", getPosATL _veh];
 
             // ---- the orbit ----
-            _veh flyInHeight _height;
+            // height above the ground below it, never lower than 450 m on account of the pilot's fixed guns
+            _veh flyInHeight (if (_below > 0) then { (_height + (_veh getVariable ["ALiVE_gunshipTrim", 0])) max (_height min 450) } else { _height });
             _grp setCombatMode "BLUE";
             private _wpIndex = currentWaypoint _grp;
             private _wps = waypoints _grp;
             private _wp = if (_wpIndex < count _wps) then { _wps select _wpIndex } else { [] };
-            if (_wp isNotEqualTo [] && {waypointType _wp == "LOITER"} && {((waypointPosition _wp) distance2D _centre) < 500}) then {
+            // a pilot who fires has the circle beside an enemy (see the guns above), and over the target again when there is none
+            private _over = if (_below > 0) then { _veh getVariable ["ALiVE_gunshipRing", _centre] } else { _centre };
+            private _near = if (_below <= 0) then { 500 } else { [100, 25] select (!isNil { _veh getVariable "ALiVE_gunshipRing" }) };
+            if (_wp isNotEqualTo [] && {waypointType _wp == "LOITER"} && {(([waypointPosition _wp, _placed] select (_below > 0 && {_placed isNotEqualTo []})) distance2D _over) < _near}) then {
                 if (waypointLoiterType _wp != "CIRCLE_L") then { _wp setWaypointLoiterType "CIRCLE_L" };
                 if (waypointLoiterRadius _wp != _radius) then { _wp setWaypointLoiterRadius _radius };
             } else {
                 // nobody else has given it an orbit here: one of its own, which the pilot takes over from any move order
                 for "_i" from (count _wps - 1) to 0 step -1 do { deleteWaypoint [_grp, _i] };
-                private _new = _grp addWaypoint [_centre, 0];
+                private _new = _grp addWaypoint [_over, 0];
+                _placed = +_over;
                 _new setWaypointType "LOITER";
                 _new setWaypointLoiterType "CIRCLE_L";
                 _new setWaypointLoiterRadius _radius;

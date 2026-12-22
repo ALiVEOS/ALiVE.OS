@@ -445,11 +445,12 @@ NEO_fnc_casOrderedAway = {
     [_veh getVariable ["NEO_radioCasNewTask", []], _veh getVariable ["NEO_radioCurrentTask", []]] findIf { !((_x param [0, "RTB"]) in ["", "RTB"]) } > -1
 };
 
-// The gunship settings of an aircraft whose side guns have been tested (ALiVE_gunshipTypes), or [] for every other aircraft.
+// The gunship settings of an aircraft whose side guns have been tested (ALiVE_gunshipTypes: fourth value true, or a fifth
+// value for fixed guns), or [] for every other aircraft.
 NEO_fnc_casSideGuns = {
     params ["_veh"];
     private _set = if (isNil "ALiVE_fnc_gunshipStation") then { [] } else { [_veh] call ALiVE_fnc_gunshipStation };
-    [[], _set] select ((_set param [3, false]) isEqualTo true)
+    [[], _set] select ((_set param [3, false]) isEqualTo true || {(_set param [4, 0]) > 0})
 };
 // The gunship settings of an aircraft that is put on its stand from the air (fourth value true or "home"), or [].
 NEO_fnc_casGunshipHome = {

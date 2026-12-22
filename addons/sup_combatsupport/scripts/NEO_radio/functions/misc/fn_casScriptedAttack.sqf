@@ -63,6 +63,10 @@ if (_gunship isNotEqualTo []) exitWith {
     private _there = -1;
     private _clearSince = -1;
     private _home = "";
+    // fixed side guns (fifth value) are the pilot's, and "weapons" does not name those
+    private _fixed = if ((_gunship param [4, 0]) > 0) then {
+        (_veh weaponsTurret [-1]) select { (toLower getText (configFile >> "CfgAmmo" >> getText (configFile >> "CfgMagazines" >> ((compatibleMagazines _x) param [0, ""]) >> "ammo") >> "simulation")) isEqualTo "shotbullet" }
+    } else { [] };
     waitUntil {
         sleep 3;
         if (alive _veh) then {
@@ -72,7 +76,7 @@ if (_gunship isNotEqualTo []) exitWith {
             if (_there < 0 && {(((getPosATL _veh) select 2) min ((getPosASL _veh) select 2)) > 300} && {(_veh distance2D _posCas) < ((_radiusCas max (_gunship select 1)) + 800)}) then { _there = time; _end = time + 300 };
             if (_foes > -1) then { _clearSince = -1 } else { if (_clearSince < 0) then { _clearSince = time } };
             _home = switch (true) do {
-                case (([_veh] call NEO_fnc_casUsableWeapons) findIf { ([_veh, _x] call NEO_fnc_casWeaponAmmo) > 0 } == -1): { "AMMO" };
+                case ((([_veh] call NEO_fnc_casUsableWeapons) + _fixed) findIf { ([_veh, _x] call NEO_fnc_casWeaponAmmo) > 0 } == -1): { "AMMO" };
                 case ((fuel _veh) < 0.2): { "FUEL" };
                 case ((damage _veh) > 0.5): { "DAMAGE" };
                 default { "" };
