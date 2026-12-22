@@ -548,13 +548,28 @@ switch (_op) do {
         private _stores = [];
         private _now = [];
         private _copyMs = diag_tickTime;
+        private _written = missionNamespace getVariable ["ALiVE_storeFile_written", createHashMap];
         isNil {
             ALiVE_storeFile_wrDirty = false;
             ALiVE_storeFile_wrDue = nil;
             ALiVE_storeFile_wrSince = nil;
             _now = systemTimeUTC;
             {
-                private _value = if (_useMission && {!isNil {missionProfileNamespace getVariable _x}}) then { missionProfileNamespace getVariable _x } else { profileNamespace getVariable _x };
+                // From the file a load takes it from (see "get"), or as saved this session. The mission's own file used to win
+                // whenever it held the name: after a session that could not write it, the newest save is in the shared file, and
+                // until each part was saved again the copy went out with the older one.
+                private _shared = profileNamespace getVariable _x;
+                private _fromOwn = _useMission && {!isNil {missionProfileNamespace getVariable _x}}
+                    && {(missionProfileNamespace getVariable [WIPED(_x), 0]) >= (profileNamespace getVariable [WIPE_COUNT, 0])}
+                    && {
+                        _x in _written || {
+                            [missionProfileNamespace getVariable _x] call ALiVE_fnc_isHash && {
+                                isNil "_shared" || {!([_shared] call ALiVE_fnc_isHash)}
+                                || {!([profileNamespace getVariable [STAMP(_x), []], missionProfileNamespace getVariable [STAMP(_x), []]] call _fnc_later)}
+                            }
+                        }
+                    };
+                private _value = if (_fromOwn) then { missionProfileNamespace getVariable _x } else { profileNamespace getVariable _x };
                 // (a plain text value needs no copy, and + would stop on it: only arrays are copied)
                 if (!isNil "_value") then { _stores pushBack [_x, if (_value isEqualType []) then { +_value } else { _value }] };
             } forEach (keys (missionNamespace getVariable ["ALiVE_storeFile_wrAll", createHashMap]));
