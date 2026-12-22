@@ -57,7 +57,7 @@ class AliveMenuModal
         class AliveMenuFull_subMenuAbortButton : AliveUI_RscButton
         {
             idc = 13103;
-            text = "Close";
+            text = "$STR_ALIVE_WIN_CLOSE";
             x = 0.3 * safezoneW + safezoneX;
             y = (0.7 + 0.031) * safezoneH + safezoneY;
             w = 0.4 * safezoneW;

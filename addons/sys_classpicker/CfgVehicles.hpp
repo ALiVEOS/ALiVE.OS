@@ -23,7 +23,7 @@ class CfgVehicles {
 
         class Attributes : AttributesBase
         {
-            class HDR_GENERAL : ALiVE_ModuleSubTitle { property = "ALiVE_sys_classpicker_HDR_GENERAL"; displayName = "GENERAL"; };
+            class HDR_GENERAL : ALiVE_ModuleSubTitle { property = "ALiVE_sys_classpicker_HDR_GENERAL"; displayName = "$STR_ALIVE_HDR_GENERAL"; };
 
             class pickerKinds : Combo
             {
@@ -35,9 +35,9 @@ class CfgVehicles {
                 defaultValue = """buildings""";
                 class Values
                 {
-                    class Buildings { name = "Buildings"; value = "buildings"; default = 1; };
-                    class Vehicles  { name = "Vehicles";  value = "vehicles"; };
-                    class Units     { name = "Units";     value = "units"; };
+                    class Buildings { name = "$STR_ALIVE_OPT_BUILDINGS"; value = "buildings"; default = 1; };
+                    class Vehicles  { name = "$STR_ALIVE_OPT_VEHICLES";  value = "vehicles"; };
+                    class Units     { name = "$STR_ALIVE_OPT_UNITS";     value = "units"; };
                 };
             };
 
@@ -61,8 +61,8 @@ class CfgVehicles {
                 defaultValue = """true""";
                 class Values
                 {
-                    class Yes { name = "Yes"; value = "true"; default = 1; };
-                    class No  { name = "No";  value = "false"; };
+                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = "true"; default = 1; };
+                    class No  { name = "$STR_ALIVE_OPT_NO";  value = "false"; };
                 };
             };
 
@@ -76,8 +76,8 @@ class CfgVehicles {
                 defaultValue = """false""";
                 class Values
                 {
-                    class Yes { name = "Yes"; value = "true"; };
-                    class No  { name = "No";  value = "false"; default = 1; };
+                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = "true"; };
+                    class No  { name = "$STR_ALIVE_OPT_NO";  value = "false"; default = 1; };
                 };
             };
 
@@ -91,13 +91,13 @@ class CfgVehicles {
                 defaultValue = """apply""";
                 class Values
                 {
-                    class Apply  { name = "Apply to synced modules"; value = "apply"; default = 1; };
-                    class Remind { name = "Remind me";                   value = "remind"; };
-                    class Off    { name = "Do nothing";                value = "off"; };
+                    class Apply  { name = "$STR_ALIVE_OPT_APPLY_TO_SYNCED_MODULES"; value = "apply"; default = 1; };
+                    class Remind { name = "$STR_ALIVE_OPT_REMIND_ME";                   value = "remind"; };
+                    class Off    { name = "$STR_ALIVE_OPT_DO_NOTHING";                value = "off"; };
                 };
             };
 
-            class HDR_LABELS : ALiVE_ModuleSubTitle { property = "ALiVE_sys_classpicker_HDR_LABELS"; displayName = "LABELS"; };
+            class HDR_LABELS : ALiVE_ModuleSubTitle { property = "ALiVE_sys_classpicker_HDR_LABELS"; displayName = "$STR_ALIVE_HDR_LABELS"; };
 
             class pickerLabelSize : Edit
             {

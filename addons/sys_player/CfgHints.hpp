@@ -3,7 +3,7 @@ class CfgHints
     class PREFIX
     {
         // Topic title (displayed only in topic listbox in Field Manual)
-        displayName = "ALiVE Mod";
+        displayName = "$STR_ALIVE_NAME_ALIVE_MOD";
         // What a player save keeps of the soldiers a player leads: their squad and their High Command teams
         class sys_player_squad
         {

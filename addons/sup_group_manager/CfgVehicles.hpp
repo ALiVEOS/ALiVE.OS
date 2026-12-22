@@ -33,7 +33,7 @@ class CfgVehicles {
                 author = MODULE_AUTHOR;
                 class Attributes : AttributesBase
                 {
-                        class HDR_UNITS : ALiVE_ModuleSubTitle { property = "ALiVE_sup_recruit_HDR_UNITS"; displayName = "UNITS"; };
+                        class HDR_UNITS : ALiVE_ModuleSubTitle { property = "ALiVE_sup_recruit_HDR_UNITS"; displayName = "$STR_ALIVE_HDR_UNITS"; };
                         class unitClasses : Edit
                         {
                                 property = "ALiVE_sup_recruit_unitClasses";
@@ -57,11 +57,11 @@ class CfgVehicles {
                                 defaultValue = """0""";
                                 class Values
                                 {
-                                        class Default { name = "Game default"; value = "0"; };
-                                        class Low     { name = "Low (0.3)";    value = "0.3"; };
-                                        class Medium  { name = "Medium (0.5)"; value = "0.5"; };
-                                        class High    { name = "High (0.7)";   value = "0.7"; };
-                                        class Elite   { name = "Elite (1.0)";  value = "1"; };
+                                        class Default { name = "$STR_ALIVE_OPT_GAME_DEFAULT"; value = "0"; };
+                                        class Low     { name = "$STR_ALIVE_OPT_LOW_0_3";    value = "0.3"; };
+                                        class Medium  { name = "$STR_ALIVE_OPT_MEDIUM_0_5"; value = "0.5"; };
+                                        class High    { name = "$STR_ALIVE_OPT_HIGH_0_7";   value = "0.7"; };
+                                        class Elite   { name = "$STR_ALIVE_OPT_ELITE_1_0";  value = "1"; };
                                 };
                         };
                         // #1148: recruits get better with kills and time alive, up to a cap; a player save keeps it
@@ -73,8 +73,8 @@ class CfgVehicles {
                                 defaultValue = """true""";
                                 class Values
                                 {
-                                        class No  { name = "No";  value = "false"; };
-                                        class Yes { name = "Yes"; value = "true"; };
+                                        class No  { name = "$STR_ALIVE_OPT_NO";  value = "false"; };
+                                        class Yes { name = "$STR_ALIVE_OPT_YES"; value = "true"; };
                                 };
                         };
                         class recruitSkillCap : Edit
@@ -86,7 +86,7 @@ class CfgVehicles {
                                 typeName = "STRING";
                                 ALiVE_showWhen[] = {{"recruitExperience", "is", "true"}};
                         };
-                        class HDR_VEHICLES : ALiVE_ModuleSubTitle { property = "ALiVE_sup_recruit_HDR_VEHICLES"; displayName = "VEHICLES"; };
+                        class HDR_VEHICLES : ALiVE_ModuleSubTitle { property = "ALiVE_sup_recruit_HDR_VEHICLES"; displayName = "$STR_ALIVE_HDR_VEHICLES"; };
                         class vehicleClasses : Edit
                         {
                                 property = "ALiVE_sup_recruit_vehicleClasses";
@@ -103,7 +103,7 @@ class CfgVehicles {
                                 defaultValue = """2""";
                                 typeName = "NUMBER";
                         };
-                        class HDR_SPAWNING : ALiVE_ModuleSubTitle { property = "ALiVE_sup_recruit_HDR_SPAWNING"; displayName = "SPAWNING"; };
+                        class HDR_SPAWNING : ALiVE_ModuleSubTitle { property = "ALiVE_sup_recruit_HDR_SPAWNING"; displayName = "$STR_ALIVE_HDR_SPAWNING"; };
                         class spawnPoints : Edit
                         {
                                 property = "ALiVE_sup_recruit_spawnPoints";
@@ -120,7 +120,7 @@ class CfgVehicles {
                                 typeName = "NUMBER";
                                 ALiVE_showWhen[] = {{"spawnPoints", "filled"}};
                         };
-                        class HDR_FORCEPOOL : ALiVE_ModuleSubTitle { property = "ALiVE_sup_recruit_HDR_FORCEPOOL"; displayName = "FORCE POOL"; };
+                        class HDR_FORCEPOOL : ALiVE_ModuleSubTitle { property = "ALiVE_sup_recruit_HDR_FORCEPOOL"; displayName = "$STR_ALIVE_HDR_FORCE_POOL"; };
                         class unitCost : Edit
                         {
                                 property = "ALiVE_sup_recruit_unitCost";
@@ -144,7 +144,7 @@ class CfgVehicles {
                                 tooltip = "$STR_ALIVE_RECRUIT_COST_CLASSES_COMMENT";
                                 defaultValue = """""";
                         };
-                        class HDR_OPTIONS : ALiVE_ModuleSubTitle { property = "ALiVE_sup_recruit_HDR_OPTIONS"; displayName = "OPTIONS"; };
+                        class HDR_OPTIONS : ALiVE_ModuleSubTitle { property = "ALiVE_sup_recruit_HDR_OPTIONS"; displayName = "$STR_ALIVE_HDR_OPTIONS"; };
                         class recruitCode : Edit
                         {
                                 property = "ALiVE_sup_recruit_recruitCode";
@@ -173,9 +173,9 @@ class CfgVehicles {
                                 defaultValue = """true""";
                                 class Values
                                 {
-                                        class Yes { name = "Yes"; value = "true"; };
+                                        class Yes { name = "$STR_ALIVE_OPT_YES"; value = "true"; };
                                         class Base { name = "$STR_ALIVE_RECRUIT_DISMISS_BASE"; value = "base"; };
-                                        class No  { name = "No";  value = "false"; };
+                                        class No  { name = "$STR_ALIVE_OPT_NO";  value = "false"; };
                                 };
                         };
                         // what a recruit dismissed at a Logistics Hub gives back (arismagicgr, #1225)
@@ -201,8 +201,8 @@ class CfgVehicles {
                                 defaultValue = """true""";
                                 class Values
                                 {
-                                        class Yes { name = "Yes"; value = "true"; };
-                                        class No  { name = "No";  value = "false"; };
+                                        class Yes { name = "$STR_ALIVE_OPT_YES"; value = "true"; };
+                                        class No  { name = "$STR_ALIVE_OPT_NO";  value = "false"; };
                                 };
                         };
                         class syncedTemplates : Combo
@@ -213,8 +213,8 @@ class CfgVehicles {
                                 defaultValue = """false""";
                                 class Values
                                 {
-                                        class No  { name = "No";  value = "false"; };
-                                        class Yes { name = "Yes"; value = "true"; };
+                                        class No  { name = "$STR_ALIVE_OPT_NO";  value = "false"; };
+                                        class Yes { name = "$STR_ALIVE_OPT_YES"; value = "true"; };
                                 };
                         };
                         // Who may use it by rank, slot or a condition of the mission's own (Jman 27 Nov 2026, AshTray and A. Ares on Discord).
@@ -231,12 +231,12 @@ class CfgVehicles {
                             {
                                 class any { name = "$STR_ALIVE_ACCESS_RANK_ANY"; value = "ANY"; default = 1; };
                                 class leader { name = "$STR_ALIVE_ACCESS_RANK_LEADER"; value = "LEADER"; };
-                                class corporal { name = "Corporal"; value = "CORPORAL"; };
-                                class sergeant { name = "Sergeant"; value = "SERGEANT"; };
-                                class lieutenant { name = "Lieutenant"; value = "LIEUTENANT"; };
-                                class captain { name = "Captain"; value = "CAPTAIN"; };
-                                class major { name = "Major"; value = "MAJOR"; };
-                                class colonel { name = "Colonel"; value = "COLONEL"; };
+                                class corporal { name = "$STR_ALIVE_OPT_CORPORAL"; value = "CORPORAL"; };
+                                class sergeant { name = "$STR_ALIVE_OPT_SERGEANT"; value = "SERGEANT"; };
+                                class lieutenant { name = "$STR_ALIVE_OPT_LIEUTENANT"; value = "LIEUTENANT"; };
+                                class captain { name = "$STR_ALIVE_OPT_CAPTAIN"; value = "CAPTAIN"; };
+                                class major { name = "$STR_ALIVE_OPT_MAJOR"; value = "MAJOR"; };
+                                class colonel { name = "$STR_ALIVE_OPT_COLONEL"; value = "COLONEL"; };
                             };
                         };
                         class access_slots : Edit
@@ -279,7 +279,7 @@ class CfgVehicles {
                 author = MODULE_AUTHOR;
                 class Attributes : AttributesBase
                 {
-                        class HDR_POINTS : ALiVE_ModuleSubTitle { property = "ALiVE_sup_rally_HDR_POINTS"; displayName = "RALLY POINTS"; };
+                        class HDR_POINTS : ALiVE_ModuleSubTitle { property = "ALiVE_sup_rally_HDR_POINTS"; displayName = "$STR_ALIVE_HDR_RALLY_POINTS"; };
                         class rallyClasses : Edit
                         {
                                 property = "ALiVE_sup_rally_rallyClasses";
@@ -295,10 +295,10 @@ class CfgVehicles {
                                 defaultValue = """2""";
                                 class Values
                                 {
-                                        class Off { name = "Off"; value = "0"; };
-                                        class T1  { name = "From tier 1 (as soon as it's deployed)"; value = "1"; };
-                                        class T2  { name = "From tier 2"; value = "2"; };
-                                        class T3  { name = "From tier 3"; value = "3"; };
+                                        class Off { name = "$STR_ALIVE_OPT_OFF"; value = "0"; };
+                                        class T1  { name = "$STR_ALIVE_OPT_FROM_TIER_1_AS_SOON_AS_IT_S_DEPLOYED"; value = "1"; };
+                                        class T2  { name = "$STR_ALIVE_OPT_FROM_TIER_2"; value = "2"; };
+                                        class T3  { name = "$STR_ALIVE_OPT_FROM_TIER_3"; value = "3"; };
                                 };
                         };
                         class rallyHQs : Combo
@@ -309,8 +309,8 @@ class CfgVehicles {
                                 defaultValue = """true""";
                                 class Values
                                 {
-                                        class Yes { name = "Yes"; value = "true"; };
-                                        class No  { name = "No";  value = "false"; };
+                                        class Yes { name = "$STR_ALIVE_OPT_YES"; value = "true"; };
+                                        class No  { name = "$STR_ALIVE_OPT_NO";  value = "false"; };
                                 };
                         };
                         class rallySide : Combo
@@ -321,10 +321,10 @@ class CfgVehicles {
                                 defaultValue = """ANY""";
                                 class Values
                                 {
-                                        class Any    { name = "Any side"; value = "ANY"; };
+                                        class Any    { name = "$STR_ALIVE_OPT_ANY_SIDE"; value = "ANY"; };
                                         class Blufor { name = "BLUFOR"; value = "WEST"; };
                                         class Opfor  { name = "OPFOR"; value = "EAST"; };
-                                        class Indfor { name = "Independent"; value = "GUER"; };
+                                        class Indfor { name = "$STR_ALIVE_OPT_INDEPENDENT"; value = "GUER"; };
                                 };
                         };
                         // placed rally points can be overrun too (A. Ares on Discord, 27 Oct)
@@ -354,8 +354,8 @@ class CfgVehicles {
                                 defaultValue = """false""";
                                 class Values
                                 {
-                                        class No  { name = "No";  value = "false"; };
-                                        class Yes { name = "Yes"; value = "true"; };
+                                        class No  { name = "$STR_ALIVE_OPT_NO";  value = "false"; };
+                                        class Yes { name = "$STR_ALIVE_OPT_YES"; value = "true"; };
                                 };
                         };
                         // a placed one's object deleted when it is overrun (A. Ares on Discord, 27 Oct)
@@ -367,11 +367,11 @@ class CfgVehicles {
                                 defaultValue = """false""";
                                 class Values
                                 {
-                                        class No  { name = "No";  value = "false"; };
-                                        class Yes { name = "Yes"; value = "true"; };
+                                        class No  { name = "$STR_ALIVE_OPT_NO";  value = "false"; };
+                                        class Yes { name = "$STR_ALIVE_OPT_YES"; value = "true"; };
                                 };
                         };
-                        class HDR_TRAVEL : ALiVE_ModuleSubTitle { property = "ALiVE_sup_rally_HDR_TRAVEL"; displayName = "TRAVEL RULES"; };
+                        class HDR_TRAVEL : ALiVE_ModuleSubTitle { property = "ALiVE_sup_rally_HDR_TRAVEL"; displayName = "$STR_ALIVE_HDR_TRAVEL_RULES"; };
                         class squadRadius : Edit
                         {
                                 property = "ALiVE_sup_rally_squadRadius";
@@ -388,10 +388,10 @@ class CfgVehicles {
                                 defaultValue = """BOTH""";
                                 class Values
                                 {
-                                        class Both { name = "Both ends"; value = "BOTH"; };
-                                        class Dest { name = "Destination only"; value = "DEST"; };
-                                        class Here { name = "Where you are only"; value = "HERE"; };
-                                        class Off  { name = "Off"; value = "OFF"; };
+                                        class Both { name = "$STR_ALIVE_OPT_BOTH_ENDS"; value = "BOTH"; };
+                                        class Dest { name = "$STR_ALIVE_OPT_DESTINATION_ONLY"; value = "DEST"; };
+                                        class Here { name = "$STR_ALIVE_OPT_WHERE_YOU_ARE_ONLY"; value = "HERE"; };
+                                        class Off  { name = "$STR_ALIVE_OPT_OFF"; value = "OFF"; };
                                 };
                         };
                         class enemyRadius : Edit
@@ -410,7 +410,7 @@ class CfgVehicles {
                                 defaultValue = """60""";
                                 typeName = "NUMBER";
                         };
-                        class HDR_LEADER : ALiVE_ModuleSubTitle { property = "ALiVE_sup_rally_HDR_LEADER"; displayName = "LEADER RALLY POINTS"; };
+                        class HDR_LEADER : ALiVE_ModuleSubTitle { property = "ALiVE_sup_rally_HDR_LEADER"; displayName = "$STR_ALIVE_HDR_LEADER_RALLY_POINTS"; };
                         class leaderRally : Combo
                     {
                             property = "ALiVE_sup_rally_leaderRally";
@@ -419,7 +419,7 @@ class CfgVehicles {
                             defaultValue = """OFF""";
                             class Values
                             {
-                                    class Off   { name = "Off"; value = "OFF"; };
+                                    class Off   { name = "$STR_ALIVE_OPT_OFF"; value = "OFF"; };
                                     class Group { name = "$STR_ALIVE_RALLY_LEADER_GROUP"; value = "GROUP"; };
                                     class Side  { name = "$STR_ALIVE_RALLY_LEADER_SIDE"; value = "SIDE"; };
                             };
@@ -451,8 +451,8 @@ class CfgVehicles {
                             defaultValue = """false""";
                             class Values
                             {
-                                    class No  { name = "No";  value = "false"; };
-                                    class Yes { name = "Yes"; value = "true"; };
+                                    class No  { name = "$STR_ALIVE_OPT_NO";  value = "false"; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = "true"; };
                             };
                             ALiVE_showWhen[] = {{"leaderRally", "not", "OFF"}};
                     };
@@ -464,8 +464,8 @@ class CfgVehicles {
                             defaultValue = """false""";
                             class Values
                             {
-                                    class No  { name = "No";  value = "false"; };
-                                    class Yes { name = "Yes"; value = "true"; };
+                                    class No  { name = "$STR_ALIVE_OPT_NO";  value = "false"; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = "true"; };
                             };
                             ALiVE_showWhen[] = {{"leaderRally", "not", "OFF"}};
                     };
@@ -477,8 +477,8 @@ class CfgVehicles {
                             defaultValue = """false""";
                             class Values
                             {
-                                    class No  { name = "No";  value = "false"; };
-                                    class Yes { name = "Yes"; value = "true"; };
+                                    class No  { name = "$STR_ALIVE_OPT_NO";  value = "false"; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = "true"; };
                             };
                             ALiVE_showWhen[] = {{"leaderRally", "not", "OFF"}};
                     };
@@ -499,10 +499,10 @@ class CfgVehicles {
                             defaultValue = """""";
                             ALiVE_showWhen[] = {{"leaderRally", "not", "OFF"}};
                     };
-                    class HDR_MANAGE : ALiVE_ModuleSubTitle { property = "ALiVE_sup_rally_HDR_MANAGE"; displayName = "WHO CAN MANAGE"; };
+                    class HDR_MANAGE : ALiVE_ModuleSubTitle { property = "ALiVE_sup_rally_HDR_MANAGE"; displayName = "$STR_ALIVE_HDR_WHO_CAN_MANAGE"; };
                     class rallyManageWho { property = "ALiVE_sup_rally_rallyManageWho"; displayName = "$STR_ALIVE_RALLY_MANAGE_WHO"; tooltip = "$STR_ALIVE_RALLY_MANAGE_WHO_COMMENT"; control = "ALiVE_RallyManageChoice"; typeName = "STRING"; defaultValue = """OWNER"""; };
                     class rallyManageList : Edit { property = "ALiVE_sup_rally_rallyManageList"; displayName = "$STR_ALIVE_RALLY_MANAGE_LIST"; tooltip = "$STR_ALIVE_RALLY_MANAGE_LIST_COMMENT"; typeName = "STRING"; defaultValue = """"""; ALiVE_showWhen[] = {{"rallyManageWho", "has", "LIST"}}; };
-                    class HDR_DISPLAY : ALiVE_ModuleSubTitle { property = "ALiVE_sup_rally_HDR_DISPLAY"; displayName = "DISPLAY"; };
+                    class HDR_DISPLAY : ALiVE_ModuleSubTitle { property = "ALiVE_sup_rally_HDR_DISPLAY"; displayName = "$STR_ALIVE_HDR_DISPLAY"; };
                     class rallyMarkers : Combo
                         {
                                 property = "ALiVE_sup_rally_rallyMarkers";
@@ -511,8 +511,8 @@ class CfgVehicles {
                                 defaultValue = """true""";
                                 class Values
                                 {
-                                        class Yes { name = "Yes"; value = "true"; };
-                                        class No  { name = "No";  value = "false"; };
+                                        class Yes { name = "$STR_ALIVE_OPT_YES"; value = "true"; };
+                                        class No  { name = "$STR_ALIVE_OPT_NO";  value = "false"; };
                                 };
                         };
                         class rallyInterface : Combo
@@ -523,10 +523,10 @@ class CfgVehicles {
                                 defaultValue = """AUTO""";
                                 class Values
                                 {
-                                        class Auto   { name = "Auto"; value = "AUTO"; };
-                                        class Scroll { name = "Scroll wheel"; value = "SCROLL"; };
-                                        class Ace    { name = "ACE interaction menu"; value = "ACE"; };
-                                        class Both   { name = "Both"; value = "BOTH"; };
+                                        class Auto   { name = "$STR_ALIVE_OPT_AUTO"; value = "AUTO"; };
+                                        class Scroll { name = "$STR_ALIVE_OPT_SCROLL_WHEEL"; value = "SCROLL"; };
+                                        class Ace    { name = "$STR_ALIVE_OPT_ACE_INTERACTION_MENU"; value = "ACE"; };
+                                        class Both   { name = "$STR_ALIVE_OPT_BOTH"; value = "BOTH"; };
                                 };
                         };
                         class ModuleDescription : ModuleDescription {};

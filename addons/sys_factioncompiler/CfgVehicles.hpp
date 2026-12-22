@@ -24,33 +24,33 @@ class CfgVehicles {
         icon = "x\alive\addons\sys_factioncompiler\icon_sys_factioncompiler.paa";
         picture = "x\alive\addons\sys_factioncompiler\icon_sys_factioncompiler.paa";
         class Attributes : AttributesBase {
-            class HDR_GENERAL : ALiVE_ModuleSubTitle { property = "ALiVE_sys_factioncompiler_HDR_GENERAL"; displayName = "GENERAL"; };
+            class HDR_GENERAL : ALiVE_ModuleSubTitle { property = "ALiVE_sys_factioncompiler_HDR_GENERAL"; displayName = "$STR_ALIVE_HDR_GENERAL"; };
             class debug : Combo {
                 property = "ALiVE_sys_factioncompiler_debug";
-                displayName = "Debug";
-                tooltip = "Enable debug output for compiler processing.";
+                displayName = "$STR_ALIVE_NAME_DEBUG";
+                tooltip = "$STR_ALIVE_TIP_ENABLE_DEBUG_OUTPUT_FOR_COMPILER_PROCESSING";
                 defaultValue = """false""";
                 class Values {
-                    class Yes {name = "Yes"; value = true;};
-                    class No {name = "No"; value = false; default = 1;};
+                    class Yes {name = "$STR_ALIVE_OPT_YES"; value = true;};
+                    class No {name = "$STR_ALIVE_OPT_NO"; value = false; default = 1;};
                 };
             };
             class factionId : Edit {
                 property = "ALiVE_sys_factioncompiler_factionId";
-                displayName = "Faction ID";
-                tooltip = "Internal faction id used by synced placement modules.";
+                displayName = "$STR_ALIVE_NAME_FACTION_ID";
+                tooltip = "$STR_ALIVE_TIP_INTERNAL_FACTION_ID_USED_BY_SYNCED_PLACEMENT";
                 defaultValue = """ALIVE_CUSTOM_FACTION""";
             };
             class displayName : Edit {
                 property = "ALiVE_sys_factioncompiler_displayName";
-                displayName = "Display Name";
-                tooltip = "Human-readable name stored with the compiled faction.";
+                displayName = "$STR_ALIVE_NAME_DISPLAY_NAME";
+                tooltip = "$STR_ALIVE_TIP_HUMAN_READABLE_NAME_STORED_WITH_THE_COMPILED";
                 defaultValue = """Custom Faction""";
             };
             class proxyFaction {
                 property = "ALiVE_sys_factioncompiler_proxyFaction";
-                displayName = "Proxy Faction";
-                tooltip = "New faction mode only: an existing config faction the compiled faction borrows compositions, supply boxes and fallback vehicles from. Units take their side from the template groups, so pick a proxy on the same side. A category with no template groups places nothing; it does not use the proxy's groups.";
+                displayName = "$STR_ALIVE_NAME_PROXY_FACTION";
+                tooltip = "$STR_ALIVE_TIP_NEW_FACTION_MODE_ONLY_AN_EXISTING_CONFIG_FAC";
                 control = "ALiVE_FactionChoice_Military";
                 typeName = "STRING";
                 // Internal setVariable key is "faction" so the shared
@@ -67,32 +67,32 @@ class CfgVehicles {
             };
             class deleteTemplates : Combo {
                 property = "ALiVE_sys_factioncompiler_deleteTemplates";
-                displayName = "Delete Templates";
-                tooltip = "Delete synced template groups after they are compiled.";
+                displayName = "$STR_ALIVE_NAME_DELETE_TEMPLATES";
+                tooltip = "$STR_ALIVE_TIP_DELETE_SYNCED_TEMPLATE_GROUPS_AFTER_THEY_ARE";
                 defaultValue = """true""";
                 class Values {
-                    class Yes {name = "Yes"; value = true; default = 1;};
-                    class No {name = "No"; value = false;};
+                    class Yes {name = "$STR_ALIVE_OPT_YES"; value = true; default = 1;};
+                    class No {name = "$STR_ALIVE_OPT_NO"; value = false;};
                 };
             };
             class overrideMode : Combo {
                 property = "ALiVE_sys_factioncompiler_overrideMode";
-                displayName = "Faction Override Mode";
-                tooltip = "How the compiled groups integrate with the Faction ID. New faction = compiled groups become a brand-new mission-local faction (default; Faction ID must NOT match an existing faction). Override categories = compiled groups REPLACE the synced categories of the existing Faction ID, leaving other categories untouched (Faction ID should be an existing faction class name; it is not checked, and with an unknown ID the categories you do not override place nothing. Proxy Faction is ignored).";
+                displayName = "$STR_ALIVE_NAME_FACTION_OVERRIDE_MODE";
+                tooltip = "$STR_ALIVE_TIP_HOW_THE_COMPILED_GROUPS_INTEGRATE_WITH_THE_F";
                 defaultValue = """NewFaction""";
                 class Values {
-                    class NewFaction {name = "New faction"; value = "NewFaction"; default = 1;};
-                    class OverrideCategories {name = "Override categories"; value = "OverrideCategories";};
+                    class NewFaction {name = "$STR_ALIVE_OPT_NEW_FACTION"; value = "NewFaction"; default = 1;};
+                    class OverrideCategories {name = "$STR_ALIVE_OPT_OVERRIDE_CATEGORIES"; value = "OverrideCategories";};
                 };
             };
             class unitGear : Combo {
                 property = "ALiVE_sys_factioncompiler_unitGear";
-                displayName = "Spawned Units' Gear";
-                tooltip = "Some mods dress their soldiers at random as they spawn (3CB Factions, Project OPFOR). Own random clothes = those soldiers keep the clothes, vest, headgear and backpack the mod picks for them, unless you changed that item on the template in Eden; their weapons and everything else come from the template. Template's gear = every soldier gets exactly the template's kit.";
+                displayName = "$STR_ALIVE_NAME_SPAWNED_UNITS_GEAR";
+                tooltip = "$STR_ALIVE_TIP_SOME_MODS_DRESS_THEIR_SOLDIERS_AT_RANDOM_AS";
                 defaultValue = """Auto""";
                 class Values {
-                    class Auto {name = "Own random clothes"; value = "Auto"; default = 1;};
-                    class Template {name = "Template's gear"; value = "Template";};
+                    class Auto {name = "$STR_ALIVE_OPT_OWN_RANDOM_CLOTHES"; value = "Auto"; default = 1;};
+                    class Template {name = "$STR_ALIVE_OPT_TEMPLATE_S_GEAR"; value = "Template";};
                 };
             };
             class ModuleDescription : ModuleDescription {};
@@ -173,24 +173,24 @@ class CfgVehicles {
         icon = "x\alive\addons\sys_factioncompiler\icon_sys_factioncompiler_category.paa";
         picture = "x\alive\addons\sys_factioncompiler\icon_sys_factioncompiler_category.paa";
         class Attributes : AttributesBase {
-            class HDR_GENERAL : ALiVE_ModuleSubTitle { property = "ALiVE_sys_factioncompiler_category_HDR_GENERAL"; displayName = "GENERAL"; };
+            class HDR_GENERAL : ALiVE_ModuleSubTitle { property = "ALiVE_sys_factioncompiler_category_HDR_GENERAL"; displayName = "$STR_ALIVE_HDR_GENERAL"; };
             class category : Combo {
                 property = "ALiVE_sys_factioncompiler_category_category";
-                displayName = "Category";
-                tooltip = "ALiVE group category assigned to all template groups synced here.";
+                displayName = "$STR_ALIVE_NAME_CATEGORY";
+                tooltip = "$STR_ALIVE_TIP_ALIVE_GROUP_CATEGORY_ASSIGNED_TO_ALL_TEMPLAT";
                 defaultValue = """Infantry""";
                 class Values {
-                    class Infantry {name = "Infantry"; value = "Infantry"; default = 1;};
-                    class SpecOps {name = "Spec Ops"; value = "SpecOps";};
-                    class Motorized {name = "Motorized"; value = "Motorized";};
-                    class MotorizedMTP {name = "Motorized MTP"; value = "Motorized_MTP";};
-                    class Mechanized {name = "Mechanized"; value = "Mechanized";};
-                    class MechanizedMTP {name = "Mechanized MTP"; value = "Mechanized_MTP";};
-                    class Armored {name = "Armored"; value = "Armored";};
-                    class Air {name = "Air"; value = "Air";};
-                    class Naval {name = "Naval"; value = "Naval";};
-                    class Support {name = "Support"; value = "Support";};
-                    class Artillery {name = "Artillery"; value = "Artillery";};
+                    class Infantry {name = "$STR_ALIVE_OPT_INFANTRY"; value = "Infantry"; default = 1;};
+                    class SpecOps {name = "$STR_ALIVE_OPT_SPEC_OPS"; value = "SpecOps";};
+                    class Motorized {name = "$STR_ALIVE_OPT_MOTORIZED"; value = "Motorized";};
+                    class MotorizedMTP {name = "$STR_ALIVE_OPT_MOTORIZED_MTP"; value = "Motorized_MTP";};
+                    class Mechanized {name = "$STR_ALIVE_OPT_MECHANIZED"; value = "Mechanized";};
+                    class MechanizedMTP {name = "$STR_ALIVE_OPT_MECHANIZED_MTP"; value = "Mechanized_MTP";};
+                    class Armored {name = "$STR_ALIVE_OPT_ARMORED"; value = "Armored";};
+                    class Air {name = "$STR_ALIVE_OPT_AIR"; value = "Air";};
+                    class Naval {name = "$STR_ALIVE_OPT_NAVAL"; value = "Naval";};
+                    class Support {name = "$STR_ALIVE_OPT_SUPPORT"; value = "Support";};
+                    class Artillery {name = "$STR_ALIVE_OPT_ARTILLERY"; value = "Artillery";};
                 };
             };
             class ModuleDescription : ModuleDescription {};

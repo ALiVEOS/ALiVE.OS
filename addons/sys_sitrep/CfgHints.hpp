@@ -3,17 +3,17 @@ class CfgHints
     class PREFIX
     {
         // Topic title (displayed only in topic listbox in Field Manual)
-        displayName = "ALiVE Mod";
+        displayName = "$STR_ALIVE_NAME_ALIVE_MOD";
         class ADDON
         {
             // Hint title, filled by arguments from 'arguments' param
-            displayName = "C2ISTAR - Reports";
+            displayName = "$STR_ALIVE_NAME_C2ISTAR_REPORTS";
             // Optional hint subtitle, filled by arguments from 'arguments' param
-            displayNameShort = "SITREP and PATROLREP";
+            displayNameShort = "$STR_ALIVE_WIN_SITREP_AND_PATROLREP";
             // Structured text, filled by arguments from 'arguments' param
-            description = "Allows commanders to submit Situation Reports and Patrol Reports to HQ.  Reports are saved to the database and restored at the beginning of each mission.%1%1%2Open the %3ALiVE Action Menu%4 and select %3Commander Actions%4 from the list%1%2Select Send SITREP or Send PATROLREP%1%2 Fill out the appropriate details, including a SITREP position on the map or start/end positions for the PATROLREP.%1%2%3Press SEND%4 to send your report to HQ.";
+            description = "$STR_ALIVE_WIN_LETS_COMMANDERS_SUBMIT_SITUATION_REPORTS_AND";
             // Optional structured text, filled by arguments from 'arguments' param (first argument is %11, see notes bellow), grey color of text
-            tip = "Reports automatically record your Grid, Callsign and the Date Time Group in the military format (DDHHmmMMMYY)";
+            tip = "$STR_ALIVE_WIN_REPORTS_AUTOMATICALLY_RECORD_YOUR_GRID_CALLS";
             arguments[] = {
                 {{"getOver"}},  // Double nested array means assigned key (will be specially formatted)
                 {"name"},       // Nested array means element (specially formatted part of text)

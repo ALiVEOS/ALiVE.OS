@@ -41,7 +41,7 @@ class CfgVehicles
         class Attributes : AttributesBase
         {
                 // ---- General --------------------------------------------------------
-                class HDR_GENERAL : ALiVE_ModuleSubTitle { property = "ALiVE_mil_ato_HDR_GENERAL"; displayName = "GENERAL"; };
+                class HDR_GENERAL : ALiVE_ModuleSubTitle { property = "ALiVE_mil_ato_HDR_GENERAL"; displayName = "$STR_ALIVE_HDR_GENERAL"; };
                 class debug : Combo
                 {
                         property = "ALiVE_mil_ato_debug";
@@ -50,8 +50,8 @@ class CfgVehicles
                         defaultValue = """false""";
                         class Values
                         {
-                            class Yes { name = "Yes"; value = true; };
-                            class No { name = "No"; value = false; default = 1; };
+                            class Yes { name = "$STR_ALIVE_OPT_YES"; value = true; };
+                            class No { name = "$STR_ALIVE_OPT_NO"; value = false; default = 1; };
                         };
                 };
                 class persistent : Combo
@@ -62,8 +62,8 @@ class CfgVehicles
                         defaultValue = """false""";
                         class Values
                         {
-                            class No { name = "No"; value = false; default = 1; };
-                            class Yes { name = "Yes"; value = true; };
+                            class No { name = "$STR_ALIVE_OPT_NO"; value = false; default = 1; };
+                            class Yes { name = "$STR_ALIVE_OPT_YES"; value = true; };
                         };
                 };
                 // Shared ALiVE_FactionChoice dropdown - see addons/main/CfgVehicles.hpp.
@@ -78,7 +78,7 @@ class CfgVehicles
                         defaultValue = """OPF_F""";
                 };
                 // ---- Air Operations ------------------------------------------------
-                class HDR_OPS : ALiVE_ModuleSubTitle { property = "ALiVE_mil_ato_HDR_OPS"; displayName = "AIR OPERATIONS"; };
+                class HDR_OPS : ALiVE_ModuleSubTitle { property = "ALiVE_mil_ato_HDR_OPS"; displayName = "$STR_ALIVE_HDR_AIR_OPERATIONS"; };
                 // Multi-select picker rather than a free-text array. The old Edit
                 // asked the mission maker to hand-type ['CAP','DCA',...]; a typo
                 // silently disabled a mission type with no feedback, and the bare
@@ -143,7 +143,7 @@ class CfgVehicles
                         defaultValue = """""";
                 };
 
-                class HDR_BASE : ALiVE_ModuleSubTitle { property = "ALiVE_mil_ato_HDR_BASE"; displayName = "AIR BASE"; };
+                class HDR_BASE : ALiVE_ModuleSubTitle { property = "ALiVE_mil_ato_HDR_BASE"; displayName = "$STR_ALIVE_HDR_AIR_BASE"; };
                 class createHQ : Combo
                 {
                         property = "ALiVE_mil_ato_createHQ";
@@ -152,8 +152,8 @@ class CfgVehicles
                         defaultValue = """true""";
                         class Values
                         {
-                            class Yes { name = "Yes"; value = true; default = 1; };
-                            class No { name = "No"; value = false; };
+                            class Yes { name = "$STR_ALIVE_OPT_YES"; value = true; default = 1; };
+                            class No { name = "$STR_ALIVE_OPT_NO"; value = false; };
                         };
                 };
                 class placeAir : Combo
@@ -164,8 +164,8 @@ class CfgVehicles
                         defaultValue = """false""";
                         class Values
                         {
-                            class Yes { name = "Yes"; value = true; };
-                            class No { name = "No"; value = false; default = 1; };
+                            class Yes { name = "$STR_ALIVE_OPT_YES"; value = true; };
+                            class No { name = "$STR_ALIVE_OPT_NO"; value = false; default = 1; };
                         };
                 };
                 // Defaults to Yes. Ground forces are reinforced through the Logistics
@@ -181,8 +181,8 @@ class CfgVehicles
                         defaultValue = """true""";
                         class Values
                         {
-                            class Yes { name = "Yes"; value = true; default = 1; };
-                            class No { name = "No"; value = false; };
+                            class Yes { name = "$STR_ALIVE_OPT_YES"; value = true; default = 1; };
+                            class No { name = "$STR_ALIVE_OPT_NO"; value = false; };
                         };
                 };
                 // Defaults to Yes, as it always was. No services a landed aircraft
@@ -195,12 +195,12 @@ class CfgVehicles
                         defaultValue = """true""";
                         class Values
                         {
-                            class Yes { name = "Yes"; value = true; default = 1; };
-                            class No { name = "No"; value = false; };
+                            class Yes { name = "$STR_ALIVE_OPT_YES"; value = true; default = 1; };
+                            class No { name = "$STR_ALIVE_OPT_NO"; value = false; };
                         };
                 };
 
-                class HDR_AIRCRAFT : ALiVE_ModuleSubTitle { property = "ALiVE_mil_ato_HDR_AIRCRAFT"; displayName = "AIRCRAFT AND DRONES"; };
+                class HDR_AIRCRAFT : ALiVE_ModuleSubTitle { property = "ALiVE_mil_ato_HDR_AIRCRAFT"; displayName = "$STR_ALIVE_HDR_AIRCRAFT_AND_DRONES"; };
                 // Which aircraft this commander may place (#953): the faction's own list often holds
                 // aircraft a mission maker doesn't want, or misses ones they do.
                 class aircraftWhitelist : Edit
@@ -245,8 +245,8 @@ class CfgVehicles
                         defaultValue = """false""";
                         class Values
                         {
-                            class Yes { name = "Yes"; value = true; };
-                            class No { name = "No"; value = false; default = 1; };
+                            class Yes { name = "$STR_ALIVE_OPT_YES"; value = true; };
+                            class No { name = "$STR_ALIVE_OPT_NO"; value = false; default = 1; };
                         };
                 };
                 // Defaults to Yes - the module has flown drones for years and carries
@@ -260,12 +260,12 @@ class CfgVehicles
                         defaultValue = """true""";
                         class Values
                         {
-                            class Yes { name = "Yes"; value = true; default = 1; };
-                            class No { name = "No"; value = false; };
+                            class Yes { name = "$STR_ALIVE_OPT_YES"; value = true; default = 1; };
+                            class No { name = "$STR_ALIVE_OPT_NO"; value = false; };
                         };
                 };
                 // ---- Player interaction ------------------------------------------------
-                class HDR_PLAYERS : ALiVE_ModuleSubTitle { property = "ALiVE_mil_ato_HDR_PLAYERS"; displayName = "PLAYER INTERACTION"; };
+                class HDR_PLAYERS : ALiVE_ModuleSubTitle { property = "ALiVE_mil_ato_HDR_PLAYERS"; displayName = "$STR_ALIVE_HDR_PLAYER_INTERACTION"; };
                 class generateTasks : Combo
                 {
                         property = "ALiVE_mil_ato_generateTasks";
@@ -274,8 +274,8 @@ class CfgVehicles
                         defaultValue = """false""";
                         class Values
                         {
-                            class No { name = "No"; value = false; default = 1; };
-                            class Yes { name = "Yes"; value = true; };
+                            class No { name = "$STR_ALIVE_OPT_NO"; value = false; default = 1; };
+                            class Yes { name = "$STR_ALIVE_OPT_YES"; value = true; };
                         };
                 };
                 class generateSEADTasks : Combo
@@ -286,8 +286,8 @@ class CfgVehicles
                         defaultValue = """false""";
                         class Values
                         {
-                            class No { name = "No"; value = false; default = 1; };
-                            class Yes { name = "Yes"; value = true; };
+                            class No { name = "$STR_ALIVE_OPT_NO"; value = false; default = 1; };
+                            class Yes { name = "$STR_ALIVE_OPT_YES"; value = true; };
                         };
                 };
                 // Whether this commander's own SEAD jets leave alone a site players have a task for (A. Ares on Discord, 23 Oct)
@@ -299,8 +299,8 @@ class CfgVehicles
                         defaultValue = """true""";
                         class Values
                         {
-                            class Yes { name = "Yes"; value = true; default = 1; };
-                            class No { name = "No"; value = false; };
+                            class Yes { name = "$STR_ALIVE_OPT_YES"; value = true; default = 1; };
+                            class No { name = "$STR_ALIVE_OPT_NO"; value = false; };
                         };
                 };
                 class broadcastOnRadio : Combo
@@ -311,8 +311,8 @@ class CfgVehicles
                         defaultValue = """true""";
                         class Values
                         {
-                            class Yes { name = "Yes"; value = true; default = 1; };
-                            class No { name = "No"; value = false; };
+                            class Yes { name = "$STR_ALIVE_OPT_YES"; value = true; default = 1; };
+                            class No { name = "$STR_ALIVE_OPT_NO"; value = false; };
                         };
                 };
                 // Defaults to Yes, as it always was. No locks this commander's aircraft
@@ -325,8 +325,8 @@ class CfgVehicles
                         defaultValue = """true""";
                         class Values
                         {
-                            class Yes { name = "Yes"; value = true; default = 1; };
-                            class No { name = "No"; value = false; };
+                            class Yes { name = "$STR_ALIVE_OPT_YES"; value = true; default = 1; };
+                            class No { name = "$STR_ALIVE_OPT_NO"; value = false; };
                         };
                 };
                 // Blank by default, and blank keeps the profile system's own figure.
@@ -403,7 +403,7 @@ class CfgVehicles
                 // (see ALiVE_fnc_getAirfieldGeometry); these exist only for terrains where
                 // that detection falls short. They feed composition and parking exclusion -
                 // they do NOT decide where aircraft take off and land.
-                class HDR_RUNWAY : ALiVE_ModuleSubTitle { property = "ALiVE_mil_ato_HDR_RUNWAY"; displayName = "ADVANCED - AIRFIELD OVERRIDES"; };
+                class HDR_RUNWAY : ALiVE_ModuleSubTitle { property = "ALiVE_mil_ato_HDR_RUNWAY"; displayName = "$STR_ALIVE_HDR_ADVANCED_AIRFIELD_OVERRIDES"; };
                 class ingressMarker : Edit
                 {
                         property = "ALiVE_mil_ato_ingressMarker";
@@ -420,8 +420,8 @@ class CfgVehicles
                         defaultValue = """false""";
                         class Values
                         {
-                            class No { name = "No"; value = false; default = 1; };
-                            class Yes { name = "Yes"; value = true; };
+                            class No { name = "$STR_ALIVE_OPT_NO"; value = false; default = 1; };
+                            class Yes { name = "$STR_ALIVE_OPT_YES"; value = true; };
                         };
                 };
                 // move the marker fleet onto the airfield once the side takes it (#961)
@@ -433,8 +433,8 @@ class CfgVehicles
                         defaultValue = """false""";
                         class Values
                         {
-                            class No { name = "No"; value = false; default = 1; };
-                            class Yes { name = "Yes"; value = true; };
+                            class No { name = "$STR_ALIVE_OPT_NO"; value = false; default = 1; };
+                            class Yes { name = "$STR_ALIVE_OPT_YES"; value = true; };
                         };
                 };
                 class virtualSlots : Edit
@@ -514,5 +514,5 @@ class CfgVehicles
         crew = "O_UAV_AI"; faction = "OPF_F"; side = 0; typicalCargo[] = {"O_UAV_AI"}; textureList[] = {"Sand",1};
     };
     class Sound;
-    class Sound_AirRaidSiren : Sound { author = "ALiVE Team"; displayName = "Air Raid Siren"; scope = 2; sound = "AirRaidSiren"; };
+    class Sound_AirRaidSiren : Sound { author = "ALiVE Team"; displayName = "$STR_ALIVE_NAME_AIR_RAID_SIREN"; scope = 2; sound = "AirRaidSiren"; };
 };

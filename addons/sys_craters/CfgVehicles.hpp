@@ -24,7 +24,7 @@ class CfgVehicles {
                 picture = "x\alive\addons\sys_craters\icon_sys_craters.paa";
                 class Attributes : AttributesBase
                 {
-                        class HDR_GENERAL : ALiVE_ModuleSubTitle { property = "ALiVE_sys_craters_HDR_GENERAL"; displayName = "GENERAL"; };
+                        class HDR_GENERAL : ALiVE_ModuleSubTitle { property = "ALiVE_sys_craters_HDR_GENERAL"; displayName = "$STR_ALIVE_HDR_GENERAL"; };
                         class craters_debug : Combo
                         {
                                 property = "ALiVE_sys_craters_craters_debug";
@@ -66,7 +66,7 @@ class CfgVehicles {
                         class craters_depth : Edit { property = "ALiVE_sys_craters_craters_depth"; displayName = "$STR_ALIVE_CRATERS_DEPTH"; tooltip = "$STR_ALIVE_CRATERS_DEPTH_COMMENT"; typeName = "STRING"; defaultValue = """0.6"""; ALiVE_showWhen[] = {{"craters_dig", "is", "true"}}; };
                         class craters_building_distance : Edit { property = "ALiVE_sys_craters_craters_building_distance"; displayName = "$STR_ALIVE_CRATERS_BUILDING_DISTANCE"; tooltip = "$STR_ALIVE_CRATERS_BUILDING_DISTANCE_COMMENT"; typeName = "STRING"; defaultValue = """25"""; };
 
-                        class HDR_PERSISTENCE : ALiVE_ModuleSubTitle { property = "ALiVE_sys_craters_HDR_PERSISTENCE"; displayName = "PERSISTENCE"; };
+                        class HDR_PERSISTENCE : ALiVE_ModuleSubTitle { property = "ALiVE_sys_craters_HDR_PERSISTENCE"; displayName = "$STR_ALIVE_HDR_PERSISTENCE"; };
                         class craters_persistent : Combo
                         {
                                 property = "ALiVE_sys_craters_craters_persistent";

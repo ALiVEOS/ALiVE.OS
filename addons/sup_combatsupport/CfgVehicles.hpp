@@ -21,7 +21,7 @@ class CfgVehicles {
                 picture = "x\alive\addons\sup_combatsupport\icon_sup_combatsupport.paa";
                 class Attributes : AttributesBase
                 {
-                        class HDR_GENERAL : ALiVE_ModuleSubTitle { property = "ALiVE_sup_combatsupport_HDR_GENERAL"; displayName = "GENERAL"; };
+                        class HDR_GENERAL : ALiVE_ModuleSubTitle { property = "ALiVE_sup_combatsupport_HDR_GENERAL"; displayName = "$STR_ALIVE_HDR_GENERAL"; };
                         class combatsupport_debug : Combo
                         {
                                 property = "ALiVE_sup_combatsupport_combatsupport_debug";
@@ -31,12 +31,12 @@ class CfgVehicles {
                                 defaultValue = """0""";
                                 class Values
                                 {
-                                    class off { name="No"; value = 0; default = 1; };
-                                    class on { name="Yes"; value = 1; };
+                                    class off { name="$STR_ALIVE_OPT_NO"; value = 0; default = 1; };
+                                    class on { name="$STR_ALIVE_OPT_YES"; value = 1; };
                                 };
                         };
 
-                        class HDR_ACCESS : ALiVE_ModuleSubTitle { property = "ALiVE_sup_combatsupport_HDR_ACCESS"; displayName = "ACCESS"; };
+                        class HDR_ACCESS : ALiVE_ModuleSubTitle { property = "ALiVE_sup_combatsupport_HDR_ACCESS"; displayName = "$STR_ALIVE_HDR_ACCESS"; };
                         class combatsupport_item
                         {
                                 property     = "ALiVE_sup_combatsupport_combatsupport_item";
@@ -64,8 +64,8 @@ class CfgVehicles {
                                 defaultValue = """1""";
                                 class Values
                                 {
-                                    class all { name="All players"; value = 0; };
-                                    class first { name="First player only"; value = 1; default = 1; };
+                                    class all { name="$STR_ALIVE_OPT_ALL_PLAYERS"; value = 0; };
+                                    class first { name="$STR_ALIVE_OPT_FIRST_PLAYER_ONLY"; value = 1; default = 1; };
                                 };
                         };
 
@@ -83,12 +83,12 @@ class CfgVehicles {
                             {
                                 class any { name = "$STR_ALIVE_ACCESS_RANK_ANY"; value = "ANY"; default = 1; };
                                 class leader { name = "$STR_ALIVE_ACCESS_RANK_LEADER"; value = "LEADER"; };
-                                class corporal { name = "Corporal"; value = "CORPORAL"; };
-                                class sergeant { name = "Sergeant"; value = "SERGEANT"; };
-                                class lieutenant { name = "Lieutenant"; value = "LIEUTENANT"; };
-                                class captain { name = "Captain"; value = "CAPTAIN"; };
-                                class major { name = "Major"; value = "MAJOR"; };
-                                class colonel { name = "Colonel"; value = "COLONEL"; };
+                                class corporal { name = "$STR_ALIVE_OPT_CORPORAL"; value = "CORPORAL"; };
+                                class sergeant { name = "$STR_ALIVE_OPT_SERGEANT"; value = "SERGEANT"; };
+                                class lieutenant { name = "$STR_ALIVE_OPT_LIEUTENANT"; value = "LIEUTENANT"; };
+                                class captain { name = "$STR_ALIVE_OPT_CAPTAIN"; value = "CAPTAIN"; };
+                                class major { name = "$STR_ALIVE_OPT_MAJOR"; value = "MAJOR"; };
+                                class colonel { name = "$STR_ALIVE_OPT_COLONEL"; value = "COLONEL"; };
                             };
                         };
                         class access_slots : Edit
@@ -110,7 +110,7 @@ class CfgVehicles {
                             expression = "_this setVariable ['ALiVE_accessCondition', _value];";
                             defaultValue = """""";
                         };
-                        class HDR_RESPAWN : ALiVE_ModuleSubTitle { property = "ALiVE_sup_combatsupport_HDR_RESPAWN"; displayName = "ASSET REPLACEMENT"; };
+                        class HDR_RESPAWN : ALiVE_ModuleSubTitle { property = "ALiVE_sup_combatsupport_HDR_RESPAWN"; displayName = "$STR_ALIVE_HDR_ASSET_REPLACEMENT"; };
                         // a typed number of seconds since #1079; the old drop-down's 60/600/1200/1800 load into it as they are
                         class combatsupport_respawn : Edit
                         {
@@ -124,7 +124,7 @@ class CfgVehicles {
                         class combatsupport_groundrespawnlimit : Edit { property = "ALiVE_sup_combatsupport_combatsupport_groundrespawnlimit"; displayName = "$STR_ALIVE_GROUND_LIMIT"; tooltip = "$STR_ALIVE_GROUND_LIMIT_COMMENT"; defaultValue = """3"""; };
                         class combatsupport_artyrespawnlimit : Edit { property = "ALiVE_sup_combatsupport_combatsupport_artyrespawnlimit"; displayName = "$STR_ALIVE_ARTY_LIMIT"; tooltip = "$STR_ALIVE_ARTY_LIMIT_COMMENT"; defaultValue = """3"""; };
 
-                        class HDR_MISC : ALiVE_ModuleSubTitle { property = "ALiVE_sup_combatsupport_HDR_MISC"; displayName = "MISC"; };
+                        class HDR_MISC : ALiVE_ModuleSubTitle { property = "ALiVE_sup_combatsupport_HDR_MISC"; displayName = "$STR_ALIVE_HDR_MISC"; };
                         class combatsupport_audio : Combo
                         {
                                 property = "ALiVE_sup_combatsupport_combatsupport_audio";
@@ -133,8 +133,8 @@ class CfgVehicles {
                                 defaultValue = """1""";
                                 class Values
                                 {
-                                    class true { name="Yes"; value = 1; default = 1; };
-                                    class false { name="No"; value = 0; };
+                                    class true { name="$STR_ALIVE_OPT_YES"; value = 1; default = 1; };
+                                    class false { name="$STR_ALIVE_OPT_NO"; value = 0; };
                                 };
                         };
                         // an order's destination (and a road patrol's two ends) stay on the map while it runs
@@ -146,8 +146,8 @@ class CfgVehicles {
                                 defaultValue = """1""";
                                 class Values
                                 {
-                                    class true { name="Yes"; value = 1; default = 1; };
-                                    class false { name="No"; value = 0; };
+                                    class true { name="$STR_ALIVE_OPT_YES"; value = 1; default = 1; };
+                                    class false { name="$STR_ALIVE_OPT_NO"; value = 0; };
                                 };
                         };
                         // Share With Friendly Sides (A. Ares on Discord, 27 Oct): No keeps each side's supports to its own players
@@ -159,8 +159,8 @@ class CfgVehicles {
                                 defaultValue = """1""";
                                 class Values
                                 {
-                                    class true { name="Yes"; value = 1; default = 1; };
-                                    class false { name="No"; value = 0; };
+                                    class true { name="$STR_ALIVE_OPT_YES"; value = 1; default = 1; };
+                                    class false { name="$STR_ALIVE_OPT_NO"; value = 0; };
                                 };
                         };
                         // Ground Transport Avoids Known Enemy (Jman, 4 Nov, from AshTray on Discord): the way is planned round
@@ -173,8 +173,8 @@ class CfgVehicles {
                                 defaultValue = """0""";
                                 class Values
                                 {
-                                    class false { name="No"; value = 0; default = 1; };
-                                    class true { name="Yes"; value = 1; };
+                                    class false { name="$STR_ALIVE_OPT_NO"; value = 0; default = 1; };
+                                    class true { name="$STR_ALIVE_OPT_YES"; value = 1; };
                                 };
                         };
                         // Air Transport Avoids Known Enemy (A. Ares on Discord, 4 Nov): where the Route box on each
@@ -187,8 +187,8 @@ class CfgVehicles {
                                 defaultValue = """0""";
                                 class Values
                                 {
-                                    class false { name="No"; value = 0; default = 1; };
-                                    class true { name="Yes"; value = 1; };
+                                    class false { name="$STR_ALIVE_OPT_NO"; value = 0; default = 1; };
+                                    class true { name="$STR_ALIVE_OPT_YES"; value = 1; };
                                 };
                         };
                         // the tablet may call the AI Commander's own batteries (mil_artillery) at a grid

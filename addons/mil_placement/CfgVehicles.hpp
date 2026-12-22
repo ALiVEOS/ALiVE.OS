@@ -22,8 +22,8 @@ class CfgVehicles {
                 class Attributes : AttributesBase
                 {
                         // ---- General -----------------------------------------------------
-                        class HDR_GENERAL : ALiVE_ModuleSubTitle { property = "ALiVE_mil_placement_HDR_GENERAL"; displayName = "GENERAL"; };
-                        class debug : Combo { property = "ALiVE_mil_placement_debug"; displayName = "$STR_ALIVE_MP_DEBUG"; tooltip = "$STR_ALIVE_MP_DEBUG_COMMENT"; defaultValue = """false"""; class Values { class Yes{name="Yes";value=true;}; class No{name="No";value=false;default=1;}; }; };
+                        class HDR_GENERAL : ALiVE_ModuleSubTitle { property = "ALiVE_mil_placement_HDR_GENERAL"; displayName = "$STR_ALIVE_HDR_GENERAL"; };
+                        class debug : Combo { property = "ALiVE_mil_placement_debug"; displayName = "$STR_ALIVE_MP_DEBUG"; tooltip = "$STR_ALIVE_MP_DEBUG_COMMENT"; defaultValue = """false"""; class Values { class Yes{name="$STR_ALIVE_OPT_YES";value=true;}; class No{name="$STR_ALIVE_OPT_NO";value=false;default=1;}; }; };
                         class taor : Edit { property = "ALiVE_mil_placement_taor"; displayName = "$STR_ALIVE_MP_TAOR"; tooltip = "$STR_ALIVE_MP_TAOR_COMMENT"; defaultValue = """"""; };
                         class blacklist : Edit { property = "ALiVE_mil_placement_blacklist"; displayName = "$STR_ALIVE_MP_BLACKLIST"; tooltip = "$STR_ALIVE_MP_BLACKLIST_COMMENT"; defaultValue = """"""; };
                         // Dynamic faction dropdown - populated at Eden-panel-open time from
@@ -48,7 +48,7 @@ class CfgVehicles {
                         };
 
                         // ---- Objectives and camps ----------------------------------------
-                        class HDR_FILTERS : ALiVE_ModuleSubTitle { property = "ALiVE_mil_placement_HDR_FILTERS"; displayName = "MILITARY OBJECTIVES"; };
+                        class HDR_FILTERS : ALiVE_ModuleSubTitle { property = "ALiVE_mil_placement_HDR_FILTERS"; displayName = "$STR_ALIVE_HDR_MILITARY_OBJECTIVES"; };
                         class sizeFilter : Combo
                         {
                                 property = "ALiVE_mil_placement_sizeFilter"; displayName = "$STR_ALIVE_MP_SIZE_FILTER"; tooltip = "$STR_ALIVE_MP_SIZE_FILTER_COMMENT"; defaultValue = """0""";
@@ -67,7 +67,7 @@ class CfgVehicles {
                         };
 
                         // ---- Fieldworks --------------------------------------------------
-                        class HDR_FIELDWORKS : ALiVE_ModuleSubTitle { property = "ALiVE_mil_placement_HDR_FIELDWORKS"; displayName = "MILITARY OBJECTIVES - FIELDWORKS"; };
+                        class HDR_FIELDWORKS : ALiVE_ModuleSubTitle { property = "ALiVE_mil_placement_HDR_FIELDWORKS"; displayName = "$STR_ALIVE_HDR_MILITARY_OBJECTIVES_FIELDWORKS"; };
                         class fieldworkUse : Combo
                         {
                                 property = "ALiVE_mil_placement_fieldworkUse";
@@ -131,11 +131,11 @@ class CfgVehicles {
                         };
 
                         // ---- Unit placement: Objectives Only hides every section from FORCE COMPOSITION down ----
-                        class HDR_PLACEMENT : ALiVE_ModuleSubTitle { property = "ALiVE_mil_placement_HDR_PLACEMENT"; displayName = "MILITARY FORCE PLACEMENT"; };
+                        class HDR_PLACEMENT : ALiVE_ModuleSubTitle { property = "ALiVE_mil_placement_HDR_PLACEMENT"; displayName = "$STR_ALIVE_HDR_MILITARY_FORCE_PLACEMENT"; };
                         class withPlacement : Combo { property = "ALiVE_mil_placement_withPlacement"; displayName = "$STR_ALIVE_MP_PLACEMENT"; tooltip = "$STR_ALIVE_MP_PLACEMENT_COMMENT"; defaultValue = """true"""; class Values { class Yes{name="$STR_ALIVE_MP_PLACEMENT_YES";value="true";default=1;}; class No{name="$STR_ALIVE_MP_PLACEMENT_NO";value="false";}; class Units{name="$STR_ALIVE_MP_PLACEMENT_UNITS";value="units";}; }; };
 
                         // ---- Force composition: the unit sections start here -------------
-                        class HDR_FORCE : ALiVE_ModuleSubTitle { property = "ALiVE_mil_placement_HDR_FORCE"; displayName = "FORCE COMPOSITION"; ALiVE_showWhen[] = {{"withPlacement", "not", "false"}}; };
+                        class HDR_FORCE : ALiVE_ModuleSubTitle { property = "ALiVE_mil_placement_HDR_FORCE"; displayName = "$STR_ALIVE_HDR_FORCE_COMPOSITION"; ALiVE_showWhen[] = {{"withPlacement", "not", "false"}}; };
                         class size : Combo
                         {
                                 property = "ALiVE_mil_placement_size"; displayName = "$STR_ALIVE_MP_SIZE"; tooltip = "$STR_ALIVE_MP_SIZE_COMMENT"; defaultValue = """200""";
@@ -153,7 +153,7 @@ class CfgVehicles {
                         class customSpecOpsCount : Edit { property = "ALiVE_mil_placement_customSpecOpsCount"; displayName = "$STR_ALIVE_MP_CUSTOM_SPECOPS_COUNT"; tooltip = "$STR_ALIVE_MP_CUSTOM_SPECOPS_COUNT_COMMENT"; defaultValue = """"""; };
 
                         // ---- HQ and placed assets ----------------------------------------
-                        class HDR_ASSETS : ALiVE_ModuleSubTitle { property = "ALiVE_mil_placement_HDR_ASSETS"; displayName = "FORCE COMPOSITION - PLACED ASSETS"; ALiVE_showWhen[] = {{"withPlacement", "not", "false"}}; };
+                        class HDR_ASSETS : ALiVE_ModuleSubTitle { property = "ALiVE_mil_placement_HDR_ASSETS"; displayName = "$STR_ALIVE_HDR_FORCE_COMPOSITION_PLACED_ASSETS"; ALiVE_showWhen[] = {{"withPlacement", "not", "false"}}; };
                         // ambientVehicleAmount moved up to bottom of GENERAL
                         // 2026-05-08 so it doesn't trail the OBJECTIVE
                         // OBJECTS section without its own header.
@@ -162,12 +162,12 @@ class CfgVehicles {
                                 property = "ALiVE_mil_placement_ambientVehicleAmount"; displayName = "$STR_ALIVE_MP_AMBIENT_VEHICLE_AMOUNT"; tooltip = "$STR_ALIVE_MP_AMBIENT_VEHICLE_AMOUNT_COMMENT"; defaultValue = """0""";
                                 class Values { class NONE{name="$STR_ALIVE_MP_AMBIENT_VEHICLE_AMOUNT_NONE";value="0";default=1;}; class LOW{name="$STR_ALIVE_MP_AMBIENT_VEHICLE_AMOUNT_LOW";value="0.2";}; class MEDIUM{name="$STR_ALIVE_MP_AMBIENT_VEHICLE_AMOUNT_MEDIUM";value="0.6";}; class HIGH{name="$STR_ALIVE_MP_AMBIENT_VEHICLE_AMOUNT_HIGH";value="1";}; };
                         };
-                        class placeHelis : Combo { property = "ALiVE_mil_placement_placeHelis"; displayName = "$STR_ALIVE_MP_PLACE_HELI"; tooltip = "$STR_ALIVE_MP_PLACE_HELI_COMMENT"; defaultValue = """true"""; class Values { class Yes{name="Yes";value=true;default=1;}; class No{name="No";value=false;}; }; };
-                        class placePlanes : Combo { property = "ALiVE_mil_placement_placePlanes"; displayName = "$STR_ALIVE_MP_PLACE_PLANE"; tooltip = "$STR_ALIVE_MP_PLACE_PLANE_COMMENT"; defaultValue = """true"""; class Values { class Yes{name="Yes";value=true;default=1;}; class No{name="No";value=false;}; }; };
-                        class placeSupplies : Combo { property = "ALiVE_mil_placement_placeSupplies"; displayName = "$STR_ALIVE_MP_PLACE_SUPPLIES"; tooltip = "$STR_ALIVE_MP_PLACE_SUPPLIES_COMMENT"; defaultValue = """true"""; class Values { class Yes{name="Yes";value=true;default=1;}; class No{name="No";value=false;}; }; };
+                        class placeHelis : Combo { property = "ALiVE_mil_placement_placeHelis"; displayName = "$STR_ALIVE_MP_PLACE_HELI"; tooltip = "$STR_ALIVE_MP_PLACE_HELI_COMMENT"; defaultValue = """true"""; class Values { class Yes{name="$STR_ALIVE_OPT_YES";value=true;default=1;}; class No{name="$STR_ALIVE_OPT_NO";value=false;}; }; };
+                        class placePlanes : Combo { property = "ALiVE_mil_placement_placePlanes"; displayName = "$STR_ALIVE_MP_PLACE_PLANE"; tooltip = "$STR_ALIVE_MP_PLACE_PLANE_COMMENT"; defaultValue = """true"""; class Values { class Yes{name="$STR_ALIVE_OPT_YES";value=true;default=1;}; class No{name="$STR_ALIVE_OPT_NO";value=false;}; }; };
+                        class placeSupplies : Combo { property = "ALiVE_mil_placement_placeSupplies"; displayName = "$STR_ALIVE_MP_PLACE_SUPPLIES"; tooltip = "$STR_ALIVE_MP_PLACE_SUPPLIES_COMMENT"; defaultValue = """true"""; class Values { class Yes{name="$STR_ALIVE_OPT_YES";value=true;default=1;}; class No{name="$STR_ALIVE_OPT_NO";value=false;}; }; };
 
                         // ---- Anti-air ----------------------------------------------------
-                        class HDR_ANTIAIR : ALiVE_ModuleSubTitle { property = "ALiVE_mil_placement_HDR_ANTIAIR"; displayName = "FORCE COMPOSITION - ANTI-AIR"; ALiVE_showWhen[] = {{"withPlacement", "not", "false"}}; };
+                        class HDR_ANTIAIR : ALiVE_ModuleSubTitle { property = "ALiVE_mil_placement_HDR_ANTIAIR"; displayName = "$STR_ALIVE_HDR_FORCE_COMPOSITION_ANTI_AIR"; ALiVE_showWhen[] = {{"withPlacement", "not", "false"}}; };
                         class aaCount : Edit { property = "ALiVE_mil_placement_aaCount"; displayName = "$STR_ALIVE_MP_AA_COUNT"; tooltip = "$STR_ALIVE_MP_AA_COUNT_COMMENT"; defaultValue = """0"""; };
                         class aaBehaviour : Combo
                         {
@@ -195,11 +195,11 @@ class CfgVehicles {
                         };
 
                         // ---- AI artillery ------------------------------------------------
-                        class HDR_ARTILLERY : ALiVE_ModuleSubTitle { property = "ALiVE_mil_placement_HDR_ARTILLERY"; displayName = "FORCE COMPOSITION - AI ARTILLERY"; ALiVE_showWhen[] = {{"withPlacement", "not", "false"}}; };
+                        class HDR_ARTILLERY : ALiVE_ModuleSubTitle { property = "ALiVE_mil_placement_HDR_ARTILLERY"; displayName = "$STR_ALIVE_HDR_FORCE_COMPOSITION_AI_ARTILLERY"; ALiVE_showWhen[] = {{"withPlacement", "not", "false"}}; };
                         // #1155: Default takes the AI Commander Artillery module's setting for placement areas. The old Yes/No is
                         // kept, hidden, so an older mission's Yes still counts (fnc_MP/fnc_CP "placeArtillery") and Eden shows it here
                         class placeArtillery : ALiVE_MovedAttribute { property = "ALiVE_mil_placement_placeArtillery"; typeName = "BOOL"; expression = "_this setVariable ['placeArtillery', _value];"; defaultValue = "false"; };
-                        class placeArtilleryMode : Combo { property = "ALiVE_mil_placement_placeArtilleryMode"; displayName = "$STR_ALIVE_MP_PLACE_ARTILLERY"; tooltip = "$STR_ALIVE_MP_PLACE_ARTILLERY_MODE_COMMENT"; defaultValue = """"""; class Values { class Default{name="Default";value="";default=1;}; class Yes{name="Yes";value="true";}; class No{name="No";value="false";}; }; };
+                        class placeArtilleryMode : Combo { property = "ALiVE_mil_placement_placeArtilleryMode"; displayName = "$STR_ALIVE_MP_PLACE_ARTILLERY"; tooltip = "$STR_ALIVE_MP_PLACE_ARTILLERY_MODE_COMMENT"; defaultValue = """"""; class Values { class Default{name="$STR_ALIVE_OPT_DEFAULT";value="";default=1;}; class Yes{name="$STR_ALIVE_OPT_YES";value="true";}; class No{name="$STR_ALIVE_OPT_NO";value="false";}; }; };
                         // Optional donor-faction dropdown - shared ALiVE_FactionChoice
                         // substrate, artillery-capable factions only, "(none)" = use
                         // the force faction. See addons/main/CfgVehicles.hpp.
@@ -223,7 +223,7 @@ class CfgVehicles {
                                 defaultValue = """""";
                                 class Values
                                 {
-                                    class SzDefault { name = "Default"; value = ""; default = 1; };
+                                    class SzDefault { name = "$STR_ALIVE_OPT_DEFAULT"; value = ""; default = 1; };
                                     class Sz1 { name = "1"; value = "1"; };
                                     class Sz2 { name = "2"; value = "2"; };
                                     class Sz3 { name = "3"; value = "3"; };
@@ -242,17 +242,17 @@ class CfgVehicles {
                                 defaultValue = """""";
                                 class Values
                                 {
-                                    class Default { name = "Default"; value = ""; default = 1; };
-                                    class Any    { name = "Any (self-propelled first)"; value = "ANY"; };
-                                    class Mortar { name = "Mortars"; value = "MORTAR"; };
-                                    class Towed  { name = "Towed guns"; value = "TOWED"; };
-                                    class SP     { name = "Self-propelled"; value = "SP"; };
+                                    class Default { name = "$STR_ALIVE_OPT_DEFAULT"; value = ""; default = 1; };
+                                    class Any    { name = "$STR_ALIVE_OPT_ANY_SELF_PROPELLED_FIRST"; value = "ANY"; };
+                                    class Mortar { name = "$STR_ALIVE_OPT_MORTARS"; value = "MORTAR"; };
+                                    class Towed  { name = "$STR_ALIVE_OPT_TOWED_GUNS"; value = "TOWED"; };
+                                    class SP     { name = "$STR_ALIVE_OPT_SELF_PROPELLED"; value = "SP"; };
                                 };
                                 ALiVE_showWhen[] = {{"placeArtilleryMode", "not", "false"}};
                         };
 
                         // ---- Sea patrols -------------------------------------------------
-                        class HDR_SEAPATROLS : ALiVE_ModuleSubTitle { property = "ALiVE_mil_placement_HDR_SEAPATROLS"; displayName = "FORCE COMPOSITION - SEA PATROLS"; ALiVE_showWhen[] = {{"withPlacement", "not", "false"}}; };
+                        class HDR_SEAPATROLS : ALiVE_ModuleSubTitle { property = "ALiVE_mil_placement_HDR_SEAPATROLS"; displayName = "$STR_ALIVE_HDR_FORCE_COMPOSITION_SEA_PATROLS"; ALiVE_showWhen[] = {{"withPlacement", "not", "false"}}; };
                         class placeSeaPatrols : Combo
                         {
                                 property = "ALiVE_mil_placement_placeSeaPatrols";
@@ -261,12 +261,12 @@ class CfgVehicles {
                                 defaultValue = """0""";
                                 class Values
                                 {
-                                    class NONE { name = "None"; value = 0; default = 1; };
-                                    class All { name = "All"; value = 1; };
-                                    class EXTREME { name = "Extreme"; value = 0.75; };
-                                    class HIGH { name = "High"; value = 0.55; };
-                                    class MEDIUM { name = "Medium"; value = 0.33; };
-                                    class LOW { name = "Low"; value = 0.2; };
+                                    class NONE { name = "$STR_ALIVE_OPT_NONE"; value = 0; default = 1; };
+                                    class All { name = "$STR_ALIVE_OPT_ALL"; value = 1; };
+                                    class EXTREME { name = "$STR_ALIVE_OPT_EXTREME"; value = 0.75; };
+                                    class HIGH { name = "$STR_ALIVE_OPT_HIGH"; value = 0.55; };
+                                    class MEDIUM { name = "$STR_ALIVE_OPT_MEDIUM"; value = 0.33; };
+                                    class LOW { name = "$STR_ALIVE_OPT_LOW"; value = 0.2; };
                                 };
                         };
                         class seaPatrolFaction : Edit
@@ -286,31 +286,31 @@ class CfgVehicles {
                         class reserveEmptyVehicleLocked : Combo
                         {
                                 property = "ALiVE_mil_placement_reserveEmptyVehicleLocked"; displayName = "$STR_ALIVE_MP_RESERVE_EMPTY_VEHICLE_LOCKED"; tooltip = "$STR_ALIVE_MP_RESERVE_EMPTY_VEHICLE_LOCKED_COMMENT"; defaultValue = """""";
-                                class Values { class DEFAULT{name="Default";value="";default=1;}; class YES{name="Yes";value="1";}; class NO{name="No";value="0";}; };
+                                class Values { class DEFAULT{name="$STR_ALIVE_OPT_DEFAULT";value="";default=1;}; class YES{name="$STR_ALIVE_OPT_YES";value="1";}; class NO{name="$STR_ALIVE_OPT_NO";value="0";}; };
                         };
                         class reserveActivationThreshold : Edit { property = "ALiVE_mil_placement_reserveActivationThreshold"; displayName = "$STR_ALIVE_MP_RESERVE_ACTIVATION_THRESHOLD"; tooltip = "$STR_ALIVE_MP_RESERVE_ACTIVATION_THRESHOLD_COMMENT"; defaultValue = """"""; ALiVE_showWhen[] = {{"readinessLevel", "<", 100}, {"readinessLevel", "not", "1"}}; };
                         class reserveActivationCooldown : Edit { property = "ALiVE_mil_placement_reserveActivationCooldown"; displayName = "$STR_ALIVE_MP_RESERVE_ACTIVATION_COOLDOWN"; tooltip = "$STR_ALIVE_MP_RESERVE_ACTIVATION_COOLDOWN_COMMENT"; defaultValue = """"""; ALiVE_showWhen[] = {{"readinessLevel", "<", 100}, {"readinessLevel", "not", "1"}}; };
                         class reserveEngagementMultiplier : Combo
                         {
                                 property = "ALiVE_mil_placement_reserveEngagementMultiplier"; displayName = "$STR_ALIVE_MP_RESERVE_ENGAGEMENT_MULTIPLIER"; tooltip = "$STR_ALIVE_MP_RESERVE_ENGAGEMENT_MULTIPLIER_COMMENT"; defaultValue = """""";
-                                class Values { class DEFAULT{name="Default";value="";default=1;}; class CLOSE{name="1.5x cluster";value="1.5";}; class NEAR{name="2x cluster";value="2";}; class STANDARD{name="3x cluster";value="3";}; class FAR{name="4x cluster";value="4";}; class WIDE{name="6x cluster";value="6";}; };
+                                class Values { class DEFAULT{name="$STR_ALIVE_OPT_DEFAULT";value="";default=1;}; class CLOSE{name="$STR_ALIVE_OPT_1_5X_CLUSTER";value="1.5";}; class NEAR{name="$STR_ALIVE_OPT_2X_CLUSTER";value="2";}; class STANDARD{name="$STR_ALIVE_OPT_3X_CLUSTER";value="3";}; class FAR{name="$STR_ALIVE_OPT_4X_CLUSTER";value="4";}; class WIDE{name="$STR_ALIVE_OPT_6X_CLUSTER";value="6";}; };
                                 ALiVE_showWhen[] = {{"readinessLevel", "<", 100}, {"readinessLevel", "not", "1"}};
                         };
                         class reserveLockClearedBuildings : Combo
                         {
                                 property = "ALiVE_mil_placement_reserveLockClearedBuildings"; displayName = "$STR_ALIVE_MP_RESERVE_LOCK_CLEARED_BUILDINGS"; tooltip = "$STR_ALIVE_MP_RESERVE_LOCK_CLEARED_BUILDINGS_COMMENT"; defaultValue = """""";
-                                class Values { class DEFAULT{name="Default";value="";default=1;}; class YES{name="Yes";value="1";}; class NO{name="No";value="0";}; };
+                                class Values { class DEFAULT{name="$STR_ALIVE_OPT_DEFAULT";value="";default=1;}; class YES{name="$STR_ALIVE_OPT_YES";value="1";}; class NO{name="$STR_ALIVE_OPT_NO";value="0";}; };
                                 ALiVE_showWhen[] = {{"readinessLevel", "<", 100}, {"readinessLevel", "not", "1"}};
                         };
                         class reserveOrphanCrewBehaviour : Combo
                         {
                                 property = "ALiVE_mil_placement_reserveOrphanCrewBehaviour"; displayName = "$STR_ALIVE_MP_RESERVE_ORPHAN_CREW_BEHAVIOUR"; tooltip = "$STR_ALIVE_MP_RESERVE_ORPHAN_CREW_BEHAVIOUR_COMMENT"; defaultValue = """""";
-                                class Values { class DEFAULT{name="Default";value="";default=1;}; class INFANTRY{name="Spawn as infantry";value="SpawnAsInfantry";}; class DROP{name="Drop silently";value="Drop";}; };
+                                class Values { class DEFAULT{name="$STR_ALIVE_OPT_DEFAULT";value="";default=1;}; class INFANTRY{name="$STR_ALIVE_OPT_SPAWN_AS_INFANTRY";value="SpawnAsInfantry";}; class DROP{name="$STR_ALIVE_OPT_DROP_SILENTLY";value="Drop";}; };
                                 ALiVE_showWhen[] = {{"readinessLevel", "<", 100}, {"readinessLevel", "not", "1"}};
                         };
 
                         // ---- Garrisons ---------------------------------------------------
-                        class HDR_AMBIENT : ALiVE_ModuleSubTitle { property = "ALiVE_mil_placement_HDR_AMBIENT"; displayName = "GARRISONS"; ALiVE_showWhen[] = {{"withPlacement", "not", "false"}}; };
+                        class HDR_AMBIENT : ALiVE_ModuleSubTitle { property = "ALiVE_mil_placement_HDR_AMBIENT"; displayName = "$STR_ALIVE_HDR_GARRISONS"; ALiVE_showWhen[] = {{"withPlacement", "not", "false"}}; };
                         class guardProbability : Combo
                         {
                                 property = "ALiVE_mil_placement_guardProbability"; displayName = "$STR_ALIVE_MP_AMBIENT_GUARD_AMOUNT"; tooltip = "$STR_ALIVE_MP_AMBIENT_GUARD_AMOUNT_COMMENT"; defaultValue = """0.2""";
@@ -328,11 +328,11 @@ class CfgVehicles {
                                 defaultValue = """SAFE""";
                                 class Values
                                 {
-                                    class Careless { name = "Careless"; value = "CARELESS"; };
-                                    class Safe { name = "Safe"; value = "SAFE"; default = 1; };
-                                    class Aware { name = "Aware"; value = "AWARE"; };
-                                    class Combat { name = "Combat"; value = "COMBAT"; };
-                                    class Stealth { name = "Stealth"; value = "STEALTH"; };
+                                    class Careless { name = "$STR_ALIVE_OPT_CARELESS"; value = "CARELESS"; };
+                                    class Safe { name = "$STR_ALIVE_OPT_SAFE"; value = "SAFE"; default = 1; };
+                                    class Aware { name = "$STR_ALIVE_OPT_AWARE"; value = "AWARE"; };
+                                    class Combat { name = "$STR_ALIVE_OPT_COMBAT"; value = "COMBAT"; };
+                                    class Stealth { name = "$STR_ALIVE_OPT_STEALTH"; value = "STEALTH"; };
                                 };
                                 ALiVE_showWhen[] = {{"guardPatrolPercentage", ">", 0}};
                         };
@@ -344,9 +344,9 @@ class CfgVehicles {
                                 defaultValue = """LIMITED""";
                                 class Values
                                 {
-                                    class Limited { name = "Limited (walk)"; value = "LIMITED"; default = 1; };
-                                    class Normal { name = "Normal (jog)"; value = "NORMAL"; };
-                                    class Full { name = "Full (run)"; value = "FULL"; };
+                                    class Limited { name = "$STR_ALIVE_OPT_LIMITED_WALK"; value = "LIMITED"; default = 1; };
+                                    class Normal { name = "$STR_ALIVE_OPT_NORMAL_JOG"; value = "NORMAL"; };
+                                    class Full { name = "$STR_ALIVE_OPT_FULL_RUN"; value = "FULL"; };
                                 };
                                 ALiVE_showWhen[] = {{"guardPatrolPercentage", ">", 0}};
                         };
@@ -359,20 +359,20 @@ class CfgVehicles {
                                 defaultValue = """true""";
                                 class Values
                                 {
-                                    class Yes { name = "Yes"; value = "true"; default = 1; };
-                                    class No { name = "No"; value = "false"; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = "true"; default = 1; };
+                                    class No { name = "$STR_ALIVE_OPT_NO"; value = "false"; };
                                 };
                                 ALiVE_showWhenAny[] = {{"taor", "filled"}, {"blacklist", "filled"}};
                         };
-                        class garrisonCompositions : Combo { property = "ALiVE_mil_placement_garrisonCompositions"; displayName = "$STR_ALIVE_MP_GARRISON_COMPOSITIONS"; tooltip = "$STR_ALIVE_MP_GARRISON_COMPOSITIONS_COMMENT"; defaultValue = """true"""; class Values { class Yes{name="Yes";value="true";default=1;}; class No{name="No";value="false";}; }; ALiVE_showWhenAny[] = {{"createFieldHQ", "is", "true"}, {"randomcamps", ">", 0}}; };
+                        class garrisonCompositions : Combo { property = "ALiVE_mil_placement_garrisonCompositions"; displayName = "$STR_ALIVE_MP_GARRISON_COMPOSITIONS"; tooltip = "$STR_ALIVE_MP_GARRISON_COMPOSITIONS_COMMENT"; defaultValue = """true"""; class Values { class Yes{name="$STR_ALIVE_OPT_YES";value="true";default=1;}; class No{name="$STR_ALIVE_OPT_NO";value="false";}; }; ALiVE_showWhenAny[] = {{"createFieldHQ", "is", "true"}, {"randomcamps", ">", 0}}; };
                         class fieldworkGarrison : Combo
                         {
                                 property = "ALiVE_mil_placement_fieldworkGarrison"; displayName = "$STR_ALIVE_MP_FIELDWORK_GARRISON"; tooltip = "$STR_ALIVE_MP_FIELDWORK_GARRISON_COMMENT"; defaultValue = """PRESET""";
-                                class Values { class PRESET{name="$STR_ALIVE_MP_FIELDWORK_FROM_PRESET";value="PRESET";default=1;}; class YES{name="Yes";value="1";}; class NO{name="No";value="0";}; };
+                                class Values { class PRESET{name="$STR_ALIVE_MP_FIELDWORK_FROM_PRESET";value="PRESET";default=1;}; class YES{name="$STR_ALIVE_OPT_YES";value="1";}; class NO{name="$STR_ALIVE_OPT_NO";value="0";}; };
                         };
 
                         // ---- Mission-wide garrison rules: read from every placement module, whatever its Place units ----
-                        class HDR_GARRISON_BLDG : ALiVE_ModuleSubTitle { property = "ALiVE_mil_placement_HDR_GARRISON_BLDG"; displayName = "MISSION-WIDE GARRISON RULES"; };
+                        class HDR_GARRISON_BLDG : ALiVE_ModuleSubTitle { property = "ALiVE_mil_placement_HDR_GARRISON_BLDG"; displayName = "$STR_ALIVE_HDR_MISSION_WIDE_GARRISON_RULES"; };
                         class guardPatrolPercentage : Edit { property = "ALiVE_mil_placement_guardPatrolPercentage"; displayName = "$STR_ALIVE_MP_AMBIENT_GUARD_PATROL_PERCENT"; tooltip = "$STR_ALIVE_MP_AMBIENT_GUARD_PATROL_PERCENT_COMMENT"; defaultValue = """50"""; };
                         class preferredGarrisonPositions : ALiVE_EditMultilineSQF
                         {
@@ -390,10 +390,10 @@ class CfgVehicles {
                         };
                         class garrisonAreaBlacklist : Edit { property = "ALiVE_mil_placement_garrisonAreaBlacklist"; displayName = "$STR_ALIVE_MP_GARRISON_AREA_BLACKLIST"; tooltip = "$STR_ALIVE_MP_GARRISON_AREA_BLACKLIST_COMMENT"; defaultValue = """"""; };
                         class garrisonOccupancyLimit : Edit { property = "ALiVE_mil_placement_garrisonOccupancyLimit"; displayName = "$STR_ALIVE_MP_GARRISON_OCCUPANCY_LIMIT"; tooltip = "$STR_ALIVE_MP_GARRISON_OCCUPANCY_LIMIT_COMMENT"; defaultValue = """"""; };
-                        class HDR_CAMPS : ALiVE_ModuleSubTitle { property = "ALiVE_mil_placement_HDR_CAMPS"; displayName = "FIELD CAMPS & COMPOSITIONS"; };
-                        class createHQ : Combo { property = "ALiVE_mil_placement_createHQ"; displayName = "$STR_ALIVE_MP_CREATE_HQ"; tooltip = "$STR_ALIVE_MP_CREATE_HQ_COMMENT"; defaultValue = """true"""; class Values { class Yes{name="Yes";value=true;default=1;}; class No{name="No";value=false;}; };  ALiVE_showWhen[] = {{"withPlacement", "not", "false"}}; };
-                        class createFieldHQ : Combo { property = "ALiVE_mil_placement_createFieldHQ"; displayName = "$STR_ALIVE_MP_CREATE_FIELDHQ"; tooltip = "$STR_ALIVE_MP_CREATE_FIELDHQ_COMMENT"; defaultValue = """true"""; class Values { class Yes{name="Yes";value=true;default=1;}; class No{name="No";value=false;}; };  ALiVE_showWhen[] = {{"withPlacement", "not", "false"}}; };
-                        class mcsJammer : Combo { property = "ALiVE_mil_placement_mcsJammer"; displayName = "$STR_ALIVE_MP_MCS_JAMMER"; tooltip = "$STR_ALIVE_MP_MCS_JAMMER_COMMENT"; defaultValue = """false"""; class Values { class No{name="No";value="false";default=1;}; class Yes{name="Yes";value="true";}; };  ALiVE_showWhen[] = {{"withPlacement", "not", "false"}}; };
+                        class HDR_CAMPS : ALiVE_ModuleSubTitle { property = "ALiVE_mil_placement_HDR_CAMPS"; displayName = "$STR_ALIVE_HDR_FIELD_CAMPS_COMPOSITIONS"; };
+                        class createHQ : Combo { property = "ALiVE_mil_placement_createHQ"; displayName = "$STR_ALIVE_MP_CREATE_HQ"; tooltip = "$STR_ALIVE_MP_CREATE_HQ_COMMENT"; defaultValue = """true"""; class Values { class Yes{name="$STR_ALIVE_OPT_YES";value=true;default=1;}; class No{name="$STR_ALIVE_OPT_NO";value=false;}; };  ALiVE_showWhen[] = {{"withPlacement", "not", "false"}}; };
+                        class createFieldHQ : Combo { property = "ALiVE_mil_placement_createFieldHQ"; displayName = "$STR_ALIVE_MP_CREATE_FIELDHQ"; tooltip = "$STR_ALIVE_MP_CREATE_FIELDHQ_COMMENT"; defaultValue = """true"""; class Values { class Yes{name="$STR_ALIVE_OPT_YES";value=true;default=1;}; class No{name="$STR_ALIVE_OPT_NO";value=false;}; };  ALiVE_showWhen[] = {{"withPlacement", "not", "false"}}; };
+                        class mcsJammer : Combo { property = "ALiVE_mil_placement_mcsJammer"; displayName = "$STR_ALIVE_MP_MCS_JAMMER"; tooltip = "$STR_ALIVE_MP_MCS_JAMMER_COMMENT"; defaultValue = """false"""; class Values { class No{name="$STR_ALIVE_OPT_NO";value="false";default=1;}; class Yes{name="$STR_ALIVE_OPT_YES";value="true";}; };  ALiVE_showWhen[] = {{"withPlacement", "not", "false"}}; };
                         class randomcamps : Edit
                         {
                                 property = "ALiVE_mil_placement_randomcamps";
@@ -408,10 +408,10 @@ class CfgVehicles {
                         class campObjectiveDistance : Edit { property = "ALiVE_mil_placement_campObjectiveDistance"; displayName = "$STR_ALIVE_MP_CAMP_OBJECTIVE_DISTANCE"; tooltip = "$STR_ALIVE_MP_CAMP_OBJECTIVE_DISTANCE_COMMENT"; defaultValue = """"""; ALiVE_showWhenAny[] = {{"randomcamps", ">", 0}}; };
                         class smallObjectiveGroups : Edit { property = "ALiVE_mil_placement_smallObjectiveGroups"; displayName = "$STR_ALIVE_MP_SMALL_OBJECTIVE_GROUPS"; tooltip = "$STR_ALIVE_MP_SMALL_OBJECTIVE_GROUPS_COMMENT"; defaultValue = """"""; };
                         // groups shared out by objective size instead of evenly (#1218)
-                        class groupsByObjectiveSize : Combo { property = "ALiVE_mil_placement_groupsByObjectiveSize"; displayName = "$STR_ALIVE_MP_GROUPS_BY_SIZE"; tooltip = "$STR_ALIVE_MP_GROUPS_BY_SIZE_COMMENT"; defaultValue = """true"""; class Values { class No{name="No";value=false;}; class Yes{name="Yes";value=true;default=1;}; }; };
+                        class groupsByObjectiveSize : Combo { property = "ALiVE_mil_placement_groupsByObjectiveSize"; displayName = "$STR_ALIVE_MP_GROUPS_BY_SIZE"; tooltip = "$STR_ALIVE_MP_GROUPS_BY_SIZE_COMMENT"; defaultValue = """true"""; class Values { class No{name="$STR_ALIVE_OPT_NO";value=false;}; class Yes{name="$STR_ALIVE_OPT_YES";value=true;default=1;}; }; };
 
                         // ---- Custom support classes --------------------------------------
-                        class HDR_CUSTOM : ALiVE_ModuleSubTitle { property = "ALiVE_mil_placement_HDR_CUSTOM"; displayName = "CUSTOM SUPPORT CLASSES"; };
+                        class HDR_CUSTOM : ALiVE_ModuleSubTitle { property = "ALiVE_mil_placement_HDR_CUSTOM"; displayName = "$STR_ALIVE_HDR_CUSTOM_SUPPORT_CLASSES"; };
                         class customStaticDataMode : Combo
                         {
                                 property = "ALiVE_mil_placement_customStaticDataMode";
@@ -420,8 +420,8 @@ class CfgVehicles {
                                 defaultValue = """REPLACE""";
                                 class Values
                                 {
-                                    class Replace { name = "Replace"; value = "REPLACE"; default = 1; };
-                                    class Append  { name = "Append";  value = "APPEND";  };
+                                    class Replace { name = "$STR_ALIVE_OPT_REPLACE"; value = "REPLACE"; default = 1; };
+                                    class Append  { name = "$STR_ALIVE_OPT_APPEND";  value = "APPEND";  };
                                 };
                                 ALiVE_showWhenAny[] = {{"customSupports", "filled"}, {"customSupplies", "filled"}};
                         };
@@ -447,7 +447,7 @@ class CfgVehicles {
                         };
 
                         // ---- On spawn hook -----------------------------------------------
-                        class HDR_HOOK : ALiVE_ModuleSubTitle { property = "ALiVE_mil_placement_HDR_HOOK"; displayName = "ON SPAWN HOOK"; ALiVE_showWhen[] = {{"withPlacement", "not", "false"}}; };
+                        class HDR_HOOK : ALiVE_ModuleSubTitle { property = "ALiVE_mil_placement_HDR_HOOK"; displayName = "$STR_ALIVE_HDR_ON_SPAWN_HOOK"; ALiVE_showWhen[] = {{"withPlacement", "not", "false"}}; };
                         class onEachSpawn : ALiVE_EditMultilineSQF
                         {
                                 property = "ALiVE_mil_placement_onEachSpawn";
@@ -463,8 +463,8 @@ class CfgVehicles {
                                 defaultValue = """true""";
                                 class Values
                                 {
-                                    class Yes { name = "Yes"; value = true; default = 1; };
-                                    class No { name = "No"; value = false; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = true; default = 1; };
+                                    class No { name = "$STR_ALIVE_OPT_NO"; value = false; };
                                 };
                                 ALiVE_showWhen[] = {{"onEachSpawn", "filled"}};
                         };

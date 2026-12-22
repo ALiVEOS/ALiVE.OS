@@ -23,7 +23,7 @@ class ALiVE_orbatCreator_interface_factionEditor {
         class factions_header : orbatCreator_RscText {
             idc = 8001;
             style = 0 + 0x02;
-            text = "Factions";
+            text = "$STR_ALIVE_WIN_FACTIONS";
             x = 0.0114583 * safezoneW + safezoneX;
             y = 0.178 * safezoneH + safezoneY;
             w = 0.21875 * safezoneW;
@@ -128,7 +128,7 @@ class ALiVE_orbatCreator_interface_createFaction {
 
         class header : orbatCreator_common_popup_header {
             idc = 8302;
-            text = "Create Faction";
+            text = "$STR_ALIVE_WIN_CREATE_FACTION";
         };
 
         class background : orbatCreator_common_popup_background {
@@ -178,7 +178,7 @@ class ALiVE_orbatCreator_interface_createFaction {
 
                 class general_title : orbatCreator_common_popup_attribute_title {
                     idc = 8310;
-                    text = "General";
+                    text = "$STR_ALIVE_WIN_GENERAL";
                     x = 0.005 * safezoneW;
                     y = 0.02 * safezoneH;
                     w = 0.125 * safezoneW;
@@ -187,7 +187,7 @@ class ALiVE_orbatCreator_interface_createFaction {
 
                 class displayName_title : orbatCreator_common_popup_attribute_subtitle {
                     idc = 8311;
-                    text = "Display Name";
+                    text = "$STR_ALIVE_WIN_DISPLAY_NAME";
                     x = 0.033 * safezoneW;
                     y = 0.09 * safezoneH;
                     w = 0.125 * safezoneW;
@@ -205,7 +205,7 @@ class ALiVE_orbatCreator_interface_createFaction {
 
                 class side_title : orbatCreator_common_popup_attribute_subtitle {
                     idc = 8315;
-                    text = "Side";
+                    text = "$STR_ALIVE_WIN_SIDE";
                     x = 0.033 * safezoneW;
                     y = 0.145 * safezoneH;
                     w = 0.125 * safezoneW;
@@ -223,12 +223,12 @@ class ALiVE_orbatCreator_interface_createFaction {
 
                 class country_title : orbatCreator_common_popup_attribute_subtitle {
                     idc = 8321;
-                    text = "Country";
+                    text = "$STR_ALIVE_WIN_COUNTRY";
                     x = 0.033 * safezoneW;
                     y = 0.2 * safezoneH;
                     w = 0.125 * safezoneW;
                     h = 0.035 * safezoneH;
-                    tooltip = "Use an ISO Alpha 2 Country code i.e. US, GB etc.";
+                    tooltip = "$STR_ALIVE_TIP_USE_AN_ISO_ALPHA_2_COUNTRY_CODE_I_E_US_GB_ET";
                 };
 
                 class country_input : orbatCreator_RscEdit {
@@ -242,12 +242,12 @@ class ALiVE_orbatCreator_interface_createFaction {
 
                 class force_title : orbatCreator_common_popup_attribute_subtitle {
                     idc = 8323;
-                    text = "Armed Force";
+                    text = "$STR_ALIVE_WIN_ARMED_FORCE";
                     x = 0.033 * safezoneW;
                     y = 0.255 * safezoneH;
                     w = 0.125 * safezoneW;
                     h = 0.035 * safezoneH;
-                    tooltip = "Use Army, Navy, Marines, AF (for Air Force).";
+                    tooltip = "$STR_ALIVE_TIP_USE_ARMY_NAVY_MARINES_AF_FOR_AIR_FORCE";
                 };
 
                 class force_input : orbatCreator_RscEdit {
@@ -261,12 +261,12 @@ class ALiVE_orbatCreator_interface_createFaction {
 
                 class camo_title : orbatCreator_common_popup_attribute_subtitle {
                     idc = 8326;
-                    text = "Theater/Camo";
+                    text = "$STR_ALIVE_WIN_THEATER_CAMO";
                     x = 0.033 * safezoneW;
                     y = 0.31 * safezoneH;
                     w = 0.125 * safezoneW;
                     h = 0.035 * safezoneH;
-                    tooltip = "Use DES, WDL or SNW. Leave blank if the faction use a multi-terrain camo.";
+                    tooltip = "$STR_ALIVE_TIP_USE_DES_WDL_OR_SNW_LEAVE_BLANK_IF_THE_FACTIO";
                 };
 
                 class camo_input : orbatCreator_RscEdit {
@@ -280,8 +280,8 @@ class ALiVE_orbatCreator_interface_createFaction {
 
                 class className_button_generateClassname : orbatCreator_RscButton {
                     idc = 8325;
-                    text = "Generate Classname";
-                    tooltip = "Generate a classname based on the side, country and armed force.";
+                    text = "$STR_ALIVE_WIN_GENERATE_CLASSNAME";
+                    tooltip = "$STR_ALIVE_TIP_GENERATE_A_CLASSNAME_BASED_ON_THE_SIDE_COUNT";
                     x = 0.033 * safezoneW;
                     y = 0.365 * safezoneH;
                     w = 0.125 * safezoneW;
@@ -310,7 +310,7 @@ class ALiVE_orbatCreator_interface_createFaction {
 
                 class appearance_title : orbatCreator_common_popup_attribute_title {
                     idc = 8318;
-                    text = "Appearance";
+                    text = "$STR_ALIVE_WIN_APPEARANCE";
                     x = 0.005 * safezoneW;
                     y = 0.43 * safezoneH;
                     w = 0.125 * safezoneW;
@@ -319,7 +319,7 @@ class ALiVE_orbatCreator_interface_createFaction {
 
                 class flag_title : orbatCreator_common_popup_attribute_subtitle {
                     idc = 8319;
-                    text = "Flag";
+                    text = "$STR_ALIVE_WIN_FLAG";
                     x = 0.033 * safezoneW;
                     y = 0.485 * safezoneH;
                     w = 0.125 * safezoneW;
@@ -355,7 +355,7 @@ class ALiVE_orbatCreator_interface_editFaction : ALiVE_orbatCreator_interface_cr
 
         class header : orbatCreator_common_popup_header {
             idc = 8301;
-            text = "Edit Faction";
+            text = "$STR_ALIVE_WIN_EDIT_FACTION";
         };
 
         class background : orbatCreator_common_popup_background {

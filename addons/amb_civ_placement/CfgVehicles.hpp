@@ -21,12 +21,12 @@ class CfgVehicles {
                 picture = "x\alive\addons\amb_civ_placement\icon_civ_AMBCP.paa";
                 class Attributes : AttributesBase
                 {
-                        class HDR_GENERAL : ALiVE_ModuleSubTitle { property = "ALiVE_amb_civ_placement_HDR_GENERAL"; displayName = "GENERAL"; };
-                        class debug : Combo { property = "ALiVE_amb_civ_placement_debug"; displayName = "$STR_ALIVE_AMBCP_DEBUG"; tooltip = "$STR_ALIVE_AMBCP_DEBUG_COMMENT"; defaultValue = """false"""; class Values { class Yes{name="Yes";value=true;}; class No{name="No";value=false;default=1;}; }; };
-                        class HDR_AREA : ALiVE_ModuleSubTitle { property = "ALiVE_amb_civ_placement_HDR_AREA"; displayName = "AREA DEFINITION"; };
+                        class HDR_GENERAL : ALiVE_ModuleSubTitle { property = "ALiVE_amb_civ_placement_HDR_GENERAL"; displayName = "$STR_ALIVE_HDR_GENERAL"; };
+                        class debug : Combo { property = "ALiVE_amb_civ_placement_debug"; displayName = "$STR_ALIVE_AMBCP_DEBUG"; tooltip = "$STR_ALIVE_AMBCP_DEBUG_COMMENT"; defaultValue = """false"""; class Values { class Yes{name="$STR_ALIVE_OPT_YES";value=true;}; class No{name="$STR_ALIVE_OPT_NO";value=false;default=1;}; }; };
+                        class HDR_AREA : ALiVE_ModuleSubTitle { property = "ALiVE_amb_civ_placement_HDR_AREA"; displayName = "$STR_ALIVE_HDR_AREA_DEFINITION"; };
                         class taor : Edit { property = "ALiVE_amb_civ_placement_taor"; displayName = "$STR_ALIVE_AMBCP_TAOR"; tooltip = "$STR_ALIVE_AMBCP_TAOR_COMMENT"; defaultValue = """"""; };
                         class blacklist : Edit { property = "ALiVE_amb_civ_placement_blacklist"; displayName = "$STR_ALIVE_AMBCP_BLACKLIST"; tooltip = "$STR_ALIVE_AMBCP_BLACKLIST_COMMENT"; defaultValue = """"""; };
-                        class HDR_FILTERS : ALiVE_ModuleSubTitle { property = "ALiVE_amb_civ_placement_HDR_FILTERS"; displayName = "OBJECTIVE FILTERS"; };
+                        class HDR_FILTERS : ALiVE_ModuleSubTitle { property = "ALiVE_amb_civ_placement_HDR_FILTERS"; displayName = "$STR_ALIVE_HDR_OBJECTIVE_FILTERS"; };
                         class sizeFilter : Combo
                         {
                                 property = "ALiVE_amb_civ_placement_sizeFilter";
@@ -68,11 +68,11 @@ class CfgVehicles {
                                 defaultValue = """false""";
                                 class Values
                                 {
-                                    class No { name = "No"; value = false; default = 1; };
-                                    class Yes { name = "Yes"; value = true; };
+                                    class No { name = "$STR_ALIVE_OPT_NO"; value = false; default = 1; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = true; };
                                 };
                         };
-                        class HDR_PLACEMENT : ALiVE_ModuleSubTitle { property = "ALiVE_amb_civ_placement_HDR_PLACEMENT"; displayName = "CIVILIAN PLACEMENT"; };
+                        class HDR_PLACEMENT : ALiVE_ModuleSubTitle { property = "ALiVE_amb_civ_placement_HDR_PLACEMENT"; displayName = "$STR_ALIVE_HDR_CIVILIAN_PLACEMENT"; };
                         // Shared ALiVE_FactionChoice dropdown - see addons/main/CfgVehicles.hpp.
                         // Ambient Civilian Population module defaults to CIV_F (vanilla A3
                         // civilians). Dropdown's structural CfgGroups filter ensures only
@@ -104,7 +104,7 @@ class CfgVehicles {
                         };
                         class maxCivilians : Edit { property = "ALiVE_amb_civ_placement_maxCivilians"; displayName = "$STR_ALIVE_AMBCP_MAX_CIVILIANS"; tooltip = "$STR_ALIVE_AMBCP_MAX_CIVILIANS_COMMENT"; defaultValue = """0"""; typeName = "NUMBER"; };
                         class maxCiviliansPerTown : Edit { property = "ALiVE_amb_civ_placement_maxCiviliansPerTown"; displayName = "$STR_ALIVE_AMBCP_MAX_CIVILIANS_TOWN"; tooltip = "$STR_ALIVE_AMBCP_MAX_CIVILIANS_TOWN_COMMENT"; defaultValue = """0"""; typeName = "NUMBER"; };
-                        class HDR_AMBIENT : ALiVE_ModuleSubTitle { property = "ALiVE_amb_civ_placement_HDR_AMBIENT"; displayName = "AMBIENT VEHICLES"; };
+                        class HDR_AMBIENT : ALiVE_ModuleSubTitle { property = "ALiVE_amb_civ_placement_HDR_AMBIENT"; displayName = "$STR_ALIVE_HDR_AMBIENT_VEHICLES"; };
                         class ambientVehicleAmount : Combo
                         {
                                 property = "ALiVE_amb_civ_placement_ambientVehicleAmount";
@@ -140,8 +140,8 @@ class CfgVehicles {
                                 expression   = "_this setVariable ['ambientVehicleFaction', _value];";
                                 defaultValue = "'[""CIV_F""]'";
                         };
-                        class initialdamage : Combo { property = "ALiVE_amb_civ_placement_initialdamage"; displayName = "$STR_ALIVE_AMBCP_AMBIENT_VEHICLE_DAM"; tooltip = "$STR_ALIVE_AMBCP_AMBIENT_VEHICLE_DAM_COMMENT"; defaultValue = """false"""; class Values { class No{name="No";value=false;default=1;}; class Yes{name="Yes";value=true;}; }; };
-                        class HDR_ANIMALS : ALiVE_ModuleSubTitle { property = "ALiVE_amb_civ_placement_HDR_ANIMALS"; displayName = "AMBIENT ANIMALS"; };
+                        class initialdamage : Combo { property = "ALiVE_amb_civ_placement_initialdamage"; displayName = "$STR_ALIVE_AMBCP_AMBIENT_VEHICLE_DAM"; tooltip = "$STR_ALIVE_AMBCP_AMBIENT_VEHICLE_DAM_COMMENT"; defaultValue = """false"""; class Values { class No{name="$STR_ALIVE_OPT_NO";value=false;default=1;}; class Yes{name="$STR_ALIVE_OPT_YES";value=true;}; }; };
+                        class HDR_ANIMALS : ALiVE_ModuleSubTitle { property = "ALiVE_amb_civ_placement_HDR_ANIMALS"; displayName = "$STR_ALIVE_HDR_AMBIENT_ANIMALS"; };
                         class ambientAnimalAmount : Combo
                         {
                                 property = "ALiVE_amb_civ_placement_ambientAnimalAmount";

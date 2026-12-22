@@ -61,10 +61,10 @@ class CfgALiVEHumanitarianItems {
         cfgPatchesName = "ALiVE_main";
         displayName    = "ALiVE";
         class water {
-            class ALiVE_Waterbottle { displayName = "Water Bottle"; };
+            class ALiVE_Waterbottle { displayName = "$STR_ALIVE_NAME_WATER_BOTTLE"; };
         };
         class ration {
-            class ALiVE_Humrat { displayName = "Rice Pack"; };
+            class ALiVE_Humrat { displayName = "$STR_ALIVE_NAME_RICE_PACK"; };
         };
     };
 
@@ -76,26 +76,26 @@ class CfgALiVEHumanitarianItems {
         // ChickenWithRice, CreamOfChickenSoup, MeatballsWithPasta, HumanitarianRation,
         // SunflowerSeeds and BeefJerky, listed here before, are not ACE classes.
         class water {
-            class ACE_Canteen          { displayName = "Canteen"; };
-            class ACE_Canteen_Half     { displayName = "Canteen (half)"; };
-            class ACE_WaterBottle      { displayName = "Water Bottle"; };
-            class ACE_WaterBottle_Half { displayName = "Water Bottle (half)"; };
-            class ACE_Can_Spirit       { displayName = "Spirit (can)"; };
-            class ACE_Can_Franta       { displayName = "Franta (can)"; };
-            class ACE_Can_RedGull      { displayName = "RedGull (can)"; };
+            class ACE_Canteen          { displayName = "$STR_ALIVE_NAME_CANTEEN"; };
+            class ACE_Canteen_Half     { displayName = "$STR_ALIVE_NAME_CANTEEN_HALF"; };
+            class ACE_WaterBottle      { displayName = "$STR_ALIVE_NAME_WATER_BOTTLE"; };
+            class ACE_WaterBottle_Half { displayName = "$STR_ALIVE_NAME_WATER_BOTTLE_HALF"; };
+            class ACE_Can_Spirit       { displayName = "$STR_ALIVE_NAME_SPIRIT_CAN"; };
+            class ACE_Can_Franta       { displayName = "$STR_ALIVE_NAME_FRANTA_CAN"; };
+            class ACE_Can_RedGull      { displayName = "$STR_ALIVE_NAME_REDGULL_CAN"; };
         };
         class ration {
-            class ACE_MRE_BeefStew             { displayName = "MRE - Beef Stew"; };
-            class ACE_MRE_ChickenTikkaMasala   { displayName = "MRE - Chicken Tikka Masala"; };
-            class ACE_MRE_ChickenHerbDumplings { displayName = "MRE - Chicken with Herb Dumplings"; };
-            class ACE_MRE_CreamChickenSoup     { displayName = "MRE - Cream Chicken Soup"; };
-            class ACE_MRE_CreamTomatoSoup      { displayName = "MRE - Cream Tomato Soup"; };
-            class ACE_MRE_LambCurry            { displayName = "MRE - Lamb Curry"; };
-            class ACE_MRE_MeatballsPasta       { displayName = "MRE - Meatballs and Pasta"; };
-            class ACE_MRE_SteakVegetables      { displayName = "MRE - Steak & Vegetables"; };
-            class ACE_Humanitarian_Ration      { displayName = "Humanitarian Ration"; };
-            class ACE_Banana                   { displayName = "Banana"; };
-            class ACE_Sunflower_Seeds          { displayName = "Sunflower Seeds"; };
+            class ACE_MRE_BeefStew             { displayName = "$STR_ALIVE_NAME_MRE_BEEF_STEW"; };
+            class ACE_MRE_ChickenTikkaMasala   { displayName = "$STR_ALIVE_NAME_MRE_CHICKEN_TIKKA_MASALA"; };
+            class ACE_MRE_ChickenHerbDumplings { displayName = "$STR_ALIVE_NAME_MRE_CHICKEN_WITH_HERB_DUMPLINGS"; };
+            class ACE_MRE_CreamChickenSoup     { displayName = "$STR_ALIVE_NAME_MRE_CREAM_CHICKEN_SOUP"; };
+            class ACE_MRE_CreamTomatoSoup      { displayName = "$STR_ALIVE_NAME_MRE_CREAM_TOMATO_SOUP"; };
+            class ACE_MRE_LambCurry            { displayName = "$STR_ALIVE_NAME_MRE_LAMB_CURRY"; };
+            class ACE_MRE_MeatballsPasta       { displayName = "$STR_ALIVE_NAME_MRE_MEATBALLS_AND_PASTA"; };
+            class ACE_MRE_SteakVegetables      { displayName = "$STR_ALIVE_NAME_MRE_STEAK_VEGETABLES"; };
+            class ACE_Humanitarian_Ration      { displayName = "$STR_ALIVE_NAME_HUMANITARIAN_RATION"; };
+            class ACE_Banana                   { displayName = "$STR_ALIVE_NAME_BANANA"; };
+            class ACE_Sunflower_Seeds          { displayName = "$STR_ALIVE_NAME_SUNFLOWER_SEEDS"; };
         };
     };
 
@@ -119,11 +119,11 @@ class CfgALiVEHumanitarianItems {
         cfgPatchesName = "kss_main";
         displayName    = "Kurt's Survival System";
         class water {
-            class KSS_water_plastic_bottle { displayName = "Plastic Water Bottle"; };
+            class KSS_water_plastic_bottle { displayName = "$STR_ALIVE_NAME_PLASTIC_WATER_BOTTLE"; };
         };
         class ration {
-            class KSS_canned_beef { displayName = "Canned Beef"; };
-            class KSS_canned_fish { displayName = "Canned Fish"; };
+            class KSS_canned_beef { displayName = "$STR_ALIVE_NAME_CANNED_BEEF"; };
+            class KSS_canned_fish { displayName = "$STR_ALIVE_NAME_CANNED_FISH"; };
         };
     };
 
@@ -134,17 +134,17 @@ class CfgALiVEHumanitarianItems {
         cfgPatchesName = "weapons_f_vietnam_c";
         displayName    = "S.O.G. Prairie Fire";
         class water {
-            class vn_prop_drink_01 { displayName = "Drink (crate prop 1)"; };
-            class vn_prop_drink_02 { displayName = "Drink (crate prop 2)"; };
-            class vn_prop_drink_05 { displayName = "Drink (crate prop 5)"; };
+            class vn_prop_drink_01 { displayName = "$STR_ALIVE_NAME_DRINK_CRATE_PROP_1"; };
+            class vn_prop_drink_02 { displayName = "$STR_ALIVE_NAME_DRINK_CRATE_PROP_2"; };
+            class vn_prop_drink_05 { displayName = "$STR_ALIVE_NAME_DRINK_CRATE_PROP_5"; };
         };
         class ration {
-            class vn_b_item_rations_01  { displayName = "Field Ration"; };
-            class vn_prop_food_fresh_01 { displayName = "Fresh Food (prop 1)"; };
-            class vn_prop_food_fresh_02 { displayName = "Fresh Food (prop 2)"; };
-            class vn_prop_food_meal_01  { displayName = "Meal (prop 1)"; };
-            class vn_prop_food_sack_01  { displayName = "Food Sack (prop 1)"; };
-            class vn_prop_food_sack_02  { displayName = "Food Sack (prop 2)"; };
+            class vn_b_item_rations_01  { displayName = "$STR_ALIVE_NAME_FIELD_RATION"; };
+            class vn_prop_food_fresh_01 { displayName = "$STR_ALIVE_NAME_FRESH_FOOD_PROP_1"; };
+            class vn_prop_food_fresh_02 { displayName = "$STR_ALIVE_NAME_FRESH_FOOD_PROP_2"; };
+            class vn_prop_food_meal_01  { displayName = "$STR_ALIVE_NAME_MEAL_PROP_1"; };
+            class vn_prop_food_sack_01  { displayName = "$STR_ALIVE_NAME_FOOD_SACK_PROP_1"; };
+            class vn_prop_food_sack_02  { displayName = "$STR_ALIVE_NAME_FOOD_SACK_PROP_2"; };
         };
     };
 

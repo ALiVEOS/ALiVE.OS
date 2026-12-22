@@ -10,7 +10,7 @@ class ALiVE_orbatCreator_interface_unitEditor {
         };
         class header_interfaceTitle : orbatCreator_common_header_interfaceTitle {
             idc = 9020;
-            text = "Unit Editor";
+            text = "$STR_ALIVE_WIN_UNIT_EDITOR";
         };
         class header_banner : orbatCreator_common_header_banner {
             idc = 9021;
@@ -20,7 +20,7 @@ class ALiVE_orbatCreator_interface_unitEditor {
 
         class unitEditor_title_faction: orbatCreator_RscText {
             idc = 9004;
-            text = "Faction:";
+            text = "$STR_ALIVE_WIN_FACTION_2";
             x = 0.0114583 * safezoneW + safezoneX;
             y = 0.094 * safezoneH + safezoneY;
             w = 0.0802083 * safezoneW;
@@ -32,7 +32,7 @@ class ALiVE_orbatCreator_interface_unitEditor {
             idc = 9016;
             style = 0 + 0x02;
 
-            text = "Custom Units";
+            text = "$STR_ALIVE_WIN_CUSTOM_UNITS";
             x = 0.0114583 * safezoneW + safezoneX;
             y = 0.192 * safezoneH + safezoneY;
             w = 0.233333 * safezoneW;
@@ -140,7 +140,7 @@ class ALiVE_orbatCreator_interface_createUnit {
 
         class header : orbatCreator_common_popup_header {
             idc = 10002;
-            text = "Create Unit";
+            text = "$STR_ALIVE_WIN_CREATE_UNIT";
         };
 
         class background : orbatCreator_common_popup_background {
@@ -190,7 +190,7 @@ class ALiVE_orbatCreator_interface_createUnit {
 
                 class properties_title : orbatCreator_common_popup_attribute_title {
                     idc = 10010;
-                    text = "General";
+                    text = "$STR_ALIVE_WIN_GENERAL";
                     x = 0.005 * safezoneW;
                     y = 0.02 * safezoneH;
                     w = 0.125 * safezoneW;
@@ -199,7 +199,7 @@ class ALiVE_orbatCreator_interface_createUnit {
 
                 class displayName_title : orbatCreator_common_popup_attribute_subtitle {
                     idc = 10011;
-                    text = "Display Name";
+                    text = "$STR_ALIVE_WIN_DISPLAY_NAME";
                     x = 0.033 * safezoneW;
                     y = 0.09 * safezoneH;
                     w = 0.125 * safezoneW;
@@ -217,7 +217,7 @@ class ALiVE_orbatCreator_interface_createUnit {
 
                 class className_title : orbatCreator_common_popup_attribute_subtitle {
                     idc = 10013;
-                    text = "Class Name";
+                    text = "$STR_ALIVE_WIN_CLASS_NAME";
                     x = 0.033 * safezoneW;
                     y = 0.145 * safezoneH;
                     w = 0.125 * safezoneW;
@@ -235,8 +235,8 @@ class ALiVE_orbatCreator_interface_createUnit {
 
                 class className_button_generateClassname : orbatCreator_RscButton {
                     idc = 10015;
-                    text = "Generate Classname";
-                    tooltip = "Generate a classname based on the units side, faction, and display name.";
+                    text = "$STR_ALIVE_WIN_GENERATE_CLASSNAME";
+                    tooltip = "$STR_ALIVE_TIP_GENERATE_A_CLASSNAME_BASED_ON_THE_UNITS_SIDE";
                     x = 0.172 * safezoneW;
                     y = 0.205 * safezoneH;
                     w = 0.225 * safezoneW;
@@ -256,7 +256,7 @@ class ALiVE_orbatCreator_interface_createUnit {
 
                 class ownership_title : orbatCreator_common_popup_attribute_title {
                     idc = 10017;
-                    text = "Ownership";
+                    text = "$STR_ALIVE_WIN_OWNERSHIP";
                     x = 0.005 * safezoneW;
                     y = 0.287 * safezoneH;
                     w = 0.125 * safezoneW;
@@ -265,8 +265,8 @@ class ALiVE_orbatCreator_interface_createUnit {
 
                 class side_title : orbatCreator_common_popup_attribute_subtitle {
                     idc = 10018;
-                    text = "Side";
-                    tooltip = "The side this unit will belong to.";
+                    text = "$STR_ALIVE_WIN_SIDE";
+                    tooltip = "$STR_ALIVE_TIP_THE_SIDE_THIS_UNIT_WILL_BELONG_TO";
                     x = 0.033 * safezoneW;
                     y = 0.357 * safezoneH;
                     w = 0.125 * safezoneW;
@@ -284,8 +284,8 @@ class ALiVE_orbatCreator_interface_createUnit {
 
                 class faction_title : orbatCreator_common_popup_attribute_subtitle {
                     idc = 10020;
-                    text = "Faction";
-                    tooltip = "The faction this unit will belong to.";
+                    text = "$STR_ALIVE_WIN_FACTION";
+                    tooltip = "$STR_ALIVE_TIP_THE_FACTION_THIS_UNIT_WILL_BELONG_TO";
                     x = 0.033 * safezoneW;
                     y = 0.417 * safezoneH;
                     w = 0.125 * safezoneW;
@@ -313,7 +313,7 @@ class ALiVE_orbatCreator_interface_createUnit {
 
                 class unittype_title : orbatCreator_common_popup_attribute_title {
                     idc = 10023;
-                    text = "Unit Type";
+                    text = "$STR_ALIVE_WIN_UNIT_TYPE";
                     x = 0.005 * safezoneW;
                     y = 0.502 * safezoneH;
                     w = 0.125 * safezoneW;
@@ -322,7 +322,7 @@ class ALiVE_orbatCreator_interface_createUnit {
 
                 class unittype_side_title : orbatCreator_common_popup_attribute_subtitle {
                     idc = 10024;
-                    text = "Side";
+                    text = "$STR_ALIVE_WIN_SIDE";
                     x = 0.033 * safezoneW;
                     y = 0.572 * safezoneH;
                     w = 0.125 * safezoneW;
@@ -340,7 +340,7 @@ class ALiVE_orbatCreator_interface_createUnit {
 
                 class unittype_faction_title : orbatCreator_common_popup_attribute_subtitle {
                     idc = 10026;
-                    text = "Faction";
+                    text = "$STR_ALIVE_WIN_FACTION";
                     x = 0.033 * safezoneW;
                     y = 0.632 * safezoneH;
                     w = 0.125 * safezoneW;
@@ -358,7 +358,7 @@ class ALiVE_orbatCreator_interface_createUnit {
 
                 class unittype_category_title : orbatCreator_common_popup_attribute_subtitle {
                     idc = 10028;
-                    text = "Category";
+                    text = "$STR_ALIVE_WIN_CATEGORY";
                     x = 0.033 * safezoneW;
                     y = 0.692 * safezoneH;
                     w = 0.125 * safezoneW;
@@ -376,8 +376,8 @@ class ALiVE_orbatCreator_interface_createUnit {
 
                 class unittype_typeList_title : orbatCreator_common_popup_attribute_subtitle {
                     idc = 10030;
-                    text = "Type";
-                    tooltip = "The type of object this unit will look and behave like (inherit).";
+                    text = "$STR_ALIVE_WIN_TYPE";
+                    tooltip = "$STR_ALIVE_TIP_THE_TYPE_OF_OBJECT_THIS_UNIT_WILL_LOOK_AND_B";
                     x = 0.033 * safezoneW;
                     y = 0.752 * safezoneH;
                     w = 0.125 * safezoneW;
@@ -407,8 +407,8 @@ class ALiVE_orbatCreator_interface_createUnit {
 
                 class initcode_title : orbatCreator_common_popup_attribute_title {
                     idc = 10042;
-                    text = "Init Code";
-                    tooltip = "Runs when this unit is created, on every machine (the server and each player), and again on respawn. _this select 0 is the unit. Wrap anything with a global effect in if (local (_this select 0)) then { ... }. Use /* */ for comments: line breaks are joined when the faction is exported. Double quotes are handled for you.";
+                    text = "$STR_ALIVE_WIN_INIT_CODE";
+                    tooltip = "$STR_ALIVE_TIP_RUNS_WHEN_THIS_UNIT_IS_CREATED_ON_EVERY_MACH";
                     x = 0.005 * safezoneW;
                     y = 0.972 * safezoneH;
                     w = 0.125 * safezoneW;
@@ -429,7 +429,7 @@ class ALiVE_orbatCreator_interface_createUnit {
 
                 class initcode_help : orbatCreator_RscText {
                     idc = 10044;
-                    text = "Runs on every machine when the unit is created. Use /* */ comments.";
+                    text = "$STR_ALIVE_WIN_RUNS_ON_EVERY_MACHINE_WHEN_THE_UNIT_IS_CREAT";
                     x = 0.033 * safezoneW;
                     y = 1.222 * safezoneH;
                     w = 0.364 * safezoneW;
@@ -465,7 +465,7 @@ class ALiVE_orbatCreator_interface_editUnit : ALiVE_orbatCreator_interface_creat
 
         class header : orbatCreator_common_popup_header {
             idc = 10002;
-            text = "Create Unit";
+            text = "$STR_ALIVE_WIN_CREATE_UNIT";
         };
 
         class background : orbatCreator_common_popup_background {
@@ -605,7 +605,7 @@ class ALiVE_orbatCreator_interface_editVehicle {
 
         class unitEditor_editVehicle_bottom_controlbar_cancel: orbatCreator_RscButton {
             idc = 13009;
-            text = "Cancel Changes";
+            text = "$STR_ALIVE_WIN_CANCEL_CHANGES";
             x = 0.0114583 * safezoneW + safezoneX;
             y = 0.934 * safezoneH + safezoneY;
             w = 0.175 * safezoneW;
@@ -615,7 +615,7 @@ class ALiVE_orbatCreator_interface_editVehicle {
 
         class unitEditor_editVehicle_bottom_controlbar_save: orbatCreator_RscButton {
             idc = 13011;
-            text = "Save Changes";
+            text = "$STR_ALIVE_WIN_SAVE_CHANGES";
             x = 0.80625 * safezoneW + safezoneX;
             y = 0.934 * safezoneH + safezoneY;
             w = 0.175 * safezoneW;

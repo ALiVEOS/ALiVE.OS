@@ -100,7 +100,7 @@ class tup_ied_DisarmPrompt
                 class iedTextbox: RscTUP_IEDStructuredText
                 {
                     idc = 1100;
-                    text = "The IED device appears to have a detonation wiring configuration that is new to you. Two wires connect to the detonator, do you cut the red wire or the blue wire";
+                    text = "$STR_ALIVE_WIN_THIS_IED_IS_WIRED_IN_A_WAY_YOU_HAVEN_T_SEEN";
                     x = 0.335938 * safezoneW + safezoneX;
                     y = 0.419183 * safezoneH + safezoneY;
                     w = 0.329693 * safezoneW;
@@ -112,7 +112,7 @@ class tup_ied_DisarmPrompt
                 class iedButtonYes: RscTUP_IEDButton
                 {
                     idc = 1600;
-                    text = "Red Wire";
+                    text = "$STR_ALIVE_WIN_RED_WIRE";
                     x = 0.393943 * safezoneW + safezoneX;
                     y = 0.483572 * safezoneH + safezoneY;
                     w = 0.0699643 * safezoneW;
@@ -125,7 +125,7 @@ class tup_ied_DisarmPrompt
                 class ied_ButtonNo: RscTUP_IEDButton
                 {
                     idc = 1601;
-                    text = "Blue Wire";
+                    text = "$STR_ALIVE_WIN_BLUE_WIRE";
                     x = 0.537661 * safezoneW + safezoneX;
                     y = 0.482259 * safezoneH + safezoneY;
                     w = 0.0699643 * safezoneW;

@@ -29,7 +29,7 @@ class CfgVehicles {
                 picture = "x\alive\addons\sup_transport\icon_sup_transport.paa";
                 class Attributes : AttributesBase
                 {
-                        class HDR_GENERAL : ALiVE_ModuleSubTitle { property = "ALiVE_mil_convoy_HDR_GENERAL"; displayName = "GENERAL"; };
+                        class HDR_GENERAL : ALiVE_ModuleSubTitle { property = "ALiVE_mil_convoy_HDR_GENERAL"; displayName = "$STR_ALIVE_HDR_GENERAL"; };
                         class conv_debug_setting : Combo
                         {
                                 property = "ALiVE_mil_convoy_conv_debug_setting";
@@ -38,8 +38,8 @@ class CfgVehicles {
                                 defaultValue = """false""";
                                 class Values
                                 {
-                                    class Yes { name = "Yes"; value = true; };
-                                    class No { name = "No"; value = false; default = 1; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = true; };
+                                    class No { name = "$STR_ALIVE_OPT_NO"; value = false; default = 1; };
                                 };
                         };
                         class conv_intensity_setting : Combo
@@ -50,9 +50,9 @@ class CfgVehicles {
                                 defaultValue = """1""";
                                 class Values
                                 {
-                                    class conv_intesity_low { name = "Low"; value = 1; default = 1; };
-                                    class conv_intesity_med { name = "Medium"; value = 2; };
-                                    class conv_intesity_high { name = "High"; value = 3; };
+                                    class conv_intesity_low { name = "$STR_ALIVE_OPT_LOW"; value = 1; default = 1; };
+                                    class conv_intesity_med { name = "$STR_ALIVE_OPT_MEDIUM"; value = 2; };
+                                    class conv_intesity_high { name = "$STR_ALIVE_OPT_HIGH"; value = 3; };
                                 };
                         };
                         class conv_factions_setting : Edit

@@ -22,7 +22,7 @@ class CfgVehicles {
         picture = "\x\alive\addons\sys_weather\icon_sys_weather.paa";
         class Attributes : AttributesBase
         {
-            class HDR_GENERAL : ALiVE_ModuleSubTitle { property = "ALiVE_sys_weather_HDR_GENERAL"; displayName = "GENERAL"; };
+            class HDR_GENERAL : ALiVE_ModuleSubTitle { property = "ALiVE_sys_weather_HDR_GENERAL"; displayName = "$STR_ALIVE_HDR_GENERAL"; };
             class weather_debug_setting : Combo
             {
                     property = "ALiVE_sys_weather_weather_debug_setting";
@@ -31,12 +31,12 @@ class CfgVehicles {
                     defaultValue = """false""";
                     class Values
                     {
-                        class No { name = "No"; value = false; default = 1; };
-                        class Yes { name = "Yes"; value = true; };
+                        class No { name = "$STR_ALIVE_OPT_NO"; value = false; default = 1; };
+                        class Yes { name = "$STR_ALIVE_OPT_YES"; value = true; };
                     };
             };
             class weather_debug_cycle_setting : Edit { property = "ALiVE_sys_weather_weather_debug_cycle_setting"; displayName = "$STR_ALIVE_WEATHER_DEBUG_CYCLE"; tooltip = "$STR_ALIVE_WEATHER_DEBUG_CYCLE_COMMENT"; defaultValue = """60"""; typeName = "NUMBER"; ALiVE_showWhen[] = {{"weather_debug_setting", "is", "true"}}; };
-            class HDR_WEATHER : ALiVE_ModuleSubTitle { property = "ALiVE_sys_weather_HDR_WEATHER"; displayName = "WEATHER"; };
+            class HDR_WEATHER : ALiVE_ModuleSubTitle { property = "ALiVE_sys_weather_HDR_WEATHER"; displayName = "$STR_ALIVE_HDR_WEATHER"; };
             class weather_initial_setting : Combo
             {
                     property = "ALiVE_sys_weather_weather_initial_setting";
@@ -48,11 +48,11 @@ class CfgVehicles {
                         // The editor default: no rain, fog or lightning, cloud up to half cover. It had no
                         // name, so an untouched module read as unset though it gave this weather.
                         class initialBlank { name = "Fair"; default = 6; value = 6; };
-                        class initialArid { name = "Arid"; value = 0; };
-                        class initialContinental { name = "Continental"; value = 1; };
-                        class initialTropical { name = "Tropical"; value = 2; };
-                        class initialMediterranean { name = "Mediterranean"; value = 3; };
-                        class initialRandom { name = "Random"; value = 4; };
+                        class initialArid { name = "$STR_ALIVE_OPT_ARID"; value = 0; };
+                        class initialContinental { name = "$STR_ALIVE_OPT_CONTINENTAL"; value = 1; };
+                        class initialTropical { name = "$STR_ALIVE_OPT_TROPICAL"; value = 2; };
+                        class initialMediterranean { name = "$STR_ALIVE_OPT_MEDITERRANEAN"; value = 3; };
+                        class initialRandom { name = "$STR_ALIVE_OPT_RANDOM"; value = 4; };
                     };
             };
             class weather_override_setting : Combo
@@ -64,10 +64,10 @@ class CfgVehicles {
                     class Values
                     {
                         class overrideBlank { name = ""; default = 0; value = 0; };
-                        class overrideClear { name = "Clear"; value = 1; };
-                        class overrideOvercast { name = "Overcast"; value = 2; };
-                        class overrideStormy { name = "Stormy"; value = 3; };
-                        class overrideFoggy { name = "Foggy"; value = 4; };
+                        class overrideClear { name = "$STR_ALIVE_OPT_CLEAR"; value = 1; };
+                        class overrideOvercast { name = "$STR_ALIVE_OPT_OVERCAST"; value = 2; };
+                        class overrideStormy { name = "$STR_ALIVE_OPT_STORMY"; value = 3; };
+                        class overrideFoggy { name = "$STR_ALIVE_OPT_FOGGY"; value = 4; };
                     };
             };
             class weather_cycle_delay_setting : Edit { property = "ALiVE_sys_weather_weather_cycle_delay_setting"; displayName = "$STR_ALIVE_WEATHER_CYCLE_DELAY"; tooltip = "$STR_ALIVE_WEATHER_CYCLE_DELAY_COMMENT"; defaultValue = """1800"""; typeName = "NUMBER"; };
@@ -80,8 +80,8 @@ class CfgVehicles {
                 defaultValue = """rain""";
                 class Values
                 {
-                    class Rain { name = "Rain"; value = "rain"; };
-                    class Snow { name = "Snow"; value = "snow"; };
+                    class Rain { name = "$STR_ALIVE_OPT_RAIN"; value = "rain"; };
+                    class Snow { name = "$STR_ALIVE_OPT_SNOW"; value = "snow"; };
                 };
             };
             class ModuleDescription : ModuleDescription {};

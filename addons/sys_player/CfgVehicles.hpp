@@ -21,11 +21,11 @@ class CfgVehicles {
                 author = MODULE_AUTHOR;
                 class ModuleDescription
                 {
-                        description = "This module allows you to persist player state between reconnects and server restarts. An admin can clear one player's saved state with ALiVE_fnc_ProfileNameSpaceClearParts and player:<UID>, and with Allow Players To Clear Their Own Save players can clear their own from their ALiVE menu.";
+                        description = "$STR_ALIVE_WIN_KEEPS_EACH_PLAYER_S_STATE_BETWEEN_RECONNECTS";
                 };
                 class Attributes : AttributesBase
                 {
-                        class HDR_OPTIONS : ALiVE_ModuleSubTitle { property = "ALiVE_sys_player_HDR_OPTIONS"; displayName = "PLAYER OPTIONS"; };
+                        class HDR_OPTIONS : ALiVE_ModuleSubTitle { property = "ALiVE_sys_player_HDR_OPTIONS"; displayName = "$STR_ALIVE_HDR_PLAYER_OPTIONS"; };
                         class allowReset : Combo
                         {
                                 property = "ALiVE_sys_player_allowReset";
@@ -34,8 +34,8 @@ class CfgVehicles {
                                 defaultValue = """true""";
                                 class Values
                                 {
-                                    class Yes { name = "Yes"; value = true; default = 1; };
-                                    class No { name = "No"; value = false; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = true; default = 1; };
+                                    class No { name = "$STR_ALIVE_OPT_NO"; value = false; };
                                 };
                         };
                         class allowManualSave : Combo
@@ -46,8 +46,8 @@ class CfgVehicles {
                                 defaultValue = """true""";
                                 class Values
                                 {
-                                    class Yes { name = "Yes"; value = true; default = 1; };
-                                    class No { name = "No"; value = false; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = true; default = 1; };
+                                    class No { name = "$STR_ALIVE_OPT_NO"; value = false; };
                                 };
                         };
                         class allowSelfClear : Combo
@@ -58,8 +58,8 @@ class CfgVehicles {
                                 defaultValue = """false""";
                                 class Values
                                 {
-                                    class Yes { name = "Yes"; value = true; };
-                                    class No { name = "No"; value = false; default = 1; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = true; };
+                                    class No { name = "$STR_ALIVE_OPT_NO"; value = false; default = 1; };
                                 };
                         };
                         class allowDiffClass : Combo
@@ -70,11 +70,11 @@ class CfgVehicles {
                                 defaultValue = """false""";
                                 class Values
                                 {
-                                    class Yes { name = "Yes"; value = true; };
-                                    class No { name = "No"; value = false; default = 1; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = true; };
+                                    class No { name = "$STR_ALIVE_OPT_NO"; value = false; default = 1; };
                                 };
                         };
-                        class HDR_STORED : ALiVE_ModuleSubTitle { property = "ALiVE_sys_player_HDR_STORED"; displayName = "WHAT IS STORED"; };
+                        class HDR_STORED : ALiVE_ModuleSubTitle { property = "ALiVE_sys_player_HDR_STORED"; displayName = "$STR_ALIVE_HDR_WHAT_IS_STORED"; };
                         class saveLoadout : Combo
                         {
                                 property = "ALiVE_sys_player_saveLoadout";
@@ -83,8 +83,8 @@ class CfgVehicles {
                                 defaultValue = """true""";
                                 class Values
                                 {
-                                    class Yes { name = "Yes"; value = true; default = 1; };
-                                    class No { name = "No"; value = false; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = true; default = 1; };
+                                    class No { name = "$STR_ALIVE_OPT_NO"; value = false; };
                                 };
                         };
                         class saveAmmo : Combo
@@ -95,8 +95,8 @@ class CfgVehicles {
                                 defaultValue = """true""";
                                 class Values
                                 {
-                                    class Yes { name = "Yes"; value = true; default = 1; };
-                                    class No { name = "No"; value = false; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = true; default = 1; };
+                                    class No { name = "$STR_ALIVE_OPT_NO"; value = false; };
                                 };
                         };
                         class saveHealth : Combo
@@ -107,8 +107,8 @@ class CfgVehicles {
                                 defaultValue = """true""";
                                 class Values
                                 {
-                                    class Yes { name = "Yes"; value = true; default = 1; };
-                                    class No { name = "No"; value = false; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = true; default = 1; };
+                                    class No { name = "$STR_ALIVE_OPT_NO"; value = false; };
                                 };
                         };
                         class savePosition : Combo
@@ -119,8 +119,8 @@ class CfgVehicles {
                                 defaultValue = """true""";
                                 class Values
                                 {
-                                    class Yes { name = "Yes"; value = true; default = 1; };
-                                    class No { name = "No"; value = false; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = true; default = 1; };
+                                    class No { name = "$STR_ALIVE_OPT_NO"; value = false; };
                                 };
                         };
                         class saveScores : Combo
@@ -131,11 +131,11 @@ class CfgVehicles {
                                 defaultValue = """true""";
                                 class Values
                                 {
-                                    class Yes { name = "Yes"; value = true; default = 1; };
-                                    class No { name = "No"; value = false; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = true; default = 1; };
+                                    class No { name = "$STR_ALIVE_OPT_NO"; value = false; };
                                 };
                         };
-                        class HDR_SAVING : ALiVE_ModuleSubTitle { property = "ALiVE_sys_player_HDR_SAVING"; displayName = "SAVING"; };
+                        class HDR_SAVING : ALiVE_ModuleSubTitle { property = "ALiVE_sys_player_HDR_SAVING"; displayName = "$STR_ALIVE_HDR_SAVING"; };
                         class storeToDB : Combo
                         {
                                 property = "ALiVE_sys_player_storeToDB";
@@ -144,8 +144,8 @@ class CfgVehicles {
                                 defaultValue = """false""";
                                 class Values
                                 {
-                                    class Yes { name = "Yes"; value = true; };
-                                    class No { name = "No"; value = false; default = 1; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = true; };
+                                    class No { name = "$STR_ALIVE_OPT_NO"; value = false; default = 1; };
                                 };
                         };
                         class autoSaveTime : Edit

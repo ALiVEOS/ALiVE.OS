@@ -38,7 +38,7 @@ class CfgVehicles
             class MODULE_PARAMS: ALiVE_ModuleSubTitle
             {
                 property = QGVAR(__LINE__);
-                displayName = "MODULE PARAMETERS";
+                displayName = "$STR_ALIVE_HDR_MODULE_PARAMETERS";
             };
             class debug: Combo
             {
@@ -50,12 +50,12 @@ class CfgVehicles
                 {
                     class Yes
                     {
-                        name = "Yes";
+                        name = "$STR_ALIVE_OPT_YES";
                         value = "true";
                     };
                     class No
                     {
-                        name = "No";
+                        name = "$STR_ALIVE_OPT_NO";
                         value = "false";
                     };
                 };
@@ -65,7 +65,7 @@ class CfgVehicles
             class VIEW_DISTANCE: ALiVE_ModuleSubTitle
             {
                 property = MVAR(VIEW_DISTANCE);
-                displayName = "VIEW DISTANCE PARAMETERS";
+                displayName = "$STR_ALIVE_HDR_VIEW_DISTANCE_PARAMETERS";
             };
             class minVD: Edit
             {
@@ -100,7 +100,7 @@ class CfgVehicles
             class PERSISTENCE: ALiVE_ModuleSubTitle
             {
                 property = QGVAR(__LINE__);
-                displayName = "PLAYER PERSISTENCE PARAMETERS";
+                displayName = "$STR_ALIVE_HDR_PLAYER_PERSISTENCE_PARAMETERS";
             };
             class enablePlayerPersistence: Combo
             {
@@ -112,12 +112,12 @@ class CfgVehicles
                 {
                     class Yes
                     {
-                        name = "Yes";
+                        name = "$STR_ALIVE_OPT_YES";
                         value = "true";
                     };
                     class No
                     {
-                        name = "No";
+                        name = "$STR_ALIVE_OPT_NO";
                         value = "false";
                     };
                 };
@@ -133,9 +133,9 @@ class CfgVehicles
                 defaultValue = """player""";
                 class Values
                 {
-                    class Player { name = "Player"; value = "player"; default = 1; };
-                    class Slot { name = "Slot"; value = "slot"; };
-                    class Side { name = "Player and side"; value = "side"; };
+                    class Player { name = "$STR_ALIVE_OPT_PLAYER"; value = "player"; default = 1; };
+                    class Slot { name = "$STR_ALIVE_OPT_SLOT"; value = "slot"; };
+                    class Side { name = "$STR_ALIVE_OPT_PLAYER_AND_SIDE"; value = "side"; };
                 };
                 ALiVE_showWhen[] = {{"enablePlayerPersistence", "is", "true"}};
             };
@@ -149,12 +149,12 @@ class CfgVehicles
                 {
                     class Yes
                     {
-                        name = "Yes";
+                        name = "$STR_ALIVE_OPT_YES";
                         value = "true";
                     };
                     class No
                     {
-                        name = "No";
+                        name = "$STR_ALIVE_OPT_NO";
                         value = "false";
                     };
                 };
@@ -170,12 +170,12 @@ class CfgVehicles
                 {
                     class Yes
                     {
-                        name = "Yes";
+                        name = "$STR_ALIVE_OPT_YES";
                         value = "true";
                     };
                     class No
                     {
-                        name = "No";
+                        name = "$STR_ALIVE_OPT_NO";
                         value = "false";
                     };
                 };
@@ -191,12 +191,12 @@ class CfgVehicles
                 {
                     class Yes
                     {
-                        name = "Yes";
+                        name = "$STR_ALIVE_OPT_YES";
                         value = "true";
                     };
                     class No
                     {
-                        name = "No";
+                        name = "$STR_ALIVE_OPT_NO";
                         value = "false";
                     };
                 };
@@ -212,19 +212,19 @@ class CfgVehicles
                 {
                     class Yes
                     {
-                        name = "Yes";
+                        name = "$STR_ALIVE_OPT_YES";
                         value = "true";
                     };
                     class No
                     {
-                        name = "No";
+                        name = "$STR_ALIVE_OPT_NO";
                         value = "false";
                     };
                 };
                 ALiVE_showWhen[] = {{"enablePlayerPersistence", "is", "true"}, {"persistBy", "is", {"player", "side"}}};
             };
 
-            class HDR_SAVED : ALiVE_ModuleSubTitle { property = "ALiVE_sys_playeroptions_HDR_SAVED"; displayName = "WHAT IS SAVED"; ALiVE_showWhen[] = {{"enablePlayerPersistence", "is", "true"}}; };
+            class HDR_SAVED : ALiVE_ModuleSubTitle { property = "ALiVE_sys_playeroptions_HDR_SAVED"; displayName = "$STR_ALIVE_HDR_WHAT_IS_SAVED"; ALiVE_showWhen[] = {{"enablePlayerPersistence", "is", "true"}}; };
             class saveLoadout: Combo
             {
                 property = MVAR(saveLoadout);
@@ -235,12 +235,12 @@ class CfgVehicles
                 {
                     class Yes
                     {
-                        name = "Yes";
+                        name = "$STR_ALIVE_OPT_YES";
                         value = "true";
                     };
                     class No
                     {
-                        name = "No";
+                        name = "$STR_ALIVE_OPT_NO";
                         value = "false";
                     };
                 };
@@ -255,12 +255,12 @@ class CfgVehicles
                 {
                     class Yes
                     {
-                        name = "Yes";
+                        name = "$STR_ALIVE_OPT_YES";
                         value = "true";
                     };
                     class No
                     {
-                        name = "No";
+                        name = "$STR_ALIVE_OPT_NO";
                         value = "false";
                     };
                 };
@@ -275,12 +275,12 @@ class CfgVehicles
                 {
                     class Yes
                     {
-                        name = "Yes";
+                        name = "$STR_ALIVE_OPT_YES";
                         value = "true";
                     };
                     class No
                     {
-                        name = "No";
+                        name = "$STR_ALIVE_OPT_NO";
                         value = "false";
                     };
                 };
@@ -295,12 +295,12 @@ class CfgVehicles
                 {
                     class Yes
                     {
-                        name = "Yes";
+                        name = "$STR_ALIVE_OPT_YES";
                         value = "true";
                     };
                     class No
                     {
-                        name = "No";
+                        name = "$STR_ALIVE_OPT_NO";
                         value = "false";
                     };
                 };
@@ -315,19 +315,19 @@ class CfgVehicles
                 {
                     class Yes
                     {
-                        name = "Yes";
+                        name = "$STR_ALIVE_OPT_YES";
                         value = "true";
                     };
                     class No
                     {
-                        name = "No";
+                        name = "$STR_ALIVE_OPT_NO";
                         value = "false";
                     };
                 };
                 ALiVE_showWhen[] = {{"persistBy", "is", {"player", "side"}}};
             };
 
-            class HDR_STORAGE : ALiVE_ModuleSubTitle { property = "ALiVE_sys_playeroptions_HDR_STORAGE"; displayName = "STORAGE AND AUTOSAVE"; ALiVE_showWhen[] = {{"enablePlayerPersistence", "is", "true"}}; };
+            class HDR_STORAGE : ALiVE_ModuleSubTitle { property = "ALiVE_sys_playeroptions_HDR_STORAGE"; displayName = "$STR_ALIVE_HDR_STORAGE_AND_AUTOSAVE"; ALiVE_showWhen[] = {{"enablePlayerPersistence", "is", "true"}}; };
             class storeToDB: Combo
             {
                 property = MVAR(storeToDB);
@@ -338,12 +338,12 @@ class CfgVehicles
                 {
                     class Yes
                     {
-                        name = "Yes";
+                        name = "$STR_ALIVE_OPT_YES";
                         value = "true";
                     };
                     class No
                     {
-                        name = "No";
+                        name = "$STR_ALIVE_OPT_NO";
                         value = "false";
                     };
                 };
@@ -361,7 +361,7 @@ class CfgVehicles
             class CREW_INFO: ALiVE_ModuleSubTitle
             {
                 property = QGVAR(__LINE__);
-                displayName = "CREW INFO PARAMETERS";
+                displayName = "$STR_ALIVE_HDR_CREW_INFO_PARAMETERS";
             };
             class crewinfo_ui_setting: Combo
             {
@@ -373,17 +373,17 @@ class CfgVehicles
                 {
                     class none
                     {
-                        name = "None";
+                        name = "$STR_ALIVE_OPT_NONE";
                         value = "0";
                     };
                     class uiRight
                     {
-                        name = "Right";
+                        name = "$STR_ALIVE_OPT_RIGHT";
                         value = "1";
                     };
                     class uiLeft
                     {
-                        name = "Left";
+                        name = "$STR_ALIVE_OPT_LEFT";
                         value = "2";
                     };
                 };
@@ -393,7 +393,7 @@ class CfgVehicles
             class PLAYER_TAGS: ALiVE_ModuleSubTitle
             {
                 property = QGVAR(__LINE__);
-                displayName = "PLAYER TAGS PARAMETERS";
+                displayName = "$STR_ALIVE_HDR_PLAYER_TAGS_PARAMETERS";
             };
             class playertags_style_setting: Combo
             {
@@ -405,17 +405,17 @@ class CfgVehicles
                 {
                     class none
                     {
-                        name = "None";
+                        name = "$STR_ALIVE_OPT_NONE";
                         value = "None";
                     };
                     class modern
                     {
-                        name = "Modern";
+                        name = "$STR_ALIVE_OPT_MODERN";
                         value = "modern";
                     };
                     class current
                     {
-                        name = "Default";
+                        name = "$STR_ALIVE_OPT_DEFAULT";
                         value = "default";
                     };
                 };
@@ -430,12 +430,12 @@ class CfgVehicles
                 {
                    class No
                     {
-                        name = "No";
+                        name = "$STR_ALIVE_OPT_NO";
                         value = "false";
                     };
                     class Yes
                     {
-                        name = "Yes";
+                        name = "$STR_ALIVE_OPT_YES";
                         value = "true";
                     };
                 };
@@ -451,12 +451,12 @@ class CfgVehicles
                 {
                     class No
                     {
-                        name = "No";
+                        name = "$STR_ALIVE_OPT_NO";
                         value = "false";
                     };
                     class Yes
                     {
-                        name = "Yes";
+                        name = "$STR_ALIVE_OPT_YES";
                         value = "true";
                     };
                 };
@@ -472,12 +472,12 @@ class CfgVehicles
                 {
                     class No
                     {
-                        name = "No";
+                        name = "$STR_ALIVE_OPT_NO";
                         value = "false";
                     };
                     class Yes
                     {
-                        name = "Yes";
+                        name = "$STR_ALIVE_OPT_YES";
                         value = "true";
                     };
                 };
@@ -494,12 +494,12 @@ class CfgVehicles
 
                     class No
                     {
-                        name = "No";
+                        name = "$STR_ALIVE_OPT_NO";
                         value = "false";
                     };
                     class Yes
                     {
-                        name = "Yes";
+                        name = "$STR_ALIVE_OPT_YES";
                         value = "true";
                     };
                 };
@@ -515,12 +515,12 @@ class CfgVehicles
                 {
                     class Yes
                     {
-                        name = "Yes";
+                        name = "$STR_ALIVE_OPT_YES";
                         value = "true";
                     };
                     class No
                     {
-                        name = "No";
+                        name = "$STR_ALIVE_OPT_NO";
                         value = "false";
                     };
                 };
@@ -535,7 +535,7 @@ class CfgVehicles
                 ALiVE_showWhen[] = {{"playertags_style_setting", "is", "default"}};
             };
 
-            class HDR_TAG_RANGE : ALiVE_ModuleSubTitle { property = "ALiVE_sys_playeroptions_HDR_TAG_RANGE"; displayName = "TAG RANGE AND SIZE"; ALiVE_showWhen[] = {{"playertags_style_setting", "not", "none"}}; };
+            class HDR_TAG_RANGE : ALiVE_ModuleSubTitle { property = "ALiVE_sys_playeroptions_HDR_TAG_RANGE"; displayName = "$STR_ALIVE_HDR_TAG_RANGE_AND_SIZE"; ALiVE_showWhen[] = {{"playertags_style_setting", "not", "none"}}; };
             class playertags_distance_setting: Edit
             {
                 property = MVAR(playertags_distance_setting);
@@ -572,7 +572,7 @@ class CfgVehicles
                 ALiVE_showWhen[] = {{"playertags_style_setting", "is", "default"}};
             };
 
-            class HDR_TAG_COLOURS : ALiVE_ModuleSubTitle { property = "ALiVE_sys_playeroptions_HDR_TAG_COLOURS"; displayName = "TAG COLOURS"; ALiVE_showWhen[] = {{"playertags_style_setting", "is", "default"}}; };
+            class HDR_TAG_COLOURS : ALiVE_ModuleSubTitle { property = "ALiVE_sys_playeroptions_HDR_TAG_COLOURS"; displayName = "$STR_ALIVE_HDR_TAG_COLOURS"; ALiVE_showWhen[] = {{"playertags_style_setting", "is", "default"}}; };
             class playertags_namecolour_setting: Edit
             {
                 property = MVAR(playertags_namecolour_setting);
@@ -611,7 +611,7 @@ class CfgVehicles
             class ACE_OPTIONS: ALiVE_ModuleSubTitle
             {
                 property = QGVAR(__LINE__);
-                displayName = "ACE PARAMETERS";
+                displayName = "$STR_ALIVE_HDR_ACE_PARAMETERS";
             };
             class allowAceOptions: Combo
             {
@@ -623,12 +623,12 @@ class CfgVehicles
                 {
                     class No
                     {
-                        name = "No";
+                        name = "$STR_ALIVE_OPT_NO";
                         value = "false";
                     };
                     class Yes
                     {
-                        name = "Yes";
+                        name = "$STR_ALIVE_OPT_YES";
                         value = "true";
                     };
                 };

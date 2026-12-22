@@ -495,7 +495,7 @@ class orbatCreator_common_header_green : orbatCreator_RscText {
 class orbatCreator_common_header_interfaceTitle : orbatCreator_RscText {
     idc = 7003;
 
-    text = "Faction Editor";
+    text = "$STR_ALIVE_WIN_FACTION_EDITOR";
 	x = 0.0078125 * safezoneW + safezoneX;
 	y = -0.0034 * safezoneH + safezoneY;
 	w = 0.21875 * safezoneW;
@@ -551,28 +551,28 @@ class orbatCreator_common_header_menuStrip : orbatCreator_ctrlMenuStrip {
 
         class OrbatCreator {
 
-            text = "ORBAT Creator";
+            text = "$STR_ALIVE_WIN_ORBAT_CREATOR";
             items[] = {"OrbatCreator_Close"};
 
         };
 
         class OrbatCreator_Close : menuStrip_button_action {
 
-            text = "Close";
+            text = "$STR_ALIVE_WIN_CLOSE";
             data = "orbatCreatorClose";
 
         };
 
         class FactionEditor {
 
-            text = "Faction Editor";
+            text = "$STR_ALIVE_WIN_FACTION_EDITOR";
             items[] = {"FactionEditor_Open"};
 
         };
 
         class FactionEditor_Open : menuStrip_button_action {
 
-            text = "Open";
+            text = "$STR_ALIVE_WIN_OPEN";
             data = "factionEditorOpen";
             opensNewWindow = 1;
 
@@ -580,14 +580,14 @@ class orbatCreator_common_header_menuStrip : orbatCreator_ctrlMenuStrip {
 
         class UnitEditor {
 
-            text = "Unit Editor";
+            text = "$STR_ALIVE_WIN_UNIT_EDITOR";
             items[] = {"UnitEditor_Open"};
 
         };
 
         class UnitEditor_Open : menuStrip_button_action {
 
-            text = "Open";
+            text = "$STR_ALIVE_WIN_OPEN";
             data = "unitEditorOpen";
             opensNewWindow = 1;
 
@@ -595,14 +595,14 @@ class orbatCreator_common_header_menuStrip : orbatCreator_ctrlMenuStrip {
 
         class GroupEditor {
 
-            text = "Group Editor";
+            text = "$STR_ALIVE_WIN_GROUP_EDITOR";
             items[] = {"GroupEditor_Open"};
 
         };
 
         class GroupEditor_Open : menuStrip_button_action {
 
-            text = "Open";
+            text = "$STR_ALIVE_WIN_OPEN";
             data = "groupEditorOpen";
             opensNewWindow = 1;
 
@@ -610,41 +610,41 @@ class orbatCreator_common_header_menuStrip : orbatCreator_ctrlMenuStrip {
 
         class Export {
 
-            text = "Export";
+            text = "$STR_ALIVE_WIN_EXPORT";
             items[] = {"Export_Faction","Export_Crates","Export_Images","Export_Units","Export_Groups","Export_Full","Export_FullWrite","Export_FullWriteImages","Export_CfgPatches"}; // Separator, Export_Settings
 
         };
 
         class Export_Faction : menuStrip_button_action {
 
-            text = "Faction";
+            text = "$STR_ALIVE_WIN_FACTION";
             data = "exportFaction";
 
         };
 
         class Export_Crates : menuStrip_button_action {
 
-            text = "Crates";
+            text = "$STR_ALIVE_WIN_CRATES";
             data = "exportCrates";
 
         };
 
         class Export_Images : menuStrip_button_action {
 
-            text = "Preview Images";
+            text = "$STR_ALIVE_WIN_PREVIEW_IMAGES";
             data = "exportImages";
 
         };
         class Export_Units {
 
-            text = "Units";
+            text = "$STR_ALIVE_WIN_UNITS";
             items[] = {"Export_Units_Selected","Export_Units_All","Separator","Export_Units_Classes"};
 
         };
 
         class Export_Groups {
 
-            text = "Groups";
+            text = "$STR_ALIVE_WIN_GROUPS";
             items[] = {"Export_Groups_Selected","Export_Groups_All","Export_Groups_All_StaticData"};
             data = "exportGroups";
 
@@ -652,21 +652,21 @@ class orbatCreator_common_header_menuStrip : orbatCreator_ctrlMenuStrip {
 
         class Export_Full : menuStrip_button_action {
 
-            text = "Full Faction";
+            text = "$STR_ALIVE_WIN_FULL_FACTION";
             data = "exportFull";
 
         };
 
         class Export_FullWrite : menuStrip_button_action {
 
-            text = "Full Faction (To File)";
+            text = "$STR_ALIVE_WIN_FULL_FACTION_TO_FILE";
             data = "exportFullWrite";
 
         };
 
         class Export_FullWriteImages : menuStrip_button_action {
 
-            text = "Full Faction (To File) + Preview Images";
+            text = "$STR_ALIVE_WIN_FULL_FACTION_TO_FILE_PREVIEW_IMAGES";
             data = "exportFullWriteImages";
 
         };
@@ -680,63 +680,63 @@ class orbatCreator_common_header_menuStrip : orbatCreator_ctrlMenuStrip {
 
         class Export_Settings : menuStrip_button_action {
 
-            text = "Settings";
+            text = "$STR_ALIVE_WIN_SETTINGS";
             data = "exportSettings";
 
         };
 
         class Export_Units_Selected : menuStrip_button_action {
 
-            text = "Selected Units";
+            text = "$STR_ALIVE_WIN_SELECTED_UNITS";
             data = "exportUnitsSelected";
 
         };
 
         class Export_Units_All : menuStrip_button_action {
 
-            text = "All Units";
+            text = "$STR_ALIVE_WIN_ALL_UNITS";
             data = "exportUnitsAll";
 
         };
 
         class Export_Units_Classes : menuStrip_button_action {
 
-            text = "Unit Classenames";
+            text = "$STR_ALIVE_WIN_UNIT_CLASS_NAMES";
             data = "exportUnitsClasses";
 
         };
 
         class Export_Groups_Selected : menuStrip_button_action {
 
-            text = "Selected Groups";
+            text = "$STR_ALIVE_WIN_SELECTED_GROUPS";
             data = "exportGroupsSelected";
 
         };
 
         class Export_Groups_All : menuStrip_button_action {
 
-            text = "All Groups";
+            text = "$STR_ALIVE_WIN_ALL_GROUPS";
             data = "exportGroupsAll";
 
         };
 
         class Export_Groups_All_StaticData : menuStrip_button_action {
 
-            text = "All Groups (StaticData - Advanced Users Only)";
+            text = "$STR_ALIVE_WIN_ALL_GROUPS_STATICDATA_ADVANCED_USERS_ONLY";
             data = "exportGroupsAllStaticData";
 
         };
 
         class Help {
 
-            text = "Help";
+            text = "$STR_ALIVE_WIN_HELP";
             items[] = {"Help_Documentation"};
 
         };
 
         class Help_Documentation {
 
-            text = "Documentation";
+            text = "$STR_ALIVE_WIN_DOCUMENTATION";
             opensNewWindow = 1;
             picture = "\a3\3DEN\Data\Controls\ctrlMenu\link_ca.paa";
             weblink = "http://alivemod.com/wiki/index.php/ORBAT_Tool";
@@ -812,7 +812,7 @@ class orbatCreator_common_popup_ok: orbatCreator_ctrlButtonOk {
 class orbatCreator_common_popup_cancel: orbatCreator_ctrlButtonCancel {
 	idc = 7039;
 
-	text = "Cancel";
+	text = "$STR_ALIVE_WIN_CANCEL";
     action = "closeDialog 0";
 	x = 0.638542 * safezoneW + safezoneX;
 	y = 0.8878 * safezoneH + safezoneY;

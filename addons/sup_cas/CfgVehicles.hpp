@@ -21,7 +21,7 @@ class CfgVehicles {
                 picture = "x\alive\addons\sup_cas\icon_sup_cas.paa";
                 class Attributes : AttributesBase
                 {
-                        class HDR_GENERAL : ALiVE_ModuleSubTitle { property = "ALiVE_sup_cas_HDR_GENERAL"; displayName = "GENERAL"; };
+                        class HDR_GENERAL : ALiVE_ModuleSubTitle { property = "ALiVE_sup_cas_HDR_GENERAL"; displayName = "$STR_ALIVE_HDR_GENERAL"; };
                         class cas_callsign : Edit { property = "ALiVE_sup_cas_cas_callsign"; displayName = "$STR_ALIVE_CAS_CALLSIGN"; tooltip = "$STR_ALIVE_CAS_CALLSIGN_DESC"; defaultValue = """EAGLE ONE"""; };
                         class cas_type
                         {
@@ -46,7 +46,7 @@ class CfgVehicles {
                         class cas_code : Edit { property = "ALiVE_sup_cas_cas_code"; displayName = "$STR_ALIVE_CAS_CODE"; tooltip = "$STR_ALIVE_CAS_CODE_DESC"; defaultValue = """"""; };
                         class cas_respawn_time : Edit { property = "ALiVE_sup_cas_cas_respawn_time"; displayName = "$STR_ALIVE_CS_ASSET_RESPAWN_TIME"; tooltip = "$STR_ALIVE_CS_ASSET_RESPAWN_TIME_COMMENT"; defaultValue = """"""; };
                         class cas_respawn_limit : Edit { property = "ALiVE_sup_cas_cas_respawn_limit"; displayName = "$STR_ALIVE_CS_ASSET_RESPAWN_LIMIT"; tooltip = "$STR_ALIVE_CS_ASSET_RESPAWN_LIMIT_COMMENT"; defaultValue = """"""; };
-                        class HDR_LOGISTICS : ALiVE_ModuleSubTitle { property = "ALiVE_sup_cas_HDR_LOGISTICS"; displayName = "LOGISTICS"; };
+                        class HDR_LOGISTICS : ALiVE_ModuleSubTitle { property = "ALiVE_sup_cas_HDR_LOGISTICS"; displayName = "$STR_ALIVE_HDR_LOGISTICS"; };
                         class cas_logistics : Combo
                         {
                                 property = "ALiVE_sup_cas_cas_logistics";
@@ -55,8 +55,8 @@ class CfgVehicles {
                                 defaultValue = """0""";
                                 class Values
                                 {
-                                    class No { name = "No"; value = 0; default = 1; };
-                                    class Yes { name = "Yes"; value = 1; };
+                                    class No { name = "$STR_ALIVE_OPT_NO"; value = 0; default = 1; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = 1; };
                                 };
                         };
                         class cas_logisticssource : Combo
@@ -67,8 +67,8 @@ class CfgVehicles {
                                 defaultValue = """0""";
                                 class Values
                                 {
-                                    class Static { name = "Static (LOGCOM Base)"; value = 0; default = 1; };
-                                    class Dynamic { name = "Dynamic (Nearby Objective)"; value = 1; };
+                                    class Static { name = "$STR_ALIVE_OPT_STATIC_LOGCOM_BASE"; value = 0; default = 1; };
+                                    class Dynamic { name = "$STR_ALIVE_OPT_DYNAMIC_NEARBY_OBJECTIVE"; value = 1; };
                                 };
                                 ALiVE_showWhen[] = {{"cas_logistics", "is", 1}};
                         };

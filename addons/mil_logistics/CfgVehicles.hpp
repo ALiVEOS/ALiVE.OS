@@ -33,7 +33,7 @@ class CfgVehicles
                 class Attributes : AttributesBase
                 {
                         // ---- General --------------------------------------------------------
-                        class HDR_GENERAL : ALiVE_ModuleSubTitle { property = "ALiVE_mil_logistics_HDR_GENERAL"; displayName = "GENERAL"; };
+                        class HDR_GENERAL : ALiVE_ModuleSubTitle { property = "ALiVE_mil_logistics_HDR_GENERAL"; displayName = "$STR_ALIVE_HDR_GENERAL"; };
                         class debug : Combo
                         {
                                 property = "ALiVE_mil_logistics_debug";
@@ -42,8 +42,8 @@ class CfgVehicles
                                 defaultValue = """false""";
                                 class Values
                                 {
-                                    class Yes { name = "Yes"; value = true; };
-                                    class No { name = "No"; value = false; default = 1; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = true; };
+                                    class No { name = "$STR_ALIVE_OPT_NO"; value = false; default = 1; };
                                 };
                         };
                         class persistent : Combo
@@ -54,8 +54,8 @@ class CfgVehicles
                                 defaultValue = """false""";
                                 class Values
                                 {
-                                    class No { name = "No"; value = false; default = 1; };
-                                    class Yes { name = "Yes"; value = true; };
+                                    class No { name = "$STR_ALIVE_OPT_NO"; value = false; default = 1; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = true; };
                                 };
                         };
                         class type : Combo
@@ -111,8 +111,8 @@ class CfgVehicles
                                 defaultValue = """false""";
                                 class Values
                                 {
-                                    class Yes { name = "Yes"; value = "true"; };
-                                    class No { name = "No"; value = "false"; default = 1; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = "true"; };
+                                    class No { name = "$STR_ALIVE_OPT_NO"; value = "false"; default = 1; };
                                 };
                         };
                         // #426 - generate C2ISTAR protect/shoot-down tasks that ride real heli deliveries (opt-in)
@@ -124,8 +124,8 @@ class CfgVehicles
                                 defaultValue = """false""";
                                 class Values
                                 {
-                                    class Yes { name = "Yes"; value = "true"; };
-                                    class No { name = "No"; value = "false"; default = 1; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = "true"; };
+                                    class No { name = "$STR_ALIVE_OPT_NO"; value = "false"; default = 1; };
                                 };
                         };
                         // an armed helicopter of the convoy's own faction flying ahead of some ground resupply convoys (opt-in)
@@ -137,7 +137,7 @@ class CfgVehicles
                                 defaultValue = """0""";
                                 class Values
                                 {
-                                    class Off { name = "Off"; value = "0"; default = 1; };
+                                    class Off { name = "$STR_ALIVE_OPT_OFF"; value = "0"; default = 1; };
                                     class P25 { name = "25%"; value = "25"; };
                                     class P50 { name = "50%"; value = "50"; };
                                     class P75 { name = "75%"; value = "75"; };
@@ -145,7 +145,7 @@ class CfgVehicles
                                 };
                         };
                         // ---- Reinforcement Types --------------------------------------------
-                        class HDR_REINF : ALiVE_ModuleSubTitle { property = "ALiVE_mil_logistics_HDR_REINF"; displayName = "BATTLEFIELD CASUALTY REPLACEMENTS"; };
+                        class HDR_REINF : ALiVE_ModuleSubTitle { property = "ALiVE_mil_logistics_HDR_REINF"; displayName = "$STR_ALIVE_HDR_BATTLEFIELD_CASUALTY_REPLACEMENTS"; };
                         // When to ask, from the AI Commander (#1155). "" is "not set here": an older mission has no value saved
                         // for these, and its commanders keep using their own setting (fnc_OPCOM.sqf)
                         class reinforceThreshold : Combo
@@ -156,10 +156,10 @@ class CfgVehicles
                                 defaultValue = """""";
                                 class Values
                                 {
-                                    class Default      { name = "Default (75%)";      value = "";     default = 1; };
-                                    class Aggressive   { name = "Aggressive (90%)";   value = "0.9";  };
-                                    class Moderate     { name = "Moderate (75%)";     value = "0.75"; };
-                                    class Conservative { name = "Conservative (50%)"; value = "0.5";  };
+                                    class Default      { name = "$STR_ALIVE_OPT_DEFAULT_75";      value = "";     default = 1; };
+                                    class Aggressive   { name = "$STR_ALIVE_OPT_AGGRESSIVE_90";   value = "0.9";  };
+                                    class Moderate     { name = "$STR_ALIVE_OPT_MODERATE_75";     value = "0.75"; };
+                                    class Conservative { name = "$STR_ALIVE_OPT_CONSERVATIVE_50"; value = "0.5";  };
                                 };
                                 ALiVE_showWhen[] = {{"reinforceThresholdTyped", "empty"}};
                                 ALiVE_showStyle = "dim";
@@ -173,9 +173,9 @@ class CfgVehicles
                                 defaultValue = """""";
                                 class Values
                                 {
-                                        class Default { name = "Default (No)"; value = "";      default = 1; };
-                                        class No      { name = "No";           value = "false"; };
-                                        class Yes     { name = "Yes";          value = "true";  };
+                                        class Default { name = "$STR_ALIVE_OPT_DEFAULT_NO"; value = "";      default = 1; };
+                                        class No      { name = "$STR_ALIVE_OPT_NO";           value = "false"; };
+                                        class Yes     { name = "$STR_ALIVE_OPT_YES";          value = "true";  };
                                 };
                         };
                         class allowInfantryReinforcement : Combo
@@ -186,8 +186,8 @@ class CfgVehicles
                                 defaultValue = """true""";
                                 class Values
                                 {
-                                    class Yes { name = "Yes"; value = true; default = 1; };
-                                    class No { name = "No"; value = false; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = true; default = 1; };
+                                    class No { name = "$STR_ALIVE_OPT_NO"; value = false; };
                                 };
                         };
                         class allowMechanisedReinforcement : Combo
@@ -198,8 +198,8 @@ class CfgVehicles
                                 defaultValue = """true""";
                                 class Values
                                 {
-                                    class Yes { name = "Yes"; value = true; default = 1; };
-                                    class No { name = "No"; value = false; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = true; default = 1; };
+                                    class No { name = "$STR_ALIVE_OPT_NO"; value = false; };
                                 };
                         };
                         class allowMotorisedReinforcement : Combo
@@ -210,8 +210,8 @@ class CfgVehicles
                                 defaultValue = """true""";
                                 class Values
                                 {
-                                    class Yes { name = "Yes"; value = true; default = 1; };
-                                    class No { name = "No"; value = false; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = true; default = 1; };
+                                    class No { name = "$STR_ALIVE_OPT_NO"; value = false; };
                                 };
                         };
                         class allowArmourReinforcement : Combo
@@ -222,8 +222,8 @@ class CfgVehicles
                                 defaultValue = """true""";
                                 class Values
                                 {
-                                    class Yes { name = "Yes"; value = true; default = 1; };
-                                    class No { name = "No"; value = false; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = true; default = 1; };
+                                    class No { name = "$STR_ALIVE_OPT_NO"; value = false; };
                                 };
                         };
                         class allowHeliReinforcement : Combo
@@ -234,8 +234,8 @@ class CfgVehicles
                                 defaultValue = """true""";
                                 class Values
                                 {
-                                    class Yes { name = "Yes"; value = true; default = 1; };
-                                    class No { name = "No"; value = false; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = true; default = 1; };
+                                    class No { name = "$STR_ALIVE_OPT_NO"; value = false; };
                                 };
                         };
                         class allowPlaneReinforcement : Combo
@@ -246,8 +246,8 @@ class CfgVehicles
                                 defaultValue = """true""";
                                 class Values
                                 {
-                                    class Yes { name = "Yes"; value = true; default = 1; };
-                                    class No { name = "No"; value = false; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = true; default = 1; };
+                                    class No { name = "$STR_ALIVE_OPT_NO"; value = false; };
                                 };
                         };
                         class excludeKinds : Edit
@@ -259,7 +259,7 @@ class CfgVehicles
                                 typeName = "STRING";
                         };
                         // ---- Transport ------------------------------------------------------
-                        class HDR_TRANSPORT : ALiVE_ModuleSubTitle { property = "ALiVE_mil_logistics_HDR_TRANSPORT"; displayName = "TRANSPORT"; };
+                        class HDR_TRANSPORT : ALiVE_ModuleSubTitle { property = "ALiVE_mil_logistics_HDR_TRANSPORT"; displayName = "$STR_ALIVE_HDR_TRANSPORT"; };
                         class enableAirTransport : Combo
                         {
                                 property = "ALiVE_mil_logistics_enableAirTransport";
@@ -268,8 +268,8 @@ class CfgVehicles
                                 defaultValue = """true""";
                                 class Values
                                 {
-                                    class Yes { name = "Yes"; value = true; default = 1; };
-                                    class No { name = "No"; value = false; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = true; default = 1; };
+                                    class No { name = "$STR_ALIVE_OPT_NO"; value = false; };
                                 };
                         };
                         class limitTransportToFaction : Combo
@@ -280,8 +280,8 @@ class CfgVehicles
                                 defaultValue = """false""";
                                 class Values
                                 {
-                                    class No { name = "Side and Faction"; value = false; default = 1; };
-                                    class Yes { name = "Faction Only"; value = true; };
+                                    class No { name = "$STR_ALIVE_OPT_SIDE_AND_FACTION"; value = false; default = 1; };
+                                    class Yes { name = "$STR_ALIVE_OPT_FACTION_ONLY"; value = true; };
                                 };
                         };
                         class heliDepartFromAirfield : Combo
@@ -292,8 +292,8 @@ class CfgVehicles
                                 defaultValue = """false""";
                                 class Values
                                 {
-                                    class Yes { name = "Yes"; value = true; };
-                                    class No { name = "No"; value = false; default = 1; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = true; };
+                                    class No { name = "$STR_ALIVE_OPT_NO"; value = false; default = 1; };
                                 };
                         };
                         class markSupplyDrops : Combo
@@ -304,8 +304,8 @@ class CfgVehicles
                                 defaultValue = """true""";
                                 class Values
                                 {
-                                    class Yes { name = "Yes"; value = true; default = 1; };
-                                    class No { name = "No"; value = false; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = true; default = 1; };
+                                    class No { name = "$STR_ALIVE_OPT_NO"; value = false; };
                                 };
                         };
                         class truckPoolCap : Edit
@@ -325,7 +325,7 @@ class CfgVehicles
                                 typeName = "NUMBER";
                         };
                         // ---- Custom Static Data ---------------------------------------------
-                        class HDR_CUSTOM : ALiVE_ModuleSubTitle { property = "ALiVE_mil_logistics_HDR_CUSTOM"; displayName = "CUSTOM TRANSPORT CLASSES"; };
+                        class HDR_CUSTOM : ALiVE_ModuleSubTitle { property = "ALiVE_mil_logistics_HDR_CUSTOM"; displayName = "$STR_ALIVE_HDR_CUSTOM_TRANSPORT_CLASSES"; };
                         class customStaticDataMode : Combo
                         {
                                 property = "ALiVE_mil_logistics_customStaticDataMode";
@@ -334,8 +334,8 @@ class CfgVehicles
                                 defaultValue = """REPLACE""";
                                 class Values
                                 {
-                                    class Replace { name = "Replace"; value = "REPLACE"; default = 1; };
-                                    class Append  { name = "Append";  value = "APPEND";  };
+                                    class Replace { name = "$STR_ALIVE_OPT_REPLACE"; value = "REPLACE"; default = 1; };
+                                    class Append  { name = "$STR_ALIVE_OPT_APPEND";  value = "APPEND";  };
                                 };
                         };
                         class customLandTransport
@@ -369,7 +369,7 @@ class CfgVehicles
                                 defaultValue = """""";
                         };
                         // ---- Starting Force Strength ----------------------------------------
-                        class HDR_STRENGTH : ALiVE_ModuleSubTitle { property = "ALiVE_mil_logistics_HDR_STRENGTH"; displayName = "STARTING FORCE STRENGTH"; };
+                        class HDR_STRENGTH : ALiVE_ModuleSubTitle { property = "ALiVE_mil_logistics_HDR_STRENGTH"; displayName = "$STR_ALIVE_HDR_STARTING_FORCE_STRENGTH"; };
                         class startForceStrengthInc : Combo
                         {
                                 property = "ALiVE_mil_logistics_startForceStrengthInc";
@@ -378,8 +378,8 @@ class CfgVehicles
                                 defaultValue = """false""";
                                 class Values
                                 {
-                                    class No { name = "No"; value = false; default = 1; };
-                                    class Yes { name = "Yes"; value = true; };
+                                    class No { name = "$STR_ALIVE_OPT_NO"; value = false; default = 1; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = true; };
                                 };
                         };
                         class startForceStrengthIncFactor : Edit { property = "ALiVE_mil_logistics_startForceStrengthIncFactor"; displayName = "$STR_ALIVE_ML_START_FORCE_STRENGTH_INC_FACTOR"; tooltip = "$STR_ALIVE_ML_START_FORCE_STRENGTH_INC_FACTOR_COMMENT"; defaultValue = """1"""; };
@@ -391,8 +391,8 @@ class CfgVehicles
                                 defaultValue = """false""";
                                 class Values
                                 {
-                                    class No { name = "No"; value = false; default = 1; };
-                                    class Yes { name = "Yes"; value = true; };
+                                    class No { name = "$STR_ALIVE_OPT_NO"; value = false; default = 1; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = true; };
                                 };
                         };
                         class startForceStrengthDecFactor : Edit { property = "ALiVE_mil_logistics_startForceStrengthDecFactor"; displayName = "$STR_ALIVE_ML_START_FORCE_STRENGTH_DEC_FACTOR"; tooltip = "$STR_ALIVE_ML_START_FORCE_STRENGTH_DEC_FACTOR_COMMENT"; defaultValue = """1"""; };
@@ -428,7 +428,7 @@ class CfgVehicles
                         };
                         class forcePoolIncomeCap : Edit { property = "ALiVE_mil_logistics_forcePoolIncomeCap"; displayName = "$STR_ALIVE_ML_FORCE_POOL_INCOME_CAP"; tooltip = "$STR_ALIVE_ML_FORCE_POOL_INCOME_CAP_COMMENT"; defaultValue = """0"""; };
                         // ---- On Spawn Hook (#1083) --------------------------------------------
-                        class HDR_HOOK : ALiVE_ModuleSubTitle { property = "ALiVE_mil_logistics_HDR_HOOK"; displayName = "ON SPAWN HOOK"; };
+                        class HDR_HOOK : ALiVE_ModuleSubTitle { property = "ALiVE_mil_logistics_HDR_HOOK"; displayName = "$STR_ALIVE_HDR_ON_SPAWN_HOOK"; };
                         class onEachSpawn : ALiVE_EditMultilineSQF
                         {
                                 property = "ALiVE_mil_logistics_onEachSpawn";
@@ -444,8 +444,8 @@ class CfgVehicles
                                 defaultValue = """true""";
                                 class Values
                                 {
-                                    class Yes { name = "Yes"; value = true; default = 1; };
-                                    class No { name = "No"; value = false; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = true; default = 1; };
+                                    class No { name = "$STR_ALIVE_OPT_NO"; value = false; };
                                 };
                         };
                         class ModuleDescription : ModuleDescription {};

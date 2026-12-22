@@ -188,8 +188,8 @@ class Cfg3DEN
                     y = 0;
                     w = "82 * (pixelW * pixelGrid * 0.50)";
                     h = "5 * (pixelH * pixelGrid * 0.50)";
-                    text = "Check the lists";
-                    tooltip = "Say which list this module uses, what its lists keep, and which names in them aren't in this game. Reads the settings as last saved with OK.";
+                    text = "$STR_ALIVE_WIN_CHECK_THE_LISTS";
+                    tooltip = "$STR_ALIVE_TIP_SAY_WHICH_LIST_THIS_MODULE_USES_WHAT_ITS_LIS";
                 };
             };
         };
@@ -433,7 +433,7 @@ class Cfg3DEN
                     text     = "";
                     font     = "RobotoCondensed";
                     sizeEx   = "pixelH * pixelGrid * 2.2";
-                    tooltip  = "Multi-select: left-click selects one row; Ctrl+left-click toggles individual rows; Shift+left-click selects a range.";
+                    tooltip  = "$STR_ALIVE_TIP_MULTI_SELECT_LEFT_CLICK_SELECTS_ONE_ROW_CTRL";
                     tooltipColorShade[] = {0, 0, 0, 1};
                     tooltipColorText[]  = {1, 1, 1, 1};
                     tooltipColorBox[]   = {0, 0, 0, 1};
@@ -502,7 +502,7 @@ class Cfg3DEN
                     // border for legibility (Eden's default attribute
                     // tooltip is too transparent; yellow border was
                     // visually distracting).
-                    tooltip  = "Multi-select: Ctrl+click toggles individual rows. Shift+click selects a range. Plain click replaces the selection with just that one row.";
+                    tooltip  = "$STR_ALIVE_TIP_MULTI_SELECT_CTRL_CLICK_TOGGLES_INDIVIDUAL_R";
                     tooltipColorShade[] = {0, 0, 0, 1};
                     tooltipColorText[]  = {1, 1, 1, 1};
                     tooltipColorBox[]   = {0, 0, 0, 1};
@@ -661,7 +661,7 @@ class Cfg3DEN
         // selection is meaningful: the module inherits factions from synced
         // OPCOMs at runtime.
         class ALiVE_FactionChoiceMulti_Military_CustomObjectives: ALiVE_FactionChoiceMulti_Base {
-            attributeLoad = "[_this, [0,1,2], 'factions', [], _value, 'Force Factions:', 'Optional. Pick one or more factions for this custom objective to spawn. Leave empty to inherit factions from a synced AI Commander. If no Commander factions are available, the legacy Force Faction fallback is used.'] call compile preprocessFileLineNumbers '\x\alive\addons\main\fnc_edenFactionChoiceMultiLoad.sqf'";
+            attributeLoad = "[_this, [0,1,2], 'factions', [], _value, '$STR_ALIVE_NAME_FORCE_FACTIONS', '$STR_ALIVE_TIP_OPTIONAL_THE_FACTIONS_THIS_OBJECTIVE_SPAWNS'] call compile preprocessFileLineNumbers '\x\alive\addons\main\fnc_edenFactionChoiceMultiLoad.sqf'";
             attributeSave = "[_this, 'factions'] call compile preprocessFileLineNumbers '\x\alive\addons\main\fnc_edenFactionChoiceMultiSave.sqf'";
         };
 
@@ -1000,7 +1000,7 @@ class Cfg3DEN
                     text     = "Items:";
                     font     = "RobotoCondensed";
                     sizeEx   = "pixelH * pixelGrid * 2.2";
-                    tooltip  = "Tick items from the listbox. Filter narrows by category. Multi-select: Ctrl+click toggles individual rows, Shift+click selects a range, plain click replaces the selection with just that one row. Override field accepts free-text class names for mod entries the listbox doesn't surface.";
+                    tooltip  = "$STR_ALIVE_TIP_TICK_ITEMS_FROM_THE_LISTBOX_FILTER_NARROWS_B";
                     tooltipColorShade[] = {0, 0, 0, 1};
                     tooltipColorText[]  = {1, 1, 1, 1};
                     tooltipColorBox[]   = {0, 0, 0, 1};
@@ -1019,7 +1019,7 @@ class Cfg3DEN
                     text     = "Type: All";
                     font     = "RobotoCondensed";
                     sizeEx   = "pixelH * pixelGrid * 1.8";
-                    tooltip  = "Filter the listbox by category. Click Next > to cycle through available categories.";
+                    tooltip  = "$STR_ALIVE_TIP_FILTER_THE_LISTBOX_BY_CATEGORY_CLICK_NEXT_TO";
                     tooltipColorShade[] = {0, 0, 0, 1};
                     tooltipColorText[]  = {1, 1, 1, 1};
                     tooltipColorBox[]   = {0, 0, 0, 1};
@@ -1082,7 +1082,7 @@ class Cfg3DEN
                     text     = "Side: All";
                     font     = "RobotoCondensed";
                     sizeEx   = "pixelH * pixelGrid * 1.8";
-                    tooltip  = "Filter the listbox by side. Click Next > to cycle: All / BLUFOR / OPFOR / Independent / Civilian / Empty (no side declared). Side is read from CfgVehicles >> side first; classes flagged Empty are re-checked against class-name suffixes (_BLUFOR / _IND / _INDFOR / _OPFOR) so theme-by-suffix mod content (POOK SAM family etc.) is filterable.";
+                    tooltip  = "$STR_ALIVE_TIP_FILTER_THE_LISTBOX_BY_SIDE_CLICK_NEXT_TO_CYC";
                     tooltipColorShade[] = {0, 0, 0, 1};
                     tooltipColorText[]  = {1, 1, 1, 1};
                     tooltipColorBox[]   = {0, 0, 0, 1};
@@ -1140,7 +1140,7 @@ class Cfg3DEN
                     shadow                   = 0;
                     colorShadow[]            = {0, 0, 0, 0};
 
-                    tooltip  = "Multi-select: Ctrl+click toggles individual rows. Shift+click selects a range. Plain click replaces the selection with just that one row. Filtered rows from other categories are hidden but their ticks are preserved across cycles.";
+                    tooltip  = "$STR_ALIVE_TIP_MULTI_SELECT_CTRL_CLICK_TOGGLES_INDIVIDUAL_R_2";
                     tooltipColorShade[] = {0, 0, 0, 1};
                     tooltipColorText[]  = {1, 1, 1, 1};
                     tooltipColorBox[]   = {0, 0, 0, 1};
@@ -1174,10 +1174,10 @@ class Cfg3DEN
                     h        = "5 * (pixelH * pixelGrid * 0.5)";
                     colorBackground[] = {0, 0, 0, 0};
                     colorText[]       = {1, 1, 1, 0.7};
-                    text     = "Override entries:";
+                    text     = "$STR_ALIVE_OPT_OVERRIDE_ENTRIES";
                     font     = "RobotoCondensed";
                     sizeEx   = "pixelH * pixelGrid * 2.2";
-                    tooltip  = "Free-text comma-separated class names for mod entries the listbox doesn't surface. Combined with the listbox ticks above at save time.";
+                    tooltip  = "$STR_ALIVE_TIP_FREE_TEXT_COMMA_SEPARATED_CLASS_NAMES_FOR_MO";
                     tooltipColorShade[] = {0, 0, 0, 1};
                     tooltipColorText[]  = {1, 1, 1, 1};
                     tooltipColorBox[]   = {0, 0, 0, 1};
@@ -1475,7 +1475,7 @@ class Cfg3DEN
                     text     = "";
                     font     = "RobotoCondensed";
                     sizeEx   = "pixelH * pixelGrid * 2.0";
-                    tooltip  = "Currently-active faction. The listbox + override field below show overrides for THIS faction. Use the Next button to cycle through other factions when the module manages more than one.";
+                    tooltip  = "$STR_ALIVE_TIP_CURRENTLY_ACTIVE_FACTION_THE_LISTBOX_OVERRID";
                     tooltipColorShade[] = {0, 0, 0, 1};
                     tooltipColorText[]  = {1, 1, 1, 1};
                     tooltipColorBox[]   = {0, 0, 0, 1};
@@ -1514,7 +1514,7 @@ class Cfg3DEN
 
                     font     = "RobotoCondensed";
                     sizeEx   = "pixelH * pixelGrid * 1.8";
-                    tooltip  = "Cycle to the next faction.";
+                    tooltip  = "$STR_ALIVE_TIP_CYCLE_TO_THE_NEXT_FACTION";
                     tooltipColorShade[] = {0, 0, 0, 1};
                     tooltipColorText[]  = {1, 1, 1, 1};
                     tooltipColorBox[]   = {0, 0, 0, 1};
@@ -1553,7 +1553,7 @@ class Cfg3DEN
                     shadow                   = 0;
                     colorShadow[]            = {0, 0, 0, 0};
 
-                    tooltip  = "Multi-select: Ctrl+click toggles individual rows. Shift+click selects a range. Plain click replaces the selection with just that one row.";
+                    tooltip  = "$STR_ALIVE_TIP_MULTI_SELECT_CTRL_CLICK_TOGGLES_INDIVIDUAL_R";
                     tooltipColorShade[] = {0, 0, 0, 1};
                     tooltipColorText[]  = {1, 1, 1, 1};
                     tooltipColorBox[]   = {0, 0, 0, 1};
@@ -1590,10 +1590,10 @@ class Cfg3DEN
                     h        = "5 * (pixelH * pixelGrid * 0.5)";
                     colorBackground[] = {0, 0, 0, 0};
                     colorText[]       = {1, 1, 1, 0.7};
-                    text     = "Override classes:";
+                    text     = "$STR_ALIVE_WIN_OVERRIDE_CLASSES";
                     font     = "RobotoCondensed";
                     sizeEx   = "pixelH * pixelGrid * 2.2";
-                    tooltip  = "Free-text comma-separated class names for THIS faction (the one currently picked above). For mod classes the listbox doesn't surface. Combined with the listbox ticks - both contribute to this faction's override set. The 'Custom Class Mode' at the top decides whether that set REPLACES the registry's existing entry for the faction or APPENDS to it. Switching the faction picker swaps the field to the new faction's saved overrides.";
+                    tooltip  = "$STR_ALIVE_TIP_FREE_TEXT_COMMA_SEPARATED_CLASS_NAMES_FOR_TH";
                     tooltipColorShade[] = {0, 0, 0, 1};
                     tooltipColorText[]  = {1, 1, 1, 1};
                     tooltipColorBox[]   = {0, 0, 0, 1};
@@ -1741,7 +1741,7 @@ class Cfg3DEN
                     text     = "Override:";
                     font     = "RobotoCondensed";
                     sizeEx   = "pixelH * pixelGrid * 2.2";
-                    tooltip  = "Tick task types from the listbox to build the override set. The Override field accepts free-text task type names for mod tasks the listbox doesn't surface (combined with listbox ticks). The 'Custom Class Mode' setting controls whether the combined set REPLACES the registry or APPENDS to it.";
+                    tooltip  = "$STR_ALIVE_TIP_TICK_TASK_TYPES_FROM_THE_LISTBOX_TO_BUILD_TH";
                     tooltipColorShade[] = {0, 0, 0, 1};
                     tooltipColorText[]  = {1, 1, 1, 1};
                     tooltipColorBox[]   = {0, 0, 0, 1};
@@ -1776,7 +1776,7 @@ class Cfg3DEN
                     shadow                   = 0;
                     colorShadow[]            = {0, 0, 0, 0};
 
-                    tooltip  = "Multi-select: left-click selects one row; Ctrl+left-click toggles individual rows; Shift+left-click selects a range.";
+                    tooltip  = "$STR_ALIVE_TIP_MULTI_SELECT_LEFT_CLICK_SELECTS_ONE_ROW_CTRL";
                     tooltipColorShade[] = {0, 0, 0, 1};
                     tooltipColorText[]  = {1, 1, 1, 1};
                     tooltipColorBox[]   = {0, 0, 0, 1};
@@ -1810,10 +1810,10 @@ class Cfg3DEN
                     h        = "5 * (pixelH * pixelGrid * 0.5)";
                     colorBackground[] = {0, 0, 0, 0};
                     colorText[]       = {1, 1, 1, 0.7};
-                    text     = "Override tasks:";
+                    text     = "$STR_ALIVE_WIN_OVERRIDE_TASKS";
                     font     = "RobotoCondensed";
                     sizeEx   = "pixelH * pixelGrid * 2.2";
-                    tooltip  = "Free-text comma-separated task type names. For mod tasks the listbox doesn't surface (e.g. tasks added by community mod packs). Combined with the listbox ticks above.";
+                    tooltip  = "$STR_ALIVE_TIP_FREE_TEXT_COMMA_SEPARATED_TASK_TYPE_NAMES_FO";
                     tooltipColorShade[] = {0, 0, 0, 1};
                     tooltipColorText[]  = {1, 1, 1, 1};
                     tooltipColorBox[]   = {0, 0, 0, 1};
@@ -1920,7 +1920,7 @@ class Cfg3DEN
                     h        = "5 * (pixelH * pixelGrid * 0.5)";
                     colorBackground[] = {0, 0, 0, 0};
                     colorText[]       = {1, 1, 1, 0.9};
-                    text     = "Compositions:";
+                    text     = "$STR_ALIVE_WIN_COMPOSITIONS";
                     font     = "RobotoCondensed";
                     sizeEx   = "pixelH * pixelGrid * 2.2";
                     tooltip  = "Tick compositions from the listbox to build the spawn set for this module's faction. At runtime one composition is picked at random from the selection. Use the Side / Size / Category filters above the list to narrow the view. The Override field accepts free-text class names for mod compositions the listbox doesn't surface (combined with listbox ticks).\n\nMulti-select: Ctrl+click toggles individual rows. Shift+click selects a range. Plain click replaces the selection with just that one row.";
@@ -1942,7 +1942,7 @@ class Cfg3DEN
                     text     = "Side: All";
                     font     = "RobotoCondensed";
                     sizeEx   = "pixelH * pixelGrid * 1.8";
-                    tooltip  = "Filter the listbox by side. Click Next > to cycle: All / WEST / EAST / Independent / Civilian / Universal (compositions without a side suffix in their class name).";
+                    tooltip  = "$STR_ALIVE_TIP_FILTER_THE_LISTBOX_BY_SIDE_CLICK_NEXT_TO_CYC_2";
                     tooltipColorShade[] = {0, 0, 0, 1};
                     tooltipColorText[]  = {1, 1, 1, 1};
                     tooltipColorBox[]   = {0, 0, 0, 1};
@@ -1991,7 +1991,7 @@ class Cfg3DEN
                     text     = "Size: All";
                     font     = "RobotoCondensed";
                     sizeEx   = "pixelH * pixelGrid * 1.8";
-                    tooltip  = "Filter the listbox by size. Click Next > to cycle: All / Large / Medium / Small / Unspecified (compositions whose category class doesn't carry a size suffix).";
+                    tooltip  = "$STR_ALIVE_TIP_FILTER_THE_LISTBOX_BY_SIZE_CLICK_NEXT_TO_CYC";
                     tooltipColorShade[] = {0, 0, 0, 1};
                     tooltipColorText[]  = {1, 1, 1, 1};
                     tooltipColorBox[]   = {0, 0, 0, 1};
@@ -2016,7 +2016,7 @@ class Cfg3DEN
                     text     = "Category: All";
                     font     = "RobotoCondensed";
                     sizeEx   = "pixelH * pixelGrid * 1.8";
-                    tooltip  = "Filter the listbox by category. Click Next > to cycle through Camps / Outposts / FieldHQ / HQ / Fort / Heliports / Marine / Communications / Power / Supports / etc. The available categories are populated from the faction's actual composition pool.";
+                    tooltip  = "$STR_ALIVE_TIP_FILTER_THE_LISTBOX_BY_CATEGORY_CLICK_NEXT_TO_2";
                     tooltipColorShade[] = {0, 0, 0, 1};
                     tooltipColorText[]  = {1, 1, 1, 1};
                     tooltipColorBox[]   = {0, 0, 0, 1};
@@ -2041,7 +2041,7 @@ class Cfg3DEN
                     text     = "Source: All";
                     font     = "RobotoCondensed";
                     sizeEx   = "pixelH * pixelGrid * 1.8";
-                    tooltip  = "Filter the listbox by source mod. Click Next > to cycle: All / Vanilla (Arma 3 stock) / individual mod identifiers (Zeus Enhanced, ALiVE, etc.) for each mod that contributed at least one composition for this faction.";
+                    tooltip  = "$STR_ALIVE_TIP_FILTER_THE_LISTBOX_BY_SOURCE_MOD_CLICK_NEXT";
                     tooltipColorShade[] = {0, 0, 0, 1};
                     tooltipColorText[]  = {1, 1, 1, 1};
                     tooltipColorBox[]   = {0, 0, 0, 1};
@@ -2080,7 +2080,7 @@ class Cfg3DEN
                     shadow                   = 0;
                     colorShadow[]            = {0, 0, 0, 0};
 
-                    tooltip  = "Multi-select: left-click selects one row; Ctrl+left-click toggles individual rows; Shift+left-click selects a range. At spawn time one composition is picked at random from the ticked set.";
+                    tooltip  = "$STR_ALIVE_TIP_MULTI_SELECT_LEFT_CLICK_SELECTS_ONE_ROW_CTRL_2";
                     tooltipColorShade[] = {0, 0, 0, 1};
                     tooltipColorText[]  = {1, 1, 1, 1};
                     tooltipColorBox[]   = {0, 0, 0, 1};
@@ -2114,10 +2114,10 @@ class Cfg3DEN
                     h        = "5 * (pixelH * pixelGrid * 0.5)";
                     colorBackground[] = {0, 0, 0, 0};
                     colorText[]       = {1, 1, 1, 0.7};
-                    text     = "Override compositions:";
+                    text     = "$STR_ALIVE_WIN_OVERRIDE_COMPOSITIONS";
                     font     = "RobotoCondensed";
                     sizeEx   = "pixelH * pixelGrid * 2.2";
-                    tooltip  = "Free-text comma-separated composition class names. For mod compositions the listbox doesn't surface (e.g. compositions added by community packs). Combined with the listbox ticks above.";
+                    tooltip  = "$STR_ALIVE_TIP_FREE_TEXT_COMMA_SEPARATED_COMPOSITION_CLASS";
                     tooltipColorShade[] = {0, 0, 0, 1};
                     tooltipColorText[]  = {1, 1, 1, 1};
                     tooltipColorBox[]   = {0, 0, 0, 1};
@@ -2266,8 +2266,8 @@ class Cfg3DEN
                           class ALiVE_OverrideLoadout
                           {
                                 //--- Mandatory properties
-                                displayName = "Override ALiVE ORBAT Loadout"; // Name assigned to UI control class Title
-                                tooltip = " ALiVE ORBAT Creator units have scripted loadouts. Enable this to override this loadout."; // Tooltip assigned to UI control class Title
+                                displayName = "$STR_ALIVE_NAME_OVERRIDE_ALIVE_ORBAT_LOADOUT"; // Name assigned to UI control class Title
+                                tooltip = "$STR_ALIVE_TIP_ALIVE_ORBAT_CREATOR_UNITS_HAVE_SCRIPTED_LOAD"; // Tooltip assigned to UI control class Title
                                 property = "ALiVE_OverrideLoadout"; // Unique config property name saved in SQM
                                 control = "Checkbox"; // UI control base class displayed in Edit Attributes window, points to Cfg3DEN >> Attributes
 
@@ -2369,7 +2369,7 @@ class CfgVehicles {
 
         class Attributes: AttributesBase
         {
-            class HDR_GENERAL : ALiVE_ModuleSubTitle { property = "ALiVE_require_HDR_GENERAL"; displayName = "GENERAL"; };
+            class HDR_GENERAL : ALiVE_ModuleSubTitle { property = "ALiVE_require_HDR_GENERAL"; displayName = "$STR_ALIVE_HDR_GENERAL"; };
             class debug: Combo
             {
                     property =  MVAR(debug);
@@ -2380,12 +2380,12 @@ class CfgVehicles {
                     {
                             class Yes
                             {
-                                    name = "Yes";
+                                    name = "$STR_ALIVE_OPT_YES";
                                     value = "true";
                             };
                             class No
                             {
-                                    name = "No";
+                                    name = "$STR_ALIVE_OPT_NO";
                                     value = "false";
                             };
                     };
@@ -2400,12 +2400,12 @@ class CfgVehicles {
                     {
                             class No
                             {
-                                    name = "No";
+                                    name = "$STR_ALIVE_OPT_NO";
                                     value = "false";
                             };
                             class Yes
                             {
-                                    name = "Yes";
+                                    name = "$STR_ALIVE_OPT_YES";
                                     value = "true";
                             };
                     };
@@ -2420,12 +2420,12 @@ class CfgVehicles {
                     {
                             class warning
                             {
-                                    name = "Warn players";
+                                    name = "$STR_ALIVE_OPT_WARN_PLAYERS";
                                     value = "warning";
                             };
                             class kick
                             {
-                                    name = "Kick players";
+                                    name = "$STR_ALIVE_OPT_KICK_PLAYERS";
                                     value = "kick";
                             };
                     };
@@ -2433,14 +2433,14 @@ class CfgVehicles {
             class ALiVE_ModConflicts: Combo
             {
                     property =  MVAR(ALiVE_ModConflicts);
-                    displayName = "Other AI mods";
+                    displayName = "$STR_ALIVE_NAME_OTHER_AI_MODS";
                     tooltip = "What ALiVE does when a mod known to change its AI is loaded (LAMBS Danger, VCOM AI, ASR AI3, A3 Command, DCO Soldier FSM, Drongo's Air Operations, AI Fire Support and Command Enhancement, Drongo's Map Population, Light AI Fire Support, Dismount Loop & Run Over Prevention System, HBQ Advanced Driving AI, BHL AI, AI Helicopter Decelerate No Climbing, bCombat, TPW MODS, Immortal's AI Pathfinder Improvement).\nGuard: keep ALiVE's own groups out of the mod where the mod allows it, and tell admins.\nIntegrate: as Guard, except LAMBS Danger fights ALiVE's ground groups (its tactics, tasks and radio) while ALiVE's commanders keep the orders, reserves, artillery and intelligence. ALiVE's Soldier Behaviour is not put on groups LAMBS runs. Headless clients without LAMBS Danger are given neither those groups nor garrison groups: both stay on the server. Needs LAMBS Danger on the server; without it this is Guard.\nWarn: only tell admins and players.\nOff: do nothing.";
                     defaultValue = """GUARD""";
                     class Values
                     {
                             class guard
                             {
-                                    name = "Guard";
+                                    name = "$STR_ALIVE_OPT_GUARD";
                                     value = "GUARD";
                             };
                             class integrate
@@ -2450,12 +2450,12 @@ class CfgVehicles {
                             };
                             class warn
                             {
-                                    name = "Warn";
+                                    name = "$STR_ALIVE_OPT_WARN";
                                     value = "WARN";
                             };
                             class off
                             {
-                                    name = "Off";
+                                    name = "$STR_ALIVE_OPT_OFF";
                                     value = "OFF";
                             };
                     };
@@ -2471,12 +2471,12 @@ class CfgVehicles {
                     {
                             class No
                             {
-                                    name = "No";
+                                    name = "$STR_ALIVE_OPT_NO";
                                     value = "false";
                             };
                             class Yes
                             {
-                                    name = "Yes";
+                                    name = "$STR_ALIVE_OPT_YES";
                                     value = "true";
                             };
                     };
@@ -2492,12 +2492,12 @@ class CfgVehicles {
                     {
                             class No
                             {
-                                    name = "No";
+                                    name = "$STR_ALIVE_OPT_NO";
                                     value = "false";
                             };
                             class Yes
                             {
-                                    name = "Yes";
+                                    name = "$STR_ALIVE_OPT_YES";
                                     value = "true";
                             };
                     };
@@ -2513,12 +2513,12 @@ class CfgVehicles {
                     {
                             class No
                             {
-                                    name = "No";
+                                    name = "$STR_ALIVE_OPT_NO";
                                     value = "false";
                             };
                             class Yes
                             {
-                                    name = "Yes";
+                                    name = "$STR_ALIVE_OPT_YES";
                                     value = "true";
                             };
                     };
@@ -2528,14 +2528,14 @@ class CfgVehicles {
             class ALiVE_AA_NEVER: Edit
             {
                     property =  MVAR(ALiVE_AA_NEVER);
-                    displayName = "Anti-air: never count";
+                    displayName = "$STR_ALIVE_NAME_ANTI_AIR_NEVER_COUNT";
                     tooltip = "Vehicle class names, separated by commas, that ALiVE never treats as anti-air, such as a mod IFV whose gun can point up. A class also covers every class that inherits from it.\nTo find a vehicle's class name, look at it in the game and run typeOf cursorObject in the debug console.\nScript lists set in init.sqf (ALiVE_antiAirExclude) still count as well.";
                     defaultValue = """""";
             };
             class ALiVE_AA_ALWAYS: Edit
             {
                     property =  MVAR(ALiVE_AA_ALWAYS);
-                    displayName = "Anti-air: always count";
+                    displayName = "$STR_ALIVE_NAME_ANTI_AIR_ALWAYS_COUNT";
                     tooltip = "Vehicle class names, separated by commas, that ALiVE always treats as anti-air, for mod AA vehicles it doesn't recognise. A class also covers every class that inherits from it. Never count wins when a class is in both.\nTo find a vehicle's class name, look at it in the game and run typeOf cursorObject in the debug console.\nScript lists set in init.sqf (ALiVE_antiAirInclude) still count as well.";
                     defaultValue = """""";
             };
@@ -2550,12 +2550,12 @@ class CfgVehicles {
                     {
                             class off
                             {
-                                    name = "Server";
+                                    name = "$STR_ALIVE_OPT_SERVER";
                                     value = "false";
                             };
                             class on
                             {
-                                    name = "Headless clients";
+                                    name = "$STR_ALIVE_OPT_HEADLESS_CLIENTS";
                                     value = "true";
                             };
                     };
@@ -2571,12 +2571,12 @@ class CfgVehicles {
                     {
                             class warning
                             {
-                                    name = "Yes";
+                                    name = "$STR_ALIVE_OPT_YES";
                                     value = "true";
                             };
                             class kick
                             {
-                                    name = "No";
+                                    name = "$STR_ALIVE_OPT_NO";
                                     value = "false";
                             };
                     };
@@ -2592,12 +2592,12 @@ class CfgVehicles {
                     {
                             class Yes
                             {
-                                    name = "Yes";
+                                    name = "$STR_ALIVE_OPT_YES";
                                     value = 1;
                             };
                             class No
                             {
-                                    name = "No";
+                                    name = "$STR_ALIVE_OPT_NO";
                                     value = 0;
                             };
                     };
@@ -2637,12 +2637,12 @@ class CfgVehicles {
                     {
                             class No
                             {
-                                    name = "No";
+                                    name = "$STR_ALIVE_OPT_NO";
                                     value = "false";
                             };
                             class Yes
                             {
-                                    name = "Yes";
+                                    name = "$STR_ALIVE_OPT_YES";
                                     value = "true";
                             };
                     };
@@ -2659,12 +2659,12 @@ class CfgVehicles {
                     {
                             class Yes
                             {
-                                    name = "Yes";
+                                    name = "$STR_ALIVE_OPT_YES";
                                     value = 1;
                             };
                             class No
                             {
-                                    name = "No";
+                                    name = "$STR_ALIVE_OPT_NO";
                                     value = 0;
                             };
                     };
@@ -2681,12 +2681,12 @@ class CfgVehicles {
                     {
                             class Yes
                             {
-                                    name = "Yes";
+                                    name = "$STR_ALIVE_OPT_YES";
                                     value = 1;
                             };
                             class No
                             {
-                                    name = "No";
+                                    name = "$STR_ALIVE_OPT_NO";
                                     value = 0;
                             };
                     };
@@ -2702,12 +2702,12 @@ class CfgVehicles {
                     {
                             class Yes
                             {
-                                    name = "Yes";
+                                    name = "$STR_ALIVE_OPT_YES";
                                     value = 1;
                             };
                             class No
                             {
-                                    name = "No";
+                                    name = "$STR_ALIVE_OPT_NO";
                                     value = 0;
                             };
                     };
@@ -2724,12 +2724,12 @@ class CfgVehicles {
                     {
                             class Yes
                             {
-                                    name = "Yes";
+                                    name = "$STR_ALIVE_OPT_YES";
                                     value = 1;
                             };
                             class No
                             {
-                                    name = "No";
+                                    name = "$STR_ALIVE_OPT_NO";
                                     value = 0;
                             };
                     };
@@ -2742,7 +2742,7 @@ class CfgVehicles {
                     defaultValue = """180""";
                     ALiVE_showWhen[] = {{"ALiVE_PAUSEMODULES", "is", "true"}, {"ALiVE_PAUSEEASEIN", "is", "true"}};
             };
-            class HDR_GC : ALiVE_ModuleSubTitle { property = "ALiVE_require_HDR_GC"; displayName = "GARBAGE COLLECTOR"; };
+            class HDR_GC : ALiVE_ModuleSubTitle { property = "ALiVE_require_HDR_GC"; displayName = "$STR_ALIVE_HDR_GARBAGE_COLLECTOR"; };
             class ALiVE_GC_INTERVAL: Edit
             {
                     property =  MVAR(ALiVE_GC_INTERVAL);
@@ -2772,8 +2772,8 @@ class CfgVehicles {
                     defaultValue = """true""";
                     class Values
                     {
-                        class Yes { name = "Yes"; value = "true"; default = 1; };
-                        class No { name = "No"; value = "false"; };
+                        class Yes { name = "$STR_ALIVE_OPT_YES"; value = "true"; default = 1; };
+                        class No { name = "$STR_ALIVE_OPT_NO"; value = "false"; };
                     };
             };
             class ALiVE_GC_ABANDONED: Combo
@@ -2805,7 +2805,7 @@ class CfgVehicles {
                     defaultValue = """1000""";
                     ALiVE_showWhen[] = {{"ALiVE_GC_ABANDONED", "not", "off"}};
             };
-            class HDR_TABLET : ALiVE_ModuleSubTitle { property = "ALiVE_require_HDR_TABLET"; displayName = "TABLET"; };
+            class HDR_TABLET : ALiVE_ModuleSubTitle { property = "ALiVE_require_HDR_TABLET"; displayName = "$STR_ALIVE_HDR_TABLET"; };
             class ALiVE_TABLET_MODEL: Combo
             {
                 property =  MVAR(ALiVE_TABLET_MODEL);
@@ -2844,7 +2844,7 @@ class CfgVehicles {
                     };
                 };
             };
-            class HDR_GAMEMODE : ALiVE_ModuleSubTitle { property = "ALiVE_require_HDR_GAMEMODE"; displayName = "GAME MODE"; };
+            class HDR_GAMEMODE : ALiVE_ModuleSubTitle { property = "ALiVE_require_HDR_GAMEMODE"; displayName = "$STR_ALIVE_HDR_GAME_MODE"; };
             class ALiVE_GAMEMODE: Combo
             {
                 property =  MVAR(ALiVE_GAMEMODE);
@@ -2879,7 +2879,7 @@ class CfgVehicles {
                 {
                     class EAST { name = "OPFOR"; value = "EAST"; };
                     class WEST { name = "BLUFOR"; value = "WEST"; };
-                    class GUER { name = "Independent"; value = "GUER"; };
+                    class GUER { name = "$STR_ALIVE_OPT_INDEPENDENT"; value = "GUER"; };
                 };
             };
             class ModuleDescription: ModuleDescription{};

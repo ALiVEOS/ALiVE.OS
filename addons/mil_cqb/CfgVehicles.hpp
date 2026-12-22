@@ -31,7 +31,7 @@ class CfgVehicles {
                 class Attributes : AttributesBase
                 {
                         // ---- General --------------------------------------------------------
-                        class HDR_GENERAL : ALiVE_ModuleSubTitle { property = "ALiVE_mil_cqb_HDR_GENERAL"; displayName = "GENERAL"; };
+                        class HDR_GENERAL : ALiVE_ModuleSubTitle { property = "ALiVE_mil_cqb_HDR_GENERAL"; displayName = "$STR_ALIVE_HDR_GENERAL"; };
                         class CQB_debug_setting : Combo
                         {
                                 property = "ALiVE_mil_cqb_CQB_debug_setting";
@@ -40,8 +40,8 @@ class CfgVehicles {
                                 defaultValue = """false""";
                                 class Values
                                 {
-                                    class Yes { name = "Yes"; value = true; };
-                                    class No { name = "No"; value = false; default = 1; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = true; };
+                                    class No { name = "$STR_ALIVE_OPT_NO"; value = false; default = 1; };
                                 };
                         };
                         class CQB_persistent : Combo
@@ -52,12 +52,12 @@ class CfgVehicles {
                                 defaultValue = """false""";
                                 class Values
                                 {
-                                    class Yes { name = "Yes"; value = true; };
-                                    class No { name = "No"; value = false; default = 1; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = true; };
+                                    class No { name = "$STR_ALIVE_OPT_NO"; value = false; default = 1; };
                                 };
                         };
                         // ---- Coverage & Density ---------------------------------------------
-                        class HDR_PLACEMENT : ALiVE_ModuleSubTitle { property = "ALiVE_mil_cqb_HDR_PLACEMENT"; displayName = "COVERAGE & DENSITY"; };
+                        class HDR_PLACEMENT : ALiVE_ModuleSubTitle { property = "ALiVE_mil_cqb_HDR_PLACEMENT"; displayName = "$STR_ALIVE_HDR_COVERAGE_DENSITY"; };
                         class CQB_LOCATIONTYPE : Combo
                         {
                                 property = "ALiVE_mil_cqb_CQB_LOCATIONTYPE";
@@ -66,8 +66,8 @@ class CfgVehicles {
                                 defaultValue = """all""";
                                 class Values
                                 {
-                                    class Towns { name = "Towns"; value = "towns"; };
-                                    class All { name = "Complete map"; value = "all"; default = 1; };
+                                    class Towns { name = "$STR_ALIVE_OPT_TOWNS"; value = "towns"; };
+                                    class All { name = "$STR_ALIVE_OPT_COMPLETE_MAP"; value = "all"; default = 1; };
                                 };
                         };
                         class CQB_TYPE : Combo
@@ -78,8 +78,8 @@ class CfgVehicles {
                                 defaultValue = """regular""";
                                 class Values
                                 {
-                                    class MIL { name = "Strategic"; value = "strategic"; };
-                                    class CIV { name = "Civilian"; value = "regular"; default = 1; };
+                                    class MIL { name = "$STR_ALIVE_OPT_STRATEGIC"; value = "strategic"; };
+                                    class CIV { name = "$STR_ALIVE_OPT_CIVILIAN"; value = "regular"; default = 1; };
                                 };
                         };
                         class CQB_spawn_setting : Edit { property = "ALiVE_mil_cqb_CQB_spawn_setting"; displayName = "$STR_ALIVE_CQB_SPAWN"; tooltip = "$STR_ALIVE_CQB_SPAWN_COMMENT"; defaultValue = """1"""; };
@@ -100,7 +100,7 @@ class CfgVehicles {
                                 typeName = "NUMBER";
                         };
                         // ---- Filters --------------------------------------------------------
-                        class HDR_FILTERS : ALiVE_ModuleSubTitle { property = "ALiVE_mil_cqb_HDR_FILTERS"; displayName = "FILTERS"; };
+                        class HDR_FILTERS : ALiVE_ModuleSubTitle { property = "ALiVE_mil_cqb_HDR_FILTERS"; displayName = "$STR_ALIVE_HDR_FILTERS"; };
                         class whitelist : Edit { property = "ALiVE_mil_cqb_whitelist"; displayName = "$STR_ALIVE_CQB_WHITELIST"; tooltip = "$STR_ALIVE_CQB_WHITELIST_COMMENT"; defaultValue = """"""; };
                         class blacklist : Edit { property = "ALiVE_mil_cqb_blacklist"; displayName = "$STR_ALIVE_CQB_BLACKLIST"; tooltip = "$STR_ALIVE_CQB_BLACKLIST_COMMENT"; defaultValue = """"""; };
                         class units_blacklist : Edit { property = "ALiVE_mil_cqb_units_blacklist"; displayName = "$STR_ALIVE_CQB_UNIT_BLACKLIST"; tooltip = "$STR_ALIVE_CQB_UNIT_BLACKLIST_COMMENT"; defaultValue = """"""; };
@@ -118,7 +118,7 @@ class CfgVehicles {
                                 };
                         };
                         // ---- Factions -------------------------------------------------------
-                        class HDR_FACTIONS : ALiVE_ModuleSubTitle { property = "ALiVE_mil_cqb_HDR_FACTIONS"; displayName = "FACTIONS"; };
+                        class HDR_FACTIONS : ALiVE_ModuleSubTitle { property = "ALiVE_mil_cqb_HDR_FACTIONS"; displayName = "$STR_ALIVE_HDR_FACTIONS"; };
                         class CQB_UseDominantFaction : Combo
                         {
                                 property = "ALiVE_mil_cqb_CQB_UseDominantFaction";
@@ -127,8 +127,8 @@ class CfgVehicles {
                                 defaultValue = """true""";
                                 class Values
                                 {
-                                    class Yes { name = "Dominant"; value = "true"; default = 1; };
-                                    class No { name = "Static"; value = "false"; };
+                                    class Yes { name = "$STR_ALIVE_OPT_DOMINANT"; value = "true"; default = 1; };
+                                    class No { name = "$STR_ALIVE_OPT_STATIC"; value = "false"; };
                                 };
                         };
                         class CQB_FACTIONS
@@ -156,13 +156,13 @@ class CfgVehicles {
                                 expression   = "_this setVariable ['CQB_FACTIONS_manual', _value, true];";
                         };
                         // ---- Spawn Distances ------------------------------------------------
-                        class HDR_SPAWN : ALiVE_ModuleSubTitle { property = "ALiVE_mil_cqb_HDR_SPAWN"; displayName = "SPAWN DISTANCES"; };
+                        class HDR_SPAWN : ALiVE_ModuleSubTitle { property = "ALiVE_mil_cqb_HDR_SPAWN"; displayName = "$STR_ALIVE_HDR_SPAWN_DISTANCES"; };
                         class CQB_spawndistance : Edit { property = "ALiVE_mil_cqb_CQB_spawndistance"; displayName = "$STR_ALIVE_CQB_SPAWNDISTANCE"; tooltip = "$STR_ALIVE_CQB_SPAWNDISTANCE_COMMENT"; defaultValue = """700"""; };
                         class CQB_spawndistanceStatic : Edit { property = "ALiVE_mil_cqb_CQB_spawndistanceStatic"; displayName = "$STR_ALIVE_CQB_SPAWNDISTANCESTATIC"; tooltip = "$STR_ALIVE_CQB_SPAWNDISTANCESTATIC_COMMENT"; defaultValue = """1200"""; };
                         class CQB_spawndistanceHeli : Edit { property = "ALiVE_mil_cqb_CQB_spawndistanceHeli"; displayName = "$STR_ALIVE_CQB_SPAWNDISTANCEHELI"; tooltip = "$STR_ALIVE_CQB_SPAWNDISTANCEHELI_COMMENT"; defaultValue = """0"""; };
                         class CQB_spawndistanceJet : Edit { property = "ALiVE_mil_cqb_CQB_spawndistanceJet"; displayName = "$STR_ALIVE_CQB_SPAWNDISTANCEJET"; tooltip = "$STR_ALIVE_CQB_SPAWNDISTANCEJET_COMMENT"; defaultValue = """0"""; };
                         // ---- Patrol Behaviour -----------------------------------------------
-                        class HDR_PATROL : ALiVE_ModuleSubTitle { property = "ALiVE_mil_cqb_HDR_PATROL"; displayName = "PATROL BEHAVIOUR"; };
+                        class HDR_PATROL : ALiVE_ModuleSubTitle { property = "ALiVE_mil_cqb_HDR_PATROL"; displayName = "$STR_ALIVE_HDR_PATROL_BEHAVIOUR"; };
                         class CQB_patrol_behaviour : Combo
                         {
                                 property = "ALiVE_mil_cqb_CQB_patrol_behaviour";
@@ -171,11 +171,11 @@ class CfgVehicles {
                                 defaultValue = """SAFE""";
                                 class Values
                                 {
-                                    class Careless { name = "Careless"; value = "CARELESS"; };
-                                    class Safe { name = "Safe"; value = "SAFE"; default = 1; };
-                                    class Aware { name = "Aware"; value = "AWARE"; };
-                                    class Combat { name = "Combat"; value = "COMBAT"; };
-                                    class Stealth { name = "Stealth"; value = "STEALTH"; };
+                                    class Careless { name = "$STR_ALIVE_OPT_CARELESS"; value = "CARELESS"; };
+                                    class Safe { name = "$STR_ALIVE_OPT_SAFE"; value = "SAFE"; default = 1; };
+                                    class Aware { name = "$STR_ALIVE_OPT_AWARE"; value = "AWARE"; };
+                                    class Combat { name = "$STR_ALIVE_OPT_COMBAT"; value = "COMBAT"; };
+                                    class Stealth { name = "$STR_ALIVE_OPT_STEALTH"; value = "STEALTH"; };
                                 };
                         };
                         class CQB_patrol_speed : Combo
@@ -186,22 +186,22 @@ class CfgVehicles {
                                 defaultValue = """LIMITED""";
                                 class Values
                                 {
-                                    class Limited { name = "Limited (walk)"; value = "LIMITED"; default = 1; };
-                                    class Normal { name = "Normal (jog)"; value = "NORMAL"; };
-                                    class Full { name = "Full (run)"; value = "FULL"; };
+                                    class Limited { name = "$STR_ALIVE_OPT_LIMITED_WALK"; value = "LIMITED"; default = 1; };
+                                    class Normal { name = "$STR_ALIVE_OPT_NORMAL_JOG"; value = "NORMAL"; };
+                                    class Full { name = "$STR_ALIVE_OPT_FULL_RUN"; value = "FULL"; };
                                 };
                         };
                         class CQB_patrol_chance : Edit { property = "ALiVE_mil_cqb_CQB_patrol_chance"; displayName = "$STR_ALIVE_CQB_PATROLCHANCE"; tooltip = "$STR_ALIVE_CQB_PATROLCHANCE_COMMENT"; defaultValue = """30"""; };
                         class CQB_patrol_searchchance : Edit { property = "ALiVE_mil_cqb_CQB_patrol_searchchance"; displayName = "$STR_ALIVE_CQB_PATROLSEARCHCHANCE"; tooltip = "$STR_ALIVE_CQB_PATROLSEARCHCHANCE_COMMENT"; defaultValue = """30"""; };
 
-                        class HDR_PATROL_TIMING : ALiVE_ModuleSubTitle { property = "ALiVE_mil_cqb_HDR_PATROL_TIMING"; displayName = "PATROL WAITS AND RANGE"; };
+                        class HDR_PATROL_TIMING : ALiVE_ModuleSubTitle { property = "ALiVE_mil_cqb_HDR_PATROL_TIMING"; displayName = "$STR_ALIVE_HDR_PATROL_WAITS_AND_RANGE"; };
                         class CQB_patrol_minwaittime : Edit { property = "ALiVE_mil_cqb_CQB_patrol_minwaittime"; displayName = "$STR_ALIVE_CQB_MINWAITTIME"; tooltip = "$STR_ALIVE_CQB_MINWAITTIME_COMMENT"; defaultValue = """0"""; };
                         class CQB_patrol_midwaittime : Edit { property = "ALiVE_mil_cqb_CQB_patrol_midwaittime"; displayName = "$STR_ALIVE_CQB_MIDWAITTIME"; tooltip = "$STR_ALIVE_CQB_MIDWAITTIME_COMMENT"; defaultValue = """15"""; };
                         class CQB_patrol_maxwaittime : Edit { property = "ALiVE_mil_cqb_CQB_patrol_maxwaittime"; displayName = "$STR_ALIVE_CQB_MAXWAITTIME"; tooltip = "$STR_ALIVE_CQB_MAXWAITTIME_COMMENT"; defaultValue = """30"""; };
                         class CQB_patrol_mindist : Edit { property = "ALiVE_mil_cqb_CQB_patrol_mindist"; displayName = "$STR_ALIVE_CQB_MINDIST"; tooltip = "$STR_ALIVE_CQB_MINDIST_COMMENT"; defaultValue = """50"""; };
                         class CQB_patrol_maxist : Edit { property = "ALiVE_mil_cqb_CQB_patrol_maxist"; displayName = "$STR_ALIVE_CQB_MAXDIST"; tooltip = "$STR_ALIVE_CQB_MAXDIST_COMMENT"; defaultValue = """100"""; };
                         // ---- Static Weapons ------------------------------------------------
-                        class HDR_STATIC : ALiVE_ModuleSubTitle { property = "ALiVE_mil_cqb_HDR_STATIC"; displayName = "STATIC WEAPONS"; };
+                        class HDR_STATIC : ALiVE_ModuleSubTitle { property = "ALiVE_mil_cqb_HDR_STATIC"; displayName = "$STR_ALIVE_HDR_STATIC_WEAPONS"; };
                         class CQB_staticWeapons : Combo
                         {
                                 property = "ALiVE_mil_cqb_CQB_staticWeapons";
@@ -220,7 +220,7 @@ class CfgVehicles {
                         };
                         class CQB_staticWeaponsClassnames : Edit { property = "ALiVE_mil_cqb_CQB_staticWeaponsClassnames"; displayName = "$STR_ALIVE_CQB_STATICWEAPONS_CLASSNAMES"; tooltip = "$STR_ALIVE_CQB_STATICWEAPONS_CLASSNAMES_COMMENT"; defaultValue = """B_HMG_01_high_F,O_Mortar_01_F,O_HMG_01_high_F"""; };
                         // ---- On Spawn Hook --------------------------------------------------
-                        class HDR_HOOK : ALiVE_ModuleSubTitle { property = "ALiVE_mil_cqb_HDR_HOOK"; displayName = "ON SPAWN HOOK"; };
+                        class HDR_HOOK : ALiVE_ModuleSubTitle { property = "ALiVE_mil_cqb_HDR_HOOK"; displayName = "$STR_ALIVE_HDR_ON_SPAWN_HOOK"; };
                         class onEachSpawn : ALiVE_EditMultilineSQF
                         {
                                 property = "ALiVE_mil_cqb_onEachSpawn";
@@ -236,8 +236,8 @@ class CfgVehicles {
                                 defaultValue = """true""";
                                 class Values
                                 {
-                                    class Yes { name = "Yes"; value = true; default = 1; };
-                                    class No { name = "No"; value = false; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = true; default = 1; };
+                                    class No { name = "$STR_ALIVE_OPT_NO"; value = false; };
                                 };
                         };
                         class ModuleDescription : ModuleDescription {};

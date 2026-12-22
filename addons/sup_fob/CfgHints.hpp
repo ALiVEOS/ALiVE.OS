@@ -3,7 +3,7 @@ class CfgHints
     class PREFIX
     {
         // Topic title (displayed only in topic listbox in Field Manual)
-        displayName = "ALiVE Mod";
+        displayName = "$STR_ALIVE_NAME_ALIVE_MOD";
         // Putting up a FOB from its kit, and the FOB types a mission can offer
         class sup_fob_deploy
         {

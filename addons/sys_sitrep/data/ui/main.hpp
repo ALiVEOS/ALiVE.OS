@@ -69,7 +69,7 @@ class RscDisplayALiVESITREP
             y = 0.1148 * GUI_GRID_HAbs + GUI_GRID_Y;
             w = 0.0597643 * GUI_GRID_WAbs;
             h = 0.028 * GUI_GRID_HAbs;
-            text = "Terrain";
+            text = "$STR_ALIVE_WIN_TERRAIN";
             periodFocus = 1e10; // never blink (0 can fall back to the default focus-pulse)
             periodOver = 1e10;
             period = 1e10; // #698 freeze the focus blink too (period drives the pulse while focused; periodFocus/Over alone left it flashing until focus moved away)

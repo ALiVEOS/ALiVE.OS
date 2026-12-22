@@ -21,7 +21,7 @@ class CfgVehicles {
                 picture = "x\alive\addons\sys_GC\icon_sys_GC.paa";
                 class Attributes : AttributesBase
                 {
-                        class HDR_GENERAL : ALiVE_ModuleSubTitle { property = "ALiVE_sys_gc_HDR_GENERAL"; displayName = "GENERAL"; };
+                        class HDR_GENERAL : ALiVE_ModuleSubTitle { property = "ALiVE_sys_gc_HDR_GENERAL"; displayName = "$STR_ALIVE_HDR_GENERAL"; };
                         class debug : Combo
                         {
                                 property = "ALiVE_sys_gc_debug";
@@ -30,8 +30,8 @@ class CfgVehicles {
                                 defaultValue = """false""";
                                 class Values
                                 {
-                                    class Yes { name = "Yes"; value = true; };
-                                    class No { name = "No"; value = false; default = 1; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = true; };
+                                    class No { name = "$STR_ALIVE_OPT_NO"; value = false; default = 1; };
                                 };
                         };
                         class ALiVE_GC_INTERVAL : Edit { property = "ALiVE_sys_gc_ALiVE_GC_INTERVAL"; displayName = "$STR_ALIVE_GC_INTERVAL"; tooltip = "$STR_ALIVE_GC_INTERVAL_COMMENT"; defaultValue = """300"""; };
@@ -45,12 +45,12 @@ class CfgVehicles {
                                 defaultValue = """true""";
                                 class Values
                                 {
-                                    class Yes { name = "Yes"; value = "true"; default = 1; };
-                                    class No { name = "No"; value = "false"; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = "true"; default = 1; };
+                                    class No { name = "$STR_ALIVE_OPT_NO"; value = "false"; };
                                 };
                                 ALiVE_showWhen[] = {{"ALiVE_GC_INTERVAL", ">", 0.99}};
                         };
-                        class HDR_ABANDONED : ALiVE_ModuleSubTitle { property = "ALiVE_sys_gc_HDR_ABANDONED"; displayName = "ABANDONED VEHICLES"; };
+                        class HDR_ABANDONED : ALiVE_ModuleSubTitle { property = "ALiVE_sys_gc_HDR_ABANDONED"; displayName = "$STR_ALIVE_HDR_ABANDONED_VEHICLES"; };
                         class ALiVE_GC_ABANDONED : Combo
                         {
                                 property = "ALiVE_sys_gc_ALiVE_GC_ABANDONED";

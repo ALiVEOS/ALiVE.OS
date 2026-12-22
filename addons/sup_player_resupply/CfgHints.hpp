@@ -3,17 +3,17 @@ class CfgHints
     class PREFIX
     {
         // Topic title (displayed only in topic listbox in Field Manual)
-        displayName = "ALiVE Mod";
+        displayName = "$STR_ALIVE_NAME_ALIVE_MOD";
         class ADDON
         {
             // Hint title, filled by arguments from 'arguments' param
-            displayName = "Logistics - Resupply";
+            displayName = "$STR_ALIVE_NAME_LOGISTICS_RESUPPLY";
             // Optional hint subtitle, filled by arguments from 'arguments' param
-            displayNameShort = "Player Resupply Requests";
+            displayNameShort = "$STR_ALIVE_WIN_PLAYER_RESUPPLY_REQUESTS";
             // Structured text, filled by arguments from 'arguments' param
-            description = "Allows players to submit requests for vehicles, equipment, combat supplies and reinforcements from the Logistics Commander (LOGCOM).  Supplies are sourced from a common Force Pool used by all friendly Military AI Commanders (OPCOM).%1%1%2Open the %3ALiVE Action Menu%4 and select %3Resupply Requests%4 from the list%1%2Find the desired items and add to the current consignment%1%2Choose a delivery method, select a drop off point on the minimap and Send%1%1AI reinforcements can be added to the consignment either in groups or as individuals.  AI must be given an assignment after they arrive at the drop off location%1%1%2Join - will join the player group%1%2Defend - will occupy defensive positions and remain at that location%1%2Patrol - will commence patrolling and can be tasked by OPCOM.";
+            description = "$STR_ALIVE_WIN_LETS_PLAYERS_SUBMIT_REQUESTS_FOR_VEHICLES_EQ";
             // Optional structured text, filled by arguments from 'arguments' param (first argument is %11, see notes bellow), grey color of text
-            tip = "The delivery type determines available capacity.  Land convoys have a much higher capacity than transport planes and you can not airlift tanks!";
+            tip = "$STR_ALIVE_WIN_THE_DELIVERY_TYPE_DETERMINES_AVAILABLE_CAPAC";
             arguments[] = {
                 {{"getOver"}},  // Double nested array means assigned key (will be specially formatted)
                 {"name"},       // Nested array means element (specially formatted part of text)
@@ -28,10 +28,10 @@ class CfgHints
         // Logistics Hub (#1091)
         class sup_logistics_hub
         {
-            displayName = "Logistics - Hubs";
-            displayNameShort = "Collecting a requisition at a hub";
-            description = "A logistics hub is a depot the mission has placed: a building or a stack of crates. Standing at one of your side's hubs you can collect a tablet requisition there and then, with no convoy and no wait.%1%1%2Stand at the hub and open the Player Logistics tablet. You don't need an access item while you're there%1%2Choose %3Collect at a hub%4 as the delivery method%1%2Build the requisition and Send. It is set out beside you and paid from the force pool as a delivery would be%1%1Who may collect is the mission's choice: anyone on the side, group leaders, players carrying a Player Logistics access item, or named players. Admins always may. A hub offers the tablet's catalogue up to a convoy's load, less anything the mission maker has taken off it.%1%1A hub synced to Military Logistics is also where your side's AI convoys set out from, so defend it. The enemy can destroy it, or dismantle it with a hold action when none of your side is within 60 metres; your own side may dismantle it too if the mission allows. A lost hub gives nothing until the mission's repair time brings it back, if it has one.";
-            tip = "If the tablet says you are not at a hub, stand closer: the mission sets how near you must be.";
+            displayName = "$STR_ALIVE_NAME_LOGISTICS_HUBS";
+            displayNameShort = "$STR_ALIVE_WIN_COLLECTING_A_REQUISITION_AT_A_HUB";
+            description = "$STR_ALIVE_WIN_A_LOGISTICS_HUB_IS_A_DEPOT_THE_MISSION_HAS_P";
+            tip = "$STR_ALIVE_WIN_IF_THE_TABLET_SAYS_YOU_ARE_NOT_AT_A_HUB_STAN";
             arguments[] = {};
             image = "x\alive\addons\ui\logo_alive_square.paa";
             noImage = false;

@@ -85,7 +85,7 @@ class Cfg3rdPartyObjectiveObjects {
     // ------------------------------------------------------------------------
     class A3_vanilla {
         cfgPatchesName = "A3_Data_F_Loadorder";
-        displayName    = "Arma 3 (Vanilla + DLC)";
+        displayName    = "$STR_ALIVE_NAME_ARMA_3_VANILLA_DLC";
         radar[] = {
             // Stock A3
             "Land_Radar_F",

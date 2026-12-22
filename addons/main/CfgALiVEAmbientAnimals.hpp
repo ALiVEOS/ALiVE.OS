@@ -50,12 +50,12 @@ class CfgALiVEAmbientAnimals {
         cfgPatchesName = "A3_Characters_F";
         displayName    = "Arma 3";
         class poultry {
-            class Hen_random_F  { displayName = "Hen"; };
-            class Cock_random_F { displayName = "Cockerel"; };
+            class Hen_random_F  { displayName = "$STR_ALIVE_NAME_HEN"; };
+            class Cock_random_F { displayName = "$STR_ALIVE_NAME_COCKEREL"; };
         };
         class herd {
-            class Goat_random_F  { displayName = "Goat"; };
-            class Sheep_random_F { displayName = "Sheep"; };
+            class Goat_random_F  { displayName = "$STR_ALIVE_NAME_GOAT"; };
+            class Sheep_random_F { displayName = "$STR_ALIVE_NAME_SHEEP"; };
         };
     };
 
@@ -68,10 +68,10 @@ class CfgALiVEAmbientAnimals {
         cfgPatchesName = "characters_F_lxWS";
         displayName    = "Western Sahara";
         class herd {
-            class Dromedary_01_lxWS { displayName = "Dromedary (variant 1)"; };
-            class Dromedary_02_lxWS { displayName = "Dromedary (variant 2)"; };
-            class Dromedary_03_lxWS { displayName = "Dromedary (variant 3)"; };
-            class Dromedary_04_lxWS { displayName = "Dromedary (variant 4)"; };
+            class Dromedary_01_lxWS { displayName = "$STR_ALIVE_NAME_DROMEDARY_VARIANT_1"; };
+            class Dromedary_02_lxWS { displayName = "$STR_ALIVE_NAME_DROMEDARY_VARIANT_2"; };
+            class Dromedary_03_lxWS { displayName = "$STR_ALIVE_NAME_DROMEDARY_VARIANT_3"; };
+            class Dromedary_04_lxWS { displayName = "$STR_ALIVE_NAME_DROMEDARY_VARIANT_4"; };
         };
     };
 

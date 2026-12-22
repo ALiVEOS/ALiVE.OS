@@ -3,7 +3,7 @@ class CfgHints
     class PREFIX
     {
         // Topic title (displayed only in topic listbox in Field Manual)
-        displayName = "ALiVE Mod";
+        displayName = "$STR_ALIVE_NAME_ALIVE_MOD";
         class ADDON
         {
             displayName = "$STR_ALIVE_AISKILL_HINT_TITLE";

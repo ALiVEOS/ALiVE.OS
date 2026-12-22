@@ -22,7 +22,7 @@ class CfgVehicles {
                 class Attributes : AttributesBase
                 {
                     // ── GENERAL ──────────────────────────────────────────────
-                    class HDR_GENERAL : ALiVE_ModuleSubTitle { property = "ALiVE_sup_player_resupply_HDR_GENERAL"; displayName = "GENERAL"; };
+                    class HDR_GENERAL : ALiVE_ModuleSubTitle { property = "ALiVE_sup_player_resupply_HDR_GENERAL"; displayName = "$STR_ALIVE_HDR_GENERAL"; };
                     class pr_debug : Combo
                     {
                             property = "ALiVE_sup_player_resupply_pr_debug";
@@ -32,8 +32,8 @@ class CfgVehicles {
                             defaultValue = """0""";
                             class Values
                             {
-                                class off { name="No"; value = 0; default = 1; };
-                                class on { name="Yes"; value = 1; };
+                                class off { name="$STR_ALIVE_OPT_NO"; value = 0; default = 1; };
+                                class on { name="$STR_ALIVE_OPT_YES"; value = 1; };
                             };
                     };
                     class pr_item
@@ -69,12 +69,12 @@ class CfgVehicles {
                         {
                             class any { name = "$STR_ALIVE_ACCESS_RANK_ANY"; value = "ANY"; default = 1; };
                             class leader { name = "$STR_ALIVE_ACCESS_RANK_LEADER"; value = "LEADER"; };
-                            class corporal { name = "Corporal"; value = "CORPORAL"; };
-                            class sergeant { name = "Sergeant"; value = "SERGEANT"; };
-                            class lieutenant { name = "Lieutenant"; value = "LIEUTENANT"; };
-                            class captain { name = "Captain"; value = "CAPTAIN"; };
-                            class major { name = "Major"; value = "MAJOR"; };
-                            class colonel { name = "Colonel"; value = "COLONEL"; };
+                            class corporal { name = "$STR_ALIVE_OPT_CORPORAL"; value = "CORPORAL"; };
+                            class sergeant { name = "$STR_ALIVE_OPT_SERGEANT"; value = "SERGEANT"; };
+                            class lieutenant { name = "$STR_ALIVE_OPT_LIEUTENANT"; value = "LIEUTENANT"; };
+                            class captain { name = "$STR_ALIVE_OPT_CAPTAIN"; value = "CAPTAIN"; };
+                            class major { name = "$STR_ALIVE_OPT_MAJOR"; value = "MAJOR"; };
+                            class colonel { name = "$STR_ALIVE_OPT_COLONEL"; value = "COLONEL"; };
                         };
                     };
                     class access_slots : Edit
@@ -104,12 +104,12 @@ class CfgVehicles {
                             defaultValue = """1""";
                             class Values
                             {
-                                class true { name="Yes"; value = 1; default = 1; };
-                                class false { name="No"; value = 0; };
+                                class true { name="$STR_ALIVE_OPT_YES"; value = 1; default = 1; };
+                                class false { name="$STR_ALIVE_OPT_NO"; value = 0; };
                             };
                     };
                     // ── FACTION RESTRICTIONS ──────────────────────────────────
-                    class HDR_FACTIONS : ALiVE_ModuleSubTitle { property = "ALiVE_sup_player_resupply_HDR_FACTIONS"; displayName = "FACTION RESTRICTIONS"; };
+                    class HDR_FACTIONS : ALiVE_ModuleSubTitle { property = "ALiVE_sup_player_resupply_HDR_FACTIONS"; displayName = "$STR_ALIVE_HDR_FACTION_RESTRICTIONS"; };
                     class pr_restrictionType : Combo
                     {
                             property = "ALiVE_sup_player_resupply_pr_restrictionType";
@@ -145,13 +145,13 @@ class CfgVehicles {
                             defaultValue = """true""";
                             class Values
                             {
-                                class Yes { name = "Yes"; value = "true"; default = 1; };
-                                class No  { name = "No";  value = "false"; };
+                                class Yes { name = "$STR_ALIVE_OPT_YES"; value = "true"; default = 1; };
+                                class No  { name = "$STR_ALIVE_OPT_NO";  value = "false"; };
                             };
                             ALiVE_showWhen[] = {{"pr_restrictionType", "is", "SIDE"}};
                     };
                     // ── DELIVERY METHODS ──────────────────────────────────────
-                    class HDR_DELIVERY : ALiVE_ModuleSubTitle { property = "ALiVE_sup_player_resupply_HDR_DELIVERY"; displayName = "DELIVERY METHODS"; };
+                    class HDR_DELIVERY : ALiVE_ModuleSubTitle { property = "ALiVE_sup_player_resupply_HDR_DELIVERY"; displayName = "$STR_ALIVE_HDR_DELIVERY_METHODS"; };
                     class pr_restrictionDeliveryAirDrop : Combo
                     {
                             property = "ALiVE_sup_player_resupply_pr_restrictionDeliveryAirDrop";
@@ -160,8 +160,8 @@ class CfgVehicles {
                             defaultValue = """true""";
                             class Values
                             {
-                                class Yes { name = "Yes"; value = true; default = 1; };
-                                class No { name = "No"; value = false; };
+                                class Yes { name = "$STR_ALIVE_OPT_YES"; value = true; default = 1; };
+                                class No { name = "$STR_ALIVE_OPT_NO"; value = false; };
                             };
                     };
                     class pr_restrictionDeliveryInsert : Combo
@@ -172,8 +172,8 @@ class CfgVehicles {
                             defaultValue = """true""";
                             class Values
                             {
-                                class Yes { name = "Yes"; value = true; default = 1; };
-                                class No { name = "No"; value = false; };
+                                class Yes { name = "$STR_ALIVE_OPT_YES"; value = true; default = 1; };
+                                class No { name = "$STR_ALIVE_OPT_NO"; value = false; };
                             };
                     };
                     class pr_restrictionDeliveryConvoy : Combo
@@ -184,15 +184,15 @@ class CfgVehicles {
                             defaultValue = """true""";
                             class Values
                             {
-                                class Yes { name = "Yes"; value = true; default = 1; };
-                                class No { name = "No"; value = false; };
+                                class Yes { name = "$STR_ALIVE_OPT_YES"; value = true; default = 1; };
+                                class No { name = "$STR_ALIVE_OPT_NO"; value = false; };
                             };
                     };
                     class pr_setdown : Edit { property = "ALiVE_sup_player_resupply_pr_setdown"; displayName = "$STR_ALIVE_PR_SETDOWN"; tooltip = "$STR_ALIVE_PR_SETDOWN_COMMENT"; typeName = "STRING"; defaultValue = """"""; };
                     // ── TABLET CATALOGUE ──────────────────────────────────────
                     // The catalogue page's link, then the three lists it fills: Only These and Never keep
                     // their old property names so every saved mission keeps its lists.
-                    class HDR_FILTERS : ALiVE_ModuleSubTitle { property = "ALiVE_sup_player_resupply_HDR_FILTERS"; displayName = "TABLET CATALOGUE"; };
+                    class HDR_FILTERS : ALiVE_ModuleSubTitle { property = "ALiVE_sup_player_resupply_HDR_FILTERS"; displayName = "$STR_ALIVE_HDR_TABLET_CATALOGUE"; };
                     class pr_catalogue : Default { property = "ALiVE_sup_player_resupply_pr_catalogue"; displayName = "$STR_ALIVE_PR_CATALOGUE"; tooltip = "$STR_ALIVE_PR_CATALOGUE_COMMENT"; control = "ALiVE_PRCatalogueLink"; typeName = "STRING"; defaultValue = "''"; };
                     class pr_list : Combo
                     {
@@ -229,8 +229,8 @@ class CfgVehicles {
                             typeName = "STRING";
                             class Values
                             {
-                                    class Yes { name = "Yes"; value = "true"; };
-                                    class No { name = "No"; value = "false"; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = "true"; };
+                                    class No { name = "$STR_ALIVE_OPT_NO"; value = "false"; };
                             };
                     };
                     class pr_listcheck : Default { property = "ALiVE_sup_player_resupply_pr_listcheck"; displayName = "$STR_ALIVE_LISTS_CHECK"; tooltip = "$STR_ALIVE_LISTS_CHECK_COMMENT"; control = "ALiVE_ListsCheck"; typeName = "STRING"; defaultValue = "''"; };
@@ -252,7 +252,7 @@ class CfgVehicles {
                 picture = "x\alive\addons\sup_player_resupply\icon_sup_logistics_hub.paa";
                 class Attributes : AttributesBase
                 {
-                    class HDR_HUB : ALiVE_ModuleSubTitle { property = "ALiVE_sup_logistics_hub_HDR_HUB"; displayName = "LOGISTICS HUB"; };
+                    class HDR_HUB : ALiVE_ModuleSubTitle { property = "ALiVE_sup_logistics_hub_HDR_HUB"; displayName = "$STR_ALIVE_HDR_LOGISTICS_HUB"; };
                     class hub_side : Combo
                     {
                             property = "ALiVE_sup_logistics_hub_hub_side";
@@ -264,20 +264,20 @@ class CfgVehicles {
                             {
                                     class WEST { name = "BLUFOR"; value = "WEST"; };
                                     class EAST { name = "OPFOR"; value = "EAST"; };
-                                    class GUER { name = "Independent"; value = "GUER"; };
+                                    class GUER { name = "$STR_ALIVE_OPT_INDEPENDENT"; value = "GUER"; };
                             };
                     };
                     class hub_radius : Edit { property = "ALiVE_sup_logistics_hub_hub_radius"; displayName = "$STR_ALIVE_HUB_RADIUS"; tooltip = "$STR_ALIVE_HUB_RADIUS_COMMENT"; typeName = "STRING"; defaultValue = """30"""; };
                     // where what is collected here is set down (arismagicgr, #1091 thread): a marker, or object classes in the radius
                     class hub_setdown : Edit { property = "ALiVE_sup_logistics_hub_hub_setdown"; displayName = "$STR_ALIVE_HUB_SETDOWN"; tooltip = "$STR_ALIVE_HUB_SETDOWN_COMMENT"; typeName = "STRING"; defaultValue = """"""; };
 
-                    class HDR_COLLECT : ALiVE_ModuleSubTitle { property = "ALiVE_sup_logistics_hub_HDR_COLLECT"; displayName = "WHO CAN COLLECT"; };
+                    class HDR_COLLECT : ALiVE_ModuleSubTitle { property = "ALiVE_sup_logistics_hub_HDR_COLLECT"; displayName = "$STR_ALIVE_HDR_WHO_CAN_COLLECT"; };
                     class hub_collect_who { property = "ALiVE_sup_logistics_hub_hub_collect_who"; displayName = "$STR_ALIVE_HUB_COLLECT_WHO"; tooltip = "$STR_ALIVE_HUB_COLLECT_WHO_COMMENT"; control = "ALiVE_HubCollectChoice"; typeName = "STRING"; expression = "_this setVariable ['hub_collect_who', _value];"; defaultValue = """SIDE"""; };
                     class hub_collect_list : Edit { property = "ALiVE_sup_logistics_hub_hub_collect_list"; displayName = "$STR_ALIVE_HUB_COLLECT_LIST"; tooltip = "$STR_ALIVE_HUB_COLLECT_LIST_COMMENT"; typeName = "STRING"; defaultValue = """"""; ALiVE_showWhen[] = {{"hub_collect_who", "has", "LIST"}}; ALiVE_showStyle = "dim"; };
 
                     // the same catalogue page and the same three lists as the tablet's own, for what is
                     // collected at these hubs
-                    class HDR_CATALOGUE : ALiVE_ModuleSubTitle { property = "ALiVE_sup_logistics_hub_HDR_CATALOGUE"; displayName = "HUB CATALOGUE"; };
+                    class HDR_CATALOGUE : ALiVE_ModuleSubTitle { property = "ALiVE_sup_logistics_hub_HDR_CATALOGUE"; displayName = "$STR_ALIVE_HDR_HUB_CATALOGUE"; };
                     class hub_catalogue : Default { property = "ALiVE_sup_logistics_hub_hub_catalogue"; displayName = "$STR_ALIVE_HUB_LIST"; tooltip = "$STR_ALIVE_HUB_LIST_COMMENT"; control = "ALiVE_HubListLink"; typeName = "STRING"; defaultValue = "''"; };
                     class hub_list : Combo
                     {
@@ -314,14 +314,14 @@ class CfgVehicles {
                             typeName = "STRING";
                             class Values
                             {
-                                    class Yes { name = "Yes"; value = "true"; };
-                                    class No { name = "No"; value = "false"; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = "true"; };
+                                    class No { name = "$STR_ALIVE_OPT_NO"; value = "false"; };
                             };
                     };
                     class hub_listcheck : Default { property = "ALiVE_sup_logistics_hub_hub_listcheck"; displayName = "$STR_ALIVE_LISTS_CHECK"; tooltip = "$STR_ALIVE_LISTS_CHECK_COMMENT"; control = "ALiVE_ListsCheck"; typeName = "STRING"; defaultValue = "''"; };
 
                     // trading in a vehicle driven to the hub for a share of a vehicle's place in the force pool (AshTray, 1 Nov)
-                    class HDR_TRADEIN : ALiVE_ModuleSubTitle { property = "ALiVE_sup_logistics_hub_HDR_TRADEIN"; displayName = "TRADE IN VEHICLES"; };
+                    class HDR_TRADEIN : ALiVE_ModuleSubTitle { property = "ALiVE_sup_logistics_hub_HDR_TRADEIN"; displayName = "$STR_ALIVE_HDR_TRADE_IN_VEHICLES"; };
                     class hub_trade_in : Combo
                     {
                             property = "ALiVE_sup_logistics_hub_hub_trade_in";
@@ -353,7 +353,7 @@ class CfgVehicles {
                     };
 
                     // losing a hub: destroyed, or dismantled by the enemy or its own side, and the repair
-                    class HDR_LOSING : ALiVE_ModuleSubTitle { property = "ALiVE_sup_logistics_hub_HDR_LOSING"; displayName = "LOSING A HUB"; };
+                    class HDR_LOSING : ALiVE_ModuleSubTitle { property = "ALiVE_sup_logistics_hub_HDR_LOSING"; displayName = "$STR_ALIVE_HDR_LOSING_A_HUB"; };
                     class hub_dismantle : Combo
                     {
                             property = "ALiVE_sup_logistics_hub_hub_dismantle";
@@ -363,8 +363,8 @@ class CfgVehicles {
                             typeName = "STRING";
                             class Values
                             {
-                                    class Yes { name = "Yes"; value = "true"; };
-                                    class No { name = "No"; value = "false"; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = "true"; };
+                                    class No { name = "$STR_ALIVE_OPT_NO"; value = "false"; };
                             };
                     };
                     class hub_dismantle_time : Edit { property = "ALiVE_sup_logistics_hub_hub_dismantle_time"; displayName = "$STR_ALIVE_HUB_DISMANTLE_TIME"; tooltip = "$STR_ALIVE_HUB_DISMANTLE_TIME_COMMENT"; typeName = "STRING"; defaultValue = """15"""; ALiVE_showWhen[] = {{"hub_dismantle", "is", "true"}}; };
@@ -378,16 +378,16 @@ class CfgVehicles {
                             typeName = "STRING";
                             class Values
                             {
-                                    class Yes { name = "Yes"; value = "true"; };
-                                    class No { name = "No"; value = "false"; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = "true"; };
+                                    class No { name = "$STR_ALIVE_OPT_NO"; value = "false"; };
                             };
                     };
 
-                    class HDR_DISMANTLE : ALiVE_ModuleSubTitle { property = "ALiVE_sup_logistics_hub_HDR_DISMANTLE"; displayName = "WHO CAN DISMANTLE"; };
+                    class HDR_DISMANTLE : ALiVE_ModuleSubTitle { property = "ALiVE_sup_logistics_hub_HDR_DISMANTLE"; displayName = "$STR_ALIVE_HDR_WHO_CAN_DISMANTLE"; };
                     class hub_dismantle_who { property = "ALiVE_sup_logistics_hub_hub_dismantle_who"; displayName = "$STR_ALIVE_HUB_DISMANTLE_WHO"; tooltip = "$STR_ALIVE_HUB_DISMANTLE_WHO_COMMENT"; control = "ALiVE_HubDismantleChoice"; typeName = "STRING"; expression = "_this setVariable ['hub_dismantle_who', _value];"; defaultValue = """SIDE"""; };
                     class hub_dismantle_list : Edit { property = "ALiVE_sup_logistics_hub_hub_dismantle_list"; displayName = "$STR_ALIVE_HUB_DISMANTLE_LIST"; tooltip = "$STR_ALIVE_HUB_DISMANTLE_LIST_COMMENT"; typeName = "STRING"; defaultValue = """"""; ALiVE_showWhen[] = {{"hub_dismantle_who", "has", "LIST"}}; ALiVE_showStyle = "dim"; };
 
-                    class HDR_BUILT : ALiVE_ModuleSubTitle { property = "ALiVE_sup_logistics_hub_HDR_BUILT"; displayName = "BUILT HUBS"; };
+                    class HDR_BUILT : ALiVE_ModuleSubTitle { property = "ALiVE_sup_logistics_hub_HDR_BUILT"; displayName = "$STR_ALIVE_HDR_BUILT_HUBS"; };
                     class hub_build : Combo
                     {
                             property = "ALiVE_sup_logistics_hub_hub_build";
@@ -397,14 +397,14 @@ class CfgVehicles {
                             typeName = "STRING";
                             class Values
                             {
-                                    class OFF { name = "Off"; value = "OFF"; };
-                                    class FIELDHQ { name = "At Field HQ"; value = "FIELDHQ"; };
+                                    class OFF { name = "$STR_ALIVE_OPT_OFF"; value = "OFF"; };
+                                    class FIELDHQ { name = "$STR_ALIVE_OPT_AT_FIELD_HQ"; value = "FIELDHQ"; };
                                     class HQ { name = "At HQ"; value = "HQ"; };
-                                    class FIELDHQ_HQ { name = "At Field HQ and HQ"; value = "FIELDHQ_HQ"; };
-                                    class SUPPLY { name = "At Supply Points"; value = "SUPPLY"; };
-                                    class FIELDHQ_SUPPLY { name = "At Field HQ and Supply Points"; value = "FIELDHQ_SUPPLY"; };
-                                    class HQ_SUPPLY { name = "At HQ and Supply Points"; value = "HQ_SUPPLY"; };
-                                    class FIELDHQ_HQ_SUPPLY { name = "At Field HQ, HQ and Supply Points"; value = "FIELDHQ_HQ_SUPPLY"; };
+                                    class FIELDHQ_HQ { name = "$STR_ALIVE_OPT_AT_FIELD_HQ_AND_HQ"; value = "FIELDHQ_HQ"; };
+                                    class SUPPLY { name = "$STR_ALIVE_OPT_AT_SUPPLY_POINTS"; value = "SUPPLY"; };
+                                    class FIELDHQ_SUPPLY { name = "$STR_ALIVE_OPT_AT_FIELD_HQ_AND_SUPPLY_POINTS"; value = "FIELDHQ_SUPPLY"; };
+                                    class HQ_SUPPLY { name = "$STR_ALIVE_OPT_AT_HQ_AND_SUPPLY_POINTS"; value = "HQ_SUPPLY"; };
+                                    class FIELDHQ_HQ_SUPPLY { name = "$STR_ALIVE_OPT_AT_FIELD_HQ_HQ_AND_SUPPLY_POINTS"; value = "FIELDHQ_HQ_SUPPLY"; };
                             };
                     };
                     class hub_build_max : Edit { property = "ALiVE_sup_logistics_hub_hub_build_max"; displayName = "$STR_ALIVE_HUB_BUILD_MAX"; tooltip = "$STR_ALIVE_HUB_BUILD_MAX_COMMENT"; typeName = "STRING"; defaultValue = """3"""; ALiVE_showWhen[] = {{"hub_build", "not", "OFF"}}; };
@@ -420,8 +420,8 @@ class CfgVehicles {
                             ALiVE_showWhen[] = {{"hub_build", "has", "supply"}};
                             class Values
                             {
-                                    class SUPPLIES { name = "Supplies and ammo only"; value = "SUPPLIES"; };
-                                    class FULL { name = "Everything the module offers"; value = "FULL"; };
+                                    class SUPPLIES { name = "$STR_ALIVE_OPT_SUPPLIES_AND_AMMO_ONLY"; value = "SUPPLIES"; };
+                                    class FULL { name = "$STR_ALIVE_OPT_EVERYTHING_THE_MODULE_OFFERS"; value = "FULL"; };
                             };
                     };
                     class hub_build_buildings : Combo
@@ -434,9 +434,9 @@ class CfgVehicles {
                             ALiVE_showWhen[] = {{"hub_build", "not", "OFF"}};
                             class Values
                             {
-                                    class NEVER { name = "Never: a layout on open ground"; value = "NEVER"; };
-                                    class PREFER { name = "Prefer: a building, else a layout"; value = "PREFER"; };
-                                    class ONLY { name = "Only: in a building, or none"; value = "ONLY"; };
+                                    class NEVER { name = "$STR_ALIVE_OPT_NEVER_A_LAYOUT_ON_OPEN_GROUND"; value = "NEVER"; };
+                                    class PREFER { name = "$STR_ALIVE_OPT_PREFER_A_BUILDING_ELSE_A_LAYOUT"; value = "PREFER"; };
+                                    class ONLY { name = "$STR_ALIVE_OPT_ONLY_IN_A_BUILDING_OR_NONE"; value = "ONLY"; };
                             };
                     };
                     class hub_build_mcs : Combo
@@ -449,12 +449,12 @@ class CfgVehicles {
                             ALiVE_showWhen[] = {{"hub_build", "not", "OFF"}};
                             class Values
                             {
-                                    class No { name = "No"; value = "false"; };
-                                    class Yes { name = "Yes"; value = "true"; };
+                                    class No { name = "$STR_ALIVE_OPT_NO"; value = "false"; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = "true"; };
                             };
                     };
 
-                    class HDR_GENERAL : ALiVE_ModuleSubTitle { property = "ALiVE_sup_logistics_hub_HDR_GENERAL"; displayName = "GENERAL"; };
+                    class HDR_GENERAL : ALiVE_ModuleSubTitle { property = "ALiVE_sup_logistics_hub_HDR_GENERAL"; displayName = "$STR_ALIVE_HDR_GENERAL"; };
                     class hub_debug : Combo
                     {
                             property = "ALiVE_sup_logistics_hub_hub_debug";
@@ -464,8 +464,8 @@ class CfgVehicles {
                             typeName = "STRING";
                             class Values
                             {
-                                    class No { name = "No"; value = "false"; };
-                                    class Yes { name = "Yes"; value = "true"; };
+                                    class No { name = "$STR_ALIVE_OPT_NO"; value = "false"; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = "true"; };
                             };
                     };
                     class ModuleDescription : ModuleDescription {};

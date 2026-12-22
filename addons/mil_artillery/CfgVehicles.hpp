@@ -31,7 +31,7 @@ class CfgVehicles
         class Attributes : AttributesBase
         {
                 // ---- General --------------------------------------------------------
-                class HDR_GENERAL : ALiVE_ModuleSubTitle { property = "ALiVE_mil_artillery_HDR_GENERAL"; displayName = "GENERAL"; };
+                class HDR_GENERAL : ALiVE_ModuleSubTitle { property = "ALiVE_mil_artillery_HDR_GENERAL"; displayName = "$STR_ALIVE_HDR_GENERAL"; };
                 class debug : Combo
                 {
                         property = "ALiVE_mil_artillery_debug";
@@ -40,12 +40,12 @@ class CfgVehicles
                         defaultValue = """false""";
                         class Values
                         {
-                            class Yes { name = "Yes"; value = true; };
-                            class No { name = "No"; value = false; default = 1; };
+                            class Yes { name = "$STR_ALIVE_OPT_YES"; value = true; };
+                            class No { name = "$STR_ALIVE_OPT_NO"; value = false; default = 1; };
                         };
                 };
                 // ---- Fire Missions --------------------------------------------------
-                class HDR_FIRES : ALiVE_ModuleSubTitle { property = "ALiVE_mil_artillery_HDR_FIRES"; displayName = "FIRE MISSIONS"; };
+                class HDR_FIRES : ALiVE_ModuleSubTitle { property = "ALiVE_mil_artillery_HDR_FIRES"; displayName = "$STR_ALIVE_HDR_FIRE_MISSIONS"; };
                 class intensity : Combo
                 {
                         property = "ALiVE_mil_artillery_intensity";
@@ -68,14 +68,14 @@ class CfgVehicles
                         defaultValue = """true""";
                         class Values
                         {
-                            class Yes { name = "Yes"; value = true; default = 1; };
-                            class No { name = "No"; value = false; };
+                            class Yes { name = "$STR_ALIVE_OPT_YES"; value = true; default = 1; };
+                            class No { name = "$STR_ALIVE_OPT_NO"; value = false; };
                         };
                 };
                 // ---- Fine Tuning ----------------------------------------------------
                 // per-parameter overrides; "Use intensity preset" leaves the master
                 // dial in charge of that parameter
-                class HDR_TUNING : ALiVE_ModuleSubTitle { property = "ALiVE_mil_artillery_HDR_TUNING"; displayName = "FIRE RATE AND AMMUNITION"; };
+                class HDR_TUNING : ALiVE_ModuleSubTitle { property = "ALiVE_mil_artillery_HDR_TUNING"; displayName = "$STR_ALIVE_HDR_FIRE_RATE_AND_AMMUNITION"; };
                 // How many fire missions the whole side may run at once - the real
                 // limit on how often shells land. Own dial because it has no
                 // intensity-preset dimension. SCALE ties it to the battery count.
@@ -155,7 +155,7 @@ class CfgVehicles
                         };
                 };
 
-                class HDR_TARGETING : ALiVE_ModuleSubTitle { property = "ALiVE_mil_artillery_HDR_TARGETING"; displayName = "TARGETING"; };
+                class HDR_TARGETING : ALiVE_ModuleSubTitle { property = "ALiVE_mil_artillery_HDR_TARGETING"; displayName = "$STR_ALIVE_HDR_TARGETING"; };
                 class selectivityLevel : Combo
                 {
                         property = "ALiVE_mil_artillery_selectivityLevel";
@@ -181,9 +181,9 @@ class CfgVehicles
                         defaultValue = """NORMAL""";
                         class Values
                         {
-                            class Normal { name = "Normal (1 target)"; value = "NORMAL"; default = 1; };
-                            class High { name = "High (3 targets)"; value = "HIGH"; };
-                            class Surge { name = "Surge (6 targets)"; value = "SURGE"; };
+                            class Normal { name = "$STR_ALIVE_OPT_NORMAL_1_TARGET"; value = "NORMAL"; default = 1; };
+                            class High { name = "$STR_ALIVE_OPT_HIGH_3_TARGETS"; value = "HIGH"; };
+                            class Surge { name = "$STR_ALIVE_OPT_SURGE_6_TARGETS"; value = "SURGE"; };
                         };
                 };
                 class counterBatteryLevel : Combo
@@ -202,7 +202,7 @@ class CfgVehicles
                         };
                 };
 
-                class HDR_FLARES : ALiVE_ModuleSubTitle { property = "ALiVE_mil_artillery_HDR_FLARES"; displayName = "FLARES AND MISSILES"; };
+                class HDR_FLARES : ALiVE_ModuleSubTitle { property = "ALiVE_mil_artillery_HDR_FLARES"; displayName = "$STR_ALIVE_HDR_FLARES_AND_MISSILES"; };
                 // Safety override: fire even with friendlies in the impact area.
                 // Default off; the tooltip flags the friendly-fire risk.
                 class nightIllumination : Combo
@@ -213,8 +213,8 @@ class CfgVehicles
                         defaultValue = """false""";
                         class Values
                         {
-                            class No { name = "No"; value = false; default = 1; };
-                            class Yes { name = "Yes"; value = true; };
+                            class No { name = "$STR_ALIVE_OPT_NO"; value = false; default = 1; };
+                            class Yes { name = "$STR_ALIVE_OPT_YES"; value = true; };
                         };
                 };
                 // Missile launchers with no artillery computer (the MK41 VLS) as
@@ -227,15 +227,15 @@ class CfgVehicles
                         defaultValue = """false""";
                         class Values
                         {
-                            class No { name = "No"; value = false; default = 1; };
-                            class Yes { name = "Yes"; value = true; };
+                            class No { name = "$STR_ALIVE_OPT_NO"; value = false; default = 1; };
+                            class Yes { name = "$STR_ALIVE_OPT_YES"; value = true; };
                         };
                 };
 
                 // ---- Placement area defaults (#1155) ---------------------------------
                 // what a Military Placement or Civ Obj. module served by this one uses when its own artillery settings
                 // are left at Default (ALIVE_fnc_MilArtilleryPlacementDefault); a placement area's own Yes, No or value wins
-                class HDR_PLACEMENT : ALiVE_ModuleSubTitle { property = "ALiVE_mil_artillery_HDR_PLACEMENT"; displayName = "PLACEMENT AREA DEFAULTS"; };
+                class HDR_PLACEMENT : ALiVE_ModuleSubTitle { property = "ALiVE_mil_artillery_HDR_PLACEMENT"; displayName = "$STR_ALIVE_HDR_PLACEMENT_AREA_DEFAULTS"; };
                 class placeArtilleryDefault : Combo
                 {
                         property = "ALiVE_mil_artillery_placeArtilleryDefault";
@@ -244,8 +244,8 @@ class CfgVehicles
                         defaultValue = """""";
                         class Values
                         {
-                            class No  { name = "No";  value = "";     default = 1; };
-                            class Yes { name = "Yes"; value = "true"; };
+                            class No  { name = "$STR_ALIVE_OPT_NO";  value = "";     default = 1; };
+                            class Yes { name = "$STR_ALIVE_OPT_YES"; value = "true"; };
                         };
                 };
                 class artillerySectionSizeDefault : Combo
@@ -272,13 +272,13 @@ class CfgVehicles
                         defaultValue = """""";
                         class Values
                         {
-                            class Any    { name = "Any (self-propelled first)"; value = "";       default = 1; };
-                            class Mortar { name = "Mortars";                    value = "MORTAR"; };
-                            class Towed  { name = "Towed guns";                 value = "TOWED";  };
-                            class SP     { name = "Self-propelled";             value = "SP";     };
+                            class Any    { name = "$STR_ALIVE_OPT_ANY_SELF_PROPELLED_FIRST"; value = "";       default = 1; };
+                            class Mortar { name = "$STR_ALIVE_OPT_MORTARS";                    value = "MORTAR"; };
+                            class Towed  { name = "$STR_ALIVE_OPT_TOWED_GUNS";                 value = "TOWED";  };
+                            class SP     { name = "$STR_ALIVE_OPT_SELF_PROPELLED";             value = "SP";     };
                         };
                 };
-                class HDR_SAFETY : ALiVE_ModuleSubTitle { property = "ALiVE_mil_artillery_HDR_SAFETY"; displayName = "SAFETY AND PERFORMANCE"; };
+                class HDR_SAFETY : ALiVE_ModuleSubTitle { property = "ALiVE_mil_artillery_HDR_SAFETY"; displayName = "$STR_ALIVE_HDR_SAFETY_AND_PERFORMANCE"; };
                 class dangerClose : Combo
                 {
                         property = "ALiVE_mil_artillery_dangerClose";
@@ -287,8 +287,8 @@ class CfgVehicles
                         defaultValue = """false""";
                         class Values
                         {
-                            class No { name = "No"; value = false; default = 1; };
-                            class Yes { name = "Yes"; value = true; };
+                            class No { name = "$STR_ALIVE_OPT_NO"; value = false; default = 1; };
+                            class Yes { name = "$STR_ALIVE_OPT_YES"; value = true; };
                         };
                 };
                 // real-fire radius: how close a player must be (to target or

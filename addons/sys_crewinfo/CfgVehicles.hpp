@@ -22,7 +22,7 @@ class CfgVehicles {
                 picture = "\x\alive\addons\sys_crewinfo\icon_sys_crewinfo.paa";
                 class Attributes : AttributesBase
                 {
-                        class HDR_GENERAL : ALiVE_ModuleSubTitle { property = "ALiVE_sys_crewinfo_HDR_GENERAL"; displayName = "GENERAL"; };
+                        class HDR_GENERAL : ALiVE_ModuleSubTitle { property = "ALiVE_sys_crewinfo_HDR_GENERAL"; displayName = "$STR_ALIVE_HDR_GENERAL"; };
                         class crewinfo_debug_setting : Combo
                         {
                                 property = "ALiVE_sys_crewinfo_crewinfo_debug_setting";
@@ -31,8 +31,8 @@ class CfgVehicles {
                                 defaultValue = """false""";
                                 class Values
                                 {
-                                    class No { name = "No"; value = false; default = 1;};
-                                    class Yes { name = "Yes"; value = true; };
+                                    class No { name = "$STR_ALIVE_OPT_NO"; value = false; default = 1;};
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = true; };
                                 };
                         };
                         class crewinfo_ui_setting : Combo
@@ -43,8 +43,8 @@ class CfgVehicles {
                                 defaultValue = """1""";
                                 class Values
                                 {
-                                    class uiRight { name = "Right"; value = 1; default = 1; };
-                                    class uiLeft { name = "Left"; value = 2; };
+                                    class uiRight { name = "$STR_ALIVE_OPT_RIGHT"; value = 1; default = 1; };
+                                    class uiLeft { name = "$STR_ALIVE_OPT_LEFT"; value = 2; };
                                 };
                         };
                         class ModuleDescription : ModuleDescription {};

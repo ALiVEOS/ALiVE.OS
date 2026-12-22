@@ -3,15 +3,15 @@ class CfgHints
     class PREFIX
     {
         // Topic title (displayed only in topic listbox in Field Manual)
-        displayName = "ALiVE Mod";
+        displayName = "$STR_ALIVE_NAME_ALIVE_MOD";
         class ADDON
         {
             // Hint title, filled by arguments from 'arguments' param
-            displayName = "C2ISTAR - Group Manager";
+            displayName = "$STR_ALIVE_NAME_C2ISTAR_GROUP_MANAGER";
             // Optional hint subtitle, filled by arguments from 'arguments' param
-            displayNameShort = "Missions and Tasks";
+            displayNameShort = "$STR_ALIVE_WIN_MISSIONS_AND_TASKS";
             // Structured text, filled by arguments from 'arguments' param
-            description = "Allows players to manager player and AI group of their side or faction";
+            description = "$STR_ALIVE_WIN_LETS_PLAYERS_MANAGE_THE_PLAYER_AND_AI_GROUPS";
             // Optional structured text, filled by arguments from 'arguments' param (first argument is %11, see notes bellow), grey color of text
             tip = "";
             arguments[] = {

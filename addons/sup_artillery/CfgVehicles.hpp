@@ -21,7 +21,7 @@ class CfgVehicles {
                 picture = "x\alive\addons\sup_artillery\icon_sup_artillery.paa";
                 class Attributes : AttributesBase
                 {
-                        class HDR_GENERAL : ALiVE_ModuleSubTitle { property = "ALiVE_sup_artillery_HDR_GENERAL"; displayName = "GENERAL"; };
+                        class HDR_GENERAL : ALiVE_ModuleSubTitle { property = "ALiVE_sup_artillery_HDR_GENERAL"; displayName = "$STR_ALIVE_HDR_GENERAL"; };
                         class artillery_callsign : Edit { property = "ALiVE_sup_artillery_artillery_callsign"; displayName = "$STR_ALIVE_ARTILLERY_CALLSIGN"; tooltip = "$STR_ALIVE_ARTILLERY_CALLSIGN_DESC"; defaultValue = """FOX SEVEN"""; };
                         class artillery_type
                         {
@@ -50,17 +50,17 @@ class CfgVehicles {
                                 defaultValue = """0""";
                                 class Values
                                 {
-                                    class No { name = "No"; value = 0; default = 1; };
-                                    class Yes { name = "Yes"; value = 1; };
+                                    class No { name = "$STR_ALIVE_OPT_NO"; value = 0; default = 1; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = 1; };
                                 };
                         };
-                        class HDR_ROUNDS : ALiVE_ModuleSubTitle { property = "ALiVE_sup_artillery_HDR_ROUNDS"; displayName = "ROUNDS"; };
+                        class HDR_ROUNDS : ALiVE_ModuleSubTitle { property = "ALiVE_sup_artillery_HDR_ROUNDS"; displayName = "$STR_ALIVE_HDR_ROUNDS"; };
                         class artillery_he : Edit { property = "ALiVE_sup_artillery_artillery_he"; displayName = "$STR_ALIVE_ARTILLERY_HE"; tooltip = "$STR_ALIVE_ARTILLERY_HE_DESC"; defaultValue = """30"""; };
                         class artillery_illum : Edit { property = "ALiVE_sup_artillery_artillery_illum"; displayName = "$STR_ALIVE_ARTILLERY_ILLUM"; tooltip = "$STR_ALIVE_ARTILLERY_ILLUM_DESC"; defaultValue = """30"""; };
                         class artillery_smoke : Edit { property = "ALiVE_sup_artillery_artillery_smoke"; displayName = "$STR_ALIVE_ARTILLERY_SMOKE"; tooltip = "$STR_ALIVE_ARTILLERY_SMOKE_DESC"; defaultValue = """30"""; };
                         class artillery_wp : Edit { property = "ALiVE_sup_artillery_artillery_wp"; displayName = "$STR_ALIVE_ARTILLERY_WP"; tooltip = "$STR_ALIVE_ARTILLERY_WP_DESC"; defaultValue = """30"""; };
 
-                        class HDR_SPECIAL : ALiVE_ModuleSubTitle { property = "ALiVE_sup_artillery_HDR_SPECIAL"; displayName = "SPECIAL ROUNDS"; };
+                        class HDR_SPECIAL : ALiVE_ModuleSubTitle { property = "ALiVE_sup_artillery_HDR_SPECIAL"; displayName = "$STR_ALIVE_HDR_SPECIAL_ROUNDS"; };
                         class artillery_guided : Edit { property = "ALiVE_sup_artillery_artillery_guided"; displayName = "$STR_ALIVE_ARTILLERY_GUIDED"; tooltip = "$STR_ALIVE_ARTILLERY_GUIDED_DESC"; defaultValue = """30"""; };
                         class artillery_cluster : Edit { property = "ALiVE_sup_artillery_artillery_cluster"; displayName = "$STR_ALIVE_ARTILLERY_CLUSTER"; tooltip = "$STR_ALIVE_ARTILLERY_CLUSTER_DESC"; defaultValue = """30"""; };
                         class artillery_lg : Edit { property = "ALiVE_sup_artillery_artillery_lg"; displayName = "$STR_ALIVE_ARTILLERY_LG"; tooltip = "$STR_ALIVE_ARTILLERY_LG_DESC"; defaultValue = """30"""; };
@@ -68,11 +68,11 @@ class CfgVehicles {
                         class artillery_atmine : Edit { property = "ALiVE_sup_artillery_artillery_atmine"; displayName = "$STR_ALIVE_ARTILLERY_ATMINE"; tooltip = "$STR_ALIVE_ARTILLERY_ATMINE_DESC"; defaultValue = """30"""; };
                         class artillery_rockets : Edit { property = "ALiVE_sup_artillery_artillery_rockets"; displayName = "$STR_ALIVE_ARTILLERY_ROCKETS"; tooltip = "$STR_ALIVE_ARTILLERY_ROCKETS_DESC"; defaultValue = """16"""; };
 
-                        class HDR_RESPAWN : ALiVE_ModuleSubTitle { property = "ALiVE_sup_artillery_HDR_RESPAWN"; displayName = "INIT CODE AND RESPAWN"; };
+                        class HDR_RESPAWN : ALiVE_ModuleSubTitle { property = "ALiVE_sup_artillery_HDR_RESPAWN"; displayName = "$STR_ALIVE_HDR_INIT_CODE_AND_RESPAWN"; };
                         class artillery_code : Edit { property = "ALiVE_sup_artillery_artillery_code"; displayName = "$STR_ALIVE_ARTILLERY_CODE"; tooltip = "$STR_ALIVE_ARTILLERY_CODE_DESC"; defaultValue = """"""; };
                         class artillery_respawn_time : Edit { property = "ALiVE_sup_artillery_artillery_respawn_time"; displayName = "$STR_ALIVE_CS_ASSET_RESPAWN_TIME"; tooltip = "$STR_ALIVE_CS_ASSET_RESPAWN_TIME_COMMENT"; defaultValue = """"""; };
                         class artillery_respawn_limit : Edit { property = "ALiVE_sup_artillery_artillery_respawn_limit"; displayName = "$STR_ALIVE_CS_ASSET_RESPAWN_LIMIT"; tooltip = "$STR_ALIVE_CS_ASSET_RESPAWN_LIMIT_COMMENT"; defaultValue = """"""; };
-                        class HDR_LOGISTICS : ALiVE_ModuleSubTitle { property = "ALiVE_sup_artillery_HDR_LOGISTICS"; displayName = "LOGISTICS"; };
+                        class HDR_LOGISTICS : ALiVE_ModuleSubTitle { property = "ALiVE_sup_artillery_HDR_LOGISTICS"; displayName = "$STR_ALIVE_HDR_LOGISTICS"; };
                         class artillery_logistics : Combo
                         {
                                 property = "ALiVE_sup_artillery_artillery_logistics";
@@ -81,8 +81,8 @@ class CfgVehicles {
                                 defaultValue = """0""";
                                 class Values
                                 {
-                                    class No { name = "No"; value = 0; default = 1; };
-                                    class Yes { name = "Yes"; value = 1; };
+                                    class No { name = "$STR_ALIVE_OPT_NO"; value = 0; default = 1; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = 1; };
                                 };
                         };
                         class artillery_logisticssource : Combo
@@ -93,8 +93,8 @@ class CfgVehicles {
                                 defaultValue = """0""";
                                 class Values
                                 {
-                                    class Static { name = "Static (LOGCOM Base)"; value = 0; default = 1; };
-                                    class Dynamic { name = "Dynamic (Nearby Objective)"; value = 1; };
+                                    class Static { name = "$STR_ALIVE_OPT_STATIC_LOGCOM_BASE"; value = 0; default = 1; };
+                                    class Dynamic { name = "$STR_ALIVE_OPT_DYNAMIC_NEARBY_OBJECTIVE"; value = 1; };
                                 };
                                 ALiVE_showWhen[] = {{"artillery_logistics", "is", 1}};
                         };

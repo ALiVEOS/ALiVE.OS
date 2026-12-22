@@ -49,7 +49,7 @@ class CfgALiVEGameModes {
         addons[] = {};
     };
     class outbreak {
-        displayName = "Outbreak";
+        displayName = "$STR_ALIVE_NAME_OUTBREAK";
         addons[] = {
             {"WBK_ZombieCreatures", "2789152015, or 3566432930 for the DEV zombies", "WebKnight's Zombies and Creatures", 1},
             // stable Improved Melee System, or IMS: DEV for WebKnight's DEV zombies

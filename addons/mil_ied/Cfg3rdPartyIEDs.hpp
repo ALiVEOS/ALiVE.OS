@@ -112,7 +112,7 @@ class Cfg3rdPartyIEDs {
     //     already cover the vanilla case (so no class arrays needed here).
     class ALiVE_Vanilla_A3 {
         cfgPatchesName = "A3_Weapons_F_Explosives";
-        displayName    = "Arma 3 (Vanilla)";
+        displayName    = "$STR_ALIVE_NAME_ARMA_3_VANILLA";
         mode           = "alive";
         roadIEDClasses[]  = {};
         urbanIEDClasses[] = {};
@@ -190,7 +190,7 @@ class Cfg3rdPartyIEDs {
     // pressure handling under the alive entry).
     class RHS_AFRF_Engine {
         cfgPatchesName = "rhs_main";
-        displayName    = "RHS: AFRF (Engine-Armed)";
+        displayName    = "$STR_ALIVE_NAME_RHS_AFRF_ENGINE_ARMED";
         mode           = "engineMine";
         roadIEDClasses[]  = {};   // OZM-72 family is anti-personnel only
         urbanIEDClasses[] = {
@@ -246,7 +246,7 @@ class Cfg3rdPartyIEDs {
     // skipped here too (no damage, atmospheric only).
     class RHS_USAF_Engine {
         cfgPatchesName = "rhsusf_main";
-        displayName    = "RHS: USAF (Engine-Armed)";
+        displayName    = "$STR_ALIVE_NAME_RHS_USAF_ENGINE_ARMED";
         mode           = "engineMine";
         roadIEDClasses[] = {
             "rhsusf_mine_blu91"
@@ -311,7 +311,7 @@ class Cfg3rdPartyIEDs {
     // weren't a real WWII weapon system.
     class RHS_GREF_Engine {
         cfgPatchesName = "rhsgref_main";
-        displayName    = "RHS: GREF (Engine-Armed)";
+        displayName    = "$STR_ALIVE_NAME_RHS_GREF_ENGINE_ARMED";
         mode           = "engineMine";
         roadIEDClasses[]  = {};
         urbanIEDClasses[] = {
@@ -341,7 +341,7 @@ class Cfg3rdPartyIEDs {
     // command-detonated by design, ALiVE's damage handler drives detonation).
     class CUP_IEDs {
         cfgPatchesName = "CUP_Weapons_Put";
-        displayName    = "CUP: IEDs";
+        displayName    = "$STR_ALIVE_NAME_CUP_IEDS";
         mode           = "alive";
         roadIEDClasses[] = {
             "CUP_IED_V1",
@@ -395,7 +395,7 @@ class Cfg3rdPartyIEDs {
     // (assumed AP) - swap if testing shows the assignment is wrong.
     class CUP_Mines {
         cfgPatchesName = "CUP_Weapons_Put";
-        displayName    = "CUP: Mines";
+        displayName    = "$STR_ALIVE_NAME_CUP_MINES";
         mode           = "alive";
         roadIEDClasses[] = {
             "CUP_Mine"
@@ -470,7 +470,7 @@ class Cfg3rdPartyIEDs {
     // the dropdown.
     class ACE_Explosives {
         cfgPatchesName = "ace_explosives";
-        displayName    = "ACE 3 Explosives";
+        displayName    = "$STR_ALIVE_NAME_ACE_3_EXPLOSIVES";
         mode           = "alive";
         autoPickEligible = 1;
         roadIEDClasses[] = {
@@ -529,7 +529,7 @@ class Cfg3rdPartyIEDs {
     // hide these because they're the visual themselves (bike, pot etc.).
     class SOG_Command {
         cfgPatchesName = "weapons_f_vietnam_c";
-        displayName    = "SOG Prairie Fire: Command IEDs";
+        displayName    = "$STR_ALIVE_NAME_SOG_PRAIRIE_FIRE_COMMAND_IEDS";
         mode           = "alive";
         roadIEDClasses[] = {
             "vn_mine_bike_range",
@@ -587,7 +587,7 @@ class Cfg3rdPartyIEDs {
     // for clarity.
     class SOG_Mines {
         cfgPatchesName = "weapons_f_vietnam_c";
-        displayName    = "SOG Prairie Fire: Mines & Tripwires";
+        displayName    = "$STR_ALIVE_NAME_SOG_PRAIRIE_FIRE_MINES_TRIPWIRES";
         mode           = "engineMine";
         roadIEDClasses[] = {
             "vn_mine_tm57",
@@ -650,7 +650,7 @@ class Cfg3rdPartyIEDs {
     // and this entry's mode handles them correctly.
     class SOG_Punji {
         cfgPatchesName = "weapons_f_vietnam_c";
-        displayName    = "SOG Prairie Fire: Punji Hazards";
+        displayName    = "$STR_ALIVE_NAME_SOG_PRAIRIE_FIRE_PUNJI_HAZARDS";
         mode           = "passive";
         roadIEDClasses[] = {};
         urbanIEDClasses[] = {
@@ -742,7 +742,7 @@ class Cfg3rdPartyIEDs {
     // for instant pressure-step detonation.
     class SPE_Pressure {
         cfgPatchesName = "WW2_SPE_Assets_c_Weapons_Mines_c";
-        displayName    = "SPE: Pressure Mines";
+        displayName    = "$STR_ALIVE_NAME_SPE_PRESSURE_MINES";
         mode           = "alive";
         roadIEDClasses[] = {
             "SPE_TMI_42_MINE",          // German Tellermine 42 (AT pressure)
@@ -796,7 +796,7 @@ class Cfg3rdPartyIEDs {
     // ALiVE pipeline skipped entirely (no charge, no Disarm action).
     class SPE_Tripwire {
         cfgPatchesName = "WW2_SPE_Assets_c_Weapons_Mines_c";
-        displayName    = "SPE: Tripwire Mines";
+        displayName    = "$STR_ALIVE_NAME_SPE_TRIPWIRE_MINES";
         mode           = "engineMine";
         roadIEDClasses[]  = {};         // tripwire mines are AP by design
         urbanIEDClasses[] = {
@@ -850,7 +850,7 @@ class Cfg3rdPartyIEDs {
     // in the WWII insurgent / partisan sense.
     class SPE_Charges {
         cfgPatchesName = "WW2_SPE_Assets_c_Weapons_Mines_c";
-        displayName    = "SPE: Demo Charges & Improvised";
+        displayName    = "$STR_ALIVE_NAME_SPE_DEMO_CHARGES_IMPROVISED";
         mode           = "alive";
         roadIEDClasses[] = {
             "SPE_Ladung_Big_MINE",                  // German large demolition charge
@@ -931,7 +931,7 @@ class Cfg3rdPartyIEDs {
     // mine, foot-traffic context) - same logic as RHS_AFRF.
     class GM_Mines {
         cfgPatchesName = "gm_weapons_put";
-        displayName    = "GM: Mines";
+        displayName    = "$STR_ALIVE_NAME_GM_MINES";
         mode           = "alive";
         roadIEDClasses[] = {
             "gm_minestatic_at_dm21",        // West Bundeswehr DM-21 AT pressure
@@ -985,7 +985,7 @@ class Cfg3rdPartyIEDs {
     // swapped in Eden if testing shows the visuals fit the other way.
     class GM_Charges {
         cfgPatchesName = "gm_weapons_put";
-        displayName    = "GM: Demolition Charges";
+        displayName    = "$STR_ALIVE_NAME_GM_DEMOLITION_CHARGES";
         mode           = "alive";
         roadIEDClasses[] = {
             "gm_explosivestatic_charge_petn"   // PETN high-explosive demo charge
@@ -1055,7 +1055,7 @@ class Cfg3rdPartyIEDs {
 
     class CSLA_Mines {
         cfgPatchesName = "CSLA";
-        displayName    = "CSLA: Mines";
+        displayName    = "$STR_ALIVE_NAME_CSLA_MINES";
         mode           = "alive";
         roadIEDClasses[] = {
             "CSLA_PtMiBa3Mine",          // PT-Mi-Ba-3 (AT pressure, bakelite)
@@ -1108,7 +1108,7 @@ class Cfg3rdPartyIEDs {
 
     class WS_Clutter {
         cfgPatchesName = "structures_F_lxWS_Items_Food";
-        displayName    = "Western Sahara: Clutter (vanilla IEDs)";
+        displayName    = "$STR_ALIVE_NAME_WESTERN_SAHARA_CLUTTER_VANILLA_IEDS";
         mode           = "alive";
         roadIEDClasses[]  = {};                 // intentionally empty - falls through to base
         urbanIEDClasses[] = {};                 // intentionally empty - falls through to base

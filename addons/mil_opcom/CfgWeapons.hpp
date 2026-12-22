@@ -12,7 +12,7 @@ class cfgWeapons
         class ItemALiVEPhoneOld: ItemRadio
         {
                 author = "ALiVE Mod";
-                displayName = "Mobile Phone (Old)";
+                displayName = "$STR_ALIVE_NAME_MOBILE_PHONE_OLD";
                 model = "\A3\Structures_F\Items\Electronics\MobilePhone_old_F.p3d";
                 picture = "\x\alive\addons\mil_opcom\data\ui\gear_Mobile_Phone_old_CA.paa";
                 descriptionShort = "Enables cellular communications over a public network.";
@@ -24,7 +24,7 @@ class cfgWeapons
         class V_ALiVE_Suicide_Vest: Vest_NoCamo_Base
         {
                 scope = 2;
-                displayName = "Suicide Vest";
+                displayName = "$STR_ALIVE_NAME_SUICIDE_VEST";
                 picture = "\x\alive\addons\mil_opcom\data\ui\icon_V_ALiVE_Suicide_Vest.paa"; //
                 model = "\A3\Characters_F\OPFOR\equip_o_vest_gl";
                 class ItemInfo: VestItem

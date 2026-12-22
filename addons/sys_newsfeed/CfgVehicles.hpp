@@ -21,7 +21,7 @@ class CfgVehicles {
                 picture = "x\alive\addons\sys_newsfeed\icon_sys_newsfeed.paa";
                 class Attributes : AttributesBase
                 {
-                        class HDR_GENERAL : ALiVE_ModuleSubTitle { property = "ALiVE_sys_newsfeed_HDR_GENERAL"; displayName = "GENERAL"; };
+                        class HDR_GENERAL : ALiVE_ModuleSubTitle { property = "ALiVE_sys_newsfeed_HDR_GENERAL"; displayName = "$STR_ALIVE_HDR_GENERAL"; };
                         class Enabled : Combo
                         {
                                 property = "ALiVE_sys_newsfeed_Enabled";
@@ -30,8 +30,8 @@ class CfgVehicles {
                                 defaultValue = """1""";
                                 class Values
                                 {
-                                    class Yes { name = "Yes"; value = 1; default = 1; };
-                                    class No { name = "No"; value = 0; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = 1; default = 1; };
+                                    class No { name = "$STR_ALIVE_OPT_NO"; value = 0; };
                                 };
                         };
                         class Condition : Edit

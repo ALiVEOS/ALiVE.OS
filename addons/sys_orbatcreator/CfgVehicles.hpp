@@ -23,7 +23,7 @@ class CfgVehicles {
                     // Hidden: nothing reads Enable Debug, and the ORBAT Creator has no debug output
                     // for it to switch on. Kept, not removed, so a mission's saved value still loads.
                     class debug { property = "ALiVE_sys_orbatcreator_debug"; control = "ALiVE_HiddenAttribute"; defaultValue = """false"""; expression = "_this setVariable ['debug', _value, true];"; typeName = "STRING"; displayName = ""; };
-                    class HDR_GENERAL : ALiVE_ModuleSubTitle { property = "ALiVE_sys_orbatcreator_HDR_GENERAL"; displayName = "GENERAL"; };
+                    class HDR_GENERAL : ALiVE_ModuleSubTitle { property = "ALiVE_sys_orbatcreator_HDR_GENERAL"; displayName = "$STR_ALIVE_HDR_GENERAL"; };
                     class background : Combo
                     {
                             property = "ALiVE_sys_orbatcreator_background";
@@ -32,8 +32,8 @@ class CfgVehicles {
                             defaultValue = """true""";
                             class Values
                             {
-                                class Yes { name = "Yes"; value = true; default = 1; };
-                                class No { name = "No"; value = false; };
+                                class Yes { name = "$STR_ALIVE_OPT_YES"; value = true; default = 1; };
+                                class No { name = "$STR_ALIVE_OPT_NO"; value = false; };
                             };
                     };
                     class prefix : Edit
@@ -51,8 +51,8 @@ class CfgVehicles {
                             defaultValue = """false""";
                             class Values
                             {
-                                class Yes { name = "Yes"; value = true; };
-                                class No { name = "No"; value = false; default = 1; };
+                                class Yes { name = "$STR_ALIVE_OPT_YES"; value = true; };
+                                class No { name = "$STR_ALIVE_OPT_NO"; value = false; default = 1; };
                             };
                     };
                     class disableRandomization : Combo
@@ -63,8 +63,8 @@ class CfgVehicles {
                             defaultValue = """true""";
                             class Values
                             {
-                                class Yes { name = "Yes"; value = true; default = 1; };
-                                class No { name = "No"; value = false; };
+                                class Yes { name = "$STR_ALIVE_OPT_YES"; value = true; default = 1; };
+                                class No { name = "$STR_ALIVE_OPT_NO"; value = false; };
                             };
                     };
                     class arsenalType

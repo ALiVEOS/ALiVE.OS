@@ -21,7 +21,7 @@ class CfgVehicles {
                 picture = "x\alive\addons\sup_transport\icon_sup_transport.paa";
                 class Attributes : AttributesBase
                 {
-                        class HDR_GENERAL : ALiVE_ModuleSubTitle { property = "ALiVE_sup_transport_HDR_GENERAL"; displayName = "GENERAL"; };
+                        class HDR_GENERAL : ALiVE_ModuleSubTitle { property = "ALiVE_sup_transport_HDR_GENERAL"; displayName = "$STR_ALIVE_HDR_GENERAL"; };
                         class transport_callsign : Edit { property = "ALiVE_sup_transport_transport_callsign"; displayName = "$STR_ALIVE_TRANSPORT_CALLSIGN"; tooltip = "$STR_ALIVE_TRANSPORT_CALLSIGN_DESC"; defaultValue = """RODEO TWO"""; };
                         class transport_type
                         {
@@ -46,7 +46,7 @@ class CfgVehicles {
                         class transport_code : Edit { property = "ALiVE_sup_transport_transport_code"; displayName = "$STR_ALIVE_TRANSPORT_CODE"; tooltip = "$STR_ALIVE_TRANSPORT_CODE_DESC"; defaultValue = """"""; };
                         class transport_respawn_time : Edit { property = "ALiVE_sup_transport_transport_respawn_time"; displayName = "$STR_ALIVE_CS_ASSET_RESPAWN_TIME"; tooltip = "$STR_ALIVE_CS_ASSET_RESPAWN_TIME_COMMENT"; defaultValue = """"""; };
                         class transport_respawn_limit : Edit { property = "ALiVE_sup_transport_transport_respawn_limit"; displayName = "$STR_ALIVE_CS_ASSET_RESPAWN_LIMIT"; tooltip = "$STR_ALIVE_CS_ASSET_RESPAWN_LIMIT_COMMENT"; defaultValue = """"""; };
-                        class HDR_SLINGLOAD : ALiVE_ModuleSubTitle { property = "ALiVE_sup_transport_HDR_SLINGLOAD"; displayName = "SLINGLOADING"; };
+                        class HDR_SLINGLOAD : ALiVE_ModuleSubTitle { property = "ALiVE_sup_transport_HDR_SLINGLOAD"; displayName = "$STR_ALIVE_HDR_SLINGLOADING"; };
                         class transport_slingloading : Combo
                         {
                                 property = "ALiVE_sup_transport_transport_slingloading";
@@ -55,12 +55,12 @@ class CfgVehicles {
                                 defaultValue = """1""";
                                 class Values
                                 {
-                                    class No { name = "No"; value = 0; };
-                                    class Yes { name = "Yes"; value = 1; default = 1; };
+                                    class No { name = "$STR_ALIVE_OPT_NO"; value = 0; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = 1; default = 1; };
                                 };
                         };
                         class transport_containers : Edit { property = "ALiVE_sup_transport_transport_containers"; displayName = "$STR_ALIVE_TRANSPORT_CONTAINERS"; tooltip = "$STR_ALIVE_TRANSPORT_CONTAINERS_DESC"; defaultValue = """0"""; typeName = "NUMBER"; };
-                        class HDR_LOGISTICS : ALiVE_ModuleSubTitle { property = "ALiVE_sup_transport_HDR_LOGISTICS"; displayName = "LOGISTICS"; };
+                        class HDR_LOGISTICS : ALiVE_ModuleSubTitle { property = "ALiVE_sup_transport_HDR_LOGISTICS"; displayName = "$STR_ALIVE_HDR_LOGISTICS"; };
                         class transport_logistics : Combo
                         {
                                 property = "ALiVE_sup_transport_transport_logistics";
@@ -69,8 +69,8 @@ class CfgVehicles {
                                 defaultValue = """0""";
                                 class Values
                                 {
-                                    class No { name = "No"; value = 0; default = 1; };
-                                    class Yes { name = "Yes"; value = 1; };
+                                    class No { name = "$STR_ALIVE_OPT_NO"; value = 0; default = 1; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = 1; };
                                 };
                         };
                         class transport_logisticssource : Combo
@@ -81,8 +81,8 @@ class CfgVehicles {
                                 defaultValue = """0""";
                                 class Values
                                 {
-                                    class Static { name = "Static (LOGCOM Base)"; value = 0; default = 1; };
-                                    class Dynamic { name = "Dynamic (Nearby Objective)"; value = 1; };
+                                    class Static { name = "$STR_ALIVE_OPT_STATIC_LOGCOM_BASE"; value = 0; default = 1; };
+                                    class Dynamic { name = "$STR_ALIVE_OPT_DYNAMIC_NEARBY_OBJECTIVE"; value = 1; };
                                 };
                         };
                         class ModuleDescription : ModuleDescription {};

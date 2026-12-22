@@ -23,7 +23,7 @@ class CfgVehicles {
         class Attributes : AttributesBase
         {
             // ── GENERAL ──────────────────────────────────────────────────────
-            class HDR_GENERAL : ALiVE_ModuleSubTitle { property = "ALiVE_sys_aiskill_HDR_GENERAL"; displayName = "GENERAL"; };
+            class HDR_GENERAL : ALiVE_ModuleSubTitle { property = "ALiVE_sys_aiskill_HDR_GENERAL"; displayName = "$STR_ALIVE_HDR_GENERAL"; };
             class debug : Combo
             {
                     property = "ALiVE_sys_aiskill_debug";
@@ -32,12 +32,12 @@ class CfgVehicles {
                     defaultValue = """0""";
                     class Values
                     {
-                        class Yes { name = "Yes"; value = 1; };
-                        class No { name = "No"; value = 0; default = 1; };
+                        class Yes { name = "$STR_ALIVE_OPT_YES"; value = 1; };
+                        class No { name = "$STR_ALIVE_OPT_NO"; value = 0; default = 1; };
                     };
             };
             // ── SKILL PRESETS BY FACTION ──────────────────────────────────────
-            class HDR_PRESETS : ALiVE_ModuleSubTitle { property = "ALiVE_sys_aiskill_HDR_PRESETS"; displayName = "SKILL PRESETS BY FACTION"; };
+            class HDR_PRESETS : ALiVE_ModuleSubTitle { property = "ALiVE_sys_aiskill_HDR_PRESETS"; displayName = "$STR_ALIVE_HDR_SKILL_PRESETS_BY_FACTION"; };
             // Consolidated skill-tier picker (replaces the previous ten-
             // attribute layout: per-tier listbox + per-tier Manual edit
             // + spacer x 5). Stored in structured format
@@ -74,7 +74,7 @@ class CfgVehicles {
             class customSkillFactions          { property = "ALiVE_sys_aiskill_customSkillFactions";          control = "ALiVE_HiddenAttribute"; defaultValue = """[]"""; expression = "_this setVariable ['customSkillFactions', _value];";          typeName = "STRING"; displayName = ""; };
             class customSkillFactionsManual    { property = "ALiVE_sys_aiskill_customSkillFactionsManual";    control = "ALiVE_HiddenAttribute"; defaultValue = """""";   expression = "_this setVariable ['customSkillFactionsManual', _value];";    typeName = "STRING"; displayName = ""; };
             // ── CUSTOM SKILL OVERRIDE ─────────────────────────────────────────
-            class HDR_CUSTOM : ALiVE_ModuleSubTitle { property = "ALiVE_sys_aiskill_HDR_CUSTOM"; displayName = "CUSTOM SKILL VALUES"; ALiVE_showWhen[] = {{"skillTierFactions", "filled"}}; };
+            class HDR_CUSTOM : ALiVE_ModuleSubTitle { property = "ALiVE_sys_aiskill_HDR_CUSTOM"; displayName = "$STR_ALIVE_HDR_CUSTOM_SKILL_VALUES"; ALiVE_showWhen[] = {{"skillTierFactions", "filled"}}; };
             // Hidden: Min and Max Ability never did anything. The ability they rolled sets every
             // sub-skill, and the skill values below are set straight after it and replace it. Kept,
             // not removed, so a mission's saved values still load.
@@ -86,7 +86,7 @@ class CfgVehicles {
             class customSkillSpotDistance : Edit { property = "ALiVE_sys_aiskill_customSkillSpotDistance"; displayName = "$STR_ALIVE_AISKILL_CUSTOM_SPOT_DISTANCE"; tooltip = "$STR_ALIVE_AISKILL_CUSTOM_SPOT_DISTANCE_COMMENT"; defaultValue = """0.9"""; typeName = "NUMBER"; };
             class customSkillSpotTime : Edit { property = "ALiVE_sys_aiskill_customSkillSpotTime"; displayName = "$STR_ALIVE_AISKILL_CUSTOM_SPOT_TIME"; tooltip = "$STR_ALIVE_AISKILL_CUSTOM_SPOT_TIME_COMMENT"; defaultValue = """0.5"""; typeName = "NUMBER"; };
 
-            class HDR_CUSTOM_OTHER : ALiVE_ModuleSubTitle { property = "ALiVE_sys_aiskill_HDR_CUSTOM_OTHER"; displayName = "CUSTOM MORALE AND COMMAND"; ALiVE_showWhen[] = {{"skillTierFactions", "filled"}}; };
+            class HDR_CUSTOM_OTHER : ALiVE_ModuleSubTitle { property = "ALiVE_sys_aiskill_HDR_CUSTOM_OTHER"; displayName = "$STR_ALIVE_HDR_CUSTOM_MORALE_AND_COMMAND"; ALiVE_showWhen[] = {{"skillTierFactions", "filled"}}; };
             class customSkillCourage : Edit { property = "ALiVE_sys_aiskill_customSkillCourage"; displayName = "$STR_ALIVE_AISKILL_CUSTOM_COURAGE"; tooltip = "$STR_ALIVE_AISKILL_CUSTOM_COURAGE_COMMENT"; defaultValue = """0.7"""; typeName = "NUMBER"; };
             class customSkillFleeing : Edit { property = "ALiVE_sys_aiskill_customSkillFleeing"; displayName = "$STR_ALIVE_AISKILL_CUSTOM_FLEEING"; tooltip = "$STR_ALIVE_AISKILL_CUSTOM_FLEEING_COMMENT"; defaultValue = """0.3"""; typeName = "NUMBER"; };
             class customSkillReload : Edit { property = "ALiVE_sys_aiskill_customSkillReload"; displayName = "$STR_ALIVE_AISKILL_CUSTOM_RELOAD"; tooltip = "$STR_ALIVE_AISKILL_CUSTOM_RELOAD_COMMENT"; defaultValue = """0.3"""; typeName = "NUMBER"; };
@@ -94,7 +94,7 @@ class CfgVehicles {
             class customSkillGeneral : Edit { property = "ALiVE_sys_aiskill_customSkillGeneral"; displayName = "$STR_ALIVE_AISKILL_CUSTOM_GENERAL"; tooltip = "$STR_ALIVE_AISKILL_CUSTOM_GENERAL_COMMENT"; defaultValue = """0.5"""; typeName = "NUMBER"; };
             // Hidden: Arma 3 ignores the endurance sub-skill. Kept, not removed, so a mission's saved value still loads
             class customSkillEndurance { property = "ALiVE_sys_aiskill_customSkillEndurance"; control = "ALiVE_HiddenAttribute"; defaultValue = """0.3"""; expression = "_this setVariable ['customSkillEndurance', _value, true];"; typeName = "NUMBER"; displayName = ""; };
-            class HDR_BEHAVIOUR : ALiVE_ModuleSubTitle { property = "ALiVE_sys_aiskill_HDR_BEHAVIOUR"; displayName = "SOLDIER BEHAVIOUR"; };
+            class HDR_BEHAVIOUR : ALiVE_ModuleSubTitle { property = "ALiVE_sys_aiskill_HDR_BEHAVIOUR"; displayName = "$STR_ALIVE_HDR_SOLDIER_BEHAVIOUR"; };
             // Soldiers of spawned ALiVE groups react to fire on their own; off by default. Set public: the
             // machine that owns a group (server or headless client) reads them from this module.
             class behaviourEnabled : Combo
@@ -107,8 +107,8 @@ class CfgVehicles {
                     expression = "_this setVariable ['behaviourEnabled', _value, true];";
                     class Values
                     {
-                        class No { name = "No"; value = "false"; default = 1; };
-                        class Yes { name = "Yes"; value = "true"; };
+                        class No { name = "$STR_ALIVE_OPT_NO"; value = "false"; default = 1; };
+                        class Yes { name = "$STR_ALIVE_OPT_YES"; value = "true"; };
                     };
             };
             class behaviourMaxUnits : Combo
@@ -139,10 +139,10 @@ class CfgVehicles {
                     ALiVE_showWhen[] = {{"behaviourEnabled", "is", "true"}};
                     class Values
                     {
-                        class S60 { name = "1 minute"; value = "60"; };
-                        class S120 { name = "2 minutes"; value = "120"; };
-                        class S180 { name = "3 minutes"; value = "180"; default = 1; };
-                        class S300 { name = "5 minutes"; value = "300"; };
+                        class S60 { name = "$STR_ALIVE_OPT_1_MINUTE"; value = "60"; };
+                        class S120 { name = "$STR_ALIVE_OPT_2_MINUTES"; value = "120"; };
+                        class S180 { name = "$STR_ALIVE_OPT_3_MINUTES"; value = "180"; default = 1; };
+                        class S300 { name = "$STR_ALIVE_OPT_5_MINUTES"; value = "300"; };
                     };
             };
             class behaviourShareRange : Combo
@@ -156,7 +156,7 @@ class CfgVehicles {
                     ALiVE_showWhen[] = {{"behaviourEnabled", "is", "true"}};
                     class Values
                     {
-                        class R0 { name = "Off"; value = "0"; };
+                        class R0 { name = "$STR_ALIVE_OPT_OFF"; value = "0"; };
                         class R150 { name = "150 m"; value = "150"; };
                         class R300 { name = "300 m"; value = "300"; default = 1; };
                         class R500 { name = "500 m"; value = "500"; };

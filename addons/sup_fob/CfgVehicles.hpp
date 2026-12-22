@@ -24,7 +24,7 @@ class CfgVehicles {
                 picture = "x\alive\addons\sup_fob\icon_sup_fob.paa";
                 class Attributes : AttributesBase
                 {
-                        class HDR_GENERAL : ALiVE_ModuleSubTitle { property = "ALiVE_sup_fob_HDR_GENERAL"; displayName = "GENERAL"; };
+                        class HDR_GENERAL : ALiVE_ModuleSubTitle { property = "ALiVE_sup_fob_HDR_GENERAL"; displayName = "$STR_ALIVE_HDR_GENERAL"; };
                         class fob_debug : Combo
                         {
                                 property = "ALiVE_sup_fob_fob_debug";
@@ -95,15 +95,15 @@ class CfgVehicles {
                                 {
                                     class WEST { name = "BLUFOR"; value = "WEST"; default = 1; };
                                     class EAST { name = "OPFOR"; value = "EAST"; };
-                                    class GUER { name = "Independent"; value = "GUER"; };
+                                    class GUER { name = "$STR_ALIVE_OPT_INDEPENDENT"; value = "GUER"; };
                                 };
                         };
 
-                        class HDR_MANAGE : ALiVE_ModuleSubTitle { property = "ALiVE_sup_fob_HDR_MANAGE"; displayName = "WHO CAN DISMANTLE"; };
+                        class HDR_MANAGE : ALiVE_ModuleSubTitle { property = "ALiVE_sup_fob_HDR_MANAGE"; displayName = "$STR_ALIVE_HDR_WHO_CAN_DISMANTLE"; };
                         class fob_manage_who { property = "ALiVE_sup_fob_fob_manage_who"; displayName = "$STR_ALIVE_FOB_MANAGE_WHO"; tooltip = "$STR_ALIVE_FOB_MANAGE_WHO_COMMENT"; control = "ALiVE_FOBManageChoice"; typeName = "STRING"; expression = "_this setVariable ['fob_manage_who', _value, true];"; defaultValue = """SIDE"""; };
                         class fob_manage_list : Edit { property = "ALiVE_sup_fob_fob_manage_list"; displayName = "$STR_ALIVE_FOB_MANAGE_LIST_EDIT"; tooltip = "$STR_ALIVE_FOB_MANAGE_LIST_EDIT_COMMENT"; typeName = "STRING"; defaultValue = """"""; };
 
-                        class HDR_CAP : ALiVE_ModuleSubTitle { property = "ALiVE_sup_fob_HDR_CAP"; displayName = "HOW MANY FOBS"; };
+                        class HDR_CAP : ALiVE_ModuleSubTitle { property = "ALiVE_sup_fob_HDR_CAP"; displayName = "$STR_ALIVE_HDR_HOW_MANY_FOBS"; };
                         class fob_cap_type : Combo
                         {
                                 property = "ALiVE_sup_fob_fob_cap_type";
@@ -121,7 +121,7 @@ class CfgVehicles {
                         class fob_cap_per : Edit { property = "ALiVE_sup_fob_fob_cap_per"; displayName = "$STR_ALIVE_FOB_CAP_PER"; tooltip = "$STR_ALIVE_FOB_CAP_PER_COMMENT"; typeName = "STRING"; defaultValue = """3"""; ALiVE_showWhenAny[] = {{"fob_cap_type", "not", "FIXED"}, {"fob_cap", "<", 1}}; };
                         class fob_cap_max : Edit { property = "ALiVE_sup_fob_fob_cap_max"; displayName = "$STR_ALIVE_FOB_CAP_MAX"; tooltip = "$STR_ALIVE_FOB_CAP_MAX_COMMENT"; typeName = "STRING"; defaultValue = """6"""; ALiVE_showWhenAny[] = {{"fob_cap_type", "not", "FIXED"}, {"fob_cap", "<", 1}}; };
 
-                        class HDR_SUPPLY : ALiVE_ModuleSubTitle { property = "ALiVE_sup_fob_HDR_SUPPLY"; displayName = "SUPPLY"; };
+                        class HDR_SUPPLY : ALiVE_ModuleSubTitle { property = "ALiVE_sup_fob_HDR_SUPPLY"; displayName = "$STR_ALIVE_HDR_SUPPLY"; };
                         class fob_supply_source : Combo
                         {
                                 property = "ALiVE_sup_fob_fob_supply_source";
@@ -144,7 +144,7 @@ class CfgVehicles {
 
                         class fob_resupply_threshold : Edit { property = "ALiVE_sup_fob_fob_resupply_threshold"; displayName = "$STR_ALIVE_FOB_RESUPPLY_THRESHOLD"; tooltip = "$STR_ALIVE_FOB_RESUPPLY_THRESHOLD_COMMENT"; typeName = "STRING"; defaultValue = """25"""; ALiVE_showWhen[] = {{"fob_supply_source", "is", "FOBPOOL"}}; };
 
-                        class HDR_BUILD : ALiVE_ModuleSubTitle { property = "ALiVE_sup_fob_HDR_BUILD"; displayName = "BUILD MENU"; };
+                        class HDR_BUILD : ALiVE_ModuleSubTitle { property = "ALiVE_sup_fob_HDR_BUILD"; displayName = "$STR_ALIVE_HDR_BUILD_MENU"; };
                         class fob_cost_scale : Edit { property = "ALiVE_sup_fob_fob_cost_scale"; displayName = "$STR_ALIVE_FOB_COST_SCALE"; tooltip = "$STR_ALIVE_FOB_COST_SCALE_COMMENT"; typeName = "STRING"; defaultValue = """1"""; };
                         class fob_buildlist : Default { property = "ALiVE_sup_fob_fob_buildlist"; displayName = "$STR_ALIVE_FOB_BUILDLIST"; tooltip = "$STR_ALIVE_FOB_BUILDLIST_COMMENT"; control = "ALiVE_FOBBuildListLink"; typeName = "STRING"; defaultValue = "''"; };
                         class fob_buildpreset : Combo
@@ -185,12 +185,12 @@ class CfgVehicles {
                         class fob_whitelist : Edit { property = "ALiVE_sup_fob_fob_whitelist"; displayName = "$STR_ALIVE_FOB_WHITELIST"; tooltip = "$STR_ALIVE_FOB_WHITELIST_COMMENT"; typeName = "STRING"; defaultValue = """"""; };
                         class fob_listcheck : Default { property = "ALiVE_sup_fob_fob_listcheck"; displayName = "$STR_ALIVE_LISTS_CHECK"; tooltip = "$STR_ALIVE_LISTS_CHECK_COMMENT"; control = "ALiVE_ListsCheck"; typeName = "STRING"; defaultValue = "''"; };
 
-                        class HDR_KITS : ALiVE_ModuleSubTitle { property = "ALiVE_sup_fob_HDR_KITS"; displayName = "KITS AND CRATES"; };
+                        class HDR_KITS : ALiVE_ModuleSubTitle { property = "ALiVE_sup_fob_HDR_KITS"; displayName = "$STR_ALIVE_HDR_KITS_AND_CRATES"; };
                         class fob_kit_class : Edit { property = "ALiVE_sup_fob_fob_kit_class"; displayName = "$STR_ALIVE_FOB_KIT_CLASS"; tooltip = "$STR_ALIVE_FOB_KIT_CLASS_COMMENT"; typeName = "STRING"; defaultValue = """"""; };
                         class fob_crate_class : Edit { property = "ALiVE_sup_fob_fob_crate_class"; displayName = "$STR_ALIVE_FOB_CRATE_CLASS"; tooltip = "$STR_ALIVE_FOB_CRATE_CLASS_COMMENT"; typeName = "STRING"; defaultValue = """"""; };
                         class fob_crate_amount : Edit { property = "ALiVE_sup_fob_fob_crate_amount"; displayName = "$STR_ALIVE_FOB_CRATE_AMOUNT"; tooltip = "$STR_ALIVE_FOB_CRATE_AMOUNT_COMMENT"; typeName = "STRING"; defaultValue = """1000"""; };
 
-                        class HDR_TIERS : ALiVE_ModuleSubTitle { property = "ALiVE_sup_fob_HDR_TIERS"; displayName = "TIERS AND GARRISON"; };
+                        class HDR_TIERS : ALiVE_ModuleSubTitle { property = "ALiVE_sup_fob_HDR_TIERS"; displayName = "$STR_ALIVE_HDR_TIERS_AND_GARRISON"; };
                         class fob_tier2_cost : Edit { property = "ALiVE_sup_fob_fob_tier2_cost"; displayName = "$STR_ALIVE_FOB_TIER2_COST"; tooltip = "$STR_ALIVE_FOB_TIER_COST_COMMENT"; typeName = "STRING"; defaultValue = """1500"""; };
                         class fob_tier3_cost : Edit { property = "ALiVE_sup_fob_fob_tier3_cost"; displayName = "$STR_ALIVE_FOB_TIER3_COST"; tooltip = "$STR_ALIVE_FOB_TIER_COST_COMMENT"; typeName = "STRING"; defaultValue = """3000"""; };
                         class fob_garrison_cost : Edit { property = "ALiVE_sup_fob_fob_garrison_cost"; displayName = "$STR_ALIVE_FOB_GARRISON_COST"; tooltip = "$STR_ALIVE_FOB_GARRISON_COST_COMMENT"; typeName = "STRING"; defaultValue = """500"""; };
@@ -212,7 +212,7 @@ class CfgVehicles {
                                 };
                         };
 
-                        class HDR_ARSENAL : ALiVE_ModuleSubTitle { property = "ALiVE_sup_fob_HDR_ARSENAL"; displayName = "ARSENAL"; };
+                        class HDR_ARSENAL : ALiVE_ModuleSubTitle { property = "ALiVE_sup_fob_HDR_ARSENAL"; displayName = "$STR_ALIVE_HDR_ARSENAL"; };
                         class fob_arsenal : Combo
                         {
                                 property = "ALiVE_sup_fob_fob_arsenal";
@@ -239,7 +239,7 @@ class CfgVehicles {
                                 ALiVE_showWhen[] = {{"fob_arsenal", "is", "true"}};
                         };
 
-                        class HDR_MCS : ALiVE_ModuleSubTitle { property = "ALiVE_sup_fob_HDR_MCS"; displayName = "MCS CONTAINERS"; };
+                        class HDR_MCS : ALiVE_ModuleSubTitle { property = "ALiVE_sup_fob_HDR_MCS"; displayName = "$STR_ALIVE_HDR_MCS_CONTAINERS"; };
                         class fob_mcs_build : Combo
                         {
                                 property = "ALiVE_sup_fob_fob_mcs_build";
@@ -267,7 +267,7 @@ class CfgVehicles {
                                 ALiVE_showWhen[] = {{"fob_mcs_build", "is", "true"}};
                         };
 
-                        class HDR_DEFENCE : ALiVE_ModuleSubTitle { property = "ALiVE_sup_fob_HDR_DEFENCE"; displayName = "ATTACK AND CAPTURE"; };
+                        class HDR_DEFENCE : ALiVE_ModuleSubTitle { property = "ALiVE_sup_fob_HDR_DEFENCE"; displayName = "$STR_ALIVE_HDR_ATTACK_AND_CAPTURE"; };
                         class fob_enemy_targeting : Combo
                         {
                                 property = "ALiVE_sup_fob_fob_enemy_targeting";
@@ -312,7 +312,7 @@ class CfgVehicles {
                         };
                         class fob_repair_cost : Edit { property = "ALiVE_sup_fob_fob_repair_cost"; displayName = "$STR_ALIVE_FOB_REPAIR_COST"; tooltip = "$STR_ALIVE_FOB_REPAIR_COST_COMMENT"; typeName = "STRING"; defaultValue = """1000"""; };
 
-                        class HDR_PERSIST : ALiVE_ModuleSubTitle { property = "ALiVE_sup_fob_HDR_PERSIST"; displayName = "SAVING"; };
+                        class HDR_PERSIST : ALiVE_ModuleSubTitle { property = "ALiVE_sup_fob_HDR_PERSIST"; displayName = "$STR_ALIVE_HDR_SAVING"; };
                         class fob_persistent : Combo
                         {
                                 property = "ALiVE_sup_fob_fob_persistent";
@@ -349,7 +349,7 @@ class CfgVehicles {
                 picture = "x\alive\addons\sup_fob\icon_sup_fob_types.paa";
                 class Attributes : AttributesBase
                 {
-                        class HDR_TYPES : ALiVE_ModuleSubTitle { property = "ALiVE_sup_fob_types_HDR_TYPES"; displayName = "FOB TYPES"; };
+                        class HDR_TYPES : ALiVE_ModuleSubTitle { property = "ALiVE_sup_fob_types_HDR_TYPES"; displayName = "$STR_ALIVE_HDR_FOB_TYPES"; };
                         class fob_types_link : Default { property = "ALiVE_sup_fob_types_fob_types_link"; displayName = "$STR_ALIVE_FOB_TYPES"; tooltip = "$STR_ALIVE_FOB_TYPES_OPEN_COMMENT"; control = "ALiVE_FOBTypesLink"; typeName = "STRING"; defaultValue = "''"; };
                         class fob_types : ALiVE_EditMultilineSQF
                         {

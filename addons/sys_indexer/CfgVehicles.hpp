@@ -21,7 +21,7 @@ class CfgVehicles {
                 picture = "x\alive\addons\sys_indexer\icon_sys_indexer.paa";
                 class Attributes : AttributesBase
                 {
-                        class HDR_GENERAL : ALiVE_ModuleSubTitle { property = "ALiVE_sys_indexer_HDR_GENERAL"; displayName = "GENERAL"; };
+                        class HDR_GENERAL : ALiVE_ModuleSubTitle { property = "ALiVE_sys_indexer_HDR_GENERAL"; displayName = "$STR_ALIVE_HDR_GENERAL"; };
                         class customStatic : Combo
                         {
                                 property = "ALiVE_sys_indexer_customStatic";
@@ -34,8 +34,8 @@ class CfgVehicles {
                                 defaultValue = "true";
                                 class Values
                                 {
-                                    class Yes { name = "Yes"; value = 1; };
-                                    class No { name = "No"; value = 0; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = 1; };
+                                    class No { name = "$STR_ALIVE_OPT_NO"; value = 0; };
                                 };
                         };
                         class knownCategories : Combo
@@ -48,8 +48,8 @@ class CfgVehicles {
                                 defaultValue = "true";
                                 class Values
                                 {
-                                    class Yes { name = "Yes"; value = 1; };
-                                    class No { name = "No"; value = 0; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = 1; };
+                                    class No { name = "$STR_ALIVE_OPT_NO"; value = 0; };
                                 };
                                 ALiVE_showWhen[] = {{"customStatic", "not", {"false", "0"}}};
                         };
@@ -84,12 +84,12 @@ class CfgVehicles {
                                 defaultValue = """Urban""";
                                 class Values
                                 {
-                                    class Urban { name = "Urban"; value = "Urban"; };
-                                    class Woodland { name = "Woodland"; value = "Woodland"; };
-                                    class Desert { name = "Desert"; value = "Desert"; };
-                                    class Jungle { name = "Jungle"; value = "Jungle"; };
-                                    class Pacific { name = "Pacific"; value = "Pacific"; };
-                                    class Bocage { name = "Bocage"; value = "Bocage"; };
+                                    class Urban { name = "$STR_ALIVE_OPT_URBAN"; value = "Urban"; };
+                                    class Woodland { name = "$STR_ALIVE_OPT_WOODLAND"; value = "Woodland"; };
+                                    class Desert { name = "$STR_ALIVE_OPT_DESERT"; value = "Desert"; };
+                                    class Jungle { name = "$STR_ALIVE_OPT_JUNGLE"; value = "Jungle"; };
+                                    class Pacific { name = "$STR_ALIVE_OPT_PACIFIC"; value = "Pacific"; };
+                                    class Bocage { name = "$STR_ALIVE_OPT_BOCAGE"; value = "Bocage"; };
                                 };
                         };
                         class ModuleDescription : ModuleDescription {};

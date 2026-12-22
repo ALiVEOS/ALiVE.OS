@@ -23,7 +23,7 @@ class ALIVE_ui_sys_player_setautoSaveTime {
             w = 0.118631 * safezoneW;
             h = 0.0329974 * safezoneH;
             colorBackground[] = {0,0,0,0.5};
-            tooltip = "Enter a number in seconds. Enter 0 to only save on mission end. Ensure you enter a valid number!"; //--- ToDo: Localize;
+            tooltip = "$STR_ALIVE_TIP_ENTER_A_NUMBER_IN_SECONDS_ENTER_0_TO_ONLY_SA"; //--- ToDo: Localize;
         };
 
         class autoSaveTime_Frame: RscFrame
@@ -57,7 +57,7 @@ class ALIVE_ui_sys_player_setautoSaveTime {
         class autoSaveTime_Header: RscText
         {
             idc = 1000;
-            text = "Set Auto Save Interval (DB)"; //--- ToDo: Localize;
+            text = "$STR_ALIVE_WIN_SET_AUTO_SAVE_INTERVAL_DB"; //--- ToDo: Localize;
             x = 0.457159 * safezoneW + safezoneX;
             y = 0.431126 * safezoneH + safezoneY;
             w = 0.0979999 * safezoneW;

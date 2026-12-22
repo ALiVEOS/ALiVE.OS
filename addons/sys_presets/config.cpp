@@ -195,11 +195,11 @@ class display3DEN {
                     opensNewWindow = 1;
                 };
                 class ALIVE_StripApplyGarrisonList {
-                    text = "Apply Picked Garrison List";
+                    text = "$STR_ALIVE_WIN_APPLY_PICKED_GARRISON_LIST";
                     action = "[get3DENSelected 'logic'] call ALIVE_fnc_edenApplyGarrisonList;";
                 };
                 class ALIVE_StripApplyBlacklist {
-                    text = "Apply Picked Blacklist";
+                    text = "$STR_ALIVE_WIN_APPLY_PICKED_BLACKLIST";
                     action = "[get3DENSelected 'logic', false, 'blacklist'] call ALIVE_fnc_edenApplyGarrisonList;";
                 };
             };

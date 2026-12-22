@@ -8,19 +8,19 @@ class CfgMarkerClasses
 {
     class ALiVE_TaskPins_W
     {
-        displayName = "ALiVE Task Pins: BLUFOR";
+        displayName = "$STR_ALIVE_NAME_ALIVE_TASK_PINS_BLUFOR";
     };
     class ALiVE_TaskPins_E
     {
-        displayName = "ALiVE Task Pins: OPFOR";
+        displayName = "$STR_ALIVE_NAME_ALIVE_TASK_PINS_OPFOR";
     };
     class ALiVE_TaskPins_I
     {
-        displayName = "ALiVE Task Pins: Independent";
+        displayName = "$STR_ALIVE_NAME_ALIVE_TASK_PINS_INDEPENDENT";
     };
     class ALiVE_TaskPins_C
     {
-        displayName = "ALiVE Task Pins: Civilian";
+        displayName = "$STR_ALIVE_NAME_ALIVE_TASK_PINS_CIVILIAN";
     };
 };
 class CfgMarkers

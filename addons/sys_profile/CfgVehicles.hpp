@@ -28,10 +28,10 @@ class CfgVehicles {
                 class Attributes : AttributesBase
                 {
                     // ---- General -----------------------------------------------------
-                    class HDR_GENERAL : ALiVE_ModuleSubTitle { property = "ALiVE_sys_profile_HDR_GENERAL"; displayName = "GENERAL"; };
-                    class debug : Combo { property = "ALiVE_sys_profile_debug"; displayName = "$STR_ALIVE_PROFILE_SYSTEM_DEBUG"; tooltip = "$STR_ALIVE_PROFILE_SYSTEM_DEBUG_COMMENT"; defaultValue = """false"""; class Values { class Yes{name="Yes";value=true;}; class No{name="No";value=false;default=1;}; }; };
-                    class debugVirtualisedProfiles : Combo { property = "ALiVE_sys_profile_debugVirtualisedProfiles"; displayName = "$STR_ALIVE_PROFILE_SYSTEM_DEBUG_VIRT"; tooltip = "$STR_ALIVE_PROFILE_SYSTEM_DEBUG_VIRT_COMMENT"; defaultValue = """false"""; class Values { class Yes{name="Yes";value=true;}; class No{name="No";value=false;default=1;}; }; };
-                    class persistent : Combo { property = "ALiVE_sys_profile_persistent"; displayName = "$STR_ALIVE_PROFILE_SYSTEM_PERSISTENT"; tooltip = "$STR_ALIVE_PROFILE_SYSTEM_PERSISTENT_COMMENT"; defaultValue = """false"""; class Values { class No{name="No";value=false;default=1;}; class Yes{name="Yes";value=true;}; }; };
+                    class HDR_GENERAL : ALiVE_ModuleSubTitle { property = "ALiVE_sys_profile_HDR_GENERAL"; displayName = "$STR_ALIVE_HDR_GENERAL"; };
+                    class debug : Combo { property = "ALiVE_sys_profile_debug"; displayName = "$STR_ALIVE_PROFILE_SYSTEM_DEBUG"; tooltip = "$STR_ALIVE_PROFILE_SYSTEM_DEBUG_COMMENT"; defaultValue = """false"""; class Values { class Yes{name="$STR_ALIVE_OPT_YES";value=true;}; class No{name="$STR_ALIVE_OPT_NO";value=false;default=1;}; }; };
+                    class debugVirtualisedProfiles : Combo { property = "ALiVE_sys_profile_debugVirtualisedProfiles"; displayName = "$STR_ALIVE_PROFILE_SYSTEM_DEBUG_VIRT"; tooltip = "$STR_ALIVE_PROFILE_SYSTEM_DEBUG_VIRT_COMMENT"; defaultValue = """false"""; class Values { class Yes{name="$STR_ALIVE_OPT_YES";value=true;}; class No{name="$STR_ALIVE_OPT_NO";value=false;default=1;}; }; };
+                    class persistent : Combo { property = "ALiVE_sys_profile_persistent"; displayName = "$STR_ALIVE_PROFILE_SYSTEM_PERSISTENT"; tooltip = "$STR_ALIVE_PROFILE_SYSTEM_PERSISTENT_COMMENT"; defaultValue = """false"""; class Values { class No{name="$STR_ALIVE_OPT_NO";value=false;default=1;}; class Yes{name="$STR_ALIVE_OPT_YES";value=true;}; }; };
                     class syncronised : Combo
                     {
                             property = "ALiVE_sys_profile_syncronised";
@@ -45,8 +45,8 @@ class CfgVehicles {
                             };
                     };
                     class activeLimiter : Edit { property = "ALiVE_sys_profile_activeLimiter"; displayName = "$STR_ALIVE_PROFILE_SYSTEM_ACTIVE_LIMITER"; tooltip = "$STR_ALIVE_PROFILE_SYSTEM_ACTIVE_LIMITER_COMMENT"; defaultValue = """50"""; };
-                    class fairShare : Combo { property = "ALiVE_sys_profile_fairShare"; displayName = "$STR_ALIVE_PROFILE_SYSTEM_FAIR_SHARE"; tooltip = "$STR_ALIVE_PROFILE_SYSTEM_FAIR_SHARE_COMMENT"; expression = "_this setVariable ['fairShare', _value, true];"; defaultValue = """false"""; class Values { class Yes{name="Yes";value=true;}; class No{name="No";value=false;default=1;}; }; };
-                    class zeusSpawn : Combo { property = "ALiVE_sys_profile_zeusSpawn"; displayName = "$STR_ALIVE_PROFILE_SYSTEM_ZEUSSPAWN"; tooltip = "$STR_ALIVE_PROFILE_SYSTEM_ZEUSSPAWN_COMMENT"; defaultValue = """true"""; class Values { class Yes{name="Yes";value=true;default=1;}; class No{name="No";value=false;}; }; };
+                    class fairShare : Combo { property = "ALiVE_sys_profile_fairShare"; displayName = "$STR_ALIVE_PROFILE_SYSTEM_FAIR_SHARE"; tooltip = "$STR_ALIVE_PROFILE_SYSTEM_FAIR_SHARE_COMMENT"; expression = "_this setVariable ['fairShare', _value, true];"; defaultValue = """false"""; class Values { class Yes{name="$STR_ALIVE_OPT_YES";value=true;}; class No{name="$STR_ALIVE_OPT_NO";value=false;default=1;}; }; };
+                    class zeusSpawn : Combo { property = "ALiVE_sys_profile_zeusSpawn"; displayName = "$STR_ALIVE_PROFILE_SYSTEM_ZEUSSPAWN"; tooltip = "$STR_ALIVE_PROFILE_SYSTEM_ZEUSSPAWN_COMMENT"; defaultValue = """true"""; class Values { class Yes{name="$STR_ALIVE_OPT_YES";value=true;default=1;}; class No{name="$STR_ALIVE_OPT_NO";value=false;}; }; };
                     // crews stand an overturned vehicle up again (profileVehicle "checkOverturned", #1287)
                     class rightOverturned : Combo
                     {
@@ -64,7 +64,7 @@ class CfgVehicles {
                     };
 
                     // ---- Profile Spawn Modes -----------------------------------------
-                    class HDR_SPAWN : ALiVE_ModuleSubTitle { property = "ALiVE_sys_profile_HDR_SPAWN"; displayName = "PROFILE SPAWN MODES"; };
+                    class HDR_SPAWN : ALiVE_ModuleSubTitle { property = "ALiVE_sys_profile_HDR_SPAWN"; displayName = "$STR_ALIVE_HDR_PROFILE_SPAWN_MODES"; };
                     class proximitySpawning
                     {
                             property = "ALiVE_sys_profile_proximitySpawning";
@@ -121,14 +121,14 @@ class CfgVehicles {
                     class SPACER_POST_AIR_COMBAT : ALiVE_ModuleSubTitle { property = "ALiVE_sys_profile_SPACER_POST_AIR_COMBAT"; displayName = " "; };
 
                     // ---- Despawn Linger ----------------------------------------------
-                    class HDR_LINGER : ALiVE_ModuleSubTitle { property = "ALiVE_sys_profile_HDR_LINGER"; displayName = "DESPAWN LINGER"; };
+                    class HDR_LINGER : ALiVE_ModuleSubTitle { property = "ALiVE_sys_profile_HDR_LINGER"; displayName = "$STR_ALIVE_HDR_DESPAWN_LINGER"; };
                     class playerOccupantGrace : Edit { property = "ALiVE_sys_profile_playerOccupantGrace"; displayName = "$STR_ALIVE_PROFILE_SYSTEM_PLAYER_OCCUPANT_GRACE"; tooltip = "$STR_ALIVE_PROFILE_SYSTEM_PLAYER_OCCUPANT_GRACE_COMMENT"; defaultValue = """300"""; };
                     class postDeathGrace : Edit { property = "ALiVE_sys_profile_postDeathGrace"; displayName = "$STR_ALIVE_PROFILE_SYSTEM_POST_DEATH_GRACE"; tooltip = "$STR_ALIVE_PROFILE_SYSTEM_POST_DEATH_GRACE_COMMENT"; defaultValue = """120"""; };
                     class postDeathRadius : Edit { property = "ALiVE_sys_profile_postDeathRadius"; displayName = "$STR_ALIVE_PROFILE_SYSTEM_POST_DEATH_RADIUS"; tooltip = "$STR_ALIVE_PROFILE_SYSTEM_POST_DEATH_RADIUS_COMMENT"; defaultValue = """500"""; };
                     class midCombatExtension : Edit { property = "ALiVE_sys_profile_midCombatExtension"; displayName = "$STR_ALIVE_PROFILE_SYSTEM_MID_COMBAT_EXTENSION"; tooltip = "$STR_ALIVE_PROFILE_SYSTEM_MID_COMBAT_EXTENSION_COMMENT"; defaultValue = """60"""; };
 
                     // ---- Virtual Combat ----------------------------------------------
-                    class HDR_VCOMBAT : ALiVE_ModuleSubTitle { property = "ALiVE_sys_profile_HDR_VCOMBAT"; displayName = "VIRTUAL COMBAT"; };
+                    class HDR_VCOMBAT : ALiVE_ModuleSubTitle { property = "ALiVE_sys_profile_HDR_VCOMBAT"; displayName = "$STR_ALIVE_HDR_VIRTUAL_COMBAT"; };
                     class speedModifier : Combo
                     {
                             property = "ALiVE_sys_profile_speedModifier";
@@ -137,14 +137,14 @@ class CfgVehicles {
                             defaultValue = """1.00""";
                             class Values
                             {
-                                class Insane { name = "Fastest (2.00)"; value = "2.00"; };
-                                class Crazy { name = "Faster (1.75)"; value = "1.75"; };
-                                class Extremer { name = "Fast (1.50)"; value = "1.50"; };
-                                class Extreme { name = "Quick (1.25)"; value = "1.25"; };
-                                class None { name = "Regular (1.00)"; value = "1.00"; default = 1; };
-                                class High { name = "Slow (0.75)"; value = "0.75"; };
-                                class Medium { name = "Slower (0.50)"; value = "0.50"; };
-                                class Low { name = "Slowest (0.25)"; value = "0.25"; };
+                                class Insane { name = "$STR_ALIVE_OPT_FASTEST_2_00"; value = "2.00"; };
+                                class Crazy { name = "$STR_ALIVE_OPT_FASTER_1_75"; value = "1.75"; };
+                                class Extremer { name = "$STR_ALIVE_OPT_FAST_1_50"; value = "1.50"; };
+                                class Extreme { name = "$STR_ALIVE_OPT_QUICK_1_25"; value = "1.25"; };
+                                class None { name = "$STR_ALIVE_OPT_REGULAR_1_00"; value = "1.00"; default = 1; };
+                                class High { name = "$STR_ALIVE_OPT_SLOW_0_75"; value = "0.75"; };
+                                class Medium { name = "$STR_ALIVE_OPT_SLOWER_0_50"; value = "0.50"; };
+                                class Low { name = "$STR_ALIVE_OPT_SLOWEST_0_25"; value = "0.25"; };
                             };
                     };
                     class virtualcombat_speedmodifier : Combo
@@ -168,8 +168,8 @@ class CfgVehicles {
                     class virtualcombat_rangemodifier : Edit { property = "ALiVE_sys_profile_virtualcombat_rangemodifier"; displayName = "$STR_ALIVE_PROFILE_SYSTEM_VIRTUAL_COMBAT_RANGE_MODIFIER"; tooltip = "$STR_ALIVE_PROFILE_SYSTEM_VIRTUAL_COMBAT_RANGE_MODIFIER_COMMENT"; defaultValue = """255"""; };
 
                     // ---- Pathfinding -------------------------------------------------
-                    class HDR_PATH : ALiVE_ModuleSubTitle { property = "ALiVE_sys_profile_HDR_PATH"; displayName = "PATHFINDING"; };
-                    class pathfinding : Combo { property = "ALiVE_sys_profile_pathfinding"; displayName = "$STR_ALIVE_PROFILE_SYSTEM_PATHFINDING"; tooltip = "$STR_ALIVE_PROFILE_SYSTEM_PATHFINDING_COMMENT"; defaultValue = """true"""; class Values { class No{name="No";value=false;}; class Yes{name="Yes";value=true;default=1;}; }; };
+                    class HDR_PATH : ALiVE_ModuleSubTitle { property = "ALiVE_sys_profile_HDR_PATH"; displayName = "$STR_ALIVE_HDR_PATHFINDING"; };
+                    class pathfinding : Combo { property = "ALiVE_sys_profile_pathfinding"; displayName = "$STR_ALIVE_PROFILE_SYSTEM_PATHFINDING"; tooltip = "$STR_ALIVE_PROFILE_SYSTEM_PATHFINDING_COMMENT"; defaultValue = """true"""; class Values { class No{name="$STR_ALIVE_OPT_NO";value=false;}; class Yes{name="$STR_ALIVE_OPT_YES";value=true;default=1;}; }; };
                     class pathfindingSize : Combo
                     {
                             property = "ALiVE_sys_profile_pathfindingSize";
@@ -189,10 +189,10 @@ class CfgVehicles {
                             defaultValue = """auto""";
                             class Values
                             {
-                                class Auto { name = "Auto (size to map - recommended)"; value = "auto"; default = 1; };
-                                class AutoHigh { name = "Auto - High detail"; value = "high"; };
-                                class AutoMed { name = "Auto - Balanced"; value = "med"; };
-                                class AutoLow { name = "Auto - Performance"; value = "low"; };
+                                class Auto { name = "$STR_ALIVE_OPT_AUTO_SIZE_TO_MAP_RECOMMENDED"; value = "auto"; default = 1; };
+                                class AutoHigh { name = "$STR_ALIVE_OPT_AUTO_HIGH_DETAIL"; value = "high"; };
+                                class AutoMed { name = "$STR_ALIVE_OPT_AUTO_BALANCED"; value = "med"; };
+                                class AutoLow { name = "$STR_ALIVE_OPT_AUTO_PERFORMANCE"; value = "low"; };
                             };
                             ALiVE_showWhen[] = {{"pathfinding", "is", "true"}};
                     };
@@ -207,9 +207,9 @@ class CfgVehicles {
                             defaultValue = """off""";
                             class Values
                             {
-                                class Off  { name = "Off"; value = "off"; default = 1; };
-                                class Low  { name = "Low"; value = "low"; };
-                                class High { name = "High"; value = "high"; };
+                                class Off  { name = "$STR_ALIVE_OPT_OFF"; value = "off"; default = 1; };
+                                class Low  { name = "$STR_ALIVE_OPT_LOW"; value = "low"; };
+                                class High { name = "$STR_ALIVE_OPT_HIGH"; value = "high"; };
                             };
                             ALiVE_showWhen[] = {{"pathfinding", "is", "true"}};
                     };
@@ -222,7 +222,7 @@ class CfgVehicles {
                             displayName = "$STR_ALIVE_PROFILE_SYSTEM_PATHFINDING_DRAWGRID";
                             tooltip = "$STR_ALIVE_PROFILE_SYSTEM_PATHFINDING_DRAWGRID_COMMENT";
                             defaultValue = """false""";
-                            class Values { class No{name="No";value=false;default=1;}; class Yes{name="Yes";value=true;}; };
+                            class Values { class No{name="$STR_ALIVE_OPT_NO";value=false;default=1;}; class Yes{name="$STR_ALIVE_OPT_YES";value=true;}; };
                             ALiVE_showWhen[] = {{"pathfinding", "is", "true"}};
                     };
                     class pathfindingDrawPaths : Combo
@@ -231,7 +231,7 @@ class CfgVehicles {
                             displayName = "$STR_ALIVE_PROFILE_SYSTEM_PATHFINDING_DRAWPATHS";
                             tooltip = "$STR_ALIVE_PROFILE_SYSTEM_PATHFINDING_DRAWPATHS_COMMENT";
                             defaultValue = """false""";
-                            class Values { class No{name="No";value=false;default=1;}; class Yes{name="Yes";value=true;}; };
+                            class Values { class No{name="$STR_ALIVE_OPT_NO";value=false;default=1;}; class Yes{name="$STR_ALIVE_OPT_YES";value=true;}; };
                             ALiVE_showWhen[] = {{"pathfinding", "is", "true"}};
                     };
                     class seaTransport : Combo
@@ -243,14 +243,14 @@ class CfgVehicles {
                             defaultValue = """auto""";
                             class Values
                             {
-                                class Auto   { name = "Auto (faction boats only)";     value = "auto"; default = 1; };
-                                class Always { name = "Always (generic boat fallback)"; value = "always"; };
-                                class Never  { name = "Never (infantry stay on land)";  value = "never"; };
+                                class Auto   { name = "$STR_ALIVE_OPT_AUTO_FACTION_BOATS_ONLY";     value = "auto"; default = 1; };
+                                class Always { name = "$STR_ALIVE_OPT_ALWAYS_GENERIC_BOAT_FALLBACK"; value = "always"; };
+                                class Never  { name = "$STR_ALIVE_OPT_NEVER_INFANTRY_STAY_ON_LAND";  value = "never"; };
                             };
                     };
 
                     // ---- Advanced (#1155): settings most missions leave alone ----------
-                    class HDR_ADVANCED : ALiVE_ModuleSubTitle { property = "ALiVE_sys_profile_HDR_ADVANCED"; displayName = "ADVANCED"; };
+                    class HDR_ADVANCED : ALiVE_ModuleSubTitle { property = "ALiVE_sys_profile_HDR_ADVANCED"; displayName = "$STR_ALIVE_HDR_ADVANCED"; };
                     class smoothSpawn : Edit { property = "ALiVE_sys_profile_smoothSpawn"; displayName = "$STR_ALIVE_PROFILE_SYSTEM_SMOOTHSPAWN"; tooltip = "$STR_ALIVE_PROFILE_SYSTEM_SMOOTHSPAWN_COMMENT"; defaultValue = """0.3"""; };
                     class vehicleSpawnSettleSeconds : Edit
                     {
@@ -262,14 +262,14 @@ class CfgVehicles {
                     };
 
                     // ---- Outbreak: shows when the Required module's Game Mode is Outbreak ----
-                    class HDR_OUTBREAK : ALiVE_ModuleSubTitle { property = "ALiVE_sys_profile_HDR_OUTBREAK"; displayName = "OUTBREAK GAME MODE"; ALiVE_showWhen[] = {{"@ALiVE_require/ALiVE_GAMEMODE", "is", "outbreak"}}; };
+                    class HDR_OUTBREAK : ALiVE_ModuleSubTitle { property = "ALiVE_sys_profile_HDR_OUTBREAK"; displayName = "$STR_ALIVE_HDR_OUTBREAK_GAME_MODE"; ALiVE_showWhen[] = {{"@ALiVE_require/ALiVE_GAMEMODE", "is", "outbreak"}}; };
                     class zombieFactions : Edit { property = "ALiVE_sys_profile_zombieFactions"; displayName = "$STR_ALIVE_PROFILE_SYSTEM_ZOMBIE_FACTIONS"; tooltip = "$STR_ALIVE_PROFILE_SYSTEM_ZOMBIE_FACTIONS_COMMENT"; defaultValue = """"""; };
                     class zombieMeleeDamage : Edit { property = "ALiVE_sys_profile_zombieMeleeDamage"; displayName = "$STR_ALIVE_PROFILE_SYSTEM_ZOMBIE_MELEE"; tooltip = "$STR_ALIVE_PROFILE_SYSTEM_ZOMBIE_MELEE_COMMENT"; defaultValue = """0.015"""; };
                     class zombieHuntRange : Edit { property = "ALiVE_sys_profile_zombieHuntRange"; displayName = "$STR_ALIVE_PROFILE_SYSTEM_ZOMBIE_HUNT_RANGE"; tooltip = "$STR_ALIVE_PROFILE_SYSTEM_ZOMBIE_HUNT_RANGE_COMMENT"; defaultValue = """100"""; };
                     class zombieBiteDamage : Edit { property = "ALiVE_sys_profile_zombieBiteDamage"; displayName = "$STR_ALIVE_PROFILE_SYSTEM_ZOMBIE_BITE"; tooltip = "$STR_ALIVE_PROFILE_SYSTEM_ZOMBIE_BITE_COMMENT"; defaultValue = """0.3"""; };
-                    class zombieInfection : Combo { property = "ALiVE_sys_profile_zombieInfection"; displayName = "$STR_ALIVE_PROFILE_SYSTEM_ZOMBIE_INFECTION"; tooltip = "$STR_ALIVE_PROFILE_SYSTEM_ZOMBIE_INFECTION_COMMENT"; defaultValue = """true"""; class Values { class Yes{name="Yes";value=true;default=1;}; class No{name="No";value=false;}; }; };
+                    class zombieInfection : Combo { property = "ALiVE_sys_profile_zombieInfection"; displayName = "$STR_ALIVE_PROFILE_SYSTEM_ZOMBIE_INFECTION"; tooltip = "$STR_ALIVE_PROFILE_SYSTEM_ZOMBIE_INFECTION_COMMENT"; defaultValue = """true"""; class Values { class Yes{name="$STR_ALIVE_OPT_YES";value=true;default=1;}; class No{name="$STR_ALIVE_OPT_NO";value=false;}; }; };
                     class zombieInfectionCap : Edit { property = "ALiVE_sys_profile_zombieInfectionCap"; displayName = "$STR_ALIVE_PROFILE_SYSTEM_ZOMBIE_INFECTION_CAP"; tooltip = "$STR_ALIVE_PROFILE_SYSTEM_ZOMBIE_INFECTION_CAP_COMMENT"; defaultValue = """40"""; ALiVE_showWhen[] = {{"zombieInfection", "is", "true"}}; };
-                    class outbreakCaches : Combo { property = "ALiVE_sys_profile_outbreakCaches"; displayName = "$STR_ALIVE_PROFILE_SYSTEM_OUTBREAK_CACHES"; tooltip = "$STR_ALIVE_PROFILE_SYSTEM_OUTBREAK_CACHES_COMMENT"; defaultValue = """false"""; class Values { class No{name="No";value="false";default=1;}; class Yes{name="Yes";value="true";}; }; };
+                    class outbreakCaches : Combo { property = "ALiVE_sys_profile_outbreakCaches"; displayName = "$STR_ALIVE_PROFILE_SYSTEM_OUTBREAK_CACHES"; tooltip = "$STR_ALIVE_PROFILE_SYSTEM_OUTBREAK_CACHES_COMMENT"; defaultValue = """false"""; class Values { class No{name="$STR_ALIVE_OPT_NO";value="false";default=1;}; class Yes{name="$STR_ALIVE_OPT_YES";value="true";}; }; };
                     class outbreakCacheCount : Edit { property = "ALiVE_sys_profile_outbreakCacheCount"; displayName = "$STR_ALIVE_PROFILE_SYSTEM_OUTBREAK_CACHE_COUNT"; tooltip = "$STR_ALIVE_PROFILE_SYSTEM_OUTBREAK_CACHE_COUNT_COMMENT"; defaultValue = """12"""; ALiVE_showWhen[] = {{"outbreakCaches", "is", "true"}}; };
                     class outbreakCacheWhere : Combo { property = "ALiVE_sys_profile_outbreakCacheWhere"; displayName = "$STR_ALIVE_PROFILE_SYSTEM_OUTBREAK_CACHE_WHERE"; tooltip = "$STR_ALIVE_PROFILE_SYSTEM_OUTBREAK_CACHE_WHERE_COMMENT"; defaultValue = """fallen"""; class Values { class Fallen{name="$STR_ALIVE_PROFILE_SYSTEM_OUTBREAK_CACHE_WHERE_FALLEN";value="fallen";default=1;}; class Any{name="$STR_ALIVE_PROFILE_SYSTEM_OUTBREAK_CACHE_WHERE_ANY";value="any";}; }; ALiVE_showWhen[] = {{"outbreakCaches", "is", "true"}}; };
                     class outbreakCacheRefill : Edit { property = "ALiVE_sys_profile_outbreakCacheRefill"; displayName = "$STR_ALIVE_PROFILE_SYSTEM_OUTBREAK_CACHE_REFILL"; tooltip = "$STR_ALIVE_PROFILE_SYSTEM_OUTBREAK_CACHE_REFILL_COMMENT"; defaultValue = """60"""; ALiVE_showWhen[] = {{"outbreakCaches", "is", "true"}}; };

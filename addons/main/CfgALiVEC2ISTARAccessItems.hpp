@@ -39,7 +39,7 @@
 class CfgALiVEC2ISTARAccessItems {
 
     class LaserDesignators {
-        displayName    = "Laser Designators";
+        displayName    = "$STR_ALIVE_NAME_LASER_DESIGNATORS";
         cfgPatchesName = "A3_Characters_F";
         classnames[]   = {"LaserDesignator"};
     };
@@ -51,7 +51,7 @@ class CfgALiVEC2ISTARAccessItems {
     };
 
     class Binoculars {
-        displayName    = "Binoculars / Range Finders";
+        displayName    = "$STR_ALIVE_NAME_BINOCULARS_RANGE_FINDERS";
         cfgPatchesName = "A3_Characters_F";
         classnames[]   = {"Binocular", "Rangefinder"};
     };
@@ -63,14 +63,14 @@ class CfgALiVEC2ISTARAccessItems {
     };
 
     class GPS {
-        displayName    = "GPS / UAV Terminal";
+        displayName    = "$STR_ALIVE_NAME_GPS_UAV_TERMINAL";
         cfgPatchesName = "A3_Characters_F";
         classnames[]   = {"ItemGPS", "B_UavTerminal", "O_UavTerminal", "I_UavTerminal"};
     };
 
     // ACE3 radios. Picked up only when ACE3 is loaded.
     class ACE3_Radios {
-        displayName    = "Radios (ACE3, incl. ACRE PRC-343 / PRC-152)";
+        displayName    = "$STR_ALIVE_NAME_RADIOS_ACE3_INCL_ACRE_PRC_343_PRC_152";
         cfgPatchesName = "ace_main";
         classnames[]   = {"ACRE_PRC343", "ACRE_PRC152", "ACE_RadioBackpack", "ACE_PRC117F", "ACE_PRC148", "ACE_PRC152", "ACE_PRC77", "ACE_SEM52SL", "ACE_SEM70"};
     };

@@ -22,7 +22,7 @@ class ALiVE_CivilianInteraction {
 		class CivInteract_Header: CivInteract_RscText {
 			idc = 9232;
 
-			text = "Civilian interaction";
+			text = "$STR_ALIVE_WIN_CIVILIAN_INTERACTION";
             x = 0.2375 * safezoneW + safezoneX;
             y = 0.206 * safezoneH + safezoneY;
             w = 0.444792 * safezoneW;
@@ -35,7 +35,7 @@ class ALiVE_CivilianInteraction {
 		class CivInteract_QuestionsTitle: CivInteract_RscText {
 			idc = 9233;
 
-			text = "Questions";
+			text = "$STR_ALIVE_WIN_QUESTIONS";
             x = 0.434375 * safezoneW + safezoneX;
             y = 0.318 * safezoneH + safezoneY;
             w = 0.065625 * safezoneW;
@@ -101,7 +101,7 @@ class ALiVE_CivilianInteraction {
 		class CivInteract_ResponseTitle: CivInteract_RscText {
 			idc = 9238;
 
-			text = "Response";
+			text = "$STR_ALIVE_WIN_RESPONSE";
             x = 0.434375 * safezoneW + safezoneX;
             y = 0.5532 * safezoneH + safezoneY;
             w = 0.065625 * safezoneW;
@@ -134,7 +134,7 @@ class ALiVE_CivilianInteraction {
 		class CivInteract_Follow: CivInteract_RscButton {
 			idc = 92320;
 			action = "[ALiVE_civInteractHandler,'Follow'] call ALiVE_fnc_civInteract";
-			text = "Follow";
+			text = "$STR_ALIVE_WIN_FOLLOW";
             x = 0.2375 * safezoneW + safezoneX;
             y = 0.7916 * safezoneH + safezoneY;
             w = 0.0525 * safezoneW;
@@ -147,7 +147,7 @@ class ALiVE_CivilianInteraction {
 		class CivInteract_Stay: CivInteract_RscButton {
 			idc = 92321;
 			action = "[ALiVE_civInteractHandler,'StayHere'] call ALiVE_fnc_civInteract";
-			text = "Stay";
+			text = "$STR_ALIVE_WIN_STAY";
             x = 0.2930 * safezoneW + safezoneX;
             y = 0.7916 * safezoneH + safezoneY;
             w = 0.0525 * safezoneW;
@@ -160,7 +160,7 @@ class ALiVE_CivilianInteraction {
 		class CivInteract_GoHome: CivInteract_RscButton {
 			idc = 92322;
 			action = "[ALiVE_civInteractHandler,'GoHome'] call ALiVE_fnc_civInteract";
-			text = "Go Home";
+			text = "$STR_ALIVE_WIN_GO_HOME";
             x = 0.3485 * safezoneW + safezoneX;
             y = 0.7916 * safezoneH + safezoneY;
             w = 0.0525 * safezoneW;
@@ -173,7 +173,7 @@ class ALiVE_CivilianInteraction {
 		class CivInteract_HandsUp: CivInteract_RscButton {
 			idc = 92323;
 			action = "[ALiVE_civInteractHandler,'HandsUp'] call ALiVE_fnc_civInteract";
-			text = "Hands Up";
+			text = "$STR_ALIVE_WIN_HANDS_UP";
             x = 0.4040 * safezoneW + safezoneX;
             y = 0.7916 * safezoneH + safezoneY;
             w = 0.0525 * safezoneW;
@@ -186,7 +186,7 @@ class ALiVE_CivilianInteraction {
 		class CivInteract_CalmDown: CivInteract_RscButton {
 			idc = 92324;
 			action = "[ALiVE_civInteractHandler,'CalmDown'] call ALiVE_fnc_civInteract";
-			text = "Calm Down";
+			text = "$STR_ALIVE_WIN_CALM_DOWN";
             x = 0.4595 * safezoneW + safezoneX;
             y = 0.7916 * safezoneH + safezoneY;
             w = 0.0525 * safezoneW;
@@ -199,7 +199,7 @@ class ALiVE_CivilianInteraction {
 		class CivInteract_Kneel: CivInteract_RscButton {
 			idc = 92325;
 			action = "[ALiVE_civInteractHandler,'Kneel'] call ALiVE_fnc_civInteract";
-			text = "Kneel";
+			text = "$STR_ALIVE_WIN_KNEEL";
             x = 0.5150 * safezoneW + safezoneX;
             y = 0.7916 * safezoneH + safezoneY;
             w = 0.0525 * safezoneW;
@@ -212,7 +212,7 @@ class ALiVE_CivilianInteraction {
 		class CivInteract_GetIn: CivInteract_RscButton {
 			idc = 92326;
 			action = "[ALiVE_civInteractHandler,'GetInVehicle'] call ALiVE_fnc_civInteract";
-			text = "Get In";
+			text = "$STR_ALIVE_WIN_GET_IN";
             x = 0.5705 * safezoneW + safezoneX;
             y = 0.7916 * safezoneH + safezoneY;
             w = 0.0525 * safezoneW;
@@ -225,7 +225,7 @@ class ALiVE_CivilianInteraction {
 		class CivInteract_Negotiate: CivInteract_RscButton {
 			idc = 92327;
 			action = "[ALiVE_civInteractHandler,'Negotiate'] call ALiVE_fnc_civInteract";
-			text = "Negotiate";
+			text = "$STR_ALIVE_WIN_NEGOTIATE";
             x = 0.6260 * safezoneW + safezoneX;
             y = 0.7916 * safezoneH + safezoneY;
             w = 0.0525 * safezoneW;
@@ -241,7 +241,7 @@ class ALiVE_CivilianInteraction {
 			idc = 92310;
 			action = "[ALiVE_civInteractHandler,'Stop'] call ALiVE_fnc_civInteract";
 
-			text = "Stop";
+			text = "$STR_ALIVE_WIN_STOP";
             x = 0.339583 * safezoneW + safezoneX;
             y = 0.8276 * safezoneH + safezoneY;
             w = 0.065625 * safezoneW;
@@ -254,7 +254,7 @@ class ALiVE_CivilianInteraction {
 			idc = 92311;
 			action = "[ALiVE_civInteractHandler,'Detain'] call ALiVE_fnc_civInteract";
 
-			text = "Detain";
+			text = "$STR_ALIVE_WIN_DETAIN";
             x = 0.408854 * safezoneW + safezoneX;
             y = 0.8276 * safezoneH + safezoneY;
             w = 0.065625 * safezoneW;
@@ -266,7 +266,7 @@ class ALiVE_CivilianInteraction {
 			idc = 92312;
 			action = "[ALiVE_civInteractHandler,'getDown'] call ALiVE_fnc_civInteract";
 
-			text = "Get Down";
+			text = "$STR_ALIVE_WIN_GET_DOWN";
             x = 0.478125 * safezoneW + safezoneX;
             y = 0.8276 * safezoneH + safezoneY;
             w = 0.065625 * safezoneW;
@@ -279,7 +279,7 @@ class ALiVE_CivilianInteraction {
 			idc = 92313;
 			action = "[ALiVE_civInteractHandler,'goAway'] call ALiVE_fnc_civInteract";
 
-			text = "Go Away";
+			text = "$STR_ALIVE_WIN_GO_AWAY";
             x = 0.547396 * safezoneW + safezoneX;
             y = 0.8276 * safezoneH + safezoneY;
             w = 0.065625 * safezoneW;
@@ -293,7 +293,7 @@ class ALiVE_CivilianInteraction {
 			idc = 92314;
 			action = "[ALiVE_civInteractHandler,'giveItem',['humratItems']] call ALiVE_fnc_civInteract";
 
-			text = "Give Ration";
+			text = "$STR_ALIVE_WIN_GIVE_RATION";
 			x = 0.17 * safezoneW + safezoneX;
 			y = 0.643 * safezoneH + safezoneY;
 			w = 0.065625 * safezoneW;
@@ -306,7 +306,7 @@ class ALiVE_CivilianInteraction {
 			idc = 92315;
 			action = "[ALiVE_civInteractHandler,'giveItem',['waterItems']] call ALiVE_fnc_civInteract";
 
-			text = "Give Water";
+			text = "$STR_ALIVE_WIN_GIVE_WATER";
 			x = 0.17 * safezoneW + safezoneX;
 			y = 0.687 * safezoneH + safezoneY;
 			w = 0.065625 * safezoneW;
@@ -370,7 +370,7 @@ class ALiVE_CivilianInteraction {
 			idc = 9237;
 			action = "closeDialog 0";
 
-			text = "Close";
+			text = "$STR_ALIVE_WIN_CLOSE";
             x = 0.2375 * safezoneW + safezoneX;
             y = 0.8276 * safezoneH + safezoneY;
             w = 0.065625 * safezoneW;
@@ -393,7 +393,7 @@ class ALiVE_CivilianInteraction {
 		class CivInteract_inventory_Header: CivInteract_RscText {
 			idc = 9241;
 
-			text = "Inventory";
+			text = "$STR_ALIVE_WIN_INVENTORY";
             x = 0.689583 * safezoneW + safezoneX;
             y = 0.206 * safezoneH + safezoneY;
             w = 0.182292 * safezoneW;
@@ -407,7 +407,7 @@ class ALiVE_CivilianInteraction {
 			idc = 9242;
 			action = "[nil,'toggleSearchMenu'] call ALiVE_fnc_civInteract";
 
-			text = "Search";
+			text = "$STR_ALIVE_WIN_SEARCH";
             x = 0.616667 * safezoneW + safezoneX;
             y = 0.8276 * safezoneH + safezoneY;
             w = 0.0663542 * safezoneW;
@@ -420,7 +420,7 @@ class ALiVE_CivilianInteraction {
 			idc = 9243;
 			action = "[nil,'toggleSearchMenu'] call ALiVE_fnc_civInteract";
 
-			text = "Close";
+			text = "$STR_ALIVE_WIN_CLOSE";
             x = 0.689583 * safezoneW + safezoneX;
             y = 0.8276 * safezoneH + safezoneY;
             w = 0.182292 * safezoneW;
@@ -453,7 +453,7 @@ class ALiVE_CivilianInteraction {
 			idc = 9245;
 			action = "[nil,'confiscate'] call ALiVE_fnc_civInteract";
 
-			text = "Confiscate";
+			text = "$STR_ALIVE_WIN_CONFISCATE";
             x = 0.689583 * safezoneW + safezoneX;
             y = 0.864 * safezoneH + safezoneY;
             w = 0.182292 * safezoneW;
@@ -466,7 +466,7 @@ class ALiVE_CivilianInteraction {
 			idc = 9246;
 			action = "[nil,'openGearContainer'] call ALiVE_fnc_civInteract";
 
-            text = "View Contents";
+            text = "$STR_ALIVE_WIN_VIEW_CONTENTS";
             x = 0.689583 * safezoneW + safezoneX;
             y = 0.9004 * safezoneH + safezoneY;
             w = 0.182292 * safezoneW;

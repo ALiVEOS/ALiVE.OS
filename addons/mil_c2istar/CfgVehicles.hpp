@@ -30,7 +30,7 @@ class CfgVehicles {
                 class Attributes : AttributesBase
                 {
                     // ---- Module parameters -------------------------------------------
-                    class HDR_MODULE : ALiVE_ModuleSubTitle { property = "ALiVE_mil_c2istar_HDR_MODULE"; displayName = "MODULE PARAMETERS"; };
+                    class HDR_MODULE : ALiVE_ModuleSubTitle { property = "ALiVE_mil_c2istar_HDR_MODULE"; displayName = "$STR_ALIVE_HDR_MODULE_PARAMETERS"; };
                     class debug : Combo
                     {
                             property = "ALiVE_MIL_C2ISTAR_debug";
@@ -39,8 +39,8 @@ class CfgVehicles {
                             defaultValue = """false""";
                             class Values
                             {
-                                    class Yes { name = "Yes"; value = "true"; };
-                                    class No  { name = "No";  value = "false"; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = "true"; };
+                                    class No  { name = "$STR_ALIVE_OPT_NO";  value = "false"; };
                             };
                     };
                     class c2_item
@@ -76,12 +76,12 @@ class CfgVehicles {
                         {
                             class any { name = "$STR_ALIVE_ACCESS_RANK_ANY"; value = "ANY"; default = 1; };
                             class leader { name = "$STR_ALIVE_ACCESS_RANK_LEADER"; value = "LEADER"; };
-                            class corporal { name = "Corporal"; value = "CORPORAL"; };
-                            class sergeant { name = "Sergeant"; value = "SERGEANT"; };
-                            class lieutenant { name = "Lieutenant"; value = "LIEUTENANT"; };
-                            class captain { name = "Captain"; value = "CAPTAIN"; };
-                            class major { name = "Major"; value = "MAJOR"; };
-                            class colonel { name = "Colonel"; value = "COLONEL"; };
+                            class corporal { name = "$STR_ALIVE_OPT_CORPORAL"; value = "CORPORAL"; };
+                            class sergeant { name = "$STR_ALIVE_OPT_SERGEANT"; value = "SERGEANT"; };
+                            class lieutenant { name = "$STR_ALIVE_OPT_LIEUTENANT"; value = "LIEUTENANT"; };
+                            class captain { name = "$STR_ALIVE_OPT_CAPTAIN"; value = "CAPTAIN"; };
+                            class major { name = "$STR_ALIVE_OPT_MAJOR"; value = "MAJOR"; };
+                            class colonel { name = "$STR_ALIVE_OPT_COLONEL"; value = "COLONEL"; };
                         };
                     };
                     class access_slots : Edit
@@ -124,7 +124,7 @@ class CfgVehicles {
                     };
 
                     // ---- Faction filters ---------------------------------------------
-                    class HDR_FACTION_FILTERS : ALiVE_ModuleSubTitle { property = "ALiVE_mil_c2istar_HDR_FACTION_FILTERS"; displayName = "FACTION FILTERS"; };
+                    class HDR_FACTION_FILTERS : ALiVE_ModuleSubTitle { property = "ALiVE_mil_c2istar_HDR_FACTION_FILTERS"; displayName = "$STR_ALIVE_HDR_FACTION_FILTERS"; };
                     class filterEnemyFactions : Combo
                     {
                             property = "ALiVE_MIL_C2ISTAR_filterEnemyFactions";
@@ -133,13 +133,13 @@ class CfgVehicles {
                             defaultValue = """true""";
                             class Values
                             {
-                                    class Yes { name = "Yes"; value = "true"; };
-                                    class No  { name = "No";  value = "false"; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = "true"; };
+                                    class No  { name = "$STR_ALIVE_OPT_NO";  value = "false"; };
                             };
                     };
 
                     // ---- Tasks per side: Automatic Player Tasks is the switch for the whole task block ----
-                    class SPACER_AUTOTASK_DEFAULTS : ALiVE_ModuleSubTitle { property = "ALiVE_mil_c2istar_SPACER_AUTOTASK_DEFAULTS"; displayName = "TASKS PER SIDE"; };
+                    class SPACER_AUTOTASK_DEFAULTS : ALiVE_ModuleSubTitle { property = "ALiVE_mil_c2istar_SPACER_AUTOTASK_DEFAULTS"; displayName = "$STR_ALIVE_HDR_TASKS_PER_SIDE"; };
                     class autoPlayerTasks : Combo
                     {
                             property = "ALiVE_MIL_C2ISTAR_autoPlayerTasks";
@@ -148,8 +148,8 @@ class CfgVehicles {
                             defaultValue = """true""";
                             class Values
                             {
-                                    class No  { name = "No";  value = false; };
-                                    class Yes { name = "Yes"; value = true; default = 1; };
+                                    class No  { name = "$STR_ALIVE_OPT_NO";  value = false; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = true; default = 1; };
                             };
                     };
                     class autoGenerateBlufor : Combo
@@ -160,9 +160,9 @@ class CfgVehicles {
                             defaultValue = """None""";
                             class Values
                             {
-                                    class None      { name = "None";      value = "None"; };
-                                    class Strategic { name = "Strategic"; value = "Strategic"; };
-                                    class Constant  { name = "Constant";  value = "Constant"; };
+                                    class None      { name = "$STR_ALIVE_OPT_NONE";      value = "None"; };
+                                    class Strategic { name = "$STR_ALIVE_OPT_STRATEGIC"; value = "Strategic"; };
+                                    class Constant  { name = "$STR_ALIVE_OPT_CONSTANT";  value = "Constant"; };
                             };
                             ALiVE_showWhen[] = {{"autoPlayerTasks", "is", "true"}};
                             ALiVE_showStyle = "dim";
@@ -175,9 +175,9 @@ class CfgVehicles {
                             defaultValue = """None""";
                             class Values
                             {
-                                    class None      { name = "None";      value = "None"; };
-                                    class Strategic { name = "Strategic"; value = "Strategic"; };
-                                    class Constant  { name = "Constant";  value = "Constant"; };
+                                    class None      { name = "$STR_ALIVE_OPT_NONE";      value = "None"; };
+                                    class Strategic { name = "$STR_ALIVE_OPT_STRATEGIC"; value = "Strategic"; };
+                                    class Constant  { name = "$STR_ALIVE_OPT_CONSTANT";  value = "Constant"; };
                             };
                             ALiVE_showWhen[] = {{"autoPlayerTasks", "is", "true"}};
                             ALiVE_showStyle = "dim";
@@ -190,9 +190,9 @@ class CfgVehicles {
                             defaultValue = """None""";
                             class Values
                             {
-                                    class None      { name = "None";      value = "None"; };
-                                    class Strategic { name = "Strategic"; value = "Strategic"; };
-                                    class Constant  { name = "Constant";  value = "Constant"; };
+                                    class None      { name = "$STR_ALIVE_OPT_NONE";      value = "None"; };
+                                    class Strategic { name = "$STR_ALIVE_OPT_STRATEGIC"; value = "Strategic"; };
+                                    class Constant  { name = "$STR_ALIVE_OPT_CONSTANT";  value = "Constant"; };
                             };
                             ALiVE_showWhen[] = {{"autoPlayerTasks", "is", "true"}};
                             ALiVE_showStyle = "dim";
@@ -269,7 +269,7 @@ class CfgVehicles {
                     };
 
                     // ---- Auto-generated tasks ----------------------------------------
-                    class HDR_AUTO_TASKS : ALiVE_ModuleSubTitle { property = "ALiVE_mil_c2istar_HDR_AUTO_TASKS"; displayName = "AUTO-GENERATED TASKS"; };
+                    class HDR_AUTO_TASKS : ALiVE_ModuleSubTitle { property = "ALiVE_mil_c2istar_HDR_AUTO_TASKS"; displayName = "$STR_ALIVE_HDR_AUTO_GENERATED_TASKS"; };
                     class persistent : Combo
                     {
                             property = "ALiVE_MIL_C2ISTAR_persistent";
@@ -278,8 +278,8 @@ class CfgVehicles {
                             defaultValue = """false""";
                             class Values
                             {
-                                    class No  { name = "No";  value = "false"; };
-                                    class Yes { name = "Yes"; value = "true"; };
+                                    class No  { name = "$STR_ALIVE_OPT_NO";  value = "false"; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = "true"; };
                             };
                     };
                     class orderRepeatBlock : Edit
@@ -299,8 +299,8 @@ class CfgVehicles {
                             defaultValue = """false""";
                             class Values
                             {
-                                    class No  { name = "No";  value = "false"; };
-                                    class Yes { name = "Yes"; value = "true"; };
+                                    class No  { name = "$STR_ALIVE_OPT_NO";  value = "false"; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = "true"; };
                             };
                     };
                     // The automatic Military Objective Assault waits for the side's AI Commander (#1248)
@@ -312,8 +312,8 @@ class CfgVehicles {
                             defaultValue = """false""";
                             class Values
                             {
-                                    class No  { name = "No";  value = "false"; };
-                                    class Yes { name = "Yes"; value = "true"; };
+                                    class No  { name = "$STR_ALIVE_OPT_NO";  value = "false"; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = "true"; };
                             };
                     };
                     class assetTaskCap : Edit
@@ -355,11 +355,11 @@ class CfgVehicles {
                             defaultValue = """60""";
                             class Values
                             {
-                                    class One   { name = "1 minute"; value = "60"; };
-                                    class Two   { name = "2 minutes"; value = "120"; };
-                                    class Three { name = "3 minutes"; value = "180"; };
-                                    class Five  { name = "5 minutes"; value = "300"; };
-                                    class Ten   { name = "10 minutes"; value = "600"; };
+                                    class One   { name = "$STR_ALIVE_OPT_1_MINUTE"; value = "60"; };
+                                    class Two   { name = "$STR_ALIVE_OPT_2_MINUTES"; value = "120"; };
+                                    class Three { name = "$STR_ALIVE_OPT_3_MINUTES"; value = "180"; };
+                                    class Five  { name = "$STR_ALIVE_OPT_5_MINUTES"; value = "300"; };
+                                    class Ten   { name = "$STR_ALIVE_OPT_10_MINUTES"; value = "600"; };
                             };
                     };
                     // A Recon task ends with the team's SITREP (milfmadness and spooked, 29 Oct)
@@ -371,8 +371,8 @@ class CfgVehicles {
                             defaultValue = """false""";
                             class Values
                             {
-                                    class No  { name = "No";  value = "false"; };
-                                    class Yes { name = "Yes"; value = "true"; };
+                                    class No  { name = "$STR_ALIVE_OPT_NO";  value = "false"; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = "true"; };
                             };
                     };
                     // Scales the force pool points a finished task gives (AshTray on Discord, 5 Nov)
@@ -386,7 +386,7 @@ class CfgVehicles {
                     };
 
                     // ---- Task area ---------------------------------------------------
-                    class HDR_TASK_AREA : ALiVE_ModuleSubTitle { property = "ALiVE_mil_c2istar_HDR_TASK_AREA"; displayName = "TASK AREA"; };
+                    class HDR_TASK_AREA : ALiVE_ModuleSubTitle { property = "ALiVE_mil_c2istar_HDR_TASK_AREA"; displayName = "$STR_ALIVE_HDR_TASK_AREA"; };
                     class taskMinDistance : Edit
                     {
                             property = "ALiVE_MIL_C2ISTAR_taskMinDistance";
@@ -413,9 +413,9 @@ class CfgVehicles {
                             defaultValue = """settlement""";
                             class Values
                             {
-                                    class Settlement { name = "Nearest settlement"; value = "settlement"; };
-                                    class FOB        { name = "Nearest Player FOB"; value = "fob"; };
-                                    class Base       { name = "Nearest friendly base"; value = "base"; };
+                                    class Settlement { name = "$STR_ALIVE_OPT_NEAREST_SETTLEMENT"; value = "settlement"; };
+                                    class FOB        { name = "$STR_ALIVE_OPT_NEAREST_PLAYER_FOB"; value = "fob"; };
+                                    class Base       { name = "$STR_ALIVE_OPT_NEAREST_FRIENDLY_BASE"; value = "base"; };
                             };
                     };
                     class taskBlacklist : Edit
@@ -435,7 +435,7 @@ class CfgVehicles {
                     };
 
                     // ---- Task timers -------------------------------------------------
-                    class HDR_TASK_TIMERS : ALiVE_ModuleSubTitle { property = "ALiVE_mil_c2istar_HDR_TASK_TIMERS"; displayName = "TASK TIMERS"; };
+                    class HDR_TASK_TIMERS : ALiVE_ModuleSubTitle { property = "ALiVE_mil_c2istar_HDR_TASK_TIMERS"; displayName = "$STR_ALIVE_HDR_TASK_TIMERS"; };
                     class aiTaskTakeover : Edit
                     {
                             property = "ALiVE_MIL_C2ISTAR_aiTaskTakeover";
@@ -468,8 +468,8 @@ class CfgVehicles {
                             defaultValue = """false""";
                             class Values
                             {
-                                    class No  { name = "No";  value = "false"; default = 1; };
-                                    class Yes { name = "Yes"; value = "true"; };
+                                    class No  { name = "$STR_ALIVE_OPT_NO";  value = "false"; default = 1; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = "true"; };
                             };
                     };
                     class csarCaptureEnemy : Combo
@@ -480,15 +480,15 @@ class CfgVehicles {
                             defaultValue = """false""";
                             class Values
                             {
-                                    class No  { name = "No";  value = "false"; default = 1; };
-                                    class Yes { name = "Yes"; value = "true"; };
+                                    class No  { name = "$STR_ALIVE_OPT_NO";  value = "false"; default = 1; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = "true"; };
                                     // both sides race for the pilot (A. Ares on Discord)
-                                    class Race { name = "Yes, both sides race"; value = "race"; };
+                                    class Race { name = "$STR_ALIVE_OPT_YES_BOTH_SIDES_RACE"; value = "race"; };
                             };
                     };
 
                     // ---- Task types --------------------------------------------------
-                    class HDR_TASK_TYPES : ALiVE_ModuleSubTitle { property = "ALiVE_mil_c2istar_HDR_TASK_TYPES"; displayName = "TASK TYPES"; };
+                    class HDR_TASK_TYPES : ALiVE_ModuleSubTitle { property = "ALiVE_mil_c2istar_HDR_TASK_TYPES"; displayName = "$STR_ALIVE_HDR_TASK_TYPES"; };
                     class customAutoGeneratedTasks
                     {
                             property     = "ALiVE_MIL_C2ISTAR_customAutoGeneratedTasks";
@@ -507,8 +507,8 @@ class CfgVehicles {
                             defaultValue = """REPLACE""";
                             class Values
                             {
-                                    class Replace { name = "Replace"; value = "REPLACE"; default = 1; };
-                                    class Append  { name = "Append";  value = "APPEND";  };
+                                    class Replace { name = "$STR_ALIVE_OPT_REPLACE"; value = "REPLACE"; default = 1; };
+                                    class Append  { name = "$STR_ALIVE_OPT_APPEND";  value = "APPEND";  };
                             };
                     };
                     class tabletTaskList : Combo
@@ -519,8 +519,8 @@ class CfgVehicles {
                             defaultValue = """all""";
                             class Values
                             {
-                                    class All    { name = "Every task type"; value = "all"; };
-                                    class Picked { name = "Only the picked task types"; value = "picked"; };
+                                    class All    { name = "$STR_ALIVE_OPT_EVERY_TASK_TYPE"; value = "all"; };
+                                    class Picked { name = "$STR_ALIVE_OPT_ONLY_THE_PICKED_TASK_TYPES"; value = "picked"; };
                             };
                     };
                     // a player takes themself off a task from the tablet; the last one off cancels it (arismagicgr, #1233)
@@ -532,13 +532,13 @@ class CfgVehicles {
                             defaultValue = """true""";
                             class Values
                             {
-                                    class Yes { name = "Yes"; value = "true"; };
-                                    class No  { name = "No";  value = "false"; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = "true"; };
+                                    class No  { name = "$STR_ALIVE_OPT_NO";  value = "false"; };
                             };
                     };
 
                     // ---- Civic state: the switch first, its multipliers under it -----
-                    class HDR_CIVIC_STATE : ALiVE_ModuleSubTitle { property = "ALiVE_mil_c2istar_HDR_CIVIC_STATE"; displayName = "CIVIC STATE (HEARTS & MINDS)"; };
+                    class HDR_CIVIC_STATE : ALiVE_ModuleSubTitle { property = "ALiVE_mil_c2istar_HDR_CIVIC_STATE"; displayName = "$STR_ALIVE_HDR_CIVIC_STATE_HEARTS_MINDS"; };
                     // civicStateEnabled sits at the top of CIVIC STATE, below Override Auto-Generated Tasks
                     // and above civicEnabledTaskFamilies; the listbox load handlers read its saved
                     // value (get3DENAttribute), not this row, so the order doesn't matter to them.
@@ -555,8 +555,8 @@ class CfgVehicles {
                             defaultValue = """false""";
                             class Values
                             {
-                                    class No  { name = "No";  value = "false"; };
-                                    class Yes { name = "Yes"; value = "true"; };
+                                    class No  { name = "$STR_ALIVE_OPT_NO";  value = "false"; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = "true"; };
                             };
                     };
                     class civicTrustSuccessMultiplier : Edit
@@ -615,7 +615,7 @@ class CfgVehicles {
                     };
 
                     // ---- Civic tasks -------------------------------------------------
-                    class SPACER_CIVIC_MISC : ALiVE_ModuleSubTitle { property = "ALiVE_mil_c2istar_SPACER_CIVIC_MISC"; displayName = "CIVIC TASKS"; };
+                    class SPACER_CIVIC_MISC : ALiVE_ModuleSubTitle { property = "ALiVE_mil_c2istar_SPACER_CIVIC_MISC"; displayName = "$STR_ALIVE_HDR_CIVIC_TASKS"; };
                     class civicCooldownMultiplier : Edit
                     {
                             property = "ALiVE_MIL_C2ISTAR_civicCooldownMultiplier";
@@ -673,15 +673,15 @@ class CfgVehicles {
                             defaultValue = """false""";
                             class Values
                             {
-                                    class No  { name = "No";  value = "false"; };
-                                    class Yes { name = "Yes"; value = "true"; };
+                                    class No  { name = "$STR_ALIVE_OPT_NO";  value = "false"; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = "true"; };
                             };
                             ALiVE_showWhen[] = {{"civicStateEnabled", "is", "true"}};
                             ALiVE_showStyle = "dim";
                     };
 
                     // ---- Commander control: what players may change about the commander ----
-                    class HDR_PLAYER_ROLE_SCOPING : ALiVE_ModuleSubTitle { property = "ALiVE_mil_c2istar_HDR_PLAYER_ROLE_SCOPING"; displayName = "COMMANDER CONTROL"; };
+                    class HDR_PLAYER_ROLE_SCOPING : ALiVE_ModuleSubTitle { property = "ALiVE_mil_c2istar_HDR_PLAYER_ROLE_SCOPING"; displayName = "$STR_ALIVE_HDR_COMMANDER_CONTROL"; };
                     class opcomStanceControlEnabled : Combo
                     {
                             property = "ALiVE_MIL_C2ISTAR_opcomStanceControlEnabled";
@@ -703,9 +703,9 @@ class CfgVehicles {
                             defaultValue = """READ""";
                             class Values
                             {
-                                    class Off    { name = "Off";             value = "OFF"; };
-                                    class Read   { name = "Read only";       value = "READ"; };
-                                    class Orders { name = "Read and orders"; value = "ORDERS"; };
+                                    class Off    { name = "$STR_ALIVE_OPT_OFF";             value = "OFF"; };
+                                    class Read   { name = "$STR_ALIVE_OPT_READ_ONLY";       value = "READ"; };
+                                    class Orders { name = "$STR_ALIVE_OPT_READ_AND_ORDERS"; value = "ORDERS"; };
                             };
                     };
                     class commanderControls : Combo
@@ -716,14 +716,14 @@ class CfgVehicles {
                             defaultValue = """ADMIN""";
                             class Values
                             {
-                                    class Admin { name = "Admins only";                     value = "ADMIN"; };
-                                    class Ops   { name = "Anyone allowed to give orders"; value = "OPS"; };
+                                    class Admin { name = "$STR_ALIVE_OPT_ADMINS_ONLY";                     value = "ADMIN"; };
+                                    class Ops   { name = "$STR_ALIVE_OPT_ANYONE_ALLOWED_TO_GIVE_ORDERS"; value = "OPS"; };
                             };
                             ALiVE_showWhen[] = {{"commanderPicture", "is", "orders"}};
                     };
 
                     // ---- Commander seat: one player per side directs the AI Commander ----
-                    class HDR_COMMANDER_SEAT : ALiVE_ModuleSubTitle { property = "ALiVE_mil_c2istar_HDR_COMMANDER_SEAT"; displayName = "COMMANDER SEAT"; };
+                    class HDR_COMMANDER_SEAT : ALiVE_ModuleSubTitle { property = "ALiVE_mil_c2istar_HDR_COMMANDER_SEAT"; displayName = "$STR_ALIVE_HDR_COMMANDER_SEAT"; };
                     class commanderSeat : Combo
                     {
                             property = "ALiVE_MIL_C2ISTAR_commanderSeat";
@@ -761,14 +761,14 @@ class CfgVehicles {
                             defaultValue = """false""";
                             class Values
                             {
-                                    class No  { name = "No";  value = "false"; };
-                                    class Yes { name = "Yes"; value = "true"; };
+                                    class No  { name = "$STR_ALIVE_OPT_NO";  value = "false"; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = "true"; };
                             };
                             ALiVE_showWhen[] = {{"commanderSeat", "is", "side"}};
                     };
 
                     // ---- Operations tablet -------------------------------------------
-                    class SPACER_ROLE_OPS : ALiVE_ModuleSubTitle { property = "ALiVE_mil_c2istar_SPACER_ROLE_OPS"; displayName = "OPERATIONS TABLET"; };
+                    class SPACER_ROLE_OPS : ALiVE_ModuleSubTitle { property = "ALiVE_mil_c2istar_SPACER_ROLE_OPS"; displayName = "$STR_ALIVE_HDR_OPERATIONS_TABLET"; };
                     class gmLimit : Combo
                     {
                             property = "ALiVE_MIL_C2ISTAR_gmLimit";
@@ -802,8 +802,8 @@ class CfgVehicles {
                             defaultValue = """true""";
                             class Values
                             {
-                                    class No  { name = "No";  value = "false"; };
-                                    class Yes { name = "Yes"; value = "true"; };
+                                    class No  { name = "$STR_ALIVE_OPT_NO";  value = "false"; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = "true"; };
                             };
                     };
                     class scomOpsAllowInstantJoin : Combo
@@ -814,8 +814,8 @@ class CfgVehicles {
                             defaultValue = """true""";
                             class Values
                             {
-                                    class No  { name = "No";  value = "false"; };
-                                    class Yes { name = "Yes"; value = "true"; };
+                                    class No  { name = "$STR_ALIVE_OPT_NO";  value = "false"; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = "true"; };
                             };
                     };
                     class scomOpsAllowImageIntelligence : Combo
@@ -826,13 +826,13 @@ class CfgVehicles {
                             defaultValue = """true""";
                             class Values
                             {
-                                    class No  { name = "No";  value = "false"; };
-                                    class Yes { name = "Yes"; value = "true"; };
+                                    class No  { name = "$STR_ALIVE_OPT_NO";  value = "false"; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = "true"; };
                             };
                     };
 
                     // ---- Player objectives -------------------------------------------
-                    class HDR_PLAYER_OBJ : ALiVE_ModuleSubTitle { property = "ALiVE_mil_c2istar_HDR_PLAYER_OBJ"; displayName = "PLAYER OBJECTIVES"; };
+                    class HDR_PLAYER_OBJ : ALiVE_ModuleSubTitle { property = "ALiVE_mil_c2istar_HDR_PLAYER_OBJ"; displayName = "$STR_ALIVE_HDR_PLAYER_OBJECTIVES"; };
                     class scomOpsAllowPlayerObjectives : Combo
                     {
                             property = "ALiVE_MIL_C2ISTAR_scomOpsAllowPlayerObjectives";
@@ -841,8 +841,8 @@ class CfgVehicles {
                             defaultValue = """true""";
                             class Values
                             {
-                                    class No  { name = "No";  value = "false"; };
-                                    class Yes { name = "Yes"; value = "true"; };
+                                    class No  { name = "$STR_ALIVE_OPT_NO";  value = "false"; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = "true"; };
                             };
                     };
                     class scomOpsObjectiveCooldown : Edit
@@ -872,13 +872,13 @@ class CfgVehicles {
                             defaultValue = """false""";
                             class Values
                             {
-                                    class No  { name = "No";  value = "false"; };
-                                    class Yes { name = "Yes"; value = "true"; };
+                                    class No  { name = "$STR_ALIVE_OPT_NO";  value = "false"; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = "true"; };
                             };
                     };
 
                     // ---- Intel tablet ------------------------------------------------
-                    class SPACER_ROLE_INTEL : ALiVE_ModuleSubTitle { property = "ALiVE_mil_c2istar_SPACER_ROLE_INTEL"; displayName = "INTEL TABLET"; };
+                    class SPACER_ROLE_INTEL : ALiVE_ModuleSubTitle { property = "ALiVE_mil_c2istar_SPACER_ROLE_INTEL"; displayName = "$STR_ALIVE_HDR_INTEL_TABLET"; };
                     class scomIntelLimit : Combo
                     {
                             property = "ALiVE_MIL_C2ISTAR_scomIntelLimit";
@@ -900,8 +900,8 @@ class CfgVehicles {
                             defaultValue = """false""";
                             class Values
                             {
-                                    class No  { name = "No";  value = "false"; };
-                                    class Yes { name = "Yes"; value = "true"; };
+                                    class No  { name = "$STR_ALIVE_OPT_NO";  value = "false"; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = "true"; };
                             };
                     };
 
@@ -913,7 +913,7 @@ class CfgVehicles {
                     // Capture blocking-line markers (FLOT rectangles + advance arrows) still
                     // render alongside COP. Set Display Map Intel = No to disable this layer
                     // entirely.
-                    class HDR_MAP_INTEL : ALiVE_ModuleSubTitle { property = "ALiVE_mil_c2istar_HDR_MAP_INTEL"; displayName = "MAP INTEL & SPOTREPS"; };
+                    class HDR_MAP_INTEL : ALiVE_ModuleSubTitle { property = "ALiVE_mil_c2istar_HDR_MAP_INTEL"; displayName = "$STR_ALIVE_HDR_MAP_INTEL_SPOTREPS"; };
                     class displayIntel : Combo
                     {
                             property = "ALiVE_MIL_C2ISTAR_displayIntel";
@@ -922,8 +922,8 @@ class CfgVehicles {
                             defaultValue = """false""";
                             class Values
                             {
-                                    class Yes { name = "Yes"; value = "true"; };
-                                    class No  { name = "No";  value = "false"; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = "true"; };
+                                    class No  { name = "$STR_ALIVE_OPT_NO";  value = "false"; };
                             };
                     };
                     class opcomIntelSides
@@ -1001,8 +1001,8 @@ class CfgVehicles {
                             defaultValue = """false""";
                             class Values
                             {
-                                    class No  { name = "No";  value = "false"; default = 1; };
-                                    class Yes { name = "Yes"; value = "true"; };
+                                    class No  { name = "$STR_ALIVE_OPT_NO";  value = "false"; default = 1; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = "true"; };
                             };
                     };
                     class intelPositionError : Combo
@@ -1013,9 +1013,9 @@ class CfgVehicles {
                             defaultValue = """0""";
                             class Values
                             {
-                                    class Exact  { name = "Exact";           value = "0"; default = 1; };
-                                    class Small  { name = "Within 100 m";    value = "100"; };
-                                    class Large  { name = "Within 300 m";    value = "300"; };
+                                    class Exact  { name = "$STR_ALIVE_OPT_EXACT";           value = "0"; default = 1; };
+                                    class Small  { name = "$STR_ALIVE_OPT_WITHIN_100_M";    value = "100"; };
+                                    class Large  { name = "$STR_ALIVE_OPT_WITHIN_300_M";    value = "300"; };
                             };
                     };
                     class mapIntelRevealInstallations : Combo
@@ -1026,8 +1026,8 @@ class CfgVehicles {
                             defaultValue = """false""";
                             class Values
                             {
-                                    class No  { name = "No";  value = "false"; };
-                                    class Yes { name = "Yes"; value = "true"; };
+                                    class No  { name = "$STR_ALIVE_OPT_NO";  value = "false"; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = "true"; };
                             };
                             ALiVE_showWhen[] = {{"displayIntel", "is", "true"}};
                     };
@@ -1056,8 +1056,8 @@ class CfgVehicles {
                             defaultValue = """false""";
                             class Values
                             {
-                                    class Yes { name = "Yes"; value = "true"; };
-                                    class No  { name = "No";  value = "false"; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = "true"; };
+                                    class No  { name = "$STR_ALIVE_OPT_NO";  value = "false"; };
                             };
                     };
                     class generateBriefing
@@ -1072,7 +1072,7 @@ class CfgVehicles {
                     };
 
                     // ---- Air reports -------------------------------------------------
-                    class HDR_AIR_REPORTS : ALiVE_ModuleSubTitle { property = "ALiVE_mil_c2istar_HDR_AIR_REPORTS"; displayName = "AIR REPORTS"; };
+                    class HDR_AIR_REPORTS : ALiVE_ModuleSubTitle { property = "ALiVE_mil_c2istar_HDR_AIR_REPORTS"; displayName = "$STR_ALIVE_HDR_AIR_REPORTS"; };
                     class reportEnemyAirLoss
                     {
                             property = "ALiVE_MIL_C2ISTAR_reportEnemyAirLoss";
@@ -1129,7 +1129,7 @@ class CfgVehicles {
                     };
 
                     // ---- Front line (Frontline commanders, Jman 11 Dec) ---------------
-                    class HDR_FRONTLINE : ALiVE_ModuleSubTitle { property = "ALiVE_mil_c2istar_HDR_FRONTLINE"; displayName = "FRONT LINE MAP"; };
+                    class HDR_FRONTLINE : ALiVE_ModuleSubTitle { property = "ALiVE_mil_c2istar_HDR_FRONTLINE"; displayName = "$STR_ALIVE_HDR_FRONT_LINE_MAP"; };
                     class frontLineShow : Combo
                     {
                             property = "ALiVE_MIL_C2ISTAR_frontLineShow";
@@ -1342,7 +1342,7 @@ class CfgVehicles {
                     };
 
                     // ---- Questioning and informants ----------------------------------
-                    class HDR_QUESTIONING : ALiVE_ModuleSubTitle { property = "ALiVE_mil_c2istar_HDR_QUESTIONING"; displayName = "QUESTIONING & INFORMANTS"; };
+                    class HDR_QUESTIONING : ALiVE_ModuleSubTitle { property = "ALiVE_mil_c2istar_HDR_QUESTIONING"; displayName = "$STR_ALIVE_HDR_QUESTIONING_INFORMANTS"; };
                     class askFriendlies
                     {
                             property = "ALiVE_MIL_C2ISTAR_askFriendlies";
@@ -1425,7 +1425,7 @@ class CfgVehicles {
                     };
 
                     // ---- Friendly and sector markers ---------------------------------
-                    class HDR_MAP_SECTORS : ALiVE_ModuleSubTitle { property = "ALiVE_mil_c2istar_HDR_MAP_SECTORS"; displayName = "FRIENDLY & SECTOR MARKERS"; };
+                    class HDR_MAP_SECTORS : ALiVE_ModuleSubTitle { property = "ALiVE_mil_c2istar_HDR_MAP_SECTORS"; displayName = "$STR_ALIVE_HDR_FRIENDLY_SECTOR_MARKERS"; };
                     class friendlyIntel : Combo
                     {
                             property = "ALiVE_MIL_C2ISTAR_friendlyIntel";
@@ -1434,8 +1434,8 @@ class CfgVehicles {
                             defaultValue = """false""";
                             class Values
                             {
-                                    class Yes { name = "Yes"; value = "true"; };
-                                    class No  { name = "No";  value = "false"; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = "true"; };
+                                    class No  { name = "$STR_ALIVE_OPT_NO";  value = "false"; };
                             };
                     };
                     class friendlyIntelRadius : Edit
@@ -1455,8 +1455,8 @@ class CfgVehicles {
                             defaultValue = """false""";
                             class Values
                             {
-                                    class Yes { name = "Yes"; value = "true"; };
-                                    class No  { name = "No";  value = "false"; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = "true"; };
+                                    class No  { name = "$STR_ALIVE_OPT_NO";  value = "false"; };
                             };
                     };
                     class displayPlayerSectors : Combo
@@ -1467,8 +1467,8 @@ class CfgVehicles {
                             defaultValue = """false""";
                             class Values
                             {
-                                    class Yes { name = "Yes"; value = "true"; };
-                                    class No  { name = "No";  value = "false"; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = "true"; };
+                                    class No  { name = "$STR_ALIVE_OPT_NO";  value = "false"; };
                             };
                     };
                     // Refresh interval for the legacy sector / friendly / military / spotrep
@@ -1489,7 +1489,7 @@ class CfgVehicles {
                     // ELINT-style probability shading of likely enemy presence based on
                     // OPCOM activity patterns. Separate code path from both legacy
                     // spotreps and the COP overlay.
-                    class HDR_TRACE : ALiVE_ModuleSubTitle { property = "ALiVE_mil_c2istar_HDR_TRACE"; displayName = "T.R.A.C.E. (PROBABILITY SHADING)"; };
+                    class HDR_TRACE : ALiVE_ModuleSubTitle { property = "ALiVE_mil_c2istar_HDR_TRACE"; displayName = "$STR_ALIVE_HDR_T_R_A_C_E_PROBABILITY_SHADING"; };
                     class displayTraceGrid : Combo
                     {
                             property = "ALiVE_MIL_C2ISTAR_displayTraceGrid";
@@ -1498,13 +1498,13 @@ class CfgVehicles {
                             defaultValue = """None""";
                             class Values
                             {
-                                    class None       { name = "None";       value = "None"; };
-                                    class Solid      { name = "Solid";      value = "Solid"; };
-                                    class Horizontal { name = "Horizontal"; value = "Horizontal"; };
-                                    class Vertical   { name = "Vertical";   value = "Vertical"; };
-                                    class FDiagonal  { name = "F-Diagonal"; value = "FDiagonal"; };
-                                    class BDiagonal  { name = "B-Diagonal"; value = "BDiagonal"; };
-                                    class Cross      { name = "Cross";      value = "Cross"; };
+                                    class None       { name = "$STR_ALIVE_OPT_NONE";       value = "None"; };
+                                    class Solid      { name = "$STR_ALIVE_OPT_SOLID";      value = "Solid"; };
+                                    class Horizontal { name = "$STR_ALIVE_OPT_HORIZONTAL"; value = "Horizontal"; };
+                                    class Vertical   { name = "$STR_ALIVE_OPT_VERTICAL";   value = "Vertical"; };
+                                    class FDiagonal  { name = "$STR_ALIVE_OPT_F_DIAGONAL"; value = "FDiagonal"; };
+                                    class BDiagonal  { name = "$STR_ALIVE_OPT_B_DIAGONAL"; value = "BDiagonal"; };
+                                    class Cross      { name = "$STR_ALIVE_OPT_CROSS";      value = "Cross"; };
                             };
                     };
 
@@ -1514,7 +1514,7 @@ class CfgVehicles {
                     // asymmetric activity zones. Data feed comes from each side's OPCOM
                     // module — place a `mil_opcom` for every side you want intel from.
                     // Independent of the legacy spotrep / diary / sector toggles above.
-                    class HDR_COP : ALiVE_ModuleSubTitle { property = "ALiVE_mil_c2istar_HDR_COP"; displayName = "COP (COMMON OPERATIONAL PICTURE)"; };
+                    class HDR_COP : ALiVE_ModuleSubTitle { property = "ALiVE_mil_c2istar_HDR_COP"; displayName = "$STR_ALIVE_HDR_COP_COMMON_OPERATIONAL_PICTURE"; };
                     class commanderIntelMode : Combo
                     {
                             property = "ALiVE_MIL_C2ISTAR_commanderIntelMode";
@@ -1575,7 +1575,7 @@ class CfgVehicles {
                     };
 
                     // ---- COP layers --------------------------------------------------
-                    class HDR_COP_LAYERS : ALiVE_ModuleSubTitle { property = "ALiVE_mil_c2istar_HDR_COP_LAYERS"; displayName = "COP LAYERS"; ALiVE_showWhen[] = {{"commanderIntelMode", "not", "off"}}; };
+                    class HDR_COP_LAYERS : ALiVE_ModuleSubTitle { property = "ALiVE_mil_c2istar_HDR_COP_LAYERS"; displayName = "$STR_ALIVE_HDR_COP_LAYERS"; ALiVE_showWhen[] = {{"commanderIntelMode", "not", "off"}}; };
                     // Auto / On / Off like the other layers. It was Yes / No with Yes the default,
                     // written before the Commander Intel Mode tier, so the tier could never turn it
                     // off. A mission saved with Yes or No reads as On or Off, unchanged.
@@ -1630,7 +1630,7 @@ class CfgVehicles {
                     };
 
                     // ---- COP insurgency layers ---------------------------------------
-                    class HDR_COP_ASYM : ALiVE_ModuleSubTitle { property = "ALiVE_mil_c2istar_HDR_COP_ASYM"; displayName = "COP INSURGENCY LAYERS"; ALiVE_showWhen[] = {{"commanderIntelMode", "not", "off"}}; };
+                    class HDR_COP_ASYM : ALiVE_ModuleSubTitle { property = "ALiVE_mil_c2istar_HDR_COP_ASYM"; displayName = "$STR_ALIVE_HDR_COP_INSURGENCY_LAYERS"; ALiVE_showWhen[] = {{"commanderIntelMode", "not", "off"}}; };
                     class commanderIntelAsymmetric : Combo
                     {
                             property = "ALiVE_MIL_C2ISTAR_commanderIntelAsymmetric";
@@ -1696,7 +1696,7 @@ class CfgVehicles {
                     // OPCOM's opcom_state / tacom_state; COP renders them. Held
                     // additionally gets colour + icon styling below (its colour
                     // values are Arma CfgMarkerColors class names).
-                    class HDR_OBJ_MARKERS : ALiVE_ModuleSubTitle { property = "ALiVE_mil_c2istar_HDR_OBJ_MARKERS"; displayName = "COP MARKERS"; ALiVE_showWhen[] = {{"commanderIntelMode", "not", "off"}}; };
+                    class HDR_OBJ_MARKERS : ALiVE_ModuleSubTitle { property = "ALiVE_mil_c2istar_HDR_OBJ_MARKERS"; displayName = "$STR_ALIVE_HDR_COP_MARKERS"; ALiVE_showWhen[] = {{"commanderIntelMode", "not", "off"}}; };
                     class copShowAttack : Combo
                     {
                             property = "ALiVE_MIL_C2ISTAR_copShowAttack";
@@ -1705,7 +1705,7 @@ class CfgVehicles {
                             defaultValue = """true""";
                             typeName = "STRING";
                             expression = "_this setVariable ['copShowAttack', _value];";
-                            class Values { class Yes { name = "Yes"; value = "true"; default = 1; }; class No { name = "No"; value = "false"; }; };
+                            class Values { class Yes { name = "$STR_ALIVE_OPT_YES"; value = "true"; default = 1; }; class No { name = "$STR_ALIVE_OPT_NO"; value = "false"; }; };
                     };
                     class copAttackColour : Combo
                     {
@@ -1717,22 +1717,22 @@ class CfgVehicles {
                             expression = "_this setVariable ['copAttackColour', _value];";
                             class Values
                             {
-                                    class Black       { name = "Black";        value = "ColorBlack"; };
-                                    class Grey        { name = "Grey";         value = "ColorGrey"; };
-                                    class Red         { name = "Red";          value = "ColorRed"; default = 1; };
-                                    class Brown       { name = "Brown";        value = "ColorBrown"; };
-                                    class Orange      { name = "Orange";       value = "ColorOrange"; };
-                                    class Yellow      { name = "Yellow";       value = "ColorYellow"; };
-                                    class Khaki       { name = "Khaki";        value = "ColorKhaki"; };
-                                    class Green       { name = "Green";        value = "ColorGreen"; };
-                                    class Blue        { name = "Blue";         value = "ColorBlue"; };
-                                    class Pink        { name = "Pink";         value = "ColorPink"; };
-                                    class White       { name = "White";        value = "ColorWhite"; };
+                                    class Black       { name = "$STR_ALIVE_OPT_BLACK";        value = "ColorBlack"; };
+                                    class Grey        { name = "$STR_ALIVE_OPT_GREY";         value = "ColorGrey"; };
+                                    class Red         { name = "$STR_ALIVE_OPT_RED";          value = "ColorRed"; default = 1; };
+                                    class Brown       { name = "$STR_ALIVE_OPT_BROWN";        value = "ColorBrown"; };
+                                    class Orange      { name = "$STR_ALIVE_OPT_ORANGE";       value = "ColorOrange"; };
+                                    class Yellow      { name = "$STR_ALIVE_OPT_YELLOW";       value = "ColorYellow"; };
+                                    class Khaki       { name = "$STR_ALIVE_OPT_KHAKI";        value = "ColorKhaki"; };
+                                    class Green       { name = "$STR_ALIVE_OPT_GREEN";        value = "ColorGreen"; };
+                                    class Blue        { name = "$STR_ALIVE_OPT_BLUE";         value = "ColorBlue"; };
+                                    class Pink        { name = "$STR_ALIVE_OPT_PINK";         value = "ColorPink"; };
+                                    class White       { name = "$STR_ALIVE_OPT_WHITE";        value = "ColorWhite"; };
                                     class BLUFOR      { name = "BLUFOR";       value = "ColorWEST"; };
                                     class OPFOR       { name = "OPFOR";        value = "ColorEAST"; };
-                                    class Independent { name = "Independent";  value = "ColorGUER"; };
-                                    class Civilian    { name = "Civilian";     value = "ColorCIV"; };
-                                    class Unknown     { name = "Unknown side"; value = "ColorUNKNOWN"; };
+                                    class Independent { name = "$STR_ALIVE_OPT_INDEPENDENT";  value = "ColorGUER"; };
+                                    class Civilian    { name = "$STR_ALIVE_OPT_CIVILIAN";     value = "ColorCIV"; };
+                                    class Unknown     { name = "$STR_ALIVE_OPT_UNKNOWN_SIDE"; value = "ColorUNKNOWN"; };
                             };
                             ALiVE_showWhenAny[] = {{"copShowAttack", "is", "true"}, {"copLayerAxisArrows", "not", "off"}};
                     };
@@ -1746,13 +1746,13 @@ class CfgVehicles {
                             expression = "_this setVariable ['copAttackIcon', _value];";
                             class Values
                             {
-                                    class None         { name = "None";            value = "none"; default = 1; };
-                                    class Objective    { name = "Cross-in-circle"; value = "objective"; };
-                                    class Dot          { name = "Dot";             value = "dot"; };
-                                    class Flag         { name = "Flag";            value = "flag"; };
-                                    class Box          { name = "Box";             value = "box"; };
-                                    class Installation { name = "Installation";    value = "install"; };
-                                    class Warning      { name = "Warning";         value = "warning"; };
+                                    class None         { name = "$STR_ALIVE_OPT_NONE";            value = "none"; default = 1; };
+                                    class Objective    { name = "$STR_ALIVE_OPT_CROSS_IN_CIRCLE"; value = "objective"; };
+                                    class Dot          { name = "$STR_ALIVE_OPT_DOT";             value = "dot"; };
+                                    class Flag         { name = "$STR_ALIVE_OPT_FLAG";            value = "flag"; };
+                                    class Box          { name = "$STR_ALIVE_OPT_BOX";             value = "box"; };
+                                    class Installation { name = "$STR_ALIVE_OPT_INSTALLATION";    value = "install"; };
+                                    class Warning      { name = "$STR_ALIVE_OPT_WARNING";         value = "warning"; };
                             };
                             ALiVE_showWhen[] = {{"copShowAttack", "is", "true"}};
                     };
@@ -1764,7 +1764,7 @@ class CfgVehicles {
                             defaultValue = """true""";
                             typeName = "STRING";
                             expression = "_this setVariable ['copShowDefend', _value];";
-                            class Values { class Yes { name = "Yes"; value = "true"; default = 1; }; class No { name = "No"; value = "false"; }; };
+                            class Values { class Yes { name = "$STR_ALIVE_OPT_YES"; value = "true"; default = 1; }; class No { name = "$STR_ALIVE_OPT_NO"; value = "false"; }; };
                     };
                     class copDefendColour : Combo
                     {
@@ -1776,22 +1776,22 @@ class CfgVehicles {
                             expression = "_this setVariable ['copDefendColour', _value];";
                             class Values
                             {
-                                    class Black       { name = "Black";        value = "ColorBlack"; };
-                                    class Grey        { name = "Grey";         value = "ColorGrey"; };
-                                    class Red         { name = "Red";          value = "ColorRed"; };
-                                    class Brown       { name = "Brown";        value = "ColorBrown"; default = 1; };
-                                    class Orange      { name = "Orange";       value = "ColorOrange"; };
-                                    class Yellow      { name = "Yellow";       value = "ColorYellow"; };
-                                    class Khaki       { name = "Khaki";        value = "ColorKhaki"; };
-                                    class Green       { name = "Green";        value = "ColorGreen"; };
-                                    class Blue        { name = "Blue";         value = "ColorBlue"; };
-                                    class Pink        { name = "Pink";         value = "ColorPink"; };
-                                    class White       { name = "White";        value = "ColorWhite"; };
+                                    class Black       { name = "$STR_ALIVE_OPT_BLACK";        value = "ColorBlack"; };
+                                    class Grey        { name = "$STR_ALIVE_OPT_GREY";         value = "ColorGrey"; };
+                                    class Red         { name = "$STR_ALIVE_OPT_RED";          value = "ColorRed"; };
+                                    class Brown       { name = "$STR_ALIVE_OPT_BROWN";        value = "ColorBrown"; default = 1; };
+                                    class Orange      { name = "$STR_ALIVE_OPT_ORANGE";       value = "ColorOrange"; };
+                                    class Yellow      { name = "$STR_ALIVE_OPT_YELLOW";       value = "ColorYellow"; };
+                                    class Khaki       { name = "$STR_ALIVE_OPT_KHAKI";        value = "ColorKhaki"; };
+                                    class Green       { name = "$STR_ALIVE_OPT_GREEN";        value = "ColorGreen"; };
+                                    class Blue        { name = "$STR_ALIVE_OPT_BLUE";         value = "ColorBlue"; };
+                                    class Pink        { name = "$STR_ALIVE_OPT_PINK";         value = "ColorPink"; };
+                                    class White       { name = "$STR_ALIVE_OPT_WHITE";        value = "ColorWhite"; };
                                     class BLUFOR      { name = "BLUFOR";       value = "ColorWEST"; };
                                     class OPFOR       { name = "OPFOR";        value = "ColorEAST"; };
-                                    class Independent { name = "Independent";  value = "ColorGUER"; };
-                                    class Civilian    { name = "Civilian";     value = "ColorCIV"; };
-                                    class Unknown     { name = "Unknown side"; value = "ColorUNKNOWN"; };
+                                    class Independent { name = "$STR_ALIVE_OPT_INDEPENDENT";  value = "ColorGUER"; };
+                                    class Civilian    { name = "$STR_ALIVE_OPT_CIVILIAN";     value = "ColorCIV"; };
+                                    class Unknown     { name = "$STR_ALIVE_OPT_UNKNOWN_SIDE"; value = "ColorUNKNOWN"; };
                             };
                             ALiVE_showWhen[] = {{"copShowDefend", "is", "true"}};
                     };
@@ -1805,13 +1805,13 @@ class CfgVehicles {
                             expression = "_this setVariable ['copDefendIcon', _value];";
                             class Values
                             {
-                                    class None         { name = "None";            value = "none"; default = 1; };
-                                    class Objective    { name = "Cross-in-circle"; value = "objective"; };
-                                    class Dot          { name = "Dot";             value = "dot"; };
-                                    class Flag         { name = "Flag";            value = "flag"; };
-                                    class Box          { name = "Box";             value = "box"; };
-                                    class Installation { name = "Installation";    value = "install"; };
-                                    class Warning      { name = "Warning";         value = "warning"; };
+                                    class None         { name = "$STR_ALIVE_OPT_NONE";            value = "none"; default = 1; };
+                                    class Objective    { name = "$STR_ALIVE_OPT_CROSS_IN_CIRCLE"; value = "objective"; };
+                                    class Dot          { name = "$STR_ALIVE_OPT_DOT";             value = "dot"; };
+                                    class Flag         { name = "$STR_ALIVE_OPT_FLAG";            value = "flag"; };
+                                    class Box          { name = "$STR_ALIVE_OPT_BOX";             value = "box"; };
+                                    class Installation { name = "$STR_ALIVE_OPT_INSTALLATION";    value = "install"; };
+                                    class Warning      { name = "$STR_ALIVE_OPT_WARNING";         value = "warning"; };
                             };
                             ALiVE_showWhen[] = {{"copShowDefend", "is", "true"}};
                     };
@@ -1823,7 +1823,7 @@ class CfgVehicles {
                             defaultValue = """true""";
                             typeName = "STRING";
                             expression = "_this setVariable ['copShowRecon', _value];";
-                            class Values { class Yes { name = "Yes"; value = "true"; default = 1; }; class No { name = "No"; value = "false"; }; };
+                            class Values { class Yes { name = "$STR_ALIVE_OPT_YES"; value = "true"; default = 1; }; class No { name = "$STR_ALIVE_OPT_NO"; value = "false"; }; };
                     };
                     class copReconColour : Combo
                     {
@@ -1835,22 +1835,22 @@ class CfgVehicles {
                             expression = "_this setVariable ['copReconColour', _value];";
                             class Values
                             {
-                                    class Black       { name = "Black";        value = "ColorBlack"; };
-                                    class Grey        { name = "Grey";         value = "ColorGrey"; };
-                                    class Red         { name = "Red";          value = "ColorRed"; };
-                                    class Brown       { name = "Brown";        value = "ColorBrown"; };
-                                    class Orange      { name = "Orange";       value = "ColorOrange"; };
-                                    class Yellow      { name = "Yellow";       value = "ColorYellow"; default = 1; };
-                                    class Khaki       { name = "Khaki";        value = "ColorKhaki"; };
-                                    class Green       { name = "Green";        value = "ColorGreen"; };
-                                    class Blue        { name = "Blue";         value = "ColorBlue"; };
-                                    class Pink        { name = "Pink";         value = "ColorPink"; };
-                                    class White       { name = "White";        value = "ColorWhite"; };
+                                    class Black       { name = "$STR_ALIVE_OPT_BLACK";        value = "ColorBlack"; };
+                                    class Grey        { name = "$STR_ALIVE_OPT_GREY";         value = "ColorGrey"; };
+                                    class Red         { name = "$STR_ALIVE_OPT_RED";          value = "ColorRed"; };
+                                    class Brown       { name = "$STR_ALIVE_OPT_BROWN";        value = "ColorBrown"; };
+                                    class Orange      { name = "$STR_ALIVE_OPT_ORANGE";       value = "ColorOrange"; };
+                                    class Yellow      { name = "$STR_ALIVE_OPT_YELLOW";       value = "ColorYellow"; default = 1; };
+                                    class Khaki       { name = "$STR_ALIVE_OPT_KHAKI";        value = "ColorKhaki"; };
+                                    class Green       { name = "$STR_ALIVE_OPT_GREEN";        value = "ColorGreen"; };
+                                    class Blue        { name = "$STR_ALIVE_OPT_BLUE";         value = "ColorBlue"; };
+                                    class Pink        { name = "$STR_ALIVE_OPT_PINK";         value = "ColorPink"; };
+                                    class White       { name = "$STR_ALIVE_OPT_WHITE";        value = "ColorWhite"; };
                                     class BLUFOR      { name = "BLUFOR";       value = "ColorWEST"; };
                                     class OPFOR       { name = "OPFOR";        value = "ColorEAST"; };
-                                    class Independent { name = "Independent";  value = "ColorGUER"; };
-                                    class Civilian    { name = "Civilian";     value = "ColorCIV"; };
-                                    class Unknown     { name = "Unknown side"; value = "ColorUNKNOWN"; };
+                                    class Independent { name = "$STR_ALIVE_OPT_INDEPENDENT";  value = "ColorGUER"; };
+                                    class Civilian    { name = "$STR_ALIVE_OPT_CIVILIAN";     value = "ColorCIV"; };
+                                    class Unknown     { name = "$STR_ALIVE_OPT_UNKNOWN_SIDE"; value = "ColorUNKNOWN"; };
                             };
                             ALiVE_showWhen[] = {{"copShowRecon", "is", "true"}};
                     };
@@ -1864,13 +1864,13 @@ class CfgVehicles {
                             expression = "_this setVariable ['copReconIcon', _value];";
                             class Values
                             {
-                                    class None         { name = "None";            value = "none"; default = 1; };
-                                    class Objective    { name = "Cross-in-circle"; value = "objective"; };
-                                    class Dot          { name = "Dot";             value = "dot"; };
-                                    class Flag         { name = "Flag";            value = "flag"; };
-                                    class Box          { name = "Box";             value = "box"; };
-                                    class Installation { name = "Installation";    value = "install"; };
-                                    class Warning      { name = "Warning";         value = "warning"; };
+                                    class None         { name = "$STR_ALIVE_OPT_NONE";            value = "none"; default = 1; };
+                                    class Objective    { name = "$STR_ALIVE_OPT_CROSS_IN_CIRCLE"; value = "objective"; };
+                                    class Dot          { name = "$STR_ALIVE_OPT_DOT";             value = "dot"; };
+                                    class Flag         { name = "$STR_ALIVE_OPT_FLAG";            value = "flag"; };
+                                    class Box          { name = "$STR_ALIVE_OPT_BOX";             value = "box"; };
+                                    class Installation { name = "$STR_ALIVE_OPT_INSTALLATION";    value = "install"; };
+                                    class Warning      { name = "$STR_ALIVE_OPT_WARNING";         value = "warning"; };
                             };
                             ALiVE_showWhen[] = {{"copShowRecon", "is", "true"}};
                     };
@@ -1882,7 +1882,7 @@ class CfgVehicles {
                             defaultValue = """false""";
                             typeName = "STRING";
                             expression = "_this setVariable ['copShowReserve', _value];";
-                            class Values { class Yes { name = "Yes"; value = "true"; }; class No { name = "No"; value = "false"; default = 1; }; };
+                            class Values { class Yes { name = "$STR_ALIVE_OPT_YES"; value = "true"; }; class No { name = "$STR_ALIVE_OPT_NO"; value = "false"; default = 1; }; };
                     };
                     class copReserveColour : Combo
                     {
@@ -1894,22 +1894,22 @@ class CfgVehicles {
                             expression = "_this setVariable ['copReserveColour', _value];";
                             class Values
                             {
-                                    class Black       { name = "Black";        value = "ColorBlack"; };
-                                    class Grey        { name = "Grey";         value = "ColorGrey"; default = 1; };
-                                    class Red         { name = "Red";          value = "ColorRed"; };
-                                    class Brown       { name = "Brown";        value = "ColorBrown"; };
-                                    class Orange      { name = "Orange";       value = "ColorOrange"; };
-                                    class Yellow      { name = "Yellow";       value = "ColorYellow"; };
-                                    class Khaki       { name = "Khaki";        value = "ColorKhaki"; };
-                                    class Green       { name = "Green";        value = "ColorGreen"; };
-                                    class Blue        { name = "Blue";         value = "ColorBlue"; };
-                                    class Pink        { name = "Pink";         value = "ColorPink"; };
-                                    class White       { name = "White";        value = "ColorWhite"; };
+                                    class Black       { name = "$STR_ALIVE_OPT_BLACK";        value = "ColorBlack"; };
+                                    class Grey        { name = "$STR_ALIVE_OPT_GREY";         value = "ColorGrey"; default = 1; };
+                                    class Red         { name = "$STR_ALIVE_OPT_RED";          value = "ColorRed"; };
+                                    class Brown       { name = "$STR_ALIVE_OPT_BROWN";        value = "ColorBrown"; };
+                                    class Orange      { name = "$STR_ALIVE_OPT_ORANGE";       value = "ColorOrange"; };
+                                    class Yellow      { name = "$STR_ALIVE_OPT_YELLOW";       value = "ColorYellow"; };
+                                    class Khaki       { name = "$STR_ALIVE_OPT_KHAKI";        value = "ColorKhaki"; };
+                                    class Green       { name = "$STR_ALIVE_OPT_GREEN";        value = "ColorGreen"; };
+                                    class Blue        { name = "$STR_ALIVE_OPT_BLUE";         value = "ColorBlue"; };
+                                    class Pink        { name = "$STR_ALIVE_OPT_PINK";         value = "ColorPink"; };
+                                    class White       { name = "$STR_ALIVE_OPT_WHITE";        value = "ColorWhite"; };
                                     class BLUFOR      { name = "BLUFOR";       value = "ColorWEST"; };
                                     class OPFOR       { name = "OPFOR";        value = "ColorEAST"; };
-                                    class Independent { name = "Independent";  value = "ColorGUER"; };
-                                    class Civilian    { name = "Civilian";     value = "ColorCIV"; };
-                                    class Unknown     { name = "Unknown side"; value = "ColorUNKNOWN"; };
+                                    class Independent { name = "$STR_ALIVE_OPT_INDEPENDENT";  value = "ColorGUER"; };
+                                    class Civilian    { name = "$STR_ALIVE_OPT_CIVILIAN";     value = "ColorCIV"; };
+                                    class Unknown     { name = "$STR_ALIVE_OPT_UNKNOWN_SIDE"; value = "ColorUNKNOWN"; };
                             };
                             ALiVE_showWhen[] = {{"copShowReserve", "is", "true"}};
                     };
@@ -1923,13 +1923,13 @@ class CfgVehicles {
                             expression = "_this setVariable ['copReserveIcon', _value];";
                             class Values
                             {
-                                    class None         { name = "None";            value = "none"; default = 1; };
-                                    class Objective    { name = "Cross-in-circle"; value = "objective"; };
-                                    class Dot          { name = "Dot";             value = "dot"; };
-                                    class Flag         { name = "Flag";            value = "flag"; };
-                                    class Box          { name = "Box";             value = "box"; };
-                                    class Installation { name = "Installation";    value = "install"; };
-                                    class Warning      { name = "Warning";         value = "warning"; };
+                                    class None         { name = "$STR_ALIVE_OPT_NONE";            value = "none"; default = 1; };
+                                    class Objective    { name = "$STR_ALIVE_OPT_CROSS_IN_CIRCLE"; value = "objective"; };
+                                    class Dot          { name = "$STR_ALIVE_OPT_DOT";             value = "dot"; };
+                                    class Flag         { name = "$STR_ALIVE_OPT_FLAG";            value = "flag"; };
+                                    class Box          { name = "$STR_ALIVE_OPT_BOX";             value = "box"; };
+                                    class Installation { name = "$STR_ALIVE_OPT_INSTALLATION";    value = "install"; };
+                                    class Warning      { name = "$STR_ALIVE_OPT_WARNING";         value = "warning"; };
                             };
                             ALiVE_showWhen[] = {{"copShowReserve", "is", "true"}};
                     };
@@ -1943,8 +1943,8 @@ class CfgVehicles {
                             expression = "_this setVariable ['copShowHeld', _value];";
                             class Values
                             {
-                                    class Yes { name = "Yes"; value = "true"; default = 1; };
-                                    class No  { name = "No";  value = "false"; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = "true"; default = 1; };
+                                    class No  { name = "$STR_ALIVE_OPT_NO";  value = "false"; };
                             };
                     };
                     // Held colour is split per holding side so friendly /
@@ -1961,22 +1961,22 @@ class CfgVehicles {
                             expression = "_this setVariable ['copHeldColourWest', _value];";
                             class Values
                             {
-                                    class Black       { name = "Black";        value = "ColorBlack"; };
-                                    class Grey        { name = "Grey";         value = "ColorGrey"; };
-                                    class Red         { name = "Red";          value = "ColorRed"; };
-                                    class Brown       { name = "Brown";        value = "ColorBrown"; };
-                                    class Orange      { name = "Orange";       value = "ColorOrange"; };
-                                    class Yellow      { name = "Yellow";       value = "ColorYellow"; };
-                                    class Khaki       { name = "Khaki";        value = "ColorKhaki"; };
-                                    class Green       { name = "Green";        value = "ColorGreen"; };
-                                    class Blue        { name = "Blue";         value = "ColorBlue"; };
-                                    class Pink        { name = "Pink";         value = "ColorPink"; };
-                                    class White       { name = "White";        value = "ColorWhite"; };
+                                    class Black       { name = "$STR_ALIVE_OPT_BLACK";        value = "ColorBlack"; };
+                                    class Grey        { name = "$STR_ALIVE_OPT_GREY";         value = "ColorGrey"; };
+                                    class Red         { name = "$STR_ALIVE_OPT_RED";          value = "ColorRed"; };
+                                    class Brown       { name = "$STR_ALIVE_OPT_BROWN";        value = "ColorBrown"; };
+                                    class Orange      { name = "$STR_ALIVE_OPT_ORANGE";       value = "ColorOrange"; };
+                                    class Yellow      { name = "$STR_ALIVE_OPT_YELLOW";       value = "ColorYellow"; };
+                                    class Khaki       { name = "$STR_ALIVE_OPT_KHAKI";        value = "ColorKhaki"; };
+                                    class Green       { name = "$STR_ALIVE_OPT_GREEN";        value = "ColorGreen"; };
+                                    class Blue        { name = "$STR_ALIVE_OPT_BLUE";         value = "ColorBlue"; };
+                                    class Pink        { name = "$STR_ALIVE_OPT_PINK";         value = "ColorPink"; };
+                                    class White       { name = "$STR_ALIVE_OPT_WHITE";        value = "ColorWhite"; };
                                     class BLUFOR      { name = "BLUFOR";       value = "ColorWEST"; default = 1; };
                                     class OPFOR       { name = "OPFOR";        value = "ColorEAST"; };
-                                    class Independent { name = "Independent";  value = "ColorGUER"; };
-                                    class Civilian    { name = "Civilian";     value = "ColorCIV"; };
-                                    class Unknown     { name = "Unknown side"; value = "ColorUNKNOWN"; };
+                                    class Independent { name = "$STR_ALIVE_OPT_INDEPENDENT";  value = "ColorGUER"; };
+                                    class Civilian    { name = "$STR_ALIVE_OPT_CIVILIAN";     value = "ColorCIV"; };
+                                    class Unknown     { name = "$STR_ALIVE_OPT_UNKNOWN_SIDE"; value = "ColorUNKNOWN"; };
                             };
                             ALiVE_showWhen[] = {{"copShowHeld", "is", "true"}};
                     };
@@ -1990,22 +1990,22 @@ class CfgVehicles {
                             expression = "_this setVariable ['copHeldColourEast', _value];";
                             class Values
                             {
-                                    class Black       { name = "Black";        value = "ColorBlack"; };
-                                    class Grey        { name = "Grey";         value = "ColorGrey"; };
-                                    class Red         { name = "Red";          value = "ColorRed"; };
-                                    class Brown       { name = "Brown";        value = "ColorBrown"; };
-                                    class Orange      { name = "Orange";       value = "ColorOrange"; };
-                                    class Yellow      { name = "Yellow";       value = "ColorYellow"; };
-                                    class Khaki       { name = "Khaki";        value = "ColorKhaki"; };
-                                    class Green       { name = "Green";        value = "ColorGreen"; };
-                                    class Blue        { name = "Blue";         value = "ColorBlue"; };
-                                    class Pink        { name = "Pink";         value = "ColorPink"; };
-                                    class White       { name = "White";        value = "ColorWhite"; };
+                                    class Black       { name = "$STR_ALIVE_OPT_BLACK";        value = "ColorBlack"; };
+                                    class Grey        { name = "$STR_ALIVE_OPT_GREY";         value = "ColorGrey"; };
+                                    class Red         { name = "$STR_ALIVE_OPT_RED";          value = "ColorRed"; };
+                                    class Brown       { name = "$STR_ALIVE_OPT_BROWN";        value = "ColorBrown"; };
+                                    class Orange      { name = "$STR_ALIVE_OPT_ORANGE";       value = "ColorOrange"; };
+                                    class Yellow      { name = "$STR_ALIVE_OPT_YELLOW";       value = "ColorYellow"; };
+                                    class Khaki       { name = "$STR_ALIVE_OPT_KHAKI";        value = "ColorKhaki"; };
+                                    class Green       { name = "$STR_ALIVE_OPT_GREEN";        value = "ColorGreen"; };
+                                    class Blue        { name = "$STR_ALIVE_OPT_BLUE";         value = "ColorBlue"; };
+                                    class Pink        { name = "$STR_ALIVE_OPT_PINK";         value = "ColorPink"; };
+                                    class White       { name = "$STR_ALIVE_OPT_WHITE";        value = "ColorWhite"; };
                                     class BLUFOR      { name = "BLUFOR";       value = "ColorWEST"; };
                                     class OPFOR       { name = "OPFOR";        value = "ColorEAST"; default = 1; };
-                                    class Independent { name = "Independent";  value = "ColorGUER"; };
-                                    class Civilian    { name = "Civilian";     value = "ColorCIV"; };
-                                    class Unknown     { name = "Unknown side"; value = "ColorUNKNOWN"; };
+                                    class Independent { name = "$STR_ALIVE_OPT_INDEPENDENT";  value = "ColorGUER"; };
+                                    class Civilian    { name = "$STR_ALIVE_OPT_CIVILIAN";     value = "ColorCIV"; };
+                                    class Unknown     { name = "$STR_ALIVE_OPT_UNKNOWN_SIDE"; value = "ColorUNKNOWN"; };
                             };
                             ALiVE_showWhen[] = {{"copShowHeld", "is", "true"}};
                     };
@@ -2019,22 +2019,22 @@ class CfgVehicles {
                             expression = "_this setVariable ['copHeldColourGuer', _value];";
                             class Values
                             {
-                                    class Black       { name = "Black";        value = "ColorBlack"; };
-                                    class Grey        { name = "Grey";         value = "ColorGrey"; };
-                                    class Red         { name = "Red";          value = "ColorRed"; };
-                                    class Brown       { name = "Brown";        value = "ColorBrown"; };
-                                    class Orange      { name = "Orange";       value = "ColorOrange"; };
-                                    class Yellow      { name = "Yellow";       value = "ColorYellow"; };
-                                    class Khaki       { name = "Khaki";        value = "ColorKhaki"; };
-                                    class Green       { name = "Green";        value = "ColorGreen"; };
-                                    class Blue        { name = "Blue";         value = "ColorBlue"; };
-                                    class Pink        { name = "Pink";         value = "ColorPink"; };
-                                    class White       { name = "White";        value = "ColorWhite"; };
+                                    class Black       { name = "$STR_ALIVE_OPT_BLACK";        value = "ColorBlack"; };
+                                    class Grey        { name = "$STR_ALIVE_OPT_GREY";         value = "ColorGrey"; };
+                                    class Red         { name = "$STR_ALIVE_OPT_RED";          value = "ColorRed"; };
+                                    class Brown       { name = "$STR_ALIVE_OPT_BROWN";        value = "ColorBrown"; };
+                                    class Orange      { name = "$STR_ALIVE_OPT_ORANGE";       value = "ColorOrange"; };
+                                    class Yellow      { name = "$STR_ALIVE_OPT_YELLOW";       value = "ColorYellow"; };
+                                    class Khaki       { name = "$STR_ALIVE_OPT_KHAKI";        value = "ColorKhaki"; };
+                                    class Green       { name = "$STR_ALIVE_OPT_GREEN";        value = "ColorGreen"; };
+                                    class Blue        { name = "$STR_ALIVE_OPT_BLUE";         value = "ColorBlue"; };
+                                    class Pink        { name = "$STR_ALIVE_OPT_PINK";         value = "ColorPink"; };
+                                    class White       { name = "$STR_ALIVE_OPT_WHITE";        value = "ColorWhite"; };
                                     class BLUFOR      { name = "BLUFOR";       value = "ColorWEST"; };
                                     class OPFOR       { name = "OPFOR";        value = "ColorEAST"; };
-                                    class Independent { name = "Independent";  value = "ColorGUER"; default = 1; };
-                                    class Civilian    { name = "Civilian";     value = "ColorCIV"; };
-                                    class Unknown     { name = "Unknown side"; value = "ColorUNKNOWN"; };
+                                    class Independent { name = "$STR_ALIVE_OPT_INDEPENDENT";  value = "ColorGUER"; default = 1; };
+                                    class Civilian    { name = "$STR_ALIVE_OPT_CIVILIAN";     value = "ColorCIV"; };
+                                    class Unknown     { name = "$STR_ALIVE_OPT_UNKNOWN_SIDE"; value = "ColorUNKNOWN"; };
                             };
                             ALiVE_showWhen[] = {{"copShowHeld", "is", "true"}};
                     };
@@ -2048,12 +2048,12 @@ class CfgVehicles {
                             expression = "_this setVariable ['copHeldIcon', _value];";
                             class Values
                             {
-                                    class Objective    { name = "Cross-in-circle"; value = "objective"; };
-                                    class Dot          { name = "Dot";             value = "dot"; default = 1; };
-                                    class Flag         { name = "Flag";            value = "flag"; };
-                                    class Box          { name = "Box";             value = "box"; };
-                                    class Installation { name = "Installation";    value = "install"; };
-                                    class Warning      { name = "Warning";         value = "warning"; };
+                                    class Objective    { name = "$STR_ALIVE_OPT_CROSS_IN_CIRCLE"; value = "objective"; };
+                                    class Dot          { name = "$STR_ALIVE_OPT_DOT";             value = "dot"; default = 1; };
+                                    class Flag         { name = "$STR_ALIVE_OPT_FLAG";            value = "flag"; };
+                                    class Box          { name = "$STR_ALIVE_OPT_BOX";             value = "box"; };
+                                    class Installation { name = "$STR_ALIVE_OPT_INSTALLATION";    value = "install"; };
+                                    class Warning      { name = "$STR_ALIVE_OPT_WARNING";         value = "warning"; };
                             };
                             ALiVE_showWhen[] = {{"copShowHeld", "is", "true"}};
                     };

@@ -7,7 +7,7 @@ class ALiVE_orbatCreator_interface_groupEditor {
 
         class header_background : orbatCreator_common_header_green {};
         class header_interfaceTitle : orbatCreator_common_header_interfaceTitle {
-            text = "Group Editor";
+            text = "$STR_ALIVE_WIN_GROUP_EDITOR";
         };
         class header_banner : orbatCreator_common_header_banner {};
 
@@ -15,7 +15,7 @@ class ALiVE_orbatCreator_interface_groupEditor {
 
         class groupEditor_title_faction : orbatCreator_RscText {
             idc = 11004;
-            text = "Faction:";
+            text = "$STR_ALIVE_WIN_FACTION_2";
             x = 0.0114583 * safezoneW + safezoneX;
             y = 0.094 * safezoneH + safezoneY;
             w = 0.0802083 * safezoneW;
@@ -26,7 +26,7 @@ class ALiVE_orbatCreator_interface_groupEditor {
         class groupEditor_availableAssets_header: orbatCreator_RscText {
             idc = 11005;
             style = 0 + 0x02;
-            text = "Available Assets";
+            text = "$STR_ALIVE_WIN_AVAILABLE_ASSETS";
             x = 0.0114583 * safezoneW + safezoneX;
             y = 0.185 * safezoneH + safezoneY;
             w = 0.196875 * safezoneW;
@@ -37,7 +37,7 @@ class ALiVE_orbatCreator_interface_groupEditor {
         class groupEditor_availableGroups_header: orbatCreator_RscText {
             idc = 11006;
             style = 0 + 0x02;
-            text = "Groups";
+            text = "$STR_ALIVE_WIN_GROUPS";
             x = 0.791667 * safezoneW + safezoneX;
             y = 0.185 * safezoneH + safezoneY;
             w = 0.196875 * safezoneW;
@@ -47,7 +47,7 @@ class ALiVE_orbatCreator_interface_groupEditor {
 
         class groupEditor_selectedGroup_header: orbatCreator_RscText {
             idc = 11007;
-            text = "Selected Group";
+            text = "$STR_ALIVE_WIN_SELECTED_GROUP";
             x = 0.244792 * safezoneW + safezoneX;
             y = 0.781 * safezoneH + safezoneY;
             w = 0.510417 * safezoneW;
@@ -244,7 +244,7 @@ class ALiVE_orbatCreator_interface_createGroup {
 
         class header : orbatCreator_common_popup_header {
             idc = 12002;
-            text = "Create Group";
+            text = "$STR_ALIVE_WIN_CREATE_GROUP";
         };
 
         class background : orbatCreator_common_popup_background {
@@ -294,7 +294,7 @@ class ALiVE_orbatCreator_interface_createGroup {
 
                 class general_title : orbatCreator_common_popup_attribute_title {
                     idc = 12010;
-                    text = "General";
+                    text = "$STR_ALIVE_WIN_GENERAL";
                     x = 0.005 * safezoneW;
                     y = 0.02 * safezoneH;
                     w = 0.125 * safezoneW;
@@ -303,7 +303,7 @@ class ALiVE_orbatCreator_interface_createGroup {
 
                 class displayName_title : orbatCreator_common_popup_attribute_subtitle {
                     idc = 12011;
-                    text = "Display Name";
+                    text = "$STR_ALIVE_WIN_DISPLAY_NAME";
                     x = 0.033 * safezoneW;
                     y = 0.09 * safezoneH;
                     w = 0.125 * safezoneW;
@@ -321,7 +321,7 @@ class ALiVE_orbatCreator_interface_createGroup {
 
                 class className_title : orbatCreator_common_popup_attribute_subtitle {
                     idc = 12013;
-                    text = "Class Name";
+                    text = "$STR_ALIVE_WIN_CLASS_NAME";
                     x = 0.033 * safezoneW;
                     y = 0.145 * safezoneH;
                     w = 0.125 * safezoneW;
@@ -339,8 +339,8 @@ class ALiVE_orbatCreator_interface_createGroup {
 
                 class className_button_generateClassname : orbatCreator_RscButton {
                     idc = 12015;
-                    text = "Generate Classname";
-                    tooltip = "Generate a classname based on the side and display name of the group";
+                    text = "$STR_ALIVE_WIN_GENERATE_CLASSNAME";
+                    tooltip = "$STR_ALIVE_TIP_GENERATE_A_CLASSNAME_BASED_ON_THE_SIDE_AND_D";
                     x = 0.172 * safezoneW;
                     y = 0.205 * safezoneH;
                     w = 0.225 * safezoneW;
@@ -360,7 +360,7 @@ class ALiVE_orbatCreator_interface_createGroup {
 
                 class category_title_main : orbatCreator_common_popup_attribute_title {
                     idc = 12017;
-                    text = "Category";
+                    text = "$STR_ALIVE_WIN_CATEGORY";
                     x = 0.005 * safezoneW;
                     y = 0.30 * safezoneH;
                     w = 0.125 * safezoneW;
@@ -369,7 +369,7 @@ class ALiVE_orbatCreator_interface_createGroup {
 
                 class category_title : orbatCreator_common_popup_attribute_subtitle {
                     idc = 12018;
-                    text = "Category";
+                    text = "$STR_ALIVE_WIN_CATEGORY";
                     x = 0.033 * safezoneW;
                     y = 0.370 * safezoneH;
                     w = 0.125 * safezoneW;
@@ -397,7 +397,7 @@ class ALiVE_orbatCreator_interface_createGroup {
 
                 class appearance_title : orbatCreator_common_popup_attribute_title {
                     idc = 12021;
-                    text = "Appearance";
+                    text = "$STR_ALIVE_WIN_APPEARANCE";
                     x = 0.005 * safezoneW;
                     y = 0.457 * safezoneH;
                     w = 0.125 * safezoneW;
@@ -406,8 +406,8 @@ class ALiVE_orbatCreator_interface_createGroup {
 
                 class icon_title : orbatCreator_common_popup_attribute_subtitle {
                     idc = 12022;
-                    text = "Icon";
-                    tooltip = "Icon that will be displayed next to the group in the editor";
+                    text = "$STR_ALIVE_WIN_ICON";
+                    tooltip = "$STR_ALIVE_TIP_ICON_THAT_WILL_BE_DISPLAYED_NEXT_TO_THE_GROU";
                     x = 0.033 * safezoneW;
                     y = 0.527 * safezoneH;
                     w = 0.125 * safezoneW;
@@ -448,7 +448,7 @@ class ALiVE_orbatCreator_interface_createGroup {
         class createGroup_header: orbatCreator_RscText {
             idc = 12002;
 
-            text = "Create Group";
+            text = "$STR_ALIVE_WIN_CREATE_GROUP";
             x = 0.325 * safezoneW + safezoneX;
             y = 0.2354 * safezoneH + safezoneY;
             w = 0.30625 * safezoneW;
@@ -479,7 +479,7 @@ class ALiVE_orbatCreator_interface_createGroup {
         class createGroup_input_category_title: orbatCreator_RscText {
             idc = 12005;
 
-            text = "Category";
+            text = "$STR_ALIVE_WIN_CATEGORY";
             x = 0.339583 * safezoneW + safezoneX;
             y = 0.486 * safezoneH + safezoneY;
             w = 0.0875 * safezoneW;
@@ -489,7 +489,7 @@ class ALiVE_orbatCreator_interface_createGroup {
         class createGroup_input_icon_title: orbatCreator_RscText {
             idc = 12013;
 
-            text = "Icon";
+            text = "$STR_ALIVE_WIN_ICON";
             x = 0.339583 * safezoneW + safezoneX;
             y = 0.57 * safezoneH + safezoneY;
             w = 0.0875 * safezoneW;
@@ -549,7 +549,7 @@ class ALiVE_orbatCreator_interface_createGroup {
 
         class createGroup_input_button_cancel: orbatCreator_RscButton {
             idc = 12010;
-            text = "Cancel";
+            text = "$STR_ALIVE_WIN_CANCEL";
             x = 0.325 * safezoneW + safezoneX;
             y = 0.752 * safezoneH + safezoneY;
             w = 0.145833 * safezoneW;
@@ -595,7 +595,7 @@ class ALiVE_orbatCreator_interface_editGroup : ALiVE_orbatCreator_interface_crea
 
         class header : orbatCreator_common_popup_header {
             idc = 12002;
-            text = "Edit Group";
+            text = "$STR_ALIVE_WIN_EDIT_GROUP";
         };
 
         class background : orbatCreator_common_popup_background {

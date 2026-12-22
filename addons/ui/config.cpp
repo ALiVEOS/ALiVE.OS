@@ -131,7 +131,7 @@ class RscDisplayMPInterrupt: RscStandardDisplay
         {
             idc = 599;
             style = 0;
-            text = "ALiVE Menu";
+            text = "$STR_ALIVE_WIN_ALIVE_MENU";
             x = "1 *             (((safezoneW / safezoneH) min 1.2) /40) + safezoneX + (16 * (((safezoneW / safezoneH) min 1.2) /40))";
             y = "17.5 *             (            (            ((safezoneW / safezoneH) min 1.2) / 1.2) / 25) +             (safezoneY + safezoneH -             (            ((safezoneW / safezoneH) min 1.2) / 1.2))";
             w = "15 *             (            ((safezoneW / safezoneH) min 1.2) / 40)";
@@ -141,7 +141,7 @@ class RscDisplayMPInterrupt: RscStandardDisplay
         class ALiVEButtonServerSave: RscButtonMenu
         {
             idc = 195;
-            text = "SERVER SAVE AND EXIT (Admin Only)";
+            text = "$STR_ALIVE_WIN_SERVER_SAVE_AND_EXIT_ADMIN_ONLY";
             x = "1 *             (((safezoneW / safezoneH) min 1.2) /40) + safezoneX + (16 * (((safezoneW / safezoneH) min 1.2) /40))";
             y = "18.6 *             (            (            ((safezoneW / safezoneH) min 1.2) / 1.2) / 25) +             (safezoneY + safezoneH -             (            ((safezoneW / safezoneH) min 1.2) / 1.2))";
             w = "15 *             (            ((safezoneW / safezoneH) min 1.2) / 40)";
@@ -150,7 +150,7 @@ class RscDisplayMPInterrupt: RscStandardDisplay
         class ALiVEButtonServerAbort: RscButtonMenu
         {
             idc = 196;
-            text = "SERVER EXIT (Admin Only)";
+            text = "$STR_ALIVE_WIN_SERVER_EXIT_ADMIN_ONLY";
             x = "1 *             (((safezoneW / safezoneH) min 1.2) /40) + safezoneX + (16 * (((safezoneW / safezoneH) min 1.2) /40))";
             y = "19.7 *             (            (            ((safezoneW / safezoneH) min 1.2) / 1.2) / 25) +             (safezoneY + safezoneH -             (            ((safezoneW / safezoneH) min 1.2) / 1.2))";
             w = "15 *             (            ((safezoneW / safezoneH) min 1.2) / 40)";
@@ -159,7 +159,7 @@ class RscDisplayMPInterrupt: RscStandardDisplay
         class ALiVEButtonSave: RscButtonMenu
         {
             idc = 198;
-            text = "PLAYER EXIT";
+            text = "$STR_ALIVE_WIN_PLAYER_EXIT";
             x = "1 *             (((safezoneW / safezoneH) min 1.2) /40) + safezoneX + (16 * (((safezoneW / safezoneH) min 1.2) /40))";
             y = "20.8 *             (            (            ((safezoneW / safezoneH) min 1.2) / 1.2) / 25) +             (safezoneY + safezoneH -             (            ((safezoneW / safezoneH) min 1.2) / 1.2))";
             w = "15 *             (            ((safezoneW / safezoneH) min 1.2) / 40)";
@@ -182,7 +182,7 @@ class RscDisplayInterrupt: RscStandardDisplay
         {
             idc = 599;
             style = 0;
-            text = "ALiVE Menu";
+            text = "$STR_ALIVE_WIN_ALIVE_MENU";
             x = "1 *             (((safezoneW / safezoneH) min 1.2) /40) + safezoneX + (16 * (((safezoneW / safezoneH) min 1.2) /40))";
             y = "17.5 *             (            (            ((safezoneW / safezoneH) min 1.2) / 1.2) / 25) +             (safezoneY + safezoneH -             (            ((safezoneW / safezoneH) min 1.2) / 1.2))";
             w = "15 *             (            ((safezoneW / safezoneH) min 1.2) / 40)";
@@ -192,7 +192,7 @@ class RscDisplayInterrupt: RscStandardDisplay
         class ALiVEButtonSPSave: RscButtonMenu
         {
             idc = 195;
-            text = "ALiVE SAVE (Single Player)";
+            text = "$STR_ALIVE_WIN_ALIVE_SAVE_SINGLE_PLAYER";
             x = "1 *             (((safezoneW / safezoneH) min 1.2) /40) + safezoneX + (16 * (((safezoneW / safezoneH) min 1.2) /40))";
             y = "18.6 *             (            (            ((safezoneW / safezoneH) min 1.2) / 1.2) / 25) +             (safezoneY + safezoneH -             (            ((safezoneW / safezoneH) min 1.2) / 1.2))";
             w = "15 *             (            ((safezoneW / safezoneH) min 1.2) / 40)";
@@ -209,36 +209,36 @@ class CfgDebriefing
 {  
     class Saved
     {
-        title = "Player Progress Saved";
+        title = "$STR_ALIVE_WIN_PLAYER_PROGRESS_SAVED";
         subtitle = "";
-        description = "You have saved your mission progress.";
+        description = "$STR_ALIVE_WIN_YOU_HAVE_SAVED_YOUR_MISSION_PROGRESS";
         pictureBackground = "";
         picture = "b_inf";
         pictureColor[] = {0.0,0.3,0.6,1};
     };
     class Abort
     {
-        title = "Mission Exit";
+        title = "$STR_ALIVE_WIN_MISSION_EXIT";
         subtitle = "";
-        description = "You have quit from the current running mission";
+        description = "$STR_ALIVE_WIN_YOU_HAVE_LEFT_THE_MISSION";
         pictureBackground = "";
         picture = "b_inf";
         pictureColor[] = {0.0,0.3,0.6,1};
     };
     class ServerSaved
     {
-        title = "Mission Progress Saved";
+        title = "$STR_ALIVE_WIN_MISSION_PROGRESS_SAVED";
         subtitle = "";
-        description = "You have saved the mission, mission will now exit.";
+        description = "$STR_ALIVE_WIN_YOU_HAVE_SAVED_THE_MISSION_IT_WILL_NOW_EXIT";
         pictureBackground = "";
         picture = "b_hq";
         pictureColor[] = {0.0,0.3,0.6,1};
     };
     class ServerAbort
     {
-        title = "Mission Exit";
+        title = "$STR_ALIVE_WIN_MISSION_EXIT";
         subtitle = "";
-        description = "The Mission will now exit.";
+        description = "$STR_ALIVE_WIN_THE_MISSION_WILL_NOW_EXIT";
         pictureBackground = "";
         picture = "b_hq";
         pictureColor[] = {0.0,0.3,0.6,1};
@@ -287,7 +287,7 @@ class ALIVE_ui_setNumberValue {
             h = 0.0329974 * safezoneH;
             colorBackground[] = {0,0,0,0.5};
             colorText[] = {0.9,0.7,0.1,0.8};            
-            tooltip = "Enter a numerical value."; //--- ToDo: Localize;
+            tooltip = "$STR_ALIVE_TIP_ENTER_A_NUMERICAL_VALUE"; //--- ToDo: Localize;
         };
 
         class setValue_Frame: RscFrame
@@ -322,7 +322,7 @@ class ALIVE_ui_setNumberValue {
         class setValue_Header: RscText
         {
             idc = 1000;
-            text = "Set Value";
+            text = "$STR_ALIVE_WIN_SET_VALUE";
             x = 0.448421 * safezoneW + safezoneX;
             y = 0.431126 * safezoneH + safezoneY;
             w = 0.118631 * safezoneW;
@@ -345,7 +345,7 @@ class display3DEN {
                 items[] += {"ALIVE_LogFaction"};
             };
             class ALIVE_LogFaction {
-                text = "Log Faction Classes to Clipboard";
+                text = "$STR_ALIVE_WIN_LOG_FACTION_CLASSES_TO_CLIPBOARD";
                 conditionShow = "selectedObject";
                 action = "[get3DENSelected 'object'] call ALIVE_fnc_copyFactionClasses;";
             };

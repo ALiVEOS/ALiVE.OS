@@ -21,7 +21,7 @@ class CfgVehicles {
                 picture = "x\alive\addons\mil_intelligence\icon_mil_MI.paa";
                 class Attributes : AttributesBase
                 {
-                        class HDR_GENERAL : ALiVE_ModuleSubTitle { property = "ALiVE_mil_intelligence_HDR_GENERAL"; displayName = "GENERAL"; };
+                        class HDR_GENERAL : ALiVE_ModuleSubTitle { property = "ALiVE_mil_intelligence_HDR_GENERAL"; displayName = "$STR_ALIVE_HDR_GENERAL"; };
                         class debug : Combo
                         {
                                 property = "ALiVE_mil_intelligence_debug";
@@ -30,8 +30,8 @@ class CfgVehicles {
                                 defaultValue = """false""";
                                 class Values
                                 {
-                                    class Yes { name = "Yes"; value = true; };
-                                    class No { name = "No"; value = false; default = 1;};
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = true; };
+                                    class No { name = "$STR_ALIVE_OPT_NO"; value = false; default = 1;};
                                 };
                         };
                         class intelChance : Combo
@@ -48,7 +48,7 @@ class CfgVehicles {
                                     class TOTAL { name = "$STR_ALIVE_MI_INTEL_CHANCE_TOTAL"; value = "1"; default = 1; };
                                 };
                         };
-                        class HDR_FRIENDLY : ALiVE_ModuleSubTitle { property = "ALiVE_mil_intelligence_HDR_FRIENDLY"; displayName = "FRIENDLY INTEL"; };
+                        class HDR_FRIENDLY : ALiVE_ModuleSubTitle { property = "ALiVE_mil_intelligence_HDR_FRIENDLY"; displayName = "$STR_ALIVE_HDR_FRIENDLY_INTEL"; };
                         class friendlyIntel : Combo
                         {
                                 property = "ALiVE_mil_intelligence_friendlyIntel";
@@ -57,8 +57,8 @@ class CfgVehicles {
                                 defaultValue = """true""";
                                 class Values
                                 {
-                                    class Yes { name = "Yes"; value = true; default = 1; };
-                                    class No { name = "No"; value = false; };
+                                    class Yes { name = "$STR_ALIVE_OPT_YES"; value = true; default = 1; };
+                                    class No { name = "$STR_ALIVE_OPT_NO"; value = false; };
                                 };
                         };
                         class friendlyIntelRadius : Edit
@@ -83,7 +83,7 @@ class CfgVehicles {
                 picture = "x\alive\addons\mil_intelligence\icon_mil_SD.paa";
                 class Attributes : AttributesBase
                 {
-                    class HDR_GENERAL : ALiVE_ModuleSubTitle { property = "ALiVE_mil_intelligence2_HDR_GENERAL"; displayName = "GENERAL"; };
+                    class HDR_GENERAL : ALiVE_ModuleSubTitle { property = "ALiVE_mil_intelligence2_HDR_GENERAL"; displayName = "$STR_ALIVE_HDR_GENERAL"; };
                     class runEvery : Edit
                     {
                             property = "ALiVE_mil_intelligence_runEvery";

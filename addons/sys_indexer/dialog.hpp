@@ -48,7 +48,7 @@ class alive_indexing_list
              style = ST_LEFT;
             sizeEx = GUI_GRID_CENTER_H; // Text size
             shadow = 0; // Shadow (0 - none, 1 - directional, color affected by
-            text = "Select all that apply:";
+            text = "$STR_ALIVE_WIN_SELECT_ALL_THAT_APPLY";
         };
         class ALiVEIndexListBox: RscTextCheckBox
         {
@@ -78,7 +78,7 @@ class alive_indexing_list
             pictureColorSelect[] = {1,1,1,1}; // Selected picture color
             pictureColorDisabled[] = {1,1,1,0.5}; // Disabled picture color
 
-            tooltip = "Choose all that apply"; // Tooltip text
+            tooltip = "$STR_ALIVE_TIP_CHOOSE_ALL_THAT_APPLY"; // Tooltip text
             tooltipColorShade[] = {0,0,0,1}; // Tooltip background color
             tooltipColorText[] = {1,1,1,1}; // Tooltip text color
             tooltipColorBox[] = {1,1,1,1}; // Tooltip frame color
@@ -132,7 +132,7 @@ class alive_indexing_list
              style = 0x02 + 0x0c;
             sizeEx = GUI_GRID_CENTER_H; // Text size
             shadow = 0; // Shadow (0 - none, 1 - directional, color affected by
-            text = "Click for Next Object";
+            text = "$STR_ALIVE_WIN_CLICK_FOR_NEXT_OBJECT";
             action = "ALIVE_map_index_choice = 1";
         };
     };

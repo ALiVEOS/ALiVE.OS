@@ -57,7 +57,7 @@ class AliveMenuFull
         class AliveMenuFull_subMenuHideButton : AliveUI_RscButton
         {
             idc = 13906;
-            text = "Hide";
+            text = "$STR_ALIVE_WIN_HIDE";
             x = safezoneX;
             y = safezoneY + (safezoneH - (0.06 * safezoneH));
             w = 0.3 * safezoneW;
@@ -71,7 +71,7 @@ class AliveMenuFull
         class AliveMenuFull_subMenuAbortButton : AliveUI_RscButton
         {
             idc = 13907;
-            text = "Close";
+            text = "$STR_ALIVE_WIN_CLOSE";
             x = safezoneX;
             y = safezoneY + (safezoneH - (0.028 * safezoneH));
             w = 0.3 * safezoneW;

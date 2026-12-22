@@ -31,7 +31,7 @@ class display3DEN {
             };
 
             class ALIVE_ApplyGarrisonList {
-                text = "Apply Picked Garrison List";
+                text = "$STR_ALIVE_WIN_APPLY_PICKED_GARRISON_LIST";
                 conditionShow = "selectedLogicModule";
                 action = "[get3DENSelected 'logic'] call ALIVE_fnc_edenApplyGarrisonList;";
             };
@@ -40,7 +40,7 @@ class display3DEN {
             // excluded some buildings and found the field empty has no way to ask
             // for them again short of previewing a second time.
             class ALIVE_ApplyBlacklist {
-                text = "Apply Picked Blacklist";
+                text = "$STR_ALIVE_WIN_APPLY_PICKED_BLACKLIST";
                 conditionShow = "selectedLogicModule";
                 action = "[get3DENSelected 'logic', false, 'blacklist'] call ALIVE_fnc_edenApplyGarrisonList;";
             };

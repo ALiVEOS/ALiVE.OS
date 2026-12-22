@@ -176,7 +176,7 @@ class RscDisplayALiVEAdvancedMarker
         class ALIVE_TextShape: RscText
         {
             idc = 801000;
-            text = "MARKER";
+            text = "$STR_ALIVE_WIN_MARKER";
             x = "1 *                     (            ((safezoneW / safezoneH) min 1.2) / 40) +         (safezoneX + (safezoneW -                     ((safezoneW / safezoneH) min 1.2))/2)";
             y = "2.5 *                     (            (            ((safezoneW / safezoneH) min 1.2) / 1.2) / 25) +         (safezoneY + (safezoneH -                     (            ((safezoneW / safezoneH) min 1.2) / 1.2))/2)";
             w = "5 *                     (            ((safezoneW / safezoneH) min 1.2) / 40)";
@@ -252,7 +252,7 @@ class RscDisplayALiVEAdvancedMarker
         class ALIVE_LabelText: ALIVE_TextName
         {
             idc = 80126;
-            text = "LABEL:";
+            text = "$STR_ALIVE_WIN_LABEL";
             x = "1 *                     (            ((safezoneW / safezoneH) min 1.2) / 40) +         (safezoneX + (safezoneW -                     ((safezoneW / safezoneH) min 1.2))/2)";
             y = "8.9 *                     (            (            ((safezoneW / safezoneH) min 1.2) / 1.2) / 25) +         (safezoneY + (safezoneH -                     (            ((safezoneW / safezoneH) min 1.2) / 1.2))/2)";
             w = "5 *                     (            ((safezoneW / safezoneH) min 1.2) / 40)";
@@ -269,7 +269,7 @@ class RscDisplayALiVEAdvancedMarker
         class ALIVE_ClassType: ALIVE_TextName
         {
             idc = 80119;
-            text = "CLASS:";
+            text = "$STR_ALIVE_WIN_CLASS";
             x = "1 *                     (            ((safezoneW / safezoneH) min 1.2) / 40) +         (safezoneX + (safezoneW -                     ((safezoneW / safezoneH) min 1.2))/2)";
             y = "10 *                     (            (            ((safezoneW / safezoneH) min 1.2) / 1.2) / 25) +         (safezoneY + (safezoneH -                     (            ((safezoneW / safezoneH) min 1.2) / 1.2))/2)";
             w = "5 *                     (            ((safezoneW / safezoneH) min 1.2) / 40)";
@@ -402,7 +402,7 @@ class RscDisplayALiVEAdvancedMarker
         class ALIVE_TextCallsign: ALIVE_TextName
         {
             idc = 80003;
-            text = "CALLSIGN:";
+            text = "$STR_ALIVE_WIN_CALLSIGN";
             x = "14.1 *                     (            ((safezoneW / safezoneH) min 1.2) / 40) +         (safezoneX + (safezoneW -                     ((safezoneW / safezoneH) min 1.2))/2)";
             y = "3.8 *                     (            (            ((safezoneW / safezoneH) min 1.2) / 1.2) / 25) +         (safezoneY + (safezoneH -                     (            ((safezoneW / safezoneH) min 1.2) / 1.2))/2)";
             w = "5.5 *                     (            ((safezoneW / safezoneH) min 1.2) / 40)";
@@ -419,7 +419,7 @@ class RscDisplayALiVEAdvancedMarker
         class ALIVE_TextText: ALIVE_TextName
         {
             idc = 80004;
-            text = "DATE/TIME:";
+            text = "$STR_ALIVE_WIN_DATE_TIME";
             x = "14.1 *                     (            ((safezoneW / safezoneH) min 1.2) / 40) +         (safezoneX + (safezoneW -                     ((safezoneW / safezoneH) min 1.2))/2)";
             y = "5.1 *                     (            (            ((safezoneW / safezoneH) min 1.2) / 1.2) / 25) +         (safezoneY + (safezoneH -                     (            ((safezoneW / safezoneH) min 1.2) / 1.2))/2)";
             w = "5.5 *                     (            ((safezoneW / safezoneH) min 1.2) / 40)";

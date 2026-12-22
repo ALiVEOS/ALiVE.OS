@@ -16,17 +16,17 @@ class CfgWeapons
 		class ThrowMuzzle;
 		class ALiVE_Handgrenade_stoneMuzzle: ThrowMuzzle
 		{
-			displayName = "Stone";
+			displayName = "$STR_ALIVE_NAME_STONE";
 			magazines[] = {"ALiVE_Handgrenade_stone"};
 		};
 		class ALiVE_Handgrenade_canMuzzle: ThrowMuzzle
 		{
-			displayName = "Can";
+			displayName = "$STR_ALIVE_NAME_CAN";
 			magazines[] = {"ALiVE_Handgrenade_can"};
 		};
 		class ALiVE_Handgrenade_bottleMuzzle: ThrowMuzzle
 		{
-			displayName = "Bottle";
+			displayName = "$STR_ALIVE_NAME_BOTTLE";
 			magazines[] = {"ALiVE_Handgrenade_bottle"};
 		};
 	};
@@ -37,7 +37,7 @@ class CfgWeapons
 		scope = 2;
 		scopeArsenal = 2;
 		scopeCurator = 2;
-		displayName = "ALiVE Water Bottle (Full)";
+		displayName = "$STR_ALIVE_NAME_ALIVE_WATER_BOTTLE_FULL";
 		model = "\A3\Props_F_Orange\Humanitarian\Supplies\WaterBottle_01_full_F.p3d";
 		picture = "\x\alive\addons\amb_civ_population\data\ui\WaterBottle.paa";
 		icon = "iconObject_circle";
@@ -54,7 +54,7 @@ class CfgWeapons
 		scope = 2;
 		scopeArsenal = 2;
 		scopeCurator = 2;
-		displayName = "ALiVE Rice Pack";
+		displayName = "$STR_ALIVE_NAME_ALIVE_RICE_PACK";
 		model = "\A3\Structures_F_EPA\Items\Food\RiceBox_F.p3d";
 		picture = "\x\alive\addons\amb_civ_population\data\ui\RicePack.paa";
 		icon = "iconObject_circle";

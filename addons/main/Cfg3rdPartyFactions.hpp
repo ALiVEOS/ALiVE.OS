@@ -62,7 +62,7 @@ class Cfg3rdPartyFactions {
     // detection smoke test at module init.
     class ALiVE_Vanilla_A3 {
         cfgPatchesName = "A3_Characters_F";
-        displayName    = "Arma 3 (Vanilla)";
+        displayName    = "$STR_ALIVE_NAME_ARMA_3_VANILLA";
         class factions {
             // No overrides currently needed - CIV_F / OPF_F / BLU_F /
             // IND_F all auto-resolve correctly. Add here if a vanilla
