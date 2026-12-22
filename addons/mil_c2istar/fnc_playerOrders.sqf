@@ -600,6 +600,7 @@ switch (_operation) do {
         ];
 
         private _excludedGeneratedTaskTypes = +_excludedTaskTypes;
+        { _excludedGeneratedTaskTypes pushBackUnique _x } forEach (["airTasksBarred", [_groupData select 0]] call MAINCLASS);
         private _taskPlayers = [_playerIDs, _playerNames];
         private _attempt = 0;
         private _created = false;
@@ -945,6 +946,25 @@ switch (_operation) do {
             case (_vehs findIf { _x isKindOf "Tank" } > -1): { "armour" };
             default { "infantry" };
         };
+    };
+    // [group] -> the air tasks this group isn't offered: none for a group that flies (its role is air, a player in it
+    // is in an aircraft or is a pilot, or the mission gave it air tasks in ALiVE_taskTypes or ALiVE_taskPrefs),
+    // otherwise CAS, OCA, SEAD and DCA. An infantry squad was given close air support to fly (Malden demo, #1326)
+    case "airTasksBarred": {
+        _args params [["_group", grpNull, [grpNull]]];
+        private _air = ["CAS", "OCA", "SEAD", "DCA"];
+        _result = [];
+        if (isNull _group) exitWith {};
+        private _named = ((_group getVariable ["ALiVE_taskTypes", []]) + (_group getVariable ["ALiVE_taskPrefs", []])) select { _x isEqualType "" };
+        if ((_named findIf { (toUpper _x) in _air }) >= 0) exitWith {};
+        if ((["groupRole", [_group]] call MAINCLASS) == "air") exitWith {};
+        private _pilot = ((units _group) select { isPlayer _x }) findIf {
+            (vehicle _x) isKindOf "Air"
+            || {getText (configOf _x >> "editorSubcategory") == "EdSubcat_Personnel_Pilots"}
+            || {((toLower typeOf _x) find "pilot") >= 0}
+        };
+        if (_pilot >= 0) exitWith {};
+        _result = _air;
     };
     // [group, task pool] -> the part of the pool the group prefers (weights kept), or [] for no preference
     case "preferredPool": {
