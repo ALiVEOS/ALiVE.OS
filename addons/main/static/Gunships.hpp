@@ -33,8 +33,8 @@ ALiVE_gunshipTypes = createHashMapFromArray [
     ["UK3CB_TKA_O_AC47",            [500, 700, 300, "home"]],
     // CUP AC-47 Spooky
     ["CUP_B_AC47_SPOOKY_USA",       [500, 700, 300, "home"]],
-    // S.O.G. Nickel Steel AC-119K: told to land, its AI threw it at the runway; landed by the same way as the AC-130U,
-    // 5 of 5 were set down unhurt (the AC-47s 3 of 3)
-    ["VNX_B_AIR_AC119_01_01",       [600, 900, 300, "home"]],
-    ["VNX_I_AIR_AC119_01_01",       [600, 900, 300, "home"]]
+    // S.O.G. Nickel Steel AC-119K: its gunners only line up with the aiming the AC-130U has (the game's own aim check
+    // never passes for its GAU-2 pods), and it comes home the same way
+    ["VNX_B_AIR_AC119_01_01",       [600, 900, 300, true]],
+    ["VNX_I_AIR_AC119_01_01",       [600, 900, 300, true]]
 ];

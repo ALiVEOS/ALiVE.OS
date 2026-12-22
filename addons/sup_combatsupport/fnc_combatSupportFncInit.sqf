@@ -104,10 +104,12 @@ NEO_fnc_groundMineCheck = compile preprocessFileLineNumbers "x\alive\addons\sup_
 ALIVE_fnc_RespawnCASAsset = compile preprocessFileLineNumbers "x\alive\addons\sup_combatsupport\scripts\NEO_radio\functions\misc\fn_RespawnCASAsset.sqf";
 // A two-seat jet's back seat can own pylons, the S.O.G. F-4C's bombs among them, and the CAS menu and the
 // attack only use the pilot's weapons: hand every pylon to the pilot, with the rounds it carries. Planes only:
-// an attack helicopter's gunner owns its missile pylons and fires them.
+// an attack helicopter's gunner owns its missile pylons and fires them. So does a gunship's side gunner: the AC-119K's gun
+// pods are on pylons, and handed to the pilot they left its gunners nothing to fire (ALiVE_gunshipTypes).
 NEO_fnc_casPylonsToPilot = {
     params ["_veh"];
     if !(_veh isKindOf "Plane") exitWith {};
+    if (!isNil "ALiVE_gunshipTypes" && {(keys ALiVE_gunshipTypes) findIf { _veh isKindOf _x } > -1}) exitWith {};
     {
         _x params ["_index", "", "_turret", "_magazine", "_rounds"];
         if (_turret isNotEqualTo [-1] && {_magazine != ""}) then {
