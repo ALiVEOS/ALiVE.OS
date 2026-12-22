@@ -85,10 +85,15 @@
     <Russian>Задержка вывода отладки (с):</Russian>
 </Key>
 
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_WEATHER_DEBUG_CYCLE_COMMENT">
-    <English>Delay in seconds between each rpt output (Enable Debug must be enabled)</English>
-    <Chinesesimp>每个rpt输出之间的延迟(以秒为单位)(必须启用“启用调试”)</Chinesesimp>
-    <Spanish>Espera en segundos entre cada salida al RPT (hay que activar «Activar depuración»)</Spanish>
+    <English>Seconds between weather reports in the RPT. Only used when Enable Debug is Yes.</English>
+    <Chinesesimp>RPT 中两次天气报告之间的秒数。仅当“启用调试”为是时使用。</Chinesesimp>
+    <Spanish>Segundos entre informes del tiempo en el RPT. Solo se usa con Activar depuración en Sí.</Spanish>
+    <Chinese>RPT 中天氣報告的間隔秒數。僅在「啟用除錯」為是時使用。</Chinese>
+    <French>Secondes entre les bulletins météo dans le RPT. Utilisé seulement quand Activer le débogage est sur Oui.</French>
+    <Portuguese>Segundos entre relatórios do tempo no RPT. Só usado quando Ativar depuração está em Sim.</Portuguese>
+    <Russian>Секунды между сводками погоды в RPT. Действует, только когда «Включить отладку» - «Да».</Russian>
 </Key>
 
 <!-- AI-translated; native-speaker review welcome -->
@@ -157,10 +162,15 @@
     <Russian>Разброс цикла:</Russian>
 </Key>
 
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_WEATHER_CYCLE_VARIANCE_COMMENT">
-    <English>Amount of variance to weather between weather cycles</English>
-    <Chinesesimp>不同天气周期之间的天气变化量</Chinesesimp>
-    <Spanish>Cantidad de variación meteorológica entre ciclos</Spanish>
+    <English>How much the cloud cover can change at each weather cycle, from 0 to 1. The default is 0.2.</English>
+    <Chinesesimp>每个天气周期云量可变化的幅度，范围 0 到 1。默认为 0.2。</Chinesesimp>
+    <Spanish>Cuánto puede cambiar la nubosidad en cada ciclo meteorológico, de 0 a 1. El valor por defecto es 0.2.</Spanish>
+    <Chinese>每個天氣週期雲量可變化的幅度，範圍 0 到 1。預設為 0.2。</Chinese>
+    <French>Ampleur du changement possible de la couverture nuageuse à chaque cycle météo, de 0 à 1. La valeur par défaut est 0.2.</French>
+    <Portuguese>Quanto a cobertura de nuvens pode mudar a cada ciclo climático, de 0 a 1. O padrão é 0.2.</Portuguese>
+    <Russian>Насколько может измениться облачность за каждый погодный цикл, от 0 до 1. По умолчанию 0.2.</Russian>
 </Key>
 
 <!-- AI-translated; native-speaker review welcome -->

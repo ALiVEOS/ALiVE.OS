@@ -102,10 +102,15 @@
     <Portuguese>Número de disparos HE</Portuguese>
     <Russian>Количество снарядов HE</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ARTILLERY_HE_DESC">
-    <English>Set the number of rounds of HE available for the asset - Used by all Arty\Mortar Assets</English>
-    <Chinesesimp>设置物资可用的高爆弹数量 - 由所有火炮\迫击炮使用</Chinesesimp>
-    <Spanish>Define cuántos proyectiles HE tiene disponibles el medio - Lo usan todos los medios de artillería\mortero</Spanish>
+    <English>How many HE rounds players can call from this battery.</English>
+    <Chinesesimp>玩家可向本炮兵连呼叫的高爆弹数量。</Chinesesimp>
+    <Spanish>Cuántos proyectiles HE pueden pedir los jugadores a esta batería.</Spanish>
+    <Chinese>玩家可向此砲兵連呼叫的 HE 彈數量。</Chinese>
+    <French>Nombre d'obus HE que les joueurs peuvent demander à cette batterie.</French>
+    <Portuguese>Quantos disparos HE os jogadores podem pedir desta bateria.</Portuguese>
+    <Russian>Сколько фугасных (HE) снарядов игроки могут вызвать от этой батареи.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ARTILLERY_ILLUM">
@@ -179,13 +184,13 @@
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ARTILLERY_GUIDED_DESC">
-    <English>Set the number of GUIDED (SADARM) rounds available for the asset - Only used by MBT</English>
-    <Chinese>設定該資產可用的導引（SADARM）彈藥數量 -- 僅供 MBT 使用。</Chinese>
-    <Chinesesimp>设置该单位可用的制导(SADARM)弹药数量——仅主战坦克使用。</Chinesesimp>
-    <Spanish>Establece el número de proyectiles GUIADOS (SADARM) disponibles para el activo. Solo lo usan los MBT.</Spanish>
-    <French>Définit le nombre d'obus GUIDÉS (SADARM) disponibles pour l'unité - utilisé uniquement par les MBT</French>
-    <Portuguese>Define o número de projéteis GUIADOS (SADARM) disponíveis para o ativo - Usado apenas por MBT</Portuguese>
-    <Russian>Задайте количество доступных УПРАВЛЯЕМЫХ (SADARM) снарядов для этого средства — используется только у ОБТ</Russian>
+    <English>How many guided (SADARM) rounds players can call from this battery. Only offered if its guns carry them.</English>
+    <Chinese>玩家可向此砲兵連呼叫的導引（SADARM）彈數量。僅在其火砲攜帶時提供。</Chinese>
+    <Chinesesimp>玩家可向本炮兵连呼叫的制导（SADARM）炮弹数量。只有其火炮携带时才提供。</Chinesesimp>
+    <Spanish>Cuántos proyectiles guiados (SADARM) pueden pedir los jugadores a esta batería. Solo se ofrece si sus cañones los llevan.</Spanish>
+    <French>Nombre d'obus guidés (SADARM) que les joueurs peuvent demander à cette batterie. Proposés seulement si ses pièces les emportent.</French>
+    <Portuguese>Quantos disparos guiados (SADARM) os jogadores podem pedir desta bateria. Só oferecidos se as peças dela os levarem.</Portuguese>
+    <Russian>Сколько управляемых снарядов (SADARM) игроки могут вызвать от этой батареи. Предлагается только если они есть у орудий.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ARTILLERY_CLUSTER">
@@ -197,10 +202,15 @@
     <Portuguese>Número de disparos CLUSTER</Portuguese>
     <Russian>Количество кассетных снарядов</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ARTILLERY_CLUSTER_DESC">
-    <English>Set the number of rounds of CLUSTERS available for the asset - Only used by MBT</English>
-    <Chinesesimp>设置物资可用的子母弹数量 - 仅主战坦克使用</Chinesesimp>
-    <Spanish>Define cuántos proyectiles de racimo tiene disponibles el medio - Solo lo usa el MBT</Spanish>
+    <English>How many cluster rounds players can call from this battery. Only offered if its guns carry them.</English>
+    <Chinesesimp>玩家可向本炮兵连呼叫的子母弹数量。只有其火炮携带时才提供。</Chinesesimp>
+    <Spanish>Cuántos proyectiles de racimo pueden pedir los jugadores a esta batería. Solo se ofrece si sus cañones los llevan.</Spanish>
+    <Chinese>玩家可向此砲兵連呼叫的集束彈數量。僅在其火砲攜帶時提供。</Chinese>
+    <French>Nombre d'obus à sous-munitions que les joueurs peuvent demander à cette batterie. Proposés seulement si ses pièces les emportent.</French>
+    <Portuguese>Quantos disparos cluster os jogadores podem pedir desta bateria. Só oferecidos se as peças dela os levarem.</Portuguese>
+    <Russian>Сколько кассетных снарядов игроки могут вызвать от этой батареи. Предлагается только если они есть у орудий.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ARTILLERY_LG">
@@ -212,10 +222,15 @@
     <Portuguese>Número de disparos guiados a laser</Portuguese>
     <Russian>Количество снарядов с лазерным наведением</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ARTILLERY_LG_DESC">
-    <English>Set the number of rounds of LG available for the asset - Only used by MBT</English>
-    <Chinesesimp>设置物资可用的激光制导导弹数量 - 仅主战坦克使用</Chinesesimp>
-    <Spanish>Define cuántos proyectiles guiados por láser tiene disponibles el medio - Solo lo usa el MBT</Spanish>
+    <English>How many laser guided rounds players can call from this battery. Only offered if its guns carry them.</English>
+    <Chinesesimp>玩家可向本炮兵连呼叫的激光制导炮弹数量。只有其火炮携带时才提供。</Chinesesimp>
+    <Spanish>Cuántos proyectiles guiados por láser pueden pedir los jugadores a esta batería. Solo se ofrece si sus cañones los llevan.</Spanish>
+    <Chinese>玩家可向此砲兵連呼叫的雷射導引彈數量。僅在其火砲攜帶時提供。</Chinese>
+    <French>Nombre d'obus à guidage laser que les joueurs peuvent demander à cette batterie. Proposés seulement si ses pièces les emportent.</French>
+    <Portuguese>Quantos disparos guiados a laser os jogadores podem pedir desta bateria. Só oferecidos se as peças dela os levarem.</Portuguese>
+    <Russian>Сколько снарядов с лазерным наведением игроки могут вызвать от этой батареи. Предлагается только если они есть у орудий.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ARTILLERY_MINE">
@@ -227,10 +242,15 @@
     <Portuguese>Número de disparos MINE</Portuguese>
     <Russian>Количество минных снарядов</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ARTILLERY_MINE_DESC">
-    <English>Set the number of rounds of MINE available for the asset - Only used by MBT</English>
-    <Chinesesimp>设置物资可用的布雷弹数量 - 仅主战坦克使用</Chinesesimp>
-    <Spanish>Define cuántos proyectiles de minas tiene disponibles el medio - Solo lo usa el MBT</Spanish>
+    <English>How many mine rounds players can call from this battery. Only offered if its guns carry them.</English>
+    <Chinesesimp>玩家可向本炮兵连呼叫的布雷弹数量。只有其火炮携带时才提供。</Chinesesimp>
+    <Spanish>Cuántos proyectiles de minas pueden pedir los jugadores a esta batería. Solo se ofrece si sus cañones los llevan.</Spanish>
+    <Chinese>玩家可向此砲兵連呼叫的布雷彈數量。僅在其火砲攜帶時提供。</Chinese>
+    <French>Nombre d'obus à mines que les joueurs peuvent demander à cette batterie. Proposés seulement si ses pièces les emportent.</French>
+    <Portuguese>Quantos disparos de minas os jogadores podem pedir desta bateria. Só oferecidos se as peças dela os levarem.</Portuguese>
+    <Russian>Сколько минных снарядов игроки могут вызвать от этой батареи. Предлагается только если они есть у орудий.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ARTILLERY_ATMINE">
@@ -242,10 +262,15 @@
     <Portuguese>Número de disparos AT MINE</Portuguese>
     <Russian>Количество противотанковых минных снарядов</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ARTILLERY_ATMINE_DESC">
-    <English>Set the number of rounds of AT MINES available for the asset - Only used by MBT</English>
-    <Chinesesimp>设置物资可用的反坦克布雷弹数量 - 仅主战坦克使用</Chinesesimp>
-    <Spanish>Define cuántos proyectiles de minas AT tiene disponibles el medio - Solo lo usa el MBT</Spanish>
+    <English>How many AT mine rounds players can call from this battery. Only offered if its guns carry them.</English>
+    <Chinesesimp>玩家可向本炮兵连呼叫的反坦克布雷弹数量。只有其火炮携带时才提供。</Chinesesimp>
+    <Spanish>Cuántos proyectiles de minas AT pueden pedir los jugadores a esta batería. Solo se ofrece si sus cañones los llevan.</Spanish>
+    <Chinese>玩家可向此砲兵連呼叫的反戰車布雷彈數量。僅在其火砲攜帶時提供。</Chinese>
+    <French>Nombre d'obus à mines antichar que les joueurs peuvent demander à cette batterie. Proposés seulement si ses pièces les emportent.</French>
+    <Portuguese>Quantos disparos de minas AT os jogadores podem pedir desta bateria. Só oferecidos se as peças dela os levarem.</Portuguese>
+    <Russian>Сколько противотанковых минных снарядов игроки могут вызвать от этой батареи. Предлагается только если они есть у орудий.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ARTILLERY_ROCKETS">
@@ -257,10 +282,15 @@
     <Portuguese>Número de disparos ROCKET</Portuguese>
     <Russian>Количество реактивных снарядов</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ARTILLERY_ROCKETS_DESC">
-    <English>Set the number of rounds of 230mm Titan Missile available for the asset - Only used by MLRS</English>
-    <Chinesesimp>设置物资可用的230毫米泰坦导弹数量 - 仅多管火箭发射系统使用</Chinesesimp>
-    <Spanish>Define cuántos misiles Titan de 230 mm tiene disponibles el medio - Solo lo usa el MLRS</Spanish>
+    <English>How many rockets players can call from this battery. Only offered for rocket launchers.</English>
+    <Chinesesimp>玩家可向本炮兵连呼叫的火箭弹数量。仅火箭炮提供。</Chinesesimp>
+    <Spanish>Cuántos cohetes pueden pedir los jugadores a esta batería. Solo se ofrece para lanzacohetes.</Spanish>
+    <Chinese>玩家可向此砲兵連呼叫的火箭彈數量。僅適用於火箭發射器。</Chinese>
+    <French>Nombre de roquettes que les joueurs peuvent demander à cette batterie. Proposées seulement pour les lance-roquettes.</French>
+    <Portuguese>Quantos foguetes os jogadores podem pedir desta bateria. Só oferecidos para lançadores de foguetes.</Portuguese>
+    <Russian>Сколько реактивных снарядов игроки могут вызвать от этой батареи. Только для реактивных установок.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ARTILLERY_CODE">

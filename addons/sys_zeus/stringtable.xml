@@ -661,8 +661,15 @@
     <Portuguese>ALiVE: o grupo foi removido do mapa. Ele surge de novo assim que um jogador ou a câmera do Zeus estiver dentro da distância de spawn, então afaste a câmera primeiro.</Portuguese>
     <Russian>ALiVE: группа деспавнена. Она заспавнится снова, как только игрок или камера Zeus окажется в радиусе спавна, так что сначала отведите камеру.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_CONVERT_DONE">
-    <English>ALiVE: he is a suicide bomber now, and goes for %1 within a minute.</English>
+    <English>ALiVE: now a suicide bomber, going for %1 within a minute.</English>
+    <Chinesesimp>ALiVE：他现在是自杀炸弹客，将在一分钟内扑向%1。</Chinesesimp>
+    <Chinese>ALiVE：他現在是自殺炸彈客，一分鐘內會衝向 %1。</Chinese>
+    <Spanish>ALiVE: ahora es un terrorista suicida y va a por %1 en menos de un minuto.</Spanish>
+    <French>ALiVE: il est maintenant kamikaze, et ira vers %1 dans la minute.</French>
+    <Portuguese>ALiVE: ele agora é um homem-bomba suicida e vai atrás de %1 em até um minuto.</Portuguese>
+    <Russian>ALiVE: теперь он смертник и в течение минуты пойдёт на %1.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_OBJECTIVE">
@@ -1434,8 +1441,15 @@
     <Portuguese>ALiVE: não há jogador a até 300 m desse civil para avisar.</Portuguese>
     <Russian>ALiVE: в 300 м от этого гражданского нет игрока, которому сообщить.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_TIPOFF_BUSY">
-    <English>ALiVE: that civilian is already on his way to a player.</English>
+    <English>ALiVE: that civilian is already on the way to a player.</English>
+    <Chinesesimp>ALiVE：该平民已经在前往某名玩家的路上。</Chinesesimp>
+    <Chinese>ALiVE：該平民已經在前往玩家的路上。</Chinese>
+    <Spanish>ALiVE: ese civil ya va de camino a un jugador.</Spanish>
+    <French>ALiVE: ce civil est déjà en route vers un joueur.</French>
+    <Portuguese>ALiVE: esse civil já está a caminho de um jogador.</Portuguese>
+    <Russian>ALiVE: этот гражданский уже идёт к игроку.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_TIPOFF_SENT">
@@ -1467,11 +1481,25 @@
     <Portuguese>Um civil aponta instalações insurgentes por perto. Elas ficam marcadas no mapa por um curto período.</Portuguese>
     <Russian>Гражданский указывает на объекты повстанцев поблизости. Они ненадолго отмечаются на карте.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_TIPOFF_TOLD_ENEMY">
-    <English>A civilian tells you he saw enemy near grid %1.</English>
+    <English>A civilian tells you of enemy seen near grid %1.</English>
+    <Chinesesimp>一名平民告诉你他在网格 %1 附近看到了敌人。</Chinesesimp>
+    <Chinese>一名平民告訴你，他在座標 %1 附近看到敵人。</Chinese>
+    <Spanish>Un civil te cuenta que ha visto enemigos cerca de la cuadrícula %1.</Spanish>
+    <French>Un civil vous dit avoir vu des ennemis près de la grille %1.</French>
+    <Portuguese>Um civil conta que viu inimigos perto da grade %1.</Portuguese>
+    <Russian>Гражданский говорит, что видел противника у квадрата %1.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_TIPOFF_TOLD_NOTHING">
-    <English>A civilian comes up to you, but he has nothing useful to share about enemy positions.</English>
+    <English>A civilian comes up to you, but has nothing useful to share about enemy positions.</English>
+    <Chinesesimp>一名平民向你走来，但他没有关于敌人位置的有用情报。</Chinesesimp>
+    <Chinese>一名平民走向你，但他沒有關於敵人位置的有用消息。</Chinese>
+    <Spanish>Un civil se te acerca, pero no tiene nada útil que contar sobre posiciones enemigas.</Spanish>
+    <French>Un civil vient vous voir, mais il n'a rien d'utile à dire sur les positions ennemies.</French>
+    <Portuguese>Um civil vem até você, mas não tem nada útil para contar sobre posições inimigas.</Portuguese>
+    <Russian>К вам подходит гражданский, но ничего полезного о позициях противника он сообщить не может.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_TIPOFF_DONE">
@@ -1804,8 +1832,15 @@
     <Portuguese>ALiVE: esse grupo não pode ser entregue. Civis, multidões e tripulações de apoio ficam como estão.</Portuguese>
     <Russian>ALiVE: эту группу передать нельзя. Гражданские, толпы и расчёты поддержки остаются как есть.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_BOMBER_NOT_HIM">
-    <English>ALiVE: he can't be made a bomber. Pick a man who isn't in a player's group or held by ALiVE.</English>
+    <English>ALiVE: can't make that one a bomber. Pick someone who isn't in a player's group or held by ALiVE.</English>
+    <Chinesesimp>ALiVE：无法把他变成炸弹客。请选一个不在玩家小组中、也未被 ALiVE 控制的人。</Chinesesimp>
+    <Chinese>ALiVE：無法把他變成炸彈客。請挑一個不在玩家小組中、也未被 ALiVE 控管的人。</Chinese>
+    <Spanish>ALiVE: no se le puede convertir en terrorista. Elige a un hombre que no esté en el grupo de un jugador ni retenido por ALiVE.</Spanish>
+    <French>ALiVE: impossible d'en faire un poseur de bombe. Choisissez un homme qui n'est ni dans le groupe d'un joueur ni détenu par ALiVE.</French>
+    <Portuguese>ALiVE: não é possível transformá-lo em homem-bomba. Escolha um homem que não esteja num grupo de jogador nem controlado pelo ALiVE.</Portuguese>
+    <Russian>ALiVE: его нельзя сделать смертником. Выберите бойца, не состоящего в группе игрока и не удерживаемого ALiVE.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ZEUS_NO_FACTIONS">

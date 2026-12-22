@@ -2,13 +2,18 @@
 <Project name="Arma3">
 <Package name="ALiVE">
 <Container name="STR_DN">
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_MI">
-    <English>Military Intelligence - DEPRECIATED! REMOVE FROM YOUR MISSIONS</English>
+    <English>Military Intelligence - DEPRECATED! REMOVE FROM YOUR MISSIONS</English>
     <Chinesesimp>军事情报 - 已弃用! 从任务中移除</Chinesesimp>
     <Spanish>Inteligencia militar - ¡OBSOLETO! ELIMÍNALO DE TUS MISIONES</Spanish>
+    <Chinese>軍事情報 - 已棄用！請從任務中移除</Chinese>
+    <French>Renseignement militaire - OBSOLÈTE! À RETIRER DE VOS MISSIONS</French>
+    <Portuguese>Inteligência militar - OBSOLETO! REMOVA DAS SUAS MISSÕES</Portuguese>
+    <Russian>Военная разведка - УСТАРЕЛО! УДАЛИТЕ ИЗ СВОИХ МИССИЙ</Russian>
 </Key>
 <Key ID="STR_ALIVE_MI_COMMENT">
-    <English>Strategic Military Intelligence - DEPRECIATED! REMOVE FROM YOUR MISSIONS</English>
+    <English>Strategic Military Intelligence - DEPRECATED! REMOVE FROM YOUR MISSIONS</English>
     <Chinesesimp>战略军事情报 - 已弃用！从任务中移除</Chinesesimp>
     <Spanish>Inteligencia militar estratégica - ¡OBSOLETO! ELIMÍNALO DE TUS MISIONES</Spanish>
 </Key>
@@ -137,10 +142,15 @@
     <Chinesesimp>每个任务只放置1个Mil_Int模块. 在选项中选择接收情报的详细级别和频率. 也可以显示友军情报来追踪友军单位.</Chinesesimp>
     <Spanish>Coloca solo un módulo Mil_Int por misión. Selecciona en las opciones el nivel de detalle y la frecuencia de la inteligencia recibida. También es posible mostrar inteligencia aliada para seguir a las unidades amigas de los jugadores.</Spanish>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SD">
-    <English>Military Sector Display - DEPRECIATED! REMOVE FROM YOUR MISSIONS</English>
+    <English>Military Sector Display - DEPRECATED! REMOVE FROM YOUR MISSIONS</English>
     <Chinesesimp>军事部门显示 - 已弃用！ 从任务中移除</Chinesesimp>
     <Spanish>Visualización de sectores militares - ¡OBSOLETO! ELIMÍNALO DE TUS MISIONES</Spanish>
+    <Chinese>軍事扇區顯示 - 已棄用！請從任務中移除</Chinese>
+    <French>Affichage des secteurs militaires - OBSOLÈTE! À RETIRER DE VOS MISSIONS</French>
+    <Portuguese>Exibição de setores militares - OBSOLETO! REMOVA DAS SUAS MISSÕES</Portuguese>
+    <Russian>Отображение военных секторов - УСТАРЕЛО! УДАЛИТЕ ИЗ СВОИХ МИССИЙ</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SD_RUN_EVERY">
@@ -162,9 +172,14 @@
     <Portuguese>Atualiza as marcações dos setores a cada número de minutos informado</Portuguese>
     <Russian>Обновлять разметку секторов каждые указанное число минут</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PSD">
-    <English>Player Sector Display - DEPRECIATED! REMOVE FROM YOUR MISSIONS</English>
+    <English>Player Sector Display - DEPRECATED! REMOVE FROM YOUR MISSIONS</English>
     <Chinesesimp>玩家区域显示 - 已弃用! 从任务中移除</Chinesesimp>
     <Spanish>Visualización de sectores de jugador - ¡OBSOLETO! ELIMÍNALO DE TUS MISIONES</Spanish>
+    <Chinese>玩家扇區顯示 - 已棄用！請從任務中移除</Chinese>
+    <French>Affichage des secteurs joueurs - OBSOLÈTE! À RETIRER DE VOS MISSIONS</French>
+    <Portuguese>Exibição de setores do jogador - OBSOLETO! REMOVA DAS SUAS MISSÕES</Portuguese>
+    <Russian>Отображение секторов игрока - УСТАРЕЛО! УДАЛИТЕ ИЗ СВОИХ МИССИЙ</Russian>
 </Key>
 </Container></Package></Project>

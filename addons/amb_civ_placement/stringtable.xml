@@ -34,13 +34,13 @@
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_AMBCP_DEBUG_COMMENT">
-    <English>Enables Civilian Placement module debug</English>
-    <Chinesesimp>启用cp模块调试</Chinesesimp>
-    <Chinese>啟用平民放置模組除錯</Chinese>
-    <Spanish>Activa la depuración del módulo de Colocación de Civiles</Spanish>
-    <French>Active le débogage du module Placement des civils</French>
-    <Portuguese>Ativa a depuração do módulo de Posicionamento de Civis</Portuguese>
-    <Russian>Включает отладку модуля расстановки гражданских</Russian>
+    <English>Writes civilian placement details to the RPT and marks the objectives on the map.</English>
+    <Chinesesimp>将平民放置的详细信息写入 RPT，并在地图上标出目标。</Chinesesimp>
+    <Chinese>將平民放置的詳細資料寫入 RPT，並在地圖上標記目標。</Chinese>
+    <Spanish>Escribe en el RPT los detalles de la colocación de civiles y marca los objetivos en el mapa.</Spanish>
+    <French>Écrit les détails du placement des civils dans le RPT et marque les objectifs sur la carte.</French>
+    <Portuguese>Grava os detalhes do posicionamento de civis no RPT e marca os objetivos no mapa.</Portuguese>
+    <Russian>Записывает подробности расстановки гражданских в RPT и отмечает объекты на карте.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_AMBCP_TAOR">
@@ -54,13 +54,13 @@
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_AMBCP_TAOR_COMMENT">
-    <English>Tactical Area Operation Responsibility Marker</English>
-    <Chinesesimp>战术区作战责任标记</Chinesesimp>
-    <Chinese>戰術作戰責任區標記</Chinese>
-    <Spanish>Marcador de Área Táctica de Responsabilidad Operativa</Spanish>
-    <French>Marqueur de zone d'opération tactique</French>
-    <Portuguese>Marcador de Área Tática de Responsabilidade Operativa</Portuguese>
-    <Russian>Маркер тактической зоны ответственности</Russian>
+    <English>Civilians only appear in towns inside these markers. Separate marker names with commas. Leave empty for the whole map.</English>
+    <Chinesesimp>平民只出现在这些标记范围内的城镇。多个标记名称用逗号分隔。留空表示整张地图。</Chinesesimp>
+    <Chinese>平民只會出現在這些標記範圍內的城鎮。以逗號分隔標記名稱。留空代表整張地圖。</Chinese>
+    <Spanish>Los civiles solo aparecen en los pueblos que estén dentro de estos marcadores. Separa los nombres de los marcadores con comas. Déjalo vacío para todo el mapa.</Spanish>
+    <French>Les civils n'apparaissent que dans les villes situées dans ces marqueurs. Séparez les noms de marqueurs par des virgules. Laissez vide pour toute la carte.</French>
+    <Portuguese>Os civis só aparecem nas cidades dentro destes marcadores. Separe os nomes dos marcadores com vírgulas. Deixe vazio para o mapa inteiro.</Portuguese>
+    <Russian>Гражданские появляются только в поселениях внутри этих маркеров. Имена маркеров разделяйте запятыми. Оставьте пустым, чтобы охватить всю карту.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_AMBCP_BLACKLIST">
@@ -74,13 +74,13 @@
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_AMBCP_BLACKLIST_COMMENT">
-    <English>Exclusion Marker</English>
-    <Chinesesimp>清除标记</Chinesesimp>
-    <Chinese>排除標記</Chinese>
-    <Spanish>Marcador de exclusión</Spanish>
-    <French>Marqueur d'exclusion</French>
-    <Portuguese>Marcador de exclusão</Portuguese>
-    <Russian>Маркер исключения</Russian>
+    <English>No civilians appear in towns inside these markers. Separate marker names with commas.</English>
+    <Chinesesimp>这些标记范围内的城镇不会出现平民。多个标记名称用逗号分隔。</Chinesesimp>
+    <Chinese>這些標記範圍內的城鎮不會出現平民。以逗號分隔標記名稱。</Chinese>
+    <Spanish>No aparecen civiles en los pueblos que estén dentro de estos marcadores. Separa los nombres de los marcadores con comas.</Spanish>
+    <French>Aucun civil n'apparaît dans les villes situées dans ces marqueurs. Séparez les noms de marqueurs par des virgules.</French>
+    <Portuguese>Nenhum civil aparece nas cidades dentro destes marcadores. Separe os nomes dos marcadores com vírgulas.</Portuguese>
+    <Russian>В поселениях внутри этих маркеров гражданские не появляются. Имена маркеров разделяйте запятыми.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_AMBCP_SIZE_FILTER">
@@ -94,13 +94,13 @@
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_AMBCP_SIZE_FILTER_COMMENT">
-    <English>Filter civilian objectives by radius (metres). Positive thresholds skip small objectives; inverse thresholds skip the large ones.</English>
-    <Chinese>依半徑(公尺)篩選平民目標。正值門檻會略過小目標；反向門檻會略過大目標。</Chinese>
-    <Chinesesimp>按半径(米)筛选平民目标。正值阈值会跳过小目标；反向阈值会跳过大目标。</Chinesesimp>
-    <Spanish>Filtra objetivos civiles por radio (metros). Los umbrales positivos omiten los objetivos pequeños; los umbrales inversos omiten los grandes.</Spanish>
-    <French>Filtre les objectifs civils par rayon (mètres). Les seuils positifs ignorent les petits objectifs; les seuils inverses ignorent les grands.</French>
-    <Portuguese>Filtra objetivos civis por raio (metros). Limites positivos ignoram objetivos pequenos; limites inversos ignoram os grandes.</Portuguese>
-    <Russian>Фильтрует гражданские объекты по радиусу (метры). Положительные пороги пропускают малые объекты; обратные пороги пропускают крупные.</Russian>
+    <English>Picks towns by size. The Ignore choices skip small towns, and Only huge objectives keeps just the largest. The other Only choices skip the larger ones.</English>
+    <Chinese>依大小挑選城鎮。「忽略」類選項會略過小城鎮，「僅限巨大目標」只保留最大的那些。其他「僅限」類選項則會略過較大的城鎮。</Chinese>
+    <Chinesesimp>按规模挑选城镇。“忽略”类选项会跳过小城镇，“只有巨大的目标”只保留最大的城镇。其他“只有”类选项会跳过更大的城镇。</Chinesesimp>
+    <Spanish>Elige los pueblos por tamaño. Las opciones Ignorar omiten los pueblos pequeños, y Solo objetivos enormes conserva únicamente los más grandes. Las demás opciones Solo omiten los más grandes.</Spanish>
+    <French>Choisit les villes selon leur taille. Les choix Ignorer écartent les petites villes, et Uniquement les objectifs gigantesques ne garde que les plus grandes. Les autres choix Uniquement écartent les plus grandes.</French>
+    <Portuguese>Escolhe as cidades pelo tamanho. As opções Ignorar pulam cidades pequenas, e Apenas objetivos enormes mantém só as maiores. As outras opções Apenas pulam as maiores.</Portuguese>
+    <Russian>Отбирает поселения по размеру. Варианты «Игнорировать» пропускают мелкие поселения, а «Только огромные объекты» оставляет лишь самые большие. Остальные варианты «Только» пропускают более крупные.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_AMBCP_SIZE_FILTER_NONE">
@@ -204,13 +204,13 @@
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_AMBCP_PRIORITY_FILTER_COMMENT">
-    <English>Filter objectives less than selected priority</English>
-    <Chinesesimp>筛选低于选定优先级的目标</Chinesesimp>
-    <Chinese>篩選低於所選優先級的目標</Chinese>
-    <Spanish>Filtra objetivos con prioridad inferior a la seleccionada</Spanish>
-    <French>Filtre les objectifs dont la priorité est inférieure à celle sélectionnée</French>
-    <Portuguese>Filtra objetivos com prioridade inferior à selecionada</Portuguese>
-    <Russian>Фильтрует объекты с приоритетом ниже выбранного</Russian>
+    <English>Leaves out towns below this priority.</English>
+    <Chinesesimp>低于此优先级的城镇将被排除。</Chinesesimp>
+    <Chinese>排除低於此優先級的城鎮。</Chinese>
+    <Spanish>Descarta los pueblos por debajo de esta prioridad.</Spanish>
+    <French>Ignore les villes dont la priorité est inférieure à cette valeur.</French>
+    <Portuguese>Deixa de fora as cidades abaixo desta prioridade.</Portuguese>
+    <Russian>Исключает поселения с приоритетом ниже этого.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_AMBCP_PRIORITY_FILTER_NONE">

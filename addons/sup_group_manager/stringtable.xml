@@ -377,8 +377,15 @@
     <Portuguese>Reembolso em um centro</Portuguese>
     <Russian>Возврат средств на узле</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RECRUIT_REFUND_COMMENT">
-    <English>What a recruit or recruited vehicle dismissed at a Logistics Hub gives back to the force pool. Full: all it cost. The hub's trade-in rate: the share the hub pays for a vehicle of the player's own side (Own Vehicles Pay). At a recruitment point the refund is always full.</English>
+    <English>What a recruit or recruited vehicle dismissed at a Logistics Hub gives back to the force pool. Full: all it cost. The hub's trade-in rate: the share the hub pays for a vehicle of the player's own side (Own Side Pays). At a recruitment point the refund is always full.</English>
+    <Chinesesimp>在后勤枢纽解散的新兵或招募载具返还多少到兵力池。全额：全部花费。“枢纽的折价比例”：枢纽为玩家己方载具支付的比例（“己方载具返还比例”）。在招募点始终全额返还。</Chinesesimp>
+    <Chinese>在後勤樞紐解散新兵或招募載具時退回兵力池多少。全額：當初花費的全部。樞紐的折抵比率：樞紐收購玩家自己陣營載具時支付的比例（己方載具折抵比率）。在招募點則永遠全額退款。</Chinese>
+    <Spanish>Lo que un recluta o un vehículo reclutado despedido en un centro logístico devuelve a la reserva de fuerzas. Completo: todo lo que costó. La tasa de canje del centro: la parte que el centro paga por un vehículo del propio bando del jugador (El bando propio paga). En un punto de reclutamiento el reembolso es siempre completo.</Spanish>
+    <French>Ce que rend à la réserve de forces une recrue ou un véhicule recruté renvoyé à un Centre logistique. Complet: tout son coût. Taux de reprise du centre: la part que le centre paie pour un véhicule du propre camp du joueur (Paiement à son camp). À un point de recrutement, le remboursement est toujours complet.</French>
+    <Portuguese>O que um recruta ou veículo recrutado, dispensado num Centro logístico, devolve à reserva de forças. Total: tudo o que custou. A taxa de troca do centro: a fração que o centro paga por um veículo do lado do próprio jogador (Próprio lado paga). Num ponto de recrutamento o reembolso é sempre total.</Portuguese>
+    <Russian>Что возвращает в резерв сил уволенный на логистическом узле новобранец или техника. Полностью: всё, что стоили. Ставка выкупа узла: доля, которую узел платит за технику своей стороны игрока («Своя сторона платит»). На пункте вербовки возврат всегда полный.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RECRUIT_REFUND_FULL">
@@ -450,8 +457,15 @@
     <Portuguese>Oferecer unidades e veículos sincronizados</Portuguese>
     <Russian>Предлагать синхронизированных юнитов и технику</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RECRUIT_SYNCED_COMMENT">
-    <English>Yes: every man and vehicle synced to this module is offered for recruitment as placed, the man with his own loadout and the vehicle with its own paint, named by the man's Description when he has one. The placed ones are removed when the mission starts; a group mate who isn't synced stays. Don't sync a vehicle a player's slot sits in, or it is taken as an offer. Sync a flag, crate or other object as the recruitment point. The unit and vehicle classes above are still offered if filled, but not the player's faction's soldiers. No: everything synced is a recruitment point.</English>
+    <English>Yes: every soldier and vehicle synced to this module is offered for recruitment as placed, the soldier with their own loadout and the vehicle with its own paint, named by the soldier's Description, if any. The placed ones are removed when the mission starts; a group mate who isn't synced stays. Don't sync a vehicle a player's slot sits in, or it is taken as an offer. Sync a flag, crate or other object as the recruitment point. The unit and vehicle classes above are still offered if filled, but not the player's faction's soldiers. No: everything synced is a recruitment point.</English>
+    <Chinesesimp>是：同步到本模块的每个人员和载具都会按放置时的样子提供招募，人员带着自己的装备，载具带着自己的涂装，人员如有描述则以描述命名。任务开始时放置的这些单位会被移除；未同步的同组成员保留。不要同步有玩家槽位乘坐的载具，否则它会被当作招募项。请同步旗帜、箱子或其他物体作为招募点。上方填写的单位和载具类名仍会提供，但不包括玩家派系的士兵。否：所有同步的东西都是招募点。</Chinesesimp>
+    <Chinese>是：同步到本模組的每一名人員和載具都會照放置的樣子提供招募，人員保留自己的裝備配置，載具保留自己的塗裝；人員有 Description 時以它命名。任務開始時會移除這些放置的實體；沒有同步的同組成員會留下。不要同步有玩家欄位坐在其中的載具，否則它會被當成招募品。把旗幟、箱子或其他物件同步作為招募點。上方填寫的單位和載具類別仍會提供，但不含玩家派系的士兵。否：同步的東西全部都是招募點。</Chinese>
+    <Spanish>Sí: cada hombre y vehículo sincronizado con este módulo se ofrece para reclutar tal como está colocado, el hombre con su propio equipamiento y el vehículo con su propia pintura, con el nombre de la Descripción del hombre si la tiene. Los colocados se eliminan al empezar la misión; un compañero de grupo sin sincronizar se queda. No sincronices un vehículo en el que esté el puesto de un jugador, o se tomará como oferta. Sincroniza una bandera, una caja u otro objeto como punto de reclutamiento. Las clases de unidades y vehículos de arriba se siguen ofreciendo si se rellenan, pero no los soldados de la facción del jugador. No: todo lo sincronizado es un punto de reclutamiento.</Spanish>
+    <French>Oui: chaque homme et véhicule synchronisé avec ce module est proposé au recrutement tel qu'il est placé, l'homme avec son propre équipement et le véhicule avec sa propre peinture, nommé d'après la Description de l'homme s'il en a une. Ceux qui sont placés sont retirés au début de la mission; un membre du groupe non synchronisé reste. Ne synchronisez pas un véhicule dans lequel se trouve un emplacement de joueur, sinon il est pris pour une offre. Synchronisez un drapeau, une caisse ou un autre objet comme point de recrutement. Les classes d'unités et de véhicules ci-dessus restent proposées si elles sont remplies, mais pas les soldats de la faction du joueur. Non: tout ce qui est synchronisé est un point de recrutement.</French>
+    <Portuguese>Sim: cada homem e veículo sincronizado com este módulo é oferecido para recrutamento como foi posicionado, o homem com o próprio equipamento e o veículo com a própria pintura, com o nome da Descrição do homem quando houver. Os posicionados são removidos quando a missão começa; um colega de grupo que não esteja sincronizado fica. Não sincronize um veículo onde haja uma vaga de jogador, ou ele será tratado como oferta. Sincronize uma bandeira, caixa ou outro objeto como ponto de recrutamento. As classes de unidades e veículos acima continuam sendo oferecidas se preenchidas, mas não os soldados da facção do jogador. Não: tudo o que estiver sincronizado é um ponto de recrutamento.</Portuguese>
+    <Russian>Да: каждый боец и каждая машина, синхронизированные с этим модулем, предлагаются для найма такими, какими они расставлены: боец со своим снаряжением, машина со своей окраской, названные по полю «Описание» бойца, если оно заполнено. Расставленные удаляются при старте миссии; несинхронизированный напарник по группе остаётся. Не синхронизируйте машину, в которой сидит слот игрока, иначе она станет предложением. Флаг, ящик или другой объект синхронизируйте как пункт вербовки. Классы юнитов и техники выше по-прежнему предлагаются, если заполнены, но не солдаты фракции игрока. Нет: всё синхронизированное служит пунктом вербовки.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RECRUIT_UI_DISMISS">
@@ -1291,8 +1305,15 @@
     <Portuguese>Inimigos a menos de %1 m: nada de ponto de reunião aqui.</Portuguese>
     <Russian>Противник в пределах %1 м: точку сбора здесь не поставить.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_UI_DEPLOYED">
-    <English>Rally point down.</English>
+    <English>Rally point set up.</English>
+    <Chinesesimp>集结点已架设。</Chinesesimp>
+    <Chinese>集結點已架設。</Chinese>
+    <Spanish>Punto de reunión instalado.</Spanish>
+    <French>Point de ralliement installé.</French>
+    <Portuguese>Ponto de reunião montado.</Portuguese>
+    <Russian>Точка сбора установлена.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_UI_GRID">

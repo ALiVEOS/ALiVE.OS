@@ -2,13 +2,18 @@
 <Project name="Arma3">
 <Package name="ALiVE">
 <Container name="STR_DN">
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CONVOY">
-    <English>MIlitary Convoy's - DEPRECIATED! REMOVE FROM YOUR MISSIONS</English>
+    <English>Military Convoys - DEPRECATED! REMOVE FROM YOUR MISSIONS</English>
     <Chinesesimp>军事车队-弃用！从任务中删除</Chinesesimp>
     <Spanish>Convoyes militares - ¡OBSOLETO! ELIMÍNALO DE TUS MISIONES</Spanish>
+    <Chinese>軍事車隊 - 已棄用！請從你的任務中移除</Chinese>
+    <French>Convois militaires - OBSOLÈTE! RETIREZ-LES DE VOS MISSIONS</French>
+    <Portuguese>Comboios militares - OBSOLETO! REMOVA DAS SUAS MISSÕES</Portuguese>
+    <Russian>Военные конвои - УСТАРЕЛО! УДАЛИТЕ ИЗ СВОИХ МИССИЙ</Russian>
 </Key>
 <Key ID="STR_ALIVE_CONVOY_COMMENT">
-    <English>Military Convoy Module - DEPRECIATED! REMOVE FROM YOUR MISSIONS</English>
+    <English>Military Convoy Module - DEPRECATED! REMOVE FROM YOUR MISSIONS</English>
     <Chinesesimp>军事车队模块-已弃用！从任务中删除</Chinesesimp>
     <Spanish>Módulo de convoyes militares - ¡OBSOLETO! ELIMÍNALO DE TUS MISIONES</Spanish>
 </Key>

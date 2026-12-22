@@ -42,10 +42,15 @@
     <Portuguese>Ativar fundo:</Portuguese>
     <Russian>Включить фон:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ORBATCREATOR_BACKGROUND_COMMENT">
-    <English>Creates a grey background for editing purposes. Alternatively, the editor will use the current map and position of the module.</English>
-    <Chinesesimp>为编辑目的创建灰色背景.或者,编辑器将使用模块的当前地图和位置.</Chinesesimp>
-    <Spanish>Crea un fondo gris para facilitar la edición. Si no, el editor usará el mapa y la posición actuales del módulo.</Spanish>
+    <English>Only for the classic editor. Yes: edit in a plain grey space. No: edit at the module's position on the map.</English>
+    <Chinesesimp>仅用于经典编辑器。是：在纯灰色空间中编辑。否：在模块在地图上的位置编辑。</Chinesesimp>
+    <Spanish>Solo para el editor clásico. Sí: editar en un espacio gris liso. No: editar en la posición del módulo en el mapa.</Spanish>
+    <Chinese>僅限經典版編輯器。是：在單純的灰色空間中編輯。否：在模組於地圖上的位置編輯。</Chinese>
+    <French>Seulement pour l'éditeur classique. Oui: modifiez dans un simple espace gris. Non: modifiez à la position du module sur la carte.</French>
+    <Portuguese>Só para o editor clássico. Sim: edite num espaço cinza liso. Não: edite na posição do módulo no mapa.</Portuguese>
+    <Russian>Только для классического редактора. Да: редактировать в пустом сером пространстве. Нет: редактировать на месте модуля на карте.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ORBATCREATOR_PREFIX">
@@ -77,10 +82,15 @@
     <Portuguese>Copiar classes pai:</Portuguese>
     <Russian>Копировать родительские классы:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ORBATCREATOR_COPY_COMMENT">
-    <English>Advanced usage - if you wish to copy the parent class of existing units, rather than existing class, select Yes. No by default.</English>
-    <Chinesesimp>高级用法-如果要复制现有单位的父本,而不是现有类,请选择是.默认情况下为否.</Chinesesimp>
-    <Spanish>Uso avanzado: si quieres copiar la clase padre de las unidades existentes en lugar de la clase actual, selecciona Sí. No por defecto.</Spanish>
+    <English>Only for the classic editor. Yes: copied units are based on the original's parent class instead of the original itself. Leave at No unless you know you need it.</English>
+    <Chinesesimp>仅用于经典编辑器。是：复制的单位基于原单位的父类，而不是原单位本身。除非确实需要，否则保持“否”。</Chinesesimp>
+    <Spanish>Solo para el editor clásico. Sí: las unidades copiadas se basan en la clase madre del original en vez de en el original. Déjalo en No salvo que sepas que lo necesitas.</Spanish>
+    <Chinese>僅限經典版編輯器。是：複製的單位以原單位的父類別為基礎，而不是原單位本身。除非確定需要，否則保持否。</Chinese>
+    <French>Seulement pour l'éditeur classique. Oui: les unités copiées sont basées sur la classe parente de l'original au lieu de l'original lui-même. Laissez sur Non sauf si vous savez en avoir besoin.</French>
+    <Portuguese>Só para o editor clássico. Sim: as unidades copiadas são baseadas na classe pai da original em vez da própria original. Deixe em Não, a menos que saiba que precisa.</Portuguese>
+    <Russian>Только для классического редактора. Да: копии юнитов основываются на родительском классе оригинала, а не на самом оригинале. Оставьте «Нет», если не уверены, что это нужно.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ORBATCREATOR_DISABLE_RANDOMIZATION">
@@ -326,8 +336,15 @@
     <Portuguese>Editor:</Portuguese>
     <Russian>Редактор:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_MODULE_STUDIO_COMMENT">
-    <English>Which editor this module opens.</English>
+    <English>Which editor this module opens. ALiVE default is the classic editor for now.</English>
+    <Chinesesimp>此模块打开哪个编辑器。“ALiVE 默认”目前是经典编辑器。</Chinesesimp>
+    <Chinese>此模組開啟哪個編輯器。ALiVE 預設目前是經典版編輯器。</Chinese>
+    <Spanish>Qué editor abre este módulo. De momento, Predeterminado de ALiVE es el editor clásico.</Spanish>
+    <French>Quel éditeur ce module ouvre. Défaut ALiVE est pour l'instant l'éditeur classique.</French>
+    <Portuguese>Qual editor este módulo abre. Padrão do ALiVE é o editor clássico por enquanto.</Portuguese>
+    <Russian>Какой редактор открывает этот модуль. «Стандарт ALiVE» пока что означает классический редактор.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_MODULE_AUTO">
@@ -1625,8 +1642,15 @@
     <Portuguese>Sem capacete e rosto aleatórios</Portuguese>
     <Russian>Без случайных головных уборов и очков</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_EX_FORCE">
-    <English>Always apply the loadout, even when something changed the unit first. Without it, a mission keeps the gear it gives a soldier, unless it changed only his headgear or facewear (the game picks those at random).</English>
+    <English>Always apply the loadout, even when something changed the unit first. Without it, a mission keeps the gear it gives a soldier, unless it changed only their headgear or facewear (the game picks those at random).</English>
+    <Chinesesimp>始终应用装备配置，即使有东西先改动过该单位。不勾选时，任务会保留它给士兵的装备，除非只改了他的头盔或面部装备（游戏会随机挑选这些）。</Chinesesimp>
+    <Chinese>即使有其他東西先改過單位，也一律套用裝備配置。不勾選時，任務會保留它給士兵的裝備，除非只改了他的頭盔帽子或臉部裝飾（遊戲會隨機挑選這些）。</Chinese>
+    <Spanish>Aplicar siempre el equipamiento, aunque algo haya cambiado antes la unidad. Sin esto, una misión conserva el equipo que dé a un soldado, salvo que solo haya cambiado el casco o las gafas (el juego los elige al azar).</Spanish>
+    <French>Toujours appliquer l'équipement, même si quelque chose a modifié l'unité avant. Sans cela, une mission conserve l'équipement qu'elle donne à un soldat, sauf si elle n'a changé que son couvre-chef ou ses lunettes (le jeu les choisit au hasard).</French>
+    <Portuguese>Sempre aplicar o equipamento, mesmo quando algo tiver mudado a unidade antes. Sem isso, a missão mantém o equipamento que der a um soldado, a menos que tenha mudado só o capacete ou o acessório facial dele (o jogo os escolhe ao acaso).</Portuguese>
+    <Russian>Всегда применять снаряжение, даже если что-то уже изменило юнита. Без этого миссия сохраняет выданное солдату снаряжение, если только изменены были не лишь головной убор или аксессуары лица (их игра выбирает случайно).</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_EX_FORCE_SHORT">
@@ -2218,8 +2242,15 @@
     <Portuguese>Nenhum</Portuguese>
     <Russian>Нет</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_INITCODE_TIP">
-    <English>Code run on every machine when this unit is created. _this select 0 is the unit. Only this unit runs it, never units based on him. Wrap anything with a global effect in if (local (_this select 0)) then { ... }.</English>
+    <English>Code run on every machine when this unit is created. _this select 0 is the unit. Only this unit runs it, never units based on it. Wrap anything with a global effect in if (local (_this select 0)) then { ... }.</English>
+    <Chinesesimp>此单位创建时在每台机器上运行的代码。_this select 0 是该单位。只有此单位运行它，基于他的单位不会。任何有全局效果的内容请用 if (local (_this select 0)) then { ... } 包起来。</Chinesesimp>
+    <Chinese>建立此單位時在每台機器上執行的程式碼。_this select 0 是該單位。只有這個單位會執行，以它為基礎的單位不會。任何有全域效果的內容請包在 if (local (_this select 0)) then { ... } 中。</Chinese>
+    <Spanish>Código que se ejecuta en todas las máquinas al crear esta unidad. _this select 0 es la unidad. Solo la ejecuta esta unidad, nunca las unidades basadas en ella. Envuelve todo lo que tenga efecto global en if (local (_this select 0)) then { ... }.</Spanish>
+    <French>Code exécuté sur chaque machine à la création de cette unité. _this select 0 est l'unité. Seule cette unité l'exécute, jamais les unités basées sur elle. Entourez tout ce qui a un effet global de if (local (_this select 0)) then { ... }.</French>
+    <Portuguese>Código executado em cada máquina quando esta unidade é criada. _this select 0 é a unidade. Só esta unidade o executa, nunca as unidades baseadas nela. Envolva tudo o que tiver efeito global em if (local (_this select 0)) then { ... }.</Portuguese>
+    <Russian>Код, выполняемый на каждой машине при создании этого юнита. _this select 0 - юнит. Выполняет его только этот юнит, не юниты на его основе. Всё с глобальным эффектом оберните в if (local (_this select 0)) then { ... }.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_INITCODE_TIP_V">
@@ -2231,8 +2262,15 @@
     <Portuguese>Código executado em cada máquina quando este veículo é criado. _this select 0 é o veículo. Só este veículo o executa, nunca os veículos baseados nele. Envolva tudo o que tiver efeito global em if (local (_this select 0)) then { ... }.</Portuguese>
     <Russian>Код, выполняемый на каждой машине при создании этой техники. _this select 0 - техника. Выполняет его только эта техника, не техника на её основе. Всё с глобальным эффектом оберните в if (local (_this select 0)) then { ... }.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_Q_INITCODE">
-    <English>Init code for %1. Runs on every machine when he is created. _this select 0 is the unit.</English>
+    <English>Init code for %1. Runs on every machine when it is created. _this select 0 is the unit.</English>
+    <Chinesesimp>%1的 Init 代码。他创建时在每台机器上运行。_this select 0 是该单位。</Chinesesimp>
+    <Chinese>%1 的 Init 程式碼。建立他時在每台機器上執行。_this select 0 是該單位。</Chinese>
+    <Spanish>Código init de %1. Se ejecuta en todas las máquinas al crear la unidad. _this select 0 es la unidad.</Spanish>
+    <French>Code init de %1. S'exécute sur chaque machine à la création de l'unité. _this select 0 est l'unité.</French>
+    <Portuguese>Código init de %1. Roda em cada máquina quando essa unidade é criada. _this select 0 é a unidade.</Portuguese>
+    <Russian>Init-код для %1. Выполняется на каждой машине при его создании. _this select 0 - юнит.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_Q_INITCODE_V">
@@ -2983,8 +3021,15 @@
     <Portuguese>Parar de usar</Portuguese>
     <Russian>Не использовать</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_PL_USE_TIP">
-    <English>This unit wears the picked pool, in place of his other pool for that slot, or stops wearing it</English>
+    <English>This unit wears the picked pool, in place of its other pool for that slot, or stops wearing it</English>
+    <Chinesesimp>此单位穿戴所选装备池（取代他在该槽位的另一个装备池），或停止穿戴它</Chinesesimp>
+    <Chinese>此單位穿戴所選裝備池（取代他在該欄位的另一個池），或停止穿戴</Chinese>
+    <Spanish>Esta unidad usa la reserva elegida, en lugar de su otra reserva para ese puesto, o deja de usarla</Spanish>
+    <French>Cette unité porte le lot choisi, à la place de son autre lot pour cet emplacement, ou cesse de le porter</French>
+    <Portuguese>Esta unidade usa o conjunto escolhido, no lugar do outro conjunto dela para essa vaga, ou deixa de usá-lo</Portuguese>
+    <Russian>Этот юнит носит выбранный пул вместо другого своего пула для этого слота или перестаёт его носить</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_PL_WEIGHT_TIP">
@@ -3026,8 +3071,15 @@
     <Portuguese>Sortear</Portuguese>
     <Russian>Наугад</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_PL_ROLL_TIP">
-    <English>Shows a random pick from each pool he wears on the preview, as in a mission</English>
+    <English>Shows a random pick from each pool it wears on the preview, as in a mission</English>
+    <Chinesesimp>在预览中显示他穿戴的每个装备池的一次随机抽取结果，与任务中一样</Chinesesimp>
+    <Chinese>如同任務中一樣，在預覽中顯示他穿戴的每個池各隨機挑一件</Chinese>
+    <Spanish>Muestra en la vista previa una elección al azar de cada reserva que usa, como en una misión</Spanish>
+    <French>Affiche sur l'aperçu un tirage au hasard dans chaque lot porté, comme en mission</French>
+    <Portuguese>Mostra na prévia uma escolha aleatória de cada conjunto que ele usa, como numa missão</Portuguese>
+    <Russian>Показывает на предпросмотре случайный выбор из каждого пула, который он носит, как в миссии</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_PL_UNROLL">
@@ -3039,8 +3091,15 @@
     <Portuguese>Redefinir</Portuguese>
     <Russian>Сбросить</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_PL_UNROLL_TIP">
-    <English>Shows him in his own loadout again</English>
+    <English>Shows the unit in its own loadout again</English>
+    <Chinesesimp>重新以他自己的装备配置显示</Chinesesimp>
+    <Chinese>重新顯示他自己的裝備配置</Chinese>
+    <Spanish>Vuelve a mostrar la unidad con su propio equipamiento</Spanish>
+    <French>Affiche à nouveau son propre équipement</French>
+    <Portuguese>Mostra-o de novo com o próprio equipamento</Portuguese>
+    <Russian>Снова показывает его в собственном снаряжении</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_PL_S0">
@@ -3212,14 +3271,35 @@
     <Portuguese>Essa unidade não tem nada no espaço %1.</Portuguese>
     <Russian>У этого юнита ничего нет в слоте %1.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_S_POOL_ROLL_NONE">
-    <English>He wears no pool with items in it, so there is nothing to roll.</English>
+    <English>It wears no pool with items in it, so there is nothing to roll.</English>
+    <Chinesesimp>他没有穿戴含物品的装备池，因此没有可抽取的内容。</Chinesesimp>
+    <Chinese>他沒有穿戴任何有物品的裝備池，所以沒有東西可抽。</Chinese>
+    <Spanish>No usa ninguna reserva con artículos, así que no hay nada que sortear.</Spanish>
+    <French>L'unité ne porte aucun lot contenant des objets, il n'y a donc rien à tirer.</French>
+    <Portuguese>Ele não usa nenhum conjunto com itens, então não há o que sortear.</Portuguese>
+    <Russian>Он не носит пулов с предметами, так что выпадать нечему.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_S_POOL_ROLLED">
-    <English>Rolled: the preview shows one random pick. His stored loadout is unchanged.</English>
+    <English>Rolled: the preview shows one random pick. The stored loadout is unchanged.</English>
+    <Chinesesimp>已抽取：预览显示一次随机结果。他保存的装备配置不变。</Chinesesimp>
+    <Chinese>已抽選：預覽顯示一次隨機結果。他儲存的裝備配置沒有變更。</Chinese>
+    <Spanish>Sorteado: la vista previa muestra una elección al azar. Su equipamiento guardado no cambia.</Spanish>
+    <French>Tirage effectué: l'aperçu montre un choix au hasard. L'équipement enregistré est inchangé.</French>
+    <Portuguese>Sorteado: a prévia mostra uma escolha aleatória. O equipamento salvo dele não mudou.</Portuguese>
+    <Russian>Выпадение: на предпросмотре показан один случайный вариант. Его сохранённое снаряжение не изменено.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_HELP_UNITS_7">
-    <English>Gear pools give a unit a random weapon, uniform, vest, backpack, headgear or facewear each time he spawns. One pool can be worn by many units; Roll shows a pick on the preview.</English>
+    <English>Gear pools give a unit a random weapon, uniform, vest, backpack, headgear or facewear each time it spawns. One pool can be worn by many units; Roll shows a pick on the preview.</English>
+    <Chinesesimp>装备池让单位每次生成时随机获得武器、制服、背心、背包、头盔或面部装备。一个装备池可供多个单位穿戴；“随机抽取”在预览中显示一次结果。</Chinesesimp>
+    <Chinese>裝備池讓單位每次生成時隨機取得武器、制服、背心、背包、頭盔帽子或臉部裝飾。一個池可由多個單位穿戴；「隨機抽選」會在預覽中顯示一次結果。</Chinese>
+    <Spanish>Las reservas de equipo dan a una unidad un arma, uniforme, chaleco, mochila, casco o gafas al azar cada vez que aparece. Muchas unidades pueden usar la misma reserva; Sortear muestra una elección en la vista previa.</Spanish>
+    <French>Les lots de matériel donnent à une unité une arme, un uniforme, un gilet, un sac à dos, un couvre-chef ou des lunettes au hasard à chaque apparition. Un lot peut être porté par plusieurs unités; Tirer au sort montre un choix sur l'aperçu.</French>
+    <Portuguese>Conjuntos de equipamento dão a uma unidade uma arma, uniforme, colete, mochila, capacete ou acessório facial aleatório a cada vez que ela surge. Um conjunto pode ser usado por várias unidades; Sortear mostra uma escolha na prévia.</Portuguese>
+    <Russian>Пулы снаряжения дают юниту случайное оружие, форму, жилет, рюкзак, головной убор или аксессуар лица при каждом спавне. Один пул могут носить многие юниты; «Выпадение» показывает вариант на предпросмотре.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_S_AUTO_CIV">
@@ -3664,8 +3744,15 @@
 <Key ID="STR_ALIVE_FS_U_SPECOPS">
     <English>SF</English>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_U_SPECOPS_TIP">
-    <English>Special forces: AUTO GROUPS puts him in recon teams (ALiVE's SpecOps groups), not in the regular infantry.</English>
+    <English>Special forces: AUTO GROUPS puts them in recon teams (ALiVE's SpecOps groups), not in the regular infantry.</English>
+    <Chinesesimp>特种部队：AUTO GROUPS 把他放进侦察小队（ALiVE 的 SpecOps 小组），而不是常规步兵中。</Chinesesimp>
+    <Chinese>特種部隊：自動分組會把他編入偵察小隊（ALiVE 的 SpecOps 小組），而不是一般步兵。</Chinese>
+    <Spanish>Fuerzas especiales: AUTO GRUPOS pone a esta unidad en equipos de reconocimiento (los grupos SpecOps de ALiVE), no en la infantería regular.</Spanish>
+    <French>Forces spéciales: GROUPES AUTO place ce soldat dans les équipes de reconnaissance (groupes SpecOps d'ALiVE), pas dans l'infanterie régulière.</French>
+    <Portuguese>Forças especiais: GRUPOS AUTOMÁTICOS o coloca em equipes de reconhecimento (os grupos SpecOps do ALiVE), não na infantaria regular.</Portuguese>
+    <Russian>Спецназ: АВТОГРУППЫ включают его в разведгруппы (группы SpecOps в ALiVE), а не в обычную пехоту.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_U_ENGINEER">
@@ -3677,14 +3764,28 @@
     <Portuguese>Engenheiro</Portuguese>
     <Russian>Инженер</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_U_ENGINEER_TIP">
-    <English>Engineer: he can repair vehicles with a toolkit, whatever his base class. Ticked as his base class until you change it.</English>
+    <English>Engineer: can repair vehicles with a toolkit, whatever the base class. Ticked as the base class until you change it.</English>
+    <Chinesesimp>工兵：无论基础类是什么，他都能用工具包修理载具。在你更改之前，按其基础类勾选。</Chinesesimp>
+    <Chinese>工兵：無論基礎類別為何，他都能用工具包修理載具。未更改前依其基礎類別勾選。</Chinese>
+    <Spanish>Ingeniero: puede reparar vehículos con un kit de herramientas, sea cual sea su clase base. Se marca según su clase base hasta que lo cambies.</Spanish>
+    <French>Ingénieur: peut réparer des véhicules avec une boîte à outils, quelle que soit sa classe de base. Coché comme sur sa classe de base tant que vous ne le changez pas.</French>
+    <Portuguese>Engenheiro: ele pode reparar veículos com um kit de ferramentas, seja qual for a classe base. Marcado como na classe base até você alterar.</Portuguese>
+    <Russian>Инженер: он может чинить технику с набором инструментов, каким бы ни был базовый класс. Отмечено, как у базового класса, пока вы не измените.</Russian>
 </Key>
 <Key ID="STR_ALIVE_FS_U_EOD">
     <English>EOD</English>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_U_EOD_TIP">
-    <English>Explosive ordnance disposal: he can defuse mines and explosives with a toolkit, whatever his base class. Ticked as his base class until you change it.</English>
+    <English>Explosive ordnance disposal: can defuse mines and explosives with a toolkit, whatever the base class. Ticked as the base class until you change it.</English>
+    <Chinesesimp>爆炸物处理：无论基础类是什么，他都能用工具包拆除地雷和爆炸物。在你更改之前，按其基础类勾选。</Chinesesimp>
+    <Chinese>爆裂物處理：無論基礎類別為何，他都能用工具包拆除地雷和爆裂物。未更改前依其基礎類別勾選。</Chinese>
+    <Spanish>Desactivación de explosivos: puede desactivar minas y explosivos con un kit de herramientas, sea cual sea su clase base. Se marca según su clase base hasta que lo cambies.</Spanish>
+    <French>Neutralisation des explosifs: peut désamorcer mines et explosifs avec une boîte à outils, quelle que soit sa classe de base. Coché comme sur sa classe de base tant que vous ne le changez pas.</French>
+    <Portuguese>Desarmamento de explosivos: ele pode desarmar minas e explosivos com um kit de ferramentas, seja qual for a classe base. Marcado como na classe base até você alterar.</Portuguese>
+    <Russian>Обезвреживание боеприпасов: он может обезвреживать мины и взрывчатку с набором инструментов, каким бы ни был базовый класс. Отмечено, как у базового класса, пока вы не измените.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_U_MEDIC">
@@ -3696,8 +3797,15 @@
     <Portuguese>Médico</Portuguese>
     <Russian>Медик</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_U_MEDIC_TIP">
-    <English>Medic: he can heal others fully with a medikit, whatever his base class. Ticked as his base class until you change it.</English>
+    <English>Medic: can heal others fully with a medikit, whatever the base class. Ticked as the base class until you change it.</English>
+    <Chinesesimp>医护兵：无论基础类是什么，他都能用医疗包完全治愈他人。在你更改之前，按其基础类勾选。</Chinesesimp>
+    <Chinese>醫護兵：無論基礎類別為何，他都能用醫療包完全治療他人。未更改前依其基礎類別勾選。</Chinese>
+    <Spanish>Médico: puede curar por completo a otros con un botiquín, sea cual sea su clase base. Se marca según su clase base hasta que lo cambies.</Spanish>
+    <French>Médecin: peut soigner complètement les autres avec une trousse de soins, quelle que soit sa classe de base. Coché comme sur sa classe de base tant que vous ne le changez pas.</French>
+    <Portuguese>Médico: ele pode curar outros totalmente com um kit médico, seja qual for a classe base. Marcado como na classe base até você alterar.</Portuguese>
+    <Russian>Медик: он может полностью лечить других с аптечкой, каким бы ни был базовый класс. Отмечено, как у базового класса, пока вы не измените.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_U_UAVHACKER">
@@ -3709,8 +3817,15 @@
     <Portuguese>Hacker de UAV</Portuguese>
     <Russian>Взломщик БПЛА</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_U_UAVHACKER_TIP">
-    <English>UAV hacker: he can take over enemy drones with a UAV terminal, whatever his base class. Ticked as his base class until you change it.</English>
+    <English>UAV hacker: can take over enemy drones with a UAV terminal, whatever the base class. Ticked as the base class until you change it.</English>
+    <Chinesesimp>UAV 黑客：无论基础类是什么，他都能用 UAV 终端接管敌方无人机。在你更改之前，按其基础类勾选。</Chinesesimp>
+    <Chinese>UAV 駭客：無論基礎類別為何，他都能用 UAV 終端機接管敵方無人機。未更改前依其基礎類別勾選。</Chinese>
+    <Spanish>Hacker de UAV: puede tomar el control de drones enemigos con un terminal de UAV, sea cual sea su clase base. Se marca según su clase base hasta que lo cambies.</Spanish>
+    <French>Pirate de drones: peut prendre le contrôle de drones ennemis avec un terminal UAV, quelle que soit sa classe de base. Coché comme sur sa classe de base tant que vous ne le changez pas.</French>
+    <Portuguese>Hacker de UAV: ele pode assumir drones inimigos com um terminal de UAV, seja qual for a classe base. Marcado como na classe base até você alterar.</Portuguese>
+    <Russian>Оператор БПЛА: он может перехватывать вражеские дроны с терминалом БПЛА, каким бы ни был базовый класс. Отмечено, как у базового класса, пока вы не измените.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_U_ACEMEDIC">
@@ -3722,8 +3837,15 @@
     <Portuguese>Médico ACE</Portuguese>
     <Russian>Медик ACE</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_U_ACEMEDIC_TIP">
-    <English>ACE Medic: with ACE loaded he has ACE medic training, without being a Medic above. A unit ticked Medic is an ACE medic already, so this shows ticked for him. Without ACE it does nothing.</English>
+    <English>ACE Medic: with ACE loaded they have ACE medic training, without being a Medic above. A unit ticked Medic is an ACE medic already, so this shows ticked for them. Without ACE it does nothing.</English>
+    <Chinesesimp>ACE 医护兵：加载 ACE 时他具有 ACE 医护兵训练，无需勾选上面的“医护兵”。勾选了“医护兵”的单位已经是 ACE 医护兵，因此这里会显示为已勾选。没有 ACE 时不起作用。</Chinesesimp>
+    <Chinese>ACE 醫護兵：載入 ACE 時他具有 ACE 醫護兵訓練，不必是上方的醫護兵。勾選醫護兵的單位本來就是 ACE 醫護兵，因此這裡會顯示為已勾選。沒有 ACE 時不起作用。</Chinese>
+    <Spanish>Sanitario ACE: con ACE cargado tiene formación de sanitario de ACE, sin ser Médico arriba. Una unidad marcada como Médico ya es sanitario ACE, así que aparece marcada. Sin ACE no hace nada.</Spanish>
+    <French>Médecin ACE: avec ACE chargé, le soldat a la formation d'auxiliaire médical ACE, sans être Médecin ci-dessus. Une unité cochée Médecin est déjà un médecin ACE, la case apparaît donc cochée. Sans ACE, cela ne fait rien.</French>
+    <Portuguese>Médico ACE: com o ACE carregado ele tem treinamento de médico ACE, sem ser um Médico acima. Uma unidade marcada como Médico já é um médico ACE, então isto aparece marcado para ela. Sem o ACE, não faz nada.</Portuguese>
+    <Russian>Медик ACE: при загруженном ACE у него есть подготовка медика ACE, даже без отметки «Медик» выше. Юнит с отметкой «Медик» уже является медиком ACE, поэтому здесь отмечено. Без ACE не действует.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_U_ACEDOCTOR">
@@ -3735,8 +3857,15 @@
     <Portuguese>Doutor ACE</Portuguese>
     <Russian>Врач ACE</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_U_ACEDOCTOR_TIP">
-    <English>ACE Doctor: with ACE loaded he has ACE doctor training, the level above medic. Without ACE it does nothing. Ticked as his base class until you change it.</English>
+    <English>ACE Doctor: with ACE loaded they have ACE doctor training, the level above medic. Without ACE it does nothing. Ticked as the base class until you change it.</English>
+    <Chinesesimp>ACE 医生：加载 ACE 时他具有 ACE 医生训练，即比医护兵高一级。没有 ACE 时不起作用。在你更改之前，按其基础类勾选。</Chinesesimp>
+    <Chinese>ACE 軍醫：載入 ACE 時他具有 ACE 軍醫訓練，比醫護兵高一級。沒有 ACE 時不起作用。未更改前依其基礎類別勾選。</Chinese>
+    <Spanish>Doctor ACE: con ACE cargado tiene formación de doctor de ACE, el nivel por encima de sanitario. Sin ACE no hace nada. Se marca según su clase base hasta que lo cambies.</Spanish>
+    <French>Docteur ACE: avec ACE chargé, le soldat a la formation de docteur ACE, le niveau au-dessus d'auxiliaire médical. Sans ACE, cela ne fait rien. Coché comme sur sa classe de base tant que vous ne le changez pas.</French>
+    <Portuguese>Doutor ACE: com o ACE carregado ele tem treinamento de doutor ACE, o nível acima de médico. Sem o ACE, não faz nada. Marcado como na classe base até você alterar.</Portuguese>
+    <Russian>Врач ACE: при загруженном ACE у него подготовка врача ACE, на уровень выше медика. Без ACE не действует. Отмечено, как у базового класса, пока вы не измените.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_U_ACEENGINEER">
@@ -3748,8 +3877,15 @@
     <Portuguese>Eng. avançado ACE</Portuguese>
     <Russian>Ст. инженер ACE</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_U_ACEENGINEER_TIP">
-    <English>ACE Advanced Engineer: with ACE loaded he has ACE advanced engineer training, for the repairs only advanced engineers can do. A unit ticked Engineer above is a plain ACE engineer already. Without ACE it does nothing.</English>
+    <English>ACE Advanced Engineer: with ACE loaded they have ACE advanced engineer training, for the repairs only advanced engineers can do. A unit ticked Engineer above is a plain ACE engineer already. Without ACE it does nothing.</English>
+    <Chinesesimp>ACE 高级工兵：加载 ACE 时他具有 ACE 高级工兵训练，用于只有高级工兵才能做的修理。上面勾选了“工兵”的单位已经是普通 ACE 工兵。没有 ACE 时不起作用。</Chinesesimp>
+    <Chinese>ACE 進階工兵：載入 ACE 時他具有 ACE 進階工兵訓練，可進行只有進階工兵能做的修理。上方勾選工兵的單位已經是一般 ACE 工兵。沒有 ACE 時不起作用。</Chinese>
+    <Spanish>Ingeniero avanzado de ACE: con ACE cargado tiene formación de ingeniero avanzado de ACE, para las reparaciones que solo ellos pueden hacer. Una unidad marcada como Ingeniero arriba ya es ingeniero básico de ACE. Sin ACE no hace nada.</Spanish>
+    <French>Ingénieur avancé ACE: avec ACE chargé, le soldat a la formation d'ingénieur avancé ACE, pour les réparations que seuls les ingénieurs avancés peuvent faire. Une unité cochée Ingénieur ci-dessus est déjà un ingénieur ACE simple. Sans ACE, cela ne fait rien.</French>
+    <Portuguese>Engenheiro avançado ACE: com o ACE carregado ele tem treinamento de engenheiro avançado ACE, para os reparos que só engenheiros avançados fazem. Uma unidade marcada como Engenheiro acima já é um engenheiro ACE comum. Sem o ACE, não faz nada.</Portuguese>
+    <Russian>Старший инженер ACE: при загруженном ACE у него подготовка старшего инженера ACE для ремонта, доступного только старшим инженерам. Юнит с отметкой «Инженер» выше уже является обычным инженером ACE. Без ACE не действует.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_EC_INFANTRY">
@@ -3984,8 +4120,15 @@
     <Portuguese>Checar o mod carregado</Portuguese>
     <Russian>Проверить загруженный мод</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_A_LIVE_TIP">
-    <English>Shows beside each row what ALiVE read from this faction's export loaded in this game. Amber means the loaded export is older than the studio's faction.</English>
+    <English>Shows beside each row what ALiVE read from this faction's export loaded in this game. Amber means the loaded export is older than the faction open in this editor.</English>
+    <Chinesesimp>在每一行旁显示 ALiVE 从本游戏中加载的此派系导出里读到的内容。黄色表示加载的导出比此编辑器中打开的派系旧。</Chinesesimp>
+    <Chinese>在每一列旁顯示 ALiVE 從本遊戲中載入的此派系匯出檔讀到的內容。黃色表示載入的匯出檔比此編輯器中開啟的派系舊。</Chinese>
+    <Spanish>Muestra junto a cada fila lo que ALiVE ha leído de la exportación de esta facción cargada en esta partida. El ámbar indica que la exportación cargada es anterior a la facción abierta en este editor.</Spanish>
+    <French>Affiche à côté de chaque ligne ce qu'ALiVE a lu de l'exportation de cette faction chargée dans ce jeu. Orange signifie que l'exportation chargée est plus ancienne que la faction ouverte dans cet éditeur.</French>
+    <Portuguese>Mostra ao lado de cada linha o que o ALiVE leu da exportação desta facção carregada neste jogo. Âmbar significa que a exportação carregada é mais antiga que a facção aberta neste editor.</Portuguese>
+    <Russian>Показывает рядом с каждой строкой, что ALiVE прочитала из загруженного в этой игре экспорта фракции. Жёлтый значит, что загруженный экспорт старее фракции в редакторе.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_A_LIVE_OFF">
@@ -4837,8 +4980,15 @@
     <Portuguese>Opcional</Portuguese>
     <Russian>Необязательно</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_OPT_TIP">
-    <English>Optional: exported in its own part, which loads only when the mods it needs are loaded. Without them the game leaves it out, with no message, and the rest of the faction still loads. A vehicle he crews and a group he is in go with him.</English>
+    <English>Optional: exported in its own part, which loads only when the mods it needs are loaded. Without them the game leaves it out, with no message, and the rest of the faction still loads. A vehicle it crews and a group it is in go with it.</English>
+    <Chinesesimp>可选：导出到单独的部分中，仅在所需模组加载时才载入。缺少这些模组时，游戏会静默忽略它，派系的其余部分照常加载。由他担任乘员的载具和他所在的小组也随之一起。</Chinesesimp>
+    <Chinese>選填：匯出到獨立的部分，只在所需模組已載入時才載入。沒有它們時遊戲會略過，不顯示任何訊息，派系其餘部分仍會載入。他所乘坐的載具和所屬的小組也一併略過。</Chinese>
+    <Spanish>Opcional: se exporta en una parte propia, que solo se carga cuando están cargados los mods que necesita. Sin ellos, el juego la omite sin ningún mensaje y el resto de la facción se carga igual. Un vehículo que tripule y un grupo en el que esté van con la unidad.</Spanish>
+    <French>Facultatif: exporté dans sa propre partie, chargée seulement quand les mods requis le sont. Sans eux, le jeu l'ignore sans message, et le reste de la faction se charge quand même. Un véhicule dont cette unité est l'équipage et un groupe dont elle fait partie suivent.</French>
+    <Portuguese>Opcional: exportada numa parte própria, que só carrega quando os mods de que precisa estão carregados. Sem eles o jogo a deixa de fora, sem mensagem, e o resto da facção carrega normalmente. Um veículo que essa unidade tripula e um grupo em que está vão junto.</Portuguese>
+    <Russian>Необязательно: экспортируется в отдельной части, которая загружается только вместе с нужными ей модами. Без них игра пропускает её без сообщения, а остальная фракция загружается. Техника с таким экипажем и группа, в которую он входит, уходят вместе с ним.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_OPT_ROW">
@@ -4860,8 +5010,15 @@
     <Portuguese>%1 está marcado como Opcional, mas não precisa de nenhum mod que o resto da facção não precise, então é gravado na parte principal.</Portuguese>
     <Russian>%1 отмечен как «Необязательно», но ему не нужен ни один мод сверх тех, что нужны остальной фракции, поэтому он записывается в основную часть.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_N_OPT_PULLED">
-    <English>%1 has an optional unit in a seat, so it goes in his optional part (needs %2).</English>
+    <English>%1 has an optional unit in a seat, so it goes in its optional part (needs %2).</English>
+    <Chinesesimp>%1的某个座位上有可选单位，因此归入他的可选部分（需要 %2）。</Chinesesimp>
+    <Chinese>%1 的座位上有選填單位，因此放入他的選填部分（需要 %2）。</Chinese>
+    <Spanish>%1 tiene una unidad opcional en un asiento, así que va en la parte opcional de esa unidad (necesita %2).</Spanish>
+    <French>%1 a une unité facultative sur un siège, il va donc dans sa partie facultative (nécessite %2).</French>
+    <Portuguese>%1 tem uma unidade opcional num assento, então vai para a parte opcional dela (precisa de %2).</Portuguese>
+    <Russian>У %1 на одном из мест необязательный юнит, поэтому всё идёт в его необязательную часть (требуется %2).</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_N_OPT_SHARED">

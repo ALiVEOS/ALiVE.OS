@@ -62,10 +62,15 @@ You can sync your custom vehicles of choice to the module! Keep in mind only veh
     <Portuguese>Ativar depuração:</Portuguese>
     <Russian>Включить отладку:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_multispawn_DEBUG_COMMENT">
-    <English>Enables debug</English>
-    <Chinesesimp>启用调试:</Chinesesimp>
-    <Spanish>Activa la depuración</Spanish>
+    <English>Writes to each player's RPT which respawn point they use, and why a vehicle spawn failed.</English>
+    <Chinesesimp>向每名玩家的 RPT 写入其使用的重生点，以及载具生成失败的原因。</Chinesesimp>
+    <Spanish>Escribe en el RPT de cada jugador qué punto de reaparición usa y por qué falló la aparición de un vehículo.</Spanish>
+    <Chinese>在每位玩家的 RPT 中寫入他們使用哪個重生點，以及載具重生失敗的原因。</Chinese>
+    <French>Écrit dans le RPT de chaque joueur le point de réapparition utilisé, et la raison d'un échec d'apparition en véhicule.</French>
+    <Portuguese>Grava no RPT de cada jogador qual ponto de respawn ele usa, e por que um spawn em veículo falhou.</Portuguese>
+    <Russian>Записывает в RPT каждого игрока, какой точкой возрождения он пользуется и почему не удалось возрождение в машине.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_multispawn_TYPE">
@@ -77,10 +82,15 @@ You can sync your custom vehicles of choice to the module! Keep in mind only veh
     <Portuguese>Tipo de respawn:</Portuguese>
     <Russian>Тип возрождения:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_multispawn_TYPE_COMMENT">
-    <English>Select where players will be respawned</English>
-    <Chinesesimp>选择玩家重生的位置</Chinesesimp>
-    <Spanish>Selecciona dónde reaparecerán los jugadores</Spanish>
+    <English>Where players come back after dying. Spawn on squad is switched off if you use the Revive module.</English>
+    <Chinesesimp>玩家阵亡后在哪里重生。使用 Revive 模块时，“在小队处重生”会被关闭。</Chinesesimp>
+    <Spanish>Dónde vuelven los jugadores tras morir. Reaparecer en la escuadra se desactiva si usas el módulo Revive.</Spanish>
+    <Chinese>玩家陣亡後在哪裡回到戰場。使用 Revive 模組時，「在小隊旁重生」會停用。</Chinese>
+    <French>Où les joueurs reviennent après leur mort. L'apparition sur l'escouade est désactivée si vous utilisez le module Revive.</French>
+    <Portuguese>Onde os jogadores voltam depois de morrer. Surgir no esquadrão é desativado se você usar o módulo Revive.</Portuguese>
+    <Russian>Где игроки возвращаются после гибели. «Возрождение на отряде» отключается, если используется модуль Revive.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_MULTISPAWN_TIMEOUT">
@@ -162,10 +172,15 @@ You can sync your custom vehicles of choice to the module! Keep in mind only veh
     <Portuguese>Respawn com equipamento:</Portuguese>
     <Russian>Возрождение со снаряжением:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_multispawn_RESPAWNWITHGEAR_COMMENT">
-    <English>Respawn with the same gear that the player carried when he was killed</English>
-    <Chinesesimp>使用与玩家被杀时相同的装备重生</Chinesesimp>
-    <Spanish>Reaparece con el mismo equipo que llevaba el jugador al morir</Spanish>
+    <English>Players respawn with the gear they were carrying when they died. Needs the Player Options module with Persist Player State at Yes.</English>
+    <Chinesesimp>玩家重生时带着阵亡时携带的装备。需要玩家选项模块且“保持玩家状态”设为“是”。</Chinesesimp>
+    <Spanish>Los jugadores reaparecen con el equipo que llevaban al morir. Necesita el módulo Opciones de jugador con Conservar el estado del jugador en Sí.</Spanish>
+    <Chinese>玩家重生時帶著陣亡時身上的裝備。需要玩家選項模組，且「保存玩家狀態」設為是。</Chinese>
+    <French>Les joueurs réapparaissent avec l'équipement qu'ils portaient à leur mort. Nécessite le module Options joueur ALiVE avec Conserver l'état des joueurs sur Oui.</French>
+    <Portuguese>Os jogadores renascem com o equipamento que carregavam quando morreram. Exige o módulo Opções do jogador com Persistir estado do jogador em Sim.</Portuguese>
+    <Russian>Игроки возрождаются со снаряжением, которое было при них в момент гибели. Нужен модуль «Настройки игрока» с «Сохранять состояние игрока» в значении «Да».</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_multispawn_FS_PROMPT">

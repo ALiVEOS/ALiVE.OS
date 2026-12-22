@@ -52,10 +52,15 @@
     <Portuguese>Persistente:</Portuguese>
     <Russian>Сохраняемый:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_PERSISTENT_COMMENT">
-    <English>Enables external Database persistence for Virtual AI</English>
-    <Chinesesimp>为虚拟AI启用外部数据库持久化</Chinesesimp>
-    <Spanish>Activa la persistencia en base de datos externa para la IA virtual</Spanish>
+    <English>Saves the AI groups to the ALiVE database and loads them next session. Needs the ALiVE Data module.</English>
+    <Chinesesimp>把 AI 小组保存到 ALiVE 数据库，下一次会话时载入。需要 ALiVE 数据模块。</Chinesesimp>
+    <Spanish>Guarda los grupos de IA en la base de datos de ALiVE y los carga en la siguiente sesión. Necesita el módulo ALiVE Data.</Spanish>
+    <Chinese>把 AI 小組儲存到 ALiVE 資料庫，下次連線時載入。需要 ALiVE 資料模組。</Chinese>
+    <French>Sauvegarde les groupes d'IA dans la base de données ALiVE et les recharge à la session suivante. Nécessite le module Données ALiVE.</French>
+    <Portuguese>Salva os grupos de IA no banco de dados do ALiVE e os carrega na próxima sessão. Precisa do módulo Dados do ALiVE.</Portuguese>
+    <Russian>Сохраняет группы ИИ в базу данных ALiVE и загружает в следующей сессии. Нужен модуль «Данные ALiVE».</Russian>
 </Key>
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_PLOT_SECTORS">
     <English>Sector Colouring:</English>
@@ -156,10 +161,15 @@
     <Portuguese>Grupos virtuais surgem pelo Zeus:</Portuguese>
     <Russian>Zeus спавнит виртуальные группы:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_ZEUSSPAWN_COMMENT">
-    <English>If enabled, active zeus entities will spawn virtual groups when in range</English>
-    <Chinesesimp>如果启用,活动的宙斯实体将在范围内生成虚拟组</Chinesesimp>
-    <Spanish>Si se activa, las entidades de Zeus activas harán aparecer grupos virtuales cuando estén en rango</Spanish>
+    <English>Yes: AI groups also spawn around an active Zeus, as they do around players.</English>
+    <Chinesesimp>是：AI 小组也会在活跃的 Zeus 周围生成，就像在玩家周围一样。</Chinesesimp>
+    <Spanish>Sí: los grupos de IA aparecen también alrededor de un Zeus activo, igual que alrededor de los jugadores.</Spanish>
+    <Chinese>是：AI 小組也會在作用中的 Zeus 周圍生成，和在玩家周圍一樣。</Chinese>
+    <French>Oui: les groupes d'IA apparaissent aussi autour d'un Zeus actif, comme autour des joueurs.</French>
+    <Portuguese>Sim: grupos de IA também surgem em volta de um Zeus ativo, como em volta dos jogadores.</Portuguese>
+    <Russian>Да: группы ИИ спавнятся и вокруг активного Zeus, как вокруг игроков.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_RIGHTOVERTURNED">
@@ -216,10 +226,15 @@
     <Chinesesimp>空中战斗</Chinesesimp>
     <Spanish>Combate aéreo</Spanish>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_AIR_COMBAT_SPAWNING_COMMENT">
-    <English>Enables specialized spawning behavior for players in air vehicles. Aircraft and AAA profiles are spawned globally, with land vehicles spawned around airborne player aircraft at increased ranges.</English>
-    <Chinesesimp>启用专用生成行为。飞机和AAA配置文件始终会生成。</Chinesesimp>
-    <Spanish>Activa un comportamiento de aparición especializado. Los perfiles de aeronaves y de artillería antiaérea siempre aparecen.</Spanish>
+    <English>Extra spawning while players are flying. Aircraft already in the air spawn wherever they are on the map, anti-air vehicles spawn within 8 km of a player's aircraft, and other land vehicles spawn further out than usual around it.</English>
+    <Chinesesimp>玩家飞行时的额外生成。已在空中的航空器无论在地图何处都会生成，防空载具在玩家航空器 8 km 内生成，其他陆地载具在其周围比平常更远处生成。</Chinesesimp>
+    <Spanish>Apariciones adicionales mientras hay jugadores volando. Las aeronaves que ya están en el aire aparecen estén donde estén en el mapa, los vehículos antiaéreos aparecen a menos de 8 km de la aeronave de un jugador y los demás vehículos terrestres aparecen más lejos de lo habitual a su alrededor.</Spanish>
+    <Chinese>玩家飛行時的額外生成。已在空中的飛機無論在地圖何處都會生成，防空載具在玩家飛機 8 公里內生成，其他陸上載具在其周圍生成得比平常遠。</Chinese>
+    <French>Apparitions supplémentaires pendant que les joueurs volent. Les aéronefs déjà en vol apparaissent où qu'ils soient sur la carte, les véhicules antiaériens apparaissent à moins de 8 km de l'aéronef d'un joueur, et les autres véhicules terrestres apparaissent plus loin que d'habitude autour de lui.</French>
+    <Portuguese>Spawn extra enquanto os jogadores voam. Aeronaves já no ar surgem onde estiverem no mapa, veículos antiaéreos surgem a até 8 km da aeronave de um jogador, e outros veículos terrestres surgem mais longe que o normal em volta dela.</Portuguese>
+    <Russian>Дополнительный спавн, пока игроки летают. Авиация в воздухе спавнится в любом месте карты, зенитки - в 8 км от самолёта или вертолёта игрока, а прочая наземная техника - дальше обычного вокруг него.</Russian>
 </Key>
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_PROFILE_ACTIVATORS">
     <English>Modes</English>
@@ -436,8 +451,15 @@
     <Portuguese>Raio de spawn de veículos (m):</Portuguese>
     <Russian>Радиус спавна техники (м):</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_SPAWN_VEHICLE_RADIUS_COMMENT">
-    <English>How far from a player on the ground vehicles, and the groups riding or crewing them, spawn. Set it above Spawn Radius so vehicles are seen driving in rather than appearing; infantry still uses Spawn Radius. Leave it blank, or set it no higher than Spawn Radius, to spawn vehicles at Spawn Radius as before.</English>
+    <English>How far from a player on foot vehicles, and the groups riding or crewing them, spawn. Set it above Spawn Radius so vehicles are seen driving in rather than appearing; infantry still uses Spawn Radius. Leave it blank, or set it no higher than Spawn Radius, to spawn vehicles at Spawn Radius.</English>
+    <Chinesesimp>步行玩家周围多远内载具及其乘坐或操纵它们的小组会生成。设为大于生成半径，可以看到载具开过来而不是凭空出现；步兵仍使用生成半径。留空，或设为不高于生成半径，则载具在生成半径处生成。</Chinesesimp>
+    <Chinese>徒步玩家多遠內生成載具以及乘坐或操作它們的小組。設得比生成半徑大，載具就會被看到開進來而不是憑空出現；步兵仍使用生成半徑。留空或設得不高於生成半徑，則載具按生成半徑生成。</Chinese>
+    <Spanish>A qué distancia de un jugador a pie aparecen los vehículos y los grupos que van en ellos o los tripulan. Ponlo por encima del Radio de aparición para que se vea llegar a los vehículos en vez de aparecer de la nada; la infantería sigue usando el Radio de aparición. Déjalo en blanco, o no más alto que el Radio de aparición, para que los vehículos aparezcan a esa distancia.</Spanish>
+    <French>La distance d'un joueur à pied à laquelle les véhicules, et les groupes qui les occupent, apparaissent. Réglez-la au-dessus du Rayon d'apparition pour voir les véhicules arriver en roulant plutôt que surgir; l'infanterie utilise toujours le Rayon d'apparition. Laissez vide, ou pas plus que le Rayon d'apparition, pour faire apparaître les véhicules au Rayon d'apparition.</French>
+    <Portuguese>A que distância de um jogador a pé surgem os veículos, e os grupos que andam neles ou os tripulam. Defina acima do Raio de spawn para que os veículos sejam vistos chegando em vez de aparecer; a infantaria continua usando o Raio de spawn. Deixe em branco, ou não defina acima do Raio de spawn, para gerar veículos no Raio de spawn.</Portuguese>
+    <Russian>Как далеко от пешего игрока спавнятся техника и группы в ней или обслуживающие её. Задайте больше радиуса спавна, чтобы техника приезжала на глазах, а не появлялась; пехота всё равно использует радиус спавна. Пусто или не больше радиуса спавна - техника спавнится на радиусе спавна.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_KILLBOX">
@@ -564,10 +586,15 @@
     <Portuguese>Velocidade do combate virtual:</Portuguese>
     <Russian>Скорость виртуального боя:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_VIRTUAL_COMBAT_SPEED_MODIFIER_COMMENT">
-    <English>Sets the pace of virtual combat. Fastest combat resolves twice as quickly as regular.</English>
-    <Chinesesimp>设置虚拟战斗的节奏.最快的战斗解决速度是普通战斗的两倍.</Chinesesimp>
-    <Spanish>Define el ritmo del combate virtual. El más rápido resuelve el combate el doble de rápido que el normal.</Spanish>
+    <English>How quickly fights between virtualised groups are decided. Higher values mean losses come faster.</English>
+    <Chinesesimp>虚拟化小组之间的战斗多快决出胜负。数值越高，伤亡出现得越快。</Chinesesimp>
+    <Spanish>A qué velocidad se resuelven los combates entre grupos virtualizados. Con valores más altos las bajas llegan antes.</Spanish>
+    <Chinese>虛擬化小組之間的戰鬥多快分出勝負。數值越高，傷亡來得越快。</Chinese>
+    <French>À quelle vitesse les combats entre groupes virtualisés sont tranchés. Des valeurs élevées accélèrent les pertes.</French>
+    <Portuguese>A rapidez com que são decididos os combates entre grupos virtualizados. Valores mais altos significam perdas mais rápidas.</Portuguese>
+    <Russian>Как быстро решаются бои виртуализированных групп. Чем больше значение, тем быстрее потери.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_VIRTUAL_COMBAT_RANGE_MODIFIER">
@@ -679,10 +706,15 @@
     <Portuguese>Infecção zumbi:</Portuguese>
     <Russian>Заражение зомби:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_ZOMBIE_INFECTION_COMMENT">
-    <English>Outbreak game mode only. Anyone a zombie kills gets up again as a zombie a few seconds later, in the same clothes: civilians, soldiers of any side and players. A player still respawns as the mission is set up, and the zombie of his body can go after other players.</English>
+    <English>Outbreak game mode only. Anyone a zombie kills gets up again as a zombie a few seconds later, in the same clothes: civilians, soldiers of any side and players. A player still respawns as the mission is set up, and the zombie of their body can go after other players.</English>
     <Chinesesimp>仅限爆发游戏模式。被僵尸杀死的任何人几秒后会穿着同样的衣服作为僵尸重新站起来：平民、任何一方的士兵以及玩家。玩家仍按任务设置重生，他尸体变成的僵尸可以去攻击其他玩家。</Chinesesimp>
     <Spanish>Solo en el modo de juego Brote. Quien muere a manos de un zombi se levanta como zombi unos segundos después, con la misma ropa: civiles, soldados de cualquier bando y jugadores. El jugador reaparece según lo configurado en la misión, y el zombi de su cuerpo puede ir a por otros jugadores.</Spanish>
+    <Chinese>僅限爆發遊戲模式。被殭屍殺死的人幾秒後會以同樣衣著變成殭屍站起來：平民、任何陣營的士兵和玩家。玩家仍照任務設定重生，其屍體變成的殭屍可能去追其他玩家。</Chinese>
+    <French>Mode de jeu Épidémie uniquement. Toute personne tuée par un zombie se relève en zombie quelques secondes plus tard, dans les mêmes vêtements: civils, soldats de tous les camps et joueurs. Un joueur réapparaît toujours selon les réglages de la mission, et le zombie de son corps peut s'en prendre à d'autres joueurs.</French>
+    <Portuguese>Só no modo de jogo Surto. Quem um zumbi matar se levanta como zumbi alguns segundos depois, com as mesmas roupas: civis, soldados de qualquer lado e jogadores. O jogador ainda renasce como a missão estiver configurada, e o zumbi do corpo dele pode perseguir outros jogadores.</Portuguese>
+    <Russian>Только для режима «Эпидемия». Убитый зомби через несколько секунд встаёт зомби в той же одежде: гражданские, солдаты любой стороны и игроки. Игрок всё равно возрождается, как настроено в миссии, а зомби из его тела может охотиться на других игроков.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_OUTBREAK_CACHES">
@@ -946,13 +978,13 @@
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_PATHFINDING_DRAWGRID_COMMENT">
-    <English>Debug: draw the pathfinding terrain grid on the map - coloured sectors showing how the map is classified (land / water / coast / bridge). Independent of the module Debug setting. A logged-in admin can also toggle this live from the ALiVE menu (Admin Options - Profile System). Default No.</English>
-    <Chinese>除錯:在地圖上繪製路徑搜尋地形網格 -- 以彩色區塊顯示地圖如何被分類（陸地／水域／海岸／橋樑）。與模組的除錯設定無關。已登入的管理員也可從 ALiVE 選單即時切換此功能（管理選項 -- 檔案系統）。預設為否。</Chinese>
-    <Chinesesimp>调试:在地图上绘制寻路地形网格——以彩色区块显示地图的分类方式(陆地/水域/海岸/桥梁)。与模块的调试设置相互独立。已登录的管理员也可从 ALiVE 菜单(管理选项 - 档案系统)中实时切换此项。默认关闭。</Chinesesimp>
-    <Spanish>Depuración: dibuja en el mapa la cuadrícula del terreno para la búsqueda de rutas; sectores coloreados que muestran cómo está clasificado el mapa (tierra / agua / costa / puente). Independiente del ajuste de Depuración del módulo. Un administrador conectado también puede activarlo en vivo desde el menú de ALiVE (Opciones de Administrador - Sistema de Perfiles). Por defecto No.</Spanish>
-    <French>Débogage: dessine sur la carte la grille terrain de recherche de chemin - secteurs colorés montrant comment la carte est classée (terre / eau / côte / pont). Indépendant du réglage Débogage du module. Un administrateur connecté peut aussi l'activer en direct depuis le menu ALiVE (Options admin - Système de profils). Par défaut Non.</French>
-    <Portuguese>Depuração: desenha a malha de navegação do terreno no mapa - setores coloridos mostrando como o mapa é classificado (terra / água / costa / ponte). Independente da configuração de Depuração do módulo. Um administrador conectado também pode ativar isto ao vivo pelo menu ALiVE (Opções de Administrador - Sistema de Perfis). Padrão Não.</Portuguese>
-    <Russian>Отладка: отображает сетку местности для поиска пути на карте — цветные сектора, показывающие, как классифицирована карта (суша / вода / берег / мост). Не зависит от настройки отладки модуля. Вошедший в систему администратор также может переключать это в реальном времени из меню ALiVE (Параметры администратора - Система профилей). По умолчанию Нет.</Russian>
+    <English>Shows on the map how pathfinding sees the terrain, as coloured squares for land, water, coast and bridges. It works without Enable Debug. An admin can also switch it on during play from the ALiVE menu (Admin Options, Profile System). Default No.</English>
+    <Chinese>在地圖上以彩色方格顯示尋路如何看待地形，包括陸地、水域、海岸和橋梁。不需啟用除錯即可運作。管理員也可在遊戲中從 ALiVE 選單（管理員選項、Profile 系統）開啟。預設否。</Chinese>
+    <Chinesesimp>在地图上用彩色方块显示寻路如何看待地形：陆地、水域、海岸和桥梁。无需启用调试即可使用。管理员也可以在游戏中从 ALiVE 菜单（管理员选项、配置文件系统）开启。默认为否。</Chinesesimp>
+    <Spanish>Muestra en el mapa cómo ve el terreno la búsqueda de rutas, con cuadros de colores para tierra, agua, costa y puentes. Funciona sin Activar depuración. Un administrador también puede activarlo durante la partida desde el menú de ALiVE (Opciones de administrador, Sistema de perfiles). Por defecto No.</Spanish>
+    <French>Montre sur la carte comment la recherche de chemin voit le terrain, en carrés colorés pour la terre, l'eau, la côte et les ponts. Fonctionne sans Activer le débogage. Un admin peut aussi l'activer en jeu depuis le menu ALiVE (options d'admin, système de profils). Non par défaut.</French>
+    <Portuguese>Mostra no mapa como a busca de caminho vê o terreno, com quadrados coloridos para terra, água, costa e pontes. Funciona sem Ativar depuração. Um admin também pode ligar durante o jogo pelo menu ALiVE (Opções de admin, Sistema de perfis). Padrão Não.</Portuguese>
+    <Russian>Показывает на карте, как поиск пути видит местность: цветные квадраты для суши, воды, берега и мостов. Работает без «Включить отладку». Администратор может включить и во время игры из меню ALiVE (настройки администратора, система профилей). По умолчанию «Нет».</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_PATHFINDING_DRAWPATHS">
@@ -1064,10 +1096,15 @@
     <Portuguese>Spawn suave:</Portuguese>
     <Russian>Плавный спавн:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_SMOOTHSPAWN_COMMENT">
-    <English>Sleep values between spawning units to not overload engine</English>
-    <Chinesesimp>生成单位之间的睡眠值不会使引擎过载</Chinesesimp>
-    <Spanish>Tiempos de espera entre la aparición de unidades para no sobrecargar el motor</Spanish>
+    <English>The pause, in seconds, between each soldier or vehicle spawned, which prevents stutters. Default 0.3.</English>
+    <Chinesesimp>生成每名士兵或每辆载具之间的停顿（秒），用于避免卡顿。默认 0.3。</Chinesesimp>
+    <Spanish>La pausa, en segundos, entre la aparición de cada soldado o vehículo, que evita tirones. Por defecto 0,3.</Spanish>
+    <Chinese>每生成一名士兵或一輛載具之間的暫停秒數，避免卡頓。預設 0.3。</Chinese>
+    <French>La pause, en secondes, entre l'apparition de chaque soldat ou véhicule, ce qui évite les saccades. 0.3 par défaut.</French>
+    <Portuguese>A pausa, em segundos, entre cada soldado ou veículo gerado, o que evita travadas. Padrão 0.3.</Portuguese>
+    <Russian>Пауза в секундах между спавном каждого солдата или машины, предотвращает подтормаживания. По умолчанию 0.3.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_VEH_SETTLE">
@@ -1221,13 +1258,13 @@
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_DEBUG_VIRT_COMMENT">
-    <English>When ON, periodic ADMIN / ZEUS-ONLY map markers show every virtualised + active profile's position with side colour, type icon, and a rich label (active/virtualised state, vehicle vs entity, side, class, waypoint count). Non-admin / non-Zeus players see nothing. Off in production - costs nothing when disabled. 5s refresh. NOTE: this is separate from the "Enable Debug" attribute above, which emits GLOBAL markers visible to all players. If both are on, the two marker sets overlap; turn "Enable Debug" OFF if you only want the admin-only view. Toggle live with: ALiVE_debugVirtualisedProfiles = true; publicVariable "ALiVE_debugVirtualisedProfiles";</English>
-    <Chinese>啟用時，定期的「僅管理員/僅Zeus」地圖標記顯示每個虛擬化+活動設定檔的位置，帶有陣營顏色、類型圖示和豐富標籤（活動/虛擬化狀態、車輛或單位、陣營、類別、航點計數）。非管理員/非Zeus玩家看不到任何內容。生產環境中關閉 - 停用時無任何開銷。5秒重新整理。注意：這與上方的「啟用除錯」屬性分開，後者發出對所有玩家可見的全域標記。如果兩者都啟用，標記集會重疊；如果只想要管理員視圖，請關閉「啟用除錯」。即時切換：ALiVE_debugVirtualisedProfiles = true; publicVariable "ALiVE_debugVirtualisedProfiles";</Chinese>
-    <Chinesesimp>启用时，定期的「仅管理员/仅Zeus」地图标记显示每个虚拟化+活动配置文件的位置，带有阵营颜色、类型图示和丰富标签（活动/虚拟化状态、车辆或单位、阵营、类别、航点计数）。非管理员/非Zeus玩家看不到任何内容。生产环境中关闭 - 禁用时无任何开销。5秒刷新。注意：这与上方的「启用调试」属性分开，后者发出对所有玩家可见的全局标记。如果两者都启用，标记集会重叠；如果只想要管理员视图，请关闭「启用调试」。即时切换：ALiVE_debugVirtualisedProfiles = true; publicVariable "ALiVE_debugVirtualisedProfiles";</Chinesesimp>
-    <Spanish>Cuando está activado, marcadores periódicos en el mapa SOLO PARA ADMIN / ZEUS muestran la posición de cada perfil virtualizado + activo con color de bando, icono de tipo y etiqueta detallada (estado activo/virtualizado, vehículo o unidad, bando, clase, conteo de waypoints). Los jugadores no-admin / no-Zeus no ven nada. Desactivado en producción - sin coste cuando está desactivado. Refresco de 5s. NOTA: esto es independiente del atributo "Activar depuración" de arriba, que emite marcadores GLOBALES visibles para todos los jugadores. Si ambos están activos, los dos conjuntos de marcadores se superponen; desactiva "Activar depuración" si solo quieres la vista de admin. Alternar en vivo con: ALiVE_debugVirtualisedProfiles = true; publicVariable "ALiVE_debugVirtualisedProfiles";</Spanish>
-    <French>Lorsque activé, des marqueurs de carte périodiques RÉSERVÉS ADMIN / ZEUS affichent la position de chaque profil virtualisé + actif avec couleur de camp, icône de type et étiquette riche (état actif/virtualisé, véhicule ou unité, camp, classe, nombre de waypoints). Les joueurs non-admin / non-Zeus ne voient rien. Désactivé en production - aucun coût quand désactivé. Rafraîchissement 5s. NOTE: ceci est distinct de l'attribut "Activer le débogage" ci-dessus, qui émet des marqueurs GLOBAUX visibles par tous les joueurs. Si les deux sont activés, les deux ensembles de marqueurs se chevauchent; désactivez "Activer le débogage" si vous voulez seulement la vue admin. Basculer en direct avec: ALiVE_debugVirtualisedProfiles = true; publicVariable "ALiVE_debugVirtualisedProfiles";</French>
-    <Portuguese>Quando ativado, marcadores periódicos no mapa APENAS PARA ADMIN / ZEUS mostram a posição de cada perfil virtualizado + ativo com cor do lado, ícone de tipo e etiqueta detalhada (estado ativo/virtualizado, veículo ou unidade, lado, classe, contagem de waypoints). Jogadores não-admin / não-Zeus não veem nada. Desativado em produção - sem custo quando desativado. Atualização a cada 5s. NOTA: isto é separado do atributo "Ativar depuração" acima, que emite marcadores GLOBAIS visíveis para todos os jogadores. Se ambos estiverem ativos, os dois conjuntos de marcadores sobrepõem-se; desative "Ativar depuração" se quiser apenas a vista de admin. Alternar em tempo real com: ALiVE_debugVirtualisedProfiles = true; publicVariable "ALiVE_debugVirtualisedProfiles";</Portuguese>
-    <Russian>Когда включено, периодические маркеры на карте ТОЛЬКО ДЛЯ АДМИНОВ / ZEUS показывают позицию каждого виртуализированного + активного профиля с цветом стороны, значком типа и подробной меткой (состояние активный/виртуализированный, транспорт или единица, сторона, класс, количество маршрутных точек). Игроки не-админы / не-Zeus ничего не видят. Отключено в продакшене - не имеет затрат, когда отключено. Обновление каждые 5с. ПРИМЕЧАНИЕ: это отдельно от атрибута "Включить отладку" выше, который испускает ГЛОБАЛЬНЫЕ маркеры, видимые всем игрокам. Если оба включены, два набора маркеров перекрываются; отключите "Включить отладку", если нужен только админ-вид. Переключать вживую: ALiVE_debugVirtualisedProfiles = true; publicVariable "ALiVE_debugVirtualisedProfiles";</Russian>
+    <English>Admins and Zeus only: map markers for every virtualised and spawned AI group, with its side, type and state, refreshed every 5 seconds. Other players see nothing. This is separate from Enable Debug, whose markers every player sees. With both on you get two sets of markers.</English>
+    <Chinese>僅限管理員和 Zeus：為每個虛擬化和已生成的 AI 小組顯示地圖標記，含陣營、類型和狀態，每 5 秒更新一次。其他玩家看不到任何東西。這與「啟用除錯」不同，後者的標記所有玩家都看得到。兩者都開啟時會有兩套標記。</Chinese>
+    <Chinesesimp>仅管理员和 Zeus 可见：每个虚拟化和已生成的 AI 小组的地图标记，含其阵营、类型和状态，每 5 秒刷新。其他玩家看不到任何内容。这与“启用调试”分开，后者的标记所有玩家都能看到。两者都开启会有两套标记。</Chinesesimp>
+    <Spanish>Solo administradores y Zeus: marcadores de mapa de todos los grupos de IA virtualizados y aparecidos, con su bando, tipo y estado, actualizados cada 5 segundos. Los demás jugadores no ven nada. Es independiente de Activar depuración, cuyos marcadores ven todos los jugadores. Con ambos activados tienes dos juegos de marcadores.</Spanish>
+    <French>Admins et Zeus uniquement: des marqueurs de carte pour chaque groupe d'IA virtualisé ou apparu, avec son camp, son type et son état, actualisés toutes les 5 secondes. Les autres joueurs ne voient rien. C'est distinct de Activer le débogage, dont les marqueurs sont visibles par tous les joueurs. Avec les deux activés, vous avez deux jeux de marqueurs.</French>
+    <Portuguese>Só admins e Zeus: marcadores no mapa para todo grupo de IA virtualizado e gerado, com lado, tipo e estado, atualizados a cada 5 segundos. Os outros jogadores não veem nada. É separado de Ativar depuração, cujos marcadores todos os jogadores veem. Com os dois ligados, você recebe dois conjuntos de marcadores.</Portuguese>
+    <Russian>Только для администраторов и Zeus: маркеры на карте для каждой виртуализированной и заспавненной группы ИИ со стороной, типом и состоянием, обновляются каждые 5 секунд. Остальные ничего не видят. Это отдельно от «Включить отладку», маркеры которой видят все. С обоими будет два набора маркеров.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PROFILE_VIRTUALISE">

@@ -31,14 +31,15 @@
     <Portuguese>Depuração:</Portuguese>
     <Russian>Отладка:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_MIL_ARTILLERY_DEBUG_COMMENT">
-    <English>Log battery registry, fire mission decisions and results to the RPT.</English>
-    <Chinese>將砲兵連登記、射擊任務決策與結果記錄至RPT日誌。</Chinese>
-    <Chinesesimp>将炮兵连注册表、火力任务决策及结果记录到RPT日志中。</Chinesesimp>
-    <Spanish>Registra en el RPT el listado de baterías, las decisiones de misiones de fuego y sus resultados.</Spanish>
-    <French>Journalise le registre des batteries, les décisions de mission de tir et leurs résultats dans le RPT.</French>
-    <Portuguese>Registra no RPT o cadastro de baterias, as decisões de missão de tiro e os resultados.</Portuguese>
-    <Russian>Записывать в RPT реестр батарей, решения по огневым задачам и их результаты.</Russian>
+    <English>Writes the artillery batteries, fire mission choices and results to the RPT.</English>
+    <Chinese>將砲兵連、射擊任務選擇與結果寫入 RPT。</Chinese>
+    <Chinesesimp>将炮兵连、射击任务的选择和结果写入 RPT。</Chinesesimp>
+    <Spanish>Escribe en el RPT las baterías de artillería, las decisiones sobre misiones de fuego y sus resultados.</Spanish>
+    <French>Écrit dans le RPT les batteries d'artillerie, les choix de missions de tir et les résultats.</French>
+    <Portuguese>Grava no RPT as baterias de artilharia, as escolhas de missão de tiro e os resultados.</Portuguese>
+    <Russian>Записывает в RPT артиллерийские батареи, выбор огневых задач и результаты.</Russian>
 </Key>
 <Key ID="STR_ALIVE_MIL_ARTILLERY_INTENSITY">
     <English>Fire mission intensity:</English>
@@ -430,14 +431,15 @@
     <Portuguese>Frequência de pedido de fogo:</Portuguese>
     <Russian>Частота вызова огня:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_MIL_ARTILLERY_REQUESTRATE_COMMENT">
-    <English>How many enemy contacts commanders call fire on per scan. Normal keeps today's behaviour - the lead contact only, roughly one request every 90 s. High fans fire across up to 3 known contacts per scan on a 45 s cooldown; Surge up to 6 contacts on a 20 s cooldown - denser, simultaneous barrages. Needs AI artillery batteries and an OPCOM.</English>
-    <Chinese>指揮官每次掃描呼叫火力的敵方接觸目標數量。Normal 維持現有行為——僅主要接觸目標，約每 90 秒一次請求。High 每次掃描將火力分散至最多 3 個已知接觸目標，冷卻 45 秒；Surge 最多 6 個目標，冷卻 20 秒——更密集的同時彈幕。需要 AI 砲兵連與 OPCOM。</Chinese>
-    <Chinesesimp>指挥官每次扫描呼叫火力的敌方接触目标数量。Normal 维持现有行为——仅主要接触目标,约每 90 秒一次请求。High 每次扫描将火力分散至最多 3 个已知接触目标,冷却 45 秒;Surge 最多 6 个目标,冷却 20 秒——更密集的同时弹幕。需要 AI 炮兵连与 OPCOM。</Chinesesimp>
-    <Spanish>Cuántos contactos enemigos ordenan fuego los comandantes por exploración. Normal mantiene el comportamiento actual: solo el contacto principal, alrededor de una petición cada 90 s. High reparte fuego entre hasta 3 contactos conocidos por exploración con 45 s de reutilización; Surge hasta 6 contactos con 20 s: descargas simultáneas más densas. Requiere baterías de artillería IA y un OPCOM.</Spanish>
-    <French>Combien de contacts ennemis les commandants prennent sous le feu par balayage. Normal conserve le comportement actuel : le contact principal uniquement, environ une demande toutes les 90 s. High répartit le tir sur jusqu'à 3 contacts connus par balayage avec un délai de 45 s ; Surge jusqu'à 6 contacts avec 20 s - des barrages simultanés plus denses. Nécessite des batteries d'artillerie IA et un OPCOM.</French>
-    <Portuguese>Quantos contatos inimigos os comandantes atacam por varredura. Normal mantém o comportamento atual: apenas o contato principal, cerca de um pedido a cada 90 s. High distribui fogo por até 3 contatos conhecidos por varredura com 45 s de recarga; Surge até 6 contatos com 20 s - barragens simultâneas mais densas. Requer baterias de artilharia de IA e um OPCOM.</Portuguese>
-    <Russian>Сколько целей противника командиры берут под огонь за одно сканирование. Normal сохраняет текущее поведение - только ведущая цель, примерно один запрос каждые 90 с. High распределяет огонь по 3 известным целям за сканирование с откатом 45 с; Surge до 6 целей с откатом 20 с - более плотные одновременные заградительные огни. Требуются ИИ-батареи и OPCOM.</Russian>
+    <English>How many enemy contacts commanders call fire on at once. Normal: one, about every 90 seconds. High: up to 3, every 45 seconds. Surge: up to 6, every 20 seconds, for much heavier barrages. Needs AI artillery batteries and an AI Commander.</English>
+    <Chinese>指揮官同時呼叫砲擊的敵方接觸數。正常：一個，約每 90 秒一次。高：最多 3 個，每 45 秒一次。猛攻：最多 6 個，每 20 秒一次，砲火猛烈得多。需要 AI 砲兵連和 AI 指揮官。</Chinese>
+    <Chinesesimp>指挥官同时对多少个敌方接触点呼叫火力。正常：一个，约每 90 秒一次。高：最多 3 个，每 45 秒一次。激增：最多 6 个，每 20 秒一次，火力密集得多。需要 AI 炮兵连和 AI 指挥官。</Chinesesimp>
+    <Spanish>Sobre cuántos contactos enemigos piden fuego los comandantes a la vez. Normal: uno, aproximadamente cada 90 segundos. Alta: hasta 3, cada 45 segundos. Oleada: hasta 6, cada 20 segundos, para barreras mucho más intensas. Requiere baterías de artillería de la IA y un Comandante IA.</Spanish>
+    <French>Nombre de contacts ennemis sur lesquels les commandants demandent un tir en même temps. Normal: un, environ toutes les 90 secondes. Élevé: jusqu'à 3, toutes les 45 secondes. Déferlement: jusqu'à 6, toutes les 20 secondes, pour des barrages bien plus intenses. Nécessite des batteries d'artillerie IA et un commandant IA.</French>
+    <Portuguese>Contra quantos contatos inimigos os comandantes pedem fogo ao mesmo tempo. Normal: um, a cada 90 segundos mais ou menos. Alto: até 3, a cada 45 segundos. Pico: até 6, a cada 20 segundos, para barragens muito mais pesadas. Exige baterias de artilharia da IA e um Comandante IA.</Portuguese>
+    <Russian>По скольким контактам с противником командиры вызывают огонь одновременно. Обычный: по одному, примерно каждые 90 секунд. Высокий: до 3, каждые 45 секунд. Шквал: до 6, каждые 20 секунд, для гораздо более тяжёлых обстрелов. Требуются артиллерийские батареи ИИ и ИИ-командир.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_MIL_ARTILLERY_VISUALRANGE">

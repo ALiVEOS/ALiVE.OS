@@ -155,10 +155,15 @@
     <Portuguese>Um veículo abandonado só é removido ou destruído quando nenhum jogador está a menos desta distância.</Portuguese>
     <Russian>Брошенная машина удаляется или превращается в обломки, только когда рядом, на этом расстоянии, нет игроков.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_GC_INDIVIDUALTYPES_COMMENT">
-    <English>Include certain non-unit or non-vehicle objects in collection eg: ["Box_NATO_Wps_F","Box_NATO_AmmoOrd_F"]</English>
-    <Chinesesimp>在集合中包含某些非单位或非车辆对象,例如:["Box_NATO_Wps_F","Box_NATO_AmmoOrd_F"]</Chinesesimp>
-    <Spanish>Incluye en la recolección ciertos objetos que no son unidades ni vehículos, p. ej.: ["Box_NATO_Wps_F","Box_NATO_AmmoOrd_F"]</Spanish>
+    <English>Extra object classes to clean up, for example ["Box_NATO_Wps_F","Box_NATO_AmmoOrd_F"]. Every object of these classes is removed, including ones you placed in Eden.</English>
+    <Chinesesimp>要清理的额外物体类名，例如 ["Box_NATO_Wps_F","Box_NATO_AmmoOrd_F"]。这些类的每个物体都会被移除，包括你在 Eden 中放置的。</Chinesesimp>
+    <Spanish>Clases de objetos adicionales que limpiar, por ejemplo ["Box_NATO_Wps_F","Box_NATO_AmmoOrd_F"]. Se eliminan todos los objetos de estas clases, incluidos los que colocaste en Eden.</Spanish>
+    <Chinese>要清理的額外物件類別，例如 ["Box_NATO_Wps_F","Box_NATO_AmmoOrd_F"]。這些類別的每個物件都會移除，包括你在 Eden 中放置的。</Chinese>
+    <French>Classes d'objets supplémentaires à nettoyer, par exemple ["Box_NATO_Wps_F","Box_NATO_AmmoOrd_F"]. Tous les objets de ces classes sont retirés, y compris ceux que vous avez placés dans Eden.</French>
+    <Portuguese>Classes de objetos extras a limpar, por exemplo ["Box_NATO_Wps_F","Box_NATO_AmmoOrd_F"]. Todo objeto dessas classes é removido, inclusive os que você colocou no Eden.</Portuguese>
+    <Russian>Дополнительные классы объектов для уборки, например ["Box_NATO_Wps_F","Box_NATO_AmmoOrd_F"]. Удаляется каждый объект этих классов, включая расставленные в Eden.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_GC_INTERVAL">
@@ -170,10 +175,15 @@
     <Portuguese>Intervalo do coletor de lixo (s):</Portuguese>
     <Russian>Интервал сборщика мусора (с):</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_GC_INTERVAL_COMMENT">
-    <English>Interval in which to clean killed objects! Use 0 to turn off GC completely!</English>
-    <Chinesesimp>清理已杀死对象的时间间隔!使用0完全关闭GC!</Chinesesimp>
-    <Spanish>¡Intervalo con el que se limpian los objetos destruidos! ¡Usa 0 para desactivar por completo el GC!</Spanish>
+    <English>Seconds between clean-ups of bodies, wrecks and empty groups. 0 turns the clean-up off.</English>
+    <Chinesesimp>两次清理尸体、残骸和空小组之间的秒数。0 为关闭清理。</Chinesesimp>
+    <Spanish>Segundos entre limpiezas de cadáveres, restos y grupos vacíos. 0 desactiva la limpieza.</Spanish>
+    <Chinese>清理屍體、殘骸和空小組的間隔秒數。0 表示關閉清理。</Chinese>
+    <French>Secondes entre les nettoyages des corps, épaves et groupes vides. 0 désactive le nettoyage.</French>
+    <Portuguese>Segundos entre limpezas de corpos, destroços e grupos vazios. 0 desativa a limpeza.</Portuguese>
+    <Russian>Секунды между уборками тел, обломков и пустых групп. 0 отключает уборку.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_GC_THRESHHOLD">
@@ -185,9 +195,14 @@
     <Portuguese>Limitador do coletor de lixo:</Portuguese>
     <Russian>Ограничитель сборщика мусора:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_GC_THRESHHOLD_COMMENT">
-    <English>Will remove all dead objects and groups if this limit is met (count allDead)</English>
-    <Chinesesimp>如果满足此限制，将删除所有死亡的对象和组(计数allDead)</Chinesesimp>
-    <Spanish>Eliminará todos los objetos y grupos muertos si se alcanza este límite (count allDead)</Spanish>
+    <English>Once this many bodies and wrecks are on the map, everything waiting to be cleaned up goes at once, even near players.</English>
+    <Chinesesimp>地图上的尸体和残骸达到这个数量后，所有等待清理的东西会一次清掉，即使在玩家附近。</Chinesesimp>
+    <Spanish>Cuando hay esta cantidad de cadáveres y restos en el mapa, todo lo pendiente de limpiar desaparece a la vez, incluso cerca de jugadores.</Spanish>
+    <Chinese>地圖上的屍體和殘骸達到此數量時，所有等待清理的項目會一次清除，即使在玩家附近。</Chinese>
+    <French>Dès qu'il y a autant de corps et d'épaves sur la carte, tout ce qui attend d'être nettoyé disparaît d'un coup, même près des joueurs.</French>
+    <Portuguese>Quando houver esta quantidade de corpos e destroços no mapa, tudo o que espera limpeza é removido de uma vez, mesmo perto dos jogadores.</Portuguese>
+    <Russian>Когда на карте столько тел и обломков, всё ожидающее уборки удаляется сразу, даже рядом с игроками.</Russian>
 </Key>
 </Container></Package></Project>

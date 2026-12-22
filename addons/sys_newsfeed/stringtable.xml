@@ -43,7 +43,7 @@
     <Spanish>Activar noticias</Spanish>
 </Key>
 <Key ID="STR_ALIVE_NEWSFEED_ENABLE_COMMENT">
-    <English>Enable the dispaly of the ALiVE Newsfeed in game</English>
+    <English>Enable the display of the ALiVE Newsfeed in game</English>
     <Chinesesimp>在游戏中启用ALiVE新闻源的显示</Chinesesimp>
     <Spanish>Activa la visualización de las noticias de ALiVE en el juego</Spanish>
 </Key>
@@ -53,7 +53,7 @@
     <Spanish>Desactivar noticias</Spanish>
 </Key>
 <Key ID="STR_ALIVE_NEWSFEED_DISABLE_COMMENT">
-    <English>Disable the dispaly of the ALiVE Newsfeed in game</English>
+    <English>Disable the display of the ALiVE Newsfeed in game</English>
     <Chinesesimp>在游戏中禁用ALiVE新闻源的显示</Chinesesimp>
     <Spanish>Desactiva la visualización de las noticias de ALiVE en el juego</Spanish>
 </Key>

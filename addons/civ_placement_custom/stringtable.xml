@@ -64,13 +64,13 @@
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CPC_PRIORITY_COMMENT">
-    <English>Priority of the custom civilian objective. Used by OPCOM target evaluation.</English>
-    <Chinese>自訂平民目標的優先級。OPCOM 目標評估使用。</Chinese>
-    <Chinesesimp>自定义平民目标的优先级。OPCOM 目标评估使用。</Chinesesimp>
-    <Spanish>Prioridad del objetivo civil personalizado. Usada por la evaluación de objetivos de OPCOM.</Spanish>
-    <French>Priorité de l'objectif civil personnalisé. Utilisée par l'évaluation des objectifs OPCOM.</French>
-    <Portuguese>Prioridade do objetivo civil personalizado. Usada pela avaliação de objetivos do OPCOM.</Portuguese>
-    <Russian>Приоритет пользовательской гражданской цели. Используется при оценке целей OPCOM.</Russian>
+    <English>How important this objective is; higher comes first. Occupation and Dug In commanders weigh it together with size and distance, and a Focused Assault commander attacks the highest first. Invasion, Frontline and Insurgency commanders go by distance.</English>
+    <Chinese>此目標的重要程度；數值越高越優先。佔領和固守工事指揮官會連同大小與距離一起衡量，集中突擊指揮官會先攻擊最高者。入侵、前線和叛亂指揮官則依距離決定。</Chinese>
+    <Chinesesimp>此目标的重要程度；数值越高越优先。占领和固守型指挥官会结合规模和距离一起权衡，重点突击型指挥官最先进攻数值最高的目标。入侵、前线和叛乱型指挥官按距离决定。</Chinesesimp>
+    <Spanish>La importancia de este objetivo; los valores más altos van primero. Los comandantes en Ocupación y Atrincherada la valoran junto con el tamaño y la distancia, y un comandante en Asalto concentrado ataca primero el más alto. Los comandantes en Invasión, Línea del frente e Insurgencia se guían por la distancia.</Spanish>
+    <French>Importance de cet objectif; la plus élevée passe en premier. Les commandants en Occupation et Défense statique la combinent avec la taille et la distance, et un commandant en Assaut concentré attaque d'abord la plus élevée. Les commandants en Invasion, Ligne de front et Insurrection se fient à la distance.</French>
+    <Portuguese>A importância deste objetivo; os maiores vêm primeiro. Comandantes de Ocupação e de Defesa estática a avaliam junto com o tamanho e a distância, e um comandante de Assalto concentrado ataca o maior primeiro. Comandantes de Invasão, Linha de frente e Insurgência vão pela distância.</Portuguese>
+    <Russian>Насколько важен этот объект; чем выше, тем раньше. Командиры «Оборона (оккупация)» и «Статичная оборона (окопались)» учитывают это вместе с размером и расстоянием, а командир «Сосредоточенный штурм» атакует сначала самые важные. Командиры «Наступление (вторжение)», «Линия фронта» и «Повстанчество» ориентируются на расстояние.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CPC_GUARD_AMOUNT_COMMENT">

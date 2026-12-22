@@ -42,10 +42,15 @@
     <Portuguese>Indicativo</Portuguese>
     <Russian>Позывной</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CAS_CALLSIGN_DESC">
-    <English>Enter the Callsign, ensure that it is unique</English>
-    <Chinesesimp>输入呼号，确保它是唯一的</Chinesesimp>
-    <Spanish>Introduce el indicativo; asegúrate de que sea único</Spanish>
+    <English>The name used on the tablet and radio. Give each asset a different one.</English>
+    <Chinesesimp>平板和无线电上使用的名称。给每个资产起不同的名字。</Chinesesimp>
+    <Spanish>El nombre que se usa en la tableta y la radio. Da uno distinto a cada medio.</Spanish>
+    <Chinese>平板和無線電使用的名稱。每個資產請取不同名稱。</Chinese>
+    <French>Le nom utilisé sur la tablette et à la radio. Donnez à chaque moyen un nom différent.</French>
+    <Portuguese>O nome usado no tablet e no rádio. Dê um diferente a cada meio.</Portuguese>
+    <Russian>Имя, используемое на планшете и по радио. Дайте каждому средству своё.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CAS_TYPE">

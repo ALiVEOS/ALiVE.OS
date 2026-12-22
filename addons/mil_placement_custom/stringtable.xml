@@ -32,10 +32,15 @@
     <Portuguese>Ativar depuração:</Portuguese>
     <Russian>Включить отладку:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CMP_DEBUG_COMMENT">
-    <English>Enables CMP Module Debug</English>
-    <Chinesesimp>启用CMP模块调试</Chinesesimp>
-    <Spanish>Activa la depuración del módulo CMP</Spanish>
+    <English>Writes this module's details to the RPT and draws the objective's size on the map.</English>
+    <Chinesesimp>将本模块的详情写入 RPT，并在地图上画出目标大小。</Chinesesimp>
+    <Spanish>Escribe los detalles de este módulo en el RPT y dibuja en el mapa el tamaño del objetivo.</Spanish>
+    <Chinese>將此模組詳情寫入 RPT，並在地圖上畫出目標大小。</Chinese>
+    <French>Écrit les détails de ce module dans le RPT et dessine la taille de l'objectif sur la carte.</French>
+    <Portuguese>Grava os detalhes deste módulo no RPT e desenha o tamanho do objetivo no mapa.</Portuguese>
+    <Russian>Пишет подробности модуля в RPT и рисует размер объекта на карте.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CMP_FACTION">
@@ -398,10 +403,15 @@
     <Portuguese>Composição a gerar:</Portuguese>
     <Russian>Композиция при спавне:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CMP_COMPOSITION_COMMENT">
-    <English>Multi-select listbox of compositions valid for the module's faction (Military for WEST/EAST, Guerrilla for RESISTANCE). At spawn time the validator tries the ticked compositions in shuffled order at three search tiers (50m / 150m / 300m) and uses the first that fits the surrounding terrain, so a tight site can still get a spawn from an alternative pick in the pool. The Override field accepts free-text class names for mod compositions the listbox doesn't surface. Empty selection = no composition spawn. Multi-select: Ctrl+click toggles individual rows, Shift+click selects a range, plain click replaces with just that one row.</English>
-    <Chinesesimp>输入组合的类型(总部,要塞,直升机机场等)或者组合类名</Chinesesimp>
-    <Spanish>Lista de selección múltiple con las composiciones válidas para la facción del módulo (militares para WEST/EAST, guerrilla para RESISTANCE). Al generar, el validador prueba las composiciones marcadas en orden aleatorio con tres niveles de búsqueda (50 m / 150 m / 300 m) y usa la primera que encaje en el terreno circundante, de modo que un emplazamiento estrecho todavía puede recibir una alternativa del conjunto. El campo de anulación acepta texto libre con classnames de composiciones de mods que la lista no muestre. Sin selección = no se genera composición. Selección múltiple: Ctrl+clic activa o desactiva filas concretas, Mayús+clic selecciona un rango y un clic normal deja seleccionada solo esa fila.</Spanish>
+    <English>The camps or structures that can be built here. They're tried in random order, first close to the module and then further out, up to the Objective size, and the first that fits is built. Leave empty for none. Type class names that aren't listed into the override field, separated by commas. Multi-select: Ctrl+click adds or removes one, Shift+click selects a range.</English>
+    <Chinesesimp>可在此建造的营地或建筑。按随机顺序尝试，先靠近模块，再向外扩展到“目标大小”，第一个放得下的被建造。留空则不建。列表中没有的类名输入到覆写栏中，用逗号分隔。多选：Ctrl+单击添加或移除一项，Shift+单击选择一段范围。</Chinesesimp>
+    <Spanish>Los campamentos o estructuras que se pueden construir aquí. Se prueban en orden aleatorio, primero cerca del módulo y luego más lejos, hasta el Tamaño del objetivo, y se construye el primero que quepa. Déjalo vacío para ninguno. Escribe en el campo manual los nombres de clase que no aparezcan, separados por comas. Selección múltiple: Ctrl+clic añade o quita uno, Mayús+clic selecciona un rango.</Spanish>
+    <Chinese>此處可建造的營地或結構。以隨機順序嘗試，先靠近模組再往外，直到目標大小範圍，第一個放得下的就建造。留空則不建。未列出的類別名稱以逗號分隔輸入覆寫欄位。多選：Ctrl+點擊加入或移除一個，Shift+點擊選取範圍。</Chinese>
+    <French>Les camps ou structures qui peuvent être construits ici. Ils sont essayés dans un ordre aléatoire, d'abord près du module puis plus loin, jusqu'à la Taille de l'objectif, et le premier qui rentre est construit. Laissez vide pour aucun. Saisissez les noms de classe non listés dans le champ de remplacement, séparés par des virgules. Sélection multiple: Ctrl+clic ajoute ou retire un élément, Maj+clic sélectionne une plage.</French>
+    <Portuguese>Os acampamentos ou estruturas que podem ser construídos aqui. São tentados em ordem aleatória, primeiro perto do módulo e depois mais longe, até o Tamanho do objetivo, e o primeiro que couber é construído. Deixe vazio para nenhum. Digite no campo de substituição, separados por vírgulas, os nomes de classe que não estão listados. Seleção múltipla: Ctrl+clique adiciona ou remove um, Shift+clique seleciona um intervalo.</Portuguese>
+    <Russian>Лагеря или сооружения, которые можно здесь построить. Они пробуются в случайном порядке, сначала близко к модулю, затем дальше, до размера объекта, и строится первое подошедшее. Оставьте пустым, чтобы ничего не строить. Имена классов, которых нет в списке, впишите в поле «Дополнительные композиции» через запятую. Множественный выбор: Ctrl+щелчок добавляет или убирает один, Shift+щелчок выбирает диапазон.</Russian>
 </Key>
 <Key ID="STR_ALIVE_CMP_COMPOSITION_BIS_A">
     <English>BIS - Camp Audacity</English>
@@ -465,13 +475,13 @@
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CMP_CREATE_FIELD_HQ_COMMENT">
-    <English>Auto-fill fallback for the Spawn Composition picker. When the picker is empty and this is set to Yes, a random FieldHQ-class composition spawns near the module (validator-checked, 3-tier 50m / 200m / 500m search). When the picker has any tick or override class, this toggle is ignored and the picked composition takes precedence. Use when the spot needs an HQ but the specific composition doesn't matter.</English>
-    <Chinese>生成組合選取器為空時的自動填入備援。當選取器為空且此項設為「是」時，會在模組附近生成隨機的 FieldHQ 類編組（經驗證器檢查，採 3 層 50 公尺 / 200 公尺 / 500 公尺搜尋）。若選取器中有任何勾選項目或覆寫類別，此開關會被忽略，改以所選編組優先。適用於該地點需要指揮部但具體編組不重要的情況。</Chinese>
-    <Chinesesimp>生成组合选择器为空时的自动填充后备方案。当选择器为空且此项设为“是”时,会在模块附近生成一个随机的野战指挥部(FieldHQ)类组合(经过验证器检查,采用 50 米 / 200 米 / 500 米三级搜索)。当选择器中有任意勾选项或覆盖类别时,此开关将被忽略,已选组合优先生效。适用于需要指挥部但具体组合不重要的场合。</Chinesesimp>
-    <Spanish>Relleno automático de reserva para el selector de Composición de Aparición. Cuando el selector está vacío y esto está en Sí, aparece una composición aleatoria de clase FieldHQ cerca del módulo (validada, búsqueda de 3 niveles 50m / 200m / 500m). Cuando el selector tiene alguna marca o clase de anulación, este ajuste se ignora y la composición elegida tiene prioridad. Usar cuando el lugar necesita un puesto de mando pero la composición específica no importa.</Spanish>
-    <French>Solution de repli automatique pour le sélecteur de composition à faire apparaître. Quand le sélecteur est vide et que ce réglage est sur Oui, une composition aléatoire de classe PC de campagne apparaît près du module (validée, recherche en 3 paliers 50 m / 200 m / 500 m). Quand le sélecteur contient une coche ou une classe de remplacement, ce réglage est ignoré et la composition choisie a priorité. À utiliser quand l'emplacement nécessite un PC mais que la composition précise importe peu.</French>
-    <Portuguese>Preenchimento automático de contingência para o seletor de Composição de Surgimento. Quando o seletor está vazio e esta opção está definida como Sim, uma composição aleatória da classe FieldHQ surge perto do módulo (verificado por validador, busca em 3 níveis de 50m / 200m / 500m). Quando o seletor tem qualquer marcação ou classe substituta, esta opção é ignorada e a composição escolhida tem prioridade. Use quando o local precisa de um QG, mas a composição específica não importa.</Portuguese>
-    <Russian>Резервное автозаполнение для выбора состава размещения. Если выбор пуст и этот параметр установлен в "Да", рядом с модулем создаётся случайный состав класса FieldHQ (проверяется валидатором, трёхуровневый поиск 50 м / 200 м / 500 м). Если в выборе есть отметка или переопределение класса, этот переключатель игнорируется, и выбранный состав имеет приоритет. Используйте, когда точке нужен штаб, но конкретный состав не важен.</Russian>
+    <English>Yes: if Spawn Composition is empty, a random Field HQ is built near the module. If you've picked anything there, this is ignored. Use it when the spot needs an HQ and you don't mind which.</English>
+    <Chinese>是：若生成組合物為空，在模組附近建造隨機野戰指揮部。若你在該處已選任何項目，此設定忽略。當地點需要指揮部而你不在意是哪一種時使用。</Chinese>
+    <Chinesesimp>是：如果“生成组合设施”为空，在模块附近建一个随机野战指挥部。如果你在那里选了任何内容，此项忽略。当该处需要指挥部而你不介意用哪种时使用。</Chinesesimp>
+    <Spanish>Sí: si Composición a generar está vacío, se construye un cuartel de campaña al azar cerca del módulo. Si has elegido algo allí, esto se ignora. Úsalo cuando el sitio necesite un cuartel general y te dé igual cuál.</Spanish>
+    <French>Oui: si Faire apparaître la composition est vide, un QG de campagne aléatoire est construit près du module. Si vous y avez choisi quelque chose, ce réglage est ignoré. À utiliser quand l'endroit a besoin d'un QG et que le modèle vous importe peu.</French>
+    <Portuguese>Sim: se Composição a gerar estiver vazia, um QG de campo aleatório é construído perto do módulo. Se você escolheu algo lá, isto é ignorado. Use quando o local precisa de um QG e tanto faz qual.</Portuguese>
+    <Russian>Да: если «Композиция при спавне» пуста, возле модуля строится случайный полевой штаб. Если там что-то выбрано, это игнорируется. Используйте, когда месту нужен штаб и неважно какой.</Russian>
 </Key>
 <Key ID="STR_ALIVE_CMP_HDR_FIELD">
     <English>AMBUSH AND PATROL GROUPS</English>
@@ -712,19 +722,24 @@
     <Portuguese>Permitir tarefas de jogador:</Portuguese>
     <Russian>Разрешить задачи игрокам:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CMP_ALLOW_PLAYER_TASK_COMMENT">
-    <English>MilAssault/MilDefend C2ISTAR tasks</English>
-    <Chinesesimp>C2ISTAR军事进攻/军事防御任务</Chinesesimp>
-    <Spanish>Tareas C2ISTAR MilAssault/MilDefend</Spanish>
+    <English>Yes: C2ISTAR can give players assault or defend tasks on this objective. No: it never does.</English>
+    <Chinesesimp>是：C2ISTAR 可以给玩家派发该目标的突击或防守任务。否：从不派发。</Chinesesimp>
+    <Spanish>Sí: C2ISTAR puede dar a los jugadores tareas de asalto o defensa en este objetivo. No: nunca lo hace.</Spanish>
+    <Chinese>是：C2ISTAR 可以在此目標給玩家突擊或防守任務。否：永遠不會。</Chinese>
+    <French>Oui: C2ISTAR peut donner aux joueurs des tâches d'assaut ou de défense sur cet objectif. Non: jamais.</French>
+    <Portuguese>Sim: o C2ISTAR pode dar aos jogadores tarefas de assalto ou defesa neste objetivo. Não: nunca.</Portuguese>
+    <Russian>Да: C2ISTAR может давать игрокам задачи штурма или обороны на этом объекте. Нет: никогда.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CMP_FIELDWORK_USE_COMMENT">
-    <English>Garrison seats this module's garrisons, reserves included, in the trenches, bunkers and similar fieldworks the terrain's index lists, before ordinary buildings, so they spread along the defences. Fieldworks you place in the editor count too. Ignore (the default) leaves garrisons as before. Needs an ALiVE 3 index (v3.1 or later) for the map.</English>
-    <Chinese>「駐防」讓本模組的駐防部隊(含預備隊)優先進駐地形索引列出的戰壕、碉堡等野戰工事,其次才是一般建築,使其沿防線分布。在編輯器中放置的野戰工事同樣計入。「忽略」(預設)維持原狀。需要該地圖的 ALiVE 3 索引(v3.1 或更新版)。</Chinese>
-    <Chinesesimp>“驻防”让本模块的驻防部队(含预备队)优先进驻地形索引列出的战壕、碉堡等野战工事,其次才是普通建筑,使其沿防线分布。在编辑器中放置的野战工事同样计入。“忽略”(默认)保持原样。需要该地图的 ALiVE 3 索引(v3.1 或更新版)。</Chinesesimp>
-    <Spanish>Guarnición coloca las guarniciones de este módulo, reservas incluidas, en las trincheras, búnkeres y fortificaciones similares que lista el índice del terreno, antes que en los edificios normales, para que se repartan por las defensas. También cuentan las fortificaciones colocadas en el editor. Ignorar (predeterminado) deja las guarniciones como antes. Requiere un índice ALiVE 3 (v3.1 o posterior) del mapa.</Spanish>
-    <French>Garnison place les garnisons de ce module, réserves comprises, dans les tranchées, bunkers et fortifications de campagne que liste l'index du terrain, avant les bâtiments ordinaires, afin qu'elles se répartissent le long des défenses. Les fortifications placées dans l'éditeur comptent aussi. Ignorer (par défaut) laisse les garnisons comme avant. Nécessite un index ALiVE 3 (v3.1 ou plus récent) de la carte.</French>
-    <Portuguese>Guarnição coloca as guarnições deste módulo, reservas incluídas, nas trincheiras, bunkers e fortificações semelhantes listadas no índice do terreno, antes dos edifícios comuns, para que se espalhem pelas defesas. Fortificações colocadas no editor também contam. Ignorar (padrão) deixa as guarnições como antes. Requer um índice ALiVE 3 (v3.1 ou posterior) do mapa.</Portuguese>
-    <Russian>«Гарнизон» размещает гарнизоны этого модуля, включая резервы, в окопах, бункерах и похожих полевых укреплениях из индекса местности раньше обычных зданий, чтобы они распределялись по линии обороны. Укрепления, расставленные в редакторе, тоже учитываются. «Игнорировать» (по умолчанию) оставляет гарнизоны как раньше. Нужен индекс ALiVE 3 (v3.1 или новее) для карты.</Russian>
+    <English>Garrison first: this module's garrisons, reserves included, fill the trenches, bunkers and similar fieldworks the terrain's index lists, before ordinary buildings, so they spread along the defences. Fieldworks you place in the editor count too. Ignore (the default): fieldworks aren't used. Needs an ALiVE 3 index (v3.1 or later) for the map.</English>
+    <Chinese>優先駐防：此模組的駐軍（含預備隊）先填滿地形索引列出的戰壕、掩體和類似野戰工事，再用一般建築，使其沿防線分布。你在編輯器放置的野戰工事也算。忽略（預設）：不使用野戰工事。需要地圖有 ALiVE 3 索引（v3.1 或更新）。</Chinese>
+    <Chinesesimp>优先驻防：本模块的驻军（含预备队）先填满地形索引中列出的战壕、掩体等野战工事，再用普通建筑，从而沿防线展开。你在编辑器中放置的野战工事也算。忽略（默认）：不使用野战工事。地图需要 ALiVE 3 索引（v3.1 或更高）。</Chinesesimp>
+    <Spanish>Guarnición primero: las guarniciones de este módulo, reservas incluidas, llenan las trincheras, búnkeres y fortificaciones similares que recoge el índice del terreno antes que los edificios normales, así que se reparten por las defensas. Las fortificaciones que coloques en el editor también cuentan. Ignorar (por defecto): no se usan las fortificaciones. Necesita un índice ALiVE 3 (v3.1 o posterior) del mapa.</Spanish>
+    <French>Garnison d'abord: les garnisons de ce module, réserves comprises, remplissent les tranchées, bunkers et autres fortifications de campagne que liste l'index du terrain avant les bâtiments ordinaires, et se répartissent ainsi le long des défenses. Les fortifications que vous placez dans l'éditeur comptent aussi. Ignorer (par défaut): les fortifications ne sont pas utilisées. Nécessite un index ALiVE 3 (v3.1 ou plus récent) pour la carte.</French>
+    <Portuguese>Guarnição primeiro: as guarnições deste módulo, reservas incluídas, ocupam as trincheiras, bunkers e fortificações de campanha semelhantes listados no índice do terreno antes dos edifícios comuns, para se espalharem pelas defesas. Fortificações que você coloca no editor também contam. Ignorar (o padrão): as fortificações não são usadas. Precisa de um índice ALiVE 3 (v3.1 ou posterior) para o mapa.</Portuguese>
+    <Russian>Сначала гарнизон: гарнизоны этого модуля, включая резервы, заполняют окопы, бункеры и подобные полевые укрепления из индекса местности раньше обычных зданий и так распределяются по линиям обороны. Укрепления, расставленные вами в редакторе, тоже считаются. Игнорировать (по умолчанию): укрепления не используются. Для карты нужен индекс ALiVE 3 (v3.1 или новее).</Russian>
 </Key>
 </Container></Package></Project>

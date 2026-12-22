@@ -34,13 +34,13 @@
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CQB_DEBUG_COMMENT">
-    <English>Enables CQB Module Debug</English>
-    <Chinesesimp>启用CQB模块调试</Chinesesimp>
-    <Chinese>啟用 CQB 模組調試</Chinese>
-    <Spanish>Activa la depuración del módulo CQB</Spanish>
-    <French>Active le débogage du module CQB</French>
-    <Portuguese>Ativa a depuração do módulo CQB</Portuguese>
-    <Russian>Включает отладку модуля CQB</Russian>
+    <English>Writes CQB details to the RPT and marks occupied houses on the map. Every player sees the markers, so turn it off for a live mission.</English>
+    <Chinesesimp>将 CQB 详细信息写入 RPT，并在地图上标出被占据的房屋。每位玩家都能看到标记，因此正式任务请关闭。</Chinesesimp>
+    <Chinese>將 CQB 詳細資料寫入 RPT，並在地圖上標記被佔據的房屋。所有玩家都看得到標記，正式任務請關閉。</Chinese>
+    <Spanish>Escribe en el RPT los detalles de CQB y marca en el mapa las casas ocupadas. Todos los jugadores ven los marcadores, así que desactívalo en una misión real.</Spanish>
+    <French>Écrit les détails du CQB dans le RPT et marque les maisons occupées sur la carte. Tous les joueurs voient les marqueurs: désactivez-le pour une mission réelle.</French>
+    <Portuguese>Grava os detalhes do CQB no RPT e marca as casas ocupadas no mapa. Todos os jogadores veem os marcadores, então desative em uma missão valendo.</Portuguese>
+    <Russian>Записывает подробности CQB в RPT и отмечает занятые дома на карте. Маркеры видят все игроки, поэтому выключайте это в боевой миссии.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CQB_PERSISTENT">
@@ -173,13 +173,13 @@
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CQB_TYPE_COMMENT">
-    <English>Chooses the type of buildings in which CQB will be present</English>
-    <Chinesesimp>选择CQB将出现的建筑类型</Chinesesimp>
-    <Chinese>選擇 CQB 將出現的建築類型</Chinese>
-    <Spanish>Elige el tipo de edificios en los que estará presente el CQB</Spanish>
-    <French>Choisit le type de bâtiments dans lesquels le CQB sera présent</French>
-    <Portuguese>Escolhe o tipo de edifícios em que o CQB estará presente</Portuguese>
-    <Russian>Выбирает тип зданий, в которых будет присутствовать CQB</Russian>
+    <English>Strategic uses military and landmark buildings such as towers, barracks, HQs and hangars. Civilian uses the other buildings soldiers can enter. Place two modules to cover both.</English>
+    <Chinesesimp>战略使用塔楼、兵营、指挥部和机库等军事及地标建筑。平民使用士兵可进入的其他建筑。放置两个模块可兼顾两者。</Chinesesimp>
+    <Chinese>戰略使用軍事和地標建築，例如塔樓、營房、指揮部和機庫。平民使用士兵可進入的其他建築。放置兩個模組即可兩者兼顧。</Chinese>
+    <Spanish>Estratégicas usa edificios militares y destacados, como torres, cuarteles, puestos de mando y hangares. Civil usa los demás edificios en los que pueden entrar los soldados. Coloca dos módulos para cubrir ambos.</Spanish>
+    <French>Stratégique utilise les bâtiments militaires et remarquables comme les tours, casernes, QG et hangars. Civil utilise les autres bâtiments où les soldats peuvent entrer. Placez deux modules pour couvrir les deux.</French>
+    <Portuguese>Estratégicas usa edifícios militares e marcantes, como torres, quartéis, QGs e hangares. Civil usa os outros edifícios em que soldados podem entrar. Coloque dois módulos para cobrir os dois.</Portuguese>
+    <Russian>«Стратегические» использует военные и заметные здания, такие как башни, казармы, штабы и ангары. «Гражданские» использует остальные здания, куда могут входить солдаты. Поставьте два модуля, чтобы охватить и те и другие.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CQB_SPAWN">
@@ -194,13 +194,13 @@
 <!-- AI-translated; native-speaker review welcome -->
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CQB_SPAWN_COMMENT">
-    <English>Chance that a house near an existing garrison is also occupied. With Density set to None (the default), this chance applies to every house in the area instead. With Type set to Strategic it only decides buildings within 60 m of one already occupied, and every other strategic building is occupied. Type a percentage, 0 to 100 (1 is 1%); a decimal such as 0.05, as older missions stored it, is read as a fraction.</English>
-    <Chinesesimp>已有驻军附近的房屋同样被占用的概率。密度设为"无"（默认）时，该概率适用于区域内的每栋房屋。类型设为 Strategic 时，它只决定距离已占用建筑 60 米以内的建筑，其他战略建筑一律被占用。</Chinesesimp>
-    <Chinese>已有駐軍附近的建築同樣被佔用的機率。密度設為「無」（預設）時，該機率適用於區域內的每棟建築。類型設為 Strategic 時，它只決定距離已佔用建築 60 公尺以內的建築，其他戰略建築一律被佔用。</Chinese>
-    <Spanish>Probabilidad de que una casa cercana a una guarnición existente también esté ocupada. Con la Densidad en Ninguna (predeterminado), esta probabilidad se aplica a todas las casas de la zona. Con el Tipo en Strategic solo decide los edificios a menos de 60 m de uno ya ocupado, y todos los demás edificios estratégicos se ocupan.</Spanish>
-    <French>Probabilité qu'une maison proche d'une garnison existante soit également occupée. Avec la Densité sur Aucune (par défaut), cette probabilité s'applique à toutes les maisons de la zone. Avec le Type sur Strategic, elle ne décide que des bâtiments à moins de 60 m d'un bâtiment déjà occupé, et tous les autres bâtiments stratégiques sont occupés.</French>
-    <Portuguese>Probabilidade de uma casa próxima de uma guarnição existente também estar ocupada. Com a Densidade em Nenhuma (padrão), esta probabilidade aplica-se a todas as casas da área. Com o Tipo em Strategic só decide os edifícios a menos de 60 m de um já ocupado, e todos os outros edifícios estratégicos são ocupados.</Portuguese>
-    <Russian>Вероятность того, что дом рядом с существующим гарнизоном также будет занят. Если Плотность установлена на «Нет» (по умолчанию), эта вероятность применяется ко всем домам в области. Если Тип установлен на Strategic, она решает только для зданий в пределах 60 м от уже занятого, а все остальные стратегические здания занимаются всегда.</Russian>
+    <English>Chance that a house near an existing garrison is also occupied. With Density at 99999 (the default), this chance applies to every house in the area instead. With Type set to Strategic it only decides buildings within 60 m of one already occupied, and every other strategic building is occupied. Type a percentage, 0 to 100 (1 is 1%); a decimal such as 0.05, as older missions stored it, is read as a fraction.</English>
+    <Chinesesimp>现有驻军附近房屋也被占据的几率。当“密度”为 99999（默认）时，此几率改为适用于区域内所有房屋。当“类型”设为“战略”时，它只决定距已占据建筑 60 米内的建筑，其他所有战略建筑都被占据。输入百分比，0 到 100（1 即 1%）；像旧任务那样存储的小数（如 0.05）会按分数读取。</Chinesesimp>
+    <Chinese>現有駐軍附近房屋也被佔據的機率。密度為 99999（預設）時，此機率改套用於區域內每棟房屋。類型設為戰略時，只決定距已佔據建築 60 公尺內的建築，其他所有戰略建築都會被佔據。輸入百分比 0 到 100（1 代表 1%）；舊任務儲存的小數（如 0.05）會視為分數。</Chinese>
+    <Spanish>Probabilidad de que una casa cercana a una guarnición existente también se ocupe. Con Densidad en 99999 (por defecto), esta probabilidad se aplica en cambio a todas las casas de la zona. Con Tipo en Estratégicas solo decide en los edificios a menos de 60 m de uno ya ocupado, y todos los demás edificios estratégicos se ocupan. Escribe un porcentaje, de 0 a 100 (1 es 1 %); un decimal como 0.05, tal como lo guardaban las misiones antiguas, se lee como una fracción.</Spanish>
+    <French>Chance qu'une maison proche d'une garnison existante soit aussi occupée. Avec Densité à 99999 (par défaut), cette chance s'applique plutôt à chaque maison de la zone. Avec Type sur Stratégique, elle ne décide que des bâtiments à moins de 60 m d'un bâtiment déjà occupé, et tous les autres bâtiments stratégiques sont occupés. Saisissez un pourcentage, de 0 à 100 (1 vaut 1%); un nombre décimal comme 0.05, tel que l'enregistraient les anciennes missions, est lu comme une fraction.</French>
+    <Portuguese>Chance de uma casa perto de uma guarnição existente também ser ocupada. Com a Densidade em 99999 (o padrão), a chance vale para todas as casas da área. Com o Tipo em Estratégicas, só decide os edifícios a até 60 m de um já ocupado, e todo outro edifício estratégico é ocupado. Digite uma porcentagem, de 0 a 100 (1 é 1%); um decimal como 0.05, como missões antigas o salvavam, é lido como fração.</Portuguese>
+    <Russian>Шанс, что дом рядом с уже имеющимся гарнизоном тоже будет занят. Если «Плотность» равна 99999 (по умолчанию), этот шанс действует на каждый дом в районе. Если «Тип» стоит на «Стратегические», он решает только для зданий в пределах 60 м от уже занятого, а все остальные стратегические здания занимаются. Введите процент от 0 до 100 (1 это 1%); дробное число вроде 0.05, как его хранили старые миссии, читается как доля.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CQB_DISABLE">
@@ -254,13 +254,13 @@
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CQB_LOCATIONTYPE_COMMENT">
-    <English>Selects the type of area in which CQB will be available. If synced to a Mil/Civ Placement module this setting will be overwritten</English>
-    <Chinesesimp>选择CQB可用的区域类型。如果同步到Mil/Civ Placement模块,此设置将被覆盖</Chinesesimp>
-    <Chinese>選擇 CQB 將可用的區域類型。若同步至軍事/平民放置模組,此設定將被覆寫</Chinese>
-    <Spanish>Selecciona el tipo de área en el que el CQB estará disponible. Si se sincroniza con un módulo de Colocación Militar/Civil, esta configuración será sobrescrita</Spanish>
-    <French>Sélectionne le type de zone dans laquelle le CQB sera disponible. Si synchronisé à un module de placement militaire/civil, ce paramètre sera écrasé</French>
-    <Portuguese>Seleciona o tipo de área em que o CQB estará disponível. Se sincronizado a um módulo de Posicionamento Militar/Civil, esta configuração será sobrescrita</Portuguese>
-    <Russian>Выбирает тип области, в которой будет доступен CQB. При синхронизации с модулем Военного/Гражданского размещения этот параметр будет переопределён</Russian>
+    <English>Where CQB can appear. Ignored when synced to a placement module, which uses that module's objectives, or to an AI Commander, which uses the whole map.</English>
+    <Chinesesimp>CQB 可出现的位置。同步到放置模块时忽略（使用该模块的目标），同步到 AI 指挥官时也忽略（使用整张地图）。</Chinesesimp>
+    <Chinese>CQB 可出現的位置。同步到放置模組時忽略此項（使用該模組的目標），同步到 AI 指揮官時也忽略（使用整張地圖）。</Chinese>
+    <Spanish>Dónde puede aparecer CQB. Se ignora cuando está sincronizado con un módulo de colocación, en cuyo caso usa los objetivos de ese módulo, o con un Comandante IA, en cuyo caso usa todo el mapa.</Spanish>
+    <French>Où le CQB peut apparaître. Ignoré en cas de synchronisation avec un module de placement, qui utilise les objectifs de ce module, ou avec un commandant IA, qui utilise toute la carte.</French>
+    <Portuguese>Onde o CQB pode aparecer. Ignorado quando sincronizado com um módulo de posicionamento, que usa os objetivos desse módulo, ou com um Comandante IA, que usa o mapa inteiro.</Portuguese>
+    <Russian>Где может появляться CQB. Игнорируется при синхронизации с модулем расстановки (используются его объекты) или с ИИ-командиром (используется вся карта).</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CQB_BLACKLIST">
@@ -314,13 +314,13 @@
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CQB_USEDOMINANTFACTION_COMMENT">
-    <English>CQB will determine the dominant faction or use static factions from the faction param fields</English>
-    <Chinesesimp>CQB将确定主导势力或使用势力参数字段中的静态势力</Chinesesimp>
-    <Chinese>CQB 將決定主導派系或使用派系參數欄位中的靜態派系</Chinese>
-    <Spanish>CQB determinará la facción dominante o usará facciones estáticas de los campos de parámetros de facción</Spanish>
-    <French>CQB déterminera la faction dominante ou utilisera les factions statiques des champs de paramètres de faction</French>
-    <Portuguese>CQB determinará a facção dominante ou usará facções estáticas dos campos de parâmetros de facção</Portuguese>
-    <Russian>CQB определит доминирующую фракцию или использует статические фракции из полей параметров фракции</Russian>
+    <English>Dominant: the garrison comes from the faction with the most troops near the house. Static: uses the factions you pick below. When synced to an AI Commander it always uses the commander's factions.</English>
+    <Chinesesimp>优势派系：驻军来自房屋附近兵力最多的派系。固定：使用你在下面挑选的派系。同步到 AI 指挥官时始终使用指挥官的派系。</Chinesesimp>
+    <Chinese>主導：駐軍來自房屋附近兵力最多的派系。靜態：使用你在下方挑選的派系。同步到 AI 指揮官時一律使用指揮官的派系。</Chinese>
+    <Spanish>Dominante: la guarnición es de la facción con más tropas cerca de la casa. Estático: usa las facciones que elijas abajo. Si está sincronizado con un Comandante IA, siempre usa las facciones del comandante.</Spanish>
+    <French>Dominant: la garnison vient de la faction ayant le plus de troupes près de la maison. Statique: utilise les factions choisies ci-dessous. En cas de synchronisation avec un commandant IA, les factions du commandant sont toujours utilisées.</French>
+    <Portuguese>Dominante: a guarnição vem da facção com mais tropas perto da casa. Estática: usa as facções que você escolhe abaixo. Quando sincronizado com um Comandante IA, sempre usa as facções do comandante.</Portuguese>
+    <Russian>Преобладающая: гарнизон берётся из фракции с наибольшим числом войск возле дома. Постоянная: используются фракции, выбранные ниже. При синхронизации с ИИ-командиром всегда используются фракции командира.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CQB_DENSITY">
@@ -495,13 +495,13 @@
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CQB_MINDIST_COMMENT">
-    <English>If group is patrolling, then the patrol radius will be no smaller than this value. The radius will be randomly calculated for each group between minimum and maximum patrol radius.</English>
-    <Chinesesimp>如果小组正在巡逻,则巡逻半径将不小于此值.每组的半径将在最小和最大巡逻半径之间随机计算.</Chinesesimp>
-    <Chinese>若小組正在巡邏,則巡邏半徑不會小於此值。每個小組的半徑將在最小與最大巡邏半徑之間隨機計算。</Chinese>
-    <Spanish>Si el grupo está patrullando, el radio de patrulla no será menor que este valor. El radio se calculará aleatoriamente para cada grupo entre el radio mínimo y máximo de patrulla.</Spanish>
-    <French>Si le groupe patrouille, le rayon de patrouille ne sera pas inférieur à cette valeur. Le rayon est calculé aléatoirement pour chaque groupe entre le rayon de patrouille minimum et maximum.</French>
-    <Portuguese>Se o grupo estiver a patrulhar, o raio de patrulha não será menor que este valor. O raio é calculado aleatoriamente para cada grupo entre o raio mínimo e máximo de patrulha.</Portuguese>
-    <Russian>Если группа патрулирует, радиус патруля не будет меньше этого значения. Радиус вычисляется случайно для каждой группы между минимальным и максимальным радиусом патруля.</Russian>
+    <English>The smallest patrol radius. Each patrolling group gets a random radius between the minimum and the maximum.</English>
+    <Chinesesimp>最小巡逻半径。每个巡逻小组在最小值和最大值之间获得一个随机半径。</Chinesesimp>
+    <Chinese>最小巡邏半徑。每個巡邏群組取最小值與最大值之間的隨機半徑。</Chinese>
+    <Spanish>El radio de patrulla mínimo. Cada grupo que patrulla recibe un radio aleatorio entre el mínimo y el máximo.</Spanish>
+    <French>Plus petit rayon de patrouille. Chaque groupe en patrouille reçoit un rayon aléatoire entre le minimum et le maximum.</French>
+    <Portuguese>Se o grupo estiver patrulhando, o raio de patrulha não será menor que este valor. O raio é calculado aleatoriamente para cada grupo entre o raio mínimo e máximo de patrulha.</Portuguese>
+    <Russian>Наименьший радиус патрулирования. Каждая патрулирующая группа получает случайный радиус между минимумом и максимумом.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CQB_MAXDIST">
@@ -515,13 +515,13 @@
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CQB_MAXDIST_COMMENT">
-    <English>If group is patrolling, then the group radius will be no bigger than this value. The radius will be randomly calculated for each group between minimum and maximum patrol radius.</English>
-    <Chinesesimp>如果小组正在巡逻,则巡逻半径将不大于此值.每组的半径将在最小和最大巡逻半径之间随机计算.</Chinesesimp>
-    <Chinese>若小組正在巡邏,則小組半徑不會大於此值。每個小組的半徑將在最小與最大巡邏半徑之間隨機計算。</Chinese>
-    <Spanish>Si el grupo está patrullando, el radio del grupo no será mayor que este valor. El radio se calculará aleatoriamente para cada grupo entre el radio mínimo y máximo de patrulla.</Spanish>
-    <French>Si le groupe patrouille, le rayon du groupe ne sera pas supérieur à cette valeur. Le rayon est calculé aléatoirement pour chaque groupe entre le rayon de patrouille minimum et maximum.</French>
-    <Portuguese>Se o grupo estiver a patrulhar, o raio do grupo não será maior que este valor. O raio é calculado aleatoriamente para cada grupo entre o raio mínimo e máximo de patrulha.</Portuguese>
-    <Russian>Если группа патрулирует, радиус группы не будет больше этого значения. Радиус вычисляется случайно для каждой группы между минимальным и максимальным радиусом патруля.</Russian>
+    <English>The largest patrol radius. Each patrolling group gets a random radius between the minimum and the maximum.</English>
+    <Chinesesimp>最大巡逻半径。每个巡逻小组在最小值和最大值之间获得一个随机半径。</Chinesesimp>
+    <Chinese>最大巡邏半徑。每個巡邏群組取最小值與最大值之間的隨機半徑。</Chinese>
+    <Spanish>El radio de patrulla máximo. Cada grupo que patrulla recibe un radio aleatorio entre el mínimo y el máximo.</Spanish>
+    <French>Plus grand rayon de patrouille. Chaque groupe en patrouille reçoit un rayon aléatoire entre le minimum et le maximum.</French>
+    <Portuguese>Se o grupo estiver patrulhando, o raio do grupo não será maior que este valor. O raio é calculado aleatoriamente para cada grupo entre o raio mínimo e máximo de patrulha.</Portuguese>
+    <Russian>Наибольший радиус патрулирования. Каждая патрулирующая группа получает случайный радиус между минимумом и максимумом.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CQB_SPAWNDISTANCE">
@@ -675,13 +675,13 @@
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CQB_STATICWEAPONS_CLASSNAMES_COMMENT">
-    <English>Classnames of static weapons eligible to spawn in CQB areas. Separate multiple classnames with commas, no spaces, no quotes, e.g. B_HMG_01_high_F,O_Mortar_01_F. Defaults to a mix of HMG and mortar classnames.</English>
-    <Chinesesimp>可以生成的静态武器</Chinesesimp>
-    <Chinese>可生成於 CQB 區域的靜態武器類別名稱。多個類別名稱以逗號分隔,無空格、無引號 — 例如 B_HMG_01_high_F,O_Mortar_01_F。預設為 HMG 與迫擊砲類別的混合。</Chinese>
-    <Spanish>Nombres de clase de armas estáticas elegibles para aparecer en áreas CQB. Separa varios nombres de clase con comas, sin espacios, sin comillas — p. ej. B_HMG_01_high_F,O_Mortar_01_F. Predeterminado: una mezcla de nombres de clase de HMG y mortero.</Spanish>
-    <French>Noms de classes d'armes statiques pouvant apparaître dans les zones CQB. Séparez plusieurs noms de classes par des virgules, sans espaces, sans guillemets — ex. B_HMG_01_high_F,O_Mortar_01_F. Par défaut: un mélange de classes HMG et mortier.</French>
-    <Portuguese>Nomes de classes de armas estáticas elegíveis para aparecer em áreas CQB. Separe vários nomes de classes por vírgulas, sem espaços, sem aspas — ex. B_HMG_01_high_F,O_Mortar_01_F. Padrão: uma mistura de classes de HMG e morteiro.</Portuguese>
-    <Russian>Имена классов стационарного оружия, которое может появиться в зонах CQB. Разделяйте несколько имён классов запятыми, без пробелов, без кавычек — например, B_HMG_01_high_F,O_Mortar_01_F. По умолчанию: смесь классов HMG и миномётов.</Russian>
+    <English>Class names of the static weapons CQB can use, separated by commas, with no spaces or quotes, e.g. B_HMG_01_high_F,O_Mortar_01_F. Left as it is, CQB uses its factions' own static weapons instead, or the side's HMG if a faction has none.</English>
+    <Chinesesimp>CQB 可使用的静态武器类名，用逗号分隔，不加空格或引号，例如 B_HMG_01_high_F,O_Mortar_01_F。保持原样时，CQB 改用其派系自己的静态武器，派系没有则使用该阵营的 HMG。</Chinesesimp>
+    <Chinese>CQB 可使用的固定武器類別名稱，以逗號分隔，不含空格或引號，例如 B_HMG_01_high_F,O_Mortar_01_F。保持原樣時，CQB 改用其派系自己的固定武器，派系沒有時用該陣營的重機槍。</Chinese>
+    <Spanish>Nombres de clase de las armas estáticas que puede usar CQB, separados por comas, sin espacios ni comillas, p. ej. B_HMG_01_high_F,O_Mortar_01_F. Si lo dejas como está, CQB usa las armas estáticas de sus facciones, o la HMG del bando si una facción no tiene ninguna.</Spanish>
+    <French>Noms de classes des armes statiques que le CQB peut utiliser, séparés par des virgules, sans espaces ni guillemets, par ex. B_HMG_01_high_F,O_Mortar_01_F. Laissé tel quel, le CQB utilise les armes statiques de ses factions, ou la HMG du camp si une faction n'en a pas.</French>
+    <Portuguese>Nomes de classe das armas estáticas que o CQB pode usar, separados por vírgulas, sem espaços nem aspas, por exemplo B_HMG_01_high_F,O_Mortar_01_F. Sem mudar, o CQB usa as armas estáticas das próprias facções, ou a HMG do lado se a facção não tiver nenhuma.</Portuguese>
+    <Russian>Названия классов стационарного оружия, которое может использовать CQB, через запятую, без пробелов и кавычек, например B_HMG_01_high_F,O_Mortar_01_F. Если оставить как есть, CQB использует стационарное оружие своих фракций или пулемёт (HMG) стороны, если у фракции его нет.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CQB_UNIT_BLACKLIST">
@@ -734,8 +734,15 @@
     <Portuguese>Executar uma vez por unidade:</Portuguese>
     <Russian>Выполнить один раз на юнита:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CQB_ON_EACH_SPAWN_ONCE_COMMENT">
-    <English>The SQF hook runs each time CQB spawns a soldier, including every time a house's soldiers spawn again after players have left and come back, because each spawn creates new soldiers. That keeps anything it adds, such as event handlers, in place. Yes only stops it running twice on the same soldier, so in practice both settings behave the same.</English>
+    <English>Your code runs on each soldier CQB spawns, including every time a house's soldiers spawn again after players have left and come back, because each spawn creates new soldiers. Yes only stops it running twice on the same soldier, so in practice Yes and No behave the same.</English>
+    <Chinesesimp>你的代码在 CQB 生成的每名士兵上运行，包括玩家离开又返回后房屋士兵每次重新生成时，因为每次生成都会创建新的士兵。“是”只阻止对同一士兵运行两次，因此实际上“是”和“否”表现相同。</Chinesesimp>
+    <Chinese>你的程式碼在 CQB 生成的每位士兵上執行，包括玩家離開又回來後房屋士兵每次重新生成時，因為每次生成都建立新的士兵。「是」只阻止它在同一士兵上執行兩次，因此實際上是與否行為相同。</Chinese>
+    <Spanish>Tu código se ejecuta en cada soldado que genera CQB, incluido cada vez que los soldados de una casa vuelven a aparecer después de que los jugadores se hayan ido y hayan vuelto, porque cada aparición crea soldados nuevos. Sí solo evita que se ejecute dos veces en el mismo soldado, así que en la práctica Sí y No se comportan igual.</Spanish>
+    <French>Votre code s'exécute sur chaque soldat que le CQB fait apparaître, y compris chaque fois que les soldats d'une maison réapparaissent après le départ et le retour des joueurs, car chaque apparition crée de nouveaux soldats. Oui empêche seulement qu'il s'exécute deux fois sur le même soldat: en pratique, Oui et Non se comportent de la même façon.</French>
+    <Portuguese>Seu código roda em cada soldado que o CQB gera, inclusive toda vez que os soldados de uma casa surgem de novo depois que os jogadores saem e voltam, porque cada surgimento cria soldados novos. Sim só impede que rode duas vezes no mesmo soldado, então na prática Sim e Não se comportam igual.</Portuguese>
+    <Russian>Ваш код выполняется для каждого солдата, которого создаёт CQB, в том числе каждый раз, когда солдаты дома появляются снова после ухода и возвращения игроков, ведь каждый раз создаются новые солдаты. «Да» только не даёт выполнить его дважды для одного солдата, так что на практике «Да» и «Нет» ведут себя одинаково.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CQB_FIELDWORKS">

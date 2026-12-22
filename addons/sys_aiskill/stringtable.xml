@@ -44,13 +44,13 @@
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_AISKILL_DEBUG_COMMENT">
-    <English>Enables AI Skill Module Debug</English>
-	<Chinesesimp>启用人工智能技能模组调试</Chinesesimp>
-    <Chinese>啟用 AI 技能模組調試</Chinese>
-    <Spanish>Activa la depuración del módulo de Habilidad IA</Spanish>
-    <French>Active le débogage du module Compétence IA</French>
-    <Portuguese>Ativa a depuração do módulo de Habilidade IA</Portuguese>
-    <Russian>Включает отладку модуля «Мастерство ИИ»</Russian>
+    <English>Writes the skill settings, and each soldier whose skill is changed, to the RPT. It doesn't change how the AI behaves.</English>
+	<Chinesesimp>把技能设置以及每个技能被更改的士兵写入 RPT。不改变 AI 的行为。</Chinesesimp>
+    <Chinese>把技能設定和每個技能被變更的士兵寫入 RPT。不會改變 AI 的行為。</Chinese>
+    <Spanish>Escribe en el RPT los ajustes de habilidad y cada soldado cuya habilidad se cambia. No cambia cómo se comporta la IA.</Spanish>
+    <French>Écrit dans le RPT les réglages de compétence, et chaque soldat dont la compétence est modifiée. Ne change pas le comportement de l'IA.</French>
+    <Portuguese>Grava no RPT as configurações de habilidade e cada soldado cuja habilidade é alterada. Não muda o comportamento da IA.</Portuguese>
+    <Russian>Записывает в RPT настройки навыков и каждого солдата, чей навык изменён. Поведение ИИ это не меняет.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_AISKILL_TIER_FACTIONS">
@@ -64,13 +64,13 @@
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_AISKILL_TIER_FACTIONS_COMMENT">
-    <English>Per-faction AI skill assignment, consolidated. Filter cycle button at top swaps between Recruit / Regular / Veteran / Expert / Custom; ALL military-side factions stay visible across cycles, ticks represent only the active tier. The same faction can be ticked under any tier independently (later tier wins at runtime if duplicated). Recruit / Regular / Veteran / Expert apply fixed preset skill values; Custom applies the Custom Skill Values defined in the sections below, which appear in Eden once a faction is on the Custom tier. The Override Entries field accepts free-text comma-separated faction classnames the registry doesn't surface; entries are tier-scoped (added to the active tier on save). Multi-select: left-click selects one row; Ctrl+left-click toggles individual rows; Shift+left-click selects a range. With no faction ticked in any tier, Custom included, no unit's skill is changed.</English>
-    <Chinese>按派系分配 AI 技能,已合併。頂部的篩選循環按鈕在 新兵 / 一般 / 老兵 / 專家 / 自訂 之間切換；所有軍事方派系在所有循環中都保持可見，勾選只代表目前等級。同一派系可獨立勾選於任何等級下（執行時若重複，後一等級勝出）。新兵/一般/老兵/專家套用固定預設技能值；自訂套用下方區段定義的自訂技能值。Override Entries 欄位接受逗號分隔的、登記表未呈現的派系類別名稱自由文字；條目作用於目前活躍等級（保存時加入該等級）。多選: 左鍵點擊選擇一行；Ctrl+左鍵切換單行；Shift+左鍵選擇範圍。若任何等級(包括自訂)都未勾選派系,則不會改變任何單位的技能。</Chinese>
-    <Chinesesimp>按派系分配 AI 技能,已合并。顶部的筛选循环按钮在 新兵 / 一般 / 老兵 / 专家 / 自定义 之间切换；所有军事方派系在所有循环中都保持可见，勾选只代表当前等级。同一派系可独立勾选于任何等级下（运行时若重复，后一等级胜出）。新兵/一般/老兵/专家应用固定预设技能值；自定义应用下方区段定义的自定义技能值。Override Entries 字段接受逗号分隔的、注册表未呈现的派系类名自由文本；条目作用于当前活跃等级（保存时加入该等级）。多选: 左键点击选择一行；Ctrl+左键切换单行；Shift+左键选择范围。若任何等级(包括自定义)都未勾选派系,则不会改变任何单位的技能。</Chinesesimp>
-    <Spanish>Asignación de habilidad de IA por facción, consolidada. El botón de ciclo de filtro en la parte superior alterna entre Recluta / Regular / Veterano / Experto / Personalizado; TODAS las facciones del lado militar permanecen visibles en todos los ciclos, los ticks representan solo el nivel activo. La misma facción puede marcarse bajo cualquier nivel de forma independiente (el nivel posterior gana en tiempo de ejecución si se duplica). Recluta / Regular / Veterano / Experto aplican valores de habilidad de preset fijos; Personalizado aplica los Valores de Habilidad Personalizados definidos en la sección de abajo. El campo Override Entries acepta classnames de facciones libres separados por comas que el registro no muestra; las entradas se asignan al nivel activo (añadidas al nivel activo al guardar). Multiselección: clic-izquierdo selecciona una fila; Ctrl+clic-izquierdo alterna filas individuales; Shift+clic-izquierdo selecciona un rango. Si no hay ninguna facción marcada en ningún nivel, Personalizado incluido, no se cambia la habilidad de ninguna unidad.</Spanish>
-    <French>Affectation de la compétence IA par faction, consolidée. Le bouton de cycle de filtre en haut alterne entre Recrue / Régulier / Vétéran / Expert / Personnalisé; TOUTES les factions militaires restent visibles à travers les cycles, les coches ne représentent que le niveau actif. La même faction peut être cochée sous n'importe quel niveau indépendamment (le niveau ultérieur l'emporte à l'exécution en cas de doublon). Recrue / Régulier / Vétéran / Expert appliquent des valeurs de compétence prédéfinies; Personnalisé applique les Valeurs de Compétence Personnalisées définies dans la section ci-dessous. Le champ Override Entries accepte des classnames de factions libres séparés par des virgules que le registre n'affiche pas; les entrées sont scopées au niveau (ajoutées au niveau actif à la sauvegarde). Multi-sélection: clic-gauche sélectionne une ligne; Ctrl+clic-gauche bascule des lignes individuelles; Shift+clic-gauche sélectionne une plage. Si aucune faction n'est cochée dans aucun niveau, Personnalisé compris, aucune compétence d'unité n'est modifiée.</French>
-    <Portuguese>Atribuição de habilidade de IA por facção, consolidada. O botão de ciclo de filtro no topo alterna entre Recruta / Regular / Veterano / Especialista / Personalizado; TODAS as facções do lado militar permanecem visíveis em todos os ciclos, as marcações representam apenas o nível ativo. A mesma facção pode ser marcada sob qualquer nível independentemente (o nível posterior vence em tempo de execução se duplicado). Recruta / Regular / Veterano / Especialista aplicam valores de habilidade pré-definidos; Personalizado aplica os Valores de Habilidade Personalizados definidos na seção abaixo. O campo Override Entries aceita classnames de facções livres separados por vírgulas que o registro não mostra; as entradas têm escopo de nível (adicionadas ao nível ativo ao salvar). Seleção múltipla: clique-esquerdo seleciona uma linha; Ctrl+clique-esquerdo alterna linhas individuais; Shift+clique-esquerdo seleciona um intervalo. Sem nenhuma fação marcada em nenhum nível, Personalizado incluído, a perícia de nenhuma unidade é alterada.</Portuguese>
-    <Russian>Назначение навыков ИИ по фракциям, консолидированное. Кнопка цикла фильтра вверху переключается между Новобранец / Регулярный / Ветеран / Эксперт / Пользовательский; ВСЕ военные фракции остаются видимыми во всех циклах, галочки отражают только активный уровень. Одну и ту же фракцию можно отметить на любом уровне независимо (более поздний уровень побеждает во время выполнения при дублировании). Новобранец / Регулярный / Ветеран / Эксперт применяют фиксированные предустановленные значения навыков; Пользовательский применяет Пользовательские Значения Навыков, определённые в разделе ниже. Поле Override Entries принимает имена классов фракций через запятую, которые реестр не отображает; записи имеют область уровня (добавляются на активный уровень при сохранении). Множественный выбор: левый клик выбирает одну строку; Ctrl+левый клик переключает отдельные строки; Shift+левый клик выбирает диапазон. Если ни в одном уровне, включая Пользовательский, не отмечено ни одной фракции, навыки юнитов не меняются.</Russian>
+    <English>Pick which factions get which skill level. The button at the top switches between Recruit, Regular, Veteran, Expert and Custom, and the ticks show the level you're on. Recruit to Expert use fixed skill values. Custom uses the Custom Skill Values below, which appear once a faction is on Custom. Type the class names of factions that aren't listed into Override Entries, separated by commas; they join the level shown. If a faction is ticked on two levels, the later one wins. Multi-select: Ctrl+click adds or removes one, Shift+click selects a range. With nothing ticked, no unit's skill is changed.</English>
+    <Chinese>挑選各派系使用哪個技能等級。上方按鈕可在新兵、正規、老兵、專家和自訂之間切換，勾選顯示目前所在的等級。新兵到專家使用固定的技能數值。自訂使用下方的「自訂技能值」，派系設為自訂時才會出現。清單中沒有的派系，把類別名稱填入覆寫項目，以逗號分隔；它們會加入目前顯示的等級。同一派系在兩個等級都勾選時，以後者為準。複選：Ctrl+點擊增減一個，Shift+點擊選取一段範圍。什麼都沒勾時不會變更任何單位的技能。</Chinese>
+    <Chinesesimp>选择哪些派系使用哪个技能等级。顶部按钮在新兵、常规、资深、专家和自定义之间切换，勾选显示当前所在的等级。新兵到专家使用固定的技能值。自定义使用下面的自定义技能值，当某个派系设为自定义后才会出现。未列出的派系，请把类名用逗号分隔填入“覆写条目”，它们会加入当前显示的等级。如果一个派系在两个等级上都被勾选，以靠后的为准。多选：Ctrl+单击添加或移除一个，Shift+单击选择一段范围。什么都不勾选时，不会更改任何单位的技能。</Chinesesimp>
+    <Spanish>Elige qué facciones reciben cada nivel de habilidad. El botón de arriba alterna entre Recluta, Regular, Veterano, Experto y Personalizado, y las marcas muestran el nivel en el que estás. De Recluta a Experto se usan valores fijos. Personalizado usa los Valores de habilidad personalizados de abajo, que aparecen cuando una facción está en Personalizado. Escribe en Entradas manuales los nombres de clase de las facciones que no aparezcan, separados por comas; se suman al nivel mostrado. Si una facción está marcada en dos niveles, gana el posterior. Selección múltiple: Ctrl+clic añade o quita una, Mayús+clic selecciona un rango. Sin nada marcado, no se cambia la habilidad de ninguna unidad.</Spanish>
+    <French>Choisissez quelles factions reçoivent quel niveau de compétence. Le bouton du haut alterne entre Recrue, Régulier, Vétéran, Expert et Personnalisé, et les coches indiquent le niveau affiché. De Recrue à Expert, les valeurs de compétence sont fixes. Personnalisé utilise les valeurs de compétences personnalisées ci-dessous, qui apparaissent dès qu'une faction est sur Personnalisé. Tapez les noms de classe des factions non listées dans Entrées manuelles, séparés par des virgules; elles rejoignent le niveau affiché. Si une faction est cochée sur deux niveaux, le dernier l'emporte. Sélection multiple: Ctrl+clic en ajoute ou retire une, Maj+clic sélectionne une plage. Si rien n'est coché, aucune compétence d'unité n'est modifiée.</French>
+    <Portuguese>Atribuição de habilidade de IA por facção, consolidada. O botão de ciclo de filtro no topo alterna entre Recruta / Regular / Veterano / Especialista / Personalizado; TODAS as facções do lado militar permanecem visíveis em todos os ciclos, as marcações representam apenas o nível ativo. A mesma facção pode ser marcada sob qualquer nível independentemente (o nível posterior vence em tempo de execução se duplicado). Recruta / Regular / Veterano / Especialista aplicam valores de habilidade pré-definidos; Personalizado aplica os Valores de Habilidade Personalizados definidos na seção abaixo. O campo Override Entries aceita classnames de facções livres separados por vírgulas que o registro não mostra; as entradas têm escopo de nível (adicionadas ao nível ativo ao salvar). Seleção múltipla: clique-esquerdo seleciona uma linha; Ctrl+clique-esquerdo alterna linhas individuais; Shift+clique-esquerdo seleciona um intervalo. Sem nenhuma facção marcada em nenhum nível, Personalizado incluído, a perícia de nenhuma unidade é alterada.</Portuguese>
+    <Russian>Выберите, какие фракции получают какой уровень навыка. Кнопка сверху переключает между «Новобранец», «Регулярный», «Ветеран», «Эксперт» и «Свой», а отметки показывают текущий уровень. «Новобранец» - «Эксперт» используют фиксированные значения. «Свой» использует раздел СВОИ ЗНАЧЕНИЯ НАВЫКОВ ниже, который появляется, когда хоть одна фракция на уровне «Свой». Классы фракций не из списка впишите в поле «Дополнительные записи» через запятую; они добавляются к показанному уровню. Если фракция отмечена на двух уровнях, побеждает более поздний. Множественный выбор: Ctrl+щелчок добавляет или убирает, Shift+щелчок выделяет диапазон. Если не отмечено ничего, навыки юнитов не меняются.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_AISKILL_RECRUIT">
@@ -502,8 +502,15 @@
     <Portuguese>Tempo máximo em combate:</Portuguese>
     <Russian>Макс. время в бою:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_AISKILL_BEHAVIOUR_MAX_ENGAGED_COMMENT">
-    <English>The longest a soldier keeps reacting on his own before he hands back to his group's orders.</English>
+    <English>The longest a soldier keeps reacting on their own before going back to their group's orders.</English>
+    <Chinesesimp>士兵在回到所属小组命令之前，自行持续反应的最长时间。</Chinesesimp>
+    <Chinese>士兵持續自行反應、直到回到小組命令前的最長時間。</Chinese>
+    <Spanish>El tiempo máximo que un soldado sigue reaccionando por su cuenta antes de volver a las órdenes de su grupo.</Spanish>
+    <French>La durée maximale pendant laquelle un soldat continue de réagir seul avant de revenir aux ordres de son groupe.</French>
+    <Portuguese>O máximo de tempo que um soldado continua reagindo por conta própria antes de voltar às ordens do grupo.</Portuguese>
+    <Russian>Самое долгое время, в течение которого солдат реагирует сам, прежде чем вернуться к приказам группы.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_AISKILL_BEHAVIOUR_SHARE_RANGE">
@@ -515,8 +522,15 @@
     <Portuguese>Compartilhar avistamentos inimigos:</Portuguese>
     <Russian>Делиться обнаруженным противником:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_AISKILL_BEHAVIOUR_SHARE_RANGE_COMMENT">
-    <English>How far a group passes on the enemies it has a good fix on to friendly groups. The others learn roughly where the enemy is, never as well as the group that saw him.</English>
+    <English>How far a group passes on the enemies it has a good fix on to friendly groups. The others learn roughly where the enemy is, never as well as the group that saw them.</English>
+    <Chinesesimp>小组把它掌握确切位置的敌人通报给多远范围内的友军小组。其他小组只能得知敌人的大致位置，永远不如亲眼看到的小组清楚。</Chinesesimp>
+    <Chinese>小組把它清楚掌握位置的敵人通報給多遠內的友方小組。對方只能得知敵人的大致位置，不會像親眼看到的小組那樣清楚。</Chinese>
+    <Spanish>Hasta dónde pasa un grupo a los grupos aliados los enemigos que tiene bien localizados. Los demás saben más o menos dónde está el enemigo, nunca tan bien como el grupo que lo vio.</Spanish>
+    <French>La distance à laquelle un groupe transmet aux groupes amis les ennemis qu'il a bien localisés. Les autres connaissent à peu près la position de l'ennemi, jamais aussi bien que le groupe qui l'a vu.</French>
+    <Portuguese>A que distância um grupo repassa a grupos aliados os inimigos cuja posição ele conhece bem. Os outros ficam sabendo mais ou menos onde o inimigo está, nunca tão bem quanto o grupo que o viu.</Portuguese>
+    <Russian>Как далеко группа передаёт дружественным группам сведения о противнике, позицию которого хорошо знает. Остальные узнают примерно, где враг, но никогда не так точно, как группа, которая его видела.</Russian>
 </Key>
 <Key ID="STR_ALIVE_AISKILL_HINT_TITLE">
     <English>Soldier Behaviour</English>

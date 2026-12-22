@@ -92,10 +92,15 @@
     <Portuguese>Etiquetas de jogador:</Portuguese>
     <Russian>Метки игроков:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PLAYERTAGS_STYLE_COMMENT">
-    <English>Switches style and method of player detection</English>
-    <Chinesesimp>切换玩家检测的风格和方法</Chinesesimp>
-    <Spanish>Cambia el estilo y el método de detección de jugadores</Spanish>
+    <English>The style of the name tags, or None for no tags. Tags start hidden: each player turns them on in the ALiVE menu, under Player Options.</English>
+    <Chinesesimp>名牌的样式，选“无”则不显示名牌。名牌默认隐藏：每位玩家在 ALiVE 菜单的“玩家选项”中自行开启。</Chinesesimp>
+    <Spanish>El estilo de las etiquetas de nombre, o Ninguno para no tener etiquetas. Empiezan ocultas: cada jugador las activa en el menú de ALiVE, en Opciones de jugador.</Spanish>
+    <Chinese>名稱標籤的樣式，選「無」則不顯示標籤。標籤一開始是隱藏的：每位玩家在 ALiVE 選單的「玩家選項」中開啟。</Chinese>
+    <French>Style des étiquettes de nom, ou Aucun pour ne pas en avoir. Les étiquettes sont masquées au départ: chaque joueur les active dans le menu ALiVE, sous Options du joueur.</French>
+    <Portuguese>O estilo das etiquetas de nome, ou Nenhum para não ter etiquetas. Elas começam ocultas: cada jogador as ativa no menu do ALiVE, em Opções do jogador.</Portuguese>
+    <Russian>Стиль меток игроков, или «Нет», чтобы без них. Изначально метки скрыты: каждый игрок включает их в меню ALiVE, в разделе «Настройки игрока».</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PLAYERTAGS_ONVIEW">
@@ -207,10 +212,15 @@
     <Portuguese>Alvos das etiquetas:</Portuguese>
     <Russian>Цели меток игроков:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PLAYERTAGS_TARGETS_COMMENT">
-    <English>Sets Tag Target Types. The Modern style (the default) ignores this; it applies to the Default style only.</English>
-    <Chinesesimp>设置标签目标类型</Chinesesimp>
-    <Spanish>Define los tipos de objetivo de las etiquetas</Spanish>
+    <English>Which kinds of object get a tag, as a list of class names. Only for the Default style.</English>
+    <Chinesesimp>哪些类型的对象会显示名牌，以类名列表填写。仅用于默认样式。</Chinesesimp>
+    <Spanish>Qué tipos de objeto reciben etiqueta, como lista de nombres de clase. Solo para el estilo Por defecto.</Spanish>
+    <Chinese>哪些種類的物件會顯示標籤，以類別名稱清單表示。僅適用於預設樣式。</Chinese>
+    <French>Types d'objets qui reçoivent une étiquette, sous forme de liste de noms de classes. Uniquement pour le style Par défaut.</French>
+    <Portuguese>Quais tipos de objeto recebem etiqueta, como uma lista de nomes de classe. Só para o estilo Padrão.</Portuguese>
+    <Russian>Какие виды объектов получают метку: список названий классов. Только для стиля «По умолчанию».</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PLAYERTAGS_DISTANCE">
@@ -222,10 +232,15 @@
     <Portuguese>Distância das etiquetas (m):</Portuguese>
     <Russian>Дальность меток игроков (м):</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PLAYERTAGS_DISTANCE_COMMENT">
-    <English>Sets Name Tag Distance</English>
-    <Chinesesimp>设置姓名标签距离</Chinesesimp>
-    <Spanish>Define la distancia de las etiquetas de nombre</Spanish>
+    <English>How close, in metres, a player must be to someone for the tag to show.</English>
+    <Chinesesimp>玩家须距某人多近（米）才会显示其名牌。</Chinesesimp>
+    <Spanish>A qué distancia, en metros, debe estar un jugador de alguien para que se muestre la etiqueta.</Spanish>
+    <Chinese>玩家需距離某人多近（公尺）才會顯示標籤。</Chinese>
+    <French>Distance, en mètres, à laquelle un joueur doit se trouver de quelqu'un pour voir son étiquette.</French>
+    <Portuguese>A que distância, em metros, um jogador precisa estar de alguém para a etiqueta aparecer.</Portuguese>
+    <Russian>На каком расстоянии в метрах игрок должен быть от кого-то, чтобы показывалась метка.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PLAYERTAGS_SCALE">
@@ -237,10 +252,15 @@
     <Portuguese>Escala da etiqueta:</Portuguese>
     <Russian>Масштаб меток игроков:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PLAYERTAGS_SCALE_COMMENT">
-    <English>Sets Name Tag Scale. The Modern style (the default) ignores this; it applies to the Default style only.</English>
-    <Chinesesimp>设置玩家标签大小</Chinesesimp>
-    <Spanish>Define la escala de las etiquetas de nombre</Spanish>
+    <English>The size of the tag text. Only for the Default style.</English>
+    <Chinesesimp>名牌文字的大小。仅用于默认样式。</Chinesesimp>
+    <Spanish>El tamaño del texto de la etiqueta. Solo para el estilo Por defecto.</Spanish>
+    <Chinese>標籤文字大小。僅適用於預設樣式。</Chinese>
+    <French>Taille du texte de l'étiquette. Uniquement pour le style Par défaut.</French>
+    <Portuguese>O tamanho do texto da etiqueta. Só para o estilo Padrão.</Portuguese>
+    <Russian>Размер текста метки. Только для стиля «По умолчанию».</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PLAYERTAGS_HEIGHT">
@@ -252,10 +272,15 @@
     <Portuguese>Altura da etiqueta:</Portuguese>
     <Russian>Высота меток игроков:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PLAYERTAGS_HEIGHT_COMMENT">
-    <English>Sets Name Tag Height. The Modern style (the default) ignores this; it applies to the Default style only.</English>
-    <Chinesesimp>设置玩家标签高度</Chinesesimp>
-    <Spanish>Define la altura de las etiquetas de nombre</Spanish>
+    <English>How high above the unit the tag sits. Only for the Default style.</English>
+    <Chinesesimp>名牌位于单位上方的高度。仅用于默认样式。</Chinesesimp>
+    <Spanish>A qué altura sobre la unidad se sitúa la etiqueta. Solo para el estilo Por defecto.</Spanish>
+    <Chinese>標籤位於單位上方的高度。僅適用於預設樣式。</Chinese>
+    <French>Hauteur de l'étiquette au-dessus de l'unité. Uniquement pour le style Par défaut.</French>
+    <Portuguese>A que altura acima da unidade a etiqueta fica. Só para o estilo Padrão.</Portuguese>
+    <Russian>Насколько высоко над юнитом находится метка. Только для стиля «По умолчанию».</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PLAYERTAGS_TOLERANCE">
@@ -267,10 +292,15 @@
     <Portuguese>Tolerância da etiqueta:</Portuguese>
     <Russian>Допуск меток игроков:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PLAYERTAGS_TOLERANCE_COMMENT">
-    <English>Sets Name Tag Tolerance. The Modern style (the default) ignores this; it applies to the Default style only.</English>
-    <Chinesesimp>设置姓名标签宽度</Chinesesimp>
-    <Spanish>Define la tolerancia de las etiquetas de nombre</Spanish>
+    <English>How close to the centre of the screen someone must be for the tag to show. Lower means looking more directly at them. Only for the Default style.</English>
+    <Chinesesimp>某人须距屏幕中心多近才会显示名牌。数值越低表示需要越直接地看向对方。仅用于默认样式。</Chinesesimp>
+    <Spanish>Lo cerca del centro de la pantalla que debe estar alguien para que se muestre la etiqueta. Cuanto más bajo, más directamente hay que mirarlo. Solo para el estilo Por defecto.</Spanish>
+    <Chinese>某人需離螢幕中心多近才會顯示標籤。數值越低代表需要越直接地看著對方。僅適用於預設樣式。</Chinese>
+    <French>Proximité du centre de l'écran nécessaire pour que l'étiquette s'affiche. Une valeur plus basse impose de regarder plus directement la personne. Uniquement pour le style Par défaut.</French>
+    <Portuguese>O quão perto do centro da tela alguém precisa estar para a etiqueta aparecer. Menor significa olhar mais diretamente para a pessoa. Só para o estilo Padrão.</Portuguese>
+    <Russian>Насколько близко к центру экрана должен быть человек, чтобы показывалась метка. Чем меньше значение, тем точнее нужно смотреть на него. Только для стиля «По умолчанию».</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PLAYERTAGS_NAMECOLOUR">
@@ -282,10 +312,15 @@
     <Portuguese>Cor do nome na etiqueta:</Portuguese>
     <Russian>Цвет имени в метке:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PLAYERTAGS_NAMECOLOUR_COMMENT">
-    <English>Sets Name Colour. The Modern style (the default) ignores this; it applies to the Default style only.</English>
-    <Chinesesimp>设置名字颜色</Chinesesimp>
-    <Spanish>Define el color del nombre</Spanish>
+    <English>The colour of names on tags, as a hex code. Only for the Default style.</English>
+    <Chinesesimp>名牌上名字的颜色，十六进制代码。仅用于默认样式。</Chinesesimp>
+    <Spanish>El color de los nombres en las etiquetas, como código hexadecimal. Solo para el estilo Por defecto.</Spanish>
+    <Chinese>標籤上名稱的顏色，以十六進位色碼表示。僅適用於預設樣式。</Chinese>
+    <French>Couleur des noms sur les étiquettes, en code hexadécimal. Uniquement pour le style Par défaut.</French>
+    <Portuguese>A cor dos nomes nas etiquetas, em código hexadecimal. Só para o estilo Padrão.</Portuguese>
+    <Russian>Цвет имён на метках, шестнадцатеричный код. Только для стиля «По умолчанию».</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PLAYERTAGS_GROUPCOLOUR">
@@ -297,10 +332,15 @@
     <Portuguese>Cor de outro grupo:</Portuguese>
     <Russian>Цвет меток других групп:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PLAYERTAGS_GROUPCOLOUR_COMMENT">
-    <English>Sets Group Colour. The Modern style (the default) ignores this; it applies to the Default style only.</English>
-    <Chinesesimp>设置组色</Chinesesimp>
-    <Spanish>Define el color del grupo</Spanish>
+    <English>The colour of other groups' names, as a hex code. Only for the Default style.</English>
+    <Chinesesimp>其他小组名称的颜色，十六进制代码。仅用于默认样式。</Chinesesimp>
+    <Spanish>El color de los nombres de otros grupos, como código hexadecimal. Solo para el estilo Por defecto.</Spanish>
+    <Chinese>其他小組名稱的顏色，以十六進位色碼表示。僅適用於預設樣式。</Chinese>
+    <French>Couleur des noms des autres groupes, en code hexadécimal. Uniquement pour le style Par défaut.</French>
+    <Portuguese>A cor dos nomes dos outros grupos, em código hexadecimal. Só para o estilo Padrão.</Portuguese>
+    <Russian>Цвет имён из других групп, шестнадцатеричный код. Только для стиля «По умолчанию».</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PLAYERTAGS_THISGROUPLEADERNAMECOLOUR">
@@ -312,10 +352,15 @@
     <Portuguese>Cor do líder de grupo:</Portuguese>
     <Russian>Цвет метки командира группы:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PLAYERTAGS_THISGROUPLEADERNAMECOLOUR_COMMENT">
-    <English>Sets Your Group Leader's Colour. The Modern style (the default) ignores this; it applies to the Default style only.</English>
-    <Chinesesimp>设置你的组长的颜色</Chinesesimp>
-    <Spanish>Define el color del jefe de tu grupo</Spanish>
+    <English>Name colour for any group leader, as a hex code. Only for the Default style.</English>
+    <Chinesesimp>任何小队长的名字颜色，十六进制代码。仅用于默认样式。</Chinesesimp>
+    <Spanish>Color del nombre de cualquier líder de grupo, como código hexadecimal. Solo para el estilo Por defecto.</Spanish>
+    <Chinese>任何小隊長的名稱顏色，以十六進位色碼表示。僅適用於預設樣式。</Chinese>
+    <French>Couleur du nom de tout chef de groupe, en code hexadécimal. Uniquement pour le style Par défaut.</French>
+    <Portuguese>Cor do nome de qualquer líder de grupo, em código hexadecimal. Só para o estilo Padrão.</Portuguese>
+    <Russian>Цвет имени любого командира группы, шестнадцатеричный код. Только для стиля «По умолчанию».</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PLAYERTAGS_THISGROUPCOLOUR">
@@ -327,9 +372,14 @@
     <Portuguese>Cor do próprio grupo:</Portuguese>
     <Russian>Цвет меток своей группы:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PLAYERTAGS_THISGROUPCOLOUR_COMMENT">
-    <English>Sets Your Group's Colour. The Modern style (the default) ignores this; it applies to the Default style only.</English>
-    <Chinesesimp>设置群组的颜色</Chinesesimp>
-    <Spanish>Define el color de tu grupo</Spanish>
+    <English>The colour of your own group's name, as a hex code. Only for the Default style.</English>
+    <Chinesesimp>你自己小组名称的颜色，十六进制代码。仅用于默认样式。</Chinesesimp>
+    <Spanish>El color del nombre de tu propio grupo, como código hexadecimal. Solo para el estilo Por defecto.</Spanish>
+    <Chinese>自己小組名稱的顏色，以十六進位色碼表示。僅適用於預設樣式。</Chinese>
+    <French>Couleur du nom de votre propre groupe, en code hexadécimal. Uniquement pour le style Par défaut.</French>
+    <Portuguese>A cor do nome do seu próprio grupo, em código hexadecimal. Só para o estilo Padrão.</Portuguese>
+    <Russian>Цвет названия вашей группы, шестнадцатеричный код. Только для стиля «По умолчанию».</Russian>
 </Key>
 </Container></Package></Project>

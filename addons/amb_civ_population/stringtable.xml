@@ -34,13 +34,13 @@
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_DEBUG_COMMENT">
-    <English>Enables Module Debug</English>
-    <French>Active le débogage du module</French>
-    <Portuguese>Ativa a depuração do módulo</Portuguese>
-    <Russian>Включает отладку модуля</Russian>
-    <Spanish>Activa la depuración del módulo</Spanish>
-    <Chinese>啟用模組偵錯</Chinese>
-    <Chinesesimp>启用模块调试</Chinesesimp>
+    <English>Writes to the RPT how civilians are spawned and handled.</English>
+    <French>Écrit dans le RPT comment les civils apparaissent et sont gérés.</French>
+    <Portuguese>Grava no RPT como os civis são gerados e tratados.</Portuguese>
+    <Russian>Записывает в RPT, как создаются и обрабатываются гражданские.</Russian>
+    <Spanish>Escribe en el RPT cómo se generan y se gestionan los civiles.</Spanish>
+    <Chinese>將平民的生成與處理方式寫入 RPT。</Chinese>
+    <Chinesesimp>将平民的生成和处理方式写入 RPT。</Chinesesimp>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_SPAWN_RADIUS">
@@ -154,49 +154,14 @@
     <Russian>Враждебность к BLUFOR:</Russian></Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_HOSTILITY_WEST_COMMENT">
-    <English>Initial hostility level of civilians toward the BLUFOR side (0-200 scale; higher = more hostile).
+    <English>How hostile civilians are to BLUFOR at the start of the mission. Low (0): friendly. Medium (30): neutral. High (60): unfriendly. Extreme (130): openly hostile, and hearts and minds work is much harder. Each civilian drifts back to neutral over time; set a Hostility Floor to stop that.</English>
 
-• Low (0): civilians start neutral; hostility builds only from insurgent activity.
-• Medium (30): mild pre-existing animosity; some settlements begin wary.
-• High (60): strong pre-existing hostility; most settlements begin unfriendly.
-• Extreme (130): population begins actively hostile; hearts-and-minds work is much harder.</English>
-
-    <Chinese>平民對 BLUFOR 陣營的初始敵意（0-200 級別；數值愈高愈敵對）。
-
-• 低 (0) — 平民起始中立；敵意僅源於叛亂活動。
-• 中 (30) — 輕度既有敵意；部分聚落起始警戒。
-• 高 (60) — 強烈既有敵意；多數聚落起始不友善。
-• 極端 (130) — 平民起始積極敵對；人心爭奪工作大幅受阻。</Chinese>
-    <Chinesesimp>平民对 BLUFOR 阵营的初始敌意（0-200 等级；数值越高越敌对）。
-
-• 低 (0) — 平民起始中立；敌意仅源于叛乱活动。
-• 中 (30) — 轻度既有敌意；部分聚落起始警戒。
-• 高 (60) — 强烈既有敌意；多数聚落起始不友好。
-• 极端 (130) — 平民起始积极敌对；民心工作大幅受阻。</Chinesesimp>
-    <Spanish>Nivel de hostilidad inicial de los civiles hacia el bando BLUFOR (escala 0-200; mayor = más hostil).
-
-• Bajo (0) — los civiles empiezan neutrales; la hostilidad sólo crece por la actividad insurgente.
-• Medio (30) — ligera animosidad preexistente; algunas localidades empiezan cautas.
-• Alto (60) — fuerte hostilidad preexistente; la mayoría de localidades empiezan poco amistosas.
-• Extremo (130) — la población empieza abiertamente hostil; el trabajo de corazones y mentes es mucho más difícil.</Spanish>
-    <French>Niveau d'hostilité initial des civils envers le camp BLUFOR (échelle 0-200; plus élevé = plus hostile).
-
-• Faible (0) — les civils sont neutres au départ; l'hostilité ne monte que suite à l'activité insurgée.
-• Moyen (30) — animosité préexistante légère; certaines agglomérations commencent méfiantes.
-• Élevé (60) — forte hostilité préexistente; la plupart des agglomérations commencent peu amicales.
-• Extrême (130) — la population commence activement hostile; le travail coeurs et esprits est bien plus ardu.</French>
-    <Portuguese>Nível de hostilidade inicial dos civis em relação ao lado BLUFOR (escala 0-200; maior = mais hostil).
-
-• Baixo (0) — civis começam neutros; a hostilidade só cresce pela atividade insurgente.
-• Médio (30) — leve animosidade pré-existente; alguns assentamentos começam cautelosos.
-• Alto (60) — forte hostilidade pré-existente; a maioria dos assentamentos começa pouco amistosa.
-• Extremo (130) — a população começa ativamente hostil; trabalho de corações e mentes fica muito mais difícil.</Portuguese>
-    <Russian>Исходный уровень враждебности гражданских к стороне BLUFOR (шкала 0-200; выше — враждебнее).
-
-• Низкий (0) — гражданские начинают нейтрально; враждебность растёт только от деятельности повстанцев.
-• Средний (30) — лёгкая предшествующая неприязнь; некоторые поселения начинают настороженными.
-• Высокий (60) — сильная предшествующая враждебность; большинство поселений начинают недружелюбными.
-• Экстремальный (130) — население начинает активно враждебным; работа на сердца и умы становится гораздо сложнее.</Russian></Key>
+    <Chinese>任務開始時平民對 BLUFOR 的敵意。低 (0)：友好。中 (30)：中立。高 (60)：不友善。極高 (130)：公開敵對，爭取民心的工作會困難許多。每位平民會隨時間逐漸回到中立；設定敵意下限即可阻止。</Chinese>
+    <Chinesesimp>任务开始时平民对 BLUFOR 的敌意程度。低 (0)：友好。中 (30)：中立。高 (60)：不友好。极高 (130)：公开敌对，争取民心会困难得多。每个平民会随时间逐渐回归中立；设置敌意下限可阻止这一点。</Chinesesimp>
+    <Spanish>Lo hostiles que son los civiles hacia BLUFOR al empezar la misión. Baja (0): amistosos. Media (30): neutrales. Alta (60): poco amistosos. Extrema (130): abiertamente hostiles, y ganarse corazones y mentes es mucho más difícil. Cada civil vuelve poco a poco a neutral con el tiempo; fija una Hostilidad mínima para evitarlo.</Spanish>
+    <French>Hostilité des civils envers BLUFOR au début de la mission. Faible (0): amicaux. Moyen (30): neutres. Élevé (60): peu amicaux. Extrême (130): ouvertement hostiles, et gagner les cœurs et les esprits est bien plus difficile. Chaque civil revient peu à peu à la neutralité avec le temps; définissez un plancher d'hostilité pour l'empêcher.</French>
+    <Portuguese>O quanto os civis são hostis a BLUFOR no início da missão. Baixa (0): amigáveis. Média (30): neutros. Alta (60): pouco amigáveis. Extrema (130): abertamente hostis, e o trabalho de corações e mentes fica bem mais difícil. Cada civil volta aos poucos para o neutro com o tempo; defina uma Hostilidade mínima para impedir isso.</Portuguese>
+    <Russian>Насколько гражданские враждебны к BLUFOR в начале миссии. Низкий (0): дружелюбны. Средний (30): нейтральны. Высокий (60): недружелюбны. Экстремальный (130): открыто враждебны, и завоевать сердца и умы намного труднее. Со временем каждый гражданский возвращается к нейтральному отношению; чтобы это остановить, задайте нижний порог враждебности.</Russian></Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_HOSTILITY_WEST_LOW">
     <English>Low</English>
@@ -249,49 +214,14 @@
     <Russian>Враждебность к OPFOR:</Russian></Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_HOSTILITY_EAST_COMMENT">
-    <English>Initial hostility level of civilians toward the OPFOR side (0-200 scale; higher = more hostile).
+    <English>How hostile civilians are to OPFOR at the start of the mission. Low (0): friendly. Medium (30): neutral. High (60): unfriendly. Extreme (130): openly hostile, and hearts and minds work is much harder. Each civilian drifts back to neutral over time; set a Hostility Floor to stop that.</English>
 
-• Low (0): civilians start neutral; hostility builds only from insurgent activity.
-• Medium (30): mild pre-existing animosity; some settlements begin wary.
-• High (60): strong pre-existing hostility; most settlements begin unfriendly.
-• Extreme (130): population begins actively hostile; hearts-and-minds work is much harder.</English>
-
-    <Chinese>平民對 OPFOR 陣營的初始敵意（0-200 級別；數值愈高愈敵對）。
-
-• 低 (0) — 平民起始中立；敵意僅源於叛亂活動。
-• 中 (30) — 輕度既有敵意；部分聚落起始警戒。
-• 高 (60) — 強烈既有敵意；多數聚落起始不友善。
-• 極端 (130) — 平民起始積極敵對；人心爭奪工作大幅受阻。</Chinese>
-    <Chinesesimp>平民对 OPFOR 阵营的初始敌意（0-200 等级；数值越高越敌对）。
-
-• 低 (0) — 平民起始中立；敌意仅源于叛乱活动。
-• 中 (30) — 轻度既有敌意；部分聚落起始警戒。
-• 高 (60) — 强烈既有敌意；多数聚落起始不友好。
-• 极端 (130) — 平民起始积极敌对；民心工作大幅受阻。</Chinesesimp>
-    <Spanish>Nivel de hostilidad inicial de los civiles hacia el bando OPFOR (escala 0-200; mayor = más hostil).
-
-• Bajo (0) — los civiles empiezan neutrales; la hostilidad sólo crece por la actividad insurgente.
-• Medio (30) — ligera animosidad preexistente; algunas localidades empiezan cautas.
-• Alto (60) — fuerte hostilidad preexistente; la mayoría de localidades empiezan poco amistosas.
-• Extremo (130) — la población empieza abiertamente hostil; el trabajo de corazones y mentes es mucho más difícil.</Spanish>
-    <French>Niveau d'hostilité initial des civils envers le camp OPFOR (échelle 0-200; plus élevé = plus hostile).
-
-• Faible (0) — les civils sont neutres au départ; l'hostilité ne monte que suite à l'activité insurgée.
-• Moyen (30) — animosité préexistante légère; certaines agglomérations commencent méfiantes.
-• Élevé (60) — forte hostilité préexistente; la plupart des agglomérations commencent peu amicales.
-• Extrême (130) — la population commence activement hostile; le travail coeurs et esprits est bien plus ardu.</French>
-    <Portuguese>Nível de hostilidade inicial dos civis em relação ao lado OPFOR (escala 0-200; maior = mais hostil).
-
-• Baixo (0) — civis começam neutros; a hostilidade só cresce pela atividade insurgente.
-• Médio (30) — leve animosidade pré-existente; alguns assentamentos começam cautelosos.
-• Alto (60) — forte hostilidade pré-existente; a maioria dos assentamentos começa pouco amistosa.
-• Extremo (130) — a população começa ativamente hostil; trabalho de corações e mentes fica muito mais difícil.</Portuguese>
-    <Russian>Исходный уровень враждебности гражданских к стороне OPFOR (шкала 0-200; выше — враждебнее).
-
-• Низкий (0) — гражданские начинают нейтрально; враждебность растёт только от деятельности повстанцев.
-• Средний (30) — лёгкая предшествующая неприязнь; некоторые поселения начинают настороженными.
-• Высокий (60) — сильная предшествующая враждебность; большинство поселений начинают недружелюбными.
-• Экстремальный (130) — население начинает активно враждебным; работа на сердца и умы становится гораздо сложнее.</Russian></Key>
+    <Chinese>任務開始時平民對 OPFOR 的敵意。低 (0)：友好。中 (30)：中立。高 (60)：不友善。極高 (130)：公開敵對，爭取民心的工作會困難許多。每位平民會隨時間逐漸回到中立；設定敵意下限即可阻止。</Chinese>
+    <Chinesesimp>任务开始时平民对 OPFOR 的敌意程度。低 (0)：友好。中 (30)：中立。高 (60)：不友好。极高 (130)：公开敌对，争取民心会困难得多。每个平民会随时间逐渐回归中立；设置敌意下限可阻止这一点。</Chinesesimp>
+    <Spanish>Lo hostiles que son los civiles hacia OPFOR al empezar la misión. Baja (0): amistosos. Media (30): neutrales. Alta (60): poco amistosos. Extrema (130): abiertamente hostiles, y ganarse corazones y mentes es mucho más difícil. Cada civil vuelve poco a poco a neutral con el tiempo; fija una Hostilidad mínima para evitarlo.</Spanish>
+    <French>Hostilité des civils envers OPFOR au début de la mission. Faible (0): amicaux. Moyen (30): neutres. Élevé (60): peu amicaux. Extrême (130): ouvertement hostiles, et gagner les cœurs et les esprits est bien plus difficile. Chaque civil revient peu à peu à la neutralité avec le temps; définissez un plancher d'hostilité pour l'empêcher.</French>
+    <Portuguese>O quanto os civis são hostis a OPFOR no início da missão. Baixa (0): amigáveis. Média (30): neutros. Alta (60): pouco amigáveis. Extrema (130): abertamente hostis, e o trabalho de corações e mentes fica bem mais difícil. Cada civil volta aos poucos para o neutro com o tempo; defina uma Hostilidade mínima para impedir isso.</Portuguese>
+    <Russian>Насколько гражданские враждебны к OPFOR в начале миссии. Низкий (0): дружелюбны. Средний (30): нейтральны. Высокий (60): недружелюбны. Экстремальный (130): открыто враждебны, и завоевать сердца и умы намного труднее. Со временем каждый гражданский возвращается к нейтральному отношению; чтобы это остановить, задайте нижний порог враждебности.</Russian></Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_HOSTILITY_EAST_LOW">
     <English>Low</English>
@@ -344,49 +274,14 @@
     <Russian>Враждебность к Независимым:</Russian></Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_HOSTILITY_INDEP_COMMENT">
-    <English>Initial hostility level of civilians toward the Independent side (0-200 scale; higher = more hostile).
+    <English>How hostile civilians are to Independent at the start of the mission. Low (0): friendly. Medium (30): neutral. High (60): unfriendly. Extreme (130): openly hostile, and hearts and minds work is much harder. Each civilian drifts back to neutral over time; set a Hostility Floor to stop that.</English>
 
-• Low (0): civilians start neutral; hostility builds only from insurgent activity.
-• Medium (30): mild pre-existing animosity; some settlements begin wary.
-• High (60): strong pre-existing hostility; most settlements begin unfriendly.
-• Extreme (130): population begins actively hostile; hearts-and-minds work is much harder.</English>
-
-    <Chinese>平民對 Independent 陣營的初始敵意（0-200 級別；數值愈高愈敵對）。
-
-• 低 (0) — 平民起始中立；敵意僅源於叛亂活動。
-• 中 (30) — 輕度既有敵意；部分聚落起始警戒。
-• 高 (60) — 強烈既有敵意；多數聚落起始不友善。
-• 極端 (130) — 平民起始積極敵對；人心爭奪工作大幅受阻。</Chinese>
-    <Chinesesimp>平民对 Independent 阵营的初始敌意（0-200 等级；数值越高越敌对）。
-
-• 低 (0) — 平民起始中立；敌意仅源于叛乱活动。
-• 中 (30) — 轻度既有敌意；部分聚落起始警戒。
-• 高 (60) — 强烈既有敌意；多数聚落起始不友好。
-• 极端 (130) — 平民起始积极敌对；民心工作大幅受阻。</Chinesesimp>
-    <Spanish>Nivel de hostilidad inicial de los civiles hacia el bando Independiente (escala 0-200; mayor = más hostil).
-
-• Bajo (0) — los civiles empiezan neutrales; la hostilidad sólo crece por la actividad insurgente.
-• Medio (30) — ligera animosidad preexistente; algunas localidades empiezan cautas.
-• Alto (60) — fuerte hostilidad preexistente; la mayoría de localidades empiezan poco amistosas.
-• Extremo (130) — la población empieza abiertamente hostil; el trabajo de corazones y mentes es mucho más difícil.</Spanish>
-    <French>Niveau d'hostilité initial des civils envers le camp Indépendant (échelle 0-200; plus élevé = plus hostile).
-
-• Faible (0) — les civils sont neutres au départ; l'hostilité ne monte que suite à l'activité insurgée.
-• Moyen (30) — animosité préexistante légère; certaines agglomérations commencent méfiantes.
-• Élevé (60) — forte hostilité préexistente; la plupart des agglomérations commencent peu amicales.
-• Extrême (130) — la population commence activement hostile; le travail coeurs et esprits est bien plus ardu.</French>
-    <Portuguese>Nível de hostilidade inicial dos civis em relação ao lado Independente (escala 0-200; maior = mais hostil).
-
-• Baixo (0) — civis começam neutros; a hostilidade só cresce pela atividade insurgente.
-• Médio (30) — leve animosidade pré-existente; alguns assentamentos começam cautelosos.
-• Alto (60) — forte hostilidade pré-existente; a maioria dos assentamentos começa pouco amistosa.
-• Extremo (130) — a população começa ativamente hostil; trabalho de corações e mentes fica muito mais difícil.</Portuguese>
-    <Russian>Исходный уровень враждебности гражданских к стороне Независимый (шкала 0-200; выше — враждебнее).
-
-• Низкий (0) — гражданские начинают нейтрально; враждебность растёт только от деятельности повстанцев.
-• Средний (30) — лёгкая предшествующая неприязнь; некоторые поселения начинают настороженными.
-• Высокий (60) — сильная предшествующая враждебность; большинство поселений начинают недружелюбными.
-• Экстремальный (130) — население начинает активно враждебным; работа на сердца и умы становится гораздо сложнее.</Russian></Key>
+    <Chinese>任務開始時平民對獨立陣營的敵意。低 (0)：友好。中 (30)：中立。高 (60)：不友善。極高 (130)：公開敵對，爭取民心的工作會困難許多。每位平民會隨時間逐漸回到中立；設定敵意下限即可阻止。</Chinese>
+    <Chinesesimp>任务开始时平民对独立阵营的敌意程度。低 (0)：友好。中 (30)：中立。高 (60)：不友好。极高 (130)：公开敌对，争取民心会困难得多。每个平民会随时间逐渐回归中立；设置敌意下限可阻止这一点。</Chinesesimp>
+    <Spanish>Lo hostiles que son los civiles hacia el bando Independiente al empezar la misión. Baja (0): amistosos. Media (30): neutrales. Alta (60): poco amistosos. Extrema (130): abiertamente hostiles, y ganarse corazones y mentes es mucho más difícil. Cada civil vuelve poco a poco a neutral con el tiempo; fija una Hostilidad mínima para evitarlo.</Spanish>
+    <French>Hostilité des civils envers Indépendant au début de la mission. Faible (0): amicaux. Moyen (30): neutres. Élevé (60): peu amicaux. Extrême (130): ouvertement hostiles, et gagner les cœurs et les esprits est bien plus difficile. Chaque civil revient peu à peu à la neutralité avec le temps; définissez un plancher d'hostilité pour l'empêcher.</French>
+    <Portuguese>O quanto os civis são hostis ao Independente no início da missão. Baixa (0): amigáveis. Média (30): neutros. Alta (60): pouco amigáveis. Extrema (130): abertamente hostis, e o trabalho de corações e mentes fica bem mais difícil. Cada civil volta aos poucos para o neutro com o tempo; defina uma Hostilidade mínima para impedir isso.</Portuguese>
+    <Russian>Насколько гражданские враждебны к Независимым в начале миссии. Низкий (0): дружелюбны. Средний (30): нейтральны. Высокий (60): недружелюбны. Экстремальный (130): открыто враждебны, и завоевать сердца и умы намного труднее. Со временем каждый гражданский возвращается к нейтральному отношению; чтобы это остановить, задайте нижний порог враждебности.</Russian></Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_HOSTILITY_INDEP_LOW">
     <English>Low</English>
@@ -503,13 +398,13 @@
     <Russian>Роли гражданских:</Russian></Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_CIVILIAN_ROLES_COMMENT">
-    <English>Adds civilian roles of either Eastern (muezzins, town elders) or Western type (priests, politicians)</English>
-    <French>Ajoute des rôles civils de type oriental (muezzins, anciens du village) ou occidental (prêtres, hommes politiques)</French>
-    <Portuguese>Adiciona papéis civis do tipo Oriental (muezins, anciãos) ou Ocidental (padres, políticos)</Portuguese>
-    <Russian>Добавляет роли гражданских восточного типа (муэдзины, старейшины) или западного типа (священники, политики)</Russian>
-    <Spanish>Añade roles civiles de tipo Oriental (muecines, ancianos del pueblo) u Occidental (sacerdotes, políticos)</Spanish>
-    <Chinese>新增東方型(宣禮員、鎮中耆老)或西方型(神父、政治家)的平民角色</Chinese>
-    <Chinesesimp>增加了东方(宣礼员，城镇长老)或西方类型(牧师，政治家)的平民角色</Chinesesimp>
+    <English>Gives some civilians a role. Western: mayors, priests and politicians. Eastern: town elders, muezzins and politicians. Needs a Civilian Placement module.</English>
+    <French>Donne un rôle à certains civils. Occidental: maires, prêtres et politiciens. Oriental: anciens du village, muezzins et politiciens. Nécessite un module Placement des civils.</French>
+    <Portuguese>Dá um papel a alguns civis. Ocidental: prefeitos, padres e políticos. Oriental: anciãos da cidade, muezins e políticos. Exige um módulo de Posicionamento de Civis.</Portuguese>
+    <Russian>Даёт некоторым гражданским роль. Западные: мэры, священники и политики. Восточные: старейшины, муэдзины и политики. Требуется модуль «Расстановка гражданских».</Russian>
+    <Spanish>Da un papel a algunos civiles. Occidental: alcaldes, sacerdotes y políticos. Oriental: ancianos del pueblo, almuédanos y políticos. Requiere un módulo de Colocación de Civiles.</Spanish>
+    <Chinese>給部分平民指派角色。西方：鎮長、神父和政治人物。東方：鎮中耆老、宣禮員和政治人物。需要平民放置模組。</Chinese>
+    <Chinesesimp>给部分平民分配身份。西方：市长、神父和政客。东方：城镇长老、宣礼员和政客。需要平民放置模块。</Chinesesimp>
 </Key>
 
 <!-- AI-translated; native-speaker review welcome -->
@@ -584,13 +479,13 @@
     <Russian>Включить взаимодействие:</Russian></Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_ENABLE_INTERACTION_COMMENT">
-    <English>Enable advanced dialogue and interaction options with civilians.</English>
-    <French>Active les dialogues avancés et les options d'interaction avec les civils.</French>
-    <Portuguese>Ativa opções avançadas de diálogo e interação com civis.</Portuguese>
-    <Russian>Включает расширенные диалоги и взаимодействие с гражданскими.</Russian>
-    <Spanish>Activa las opciones avanzadas de diálogo e interacción con civiles.</Spanish>
-    <Chinese>啟用與平民的進階對話和互動選項。</Chinese>
-    <Chinesesimp>启用与平民的高级对话和互动选项。</Chinesesimp>
+    <English>Lets players talk to civilians, ask questions, gather intel and give aid. Insurgent recruiters, the hostility indicator and handing out water or rations all need this at Yes.</English>
+    <French>Permet aux joueurs de parler aux civils, de leur poser des questions, de recueillir des renseignements et d'apporter de l'aide. Les recruteurs insurgés, l'indicateur d'hostilité et la distribution d'eau ou de rations nécessitent tous ce réglage sur Oui.</French>
+    <Portuguese>Permite que os jogadores falem com civis, façam perguntas, coletem informações e deem ajuda. Recrutadores insurgentes, o indicador de hostilidade e a entrega de água ou rações precisam disto em Sim.</Portuguese>
+    <Russian>Позволяет игрокам разговаривать с гражданскими, задавать вопросы, собирать разведданные и оказывать помощь. Для вербовщиков повстанцев, индикатора враждебности и раздачи воды и пайков здесь нужно значение «Да».</Russian>
+    <Spanish>Permite a los jugadores hablar con los civiles, hacer preguntas, obtener inteligencia y dar ayuda. Los reclutadores insurgentes, el indicador de hostilidad y el reparto de agua o raciones necesitan que esté en Sí.</Spanish>
+    <Chinese>讓玩家與平民交談、提問、蒐集情報和提供援助。叛軍招募者、敵意指示器以及發放水或口糧，都需要此項設為是。</Chinese>
+    <Chinesesimp>让玩家与平民交谈、提问、搜集情报和提供援助。叛军招募者、敌意指示器以及分发水或口粮都需要将此项设为“是”。</Chinesesimp>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_UI_MODE">
@@ -604,13 +499,13 @@
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_UI_MODE_COMMENT">
-    <English>How players interact with civilians. Auto registers both the dialog addAction and (when ACE is loaded) the ACE interaction menu branch. Dialog uses only the scroll-wheel addAction. Ace forces ACE-only. Classic keeps the legacy scroll-wheel action list (many entries).</English>
-    <Chinese>玩家與平民互動的方式。Auto 同時註冊對話框滑鼠滾輪選項與(若載入 ACE)ACE 互動選單分支。Dialog 僅使用滑鼠滾輪選項。Ace 僅啟用 ACE。Classic 保留傳統滑鼠滾輪操作列表(多個項目)。</Chinese>
-    <Chinesesimp>玩家与平民互动的方式。Auto 同时注册对话框滑鼠滚轮选项与(若加载 ACE)ACE 互动菜单分支。Dialog 仅使用滑鼠滚轮选项。Ace 仅启用 ACE。Classic 保留传统滑鼠滚轮操作列表(多个项目)。</Chinesesimp>
-    <Spanish>Cómo interactúan los jugadores con los civiles. Auto registra tanto la acción de rueda del ratón del diálogo como (si ACE está cargado) la rama del menú de interacción ACE. Dialog solo usa la acción de rueda. Ace fuerza solo ACE. Classic mantiene la lista tradicional de acciones (muchas entradas).</Spanish>
-    <French>Interaction entre joueurs et civils. Auto enregistre à la fois l'action roulette du dialogue et (si ACE est chargé) la branche du menu d'interaction ACE. Dialog n'utilise que l'action roulette. Ace force ACE uniquement. Classic conserve la liste d'actions roulette héritée (nombreuses entrées).</French>
-    <Portuguese>Como os jogadores interagem com civis. Auto regista tanto a ação de roda do rato do diálogo como (se o ACE estiver carregado) o ramo do menu de interação ACE. Dialog usa apenas a ação de roda. Ace força apenas ACE. Classic mantém a lista tradicional de ações (muitas entradas).</Portuguese>
-    <Russian>Как игроки взаимодействуют с гражданскими. Auto регистрирует и действие колёсика мыши диалога, и (если загружен ACE) ветку меню взаимодействия ACE. Dialog использует только действие колёсика. Ace форсирует только ACE. Classic сохраняет устаревший список действий колёсика (много пунктов).</Russian>
+    <English>How players talk to civilians. Auto: one scroll-wheel action that opens the talk window, plus the ACE interaction menu when ACE is loaded. Dialog: the scroll-wheel action only. ACE: the ACE menu only. Classic: the older, longer list of scroll-wheel actions.</English>
+    <Chinese>玩家與平民交談的方式。自動：一個開啟交談視窗的滑鼠滾輪動作，載入 ACE 時另有 ACE 互動選單。對話框：僅滾輪動作。ACE：僅 ACE 選單。經典：舊版較長的滾輪動作清單。</Chinese>
+    <Chinesesimp>玩家与平民交谈的方式。自动：一个打开交谈窗口的鼠标滚轮动作；如果加载了 ACE，另加 ACE 互动菜单。对话框：仅鼠标滚轮动作。ACE：仅 ACE 菜单。经典：旧版的、更长的鼠标滚轮动作列表。</Chinesesimp>
+    <Spanish>Cómo hablan los jugadores con los civiles. Auto: una sola acción en la rueda del ratón que abre la ventana de conversación, más el menú de interacción ACE si ACE está cargado. Diálogo: solo la acción de la rueda del ratón. ACE: solo el menú ACE. Clásica: la lista antigua, más larga, de acciones en la rueda del ratón.</Spanish>
+    <French>Façon dont les joueurs parlent aux civils. Auto: une action à la molette qui ouvre la fenêtre de discussion, plus le menu d'interaction ACE quand ACE est chargé. Dialogue: l'action à la molette seulement. ACE: le menu ACE seulement. Classique: l'ancienne liste, plus longue, d'actions à la molette.</French>
+    <Portuguese>Como os jogadores interagem com civis. Auto registra tanto a ação de roda do mouse do diálogo como (se o ACE estiver carregado) o ramo do menu de interação ACE. Dialog usa apenas a ação de roda. Ace força apenas ACE. Classic mantém a lista tradicional de ações (muitas entradas).</Portuguese>
+    <Russian>Как игроки разговаривают с гражданскими. Авто: одно действие в колесе мыши, открывающее окно разговора, плюс меню взаимодействия ACE, когда загружен ACE. Диалог: только действие в колесе мыши. ACE: только меню ACE. Классический: старый, более длинный список действий в колесе мыши.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_UI_MODE_AUTO">
@@ -664,13 +559,13 @@
     <Russian>Ограничить взаимодействие:</Russian></Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_LIMIT_INTERACTION_COMMENT">
-    <English>Comma-separated list of classnames or player UIDs to restrict civilian interaction to. Leave empty to allow all players.</English>
-    <French>Liste séparée par des virgules de classnames ou UID de joueurs auxquels restreindre l'interaction civile. Laisser vide pour autoriser tous les joueurs.</French>
-    <Portuguese>Lista separada por vírgulas de classnames ou UIDs de jogadores para restringir a interação com civis. Deixe em branco para permitir todos os jogadores.</Portuguese>
-    <Russian>Список имён классов или UID игроков через запятую, которым разрешено взаимодействие с гражданскими. Оставьте пустым, чтобы разрешить всем.</Russian>
-    <Spanish>Lista separada por comas de classnames o UIDs de jugador a los que restringir la interacción civil. Dejar vacío para permitir a todos los jugadores.</Spanish>
-    <Chinese>以逗號分隔的類別名稱或玩家 UID 清單,用於限制可進行平民互動的對象。留空則允許所有玩家。</Chinese>
-    <Chinesesimp>用逗号分隔的 classname 或玩家 UID 列表,用于限制平民互动范围。留空则允许所有玩家。</Chinesesimp>
+    <English>Only these players can talk to civilians. Player UIDs, unit class names, names, factions or ranks, separated by commas. Leave empty for everyone.</English>
+    <French>Seuls ces joueurs peuvent parler aux civils. UID de joueurs, noms de classes d'unités, noms, factions ou grades, séparés par des virgules. Laissez vide pour tout le monde.</French>
+    <Portuguese>Só estes jogadores podem falar com civis. UIDs de jogadores, nomes de classe de unidade, nomes, facções ou patentes, separados por vírgulas. Deixe vazio para todos.</Portuguese>
+    <Russian>Разговаривать с гражданскими могут только эти игроки. UID игроков, названия классов юнитов, имена, фракции или звания через запятую. Оставьте пустым, чтобы разрешить всем.</Russian>
+    <Spanish>Solo estos jugadores pueden hablar con los civiles. UID de jugadores, nombres de clase de unidades, nombres, facciones o rangos, separados por comas. Déjalo vacío para todos.</Spanish>
+    <Chinese>只有這些玩家能與平民交談。可填玩家 UID、單位類別名稱、名稱、派系或階級，以逗號分隔。留空代表所有人。</Chinese>
+    <Chinesesimp>只有这些玩家可以与平民交谈。填写玩家 UID、单位类名、名字、派系或军衔，用逗号分隔。留空表示所有人。</Chinesesimp>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_INSURGENT_FACTION">
@@ -883,49 +778,14 @@
     <Russian>Снижение враждебности от помощи (%):</Russian></Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_HOSTILITY_CHANCE_COMMENT">
-    <English>The chance that handing a civilian rations or water works. When it does, that civilian's own hostility drops by 7 points, never below 0, and the ACE menu, the approach gesture, weapon-aim reactions and Gather Intel use it as well as the dialog. The dialog, the ACE menu and the gesture still never read lower than the Hostility setting above for the player's side. It then drifts back toward 30 at the Hostility decay rate. Aid can still be given to a Defiant civilian, though not a Hostile one. For civilians from Civilian Placement, their town's mood only dips by 1 to 4 for a few seconds.
+    <English>Chance, 0 to 100, that giving a civilian rations or water works. When it does, that civilian's own hostility drops by 7 points, never below 0, then slowly drifts back toward 30. What players see never drops below the Hostility Floor for their side. A Defiant civilian can still be given aid, a Hostile one can't. Default 20.</English>
 
-• Low (20%): one handout in five helps.
-• Medium (40%): two in five help.
-• High (60%): aid usually helps.
-• Extreme (80%): aid almost always helps. Type a percentage, 0 to 100. Default 20.</English>
-
-    <Chinese>向平民提供口糧或飲水見效的機率。見效時,該平民自身的敵意下降 7 點,最低為 0,除了對話框之外,ACE 選單、接近時的姿勢、武器瞄準反應與「蒐集情報」也會採用新數值。對話框、ACE 選單與姿勢仍不會低於上方為玩家陣營設定的敵意值。之後會以敵意衰減速率逐漸回到 30。處於反抗狀態的平民仍可接受援助,敵對狀態的則不行。對於來自 Civilian Placement 的平民,其城鎮情緒只會下降 1 至 4 點,且僅持續數秒。
-
-• 低 (20%):每五次援助有一次見效。
-• 中 (40%):每五次有兩次見效。
-• 高 (60%):援助通常有效。
-• 極端 (80%):援助幾乎總是有效。</Chinese>
-    <Chinesesimp>向平民提供口粮或饮水见效的概率。见效时,该平民自身的敌意下降 7 点,最低为 0,除了对话框之外,ACE 菜单、接近时的姿势、武器瞄准反应与"搜集情报"也会采用新数值。对话框、ACE 菜单与姿势仍不会低于上方为玩家阵营设定的敌意值。之后会以敌意衰减速率逐渐回到 30。处于反抗状态的平民仍可接受援助,敌对状态的则不行。对于来自 Civilian Placement 的平民,其城镇情绪只会下降 1 至 4 点,且仅持续数秒。
-
-• 低 (20%):每五次援助有一次见效。
-• 中 (40%):每五次有两次见效。
-• 高 (60%):援助通常有效。
-• 极端 (80%):援助几乎总是有效。</Chinesesimp>
-    <Spanish>La probabilidad de que dar raciones o agua a un civil surta efecto. Cuando lo hace, la hostilidad propia de ese civil baja 7 puntos, nunca por debajo de 0, y el menú de ACE, el gesto al acercarse, las reacciones al apuntarle y Obtener inteligencia la usan igual que el diálogo. El diálogo, el menú de ACE y el gesto nunca muestran un valor inferior al ajuste de hostilidad de arriba para el bando del jugador. Después vuelve poco a poco hacia 30 al ritmo de la tasa de reducción de hostilidad. Se puede seguir dando ayuda a un civil Desafiante, pero no a uno Hostil. En los civiles de Civilian Placement, el ánimo de su pueblo solo baja de 1 a 4 durante unos segundos.
-
-• Bajo (20%): una de cada cinco entregas surte efecto.
-• Medio (40%): dos de cada cinco.
-• Alto (60%): la ayuda suele surtir efecto.
-• Extremo (80%): la ayuda casi siempre surte efecto.</Spanish>
-    <French>La probabilité que donner des rations ou de l'eau à un civil fonctionne. Quand c'est le cas, l'hostilité propre de ce civil baisse de 7 points, jamais sous 0, et le menu ACE, le geste à l'approche, les réactions quand on le vise et Recueillir des renseignements l'utilisent comme le dialogue. Le dialogue, le menu ACE et le geste n'affichent jamais une valeur inférieure au réglage d'hostilité ci-dessus pour le camp du joueur. Elle revient ensuite peu à peu vers 30 au rythme de la décroissance de l'hostilité. On peut encore aider un civil Récalcitrant, mais pas un civil Hostile. Pour les civils issus de Civilian Placement, l'humeur de leur ville ne baisse que de 1 à 4 pendant quelques secondes.
-
-• Faible (20%): une remise sur cinq fonctionne.
-• Moyen (40%): deux sur cinq.
-• Élevé (60%): l'aide fonctionne généralement.
-• Extrême (80%): l'aide fonctionne presque toujours.</French>
-    <Portuguese>A probabilidade de que dar rações ou água a um civil funcione. Quando funciona, a hostilidade própria desse civil desce 7 pontos, nunca abaixo de 0, e o menu ACE, o gesto de aproximação, as reações ao ser apontado e a Coleta de Informação usam-na tal como o diálogo. O diálogo, o menu ACE e o gesto nunca mostram um valor inferior à definição de hostilidade acima para o lado do jogador. Depois volta aos poucos para 30 ao ritmo da taxa de redução da hostilidade. Ainda é possível ajudar um civil Desafiador, mas não um Hostil. Nos civis de Civilian Placement, o ânimo da cidade só desce de 1 a 4 durante alguns segundos.
-
-• Baixo (20%): uma entrega em cada cinco funciona.
-• Médio (40%): duas em cada cinco.
-• Alto (60%): a ajuda geralmente funciona.
-• Extremo (80%): a ajuda quase sempre funciona.</Portuguese>
-    <Russian>Вероятность того, что передача пайка или воды мирному жителю подействует. Если подействует, собственная враждебность этого жителя снижается на 7 очков, но не ниже 0, и её используют не только диалог, но и меню ACE, жест при приближении, реакция на прицеливание и "Собрать разведданные". Диалог, меню ACE и жест никогда не показывают значение ниже указанной выше настройки враждебности для стороны игрока. Затем она постепенно возвращается к 30 со скоростью спада враждебности. Помощь можно оказывать и Вызывающему жителю, но не Враждебному. Для жителей из Civilian Placement настроение их города снижается лишь на 1-4 на несколько секунд.
-
-• Низкий (20%): действует одна раздача из пяти.
-• Средний (40%): две из пяти.
-• Высокий (60%): помощь обычно действует.
-• Экстремальный (80%): помощь почти всегда действует.</Russian></Key>
+    <Chinese>給平民口糧或水時生效的機率，0 到 100。生效時，該平民的個人敵意降低 7 點（不低於 0），之後慢慢回升到 30。玩家看到的值絕不會低於其陣營的敵意下限。反抗的平民仍可接受援助，敵對的則不行。預設 20。</Chinese>
+    <Chinesesimp>给平民口粮或水起作用的几率（0 到 100）。起作用时，该平民自身的敌意下降 7 点（最低为 0），之后慢慢回升到 30。玩家看到的数值绝不会低于其阵营的敌意下限。处于反抗状态的平民仍可接受援助，敌对的平民则不行。默认 20。</Chinesesimp>
+    <Spanish>Probabilidad, de 0 a 100, de que dar raciones o agua a un civil surta efecto. Cuando lo hace, la hostilidad propia de ese civil baja 7 puntos, nunca por debajo de 0, y luego vuelve poco a poco hacia 30. Lo que ven los jugadores nunca baja de la Hostilidad mínima de su bando. A un civil Desafiante todavía se le puede dar ayuda; a uno Hostil, no. Por defecto, 20.</Spanish>
+    <French>Chance, de 0 à 100, que le don de rations ou d'eau à un civil fonctionne. Quand c'est le cas, l'hostilité propre de ce civil baisse de 7 points, sans descendre sous 0, puis revient lentement vers 30. Ce que voient les joueurs ne descend jamais sous le plancher d'hostilité de leur camp. Un civil récalcitrant peut encore recevoir de l'aide, un civil hostile non. Par défaut: 20.</French>
+    <Portuguese>A probabilidade de que dar rações ou água a um civil funcione. Quando funciona, a hostilidade própria desse civil desce 7 pontos, nunca abaixo de 0, e o menu ACE, o gesto de aproximação, as reações ao ser apontado e a Coleta de Informação usam-na tal como o diálogo. O diálogo, o menu ACE e o gesto nunca mostram um valor inferior à definição de hostilidade acima para o lado do jogador. Depois volta aos poucos para 30 ao ritmo da taxa de redução da hostilidade. Ainda é possível ajudar um civil Desafiador, mas não um Hostil. Nos civis do módulo Posicionamento de Civis, o ânimo da cidade só desce de 1 a 4 durante alguns segundos.&#10;&#10;• Baixo (20%): uma entrega em cada cinco funciona.&#10;• Médio (40%): duas em cada cinco.&#10;• Alto (60%): a ajuda geralmente funciona.&#10;• Extremo (80%): a ajuda quase sempre funciona.</Portuguese>
+    <Russian>Шанс от 0 до 100, что выдача пайков или воды гражданскому подействует. Если да, собственная враждебность этого гражданского падает на 7 пунктов, но не ниже 0, а затем медленно возвращается к 30. То, что видят игроки, никогда не опускается ниже нижнего порога враждебности для их стороны. Вызывающему гражданскому помощь дать можно, враждебному нельзя. По умолчанию 20.</Russian></Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_HOSTILITY_CHANCE_LOW">
     <English>Low (20%)</English>
@@ -1016,8 +876,15 @@
     <Portuguese>Recarga da caixa de ajuda (s):</Portuguese>
     <Russian>Перерыв между ящиками помощи (с):</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_AIDCRATE_COOLDOWN_COMMENT">
-    <English>How long a town waits after taking an aid crate before it takes another, in seconds. Default: 1800 (30 minutes).</English>
+    <English>How long a town, and any other town within 1.5 km, waits after taking an aid crate before it takes another, in seconds. Default: 1800 (30 minutes).</English>
+    <Chinesesimp>一个城镇以及 1.5 公里内的其他城镇在收下一个援助箱后，需等待多少秒才会收下另一个。默认：1800（30 分钟）。</Chinesesimp>
+    <Chinese>城鎮收下一個援助箱後，該城鎮以及 1.5 公里內的其他城鎮要等多久才會再收下一個，單位為秒。預設：1800（30 分鐘）。</Chinese>
+    <Spanish>Cuánto tiempo, en segundos, deben esperar un pueblo y cualquier otro a menos de 1,5 km, tras recibir una caja de ayuda, antes de aceptar otra. Por defecto: 1800 (30 minutos).</Spanish>
+    <French>Délai, en secondes, avant qu'un village, et tout autre village dans un rayon de 1,5 km, accepte une nouvelle caisse d'aide après en avoir reçu une. Par défaut: 1800 (30 minutes).</French>
+    <Portuguese>Quanto tempo uma cidade, e qualquer outra a até 1,5 km, espera depois de receber uma caixa de ajuda antes de aceitar outra, em segundos. Padrão: 1800 (30 minutos).</Portuguese>
+    <Russian>Сколько секунд поселение и любое другое поселение в пределах 1,5 км ждёт после получения ящика помощи, прежде чем принять следующий. По умолчанию: 1800 (30 минут).</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_AIDCRATE_MAXEFFECT">
@@ -1051,13 +918,13 @@
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_HUMANITARIAN_ITEMS_COMMENT">
-    <English>Humanitarian item classnames offered to ambient civilians during interaction. Filter cycles between All / Water / Ration; ticks survive cycling so the cumulative selection set is what gets used at runtime. Water items are offered when a civilian asks for water; ration items when they ask for food. Auto-detected entries from loaded mods (gated by CfgALiVEHumanitarianItems registry); deselect any to exclude. The Override Entries field accepts free-text comma-separated class names for mod entries not in the registry; combined with listbox ticks at save time. Multi-select: left-click selects one row; Ctrl+left-click toggles individual rows; Shift+left-click selects a range. WARNING: legacy assignments to the underlying Water/Ration item arrays in init.sqf / staticData.sqf execute AFTER module init and silently overwrite this setting. Use either the Eden picker or legacy init-time assignment, not both. Aid crates count the same items, so the list is used with Enable Interaction at No too.</English>
-    <Chinese>互動時提供給環境平民的人道物資類別名稱。篩選器在 全部 / 飲水 / 口糧 之間循環；勾選在切換間保留，所以最終使用的是累積選擇集。當平民要求飲水時提供飲水物資；要求食物時提供口糧物資。從已載入模組自動偵測的條目（由 CfgALiVEHumanitarianItems 登記表把關）；取消勾選以排除。Override Entries 欄位接受逗號分隔的、登記表未包含的模組類別名稱自由文字；保存時與清單勾選合併。多選: 左鍵點擊選擇一行；Ctrl+左鍵切換單行；Shift+左鍵選擇範圍。警告：init.sqf / staticData.sqf 中對水／口糧物品陣列的舊式指派會在模組初始化之後執行，並在無提示的情況下覆寫此設定。請只使用 Eden 選擇器或舊式初始化指派其中之一，不要同時使用。</Chinese>
-    <Chinesesimp>互动时提供给环境平民的人道物资类别名称。筛选器在 全部 / 饮水 / 口粮 之间循环；勾选在切换间保留，所以最终使用的是累积选择集。当平民要求饮水时提供饮水物资；要求食物时提供口粮物资。从已加载模组自动检测的条目（由 CfgALiVEHumanitarianItems 注册表把关）；取消勾选以排除。Override Entries 字段接受逗号分隔的、注册表未包含的模组类名自由文本；保存时与列表勾选合并。多选: 左键点击选择一行；Ctrl+左键切换单行；Shift+左键选择范围。警告：init.sqf / staticData.sqf 中对水／口粮物品数组的旧式赋值会在模块初始化之后执行，并在无提示的情况下覆写此设置。请只使用 Eden 选择器或旧式初始化赋值其中之一，不要同时使用。</Chinesesimp>
-    <Spanish>Classnames de artículos humanitarios ofrecidos a civiles ambientales durante la interacción. El filtro cicla entre Todos / Agua / Ración; los ticks sobreviven al ciclo de filtro, así que el conjunto acumulado es lo que se usa en tiempo de ejecución. Los artículos de agua se ofrecen cuando un civil pide agua; los artículos de ración cuando piden comida. Entradas auto-detectadas de los mods cargados (filtrado por el registro CfgALiVEHumanitarianItems); deselecciona para excluir. El campo Override Entries acepta nombres de clase libres separados por comas para entradas de mod no en el registro; combinados con los ticks del listbox al guardar. Multiselección: clic-izquierdo selecciona una fila; Ctrl+clic-izquierdo alterna filas individuales; Shift+clic-izquierdo selecciona un rango. ADVERTENCIA: las asignaciones heredadas a las listas de artículos de Agua/Ración en init.sqf / staticData.sqf se ejecutan DESPUÉS de iniciar el módulo y sobrescriben este ajuste sin aviso. Use el selector de Eden o la asignación heredada al inicio, no ambos.</Spanish>
-    <French>Classnames d'articles humanitaires offerts aux civils d'ambiance lors de l'interaction. Le filtre cycle entre Tout / Eau / Ration; les coches survivent au cycle de filtre, donc l'ensemble cumulé est ce qui est utilisé à l'exécution. Les articles d'eau sont offerts quand un civil demande de l'eau; les articles de ration quand ils demandent de la nourriture. Entrées auto-détectées des mods chargés (filtrées par le registre CfgALiVEHumanitarianItems); décochez pour exclure. Le champ Override Entries accepte des noms de classe libres séparés par des virgules pour les entrées de mods absents du registre; combinés avec les coches de la listbox à la sauvegarde. Multi-sélection: clic-gauche sélectionne une ligne; Ctrl+clic-gauche bascule des lignes individuelles; Shift+clic-gauche sélectionne une plage. AVERTISSEMENT : les affectations héritées aux listes d'articles Eau/Ration dans init.sqf / staticData.sqf s'exécutent APRÈS l'initialisation du module et écrasent ce réglage sans avertissement. Utilisez soit le sélecteur Eden, soit l'affectation héritée à l'initialisation, pas les deux.</French>
-    <Portuguese>Classnames de itens humanitários oferecidos a civis ambientes durante a interação. O filtro cicla entre Todos / Água / Ração; as marcações sobrevivem ao ciclo de filtro, portanto o conjunto cumulativo é o que é usado em tempo de execução. Os itens de água são oferecidos quando um civil pede água; os itens de ração quando pedem comida. Entradas auto-detectadas dos mods carregados (filtradas pelo registro CfgALiVEHumanitarianItems); desmarque para excluir. O campo Override Entries aceita nomes de classe livres separados por vírgulas para entradas de mods não no registro; combinados com as marcações do listbox ao salvar. Seleção múltipla: clique-esquerdo seleciona uma linha; Ctrl+clique-esquerdo alterna linhas individuais; Shift+clique-esquerdo seleciona um intervalo. AVISO: atribuições legadas às listas de itens de Água/Ração em init.sqf / staticData.sqf são executadas DEPOIS da inicialização do módulo e sobrescrevem esta configuração sem aviso. Use o seletor do Eden ou a atribuição legada na inicialização, não ambos.</Portuguese>
-    <Russian>Классы гуманитарных предметов, предлагаемых окружающим гражданским при взаимодействии. Фильтр циклически переключается между Все / Вода / Паёк; галочки сохраняются между переключениями, поэтому накопленный набор - это то, что используется во время выполнения. Предметы воды предлагаются, когда гражданин просит воду; предметы пайка - когда они просят еду. Автоматически обнаруженные записи из загруженных модов (отфильтровано через реестр CfgALiVEHumanitarianItems); снимите галочку для исключения. Поле Override Entries принимает имена классов через запятую для записей модов, отсутствующих в реестре; объединяется с галочками в списке при сохранении. Множественный выбор: левый клик выбирает одну строку; Ctrl+левый клик переключает отдельные строки; Shift+левый клик выбирает диапазон. ВНИМАНИЕ: устаревшие присваивания спискам предметов Вода/Паёк в init.sqf / staticData.sqf выполняются ПОСЛЕ инициализации модуля и молча перезаписывают эту настройку. Используйте либо выбор в Eden, либо устаревшее присваивание при инициализации, но не оба.</Russian>
+    <English>Extra items that count as water or rations, on top of the built-in ones. The button at the top switches between All, Water and Ration, and your ticks are kept. Type class names that aren't listed into Override Entries, separated by commas. Aid crates count the same items, even with Enable Interaction at No. If a mission script sets the water and ration lists, the script wins. Multi-select: Ctrl+click adds or removes one, Shift+click selects a range.</English>
+    <Chinese>除了內建物品外，另外算作飲水或口糧的物品。頂端按鈕可在全部、飲水和口糧之間切換，已勾選的項目會保留。清單中沒有的類別名稱請輸入「覆寫項目」欄位，以逗號分隔。即使「啟用互動」設為否，援助箱仍計算相同的物品。若任務腳本設定了飲水和口糧清單，以腳本為準。可多選：Ctrl+點擊新增或移除一項，Shift+點擊選取範圍。</Chinese>
+    <Chinesesimp>在内置物品之外，额外算作水或口粮的物品。顶部按钮可在“全部”“饮水”和“口粮”之间切换，已勾选项会保留。列表中没有的类名请填入覆写条目，用逗号分隔。即使“启用互动”设为“否”，援助箱也按相同的物品计数。如果任务脚本设置了饮水和口粮列表，以脚本为准。多选：Ctrl+单击添加或移除一项，Shift+单击选择一个范围。</Chinesesimp>
+    <Spanish>Artículos adicionales que cuentan como agua o raciones, además de los incluidos. El botón de arriba cambia entre Todo, Agua y Raciones, y lo que has marcado se conserva. Escribe en Entradas manuales, separados por comas, los nombres de clase que no aparezcan en la lista. Las cajas de ayuda cuentan los mismos artículos, incluso con Activar interacción en No. Si un script de la misión define las listas de agua y raciones, manda el script. Selección múltiple: Ctrl+clic añade o quita uno, Mayús+clic selecciona un rango.</Spanish>
+    <French>Objets supplémentaires qui comptent comme eau ou rations, en plus de ceux intégrés. Le bouton du haut bascule entre All, Water et Ration, et vos coches sont conservées. Saisissez dans Entrées manuelles les noms de classes absents de la liste, séparés par des virgules. Les caisses d'aide comptent les mêmes objets, même avec Activer l'interaction sur Non. Si un script de mission définit les listes d'eau et de rations, le script l'emporte. Sélection multiple: Ctrl+clic ajoute ou retire un élément, Maj+clic sélectionne une plage.</French>
+    <Portuguese>Itens extras que contam como água ou rações, além dos já incluídos. O botão no topo alterna entre All, Water e Ration, e suas marcações são mantidas. Digite em Entradas manuais os nomes de classe que não aparecem na lista, separados por vírgulas. As caixas de ajuda contam os mesmos itens, mesmo com Ativar interação em Não. Se um script da missão definir as listas de água e ração, o script prevalece. Seleção múltipla: Ctrl+clique adiciona ou remove um, Shift+clique seleciona um intervalo.</Portuguese>
+    <Russian>Дополнительные предметы, которые считаются водой или пайками, сверх встроенных. Кнопка сверху переключает между «Все», «Вода» и «Паёк», и ваши отметки сохраняются. Названия классов, которых нет в списке, впишите через запятую в поле «Дополнительные записи». Ящики помощи считают те же предметы, даже если «Включить взаимодействие» стоит на «Нет». Если списки воды и пайков задаёт скрипт миссии, действует скрипт. Множественный выбор: Ctrl+щелчок добавляет или убирает строку, Shift+щелчок выбирает диапазон.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_WATER_ITEMS">
@@ -1654,13 +1521,13 @@
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_TASK_ENABLED_COMMENT">
-    <English>Lets civilians ask the players' side to bring something to their town: first aid kits, a medikit or toolkits. Players ask through the Town task button in the talk window. When the box is near the town elder (or anyone in town, when no elder can be reached), the same button reports the job done. That town grows friendlier to the players' side and its people calm down. One task per town for each side, kept for this session only. Needs Civilian Interaction. Towns with a well may ask for toolkits to mend it, and towns without one for toolkits to dig one. Default: No.</English>
-    <French>Permet aux civils de demander au camp des joueurs d'apporter quelque chose à leur village : des trousses de premiers soins, une trousse médicale ou des boîtes à outils. Les joueurs demandent avec le bouton Tâche du village dans la fenêtre de dialogue. Quand la caisse est près de l'ancien du village (ou de n'importe quel habitant, si aucun ancien n'est joignable), le même bouton signale la tâche accomplie. Ce village devient plus amical envers le camp des joueurs et ses habitants se calment. Une tâche par village et par camp, gardée pour cette session seulement. Nécessite l'Interaction civile. Une ville avec un puits peut demander des boîtes à outils pour le réparer, et une ville sans puits pour en creuser un. Par défaut : Non.</French>
-    <Portuguese>Permite que os civis peçam ao lado dos jogadores que tragam algo para a cidade: kits de primeiros socorros, um kit médico ou caixas de ferramentas. Os jogadores pedem pelo botão Tarefa da cidade na janela de conversa. Quando a caixa está perto do ancião da cidade (ou de qualquer morador, se nenhum ancião puder ser encontrado), o mesmo botão informa que o trabalho foi feito. A cidade fica mais amigável com o lado dos jogadores e os moradores se acalmam. Uma tarefa por cidade para cada lado, mantida apenas nesta sessão. Requer a Interação com civis. Uma cidade com poço pode pedir caixas de ferramentas para o consertar, e uma sem poço para cavar um. Padrão: Não.</Portuguese>
-    <Russian>Позволяет мирным жителям просить сторону игроков привезти что-то в их поселение: аптечки первой помощи, медицинский набор или ящики с инструментами. Игроки спрашивают кнопкой «Задание поселения» в окне разговора. Когда ящик стоит рядом со старейшиной (или с любым жителем, если старейшину найти нельзя), та же кнопка сообщает о выполнении. Поселение становится дружелюбнее к стороне игроков, а жители успокаиваются. Одно задание на поселение для каждой стороны, только на эту сессию. Требуется взаимодействие с мирными жителями. Город с колодцем может попросить инструменты, чтобы его починить, а город без колодца — чтобы выкопать новый. По умолчанию: Нет.</Russian>
-    <Spanish>Permite que los civiles pidan al bando de los jugadores que lleven algo a su pueblo: botiquines de primeros auxilios, un kit médico o cajas de herramientas. Los jugadores lo piden con el botón Tarea del pueblo en la ventana de conversación. Cuando la caja está cerca del anciano del pueblo (o de cualquier vecino, si no se puede llegar a ningún anciano), el mismo botón informa de que el trabajo está hecho. El pueblo se vuelve más amistoso con el bando de los jugadores y sus vecinos se calman. Una tarea por pueblo para cada bando, solo durante esta sesión. Requiere la Interacción con civiles. Un pueblo con pozo puede pedir cajas de herramientas para arreglarlo, y uno sin pozo para cavar uno. Por defecto: No.</Spanish>
-    <Chinese>讓平民請求玩家陣營為他們的城鎮送來物資：急救包、醫療包或工具箱。玩家在對話視窗中按「城鎮任務」按鈕詢問。當箱子在鎮長附近（若找不到鎮長，則任何鎮民皆可），同一按鈕即可回報任務完成。該城鎮對玩家陣營會更友善，居民也會平靜下來。每個陣營在每個城鎮同時只有一個任務，只保留於本次遊戲。需要平民互動。有水井的城鎮可能要工具箱來修井，沒有水井的則要工具箱來挖井。預設：否。</Chinese>
-    <Chinesesimp>让平民请求玩家阵营为他们的城镇送来物资：急救包、医疗包或工具箱。玩家在对话窗口中按“城镇任务”按钮询问。当箱子在镇长附近（若找不到镇长，则任何镇民皆可），同一按钮即可报告任务完成。该城镇对玩家阵营会更友好，居民也会平静下来。每个阵营在每个城镇同时只有一个任务，只保留于本次游戏。需要平民互动。有水井的城镇可能要工具箱来修井，没有水井的则要工具箱来挖井。默认：否。</Chinesesimp>
+    <English>Lets civilians ask the players' side to bring something to their town: first aid kits, a medikit or toolkits. Players ask through the Town task button in the talk window. When the box is near the town elder (or anyone in town, when no elder can be reached), the same button reports the job done. That town grows friendlier to the players' side and its people calm down. One task per town for each side, kept for this session only. Needs Enable Interaction at Yes. Towns with a well may ask for toolkits to mend it, and towns without one for toolkits to dig one. Default: No.</English>
+    <French>Permet aux civils de demander au camp des joueurs d'apporter quelque chose à leur village: trousses de premiers secours, un kit médical ou des boîtes à outils. Les joueurs demandent via le bouton Tâche du village dans la fenêtre de discussion. Quand la caisse est près de l'ancien du village (ou de n'importe quel habitant si aucun ancien n'est joignable), le même bouton signale que la tâche est accomplie. Ce village devient plus amical envers le camp des joueurs et ses habitants se calment. Une tâche par village et par camp, conservée pour cette session seulement. Nécessite Activer l'interaction sur Oui. Les villages avec un puits peuvent demander des boîtes à outils pour le réparer, et ceux sans puits des boîtes à outils pour en creuser un. Par défaut: Non.</French>
+    <Portuguese>Permite que os civis peçam ao lado dos jogadores que traga algo para a cidade: kits de primeiros socorros, um medikit ou kits de ferramentas. Os jogadores perguntam pelo botão Tarefa da cidade na janela de conversa. Quando a caixa está perto do ancião da cidade (ou de qualquer morador, quando não há ancião ao alcance), o mesmo botão informa que o trabalho foi feito. Essa cidade fica mais amigável com o lado dos jogadores e seus moradores se acalmam. Uma tarefa por cidade para cada lado, mantida só nesta sessão. Exige Ativar interação em Sim. Cidades com poço podem pedir kits de ferramentas para consertá-lo, e cidades sem poço, para cavar um. Padrão: Não.</Portuguese>
+    <Russian>Позволяет гражданским просить сторону игроков привезти что-нибудь в их поселение: аптечки первой помощи, медицинский набор или наборы инструментов. Игроки узнают о просьбе кнопкой «Задание поселения» в окне разговора. Когда ящик окажется рядом со старейшиной поселения (или с любым жителем, если до старейшины не добраться), той же кнопкой сообщают о выполнении. Поселение начинает дружелюбнее относиться к стороне игроков, а жители успокаиваются. Одно задание на поселение для каждой стороны, хранится только в этой сессии. Требуется «Включить взаимодействие» со значением «Да». Поселения с колодцем могут просить наборы инструментов, чтобы починить его, а поселения без колодца: чтобы выкопать. По умолчанию: нет.</Russian>
+    <Spanish>Permite que los civiles pidan al bando de los jugadores que lleve algo a su pueblo: botiquines de primeros auxilios, un equipo médico o cajas de herramientas. Los jugadores preguntan con el botón Tarea del pueblo de la ventana de conversación. Cuando la caja está cerca del anciano del pueblo (o de cualquier vecino, si no se puede llegar a ningún anciano), el mismo botón da el trabajo por hecho. Ese pueblo se vuelve más amistoso con el bando de los jugadores y su gente se calma. Una tarea por pueblo para cada bando, que solo se conserva en esta sesión. Requiere Activar interacción en Sí. Los pueblos con pozo pueden pedir cajas de herramientas para repararlo, y los que no lo tienen, para cavar uno. Por defecto: No.</Spanish>
+    <Chinese>讓平民請玩家陣營為城鎮帶來東西：急救包、醫療箱或工具包。玩家透過交談視窗的「城鎮任務」按鈕詢問。當箱子靠近鎮中耆老（找不到耆老時則靠近鎮上任何人）時，同一個按鈕會回報任務完成。該城鎮對玩家陣營會更友善，居民也會冷靜下來。每個城鎮對每個陣營各一個任務，僅在本次遊戲中保留。需要「啟用互動」設為是。有水井的城鎮可能要求工具包來修井，沒有水井的城鎮則可能要求工具包來挖井。預設：否。</Chinese>
+    <Chinesesimp>让平民向玩家阵营请求给他们的城镇送东西：急救包、医疗包或工具包。玩家通过交谈窗口中的“城镇任务”按钮提出请求。当箱子靠近城镇长老时（找不到长老时，靠近镇上任何人即可），同一按钮用于报告任务完成。该城镇会对玩家阵营更友好，居民也会平静下来。每个城镇每个阵营一个任务，仅在本次会话内保留。需要“启用互动”设为“是”。有水井的城镇可能索要工具包来修井，没有水井的城镇可能索要工具包来挖井。默认：否。</Chinesesimp>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_TASK_CHANCE">
@@ -2489,7 +2356,7 @@
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_INTERACT_ACTIVEPLAN_SUICIDE_2">
-    <English>strapping himself with explosives</English>
+    <English>strapping on explosives</English>
     <French>en train de s'attacher des explosifs sur le corps</French>
     <Portuguese>amarrando explosivos no corpo</Portuguese>
     <Russian>обвязывается взрывчаткой</Russian>
@@ -2539,7 +2406,7 @@
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_INTERACT_ACTIVEPLAN_SUICIDETARGET_2">
-    <English>strapping himself with explosives</English>
+    <English>strapping on explosives</English>
     <French>en train de s'attacher des explosifs sur le corps</French>
     <Portuguese>amarrando explosivos no corpo</Portuguese>
     <Russian>обвязывается взрывчаткой</Russian>
@@ -2579,7 +2446,7 @@
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_INTERACT_ACTIVEPLAN_ROGUE_1">
-    <English>storing a weapon in his house</English>
+    <English>storing a weapon at home</English>
     <French>en train de cacher une arme chez lui</French>
     <Portuguese>guardando uma arma em sua casa</Portuguese>
     <Russian>хранит оружие у себя дома</Russian>
@@ -2629,7 +2496,7 @@
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_INTERACT_ACTIVEPLAN_ROGUETARGET_1">
-    <English>storing a weapon in his house</English>
+    <English>storing a weapon at home</English>
     <French>en train de cacher une arme chez lui</French>
     <Portuguese>guardando uma arma em sua casa</Portuguese>
     <Russian>хранит оружие у себя дома</Russian>
@@ -3906,8 +3773,15 @@
     <Portuguese>O homem que recruta para eles está lá dentro agora mesmo.</Portuguese>
     <Russian>Тот, кто у них вербует людей, сейчас там внутри.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_INTERACT_HIDEOUTS_RECRUITER_WALKING">
-    <English>The man who does their recruiting is out on the streets with his minders as we speak.</English>
+    <English>The man who does their recruiting is out on the streets with minders as we speak.</English>
+    <Chinesesimp>替他们招兵的那个人这会儿正带着随从在街上走动。</Chinesesimp>
+    <Chinese>幫他們招募人手的那個人此刻正帶著護衛在街上。</Chinese>
+    <Spanish>El que se encarga de reclutar para ellos anda ahora mismo por la calle con sus escoltas.</Spanish>
+    <French>L'homme qui s'occupe de leur recrutement est dans les rues avec ses gardes du corps à l'instant même.</French>
+    <Portuguese>O homem que recruta para eles está na rua neste exato momento, com os seguranças.</Portuguese>
+    <Russian>Тот, кто у них вербует людей, прямо сейчас на улице со своей охраной.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_INTERACT_HIDEOUTS_RECRUITER_MARK">
@@ -4502,7 +4376,7 @@
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_INTERACT_STRANGEBEHAVIOR_PRESENCE_NOTHOSTILE_MAP_1">
-    <English> I overheard where he was (Position marked on map).</English>
+    <English> I overheard where they were (Position marked on map).</English>
     <French> J'ai surpris où il se trouvait (Position marquée sur la carte).</French>
     <Portuguese> Ouvi por acaso onde ele estava (Posição marcada no mapa).</Portuguese>
     <Russian> Я случайно узнал, где он был (позиция отмечена на карте).</Russian>
@@ -4512,7 +4386,7 @@
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_INTERACT_STRANGEBEHAVIOR_PRESENCE_NOTHOSTILE_MAP_2">
-    <English> Someone told me where he was (Position marked on map).</English>
+    <English> Someone told me where they were (Position marked on map).</English>
     <French> Quelqu'un m'a dit où il se trouvait (Position marquée sur la carte).</French>
     <Portuguese> Alguém me disse onde ele estava (Posição marcada no mapa).</Portuguese>
     <Russian> Мне сказали, где он был (позиция отмечена на карте).</Russian>
@@ -4522,7 +4396,7 @@
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_INTERACT_STRANGEBEHAVIOR_PRESENCE_NOTHOSTILE_MAP_3">
-    <English> I saw him earlier (Position marked on map).</English>
+    <English> I saw them earlier (Position marked on map).</English>
     <French> Je l'ai vu plus tôt (Position marquée sur la carte).</French>
     <Portuguese> Eu o vi mais cedo (Posição marcada no mapa).</Portuguese>
     <Russian> Я видел его раньше (позиция отмечена на карте).</Russian>
@@ -4532,7 +4406,7 @@
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_INTERACT_STRANGEBEHAVIOR_PRESENCE_NOTHOSTILE_MAP_4">
-    <English> I I think I know where you can find him (Position marked on map).</English>
+    <English> I I think I know where you can find them (Position marked on map).</English>
     <French> Je crois savoir où vous pouvez le trouver (Position marquée sur la carte).</French>
     <Portuguese> Acho que sei onde você pode encontrá-lo (Posição marcada no mapa).</Portuguese>
     <Russian> Кажется, я знаю, где его найти (позиция отмечена на карте).</Russian>
@@ -4542,7 +4416,7 @@
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_INTERACT_STRANGEBEHAVIOR_PRESENCE_NOTHOSTILE_HOME_1">
-    <English> I'll show you where he lives (Home marked on map).</English>
+    <English> I'll show you where they live (Home marked on map).</English>
     <French> Je vais vous montrer où il habite (Domicile marqué sur la carte).</French>
     <Portuguese> Vou te mostrar onde ele mora (Casa marcada no mapa).</Portuguese>
     <Russian> Я покажу вам, где он живёт (дом отмечен на карте).</Russian>
@@ -4552,7 +4426,7 @@
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_INTERACT_STRANGEBEHAVIOR_PRESENCE_NOTHOSTILE_HOME_2">
-    <English> I know where he lives (Home marked on map).</English>
+    <English> I know where they live (Home marked on map).</English>
     <French> Je sais où il habite (Domicile marqué sur la carte).</French>
     <Portuguese> Eu sei onde ele mora (Casa marcada no mapa).</Portuguese>
     <Russian> Я знаю, где он живёт (дом отмечен на карте).</Russian>
@@ -4562,7 +4436,7 @@
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_INTERACT_STRANGEBEHAVIOR_PRESENCE_NOTHOSTILE_HOME_3">
-    <English> Someone told me where he lives (Home marked on map).</English>
+    <English> Someone told me where they live (Home marked on map).</English>
     <French> Quelqu'un m'a dit où il habite (Domicile marqué sur la carte).</French>
     <Portuguese> Alguém me disse onde ele mora (Casa marcada no mapa).</Portuguese>
     <Russian> Мне сказали, где он живёт (дом отмечен на карте).</Russian>
@@ -4572,7 +4446,7 @@
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_INTERACT_STRANGEBEHAVIOR_PRESENCE_NOTHOSTILE_HOME_4">
-    <English> I will show you where you can find him (Home marked on map).</English>
+    <English> I will show you where you can find them (Home marked on map).</English>
     <French> Je vais vous montrer où vous pouvez le trouver (Domicile marqué sur la carte).</French>
     <Portuguese> Vou te mostrar onde você pode encontrá-lo (Casa marcada no mapa).</Portuguese>
     <Russian> Я покажу вам, где его можно найти (дом отмечен на карте).</Russian>
@@ -5831,13 +5705,13 @@
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_INTEL_GATHER_CHANCE_COMMENT">
-    <English>Base probability (0-100) that the Gather Intel civilian interaction reveals enemy installation markers on the map. Modulated at click time by the civilian's individual hostility (ALiVE_CivPop_Hostility, 0-100, default 30), never lower than the Hostility setting above for the player's side: a hostile civilian may refuse outright (chance scales up from hostility 50) or lie and reveal decoy markers at plausible-looking false positions (deception chance scales up from hostility 25). The civilian's intel opportunity is consumed on any attempt, so each civilian can only be queried once. Applies to the ALiVE Dialog and ACE Interact paths; the CLASSIC scroll-wheel path keeps its legacy behaviour (roughly 10 percent of civilians carry the entry, always successful when clicked). Default: 30.</English>
-    <French>Probabilité de base (0-100) que l'interaction Recueillir des renseignements révèle les marqueurs des installations ennemies sur la carte. Modulée au clic par l'hostilité individuelle du civil (ALiVE_CivPop_Hostility, 0-100, par défaut 30), jamais inférieure au réglage d'hostilité ci-dessus pour le camp du joueur: un civil hostile peut refuser (chance qui augmente à partir d'une hostilité de 50) ou mentir et révéler des marqueurs leurres à de fausses positions plausibles (chance de tromperie qui augmente à partir d'une hostilité de 25). L'opportunité de renseignement du civil est consommée à chaque tentative, de sorte que chaque civil ne peut être interrogé qu'une seule fois. S'applique aux voies Dialogue ALiVE et ACE Interact; la voie CLASSIC à la molette conserve son comportement hérité (environ 10 pour cent des civils portent l'entrée, toujours réussie une fois cliquée). Par défaut: 30.</French>
-    <Portuguese>Probabilidade base (0-100) de a interação Coletar Informação revelar marcadores de instalações inimigas no mapa. Modulada no clique pela hostilidade individual do civil (ALiVE_CivPop_Hostility, 0-100, padrão 30), nunca inferior à definição de hostilidade acima para o lado do jogador: um civil hostil pode recusar-se (a chance aumenta a partir de uma hostilidade de 50) ou mentir e revelar marcadores falsos em posições plausíveis (a chance de engano aumenta a partir de uma hostilidade de 25). A oportunidade de informação do civil é consumida em qualquer tentativa, pelo que cada civil só pode ser questionado uma vez. Aplica-se aos caminhos do Diálogo ALiVE e ACE Interact; o caminho CLASSIC da roda do rato mantém o seu comportamento herdado (cerca de 10 por cento dos civis possuem a entrada, sempre bem-sucedida quando clicada). Padrão: 30.</Portuguese>
-    <Russian>Базовая вероятность (0-100), что взаимодействие "Собрать разведданные" покажет на карте маркеры вражеских установок. Модулируется при нажатии индивидуальной враждебностью гражданского (ALiVE_CivPop_Hostility, 0-100, по умолчанию 30), но не ниже указанной выше настройки враждебности для стороны игрока: враждебный гражданский может отказаться (шанс растёт начиная с враждебности 50) или солгать и показать ложные маркеры в правдоподобных ложных местах (шанс обмана растёт начиная с враждебности 25). Возможность получить разведданные у гражданского расходуется при любой попытке, поэтому каждого гражданского можно опросить только один раз. Применяется к путям "Диалог ALiVE" и "ACE Interact"; путь CLASSIC через колесо прокрутки сохраняет своё прежнее поведение (примерно у 10 процентов гражданских есть эта опция, всегда успешная при нажатии). По умолчанию: 30.</Russian>
-    <Spanish>Probabilidad base (0-100) de que la interacción Obtener inteligencia revele en el mapa los marcadores de instalaciones enemigas. Modulada al hacer clic por la hostilidad individual del civil (ALiVE_CivPop_Hostility, 0-100, por defecto 30), nunca inferior al ajuste de hostilidad de arriba para el bando del jugador: un civil hostil puede negarse (la probabilidad aumenta a partir de una hostilidad de 50) o mentir y revelar marcadores señuelo en posiciones falsas plausibles (la probabilidad de engaño aumenta a partir de una hostilidad de 25). La oportunidad de inteligencia del civil se consume en cualquier intento, por lo que cada civil solo puede ser interrogado una vez. Se aplica a las rutas de Diálogo ALiVE y ACE Interact; la ruta CLASSIC de la rueda del ratón conserva su comportamiento heredado (aproximadamente el 10 por ciento de los civiles tiene la entrada, siempre exitosa al hacer clic). Predeterminado: 30.</Spanish>
-    <Chinese>蒐集情報 平民互動揭示地圖上敵方設施標記的基礎機率 (0-100)。點擊時會根據該平民的個別敵意 (ALiVE_CivPop_Hostility,0-100,預設 30;不低於上方為玩家陣營設定的敵意值) 進行調整:敵意高的平民可能直接拒絕 (敵意 50 起機率遞增),或撒謊並在看似合理的錯誤位置顯示誘餌標記 (敵意 25 起欺騙機率遞增)。無論結果如何,每次嘗試都會消耗該平民的情報機會,因此每位平民只能被詢問一次。適用於 ALiVE 對話框與 ACE Interact 路徑;CLASSIC 滑鼠滾輪路徑維持原有行為 (約 10 % 的平民具備此選項,點擊時必定成功)。預設值:30。</Chinese>
-    <Chinesesimp>搜集情报 平民互动揭示地图上敌方设施标记的基础几率 (0-100)。点击时会根据该平民的个人敌意 (ALiVE_CivPop_Hostility,0-100,默认 30;不低于上方为玩家阵营设定的敌意值) 进行调整:敌意高的平民可能直接拒绝 (敌意 50 起几率递增),或撒谎并在看似合理的错误位置显示诱饵标记 (敌意 25 起欺骗几率递增)。无论结果如何,每次尝试都会消耗该平民的情报机会,因此每位平民只能被询问一次。适用于 ALiVE 对话框与 ACE Interact 路径;CLASSIC 鼠标滚轮路径保持原有行为 (约 10 % 的平民具备此选项,点击时必定成功)。默认:30。</Chinesesimp>
+    <English>Chance, 0 to 100, that Gather Intel marks enemy installations on the map. A hostile civilian may refuse, or lie and mark false positions, and the Hostility Floor for the player's side counts. Each civilian can only be asked once. The Classic scroll-wheel menu has its own fixed chance. Default: 30.</English>
+    <French>Chance, de 0 à 100, que Recueillir des renseignements marque des installations ennemies sur la carte. Un civil hostile peut refuser, ou mentir et marquer de fausses positions, et le plancher d'hostilité du camp du joueur compte. Chaque civil ne peut être interrogé qu'une fois. Le menu classique à la molette a sa propre chance fixe. Par défaut: 30.</French>
+    <Portuguese>Chance, de 0 a 100, de Coletar Informações marcar instalações inimigas no mapa. Um civil hostil pode se recusar, ou mentir e marcar posições falsas, e a Hostilidade mínima do lado do jogador conta. Só se pode perguntar uma vez a cada civil. O menu clássico da roda do mouse tem uma chance fixa própria. Padrão: 30.</Portuguese>
+    <Russian>Шанс от 0 до 100, что «Собрать разведданные» отметит вражеские объекты на карте. Враждебный гражданский может отказаться или соврать и отметить ложные позиции, причём учитывается нижний порог враждебности для стороны игрока. Каждого гражданского можно спросить только один раз. У классического меню в колесе мыши свой фиксированный шанс. По умолчанию: 30.</Russian>
+    <Spanish>Probabilidad, de 0 a 100, de que Obtener inteligencia marque instalaciones enemigas en el mapa. Un civil hostil puede negarse, o mentir y marcar posiciones falsas, y la Hostilidad mínima para el bando del jugador cuenta. A cada civil solo se le puede preguntar una vez. El menú clásico de la rueda del ratón tiene su propia probabilidad fija. Por defecto: 30.</Spanish>
+    <Chinese>「蒐集情報」在地圖上標記敵方設施的機率，0 到 100。敵對的平民可能拒絕回答，或說謊標記假位置，玩家陣營的敵意下限也會計入。每位平民只能詢問一次。經典滾輪選單有自己固定的機率。預設：30。</Chinese>
+    <Chinesesimp>“搜集情报”在地图上标出敌方设施的几率（0 到 100）。敌对的平民可能会拒绝，或者撒谎标出假位置；玩家阵营的敌意下限也会计入。每个平民只能询问一次。经典鼠标滚轮菜单有自己的固定几率。默认：30。</Chinesesimp>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_HOSTILITY_INDICATOR">
@@ -5851,13 +5725,13 @@
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_HOSTILITY_INDICATOR_COMMENT">
-    <English>Whether the civilian interaction dialog shows a perceived hostility readout for the targeted civilian. The value shown is the highest of the civilian's own hostility, the threat their town is under at the time and the Hostility setting above for the player's side (0-100), plus a small per-civilian offset, so it's approximate, not exact: the same imperfect perception Gather Intel uses. Off (default): no indicator, and players read disposition from the civilian's stop-on-approach gesture (wave or head-shake) instead. Descriptive: shows a label (Friendly / Neutral / Wary / Defiant / Hostile). Numeric: shows the perceived percentage with a tilde to flag uncertainty.</English>
-    <French>Indique si la fenêtre d'interaction civile affiche une lecture d'hostilité perçue pour le civil ciblé. La valeur affichée est la plus élevée entre l'hostilité propre du civil, la menace qui pèse sur sa ville à ce moment-là et le réglage d'hostilité ci-dessus pour le camp du joueur (0-100), plus un petit décalage propre à chaque civil: elle est donc approximative et non exacte, avec la même perception imparfaite que Recueillir des renseignements. Désactivé (par défaut): pas d'indicateur, et les joueurs lisent la disposition à partir du geste d'arrêt à l'approche (salut / hochement de tête négatif). Descriptif: affiche un palier nommé (Amical / Neutre / Méfiant / Récalcitrant / Hostile). Numérique: affiche le pourcentage perçu avec un tilde pour signaler l'incertitude.</French>
-    <Portuguese>Se a janela de interação civil exibe uma leitura de hostilidade percebida para o civil visado. O valor mostrado é o maior entre a hostilidade própria do civil, a ameaça que a cidade dele sofre no momento e a definição de hostilidade acima para o lado do jogador (0-100), mais um pequeno deslocamento por civil, pelo que é aproximado, não exato: a mesma perceção imperfeita usada pela Coleta de Informação. Desligado (padrão): sem indicador, e os jogadores leem a disposição a partir do gesto de parada na aproximação (aceno / abano de cabeça negativo). Descritivo: mostra um nível nomeado (Amigável / Neutro / Cauteloso / Desafiador / Hostil). Numérico: mostra a percentagem percebida com um til para indicar incerteza.</Portuguese>
-    <Russian>Показывать ли в окне взаимодействия с гражданским предполагаемый уровень враждебности выбранного гражданского. Отображается наибольшее из трёх значений: собственной враждебности гражданского, угрозы, которой в данный момент подвергается его город, и указанной выше настройки враждебности для стороны игрока (0-100), плюс небольшое индивидуальное смещение, поэтому индикатор приблизительный, а не точный, с той же моделью несовершенного восприятия, что и в "Собрать разведданные". Выключено (по умолчанию): нет индикатора, и игроки читают расположение по жесту остановки при приближении (приветствие / отрицательное покачивание головой). Описательное: показывает названный уровень (Дружественный / Нейтральный / Настороженный / Вызывающий / Враждебный). Числовое: показывает воспринимаемый процент с тильдой для обозначения неопределённости.</Russian>
-    <Spanish>Si el diálogo de interacción civil muestra una lectura de hostilidad percibida para el civil objetivo. El valor mostrado es el mayor entre la hostilidad propia del civil, la amenaza que sufre su pueblo en ese momento y el ajuste de hostilidad de arriba para el bando del jugador (0-100), más un pequeño desplazamiento por civil, por lo que es aproximado, no exacto: la misma percepción imperfecta que usa Obtener inteligencia. Desactivado (por defecto): sin indicador, y los jugadores leen la disposición a partir del gesto de parada al acercarse (saludo / negación con la cabeza). Descriptivo: muestra un nivel etiquetado (Amistoso / Neutral / Cauteloso / Desafiante / Hostil). Numérico: muestra el porcentaje percibido con una tilde para indicar incertidumbre.</Spanish>
-    <Chinese>平民互動對話框是否顯示目標平民的感知敵意數值。顯示的值為該平民自身敵意、其城鎮當下所受威脅,以及上方為玩家陣營設定的敵意值三者中最高者 (0-100),加上每位平民的小幅隨機偏移,因此為估計而非精確,反映與「蒐集情報」相同的不完美感知模型。關閉 (預設):無指示器,玩家透過平民接近時的停止姿勢 (揮手 / 搖頭) 判斷態度。描述式:顯示分級標籤 (友好 / 中立 / 警戒 / 反抗 / 敵對)。數值式:顯示感知百分比並加上波浪號以表示不確定。</Chinese>
-    <Chinesesimp>平民互动对话框是否显示目标平民的感知敌意数值。显示的值为该平民自身敌意、其城镇当下所受威胁,以及上方为玩家阵营设定的敌意值三者中最高者 (0-100),加上每位平民的小幅随机偏移,因此为估计而非精确,反映与"搜集情报"相同的不完美感知模型。关闭 (默认):无指示器,玩家通过平民接近时的停止姿势 (挥手 / 摇头) 判断态度。描述式:显示分级标签 (友好 / 中立 / 警戒 / 反抗 / 敌对)。数值式:显示感知百分比并加上波浪号以表示不确定。</Chinesesimp>
+    <English>Whether the civilian interaction dialog shows a perceived hostility readout for the targeted civilian. The value shown is the highest of the civilian's own hostility, the threat their town is under at the time and the Hostility Floor for the player's side (0-100), plus a small per-civilian offset, so it's approximate, not exact: the same imperfect perception Gather Intel uses. Off (default): no indicator, and players read disposition from the civilian's stop-on-approach gesture (wave or head-shake) instead. Descriptive: shows a label (Friendly / Neutral / Wary / Defiant / Hostile). Numeric: shows the perceived percentage with a tilde to flag uncertainty.</English>
+    <French>Indique si la fenêtre d'interaction avec un civil affiche une estimation de l'hostilité du civil visé. La valeur montrée est la plus élevée entre l'hostilité propre du civil, la menace qui pèse alors sur son village et le plancher d'hostilité du camp du joueur (0-100), plus un petit décalage propre à chaque civil: elle est donc approximative, avec la même perception imparfaite que pour Recueillir des renseignements. Désactivé (par défaut): aucun indicateur, et les joueurs lisent l'attitude dans le geste du civil qui s'arrête à leur approche (signe de la main ou hochement de tête négatif). Descriptif: affiche un libellé (Amical / Neutre / Méfiant / Récalcitrant / Hostile). Numérique: affiche le pourcentage perçu avec un tilde pour signaler l'incertitude.</French>
+    <Portuguese>Se a janela de interação civil exibe uma leitura de hostilidade percebida para o civil visado. O valor mostrado é o maior entre a hostilidade própria do civil, a ameaça que a cidade dele sofre no momento e a definição de hostilidade acima para o lado do jogador (0-100), mais um pequeno deslocamento por civil, pelo que é aproximado, não exato: a mesma percepção imperfeita usada pela Coleta de Informação. Desativado (padrão): sem indicador, e os jogadores leem a disposição a partir do gesto de parada na aproximação (aceno / abano de cabeça negativo). Descritivo: mostra um nível nomeado (Amigável / Neutro / Cauteloso / Desafiador / Hostil). Numérico: mostra a porcentagem percebida com um til para indicar incerteza.</Portuguese>
+    <Russian>Показывать ли в диалоге с гражданским оценку его враждебности. Показывается наибольшее из трёх значений: собственной враждебности гражданского, угрозы, под которой сейчас находится его поселение, и нижнего порога враждебности для стороны игрока (0-100), плюс небольшая поправка для каждого гражданского, поэтому значение приблизительное: это то же неточное восприятие, что и у «Собрать разведданные». Выключено (по умолчанию): индикатора нет, и настрой гражданского игроки читают по его жесту при приближении (машет рукой или качает головой). Описательное: показывает подпись (Дружественный / Нейтральный / Настороженный / Вызывающий / Враждебный). Числовое: показывает воспринимаемый процент с тильдой, чтобы отметить неточность.</Russian>
+    <Spanish>Si el diálogo de interacción con civiles muestra una estimación de la hostilidad del civil seleccionado. El valor mostrado es el más alto entre la hostilidad propia del civil, la amenaza que sufre su pueblo en ese momento y la Hostilidad mínima para el bando del jugador (0-100), más un pequeño desfase propio de cada civil, así que es aproximado, no exacto: la misma percepción imperfecta que usa Obtener inteligencia. Desactivado (por defecto): sin indicador, y los jugadores deducen la actitud por el gesto que hace el civil cuando te acercas (saludar o negar con la cabeza). Descriptivo: muestra una etiqueta (Amistoso / Neutral / Cauteloso / Desafiante / Hostil). Numérico: muestra el porcentaje percibido con una tilde (~) para indicar la incertidumbre.</Spanish>
+    <Chinese>平民互動對話框是否顯示目標平民的感知敵意讀數。顯示的值取平民個人敵意、所在城鎮當時承受的威脅和玩家陣營敵意下限三者中最高者 (0-100)，再加上每位平民的小幅偏移，因此只是約略值而非精確值：與「蒐集情報」使用相同的不完美感知。關閉（預設）：沒有指示器，玩家改由平民被接近時的停步手勢（揮手或搖頭）判斷態度。描述式：顯示標籤（友好／中立／警戒／反抗／敵對）。數值式：顯示感知到的百分比，並加上波浪號表示不確定。</Chinese>
+    <Chinesesimp>平民互动对话框是否显示目标平民的感知敌意读数。显示的值取以下三者中最高者（0-100）：该平民自身的敌意、其城镇当时面临的威胁、玩家阵营的敌意下限，再加上每个平民各自的微小偏差，所以它只是近似值而非精确值：与“搜集情报”使用的不完全感知相同。关闭（默认）：没有指示器，玩家改为通过平民在你靠近时停下做出的手势（挥手或摇头）判断其态度。描述式：显示标签（友好 / 中立 / 警戒 / 反抗 / 敌对）。数值式：显示感知百分比，并用波浪号表示不确定。</Chinesesimp>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_HOSTILITY_INDICATOR_OFF">
@@ -5901,13 +5775,13 @@
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_WEAPON_AIM_RANGE_COMMENT">
-    <English>Maximum distance (in metres) at which a civilian will react to a player aiming a weapon at them. Reaction is gated on three additional conditions: the player has a raised weapon, the civilian has line-of-sight to the player, and the player holds aim on the civilian for the Weapon Aim Hold Time (default 2 seconds). Reaction varies by the civilian's hostility (Friendly civilians react with confusion and keep walking; Neutral and Wary civilians surrender; Defiant and Hostile civilians flee). The hostility used is the civilian's own, never lower than the Hostility setting above for the player's side, so at High or Extreme no civilian surrenders. Set to 0 to disable the system entirely. Default: 15. Needs Enable Advanced Civilians at Yes.</English>
-    <French>Distance maximale (en metres) a laquelle un civil reagit lorsqu'un joueur pointe une arme sur lui. La reaction est conditionnee par trois criteres supplementaires: l'arme du joueur est levee, le civil a une ligne de vue sur le joueur, et le joueur maintient sa visee sur le civil pendant la Duree de maintien de la visee (2 secondes par defaut). La reaction varie selon l'hostilite du civil (les civils amicaux reagissent avec confusion et continuent a marcher; les civils neutres et mefiants se rendent; les civils recalcitrants et hostiles fuient). L'hostilité prise en compte est celle du civil, jamais inférieure au réglage d'hostilité ci-dessus pour le camp du joueur: à Élevé ou Extrême, aucun civil ne se rend. Mettre a 0 pour desactiver entierement le systeme. Par defaut: 15.</French>
-    <Portuguese>Distancia maxima (em metros) a que um civil reage quando um jogador aponta uma arma na sua direcao. A reacao esta condicionada a tres condicoes adicionais: o jogador tem a arma erguida, o civil tem linha de visao para o jogador, e o jogador mantem a mira no civil durante o Tempo de manutencao da mira (padrao: 2 segundos). A reacao varia consoante a hostilidade do civil (civis amigaveis reagem com confusao e continuam a andar; civis neutros e cautelosos rendem-se; civis desafiadores e hostis fogem). A hostilidade considerada é a do próprio civil, nunca inferior à definição de hostilidade acima para o lado do jogador: em Alta ou Extrema, nenhum civil se rende. Definir 0 para desativar totalmente o sistema. Padrao: 15.</Portuguese>
-    <Russian>Максимальная дистанция (в метрах), на которой гражданский реагирует на наведённое на него оружие игрока. Реакция запускается при выполнении трёх дополнительных условий: оружие игрока поднято, гражданский видит игрока, и игрок удерживает прицел на гражданском в течение заданного Времени удержания прицела (по умолчанию 2 секунды). Реакция зависит от враждебности гражданского (дружественные гражданские реагируют замешательством и продолжают идти; нейтральные и настороженные сдаются; вызывающие и враждебные убегают). Учитывается собственная враждебность гражданского, но не ниже указанной выше настройки враждебности для стороны игрока: при значении «Высокая» или «Крайняя» ни один гражданский не сдаётся. Установите 0, чтобы полностью отключить систему. По умолчанию: 15.</Russian>
-    <Spanish>Distancia maxima (en metros) a la que un civil reacciona cuando un jugador le apunta con un arma. La reaccion esta condicionada por tres requisitos adicionales: el jugador tiene el arma alzada, el civil tiene linea de vision al jugador, y el jugador mantiene la punteria sobre el civil durante el Tiempo de mantener la punteria (predeterminado: 2 segundos). La reaccion varia segun la hostilidad del civil (los civiles amistosos reaccionan con confusion y siguen caminando; los civiles neutrales y cautelosos se rinden; los civiles desafiantes y hostiles huyen). La hostilidad que cuenta es la del propio civil, nunca inferior al ajuste de hostilidad de arriba para el bando del jugador: en Alta o Extrema, ningún civil se rinde. Pon 0 para desactivar el sistema por completo. Predeterminado: 15.</Spanish>
-    <Chinese>玩家用武器瞄準平民時,平民做出反應的最大距離(以公尺計)。反應另需滿足三個條件:玩家武器已舉起、平民對玩家有視線、玩家持續瞄準該平民達設定的武器瞄準持續時間(預設 2 秒)。反應依平民敵意而異(友好的平民會表現困惑並繼續行走;中立與警戒的平民會投降;反抗與敵對的平民會逃跑)。所用的敵意為該平民自身的敵意,但不會低於上方為玩家陣營設定的敵意值;設為「高」或「極高」時,沒有平民會投降。設為 0 可完全停用此系統。預設:15。</Chinese>
-    <Chinesesimp>玩家用武器瞄准平民时,平民做出反应的最大距离(以米计)。反应另需满足三个条件:玩家武器已举起、平民对玩家有视线、玩家持续瞄准该平民达设定的武器瞄准持续时间(默认 2 秒)。反应依平民敌意而异(友好的平民会表现困惑并继续行走;中立与警戒的平民会投降;反抗与敌对的平民会逃跑)。所用的敌意为该平民自身的敌意,但不会低于上方为玩家阵营设定的敌意值;设为「高」或「极大」时,没有平民会投降。设为 0 可完全停用此系统。默认:15。</Chinesesimp>
+    <English>Maximum distance (in metres) at which a civilian will react to a player aiming a weapon at them. The weapon must be raised, the civilian must be able to see the player, and the player must keep aiming for the Weapon Aim Hold Time (default 2 seconds). Reaction varies by the civilian's hostility (Friendly civilians react with confusion and keep walking; Neutral and Wary civilians surrender; Defiant and Hostile civilians flee). The hostility used is the civilian's own, never lower than the Hostility Floor for the player's side, so with a floor of High or Extreme no civilian surrenders. Set to 0 to disable the system entirely. Default: 15. Needs Enable Advanced Civilians at Yes.</English>
+    <French>Distance maximale (en mètres) à laquelle un civil réagit à un joueur qui pointe une arme sur lui. L'arme doit être levée, le civil doit pouvoir voir le joueur, et le joueur doit maintenir la visée pendant la durée de maintien de la visée (2 secondes par défaut). La réaction dépend de l'hostilité du civil (les civils amicaux réagissent avec confusion et continuent de marcher; les civils neutres et méfiants se rendent; les civils récalcitrants et hostiles s'enfuient). L'hostilité utilisée est celle du civil, jamais inférieure au plancher d'hostilité du camp du joueur: avec un plancher Élevé ou Extrême, aucun civil ne se rend. Mettez 0 pour désactiver entièrement le système. Par défaut: 15. Nécessite Activer les civils avancés sur Oui.</French>
+    <Portuguese>Distância máxima (em metros) em que um civil reage quando um jogador aponta uma arma para ele. A reação depende de mais três condições: o jogador está com a arma erguida, o civil tem linha de visão para o jogador, e o jogador mantém a mira no civil durante o Tempo mantendo a mira (padrão: 2 segundos). A reação varia conforme a hostilidade do civil (civis amigáveis reagem com confusão e continuam andando; civis neutros e cautelosos se rendem; civis desafiadores e hostis fogem). A hostilidade considerada é a do próprio civil, nunca inferior à definição de hostilidade acima para o lado do jogador: em Alta ou Extrema, nenhum civil se rende. Defina 0 para desativar totalmente o sistema. Padrão: 15.</Portuguese>
+    <Russian>Наибольшая дистанция (в метрах), на которой гражданский реагирует на то, что игрок целится в него. Оружие должно быть поднято, гражданский должен видеть игрока, а игрок должен держать прицел в течение времени удержания прицела (по умолчанию 2 секунды). Реакция зависит от враждебности гражданского (дружественные растерянно идут дальше; нейтральные и настороженные сдаются; вызывающие и враждебные убегают). Берётся собственная враждебность гражданского, но не ниже нижнего порога для стороны игрока, поэтому при пороге «Высокий» или «Экстремальный» не сдаётся никто. 0 полностью отключает эту систему. По умолчанию: 15. Требуется «Включить продвинутых гражданских» со значением «Да».</Russian>
+    <Spanish>Distancia máxima (en metros) a la que un civil reacciona cuando un jugador le apunta con un arma. El arma debe estar levantada, el civil debe poder ver al jugador y el jugador debe seguir apuntando durante el tiempo de mantener la puntería (2 segundos por defecto). La reacción varía según la hostilidad del civil (los Amistosos reaccionan con desconcierto y siguen andando; los Neutrales y Cautelosos se rinden; los Desafiantes y Hostiles huyen). La hostilidad usada es la propia del civil, nunca inferior a la Hostilidad mínima para el bando del jugador, así que con un mínimo Alta o Extrema ningún civil se rinde. Pon 0 para desactivar todo el sistema. Por defecto: 15. Requiere Activar Civiles Avanzados en Sí.</Spanish>
+    <Chinese>平民會對玩家舉槍瞄準做出反應的最大距離（公尺）。武器必須舉起，平民必須看得到玩家，且玩家必須持續瞄準達「武器瞄準持續時間」（預設 2 秒）。反應依平民敵意而異（友好的平民困惑地繼續走；中立和警戒的平民投降；反抗和敵對的平民逃跑）。所用敵意為平民個人敵意，且不低於玩家陣營的敵意下限，因此下限設為高或極高時，沒有平民會投降。設為 0 可完全停用此系統。預設：15。需要「啟用進階平民」設為是。</Chinese>
+    <Chinesesimp>平民对玩家用武器瞄准自己作出反应的最大距离（米）。武器必须举起，平民必须能看到玩家，且玩家须持续瞄准达到“武器瞄准持续时间”（默认 2 秒）。反应因平民敌意而异（友好的平民会困惑地继续走；中立和警戒的平民会投降；反抗和敌对的平民会逃跑）。所用敌意为平民自身的敌意，但不低于玩家阵营的敌意下限，因此下限为“高”或“极高”时没有平民会投降。设为 0 则完全禁用此系统。默认：15。需要“启用高级平民”设为“是”。</Chinesesimp>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_WEAPON_AIM_HOLD_TIME">
@@ -5941,13 +5815,13 @@
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_WEAPON_AIM_HOLD_TIME_DYNAMIC_COMMENT">
-    <English>Scales the Weapon Aim Hold Time by each civilian's hostility, from x0.75 for Friendly up to x2.5 for Hostile, with a stable random variation of +/-20% per civilian. Compliant civilians stop quickly; defiant ones hold out longer. The hostility used is the civilian's own, never lower than the Hostility setting above for the player's side. Default: No.</English>
-    <French>Multiplie la Duree de maintien de la visee selon l'hostilite de chaque civil, de x0.75 (amical) a x2.5 (hostile), avec une variation aleatoire stable de +/-20% par civil. Les civils dociles s'arretent vite; les recalcitrants resistent plus longtemps. L'hostilité prise en compte est celle du civil, jamais inférieure au réglage d'hostilité ci-dessus pour le camp du joueur. Par defaut: Non.</French>
-    <Portuguese>Multiplica o Tempo de manutencao da mira pela hostilidade de cada civil, de x0.75 (amigavel) a x2.5 (hostil), com uma variacao aleatoria estavel de +/-20% por civil. Civis cooperantes param depressa; civis desafiadores resistem mais tempo. A hostilidade considerada é a do próprio civil, nunca inferior à definição de hostilidade acima para o lado do jogador. Padrao: Nao.</Portuguese>
-    <Russian>Умножает Время удержания прицела в зависимости от враждебности каждого гражданского: от x0.75 (дружественный) до x2.5 (враждебный), со стабильным случайным разбросом +/-20% на каждого гражданского. Покладистые останавливаются быстро; вызывающие сопротивляются дольше. Учитывается собственная враждебность гражданского, но не ниже указанной выше настройки враждебности для стороны игрока. По умолчанию: Нет.</Russian>
-    <Spanish>Multiplica el Tiempo de mantener la punteria segun la hostilidad de cada civil, desde x0.75 (amistoso) hasta x2.5 (hostil), con una variacion aleatoria estable de +/-20% por civil. Los civiles complacientes se detienen rapido; los desafiantes aguantan mas. La hostilidad que cuenta es la del propio civil, nunca inferior al ajuste de hostilidad de arriba para el bando del jugador. Predeterminado: No.</Spanish>
-    <Chinese>依每名平民的敵意調整武器瞄準持續時間,從 x0.75(友好)到 x2.5(敵對),並附加每名平民固定的 +/-20% 隨機變化。順從的平民很快停下;反抗的平民堅持更久。所用的敵意為該平民自身的敵意,但不會低於上方為玩家陣營設定的敵意值。預設:否。</Chinese>
-    <Chinesesimp>依每名平民的敌意调整武器瞄准持续时间,从 x0.75(友好)到 x2.5(敌对),并附加每名平民固定的 +/-20% 随机变化。顺从的平民很快停下;反抗的平民坚持更久。所用的敌意为该平民自身的敌意,但不会低于上方为玩家阵营设定的敌意值。默认:否。</Chinesesimp>
+    <English>Scales the Weapon Aim Hold Time by each civilian's hostility, from x0.75 for Friendly up to x2.5 for Hostile, with a stable random variation of +/-20% per civilian. Compliant civilians stop quickly; defiant ones hold out longer. The hostility used is the civilian's own, never lower than the Hostility Floor for the player's side. Default: No.</English>
+    <French>Module la durée de maintien de la visée selon l'hostilité de chaque civil, de x0.75 pour un civil amical à x2.5 pour un civil hostile, avec une variation aléatoire stable de +/-20% par civil. Les civils coopératifs s'arrêtent vite; les récalcitrants résistent plus longtemps. L'hostilité utilisée est celle du civil, jamais inférieure au plancher d'hostilité du camp du joueur. Par défaut: Non.</French>
+    <Portuguese>Multiplica o Tempo mantendo a mira pela hostilidade de cada civil, de x0.75 (amigável) a x2.5 (hostil), com uma variação aleatória estável de +/-20% por civil. Civis cooperativos param depressa; civis desafiadores resistem mais tempo. A hostilidade considerada é a do próprio civil, nunca inferior à definição de hostilidade acima para o lado do jogador. Padrão: Não.</Portuguese>
+    <Russian>Изменяет время удержания прицела в зависимости от враждебности каждого гражданского: от x0.75 для дружественного до x2.5 для враждебного, с постоянным случайным разбросом +/-20% у каждого. Сговорчивые останавливаются быстро, строптивые держатся дольше. Берётся собственная враждебность гражданского, но не ниже нижнего порога для стороны игрока. По умолчанию: нет.</Russian>
+    <Spanish>Ajusta el tiempo de mantener la puntería según la hostilidad de cada civil, desde x0,75 para los Amistosos hasta x2,5 para los Hostiles, con una variación aleatoria estable de +/-20 % por civil. Los civiles dóciles se detienen pronto; los desafiantes aguantan más. La hostilidad usada es la propia del civil, nunca inferior a la Hostilidad mínima para el bando del jugador. Por defecto: No.</Spanish>
+    <Chinese>依各平民敵意調整「武器瞄準持續時間」，從友好的 x0.75 到敵對的 x2.5，每位平民另有固定的 +/-20% 隨機差異。順從的平民很快就停下，反抗的平民撐得較久。所用敵意為平民個人敵意，且不低於玩家陣營的敵意下限。預設：否。</Chinese>
+    <Chinesesimp>按每个平民的敌意缩放“武器瞄准持续时间”，从友好的 x0.75 到敌对的 x2.5，并为每个平民加上固定的 +/-20% 随机偏差。顺从的平民很快停下；反抗的平民坚持更久。所用敌意为平民自身的敌意，但不低于玩家阵营的敌意下限。默认：否。</Chinesesimp>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_VEHICLE_STOP_ON_AIM">
@@ -5981,13 +5855,13 @@
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_HOSTILITY_DECAY_RATE_COMMENT">
-    <English>How many points a civilian's own hostility moves each minute toward its resting value of 30, from either side: an angry civilian calms down, and one who's been won over slowly drifts back to neutral. Every civilian does this, with Advanced Civilians on or off, and civilians from a Civilian Placement module do it even while they're not spawned in. The dialog never reads lower than the threat the civilian's town is under at the time, or than the Hostility setting above for the player's side. 0 switches this off. Default: 1.</English>
-    <Chinese>平民自身敵意每分鐘朝基準值 30 移動的點數,雙向皆然:憤怒的平民會冷靜下來,被爭取過來的平民則會慢慢回到中立。所有平民都會如此,無論 Advanced Civilians 開啟與否;來自 Civilian Placement 模組的平民即使未生成也會如此。對話框顯示的數值永遠不會低於該平民所在城鎮當下受到的威脅,也不會低於上方為玩家陣營設定的敵意值。0 表示關閉。預設:1。</Chinese>
-    <Chinesesimp>平民自身敌意每分钟朝基准值 30 移动的点数,双向皆然:愤怒的平民会冷静下来,被争取过来的平民则会慢慢回到中立。所有平民都会如此,无论 Advanced Civilians 开启与否;来自 Civilian Placement 模块的平民即使未生成也会如此。对话框显示的数值永远不会低于该平民所在城镇当下受到的威胁,也不会低于上方为玩家阵营设定的敌意值。0 表示关闭。默认:1。</Chinesesimp>
-    <French>Nombre de points dont l'hostilité propre d'un civil se rapproche chaque minute de sa valeur de repos, 30, dans un sens comme dans l'autre: un civil en colère se calme, et un civil que l'on a gagné revient peu à peu à la neutralité. Tous les civils le font, avec Advanced Civilians activé ou non, et ceux issus d'un module Civilian Placement le font même lorsqu'ils ne sont pas apparus. Le dialogue n'affiche jamais une valeur inférieure à la menace qui pèse sur la ville du civil à ce moment-là, ni au réglage d'hostilité ci-dessus pour le camp du joueur. 0 désactive ce retour. Par défaut: 1.</French>
-    <Spanish>Cuántos puntos se acerca cada minuto la hostilidad propia de un civil a su valor de reposo, 30, desde cualquiera de los dos lados: un civil enfadado se calma, y uno al que te has ganado vuelve poco a poco a la neutralidad. Todos los civiles lo hacen, con Advanced Civilians activado o no, y los de un módulo Civilian Placement lo hacen incluso cuando no han aparecido. El diálogo nunca muestra un valor inferior a la amenaza que sufre el pueblo del civil en ese momento, ni al ajuste de hostilidad de arriba para el bando del jugador. 0 lo desactiva. Por defecto: 1.</Spanish>
-    <Portuguese>Quantos pontos a hostilidade própria de um civil se aproxima a cada minuto do seu valor de repouso, 30, de qualquer um dos lados: um civil zangado acalma-se, e um que foi conquistado volta aos poucos à neutralidade. Todos os civis o fazem, com o Advanced Civilians ativado ou não, e os de um módulo Civilian Placement fazem-no mesmo quando não surgiram. O diálogo nunca mostra um valor inferior à ameaça que a cidade do civil sofre no momento, nem à definição de hostilidade acima para o lado do jogador. 0 desativa-o. Padrão: 1.</Portuguese>
-    <Russian>На сколько очков в минуту собственная враждебность мирного жителя приближается к значению покоя 30, с любой стороны: разгневанный житель успокаивается, а тот, кого удалось расположить, постепенно возвращается к нейтральному отношению. Так происходит со всеми жителями, при включённой или выключенной системе Advanced Civilians, а с жителями из модуля Civilian Placement даже тогда, когда они не появились в мире. Диалог никогда не показывает значение ниже угрозы, которой в данный момент подвергается город жителя, а также ниже указанной выше настройки враждебности для стороны игрока. 0 отключает это. По умолчанию: 1.</Russian>
+    <English>How many points a civilian's own hostility moves each minute toward its resting value of 30, from either side: an angry civilian calms down, and one who's been won over slowly drifts back to neutral. Every civilian does this, with Advanced Civilians on or off, and civilians from a Civilian Placement module do it even while they're not spawned in. The dialog never reads lower than the threat the civilian's town is under at the time, or than the Hostility Floor for the player's side. 0 switches this off. Default: 1.</English>
+    <Chinese>平民個人敵意每分鐘朝靜止值 30 移動的點數，不論從哪一側：憤怒的平民會冷靜下來，已被贏得好感的平民則慢慢回到中立。不論進階平民開啟或關閉，每位平民都會如此，來自平民放置模組的平民即使未生成也一樣。對話框顯示的值絕不會低於該平民所在城鎮當時承受的威脅，或玩家陣營的敵意下限。0 代表關閉此功能。預設：1。</Chinese>
+    <Chinesesimp>平民自身敌意每分钟向基准值 30 靠拢的点数，从高低两侧都是如此：愤怒的平民会平静下来，被争取过来的平民会慢慢回归中立。无论是否启用高级平民，每个平民都会如此；由平民放置模块生成的平民即使未实际生成，也会如此。对话框读数绝不会低于该平民所在城镇当时面临的威胁值，也不会低于玩家阵营的敌意下限。0 表示关闭此功能。默认：1。</Chinesesimp>
+    <French>Nombre de points dont l'hostilité propre d'un civil se rapproche chaque minute de sa valeur de repos de 30, d'un côté comme de l'autre: un civil en colère se calme, et un civil rallié revient lentement à la neutralité. Tous les civils le font, avec ou sans civils avancés, et ceux d'un module Placement des civils le font même quand ils ne sont pas apparus. Le dialogue n'affiche jamais une valeur inférieure à la menace qui pèse alors sur le village du civil, ni au plancher d'hostilité du camp du joueur. 0 désactive ce mécanisme. Par défaut: 1.</French>
+    <Spanish>Cuántos puntos se mueve cada minuto la hostilidad propia de un civil hacia su valor de reposo de 30, desde cualquiera de los dos lados: un civil enfadado se calma, y uno al que te has ganado vuelve poco a poco a neutral. Lo hacen todos los civiles, con los Civiles Avanzados activados o no, y los civiles de un módulo de Colocación de Civiles lo hacen incluso mientras no están generados. El diálogo nunca muestra un valor inferior a la amenaza que sufra el pueblo del civil en ese momento, ni a la Hostilidad mínima para el bando del jugador. Con 0 se desactiva. Por defecto: 1.</Spanish>
+    <Portuguese>Quantos pontos a hostilidade própria de um civil se aproxima a cada minuto do seu valor de repouso, 30, de qualquer um dos lados: um civil zangado acalma-se, e um que foi conquistado volta aos poucos à neutralidade. Todos os civis o fazem, com Civis Avançados ativado ou não, e os de um módulo Posicionamento de Civis fazem-no mesmo quando não surgiram. O diálogo nunca mostra um valor inferior à ameaça que a cidade do civil sofre no momento, nem à definição de hostilidade acima para o lado do jogador. 0 desativa-o. Padrão: 1.</Portuguese>
+    <Russian>На сколько пунктов в минуту собственная враждебность гражданского смещается к исходному значению 30 с любой стороны: злой успокаивается, а расположенный к вам постепенно возвращается к нейтральному. Так происходит с каждым гражданским, включены продвинутые гражданские или нет, а гражданские из модуля «Расстановка гражданских» меняются даже тогда, когда их нет в игре. Диалог никогда не показывает значение ниже угрозы, под которой сейчас находится поселение гражданского, или ниже нижнего порога враждебности для стороны игрока. 0 отключает это. По умолчанию: 1.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_HOSTILITY_BUCKET_FRIENDLY">

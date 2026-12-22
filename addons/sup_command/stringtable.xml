@@ -1108,8 +1108,15 @@
     <Portuguese>Somente leitura: defina Visão do comandante no módulo C2ISTAR como Leitura e ordens para alterar aqui.</Portuguese>
     <Russian>Только чтение: чтобы менять здесь, установите «Картину командира» в модуле C2ISTAR на «Чтение и приказы».</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_SET_READONLY_OPS">
-    <English>Read only: the Ops limit on the C2ISTAR module doesn't let you change this commander.</English>
+    <English>Read only: Limit Command on the C2ISTAR module doesn't let you change this commander.</English>
+    <Chinesesimp>只读：C2ISTAR 模块上的“限制指挥”不允许你更改这名指挥官。</Chinesesimp>
+    <Chinese>唯讀：C2ISTAR 模組上的「限制指揮範圍」不允許你變更此指揮官。</Chinese>
+    <Spanish>Solo lectura: Limitar Mando del módulo C2ISTAR no te deja cambiar a este comandante.</Spanish>
+    <French>Lecture seule: Limiter le commandement du module C2ISTAR ne vous permet pas de modifier ce commandant.</French>
+    <Portuguese>Somente leitura: Limitar Comando no módulo C2ISTAR não permite que você altere este comandante.</Portuguese>
+    <Russian>Только чтение: «Ограничить командование» в модуле C2ISTAR не позволяет вам менять этого командира.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_SET_READONLY_CONTROLS">

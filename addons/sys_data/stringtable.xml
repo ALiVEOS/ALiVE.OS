@@ -227,11 +227,16 @@
                 <Portuguese>Desativar PerfMon:</Portuguese>
                 <Russian>Отключить PerfMon:</Russian>
 </Key>
-            <Key ID="STR_ALIVE_Data_disablePerf_COMMENT">
-                <English>Disable the recording of server performance data to War Room </English>
-                <Chinesesimp>禁止向作战室记录服务器性能数据</Chinesesimp>
-                <Spanish>Desactiva el registro de datos de rendimiento del servidor en la War Room</Spanish>
-            </Key>
+            <!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_Data_disablePerf_COMMENT">
+                <English>Stops server performance data being recorded for the War Room. That recording is switched off in this version, so this does nothing for now.</English>
+                <Chinesesimp>停止为 War Room 记录服务器性能数据。此版本中该记录功能已关闭，因此目前不起任何作用。</Chinesesimp>
+                <Spanish>Detiene el registro de datos de rendimiento del servidor para la War Room. Ese registro está desactivado en esta versión, así que por ahora no hace nada.</Spanish>
+                            <Chinese>停止為 War Room 記錄伺服器效能資料。此版本中該記錄已關閉，所以目前沒有任何作用。</Chinese>
+                <French>Arrête l'enregistrement des données de performances du serveur pour la War Room. Cet enregistrement est désactivé dans cette version, ceci ne fait donc rien pour l'instant.</French>
+                <Portuguese>Impede que os dados de desempenho do servidor sejam registrados para o War Room. Esse registro está desligado nesta versão, então por enquanto isto não faz nada.</Portuguese>
+                <Russian>Прекращает запись данных о производительности сервера для War Room. В этой версии запись отключена, так что пока это ничего не делает.</Russian>
+</Key>
             <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_Data_disablePerfMon">
                 <English>Disable OS PerfMon:</English>
@@ -262,11 +267,16 @@
                 <Portuguese>Monitores de desempenho personalizados:</Portuguese>
                 <Russian>Свои мониторы производительности:</Russian>
 </Key>
-            <Key ID="STR_ALIVE_Data_customPerfMonCode_COMMENT">
-                <English>Customize objects counted and intervals. Ensure interval values are in ascending order. 'triggers' will count allMissionObjects "EmptyDetector", 'entities' will count entities "All", 'objects' will count allMissionObjects "All", 'activeScripts' will count all active scripts. Any thing else will be count YOURPARAM i.e. count allDead.</English>
-                <Chinesesimp>自定义对象计数和间隔。确保间隔值按升序排列。'triggers'将计算所有的missionobjects "EmptyDetector", 'entities'将计算实体"All", 'objects'将计算所有的missionobjects "All", 'activeScripts'将计算所有的活动脚本。其他的将被计算为YOURPARAM,也就是计算allDead。</Chinesesimp>
-                <Spanish>Personaliza los objetos contabilizados y los intervalos. Asegúrate de que los valores de intervalo estén en orden ascendente. 'triggers' contará allMissionObjects "EmptyDetector", 'entities' contará entities "All", 'objects' contará allMissionObjects "All" y 'activeScripts' contará todos los scripts activos. Cualquier otra cosa se contará como count TUPARÁMETRO, p. ej. count allDead.</Spanish>
-            </Key>
+            <!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_Data_customPerfMonCode_COMMENT">
+                <English>Which objects the server performance recording counts, and how often. That recording is switched off in this version, so this does nothing for now.</English>
+                <Chinesesimp>服务器性能记录统计哪些物体、多久一次。此版本中该记录功能已关闭，因此目前不起任何作用。</Chinesesimp>
+                <Spanish>Qué objetos cuenta el registro de rendimiento del servidor, y cada cuánto. Ese registro está desactivado en esta versión, así que por ahora no hace nada.</Spanish>
+                            <Chinese>伺服器效能記錄要計算哪些物件、多久一次。此版本中該記錄已關閉，所以目前沒有任何作用。</Chinese>
+                <French>Quels objets l'enregistrement des performances du serveur compte, et à quelle fréquence. Cet enregistrement est désactivé dans cette version, ceci ne fait donc rien pour l'instant.</French>
+                <Portuguese>Quais objetos o registro de desempenho do servidor conta, e com que frequência. Esse registro está desligado nesta versão, então por enquanto isto não faz nada.</Portuguese>
+                <Russian>Какие объекты и как часто учитывает запись производительности сервера. В этой версии запись отключена, так что пока это ничего не делает.</Russian>
+</Key>
             <!-- AI-translated; native-speaker review welcome -->
             <Key ID="STR_ALIVE_Data_saveAllowlist">
                 <English>Save Server Allowlist:</English>

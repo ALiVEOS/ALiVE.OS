@@ -1099,10 +1099,15 @@
     <Portuguese>Versionamento do ALiVE:</Portuguese>
     <Russian>Версионирование ALiVE:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_REQUIRES_ALIVE_VERSIONING_COMMENT">
-    <English>Will output a warning or kick players on version mismatch.</English>
-    <Chinesesimp>在版本不匹配时输出错误报告或将玩家踢出。</Chinesesimp>
-    <Spanish>Muestra un aviso o expulsa a los jugadores si la versión no coincide.</Spanish>
+    <English>What happens to a player whose ALiVE version is different from the server's.</English>
+    <Chinesesimp>玩家的 ALiVE 版本与服务器不同时如何处理。</Chinesesimp>
+    <Spanish>Qué le pasa a un jugador cuya versión de ALiVE es distinta de la del servidor.</Spanish>
+    <Chinese>ALiVE 版本與伺服器不同的玩家會發生什麼事。</Chinese>
+    <French>Ce qui arrive à un joueur dont la version d'ALiVE diffère de celle du serveur.</French>
+    <Portuguese>O que acontece com um jogador cuja versão do ALiVE é diferente da do servidor.</Portuguese>
+    <Russian>Что происходит с игроком, у которого версия ALiVE отличается от серверной.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_MODCONFLICTS_INTEGRATE">
@@ -1190,10 +1195,15 @@ Sí: los guardias de los campamentos aleatorios de Colocación Militar y de la c
     <Portuguese>Desativar save padrão no SP:</Portuguese>
     <Russian>Отключить стандартное SP-сохранение:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_DISABLESAVE_COMMENT">
-    <English>Default SP saving can cause out memory crashes.  Use local saving in ALiVE Data instead.</English>
-    <Chinesesimp>默认SP保存可能会导致内存崩溃。使用本地保存ALiVE数据代替前者。</Chinesesimp>
-    <Spanish>El guardado SP por defecto puede provocar cierres por falta de memoria. Usa en su lugar el guardado local del módulo ALiVE Data.</Spanish>
+    <English>Turns off Arma's own save, which can crash the game with an out of memory error. Use the local save in ALiVE Data instead.</English>
+    <Chinesesimp>关闭 Arma 自带的保存功能，它可能因内存不足错误导致游戏崩溃。请改用 ALiVE 数据中的本地保存。</Chinesesimp>
+    <Spanish>Desactiva el guardado propio de Arma, que puede cerrar el juego con un error de falta de memoria. Usa en su lugar el guardado local de ALiVE Data.</Spanish>
+    <Chinese>關閉 Arma 本身的存檔功能，它可能因記憶體不足錯誤使遊戲當機。請改用 ALiVE 資料中的本機存檔。</Chinese>
+    <French>Désactive la sauvegarde d'Arma, qui peut faire planter le jeu avec une erreur de mémoire insuffisante. Utilisez plutôt la sauvegarde locale de Données ALiVE.</French>
+    <Portuguese>Desativa o salvamento do próprio Arma, que pode derrubar o jogo com um erro de falta de memória. Use o salvamento local em Dados do ALiVE no lugar.</Portuguese>
+    <Russian>Отключает собственное сохранение Arma, которое может обрушить игру с ошибкой нехватки памяти. Вместо него используйте локальное сохранение в «Данные ALiVE».</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_DISABLEMARKERS">
@@ -1205,10 +1215,15 @@ Sí: los guardias de los campamentos aleatorios de Colocación Militar y de la c
     <Portuguese>Desativar marcadores avançados:</Portuguese>
     <Russian>Отключить расширенные маркеры:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_DISABLEMARKERS_COMMENT">
-    <English>Disable persistent advanced Markers.</English>
-    <Chinesesimp>禁用持久的高级标记。</Chinesesimp>
-    <Spanish>Desactiva los marcadores avanzados persistentes.</Spanish>
+    <English>Turns off ALiVE's saved map markers and spot reports.</English>
+    <Chinesesimp>关闭 ALiVE 保存的地图标记和发现报告。</Chinesesimp>
+    <Spanish>Desactiva los marcadores de mapa y los informes de avistamiento guardados por ALiVE.</Spanish>
+    <Chinese>關閉 ALiVE 儲存的地圖標記和目標回報。</Chinese>
+    <French>Désactive les marqueurs de carte et les rapports de repérage sauvegardés d'ALiVE.</French>
+    <Portuguese>Desativa os marcadores de mapa e relatórios de avistamento salvos pelo ALiVE.</Portuguese>
+    <Russian>Отключает сохраняемые ALiVE маркеры на карте и SPOTREP.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_MARKERS_OWNMAP">
@@ -1370,10 +1385,15 @@ Sí: los guardias de los campamentos aleatorios de Colocación Militar y de la c
     <Portuguese>Desativar ações de admin:</Portuguese>
     <Russian>Отключить действия админа:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_DISABLEADMINACTIONS_COMMENT">
-    <English>Disable the ALiVE Admin Action functions.</English>
-    <Chinesesimp>禁用ALiVE管理动作功能。</Chinesesimp>
-    <Spanish>Desactiva las funciones de acciones de administrador de ALiVE.</Spanish>
+    <English>Admins don't get the ALiVE admin menu options.</English>
+    <Chinesesimp>管理员不会获得 ALiVE 管理菜单选项。</Chinesesimp>
+    <Spanish>Los admins no tienen las opciones de administrador en el menú de ALiVE.</Spanish>
+    <Chinese>管理員不會取得 ALiVE 管理選單選項。</Chinese>
+    <French>Les admins n'ont pas les options du menu admin ALiVE.</French>
+    <Portuguese>Os admins não recebem as opções do menu de admin do ALiVE.</Portuguese>
+    <Russian>Администраторы не получают админские пункты в меню ALiVE.</Russian>
 </Key>
 <Key ID="STR_ALIVE_DISABLEPLAYERLOG">
     <English>Disable Player Logistics:</English>
@@ -1395,10 +1415,15 @@ Sí: los guardias de los campamentos aleatorios de Colocación Militar y de la c
     <Portuguese>Distribuição da IA:</Portuguese>
     <Russian>Распределение ИИ:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_REQUIRES_ALIVE_AI_DISTRIBUTION_COMMENT">
-    <English>Activates dynamic AI distribution of all AI to any available headless clients.</English>
-    <Chinesesimp>激活动态AI分布,对于所有AI到任何可用的无头客户端。</Chinesesimp>
-    <Spanish>Activa la distribución dinámica de toda la IA entre los headless clients disponibles.</Spanish>
+    <English>Headless clients: the server hands its AI over to any headless clients that are connected.</English>
+    <Chinesesimp>无头客户端：服务器将其 AI 移交给已连接的无头客户端。</Chinesesimp>
+    <Spanish>Clientes headless: el servidor entrega su IA a los clientes headless que estén conectados.</Spanish>
+    <Chinese>無頭客戶端：伺服器將其 AI 交給任何已連線的無頭客戶端。</Chinese>
+    <French>Clients headless: le serveur confie son IA à tous les clients headless connectés.</French>
+    <Portuguese>Headless clients: o servidor repassa a IA dele para qualquer headless client conectado.</Portuguese>
+    <Russian>Headless-клиенты: сервер передаёт свой ИИ всем подключённым headless-клиентам.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALiVE_TABLET_MODEL">
@@ -1628,13 +1653,13 @@ Sí: los guardias de los campamentos aleatorios de Colocación Militar y de la c
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_OBJECTIVE_OBJECTS_COMMENT">
-    <English>Static / scenery objects (jammers, radars, antennas, satellite dishes, signal panels) to spawn around the module's position. Filterable picker shows currently-loaded classes from registered mods (vanilla A3 + DLCs + RHS + POOK SAM + Crows EW + Expanded Anti Air + Drongos Air Operations etc.). Filter cycle: All / Object Classes (comms+radar) / Static Data (signal panels). Override Edit field accepts free-text class names not surfaced by the picker.</English>
-    <Chinese>靜態/場景物件（干擾器、雷達、天線、衛星接收盤、訊號板）將生成於模組位置周圍。可篩選的選擇器顯示已載入mod的類別（原版A3 + DLC + RHS + POOK SAM + Crows EW + Expanded Anti Air + Drongos Air Operations等）。篩選循環：全部/物件類別（通訊+雷達）/靜態數據（訊號板）。覆寫編輯欄位接受選擇器未顯示的自訂類別名稱。</Chinese>
-    <Chinesesimp>静态/场景物件（干扰器、雷达、天线、卫星接收盘、信号板）将生成于模块位置周围。可筛选的选择器显示已加载mod的类别（原版A3 + DLC + RHS + POOK SAM + Crows EW + Expanded Anti Air + Drongos Air Operations等）。筛选循环：全部/物件类别（通讯+雷达）/静态数据（信号板）。覆写编辑栏位接受选择器未显示的自定义类别名称。</Chinesesimp>
-    <Spanish>Objetos estáticos / decorativos (interferidores, radares, antenas, antenas parabólicas, paneles de señales) para generar alrededor de la posición del módulo. El selector filtrable muestra las clases actualmente cargadas de los mods registrados (A3 vanilla + DLCs + RHS + POOK SAM + Crows EW + Expanded Anti Air + Drongos Air Operations, etc.). Ciclo de filtro: Todos / Clases de objetos (comunicaciones+radar) / Datos estáticos (paneles de señales). El campo Sustituir acepta nombres de clase en texto libre no listados por el selector.</Spanish>
-    <French>Objets statiques / décoratifs (brouilleurs, radars, antennes, paraboles, panneaux de signaux) à générer autour de la position du module. Le sélecteur filtrable affiche les classes actuellement chargées des mods enregistrés (A3 vanilla + DLC + RHS + POOK SAM + Crows EW + Expanded Anti Air + Drongos Air Operations, etc.). Cycle de filtre: Tous / Classes d'objets (comm+radar) / Données statiques (panneaux de signaux). Le champ Remplacer accepte des noms de classes en texte libre non listés par le sélecteur.</French>
-    <Portuguese>Objetos estáticos / cenário (interferidores, radares, antenas, antenas parabólicas, painéis de sinal) para gerar ao redor da posição do módulo. O seletor filtrável mostra as classes carregadas atualmente dos mods registados (A3 vanilla + DLCs + RHS + POOK SAM + Crows EW + Expanded Anti Air + Drongos Air Operations, etc.). Ciclo de filtro: Todos / Classes de objetos (comunicações+radar) / Dados estáticos (painéis de sinal). O campo Substituir aceita nomes de classes em texto livre não listados pelo seletor.</Portuguese>
-    <Russian>Статические / декоративные объекты (глушилки, радары, антенны, спутниковые тарелки, сигнальные панели) для размещения вокруг позиции модуля. Фильтруемый выбор показывает загруженные классы из зарегистрированных модов (A3 vanilla + DLC + RHS + POOK SAM + Crows EW + Expanded Anti Air + Drongos Air Operations и т.д.). Цикл фильтра: Все / Классы объектов (связь+радар) / Статические данные (сигнальные панели). Поле Переопределение принимает свободные имена классов, не отображаемые в селекторе.</Russian>
+    <English>Scenery to place around the module, such as jammers, radars, antennas, satellite dishes and signal panels. The list shows what your loaded mods have, and the button at the top narrows it down. Type class names that aren't listed into the override field.</English>
+    <Chinese>放置在模組周圍的場景物件，例如干擾器、雷達、天線、衛星天線盤和信號板。清單顯示你已載入模組提供的項目，頂端按鈕可縮小範圍。清單中沒有的類別名稱請輸入覆寫欄位。</Chinese>
+    <Chinesesimp>放置在模块周围的场景物件，例如干扰器、雷达、天线、卫星天线和信号板。列表显示你已加载模组中的内容，顶部按钮可缩小范围。列表中没有的类名请填入覆写栏。</Chinesesimp>
+    <Spanish>Elementos decorativos que colocar alrededor del módulo, como inhibidores, radares, antenas, parabólicas y paneles de señalización. La lista muestra lo que tienen tus mods cargados, y el botón de arriba la acota. Escribe en el campo manual los nombres de clase que no aparezcan en la lista.</Spanish>
+    <French>Décor à placer autour du module, comme des brouilleurs, radars, antennes, paraboles et panneaux de signalisation. La liste montre ce que vos mods chargés proposent, et le bouton du haut la restreint. Saisissez dans le champ de remplacement les noms de classes absents de la liste.</French>
+    <Portuguese>Objetos estáticos / cenário (interferidores, radares, antenas, antenas parabólicas, painéis de sinal) para gerar ao redor da posição do módulo. O seletor filtrável mostra as classes carregadas atualmente dos mods registrados (A3 vanilla + DLCs + RHS + POOK SAM + Crows EW + Expanded Anti Air + Drongos Air Operations, etc.). Ciclo de filtro: Todos / Classes de objetos (comunicações+radar) / Dados estáticos (painéis de sinal). O campo Substituir aceita nomes de classes em texto livre não listados pelo seletor.</Portuguese>
+    <Russian>Декорации для размещения вокруг модуля: подавители, радары, антенны, спутниковые тарелки и сигнальные полотнища. В списке показано то, что есть в загруженных модах, а кнопка сверху сужает выбор. Названия классов, которых нет в списке, впишите в поле «Дополнительные классы».</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_OBJECTIVE_OVERRIDE">

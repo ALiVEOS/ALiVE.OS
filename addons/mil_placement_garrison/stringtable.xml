@@ -32,10 +32,15 @@
     <Portuguese>Ativar depuração:</Portuguese>
     <Russian>Включить отладку:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SPEMP_DEBUG_COMMENT">
-    <English>Enables SPEMP Module Debug</English>
-    <Chinesesimp>启用CMP模块调试</Chinesesimp>
-    <Spanish>Activa la depuración del módulo SPEMP</Spanish>
+    <English>Writes what this module placed, and where, to the RPT.</English>
+    <Chinesesimp>将本模块放置了什么以及放置在哪里写入 RPT。</Chinesesimp>
+    <Spanish>Escribe en el RPT qué ha colocado este módulo y dónde.</Spanish>
+    <Chinese>將本模組放置了什麼、放在哪裡寫入 RPT。</Chinese>
+    <French>Écrit dans le RPT ce que ce module a placé, et où.</French>
+    <Portuguese>Grava no RPT o que este módulo posicionou e onde.</Portuguese>
+    <Russian>Записывает в RPT, что и где разместил этот модуль.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SPEMP_FACTION">
@@ -67,10 +72,15 @@
     <Portuguese>Prioridade do objetivo:</Portuguese>
     <Russian>Приоритет объекта:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SPEMP_PRIORITY_COMMENT">
-    <English>Priority of the custom objective. Used by OPCOM and others for target evaluation</English>
-    <Chinesesimp>自定义目标的优先级,用于OPCOM和其他目标评估</Chinesesimp>
-    <Spanish>Prioridad del objetivo personalizado. La usan OPCOM y otros para evaluar objetivos</Spanish>
+    <English>A number stored with this objective. AI Commanders don't use Military Garrison objectives, so it changes nothing in play.</English>
+    <Chinesesimp>与此目标一起保存的一个数字。AI 指挥官不使用军事驻军目标，因此它在游戏中不会有任何变化。</Chinesesimp>
+    <Spanish>Un número que se guarda con este objetivo. Los Comandantes IA no usan los objetivos de Guarnición militar, así que no cambia nada en la partida.</Spanish>
+    <Chinese>與此目標一併儲存的數字。AI 指揮官不使用軍事駐軍目標，因此對遊戲沒有任何影響。</Chinese>
+    <French>Un nombre enregistré avec cet objectif. Les commandants IA n'utilisent pas les objectifs de Garnison militaire: il ne change donc rien en jeu.</French>
+    <Portuguese>Um número salvo com este objetivo. Os Comandantes IA não usam objetivos de Guarnição militar, então não muda nada no jogo.</Portuguese>
+    <Russian>Число, хранящееся вместе с этим объектом. ИИ-командиры не используют объекты «Военный гарнизон», поэтому на игру оно не влияет.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SPEMP_SIZE">
@@ -82,10 +92,15 @@
     <Portuguese>Tamanho do objetivo:</Portuguese>
     <Russian>Размер объекта:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SPEMP_SIZE_COMMENT">
-    <English>Size of the custom objective. Used by OPCOM and others for target evaluation</English>
-    <Chinesesimp>自定义目标的大小。用于OPCOM和其他目标评估</Chinesesimp>
-    <Spanish>Tamaño del objetivo personalizado. Lo usan OPCOM y otros para evaluar objetivos</Spanish>
+    <English>How far from the module, in metres, the garrison looks for CBA AI Building Positions. AI Commanders don't use Military Garrison objectives.</English>
+    <Chinesesimp>驻军从模块向外多远（米）内寻找 CBA AI 建筑位置。AI 指挥官不使用军事驻军目标。</Chinesesimp>
+    <Spanish>A qué distancia del módulo, en metros, busca la guarnición las posiciones de edificio de IA de CBA. Los Comandantes IA no usan los objetivos de Guarnición militar.</Spanish>
+    <Chinese>駐軍從模組起算多遠（公尺）內尋找 CBA AI 建築位置。AI 指揮官不使用軍事駐軍目標。</Chinese>
+    <French>Distance depuis le module, en mètres, à laquelle la garnison cherche des positions de bâtiments CBA AI. Les commandants IA n'utilisent pas les objectifs de Garnison militaire.</French>
+    <Portuguese>A que distância do módulo, em metros, a guarnição procura CBA AI Building Positions. Os Comandantes IA não usam objetivos de Guarnição militar.</Portuguese>
+    <Russian>На каком расстоянии от модуля в метрах гарнизон ищет позиции зданий CBA AI. ИИ-командиры не используют объекты «Военный гарнизон».</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SPEMP_CUSTOM_INFANTRY_CLASS">
@@ -107,10 +122,15 @@
     <Portuguese>Comportamento da IA do grupo:</Portuguese>
     <Russian>Поведение ИИ группы пехоты:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SPEMP_CUSTOM_INFANTRY_BEHAVIOUR_COMMENT">
-    <English>A group's behaviour determines how it is units move from one point to another, behave when idle, and how they engage an enemy.</English>
-    <Chinesesimp>一个团队的行为决定了它的单位如何从一个点移动到另一个点，空闲时的行为，以及他们如何与敌人交战</Chinesesimp>
-    <Spanish>El comportamiento de un grupo determina cómo se desplazan sus unidades de un punto a otro, cómo actúan cuando están inactivas y cómo entran en combate.</Spanish>
+    <English>How alert the group is when it starts: how it moves, how it waits and how it reacts to contact.</English>
+    <Chinesesimp>小组开始时的警觉程度：如何移动、如何等待以及遇敌时如何反应。</Chinesesimp>
+    <Spanish>El nivel de alerta del grupo al empezar: cómo se mueve, cómo espera y cómo reacciona al contacto.</Spanish>
+    <Chinese>群組開始時的警戒程度：移動方式、等待方式以及遇敵反應。</Chinese>
+    <French>Niveau d'alerte du groupe au départ: sa façon de se déplacer, d'attendre et de réagir au contact.</French>
+    <Portuguese>O quão alerta o grupo está no começo: como se move, como espera e como reage ao contato.</Portuguese>
+    <Russian>Насколько настороже группа в начале: как она движется, как ждёт и как реагирует на контакт.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SPEMP_CUSTOM_INFANTRY_CLASS_COMMENT">

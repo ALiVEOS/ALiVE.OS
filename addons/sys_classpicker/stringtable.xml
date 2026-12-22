@@ -46,8 +46,15 @@ Collect classnames for settings that ask for them, by looking at things instead 
     <Portuguese>Coletar:</Portuguese>
     <Russian>Собирать:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CLASSPICKER_KINDS_COMMENT">
-    <English>What to label and collect. Buildings for garrison positions and strategic house lists, Vehicles and Units for the blacklists. Aiming at a soldier also picks up the group he was spawned from.</English>
+    <English>What to label and collect. Buildings for garrison positions and strategic house lists, Vehicles and Units for the blacklists. Aiming at a soldier also picks up the group they were spawned from.</English>
+    <Chinesesimp>要标注和收集什么。建筑用于驻防位置和战略房屋清单，载具和单位用于黑名单。瞄准士兵还会同时选取他所属的生成小组。</Chinesesimp>
+    <Chinese>要標示和收集什麼。建築用於駐防位置和戰略房屋清單，載具和單位用於黑名單。瞄準士兵時也會記下生成他的小組。</Chinese>
+    <Spanish>Qué etiquetar y recoger. Edificios para posiciones de guarnición y listas de casas estratégicas, Vehículos y Unidades para las listas negras. Al apuntar a un soldado también se recoge el grupo del que apareció.</Spanish>
+    <French>Ce qu'il faut étiqueter et collecter. Bâtiments pour les positions de garnison et les listes de maisons stratégiques, Véhicules et Unités pour les listes noires. Viser un soldat relève aussi le groupe dont il est issu.</French>
+    <Portuguese>O que rotular e coletar. Edifícios para posições de guarnição e listas de casas estratégicas, Veículos e Unidades para as listas negras. Mirar num soldado também captura o grupo do qual ele foi gerado.</Portuguese>
+    <Russian>Что подписывать и собирать. Здания - для позиций гарнизона и списков стратегических домов, техника и юниты - для чёрных списков. Наведение на солдата добавляет и группу, из которой он заспавнен.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CLASSPICKER_RADIUS">

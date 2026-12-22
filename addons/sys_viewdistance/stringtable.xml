@@ -42,10 +42,15 @@
     <Portuguese>Distância máx. de visão (m):</Portuguese>
     <Russian>Макс. дальность видимости (м):</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_VDIST_MAX_COMMENT">
-    <English>Maximum view distance allowed in Game</English>
-    <Chinesesimp>在游戏中允许的视距最大值</Chinesesimp>
-    <Spanish>Distancia de visión máxima permitida en el juego</Spanish>
+    <English>The highest view distance players can use, in metres. Anyone above it is lowered. Blank means 15000.</English>
+    <Chinesesimp>玩家可使用的最大视距（米）。超过者会被调低。留空表示 15000。</Chinesesimp>
+    <Spanish>La distancia de visión máxima que pueden usar los jugadores, en metros. A quien la supere se le baja. En blanco significa 15000.</Spanish>
+    <Chinese>玩家可使用的最大視距（公尺）。超過者會被調低。留空代表 15000。</Chinese>
+    <French>Distance d'affichage maximale utilisable par les joueurs, en mètres. Quiconque la dépasse est abaissé. Vide signifie 15000.</French>
+    <Portuguese>A maior distância de visão que os jogadores podem usar, em metros. Quem estiver acima é reduzido. Em branco significa 15000.</Portuguese>
+    <Russian>Наибольшая дальность видимости, доступная игрокам, в метрах. Всё, что выше, уменьшается. Пустое поле означает 15000.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_OVDIST">
@@ -152,10 +157,15 @@
     <Portuguese>Grade máx. do terreno:</Portuguese>
     <Russian>Макс. сетка местности:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_TGRID_MAX_COMMENT">
-    <English>Maximum Terrain Grid allowed in Game 1 Low -> 5 High</English>
-    <Chinesesimp>游戏中允许的最大地形网格 1低 -> 5高</Chinesesimp>
-    <Spanish>Cuadrícula de terreno máxima permitida en el juego, 1 baja -> 5 alta</Spanish>
+    <English>The highest terrain detail players can use, from 1 (low) to 5 (high). Set it equal to the minimum to give everyone the same.</English>
+    <Chinesesimp>玩家可使用的最高地形细节，从 1（低）到 5（高）。设为与最小值相同可让所有人一致。</Chinesesimp>
+    <Spanish>El detalle de terreno máximo que pueden usar los jugadores, de 1 (bajo) a 5 (alto). Ponlo igual que el mínimo para que todos tengan el mismo.</Spanish>
+    <Chinese>玩家可使用的最高地形細節，1（低）到 5（高）。設為與最低值相同即可讓所有人一致。</Chinese>
+    <French>Niveau de détail du terrain le plus haut que les joueurs peuvent utiliser, de 1 (faible) à 5 (élevé). Mettez-le égal au minimum pour donner le même à tous.</French>
+    <Portuguese>O maior detalhe de terreno que os jogadores podem usar, de 1 (baixo) a 5 (alto). Deixe igual ao mínimo para todos terem o mesmo.</Portuguese>
+    <Russian>Наибольшая детализация местности, доступная игрокам, от 1 (низкая) до 5 (высокая). Сделайте её равной минимуму, чтобы у всех было одинаково.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_TGRID_MIN">
@@ -167,10 +177,15 @@
     <Portuguese>Grade mín. do terreno:</Portuguese>
     <Russian>Мин. сетка местности:</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_TGRID_MIN_COMMENT">
-    <English>Minimum Terrain Grid allowed in Game 1 Low -> 5 High</English>
-    <Chinesesimp>游戏中允许的最小地形网格 1低 -> 5高</Chinesesimp>
-    <Spanish>Cuadrícula de terreno mínima permitida en el juego, 1 baja -> 5 alta</Spanish>
+    <English>The lowest terrain detail players can use, from 1 (low) to 5 (high).</English>
+    <Chinesesimp>玩家可使用的最低地形细节，从 1（低）到 5（高）。</Chinesesimp>
+    <Spanish>El detalle de terreno mínimo que pueden usar los jugadores, de 1 (bajo) a 5 (alto).</Spanish>
+    <Chinese>玩家可使用的最低地形細節，1（低）到 5（高）。</Chinese>
+    <French>Niveau de détail du terrain le plus bas que les joueurs peuvent utiliser, de 1 (faible) à 5 (élevé).</French>
+    <Portuguese>O menor detalhe de terreno que os jogadores podem usar, de 1 (baixo) a 5 (alto).</Portuguese>
+    <Russian>Наименьшая детализация местности, доступная игрокам, от 1 (низкая) до 5 (высокая).</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_VDIST_ERROR1">

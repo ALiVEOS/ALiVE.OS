@@ -189,14 +189,15 @@
     <Portuguese>Origem da logística</Portuguese>
     <Russian>Источник снабжения</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_GROUND_LOGISTICSSOURCE_DESC">
-    <English>Where the supply truck comes from.</English>
-    <Chinesesimp>补给卡车的出发地。</Chinesesimp>
-    <Chinese>補給卡車的出發地。</Chinese>
-    <Spanish>De dónde sale el camión de suministros.</Spanish>
-    <French>D'où part le camion de ravitaillement.</French>
-    <Portuguese>De onde vem o caminhão de suprimentos.</Portuguese>
-    <Russian>Откуда выезжает грузовик снабжения.</Russian>
+    <English>Where the supply truck comes from. Static: the Military Logistics base. Dynamic: a nearby friendly objective.</English>
+    <Chinesesimp>补给卡车从哪里出发。固定：军事后勤基地。动态：附近的友方目标。</Chinesesimp>
+    <Chinese>補給卡車的來源。靜態：軍事後勤基地。動態：附近的友方目標。</Chinese>
+    <Spanish>De dónde sale el camión de suministros. Estático: la base de Logística militar. Dinámico: un objetivo aliado cercano.</Spanish>
+    <French>D'où vient le camion de ravitaillement. Statique: la base de Logistique militaire. Dynamique: un objectif ami proche.</French>
+    <Portuguese>De onde vem o caminhão de suprimentos. Fixo: a base da Logística militar. Dinâmico: um objetivo aliado próximo.</Portuguese>
+    <Russian>Откуда выезжает грузовик снабжения. Постоянный: база военной логистики. Динамический: ближайший дружественный объект.</Russian>
 </Key>
 <Key ID="STR_ALIVE_GROUND_SOURCE_STATIC">
     <English>Static (LOGCOM Base)</English>
