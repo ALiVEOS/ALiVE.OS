@@ -27,9 +27,9 @@
             <English>Use module settings</English>
                     <Chinesesimp>使用模块设置</Chinesesimp>
             <Chinese>使用模組設定</Chinese>
-            <Spanish>Usar ajustes del módulo</Spanish>
-            <French>Utiliser les réglages du module</French>
-            <Portuguese>Usar configurações do módulo</Portuguese>
+            <Spanish>Ajustes del módulo</Spanish>
+            <French>Réglages du module</French>
+            <Portuguese>Config. do módulo</Portuguese>
             <Russian>Настройки модуля</Russian>
 </Key>
         <!-- AI-translated; native-speaker review welcome -->
@@ -1193,7 +1193,7 @@ Sí: los guardias de los campamentos aleatorios de Colocación Militar y de la c
     <Chinese>停用預設單人存檔：</Chinese>
     <French>Désactiver la sauvegarde solo:</French>
     <Portuguese>Desativar save padrão no SP:</Portuguese>
-    <Russian>Отключить стандартное SP-сохранение:</Russian>
+    <Russian>Отключить SP-сохранение:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_DISABLESAVE_COMMENT">
@@ -1213,7 +1213,7 @@ Sí: los guardias de los campamentos aleatorios de Colocación Militar y de la c
     <Chinese>停用進階標記：</Chinese>
     <French>Désactiver les marqueurs avancés:</French>
     <Portuguese>Desativar marcadores avançados:</Portuguese>
-    <Russian>Отключить расширенные маркеры:</Russian>
+    <Russian>Откл. расширенные маркеры:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_DISABLEMARKERS_COMMENT">
@@ -1233,7 +1233,7 @@ Sí: los guardias de los campamentos aleatorios de Colocación Militar y de la c
     <Chinese>進階標記僅顯示於自己的地圖：</Chinese>
     <French>Marqueurs avancés: sa carte seule:</French>
     <Portuguese>Marc. avançados só no próprio mapa:</Portuguese>
-    <Russian>Расш. маркеры только на своей карте:</Russian>
+    <Russian>Маркеры только на своей карте:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_MARKERS_OWNMAP_COMMENT">
@@ -1263,7 +1263,7 @@ Sí: los guardias de los campamentos aleatorios de Colocación Militar y de la c
     <Chinese>是：玩家放置的一般地圖標記和線條只顯示在自己的地圖上。隊友在任何頻道都看不到。若上方設為「是，平板顯示全部」，開啟 ALiVE 平板時仍會顯示。僅在設定了「進階標記僅顯示於自己的地圖」時有效。</Chinese>
     <French>Oui: les marqueurs et lignes de carte normaux qu'un joueur place n'apparaissent que sur sa propre carte. Ses coéquipiers ne les voient sur aucun canal. Avec "Oui, la tablette montre tout" ci-dessus, ils s'affichent quand même tant que la tablette ALiVE est ouverte. Fonctionne seulement quand Marqueurs avancés: sa carte seule est activé.</French>
     <Portuguese>Sim: os marcadores e linhas normais que um jogador coloca no mapa aparecem só no próprio mapa. Os companheiros não os veem, em nenhum canal. Com "Sim, o tablet mostra tudo" acima, eles ainda aparecem enquanto o Tablet ALiVE está aberto. Só funciona quando Marc. avançados só no próprio mapa está definido.</Portuguese>
-    <Russian>Да: обычные маркеры и линии на карте, поставленные игроком, видны только на его карте. Товарищи их не видят ни в одном канале. С вариантом выше «Да, планшет показывает всё» они всё же видны, пока открыт планшет ALiVE. Работает, только если задано «Расш. маркеры только на своей карте».</Russian>
+    <Russian>Да: обычные маркеры и линии на карте, поставленные игроком, видны только на его карте. Товарищи их не видят ни в одном канале. С вариантом выше «Да, планшет показывает всё» они всё же видны, пока открыт планшет ALiVE. Работает, только если задано «Маркеры только на своей карте».</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_MARKERS_OWNMAP_OFF">
@@ -1359,11 +1359,11 @@ Sí: los guardias de los campamentos aleatorios de Colocación Militar y de la c
 <Key ID="STR_ALIVE_PERFATSTART">
     <English>Performance Monitoring at Start:</English>
     <Chinesesimp>开局时进行性能监测:</Chinesesimp>
-    <Spanish>Supervisión de rendimiento al inicio:</Spanish>
+    <Spanish>Rendimiento desde el inicio:</Spanish>
     <Chinese>啟動時效能監控：</Chinese>
     <French>Suivi des performances au départ:</French>
     <Portuguese>Monitorar desempenho desde o início:</Portuguese>
-    <Russian>Мониторинг производительности на старте:</Russian>
+    <Russian>Мониторинг с начала миссии:</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PERFATSTART_COMMENT">
@@ -2334,12 +2334,12 @@ Sí: los guardias de los campamentos aleatorios de Colocación Militar y de la c
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HINT_ACCESS_DESC">
     <English>%3C2ISTAR%4, %3Player Logistics%4, %3Combat Support%4 and %3Recruitment%4 each have three access settings in Eden. Left at their defaults, every player can use the module.%1%1%2%3Minimum Rank%4: Any lets everyone in. Group leaders only keeps it for the leader of each group. A rank keeps it for that rank and above.%1%2%3Allowed Slots%4: a comma separated list. Each entry matches a unit's variable name, its role description (part of it is enough) or its group's callsign, ignoring case.%1%2%3Access Condition%4: optional SQF that must also return true. It runs on the player's own machine, with _caller as the player.%1%1With both Minimum Rank and Allowed Slots set, meeting either one is enough. A player who is refused is told who the module is kept for.</English>
-    <Chinesesimp>%3C2ISTAR%4、%3玩家战斗后勤%4、%3玩家战斗支援%4和%3招募%4在 Eden 中各有三项访问设置。保持默认值时，所有玩家都可以使用该模块。%1%1%2%3Minimum Rank%4：Any 允许所有人使用。Group leaders only 仅限每个小组的组长使用。选择某个军衔则仅限该军衔及以上使用。%1%2%3Allowed Slots%4：以逗号分隔的列表。每一项匹配单位的变量名、其角色描述（部分即可）或其小组呼号，不区分大小写。%1%2%3Access Condition%4：可选的 SQF，也必须返回 true。它在玩家自己的机器上运行，_caller 即该玩家。%1%1同时设置 Minimum Rank 和 Allowed Slots 时，满足其中之一即可。被拒绝的玩家会被告知该模块限定给谁使用。</Chinesesimp>
-    <Chinese>%3C2ISTAR%4、%3玩家戰鬥後勤%4、%3玩家戰鬥支援%4和%3招募%4在 Eden 中各有三項存取設定。保持預設值時，所有玩家都可以使用該模組。%1%1%2%3Minimum Rank%4：Any 允許所有人使用。Group leaders only 僅限每個小組的組長使用。選擇某個軍銜則僅限該軍銜及以上使用。%1%2%3Allowed Slots%4：以逗號分隔的清單。每一項比對單位的變數名稱、其角色描述（部分即可）或其小組呼號，不區分大小寫。%1%2%3Access Condition%4：選用的 SQF，也必須傳回 true。它在玩家自己的電腦上執行，_caller 即該玩家。%1%1同時設定 Minimum Rank 與 Allowed Slots 時，符合其中之一即可。被拒絕的玩家會被告知該模組限定給誰使用。</Chinese>
-    <Spanish>%3C2ISTAR%4, %3Logística de combate del jugador%4, %3Apoyo de combate%4 y %3Reclutamiento%4 tienen cada uno tres ajustes de acceso en Eden. Con los valores por defecto, cualquier jugador puede usar el módulo.%1%1%2%3Minimum Rank%4: Any deja entrar a todos. Group leaders only lo reserva al líder de cada grupo. Un rango lo reserva a ese rango y superiores.%1%2%3Allowed Slots%4: una lista separada por comas. Cada entrada coincide con el nombre de variable de la unidad, su descripción de rol (basta una parte) o el indicativo de su grupo, sin distinguir mayúsculas.%1%2%3Access Condition%4: SQF opcional que también debe devolver true. Se ejecuta en la máquina del propio jugador, con _caller como el jugador.%1%1Con Minimum Rank y Allowed Slots configurados, basta con cumplir uno de los dos. A un jugador rechazado se le indica para quién está reservado el módulo.</Spanish>
-    <French>%3C2ISTAR%4, %3Logistique de combat joueur%4, %3Soutien de combat%4 et %3Recrutement%4 ont chacun trois réglages d'accès dans Eden. Avec les valeurs par défaut, tout joueur peut utiliser le module.%1%1%2%3Minimum Rank%4: Any laisse entrer tout le monde. Group leaders only le réserve au chef de chaque groupe. Un grade le réserve à ce grade et au-dessus.%1%2%3Allowed Slots%4: une liste séparée par des virgules. Chaque entrée correspond au nom de variable d'une unité, à sa description de rôle (une partie suffit) ou à l'indicatif de son groupe, sans tenir compte de la casse.%1%2%3Access Condition%4: SQF facultatif qui doit aussi renvoyer true. Il s'exécute sur la machine du joueur, avec _caller pour le joueur.%1%1Si Minimum Rank et Allowed Slots sont tous deux réglés, remplir l'un des deux suffit. Un joueur refusé apprend à qui le module est réservé.</French>
+    <Chinesesimp>%3C2ISTAR%4、%3玩家战斗后勤%4、%3玩家战斗支援%4和%3招募%4在 Eden 中各有三项访问设置。保持默认值时，所有玩家都可以使用该模块。%1%1%2%3最低军衔%4：Any 允许所有人使用。Group leaders only 仅限每个小组的组长使用。选择某个军衔则仅限该军衔及以上使用。%1%2%3允许的位置%4：以逗号分隔的列表。每一项匹配单位的变量名、其角色描述（部分即可）或其小组呼号，不区分大小写。%1%2%3访问条件%4：可选的 SQF，也必须返回 true。它在玩家自己的机器上运行，_caller 即该玩家。%1%1同时设置 Minimum Rank 和 Allowed Slots 时，满足其中之一即可。被拒绝的玩家会被告知该模块限定给谁使用。</Chinesesimp>
+    <Chinese>%3C2ISTAR%4、%3玩家戰鬥後勤%4、%3玩家戰鬥支援%4和%3招募%4在 Eden 中各有三項存取設定。保持預設值時，所有玩家都可以使用該模組。%1%1%2%3最低階級%4：Any 允許所有人使用。Group leaders only 僅限每個小組的組長使用。選擇某個軍銜則僅限該軍銜及以上使用。%1%2%3允許的欄位%4：以逗號分隔的清單。每一項比對單位的變數名稱、其角色描述（部分即可）或其小組呼號，不區分大小寫。%1%2%3存取條件%4：選用的 SQF，也必須傳回 true。它在玩家自己的電腦上執行，_caller 即該玩家。%1%1同時設定 Minimum Rank 與 Allowed Slots 時，符合其中之一即可。被拒絕的玩家會被告知該模組限定給誰使用。</Chinese>
+    <Spanish>%3C2ISTAR%4, %3Logística de combate del jugador%4, %3Apoyo de combate%4 y %3Reclutamiento%4 tienen cada uno tres ajustes de acceso en Eden. Con los valores por defecto, cualquier jugador puede usar el módulo.%1%1%2%3Rango mínimo%4: Any deja entrar a todos. Group leaders only lo reserva al líder de cada grupo. Un rango lo reserva a ese rango y superiores.%1%2%3Puestos permitidos%4: una lista separada por comas. Cada entrada coincide con el nombre de variable de la unidad, su descripción de rol (basta una parte) o el indicativo de su grupo, sin distinguir mayúsculas.%1%2%3Condición de acceso%4: SQF opcional que también debe devolver true. Se ejecuta en la máquina del propio jugador, con _caller como el jugador.%1%1Con Minimum Rank y Allowed Slots configurados, basta con cumplir uno de los dos. A un jugador rechazado se le indica para quién está reservado el módulo.</Spanish>
+    <French>%3C2ISTAR%4, %3Logistique de combat joueur%4, %3Soutien de combat%4 et %3Recrutement%4 ont chacun trois réglages d'accès dans Eden. Avec les valeurs par défaut, tout joueur peut utiliser le module.%1%1%2%3Grade minimum%4: Any laisse entrer tout le monde. Group leaders only le réserve au chef de chaque groupe. Un grade le réserve à ce grade et au-dessus.%1%2%3Emplacements autorisés%4: une liste séparée par des virgules. Chaque entrée correspond au nom de variable d'une unité, à sa description de rôle (une partie suffit) ou à l'indicatif de son groupe, sans tenir compte de la casse.%1%2%3Condition d'accès%4: SQF facultatif qui doit aussi renvoyer true. Il s'exécute sur la machine du joueur, avec _caller pour le joueur.%1%1Si Minimum Rank et Allowed Slots sont tous deux réglés, remplir l'un des deux suffit. Un joueur refusé apprend à qui le module est réservé.</French>
     <Portuguese>%3C2ISTAR%4, %3Logística de combate do jogador%4, %3Apoio de combate%4 e %3Recrutamento%4 têm cada um três configurações de acesso no Eden. Com os valores padrão, qualquer jogador pode usar o módulo.%1%1%2%3Patente mínima%4: Qualquer deixa todos entrarem. Somente líderes de grupo reserva o módulo ao líder de cada grupo. Uma patente o reserva para essa patente e acima.%1%2%3Vagas permitidas%4: uma lista separada por vírgulas. Cada entrada corresponde ao nome de variável da unidade, à sua descrição de função (basta uma parte) ou ao indicativo do seu grupo, sem diferenciar maiúsculas.%1%2%3Condição de acesso%4: SQF opcional que também deve retornar true. É executado na máquina do próprio jogador, com _caller como o jogador.%1%1Com Patente mínima e Vagas permitidas definidas, basta cumprir um dos dois. Um jogador recusado é informado para quem o módulo está reservado.</Portuguese>
-    <Russian>%3C2ISTAR%4, %3Боевое снабжение игрока%4, %3Боевая поддержка%4 и %3Вербовка%4 имеют по три настройки доступа в Eden. По умолчанию модулем может пользоваться любой игрок.%1%1%2%3Minimum Rank%4: Any пускает всех. Group leaders only оставляет модуль командиру каждой группы. Звание оставляет его для этого звания и выше.%1%2%3Allowed Slots%4: список через запятую. Каждая запись совпадает с именем переменной юнита, описанием его роли (достаточно части) или позывным его группы, без учёта регистра.%1%2%3Access Condition%4: необязательный SQF, который тоже должен вернуть true. Он выполняется на машине самого игрока, где _caller означает игрока.%1%1Если заданы и Minimum Rank, и Allowed Slots, достаточно выполнить одно из двух. Игроку, получившему отказ, сообщают, для кого предназначен модуль.</Russian>
+    <Russian>%3C2ISTAR%4, %3Боевое снабжение игрока%4, %3Боевая поддержка%4 и %3Вербовка%4 имеют по три настройки доступа в Eden. По умолчанию модулем может пользоваться любой игрок.%1%1%2%3Минимальное звание%4: Any пускает всех. Group leaders only оставляет модуль командиру каждой группы. Звание оставляет его для этого звания и выше.%1%2%3Разрешённые слоты%4: список через запятую. Каждая запись совпадает с именем переменной юнита, описанием его роли (достаточно части) или позывным его группы, без учёта регистра.%1%2%3Условие доступа%4: необязательный SQF, который тоже должен вернуть true. Он выполняется на машине самого игрока, где _caller означает игрока.%1%1Если заданы и Minimum Rank, и Allowed Slots, достаточно выполнить одно из двух. Игроку, получившему отказ, сообщают, для кого предназначен модуль.</Russian>
 </Key>
 <Key ID="STR_ALIVE_HINT_ACCESS_TIP">
     <English>A logged-in admin can always use the module, so a mission can't lock its maker out. A condition with an error lets nobody in and is written once to the RPT.</English>
@@ -2495,9 +2495,9 @@ Sí: los guardias de los campamentos aleatorios de Colocación Militar y de la c
     <English>With ACE loaded, C2ISTAR is also in the ACE self-interaction menu, under %3ALiVE%4, then %3C2ISTAR%4.%1%2Select C2ISTAR itself to open its menu of tablets, or go straight to one: %3Personnel%4, %3Intel%4, %3Tasks%4 or %3Operations%4.%1%2The same access rules apply as in the ALiVE menu. The player needs an allowed role and an access item. That can be the item set on the C2ISTAR module, a laser designator by default, a custom access item or the ALiVE tablet.</English>
     <Chinesesimp>加载 ACE 时，C2ISTAR 也位于 ACE 自我互动菜单中，在%3ALiVE%4下的%3C2ISTAR%4。%1%2选择 C2ISTAR 本身可打开其平板菜单，或直接进入某一项：%3人员%4、%3情报%4、%3任务%4或%3行动%4。%1%2访问规则与 ALiVE 菜单相同。玩家需要拥有允许的角色和访问物品。访问物品可以是 C2ISTAR 模块上设定的物品（默认为激光指示器）、自定义访问物品或 ALiVE 平板。</Chinesesimp>
     <Chinese>載入 ACE 時，C2ISTAR 也位於 ACE 自我互動選單中，在%3ALiVE%4下的%3C2ISTAR%4。%1%2選取 C2ISTAR 本身可開啟其平板選單，或直接前往：%3人員%4、%3情報%4、%3任務%4或%3行動%4。%1%2存取規則與 ALiVE 選單相同。玩家需要允許的角色和一件存取物品。可以是 C2ISTAR 模組上設定的物品（預設為雷射指示器）、自訂存取物品或 ALiVE 平板。</Chinese>
-    <Spanish>Con ACE cargado, C2ISTAR también está en el menú de autointeracción de ACE, en %3ALiVE%4 y luego %3C2ISTAR%4.%1%2Selecciona C2ISTAR para abrir su menú de tabletas, o ve directamente a una: %3Personnel%4, %3Intel%4, %3Tasks%4 u %3Operations%4.%1%2Se aplican las mismas reglas de acceso que en el menú de ALiVE. El jugador necesita una función permitida y un objeto de acceso. Puede ser el objeto fijado en el módulo C2ISTAR (por defecto un designador láser), un objeto de acceso personalizado o la tableta de ALiVE.</Spanish>
-    <French>Avec ACE chargé, C2ISTAR figure aussi dans le menu d'interaction sur soi ACE, sous %3ALiVE%4, puis %3C2ISTAR%4.%1%2Sélectionnez C2ISTAR lui-même pour ouvrir son menu de tablettes, ou allez directement à l'une d'elles: %3Personnel%4, %3Intel%4, %3Tasks%4 ou %3Operations%4.%1%2Les mêmes règles d'accès que dans le menu ALiVE s'appliquent. Le joueur a besoin d'un rôle autorisé et d'un objet d'accès. Il peut s'agir de l'objet défini sur le module C2ISTAR, un désignateur laser par défaut, d'un objet d'accès personnalisé ou de la tablette ALiVE.</French>
-    <Portuguese>Com o ACE carregado, o C2ISTAR também fica no menu de autointeração do ACE, em %3ALiVE%4, depois %3C2ISTAR%4.%1%2Selecione o próprio C2ISTAR para abrir o menu de tablets, ou vá direto a um: %3Personnel%4, %3Intel%4, %3Tasks%4 ou %3Operations%4.%1%2Valem as mesmas regras de acesso do menu do ALiVE. O jogador precisa de uma função permitida e de um item de acesso. Pode ser o item definido no módulo C2ISTAR, um designador laser por padrão, um item de acesso personalizado ou o tablet ALiVE.</Portuguese>
+    <Spanish>Con ACE cargado, C2ISTAR también está en el menú de autointeracción de ACE, en %3ALiVE%4 y luego %3C2ISTAR%4.%1%2Selecciona C2ISTAR para abrir su menú de tabletas, o ve directamente a una: %3Personnel%4, %3Inteligencia%4, %3Tasks%4 u %3Operaciones%4.%1%2Se aplican las mismas reglas de acceso que en el menú de ALiVE. El jugador necesita una función permitida y un objeto de acceso. Puede ser el objeto fijado en el módulo C2ISTAR (por defecto un designador láser), un objeto de acceso personalizado o la tableta de ALiVE.</Spanish>
+    <French>Avec ACE chargé, C2ISTAR figure aussi dans le menu d'interaction sur soi ACE, sous %3ALiVE%4, puis %3C2ISTAR%4.%1%2Sélectionnez C2ISTAR lui-même pour ouvrir son menu de tablettes, ou allez directement à l'une d'elles: %3Personnel%4, %3Renseignement%4, %3Tasks%4 ou %3Opérations%4.%1%2Les mêmes règles d'accès que dans le menu ALiVE s'appliquent. Le joueur a besoin d'un rôle autorisé et d'un objet d'accès. Il peut s'agir de l'objet défini sur le module C2ISTAR, un désignateur laser par défaut, d'un objet d'accès personnalisé ou de la tablette ALiVE.</French>
+    <Portuguese>Com o ACE carregado, o C2ISTAR também fica no menu de autointeração do ACE, em %3ALiVE%4, depois %3C2ISTAR%4.%1%2Selecione o próprio C2ISTAR para abrir o menu de tablets, ou vá direto a um: %3Personnel%4, %3Informações%4, %3Tasks%4 ou %3Operações%4.%1%2Valem as mesmas regras de acesso do menu do ALiVE. O jogador precisa de uma função permitida e de um item de acesso. Pode ser o item definido no módulo C2ISTAR, um designador laser por padrão, um item de acesso personalizado ou o tablet ALiVE.</Portuguese>
     <Russian>Если загружен ACE, C2ISTAR есть и в меню взаимодействия ACE с собой, в разделе %3ALiVE%4, затем %3C2ISTAR%4.%1%2Выберите сам C2ISTAR, чтобы открыть его меню планшетов, или перейдите сразу к одному: %3Личный состав%4, %3Разведка%4, %3Задачи%4 или %3Операции%4.%1%2Действуют те же правила доступа, что и в меню ALiVE. Игроку нужна разрешённая роль и предмет доступа. Это может быть предмет, заданный в модуле C2ISTAR (по умолчанию лазерный целеуказатель), свой предмет доступа или планшет ALiVE.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
@@ -2531,12 +2531,12 @@ Sí: los guardias de los campamentos aleatorios de Colocación Militar y de la c
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HINT_MODCONFLICTS_DESC">
     <English>Some mods change how AI soldiers fight, drive or fly, such as LAMBS Danger, VCOM AI, ASR AI3 and Drongo's mods. ALiVE's commanders give their own groups orders, and a mod that takes those groups over can pull them away from their objectives.%1The %3Other AI mods%4 setting on the %3ALiVE (Required)%4 module decides what ALiVE does when one of these mods is loaded:%1%2%3Guard%4 (the default): ALiVE's own groups and vehicles are kept out of the mod, where the mod allows it. Groups ALiVE doesn't run, such as the players' own, still get the mod.%1%2%3Integrate%4: as Guard, but LAMBS Danger fights ALiVE's ground groups while ALiVE's commanders still give the orders.%1%2%3Warn%4: ALiVE only tells admins and players which mods it found.%1%2%3Off%4: ALiVE does nothing.%1Admins are told which mods were found when the mission starts. A mod with no way to leave groups out is only warned about.</English>
-    <Chinesesimp>有些模组会改变 AI 士兵的战斗、驾驶或飞行方式，例如 LAMBS Danger、VCOM AI、ASR AI3 和 Drongo 的模组。ALiVE 的指挥官会给自己的小组下达命令，而接管这些小组的模组可能会把它们从目标上拉走。%1%3ALiVE (Required)%4 模块上的 %3Other AI mods%4 设置决定了加载这类模组时 ALiVE 的做法：%1%2%3Guard%4（默认）：在模组允许的情况下，ALiVE 自己的小组和载具不受该模组影响。不由 ALiVE 控制的小组，例如玩家自己的小组，仍会受该模组影响。%1%2%3Integrate%4：与 Guard 相同，但由 LAMBS Danger 负责 ALiVE 地面小组的战斗，命令仍由 ALiVE 的指挥官下达。%1%2%3Warn%4：ALiVE 只告诉管理员和玩家找到了哪些模组。%1%2%3Off%4：ALiVE 不做任何处理。%1任务开始时，管理员会收到找到了哪些模组的消息。无法排除小组的模组只会收到警告。</Chinesesimp>
-    <Chinese>有些模組會改變 AI 士兵的戰鬥、駕駛或飛行方式，例如 LAMBS Danger、VCOM AI、ASR AI3 和 Drongo 的模組。ALiVE 的指揮官會給自己的小組下達命令，而接管這些小組的模組可能會把它們從目標上拉走。%1%3ALiVE (Required)%4 模組上的 %3Other AI mods%4 設定決定了載入這類模組時 ALiVE 的做法：%1%2%3Guard%4（預設）：在模組允許的情況下，ALiVE 自己的小組和載具不受該模組影響。不由 ALiVE 控制的小組，例如玩家自己的小組，仍會受該模組影響。%1%2%3Integrate%4：與 Guard 相同，但由 LAMBS Danger 負責 ALiVE 地面小組的戰鬥，命令仍由 ALiVE 的指揮官下達。%1%2%3Warn%4：ALiVE 只告訴管理員和玩家找到了哪些模組。%1%2%3Off%4：ALiVE 不做任何處理。%1任務開始時，管理員會收到找到了哪些模組的訊息。無法排除小組的模組只會收到警告。</Chinese>
-    <Spanish>Algunos mods cambian cómo luchan, conducen o vuelan los soldados de la IA, como LAMBS Danger, VCOM AI, ASR AI3 y los mods de Drongo. Los comandantes de ALiVE dan órdenes a sus propios grupos, y un mod que se hace con esos grupos puede apartarlos de sus objetivos.%1El ajuste %3Other AI mods%4 del módulo %3ALiVE (Required)%4 decide qué hace ALiVE cuando se carga uno de estos mods:%1%2%3Guard%4 (por defecto): los grupos y vehículos de ALiVE quedan fuera del mod, cuando el mod lo permite. Los grupos que ALiVE no dirige, como los de los jugadores, siguen usando el mod.%1%2%3Integrate%4: como Guard, pero LAMBS Danger combate con los grupos terrestres de ALiVE mientras los comandantes de ALiVE siguen dando las órdenes.%1%2%3Warn%4: ALiVE solo avisa a los administradores y jugadores de qué mods ha encontrado.%1%2%3Off%4: ALiVE no hace nada.%1Al empezar la misión se avisa a los administradores de qué mods se encontraron. De un mod que no permite dejar grupos fuera solo se avisa.</Spanish>
-    <French>Certains mods changent la façon dont les soldats IA combattent, conduisent ou volent, comme LAMBS Danger, VCOM AI, ASR AI3 et les mods de Drongo. Les commandants d'ALiVE donnent des ordres à leurs propres groupes, et un mod qui prend ces groupes en main peut les détourner de leurs objectifs.%1Le réglage %3Other AI mods%4 du module %3ALiVE (Required)%4 décide de ce que fait ALiVE quand l'un de ces mods est chargé:%1%2%3Guard%4 (par défaut): les groupes et véhicules d'ALiVE sont tenus à l'écart du mod, quand le mod le permet. Les groupes qu'ALiVE ne dirige pas, comme ceux des joueurs, gardent le mod.%1%2%3Integrate%4: comme Guard, mais LAMBS Danger mène le combat des groupes terrestres d'ALiVE pendant que les commandants d'ALiVE donnent toujours les ordres.%1%2%3Warn%4: ALiVE indique seulement aux admins et aux joueurs quels mods il a trouvés.%1%2%3Off%4: ALiVE ne fait rien.%1Au début de la mission, les admins sont informés des mods trouvés. Un mod qui ne permet pas d'exclure des groupes fait seulement l'objet d'un avertissement.</French>
+    <Chinesesimp>有些模组会改变 AI 士兵的战斗、驾驶或飞行方式，例如 LAMBS Danger、VCOM AI、ASR AI3 和 Drongo 的模组。ALiVE 的指挥官会给自己的小组下达命令，而接管这些小组的模组可能会把它们从目标上拉走。%1%3ALiVE (必需)%4 模块上的 %3其他 AI 模组%4 设置决定了加载这类模组时 ALiVE 的做法：%1%2%3防护%4（默认）：在模组允许的情况下，ALiVE 自己的小组和载具不受该模组影响。不由 ALiVE 控制的小组，例如玩家自己的小组，仍会受该模组影响。%1%2%3整合%4：与防护相同，但由 LAMBS Danger 负责 ALiVE 地面小组的战斗，命令仍由 ALiVE 的指挥官下达。%1%2%3仅警告%4：ALiVE 只告诉管理员和玩家找到了哪些模组。%1%2%3关闭%4：ALiVE 不做任何处理。%1任务开始时，管理员会收到找到了哪些模组的消息。无法排除小组的模组只会收到警告。</Chinesesimp>
+    <Chinese>有些模組會改變 AI 士兵的戰鬥、駕駛或飛行方式，例如 LAMBS Danger、VCOM AI、ASR AI3 和 Drongo 的模組。ALiVE 的指揮官會給自己的小組下達命令，而接管這些小組的模組可能會把它們從目標上拉走。%1%3ALiVE (必需)%4 模組上的 %3其他 AI 模組%4 設定決定了載入這類模組時 ALiVE 的做法：%1%2%3防護%4（預設）：在模組允許的情況下，ALiVE 自己的小組和載具不受該模組影響。不由 ALiVE 控制的小組，例如玩家自己的小組，仍會受該模組影響。%1%2%3整合%4：與防護相同，但由 LAMBS Danger 負責 ALiVE 地面小組的戰鬥，命令仍由 ALiVE 的指揮官下達。%1%2%3警告%4：ALiVE 只告訴管理員和玩家找到了哪些模組。%1%2%3關閉%4：ALiVE 不做任何處理。%1任務開始時，管理員會收到找到了哪些模組的訊息。無法排除小組的模組只會收到警告。</Chinese>
+    <Spanish>Algunos mods cambian cómo luchan, conducen o vuelan los soldados de la IA, como LAMBS Danger, VCOM AI, ASR AI3 y los mods de Drongo. Los comandantes de ALiVE dan órdenes a sus propios grupos, y un mod que se hace con esos grupos puede apartarlos de sus objetivos.%1El ajuste %3Otros mods de IA%4 del módulo %3ALiVE (Requerido)%4 decide qué hace ALiVE cuando se carga uno de estos mods:%1%2%3Guardia%4 (por defecto): los grupos y vehículos de ALiVE quedan fuera del mod, cuando el mod lo permite. Los grupos que ALiVE no dirige, como los de los jugadores, siguen usando el mod.%1%2%3Integrar%4: como Guardia, pero LAMBS Danger combate con los grupos terrestres de ALiVE mientras los comandantes de ALiVE siguen dando las órdenes.%1%2%3Avisar%4: ALiVE solo avisa a los administradores y jugadores de qué mods ha encontrado.%1%2%3Desactivado%4: ALiVE no hace nada.%1Al empezar la misión se avisa a los administradores de qué mods se encontraron. De un mod que no permite dejar grupos fuera solo se avisa.</Spanish>
+    <French>Certains mods changent la façon dont les soldats IA combattent, conduisent ou volent, comme LAMBS Danger, VCOM AI, ASR AI3 et les mods de Drongo. Les commandants d'ALiVE donnent des ordres à leurs propres groupes, et un mod qui prend ces groupes en main peut les détourner de leurs objectifs.%1Le réglage %3Autres mods d'IA%4 du module %3ALiVE (Requis)%4 décide de ce que fait ALiVE quand l'un de ces mods est chargé:%1%2%3Garde%4 (par défaut): les groupes et véhicules d'ALiVE sont tenus à l'écart du mod, quand le mod le permet. Les groupes qu'ALiVE ne dirige pas, comme ceux des joueurs, gardent le mod.%1%2%3Intégrer%4: comme Garde, mais LAMBS Danger mène le combat des groupes terrestres d'ALiVE pendant que les commandants d'ALiVE donnent toujours les ordres.%1%2%3Avertir%4: ALiVE indique seulement aux admins et aux joueurs quels mods il a trouvés.%1%2%3Désactivé%4: ALiVE ne fait rien.%1Au début de la mission, les admins sont informés des mods trouvés. Un mod qui ne permet pas d'exclure des groupes fait seulement l'objet d'un avertissement.</French>
     <Portuguese>Alguns mods mudam a forma como os soldados da IA combatem, dirigem ou voam, como LAMBS Danger, VCOM AI, ASR AI3 e os mods do Drongo. Os comandantes do ALiVE dão ordens aos seus próprios grupos, e um mod que assume esses grupos pode afastá-los dos seus objetivos.%1A opção %3Outros mods de IA%4 do módulo %3ALiVE (obrigatório)%4 decide o que o ALiVE faz quando um destes mods está carregado:%1%2%3Guarda%4 (padrão): os grupos e veículos do ALiVE ficam fora do mod, quando o mod o permite. Os grupos que o ALiVE não comanda, como os dos jogadores, continuam a usar o mod.%1%2%3Integrar%4: como Guarda, mas o LAMBS Danger combate com os grupos terrestres do ALiVE enquanto os comandantes do ALiVE continuam a dar as ordens.%1%2%3Avisar%4: o ALiVE apenas avisa os administradores e jogadores de quais mods encontrou.%1%2%3Desativado%4: o ALiVE não faz nada.%1No início da missão, os administradores são avisados de quais mods foram encontrados. Um mod que não permite deixar grupos de fora recebe apenas um aviso.</Portuguese>
-    <Russian>Некоторые моды меняют то, как солдаты ИИ сражаются, водят технику или летают, например LAMBS Danger, VCOM AI, ASR AI3 и моды Drongo. Командиры ALiVE отдают приказы своим группам, а мод, который берёт эти группы под себя, может увести их от целей.%1Настройка %3Other AI mods%4 в модуле %3ALiVE (Required)%4 определяет, что делает ALiVE, когда загружен один из таких модов:%1%2%3Guard%4 (по умолчанию): группы и техника ALiVE не попадают под мод, если мод это позволяет. Группы, которыми ALiVE не управляет, например группы игроков, по-прежнему работают с модом.%1%2%3Integrate%4: как Guard, но бой наземных групп ALiVE ведёт LAMBS Danger, а приказы по-прежнему отдают командиры ALiVE.%1%2%3Warn%4: ALiVE только сообщает администраторам и игрокам, какие моды найдены.%1%2%3Off%4: ALiVE ничего не делает.%1В начале миссии администраторам сообщается, какие моды найдены. О моде, который не позволяет исключить группы, только предупреждают.</Russian>
+    <Russian>Некоторые моды меняют то, как солдаты ИИ сражаются, водят технику или летают, например LAMBS Danger, VCOM AI, ASR AI3 и моды Drongo. Командиры ALiVE отдают приказы своим группам, а мод, который берёт эти группы под себя, может увести их от целей.%1Настройка %3Другие моды ИИ%4 в модуле %3ALiVE (обязательный)%4 определяет, что делает ALiVE, когда загружен один из таких модов:%1%2%3Охрана%4 (по умолчанию): группы и техника ALiVE не попадают под мод, если мод это позволяет. Группы, которыми ALiVE не управляет, например группы игроков, по-прежнему работают с модом.%1%2%3Интеграция%4: как «Охрана», но бой наземных групп ALiVE ведёт LAMBS Danger, а приказы по-прежнему отдают командиры ALiVE.%1%2%3Предупреждать%4: ALiVE только сообщает администраторам и игрокам, какие моды найдены.%1%2%3Выкл.%4: ALiVE ничего не делает.%1В начале миссии администраторам сообщается, какие моды найдены. О моде, который не позволяет исключить группы, только предупреждают.</Russian>
 </Key>
 <Key ID="STR_ALIVE_HINT_MODCONFLICTS_TIP">
     <English>The setting's tooltip in the editor lists every mod ALiVE knows about.</English>
@@ -8468,6 +8468,141 @@ Sí: los guardias de los campamentos aleatorios de Colocación Militar y de la c
     <Russian>Вертикальная</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_OPT_FASTEST_1_75">
+    <English>Fastest (1.75)</English>
+    <Chinesesimp>最快 (1.75)</Chinesesimp> <!-- AI-translated; native-speaker review welcome -->
+    <Chinese>最快（1.75）</Chinese> <!-- AI-translated; native-speaker review welcome -->
+    <Spanish>La más rápida (1.75)</Spanish> <!-- AI-translated; native-speaker review welcome -->
+    <French>Très rapide (1.75)</French> <!-- AI-translated; native-speaker review welcome -->
+    <Portuguese>O mais rápido (1.75)</Portuguese> <!-- AI-translated; native-speaker review welcome -->
+    <Russian>Быстрее всего (1.75)</Russian> <!-- AI-translated; native-speaker review welcome -->
+</Key>
+<Key ID="STR_ALIVE_OPT_FASTER_1_50">
+    <English>Faster (1.50)</English>
+    <Chinesesimp>更快 (1.50)</Chinesesimp> <!-- AI-translated; native-speaker review welcome -->
+    <Chinese>更快（1.50）</Chinese> <!-- AI-translated; native-speaker review welcome -->
+    <Spanish>Más rápida (1.50)</Spanish> <!-- AI-translated; native-speaker review welcome -->
+    <French>Plus rapide (1.50)</French> <!-- AI-translated; native-speaker review welcome -->
+    <Portuguese>Mais rápido (1.50)</Portuguese> <!-- AI-translated; native-speaker review welcome -->
+    <Russian>Быстрее (1.50)</Russian> <!-- AI-translated; native-speaker review welcome -->
+</Key>
+<Key ID="STR_ALIVE_OPT_FAST_1_25">
+    <English>Fast (1.25)</English>
+    <Chinesesimp>快 (1.25)</Chinesesimp> <!-- AI-translated; native-speaker review welcome -->
+    <Chinese>快（1.25）</Chinese> <!-- AI-translated; native-speaker review welcome -->
+    <Spanish>Rápida (1.25)</Spanish> <!-- AI-translated; native-speaker review welcome -->
+    <French>Rapide (1.25)</French> <!-- AI-translated; native-speaker review welcome -->
+    <Portuguese>Rápido (1.25)</Portuguese> <!-- AI-translated; native-speaker review welcome -->
+    <Russian>Быстро (1.25)</Russian> <!-- AI-translated; native-speaker review welcome -->
+</Key>
+<Key ID="STR_ALIVE_OPT_QUICK_1_00">
+    <English>Quick (1.00)</English>
+    <Chinesesimp>稍快 (1.00)</Chinesesimp> <!-- AI-translated; native-speaker review welcome -->
+    <Chinese>稍快（1.00）</Chinese> <!-- AI-translated; native-speaker review welcome -->
+    <Spanish>Ágil (1.00)</Spanish> <!-- AI-translated; native-speaker review welcome -->
+    <French>Assez rapide (1.00)</French> <!-- AI-translated; native-speaker review welcome -->
+    <Portuguese>Ágil (1.00)</Portuguese> <!-- AI-translated; native-speaker review welcome -->
+    <Russian>Побыстрее (1.00)</Russian> <!-- AI-translated; native-speaker review welcome -->
+</Key>
+<Key ID="STR_ALIVE_OPT_REGULAR_0_75">
+    <English>Regular (0.75)</English>
+    <Chinesesimp>标准 (0.75)</Chinesesimp> <!-- AI-translated; native-speaker review welcome -->
+    <Chinese>標準（0.75）</Chinese> <!-- AI-translated; native-speaker review welcome -->
+    <Spanish>Normal (0.75)</Spanish> <!-- AI-translated; native-speaker review welcome -->
+    <French>Régulier (0.75)</French> <!-- AI-translated; native-speaker review welcome -->
+    <Portuguese>Regular (0.75)</Portuguese> <!-- AI-translated; native-speaker review welcome -->
+    <Russian>Обычно (0.75)</Russian> <!-- AI-translated; native-speaker review welcome -->
+</Key>
+<Key ID="STR_ALIVE_OPT_SLOW_0_50">
+    <English>Slow (0.50)</English>
+    <Chinesesimp>慢 (0.50)</Chinesesimp> <!-- AI-translated; native-speaker review welcome -->
+    <Chinese>慢（0.50）</Chinese> <!-- AI-translated; native-speaker review welcome -->
+    <Spanish>Lenta (0.50)</Spanish> <!-- AI-translated; native-speaker review welcome -->
+    <French>Lent (0.50)</French> <!-- AI-translated; native-speaker review welcome -->
+    <Portuguese>Lento (0.50)</Portuguese> <!-- AI-translated; native-speaker review welcome -->
+    <Russian>Медленно (0.50)</Russian> <!-- AI-translated; native-speaker review welcome -->
+</Key>
+<Key ID="STR_ALIVE_OPT_SLOWER_0_35">
+    <English>Slower (0.35)</English>
+    <Chinesesimp>更慢 (0.35)</Chinesesimp> <!-- AI-translated; native-speaker review welcome -->
+    <Chinese>較慢（0.35）</Chinese> <!-- AI-translated; native-speaker review welcome -->
+    <Spanish>Más lenta (0.35)</Spanish> <!-- AI-translated; native-speaker review welcome -->
+    <French>Plus lent (0.35)</French> <!-- AI-translated; native-speaker review welcome -->
+    <Portuguese>Mais lento (0.35)</Portuguese> <!-- AI-translated; native-speaker review welcome -->
+    <Russian>Медленнее (0.35)</Russian> <!-- AI-translated; native-speaker review welcome -->
+</Key>
+<Key ID="STR_ALIVE_OPT_SLOWEST_0_10">
+    <English>Slowest (0.10)</English>
+    <Chinesesimp>最慢 (0.10)</Chinesesimp> <!-- AI-translated; native-speaker review welcome -->
+    <Chinese>最慢（0.10）</Chinese> <!-- AI-translated; native-speaker review welcome -->
+    <Spanish>La más lenta (0.10)</Spanish> <!-- AI-translated; native-speaker review welcome -->
+    <French>Très lent (0.10)</French> <!-- AI-translated; native-speaker review welcome -->
+    <Portuguese>O mais lento (0.10)</Portuguese> <!-- AI-translated; native-speaker review welcome -->
+    <Russian>Медленнее всего (0.10)</Russian> <!-- AI-translated; native-speaker review welcome -->
+</Key>
+<Key ID="STR_ALIVE_VDIST_LABEL">
+    <English>View Settings</English>
+    <Chinesesimp>视野设置</Chinesesimp> <!-- AI-translated; native-speaker review welcome -->
+    <Chinese>視野設定</Chinese> <!-- AI-translated; native-speaker review welcome -->
+    <Spanish>Visión</Spanish> <!-- AI-translated; native-speaker review welcome -->
+    <French>Affichage</French> <!-- AI-translated; native-speaker review welcome -->
+    <Portuguese>Visão</Portuguese> <!-- AI-translated; native-speaker review welcome -->
+    <Russian>Обзор</Russian> <!-- AI-translated; native-speaker review welcome -->
+</Key>
+<Key ID="STR_ALIVE_OPT_FAIR">
+    <English>Fair</English>
+    <Chinesesimp>晴好</Chinesesimp> <!-- AI-translated; native-speaker review welcome -->
+    <Chinese>晴朗</Chinese> <!-- AI-translated; native-speaker review welcome -->
+    <Spanish>Despejado</Spanish> <!-- AI-translated; native-speaker review welcome -->
+    <French>Beau temps</French> <!-- AI-translated; native-speaker review welcome -->
+    <Portuguese>Bom tempo</Portuguese> <!-- AI-translated; native-speaker review welcome -->
+    <Russian>Ясно</Russian> <!-- AI-translated; native-speaker review welcome -->
+</Key>
+<Key ID="STR_ALIVE_OPT_VERY_HIGH">
+    <English>Very High</English>
+    <Chinesesimp>很高</Chinesesimp> <!-- AI-translated; native-speaker review welcome -->
+    <Chinese>很高</Chinese> <!-- AI-translated; native-speaker review welcome -->
+    <Spanish>Muy alta</Spanish> <!-- AI-translated; native-speaker review welcome -->
+    <French>Très élevé</French> <!-- AI-translated; native-speaker review welcome -->
+    <Portuguese>Muito alto</Portuguese> <!-- AI-translated; native-speaker review welcome -->
+    <Russian>Очень высокий</Russian> <!-- AI-translated; native-speaker review welcome -->
+</Key>
+<Key ID="STR_ALIVE_NAME_CONDITION">
+    <English>Condition:</English>
+    <Chinesesimp>条件：</Chinesesimp> <!-- AI-translated; native-speaker review welcome -->
+    <Chinese>條件：</Chinese> <!-- AI-translated; native-speaker review welcome -->
+    <Spanish>Condición:</Spanish> <!-- AI-translated; native-speaker review welcome -->
+    <French>Condition:</French> <!-- AI-translated; native-speaker review welcome -->
+    <Portuguese>Condição:</Portuguese> <!-- AI-translated; native-speaker review welcome -->
+    <Russian>Условие:</Russian> <!-- AI-translated; native-speaker review welcome -->
+</Key>
+<Key ID="STR_ALIVE_TIP_ANTI_AIR_NEVER_COUNT">
+    <English>Vehicle class names, separated by commas, that ALiVE never treats as anti-air, such as a mod IFV whose gun can point up. A class also covers every class that inherits from it.\nTo find a vehicle's class name, look at it in the game and run typeOf cursorObject in the debug console.\nScript lists set in init.sqf (ALiVE_antiAirExclude) still count as well.</English>
+    <Chinesesimp>ALiVE 绝不当作防空载具的载具类名，用逗号分隔，例如火炮可以朝上的模组步兵战车。一个类名也包括所有继承自它的类。\n要查找载具的类名，请在游戏中看着它，并在调试控制台中运行 typeOf cursorObject。\n在 init.sqf 中设置的脚本列表（ALiVE_antiAirExclude）仍然有效。</Chinesesimp> <!-- AI-translated; native-speaker review welcome -->
+    <Chinese>ALiVE 絕不當作防空載具的載具類別名稱，以逗號分隔，例如火砲可以朝上的模組步兵戰車。一個類別也包括所有繼承自它的類別。\n要查出載具的類別名稱，請在遊戲中看著它，並在除錯主控台執行 typeOf cursorObject。\n在 init.sqf 中設定的腳本清單（ALiVE_antiAirExclude）仍然有效。</Chinese> <!-- AI-translated; native-speaker review welcome -->
+    <Spanish>Nombres de clase de vehículos, separados por comas, que ALiVE nunca trata como antiaéreos, por ejemplo un VCI de un mod cuyo cañón puede apuntar hacia arriba. Una clase incluye también todas las que heredan de ella.\nPara saber el nombre de clase de un vehículo, míralo en el juego y ejecuta typeOf cursorObject en la consola de depuración.\nLas listas de script definidas en init.sqf (ALiVE_antiAirExclude) también siguen contando.</Spanish> <!-- AI-translated; native-speaker review welcome -->
+    <French>Noms de classe de véhicules, séparés par des virgules, qu'ALiVE ne traite jamais comme antiaériens, par exemple un VCI de mod dont le canon peut pointer vers le haut. Une classe couvre aussi toutes celles qui en héritent.\nPour trouver le nom de classe d'un véhicule, regardez-le en jeu et exécutez typeOf cursorObject dans la console de débogage.\nLes listes de script définies dans init.sqf (ALiVE_antiAirExclude) comptent toujours aussi.</French> <!-- AI-translated; native-speaker review welcome -->
+    <Portuguese>Nomes de classe de veículos, separados por vírgulas, que o ALiVE nunca trata como antiaéreos, por exemplo um VCI de um mod cujo canhão pode apontar para cima. Uma classe também cobre todas as que herdam dela.\nPara saber o nome de classe de um veículo, olhe para ele no jogo e execute typeOf cursorObject no console de depuração.\nAs listas de script definidas no init.sqf (ALiVE_antiAirExclude) também continuam valendo.</Portuguese> <!-- AI-translated; native-speaker review welcome -->
+    <Russian>Имена классов техники через запятую, которую ALiVE никогда не считает ПВО, например БМП из мода, пушка которой может смотреть вверх. Класс охватывает и все классы, которые от него наследуются.\nЧтобы узнать имя класса, посмотрите на машину в игре и выполните typeOf cursorObject в консоли отладки.\nСписки, заданные скриптом в init.sqf (ALiVE_antiAirExclude), тоже учитываются.</Russian> <!-- AI-translated; native-speaker review welcome -->
+</Key>
+<Key ID="STR_ALIVE_TIP_ANTI_AIR_ALWAYS_COUNT">
+    <English>Vehicle class names, separated by commas, that ALiVE always treats as anti-air, for mod AA vehicles it doesn't recognise. A class also covers every class that inherits from it. Never count wins when a class is in both.\nTo find a vehicle's class name, look at it in the game and run typeOf cursorObject in the debug console.\nScript lists set in init.sqf (ALiVE_antiAirInclude) still count as well.</English>
+    <Chinesesimp>ALiVE 始终当作防空载具的载具类名，用逗号分隔，用于它无法识别的模组防空载具。一个类名也包括所有继承自它的类。如果某个类同时在两个列表中，以“从不计入”为准。\n要查找载具的类名，请在游戏中看着它，并在调试控制台中运行 typeOf cursorObject。\n在 init.sqf 中设置的脚本列表（ALiVE_antiAirInclude）仍然有效。</Chinesesimp> <!-- AI-translated; native-speaker review welcome -->
+    <Chinese>ALiVE 一律當作防空載具的載具類別名稱，以逗號分隔，用於它無法辨識的模組防空載具。一個類別也包括所有繼承自它的類別。如果某個類別同時在兩份清單中，以「一律不計入」為準。\n要查出載具的類別名稱，請在遊戲中看著它，並在除錯主控台執行 typeOf cursorObject。\n在 init.sqf 中設定的腳本清單（ALiVE_antiAirInclude）仍然有效。</Chinese> <!-- AI-translated; native-speaker review welcome -->
+    <Spanish>Nombres de clase de vehículos, separados por comas, que ALiVE siempre trata como antiaéreos, para vehículos antiaéreos de mods que no reconoce. Una clase incluye también todas las que heredan de ella. Si una clase está en las dos listas, gana «no contar nunca».\nPara saber el nombre de clase de un vehículo, míralo en el juego y ejecuta typeOf cursorObject en la consola de depuración.\nLas listas de script definidas en init.sqf (ALiVE_antiAirInclude) también siguen contando.</Spanish> <!-- AI-translated; native-speaker review welcome -->
+    <French>Noms de classe de véhicules, séparés par des virgules, qu'ALiVE traite toujours comme antiaériens, pour les véhicules antiaériens de mods qu'il ne reconnaît pas. Une classe couvre aussi toutes celles qui en héritent. Si une classe est dans les deux listes, « ne jamais compter » l'emporte.\nPour trouver le nom de classe d'un véhicule, regardez-le en jeu et exécutez typeOf cursorObject dans la console de débogage.\nLes listes de script définies dans init.sqf (ALiVE_antiAirInclude) comptent toujours aussi.</French> <!-- AI-translated; native-speaker review welcome -->
+    <Portuguese>Nomes de classe de veículos, separados por vírgulas, que o ALiVE sempre trata como antiaéreos, para veículos antiaéreos de mods que ele não reconhece. Uma classe também cobre todas as que herdam dela. Se uma classe estiver nas duas listas, vale «nunca contar».\nPara saber o nome de classe de um veículo, olhe para ele no jogo e execute typeOf cursorObject no console de depuração.\nAs listas de script definidas no init.sqf (ALiVE_antiAirInclude) também continuam valendo.</Portuguese> <!-- AI-translated; native-speaker review welcome -->
+    <Russian>Имена классов техники через запятую, которую ALiVE всегда считает ПВО: для машин ПВО из модов, которые он не распознаёт. Класс охватывает и все классы, которые от него наследуются. Если класс есть в обоих списках, действует «никогда не учитывать».\nЧтобы узнать имя класса, посмотрите на машину в игре и выполните typeOf cursorObject в консоли отладки.\nСписки, заданные скриптом в init.sqf (ALiVE_antiAirInclude), тоже учитываются.</Russian> <!-- AI-translated; native-speaker review welcome -->
+</Key>
+<Key ID="STR_ALIVE_TIP_OTHER_AI_MODS">
+    <English>What ALiVE does when a mod known to change its AI is loaded (LAMBS Danger, VCOM AI, ASR AI3, A3 Command, DCO Soldier FSM, Drongo's Air Operations, AI Fire Support and Command Enhancement, Drongo's Map Population, Light AI Fire Support, Dismount Loop &amp; Run Over Prevention System, HBQ Advanced Driving AI, BHL AI, AI Helicopter Decelerate No Climbing, bCombat, TPW MODS, Immortal's AI Pathfinder Improvement).\nGuard: keep ALiVE's own groups out of the mod where the mod allows it, and tell admins.\nIntegrate: as Guard, except LAMBS Danger fights ALiVE's ground groups (its tactics, tasks and radio) while ALiVE's commanders keep the orders, reserves, artillery and intelligence. ALiVE's Soldier Behaviour is not put on groups LAMBS runs. Headless clients without LAMBS Danger are given neither those groups nor garrison groups: both stay on the server. Needs LAMBS Danger on the server; without it this is Guard.\nWarn: only tell admins and players.\nOff: do nothing.</English>
+    <Chinesesimp>加载了已知会改变 ALiVE 的 AI 的模组时，ALiVE 怎么做（LAMBS Danger, VCOM AI, ASR AI3, A3 Command, DCO Soldier FSM, Drongo's Air Operations, AI Fire Support and Command Enhancement, Drongo's Map Population, Light AI Fire Support, Dismount Loop &amp; Run Over Prevention System, HBQ Advanced Driving AI, BHL AI, AI Helicopter Decelerate No Climbing, bCombat, TPW MODS, Immortal's AI Pathfinder Improvement）。\n防护：在模组允许的情况下，让 ALiVE 自己的小组不受该模组影响，并告知管理员。\n整合：与防护相同，但由 LAMBS Danger 负责 ALiVE 地面小组的战斗（使用其战术、任务和无线电），命令、预备队、炮兵和情报仍由 ALiVE 的指挥官掌握。ALiVE 的士兵行为不会用于由 LAMBS 管理的小组。没有 LAMBS Danger 的无头客户端不会分到这些小组，也不会分到驻军小组：两者都留在服务器上。服务器上需要 LAMBS Danger；没有它时等同于防护。\n仅警告：只告知管理员和玩家。\n关闭：不做任何处理。</Chinesesimp> <!-- AI-translated; native-speaker review welcome -->
+    <Chinese>載入了已知會改變 ALiVE 的 AI 的模組時，ALiVE 怎麼做（LAMBS Danger, VCOM AI, ASR AI3, A3 Command, DCO Soldier FSM, Drongo's Air Operations, AI Fire Support and Command Enhancement, Drongo's Map Population, Light AI Fire Support, Dismount Loop &amp; Run Over Prevention System, HBQ Advanced Driving AI, BHL AI, AI Helicopter Decelerate No Climbing, bCombat, TPW MODS, Immortal's AI Pathfinder Improvement）。\n防護：在模組允許的情況下，讓 ALiVE 自己的小組不受該模組影響，並告知管理員。\n整合：與防護相同，但由 LAMBS Danger 負責 ALiVE 地面小組的戰鬥（使用其戰術、任務和無線電），命令、預備隊、砲兵和情報仍由 ALiVE 的指揮官掌握。ALiVE 的士兵行為不會用於由 LAMBS 管理的小組。沒有 LAMBS Danger 的無頭客戶端不會分到這些小組，也不會分到駐軍小組：兩者都留在伺服器上。伺服器上需要 LAMBS Danger；沒有它時等同於防護。\n警告：只告知管理員和玩家。\n關閉：不做任何處理。</Chinese> <!-- AI-translated; native-speaker review welcome -->
+    <Spanish>Qué hace ALiVE cuando está cargado un mod que se sabe que cambia su IA (LAMBS Danger, VCOM AI, ASR AI3, A3 Command, DCO Soldier FSM, Drongo's Air Operations, AI Fire Support and Command Enhancement, Drongo's Map Population, Light AI Fire Support, Dismount Loop &amp; Run Over Prevention System, HBQ Advanced Driving AI, BHL AI, AI Helicopter Decelerate No Climbing, bCombat, TPW MODS, Immortal's AI Pathfinder Improvement).\nGuardia: mantiene los grupos de ALiVE fuera del mod, si el mod lo permite, y avisa a los administradores.\nIntegrar: como Guardia, pero LAMBS Danger combate con los grupos terrestres de ALiVE (sus tácticas, tareas y radio) mientras los comandantes de ALiVE conservan las órdenes, las reservas, la artillería y la inteligencia. El comportamiento de soldados de ALiVE no se aplica a los grupos que lleva LAMBS. Los clientes headless sin LAMBS Danger no reciben ni esos grupos ni los de guarnición: ambos se quedan en el servidor. Necesita LAMBS Danger en el servidor; sin él, equivale a Guardia.\nAvisar: solo avisa a administradores y jugadores.\nDesactivado: no hace nada.</Spanish> <!-- AI-translated; native-speaker review welcome -->
+    <French>Ce que fait ALiVE quand un mod connu pour modifier son IA est chargé (LAMBS Danger, VCOM AI, ASR AI3, A3 Command, DCO Soldier FSM, Drongo's Air Operations, AI Fire Support and Command Enhancement, Drongo's Map Population, Light AI Fire Support, Dismount Loop &amp; Run Over Prevention System, HBQ Advanced Driving AI, BHL AI, AI Helicopter Decelerate No Climbing, bCombat, TPW MODS, Immortal's AI Pathfinder Improvement).\nGarde: tient les groupes d'ALiVE à l'écart du mod quand le mod le permet, et prévient les admins.\nIntégrer: comme Garde, mais LAMBS Danger mène le combat des groupes terrestres d'ALiVE (ses tactiques, tâches et radio) pendant que les commandants d'ALiVE gardent les ordres, les réserves, l'artillerie et le renseignement. Le comportement des soldats d'ALiVE n'est pas appliqué aux groupes gérés par LAMBS. Les clients headless sans LAMBS Danger ne reçoivent ni ces groupes ni les groupes de garnison: les deux restent sur le serveur. Nécessite LAMBS Danger sur le serveur; sans lui, équivaut à Garde.\nAvertir: prévient seulement les admins et les joueurs.\nDésactivé: ne fait rien.</French> <!-- AI-translated; native-speaker review welcome -->
+    <Portuguese>O que o ALiVE faz quando está carregado um mod que se sabe que altera a IA dele (LAMBS Danger, VCOM AI, ASR AI3, A3 Command, DCO Soldier FSM, Drongo's Air Operations, AI Fire Support and Command Enhancement, Drongo's Map Population, Light AI Fire Support, Dismount Loop &amp; Run Over Prevention System, HBQ Advanced Driving AI, BHL AI, AI Helicopter Decelerate No Climbing, bCombat, TPW MODS, Immortal's AI Pathfinder Improvement).\nGuarda: mantém os grupos do ALiVE fora do mod, quando o mod permite, e avisa os administradores.\nIntegrar: como Guarda, mas o LAMBS Danger combate com os grupos terrestres do ALiVE (as táticas, tarefas e rádio dele) enquanto os comandantes do ALiVE mantêm as ordens, as reservas, a artilharia e a inteligência. O comportamento dos soldados do ALiVE não é aplicado aos grupos conduzidos pelo LAMBS. Clientes headless sem LAMBS Danger não recebem esses grupos nem os de guarnição: ambos ficam no servidor. Precisa do LAMBS Danger no servidor; sem ele, equivale a Guarda.\nAvisar: só avisa administradores e jogadores.\nDesativado: não faz nada.</Portuguese> <!-- AI-translated; native-speaker review welcome -->
+    <Russian>Что делает ALiVE, когда загружен мод, который заведомо меняет его ИИ (LAMBS Danger, VCOM AI, ASR AI3, A3 Command, DCO Soldier FSM, Drongo's Air Operations, AI Fire Support and Command Enhancement, Drongo's Map Population, Light AI Fire Support, Dismount Loop &amp; Run Over Prevention System, HBQ Advanced Driving AI, BHL AI, AI Helicopter Decelerate No Climbing, bCombat, TPW MODS, Immortal's AI Pathfinder Improvement).\nОхрана: не пускает мод к группам ALiVE, если мод это позволяет, и сообщает администраторам.\nИнтеграция: как «Охрана», но бой наземных групп ALiVE ведёт LAMBS Danger (его тактика, задачи и радио), а приказы, резервы, артиллерия и разведка остаются за командирами ALiVE. Поведение солдат ALiVE не применяется к группам под управлением LAMBS. Headless-клиенты без LAMBS Danger не получают ни этих групп, ни гарнизонов: они остаются на сервере. Нужен LAMBS Danger на сервере; без него работает как «Охрана».\nПредупреждать: только сообщает администраторам и игрокам.\nВыкл.: ничего не делает.</Russian> <!-- AI-translated; native-speaker review welcome -->
+</Key>
 <Key ID="STR_ALIVE_OPT_VERY_HIGH_1_5">
     <English>Very High (1.5)</English>
     <Chinesesimp>很高 (1.5)</Chinesesimp>
@@ -9643,7 +9778,7 @@ Sí: los guardias de los campamentos aleatorios de Colocación Militar y de la c
     <Chinesesimp>给口粮</Chinesesimp>
     <Chinese>給口糧</Chinese>
     <Spanish>Dar ración</Spanish>
-    <French>Donner une ration</French>
+    <French>Ration</French>
     <Portuguese>Dar ração</Portuguese>
     <Russian>Дать паёк</Russian>
 </Key>
@@ -9653,7 +9788,7 @@ Sí: los guardias de los campamentos aleatorios de Colocación Militar y de la c
     <Chinesesimp>给水</Chinesesimp>
     <Chinese>給水</Chinese>
     <Spanish>Dar agua</Spanish>
-    <French>Donner de l'eau</French>
+    <French>Eau</French>
     <Portuguese>Dar água</Portuguese>
     <Russian>Дать воды</Russian>
 </Key>
@@ -10102,10 +10237,10 @@ Sí: los guardias de los campamentos aleatorios de Colocación Militar y de la c
     <English>SERVER SAVE AND EXIT (Admin Only)</English>
     <Chinesesimp>服务器保存并退出（仅管理员）</Chinesesimp>
     <Chinese>伺服器存檔並離開（僅限管理員）</Chinese>
-    <Spanish>GUARDAR Y SALIR DEL SERVIDOR (Solo admin)</Spanish>
+    <Spanish>GUARDAR Y SALIR (admin)</Spanish>
     <French>SAUVEGARDER ET FERMER (admin)</French>
-    <Portuguese>SALVAR E FECHAR SERVIDOR (Só admin)</Portuguese>
-    <Russian>СОХРАНИТЬ И ЗАКРЫТЬ СЕРВЕР (админ)</Russian>
+    <Portuguese>SALVAR E FECHAR (admin)</Portuguese>
+    <Russian>СОХРАНИТЬ И ЗАКРЫТЬ (админ)</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_WIN_SITREP_AND_PATROLREP">
@@ -10122,9 +10257,9 @@ Sí: los guardias de los campamentos aleatorios de Colocación Militar y de la c
     <English>Save Changes</English>
     <Chinesesimp>保存更改</Chinesesimp>
     <Chinese>儲存變更</Chinese>
-    <Spanish>Guardar cambios</Spanish>
+    <Spanish>Guardar</Spanish>
     <French>Enregistrer</French>
-    <Portuguese>Salvar alterações</Portuguese>
+    <Portuguese>Salvar</Portuguese>
     <Russian>Сохранить</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
@@ -10270,12 +10405,12 @@ Sí: los guardias de los campamentos aleatorios de Colocación Militar y de la c
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_WIN_SUPPORT_MAY_TAKE_SOME_TIME_TO_ARRIVE_ON_STAT">
     <English>Support may take some time to arrive on station. You can click the %3SITREP%4 button to get a report from Support on location and state.</English>
-    <Chinesesimp>支援可能需要一些时间才能到达任务位置。你可以点击 %3SITREP%4 按钮，获取支援单位的位置和状态报告。</Chinesesimp>
+    <Chinesesimp>支援可能需要一些时间才能到达任务位置。你可以点击 %3情况报告%4 按钮，获取支援单位的位置和状态报告。</Chinesesimp>
     <Chinese>支援可能需要一些時間才能抵達任務位置。你可以點擊 %3SITREP%4 按鈕，取得支援單位的位置和狀態回報。</Chinese>
     <Spanish>El apoyo puede tardar en llegar a la zona. Pulsa el botón %3INFORME%4 (SITREP) para que Apoyo informe de su posición y estado.</Spanish>
     <French>Le soutien peut mettre un certain temps à arriver sur zone. Vous pouvez cliquer sur le bouton %3SITREP%4 pour obtenir de sa part un compte rendu sur sa position et son état.</French>
     <Portuguese>O apoio pode demorar a chegar à área. Clique no botão %3RELATÓRIO%4 (SITREP) para receber do Apoio a posição e a situação.</Portuguese>
-    <Russian>Поддержке может понадобиться время, чтобы прибыть на место. Нажмите кнопку %3SITREP%4, чтобы получить от неё доклад о местоположении и состоянии.</Russian>
+    <Russian>Поддержке может понадобиться время, чтобы прибыть на место. Нажмите кнопку %3СВОДКА%4, чтобы получить от неё доклад о местоположении и состоянии.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_WIN_TERRAIN">

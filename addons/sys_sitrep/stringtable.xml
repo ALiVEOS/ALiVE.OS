@@ -96,10 +96,10 @@
     <English>SEND SITREP</English>
     <Chinese>發送 SITREP</Chinese>
     <Chinesesimp>发送情况报告</Chinesesimp>
-    <Spanish>ENVIAR SITREP</Spanish>
-    <French>ENVOYER SITREP</French>
-    <Portuguese>ENVIAR SITREP</Portuguese>
-    <Russian>ОТПРАВИТЬ SITREP</Russian>
+    <Spanish>ENVIAR</Spanish>
+    <French>ENVOYER</French>
+    <Portuguese>ENVIAR</Portuguese>
+    <Russian>ОТПРАВИТЬ</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SITREP_UI_DTG">
@@ -266,7 +266,7 @@
     <Chinese>僅限查閱:</Chinese>
     <Chinesesimp>仅限查阅:</Chinesesimp>
     <Spanish>SOLO PARA:</Spanish>
-    <French>DIFFUSION RESTREINTE:</French>
+    <French>RESTREINT:</French>
     <Portuguese>SOMENTE PARA:</Portuguese>
     <Russian>ТОЛЬКО ДЛЯ:</Russian>
 </Key>

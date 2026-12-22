@@ -57,10 +57,10 @@
     <English>Object View Distance</English>
     <Chinesesimp>物体可视距离</Chinesesimp>
     <Chinese>物件視距</Chinese>
-    <Spanish>Distancia de visión de objetos</Spanish>
-    <French>Distance d'affichage des objets</French>
-    <Portuguese>Distância de visão de objetos</Portuguese>
-    <Russian>Дальность объектов</Russian>
+    <Spanish>Visión de objetos</Spanish>
+    <French>Vue des objets</French>
+    <Portuguese>Visão de objetos</Portuguese>
+    <Russian>Обзор объектов</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_OVDIST_MAX">
@@ -136,11 +136,11 @@
 <Key ID="STR_ALIVE_TGRID">
     <English>Terrain Grid</English>
     <Chinesesimp>地形网格</Chinesesimp>
-    <Spanish>Cuadrícula de terreno</Spanish>
+    <Spanish>Terreno</Spanish>
     <Chinese>地形網格</Chinese>
-    <French>Grille du terrain</French>
-    <Portuguese>Grade do terreno</Portuguese>
-    <Russian>Сетка местности</Russian>
+    <French>Terrain</French>
+    <Portuguese>Terreno</Portuguese>
+    <Russian>Рельеф</Russian>
 </Key>
 <Key ID="STR_ALIVE_TGRID_COMMENT">
     <English>Terrain Grid Settings in Game</English>

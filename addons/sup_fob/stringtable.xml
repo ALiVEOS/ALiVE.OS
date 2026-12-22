@@ -1397,9 +1397,9 @@
                             <Chinesesimp>类名用逗号分隔。填写后，建造菜单只提供这些（外加“额外可建造”），各按模块自身规则定价（规则不会选取的按工事定价），除非 CfgALiVEFOBBuildables 给了价格。加 =价格 可在此定价，如 Land_HBarrier_5_F=12。ALiVE 网站上的“建造列表”页面会帮你写这个列表。“禁止建造”仍然生效。士兵类名和小组名称也接受，归到“部队”选项卡：BUS_InfSquad 表示本阵营每个派系的该小组，BLU_F&gt;BUS_InfSquad 表示某一派系的。未点名任何部队的列表不改变“部队”选项卡，只点名部队的列表不改变其他选项卡。</Chinesesimp>
                 <Chinese>以逗號分隔的類別名稱。設定後，建造選單只提供這些和額外建造的項目，每項依模組自身規則定價（規則不會選的按工事定價），除非 CfgALiVEFOBBuildables 給了價格。加 =價格 可在此定價，例如 Land_HBarrier_5_F=12。ALiVE 網站的建造清單頁面可幫你寫出此清單。永不建造仍然適用。士兵類別名稱和小隊名稱也接受，會列在部隊分頁：BUS_InfSquad 指你陣營每個派系的該小隊，BLU_F&gt;BUS_InfSquad 指單一派系的。沒有列部隊的清單讓部隊分頁保持原狀，只列部隊的清單讓其他分頁保持原狀。</Chinese>
                 <Spanish>Nombres de clase separados por comas. Si se definen, el Menú de construcción ofrece estos y nada más aparte de Construir también, cada uno con el precio según las reglas del módulo (como fortificación cuando las reglas no lo elegirían), salvo que CfgALiVEFOBBuildables fije un precio. Añade =precio para fijarlo aquí, por ejemplo Land_HBarrier_5_F=12. La página Lista de construcción de la web de ALiVE escribe esta lista por ti. Nunca construir sigue aplicándose. También se aceptan nombres de clase de soldados y nombres de grupos, que van a la pestaña Tropas: BUS_InfSquad significa ese grupo en todas las facciones de tu bando, BLU_F&gt;BUS_InfSquad el de una facción. Una lista sin tropas deja la pestaña Tropas como está, y una solo con tropas deja las otras pestañas como están.</Spanish>
-                <French>Noms de classe séparés par des virgules. Quand ce champ est rempli, le Menu de construction propose ceux-ci et rien d'autre hormis Construire aussi, chacun au prix fixé par les règles du module (comme une fortification quand les règles ne l'auraient pas retenu), sauf si CfgALiVEFOBBuildables donne un prix. Ajoutez =price pour en fixer un ici, comme Land_HBarrier_5_F=12. La page Build List du site ALiVE rédige cette liste pour vous. Ne jamais construire s'applique toujours. Les noms de classe de soldats et les noms de groupes sont aussi acceptés et vont dans l'onglet Troupes: BUS_InfSquad désigne ce groupe dans toutes les factions de votre camp, BLU_F&gt;BUS_InfSquad celui d'une seule faction. Une liste qui ne nomme aucune troupe laisse l'onglet Troupes tel quel, et une liste qui ne nomme que des troupes laisse les autres onglets tels quels.</French>
+                <French>Noms de classe séparés par des virgules. Quand ce champ est rempli, le Menu de construction propose ceux-ci et rien d'autre hormis Construire aussi, chacun au prix fixé par les règles du module (comme une fortification quand les règles ne l'auraient pas retenu), sauf si CfgALiVEFOBBuildables donne un prix. Ajoutez =price pour en fixer un ici, comme Land_HBarrier_5_F=12. La page Build List du site ALiVE rédige cette liste pour vous. Ne jamais construire s'applique toujours. Les noms de classe de soldats et les noms de groupes sont aussi acceptés et vont dans l'onglet « Inf. »: BUS_InfSquad désigne ce groupe dans toutes les factions de votre camp, BLU_F&gt;BUS_InfSquad celui d'une seule faction. Une liste qui ne nomme aucune troupe laisse l'onglet « Inf. » tel quel, et une liste qui ne nomme que des troupes laisse les autres onglets tels quels.</French>
                 <Portuguese>Nomes de classe separados por vírgulas. Quando definido, o Menu de construção oferece estes e nada mais além de Também construir, cada um com preço pelas regras do próprio módulo (como fortificação quando as regras não o escolheriam), a menos que CfgALiVEFOBBuildables dê um preço. Adicione =price para definir um aqui, como Land_HBarrier_5_F=12. A página Lista de construção no site do ALiVE escreve esta lista para você. Nunca construir continua valendo. Nomes de classe de soldados e nomes de grupos também são aceitos e vão para a aba Tropas: BUS_InfSquad significa esse grupo em todas as facções do seu lado, BLU_F&gt;BUS_InfSquad o de uma só facção. Uma lista que não cita tropas deixa a aba Tropas como está, e uma que cita somente tropas deixa as outras abas como estão.</Portuguese>
-                <Russian>Имена классов через запятую. Когда заданы, меню строительства предлагает только их и то, что в «Также строить», каждое с ценой по правилам модуля (как укрепление, если правила его не выбрали бы), если CfgALiVEFOBBuildables не задаёт цену. Добавьте =цену, чтобы задать здесь, например Land_HBarrier_5_F=12. Страница списка построек на сайте ALiVE напишет этот список за вас. «Никогда не строить» всё равно действует. Имена классов солдат и групп тоже принимаются и идут на вкладку «Войска»: BUS_InfSquad означает эту группу во всех фракциях вашей стороны, BLU_F&gt;BUS_InfSquad только одной. Список без войск оставляет вкладку «Войска» как есть, а список только с войсками оставляет как есть остальные вкладки.</Russian>
+                <Russian>Имена классов через запятую. Когда заданы, меню строительства предлагает только их и то, что в «Также строить», каждое с ценой по правилам модуля (как укрепление, если правила его не выбрали бы), если CfgALiVEFOBBuildables не задаёт цену. Добавьте =цену, чтобы задать здесь, например Land_HBarrier_5_F=12. Страница списка построек на сайте ALiVE напишет этот список за вас. «Никогда не строить» всё равно действует. Имена классов солдат и групп тоже принимаются и идут на вкладку «Люди»: BUS_InfSquad означает эту группу во всех фракциях вашей стороны, BLU_F&gt;BUS_InfSquad только одной. Список без войск оставляет вкладку «Люди» как есть, а список только с войсками оставляет как есть остальные вкладки.</Russian>
 </Key>
             <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FOB_BLACKLIST">
@@ -1417,9 +1417,9 @@
                             <Chinesesimp>玩家永远不能建造的类名，用逗号分隔，例如 Land_Razorwire_F, B_MBT_01_cannon_F。会加到任何 CfgALiVEFOBBuildables 黑名单中。士兵类名和小组名称也接受，并将其排除在“部队”选项卡之外：BUS_InfSquad 表示每个派系的该小组，BLU_F&gt;BUS_InfSquad 表示某一派系的。</Chinesesimp>
                 <Chinese>玩家永遠不能建造的類別名稱，以逗號分隔，例如 Land_Razorwire_F, B_MBT_01_cannon_F。會加入任何 CfgALiVEFOBBuildables 黑名單。士兵類別名稱和小隊名稱也接受，會讓它們不出現在部隊分頁：BUS_InfSquad 指每個派系的該小隊，BLU_F&gt;BUS_InfSquad 指單一派系的。</Chinese>
                 <Spanish>Nombres de clase que los jugadores nunca pueden construir, separados por comas, p. ej. Land_Razorwire_F, B_MBT_01_cannon_F. Se suman a cualquier lista negra de CfgALiVEFOBBuildables. También se aceptan nombres de clase de soldados y nombres de grupos, que quedan fuera de la pestaña Tropas: BUS_InfSquad significa ese grupo en todas las facciones, BLU_F&gt;BUS_InfSquad el de una facción.</Spanish>
-                <French>Noms de classe que les joueurs ne peuvent jamais construire, séparés par des virgules, p. ex. Land_Razorwire_F, B_MBT_01_cannon_F. Ajoutés à toute liste noire de CfgALiVEFOBBuildables. Les noms de classe de soldats et les noms de groupes sont aussi acceptés et les retirent de l'onglet Troupes: BUS_InfSquad désigne ce groupe dans toutes les factions, BLU_F&gt;BUS_InfSquad celui d'une seule faction.</French>
+                <French>Noms de classe que les joueurs ne peuvent jamais construire, séparés par des virgules, p. ex. Land_Razorwire_F, B_MBT_01_cannon_F. Ajoutés à toute liste noire de CfgALiVEFOBBuildables. Les noms de classe de soldats et les noms de groupes sont aussi acceptés et les retirent de l'onglet « Inf. »: BUS_InfSquad désigne ce groupe dans toutes les factions, BLU_F&gt;BUS_InfSquad celui d'une seule faction.</French>
                 <Portuguese>Nomes de classe que os jogadores nunca podem construir, separados por vírgulas, p. ex. Land_Razorwire_F, B_MBT_01_cannon_F. Somados a qualquer lista negra de CfgALiVEFOBBuildables. Nomes de classe de soldados e nomes de grupos também são aceitos e os mantêm fora da aba Tropas: BUS_InfSquad significa esse grupo em todas as facções, BLU_F&gt;BUS_InfSquad o de uma só facção.</Portuguese>
-                <Russian>Имена классов, которые игроки никогда не смогут строить, через запятую, например Land_Razorwire_F, B_MBT_01_cannon_F. Добавляются к чёрному списку CfgALiVEFOBBuildables. Имена классов солдат и групп тоже принимаются и убирают их со вкладки «Войска»: BUS_InfSquad означает эту группу во всех фракциях, BLU_F&gt;BUS_InfSquad только одной.</Russian>
+                <Russian>Имена классов, которые игроки никогда не смогут строить, через запятую, например Land_Razorwire_F, B_MBT_01_cannon_F. Добавляются к чёрному списку CfgALiVEFOBBuildables. Имена классов солдат и групп тоже принимаются и убирают их со вкладки «Люди»: BUS_InfSquad означает эту группу во всех фракциях, BLU_F&gt;BUS_InfSquad только одной.</Russian>
 </Key>
             <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FOB_WHITELIST">
@@ -1437,9 +1437,9 @@
                             <Chinesesimp>即使建造菜单不会选取也要提供的类名，用逗号分隔。即使设置了“仅可建造这些”也会提供；“禁止建造”仍然优先。除非 CfgALiVEFOBBuildables 给了价格，否则按工事定价。士兵类名和小组名称也接受，归到“部队”选项卡：BUS_InfSquad 表示本阵营每个派系的该小组，BLU_F&gt;BUS_InfSquad 表示某一派系的。</Chinesesimp>
                 <Chinese>即使建造選單不會挑選也要提供的類別名稱，以逗號分隔。即使設定了僅建造這些仍會提供；永不建造仍優先。除非 CfgALiVEFOBBuildables 給了價格，否則按工事定價。士兵類別名稱和小隊名稱也接受，會列在部隊分頁：BUS_InfSquad 指你陣營每個派系的該小隊，BLU_F&gt;BUS_InfSquad 指單一派系的。</Chinese>
                 <Spanish>Nombres de clase que ofrecer aunque el Menú de construcción no los elegiría, separados por comas. Se ofrecen incluso con Construir solo estos definido; Nunca construir sigue ganando. Se cobran como fortificaciones salvo que CfgALiVEFOBBuildables fije un precio. También se aceptan nombres de clase de soldados y nombres de grupos, que van a la pestaña Tropas: BUS_InfSquad significa ese grupo en todas las facciones de tu bando, BLU_F&gt;BUS_InfSquad el de una facción.</Spanish>
-                <French>Noms de classe à proposer même si le Menu de construction ne les aurait pas retenus, séparés par des virgules. Ils sont proposés même quand Construire uniquement ceux-ci est rempli; Ne jamais construire l'emporte toujours. Leur prix est celui des fortifications, sauf si CfgALiVEFOBBuildables donne un prix. Les noms de classe de soldats et les noms de groupes sont aussi acceptés et vont dans l'onglet Troupes: BUS_InfSquad désigne ce groupe dans toutes les factions de votre camp, BLU_F&gt;BUS_InfSquad celui d'une seule faction.</French>
+                <French>Noms de classe à proposer même si le Menu de construction ne les aurait pas retenus, séparés par des virgules. Ils sont proposés même quand Construire uniquement ceux-ci est rempli; Ne jamais construire l'emporte toujours. Leur prix est celui des fortifications, sauf si CfgALiVEFOBBuildables donne un prix. Les noms de classe de soldats et les noms de groupes sont aussi acceptés et vont dans l'onglet « Inf. »: BUS_InfSquad désigne ce groupe dans toutes les factions de votre camp, BLU_F&gt;BUS_InfSquad celui d'une seule faction.</French>
                 <Portuguese>Nomes de classe a oferecer mesmo que o Menu de construção não os escolha, separados por vírgulas. São oferecidos mesmo quando Construir só estes está definido; Nunca construir ainda prevalece. Têm preço de fortificação, a menos que CfgALiVEFOBBuildables dê um preço. Nomes de classe de soldados e nomes de grupos também são aceitos e vão para a aba Tropas: BUS_InfSquad significa esse grupo em todas as facções do seu lado, BLU_F&gt;BUS_InfSquad o de uma só facção.</Portuguese>
-                <Russian>Имена классов через запятую, которые предлагать, хотя меню строительства их не выбрало бы. Предлагаются даже при заданном «Строить только это»; «Никогда не строить» всё равно важнее. Оцениваются как укрепления, если CfgALiVEFOBBuildables не задаёт цену. Имена классов солдат и групп тоже принимаются и идут на вкладку «Войска»: BUS_InfSquad означает эту группу во всех фракциях вашей стороны, BLU_F&gt;BUS_InfSquad только одной.</Russian>
+                <Russian>Имена классов через запятую, которые предлагать, хотя меню строительства их не выбрало бы. Предлагаются даже при заданном «Строить только это»; «Никогда не строить» всё равно важнее. Оцениваются как укрепления, если CfgALiVEFOBBuildables не задаёт цену. Имена классов солдат и групп тоже принимаются и идут на вкладку «Люди»: BUS_InfSquad означает эту группу во всех фракциях вашей стороны, BLU_F&gt;BUS_InfSquad только одной.</Russian>
 </Key>
             <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FOB_SAVE_INTERVAL">
@@ -1919,9 +1919,9 @@
                 <English>For every FOB. With Persistent on, it's kept over a restart until Use module settings is pressed. Admins always can.</English>
                             <Chinesesimp>适用于所有 FOB。开启“持久性”后，重启后仍会保留，直到按下“使用模块设置”。管理员始终可以操作。</Chinesesimp>
                 <Chinese>適用所有 FOB。啟用持久化時，重啟後仍保留，直到按下使用模組設定。管理員一律可以。</Chinese>
-                <Spanish>Para todas las FOB. Con Persistente activado, se conserva tras un reinicio hasta que se pulse Usar ajustes del módulo. Los admins siempre pueden.</Spanish>
-                <French>Pour chaque FOB. Avec Persistant activé, cela est conservé après un redémarrage jusqu'à ce qu'on appuie sur Utiliser les réglages du module. Les administrateurs le peuvent toujours.</French>
-                <Portuguese>Para todas as FOBs. Com Persistente ligado, é mantido após um reinício até que Usar configurações do módulo seja pressionado. Admins sempre podem.</Portuguese>
+                <Spanish>Para todas las FOB. Con Persistente activado, se conserva tras un reinicio hasta que se pulse «Ajustes del módulo». Los admins siempre pueden.</Spanish>
+                <French>Pour chaque FOB. Avec Persistant activé, cela est conservé après un redémarrage jusqu'à ce qu'on appuie sur « Réglages du module ». Les administrateurs le peuvent toujours.</French>
+                <Portuguese>Para todas as FOBs. Com Persistente ligado, é mantido após um reinício até que «Config. do módulo» seja pressionado. Admins sempre podem.</Portuguese>
                 <Russian>Для всех FOB. При «Сохраняемом» остаётся после перезапуска, пока не нажато «Настройки модуля». Админы могут всегда.</Russian>
 </Key>
             <Key ID="STR_ALIVE_FOB_UI_APPLY">
@@ -2095,10 +2095,10 @@
                 <English>Search</English>
                             <Chinesesimp>搜索</Chinesesimp>
                 <Chinese>搜尋</Chinese>
-                <Spanish>Buscar</Spanish>
-                <French>Rechercher</French>
-                <Portuguese>Buscar</Portuguese>
-                <Russian>Поиск</Russian>
+                <Spanish>Filtro</Spanish>
+                <French>Filtre</French>
+                <Portuguese>Filtro</Portuguese>
+                <Russian>Имя</Russian>
 </Key>
             <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FOB_UI_SEARCH_TIP">
@@ -2125,20 +2125,20 @@
                 <English>Fortifications</English>
                             <Chinesesimp>工事</Chinesesimp>
                 <Chinese>工事</Chinese>
-                <Spanish>Fortificaciones</Spanish>
-                <French>Fortifications</French>
-                <Portuguese>Fortificações</Portuguese>
-                <Russian>Укрепления</Russian>
+                <Spanish>Defensas</Spanish>
+                <French>Défenses</French>
+                <Portuguese>Defesas</Portuguese>
+                <Russian>Укрепл.</Russian>
 </Key>
             <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FOB_UI_SUPPLY">
                 <English>Supply</English>
                             <Chinesesimp>补给</Chinesesimp>
                 <Chinese>補給</Chinese>
-                <Spanish>Recursos</Spanish>
-                <French>Stocks</French>
-                <Portuguese>Recursos</Portuguese>
-                <Russian>Запасы</Russian>
+                <Spanish>Stock</Spanish>
+                <French>Stock</French>
+                <Portuguese>Carga</Portuguese>
+                <Russian>Склад</Russian>
 </Key>
             <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FOB_UI_PLACE">
@@ -2445,10 +2445,10 @@
                 <English>Statics</English>
                             <Chinesesimp>固定武器</Chinesesimp>
                 <Chinese>固定武器</Chinese>
-                <Spanish>Torretas</Spanish>
-                <French>Tourelles</French>
-                <Portuguese>Torretas</Portuguese>
-                <Russian>Турели</Russian>
+                <Spanish>Armas</Spanish>
+                <French>Armes</French>
+                <Portuguese>Armas</Portuguese>
+                <Russian>Пушки</Russian>
 </Key>
             <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FOB_UI_STATIC_ITEM">
@@ -3013,10 +3013,10 @@
                 <English>Vehicles</English>
                             <Chinesesimp>载具</Chinesesimp>
                 <Chinese>載具</Chinese>
-                <Spanish>Vehículos</Spanish>
-                <French>Véhicules</French>
-                <Portuguese>Veículos</Portuguese>
-                <Russian>Техника</Russian>
+                <Spanish>Vehíc.</Spanish>
+                <French>Véhic.</French>
+                <Portuguese>Veíc.</Portuguese>
+                <Russian>Техн.</Russian>
 </Key>
             <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FOB_UI_VEHICLE_ITEM">
@@ -3074,19 +3074,19 @@
                             <Chinesesimp>玩家在 FOB 建造菜单的“部队”选项卡中按每级可招募多少名士兵：设为 8 时，1 级 FOB 可容纳 8 名，2 级 16 名，3 级 24 名。1 级起可招募单兵，2 级起可招募小组。招募的部队驻守 FOB，从不离开，FOB 丢失时一同失去。0 会关闭“部队”选项卡。</Chinesesimp>
                 <Chinese>玩家可在 FOB 透過建造選單的部隊分頁招募多少士兵，依每級計算：8 表示第 1 級 FOB 可有 8 人，第 2 級 16 人，第 3 級 24 人。第 1 級起可招募單兵，第 2 級起可招募小組。招募的部隊駐守 FOB，永遠不會離開，FOB 失守時也會一起失去。0 表示停用部隊分頁。</Chinese>
                 <Spanish>Cuántos soldados pueden reclutar los jugadores en una FOB desde la pestaña Tropas del Menú de construcción, por cada nivel: con 8, una FOB de nivel 1 admite 8, una de nivel 2 16 y una de nivel 3 24. Los soldados sueltos se pueden reclutar desde el nivel 1 y los grupos desde el nivel 2. Las tropas reclutadas defienden la FOB, nunca la abandonan y se pierden con ella. 0 desactiva la pestaña Tropas.</Spanish>
-                <French>Combien de soldats les joueurs peuvent lever à une FOB depuis l'onglet Troupes du Menu de construction, pour chaque niveau: 8 permet à une FOB de niveau 1 d'en avoir 8, 16 au niveau 2 et 24 au niveau 3. Les soldats seuls sont disponibles à partir du niveau 1, les groupes à partir du niveau 2. Les troupes levées tiennent la FOB, ne la quittent jamais et sont perdues avec elle. 0 désactive l'onglet Troupes.</French>
+                <French>Combien de soldats les joueurs peuvent lever à une FOB depuis l'onglet « Inf. » du Menu de construction, pour chaque niveau: 8 permet à une FOB de niveau 1 d'en avoir 8, 16 au niveau 2 et 24 au niveau 3. Les soldats seuls sont disponibles à partir du niveau 1, les groupes à partir du niveau 2. Les troupes levées tiennent la FOB, ne la quittent jamais et sont perdues avec elle. 0 désactive l'onglet « Inf. ».</French>
                 <Portuguese>Quantos soldados os jogadores podem criar numa FOB pela aba Tropas do Menu de construção, para cada nível: 8 permite que uma FOB de nível 1 tenha 8, nível 2 16 e nível 3 24. Soldados avulsos podem ser criados a partir do nível 1, grupos a partir do nível 2. As tropas criadas guardam a FOB, nunca saem dela e são perdidas com ela. 0 desativa a aba Tropas.</Portuguese>
-                <Russian>Сколько солдат игроки могут набрать на FOB на вкладке «Войска» меню строительства, за каждый уровень: при 8 FOB уровня 1 вмещает 8, уровня 2 - 16, уровня 3 - 24. Одиночных солдат можно набирать с уровня 1, группы с уровня 2. Набранные войска обороняют FOB, не покидают его и пропадают вместе с ним. 0 отключает вкладку «Войска».</Russian>
+                <Russian>Сколько солдат игроки могут набрать на FOB на вкладке «Люди» меню строительства, за каждый уровень: при 8 FOB уровня 1 вмещает 8, уровня 2 - 16, уровня 3 - 24. Одиночных солдат можно набирать с уровня 1, группы с уровня 2. Набранные войска обороняют FOB, не покидают его и пропадают вместе с ним. 0 отключает вкладку «Люди».</Russian>
 </Key>
             <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FOB_UI_TROOPS">
                 <English>Troops</English>
                             <Chinesesimp>部队</Chinesesimp>
                 <Chinese>部隊</Chinese>
-                <Spanish>Tropas</Spanish>
-                <French>Troupes</French>
-                <Portuguese>Tropas</Portuguese>
-                <Russian>Войска</Russian>
+                <Spanish>Tropa</Spanish>
+                <French>Inf.</French>
+                <Portuguese>Tropa</Portuguese>
+                <Russian>Люди</Russian>
 </Key>
             <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FOB_UI_SOLDIER_ITEM">
@@ -3339,7 +3339,7 @@
                 <Spanish>Renombrar</Spanish>
                 <French>Renommer</French>
                 <Portuguese>Renomear</Portuguese>
-                <Russian>Переименовать</Russian>
+                <Russian>Изменить</Russian>
 </Key>
             <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FOB_RENAMED">
@@ -3376,20 +3376,20 @@
                 <English>Change Type</English>
                             <Chinesesimp>更改类型</Chinesesimp>
                 <Chinese>變更類型</Chinese>
-                <Spanish>Cambiar tipo</Spanish>
-                <French>Changer de type</French>
+                <Spanish>Cambiar</Spanish>
+                <French>Changer</French>
                 <Portuguese>Mudar tipo</Portuguese>
-                <Russian>Сменить тип</Russian>
+                <Russian>Сменить</Russian>
 </Key>
             <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FOB_UI_CHANGE_TYPE_COST">
                 <English>Change Type (%1)</English>
                             <Chinesesimp>更改类型（%1）</Chinesesimp>
                 <Chinese>變更類型（%1）</Chinese>
-                <Spanish>Cambiar tipo (%1)</Spanish>
-                <French>Changer de type (%1)</French>
-                <Portuguese>Mudar tipo (%1)</Portuguese>
-                <Russian>Сменить тип (%1)</Russian>
+                <Spanish>Cambiar (%1)</Spanish>
+                <French>Changer (%1)</French>
+                <Portuguese>Mudar (%1)</Portuguese>
+                <Russian>Сменить (%1)</Russian>
 </Key>
             <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FOB_RETYPED">
@@ -3486,10 +3486,10 @@
                 <English>Name</English>
                             <Chinesesimp>名称</Chinesesimp>
                 <Chinese>名稱</Chinese>
-                <Spanish>Nombre</Spanish>
+                <Spanish>Nom.</Spanish>
                 <French>Nom</French>
                 <Portuguese>Nome</Portuguese>
-                <Russian>Название</Russian>
+                <Russian>Имя</Russian>
 </Key>
             <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FOB_UI_UPGRADE_TO">
@@ -3747,10 +3747,10 @@
                 <English>A FOB is a base your side builds where it is needed. It becomes an objective for your side's AI Commander.%1%1%2Get a %3FOB Kit%4: use %3Request FOB Kit%4 at a Field HQ, or find one the mission placed%1%2Take the kit where you want the base and use %3Deploy FOB%4 on it%1%2A headquarters outline follows you: green means it can go there. %3Next Headquarters%4 picks another building, and %3Next FOB Type%4 picks the type when the mission offers several, such as a fire base or a patrol base%1%2Use %3Deploy FOB Here%4. The deploy action shows what that type costs%1%1At the headquarters, %3Manage FOB%4 upgrades the FOB to a higher tier, changes its type, renames it or dismantles it.</English>
                 <Chinesesimp>前沿基地是你方在需要的地方建立的基地，会成为你方 AI 指挥官的目标。%1%1%2获取%3前沿基地工具包%4：在野战指挥部使用%3请求前沿基地工具包%4，或找到任务放置的工具包%1%2把工具包带到想建基地的地方，对其使用%3部署前沿基地%4%1%2指挥部轮廓会跟随你：绿色表示可以放置。%3下一个指挥部%4选择另一栋建筑；任务提供多种类型时，%3下一个前沿基地类型%4选择类型，例如火力基地或巡逻基地%1%2使用%3在此部署前沿基地%4。部署动作会显示该类型的花费%1%1在指挥部，%3管理前沿基地%4可将其升级到更高等级、更改类型、重命名或拆除。</Chinesesimp>
                 <Chinese>前進基地是你方在需要的地方建立的基地，會成為你方 AI 指揮官的目標。%1%1%2取得%3前進基地工具包%4：在野戰指揮部使用%3請求前進基地工具包%4，或找到任務放置的工具包%1%2把工具包帶到想建基地的地方，對其使用%3部署前進基地%4%1%2指揮部輪廓會跟隨你：綠色表示可以放置。%3下一個指揮部%4選擇另一棟建築；任務提供多種類型時，%3下一個前進基地類型%4選擇類型，例如火力基地或巡邏基地%1%2使用%3在此部署前進基地%4。部署動作會顯示該類型的花費%1%1在指揮部，%3管理前進基地%4可將其升級到更高等級、更改類型、重新命名或拆除。</Chinese>
-                <Spanish>Una FOB es una base que tu bando levanta donde hace falta. Se convierte en un objetivo para el Comandante IA de tu bando.%1%1%2Consigue un %3FOB Kit%4: usa %3Request FOB Kit%4 en un Field HQ, o encuentra uno que haya colocado la misión%1%2Lleva el kit a donde quieras la base y usa %3Deploy FOB%4 sobre él%1%2Te sigue el contorno de un cuartel general: verde significa que puede ir ahí. %3Next Headquarters%4 elige otro edificio, y %3Next FOB Type%4 elige el tipo cuando la misión ofrece varios, como una base de fuego o una base de patrulla%1%2Usa %3Deploy FOB Here%4. La acción de despliegue muestra lo que cuesta ese tipo%1%1En el cuartel general, %3Manage FOB%4 mejora la FOB a un nivel superior, cambia su tipo, la renombra o la desmonta.</Spanish>
-                <French>Une FOB est une base que votre camp monte là où il en a besoin. Elle devient un objectif pour le Commandant IA de votre camp.%1%1%2Obtenez un %3FOB Kit%4: utilisez %3Request FOB Kit%4 à un Field HQ, ou trouvez-en un placé par la mission%1%2Portez le kit là où vous voulez la base et utilisez %3Deploy FOB%4 dessus%1%2Le contour d'un quartier général vous suit: vert signifie qu'il peut aller là. %3Next Headquarters%4 choisit un autre bâtiment, et %3Next FOB Type%4 choisit le type quand la mission en propose plusieurs, comme une base de feu ou une base de patrouille%1%2Utilisez %3Deploy FOB Here%4. L'action de déploiement indique ce que coûte ce type%1%1Au quartier général, %3Manage FOB%4 fait monter la FOB d'un niveau, change son type, la renomme ou la démonte.</French>
+                <Spanish>Una FOB es una base que tu bando levanta donde hace falta. Se convierte en un objetivo para el Comandante IA de tu bando.%1%1%2Consigue un %3FOB Kit%4: usa %3Pedir kit de FOB%4 en un Field HQ, o encuentra uno que haya colocado la misión%1%2Lleva el kit a donde quieras la base y usa %3Desplegar FOB%4 sobre él%1%2Te sigue el contorno de un cuartel general: verde significa que puede ir ahí. %3Next Headquarters%4 elige otro edificio, y %3Next FOB Type%4 elige el tipo cuando la misión ofrece varios, como una base de fuego o una base de patrulla%1%2Usa %3Desplegar FOB aquí%4. La acción de despliegue muestra lo que cuesta ese tipo%1%1En el cuartel general, %3Gestionar FOB%4 mejora la FOB a un nivel superior, cambia su tipo, la renombra o la desmonta.</Spanish>
+                <French>Une FOB est une base que votre camp monte là où il en a besoin. Elle devient un objectif pour le Commandant IA de votre camp.%1%1%2Obtenez un %3FOB Kit%4: utilisez %3Demander un kit FOB%4 à un Field HQ, ou trouvez-en un placé par la mission%1%2Portez le kit là où vous voulez la base et utilisez %3Déployer la FOB%4 dessus%1%2Le contour d'un quartier général vous suit: vert signifie qu'il peut aller là. %3Next Headquarters%4 choisit un autre bâtiment, et %3Next FOB Type%4 choisit le type quand la mission en propose plusieurs, comme une base de feu ou une base de patrouille%1%2Utilisez %3Déployer la FOB ici%4. L'action de déploiement indique ce que coûte ce type%1%1Au quartier général, %3Gérer la FOB%4 fait monter la FOB d'un niveau, change son type, la renomme ou la démonte.</French>
                 <Portuguese>Uma FOB é uma base que o seu lado monta onde ela é necessária. Ela se torna um objetivo para o Comandante IA do seu lado.%1%1%2Obtenha um %3FOB Kit%4: use %3Pedir kit de FOB%4 num QG de campo, ou encontre um colocado pela missão%1%2Leve o kit até onde quer a base e use %3Montar FOB%4 nele%1%2O contorno de um quartel-general segue você: verde significa que pode ficar ali. %3Next Headquarters%4 escolhe outro edifício, e %3Next FOB Type%4 escolhe o tipo quando a missão oferece vários, como uma base de fogo ou uma base de patrulha%1%2Use %3Montar FOB aqui%4. A ação de montagem mostra o custo desse tipo%1%1No quartel-general, %3Gerenciar FOB%4 sobe a FOB de nível, muda o tipo, dá outro nome a ela ou a desmonta.</Portuguese>
-                <Russian>FOB — это база, которую ваша сторона ставит там, где она нужна. Она становится целью для ИИ-командира вашей стороны.%1%1%2Получите %3FOB Kit%4: используйте %3Request FOB Kit%4 у Field HQ или найдите комплект, размещённый миссией%1%2Отнесите комплект туда, где нужна база, и используйте на нём %3Deploy FOB%4%1%2За вами следует контур штаба: зелёный значит, что его можно поставить здесь. %3Next Headquarters%4 выбирает другое здание, а %3Next FOB Type%4 выбирает тип, если миссия предлагает несколько, например огневую или патрульную базу%1%2Используйте %3Deploy FOB Here%4. Действие развёртывания показывает стоимость этого типа%1%1В штабе %3Manage FOB%4 повышает уровень FOB, меняет её тип, переименовывает или разбирает её.</Russian>
+                <Russian>FOB — это база, которую ваша сторона ставит там, где она нужна. Она становится целью для ИИ-командира вашей стороны.%1%1%2Получите %3FOB Kit%4: используйте %3Запросить набор FOB%4 у Field HQ или найдите комплект, размещённый миссией%1%2Отнесите комплект туда, где нужна база, и используйте на нём %3Развернуть FOB%4%1%2За вами следует контур штаба: зелёный значит, что его можно поставить здесь. %3Next Headquarters%4 выбирает другое здание, а %3Next FOB Type%4 выбирает тип, если миссия предлагает несколько, например огневую или патрульную базу%1%2Используйте %3Развернуть FOB здесь%4. Действие развёртывания показывает стоимость этого типа%1%1В штабе %3Управление FOB%4 повышает уровень FOB, меняет её тип, переименовывает или разбирает её.</Russian>
             </Key>
             <Key ID="STR_ALIVE_FOB_HINT_DEPLOY_TIP">
                 <English>A type at its limit, or kept for other players, isn't offered. The FOB keeps its type in a save.</English>
@@ -3785,10 +3785,10 @@
                 <English>Use %3Build Menu%4 at the FOB headquarters to build within the FOB's range. Each item costs supply, and greyed items need a higher tier FOB.%1%1%2%3Add to favourites%4 marks the selected item. Favourites head their category's list in gold, and carry over to other FOBs and missions%1%2%3Place%4 builds one item. %3Place ... and another%4, for fortifications and supply objects, brings the same item straight back at the same rotation until you use %3Cancel placing%4%1%2While placing, walk and turn to move it: green means it can go there. %3Rotate 45 degrees%4 is on the scroll menu%1%1Each item is checked and charged by the server, so a FOB short of supply refuses the next one.</English>
                 <Chinesesimp>在前沿基地指挥部使用%3建造菜单%4，可在基地范围内建造。每件物品都要消耗补给，灰色物品需要更高等级的前沿基地。%1%1%2%3加入收藏%4可标记所选物品。收藏物品以金色排在其类别列表最前，并会带到其他前沿基地和任务中%1%2%3放置%4建造一件物品。对于工事和补给物品，%3放置……并再放一个%4会以相同角度立即再给出同一物品，直到你使用%3取消放置%4%1%2放置时，走动和转身即可移动它：绿色表示可以放置。%3旋转 45 度%4在滚轮菜单中%1%1每件物品都由服务器检查并扣费，所以补给不足的前沿基地会拒绝下一件。</Chinesesimp>
                 <Chinese>在前進基地指揮部使用%3建造選單%4，可在基地範圍內建造。每件物品都要消耗補給，灰色物品需要更高等級的前進基地。%1%1%2%3加入收藏%4可標記所選物品。收藏物品以金色排在其類別清單最前，並會帶到其他前進基地和任務中%1%2%3放置%4建造一件物品。對於工事和補給物品，%3放置……並再放一個%4會以相同角度立即再給出同一物品，直到你使用%3取消放置%4%1%2放置時，走動和轉身即可移動它：綠色表示可以放置。%3旋轉 45 度%4在滾輪選單中%1%1每件物品都由伺服器檢查並扣費，所以補給不足的前進基地會拒絕下一件。</Chinese>
-                <Spanish>Usa %3Build Menu%4 en el cuartel general de la FOB para construir dentro de su alcance. Cada objeto cuesta suministros, y los grises necesitan una FOB de nivel superior.%1%1%2%3Add to favourites%4 marca el objeto elegido. Los favoritos encabezan la lista de su categoría en dorado, y pasan a otras FOB y misiones%1%2%3Place%4 construye un objeto. %3Place ... and another%4, para fortificaciones y objetos de suministro, vuelve a darte el mismo objeto con la misma rotación hasta que uses %3Cancel placing%4%1%2Al colocar, camina y gira para moverlo: verde significa que puede ir ahí. %3Rotate 45 degrees%4 está en el menú de acciones%1%1El servidor comprueba y cobra cada objeto, así que una FOB sin suministros suficientes rechaza el siguiente.</Spanish>
-                <French>Utilisez %3Build Menu%4 au quartier général de la FOB pour construire dans sa portée. Chaque objet coûte du ravitaillement, et les objets grisés demandent une FOB de niveau supérieur.%1%1%2%3Add to favourites%4 marque l'objet choisi. Les favoris passent en tête de la liste de leur catégorie, en or, et suivent vers d'autres FOB et missions%1%2%3Place%4 construit un objet. %3Place ... and another%4, pour les fortifications et les objets de ravitaillement, redonne aussitôt le même objet à la même rotation jusqu'à %3Cancel placing%4%1%2Pendant le placement, marchez et tournez pour le déplacer: vert signifie qu'il peut aller là. %3Rotate 45 degrees%4 est dans le menu d'actions%1%1Le serveur vérifie et facture chaque objet, donc une FOB à court de ravitaillement refuse le suivant.</French>
+                <Spanish>Usa %3Menú de construcción%4 en el cuartel general de la FOB para construir dentro de su alcance. Cada objeto cuesta suministros, y los grises necesitan una FOB de nivel superior.%1%1%2%3Añadir a favoritos%4 marca el objeto elegido. Los favoritos encabezan la lista de su categoría en dorado, y pasan a otras FOB y misiones%1%2%3Colocar%4 construye un objeto. %3Place ... and another%4, para fortificaciones y objetos de suministro, vuelve a darte el mismo objeto con la misma rotación hasta que uses %3Cancelar colocación%4%1%2Al colocar, camina y gira para moverlo: verde significa que puede ir ahí. %3Girar 45 grados%4 está en el menú de acciones%1%1El servidor comprueba y cobra cada objeto, así que una FOB sin suministros suficientes rechaza el siguiente.</Spanish>
+                <French>Utilisez %3Menu de construction%4 au quartier général de la FOB pour construire dans sa portée. Chaque objet coûte du ravitaillement, et les objets grisés demandent une FOB de niveau supérieur.%1%1%2%3Ajouter aux favoris%4 marque l'objet choisi. Les favoris passent en tête de la liste de leur catégorie, en or, et suivent vers d'autres FOB et missions%1%2%3Placer%4 construit un objet. %3Place ... and another%4, pour les fortifications et les objets de ravitaillement, redonne aussitôt le même objet à la même rotation jusqu'à %3Annuler le placement%4%1%2Pendant le placement, marchez et tournez pour le déplacer: vert signifie qu'il peut aller là. %3Pivoter de 45 degrés%4 est dans le menu d'actions%1%1Le serveur vérifie et facture chaque objet, donc une FOB à court de ravitaillement refuse le suivant.</French>
                 <Portuguese>Use %3Menu de construção%4 no quartel-general da FOB para construir dentro do alcance dela. Cada objeto custa suprimentos, e os objetos em cinza precisam de uma FOB de nível superior.%1%1%2%3Adicionar aos favoritos%4 marca o objeto escolhido. Os favoritos ficam no topo da lista da sua categoria, em dourado, e passam para outras FOBs e missões%1%2%3Posicionar%4 constrói um objeto. %3Place ... and another%4, para fortificações e objetos de suprimento, traz logo de volta o mesmo objeto com a mesma rotação até você usar %3Cancelar posicionamento%4%1%2Ao posicionar, ande e vire para movê-lo: verde significa que pode ficar ali. %3Girar 45 graus%4 está no menu de ações%1%1O servidor verifica e cobra cada objeto, por isso uma FOB sem suprimentos suficientes recusa o seguinte.</Portuguese>
-                <Russian>Используйте %3Build Menu%4 в штабе FOB, чтобы строить в её радиусе. Каждый объект стоит снабжения, а серые объекты требуют FOB более высокого уровня.%1%1%2%3Add to favourites%4 отмечает выбранный объект. Избранное стоит первым в списке своей категории, золотым цветом, и переходит на другие FOB и миссии%1%2%3Place%4 строит один объект. %3Place ... and another%4 для укреплений и объектов снабжения сразу возвращает тот же объект с тем же поворотом, пока вы не выберете %3Cancel placing%4%1%2При размещении ходите и поворачивайтесь, чтобы двигать его: зелёный значит, что его можно поставить здесь. %3Rotate 45 degrees%4 есть в меню действий%1%1Сервер проверяет и списывает каждый объект, поэтому FOB без снабжения откажет в следующем.</Russian>
+                <Russian>Используйте %3Меню строительства%4 в штабе FOB, чтобы строить в её радиусе. Каждый объект стоит снабжения, а серые объекты требуют FOB более высокого уровня.%1%1%2%3Добавить в избранное%4 отмечает выбранный объект. Избранное стоит первым в списке своей категории, золотым цветом, и переходит на другие FOB и миссии%1%2%3Поставить%4 строит один объект. %3Place ... and another%4 для укреплений и объектов снабжения сразу возвращает тот же объект с тем же поворотом, пока вы не выберете %3Отменить размещение%4%1%2При размещении ходите и поворачивайтесь, чтобы двигать его: зелёный значит, что его можно поставить здесь. %3Повернуть на 45 градусов%4 есть в меню действий%1%1Сервер проверяет и списывает каждый объект, поэтому FOB без снабжения откажет в следующем.</Russian>
             </Key>
             <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FOB_HINT_BUILD_TIP">
@@ -3822,10 +3822,10 @@
             <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FOB_HINT_HOLD_DESC">
                 <English>Everything built at a FOB is paid for from supply. The mission sets where supply comes from: the FOB's own count, your side's force pool, or supply crates.%1%1%2%3Request Supply Crate%4 at a Field HQ hands out a crate. Bring it to the FOB, stand next to it and use %3Unload Supplies%4%1%2With Military Logistics in the mission, FOB kits and supply crates can also be ordered from the Player Resupply tablet%1%2When the mission turns it on, %3FOB Arsenal%4 at the headquarters offers gear from every loaded mod. What you take is charged to the FOB's supply when you close it%1%1Enemy commanders find and attack FOBs. If the enemy hold one unopposed for long enough it becomes theirs, and any defender nearby starts that count again. A FOB whose headquarters is destroyed has to be repaired in time with %3Repair FOB%4 in %3Manage FOB%4, or it is lost.</English>
-                <Chinesesimp>前沿基地上建造的一切都从补给中支付。补给来源由任务设定：前沿基地自己的补给数、你方的兵力池，或补给箱。%1%1%2在野战指挥部使用%3Request Supply Crate%4可以领取补给箱。把它带到前沿基地，站在旁边使用%3Unload Supplies%4%1%2任务中有军事后勤时，也可以从玩家补给平板订购前沿基地工具包和补给箱%1%2任务开启时，指挥部的%3FOB Arsenal%4提供所有已加载模组的装备。你拿走的东西会在关闭时从前沿基地补给中扣除%1%1敌方指挥官会寻找并进攻前沿基地。敌人无人抵抗地占据足够长时间，前沿基地就归他们所有，附近任何守军都会让计时重新开始。指挥部被摧毁的前沿基地必须及时在%3Manage FOB%4中用%3Repair FOB%4修复，否则就会失去。</Chinesesimp>
-                <Chinese>前進基地上建造的一切都從補給中支付。補給來源由任務設定：前進基地自己的補給數、你方的兵力池，或補給箱。%1%1%2在野戰指揮部使用%3Request Supply Crate%4可以領取補給箱。把它帶到前進基地，站在旁邊使用%3Unload Supplies%4%1%2任務中有軍事後勤時，也可以從玩家補給平板訂購前進基地工具包和補給箱%1%2任務開啟時，指揮部的%3FOB Arsenal%4提供所有已載入模組的裝備。你拿走的東西會在關閉時從前進基地補給中扣除%1%1敵方指揮官會尋找並進攻前進基地。敵人無人抵抗地佔據足夠長時間，前進基地就歸他們所有，附近任何守軍都會讓計時重新開始。指揮部被摧毀的前進基地必須及時在%3Manage FOB%4中用%3Repair FOB%4修復，否則就會失去。</Chinese>
-                <Spanish>Todo lo que se construye en una FOB se paga con suministros. La misión decide de dónde salen: el recuento propio de la FOB, la reserva de fuerzas de tu bando o cajas de suministros.%1%1%2%3Request Supply Crate%4 en un Field HQ entrega una caja. Llévala a la FOB, ponte a su lado y usa %3Unload Supplies%4%1%2Con Military Logistics en la misión, los kits de FOB y las cajas de suministros también se pueden pedir desde la tableta de Player Resupply%1%2Cuando la misión lo activa, %3FOB Arsenal%4 en el cuartel general ofrece equipo de todos los mods cargados. Lo que te lleves se cobra a los suministros de la FOB al cerrarlo%1%1Los comandantes enemigos buscan y atacan las FOB. Si el enemigo la mantiene sin oposición el tiempo suficiente pasa a ser suya, y cualquier defensor cerca reinicia esa cuenta. Una FOB con el cuartel general destruido tiene que repararse a tiempo con %3Repair FOB%4 en %3Manage FOB%4, o se pierde.</Spanish>
-                <French>Tout ce qui est construit à une FOB se paie en ravitaillement. La mission fixe d'où il vient: le stock propre de la FOB, la réserve de forces de votre camp ou des caisses de ravitaillement.%1%1%2%3Request Supply Crate%4 à un Field HQ donne une caisse. Amenez-la à la FOB, placez-vous à côté et utilisez %3Unload Supplies%4%1%2Avec Military Logistics dans la mission, les kits de FOB et les caisses de ravitaillement se commandent aussi depuis la tablette Player Resupply%1%2Quand la mission l'active, %3FOB Arsenal%4 au quartier général propose l'équipement de tous les mods chargés. Ce que vous prenez est débité du ravitaillement de la FOB à la fermeture%1%1Les commandants ennemis trouvent et attaquent les FOB. Si l'ennemi en tient une sans opposition assez longtemps, elle devient la sienne, et tout défenseur à proximité relance ce décompte. Une FOB dont le quartier général est détruit doit être réparée à temps avec %3Repair FOB%4 dans %3Manage FOB%4, sinon elle est perdue.</French>
+                <Chinesesimp>前沿基地上建造的一切都从补给中支付。补给来源由任务设定：前沿基地自己的补给数、你方的兵力池，或补给箱。%1%1%2在野战指挥部使用%3申请补给箱%4可以领取补给箱。把它带到前沿基地，站在旁边使用%3卸载补给%4%1%2任务中有军事后勤时，也可以从玩家补给平板订购前沿基地工具包和补给箱%1%2任务开启时，指挥部的%3FOB 军械库%4提供所有已加载模组的装备。你拿走的东西会在关闭时从前沿基地补给中扣除%1%1敌方指挥官会寻找并进攻前沿基地。敌人无人抵抗地占据足够长时间，前沿基地就归他们所有，附近任何守军都会让计时重新开始。指挥部被摧毁的前沿基地必须及时在%3管理 FOB%4中用%3修复 FOB%4修复，否则就会失去。</Chinesesimp>
+                <Chinese>前進基地上建造的一切都從補給中支付。補給來源由任務設定：前進基地自己的補給數、你方的兵力池，或補給箱。%1%1%2在野戰指揮部使用%3申請補給箱%4可以領取補給箱。把它帶到前進基地，站在旁邊使用%3卸下補給%4%1%2任務中有軍事後勤時，也可以從玩家補給平板訂購前進基地工具包和補給箱%1%2任務開啟時，指揮部的%3FOB 軍械庫%4提供所有已載入模組的裝備。你拿走的東西會在關閉時從前進基地補給中扣除%1%1敵方指揮官會尋找並進攻前進基地。敵人無人抵抗地佔據足夠長時間，前進基地就歸他們所有，附近任何守軍都會讓計時重新開始。指揮部被摧毀的前進基地必須及時在%3管理 FOB%4中用%3修復 FOB%4修復，否則就會失去。</Chinese>
+                <Spanish>Todo lo que se construye en una FOB se paga con suministros. La misión decide de dónde salen: el recuento propio de la FOB, la reserva de fuerzas de tu bando o cajas de suministros.%1%1%2%3Pedir caja de suministros%4 en un Field HQ entrega una caja. Llévala a la FOB, ponte a su lado y usa %3Descargar suministros%4%1%2Con Military Logistics en la misión, los kits de FOB y las cajas de suministros también se pueden pedir desde la tableta de Player Resupply%1%2Cuando la misión lo activa, %3Arsenal de la FOB%4 en el cuartel general ofrece equipo de todos los mods cargados. Lo que te lleves se cobra a los suministros de la FOB al cerrarlo%1%1Los comandantes enemigos buscan y atacan las FOB. Si el enemigo la mantiene sin oposición el tiempo suficiente pasa a ser suya, y cualquier defensor cerca reinicia esa cuenta. Una FOB con el cuartel general destruido tiene que repararse a tiempo con %3Reparar FOB%4 en %3Gestionar FOB%4, o se pierde.</Spanish>
+                <French>Tout ce qui est construit à une FOB se paie en ravitaillement. La mission fixe d'où il vient: le stock propre de la FOB, la réserve de forces de votre camp ou des caisses de ravitaillement.%1%1%2%3Demander une caisse%4 à un Field HQ donne une caisse. Amenez-la à la FOB, placez-vous à côté et utilisez %3Décharger le ravitaillement%4%1%2Avec Military Logistics dans la mission, les kits de FOB et les caisses de ravitaillement se commandent aussi depuis la tablette Player Resupply%1%2Quand la mission l'active, %3Arsenal de la FOB%4 au quartier général propose l'équipement de tous les mods chargés. Ce que vous prenez est débité du ravitaillement de la FOB à la fermeture%1%1Les commandants ennemis trouvent et attaquent les FOB. Si l'ennemi en tient une sans opposition assez longtemps, elle devient la sienne, et tout défenseur à proximité relance ce décompte. Une FOB dont le quartier général est détruit doit être réparée à temps avec %3Réparer la FOB%4 dans %3Gérer la FOB%4, sinon elle est perdue.</French>
                 <Portuguese>Tudo o que se constrói numa FOB é pago com suprimentos. A missão define de onde eles vêm: a contagem da própria FOB, a reserva de forças do seu lado ou caixas de suprimentos.%1%1%2%3Pedir caixa de suprimentos%4 num QG de campo entrega uma caixa. Leve-a até a FOB, fique ao lado dela e use %3Descarregar suprimentos%4%1%2Com a Logística militar na missão, os kits de FOB e as caixas de suprimentos também podem ser pedidos no tablet de Logística de combate do jogador%1%2Quando a missão o ativa, %3Arsenal da FOB%4 no quartel-general oferece equipamento de todos os mods carregados. O que você levar é cobrado dos suprimentos da FOB ao fechar%1%1Os comandantes inimigos encontram e atacam as FOBs. Se o inimigo mantiver uma sem oposição por tempo suficiente, ela passa a ser dele, e qualquer defensor por perto recomeça essa contagem. Uma FOB com o quartel-general destruído tem de ser reparada a tempo com %3Reparar FOB%4 em %3Gerenciar FOB%4, ou é perdida.</Portuguese>
                 <Russian>Всё, что строится на FOB, оплачивается из снабжения. Откуда оно берётся, задаёт миссия: собственный запас FOB, резерв сил вашей стороны или ящики снабжения.%1%1%2%3Запросить ящик снабжения%4 у полевого штаба выдаёт ящик. Доставьте его к FOB, встаньте рядом и используйте %3Разгрузить припасы%4%1%2Если в миссии есть модуль «Военная логистика», наборы FOB и ящики снабжения можно заказать и с планшета снабжения%1%2Когда миссия его включает, %3Арсенал FOB%4 в штабе предлагает снаряжение из всех загруженных модов. Взятое списывается со снабжения FOB при закрытии%1%1Вражеские командиры находят и атакуют FOB. Если враг удерживает её без сопротивления достаточно долго, она переходит к нему, а любой защитник поблизости запускает отсчёт заново. FOB с уничтоженным штабом нужно вовремя восстановить кнопкой %3Отремонтировать FOB%4 в %3Управление FOB%4, иначе она будет потеряна.</Russian>
             </Key>

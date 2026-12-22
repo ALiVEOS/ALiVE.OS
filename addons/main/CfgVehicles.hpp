@@ -2434,7 +2434,7 @@ class CfgVehicles {
             {
                     property =  MVAR(ALiVE_ModConflicts);
                     displayName = "$STR_ALIVE_NAME_OTHER_AI_MODS";
-                    tooltip = "What ALiVE does when a mod known to change its AI is loaded (LAMBS Danger, VCOM AI, ASR AI3, A3 Command, DCO Soldier FSM, Drongo's Air Operations, AI Fire Support and Command Enhancement, Drongo's Map Population, Light AI Fire Support, Dismount Loop & Run Over Prevention System, HBQ Advanced Driving AI, BHL AI, AI Helicopter Decelerate No Climbing, bCombat, TPW MODS, Immortal's AI Pathfinder Improvement).\nGuard: keep ALiVE's own groups out of the mod where the mod allows it, and tell admins.\nIntegrate: as Guard, except LAMBS Danger fights ALiVE's ground groups (its tactics, tasks and radio) while ALiVE's commanders keep the orders, reserves, artillery and intelligence. ALiVE's Soldier Behaviour is not put on groups LAMBS runs. Headless clients without LAMBS Danger are given neither those groups nor garrison groups: both stay on the server. Needs LAMBS Danger on the server; without it this is Guard.\nWarn: only tell admins and players.\nOff: do nothing.";
+                    tooltip = "$STR_ALIVE_TIP_OTHER_AI_MODS";
                     defaultValue = """GUARD""";
                     class Values
                     {
@@ -2529,14 +2529,14 @@ class CfgVehicles {
             {
                     property =  MVAR(ALiVE_AA_NEVER);
                     displayName = "$STR_ALIVE_NAME_ANTI_AIR_NEVER_COUNT";
-                    tooltip = "Vehicle class names, separated by commas, that ALiVE never treats as anti-air, such as a mod IFV whose gun can point up. A class also covers every class that inherits from it.\nTo find a vehicle's class name, look at it in the game and run typeOf cursorObject in the debug console.\nScript lists set in init.sqf (ALiVE_antiAirExclude) still count as well.";
+                    tooltip = "$STR_ALIVE_TIP_ANTI_AIR_NEVER_COUNT";
                     defaultValue = """""";
             };
             class ALiVE_AA_ALWAYS: Edit
             {
                     property =  MVAR(ALiVE_AA_ALWAYS);
                     displayName = "$STR_ALIVE_NAME_ANTI_AIR_ALWAYS_COUNT";
-                    tooltip = "Vehicle class names, separated by commas, that ALiVE always treats as anti-air, for mod AA vehicles it doesn't recognise. A class also covers every class that inherits from it. Never count wins when a class is in both.\nTo find a vehicle's class name, look at it in the game and run typeOf cursorObject in the debug console.\nScript lists set in init.sqf (ALiVE_antiAirInclude) still count as well.";
+                    tooltip = "$STR_ALIVE_TIP_ANTI_AIR_ALWAYS_COUNT";
                     defaultValue = """""";
             };
 

@@ -305,10 +305,10 @@
     <English>Back to Requests</English>
     <Chinesesimp>返回请求</Chinesesimp>
     <Chinese>返回請求</Chinese>
-    <Spanish>Volver a las solicitudes</Spanish>
-    <French>Retour aux demandes</French>
-    <Portuguese>Voltar aos pedidos</Portuguese>
-    <Russian>Назад к запросам</Russian>
+    <Spanish>Volver</Spanish>
+    <French>Retour</French>
+    <Portuguese>Voltar</Portuguese>
+    <Russian>Назад</Russian>
 </Key>
 <Key ID="STR_ALIVE_CS_UI_CONFIRM">
     <English>Confirm</English>

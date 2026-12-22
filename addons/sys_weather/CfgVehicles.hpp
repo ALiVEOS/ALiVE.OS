@@ -47,7 +47,7 @@ class CfgVehicles {
                     {
                         // The editor default: no rain, fog or lightning, cloud up to half cover. It had no
                         // name, so an untouched module read as unset though it gave this weather.
-                        class initialBlank { name = "Fair"; default = 6; value = 6; };
+                        class initialBlank { name = "$STR_ALIVE_OPT_FAIR"; default = 6; value = 6; };
                         class initialArid { name = "$STR_ALIVE_OPT_ARID"; value = 0; };
                         class initialContinental { name = "$STR_ALIVE_OPT_CONTINENTAL"; value = 1; };
                         class initialTropical { name = "$STR_ALIVE_OPT_TROPICAL"; value = 2; };

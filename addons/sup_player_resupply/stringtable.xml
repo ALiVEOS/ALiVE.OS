@@ -433,7 +433,7 @@
     <Spanish>Mostrar estado</Spanish>
     <French>Afficher l'état</French>
     <Portuguese>Mostrar estado</Portuguese>
-    <Russian>Показать статус</Russian>
+    <Russian>Статус</Russian>
 </Key>
 <Key ID="STR_ALIVE_PR_UI_SEND_REQUEST">
     <English>Send Request</English>
@@ -448,10 +448,10 @@
     <English>Back to Requests</English>
     <Chinesesimp>返回请求</Chinesesimp>
     <Chinese>返回請求</Chinese>
-    <Spanish>Volver a las solicitudes</Spanish>
-    <French>Retour aux demandes</French>
-    <Portuguese>Voltar aos pedidos</Portuguese>
-    <Russian>Назад к запросам</Russian>
+    <Spanish>Volver</Spanish>
+    <French>Retour</French>
+    <Portuguese>Voltar</Portuguese>
+    <Russian>Назад</Russian>
 </Key>
 <Key ID="STR_ALIVE_PR_UI_STATUS_TITLE">
     <English>Request Status</English>
@@ -767,10 +767,10 @@
     <English>Name</English>
     <Chinesesimp>名称</Chinesesimp>
     <Chinese>名稱</Chinese>
-    <Spanish>Nombre</Spanish>
+    <Spanish>Nom.</Spanish>
     <French>Nom</French>
     <Portuguese>Nome</Portuguese>
-    <Russian>Название</Russian>
+    <Russian>Имя</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_UI_NAME_TIP">
@@ -790,7 +790,7 @@
     <Spanish>Renombrar</Spanish>
     <French>Renommer</French>
     <Portuguese>Renomear</Portuguese>
-    <Russian>Переименовать</Russian>
+    <Russian>Изменить</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_UI_PERMISSIONS">
@@ -1090,9 +1090,9 @@
     <English>Changes every hub of this module (%1). Kept over a restart when the mission saves, with ALiVE Data or with Player FOBs set to Persistent, until Use module settings is pressed. Admins can always collect and dismantle.</English>
     <Chinesesimp>更改此模块的所有枢纽（%1 个）。任务保存时（使用 ALiVE 数据，或玩家 FOB 设为持久性）重启后仍会保留，直到按下“使用模块设置”。管理员始终可以领取和拆除。</Chinesesimp>
     <Chinese>變更本模組的每個樞紐（%1 個）。任務有存檔時（使用 ALiVE 資料，或玩家 FOB 設為持久化）重啟後仍保留，直到按下「使用模組設定」。管理員一律可以領取和拆除。</Chinese>
-    <Spanish>Cambia todos los centros de este módulo (%1). Se conserva tras un reinicio si la misión guarda, con ALiVE Data o con FOB de jugadores en Persistente, hasta que se pulse Usar ajustes del módulo. Los administradores siempre pueden recoger y desmontar.</Spanish>
-    <French>Change tous les centres de ce module (%1). Conservé après un redémarrage quand la mission sauvegarde, avec les Données ALiVE ou avec FOB des joueurs en Persistant, jusqu'à ce que vous appuyiez sur Utiliser les réglages du module. Les admins peuvent toujours récupérer et démonter.</French>
-    <Portuguese>Altera todos os centros deste módulo (%1). Mantido após um reinício quando a missão salva, com o módulo Dados do ALiVE ou com FOBs do jogador definido como Persistente, até que Usar configurações do módulo seja pressionado. Admins sempre podem coletar e desmontar.</Portuguese>
+    <Spanish>Cambia todos los centros de este módulo (%1). Se conserva tras un reinicio si la misión guarda, con ALiVE Data o con FOB de jugadores en Persistente, hasta que se pulse «Ajustes del módulo». Los administradores siempre pueden recoger y desmontar.</Spanish>
+    <French>Change tous les centres de ce module (%1). Conservé après un redémarrage quand la mission sauvegarde, avec les Données ALiVE ou avec FOB des joueurs en Persistant, jusqu'à ce que vous appuyiez sur « Réglages du module ». Les admins peuvent toujours récupérer et démonter.</French>
+    <Portuguese>Altera todos os centros deste módulo (%1). Mantido após um reinício quando a missão salva, com o módulo Dados do ALiVE ou com FOBs do jogador definido como Persistente, até que «Config. do módulo» seja pressionado. Admins sempre podem coletar e desmontar.</Portuguese>
     <Russian>Меняет все узлы этого модуля (%1). Сохраняется после перезапуска, когда миссия сохраняется («Данные ALiVE» или «FOB игроков» в режиме «Сохраняемый»), пока не нажато «Настройки модуля». Администраторы всегда могут забирать и разбирать.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->

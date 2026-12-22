@@ -25,7 +25,7 @@ class CfgVehicles {
             class Condition : Edit
             {
                     property = "ALiVE_sys_statistics_Condition";
-                    displayName = "Condition:";
+                    displayName = "$STR_ALIVE_NAME_CONDITION";
                     tooltip = "";
                     defaultValue = """true""";
             };

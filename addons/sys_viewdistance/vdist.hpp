@@ -28,7 +28,7 @@ class vdist_dialog {
             colorBackground[] = { 0, 0, 0, 0 };
         };
         class vd_text: RscText {
-            idc = 1012;text = "$STR_ALIVE_VDIST";x = 0.452996 * safezoneW + safezoneX;y = 0.334787 * safezoneH + safezoneY;w = 0.0804017 * safezoneW;h = 0.0280024 * safezoneH;
+            idc = 1012;text = "$STR_ALIVE_VDIST_LABEL";x = 0.452996 * safezoneW + safezoneX;y = 0.334787 * safezoneH + safezoneY;w = 0.0804017 * safezoneW;h = 0.0280024 * safezoneH;
         };
         // the number over each slider is a box: type a value and press Enter, or click away (A. Ares wish-list)
         class vd_amnt: RscEdit {

@@ -211,11 +211,11 @@ class CfgVehicles {
                                 defaultValue = """0""";
                                 class Values
                                 {
-                                    class VeryHigh { name = "Very High"; Value = 2; };
-                                    class High { name = "High"; Value = 1; };
-                                    class Medium { name = "Medium"; Value = 0.5; };
-                                    class Low { name = "Low"; Value = 0.25; };
-                                    class None { name = "None"; Value = 0; };
+                                    class VeryHigh { name = "$STR_ALIVE_OPT_VERY_HIGH"; Value = 2; };
+                                    class High { name = "$STR_ALIVE_OPT_HIGH"; Value = 1; };
+                                    class Medium { name = "$STR_ALIVE_OPT_MEDIUM"; Value = 0.5; };
+                                    class Low { name = "$STR_ALIVE_OPT_LOW"; Value = 0.25; };
+                                    class None { name = "$STR_ALIVE_OPT_NONE"; Value = 0; };
                                 };
                         };
                         class CQB_staticWeaponsClassnames : Edit { property = "ALiVE_mil_cqb_CQB_staticWeaponsClassnames"; displayName = "$STR_ALIVE_CQB_STATICWEAPONS_CLASSNAMES"; tooltip = "$STR_ALIVE_CQB_STATICWEAPONS_CLASSNAMES_COMMENT"; defaultValue = """B_HMG_01_high_F,O_Mortar_01_F,O_HMG_01_high_F"""; };

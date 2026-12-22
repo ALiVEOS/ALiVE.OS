@@ -155,14 +155,14 @@ class CfgVehicles {
                             defaultValue = """0.75""";
                             class Values
                             {
-                                class Fastest { name = "Fastest (1.75)"; Value = 1.75; };
-                                class Faster { name = "Faster (1.50)"; Value = 1.50; };
-                                class Fast { name = "Fast (1.25)"; Value = 1.25; };
-                                class Quick { name = "Quick (1.00)"; Value = 1.00; };
-                                class Regular { name = "Regular (0.75)"; Value = 0.75; default = 1; };
-                                class Slow { name = "Slow (0.50)"; Value = 0.50; };
-                                class Slower { name = "Slower (0.35)"; Value = 0.35; };
-                                class Slowest { name = "Slowest (0.10)"; Value = 0.10; };
+                                class Fastest { name = "$STR_ALIVE_OPT_FASTEST_1_75"; Value = 1.75; };
+                                class Faster { name = "$STR_ALIVE_OPT_FASTER_1_50"; Value = 1.50; };
+                                class Fast { name = "$STR_ALIVE_OPT_FAST_1_25"; Value = 1.25; };
+                                class Quick { name = "$STR_ALIVE_OPT_QUICK_1_00"; Value = 1.00; };
+                                class Regular { name = "$STR_ALIVE_OPT_REGULAR_0_75"; Value = 0.75; default = 1; };
+                                class Slow { name = "$STR_ALIVE_OPT_SLOW_0_50"; Value = 0.50; };
+                                class Slower { name = "$STR_ALIVE_OPT_SLOWER_0_35"; Value = 0.35; };
+                                class Slowest { name = "$STR_ALIVE_OPT_SLOWEST_0_10"; Value = 0.10; };
                             };
                     };
                     class virtualcombat_rangemodifier : Edit { property = "ALiVE_sys_profile_virtualcombat_rangemodifier"; displayName = "$STR_ALIVE_PROFILE_SYSTEM_VIRTUAL_COMBAT_RANGE_MODIFIER"; tooltip = "$STR_ALIVE_PROFILE_SYSTEM_VIRTUAL_COMBAT_RANGE_MODIFIER_COMMENT"; defaultValue = """255"""; };

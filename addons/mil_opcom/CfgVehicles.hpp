@@ -294,7 +294,7 @@ class CfgVehicles {
                         {
                                 property     = "ALiVE_mil_opcom_factions";
                                 displayName  = "$STR_ALIVE_OPCOM_FACTIONS";
-                                tooltip      = "Pick one or more factions for this AI Commander to control.\n\nLeft-click = replace selection with just that item.\nCtrl + Left-click = toggle individual item (multi-select).\nShift + Left-click = select range.\n\nList is auto-populated from currently-loaded faction mods. Selections here are combined with the manual override field below at runtime.";
+                                tooltip      = "$STR_ALIVE_OPCOM_FACTIONS_COMMENT";
                                 // Default-BLU_F variant of FactionChoiceMulti_Military.
                                 // Pre-ticks BLU_F in the listbox when the resolved
                                 // selection is empty. Mirrors the runtime fallback in

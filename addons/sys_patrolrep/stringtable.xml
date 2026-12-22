@@ -97,10 +97,10 @@
     <English>SEND PATROLREP</English>
     <Chinese>發送 PATROLREP</Chinese>
     <Chinesesimp>发送巡逻报告</Chinesesimp>
-    <Spanish>ENVIAR PATROLREP</Spanish>
-    <French>ENVOYER PATROLREP</French>
-    <Portuguese>ENVIAR PATROLREP</Portuguese>
-    <Russian>ОТПРАВИТЬ PATROLREP</Russian>
+    <Spanish>ENVIAR</Spanish>
+    <French>ENVOYER</French>
+    <Portuguese>ENVIAR</Portuguese>
+    <Russian>ОТПРАВИТЬ</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PATROLREP_UI_DTG">
@@ -277,7 +277,7 @@
     <Chinese>僅限查閱:</Chinese>
     <Chinesesimp>仅限查阅:</Chinesesimp>
     <Spanish>SOLO PARA:</Spanish>
-    <French>DIFFUSION RESTREINTE:</French>
+    <French>RESTREINT:</French>
     <Portuguese>SOMENTE PARA:</Portuguese>
     <Russian>ТОЛЬКО ДЛЯ:</Russian>
 </Key>

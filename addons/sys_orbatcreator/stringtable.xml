@@ -311,9 +311,9 @@
     <English>Server Browser</English>
     <Chinesesimp>服务器浏览器</Chinesesimp>
     <Chinese>伺服器瀏覽器</Chinese>
-    <Spanish>Navegador de servidores</Spanish>
-    <French>Navigateur de serveurs</French>
-    <Portuguese>Navegador de servidores</Portuguese>
+    <Spanish>Lista de servidores</Spanish>
+    <French>Liste des serveurs</French>
+    <Portuguese>Lista de servidores</Portuguese>
     <Russian>Браузер серверов</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
@@ -374,26 +374,26 @@
     <Spanish>Facción</Spanish>
     <French>Faction</French>
     <Portuguese>Facção</Portuguese>
-    <Russian>Фракция</Russian>
+    <Russian>Фракц.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_TAB_UNITS">
     <English>Units</English>
     <Chinesesimp>单位</Chinesesimp>
     <Chinese>單位</Chinese>
-    <Spanish>Unidades</Spanish>
-    <French>Unités</French>
-    <Portuguese>Unidades</Portuguese>
-    <Russian>Юниты</Russian>
+    <Spanish>Unid.</Spanish>
+    <French>Unité</French>
+    <Portuguese>Unid.</Portuguese>
+    <Russian>Юнит</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_TAB_VEHICLES">
     <English>Vehicles</English>
     <Chinesesimp>载具</Chinesesimp>
     <Chinese>載具</Chinese>
-    <Spanish>Vehículos</Spanish>
-    <French>Véhicules</French>
-    <Portuguese>Veículos</Portuguese>
+    <Spanish>Vehíc.</Spanish>
+    <French>Véhic.</French>
+    <Portuguese>Veíc.</Portuguese>
     <Russian>Техника</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
@@ -401,30 +401,30 @@
     <English>Groups</English>
     <Chinesesimp>小组</Chinesesimp>
     <Chinese>群組</Chinese>
-    <Spanish>Grupos</Spanish>
-    <French>Groupes</French>
-    <Portuguese>Grupos</Portuguese>
-    <Russian>Группы</Russian>
+    <Spanish>Grupo</Spanish>
+    <French>Grp.</French>
+    <Portuguese>Grupo</Portuguese>
+    <Russian>Груп.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_TAB_EXPORT">
     <English>Export</English>
     <Chinesesimp>导出</Chinesesimp>
     <Chinese>匯出</Chinese>
-    <Spanish>Exportar</Spanish>
-    <French>Exporter</French>
-    <Portuguese>Exportar</Portuguese>
-    <Russian>Экспорт</Russian>
+    <Spanish>Export</Spanish>
+    <French>Export</French>
+    <Portuguese>Export</Portuguese>
+    <Russian>Эксп.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_BTN_EXIT">
     <English>Exit</English>
     <Chinesesimp>退出</Chinesesimp>
     <Chinese>離開</Chinese>
-    <Spanish>Salir</Spanish>
-    <French>Quitter</French>
+    <Spanish>Fin</Spanish>
+    <French>Fin</French>
     <Portuguese>Sair</Portuguese>
-    <Russian>Выход</Russian>
+    <Russian>Вых.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_BTN_ADD">
@@ -526,8 +526,8 @@
     <Chinese>挑選</Chinese>
     <Spanish>Elegir</Spanish>
     <French>Choisir</French>
-    <Portuguese>Escolher</Portuguese>
-    <Russian>Выбрать</Russian>
+    <Portuguese>Escolha</Portuguese>
+    <Russian>Выбор</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_BTN_NEW">
@@ -745,7 +745,7 @@
     <Chinesesimp>从文件载入</Chinesesimp>
     <Chinese>從檔案載入</Chinese>
     <Spanish>Cargar de archivo</Spanish>
-    <French>Charger depuis un fichier</French>
+    <French>Charger un fichier</French>
     <Portuguese>Carregar de arquivo</Portuguese>
     <Russian>Загрузить из файла</Russian>
 </Key>
@@ -765,7 +765,7 @@
     <Chinesesimp>Documents\Arma 3\ALiVE\orbat\import 中的文件，用于“从文件载入”</Chinesesimp>
     <Chinese>Documents\Arma 3\ALiVE\orbat\import 中的檔案，供「從檔案載入」使用</Chinese>
     <Spanish>Un archivo en Documents\Arma 3\ALiVE\orbat\import, para Cargar de archivo</Spanish>
-    <French>Un fichier dans Documents\Arma 3\ALiVE\orbat\import, pour Charger depuis un fichier</French>
+    <French>Un fichier dans Documents\Arma 3\ALiVE\orbat\import, pour « Charger un fichier »</French>
     <Portuguese>Um arquivo em Documents\Arma 3\ALiVE\orbat\import, para Carregar de arquivo</Portuguese>
     <Russian>Файл в Documents\Arma 3\ALiVE\orbat\import для «Загрузить из файла»</Russian>
 </Key>
@@ -837,7 +837,7 @@
     <Spanish>Categoría del editor</Spanish>
     <French>Catégorie éditeur</French>
     <Portuguese>Categoria no editor</Portuguese>
-    <Russian>Категория редактора</Russian>
+    <Russian>Категория в Eden</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_BTN_LOADOUT">
@@ -847,7 +847,7 @@
     <Spanish>Editar equipamiento</Spanish>
     <French>Modifier l'équipement</French>
     <Portuguese>Editar equipamento</Portuguese>
-    <Russian>Изменить снаряжение</Russian>
+    <Russian>Снаряжение</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_BTN_UNDO_ARSENAL">
@@ -1238,7 +1238,7 @@
     <Chinesesimp>“复制分享文本”和“粘贴分享文本”用于在玩家之间传递派系。“从文件载入”读取 Documents\Arma 3\ALiVE\orbat\import 中的 .alivefaction.txt 文件（输入不带扩展名的文件名）。</Chinesesimp>
     <Chinese>「複製分享文字」和「貼上分享文字」可在玩家之間傳遞派系。「從檔案載入」讀取 Documents\Arma 3\ALiVE\orbat\import 中的 .alivefaction.txt 檔案（輸入不含副檔名的名稱）。</Chinese>
     <Spanish>Copiar texto para compartir y Pegar texto compartido pasan una facción entre jugadores. Cargar de archivo lee un archivo .alivefaction.txt de Documents\Arma 3\ALiVE\orbat\import (escribe su nombre sin la extensión).</Spanish>
-    <French>Copier le texte de partage et Coller le texte de partage permettent d'échanger une faction entre joueurs. Charger depuis un fichier lit un fichier .alivefaction.txt dans Documents\Arma 3\ALiVE\orbat\import (tapez son nom sans l'extension).</French>
+    <French>Copier le texte de partage et Coller le texte de partage permettent d'échanger une faction entre joueurs. « Charger un fichier » lit un fichier .alivefaction.txt dans Documents\Arma 3\ALiVE\orbat\import (tapez son nom sans l'extension).</French>
     <Portuguese>Copiar texto de compartilhamento e Colar texto de compartilhamento passam uma facção entre jogadores. Carregar de arquivo lê um arquivo .alivefaction.txt de Documents\Arma 3\ALiVE\orbat\import (digite o nome sem a extensão).</Portuguese>
     <Russian>«Копировать текст обмена» и «Вставить текст обмена» передают фракцию между игроками. «Загрузить из файла» читает файл .alivefaction.txt из Documents\Arma 3\ALiVE\orbat\import (введите имя без расширения).</Russian>
 </Key>
@@ -1279,8 +1279,8 @@
     <Chinese>「挑選」可變更單位的基礎類別：保留原裝備配置，或採用新類別的裝備配置。</Chinese>
     <Spanish>Elegir cambia la clase en la que se basa la unidad: conserva su equipamiento o toma el de la nueva clase.</Spanish>
     <French>Choisir change la classe sur laquelle l'unité est basée: gardez son équipement, ou prenez celui de la nouvelle classe.</French>
-    <Portuguese>Escolher muda a classe em que a unidade é baseada: mantenha o equipamento dela ou adote o da nova classe.</Portuguese>
-    <Russian>«Выбрать» меняет класс, на котором основан юнит: оставить его снаряжение или взять снаряжение нового класса.</Russian>
+    <Portuguese>«Escolha» muda a classe em que a unidade é baseada: mantenha o equipamento dela ou adote o da nova classe.</Portuguese>
+    <Russian>«Выбор» меняет класс, на котором основан юнит: оставить его снаряжение или взять снаряжение нового класса.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_HELP_UNITS_5">
@@ -1290,7 +1290,7 @@
     <Spanish>Editar equipamiento abre el Arsenal sobre la unidad, y al cerrar el Arsenal se guarda el equipamiento. Deshacer Arsenal restaura el equipamiento anterior.</Spanish>
     <French>Modifier l'équipement ouvre l'Arsenal sur l'unité, et fermer l'Arsenal enregistre l'équipement. Annuler Arsenal rétablit le dernier équipement.</French>
     <Portuguese>Editar equipamento abre o Arsenal na unidade, e fechar o Arsenal salva o equipamento. Desfazer Arsenal restaura o último equipamento.</Portuguese>
-    <Russian>«Изменить снаряжение» открывает арсенал на юните, а при закрытии арсенала снаряжение сохраняется. «Отменить арсенал» возвращает прошлое снаряжение.</Russian>
+    <Russian>«Снаряжение» открывает арсенал на юните, а при закрытии арсенала снаряжение сохраняется. «Отменить арсенал» возвращает прошлое снаряжение.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_HELP_UNITS_6">
@@ -1309,8 +1309,8 @@
     <Chinese>「加入」會開啟載具的類別瀏覽器。「複製」、「刪除」、「上移」、「下移」、名稱和「挑選」與單位分頁相同。</Chinese>
     <Spanish>Añadir abre el explorador de clases con los vehículos. Copiar, Eliminar, Subir, Bajar, Nombre y Elegir funcionan como en la pestaña Unidades.</Spanish>
     <French>Ajouter ouvre le navigateur de classes sur les véhicules. Copier, Supprimer, Monter, Descendre, Nom et Choisir fonctionnent comme dans l'onglet Unités.</French>
-    <Portuguese>Adicionar abre o navegador de classes em veículos. Copiar, Excluir, Subir, Descer, Nome e Escolher funcionam como na aba Unidades.</Portuguese>
-    <Russian>«Добавить» открывает список классов техники. «Копировать», «Удалить», «Вверх», «Вниз», «Название» и «Выбрать» работают как на вкладке «Юниты».</Russian>
+    <Portuguese>Adicionar abre o navegador de classes em veículos. Copiar, Excluir, Subir, Descer, Nome e Escolha funcionam como na aba Unidades.</Portuguese>
+    <Russian>«Добавить» открывает список классов техники. «Копировать», «Удалить», «Вверх», «Вниз», «Название» и «Выбор» работают как на вкладке «Юниты».</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_HELP_VEHICLES_2">
@@ -1350,7 +1350,7 @@
     <Spanish>En Carga, Editar define lo que lleva el vehículo: como el vehículo base, vacío o tu propia lista, con cualquier arma, cargador, artículo o mochila, el equipo de una unidad o la carga del vehículo base.</Spanish>
     <French>Chargement, Modifier définit ce que transporte le véhicule: comme le véhicule de base, vide, ou votre propre liste, remplie avec n'importe quelle arme, chargeur, objet ou sac à dos, l'équipement d'une unité ou le chargement du véhicule de base.</French>
     <Portuguese>Carga, Editar define o que o veículo leva: como o veículo base, vazio ou uma lista sua, preenchida com qualquer arma, carregador, item ou mochila, o equipamento de uma unidade ou a carga do veículo base.</Portuguese>
-    <Russian>«Груз», «Изменить» задаёт, что везёт техника: как у базовой, пусто или ваш список, в который можно добавить любое оружие, магазин, предмет или рюкзак, снаряжение юнита или груз базовой техники.</Russian>
+    <Russian>«Груз», «Правка» задаёт, что везёт техника: как у базовой, пусто или ваш список, в который можно добавить любое оружие, магазин, предмет или рюкзак, снаряжение юнита или груз базовой техники.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_HELP_GROUPS_1">
@@ -2327,10 +2327,10 @@
     <English>Left drag: move   Right drag: rotate   Wheel: zoom   Double-click: reset</English>
     <Chinesesimp>左键拖动：移动   右键拖动：旋转   滚轮：缩放   双击：重置</Chinesesimp>
     <Chinese>左鍵拖曳：移動   右鍵拖曳：旋轉   滾輪：縮放   按兩下：重設</Chinese>
-    <Spanish>Arrastrar izq.: mover   Arrastrar der.: girar   Rueda: zoom   Doble clic: restablecer</Spanish>
-    <French>Glisser gauche: déplacer   Glisser droit: pivoter   Molette: zoomer   Double-clic: réinitialiser</French>
-    <Portuguese>Arrastar com botão esquerdo: mover   Arrastar com botão direito: girar   Roda: zoom   Clique duplo: redefinir</Portuguese>
-    <Russian>Тянуть левой: двигать   Тянуть правой: вращать   Колёсико: масштаб   Двойной щелчок: сброс</Russian>
+    <Spanish>Izquierdo: mover   Derecho: girar   Rueda: zoom   Doble clic: restablecer</Spanish>
+    <French>Gauche: déplacer   Droit: pivoter   Molette: zoom   Double-clic: réinitialiser</French>
+    <Portuguese>Esquerdo: mover   Direito: girar   Roda: zoom   Clique duplo: redefinir</Portuguese>
+    <Russian>ЛКМ: двигать   ПКМ: вращать   Колёсико: масштаб   Двойной щелчок: сброс</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_HELP_PREVIEW">
@@ -2398,7 +2398,7 @@
     <Chinesesimp>ALiVE Tools 不可用，因此无法导出模组。请查看“导出”选项卡。</Chinesesimp>
     <Chinese>ALiVE Tools 無法使用，因此無法匯出模組。請查看匯出分頁。</Chinese>
     <Spanish>ALiVE Tools no está disponible, así que no se puede exportar el mod. Mira la pestaña Exportar.</Spanish>
-    <French>ALiVE Tools n'est pas disponible, le mod ne peut donc pas être exporté. Voir l'onglet Exporter.</French>
+    <French>ALiVE Tools n'est pas disponible, le mod ne peut donc pas être exporté. Voir l'onglet Export.</French>
     <Portuguese>O ALiVE Tools não está disponível, então o mod não pode ser exportado. Veja a aba Exportar.</Portuguese>
     <Russian>ALiVE Tools недоступны, поэтому мод нельзя экспортировать. См. вкладку «Экспорт».</Russian>
 </Key>
@@ -2536,10 +2536,10 @@
     <English>%1: ALiVE crews every seat from Crew. Set Crew to the gunner you picked, or tick By seat, or ALiVE will use %2 in every seat.</English>
     <Chinesesimp>%1：ALiVE 仅按“乘员”为每个座位配员。请把“乘员”设为你选的炮手，或勾选“按座位”，否则 ALiVE 会在每个座位使用 %2。</Chinesesimp>
     <Chinese>%1：ALiVE 只用「乘員」填滿每個座位。請把「乘員」設為你挑的砲手，或勾選「依座位」，否則 ALiVE 會在每個座位使用 %2。</Chinese>
-    <Spanish>%1: ALiVE tripula todos los asientos con Tripulación. Pon en Tripulación al artillero que elegiste o marca Por asiento; si no, ALiVE usará %2 en todos los asientos.</Spanish>
-    <French>%1: ALiVE remplit tous les sièges avec l'Équipage. Réglez Équipage sur le tireur choisi, ou cochez Par siège, sinon ALiVE utilisera %2 sur chaque siège.</French>
-    <Portuguese>%1: o ALiVE tripula todos os assentos a partir de Tripulação. Defina Tripulação como o atirador que você escolheu, ou marque Por assento, ou o ALiVE usará %2 em todos os assentos.</Portuguese>
-    <Russian>%1: ALiVE заполняет все места из «Экипажа». Задайте в «Экипаж» выбранного наводчика или отметьте «По местам», иначе ALiVE посадит на все места %2.</Russian>
+    <Spanish>%1: ALiVE tripula todos los asientos con Tripulación. Pon en Tripulación al artillero que elegiste o marca «Asiento»; si no, ALiVE usará %2 en todos los asientos.</Spanish>
+    <French>%1: ALiVE remplit tous les sièges avec l'Équipage. Réglez Équipage sur le tireur choisi, ou cochez « Siège », sinon ALiVE utilisera %2 sur chaque siège.</French>
+    <Portuguese>%1: o ALiVE tripula todos os assentos a partir de Tripulação. Defina Tripulação como o atirador que você escolheu, ou marque «Assento», ou o ALiVE usará %2 em todos os assentos.</Portuguese>
+    <Russian>%1: ALiVE заполняет все места из «Экипажа». Задайте в «Экипаж» выбранного наводчика или отметьте «Места», иначе ALiVE посадит на все места %2.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_W_LEGACY_PATCH">
@@ -2629,7 +2629,7 @@
     <Spanish>Editar</Spanish>
     <French>Modifier</French>
     <Portuguese>Editar</Portuguese>
-    <Russian>Изменить</Russian>
+    <Russian>Правка</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_BTN_SET">
@@ -2938,7 +2938,7 @@
     <Chinese>裝備池</Chinese>
     <Spanish>Reservas de equipo</Spanish>
     <French>Lots de matériel</French>
-    <Portuguese>Conjuntos de equipamento</Portuguese>
+    <Portuguese>Conjuntos</Portuguese>
     <Russian>Пулы снаряжения</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
@@ -3872,8 +3872,8 @@
     <English>ACE Adv. Engineer</English>
     <Chinesesimp>ACE 高级工兵</Chinesesimp>
     <Chinese>ACE 進階工兵</Chinese>
-    <Spanish>Ingeniero avanzado ACE</Spanish>
-    <French>Ingénieur avancé ACE</French>
+    <Spanish>Ing. avanzado ACE</Spanish>
+    <French>Ingénieur av. ACE</French>
     <Portuguese>Eng. avançado ACE</Portuguese>
     <Russian>Ст. инженер ACE</Russian>
 </Key>
@@ -4098,7 +4098,7 @@
     <Spanish>Copiar bloque ALiVE</Spanish>
     <French>Copier le bloc ALiVE</French>
     <Portuguese>Copiar bloco ALiVE</Portuguese>
-    <Russian>Копировать блок ALiVE</Russian>
+    <Russian>Копировать блок</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_A_COPY_TIP">
@@ -4115,10 +4115,10 @@
     <English>Check loaded mod</English>
     <Chinesesimp>检查已加载的模组</Chinesesimp>
     <Chinese>檢查已載入模組</Chinese>
-    <Spanish>Comprobar mod cargado</Spanish>
-    <French>Vérifier le mod chargé</French>
-    <Portuguese>Checar o mod carregado</Portuguese>
-    <Russian>Проверить загруженный мод</Russian>
+    <Spanish>Comprobar mod</Spanish>
+    <French>Vérifier le mod</French>
+    <Portuguese>Checar o mod</Portuguese>
+    <Russian>Проверить мод</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_A_LIVE_TIP">
@@ -4148,17 +4148,17 @@
     <Spanish>Editar contenido</Spanish>
     <French>Modifier le contenu</French>
     <Portuguese>Editar conteúdo</Portuguese>
-    <Russian>Изменить содержимое</Russian>
+    <Russian>Состав ящика</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_A_AUTO_BACK">
     <English>Back to automatic</English>
     <Chinesesimp>恢复为自动</Chinesesimp>
     <Chinese>改回自動</Chinese>
-    <Spanish>Volver a automático</Spanish>
-    <French>Retour à l'automatique</French>
-    <Portuguese>Voltar ao automático</Portuguese>
-    <Russian>Вернуть авто</Russian>
+    <Spanish>Automático</Spanish>
+    <French>Automatique</French>
+    <Portuguese>Automático</Portuguese>
+    <Russian>Авто</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_A_AUTOMATIC">
@@ -4186,19 +4186,19 @@
     <Chinesesimp>这些补给箱由你的人员携带的装备生成，装备变化时也随之变化。“编辑内容”让它们保持现状，以便你修改。用“新建补给箱”添加的箱子保持你制作时的样子。每个补给箱也是 ALiVE 后勤运送的补给之一。</Chinesesimp>
     <Chinese>這些箱子是用你的人員攜帶的裝備製成，裝備變更時也會跟著改。「編輯內容」會保持目前內容讓你修改。用「新增補給箱」加入的箱子會保持你製作的樣子。每個箱子也是 ALiVE 後勤運送的補給品之一。</Chinese>
     <Spanish>Estas cajas se hacen con el equipo que llevan tus hombres y cambian cuando cambia su equipo. Editar contenido las deja como están ahora para que puedas cambiarlas. Una caja que añadas con Nueva caja se queda como la hiciste. Cada caja es también uno de los suministros que trae la logística de ALiVE.</Spanish>
-    <French>Ces caisses sont composées avec l'équipement porté par vos hommes, et changent avec lui. Modifier le contenu les garde telles qu'elles sont, pour que vous puissiez les modifier. Une caisse ajoutée avec Nouvelle caisse reste telle que vous l'avez faite. Chaque caisse fait aussi partie des ravitaillements qu'apporte la logistique ALiVE.</French>
+    <French>Ces caisses sont composées avec l'équipement porté par vos hommes, et changent avec lui. Modifier le contenu les garde telles qu'elles sont, pour que vous puissiez les modifier. Une caisse ajoutée avec « Ajouter » reste telle que vous l'avez faite. Chaque caisse fait aussi partie des ravitaillements qu'apporte la logistique ALiVE.</French>
     <Portuguese>Estas caixas são feitas com o equipamento que seus homens levam, e mudam quando o equipamento deles muda. Editar conteúdo as mantém como estão agora, para você alterá-las. Uma caixa adicionada com Nova caixa fica como você a fez. Cada caixa também é um dos suprimentos que a logística do ALiVE traz.</Portuguese>
-    <Russian>Эти ящики составлены из снаряжения ваших бойцов и меняются вместе с ним. «Изменить содержимое» оставляет их как есть, чтобы вы могли их менять. Ящик, добавленный через «Новый ящик», остаётся таким, каким вы его сделали. Каждый ящик - это и припасы, которые доставляет логистика ALiVE.</Russian>
+    <Russian>Эти ящики составлены из снаряжения ваших бойцов и меняются вместе с ним. «Состав ящика» оставляет их как есть, чтобы вы могли их менять. Ящик, добавленный через «Новый ящик», остаётся таким, каким вы его сделали. Каждый ящик - это и припасы, которые доставляет логистика ALiVE.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_A_CRATE_SET">
     <English>You have set these crates yourself. Back to automatic makes them from your men's gear again, and keeps the crates you added with New crate. Every crate is also one of the supplies ALiVE logistics brings.</English>
     <Chinesesimp>这些补给箱是你自己设置的。“恢复为自动”会重新根据你人员的装备生成它们，并保留你用“新建补给箱”添加的箱子。每个补给箱也是 ALiVE 后勤运送的补给之一。</Chinesesimp>
     <Chinese>這些箱子是你自己設定的。「改回自動」會重新用人員的裝備製作，並保留你用「新增補給箱」加入的箱子。每個箱子也是 ALiVE 後勤運送的補給品之一。</Chinese>
-    <Spanish>Has configurado estas cajas por tu cuenta. Volver a automático las vuelve a crear con el equipo de tus hombres y conserva las que añadiste con Nueva caja. Cada caja es también uno de los suministros que trae la logística de ALiVE.</Spanish>
-    <French>Vous avez défini ces caisses vous-même. Retour à l'automatique les recompose avec l'équipement de vos hommes, et garde les caisses ajoutées avec Nouvelle caisse. Chaque caisse fait aussi partie des ravitaillements qu'apporte la logistique ALiVE.</French>
-    <Portuguese>Você mesmo definiu estas caixas. Voltar ao automático as gera de novo a partir do equipamento dos seus homens, e mantém as caixas adicionadas com Nova caixa. Cada caixa também é um dos suprimentos que a logística do ALiVE traz.</Portuguese>
-    <Russian>Вы настроили эти ящики сами. «Вернуть авто» снова составляет их из снаряжения ваших бойцов и сохраняет ящики, добавленные через «Новый ящик». Каждый ящик - это и припасы, которые доставляет логистика ALiVE.</Russian>
+    <Spanish>Has configurado estas cajas por tu cuenta. «Automático» las vuelve a crear con el equipo de tus hombres y conserva las que añadiste con Nueva caja. Cada caja es también uno de los suministros que trae la logística de ALiVE.</Spanish>
+    <French>Vous avez défini ces caisses vous-même. « Automatique » les recompose avec l'équipement de vos hommes, et garde les caisses ajoutées avec « Ajouter ». Chaque caisse fait aussi partie des ravitaillements qu'apporte la logistique ALiVE.</French>
+    <Portuguese>Você mesmo definiu estas caixas. «Automático» as gera de novo a partir do equipamento dos seus homens, e mantém as caixas adicionadas com Nova caixa. Cada caixa também é um dos suprimentos que a logística do ALiVE traz.</Portuguese>
+    <Russian>Вы настроили эти ящики сами. «Авто» снова составляет их из снаряжения ваших бойцов и сохраняет ящики, добавленные через «Новый ящик». Каждый ящик - это и припасы, которые доставляет логистика ALiVE.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_A_CRATE_NEW">
@@ -4206,7 +4206,7 @@
     <Chinesesimp>新建补给箱</Chinesesimp>
     <Chinese>新增補給箱</Chinese>
     <Spanish>Nueva caja</Spanish>
-    <French>Nouvelle caisse</French>
+    <French>Ajouter</French>
     <Portuguese>Nova caixa</Portuguese>
     <Russian>Новый ящик</Russian>
 </Key>
@@ -4228,7 +4228,7 @@
     <Spanish>Renombrar</Spanish>
     <French>Renommer</French>
     <Portuguese>Renomear</Portuguese>
-    <Russian>Переименовать</Russian>
+    <Russian>Новое имя</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_A_CRATE_RENAME_TIP">
@@ -4895,10 +4895,10 @@
     <English>Crates and lists are worked out from your men and vehicles. Changing one keeps it as you set it; Back to automatic undoes that.</English>
     <Chinesesimp>补给箱和清单根据你的人员和载具生成。更改其中一个会保持你的设定；“恢复为自动”可撤销。</Chinesesimp>
     <Chinese>箱子和清單依你的人員和載具推算。改動其中一個就會保持你的設定；「改回自動」可復原。</Chinese>
-    <Spanish>Las cajas y listas se calculan a partir de tus hombres y vehículos. Si cambias una, se queda como la dejes; Volver a automático lo deshace.</Spanish>
-    <French>Les caisses et les listes sont établies à partir de vos hommes et véhicules. En modifier une la garde telle que vous la définissez; Retour à l'automatique annule cela.</French>
-    <Portuguese>Caixas e listas são montadas a partir dos seus homens e veículos. Alterar uma a mantém como você a definir; Voltar ao automático desfaz isso.</Portuguese>
-    <Russian>Ящики и списки составляются из ваших людей и техники. Изменённое остаётся таким, каким вы его задали; «Вернуть авто» отменяет это.</Russian>
+    <Spanish>Las cajas y listas se calculan a partir de tus hombres y vehículos. Si cambias una, se queda como la dejes; «Automático» lo deshace.</Spanish>
+    <French>Les caisses et les listes sont établies à partir de vos hommes et véhicules. En modifier une la garde telle que vous la définissez; « Automatique » annule cela.</French>
+    <Portuguese>Caixas e listas são montadas a partir dos seus homens e veículos. Alterar uma a mantém como você a definir; «Automático» desfaz isso.</Portuguese>
+    <Russian>Ящики и списки составляются из ваших людей и техники. Изменённое остаётся таким, каким вы его задали; «Авто» отменяет это.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_HELP_ALIVE_4">
@@ -4915,10 +4915,10 @@
     <English>Check loaded mod compares the preview with what ALiVE read from your export in this game.</English>
     <Chinesesimp>“检查已加载的模组”把预览与 ALiVE 从本游戏中你的导出里读到的内容进行比较。</Chinesesimp>
     <Chinese>「檢查已載入模組」比較預覽與 ALiVE 在本遊戲中從你的匯出檔讀到的內容。</Chinese>
-    <Spanish>Comprobar mod cargado compara la vista previa con lo que ALiVE ha leído de tu exportación en esta partida.</Spanish>
-    <French>Vérifier le mod chargé compare l'aperçu avec ce qu'ALiVE a lu de votre exportation dans ce jeu.</French>
-    <Portuguese>Checar o mod carregado compara a prévia com o que o ALiVE leu da sua exportação neste jogo.</Portuguese>
-    <Russian>«Проверить загруженный мод» сравнивает предпросмотр с тем, что ALiVE прочитала из вашего экспорта в этой игре.</Russian>
+    <Spanish>«Comprobar mod» compara la vista previa con lo que ALiVE ha leído de tu exportación en esta partida.</Spanish>
+    <French>« Vérifier le mod » compare l'aperçu avec ce qu'ALiVE a lu de votre exportation dans ce jeu.</French>
+    <Portuguese>«Checar o mod» compara a prévia com o que o ALiVE leu da sua exportação neste jogo.</Portuguese>
+    <Russian>«Проверить мод» сравнивает предпросмотр с тем, что ALiVE прочитала из вашего экспорта в этой игре.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_PK_CMP_ROW">
@@ -4955,10 +4955,10 @@
     <English>By seat</English>
     <Chinesesimp>按座位</Chinesesimp>
     <Chinese>依座位</Chinese>
-    <Spanish>Por asiento</Spanish>
-    <French>Par siège</French>
-    <Portuguese>Por assento</Portuguese>
-    <Russian>По местам</Russian>
+    <Spanish>Asiento</Spanish>
+    <French>Siège</French>
+    <Portuguese>Assento</Portuguese>
+    <Russian>Места</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_V_BYSEAT_TIP">
@@ -4975,10 +4975,10 @@
     <English>Optional</English>
     <Chinesesimp>可选</Chinesesimp>
     <Chinese>選填</Chinese>
-    <Spanish>Opcional</Spanish>
-    <French>Facultatif</French>
-    <Portuguese>Opcional</Portuguese>
-    <Russian>Необязательно</Russian>
+    <Spanish>Opc.</Spanish>
+    <French>Option</French>
+    <Portuguese>Opc.</Portuguese>
+    <Russian>Доп.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_OPT_TIP">
