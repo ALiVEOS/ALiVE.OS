@@ -2589,8 +2589,9 @@ switch(_operation) do {
                     if (count _got > 0) exitWith { _fighters = _got; _lentBy = _x };
                 } forEach (_synced + _sameMod + (_others - _synced - _sameMod));
             };
+            // how the fighters were found goes to the log only: a hosted game showed it to the host as a start-up error (#1326)
             if (count _fighters == 0) exitWith {
-                ["ALIVE_fnc_ATOPlace - %1 has %2 armed aircraft but no fighter, and no faction on its side has one to lend, so its air patrols and interceptions go to planes with air-to-air missiles, if any", _faction, _armed] call ALiVE_fnc_dumpR;
+                ["ALIVE_fnc_ATOPlace - %1 has %2 armed aircraft but no fighter, and no faction on its side has one to lend, so its air patrols and interceptions go to planes with air-to-air missiles, if any", _faction, _armed] call ALiVE_fnc_dump;
             };
             private _anchors = [];
             if (!_virtual && {!isNil "ALIVE_airBuildingTypes"} && {!isNil "ALIVE_militaryAirBuildingTypes"} && {count _nodes > 0}) then {
@@ -2613,9 +2614,9 @@ switch(_operation) do {
             } forEach _spots;
             _planes = _fighters;
             if (_lentBy isEqualTo "") then {
-                ["ALIVE_fnc_ATOPlace - %1 had %2 armed aircraft and no fighter, so %3 of its fighters were added for air patrols and interceptions", _faction, _armed, _added] call ALiVE_fnc_dumpR;
+                ["ALIVE_fnc_ATOPlace - %1 had %2 armed aircraft and no fighter, so %3 of its fighters were added for air patrols and interceptions", _faction, _armed, _added] call ALiVE_fnc_dump;
             } else {
-                ["ALIVE_fnc_ATOPlace - %1 had %2 armed aircraft and no fighter of its own, so %3 fighters were borrowed from %4 for air patrols and interceptions (%5)", _faction, _armed, _added, _lentBy, _fighters] call ALiVE_fnc_dumpR;
+                ["ALIVE_fnc_ATOPlace - %1 had %2 armed aircraft and no fighter of its own, so %3 fighters were borrowed from %4 for air patrols and interceptions (%5)", _faction, _armed, _added, _lentBy, _fighters] call ALiVE_fnc_dump;
             };
         };
 
