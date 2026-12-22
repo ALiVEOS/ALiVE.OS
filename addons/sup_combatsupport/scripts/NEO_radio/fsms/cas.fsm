@@ -258,8 +258,10 @@ class FSM
                          "if (_veh isKindOf ""Plane"" && {isTouchingGround _veh}) then { [_veh, _callsign] spawn NEO_fnc_casTakeoffWatch };" \n
                          "// the settings of a gunship whose side guns have been tested, or [] for every other aircraft" \n
                          "_sideGuns = [_veh] call NEO_fnc_casSideGuns;" \n
+                         "// and of one put on its stand from the air at the end (all of those, and the ones marked ""home"")" \n
+                         "_gunshipHome = [_veh] call NEO_fnc_casGunshipHome;" \n
                          "// its last orbit goes with its last order: left there, it kept circling and never flew home to land" \n
-                         "if (_sideGuns isNotEqualTo []) then {" \n
+                         "if (_gunshipHome isNotEqualTo []) then {" \n
                          "    for ""_i"" from (count waypoints _grp - 1) to 0 step -1 do { if (waypointType [_grp, _i] == ""LOITER"") then { deleteWaypoint [_grp, _i] } };" \n
                          "};"/*%FSM</STATEINIT""">*/;
                         precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
@@ -672,7 +674,7 @@ class FSM
                                         condition=/*%FSM<CONDITION""">*/"_veh isKindOf ""Plane""" \n
                                          ""/*%FSM</CONDITION""">*/;
                                         action=/*%FSM<ACTION""">*/"// a gunship is not told to land: from its orbit, and from 300 m on the approach too, it flew into the ground. NEO_fnc_casRearmService has it circle its base and puts it on its stand from there" \n
-                                         "if (_sideGuns isEqualTo []) then { _veh landAt _airport };" \n
+                                         "if (_gunshipHome isEqualTo []) then { _veh landAt _airport };" \n
                                          "_veh setSpeedmode ""LIMITED"";" \n
                                          ""/*%FSM</ACTION""">*/;
                                 };

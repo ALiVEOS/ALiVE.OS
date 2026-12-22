@@ -57,7 +57,7 @@ private _heldDown = false;
 // from there (NEO_fnc_casGunshipPlace): never while a player is flying it, never with anything standing where it would go,
 // not with a player aboard, and for the first five minutes not where a player would see it. With its stand still blocked
 // after those five minutes it takes level open ground close by. Nearly out of fuel it waits for none of this.
-private _orbit = [_veh] call NEO_fnc_casSideGuns;
+private _orbit = [_veh] call NEO_fnc_casGunshipHome;
 if (_orbit isNotEqualTo [] && {_base isEqualType []} && {count _base >= 2} && {!(_base isEqualTo [0,0,0])}) then {
     _orbit params ["_height", "_radius"];
     private _stand = [_base select 0, _base select 1, 0];

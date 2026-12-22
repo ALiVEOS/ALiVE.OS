@@ -9,8 +9,9 @@
  * Value: [orbit height above the ground (m), orbit radius (m), search radius round the target (m)]
  *
  * A fourth value, true, is for a type whose side guns have been tested with it: it circles on Attack and on Search and
- * Destroy as well, its guns are aimed with the lead they need, and it is put on its stand from the air at the end. A type
- * without it circles on Loiter only, and attacks and flies home like any other plane.
+ * Destroy as well, its guns are aimed with the lead they need, and it is put on its stand from the air at the end.
+ * "home" puts it on its stand from the air at the end and nothing more. A type without either circles on Loiter only,
+ * and attacks and flies home like any other plane.
  *
  * The armed Blackfish is left out: in tests it hovered near the target instead of circling it, so it
  * keeps its usual attack runs.
@@ -23,16 +24,17 @@ ALiVE_gunshipTypes = createHashMapFromArray [
     // USAF Mod AC-130U Spooky II (USAF AC-130 add-on)
     ["USAF_AC130U",                 [900, 1200, 400, true]],
     // 3CB Factions AC-47 Spooky
-    ["UK3CB_B_AC47_HIDF",           [500, 700, 300]],
-    ["UK3CB_KRG_B_AC47",            [500, 700, 300]],
-    ["UK3CB_KRG_I_AC47",            [500, 700, 300]],
-    ["UK3CB_KRG_O_AC47",            [500, 700, 300]],
-    ["UK3CB_TKA_B_AC47",            [500, 700, 300]],
-    ["UK3CB_TKA_I_AC47",            [500, 700, 300]],
-    ["UK3CB_TKA_O_AC47",            [500, 700, 300]],
+    ["UK3CB_B_AC47_HIDF",           [500, 700, 300, "home"]],
+    ["UK3CB_KRG_B_AC47",            [500, 700, 300, "home"]],
+    ["UK3CB_KRG_I_AC47",            [500, 700, 300, "home"]],
+    ["UK3CB_KRG_O_AC47",            [500, 700, 300, "home"]],
+    ["UK3CB_TKA_B_AC47",            [500, 700, 300, "home"]],
+    ["UK3CB_TKA_I_AC47",            [500, 700, 300, "home"]],
+    ["UK3CB_TKA_O_AC47",            [500, 700, 300, "home"]],
     // CUP AC-47 Spooky
-    ["CUP_B_AC47_SPOOKY_USA",       [500, 700, 300]],
-    // S.O.G. Nickel Steel AC-119K
-    ["VNX_B_AIR_AC119_01_01",       [600, 900, 300]],
-    ["VNX_I_AIR_AC119_01_01",       [600, 900, 300]]
+    ["CUP_B_AC47_SPOOKY_USA",       [500, 700, 300, "home"]],
+    // S.O.G. Nickel Steel AC-119K: told to land, its AI threw it at the runway; landed by the same way as the AC-130U,
+    // 5 of 5 were set down unhurt (the AC-47s 3 of 3)
+    ["VNX_B_AIR_AC119_01_01",       [600, 900, 300, "home"]],
+    ["VNX_I_AIR_AC119_01_01",       [600, 900, 300, "home"]]
 ];

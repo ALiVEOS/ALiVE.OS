@@ -447,7 +447,13 @@ NEO_fnc_casOrderedAway = {
 NEO_fnc_casSideGuns = {
     params ["_veh"];
     private _set = if (isNil "ALiVE_fnc_gunshipStation") then { [] } else { [_veh] call ALiVE_fnc_gunshipStation };
-    [[], _set] select (_set param [3, false])
+    [[], _set] select ((_set param [3, false]) isEqualTo true)
+};
+// The gunship settings of an aircraft that is put on its stand from the air (fourth value true or "home"), or [].
+NEO_fnc_casGunshipHome = {
+    params ["_veh"];
+    private _set = if (isNil "ALiVE_fnc_gunshipStation") then { [] } else { [_veh] call ALiVE_fnc_gunshipStation };
+    [[], _set] select ((_set param [3, false]) in [true, "home"])
 };
 
 // How far everything else has to be from the middle of its spot: half its own size and 15 m, 25 m at least (an AC-130U is
@@ -592,7 +598,7 @@ NEO_fnc_casHoldWhenParked = {
     while { alive _veh } do {
         sleep 1;
         // a gunship with a player at the controls is that player's: its fuel back, and it is not held
-        private _gunship = ([_veh] call NEO_fnc_casSideGuns) isNotEqualTo [];
+        private _gunship = ([_veh] call NEO_fnc_casGunshipHome) isNotEqualTo [];
         if (_gunship && {[_veh] call NEO_fnc_casFlownByPlayer}) then { [_veh] call NEO_fnc_casFuelBack; _veh setVariable ["NEO_casPutDownAt", nil]; continue };
         if ((_veh getVariable ["NEO_radioCurrentTask", []]) isEqualTo []) then {
             private _kept = _veh getVariable ["NEO_casHeldFuel", -1];

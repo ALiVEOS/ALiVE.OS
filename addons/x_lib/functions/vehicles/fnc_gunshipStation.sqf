@@ -91,7 +91,7 @@ if (_height <= 0) then { _height = _typeHeight };
 if (_radius <= 0) then { _radius = _typeRadius };
 // No higher than the type's orbit is wide: the guns only point so far down. The AC-130U's stop 23 degrees below its
 // wing line, and from 1,524 m up at 1,200 m out the target is further down than that, so none of them could fire.
-private _tested = _settings param [3, false];
+private _tested = (_settings param [3, false]) isEqualTo true; // "home" is the way home only
 if (_tested) then {
     _height = _height min (_typeRadius max _typeHeight);
     _area = _area max _wide;
