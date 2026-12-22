@@ -1621,6 +1621,249 @@
 <Key ID="STR_ALIVE_OPCOM_DRONE_SUPPORT_COMMENT">
     <English>Needs a Military IED module, whose FPV Drones settings the drones use (warhead, battery, jammers, Most Drones At Once, Drone Wait). While the commander attacks an objective, a group of the attack near a player sends a drone at an enemy it knows of there: a dropper at a man on foot, an FPV drone at a crewed vehicle (Medium or Large warhead only). A target with any of the commander's men within 30 m is left alone. Few sends 1 drone per attack on an objective, Many up to 3. Attacks far from every player get none.</English>
 </Key>
+<Key ID="STR_ALIVE_OPCOM_STRIKEDRONES">
+    <English>Strike Drones</English>
+    <Chinese>自殺式攻擊無人機</Chinese>
+    <Chinesesimp>自杀式攻击无人机</Chinesesimp>
+    <Spanish>Drones de ataque</Spanish>
+    <French>Drones d'attaque</French>
+    <Portuguese>Drones de ataque</Portuguese>
+    <Russian>Ударные дроны</Russian>
+</Key>
+<Key ID="STR_ALIVE_OPCOM_STRIKEDRONES_COMMENT">
+    <English>The commander sends one-way strike drones, such as the Shahed, at enemies it knows about. A drone flies in low and straight, can be heard and shot down, and blows up on its target. It works without a Military Artillery or Military IED module.\nFew: 1 in the air at once, 1 for each attack, 1 in 4 artillery requests.\nNormal: 2 in the air at once, 2 for each attack, 1 in 3 artillery requests.\nMany: 3 in the air at once, 3 for each attack, 1 in 2 artillery requests.\nDrones keep 200 m from their own side and 50 m from civilians. This can't be turned on during the mission. Default: None.</English>
+    <Chinese>指揮官會對已知的敵人派出 Shahed 之類的單程攻擊無人機。無人機低空直線飛來，可以聽見也可以擊落，並在目標處爆炸。不需要軍事火砲或軍事 IED 模組。\n少量：同時 1 架，每次進攻 1 架，火砲請求的 1/4。\n普通：同時 2 架，每次進攻 2 架，火砲請求的 1/3。\n大量：同時 3 架，每次進攻 3 架，火砲請求的 1/2。\n無人機與己方部隊保持 200 公尺，與平民保持 50 公尺。任務進行中無法開啟。預設：無。</Chinese>
+    <Chinesesimp>指挥官会对已知的敌人派出 Shahed 之类的单程攻击无人机。无人机低空直线飞来，可以听见也可以击落，并在目标处爆炸。不需要军事火炮或军事 IED 模块。\n少量：同时 1 架，每次进攻 1 架，火炮请求的 1/4。\n普通：同时 2 架，每次进攻 2 架，火炮请求的 1/3。\n大量：同时 3 架，每次进攻 3 架，火炮请求的 1/2。\n无人机与己方部队保持 200 米，与平民保持 50 米。任务进行中无法开启。默认：无。</Chinesesimp>
+    <Spanish>El comandante envía drones de ataque de un solo uso, como el Shahed, contra los enemigos que conoce. El dron llega bajo y en línea recta, se le puede oír y derribar, y explota en el objetivo. No necesita los módulos de artillería militar ni de IED militares.\nPocos: 1 en el aire a la vez, 1 por ataque, 1 de cada 4 peticiones de artillería.\nNormal: 2 en el aire a la vez, 2 por ataque, 1 de cada 3 peticiones.\nMuchos: 3 en el aire a la vez, 3 por ataque, 1 de cada 2 peticiones.\nSe mantienen a 200 m de su propio bando y a 50 m de los civiles. No se puede activar durante la misión. Por defecto: Ninguno.</Spanish>
+    <French>Le commandant envoie des drones d'attaque à usage unique, comme le Shahed, sur les ennemis qu'il connaît. Le drone arrive bas et en ligne droite, on peut l'entendre et l'abattre, et il explose sur sa cible. Les modules d'artillerie militaire et d'IED militaires ne sont pas nécessaires.\nPeu : 1 en vol à la fois, 1 par attaque, 1 demande d'artillerie sur 4.\nNormal : 2 en vol à la fois, 2 par attaque, 1 demande sur 3.\nBeaucoup : 3 en vol à la fois, 3 par attaque, 1 demande sur 2.\nIls restent à 200 m de leur propre camp et à 50 m des civils. Impossible à activer en cours de mission. Par défaut : Aucun.</French>
+    <Portuguese>O comandante envia drones de ataque de uso único, como o Shahed, contra os inimigos que conhece. O drone chega baixo e em linha reta, pode ser ouvido e abatido, e explode no alvo. Não precisa dos módulos de artilharia militar nem de IED militares.\nPoucos: 1 no ar de cada vez, 1 por ataque, 1 em cada 4 pedidos de artilharia.\nNormal: 2 no ar ao mesmo tempo, 2 por ataque, 1 em cada 3 pedidos.\nMuitos: 3 no ar ao mesmo tempo, 3 por ataque, 1 em cada 2 pedidos.\nMantêm-se a 200 m do seu próprio lado e a 50 m dos civis. Não pode ser ativado durante a missão. Padrão: Nenhum.</Portuguese>
+    <Russian>Командир отправляет одноразовые ударные дроны, например Shahed, по известным ему врагам. Дрон летит низко и по прямой, его можно услышать и сбить, и он взрывается на цели. Модули военной артиллерии и военных СВУ не нужны.\nМало: 1 в воздухе одновременно, 1 на каждую атаку, 1 из 4 запросов артиллерии.\nОбычно: 2 в воздухе одновременно, 2 на каждую атаку, 1 из 3 запросов.\nМного: 3 в воздухе одновременно, 3 на каждую атаку, 1 из 2 запросов.\nДроны не бьют ближе 200 м к своим и 50 м к гражданским. Включить во время миссии нельзя. По умолчанию: Нет.</Russian>
+</Key>
+<Key ID="STR_ALIVE_OPCOM_STRIKEDRONES_NONE">
+    <English>None</English>
+    <Chinese>無</Chinese>
+    <Chinesesimp>无</Chinesesimp>
+    <Spanish>Ninguno</Spanish>
+    <French>Aucun</French>
+    <Portuguese>Nenhum</Portuguese>
+    <Russian>Нет</Russian>
+</Key>
+<Key ID="STR_ALIVE_OPCOM_STRIKEDRONES_FEW">
+    <English>Few</English>
+    <Chinese>少量</Chinese>
+    <Chinesesimp>少量</Chinesesimp>
+    <Spanish>Pocos</Spanish>
+    <French>Peu</French>
+    <Portuguese>Poucos</Portuguese>
+    <Russian>Мало</Russian>
+</Key>
+<Key ID="STR_ALIVE_OPCOM_STRIKEDRONES_NORMAL">
+    <English>Normal</English>
+    <Chinese>普通</Chinese>
+    <Chinesesimp>普通</Chinesesimp>
+    <Spanish>Normal</Spanish>
+    <French>Normal</French>
+    <Portuguese>Normal</Portuguese>
+    <Russian>Обычно</Russian>
+</Key>
+<Key ID="STR_ALIVE_OPCOM_STRIKEDRONES_MANY">
+    <English>Many</English>
+    <Chinese>大量</Chinese>
+    <Chinesesimp>大量</Chinesesimp>
+    <Spanish>Muchos</Spanish>
+    <French>Beaucoup</French>
+    <Portuguese>Muitos</Portuguese>
+    <Russian>Много</Russian>
+</Key>
+<Key ID="STR_ALIVE_OPCOM_STRIKEDRONEWHEN">
+    <English>When To Use Them</English>
+    <Chinese>使用時機</Chinese>
+    <Chinesesimp>使用时机</Chinesesimp>
+    <Spanish>Cuándo usarlos</Spanish>
+    <French>Quand les utiliser</French>
+    <Portuguese>Quando usá-los</Portuguese>
+    <Russian>Когда применять</Russian>
+</Key>
+<Key ID="STR_ALIVE_OPCOM_STRIKEDRONEWHEN_COMMENT">
+    <English>On their own: at the largest group of enemies the commander knows about. A place hit in the last 30 minutes is left alone while there is another target.\nShare with the artillery: drones take some of the commander's artillery requests, and any that no gun can answer. Needs a Military Artillery module.\nWith attacks: at enemies on an objective the commander is attacking. The small drones of Drone Support still fly if that is on.\nAll of these: all three.</English>
+    <Chinese>單獨使用：攻擊指揮官已知的最大敵群。過去 30 分鐘內打擊過的地點，在有其他目標時不會再打。\n與火砲分擔：無人機接手指揮官的部分火砲請求，以及沒有火砲能回應的請求。需要軍事火砲模組。\n配合進攻：攻擊指揮官正在進攻的目標點上的敵人。若啟用無人機支援，小型無人機照常出動。\n全部：以上三種。</Chinese>
+    <Chinesesimp>单独使用：攻击指挥官已知的最大敌群。过去 30 分钟内打击过的地点，在有其他目标时不会再打。\n与火炮分担：无人机接手指挥官的部分火炮请求，以及没有火炮能回应的请求。需要军事火炮模块。\n配合进攻：攻击指挥官正在进攻的目标点上的敌人。若启用无人机支援，小型无人机照常出动。\n全部：以上三种。</Chinesesimp>
+    <Spanish>Por su cuenta: contra el mayor grupo de enemigos que conoce el comandante. No repite un lugar atacado en los últimos 30 minutos mientras haya otro objetivo.\nCompartir con la artillería: los drones atienden parte de las peticiones de artillería del comandante y las que ningún cañón puede atender. Necesita un módulo de artillería militar.\nCon los ataques: contra enemigos en un objetivo que el comandante está atacando. Los drones pequeños de Apoyo con drones siguen volando si está activado.\nTodo: las tres.</Spanish>
+    <French>Seuls : sur le plus grand groupe d'ennemis connu du commandant. Un endroit frappé dans les 30 dernières minutes est laissé tranquille tant qu'il existe une autre cible.\nPartage avec l'artillerie : les drones prennent une partie des demandes d'artillerie du commandant, et celles auxquelles aucun canon ne peut répondre. Nécessite un module d'artillerie militaire.\nAvec les attaques : sur les ennemis présents sur un objectif que le commandant attaque. Les petits drones du soutien par drones volent toujours si cette option est activée.\nTout : les trois.</French>
+    <Portuguese>Por conta própria: contra o maior grupo de inimigos que o comandante conhece. Um local atingido nos últimos 30 minutos é deixado em paz enquanto houver outro alvo.\nPartilhar com a artilharia: os drones ficam com parte dos pedidos de artilharia do comandante e com os que nenhuma peça pode atender. Precisa de um módulo de artilharia militar.\nCom os ataques: contra inimigos num objetivo que o comandante está a atacar. Os drones pequenos do Apoio com drones continuam a voar se estiver ativo.\nTudo: as três.</Portuguese>
+    <Russian>Самостоятельно: по самой большой группе врагов, известной командиру. Место, по которому били за последние 30 минут, не трогают, пока есть другая цель.\nВместе с артиллерией: дроны берут часть запросов командира к артиллерии и те, на которые не может ответить ни одно орудие. Нужен модуль военной артиллерии.\nВместе с атаками: по врагам на объекте, который командир атакует. Малые дроны поддержки по-прежнему летают, если она включена.\nВсё сразу: все три способа.</Russian>
+</Key>
+<Key ID="STR_ALIVE_OPCOM_STRIKEDRONEWHEN_OWN">
+    <English>On their own</English>
+    <Chinese>單獨使用</Chinese>
+    <Chinesesimp>单独使用</Chinesesimp>
+    <Spanish>Por su cuenta</Spanish>
+    <French>Seuls</French>
+    <Portuguese>Por conta própria</Portuguese>
+    <Russian>Самостоятельно</Russian>
+</Key>
+<Key ID="STR_ALIVE_OPCOM_STRIKEDRONEWHEN_ARTILLERY">
+    <English>Share with the artillery</English>
+    <Chinese>與火砲分擔</Chinese>
+    <Chinesesimp>与火炮分担</Chinesesimp>
+    <Spanish>Compartir con la artillería</Spanish>
+    <French>Partage avec l'artillerie</French>
+    <Portuguese>Partilhar com a artilharia</Portuguese>
+    <Russian>Вместе с артиллерией</Russian>
+</Key>
+<Key ID="STR_ALIVE_OPCOM_STRIKEDRONEWHEN_ATTACK">
+    <English>With attacks</English>
+    <Chinese>配合進攻</Chinese>
+    <Chinesesimp>配合进攻</Chinesesimp>
+    <Spanish>Con los ataques</Spanish>
+    <French>Avec les attaques</French>
+    <Portuguese>Com os ataques</Portuguese>
+    <Russian>Вместе с атаками</Russian>
+</Key>
+<Key ID="STR_ALIVE_OPCOM_STRIKEDRONEWHEN_ALL">
+    <English>All of these</English>
+    <Chinese>全部</Chinese>
+    <Chinesesimp>全部</Chinesesimp>
+    <Spanish>Todo</Spanish>
+    <French>Tout</French>
+    <Portuguese>Tudo</Portuguese>
+    <Russian>Всё сразу</Russian>
+</Key>
+<Key ID="STR_ALIVE_OPCOM_STRIKEDRONETARGETS">
+    <English>What They Hit</English>
+    <Chinese>打擊對象</Chinese>
+    <Chinesesimp>打击对象</Chinesesimp>
+    <Spanish>Qué atacan</Spanish>
+    <French>Ce qu'ils frappent</French>
+    <Portuguese>O que atingem</Portuguese>
+    <Russian>По чему бьют</Russian>
+</Key>
+<Key ID="STR_ALIVE_OPCOM_STRIKEDRONETARGETS_COMMENT">
+    <English>Buildings are military headquarters and stores, and a town's power, radio and fuel buildings, on objectives the enemy holds. With attacks, only on the objective being attacked. Hospitals, schools, churches, homes and bridges are left alone. No more than one building on each objective is hit in an hour, and none with a player within 50 m.\nDrones shared with the artillery only go for troops and vehicles.\nRuined buildings are saved unless Player Logistics is disabled.\nDefault: Troops and vehicles.</English>
+    <Chinese>建築是指敵軍佔據的目標點上的軍事總部和倉庫，以及城鎮的電力、無線電和燃料設施。配合進攻時，只打擊正在進攻的目標點。醫院、學校、教堂、民宅和橋樑不會被打擊。每個目標點一小時內最多打擊一座建築，50 公尺內有玩家的建築不會被打擊。\n與火砲分擔的無人機只攻擊部隊和車輛。\n除非停用玩家後勤，否則被毀的建築會存檔。\n預設：部隊和車輛。</Chinese>
+    <Chinesesimp>建筑是指敌军占据的目标点上的军事总部和仓库，以及城镇的电力、无线电和燃料设施。配合进攻时，只打击正在进攻的目标点。医院、学校、教堂、民宅和桥梁不会被打击。每个目标点一小时内最多打击一座建筑，50 米内有玩家的建筑不会被打击。\n与火炮分担的无人机只攻击部队和车辆。\n除非停用玩家后勤，否则被毁的建筑会存档。\n默认：部队和车辆。</Chinesesimp>
+    <Spanish>Los edificios son cuarteles generales y almacenes militares, y las instalaciones de electricidad, radio y combustible de una ciudad, en objetivos en poder del enemigo. Con los ataques, solo en el objetivo que se está atacando. No tocan hospitales, escuelas, iglesias, viviendas ni puentes. En cada objetivo se ataca como mucho un edificio por hora, y ninguno con un jugador a menos de 50 m.\nLos drones compartidos con la artillería solo atacan tropas y vehículos.\nLos edificios destruidos se guardan salvo que Player Logistics esté desactivado.\nPor defecto: Tropas y vehículos.</Spanish>
+    <French>Les bâtiments sont les quartiers généraux et dépôts militaires, et les installations d'électricité, de radio et de carburant d'une ville, sur les objectifs tenus par l'ennemi. Avec les attaques, seulement sur l'objectif attaqué. Les hôpitaux, écoles, églises, maisons et ponts sont épargnés. Un bâtiment au plus par objectif est frappé en une heure, et aucun avec un joueur à moins de 50 m.\nLes drones partagés avec l'artillerie ne visent que les troupes et les véhicules.\nLes bâtiments détruits sont sauvegardés, sauf si Player Logistics est désactivé.\nPar défaut : Troupes et véhicules.</French>
+    <Portuguese>Os edifícios são quartéis-generais e depósitos militares, e as instalações de eletricidade, rádio e combustível de uma cidade, em objetivos ocupados pelo inimigo. Com os ataques, só no objetivo que está a ser atacado. Hospitais, escolas, igrejas, casas e pontes são poupados. Em cada objetivo é atingido no máximo um edifício por hora, e nenhum com um jogador a menos de 50 m.\nOs drones partilhados com a artilharia só atacam tropas e veículos.\nOs edifícios destruídos são guardados, a não ser que Player Logistics esteja desativado.\nPor omissão: Tropas e veículos.</Portuguese>
+    <Russian>Здания: военные штабы и склады, а также объекты энергоснабжения, связи и топлива в городах, на объектах, которые удерживает противник. Вместе с атаками: только на атакуемом объекте. Больницы, школы, церкви, жилые дома и мосты не трогают. На каждом объекте за час бьют не больше чем по одному зданию и не трогают здания, рядом с которыми (ближе 50 м) есть игрок.\nДроны, работающие вместе с артиллерией, бьют только по войскам и технике.\nРазрушенные здания сохраняются, если Player Logistics не отключён.\nПо умолчанию: Войска и техника.</Russian>
+</Key>
+<Key ID="STR_ALIVE_OPCOM_STRIKEDRONETARGETS_TROOPS">
+    <English>Troops and vehicles</English>
+    <Chinese>部隊和車輛</Chinese>
+    <Chinesesimp>部队和车辆</Chinesesimp>
+    <Spanish>Tropas y vehículos</Spanish>
+    <French>Troupes et véhicules</French>
+    <Portuguese>Tropas e veículos</Portuguese>
+    <Russian>Войска и техника</Russian>
+</Key>
+<Key ID="STR_ALIVE_OPCOM_STRIKEDRONETARGETS_BUILDINGS">
+    <English>Buildings</English>
+    <Chinese>建築</Chinese>
+    <Chinesesimp>建筑</Chinesesimp>
+    <Spanish>Edificios</Spanish>
+    <French>Bâtiments</French>
+    <Portuguese>Edifícios</Portuguese>
+    <Russian>Здания</Russian>
+</Key>
+<Key ID="STR_ALIVE_OPCOM_STRIKEDRONETARGETS_BOTH">
+    <English>Troops, vehicles and buildings</English>
+    <Chinese>部隊、車輛和建築</Chinese>
+    <Chinesesimp>部队、车辆和建筑</Chinesesimp>
+    <Spanish>Tropas, vehículos y edificios</Spanish>
+    <French>Troupes, véhicules et bâtiments</French>
+    <Portuguese>Tropas, veículos e edifícios</Portuguese>
+    <Russian>Войска, техника и здания</Russian>
+</Key>
+<Key ID="STR_ALIVE_OPCOM_STRIKEDRONECLASS">
+    <English>Drone Class</English>
+    <Chinese>無人機類別</Chinese>
+    <Chinesesimp>无人机类别</Chinesesimp>
+    <Spanish>Clase de dron</Spanish>
+    <French>Classe du drone</French>
+    <Portuguese>Classe do drone</Portuguese>
+    <Russian>Класс дрона</Russian>
+</Key>
+<Key ID="STR_ALIVE_OPCOM_STRIKEDRONECLASS_COMMENT">
+    <English>The class name of the drone to send. It must be a fixed-wing drone; quadcopters don't work here. Leave blank to have one picked: a strike drone from a loaded mod ALiVE knows, of the commander's own faction or side, or else the side's vanilla fixed-wing drone. A drone from a mod ALiVE doesn't know may set off its own warhead as well. The Geran 4 Seeker mods are for players to fly and are never used.</English>
+    <Chinese>要派出的無人機類別名稱。必須是固定翼無人機，四軸無人機無法使用。留空則自動選擇：已載入且 ALiVE 認識的模組中，屬於指揮官派系或陣營的攻擊無人機；若沒有，則使用該陣營的原版固定翼無人機。來自 ALiVE 不認識的模組的無人機，可能也會引爆自己的彈頭。Geran 4 Seeker 模組供玩家操控，不會被使用。</Chinese>
+    <Chinesesimp>要派出的无人机类别名称。必须是固定翼无人机，四轴无人机无法使用。留空则自动选择：已加载且 ALiVE 认识的模组中，属于指挥官派系或阵营的攻击无人机；若没有，则使用该阵营的原版固定翼无人机。来自 ALiVE 不认识的模组的无人机，可能也会引爆自己的弹头。Geran 4 Seeker 模组供玩家操控，不会被使用。</Chinesesimp>
+    <Spanish>El nombre de clase del dron que se envía. Tiene que ser un dron de ala fija; los cuadricópteros no sirven aquí. Déjalo en blanco para que se elija uno: un dron de ataque de un mod cargado que ALiVE conozca, de la facción o el bando del comandante, o si no el dron de ala fija original del bando. Un dron de un mod que ALiVE no conoce puede detonar también su propia ojiva. Los mods Geran 4 Seeker son para que los piloten los jugadores y nunca se usan.</Spanish>
+    <French>Le nom de classe du drone à envoyer. Il doit s'agir d'un drone à voilure fixe ; les quadricoptères ne fonctionnent pas ici. Laissez vide pour un choix automatique : un drone d'attaque d'un mod chargé connu d'ALiVE, de la faction ou du camp du commandant, ou à défaut le drone à voilure fixe d'origine du camp. Un drone d'un mod qu'ALiVE ne connaît pas peut aussi faire exploser sa propre charge. Les mods Geran 4 Seeker sont destinés aux joueurs et ne sont jamais utilisés.</French>
+    <Portuguese>O nome da classe do drone a enviar. Tem de ser um drone de asa fixa; os quadricópteros não funcionam aqui. Deixe em branco para ser escolhido um: um drone de ataque de um mod carregado que o ALiVE conheça, da facção ou do lado do comandante, ou então o drone de asa fixa original do lado. Um drone de um mod que o ALiVE não conhece também pode detonar a sua própria ogiva. Os mods Geran 4 Seeker são para os jogadores pilotarem e nunca são usados.</Portuguese>
+    <Russian>Имя класса отправляемого дрона. Это должен быть дрон самолётного типа; квадрокоптеры здесь не работают. Оставьте пустым для автоматического выбора: ударный дрон из загруженного мода, известного ALiVE, принадлежащий фракции или стороне командира, а если такого нет — стандартный самолётный дрон этой стороны. Дрон из неизвестного ALiVE мода может подорвать и собственную боевую часть. Моды Geran 4 Seeker предназначены для игроков и никогда не используются.</Russian>
+</Key>
+<Key ID="STR_ALIVE_OPCOM_STRIKEDRONESTOCK">
+    <English>Number Available</English>
+    <Chinese>可用數量</Chinese>
+    <Chinesesimp>可用数量</Chinesesimp>
+    <Spanish>Cantidad disponible</Spanish>
+    <French>Nombre disponible</French>
+    <Portuguese>Quantidade disponível</Portuguese>
+    <Russian>Доступное количество</Russian>
+</Key>
+<Key ID="STR_ALIVE_OPCOM_STRIKEDRONESTOCK_COMMENT">
+    <English>How many strike drones this commander has for the mission. 0 is no limit. The number isn't saved, so it is full again after a load. Default 12.</English>
+    <Chinese>此指揮官在任務中擁有的攻擊無人機數量。0 表示不限。數量不會儲存，因此載入後會恢復全數。預設 12。</Chinese>
+    <Chinesesimp>此指挥官在任务中拥有的攻击无人机数量。0 表示不限。数量不会保存，因此加载后会恢复全数。默认 12。</Chinesesimp>
+    <Spanish>Cuántos drones de ataque tiene este comandante para la misión. 0 es sin límite. La cantidad no se guarda, así que vuelve a estar completa tras cargar. Por defecto 12.</Spanish>
+    <French>Le nombre de drones d'attaque dont dispose ce commandant pour la mission. 0 : sans limite. Ce nombre n'est pas sauvegardé et redevient complet après un chargement. 12 par défaut.</French>
+    <Portuguese>Quantos drones de ataque este comandante tem para a missão. 0 é sem limite. A quantidade não é guardada, por isso volta a estar completa depois de carregar. Padrão 12.</Portuguese>
+    <Russian>Сколько ударных дронов есть у этого командира на миссию. 0 — без ограничения. Число не сохраняется, поэтому после загрузки оно снова полное. По умолчанию 12.</Russian>
+</Key>
+<Key ID="STR_ALIVE_OPCOM_STRIKEDRONEWAIT">
+    <English>Wait Between Launches (minutes)</English>
+    <Chinese>發射間隔（分鐘）</Chinese>
+    <Chinesesimp>发射间隔（分钟）</Chinesesimp>
+    <Spanish>Espera entre lanzamientos (minutos)</Spanish>
+    <French>Attente entre les lancements (minutes)</French>
+    <Portuguese>Espera entre lançamentos (minutos)</Portuguese>
+    <Russian>Пауза между запусками (минуты)</Russian>
+</Key>
+<Key ID="STR_ALIVE_OPCOM_STRIKEDRONEWAIT_COMMENT">
+    <English>The shortest time between two of this commander's strike drones, however they are used. Blank goes by the Strike Drones setting: Few 10 minutes, Normal 5, Many 2.</English>
+    <Chinese>此指揮官兩架攻擊無人機之間的最短間隔，適用於所有使用方式。留空則依攻擊無人機設定：少量 10 分鐘、普通 5 分鐘、大量 2 分鐘。</Chinese>
+    <Chinesesimp>此指挥官两架攻击无人机之间的最短间隔，适用于所有使用方式。留空则依攻击无人机设置：少量 10 分钟、普通 5 分钟、大量 2 分钟。</Chinesesimp>
+    <Spanish>El tiempo mínimo entre dos drones de ataque de este comandante, se usen como se usen. En blanco depende del ajuste Drones de ataque: Pocos 10 minutos, Normal 5, Muchos 2.</Spanish>
+    <French>Le temps minimum entre deux drones d'attaque de ce commandant, quel que soit leur emploi. Vide : selon le réglage Drones d'attaque, Peu 10 minutes, Normal 5, Beaucoup 2.</French>
+    <Portuguese>O tempo mínimo entre dois drones de ataque deste comandante, seja qual for o uso. Em branco depende da opção Drones de ataque: Poucos 10 minutos, Normal 5, Muitos 2.</Portuguese>
+    <Russian>Наименьшее время между двумя ударными дронами этого командира при любом способе применения. Если пусто, зависит от настройки «Ударные дроны»: Мало — 10 минут, Обычно — 5, Много — 2.</Russian>
+</Key>
+<Key ID="STR_ALIVE_OPCOM_STRIKEDRONEFROM">
+    <English>Launch From</English>
+    <Chinese>發射位置</Chinese>
+    <Chinesesimp>发射位置</Chinesesimp>
+    <Spanish>Lanzar desde</Spanish>
+    <French>Lancer depuis</French>
+    <Portuguese>Lançar de</Portuguese>
+    <Russian>Место запуска</Russian>
+</Key>
+<Key ID="STR_ALIVE_OPCOM_STRIKEDRONEFROM_COMMENT">
+    <English>The name of a marker the drones come from, 1.5 to 30 km from the target. None are sent while a player is within 1.5 km of it. Leave blank to launch from the commander's own side's group furthest from the target, 3 to 10 km away and out of the players' sight.</English>
+    <Chinese>無人機出發處的標記名稱，距目標 1.5 至 30 公里。玩家在標記 1.5 公里內時不會派出。留空則從己方陣營中離目標最遠的部隊處發射，距離 3 至 10 公里且在玩家視線之外。</Chinese>
+    <Chinesesimp>无人机出发处的标记名称，距目标 1.5 至 30 公里。玩家在标记 1.5 公里内时不会派出。留空则从己方阵营中离目标最远的部队处发射，距离 3 至 10 公里且在玩家视线之外。</Chinesesimp>
+    <Spanish>El nombre de un marcador del que salen los drones, a entre 1,5 y 30 km del objetivo. No se envía ninguno mientras haya un jugador a menos de 1,5 km de él. En blanco, salen del grupo de su bando más alejado del objetivo, a entre 3 y 10 km y fuera de la vista de los jugadores.</Spanish>
+    <French>Le nom d'un marqueur d'où partent les drones, à une distance de 1,5 à 30 km de la cible. Aucun n'est envoyé tant qu'un joueur se trouve à moins de 1,5 km. Vide : ils partent du groupe de leur camp le plus éloigné de la cible, à une distance de 3 à 10 km et hors de vue des joueurs.</French>
+    <Portuguese>O nome de um marcador de onde saem os drones, entre 1,5 e 30 km do alvo. Nenhum é enviado enquanto houver um jogador a menos de 1,5 km. Em branco, saem do grupo do seu lado mais afastado do alvo, entre 3 e 10 km e fora da vista dos jogadores.</Portuguese>
+    <Russian>Имя маркера, откуда вылетают дроны, в 1,5–30 км от цели. Пока игрок ближе 1,5 км к нему, дроны не отправляются. Если пусто, они вылетают от самой дальней от цели группы своей стороны, в 3–10 км и вне поля зрения игроков.</Russian>
+</Key>
+<Key ID="STR_ALIVE_OPCOM_STRIKEDRONEBLACKLIST">
+    <English>Blacklist Markers</English>
+    <Chinese>黑名單標記</Chinese>
+    <Chinesesimp>黑名单标记</Chinesesimp>
+    <Spanish>Marcadores de lista negra</Spanish>
+    <French>Marqueurs de liste noire</French>
+    <Portuguese>Marcadores da lista negra</Portuguese>
+    <Russian>Маркеры чёрного списка</Russian>
+</Key>
+<Key ID="STR_ALIVE_OPCOM_STRIKEDRONEBLACKLIST_COMMENT">
+    <English>Area markers these drones never strike in, names separated by commas. The blacklist markers of the side's Military Artillery module are kept clear too.</English>
+    <Chinese>這些無人機絕不攻擊的區域標記，名稱以逗號分隔。該陣營軍事火砲模組的黑名單標記同樣會避開。</Chinese>
+    <Chinesesimp>这些无人机绝不攻击的区域标记，名称以逗号分隔。该阵营军事火炮模块的黑名单标记同样会避开。</Chinesesimp>
+    <Spanish>Marcadores de área en los que estos drones nunca atacan, con los nombres separados por comas. También se respetan los marcadores de lista negra del módulo de artillería militar del bando.</Spanish>
+    <French>Marqueurs de zone où ces drones ne frappent jamais, noms séparés par des virgules. Les marqueurs de liste noire du module d'artillerie militaire du camp sont également respectés.</French>
+    <Portuguese>Marcadores de área onde estes drones nunca atacam, com os nomes separados por vírgulas. Os marcadores da lista negra do módulo de artilharia militar do lado também são respeitados.</Portuguese>
+    <Russian>Маркеры областей, по которым эти дроны никогда не бьют, имена через запятую. Маркеры чёрного списка модуля военной артиллерии этой стороны тоже соблюдаются.</Russian>
+</Key>
 <Key ID="STR_ALIVE_OPCOM_DISMOUNT">
     <English>Mech Inf Dismount</English>
     <Chinese>機械化步兵下車</Chinese>

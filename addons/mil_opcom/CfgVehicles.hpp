@@ -655,6 +655,93 @@ class CfgVehicles {
                                 };
                         };
 
+                        // ---- One-way strike drones (#1328, ALIVE_fnc_OPCOMstrikeDrone): needs no other module --------
+                        class HDR_STRIKE_DRONES : ALiVE_ModuleSubTitle { property = "ALiVE_mil_opcom_HDR_STRIKE_DRONES"; displayName = "TACTICS - STRIKE DRONES"; };
+                        class strikeDrones : Combo
+                        {
+                                property = "ALiVE_mil_opcom_strikeDrones";
+                                displayName = "$STR_ALIVE_OPCOM_STRIKEDRONES";
+                                tooltip = "$STR_ALIVE_OPCOM_STRIKEDRONES_COMMENT";
+                                defaultValue = """none""";
+                                class Values
+                                {
+                                        class None { name = "$STR_ALIVE_OPCOM_STRIKEDRONES_NONE"; value = "none"; };
+                                        class Few { name = "$STR_ALIVE_OPCOM_STRIKEDRONES_FEW"; value = "few"; };
+                                        class Normal { name = "$STR_ALIVE_OPCOM_STRIKEDRONES_NORMAL"; value = "normal"; };
+                                        class Many { name = "$STR_ALIVE_OPCOM_STRIKEDRONES_MANY"; value = "many"; };
+                                };
+                        };
+                        class strikeDroneWhen : Combo
+                        {
+                                property = "ALiVE_mil_opcom_strikeDroneWhen";
+                                displayName = "$STR_ALIVE_OPCOM_STRIKEDRONEWHEN";
+                                tooltip = "$STR_ALIVE_OPCOM_STRIKEDRONEWHEN_COMMENT";
+                                defaultValue = """own""";
+                                class Values
+                                {
+                                        class Own { name = "$STR_ALIVE_OPCOM_STRIKEDRONEWHEN_OWN"; value = "own"; };
+                                        class Artillery { name = "$STR_ALIVE_OPCOM_STRIKEDRONEWHEN_ARTILLERY"; value = "artillery"; };
+                                        class Attack { name = "$STR_ALIVE_OPCOM_STRIKEDRONEWHEN_ATTACK"; value = "attack"; };
+                                        class All { name = "$STR_ALIVE_OPCOM_STRIKEDRONEWHEN_ALL"; value = "all"; };
+                                };
+                                ALiVE_showWhen[] = {{"strikeDrones", "not", "none"}};
+                        };
+                        class strikeDroneTargets : Combo
+                        {
+                                property = "ALiVE_mil_opcom_strikeDroneTargets";
+                                displayName = "$STR_ALIVE_OPCOM_STRIKEDRONETARGETS";
+                                tooltip = "$STR_ALIVE_OPCOM_STRIKEDRONETARGETS_COMMENT";
+                                defaultValue = """troops""";
+                                class Values
+                                {
+                                        class Troops { name = "$STR_ALIVE_OPCOM_STRIKEDRONETARGETS_TROOPS"; value = "troops"; };
+                                        class Buildings { name = "$STR_ALIVE_OPCOM_STRIKEDRONETARGETS_BUILDINGS"; value = "buildings"; };
+                                        class Both { name = "$STR_ALIVE_OPCOM_STRIKEDRONETARGETS_BOTH"; value = "both"; };
+                                };
+                                ALiVE_showWhen[] = {{"strikeDrones", "not", "none"}};
+                        };
+                        class strikeDroneClass : Edit
+                        {
+                                property = "ALiVE_mil_opcom_strikeDroneClass";
+                                displayName = "$STR_ALIVE_OPCOM_STRIKEDRONECLASS";
+                                tooltip = "$STR_ALIVE_OPCOM_STRIKEDRONECLASS_COMMENT";
+                                defaultValue = """""";
+                                ALiVE_showWhen[] = {{"strikeDrones", "not", "none"}};
+                        };
+                        class strikeDroneStock : Edit
+                        {
+                                property = "ALiVE_mil_opcom_strikeDroneStock";
+                                displayName = "$STR_ALIVE_OPCOM_STRIKEDRONESTOCK";
+                                tooltip = "$STR_ALIVE_OPCOM_STRIKEDRONESTOCK_COMMENT";
+                                defaultValue = """12""";
+                                typeName = "NUMBER";
+                                ALiVE_showWhen[] = {{"strikeDrones", "not", "none"}};
+                        };
+                        class strikeDroneWait : Edit
+                        {
+                                property = "ALiVE_mil_opcom_strikeDroneWait";
+                                displayName = "$STR_ALIVE_OPCOM_STRIKEDRONEWAIT";
+                                tooltip = "$STR_ALIVE_OPCOM_STRIKEDRONEWAIT_COMMENT";
+                                defaultValue = """""";
+                                ALiVE_showWhen[] = {{"strikeDrones", "not", "none"}};
+                        };
+                        class strikeDroneFrom : Edit
+                        {
+                                property = "ALiVE_mil_opcom_strikeDroneFrom";
+                                displayName = "$STR_ALIVE_OPCOM_STRIKEDRONEFROM";
+                                tooltip = "$STR_ALIVE_OPCOM_STRIKEDRONEFROM_COMMENT";
+                                defaultValue = """""";
+                                ALiVE_showWhen[] = {{"strikeDrones", "not", "none"}};
+                        };
+                        class strikeDroneBlacklist : Edit
+                        {
+                                property = "ALiVE_mil_opcom_strikeDroneBlacklist";
+                                displayName = "$STR_ALIVE_OPCOM_STRIKEDRONEBLACKLIST";
+                                tooltip = "$STR_ALIVE_OPCOM_STRIKEDRONEBLACKLIST_COMMENT";
+                                defaultValue = """""";
+                                ALiVE_showWhen[] = {{"strikeDrones", "not", "none"}};
+                        };
+
                         // ---- Defensive Posture -------------------------------------------
                         class HDR_HOLD : ALiVE_ModuleSubTitle { property = "ALiVE_mil_opcom_HDR_HOLD"; displayName = "TACTICS - DEFENSIVE POSTURE"; };
                         class preparedDefences : Combo

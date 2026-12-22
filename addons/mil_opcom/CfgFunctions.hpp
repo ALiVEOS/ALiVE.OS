@@ -159,6 +159,11 @@ class cfgFunctions {
                                 file = "\x\alive\addons\mil_opcom\fnc_OPCOMdroneSupport.sqf";
                                 ALIVE_RECOMPILE;
                         };
+                        class OPCOMstrikeDrone {
+                                description = "Issue #1328: one-way strike drones, on the commander's own, with the artillery or with attacks";
+                                file = "\x\alive\addons\mil_opcom\fnc_OPCOMstrikeDrone.sqf";
+                                ALIVE_RECOMPILE;
+                        };
                         class OPCOMfriendlyDisableInstallations {
                                 description = "Issue #697: friendly AI disables enemy asymmetric installations via proximity presence and/or friendly OPCOM capture of the objective";
                                 file = "\x\alive\addons\mil_opcom\fnc_OPCOMfriendlyDisableInstallations.sqf";

@@ -1303,6 +1303,32 @@ switch (_operation) do {
             };
         };
 
+        // Strike Drones (#1328): the same, but with the setting on None nothing is started, so it can't be turned on during
+        // the mission. The list is read by the artillery module, for the requests it shares
+        private _droneModule = [_handler, "module", objNull] call ALiVE_fnc_HashGet;
+        if ((["level", [_droneModule]] call ALIVE_fnc_OPCOMstrikeDrone) isNotEqualTo []) then {
+            isNil {
+                if (isNil "ALiVE_strikeDroneCommanders") then { ALiVE_strikeDroneCommanders = [] };
+                ALiVE_strikeDroneCommanders pushBackUnique _droneModule;
+            };
+            private _ways = ["ways", [_droneModule]] call ALIVE_fnc_OPCOMstrikeDrone;
+            if (_ways isEqualTo ["ARTILLERY"] && {!(["ALiVE_mil_artillery"] call ALiVE_fnc_isModuleAvailable)}) then {
+                ["ALiVE OPCOM %1 - Strike Drones only share the artillery's requests, but there is no Military Artillery module, so none will be sent",
+                    [_handler, "logName", ""] call ALiVE_fnc_HashGet] call ALiVE_fnc_dump;
+            };
+            if (_ways isNotEqualTo ["ARTILLERY"]) then {
+                [_handler, _droneModule] spawn {
+                    params ["_handler", "_module"];
+                    private _state = createHashMap;
+                    sleep 75;
+                    while { !isNull _module } do {
+                        ["pass", [_handler, _state]] call ALIVE_fnc_OPCOMstrikeDrone;
+                        sleep 30;
+                    };
+                };
+            };
+        };
+
         if (["ALiVE_mil_c2istar"] call ALIVE_fnc_isModuleAvailable) then {
             // G2 intel pipeline setup for each synced C2ISTAR.
             // Wrapped in a spawn because the waituntil on the

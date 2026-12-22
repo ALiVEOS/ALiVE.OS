@@ -919,6 +919,10 @@ switch(_operation) do {
                             _p select 0, _p select 1, _p select 2, _p select 3, _p select 4, _p select 5, _p select 6, _p param [7, 0.10]] call ALiVE_fnc_dump;
                     };
 
+                    // a commander with Strike Drones may answer some of the requests with one first (#1328); no commander has them by default
+                    private _drones = !isNil "ALiVE_strikeDroneCommanders";
+                    if (_drones) then { ["share", [_logic]] call ALIVE_fnc_OPCOMstrikeDrone };
+
                     private _queue = _logic getVariable ["requestQueue", []];
                     private _rr = _logic getVariable ["requestRateCfg", [0,0]];
                     if ((_rr select 0) > 0) then {
@@ -930,7 +934,9 @@ switch(_operation) do {
                         while { count _queue > 0 && {_drained < _maxCon} && {(_logic getVariable ["activeMissions", 0]) < _maxCon} } do {
                             private _request = _queue deleteAt 0;
                             _logic setVariable ["requestQueue", _queue];
-                            [_logic,"processRequest",_request] call ALIVE_fnc_MilArtillery;
+                            private _fired = [_logic,"processRequest",_request] call ALIVE_fnc_MilArtillery;
+                            // no gun could answer it: a strike drone may
+                            if (_drones && {isNil "_fired"}) then { ["unanswered", [_request, _logic]] call ALIVE_fnc_OPCOMstrikeDrone };
                             _drained = _drained + 1;
                             _queue = _logic getVariable ["requestQueue", []];
                         };
@@ -939,7 +945,9 @@ switch(_operation) do {
                         if (count _queue > 0) then {
                             private _request = _queue deleteAt 0;
                             _logic setVariable ["requestQueue", _queue];
-                            [_logic,"processRequest",_request] call ALIVE_fnc_MilArtillery;
+                            private _fired = [_logic,"processRequest",_request] call ALIVE_fnc_MilArtillery;
+                            // no gun could answer it: a strike drone may
+                            if (_drones && {isNil "_fired"}) then { ["unanswered", [_request, _logic]] call ALIVE_fnc_OPCOMstrikeDrone };
                         };
                     };
 
@@ -1322,12 +1330,14 @@ switch(_operation) do {
         if (((_humanPlayers findIf { _x distance2D _targetPos < _visualRange }) == -1)
             && {(_humanPlayers findIf { _x distance2D _batteryPos < _visualRange }) == -1}) exitWith {
             [_logic,"virtualFireMission",[_best, _targetID, _targetProfile, _targetPos, _batteryPos, _profileSettings, _entityProfile, _cbRequest]] call MAINCLASS;
+            _result = true; // answered by a gun (read by the monitor for the strike drones)
         };
 
         [_best,"state","FIRING"] call ALiVE_fnc_hashSet;
         _logic setVariable ["activeMissions", (_logic getVariable ["activeMissions", 0]) + 1];
 
         [_logic, _best, _targetID, _targetPos] spawn ALIVE_fnc_MilArtilleryFireMission;
+        _result = true;
     };
 
     // A flare over a night fight: when it's dark, one of the side's own groups in combat with an enemy it
@@ -1445,7 +1455,7 @@ switch(_operation) do {
         // what a real one typically achieves: prune 1-3 of a squad, rarely
         // wipe; soft vehicles sometimes die, armor is nearly immune
         // a missile battery has no ranging round, and fires no more than its ledger (the missiles it carries)
-        private _n = if (_kind == "missile") then { _roundsPerMission min ([_record,"rounds"] call ALiVE_fnc_hashGet) } else { _roundsPerMission + 1 };
+        private _n = if (_kind in ["missile", "drone"]) then { _roundsPerMission min ([_record,"rounds"] call ALiVE_fnc_hashGet) } else { _roundsPerMission + 1 };
         private _kindF = switch (_kind) do { case "mortar": {0.75}; case "rocket": {1.25}; default {1.0} };
         private _pRound = 0.04 * ((75 / (_dispersion max 1)) ^ 2) * _kindF;
         private _pKill = (1 - (1 - _pRound) ^ _n) min 0.5;
@@ -1718,6 +1728,13 @@ switch(_operation) do {
             if (_gunKills > 0) then {
                 _resultText = format ["%1, %2 gun(s) destroyed", _resultText, _gunKills];
             };
+        };
+
+        // a commander's strike drone (ALIVE_fnc_OPCOMstrikeDrone) comes from no battery: no guns to locate, no ammunition or
+        // cooldown to keep, and not on the list of fire missions
+        if (_kind == "drone") exitWith {
+            [_record,"rounds",0] call ALiVE_fnc_hashSet;
+            ["ALiVE OPCOM - virtual strike drone: from %1 -> %2 at grid %3: %4", _entityID, _targetID, mapGridPosition _targetPos, _resultText] call ALiVE_fnc_dump;
         };
 
         // the virtual volley is still a firing battery - feed the counter-

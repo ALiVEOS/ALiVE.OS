@@ -104,7 +104,7 @@ if (_stats || {_killFeed != "None"}) then {
     private _uavSpent = if (_killed isKindOf "Man") then {
         _killed isKindOf "UAV_AI_base_F" || {!isPlayer _killed && {unitIsUAV (objectParent _killed)}}
     } else {
-        unitIsUAV _killed && {_killer == _killed || {(side group _killer) == ([east, west, independent, civilian] param [getNumber (configOf _killed >> "side"), civilian])}}
+        unitIsUAV _killed && {_killer == _killed || {(side group _killer) == (_killed getVariable ["ALiVE_strikeDroneSide", [east, west, independent, civilian] param [getNumber (configOf _killed >> "side"), civilian]])}}
     };
     if (_uavSpent) exitWith {};
 
@@ -207,7 +207,8 @@ if (_stats || {_killFeed != "None"}) then {
         // An ALiVE FPV drone's strike: the blast is credited to the drone and its pilot, which carry no weapon,
         // so it read "Run over (Crocus AP)". Recorded as the drone's warhead instead
         if (!isNull _killer && {(vehicle _killer) getVariable ["ALiVE_IED_fpvStrike", false]}) then {
-            _killerweapon = format ["FPV drone strike (%1)", getText (configFile >> "cfgVehicles" >> (typeOf (vehicle _killer)) >> "displayName")];
+            // (a commander's one-way strike drones are credited the same way, #1328)
+            _killerweapon = format [["FPV drone strike (%1)", "Strike drone (%1)"] select (!isNil { (vehicle _killer) getVariable "ALiVE_strikeDroneSide" }), getText (configFile >> "cfgVehicles" >> (typeOf (vehicle _killer)) >> "displayName")];
             _killerweaponType = typeOf (vehicle _killer);
         };
         // A dropper drone's grenade is credited the same way. Checked after the strike: a dropper back home is marked
