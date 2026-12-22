@@ -138,6 +138,15 @@ if (_debug) then {
 private _entityProfile = [ALIVE_profileHandler, "getProfile", _entityID] call ALIVE_fnc_profileHandler;
 if (isNil "_entityProfile") exitWith { ["STR_ALIVE_MIL_ARTILLERY_CALL_NOGUNS"] call _fnc_tell; [1] call _fnc_release; };
 
+// the last check before anything spawns: never into a blacklist marker, flares included, unless a player called it (#1327)
+private _blMarker = if (isNull _caller) then { [_logic, "blacklisted", [_targetPos, _dispersion]] call ALIVE_fnc_MilArtillery } else { "" };
+if (_blMarker != "") exitWith {
+    if (_debug) then {
+        ["ALiVE MIL_ARTILLERY - fire mission dropped: %1 is in the blacklist marker %2", _targetPos, _blMarker] call ALiVE_fnc_dump;
+    };
+    [0.1] call _fnc_release;
+};
+
 // The list of fire missions the War Room's artillery markers read: ALIVE_artyMissions, an array on the server only,
 // one entry per mission [battery ID, side, kind, battery [x,y], target [x,y], rounds, time ordered, phase (0 laying,
 // 1 firing, 2 over), virtual 0/1, end time (-1 while running)]. Put on here, set firing when the first round goes and

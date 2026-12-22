@@ -420,6 +420,24 @@
 <Key ID="STR_ALIVE_MIL_ARTILLERY_EXTRA_COMMENT">
     <English>Vehicle class names, separated by commas, that ALiVE should treat as artillery, for mod guns it doesn't recognise. A class also covers every class that inherits from it. They count everywhere ALiVE looks for artillery: the commander's batteries, placed artillery and guns synced to Player Combat Support. At your own risk: these are counted as artillery whatever they carry, and a vehicle without an artillery computer can't fire a fire mission. Leave empty for none.</English>
 </Key>
+<Key ID="STR_ALIVE_MIL_ARTILLERY_BLACKLIST">
+    <English>Blacklist Marker:</English>
+    <Chinese>黑名單標記：</Chinese>
+    <Chinesesimp>黑名单标记：</Chinesesimp>
+    <Spanish>Marcador de lista negra:</Spanish>
+    <French>Marqueur de liste noire:</French>
+    <Portuguese>Marcador de lista negra:</Portuguese>
+    <Russian>Маркер чёрного списка:</Russian>
+</Key>
+<Key ID="STR_ALIVE_MIL_ARTILLERY_BLACKLIST_COMMENT">
+    <English>The batteries never fire into this area marker (or markers), whether the guns fire or the mission is only counted. A target close enough for shells to land inside is refused too. A player's own call from the Combat Support tablet isn't held back. Enter the marker name exactly as placed in the editor. Multiple markers: separate with a comma, e.g. marker1,marker2.</English>
+    <Chinese>砲兵連絕不射入此區域標記（或多個標記），無論是實際開火或僅記帳結算。目標近到砲彈可能落入其中時也會被拒絕。玩家從戰鬥支援平板自行呼叫的射擊不受限制。輸入編輯器中放置的標記的確切名稱。多個標記：用逗號分隔，例如 marker1,marker2。</Chinese>
+    <Chinesesimp>炮兵连绝不射入此区域标记（或多个标记），无论是实际开火还是仅记账结算。目标近到炮弹可能落入其中时也会被拒绝。玩家从战斗支援平板自行呼叫的射击不受限制。输入编辑器中放置的标记的确切名称。多个标记：用逗号分隔，例如 marker1,marker2。</Chinesesimp>
+    <Spanish>Las baterías nunca disparan dentro de este marcador de área (o marcadores), tanto si los cañones disparan como si la misión solo se cuenta. También se rechaza un objetivo tan cerca que los proyectiles podrían caer dentro. La petición propia de un jugador desde la tableta de Apoyo de Combate no se bloquea. Escriba el nombre del marcador tal como está en el editor. Varios marcadores: sepárelos con una coma, p. ej. marker1,marker2.</Spanish>
+    <French>Les batteries ne tirent jamais dans ce marqueur de zone (ou ces marqueurs), que les pièces tirent réellement ou que la mission soit seulement comptée. Une cible assez proche pour que les obus y tombent est aussi refusée. L'appel d'un joueur depuis la tablette d'appui-feu n'est pas bloqué. Saisissez le nom du marqueur tel que placé dans l'éditeur. Plusieurs marqueurs : séparez-les par une virgule, par ex. marker1,marker2.</French>
+    <Portuguese>As baterias nunca disparam dentro deste marcador de área (ou marcadores), quer os canhões disparem, quer a missão seja apenas contabilizada. Um alvo perto o bastante para os projéteis caírem dentro também é recusado. O pedido de um jogador pelo tablet de Apoio de Combate não é bloqueado. Digite o nome do marcador exatamente como colocado no editor. Vários marcadores: separe com vírgula, ex. marker1,marker2.</Portuguese>
+    <Russian>Батареи никогда не стреляют по этому маркеру зоны (или маркерам), будут ли орудия стрелять на самом деле или задача только учитывается. Цель так близко, что снаряды могут упасть внутри, тоже отклоняется. Вызов игрока с планшета огневой поддержки не блокируется. Введите имя маркера точно как в редакторе. Несколько маркеров: через запятую, например marker1,marker2.</Russian>
+</Key>
 <Key ID="STR_ALIVE_MIL_ARTILLERY_VISUALRANGE_COMMENT">
     <English>How close a player must be to the target or the firing battery for real shells to spawn and be seen. Beyond this range a mission resolves on the ledger with no visible shells, to save performance. Raise it for large maps or Zeus/spectator observation. Type the range in metres, at least 500. Default 3000.</English>
     <Chinese>玩家需距離目標或開火砲兵連多近，實體砲彈才會生成並可見。超出此範圍，射擊任務將僅在帳目上結算、不產生可見砲彈，以節省效能。大型地圖或Zeus／觀戰觀察時可調高。預設3公里。</Chinese>

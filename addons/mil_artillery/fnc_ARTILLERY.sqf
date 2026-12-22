@@ -247,6 +247,26 @@ switch(_operation) do {
         _result = _args;
     };
 
+    // Blacklist markers (#1327): area markers the commander's batteries never fire into, names separated by
+    // commas as in the placement modules. [position, spread] -> the marker that covers the aim or any point the
+    // spread could put a shell, or "" when none does. A player's call from the Combat Support tablet isn't checked
+    case "blacklisted": {
+        _args params [["_pos", [], [[]]], ["_spread", 0, [0]]];
+        _result = "";
+        if (count _pos < 2) exitWith {};
+        private _names = _logic getVariable ["blacklist", ""];
+        if (_names isEqualType "") then { _names = [[_names, " ", ""] call CBA_fnc_replace, ","] call CBA_fnc_split };
+        _names = _names select { _x isEqualType "" && {markerShape _x in ["RECTANGLE", "ELLIPSE"]} };
+        if (_names isEqualTo []) exitWith {};
+        private _at = [_pos select 0, _pos select 1, 0];
+        private _points = [_at];
+        for "_d" from 0 to 315 step 45 do { _points pushBack (_at getPos [_spread, _d]) };
+        {
+            private _m = _x;
+            if ((_points findIf { _x inArea _m }) >= 0) exitWith { _result = _m };
+        } forEach _names;
+    };
+
     // call-for-fire rate: Normal / High / Surge. Broadcast to OPCOM at init so
     // its contact response fans more fire missions across known enemy contacts.
     case "requestRateLevel": {
@@ -1090,6 +1110,10 @@ switch(_operation) do {
                 ["ALiVE MIL_ARTILLERY - observerRequest: no idle %1 battery with rounds in range of %2", _sideText, _pos] call ALiVE_fnc_dump;
             };
         };
+        private _blMarker = [_bestLogic, "blacklisted", [_pos, (_bestLogic getVariable ["intensityProfile", [420,120,75]]) param [2, 75]]] call MAINCLASS;
+        if (_blMarker != "") exitWith {
+            ["ALiVE MIL_ARTILLERY - observerRequest: %1 is in the blacklist marker %2, so nothing fires", _pos apply { round _x }, _blMarker] call ALiVE_fnc_dump;
+        };
         ["ALiVE MIL_ARTILLERY - observerRequest: battery %1 fires on %2 (%3 m)", [_best,"entityID"] call ALiVE_fnc_hashGet, _pos apply { round _x }, round _bestDist] call ALiVE_fnc_dump;
         [_best,"state","FIRING"] call ALiVE_fnc_hashSet;
         _bestLogic setVariable ["activeMissions", (_bestLogic getVariable ["activeMissions", 0]) + 1];
@@ -1170,6 +1194,10 @@ switch(_operation) do {
             ["ALiVE MIL_ARTILLERY - debugStrike: no battery with ammo in range of %1 (side filter '%3', %2 batteries searched)", _pos, _searched, _sideFilter] call ALiVE_fnc_dump;
         };
 
+        private _blMarker = [_bestLogic, "blacklisted", [_pos, (_bestLogic getVariable ["intensityProfile", [420,120,75]]) param [2, 75]]] call MAINCLASS;
+        if (_blMarker != "") exitWith {
+            ["ALiVE MIL_ARTILLERY - debugStrike: %1 is in the blacklist marker %2, so nothing fires", _pos, _blMarker] call ALiVE_fnc_dump;
+        };
         ["ALiVE MIL_ARTILLERY - debugStrike: forcing battery %1 to fire at %2 (%3m)",
             [_best,"entityID"] call ALiVE_fnc_hashGet, _pos, round _bestDist] call ALiVE_fnc_dump;
 
@@ -1205,6 +1233,14 @@ switch(_operation) do {
         if (isNil "_targetProfile") exitWith {
             if (_debug) then {
                 ["ALiVE MIL_ARTILLERY - request denied: target profile %1 gone", _targetID] call ALiVE_fnc_dump;
+            };
+        };
+
+        // never into a blacklist marker, whether the mission would be fired or settled on the ledger
+        private _blMarker = [_logic, "blacklisted", [_targetPos, _dispersion]] call MAINCLASS;
+        if (_blMarker != "") exitWith {
+            if (_debug) then {
+                ["ALiVE MIL_ARTILLERY - request denied: %1 is in the blacklist marker %2", _targetPos, _blMarker] call ALiVE_fnc_dump;
             };
         };
 

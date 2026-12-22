@@ -310,6 +310,8 @@ class CfgVehicles
                         tooltip = "$STR_ALIVE_MIL_ARTILLERY_EXTRA_COMMENT";
                         defaultValue = """""";
                 };
+                // area markers the batteries never fire into (#1327); read by the blacklisted case
+                class blacklist : Edit { property = "ALiVE_mil_artillery_blacklist"; displayName = "$STR_ALIVE_MIL_ARTILLERY_BLACKLIST"; tooltip = "$STR_ALIVE_MIL_ARTILLERY_BLACKLIST_COMMENT"; defaultValue = """"""; };
                 class ModuleDescription : ModuleDescription {};
         };
         class ModuleDescription
