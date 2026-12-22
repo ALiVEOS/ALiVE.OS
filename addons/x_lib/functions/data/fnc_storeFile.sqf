@@ -63,6 +63,8 @@ if (!isServer) exitWith {};
 #define WIPE_COUNT "ALiVE_storeWipes"
 #define VERIFIED "ALiVE_storeLoadedBack"
 #define WORKS "ALiVE_storeOwnFileWorks"
+// a shared copy of a name that is in its mission's own file too (#1193), so the shared file is not its only save
+#define COPY(k) (k + "|copy")
 
 private _useMission = (missionNamespace getVariable ["ALiVE_storeMissionFile", true]) isEqualTo true && {!is3DEN};
 
@@ -471,6 +473,8 @@ switch (_op) do {
         if (_sharedToo) then {
             profileNamespace setVariable [_key, _value];
             profileNamespace setVariable [STAMP(_key), _stamp];
+            // marked as a copy only when the mission's own file takes it too; if that write fails, "flush" takes the mark off
+            profileNamespace setVariable [COPY(_key), [nil, true] select _useMission];
             ALiVE_storeFile_dirtyShared = true;
         };
         // a copy goes to the War Room once the save is written (see "warRoomBackup")
@@ -596,6 +600,7 @@ switch (_op) do {
     };
 
     case "delete": {
+        profileNamespace setVariable [COPY(_key), nil];
         { _x setVariable [_key, nil]; _x setVariable [STAMP(_key), nil] } forEach ([profileNamespace] + (if (_useMission) then {[missionProfileNamespace]} else {[]}));
         ALiVE_storeFile_dirtyShared = true;
         if (_useMission) then {
@@ -684,17 +689,60 @@ switch (_op) do {
                     if (!isNil {profileNamespace getVariable _x}) then {
                         profileNamespace setVariable [_x, nil];
                         profileNamespace setVariable [STAMP(_x), nil];
+                        profileNamespace setVariable [COPY(_x), nil];
                         ALiVE_storeFile_dirtyShared = true;
                         ["[ALiVE Data] Saved data %1 has loaded back from the mission's own save file, so it is now kept there only", _x] call ALiVE_fnc_dump;
                     };
                 } forEach _loaded;
                 missionNamespace setVariable ["ALiVE_storeFile_loaded", createHashMap];
+                // Once a session, the shared file lets go of the copies other missions left in it (#1193). A name is copied
+                // there until it has loaded back from its mission's own file, and a mission that is not run again, such as
+                // an older version of this one (co28_Mission_1_16 after _1_17 came out), never loads them: a server that
+                // updated its mission every few days had its shared file double in nine days, and each save writing it
+                // took longer. Only a copy marked as written to its own mission's file in the same save goes. A save
+                // whose only home is the shared file (older saves, or a mission whose own file could not be written)
+                // has no mark and is never taken. This mission's own copies stay until they load back, as before.
+                if (isNil "ALiVE_storeFile_pruned") then {
+                    ALiVE_storeFile_pruned = true;
+                    private _world = toLower worldName;
+                    private _mine = [toLower ([missionName, "%20", "-"] call CBA_fnc_replace), toLower missionName] apply { [_x + ":" + _world, _x + "_" + _world] };
+                    private _touched = (keys (missionNamespace getVariable ["ALiVE_storeFile_written", createHashMap])) + (keys (missionNamespace getVariable ["ALiVE_storeFile_told", createHashMap]));
+                    private _names = profileNamespace getVariable [QMOD(SAVEDMISSIONS), []];
+                    if !(_names isEqualType []) then { _names = [] };
+                    private _gone = [];
+                    {
+                        private _n = _x;
+                        if (_n isEqualType "" && {!(_n in _touched)}) then {
+                            private _low = toLower _n;
+                            // this mission's names keep their copies (the mission's name, then its map)
+                            if ((_mine findIf { (_low find (_x select 0)) > -1 || {(_low find (_x select 1)) > -1} }) < 0) then {
+                                // and the parts of a store too big for one name (_1, _2 and on, ALiVE_fnc_storeKeysOwned)
+                                private _part = 0;
+                                private _name = _n;
+                                while { (profileNamespace getVariable [COPY(_name), false]) isEqualTo true } do {
+                                    profileNamespace setVariable [_name, nil];
+                                    profileNamespace setVariable [STAMP(_name), nil];
+                                    profileNamespace setVariable [COPY(_name), nil];
+                                    if (_part == 0) then { _gone pushBack _n };
+                                    _part = _part + 1;
+                                    _name = format ["%1_%2", _n, _part];
+                                };
+                            };
+                        };
+                    } forEach _names;
+                    if (_gone isNotEqualTo []) then {
+                        ALiVE_storeFile_dirtyShared = true;
+                        ["[ALiVE Data] The shared profile file let go of %1 copy(s) of other missions' saves, each also in its own mission's save file: %2", count _gone, _gone joinString ", "] call ALiVE_fnc_dump;
+                    };
+                };
             } else {
                 // not written: everything put in it this session goes to the shared file instead
                 missionProfileNamespace setVariable [VERIFIED, _verified];
                 {
                     profileNamespace setVariable [_x, missionProfileNamespace getVariable _x];
                     profileNamespace setVariable [STAMP(_x), missionProfileNamespace getVariable STAMP(_x)];
+                    // the shared file holds its only save now
+                    profileNamespace setVariable [COPY(_x), nil];
                 } forEach (keys (missionNamespace getVariable ["ALiVE_storeFile_written", createHashMap]));
                 ALiVE_storeFile_dirtyShared = true;
                 if (isNil "ALiVE_storeFile_toldFailed") then {
