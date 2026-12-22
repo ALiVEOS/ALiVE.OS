@@ -1737,20 +1737,37 @@ class FSM
                          "   	_known = _k; _knownPos = _kPos;" \n
                          "   };" \n
                          "" \n
-                         "   // Get objective buildings and filter for ALiVE types" \n
-                         "   private _buildings = nearestObjects [_center, [""House_F""], _size];" \n
-                         "   {" \n
-                         "      private _blg = typeof _x;" \n
-                         "      if ( {(tolower _blg) find (tolower _x) != -1} count (ALiVE_militaryBuildingTypes + ALIVE_militaryHQBuildingTypes + ALIVE_civilianPopulationBuildingTypes + ALIVE_militaryParkingBuildingTypes + ALIVE_civilianHQBuildingTypes + ALIVE_civilianCommsBuildingTypes + ALIVE_civilianFuelBuildingTypes) == 0) then {" \n
-                         "      	_buildings set [_forEachIndex, -1];" \n
+                         "   // Buildings to hit, matched by model as the terrain lists hold model paths. No homes, no bridges, no ruins, no" \n
+                         "   // insurgent installation, and nothing with civilians, the side's own troops or a friendly player within 200 m. The" \n
+                         "   // objective must still be one this commander is attacking. A bombed building is saved as a ruin, so once the one asked" \n
+                         "   // for at an objective is down there is no other there until the server restarts, and a commander asks once in ALiVE_OPCOM_buildingStrikeWait seconds" \n
+                         "   private _buildings = [];" \n
+                         "   if (isNil ""ALiVE_OPCOM_buildingStrikes"") then { ALiVE_OPCOM_buildingStrikes = createHashMap };" \n
+                         "   private _commanderID = [_OPCOM_HANDLER,""opcomID"",""""] call ALiVE_fnc_HashGet;" \n
+                         "   private _strikeWait = time - (ALiVE_OPCOM_buildingStrikes getOrDefault [_commanderID, -1e6]) < (missionNamespace getVariable [""ALiVE_OPCOM_buildingStrikeWait"", 1800]);" \n
+                         "   if (!_strikeWait && {!(_target in ALiVE_OPCOM_buildingStrikes) || {alive (ALiVE_OPCOM_buildingStrikes get _target)}} && {([_objective,""opcom_state"",""""] call ALiVE_fnc_HashGet) in [""attack"",""attacking""]}) then {" \n
+                         "      private _models = (ALiVE_militaryBuildingTypes + ALIVE_militaryHQBuildingTypes + ALIVE_militaryParkingBuildingTypes + ALIVE_civilianHQBuildingTypes + ALIVE_civilianCommsBuildingTypes + ALIVE_civilianFuelBuildingTypes) apply {toLower _x};" \n
+                         "      private _homes = ALIVE_civilianPopulationBuildingTypes apply {toLower _x};" \n
+                         "      private _ownSide = [_side] call ALiVE_fnc_sideTextToObject;" \n
+                         "      private _friends = allUnits select {alive _x && {(_x distance2D _center) < (_size + 200)} && {side group _x == civilian || {(_ownSide getFriend side group _x) >= 0.6}}};" \n
+                         "      _friends append ((_center nearEntities [""CAManBase"", _size + 200]) select {alive _x && {isNull group _x}}); // most civilians are agents, not in allUnits" \n
+                         "      private _friendGroups = [_center, _size + 200, [[_side] + ([_OPCOM_HANDLER,""sidesfriendly"",[]] call ALiVE_fnc_HashGet), ""entity""]] call ALiVE_fnc_getNearProfiles;" \n
+                         "      private _taken = (_friends apply {getPosATL _x}) + (_friendGroups apply {[_x,""position"",[0,0,0]] call ALiVE_fnc_HashGet});" \n
+                         "      _buildings = (nearestObjects [_center, [""House""], _size]) select {" \n
+                         "         private _blg = _x;" \n
+                         "         private _model = toLower ((getModelInfo _x) select 1);" \n
+                         "         alive _x && {_model != """"} && {([""bridge"",""ruin"",""_dam"",""destroyed""] findIf {_model find _x != -1}) == -1}" \n
+                         "         && {(_models findIf {_model find _x != -1}) != -1}" \n
+                         "         && {(_homes findIf {_model find _x != -1}) == -1}" \n
+                         "         && {!(_x getVariable [""ALiVE_mil_opcom_INSTALLATION_KILLED_EH_ADDED"",false])}" \n
+                         "         && {(_taken findIf {(_x distance2D _blg) < 200}) == -1}" \n
                          "      };" \n
-                         "   } foreach _buildings;" \n
-                         "   _buildings = _buildings - [-1];" \n
+                         "   };" \n
                          "" \n
                          "	if (count _known == 0 && {count _buildings > 0}) then {" \n
                          "		private _building = selectRandom _buildings;" \n
                          "" \n
-                         "		if ([""ALiVE_mil_ATO""] call ALiVE_fnc_IsModuleAvailable) then {" \n
+                         "		if ([""ALiVE_mil_ATO""] call ALiVE_fnc_IsModuleAvailable && {[""ALiVE_mil_ato""] call ALiVE_fnc_isModuleInitialised}) then {" \n
                          "" \n
                          "			// debug ---------------------------------------" \n
                          "			if(_debug) then { [""OPCOM requesting airstrike on objective %3 building %2!"",_QRFtype,_building,_target] call ALIVE_fnc_dumpR; };" \n
@@ -1770,6 +1787,8 @@ class FSM
                          "			];" \n
                          "			_event = ['ATO_REQUEST', [""Strike"", [_side] call ALiVE_fnc_sideTextToObject, _factions select 0, position _building, _args],""OPCOM""] call ALIVE_fnc_event;" \n
                          "			_eventID = [ALIVE_eventLog, ""addEvent"",_event] call ALIVE_fnc_eventLog;" \n
+                         "			ALiVE_OPCOM_buildingStrikes set [_commanderID, time]; ALiVE_OPCOM_buildingStrikes set [_target, _building];" \n
+                         "			[""OPCOM %1 %2: strike asked for on the building %3 at %4 (%5 to choose from)"", _side, _target, (getModelInfo _building) select 0, mapGridPosition _building, count _buildings] call ALiVE_fnc_dump;" \n
                          "   		};" \n
                          "	};" \n
                          "" \n
