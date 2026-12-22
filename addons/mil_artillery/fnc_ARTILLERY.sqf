@@ -258,12 +258,28 @@ switch(_operation) do {
         if (_names isEqualType "") then { _names = [[_names, " ", ""] call CBA_fnc_replace, ","] call CBA_fnc_split };
         _names = _names select { _x isEqualType "" && {markerShape _x in ["RECTANGLE", "ELLIPSE"]} };
         if (_names isEqualTo []) exitWith {};
-        private _at = [_pos select 0, _pos select 1, 0];
-        private _points = [_at];
-        for "_d" from 0 to 315 step 45 do { _points pushBack (_at getPos [_spread, _d]) };
+        _spread = _spread max 50; // rounds launched by script scatter at least this far (fnc_ARTILLERY_fireMission)
         {
-            private _m = _x;
-            if ((_points findIf { _x inArea _m }) >= 0) exitWith { _result = _m };
+            // the aim point on the marker's own axes, and how far it is from the marker's edge. Points on the spread's rim
+            // alone missed a marker smaller than the gaps between them
+            (markerSize _x) params ["_a", "_b"];
+            _a = abs _a; _b = abs _b;
+            private _dir = markerDir _x;
+            private _off = [_pos select 0, _pos select 1] vectorDiff [(markerPos _x) select 0, (markerPos _x) select 1];
+            private _px = abs (((_off select 0) * cos _dir) - ((_off select 1) * sin _dir));
+            private _py = abs (((_off select 0) * sin _dir) + ((_off select 1) * cos _dir));
+            private _away = if (markerShape _x == "RECTANGLE") then {
+                sqrt (((((_px - _a) max 0)) ^ 2) + ((((_py - _b) max 0)) ^ 2))
+            } else {
+                // the furthest the point lies beyond the ellipse in any direction: never more than the true distance, so a
+                // long thin one errs towards refusing
+                private _most = 0;
+                for "_d" from 0 to 90 step 5 do {
+                    _most = _most max ((_px * cos _d) + (_py * sin _d) - sqrt (((_a * cos _d) ^ 2) + ((_b * sin _d) ^ 2)));
+                };
+                _most
+            };
+            if (_away <= _spread) exitWith { _result = _x };
         } forEach _names;
     };
 
@@ -1351,8 +1367,10 @@ switch(_operation) do {
                 if (!isNull _enemy && {(_enemy distance2D _lead) < 400}) then {
                     private _pos = getPosATL _enemy;
                     _pos set [2, 0];
+                    // a fight in a blacklist marker gets no flare, asked here so that it costs no battery its turn (#1327)
                     if ((_humanPlayers findIf { _x distance2D _pos < _visualRange }) > -1
-                        && {(_lit findIf { ((_x select 0) distance2D _pos) < 600 && {time - (_x select 1) < 150} }) < 0}) then {
+                        && {(_lit findIf { ((_x select 0) distance2D _pos) < 600 && {time - (_x select 1) < 150} }) < 0}
+                        && {([_logic, "blacklisted", [_pos, (_logic getVariable ["intensityProfile", [420,120,75]]) param [2, 75]]] call MAINCLASS) == ""}) then {
                         // the nearest idle battery of the side, in range, with flares
                         private _best = [];
                         private _bestDist = 1e9;
