@@ -66,6 +66,20 @@ if (_missingFactions isEqualTo []) exitWith {true};
 private _cfgVehicles = configFile >> "CfgVehicles";
 private _nonConfigs = ["StaticWeapon","CruiseMissile1","CruiseMissile2","Chukar_EP1","Chukar","Chukar_AllwaysEnemy_EP1"];
 private _nonSims = ["parachute","house"];
+// one-way strike drones from add-ons (the commanders' Strike Drones find theirs themselves), and those made for players to
+// place and fly: neither is an ordinary aircraft. Read here when a list is wanted before the static data is in, as what is
+// left out of the index is settled when a faction is added to it
+if (isNil "ALiVE_findVehicleTypeLeftOut") then {
+    // in one go, and whatever the static data has already made is left as it was
+    isNil {
+        private _early = isNil "ALiVE_strikeDroneRefused";
+        private _types = missionNamespace getVariable "ALiVE_strikeDroneTypes";
+        if (_early) then { call compile preprocessFileLineNumbers "\x\alive\addons\main\static\StrikeDrones.hpp" };
+        ALiVE_findVehicleTypeLeftOut = (ALiVE_strikeDroneRefused + keys ALiVE_strikeDroneTypes) select {isClass (_cfgVehicles >> _x)};
+        if (_early) then { ALiVE_strikeDroneRefused = nil; ALiVE_strikeDroneTypes = if (isNil "_types") then { nil } else { _types } };
+    };
+};
+_nonConfigs append ALiVE_findVehicleTypeLeftOut;
 
 private _cacheClass = {
     params ["_class", "_faction"];

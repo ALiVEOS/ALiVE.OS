@@ -23,6 +23,7 @@ _group = [_pos, east, _types] call BIS_fnc_spawnGroup;
 
 Author:
 Wolffy.au
+Jman
 ---------------------------------------------------------------------------- */
 
 params [
@@ -84,6 +85,11 @@ if (!isNil "ALiVE_fnc_factionCompilerIsCompiledFaction" && {!isNil "ALiVE_fnc_fa
             _fac = _resolvedFactions;
         };
     };
+};
+// the index leaves these add-on drones out; a compiled faction can hold one too
+private _leftOut = missionNamespace getVariable ["ALiVE_findVehicleTypeLeftOut", []];
+if (_leftOut isNotEqualTo []) then {
+    _compiledVehicles = _compiledVehicles select { private _class = _x; (_leftOut findIf {_class isKindOf _x}) < 0 };
 };
 private _factions = if (_fac isEqualType []) then {_fac} else {[_fac]};
 

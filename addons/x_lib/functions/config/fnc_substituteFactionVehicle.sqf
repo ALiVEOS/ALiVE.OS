@@ -220,6 +220,9 @@ if (isNil "_pool") then {
     // - we pay it once per faction per mission session.
     private _factionTagLower = toLower _targetFaction;
     private _vehicles = "true" configClasses (configFile >> "CfgVehicles");
+    // not the add-on drones the vehicle lookup leaves out
+    [_targetFaction] call ALiVE_fnc_initFindVehicleTypeCache;
+    private _leftOut = missionNamespace getVariable ["ALiVE_findVehicleTypeLeftOut", []];
     {
         private _vCfg = _x;
         private _vCN  = configName _vCfg;
@@ -228,7 +231,8 @@ if (isNil "_pool") then {
         if (
             (toLower (getText (_vCfg >> "faction"))) == _factionTagLower &&
             {!(_vCN isKindOf "Man")} &&
-            {getNumber (_vCfg >> "scope") >= 2}
+            {getNumber (_vCfg >> "scope") >= 2} &&
+            {(_leftOut findIf {_vCN isKindOf _x}) < 0}
         ) then {
             private _kind = [_vCN] call _classify;
             // _classify returns "Vehicle" generic for entries that don't

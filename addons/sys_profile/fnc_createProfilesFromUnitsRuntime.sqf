@@ -51,6 +51,27 @@ _createdVehicleProfiles = [];
 _unitBlackist = ["O_UAV_AI","B_UAV_AI"];
 _vehicleBlacklist = ["O_UAV_02_F","O_UAV_02_CAS_F","O_UAV_01_F","O_UGV_01_F","O_UGV_01_rcws_F","B_UAV_01_F","B_UAV_02_F","B_UAV_02_CAS_F","B_UGV_01_F","B_UGV_01_rcws_F"];
 
+// Add-on drones made for players to place and fly (the list is with the strike drones): left real, with their crew
+private _playerDrones = (missionNamespace getVariable ["ALiVE_strikeDroneRefused", []]) select {isClass (configFile >> "CfgVehicles" >> _x)};
+if (_playerDrones isNotEqualTo []) then {
+    private _look = +_vehicles;
+    { { if (vehicle _x != _x) then { _look pushBackUnique (vehicle _x) } } forEach (units _x) } forEach _groups;
+    {
+        private _drone = _x;
+        if ((_playerDrones findIf {_drone isKindOf _x}) >= 0) then {
+            _drone setVariable ["ALIVE_profileIgnore", true];
+            // its crew's group, and whatever else that group rides in, or that would be taken from under them
+            {
+                private _g = group _x;
+                if (!isNull _g && {((units _g) findIf {isPlayer _x}) < 0}) then {
+                    _g setVariable ["ALIVE_profileIgnore", true];
+                    { if (vehicle _x != _x) then { (vehicle _x) setVariable ["ALIVE_profileIgnore", true] } } forEach (units _g);
+                };
+            } forEach (crew _drone);
+        };
+    } forEach _look;
+};
+
 // DEBUG -------------------------------------------------------------------------------------
 if(_debug) then {
     ["----------------------------------------------------------------------------------------"] call ALIVE_fnc_dump;

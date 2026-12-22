@@ -193,6 +193,27 @@ if (!isNil "ALiVE_fnc_OPCOM" && {(allMissionObjects "ALiVE_mil_logistics") isNot
 };
 
 // Anything already marked to be left alone is left alone, whichever mode this is.
+// Add-on drones made for players to place and fly (the list is with the strike drones): left real, with their crew
+private _playerDrones = (missionNamespace getVariable ["ALiVE_strikeDroneRefused", []]) select {isClass (configFile >> "CfgVehicles" >> _x)};
+if (_playerDrones isNotEqualTo []) then {
+    private _look = +_vehicles;
+    { { if (vehicle _x != _x) then { _look pushBackUnique (vehicle _x) } } forEach (units _x) } forEach _groups;
+    {
+        private _drone = _x;
+        if ((_playerDrones findIf {_drone isKindOf _x}) >= 0) then {
+            _drone setVariable ["ALIVE_profileIgnore", true];
+            // its crew's group, and whatever else that group rides in, or that would be taken from under them
+            {
+                private _g = group _x;
+                if (!isNull _g && {((units _g) findIf {isPlayer _x}) < 0}) then {
+                    _g setVariable ["ALIVE_profileIgnore", true];
+                    { if (vehicle _x != _x) then { (vehicle _x) setVariable ["ALIVE_profileIgnore", true] } } forEach (units _g);
+                };
+            } forEach (crew _drone);
+        };
+    } forEach _look;
+};
+
 // ALIVE_profileIgnore is honoured by every virtualisation pass that runs DURING a
 // mission, and it was the one thing this pass ignored: it only ever subtracted
 // what was synced to the module, so a group a mission marked for itself got
