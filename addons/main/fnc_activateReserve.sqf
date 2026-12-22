@@ -25,7 +25,8 @@ Description:
          virtualisation does not.
       3. Cooldown elapsed since last activation? (Default 30 s.)
       4. Player(s) within objective engagement radius? No point
-         reinforcing an empty area.
+         reinforcing an empty area. Nor in a town the other side's AI
+         took while no player was near (looked at twice a minute).
       5. Candidate building available? Building must be inside the
          objective radius, >= 80 m from any player, and have at
          least one BIS_fnc_buildingPositions slot.
@@ -75,6 +76,62 @@ private _reservePool = [_cluster, "reservePool", []] call ALiVE_fnc_hashGet;
 if (count _reservePool == 0) exitWith { false };
 
 private _center = [_cluster, "center"] call ALiVE_fnc_hashGet;
+private _size = [_cluster, "size", 200] call ALiVE_fnc_hashGet;
+// Multiplier comes from the placement module attribute. Default 3x
+// (a 150 m cluster gives 450 m engagement). Larger values wake the
+// pool earlier as the player approaches; smaller values keep the
+// reserve dormant until the player is right on top of the cluster.
+private _engagementMultiplier = parseNumber ([_logic, "reserveEngagementMultiplier"] call _modClass);
+if (_engagementMultiplier <= 0) then { _engagementMultiplier = 3 };
+private _engagementRadius = _size * _engagementMultiplier;
+// Every player, for the distance rules below: a reserve never appears within 80 m of anyone, or
+// its other vehicles within 250 m, whether or not that player is inside the ring that wakes it.
+private _allPlayers = allPlayers - entities "HeadlessClient_F";
+private _playersInArea = _allPlayers select { (_x distance2D _center) < _engagementRadius };
+
+// Has the town fallen while no player was near? When only AI fought for it nobody was close enough to
+// wake its reserves, so they appeared in the captured town once a player came by, and a save kept them for
+// that (Lenahan on Discord, 22 Dec). Looked at about twice a minute, only with nobody near:
+//  - fallen on the second look running that finds a hostile group inside and none of the reserves' own or
+//    allied groups in it or within 200 m, so a patrol or an aircraft passing through doesn't count
+//  - it stays fallen while the captors patrol outside it (a garrison's vehicles range up to 1000 m), and ends
+//    when a group of the reserves' side is back or no hostile group is left within 1000 m of it
+//  - with a player near it stays as it was, and for 3 minutes after the last one leaves, so the reserves still
+//    answer an attack by players who are pushed back or respawn and come again
+// It isn't saved: after a load it is worked out again within a minute. A player who starts or loads in close to
+// a captured town before that can still wake its reserves, and so can one who comes while every captor is out
+// on patrol just after a load.
+private _fallen = ([_cluster, "fallenLooks", 0] call ALiVE_fnc_hashGet) >= 2;
+if (_playersInArea isNotEqualTo []) then { [_cluster, "fallenCheckAt", time + 180] call ALiVE_fnc_hashSet };
+if (_playersInArea isEqualTo [] && {time >= ([_cluster, "fallenCheckAt", 0] call ALiVE_fnc_hashGet)}) then {
+    [_cluster, "fallenCheckAt", time + 25 + random 10] call ALiVE_fnc_hashSet;
+    private _first = _reservePool select 0;
+    // the faction's place in the entry: vehicle, infantry, or the old kind with no type in front
+    private _faction = _first param [[1, 2, 4] select ((["INFANTRY", "VEHICLE"] find (_first param [0, ""])) + 1), ""];
+    if (_faction isEqualType "" && {_faction != ""}) then {
+        private _ownSide = _faction call ALiVE_fnc_factionSide;
+        private _hostileInside = false;   // or, once fallen, still around it
+        private _ownNear = false;
+        {
+            // copied out in one go: a group wiped out meanwhile leaves an empty list, or others in these places
+            private _values = (_x select 2) select [0, 31];
+            private _pos = _values param [2, 0];
+            private _sideText = _values param [3, 0];
+            // the empty group a parked vehicle reserve waits with has nobody in it, and players are not AI
+            if (_pos isEqualTypeParams [0,0,0] && {_sideText isEqualType ""} && {_sideText != "CIV"}
+                && {(_values param [11, []]) isNotEqualTo []} && {!((_values param [30, false]) isEqualTo true)}) then {
+                if ((_ownSide getFriend ([_sideText] call ALiVE_fnc_sideTextToObject)) < 0.6) then {
+                    if (_fallen || {(_pos distance2D _center) < _size}) then { _hostileInside = true };
+                } else {
+                    if ((_pos distance2D _center) < (_size + 200)) then { _ownNear = true };
+                };
+            };
+        } forEach ([_center, _size + ([200, 1000] select _fallen), [], true] call ALIVE_fnc_getNearProfiles);
+        private _looks = if (_hostileInside && {!_ownNear}) then { (([_cluster, "fallenLooks", 0] call ALiVE_fnc_hashGet) + 1) min 2 } else { 0 };
+        [_cluster, "fallenLooks", _looks] call ALiVE_fnc_hashSet;
+        _fallen = _looks >= 2;
+    };
+};
 
 // Resolve a human-readable label for the cluster so debug logs are
 // readable on the map. nearestLocation returns the closest named
@@ -129,22 +186,19 @@ if ((serverTime - _lastWake) < _cooldown) exitWith {
 };
 
 // 4. Players within engagement radius?
-private _size = [_cluster, "size", 200] call ALiVE_fnc_hashGet;
-// Multiplier comes from the placement module attribute. Default 3x
-// (a 150 m cluster gives 450 m engagement). Larger values wake the
-// pool earlier as the player approaches; smaller values keep the
-// reserve dormant until the player is right on top of the cluster.
-private _engagementMultiplier = parseNumber ([_logic, "reserveEngagementMultiplier"] call _modClass);
-if (_engagementMultiplier <= 0) then { _engagementMultiplier = 3 };
-private _engagementRadius = _size * _engagementMultiplier;
-// Every player, for the distance rules below: a reserve never appears within 80 m of anyone, or
-// its other vehicles within 250 m, whether or not that player is inside the ring that wakes it.
-private _allPlayers = allPlayers - entities "HeadlessClient_F";
-private _playersInArea = _allPlayers select { (_x distance2D _center) < _engagementRadius };
 if (_playersInArea isEqualTo []) exitWith {
     if (_debug) then {
         ["[ALiVE Reserve DEBUG] SKIP cluster=%1 reason=no-player-in-area engagementRadius=%2 reserves=%3 activeAlive=%4/%5",
             _clusterLabel, _engagementRadius, count _reservePool, _aliveCount, _activeAtSpawn] call ALiVE_fnc_dump;
+    };
+    false
+};
+
+// The other side's AI took the town with nobody near: what is left of its reserve stays where it is.
+if (_fallen) exitWith {
+    if (_debug) then {
+        ["[ALiVE Reserve DEBUG] SKIP cluster=%1 reason=town-fallen reserves=%2 activeAlive=%3/%4",
+            _clusterLabel, count _reservePool, _aliveCount, _activeAtSpawn] call ALiVE_fnc_dump;
     };
     false
 };
