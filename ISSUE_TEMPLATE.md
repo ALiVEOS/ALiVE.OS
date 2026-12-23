@@ -1,10 +1,10 @@
 ### Prerequisites
 
-* [ ] Can you reproduce the problem using ALiVE and CBA Only?
+* [ ] Can you reproduce the problem using ALiVE and CBA only?
 * [ ] Are you running the latest version of ALiVE ?
 * [ ] Are you running the latest version of CBA_A3?
 * [ ] Have you attached an unbinarized SQM?
-* [ ] Have you attached your RPT (If the issue relates to data, also attch Server RPT and ALiVE Plugin Log)?
+* [ ] Have you attached your RPT (If the issue relates to data, also attach Server RPT and ALiVE Plugin Log)?
 * [ ] Have you attached screenshots of the Parameters set on the offending Module?
 
 

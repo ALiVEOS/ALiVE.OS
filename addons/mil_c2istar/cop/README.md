@@ -180,7 +180,7 @@ Per-category booleans (all default `true` except `render` and `profile`):
 `ALIVE_COP_DEBUG_SERVER`, `_OBJECTIVES`, `_ASYM`, `_CLIENT`, `_RENDER`,
 `_PERF`, `_BROADCAST`, `_PROFILE`.
 
-Performance warning thresholds (auto-logs when a cycle exceeds):
+Performance warning thresholds (auto-logs when a cycle exceeds them):
 `ALIVE_COP_DEBUG_PERF_WARN_MS` (default 250 ms, steady-state) and
 `ALIVE_COP_DEBUG_PERF_WARN_CYCLE1_MS` (default 10000 ms, cycle 1 only — cold
 start pays one-time compile / spatial-grid / config-lookup costs).
@@ -328,7 +328,7 @@ Two architectural changes were evaluated and intentionally deferred until a
   flips the `ALIVE_fnc_COPBroadcastIfChanged` hash gate every minute per entity
   even when tactical data is unchanged — amplifying network traffic for a
   cosmetic field.
-- **Marker persistence (`createMarker*` materialization).** Same draws could
+- **Marker persistence (`createMarker*` materialization).** The same draws could
   become engine-native markers mutated per cycle. Rejected because
   `setMarkerColorLocal` consumes CfgMarkerColors names, not RGBA literals
   (breaks per-entity alpha fade); polyline trails, dashed axis arrows,

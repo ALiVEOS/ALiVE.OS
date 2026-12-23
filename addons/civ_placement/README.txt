@@ -39,7 +39,7 @@ ARJay
 | Rough component description |
 #=============================#
 
-Initial placement of enemy based on clustered objectives within the AO. In a persisted situation, the stance, etc would change during gameplay and be persisted as well, restoring if the mission is restarted ie params within editor module ignored.
+Initial placement of enemy based on clustered objectives within the AO. In a persisted situation, the stance, etc. would change during gameplay and be persisted as well, and would be restored if the mission is restarted, i.e. params within the editor module are ignored.
 
 #=================#
 | Contact details |

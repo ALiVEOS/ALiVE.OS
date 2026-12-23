@@ -38,7 +38,7 @@ ARJay
 | Rough component description |
 #=============================#
 
-Command behaviors for civilian agents
+Command behaviours for civilian agents
 #=================#
 | Contact details |
 #=================#

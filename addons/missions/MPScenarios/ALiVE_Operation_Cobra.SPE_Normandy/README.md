@@ -26,7 +26,7 @@ Welcome to "ALiVE | Operation Cobra," a dynamic multiplayer scenario set during 
 
 - **Virtual AI System:** Experience authentic combat with thousands of simulated AI land and air forces in large-scale scenarios.
 
-- **MP Player Support Systems:** Enjoy admin actions, player tags, view distance control, gear persistence, multi-respawn, and more for smooth multiplayer experience.
+- **MP Player Support Systems:** Enjoy admin actions, player tags, view distance control, gear persistence, multi-respawn, and more for a smooth multiplayer experience.
 
 - **Two Modes:** Choose between "Cadet" for newcomers and "Hardcore" for seasoned veterans, catering to all skill levels.
 

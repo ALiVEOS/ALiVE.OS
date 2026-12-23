@@ -39,7 +39,7 @@ Ligthert
 | Rough component description |
 #=============================#
 
-Adds combat/operations related options to players ACE self interaction menu
+Adds combat/operations related options to players' ACE self-interaction menu
 
 #=================#
 | Contact details |

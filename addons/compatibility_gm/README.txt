@@ -48,7 +48,7 @@ Page:    http://alivemod.com/
 
 
 
-- This ALiVE addon component requires Global Mobilization CDLC Global Mobilization v1.5
+- This ALiVE addon component requires Global Mobilization CDLC v1.5
 
 - This ALiVE compatibility addon corrects the faction classes for Global Mobilization groups in cfgGroups.
 
@@ -83,7 +83,7 @@ CIV (CiV population)
 West Germany Civilians                        gm_fc_ge_civ
 East Germany Civilians                        gm_fc_gc_civ
 
-- Please note: The respective winter CQB variants will automatically spawn on any terrain with the phrase 'winter' in it's title (worldName)
+- Please note: The respective winter CQB variants will automatically spawn on any terrain with the phrase 'winter' in its title (worldName)
 
 
 
@@ -388,7 +388,7 @@ Officer													gm_pl_army_officer_pm_80_autumn_moro
 Men, '80 (Winter)
 
 Rifleman												gm_pl_army_rifleman_akm_80_win
-Heavy GrenadieR									gm_pl_army_grenadier_pallad_d_80_win
+Heavy Grenadier									gm_pl_army_grenadier_pallad_d_80_win
 Grenadier												gm_pl_army_grenadier_akm_pallad_80_win
 Radioman												gm_pl_army_radioman_akm_80_win
 Medic														gm_pl_army_medic_akm_80_win
@@ -498,7 +498,7 @@ SPz 1A1+											gm_ge_army_marder1a1plus
 SPz 1A2												gm_ge_army_marder1a2
 TPz 1A0 Recon									gm_ge_army_fuchsa0_reconnaissance
 TPz 1A0 Engineer							gm_ge_army_fuchsa0_engineer
-TPz 1A0 Comman								gm_ge_army_fuchsa0_command
+TPz 1A0 Command								gm_ge_army_fuchsa0_command
 
 
 Artillery
@@ -597,7 +597,7 @@ Pioneer													gm_ge_army_engineer_g3a4_80_ols
 Squad Leader										gm_ge_army_squadleader_g3a3_p2a1_80_ols
 
 
-Men, '80 (Autumm)
+Men, '80 (Autumn)
 
 Paratrooper											gm_ge_army_paratrooper_g3a4_parka_80_oli
 Marksman												gm_ge_army_marksman_g3a3_parka_80_ols
@@ -978,7 +978,7 @@ FlKfz 1000									gm_ge_ff_u1300l_firefighter
 U1300L Medical							gm_ge_ff_u1300l_medic
 W123												gm_ge_civ_w123
 W123 (Taxi)									gm_ge_taxi_w123
-W123 (Post									gm_ge_dbp_w123
+W123 (Post)									gm_ge_dbp_w123
 W123 (Police)								gm_ge_pol_w123
 W123 (Firefighters)					gm_ge_ff_w123
 Post Bicycle								gm_ge_dbp_bicycle_01_ylw

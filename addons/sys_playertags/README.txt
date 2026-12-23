@@ -38,7 +38,7 @@ Jman
 | Rough component description |
 #=============================#
 
-Allows player to view other players rank, name and group designation
+Allows players to view other players' rank, name and group designation
 
 #=================#
 | Contact details |

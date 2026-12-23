@@ -38,7 +38,7 @@ ARJay
 | Rough component description |
 #=============================#
 
-Command behaviors for groups, and profiles 
+Command behaviours for groups and profiles 
 
 #=================#
 | Contact details |

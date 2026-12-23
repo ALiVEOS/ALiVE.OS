@@ -38,7 +38,7 @@ WobbleyHeadedBob
 | Rough component description |
 #=============================#
 
-Allows a players to setup multiple forward bases which can be used as respawn points.
+Allows players to set up multiple forward bases which can be used as respawn points.
 
 #=================#
 | Contact details |

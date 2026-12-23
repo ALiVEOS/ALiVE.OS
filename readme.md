@@ -102,9 +102,9 @@ The `optional` folder now holds only server-side choices that change behaviour, 
 - `sys_data_auto_perfmon` does the same with player statistics off and performance monitoring on
 
 ### Help
-There are several entries in the Field Manual which will guide you through interacting with key in game ALiVE features.
+There are several entries in the Field Manual which will guide you through interacting with key in-game ALiVE features.
 
-- By default, ALiVE uses the **App Key** to open the ALiVE interaction menu.  The app (menu) key is next to your right Ctrl key. If you do not have an app key or wish to use a different binding, you can remap it in the mods keybinding menu once in game. 
+- By default, ALiVE uses the **App Key** to open the ALiVE interaction menu.  The app (menu) key is next to your right Ctrl key. If you do not have an app key or wish to use a different binding, you can remap it in the mod's keybinding menu once in game. 
 - Some support and command menus open only for players carrying an access item, a **Laser Designator** by default. Mission makers can change the list on each module.
 - For Advanced Markers, access the map and press **CTRL ALT LMB** to place or edit a marker. Press **CTRL ALT RMB** to delete a marker.
 
@@ -119,13 +119,13 @@ If you are reporting a bug, requesting a feature or thinking about a pull reques
 ### How It Works
 ALiVE is complex but not complicated. Each module is standalone but they can be synchronised to each other to create different scenarios. The modules work independently but will use data derived from another module if it is synchronised. This layered approach provides a high degree of flexibility and allows you to build custom scenarios quickly.
 
-Everything starts with the Placement modules. These modules fulfill two important functions: they identify a list of military and civilian objectives or areas of importance across the map and secondly, they place the AI groups. There are several module parameters for customising the type of objectives and also the shape and size of the AI forces. Refer to the Military and Civilian Placement Module pages for further details on these.
+Everything starts with the Placement modules. These modules fulfil two important functions: they identify a list of military and civilian objectives or areas of importance across the map and secondly, they place the AI groups. There are several module parameters for customising the type of objectives and also the shape and size of the AI forces. Refer to the Military and Civilian Placement Module pages for further details on these.
 
 The objectives come from a terrain index: a survey of the map's buildings, roads and open ground that ships with ALiVE for more than 200 terrains. On a terrain without one, placement and the AI Commanders have little to work from, and the startup screen says so. The Map Indexer module can make an index for any terrain, and indexes made by the community are added to ALiVE.
 
-If an AI Commander is placed, it will take command of all available AI forces of its faction. However, it needs to know where its objectives are and this is simply done by synchronising it to one or more Placements Modules.  So for example you could place an OPFOR Military Placement module to occupy an area of the map then sync a BLUFOR AI Commander to it so it knows to attack those objectives.
+If an AI Commander is placed, it will take command of all available AI forces of its faction. However, it needs to know where its objectives are and this is simply done by synchronising it to one or more Placement Modules.  So for example you could place an OPFOR Military Placement module to occupy an area of the map then sync a BLUFOR AI Commander to it so it knows to attack those objectives.
 
-Using different combinations of modules it is possible to quickly create a huge range of scenarios, from massive tank battles to intense urban counter insurgency. The best way is to experiment!
+Using different combinations of modules it is possible to quickly create a huge range of scenarios, from massive tank battles to intense urban counter-insurgency. The best way is to experiment!
 
 ### Licence
 
