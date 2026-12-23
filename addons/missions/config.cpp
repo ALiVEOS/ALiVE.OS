@@ -50,7 +50,7 @@ class CfgMissions
         {
             briefingName = "ALiVE | Operation Cobra (Normandy)";
             directory = "x\alive\addons\missions\mpscenarios\ALiVE_Operation_Cobra.SPE_Normandy";
-            overviewPicture = "x\alive\addons\missions\mpscenarios\ALiVE_Operation_Cobra.SPE_Normandy\img\splash.paa";
+            overviewPicture = "x\alive\addons\missions\mpscenarios\ALiVE_Operation_Cobra.SPE_Normandy\pics\splash.paa";
             overviewText = "Having been delayed several times by poor weather, Operation Cobra commences on 25 July 1944, with a concentrated aerial bombardment from thousands of Allied aircraft.";
             author = "ALiVE Mod Team";
         }; 
