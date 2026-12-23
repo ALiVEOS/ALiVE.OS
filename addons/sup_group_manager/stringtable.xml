@@ -1846,7 +1846,7 @@
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_RALLY_REPAIRTIME_COMMENT">
-    <English>Seconds after a rally point is overrun before it comes back, as a Logistics Hub does. A squad leader's comes back where it stood, unless the squad has put another one down or is gone by then; a placed one comes back if its object still stands. 0, the default, is never.</English>
+    <English>Seconds after a rally point is overrun before it comes back, as a Logistics Hub does. A squad leader's point comes back where it stood, unless the squad has put another one down or is gone by then; a placed one comes back if its object still stands. 0, the default, is never.</English>
     <Chinesesimp>集结点被突破后多少秒重新出现，与后勤枢纽相同。小队队长的点会在原位恢复，除非届时小队已放下另一个或小队已不存在；放置的点在其物体仍然完好时恢复。0（默认）为永不恢复。</Chinesesimp>
     <Chinese>集結點遭突破後過多少秒才會恢復，和後勤樞紐一樣。班長的點會在原地恢復，除非該班到時已放下另一個或班已不在；放置的點只要物件還在就會恢復。0（預設）表示永不。</Chinese>
     <Spanish>Segundos tras ser invadido un punto de reunión antes de que vuelva, como hace un centro logístico. El de un líder de escuadra vuelve donde estaba, salvo que la escuadra haya dejado otro o ya no exista; uno colocado vuelve si su objeto sigue en pie. 0, por defecto, es nunca.</Spanish>

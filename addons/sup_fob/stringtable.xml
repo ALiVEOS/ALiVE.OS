@@ -164,7 +164,7 @@
 </Key>
             <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FOB_START_SIDE_COMMENT">
-                <English>The side a starting FOB belongs to when its name has no side after it, and the side of a synced Game Logic. Their faction is that side's AI Commander's, as with a FOB a Zeus deploys.</English>
+                <English>The side a starting FOB belongs to when its name has no side after it, and the side of a synced Game Logic. Its faction is that side's AI Commander's, as with a FOB a Zeus deploys.</English>
                             <Chinesesimp>名称后没写阵营的起始 FOB 所属阵营，也是同步的 Game Logic 的阵营。其派系是该阵营 AI 指挥官的派系，与 Zeus 部署的 FOB 相同。</Chinesesimp>
                 <Chinese>名稱後沒寫陣營的起始 FOB 所屬陣營，也是同步 Game Logic 的陣營。它們的派系是該陣營 AI 指揮官的派系，與 Zeus 部署的 FOB 相同。</Chinese>
                 <Spanish>El bando al que pertenece una FOB inicial cuando su nombre no lleva bando detrás, y el bando de una Game Logic sincronizada. Su facción es la del comandante IA de ese bando, igual que con una FOB que despliega un Zeus.</Spanish>
@@ -484,7 +484,7 @@
 </Key>
             <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FOB_CAP_PER_COMMENT">
-                <English>With a dynamic limit, a side earns one more FOB for each this many objectives it holds. FOBs themselves don't count.</English>
+                <English>With a dynamic limit, a side earns one more FOB each time it holds this many more objectives. FOBs themselves don't count.</English>
                             <Chinesesimp>动态上限下，一个阵营每占有这么多个目标就多得一个 FOB。FOB 本身不计入。</Chinesesimp>
                 <Chinese>採用動態上限時，陣營每佔領這麼多目標就多得一個 FOB。FOB 本身不計。</Chinese>
                 <Spanish>Con un límite dinámico, un bando gana una FOB más por cada tantos objetivos que controla. Las propias FOB no cuentan.</Spanish>
