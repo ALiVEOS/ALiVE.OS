@@ -565,7 +565,7 @@ class Mission
 			flags=4;
 			class Attributes
 			{
-				init="this setposATL [9985,10203,0.2]; this addAction[""<t color='#ff1111'>Virtual Ammobox</t>"", ""VAS\open.sqf""];";
+				init="this setposATL [9985,10203,0.2]; this addAction[""<t color='#ff1111'>Virtual Ammobox</t>"", {[""Open"",true] spawn BIS_fnc_arsenal}];";
 			};
 			id=19;
 			type="B_supplyCrate_F";
