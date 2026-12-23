@@ -65,9 +65,15 @@ switch (toLower _operation) do {
         for "_i" from 0 to (count _shipped) - 1 do {
             private _c = _shipped select _i;
             if (isClass _c) then {
+                // in the game's language where the stringtable has the preset, else as Shipped.hpp has it
+                private _text = {
+                    params ["_entry", "_key"];
+                    _key = _key + toUpper configName _c;
+                    if (isLocalized _key) then { localize _key } else { getText (_c >> _entry) }
+                };
                 _out pushBack [
-                    getText (_c >> "name"),
-                    getText (_c >> "description"),
+                    ["name", "STR_ALIVE_PRESETS_NAME_"] call _text,
+                    ["description", "STR_ALIVE_PRESETS_DESC_"] call _text,
                     getText (_c >> "text"),
                     true
                 ];

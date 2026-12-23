@@ -19,9 +19,9 @@ copyToClipboard str _factions;
 
 if (is3DEN) then {
     private _msg = if (_factions isEqualTo []) then {
-        "ALiVE: nothing selected has a faction, so nothing was copied."
+        localize "STR_ALIVE_EDEN_COPYF_NONE"
     } else {
-        format ["ALiVE: %1 faction class(es) copied to the clipboard. %2", count _factions, _factions joinString ", "]
+        format [localize "STR_ALIVE_EDEN_COPYF_DONE", count _factions, _factions joinString ", "]
     };
     [_msg, [0, 1] select (_factions isEqualTo []), 20] call BIS_fnc_3DENNotification;
 };

@@ -405,6 +405,7 @@ if (is3DEN) then {
     ALIVE_fnc_presetChoose = compile preprocessFileLineNumbers "\x\alive\addons\sys_presets\fnc_presetChoose.sqf";
     ALIVE_fnc_presetUrlEncode = compile preprocessFileLineNumbers "\x\alive\addons\sys_presets\fnc_presetUrlEncode.sqf";
     ALIVE_fnc_presetAddons = compile preprocessFileLineNumbers "\x\alive\addons\sys_presets\fnc_presetAddons.sqf";
+    ALIVE_fnc_presetFit = compile preprocessFileLineNumbers "\x\alive\addons\sys_presets\fnc_presetFit.sqf";
     ALIVE_fnc_presetNeeds = compile preprocessFileLineNumbers "\x\alive\addons\sys_presets\fnc_presetNeeds.sqf";
     ALIVE_fnc_presetShortcut = compile preprocessFileLineNumbers "\x\alive\addons\sys_presets\fnc_presetShortcut.sqf";
     // These are registered in CfgFunctions as well, so in a mission they are
@@ -513,7 +514,7 @@ if (is3DEN) then {
                 };
             } else {
                 ["ALiVE class picker - preview ended, reminding rather than applying: %1", _list] call ALiVE_fnc_dump;
-                [format ["ALiVE class picker: %1 -- select a placement module, right click it and choose Apply Picked Garrison List, or Apply Picked Blacklist, under ALiVE.", _list], 1, 60] call BIS_fnc_3DENNotification;
+                [format [localize "STR_ALIVE_EDEN_CP_REMIND", _list], 1, 60] call BIS_fnc_3DENNotification;
             };
         };
     }];
@@ -745,7 +746,7 @@ if (is3DEN) then {
                     private _types = _bads apply { typeOf _x };
                     private _categoryAttr = (_categories select 0) getVariable ["category", "Infantry"];
                     private _msg = format [
-                        "ALiVE: Faction Compiler Category '%1' was synced to an empty vehicle or object [%2]. The compiler takes groups of soldiers, so a vehicle synced here needs its crew in it. Place it with its crew, or sync ONE crew member instead.",
+                        localize "STR_ALIVE_EDEN_FC_EMPTY_ONE",
                         _categoryAttr,
                         _types joinString ", "
                     ];
@@ -763,7 +764,7 @@ if (is3DEN) then {
                     private _hasUnit = (_endpoints findIf { _x isKindOf "CAManBase" || {_x isKindOf "AllVehicles" && {!(_x isKindOf "Logic")}} }) >= 0;
                     if (_hasUnit) then {
                         private _msg = format [
-                            "ALiVE: Faction Compiler Category '%1' template unit synced.",
+                            localize "STR_ALIVE_EDEN_FC_SYNCED",
                             _categoryAttr
                         ];
                         [_msg, 0, 10] call BIS_fnc_3DENNotification;
@@ -796,13 +797,10 @@ if (is3DEN) then {
                 if (_missing isNotEqualTo []) then {
                     private _modeName = getText (configFile >> "CfgALiVEGameModes" >> _mode >> "displayName");
                     if (_modeName == "") then { _modeName = _mode };
-                    private _one = count _missing == 1;
                     private _msg = format [
-                        "ALiVE: the %1 game mode needs %2, which %3 not loaded. The mission will end itself shortly after it starts. Load %4 here and on the server, or set Game Mode back to Standard on the Required module.",
+                        localize "STR_ALIVE_EDEN_MODE_MODS",
                         _modeName,
-                        _missing joinString " and ",
-                        ["are", "is"] select _one,
-                        ["them", "it"] select _one
+                        _missing joinString ", "
                     ];
                     // parentheses only: the notification reads its text as XML
                     [_msg, 1, 20] call BIS_fnc_3DENNotification;

@@ -77,5 +77,5 @@ if (!_sourceFound) then {
 
 if (!_sourceFound) then {
     // severity 2 = warning (orange)
-    ["ALiVE: AI Commander Artillery is placed but nothing provides it guns. Enable 'Place artillery units' on a Military Placement module (or 'Artillery Count' on a Custom Objective), or place artillery in the editor.", 2, 12] call BIS_fnc_3DENNotification;
+    [localize "STR_ALIVE_EDEN_ARTY_NO_GUNS", 2, 12] call BIS_fnc_3DENNotification;
 };

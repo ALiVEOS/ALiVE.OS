@@ -38,14 +38,14 @@ private _moves = [
         ["ALiVE_mil_opcom_reinforcements", "0.75", "ALiVE_mil_logistics_reinforceThreshold", ""],
         ["ALiVE_mil_opcom_reinforcementsTyped", "", "ALiVE_mil_logistics_reinforceThresholdTyped", ""],
         ["ALiVE_mil_opcom_reinforceMatchEnemy", "false", "ALiVE_mil_logistics_reinforceMatchEnemy", ""]
-    ], "the reinforcement request settings"],
+    ], localize "STR_ALIVE_EDEN_MOVE_REINF"],
     // the same module both ends: Place Artillery became a Default/Yes/No choice, and an old Yes is shown there
     ["ALiVE_mil_placement", "ALiVE_mil_placement", [
         ["ALiVE_mil_placement_placeArtillery", "false", "ALiVE_mil_placement_placeArtilleryMode", ""]
-    ], "Place artillery"],
+    ], localize "STR_ALIVE_EDEN_MOVE_ARTY"],
     ["ALiVE_civ_placement", "ALiVE_civ_placement", [
         ["ALiVE_civ_placement_placeArtillery", "false", "ALiVE_civ_placement_placeArtilleryMode", ""]
-    ], "Place artillery"]
+    ], localize "STR_ALIVE_EDEN_MOVE_ARTY"]
 ];
 
 private _systems = (all3DENEntities) select 3;
@@ -97,7 +97,7 @@ private _fnc_synced = {
                 { _dstVals pushBack [_x select 2, [_first select _forEachIndex, _x select 3] select ((_first select _forEachIndex) == (_x select 1))] } forEach _props;
                 _plan pushBack [_dst, _dstVals, _srcs, _props apply { [_x select 0, _x select 1] }, _what, _dstType];
             } else {
-                _left pushBack format ["%1 (%2)", _what, ["the commanders synced to one module are set differently", "the module they move to is already set"] select _agree];
+                _left pushBack format ["%1 (%2)", _what, [localize "STR_ALIVE_EDEN_MOVE_DIFFER", localize "STR_ALIVE_EDEN_MOVE_SET"] select _agree];
             };
         };
     } forEach _byDst;
@@ -111,18 +111,18 @@ if (_plan isNotEqualTo []) then {
             { _dst set3DENAttribute _x } forEach _dstVals;
             { private _src = _x; { _src set3DENAttribute _x } forEach _srcDefaults } forEach _srcs;
             private _dstName = getText (configFile >> "CfgVehicles" >> _dstType >> "displayName");
-            _moved pushBack (if (_dstType == typeOf (_srcs select 0)) then { format ["%1 on %2 now shows the older setting", _what, _dstName] } else { format ["%1 moved to %2", _what, _dstName] });
+            _moved pushBack (if (_dstType == typeOf (_srcs select 0)) then { format [localize "STR_ALIVE_EDEN_MOVE_SHOWN", _what, _dstName] } else { format [localize "STR_ALIVE_EDEN_MOVE_TO", _what, _dstName] });
         } forEach _plan;
     };
 };
 
 if (_moved isNotEqualTo []) then {
     diag_log format ["ALiVE: settings moved to the module they belong to now: %1", _moved];
-    [format ["ALiVE: %1. Save the mission to keep the change.", (_moved arrayIntersect _moved) joinString "; "], 0, 12] call BIS_fnc_3DENNotification;
+    [format [localize "STR_ALIVE_EDEN_MOVE_DONE", (_moved arrayIntersect _moved) joinString "; "], 0, 12] call BIS_fnc_3DENNotification;
 };
 if (_left isNotEqualTo []) then {
     _left = _left arrayIntersect _left;
     diag_log format ["ALiVE: settings left where they were, and still used from there: %1", _left];
-    [format ["ALiVE: %1 not moved, so they are still read from the old module: %2. Set them on the new module to replace them.", (_left apply { (_x splitString "(") select 0 }) joinString ", ", _left joinString "; "], 1, 15] call BIS_fnc_3DENNotification;
+    [format [localize "STR_ALIVE_EDEN_MOVE_LEFT", _left joinString "; "], 1, 15] call BIS_fnc_3DENNotification;
 };
 count _moved

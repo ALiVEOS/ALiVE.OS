@@ -552,6 +552,1386 @@
     <Portuguese>Em %1 ela volta ao mesmo lugar.</Portuguese>
     <Russian>На %1 он встанет туда же, где сейчас.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_NEEDS_TITLE">
+    <English>What This Preset Needs</English>
+    <Chinesesimp>此预设需要什么</Chinesesimp>
+    <Chinese>此預設組需要什麼</Chinese>
+    <Spanish>Qué necesita este preset</Spanish>
+    <French>Ce que demande ce préréglage</French>
+    <Portuguese>O que esta predefinição exige</Portuguese>
+    <Russian>Что нужно этому пресету</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_NEEDS_HINT">
+    <English>Worked out from the modules and factions in the preset.</English>
+    <Chinesesimp>根据预设中的模块和派系得出。</Chinesesimp>
+    <Chinese>根據預設組中的模組和派系得出。</Chinese>
+    <Spanish>Según los módulos y facciones del preset.</Spanish>
+    <French>D'après les modules et factions du préréglage.</French>
+    <Portuguese>Com base nos módulos e facções da predefinição.</Portuguese>
+    <Russian>По модулям и фракциям в пресете.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_NEEDS_HINT_NAME">
+    <English>Mods needed for: %1</English>
+    <Chinesesimp>所需模组：%1</Chinesesimp>
+    <Chinese>所需模組：%1</Chinese>
+    <Spanish>Mods necesarios para: %1</Spanish>
+    <French>Mods requis pour: %1</French>
+    <Portuguese>Mods exigidos por: %1</Portuguese>
+    <Russian>Нужные моды для: %1</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_NEEDS_LOADED">
+    <English>[loaded]</English>
+    <Chinesesimp>[已载入]</Chinesesimp>
+    <Chinese>[已載入]</Chinese>
+    <Spanish>[cargado]</Spanish>
+    <French>[chargé]</French>
+    <Portuguese>[carregado]</Portuguese>
+    <Russian>[загружен]</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_NEEDS_MISSING">
+    <English>[missing]</English>
+    <Chinesesimp>[缺少]</Chinesesimp>
+    <Chinese>[缺少]</Chinese>
+    <Spanish>[falta]</Spanish>
+    <French>[manquant]</French>
+    <Portuguese>[faltando]</Portuguese>
+    <Russian>[нет]</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_NEEDS_BY">
+    <English>%1 is needed for: %2</English>
+    <Chinesesimp>需要 %1 的原因：%2</Chinesesimp>
+    <Chinese>需要 %1 的原因：%2</Chinese>
+    <Spanish>%1 hace falta para: %2</Spanish>
+    <French>%1 est requis pour: %2</French>
+    <Portuguese>%1 é necessário para: %2</Portuguese>
+    <Russian>%1 нужен для: %2</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_NEEDS_WHY_FACTION">
+    <English>faction %1</English>
+    <Chinesesimp>派系 %1</Chinesesimp>
+    <Chinese>派系 %1</Chinese>
+    <Spanish>facción %1</Spanish>
+    <French>faction %1</French>
+    <Portuguese>facção %1</Portuguese>
+    <Russian>фракция %1</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_NEEDS_WHY_FACTIONS">
+    <English>factions: %1, first one %2</English>
+    <Chinesesimp>派系：%1 个，第一个是 %2</Chinesesimp>
+    <Chinese>派系：%1 個，第一個是 %2</Chinese>
+    <Spanish>facciones: %1, la primera %2</Spanish>
+    <French>factions: %1, la première %2</French>
+    <Portuguese>facções: %1, a primeira %2</Portuguese>
+    <Russian>фракции: %1, первая %2</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_NEEDS_WHY_UNITS">
+    <English>units in %1: %2</English>
+    <Chinesesimp>%1 中的单位：%2</Chinesesimp>
+    <Chinese>%1 中的單位：%2</Chinese>
+    <Spanish>unidades en %1: %2</Spanish>
+    <French>unités dans %1: %2</French>
+    <Portuguese>unidades em %1: %2</Portuguese>
+    <Russian>юниты в %1: %2</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_NEEDS_WHY_MODULE">
+    <English>module %1</English>
+    <Chinesesimp>模块 %1</Chinesesimp>
+    <Chinese>模組 %1</Chinese>
+    <Spanish>módulo %1</Spanish>
+    <French>module %1</French>
+    <Portuguese>módulo %1</Portuguese>
+    <Russian>модуль %1</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_NEEDS_WHY_STATED">
+    <English>listed in the preset itself</English>
+    <Chinesesimp>预设自身列出</Chinesesimp>
+    <Chinese>預設組本身列出</Chinese>
+    <Spanish>indicado en el propio preset</Spanish>
+    <French>indiqué dans le préréglage</French>
+    <Portuguese>indicado na própria predefinição</Portuguese>
+    <Russian>указан в самом пресете</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_NEEDS_WHY_UNKNOWN">
+    <English>reason not known</English>
+    <Chinesesimp>原因未知</Chinesesimp>
+    <Chinese>原因不明</Chinese>
+    <Spanish>motivo desconocido</Spanish>
+    <French>raison inconnue</French>
+    <Portuguese>motivo desconhecido</Portuguese>
+    <Russian>причина неизвестна</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_NEEDS_WHY_MORE">
+    <English>%1; others: %2</English>
+    <Chinesesimp>%1；其他：%2</Chinesesimp>
+    <Chinese>%1；其他：%2</Chinese>
+    <Spanish>%1; otros: %2</Spanish>
+    <French>%1; autres: %2</French>
+    <Portuguese>%1; outros: %2</Portuguese>
+    <Russian>%1; ещё: %2</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_NEEDS_NOTHING">
+    <English>Nothing needed beyond Arma and ALiVE. This preset will place as it is.</English>
+    <Chinesesimp>除 Arma 和 ALiVE 外不需要其他内容。此预设可直接放置。</Chinesesimp>
+    <Chinese>除 Arma 和 ALiVE 外不需要其他內容。此預設組可直接放置。</Chinese>
+    <Spanish>No hace falta nada aparte de Arma y ALiVE. Este preset se coloca tal cual.</Spanish>
+    <French>Rien d'autre qu'Arma et ALiVE. Ce préréglage se place tel quel.</French>
+    <Portuguese>Nada além do Arma e do ALiVE. Esta predefinição pode ser usada como está.</Portuguese>
+    <Russian>Кроме Arma и ALiVE, ничего не нужно. Пресет можно ставить как есть.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_NEEDS_ALL_ON">
+    <English>Mods needed: %1. All of them are loaded.</English>
+    <Chinesesimp>所需模组：%1。均已载入。</Chinesesimp>
+    <Chinese>所需模組：%1。均已載入。</Chinese>
+    <Spanish>Mods necesarios: %1. Todos están cargados.</Spanish>
+    <French>Mods requis: %1. Tous sont chargés.</French>
+    <Portuguese>Mods exigidos: %1. Todos estão carregados.</Portuguese>
+    <Russian>Нужно модов: %1. Все загружены.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_NEEDS_SOME_OFF">
+    <English>Mods needed: %1. Not loaded: %2, so parts of this preset won't work here.</English>
+    <Chinesesimp>所需模组：%1。未载入：%2，因此此预设的部分内容在这里无法使用。</Chinesesimp>
+    <Chinese>所需模組：%1。未載入：%2，因此此預設組的部分內容在這裡無法使用。</Chinese>
+    <Spanish>Mods necesarios: %1. Sin cargar: %2, así que parte del preset no funcionará.</Spanish>
+    <French>Mods requis: %1. Non chargés: %2, une partie du préréglage ne marchera pas.</French>
+    <Portuguese>Mods exigidos: %1. Não carregados: %2, então parte da predefinição não vai funcionar.</Portuguese>
+    <Russian>Нужно модов: %1. Не загружено: %2, поэтому часть пресета не сработает.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_NEEDS_COPY">
+    <English>Copy the list</English>
+    <Chinesesimp>复制列表</Chinesesimp>
+    <Chinese>複製清單</Chinese>
+    <Spanish>Copiar la lista</Spanish>
+    <French>Copier la liste</French>
+    <Portuguese>Copiar a lista</Portuguese>
+    <Russian>Копировать</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_NEEDS_COPY_NONE">
+    <English>Nothing to copy: this preset needs no mods.</English>
+    <Chinesesimp>没有可复制的内容：此预设不需要模组。</Chinesesimp>
+    <Chinese>沒有可複製的內容：此預設組不需要模組。</Chinese>
+    <Spanish>Nada que copiar: este preset no necesita mods.</Spanish>
+    <French>Rien à copier: ce préréglage ne demande aucun mod.</French>
+    <Portuguese>Nada a copiar: esta predefinição não exige mods.</Portuguese>
+    <Russian>Копировать нечего: моды этому пресету не нужны.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_NEEDS_COPIED">
+    <English>Mod names copied to the clipboard: %1.</English>
+    <Chinesesimp>已复制到剪贴板的模组名称：%1。</Chinesesimp>
+    <Chinese>已複製到剪貼簿的模組名稱：%1。</Chinese>
+    <Spanish>Nombres de mods copiados al portapapeles: %1.</Spanish>
+    <French>Noms de mods copiés dans le presse-papiers: %1.</French>
+    <Portuguese>Nomes de mods copiados: %1.</Portuguese>
+    <Russian>Скопировано названий модов: %1.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_NEEDS_WORKSHOP">
+    <English>Workshop page</English>
+    <Chinesesimp>创意工坊页面</Chinesesimp>
+    <Chinese>工作坊頁面</Chinese>
+    <Spanish>Ver en Workshop</Spanish>
+    <French>Page Workshop</French>
+    <Portuguese>Página no Workshop</Portuguese>
+    <Russian>В Workshop</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_NEEDS_OPENING">
+    <English>Opening the mod's page in your browser.</English>
+    <Chinesesimp>正在浏览器中打开该模组的页面。</Chinesesimp>
+    <Chinese>正在瀏覽器中開啟該模組的頁面。</Chinese>
+    <Spanish>Abriendo la página del mod en tu navegador.</Spanish>
+    <French>Ouverture de la page du mod dans votre navigateur.</French>
+    <Portuguese>Abrindo a página do mod no navegador.</Portuguese>
+    <Russian>Страница мода открывается в браузере.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_BACK">
+    <English>Back to your presets</English>
+    <Chinesesimp>返回预设列表</Chinesesimp>
+    <Chinese>返回預設組清單</Chinese>
+    <Spanish>Volver a tus presets</Spanish>
+    <French>Retour aux préréglages</French>
+    <Portuguese>Voltar às predefinições</Portuguese>
+    <Russian>Назад к пресетам</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_CHOOSE_PLACE_TITLE">
+    <English>Place a Preset</English>
+    <Chinesesimp>放置预设</Chinesesimp>
+    <Chinese>放置預設組</Chinese>
+    <Spanish>Colocar un preset</Spanish>
+    <French>Placer un préréglage</French>
+    <Portuguese>Usar uma predefinição</Portuguese>
+    <Russian>Разместить пресет</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_CHOOSE_SHARE_TITLE">
+    <English>Share as Preset</English>
+    <Chinesesimp>作为预设分享</Chinesesimp>
+    <Chinese>分享為預設組</Chinese>
+    <Spanish>Compartir como preset</Spanish>
+    <French>Partager en préréglage</French>
+    <Portuguese>Compartilhar como predefinição</Portuguese>
+    <Russian>Поделиться как пресетом</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_CHOOSE_PLACE_HINT">
+    <English>Double click a row to place it or leave it out.</English>
+    <Chinesesimp>双击某一行可放置或排除它。</Chinesesimp>
+    <Chinese>按兩下某一列可放置或排除它。</Chinese>
+    <Spanish>Doble clic en una fila para colocarla o dejarla fuera.</Spanish>
+    <French>Double clic sur une ligne pour la placer ou la laisser.</French>
+    <Portuguese>Clique duplo numa linha para usar ou deixar de fora.</Portuguese>
+    <Russian>Двойной щелчок по строке: разместить или пропустить.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_CHOOSE_SHARE_HINT">
+    <English>Double click a row to include it or leave it out.</English>
+    <Chinesesimp>双击某一行可包含或排除它。</Chinesesimp>
+    <Chinese>按兩下某一列可包含或排除它。</Chinese>
+    <Spanish>Doble clic en una fila para incluirla o dejarla fuera.</Spanish>
+    <French>Double clic sur une ligne pour l'inclure ou la laisser.</French>
+    <Portuguese>Clique duplo numa linha para incluir ou deixar de fora.</Portuguese>
+    <Russian>Двойной щелчок по строке: включить или пропустить.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_CHOOSE_SORT">
+    <English>Sort the modules by side</English>
+    <Chinesesimp>按阵营排序模块</Chinesesimp>
+    <Chinese>依陣營排序模組</Chinese>
+    <Spanish>Ordenar los módulos por bando</Spanish>
+    <French>Trier les modules par camp</French>
+    <Portuguese>Ordenar os módulos por lado</Portuguese>
+    <Russian>Сортировать модули по сторонам</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_CHOOSE_LAYOUT">
+    <English>Keep the layout, where the modules sit</English>
+    <Chinesesimp>保留布局，即模块所在的位置</Chinesesimp>
+    <Chinese>保留配置，即模組所在的位置</Chinese>
+    <Spanish>Mantener la disposición de los módulos</Spanish>
+    <French>Garder la disposition des modules</French>
+    <Portuguese>Manter a posição dos módulos</Portuguese>
+    <Russian>Сохранить расположение модулей</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_CHOOSE_ROW">
+    <English>%1  (settings: %2)</English>
+    <Chinesesimp>%1（设置：%2）</Chinesesimp>
+    <Chinese>%1（設定：%2）</Chinese>
+    <Spanish>%1  (ajustes: %2)</Spanish>
+    <French>%1  (réglages: %2)</French>
+    <Portuguese>%1  (configurações: %2)</Portuguese>
+    <Russian>%1  (настроек: %2)</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_CHOOSE_MIXED">
+    <English>Mixed</English>
+    <Chinesesimp>混合</Chinesesimp>
+    <Chinese>混合</Chinese>
+    <Spanish>Mixto</Spanish>
+    <French>Mixte</French>
+    <Portuguese>Misto</Portuguese>
+    <Russian>Разные</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_CHOOSE_LOCKED">
+    <English>(always included)</English>
+    <Chinesesimp>（始终包含）</Chinesesimp>
+    <Chinese>（一律包含）</Chinese>
+    <Spanish>(siempre incluido)</Spanish>
+    <French>(toujours inclus)</French>
+    <Portuguese>(sempre incluído)</Portuguese>
+    <Russian>(входит всегда)</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_CHOOSE_LOCKED_SAY">
+    <English>%1 always goes with a preset.</English>
+    <Chinesesimp>%1 始终随预设一起提供。</Chinesesimp>
+    <Chinese>%1 一律隨預設組一起提供。</Chinese>
+    <Spanish>%1 va siempre con el preset.</Spanish>
+    <French>%1 accompagne toujours un préréglage.</French>
+    <Portuguese>%1 sempre acompanha a predefinição.</Portuguese>
+    <Russian>%1 всегда входит в пресет.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_CHOOSE_COUNT">
+    <English>Included: %1 of %2, areas: %3. Leave an area out and the settings that name it go too.</English>
+    <Chinesesimp>已包含：%1/%2，区域：%3。排除某个区域时，引用它的设置也会去除。</Chinesesimp>
+    <Chinese>已包含：%1/%2，區域：%3。排除某個區域時，引用它的設定也會移除。</Chinese>
+    <Spanish>Incluidos: %1 de %2, áreas: %3. Si dejas fuera un área, también los ajustes que la nombran.</Spanish>
+    <French>Inclus: %1 sur %2, zones: %3. Sans une zone, les réglages qui la citent partent aussi.</French>
+    <Portuguese>Incluídos: %1 de %2, áreas: %3. Sem uma área, saem também as configurações que a citam.</Portuguese>
+    <Russian>Включено: %1 из %2, зон: %3. Без зоны уйдут и настройки, где она указана.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_CHOOSE_PLACE">
+    <English>Place these</English>
+    <Chinesesimp>放置这些</Chinesesimp>
+    <Chinese>放置這些</Chinese>
+    <Spanish>Colocar estos</Spanish>
+    <French>Placer la sélection</French>
+    <Portuguese>Usar estes</Portuguese>
+    <Russian>Разместить</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_CHOOSE_COPY">
+    <English>Copy the preset</English>
+    <Chinesesimp>复制预设</Chinesesimp>
+    <Chinese>複製預設組</Chinese>
+    <Spanish>Copiar el preset</Spanish>
+    <French>Copier le préréglage</French>
+    <Portuguese>Copiar predefinição</Portuguese>
+    <Russian>Копировать пресет</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_CHOOSE_ALL">
+    <English>All</English>
+    <Chinesesimp>全部</Chinesesimp>
+    <Chinese>全部</Chinese>
+    <Spanish>Todo</Spanish>
+    <French>Tout</French>
+    <Portuguese>Tudo</Portuguese>
+    <Russian>Все</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_CHOOSE_NONE">
+    <English>None</English>
+    <Chinesesimp>全不选</Chinesesimp>
+    <Chinese>全不選</Chinese>
+    <Spanish>Nada</Spanish>
+    <French>Rien</French>
+    <Portuguese>Nada</Portuguese>
+    <Russian>Ничего</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_CHOOSE_NEED_ONE">
+    <English>Include at least one module: a preset without any does nothing.</English>
+    <Chinesesimp>至少包含一个模块：没有模块的预设不起作用。</Chinesesimp>
+    <Chinese>至少包含一個模組：沒有模組的預設組不起作用。</Chinese>
+    <Spanish>Incluye al menos un módulo: un preset sin ninguno no hace nada.</Spanish>
+    <French>Incluez au moins un module: sans module, un préréglage ne fait rien.</French>
+    <Portuguese>Inclua ao menos um módulo: sem nenhum, a predefinição não faz nada.</Portuguese>
+    <Russian>Включите хотя бы один модуль: пресет без модулей ничего не делает.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_CHOOSE_NOTHING">
+    <English>There is nothing in that preset to place.</English>
+    <Chinesesimp>该预设中没有可放置的内容。</Chinesesimp>
+    <Chinese>該預設組中沒有可放置的內容。</Chinese>
+    <Spanish>Ese preset no tiene nada que colocar.</Spanish>
+    <French>Ce préréglage n'a rien à placer.</French>
+    <Portuguese>Essa predefinição não tem nada para posicionar.</Portuguese>
+    <Russian>В этом пресете нечего размещать.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_SHARE_COPIED">
+    <English>Preset copied. Modules: %1. Settings: %2. Sync lines: %3. Characters: %4.</English>
+    <Chinesesimp>预设已复制。模块：%1。设置：%2。同步线：%3。字符：%4。</Chinesesimp>
+    <Chinese>預設組已複製。模組：%1。設定：%2。同步線：%3。字元：%4。</Chinese>
+    <Spanish>Preset copiado. Módulos: %1. Ajustes: %2. Líneas de sincronización: %3. Caracteres: %4.</Spanish>
+    <French>Préréglage copié. Modules: %1. Réglages: %2. Liens de synchronisation: %3. Caractères: %4.</French>
+    <Portuguese>Predefinição copiada. Módulos: %1. Configurações: %2. Linhas de sincronização: %3. Caracteres: %4.</Portuguese>
+    <Russian>Пресет скопирован. Модулей: %1. Настроек: %2. Линий синхронизации: %3. Символов: %4.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_SAY_AREAS">
+    <English>Areas: %1.</English>
+    <Chinesesimp>区域：%1。</Chinesesimp>
+    <Chinese>區域：%1。</Chinese>
+    <Spanish>Áreas: %1.</Spanish>
+    <French>Zones: %1.</French>
+    <Portuguese>Áreas: %1.</Portuguese>
+    <Russian>Зон: %1.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_SHARE_HOME">
+    <English>On %1 it goes back where it is now.</English>
+    <Chinesesimp>在 %1 上会放回现在的位置。</Chinesesimp>
+    <Chinese>在 %1 上會放回現在的位置。</Chinese>
+    <Spanish>En %1 vuelve a donde está ahora.</Spanish>
+    <French>Sur %1, il revient là où il est maintenant.</French>
+    <Portuguese>Em %1 ela volta ao mesmo lugar.</Portuguese>
+    <Russian>На %1 он встанет туда же, где сейчас.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_SHARE_HOME_AREAS">
+    <English>On %1 its areas go back where they are now.</English>
+    <Chinesesimp>在 %1 上，它的区域会放回现在的位置。</Chinesesimp>
+    <Chinese>在 %1 上，它的區域會放回現在的位置。</Chinese>
+    <Spanish>En %1 sus áreas vuelven a donde están ahora.</Spanish>
+    <French>Sur %1, ses zones reviennent là où elles sont maintenant.</French>
+    <Portuguese>Em %1 as áreas dela voltam ao mesmo lugar.</Portuguese>
+    <Russian>На %1 его зоны встанут туда же, где сейчас.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_SAY_SQUADS">
+    <English>Template squads for the Faction Compiler: %1.</English>
+    <Chinesesimp>派系编译器的模板小队：%1。</Chinesesimp>
+    <Chinese>派系編譯器的範本小隊：%1。</Chinese>
+    <Spanish>Escuadras plantilla para el Compilador de facciones: %1.</Spanish>
+    <French>Escouades modèles pour le Compilateur de factions: %1.</French>
+    <Portuguese>Esquadrões modelo para o Compilador de facções: %1.</Portuguese>
+    <Russian>Шаблонных отрядов для Компилятора фракций: %1.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_SHARE_DRONES">
+    <English>Template squads left out because a preset can't carry drones yet: %1.</English>
+    <Chinesesimp>因预设暂不支持无人机而未包含的模板小队：%1。</Chinesesimp>
+    <Chinese>因預設組暫不支援無人機而未包含的範本小隊：%1。</Chinese>
+    <Spanish>Escuadras plantilla sin incluir porque un preset aún no puede llevar drones: %1.</Spanish>
+    <French>Escouades modèles non incluses, car un préréglage ne peut pas encore contenir de drones: %1.</French>
+    <Portuguese>Esquadrões modelo não incluídos porque uma predefinição ainda não leva drones: %1.</Portuguese>
+    <Russian>Не вошли шаблонные отряды, так как пресеты пока не поддерживают дроны: %1.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_SHARE_LEFT_OUT">
+    <English>Left out: %1.</English>
+    <Chinesesimp>未包含：%1。</Chinesesimp>
+    <Chinese>未包含：%1。</Chinese>
+    <Spanish>Sin incluir: %1.</Spanish>
+    <French>Non inclus: %1.</French>
+    <Portuguese>Não incluído: %1.</Portuguese>
+    <Russian>Не вошло: %1.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_SHARE_AREAS_GONE">
+    <English>These areas are not in the preset, so the settings that name them were left out too: %1.</English>
+    <Chinesesimp>以下区域未包含在预设中，引用它们的设置也已去除：%1。</Chinesesimp>
+    <Chinese>以下區域未包含在預設組中，引用它們的設定也已移除：%1。</Chinese>
+    <Spanish>Estas áreas no están en el preset, ni los ajustes que las nombran: %1.</Spanish>
+    <French>Ces zones ne sont pas dans le préréglage, ni les réglages qui les citent: %1.</French>
+    <Portuguese>Estas áreas não estão na predefinição, nem as configurações que as citam: %1.</Portuguese>
+    <Russian>Эти зоны не вошли в пресет, как и настройки, где они указаны: %1.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_SHARE_EXPECTS">
+    <English>Mods it needs: %1.</English>
+    <Chinesesimp>需要的模组：%1。</Chinesesimp>
+    <Chinese>需要的模組：%1。</Chinese>
+    <Spanish>Mods que necesita: %1.</Spanish>
+    <French>Mods requis: %1.</French>
+    <Portuguese>Mods exigidos: %1.</Portuguese>
+    <Russian>Нужные моды: %1.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_PLACED">
+    <English>Preset placed %1. Modules: %2. Settings: %3. Sync lines: %4.</English>
+    <Chinesesimp>预设已放置在%1。模块：%2。设置：%3。同步线：%4。</Chinesesimp>
+    <Chinese>預設組已放置在%1。模組：%2。設定：%3。同步線：%4。</Chinese>
+    <Spanish>Preset colocado %1. Módulos: %2. Ajustes: %3. Líneas de sincronización: %4.</Spanish>
+    <French>Préréglage placé %1. Modules: %2. Réglages: %3. Liens de synchronisation: %4.</French>
+    <Portuguese>Predefinição posicionada %1. Módulos: %2. Configurações: %3. Linhas de sincronização: %4.</Portuguese>
+    <Russian>Пресет размещён %1. Модулей: %2. Настроек: %3. Линий синхронизации: %4.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_PLACED_HERE">
+    <English>here</English>
+    <Chinesesimp>此处</Chinesesimp>
+    <Chinese>此處</Chinese>
+    <Spanish>aquí</Spanish>
+    <French>ici</French>
+    <Portuguese>aqui</Portuguese>
+    <Russian>здесь</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_PLACED_HOME">
+    <English>where it was saved on %1</English>
+    <Chinesesimp>%1 上保存时的位置</Chinesesimp>
+    <Chinese>%1 上儲存時的位置</Chinese>
+    <Spanish>donde se guardó en %1</Spanish>
+    <French>là où il a été enregistré sur %1</French>
+    <Portuguese>onde foi salva em %1</Portuguese>
+    <Russian>там, где был сохранён на %1</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_PLACED_NONE">
+    <English>Everything in that preset is already in this scenario, so nothing was added: %1.</English>
+    <Chinesesimp>该预设中的所有内容都已在此场景中，因此没有添加任何内容：%1。</Chinesesimp>
+    <Chinese>該預設組中的所有內容都已在此場景中，因此沒有加入任何內容：%1。</Chinese>
+    <Spanish>Todo lo de ese preset ya está en este escenario, así que no se añadió nada: %1.</Spanish>
+    <French>Tout le contenu de ce préréglage est déjà dans ce scénario, rien n'a été ajouté: %1.</French>
+    <Portuguese>Tudo dessa predefinição já está neste cenário, então nada foi adicionado: %1.</Portuguese>
+    <Russian>Всё из этого пресета уже есть в сценарии, поэтому ничего не добавлено: %1.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_PLACED_OBJECTS">
+    <English>Objects synced to their modules: %1.</English>
+    <Chinesesimp>已同步到各自模块的物体：%1。</Chinesesimp>
+    <Chinese>已同步到各自模組的物件：%1。</Chinese>
+    <Spanish>Objetos sincronizados con sus módulos: %1.</Spanish>
+    <French>Objets synchronisés avec leurs modules: %1.</French>
+    <Portuguese>Objetos sincronizados com seus módulos: %1.</Portuguese>
+    <Russian>Объектов синхронизировано со своими модулями: %1.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_PLACED_SQUADS_LEFT">
+    <English>Template squads left out, because their category or its Faction Compiler is already in this scenario or was not chosen: %1.</English>
+    <Chinesesimp>未包含的模板小队，因为其类别或派系编译器已在此场景中，或未被选择：%1。</Chinesesimp>
+    <Chinese>未包含的範本小隊，因為其類別或派系編譯器已在此場景中，或未被選擇：%1。</Chinese>
+    <Spanish>Escuadras plantilla sin incluir, porque su categoría o su Compilador de facciones ya está en este escenario o no se eligió: %1.</Spanish>
+    <French>Escouades modèles non placées, car leur catégorie ou son Compilateur de factions est déjà dans ce scénario ou n'a pas été choisi: %1.</French>
+    <Portuguese>Esquadrões modelo não incluídos, porque a categoria ou o Compilador de facções já está neste cenário ou não foi escolhido: %1.</Portuguese>
+    <Russian>Не вошли шаблонные отряды, так как их категория или её Компилятор фракций уже есть в сценарии или не выбраны: %1.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_PLACED_MOVED">
+    <English>Moved to the nearest clear spot, off a building, rock, wall, tree, water or steep ground: %1.</English>
+    <Chinesesimp>已移到最近的空地，避开建筑、岩石、墙壁、树木、水域或陡坡：%1。</Chinesesimp>
+    <Chinese>已移到最近的空地，避開建築、岩石、牆壁、樹木、水域或陡坡：%1。</Chinese>
+    <Spanish>Movido al sitio libre más cercano, lejos de edificios, rocas, muros, árboles, agua o pendientes: %1.</Spanish>
+    <French>Déplacé vers l'endroit libre le plus proche, hors bâtiment, rocher, mur, arbre, eau ou pente raide: %1.</French>
+    <Portuguese>Movido para o ponto livre mais próximo, longe de prédio, rocha, muro, árvore, água ou terreno íngreme: %1.</Portuguese>
+    <Russian>Перемещено на ближайшее свободное место, подальше от зданий, камней, стен, деревьев, воды и крутых склонов: %1.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_PLACED_NO_SEA">
+    <English>There is no open sea 1.5 to 2 km from the coast within 6 km, so the ship was left out and its AI Commander will start on land: %1. Place the preset nearer a coast to bring it.</English>
+    <Chinesesimp>6 公里内没有离岸 1.5 到 2 公里的开阔海域，因此未放置舰船，其 AI 指挥官将从陆地开始：%1。要带上舰船，请把预设放在离海岸更近的地方。</Chinesesimp>
+    <Chinese>6 公里內沒有離岸 1.5 到 2 公里的開闊海域，因此未放置艦船，其 AI 指揮官將從陸地開始：%1。要帶上艦船，請把預設組放在離海岸更近的地方。</Chinese>
+    <Spanish>No hay mar abierto a entre 1,5 y 2 km de la costa en 6 km a la redonda, así que el barco se dejó fuera y su Comandante IA empezará en tierra: %1. Coloca el preset más cerca de la costa para incluirlo.</Spanish>
+    <French>Pas de pleine mer entre 1,5 et 2 km de la côte dans un rayon de 6 km: le navire n'a pas été placé et son Commandant IA partira de la terre: %1. Placez le préréglage plus près d'une côte pour l'avoir.</French>
+    <Portuguese>Não há mar aberto entre 1,5 e 2 km da costa num raio de 6 km, então o navio ficou de fora e o Comandante IA dele vai começar em terra: %1. Posicione a predefinição mais perto da costa para incluí-lo.</Portuguese>
+    <Russian>В радиусе 6 км нет открытого моря в 1,5-2 км от берега, поэтому корабль не размещён, и его ИИ-командир начнёт на суше: %1. Чтобы корабль появился, ставьте пресет ближе к берегу.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_PLACED_STUCK">
+    <English>No clear spot within 60 m, so left where the preset put it: %1.</English>
+    <Chinesesimp>60 米内没有空地，因此保留在预设指定的位置：%1。</Chinesesimp>
+    <Chinese>60 公尺內沒有空地，因此保留在預設組指定的位置：%1。</Chinese>
+    <Spanish>No hay sitio libre en 60 m, así que se quedó donde lo puso el preset: %1.</Spanish>
+    <French>Aucun endroit libre dans un rayon de 60 m, laissé là où le préréglage l'a mis: %1.</French>
+    <Portuguese>Sem ponto livre em 60 m, então ficou onde a predefinição colocou: %1.</Portuguese>
+    <Russian>В радиусе 60 м нет свободного места, оставлено там, где задано в пресете: %1.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_PLACED_RENAMED">
+    <English>That name was taken, so: %1.</English>
+    <Chinesesimp>该名称已被使用，因此：%1。</Chinesesimp>
+    <Chinese>該名稱已被使用，因此：%1。</Chinese>
+    <Spanish>Ese nombre ya estaba en uso, así que: %1.</Spanish>
+    <French>Ce nom était déjà pris, donc: %1.</French>
+    <Portuguese>Esse nome já estava em uso, então: %1.</Portuguese>
+    <Russian>Это имя уже занято, поэтому: %1.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_PLACED_RENAMED_AS">
+    <English>%1 is now %2</English>
+    <Chinesesimp>%1 现为 %2</Chinesesimp>
+    <Chinese>%1 現為 %2</Chinese>
+    <Spanish>%1 ahora es %2</Spanish>
+    <French>%1 devient %2</French>
+    <Portuguese>%1 agora é %2</Portuguese>
+    <Russian>%1 теперь %2</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_PLACED_TRIMMED">
+    <English>Too big for this map, so trimmed to fit: %1.</English>
+    <Chinesesimp>对此地图来说太大，已裁剪到合适大小：%1。</Chinesesimp>
+    <Chinese>對此地圖來說太大，已裁切到合適大小：%1。</Chinese>
+    <Spanish>Demasiado grande para este mapa, así que se recortó: %1.</Spanish>
+    <French>Trop grand pour cette carte, donc réduit: %1.</French>
+    <Portuguese>Grande demais para este mapa, então foi reduzido: %1.</Portuguese>
+    <Russian>Слишком велико для этой карты, поэтому обрезано: %1.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_PLACED_SKIPPED">
+    <English>Already in this scenario, so not added again: %1.</English>
+    <Chinesesimp>已在此场景中，因此未重复添加：%1。</Chinesesimp>
+    <Chinese>已在此場景中，因此未重複加入：%1。</Chinese>
+    <Spanish>Ya está en este escenario, así que no se añadió otra vez: %1.</Spanish>
+    <French>Déjà dans ce scénario, donc pas ajouté de nouveau: %1.</French>
+    <Portuguese>Já está neste cenário, então não foi adicionado de novo: %1.</Portuguese>
+    <Russian>Уже есть в сценарии, поэтому повторно не добавлено: %1.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_PLACED_NOT_LOADED">
+    <English>This preset needs mods that aren't loaded: %1.</English>
+    <Chinesesimp>此预设需要的以下模组未载入：%1。</Chinesesimp>
+    <Chinese>此預設組需要的以下模組未載入：%1。</Chinese>
+    <Spanish>Este preset necesita mods que no están cargados: %1.</Spanish>
+    <French>Ce préréglage demande des mods non chargés: %1.</French>
+    <Portuguese>Esta predefinição exige mods que não estão carregados: %1.</Portuguese>
+    <Russian>Этому пресету нужны незагруженные моды: %1.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_CLICK">
+    <English>Click where you want the preset. Right click to cancel.</English>
+    <Chinesesimp>点击要放置预设的位置。右键取消。</Chinesesimp>
+    <Chinese>點擊要放置預設組的位置。按右鍵取消。</Chinese>
+    <Spanish>Haz clic donde quieras el preset. Clic derecho para cancelar.</Spanish>
+    <French>Cliquez là où vous voulez le préréglage. Clic droit pour annuler.</French>
+    <Portuguese>Clique onde você quer a predefinição. Botão direito para cancelar.</Portuguese>
+    <Russian>Щёлкните, где разместить пресет. Правая кнопка: отмена.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_CLICK_OFF_MAP">
+    <English>This preset was saved on %1, but its saved spot is off this map. Click where you want it. Right click to cancel.</English>
+    <Chinesesimp>此预设保存于 %1，但保存的位置不在此地图范围内。点击要放置的位置。右键取消。</Chinesesimp>
+    <Chinese>此預設組儲存於 %1，但儲存的位置不在此地圖範圍內。點擊要放置的位置。按右鍵取消。</Chinese>
+    <Spanish>Este preset se guardó en %1, pero su sitio queda fuera de este mapa. Haz clic donde lo quieras. Clic derecho para cancelar.</Spanish>
+    <French>Ce préréglage a été enregistré sur %1, mais son emplacement est hors de cette carte. Cliquez là où vous le voulez. Clic droit pour annuler.</French>
+    <Portuguese>Esta predefinição foi salva em %1, mas o local dela fica fora deste mapa. Clique onde você a quer. Botão direito para cancelar.</Portuguese>
+    <Russian>Этот пресет сохранён на %1, но его место за пределами этой карты. Щёлкните, где его разместить. Правая кнопка: отмена.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_CLICK_CANCELLED">
+    <English>Nothing placed.</English>
+    <Chinesesimp>未放置任何内容。</Chinesesimp>
+    <Chinese>未放置任何內容。</Chinese>
+    <Spanish>No se colocó nada.</Spanish>
+    <French>Rien n'a été placé.</French>
+    <Portuguese>Nada foi posicionado.</Portuguese>
+    <Russian>Ничего не размещено.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_CLICK_OFF">
+    <English>That is not on the map. Nothing placed.</English>
+    <Chinesesimp>该位置不在地图上。未放置任何内容。</Chinesesimp>
+    <Chinese>該位置不在地圖上。未放置任何內容。</Chinese>
+    <Spanish>Eso no está en el mapa. No se colocó nada.</Spanish>
+    <French>Ce point n'est pas sur la carte. Rien n'a été placé.</French>
+    <Portuguese>Esse ponto não está no mapa. Nada foi posicionado.</Portuguese>
+    <Russian>Это место вне карты. Ничего не размещено.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_CLICK_UNREADABLE">
+    <English>That preset could not be read, so nothing was placed.</English>
+    <Chinesesimp>无法读取该预设，因此未放置任何内容。</Chinesesimp>
+    <Chinese>無法讀取該預設組，因此未放置任何內容。</Chinese>
+    <Spanish>Ese preset no se pudo leer, así que no se colocó nada.</Spanish>
+    <French>Ce préréglage est illisible, rien n'a été placé.</French>
+    <Portuguese>Não foi possível ler essa predefinição, então nada foi posicionado.</Portuguese>
+    <Russian>Пресет не читается, поэтому ничего не размещено.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_BAD_NOT_PRESET">
+    <English>That is not a preset. Copy the whole line, starting with %1.</English>
+    <Chinesesimp>这不是预设。请复制以 %1 开头的整行。</Chinesesimp>
+    <Chinese>這不是預設組。請複製以 %1 開頭的整行。</Chinese>
+    <Spanish>Eso no es un preset. Copia la línea entera, que empieza por %1.</Spanish>
+    <French>Ce n'est pas un préréglage. Copiez toute la ligne, qui commence par %1.</French>
+    <Portuguese>Isso não é uma predefinição. Copie a linha inteira, que começa com %1.</Portuguese>
+    <Russian>Это не пресет. Скопируйте всю строку, начиная с %1.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_BAD_CUT">
+    <English>This preset is damaged. It may have been cut short when it was copied.</English>
+    <Chinesesimp>此预设已损坏，可能在复制时被截断。</Chinesesimp>
+    <Chinese>此預設組已損壞，可能在複製時被截斷。</Chinese>
+    <Spanish>Este preset está dañado. Puede que se cortara al copiarlo.</Spanish>
+    <French>Ce préréglage est endommagé. Il a peut-être été coupé à la copie.</French>
+    <Portuguese>Esta predefinição está danificada. Talvez tenha sido cortada na cópia.</Portuguese>
+    <Russian>Пресет повреждён. Возможно, он скопирован не полностью.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_BAD_NEWER">
+    <English>This preset was made with a newer ALiVE (preset version %1, this build reads up to %2). Update ALiVE.</English>
+    <Chinesesimp>此预设由更新版本的 ALiVE 制作（预设版本 %1，此版本最高可读取 %2）。请更新 ALiVE。</Chinesesimp>
+    <Chinese>此預設組由較新版本的 ALiVE 製作（預設組版本 %1，此版本最高可讀取 %2）。請更新 ALiVE。</Chinese>
+    <Spanish>Este preset se hizo con un ALiVE más nuevo (versión de preset %1, esta versión lee hasta la %2). Actualiza ALiVE.</Spanish>
+    <French>Ce préréglage vient d'un ALiVE plus récent (version de préréglage %1, cette version lit jusqu'à %2). Mettez ALiVE à jour.</French>
+    <Portuguese>Esta predefinição foi feita com um ALiVE mais novo (versão %1, este lê até a %2). Atualize o ALiVE.</Portuguese>
+    <Russian>Пресет сделан в более новой версии ALiVE (версия пресета %1, эта сборка читает до %2). Обновите ALiVE.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_BAD_NO_MODULES">
+    <English>This preset has no modules in it.</English>
+    <Chinesesimp>此预设中没有模块。</Chinesesimp>
+    <Chinese>此預設組中沒有模組。</Chinese>
+    <Spanish>Este preset no tiene módulos.</Spanish>
+    <French>Ce préréglage ne contient aucun module.</French>
+    <Portuguese>Esta predefinição não tem módulos.</Portuguese>
+    <Russian>В этом пресете нет модулей.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_BAD_CLASS">
+    <English>This game does not have %1. It may come from a mod you are not running.</English>
+    <Chinesesimp>此游戏中没有 %1。它可能来自你未运行的模组。</Chinesesimp>
+    <Chinese>此遊戲中沒有 %1。它可能來自你未執行的模組。</Chinese>
+    <Spanish>Este juego no tiene %1. Puede que sea de un mod que no tienes cargado.</Spanish>
+    <French>Ce jeu n'a pas %1. Il vient peut-être d'un mod que vous n'avez pas chargé.</French>
+    <Portuguese>Este jogo não tem %1. Pode ser de um mod que você não carregou.</Portuguese>
+    <Russian>В этой игре нет %1. Возможно, это из мода, который не загружен.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_PLACED_AREAS_ONLY">
+    <English>Every module in that preset is already in this scenario, so only its areas were placed %1.</English>
+    <Chinesesimp>该预设中的所有模块都已在此场景中，因此仅将其区域放置在%1。</Chinesesimp>
+    <Chinese>該預設組中的所有模組都已在此場景中，因此僅將其區域放置在%1。</Chinese>
+    <Spanish>Todos los módulos de ese preset ya están en este escenario, así que solo se colocaron sus áreas %1.</Spanish>
+    <French>Tous les modules de ce préréglage sont déjà dans ce scénario, seules ses zones ont été placées %1.</French>
+    <Portuguese>Todos os módulos dessa predefinição já estão neste cenário, então só as áreas dela foram posicionadas %1.</Portuguese>
+    <Russian>Все модули этого пресета уже есть в сценарии, поэтому размещены только его зоны %1.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_NAME_FIRST_STEPS">
+    <English>First steps: one enemy commander</English>
+    <Chinesesimp>第一步：一个敌方指挥官</Chinesesimp>
+    <Chinese>第一步：一位敵方指揮官</Chinese>
+    <Spanish>Primeros pasos: un comandante enemigo</Spanish>
+    <French>Premiers pas: un commandant ennemi</French>
+    <Portuguese>Primeiros passos: um comandante inimigo</Portuguese>
+    <Russian>Первые шаги: один вражеский командир</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_DESC_FIRST_STEPS">
+    <English>The smallest ALiVE that works: a CSAT commander holding one area, with its forces spread over the military objectives inside it. Place yourself as NATO nearby and attack. The area comes with the preset wherever you put it, so it works on any map; drag it or resize it to choose where the fighting is.</English>
+    <Chinesesimp>能运行的最小 ALiVE：一个 CSAT 指挥官据守一个区域，兵力分布在区域内的军事目标上。把自己放在附近当 NATO 去进攻。区域随预设一起带来，无论你把它放在哪里，所以它适用于任何地图；拖动或缩放它来决定战斗发生在哪里。</Chinesesimp>
+    <Chinese>最小的可運作 ALiVE：一位 CSAT 指揮官守著一個區域，兵力分散在區域內的軍事目標上。把你自己放在附近當 NATO，然後發動攻擊。區域會隨預設組一起出現在你放的位置，所以適用於任何地圖；拖曳或調整它的大小，就能決定戰鬥發生在哪裡。</Chinese>
+    <Spanish>El ALiVE más pequeño que funciona: un comandante de CSAT que tiene una zona, con sus fuerzas repartidas por los objetivos militares de dentro. Colócate como NATO cerca y ataca. La zona viene con el preset donde lo pongas, así que funciona en cualquier mapa; arrástrala o cambia su tamaño para elegir dónde es el combate.</Spanish>
+    <French>Le plus petit ALiVE qui fonctionne: un commandant CSAT tient une zone, avec ses forces réparties sur les objectifs militaires qu'elle contient. Placez-vous côté OTAN à proximité et attaquez. La zone vient avec le préréglage où que vous le posiez, donc il fonctionne sur n'importe quelle carte; faites-la glisser ou redimensionnez-la pour choisir où se déroule le combat.</French>
+    <Portuguese>O menor ALiVE que funciona: um comandante CSAT mantendo uma área, com suas forças espalhadas pelos objetivos militares dentro dela. Coloque-se como NATO por perto e ataque. A área vem com a predefinição onde quer que você a coloque, então funciona em qualquer mapa; arraste ou redimensione para escolher onde será a luta.</Portuguese>
+    <Russian>Самый маленький рабочий ALiVE: командир CSAT удерживает один район, а его силы распределены по военным объектам внутри. Встаньте рядом за NATO и атакуйте. Район идёт вместе с пресетом, куда бы вы его ни поставили, так что он работает на любой карте; перетащите или растяните его, чтобы выбрать место боя.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_NAME_OFFENSIVE">
+    <English>Offensive: NATO attacks CSAT-held ground</English>
+    <Chinesesimp>进攻：NATO 进攻 CSAT 占领的地盘</Chinesesimp>
+    <Chinese>進攻：NATO 進攻 CSAT 控制的地區</Chinese>
+    <Spanish>Ofensiva: NATO ataca terreno en manos de CSAT</Spanish>
+    <French>Offensive: l'OTAN attaque le terrain tenu par le CSAT</French>
+    <Portuguese>Ofensiva: a NATO ataca o terreno da CSAT</Portuguese>
+    <Russian>Наступление: NATO атакует земли под контролем CSAT</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_DESC_OFFENSIVE">
+    <English>NATO goes on the offensive. Its commander, set to Invasion, starts from a forward base where you drop the preset and attacks the objectives inside the ENEMY_AREA marker, nearest first, while a CSAT commander set to Occupation holds them and tries to take back what it loses. Place yourself and your players as NATO at the base. The area comes with the preset, so it works on any map: move it over a base or airfield to choose what is being fought for.</English>
+    <Chinesesimp>NATO 发起进攻。它的指挥官设为 入侵，从你放下预设的前进基地出发，由近到远攻击 ENEMY_AREA 标记内的目标，而设为 占领 的 CSAT 指挥官据守这些目标，并设法夺回失去的阵地。把你自己和玩家放在基地里当 NATO。区域随预设一起带来，所以适用于任何地图：把它移到基地或机场上，来决定争夺的目标。</Chinesesimp>
+    <Chinese>NATO 發動進攻。它的指揮官設為 入侵，從你放下預設組的前進基地出發，由近到遠進攻 ENEMY_AREA 標記內的目標；設為 佔領 的 CSAT 指揮官則守住這些目標，並試圖奪回失去的地方。把你自己和玩家放在基地當 NATO。區域隨預設組一起出現，所以適用於任何地圖：把它移到基地或機場上，就能決定要爭奪什麼。</Chinese>
+    <Spanish>NATO pasa a la ofensiva. Su comandante, en Invasión, parte de una base avanzada donde sueltas el preset y ataca los objetivos dentro del marcador ENEMY_AREA, los más cercanos primero, mientras un comandante de CSAT en Ocupación los defiende e intenta recuperar lo que pierde. Colócate tú y a tus jugadores como NATO en la base. La zona viene con el preset, así que funciona en cualquier mapa: muévela sobre una base o un aeródromo para elegir por qué se lucha.</Spanish>
+    <French>L'OTAN passe à l'offensive. Son commandant, réglé sur Invasion, part d'une base avancée où vous posez le préréglage et attaque les objectifs à l'intérieur du marqueur ENEMY_AREA, les plus proches d'abord, tandis qu'un commandant CSAT réglé sur Occupation les tient et tente de reprendre ce qu'il perd. Placez-vous, ainsi que vos joueurs, côté OTAN à la base. La zone vient avec le préréglage, donc il fonctionne sur n'importe quelle carte: déplacez-la sur une base ou un aérodrome pour choisir l'enjeu du combat.</French>
+    <Portuguese>A NATO parte para a ofensiva. Seu comandante, em Invasão, começa numa base avançada onde você solta a predefinição e ataca os objetivos dentro do marcador ENEMY_AREA, os mais próximos primeiro, enquanto um comandante CSAT em Ocupação os mantém e tenta retomar o que perde. Coloque-se e seus jogadores como NATO na base. A área vem com a predefinição, então funciona em qualquer mapa: mova-a sobre uma base ou aeródromo para escolher pelo que se luta.</Portuguese>
+    <Russian>NATO идёт в наступление. Его командир в режиме Вторжение стартует с передовой базы, где вы бросаете пресет, и атакует объекты внутри маркера ENEMY_AREA, начиная с ближайших, а командир CSAT в режиме Оккупация удерживает их и пытается вернуть потерянное. Встаньте сами и ваши игроки за NATO на базе. Район идёт вместе с пресетом, так что он работает на любой карте: переместите его на базу или аэродром, чтобы выбрать, за что идёт бой.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_NAME_DEFENSIVE">
+    <English>Defensive: CSAT invades, NATO holds</English>
+    <Chinesesimp>防御：CSAT 入侵，NATO 坚守</Chinesesimp>
+    <Chinese>防禦：CSAT 入侵，NATO 防守</Chinese>
+    <Spanish>Defensiva: CSAT invade, NATO resiste</Spanish>
+    <French>Défensive: le CSAT envahit, l'OTAN tient</French>
+    <Portuguese>Defensiva: a CSAT invade, a NATO resiste</Portuguese>
+    <Russian>Оборона: CSAT вторгается, NATO держится</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_DESC_DEFENSIVE">
+    <English>NATO holds the ground inside the NATO_AREA marker and CSAT comes to take it. NATO's commander, set to Occupation, spreads its forces over the military objectives in the area and sends help wherever CSAT attacks. CSAT's commander, set to Invasion, starts from a forward base about 3.4 km north of where you drop the preset and attacks the nearest objectives first. Place yourself and your players as NATO inside the area. The area comes with the preset, so it works on any map: drop it over a base or airfield you want to defend.</English>
+    <Chinesesimp>NATO 坚守 NATO_AREA 标记内的地盘，CSAT 来夺取。NATO 的指挥官设为 占领，把兵力分布在区域内的军事目标上，并在 CSAT 进攻的地方派去支援。CSAT 的指挥官设为 入侵，从你放下预设位置以北大约 3.4 公里的前进基地出发，由近到远攻击目标。把你自己和玩家放在区域内当 NATO。区域随预设一起带来，所以适用于任何地图：把它放在你想防守的基地或机场上。</Chinesesimp>
+    <Chinese>NATO 守住 NATO_AREA 標記內的地面，CSAT 前來奪取。NATO 的指揮官設為 佔領，把兵力分散在區域內的軍事目標上，CSAT 在哪裡進攻就往哪裡增援。CSAT 的指揮官設為 入侵，從你放下預設組的位置以北約 3.4 公里的前進基地出發，由近到遠進攻目標。把你自己和玩家放在區域內當 NATO。區域隨預設組一起出現，所以適用於任何地圖：把它放在你想防守的基地或機場上。</Chinese>
+    <Spanish>NATO defiende el terreno dentro del marcador NATO_AREA y CSAT viene a tomarlo. El comandante de NATO, en Ocupación, reparte sus fuerzas por los objetivos militares de la zona y envía ayuda allí donde ataque CSAT. El comandante de CSAT, en Invasión, parte de una base avanzada a unos 3.4 km al norte de donde sueltas el preset y ataca primero los objetivos más cercanos. Colócate tú y a tus jugadores como NATO dentro de la zona. La zona viene con el preset, así que funciona en cualquier mapa: suéltala sobre una base o un aeródromo que quieras defender.</Spanish>
+    <French>L'OTAN tient le terrain à l'intérieur du marqueur NATO_AREA et le CSAT vient le prendre. Le commandant de l'OTAN, réglé sur Occupation, répartit ses forces sur les objectifs militaires de la zone et envoie de l'aide partout où le CSAT attaque. Le commandant du CSAT, réglé sur Invasion, part d'une base avancée à environ 3.4 km au nord de l'endroit où vous posez le préréglage et attaque d'abord les objectifs les plus proches. Placez-vous, ainsi que vos joueurs, côté OTAN dans la zone. La zone vient avec le préréglage, donc il fonctionne sur n'importe quelle carte: posez-la sur une base ou un aérodrome que vous voulez défendre.</French>
+    <Portuguese>A NATO mantém o terreno dentro do marcador NATO_AREA e a CSAT vem tomá-lo. O comandante da NATO, em Ocupação, espalha suas forças pelos objetivos militares da área e envia ajuda onde a CSAT atacar. O comandante da CSAT, em Invasão, começa numa base avançada a cerca de 3.4 km ao norte de onde você solta a predefinição e ataca primeiro os objetivos mais próximos. Coloque-se e seus jogadores como NATO dentro da área. A área vem com a predefinição, então funciona em qualquer mapa: solte-a sobre uma base ou aeródromo que você quer defender.</Portuguese>
+    <Russian>NATO удерживает землю внутри маркера NATO_AREA, а CSAT идёт её захватывать. Командир NATO в режиме Оккупация распределяет силы по военным объектам района и шлёт помощь туда, где атакует CSAT. Командир CSAT в режиме Вторжение стартует с передовой базы примерно в 3.4 км к северу от места, куда вы бросили пресет, и атакует ближайшие объекты первыми. Встаньте сами и ваши игроки за NATO внутри района. Район идёт вместе с пресетом, так что он работает на любой карте: бросьте его над базой или аэродромом, который хотите оборонять.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_NAME_INSURGENCY">
+    <English>Insurgency: FIA against NATO</English>
+    <Chinesesimp>叛乱：FIA 对 NATO</Chinesesimp>
+    <Chinese>叛亂：FIA 對 NATO</Chinese>
+    <Spanish>Insurgencia: FIA contra NATO</Spanish>
+    <French>Insurrection: FIA contre OTAN</French>
+    <Portuguese>Insurgência: a FIA contra a NATO</Portuguese>
+    <Russian>Повстанцы: FIA против NATO</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_DESC_INSURGENCY">
+    <English>FIA insurgents hold the towns inside FIA_AREA, about 3 km north of where you drop the preset, and NATO works out of a forward base at the drop point. The insurgency starts with 2 recruitment HQs, a weapons depot, an IED factory and 2 IED areas, and keeps recruiting from the civilians for as long as an HQ stands, up to 40 groups and vehicles. The civilians start out wary of NATO and can be questioned for intel. NATO's commander, set to Occupation, moves in on the towns. Place yourself and your players as NATO at the base. The area comes with the preset, so it works on any map with towns: drag FIA_AREA over the towns you want fought over.</English>
+    <Chinesesimp>FIA 叛乱分子据守 FIA_AREA 内的城镇，位于你放下预设位置以北大约 3 公里处，而 NATO 在放下预设的地点从前进基地出发行动。叛乱一开始有 2 个招募总部、一个武器库、一个 IED 工厂和 2 个 IED 区域，只要有一个总部还在，就会一直从平民中招募，最多到 40 个小组和载具。平民一开始就对 NATO 有戒心，可以被盘问获取情报。NATO 的指挥官设为 占领，向城镇推进。把你自己和玩家放在基地里当 NATO。区域随预设一起带来，所以适用于任何有城镇的地图：把 FIA_AREA 拖到你想争夺的城镇上。</Chinesesimp>
+    <Chinese>FIA 叛軍守著 FIA_AREA 內的城鎮，位在你放下預設組的位置以北約 3 公里，NATO 則從放置點的前進基地展開行動。叛亂一開始有 2 個招募總部、一個武器庫、一座 IED 工廠和 2 個 IED 區域，只要有一個總部還在，就會持續從平民中招募，最多到 40 個小組和載具。平民一開始對 NATO 抱持戒心，可以對他們盤問情報。NATO 的指揮官設為 佔領，向各城鎮推進。把你自己和玩家放在基地當 NATO。區域隨預設組一起出現，所以適用於任何有城鎮的地圖：把 FIA_AREA 拖到你想爭奪的城鎮上。</Chinese>
+    <Spanish>Los insurgentes de FIA tienen los pueblos dentro de FIA_AREA, a unos 3 km al norte de donde sueltas el preset, y NATO opera desde una base avanzada en el punto donde lo sueltas. La insurgencia empieza con 2 HQ de reclutamiento, un depósito de armas, una fábrica de IED y 2 zonas de IED, y sigue reclutando entre los civiles mientras siga en pie un HQ, hasta 40 grupos y vehículos. Los civiles empiezan recelosos de NATO y se les puede interrogar para obtener inteligencia. El comandante de NATO, en Ocupación, avanza sobre los pueblos. Colócate tú y a tus jugadores como NATO en la base. La zona viene con el preset, así que funciona en cualquier mapa con pueblos: arrastra FIA_AREA sobre los pueblos que quieras que se disputen.</Spanish>
+    <French>Les insurgés de la FIA tiennent les villes à l'intérieur de FIA_AREA, à environ 3 km au nord de l'endroit où vous posez le préréglage, et l'OTAN opère depuis une base avancée au point de dépôt. L'insurrection démarre avec 2 QG de recrutement, un dépôt d'armes, une fabrique d'IED et 2 zones d'IED, et continue de recruter parmi les civils tant qu'un QG tient, jusqu'à 40 groupes et véhicules. Les civils se méfient d'abord de l'OTAN et peuvent être interrogés pour du renseignement. Le commandant de l'OTAN, réglé sur Occupation, avance sur les villes. Placez-vous, ainsi que vos joueurs, côté OTAN à la base. La zone vient avec le préréglage, donc il fonctionne sur toute carte avec des villes: faites glisser FIA_AREA sur les villes dont vous voulez faire l'enjeu du combat.</French>
+    <Portuguese>Os insurgentes da FIA mantêm as cidades dentro de FIA_AREA, a cerca de 3 km ao norte de onde você solta a predefinição, e a NATO opera a partir de uma base avançada no ponto onde a predefinição é solta. A insurgência começa com 2 QGs de recrutamento, um depósito de armas, uma fábrica de IED e 2 áreas de IED, e continua recrutando entre os civis enquanto um QG estiver de pé, até 40 grupos e veículos. Os civis começam desconfiados da NATO e podem ser interrogados para obter inteligência. O comandante da NATO, em Ocupação, avança sobre as cidades. Coloque-se e seus jogadores como NATO na base. A área vem com a predefinição, então funciona em qualquer mapa com cidades: arraste FIA_AREA sobre as cidades que você quer disputar.</Portuguese>
+    <Russian>Повстанцы FIA держат города внутри FIA_AREA, примерно в 3 км к северу от места, куда вы бросили пресет, а NATO действует с передовой базы в точке сброса. Повстанцы стартуют с 2 штабов вербовки, склада оружия, мастерской СВУ и 2 зон СВУ, и продолжают вербовать гражданских, пока стоит хотя бы один штаб, до 40 групп и машин. Гражданские поначалу настроены к NATO настороженно, и их можно допрашивать ради разведданных. Командир NATO в режиме Оккупация входит в города. Встаньте сами и ваши игроки за NATO на базе. Район идёт вместе с пресетом, так что он работает на любой карте с городами: перетащите FIA_AREA на города, за которые хотите вести бой.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_NAME_HEARTS_MINDS">
+    <English>Hearts and minds: NATO wins over the towns</English>
+    <Chinesesimp>争取民心：NATO 赢得城镇</Chinesesimp>
+    <Chinese>爭取民心：NATO 爭取城鎮</Chinese>
+    <Spanish>Corazones y mentes: NATO se gana a los pueblos</Spanish>
+    <French>Cœurs et esprits: l'OTAN gagne les villes</French>
+    <Portuguese>Corações e mentes: a NATO conquista as cidades</Portuguese>
+    <Russian>Сердца и умы: NATO завоёвывает города</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_DESC_HEARTS_MINDS">
+    <English>NATO works out of a small base where you drop the preset, and the towns inside TOWNS_AREA, about 2 km north, are yours to win over. C2ISTAR hands your players Hearts and Minds tasks there, such as aid deliveries, medical outreach and meeting the local leader, and the civilians can be talked to, given food and water, and show how they feel about you. A light FIA insurgency lives in the same towns: a few groups, a recruitment HQ and an IED area. It recruits more slowly where you're winning and hits back at towns that start to settle. Place yourself and your players as NATO at the base, with an ALiVE Humanitarian Crate or water and rations to hand out. The area comes with the preset, so it works on any map with towns.</English>
+    <Chinesesimp>NATO 从你放下预设的小基地出发行动，以北大约 2 公里处 TOWNS_AREA 内的城镇需要你去赢得民心。C2ISTAR 会在那里交给你的玩家 Hearts and Minds 任务，例如援助物资投送、医疗援助和会见当地领袖，平民可以交谈，可以给他们食物和水，并会显示他们对你的感受。同一批城镇里还有一支轻度的 FIA 叛乱：几个小组、一个招募总部和一个 IED 区域。你占上风的地方，它招募得更慢，而开始安定下来的城镇会遭到它反击。把你自己和玩家放在基地里当 NATO，手边备好 ALiVE 人道援助箱 或水和口粮用来分发。区域随预设一起带来，所以适用于任何有城镇的地图。</Chinesesimp>
+    <Chinese>NATO 從你放下預設組的小型基地展開行動，位在以北約 2 公里的 TOWNS_AREA 內的城鎮，要靠你去爭取。C2ISTAR 會在那裡交給玩家 Hearts and Minds 任務，例如物資運送、醫療援助和會見當地領袖，你可以和平民交談、給他們食物和水，並看出他們對你的感受。同樣的城鎮裡還有一股輕度的 FIA 叛亂：幾個小組、一個招募總部和一個 IED 區域。你占上風的地方它招募得比較慢，對開始安定下來的城鎮則會反擊。把你自己和玩家放在基地當 NATO，並備好 ALiVE 人道援助箱 或水和口糧可以發放。區域隨預設組一起出現，所以適用於任何有城鎮的地圖。</Chinese>
+    <Spanish>NATO opera desde una base pequeña donde sueltas el preset, y los pueblos dentro de TOWNS_AREA, a unos 2 km al norte, te toca ganártelos. C2ISTAR da a tus jugadores tareas de Corazones y mentes ahí, como entregas de ayuda, atención médica y reunirse con el líder local, y se puede hablar con los civiles, darles comida y agua, y ellos muestran lo que sienten por ti. Una insurgencia ligera de FIA vive en los mismos pueblos: unos pocos grupos, un HQ de reclutamiento y una zona de IED. Recluta más despacio donde vas ganando y responde con golpes a los pueblos que empiezan a asentarse. Colócate tú y a tus jugadores como NATO en la base, con una Caja humanitaria de ALiVE o agua y raciones para repartir. La zona viene con el preset, así que funciona en cualquier mapa con pueblos.</Spanish>
+    <French>L'OTAN opère depuis une petite base où vous posez le préréglage, et les villes à l'intérieur de TOWNS_AREA, à environ 2 km au nord, sont à vous de gagner. C2ISTAR confie à vos joueurs des tâches Hearts and Minds, comme des livraisons d'aide, des soins médicaux et une rencontre avec le chef local, et on peut parler aux civils, leur donner à manger et à boire, et voir ce qu'ils pensent de vous. Une insurrection FIA légère vit dans les mêmes villes: quelques groupes, un QG de recrutement et une zone d'IED. Elle recrute plus lentement là où vous gagnez et frappe les villes qui commencent à se calmer. Placez-vous, ainsi que vos joueurs, côté OTAN à la base, avec une Caisse humanitaire ALiVE ou de l'eau et des rations à distribuer. La zone vient avec le préréglage, donc il fonctionne sur toute carte avec des villes.</French>
+    <Portuguese>A NATO opera a partir de uma pequena base onde você solta a predefinição, e as cidades dentro de TOWNS_AREA, a cerca de 2 km ao norte, são suas para conquistar. O C2ISTAR dá aos seus jogadores tarefas de Hearts and Minds ali, como entrega de ajuda, assistência médica e encontro com o líder local, e os civis podem ser abordados, receber comida e água e mostrar o que sentem por você. Uma insurgência leve da FIA vive nas mesmas cidades: alguns grupos, um QG de recrutamento e uma área de IED. Ela recruta mais devagar onde você está ganhando e revida contra cidades que começam a se acalmar. Coloque-se e seus jogadores como NATO na base, com uma Caixa humanitária ALiVE ou água e rações para distribuir. A área vem com a predefinição, então funciona em qualquer mapa com cidades.</Portuguese>
+    <Russian>NATO действует с небольшой базы, куда вы бросаете пресет, а города внутри TOWNS_AREA, примерно в 2 км к северу, вам предстоит завоевать. C2ISTAR выдаёт вашим игрокам там задачи Hearts and Minds, такие как доставка помощи, медицинская помощь и встреча с местным лидером; с гражданскими можно говорить, давать им еду и воду, и они показывают, как относятся к вам. В тех же городах живёт лёгкое повстанческое движение FIA: несколько групп, штаб вербовки и зона СВУ. Оно вербует медленнее там, где вы побеждаете, и бьёт в ответ по городам, которые начинают успокаиваться. Встаньте сами и ваши игроки за NATO на базе, с Гуманитарный ящик ALiVE или водой и пайками для раздачи. Район идёт вместе с пресетом, так что он работает на любой карте с городами.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_NAME_THREE_WAY_WAR">
+    <English>Three-way war: NATO, CSAT and AAF</English>
+    <Chinesesimp>三方战争：NATO、CSAT 和 AAF</Chinesesimp>
+    <Chinese>三方戰爭：NATO、CSAT 與 AAF</Chinese>
+    <Spanish>Guerra a tres bandas: NATO, CSAT y AAF</Spanish>
+    <French>Guerre à trois: OTAN, CSAT et AAF</French>
+    <Portuguese>Guerra de três lados: NATO, CSAT e AAF</Portuguese>
+    <Russian>Война втроём: NATO, CSAT и AAF</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_DESC_THREE_WAY_WAR">
+    <English>NATO, CSAT and AAF each hold ground of their own and fight each other for the rest. Each side has a commander set to Occupation and a Military Placement holding the military objectives in its area: NATO_AREA about 3 km south-west of where you drop the preset, CSAT_AREA 3 km north and AAF_AREA 3 km south-east. Every placement is synced to all three commanders, so each one knows the other two sides' objectives as well as its own. Before you play, open Attributes &gt; General &gt; Misc and set Independents Allegiance so AAF is the enemy of both BLUFOR and OPFOR: a new scenario makes AAF friendly to NATO, and then it's two against one. The areas come with the preset, so it works on any map big enough for all three, such as Altis or Malden, as long as each area has military sites in it.</English>
+    <Chinesesimp>NATO、CSAT 和 AAF 各自占有自己的地盘，并为其余地盘互相交战。每一方都有一个设为 占领 的指挥官，以及一个占有其区域内军事目标的军事安置：NATO_AREA 位于你放下预设位置的西南方大约 3 公里，CSAT_AREA 在北边 3 公里，AAF_AREA 在东南边 3 公里。每个布局都与三个指挥官同步，所以每个指挥官既知道自己的目标，也知道另外两方的目标。开始游戏前，打开 属性 &gt; 常规 &gt; 杂项 并设置 Independents Allegiance，让 AAF 同时与 BLUFOR 和 OPFOR 为敌：新场景会让 AAF 对 NATO 友好，那样就变成了二打一。区域随预设一起带来，所以它适用于任何大到容得下三方的地图，例如 Altis 或 Malden，只要每个区域里都有军事地点。</Chinesesimp>
+    <Chinese>NATO、CSAT 和 AAF 各自守著自己的地盤，並為其餘地方彼此交戰。每一方都有一位設為 佔領 的指揮官，以及一個軍事部署，守住自己區域內的軍事目標：NATO_AREA 在你放下預設組位置的西南約 3 公里，CSAT_AREA 在北 3 公里，AAF_AREA 在東南 3 公里。每個部署模組都同步到三位指揮官，所以每位指揮官除了自己的目標，也知道另外兩方的目標。開始玩之前，打開 屬性 &gt; 一般 &gt; 雜項，設定 Independents Allegiance，讓 AAF 同時是 BLUFOR 和 OPFOR 的敵人：新場景會讓 AAF 對 NATO 友好，那樣就變成二打一。區域隨預設組一起出現，所以適用於任何夠大、容得下三方的地圖，例如 Altis 或 Malden，只要每個區域裡都有軍事地點。</Chinese>
+    <Spanish>NATO, CSAT y AAF tienen cada uno su propio terreno y se pelean por el resto. Cada bando tiene un comandante en Ocupación y un Despliegue militar (obj. mil.) con los objetivos militares de su zona: NATO_AREA a unos 3 km al suroeste de donde sueltas el preset, CSAT_AREA a 3 km al norte y AAF_AREA a 3 km al sureste. Cada colocación está sincronizada con los tres comandantes, así que cada uno conoce los objetivos de los otros dos bandos además de los suyos. Antes de jugar, abre Atributos &gt; General &gt; Varios y configura Independents Allegiance para que AAF sea enemigo tanto de BLUFOR como de OPFOR: un escenario nuevo hace a AAF amigo de NATO, y entonces son dos contra uno. Las zonas vienen con el preset, así que funciona en cualquier mapa lo bastante grande para los tres, como Altis o Malden, siempre que cada zona tenga sitios militares.</Spanish>
+    <French>L'OTAN, le CSAT et l'AAF tiennent chacun un terrain à eux et se battent pour le reste. Chaque camp a un commandant réglé sur Occupation et un Déploiement militaire qui tient les objectifs militaires de sa zone: NATO_AREA à environ 3 km au sud-ouest de l'endroit où vous posez le préréglage, CSAT_AREA à 3 km au nord et AAF_AREA à 3 km au sud-est. Chaque module de placement est synchronisé aux trois commandants, donc chacun connaît les objectifs des deux autres camps comme les siens. Avant de jouer, ouvrez Attributs &gt; Général &gt; Divers et réglez Independents Allegiance pour que l'AAF soit l'ennemi de BLUFOR et d'OPFOR: un nouveau scénario rend l'AAF allié de l'OTAN, et c'est alors deux contre un. Les zones viennent avec le préréglage, donc il fonctionne sur toute carte assez grande pour les trois, comme Altis ou Malden, tant que chaque zone contient des sites militaires.</French>
+    <Portuguese>NATO, CSAT e AAF mantêm cada uma um terreno próprio e lutam entre si pelo resto. Cada lado tem um comandante em Ocupação e um módulo de Posicionamento militar com os objetivos militares da sua área: NATO_AREA a cerca de 3 km a sudoeste de onde você solta a predefinição, CSAT_AREA a 3 km ao norte e AAF_AREA a 3 km a sudeste. Todo módulo de colocação está sincronizado com os três comandantes, então cada um conhece os objetivos dos outros dois lados além dos seus. Antes de jogar, abra Atributos &gt; Geral &gt; Diversos e ajuste Independents Allegiance para que a AAF seja inimiga da BLUFOR e da OPFOR: um cenário novo deixa a AAF aliada da NATO, e aí são dois contra um. As áreas vêm com a predefinição, então funciona em qualquer mapa grande o bastante para as três, como Altis ou Malden, desde que cada área tenha locais militares.</Portuguese>
+    <Russian>NATO, CSAT и AAF держат каждый свою землю и воюют друг с другом за остальное. У каждой стороны командир в режиме Оккупация и модуль «Военное размещение» с военными объектами её района: NATO_AREA примерно в 3 км к юго-западу от места, куда вы бросаете пресет, CSAT_AREA в 3 км к северу и AAF_AREA в 3 км к юго-востоку. Каждое размещение синхронизировано со всеми тремя командирами, так что каждый знает объекты двух других сторон наравне со своими. Перед игрой откройте Атрибуты &gt; Общие &gt; Разное и задайте Independents Allegiance так, чтобы AAF были врагом и BLUFOR, и OPFOR: новый сценарий делает AAF дружественными NATO, и тогда выходит двое против одного. Районы идут вместе с пресетом, так что он работает на любой карте, достаточно большой для всех троих, например Altis или Malden, если в каждом районе есть военные объекты.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_NAME_AIR_WAR">
+    <English>Air war: NATO and CSAT fight for the sky</English>
+    <Chinesesimp>空战：NATO 与 CSAT 争夺制空权</Chinesesimp>
+    <Chinese>空戰：NATO 與 CSAT 爭奪天空</Chinese>
+    <Spanish>Guerra aérea: NATO y CSAT luchan por el cielo</Spanish>
+    <French>Guerre aérienne: l'OTAN et le CSAT se battent pour le ciel</French>
+    <Portuguese>Guerra aérea: NATO e CSAT disputam o céu</Portuguese>
+    <Russian>Воздушная война: NATO и CSAT сражаются за небо</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_DESC_AIR_WAR">
+    <English>Two air commanders fight over the sea north of Altis. NATO flies from the main airport where you drop the preset and stocks it with its own jets. CSAT has no airfield: it flies in from a point out at sea to the north-east. Each patrols its home airspace and FRONT_AIR between the two, and scrambles interceptors when the other side's aircraft come into its airspace. Place yourself and your players as NATO pilots at the main airport. This one needs Altis, because it relies on the main airport and the open sea north of it.</English>
+    <Chinesesimp>两个空军指挥官争夺 Altis 以北的海域。NATO 从你放下预设的主机场起飞，并用自己的战机把它装满。CSAT 没有机场：它从东北方海上的一个点飞来。双方各自巡逻自己的本土空域和两者之间的 FRONT_AIR，当对方的飞机进入自己的空域时就出动拦截机。把你自己和玩家放在主机场当 NATO 飞行员。这个预设需要 Altis，因为它依赖主机场和它以北的开阔海面。</Chinesesimp>
+    <Chinese>兩位空軍指揮官爭奪 Altis 北方的海域。NATO 從你放下預設組的主要機場起飛，並用自己的噴射機補滿機場。CSAT 沒有機場：它從東北方海上的一個點飛入。雙方各自巡邏自己的本土空域和兩者之間的 FRONT_AIR，當對方的飛機進入自己的空域時就會緊急升空攔截。把你自己和玩家放在主要機場當 NATO 飛行員。這個預設組需要 Altis，因為它依賴主要機場和它北邊的開闊海面。</Chinese>
+    <Spanish>Dos comandantes aéreos se disputan el mar al norte de Altis. NATO vuela desde el aeropuerto principal donde sueltas el preset y lo llena con sus propios cazas. CSAT no tiene aeródromo: vuela desde un punto en el mar al noreste. Cada uno patrulla su espacio aéreo y FRONT_AIR entre los dos, y lanza interceptores cuando los aviones del otro bando entran en su espacio aéreo. Colócate tú y a tus jugadores como pilotos de NATO en el aeropuerto principal. Este necesita Altis, porque depende del aeropuerto principal y del mar abierto al norte.</Spanish>
+    <French>Deux commandants aériens se disputent la mer au nord d'Altis. L'OTAN décolle de l'aéroport principal où vous posez le préréglage et l'approvisionne de ses propres avions à réaction. Le CSAT n'a pas d'aérodrome: il arrive d'un point en mer au nord-est. Chacun patrouille son espace aérien d'origine et FRONT_AIR entre les deux, et fait décoller des intercepteurs quand les avions de l'autre camp entrent dans son espace aérien. Placez-vous, ainsi que vos joueurs, comme pilotes OTAN à l'aéroport principal. Celui-ci demande Altis, car il repose sur l'aéroport principal et la mer ouverte au nord.</French>
+    <Portuguese>Dois comandantes aéreos disputam o mar ao norte de Altis. A NATO voa do aeroporto principal, onde você solta a predefinição, e o abastece com seus próprios jatos. A CSAT não tem aeródromo: ela chega voando de um ponto no mar a nordeste. Cada uma patrulha o próprio espaço aéreo e FRONT_AIR entre os dois, e envia interceptadores quando aeronaves do outro lado entram no seu espaço aéreo. Coloque-se e seus jogadores como pilotos da NATO no aeroporto principal. Esta predefinição precisa de Altis, porque depende do aeroporto principal e do mar aberto ao norte dele.</Portuguese>
+    <Russian>Два воздушных командира сражаются над морем к северу от Altis. NATO летает из главного аэропорта, куда вы бросаете пресет, и снабжает его своими самолётами. У CSAT нет аэродрома: оно прилетает из точки в море на северо-востоке. Каждый патрулирует своё воздушное пространство и FRONT_AIR между ними и поднимает перехватчики, когда самолёты другой стороны входят в его воздушное пространство. Встаньте сами и ваши игроки лётчиками NATO в главном аэропорту. Этому пресету нужен Altis, потому что он опирается на главный аэропорт и открытое море к северу от него.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_NAME_COMBAT_SUPPORT">
+    <English>Combat support: CAS, transport and artillery on call</English>
+    <Chinesesimp>战斗支援：随叫随到的 CAS、运输和炮兵</Chinesesimp>
+    <Chinese>戰鬥支援：隨叫隨到的 CAS、運輸與砲兵</Chinese>
+    <Spanish>Apoyo de combate: CAS, transporte y artillería a demanda</Spanish>
+    <French>Appui au combat: CAS, transport et artillerie sur demande</French>
+    <Portuguese>Apoio de combate: CAS, transporte e artilharia sob demanda</Portuguese>
+    <Russian>Боевая поддержка: CAS, транспорт и артиллерия по вызову</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_DESC_COMBAT_SUPPORT">
+    <English>NATO attacks CSAT's ground in the middle of Stratis from the Stratis Air Base, where you drop the preset, and your players have support on call there: an AH-99 for close air support, a UH-80 for transport and a battery of 3 M4 Scorchers. Supplies and vehicles can be ordered by convoy, helicopter or airdrop, and reinforcement convoys come up from NATO's logistics HQ at Camp Tempest, 2 km south. Anyone carrying a radio or a laser designator can use the support menu. Place yourself and your players as NATO at the base. The support vehicles appear exactly where their modules sit, so on another map move those three modules to open, flat ground.</English>
+    <Chinesesimp>NATO 从你放下预设的 Stratis 空军基地出发，进攻 Stratis 中部的 CSAT 地盘，你的玩家在那里有随叫随到的支援：一架用于近距离空中支援的 AH-99、一架用于运输的 UH-80，以及一个由 3 门 M4 Scorcher 组成的炮兵连。补给和载具可以通过车队、直升机或空投来订购，增援车队则从 NATO 在南边 2 公里的 Camp Tempest 后勤总部开来。任何带着无线电或激光指示器的人都可以使用支援菜单。把你自己和玩家放在基地里当 NATO。支援载具会出现在它们模块所在的确切位置，所以在其他地图上要把这三个模块移到开阔平坦的地面。</Chinesesimp>
+    <Chinese>NATO 從你放下預設組的 Stratis 空軍基地，進攻 Stratis 中部 CSAT 的地盤，你的玩家在那裡有隨叫隨到的支援：一架用於近接空中支援的 AH-99、一架用於運輸的 UH-80，以及一個由 3 門 M4 Scorcher 組成的砲兵連。補給和載具可以用車隊、直升機或空投來訂購，增援車隊則從南邊 2 公里 Camp Tempest 的 NATO 後勤總部出發。任何帶著無線電或雷射指示器的人都能使用支援選單。把你自己和玩家放在基地當 NATO。支援載具會出現在它們模組所在的確切位置，所以在其他地圖上，請把這三個模組移到開闊平坦的地面。</Chinese>
+    <Spanish>NATO ataca el terreno de CSAT en medio de Stratis desde la Stratis Air Base, donde sueltas el preset, y tus jugadores tienen apoyo a demanda allí: un AH-99 para apoyo aéreo cercano, un UH-80 para transporte y una batería de 3 M4 Scorchers. Se pueden pedir suministros y vehículos por convoy, helicóptero o lanzamiento aéreo, y los convoyes de refuerzo suben desde el HQ de logística de NATO en Camp Tempest, 2 km al sur. Cualquiera que lleve una radio o un designador láser puede usar el menú de apoyo. Colócate tú y a tus jugadores como NATO en la base. Los vehículos de apoyo aparecen exactamente donde están sus módulos, así que en otro mapa mueve esos tres módulos a terreno abierto y llano.</Spanish>
+    <French>L'OTAN attaque le terrain du CSAT au milieu de Stratis depuis la base aérienne de Stratis, où vous posez le préréglage, et vos joueurs y ont un appui sur demande: un AH-99 pour l'appui aérien rapproché, un UH-80 pour le transport et une batterie de 3 M4 Scorchers. Les ravitaillements et véhicules peuvent être commandés par convoi, hélicoptère ou largage, et des convois de renfort montent du QG logistique de l'OTAN à Camp Tempest, à 2 km au sud. Quiconque porte une radio ou un désignateur laser peut utiliser le menu d'appui. Placez-vous, ainsi que vos joueurs, côté OTAN à la base. Les véhicules d'appui apparaissent exactement là où se trouvent leurs modules, donc sur une autre carte, déplacez ces trois modules sur un terrain dégagé et plat.</French>
+    <Portuguese>A NATO ataca o terreno da CSAT no meio de Stratis a partir da Stratis Air Base, onde você solta a predefinição, e seus jogadores têm apoio à disposição ali: um AH-99 para apoio aéreo aproximado, um UH-80 para transporte e uma bateria de 3 M4 Scorchers. Suprimentos e veículos podem ser pedidos por comboio, helicóptero ou lançamento aéreo, e comboios de reforço sobem do QG de logística da NATO no Camp Tempest, 2 km ao sul. Quem carrega um rádio ou um designador laser pode usar o menu de apoio. Coloque-se e seus jogadores como NATO na base. Os veículos de apoio aparecem exatamente onde seus módulos ficam, então em outro mapa mova esses três módulos para terreno aberto e plano.</Portuguese>
+    <Russian>NATO атакует землю CSAT в центре Stratis с Stratis Air Base, куда вы бросаете пресет, и у ваших игроков там есть поддержка по вызову: AH-99 для непосредственной авиаподдержки, UH-80 для транспорта и батарея из 3 M4 Scorcher. Припасы и технику можно заказать конвоем, вертолётом или аэродесантом, а конвои подкрепления приходят из штаба логистики NATO в Camp Tempest в 2 км к югу. Меню поддержки доступно всем, у кого есть рация или лазерный целеуказатель. Встаньте сами и ваши игроки за NATO на базе. Машины поддержки появляются точно там, где стоят их модули, так что на другой карте перенесите эти три модуля на открытую ровную землю.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_NAME_PERSISTENT_CAMPAIGN">
+    <English>Persistent campaign: a war that carries on where you saved</English>
+    <Chinesesimp>持久战役：一场从你存档处继续的战争</Chinesesimp>
+    <Chinese>持久戰役：從存檔處接著打的戰爭</Chinese>
+    <Spanish>Campaña persistente: una guerra que continúa donde la guardaste</Spanish>
+    <French>Campagne persistante: une guerre qui reprend là où vous l'avez sauvegardée</French>
+    <Portuguese>Campanha persistente: uma guerra que continua de onde você salvou</Portuguese>
+    <Russian>Сквозная кампания: война продолжается с того места, где вы сохранились</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_DESC_PERSISTENT_CAMPAIGN">
+    <English>NATO holds Malden's airport, where you drop the preset, and attacks CSAT's ground in the south round Chapoi and Le Port. Saving is set up in full: ALiVE Data saves locally every 15 minutes along with the mission's date and time, and the AI forces, both commanders, Military Logistics, C2ISTAR's tasks and each player's kit and position are all kept. Load the mission again and the war picks up where it was. On a dedicated server, use SERVER SAVE AND EXIT from the Esc menu before a restart. Place yourself and your players as NATO at the airport.</English>
+    <Chinesesimp>NATO 据守 Malden 的机场（你把预设放在这里），并进攻南部 Chapoi 和 Le Port 一带的 CSAT 地盘。存档已全部设置好：ALiVE 数据 每 15 分钟在本地保存一次，同时保存任务的日期和时间，AI 部队、两位指挥官、军事后勤、C2ISTAR 的任务，以及每位玩家的装备和位置都会保留。再次加载任务，战争就从原处继续。在专用服务器上，重启前请从 Esc 菜单使用 SERVER SAVE AND EXIT。把你自己和你的玩家放在机场，作为 NATO。</Chinesesimp>
+    <Chinese>NATO 據守 Malden 機場，也就是你放下預設組的地方，並進攻 CSAT 在南部 Chapoi 和 Le Port 一帶的地盤。存檔已完整設定好：ALiVE 資料 每 15 分鐘在本機存檔一次，同時記錄任務的日期和時間；AI 部隊、兩位指揮官、軍事後勤、C2ISTAR 的任務，以及每位玩家的裝備和位置都會保存。重新載入任務，戰爭就會從原本的進度繼續。在專用伺服器上，重新啟動前請從 Esc 選單使用 SERVER SAVE AND EXIT。把你自己和你的玩家放在機場，作為 NATO。</Chinese>
+    <Spanish>NATO controla el aeropuerto de Malden, donde sueltas el preset, y ataca el terreno de CSAT en el sur, alrededor de Chapoi y Le Port. El guardado está configurado por completo: ALiVE Data guarda en local cada 15 minutos junto con la fecha y la hora de la misión, y se conservan las fuerzas de IA, ambos comandantes, Logística militar, las tareas de C2ISTAR y el equipo y la posición de cada jugador. Carga la misión de nuevo y la guerra continúa donde estaba. En un servidor dedicado, usa SERVER SAVE AND EXIT desde el menú Esc antes de reiniciar. Colócate a ti y a tus jugadores como NATO en el aeropuerto.</Spanish>
+    <French>NATO tient l'aéroport de Malden, où vous déposez le préréglage, et attaque le terrain de CSAT au sud, autour de Chapoi et de Le Port. La sauvegarde est entièrement configurée: le module Données ALiVE sauvegarde en local toutes les 15 minutes, avec la date et l'heure de la mission, et les forces IA, les deux commandants, la Logistique militaire, les tâches de C2ISTAR ainsi que l'équipement et la position de chaque joueur sont conservés. Rechargez la mission et la guerre reprend où elle en était. Sur un serveur dédié, utilisez SERVER SAVE AND EXIT depuis le menu Échap avant un redémarrage. Placez-vous, vous et vos joueurs, en NATO à l'aéroport.</French>
+    <Portuguese>A NATO mantém o aeroporto de Malden, onde você solta a predefinição, e ataca o terreno da CSAT no sul, perto de Chapoi e Le Port. O salvamento está totalmente configurado: o módulo Dados do ALiVE salva localmente a cada 15 minutos, junto com a data e a hora da missão, e as forças de IA, os dois comandantes, a Logística militar, as tarefas do C2ISTAR e o equipamento e a posição de cada jogador são mantidos. Carregue a missão de novo e a guerra continua de onde parou. Em um servidor dedicado, use SERVER SAVE AND EXIT no menu Esc antes de reiniciar. Coloque você e seus jogadores como NATO no aeroporto.</Portuguese>
+    <Russian>NATO удерживает аэропорт Malden, куда вы кладёте пресет, и атакует позиции CSAT на юге, вокруг Chapoi и Le Port. Сохранение настроено полностью: «Данные ALiVE» сохраняет локально каждые 15 минут вместе с датой и временем миссии, и сохраняются силы ИИ, оба командира, Военная логистика, задачи C2ISTAR, а также снаряжение и позиция каждого игрока. Загрузите миссию снова, и война продолжится с того же места. На выделенном сервере перед перезапуском используйте SERVER SAVE AND EXIT в меню Esc. Поставьте себя и своих игроков за NATO в аэропорту.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_NAME_SPECIAL_OPERATIONS">
+    <English>Special operations: a small team against a held town</English>
+    <Chinesesimp>特种作战：一支小队对抗被占领的城镇</Chinesesimp>
+    <Chinese>特種作戰：小隊對抗被占領的城鎮</Chinese>
+    <Spanish>Operaciones especiales: un equipo pequeño contra un pueblo tomado</Spanish>
+    <French>Opérations spéciales: une petite équipe contre une ville tenue</French>
+    <Portuguese>Operações especiais: uma equipe pequena contra uma cidade ocupada</Portuguese>
+    <Russian>Спецоперации: небольшая команда против удерживаемого города</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_DESC_SPECIAL_OPERATIONS">
+    <English>A small NATO team at an outpost east of Kavala, where you drop the preset. CSAT holds Kavala, Aggelochori and Neri, with garrisons in the houses for close-quarters fighting. There's no NATO commander: C2ISTAR hands your team one task at a time from the small-team jobs only (assassination, sabotage, demolition, rescue, wiretap, clearing infantry and raids), and beaten enemy soldiers can surrender and be questioned for intel. Place yourself and your players as NATO at the outpost. On another map, move CSAT_AREA over a town.</English>
+    <Chinesesimp>一支小型 NATO 小队驻扎在 Kavala 以东的前哨，也就是你放置预设的地方。CSAT 据守 Kavala、Aggelochori 和 Neri，房屋里有守军，适合近距离战斗。这里没有 NATO 指挥官：C2ISTAR 每次只给你的小队一个任务，而且只来自小队任务（暗杀、破坏、爆破、营救、窃听、清剿步兵和突袭），被击败的敌方士兵可能投降并接受审问以获取情报。把你自己和你的玩家放在前哨，作为 NATO。在其他地图上，把 CSAT_AREA 移到一个城镇上。</Chinesesimp>
+    <Chinese>一支小型 NATO 小隊駐紮在 Kavala 以東的前哨，也就是你放下預設組的地方。CSAT 占領 Kavala、Aggelochori 和 Neri，房屋中駐有守軍，可進行近距離戰鬥。這裡沒有 NATO 指揮官：C2ISTAR 一次只給你的小隊一個任務，而且只來自小隊型的工作（暗殺、破壞、爆破、救援、竊聽、肅清步兵和突襲），被擊敗的敵軍士兵可能會投降並接受訊問以取得情報。把你自己和你的玩家放在前哨，作為 NATO。在其他地圖上，把 CSAT_AREA 移到一座城鎮上方。</Chinese>
+    <Spanish>Un equipo pequeño de NATO en un puesto avanzado al este de Kavala, donde sueltas el preset. CSAT controla Kavala, Aggelochori y Neri, con guarniciones en las casas para combates en espacios reducidos. No hay comandante de NATO: C2ISTAR asigna a tu equipo una tarea a la vez, solo de los trabajos de equipo pequeño (asesinato, sabotaje, demolición, rescate, escuchas, limpieza de infantería y asaltos), y los soldados enemigos derrotados pueden rendirse y ser interrogados para obtener inteligencia. Colócate a ti y a tus jugadores como NATO en el puesto avanzado. En otro mapa, mueve CSAT_AREA sobre un pueblo.</Spanish>
+    <French>Une petite équipe NATO dans un avant-poste à l'est de Kavala, où vous déposez le préréglage. CSAT tient Kavala, Aggelochori et Neri, avec des garnisons dans les maisons pour des combats rapprochés. Il n'y a pas de commandant NATO: C2ISTAR donne à votre équipe une tâche à la fois, uniquement parmi les missions de petite équipe (assassinat, sabotage, démolition, sauvetage, écoute, élimination d'infanterie et raids), et les soldats ennemis battus peuvent se rendre et être interrogés pour obtenir des renseignements. Placez-vous, vous et vos joueurs, en NATO à l'avant-poste. Sur une autre carte, déplacez CSAT_AREA sur une ville.</French>
+    <Portuguese>Uma pequena equipe da NATO em um posto avançado a leste de Kavala, onde você solta a predefinição. A CSAT mantém Kavala, Aggelochori e Neri, com guarnições nas casas para combate em ambiente fechado. Não há comandante da NATO: o C2ISTAR dá à sua equipe uma tarefa por vez, só dos trabalhos de equipe pequena (assassinato, sabotagem, demolição, resgate, escuta, limpeza de infantaria e ataques), e soldados inimigos derrotados podem se render e ser interrogados para obter informações. Coloque você e seus jogadores como NATO no posto avançado. Em outro mapa, mova CSAT_AREA sobre uma cidade.</Portuguese>
+    <Russian>Небольшая команда NATO на аванпосту к востоку от Kavala, куда вы кладёте пресет. CSAT удерживает Kavala, Aggelochori и Neri, с гарнизонами в домах для боя в закрытых помещениях. Командира NATO нет: C2ISTAR выдаёт вашей команде по одной задаче только из числа заданий для малых групп (ликвидация, диверсия, подрыв, спасение, прослушка, зачистка пехоты и рейды), а разбитые вражеские солдаты могут сдаться, и их можно допросить ради разведданных. Поставьте себя и своих игроков за NATO на аванпосту. На другой карте переместите CSAT_AREA на город.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_NAME_GROUND_CONVOY">
+    <English>Ground convoy: transport, escort and recruits</English>
+    <Chinesesimp>地面车队：运输、护送和招募</Chinesesimp>
+    <Chinese>地面車隊：運輸、護衛與新兵</Chinese>
+    <Spanish>Convoy terrestre: transporte, escolta y reclutas</Spanish>
+    <French>Convoi terrestre: transport, escorte et recrues</French>
+    <Portuguese>Comboio terrestre: transporte, escolta e recrutas</Portuguese>
+    <Russian>Наземный конвой: транспорт, сопровождение и рекруты</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_DESC_GROUND_CONVOY">
+    <English>NATO fights north from Camp Tempest, where you drop the preset, towards CSAT's ground round Camp Rogain. Your players have two crewed vehicles on the Combat Support tablet, a HEMTT truck to carry them and an armed Hunter to escort it, and both check the road ahead for IEDs. Agia Marina, on the road north, is seeded with IEDs. Players can recruit soldiers and a Hunter from NATO's force pool. Sync the Recruitment module to a flagpole or crate at the camp before you play: a preset can't carry objects. The vehicles appear exactly where their modules sit, so on another map move those two modules to open, flat ground beside a road.</English>
+    <Chinesesimp>NATO 从 Tempest 营地（你放置预设的地方）向北作战，对付 Rogain 营地一带的 CSAT 地盘。你的玩家在 战斗支援 平板上有两辆配有乘员的载具：一辆用来载人的 HEMTT 卡车，和一辆负责护送的武装 Hunter，两者都会检查前方道路上有没有 IED。北边道路上的 Agia Marina 布有 IED。玩家可以从 NATO 的兵力池招募士兵和一辆 Hunter。游玩前请把 Recruitment 模块同步到营地的旗杆或箱子上：预设无法携带物体。载具恰好出现在它们的模块所在的位置，所以在其他地图上，请把这两个模块移到道路旁开阔平坦的地面上。</Chinesesimp>
+    <Chinese>NATO 從你放下預設組的 Camp Tempest 往北作戰，攻向 CSAT 在 Camp Rogain 一帶的地盤。你的玩家在 戰鬥支援 平板上有兩輛有人駕駛的載具：一輛載人的 HEMTT 卡車，和一輛護衛它的武裝 Hunter，兩者都會檢查前方道路是否有 IED。北上道路上的 Agia Marina 佈滿了 IED。玩家可以從 NATO 的兵力池招募士兵和一輛 Hunter。遊玩之前，請先把 Recruitment 模組同步到營地的旗桿或箱子：預設組無法攜帶物件。載具會剛好出現在它們的模組所在的位置，所以在其他地圖上，請把這兩個模組移到道路旁開闊平坦的地面。</Chinese>
+    <Spanish>NATO combate hacia el norte desde Camp Tempest, donde sueltas el preset, hacia el terreno de CSAT alrededor de Camp Rogain. Tus jugadores tienen dos vehículos tripulados en la tableta de Apoyo de combate, un camión HEMTT para llevarlos y un Hunter armado para escoltarlo, y ambos comprueban si hay IED en la carretera por delante. Agia Marina, en la carretera hacia el norte, está sembrada de IED. Los jugadores pueden reclutar soldados y un Hunter de la reserva de fuerzas de NATO. Sincroniza el módulo Reclutamiento con un asta de bandera o una caja en el campamento antes de jugar: un preset no puede llevar objetos. Los vehículos aparecen exactamente donde están sus módulos, así que en otro mapa mueve esos dos módulos a terreno abierto y llano junto a una carretera.</Spanish>
+    <French>NATO combat vers le nord depuis le Camp Tempest, où vous déposez le préréglage, en direction du terrain de CSAT autour du Camp Rogain. Vos joueurs ont deux véhicules équipés sur la tablette Soutien de combat, un camion HEMTT pour les transporter et un Hunter armé pour l'escorter, et tous deux surveillent la route devant eux pour repérer les IED. Agia Marina, sur la route du nord, est parsemée d'IED. Les joueurs peuvent recruter des soldats et un Hunter dans la réserve de forces de NATO. Synchronisez le module Recrutement avec un mât de drapeau ou une caisse au camp avant de jouer: un préréglage ne peut pas contenir d'objets. Les véhicules apparaissent exactement là où se trouvent leurs modules, donc sur une autre carte, déplacez ces deux modules sur un terrain dégagé et plat à côté d'une route.</French>
+    <Portuguese>A NATO luta rumo ao norte a partir do Camp Tempest, onde você solta a predefinição, em direção ao terreno da CSAT perto do Camp Rogain. Os seus jogadores têm dois veículos tripulados no tablet de Apoio de Combate, um caminhão HEMTT para transportá-los e um Hunter armado para escoltá-lo, e os dois verificam a estrada à frente em busca de IEDs. Agia Marina, na estrada ao norte, está semeada de IEDs. Os jogadores podem recrutar soldados e um Hunter da reserva de forças da NATO. Sincronize o módulo Recrutamento com um mastro de bandeira ou uma caixa no acampamento antes de jogar: uma predefinição não carrega objetos. Os veículos aparecem exatamente onde os módulos deles estão, então em outro mapa mova esses dois módulos para terreno aberto e plano ao lado de uma estrada.</Portuguese>
+    <Russian>NATO наступает на север от Camp Tempest, куда вы кладёте пресет, к позициям CSAT вокруг Camp Rogain. У ваших игроков две машины с экипажем на планшете Боевая поддержка: грузовик HEMTT для перевозки и вооружённый Hunter для сопровождения, и обе проверяют дорогу впереди на наличие СВУ. Agia Marina на дороге на север заминирована СВУ. Игроки могут вербовать солдат и Hunter из пула сил NATO. Перед игрой синхронизируйте модуль Вербовка с флагштоком или ящиком в лагере: пресет не может нести объекты. Машины появляются точно там, где стоят их модули, поэтому на другой карте переставьте эти два модуля на открытое ровное место возле дороги.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_NAME_COMBINED_ARMS">
+    <English>Combined arms assault: guns, armour and infantry</English>
+    <Chinesesimp>联合兵种突击：火炮、装甲和步兵</Chinesesimp>
+    <Chinese>聯合兵種突擊：火砲、裝甲與步兵</Chinese>
+    <Spanish>Asalto de armas combinadas: cañones, blindados e infantería</Spanish>
+    <French>Assaut interarmes: canons, blindés et infanterie</French>
+    <Portuguese>Assalto de armas combinadas: canhões, blindados e infantaria</Portuguese>
+    <Russian>Общевойсковой штурм: орудия, бронетехника и пехота</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_DESC_COMBINED_ARMS">
+    <English>NATO attacks CSAT-held ground the way a real force would, with everything arriving at once. NATO's commander, set to Invasion, starts from a forward base where you drop the preset, with infantry, trucks, IFVs, tanks and a battery of guns. Its attacks arrive together, and it calls its guns down on an objective's defenders before it sends the assault in. CSAT's commander, set to Occupation, holds the military objectives inside the ENEMY_AREA marker with its own guns, answers back, and sends patrols out between its objectives. Place yourself and your players as NATO at the base. The area comes with the preset, so it works on any map: move it over a base or airfield to choose what is being fought for.</English>
+    <Chinesesimp>NATO 像真正的军队那样进攻 CSAT 占领的地盘，所有力量同时到达。NATO 的指挥官设为 入侵，从你放置预设的前进基地出发，拥有步兵、卡车、IFV、坦克和一个炮兵连。它的进攻同时到达，并且在派出突击部队之前，先用火炮轰击目标的守军。CSAT 的指挥官设为 占领，用自己的火炮据守 ENEMY_AREA 标记内的军事目标，会还击，并在目标之间派出巡逻队。把你自己和你的玩家放在基地，作为 NATO。区域随预设一起提供，所以它适用于任何地图：把它移到某个基地或机场上，就能选定争夺的对象。</Chinesesimp>
+    <Chinese>NATO 像真正的部隊那樣進攻 CSAT 占領的地盤，所有兵力同時抵達。NATO 的指揮官設為 入侵，從你放下預設組的前進基地出發，配有步兵、卡車、IFV、戰車和一個砲兵連。它的攻擊會同時抵達，並且在派出突擊之前，先用火砲轟擊目標的守軍。CSAT 的指揮官設為 佔領，用自己的火砲據守 ENEMY_AREA 標記內的軍事目標，會還擊，並在目標之間派出巡邏隊。把你自己和你的玩家放在基地，作為 NATO。這個區域隨預設組一起帶來，所以在任何地圖上都能用：把它移到基地或機場上方，就能決定爭奪的對象。</Chinese>
+    <Spanish>NATO ataca el terreno en poder de CSAT como lo haría una fuerza real, con todo llegando a la vez. El comandante de NATO, en Invasión, parte de una base avanzada donde sueltas el preset, con infantería, camiones, IFV, tanques y una batería de cañones. Sus ataques llegan juntos, y hace caer sus cañones sobre los defensores de un objetivo antes de lanzar el asalto. El comandante de CSAT, en Ocupación, controla los objetivos militares dentro del marcador ENEMY_AREA con sus propios cañones, responde al fuego y envía patrullas entre sus objetivos. Colócate a ti y a tus jugadores como NATO en la base. El área viene con el preset, así que funciona en cualquier mapa: muévela sobre una base o un aeródromo para elegir por qué se lucha.</Spanish>
+    <French>NATO attaque le terrain tenu par CSAT comme le ferait une vraie force, tout arrivant en même temps. Le commandant de NATO, réglé sur Invasion, part d'une base avancée où vous déposez le préréglage, avec de l'infanterie, des camions, des IFV, des chars et une batterie de canons. Ses attaques arrivent ensemble, et il fait pilonner les défenseurs d'un objectif avant d'envoyer l'assaut. Le commandant de CSAT, réglé sur Occupation, tient les objectifs militaires dans le marqueur ENEMY_AREA avec ses propres canons, riposte et envoie des patrouilles entre ses objectifs. Placez-vous, vous et vos joueurs, en NATO sur la base. La zone vient avec le préréglage, donc il fonctionne sur n'importe quelle carte: déplacez-la sur une base ou un aérodrome pour choisir ce pour quoi on se bat.</French>
+    <Portuguese>A NATO ataca o terreno controlado pela CSAT como uma força de verdade faria, com tudo chegando ao mesmo tempo. O comandante da NATO, em Invasão, parte de uma base avançada onde você solta a predefinição, com infantaria, caminhões, IFVs, tanques e uma bateria de canhões. Os ataques dele chegam juntos, e ele chama os canhões sobre os defensores de um objetivo antes de enviar o assalto. O comandante da CSAT, em Ocupação, mantém os objetivos militares dentro do marcador ENEMY_AREA com os próprios canhões, responde ao fogo e envia patrulhas entre os objetivos. Coloque você e seus jogadores como NATO na base. A área vem com a predefinição, então funciona em qualquer mapa: mova-a sobre uma base ou aeródromo para escolher o que está em disputa.</Portuguese>
+    <Russian>NATO атакует удерживаемую CSAT землю так, как это делали бы настоящие силы: всё прибывает одновременно. Командир NATO в режиме Вторжение стартует с передовой базы, куда вы кладёте пресет, с пехотой, грузовиками, БМП, танками и батареей орудий. Его атаки идут одновременно, а перед штурмом он обрушивает орудия на защитников объекта. Командир CSAT в режиме Оккупация удерживает военные объекты внутри маркера ENEMY_AREA своими орудиями, отвечает огнём и высылает патрули между объектами. Поставьте себя и своих игроков за NATO на базе. Область идёт вместе с пресетом, так что он работает на любой карте: переместите её на базу или аэродром, чтобы выбрать, за что идёт бой.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_NAME_HUNT_RECRUITERS">
+    <English>Hunt the recruiters: NATO against FIA</English>
+    <Chinesesimp>猎杀招募者：NATO 对 FIA</Chinesesimp>
+    <Chinese>獵殺招募者：NATO 對抗 FIA</Chinese>
+    <Spanish>Caza a los reclutadores: NATO contra FIA</Spanish>
+    <French>Traquer les recruteurs: NATO contre FIA</French>
+    <Portuguese>Caça aos recrutadores: NATO contra a FIA</Portuguese>
+    <Russian>Охота на вербовщиков: NATO против FIA</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_DESC_HUNT_RECRUITERS">
+    <English>FIA insurgents hold the towns inside FIA_AREA, about 2 km north of where you drop the preset, and every one of their recruitment HQs has a recruiter in it with two guards, who walks the town looking for recruits while you are near. Kill a recruiter and his town skips its next recruitment; leave him and it recruits faster. FIA sends suicide bombers at players it spots, and IEDs wait in the towns. NATO works out of a small base at the drop point, with a prison marker (prison_base) where captured insurgents can be questioned for more. Place yourself and your players as NATO at the base. The areas come with the preset, so it works on any map with towns: drag FIA_AREA over the towns you want to clear.</English>
+    <Chinesesimp>FIA 叛乱分子据守 FIA_AREA 内的城镇，位于你放置预设处以北约 2 公里，每个招募总部里都有一名招募者和两名守卫，只要你在附近，招募者就在城里走动寻找新兵。杀死招募者，他所在的城镇就会跳过下一次招募；放过他，那里招募得更快。FIA 会派自杀炸弹客袭击被它发现的玩家，城镇里还埋着 IED。NATO 在放置点的一个小基地行动，有一个监狱标记（prison_base），被俘的叛乱分子可以在那里受审，榨出更多情报。把你自己和你的玩家放在基地，作为 NATO。区域随预设一起提供，所以它适用于任何有城镇的地图：把 FIA_AREA 拖到你想清剿的城镇上。</Chinesesimp>
+    <Chinese>FIA 叛軍占領 FIA_AREA 內的城鎮，位於你放下預設組的位置以北約 2 公里，他們每個招募總部裡都有一名招募者和兩名護衛，當你在附近時，招募者會在城裡走動尋找新兵。殺死招募者，那座城鎮就會跳過下一次招募；放過他，招募就會加快。FIA 會派自殺炸彈客攻擊它發現的玩家，城鎮裡還埋伏著 IED。NATO 在投放點的一座小基地活動，基地有一個監獄標記（prison_base），被俘的叛軍可以在那裡接受訊問以取得更多情報。把你自己和你的玩家放在基地，作為 NATO。這些區域隨預設組一起帶來，所以在任何有城鎮的地圖上都能用：把 FIA_AREA 拖到你想肅清的城鎮上方。</Chinese>
+    <Spanish>Los insurgentes de FIA controlan los pueblos dentro de FIA_AREA, a unos 2 km al norte de donde sueltas el preset, y cada uno de sus HQ de reclutamiento tiene un reclutador con dos guardias, que recorre el pueblo buscando reclutas mientras estás cerca. Mata a un reclutador y su pueblo se salta su siguiente reclutamiento; déjalo vivo y recluta más rápido. FIA envía terroristas suicidas contra los jugadores que detecta, y hay IED esperando en los pueblos. NATO opera desde una pequeña base en el punto de suelta, con un marcador de prisión (prison_base) donde los insurgentes capturados pueden ser interrogados para sacarles más. Colócate a ti y a tus jugadores como NATO en la base. Las áreas vienen con el preset, así que funciona en cualquier mapa con pueblos: arrastra FIA_AREA sobre los pueblos que quieras despejar.</Spanish>
+    <French>Les insurgés FIA tiennent les villes dans FIA_AREA, à environ 2 km au nord de l'endroit où vous déposez le préréglage, et chacun de leurs QG de recrutement abrite un recruteur avec deux gardes, qui parcourt la ville à la recherche de recrues tant que vous êtes proche. Tuez un recruteur et sa ville saute son prochain recrutement; laissez-le vivre et elle recrute plus vite. FIA envoie des kamikazes sur les joueurs qu'elle repère, et des IED attendent dans les villes. NATO opère depuis une petite base au point de largage, avec un marqueur de prison (prison_base) où les insurgés capturés peuvent être interrogés pour en apprendre plus. Placez-vous, vous et vos joueurs, en NATO sur la base. Les zones viennent avec le préréglage, donc il fonctionne sur toute carte avec des villes: faites glisser FIA_AREA sur les villes à nettoyer.</French>
+    <Portuguese>Os insurgentes da FIA mantêm as cidades dentro de FIA_AREA, cerca de 2 km ao norte de onde você solta a predefinição, e cada QG de recrutamento deles tem um recrutador com dois guardas, que percorre a cidade em busca de recrutas enquanto você está por perto. Mate um recrutador e a cidade dele pula o próximo recrutamento; deixe-o vivo e ela recruta mais rápido. A FIA envia homens-bomba contra jogadores que avista, e há IEDs à espera nas cidades. A NATO opera de uma base pequena no ponto de lançamento, com um marcador de prisão (prison_base) onde insurgentes capturados podem ser interrogados para obter mais informações. Coloque você e seus jogadores como NATO na base. As áreas vêm com a predefinição, então funciona em qualquer mapa com cidades: arraste FIA_AREA sobre as cidades que você quer limpar.</Portuguese>
+    <Russian>Повстанцы FIA удерживают города внутри FIA_AREA, примерно в 2 км к северу от точки, куда вы кладёте пресет, и в каждом их вербовочном штабе сидит вербовщик с двумя охранниками, который ходит по городу в поисках рекрутов, пока вы рядом. Убейте вербовщика, и его город пропустит следующий набор; оставьте его в живых, и набор пойдёт быстрее. FIA посылает смертников на замеченных игроков, а в городах ждут СВУ. NATO действует из небольшой базы в точке высадки с маркером тюрьмы (prison_base), где пленных повстанцев можно допросить, чтобы узнать больше. Поставьте себя и своих игроков за NATO на базе. Области идут вместе с пресетом, так что он работает на любой карте с городами: перетащите FIA_AREA на города, которые хотите зачистить.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_NAME_FOB_OUTPOST">
+    <English>Forward bases: build and hold FOBs</English>
+    <Chinesesimp>前进基地：建造并据守 FOB</Chinesesimp>
+    <Chinese>前進基地：建造並守住 FOB</Chinese>
+    <Spanish>Bases avanzadas: construye y mantén FOB</Spanish>
+    <French>Bases avancées: construire et tenir des FOB</French>
+    <Portuguese>Bases avançadas: construa e mantenha FOBs</Portuguese>
+    <Russian>Передовые базы: стройте и удерживайте FOB</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_DESC_FOB_OUTPOST">
+    <English>NATO holds the airfield where you drop the preset; CSAT holds the middle and east of the island. Your players push out by deploying their own forward operating bases: drop a FOB kit, build fortifications, supply points, static weapons and later vehicles from the FOB's supply, upgrade it to tier 3 for a garrison and a respawn point, and keep it supplied by Military Logistics trucks or crates. CSAT's commander goes after a FOB once its men find it, and can take one that is left undefended. Sync any object at the airfield, a crate or a flagpole, to the Player FOBs module before you play: that object is the Field HQ where players get FOB kits and supply crates, and a preset can't carry objects.</English>
+    <Chinesesimp>NATO 据守你放置预设的机场；CSAT 据守岛的中部和东部。你的玩家通过部署自己的前进作战基地向外推进：放下 FOB 套件，用 FOB 的补给建造工事、补给点、固定武器，之后还有载具，把它升到 3 级可获得驻军和重生点，并靠军事后勤的卡车或箱子保持补给。CSAT 的指挥官一旦手下发现某个 FOB 就会进攻它，无人防守的 FOB 会被夺走。游玩前，请把机场里的任意物体（箱子或旗杆）同步到 玩家 FOB 模块：这个物体就是 Field HQ，玩家在那里领取 FOB 套件和补给箱，而预设无法携带物体。</Chinesesimp>
+    <Chinese>NATO 據守你放下預設組的機場；CSAT 據守島嶼的中部和東部。你的玩家藉由部署自己的前進作戰基地向外推進：放下 FOB 套件，用 FOB 的補給建造防禦工事、補給點、固定武器，之後還有載具，把它升級到第 3 級以獲得守軍和重生點，並靠軍事後勤的卡車或箱子持續補給。CSAT 的指揮官一旦手下發現 FOB 就會攻擊它，而無人防守的 FOB 可能被奪走。遊玩之前，請先把機場上任何一個物件（箱子或旗桿）同步到 玩家 FOB 模組：那個物件就是玩家領取 FOB 套件和補給箱的 Field HQ，而預設組無法攜帶物件。</Chinese>
+    <Spanish>NATO controla el aeródromo donde sueltas el preset; CSAT controla el centro y el este de la isla. Tus jugadores avanzan desplegando sus propias bases de operaciones avanzadas: suelta un kit de FOB, construye fortificaciones, puntos de suministro, armas estáticas y, más adelante, vehículos con el suministro del FOB, mejóralo al nivel 3 para tener guarnición y un punto de reaparición, y mantenlo abastecido con camiones o cajas de Logística militar. El comandante de CSAT va a por un FOB en cuanto sus hombres lo encuentran, y puede tomar uno que se deje sin defensa. Sincroniza cualquier objeto del aeródromo, una caja o un asta de bandera, con el módulo FOB de jugadores antes de jugar: ese objeto es el HQ de campaña donde los jugadores consiguen kits de FOB y cajas de suministros, y un preset no puede llevar objetos.</Spanish>
+    <French>NATO tient l'aérodrome où vous déposez le préréglage; CSAT tient le centre et l'est de l'île. Vos joueurs avancent en déployant leurs propres bases d'opérations avancées: déposez un kit FOB, construisez fortifications, points de ravitaillement, armes statiques et plus tard des véhicules grâce au ravitaillement du FOB, améliorez-le au niveau 3 pour une garnison et un point de réapparition, et gardez-le ravitaillé par des camions ou des caisses de la Logistique militaire. Le commandant de CSAT s'en prend à un FOB dès que ses hommes le trouvent, et peut en prendre un laissé sans défense. Synchronisez un objet de l'aérodrome, une caisse ou un mât de drapeau, avec le module FOB des joueurs avant de jouer: cet objet est le Field HQ où les joueurs prennent kits FOB et caisses de ravitaillement, et un préréglage ne peut pas contenir d'objets.</French>
+    <Portuguese>A NATO mantém o aeródromo onde você solta a predefinição; a CSAT mantém o centro e o leste da ilha. Os seus jogadores avançam implantando as próprias bases operacionais avançadas: solte um kit de FOB, construa fortificações, pontos de suprimento, armas estáticas e depois veículos com o suprimento da FOB, melhore-a ao nível 3 para ter uma guarnição e um ponto de respawn, e mantenha-a abastecida com caminhões ou caixas da Logística militar. O comandante da CSAT vai atrás de uma FOB assim que os homens dele a encontram, e pode tomar uma que fique sem defesa. Sincronize qualquer objeto no aeródromo, uma caixa ou um mastro de bandeira, com o módulo FOBs do jogador antes de jogar: esse objeto é o Field HQ onde os jogadores pegam kits de FOB e caixas de suprimento, e uma predefinição não carrega objetos.</Portuguese>
+    <Russian>NATO удерживает аэродром, куда вы кладёте пресет; CSAT удерживает центр и восток острова. Ваши игроки продвигаются вперёд, развёртывая собственные передовые базы: поставьте комплект FOB, стройте укрепления, пункты снабжения, стационарное оружие и позже машины из снабжения FOB, улучшите её до уровня 3 ради гарнизона и точки возрождения и поддерживайте снабжение грузовиками или ящиками модуля «Военная логистика». Командир CSAT идёт на FOB, как только его люди её найдут, и может захватить ту, что осталась без защиты. Перед игрой синхронизируйте с модулем «FOB игроков» любой объект на аэродроме, ящик или флагшток: этот объект становится Field HQ, где игроки получают комплекты FOB и ящики снабжения, а пресет не может нести объекты.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_NAME_FRONTLINE">
+    <English>Frontline: NATO and CSAT dig in along a moving front</English>
+    <Chinesesimp>前线：NATO 与 CSAT 沿移动的前线挖壕固守</Chinesesimp>
+    <Chinese>前線：NATO 與 CSAT 沿移動的前線挖壕固守</Chinese>
+    <Spanish>LÍNEA DEL FRENTE: NATO y CSAT se atrincheran a lo largo de un frente móvil</Spanish>
+    <French>LIGNE DE FRONT: l'OTAN et le CSAT se retranchent le long d'un front mouvant</French>
+    <Portuguese>LINHA DE FRENTE: NATO e CSAT se entrincheiram ao longo de uma frente móvel</Portuguese>
+    <Russian>ЛИНИЯ ФРОНТА: NATO и CSAT окапываются вдоль подвижного фронта</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_DESC_FRONTLINE">
+    <English>NATO and CSAT face each other across a front line. Each side has an AI Commander set to Frontline and a Military Placement holding the military objectives in its area: NATO_AREA about 2.5 km west of where you drop the preset and CSAT_AREA 2.5 km east. Both placements are synced to both commanders, so each knows what the other holds. The front is where their ground meets: it moves as objectives change hands, and the C2ISTAR module draws it on each side's map. Both commanders dig in: a trench in front of the 2 objectives nearest the enemy, and trenches up to 40 m long, 150 m behind the line, once it has stood still for 15 minutes, with a wire belt. Base game only. The areas come with the preset, so it works on any map big enough for both, as long as each area has military sites in it.</English>
+    <Chinesesimp>NATO 与 CSAT 隔着一条前线对峙。每一方都有一个设为 前线 的 AI 指挥官，以及一个掌握其区域内军事目标的 军事部署：NATO_AREA 位于预设放置点以西约 2.5 km，CSAT_AREA 位于以东 2.5 km。两个部署模块 都与两位指挥官同步，因此双方都知道对方占据了什么。前线就在双方地盘相接处：目标易手时它会移动，C2ISTAR 模块会把它画在每一方的地图上。两位指挥官都会挖壕固守：在离敌人最近的 2 个目标前挖一条战壕，前线静止 15 分钟后，在线后 150 m 处挖最长 40 m 的战壕，并设铁丝网带。仅限原版游戏。区域随预设一起提供，因此只要地图足够容纳两个区域、且每个区域内有军事地点，就能使用。</Chinesesimp>
+    <Chinese>NATO 與 CSAT 隔著一條前線對峙。每一方都有一個設為 前線 的 AI 指揮官，以及一個掌握其區域內軍事目標的 軍事部署：NATO_AREA 位於預設組放置點以西約 2.5 km，CSAT_AREA 位於以東 2.5 km。兩個部署模組 都與兩位指揮官同步，因此雙方都知道對方佔據了什麼。前線就在雙方地盤相接處：目標易手時它會移動，C2ISTAR 模組會把它畫在每一方的地圖上。兩位指揮官都會挖壕固守：在離敵人最近的 2 個目標前挖一條戰壕，前線靜止 15 分鐘後，在線後 150 m 處挖最長 40 m 的戰壕，並設鐵絲網帶。僅限原版遊戲。區域隨預設組一起提供，因此只要地圖足夠容納兩個區域、且每個區域內有軍事地點，就能使用。</Chinese>
+    <Spanish>NATO y CSAT se enfrentan a través de una línea de frente. Cada bando tiene un Comandante IA en Línea del frente y un módulo de Colocación militar con los objetivos militares de su zona: NATO_AREA a unos 2.5 km al oeste de donde sueltas el preset y CSAT_AREA a 2.5 km al este. Ambos módulos de colocación están sincronizados con ambos comandantes, así que cada uno sabe lo que tiene el otro. El frente está donde se tocan sus terrenos: se mueve cuando los objetivos cambian de manos, y el módulo C2ISTAR lo dibuja en el mapa de cada bando. Ambos comandantes se atrincheran: una trinchera delante de los 2 objetivos más cercanos al enemigo, y trincheras de hasta 40 m, 150 m detrás de la línea, cuando lleva 15 minutos quieta, con un cinturón de alambre. Solo juego base. Las zonas vienen con el preset, así que funciona en cualquier mapa con sitio para ambas, siempre que cada zona tenga sitios militares.</Spanish>
+    <French>L'OTAN et le CSAT se font face de part et d'autre d'une ligne de front. Chaque camp a un Commandant IA en Ligne de front et un Déploiement militaire qui tient les objectifs militaires de sa zone: NATO_AREA à environ 2.5 km à l'ouest de l'endroit où vous posez le préréglage et CSAT_AREA à 2.5 km à l'est. Les deux modules de placement sont synchronisés avec les deux commandants, donc chacun sait ce que tient l'autre. Le front est là où leurs terrains se touchent: il bouge quand les objectifs changent de mains, et le module C2ISTAR le trace sur la carte de chaque camp. Les deux commandants se retranchent: une tranchée devant les 2 objectifs les plus proches de l'ennemi, et des tranchées de 40 m de long au plus, 150 m derrière la ligne, une fois immobile depuis 15 minutes, avec une ceinture de barbelés. Jeu de base uniquement. Les zones viennent avec le préréglage, donc il marche sur toute carte assez grande pour les deux, tant que chaque zone a des sites militaires.</French>
+    <Portuguese>NATO e CSAT se enfrentam através de uma linha de frente. Cada lado tem um Comandante IA em Linha de frente e um módulo de Posicionamento militar com os objetivos militares da sua área: NATO_AREA a cerca de 2.5 km a oeste de onde você solta a predefinição e CSAT_AREA a 2.5 km a leste. Os dois módulos de posicionamento estão sincronizados com os dois comandantes, então cada um sabe o que o outro tem. A frente fica onde os terrenos se encontram: ela se move quando os objetivos mudam de mãos, e o módulo C2ISTAR a desenha no mapa de cada lado. Os dois comandantes se entrincheiram: uma trincheira à frente dos 2 objetivos mais próximos do inimigo, e trincheiras de até 40 m, 150 m atrás da linha, depois que ela fica parada por 15 minutos, com um cinturão de arame. Só jogo base. As áreas vêm com a predefinição, então funciona em qualquer mapa grande o bastante para as duas, desde que cada área tenha locais militares.</Portuguese>
+    <Russian>NATO и CSAT стоят друг против друга по линии фронта. У каждой стороны есть ИИ-командир в режиме Линия фронта и Военное размещение с военными объектами своей зоны: NATO_AREA примерно в 2.5 км к западу от места, где вы ставите пресет, и CSAT_AREA в 2.5 км к востоку. Оба модуля размещения синхронизированы с обоими командирами, так что каждый знает, что держит другой. Фронт проходит там, где сходятся их земли: он движется, когда объекты переходят из рук в руки, а модуль C2ISTAR рисует его на карте каждой стороны. Оба командира окапываются: окоп перед 2 объектами, ближайшими к противнику, и окопы длиной до 40 м в 150 м за линией, когда она простоит 15 минут, с поясом проволоки. Только базовая игра. Зоны идут вместе с пресетом, поэтому он работает на любой карте, где хватит места для обеих, если в каждой зоне есть военные объекты.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_NAME_INSURGENCY_FIA_AGAINST_NATO">
+    <English>Insurgency campaign: FIA against NATO</English>
+    <Chinesesimp>叛乱战役：FIA 对 NATO</Chinesesimp>
+    <Chinese>叛亂戰役：FIA 對抗 NATO</Chinese>
+    <Spanish>Campaña de insurgencia: FIA contra NATO</Spanish>
+    <French>Campagne d'insurrection: FIA contre NATO</French>
+    <Portuguese>Campanha de insurgência: FIA contra NATO</Portuguese>
+    <Russian>Кампания повстанцев: FIA против NATO</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_DESC_INSURGENCY_FIA_AGAINST_NATO">
+    <English>FIA insurgents hold the towns inside FIA_AREA, 2 to 3 km north of where you drop the preset, and NATO works out of a forward base at the drop point. On Altis it drops at the main airbase, and the area covers Gravia, Telos and Athira. The insurgency starts with 2 recruitment HQs, a weapons depot, an IED factory and 2 IED areas, and keeps recruiting from the civilians for as long as an HQ stands, up to 40 groups and vehicles. The civilians start out wary of NATO and can be questioned for intel. NATO's commander, set to Occupation, moves in on the towns. Place yourself and your players as NATO at the base. The area comes with the preset, so it works on any map with towns: drag FIA_AREA over the towns you want fought over. Saving is on: the profiles, both commanders and player saves are kept, with an autosave every 15 minutes. By Mendigoo, adjusted by the ALiVE team: vanilla FIA in place of Tura, and a smaller FIA_AREA.</English>
+    <Chinesesimp>FIA 叛乱分子据守 FIA_AREA 内的城镇，位于你放置预设处以北 2 到 3 公里，NATO 则在放置点的一个前进基地行动。在 Altis 上，它落在主空军基地，区域覆盖 Gravia、Telos 和 Athira。叛乱一开始就有 2 个招募总部、一个武器库、一个 IED 工厂和 2 个 IED 区域，只要有一个总部还在，就会不断从平民中招募，最多达到 40 个小组和载具。平民一开始对 NATO 心存戒备，可以被盘问以获取情报。NATO 的指挥官设为 占领，向各城镇推进。把你自己和你的玩家放在基地，作为 NATO。区域随预设一起提供，所以它适用于任何有城镇的地图：把 FIA_AREA 拖到你想争夺的城镇上。存档已开启：profile、两位指挥官和玩家存档都会保留，每 15 分钟自动保存一次。作者 Mendigoo，由 ALiVE 团队调整：用原版 FIA 取代 Tura，并缩小了 FIA_AREA。</Chinesesimp>
+    <Chinese>FIA 叛軍占領 FIA_AREA 內的城鎮，位於你放下預設組的位置以北 2 到 3 公里，NATO 則在投放點的前進基地活動。在 Altis 上，它會投放在主要空軍基地，區域涵蓋 Gravia、Telos 和 Athira。叛亂一開始有 2 個招募總部、一個武器庫、一座 IED 工廠和 2 個 IED 區域，只要總部還在，就會持續從平民中招募，最多達 40 個小組和載具。平民一開始就對 NATO 保持戒心，可以接受訊問以取得情報。NATO 的指揮官設為 佔領，向各城鎮推進。把你自己和你的玩家放在基地，作為 NATO。這個區域隨預設組一起帶來，所以在任何有城鎮的地圖上都能用：把 FIA_AREA 拖到你想爭奪的城鎮上方。存檔已開啟：profile、兩位指揮官和玩家存檔都會保存，每 15 分鐘自動存檔一次。作者 Mendigoo，由 ALiVE 團隊調整：以原版 FIA 取代 Tura，並縮小了 FIA_AREA。</Chinese>
+    <Spanish>Los insurgentes de FIA controlan los pueblos dentro de FIA_AREA, de 2 a 3 km al norte de donde sueltas el preset, y NATO opera desde una base avanzada en el punto de suelta. En Altis cae en la base aérea principal, y el área cubre Gravia, Telos y Athira. La insurgencia empieza con 2 HQ de reclutamiento, un depósito de armas, una fábrica de IED y 2 áreas de IED, y sigue reclutando entre los civiles mientras haya un HQ en pie, hasta 40 grupos y vehículos. Los civiles empiezan recelosos de NATO y pueden ser interrogados para obtener inteligencia. El comandante de NATO, en Ocupación, avanza sobre los pueblos. Colócate a ti y a tus jugadores como NATO en la base. El área viene con el preset, así que funciona en cualquier mapa con pueblos: arrastra FIA_AREA sobre los pueblos que quieras disputar. El guardado está activado: se conservan los perfiles, ambos comandantes y los guardados de jugador, con un autoguardado cada 15 minutos. De Mendigoo, ajustado por el equipo de ALiVE: FIA de vanilla en lugar de Tura, y un FIA_AREA más pequeño.</Spanish>
+    <French>Les insurgés FIA tiennent les villes dans FIA_AREA, à 2 à 3 km au nord de l'endroit où vous déposez le préréglage, et NATO opère depuis une base avancée au point de largage. Sur Altis, il tombe sur la base aérienne principale, et la zone couvre Gravia, Telos et Athira. L'insurrection démarre avec 2 QG de recrutement, un dépôt d'armes, une fabrique d'IED et 2 zones d'IED, et continue de recruter parmi les civils tant qu'un QG tient, jusqu'à 40 groupes et véhicules. Les civils se méfient de NATO au départ et peuvent être interrogés pour obtenir des renseignements. Le commandant de NATO, réglé sur Occupation, se rapproche des villes. Placez-vous, vous et vos joueurs, en NATO sur la base. La zone vient avec le préréglage, donc il fonctionne sur toute carte avec des villes: faites glisser FIA_AREA sur les villes dont vous voulez vous disputer le contrôle. La sauvegarde est activée: les profils, les deux commandants et les sauvegardes des joueurs sont conservés, avec une sauvegarde automatique toutes les 15 minutes. Par Mendigoo, adapté par l'équipe ALiVE: FIA de base à la place de Tura, et une FIA_AREA plus petite.</French>
+    <Portuguese>Os insurgentes da FIA mantêm as cidades dentro de FIA_AREA, de 2 a 3 km ao norte de onde você solta a predefinição, e a NATO opera de uma base avançada no ponto de lançamento. Em Altis, ela cai na base aérea principal, e a área cobre Gravia, Telos e Athira. A insurgência começa com 2 QGs de recrutamento, um depósito de armas, uma fábrica de IEDs e 2 áreas de IED, e continua recrutando entre os civis enquanto um QG estiver de pé, até 40 grupos e veículos. Os civis começam desconfiados da NATO e podem ser interrogados para obter informações. O comandante da NATO, em Ocupação, avança sobre as cidades. Coloque você e seus jogadores como NATO na base. A área vem com a predefinição, então funciona em qualquer mapa com cidades: arraste FIA_AREA sobre as cidades que você quer disputar. O salvamento está ativado: os perfis, os dois comandantes e os saves dos jogadores são mantidos, com um autosave a cada 15 minutos. Por Mendigoo, ajustado pela equipe do ALiVE: FIA padrão no lugar de Tura, e uma FIA_AREA menor.</Portuguese>
+    <Russian>Повстанцы FIA удерживают города внутри FIA_AREA, в 2–3 км к северу от точки, куда вы кладёте пресет, а NATO действует из передовой базы в точке высадки. На Altis она оказывается на главной авиабазе, а область охватывает Gravia, Telos и Athira. Мятеж начинается с 2 вербовочными штабами, складом оружия, фабрикой СВУ и 2 областями СВУ и продолжает вербовать среди гражданских, пока стоит хотя бы один штаб, до 40 групп и машин. Гражданские поначалу относятся к NATO настороженно, и их можно допросить ради разведданных. Командир NATO в режиме Оккупация движется на города. Поставьте себя и своих игроков за NATO на базе. Область идёт вместе с пресетом, так что он работает на любой карте с городами: перетащите FIA_AREA на города, за которые хотите воевать. Сохранение включено: сохраняются профили, оба командира и данные игроков, с автосохранением каждые 15 минут. Автор Mendigoo, доработано командой ALiVE: обычная FIA вместо Tura и меньшая FIA_AREA.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_NAME_ISLAND_CAMPAIGN">
+    <English>Island campaign: NATO holds the whole island, with support and saves</English>
+    <Chinesesimp>海岛战役：NATO 据守全岛，带支援和存档</Chinesesimp>
+    <Chinese>島嶼戰役：NATO 據守全島，附支援與存檔</Chinese>
+    <Spanish>Campaña de isla: NATO controla toda la isla, con apoyo y guardado</Spanish>
+    <French>Campagne insulaire: NATO tient toute l'île, avec appui et sauvegardes</French>
+    <Portuguese>Campanha de ilha: a NATO mantém a ilha inteira, com apoio e saves</Portuguese>
+    <Russian>Кампания на острове: NATO удерживает весь остров, с поддержкой и сохранениями</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_DESC_ISLAND_CAMPAIGN">
+    <English>A NATO commander that takes and holds the whole island, its forces spread across the military objectives the map index turns up, with CAS, artillery, transport and player resupply, and the campaign saved as it goes. Somewhere to start from: drop in your own playable units, or swap NATO for a faction that suits a different map. On a big map like Altis this is a heavy load for the server.</English>
+    <Chinesesimp>一名 NATO 指挥官夺取并据守整座岛，兵力分布在地图索引找出的各军事目标上，配有 CAS、炮兵、运输和玩家补给，战役随进度自动保存。一个可供起步的范例：放入你自己的可玩单位，或者把 NATO 换成适合另一张地图的阵营。在 Altis 这样的大地图上，这会给服务器带来很大负担。</Chinesesimp>
+    <Chinese>一名 NATO 指揮官奪取並據守整座島，兵力分布在地圖索引找出的各軍事目標上，配有 CAS、砲兵、運輸和玩家補給，戰役隨進度自動儲存。一個可供起步的範例：放入你自己的可玩單位，或者把 NATO 換成適合另一張地圖的派系。在 Altis 這樣的大地圖上，這會給伺服器帶來很大負擔。</Chinese>
+    <Spanish>Un comandante de NATO que toma y mantiene toda la isla, con sus fuerzas repartidas por los objetivos militares que encuentra el índice del mapa, con CAS, artillería, transporte y reabastecimiento para los jugadores, y la campaña guardada sobre la marcha. Un punto de partida: añade tus propias unidades jugables, o cambia NATO por una facción que encaje con otro mapa. En un mapa grande como Altis es una carga pesada para el servidor.</Spanish>
+    <French>Un commandant NATO qui prend et tient toute l'île, ses forces réparties sur les objectifs militaires que l'index de la carte met au jour, avec CAS, artillerie, transport et ravitaillement des joueurs, et la campagne sauvegardée au fil de l'eau. Un point de départ: ajoutez vos propres unités jouables, ou remplacez NATO par une faction adaptée à une autre carte. Sur une grande carte comme Altis, c'est une lourde charge pour le serveur.</French>
+    <Portuguese>Um comandante da NATO que toma e mantém a ilha inteira, com as forças espalhadas pelos objetivos militares que o índice do mapa encontra, com CAS, artilharia, transporte e reabastecimento dos jogadores, e a campanha salva ao longo do caminho. Um ponto de partida: coloque suas próprias unidades jogáveis, ou troque a NATO por uma facção que sirva para outro mapa. Em um mapa grande como Altis, é uma carga pesada para o servidor.</Portuguese>
+    <Russian>Командующий NATO, который захватывает и удерживает весь остров; его силы распределены по военным объектам, найденным индексом карты, с CAS, артиллерией, транспортом и пополнением снабжения для игроков, а кампания сохраняется по ходу игры. Отправная точка: добавьте своих играбельных юнитов или замените NATO фракцией, подходящей для другой карты. На большой карте вроде Altis это тяжёлая нагрузка для сервера.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_NAME_KICK_OUT_THE_OPFOR_UNITS">
+    <English>Kick out the OpFor units</English>
+    <Chinesesimp>赶走 OpFor 部队</Chinesesimp>
+    <Chinese>趕走 OpFor 部隊</Chinese>
+    <Spanish>Echar a las unidades de OpFor</Spanish>
+    <French>Chasser les unités OpFor</French>
+    <Portuguese>Expulsar as unidades OpFor</Portuguese>
+    <Russian>Выбить войска OpFor</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_DESC_KICK_OUT_THE_OPFOR_UNITS">
+    <English>NATO goes on the offensive. Its commander, set to Invasion, starts from a forward base where you drop the preset and attacks the objectives inside the ENEMY_AREA marker, nearest first, while a CSAT commander set to Occupation holds them and tries to take back what it loses. Place yourself and your players as NATO at the base. The area comes with the preset, so it works on any map: move it over a base or airfield to choose what is being fought for.</English>
+    <Chinesesimp>NATO 发起进攻。它的指挥官设为 入侵，从你放下预设的前进基地出发，由近到远攻击 ENEMY_AREA 标记内的目标，而设为 占领 的 CSAT 指挥官据守这些目标，并设法夺回失去的阵地。把你自己和玩家放在基地里当 NATO。区域随预设一起带来，所以适用于任何地图：把它移到基地或机场上，来决定争夺的目标。</Chinesesimp>
+    <Chinese>NATO 發動進攻。它的指揮官設為 入侵，從你放下預設組的前進基地出發，由近到遠進攻 ENEMY_AREA 標記內的目標；設為 佔領 的 CSAT 指揮官則守住這些目標，並試圖奪回失去的地方。把你自己和玩家放在基地當 NATO。區域隨預設組一起出現，所以適用於任何地圖：把它移到基地或機場上，就能決定要爭奪什麼。</Chinese>
+    <Spanish>NATO pasa a la ofensiva. Su comandante, en Invasión, parte de una base avanzada donde sueltas el preset y ataca los objetivos dentro del marcador ENEMY_AREA, los más cercanos primero, mientras un comandante de CSAT en Ocupación los defiende e intenta recuperar lo que pierde. Colócate tú y a tus jugadores como NATO en la base. La zona viene con el preset, así que funciona en cualquier mapa: muévela sobre una base o un aeródromo para elegir por qué se lucha.</Spanish>
+    <French>L'OTAN passe à l'offensive. Son commandant, réglé sur Invasion, part d'une base avancée où vous posez le préréglage et attaque les objectifs à l'intérieur du marqueur ENEMY_AREA, les plus proches d'abord, tandis qu'un commandant CSAT réglé sur Occupation les tient et tente de reprendre ce qu'il perd. Placez-vous, ainsi que vos joueurs, côté OTAN à la base. La zone vient avec le préréglage, donc il fonctionne sur n'importe quelle carte: déplacez-la sur une base ou un aérodrome pour choisir l'enjeu du combat.</French>
+    <Portuguese>A NATO parte para a ofensiva. Seu comandante, em Invasão, começa numa base avançada onde você solta a predefinição e ataca os objetivos dentro do marcador ENEMY_AREA, os mais próximos primeiro, enquanto um comandante CSAT em Ocupação os mantém e tenta retomar o que perde. Coloque-se e seus jogadores como NATO na base. A área vem com a predefinição, então funciona em qualquer mapa: mova-a sobre uma base ou aeródromo para escolher pelo que se luta.</Portuguese>
+    <Russian>NATO идёт в наступление. Его командир в режиме Вторжение стартует с передовой базы, где вы бросаете пресет, и атакует объекты внутри маркера ENEMY_AREA, начиная с ближайших, а командир CSAT в режиме Оккупация удерживает их и пытается вернуть потерянное. Встаньте сами и ваши игроки за NATO на базе. Район идёт вместе с пресетом, так что он работает на любой карте: переместите его на базу или аэродром, чтобы выбрать, за что идёт бой.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_NAME_NATO_HOLDS_ONE_AREA">
+    <English>One area: NATO holds an area you mark</English>
+    <Chinesesimp>单一区域：NATO 据守你标出的区域</Chinesesimp>
+    <Chinese>單一區域：NATO 據守你標記的區域</Chinese>
+    <Spanish>Un área: NATO controla un área que marcas</Spanish>
+    <French>Une zone: NATO tient une zone que vous marquez</French>
+    <Portuguese>Uma área: a NATO mantém uma área que você marca</Portuguese>
+    <Russian>Одна область: NATO удерживает обозначенный вами район</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_DESC_NATO_HOLDS_ONE_AREA">
+    <English>A NATO commander that fights inside one TAOR marker instead of across the whole island. The marker is part of the preset, so it arrives where you drop the preset and at the size it was saved with. Drag it or resize it before you start and the commander takes its objectives from the new boundary.</English>
+    <Chinesesimp>一个 NATO 指挥官，在一个 TAOR 标记内作战，而不是在整个岛上作战。这个标记是预设的一部分，所以它会出现在你放置预设的地方，大小与保存时一致。开始前拖动或调整它，指挥官就会从新的边界取得目标。</Chinesesimp>
+    <Chinese>一位在單一 TAOR 標記內作戰、而不是跨越整座島嶼的 NATO 指揮官。這個標記是預設組的一部分，所以它會出現在你放下預設組的地方，大小也和儲存時一樣。在開始前拖曳或調整它，指揮官就會從新的邊界取得它的目標。</Chinese>
+    <Spanish>Un comandante de NATO que combate dentro de un único marcador TAOR en lugar de por toda la isla. El marcador forma parte del preset, así que llega donde sueltas el preset y con el tamaño con el que se guardó. Arrástralo o cambia su tamaño antes de empezar y el comandante toma sus objetivos del nuevo límite.</Spanish>
+    <French>Un commandant NATO qui se bat dans un seul marqueur TAOR au lieu de toute l'île. Le marqueur fait partie du préréglage, donc il arrive là où vous déposez le préréglage et à la taille avec laquelle il a été sauvegardé. Faites-le glisser ou redimensionnez-le avant de commencer et le commandant prend ses objectifs dans la nouvelle limite.</French>
+    <Portuguese>Um comandante da NATO que luta dentro de um único marcador TAOR em vez de pela ilha inteira. O marcador faz parte da predefinição, então chega onde você solta a predefinição e com o tamanho com que foi salvo. Arraste ou redimensione antes de começar e o comandante pega os objetivos dele a partir do novo limite.</Portuguese>
+    <Russian>Командир NATO, который воюет внутри одного маркера TAOR, а не по всему острову. Маркер входит в пресет, поэтому он появляется там, куда вы кладёте пресет, и такого размера, с каким был сохранён. Перетащите его или измените размер до начала игры, и командир возьмёт объекты по новой границе.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_NAME_NATO_OCCUPIES_STRATIS">
+    <English>Whole island: NATO takes and holds an island</English>
+    <Chinesesimp>整座岛：NATO 夺取并据守一座岛</Chinesesimp>
+    <Chinese>整座島嶼：NATO 奪取並據守一座島</Chinese>
+    <Spanish>Toda la isla: NATO toma y mantiene una isla</Spanish>
+    <French>Toute l'île: NATO prend et tient une île</French>
+    <Portuguese>Ilha inteira: a NATO toma e mantém uma ilha</Portuguese>
+    <Russian>Весь остров: NATO берёт и удерживает остров</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_DESC_NATO_OCCUPIES_STRATIS">
+    <English>A NATO commander that takes and holds the whole island, its forces spread across the military objectives the map index turns up. Somewhere to start from: drop in your own playable units, or swap NATO for a faction that suits a different map.</English>
+    <Chinesesimp>一个 NATO 指挥官，夺取并据守整座岛，兵力分散在地图索引找出的各个军事目标上。这是一个起点：放入你自己的可玩单位，或者把 NATO 换成适合另一张地图的派系。</Chinesesimp>
+    <Chinese>一位奪取並據守整座島嶼的 NATO 指揮官，兵力分散在地圖索引找出的各個軍事目標上。有個起點可以出發：放入你自己的可玩單位，或把 NATO 換成適合另一張地圖的陣營。</Chinese>
+    <Spanish>Un comandante de NATO que toma y mantiene toda la isla, con sus fuerzas repartidas por los objetivos militares que encuentra el índice del mapa. Un punto de partida: añade tus propias unidades jugables, o cambia NATO por una facción que encaje con otro mapa.</Spanish>
+    <French>Un commandant NATO qui prend et tient toute l'île, ses forces réparties sur les objectifs militaires que l'index de la carte révèle. Un point de départ: placez vos propres unités jouables, ou remplacez NATO par une faction adaptée à une autre carte.</French>
+    <Portuguese>Um comandante da NATO que toma e mantém a ilha inteira, com as forças espalhadas pelos objetivos militares que o índice do mapa encontra. Um ponto de partida: coloque suas próprias unidades jogáveis, ou troque a NATO por uma facção que sirva a outro mapa.</Portuguese>
+    <Russian>Командир NATO, который берёт и удерживает весь остров, а его силы разбросаны по военным объектам, найденным индексом карты. Это отправная точка: поставьте своих играбельных бойцов или замените NATO фракцией, подходящей для другой карты.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_NAME_OFFENSIVE_LDF_TAKES_BACK_THE_NADBOR_POCKET">
+    <English>Offensive: LDF takes back the Nadbor pocket</English>
+    <Chinesesimp>进攻：LDF 夺回 Nadbor 突出部</Chinesesimp>
+    <Chinese>進攻：LDF 奪回 Nadbor 突出部</Chinese>
+    <Spanish>Ofensiva: la LDF recupera la bolsa de Nadbor</Spanish>
+    <French>Offensive: la LDF reprend la poche de Nadbor</French>
+    <Portuguese>Ofensiva: a LDF retoma o bolsão de Nadbor</Portuguese>
+    <Russian>Наступление: LDF отбивает Надборский выступ</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_DESC_OFFENSIVE_LDF_TAKES_BACK_THE_NADBOR_POCKET">
+    <English>The Livonian Defence Force goes on the offensive. Its commander, set to Invasion, starts from a forward base where you drop the preset and attacks the objectives inside the ENEMY_AREA marker, nearest first. A Spetsnaz commander, set to Occupation, holds them and tries to take back what it loses. Place yourself and your players as LDF at the base. On Livonia the preset goes back to the Nadbor pocket. On any other map, move the area over the ground you want fought for. Uses the LDF and Spetsnaz factions from Contact.</English>
+    <Chinesesimp>利沃尼亚国防军转入进攻。其指挥官设为 入侵，从你放下预设处的前进基地出发，按由近到远的顺序进攻 ENEMY_AREA 标记内的目标。一名 Spetsnaz 指挥官设为 占领，守住这些目标，并设法夺回失去的地方。把你自己和玩家放在基地，作为 LDF。在 Livonia 上，预设会回到 Nadbor 突出部。在其他地图上，把区域移到你想争夺的地方。使用 Contact 中的 LDF 和 Spetsnaz 派系。</Chinesesimp>
+    <Chinese>利沃尼亞國防軍轉入進攻。其指揮官設為 入侵，從你放下預設組處的前進基地出發，按由近到遠的順序進攻 ENEMY_AREA 標記內的目標。一名 Spetsnaz 指揮官設為 佔領，守住這些目標，並設法奪回失去的地方。把你自己和玩家放在基地，作為 LDF。在 Livonia 上，預設組會回到 Nadbor 突出部。在其他地圖上，把區域移到你想爭奪的地方。使用 Contact 中的 LDF 和 Spetsnaz 派系。</Chinese>
+    <Spanish>La Fuerza de Defensa de Livonia pasa a la ofensiva. Su comandante, en Invasión, sale de una base avanzada donde sueltas el preset y ataca los objetivos dentro del marcador ENEMY_AREA, del más cercano al más lejano. Un comandante Spetsnaz, en Ocupación, los defiende e intenta recuperar lo que pierde. Coloca a tu personaje y a tus jugadores como LDF en la base. En Livonia el preset vuelve a la bolsa de Nadbor. En cualquier otro mapa, mueve la zona sobre el terreno por el que quieras combatir. Usa las facciones LDF y Spetsnaz de Contact.</Spanish>
+    <French>La Force de défense livonienne passe à l'offensive. Son commandant, réglé sur Invasion, part d'une base avancée là où vous déposez le préréglage et attaque les objectifs dans le marqueur ENEMY_AREA, du plus proche au plus lointain. Un commandant Spetsnaz, réglé sur Occupation, les tient et tente de reprendre ce qu'il perd. Placez-vous, vous et vos joueurs, en LDF à la base. Sur Livonia, le préréglage revient sur la poche de Nadbor. Sur une autre carte, déplacez la zone sur le terrain que vous voulez disputer. Utilise les factions LDF et Spetsnaz de Contact.</French>
+    <Portuguese>A Força de Defesa da Livônia parte para a ofensiva. O comandante dela, em Invasão, sai de uma base avançada onde você solta a predefinição e ataca os objetivos dentro do marcador ENEMY_AREA, do mais próximo para o mais distante. Um comandante Spetsnaz, em Ocupação, defende esses objetivos e tenta retomar o que perde. Coloque você e seus jogadores como LDF na base. Em Livonia, a predefinição volta para o bolsão de Nadbor. Em qualquer outro mapa, mova a área para o terreno que você quer disputar. Usa as facções LDF e Spetsnaz do Contact.</Portuguese>
+    <Russian>Силы обороны Ливонии переходят в наступление. Их командир в режиме Вторжение выходит с передовой базы там, где вы ставите пресет, и атакует цели внутри маркера ENEMY_AREA, начиная с ближайшей. Командир Spetsnaz в режиме Оккупация удерживает их и пытается вернуть потерянное. Поставьте себя и своих игроков за LDF на базе. На Livonia пресет встаёт на Надборский выступ. На любой другой карте передвиньте район на ту местность, за которую хотите воевать. Использует фракции LDF и Spetsnaz из Contact.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_NAME_SEA_LANDING_KAVALA">
+    <English>Sea landing: NATO storms Kavala from a carrier</English>
+    <Chinesesimp>海上登陆：NATO 从航母出发强攻 Kavala</Chinesesimp>
+    <Chinese>海上登陸：NATO 從航艦出發強攻 Kavala</Chinese>
+    <Spanish>Desembarco naval: NATO asalta Kavala desde un portaaviones</Spanish>
+    <French>Débarquement: l'OTAN prend d'assaut Kavala depuis un porte-avions</French>
+    <Portuguese>Desembarque: a NATO ataca Kavala a partir de um porta-aviões</Portuguese>
+    <Russian>Морской десант: NATO штурмует Kavala с авианосца</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_DESC_SEA_LANDING_KAVALA">
+    <English>NATO starts aboard an aircraft carrier about 2 km off the coast and lands by helicopter, a few groups at a time, to take the objectives inside the ENEMY_AREA marker from CSAT, which holds them as an Occupation commander. NATO's commander is set to Invasion with Start From Ship on, and Military Logistics flies the waves ashore. Base game only. Placed anywhere else, the ship is moved to open sea 1.5 to 2 km from the coast; with no coast within reach it is left out and NATO starts on land. Place yourself and your players as NATO aboard the carrier.</English>
+    <Chinesesimp>NATO 从离岸约 2 km 的一艘航母上出发，乘直升机分批上岸，每次几个小组，从 CSAT 手中夺取 ENEMY_AREA 标记内的目标；CSAT 作为 占领 指挥官据守这些目标。NATO 指挥官设为 入侵 并开启 从舰船出发，由 军事后勤 把一波波部队空运上岸。只需原版游戏。放在其他地方时，船会被移到离海岸 1.5 到 2 km 的开阔海面；附近没有海岸时，船会被省略，NATO 在陆地上出发。把你和你的玩家放在航母上作为 NATO。</Chinesesimp>
+    <Chinese>NATO 從離岸約 2 km 的一艘航艦上出發，乘直升機分批上岸，每次幾個小組，從 CSAT 手中奪取 ENEMY_AREA 標記內的目標；CSAT 作為 佔領 指揮官據守這些目標。NATO 指揮官設為 入侵 並開啟 從船艦出發，由 軍事後勤 把一波波部隊空運上岸。只需原版遊戲。放在其他地方時，船會被移到離海岸 1.5 到 2 km 的開闊海面；附近沒有海岸時，船會被省略，NATO 在陸地上出發。把你和你的玩家放在航艦上作為 NATO。</Chinese>
+    <Spanish>NATO empieza a bordo de un portaaviones a unos 2 km de la costa y llega a tierra en helicóptero, unos pocos grupos cada vez, para tomar a CSAT los objetivos dentro del marcador ENEMY_AREA, que CSAT defiende como comandante de Ocupación. El comandante de NATO está en Invasión con Empezar desde un barco activado, y Logística militar lleva las oleadas a tierra por aire. Solo el juego base. Si se coloca en otro sitio, el barco se lleva a mar abierto a 1.5 o 2 km de la costa; si no hay costa a su alcance se deja fuera y NATO empieza en tierra. Colócate tú y tus jugadores como NATO a bordo del portaaviones.</Spanish>
+    <French>L'OTAN commence à bord d'un porte-avions à environ 2 km de la côte et débarque en hélicoptère, quelques groupes à la fois, pour prendre à la CSAT les objectifs du marqueur ENEMY_AREA, qu'elle tient en tant que commandant Occupation. Le commandant de l'OTAN est réglé sur Invasion avec Départ depuis un navire activé, et Logistique militaire amène les vagues à terre par les airs. Jeu de base uniquement. Placé ailleurs, le navire est déplacé en mer ouverte à 1.5 à 2 km de la côte; sans côte à portée, il est laissé de côté et l'OTAN commence à terre. Placez-vous, vous et vos joueurs, dans l'OTAN à bord du porte-avions.</French>
+    <Portuguese>A NATO começa a bordo de um porta-aviões a cerca de 2 km da costa e vai para terra de helicóptero, alguns grupos por vez, para tomar da CSAT os objetivos dentro do marcador ENEMY_AREA, que a CSAT defende como comandante de Ocupação. O comandante da NATO está em Invasão com Começar de um navio ligado, e a Logística militar leva as ondas até a terra pelo ar. Só o jogo base. Colocado em outro lugar, o navio é levado para mar aberto a 1.5 a 2 km da costa; sem costa ao alcance, ele fica de fora e a NATO começa em terra. Coloque você e seus jogadores como NATO a bordo do porta-aviões.</Portuguese>
+    <Russian>NATO начинает на борту авианосца примерно в 2 км от берега и высаживается на вертолётах, по несколько групп за раз, чтобы отбить у CSAT цели внутри маркера ENEMY_AREA, которые та держит как командир Оккупация. Командир NATO стоит на Вторжение со включённым Старт с корабля, а Военная логистика доставляет волны на берег по воздуху. Только базовая игра. Если пресет поставлен в другом месте, корабль переносится в открытое море в 1.5–2 км от берега; если берега рядом нет, корабль не ставится, и NATO начинает на суше. Поставьте себя и своих игроков за NATO на борту авианосца.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_NAME_UTAH_BEACH_LANDING">
+    <English>Utah Beach: US Army lands from the sea</English>
+    <Chinesesimp>Utah Beach：US Army 从海上登陆</Chinesesimp>
+    <Chinese>Utah Beach：US Army 從海上登陸</Chinese>
+    <Spanish>Utah Beach: el US Army desembarca desde el mar</Spanish>
+    <French>Utah Beach: l'US Army débarque depuis la mer</French>
+    <Portuguese>Utah Beach: o US Army desembarca pelo mar</Portuguese>
+    <Russian>Utah Beach: US Army высаживается с моря</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_DESC_UTAH_BEACH_LANDING">
+    <English>The US Army starts aboard a destroyer off Utah Beach and lands in LCVP landing craft, a few groups at a time, to take the villages and crossroads inside the UTAH_DEFENCE area from the Wehrmacht, which holds them as an Occupation commander. The US commander is set to Invasion with Start From Ship on, and Military Logistics runs the boats ashore. Place yourself and your players as US Army aboard the ship, or on the beach to meet them. Needs these mods: - CBA_A3 and ALiVE - Spearhead 1944 (Creator DLC): https://store.steampowered.com/app/1175380/Arma_3_Creator_DLC_Spearhead_1944/ - Spearhead 1944 Expansion (SPEX), for the Utah Beach terrain and the LCVP: https://steamcommunity.com/sharedfiles/filedetails/?id=3117898674 - Naval Legends, for the ship: https://steamcommunity.com/sharedfiles/filedetails/?id=2012371414 Set one thing by hand, because a preset can't carry it: in Attributes &gt; General &gt; Misc, make the Independents enemy to BLUFOR. Spearhead puts the US Army on the Independent side and the Wehrmacht on BLUFOR, and a new scenario makes those two sides friends, so nobody fights. Placed on another map, the ship is moved to open sea 1.5 to 2 km from the coast; with no coast within reach it is left out and the US Army starts on land.</English>
+    <Chinesesimp>US Army 从 Utah Beach 外海的一艘驱逐舰上出发，乘 LCVP 登陆艇分批上岸，每次几个小组，从 Wehrmacht 手中夺取 UTAH_DEFENCE 区域内的村庄和路口；Wehrmacht 作为 占领 指挥官据守这些地方。美军指挥官设为 入侵 并开启 从舰船出发，由 军事后勤 把登陆艇送上岸。把你和你的玩家放在船上作为 US Army，或者放在海滩上迎接他们。需要以下模组：- CBA_A3 和 ALiVE - Spearhead 1944（Creator DLC）：https://store.steampowered.com/app/1175380/Arma_3_Creator_DLC_Spearhead_1944/ - Spearhead 1944 Expansion（SPEX），用于 Utah Beach 地形和 LCVP：https://steamcommunity.com/sharedfiles/filedetails/?id=3117898674 - Naval Legends，用于舰船：https://steamcommunity.com/sharedfiles/filedetails/?id=2012371414 有一项需要手动设置，因为预设无法包含它：在“属性”&gt;“常规”&gt;“杂项”中，把独立方设为与 BLUFOR 敌对。Spearhead 把 US Army 放在独立方，把 Wehrmacht 放在 BLUFOR，而新场景默认这两方友好，因此不会交战。放在其他地图上时，舰船会移到离岸 1.5 到 2 公里的开阔海域；如果附近没有海岸，则不放置舰船，US Army 从陆地开始。</Chinesesimp>
+    <Chinese>US Army 從 Utah Beach 外海的一艘驅逐艦上出發，乘 LCVP 登陸艇分批上岸，每次幾個小組，從 Wehrmacht 手中奪取 UTAH_DEFENCE 區域內的村莊和路口；Wehrmacht 作為 佔領 指揮官據守這些地方。美軍指揮官設為 入侵 並開啟 從船艦出發，由 軍事後勤 把登陸艇送上岸。把你和你的玩家放在船上作為 US Army，或者放在海灘上迎接他們。需要以下模組：- CBA_A3 和 ALiVE - Spearhead 1944（Creator DLC）：https://store.steampowered.com/app/1175380/Arma_3_Creator_DLC_Spearhead_1944/ - Spearhead 1944 Expansion（SPEX），用於 Utah Beach 地形和 LCVP：https://steamcommunity.com/sharedfiles/filedetails/?id=3117898674 - Naval Legends，用於艦船：https://steamcommunity.com/sharedfiles/filedetails/?id=2012371414 有一項需要手動設定，因為預設組無法包含它：在「屬性」&gt;「一般」&gt;「雜項」中，把獨立方設為與 BLUFOR 敵對。Spearhead 把 US Army 放在獨立方，把 Wehrmacht 放在 BLUFOR，而新場景預設這兩方友好，因此不會交戰。放在其他地圖上時，艦船會移到離岸 1.5 到 2 公里的開闊海域；如果附近沒有海岸，則不放置艦船，US Army 從陸地開始。</Chinese>
+    <Spanish>El US Army empieza a bordo de un destructor frente a Utah Beach y desembarca en lanchas LCVP, unos pocos grupos cada vez, para tomar los pueblos y cruces dentro de la zona UTAH_DEFENCE a la Wehrmacht, que los defiende como comandante de Ocupación. El comandante estadounidense está en Invasión con Empezar desde un barco activado, y Logística militar lleva las lanchas a tierra. Colócate tú y tus jugadores como US Army a bordo del barco, o en la playa para recibirlos. Necesita estos mods: - CBA_A3 y ALiVE - Spearhead 1944 (Creator DLC): https://store.steampowered.com/app/1175380/Arma_3_Creator_DLC_Spearhead_1944/ - Spearhead 1944 Expansion (SPEX), para el terreno Utah Beach y la LCVP: https://steamcommunity.com/sharedfiles/filedetails/?id=3117898674 - Naval Legends, para el barco: https://steamcommunity.com/sharedfiles/filedetails/?id=2012371414 Hay que ajustar una cosa a mano, porque un preset no puede llevarla: en Atributos &gt; General &gt; Varios, haz que los Independientes sean enemigos de BLUFOR. Spearhead pone al US Army en el bando Independiente y a la Wehrmacht en BLUFOR, y un escenario nuevo hace amigos a esos dos bandos, así que nadie combate. En otro mapa, el barco se mueve a mar abierto, entre 1,5 y 2 km de la costa; si no hay costa cerca, se deja fuera y el US Army empieza en tierra.</Spanish>
+    <French>L'US Army commence à bord d'un destroyer au large d'Utah Beach et débarque dans des péniches LCVP, quelques groupes à la fois, pour prendre à la Wehrmacht les villages et carrefours de la zone UTAH_DEFENCE, qu'elle tient en tant que commandant Occupation. Le commandant américain est réglé sur Invasion avec Départ depuis un navire activé, et Logistique militaire amène les péniches à terre. Placez-vous, vous et vos joueurs, en US Army à bord du navire, ou sur la plage pour les accueillir. Il faut ces mods: - CBA_A3 et ALiVE - Spearhead 1944 (Creator DLC): https://store.steampowered.com/app/1175380/Arma_3_Creator_DLC_Spearhead_1944/ - Spearhead 1944 Expansion (SPEX), pour le terrain Utah Beach et le LCVP: https://steamcommunity.com/sharedfiles/filedetails/?id=3117898674 - Naval Legends, pour le navire: https://steamcommunity.com/sharedfiles/filedetails/?id=2012371414 Un réglage se fait à la main, car un préréglage ne peut pas le contenir: dans Attributs &gt; Général &gt; Divers, rendez les Indépendants ennemis de BLUFOR. Spearhead met l'US Army dans le camp Indépendant et la Wehrmacht dans BLUFOR, et un nouveau scénario fait de ces deux camps des amis, donc personne ne combat. Sur une autre carte, le navire est déplacé en pleine mer, entre 1,5 et 2 km de la côte; sans côte à proximité, il n'est pas placé et l'US Army commence à terre.</French>
+    <Portuguese>O US Army começa a bordo de um contratorpedeiro ao largo de Utah Beach e desembarca em lanchas LCVP, alguns grupos por vez, para tomar da Wehrmacht as vilas e cruzamentos dentro da área UTAH_DEFENCE, que ela defende como comandante de Ocupação. O comandante americano está em Invasão com Começar de um navio ligado, e a Logística militar leva as lanchas até a praia. Coloque você e seus jogadores como US Army a bordo do navio, ou na praia para recebê-los. Exige estes mods: - CBA_A3 e ALiVE - Spearhead 1944 (Creator DLC): https://store.steampowered.com/app/1175380/Arma_3_Creator_DLC_Spearhead_1944/ - Spearhead 1944 Expansion (SPEX), para o terreno Utah Beach e a LCVP: https://steamcommunity.com/sharedfiles/filedetails/?id=3117898674 - Naval Legends, para o navio: https://steamcommunity.com/sharedfiles/filedetails/?id=2012371414 Uma coisa precisa ser ajustada à mão, porque uma predefinição não consegue levá-la: em Atributos &gt; Geral &gt; Diversos, torne os Independentes inimigos de BLUFOR. O Spearhead põe o US Army no lado Independente e a Wehrmacht em BLUFOR, e um cenário novo faz esses dois lados serem amigos, então ninguém luta. Em outro mapa, o navio é movido para mar aberto, entre 1,5 e 2 km da costa; sem costa por perto, ele fica de fora e o US Army começa em terra.</Portuguese>
+    <Russian>US Army начинает на борту эсминца у Utah Beach и высаживается на катерах LCVP, по несколько групп за раз, чтобы отбить у Вермахта деревни и перекрёстки внутри района UTAH_DEFENCE, которые тот держит как командир Оккупация. Американский командир стоит на Вторжение со включённым Старт с корабля, а Военная логистика доставляет катера на берег. Поставьте себя и своих игроков за US Army на борту корабля или на пляже, чтобы встретить их. Нужны моды: - CBA_A3 и ALiVE - Spearhead 1944 (Creator DLC): https://store.steampowered.com/app/1175380/Arma_3_Creator_DLC_Spearhead_1944/ - Spearhead 1944 Expansion (SPEX), для карты Utah Beach и LCVP: https://steamcommunity.com/sharedfiles/filedetails/?id=3117898674 - Naval Legends, для корабля: https://steamcommunity.com/sharedfiles/filedetails/?id=2012371414 Одну настройку нужно задать вручную, пресет её не переносит: в разделе «Атрибуты» &gt; «Общие» &gt; «Разное» сделайте независимых врагами BLUFOR. Spearhead относит US Army к независимым, а Wehrmacht к BLUFOR, а в новом сценарии эти стороны дружественны, поэтому никто не воюет. На другой карте корабль переносится в открытое море, в 1,5-2 км от берега; если берега поблизости нет, корабля не будет и US Army начнёт на суше.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_NAME_OUTBREAK">
+    <English>Outbreak: zombies hold an area</English>
+    <Chinesesimp>爆发：僵尸占据一个区域</Chinesesimp>
+    <Chinese>爆發：殭屍占領一個區域</Chinese>
+    <Spanish>Brote: los zombis controlan un área</Spanish>
+    <French>Épidémie: des zombies tiennent une zone</French>
+    <Portuguese>Surto: zumbis dominam uma área</Portuguese>
+    <Russian>Эпидемия: зомби удерживают область</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_DESC_OUTBREAK">
+    <English>The Outbreak game mode with WebKnight's zombies: a zombie commander holding one area, its hordes spread over the military objectives and the towns inside it, at war with every side, and hunting the townspeople, who get up as zombies when bitten to death. Needs WebKnight's Zombies and Creatures and Improved Melee System loaded. Place yourself as NATO nearby and fight your way in. The area comes with the preset wherever you put it, so it works on any map.</English>
+    <Chinesesimp>带有 WebKnight 僵尸的 爆发 游戏模式：一个僵尸指挥官据守一个区域，它的尸潮散布在区域内的军事目标和城镇上，与所有阵营为敌，并猎杀城镇居民，被咬死的居民会变成僵尸站起来。需要加载 WebKnight's Zombies and Creatures 和 Improved Melee System。把你自己作为 NATO 放在附近，杀进去。无论你把它放在哪里，区域都随预设一起提供，所以它适用于任何地图。</Chinesesimp>
+    <Chinese>使用 WebKnight 殭屍的 爆發 遊戲模式：一位占領單一區域的殭屍指揮官，殭屍群散布在區域內的軍事目標和城鎮上，與所有陣營為敵，並獵殺市民，市民被咬死後會變成殭屍。需要載入 WebKnight's Zombies and Creatures 和 Improved Melee System。把你自己作為 NATO 放在附近，殺進去。無論你把區域放在哪裡，它都隨預設組一起帶來，所以在任何地圖上都能用。</Chinese>
+    <Spanish>El modo de juego Brote con los zombis de WebKnight: un comandante zombi que controla un área, con sus hordas repartidas por los objetivos militares y los pueblos de dentro, en guerra con todos los bandos, y que caza a los habitantes, que se levantan como zombis cuando los muerden hasta la muerte. Necesita tener cargados WebKnight's Zombies and Creatures e Improved Melee System. Colócate como NATO cerca y ábrete paso hasta dentro. El área viene con el preset dondequiera que lo coloques, así que funciona en cualquier mapa.</Spanish>
+    <French>Le mode de jeu Épidémie avec les zombies de WebKnight: un commandant zombie qui tient une zone, ses hordes réparties sur les objectifs militaires et les villes qu'elle contient, en guerre contre tous les camps, et traquant les habitants, qui se relèvent en zombies quand ils sont mordus à mort. Nécessite que WebKnight's Zombies and Creatures et Improved Melee System soient chargés. Placez-vous en NATO à proximité et battez-vous pour y entrer. La zone vient avec le préréglage où que vous le placiez, donc il fonctionne sur toute carte.</French>
+    <Portuguese>O modo de jogo Surto com os zumbis do WebKnight: um comandante zumbi mantendo uma área, com as hordas espalhadas pelos objetivos militares e pelas cidades dentro dela, em guerra com todos os lados, e caçando os moradores, que se levantam como zumbis quando mortos a mordidas. Precisa do WebKnight's Zombies and Creatures e do Improved Melee System carregados. Coloque você como NATO por perto e abra caminho lutando. A área vem com a predefinição onde quer que você a coloque, então funciona em qualquer mapa.</Portuguese>
+    <Russian>Игровой режим Эпидемия с зомби WebKnight: зомби-командир удерживает одну область, его орды разбросаны по военным объектам и городам внутри неё, воюют со всеми сторонами и охотятся на горожан, которые встают зомби, если их загрызли насмерть. Нужны загруженные WebKnight's Zombies and Creatures и Improved Melee System. Поставьте себя за NATO неподалёку и пробивайтесь внутрь. Область идёт вместе с пресетом, где бы вы его ни поставили, так что он работает на любой карте.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_BAD_VERSION">
+    <English>This preset does not say which version it is.</English>
+    <Chinesesimp>此预设未注明版本。</Chinesesimp>
+    <Chinese>此預設組未註明版本。</Chinese>
+    <Spanish>Este preset no dice de qué versión es.</Spanish>
+    <French>Ce préréglage n'indique pas sa version.</French>
+    <Portuguese>Esta predefinição não diz de qual versão é.</Portuguese>
+    <Russian>В этом пресете не указана версия.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_BAD_MODULE">
+    <English>This preset is damaged at module %1.</English>
+    <Chinesesimp>此预设在第 %1 个模块处损坏。</Chinesesimp>
+    <Chinese>此預設組在第 %1 個模組處損壞。</Chinese>
+    <Spanish>Este preset está dañado en el módulo %1.</Spanish>
+    <French>Ce préréglage est endommagé au module %1.</French>
+    <Portuguese>Esta predefinição está danificada no módulo %1.</Portuguese>
+    <Russian>Пресет повреждён, модуль %1.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_BAD_NOT_ALIVE">
+    <English>%1 is not an ALiVE module.</English>
+    <Chinesesimp>%1 不是 ALiVE 模块。</Chinesesimp>
+    <Chinese>%1 不是 ALiVE 模組。</Chinese>
+    <Spanish>%1 no es un módulo de ALiVE.</Spanish>
+    <French>%1 n'est pas un module ALiVE.</French>
+    <Portuguese>%1 não é um módulo do ALiVE.</Portuguese>
+    <Russian>%1 не является модулем ALiVE.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_BAD_SETTING">
+    <English>This preset is damaged at a setting of %1.</English>
+    <Chinesesimp>此预设在 %1 的一项设置处损坏。</Chinesesimp>
+    <Chinese>此預設組在 %1 的一項設定處損壞。</Chinese>
+    <Spanish>Este preset está dañado en un ajuste de %1.</Spanish>
+    <French>Ce préréglage est endommagé à un réglage de %1.</French>
+    <Portuguese>Esta predefinição está danificada numa configuração de %1.</Portuguese>
+    <Russian>Пресет повреждён, ошибка в настройке модуля %1.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_BAD_NO_SETTING">
+    <English>%1 has no setting called %2 in this build of ALiVE.</English>
+    <Chinesesimp>在此版本的 ALiVE 中，%1 没有名为 %2 的设置。</Chinesesimp>
+    <Chinese>在此版本的 ALiVE 中，%1 沒有名為 %2 的設定。</Chinese>
+    <Spanish>En esta versión de ALiVE, %1 no tiene un ajuste llamado %2.</Spanish>
+    <French>Dans cette version d'ALiVE, %1 n'a pas de réglage nommé %2.</French>
+    <Portuguese>Nesta versão do ALiVE, %1 não tem uma configuração chamada %2.</Portuguese>
+    <Russian>В этой версии ALiVE у %1 нет настройки %2.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_BAD_NEVER">
+    <English>This preset contains %1, which ALiVE never shares.</English>
+    <Chinesesimp>此预设包含 %1，ALiVE 从不分享该设置。</Chinesesimp>
+    <Chinese>此預設組包含 %1，ALiVE 從不分享該設定。</Chinese>
+    <Spanish>Este preset contiene %1, que ALiVE nunca comparte.</Spanish>
+    <French>Ce préréglage contient %1, qu'ALiVE ne partage jamais.</French>
+    <Portuguese>Esta predefinição contém %1, que o ALiVE nunca compartilha.</Portuguese>
+    <Russian>В пресете есть %1, а эту настройку ALiVE никогда не передаёт.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_BAD_AREA_NAMED">
+    <English>%1 names the area %2, which is not in this preset.</English>
+    <Chinesesimp>%1 引用了区域 %2，但此预设中没有该区域。</Chinesesimp>
+    <Chinese>%1 引用了區域 %2，但此預設組中沒有該區域。</Chinese>
+    <Spanish>%1 nombra el área %2, que no está en este preset.</Spanish>
+    <French>%1 cite la zone %2, qui n'est pas dans ce préréglage.</French>
+    <Portuguese>%1 cita a área %2, que não está nesta predefinição.</Portuguese>
+    <Russian>В %1 указана зона %2, которой нет в этом пресете.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_BAD_VALUE">
+    <English>The value of %1 can't be used in a setting.</English>
+    <Chinesesimp>%1 的值不能用于设置。</Chinesesimp>
+    <Chinese>%1 的值不能用於設定。</Chinese>
+    <Spanish>El valor de %1 no se puede usar en un ajuste.</Spanish>
+    <French>La valeur de %1 ne peut pas servir dans un réglage.</French>
+    <Portuguese>O valor de %1 não pode ser usado numa configuração.</Portuguese>
+    <Russian>Значение %1 нельзя использовать в настройке.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_BAD_LINK">
+    <English>This preset is damaged at a sync line.</English>
+    <Chinesesimp>此预设在一条同步线处损坏。</Chinesesimp>
+    <Chinese>此預設組在一條同步線處損壞。</Chinese>
+    <Spanish>Este preset está dañado en una línea de sincronización.</Spanish>
+    <French>Ce préréglage est endommagé à un lien de synchronisation.</French>
+    <Portuguese>Esta predefinição está danificada numa linha de sincronização.</Portuguese>
+    <Russian>Пресет повреждён, ошибка в линии синхронизации.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_BAD_AREA">
+    <English>This preset is damaged at area %1.</English>
+    <Chinesesimp>此预设在第 %1 个区域处损坏。</Chinesesimp>
+    <Chinese>此預設組在第 %1 個區域處損壞。</Chinese>
+    <Spanish>Este preset está dañado en el área %1.</Spanish>
+    <French>Ce préréglage est endommagé à la zone %1.</French>
+    <Portuguese>Esta predefinição está danificada na área %1.</Portuguese>
+    <Russian>Пресет повреждён, зона %1.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_BAD_OBJECT">
+    <English>This preset is damaged at object %1.</English>
+    <Chinesesimp>此预设在第 %1 个物体处损坏。</Chinesesimp>
+    <Chinese>此預設組在第 %1 個物件處損壞。</Chinese>
+    <Spanish>Este preset está dañado en el objeto %1.</Spanish>
+    <French>Ce préréglage est endommagé à l'objet %1.</French>
+    <Portuguese>Esta predefinição está danificada no objeto %1.</Portuguese>
+    <Russian>Пресет повреждён, объект %1.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_BAD_OBJECT_KIND">
+    <English>%1 can't be in a preset: only objects and vehicles can.</English>
+    <Chinesesimp>%1 不能放入预设：只能包含物体和载具。</Chinesesimp>
+    <Chinese>%1 不能放入預設組：只能包含物件和載具。</Chinese>
+    <Spanish>%1 no puede ir en un preset: solo objetos y vehículos.</Spanish>
+    <French>%1 ne peut pas être dans un préréglage: seulement des objets et des véhicules.</French>
+    <Portuguese>%1 não pode estar numa predefinição: só objetos e veículos.</Portuguese>
+    <Russian>%1 нельзя включить в пресет: только объекты и техника.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_BAD_OBJECT_SYNC">
+    <English>The object %1 is synced to %2, which does not use synced objects.</English>
+    <Chinesesimp>物体 %1 已同步到 %2，而它不使用同步的物体。</Chinesesimp>
+    <Chinese>物件 %1 已同步到 %2，而它不使用同步的物件。</Chinese>
+    <Spanish>El objeto %1 está sincronizado con %2, que no usa objetos sincronizados.</Spanish>
+    <French>L'objet %1 est synchronisé avec %2, qui n'utilise pas d'objets synchronisés.</French>
+    <Portuguese>O objeto %1 está sincronizado com %2, que não usa objetos sincronizados.</Portuguese>
+    <Russian>Объект %1 синхронизирован с %2, а этот модуль не использует синхронизированные объекты.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_BAD_OBJECT_SHIP">
+    <English>The object %1 is synced to an AI Commander, which only takes the ship it starts aboard.</English>
+    <Chinesesimp>物体 %1 已同步到 AI 指挥官，而它只接受出发时所在的舰船。</Chinesesimp>
+    <Chinese>物件 %1 已同步到 AI 指揮官，而它只接受出發時所在的艦船。</Chinese>
+    <Spanish>El objeto %1 está sincronizado con un Comandante IA, que solo acepta el barco en el que empieza.</Spanish>
+    <French>L'objet %1 est synchronisé avec un Commandant IA, qui n'accepte que le navire d'où il part.</French>
+    <Portuguese>O objeto %1 está sincronizado com um Comandante IA, que só aceita o navio em que começa.</Portuguese>
+    <Russian>Объект %1 синхронизирован с ИИ-командиром, а он принимает только корабль, с которого начинает.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_BAD_SQUAD">
+    <English>This preset is damaged at template squad %1.</English>
+    <Chinesesimp>此预设在第 %1 个模板小队处损坏。</Chinesesimp>
+    <Chinese>此預設組在第 %1 個範本小隊處損壞。</Chinese>
+    <Spanish>Este preset está dañado en la escuadra plantilla %1.</Spanish>
+    <French>Ce préréglage est endommagé à l'escouade modèle %1.</French>
+    <Portuguese>Esta predefinição está danificada no esquadrão modelo %1.</Portuguese>
+    <Russian>Пресет повреждён, шаблонный отряд %1.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_BAD_SQUAD_SYNC">
+    <English>Template squad %1 is synced to %2, which is not a Faction Compiler category.</English>
+    <Chinesesimp>模板小队 %1 已同步到 %2，但它不是派系编译器类别。</Chinesesimp>
+    <Chinese>範本小隊 %1 已同步到 %2，但它不是派系編譯器類別。</Chinese>
+    <Spanish>La escuadra plantilla %1 está sincronizada con %2, que no es una categoría del Compilador de facciones.</Spanish>
+    <French>L'escouade modèle %1 est synchronisée avec %2, qui n'est pas une catégorie du Compilateur de factions.</French>
+    <Portuguese>O esquadrão modelo %1 está sincronizado com %2, que não é uma categoria do Compilador de facções.</Portuguese>
+    <Russian>Шаблонный отряд %1 синхронизирован с %2, а это не категория Компилятора фракций.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_BAD_SOLDIER">
+    <English>%1 is not a soldier, so it can't be in a template squad.</English>
+    <Chinesesimp>%1 不是士兵，因此不能放入模板小队。</Chinesesimp>
+    <Chinese>%1 不是士兵，因此不能放入範本小隊。</Chinese>
+    <Spanish>%1 no es un soldado, así que no puede estar en una escuadra plantilla.</Spanish>
+    <French>%1 n'est pas un soldat et ne peut pas être dans une escouade modèle.</French>
+    <Portuguese>%1 não é um soldado, então não pode estar num esquadrão modelo.</Portuguese>
+    <Russian>%1 не солдат, поэтому его нельзя включить в шаблонный отряд.</Russian>
+</Key>
 </Container>
 </Package>
 </Project>

@@ -557,7 +557,7 @@ ALIVE_edenFactionValidatorPending = [_trigger, _scope] spawn {
         if !(_name isEqualType "") then { _name = str _name };
         // Parentheses not angle brackets - BIS_fnc_3DENNotification
         // parses message content as XML and breaks on bare < >.
-        if (_name == "") then { _name = format ["(unnamed %1)", typeOf _opcom] };
+        if (_name == "") then { _name = format ["(%1)", typeOf _opcom] };
 
         // CHECK 2: OPCOM-to-OPCOM no-op sync detection. Runs
         // unconditionally (not gated on _totalPlacements) - two
@@ -597,21 +597,19 @@ ALIVE_edenFactionValidatorPending = [_trigger, _scope] spawn {
                 private _peerNames = _peersToReport apply {
                     private _pn = [_x, "ALiVE_mil_opcom_customName", "customName", ""] call _attr;
                     if !(_pn isEqualType "") then { _pn = str _pn };
-                    if (_pn == "") then { format ["(unnamed %1)", typeOf _x] } else { _pn }
+                    if (_pn == "") then { format ["(%1)", typeOf _x] } else { _pn }
                 };
                 // Truncate long lists in the toast; full list still
                 // goes to diag_log.
                 private _truncatedNames = if (count _peerNames > 5) then {
-                    (_peerNames select [0, 5]) + [format ["... (+%1 more)", (count _peerNames) - 5]]
+                    (_peerNames select [0, 5]) + [format ["... (+%1)", (count _peerNames) - 5]]
                 } else {
                     _peerNames
                 };
                 private _peerList = (_truncatedNames apply {format ["'%1'", _x]}) joinString ", ";
-                private _countLabel = if (count _peersToReport == 1) then {"another AI Commander"} else {"other AI Commanders"};
                 private _msg = format [
-                    "ALiVE: AI Commander '%1' is synced to %2 %3. OPCOM-to-OPCOM sync has no effect - no intel sharing, deconfliction, or coordination between Commanders is wired up. Remove the sync link(s).",
+                    localize "STR_ALIVE_EDEN_OP_PEERS",
                     _name,
-                    _countLabel,
                     _peerList
                 ];
                 // type 1 = Red warning, duration 60 seconds.
@@ -664,7 +662,7 @@ ALIVE_edenFactionValidatorPending = [_trigger, _scope] spawn {
             private _truncate = {
                 params ["_list"];
                 if (count _list > 5) then {
-                    (_list select [0, 5]) + [format ["... (+%1 more)", (count _list) - 5]]
+                    (_list select [0, 5]) + [format ["... (+%1)", (count _list) - 5]]
                 } else {
                     _list
                 }
@@ -674,26 +672,26 @@ ALIVE_edenFactionValidatorPending = [_trigger, _scope] spawn {
             // Virtual AI System is set up: syncing a unit to it adds that
             // unit on its default, and leaves it out on IGNORE.
             private _unitsFix = if (_virtualAIMode == "IGNORE") then {
-                "or placing units of that faction in the editor without syncing them to the Virtual AI System"
+                localize "STR_ALIVE_EDEN_OP_FIX_UNSYNCED"
             } else {
-                "or syncing editor-placed units of that faction to the Virtual AI System"
+                localize "STR_ALIVE_EDEN_OP_FIX_SYNCED"
             };
             private _fix = format [
-                "Fix by placing a Mil Placement (or similar) module with a matching faction in Place Units mode, selecting matching Force Factions on a custom objective, leaving a synced custom objective's Force Factions empty to inherit this Commander, %1.",
+                localize "STR_ALIVE_EDEN_OP_FIX",
                 _unitsFix
             ];
             // The commander only refuses to run when none of its factions
             // has anything. With some it runs and commands those alone.
             private _msg = if (count _matched == 0) then {
                 format [
-                    "ALiVE: AI Commander '%1' has no forces, so at runtime it will find no groups and refuse to run. Nothing in the mission gives its faction(s) [%2] any: no placement module places them in Place Units mode, and the Virtual AI System takes over no editor-placed units of theirs. %3",
+                    localize "STR_ALIVE_EDEN_OP_NONE",
                     _name,
                     _truncated joinString ", ",
                     _fix
                 ]
             } else {
                 format [
-                    "ALiVE: AI Commander '%1' has no forces of faction(s) [%2]. It will still run, with [%3] only. No placement module places them in Place Units mode, and the Virtual AI System takes over no editor-placed units of theirs. %4",
+                    localize "STR_ALIVE_EDEN_OP_SOME",
                     _name,
                     _truncated joinString ", ",
                     ([_matched] call _truncate) joinString ", ",
@@ -740,10 +738,10 @@ ALIVE_edenFactionValidatorPending = [_trigger, _scope] spawn {
             private _factionList = if (count _resolvedFactions > 0) then {
                 _resolvedFactions joinString ", "
             } else {
-                "(none resolved)"
+                "-"
             };
             private _okMsg = format [
-                "ALiVE: AI Commander setup OK. %1 Commander(s) have profile sources for their configured faction(s) [%2].",
+                localize "STR_ALIVE_EDEN_OP_OK",
                 _opcomsChecked,
                 _factionList
             ];

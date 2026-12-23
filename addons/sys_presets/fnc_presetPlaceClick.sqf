@@ -77,7 +77,7 @@ uiNamespace setVariable ["ALiVE_presetPlaceReport", {
     _result params ["_placed", "_settings", "_links", "_skipped", ["_areas", 0], ["_renamed", []], ["_trims", []], ["_objects", 0], ["_moved", []], ["_squads", 0], ["_squadsLeft", 0]];
 
     if (_placed == 0 && {_areas == 0} && {_objects == 0} && {_squads == 0}) exitWith {
-        format ["Everything in that preset is already in this scenario: %1.", _skipped joinString ", "]
+        format [localize "STR_ALIVE_PRESETS_PLACED_NONE", _skipped joinString ", "]
     };
 
     // Every module already here but the areas still went down, which is what
@@ -85,26 +85,23 @@ uiNamespace setVariable ["ALiVE_presetPlaceReport", {
     // lands exactly on the first. Said, because two identical areas in one spot
     // look like one.
     private _said = if (_placed == 0) then {
-        format ["Every module in that preset is already in this scenario, so only its area%1 went down %2.",
-            ["s", ""] select (_areas == 1), _where]
+        format [localize "STR_ALIVE_PRESETS_PLACED_AREAS_ONLY", _where]
     } else {
-        format ["Placed %1 module%2 with %3 setting%4 %5.", _placed, ["s", ""] select (_placed == 1),
-            _settings, ["s", ""] select (_settings == 1), _where]
+        format [localize "STR_ALIVE_PRESETS_PLACED", _where, _placed, _settings, _links]
     };
     if (_placed > 0 && {_areas > 0}) then {
-        _said = _said + format [" %1 area%2 came with it.", _areas, ["s", ""] select (_areas == 1)];
+        _said = _said + " " + format [localize "STR_ALIVE_PRESETS_SAY_AREAS", _areas];
     };
     // the objects some modules work from: Field HQs, rally and recruitment points and the like
     if (_objects > 0) then {
-        _said = _said + format [" %1 object%2 synced to %3 module%4.", _objects, ["s", ""] select (_objects == 1),
-            ["their", "its"] select (_objects == 1), ["s", ""] select (_objects == 1)];
+        _said = _said + " " + format [localize "STR_ALIVE_PRESETS_PLACED_OBJECTS", _objects];
     };
     // the Faction Compiler's template squads, each synced to its category
     if (_squads > 0) then {
-        _said = _said + format [" %1 template squad%2 for the Faction Compiler.", _squads, ["s", ""] select (_squads == 1)];
+        _said = _said + " " + format [localize "STR_ALIVE_PRESETS_SAY_SQUADS", _squads];
     };
     if (_squadsLeft > 0) then {
-        _said = _said + format [" %1 template squad%2 left out: %3 category or its Faction Compiler is already in this scenario or was not chosen.", _squadsLeft, ["s", ""] select (_squadsLeft == 1), ["their", "its"] select (_squadsLeft == 1)];
+        _said = _said + " " + format [localize "STR_ALIVE_PRESETS_PLACED_SQUADS_LEFT", _squadsLeft];
     };
     // An object that landed in a building, a rock or the water was moved, and how far is said, so a Field HQ
     // that is not quite where it was drawn isn't a surprise
@@ -112,32 +109,32 @@ uiNamespace setVariable ["ALiVE_presetPlaceReport", {
     private _stuck = _moved select { (_x select 1) == -1 };
     private _noSea = _moved select { (_x select 1) == -2 };
     if (count _shifted > 0) then {
-        _said = _said + format [" Moved to the nearest clear spot, off a building, rock, wall, tree, water or steep ground: %1.",
+        _said = _said + " " + format [localize "STR_ALIVE_PRESETS_PLACED_MOVED",
             (_shifted apply { format ["%1 (%2 m)", _x select 0, _x select 1] }) joinString ", "];
     };
     if (count _noSea > 0) then {
-        _said = _said + format [" No open sea 1.5 to 2 km from the coast within 6 km, so the ship was left out and its AI Commander will start on land: %1. Place the preset nearer a coast to bring it.",
+        _said = _said + " " + format [localize "STR_ALIVE_PRESETS_PLACED_NO_SEA",
             (_noSea apply { _x select 0 }) joinString ", "];
     };
     if (count _stuck > 0) then {
-        _said = _said + format [" No clear spot within 60 m, so left where the preset put it: %1.", (_stuck apply { _x select 0 }) joinString ", "];
+        _said = _said + " " + format [localize "STR_ALIVE_PRESETS_PLACED_STUCK", (_stuck apply { _x select 0 }) joinString ", "];
     };
     // A renamed area is worth saying out loud. The modules were pointed at the
     // new name, so it works, but the person would otherwise find an area in
     // their scenario under a name they never chose.
     if (count _renamed > 0) then {
-        _said = _said + format [" That name was taken, so: %1.", _renamed joinString ", "];
+        _said = _said + " " + format [localize "STR_ALIVE_PRESETS_PLACED_RENAMED", _renamed joinString ", "];
     };
     // An area bigger than this map was cut down to fit it. The commander will
     // work inside a different shape than the one the preset was drawn with, so
     // this is not a detail to swallow.
     if (count _trims > 0) then {
-        _said = _said + format [" Too big for this map, so trimmed to fit: %1.", _trims joinString ", "];
+        _said = _said + " " + format [localize "STR_ALIVE_PRESETS_PLACED_TRIMMED", _trims joinString ", "];
     };
     // Named, because a preset going back where it was saved lands exactly on top
     // of an earlier copy of itself, and two copies in one spot look like one.
     if (_placed > 0 && {count _skipped > 0}) then {
-        _said = _said + format [" Already in this scenario, so not added again: %1.", _skipped joinString ", "];
+        _said = _said + " " + format [localize "STR_ALIVE_PRESETS_PLACED_SKIPPED", _skipped joinString ", "];
     };
     _said
 }];
@@ -161,7 +158,7 @@ private _homeOnMap = _hasHome && {(_home select 0) > 0} && {(_home select 1) > 0
 if (_homeMap && {_homeOnMap}) exitWith {
     private _at = [_home select 0, _home select 1, 0];
     private _result = [_preset, _at] call ALIVE_fnc_presetPlace;
-    private _msg = [_result, format ["where this preset was saved on %1", worldName]]
+    private _msg = [_result, format [localize "STR_ALIVE_PRESETS_PLACED_HOME", worldName]]
         call (uiNamespace getVariable ["ALiVE_presetPlaceReport", { "Preset placed." }]);
     [_msg, [0, 1] select ((_result select 0) == 0), 10] call BIS_fnc_3DENNotification;
     ["ALIVE_fnc_presetPlaceClick - placed at its saved spot %1 on %2", _at, worldName] call ALiVE_fnc_dump;
@@ -186,9 +183,9 @@ if (_homeMap && {_homeOnMap}) exitWith {
 // Back on its own map, but the spot it remembers is off the edge of it: a map
 // changed by an update, or a preset edited by hand. It is asked for with a click
 // like any other, and the person is told why the click is back.
-private _ask = "Click where you want the preset. Right click to cancel.";
+private _ask = localize "STR_ALIVE_PRESETS_CLICK";
 if (_homeMap && {_hasHome}) then {
-    _ask = format ["This preset was saved on %1, but the spot it remembers is off this map. Click where you want it. Right click to cancel.", worldName];
+    _ask = format [localize "STR_ALIVE_PRESETS_CLICK_OFF_MAP", worldName];
     ["ALIVE_fnc_presetPlaceClick - saved spot %1 is off %2, asking for a click", _home, worldName] call ALiVE_fnc_dump;
 };
 
@@ -204,14 +201,14 @@ private _id = _eden displayAddEventHandler ["MouseButtonDown", {
     };
 
     if (_button != 0) exitWith {
-        ["Nothing placed.", 1, 6] call BIS_fnc_3DENNotification;
+        [localize "STR_ALIVE_PRESETS_CLICK_CANCELLED", 1, 6] call BIS_fnc_3DENNotification;
         uiNamespace setVariable ["ALiVE_presetPending", nil];
         true
     };
 
     private _pos = [_display, _sx, _sy] call ALIVE_fnc_presetWorldAt;
     if (count _pos < 2) exitWith {
-        ["That is not on the map. Nothing placed.", 2, 8] call BIS_fnc_3DENNotification;
+        [localize "STR_ALIVE_PRESETS_CLICK_OFF", 2, 8] call BIS_fnc_3DENNotification;
         uiNamespace setVariable ["ALiVE_presetPending", nil];
         true
     };
@@ -223,12 +220,12 @@ private _id = _eden displayAddEventHandler ["MouseButtonDown", {
     // nothing at all, so a preset that got this far and failed looked exactly
     // like a click that worked.
     if (!((count _preset) in [7, 8, 9, 10, 11])) exitWith {
-        ["That preset could not be read, so nothing was placed.", 2, 10] call BIS_fnc_3DENNotification;
+        [localize "STR_ALIVE_PRESETS_CLICK_UNREADABLE", 2, 10] call BIS_fnc_3DENNotification;
         true
     };
 
     private _result = [_preset, _pos] call ALIVE_fnc_presetPlace;
-    private _msg = [_result, "here"] call (uiNamespace getVariable ["ALiVE_presetPlaceReport", { "Preset placed." }]);
+    private _msg = [_result, localize "STR_ALIVE_PRESETS_PLACED_HERE"] call (uiNamespace getVariable ["ALiVE_presetPlaceReport", { "Preset placed." }]);
     [_msg, [0, 1] select ((_result select 0) == 0), 10] call BIS_fnc_3DENNotification;
 
     // The click was for the preset, so the editor does not also get to act on

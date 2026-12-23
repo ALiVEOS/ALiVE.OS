@@ -117,8 +117,8 @@ _head ctrlSetBackgroundColor [0.19, 0.21, 0.18, 1];
 [_head, 0.004, 0.006, 0.992, 0.145] call _fnc_at;
 
 private _title = _display ctrlCreate ["RscText", -1];
-_title ctrlSetText "What This Preset Needs";
 [_title, 0.02, 0.02, 0.7, 0.06] call _fnc_at;
+[_title, localize "STR_ALIVE_PRESETS_NEEDS_TITLE"] call ALIVE_fnc_presetFit;
 
 // The logo and the build, top right, the same as the other two windows.
 // RscPictureKeepAspect so the engine fits the image without distorting it, and
@@ -138,26 +138,27 @@ _logo ctrlCommit 0;
 private _verW = 0.36 * _pw;
 private _ver = _display ctrlCreate ["RscStructuredText", -1];
 _ver ctrlSetStructuredText parseText format [
-    "<t align='right' size='0.85' color='#9ea894'>ALiVE Version: %1</t>",
-    getText (configFile >> "CfgPatches" >> "ALiVE_main" >> "version")];
+    "<t align='right' size='0.85' color='#9ea894'>%1</t>",
+    format [localize "STR_ALIVE_PRESETS_UI_VERSION", getText (configFile >> "CfgPatches" >> "ALiVE_main" >> "version")]];
 _ver ctrlSetPosition [_rightEdge - _verW, _py + (0.010 * _ph) + _logoH, _verW, 0.04 * _ph];
 _ver ctrlCommit 0;
 
 private _hint = _display ctrlCreate ["RscText", -1];
 // Narrower than the window, because the version text shares this row and an
 // RscText clips rather than wraps.
-_hint ctrlSetText (if (_name isEqualTo "") then {
-    "Worked out from the modules and factions the preset carries."
-} else {
-    format ["%1, and what has to be running for it.", _name]
-});
 [_hint, 0.02, 0.08, 0.58, 0.05] call _fnc_at;
+[_hint, if (_name isEqualTo "") then {
+    localize "STR_ALIVE_PRESETS_NEEDS_HINT"
+} else {
+    format [localize "STR_ALIVE_PRESETS_NEEDS_HINT_NAME", _name]
+}] call ALIVE_fnc_presetFit;
 
 private _list = _display ctrlCreate ["RscListBox", IDC_NROWS];
 // 0.54 tall, not 0.57: the line below it grew to three lines and this is where
 // that room came from. Left at 0.57 the list ran to 0.73 while that line started
 // at 0.71, so the line was drawn over the bottom of the list.
 [_list, 0.02, 0.16, 0.96, 0.54] call _fnc_at;
+_list ctrlSetFontHeight (0.022 * safezoneH);   // a share of the screen, as the window is (ALIVE_fnc_presetFit)
 
 // Why the selected mod is needed, in full, under the list.
 //
@@ -167,6 +168,7 @@ private _list = _display ctrlCreate ["RscListBox", IDC_NROWS];
 // DOES wrap, and three lines is enough once the reasons are summarised.
 private _why = _display ctrlCreate ["RscStructuredText", IDC_NWHY];
 [_why, 0.02, 0.71, 0.96, 0.09] call _fnc_at;
+_why ctrlSetFontHeight (0.0185 * safezoneH);
 
 private _says = _display ctrlCreate ["RscText", IDC_NSAYS];
 _says ctrlSetText "";
@@ -212,41 +214,30 @@ private _fnc_phrase = {
     private _bits = [];
     if (count _factions > 0) then {
         _bits pushBack (switch (true) do {
-            case (count _factions == 1): { format ["the %1 faction", _factions select 0] };
-            case (count _factions == 2): { format ["the %1 and %2 factions",
-                _factions select 0, _factions select 1] };
-            default { format ["%1 factions, among them %2", count _factions, _factions select 0] };
+            case (count _factions <= 2): { (_factions apply { format [localize "STR_ALIVE_PRESETS_NEEDS_WHY_FACTION", _x] }) joinString "; " };
+            default { format [localize "STR_ALIVE_PRESETS_NEEDS_WHY_FACTIONS", count _factions, _factions select 0] };
         });
     };
     {
-        private _n = _counts select _forEachIndex;
-        _bits pushBack (if (_n == 1) then {
-            format ["a unit named in %1", _x]
-        } else {
-            format ["%1 units named in %2", _n, _x]
-        });
+        _bits pushBack format [localize "STR_ALIVE_PRESETS_NEEDS_WHY_UNITS", _x, _counts select _forEachIndex];
     } forEach _wheres;
-    { _bits pushBack format ["the %1 module", _x] } forEach _modules;
-    if (_stated) then { _bits pushBack "the preset saying so itself" };
+    { _bits pushBack format [localize "STR_ALIVE_PRESETS_NEEDS_WHY_MODULE", _x] } forEach _modules;
+    if (_stated) then { _bits pushBack localize "STR_ALIVE_PRESETS_NEEDS_WHY_STATED" };
 
-    if (count _bits == 0) exitWith { "something this cannot name" };
+    if (count _bits == 0) exitWith { localize "STR_ALIVE_PRESETS_NEEDS_WHY_UNKNOWN" };
     if (_short) exitWith {
         if (count _bits == 1) then { _bits select 0 }
-        else { format ["%1; and %2 more", _bits select 0, count _bits - 1] }
+        else { format [localize "STR_ALIVE_PRESETS_NEEDS_WHY_MORE", _bits select 0, count _bits - 1] }
     };
-    if (count _bits == 1) exitWith { _bits select 0 };
-    // Semicolons between clauses, not commas, and an "and" before the last one.
-    // A clause like "7 factions, among them rhs_faction_usarmy_d" carries a comma
-    // of its own, so joining the clauses with commas as well made the one after it
-    // read as though it were still part of the faction list.
-    private _last = _bits deleteAt (count _bits - 1);
-    (_bits joinString "; ") + "; and " + _last
+    // Semicolons between clauses, not commas: a clause like "factions: 7, first one
+    // rhs_faction_usarmy_d" carries a comma of its own.
+    _bits joinString "; "
 };
 uiNamespace setVariable ["ALiVE_presetNeedsPhrase", _fnc_phrase];
 
 {
     _x params ["_mod", "_reasons", "_on"];
-    private _mark = if (_on) then { "[loaded]  " } else { "[missing] " };
+    private _mark = (if (_on) then { localize "STR_ALIVE_PRESETS_NEEDS_LOADED" } else { localize "STR_ALIVE_PRESETS_NEEDS_MISSING" }) + "  ";
     private _text = _mark + _mod;
     if (count _reasons > 0) then {
         private _tail = [_reasons, true] call _fnc_phrase;
@@ -276,9 +267,9 @@ _list ctrlAddEventHandler ["LBSelChanged", {
     if (_index < 0 || {_index >= count _rows}) exitWith {};
     (_rows select _index) params ["_mod", "_reasons", "", "_link"];
     (_d displayCtrl IDC_NWHY) ctrlSetStructuredText parseText format [
-        "<t size='0.9' color='#9ea894'>%1 is needed by %2</t>",
-        _mod,
-        [_reasons] call (uiNamespace getVariable ["ALiVE_presetNeedsPhrase", { "" }])];
+        "<t color='#9ea894'>%1</t>",
+        format [localize "STR_ALIVE_PRESETS_NEEDS_BY", _mod,
+            [_reasons] call (uiNamespace getVariable ["ALiVE_presetNeedsPhrase", { "" }])]];
 
     // The address goes on the button NOW, while the selection changes, because a
     // link only opens from a real click on a control that is already holding it.
@@ -290,59 +281,55 @@ _list ctrlAddEventHandler ["LBSelChanged", {
     _page ctrlEnable !(_link isEqualTo "");
 }];
 
-_says ctrlSetText (switch (true) do {
+[_says, switch (true) do {
     case (count _rows == 0): {
-        "Nothing beyond Arma and ALiVE. This preset will place as it is."
+        localize "STR_ALIVE_PRESETS_NEEDS_NOTHING"
     };
     case (_missing == 0): {
-        format ["%1 mod%2 needed, and all of them are running here.",
-            count _rows, ["s", ""] select (count _rows == 1)]
+        format [localize "STR_ALIVE_PRESETS_NEEDS_ALL_ON", count _rows]
     };
     default {
-        format ["%1 mod%2 needed. %3 not loaded here, so parts of this preset will place and then find nothing.",
-            count _rows, ["s", ""] select (count _rows == 1),
-            if (_missing == 1) then { "One is" } else { format ["%1 are", _missing] }]
+        format [localize "STR_ALIVE_PRESETS_NEEDS_SOME_OFF", count _rows, _missing]
     };
-});
+}] call ALIVE_fnc_presetFit;
 
 private _fnc_button = {
     params ["_text", "_bx", "_bw", "_code", ["_idc", -1]];
     private _b = _display ctrlCreate ["RscButton", _idc];
-    _b ctrlSetText _text;
     _b ctrlAddEventHandler ["ButtonClick", _code];
     [_b, _bx, 0.88, _bw, 0.08] call _fnc_at;
+    [_b, _text] call ALIVE_fnc_presetFit;
     _b
 };
 
 // The list is what somebody pastes under a preset when they hand it on, so
 // getting it out has to be easier than reading it off the screen and typing it.
-["Copy the list", 0.68, 0.18, {
+[localize "STR_ALIVE_PRESETS_NEEDS_COPY", 0.67, 0.19, {
     params ["_ctrl"];
     private _d = ctrlParent _ctrl;
     private _rows = _d getVariable ["rows", []];
     if (count _rows == 0) exitWith {
-        (_d displayCtrl IDC_NSAYS) ctrlSetText "There is nothing to copy: this preset needs no mods.";
+        [_d displayCtrl IDC_NSAYS, localize "STR_ALIVE_PRESETS_NEEDS_COPY_NONE"] call ALIVE_fnc_presetFit;
     };
     copyToClipboard ((_rows apply { _x select 0 }) joinString ", ");
-    (_d displayCtrl IDC_NSAYS) ctrlSetText format ["%1 mod name%2 on the clipboard.",
-        count _rows, ["s", ""] select (count _rows == 1)];
+    [_d displayCtrl IDC_NSAYS, format [localize "STR_ALIVE_PRESETS_NEEDS_COPIED", count _rows]] call ALIVE_fnc_presetFit;
 }] call _fnc_button;
 
 // A click straight to where the mod is downloaded, for the row that is selected.
 // Its address is hung on the button whenever the selection changes, see above.
-["Workshop page", 0.26, 0.14, {
+[localize "STR_ALIVE_PRESETS_NEEDS_WORKSHOP", 0.30, 0.19, {
     // Opening the page is the engine's job, from the address already on this
     // control. Nothing to do here but say what happened.
     params ["_ctrl"];
-    ((ctrlParent _ctrl) displayCtrl IDC_NSAYS) ctrlSetText "Opening the mod page in your browser.";
+    [(ctrlParent _ctrl) displayCtrl IDC_NSAYS, localize "STR_ALIVE_PRESETS_NEEDS_OPENING"] call ALIVE_fnc_presetFit;
 }, IDC_NPAGE] call _fnc_button;
 
-["Back to your presets", 0.02, 0.20, {
+[localize "STR_ALIVE_PRESETS_BACK", 0.02, 0.26, {
     (ctrlParent (_this select 0)) closeDisplay 1;
     [true] call ALIVE_fnc_presetWindow;
 }] call _fnc_button;
 
-["Close", 0.88, 0.10, { (ctrlParent (_this select 0)) closeDisplay 1 }] call _fnc_button;
+[localize "STR_ALIVE_PRESETS_UI_CLOSE", 0.88, 0.10, { (ctrlParent (_this select 0)) closeDisplay 1 }] call _fnc_button;
 
 // The first row's reasons up front, so the line under the list is not blank on
 // opening. Set after the handler exists, because this is what fires it.

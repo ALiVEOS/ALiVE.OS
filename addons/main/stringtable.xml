@@ -10572,4 +10572,754 @@ Sí: los guardias de los campamentos aleatorios de Colocación Militar y de la c
     <Portuguese>Você salvou seu progresso na missão.</Portuguese>
     <Russian>Вы сохранили свой прогресс в миссии.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_ARTY_NO_GUNS">
+    <English>ALiVE: AI Commander Artillery is placed but nothing gives it guns. Turn on Place Artillery on a Military Placement module, set Artillery Count on a Custom Objective, or place artillery in the editor.</English>
+    <Chinesesimp>ALiVE：已放置军事炮兵模块，但没有任何东西为它提供火炮。请在军事部署模块上开启“放置炮兵”，在自定义目标上设置“炮兵数量”，或在编辑器中放置火炮。</Chinesesimp>
+    <Chinese>ALiVE：已放置軍事砲兵模組，但沒有任何東西為它提供火砲。請在軍事部署模組上開啟「放置砲兵」，在自訂目標上設定「砲兵數量」，或在編輯器中放置火砲。</Chinese>
+    <Spanish>ALiVE: hay artillería del Comandante IA, pero nada le da cañones. Activa «Colocar artillería» en un módulo de Colocación militar, pon «Número de piezas de artillería» en un objetivo personalizado o coloca artillería en el editor.</Spanish>
+    <French>ALiVE: l'artillerie du Commandant IA est placée, mais rien ne lui donne de canons. Activez « Placer l'artillerie » sur un module Déploiement militaire, réglez « Nombre de pièces d'artillerie » sur un objectif personnalisé ou placez de l'artillerie dans l'éditeur.</French>
+    <Portuguese>ALiVE: a artilharia do Comandante IA está posicionada, mas nada fornece canhões a ela. Ative «Posicionar artilharia» num módulo de Posicionamento militar, defina «Contagem de Artilharia» num objetivo personalizado ou posicione artilharia no editor.</Portuguese>
+    <Russian>ALiVE: артиллерия ИИ-командира размещена, но орудий ей ничто не даёт. Включите «Размещать артиллерию» в модуле «Военное размещение», задайте «Количество артиллерии» на пользовательском объекте или разместите артиллерию в редакторе.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_MOVE_REINF">
+    <English>reinforcement request settings</English>
+    <Chinesesimp>增援请求设置</Chinesesimp>
+    <Chinese>增援請求設定</Chinese>
+    <Spanish>ajustes de petición de refuerzos</Spanish>
+    <French>réglages de demande de renforts</French>
+    <Portuguese>configurações de pedido de reforços</Portuguese>
+    <Russian>настройки запроса подкреплений</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_MOVE_ARTY">
+    <English>Place Artillery</English>
+    <Chinesesimp>放置炮兵</Chinesesimp>
+    <Chinese>放置砲兵</Chinese>
+    <Spanish>Colocar artillería</Spanish>
+    <French>Placer l'artillerie</French>
+    <Portuguese>Posicionar artilharia</Portuguese>
+    <Russian>Размещать артиллерию</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_MOVE_DIFFER">
+    <English>the commanders synced to one module are set differently</English>
+    <Chinesesimp>同步到同一模块的指挥官设置不同</Chinesesimp>
+    <Chinese>同步到同一模組的指揮官設定不同</Chinese>
+    <Spanish>los comandantes sincronizados con un mismo módulo tienen ajustes distintos</Spanish>
+    <French>les commandants synchronisés avec un même module ont des réglages différents</French>
+    <Portuguese>os comandantes sincronizados com o mesmo módulo têm configurações diferentes</Portuguese>
+    <Russian>у командиров, синхронизированных с одним модулем, разные настройки</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_MOVE_SET">
+    <English>the module they move to is already set</English>
+    <Chinesesimp>目标模块已设置</Chinesesimp>
+    <Chinese>目標模組已設定</Chinese>
+    <Spanish>el módulo de destino ya está configurado</Spanish>
+    <French>le module de destination est déjà réglé</French>
+    <Portuguese>o módulo de destino já está configurado</Portuguese>
+    <Russian>в новом модуле уже есть значение</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_MOVE_SHOWN">
+    <English>%1: %2 now shows the older setting</English>
+    <Chinesesimp>%1：%2 现在显示旧设置</Chinesesimp>
+    <Chinese>%1：%2 現在顯示舊設定</Chinese>
+    <Spanish>%1: %2 muestra ahora el ajuste antiguo</Spanish>
+    <French>%1: %2 affiche maintenant l'ancien réglage</French>
+    <Portuguese>%1: %2 agora mostra a configuração antiga</Portuguese>
+    <Russian>%1: %2 теперь показывает старую настройку</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_MOVE_TO">
+    <English>%1: moved to %2</English>
+    <Chinesesimp>%1：已移到 %2</Chinesesimp>
+    <Chinese>%1：已移到 %2</Chinese>
+    <Spanish>%1: movido a %2</Spanish>
+    <French>%1: déplacé vers %2</French>
+    <Portuguese>%1: movido para %2</Portuguese>
+    <Russian>%1: перенесено в %2</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_MOVE_DONE">
+    <English>ALiVE: %1. Save the mission to keep the change.</English>
+    <Chinesesimp>ALiVE：%1。保存任务以保留更改。</Chinesesimp>
+    <Chinese>ALiVE：%1。儲存任務以保留變更。</Chinese>
+    <Spanish>ALiVE: %1. Guarda la misión para conservar el cambio.</Spanish>
+    <French>ALiVE: %1. Enregistrez la mission pour garder le changement.</French>
+    <Portuguese>ALiVE: %1. Salve a missão para manter a mudança.</Portuguese>
+    <Russian>ALiVE: %1. Сохраните миссию, чтобы изменение осталось.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_MOVE_LEFT">
+    <English>ALiVE: these settings were not moved and are still read from the old module: %1. Set them on the new module to replace them.</English>
+    <Chinesesimp>ALiVE：以下设置未移动，仍从旧模块读取：%1。要替换它们，请在新模块上设置。</Chinesesimp>
+    <Chinese>ALiVE：以下設定未移動，仍從舊模組讀取：%1。要取代它們，請在新模組上設定。</Chinese>
+    <Spanish>ALiVE: estos ajustes no se movieron y se siguen leyendo del módulo antiguo: %1. Ponlos en el módulo nuevo para sustituirlos.</Spanish>
+    <French>ALiVE: ces réglages n'ont pas été déplacés et sont toujours lus dans l'ancien module: %1. Réglez-les dans le nouveau module pour les remplacer.</French>
+    <Portuguese>ALiVE: estas configurações não foram movidas e ainda são lidas do módulo antigo: %1. Defina-as no módulo novo para substituí-las.</Portuguese>
+    <Russian>ALiVE: эти настройки не перенесены и по-прежнему берутся из старого модуля: %1. Задайте их в новом модуле, чтобы заменить.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_FC_EMPTY">
+    <English>ALiVE: Faction Compiler category '%1' has empty vehicles or objects synced to it (%2): %3. The compiler takes groups of soldiers, so a vehicle synced here needs its crew in it. Place it with its crew, or sync one crew member of the group instead. Drones can be synced empty: they are crewed when the mission starts.</English>
+    <Chinesesimp>ALiVE：派系编译器类别“%1”同步了空载具或物体（%2）：%3。编译器需要士兵小组，因此同步到这里的载具必须有乘员。请连同乘员一起放置，或改为同步小组中的一名乘员。无人机可以空着同步：任务开始时会为其配备乘员。</Chinesesimp>
+    <Chinese>ALiVE：派系編譯器類別「%1」同步了空載具或物件（%2）：%3。編譯器需要士兵小隊，因此同步到這裡的載具必須有乘員。請連同乘員一起放置，或改為同步小隊中的一名乘員。無人機可以空著同步：任務開始時會為其配備乘員。</Chinese>
+    <Spanish>ALiVE: la categoría «%1» del Compilador de facciones tiene sincronizados vehículos u objetos vacíos (%2): %3. El compilador usa grupos de soldados, así que un vehículo sincronizado aquí necesita a su tripulación dentro. Colócalo con tripulación o sincroniza a un tripulante del grupo. Los drones se pueden sincronizar vacíos: se tripulan al empezar la misión.</Spanish>
+    <French>ALiVE: la catégorie « %1 » du Compilateur de factions a des véhicules ou objets vides synchronisés (%2): %3. Le compilateur prend des groupes de soldats, un véhicule synchronisé ici doit donc avoir son équipage. Placez-le avec son équipage ou synchronisez un membre d'équipage du groupe. Les drones peuvent être synchronisés vides: ils reçoivent leur équipage au début de la mission.</French>
+    <Portuguese>ALiVE: a categoria «%1» do Compilador de facções tem veículos ou objetos vazios sincronizados (%2): %3. O compilador usa grupos de soldados, então um veículo sincronizado aqui precisa da tripulação dentro. Posicione-o com a tripulação ou sincronize um tripulante do grupo. Drones podem ser sincronizados vazios: recebem tripulação quando a missão começa.</Portuguese>
+    <Russian>ALiVE: с категорией «%1» Компилятора фракций синхронизирована пустая техника или объекты (%2): %3. Компилятор берёт группы солдат, поэтому в такой технике должен быть экипаж. Разместите её с экипажем или синхронизируйте одного члена экипажа. Дроны можно синхронизировать пустыми: экипаж появится при старте миссии.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_FC_OK">
+    <English>ALiVE: Faction Compiler sync OK. Categories with template units synced: %1.</English>
+    <Chinesesimp>ALiVE：派系编译器同步正常。已同步模板单位的类别：%1。</Chinesesimp>
+    <Chinese>ALiVE：派系編譯器同步正常。已同步範本單位的類別：%1。</Chinese>
+    <Spanish>ALiVE: sincronización del Compilador de facciones correcta. Categorías con unidades plantilla sincronizadas: %1.</Spanish>
+    <French>ALiVE: synchronisation du Compilateur de factions correcte. Catégories avec des unités modèles synchronisées: %1.</French>
+    <Portuguese>ALiVE: sincronização do Compilador de facções correta. Categorias com unidades modelo sincronizadas: %1.</Portuguese>
+    <Russian>ALiVE: синхронизация Компилятора фракций в порядке. Категорий с шаблонными юнитами: %1.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_CP_REMIND">
+    <English>ALiVE class picker: %1. To use it, select a placement module, right click it and choose Apply Picked Garrison List or Apply Picked Blacklist under ALiVE.</English>
+    <Chinesesimp>ALiVE 类别选择器：%1。要使用它，请选择一个部署模块，右键点击，然后在 ALiVE 下选择“应用所选驻军列表”或“应用所选黑名单”。</Chinesesimp>
+    <Chinese>ALiVE 類別選擇器：%1。要使用它，請選擇一個部署模組，按右鍵，然後在 ALiVE 下選擇「套用所選駐軍清單」或「套用所選黑名單」。</Chinese>
+    <Spanish>Selector de clases de ALiVE: %1. Para usarlo, selecciona un módulo de colocación, haz clic derecho y elige «Aplicar lista de guarnición elegida» o «Aplicar lista negra elegida» en ALiVE.</Spanish>
+    <French>Sélecteur de classes ALiVE: %1. Pour l'utiliser, sélectionnez un module de placement, faites un clic droit et choisissez « Appliquer la liste de garnison choisie » ou « Appliquer la liste noire choisie » sous ALiVE.</French>
+    <Portuguese>Seletor de classes do ALiVE: %1. Para usar, selecione um módulo de posicionamento, clique com o botão direito e escolha «Aplicar lista de guarnição escolhida» ou «Aplicar lista negra escolhida» em ALiVE.</Portuguese>
+    <Russian>Выбор классов ALiVE: %1. Чтобы применить, выберите модуль размещения, щёлкните правой кнопкой и в разделе ALiVE выберите «Применить список гарнизона» или «Применить чёрный список».</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_FC_EMPTY_ONE">
+    <English>ALiVE: Faction Compiler category '%1' was synced to an empty vehicle or object: %2. The compiler takes groups of soldiers, so a vehicle synced here needs its crew in it. Place it with its crew, or sync one crew member instead.</English>
+    <Chinesesimp>ALiVE：派系编译器类别“%1”同步到了空载具或物体：%2。编译器需要士兵小组，因此同步到这里的载具必须有乘员。请连同乘员一起放置，或改为同步一名乘员。</Chinesesimp>
+    <Chinese>ALiVE：派系編譯器類別「%1」同步到了空載具或物件：%2。編譯器需要士兵小隊，因此同步到這裡的載具必須有乘員。請連同乘員一起放置，或改為同步一名乘員。</Chinese>
+    <Spanish>ALiVE: la categoría «%1» del Compilador de facciones se sincronizó con un vehículo u objeto vacío: %2. El compilador usa grupos de soldados, así que un vehículo sincronizado aquí necesita a su tripulación dentro. Colócalo con tripulación o sincroniza a un tripulante.</Spanish>
+    <French>ALiVE: la catégorie « %1 » du Compilateur de factions a été synchronisée avec un véhicule ou objet vide: %2. Le compilateur prend des groupes de soldats, un véhicule synchronisé ici doit donc avoir son équipage. Placez-le avec son équipage ou synchronisez un membre d'équipage.</French>
+    <Portuguese>ALiVE: a categoria «%1» do Compilador de facções foi sincronizada com um veículo ou objeto vazio: %2. O compilador usa grupos de soldados, então um veículo sincronizado aqui precisa da tripulação dentro. Posicione-o com a tripulação ou sincronize um tripulante.</Portuguese>
+    <Russian>ALiVE: категория «%1» Компилятора фракций синхронизирована с пустой техникой или объектом: %2. Компилятор берёт группы солдат, поэтому в такой технике должен быть экипаж. Разместите её с экипажем или синхронизируйте одного члена экипажа.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_FC_SYNCED">
+    <English>ALiVE: template unit synced to Faction Compiler category '%1'.</English>
+    <Chinesesimp>ALiVE：模板单位已同步到派系编译器类别“%1”。</Chinesesimp>
+    <Chinese>ALiVE：範本單位已同步到派系編譯器類別「%1」。</Chinese>
+    <Spanish>ALiVE: unidad plantilla sincronizada con la categoría «%1» del Compilador de facciones.</Spanish>
+    <French>ALiVE: unité modèle synchronisée avec la catégorie « %1 » du Compilateur de factions.</French>
+    <Portuguese>ALiVE: unidade modelo sincronizada com a categoria «%1» do Compilador de facções.</Portuguese>
+    <Russian>ALiVE: шаблонный юнит синхронизирован с категорией «%1» Компилятора фракций.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_MODE_MODS">
+    <English>ALiVE: the %1 game mode needs mods that are not loaded: %2. The mission will end itself shortly after it starts. Load them here and on the server, or set Game Mode back to Standard on the Required module.</English>
+    <Chinesesimp>ALiVE：%1 游戏模式需要未载入的模组：%2。任务开始后不久会自行结束。请在这里和服务器上载入它们，或在 “ALiVE (必需)”模块上把“游戏模式”改回“标准”。</Chinesesimp>
+    <Chinese>ALiVE：%1 遊戲模式需要未載入的模組：%2。任務開始後不久會自行結束。請在這裡和伺服器上載入它們，或在 「ALiVE（必需）」模組上把「遊戲模式」改回「標準」。</Chinese>
+    <Spanish>ALiVE: el modo de juego %1 necesita mods que no están cargados: %2. La misión terminará sola poco después de empezar. Cárgalos aquí y en el servidor, o vuelve a poner «Modo de juego» en «Estándar» en el módulo «ALiVE (Requerido)».</Spanish>
+    <French>ALiVE: le mode de jeu %1 demande des mods non chargés: %2. La mission se terminera d'elle-même peu après son début. Chargez-les ici et sur le serveur, ou remettez « Mode de jeu » sur « Standard » dans le module « ALiVE (Requis) ».</French>
+    <Portuguese>ALiVE: o modo de jogo %1 exige mods que não estão carregados: %2. A missão vai terminar sozinha logo depois de começar. Carregue-os aqui e no servidor, ou volte «Modo de jogo» para «Padrão» no módulo «ALiVE (Requerido)».</Portuguese>
+    <Russian>ALiVE: режиму игры %1 нужны незагруженные моды: %2. Миссия сама завершится вскоре после начала. Загрузите их здесь и на сервере или верните «Режим игры» на «Стандартный» в модуле ALiVE (Required).</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_OP_PEERS">
+    <English>ALiVE: AI Commander '%1' is synced to other AI Commanders: %2. Commanders don't share anything through a sync line, so it has no effect. Remove it.</English>
+    <Chinesesimp>ALiVE：AI 指挥官“%1”已同步到其他 AI 指挥官：%2。指挥官之间不会通过同步线共享任何内容，因此它没有作用。请将其移除。</Chinesesimp>
+    <Chinese>ALiVE：AI 指揮官「%1」已同步到其他 AI 指揮官：%2。指揮官之間不會透過同步線共享任何內容，因此它沒有作用。請將其移除。</Chinese>
+    <Spanish>ALiVE: el Comandante IA «%1» está sincronizado con otros Comandantes IA: %2. Los comandantes no comparten nada por una línea de sincronización, así que no tiene efecto. Quítala.</Spanish>
+    <French>ALiVE: le Commandant IA « %1 » est synchronisé avec d'autres Commandants IA: %2. Les commandants ne partagent rien par ce lien, il n'a donc aucun effet. Supprimez-le.</French>
+    <Portuguese>ALiVE: o Comandante IA «%1» está sincronizado com outros Comandantes IA: %2. Os comandantes não compartilham nada por uma linha de sincronização, então ela não tem efeito. Remova-a.</Portuguese>
+    <Russian>ALiVE: ИИ-командир «%1» синхронизирован с другими ИИ-командирами: %2. Командиры ничего не передают друг другу по линии синхронизации, поэтому она не действует. Удалите её.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_OP_FIX_UNSYNCED">
+    <English>place units of that faction in the editor without syncing them to the Virtual AI System</English>
+    <Chinesesimp>在编辑器中放置该派系的单位，且不要同步到虚拟人工智能系统</Chinesesimp>
+    <Chinese>在編輯器中放置該派系的單位，且不要同步到虛擬 AI 系統</Chinese>
+    <Spanish>coloca en el editor unidades de esa facción sin sincronizarlas con el Sistema de IA virtual</Spanish>
+    <French>placez dans l'éditeur des unités de cette faction sans les synchroniser avec le Système d'IA virtuelle</French>
+    <Portuguese>posicione no editor unidades dessa facção sem sincronizá-las com o Sistema de IA virtual</Portuguese>
+    <Russian>разместите в редакторе юнитов этой фракции, не синхронизируя их с «Системой виртуального ИИ»</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_OP_FIX_SYNCED">
+    <English>sync units of that faction placed in the editor to the Virtual AI System</English>
+    <Chinesesimp>把编辑器中放置的该派系单位同步到虚拟人工智能系统</Chinesesimp>
+    <Chinese>把編輯器中放置的該派系單位同步到虛擬 AI 系統</Chinese>
+    <Spanish>sincroniza con el Sistema de IA virtual unidades de esa facción colocadas en el editor</Spanish>
+    <French>synchronisez avec le Système d'IA virtuelle des unités de cette faction placées dans l'éditeur</French>
+    <Portuguese>sincronize com o Sistema de IA virtual unidades dessa facção posicionadas no editor</Portuguese>
+    <Russian>синхронизируйте размещённых в редакторе юнитов этой фракции с «Системой виртуального ИИ»</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_OP_FIX">
+    <English>To fix it, do one of these: place a Military Placement module of that faction in Place Units mode; choose that faction under Force Factions on a custom objective; leave Force Factions empty on a custom objective synced to this Commander; or %1.</English>
+    <Chinesesimp>要解决此问题，请执行以下任一操作：放置该派系的军事部署模块并使用“放置单位”模式；在自定义目标的“武装力量派系”中选择该派系；在与此指挥官同步的自定义目标上将“武装力量派系”留空；或%1。</Chinesesimp>
+    <Chinese>要解決此問題，請執行以下任一操作：放置該派系的軍事部署模組並使用「放置單位」模式；在自訂目標的「部隊派系」中選擇該派系；在與此指揮官同步的自訂目標上將「部隊派系」留空；或%1。</Chinese>
+    <Spanish>Para arreglarlo, haz una de estas cosas: coloca un módulo de Colocación militar de esa facción en modo «Colocar unidades»; elige esa facción en «Facciones de la fuerza» en un objetivo personalizado; deja vacío «Facciones de la fuerza» en un objetivo personalizado sincronizado con este comandante; o %1.</Spanish>
+    <French>Pour corriger, faites l'une de ces choses: placez un module Déploiement militaire de cette faction en mode « Placer les unités »; choisissez cette faction dans « Factions de force » sur un objectif personnalisé; laissez « Factions de force » vide sur un objectif personnalisé synchronisé avec ce commandant; ou %1.</French>
+    <Portuguese>Para corrigir, faça uma destas coisas: posicione um módulo de Posicionamento militar dessa facção no modo «Posicionar unidades»; escolha essa facção em «Facções da força» num objetivo personalizado; deixe «Facções da força» vazio num objetivo personalizado sincronizado com este comandante; ou %1.</Portuguese>
+    <Russian>Чтобы исправить, сделайте одно из этого: разместите модуль «Военное размещение» этой фракции в режиме «Размещать юниты»; выберите эту фракцию в поле «Фракции сил» на пользовательском объекте; оставьте «Фракции сил» пустым на пользовательском объекте, синхронизированном с этим командиром; или %1.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_OP_NONE">
+    <English>ALiVE: AI Commander '%1' has no forces, so it will not run. Nothing in the mission gives its factions any: %2. No placement module places them in Place Units mode, and the Virtual AI System takes over none of their units placed in the editor. %3</English>
+    <Chinesesimp>ALiVE：AI 指挥官“%1”没有部队，因此不会运行。任务中没有任何东西为其派系提供部队：%2。没有部署模块以“放置单位”模式放置它们，虚拟人工智能系统也没有接管编辑器中放置的该派系单位。%3</Chinesesimp>
+    <Chinese>ALiVE：AI 指揮官「%1」沒有部隊，因此不會運作。任務中沒有任何東西為其派系提供部隊：%2。沒有部署模組以「放置單位」模式放置它們，虛擬 AI 系統也沒有接管編輯器中放置的該派系單位。%3</Chinese>
+    <Spanish>ALiVE: el Comandante IA «%1» no tiene fuerzas, así que no funcionará. Nada en la misión da fuerzas a sus facciones: %2. Ningún módulo de colocación las coloca en modo «Colocar unidades», y el Sistema de IA virtual no toma ninguna de sus unidades colocadas en el editor. %3</Spanish>
+    <French>ALiVE: le Commandant IA « %1 » n'a pas de forces, il ne fonctionnera donc pas. Rien dans la mission n'en donne à ses factions: %2. Aucun module de placement n'en place en mode « Placer les unités », et le Système d'IA virtuelle ne prend en charge aucune de leurs unités placées dans l'éditeur. %3</French>
+    <Portuguese>ALiVE: o Comandante IA «%1» não tem forças, então não vai funcionar. Nada na missão dá forças às facções dele: %2. Nenhum módulo de posicionamento as coloca no modo «Posicionar unidades», e o Sistema de IA virtual não assume nenhuma das unidades delas posicionadas no editor. %3</Portuguese>
+    <Russian>ALiVE: у ИИ-командира «%1» нет сил, поэтому он не будет работать. Ничто в миссии не даёт сил его фракциям: %2. Ни один модуль размещения не ставит их в режиме «Размещать юниты», и «Система виртуального ИИ» не берёт под управление их юнитов, размещённых в редакторе. %3</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_OP_SOME">
+    <English>ALiVE: AI Commander '%1' has no forces of these factions: %2. It will still run, but only with: %3. No placement module places the missing ones in Place Units mode, and the Virtual AI System takes over none of their units placed in the editor. %4</English>
+    <Chinesesimp>ALiVE：AI 指挥官“%1”没有以下派系的部队：%2。它仍会运行，但只使用：%3。没有部署模块以“放置单位”模式放置缺少的派系，虚拟人工智能系统也没有接管编辑器中放置的这些派系单位。%4</Chinesesimp>
+    <Chinese>ALiVE：AI 指揮官「%1」沒有以下派系的部隊：%2。它仍會運作，但只使用：%3。沒有部署模組以「放置單位」模式放置缺少的派系，虛擬 AI 系統也沒有接管編輯器中放置的這些派系單位。%4</Chinese>
+    <Spanish>ALiVE: el Comandante IA «%1» no tiene fuerzas de estas facciones: %2. Funcionará, pero solo con: %3. Ningún módulo de colocación coloca las que faltan en modo «Colocar unidades», y el Sistema de IA virtual no toma ninguna de sus unidades colocadas en el editor. %4</Spanish>
+    <French>ALiVE: le Commandant IA « %1 » n'a pas de forces de ces factions: %2. Il fonctionnera quand même, mais seulement avec: %3. Aucun module de placement ne place celles qui manquent en mode « Placer les unités », et le Système d'IA virtuelle ne prend en charge aucune de leurs unités placées dans l'éditeur. %4</French>
+    <Portuguese>ALiVE: o Comandante IA «%1» não tem forças destas facções: %2. Ele ainda vai funcionar, mas só com: %3. Nenhum módulo de posicionamento coloca as que faltam no modo «Posicionar unidades», e o Sistema de IA virtual não assume nenhuma das unidades delas posicionadas no editor. %4</Portuguese>
+    <Russian>ALiVE: у ИИ-командира «%1» нет сил этих фракций: %2. Он будет работать, но только с: %3. Ни один модуль размещения не ставит недостающие в режиме «Размещать юниты», и «Система виртуального ИИ» не берёт под управление их юнитов, размещённых в редакторе. %4</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_OP_OK">
+    <English>ALiVE: AI Commander setup OK. Commanders with forces for their factions: %1 (%2).</English>
+    <Chinesesimp>ALiVE：AI 指挥官设置正常。其派系拥有部队的指挥官：%1（%2）。</Chinesesimp>
+    <Chinese>ALiVE：AI 指揮官設定正常。其派系擁有部隊的指揮官：%1（%2）。</Chinese>
+    <Spanish>ALiVE: Comandantes IA bien configurados. Comandantes con fuerzas para sus facciones: %1 (%2).</Spanish>
+    <French>ALiVE: Commandants IA bien réglés. Commandants avec des forces pour leurs factions: %1 (%2).</French>
+    <Portuguese>ALiVE: Comandantes IA bem configurados. Comandantes com forças para suas facções: %1 (%2).</Portuguese>
+    <Russian>ALiVE: ИИ-командиры настроены правильно. Командиров с силами для своих фракций: %1 (%2).</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_CP_FROM_LAST">
+    <English>the last picking session</English>
+    <Chinesesimp>上次选择</Chinesesimp>
+    <Chinese>上次選擇</Chinese>
+    <Spanish>la última selección</Spanish>
+    <French>la dernière sélection</French>
+    <Portuguese>última seleção</Portuguese>
+    <Russian>последний выбор</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_CP_FROM_CLIP">
+    <English>the clipboard</English>
+    <Chinesesimp>剪贴板</Chinesesimp>
+    <Chinese>剪貼簿</Chinese>
+    <Spanish>el portapapeles</Spanish>
+    <French>le presse-papiers</French>
+    <Portuguese>área de transferência</Portuguese>
+    <Russian>буфер обмена</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_CP_NOTHING">
+    <English>ALiVE class picker: nothing to apply. Preview the mission, pick some buildings and positions, then copy them for a setting from the ALiVE menu before coming back here.</English>
+    <Chinesesimp>ALiVE 类别选择器：没有可应用的内容。请先预览任务，选择一些建筑和位置，然后从 ALiVE 菜单为某项设置复制它们，再回到这里。</Chinesesimp>
+    <Chinese>ALiVE 類別選擇器：沒有可套用的內容。請先預覽任務，選擇一些建築和位置，然後從 ALiVE 選單為某項設定複製它們，再回到這裡。</Chinese>
+    <Spanish>Selector de clases de ALiVE: nada que aplicar. Prueba la misión, elige algunos edificios y posiciones y cópialos para un ajuste desde el menú de ALiVE antes de volver aquí.</Spanish>
+    <French>Sélecteur de classes ALiVE: rien à appliquer. Lancez l'aperçu de la mission, choisissez des bâtiments et des positions, puis copiez-les pour un réglage depuis le menu ALiVE avant de revenir ici.</French>
+    <Portuguese>Seletor de classes do ALiVE: nada a aplicar. Teste a missão, escolha alguns edifícios e posições e copie-os para uma configuração pelo menu do ALiVE antes de voltar aqui.</Portuguese>
+    <Russian>Выбор классов ALiVE: применять нечего. Запустите предпросмотр миссии, выберите здания и позиции, скопируйте их для нужной настройки из меню ALiVE и вернитесь сюда.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_CP_SELECT">
+    <English>ALiVE class picker: select a placement module first, then try again.</English>
+    <Chinesesimp>ALiVE 类别选择器：请先选择一个部署模块，然后重试。</Chinesesimp>
+    <Chinese>ALiVE 類別選擇器：請先選擇一個部署模組，然後重試。</Chinese>
+    <Spanish>Selector de clases de ALiVE: selecciona antes un módulo de colocación y vuelve a intentarlo.</Spanish>
+    <French>Sélecteur de classes ALiVE: sélectionnez d'abord un module de placement, puis réessayez.</French>
+    <Portuguese>Seletor de classes do ALiVE: selecione primeiro um módulo de posicionamento e tente de novo.</Portuguese>
+    <Russian>Выбор классов ALiVE: сначала выберите модуль размещения, затем повторите.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_CP_NO_FIELD">
+    <English>ALiVE class picker: nothing was changed. What is selected has no %1 setting. Select a military or civilian placement module.</English>
+    <Chinesesimp>ALiVE 类别选择器：未做任何更改。所选内容没有“%1”设置。请选择军事或平民部署模块。</Chinesesimp>
+    <Chinese>ALiVE 類別選擇器：未做任何變更。所選內容沒有「%1」設定。請選擇軍事或平民部署模組。</Chinese>
+    <Spanish>Selector de clases de ALiVE: no se cambió nada. Lo seleccionado no tiene el ajuste «%1». Selecciona un módulo de colocación militar o civil.</Spanish>
+    <French>Sélecteur de classes ALiVE: rien n'a été changé. La sélection n'a pas le réglage « %1 ». Sélectionnez un module de placement militaire ou civil.</French>
+    <Portuguese>Seletor de classes do ALiVE: nada foi alterado. O que está selecionado não tem a configuração «%1». Selecione um módulo de posicionamento militar ou civil.</Portuguese>
+    <Russian>Выбор классов ALiVE: ничего не изменено. У выбранного нет настройки «%1». Выберите модуль военного или гражданского размещения.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_CP_PREF">
+    <English>Preferred Garrison Buildings</English>
+    <Chinesesimp>优先驻防建筑</Chinesesimp>
+    <Chinese>優先駐防建築</Chinese>
+    <Spanish>Edificios preferidos para guarnición</Spanish>
+    <French>Bâtiments de garnison préférés</French>
+    <Portuguese>Edifícios preferidos p/ guarnição</Portuguese>
+    <Russian>Предпочт. здания гарнизона</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_CP_BLACK">
+    <English>Garrison Building Blacklist</English>
+    <Chinesesimp>驻防建筑黑名单</Chinesesimp>
+    <Chinese>駐防建築黑名單</Chinese>
+    <Spanish>Lista negra de edificios de guarnición</Spanish>
+    <French>Bâtiments exclus des garnisons</French>
+    <Portuguese>Edifícios vetados p/ guarnição</Portuguese>
+    <Russian>Чёрный список зданий гарнизона</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_CP_SKIPPED">
+    <English>Left alone, because they have no such setting: %1.</English>
+    <Chinesesimp>因没有此设置而未更改：%1。</Chinesesimp>
+    <Chinese>因沒有此設定而未變更：%1。</Chinese>
+    <Spanish>Sin cambios, porque no tienen ese ajuste: %1.</Spanish>
+    <French>Laissés tels quels, car ils n'ont pas ce réglage: %1.</French>
+    <Portuguese>Sem alteração, porque não têm essa configuração: %1.</Portuguese>
+    <Russian>Не изменены, так как у них нет такой настройки: %1.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_CP_DONE">
+    <English>ALiVE class picker: applied from %2. Modules changed: %1 (%3). Ctrl+Z takes it back.</English>
+    <Chinesesimp>ALiVE 类别选择器：已应用，来源：%2。已更改的模块：%1（%3）。Ctrl+Z 可撤销。</Chinesesimp>
+    <Chinese>ALiVE 類別選擇器：已套用，來源：%2。已變更的模組：%1（%3）。Ctrl+Z 可復原。</Chinese>
+    <Spanish>Selector de clases de ALiVE: aplicado desde %2. Módulos cambiados: %1 (%3). Ctrl+Z lo deshace.</Spanish>
+    <French>Sélecteur de classes ALiVE: appliqué depuis %2. Modules modifiés: %1 (%3). Ctrl+Z annule.</French>
+    <Portuguese>Seletor de classes do ALiVE: aplicado (origem: %2). Módulos alterados: %1 (%3). Ctrl+Z desfaz.</Portuguese>
+    <Russian>Выбор классов ALiVE: применено (источник: %2). Изменено модулей: %1 (%3). Ctrl+Z отменяет.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_COPYF_NONE">
+    <English>ALiVE: nothing selected has a faction, so nothing was copied.</English>
+    <Chinesesimp>ALiVE：所选内容都没有派系，因此未复制任何内容。</Chinesesimp>
+    <Chinese>ALiVE：所選內容都沒有派系，因此未複製任何內容。</Chinese>
+    <Spanish>ALiVE: nada de lo seleccionado tiene facción, así que no se copió nada.</Spanish>
+    <French>ALiVE: rien dans la sélection n'a de faction, rien n'a été copié.</French>
+    <Portuguese>ALiVE: nada do que está selecionado tem facção, então nada foi copiado.</Portuguese>
+    <Russian>ALiVE: у выбранного нет фракции, поэтому ничего не скопировано.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_COPYF_DONE">
+    <English>ALiVE: faction classes copied to the clipboard (%1): %2</English>
+    <Chinesesimp>ALiVE：派系类名已复制到剪贴板（%1）：%2</Chinesesimp>
+    <Chinese>ALiVE：派系類別名稱已複製到剪貼簿（%1）：%2</Chinese>
+    <Spanish>ALiVE: clases de facción copiadas al portapapeles (%1): %2</Spanish>
+    <French>ALiVE: classes de faction copiées dans le presse-papiers (%1): %2</French>
+    <Portuguese>ALiVE: classes de facção copiadas (%1): %2</Portuguese>
+    <Russian>ALiVE: классы фракций скопированы в буфер (%1): %2</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_LISTS_W_FORTIFICATION">
+    <English>fortifications</English>
+    <Chinesesimp>工事</Chinesesimp>
+    <Chinese>工事</Chinese>
+    <Spanish>fortificaciones</Spanish>
+    <French>fortifications</French>
+    <Portuguese>fortificações</Portuguese>
+    <Russian>укрепления</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_LISTS_W_SUPPLY">
+    <English>supply crates</English>
+    <Chinesesimp>补给箱</Chinesesimp>
+    <Chinese>補給箱</Chinese>
+    <Spanish>cajas de suministros</Spanish>
+    <French>caisses de ravitaillement</French>
+    <Portuguese>caixas de suprimentos</Portuguese>
+    <Russian>ящики снабжения</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_LISTS_W_STATIC">
+    <English>static weapons</English>
+    <Chinesesimp>固定武器</Chinesesimp>
+    <Chinese>固定武器</Chinese>
+    <Spanish>armas estáticas</Spanish>
+    <French>armes statiques</French>
+    <Portuguese>armas estáticas</Portuguese>
+    <Russian>стационарное оружие</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_LISTS_W_VEHICLE">
+    <English>vehicles</English>
+    <Chinesesimp>载具</Chinesesimp>
+    <Chinese>載具</Chinese>
+    <Spanish>vehículos</Spanish>
+    <French>véhicules</French>
+    <Portuguese>veículos</Portuguese>
+    <Russian>техника</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_LISTS_W_TROOPS">
+    <English>troops</English>
+    <Chinesesimp>部队</Chinesesimp>
+    <Chinese>部隊</Chinese>
+    <Spanish>tropas</Spanish>
+    <French>troupes</French>
+    <Portuguese>tropas</Portuguese>
+    <Russian>войска</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_LISTS_W_GEAR">
+    <English>gear</English>
+    <Chinesesimp>装备</Chinesesimp>
+    <Chinese>裝備</Chinese>
+    <Spanish>equipo</Spanish>
+    <French>équipement</French>
+    <Portuguese>equipamento</Portuguese>
+    <Russian>снаряжение</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_LISTS_W_CAR">
+    <English>cars</English>
+    <Chinesesimp>汽车</Chinesesimp>
+    <Chinese>汽車</Chinese>
+    <Spanish>coches</Spanish>
+    <French>voitures</French>
+    <Portuguese>carros</Portuguese>
+    <Russian>легковые машины</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_LISTS_W_TRUCK">
+    <English>trucks</English>
+    <Chinesesimp>卡车</Chinesesimp>
+    <Chinese>卡車</Chinese>
+    <Spanish>camiones</Spanish>
+    <French>camions</French>
+    <Portuguese>caminhões</Portuguese>
+    <Russian>грузовики</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_LISTS_W_APC">
+    <English>APCs</English>
+    <Chinesesimp>装甲运兵车</Chinesesimp>
+    <Chinese>裝甲運兵車</Chinese>
+    <Spanish>APC</Spanish>
+    <French>APC</French>
+    <Portuguese>APCs</Portuguese>
+    <Russian>БТР и БМП</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_LISTS_W_TANK">
+    <English>tanks</English>
+    <Chinesesimp>坦克</Chinesesimp>
+    <Chinese>戰車</Chinese>
+    <Spanish>tanques</Spanish>
+    <French>chars</French>
+    <Portuguese>tanques</Portuguese>
+    <Russian>танки</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_LISTS_W_ARMOUR">
+    <English>armour</English>
+    <Chinesesimp>装甲车辆</Chinesesimp>
+    <Chinese>裝甲車輛</Chinese>
+    <Spanish>blindados</Spanish>
+    <French>blindés</French>
+    <Portuguese>blindados</Portuguese>
+    <Russian>бронетехника</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_LISTS_W_ARTILLERY">
+    <English>artillery</English>
+    <Chinesesimp>火炮</Chinesesimp>
+    <Chinese>火砲</Chinese>
+    <Spanish>artillería</Spanish>
+    <French>artillerie</French>
+    <Portuguese>artilharia</Portuguese>
+    <Russian>артиллерия</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_LISTS_W_AIR">
+    <English>aircraft</English>
+    <Chinesesimp>航空器</Chinesesimp>
+    <Chinese>飛行器</Chinese>
+    <Spanish>aeronaves</Spanish>
+    <French>aéronefs</French>
+    <Portuguese>aeronaves</Portuguese>
+    <Russian>авиация</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_LISTS_W_BOAT">
+    <English>boats</English>
+    <Chinesesimp>船艇</Chinesesimp>
+    <Chinese>船艇</Chinese>
+    <Spanish>barcos</Spanish>
+    <French>bateaux</French>
+    <Portuguese>barcos</Portuguese>
+    <Russian>катера</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_LISTS_ALL_KINDS">
+    <English>Can offer everything: fortifications, supply crates, static weapons, vehicles, troops and gear.</English>
+    <Chinesesimp>可提供全部类型：工事、补给箱、固定武器、载具、部队和装备。</Chinesesimp>
+    <Chinese>可提供全部類型：工事、補給箱、固定武器、載具、部隊和裝備。</Chinese>
+    <Spanish>Puede ofrecer todo: fortificaciones, cajas de suministros, armas estáticas, vehículos, tropas y equipo.</Spanish>
+    <French>Peut tout proposer: fortifications, caisses de ravitaillement, armes statiques, véhicules, troupes et équipement.</French>
+    <Portuguese>Pode oferecer tudo: fortificações, caixas de suprimentos, armas estáticas, veículos, tropas e equipamento.</Portuguese>
+    <Russian>Может предлагать всё: укрепления, ящики снабжения, стационарное оружие, технику, войска и снаряжение.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_LISTS_KINDS">
+    <English>Can offer only: %1.</English>
+    <Chinesesimp>仅可提供：%1。</Chinesesimp>
+    <Chinese>僅可提供：%1。</Chinese>
+    <Spanish>Solo puede ofrecer: %1.</Spanish>
+    <French>Peut seulement proposer: %1.</French>
+    <Portuguese>Só pode oferecer: %1.</Portuguese>
+    <Russian>Предлагается только: %1.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_LISTS_VEH_NONE">
+    <English>Vehicles: none.</English>
+    <Chinesesimp>载具：无。</Chinesesimp>
+    <Chinese>載具：無。</Chinese>
+    <Spanish>Vehículos: ninguno.</Spanish>
+    <French>Véhicules: aucun.</French>
+    <Portuguese>Veículos: nenhum.</Portuguese>
+    <Russian>Техника: нет.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_LISTS_VEH_ONLY">
+    <English>Vehicles: only %1.</English>
+    <Chinesesimp>载具：仅%1。</Chinesesimp>
+    <Chinese>載具：僅%1。</Chinese>
+    <Spanish>Vehículos: solo %1.</Spanish>
+    <French>Véhicules: seulement %1.</French>
+    <Portuguese>Veículos: só %1.</Portuguese>
+    <Russian>Техника: только %1.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_LISTS_ST_ALL">
+    <English>Static weapons: light and heavy.</English>
+    <Chinesesimp>固定武器：轻型和重型。</Chinesesimp>
+    <Chinese>固定武器：輕型和重型。</Chinese>
+    <Spanish>Armas estáticas: ligeras y pesadas.</Spanish>
+    <French>Armes statiques: légères et lourdes.</French>
+    <Portuguese>Armas estáticas: leves e pesadas.</Portuguese>
+    <Russian>Стационарное оружие: лёгкое и тяжёлое.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_LISTS_ST_LIGHT">
+    <English>Static weapons: machine guns and grenade launchers only, nothing heavier.</English>
+    <Chinesesimp>固定武器：仅机枪和榴弹发射器，没有更重的武器。</Chinesesimp>
+    <Chinese>固定武器：僅機槍和榴彈發射器，沒有更重的武器。</Chinese>
+    <Spanish>Armas estáticas: solo ametralladoras y lanzagranadas, nada más pesado.</Spanish>
+    <French>Armes statiques: mitrailleuses et lance-grenades seulement, rien de plus lourd.</French>
+    <Portuguese>Armas estáticas: só metralhadoras e lança-granadas, nada mais pesado.</Portuguese>
+    <Russian>Стационарное оружие: только пулемёты и гранатомёты, ничего тяжелее.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_LISTS_ST_NONE">
+    <English>Static weapons: none.</English>
+    <Chinesesimp>固定武器：无。</Chinesesimp>
+    <Chinese>固定武器：無。</Chinese>
+    <Spanish>Armas estáticas: ninguna.</Spanish>
+    <French>Armes statiques: aucune.</French>
+    <Portuguese>Armas estáticas: nenhuma.</Portuguese>
+    <Russian>Стационарное оружие: нет.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_LISTS_LOW">
+    <English>Fortifications: only low field works, 3 m high or less.</English>
+    <Chinesesimp>工事：仅限高度不超过 3 米的低矮野战工事。</Chinesesimp>
+    <Chinese>工事：僅限高度不超過 3 公尺的低矮野戰工事。</Chinese>
+    <Spanish>Fortificaciones: solo obras de campaña bajas, de 3 m de alto o menos.</Spanish>
+    <French>Fortifications: ouvrages de campagne bas seulement, 3 m de haut au plus.</French>
+    <Portuguese>Fortificações: só obras de campanha baixas, de até 3 m de altura.</Portuguese>
+    <Russian>Укрепления: только низкие полевые, не выше 3 м.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_LISTS_FOLD">
+    <English>One of each model is shown, without its camo and loadout versions.</English>
+    <Chinesesimp>每种型号只显示一个，不含迷彩和挂载版本。</Chinesesimp>
+    <Chinese>每種型號只顯示一個，不含迷彩和掛載版本。</Chinese>
+    <Spanish>Se muestra uno de cada modelo, sin sus versiones de camuflaje y armamento.</Spanish>
+    <French>Un seul exemplaire de chaque modèle est montré, sans ses versions de camouflage et d'armement.</French>
+    <Portuguese>É mostrado um de cada modelo, sem as versões de camuflagem e armamento.</Portuguese>
+    <Russian>Показан один образец каждой модели, без вариантов камуфляжа и вооружения.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_LISTS_ONLY">
+    <English>Only the named items can be had, nothing else. Named: %1.</English>
+    <Chinesesimp>只能获得指定的物品，没有其他物品。已指定：%1。</Chinesesimp>
+    <Chinese>只能取得指定的物品，沒有其他物品。已指定：%1。</Chinese>
+    <Spanish>Solo se pueden conseguir los artículos indicados, nada más. Indicados: %1.</Spanish>
+    <French>Seuls les articles nommés sont disponibles, rien d'autre. Nommés: %1.</French>
+    <Portuguese>Só os itens indicados estão disponíveis, nada mais. Indicados: %1.</Portuguese>
+    <Russian>Доступны только указанные предметы и ничего больше. Указано: %1.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_LISTS_NEVER">
+    <English>Named items that can never be had: %1.</English>
+    <Chinesesimp>永远无法获得的指定物品：%1。</Chinesesimp>
+    <Chinese>永遠無法取得的指定物品：%1。</Chinese>
+    <Spanish>Artículos indicados que nunca se pueden conseguir: %1.</Spanish>
+    <French>Articles nommés jamais disponibles: %1.</French>
+    <Portuguese>Itens indicados que nunca estão disponíveis: %1.</Portuguese>
+    <Russian>Указанных предметов, которые никогда не доступны: %1.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_LISTS_ALSO">
+    <English>Named items that can also be had, on top of the above: %1.</English>
+    <Chinesesimp>除上述内容外，还可获得的指定物品：%1。</Chinesesimp>
+    <Chinese>除上述內容外，還可取得的指定物品：%1。</Chinese>
+    <Spanish>Artículos indicados que también se pueden conseguir, además de lo anterior: %1.</Spanish>
+    <French>Articles nommés disponibles en plus de ce qui précède: %1.</French>
+    <Portuguese>Itens indicados também disponíveis, além dos acima: %1.</Portuguese>
+    <Russian>Указанных предметов, доступных сверх перечисленного: %1.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_LISTS_PRICES">
+    <English>Items with their own price: %1.</English>
+    <Chinesesimp>有单独价格的物品：%1。</Chinesesimp>
+    <Chinese>有單獨價格的物品：%1。</Chinese>
+    <Spanish>Artículos con precio propio: %1.</Spanish>
+    <French>Articles avec leur propre prix: %1.</French>
+    <Portuguese>Itens com preço próprio: %1.</Portuguese>
+    <Russian>Предметов со своей ценой: %1.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_LISTS_BAD_TYPED">
+    <English>- %1, typed in %2</English>
+    <Chinesesimp>- %1，填写在 %2 中</Chinesesimp>
+    <Chinese>- %1，填寫在 %2 中</Chinese>
+    <Spanish>- %1, escrito en %2</Spanish>
+    <French>- %1, saisi dans %2</French>
+    <Portuguese>- %1, digitado em %2</Portuguese>
+    <Russian>- %1, введено в поле %2</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_LISTS_BAD_LIST">
+    <English>- %1, written in the list %2</English>
+    <Chinesesimp>- %1，写在列表 %2 中</Chinesesimp>
+    <Chinese>- %1，寫在清單 %2 中</Chinese>
+    <Spanish>- %1, escrito en la lista %2</Spanish>
+    <French>- %1, écrit dans la liste %2</French>
+    <Portuguese>- %1, escrito na lista %2</Portuguese>
+    <Russian>- %1, указано в списке %2</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_LISTS_GOOD">
+    <English>Every name is in this game.</English>
+    <Chinesesimp>所有名称都存在于此游戏中。</Chinesesimp>
+    <Chinese>所有名稱都存在於此遊戲中。</Chinese>
+    <Spanish>Todos los nombres están en este juego.</Spanish>
+    <French>Tous les noms existent dans ce jeu.</French>
+    <Portuguese>Todos os nomes existem neste jogo.</Portuguese>
+    <Russian>Все названия есть в этой игре.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_LISTS_BAD">
+    <English>Not in this game, so ignored (check the spelling or the mod):</English>
+    <Chinesesimp>不在此游戏中，因此被忽略（请检查拼写或模组）：</Chinesesimp>
+    <Chinese>不在此遊戲中，因此被忽略（請檢查拼寫或模組）：</Chinese>
+    <Spanish>No están en este juego, así que se ignoran (revisa la ortografía o el mod):</Spanish>
+    <French>Absents de ce jeu, donc ignorés (vérifiez l'orthographe ou le mod):</French>
+    <Portuguese>Não existem neste jogo, então são ignorados (confira a grafia ou o mod):</Portuguese>
+    <Russian>Нет в этой игре, поэтому пропущены (проверьте написание или мод):</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_LISTS_NOT_FOUND">
+    <English>List %1 not found. Check the spelling.</English>
+    <Chinesesimp>未找到列表 %1。请检查拼写。</Chinesesimp>
+    <Chinese>找不到清單 %1。請檢查拼寫。</Chinese>
+    <Spanish>No se encontró la lista %1. Revisa la ortografía.</Spanish>
+    <French>Liste %1 introuvable. Vérifiez l'orthographe.</French>
+    <Portuguese>Lista %1 não encontrada. Confira a grafia.</Portuguese>
+    <Russian>Список %1 не найден. Проверьте написание.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_LISTS_NOT_FOUND_USES">
+    <English>List %1 not found, so %2 is used. Check the spelling.</English>
+    <Chinesesimp>未找到列表 %1，因此使用 %2。请检查拼写。</Chinesesimp>
+    <Chinese>找不到清單 %1，因此使用 %2。請檢查拼寫。</Chinese>
+    <Spanish>No se encontró la lista %1, así que se usa %2. Revisa la ortografía.</Spanish>
+    <French>Liste %1 introuvable, %2 est utilisée. Vérifiez l'orthographe.</French>
+    <Portuguese>Lista %1 não encontrada, então é usada a %2. Confira a grafia.</Portuguese>
+    <Russian>Список %1 не найден, используется %2. Проверьте написание.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_LISTS_USES">
+    <English>List used: %1.</English>
+    <Chinesesimp>使用的列表：%1。</Chinesesimp>
+    <Chinese>使用的清單：%1。</Chinese>
+    <Spanish>Lista usada: %1.</Spanish>
+    <French>Liste utilisée: %1.</French>
+    <Portuguese>Lista usada: %1.</Portuguese>
+    <Russian>Используется список: %1.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_LISTS_TABLET">
+    <English>The resupply tablet</English>
+    <Chinesesimp>补给平板</Chinesesimp>
+    <Chinese>補給平板</Chinese>
+    <Spanish>La tableta de reabastecimiento</Spanish>
+    <French>La tablette de ravitaillement</French>
+    <Portuguese>O tablet de reabastecimento</Portuguese>
+    <Russian>Планшет снабжения</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_LISTS_HUB">
+    <English>This Logistics Hub</English>
+    <Chinesesimp>此后勤枢纽</Chinesesimp>
+    <Chinese>此後勤樞紐</Chinese>
+    <Spanish>Este Centro logístico</Spanish>
+    <French>Ce Centre logistique</French>
+    <Portuguese>Este Centro logístico</Portuguese>
+    <Russian>Этот Логистический узел</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_LISTS_HUB_TOO">
+    <English>The hub also follows the resupply tablet:</English>
+    <Chinesesimp>该枢纽也遵循补给平板的设置：</Chinesesimp>
+    <Chinese>該樞紐也遵循補給平板的設定：</Chinese>
+    <Spanish>El centro también sigue a la tableta de reabastecimiento:</Spanish>
+    <French>Le centre suit aussi la tablette de ravitaillement:</French>
+    <Portuguese>O centro também segue o tablet de reabastecimento:</Portuguese>
+    <Russian>Узел также следует настройкам планшета снабжения:</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_LISTS_FOB">
+    <English>Player FOBs: what can be built</English>
+    <Chinesesimp>玩家 FOB：可建造的内容</Chinesesimp>
+    <Chinese>玩家 FOB：可建造的內容</Chinese>
+    <Spanish>FOB de jugadores: qué se puede construir</Spanish>
+    <French>FOB des joueurs: ce qui peut être construit</French>
+    <Portuguese>FOBs de jogadores: o que pode ser construído</Portuguese>
+    <Russian>FOB игроков: что можно строить</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_LISTS_FOB_SIZE">
+    <English>Each FOB size then offers its own share of this, worked out when the mission starts.</English>
+    <Chinesesimp>各种规模的 FOB 会从中提供各自的部分，在任务开始时计算。</Chinesesimp>
+    <Chinese>各種規模的 FOB 會從中提供各自的部分，在任務開始時計算。</Chinese>
+    <Spanish>Cada tamaño de FOB ofrece luego su parte de esto, calculada al empezar la misión.</Spanish>
+    <French>Chaque taille de FOB propose ensuite sa part, calculée au début de la mission.</French>
+    <Portuguese>Cada tamanho de FOB oferece depois a sua parte disto, calculada quando a missão começa.</Portuguese>
+    <Russian>Каждый размер FOB предлагает свою часть этого, она рассчитывается при старте миссии.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_LISTS_NO_LISTS">
+    <English>This module has no lists to check.</English>
+    <Chinesesimp>此模块没有可检查的列表。</Chinesesimp>
+    <Chinese>此模組沒有可檢查的清單。</Chinese>
+    <Spanish>Este módulo no tiene listas que comprobar.</Spanish>
+    <French>Ce module n'a pas de liste à vérifier.</French>
+    <Portuguese>Este módulo não tem listas para conferir.</Portuguese>
+    <Russian>В этом модуле нет списков для проверки.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_LISTS_AS_SAVED">
+    <English>Shows the settings as last saved with OK.</English>
+    <Chinesesimp>显示上次按“确定”保存的设置。</Chinesesimp>
+    <Chinese>顯示上次按「確定」儲存的設定。</Chinese>
+    <Spanish>Muestra los ajustes tal como se guardaron por última vez con OK.</Spanish>
+    <French>Affiche les réglages tels qu'enregistrés la dernière fois avec OK.</French>
+    <Portuguese>Mostra as configurações como foram salvas pela última vez com OK.</Portuguese>
+    <Russian>Показаны настройки, сохранённые последним нажатием OK.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_EDEN_LISTS_TITLE">
+    <English>ALiVE Lists</English>
+    <Chinesesimp>ALiVE 列表</Chinesesimp>
+    <Chinese>ALiVE 清單</Chinese>
+    <Spanish>Listas de ALiVE</Spanish>
+    <French>Listes ALiVE</French>
+    <Portuguese>Listas do ALiVE</Portuguese>
+    <Russian>Списки ALiVE</Russian>
+</Key>
 </Container></Package></Project>

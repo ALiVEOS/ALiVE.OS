@@ -222,7 +222,7 @@ collect3DENHistory {
                 _taken pushBackUnique _actual;
                 if !(_actual isEqualTo _wanted) then {
                     _renames pushBack [toLower _wanted, _actual];
-                    _renamed pushBack format ["%1 as %2", _wanted, _actual];
+                    _renamed pushBack format [localize "STR_ALIVE_PRESETS_PLACED_RENAMED_AS", _wanted, _actual];
                 };
                 // An area from a bigger map that had to be cut down to fit this
                 // one. Said out loud, because the person asked a commander to work

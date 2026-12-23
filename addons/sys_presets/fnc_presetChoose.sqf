@@ -118,12 +118,12 @@ if (_placing) then {
         } forEach (_preset param [4, []]);
     };
     // Sorted in this order; 4 is no side, 5 is more than one.
-    private _sideNames = ["OPFOR", "BLUFOR", "Independent", "Civilian"];
+    private _sideNames = [localize "STR_EAST", localize "STR_WEST", localize "STR_GUERRILA", localize "STR_CIVILIAN"];
     private _sideOrder = [1, 0, 2, 3];
 
     // The sort switch, shown as the top row the same way sharing shows its
     // layout row, so it is one more double click rather than a new control.
-    _rows pushBack ["sort", "", "Sort the modules by side", false, false, -1, -1];
+    _rows pushBack ["sort", "", localize "STR_ALIVE_PRESETS_CHOOSE_SORT", false, false, -1, -1];
     {
         private _class = _x select 0;
         private _settings = _x select 1;
@@ -136,10 +136,10 @@ if (_placing) then {
         private _tag = switch (count _mine) do {
             case 0: { "" };
             case 1: { (_sideNames select (_mine select 0)) + ":  " };
-            default { "Mixed:  " };
+            default { (localize "STR_ALIVE_PRESETS_CHOOSE_MIXED") + ":  " };
         };
-        _rows pushBack ["module", _forEachIndex, format ["%1%2  (%3 setting%4)", _tag,
-            [_class] call _fnc_label, count _settings, ["s", ""] select (count _settings == 1)],
+        _rows pushBack ["module", _forEachIndex, _tag + format [localize "STR_ALIVE_PRESETS_CHOOSE_ROW",
+            [_class] call _fnc_label, count _settings],
             true, _class call _fnc_locked, _key, _forEachIndex];
     } forEach _presetModules;
 
@@ -153,7 +153,7 @@ if (_placing) then {
     // row so it reuses the same double click as everything else instead of
     // needing a control of its own. Not offered when placing: by then the preset
     // either remembered the layout or it did not.
-    _rows pushBack ["layout", "", "Keep the layout, where the modules sit", true, false];
+    _rows pushBack ["layout", "", localize "STR_ALIVE_PRESETS_CHOOSE_LAYOUT", true, false];
 
     private _modules = [];
     {
@@ -184,8 +184,8 @@ if (_placing) then {
 
 if (count _rows == 0) exitWith {
     _display closeDisplay 1;
-    [if (_placing) then { "There is nothing in that preset to place." }
-     else { "This scenario has no ALiVE modules to share." }, 1, 8] call BIS_fnc_3DENNotification;
+    [if (_placing) then { localize "STR_ALIVE_PRESETS_CHOOSE_NOTHING" }
+     else { localize "STR_ALIVE_PRESETS_UI_NO_MODULES" }, 1, 8] call BIS_fnc_3DENNotification;
     false
 };
 
@@ -228,8 +228,8 @@ _head ctrlSetBackgroundColor [0.19, 0.21, 0.18, 1];
 [_head, 0.004, 0.006, 0.992, 0.145] call _fnc_at;
 
 private _title = _display ctrlCreate ["RscText", -1];
-_title ctrlSetText (if (_placing) then { "Place a Preset" } else { "Share as Preset" });
 [_title, 0.02, 0.02, 0.7, 0.06] call _fnc_at;
+[_title, if (_placing) then { localize "STR_ALIVE_PRESETS_CHOOSE_PLACE_TITLE" } else { localize "STR_ALIVE_PRESETS_CHOOSE_SHARE_TITLE" }] call ALIVE_fnc_presetFit;
 
 // The logo and the build, top right, the same as the preset window.
 // RscPictureKeepAspect so the engine fits the image without distorting it, and
@@ -252,8 +252,8 @@ _logo ctrlCommit 0;
 private _verW = 0.36 * _pw;
 private _ver = _display ctrlCreate ["RscStructuredText", -1];
 _ver ctrlSetStructuredText parseText format [
-    "<t align='right' size='0.85' color='#9ea894'>ALiVE Version: %1</t>",
-    getText (configFile >> "CfgPatches" >> "ALiVE_main" >> "version")];
+    "<t align='right' size='0.85' color='#9ea894'>%1</t>",
+    format [localize "STR_ALIVE_PRESETS_UI_VERSION", getText (configFile >> "CfgPatches" >> "ALiVE_main" >> "version")]];
 _ver ctrlSetPosition [_rightEdge - _verW, _py + (0.010 * _ph) + _logoH, _verW, 0.04 * _ph];
 _ver ctrlCommit 0;
 
@@ -261,15 +261,16 @@ private _hint = _display ctrlCreate ["RscText", -1];
 // Narrower than the window, because the version text shares this row and an
 // RscText clips rather than wraps. The sentence about areas moved to the line
 // along the bottom, which had room and is read at the same moment.
-_hint ctrlSetText (if (_placing) then {
-    "Double click a row to place it or leave it out."
-} else {
-    "Double click a row to include it or leave it out."
-});
 [_hint, 0.02, 0.08, 0.58, 0.05] call _fnc_at;
+[_hint, if (_placing) then {
+    localize "STR_ALIVE_PRESETS_CHOOSE_PLACE_HINT"
+} else {
+    localize "STR_ALIVE_PRESETS_CHOOSE_SHARE_HINT"
+}] call ALIVE_fnc_presetFit;
 
 private _list = _display ctrlCreate ["RscListBox", IDC_ROWS];
 [_list, 0.02, 0.16, 0.96, 0.64] call _fnc_at;
+_list ctrlSetFontHeight (0.022 * safezoneH);   // a share of the screen, as the window is (ALIVE_fnc_presetFit)
 
 private _says = _display ctrlCreate ["RscText", IDC_SAYS];
 _says ctrlSetText "";
@@ -286,7 +287,7 @@ private _fnc_draw = {
     {
         _x params ["_kind", "_value", "_label", "_ticked", "_locked"];
         private _tick = if (_ticked) then { "[x] " } else { "[  ] " };
-        private _tail = if (_locked) then { "   (always included)" } else { "" };
+        private _tail = if (_locked) then { "   " + localize "STR_ALIVE_PRESETS_CHOOSE_LOCKED" } else { "" };
         private _at = _lb lbAdd (_tick + _label + _tail);
         if (_ticked && {!(_kind in ["layout", "sort"])}) then { _on = _on + 1 };
         if (_ticked && {_kind isEqualTo "area"}) then { _areas = _areas + 1 };
@@ -298,9 +299,7 @@ private _fnc_draw = {
     } forEach _rows;
     if (_was >= 0 && {_was < count _rows}) then { _lb lbSetCurSel _was };
     private _things = count (_rows select { !((_x select 0) in ["layout", "sort"]) });
-    (_d displayCtrl IDC_SAYS) ctrlSetText format [
-        "%1 of %2 included, %3 of them areas. Leave an area out and the settings naming it go too.",
-        _on, _things, _areas];
+    [_d displayCtrl IDC_SAYS, format [localize "STR_ALIVE_PRESETS_CHOOSE_COUNT", _on, _things, _areas]] call ALIVE_fnc_presetFit;
 };
 
 uiNamespace setVariable ["ALiVE_presetChooseDraw", _fnc_draw];
@@ -313,7 +312,7 @@ uiNamespace setVariable ["ALiVE_presetChooseToggle", {
     if (_index < 0 || {_index >= count _rows}) exitWith {};
     private _row = _rows select _index;
     if (_row select 4) exitWith {
-        (_d displayCtrl 88112) ctrlSetText format ["%1 always travels with a preset.", _row select 2];
+        [_d displayCtrl 88112, format [localize "STR_ALIVE_PRESETS_CHOOSE_LOCKED_SAY", _row select 2]] call ALIVE_fnc_presetFit;
     };
     _row set [3, !(_row select 3)];
     _rows set [_index, _row];
@@ -335,16 +334,16 @@ uiNamespace setVariable ["ALiVE_presetChooseToggle", {
 private _fnc_button = {
     params ["_text", "_bx", "_bw", "_code"];
     private _b = _display ctrlCreate ["RscButton", -1];
-    _b ctrlSetText _text;
     _b ctrlAddEventHandler ["ButtonClick", _code];
     [_b, _bx, 0.88, _bw, 0.08] call _fnc_at;
+    [_b, _text] call ALIVE_fnc_presetFit;
     _b
 };
 
 // Back on the far left and the action that commits on the far right, which is
 // the way round anybody who has used a window before expects. All and None sit
 // between them, starting clear of Back in the mode that has one.
-private _bx0 = if (_placing) then { 0.26 } else { 0.02 };
+private _bx0 = if (_placing) then { 0.30 } else { 0.02 };
 
 private _fnc_setAll = {
     params ["_ctrl", "_state"];
@@ -363,7 +362,7 @@ uiNamespace setVariable ["ALiVE_presetChooseSetAll", _fnc_setAll];
 // "Place these", not "Place it": the button that opened this window is already
 // called Place it, and two buttons with one name across two windows is the kind
 // of thing that has to be explained in writing afterwards.
-[if (_placing) then { "Place these" } else { "Copy the preset" }, 0.64, 0.22, {
+[if (_placing) then { localize "STR_ALIVE_PRESETS_CHOOSE_PLACE" } else { localize "STR_ALIVE_PRESETS_CHOOSE_COPY" }, 0.64, 0.22, {
     params ["_ctrl"];
     private _d = ctrlParent _ctrl;
     private _rows = _d getVariable ["rows", []];
@@ -385,7 +384,7 @@ uiNamespace setVariable ["ALiVE_presetChooseSetAll", _fnc_setAll];
     if (count _pickModules == 0) exitWith {
         // A preset with no modules is refused when it is read back, so there is
         // no point writing one. Said here rather than letting it fail later.
-        (_d displayCtrl 88112) ctrlSetText "Include at least one module: a preset with none can do nothing.";
+        [_d displayCtrl 88112, localize "STR_ALIVE_PRESETS_CHOOSE_NEED_ONE"] call ALIVE_fnc_presetFit;
     };
 
     if !(_d getVariable ["placing", false]) exitWith {
@@ -493,11 +492,11 @@ uiNamespace setVariable ["ALiVE_presetChooseSetAll", _fnc_setAll];
     [_cut] call ALIVE_fnc_presetPlaceClick;
 }] call _fnc_button;
 
-["All", _bx0, 0.10, {
+[localize "STR_ALIVE_PRESETS_CHOOSE_ALL", _bx0, 0.10, {
     [_this select 0, true] call (uiNamespace getVariable ["ALiVE_presetChooseSetAll", {}]);
 }] call _fnc_button;
 
-["None", _bx0 + 0.11, 0.10, {
+[localize "STR_ALIVE_PRESETS_CHOOSE_NONE", _bx0 + 0.11, 0.10, {
     [_this select 0, false] call (uiNamespace getVariable ["ALiVE_presetChooseSetAll", {}]);
 }] call _fnc_button;
 
@@ -508,13 +507,13 @@ uiNamespace setVariable ["ALiVE_presetChooseSetAll", _fnc_setAll];
 // Only offered when placing. Sharing is reached from the right click menu, so
 // there is no window behind it to return to.
 if (_placing) then {
-    ["Back to your presets", 0.02, 0.20, {
+    [localize "STR_ALIVE_PRESETS_BACK", 0.02, 0.26, {
         (ctrlParent (_this select 0)) closeDisplay 1;
         [true] call ALIVE_fnc_presetWindow;
     }] call _fnc_button;
 };
 
-["Close", 0.88, 0.10, { (ctrlParent (_this select 0)) closeDisplay 1 }] call _fnc_button;
+[localize "STR_ALIVE_PRESETS_UI_CLOSE", 0.88, 0.10, { (ctrlParent (_this select 0)) closeDisplay 1 }] call _fnc_button;
 
 [_display] call _fnc_draw;
 

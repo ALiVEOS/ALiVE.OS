@@ -118,14 +118,14 @@ ALIVE_edenCompilerSyncValidatorPending = [_trigger, _scope] spawn {
         if (count _badPeers > 0) then {
             private _types = _badPeers apply { typeOf _x };
             private _truncated = if (count _types > 5) then {
-                (_types select [0, 5]) + [format ["... (+%1 more)", (count _types) - 5]]
+                (_types select [0, 5]) + [format ["... (+%1)", (count _types) - 5]]
             } else {
                 _types
             };
             // Parentheses not angle brackets - BIS_fnc_3DENNotification
             // parses content as XML and truncates at the first `<`.
             private _msg = format [
-                "ALiVE: Faction Compiler Category '%1' has %2 empty vehicle(s) or object(s) synced: [%3]. The compiler takes groups of soldiers, so a vehicle synced here needs its crew in it. Place it with its crew, or sync ONE crew member of the group instead. Drones (UAVs and UGVs) can be synced empty: they are crewed when the mission starts.",
+                localize "STR_ALIVE_EDEN_FC_EMPTY",
                 _categoryAttr,
                 count _badPeers,
                 _truncated joinString ", "
@@ -149,7 +149,7 @@ ALIVE_edenCompilerSyncValidatorPending = [_trigger, _scope] spawn {
         // and gets the warnings (if any) loud.
         if ((_trigger in ["sync", "attr"]) && {_checked > 0}) then {
             private _okMsg = format [
-                "ALiVE: Faction Compiler Category sync OK. %1 categor(ies) have valid CAManBase template units synced.",
+                localize "STR_ALIVE_EDEN_FC_OK",
                 _checked
             ];
             // type 0 = Green notification, duration 15 seconds.

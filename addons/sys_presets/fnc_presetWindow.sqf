@@ -171,6 +171,8 @@ _listLabel ctrlSetTextColor [0.62, 0.66, 0.58, 1];
 
 private _list = _display ctrlCreate ["RscListBox", IDC_LIST];
 [_list, 0.02, 0.20, 0.45, 0.41] call _fnc_at;
+// smaller than the game's own list text, which cut off the end of the longer names; the picked pane shows the whole name
+_list ctrlSetFontHeight (0.0198 * safezoneH);
 
 private _detailLabel = _display ctrlCreate ["RscText", -1];
 _detailLabel ctrlSetText (localize "STR_ALIVE_PRESETS_UI_PICKED");

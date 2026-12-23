@@ -171,11 +171,11 @@ private _fnc_looksRight = {
 // The clipboard is what the picker's copy fills, and pasting it is what this is
 // for. copyFromClipboard is refused in multiplayer, never in the editor.
 private _clip = copyFromClipboard;
-private _source = "the last picking session";
+private _source = localize "STR_ALIVE_EDEN_CP_FROM_LAST";
 // Asked for by name, what was picked wins. The clipboard is a convenience for the
 // copy-then-apply route, not a thing that should quietly replace what somebody just
 // picked because a list happened to be sitting on it.
-if (_named == "" && {[_clip] call _fnc_looksRight}) then { _list = _clip; _source = "the clipboard" };
+if (_named == "" && {[_clip] call _fnc_looksRight}) then { _list = _clip; _source = localize "STR_ALIVE_EDEN_CP_FROM_CLIP" };
 
 if (_list == "") then {
     private _stash = uiNamespace getVariable ["ALiVE_classPicker_stash", []];
@@ -195,7 +195,7 @@ while {count _list > 0 && {(_list select [count _list - 1, 1]) == ";"}} do { _li
 
 if !([_list] call _fnc_looksRight) exitWith {
     if !(_auto) then {
-        ["ALiVE class picker: nothing to apply. Preview the mission, pick some buildings and positions, then copy them for a setting from the ALiVE menu before coming back here.", 1, 30] call BIS_fnc_3DENNotification;
+        [localize "STR_ALIVE_EDEN_CP_NOTHING", 1, 30] call BIS_fnc_3DENNotification;
     };
     ["ALiVE class picker - nothing to apply, no garrison list on the clipboard and none stored"] call ALiVE_fnc_dump;
 };
@@ -353,7 +353,7 @@ if (_auto) then {
 
 if (_entities isEqualTo []) exitWith {
     if !(_auto) then {
-        ["ALiVE class picker: select a placement module first, then try again.", 1, 20] call BIS_fnc_3DENNotification;
+        [localize "STR_ALIVE_EDEN_CP_SELECT", 1, 20] call BIS_fnc_3DENNotification;
     } else {
         ["ALiVE class picker - nothing to apply to, no module of the %1 kind is placed", _destKey] call ALiVE_fnc_dump;
     };
@@ -418,8 +418,8 @@ private _names = [];
 
 if (_done == 0) exitWith {
     if !(_auto) then {
-        [format ["ALiVE class picker: nothing was written. What is selected has no %1 setting on it. Select a military or civilian placement module.",
-                 ["Preferred Garrison Buildings", "Garrison Building Blacklist"] select _isBlacklist], 1, 30] call BIS_fnc_3DENNotification;
+        [format [localize "STR_ALIVE_EDEN_CP_NO_FIELD",
+                 [localize "STR_ALIVE_EDEN_CP_PREF", localize "STR_ALIVE_EDEN_CP_BLACK"] select _isBlacklist], 1, 30] call BIS_fnc_3DENNotification;
     };
     ["ALiVE class picker - nothing written, %1 selected item(s) carry no garrison setting", _skipped] call ALiVE_fnc_dump;
 };
@@ -430,5 +430,5 @@ if (_done == 0) exitWith {
 // so survive that, but the blacklist is added to, and would double every time.
 if (_auto) then { uiNamespace setVariable ["ALIVE_classPicker_destination", []] };
 
-private _note = if (_skipped > 0) then { format ["\n%1 other selected item(s) had no such setting and were left alone.", _skipped] } else { "" };
-[format ["ALiVE class picker: applied to %1 module(s) from %2. %3 %4 -- Ctrl+Z takes it back.", _done, _source, _names joinString ", ", _note], 0, 20] call BIS_fnc_3DENNotification;
+private _note = if (_skipped > 0) then { " " + format [localize "STR_ALIVE_EDEN_CP_SKIPPED", _skipped] } else { "" };
+[(format [localize "STR_ALIVE_EDEN_CP_DONE", _done, _source, _names joinString ", "]) + _note, 0, 20] call BIS_fnc_3DENNotification;
