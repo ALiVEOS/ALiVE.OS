@@ -4678,6 +4678,496 @@
     <Portuguese>Postura do OPCOM</Portuguese>
     <Russian>Позиция OPCOM</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_C2_MENU_REQUEST_ORDER">
+    <English>Request Order</English>
+    <Chinesesimp>请求命令</Chinesesimp>
+    <Chinese>請求命令</Chinese>
+    <Spanish>Pedir una orden</Spanish>
+    <French>Demander un ordre</French>
+    <Portuguese>Pedir uma ordem</Portuguese>
+    <Russian>Запросить приказ</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_C2_MENU_REQUEST_ORDER_TIP">
+    <English>Ask OPCOM for a new task for your player group.</English>
+    <Chinesesimp>向 OPCOM 为你的玩家小组请求新任务。</Chinesesimp>
+    <Chinese>向 OPCOM 為你的玩家小隊請求新任務。</Chinese>
+    <Spanish>Pide a OPCOM una nueva tarea para tu grupo de jugadores.</Spanish>
+    <French>Demande à OPCOM une nouvelle tâche pour votre groupe de joueurs.</French>
+    <Portuguese>Pede ao OPCOM uma nova tarefa para o seu grupo de jogadores.</Portuguese>
+    <Russian>Запросить у OPCOM новую задачу для вашей группы игроков.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_C2_MENU_DIFFERENT_ORDER">
+    <English>Request Different Order</English>
+    <Chinesesimp>请求其他命令</Chinesesimp>
+    <Chinese>請求其他命令</Chinese>
+    <Spanish>Pedir otra orden</Spanish>
+    <French>Demander un autre ordre</French>
+    <Portuguese>Pedir outra ordem</Portuguese>
+    <Russian>Запросить другой приказ</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_C2_MENU_DIFFERENT_ORDER_TIP">
+    <English>Cancel the current group order and ask OPCOM for a different one.</English>
+    <Chinesesimp>取消小组当前的命令，并向 OPCOM 请求另一个。</Chinesesimp>
+    <Chinese>取消小隊目前的命令，並向 OPCOM 請求另一個。</Chinese>
+    <Spanish>Cancela la orden actual del grupo y pide otra a OPCOM.</Spanish>
+    <French>Annule l'ordre actuel du groupe et en demande un autre à OPCOM.</French>
+    <Portuguese>Cancela a ordem atual do grupo e pede outra ao OPCOM.</Portuguese>
+    <Russian>Отменить текущий приказ группы и запросить у OPCOM другой.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_C2_MENU_PREP_TAKE">
+    <English>Take the Targets Ourselves</English>
+    <Chinesesimp>我们自己处理目标</Chinesesimp>
+    <Chinese>我們自己處理目標</Chinese>
+    <Spanish>Nos encargamos de los objetivos</Spanish>
+    <French>Nous traitons les cibles</French>
+    <Portuguese>Nós cuidamos dos alvos</Portuguese>
+    <Russian>Берём цели на себя</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_C2_MENU_PREP_TAKE_TIP">
+    <English>Your side deals with what the recon found, with further preparation tasks against any vehicles and emplacements. The attack waits for them.</English>
+    <Chinesesimp>侦察发现的目标由你方处理，并会得到针对车辆和阵地的后续准备任务。进攻会等待这些任务完成。</Chinesesimp>
+    <Chinese>偵察發現的目標由你方處理，並會得到針對車輛和陣地的後續準備任務。進攻會等待這些任務完成。</Chinese>
+    <Spanish>Tu bando se encarga de lo que encontró el reconocimiento, con más tareas de preparación contra vehículos y emplazamientos. El ataque las espera.</Spanish>
+    <French>Votre camp traite ce que la reconnaissance a trouvé, avec d'autres tâches de préparation contre les véhicules et les positions d'armes. L'attaque les attend.</French>
+    <Portuguese>O seu lado cuida do que o reconhecimento encontrou, com mais tarefas de preparação contra veículos e posições de armas. O ataque espera por elas.</Portuguese>
+    <Russian>Ваша сторона сама разбирается с тем, что нашла разведка: будут новые задачи подготовки против техники и огневых точек. Атака их дождётся.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_C2_MENU_PREP_HAND">
+    <English>Hand the Targets to the Commander</English>
+    <Chinesesimp>把目标交给指挥官</Chinesesimp>
+    <Chinese>把目標交給指揮官</Chinese>
+    <Spanish>Dejar los objetivos al comandante</Spanish>
+    <French>Laisser les cibles au commandant</French>
+    <Portuguese>Deixar os alvos com o comandante</Portuguese>
+    <Russian>Передать цели командиру</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_C2_MENU_PREP_HAND_TIP">
+    <English>The commander sends its own units against what the recon found, where it has any in reach. Stay in overwatch.</English>
+    <Chinesesimp>指挥官会派自己的部队对付侦察发现的目标，前提是附近有可用部队。请继续掩护观察。</Chinesesimp>
+    <Chinese>指揮官會派自己的部隊對付偵察發現的目標，前提是附近有可用部隊。請繼續掩護觀察。</Chinese>
+    <Spanish>El comandante envía sus propias unidades contra lo que encontró el reconocimiento, si tiene alguna al alcance. Quédate vigilando.</Spanish>
+    <French>Le commandant envoie ses propres unités contre ce que la reconnaissance a trouvé, s'il en a à portée. Restez en surveillance.</French>
+    <Portuguese>O comandante envia as próprias unidades contra o que o reconhecimento encontrou, se tiver alguma ao alcance. Continue na vigilância.</Portuguese>
+    <Russian>Командир отправит свои силы против того, что нашла разведка, если они есть поблизости. Продолжайте наблюдение.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_C2_MENU_PREP_FINISH">
+    <English>Finish Preparations Now</English>
+    <Chinesesimp>立即结束准备</Chinesesimp>
+    <Chinese>立即結束準備</Chinese>
+    <Spanish>Terminar ya los preparativos</Spanish>
+    <French>Terminer la préparation</French>
+    <Portuguese>Encerrar a preparação agora</Portuguese>
+    <Russian>Закончить подготовку</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_C2_MENU_PREP_FINISH_TIP">
+    <English>Tell the commander the preparations are done. The assault goes ahead now and any preparation tasks still open are cancelled.</English>
+    <Chinesesimp>告诉指挥官准备工作已完成。进攻立即开始，尚未完成的准备任务会被取消。</Chinesesimp>
+    <Chinese>告訴指揮官準備工作已完成。進攻立即開始，尚未完成的準備任務會被取消。</Chinese>
+    <Spanish>Avisa al comandante de que los preparativos han terminado. El asalto empieza ya y se cancelan las tareas de preparación pendientes.</Spanish>
+    <French>Prévient le commandant que la préparation est terminée. L'assaut part maintenant et les tâches de préparation encore ouvertes sont annulées.</French>
+    <Portuguese>Avisa ao comandante que a preparação terminou. O assalto começa agora e as tarefas de preparação ainda abertas são canceladas.</Portuguese>
+    <Russian>Сообщить командиру, что подготовка закончена. Штурм начнётся сейчас, а незавершённые задачи подготовки отменятся.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_C2_MENU_PREP_MORE">
+    <English>Ask for More Time</English>
+    <Chinesesimp>请求更多时间</Chinesesimp>
+    <Chinese>請求更多時間</Chinese>
+    <Spanish>Pedir más tiempo</Spanish>
+    <French>Demander plus de temps</French>
+    <Portuguese>Pedir mais tempo</Portuguese>
+    <Russian>Попросить ещё времени</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_C2_MENU_PREP_MORE_TIP">
+    <English>Ask the commander to hold the assault longer while you finish the preparation tasks. Up to twice for each objective.</English>
+    <Chinesesimp>请指挥官推迟进攻，让你完成准备任务。每个目标最多两次。</Chinesesimp>
+    <Chinese>請指揮官延後進攻，讓你完成準備任務。每個目標最多兩次。</Chinese>
+    <Spanish>Pide al comandante que retrase el asalto mientras terminas las tareas de preparación. Hasta dos veces por objetivo.</Spanish>
+    <French>Demande au commandant de retarder l'assaut le temps de finir les tâches de préparation. Deux fois au plus par objectif.</French>
+    <Portuguese>Pede ao comandante para adiar o assalto enquanto você termina as tarefas de preparação. Até duas vezes por objetivo.</Portuguese>
+    <Russian>Попросить командира отложить штурм, пока вы заканчиваете задачи подготовки. Не больше двух раз для каждого объекта.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_C2_MENU_AUTOTASKS_STOP">
+    <English>Stop Automatic Tasks (all players)</English>
+    <Chinesesimp>停止自动任务（所有玩家）</Chinesesimp>
+    <Chinese>停止自動任務（所有玩家）</Chinese>
+    <Spanish>Parar tareas automáticas (todos)</Spanish>
+    <French>Arrêter les tâches auto (tous)</French>
+    <Portuguese>Parar tarefas automáticas (todos)</Portuguese>
+    <Russian>Отключить автозадачи (для всех)</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_C2_MENU_AUTOTASKS_ALLOW">
+    <English>Allow Automatic Tasks (all players)</English>
+    <Chinesesimp>允许自动任务（所有玩家）</Chinesesimp>
+    <Chinese>允許自動任務（所有玩家）</Chinese>
+    <Spanish>Permitir tareas automáticas (todos)</Spanish>
+    <French>Autoriser les tâches auto (tous)</French>
+    <Portuguese>Permitir tarefas automáticas (todos)</Portuguese>
+    <Russian>Включить автозадачи (для всех)</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_C2_MENU_AUTOTASKS_TIP">
+    <English>Turn off every task that arrives without being asked for, for every player on every side. Orders you request from this menu still work.</English>
+    <Chinesesimp>为所有阵营的所有玩家关闭一切未经请求就下达的任务。从本菜单请求的命令仍然有效。</Chinesesimp>
+    <Chinese>為所有陣營的所有玩家關閉一切未經請求就下達的任務。從本選單請求的命令仍然有效。</Chinese>
+    <Spanish>Desactiva todas las tareas que llegan sin pedirlas, para todos los jugadores de todos los bandos. Las órdenes que pidas en este menú siguen funcionando.</Spanish>
+    <French>Désactive toutes les tâches qui arrivent sans être demandées, pour tous les joueurs de tous les camps. Les ordres demandés dans ce menu fonctionnent toujours.</French>
+    <Portuguese>Desliga todas as tarefas que chegam sem ser pedidas, para todos os jogadores de todos os lados. As ordens pedidas neste menu continuam funcionando.</Portuguese>
+    <Russian>Отключить все задачи, которые приходят без запроса, для всех игроков всех сторон. Приказы, запрошенные в этом меню, по-прежнему работают.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_C2_MENU_OPT_IN">
+    <English>Opt In to OPCOM Orders</English>
+    <Chinesesimp>接受 OPCOM 命令</Chinesesimp>
+    <Chinese>接受 OPCOM 命令</Chinese>
+    <Spanish>Recibir órdenes de OPCOM</Spanish>
+    <French>Recevoir les ordres d'OPCOM</French>
+    <Portuguese>Receber ordens do OPCOM</Portuguese>
+    <Russian>Получать приказы OPCOM</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_C2_MENU_OPT_OUT">
+    <English>Opt Out of OPCOM Orders</English>
+    <Chinesesimp>不接受 OPCOM 命令</Chinesesimp>
+    <Chinese>不接受 OPCOM 命令</Chinese>
+    <Spanish>No recibir órdenes de OPCOM</Spanish>
+    <French>Ne plus recevoir les ordres d'OPCOM</French>
+    <Portuguese>Não receber ordens do OPCOM</Portuguese>
+    <Russian>Не получать приказы OPCOM</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_C2_MENU_OPT_TIP">
+    <English>Toggle whether your group receives automatic OPCOM orders, preparation tasks included.</English>
+    <Chinesesimp>切换你的小组是否接收 OPCOM 的自动命令，包括准备任务。</Chinesesimp>
+    <Chinese>切換你的小隊是否接收 OPCOM 的自動命令，包括準備任務。</Chinese>
+    <Spanish>Elige si tu grupo recibe órdenes automáticas de OPCOM, incluidas las tareas de preparación.</Spanish>
+    <French>Choisit si votre groupe reçoit les ordres automatiques d'OPCOM, tâches de préparation comprises.</French>
+    <Portuguese>Escolhe se o seu grupo recebe ordens automáticas do OPCOM, incluindo as tarefas de preparação.</Portuguese>
+    <Russian>Включить или отключить автоматические приказы OPCOM для вашей группы, в том числе задачи подготовки.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_C2_MENU_OUR_ROLE">
+    <English>Our Role</English>
+    <Chinesesimp>我们的角色</Chinesesimp>
+    <Chinese>我們的角色</Chinese>
+    <Spanish>Nuestro papel</Spanish>
+    <French>Notre rôle</French>
+    <Portuguese>Nosso papel</Portuguese>
+    <Russian>Наша роль</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_C2_MENU_OUR_ROLE_TIP">
+    <English>Tell HQ what your group is, so tasks that suit it are offered first.</English>
+    <Chinesesimp>告诉总部你的小组是什么类型，这样会优先提供合适的任务。</Chinesesimp>
+    <Chinese>告訴總部你的小隊是什麼類型，這樣會優先提供合適的任務。</Chinese>
+    <Spanish>Indica al CG qué tipo de grupo sois, para que os ofrezca primero las tareas adecuadas.</Spanish>
+    <French>Indique au QG ce qu'est votre groupe, pour qu'il propose d'abord les tâches qui lui conviennent.</French>
+    <Portuguese>Diz ao QG que tipo de grupo é o seu, para receber primeiro as tarefas adequadas.</Portuguese>
+    <Russian>Сообщить штабу, что у вас за группа, чтобы сначала предлагались подходящие ей задачи.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_C2_MENU_ROLE_AUTO">
+    <English>Worked Out From What We Crew</English>
+    <Chinesesimp>根据我们操作的载具判断</Chinesesimp>
+    <Chinese>依我們操作的載具判斷</Chinese>
+    <Spanish>Según lo que tripulamos</Spanish>
+    <French>Selon ce que nous servons</French>
+    <Portuguese>Conforme o que tripulamos</Portuguese>
+    <Russian>По нашей технике</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_C2_MENU_ROLE_AUTO_TIP">
+    <English>HQ works out your role from the vehicles your players crew: gun crew, air, armour, mechanised, else infantry.</English>
+    <Chinesesimp>总部根据玩家操作的载具判断角色：炮组、空中、装甲、机械化，否则为步兵。</Chinesesimp>
+    <Chinese>總部依玩家操作的載具判斷角色：砲組、空中、裝甲、機械化，否則為步兵。</Chinese>
+    <Spanish>El CG deduce vuestro papel por los vehículos que tripuláis: artilleros, aéreo, blindados, mecanizados; si no, infantería.</Spanish>
+    <French>Le QG déduit votre rôle des véhicules que vous servez: artilleurs, aérien, blindés, mécanisés, sinon infanterie.</French>
+    <Portuguese>O QG deduz o papel pelos veículos que vocês tripulam: artilheiros, aéreo, blindados, mecanizados; senão, infantaria.</Portuguese>
+    <Russian>Штаб определяет роль по технике, которой управляют игроки: расчёт орудия, авиация, бронетехника, мотопехота, иначе пехота.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_C2_MENU_ROLE_INFANTRY">
+    <English>Infantry</English>
+    <Chinesesimp>步兵</Chinesesimp>
+    <Chinese>步兵</Chinese>
+    <Spanish>Infantería</Spanish>
+    <French>Infanterie</French>
+    <Portuguese>Infantaria</Portuguese>
+    <Russian>Пехота</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_C2_MENU_ROLE_INFANTRY_TIP">
+    <English>No preference: any task.</English>
+    <Chinesesimp>无偏好：任何任务。</Chinesesimp>
+    <Chinese>無偏好：任何任務。</Chinese>
+    <Spanish>Sin preferencia: cualquier tarea.</Spanish>
+    <French>Pas de préférence: toutes les tâches.</French>
+    <Portuguese>Sem preferência: qualquer tarefa.</Portuguese>
+    <Russian>Без предпочтений: любые задачи.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_C2_MENU_ROLE_RECON">
+    <English>Recon</English>
+    <Chinesesimp>侦察</Chinesesimp>
+    <Chinese>偵察</Chinese>
+    <Spanish>Reconocimiento</Spanish>
+    <French>Reconnaissance</French>
+    <Portuguese>Reconhecimento</Portuguese>
+    <Russian>Разведка</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_C2_MENU_ROLE_RECON_TIP">
+    <English>Recon, wiretaps, lasing, high value targets and sabotage first.</English>
+    <Chinesesimp>优先侦察、窃听、激光照射、高价值目标和破坏任务。</Chinesesimp>
+    <Chinese>優先偵察、竊聽、雷射照射、高價值目標和破壞任務。</Chinese>
+    <Spanish>Primero reconocimiento, escuchas, marcado láser, objetivos de alto valor y sabotaje.</Spanish>
+    <French>D'abord reconnaissance, écoutes, marquage laser, cibles de haute valeur et sabotage.</French>
+    <Portuguese>Primeiro reconhecimento, escutas, marcação a laser, alvos de alto valor e sabotagem.</Portuguese>
+    <Russian>Сначала разведка, прослушка, лазерный целеуказатель, особо важные цели и диверсии.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_C2_MENU_ROLE_ENGINEERS">
+    <English>Engineers</English>
+    <Chinesesimp>工兵</Chinesesimp>
+    <Chinese>工兵</Chinese>
+    <Spanish>Ingenieros</Spanish>
+    <French>Génie</French>
+    <Portuguese>Engenheiros</Portuguese>
+    <Russian>Инженеры</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_C2_MENU_ROLE_ENGINEERS_TIP">
+    <English>IED clearance, demolition and repairs first.</English>
+    <Chinesesimp>优先排除 IED、爆破和维修任务。</Chinesesimp>
+    <Chinese>優先排除 IED、爆破和維修任務。</Chinese>
+    <Spanish>Primero limpieza de IED, demoliciones y reparaciones.</Spanish>
+    <French>D'abord neutralisation d'IED, démolition et réparations.</French>
+    <Portuguese>Primeiro remoção de IED, demolição e reparos.</Portuguese>
+    <Russian>Сначала разминирование СВУ, подрывы и ремонт.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_C2_MENU_ROLE_GUNCREW">
+    <English>Gun Crew</English>
+    <Chinesesimp>炮组</Chinesesimp>
+    <Chinese>砲組</Chinese>
+    <Spanish>Artilleros</Spanish>
+    <French>Artilleurs</French>
+    <Portuguese>Artilheiros</Portuguese>
+    <Russian>Расчёт орудия</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_C2_MENU_ROLE_GUNCREW_TIP">
+    <English>Fire missions first, when your group crews a gun.</English>
+    <Chinesesimp>你的小组操作火炮时，优先火力任务。</Chinesesimp>
+    <Chinese>你的小隊操作火砲時，優先火力任務。</Chinese>
+    <Spanish>Primero misiones de fuego, cuando tu grupo sirve una pieza de artillería.</Spanish>
+    <French>D'abord les missions de tir, quand votre groupe sert une pièce d'artillerie.</French>
+    <Portuguese>Primeiro missões de fogo, quando o seu grupo opera uma peça de artilharia.</Portuguese>
+    <Russian>Сначала огневые задачи, когда ваша группа обслуживает орудие.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_C2_MENU_ROLE_ARMOUR">
+    <English>Armour</English>
+    <Chinesesimp>装甲</Chinesesimp>
+    <Chinese>裝甲</Chinese>
+    <Spanish>Blindados</Spanish>
+    <French>Blindés</French>
+    <Portuguese>Blindados</Portuguese>
+    <Russian>Бронетехника</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_C2_MENU_ROLE_ARMOUR_TIP">
+    <English>Destroying vehicles, assaults and convoy escort first.</English>
+    <Chinesesimp>优先摧毁载具、突击和护送车队任务。</Chinesesimp>
+    <Chinese>優先摧毀載具、突擊和護送車隊任務。</Chinese>
+    <Spanish>Primero destruir vehículos, asaltos y escolta de convoyes.</Spanish>
+    <French>D'abord destruction de véhicules, assauts et escorte de convois.</French>
+    <Portuguese>Primeiro destruir veículos, assaltos e escolta de comboios.</Portuguese>
+    <Russian>Сначала уничтожение техники, штурмы и сопровождение колонн.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_C2_MENU_ROLE_MECHANISED">
+    <English>Mechanised</English>
+    <Chinesesimp>机械化</Chinesesimp>
+    <Chinese>機械化</Chinese>
+    <Spanish>Mecanizados</Spanish>
+    <French>Mécanisés</French>
+    <Portuguese>Mecanizados</Portuguese>
+    <Russian>Мотопехота</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_C2_MENU_ROLE_MECHANISED_TIP">
+    <English>Assaults, captures, defence and convoy escort first.</English>
+    <Chinesesimp>优先突击、占领、防御和护送车队任务。</Chinesesimp>
+    <Chinese>優先突擊、佔領、防禦和護送車隊任務。</Chinese>
+    <Spanish>Primero asaltos, capturas, defensa y escolta de convoyes.</Spanish>
+    <French>D'abord assauts, prises d'objectifs, défense et escorte de convois.</French>
+    <Portuguese>Primeiro assaltos, capturas, defesa e escolta de comboios.</Portuguese>
+    <Russian>Сначала штурмы, захваты, оборона и сопровождение колонн.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_C2_MENU_ROLE_AIR">
+    <English>Air</English>
+    <Chinesesimp>空中</Chinesesimp>
+    <Chinese>空中</Chinese>
+    <Spanish>Aéreo</Spanish>
+    <French>Aérien</French>
+    <Portuguese>Aéreo</Portuguese>
+    <Russian>Авиация</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_C2_MENU_ROLE_AIR_TIP">
+    <English>Close air support, SEAD, air strikes, air defence, transport and rescue first.</English>
+    <Chinesesimp>优先近距空中支援、SEAD、空袭、防空、运输和救援任务。</Chinesesimp>
+    <Chinese>優先密接空中支援、SEAD、空襲、防空、運輸和救援任務。</Chinese>
+    <Spanish>Primero apoyo aéreo cercano, SEAD, ataques aéreos, defensa aérea, transporte y rescate.</Spanish>
+    <French>D'abord appui aérien rapproché, SEAD, frappes aériennes, défense aérienne, transport et sauvetage.</French>
+    <Portuguese>Primeiro apoio aéreo aproximado, SEAD, ataques aéreos, defesa aérea, transporte e resgate.</Portuguese>
+    <Russian>Сначала авиаподдержка, SEAD, авиаудары, ПВО, перевозка и спасение.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_C2_MENU_STANCE_INVASION_TIP">
+    <English>OPCOM advances objective by objective from its start point, massing forces forward.</English>
+    <Chinesesimp>OPCOM 从起始点逐个目标推进，并把兵力集中到前方。</Chinesesimp>
+    <Chinese>OPCOM 從起始點逐個目標推進，並把兵力集中到前方。</Chinese>
+    <Spanish>OPCOM avanza de objetivo en objetivo desde su punto de partida y concentra sus fuerzas delante.</Spanish>
+    <French>OPCOM avance d'objectif en objectif depuis son point de départ et masse ses forces à l'avant.</French>
+    <Portuguese>O OPCOM avança de objetivo em objetivo a partir do ponto inicial e concentra as forças na frente.</Portuguese>
+    <Russian>OPCOM продвигается от объекта к объекту от своей исходной точки и собирает силы впереди.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_C2_MENU_STANCE_OCCUPATION_TIP">
+    <English>OPCOM spreads out to hold and defend its objectives rather than push forward.</English>
+    <Chinesesimp>OPCOM 分散兵力据守目标，而不是向前推进。</Chinesesimp>
+    <Chinese>OPCOM 分散兵力據守目標，而不是向前推進。</Chinese>
+    <Spanish>OPCOM se reparte para mantener y defender sus objetivos en lugar de avanzar.</Spanish>
+    <French>OPCOM se répartit pour tenir et défendre ses objectifs plutôt que d'avancer.</French>
+    <Portuguese>O OPCOM se espalha para manter e defender seus objetivos em vez de avançar.</Portuguese>
+    <Russian>OPCOM распределяет силы, чтобы удерживать и оборонять свои объекты, а не наступать.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_C2_MENU_STANCE_ASYMMETRIC_TIP">
+    <English>OPCOM fights as an insurgency - recruitment, ambushes, IEDs and hidden installations.</English>
+    <Chinesesimp>OPCOM 以叛乱方式作战：招募、伏击、IED 和隐蔽设施。</Chinesesimp>
+    <Chinese>OPCOM 以叛亂方式作戰：招募、伏擊、IED 和隱蔽設施。</Chinese>
+    <Spanish>OPCOM lucha como una insurgencia: reclutamiento, emboscadas, IED e instalaciones ocultas.</Spanish>
+    <French>OPCOM combat comme une insurrection: recrutement, embuscades, IED et installations cachées.</French>
+    <Portuguese>O OPCOM luta como uma insurgência: recrutamento, emboscadas, IEDs e instalações ocultas.</Portuguese>
+    <Russian>OPCOM воюет как повстанцы: вербовка, засады, СВУ и скрытые базы.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_C2_MENU_STANCE_DUGIN_TIP">
+    <English>OPCOM holds the objectives it has and takes no more. Vehicles stay parked, and groups from other objectives answer an attack and go back.</English>
+    <Chinesesimp>OPCOM 守住已有目标，不再占领新目标。载具保持停放，其他目标的小组会前来应对进攻，然后返回。</Chinesesimp>
+    <Chinese>OPCOM 守住已有目標，不再佔領新目標。載具保持停放，其他目標的小隊會前來應對攻擊，然後返回。</Chinese>
+    <Spanish>OPCOM mantiene los objetivos que tiene y no toma más. Los vehículos siguen aparcados, y los grupos de otros objetivos acuden a un ataque y vuelven.</Spanish>
+    <French>OPCOM tient les objectifs qu'il a et n'en prend pas d'autres. Les véhicules restent garés, et les groupes d'autres objectifs répondent à une attaque puis repartent.</French>
+    <Portuguese>O OPCOM mantém os objetivos que tem e não toma outros. Os veículos ficam estacionados, e grupos de outros objetivos respondem a um ataque e voltam.</Portuguese>
+    <Russian>OPCOM удерживает свои объекты и не берёт новых. Техника стоит на месте, а группы с других объектов приходят на помощь при атаке и возвращаются.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_C2_MENU_STANCE_ASSAULT_TIP">
+    <English>OPCOM takes one objective at a time, most important first, sending a fresh wave at it every Wave Interval minutes until it falls.</English>
+    <Chinesesimp>OPCOM 每次只夺取一个目标，最重要的优先，每隔“波次间隔”分钟派出新一波，直到占领。</Chinesesimp>
+    <Chinese>OPCOM 每次只奪取一個目標，最重要的優先，每隔「波次間隔」分鐘派出新一波，直到佔領。</Chinese>
+    <Spanish>OPCOM toma los objetivos de uno en uno, primero el más importante, y envía una nueva oleada cada «Intervalo entre oleadas» minutos hasta que cae.</Spanish>
+    <French>OPCOM prend un objectif à la fois, le plus important d'abord, et envoie une nouvelle vague toutes les « Intervalle entre vagues » minutes jusqu'à sa chute.</French>
+    <Portuguese>O OPCOM toma um objetivo de cada vez, o mais importante primeiro, e envia uma nova onda a cada «Intervalo entre ondas» minutos até ele cair.</Portuguese>
+    <Russian>OPCOM берёт объекты по одному, начиная с самого важного, и посылает новую волну через каждые «Интервал волн» минут, пока объект не падёт.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_C2_MENU_STANCE_FRONTLINE_TIP">
+    <English>OPCOM pushes a front line forward: it takes only the objectives just beyond the line, holds the front first and moves spare groups up from the rear.</English>
+    <Chinesesimp>OPCOM 向前推进战线：只夺取战线前方紧邻的目标，优先守住前线，并把后方的空闲小组调上来。</Chinesesimp>
+    <Chinese>OPCOM 向前推進戰線：只奪取戰線前方緊鄰的目標，優先守住前線，並把後方的空閒小隊調上來。</Chinese>
+    <Spanish>OPCOM empuja una línea de frente: solo toma los objetivos justo al otro lado, mantiene primero el frente y adelanta los grupos libres de la retaguardia.</Spanish>
+    <French>OPCOM pousse une ligne de front: il ne prend que les objectifs juste au-delà, tient d'abord le front et fait monter les groupes libres de l'arrière.</French>
+    <Portuguese>O OPCOM empurra uma linha de frente: toma só os objetivos logo além dela, mantém primeiro a frente e traz os grupos livres da retaguarda.</Portuguese>
+    <Russian>OPCOM двигает линию фронта вперёд: берёт только объекты сразу за ней, сначала удерживает фронт и подтягивает свободные группы из тыла.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_C2_MENU_ORDERS_TIP">
+    <English>Manage automatic OPCOM tasking for your player group.</English>
+    <Chinesesimp>管理 OPCOM 为你的玩家小组自动分配的任务。</Chinesesimp>
+    <Chinese>管理 OPCOM 為你的玩家小隊自動分配的任務。</Chinese>
+    <Spanish>Gestiona las tareas automáticas de OPCOM para tu grupo de jugadores.</Spanish>
+    <French>Gère les tâches automatiques d'OPCOM pour votre groupe de joueurs.</French>
+    <Portuguese>Gerencia as tarefas automáticas do OPCOM para o seu grupo de jogadores.</Portuguese>
+    <Russian>Управление автоматическими задачами OPCOM для вашей группы игроков.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_C2_MENU_STANCE_TIP">
+    <English>Change your side's OPCOM stance at runtime.</English>
+    <Chinesesimp>在任务进行中更改你方 OPCOM 的态势。</Chinesesimp>
+    <Chinese>在任務進行中更改你方 OPCOM 的態勢。</Chinese>
+    <Spanish>Cambia la postura del OPCOM de tu bando durante la misión.</Spanish>
+    <French>Change la posture de l'OPCOM de votre camp en cours de mission.</French>
+    <Portuguese>Muda a postura do OPCOM do seu lado durante a missão.</Portuguese>
+    <Russian>Изменить позицию OPCOM вашей стороны по ходу миссии.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_C2_MENU_CAS_TIP">
+    <English>Ask the Air Component Commander for close air support where you click on the map</English>
+    <Chinesesimp>向空中指挥官请求在你点击地图的位置提供近距空中支援</Chinesesimp>
+    <Chinese>向空中指揮官請求在你點擊地圖的位置提供密接空中支援</Chinese>
+    <Spanish>Pide al Comandante aéreo apoyo aéreo cercano donde hagas clic en el mapa</Spanish>
+    <French>Demande au commandant aérien un appui aérien rapproché là où vous cliquez sur la carte</French>
+    <Portuguese>Pede ao Comandante Aéreo apoio aéreo aproximado onde você clicar no mapa</Portuguese>
+    <Russian>Запросить у командира авиации поддержку с воздуха в месте, где вы щёлкнете на карте</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_C2_MENU_RECON_OP_TIP">
+    <English>Click the map to move the nearer observation post of your Recon task</English>
+    <Chinesesimp>点击地图，移动侦察任务中较近的观察哨</Chinesesimp>
+    <Chinese>點擊地圖，移動偵察任務中較近的觀察哨</Chinese>
+    <Spanish>Haz clic en el mapa para mover el puesto de observación más cercano de tu tarea de reconocimiento</Spanish>
+    <French>Cliquez sur la carte pour déplacer le poste d'observation le plus proche de votre tâche de reconnaissance</French>
+    <Portuguese>Clique no mapa para mover o posto de observação mais próximo da sua tarefa de reconhecimento</Portuguese>
+    <Russian>Щёлкните на карте, чтобы переместить ближайший наблюдательный пост вашей задачи разведки</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_C2_MENU_REQUEST_SITREP_TIP">
+    <English>Ask HQ by radio for the enemy reported near you</English>
+    <Chinesesimp>通过无线电向总部询问附近已报告的敌人</Chinesesimp>
+    <Chinese>透過無線電向總部詢問附近已回報的敵人</Chinese>
+    <Spanish>Pregunta al CG por radio qué enemigos hay notificados cerca de ti</Spanish>
+    <French>Demande au QG par radio les ennemis signalés près de vous</French>
+    <Portuguese>Pergunta ao QG por rádio os inimigos relatados perto de você</Portuguese>
+    <Russian>Запросить у штаба по радио, какие враги замечены рядом с вами</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_C2_MENU_REPORTING">
+    <English>Reporting</English>
+    <Chinesesimp>报告</Chinesesimp>
+    <Chinese>報告</Chinese>
+    <Spanish>Informes</Spanish>
+    <French>Rapports</French>
+    <Portuguese>Relatórios</Portuguese>
+    <Russian>Донесения</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_C2_MENU_COMMAND_VIEW">
+    <English>Toggle Command View</English>
+    <Chinesesimp>切换指挥视图</Chinesesimp>
+    <Chinese>切換指揮視角</Chinese>
+    <Spanish>Activar o quitar Vista de Mando</Spanish>
+    <French>Activer ou couper Vue Commandement</French>
+    <Portuguese>Ligar ou desligar Visão de Comando</Portuguese>
+    <Russian>Вкл./выкл. командирский обзор</Russian>
+</Key>
 </Container><Key ID="STR_ALIVE_C2ISTAR_FRONT_SHOW">
     <English>Show Front Lines</English>
     <Chinese>顯示前線</Chinese>

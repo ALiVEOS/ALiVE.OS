@@ -45,7 +45,7 @@ private _prCond = {
 
 private _action = [
     _menu,
-    "Logistics",
+    localize "STR_ALIVE_C2_MENU_LOGISTICS",
     QMENUICON(pr),
     {["OPEN",[]] call ALIVE_fnc_PRTabletOnAction},
     _prCond

@@ -49,7 +49,7 @@ private _csCond = {
 
 private _action = [
     _menu,
-    "Combat Support",
+    localize "STR_ALIVE_C2_MENU_COMBATSUPPORT",
     QMENUICON(cs),
     {["radio"] call ALIVE_fnc_radioAction},
     _csCond

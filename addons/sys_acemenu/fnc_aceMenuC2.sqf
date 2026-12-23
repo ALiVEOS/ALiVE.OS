@@ -82,7 +82,7 @@ _menupath pushBack _menu;
 // Personnel item //
 private _action = [
     "C2_Personnel",
-    "Personnel",
+    localize "STR_ALIVE_C2_MENU_PERSONNEL",
     QMENUICON2(c2,pers),
     {["OPEN",[]] call ALIVE_fnc_GMTabletOnAction},
     _c2Cond
@@ -93,7 +93,7 @@ private _action = [
 // Intel item //
 private _action = [
     "C2_Intel",
-    "Intel",
+    localize "STR_ALIVE_C2_MENU_INTEL",
     QMENUICON2(c2,intel),
     {["OPEN_INTEL",[]] call ALIVE_fnc_SCOMTabletOnAction},
     _c2Cond
@@ -104,7 +104,7 @@ private _action = [
 // Tasks item //
 private _action = [
     "C2_Tasks",
-    "Tasks",
+    localize "STR_ALIVE_C2_MENU_TASKS",
     QMENUICON2(c2,task),
     {["OPEN",[]] call ALIVE_fnc_C2TabletOnAction},
     _c2Cond
@@ -145,7 +145,7 @@ private _opsCond = {
 
 private _action = [
     "C2_Operations",
-    "Operations",
+    localize "STR_ALIVE_C2_MENU_OPERATIONS",
     QMENUICON2(c2,ops),
     {["OPEN_OPS",[]] call ALIVE_fnc_SCOMTabletOnAction},
     _opsCond
@@ -172,7 +172,7 @@ private _cvCond = {
 };
 private _action = [
     "C2_CommandView",
-    "Toggle Command View",
+    localize "STR_ALIVE_C2_MENU_COMMAND_VIEW",
     QMENUICON2(c2,ops),
     {
         ALIVE_COP_CommandViewOn = !(missionNamespace getVariable ["ALIVE_COP_CommandViewOn", false]);
@@ -219,7 +219,7 @@ private _action = [
 // commander that flies for the player's side. Shown when the mission has one. Same code as the ALiVE menu entry
 private _action = [
     "C2_RequestCAS",
-    "Request CAS",
+    localize "STR_ALIVE_C2_MENU_CAS",
     QMENUICON(cs),
     {
         openMap [true, false];
@@ -255,7 +255,7 @@ private _action = [
 // Move a recon OP: shown while the player has a Recon task whose observation posts aren't done
 private _action = [
     "C2_MoveReconOP",
-    "Move a recon OP",
+    localize "STR_ALIVE_C2_MENU_RECON_OP",
     QMENUICON2(c2,task),
     {
         openMap [true, false];
@@ -316,7 +316,7 @@ private _ordersPath = +_menupath;
 
 private _action = [
     "ALiVE_C2ISTAR_ORDERS",
-    "OPCOM Orders",
+    localize "STR_ALIVE_C2_MENU_ORDERS",
     QMENUICON2(c2,task),
     {},
     _c2Cond
@@ -336,18 +336,18 @@ _ordersPath pushBack "ALiVE_C2ISTAR_ORDERS";
     ] call ace_interact_menu_fnc_createAction;
     [player, 1, _ordersPath, _action] call ace_interact_menu_fnc_addActionToObject;
 } forEach [
-    ["C2_RequestOrder", "Request Order", {["requestOrder", [player, false]] call ALiVE_fnc_playerOrders}, "!(call ALiVE_sys_acemenu_c2HasOrder)"],
-    ["C2_RequestDifferentOrder", "Request Different Order", {["requestOrder", [player, true]] call ALiVE_fnc_playerOrders}, "call ALiVE_sys_acemenu_c2HasOrder"],
-    ["C2_PrepTake", "Take the Targets Ourselves", {["prepAnswer", [player, "take"]] call ALiVE_fnc_playerOrders}, "missionNamespace getVariable [format ['ALiVE_prep_choicePending_%1', str side group player], false]"],
-    ["C2_PrepHand", "Hand the Targets to the Commander", {["prepAnswer", [player, "hand"]] call ALiVE_fnc_playerOrders}, "missionNamespace getVariable [format ['ALiVE_prep_choicePending_%1', str side group player], false]"],
-    ["C2_PrepFinish", "Finish Preparations Now", {["prepTiming", [player, "finish"]] call ALiVE_fnc_playerOrders}, "missionNamespace getVariable [format ['ALiVE_prep_active_%1', str side group player], false]"],
-    ["C2_PrepMore", "Ask for More Time", {["prepTiming", [player, "more"]] call ALiVE_fnc_playerOrders}, "missionNamespace getVariable [format ['ALiVE_prep_active_%1', str side group player], false]"]
+    ["C2_RequestOrder", localize "STR_ALIVE_C2_MENU_REQUEST_ORDER", {["requestOrder", [player, false]] call ALiVE_fnc_playerOrders}, "!(call ALiVE_sys_acemenu_c2HasOrder)"],
+    ["C2_RequestDifferentOrder", localize "STR_ALIVE_C2_MENU_DIFFERENT_ORDER", {["requestOrder", [player, true]] call ALiVE_fnc_playerOrders}, "call ALiVE_sys_acemenu_c2HasOrder"],
+    ["C2_PrepTake", localize "STR_ALIVE_C2_MENU_PREP_TAKE", {["prepAnswer", [player, "take"]] call ALiVE_fnc_playerOrders}, "missionNamespace getVariable [format ['ALiVE_prep_choicePending_%1', str side group player], false]"],
+    ["C2_PrepHand", localize "STR_ALIVE_C2_MENU_PREP_HAND", {["prepAnswer", [player, "hand"]] call ALiVE_fnc_playerOrders}, "missionNamespace getVariable [format ['ALiVE_prep_choicePending_%1', str side group player], false]"],
+    ["C2_PrepFinish", localize "STR_ALIVE_C2_MENU_PREP_FINISH", {["prepTiming", [player, "finish"]] call ALiVE_fnc_playerOrders}, "missionNamespace getVariable [format ['ALiVE_prep_active_%1', str side group player], false]"],
+    ["C2_PrepMore", localize "STR_ALIVE_C2_MENU_PREP_MORE", {["prepTiming", [player, "more"]] call ALiVE_fnc_playerOrders}, "missionNamespace getVariable [format ['ALiVE_prep_active_%1', str side group player], false]"]
 ];
 
 // The two toggles name what they will do next, as on the ALiVE menu: the label is set each time the menu opens
 private _action = [
     "C2_AutoTasks",
-    "Stop Automatic Tasks (all players)",
+    localize "STR_ALIVE_C2_MENU_AUTOTASKS_STOP",
     QMENUICON2(c2,task),
     {["toggleAutoPlayerTasks", []] call ALiVE_fnc_playerOrders},
     _c2Cond,
@@ -360,7 +360,7 @@ private _action = [
         params ["_target", "_player", "_params", "_actionData"];
         private _autoTasks = missionNamespace getVariable ["ALiVE_c2istar_autoPlayerTasks", true];
         if !(_autoTasks isEqualType true) then { _autoTasks = true };
-        _actionData set [1, ["Allow Automatic Tasks (all players)", "Stop Automatic Tasks (all players)"] select _autoTasks];
+        _actionData set [1, [localize "STR_ALIVE_C2_MENU_AUTOTASKS_ALLOW", localize "STR_ALIVE_C2_MENU_AUTOTASKS_STOP"] select _autoTasks];
     }
 ] call ace_interact_menu_fnc_createAction;
 
@@ -368,7 +368,7 @@ private _action = [
 
 private _action = [
     "C2_OrdersOptOut",
-    "Opt Out of OPCOM Orders",
+    localize "STR_ALIVE_C2_MENU_OPT_OUT",
     QMENUICON2(c2,task),
     {["toggleOptOut", [player]] call ALiVE_fnc_playerOrders},
     _c2Cond,
@@ -379,7 +379,7 @@ private _action = [
     [false, false, false, false, false],
     {
         params ["_target", "_player", "_params", "_actionData"];
-        _actionData set [1, ["Opt Out of OPCOM Orders", "Opt In to OPCOM Orders"] select (group player getVariable ["ALiVE_mil_c2istar_playerOrdersOptOut", false])];
+        _actionData set [1, [localize "STR_ALIVE_C2_MENU_OPT_OUT", localize "STR_ALIVE_C2_MENU_OPT_IN"] select (group player getVariable ["ALiVE_mil_c2istar_playerOrdersOptOut", false])];
     }
 ] call ace_interact_menu_fnc_createAction;
 
@@ -388,7 +388,7 @@ private _action = [
 // The role the group reports to HQ, so tasks that suit it are offered first (Fitz on Discord, 9 Nov)
 private _action = [
     "C2_GroupRole",
-    "Our Role",
+    localize "STR_ALIVE_C2_MENU_OUR_ROLE",
     QMENUICON2(c2,task),
     {},
     _c2Cond,
@@ -399,7 +399,7 @@ private _action = [
     [false, false, false, false, false],
     {
         params ["_target", "_player", "_params", "_actionData"];
-        _actionData set [1, format ["Our Role: %1", ["groupRole", [group player]] call ALiVE_fnc_playerOrders]];
+        _actionData set [1, localize "STR_ALIVE_C2_MENU_OUR_ROLE" + ": " + localize ("STR_ALIVE_C2_MENU_ROLE_" + toUpper (["groupRole", [group player]] call ALiVE_fnc_playerOrders))];
     }
 ] call ace_interact_menu_fnc_createAction;
 
@@ -416,14 +416,14 @@ private _rolePath = _ordersPath + ["C2_GroupRole"];
         {true}
     ] call ace_interact_menu_fnc_createAction;
     [player, 1, _rolePath, _action] call ace_interact_menu_fnc_addActionToObject;
-} forEach [["auto", "Worked Out From What We Crew"], ["infantry", "Infantry"], ["recon", "Recon"], ["engineers", "Engineers"], ["guncrew", "Gun Crew"], ["armour", "Armour"], ["mechanised", "Mechanised"], ["air", "Air"]];
+} forEach [["auto", localize "STR_ALIVE_C2_MENU_ROLE_AUTO"], ["infantry", localize "STR_ALIVE_C2_MENU_ROLE_INFANTRY"], ["recon", localize "STR_ALIVE_C2_MENU_ROLE_RECON"], ["engineers", localize "STR_ALIVE_C2_MENU_ROLE_ENGINEERS"], ["guncrew", localize "STR_ALIVE_C2_MENU_ROLE_GUNCREW"], ["armour", localize "STR_ALIVE_C2_MENU_ROLE_ARMOUR"], ["mechanised", localize "STR_ALIVE_C2_MENU_ROLE_MECHANISED"], ["air", localize "STR_ALIVE_C2_MENU_ROLE_AIR"]];
 
 // OPCOM Stance submenu: only when the mission has an OPCOM and the mission maker allowed stance changes
 private _stancePath = +_menupath;
 
 private _action = [
     "ALiVE_C2ISTAR_STANCE",
-    "OPCOM Stance",
+    localize "STR_ALIVE_C2_MENU_STANCE",
     QMENUICON2(c2,ops),
     {},
     {
@@ -448,12 +448,12 @@ _stancePath pushBack "ALiVE_C2ISTAR_STANCE";
     ] call ace_interact_menu_fnc_createAction;
     [player, 1, _stancePath, _action] call ace_interact_menu_fnc_addActionToObject;
 } forEach [
-    ["invasion", "Offensive (Invasion)"],
-    ["occupation", "Defensive (Occupation)"],
-    ["asymmetric", "Insurgency (Asymmetric)"],
-    ["dugin", "Static Defence (Dug In)"],
-    ["assault", "Focused Assault"],
-    ["frontline", "Frontline"]
+    ["invasion", localize "STR_ALIVE_OPT_OFFENSIVE_INVASION"],
+    ["occupation", localize "STR_ALIVE_OPT_DEFENSIVE_OCCUPATION"],
+    ["asymmetric", localize "STR_ALIVE_OPT_INSURGENCY_ASYMMETRIC"],
+    ["dugin", localize "STR_ALIVE_OPT_STATIC_DEFENCE_DUG_IN"],
+    ["assault", localize "STR_ALIVE_OPT_FOCUSED_ASSAULT"],
+    ["frontline", localize "STR_ALIVE_OPT_FRONTLINE"]
 ];
 
 
@@ -464,7 +464,7 @@ private _menu = "ALiVE_C2ISTAR_REP";
 
 private _action = [
     _menu,
-    "Reporting",
+    localize "STR_ALIVE_C2_MENU_REPORTING",
     QMENUICON2(c2,rep),
     {},
     _c2Cond
@@ -478,7 +478,7 @@ _menupath pushBack _menu;
 // SITREP item //
 private _action = [
     "C2_SITREP",
-    "Send SITREP",
+    localize "STR_ALIVE_C2_MENU_SEND_SITREP",
     QMENUICON2(c2,rep),
     {["situation"] call ALiVE_fnc_aceMenu_repDialog},
     _c2Cond
@@ -490,7 +490,7 @@ private _action = [
 // the server checks the radio and the five minute wait
 private _action = [
     "C2_SITREPASK",
-    "Request SITREP from HQ",
+    localize "STR_ALIVE_C2_MENU_REQUEST_SITREP",
     QMENUICON2(c2,rep),
     {
         ALiVE_c2istar_sitrepAsk = player;
@@ -508,7 +508,7 @@ private _action = [
 // PATROLREP item //
 private _action = [
     "C2_PATREP",
-    "Send PATROLREP",
+    localize "STR_ALIVE_C2_MENU_SEND_PATROLREP",
     QMENUICON2(c2,rep),
     {["patrol"] call ALiVE_fnc_aceMenu_repDialog},
     _c2Cond

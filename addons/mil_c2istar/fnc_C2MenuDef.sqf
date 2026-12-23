@@ -260,7 +260,7 @@ if (_menuName == "C2ISTAR") then {
                         };
                     },
                     "",
-                    "Ask the Air Component Commander for close air support where you click on the map",
+                    localize "STR_ALIVE_C2_MENU_CAS_TIP",
                      "",
                      -1,
                      true,
@@ -290,7 +290,7 @@ if (_menuName == "C2ISTAR") then {
                         };
                     },
                     "",
-                    "Click the map to move the nearer observation post of your Recon task",
+                    localize "STR_ALIVE_C2_MENU_RECON_OP_TIP",
                      "",
                      -1,
                      true,
@@ -322,7 +322,7 @@ if (_menuName == "C2ISTAR") then {
                 [localize "STR_ALIVE_C2_MENU_ORDERS" + " >",
                     "",
                     "",
-                    "Manage automatic OPCOM tasking for your player group.",
+                    localize "STR_ALIVE_C2_MENU_ORDERS_TIP",
                     ["call ALiVE_fnc_C2MenuDef", "C2_PLAYER_ORDERS", 1],
                      -1,
                      true,
@@ -331,7 +331,7 @@ if (_menuName == "C2ISTAR") then {
                 [localize "STR_ALIVE_C2_MENU_STANCE" + " >",
                     "",
                     "",
-                    "Change your side's OPCOM stance at runtime.",
+                    localize "STR_ALIVE_C2_MENU_STANCE_TIP",
                     ["call ALiVE_fnc_C2MenuDef", "C2_OPCOM_STANCE", 1],
                      -1,
                      true,
@@ -368,7 +368,7 @@ if (_menuName == "C2ISTAR") then {
                         if (isServer) then { [player] call ALiVE_c2istar_fnc_sitrepRequest } else { publicVariableServer "ALiVE_c2istar_sitrepAsk" };
                     },
                     "",
-                    "Ask HQ by radio for the enemy reported near you",
+                    localize "STR_ALIVE_C2_MENU_REQUEST_SITREP_TIP",
                     "",
                      -1,
                      true,
@@ -403,7 +403,7 @@ if (_menuName == "C2ISTAR") then {
 
 if (_menuName == "C2_PLAYER_ORDERS") then {
         private _optedOut = group player getVariable [QGVAR(playerOrdersOptOut), false];
-        private _toggleLabel = if (_optedOut) then {"Opt In to OPCOM Orders"} else {"Opt Out of OPCOM Orders"};
+        private _toggleLabel = if (_optedOut) then {localize "STR_ALIVE_C2_MENU_OPT_IN"} else {localize "STR_ALIVE_C2_MENU_OPT_OUT"};
 
         // Whether tasks arrive unasked at all, for everyone, as set on the module and
         // changeable here. Reads the live value rather than the module attribute so it
@@ -413,7 +413,7 @@ if (_menuName == "C2_PLAYER_ORDERS") then {
         // Belt and braces: anything that is not a plain yes or no reads as on, so the
         // menu never shows the wrong thing because of how the setting arrived.
         if !(_autoTasks isEqualType true) then { _autoTasks = true };
-        private _autoTasksLabel = if (_autoTasks) then {"Stop Automatic Tasks (all players)"} else {"Allow Automatic Tasks (all players)"};
+        private _autoTasksLabel = if (_autoTasks) then {localize "STR_ALIVE_C2_MENU_AUTOTASKS_STOP"} else {localize "STR_ALIVE_C2_MENU_AUTOTASKS_ALLOW"};
 
         // Whether this group already has an order on the go, so only the entry that can
         // actually do something is offered.
@@ -448,59 +448,59 @@ if (_menuName == "C2_PLAYER_ORDERS") then {
 
         _menus set [count _menus,
         [
-            ["C2_PLAYER_ORDERS", "OPCOM Orders", "popup"],
+            ["C2_PLAYER_ORDERS", localize "STR_ALIVE_C2_MENU_ORDERS", "popup"],
             [
-                ["Request Order",
+                [localize "STR_ALIVE_C2_MENU_REQUEST_ORDER",
                     {["requestOrder", [player, false]] call ALiVE_fnc_playerOrders},
                     "",
-                    "Ask OPCOM for a new task for your player group.",
+                    localize "STR_ALIVE_C2_MENU_REQUEST_ORDER_TIP",
                     "",
                     -1,
                     !_hasOrder,
                     _result
                 ],
-                ["Request Different Order",
+                [localize "STR_ALIVE_C2_MENU_DIFFERENT_ORDER",
                     {["requestOrder", [player, true]] call ALiVE_fnc_playerOrders},
                     "",
-                    "Cancel the current group order and ask OPCOM for a different one.",
+                    localize "STR_ALIVE_C2_MENU_DIFFERENT_ORDER_TIP",
                     "",
                     -1,
                     _hasOrder,
                     _result
                 ],
                 // Choice After Recon (Will501 on Discord, 22 Oct): only while the commander is waiting for the answer
-                ["Take the Targets Ourselves",
+                [localize "STR_ALIVE_C2_MENU_PREP_TAKE",
                     {["prepAnswer", [player, "take"]] call ALiVE_fnc_playerOrders},
                     "",
-                    "Your side deals with what the recon found, with further preparation tasks against any vehicles and emplacements. The attack waits for them.",
+                    localize "STR_ALIVE_C2_MENU_PREP_TAKE_TIP",
                     "",
                     -1,
                     missionNamespace getVariable [format ["ALiVE_prep_choicePending_%1", str side group player], false],
                     _result
                 ],
-                ["Hand the Targets to the Commander",
+                [localize "STR_ALIVE_C2_MENU_PREP_HAND",
                     {["prepAnswer", [player, "hand"]] call ALiVE_fnc_playerOrders},
                     "",
-                    "The commander sends its own units against what the recon found, where it has any in reach. Stay in overwatch.",
+                    localize "STR_ALIVE_C2_MENU_PREP_HAND_TIP",
                     "",
                     -1,
                     missionNamespace getVariable [format ["ALiVE_prep_choicePending_%1", str side group player], false],
                     _result
                 ],
                 // Players Can Call the Timing (#1232): only while their side's preparations are under way
-                ["Finish Preparations Now",
+                [localize "STR_ALIVE_C2_MENU_PREP_FINISH",
                     {["prepTiming", [player, "finish"]] call ALiVE_fnc_playerOrders},
                     "",
-                    "Tell the commander the preparations are done. The assault goes ahead now and any preparation tasks still open are cancelled.",
+                    localize "STR_ALIVE_C2_MENU_PREP_FINISH_TIP",
                     "",
                     -1,
                     missionNamespace getVariable [format ["ALiVE_prep_active_%1", str side group player], false],
                     _result
                 ],
-                ["Ask for More Time",
+                [localize "STR_ALIVE_C2_MENU_PREP_MORE",
                     {["prepTiming", [player, "more"]] call ALiVE_fnc_playerOrders},
                     "",
-                    "Ask the commander to hold the assault longer while you finish the preparation tasks. Up to twice for each objective.",
+                    localize "STR_ALIVE_C2_MENU_PREP_MORE_TIP",
                     "",
                     -1,
                     missionNamespace getVariable [format ["ALiVE_prep_active_%1", str side group player], false],
@@ -509,7 +509,7 @@ if (_menuName == "C2_PLAYER_ORDERS") then {
                 [_autoTasksLabel,
                     {["toggleAutoPlayerTasks", []] call ALiVE_fnc_playerOrders},
                     "",
-                    "Turn off every task that arrives without being asked for, for every player on every side. Orders you request from this menu still work.",
+                    localize "STR_ALIVE_C2_MENU_AUTOTASKS_TIP",
                     "",
                     -1,
                     true,
@@ -518,16 +518,16 @@ if (_menuName == "C2_PLAYER_ORDERS") then {
                 [_toggleLabel,
                     {["toggleOptOut", [player]] call ALiVE_fnc_playerOrders},
                     "",
-                    "Toggle whether your group receives automatic OPCOM orders, preparation tasks included.",
+                    localize "STR_ALIVE_C2_MENU_OPT_TIP",
                     "",
                     -1,
                     true,
                     _result
                 ],
-                [format ["Our Role: %1 >", ["groupRole", [group player]] call ALiVE_fnc_playerOrders],
+                [localize "STR_ALIVE_C2_MENU_OUR_ROLE" + ": " + localize ("STR_ALIVE_C2_MENU_ROLE_" + toUpper (["groupRole", [group player]] call ALiVE_fnc_playerOrders)) + " >",
                     "",
                     "",
-                    "Tell HQ what your group is, so tasks that suit it are offered first.",
+                    localize "STR_ALIVE_C2_MENU_OUR_ROLE_TIP",
                     ["call ALiVE_fnc_C2MenuDef", "C2_GROUP_ROLE", 1],
                     -1,
                     true,
@@ -541,18 +541,18 @@ if (_menuName == "C2_PLAYER_ORDERS") then {
 // The role a player group reports to HQ (Fitz on Discord, 9 Nov): tasks that suit it are offered first
 if (_menuName == "C2_GROUP_ROLE") then {
         private _roleItems = [
-            ["Worked Out From What We Crew", "auto", "HQ works out your role from the vehicles your players crew: gun crew, air, armour, mechanised, else infantry."],
-            ["Infantry", "infantry", "No preference: any task."],
-            ["Recon", "recon", "Recon, wiretaps, lasing, high value targets and sabotage first."],
-            ["Engineers", "engineers", "IED clearance, demolition and repairs first."],
-            ["Gun Crew", "guncrew", "Fire missions first, when your group crews a gun."],
-            ["Armour", "armour", "Destroying vehicles, assaults and convoy escort first."],
-            ["Mechanised", "mechanised", "Assaults, captures, defence and convoy escort first."],
-            ["Air", "air", "Close air support, SEAD, air strikes, air defence, transport and rescue first."]
+            [localize "STR_ALIVE_C2_MENU_ROLE_AUTO", "auto", localize "STR_ALIVE_C2_MENU_ROLE_AUTO_TIP"],
+            [localize "STR_ALIVE_C2_MENU_ROLE_INFANTRY", "infantry", localize "STR_ALIVE_C2_MENU_ROLE_INFANTRY_TIP"],
+            [localize "STR_ALIVE_C2_MENU_ROLE_RECON", "recon", localize "STR_ALIVE_C2_MENU_ROLE_RECON_TIP"],
+            [localize "STR_ALIVE_C2_MENU_ROLE_ENGINEERS", "engineers", localize "STR_ALIVE_C2_MENU_ROLE_ENGINEERS_TIP"],
+            [localize "STR_ALIVE_C2_MENU_ROLE_GUNCREW", "guncrew", localize "STR_ALIVE_C2_MENU_ROLE_GUNCREW_TIP"],
+            [localize "STR_ALIVE_C2_MENU_ROLE_ARMOUR", "armour", localize "STR_ALIVE_C2_MENU_ROLE_ARMOUR_TIP"],
+            [localize "STR_ALIVE_C2_MENU_ROLE_MECHANISED", "mechanised", localize "STR_ALIVE_C2_MENU_ROLE_MECHANISED_TIP"],
+            [localize "STR_ALIVE_C2_MENU_ROLE_AIR", "air", localize "STR_ALIVE_C2_MENU_ROLE_AIR_TIP"]
         ];
         _menus set [count _menus,
         [
-            ["C2_GROUP_ROLE", "Our Role", "popup"],
+            ["C2_GROUP_ROLE", localize "STR_ALIVE_C2_MENU_OUR_ROLE", "popup"],
             _roleItems apply {
                 [_x select 0,
                     compile format ["[""setGroupRole"", [player, %1]] call ALiVE_fnc_playerOrders", str (_x select 1)],
@@ -571,57 +571,57 @@ if (_menuName == "C2_GROUP_ROLE") then {
 if (_menuName == "C2_OPCOM_STANCE") then {
         _menus set [count _menus,
         [
-            ["C2_OPCOM_STANCE", "OPCOM Stance", "popup"],
+            ["C2_OPCOM_STANCE", localize "STR_ALIVE_C2_MENU_STANCE", "popup"],
             [
-                ["Offensive (Invasion)",
+                [localize "STR_ALIVE_OPT_OFFENSIVE_INVASION",
                     {["changeStance", [player, "invasion"]] call ALiVE_fnc_playerOrders},
                     "",
-                    "OPCOM advances objective by objective from its start point, massing forces forward.",
+                    localize "STR_ALIVE_C2_MENU_STANCE_INVASION_TIP",
                     "",
                     -1,
                     true,
                     _result
                 ],
-                ["Defensive (Occupation)",
+                [localize "STR_ALIVE_OPT_DEFENSIVE_OCCUPATION",
                     {["changeStance", [player, "occupation"]] call ALiVE_fnc_playerOrders},
                     "",
-                    "OPCOM spreads out to hold and defend its objectives rather than push forward.",
+                    localize "STR_ALIVE_C2_MENU_STANCE_OCCUPATION_TIP",
                     "",
                     -1,
                     true,
                     _result
                 ],
-                ["Insurgency (Asymmetric)",
+                [localize "STR_ALIVE_OPT_INSURGENCY_ASYMMETRIC",
                     {["changeStance", [player, "asymmetric"]] call ALiVE_fnc_playerOrders},
                     "",
-                    "OPCOM fights as an insurgency - recruitment, ambushes, IEDs and hidden installations.",
+                    localize "STR_ALIVE_C2_MENU_STANCE_ASYMMETRIC_TIP",
                     "",
                     -1,
                     true,
                     _result
                 ],
-                ["Static Defence (Dug In)",
+                [localize "STR_ALIVE_OPT_STATIC_DEFENCE_DUG_IN",
                     {["changeStance", [player, "dugin"]] call ALiVE_fnc_playerOrders},
                     "",
-                    "OPCOM holds the objectives it has and takes no more. Vehicles stay parked, and groups from other objectives answer an attack and go back.",
+                    localize "STR_ALIVE_C2_MENU_STANCE_DUGIN_TIP",
                     "",
                     -1,
                     true,
                     _result
                 ],
-                ["Focused Assault",
+                [localize "STR_ALIVE_OPT_FOCUSED_ASSAULT",
                     {["changeStance", [player, "assault"]] call ALiVE_fnc_playerOrders},
                     "",
-                    "OPCOM takes one objective at a time, most important first, sending a fresh wave at it every Wave Interval minutes until it falls.",
+                    localize "STR_ALIVE_C2_MENU_STANCE_ASSAULT_TIP",
                     "",
                     -1,
                     true,
                     _result
                 ],
-                ["Frontline",
+                [localize "STR_ALIVE_OPT_FRONTLINE",
                     {["changeStance", [player, "frontline"]] call ALiVE_fnc_playerOrders},
                     "",
-                    "OPCOM pushes a front line forward: it takes only the objectives just beyond the line, holds the front first and moves spare groups up from the rear.",
+                    localize "STR_ALIVE_C2_MENU_STANCE_FRONTLINE_TIP",
                     "",
                     -1,
                     true,
