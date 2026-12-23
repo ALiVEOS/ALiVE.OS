@@ -130,4 +130,16 @@
     <English>Field HQ (Small)</English>
     <Spanish>HQ de campaña (pequeño)</Spanish>
 </Key>
+<Key ID="STR_ALIVE_COMP_SPE_OutpostsLarge">
+    <English>Outposts (Large)</English>
+    <Spanish>Puestos avanzados (grandes)</Spanish>
+</Key>
+<Key ID="STR_ALIVE_COMP_SPE_OutpostsMedium">
+    <English>Outposts (Medium)</English>
+    <Spanish>Puestos avanzados (medianos)</Spanish>
+</Key>
+<Key ID="STR_ALIVE_COMP_SPE_OutpostsSmall">
+    <English>Outposts (Small)</English>
+    <Spanish>Puestos avanzados (pequeños)</Spanish>
+</Key>
 </Container></Package></Project>
