@@ -222,8 +222,7 @@ switch (_question) do {
             _response3 = format [localize "STR_ALIVE_CIV_INTERACT_HOME_NOTHOSTILE_3", _civName];
             _response4 = format [localize "STR_ALIVE_CIV_INTERACT_HOME_NOTHOSTILE_4", _civName];
             _response5 = format [localize "STR_ALIVE_CIV_INTERACT_HOME_NOTHOSTILE_5", _civName];
-            _response6 = format [localize "STR_ALIVE_CIV_INTERACT_HOME_NOTHOSTILE_6", _civName];
-            _response = [_response1,_response2,_response3,_response4,_response5,_response6] call BIS_fnc_selectRandom;
+            _response = [_response1,_response2,_response3,_response4,_response5] call BIS_fnc_selectRandom;
             CIVINTERACT_RESPONSELIST ctrlSetText _response;
 
             //-- Create marker on home
@@ -322,7 +321,7 @@ switch (_question) do {
 
             if !(_hostile) then {
                 if (floor random 100 > 25) then {
-                    _response1 = localize "STR_ALIVE_CIV_INTERACT_IEDS_PRESENCE3_NOTHOSTILE_1";
+                    _response1 = localize "STR_ALIVE_CIV_INTERACT_IEDS_PRESENCE_NOTHOSTILE_1";
                     _response2 = localize "STR_ALIVE_CIV_INTERACT_IEDS_PRESENCE_NOTHOSTILE_2";
                     _response3 = localize "STR_ALIVE_CIV_INTERACT_IEDS_PRESENCE_NOTHOSTILE_3";
                     _response4 = localize "STR_ALIVE_CIV_INTERACT_IEDS_PRESENCE_NOTHOSTILE_4";
@@ -341,7 +340,7 @@ switch (_question) do {
                 };
             } else {
                 if ([_intelChanceBonus, 35] call _passesHostileIntelRoll) then {
-                    _response1 = localize "STR_ALIVE_CIV_INTERACT_IEDS_PRESENCE3_NOTHOSTILE_1";
+                    _response1 = localize "STR_ALIVE_CIV_INTERACT_IEDS_PRESENCE_NOTHOSTILE_1";
                     _response2 = localize "STR_ALIVE_CIV_INTERACT_IEDS_PRESENCE_NOTHOSTILE_2";
                     _response3 = localize "STR_ALIVE_CIV_INTERACT_IEDS_PRESENCE_NOTHOSTILE_3";
                     _response4 = localize "STR_ALIVE_CIV_INTERACT_IEDS_PRESENCE_NOTHOSTILE_4";
@@ -1021,8 +1020,7 @@ switch (_question) do {
                     _response2 = localize "STR_ALIVE_CIV_INTERACT_TOWNOPINION_OPPOSE_EXTREME_2";
                     _response3 = localize "STR_ALIVE_CIV_INTERACT_TOWNOPINION_OPPOSE_EXTREME_3";
                     _response4 = localize "STR_ALIVE_CIV_INTERACT_TOWNOPINION_OPPOSE_EXTREME_4";
-                    _response5 = localize "STR_ALIVE_CIV_INTERACT_TOWNOPINION_OPPOSE_EXTREME_5";
-                    _response = [_response1, _response2, _response3, _response4, _response5] call BIS_fnc_selectRandom;
+                    _response = [_response1, _response2, _response3, _response4] call BIS_fnc_selectRandom;
                 };
 
                 if ((isNil "_response") or (isNil "_townHostility")) then {_response = localize "STR_ALIVE_CIV_INTERACT_OPINION_NOANSWER_1"};
@@ -1082,8 +1080,7 @@ switch (_question) do {
                     _response2 = localize "STR_ALIVE_CIV_INTERACT_TOWNOPINION_OPPOSE_EXTREME_2";
                     _response3 = localize "STR_ALIVE_CIV_INTERACT_TOWNOPINION_OPPOSE_EXTREME_3";
                     _response4 = localize "STR_ALIVE_CIV_INTERACT_TOWNOPINION_OPPOSE_EXTREME_4";
-                    _response5 = localize "STR_ALIVE_CIV_INTERACT_TOWNOPINION_OPPOSE_EXTREME_5";
-                    _response = [_response1, _response2, _response3, _response4, _response5] call BIS_fnc_selectRandom;
+                    _response = [_response1, _response2, _response3, _response4] call BIS_fnc_selectRandom;
                 };
 
                 if ((isNil "_response") or (isNil "_townHostility")) then {_response = localize "STR_ALIVE_CIV_INTERACT_OPINION_NOANSWER_1"};
