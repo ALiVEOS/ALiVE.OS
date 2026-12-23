@@ -35,7 +35,7 @@
 </p>
 
 
-Built by Arma community veterans, the **Advanced Light Infantry Virtual Environment (ALiVE)** is an easy to use modular mission framework for Arma 3. Its editor modules give players and mission makers everything they need to run realistic military operations up to company level, almost anywhere: command, combat support, service support and logistics.
+Built by Arma community veterans, the **Advanced Light Infantry Virtual Environment (ALiVE)** is an easy-to-use modular mission framework for Arma 3. Its editor modules give players and mission makers everything they need to run realistic military operations up to company level, almost anywhere: command, combat support, service support and logistics.
 
 ### Main Features
 

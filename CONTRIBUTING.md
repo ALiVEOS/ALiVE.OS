@@ -4,7 +4,7 @@ Thanks for taking an interest in ALiVE. This page explains how the project is be
 
 ### Where development is right now
 
-ALiVE is going through a module by module overhaul. Each module is taken in turn, audited, fixed, modernised and tested before moving on to the next. The order is planned in advance and much of the work builds on what came before, so the sequence matters.
+ALiVE is going through a module-by-module overhaul. Each module is taken in turn, audited, fixed, modernised and tested before moving on to the next. The order is planned in advance and much of the work builds on what came before, so the sequence matters.
 
 Most of the effort goes into making what already exists work properly rather than adding new systems. Bugs in a module currently being worked on get attention quickly. Bugs elsewhere are logged and picked up when that module comes round.
 
@@ -49,12 +49,12 @@ Please open an issue first for anything substantial so it can be checked against
 A few practical points:
 
 - Match the style of the code around your change rather than introducing a new one.
-- Keep unrelated tidy ups out of the same pull request.
+- Keep unrelated tidy-ups out of the same pull request.
 - Say how you tested it, and mention if you have not been able to test on a dedicated server.
 
 ### Testing a fix
 
-Fixes go out first on the [ALiVE Development Version](https://steamcommunity.com/sharedfiles/filedetails/?id=2791077612) Workshop item, usually the same day they are pushed. When a fix for your report is out, the issue gets a reply saying what changed and what to try. If it works for you, please close the issue.
+Fixes go out first on the [ALiVE Development Version](https://steamcommunity.com/sharedfiles/filedetails/?id=2791077612) Workshop item, usually the same day they are pushed. When a fix for your report is out, the issue gets a reply saying what changed and what to try. The issue is closed with that reply. If it still happens, reply there and it will be reopened.
 
 ### Terrain indexes
 
