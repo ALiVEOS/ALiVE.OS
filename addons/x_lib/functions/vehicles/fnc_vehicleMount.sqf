@@ -29,25 +29,42 @@ Jman
 
 params ["_assignments","_vehicle"];
 
+// a man on another machine (a group on a headless client) is given his seat and told in on that machine, as vehicleMoveIn
+// and the logistics module do: orderGetIn only acts where the man is local, so from the server a man given a new seat
+// (one he can fire from) stayed out
+private _fnc_board = {
+    params ["_unit", "_cmd", "_arg"];
+    if (local _unit) then {
+        switch (_cmd) do {
+            case "assignAsDriver": { _unit assignAsDriver _arg };
+            case "assignAsGunner": { _unit assignAsGunner _arg };
+            case "assignAsCommander": { _unit assignAsCommander _arg };
+            case "assignAsTurret": { _unit assignAsTurret _arg };
+            case "assignAsCargo": { _unit assignAsCargo _arg };
+        };
+        [_unit] orderGetIn true;
+    } else {
+        [_unit, _arg] remoteExecCall [_cmd, _unit];
+        [[_unit], true] remoteExecCall ["orderGetIn", _unit];
+    };
+};
+
 // driver
 private _driver = _assignments select 0;
 {
-    _x assignAsDriver _vehicle;
-    [_x] orderGetIn true;
+    [_x, "assignAsDriver", _vehicle] call _fnc_board;
 } forEach _driver;
 
 // gunner
 private _gunners = _assignments select 1;
 {
-    _x assignAsGunner _vehicle;
-    [_x] orderGetIn true;
+    [_x, "assignAsGunner", _vehicle] call _fnc_board;
 } forEach _gunners;
 
 // commander
 private _commander = _assignments select 2;
 {
-    _x assignAsCommander _vehicle;
-    [_x] orderGetIn true;
+    [_x, "assignAsCommander", _vehicle] call _fnc_board;
 } forEach _commander;
 
 // turrets
@@ -60,8 +77,7 @@ if (_turretAssignments isnotequalto []) then {
         if (_turrets isEqualTo []) exitWith {};
 
         private _turretPath = _turrets deleteAt ((count _turrets) - 1);
-        _x assignAsTurret [_vehicle, _turretPath];
-        [_x] orderGetIn true;
+        [_x, "assignAsTurret", [_vehicle, _turretPath]] call _fnc_board;
     } forEach _turretAssignments;
 };
 
@@ -78,14 +94,12 @@ if (_playerTurretAssignments isnotequalto []) then {
         if (_turrets isEqualTo []) exitWith {};
 
         private _turretPath = _turrets deleteAt ((count _turrets) - 1);
-        _x assignAsTurret [_vehicle, _turretPath];
-        [_x] orderGetIn true;
+        [_x, "assignAsTurret", [_vehicle, _turretPath]] call _fnc_board;
     } forEach _playerTurretAssignments;
 };
 
 // cargo
 private _cargo = _assignments select 4;
 {
-    _x assignAsCargo _vehicle;
-    [_x] orderGetIn true;
+    [_x, "assignAsCargo", _vehicle] call _fnc_board;
 } forEach _cargo;
