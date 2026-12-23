@@ -158,7 +158,7 @@ createHashMapFromArray [
     ["name", [getText (_cfg >> "displayName"), _class select [0, 60]] call _text60],
     ["class", ["", _class] select _keepClass],
     ["classAuto", !_keepClass],
-    ["base", [_base, ""] select !([_base, "class"] call _ok)],
+    ["base", [_base, ""] select !([_base, "extClass"] call _ok)],
     ["src", [_class] call _gear],
     ["category", _category],
     ["loadout", _loadout],

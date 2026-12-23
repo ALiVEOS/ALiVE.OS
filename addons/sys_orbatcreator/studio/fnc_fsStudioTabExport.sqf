@@ -83,10 +83,21 @@ private _toolsText = {
     format [localize "STR_ALIVE_FS_EX_TOOLS_OTHER", _code toFixed 0]
 };
 
-// a copy of the faction no edit can reach, through the same round trip the profile uses
+// a copy of the faction no edit can reach, through the same round trip the profile uses. Returns [ok, copy]. When
+// the copy is refused, the results say which values are not allowed: an empty copy was checked instead, and the
+// player read that a finished faction had no units, no tag and no groups
 private _snapshot = {
-    ([[_faction] call ALiVE_fnc_fsDataToPlain] call ALiVE_fnc_fsDataFromPlain) params ["_ok", "_copy"];
-    if (_ok) then { _copy } else { createHashMap }
+    ([[_faction] call ALiVE_fnc_fsDataToPlain] call ALiVE_fnc_fsDataFromPlain) params ["_ok", "_copy", "_problems"];
+    if (!_ok) then {
+        private _results = _problems apply { [2, format [localize "STR_ALIVE_FS_E_REFUSED", _x param [1, ""]]] };
+        // the plan would say that the tag is missing, but it isn't made for a refused copy
+        if ((_faction getOrDefault ["tag", ""]) isEqualTo "") then { _results pushBack [2, localize "STR_ALIVE_FS_E_NO_TAG"] };
+        _session set ["exportResults", _results];
+        _session set ["exportPlan", createHashMap];
+        ["refresh", []] call ALiVE_fnc_fsStudioTabExport;
+        [2, "S_EXPORT_BLOCKED", [(count _results) toFixed 0]] call ALiVE_fnc_fsStudioStatus;
+    };
+    [_ok, _copy]
 };
 private _fullPath = {
     (call ALiVE_fnc_fsExportToolsInfo) params ["_loaded", "", "_root"];
@@ -166,7 +177,8 @@ switch (_op) do {
 
     case "check": {
         if (_busy) exitWith { [1, "S_BUSY_EXPORT"] call ALiVE_fnc_fsStudioStatus };
-        private _copy = call _snapshot;
+        (call _snapshot) params ["_copied", "_copy"];
+        if (!_copied) exitWith {};
         private _plan = [_copy] call ALiVE_fnc_fsGenPlan;
         private _results = [];
         { _results pushBack [2, format ([localize ("STR_ALIVE_FS_" + (_x select 0))] + (_x select 1))] } forEach (_plan get "errors");
@@ -187,8 +199,8 @@ switch (_op) do {
     case "copy": {
         if (_busy) exitWith { [1, "S_BUSY_EXPORT"] call ALiVE_fnc_fsStudioStatus };
         ["export", true] call ALiVE_fnc_fsDataTouch;
-        private _copy = call _snapshot;
-        if (count _copy == 0) exitWith { [2, "S_EXPORT_BLOCKED", ["1"]] call ALiVE_fnc_fsStudioStatus };
+        (call _snapshot) params ["_copied", "_copy"];
+        if (!_copied) exitWith {};
         private _tools = call ALiVE_fnc_fsExportToolsInfo;
         if (_op == "export" && {!(_tools select 0)}) exitWith {
             _session set ["toolsOk", false];

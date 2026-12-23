@@ -98,7 +98,7 @@ if !(_studioTag isEqualTo "") then {
     };
 };
 if !([_tag, "tag"] call _ok) then { _tag = "" };
-_legacy = (_legacy select { _x isEqualType "" && {[_x, "class"] call _ok} }) select [0, 8];
+_legacy = (_legacy select { _x isEqualType "" && {[_x, "extClass"] call _ok} }) select [0, 8];
 
 private _incoming = [_name, _tag, _side] call ALiVE_fnc_fsDataNew;
 _incoming set ["class", [_class, ""] select !([_class, "class?"] call _ok)];

@@ -10,7 +10,8 @@ apply to typed values, values read from config and values read from a stranger's
 share text, so the model never holds a value its own reload would refuse.
 
 Rules:
-    class      - ^[A-Za-z][A-Za-z0-9_]{1,63}$
+    class      - ^[A-Za-z][A-Za-z0-9_]{1,63}$, a class name the studio makes
+    extClass   - ^[A-Za-z0-9_]{1,80}$, a class of the game or another mod: it may start with a digit (3AS_LAAT_Mk2)
     gear       - ^[A-Za-z0-9_]{0,80}$ (may be empty)
     tag        - ^[A-Z][A-Z0-9]{1,7}$
     path       - at most 200 characters of letters, digits, space, _ - . \ /; no ..
@@ -86,6 +87,9 @@ switch (_name) do {
     };
     case "class": {
         if (_value isEqualType "" && {_value regexMatch "^[A-Za-z][A-Za-z0-9_]{1,63}$"}) then { "" } else { "S_NAME_BAD" }
+    };
+    case "extClass": {
+        if (_value isEqualType "" && {_value regexMatch "^[A-Za-z0-9_]{1,80}$"}) then { "" } else { "S_NAME_BAD" }
     };
     case "gear": {
         // One engine regex, not a loop over the characters: an import checks every string of every loadout.

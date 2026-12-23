@@ -2482,6 +2482,26 @@
     <Chinese>%1 不是有效的類別名稱。類別名稱必須以字母開頭，且只能包含字母、數字和 _。</Chinese>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_FS_E_REFUSED">
+    <English>ALiVE can't use a value in this faction: %1. Change it, or remove the entry it belongs to.</English>
+    <Spanish>ALiVE no puede usar un valor de esta facción: %1. Cámbialo o elimina la entrada a la que pertenece.</Spanish>
+    <French>ALiVE ne peut pas utiliser une valeur de cette faction: %1. Modifiez-la ou supprimez l'entrée concernée.</French>
+    <Portuguese>O ALiVE não consegue usar um valor desta facção: %1. Altere-o ou remova a entrada a que ele pertence.</Portuguese>
+    <Russian>ALiVE не может использовать одно из значений этой фракции: %1. Измените его или удалите запись, к которой оно относится.</Russian>
+    <Chinesesimp>ALiVE 无法使用该派系中的一个值：%1。请更改它，或移除它所属的条目。</Chinesesimp>
+    <Chinese>ALiVE 無法使用該派系中的一個值：%1。請變更它，或移除它所屬的項目。</Chinese>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_FS_S_LIB_RECOVERED">
+    <English>A faction that could not be loaded before can be opened again. It is in your saved factions as %1.</English>
+    <Spanish>Una facción que antes no se podía cargar se puede abrir de nuevo. Está en tus facciones guardadas como %1.</Spanish>
+    <French>Une faction qui ne pouvait pas être chargée peut de nouveau être ouverte. Elle se trouve dans vos factions enregistrées sous le nom %1.</French>
+    <Portuguese>Uma facção que antes não podia ser carregada já pode ser aberta. Ela está nas suas facções salvas como %1.</Portuguese>
+    <Russian>Фракцию, которую раньше не удавалось загрузить, снова можно открыть. Она находится среди сохранённых фракций под именем %1.</Russian>
+    <Chinesesimp>之前无法载入的一个派系现在可以打开了。它在你已保存的派系中，名称为 %1。</Chinesesimp>
+    <Chinese>之前無法載入的一個派系現在可以開啟了。它在你已儲存的派系中，名稱為 %1。</Chinese>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_E_MISSING_BASE">
     <English>%1 is based on %2, which is not loaded.</English>
     <Chinesesimp>%1基于 %2，而它未加载。</Chinesesimp>

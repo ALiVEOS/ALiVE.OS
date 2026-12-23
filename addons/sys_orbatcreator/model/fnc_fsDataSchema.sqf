@@ -98,13 +98,13 @@ private _schema = createHashMapFromArray [
         ["name", "S", "", "text60"],
         ["class", "S", "", "class?"],
         ["classAuto", "B", true, ""],
-        ["base", "S", "", "class"],
+        ["base", "S", "", "extClass"],
         ["cargo", "L:cargo", [], "", FS_MAX_CRATE_ROWS]
     ]],
     // an empty ALiVE category drawn from another category of the faction
     ["redirect", [
         ["from", "S", "", "aliveCat"],
-        ["to", "S", "", "class"]
+        ["to", "S", "", "extClass"]
     ]],
     ["meta", [
         ["counter", "N", 0, [0, 999999]],
@@ -112,7 +112,7 @@ private _schema = createHashMapFromArray [
         ["modified", "A", [], "date"],
         ["aliveVersion", "S", "", "text60"],
         ["source", "S", "", "text60"],
-        ["legacyPatches", "LS", [], "class", 8]
+        ["legacyPatches", "LS", [], "extClass", 8]
     ]],
     ["category", [
         ["id", "S", "", "id"],
@@ -123,7 +123,7 @@ private _schema = createHashMapFromArray [
         ["name", "S", "", "text60"],
         ["class", "S", "", "class"],
         ["classAuto", "B", true, ""],
-        ["base", "S", "", "class"],
+        ["base", "S", "", "extClass"],
         ["src", "S", "", "gear"],
         ["category", "S", "", "id?"],
         ["loadout", "A", _emptyLoadout, "loadout"],
@@ -161,7 +161,7 @@ private _schema = createHashMapFromArray [
         ["name", "S", "", "text60"],
         ["class", "S", "", "class"],
         ["classAuto", "B", true, ""],
-        ["base", "S", "", "class"],
+        ["base", "S", "", "extClass"],
         ["src", "S", "", "gear"],
         ["category", "S", "", "id?"],
         ["crewUnit", "S", "", "id?"],
@@ -188,7 +188,7 @@ private _schema = createHashMapFromArray [
         ["count", "N", 1, [1, 999]]
     ]],
     ["component", [
-        ["source", "S", "", "class"],
+        ["source", "S", "", "extClass"],
         ["value", "N", 0, [0, 1]]
     ]],
     ["turret", [

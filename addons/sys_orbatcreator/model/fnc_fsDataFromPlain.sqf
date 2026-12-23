@@ -139,7 +139,8 @@ private _readMap = {
                 default {
                     // S, N and A: one rule each.
                     private _why = [_v, _rule] call ALiVE_fnc_fsDataCheckValue;
-                    if !(_why isEqualTo "") then { [_at, _why] call _bad };
+                    // a text is quoted, so the message names the value that is refused
+                    if !(_why isEqualTo "") then { [_at, if (_v isEqualType "") then { format ["""%1"" is not allowed", _v select [0, 80]] } else { _why }] call _bad };
                     // Copied, so the faction never shares an array with the profile
                     // variable or the plain form it was read from.
                     _out set [_key, if (_v isEqualType []) then { +_v } else { _v }];

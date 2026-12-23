@@ -14,7 +14,7 @@ Profile variables:
     ALiVE_FS_library    - [name, [y,m,d,h,mi], units, vehicles, groups, sizeChars, shareText],
                           newest first, at most FS_MAX_LIBRARY
     ALiVE_FS_backup     - the working copy as it was before the last replace
-    ALiVE_FS_quarantine - the raw ALiVE_FS_current the last time a load refused it
+    ALiVE_FS_quarantine - the raw ALiVE_FS_current the last time a load refused it, until it can be read again
     ALiVE_FS_prefs      - [key, value] pairs
 Model state in missionNamespace: ALiVE_FS_faction (the working faction),
 ALiVE_FS_loadState ("none", "ok", "refused"), ALiVE_FS_dirty, ALiVE_FS_lastSave.
@@ -32,8 +32,10 @@ Parameters:
     _args - ARRAY - its arguments
 
 Operations:
-    "loadCurrent"   - []: reads ALiVE_FS_current. Returns [state, faction, problems, notes],
+    "loadCurrent"   - []: reads ALiVE_FS_current. Returns [state, faction, problems, notes, recovered],
                       state "none", "ok" or "refused". The caller sets ALiVE_FS_faction.
+                      recovered is the name an earlier refused faction was given in the saved
+                      factions, now that it can be read, or "".
     "saveCurrent"   - []: writes ALiVE_FS_faction. Returns [ok, sizeChars, level],
                       level 0 fine, 1 at or above FS_SIZE_WARN (S_SAVE_BIG).
     "backup"        - []: working copy to the backup. Returns BOOL.
@@ -100,23 +102,67 @@ private _library = {
 
 private _kb = { ((_this / 1000) max 0) toFixed 0 };
 
+// A faction refused at an earlier start may be readable now (a rule was relaxed). When the player went on with
+// another one, only the quarantine still has it: it goes into the saved factions, under a name not taken yet.
+// Returns that name, or "". One that can't be read is left alone. The most a player may save (FS_MAX_LIBRARY) isn't
+// asked here: a full list must not cost them this one, which the next refusal would write over.
+private _recover = {
+    params ["_raw"];
+    private _held = profileNamespace getVariable [FS_VAR_QUARANTINE, []];
+    if (!(_held isEqualType []) || {_held isEqualTo []}) exitWith { "" };
+    private _r = [_held] call _readPlain;
+    if !(_r select 0) exitWith { "" };
+    // still the working copy: it opens by itself
+    if (_held isEqualTo _raw) exitWith {
+        profileNamespace setVariable [FS_VAR_QUARANTINE, []];
+        ""
+    };
+    private _f = _r select 1;
+    private _lib = call _library;
+    private _plain = [_f] call ALiVE_fnc_fsDataToPlain;
+    private _size = count (str _plain);
+    private _total = _size;
+    { _total = _total + (_x select 5) } forEach _lib;
+    if (_size >= FS_SIZE_MAX || {_total >= FS_LIBRARY_MAX}) exitWith { "" };
+    private _first = _f get "name";
+    if (_first isEqualTo "") then { _first = _f get "tag" };
+    if (_first isEqualTo "") then { _first = "Faction" };
+    // cut by characters, so the number still fits in the 60 a saved name may have
+    _first = toString ((toArray _first) select [0, 55]);
+    private _name = _first;
+    private _n = 1;
+    while { (_lib findIf { (_x select 0) == _name }) >= 0 } do {
+        _n = _n + 1;
+        _name = format ["%1 (%2)", _first, _n toFixed 0];
+    };
+    profileNamespace setVariable [FS_VAR_LIBRARY, [[
+        _name, systemTime select [0, 5], count (_f get "units"), count (_f get "vehicles"), count (_f get "groups"),
+        _size, [_plain] call ALiVE_fnc_fsDataToText
+    ]] + _lib];
+    profileNamespace setVariable [FS_VAR_QUARANTINE, []];
+    saveProfileNamespace;
+    _name
+};
+
 switch (_op) do {
 
     case "loadCurrent": {
         private _raw = profileNamespace getVariable FS_VAR_CURRENT;
+        // before a refusal below can take its place
+        private _recovered = [if (isNil "_raw") then { [] } else { _raw }] call _recover;
         if (isNil "_raw" || {_raw isEqualTo []}) then {
             missionNamespace setVariable ["ALiVE_FS_loadState", "none"];
-            ["none", createHashMap, [], []]
+            ["none", createHashMap, [], [], _recovered]
         } else {
             private _r = [_raw] call _readPlain;
             if (_r select 0) then {
                 missionNamespace setVariable ["ALiVE_FS_loadState", "ok"];
-                ["ok", _r select 1, [], _r select 3]
+                ["ok", _r select 1, [], _r select 3, _recovered]
             } else {
                 profileNamespace setVariable [FS_VAR_QUARANTINE, if (_raw isEqualType []) then { +_raw } else { _raw }];
                 saveProfileNamespace;
                 missionNamespace setVariable ["ALiVE_FS_loadState", "refused"];
-                ["refused", createHashMap, _r select 2, []]
+                ["refused", createHashMap, _r select 2, [], _recovered]
             };
         };
     };

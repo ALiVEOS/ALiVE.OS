@@ -111,7 +111,7 @@ if (_arsenal == "ACE") then {
 _session set ["arsenal", _arsenal];
 
 // 4. the working faction
-(["loadCurrent"] call ALiVE_fnc_fsDataStore) params ["_state", "_faction", "_problems", "_notes"];
+(["loadCurrent"] call ALiVE_fnc_fsDataStore) params ["_state", "_faction", "_problems", "_notes", ["_recovered", ""]];
 private _status = [];
 
 switch (_state) do {
@@ -151,6 +151,12 @@ if (_status isEqualTo []) then {
     if (_n isEqualTo "") then { _n = _f getOrDefault ["tag", ""] };
     // a faction with neither name nor tag yet says so, not "ready: ."
     _status = if (_n isEqualTo "") then { [0, "S_READY_NEW", [FS_NAME]] } else { [0, "S_READY", [FS_NAME, _n]] };
+};
+// one that was refused at an earlier start and can be read now: said here, and left on show unless the last faction
+// was refused as well
+if !(_recovered isEqualTo "") then {
+    private _back = [1, "S_LIB_RECOVERED", [_recovered]];
+    if ((_status select 0) < 2) then { _status = _back } else { _back call ALiVE_fnc_fsStudioStatus };
 };
 _status call ALiVE_fnc_fsStudioStatus;
 if (_aceMissing) then { [1, "S_ACE_MISSING", []] call ALiVE_fnc_fsStudioStatus };
