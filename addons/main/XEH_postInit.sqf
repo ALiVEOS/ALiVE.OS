@@ -138,6 +138,70 @@ PREPMAIN(ZEUSinit);
     }]];
 }, true] call CBA_fnc_addClassEventHandler;
 
+// A passenger moved to a headless client while his group sits in its truck is sometimes put out of his seat a moment after
+// the move, while everyone else stays aboard. The driver then sets off and can run him over beside it. The man it happens to
+// arrives on the headless client sitting in the seat but no longer assigned to the vehicle, so the game orders him out:
+// he is given that seat again as he arrives. For 20 s after the move, a passenger who gets out like that anyway, alone, next
+// to his own vehicle while it stands still, is put back in a free passenger seat: twice at most. A man ordered out (his group getting out, or OPCOM holding the vehicle for a dismount),
+// or anyone no longer assigned to it, a garrison man, a player's group, a captive or a man with no free seat to go to is left alone.
+["CAManBase", "Local", {
+    params ["_unit", "_local"];
+    private _eh = _unit getVariable ["ALiVE_HC_seatEH", -1];
+    if (_eh >= 0) then { _unit removeEventHandler ["GetOutMan", _eh] };
+    _unit setVariable ["ALiVE_HC_seatEH", nil];
+    _unit setVariable ["ALiVE_HC_seatTries", nil];
+    _unit setVariable ["ALiVE_HC_seatLost", nil];
+    if (!_local || {isServer} || {isPlayer _unit} || {isPlayer leader _unit} || {isNull objectParent _unit} || {!(objectParent _unit isKindOf "LandVehicle")}) exitWith {};
+    _unit setVariable ["ALiVE_HC_seatUntil", time + 20];
+    private _veh = objectParent _unit;
+    // only the odd one out: a group the server has just ordered out arrives with nobody assigned, and is left to get out
+    if ((assignedVehicleRole _unit) isEqualTo [] && {(fullCrew [_veh, "cargo", false]) findIf { (_x select 0) == _unit } > -1}
+        && {!(_veh getVariable ["ALiVE_OPCOM_dismountHold", false])}
+        && {(units group _unit) findIf { _x != _unit && {objectParent _x == _veh} && {assignedVehicle _x == _veh} } > -1}) then {
+        _unit setVariable ["ALiVE_HC_seatLost", true];
+        _unit assignAsCargoIndex [_veh, _veh getCargoIndex _unit];
+        // once it took, a later unassignVehicle of this man counts as an order out again
+        if (assignedVehicle _unit == _veh) then { _unit setVariable ["ALiVE_HC_seatLost", nil] };
+        [{
+            params ["_unit", "_veh"];
+            ["ALiVE headless handover - %1 (%2) arrived in passenger seat %3 of its %4 without being assigned to it: assigned again (%5, %6)", _unit, typeOf _unit,
+                _veh getCargoIndex _unit, typeOf _veh, ["not assigned", "assigned"] select (assignedVehicle _unit == _veh), ["now outside", "still aboard, " + str currentCommand _unit] select (objectParent _unit == _veh)] call ALiVE_fnc_dump;
+        }, [_unit, _veh], 0.5] call CBA_fnc_waitAndExecute;
+    };
+    _unit setVariable ["ALiVE_HC_seatEH", _unit addEventHandler ["GetOutMan", {
+        params ["_unit", "_role", "_vehicle"];
+        if (time > (_unit getVariable ["ALiVE_HC_seatUntil", 0]) || {(_unit getVariable ["ALiVE_HC_seatTries", 0]) >= 2}) exitWith {
+            _unit removeEventHandler [_thisEvent, _thisEventHandler];
+            _unit setVariable ["ALiVE_HC_seatEH", nil];
+        };
+        // ordered out (every ALiVE get-out, a mission's leaveVehicle or unassignVehicle) he is no longer assigned to it; a man
+        // who arrived unassigned may still have nothing assigned
+        private _av = assignedVehicle _unit;
+        if (toLower _role != "cargo" || {_av != _vehicle && {!(isNull _av && {_unit getVariable ["ALiVE_HC_seatLost", false]})}}) exitWith {};
+        [{
+            params ["_unit", "_vehicle"];
+            private _group = group _unit;
+            private _others = (units _group) select { _x != _unit && {alive _x} };
+            if (isNull _vehicle || {!alive _vehicle} || {!local _unit} || {!alive _unit} || {!isNull objectParent _unit} || {captive _unit}
+                || {isPlayer _unit} || {(units _group) findIf { isPlayer _x } > -1}
+                || {_unit getVariable ["ALiVE_garrisonHeld", false]}
+                // still assigned to this vehicle as a passenger (or, having arrived unassigned, to nothing): not ordered out, or
+                // to the driver's seat, in that second
+                || {assignedVehicle _unit != _vehicle && {!(isNull assignedVehicle _unit && {_unit getVariable ["ALiVE_HC_seatLost", false]})}}
+                || {!isNull assignedVehicle _unit && {toLower ((assignedVehicleRole _unit) param [0, ""]) != "cargo"}}
+                || {_vehicle getVariable ["ALiVE_OPCOM_dismountHold", false]}
+                || {(_unit distance _vehicle) > 10} || {speed _vehicle > 3} || {!canMove _vehicle}
+                || {_others isEqualTo []} || {_others findIf { objectParent _x != _vehicle } > -1}
+                || {(_vehicle emptyPositions "Cargo") < 1} || {locked _vehicle >= 2}) exitWith {};
+            _unit setVariable ["ALiVE_HC_seatTries", (_unit getVariable ["ALiVE_HC_seatTries", 0]) + 1];
+            _unit assignAsCargo _vehicle;
+            _unit moveInCargo _vehicle;
+            ["ALiVE headless handover - %1 (%2) was put out of its passenger seat %3 s after the move while the rest stayed aboard: given a free seat again (%4, try %5)", _unit, typeOf _unit,
+                round (20 - ((_unit getVariable ["ALiVE_HC_seatUntil", time]) - time)), ["still outside", "aboard"] select (objectParent _unit == _vehicle), _unit getVariable ["ALiVE_HC_seatTries", 0]] call ALiVE_fnc_dump;
+        }, [_unit, _vehicle], 1] call CBA_fnc_waitAndExecute;
+    }]];
+}, true] call CBA_fnc_addClassEventHandler;
+
 // Work out where every airfield's runways, taxiways and parking are, once, on
 // the server, and broadcast the result, so that aircraft are not later parked or
 // routed across an active runway. Parking in particular is inferred rather than
