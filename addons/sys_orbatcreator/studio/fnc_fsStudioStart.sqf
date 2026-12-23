@@ -152,6 +152,12 @@ if (_status isEqualTo []) then {
     // a faction with neither name nor tag yet says so, not "ready: ."
     _status = if (_n isEqualTo "") then { [0, "S_READY_NEW", [FS_NAME]] } else { [0, "S_READY", [FS_NAME, _n]] };
 };
+// a crate that kept the faction from opening before, now under a valid name
+if ((_status select 0) == 0 && {(localize "STR_ALIVE_FS_S_CRATE_RENAMED") in _notes}) then {
+    _status = [1, "S_CRATE_RENAMED", []];
+    // the message below takes its place on the line; the log keeps both
+    if !(_recovered isEqualTo "") then { _status call ALiVE_fnc_fsStudioStatus };
+};
 // one that was refused at an earlier start and can be read now: said here, and left on show unless the last faction
 // was refused as well
 if !(_recovered isEqualTo "") then {

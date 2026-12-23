@@ -443,13 +443,15 @@ switch (_op) do {
         if (count _shown >= FS_MAX_CRATES) exitWith { [1, "S_ALIVE_CRATE_FULL", [FS_MAX_CRATES]] call ALiVE_fnc_fsStudioStatus };
         private _used = _shown apply { toLower (_x getOrDefault ["class", ""]) };
         private _tag = _faction getOrDefault ["tag", ""];
+        // without a tag the name must still start with a letter, or the next start refuses the faction
+        private _head = if (_tag isEqualTo "") then { "Crate_C" } else { _tag + "_Crate_C" };
         private _n = 1;
-        while { (toLower format ["%1_Crate_C%2", _tag, _n]) in _used } do { _n = _n + 1 };
+        while { (toLower (_head + (_n toFixed 0))) in _used } do { _n = _n + 1 };
         private _crates = _alive getOrDefault ["crates", []];
         _crates pushBack createHashMapFromArray [
             ["key", "custom"],
             ["name", _name],
-            ["class", format ["%1_Crate_C%2", _tag, _n]],
+            ["class", _head + (_n toFixed 0)],
             ["classAuto", true],
             ["base", ["Box_East_Support_F", "Box_NATO_Support_F", "Box_IND_Support_F"] select (((_faction getOrDefault ["side", 1]) max 0) min 2)],
             ["cargo", []]

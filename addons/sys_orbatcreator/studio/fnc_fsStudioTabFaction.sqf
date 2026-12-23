@@ -190,14 +190,17 @@ switch (_op) do {
                 if (_y getOrDefault ["classAuto", false]) then { ["set", [_x, "classAuto", true]] call _fn };
             } forEach (_faction getOrDefault [_dictKey, createHashMap]);
         } forEach [["units", ALiVE_fnc_fsDataUnit], ["vehicles", ALiVE_fnc_fsDataVehicle], ["groups", ALiVE_fnc_fsDataGroup]];
-        // the author's own crates (New crate) follow the tag too
+        // the crates follow the tag too: the author's own (New crate), and the worked-out ones once they were changed
+        private _head = if (_old isEqualTo "") then { "Crate_" } else { _old + "_Crate_" };
+        private _newHead = if (_tag isEqualTo "") then { "Crate_" } else { _tag + "_Crate_" };
         {
             private _cls = _x getOrDefault ["class", ""];
-            private _head = _old + "_Crate_C";
-            if ((_x getOrDefault ["key", ""]) isEqualTo "custom" && {(toLower (_cls select [0, count _head])) isEqualTo (toLower _head)}) then {
-                _x set ["class", _tag + "_Crate_C" + (_cls select [count _head])];
+            if (((_x getOrDefault ["key", ""]) isEqualTo "custom" || {_x getOrDefault ["classAuto", false]}) && {(toLower (_cls select [0, count _head])) isEqualTo (toLower _head)}) then {
+                _x set ["class", _newHead + (_cls select [count _head])];
             };
         } forEach ((_faction getOrDefault ["alive", createHashMap]) getOrDefault ["crates", []]);
+        // the tag was saved above, before the names that follow it
+        ["faction tag", true] call ALiVE_fnc_fsDataTouch;
         ["refresh", []] call ALiVE_fnc_fsStudioTabFaction;
     };
 

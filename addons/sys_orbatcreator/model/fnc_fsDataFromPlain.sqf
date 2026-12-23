@@ -17,6 +17,7 @@ or the default is taken, its type checked and its rule run.
       faction is refused;
     - dangling references (a member, crew or gunner id that does not exist, a
       category id that does not exist) are repaired and noted, not refused;
+    - a supply crate named without a tag (_Crate_...) gets a valid name, with a note;
     - meta.counter is raised to the highest id number in use, with a note;
     - class names that are not loaded here (base, crew, gunner, outside group
       members, loadout gear) are kept and listed in the notes.
@@ -55,6 +56,7 @@ private _schema = call ALiVE_fnc_fsDataSchema;
 private _problems = [];
 private _notes = [];
 private _unknown = 0;
+private _crateFixed = false;
 
 private _bad = {
     params ["_where", "_why"];
@@ -138,6 +140,12 @@ private _readMap = {
                 };
                 default {
                     // S, N and A: one rule each.
+                    // A crate made before the faction had a tag was named _Crate_..., which the rule refuses, and
+                    // the whole faction with it: that one name is made valid here.
+                    if (_spec isEqualTo "crate" && {_key isEqualTo "class"} && {_v isEqualType ""} && {(_v select [0, 7]) isEqualTo "_Crate_"}) then {
+                        _v = _v select [1];
+                        _crateFixed = true;
+                    };
                     private _why = [_v, _rule] call ALiVE_fnc_fsDataCheckValue;
                     // a text is quoted, so the message names the value that is refused
                     if !(_why isEqualTo "") then { [_at, if (_v isEqualType "") then { format ["""%1"" is not allowed", _v select [0, 80]] } else { _why }] call _bad };
@@ -162,6 +170,19 @@ if !(_spec isEqualTo "faction") exitWith { [true, _faction, [], []] };
 if (_unknown > 0) then { _notes pushBack format ["%1 unknown key(s) were dropped.", _unknown toFixed 0] };
 
 _faction set ["schema", FS_SCHEMA];
+
+private _factionTag = _faction get "tag";
+if (_crateFixed) then {
+    private _all = (_faction get "alive") get "crates";
+    {
+        private _c = _x get "class";
+        if (!(_factionTag isEqualTo "") && {(_c select [0, 6]) isEqualTo "Crate_"}) then {
+            private _to = _factionTag + "_" + _c;
+            if ((_all findIf { (_x get "class") == _to }) < 0) then { _x set ["class", _to] };
+        };
+    } forEach _all;
+    _notes pushBack localize "STR_ALIVE_FS_S_CRATE_RENAMED";
+};
 
 private _categories = _faction get "categories";
 private _units = _faction get "units";

@@ -54,6 +54,8 @@ private _custom = (_alive getOrDefault ["crates", []]) select { (_x getOrDefault
 
 private _tag = _faction getOrDefault ["tag", ""];
 private _fname = _faction getOrDefault ["name", _tag];
+// without a tag the name must still start with a letter, or the next start refuses the faction
+private _head = if (_tag isEqualTo "") then { "Crate_" } else { _tag + "_Crate_" };
 private _notes = [];
 
 // per crate key: class (lower) to [class, kind, count used]
@@ -180,7 +182,7 @@ private _crates = [];
         _crates pushBack createHashMapFromArray [
             ["key", _key],
             ["name", (format [localize _str, _fname]) select [0, 60]],
-            ["class", format ["%1_Crate_%2", _tag, _suffix]],
+            ["class", _head + _suffix],
             ["classAuto", true],
             ["base", ((_bases get _key) select (_side min 2))],
             ["cargo", _rows apply { createHashMapFromArray [["class", _x select 0], ["kind", _x select 1], ["count", [_key, _x select 0, _x select 1] call _countOf]] }]
