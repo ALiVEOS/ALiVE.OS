@@ -467,6 +467,16 @@ switch (_operation) do {
                         [_args,QGVAR(SIDES)] call ALiVE_fnc_HashRem;
                     };
 
+                    //A destroyed gate, wall or light of the map keeps its number on the map, so a load finds the same one
+                    //however far from its place the wreck came to lie. A letter in front, as for the buyer above
+                    private _mapNo = if (damage _x >= 1 && {!(_x isKindOf "AllVehicles")} && {!((_x getVariable [QGVAR(START),false]) isEqualTo true)}
+                        && {!((_x getVariable [QGVAR(MADE),false]) isEqualTo true)}) then { parseNumber (getObjectID _x) } else { 0 };
+                    if (_mapNo > 0) then {
+                        [_args,QGVAR(MAPOBJECT),"M" + (getObjectID _x)] call ALiVE_fnc_HashSet;
+                    } else {
+                        [_args,QGVAR(MAPOBJECT)] call ALiVE_fnc_HashRem;
+                    };
+
                     //Only stored when opted in, so default saves are unchanged
                     if ((_x getVariable [QGVAR(NOREMAP),false]) isEqualTo true) then {
                         [_args,QGVAR(NOREMAP),true] call ALiVE_fnc_HashSet;
@@ -2029,6 +2039,7 @@ switch (_operation) do {
 
             //creating and remapping non existing vehicles, in slices as the matching above
             private _toMake = (GVAR(STORE) select 1) - _existing;
+            private _mapWrecks = [];
             _sliceAt = 0;
             while { _sliceAt < count _toMake } do { isNil {
             private _sliceT0 = diag_tickTime;
@@ -2054,6 +2065,25 @@ switch (_operation) do {
                 //made again only to be deleted below, and its record stayed in the save, so every load repeated it.
                 //An editor-placed object keeps its record: that is what removes it again at the next load.
                 private _savedDamage = [_args,QGVAR(DAMAGE),0] call ALiVE_fnc_HashGet;
+
+                //The map's own gate, wall or light, by its number on the map (see "updateObject"): the wreck can have come to
+                //lie over 1 m away, and then a second one was made below and the map's stood whole again
+                private _mapObject = objNull;
+                private _mapNo = [_args,QGVAR(MAPOBJECT),""] call ALiVE_fnc_HashGet;
+                if (!isNil "_mapNo" && {_mapNo isEqualType ""} && {_mapNo != ""} && {_savedDamage isEqualTo 1}) then {
+                    private _at = +([_args,QGVAR(POSITION)] call ALiVE_fnc_hashGet); _at resize 2;
+                    private _same = nearestObjects [_at,[_type],50];
+                    private _i = _same findIf { ("M" + (getObjectID _x)) == _mapNo && {typeOf _x == _type} && {!((_x getVariable [QGVAR(DISABLE),false]) isEqualTo true)} };
+                    //only one that is part of the map: what a script makes has a number too, another one at each start
+                    if (_i > -1 && {(_same select _i) in (nearestTerrainObjects [_same select _i, [], 5, false, true])}) then { _mapObject = _same select _i };
+                };
+                //It is destroyed again with the buildings below and keeps the key it was saved under
+                if (!isNull _mapObject) then {
+                    _mapObject setVariable [QGVAR(ID),_x,true];
+                    [_logic,"ownKey",_mapObject] call ALiVE_fnc_logistics;
+                    _mapWrecks pushBack _mapObject;
+                    continue
+                };
                 if (_savedDamage isEqualType 0 && {_savedDamage == 1} && {!(_type isKindOf "House")}) then {
                     if ((!isnil QMOD(SYS_LOGISTICS) && {MOD(SYS_LOGISTICS) getvariable ["DEBUG",false]}) || {missionNamespace getVariable ["ALiVE_SYS_DATA_DEBUG_ON", false]}) then {["SYS LOGISTICS - dropped saved object %1 (%2): it was destroyed in a previous session",_x,_type] call ALiVE_fnc_dump;};
                     [_logic,"removeObject",_x] call ALiVE_fnc_logistics;
@@ -2188,7 +2218,7 @@ switch (_operation) do {
                  } forEach (GVAR(STORE) select 1);
              } };
 
-             private _buildings = [];
+             private _buildings = +_mapWrecks;
 
              //reset object state or delete if destroyed, in slices as the matching above
              private _passObjects = _startObjects + _createdObjects;
@@ -2506,6 +2536,8 @@ switch (_operation) do {
                 [QGVAR(CUSTOM),"ASL_CU"],
                 // a vehicle's ACE cargo (#1186)
                 [QGVAR(ACECARGO),"ASL_AK"],
+                // a destroyed map object's number on the map
+                [QGVAR(MAPOBJECT),"ASL_MO"],
                 ["_rev","_rev"]
             ];
 
