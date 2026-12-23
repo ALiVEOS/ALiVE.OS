@@ -1840,8 +1840,8 @@
                             <Chinesesimp>携带访问物品的玩家</Chinesesimp>
                 <Chinese>攜帶存取物品的玩家</Chinese>
                 <Spanish>Jugadores con objeto de acceso</Spanish>
-                <French>Joueurs portant un objet d'accès</French>
-                <Portuguese>Jogadores com um item de acesso</Portuguese>
+                <French>Joueurs avec objet d'accès</French>
+                <Portuguese>Jogadores com item de acesso</Portuguese>
                 <Russian>Игроки с предметом доступа</Russian>
 </Key>
             <!-- AI-translated; native-speaker review welcome -->
@@ -3494,12 +3494,12 @@
             <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FOB_UI_UPGRADE_TO">
                 <English>Upgrade to tier %1 (%2)</English>
-                            <Chinesesimp>升级到 %1 级（%2）</Chinesesimp>
-                <Chinese>升級至第 %1 級（%2）</Chinese>
-                <Spanish>Mejorar a nivel %1 (%2)</Spanish>
-                <French>Passer au niveau %1 (%2)</French>
-                <Portuguese>Melhorar para nível %1 (%2)</Portuguese>
-                <Russian>Повысить до уровня %1 (%2)</Russian>
+                            <Chinesesimp>升至 %1 级 (%2)</Chinesesimp>
+                <Chinese>升至 %1 級 (%2)</Chinese>
+                <Spanish>Subir a nivel %1 (%2)</Spanish>
+                <French>Vers niveau %1 (%2)</French>
+                <Portuguese>Subir ao nível %1 (%2)</Portuguese>
+                <Russian>До уровня %1 (%2)</Russian>
 </Key>
             <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FOB_UI_TOP_TIER">

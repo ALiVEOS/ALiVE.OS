@@ -6146,6 +6146,36 @@
     <Russian>Чтобы задержать жителя, нужна пластиковая стяжка. Ночью большинство жителей спят дома.</Russian>
 </Key>
 
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_CIV_INTERACT_GET_OUT">
+    <English>Get Out</English>
+    <Chinesesimp>下车</Chinesesimp>
+    <Chinese>下車</Chinese>
+    <Spanish>Baja</Spanish>
+    <French>Descendez</French>
+    <Portuguese>Saia</Portuguese>
+    <Russian>Из машины</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_CIV_INTERACT_CLOSE_CONTENTS">
+    <English>Close Contents</English>
+    <Chinesesimp>关闭内容</Chinesesimp>
+    <Chinese>關閉內容</Chinese>
+    <Spanish>Cerrar</Spanish>
+    <French>Fermer</French>
+    <Portuguese>Fechar</Portuguese>
+    <Russian>Закрыть</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_CIV_INTERACT_NO_VEHICLE">
+    <English>No vehicle within range</English>
+    <Chinesesimp>范围内没有载具</Chinesesimp>
+    <Chinese>範圍內沒有載具</Chinese>
+    <Spanish>No hay ningún vehículo cerca</Spanish>
+    <French>Aucun véhicule à portée</French>
+    <Portuguese>Nenhum veículo por perto</Portuguese>
+    <Russian>Поблизости нет машины</Russian>
+</Key>
 </Container>
 
 </Package></Project>

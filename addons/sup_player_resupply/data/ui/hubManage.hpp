@@ -20,7 +20,7 @@ class HubUI_RscText {
     shadow = 1;
     colorShadow[] = {0,0,0,0.5};
     font = "PuristaMedium";
-    sizeEx = "(((((safezoneW / safezoneH) min 1.2) / 1.2) / 25) * 1)";
+    sizeEx = "0.022 * safezoneH";
     linespacing = 1;
 };
 
@@ -34,7 +34,7 @@ class HubUI_RscEdit {
     w = 0.2;
     h = 0.03;
     font = "PuristaMedium";
-    sizeEx = "(((((safezoneW / safezoneH) min 1.2) / 1.2) / 25) * 0.9)";
+    sizeEx = "0.0198 * safezoneH";
     text = "";
     autocomplete = "";
     shadow = 0;
@@ -112,7 +112,7 @@ class HubUI_RscStructuredText {
     h = 0.035;
     w = 0.1;
     text = "";
-    size = "(((((safezoneW / safezoneH) min 1.2) / 1.2) / 25) * 1)";
+    size = "0.022 * safezoneH";
     shadow = 1;
 };
 
@@ -136,7 +136,7 @@ class ALiVE_HubWindow {
             w = 0.26 * safezoneW;
             h = 0.028 * safezoneH;
             colorBackground[] = {0.788,0.443,0.157,0.65};
-            sizeEx = "(((((safezoneW / safezoneH) min 1.2) / 1.2) / 25) * 0.9)";
+            sizeEx = "0.0198 * safezoneH";
         };
         // side, state, who may collect, what it offers, whether the AI Commanders supply from it
         class HubManage_Status: HubUI_RscStructuredText {
@@ -152,7 +152,7 @@ class ALiVE_HubWindow {
             y = 0.55 * safezoneH + safezoneY;
             w = 0.04 * safezoneW;
             h = 0.035 * safezoneH;
-            sizeEx = "(((((safezoneW / safezoneH) min 1.2) / 1.2) / 25) * 0.85)";
+            sizeEx = "0.0187 * safezoneH";
         };
         class HubManage_Name: HubUI_RscEdit {
             idc = 92912;

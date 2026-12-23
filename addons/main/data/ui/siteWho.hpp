@@ -21,7 +21,7 @@ class SiteUI_RscText {
     shadow = 1;
     colorShadow[] = {0,0,0,0.5};
     font = "PuristaMedium";
-    sizeEx = "(((((safezoneW / safezoneH) min 1.2) / 1.2) / 25) * 1)";
+    sizeEx = "0.022 * safezoneH";
     linespacing = 1;
 };
 
@@ -35,7 +35,7 @@ class SiteUI_RscEdit {
     w = 0.2;
     h = 0.03;
     font = "PuristaMedium";
-    sizeEx = "(((((safezoneW / safezoneH) min 1.2) / 1.2) / 25) * 0.9)";
+    sizeEx = "0.0198 * safezoneH";
     text = "";
     autocomplete = "";
     shadow = 0;
@@ -113,7 +113,7 @@ class SiteUI_RscStructuredText {
     h = 0.035;
     w = 0.1;
     text = "";
-    size = "(((((safezoneW / safezoneH) min 1.2) / 1.2) / 25) * 1)";
+    size = "0.022 * safezoneH";
     shadow = 1;
 };
 
@@ -126,26 +126,27 @@ class ALiVE_SiteWhoWindow {
         class SiteWho_Background: SiteUI_RscText {
             idc = 92950;
             x = 0.35 * safezoneW + safezoneX;
-            y = 0.31 * safezoneH + safezoneY;
+            y = 0.27 * safezoneH + safezoneY;
             w = 0.30 * safezoneW;
-            h = 0.435 * safezoneH;
+            h = 0.475 * safezoneH;
             colorBackground[] = {0,0,0,0.65};
         };
         class SiteWho_Header: SiteUI_RscText {
             idc = 92951;
             x = 0.35 * safezoneW + safezoneX;
-            y = 0.282 * safezoneH + safezoneY;
+            y = 0.242 * safezoneH + safezoneY;
             w = 0.30 * safezoneW;
             h = 0.028 * safezoneH;
             colorBackground[] = {0.788,0.443,0.157,0.65};
-            sizeEx = "(((((safezoneW / safezoneH) min 1.2) / 1.2) / 25) * 0.9)";
+            sizeEx = "0.0198 * safezoneH";
         };
         class SiteWho_Note: SiteUI_RscStructuredText {
             idc = 92952;
             x = 0.36 * safezoneW + safezoneX;
-            y = 0.318 * safezoneH + safezoneY;
+            y = 0.278 * safezoneH + safezoneY;
             w = 0.28 * safezoneW;
-            h = 0.057 * safezoneH;
+            h = 0.097 * safezoneH;
+            size = "0.0187 * safezoneH";
         };
         class SiteWho_Title0: SiteUI_RscText {
             idc = 92953;
@@ -154,7 +155,7 @@ class ALiVE_SiteWhoWindow {
             w = 0.135 * safezoneW;
             h = 0.03 * safezoneH;
             colorText[] = {0.788,0.443,0.157,1};
-            sizeEx = "(((((safezoneW / safezoneH) min 1.2) / 1.2) / 25) * 0.85)";
+            sizeEx = "0.0187 * safezoneH";
         };
         class SiteWho_Title1: SiteWho_Title0 { idc = 92954; x = 0.505 * safezoneW + safezoneX; };
         class SiteWho_A0: SiteUI_RscButton {
@@ -181,7 +182,7 @@ class ALiVE_SiteWhoWindow {
             y = 0.61 * safezoneH + safezoneY;
             w = 0.135 * safezoneW;
             h = 0.03 * safezoneH;
-            sizeEx = "(((((safezoneW / safezoneH) min 1.2) / 1.2) / 25) * 0.85)";
+            sizeEx = "0.0187 * safezoneH";
         };
         class SiteWho_NamesLabel1: SiteWho_NamesLabel0 { idc = 92966; x = 0.505 * safezoneW + safezoneX; };
         class SiteWho_Names0: SiteUI_RscEdit {

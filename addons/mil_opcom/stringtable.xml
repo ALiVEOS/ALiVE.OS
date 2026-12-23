@@ -3443,13 +3443,13 @@
 
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FIELDWORKS_WHO_ITEM">
-    <English>Carrying an access item</English>
+    <English>Access item carriers</English>
     <Chinese>攜帶存取物品者</Chinese>
     <Chinesesimp>携带通行物品者</Chinesesimp>
-    <Spanish>Con un objeto de acceso</Spanish>
-    <French>Porteur d'un objet d'accès</French>
-    <Portuguese>Com um item de acesso</Portuguese>
-    <Russian>С предметом доступа</Russian>
+    <Spanish>Con objeto de acceso</Spanish>
+    <French>Avec objet d'accès</French>
+    <Portuguese>Com item de acesso</Portuguese>
+    <Russian>Предмет доступа</Russian>
 </Key>
 
 <!-- AI-translated; native-speaker review welcome -->

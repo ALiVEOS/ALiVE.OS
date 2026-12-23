@@ -187,7 +187,7 @@ switch (_operation) do {
 		CreateDialog "ALiVE_CivilianInteraction";
 
 		if (_civ getVariable "detained") then {
-			CIVINTERACT_DETAIN ctrlSetText "Release";
+			CIVINTERACT_DETAIN ctrlSetText (localize "STR_ALIVE_CIV_INTERACT_ACTIONS_RELEASE");
 		};
 
 		[nil,"toggleSearchMenu"] call MAINCLASS;
@@ -305,6 +305,11 @@ switch (_operation) do {
 		private _hostilityMode = missionNamespace getVariable ["ALiVE_amb_civ_population_HostilityIndicator", "OFF"];
 		if (_hostilityMode == "OFF") then {
 			CIVINTERACT_HOSTILITYLABEL ctrlShow false;
+			// Nothing beside the name, so a long name gets the rest of the row
+			private _namePos = ctrlPosition CIVINTERACT_CIVNAME;
+			_namePos set [2, 0.381 * safezoneW];
+			CIVINTERACT_CIVNAME ctrlSetPosition _namePos;
+			CIVINTERACT_CIVNAME ctrlCommit 0;
 		} else {
 			if (isNil {_civ getVariable "ALiVE_CivPop_PerceivedOffset"}) then {
 				_civ setVariable ["ALiVE_CivPop_PerceivedOffset", floor (random 11) - 5, true];
@@ -387,9 +392,9 @@ switch (_operation) do {
 		// the no-vehicle override when the tier check left it enabled.
 		private _civInVehicle = (vehicle _civ != _civ);
 		if (_civInVehicle) then {
-			CIVINTERACT_GETIN ctrlSetText "Get Out";
+			CIVINTERACT_GETIN ctrlSetText (localize "STR_ALIVE_CIV_INTERACT_GET_OUT");
 		} else {
-			CIVINTERACT_GETIN ctrlSetText "Get In";
+			CIVINTERACT_GETIN ctrlSetText (localize "STR_ALIVE_WIN_GET_IN");
 			if (ctrlEnabled CIVINTERACT_GETIN) then {
 				// Match the react GETIN target search - any alive movable
 				// LandVehicle in range; the literal nearest one is what
@@ -399,7 +404,7 @@ switch (_operation) do {
 				};
 				if (count _candidates == 0) then {
 					CIVINTERACT_GETIN ctrlEnable false;
-					CIVINTERACT_GETIN ctrlSetTooltip "No vehicle within range";
+					CIVINTERACT_GETIN ctrlSetTooltip (localize "STR_ALIVE_CIV_INTERACT_NO_VEHICLE");
 				};
 			};
 		};
@@ -1108,7 +1113,7 @@ switch (_operation) do {
 		_index = 0;
 
 
-		CIVINTERACT_OPENGEARCONTAINER ctrlSetText "View Contents";
+		CIVINTERACT_OPENGEARCONTAINER ctrlSetText (localize "STR_ALIVE_WIN_VIEW_CONTENTS");
 		CIVINTERACT_OPENGEARCONTAINER buttonSetAction "[nil,'openGearContainer'] call ALiVE_fnc_civInteract";
 
 		{
@@ -1189,7 +1194,7 @@ switch (_operation) do {
 
 		CIVINTERACT_CONFISCATEBUTTON ctrlShow false;
 
-		CIVINTERACT_OPENGEARCONTAINER ctrlSetText "Close Contents";
+		CIVINTERACT_OPENGEARCONTAINER ctrlSetText (localize "STR_ALIVE_CIV_INTERACT_CLOSE_CONTENTS");
 		CIVINTERACT_OPENGEARCONTAINER buttonSetAction "[nil,'displayGearContainers'] call ALiVE_fnc_civInteract";
 	};
 

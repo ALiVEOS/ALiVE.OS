@@ -990,10 +990,10 @@
     <English>Access item carriers</English>
     <Chinesesimp>携带访问物品者</Chinesesimp>
     <Chinese>持有存取物品者</Chinese>
-    <Spanish>Quienes lleven objeto de acceso</Spanish>
-    <French>Porteurs d'un objet d'accès</French>
-    <Portuguese>Quem carrega o item de acesso</Portuguese>
-    <Russian>Носители предмета доступа</Russian>
+    <Spanish>Con objeto de acceso</Spanish>
+    <French>Avec objet d'accès</French>
+    <Portuguese>Com item de acesso</Portuguese>
+    <Russian>Предмет доступа</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_UI_WHO_LIST">

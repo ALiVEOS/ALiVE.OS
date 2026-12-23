@@ -26,7 +26,7 @@ class ALiVE_FobWindow {
             w = 0.26 * safezoneW;
             h = 0.028 * safezoneH;
             colorBackground[] = {0.788,0.443,0.157,0.65};
-            sizeEx = "(((((safezoneW / safezoneH) min 1.2) / 1.2) / 25) * 0.9)";
+            sizeEx = "0.0198 * safezoneH";
         };
         class FobManage_Status: FobUI_RscStructuredText {
             idc = 92841;
@@ -43,7 +43,7 @@ class ALiVE_FobWindow {
             y = 0.43 * safezoneH + safezoneY;
             w = 0.04 * safezoneW;
             h = 0.035 * safezoneH;
-            sizeEx = "(((((safezoneW / safezoneH) min 1.2) / 1.2) / 25) * 0.85)";
+            sizeEx = "0.0187 * safezoneH";
         };
         class FobManage_Name: FobUI_RscEdit {
             idc = 92842;
@@ -76,9 +76,9 @@ class ALiVE_FobWindow {
             idc = 92845;
             text = "$STR_ALIVE_FOB_ACTION_UPGRADE";
             action = "['manageDo', 'UPGRADE'] call ALiVE_fnc_fobActions";
-            x = 0.505 * safezoneW + safezoneX;
+            x = 0.4985 * safezoneW + safezoneX;
             y = 0.48 * safezoneH + safezoneY;
-            w = 0.115 * safezoneW;
+            w = 0.1215 * safezoneW;
             h = 0.035 * safezoneH;
         };
         class FobManage_Repair: FobUI_RscButton {
@@ -94,9 +94,9 @@ class ALiVE_FobWindow {
             idc = 92847;
             text = "$STR_ALIVE_FOB_ACTION_DISMANTLE";
             action = "['manageDo', 'DISMANTLE'] call ALiVE_fnc_fobActions";
-            x = 0.505 * safezoneW + safezoneX;
+            x = 0.4985 * safezoneW + safezoneX;
             y = 0.525 * safezoneH + safezoneY;
-            w = 0.115 * safezoneW;
+            w = 0.1215 * safezoneW;
             h = 0.035 * safezoneH;
         };
         // FOB Types: the types this FOB can become, and Change Type (shown by ALiVE_fnc_fobActions only
@@ -108,7 +108,7 @@ class ALiVE_FobWindow {
             y = 0.57 * safezoneH + safezoneY;
             w = 0.04 * safezoneW;
             h = 0.035 * safezoneH;
-            sizeEx = "(((((safezoneW / safezoneH) min 1.2) / 1.2) / 25) * 0.85)";
+            sizeEx = "0.0187 * safezoneH";
         };
         class FobManage_TypeList: FobUI_RscCombo {
             idc = 92862;
@@ -126,7 +126,7 @@ class ALiVE_FobWindow {
             y = 0.57 * safezoneH + safezoneY;
             w = 0.065 * safezoneW;
             h = 0.035 * safezoneH;
-            sizeEx = "(((((safezoneW / safezoneH) min 1.2) / 1.2) / 25) * 0.8)";
+            sizeEx = "0.0176 * safezoneH";
         };
         // the server's answer to the last thing asked for here
         class FobManage_Feedback: FobUI_RscStructuredText {

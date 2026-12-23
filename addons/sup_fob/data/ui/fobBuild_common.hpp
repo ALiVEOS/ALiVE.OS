@@ -36,7 +36,7 @@ class FobUI_RscText
 		0.5
 	};
 	font = "PuristaMedium";
-	SizeEx = "(((((safezoneW / safezoneH) min 1.2) / 1.2) / 25) * 1)";
+	SizeEx = "0.022 * safezoneH";
 	linespacing = 1;
 };
 
@@ -51,7 +51,7 @@ class FobUI_RscEdit
 	w = 0.2;
 	h = 0.03;
 	font = "PuristaMedium";
-	sizeEx = "(((((safezoneW / safezoneH) min 1.2) / 1.2) / 25) * 0.9)";
+	sizeEx = "0.0198 * safezoneH";
 	text = "";
 	autocomplete = "";
 	shadow = 0;
@@ -131,7 +131,7 @@ class FobUI_RscStructuredText
 	h = 0.035;
 	w = 0.1;
 	text = "";
-	size = "(((((safezoneW / safezoneH) min 1.2) / 1.2) / 25) * 1)";
+	size = "0.022 * safezoneH";
 	shadow = 1;
 };
 
@@ -252,7 +252,7 @@ class FobUI_RscListBox
 	};
 	style = 16;
 	font = "PuristaMedium";
-	sizeEx = "(((((safezoneW / safezoneH) min 1.2) / 1.2) / 25) * 1)";
+	sizeEx = "0.022 * safezoneH";
 	shadow = 0;
 	colorShadow[] =
 	{
@@ -287,7 +287,7 @@ class FobUI_RscCombo
 	w = 0.1;
 	h = 0.03;
 	font = "PuristaMedium";
-	sizeEx = "(((((safezoneW / safezoneH) min 1.2) / 1.2) / 25) * 0.85)";
+	sizeEx = "0.0187 * safezoneH";
 	shadow = 0;
 	colorText[] = {1,1,1,1};
 	colorSelect[] = {1,1,1,1};

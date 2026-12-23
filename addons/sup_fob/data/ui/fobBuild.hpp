@@ -27,7 +27,7 @@ class ALiVE_FobBuildWindow {
             w = 0.40 * safezoneW;
             h = 0.028 * safezoneH;
             colorBackground[] = {0.788,0.443,0.157,0.65};
-            sizeEx = "(((((safezoneW / safezoneH) min 1.2) / 1.2) / 25) * 0.9)";
+            sizeEx = "0.0198 * safezoneH";
         };
         class FobUI_Forts: FobUI_RscButton {
             idc = 92807;
@@ -37,7 +37,7 @@ class ALiVE_FobBuildWindow {
             y = 0.16 * safezoneH + safezoneY;
             w = 0.05 * safezoneW;
             h = 0.03 * safezoneH;
-            sizeEx = "(((((safezoneW / safezoneH) min 1.2) / 1.2) / 25) * 0.75)";
+            sizeEx = "0.0165 * safezoneH";
         };
         class FobUI_Supply: FobUI_RscButton {
             idc = 92808;
@@ -47,7 +47,7 @@ class ALiVE_FobBuildWindow {
             y = 0.16 * safezoneH + safezoneY;
             w = 0.032 * safezoneW;
             h = 0.03 * safezoneH;
-            sizeEx = "(((((safezoneW / safezoneH) min 1.2) / 1.2) / 25) * 0.75)";
+            sizeEx = "0.0165 * safezoneH";
         };
         class FobUI_Statics: FobUI_RscButton {
             idc = 92810;
@@ -57,7 +57,7 @@ class ALiVE_FobBuildWindow {
             y = 0.16 * safezoneH + safezoneY;
             w = 0.034 * safezoneW;
             h = 0.03 * safezoneH;
-            sizeEx = "(((((safezoneW / safezoneH) min 1.2) / 1.2) / 25) * 0.75)";
+            sizeEx = "0.0165 * safezoneH";
         };
         class FobUI_Vehicles: FobUI_RscButton {
             idc = 92811;
@@ -67,7 +67,7 @@ class ALiVE_FobBuildWindow {
             y = 0.16 * safezoneH + safezoneY;
             w = 0.036 * safezoneW;
             h = 0.03 * safezoneH;
-            sizeEx = "(((((safezoneW / safezoneH) min 1.2) / 1.2) / 25) * 0.75)";
+            sizeEx = "0.0165 * safezoneH";
         };
         class FobUI_Troops: FobUI_RscButton {
             idc = 92815;
@@ -77,7 +77,7 @@ class ALiVE_FobBuildWindow {
             y = 0.16 * safezoneH + safezoneY;
             w = 0.03 * safezoneW;
             h = 0.03 * safezoneH;
-            sizeEx = "(((((safezoneW / safezoneH) min 1.2) / 1.2) / 25) * 0.75)";
+            sizeEx = "0.0165 * safezoneH";
         };
         // Search (#1085): typing narrows the list to the items whose name or class has the text in it
         class FobUI_SearchLabel: FobUI_RscText {
@@ -87,7 +87,7 @@ class ALiVE_FobBuildWindow {
             y = 0.195 * safezoneH + safezoneY;
             w = 0.04 * safezoneW;
             h = 0.03 * safezoneH;
-            sizeEx = "(((((safezoneW / safezoneH) min 1.2) / 1.2) / 25) * 0.85)";
+            sizeEx = "0.0187 * safezoneH";
         };
         class FobUI_Search: FobUI_RscEdit {
             idc = 92812;
@@ -116,7 +116,7 @@ class ALiVE_FobBuildWindow {
             w = 0.19 * safezoneW;
             h = 0.605 * safezoneH;
             colorBackground[] = {0,0,0,0.3};
-            sizeEx = "(((((safezoneW / safezoneH) min 1.2) / 1.2) / 25) * 0.9)";
+            sizeEx = "0.0198 * safezoneH";
             onLBSelChanged = "['select'] call ALiVE_fnc_buildMenu";
             onLBDblClick = "['place'] call ALiVE_fnc_buildMenu";
         };

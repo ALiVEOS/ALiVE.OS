@@ -29,7 +29,7 @@ class ALiVE_CivilianInteraction {
             h = 0.028 * safezoneH;
 			colorBackground[] = {0.788,0.443,0.157,0.65};
 			colorActive[] = {0.788,0.443,0.157,0.65};
-			sizeEx = "(((((safezoneW / safezoneH) min 1.2) / 1.2) / 25) * 0.9)";
+			sizeEx = "0.0198 * safezoneH";
 		};
 
 		class CivInteract_QuestionsTitle: CivInteract_RscText {
@@ -38,7 +38,7 @@ class ALiVE_CivilianInteraction {
 			text = "$STR_ALIVE_WIN_QUESTIONS";
             x = 0.434375 * safezoneW + safezoneX;
             y = 0.318 * safezoneH + safezoneY;
-            w = 0.065625 * safezoneW;
+            w = 0.13125 * safezoneW;
             h = 0.042 * safezoneH;
 			colorActive[] = {0,0,0,0};
 		};
@@ -52,7 +52,7 @@ class ALiVE_CivilianInteraction {
             h = 0.196 * safezoneH;
 			colorBackground[] = {0,0,0,0};
 			colorActive[] = {0,0,0,0};
-			sizeEx = "(((((safezoneW / safezoneH) min 1.2) / 1.2) / 25) * 1)";
+			sizeEx = "0.022 * safezoneH";
 		};
 
 		class CivInteract_CivName: CivInteract_RscText {
@@ -62,7 +62,7 @@ class ALiVE_CivilianInteraction {
 			y = 0.258 * safezoneH + safezoneY;
 			w = 0.233333 * safezoneW;
 			h = 0.0559999 * safezoneH;
-			sizeEx = "(((((safezoneW / safezoneH) min 1.2) / 1.2) / 25) * 2)";
+			sizeEx = "0.033 * safezoneH";
 		};
 		// Perceived hostility readout, populated on dialog open by
 		// ALiVE_fnc_civInteract case "loadData". Hidden when the
@@ -87,7 +87,7 @@ class ALiVE_CivilianInteraction {
 			w = 0.145 * safezoneW;
 			h = 0.0559999 * safezoneH;
 			style = 1;  // ST_RIGHT
-			sizeEx = "(((((safezoneW / safezoneH) min 1.2) / 1.2) / 25) * 1.5)";
+			sizeEx = "0.033 * safezoneH";
 			colorActive[] = {0,0,0,0};
 		};
 		class CivInteract_Pic: RscPicture
@@ -104,7 +104,7 @@ class ALiVE_CivilianInteraction {
 			text = "$STR_ALIVE_WIN_RESPONSE";
             x = 0.434375 * safezoneW + safezoneX;
             y = 0.5532 * safezoneH + safezoneY;
-            w = 0.065625 * safezoneW;
+            w = 0.13125 * safezoneW;
             h = 0.042 * safezoneH;
 			colorActive[] = {0,0,0,0};
 		};
@@ -118,7 +118,7 @@ class ALiVE_CivilianInteraction {
             h = 0.21 * safezoneH;
 			colorBackground[] = {0,0,0,0};
 			colorActive[] = {0,0,0,0};
-			sizeEx = "(((((safezoneW / safezoneH) min 1.2) / 1.2) / 25) * 1)";
+			sizeEx = "0.022 * safezoneH";
 		};
 		
 		
@@ -400,7 +400,7 @@ class ALiVE_CivilianInteraction {
             h = 0.028 * safezoneH;
 			colorBackground[] = {0.788,0.443,0.157,0.65};
 			colorActive[] = {0.788,0.443,0.157,0.65};
-			sizeEx = "(((((safezoneW / safezoneH) min 1.2) / 1.2) / 25) * 1.1)";
+			sizeEx = "0.0242 * safezoneH";
 		};
 
 		class CivInteract_Search: CivInteract_RscButton {
@@ -445,7 +445,7 @@ class ALiVE_CivilianInteraction {
             h = 0.56 * safezoneH;
 			colorBackground[] = {0.173,0.173,0.173,0.8};
 			colorActive[] = {0.173,0.173,0.173,0.8};
-			sizeEx = "(((((safezoneW / safezoneH) min 1.2) / 1.2) / 25) * 1)";
+			sizeEx = "0.022 * safezoneH";
 			rowHeight = .05;
 		};
 

@@ -137,7 +137,7 @@ class CivInteract_RscText
 		0.5
 	};
 	font = "PuristaMedium";
-	SizeEx = "(((((safezoneW / safezoneH) min 1.2) / 1.2) / 25) * 1)";
+	SizeEx = "0.022 * safezoneH";
 	linespacing = 1;
 };
 
@@ -254,7 +254,7 @@ class CivInteract_RscListBox
 	};
 	style = 16;
 	font = "PuristaMedium";
-	sizeEx = "(((((safezoneW / safezoneH) min 1.2) / 1.2) / 25) * 1)";
+	sizeEx = "0.022 * safezoneH";
 	shadow = 0;
 	colorShadow[] =
 	{
@@ -403,7 +403,7 @@ class CivInteract_RscStructuredText
 	h = 0.035;
 	w = 0.1;
 	text = "";
-	size = "(((((safezoneW / safezoneH) min 1.2) / 1.2) / 25) * 1)";
+	size = "0.022 * safezoneH";
 	shadow = 1;
 };
 
