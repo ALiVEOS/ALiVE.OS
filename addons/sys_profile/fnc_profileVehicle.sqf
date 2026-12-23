@@ -1318,7 +1318,8 @@ switch (_operation) do {
                             private _righting = [ALIVE_profileSystem, "rightOverturned"] call ALIVE_fnc_profileSystem;
                             {
                                 _x params ["_profile", "_vehicle"];
-                                if (alive _vehicle && {_profile select 2 select 1} && {(_profile select 2 select 10) isEqualTo _vehicle}) then {
+                                // a profile destroyed since it joined has an empty list of values, so they are read with param
+                                if (alive _vehicle && {(_profile select 2) param [1, false]} && {((_profile select 2) param [10, objNull]) isEqualTo _vehicle}) then {
                                     if ([_profile, "isLost", true] call MAINCLASS) then {
                                         [_profile, "handleLost"] call MAINCLASS;
                                     } else {
@@ -1832,7 +1833,7 @@ switch (_operation) do {
                 } forEach (_groups select { !isNull _x });
             };
             // back in if it stands and can drive; otherwise the men carry on on foot
-            private _board = _up && {canMove _vehicle} && {_logic select 2 select 1};
+            private _board = _up && {canMove _vehicle} && {(_logic select 2) param [1, false]};   // the profile may be gone by now
             if (_board) then {
                 // passengers can still be climbing out as it is righted, so they are told again until all are in
                 for "_i" from 1 to 6 do {
@@ -1847,7 +1848,7 @@ switch (_operation) do {
             if (_up) then { _vehicle setVariable ["ALiVE_overturnedAt", nil] };
             _vehicle setVariable ["ALiVE_righting", nil];
             if ([ALIVE_profileSystem, "debug"] call ALIVE_fnc_profileSystem) then {
-                ["ALiVE Profiles: overturned vehicle %1 (%2) at %3 %4, try %5", _logic select 2 select 4, typeOf _vehicle, mapGridPosition _vehicle,
+                ["ALiVE Profiles: overturned vehicle %1 (%2) at %3 %4, try %5", (_logic select 2) param [4, ""], typeOf _vehicle, mapGridPosition _vehicle,
                     ["is still over or can't drive, its crew go on foot", "was righted and its crew are getting back in"] select _board, _tries] call ALIVE_fnc_dump;
             };
         };
