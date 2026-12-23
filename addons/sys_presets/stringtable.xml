@@ -1448,9 +1448,9 @@
     <Chinesesimp>持久战役：一场从你存档处继续的战争</Chinesesimp>
     <Chinese>持久戰役：從存檔處接著打的戰爭</Chinese>
     <Spanish>Campaña persistente: una guerra que continúa donde la guardaste</Spanish>
-    <French>Campagne persistante: une guerre qui reprend là où vous l'avez sauvegardée</French>
+    <French>Campagne persistante: la guerre reprend à votre sauvegarde</French>
     <Portuguese>Campanha persistente: uma guerra que continua de onde você salvou</Portuguese>
-    <Russian>Сквозная кампания: война продолжается с того места, где вы сохранились</Russian>
+    <Russian>Сквозная кампания: война продолжается с места сохранения</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PRESETS_DESC_PERSISTENT_CAMPAIGN">
@@ -1469,7 +1469,7 @@
     <Chinese>特種作戰：小隊對抗被占領的城鎮</Chinese>
     <Spanish>Operaciones especiales: un equipo pequeño contra un pueblo tomado</Spanish>
     <French>Opérations spéciales: une petite équipe contre une ville tenue</French>
-    <Portuguese>Operações especiais: uma equipe pequena contra uma cidade ocupada</Portuguese>
+    <Portuguese>Operações especiais: equipe pequena contra uma cidade ocupada</Portuguese>
     <Russian>Спецоперации: небольшая команда против удерживаемого города</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
@@ -1567,10 +1567,10 @@
     <English>Frontline: NATO and CSAT dig in along a moving front</English>
     <Chinesesimp>前线：NATO 与 CSAT 沿移动的前线挖壕固守</Chinesesimp>
     <Chinese>前線：NATO 與 CSAT 沿移動的前線挖壕固守</Chinese>
-    <Spanish>LÍNEA DEL FRENTE: NATO y CSAT se atrincheran a lo largo de un frente móvil</Spanish>
-    <French>LIGNE DE FRONT: l'OTAN et le CSAT se retranchent le long d'un front mouvant</French>
-    <Portuguese>LINHA DE FRENTE: NATO e CSAT se entrincheiram ao longo de uma frente móvel</Portuguese>
-    <Russian>ЛИНИЯ ФРОНТА: NATO и CSAT окапываются вдоль подвижного фронта</Russian>
+    <Spanish>Línea del frente: NATO y CSAT se atrincheran en un frente móvil</Spanish>
+    <French>Ligne de front: l'OTAN et le CSAT retranchés sur un front mouvant</French>
+    <Portuguese>Linha de frente: NATO e CSAT se entrincheiram numa frente móvel</Portuguese>
+    <Russian>Линия фронта: NATO и CSAT в окопах на подвижном фронте</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PRESETS_DESC_FRONTLINE">
@@ -1610,7 +1610,7 @@
     <Spanish>Campaña de isla: NATO controla toda la isla, con apoyo y guardado</Spanish>
     <French>Campagne insulaire: NATO tient toute l'île, avec appui et sauvegardes</French>
     <Portuguese>Campanha de ilha: a NATO mantém a ilha inteira, com apoio e saves</Portuguese>
-    <Russian>Кампания на острове: NATO удерживает весь остров, с поддержкой и сохранениями</Russian>
+    <Russian>Кампания на острове: NATO удерживает весь остров</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PRESETS_DESC_ISLAND_CAMPAIGN">
