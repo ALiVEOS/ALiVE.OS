@@ -621,7 +621,7 @@
     <English>Zombie Factions:</English>
     <Chinesesimp>僵尸派系：</Chinesesimp>
     <Spanish>Facciones zombi:</Spanish>
-    <Chinese>殭屍派系：</Chinese>
+    <Chinese>僵屍派系：</Chinese>
     <French>Factions zombies:</French>
     <Portuguese>Facções zumbis:</Portuguese>
     <Russian>Фракции зомби:</Russian>
@@ -631,7 +631,7 @@
     <English>Outbreak game mode only. Faction classnames, separated by commas, whose groups are zombies: driven by the zombie mod once spawned, and fighting hand to hand in virtual combat. Any faction works, including a compiled one.</English>
     <Chinesesimp>仅限爆发游戏模式。以逗号分隔的派系类名，这些派系的小组是僵尸：生成后由僵尸模组控制，在虚拟战斗中进行近战。任何派系都可以，包括编译的派系。</Chinesesimp>
     <Spanish>Solo en el modo de juego Brote. Nombres de clase de facciones, separados por comas, cuyos grupos son zombis: los controla el mod de zombis al aparecer y luchan cuerpo a cuerpo en el combate virtual. Sirve cualquier facción, incluida una compilada.</Spanish>
-    <Chinese>僅限爆發遊戲模式。以逗號分隔的派系類別名稱，其小組是殭屍：生成後由殭屍模組操控，在虛擬戰鬥中近身肉搏。任何派系都可以，包括已編譯的。</Chinese>
+    <Chinese>僅限爆發遊戲模式。以逗號分隔的派系類別名稱，其小組是僵屍：生成後由僵屍模組操控，在虛擬戰鬥中近身肉搏。任何派系都可以，包括已編譯的。</Chinese>
     <French>Mode de jeu Épidémie uniquement. Noms de classe de factions, séparés par des virgules, dont les groupes sont des zombies: pilotés par le mod de zombies une fois apparus, et combattant au corps à corps en combat virtuel. Toute faction convient, y compris une faction compilée.</French>
     <Portuguese>Só no modo de jogo Surto. Nomes de classe de facções, separados por vírgulas, cujos grupos são zumbis: controlados pelo mod de zumbis depois de gerados, e lutando corpo a corpo no combate virtual. Qualquer facção serve, inclusive uma compilada.</Portuguese>
     <Russian>Только для режима «Эпидемия». Классы фракций через запятую, группы которых - зомби: после спавна ими управляет мод зомби, а в виртуальном бою они дерутся врукопашную. Подойдёт любая фракция, включая скомпилированную.</Russian>
@@ -641,7 +641,7 @@
     <English>Zombie Melee Damage:</English>
     <Chinesesimp>僵尸近战伤害：</Chinesesimp>
     <Spanish>Daño cuerpo a cuerpo zombi:</Spanish>
-    <Chinese>殭屍近戰傷害：</Chinese>
+    <Chinese>僵屍近戰傷害：</Chinese>
     <French>Dégâts de mêlée des zombies:</French>
     <Portuguese>Dano corpo a corpo do zumbi:</Portuguese>
     <Russian>Урон зомби в ближнем бою:</Russian>
@@ -651,7 +651,7 @@
     <English>Outbreak game mode only. Damage one zombie does each round of virtual combat against an infantry group. 0.015 matches a rifleman; 0 means zombies never hurt anyone in virtual combat. Zombies can't hurt anyone inside a vehicle.</English>
     <Chinesesimp>仅限爆发游戏模式。每只僵尸在每轮虚拟战斗中对步兵小组造成的伤害。0.015相当于一名步枪手；0表示僵尸在虚拟战斗中不造成伤害。僵尸无法伤害车内人员。</Chinesesimp>
     <Spanish>Solo en el modo de juego Brote. Daño que hace un zombi en cada ronda de combate virtual contra un grupo de infantería. 0.015 equivale a un fusilero; 0 significa que los zombis nunca hieren a nadie en combate virtual. Los zombis no pueden herir a nadie dentro de un vehículo.</Spanish>
-    <Chinese>僅限爆發遊戲模式。一隻殭屍在每輪虛擬戰鬥中對步兵小組造成的傷害。0.015 相當於一名步槍兵；0 表示殭屍在虛擬戰鬥中不會傷到任何人。殭屍傷不到載具內的人。</Chinese>
+    <Chinese>僅限爆發遊戲模式。一隻僵屍在每輪虛擬戰鬥中對步兵小組造成的傷害。0.015 相當於一名步槍兵；0 表示僵屍在虛擬戰鬥中不會傷到任何人。僵屍傷不到載具內的人。</Chinese>
     <French>Mode de jeu Épidémie uniquement. Dégâts qu'un zombie inflige à chaque tour de combat virtuel contre un groupe d'infanterie. 0.015 équivaut à un fusilier; 0 signifie que les zombies ne blessent jamais personne en combat virtuel. Les zombies ne peuvent blesser personne à l'intérieur d'un véhicule.</French>
     <Portuguese>Só no modo de jogo Surto. Dano que um zumbi causa a cada rodada de combate virtual contra um grupo de infantaria. 0.015 equivale a um fuzileiro; 0 significa que os zumbis nunca ferem ninguém no combate virtual. Zumbis não ferem quem está dentro de um veículo.</Portuguese>
     <Russian>Только для режима «Эпидемия». Урон одного зомби за раунд виртуального боя против пехотной группы. 0.015 равен стрелку; 0 - зомби никогда не наносят урона в виртуальном бою. Зомби не могут навредить тем, кто в технике.</Russian>
@@ -661,7 +661,7 @@
     <English>Zombie Hunt Range:</English>
     <Chinesesimp>僵尸猎杀范围：</Chinesesimp>
     <Spanish>Alcance de caza zombi:</Spanish>
-    <Chinese>殭屍獵殺距離：</Chinese>
+    <Chinese>僵屍獵殺距離：</Chinese>
     <French>Portée de chasse des zombies:</French>
     <Portuguese>Alcance de caça do zumbi:</Portuguese>
     <Russian>Дальность охоты зомби:</Russian>
@@ -671,7 +671,7 @@
     <English>Outbreak game mode only. How far in metres a zombie group looks for civilians to attack, players in civilian slots included, and anyone on the zombies' own side. The zombie mod only attacks enemies, so ALiVE sends the zombies after these itself; an enemy soldier nearby still comes first. 0 turns this off.</English>
     <Chinesesimp>仅限爆发游戏模式。僵尸小组寻找平民以及僵尸同一阵营人员攻击的距离（米），包括平民位置上的玩家。僵尸模组只攻击敌人，因此由ALiVE让僵尸追击他们；附近的敌方士兵仍然优先。0表示关闭此功能。</Chinesesimp>
     <Spanish>Solo en el modo de juego Brote. Distancia en metros a la que un grupo zombi busca civiles para atacar, incluidos los jugadores en puestos civiles, y a cualquiera del mismo bando que los zombis. El mod de zombis solo ataca a enemigos, así que ALiVE lanza a los zombis contra ellos; un soldado enemigo cercano sigue teniendo prioridad. 0 lo desactiva.</Spanish>
-    <Chinese>僅限爆發遊戲模式。殭屍小組在多遠公尺內尋找平民攻擊，包括平民欄位的玩家和與殭屍同陣營的任何人。殭屍模組只攻擊敵人，因此 ALiVE 自行派殭屍追這些目標；附近的敵方士兵仍優先。0 表示關閉。</Chinese>
+    <Chinese>僅限爆發遊戲模式。僵屍小組在多遠公尺內尋找平民攻擊，包括平民欄位的玩家和與僵屍同陣營的任何人。僵屍模組只攻擊敵人，因此 ALiVE 自行派僵屍追這些目標；附近的敵方士兵仍優先。0 表示關閉。</Chinese>
     <French>Mode de jeu Épidémie uniquement. Jusqu'à quelle distance en mètres un groupe de zombies cherche des civils à attaquer, joueurs en emplacement civil compris, et toute personne du camp des zombies. Le mod de zombies n'attaque que les ennemis, ALiVE envoie donc lui-même les zombies contre ceux-ci; un soldat ennemi proche reste prioritaire. 0 désactive cette option.</French>
     <Portuguese>Só no modo de jogo Surto. A que distância em metros um grupo de zumbis procura civis para atacar, incluindo jogadores em vagas civis e qualquer um do próprio lado dos zumbis. O mod de zumbis só ataca inimigos, então o ALiVE manda os zumbis atrás destes por conta própria; um soldado inimigo por perto ainda tem prioridade. 0 desativa isto.</Portuguese>
     <Russian>Только для режима «Эпидемия». Как далеко, в метрах, группа зомби ищет гражданских для нападения, включая игроков в гражданских слотах и всех на стороне самих зомби. Мод зомби нападает только на врагов, поэтому ALiVE сама направляет зомби на этих; вражеский солдат рядом всё равно в приоритете. 0 отключает.</Russian>
@@ -681,7 +681,7 @@
     <English>Zombie Bite Damage:</English>
     <Chinesesimp>僵尸咬伤伤害：</Chinesesimp>
     <Spanish>Daño del mordisco zombi:</Spanish>
-    <Chinese>殭屍啃咬傷害：</Chinese>
+    <Chinese>僵屍啃咬傷害：</Chinese>
     <French>Dégâts de morsure des zombies:</French>
     <Portuguese>Dano da mordida do zumbi:</Portuguese>
     <Russian>Урон от укуса зомби:</Russian>
@@ -691,7 +691,7 @@
     <English>Outbreak game mode only. Damage each bite ALiVE lands on a civilian, or on someone of the zombies' own side, from 0 to 1. The default 0.3 kills in four bites. The zombie is named as the killer.</English>
     <Chinesesimp>仅限爆发游戏模式。ALiVE每次咬伤平民或僵尸同一阵营人员造成的伤害，范围0到1。默认值0.3咬四次致死。僵尸被记为击杀者。</Chinesesimp>
     <Spanish>Solo en el modo de juego Brote. Daño de cada mordisco que ALiVE da a un civil, o a alguien del mismo bando que los zombis, de 0 a 1. El valor por defecto 0.3 mata en cuatro mordiscos. El zombi figura como el que lo mató.</Spanish>
-    <Chinese>僅限爆發遊戲模式。ALiVE 讓每一次咬擊對平民或殭屍同陣營者造成的傷害，0 到 1。預設 0.3，四口致命。殭屍會記為兇手。</Chinese>
+    <Chinese>僅限爆發遊戲模式。ALiVE 讓每一次咬擊對平民或僵屍同陣營者造成的傷害，0 到 1。預設 0.3，四口致命。僵屍會記為兇手。</Chinese>
     <French>Mode de jeu Épidémie uniquement. Dégâts de chaque morsure qu'ALiVE inflige à un civil, ou à quelqu'un du camp des zombies, de 0 à 1. La valeur par défaut de 0.3 tue en quatre morsures. Le zombie est désigné comme le tueur.</French>
     <Portuguese>Só no modo de jogo Surto. Dano de cada mordida que o ALiVE aplica a um civil, ou a alguém do próprio lado dos zumbis, de 0 a 1. O padrão 0.3 mata em quatro mordidas. O zumbi é indicado como o autor da morte.</Portuguese>
     <Russian>Только для режима «Эпидемия». Урон от каждого укуса, который ALiVE наносит гражданскому или кому-то со стороны зомби, от 0 до 1. По умолчанию 0.3 - смерть за четыре укуса. Убийцей числится зомби.</Russian>
@@ -701,7 +701,7 @@
     <English>Zombie Infection:</English>
     <Chinesesimp>僵尸感染：</Chinesesimp>
     <Spanish>Infección zombi:</Spanish>
-    <Chinese>殭屍感染：</Chinese>
+    <Chinese>僵屍感染：</Chinese>
     <French>Infection zombie:</French>
     <Portuguese>Infecção zumbi:</Portuguese>
     <Russian>Заражение зомби:</Russian>
@@ -711,7 +711,7 @@
     <English>Outbreak game mode only. Anyone a zombie kills gets up again as a zombie a few seconds later, in the same clothes: civilians, soldiers of any side and players. A player still respawns as the mission is set up, and the zombie of their body can go after other players.</English>
     <Chinesesimp>仅限爆发游戏模式。被僵尸杀死的任何人几秒后会穿着同样的衣服作为僵尸重新站起来：平民、任何一方的士兵以及玩家。玩家仍按任务设置重生，他尸体变成的僵尸可以去攻击其他玩家。</Chinesesimp>
     <Spanish>Solo en el modo de juego Brote. Quien muere a manos de un zombi se levanta como zombi unos segundos después, con la misma ropa: civiles, soldados de cualquier bando y jugadores. El jugador reaparece según lo configurado en la misión, y el zombi de su cuerpo puede ir a por otros jugadores.</Spanish>
-    <Chinese>僅限爆發遊戲模式。被殭屍殺死的人幾秒後會以同樣衣著變成殭屍站起來：平民、任何陣營的士兵和玩家。玩家仍照任務設定重生，其屍體變成的殭屍可能去追其他玩家。</Chinese>
+    <Chinese>僅限爆發遊戲模式。被僵屍殺死的人幾秒後會以同樣衣著變成僵屍站起來：平民、任何陣營的士兵和玩家。玩家仍照任務設定重生，其屍體變成的僵屍可能去追其他玩家。</Chinese>
     <French>Mode de jeu Épidémie uniquement. Toute personne tuée par un zombie se relève en zombie quelques secondes plus tard, dans les mêmes vêtements: civils, soldats de tous les camps et joueurs. Un joueur réapparaît toujours selon les réglages de la mission, et le zombie de son corps peut s'en prendre à d'autres joueurs.</French>
     <Portuguese>Só no modo de jogo Surto. Quem um zumbi matar se levanta como zumbi alguns segundos depois, com as mesmas roupas: civis, soldados de qualquer lado e jogadores. O jogador ainda renasce como a missão estiver configurada, e o zumbi do corpo dele pode perseguir outros jogadores.</Portuguese>
     <Russian>Только для режима «Эпидемия». Убитый зомби через несколько секунд встаёт зомби в той же одежде: гражданские, солдаты любой стороны и игроки. Игрок всё равно возрождается, как настроено в миссии, а зомби из его тела может охотиться на других игроков.</Russian>
@@ -770,7 +770,7 @@
 <Key ID="STR_ALIVE_PROFILE_SYSTEM_OUTBREAK_CACHE_WHERE_COMMENT">
     <English>Outbreak game mode only. Fallen Towns: only towns where fewer than a quarter of the people are left, or zombies are in the town and fewer than 60% are left, so caches appear as the outbreak spreads. Any Town: every town from the start.</English>
     <Chinesesimp>仅“爆发”游戏模式。沦陷的城镇：只有剩余人口不足四分之一的城镇，或镇中有僵尸且剩余不足 60% 的城镇，因此藏匿点随爆发扩散而出现。任意城镇：从一开始就是所有城镇。</Chinesesimp>
-    <Chinese>僅限爆發遊戲模式。淪陷城鎮：只限居民剩不到四分之一，或鎮中有殭屍且居民剩不到 60% 的城鎮，讓藏匿點隨爆發擴散而出現。任何城鎮：從一開始就是每個城鎮。</Chinese>
+    <Chinese>僅限爆發遊戲模式。淪陷城鎮：只限居民剩不到四分之一，或鎮中有僵屍且居民剩不到 60% 的城鎮，讓藏匿點隨爆發擴散而出現。任何城鎮：從一開始就是每個城鎮。</Chinese>
     <Spanish>Solo en el modo de juego Brote. Pueblos caídos: solo pueblos donde quede menos de una cuarta parte de la gente, o haya zombis en el pueblo y quede menos del 60 %, así que los alijos aparecen a medida que se extiende el brote. Cualquier pueblo: todos los pueblos desde el principio.</Spanish>
     <French>Mode de jeu Épidémie uniquement. Villes tombées: seulement les villes où il reste moins d'un quart des habitants, ou où des zombies sont présents et il en reste moins de 60%, si bien que les caches apparaissent à mesure que l'épidémie s'étend. N'importe quelle ville: toutes les villes dès le départ.</French>
     <Portuguese>Só no modo de jogo Surto. Cidades caídas: só cidades onde restam menos de um quarto das pessoas, ou onde há zumbis e restam menos de 60%, então os esconderijos surgem conforme o surto se espalha. Qualquer cidade: todas as cidades desde o início.</Portuguese>
@@ -911,7 +911,7 @@
     <English>Zombie Infection Cap:</English>
     <Chinesesimp>僵尸感染上限：</Chinesesimp>
     <Spanish>Límite de infección zombi:</Spanish>
-    <Chinese>殭屍感染上限：</Chinese>
+    <Chinese>僵屍感染上限：</Chinese>
     <French>Plafond d'infection zombie:</French>
     <Portuguese>Limite de infecção zumbi:</Portuguese>
     <Russian>Лимит заражения зомби:</Russian>
@@ -921,7 +921,7 @@
     <English>Outbreak game mode only. The most risen zombies standing at once. Risen zombies are not Virtual AI groups and are never virtualised when players leave, so this keeps a long fight from filling the map. While the cap is reached, the dead stay dead.</English>
     <Chinesesimp>仅限爆发游戏模式。同时存在的复活僵尸的最大数量。复活的僵尸不是虚拟AI小组，玩家离开时也不会被虚拟化，所以这能防止长时间的战斗让地图塞满僵尸。达到上限时，死者不会复活。</Chinesesimp>
     <Spanish>Solo en el modo de juego Brote. El máximo de zombis resucitados en pie a la vez. Los zombis resucitados no son grupos de la IA virtual y nunca se virtualizan cuando los jugadores se van, así que esto evita que un combate largo llene el mapa. Mientras se alcanza el límite, los muertos siguen muertos.</Spanish>
-    <Chinese>僅限爆發遊戲模式。同時最多有多少復活殭屍站著。復活的殭屍不是虛擬 AI 小組，玩家離開時永遠不會虛擬化，因此這能避免長時間戰鬥把地圖塞滿。達到上限時，死者就保持死亡。</Chinese>
+    <Chinese>僅限爆發遊戲模式。同時最多有多少復活僵屍站著。復活的僵屍不是虛擬 AI 小組，玩家離開時永遠不會虛擬化，因此這能避免長時間戰鬥把地圖塞滿。達到上限時，死者就保持死亡。</Chinese>
     <French>Mode de jeu Épidémie uniquement. Nombre maximal de zombies relevés debout en même temps. Les zombies relevés ne sont pas des groupes d'IA virtuelle et ne sont jamais virtualisés quand les joueurs partent, ceci évite donc qu'un long combat remplisse la carte. Tant que la limite est atteinte, les morts restent morts.</French>
     <Portuguese>Só no modo de jogo Surto. O máximo de zumbis ressuscitados de pé ao mesmo tempo. Zumbis ressuscitados não são grupos de IA Virtual e nunca são virtualizados quando os jogadores vão embora, então isto evita que um combate longo encha o mapa. Enquanto o limite estiver atingido, os mortos continuam mortos.</Portuguese>
     <Russian>Только для режима «Эпидемия». Максимум восставших зомби одновременно. Восставшие не входят в группы виртуального ИИ и не виртуализируются, когда игроки уходят, поэтому это не даёт долгому бою заполнить карту. Пока лимит достигнут, мёртвые остаются мёртвыми.</Russian>
