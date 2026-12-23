@@ -3286,7 +3286,7 @@ switch (_operation) do {
                             private _seats = 0;
                             {
                                 private _vp = [ALIVE_profileHandler, "getProfile", _x] call ALIVE_fnc_profileHandler;
-                                if (!isNil "_vp") then { private _e = _vp call ALIVE_fnc_profileVehicleAssignmentGetEmptyPositions; _seats = _seats + (_e param [4, 0]) + (_e param [5, 0]) };
+                                if (!isNil "_vp") then { private _e = _vp call ALIVE_fnc_profileVehicleAssignmentGetEmptyPositions; _seats = _seats + ((_e param [4, 0]) max 0) + ((_e param [5, 0]) max 0) };
                             } forEach ([_p, "vehiclesInCommandOf", []] call ALiVE_fnc_HashGet);
                             if !([_logic, "seaBlocked", [_p, _at]] call MAINCLASS) then {
                                 if (_seats >= count (call _fnc_left)) exitWith { _force = _c; _kind = _k };
@@ -5948,7 +5948,7 @@ switch (_operation) do {
                     private _driver = driver _veh;
                     _veh forceSpeed 0;
                     _veh setVariable ["ALiVE_OPCOM_dismountHold", true, true];
-                    if (!isNull _driver && {local _driver}) then { _driver disableAI "PATH"; _driver setVariable ["ALiVE_OPCOM_dismountHold", true, true] };
+                    if (!isNull _driver && {local _driver} && {_driver checkAIFeature "PATH"}) then { _driver disableAI "PATH"; _driver setVariable ["ALiVE_OPCOM_dismountHold", true, true] };
                     [_veh, _driver, _men, time, _release] spawn {
                         params ["_veh", "_driver", "_men", "_t0", "_release"];
                         waitUntil { sleep 1; time - _t0 > 30 || {!alive _veh} || {(_men findIf { alive _x && {objectParent _x == _veh} }) < 0} };
@@ -5988,7 +5988,7 @@ switch (_operation) do {
         {
             private _vp = [ALIVE_profileHandler, "getProfile", _x] call ALIVE_fnc_profileHandler;
             if (!isNil "_vp" && {(_vp select 2 select 11) isKindOf "LandVehicle"}) then {
-                [_profile, _vp, true] call ALIVE_fnc_createProfileVehicleAssignment;
+                [_profile, _vp, true, true] call ALIVE_fnc_createProfileVehicleAssignment;
             };
         } forEach +_cmd;
         _result = ((_profile select 2 select 7) call ALIVE_fnc_profileVehicleAssignmentsGetCount) - _before;

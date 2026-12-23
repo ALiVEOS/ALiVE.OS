@@ -10,6 +10,9 @@ Creates a vehicle assignment array for the group and vehicle
 Parameters:
 Array - Entity profile
 Array - Vehicle profile
+Boolean - Add to the assignment the men already on the group's list (optional, default false)
+Boolean - Also give out the seats passengers can fire from that are marked dontCreateAI (optional, default false;
+          see ALIVE_fnc_configGetVehicleEmptyPositions)
 
 Returns:
 A vehicle assignment array
@@ -27,7 +30,7 @@ ARJay
 Jman
 ---------------------------------------------------------------------------- */
 
-params ["_profileEntity","_profileVehicle",["_append", false]];
+params ["_profileEntity","_profileVehicle",["_append", false],["_firingSeats", false]];
 
 // Waits only while the profile handler isn't there yet, and only where it may: Civilian Placement makes its town
 // guards unscheduled, where any waituntil throws even when its condition already holds.
@@ -99,6 +102,12 @@ if (count _unitIndexes > 0) then {
 
     // get empty position data for the vehicle
     private _emptyPositionData = _profileVehicle call ALIVE_fnc_profileVehicleAssignmentGetEmptyPositions;
+    // asked for (a group placed with its own vehicle, or called back into it): the seats to fire from are given out too
+    if (_firingSeats) then {
+        private _class = _profileVehicle select 2 select 11;
+        private _extra = (([_class, true] call ALIVE_fnc_configGetVehicleEmptyPositions) select 5) - (([_class] call ALIVE_fnc_configGetVehicleEmptyPositions) select 5);
+        if (_extra > 0) then { _emptyPositionData set [5, (_emptyPositionData select 5) + _extra] };
+    };
 
     /*
     ["used indexes:%1",_usedIndexes] call ALIVE_fnc_dump;

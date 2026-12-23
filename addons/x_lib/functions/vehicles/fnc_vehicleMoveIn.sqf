@@ -96,6 +96,30 @@ if (count _turret > 0) then {
     } forEach _turret;
 };
 
+// player turrets: the seats passengers can fire from go first: a man put in as plain cargo can be given one of them, and the man it is
+// for then finds it taken and stays out
+private _ffv = _assignments select 5;
+
+if (count _ffv > 0) then {
+    // get turrets for this class ignoring gunner and commander turrets
+    private _turrets = [typeOf _vehicle, true, true, false, true, true] call ALIVE_fnc_configGetVehicleTurretPositions;
+    // seats that open only with a door or cover come last: the count leaves them out when it is asked for firing seats
+    _turrets = (_turrets select { getText (([_vehicle, _x] call CBA_fnc_getTurret) >> "enabledByAnimationSource") != "" }) + (_turrets select { getText (([_vehicle, _x] call CBA_fnc_getTurret) >> "enabledByAnimationSource") == "" });
+
+    {
+        if (_turrets isEqualTo []) exitWith {};
+
+        private _turretPath = _turrets deleteAt ((count _turrets) - 1);
+        if (local _x) then {
+            _x assignAsTurret [_vehicle, _turretPath];
+            _x moveInTurret [_vehicle, _turretPath];
+        } else {
+            [_x, [_vehicle, _turretPath]] remoteExecCall ["assignAsTurret", _x];
+            [_x, [_vehicle, _turretPath]] remoteExecCall ["moveInTurret", _x];
+        };
+    } forEach _ffv;
+};
+
 // cargo
 private _cargo = _assignments select 4;
 {
@@ -109,27 +133,6 @@ private _cargo = _assignments select 4;
         };
     };
 } forEach _cargo;
-
-// player turrets
-_turret = _assignments select 5;
-
-if (count _turret > 0) then {
-    // get turrets for this class ignoring gunner and commander turrets
-    private _turrets = [typeOf _vehicle, true, true, false, true, true] call ALIVE_fnc_configGetVehicleTurretPositions;
-
-    {
-        if (_turrets isEqualTo []) exitWith {};
-
-        private _turretPath = _turrets deleteAt ((count _turrets) - 1);
-        if (local _x) then {
-            _x assignAsTurret [_vehicle, _turretPath];
-            _x moveInTurret [_vehicle, _turretPath];
-        } else {
-            [_x, [_vehicle, _turretPath]] remoteExecCall ["assignAsTurret", _x];
-            [_x, [_vehicle, _turretPath]] remoteExecCall ["moveInTurret", _x];
-        };
-    } forEach _turret;
-};
 
 // A light static weapon (a Stinger or Igla tripod) is often knocked over by its own crewman,
 // who is created where it stands; he then can't get into a gun on its side and stands next to

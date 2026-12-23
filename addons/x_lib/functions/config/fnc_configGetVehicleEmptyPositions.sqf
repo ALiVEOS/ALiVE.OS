@@ -9,6 +9,8 @@ Get an array of empty positions for the vehicle from config
 
 Parameters:
 String - The vehicle class name
+Boolean - Also count the seats passengers can fire from that are marked dontCreateAI (every vanilla
+          CargoTurret is). Optional, default false; never for armour (Tank, Wheeled_APC_F)
 
 Returns:
 Array of empty positions [driver, gunner, commander, turretsEmpty, cargo]
@@ -24,18 +26,21 @@ See Also:
 
 Author:
 Wolffy.au
+Jman
 ---------------------------------------------------------------------------- */
 
 private ["_vehicle","_positions","_class","_turretEmptyCount","_playerTurretEmptyCount","_findRecurse","_turrets","_vehicleKind","_showAsCargoStatus"];
 
 _vehicle = _this select 0;
+private _firing = (_this param [1, false]) && {!(_vehicle isKindOf "Tank")} && {!(_vehicle isKindOf "Wheeled_APC_F")};
+private _cacheKey = [_vehicle, _vehicle + "|firing"] select _firing;
 
 if (isNil "ALiVE_configVehicleEmptyPositionsCache") then {
     ALiVE_configVehicleEmptyPositionsCache = createHashMap;
 };
 
-if (_vehicle in ALiVE_configVehicleEmptyPositionsCache) exitWith {
-    +(ALiVE_configVehicleEmptyPositionsCache get _vehicle)
+if (_cacheKey in ALiVE_configVehicleEmptyPositionsCache) exitWith {
+    +(ALiVE_configVehicleEmptyPositionsCache get _cacheKey)
 };
 
 _positions = [0,0,0,0,0,0];
@@ -76,6 +81,12 @@ _findRecurse = {
             if (isClass (_x >> "Turrets")) then {
                 _x call _findRecurse;
             };
+        } else {
+            // asked for: a seat a passenger can fire from is marked dontCreateAI, but a man can be put in it like any
+            // other, unless it opens only with a door or cover. Static weapons count theirs below as before
+            if (_firing && {getNumber (_x >> "showAsCargo") == 1} && {getNumber (_x >> "isPersonTurret") == 1} && {getText (_x >> "enabledByAnimationSource") == ""}) then {
+                _playerTurretEmptyCount = _playerTurretEmptyCount + 1;
+            };
         };
     } forEach ("true" configClasses (_this >> "Turrets")); // mimic BIS_fnc_crewCount (this skips over the inherited MainTurret which is good :))
 };
@@ -97,6 +108,6 @@ _positions set [3, _turretEmptyCount];
 _positions set [4, getNumber(_class >> "transportSoldier")];
 _positions set [5, _playerTurretEmptyCount];
 
-ALiVE_configVehicleEmptyPositionsCache set [_vehicle, +_positions];
+ALiVE_configVehicleEmptyPositionsCache set [_cacheKey, +_positions];
 
 _positions;

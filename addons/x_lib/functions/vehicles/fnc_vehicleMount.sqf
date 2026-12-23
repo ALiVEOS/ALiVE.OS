@@ -24,6 +24,7 @@ See Also:
 
 Author:
 ARJay
+Jman
 ---------------------------------------------------------------------------- */
 
 params ["_assignments","_vehicle"];
@@ -64,18 +65,14 @@ if (_turretAssignments isnotequalto []) then {
     } forEach _turretAssignments;
 };
 
-// cargo
-private _cargo = _assignments select 4;
-{
-    _x assignAsCargo _vehicle;
-    [_x] orderGetIn true;
-} forEach _cargo;
-
-// player turrets
+// player turrets: the seats passengers can fire from go first: a man told in as plain cargo can be given one of
+// them, and the man it is for then finds it taken and stays out
 private _playerTurretAssignments = _assignments select 5;
 if (_playerTurretAssignments isnotequalto []) then {
     // get turrets for this class ignoring gunner and commander turrets
     private _turrets = [typeOf _vehicle, true, true, false, true, true] call ALIVE_fnc_configGetVehicleTurretPositions;
+    // seats that open only with a door or cover come last: the count leaves them out when it is asked for firing seats
+    _turrets = (_turrets select { getText (([_vehicle, _x] call CBA_fnc_getTurret) >> "enabledByAnimationSource") != "" }) + (_turrets select { getText (([_vehicle, _x] call CBA_fnc_getTurret) >> "enabledByAnimationSource") == "" });
 
     {
         if (_turrets isEqualTo []) exitWith {};
@@ -85,3 +82,10 @@ if (_playerTurretAssignments isnotequalto []) then {
         [_x] orderGetIn true;
     } forEach _playerTurretAssignments;
 };
+
+// cargo
+private _cargo = _assignments select 4;
+{
+    _x assignAsCargo _vehicle;
+    [_x] orderGetIn true;
+} forEach _cargo;

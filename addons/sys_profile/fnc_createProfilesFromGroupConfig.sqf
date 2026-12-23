@@ -398,7 +398,8 @@ if(count _config > 0) then {
     // the rest of the group rides in each vehicle's free seats in turn (every turn used to
     // offer only the last vehicle's, so the others went empty)
     {
-        [_profileEntity,_x,true] call ALIVE_fnc_createProfileVehicleAssignment;
+        // the seats they can fire from too: a 13-man group in a Tempest had a man left over
+        [_profileEntity,_x,true,true] call ALIVE_fnc_createProfileVehicleAssignment;
     } forEach _vehicleProfiles;
     };
 
