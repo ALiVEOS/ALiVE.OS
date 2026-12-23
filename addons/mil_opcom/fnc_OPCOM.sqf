@@ -5924,8 +5924,42 @@ switch (_operation) do {
             [_profile, "addVehicleAssignment", _new] call ALIVE_fnc_profileEntity;
             [_vp, "addVehicleAssignment", _new] call ALIVE_fnc_profileVehicle;
             if (_men isNotEqualTo []) then {
-                private _get = { { unassignVehicle _x; [_x] allowGetIn false; [_x] orderGetIn false } forEach _this };
-                if (local (_men select 0)) then { _men call _get } else { [_men, _get] remoteExec ["call", _men select 0] };
+                // and on a headless client the vehicle waits where it stands until they are out: there it drove on while they were
+                // told to get out, and they stayed aboard (on the server it stops for them by itself). It is let go after 30 s at the
+                // latest, or when they are out or it is gone, wherever it is by then; the server lets it go too after 40 s, in case
+                // the headless client is gone in between
+                // lets the vehicle go, from wherever it runs: speed and the held driver's path planning back, once
+                private _release = {
+                    params ["_veh", "_driver"];
+                    if (!isNull _veh && {_veh getVariable ["ALiVE_OPCOM_dismountHold", false]}) then {
+                        _veh setVariable ["ALiVE_OPCOM_dismountHold", nil, true];
+                        if (local _veh) then { _veh forceSpeed -1 } else { [_veh, -1] remoteExecCall ["forceSpeed", _veh] };
+                    };
+                    if (!isNull _driver && {_driver getVariable ["ALiVE_OPCOM_dismountHold", false]}) then {
+                        _driver setVariable ["ALiVE_OPCOM_dismountHold", nil, true];
+                        if (local _driver) then { _driver enableAI "PATH" } else { [_driver, "PATH"] remoteExecCall ["enableAI", _driver] };
+                    };
+                };
+                private _get = {
+                    params ["_men", "_veh", "_release"];
+                    { unassignVehicle _x; [_x] allowGetIn false; [_x] orderGetIn false } forEach _men;
+                    if (isServer || {isNull _veh} || {!local _veh} || {(_men findIf { objectParent _x == _veh }) < 0}) exitWith {};
+                    // slowing it is not enough (it reversed on): its driver stops planning a path until then
+                    private _driver = driver _veh;
+                    _veh forceSpeed 0;
+                    _veh setVariable ["ALiVE_OPCOM_dismountHold", true, true];
+                    if (!isNull _driver && {local _driver}) then { _driver disableAI "PATH"; _driver setVariable ["ALiVE_OPCOM_dismountHold", true, true] };
+                    [_veh, _driver, _men, time, _release] spawn {
+                        params ["_veh", "_driver", "_men", "_t0", "_release"];
+                        waitUntil { sleep 1; time - _t0 > 30 || {!alive _veh} || {(_men findIf { alive _x && {objectParent _x == _veh} }) < 0} };
+                        [_veh, _driver] call _release;
+                    };
+                };
+                private _ride = _vp select 2 select 10;
+                if (local (_men select 0)) then { [_men, _ride, _release] call _get } else {
+                    [[_men, _ride, _release], _get] remoteExec ["call", _men select 0];
+                    [{ params ["_veh", "_driver", "_release"]; [_veh, _driver] call _release }, [_ride, driver _ride, _release], 40] call CBA_fnc_waitAndExecute;
+                };
             };
             _out append ((_seats select 4) + (_seats select 5));
         } forEach +(_profile select 2 select 8);
