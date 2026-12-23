@@ -933,6 +933,7 @@ class Mission
 			class Attributes
 			{
 				skill=0.33333331;
+				init="if (isServer) then { this setPosATL [(getPosATL this) select 0, (getPosATL this) select 1, 0] };";
 			};
 			id=192;
 			type="B_Heli_Light_01_F";
