@@ -103,6 +103,41 @@ PREPMAIN(ZEUSinit);
     [{ ["attach", [group _this]] call ALiVE_fnc_lambs }, _unit, 2] call CBA_fnc_waitAndExecute;
 }, true] call CBA_fnc_addClassEventHandler;
 
+// A man moved to a headless client while he sits in a land vehicle can keep, on that machine, the place he was at when
+// he was moved: he rides along with the vehicle, but when he gets out he is standing where the vehicle was then,
+// hundreds of metres back. Where he arrives aboard, that place is noted; a man who gets out there (within 20 m) while
+// his vehicle is more than 100 m away is set down beside the vehicle, on dry ground. Nobody is put back in a seat,
+// players and men in a player's group are left alone, and the watch ends after his first get-out or when he moves on.
+["CAManBase", "Local", {
+    params ["_unit", "_local"];
+    private _eh = _unit getVariable ["ALiVE_HC_getOutEH", -1];
+    if (_eh >= 0) then { _unit removeEventHandler ["GetOutMan", _eh] };
+    _unit setVariable ["ALiVE_HC_getOutEH", nil];
+    _unit setVariable ["ALiVE_HC_arrivedAt", nil];
+    if (!_local || {isPlayer _unit} || {isPlayer leader _unit} || {isNull objectParent _unit} || {!(objectParent _unit isKindOf "LandVehicle")}) exitWith {};
+    _unit setVariable ["ALiVE_HC_arrivedAt", getPosASL _unit];
+    _unit setVariable ["ALiVE_HC_getOutEH", _unit addEventHandler ["GetOutMan", {
+        params ["_unit", "", "_vehicle"];
+        _unit removeEventHandler [_thisEvent, _thisEventHandler];
+        _unit setVariable ["ALiVE_HC_getOutEH", nil];
+        {
+            [{
+                params ["_unit", "_vehicle", "_last"];
+                private _at = _unit getVariable ["ALiVE_HC_arrivedAt", []];
+                if (_last) then { _unit setVariable ["ALiVE_HC_arrivedAt", nil] };
+                if (_at isEqualTo [] || {isNull _vehicle} || {!local _unit} || {!alive _unit} || {!isNull objectParent _unit} || {isPlayer _unit} || {isPlayer leader _unit}
+                    || {((getPosASL _unit) distance2D _at) > 20} || {(_unit distance2D _vehicle) < 100}) exitWith {};
+                // to one side of the vehicle, clear of a column behind it
+                private _spot = (_vehicle getRelPos [7 + random 4, selectRandom [90, 270] + random 40 - 20]) findEmptyPosition [0, 15, typeOf _unit];
+                if (_spot isEqualTo [] || {surfaceIsWater _spot}) exitWith {};
+                private _far = round (_unit distance2D _vehicle);
+                _unit setPos _spot;
+                ["ALiVE headless handover - %1 (%2) got out %3 m from its %4, at the spot it had when it was moved: set down beside the vehicle", _unit, typeOf _unit, _far, typeOf _vehicle] call ALiVE_fnc_dump;
+            }, [_unit, _vehicle, _x == 3], _x] call CBA_fnc_waitAndExecute;
+        } forEach [1, 3];
+    }]];
+}, true] call CBA_fnc_addClassEventHandler;
+
 // Work out where every airfield's runways, taxiways and parking are, once, on
 // the server, and broadcast the result, so that aircraft are not later parked or
 // routed across an active runway. Parking in particular is inferred rather than
