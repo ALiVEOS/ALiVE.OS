@@ -745,7 +745,7 @@ class Mission
 						class data
 						{
 							singleType="STRING";
-							value="Mapbag01";
+							value="Auto";
 						};
 					};
 				};
