@@ -661,7 +661,8 @@ class FSM
                                         precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
                                         condition=/*%FSM<CONDITION""">*/"_veh isKindOf ""UAV""" \n
                                          ""/*%FSM</CONDITION""">*/;
-                                        action=/*%FSM<ACTION""">*/"[_veh,_airport] call ALiVE_fnc_landAtRemote;"/*%FSM</ACTION""">*/;
+                                        action=/*%FSM<ACTION""">*/"// no airport on this map: it flies back to its stand, and NEO_fnc_casRearmService puts it there" \n
+                                         "if (_airport < 0) then { [_veh, _base] call ALiVE_fnc_doMoveRemote } else { [_veh,_airport] call ALiVE_fnc_landAtRemote };"/*%FSM</ACTION""">*/;
                                 };
                                 /*%FSM</LINK>*/
                                 /*%FSM<LINK "plane">*/
@@ -674,7 +675,8 @@ class FSM
                                         condition=/*%FSM<CONDITION""">*/"_veh isKindOf ""Plane""" \n
                                          ""/*%FSM</CONDITION""">*/;
                                         action=/*%FSM<ACTION""">*/"// a gunship is not told to land: from its orbit, and from 300 m on the approach too, it flew into the ground. NEO_fnc_casRearmService has it circle its base and puts it on its stand from there" \n
-                                         "if (_gunshipHome isEqualTo []) then { _veh landAt _airport };" \n
+                                         "// with no airport on this map a plane flies back to its stand, and the same service puts it there" \n
+                                         "if (_gunshipHome isEqualTo []) then { if (_airport < 0) then { [_veh, _base] call ALiVE_fnc_doMoveRemote } else { _veh landAt _airport } };" \n
                                          "_veh setSpeedmode ""LIMITED"";" \n
                                          ""/*%FSM</ACTION""">*/;
                                 };
