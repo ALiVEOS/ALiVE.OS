@@ -37,7 +37,7 @@
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ADMINACTIONS_OPTIONS_COMMENT">
     <English>Adjust ALiVE module settings, i.e. debug, as necessary</English>
-	<Chinesesimp>当必要时,调整ALIVE模快设置,即调试排错(debug)</Chinesesimp>
+	<Chinesesimp>当必要时,调整ALIVE模块设置,即调试排错(debug)</Chinesesimp>
     <Spanish>Ajusta los parámetros de los módulos de ALiVE, como la depuración, según sea necesario</Spanish>
     <Chinese>視需要調整 ALiVE 模組設定，例如除錯</Chinese>
     <French>Ajustez au besoin les réglages des modules ALiVE, par exemple le débogage</French>
@@ -258,7 +258,7 @@
 <Key ID="STR_ALIVE_ADMINACTIONS_FIELDWORKS_PERMISSIONS_COMMENT">
     <English>Choose who can dig trenches and who can fill them in, for every player, from anywhere on the map</English>
     <Chinese>從地圖任何地方選擇誰可挖掘戰壕、誰可填平戰壕，適用於所有玩家</Chinese>
-    <Chinesesimp>从地图任何地方选择谁可挖掘壕沟、谁可填平壕沟，适用于所有玩家</Chinesesimp>
+    <Chinesesimp>从地图任何地方选择谁可挖掘战壕、谁可填平战壕，适用于所有玩家</Chinesesimp>
     <Spanish>Elige quién puede cavar trincheras y quién puede rellenarlas, para todos los jugadores, desde cualquier punto del mapa</Spanish>
     <French>Choisissez qui peut creuser des tranchées et qui peut les combler, pour tous les joueurs, depuis n'importe où sur la carte</French>
     <Portuguese>Escolha quem pode cavar trincheiras e quem pode tapá-las, para todos os jogadores, a partir de qualquer ponto do mapa</Portuguese>

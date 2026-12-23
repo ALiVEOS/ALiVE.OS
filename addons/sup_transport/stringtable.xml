@@ -186,7 +186,7 @@
 <Key ID="STR_ALIVE_TRANSPORT_LOGISTICS_DESC">
     <English>When enabled, this asset will request resupply from LOGCOM when ammo, fuel, or damage thresholds are reached. Each resupply draws from the Military Logistics force pool - the same pool used for OPCOM reinforcements. Requires a Military Logistics module.</English>
     <Chinese>啟用後，當彈藥、油料或損傷達到門檻時，此資產會向 LOGCOM 請求補給。每次補給都會從軍事後勤兵力池扣抵 -- 與 OPCOM 增援共用同一兵力池。需要一個軍事後勤模組。</Chinese>
-    <Chinesesimp>启用后,当弹药、燃料或损伤达到阈值时,该单位将向 LOGCOM 请求补给。每次补给都从军事后勤力量池中抽取——与 OPCOM 增援使用的是同一力量池。需要一个军事后勤模块。</Chinesesimp>
+    <Chinesesimp>启用后,当弹药、燃料或损伤达到阈值时,该单位将向 LOGCOM 请求补给。每次补给都从军事后勤兵力池中抽取——与 OPCOM 增援使用的是同一兵力池。需要一个军事后勤模块。</Chinesesimp>
     <Spanish>Cuando está activado, este activo solicitará reabastecimiento a LOGCOM al alcanzar los umbrales de munición, combustible o daño. Cada reabastecimiento se extrae del fondo de fuerzas de la Logística Militar, el mismo fondo usado para los refuerzos de OPCOM. Requiere un módulo de Logística Militar.</Spanish>
     <French>Une fois activé, cet élément demandera un ravitaillement au LOGCOM lorsque les seuils de munitions, de carburant ou de dommages sont atteints. Chaque ravitaillement puise dans le pool de forces de la Logistique militaire - le même pool que celui utilisé pour les renforts OPCOM. Nécessite un module Logistique militaire.</French>
     <Portuguese>Quando ativado, este ativo solicitará ressuprimento ao LOGCOM quando os limiares de munição, combustível ou dano forem atingidos. Cada ressuprimento é retirado do conjunto de forças da Logística Militar - o mesmo conjunto usado para reforços do OPCOM. Requer um módulo de Logística Militar.</Portuguese>

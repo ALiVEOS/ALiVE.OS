@@ -812,10 +812,10 @@
     <English>Needs Preparation Tasks and Tasks Only Against Known Enemy. When the players' reconnaissance has reported, they choose from the OPCOM Orders menu (it needs the C2ISTAR item): take the targets themselves, with further preparation tasks against any vehicles and emplacements, or hand them to the commander, which sends its own units against up to four of the targets still alive that its units can reach, while the players stay in overwatch. The assault waits up to 5 minutes for those units. Nothing found, nothing asked. No answer by the Preparation Timeout counts as handing over. With Military AI Commander Artillery present, the commander may also call fire on the targets.</English>
     <Chinesesimp>需要开启“准备任务”和“仅针对已知敌人派任务”。玩家的侦察汇报后，他们从“OPCOM 命令”菜单中选择（需要 C2ISTAR 物品）：自己拿下目标，并针对载具和炮位追加准备任务；或把目标交给指挥官，指挥官派自己的单位攻击其中最多四个仍存活且其单位能够到达的目标，玩家则担任掩护观察。突击最多等这些单位 5 分钟。什么都没发现就不询问。到“准备超时”仍无回应视为移交。如果有“AI指挥官炮兵”，指挥官还可能呼叫炮击这些目标。</Chinesesimp>
     <Chinese>需要準備任務和僅針對已知敵人的任務。玩家偵察回報後，可從 OPCOM 命令選單（需要 C2ISTAR 物品）選擇：自己拿下目標，並對任何載具和陣地追加準備任務；或交給指揮官，由它派自己的部隊攻擊最多四個仍存活且部隊到得了的目標，玩家在旁掩護監視。突擊最多等那些部隊 5 分鐘。什麼都沒發現就不會詢問。在準備逾時前未回覆視為交給指揮官。若有軍事 AI 指揮官砲兵，指揮官也可能對目標呼叫火力。</Chinese>
-    <Spanish>Necesita Tareas de preparación antes de atacar y «Solo contra enemigos conocidos». Cuando el reconocimiento de los jugadores ha informado, eligen desde el menú OPCOM Orders (requiere el objeto C2ISTAR): encargarse ellos de los objetivos, con más tareas de preparación contra vehículos y emplazamientos, o dejárselos al comandante, que envía sus propias unidades contra hasta cuatro de los objetivos aún vivos a los que puedan llegar, mientras los jugadores se quedan en observación. El asalto espera hasta 5 minutos a esas unidades. Si no se encuentra nada, no se pregunta nada. No responder antes del Tiempo límite de preparación cuenta como dejárselos. Si está el Comandante de IA militar de artillería, el comandante también puede pedir fuego sobre los objetivos.</Spanish>
+    <Spanish>Necesita Tareas de preparación antes de atacar y «Solo contra enemigos conocidos». Cuando el reconocimiento de los jugadores ha informado, eligen desde el menú OPCOM Orders (requiere el objeto C2ISTAR): encargarse ellos de los objetivos, con más tareas de preparación contra vehículos y emplazamientos, o dejárselos al comandante, que envía sus propias unidades contra hasta cuatro de los objetivos aún vivos a los que puedan llegar, mientras los jugadores se quedan en observación. El asalto espera hasta 5 minutos a esas unidades. Si no se encuentra nada, no se pregunta nada. No responder antes del Tiempo límite de preparación cuenta como dejárselos. Si está el Comandante IA militar de artillería, el comandante también puede pedir fuego sobre los objetivos.</Spanish>
     <French>Nécessite Tâches de préparation avant attaques et Tâches seulement sur ennemi connu. Quand la reconnaissance des joueurs a rendu compte, ils choisissent dans le menu OPCOM Orders (il faut l'objet C2ISTAR): s'occuper eux-mêmes des cibles, avec de nouvelles tâches de préparation contre les véhicules et emplacements, ou les confier au commandant, qui envoie ses propres unités contre quatre des cibles encore en vie au plus que ses unités peuvent atteindre, pendant que les joueurs restent en appui. L'assaut attend ces unités 5 minutes au plus. Rien trouvé, rien demandé. Sans réponse avant le Délai de préparation, la mission revient au commandant. Avec Commandant IA militaire - Artillerie présent, le commandant peut aussi demander des tirs sur les cibles.</French>
     <Portuguese>Precisa de Tarefas de preparação e Tarefas só contra inimigo conhecido. Quando o reconhecimento dos jogadores é informado, eles escolhem no menu OPCOM Orders (precisa do item C2ISTAR): eliminar os alvos eles mesmos, com mais tarefas de preparação contra quaisquer veículos e posições, ou entregá-los ao comandante, que envia suas próprias unidades contra até quatro dos alvos ainda vivos que elas consigam alcançar, enquanto os jogadores ficam em cobertura. O assalto espera até 5 minutos por essas unidades. Nada encontrado, nada perguntado. Sem resposta até o Tempo limite de preparação, os alvos são considerados entregues. Com Comandante IA militar - Artilharia presente, o comandante também pode pedir fogo sobre os alvos.</Portuguese>
-    <Russian>Нужны подготовительные задачи и «Задачи по известному врагу». Когда разведка игроков доложила, они выбирают в меню «Приказы OPCOM» (нужен предмет C2ISTAR): взять цели самим, с дополнительными подготовительными задачами против любой техники и позиций, или передать их командиру, который отправит свои подразделения против не более четырёх уцелевших целей, до которых они могут добраться, а игроки останутся в прикрытии. Штурм ждёт эти подразделения до 5 минут. Если ничего не найдено, ничего не спрашивают. Нет ответа до тайм-аута подготовки считается передачей командиру. При наличии «Модуля ИИ-командующего: Артиллерия» командир может также вызвать огонь по целям.</Russian>
+    <Russian>Нужны подготовительные задачи и «Задачи по известному врагу». Когда разведка игроков доложила, они выбирают в меню «Приказы OPCOM» (нужен предмет C2ISTAR): взять цели самим, с дополнительными подготовительными задачами против любой техники и позиций, или передать их командиру, который отправит свои подразделения против не более четырёх уцелевших целей, до которых они могут добраться, а игроки останутся в прикрытии. Штурм ждёт эти подразделения до 5 минут. Если ничего не найдено, ничего не спрашивают. Нет ответа до тайм-аута подготовки считается передачей командиру. При наличии «Модуля ИИ-командира: Артиллерия» командир может также вызвать огонь по целям.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_OPCOM_PREP_PLAYER_TIMING">
@@ -2643,10 +2643,10 @@
     <English>With a Military AI Commander Artillery module or a Military Air Component Commander in the mission, the commander calls for fire on an objective's defenders before it sends its groups in to take it, once its scouts have found the enemy there, and the assault waits two and a half minutes first. The artillery module decides whether a battery answers, by its own settings: in range, with rounds, off its cooldown, enough enemy there (a lone group may not be fired on) and its friendly check. Its guns answer these calls ahead of the commander's other calls for fire while they are busy. The Air Component Commander is asked for close air support on the same defenders, and decides itself whether to send it.</English>
     <Chinesesimp>当任务中有“AI指挥官炮兵”模块或军事空中部队指挥官时，指挥官在派小组夺取目标前，一旦侦察兵在那里发现敌人，就呼叫火力打击守军，突击先等两分半钟。炮兵模块按自己的设置决定炮兵连是否响应：在射程内、有弹药、冷却结束、该处敌人足够多（落单的小组可能不打）以及友军检查。火炮正忙时会优先响应这类呼叫而非指挥官的其他火力呼叫。空中部队指挥官会被请求对同一批守军进行近距空中支援，是否派出由它自己决定。</Chinesesimp>
     <Chinese>任務中若有軍事 AI 指揮官砲兵模組或軍事空軍部隊指揮官，指揮官在偵察兵發現目標上的敵人後，會先呼叫火力打擊守軍，再派小隊攻佔，突擊先等兩分半鐘。砲兵模組依自身設定決定砲兵連是否回應：射程內、有彈藥、不在冷卻、敵人足夠（落單小隊可能不射擊）以及友軍誤傷檢查。忙碌時，其火砲優先回應這類呼叫，先於指揮官其他火力呼叫。空軍部隊指揮官會被請求對同一批守軍提供近距空中支援，是否派出由它自己決定。</Chinese>
-    <Spanish>Con un módulo Comandante de IA militar de artillería o un Comandante del componente aéreo militar en la misión, el comandante pide fuego sobre los defensores de un objetivo antes de enviar sus grupos a tomarlo, cuando sus exploradores han encontrado al enemigo allí, y el asalto espera antes dos minutos y medio. El módulo de artillería decide si responde una batería, según sus propios ajustes: al alcance, con munición, sin tiempo de espera, con suficientes enemigos (puede que no se dispare a un grupo aislado) y con su comprobación de aliados. Sus cañones atienden estas llamadas antes que las demás peticiones de fuego del comandante mientras están ocupados. Se pide apoyo aéreo cercano al Comandante del componente aéreo sobre los mismos defensores, y él decide si lo envía.</Spanish>
+    <Spanish>Con un módulo Comandante IA militar de artillería o un Comandante del componente aéreo militar en la misión, el comandante pide fuego sobre los defensores de un objetivo antes de enviar sus grupos a tomarlo, cuando sus exploradores han encontrado al enemigo allí, y el asalto espera antes dos minutos y medio. El módulo de artillería decide si responde una batería, según sus propios ajustes: al alcance, con munición, sin tiempo de espera, con suficientes enemigos (puede que no se dispare a un grupo aislado) y con su comprobación de aliados. Sus cañones atienden estas llamadas antes que las demás peticiones de fuego del comandante mientras están ocupados. Se pide apoyo aéreo cercano al Comandante del componente aéreo sobre los mismos defensores, y él decide si lo envía.</Spanish>
     <French>Avec un module Commandant IA militaire - Artillerie ou un Commandant de la composante aérienne militaire dans la mission, le commandant demande des tirs sur les défenseurs d'un objectif avant d'envoyer ses groupes le prendre, une fois que ses éclaireurs y ont trouvé l'ennemi, et l'assaut attend d'abord deux minutes et demie. Le module d'artillerie décide si une batterie répond, selon ses propres réglages: à portée, avec des obus, hors temps de recharge, assez d'ennemis sur place (un groupe isolé peut ne pas être visé) et sa vérification des alliés. Ses pièces répondent à ces demandes avant les autres demandes de tir du commandant tant qu'elles sont occupées. Le commandant de la composante aérienne reçoit une demande d'appui aérien rapproché sur les mêmes défenseurs et décide lui-même s'il l'envoie.</French>
     <Portuguese>Com um módulo Comandante IA militar - Artilharia ou um Comandante do componente aéreo militar na missão, o comandante pede fogo sobre os defensores de um objetivo antes de enviar seus grupos para tomá-lo, quando os batedores tiverem encontrado o inimigo lá, e o assalto espera dois minutos e meio antes. O módulo de artilharia decide se uma bateria atende, pelas próprias configurações: no alcance, com munição, fora do tempo de espera, inimigos suficientes lá (um grupo sozinho pode não ser alvejado) e a verificação de aliados. As peças dele atendem esses pedidos antes dos outros pedidos de fogo do comandante quando estão ocupadas. Ao Comandante do componente aéreo é pedido apoio aéreo aproximado sobre os mesmos defensores, e ele mesmo decide se o envia.</Portuguese>
-    <Russian>Если в миссии есть «Модуль ИИ-командующего: Артиллерия» или командующий военно-воздушным компонентом, командир вызывает огонь по защитникам объекта, прежде чем отправить группы на захват, как только разведка нашла там врага, а штурм сначала ждёт две с половиной минуты. Артиллерийский модуль сам решает по своим настройкам, ответит ли батарея: в досягаемости, с боеприпасами, не на перезарядке, достаточно врагов (по одиночной группе могут не стрелять) и проверка своих. Пока орудия заняты, эти вызовы идут впереди других вызовов огня от командира. У командующего воздушным компонентом запрашивают непосредственную авиационную поддержку по тем же защитникам, и он сам решает, отправлять ли её.</Russian>
+    <Russian>Если в миссии есть «Модуль ИИ-командира: Артиллерия» или командующий военно-воздушным компонентом, командир вызывает огонь по защитникам объекта, прежде чем отправить группы на захват, как только разведка нашла там врага, а штурм сначала ждёт две с половиной минуты. Артиллерийский модуль сам решает по своим настройкам, ответит ли батарея: в досягаемости, с боеприпасами, не на перезарядке, достаточно врагов (по одиночной группе могут не стрелять) и проверка своих. Пока орудия заняты, эти вызовы идут впереди других вызовов огня от командира. У командующего воздушным компонентом запрашивают непосредственную авиационную поддержку по тем же защитникам, и он сам решает, отправлять ли её.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_OPCOM_FLANKING">
@@ -2705,7 +2705,7 @@
     <Spanish>El comandante envía drones de ataque de un solo uso, como el Shahed, contra los enemigos que conoce. El dron llega bajo y en línea recta, se le puede oír y derribar, y explota en el objetivo. No necesita los módulos de artillería militar ni de IED militares.\nPocos: 1 en el aire a la vez, 1 por ataque, 1 de cada 4 peticiones de artillería.\nNormal: 2 en el aire a la vez, 2 por ataque, 1 de cada 3 peticiones.\nMuchos: 3 en el aire a la vez, 3 por ataque, 1 de cada 2 peticiones.\nSe mantienen a 200 m de su propio bando y a 50 m de los civiles. No se puede activar durante la misión. Por defecto: Ninguno.</Spanish>
     <French>Le commandant envoie des drones d'attaque à usage unique, comme le Shahed, sur les ennemis qu'il connaît. Le drone arrive bas et en ligne droite, on peut l'entendre et l'abattre, et il explose sur sa cible. Les modules d'artillerie militaire et d'IED militaires ne sont pas nécessaires.\nPeu: 1 en vol à la fois, 1 par attaque, 1 demande d'artillerie sur 4.\nNormal: 2 en vol à la fois, 2 par attaque, 1 demande sur 3.\nBeaucoup: 3 en vol à la fois, 3 par attaque, 1 demande sur 2.\nIls restent à 200 m de leur propre camp et à 50 m des civils. Impossible à activer en cours de mission. Par défaut: Aucun.</French>
     <Portuguese>O comandante envia drones de ataque de uso único, como o Shahed, contra os inimigos que conhece. O drone chega baixo e em linha reta, pode ser ouvido e abatido, e explode no alvo. Não precisa dos módulos de artilharia militar nem de IED militares.\nPoucos: 1 no ar de cada vez, 1 por ataque, 1 em cada 4 pedidos de artilharia.\nNormal: 2 no ar ao mesmo tempo, 2 por ataque, 1 em cada 3 pedidos.\nMuitos: 3 no ar ao mesmo tempo, 3 por ataque, 1 em cada 2 pedidos.\nMantêm-se a 200 m do seu próprio lado e a 50 m dos civis. Não pode ser ativado durante a missão. Padrão: Nenhum.</Portuguese>
-    <Russian>Командир отправляет одноразовые ударные дроны, например Shahed, по известным ему врагам. Дрон летит низко и по прямой, его можно услышать и сбить, и он взрывается на цели. Модули «Модуль ИИ-командующего: Артиллерия» и «Военная угроза СВУ» не нужны.\nМало: 1 в воздухе одновременно, 1 на каждую атаку, 1 из 4 запросов артиллерии.\nОбычно: 2 в воздухе одновременно, 2 на каждую атаку, 1 из 3 запросов.\nМного: 3 в воздухе одновременно, 3 на каждую атаку, 1 из 2 запросов.\nДроны не бьют ближе 200 м к своим и 50 м к гражданским. Включить во время миссии нельзя. По умолчанию: Нет.</Russian>
+    <Russian>Командир отправляет одноразовые ударные дроны, например Shahed, по известным ему врагам. Дрон летит низко и по прямой, его можно услышать и сбить, и он взрывается на цели. Модули «Модуль ИИ-командира: Артиллерия» и «Военная угроза СВУ» не нужны.\nМало: 1 в воздухе одновременно, 1 на каждую атаку, 1 из 4 запросов артиллерии.\nОбычно: 2 в воздухе одновременно, 2 на каждую атаку, 1 из 3 запросов.\nМного: 3 в воздухе одновременно, 3 на каждую атаку, 1 из 2 запросов.\nДроны не бьют ближе 200 м к своим и 50 м к гражданским. Включить во время миссии нельзя. По умолчанию: Нет.</Russian>
 </Key>
 <Key ID="STR_ALIVE_OPCOM_STRIKEDRONES_NONE">
     <English>None</English>
@@ -2760,7 +2760,7 @@
     <Spanish>Por su cuenta: contra el mayor grupo de enemigos que conoce el comandante. No repite un lugar atacado en los últimos 30 minutos mientras haya otro objetivo.\nCompartir con la artillería: los drones atienden parte de las peticiones de artillería del comandante y las que ningún cañón puede atender. Necesita un módulo de artillería militar.\nCon los ataques: contra enemigos en un objetivo que el comandante está atacando. Los drones pequeños de «Apoyo de drones» siguen volando si está activado.\nTodo: las tres.</Spanish>
     <French>Seuls: sur le plus grand groupe d'ennemis connu du commandant. Un endroit frappé dans les 30 dernières minutes est laissé tranquille tant qu'il existe une autre cible.\nPartage avec l'artillerie: les drones prennent une partie des demandes d'artillerie du commandant, et celles auxquelles aucun canon ne peut répondre. Nécessite un module d'artillerie militaire.\nAvec les attaques: sur les ennemis présents sur un objectif que le commandant attaque. Les petits drones de « Appui par drones » volent toujours si cette option est activée.\nTout: les trois.</French>
     <Portuguese>Por conta própria: contra o maior grupo de inimigos que o comandante conhece. Um local atingido nos últimos 30 minutos é deixado em paz enquanto houver outro alvo.\nCompartilhar com a artilharia: os drones ficam com parte dos pedidos de artilharia do comandante e com os que nenhuma peça pode atender. Precisa de um módulo de artilharia militar.\nCom os ataques: contra inimigos num objetivo que o comandante está atacando. Os drones pequenos de «Apoio de drones» continuam a voar se estiver ativo.\nTudo: as três.</Portuguese>
-    <Russian>Самостоятельно: по самой большой группе врагов, известной командиру. Место, по которому били за последние 30 минут, не трогают, пока есть другая цель.\nВместе с артиллерией: дроны берут часть запросов командира к артиллерии и те, на которые не может ответить ни одно орудие. Нужен модуль «Модуль ИИ-командующего: Артиллерия».\nВместе с атаками: по врагам на объекте, который командир атакует. Малые дроны из настройки «Поддержка дронами» по-прежнему летают, если она включена.\nВсё сразу: все три способа.</Russian>
+    <Russian>Самостоятельно: по самой большой группе врагов, известной командиру. Место, по которому били за последние 30 минут, не трогают, пока есть другая цель.\nВместе с артиллерией: дроны берут часть запросов командира к артиллерии и те, на которые не может ответить ни одно орудие. Нужен модуль «Модуль ИИ-командира: Артиллерия».\nВместе с атаками: по врагам на объекте, который командир атакует. Малые дроны из настройки «Поддержка дронами» по-прежнему летают, если она включена.\nВсё сразу: все три способа.</Russian>
 </Key>
 <Key ID="STR_ALIVE_OPCOM_STRIKEDRONEWHEN_OWN">
     <English>On their own</English>
@@ -2939,7 +2939,7 @@
     <Spanish>Marcadores de área en los que estos drones nunca atacan, con los nombres separados por comas. También se respetan los marcadores de lista negra del módulo de artillería militar del bando.</Spanish>
     <French>Marqueurs de zone où ces drones ne frappent jamais, noms séparés par des virgules. Les marqueurs de liste noire du module d'artillerie militaire du camp sont également respectés.</French>
     <Portuguese>Marcadores de área onde estes drones nunca atacam, com os nomes separados por vírgulas. Os marcadores da lista negra do módulo de artilharia militar do lado também são respeitados.</Portuguese>
-    <Russian>Маркеры областей, по которым эти дроны никогда не бьют, имена через запятую. Маркеры чёрного списка из модуля «Модуль ИИ-командующего: Артиллерия» этой стороны тоже соблюдаются.</Russian>
+    <Russian>Маркеры областей, по которым эти дроны никогда не бьют, имена через запятую. Маркеры чёрного списка из модуля «Модуль ИИ-командира: Артиллерия» этой стороны тоже соблюдаются.</Russian>
 </Key>
 <Key ID="STR_ALIVE_OPCOM_DISMOUNT">
     <English>Mech Inf Dismount</English>
@@ -3342,7 +3342,7 @@
 <Key ID="STR_ALIVE_FIELDWORKS_COMMENT">
     <English>Lets players dig trenches and fill them in, by the rules set here, and gives Zeus Dig Trench and Fill In Trench modules. Without this module nobody can.</English>
     <Chinese>讓玩家依此處的規則挖掘及填平戰壕，並為 Zeus 提供「挖掘戰壕」與「填平戰壕」模組。沒有此模組時無人可挖。</Chinese>
-    <Chinesesimp>让玩家按此处的规则挖掘和填平壕沟，并为宙斯提供“挖掘壕沟”和“填平壕沟”模块。没有此模块时无人可挖。</Chinesesimp>
+    <Chinesesimp>让玩家按此处的规则挖掘和填平战壕，并为宙斯提供“挖掘战壕”和“填平战壕”模块。没有此模块时无人可挖。</Chinesesimp>
     <Spanish>Permite a los jugadores cavar trincheras y rellenarlas según las reglas fijadas aquí, y da a Zeus los módulos Cavar trinchera y Rellenar trinchera. Sin este módulo nadie puede.</Spanish>
     <French>Permet aux joueurs de creuser des tranchées et de les reboucher selon les règles définies ici, et donne à Zeus les modules Creuser une tranchée et Reboucher une tranchée. Sans ce module, personne ne peut.</French>
     <Portuguese>Permite aos jogadores cavar trincheiras e tapá-las segundo as regras definidas aqui, e dá ao Zeus os módulos Cavar trincheira e Tapar trincheira. Sem este módulo ninguém pode.</Portuguese>
@@ -3353,7 +3353,7 @@
 <Key ID="STR_ALIVE_FIELDWORKS_USAGE">
     <English>Place one anywhere. Trenches are saved with the mission when mission saving is on, for a side with or without an AI Commander.</English>
     <Chinese>放置於任意位置。啟用任務存檔時，戰壕會隨任務一併存檔，無論陣營是否有 AI 指揮官。</Chinese>
-    <Chinesesimp>放置于任意位置。启用任务存档时，壕沟会随任务一并存档，无论阵营是否有 AI 指挥官。</Chinesesimp>
+    <Chinesesimp>放置于任意位置。启用任务存档时，战壕会随任务一并存档，无论阵营是否有 AI 指挥官。</Chinesesimp>
     <Spanish>Colócalo en cualquier sitio. Las trincheras se guardan con la misión cuando el guardado está activado, tenga o no el bando un Comandante IA.</Spanish>
     <French>Placez-le n'importe où. Les tranchées sont sauvegardées avec la mission quand la sauvegarde est activée, que le camp ait ou non un Commandant IA.</French>
     <Portuguese>Coloque-o em qualquer lugar. As trincheiras são salvas com a missão quando o salvamento está ativado, tenha ou não o lado um Comandante IA.</Portuguese>
@@ -3394,7 +3394,7 @@
 <Key ID="STR_ALIVE_FIELDWORKS_FILL_WHO_COMMENT">
     <English>Any ticked row lets a player fill a trench in, if they also pass the rank and condition below. Which trenches is set by Trenches They Can Fill In. Admins and Zeus can always fill in any trench.</English>
     <Chinese>勾選的任一項都允許玩家填平戰壕，但仍須符合下方的軍階與條件。可填平哪些戰壕由「可填平的戰壕」決定。管理員與 Zeus 一律可填平任何戰壕。</Chinese>
-    <Chinesesimp>勾选的任一项都允许玩家填平壕沟，但仍须符合下方的军衔和条件。可填平哪些壕沟由“可填平的壕沟”决定。管理员和宙斯始终可填平任何壕沟。</Chinesesimp>
+    <Chinesesimp>勾选的任一项都允许玩家填平战壕，但仍须符合下方的军衔和条件。可填平哪些战壕由“可填平的战壕”决定。管理员和宙斯始终可填平任何战壕。</Chinesesimp>
     <Spanish>Cualquier fila marcada deja a un jugador rellenar una trinchera, si además cumple el rango y la condición de abajo. Cuáles se fija en Trincheras que puede rellenar. Los administradores y Zeus siempre pueden rellenar cualquiera.</Spanish>
     <French>Toute ligne cochée permet à un joueur de reboucher une tranchée, s'il remplit aussi le grade et la condition ci-dessous. Lesquelles, c'est Tranchées rebouchables qui le dit. Les administrateurs et Zeus peuvent toujours reboucher n'importe laquelle.</French>
     <Portuguese>Qualquer linha marcada deixa um jogador tapar uma trincheira, se também cumprir a patente e a condição abaixo. Quais é definido em Trincheiras que pode tapar. Os administradores e o Zeus podem sempre tapar qualquer uma.</Portuguese>
@@ -3560,7 +3560,7 @@
 <Key ID="STR_ALIVE_FIELDWORKS_FILL_RANK_COMMENT">
     <English>A player below this rank can't fill a trench in.</English>
     <Chinese>低於此軍階的玩家無法填平戰壕。</Chinese>
-    <Chinesesimp>低于此军衔的玩家无法填平壕沟。</Chinesesimp>
+    <Chinesesimp>低于此军衔的玩家无法填平战壕。</Chinesesimp>
     <Spanish>Un jugador por debajo de este rango no puede rellenar una trinchera.</Spanish>
     <French>Un joueur sous ce grade ne peut pas reboucher une tranchée.</French>
     <Portuguese>Um jogador abaixo desta patente não pode tapar uma trincheira.</Portuguese>
@@ -3672,7 +3672,7 @@
 <Key ID="STR_ALIVE_FIELDWORKS_FILL_COND_COMMENT">
     <English>SQF run on the server with the player as _this. It must return true for them to fill a trench in. Leave it as true for no condition.</English>
     <Chinese>在伺服器上執行的 SQF，_this 為該玩家。必須回傳 true 玩家才能填平戰壕。不設條件請保留 true。</Chinese>
-    <Chinesesimp>在服务器上运行的 SQF，_this 为该玩家。必须返回 true 玩家才能填平壕沟。不设条件请保留 true。</Chinesesimp>
+    <Chinesesimp>在服务器上运行的 SQF，_this 为该玩家。必须返回 true 玩家才能填平战壕。不设条件请保留 true。</Chinesesimp>
     <Spanish>SQF ejecutado en el servidor con el jugador como _this. Debe devolver true para que pueda rellenar una trinchera. Déjalo en true para no poner condición.</Spanish>
     <French>SQF exécuté sur le serveur avec le joueur dans _this. Il doit renvoyer true pour qu'il puisse reboucher une tranchée. Laissez true pour aucune condition.</French>
     <Portuguese>SQF executado no servidor com o jogador como _this. Tem de devolver true para que possa tapar uma trincheira. Deixe true para não ter condição.</Portuguese>
@@ -3704,7 +3704,7 @@
 <Key ID="STR_ALIVE_FIELDWORKS_FILL_SCOPE">
     <English>Trenches They Can Fill In</English>
     <Chinese>可填平的戰壕</Chinese>
-    <Chinesesimp>可填平的壕沟</Chinesesimp>
+    <Chinesesimp>可填平的战壕</Chinesesimp>
     <Spanish>Trincheras que puede rellenar</Spanish>
     <French>Tranchées rebouchables</French>
     <Portuguese>Trincheiras que pode tapar</Portuguese>
@@ -3715,7 +3715,7 @@
 <Key ID="STR_ALIVE_FIELDWORKS_FILL_SCOPE_COMMENT">
     <English>Which trenches a player who may fill in can fill: only those they dug, any their side's players or Zeus dug, or any trench at all, the AI Commanders' and the mission's included.</English>
     <Chinese>可填平的玩家能填平哪些戰壕：僅自己挖的、己方玩家或 Zeus 挖的任何戰壕，或包括 AI 指揮官與任務本身的所有戰壕。</Chinese>
-    <Chinesesimp>可填平的玩家能填平哪些壕沟：仅自己挖的、己方玩家或宙斯挖的任何壕沟，或包括 AI 指挥官和任务本身的所有壕沟。</Chinesesimp>
+    <Chinesesimp>可填平的玩家能填平哪些战壕：仅自己挖的、己方玩家或宙斯挖的任何战壕，或包括 AI 指挥官和任务本身的所有战壕。</Chinesesimp>
     <Spanish>Qué trincheras puede rellenar un jugador autorizado: solo las suyas, cualquiera cavada por jugadores de su bando o Zeus, o cualquier trinchera, incluidas las de los Comandantes IA y la misión.</Spanish>
     <French>Quelles tranchées un joueur autorisé peut reboucher: seulement les siennes, toutes celles creusées par les joueurs de son camp ou Zeus, ou n'importe laquelle, y compris celles des Commandants IA et de la mission.</French>
     <Portuguese>Que trincheiras um jogador autorizado pode tapar: só as suas, qualquer uma cavada por jogadores do seu lado ou pelo Zeus, ou qualquer trincheira, incluindo as dos Comandantes IA e da missão.</Portuguese>
@@ -3746,7 +3746,7 @@
 <Key ID="STR_ALIVE_FIELDWORKS_FILL_SCOPE_ANY">
     <English>Any trench</English>
     <Chinese>任何戰壕</Chinese>
-    <Chinesesimp>任何壕沟</Chinesesimp>
+    <Chinesesimp>任何战壕</Chinesesimp>
     <Spanish>Cualquier trinchera</Spanish>
     <French>N'importe laquelle</French>
     <Portuguese>Qualquer trincheira</Portuguese>
@@ -3757,7 +3757,7 @@
 <Key ID="STR_ALIVE_FIELDWORKS_LENGTH">
     <English>Trench Length (m)</English>
     <Chinese>戰壕長度 (m)</Chinese>
-    <Chinesesimp>壕沟长度 (m)</Chinesesimp>
+    <Chinesesimp>战壕长度 (m)</Chinesesimp>
     <Spanish>Longitud de trinchera (m)</Spanish>
     <French>Longueur de tranchée (m)</French>
     <Portuguese>Comprimento da trincheira (m)</Portuguese>
@@ -3768,7 +3768,7 @@
 <Key ID="STR_ALIVE_FIELDWORKS_LENGTH_COMMENT">
     <English>How long a player's trench is, 10 to 60 m. Zeus can pick another length when Zeus Enhanced is loaded.</English>
     <Chinese>玩家戰壕的長度，10 至 60 m。載入 Zeus Enhanced 時 Zeus 可另選長度。</Chinese>
-    <Chinesesimp>玩家壕沟的长度，10 至 60 m。加载 Zeus Enhanced 时宙斯可另选长度。</Chinesesimp>
+    <Chinesesimp>玩家战壕的长度，10 至 60 m。加载 Zeus Enhanced 时宙斯可另选长度。</Chinesesimp>
     <Spanish>Lo que mide la trinchera de un jugador, de 10 a 60 m. Zeus puede elegir otra longitud con Zeus Enhanced cargado.</Spanish>
     <French>La longueur de la tranchée d'un joueur, de 10 à 60 m. Zeus peut en choisir une autre si Zeus Enhanced est chargé.</French>
     <Portuguese>O comprimento da trincheira de um jogador, de 10 a 60 m. O Zeus pode escolher outro com o Zeus Enhanced carregado.</Portuguese>
@@ -3800,7 +3800,7 @@
 <Key ID="STR_ALIVE_FIELDWORKS_PER_PLAYER">
     <English>Trenches per Player</English>
     <Chinese>每位玩家戰壕數</Chinese>
-    <Chinesesimp>每位玩家壕沟数</Chinesesimp>
+    <Chinesesimp>每位玩家战壕数</Chinesesimp>
     <Spanish>Trincheras por jugador</Spanish>
     <French>Tranchées par joueur</French>
     <Portuguese>Trincheiras por jogador</Portuguese>
@@ -3811,7 +3811,7 @@
 <Key ID="STR_ALIVE_FIELDWORKS_PER_PLAYER_COMMENT">
     <English>How many trenches one player can have dug at once. One filled in frees a place.</English>
     <Chinese>單一玩家同時可擁有的戰壕數。填平一條即可再挖。</Chinese>
-    <Chinesesimp>单个玩家同时可拥有的壕沟数。填平一条即可再挖。</Chinesesimp>
+    <Chinesesimp>单个玩家同时可拥有的战壕数。填平一条即可再挖。</Chinesesimp>
     <Spanish>Cuántas trincheras puede tener cavadas un jugador a la vez. Rellenar una libera un hueco.</Spanish>
     <French>Combien de tranchées un joueur peut avoir creusées en même temps. En reboucher une libère une place.</French>
     <Portuguese>Quantas trincheiras um jogador pode ter cavadas ao mesmo tempo. Tapar uma liberta um lugar.</Portuguese>
@@ -3822,7 +3822,7 @@
 <Key ID="STR_ALIVE_FIELDWORKS_PER_SIDE">
     <English>Trenches per Side</English>
     <Chinese>每個陣營戰壕數</Chinese>
-    <Chinesesimp>每个阵营壕沟数</Chinesesimp>
+    <Chinesesimp>每个阵营战壕数</Chinesesimp>
     <Spanish>Trincheras por bando</Spanish>
     <French>Tranchées par camp</French>
     <Portuguese>Trincheiras por lado</Portuguese>
@@ -3833,7 +3833,7 @@
 <Key ID="STR_ALIVE_FIELDWORKS_PER_SIDE_COMMENT">
     <English>How many trenches a side's players and Zeus can have dug at once.</English>
     <Chinese>一個陣營的玩家與 Zeus 同時可擁有的戰壕數。</Chinese>
-    <Chinesesimp>一个阵营的玩家和宙斯同时可拥有的壕沟数。</Chinesesimp>
+    <Chinesesimp>一个阵营的玩家和宙斯同时可拥有的战壕数。</Chinesesimp>
     <Spanish>Cuántas trincheras pueden tener cavadas a la vez los jugadores de un bando y Zeus.</Spanish>
     <French>Combien de tranchées les joueurs d'un camp et Zeus peuvent avoir creusées en même temps.</French>
     <Portuguese>Quantas trincheiras os jogadores de um lado e o Zeus podem ter cavadas ao mesmo tempo.</Portuguese>
@@ -3854,7 +3854,7 @@
 <Key ID="STR_ALIVE_FIELDWORKS_COOLDOWN_COMMENT">
     <English>How long a player waits after digging a trench before starting the next.</English>
     <Chinese>玩家挖完一條戰壕後須等待多久才能開始下一條。</Chinese>
-    <Chinesesimp>玩家挖完一条壕沟后须等待多久才能开始下一条。</Chinesesimp>
+    <Chinesesimp>玩家挖完一条战壕后须等待多久才能开始下一条。</Chinesesimp>
     <Spanish>Cuánto espera un jugador tras cavar una trinchera antes de empezar la siguiente.</Spanish>
     <French>Combien de temps un joueur attend après une tranchée avant d'en commencer une autre.</French>
     <Portuguese>Quanto tempo um jogador espera depois de cavar uma trincheira antes de começar a seguinte.</Portuguese>
@@ -3865,7 +3865,7 @@
 <Key ID="STR_ALIVE_FIELDWORKS_COST">
     <English>Force Pool Cost per Trench</English>
     <Chinese>每條戰壕的兵力池消耗</Chinese>
-    <Chinesesimp>每条壕沟兵力池消耗</Chinesesimp>
+    <Chinesesimp>每条战壕兵力池消耗</Chinesesimp>
     <Spanish>Coste de fuerzas por trinchera</Spanish>
     <French>Coût en forces par tranchée</French>
     <Portuguese>Custo de forças por trincheira</Portuguese>
@@ -3876,7 +3876,7 @@
 <Key ID="STR_ALIVE_FIELDWORKS_COST_COMMENT">
     <English>Points each player's trench takes from the side's force pool, as FOB building does. 0 makes them free. With too little left nothing is dug. Zeus digs for free.</English>
     <Chinese>每條玩家戰壕從陣營兵力池扣除的點數，與建造前哨相同。0 為免費。剩餘不足時不會挖掘。Zeus 挖掘免費。</Chinese>
-    <Chinesesimp>每条玩家壕沟从阵营兵力池扣除的点数，与建造前哨相同。0 为免费。剩余不足时不会挖掘。宙斯挖掘免费。</Chinesesimp>
+    <Chinesesimp>每条玩家战壕从阵营兵力池扣除的点数，与建造前哨相同。0 为免费。剩余不足时不会挖掘。宙斯挖掘免费。</Chinesesimp>
     <Spanish>Puntos que cada trinchera de jugador quita de la reserva de fuerzas del bando, como al construir FOBs. 0 las hace gratis. Si queda poco no se cava. Zeus cava gratis.</Spanish>
     <French>Points que chaque tranchée de joueur prend à la réserve de forces du camp, comme la construction de FOB. 0 les rend gratuites. S'il en reste trop peu, rien n'est creusé. Zeus creuse gratuitement.</French>
     <Portuguese>Pontos que cada trincheira de jogador tira da reserva de forças do lado, como a construção de FOBs. 0 torna-as gratuitas. Com pouco restante nada é cavado. O Zeus cava de graça.</Portuguese>
@@ -3887,7 +3887,7 @@
 <Key ID="STR_ALIVE_FIELDWORKS_ACTION_DIG">
     <English>Dig Trench Here</English>
     <Chinese>在此挖掘戰壕</Chinese>
-    <Chinesesimp>在此挖掘壕沟</Chinesesimp>
+    <Chinesesimp>在此挖掘战壕</Chinesesimp>
     <Spanish>Cavar trinchera aquí</Spanish>
     <French>Creuser une tranchée ici</French>
     <Portuguese>Cavar trincheira aqui</Portuguese>
@@ -3898,7 +3898,7 @@
 <Key ID="STR_ALIVE_FIELDWORKS_ACTION_FILL">
     <English>Fill In This Trench</English>
     <Chinese>填平這條戰壕</Chinese>
-    <Chinesesimp>填平这条壕沟</Chinesesimp>
+    <Chinesesimp>填平这条战壕</Chinesesimp>
     <Spanish>Rellenar esta trinchera</Spanish>
     <French>Reboucher cette tranchée</French>
     <Portuguese>Tapar esta trincheira</Portuguese>
@@ -3949,7 +3949,7 @@
 <Key ID="STR_ALIVE_FIELDWORKS_PLACE_HINT">
     <English>The green markers show the back of the trench and the yellow ones the front, which faces the enemy. Turn it, then Dig Here.</English>
     <Chinese>綠色標記為戰壕後側，黃色標記為前側，朝向敵方。轉好方向後選「在此挖掘」。</Chinese>
-    <Chinesesimp>绿色标记为壕沟后侧，黄色标记为前侧，朝向敌方。转好方向后选“在此挖掘”。</Chinesesimp>
+    <Chinesesimp>绿色标记为战壕后侧，黄色标记为前侧，朝向敌方。转好方向后选“在此挖掘”。</Chinesesimp>
     <Spanish>Los marcadores verdes muestran la parte trasera de la trinchera y los amarillos el frente, que mira al enemigo. Gírala y elige Cavar aquí.</Spanish>
     <French>Les repères verts montrent l'arrière de la tranchée et les jaunes l'avant, tourné vers l'ennemi. Tournez-la, puis Creuser ici.</French>
     <Portuguese>Os marcadores verdes mostram a parte de trás da trincheira e os amarelos a frente, virada para o inimigo. Rode-a e escolha Cavar aqui.</Portuguese>
@@ -3960,7 +3960,7 @@
 <Key ID="STR_ALIVE_FIELDWORKS_TIMER">
     <English>Digging a trench</English>
     <Chinese>正在挖掘戰壕</Chinese>
-    <Chinesesimp>正在挖掘壕沟</Chinesesimp>
+    <Chinesesimp>正在挖掘战壕</Chinesesimp>
     <Spanish>Cavando una trinchera</Spanish>
     <French>Creusage d'une tranchée</French>
     <Portuguese>A cavar uma trincheira</Portuguese>
@@ -3992,7 +3992,7 @@
 <Key ID="STR_ALIVE_FIELDWORKS_TIMER_MOVED">
     <English>You moved away, so the trench wasn't dug.</English>
     <Chinese>你離開了，戰壕未挖成。</Chinese>
-    <Chinesesimp>你离开了，壕沟未挖成。</Chinesesimp>
+    <Chinesesimp>你离开了，战壕未挖成。</Chinesesimp>
     <Spanish>Te alejaste, así que no se cavó la trinchera.</Spanish>
     <French>Vous vous êtes éloigné, la tranchée n'a pas été creusée.</French>
     <Portuguese>Afastou-se, por isso a trincheira não foi cavada.</Portuguese>
@@ -4003,7 +4003,7 @@
 <Key ID="STR_ALIVE_FIELDWORKS_TIMER_HIT">
     <English>You were hit, so the trench wasn't dug.</English>
     <Chinese>你被擊中了，戰壕未挖成。</Chinese>
-    <Chinesesimp>你被击中了，壕沟未挖成。</Chinesesimp>
+    <Chinesesimp>你被击中了，战壕未挖成。</Chinesesimp>
     <Spanish>Te alcanzaron, así que no se cavó la trinchera.</Spanish>
     <French>Vous avez été touché, la tranchée n'a pas été creusée.</French>
     <Portuguese>Foi atingido, por isso a trincheira não foi cavada.</Portuguese>
@@ -4014,7 +4014,7 @@
 <Key ID="STR_ALIVE_FIELDWORKS_STOPPED">
     <English>Digging stopped, so the trench wasn't dug.</English>
     <Chinese>挖掘中止，戰壕未挖成。</Chinese>
-    <Chinesesimp>挖掘中止，壕沟未挖成。</Chinesesimp>
+    <Chinesesimp>挖掘中止，战壕未挖成。</Chinesesimp>
     <Spanish>Se dejó de cavar, así que no se cavó la trinchera.</Spanish>
     <French>Le creusage s'est arrêté, la tranchée n'a pas été creusée.</French>
     <Portuguese>A escavação parou, por isso a trincheira não foi cavada.</Portuguese>
@@ -4025,7 +4025,7 @@
 <Key ID="STR_ALIVE_FIELDWORKS_DUG">
     <English>Trench dug at grid %1.</English>
     <Chinese>已在座標 %1 挖好戰壕。</Chinese>
-    <Chinesesimp>已在坐标 %1 挖好壕沟。</Chinesesimp>
+    <Chinesesimp>已在坐标 %1 挖好战壕。</Chinesesimp>
     <Spanish>Trinchera cavada en la cuadrícula %1.</Spanish>
     <French>Tranchée creusée au carré %1.</French>
     <Portuguese>Trincheira cavada na quadrícula %1.</Portuguese>
@@ -4036,7 +4036,7 @@
 <Key ID="STR_ALIVE_FIELDWORKS_FILLED">
     <English>Trench at grid %1 filled in.</English>
     <Chinese>座標 %1 的戰壕已填平。</Chinese>
-    <Chinesesimp>坐标 %1 的壕沟已填平。</Chinesesimp>
+    <Chinesesimp>坐标 %1 的战壕已填平。</Chinesesimp>
     <Spanish>Trinchera de la cuadrícula %1 rellenada.</Spanish>
     <French>Tranchée du carré %1 rebouchée.</French>
     <Portuguese>Trincheira da quadrícula %1 tapada.</Portuguese>
@@ -4087,7 +4087,7 @@
 <Key ID="STR_ALIVE_FIELDWORKS_UI_PERMISSIONS_NOTE">
     <English>Who can dig trenches and who can fill them in, for every player. With persistence on, it's kept over a restart until Use module settings is pressed. Admins always can.</English>
     <Chinese>誰可挖掘戰壕、誰可填平戰壕，適用於所有玩家。開啟存檔時，重啟後仍保留，直到按下「使用模組設定」。管理員一律可以。</Chinese>
-    <Chinesesimp>谁可挖掘壕沟、谁可填平壕沟，适用于所有玩家。开启存档时，重启后仍保留，直到按下“使用模块设置”。管理员一律可以。</Chinesesimp>
+    <Chinesesimp>谁可挖掘战壕、谁可填平战壕，适用于所有玩家。开启存档时，重启后仍保留，直到按下“使用模块设置”。管理员一律可以。</Chinesesimp>
     <Spanish>Quién puede cavar trincheras y quién puede rellenarlas, para todos los jugadores. Con la persistencia activada, se mantiene tras un reinicio hasta pulsar «Ajustes del módulo». Los administradores siempre pueden.</Spanish>
     <French>Qui peut creuser des tranchées et qui peut les combler, pour tous les joueurs. Avec la persistance activée, c'est conservé après un redémarrage jusqu'à ce que « Réglages du module » soit pressé. Les admins le peuvent toujours.</French>
     <Portuguese>Quem pode cavar trincheiras e quem pode tapá-las, para todos os jogadores. Com a persistência ligada, mantém-se após um reinício até se pressionar «Config. do módulo». Os administradores podem sempre.</Portuguese>
@@ -4098,7 +4098,7 @@
 <Key ID="STR_ALIVE_FIELDWORKS_PERMISSIONS_SET">
     <English>Who can dig and fill in trenches has been changed for every player.</English>
     <Chinese>已為所有玩家更改誰可挖掘與填平戰壕。</Chinese>
-    <Chinesesimp>已为所有玩家更改谁可挖掘与填平壕沟。</Chinesesimp>
+    <Chinesesimp>已为所有玩家更改谁可挖掘与填平战壕。</Chinesesimp>
     <Spanish>Se ha cambiado quién puede cavar y rellenar trincheras para todos los jugadores.</Spanish>
     <French>Qui peut creuser et combler des tranchées a été changé pour tous les joueurs.</French>
     <Portuguese>Quem pode cavar e tapar trincheiras foi alterado para todos os jogadores.</Portuguese>
@@ -4109,7 +4109,7 @@
 <Key ID="STR_ALIVE_FIELDWORKS_PERMISSIONS_RESET">
     <English>Who can dig and fill in trenches is back to the module's settings.</English>
     <Chinese>誰可挖掘與填平戰壕已恢復為模組設定。</Chinese>
-    <Chinesesimp>谁可挖掘与填平壕沟已恢复为模块设置。</Chinesesimp>
+    <Chinesesimp>谁可挖掘与填平战壕已恢复为模块设置。</Chinesesimp>
     <Spanish>Quién puede cavar y rellenar trincheras vuelve a los ajustes del módulo.</Spanish>
     <French>Qui peut creuser et combler des tranchées revient aux réglages du module.</French>
     <Portuguese>Quem pode cavar e tapar trincheiras voltou às definições do módulo.</Portuguese>
@@ -4141,7 +4141,7 @@
 <Key ID="STR_ALIVE_FIELDWORKS_REFUSED_PLAYERCAP">
     <English>You already have %1 trenches dug. Fill one in to dig another.</English>
     <Chinese>你已挖了 %1 條戰壕。填平一條才能再挖。</Chinese>
-    <Chinesesimp>你已挖了 %1 条壕沟。填平一条才能再挖。</Chinesesimp>
+    <Chinesesimp>你已挖了 %1 条战壕。填平一条才能再挖。</Chinesesimp>
     <Spanish>Ya tienes %1 trincheras cavadas. Rellena una para cavar otra.</Spanish>
     <French>Vous avez déjà %1 tranchées creusées. Rebouchez-en une pour en creuser une autre.</French>
     <Portuguese>Já tem %1 trincheiras cavadas. Tape uma para cavar outra.</Portuguese>
@@ -4152,7 +4152,7 @@
 <Key ID="STR_ALIVE_FIELDWORKS_REFUSED_SIDECAP">
     <English>Your side already has %1 trenches dug by players and Zeus.</English>
     <Chinese>你的陣營已有 %1 條由玩家與 Zeus 挖的戰壕。</Chinese>
-    <Chinesesimp>你的阵营已有 %1 条由玩家和宙斯挖的壕沟。</Chinesesimp>
+    <Chinesesimp>你的阵营已有 %1 条由玩家和宙斯挖的战壕。</Chinesesimp>
     <Spanish>Tu bando ya tiene %1 trincheras cavadas por jugadores y Zeus.</Spanish>
     <French>Votre camp a déjà %1 tranchées creusées par les joueurs et Zeus.</French>
     <Portuguese>O seu lado já tem %1 trincheiras cavadas por jogadores e pelo Zeus.</Portuguese>
@@ -4173,7 +4173,7 @@
 <Key ID="STR_ALIVE_FIELDWORKS_REFUSED_GROUND">
     <English>The trench can't go there: %1.</English>
     <Chinese>戰壕無法挖在那裡：%1。</Chinese>
-    <Chinesesimp>壕沟无法挖在那里：%1。</Chinesesimp>
+    <Chinesesimp>战壕无法挖在那里：%1。</Chinesesimp>
     <Spanish>La trinchera no puede ir ahí: %1.</Spanish>
     <French>La tranchée ne peut pas aller là: %1.</French>
     <Portuguese>A trincheira não pode ficar ali: %1.</Portuguese>
@@ -4184,7 +4184,7 @@
 <Key ID="STR_ALIVE_FIELDWORKS_REFUSED_POOL">
     <English>A trench costs %1 from your side's force pool and only %2 is left.</English>
     <Chinese>一條戰壕需從陣營兵力池扣除 %1，但只剩 %2。</Chinese>
-    <Chinesesimp>一条壕沟需从阵营兵力池扣除 %1，但只剩 %2。</Chinesesimp>
+    <Chinesesimp>一条战壕需从阵营兵力池扣除 %1，但只剩 %2。</Chinesesimp>
     <Spanish>Una trinchera cuesta %1 de la reserva de fuerzas de tu bando y solo quedan %2.</Spanish>
     <French>Une tranchée coûte %1 sur la réserve de forces de votre camp et il ne reste que %2.</French>
     <Portuguese>Uma trincheira custa %1 da reserva de forças do seu lado e só restam %2.</Portuguese>
@@ -4206,7 +4206,7 @@
 <Key ID="STR_ALIVE_FIELDWORKS_REFUSED_NOCOMMANDER">
     <English>Your side has no AI Commander to keep its trenches, so none can be dug.</English>
     <Chinese>你的陣營沒有 AI 指揮官保管戰壕，因此無法挖掘。</Chinese>
-    <Chinesesimp>你的阵营没有 AI 指挥官保管壕沟，因此无法挖掘。</Chinesesimp>
+    <Chinesesimp>你的阵营没有 AI 指挥官保管战壕，因此无法挖掘。</Chinesesimp>
     <Spanish>Tu bando no tiene un Comandante IA que guarde sus trincheras, así que no se puede cavar.</Spanish>
     <French>Votre camp n'a pas de Commandant IA pour garder ses tranchées, donc aucune ne peut être creusée.</French>
     <Portuguese>O seu lado não tem um Comandante IA para guardar as trincheiras, por isso não se pode cavar.</Portuguese>
@@ -4217,7 +4217,7 @@
 <Key ID="STR_ALIVE_FIELDWORKS_REFUSED_GONE">
     <English>There's no trench there any more.</English>
     <Chinese>那裡已經沒有戰壕了。</Chinese>
-    <Chinesesimp>那里已经没有壕沟了。</Chinesesimp>
+    <Chinesesimp>那里已经没有战壕了。</Chinesesimp>
     <Spanish>Ya no hay ninguna trinchera ahí.</Spanish>
     <French>Il n'y a plus de tranchée ici.</French>
     <Portuguese>Já não há trincheira aí.</Portuguese>
@@ -4228,7 +4228,7 @@
 <Key ID="STR_ALIVE_FIELDWORKS_ZEUS_DIG">
     <English>Dig Trench</English>
     <Chinese>挖掘戰壕</Chinese>
-    <Chinesesimp>挖掘壕沟</Chinesesimp>
+    <Chinesesimp>挖掘战壕</Chinesesimp>
     <Spanish>Cavar trinchera</Spanish>
     <French>Creuser une tranchée</French>
     <Portuguese>Cavar trincheira</Portuguese>
@@ -4239,7 +4239,7 @@
 <Key ID="STR_ALIVE_FIELDWORKS_ZEUS_FILL">
     <English>Fill In Trench</English>
     <Chinese>填平戰壕</Chinese>
-    <Chinesesimp>填平壕沟</Chinesesimp>
+    <Chinesesimp>填平战壕</Chinesesimp>
     <Spanish>Rellenar trinchera</Spanish>
     <French>Reboucher une tranchée</French>
     <Portuguese>Tapar trincheira</Portuguese>
@@ -4287,7 +4287,7 @@
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FIELDWORKS_HINT_DESC">
     <English>With the %3ALiVE Fieldworks%4 module in the mission, players can dig trenches and fill them in.%1%2Use %3Dig Trench Here%4 from the ALiVE menu, from %3ALiVE Fieldworks%4 under ALiVE in the ACE self-interaction menu, or from the scroll menu%1%2An outline shows the trench 5 m ahead: green markers at the back and yellow at the front, which faces the enemy. Turn it, then use %3Dig Here%4%1%2Stay put while the bar counts down. Moving away, being hit, getting into a vehicle or pressing Esc stops the dig%1%2%3Fill In This Trench%4 removes a trench, if the mission lets you</English>
-    <Chinesesimp>任务中放置了%3ALiVE 野战工事%4模块时，玩家可以挖掘战壕，也可以把战壕填平。%1%2在 ALiVE 菜单、ACE 自我交互菜单中 ALiVE 下的%3ALiVE 野战工事%4，或滚轮菜单中使用%3在此挖掘壕沟%4%1%2前方 5 米处会显示战壕轮廓：后方为绿色标记，前方为黄色标记，前方朝向敌人。调整方向后使用%3在此挖掘%4%1%2进度条倒计时期间请保持不动。走开、被击中、上车或按 Esc 都会中断挖掘%1%2如果任务允许，%3填平这条壕沟%4可移除一条战壕</Chinesesimp>
+    <Chinesesimp>任务中放置了%3ALiVE 野战工事%4模块时，玩家可以挖掘战壕，也可以把战壕填平。%1%2在 ALiVE 菜单、ACE 自我交互菜单中 ALiVE 下的%3ALiVE 野战工事%4，或滚轮菜单中使用%3在此挖掘战壕%4%1%2前方 5 米处会显示战壕轮廓：后方为绿色标记，前方为黄色标记，前方朝向敌人。调整方向后使用%3在此挖掘%4%1%2进度条倒计时期间请保持不动。走开、被击中、上车或按 Esc 都会中断挖掘%1%2如果任务允许，%3填平这条战壕%4可移除一条战壕</Chinesesimp>
     <Chinese>任務中放置了%3ALiVE 野戰工事%4模組時，玩家可以挖掘戰壕，也可以把戰壕填平。%1%2在 ALiVE 選單、ACE 自我互動選單中 ALiVE 下的%3ALiVE 野戰工事%4，或滾輪選單中使用%3在此挖掘戰壕%4%1%2前方 5 公尺處會顯示戰壕輪廓：後方為綠色標記，前方為黃色標記，前方朝向敵人。調整方向後使用%3在此挖掘%4%1%2進度條倒數期間請保持不動。走開、被擊中、上車或按 Esc 都會中斷挖掘%1%2如果任務允許，%3填平這條戰壕%4可移除一條戰壕</Chinese>
     <Spanish>Con el módulo %3ALiVE Fortificaciones%4 en la misión, los jugadores pueden cavar trincheras y rellenarlas.%1%2Usa %3Cavar trinchera aquí%4 desde el menú de ALiVE, desde %3ALiVE Fortificaciones%4 bajo ALiVE en el menú de autointeracción de ACE, o desde el menú de la rueda%1%2Un contorno muestra la trinchera 5 m por delante: marcas verdes detrás y amarillas delante, que mira al enemigo. Gírala y usa %3Cavar aquí%4%1%2No te muevas mientras la barra cuenta atrás. Alejarte, recibir un impacto, subir a un vehículo o pulsar Esc detiene la excavación%1%2%3Rellenar esta trinchera%4 quita una trinchera, si la misión te deja</Spanish>
     <French>Avec le module %3ALiVE Travaux de campagne%4 dans la mission, les joueurs peuvent creuser des tranchées et les combler.%1%2Utilisez %3Creuser une tranchée ici%4 depuis le menu ALiVE, depuis %3ALiVE Travaux de campagne%4 sous ALiVE dans le menu d'auto-interaction ACE, ou depuis le menu de la molette%1%2Un contour montre la tranchée 5 m devant vous: repères verts à l'arrière et jaunes à l'avant, qui fait face à l'ennemi. Tournez-la, puis utilisez %3Creuser ici%4%1%2Restez sur place pendant que la barre se vide. S'éloigner, être touché, monter dans un véhicule ou appuyer sur Échap arrête le creusement%1%2%3Reboucher cette tranchée%4 retire une tranchée, si la mission le permet</French>

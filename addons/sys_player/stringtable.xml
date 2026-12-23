@@ -496,7 +496,7 @@
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PLAYER_HINT_SQUAD_TIP">
     <English>A High Command team is kept when it is synced to a High Command - Subordinate module in the editor.</English>
-    <Chinesesimp>在编辑器中与“High Command - Subordinate”模组同步的高级指挥小组才会被保留。</Chinesesimp>
+    <Chinesesimp>在编辑器中与“High Command - Subordinate”模块同步的高级指挥小组才会被保留。</Chinesesimp>
     <Chinese>在編輯器中與「High Command - Subordinate」模組同步的高級指揮小組才會被保留。</Chinese>
     <Spanish>Un equipo de Alto Mando se conserva cuando está sincronizado en el editor con un módulo High Command - Subordinate.</Spanish>
     <French>Une équipe du Haut commandement est gardée lorsqu'elle est synchronisée dans l'éditeur avec un module High Command - Subordinate.</French>
