@@ -232,6 +232,9 @@ for "_i" from 0 to ((count _objects) - 1) do {
         } else {
             _newObj setDir (_azi + _azimuth);
             _newObj setPos _newPos;
+            // setPos counts the height from a floor under the piece when there is one, not from the ground: a static weapon
+            // for the top of a tower could end up a floor's height above it, and fell off. Its height is from the ground
+            if (_z > 1 && {_newObj isKindOf "StaticWeapon"} && {!surfaceIsWater _newPos} && {((getPosATL _newObj) select 2) - _z > 1.5}) then { _newObj setPosATL _newPos };
             // and it is named after this spot even if it is carried off before Player Logistics first needs the name
             _newObj setVariable ["ALiVE_sys_logistics_STARTPOS", getPosATL _newObj];
             // a loose prop or a static weapon waits, with its physics off, for the pieces it stands on or beside
