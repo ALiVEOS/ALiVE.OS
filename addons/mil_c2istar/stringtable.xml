@@ -1013,7 +1013,7 @@
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_C2ISTAR_AIR_SITUATION_NEEDS_ATO">
-    <English>Only Against An Enemy Air Commander</English>
+    <English>Only Against Enemy Air Commander</English>
     <Chinesesimp>仅针对敌方空中指挥官</Chinesesimp>
     <Chinese>僅在對抗敵方空中指揮官時</Chinese>
     <Spanish>Solo si hay comandante aéreo</Spanish>
@@ -1153,7 +1153,7 @@
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_C2ISTAR_INTEL_VARIETY">
-    <English>Questioning Reveals Hostages and HVTs (%)</English>
+    <English>Intel Reveals Hostages/HVTs (%)</English>
     <Chinesesimp>审问揭示人质和 HVT 的几率 (%)</Chinesesimp>
     <Chinese>盤問透露人質與 HVT 機率（%）</Chinese>
     <Spanish>Interrogar revela rehenes/HVT (%)</Spanish>
@@ -2073,7 +2073,7 @@
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_C2ISTAR_COP_LAYER_ACTIVITY">
-    <English>COP Layer: Asymmetric Activity Zones</English>
+    <English>COP Layer: Asymmetric Activity</English>
     <Chinese>COP 圖層:非對稱活動區域</Chinese>
     <Chinesesimp>COP 图层:非对称活动区域</Chinesesimp>
     <Spanish>Capa COP: actividad asimétrica</Spanish>
@@ -2586,7 +2586,7 @@
     <English>Place the C2ISTAR module in the editor and sync it to each AI Commander that should receive intel (spotreps, map markers, G2 reports). Commanders whose side appears in the Commander Intel Sides attribute get their intel pipeline initialised through this sync. Players require a laser designator (by default) in their inventory to access the functions from the ALiVE Action Menu. The required item can be changed in the module settings, for example the alive_tablet, which can be found in a standard support crate.</English>
     <Chinese>在編輯器中放置 C2ISTAR 模組,並將其同步至每個應接收情資(戰情回報、地圖標記、G2 報告)的 AI 指揮官。在指揮官情資陣營屬性中出現其陣營的指揮官,會透過此同步初始化其情資管線。玩家預設需要在裝備欄中攜帶雷射標定器,才能從 ALiVE 動作選單存取相關功能。所需物品可在模組設定中變更,例如可在標準補給箱中找到的 alive_tablet。</Chinese>
     <Chinesesimp>在编辑器中放置 C2ISTAR 模块,并将其同步到每个需要接收情报(发现报告、地图标记、G2 报告)的 AI 指挥官。在指挥官情报阵营属性中出现其阵营的指挥官,会通过此同步初始化其情报管线。玩家需要在其装备栏中携带激光指示器(默认)才能从 ALiVE 操作菜单访问这些功能。所需物品可在模块设置中更改,例如可在标准补给箱中找到的 alive_tablet。</Chinesesimp>
-    <Spanish>Coloque el módulo C2ISTAR en el editor y sincronícelo con cada Comandante de IA que deba recibir inteligencia (spotreps, marcadores de mapa, partes G2). Los comandantes cuyo bando aparezca en el atributo «Bandos de inteligencia» tienen su flujo de inteligencia inicializado a través de esta sincronización. Los jugadores necesitan un designador láser (por defecto) en su inventario para acceder a las funciones desde el Menú de Acciones de ALiVE. El ítem requerido puede cambiarse en los ajustes del módulo, por ejemplo el alive_tablet, que puede encontrarse en una caja de apoyo estándar.</Spanish>
+    <Spanish>Coloque el módulo C2ISTAR en el editor y sincronícelo con cada Comandante IA que deba recibir inteligencia (spotreps, marcadores de mapa, partes G2). Los comandantes cuyo bando aparezca en el atributo «Bandos de inteligencia» tienen su flujo de inteligencia inicializado a través de esta sincronización. Los jugadores necesitan un designador láser (por defecto) en su inventario para acceder a las funciones desde el Menú de Acciones de ALiVE. El ítem requerido puede cambiarse en los ajustes del módulo, por ejemplo el alive_tablet, que puede encontrarse en una caja de apoyo estándar.</Spanish>
     <French>Placez le module C2ISTAR dans l'éditeur et synchronisez-le avec chaque Commandant IA devant recevoir le renseignement (comptes-rendus de repérage, marqueurs carte, rapports G2). Les commandants dont le camp figure dans l'attribut Camps Renseignement du Commandant voient leur pipeline de renseignement initialisé via cette synchronisation. Les joueurs ont besoin d'un désignateur laser (par défaut) dans leur inventaire pour accéder aux fonctions depuis le Menu d'Action ALiVE. L'objet requis peut être modifié dans les réglages du module, par exemple l'alive_tablet, disponible dans une caisse de soutien standard.</French>
     <Portuguese>Coloque o módulo C2ISTAR no editor e sincronize-o com cada Comandante IA que deve receber inteligência (spotreps, marcadores de mapa, relatórios G2). Comandantes cujo lado aparece no atributo «Lados de inteligência» têm seu pipeline de inteligência inicializado através desta sincronização. Os jogadores precisam de um designador a laser (por padrão) no inventário para acessar as funções através do Menu de Ação ALiVE. O item necessário pode ser alterado nas configurações do módulo, por exemplo o alive_tablet, que pode ser encontrado em um caixote de suporte padrão.</Portuguese>
     <Russian>Разместите модуль C2ISTAR в редакторе и синхронизируйте его с каждым ИИ-командиром, который должен получать разведданные (сводки, маркеры карты, отчёты G2). Командиры, чья сторона указана в атрибуте «Стороны разведданных», получают инициализацию конвейера разведданных через эту синхронизацию. Игрокам требуется лазерный целеуказатель (по умолчанию) в снаряжении для доступа к функциям через меню действий ALiVE. Требуемый предмет можно изменить в настройках модуля, например на alive_tablet, который можно найти в стандартном ящике снабжения.</Russian>
@@ -5581,7 +5581,7 @@
     <Russian>Котлы территории внутри чужой и их контуры рисуются, только если занимают не меньше этого числа квадратов детализации, от 0 до 100. Меньшие отходят окружающей стороне, чтобы одиночные группы не усеивали карту кольцами.</Russian>
 </Key>
 <Key ID="STR_ALIVE_C2ISTAR_FRONT_MIN_MEN">
-    <English>Smallest Force to Bend the Front (men)</English>
+    <English>Smallest Force to Bend Front (men)</English>
     <Chinese>推動前線所需最少兵力（人）</Chinese>
     <Chinesesimp>推动前线所需最少兵力（人）</Chinesesimp>
     <Spanish>Fuerza mín. para mover el frente</Spanish>
