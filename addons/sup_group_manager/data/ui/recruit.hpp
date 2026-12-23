@@ -27,7 +27,7 @@ class ALiVE_RecruitWindow {
             w = 0.40 * safezoneW;
             h = 0.028 * safezoneH;
             colorBackground[] = {0.788,0.443,0.157,0.65};
-            sizeEx = "(((((safezoneW / safezoneH) min 1.2) / 1.2) / 25) * 0.9)";
+            sizeEx = "0.0198 * safezoneH";
         };
         class RecruitUI_List: RecruitUI_RscListBox {
             idc = 92702;
@@ -36,7 +36,7 @@ class ALiVE_RecruitWindow {
             w = 0.19 * safezoneW;
             h = 0.41 * safezoneH;
             colorBackground[] = {0,0,0,0.3};
-            sizeEx = "(((((safezoneW / safezoneH) min 1.2) / 1.2) / 25) * 0.9)";
+            sizeEx = "0.0198 * safezoneH";
             onLBSelChanged = "['select'] call ALiVE_fnc_recruitWindow";
             onLBDblClick = "['recruit'] call ALiVE_fnc_recruitWindow";
         };
@@ -47,6 +47,7 @@ class ALiVE_RecruitWindow {
             w = 0.18 * safezoneW;
             h = 0.26 * safezoneH;
             colorBackground[] = {0,0,0,0};
+            size = "0.0198 * safezoneH";
         };
         class RecruitUI_Status: RecruitUI_RscStructuredText {
             idc = 92704;
@@ -55,6 +56,7 @@ class ALiVE_RecruitWindow {
             w = 0.18 * safezoneW;
             h = 0.10 * safezoneH;
             colorBackground[] = {0,0,0,0};
+            size = "0.0198 * safezoneH";
         };
         class RecruitUI_Recruit: RecruitUI_RscButton {
             idc = 92705;

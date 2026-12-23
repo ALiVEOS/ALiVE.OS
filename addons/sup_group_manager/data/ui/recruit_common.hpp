@@ -36,7 +36,7 @@ class RecruitUI_RscText
 		0.5
 	};
 	font = "PuristaMedium";
-	SizeEx = "(((((safezoneW / safezoneH) min 1.2) / 1.2) / 25) * 1)";
+	SizeEx = "0.022 * safezoneH";
 	linespacing = 1;
 };
 
@@ -73,7 +73,7 @@ class RecruitUI_RscButton
 	h = 0.039216;
 	shadow = 2;
 	font = "PuristaMedium";
-	sizeEx = "0.024 * safezoneH";
+	sizeEx = "0.022 * safezoneH";
 	offsetX = 0.003;
 	offsetY = 0.003;
 	offsetPressedX = 0.000;
@@ -108,7 +108,7 @@ class RecruitUI_RscStructuredText
 	h = 0.035;
 	w = 0.1;
 	text = "";
-	size = "(((((safezoneW / safezoneH) min 1.2) / 1.2) / 25) * 1)";
+	size = "0.022 * safezoneH";
 	shadow = 1;
 };
 
@@ -225,7 +225,7 @@ class RecruitUI_RscListBox
 	};
 	style = 16;
 	font = "PuristaMedium";
-	sizeEx = "(((((safezoneW / safezoneH) min 1.2) / 1.2) / 25) * 1)";
+	sizeEx = "0.022 * safezoneH";
 	shadow = 0;
 	colorShadow[] =
 	{

@@ -78,6 +78,21 @@ switch (_operation) do {
                 };
             };
             ["fill"] call ALiVE_fnc_siteWhoDialog;
+            // a note longer than its box, as some languages have, makes the window taller by what it is short of
+            private _noteC = _d displayCtrl 92952;
+            private _noteP = ctrlPosition _noteC;
+            private _more = (ctrlTextHeight _noteC) - (_noteP select 3);
+            if (_more > 0) then {
+                private _grow = { params ["_c"]; private _p = ctrlPosition _c; _p set [3, (_p select 3) + _more]; _c ctrlSetPosition _p; _c ctrlCommit 0 };
+                { [_d displayCtrl _x] call _grow } forEach [92950, 92952];
+                for "_i" from 92953 to 92971 do {
+                    private _c = _d displayCtrl _i;
+                    private _p = ctrlPosition _c;
+                    _p set [1, (_p select 1) + _more];
+                    _c ctrlSetPosition _p;
+                    _c ctrlCommit 0;
+                };
+            };
         };
     };
 

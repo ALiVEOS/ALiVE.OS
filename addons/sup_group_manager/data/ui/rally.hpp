@@ -26,7 +26,7 @@ class ALiVE_RallyWindow {
             w = 0.36 * safezoneW;
             h = 0.028 * safezoneH;
             colorBackground[] = {0.788,0.443,0.157,0.65};
-            sizeEx = "(((((safezoneW / safezoneH) min 1.2) / 1.2) / 25) * 0.9)";
+            sizeEx = "0.0198 * safezoneH";
         };
         class RallyUI_List: RecruitUI_RscListBox {
             idc = 92802;
@@ -36,7 +36,7 @@ class ALiVE_RallyWindow {
             // room under it for Permissions; ALiVE_fnc_rallyWindow gives a non-admin the full 0.33 back
             h = 0.285 * safezoneH;
             colorBackground[] = {0,0,0,0.3};
-            sizeEx = "(((((safezoneW / safezoneH) min 1.2) / 1.2) / 25) * 0.9)";
+            sizeEx = "0.0198 * safezoneH";
             onLBSelChanged = "['select'] call ALiVE_fnc_rallyWindow";
             onLBDblClick = "['travel'] call ALiVE_fnc_rallyWindow";
         };
@@ -55,16 +55,17 @@ class ALiVE_RallyWindow {
             x = 0.53 * safezoneW + safezoneX;
             y = 0.315 * safezoneH + safezoneY;
             w = 0.14 * safezoneW;
-            h = 0.075 * safezoneH;
+            h = 0.085 * safezoneH;
             colorBackground[] = {0,0,0,0};
+            size = "0.0198 * safezoneH";
         };
         // the map, centred on the rally point picked in the list
         class RallyUI_Map: RscMapControl {
             idc = 92807;
             x = 0.53 * safezoneW + safezoneX;
-            y = 0.395 * safezoneH + safezoneY;
+            y = 0.405 * safezoneH + safezoneY;
             w = 0.14 * safezoneW;
-            h = 0.205 * safezoneH;
+            h = 0.195 * safezoneH;
             showCountourInterval = 0;
         };
         class RallyUI_Travel: RecruitUI_RscButton {
@@ -73,16 +74,16 @@ class ALiVE_RallyWindow {
             action = "['travel'] call ALiVE_fnc_rallyWindow";
             x = 0.53 * safezoneW + safezoneX;
             y = 0.61 * safezoneH + safezoneY;
-            w = 0.065 * safezoneW;
+            w = 0.081 * safezoneW;
             h = 0.035 * safezoneH;
         };
         class RallyUI_Close: RecruitUI_RscButton {
             idc = 92806;
             text = "$STR_ALIVE_RECRUIT_UI_BUTTON_CLOSE";
             action = "closeDialog 0";
-            x = 0.605 * safezoneW + safezoneX;
+            x = 0.615 * safezoneW + safezoneX;
             y = 0.61 * safezoneH + safezoneY;
-            w = 0.065 * safezoneW;
+            w = 0.055 * safezoneW;
             h = 0.035 * safezoneH;
         };
     };
@@ -100,7 +101,7 @@ class RallyUI_RscEdit
 	w = 0.2;
 	h = 0.03;
 	font = "PuristaMedium";
-	sizeEx = "(((((safezoneW / safezoneH) min 1.2) / 1.2) / 25) * 0.9)";
+	sizeEx = "0.0198 * safezoneH";
 	text = "";
 	autocomplete = "";
 	shadow = 0;
@@ -134,7 +135,7 @@ class ALiVE_RallyRenameWindow {
             w = 0.24 * safezoneW;
             h = 0.028 * safezoneH;
             colorBackground[] = {0.788,0.443,0.157,0.65};
-            sizeEx = "(((((safezoneW / safezoneH) min 1.2) / 1.2) / 25) * 0.9)";
+            sizeEx = "0.0198 * safezoneH";
         };
         class RallyRename_Edit: RallyUI_RscEdit {
             idc = 92831;
