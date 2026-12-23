@@ -39,6 +39,14 @@ _map ctrlMapAnimAdd [0.5, 1, position player];
 ctrlMapAnimCommit _map;
 _map ctrlSetEventHandler ["MouseButtonDown", "_this call ALiVE_fnc_patrolrepOnMapEvent"];
 
+// However the form is closed, Esc included, the start and end markers it drew go with it
+_display displayAddEventHandler ["Unload", {
+    {
+        private _marker = missionNamespace getVariable [_x, ""];
+        if (_marker != "") then { deleteMarkerLocal _marker };
+    } forEach [QGVAR(mapStartMarker), QGVAR(mapEndMarker)];
+}];
+
 // #698 the map always opens satellite (config default; PATROLREP re-centres on the player each open
 // rather than restoring a saved view), so reset the terrain-mode flag to keep the Terrain button in
 // step. The toggle is a within-session control here.
@@ -122,10 +130,11 @@ _eyes = [
 
 
 ///--- Initial icon set (after delay to distinguish icon/brush)
-[] spawn {
-        private ["_markere","_markers","_markerName"];
-
+[_display] spawn {
         disableSerialization;
+        params ["_form"];
+
+        if (isNull _form) exitWith {};
 
         // Set UI controls to defaults
         ctrlSetText [NAME_VALUE, str(player)];
@@ -136,18 +145,22 @@ _eyes = [
         ctrlSetText [ELOC_VALUE, mapGridPosition (position player)];
         lbSetCurSel [EYES_LIST, 1];
 
-        _markerName = "PR" + str(random time + 1);
-        _markers = createMarkerLocal [_markerName + "START", GVAR(spos)];
-        _markers setMarkerAlphaLocal 1;
-        _markers setMarkerTextLocal "PATROLREP START";
-        ["pin", [_markers, "mil_marker_noShadow", "report", markerColor _markers]] call ALiVE_fnc_mapPins;
-        GVAR(mapStartMarker) = _markers;
+        // in one go, and only while this form is still open: its Unload handler is what clears them
+        isNil {
+            if (isNull _form) exitWith {};
+            private _markerName = "PR" + str(random time + 1);
+            private _markers = createMarkerLocal [_markerName + "START", GVAR(spos)];
+            _markers setMarkerAlphaLocal 1;
+            _markers setMarkerTextLocal "PATROLREP START";
+            ["pin", [_markers, "mil_marker_noShadow", "report", markerColor _markers]] call ALiVE_fnc_mapPins;
+            GVAR(mapStartMarker) = _markers;
 
-        _markere = createMarkerLocal [_markerName + "END", (position player)];
-        _markere setMarkerAlphaLocal 1;
-        _markere setMarkerTextLocal "PATROLREP END";
-        ["pin", [_markere, "mil_marker_noShadow", "report", markerColor _markere]] call ALiVE_fnc_mapPins;
-        GVAR(mapEndMarker) = _markere;
+            private _markere = createMarkerLocal [_markerName + "END", (position player)];
+            _markere setMarkerAlphaLocal 1;
+            _markere setMarkerTextLocal "PATROLREP END";
+            ["pin", [_markere, "mil_marker_noShadow", "report", markerColor _markere]] call ALiVE_fnc_mapPins;
+            GVAR(mapEndMarker) = _markere;
+        };
 };
 
 //Sets all static texts toUpper---------------------------------------------------------------------------------------------

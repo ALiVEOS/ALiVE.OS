@@ -18,6 +18,7 @@ See Also:
 
 Author:
 Tupolov
+Jman
 
 Peer Reviewed:
 nil
@@ -39,6 +40,12 @@ ctrlMapAnimClear _map;
 _map ctrlMapAnimAdd [0.5, 1, position player];
 ctrlMapAnimCommit _map;
 _map ctrlSetEventHandler ["MouseButtonDown", "_this call ALiVE_fnc_sitrepOnMapEvent"];
+
+// However the form is closed, Esc included, the marker placed on its map goes with it
+_display displayAddEventHandler ["Unload", {
+    private _marker = missionNamespace getVariable [QGVAR(mapStartMarker), ""];
+    if (_marker != "") then { deleteMarkerLocal _marker };
+}];
 
 // #698 the map always opens satellite (config default; SITREP re-centres on the player each open), so
 // reset the terrain-mode flag to keep the Terrain button in step. The toggle is a within-session control.
