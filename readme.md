@@ -62,6 +62,7 @@ Built by Arma community veterans, the **Advanced Light Infantry Virtual Environm
 
 - **[War Room](https://www.alivemod.com/warroom/):** your group's servers, a live map of running operations, replays, Server Health, and orders for AI groups.
 - **[Mission Builder](https://www.alivemod.com/alive3/mission_builder.htm):** plan a mission on the map and export it for Eden.
+- **[Mission Library](https://www.alivemod.com/missions/):** ALiVE missions to download and play, and a place to share your own.
 - **[Server Browser](https://www.alivemod.com/warroom/):** find an ALiVE server and join it.
 - **[Terrain Indexer](https://www.alivemod.com/alive3/sys_indexer.htm):** index a terrain so ALiVE knows its places, then [submit it](https://www.alivemod.com/alive3/submit_terrain.htm) for everyone.
 - **[Documentation](https://www.alivemod.com/alive3/):** how every part of ALiVE works, with an [FAQ](https://www.alivemod.com/alive3/faq.htm), in 7 languages.

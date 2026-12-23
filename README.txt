@@ -50,6 +50,7 @@ Documentation and help
 * Documentation, in 7 languages: https://www.alivemod.com/alive3/
 * FAQ: https://www.alivemod.com/alive3/faq.htm
 * Mission Builder: https://www.alivemod.com/alive3/mission_builder.htm
+* Mission Library: https://www.alivemod.com/missions/
 * Bug reports (attach your RPT log): https://github.com/ALiVEOS/ALiVE.OS/issues
 * Discord: https://discord.gg/KkacXFx
 
