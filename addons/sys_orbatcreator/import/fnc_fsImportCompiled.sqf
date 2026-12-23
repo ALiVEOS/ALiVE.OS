@@ -65,8 +65,6 @@ _tag = _tag select [0, 8];
 if !([_tag, "tag"] call _ok) then { _tag = "" };
 
 private _incoming = [_name, _tag, _side] call ALiVE_fnc_fsDataNew;
-_incoming set ["class", ""];
-_incoming set ["modName", ""];
 private _proxy = ([_data, "proxyFaction", ""] call _get) call ALiVE_fnc_configGetFactionClass;
 if (isClass _proxy) then {
     private _flag = getText (_proxy >> "flag");

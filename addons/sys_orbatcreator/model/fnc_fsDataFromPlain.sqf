@@ -18,6 +18,7 @@ or the default is taken, its type checked and its rule run.
     - dangling references (a member, crew or gunner id that does not exist, a
       category id that does not exist) are repaired and noted, not refused;
     - a supply crate named without a tag (_Crate_...) gets a valid name, with a note;
+    - an empty class or modName follows the tag;
     - meta.counter is raised to the highest id number in use, with a note;
     - class names that are not loaded here (base, crew, gunner, outside group
       members, loadout gear) are kept and listed in the notes.
@@ -172,6 +173,11 @@ if (_unknown > 0) then { _notes pushBack format ["%1 unknown key(s) were dropped
 _faction set ["schema", FS_SCHEMA];
 
 private _factionTag = _faction get "tag";
+if !(_factionTag isEqualTo "") then {
+    // an empty class or mod folder would be written into the config as it is
+    if ((_faction get "class") isEqualTo "") then { _faction set ["class", _factionTag] };
+    if ((_faction get "modName") isEqualTo "") then { _faction set ["modName", "ALiVE_" + _factionTag] };
+};
 if (_crateFixed) then {
     private _all = (_faction get "alive") get "crates";
     {
