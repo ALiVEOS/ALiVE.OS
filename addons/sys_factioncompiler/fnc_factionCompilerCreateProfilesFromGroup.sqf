@@ -58,6 +58,9 @@ if !_spawnGoodPosition then {
     [_profileEntity, "despawnPosition", _position] call ALIVE_fnc_profileEntity;
 };
 
+// In one go, from the group going on the profile list to its last soldier and vehicle. Beside a player it could be
+// spawned in between, with nobody in it yet, and stay empty
+isNil {
 _groupProfiles pushBack _profileEntity;
 [ALIVE_profileHandler, "registerProfile", _profileEntity] call ALIVE_fnc_profileHandler;
 
@@ -139,6 +142,7 @@ if (_crewOnly) then { _vehicleEntries = [] };
         [_profileVehicle, "addVehicleAssignment", _vehicleAssignment] call ALIVE_fnc_profileVehicle;
     };
 } forEach _vehicleEntries;
+};
 
 _groupProfiles
 

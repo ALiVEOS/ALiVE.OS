@@ -280,6 +280,9 @@ if(count _config > 0) then {
         [_profileEntity, "despawnPosition", _position] call ALIVE_fnc_profileEntity;
     };
 
+    // In one go, from the group going on the profile list to its last soldier and seat. Beside a player it could be
+    // spawned in between, with nobody in it yet, and stay empty
+    isNil {
     _groupProfiles pushback _profileEntity;
     [ALIVE_profileHandler, "registerProfile", _profileEntity] call ALIVE_fnc_profileHandler;
 
@@ -397,6 +400,7 @@ if(count _config > 0) then {
     {
         [_profileEntity,_x,true] call ALIVE_fnc_createProfileVehicleAssignment;
     } forEach _vehicleProfiles;
+    };
 
 };
 
