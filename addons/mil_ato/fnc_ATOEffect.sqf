@@ -241,11 +241,21 @@ switch(_operation) do {
         private _secondary = _w >> "SecondaryAirports";
         private _airportID = -1;
         private _nearest = 1e10;
+        // Only airports that are really there, by the same rule as ALiVE_fnc_getNearestAirportID: one at [0,0] (or with no
+        // usable position) sent the plane that left from it back to the corner of the map; one left at [1024,1024] with no
+        // taxi route is an unused leftover of the map template
+        private _fnc_real = {
+            params ["_p", "_cfg"];
+            count _p >= 2 && {(_p select 0) isEqualType 0} && {(_p select 1) isEqualType 0}
+                && {(_p select 0) > 0} && {(_p select 1) > 0} && {(_p select 0) < worldSize} && {(_p select 1) < worldSize}
+                && {!((abs ((_p select 0) - 1024)) <= 2 && {(abs ((_p select 1) - 1024)) <= 2}
+                    && {(getArray (_cfg >> "ilsTaxiIn")) isEqualTo []} && {(getArray (_cfg >> "ilsTaxiOff")) isEqualTo []})}
+        };
         private _ilsMain = getArray (_w >> "ilsPosition");
-        if (count _ilsMain >= 2 && {!([_ilsMain] call _fnc_enemyHeld)}) then { _airportID = 0; _nearest = _from distance2D _ilsMain };
+        if ([_ilsMain, _w] call _fnc_real && {!([_ilsMain] call _fnc_enemyHeld)}) then { _airportID = 0; _nearest = _from distance2D _ilsMain };
         for "_i" from 0 to ((count _secondary) - 1) do {
             private _ils = getArray ((_secondary select _i) >> "ilsPosition");
-            if (count _ils >= 2 && {(_from distance2D _ils) < _nearest} && {!([_ils] call _fnc_enemyHeld)}) then {
+            if ([_ils, _secondary select _i] call _fnc_real && {(_from distance2D _ils) < _nearest} && {!([_ils] call _fnc_enemyHeld)}) then {
                 _nearest = _from distance2D _ils;
                 _airportID = _i + 1;
             };
