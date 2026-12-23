@@ -5986,7 +5986,7 @@
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CIV_POP_AMB_VEH_DRIVER_CHANCE">
-    <English>Ambient Vehicle Civ Driver Chance (0-1):</English>
+    <English>Ambient Vehicle Driver Chance (0-1):</English>
     <Chinese>環境載具平民駕駛機率 (0-1):</Chinese>
     <Chinesesimp>环境车辆平民驾驶员几率 (0-1):</Chinesesimp>
     <Spanish>Prob. de conductor civil (0-1):</Spanish>

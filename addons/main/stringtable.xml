@@ -1141,7 +1141,7 @@
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_LAMBS_CAMP_TASK">
-    <English>Integrate: camp guards use LAMBS camp</English>
+    <English>Integrate: guards use LAMBS camp</English>
     <Chinesesimp>整合:营地守卫使用 LAMBS 营地任务</Chinesesimp>
     <Chinese>整合:營地守衛使用 LAMBS 營地任務</Chinese>
     <Spanish>Integrar: campamento de LAMBS</Spanish>
@@ -2599,7 +2599,7 @@ Sí: los guardias de los campamentos aleatorios de Colocación Militar y de la c
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HDR_ADVANCED_CIVILIANS_COMPATIBILITY">
-    <English>ADVANCED CIVILIANS - COMPATIBILITY</English>
+    <English>ADVANCED CIVILIANS - EXEMPT</English>
     <Chinesesimp>高级平民 - 兼容性</Chinesesimp>
     <Chinese>進階平民 - 相容性</Chinese>
     <Spanish>CIVILES AVANZADOS - COMPATIBILIDAD</Spanish>
@@ -2619,7 +2619,7 @@ Sí: los guardias de los campamentos aleatorios de Colocación Militar y de la c
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HDR_ADVANCED_CIVILIANS_HIT_AND_VOICE">
-    <English>ADVANCED CIVILIANS - HIT AND VOICE</English>
+    <English>ADVANCED CIVILIANS - HIT, VOICE</English>
     <Chinesesimp>高级平民 - 受击与语音</Chinesesimp>
     <Chinese>進階平民 - 中彈與語音</Chinese>
     <Spanish>CIVILES AVANZADOS - IMPACTO Y VOZ</Spanish>
@@ -2639,7 +2639,7 @@ Sí: los guardias de los campamentos aleatorios de Colocación Militar y de la c
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HDR_ADVANCED_CIVILIANS_SHELTER_AND_HOME">
-    <English>ADVANCED CIVILIANS - SHELTER AND HOME</English>
+    <English>ADVANCED CIVILIANS - HOME</English>
     <Chinesesimp>高级平民 - 避难与住所</Chinesesimp>
     <Chinese>進階平民 - 避難與返家</Chinese>
     <Spanish>CIVILES AVANZADOS - REFUGIO Y HOGAR</Spanish>
@@ -2649,7 +2649,7 @@ Sí: los guardias de los campamentos aleatorios de Colocación Militar y de la c
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HDR_ADVANCED_CIVILIANS_TRIGGER_RANGES">
-    <English>ADVANCED CIVILIANS - TRIGGER RANGES</English>
+    <English>ADVANCED CIVILIANS - RANGES</English>
     <Chinesesimp>高级平民 - 触发距离</Chinesesimp>
     <Chinese>進階平民 - 觸發距離</Chinese>
     <Spanish>CIVILES AVANZADOS - ALCANCES DE ACTIVACIÓN</Spanish>
@@ -2669,7 +2669,7 @@ Sí: los guardias de los campamentos aleatorios de Colocación Militar y de la c
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HDR_ADVANCED_CIVILIANS_WEAPON_AIM">
-    <English>ADVANCED CIVILIANS - WEAPON AIM</English>
+    <English>ADVANCED CIVILIANS - AIMING</English>
     <Chinesesimp>高级平民 - 武器瞄准</Chinesesimp>
     <Chinese>進階平民 - 武器瞄準</Chinese>
     <Spanish>CIVILES AVANZADOS - APUNTAR CON ARMA</Spanish>
@@ -2809,7 +2809,7 @@ Sí: los guardias de los campamentos aleatorios de Colocación Militar y de la c
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HDR_BATTLEFIELD_CASUALTY_REPLACEMENTS">
-    <English>BATTLEFIELD CASUALTY REPLACEMENTS</English>
+    <English>CASUALTY REPLACEMENTS</English>
     <Chinesesimp>战场伤亡补充</Chinesesimp>
     <Chinese>戰場傷亡補員</Chinese>
     <Spanish>REEMPLAZO DE BAJAS EN COMBATE</Spanish>
@@ -2959,7 +2959,7 @@ Sí: los guardias de los campamentos aleatorios de Colocación Militar y de la c
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HDR_COP_COMMON_OPERATIONAL_PICTURE">
-    <English>COP (COMMON OPERATIONAL PICTURE)</English>
+    <English>COMMON OPERATIONAL PICTURE</English>
     <Chinesesimp>COP（通用作战图）</Chinesesimp>
     <Chinese>COP（共同作戰圖像）</Chinese>
     <Spanish>COP (IMAGEN OPERATIVA COMÚN)</Spanish>
@@ -3259,7 +3259,7 @@ Sí: los guardias de los campamentos aleatorios de Colocación Militar y de la c
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HDR_FORCE_COMPOSITION_AI_ARTILLERY">
-    <English>FORCE COMPOSITION - AI ARTILLERY</English>
+    <English>FORCE COMPOSITION - ARTILLERY</English>
     <Chinesesimp>兵力组成 - AI 火炮</Chinesesimp>
     <Chinese>兵力編組 - AI 火砲</Chinese>
     <Spanish>COMPOSICIÓN DE FUERZA - ARTILLERÍA IA</Spanish>
@@ -3279,7 +3279,7 @@ Sí: los guardias de los campamentos aleatorios de Colocación Militar y de la c
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HDR_FORCE_COMPOSITION_PLACED_ASSETS">
-    <English>FORCE COMPOSITION - PLACED ASSETS</English>
+    <English>FORCE COMPOSITION - ASSETS</English>
     <Chinesesimp>兵力组成 - 放置的装备</Chinesesimp>
     <Chinese>兵力編組 - 放置的資產</Chinese>
     <Spanish>COMPOSICIÓN DE FUERZA - MEDIOS COLOCADOS</Spanish>
@@ -3289,7 +3289,7 @@ Sí: los guardias de los campamentos aleatorios de Colocación Militar y de la c
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HDR_FORCE_COMPOSITION_SEA_PATROLS">
-    <English>FORCE COMPOSITION - SEA PATROLS</English>
+    <English>FORCE COMPOSITION - BOATS</English>
     <Chinesesimp>兵力组成 - 海上巡逻</Chinesesimp>
     <Chinese>兵力編組 - 海上巡邏</Chinese>
     <Spanish>COMPOSICIÓN DE FUERZA - PATRULLAS MARÍTIMAS</Spanish>
@@ -3479,7 +3479,7 @@ Sí: los guardias de los campamentos aleatorios de Colocación Militar y de la c
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HDR_INSURGENCY_CIVIC_STATE_HEARTS_MINDS">
-    <English>INSURGENCY - CIVIC STATE (HEARTS &amp; MINDS)</English>
+    <English>INSURGENCY - CIVIC STATE</English>
     <Chinesesimp>叛乱 - 民情状态（争取民心）</Chinesesimp>
     <Chinese>叛亂 - 民情狀態（爭取民心）</Chinese>
     <Spanish>INSURGENCIA - ESTADO CÍVICO (CORAZONES Y MENTES)</Spanish>
@@ -3499,7 +3499,7 @@ Sí: los guardias de los campamentos aleatorios de Colocación Militar y de la c
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HDR_INSURGENCY_INSTALLATION_INTERIORS">
-    <English>INSURGENCY - INSTALLATION INTERIORS</English>
+    <English>INSURGENCY - INTERIORS</English>
     <Chinesesimp>叛乱 - 设施内部陈设</Chinesesimp>
     <Chinese>叛亂 - 設施內部</Chinese>
     <Spanish>INSURGENCIA - INTERIORES DE INSTALACIONES</Spanish>
@@ -3699,7 +3699,7 @@ Sí: los guardias de los campamentos aleatorios de Colocación Militar y de la c
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HDR_MILITARY_OBJECTIVES_FIELDWORKS">
-    <English>MILITARY OBJECTIVES - FIELDWORKS</English>
+    <English>OBJECTIVES - FIELDWORKS</English>
     <Chinesesimp>军事目标 - 野战工事</Chinesesimp>
     <Chinese>軍事目標 - 野戰工事</Chinese>
     <Spanish>OBJETIVOS MILITARES - FORTIFICACIONES</Spanish>
@@ -3779,7 +3779,7 @@ Sí: los guardias de los campamentos aleatorios de Colocación Militar y de la c
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HDR_OPERATIONAL_APPROACH_OCCUPATION">
-    <English>OPERATIONAL APPROACH - OCCUPATION</English>
+    <English>APPROACH - OCCUPATION</English>
     <Chinesesimp>作战方针 - 占领</Chinesesimp>
     <Chinese>作戰方針 - 佔領</Chinese>
     <Spanish>ENFOQUE OPERATIVO - OCUPACIÓN</Spanish>
@@ -3789,7 +3789,7 @@ Sí: los guardias de los campamentos aleatorios de Colocación Militar y de la c
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HDR_OPERATIONAL_APPROACH_START_FROM_SHIP">
-    <English>OPERATIONAL APPROACH - START FROM SHIP</English>
+    <English>APPROACH - START FROM SHIP</English>
     <Chinesesimp>作战方针 - 从舰船出发</Chinesesimp>
     <Chinese>作戰方針 - 從船艦出發</Chinese>
     <Spanish>ENFOQUE OPERATIVO - DESDE UN BARCO</Spanish>
@@ -3919,7 +3919,7 @@ Sí: los guardias de los campamentos aleatorios de Colocación Militar y de la c
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HDR_PLAYER_PERSISTENCE_PARAMETERS">
-    <English>PLAYER PERSISTENCE PARAMETERS</English>
+    <English>PLAYER PERSISTENCE</English>
     <Chinesesimp>玩家持久性参数</Chinesesimp>
     <Chinese>玩家持久化參數</Chinese>
     <Spanish>PARÁMETROS DE PERSISTENCIA DE JUGADOR</Spanish>
@@ -4199,7 +4199,7 @@ Sí: los guardias de los campamentos aleatorios de Colocación Militar y de la c
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HDR_TACTICS_CASUALTY_REPLACEMENTS">
-    <English>TACTICS - CASUALTY REPLACEMENTS</English>
+    <English>TACTICS - REPLACEMENTS</English>
     <Chinesesimp>战术 - 伤亡补充</Chinesesimp>
     <Chinese>戰術 - 戰損補員</Chinese>
     <Spanish>TÁCTICAS - REEMPLAZO DE BAJAS</Spanish>
@@ -4229,7 +4229,7 @@ Sí: los guardias de los campamentos aleatorios de Colocación Militar y de la c
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HDR_TACTICS_READINESS_AND_RESERVES">
-    <English>TACTICS - READINESS AND RESERVES</English>
+    <English>TACTICS - READINESS, RESERVES</English>
     <Chinesesimp>战术 - 战备与预备队</Chinesesimp>
     <Chinese>戰術 - 戰備與預備隊</Chinese>
     <Spanish>TÁCTICAS - PREPARACIÓN Y RESERVAS</Spanish>
@@ -9914,7 +9914,7 @@ Sí: los guardias de los campamentos aleatorios de Colocación Militar y de la c
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_WIN_KEEPS_EACH_PLAYER_S_STATE_BETWEEN_RECONNECTS">
-    <English>Keeps each player's state between reconnects and server restarts. An admin can clear one player's saved state with ALiVE_fnc_ProfileNameSpaceClearParts and player:&lt;UID&gt;, and with Allow Players To Clear Their Own Save players can clear their own from their ALiVE menu.</English>
+    <English>Keeps each player's state between reconnects and server restarts. An admin can clear one player's saved state with ALiVE_fnc_ProfileNameSpaceClearParts and player:&lt;UID&gt;, and with Let Players Clear Their Own Save players can clear their own from their ALiVE menu.</English>
     <Chinesesimp>在断线重连和服务器重启之间保留每位玩家的状态。管理员可以用 ALiVE_fnc_ProfileNameSpaceClearParts 和 player:&lt;UID&gt; 清除某位玩家的存档状态；开启“允许玩家清除自己的存档”后，玩家也可以在 ALiVE 菜单中清除自己的存档。</Chinesesimp>
     <Chinese>在重新連線和伺服器重啟之間保留每位玩家的狀態。管理員可以用 ALiVE_fnc_ProfileNameSpaceClearParts 和 player:&lt;UID&gt; 清除某位玩家的存檔狀態；開啟「允許玩家清除自己的存檔」後，玩家也能從自己的 ALiVE 選單清除存檔。</Chinese>
     <Spanish>Conserva el estado de cada jugador entre reconexiones y reinicios del servidor. Un administrador puede borrar el estado guardado de un jugador con ALiVE_fnc_ProfileNameSpaceClearParts y player:&lt;UID&gt;, y con «Jugadores borran su guardado», los jugadores pueden borrar el suyo desde su menú de ALiVE.</Spanish>

@@ -48,7 +48,7 @@
     <Russian>Типы мусора для сборщика</Russian>
 </Key>
 <Key ID="STR_ALIVE_GC_EJECTION">
-    <English>Clean Up Ejection Seats And Canopies</English>
+    <English>Clean Up Ejection Seats, Canopies</English>
     <Chinese>清理彈射座椅和座艙罩</Chinese>
     <Chinesesimp>清理弹射座椅和座舱罩</Chinesesimp>
     <Spanish>Limpiar asientos eyectables</Spanish>

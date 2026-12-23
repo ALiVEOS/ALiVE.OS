@@ -1816,7 +1816,7 @@
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_OPCOM_SHIP_HOLD_RADIUS">
-    <English>Hold waves while a player is within (m)</English>
+    <English>Hold waves if a player is within (m)</English>
     <Chinesesimp>玩家在此距离内时暂缓波次（米）</Chinesesimp>
     <Chinese>玩家在此距離內時暫緩波次（公尺）</Chinese>
     <Spanish>Retener si hay jugador a (m)</Spanish>

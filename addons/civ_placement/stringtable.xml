@@ -805,7 +805,7 @@
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CP_ROADBLOCK_STATIC_FALLBACK">
-    <English>Use the side's HMG if the faction has none</English>
+    <English>Use side's HMG if faction has none</English>
     <Chinese>派系沒有時使用該方的重機槍</Chinese>
     <Chinesesimp>派系没有时使用该方的重机枪</Chinesesimp>
     <Spanish>Usar la HMG del bando si no hay</Spanish>
@@ -904,7 +904,7 @@
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_CP_CUSTOM_GUARD_AMOUNT">
-    <English>Garrisoned Infantry Groups Per Objective:</English>
+    <English>Garrisoned Groups Per Objective:</English>
     <Chinese>每個目標駐防步兵組數：</Chinese>
     <Chinesesimp>每个目标的驻防步兵组:</Chinesesimp>
     <Spanish>Grupos de guarnición por objetivo:</Spanish>

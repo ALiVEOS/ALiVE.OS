@@ -204,7 +204,7 @@
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_MIN_ASSETS">
-    <English>Minimum Aircraft For Offensive Missions:</English>
+    <English>Min. Aircraft For Offensive Missions:</English>
     <Spanish>Mín. de aeronaves ofensivas:</Spanish>
     <Chinesesimp>进攻任务所需最少航空器:</Chinesesimp>
     <Chinese>發動攻勢任務的最少飛機數：</Chinese>
@@ -224,7 +224,7 @@
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_MAX_CONCURRENT_SORTIES">
-    <English>Maximum Concurrent Offensive Sorties:</English>
+    <English>Max. Concurrent Offensive Sorties:</English>
     <Spanish>Máx. de salidas simultáneas:</Spanish>
     <Chinesesimp>最大同时进攻架次:</Chinesesimp>
     <Chinese>同時攻勢出擊架次上限：</Chinese>
@@ -464,7 +464,7 @@
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_TYPES_COMMENT">
-    <English>Tick the air missions this commander may fly. Ctrl-click to select more than one. With Suppression of Enemy Air Defences ticked, detected anti-air sites are attacked by one of this commander's aircraft carrying anti-radar missiles when one is ready; if none is, turn on Generate SEAD Tasks to offer the job to players instead. If Minimum Aircraft For Offensive Missions is set and the commander starts with fewer aircraft than that, only Combat Air Patrol and Defensive Counter-Air are flown.</English>
+    <English>Tick the air missions this commander may fly. Ctrl-click to select more than one. With Suppression of Enemy Air Defences ticked, detected anti-air sites are attacked by one of this commander's aircraft carrying anti-radar missiles when one is ready; if none is, turn on Generate SEAD Tasks to offer the job to players instead. If Min. Aircraft For Offensive Missions is set and the commander starts with fewer aircraft than that, only Combat Air Patrol and Defensive Counter-Air are flown.</English>
     <Spanish>Marca las misiones aéreas que puede volar este comandante. Ctrl+clic para seleccionar más de una. Con la supresión de defensas antiaéreas enemigas marcada, los emplazamientos antiaéreos detectados los ataca una aeronave de este comandante con misiles antirradar cuando hay una lista; si no la hay, activa «Generar tareas SEAD» para ofrecer el trabajo a los jugadores. Si se ha definido «Mín. de aeronaves ofensivas» y el comandante empieza con menos aeronaves que ese número, solo se vuelan patrullas aéreas de combate y contraofensiva aérea defensiva.</Spanish>
     <Chinesesimp>勾选此指挥官可执行的空中任务。Ctrl+单击可多选。勾选“压制敌方防空”时，发现的防空阵地会由此指挥官一架挂载反辐射导弹且就绪的航空器攻击；若没有就绪的，可开启“生成 SEAD 任务”改为把任务交给玩家。如果设置了“进攻任务所需最少航空器”而指挥官开局时航空器少于该数量，则只执行空中战斗巡逻和防御性制空。</Chinesesimp>
     <Chinese>勾選本指揮官可執行的空中任務。Ctrl+點擊可選多個。勾選防空壓制時，偵測到的防空陣地會在有飛機待命時，由本指揮官攜帶反輻射飛彈的飛機攻擊；若沒有，請開啟「產生 SEAD 任務」改把工作交給玩家。若設定了「發動攻勢任務的最少飛機數」且指揮官開始時飛機較少，就只執行戰鬥空中巡邏和防禦性防空作戰。</Chinese>
@@ -704,7 +704,7 @@
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_CAS_PLAYER_CLEAR">
-    <English>Keep Commander CAS Away From Players:</English>
+    <English>Keep AI CAS Away From Players:</English>
     <Chinesesimp>指挥官 CAS 远离玩家:</Chinesesimp>
     <Chinese>指揮官 CAS 遠離玩家：</Chinese>
     <Spanish>CAS lejos de los jugadores:</Spanish>
