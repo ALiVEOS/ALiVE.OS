@@ -46,8 +46,9 @@ Writes (local):
   ALiVE_indexViabilityVersionOld -- true when the bundled index was made
                                     before v3.1 (no measured building
                                     positions), so a re-index is worth it
-  ALiVE_indexViabilityReasons    -- what held the score back, in plain
-                                    words for the Eden banner ("" if
+  ALiVE_indexViabilityReasons    -- what held the score back, in the
+                                    game's language, for the Eden
+                                    banner only ("" if
                                     nothing did, or there is no index)
 
 Side effects:
@@ -479,17 +480,17 @@ private _aggregateFinal = if (!_haveIndex) then {
     private _aggregate = ((_qualityAvg - _complexityPenalty - _runwayPenalty - _milClustersPenalty - _roadPenalty) max 0) min 100;
     private _tier = [_aggregate] call _classifyTier;
 
-    // What held the score back, in plain words for the Eden banner: every penalty that applied, and
-    // any quality metric well under its baseline.
+    // What held the score back, for the Eden banner only, so it's in the game's language: every penalty
+    // that applied, and any quality metric well under its baseline. The log keeps its own English lines.
     private _reasons = [];
-    if (_m1 < 90) then { _reasons pushBack format ["sector gaps (%1 of %2 sectors)", _sectorCount, _expectedSectorCount] };
-    if (_m2 < 60) then { _reasons pushBack "few good positions" };
-    if (_m3 < 60) then { _reasons pushBack "little flat ground" };
-    if (_m5 < 60) then { _reasons pushBack format ["few named places (%1)", _nameCount] };
-    if (_runwayPenalty > 0) then { _reasons pushBack format ["no runway (-%1)", _runwayPenalty] };
-    if (_roadPenalty > 0) then { _reasons pushBack format ["sparse roads (-%1)", _roadPenalty] };
-    if (_milClustersPenalty > 0) then { _reasons pushBack format ["few military objectives (-%1)", _milClustersPenalty] };
-    if (_complexityPenalty > 0) then { _reasons pushBack format ["large index, slower init (-%1)", _complexityPenalty] };
+    if (_m1 < 90) then { _reasons pushBack format [localize "STR_ALIVE_INDEX_BANNER_WHY_SECTORS", _sectorCount, _expectedSectorCount] };
+    if (_m2 < 60) then { _reasons pushBack (localize "STR_ALIVE_INDEX_BANNER_WHY_POSITIONS") };
+    if (_m3 < 60) then { _reasons pushBack (localize "STR_ALIVE_INDEX_BANNER_WHY_FLAT") };
+    if (_m5 < 60) then { _reasons pushBack format [localize "STR_ALIVE_INDEX_BANNER_WHY_NAMES", _nameCount] };
+    if (_runwayPenalty > 0) then { _reasons pushBack format [localize "STR_ALIVE_INDEX_BANNER_WHY_RUNWAY", _runwayPenalty] };
+    if (_roadPenalty > 0) then { _reasons pushBack format [localize "STR_ALIVE_INDEX_BANNER_WHY_ROADS", _roadPenalty] };
+    if (_milClustersPenalty > 0) then { _reasons pushBack format [localize "STR_ALIVE_INDEX_BANNER_WHY_MIL", _milClustersPenalty] };
+    if (_complexityPenalty > 0) then { _reasons pushBack format [localize "STR_ALIVE_INDEX_BANNER_WHY_LARGE", _complexityPenalty] };
     ALiVE_indexViabilityReasons = _reasons joinString ", ";
 
     // A good index that needs no re-index is one line; the full breakdown is for a terrain that needs a look

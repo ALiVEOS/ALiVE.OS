@@ -45,4 +45,214 @@
     <Portuguese>Indexar este terreno (já indexado, v%1)</Portuguese>
     <Russian>Индексировать эту местность (уже проиндексирована, v%1)</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_INDEX_BANNER_HEAD">
+    <English>ALiVE Index Viability: %1 (%2 out of 100).</English>
+    <Chinesesimp>ALiVE Index Viability：%1（满分 100，得 %2 分）。</Chinesesimp>
+    <Chinese>ALiVE Index Viability：%1（滿分 100，得 %2 分）。</Chinese>
+    <Spanish>ALiVE Index Viability: %1 (%2 de 100).</Spanish>
+    <French>ALiVE Index Viability: %1 (%2 sur 100).</French>
+    <Portuguese>ALiVE Index Viability: %1 (%2 de 100).</Portuguese>
+    <Russian>ALiVE Index Viability: %1 (%2 из 100).</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_INDEX_BANNER_GOOD">
+    <English>Good</English>
+    <Chinesesimp>良好</Chinesesimp>
+    <Chinese>良好</Chinese>
+    <Spanish>buena</Spanish>
+    <French>bon</French>
+    <Portuguese>boa</Portuguese>
+    <Russian>хорошо</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_INDEX_BANNER_REDUCED">
+    <English>Reduced</English>
+    <Chinesesimp>一般</Chinesesimp>
+    <Chinese>一般</Chinese>
+    <Spanish>reducida</Spanish>
+    <French>réduit</French>
+    <Portuguese>reduzida</Portuguese>
+    <Russian>ниже нормы</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_INDEX_BANNER_POOR">
+    <English>Poor</English>
+    <Chinesesimp>较差</Chinesesimp>
+    <Chinese>較差</Chinese>
+    <Spanish>baja</Spanish>
+    <French>faible</French>
+    <Portuguese>baixa</Portuguese>
+    <Russian>плохо</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_INDEX_BANNER_CRITICAL">
+    <English>Critical</English>
+    <Chinesesimp>极差</Chinesesimp>
+    <Chinese>極差</Chinese>
+    <Spanish>crítica</Spanish>
+    <French>critique</French>
+    <Portuguese>crítica</Portuguese>
+    <Russian>критически низко</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_INDEX_BANNER_GOOD_TEXT">
+    <English>ALiVE missions should start at normal speed here.</English>
+    <Chinesesimp>ALiVE 任务在此应能以正常速度启动。</Chinesesimp>
+    <Chinese>ALiVE 任務在此應能以正常速度啟動。</Chinese>
+    <Spanish>Aquí las misiones con ALiVE deberían iniciarse a velocidad normal.</Spanish>
+    <French>Ici, les missions ALiVE devraient démarrer à vitesse normale.</French>
+    <Portuguese>Aqui as missões com ALiVE devem iniciar em velocidade normal.</Portuguese>
+    <Russian>Миссии с ALiVE здесь должны запускаться с обычной скоростью.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_INDEX_BANNER_REDUCED_TEXT">
+    <English>Missions may start more slowly here.</English>
+    <Chinesesimp>任务在此启动可能会慢一些。</Chinesesimp>
+    <Chinese>任務在此啟動可能會慢一些。</Chinese>
+    <Spanish>Aquí las misiones pueden tardar más en iniciarse.</Spanish>
+    <French>Ici, les missions peuvent démarrer plus lentement.</French>
+    <Portuguese>Aqui as missões podem demorar mais para iniciar.</Portuguese>
+    <Russian>Миссии здесь могут запускаться медленнее.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_INDEX_BANNER_POOR_TEXT">
+    <English>Missions will take much longer to start here.</English>
+    <Chinesesimp>任务在此启动会慢很多。</Chinesesimp>
+    <Chinese>任務在此啟動會慢很多。</Chinese>
+    <Spanish>Aquí las misiones tardarán mucho más en iniciarse.</Spanish>
+    <French>Ici, les missions seront bien plus longues à démarrer.</French>
+    <Portuguese>Aqui as missões vão demorar bem mais para iniciar.</Portuguese>
+    <Russian>Миссии здесь будут запускаться намного дольше.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_INDEX_BANNER_CRITICAL_TEXT">
+    <English>Expect missions to take a very long time to start here.</English>
+    <Chinesesimp>任务在此启动会非常慢。</Chinesesimp>
+    <Chinese>任務在此啟動會非常慢。</Chinese>
+    <Spanish>Aquí las misiones tardarán muchísimo en iniciarse.</Spanish>
+    <French>Ici, les missions seront extrêmement longues à démarrer.</French>
+    <Portuguese>Aqui as missões vão demorar muito para iniciar.</Portuguese>
+    <Russian>Миссии здесь будут запускаться очень долго.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_INDEX_BANNER_NONE_TEXT">
+    <English>ALiVE has no index for this terrain, so missions start much more slowly unless they load their own.</English>
+    <Chinesesimp>ALiVE 没有此地形的索引，除非任务自带索引，否则启动会慢很多。</Chinesesimp>
+    <Chinese>ALiVE 沒有此地形的索引，除非任務自帶索引，否則啟動會慢很多。</Chinese>
+    <Spanish>ALiVE no tiene índice de este terreno: las misiones tardan mucho más en iniciarse si no cargan uno propio.</Spanish>
+    <French>ALiVE n'a pas d'index pour ce terrain: les missions démarrent bien plus lentement si elles ne chargent pas le leur.</French>
+    <Portuguese>O ALiVE não tem índice deste terreno: as missões demoram bem mais para iniciar se não carregarem um próprio.</Portuguese>
+    <Russian>У ALiVE нет индекса этой местности: миссии запускаются намного дольше, если не загружают свой.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_INDEX_BANNER_LOST">
+    <English>Points lost for: %1.</English>
+    <Chinesesimp>扣分原因：%1。</Chinesesimp>
+    <Chinese>扣分原因：%1。</Chinese>
+    <Spanish>Puntos perdidos por: %1.</Spanish>
+    <French>Points perdus pour: %1.</French>
+    <Portuguese>Pontos perdidos por: %1.</Portuguese>
+    <Russian>Баллы сняты за: %1.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_INDEX_BANNER_LOG">
+    <English>The log (RPT) has the details.</English>
+    <Chinesesimp>详情见日志（RPT）。</Chinesesimp>
+    <Chinese>詳情見記錄檔（RPT）。</Chinese>
+    <Spanish>Los detalles están en el registro (RPT).</Spanish>
+    <French>Les détails sont dans le journal (RPT).</French>
+    <Portuguese>Os detalhes estão no log (RPT).</Portuguese>
+    <Russian>Подробности в журнале (RPT).</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_INDEX_BANNER_OLD">
+    <English>This index was made before v3.1. Re-indexing would add measured building positions.</English>
+    <Chinesesimp>此索引制作于 v3.1 之前。重新索引可加入实测的建筑位置。</Chinesesimp>
+    <Chinese>此索引製作於 v3.1 之前。重新建立索引可加入實測的建築位置。</Chinese>
+    <Spanish>Este índice es anterior a la v3.1. Reindexar añadiría posiciones medidas en los edificios.</Spanish>
+    <French>Cet index date d'avant la v3.1. Réindexer ajouterait des positions mesurées dans les bâtiments.</French>
+    <Portuguese>Este índice é anterior à v3.1. Reindexar adicionaria posições medidas nos edifícios.</Portuguese>
+    <Russian>Этот индекс сделан до v3.1. Переиндексация добавит измеренные позиции в зданиях.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_INDEX_BANNER_WHY_SECTORS">
+    <English>sector gaps (%1 of %2 sectors)</English>
+    <Chinesesimp>扇区缺口（%2 个扇区中有 %1 个）</Chinesesimp>
+    <Chinese>扇區缺口（%2 個扇區中有 %1 個）</Chinese>
+    <Spanish>huecos entre sectores (%1 de %2 sectores)</Spanish>
+    <French>trous entre secteurs (%1 secteurs sur %2)</French>
+    <Portuguese>lacunas entre setores (%1 de %2 setores)</Portuguese>
+    <Russian>пробелы между секторами (%1 из %2)</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_INDEX_BANNER_WHY_POSITIONS">
+    <English>few good positions</English>
+    <Chinesesimp>好位置少</Chinesesimp>
+    <Chinese>好位置少</Chinese>
+    <Spanish>pocas buenas posiciones</Spanish>
+    <French>peu de bonnes positions</French>
+    <Portuguese>poucas posições boas</Portuguese>
+    <Russian>мало хороших позиций</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_INDEX_BANNER_WHY_FLAT">
+    <English>little flat ground</English>
+    <Chinesesimp>平地少</Chinesesimp>
+    <Chinese>平地少</Chinese>
+    <Spanish>poco terreno llano</Spanish>
+    <French>peu de terrain plat</French>
+    <Portuguese>pouco terreno plano</Portuguese>
+    <Russian>мало ровной земли</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_INDEX_BANNER_WHY_NAMES">
+    <English>few named places (%1)</English>
+    <Chinesesimp>有名称的地点少（%1）</Chinesesimp>
+    <Chinese>有名稱的地點少（%1）</Chinese>
+    <Spanish>pocos lugares con nombre (%1)</Spanish>
+    <French>peu de lieux nommés (%1)</French>
+    <Portuguese>poucos lugares com nome (%1)</Portuguese>
+    <Russian>мало названных мест (%1)</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_INDEX_BANNER_WHY_RUNWAY">
+    <English>no runway (-%1)</English>
+    <Chinesesimp>没有跑道（-%1）</Chinesesimp>
+    <Chinese>沒有跑道（-%1）</Chinese>
+    <Spanish>sin pista (-%1)</Spanish>
+    <French>pas de piste (-%1)</French>
+    <Portuguese>sem pista (-%1)</Portuguese>
+    <Russian>нет ВПП (-%1)</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_INDEX_BANNER_WHY_ROADS">
+    <English>sparse roads (-%1)</English>
+    <Chinesesimp>道路稀疏（-%1）</Chinesesimp>
+    <Chinese>道路稀疏（-%1）</Chinese>
+    <Spanish>pocas carreteras (-%1)</Spanish>
+    <French>routes clairsemées (-%1)</French>
+    <Portuguese>estradas esparsas (-%1)</Portuguese>
+    <Russian>редкая сеть дорог (-%1)</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_INDEX_BANNER_WHY_MIL">
+    <English>few military objectives (-%1)</English>
+    <Chinesesimp>军事目标少（-%1）</Chinesesimp>
+    <Chinese>軍事目標少（-%1）</Chinese>
+    <Spanish>pocos objetivos militares (-%1)</Spanish>
+    <French>peu d'objectifs militaires (-%1)</French>
+    <Portuguese>poucos objetivos militares (-%1)</Portuguese>
+    <Russian>мало военных целей (-%1)</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_INDEX_BANNER_WHY_LARGE">
+    <English>large index (-%1)</English>
+    <Chinesesimp>索引过大（-%1）</Chinesesimp>
+    <Chinese>索引過大（-%1）</Chinese>
+    <Spanish>índice grande (-%1)</Spanish>
+    <French>index volumineux (-%1)</French>
+    <Portuguese>índice grande (-%1)</Portuguese>
+    <Russian>большой индекс (-%1)</Russian>
+</Key>
 </Container></Package></Project>

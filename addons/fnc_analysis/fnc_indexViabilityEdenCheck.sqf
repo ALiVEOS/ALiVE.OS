@@ -123,35 +123,31 @@ private _severity = switch (_tier) do {
     case "Good":     { 0 };
     default          { 2 };
 };
-private _detail = switch (_tier) do {
-    case "Good":     { "terrain index is healthy -- modules will use pre-computed sector data, standard init expected" };
-    case "Reduced":  { "some sectors have gaps OR terrain has unfavourable conditions; slower init expected -- see RPT for per-metric breakdown" };
-    case "Poor":     { "significant sector gaps OR severe terrain conditions; substantial init delay expected -- see RPT for per-metric breakdown" };
-    // Critical is a score, not a missing index: an index that scores under 40 lands here too.
-    case "Critical": {
-        if ((missionNamespace getVariable ["ALIVE_gridDataSource", "none"]) == "none") then {
-            "no index bundled for this terrain -- unless the mission loads its own from init.sqf, modules fall back to per-call engine queries instead of pre-computed sector data"
-        } else {
-            "the index is loaded but scores critically low: severe sector gaps OR terrain conditions; long init delay expected -- see RPT for per-metric breakdown"
-        }
-    };
-    default          { "see RPT for the per-metric breakdown" };
+// The banner is in the game's language. The tier itself, and everything written to the log, stays in English.
+private _key = switch (_tier) do {
+    case "Good":     { "GOOD" };
+    case "Reduced":  { "REDUCED" };
+    case "Poor":     { "POOR" };
+    default          { "CRITICAL" };
 };
-// Below Good, say what actually held the score back rather than the tier's general wording.
+// Critical is a score, not a missing index: an index that scores under 40 lands here too.
+private _noIndex = _tier == "Critical" && {(missionNamespace getVariable ["ALIVE_gridDataSource", "none"]) == "none"};
+// One sentence each, joined by a space here: the game drops a space at the start of a stringtable text.
+private _said = [
+    format [localize "STR_ALIVE_INDEX_BANNER_HEAD", localize ("STR_ALIVE_INDEX_BANNER_" + _key), round ALiVE_indexViabilityScore],
+    if (_noIndex) then { localize "STR_ALIVE_INDEX_BANNER_NONE_TEXT" } else { localize ("STR_ALIVE_INDEX_BANNER_" + _key + "_TEXT") }
+];
+// Below Good, say what actually held the score back as well.
 private _reasons = missionNamespace getVariable ["ALiVE_indexViabilityReasons", ""];
 if (_tier != "Good" && {_reasons != ""}) then {
-    _detail = "held back by " + _reasons;
+    _said pushBack format [localize "STR_ALIVE_INDEX_BANNER_LOST", _reasons];
 };
-private _msg = format [
-    "ALiVE Index Viability: %1 (%2) -- %3. RPT carries the per-metric breakdown.",
-    _tier,
-    round ALiVE_indexViabilityScore,
-    _detail
-];
 // An index made before v3.1 scores the same, but re-making it would add measured building positions.
 if (missionNamespace getVariable ["ALiVE_indexViabilityVersionOld", false]) then {
-    _msg = _msg + " Its index was made before v3.1, so re-indexing would add measured building positions.";
+    _said pushBack localize "STR_ALIVE_INDEX_BANNER_OLD";
 };
+_said pushBack localize "STR_ALIVE_INDEX_BANNER_LOG";
+private _msg = _said joinString " ";
 [_msg, _severity, 20] call BIS_fnc_3DENNotification;
 ["ALiVE Eden Viability check: score=%1 (%2) -- 3DEN notification fired (severity %3).",
     round ALiVE_indexViabilityScore, _tier, _severity] call ALiVE_fnc_dump;
