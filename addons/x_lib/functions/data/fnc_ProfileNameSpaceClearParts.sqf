@@ -183,6 +183,8 @@ private _fnc_stripPlayers = {
     ["[ALiVE Data] Removed player save(s) %1 from %2; not saved again until they next join", _gone, _name] call ALiVE_fnc_dump;
 };
 
+// In one go: spread over frames, a War Room backup taken partway held half of the campaign (ALiVE_fnc_storeFile)
+isNil {
 private _base = (["", worldName] call ALiVE_fnc_storeKeys) select 0;
 {
     _x params ["_name", "_to", "_mode"];
@@ -241,6 +243,7 @@ if (_deleted isNotEqualTo []) then {
     if !(_allMissions isEqualType []) then { _allMissions = [] };
     profileNamespace setVariable [QMOD(SAVEDMISSIONS), _allMissions - _deleted];
     ALiVE_storeFile_dirtyShared = true;
+};
 };
 ["flush"] call ALiVE_fnc_storeFile;
 

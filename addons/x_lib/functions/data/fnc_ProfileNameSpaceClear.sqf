@@ -79,6 +79,8 @@ if (isNil "ALIVE_sys_data_GROUP_ID") exitWith {
 // always agree. The old mission date name, with the map after an underscore, is also a
 // whole old save of a mission called <mission>_<map>, so only this mission's two slots
 // are taken out of it.
+// In one go: spread over frames, a War Room backup taken partway held half of the campaign (ALiVE_fnc_storeFile)
+isNil {
 private _deleted = [];
 {
     _x params ["_name", "_to", "_mode"];
@@ -120,5 +122,6 @@ private _allMissions = profileNamespace getVariable [QMOD(SAVEDMISSIONS), []];
 if !(_allMissions isEqualType []) then { _allMissions = [] };
 profileNamespace setVariable [QMOD(SAVEDMISSIONS), _allMissions - _deleted];
 ALiVE_storeFile_dirtyShared = true;
+};
 
 ["flush"] call ALiVE_fnc_storeFile
