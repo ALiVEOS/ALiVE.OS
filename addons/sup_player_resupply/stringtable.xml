@@ -893,7 +893,7 @@
     <Spanish>Solo los administradores y los jugadores que Quién puede desmontar deja pasar pueden cambiar este centro</Spanish>
     <French>Seuls les admins, et les joueurs autorisés par Qui peut démonter, peuvent modifier ce centre</French>
     <Portuguese>Só admins, e jogadores liberados por Quem pode desmontar, podem alterar este centro</Portuguese>
-    <Russian>Изменить этот узел могут только администраторы и игроки, которых допускает «Кто может свернуть»</Russian>
+    <Russian>Изменить этот узел могут только администраторы и игроки, которых допускает «Кто может разобрать»</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_UI_STATUS">
@@ -1143,7 +1143,7 @@
     <Spanish>No puedes cambiar este centro: solo pueden los administradores y los jugadores que Quién puede desmontar deja pasar</Spanish>
     <French>Vous ne pouvez pas modifier ce centre: seuls les admins, et les joueurs autorisés par Qui peut démonter, le peuvent</French>
     <Portuguese>Você não pode alterar este centro: só admins, e jogadores liberados por Quem pode desmontar, podem</Portuguese>
-    <Russian>Вы не можете изменить этот узел: это могут только администраторы и игроки, которых допускает «Кто может свернуть»</Russian>
+    <Russian>Вы не можете изменить этот узел: это могут только администраторы и игроки, которых допускает «Кто может разобрать»</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_PERMISSIONS_SET_BOTH">
@@ -2159,7 +2159,7 @@
     <Spanish>Quién puede desmontar</Spanish>
     <French>Qui peut démonter</French>
     <Portuguese>Quem pode desmontar</Portuguese>
-    <Russian>Кто может свернуть</Russian>
+    <Russian>Кто может разобрать</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_DISMANTLE_WHO_COMMENT">
@@ -2189,7 +2189,7 @@
     <Spanish>Para Jugadores de la lista en Quién puede desmontar: ID de jugadores, nombres de clase de unidad o los nombres de variable de los puestos en Eden (P1, jtac), separados por comas.</Spanish>
     <French>Pour Joueurs de la liste sous Qui peut démonter: identifiants de joueurs, noms de classe d'unités ou noms de variables des emplacements dans Eden (P1, jtac), séparés par des virgules.</French>
     <Portuguese>Para Jogadores da lista em Quem pode desmontar: IDs de jogadores, nomes de classe de unidade ou os nomes de variável das vagas no Eden (P1, jtac), separados por vírgulas.</Portuguese>
-    <Russian>Для «Игроки из списка» в настройке «Кто может свернуть»: ID игроков, имена классов юнитов или имена переменных слотов из Eden (P1, jtac) через запятую.</Russian>
+    <Russian>Для «Игроки из списка» в настройке «Кто может разобрать»: ID игроков, имена классов юнитов или имена переменных слотов из Eden (P1, jtac) через запятую.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_ACTION_DISMANTLE">
