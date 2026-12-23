@@ -4548,6 +4548,136 @@
     <Portuguese>Ficar no mesmo lugar depois de uma missão de fogo faz falhar a mudança de posição, e a peça pode não sobreviver à resposta.</Portuguese>
     <Russian>Если остаться на месте после огневой задачи, смена позиции будет провалена, а орудие может не пережить ответный огонь.</Russian>
 </Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_C2_MENU_PERSONNEL">
+    <English>Personnel</English>
+    <Chinesesimp>人员</Chinesesimp>
+    <Chinese>人員</Chinese>
+    <Spanish>Personal</Spanish>
+    <French>Personnel</French>
+    <Portuguese>Pessoal</Portuguese>
+    <Russian>Личный состав</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_C2_MENU_INTEL">
+    <English>Intel</English>
+    <Chinesesimp>情报</Chinesesimp>
+    <Chinese>情報</Chinese>
+    <Spanish>Inteligencia</Spanish>
+    <French>Renseignement</French>
+    <Portuguese>Informações</Portuguese>
+    <Russian>Разведка</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_C2_MENU_LOGISTICS">
+    <English>Logistics</English>
+    <Chinesesimp>后勤</Chinesesimp>
+    <Chinese>後勤</Chinese>
+    <Spanish>Logística</Spanish>
+    <French>Logistique</French>
+    <Portuguese>Logística</Portuguese>
+    <Russian>Снабжение</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_C2_MENU_TASKS">
+    <English>Tasks</English>
+    <Chinesesimp>任务</Chinesesimp>
+    <Chinese>任務</Chinese>
+    <Spanish>Tareas</Spanish>
+    <French>Tâches</French>
+    <Portuguese>Tarefas</Portuguese>
+    <Russian>Задачи</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_C2_MENU_CAS">
+    <English>Request CAS</English>
+    <Chinesesimp>请求 CAS</Chinesesimp>
+    <Chinese>請求 CAS</Chinese>
+    <Spanish>Solicitar CAS</Spanish>
+    <French>Demander un CAS</French>
+    <Portuguese>Solicitar CAS</Portuguese>
+    <Russian>Запросить CAS</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_C2_MENU_ORDERS">
+    <English>OPCOM Orders</English>
+    <Chinesesimp>OPCOM 命令</Chinesesimp>
+    <Chinese>OPCOM 命令</Chinese>
+    <Spanish>Órdenes de OPCOM</Spanish>
+    <French>Ordres d'OPCOM</French>
+    <Portuguese>Ordens do OPCOM</Portuguese>
+    <Russian>Приказы OPCOM</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_C2_MENU_OPERATIONS">
+    <English>Operations</English>
+    <Chinesesimp>行动</Chinesesimp>
+    <Chinese>行動</Chinese>
+    <Spanish>Operaciones</Spanish>
+    <French>Opérations</French>
+    <Portuguese>Operações</Portuguese>
+    <Russian>Операции</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_C2_MENU_COMBATSUPPORT">
+    <English>Combat Support</English>
+    <Chinesesimp>战斗支援</Chinesesimp>
+    <Chinese>戰鬥支援</Chinese>
+    <Spanish>Apoyo de combate</Spanish>
+    <French>Soutien de combat</French>
+    <Portuguese>Apoio de combate</Portuguese>
+    <Russian>Боевая поддержка</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_C2_MENU_REQUEST_SITREP">
+    <English>Request SITREP from HQ</English>
+    <Chinesesimp>向总部请求 SITREP</Chinesesimp>
+    <Chinese>向總部請求 SITREP</Chinese>
+    <Spanish>Pedir SITREP al CG</Spanish>
+    <French>Demander un SITREP au QG</French>
+    <Portuguese>Pedir SITREP ao QG</Portuguese>
+    <Russian>Запросить SITREP у штаба</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_C2_MENU_SEND_SITREP">
+    <English>Send SITREP</English>
+    <Chinesesimp>发送 SITREP</Chinesesimp>
+    <Chinese>傳送 SITREP</Chinese>
+    <Spanish>Enviar SITREP</Spanish>
+    <French>Envoyer un SITREP</French>
+    <Portuguese>Enviar SITREP</Portuguese>
+    <Russian>Отправить SITREP</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_C2_MENU_SEND_PATROLREP">
+    <English>Send PATROLREP</English>
+    <Chinesesimp>发送 PATROLREP</Chinesesimp>
+    <Chinese>傳送 PATROLREP</Chinese>
+    <Spanish>Enviar PATROLREP</Spanish>
+    <French>Envoyer un PATROLREP</French>
+    <Portuguese>Enviar PATROLREP</Portuguese>
+    <Russian>Отправить PATROLREP</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_C2_MENU_RECON_OP">
+    <English>Move a recon OP</English>
+    <Chinesesimp>移动侦察观察哨</Chinesesimp>
+    <Chinese>移動偵察觀察哨</Chinese>
+    <Spanish>Mover un puesto de reco</Spanish>
+    <French>Déplacer un poste de reco</French>
+    <Portuguese>Mover um posto de reco</Portuguese>
+    <Russian>Переместить пост разведки</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_C2_MENU_STANCE">
+    <English>OPCOM Stance</English>
+    <Chinesesimp>OPCOM 态势</Chinesesimp>
+    <Chinese>OPCOM 態勢</Chinese>
+    <Spanish>Postura de OPCOM</Spanish>
+    <French>Posture d'OPCOM</French>
+    <Portuguese>Postura do OPCOM</Portuguese>
+    <Russian>Позиция OPCOM</Russian>
+</Key>
 </Container><Key ID="STR_ALIVE_C2ISTAR_FRONT_SHOW">
     <English>Show Front Lines</English>
     <Chinese>顯示前線</Chinese>

@@ -173,7 +173,7 @@ if (_menuName == "C2ISTAR") then {
             ["C2ISTAR", localize "STR_ALIVE_C2ISTAR", _menuRsc],
             [
 
-                ["Personnel",
+                [localize "STR_ALIVE_C2_MENU_PERSONNEL",
                     {["OPEN",[]] call ALIVE_fnc_GMTabletOnAction},
                     "",
                     localize "STR_ALIVE_GM_COMMENT",
@@ -182,7 +182,7 @@ if (_menuName == "C2ISTAR") then {
                      true,
                      _result
                 ],
-                ["Intel",
+                [localize "STR_ALIVE_C2_MENU_INTEL",
                     {["OPEN_INTEL",[]] call ALIVE_fnc_SCOMTabletOnAction},
                     "",
                     localize "STR_ALIVE_SCOM_INTEL_COMMENT",
@@ -212,7 +212,7 @@ if (_menuName == "C2ISTAR") then {
                      true,
                      (missionNamespace getVariable ["ALiVE_OPCOM_held", false]) && {!isMultiplayer || {isServer} || {(call BIS_fnc_admin) > 0}}
                 ],
-                ["Logistics",
+                [localize "STR_ALIVE_C2_MENU_LOGISTICS",
                     {["OPEN",[]] call ALIVE_fnc_PRTabletOnAction},
                     "",
                     localize "STR_ALIVE_PR_COMMENT",
@@ -221,7 +221,7 @@ if (_menuName == "C2ISTAR") then {
                      (MOD(Require) getVariable [format["ALIVE_MIL_LOG_AVAIL_%1", (side group player)], false]),
                      [QMOD(SUP_PLAYER_RESUPPLY)] call ALiVE_fnc_isModuleAvailable && {_otherResult}
                 ],
-                ["Tasks",
+                [localize "STR_ALIVE_C2_MENU_TASKS",
 
                     {["OPEN",[]] call ALIVE_fnc_C2TabletOnAction},
                     "",
@@ -234,7 +234,7 @@ if (_menuName == "C2ISTAR") then {
                 // Ask the Air Component Commander for close air support (A. Ares and Javen on Discord, 21 Oct): click the
                 // target on the map and the server hands it to the commander that flies for your side. Shown when the
                 // mission has one; the side hears it acknowledged or turned down on the radio.
-                ["Request CAS",
+                [localize "STR_ALIVE_C2_MENU_CAS",
                     {
                         openMap [true, false];
                         // armed only once the map is open, and gone when it closes: an ordinary click later is just a click.
@@ -269,7 +269,7 @@ if (_menuName == "C2ISTAR") then {
                 // Move an observation post of the player's Recon task to a spot of his own (Will501 on Discord, 29 Oct):
                 // the OP nearer the click moves there, once the server has checked the spot. Shown while the player has
                 // a Recon task whose OPs aren't done
-                ["Move a recon OP",
+                [localize "STR_ALIVE_C2_MENU_RECON_OP",
                     {
                         openMap [true, false];
                         [] spawn {
@@ -319,7 +319,7 @@ if (_menuName == "C2ISTAR") then {
                      // Eden attribute AND the player carries a c2_item.
                      (missionNamespace getVariable ["ALIVE_COP_CommandViewEnabled", false]) && {_result}
                 ],
-                ["OPCOM Orders >",
+                [localize "STR_ALIVE_C2_MENU_ORDERS" + " >",
                     "",
                     "",
                     "Manage automatic OPCOM tasking for your player group.",
@@ -328,7 +328,7 @@ if (_menuName == "C2ISTAR") then {
                      true,
                      _result
                 ],
-                ["OPCOM Stance >",
+                [localize "STR_ALIVE_C2_MENU_STANCE" + " >",
                     "",
                     "",
                     "Change your side's OPCOM stance at runtime.",
@@ -340,7 +340,7 @@ if (_menuName == "C2ISTAR") then {
                      // player carries a c2_item.
                      ([QMOD(MIL_OPCOM)] call ALiVE_fnc_isModuleAvailable) && {missionNamespace getVariable ["ALIVE_OPCOM_StanceControlEnabled", false]} && {_result}
                 ],
-                ["Operations",
+                [localize "STR_ALIVE_C2_MENU_OPERATIONS",
                     {["OPEN_OPS",[]] call ALIVE_fnc_SCOMTabletOnAction},
                     "",
                     localize "STR_ALIVE_SCOM_OPS_COMMENT",
@@ -351,7 +351,7 @@ if (_menuName == "C2ISTAR") then {
                      // own body. See _joinActive above.
                      _result || _joinActive
                 ],
-                ["Combat Support",
+                [localize "STR_ALIVE_C2_MENU_COMBATSUPPORT",
                     {["radio"] call ALIVE_fnc_radioAction},
                     "",
                     localize "STR_ALIVE_CS_COMMENT",
@@ -362,7 +362,7 @@ if (_menuName == "C2ISTAR") then {
                 ],
                 // Ask HQ for a SITREP by radio (Fitz on Discord, 9 Nov). Shown when map intel needs a radio or the
                 // COP is off; the server checks the radio and the 5 minute wait, and answers after a short delay
-                ["Request SITREP from HQ",
+                [localize "STR_ALIVE_C2_MENU_REQUEST_SITREP",
                     {
                         ALiVE_c2istar_sitrepAsk = player;
                         if (isServer) then { [player] call ALiVE_c2istar_fnc_sitrepRequest } else { publicVariableServer "ALiVE_c2istar_sitrepAsk" };
@@ -374,7 +374,7 @@ if (_menuName == "C2ISTAR") then {
                      true,
                      _result && {(missionNamespace getVariable ["ALIVE_militaryIntelNeedsRadio", false]) || {!(missionNamespace getVariable ["ALIVE_COP_ACTIVE", false])}}
                 ],
-                ["Send SITREP",
+                [localize "STR_ALIVE_C2_MENU_SEND_SITREP",
                     {
                         ["RscDisplayALIVESITREP"] call ALiVE_fnc_tabletOpen;
                     },
@@ -385,7 +385,7 @@ if (_menuName == "C2ISTAR") then {
                      true,
                      _result
                 ],
-                ["Send PATROLREP",
+                [localize "STR_ALIVE_C2_MENU_SEND_PATROLREP",
                     {
                         ["RscDisplayALIVEPATROLREP"] call ALiVE_fnc_tabletOpen;
                     },
