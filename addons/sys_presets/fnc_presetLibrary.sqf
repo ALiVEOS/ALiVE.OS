@@ -91,7 +91,7 @@ switch (toLower _operation) do {
         private _text = if (_args isEqualType "") then { _args } else { "" };
         ([_text] call ALIVE_fnc_presetParse) params ["_ok", "_preset", "_problems"];
         if (!_ok) exitWith {
-            _result = [false, if (count _problems > 0) then { _problems select 0 } else { "That is not a preset." }];
+            _result = [false, if (count _problems > 0) then { _problems select 0 } else { localize "STR_ALIVE_PRESETS_UI_NOT_PRESET" }];
         };
 
         private _meta = _preset select 2;
@@ -121,7 +121,7 @@ switch (toLower _operation) do {
 
         profileNamespace setVariable [STORE, _saved];
         saveProfileNamespace;
-        _result = [true, format ["Added ""%1"" to your presets. It will be here next time.", _name]];
+        _result = [true, format [localize "STR_ALIVE_PRESETS_UI_ADDED", _name]];
     };
 
     // Renaming and describing. The name and description are written into the
@@ -146,10 +146,10 @@ switch (toLower _operation) do {
         _author = _author call _fnc_oneLine;
 
         private _at = _saved findIf { (_x select 0) isEqualTo _was };
-        if (_at < 0) exitWith { _result = [false, "That preset is not one of yours."] };
-        if (_name isEqualTo "") exitWith { _result = [false, "A preset needs a name."] };
+        if (_at < 0) exitWith { _result = [false, localize "STR_ALIVE_PRESETS_UI_NOT_YOURS"] };
+        if (_name isEqualTo "") exitWith { _result = [false, localize "STR_ALIVE_PRESETS_UI_NEEDS_NAME"] };
         if (_name != _was && {(_saved findIf { (_x select 0) isEqualTo _name }) >= 0}) exitWith {
-            _result = [false, format ["You already have one called ""%1"".", _name]];
+            _result = [false, format [localize "STR_ALIVE_PRESETS_UI_SAME_NAME", _name]];
         };
 
         private _text = (_saved select _at) select 2;
@@ -171,7 +171,7 @@ switch (toLower _operation) do {
         _saved set [_at, [_name, _description, _text]];
         profileNamespace setVariable [STORE, _saved];
         saveProfileNamespace;
-        _result = [true, format ["Saved as ""%1"".", _name]];
+        _result = [true, format [localize "STR_ALIVE_PRESETS_UI_SAVED_AS", _name]];
     };
 
     case "remove": {

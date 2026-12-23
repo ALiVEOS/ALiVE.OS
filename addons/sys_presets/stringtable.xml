@@ -34,13 +34,523 @@
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_PRESETS_MISSION_BUILDER">
-    <English>Online Mission Builder...</English>
-    <Chinesesimp>在线任务编辑器...</Chinesesimp>
-    <Chinese>線上任務編輯器...</Chinese>
-    <Spanish>Creador de misiones online...</Spanish>
-    <French>Créateur de missions en ligne...</French>
-    <Portuguese>Mission Builder online...</Portuguese>
-    <Russian>Онлайн-конструктор миссий...</Russian>
+    <English>Online Mission Builder</English>
+    <Chinesesimp>在线任务编辑器</Chinesesimp>
+    <Chinese>線上任務編輯器</Chinese>
+    <Spanish>Creador de misiones online</Spanish>
+    <French>Créateur de missions en ligne</French>
+    <Portuguese>Mission Builder online</Portuguese>
+    <Russian>Онлайн-конструктор миссий</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_UI_TITLE">
+    <English>ALiVE Presets</English>
+    <Chinesesimp>ALiVE 预设</Chinesesimp>
+    <Chinese>ALiVE 預設組</Chinese>
+    <Spanish>Presets de ALiVE</Spanish>
+    <French>Préréglages ALiVE</French>
+    <Portuguese>Predefinições ALiVE</Portuguese>
+    <Russian>Пресеты ALiVE</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_UI_VERSION">
+    <English>ALiVE Version: %1</English>
+    <Chinesesimp>ALiVE 版本: %1</Chinesesimp>
+    <Chinese>ALiVE 版本: %1</Chinese>
+    <Spanish>Versión de ALiVE: %1</Spanish>
+    <French>Version d'ALiVE: %1</French>
+    <Portuguese>Versão do ALiVE: %1</Portuguese>
+    <Russian>Версия ALiVE: %1</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_UI_HINT">
+    <English>Pick one and place it, then change whatever you like.</English>
+    <Chinesesimp>选择一个并放置，然后随意修改。</Chinesesimp>
+    <Chinese>選擇一個並放置，然後隨意修改。</Chinese>
+    <Spanish>Elige uno, colócalo y cambia lo que quieras.</Spanish>
+    <French>Choisissez, placez, puis modifiez à votre goût.</French>
+    <Portuguese>Escolha uma, posicione e mude o que quiser.</Portuguese>
+    <Russian>Выберите пресет, разместите и меняйте.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_UI_LIST">
+    <English>Your presets  (%1, double click to place one)</English>
+    <Chinesesimp>你的预设（%1 个，双击放置）</Chinesesimp>
+    <Chinese>你的預設組（%1 個，按兩下放置）</Chinese>
+    <Spanish>Tus presets  (%1, doble clic para colocar)</Spanish>
+    <French>Vos préréglages  (%1, double clic: placer)</French>
+    <Portuguese>Suas predefinições  (%1, clique duplo: usar)</Portuguese>
+    <Russian>Пресеты  (%1, двойной щелчок: ставить)</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_UI_PICKED">
+    <English>The one you have picked</English>
+    <Chinesesimp>当前选中的预设</Chinesesimp>
+    <Chinese>目前選取的預設組</Chinese>
+    <Spanish>El que has elegido</Spanish>
+    <French>Votre sélection</French>
+    <Portuguese>A que você escolheu</Portuguese>
+    <Russian>Выбранный пресет</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_UI_NAME">
+    <English>Title</English>
+    <Chinesesimp>标题</Chinesesimp>
+    <Chinese>標題</Chinese>
+    <Spanish>Título</Spanish>
+    <French>Titre</French>
+    <Portuguese>Título</Portuguese>
+    <Russian>Название</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_UI_AUTHOR">
+    <English>Author</English>
+    <Chinesesimp>作者</Chinesesimp>
+    <Chinese>作者</Chinese>
+    <Spanish>Autor</Spanish>
+    <French>Auteur</French>
+    <Portuguese>Autor</Portuguese>
+    <Russian>Автор</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_UI_DESC">
+    <English>Description</English>
+    <Chinesesimp>说明</Chinesesimp>
+    <Chinese>說明</Chinese>
+    <Spanish>Descripción</Spanish>
+    <French>Description</French>
+    <Portuguese>Descrição</Portuguese>
+    <Russian>Описание</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_UI_OPEN">
+    <English>The scenario you have open in the editor:</English>
+    <Chinesesimp>编辑器中打开的场景：</Chinesesimp>
+    <Chinese>編輯器中開啟的場景：</Chinese>
+    <Spanish>El escenario abierto en el editor:</Spanish>
+    <French>Le scénario ouvert dans l'éditeur:</French>
+    <Portuguese>O cenário aberto no editor:</Portuguese>
+    <Russian>Сценарий, открытый в редакторе:</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_UI_PLACE">
+    <English>Place it</English>
+    <Chinesesimp>放置</Chinesesimp>
+    <Chinese>放置</Chinese>
+    <Spanish>Colocar</Spanish>
+    <French>Placer</French>
+    <Portuguese>Usar</Portuguese>
+    <Russian>Ставить</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_UI_PASTE">
+    <English>Load from clipboard</English>
+    <Chinesesimp>从剪贴板载入</Chinesesimp>
+    <Chinese>從剪貼簿載入</Chinese>
+    <Spanish>Pegar un preset</Spanish>
+    <French>Charger la copie</French>
+    <Portuguese>Carregar cópia</Portuguese>
+    <Russian>Вставить пресет</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_UI_DELETE">
+    <English>Delete selected</English>
+    <Chinesesimp>删除所选</Chinesesimp>
+    <Chinese>刪除所選</Chinese>
+    <Spanish>Borrar elegido</Spanish>
+    <French>Supprimer</French>
+    <Portuguese>Excluir</Portuguese>
+    <Russian>Удалить</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_UI_MODS">
+    <English>Mods required</English>
+    <Chinesesimp>所需模组</Chinesesimp>
+    <Chinese>所需模組</Chinese>
+    <Spanish>Mods necesarios</Spanish>
+    <French>Mods requis</French>
+    <Portuguese>Mods exigidos</Portuguese>
+    <Russian>Нужные моды</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_UI_COPY">
+    <English>Copy to clipboard</English>
+    <Chinesesimp>复制到剪贴板</Chinesesimp>
+    <Chinese>複製到剪貼簿</Chinese>
+    <Spanish>Copiar preset</Spanish>
+    <French>Copier</French>
+    <Portuguese>Copiar</Portuguese>
+    <Russian>Копировать</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_UI_SAVE_TEXT">
+    <English>Save title/description</English>
+    <Chinesesimp>保存标题和说明</Chinesesimp>
+    <Chinese>儲存標題和說明</Chinese>
+    <Spanish>Guardar título y descripción</Spanish>
+    <French>Enregistrer le titre et la description</French>
+    <Portuguese>Salvar título e descrição</Portuguese>
+    <Russian>Сохранить название и описание</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_UI_SUBMIT">
+    <English>Submit online</English>
+    <Chinesesimp>在线提交</Chinesesimp>
+    <Chinese>線上提交</Chinese>
+    <Spanish>Enviar</Spanish>
+    <French>Envoyer</French>
+    <Portuguese>Enviar</Portuguese>
+    <Russian>Отправить</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_UI_SAVE_SCENARIO">
+    <English>Save it as a preset</English>
+    <Chinesesimp>保存为预设</Chinesesimp>
+    <Chinese>儲存為預設組</Chinese>
+    <Spanish>Guardarlo como preset</Spanish>
+    <French>Enregistrer en préréglage</French>
+    <Portuguese>Salvar como predefinição</Portuguese>
+    <Russian>Сохранить как пресет</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_UI_CLOSE">
+    <English>Close</English>
+    <Chinesesimp>关闭</Chinesesimp>
+    <Chinese>關閉</Chinese>
+    <Spanish>Cerrar</Spanish>
+    <French>Fermer</French>
+    <Portuguese>Fechar</Portuguese>
+    <Russian>Закрыть</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_UI_EMPTY">
+    <English>Nothing here yet.&lt;br/&gt;&lt;br/&gt;Copy a preset from alivemod.com or from somebody in Discord, then use Load from clipboard. It stays in your profile.</English>
+    <Chinesesimp>这里还没有预设。&lt;br/&gt;&lt;br/&gt;从 alivemod.com 或 Discord 上复制一个预设，然后使用“从剪贴板载入”。它会保存在你的个人档案中。</Chinesesimp>
+    <Chinese>這裡還沒有預設組。&lt;br/&gt;&lt;br/&gt;從 alivemod.com 或 Discord 上複製一個預設組，然後使用「從剪貼簿載入」。它會儲存在你的個人檔案中。</Chinese>
+    <Spanish>Aquí no hay nada todavía.&lt;br/&gt;&lt;br/&gt;Copia un preset de alivemod.com o de alguien en Discord y usa Pegar un preset. Se queda en tu perfil.</Spanish>
+    <French>Rien ici pour l'instant.&lt;br/&gt;&lt;br/&gt;Copiez un préréglage depuis alivemod.com ou Discord, puis utilisez Charger la copie. Il reste dans votre profil.</French>
+    <Portuguese>Ainda não há nada aqui.&lt;br/&gt;&lt;br/&gt;Copie uma predefinição do alivemod.com ou de alguém no Discord e use Carregar cópia. Ela fica no seu perfil.</Portuguese>
+    <Russian>Здесь пока пусто.&lt;br/&gt;&lt;br/&gt;Скопируйте пресет с alivemod.com или у кого-нибудь в Discord, затем нажмите «Вставить пресет». Он останется в вашем профиле.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_UI_COUNTS">
+    <English>Modules: %1. Settings chosen: %2.</English>
+    <Chinesesimp>模块：%1。已选设置：%2。</Chinesesimp>
+    <Chinese>模組：%1。已選設定：%2。</Chinese>
+    <Spanish>Módulos: %1. Ajustes elegidos: %2.</Spanish>
+    <French>Modules: %1. Réglages choisis: %2.</French>
+    <Portuguese>Módulos: %1. Configurações escolhidas: %2.</Portuguese>
+    <Russian>Модулей: %1. Заданных настроек: %2.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_UI_NEEDS_NONE">
+    <English>Needs nothing beyond ALiVE</English>
+    <Chinesesimp>除 ALiVE 外不需要其他模组</Chinesesimp>
+    <Chinese>除 ALiVE 外不需要其他模組</Chinese>
+    <Spanish>No necesita nada aparte de ALiVE</Spanish>
+    <French>Ne demande rien d'autre qu'ALiVE</French>
+    <Portuguese>Não precisa de nada além do ALiVE</Portuguese>
+    <Russian>Кроме ALiVE, ничего не нужно</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_UI_NEEDS_OK">
+    <English>Other mods needed: %1, all running</English>
+    <Chinesesimp>需要的其他模组：%1，均已运行</Chinesesimp>
+    <Chinese>需要的其他模組：%1，均已執行</Chinese>
+    <Spanish>Otros mods necesarios: %1, todos cargados</Spanish>
+    <French>Autres mods requis: %1, tous chargés</French>
+    <Portuguese>Outros mods exigidos: %1, todos carregados</Portuguese>
+    <Russian>Нужно других модов: %1, все загружены</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_UI_NEEDS_SHORT">
+    <English>Other mods needed: %1, not loaded: %2</English>
+    <Chinesesimp>需要的其他模组：%1，未载入：%2</Chinesesimp>
+    <Chinese>需要的其他模組：%1，未載入：%2</Chinese>
+    <Spanish>Otros mods necesarios: %1, sin cargar: %2</Spanish>
+    <French>Autres mods requis: %1, non chargés: %2</French>
+    <Portuguese>Outros mods exigidos: %1, não carregados: %2</Portuguese>
+    <Russian>Нужно других модов: %1, не загружено: %2</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_UI_UNREADABLE_BUILD">
+    <English>This build of ALiVE can't read this preset</English>
+    <Chinesesimp>此版本的 ALiVE 无法读取这个预设</Chinesesimp>
+    <Chinese>此版本的 ALiVE 無法讀取這個預設組</Chinese>
+    <Spanish>Esta versión de ALiVE no puede leer este preset</Spanish>
+    <French>Cette version d'ALiVE ne peut pas lire ce préréglage</French>
+    <Portuguese>Esta versão do ALiVE não consegue ler esta predefinição</Portuguese>
+    <Russian>Эта версия ALiVE не может прочитать этот пресет</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_UI_SHIPPED">
+    <English>Ships with ALiVE</English>
+    <Chinesesimp>ALiVE 自带</Chinesesimp>
+    <Chinese>ALiVE 內建</Chinese>
+    <Spanish>Viene con ALiVE</Spanish>
+    <French>Fourni avec ALiVE</French>
+    <Portuguese>Vem com o ALiVE</Portuguese>
+    <Russian>Входит в ALiVE</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_UI_YOURS">
+    <English>Yours, kept in your profile</English>
+    <Chinesesimp>你的预设，保存在个人档案中</Chinesesimp>
+    <Chinese>你的預設組，儲存在個人檔案中</Chinese>
+    <Spanish>Tuyo, guardado en tu perfil</Spanish>
+    <French>À vous, gardé dans votre profil</French>
+    <Portuguese>Sua, guardada no seu perfil</Portuguese>
+    <Russian>Ваш, хранится в вашем профиле</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_UI_SUBMIT_TIP">
+    <English>Opens alivemod.com in your browser. The preset is on your clipboard too.</English>
+    <Chinesesimp>在浏览器中打开 alivemod.com。预设也会复制到剪贴板。</Chinesesimp>
+    <Chinese>在瀏覽器中開啟 alivemod.com。預設組也會複製到剪貼簿。</Chinese>
+    <Spanish>Abre alivemod.com en tu navegador. El preset también se copia al portapapeles.</Spanish>
+    <French>Ouvre alivemod.com dans votre navigateur. Le préréglage est aussi copié dans le presse-papiers.</French>
+    <Portuguese>Abre o alivemod.com no navegador. A predefinição também é copiada.</Portuguese>
+    <Russian>Открывает alivemod.com в браузере. Пресет также копируется в буфер обмена.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_UI_UNREADABLE">
+    <English>That preset can't be read.</English>
+    <Chinesesimp>无法读取该预设。</Chinesesimp>
+    <Chinese>無法讀取該預設組。</Chinese>
+    <Spanish>Ese preset no se puede leer.</Spanish>
+    <French>Ce préréglage est illisible.</French>
+    <Portuguese>Não foi possível ler essa predefinição.</Portuguese>
+    <Russian>Этот пресет не читается.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_UI_NO_DELETE">
+    <English>That one ships with ALiVE, so it can't be deleted.</English>
+    <Chinesesimp>该预设为 ALiVE 自带，无法删除。</Chinesesimp>
+    <Chinese>該預設組為 ALiVE 內建，無法刪除。</Chinese>
+    <Spanish>Ese viene con ALiVE, así que no se puede borrar.</Spanish>
+    <French>Celui-ci est fourni avec ALiVE et ne peut pas être supprimé.</French>
+    <Portuguese>Essa vem com o ALiVE e não pode ser excluída.</Portuguese>
+    <Russian>Этот пресет входит в ALiVE, удалить его нельзя.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_UI_DELETED">
+    <English>Deleted "%1".</English>
+    <Chinesesimp>已删除“%1”。</Chinesesimp>
+    <Chinese>已刪除「%1」。</Chinese>
+    <Spanish>Borrado: "%1".</Spanish>
+    <French>Supprimé: "%1".</French>
+    <Portuguese>Excluída: "%1".</Portuguese>
+    <Russian>Удалено: «%1».</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_UI_PICK_FIRST">
+    <English>Pick a preset first.</English>
+    <Chinesesimp>请先选择一个预设。</Chinesesimp>
+    <Chinese>請先選擇一個預設組。</Chinese>
+    <Spanish>Elige antes un preset.</Spanish>
+    <French>Choisissez d'abord un préréglage.</French>
+    <Portuguese>Escolha primeiro uma predefinição.</Portuguese>
+    <Russian>Сначала выберите пресет.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_UI_NEEDS_UNREADABLE">
+    <English>That preset can't be read, so ALiVE can't tell which mods it needs.</English>
+    <Chinesesimp>无法读取该预设，因此无法得知它需要哪些模组。</Chinesesimp>
+    <Chinese>無法讀取該預設組，因此無法得知它需要哪些模組。</Chinese>
+    <Spanish>Ese preset no se puede leer, así que ALiVE no sabe qué mods necesita.</Spanish>
+    <French>Ce préréglage est illisible: ALiVE ne peut pas dire quels mods il demande.</French>
+    <Portuguese>Não foi possível ler essa predefinição, então o ALiVE não sabe de quais mods ela precisa.</Portuguese>
+    <Russian>Этот пресет не читается, поэтому ALiVE не знает, какие моды ему нужны.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_UI_COPIED">
+    <English>%1 is on the clipboard, ready to paste anywhere.</English>
+    <Chinesesimp>%1 已复制到剪贴板，可粘贴到任何地方。</Chinesesimp>
+    <Chinese>%1 已複製到剪貼簿，可貼到任何地方。</Chinese>
+    <Spanish>%1 está en el portapapeles, listo para pegar donde quieras.</Spanish>
+    <French>%1 est dans le presse-papiers, prêt à coller où vous voulez.</French>
+    <Portuguese>%1 foi copiada, pronta para colar onde quiser.</Portuguese>
+    <Russian>%1: скопировано, можно вставить где угодно.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_UI_NO_RENAME">
+    <English>That one ships with ALiVE, so its name stays as it is.</English>
+    <Chinesesimp>该预设为 ALiVE 自带，名称不能更改。</Chinesesimp>
+    <Chinese>該預設組為 ALiVE 內建，名稱不能更改。</Chinese>
+    <Spanish>Ese viene con ALiVE, así que su nombre no cambia.</Spanish>
+    <French>Celui-ci est fourni avec ALiVE, son nom ne change pas.</French>
+    <Portuguese>Essa vem com o ALiVE, então o nome não muda.</Portuguese>
+    <Russian>Этот пресет входит в ALiVE, его название не меняется.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_UI_NO_MODULES">
+    <English>This scenario has no ALiVE modules to save.</English>
+    <Chinesesimp>此场景中没有可保存的 ALiVE 模块。</Chinesesimp>
+    <Chinese>此場景中沒有可儲存的 ALiVE 模組。</Chinese>
+    <Spanish>Este escenario no tiene módulos de ALiVE que guardar.</Spanish>
+    <French>Ce scénario n'a aucun module ALiVE à enregistrer.</French>
+    <Portuguese>Este cenário não tem módulos do ALiVE para salvar.</Portuguese>
+    <Russian>В этом сценарии нет модулей ALiVE для сохранения.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_UI_NOT_WRITTEN">
+    <English>That scenario could not be written out as a preset.</English>
+    <Chinesesimp>无法将该场景保存为预设。</Chinesesimp>
+    <Chinese>無法將該場景儲存為預設組。</Chinese>
+    <Spanish>No se pudo guardar ese escenario como preset.</Spanish>
+    <French>Ce scénario n'a pas pu être enregistré en préréglage.</French>
+    <Portuguese>Não foi possível salvar esse cenário como predefinição.</Portuguese>
+    <Russian>Не удалось сохранить этот сценарий как пресет.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_UI_CLIP_EMPTY">
+    <English>Clipboard: empty</English>
+    <Chinesesimp>剪贴板：空</Chinesesimp>
+    <Chinese>剪貼簿：空</Chinese>
+    <Spanish>Portapapeles: vacío</Spanish>
+    <French>Presse-papiers: vide</French>
+    <Portuguese>Área de transferência: vazia</Portuguese>
+    <Russian>Буфер обмена: пусто</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_UI_CLIP_NONE">
+    <English>Clipboard: no preset</English>
+    <Chinesesimp>剪贴板：没有预设</Chinesesimp>
+    <Chinese>剪貼簿：沒有預設組</Chinese>
+    <Spanish>Portapapeles: sin preset</Spanish>
+    <French>Presse-papiers: aucun préréglage</French>
+    <Portuguese>Área de transferência: sem predefinição</Portuguese>
+    <Russian>Буфер обмена: нет пресета</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_UI_CLIP_PRESET">
+    <English>Clipboard: %1, modules: %2</English>
+    <Chinesesimp>剪贴板：%1，模块：%2</Chinesesimp>
+    <Chinese>剪貼簿：%1，模組：%2</Chinese>
+    <Spanish>Portapapeles: %1, módulos: %2</Spanish>
+    <French>Presse-papiers: %1, modules: %2</French>
+    <Portuguese>Copiado: %1, módulos: %2</Portuguese>
+    <Russian>Буфер: %1, модулей: %2</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_UI_CLIP_AREAS">
+    <English>, areas: %1</English>
+    <Chinesesimp>，区域：%1</Chinesesimp>
+    <Chinese>，區域：%1</Chinese>
+    <Spanish>, áreas: %1</Spanish>
+    <French>, zones: %1</French>
+    <Portuguese>, áreas: %1</Portuguese>
+    <Russian>, зон: %1</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_UI_UNTITLED">
+    <English>an untitled preset</English>
+    <Chinesesimp>未命名的预设</Chinesesimp>
+    <Chinese>未命名的預設組</Chinese>
+    <Spanish>un preset sin título</Spanish>
+    <French>un préréglage sans titre</French>
+    <Portuguese>uma predefinição sem título</Portuguese>
+    <Russian>пресет без названия</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_UI_NOT_PRESET">
+    <English>That is not a preset.</English>
+    <Chinesesimp>这不是预设。</Chinesesimp>
+    <Chinese>這不是預設組。</Chinese>
+    <Spanish>Eso no es un preset.</Spanish>
+    <French>Ce n'est pas un préréglage.</French>
+    <Portuguese>Isso não é uma predefinição.</Portuguese>
+    <Russian>Это не пресет.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_UI_ADDED">
+    <English>Added "%1" to your presets.</English>
+    <Chinesesimp>已添加“%1”。</Chinesesimp>
+    <Chinese>已加入「%1」。</Chinese>
+    <Spanish>"%1" añadido a tus presets.</Spanish>
+    <French>"%1" ajouté à vos préréglages.</French>
+    <Portuguese>"%1" adicionada às suas predefinições.</Portuguese>
+    <Russian>«%1» добавлен в ваши пресеты.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_UI_NOT_YOURS">
+    <English>That preset is not one of yours.</English>
+    <Chinesesimp>该预设不是你的。</Chinesesimp>
+    <Chinese>該預設組不是你的。</Chinese>
+    <Spanish>Ese preset no es tuyo.</Spanish>
+    <French>Ce préréglage n'est pas à vous.</French>
+    <Portuguese>Essa predefinição não é sua.</Portuguese>
+    <Russian>Этот пресет не ваш.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_UI_NEEDS_NAME">
+    <English>A preset needs a name.</English>
+    <Chinesesimp>预设需要名称。</Chinesesimp>
+    <Chinese>預設組需要名稱。</Chinese>
+    <Spanish>Un preset necesita un nombre.</Spanish>
+    <French>Un préréglage doit avoir un nom.</French>
+    <Portuguese>Uma predefinição precisa de um nome.</Portuguese>
+    <Russian>Пресету нужно название.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_UI_SAME_NAME">
+    <English>You already have one called "%1".</English>
+    <Chinesesimp>你已有名为“%1”的预设。</Chinesesimp>
+    <Chinese>你已有名為「%1」的預設組。</Chinese>
+    <Spanish>Ya tienes uno llamado "%1".</Spanish>
+    <French>Vous en avez déjà un nommé "%1".</French>
+    <Portuguese>Você já tem uma chamada "%1".</Portuguese>
+    <Russian>У вас уже есть пресет «%1».</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_UI_SAVED_AS">
+    <English>Saved as "%1".</English>
+    <Chinesesimp>已保存为“%1”。</Chinesesimp>
+    <Chinese>已儲存為「%1」。</Chinese>
+    <Spanish>Guardado como "%1".</Spanish>
+    <French>Enregistré sous "%1".</French>
+    <Portuguese>Salva como "%1".</Portuguese>
+    <Russian>Сохранено как «%1».</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_UI_LEFT_OUT">
+    <English>Left out: %1.</English>
+    <Chinesesimp>未包含：%1。</Chinesesimp>
+    <Chinese>未包含：%1。</Chinese>
+    <Spanish>Sin incluir: %1.</Spanish>
+    <French>Non inclus: %1.</French>
+    <Portuguese>Não incluído: %1.</Portuguese>
+    <Russian>Не вошло: %1.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_UI_LEFT_AREAS">
+    <English>These areas are not in it, so the settings naming them went too: %1.</English>
+    <Chinesesimp>以下区域未包含，引用它们的设置也已去除：%1。</Chinesesimp>
+    <Chinese>以下區域未包含，引用它們的設定也已移除：%1。</Chinese>
+    <Spanish>Estas áreas no están incluidas, ni los ajustes que las nombran: %1.</Spanish>
+    <French>Ces zones n'y sont pas, ni les réglages qui les citent: %1.</French>
+    <Portuguese>Estas áreas não estão incluídas, nem as configurações que as citam: %1.</Portuguese>
+    <Russian>Эти зоны не вошли, как и настройки, где они указаны: %1.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_UI_LEFT_DRONES">
+    <English>Template squads with a drone left out: %1. A preset can't carry drones yet.</English>
+    <Chinesesimp>未包含带无人机的模板小队：%1。预设暂不支持无人机。</Chinesesimp>
+    <Chinese>未包含帶無人機的範本小隊：%1。預設組暫不支援無人機。</Chinese>
+    <Spanish>Escuadras plantilla con dron sin incluir: %1. Un preset aún no puede llevar drones.</Spanish>
+    <French>Escouades modèles avec drone non incluses: %1. Un préréglage ne peut pas encore contenir de drones.</French>
+    <Portuguese>Esquadrões modelo com drone não incluídos: %1. Uma predefinição ainda não leva drones.</Portuguese>
+    <Russian>Не вошли шаблонные отряды с дроном: %1. Пресеты пока не поддерживают дроны.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PRESETS_UI_GOES_BACK">
+    <English>On %1 it goes back where it is now.</English>
+    <Chinesesimp>在 %1 上会放回现在的位置。</Chinesesimp>
+    <Chinese>在 %1 上會放回現在的位置。</Chinese>
+    <Spanish>En %1 vuelve a donde está ahora.</Spanish>
+    <French>Sur %1, il revient là où il est maintenant.</French>
+    <Portuguese>Em %1 ela volta ao mesmo lugar.</Portuguese>
+    <Russian>На %1 он встанет туда же, где сейчас.</Russian>
 </Key>
 </Container>
 </Package>

@@ -109,7 +109,7 @@ _head ctrlSetBackgroundColor [0.19, 0.21, 0.18, 1];
 [_head, 0.004, 0.006, 0.992, 0.14] call _fnc_at;
 
 private _title = _display ctrlCreate ["RscText", -1];
-_title ctrlSetText "ALiVE Presets";
+_title ctrlSetText (localize "STR_ALIVE_PRESETS_UI_TITLE");
 [_title, 0.02, 0.02, 0.6, 0.07] call _fnc_at;
 
 // The logo and the build, top right of the header.
@@ -147,8 +147,8 @@ _logo ctrlCommit 0;
 private _verW = 0.36 * _w;
 private _ver = _display ctrlCreate ["RscStructuredText", -1];
 _ver ctrlSetStructuredText parseText format [
-    "<t align='right' size='0.85' color='#9ea894'>ALiVE Version: %1</t>",
-    getText (configFile >> "CfgPatches" >> "ALiVE_main" >> "version")];
+    "<t align='right' size='0.85' color='#9ea894'>%1</t>",
+    format [localize "STR_ALIVE_PRESETS_UI_VERSION", getText (configFile >> "CfgPatches" >> "ALiVE_main" >> "version")]];
 _ver ctrlSetPosition [_rightEdge - _verW, _y + (0.010 * _h) + _logoH, _verW, 0.04 * _h];
 _ver ctrlCommit 0;
 
@@ -156,7 +156,7 @@ private _hint = _display ctrlCreate ["RscText", -1];
 // Narrower than the window on purpose. It shares its row with the version text
 // on the right, and an RscText clips rather than wraps, so a full width control
 // here would sit under the version and a longer sentence would be cut off.
-_hint ctrlSetText "Pick one and place it, then change whatever you like.";
+_hint ctrlSetText (localize "STR_ALIVE_PRESETS_UI_HINT");
 [_hint, 0.02, 0.09, 0.58, 0.06] call _fnc_at;
 
 // The left column says what it is. Without this heading the column had no
@@ -165,7 +165,7 @@ _hint ctrlSetText "Pick one and place it, then change whatever you like.";
 // which is not what it does. Naming the list fixes the cause rather than moving
 // the button somewhere else.
 private _listLabel = _display ctrlCreate ["RscText", IDC_LISTLABEL];
-_listLabel ctrlSetText "Your presets  (double click to place one)";
+_listLabel ctrlSetText "";
 _listLabel ctrlSetTextColor [0.62, 0.66, 0.58, 1];
 [_listLabel, 0.02, 0.155, 0.45, 0.04] call _fnc_at;
 
@@ -173,7 +173,7 @@ private _list = _display ctrlCreate ["RscListBox", IDC_LIST];
 [_list, 0.02, 0.20, 0.45, 0.41] call _fnc_at;
 
 private _detailLabel = _display ctrlCreate ["RscText", -1];
-_detailLabel ctrlSetText "The one you have picked";
+_detailLabel ctrlSetText (localize "STR_ALIVE_PRESETS_UI_PICKED");
 _detailLabel ctrlSetTextColor [0.62, 0.66, 0.58, 1];
 [_detailLabel, 0.49, 0.155, 0.30, 0.04] call _fnc_at;
 
@@ -199,7 +199,7 @@ ALIVE_fnc_presetWindowDetail = {
 // it one, and what gets typed here goes into the preset's own text so it keeps
 // the name when it is copied back out.
 private _nameLabel = _display ctrlCreate ["RscText", -1];
-_nameLabel ctrlSetText "Title";
+_nameLabel ctrlSetText (localize "STR_ALIVE_PRESETS_UI_NAME");
 [_nameLabel, 0.49, 0.475, 0.12, 0.05] call _fnc_at;
 
 private _nameEdit = _display ctrlCreate ["RscEdit", IDC_NAME];
@@ -209,14 +209,14 @@ private _nameEdit = _display ctrlCreate ["RscEdit", IDC_NAME];
 // shown here rather than buried in the text, so somebody can see what is about
 // to travel with anything they paste and change or clear it first.
 private _authorLabel = _display ctrlCreate ["RscText", -1];
-_authorLabel ctrlSetText "Author";
+_authorLabel ctrlSetText (localize "STR_ALIVE_PRESETS_UI_AUTHOR");
 [_authorLabel, 0.49, 0.535, 0.12, 0.05] call _fnc_at;
 
 private _authorEdit = _display ctrlCreate ["RscEdit", IDC_AUTHOR];
 [_authorEdit, 0.62, 0.535, 0.36, 0.05] call _fnc_at;
 
 private _descLabel = _display ctrlCreate ["RscText", -1];
-_descLabel ctrlSetText "Description";
+_descLabel ctrlSetText (localize "STR_ALIVE_PRESETS_UI_DESC");
 [_descLabel, 0.49, 0.595, 0.12, 0.05] call _fnc_at;
 
 // A description is a paragraph, not a name, so the box is several lines deep.
@@ -240,7 +240,7 @@ private _descEdit = _display ctrlCreate [_descClass, IDC_DESC];
 // latter, so it gets a line of its own saying what it is about and a gap between
 // it and the list.
 private _openLabel = _display ctrlCreate ["RscText", -1];
-_openLabel ctrlSetText "The scenario you have open in the editor:";
+_openLabel ctrlSetText (localize "STR_ALIVE_PRESETS_UI_OPEN");
 _openLabel ctrlSetTextColor [0.62, 0.66, 0.58, 1];
 [_openLabel, 0.02, 0.625, 0.45, 0.04] call _fnc_at;
 
@@ -310,10 +310,10 @@ private _fnc_refresh = {
         _lb lbSetCurSel (_at max 0);
     };
     // how many there are, so a list scrolled part way down doesn't look short
-    (_d displayCtrl IDC_LISTLABEL) ctrlSetText format ["Your presets  (%1, double click to place one)", count _entries];
+    (_d displayCtrl IDC_LISTLABEL) ctrlSetText format [localize "STR_ALIVE_PRESETS_UI_LIST", count _entries];
     [_d displayCtrl IDC_DETAIL, parseText (
         if (count _entries == 0) then {
-            "<t size='1'>Nothing here yet.<br/><br/>Copy a preset from alivemod.com or from somebody in Discord, then use Load from clipboard. It stays in your profile.</t>"
+            "<t size='1'>" + localize "STR_ALIVE_PRESETS_UI_EMPTY" + "</t>"
         } else { "" }
     )] call ALIVE_fnc_presetWindowDetail;
 };
@@ -346,17 +346,13 @@ private _fnc_show = {
             _preset param [8, []]] call ALIVE_fnc_presetAddons;
         private _short = count (_needs select { !(_x select 2) });
         private _mods = switch (true) do {
-            case (count _needs == 0): { "needs nothing beyond ALiVE" };
-            case (_short == 0): { format ["needs %1 other mod%2, all running",
-                count _needs, ["s", ""] select (count _needs == 1)] };
-            default { format ["needs %1 other mod%2, %3 not loaded",
-                count _needs, ["s", ""] select (count _needs == 1), _short] };
+            case (count _needs == 0): { localize "STR_ALIVE_PRESETS_UI_NEEDS_NONE" };
+            case (_short == 0): { format [localize "STR_ALIVE_PRESETS_UI_NEEDS_OK", count _needs] };
+            default { format [localize "STR_ALIVE_PRESETS_UI_NEEDS_SHORT", count _needs, _short] };
         };
-        format ["%1 module%2, %3 setting%4 chosen<br/>%5", count _modules,
-            ["s", ""] select (count _modules == 1),
-            _settings, ["s", ""] select (_settings == 1), _mods]
-    } else { "this preset cannot be read by this build of ALiVE" };
-    private _origin = if (_shipped) then { "Ships with ALiVE" } else { "Yours, kept in your profile" };
+        format [localize "STR_ALIVE_PRESETS_UI_COUNTS", count _modules, _settings] + "<br/>" + _mods
+    } else { localize "STR_ALIVE_PRESETS_UI_UNREADABLE_BUILD" };
+    private _origin = if (_shipped) then { localize "STR_ALIVE_PRESETS_UI_SHIPPED" } else { localize "STR_ALIVE_PRESETS_UI_YOURS" };
     // Typing over a shipped preset's name would promise something this cannot
     // keep, because the next build writes it again. Yours are yours to rename.
     (_d displayCtrl IDC_NAME) ctrlSetText _name;
@@ -411,7 +407,7 @@ private _fnc_show = {
     // our own to that only makes the band longer.
     _submit ctrlEnable (!_shipped);
     _submit ctrlSetTooltip (if (_shipped) then { "" } else {
-        "Opens alivemod.com in your browser. The preset is on your clipboard too."
+        localize "STR_ALIVE_PRESETS_UI_SUBMIT_TIP"
     });
 };
 
@@ -434,7 +430,7 @@ private _fnc_goPlace = {
     private _text = (_entries select _sel) select 2;
     ([_text] call ALIVE_fnc_presetParse) params ["_ok", "_preset", "_problems"];
     if (!_ok) exitWith {
-        (_d displayCtrl IDC_STATUS) ctrlSetText (if (count _problems > 0) then { _problems select 0 } else { "That preset cannot be read." });
+        (_d displayCtrl IDC_STATUS) ctrlSetText (if (count _problems > 0) then { _problems select 0 } else { localize "STR_ALIVE_PRESETS_UI_UNREADABLE" });
     };
     // The window gets out of the way and what is in the preset is shown before
     // any of it lands, the same list and the same gesture as sharing one. From
@@ -453,12 +449,12 @@ uiNamespace setVariable ["ALiVE_presetWindowGoPlace", _fnc_goPlace];
     [ctrlParent _ctrl] call (uiNamespace getVariable ["ALiVE_presetWindowGoPlace", {}]);
 }];
 
-["Place it", 0.818, 0.085, {
+[localize "STR_ALIVE_PRESETS_UI_PLACE", 0.790, 0.086, {
     params ["_ctrl"];
     [ctrlParent _ctrl] call (uiNamespace getVariable ["ALiVE_presetWindowGoPlace", {}]);
 }] call _fnc_button;
 
-["Load from clipboard", 0.020, 0.201, {
+[localize "STR_ALIVE_PRESETS_UI_PASTE", 0.020, 0.201, {
     params ["_ctrl"];
     private _d = ctrlParent _ctrl;
     (["add", copyFromClipboard] call ALIVE_fnc_presetLibrary) params ["_ok", "_why"];
@@ -466,7 +462,7 @@ uiNamespace setVariable ["ALiVE_presetWindowGoPlace", _fnc_goPlace];
     if (_ok) then { [_d] call (uiNamespace getVariable ["ALiVE_presetWindowRefresh", {}]) };
 }] call _fnc_button;
 
-["Delete selected", 0.612, 0.158, {
+[localize "STR_ALIVE_PRESETS_UI_DELETE", 0.612, 0.158, {
     params ["_ctrl"];
     private _d = ctrlParent _ctrl;
     private _entries = _d getVariable ["entries", []];
@@ -474,10 +470,10 @@ uiNamespace setVariable ["ALiVE_presetWindowGoPlace", _fnc_goPlace];
     if (_sel < 0 || {_sel >= count _entries}) exitWith {};
     (_entries select _sel) params ["_name", "", "", "_shipped"];
     if (_shipped) exitWith {
-        (_d displayCtrl 88103) ctrlSetText "That one ships with ALiVE, so it cannot be deleted.";
+        (_d displayCtrl 88103) ctrlSetText (localize "STR_ALIVE_PRESETS_UI_NO_DELETE");
     };
     if (["remove", _name] call ALIVE_fnc_presetLibrary) then {
-        (_d displayCtrl 88103) ctrlSetText format ["Deleted ""%1"".", _name];
+        (_d displayCtrl 88103) ctrlSetText format [localize "STR_ALIVE_PRESETS_UI_DELETED", _name];
         [_d] call (uiNamespace getVariable ["ALiVE_presetWindowRefresh", {}]);
     };
 }] call _fnc_button;
@@ -485,18 +481,18 @@ uiNamespace setVariable ["ALiVE_presetWindowGoPlace", _fnc_goPlace];
 // The full list of what the preset needs loaded, in its own window. The line in
 // the detail pane says whether there is anything to see, so this is only worth
 // pressing when it says there is.
-["Mods required", 0.80, 0.18, {
+[localize "STR_ALIVE_PRESETS_UI_MODS", 0.80, 0.18, {
     params ["_ctrl"];
     private _d = ctrlParent _ctrl;
     private _entries = _d getVariable ["entries", []];
     private _sel = lbCurSel (_d displayCtrl IDC_LIST);
     if (_sel < 0 || {_sel >= count _entries}) exitWith {
-        (_d displayCtrl IDC_STATUS) ctrlSetText "Pick a preset first.";
+        (_d displayCtrl IDC_STATUS) ctrlSetText (localize "STR_ALIVE_PRESETS_UI_PICK_FIRST");
     };
     (_entries select _sel) params ["_name", "", "_text"];
     ([_text] call ALIVE_fnc_presetParse) params ["_ok", "_preset"];
     if (!_ok) exitWith {
-        (_d displayCtrl IDC_STATUS) ctrlSetText "That preset cannot be read, so what it needs cannot be worked out.";
+        (_d displayCtrl IDC_STATUS) ctrlSetText (localize "STR_ALIVE_PRESETS_UI_NEEDS_UNREADABLE");
     };
     _d closeDisplay 1;
     [_preset, _name] call ALIVE_fnc_presetNeeds;
@@ -507,7 +503,7 @@ uiNamespace setVariable ["ALiVE_presetWindowGoPlace", _fnc_goPlace];
 // Copying a preset back out is how it reaches Discord, a friend, or the submit
 // page. The library is where somebody's collection lives, so it is where they
 // will look to pass one on.
-["Copy to clipboard", 0.245, 0.180, {
+[localize "STR_ALIVE_PRESETS_UI_COPY", 0.245, 0.180, {
     params ["_ctrl"];
     private _d = ctrlParent _ctrl;
     private _entries = _d getVariable ["entries", []];
@@ -515,10 +511,10 @@ uiNamespace setVariable ["ALiVE_presetWindowGoPlace", _fnc_goPlace];
     if (_sel < 0 || {_sel >= count _entries}) exitWith {};
     (_entries select _sel) params ["_name", "_description", "_text"];
     copyToClipboard _text;
-    (_d displayCtrl IDC_STATUS) ctrlSetText format ["%1 is on the clipboard, ready to paste anywhere.", _name];
+    (_d displayCtrl IDC_STATUS) ctrlSetText format [localize "STR_ALIVE_PRESETS_UI_COPIED", _name];
 }] call _fnc_button;
 
-["Save title/description", 0.49, 0.49, {
+[localize "STR_ALIVE_PRESETS_UI_SAVE_TEXT", 0.49, 0.49, {
     params ["_ctrl"];
     private _d = ctrlParent _ctrl;
     private _entries = _d getVariable ["entries", []];
@@ -526,7 +522,7 @@ uiNamespace setVariable ["ALiVE_presetWindowGoPlace", _fnc_goPlace];
     if (_sel < 0 || {_sel >= count _entries}) exitWith {};
     (_entries select _sel) params ["_was", "_wasDescription", "_text", "_shipped"];
     if (_shipped) exitWith {
-        (_d displayCtrl IDC_STATUS) ctrlSetText "That one ships with ALiVE, so its name stays as it is.";
+        (_d displayCtrl IDC_STATUS) ctrlSetText (localize "STR_ALIVE_PRESETS_UI_NO_RENAME");
     };
     private _name = ctrlText (_d displayCtrl IDC_NAME);
     private _description = ctrlText (_d displayCtrl IDC_DESC);
@@ -548,7 +544,7 @@ uiNamespace setVariable ["ALiVE_presetWindowGoPlace", _fnc_goPlace];
 // real click will do it. The link is hung on the button whenever the selection
 // changes, so by the time it is clicked it is already loaded; the handler below
 // only deals with the clipboard.
-["Submit online", 0.449, 0.138, {
+[localize "STR_ALIVE_PRESETS_UI_SUBMIT", 0.449, 0.138, {
     params ["_ctrl"];
     private _d = ctrlParent _ctrl;
     private _entries = _d getVariable ["entries", []];
@@ -572,18 +568,18 @@ uiNamespace setVariable ["ALiVE_presetWindowGoPlace", _fnc_goPlace];
 //
 // Takes the whole scenario and keeps the layout, which is what collecting with
 // nothing chosen means.
-["Save it as a preset", 0.02, 0.45, {
+[localize "STR_ALIVE_PRESETS_UI_SAVE_SCENARIO", 0.02, 0.45, {
     params ["_ctrl"];
     private _d = ctrlParent _ctrl;
 
     ([] call ALIVE_fnc_presetCollect) params ["_preset", "_report"];
     if (count _preset == 0) exitWith {
-        (_d displayCtrl 88103) ctrlSetText "This scenario has no ALiVE modules to save.";
+        (_d displayCtrl 88103) ctrlSetText (localize "STR_ALIVE_PRESETS_UI_NO_MODULES");
     };
 
     private _text = _preset call ALIVE_fnc_presetSerialize;
     if (_text isEqualTo "") exitWith {
-        (_d displayCtrl 88103) ctrlSetText "That scenario could not be written out as a preset.";
+        (_d displayCtrl 88103) ctrlSetText (localize "STR_ALIVE_PRESETS_UI_NOT_WRITTEN");
     };
 
     // Through the library's own add, so it is named, de-duplicated and saved to
@@ -597,19 +593,19 @@ uiNamespace setVariable ["ALiVE_presetWindowGoPlace", _fnc_goPlace];
     _report params ["", "", "", ["_dropped", []], "", ["_missing", []], ["_squads", 0], ["_squadsLeftOut", 0]];
     private _said = _why;
     if (_ok && {count _dropped > 0}) then {
-        _said = _said + format [" Left out: %1.", _dropped joinString ", "];
+        _said = _said + " " + format [localize "STR_ALIVE_PRESETS_UI_LEFT_OUT", _dropped joinString ", "];
     };
     if (_ok && {count _missing > 0}) then {
-        _said = _said + format [" These areas are not in it, so the settings naming them went too: %1.",
+        _said = _said + " " + format [localize "STR_ALIVE_PRESETS_UI_LEFT_AREAS",
             _missing joinString ", "];
     };
     if (_ok && {_squadsLeftOut > 0}) then {
-        _said = _said + format [" %1 template squad%2 with a drone left out: a preset cannot carry drones yet.", _squadsLeftOut, ["s", ""] select (_squadsLeftOut == 1)];
+        _said = _said + " " + format [localize "STR_ALIVE_PRESETS_UI_LEFT_DRONES", _squadsLeftOut];
     };
     // Said now, because nothing else would tell anybody: placed on this map
     // again, the preset goes back exactly where it is, with no click.
     if (_ok && {count ((_preset select 2) param [6, []]) > 0}) then {
-        _said = _said + format [" On %1 it goes back where it is now.", worldName];
+        _said = _said + " " + format [localize "STR_ALIVE_PRESETS_UI_GOES_BACK", worldName];
     };
     (_d displayCtrl 88103) ctrlSetText _said;
 
@@ -618,7 +614,7 @@ uiNamespace setVariable ["ALiVE_presetWindowGoPlace", _fnc_goPlace];
     };
 }, -1, 0.670, 0.05] call _fnc_button;
 
-["Close", 0.927, 0.053, { (ctrlParent (_this select 0)) closeDisplay 1 }] call _fnc_button;
+[localize "STR_ALIVE_PRESETS_UI_CLOSE", 0.888, 0.092, { (ctrlParent (_this select 0)) closeDisplay 1 }] call _fnc_button;
 
 [_display] call _fnc_refresh;
 [_display] call _fnc_show;
@@ -639,22 +635,18 @@ uiNamespace setVariable ["ALiVE_presetWindowGoPlace", _fnc_goPlace];
         if !(_now isEqualTo _was) then {
             _was = _now;
             private _line = if (_now isEqualTo "") then {
-                "Clipboard: empty"
+                localize "STR_ALIVE_PRESETS_UI_CLIP_EMPTY"
             } else {
                 ([_now] call ALIVE_fnc_presetParse) params ["_ok", "_preset"];
                 if (!_ok) then {
-                    "Clipboard: no preset"
+                    localize "STR_ALIVE_PRESETS_UI_CLIP_NONE"
                 } else {
                     private _meta = _preset param [2, []];
                     private _name = [_meta, 0, "", [""]] call BIS_fnc_param;
-                    if (_name isEqualTo "") then { _name = "an untitled preset" };
+                    if (_name isEqualTo "") then { _name = localize "STR_ALIVE_PRESETS_UI_UNTITLED" };
                     private _areas = count (_preset param [7, []]);
-                    format ["Clipboard: %1, %2 module%3%4", _name,
-                        count (_preset param [3, []]),
-                        ["s", ""] select (count (_preset param [3, []]) == 1),
-                        if (_areas > 0) then {
-                            format [", %1 area%2", _areas, ["s", ""] select (_areas == 1)]
-                        } else { "" }]
+                    format [localize "STR_ALIVE_PRESETS_UI_CLIP_PRESET", _name, count (_preset param [3, []])]
+                        + (if (_areas > 0) then { format [localize "STR_ALIVE_PRESETS_UI_CLIP_AREAS", _areas] } else { "" })
                 };
             };
             if (!isNull _d) then { (_d displayCtrl 88107) ctrlSetText _line };
