@@ -166,6 +166,8 @@ private _withGroups = createHashMap;
 { if ((_y getOrDefault ["members", []]) isNotEqualTo []) then { _withGroups set [_y getOrDefault ["category", ""], true] } } forEach (_target getOrDefault ["groups", createHashMap]);
 private _alive = _target getOrDefault ["alive", createHashMap];
 private _redirects = _alive getOrDefault ["redirects", []];
+// the spelling of a category may have changed above
+{ _x set ["to", [_x getOrDefault ["to", ""]] call _spell] } forEach _redirects;
 {
     private _from = _x getOrDefault ["from", ""];
     private _new = +_x;
