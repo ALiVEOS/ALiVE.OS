@@ -907,8 +907,14 @@ switch(_operation) do {
         private _tail = _args;
         if !(_tail isEqualType "") then { _tail = "" };
         private _attached = [_logic, "attached", []] call ALIVE_fnc_hashGet;
-        _result = [_attached, _tail, objNull] call ALIVE_fnc_hashGet;
-        if !(_result isEqualType objNull) then { _result = objNull };
+        // Read in one unscheduled step, and changed in one everywhere below. The Kernel's drivers each run on their own,
+        // and a tail taken off the list between finding a tail and reading its hull gave no answer at all, or another
+        // aircraft's hull (a script error at the moment an aircraft was lost, 24 Dec).
+        _result = objNull;
+        isNil {
+            private _hull = [_attached, _tail, objNull] call ALIVE_fnc_hashGet;
+            if (!isNil "_hull" && {_hull isEqualType objNull}) then { _result = _hull };
+        };
     };
 
     // Tails whose attach SUCCEEDED: the hull is local and shielded. This, and
@@ -916,7 +922,9 @@ switch(_operation) do {
     case "attachedTails": {
         private _attached = [_logic, "attached", []] call ALIVE_fnc_hashGet;
         private _deferred = [_logic, "deferred", []] call ALIVE_fnc_hashGet;
-        _result = (+(_attached select 1)) select { !(_x in (_deferred select 1)) };
+        // both lists in one step, or a hull still remote could be answered as ours
+        _result = [];
+        isNil { _result = (_attached select 1) select { !(_x in (_deferred select 1)) } };
     };
 
     // Tails taken on but not yet attachable, because the hull is still owned
@@ -931,8 +939,10 @@ switch(_operation) do {
     case "detach": {
         private _tail = _args;
         if !(_tail isEqualType "") then { _tail = "" };
-        [[_logic, "attached", []] call ALIVE_fnc_hashGet, _tail] call ALIVE_fnc_hashRem;
-        [[_logic, "deferred", []] call ALIVE_fnc_hashGet, _tail] call ALIVE_fnc_hashRem;
+        isNil {
+            [[_logic, "attached", []] call ALIVE_fnc_hashGet, _tail] call ALIVE_fnc_hashRem;
+            [[_logic, "deferred", []] call ALIVE_fnc_hashGet, _tail] call ALIVE_fnc_hashRem;
+        };
         _result = true;
     };
 
@@ -1274,8 +1284,8 @@ switch(_operation) do {
                     // build a row around, and a row around a null object goes
                     // LOST on its first tick and orders a replacement for an
                     // aircraft that is standing right there.
-                    private _hull = [_attached, _got, objNull] call ALIVE_fnc_hashGet;
-                    if (!isNull _hull && {alive _hull} && {([_deferred, _got, []] call ALIVE_fnc_hashGet) isEqualTo []}) then {
+                    private _hull = [_logic, "objFor", _got] call MAINCLASS;
+                    if (!isNull _hull && {alive _hull} && {!(_got in (_deferred select 1))}) then {
                         _tails pushBack _got;
                     };
                 } else {
@@ -1305,15 +1315,19 @@ switch(_operation) do {
             // in the original is off by one after the first removal, so a hull
             // that did attach could stay queued and one that did not could be
             // dropped.
-            private _keys = +(_deferred select 1);
-            private _values = +(_deferred select 2);
+            private _keys = [];
+            private _values = [];
+            // together, so that a tail let go in between can't shift one against the other
+            isNil { _keys = +(_deferred select 1); _values = +(_deferred select 2) };
             {
                 private _tail = _x;
                 (_values select _forEachIndex) params [["_o", objNull, [objNull]], ["_tries", 0, [0]]];
                 if (isNull _o || {!alive _o}) then {
                     ["ALIVE_fnc_ATOPlace - deferred hull for %1 is gone, dropped", _tail] call ALiVE_fnc_dump;
-                    [_deferred, _tail] call ALIVE_fnc_hashRem;
-                    [_attached, _tail] call ALIVE_fnc_hashRem;
+                    isNil {
+                        [_deferred, _tail] call ALIVE_fnc_hashRem;
+                        [_attached, _tail] call ALIVE_fnc_hashRem;
+                    };
                 } else {
                     private _r = [_effect, "apply", ["takeOwnership", _o, [], []]] call ALIVE_fnc_ATOEffect;
                     // setOwner takes effect a little after it is asked for, so
@@ -1324,7 +1338,7 @@ switch(_operation) do {
                     };
                     private _a = [_logic, "attach", [_tail, _o]] call MAINCLASS;
                     if !(_a param [0, false]) then {
-                        [_deferred, _tail, [_o, _tries + 1]] call ALIVE_fnc_hashSet;
+                        isNil { [_deferred, _tail, [_o, _tries + 1]] call ALIVE_fnc_hashSet };
                         if (((_tries + 1) mod DEFERRED_LOG_EVERY) == 0) then {
                             ["ALIVE_fnc_ATOPlace - %1 still not attachable after %2 sweeps: %3 (%4)",
                                 _tail, _tries + 1, _a param [1, ""], _r param [2, ""]] call ALiVE_fnc_dump;
@@ -2017,7 +2031,7 @@ switch(_operation) do {
         // One tail, one hull. A second live hull for a tail is how a restore
         // run twice doubled a fleet.
         if (_why isEqualTo "") then {
-            private _held = [_attached, _tail, objNull] call ALIVE_fnc_hashGet;
+            private _held = [_logic, "objFor", _tail] call MAINCLASS;
             if (_held isEqualType objNull && {!isNull _held} && {alive _held} && {!(_held isEqualTo _obj)}) then {
                 _why = "tail already has a hull";
             };
@@ -2063,13 +2077,20 @@ switch(_operation) do {
 
         // Ours, on the books, BEFORE the locality test. objFor answers with
         // it from here on, remote or not.
-        [_attached, _tail, _obj] call ALIVE_fnc_hashSet;
+        // A remote one goes on both lists in one step (see attachedTails).
+        private _remote = !local _obj;
+        private _tries = 0;
+        isNil {
+            [_attached, _tail, _obj] call ALIVE_fnc_hashSet;
+            if (_remote) then {
+                private _prior = [_deferred, _tail, [objNull, 0]] call ALIVE_fnc_hashGet;
+                _tries = _prior param [1, 0];
+                if !(_tries isEqualType 0) then { _tries = 0 };
+                [_deferred, _tail, [_obj, _tries]] call ALIVE_fnc_hashSet;
+            };
+        };
 
-        if (!local _obj) exitWith {
-            private _prior = [_deferred, _tail, [objNull, 0]] call ALIVE_fnc_hashGet;
-            private _tries = _prior param [1, 0];
-            if !(_tries isEqualType 0) then { _tries = 0 };
-            [_deferred, _tail, [_obj, _tries]] call ALIVE_fnc_hashSet;
+        if (_remote) exitWith {
             if (_tries == 0) then {
                 ["ALIVE_fnc_ATOPlace - attach deferred for %1: the hull is owned elsewhere", _tail] call ALiVE_fnc_dump;
             };
@@ -2088,7 +2109,7 @@ switch(_operation) do {
         // "I have this airframe in front of me." Without it markLost refuses
         // the tail for the rest of the session, by design.
         [_ledger, "markPresent", _tail] call ALIVE_fnc_ATOLedger;
-        [_deferred, _tail] call ALIVE_fnc_hashRem;
+        isNil { [_deferred, _tail] call ALIVE_fnc_hashRem };
 
         // one line per airframe, with the base's debug on only
         private _baseA = [_logic, "base", []] call ALIVE_fnc_hashGet;
