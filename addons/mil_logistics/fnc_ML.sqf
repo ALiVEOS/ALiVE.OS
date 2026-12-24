@@ -8204,6 +8204,10 @@ switch(_operation) do {
 
                     sleep (10);
 
+                    // each pass runs on its own and is waited for: a script error in one pass (a group record
+                    // read while it was being cleared) ends that pass only, not the loop
+                    private _pass = [_logic] spawn {
+                    params ["_logic"];
                     // how long since the last pass, for the clocks that stand still during a pause
                     private _waited = time - (_logic getVariable ["monitorPassAt", time]);
                     _logic setVariable ["monitorPassAt", time];
@@ -8264,6 +8268,8 @@ switch(_operation) do {
                         };
 
                     };
+                    };
+                    waitUntil { scriptDone _pass };
 
                     false
                 };
