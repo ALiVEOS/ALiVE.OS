@@ -3627,8 +3627,9 @@ switch (_operation) do {
                         } forEach _frontlineCommanders;
                         if (_frontlineCommanders isNotEqualTo [] || {count ((missionNamespace getVariable ["ALiVE_frontSnapshot", []]) param [3, createHashMap]) > 0}) then {
                             // run on its own and waited for, so a script error in one pass ends that pass, not the worker
-                            private _pass = [_frontlineCommanders, _maxFrontDepthM] spawn { params ["_commanders", "_depth"]; [_commanders param [0, []], "updateFront", [_depth, _commanders]] call ALiVE_fnc_OPCOM };
-                            waitUntil { scriptDone _pass };
+                            // updateFront only answers this pass, so its handle is stored before the pass can start
+                            isNil { ALiVE_frontPass = [_frontlineCommanders, _maxFrontDepthM] spawn { params ["_commanders", "_depth"]; [_commanders param [0, []], "updateFront", [_depth, _commanders]] call ALiVE_fnc_OPCOM } };
+                            waitUntil { scriptDone ALiVE_frontPass };
                         };
                         private _nextScheduledRefreshTime = time + ((missionNamespace getVariable ["ALiVE_frontStyle", []]) param [13, 60]);
                         waitUntil { sleep 1; time >= _nextScheduledRefreshTime || {ALiVE_frontDirty && {time >= _earliestDirtyRefreshTime}} };
@@ -3668,7 +3669,7 @@ switch (_operation) do {
     // "GUER", as in the commander rows. The sea gets no shading. Returns a
     // hashmap side -> its front lines [[[x,y], ...], ...]
     case "updateFront": {
-        if (!isServer || {isNil "ALiVE_frontWorker"} || {isNil "_thisScript"} || {!(_thisScript isEqualTo ALiVE_frontWorker)}) exitWith {};
+        if (!isServer || {isNil "ALiVE_frontPass"} || {isNil "_thisScript"} || {!(_thisScript isEqualTo ALiVE_frontPass)}) exitWith {};
         _args params ["_maxFrontDepthM", "_frontlineCommanders"];
         _result = createHashMap;
         private _debugEnabled = (_frontlineCommanders findIf { [_x, "debug", false] call ALiVE_fnc_HashGet }) >= 0;
