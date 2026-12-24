@@ -843,7 +843,10 @@ switch (_operation) do {
                     if (isNull _module) exitWith {};
                     // and not while Dug In, which sends nobody out after a contact (the stance can change mid-mission)
                     if (!([_handler, "pause", false] call ALiVE_fnc_HashGet) && {([_handler, "controltype", ""] call ALiVE_fnc_HashGet) != "dugin"}) then {
-                        [_handler, "callForHelp"] call ALiVE_fnc_OPCOM;
+                        // each pass runs on its own and is waited for: a script error in one pass (a group record
+                        // read while it was being cleared) ends that pass only, not the loop
+                        private _pass = [_handler] spawn { [_this select 0, "callForHelp"] call ALiVE_fnc_OPCOM };
+                        waitUntil { sleep 1; scriptDone _pass };
                     };
                 };
             };
@@ -860,7 +863,10 @@ switch (_operation) do {
                     private _module = [_handler, "module", objNull] call ALiVE_fnc_HashGet;
                     if (isNull _module) exitWith {};
                     if (!([_handler, "pause", false] call ALiVE_fnc_HashGet) && {([_handler, "controltype", ""] call ALiVE_fnc_HashGet) != "dugin"}) then {
-                        [_handler, "relieveWorn"] call ALiVE_fnc_OPCOM;
+                        // each pass runs on its own and is waited for: a script error in one pass (a group record
+                        // read while it was being cleared) ends that pass only, not the loop
+                        private _pass = [_handler] spawn { [_this select 0, "relieveWorn"] call ALiVE_fnc_OPCOM };
+                        waitUntil { sleep 1; scriptDone _pass };
                     };
                 };
             };
@@ -3620,7 +3626,9 @@ switch (_operation) do {
                             _maxFrontDepthM = _maxFrontDepthM max (([_x, "frontDepth", 1500] call ALiVE_fnc_HashGet) min 5000);
                         } forEach _frontlineCommanders;
                         if (_frontlineCommanders isNotEqualTo [] || {count ((missionNamespace getVariable ["ALiVE_frontSnapshot", []]) param [3, createHashMap]) > 0}) then {
-                            [_frontlineCommanders param [0, []], "updateFront", [_maxFrontDepthM, _frontlineCommanders]] call ALiVE_fnc_OPCOM;
+                            // run on its own and waited for, so a script error in one pass ends that pass, not the worker
+                            private _pass = [_frontlineCommanders, _maxFrontDepthM] spawn { params ["_commanders", "_depth"]; [_commanders param [0, []], "updateFront", [_depth, _commanders]] call ALiVE_fnc_OPCOM };
+                            waitUntil { scriptDone _pass };
                         };
                         private _nextScheduledRefreshTime = time + ((missionNamespace getVariable ["ALiVE_frontStyle", []]) param [13, 60]);
                         waitUntil { sleep 1; time >= _nextScheduledRefreshTime || {ALiVE_frontDirty && {time >= _earliestDirtyRefreshTime}} };
