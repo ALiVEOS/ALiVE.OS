@@ -1,10 +1,8 @@
 <p align="center">
-    <img src="https://raw.githubusercontent.com/ALiVEOS/ALiVE.OS/master/images/alive_logo_large.png" width="600">
+    <img src="https://raw.githubusercontent.com/ALiVEOS/ALiVE.OS/master/images/alive3/banner-about.webp" width="100%" alt="ALiVE 3: the dynamic, persistent battlefield for Arma 3">
 </p>
 
-<h2 align="center">ALiVE 3</h2>
-
-<p align="center">ALiVE 3 is on the <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2791077612">Development Version</a> Workshop item. The <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=620260972">main ALiVE item</a> has 2.2.0.</p>
+<p align="center"><strong>ALiVE 3 is out.</strong> Get it on the <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=620260972">Steam Workshop</a>, or download it from <a href="https://github.com/ALiVEOS/ALiVE.OS/releases/latest">Releases</a>.</p>
 
 <p align="center">
     <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=620260972">
@@ -23,7 +21,7 @@
         <img src="https://img.shields.io/badge/Discord-ALiVE-5865F2.svg" alt="ALiVE Discord">
     </a>
     <a href="https://github.com/ALiVEOS/ALiVE.OS/issues">
-        <img src="https://img.shields.io/github/issues/ALiVEOS/ALiVE.OS.svg" alt="ALiVE Issues">
+        <img src="https://img.shields.io/github/issues/ALiVEOS/ALiVE.OS.svg?maxAge=2592000" alt="ALiVE Issues">
     </a>
     <a href="https://github.com/ALiVEOS/ALiVE.OS/blob/master/LICENSE.txt">
         <img src="https://img.shields.io/badge/licence-all%20rights%20reserved-lightgrey.svg" alt="ALiVE Licence">
@@ -35,43 +33,48 @@
 </p>
 
 
-Built by Arma community veterans, the **Advanced Light Infantry Virtual Environment (ALiVE)** is an easy-to-use modular mission framework for Arma 3. Its editor modules give players and mission makers everything they need to run realistic military operations up to company level, almost anywhere: command, combat support, service support and logistics.
+Built by Arma community veterans, the **Advanced Light Infantry Virtual Environment (ALiVE)** is an easy-to-use modular mission framework for Arma 3. Its editor modules give players and mission makers everything they need to run realistic military operations up to company level, almost anywhere, with command, combat support, service support and logistics.
 
 ### Main Features
 
-- **Virtual Profile System:** thousands of units operate across the map with little effect on performance. Virtual groups keep moving, fighting and holding ground, and spawn into the world when players come near.
-- **[AI Commanders](https://www.alivemod.com/alive3/mil_opcom.htm):** weigh friendly and enemy strength and send forces after key objectives. They can dig in, lay minefields and time attacks with artillery.
-- **[Air operations](https://www.alivemod.com/alive3/mil_ato.htm):** an air commander flies patrols, strikes, reconnaissance and air defence, and players can ask for [close air support](https://www.alivemod.com/alive3/sup_cas.htm).
-- **[Support](https://www.alivemod.com/alive3/sup_combatsupport.htm):** artillery, transport helicopters with medevac, and [ground transport](https://www.alivemod.com/alive3/sup_ground.htm), ordered from the tablet.
-- **[Logistics](https://www.alivemod.com/alive3/sup_logistics_hub.htm):** supply hubs, resupply requests, player-built [FOBs](https://www.alivemod.com/alive3/sup_fob.htm) and [rally points](https://www.alivemod.com/alive3/sup_rally.htm).
-- **[Fieldworks](https://www.alivemod.com/alive3/mil_fieldworks.htm) and [IEDs](https://www.alivemod.com/alive3/mil_ied.htm):** dig trenches, and face IEDs, including FPV and dropper drones.
-- **[Civilians](https://www.alivemod.com/alive3/amb_civ_population.htm):** win them round with aid, question them, and see towns turn against a side that wrecks their homes.
-- **[Command tablet](https://www.alivemod.com/alive3/mil_c2istar.htm):** tasks, intelligence and orders for the AI Commander, with up to two deputies.
-- **[ORBAT Creator](https://www.alivemod.com/alive3/sys_orbatcreator.htm):** build your own faction and export it as a mod.
-- **[Zeus](https://www.alivemod.com/alive3/sys_zeus.htm) and [Quick Start](https://www.alivemod.com/alive3/sys_quickstart.htm):** ALiVE modules in Zeus, and a fast way to get a mission running.
-- **Included missions:** co-op scenarios and single player showcases come with the mod, some for Creator DLC terrains.
-- **Persistence:** campaigns are saved on the machine running the mission, with no database to install.
-- **Terrain indexes:** ALiVE ships with indexes of military and civilian sites for more than 200 terrains, and the Map Indexer can make one for any other.
+- **[Virtual AI System](https://www.alivemod.com/alive3/sys_profile_spawner.htm)** Thousands of units can fight across the whole map. Groups away from players are simulated as data, and spawn when a player gets close.
+- **[AI Commanders](https://www.alivemod.com/alive3/mil_opcom.htm)** Each side's commander compares its strength with the enemy's, then runs recon, attack, defence or reinforcement operations. You choose its strategy, such as Offensive, Defensive or Focused Assault. It can also dig in, lay minefields, call artillery and ask players for support.
+- **[Air operations](https://www.alivemod.com/alive3/mil_ato.htm)** Air taskings include CAP, Strike, Recce, SEAD and CAS. Players can request [close air support](https://www.alivemod.com/alive3/sup_cas.htm) directly.
+- **[Combat support](https://www.alivemod.com/alive3/sup_combatsupport.htm)** Call artillery, transport helicopters, medevac and [ground transport](https://www.alivemod.com/alive3/sup_ground.htm) from the tablet.
+- **[Logistics](https://www.alivemod.com/alive3/sup_logistics_hub.htm)** Request resupply, run supply hubs, and build your own [FOBs](https://www.alivemod.com/alive3/sup_fob.htm) and [rally points](https://www.alivemod.com/alive3/sup_rally.htm).
+- **[Fieldworks](https://www.alivemod.com/alive3/mil_fieldworks.htm)** Dig trenches and fill them in again.
+- **[IEDs](https://www.alivemod.com/alive3/mil_ied.htm)** Roadside bombs, plus FPV and dropper drones.
+- **[Civilians](https://www.alivemod.com/alive3/amb_civ_population.htm)** Hand out aid and ask people what they've seen. Destroy their homes and the town turns against you.
+- **[Command tablet](https://www.alivemod.com/alive3/mil_c2istar.htm)** Tasks, intel, orders for the AI Commander and the front line on the map. If the mission allows it, one player per side can take command and name up to two deputies.
+- **[ORBAT Creator](https://www.alivemod.com/alive3/sys_orbatcreator.htm)** Make your own faction and export it as a mod.
+- **[Zeus](https://www.alivemod.com/alive3/sys_zeus.htm)** Place ALiVE modules during the mission.
+- **[Included missions](https://www.alivemod.com/alive3/missions.htm)** Co-op and single player, some on Creator DLC terrains.
+- **[Outbreak](https://www.alivemod.com/alive3/zombie_outbreak.htm)** A zombie game mode.
+- **[Persistence](https://www.alivemod.com/alive3/sys_data.htm)** Campaigns save on the server or host. No database needed.
+- **[Terrains](https://www.alivemod.com/alive3/terrain_compatibility.htm)** More than 200 are indexed and ready to use. Use the [Map Indexer](https://www.alivemod.com/alive3/sys_indexer.htm) for any other.
 
 <p align="center">
-    <img src="https://www.alivemod.com/redesign/img/docs-livemap.webp" width="49%" alt="The War Room live map">
-    <img src="https://www.alivemod.com/redesign/img/docs-air-v2.webp" width="49%" alt="ALiVE air operations">
+    <img src="https://raw.githubusercontent.com/ALiVEOS/ALiVE.OS/master/images/alive3/maps-campaign.webp" width="100%" alt="The War Room live map: a whole campaign on Altis, attacks across the front line and OPFOR attacks on Molos">
 </p>
 
 ### Tools on alivemod.com
 
-- **[War Room](https://www.alivemod.com/warroom/):** your group's servers, a live map of running operations, replays, Server Health, and orders for AI groups.
-- **[Mission Builder](https://www.alivemod.com/alive3/mission_builder.htm):** plan a mission on the map and export it for Eden.
-- **[Mission Library](https://www.alivemod.com/missions/):** ALiVE missions to download and play, and a place to share your own.
-- **[Server Browser](https://www.alivemod.com/warroom/):** find an ALiVE server and join it.
-- **[Terrain Indexer](https://www.alivemod.com/alive3/sys_indexer.htm):** index a terrain so ALiVE knows its places, then [submit it](https://www.alivemod.com/alive3/submit_terrain.htm) for everyone.
-- **[Documentation](https://www.alivemod.com/alive3/):** how every part of ALiVE works, with an [FAQ](https://www.alivemod.com/alive3/faq.htm), in 7 languages.
+- **[War Room](https://www.alivemod.com/warroom/)** See your group's servers, watch operations on a live map, give orders to AI groups and play back finished missions. It also has player statistics and [leaderboards](https://www.alivemod.com/alive3/warroom_boards.htm), and can post your servers' events to your Discord channel.
+- **[Mission Builder](https://www.alivemod.com/alive3/mission_builder.htm)** Plan a mission on the map and export it for Eden.
+- **[Mission Library](https://www.alivemod.com/missions/)** Download ALiVE missions or share your own.
+- **[Server Browser](https://www.alivemod.com/warroom/)** Find an ALiVE server and join it.
+- **[Terrain Indexer](https://www.alivemod.com/alive3/index_terrain.htm)** Index a terrain that ALiVE doesn't know yet, then [submit it](https://www.alivemod.com/alive3/submit_terrain.htm) so it can be added to the mod.
+- **[Documentation](https://www.alivemod.com/alive3/)** How every part of ALiVE works, with an [FAQ](https://www.alivemod.com/alive3/faq.htm), in 7 languages.
+
+<p align="center">
+    <img src="https://raw.githubusercontent.com/ALiVEOS/ALiVE.OS/master/images/alive3/banner-release.webp" width="100%" alt="ALiVE 3: new AI, better performance, full command and control, and the War Room">
+</p>
 
 ### Installation
 
-- **Players:** for ALiVE 3, subscribe to the [ALiVE Development Version](https://steamcommunity.com/sharedfiles/filedetails/?id=2791077612) and CBA_A3 on the Steam Workshop and load both in the Arma 3 Launcher. For a manual install, use `-mod=@CBA_A3;@ALiVE`.
-- **Dedicated servers:** use `-mod=@CBA_A3;@ALiVE`. To report to the War Room, also load the War Room server mod with `-serverMod=@alive_wr` (see the [War Room docs](https://www.alivemod.com/alive3/warroom_servers.htm)).
-- **Fixes:** new fixes go to the Development Version first.
+- **Players** Subscribe to [ALiVE](https://steamcommunity.com/sharedfiles/filedetails/?id=620260972) and CBA_A3 on the Steam Workshop and load both in the Arma 3 Launcher. For a manual install, use `-mod=@CBA_A3;@ALiVE`.
+- **Dedicated servers** Use `-mod=@CBA_A3;@ALiVE`. To report to the War Room, also load the War Room server mod with `-serverMod=@alive_wr` (see the [War Room docs](https://www.alivemod.com/alive3/warroom_servers.htm)).
+- **Fixes** New fixes go to the Development Version first.
 - Check [mod conflicts](https://www.alivemod.com/alive3/mod_conflicts.htm) if something behaves oddly alongside other mods.
 
 #### Coming from ALiVE 2
@@ -109,22 +112,26 @@ There are several entries in the Field Manual which will guide you through inter
 - Some support and command menus open only for players carrying an access item, a **Laser Designator** by default. Mission makers can change the list on each module.
 - For Advanced Markers, access the map and press **CTRL ALT LMB** to place or edit a marker. Press **CTRL ALT RMB** to delete a marker.
 
-For full instructions see the documentation at https://www.alivemod.com/alive3/
+For full instructions, see the [ALiVE documentation](https://www.alivemod.com/alive3/).
 
-Join us on Discord: https://discord.gg/KkacXFx
+Join us on [Discord](https://discord.gg/KkacXFx).
 
 ### Contributing
 
 If you are reporting a bug, requesting a feature or thinking about a pull request, please read [CONTRIBUTING.md](CONTRIBUTING.md) first. A bug report with an RPT log attached is the fastest route to a fix.
 
+<p align="center">
+    <img src="https://raw.githubusercontent.com/ALiVEOS/ALiVE.OS/master/images/alive3/maps-close.webp" width="100%" alt="The War Room live map: two attacks crossing the front line on Krayina, and following a player through Zargabad">
+</p>
+
 ### How It Works
-ALiVE is complex but not complicated. Each module is standalone but they can be synchronised to each other to create different scenarios. The modules work independently but will use data derived from another module if it is synchronised. This layered approach provides a high degree of flexibility and allows you to build custom scenarios quickly.
+ALiVE is complex but not complicated. Each module is standalone, but they can be synchronised to each other to create different scenarios. The modules work independently but will use data derived from another module if it is synchronised. This layered approach provides a high degree of flexibility and allows you to build custom scenarios quickly.
 
 Everything starts with the Placement modules. These modules fulfil two important functions: they identify a list of military and civilian objectives or areas of importance across the map and secondly, they place the AI groups. There are several module parameters for customising the type of objectives and also the shape and size of the AI forces. Refer to the Military and Civilian Placement Module pages for further details on these.
 
 The objectives come from a terrain index: a survey of the map's buildings, roads and open ground that ships with ALiVE for more than 200 terrains. On a terrain without one, placement and the AI Commanders have little to work from, and the startup screen says so. The Map Indexer module can make an index for any terrain, and indexes made by the community are added to ALiVE.
 
-If an AI Commander is placed, it will take command of all available AI forces of its faction. However, it needs to know where its objectives are and this is simply done by synchronising it to one or more Placement Modules.  So for example you could place an OPFOR Military Placement module to occupy an area of the map then sync a BLUFOR AI Commander to it so it knows to attack those objectives.
+If an AI Commander is placed, it will take command of all available AI forces of its faction. However, it needs to know where its objectives are, and this is simply done by synchronising it to one or more Placement Modules.  So, for example, you could place an OPFOR Military Placement module to occupy an area of the map then sync a BLUFOR AI Commander to it so it knows to attack those objectives.
 
 Using different combinations of modules it is possible to quickly create a huge range of scenarios, from massive tank battles to intense urban counter-insurgency. The best way is to experiment!
 
@@ -137,3 +144,7 @@ ALiVE is free to play, but it is not open source. All rights belong to the ALiVE
 - Pull requests, terrain indexes and other contributions pass to the ALiVE Mod Team, and contributors are credited.
 
 Full terms: [LICENSE.txt](LICENSE.txt).
+
+<p align="center">
+    <img src="https://raw.githubusercontent.com/ALiVEOS/ALiVE.OS/master/images/alive3/square.webp" width="60%" alt="ALiVE 3">
+</p>
