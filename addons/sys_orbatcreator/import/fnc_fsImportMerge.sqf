@@ -21,7 +21,10 @@ target is never changed by a merge.
     4. groups: a duplicate when src is equal, or category, name and the list of
        member refs are equal; skipped the same way;
     5. meta.legacyPatches of the incoming faction are added (unique, at most 8);
-    6. one throttled ALiVE_fnc_fsDataTouch, when _touch is true.
+    6. the category redirects come along; one of the target's is only replaced when
+       it draws from a category without groups;
+    7. the notes say which incoming categories ALiVE places nothing from;
+    8. one throttled ALiVE_fnc_fsDataTouch, when _touch is true.
 The incoming faction is used up: its entries move into the target.
 
 Parameters:
@@ -38,7 +41,7 @@ Examples:
     (end)
 
 See Also:
-    ALiVE_fnc_fsImportFaction, ALiVE_fnc_fsDataUnit, ALiVE_fnc_fsDataGroup
+    ALiVE_fnc_fsImportFaction, ALiVE_fnc_fsImportCategoryNotes, ALiVE_fnc_fsDataUnit, ALiVE_fnc_fsDataGroup
 
 Author:
     Jman
@@ -110,6 +113,16 @@ private _refsOf = {
     params ["_grp"];
     (_grp getOrDefault ["members", []]) apply { toLower (_x getOrDefault ["ref", ""]) }
 };
+// a category the target has in other letters takes the target's spelling: an export writes each one as a class (#1338)
+// ALiVE's own categories always have ALiVE's spelling, also in a faction saved before the import saw to that
+private _spelling = createHashMap;
+{
+    private _c = _y getOrDefault ["category", ""];
+    private _own = FS_ALIVE_CATEGORIES findIf { _x == _c };
+    if (_own >= 0) then { _c = FS_ALIVE_CATEGORIES select _own; _y set ["category", _c] };
+    _spelling set [toLower _c, _c];
+} forEach (_target getOrDefault ["groups", createHashMap]);
+private _spell = { params ["_c"]; _spelling getOrDefault [toLower _c, _c] };
 private _haveGroups = values (_target getOrDefault ["groups", createHashMap]);
 private _groupDict = _incoming getOrDefault ["groups", createHashMap];
 {
@@ -120,6 +133,7 @@ private _groupDict = _incoming getOrDefault ["groups", createHashMap];
             if !((_ref select [0, 1]) isEqualTo "#") then { _x set ["ref", _idMap getOrDefault [_ref, ""]] };
         } forEach (_grp getOrDefault ["members", []]);
         _grp set ["members", (_grp getOrDefault ["members", []]) select { !((_x get "ref") isEqualTo "") }];
+        _grp set ["category", [_grp getOrDefault ["category", ""]] call _spell];
         private _src = toLower (_grp getOrDefault ["src", ""]);
         private _refs = [_grp] call _refsOf;
         private _at = _haveGroups findIf {
@@ -147,17 +161,32 @@ private _legacy = +(_meta getOrDefault ["legacyPatches", []]);
 _meta set ["legacyPatches", _legacy];
 
 // 6. Category redirects: the groups come in under their own category, so the redirect that places them comes too (#1338).
-// One the target already has for the same category stays.
+// One the target already has for the same category stays, unless it draws from a category without groups.
+private _withGroups = createHashMap;
+{ if ((_y getOrDefault ["members", []]) isNotEqualTo []) then { _withGroups set [_y getOrDefault ["category", ""], true] } } forEach (_target getOrDefault ["groups", createHashMap]);
 private _alive = _target getOrDefault ["alive", createHashMap];
 private _redirects = _alive getOrDefault ["redirects", []];
 {
     private _from = _x getOrDefault ["from", ""];
-    if ((count _redirects) < 11 && {(_redirects findIf { (_x getOrDefault ["from", ""]) isEqualTo _from }) < 0}) then { _redirects pushBack +_x };
+    private _new = +_x;
+    _new set ["to", [_new getOrDefault ["to", ""]] call _spell];
+    private _at = _redirects findIf { (_x getOrDefault ["from", ""]) isEqualTo _from };
+    if (_at < 0) then {
+        if ((count _redirects) < 11) then { _redirects pushBack _new };
+    } else {
+        if (!(((_redirects select _at) getOrDefault ["to", ""]) in _withGroups) && {(_new get "to") in _withGroups}) then { _redirects set [_at, _new] };
+    };
 } forEach ((_incoming getOrDefault ["alive", createHashMap]) getOrDefault ["redirects", []]);
 _alive set ["redirects", _redirects];
 _target set ["alive", _alive];
 
-// 7. Throttled save.
+// 7. Which of the incoming categories ALiVE places nothing from, now that everything is in the target (#1338).
+private _incomingCats = [];
+{ _incomingCats pushBackUnique (_y getOrDefault ["category", ""]) } forEach _groupDict;
+private _label = ([_target getOrDefault ["name", ""], _target getOrDefault ["tag", ""], _incoming getOrDefault ["name", ""]] select { _x isNotEqualTo "" }) param [0, ""];
+_notes append ([_target, _label, _incomingCats] call ALiVE_fnc_fsImportCategoryNotes);
+
+// 8. Throttled save.
 if (_touch) then { ["merge", false] call ALiVE_fnc_fsDataTouch };
 
 [_added, _skipped, _notes]

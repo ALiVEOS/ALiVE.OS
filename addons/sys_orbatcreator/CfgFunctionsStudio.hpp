@@ -151,6 +151,12 @@
                 ALIVE_RECOMPILE;
             };
 
+            class fsImportCategoryNotes {
+                description = "Notes about the group categories ALiVE places nothing from";
+                file = "\x\alive\addons\sys_orbatcreator\import\fnc_fsImportCategoryNotes.sqf";
+                ALIVE_RECOMPILE;
+            };
+
             class fsImportBase {
                 description = "Finds the real base class of an exported class";
                 file = "\x\alive\addons\sys_orbatcreator\import\fnc_fsImportBase.sqf";

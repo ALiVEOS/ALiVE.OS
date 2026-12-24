@@ -60,9 +60,9 @@ private _picked = {
 
 // a picked row to [incoming, notes]: a compiled faction or a config one
 private _import = {
-    params ["_class"];
+    params ["_class", ["_catNotes", true]];
     if ((_class select [0, 5]) isEqualTo "@cmp:") exitWith { [_class select [5]] call ALiVE_fnc_fsImportCompiled };
-    [_class] call ALiVE_fnc_fsImportFaction
+    [_class, _catNotes] call ALiVE_fnc_fsImportFaction
 };
 // after an import: the tab redrawn, the notes shown
 private _after = {
@@ -150,7 +150,8 @@ switch (_op) do {
         private _class = call _picked;
         if (_class isEqualTo "") exitWith {};
         _popup closeDisplay 1;
-        ([_class] call _import) params ["_incoming", "_notes"];
+        // the merge has its own notes about the categories, for the merged faction
+        ([_class, false] call _import) params ["_incoming", "_notes"];
         if ((count _incoming) == 0) exitWith { [1, "S_PASTE_BAD", [_class]] call ALiVE_fnc_fsStudioStatus };
         private _working = missionNamespace getVariable ["ALiVE_FS_faction", createHashMap];
         ([_working, _incoming] call ALiVE_fnc_fsImportMerge) params ["_added", "_skipped", "_mergeNotes"];
