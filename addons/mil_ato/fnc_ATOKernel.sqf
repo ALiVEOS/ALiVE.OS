@@ -2106,6 +2106,100 @@ private _fnc_airborneClear = {
     ALiVE_ATO_airborne deleteAt (str _logic);
 };
 
+// Gives an aircraft held for a pause its simulation and its speed back. The speed is given where the hull lives, a
+// headless client's for one, since a velocity set from elsewhere does not take.
+private _fnc_releaseHeld = {
+    params ["_v", "_was"];
+    _v setVariable ["ALiVE_mil_ato_frozen", nil];
+    if (!alive _v) exitWith { false };
+    _was params ["_vel", "_dir", "_up", "", "_pos"];
+    _v enableSimulationGlobal true;
+    // moved meanwhile, onto its stand for one: its old heading and speed don't belong there. One on a headless client
+    // flew on for a moment before it was held there, so a fast one may be a little way off
+    if ((_v distance (ASLToAGL _pos)) > (5 max (2 * vectorMagnitude _vel))) exitWith { true };
+    if (local _v) then {
+        _v setVectorDirAndUp [_dir, _up];
+        _v setVelocity _vel;
+    } else {
+        [_v, [_dir, _up]] remoteExec ["setVectorDirAndUp", _v];
+        [_v, _vel] remoteExec ["setVelocity", _v];
+    };
+    true
+};
+
+// Holds this commander's aircraft where they are while it is paused, with their simulation off, so they neither burn fuel
+// nor fall nor fly off; their speed and attitude are kept to give back. A paused commander makes no decisions, so one on
+// patrol never turned for home on low fuel (Jman, 18 Nov), and an L-39 that was taxiing when the server emptied took off
+// and circled at 6 km until its tank ran down (24 Dec). So those on the ground with a crew and on their way out or in are
+// held as well: engine running, rolling, or given a job. One only standing there is not, since the war can also be held with
+// players on (Hold Until Go). Asked at the pause and again on every roster pass while
+// it lasts, because a tick already under way can still crew an aircraft or stand it on its taxi route after the pause.
+// In one unscheduled step that asks for the pause first, so nothing is held once it has ended. Never one with a player in
+// it or at its controls: one held is let go when a player gets in. And not while a roster pass is still running, whose
+// orders could move an aircraft already held or give it a new crew: the driver asks again the moment that pass is over
+// (one that has not ended after a minute is not waited for). Answers how many it held, in the air and on the ground.
+private _fnc_holdPaused = {
+    params ["_logic"];
+    private _up = 0;
+    private _down = 0;
+    isNil {
+        private _k = [_logic] call _fnc_kernel;
+        if (_k isEqualTo [] || {!([_k, "paused", false] call ALIVE_fnc_hashGet)}) exitWith {};
+        private _tickAt = [_k, "rosterTickAt", -1] call ALIVE_fnc_hashGet;
+        if (_tickAt >= 0 && {time - _tickAt < 60}) exitWith {};
+        private _place = [_logic, "place"] call _fnc_piece;
+        if (_place isEqualTo []) exitWith {};
+        private _rows = [_k, "rows", []] call ALIVE_fnc_hashGet;
+        {
+            private _obj = [_place, "objFor", _x] call ALIVE_fnc_ATOPlace;
+            if (_obj isEqualType objNull && {alive _obj}) then {
+                private _player = ((crew _obj) findIf { isPlayer _x }) >= 0
+                    || {((UAVControl _obj) findIf { _x isEqualType objNull && {!isNull _x} }) >= 0};
+                private _was = _obj getVariable ["ALiVE_mil_ato_frozen", []];
+                if (_player) then {
+                    if (count _was == 5) then { [_obj, _was] call _fnc_releaseHeld };
+                } else {
+                    // one held already has its simulation off, so it is not taken twice
+                    if (simulationEnabled _obj) then {
+                        private _inAir = !isTouchingGround _obj && {((getPos _obj) select 2) > 5};
+                        // A catapult shot, and a hull being held down after it was put down from the air, are left to
+                        // the thread that moves them; the next pass takes them if they still need it.
+                        private _busy = ["ALiVE_mil_ato_catapultUntil", "ALiVE_mil_ato_settlingUntil"] findIf {
+                            private _until = _obj getVariable [_x, -1];
+                            _until isEqualType 0 && {time < _until}
+                        } >= 0;
+                        private _state = [[_rows, _x, []] call ALIVE_fnc_hashGet, "state", "PARKED"] call ALIVE_fnc_hashGet;
+                        private _leaving = ((crew _obj) findIf { alive _x }) >= 0
+                            && {isEngineOn _obj || {(abs (speed _obj)) > 1} || {!(_state in ["PARKED", "RECOVERING"])}};
+                        if (!_busy && {_inAir || {_leaving}}) then {
+                            _obj setVariable ["ALiVE_mil_ato_frozen", [velocity _obj, vectorDir _obj, vectorUp _obj, _logic, getPosASL _obj]];
+                            _obj enableSimulationGlobal false;
+                            if (_inAir) then { _up = _up + 1 } else { _down = _down + 1 };
+                        };
+                    };
+                };
+            };
+        } forEach (+(_rows param [1, []]));
+    };
+    if (_up + _down > 0) then {
+        ["ALIVE_fnc_ATOKernel - %1 aircraft in the air and %2 on the ground held where they are for the pause", _up, _down] call ALiVE_fnc_dump;
+    };
+    [_up, _down]
+};
+
+// Lets every aircraft this commander holds carry on. Answers how many.
+private _fnc_releaseAllHeld = {
+    params ["_logic"];
+    private _released = 0;
+    {
+        private _was = _x getVariable ["ALiVE_mil_ato_frozen", []];
+        if (_was isEqualType [] && {count _was == 5} && {(_was select 3) isEqualTo _logic}) then {
+            if ([_x, _was] call _fnc_releaseHeld) then { _released = _released + 1 };
+        };
+    } forEach (vehicles select { !isNil { _x getVariable "ALiVE_mil_ato_frozen" } });
+    _released
+};
+
 switch(_operation) do {
 
     // ======================================================================
@@ -2841,6 +2935,11 @@ switch(_operation) do {
         _result = [_logic, _why, objNull, _why isEqualTo "stopped"] call _fnc_wakeRows;
     };
 
+    // Hold the aircraft that still need it while the commander is paused (see _fnc_holdPaused).
+    case "holdPaused": {
+        _result = [_logic] call _fnc_holdPaused;
+    };
+
     // Show the aircraft asleep near somebody who has just appeared, a respawn
     // at the airfield above all, without waiting up to a roster tick beside an
     // empty stand. Answers how many were shown.
@@ -3499,24 +3598,7 @@ switch(_operation) do {
             // A paused commander never ticks, so nothing it put out of sight
             // would be shown again for the whole pause.
             [_logic, "wakeAll", "paused"] call MAINCLASS;
-            // An aircraft in the air when the server empties is held where it is, at its speed, until somebody
-            // joins. A paused commander makes no decisions, so one on patrol never turned for home on low fuel, and
-            // a MiG-29 on CAP was still flying at 15% fuel on an empty server (Jman, 18 Nov). Held with its
-            // simulation off, so it neither burns fuel nor falls; its speed and attitude are kept to give back.
-            private _place = [_logic, "place"] call _fnc_piece;
-            if !(_place isEqualTo []) then {
-                private _held = 0;
-                {
-                    private _obj = [_place, "objFor", _x] call ALIVE_fnc_ATOPlace;
-                    if (_obj isEqualType objNull && {alive _obj} && {simulationEnabled _obj} && {!isTouchingGround _obj}
-                        && {((getPos _obj) select 2) > 5} && {((crew _obj) findIf { isPlayer _x }) < 0}) then {
-                        _obj setVariable ["ALiVE_mil_ato_frozen", [velocity _obj, vectorDir _obj, vectorUp _obj, _logic]];
-                        _obj enableSimulationGlobal false;
-                        _held = _held + 1;
-                    };
-                } forEach (+((([_k, "rows", []] call ALIVE_fnc_hashGet) param [1, []])));
-                if (_held > 0) then { ["ALIVE_fnc_ATOKernel - %1 aircraft in the air held where they are for the pause", _held] call ALiVE_fnc_dump };
-            };
+            [_logic] call _fnc_holdPaused;
             if !(_base isEqualTo []) then { [_base, "pause", true] call ALIVE_fnc_ATOBase };
             if !(_watch isEqualTo []) then { [_watch, "pause", true] call ALIVE_fnc_ATOWatch };
         } else {
@@ -3530,7 +3612,9 @@ switch(_operation) do {
             private _surface = [_logic, "surface"] call _fnc_piece;
             private _task = [_logic, "task"] call _fnc_piece;
             private _resupply = [_logic, "resupply"] call _fnc_piece;
+            private _placeC = [_logic, "place"] call _fnc_piece;
             private _moved = 0;
+            private _released = 0;
             isNil {
                 private _rows = [_k, "rows", []] call ALIVE_fnc_hashGet;
                 if ([_rows] call ALIVE_fnc_isHash) then {
@@ -3539,12 +3623,25 @@ switch(_operation) do {
                         if ([_row] call ALIVE_fnc_isHash) then {
                             {
                                 _x params ["_key", "_floor"];
-                                private _v = [_row, _key, 0] call ALIVE_fnc_hashGet;
+                                private _v = [_row, _key, -1] call ALIVE_fnc_hashGet;
                                 if (_v isEqualType 0 && {_v >= _floor}) then {
                                     [_row, _key, _v + _delta] call ALIVE_fnc_hashSet;
                                 };
-                            } forEach [["deadlineAt", 1], ["enteredAt", 0], ["readyAt", 1], ["playerFreeSince", 0]];
+                            } forEach [["deadlineAt", 1], ["enteredAt", 0], ["readyAt", 1], ["playerFreeSince", 0], ["stoppedSince", 0], ["downSince", 0]];
                             _moved = _moved + 1;
+                            // and the clocks kept on the aircraft and its group, which are compared with the row's: one
+                            // stood on its taxi route just before the pause would otherwise read as not stood there yet
+                            private _hull = if (_placeC isEqualTo []) then { objNull } else { [_placeC, "objFor", _x] call ALIVE_fnc_ATOPlace };
+                            if (_hull isEqualType objNull && {!isNull _hull}) then {
+                                {
+                                    private _on = _x;
+                                    {
+                                        private _v = _on getVariable [_x, -1];
+                                        if (_v isEqualType 0 && {_v >= 0}) then { _on setVariable [_x, _v + _delta, false] };
+                                    } forEach ["ALiVE_mil_ato_taxiOutAt", "ALiVE_mil_ato_taxiRefusedAt", "ALiVE_mil_ato_runwayAimedAt",
+                                        "ALiVE_mil_ato_landingSince", "ALiVE_mil_ato_landingAimedAt"];
+                                } forEach ([_hull, group (driver _hull)] select { !isNull _x });
+                            };
                         };
                     } forEach (_rows select 1);
                 };
@@ -3562,31 +3659,12 @@ switch(_operation) do {
                 if !(_surface isEqualTo []) then { [_surface, "shiftLocks", _delta] call ALIVE_fnc_ATOSurface };
                 if !(_task isEqualTo []) then { [_task, "shiftClocks", _delta] call ALIVE_fnc_ATOTask };
                 if !(_resupply isEqualTo []) then { [_resupply, "shiftClocks", _delta] call ALIVE_fnc_ATOResupply };
+                // The aircraft held for the pause carry on as they were, before any driver runs again.
+                _released = [_logic] call _fnc_releaseAllHeld;
                 [_k, "paused", false] call ALIVE_fnc_hashSet;
                 [_k, "pausedAt", -1] call ALIVE_fnc_hashSet;
             };
-            // The aircraft held in the air for the pause fly on as they were. The speed is given where the hull
-            // lives, a headless client's for one, since a velocity set from elsewhere does not take.
-            private _released = 0;
-            {
-                private _was = _x getVariable ["ALiVE_mil_ato_frozen", []];
-                if (_was isEqualType [] && {count _was == 4} && {(_was select 3) isEqualTo _logic}) then {
-                    _x setVariable ["ALiVE_mil_ato_frozen", nil];
-                    if (alive _x) then {
-                        _was params ["_vel", "_dir", "_up"];
-                        _x enableSimulationGlobal true;
-                        if (local _x) then {
-                            _x setVectorDirAndUp [_dir, _up];
-                            _x setVelocity _vel;
-                        } else {
-                            [_x, [_dir, _up]] remoteExec ["setVectorDirAndUp", _x];
-                            [_x, _vel] remoteExec ["setVelocity", _x];
-                        };
-                        _released = _released + 1;
-                    };
-                };
-            } forEach (vehicles select { !isNil { _x getVariable "ALiVE_mil_ato_frozen" } });
-            if (_released > 0) then { ["ALIVE_fnc_ATOKernel - %1 aircraft held for the pause fly on", _released] call ALiVE_fnc_dump };
+            if (_released > 0) then { ["ALIVE_fnc_ATOKernel - %1 aircraft held for the pause carry on", _released] call ALiVE_fnc_dump };
             if !(_base isEqualTo []) then { [_base, "pause", false] call ALIVE_fnc_ATOBase };
             if !(_watch isEqualTo []) then { [_watch, "pause", false] call ALIVE_fnc_ATOWatch };
             ["ALIVE_fnc_ATOKernel - un-paused after %1 s; %2 row clock(s) moved", round _delta, _moved] call ALiVE_fnc_dump;
@@ -3852,13 +3930,23 @@ switch(_operation) do {
             while { !isNull _logic && {[_k] call ALIVE_fnc_isHash} && {!([_k, "stopped", false] call ALIVE_fnc_hashGet)} } do {
                 sleep _interval;
                 if (!isNull _logic && {!([_k, "stopped", false] call ALIVE_fnc_hashGet)}) then {
-                    if ([_k, "paused", false] call ALIVE_fnc_hashGet) then {
+                    // looked at and marked in one go, so that no pause can come in between and hold aircraft this pass will move
+                    private _paused = true;
+                    isNil {
+                        _paused = [_k, "paused", false] call ALIVE_fnc_hashGet;
+                        if (!_paused) then { [_k, "rosterTickAt", time] call ALIVE_fnc_hashSet };
+                    };
+                    if (_paused) then {
                         _interval = ROSTER_SLOW;
                         // Any aircraft still out of sight, because something
                         // stood on its stand when the pause came, is asked again.
                         [_logic, "wakeAll", "paused"] call ALIVE_fnc_ATOKernel;
+                        [_logic, "holdPaused"] call ALIVE_fnc_ATOKernel;
                     } else {
                         private _r = [_logic, "tick_roster"] call ALIVE_fnc_ATOKernel;
+                        [_k, "rosterTickAt", -1] call ALIVE_fnc_hashSet;
+                        // a pause that came during that pass
+                        if ([_k, "paused", false] call ALIVE_fnc_hashGet) then { [_logic, "holdPaused"] call ALIVE_fnc_ATOKernel };
                         _interval = if (!isNil "_r" && {_r isEqualType 0} && {_r > 0}) then { _r } else { ROSTER_SLOW };
                     };
                 };
@@ -4487,6 +4575,8 @@ switch(_operation) do {
                 // Everything this commander put out of sight is shown again
                 // while its pieces still exist: nothing would, after.
                 [_logic, "wakeAll", "stopped"] call MAINCLASS;
+                // and what it held for a pause is let go
+                [_logic] call _fnc_releaseAllHeld;
                 private _key = [_k, "instanceKey", ""] call ALIVE_fnc_hashGet;
                 if (!isNil QGVAR(instanceKeys) && {!(_key isEqualTo "")}) then {
                     private _held = [GVAR(instanceKeys), _key, objNull] call ALIVE_fnc_hashGet;
