@@ -8,7 +8,7 @@ class EditorData
 	toggles=649;
 	class ItemIDProvider
 	{
-		nextID=1295;
+		nextID=1302;
 	};
 	class MarkerIDProvider
 	{
@@ -470,7 +470,7 @@ class Mission
 	};
 	class Entities
 	{
-		items=104;
+		items=108;
 		class Item0
 		{
 			dataType="Layer";
@@ -7502,7 +7502,7 @@ class Mission
 					dataType="Logic";
 					class PositionInfo
 					{
-						position[]={13751.612,437.06,8453.1592};
+						position[]={13730.829,434.67795,8368.0498};
 					};
 					id=958;
 					type="ALiVE_sup_artillery";
@@ -10625,7 +10625,7 @@ class Mission
 		class Item21
 		{
 			dataType="Marker";
-			position[]={13741.151,437.56299,8422.3076};
+			position[]={13740.575,434.19,8358.145};
 			name="CS_1";
 			type="b_art";
 			id=959;
@@ -15862,6 +15862,170 @@ class Mission
 				};
 				nAttributes=3;
 			};
+		};
+		class Item104
+		{
+			dataType="Group";
+			side="West";
+			class Entities
+			{
+				items=3;
+				class Item0
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={13730.913,434.68073,8365.5371};
+						angles[]={0,4.5727277,0};
+					};
+					side="West";
+					flags=6;
+					class Attributes
+					{
+					};
+					id=1297;
+					type="vn_b_men_army_29";
+					atlOffset=0.079162598;
+				};
+				class Item1
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={13724.21,432.26306,8333.3955};
+						angles[]={0,3.1533213,0};
+					};
+					side="West";
+					flags=4;
+					class Attributes
+					{
+					};
+					id=1299;
+					type="vn_b_men_army_29";
+					atlOffset=0.0088500977;
+				};
+				class Item2
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={13766.853,435.64923,8367.9648};
+						angles[]={0,1.7442122,0};
+					};
+					side="West";
+					flags=4;
+					class Attributes
+					{
+					};
+					id=1301;
+					type="vn_b_men_army_29";
+					atlOffset=0.065155029;
+				};
+			};
+			class Attributes
+			{
+			};
+			class CrewLinks
+			{
+				class LinkIDProvider
+				{
+					nextID=3;
+				};
+				class Links
+				{
+					items=3;
+					class Item0
+					{
+						linkID=0;
+						item0=1297;
+						item1=1296;
+						class CustomData
+						{
+							role=2;
+							turretPath[]={0};
+						};
+					};
+					class Item1
+					{
+						linkID=1;
+						item0=1299;
+						item1=1298;
+						class CustomData
+						{
+							role=2;
+							turretPath[]={0};
+						};
+					};
+					class Item2
+					{
+						linkID=2;
+						item0=1301;
+						item1=1300;
+						class CustomData
+						{
+							role=2;
+							turretPath[]={0};
+						};
+					};
+				};
+			};
+			id=1295;
+			atlOffset=0.079162598;
+		};
+		class Item105
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={13730.829,434.67795,8368.0498};
+				angles[]={0,4.5727277,0};
+			};
+			side="West";
+			flags=6;
+			class Attributes
+			{
+				rank="SERGEANT";
+			};
+			id=1296;
+			type="vn_b_army_static_m101_02";
+			atlOffset=0.079162598;
+		};
+		class Item106
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={13724.126,432.26028,8335.9082};
+				angles[]={0,3.1533213,0};
+			};
+			side="West";
+			flags=4;
+			class Attributes
+			{
+				skill=0.44999999;
+				rank="CORPORAL";
+			};
+			id=1298;
+			type="vn_b_army_static_m101_02";
+			atlOffset=0.0088500977;
+		};
+		class Item107
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={13766.769,435.64645,8370.4775};
+				angles[]={0,1.7442122,0};
+			};
+			side="West";
+			flags=4;
+			class Attributes
+			{
+				skill=0.40000001;
+			};
+			id=1300;
+			type="vn_b_army_static_m101_02";
+			atlOffset=0.065155029;
 		};
 	};
 	class Connections
