@@ -134,7 +134,7 @@ switch (_op) do {
             private _id = [_faction, "g"] call ALiVE_fnc_fsDataId;
             _grp set ["id", _id];
             _grp set ["members", ((_grp get "members") select { [_x getOrDefault ["ref", ""]] call _refOk }) select [0, FS_MAX_MEMBERS]];
-            if !(([_grp get "category", "class"] call ALiVE_fnc_fsDataCheckValue) isEqualTo "") then { _grp set ["category", "Infantry"] };
+            if !(([_grp get "category", "extClass"] call ALiVE_fnc_fsDataCheckValue) isEqualTo "") then { _grp set ["category", "Infantry"] };
             if ((_grp get "classAuto") || {!((["check", _faction, _grp get "class", _id, "group"] call ALiVE_fnc_fsDataClassName) select 0)}) then {
                 [_grp] call _autoClass;
             };

@@ -19,7 +19,8 @@ Category of each group, first rule that fits:
     1. the mapping's Groups lists name the group class: that list's ALiVE category;
     2. a GroupFactionTypes value equals the config category (case-insensitive):
        that ALiVE category (first in FS_ALIVE_CATEGORIES order wins);
-    3. else the config category name is kept.
+    3. else the config category name is kept, also one that starts with a digit.
+A name that can't be a class name becomes Infantry, with one note per category.
 Each group class with at least one unit class: name, icon, rarity (rarityGroup,
 0 becomes 0.5), category, src "<Side>/<Faction>/<Category>/<Group>". An owned
 faction keeps the group's config class (classAuto false); any other gets an
@@ -97,8 +98,12 @@ if (!isNil "_mapping" && {!_skip}) then {
             };
         } forEach (_lists select 1);
     };
+    // In an export of the studio these are the player's redirects, which ALiVE_fnc_fsImportFaction reads as redirects.
+    // Read as category names here, SpecOps drawn from Infantry would turn every Infantry group into SpecOps (#1338)
+    private _isExport = getText ((_factionClass call ALiVE_fnc_configGetFactionClass) >> "ALiVE_FS_tag") isNotEqualTo ""
+        && {[_mapping, "ConfigDeclared", false] call ALiVE_fnc_hashGet};
     private _types = [_mapping, "GroupFactionTypes", []] call ALiVE_fnc_hashGet;
-    if ([_types] call ALiVE_fnc_isHash) then {
+    if (!_isExport && {[_types] call ALiVE_fnc_isHash}) then {
         {
             private _value = [_types, _x, ""] call ALiVE_fnc_hashGet;
             if (_value isEqualType "" && {!(_value isEqualTo "")} && {!((toLower _value) in _byType)}) then { _byType set [toLower _value, _x] };
@@ -110,6 +115,7 @@ private _hierarchy = configHierarchy _root;
 private _sideText = if ((count _hierarchy) >= 2) then { configName (_hierarchy select ((count _hierarchy) - 2)) } else { "" };
 private _ranks = ["PRIVATE", "CORPORAL", "SERGEANT", "LIEUTENANT", "CAPTAIN", "MAJOR", "COLONEL"];
 private _out = [];
+private _badCats = [];
 
 {
     private _catCfg = _x;
@@ -120,7 +126,17 @@ private _out = [];
         if ((count _unitCfgs) > 0 && {(count _out) < FS_MAX_GROUPS}) then {
             private _grpName = configName _grpCfg;
             private _category = _byGroup getOrDefault [toLower _grpName, _byType getOrDefault [toLower _catName, _catName]];
-            if !([_category, "class"] call _ok) then { _category = "Infantry" };
+            // class names ignore case: a mod's "infantry" is ALiVE's Infantry
+            private _own = FS_ALIVE_CATEGORIES findIf { _x == _category };
+            if (_own >= 0) then { _category = FS_ALIVE_CATEGORIES select _own };
+            // a category of the mod: its class name may start with a digit (#1338)
+            if !([_category, "extClass"] call _ok) then {
+                if !(_category in _badCats) then {
+                    _badCats pushBack _category;
+                    _notes pushBack format [localize "STR_ALIVE_FS_N_CAT_BAD", _factionClass, _category select [0, 80]];
+                };
+                _category = "Infantry";
+            };
 
             private _members = [];
             {

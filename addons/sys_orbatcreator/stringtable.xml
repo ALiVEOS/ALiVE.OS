@@ -4980,6 +4980,36 @@
     <Russian>%1 заменяет только некоторые категории существующей фракции, поэтому импортированы только они.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_FS_N_CAT_BAD">
+    <English>%1: the group category "%2" can't be used as a class name, so its groups are now in Infantry.</English>
+    <Chinesesimp>%1：小组类别“%2”不能用作类名，因此其中的小组现在归入 Infantry。</Chinesesimp>
+    <Chinese>%1：小組分類「%2」不能用作類別名稱，因此其中的小組現在歸入 Infantry。</Chinese>
+    <Spanish>%1: la categoría de grupos "%2" no se puede usar como nombre de clase, así que sus grupos están ahora en Infantry.</Spanish>
+    <French>%1 : la catégorie de groupes « %2 » ne peut pas servir de nom de classe, ses groupes sont donc maintenant dans Infantry.</French>
+    <Portuguese>%1: a categoria de grupos "%2" não pode ser usada como nome de classe, por isso os seus grupos estão agora em Infantry.</Portuguese>
+    <Russian>%1: категорию групп «%2» нельзя использовать как имя класса, поэтому её группы теперь в категории Infantry.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_FS_N_CAT_UNUSED">
+    <English>%1: ALiVE doesn't place groups from these categories: %2.</English>
+    <Chinesesimp>%1：ALiVE 不会放置以下类别中的小组：%2。</Chinesesimp>
+    <Chinese>%1：ALiVE 不會放置以下分類中的小組：%2。</Chinese>
+    <Spanish>%1: ALiVE no coloca grupos de estas categorías: %2.</Spanish>
+    <French>%1 : ALiVE ne place pas de groupes de ces catégories : %2.</French>
+    <Portuguese>%1: o ALiVE não coloca grupos destas categorias: %2.</Portuguese>
+    <Russian>%1: ALiVE не размещает группы из этих категорий: %2.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_FS_N_CAT_NO_INFANTRY">
+    <English>%1: none of its groups are in the Infantry category. If your faction has no other infantry groups, ALiVE will place no infantry for it. To change that, open the ALiVE tab and the section "%2". Select Infantry there and set "%3" to the category that has your infantry groups.</English>
+    <Chinesesimp>%1：没有小组属于 Infantry 类别。如果您的派系没有其他步兵小组，ALiVE 就不会为其放置步兵。要更改这一点，请打开 ALiVE 选项卡中的“%2”分区，选择 Infantry，然后将“%3”设为包含步兵小组的类别。</Chinesesimp>
+    <Chinese>%1：沒有小組屬於 Infantry 分類。如果您的派系沒有其他步兵小組，ALiVE 就不會為其放置步兵。若要變更，請開啟 ALiVE 分頁中的「%2」區段，選擇 Infantry，然後將「%3」設為含有步兵小組的分類。</Chinese>
+    <Spanish>%1: ninguno de sus grupos está en la categoría Infantry. Si tu facción no tiene otros grupos de infantería, ALiVE no colocará infantería para ella. Para cambiarlo, abre la pestaña ALiVE y la sección "%2". Selecciona allí Infantry y elige en "%3" la categoría que tiene tus grupos de infantería.</Spanish>
+    <French>%1 : aucun de ses groupes n'est dans la catégorie Infantry. Si votre faction n'a pas d'autres groupes d'infanterie, ALiVE ne placera pas d'infanterie pour elle. Pour changer cela, ouvrez l'onglet ALiVE et la section « %2 ». Sélectionnez-y Infantry et choisissez dans « %3 » la catégorie qui contient vos groupes d'infanterie.</French>
+    <Portuguese>%1: nenhum dos seus grupos está na categoria Infantry. Se a sua facção não tiver outros grupos de infantaria, o ALiVE não vai colocar infantaria para ela. Para mudar isso, abra a aba ALiVE e a seção "%2". Selecione Infantry e escolha em "%3" a categoria que tem os seus grupos de infantaria.</Portuguese>
+    <Russian>%1: ни одна из её групп не входит в категорию Infantry. Если у вашей фракции нет других групп пехоты, ALiVE не разместит для неё пехоту. Чтобы это изменить, откройте вкладку ALiVE и раздел «%2». Выберите там Infantry и укажите в поле «%3» категорию, в которой находятся ваши группы пехоты.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_V_BYSEAT">
     <English>By seat</English>
     <Chinesesimp>按座位</Chinesesimp>

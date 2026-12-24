@@ -217,7 +217,7 @@ private _schema = createHashMapFromArray [
         ["class", "S", "", "class"],
         ["classAuto", "B", true, ""],
         ["src", "S", "", "cfgPath"],
-        ["category", "S", "Infantry", "class"],
+        ["category", "S", "Infantry", "extClass"],
         ["icon", "S", "", "path"],
         ["rarity", "N", 0.5, [0, 1]],
         ["members", "L:member", [], "", FS_MAX_MEMBERS],

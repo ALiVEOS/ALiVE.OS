@@ -146,7 +146,18 @@ private _legacy = +(_meta getOrDefault ["legacyPatches", []]);
 { if ((count _legacy) < 8) then { _legacy pushBackUnique _x } } forEach ((_incoming getOrDefault ["meta", createHashMap]) getOrDefault ["legacyPatches", []]);
 _meta set ["legacyPatches", _legacy];
 
-// 6. Throttled save.
+// 6. Category redirects: the groups come in under their own category, so the redirect that places them comes too (#1338).
+// One the target already has for the same category stays.
+private _alive = _target getOrDefault ["alive", createHashMap];
+private _redirects = _alive getOrDefault ["redirects", []];
+{
+    private _from = _x getOrDefault ["from", ""];
+    if ((count _redirects) < 11 && {(_redirects findIf { (_x getOrDefault ["from", ""]) isEqualTo _from }) < 0}) then { _redirects pushBack +_x };
+} forEach ((_incoming getOrDefault ["alive", createHashMap]) getOrDefault ["redirects", []]);
+_alive set ["redirects", _redirects];
+_target set ["alive", _alive];
+
+// 7. Throttled save.
 if (_touch) then { ["merge", false] call ALiVE_fnc_fsDataTouch };
 
 [_added, _skipped, _notes]

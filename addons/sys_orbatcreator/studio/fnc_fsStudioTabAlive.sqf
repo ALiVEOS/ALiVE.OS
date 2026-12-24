@@ -354,20 +354,24 @@ switch (_op) do {
                 _l lbSetCurSel (_at min ((lbSize _l) - 1));
                 private _row = _checks param [lbCurSel _l, ["", "none", 0, ""]];
                 _row params ["_cat", "_state", "", ["_to", ""]];
-                // None, then the faction's categories that have groups
+                // None, then the faction's categories that have groups: ALiVE's, then the mod's own (#1338)
+                private _from = (_checks select { (_x select 1) isEqualTo "ok" }) apply { _x select 0 };
+                {
+                    private _c = _y getOrDefault ["category", ""];
+                    if (_c isNotEqualTo "" && {(_y getOrDefault ["members", []]) isNotEqualTo []}) then { _from pushBackUnique _c };
+                } forEach (_faction getOrDefault ["groups", createHashMap]);
                 private _combo = FS_IDC_A_REDIRTO call _ctrl;
                 lbClear _combo;
                 private _i = _combo lbAdd localize "STR_ALIVE_FS_A_REDIR_NONE";
                 _combo lbSetData [_i, ""];
                 private _sel = 0;
                 {
-                    _x params ["_c", "_s"];
-                    if (_s isEqualTo "ok" && {!(_c isEqualTo _cat)}) then {
-                        private _j = _combo lbAdd _c;
-                        _combo lbSetData [_j, _c];
-                        if (_c isEqualTo _to) then { _sel = _j };
+                    if !(_x isEqualTo _cat) then {
+                        private _j = _combo lbAdd _x;
+                        _combo lbSetData [_j, _x];
+                        if (_x isEqualTo _to) then { _sel = _j };
                     };
-                } forEach _checks;
+                } forEach _from;
                 _combo lbSetCurSel _sel;
                 private _can = _hook && {!_civ} && {!(_state isEqualTo "ok")};
                 _combo ctrlEnable _can;

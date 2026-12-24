@@ -608,11 +608,14 @@ if (_hook) then {
         } forEach (_picks getOrDefault [_name, []]);
         _aliveLists set [_name, _out];
     } forEach ["supplies", "supports", "transport", "airTransport", "containers", "aa"];
-    // redirects only to a category that has groups
+    // redirects only to a category that has groups, and not from one that has: ALiVE would never place those (#1338)
     {
         private _from = _x getOrDefault ["from", ""];
         private _to = _x getOrDefault ["to", ""];
         switch (true) do {
+            case (_from in _groups): {};
+            // Motorized falls back to Motorized_MTP by itself, but only while it finds nothing
+            case (_from isEqualTo "Motorized" && {"Motorized_MTP" in _groups} && {_to isNotEqualTo "Motorized_MTP"}): {};
             case (_to in _groups): { _aliveTypes pushBack [_from, _to] };
             // kept: with the optional part loaded the category has groups
             case (_to in _allCats): { _aliveTypes pushBack [_from, _to]; _warnings pushBack ["W_OPT_REDIRECT", [_from, _to]] };

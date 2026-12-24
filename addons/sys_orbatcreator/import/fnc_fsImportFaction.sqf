@@ -216,4 +216,22 @@ if (!(_studioTag isEqualTo "") && {isClass _block}) then {
     _alive set ["redirects", (((configProperties [_block >> "GroupTypes", "isText _x", true]) select { (configName _x) in FS_ALIVE_CATEGORIES }) apply { createHashMapFromArray [["from", configName _x], ["to", getText _x]] }) select [0, 11]];
 };
 
+// 6. Categories of the mod's own keep their name, and ALiVE places nothing from them unless one of its categories is
+// redirected there. Said here, with the way to do it when that leaves the faction without infantry (#1338).
+private _checks = [_incoming] call ALiVE_fnc_fsAliveCheck;
+private _targets = (_checks select { (_x select 1) isEqualTo "redirect" }) apply { _x select 3 };
+private _unused = [];
+{
+    private _cat = _y getOrDefault ["category", ""];
+    if ((_y getOrDefault ["members", []]) isNotEqualTo [] && {!(_cat in FS_ALIVE_CATEGORIES)} && {!(_cat in _targets)}) then { _unused pushBackUnique _cat };
+} forEach (_incoming get "groups");
+if (_side != 3 && {_unused isNotEqualTo []}) then {
+    _unused sort true;
+    _notes pushBack format [localize "STR_ALIVE_FS_N_CAT_UNUSED", _factionClass, _unused joinString ", "];
+    private _infantry = (_checks select { (_x select 0) isEqualTo "Infantry" }) param [0, ["Infantry", "none"]];
+    if !((_infantry select 1) in ["ok", "redirect"]) then {
+        _notes pushBack format [localize "STR_ALIVE_FS_N_CAT_NO_INFANTRY", _factionClass, localize "STR_ALIVE_FS_A_SEC_REDIRECTS", localize "STR_ALIVE_FS_A_REDIR_TO"];
+    };
+};
+
 [_incoming, _notes]

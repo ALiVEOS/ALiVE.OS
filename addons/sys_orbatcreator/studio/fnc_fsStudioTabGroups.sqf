@@ -209,6 +209,10 @@ switch (_op) do {
         private _state = ([_faction] call ALiVE_fnc_fsAliveCheck) select { (_x select 0) == _cat };
         _state = _state param [0, [_cat, "ok", 0, ""]];
         _note ctrlSetStructuredText parseText (switch (true) do {
+            // a category that an empty one of ALiVE's is redirected to is placed after all
+            case (!(_cat in FS_ALIVE_DRAWN)
+                && {(_faction getOrDefault ["alive", createHashMap]) getOrDefault ["hook", true]}
+                && {(([_faction] call ALiVE_fnc_fsAliveCheck) findIf { (_x select 1) isEqualTo "redirect" && {(_x select 3) isEqualTo _cat} }) >= 0}): { "" };
             case !(_cat in FS_ALIVE_DRAWN): { format ["<t color='#E6B422'>%1</t>", format [localize "STR_ALIVE_FS_CAT_NOT_DRAWN", _cat]] };
             case ((_state select 1) == "fillable"): { format ["<t color='#E6B422'>%1 %2</t>", localize ("STR_ALIVE_FS_EC_" + toUpper _cat), localize "STR_ALIVE_FS_EC_FILLABLE"] };
             case ((_state select 1) == "redirect"): { format [localize "STR_ALIVE_FS_EC_REDIRECT", _state select 3] };
