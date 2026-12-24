@@ -307,23 +307,23 @@
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_DIAG">
-    <English>Collect server diagnostics (development builds)</English>
-    <Chinesesimp>收集服务器诊断（开发版）</Chinesesimp>
-    <Chinese>收集伺服器診斷資料（開發版本）</Chinese>
-    <Spanish>Recoger diagnósticos del servidor (versiones de desarrollo)</Spanish>
-    <French>Collecter les diagnostics serveur (versions dev)</French>
-    <Portuguese>Coletar diagnósticos do servidor (versões de desenvolvimento)</Portuguese>
-    <Russian>Собирать диагностику сервера (дев-сборки)</Russian>
+    <English>Collect server diagnostics</English>
+    <Chinesesimp>收集服务器诊断</Chinesesimp>
+    <Chinese>收集伺服器診斷資料</Chinese>
+    <Spanish>Recoger diagnósticos del servidor</Spanish>
+    <French>Collecter les diagnostics serveur</French>
+    <Portuguese>Coletar diagnósticos do servidor</Portuguese>
+    <Russian>Собирать диагностику сервера</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_DIAG_COMMENT">
-    <English>In a development build of ALiVE, the server keeps a record of its frame rate, its AI Commanders, Military Logistics and route requests, and of things that went wrong, for the War Room to show. A release build never collects any of it. The War Room's own switch takes over once it is used.</English>
-    <Chinesesimp>在 ALiVE 的开发版中，服务器会记录其帧率、AI 指挥官、军事后勤和路线请求以及出错情况，供 War Room 显示。正式版从不收集这些。一旦使用过 War Room 自己的开关，就以它为准。</Chinesesimp>
-    <Chinese>在 ALiVE 開發版本中，伺服器會記錄其影格率、AI 指揮官、軍事後勤和路徑請求，以及出錯的事項，供 War Room 顯示。正式版本絕不收集任何這類資料。War Room 自己的開關一旦使用過便會接手。</Chinese>
-    <Spanish>En una versión de desarrollo de ALiVE, el servidor guarda un registro de sus FPS, de sus Comandantes IA, de la Logística militar y las peticiones de rutas, y de las cosas que fallaron, para que lo muestre la War Room. Una versión publicada nunca recopila nada de esto. El interruptor de la propia War Room toma el control una vez que se usa.</Spanish>
-    <French>Dans une version de développement d'ALiVE, le serveur enregistre sa fréquence d'images, ses commandants IA, la Logistique militaire et les demandes d'itinéraire, ainsi que les anomalies, pour que la War Room les affiche. Une version officielle ne collecte jamais rien de tout cela. L'interrupteur de la War Room prend le relais dès qu'il est utilisé.</French>
-    <Portuguese>Em uma versão de desenvolvimento do ALiVE, o servidor guarda um registro da taxa de quadros, dos Comandantes IA, da Logística militar, dos pedidos de rota e das coisas que deram errado, para o War Room mostrar. Uma versão de lançamento nunca coleta nada disso. O próprio botão do War Room assume depois de usado.</Portuguese>
-    <Russian>В сборке ALiVE для разработки сервер записывает свою частоту кадров, запросы ИИ-командиров, военной логистики и маршрутов, а также сбои, чтобы War Room мог это показывать. Релизная сборка ничего из этого не собирает. Собственный переключатель War Room берёт управление на себя, как только его используют.</Russian>
+    <English>The server keeps a record for the War Room to show. It covers the frame rate, script and AI counts,\nloaded mods, AI Commanders, Military Logistics, route requests and anything that goes wrong. No\nplayer names or IDs go in. A development build of ALiVE keeps this record itself. On a release\nbuild, the War Room server mod (0.7.107 or newer) keeps it instead. Untick this to stop the record\nin both cases. The War Room server mod still sends the server's frame rate every 5 minutes.</English>
+    <Chinesesimp>服务器会保留一份记录，供 War Room 显示。记录包括帧率、脚本和 AI 数量、已加载的模组、\nAI 指挥官、军事后勤、路线请求以及出错情况，不包含玩家名称或 ID。ALiVE 开发版会自行保留这\n份记录。使用正式版时，由 War Room 服务器模组（0.7.107 或更新版本）保留。取消勾选\n后，两种情况下都会停止记录。War Room 服务器模组仍会每 5 分钟发送一次服务器帧率。</Chinesesimp>
+    <Chinese>伺服器會保留一份記錄，供 War Room 顯示。記錄包括影格率、腳本和 AI 數量、已載入的模組、\nAI 指揮官、軍事後勤、路徑請求以及出錯的事項，不包含玩家名稱或 ID。ALiVE 開發版本會自行保\n留這份記錄。使用正式版本時，由 War Room 伺服器模組（0.7.107 或更新版本）保留。取消\n勾選後，兩種情況下都會停止記錄。War Room 伺服器模組仍會每 5 分鐘傳送一次伺服器影格率。</Chinese>
+    <Spanish>El servidor guarda un registro para que lo muestre la War Room. Incluye los FPS, las cantidades de\nscripts y de IA, los mods cargados, los Comandantes IA, la Logística militar, las peticiones de\nrutas y todo lo que falle. No incluye nombres ni ID de jugadores. Una versión de desarrollo de ALiVE\nguarda este registro por sí misma. Con una versión publicada, lo guarda en su lugar el mod de\nservidor de War Room (0.7.107 o posterior). Desmárcalo para detener el registro en ambos casos. El\nmod de servidor de War Room sigue enviando los FPS del servidor cada 5 minutos.</Spanish>
+    <French>Le serveur garde un enregistrement que la War Room affiche. Il couvre la fréquence d'images, le\nnombre de scripts et d'IA, les mods chargés, les commandants IA, la Logistique militaire, les\ndemandes d'itinéraire et tout ce qui se passe mal. Il ne contient ni nom ni identifiant de joueur.\nUne version de développement d'ALiVE garde elle-même cet enregistrement. Avec une version\nofficielle, c'est le mod serveur War Room (0.7.107 ou plus récent) qui le garde. Décochez pour\narrêter l'enregistrement dans les deux cas. Le mod serveur War Room envoie toujours la fréquence\nd'images du serveur toutes les 5 minutes.</French>
+    <Portuguese>O servidor guarda um registro para o War Room mostrar. Ele inclui a taxa de quadros, as quantidades\nde scripts e de IA, os mods carregados, os Comandantes IA, a Logística militar, os pedidos de rota e\ntudo o que der errado. Não inclui nomes nem IDs de jogadores. Uma versão de desenvolvimento do ALiVE\nguarda esse registro por conta própria. Em uma versão de lançamento, quem o guarda é o mod de\nservidor do War Room (0.7.107 ou mais recente). Desmarque para parar o registro nos dois casos. O\nmod de servidor do War Room continua enviando a taxa de quadros do servidor a cada 5 minutos.</Portuguese>
+    <Russian>Сервер ведёт запись, которую показывает War Room. В неё входят частота кадров, число скриптов и ИИ,\nзагруженные моды, ИИ-командиры, военная логистика, запросы маршрутов и всё, что пошло не так. Имён и\nID игроков в ней нет. Сборка ALiVE для разработки ведёт эту запись сама. На релизной сборке её ведёт\nсерверный мод War Room (0.7.107 или новее). Снимите галочку, чтобы остановить запись в обоих\nслучаях. Серверный мод War Room всё равно передаёт частоту кадров сервера каждые 5 минут.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SETTINGS_GAME">

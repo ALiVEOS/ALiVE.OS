@@ -148,7 +148,8 @@ switch (_op) do {
         };
         private _collect = if !(_logic getVariable ["ALiVE_hub_collect", false]) then { localize "STR_ALIVE_HUB_UI_COLLECT_OFF" } else {
             (["rules", [_logic]] call ALIVE_fnc_hub) params ["_rules", "_names"];
-            private _who = ((toUpper _rules) splitString "[]""', ") apply { localize format ["STR_ALIVE_HUB_UI_WHO_%1", _x] };
+            // there is room here to say what the Permissions window's button leaves to its tooltip: another player is needed
+            private _who = ((toUpper _rules) splitString "[]""', ") apply { localize format [["STR_ALIVE_HUB_UI_WHO_%1", "STR_ALIVE_HUB_UI_STATUS_%1"] select (_x == "LEADER"), _x] };
             if (_who isEqualTo []) then { _who = [localize "STR_ALIVE_HUB_UI_WHO_NOBODY"] };
             format ["%1 (%2)", _who joinString ", ", localize (["STR_ALIVE_HUB_UI_YOU_MAY_NOT", "STR_ALIVE_HUB_UI_YOU_MAY"] select (["mayCollect", [player, _hub]] call ALIVE_fnc_hub))]
         };

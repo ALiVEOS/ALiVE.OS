@@ -976,6 +976,16 @@
     <Russian>Командиры групп</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_HUB_UI_STATUS_LEADER">
+    <English>Anyone leading a group with another player in it</English>
+    <Chinesesimp>所带小队中有其他玩家的队长</Chinesesimp>
+    <Chinese>所帶小隊中有其他玩家的隊長</Chinese>
+    <Spanish>Cualquiera que lidere un grupo con otro jugador</Spanish>
+    <French>Toute personne dirigeant un groupe comptant un autre joueur</French>
+    <Portuguese>Qualquer um que lidere um grupo com outro jogador</Portuguese>
+    <Russian>Любой командир группы, в которой есть ещё один игрок</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_UI_WHO_OWNER">
     <English>Whoever placed it</English>
     <Chinesesimp>放置它的人</Chinesesimp>
