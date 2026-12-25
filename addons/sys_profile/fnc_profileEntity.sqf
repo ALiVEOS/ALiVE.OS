@@ -1670,6 +1670,24 @@ switch(_operation) do {
                                 };
                             };
                             _floorSpots = _floorSpots apply { ASLToATL _x };
+
+                            // Roadblock guards brought back by a load all start at their leader's place, up on the tower, and get
+                            // hurt on the way down to their posts (#1331). They start on the ground beside it instead, and those
+                            // whose post is up there are sent or put back up by their garrison order (groupGarrison). A load keeps no place for each man
+                            private _order = _activeCommands param [0, []];
+                            if (!isNull _floor && {(_order param [0, ""]) == "ALIVE_fnc_garrison"} && {((_order param [2, []]) param [14, []]) isNotEqualTo []}
+                                && {_positions isEqualTo []} && {count _unitClasses > 1}) then {
+                                (boundingBoxReal _floor) params ["_lo", "_hi"];
+                                private _out = ((((_hi select 0) - (_lo select 0)) max ((_hi select 1) - (_lo select 1))) / 2 + 2) min 15;
+                                private _clear = (getPosATL _floor) findEmptyPosition [_out, _out + 10, "C_man_1"];
+                                if (_clear isNotEqualTo [] && {!surfaceIsWater _clear}) then {
+                                    _position set [0, _clear select 0];
+                                    _position set [1, _clear select 1];
+                                    _position set [2, 0];
+                                    _onFloor = false;
+                                    _floorSpots = [];
+                                };
+                            };
                         };
                     };
                     // The same for each man's own place, which is stored as he was when the group went virtual. The check
