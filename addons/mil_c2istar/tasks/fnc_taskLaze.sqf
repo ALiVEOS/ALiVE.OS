@@ -13,7 +13,9 @@ the task SUCCEEDS when the tracked building is destroyed and FAILS when the stri
 window expires or the strike's last aircraft has turned for home. With a player near,
 the jet waits up to 3 minutes over the target for a mark (fnc_ATOEffect,
 "revealTargets"), then bombs on its own, so marking never gates completion. A mark
-says which building to bomb; the bomb goes for the middle of it.
+says which building to bomb; the bomb goes for the middle of it. Coloured smoke
+thrown close to the building is a mark too, and the task asks for that when no player
+of the side has a laser designator (#1335).
 
 Task data array (_task):
     0  taskID
@@ -106,6 +108,37 @@ switch (_taskState) do {
         if (count _dialogData < 2) exitwith {["C2ISTAR - Task Laze - No 'Laze' dialog data found (rebuild addons/main), aborting!"] call ALiVE_fnc_Dump};
         private _dialogOptions = _dialogData select 1;
         private _dialogOption = +(selectRandom _dialogOptions);
+
+        // Nobody has anything to laser with, as in a Second World War mission: the texts ask for coloured smoke instead
+        private _sideObj = [_taskSide] call ALIVE_fnc_sideTextToObject;
+        private _fnc_lasers = {
+            (_this findIf { getNumber (configFile >> "CfgWeapons" >> _x >> "laser") > 0 || {_x isKindOf ["Laserdesignator", configFile >> "CfgWeapons"]} || {_x isKindOf ["Laserdesignator_mounted", configFile >> "CfgWeapons"]} }) >= 0
+        };
+        private _canLase = ((allPlayers - entities "HeadlessClient_F") findIf {
+            private _p = _x;
+            alive _p && {(_sideObj getFriend side group _p) >= 0.6} && {
+                ((weapons _p) + (items _p)) call _fnc_lasers || {
+                    ([objectParent _p, getConnectedUAV _p] findIf {
+                        private _v = _x;
+                        !isNull _v && {(flatten (([[-1]] + allTurrets _v) apply { _v weaponsTurret _x })) call _fnc_lasers}
+                    }) >= 0
+                }
+            }
+        }) >= 0;
+        if (!_canLase) then {
+            private _texts = [_dialogOption,"Designate"] call ALIVE_fnc_hashGet;
+            private _safe = missionNamespace getVariable ["ALiVE_ATO_laserSafeDistance", 150];
+            private _desc = [_texts,"smoke_description",""] call ALIVE_fnc_hashGet;
+            if (_desc != "") then { [_texts,"description",format [_desc, "%1", "%2", _safe]] call ALIVE_fnc_hashSet };
+            private _chat = [_texts,"smoke_start",[]] call ALIVE_fnc_hashGet;
+            if (_chat isNotEqualTo []) then { [_texts,"chat_start",_chat] call ALIVE_fnc_hashSet };
+        };
+        // the distance the aircraft wants kept clear, in the lines that answer the smoke
+        {
+            {
+                _x set [1, format [_x select 1, missionNamespace getVariable ["ALiVE_ATO_laserSafeDistance", 150]]];
+            } forEach ([[_dialogOption,"Designate"] call ALIVE_fnc_hashGet,_x,[]] call ALIVE_fnc_hashGet);
+        } forEach ["chat_smoke","chat_hold","chat_hold_civilians","chat_hold_both"];
 
         // Pre-format the Designate chat_start now (the work state broadcasts it by
         // key, so the %2 town placeholder has to be resolved at creation time -
@@ -247,6 +280,26 @@ switch (_taskState) do {
                             ["chat_laze",_currentTaskDialog,_taskSide,_taskPlayers] call ALIVE_fnc_taskCreateRadioBroadcastForPlayers;
                         };
                     } else {
+                        // coloured smoke by it: one call on the radio as well, telling them to get clear
+                        if (!([_params,"smokeConfirmed",false] call ALIVE_fnc_hashGet) && {!isNull ([nil, "smokedBuilding", [_buildings, _sideObj]] call ALIVE_fnc_ATOEffect)}) then {
+                            [_params,"smokeConfirmed",true] call ALIVE_fnc_hashSet;
+                            // time to get clear before the line below
+                            [_params,"holdSaidAt",time - 20] call ALIVE_fnc_hashSet;
+                            ["chat_smoke",_currentTaskDialog,_taskSide,_taskPlayers] call ALIVE_fnc_taskCreateRadioBroadcastForPlayers;
+                        };
+                        // the aircraft is there and holds its fire, because of friends or civilians near the target: said once
+                        // a minute, as its time over the target runs out. It then goes home, which ends the task
+                        if ([_params,"smokeConfirmed",false] call ALIVE_fnc_hashGet
+                            && {time > ([_params,"holdSaidAt",-60] call ALIVE_fnc_hashGet) + 60}
+                            && {(_buildings findIf { time - (_x getVariable ["ALiVE_mil_ato_heldAt", -1e6]) < 5 }) >= 0}) then {
+                            // which of the two it is, or a player who has walked away can't tell what to do
+                            ([nil, "houseBlockers", [_buildings, _sideObj]] call ALIVE_fnc_ATOEffect) params ["_friends", "_civilians"];
+                            if (_friends || {_civilians}) then {
+                                [_params,"holdSaidAt",time] call ALIVE_fnc_hashSet;
+                                private _line = if (_friends && {_civilians}) then { "chat_hold_both" } else { ["chat_hold_civilians","chat_hold"] select _friends };
+                                [_line,_currentTaskDialog,_taskSide,_taskPlayers] call ALIVE_fnc_taskCreateRadioBroadcastForPlayers;
+                            };
+                        };
                         private _told = [_params,"wrongBuildings",[]] call ALIVE_fnc_hashGet;
                         private _others = [];
                         { _y params ["_until", "_theirs"]; if (time < _until) then { _others append _theirs } else { ALiVE_lazeBuildings deleteAt _x } } forEach +ALiVE_lazeBuildings;

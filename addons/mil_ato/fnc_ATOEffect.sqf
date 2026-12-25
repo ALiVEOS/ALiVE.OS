@@ -399,6 +399,77 @@ switch(_operation) do {
         } forEach ([nil, "playerLasers", [_side]] call ALIVE_fnc_ATOEffect);
     };
 
+    // Coloured smoke does as well as a laser, for players without a designator (#1335): [building, side of the jet]. How far
+    // off its walls the smoke is, or was (it burns for about a minute and the jet can still be on its way, so it counts for 10 minutes after it goes out), and -1
+    // when there is none. It has to be thrown by a player of that side or one allied to it and lie within 50 m of the
+    // building. White smoke is cover and never counts. Unlike a laser it doesn't let the jet bomb with friends close by:
+    // whoever threw it stands there.
+    case "playerSmoke": {
+        _args params [["_building", objNull, [objNull]], ["_side", sideUnknown, [sideUnknown]]];
+        _result = -1;
+        if (isNull _building) exitWith {};
+        private _seen = _building getVariable ["ALiVE_mil_ato_smoke", []]; // [side of the thrower, time, distance]
+        if (time >= (_building getVariable ["ALiVE_mil_ato_smokeNext", 0])) then {
+            _building setVariable ["ALiVE_mil_ato_smokeNext", time + 1, false];
+            (boundingBoxReal _building) params ["_low", "_top"];
+            if (isNil "ALiVE_ATO_smokeColours") then { ALiVE_ATO_smokeColours = createHashMap };
+            {
+                private _class = typeOf _x;
+                private _coloured = ALiVE_ATO_smokeColours get _class;
+                if (isNil "_coloured") then {
+                    private _cfg = configFile >> "CfgAmmo" >> _class;
+                    private _rgb = ((getArray (_cfg >> "smokeColor")) select [0, 3]) apply { if (_x isEqualType 0) then { _x } else { parseNumber _x } };
+                    _coloured = count _rgb == 3 && {(selectMax _rgb) - (selectMin _rgb) > 0.15};
+                    // some mods leave the colour as it was and change only the effect
+                    if (!_coloured) then {
+                        private _names = toLower (_class + " " + getText (_cfg >> "effectsSmoke"));
+                        _coloured = (["red", "green", "blue", "yellow", "orange", "purple", "violet"] findIf { _x in _names }) >= 0;
+                    };
+                    // light sticks and hand flares are smoke shells to the game too
+                    if (_class isKindOf ["Chemlight_base", configFile >> "CfgAmmo"] || {(["chemlight", "flare", "strobe"] findIf { _x in toLower _class }) >= 0}) then { _coloured = false };
+                    ALiVE_ATO_smokeColours set [_class, _coloured];
+                };
+                // lying still: one in the air can still roll or fly past
+                if (_coloured && {vectorMagnitude velocity _x < 1}) then {
+                    private _at = _building worldToModel (ASLToAGL getPosASL _x);
+                    private _dx = (((_low select 0) - (_at select 0)) max ((_at select 0) - (_top select 0))) max 0;
+                    private _dy = (((_low select 1) - (_at select 1)) max ((_at select 1) - (_top select 1))) max 0;
+                    private _off = sqrt (_dx * _dx + _dy * _dy);
+                    (getShotParents _x) params [["_from", objNull], ["_who", objNull]];
+                    if (isNull _who) then { _who = _from };
+                    private _s = side group _who;
+                    if (_off <= 50 && {isPlayer _who} && {_s in [west, east, independent]}) then {
+                        private _i = _seen findIf { (_x select 0) isEqualTo _s };
+                        if (_i < 0) then { _seen pushBack [_s, time, _off] } else {
+                            private _was = _seen select _i;
+                            // two of them burning at once: the closer one
+                            _was set [2, if (time - (_was select 1) < 3) then { (_was select 2) min _off } else { _off }];
+                            _was set [1, time];
+                        };
+                    };
+                };
+            } forEach (_building nearObjects ["SmokeShell", 50 + (sizeOf typeOf _building) / 2 + 10]);
+            _building setVariable ["ALiVE_mil_ato_smoke", _seen, false];
+        };
+        {
+            _x params ["_s", "_when", "_off"];
+            if (time - _when < 600 && {(_side getFriend _s) >= 0.6} && {_result < 0 || {_off < _result}}) then { _result = _off };
+        } forEach _seen;
+    };
+
+    // Which of these buildings a player's smoke is closest to: [buildings, side of the jet]. objNull when there is none.
+    case "smokedBuilding": {
+        _args params [["_of", [], [[]]], ["_side", sideUnknown, [sideUnknown]]];
+        _result = objNull;
+        private _least = 1e6;
+        {
+            if (_x isEqualType objNull && {!isNull _x} && {alive _x} && {_x isKindOf "House"}) then {
+                private _off = [nil, "playerSmoke", [_x, _side]] call ALIVE_fnc_ATOEffect;
+                if (_off >= 0 && {_off < _least}) then { _least = _off; _result = _x };
+            };
+        } forEach _of;
+    };
+
     case "houseBlocked": {
         // [targets, side]: true while one of them is a building no player has marked that has troops or players of a side
         // friendly to this one, or civilians, within ALiVE_ATO_laserSafeDistance (150 m)
@@ -417,6 +488,31 @@ switch(_operation) do {
                 }
             }) >= 0}
         }) >= 0;
+    };
+
+    // Who that is, for telling the players: [targets, side] gives [friendly troops or players near, civilians near]
+    case "houseBlockers": {
+        _args params [["_aims", [], [[]]], ["_side", sideUnknown, [sideUnknown]]];
+        private _safe = missionNamespace getVariable ["ALiVE_ATO_laserSafeDistance", 150];
+        private _friends = false;
+        private _civilians = false;
+        {
+            if (_x isEqualType objNull && {!isNull _x} && {alive _x} && {_x isKindOf "House"}) then {
+                {
+                    if (!(_x isKindOf "Helicopter") || {isTouchingGround _x}) then {
+                        {
+                            private _s = if (isNull group _x) then { civilian } else { side group _x };
+                            if (alive _x) then {
+                                if (_s isEqualTo civilian && {!isPlayer _x}) then { _civilians = true } else {
+                                    if (_s isEqualTo civilian || {(_s in [west, east, independent] || {isPlayer _x}) && {(_side getFriend _s) >= 0.6}}) then { _friends = true };
+                                };
+                            };
+                        } forEach (if (_x isKindOf "CAManBase") then { [_x] } else { crew _x });
+                    };
+                } forEach (_x nearEntities [["CAManBase","LandVehicle","Helicopter","Ship"], _safe]);
+            };
+        } forEach _aims;
+        _result = [_friends, _civilians];
     };
 
     case "vocabulary": {
@@ -635,6 +731,12 @@ switch(_operation) do {
                                 !isNull _laser
                             }
                         };
+                        // no laser on any of them for 8 s, as one can flicker: the one with a player's smoke by it
+                        if (_i < 0 && {time - (_a param [9, -1e6]) > 8}) then {
+                            private _all = _g getVariable ["ALiVE_mil_ato_revealed", []];
+                            private _smoked = [nil, "smokedBuilding", [_all, _side]] call ALIVE_fnc_ATOEffect;
+                            if (!isNull _smoked && {_smoked != _on} && {!([nil, "houseBlocked", [[_smoked], _side]] call ALIVE_fnc_ATOEffect)}) then { _i = _all find _smoked };
+                        };
                         if (_i >= 0) then {
                             _on = (_g getVariable "ALiVE_mil_ato_revealed") select _i;
                             _a set [3, _on];
@@ -642,6 +744,7 @@ switch(_operation) do {
                             _spot attachTo [_on, [0, 0, 1]];
                         };
                     };
+                    if (!isNull _laser) then { _a set [9, time] };
                     // the crew takes the player's laser for a target of its own when it gets close: back to the spot
                     private _at = assignedTarget driver _o;
                     if (_at != _spot && {_at isKindOf "LaserTargetBase"} && {!isNull _g}) then { (units _g) doTarget _spot };
@@ -978,8 +1081,11 @@ switch(_operation) do {
                     || {(_g getVariable ["ALiVE_mil_ato_waiting", ""]) isNotEqualTo _token}) exitWith { call _fnc_end };
                 private _marked = _live findIf { _x isKindOf "House" && {!isNull ([nil, "playerMark", [_x, _side]] call ALIVE_fnc_ATOEffect)} };
                 if (_marked >= 0) then { _a set [9, time] };
+                // smoke ends the wait too, but the attack is then flown as on a building nobody marked: fire is held while friends are near
+                private _smoked = if (_marked < 0) then { _live find ([nil, "smokedBuilding", [_live, _side]] call ALIVE_fnc_ATOEffect) } else { -1 };
                 private _why = switch (true) do {
                     case (_marked >= 0): { "a player has marked it" };
+                    case (_smoked >= 0): { "a player has marked it with smoke" };
                     case (time >= _until): { "nobody marked it in time" };
                     case (_o getVariable ["ALiVE_mil_ato_shotAt", false]): { "it is being shot at" };
                     case (fuel _o < 0.3): { "it is low on fuel" };
@@ -992,15 +1098,17 @@ switch(_operation) do {
                 if (_phase == 0) then {
                     if (_why isEqualTo "") exitWith {};
                     if (_marked < 0 && {[nil, "houseBlocked", [_live, _side]] call ALIVE_fnc_ATOEffect}) exitWith {
+                        // read by the task, which tells the players why nothing is dropped (fnc_taskLaze)
+                        { _x setVariable ["ALiVE_mil_ato_heldAt", time, false] } forEach _live;
                         if (isNil { _g getVariable "ALiVE_mil_ato_houseSaid" }) then {
                             _g setVariable ["ALiVE_mil_ato_houseSaid", true, false];
                             ["ALIVE_fnc_ATOEffect - %1 holds its fire at %2: friendly troops, players or civilians are near it", typeOf _o, (getModelInfo (_live select 0)) select 0] call ALiVE_fnc_dump;
                         };
                     };
-                    ["ALIVE_fnc_ATOEffect - %1 attacks %2 after waiting %3 s for a mark: %4", typeOf _o, typeOf (_live select (_marked max 0)), round (time - (_a select 10)), _why] call ALiVE_fnc_dump;
+                    ["ALIVE_fnc_ATOEffect - %1 attacks %2 after waiting %3 s for a mark: %4", typeOf _o, typeOf (_live select (_marked max _smoked max 0)), round (time - (_a select 10)), _why] call ALiVE_fnc_dump;
                     [nil, "holdFire", [_g, false]] call ALIVE_fnc_ATOEffect;
                     // the marked building is named last, as that is the one the crew goes for
-                    private _order = if (_marked < 0) then { _live } else { private _m = _live select _marked; (_live - [_m]) + [_m] };
+                    private _order = if (_marked max _smoked < 0) then { _live } else { private _m = _live select (_marked max _smoked); (_live - [_m]) + [_m] };
                     // circling uses up its attack order after a minute or two, and without one it never goes in: start it again
                     private _sad = (waypoints _g) findIf { waypointType _x isEqualTo "SAD" };
                     if (_sad >= 0 && {currentWaypoint _g > _sad}) then { _g setCurrentWaypoint [_g, _sad] };

@@ -546,8 +546,15 @@
 
 	_taskData = [] call ALIVE_fnc_hashCreate;
 	[_taskData,"title","Designate the Strike Target"] call ALIVE_fnc_hashSet;
-	[_taskData,"description","An air strike is inbound on the marked enemy position near %2. Get eyes on the target, put a laser on it and hold it there until the bomb is dropped. The aircraft waits up to 3 minutes for your mark, then bombs on its own."] call ALIVE_fnc_hashSet;
+	[_taskData,"description","An air strike is inbound on the marked enemy position near %2. Get eyes on the target, put a laser on it and hold it there until the bomb is dropped. Without a laser designator, throw coloured smoke within 50 m of the building instead and get well clear. The aircraft waits up to 3 minutes for your mark, then bombs on its own."] call ALIVE_fnc_hashSet;
 	[_taskData,"chat_start",[["HQ","Air strike inbound near %2. Get your laser on the marked target and hold it steady. Over!"],["PLAYERS","Copy, moving to designate the target now, Out"]]] call ALIVE_fnc_hashSet;
+	// used in place of the two above when no player of the side has a laser designator (fnc_taskLaze); %3 = metres
+	[_taskData,"smoke_description","An air strike is inbound on the marked enemy position near %2. Throw coloured smoke within 50 m of the target building, then move at least %3 m away. White smoke doesn't count. The aircraft waits up to 3 minutes for your mark, then bombs on its own. It holds its fire while friendly troops or civilians are near the building."] call ALIVE_fnc_hashSet;
+	[_taskData,"smoke_start",[["HQ","Air strike inbound near %2. Throw coloured smoke, not white, within 50 m of the target, then get clear. Over!"],["PLAYERS","Copy, moving to mark the target now, Out"]]] call ALIVE_fnc_hashSet;
+	[_taskData,"chat_smoke",[["HQ","The aircraft has your smoke. Move at least %1 m away from the target, it won't bomb while you are close. Over!"]]] call ALIVE_fnc_hashSet;
+	[_taskData,"chat_hold",[["HQ","The aircraft is holding its fire. There are friendly troops within %1 m of the target. Get clear before it has to go home. Over!"]]] call ALIVE_fnc_hashSet;
+	[_taskData,"chat_hold_civilians",[["HQ","The aircraft is holding its fire. There are civilians within %1 m of the target. It won't bomb until they have gone, and it can't stay for long. Over!"]]] call ALIVE_fnc_hashSet;
+	[_taskData,"chat_hold_both",[["HQ","The aircraft is holding its fire. There are friendly troops and civilians within %1 m of the target. Get clear before it has to go home. Over!"]]] call ALIVE_fnc_hashSet;
 	[_taskData,"chat_laze",[["HQ","Good lase, the aircraft has your mark. Hold it there until the bomb is dropped. Over!"]]] call ALIVE_fnc_hashSet;
 	[_taskData,"chat_wrong",[["HQ","That building isn't the target, the aircraft won't bomb it. Check your map and mark the one shown there. Over!"]]] call ALIVE_fnc_hashSet;
 	[_taskData,"chat_success",[["PLAYERS","Direct hit, target is down, Over"],["HQ","Good effect on target. Standby for further taskings, Out!"]]] call ALIVE_fnc_hashSet;
