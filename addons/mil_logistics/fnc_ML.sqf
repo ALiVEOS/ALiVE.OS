@@ -60,6 +60,8 @@ ARJay & Jman
 #define START_FORCE_STRENGTH_INC false
 // in the profile IDs of a convoy's escort helicopter and its crew ("BLU_F-mlescort-vehicle_12")
 #define ML_ESCORT_TAG "-mlescort"
+// in the profile IDs of a delivery's transport helicopter and its crew, which a load has to clear away
+#define ML_TRANSIT_TAG "-mltransit"
 // no escort for a convoy with a shorter trip than this, in metres: it would be there before the helicopter was any use
 #define ML_ESCORT_MIN_TRIP 1500
 #define START_FORCE_STRENGTH_INC_FACTOR "1"
@@ -5082,6 +5084,113 @@ switch(_operation) do {
                 };
             };
 
+            // A delivery's transport helicopter brought back by a reload: the delivery it flew for isn't saved, so nothing
+            // tells it to land or go home, and it hovered with its men aboard for good (#1341). Its men and a vehicle
+            // slung under it are set down below it, or on the nearest land when it's over water, and it goes with its
+            // crew. Supplies a player ordered, in its hold or in a container, go with it. Its IDs carry ML_TRANSIT_TAG.
+            if (isNil "ALiVE_ML_transitCleared") then {
+                ALiVE_ML_transitCleared = true;
+                private _trAll = [ALIVE_profileHandler, "getProfiles"] call ALIVE_fnc_profileHandler;
+                private _trIDs = if (isNil "_trAll") then { [] } else { (_trAll select 1) select { (_x find (ML_TRANSIT_TAG + "-")) >= 0 } };
+                private _trEnts = [];
+                private _trVehs = [];
+                {
+                    private _p = [ALIVE_profileHandler, "getProfile", _x] call ALIVE_fnc_profileHandler;
+                    if (!isNil "_p") then {
+                        if (([_p, "type", ""] call ALIVE_fnc_hashGet) == "entity") then { _trEnts pushBack _p } else { _trVehs pushBack _p };
+                    };
+                } forEach _trIDs;
+                private _trObjs = (_trVehs apply { _x select 2 param [10, objNull] }) select { _x isEqualType objNull && {!isNull _x} };
+                private _trDown = [];
+                {
+                    private _heli = _x;
+                    private _heliID = _heli select 2 select 4;
+                    private _at = +(_heli select 2 select 2);
+                    private _under = [_at select 0, _at select 1, 0];
+                    private _overWater = surfaceIsWater _at;
+                    if (_overWater) then {
+                        // with no land within 10 km it answers with an array that has no numbers in it, and on some
+                        // shores with a spot in the water: then the nearest dry ground by direct search
+                        private _land = [_at] call ALIVE_fnc_getClosestLand;
+                        _at = if (!isNil "_land" && {_land isEqualType []} && {(_land param [0, ""]) isEqualType 0} && {!surfaceIsWater _land}) then { +_land } else { [_under, worldSize] call _fnc_snapToLand };
+                    };
+                    _at = [_at select 0, _at select 1, 0];
+                    {
+                        private _rider = [ALIVE_profileHandler, "getProfile", _x] call ALIVE_fnc_profileHandler;
+                        if (!isNil "_rider" && {!(_x in _trIDs)}) then {
+                            private _spot = _at getPos [10 + random 30, random 360];
+                            if (surfaceIsWater _spot) then { _spot = +_at };
+                            _spot set [2, 0];
+                            // one already in the world is moved to the ground with the profile, not dropped from the helicopter
+                            if (_rider select 2 select 1) then {
+                                { if (!isNull _x) then { moveOut _x; _x setPosATL _spot; } } forEach (_rider select 2 select 21);
+                            };
+                            [_rider, _heli] call ALIVE_fnc_removeProfileVehicleAssignment;
+                            [_rider, "position", _spot] call ALIVE_fnc_profileEntity;
+                            [_rider, "despawnPosition", +_spot] call ALIVE_fnc_profileEntity;
+                            // each man's own place too, or the group comes back at the helicopter's height
+                            [_rider, "mergePositions"] call ALIVE_fnc_profileEntity;
+                            _trDown pushBack _x;
+                        };
+                    } forEach +([_heli, "entitiesInCargoOf", []] call ALIVE_fnc_hashGet);
+                    // what it carried on the hook: a vehicle profile hangs on by its own record too
+                    private _hook = ([_heli, "slingload", []] call ALIVE_fnc_hashGet) param [0, ""];
+                    if (_hook isEqualType [] && {_hook isNotEqualTo []}) then {
+                        private _load = [ALIVE_profileHandler, "getProfile", _hook select 0] call ALIVE_fnc_profileHandler;
+                        if (!isNil "_load") then {
+                            [_load, "slung", []] call ALIVE_fnc_profileVehicle;
+                            // a slung load is kept in the world for its flight; on the ground it goes virtual again like any other
+                            [_load, "spawnType", []] call ALIVE_fnc_profileVehicle;
+                            // a boat stays on the water when that's what is below
+                            private _loadAt = if (_overWater && {(_load select 2 select 11) isKindOf "Ship"}) then { _under } else { _at };
+                            [_load, "position", +_loadAt] call ALIVE_fnc_profileVehicle;
+                            // the saved one is where it was made, and a vehicle that was never moved virtually spawns there
+                            [_load, "despawnPosition", +_loadAt] call ALIVE_fnc_profileVehicle;
+                            [_load, "hasSimulated", false] call ALIVE_fnc_hashSet;
+                            private _obj = _load select 2 select 10;
+                            if (isNil "_obj" || {!(_obj isEqualType objNull)}) then { _obj = objNull };
+                            if ((_load select 2 select 1) && {!isNull _obj}) then {
+                                private _heliObj = _heli select 2 select 10;
+                                if (_heliObj isEqualType objNull && {!isNull _heliObj} && {(getSlingLoad _heliObj) isEqualTo _obj}) then { _heliObj setSlingLoad objNull };
+                                _obj setVehiclePosition [_loadAt, [], 0, "NONE"];
+                            };
+                            // and the group whose vehicle it is: a virtual vehicle follows its group's position, so left at
+                            // the departure the group would take the vehicle back there with its first order
+                            {
+                                private _own = [ALIVE_profileHandler, "getProfile", _x] call ALIVE_fnc_profileHandler;
+                                if (!isNil "_own" && {!(_x in _trIDs)}) then {
+                                    if (_own select 2 select 1) then {
+                                        // men on foot or in one of these helicopters; those in a vehicle of the group's stay in it
+                                        {
+                                            if (!isNull _x && {isNull objectParent _x || {objectParent _x in _trObjs}}) then {
+                                                private _beside = _loadAt getPos [8, random 360];
+                                                _beside set [2, 0];
+                                                moveOut _x;
+                                                if (surfaceIsWater _beside) then { _x setPosASL _beside } else { _x setPosATL _beside };
+                                            };
+                                        } forEach (_own select 2 select 21);
+                                    };
+                                    [_own, "position", +_loadAt] call ALIVE_fnc_profileEntity;
+                                    [_own, "despawnPosition", +_loadAt] call ALIVE_fnc_profileEntity;
+                                    [_own, "mergePositions"] call ALIVE_fnc_profileEntity;
+                                    _trDown pushBackUnique _x;
+                                };
+                            } forEach (([_load, "entitiesInCommandOf", []] call ALIVE_fnc_hashGet) + ([_load, "entitiesInCargoOf", []] call ALIVE_fnc_hashGet));
+                            _trDown pushBack (_hook select 0);
+                        };
+                        [_heli, "slingload", []] call ALIVE_fnc_profileVehicle;
+                    };
+                } forEach _trVehs;
+                { [_x, "destroy"] call ALIVE_fnc_profileEntity; } forEach _trEnts;
+                {
+                    [_x, "vehicleAssignments", [] call ALIVE_fnc_hashCreate] call ALIVE_fnc_hashSet;
+                    [_x, "destroy"] call ALIVE_fnc_profileVehicle;
+                } forEach _trVehs;
+                if (_trIDs isNotEqualTo []) then {
+                    ["ML - %1 transport helicopter(s) left in the air by a reload removed: %2. Set down: %3", count _trVehs, _trIDs, _trDown] call ALiVE_fnc_dump;
+                };
+            };
+
             // if civ cluster data not loaded, load it
             // Keep the load guard, index compilation and completion flag in one unscheduled call.
             [{
@@ -9913,7 +10022,7 @@ switch(_operation) do {
                                             };
 
                                             // Create slingloading heli (slingloading another profile!)
-                                            _profiles = [_vehicleClass,_side,_eventFaction,"CAPTAIN",_position,random(360),false,_eventFaction,true,true,[], [[_x], []]] call ALIVE_fnc_createProfilesCrewedVehicle; [_profiles] call _fnc_spawnHook;
+                                            _profiles = [_vehicleClass,_side,_eventFaction,"CAPTAIN",_position,random(360),false,_eventFaction + ML_TRANSIT_TAG,true,true,[], [[_x], []]] call ALIVE_fnc_createProfilesCrewedVehicle; [_profiles] call _fnc_spawnHook;
 
                                             // Set slingload state on profile
                                             [_slingloadProfile,"slung",[[_profiles select 1 select 2 select 4]]] call ALIVE_fnc_profileVehicle;
@@ -10211,7 +10320,7 @@ switch(_operation) do {
 
                                         _vehicleClass = if (_shipLaunch) then { [_transportGroups, _infantryProfiles param [_i, []]] call _fnc_shipHeliFor } else { selectRandom _transportGroups };
 
-                                        _profiles = [_vehicleClass,_side,_eventFaction,"CAPTAIN",_position,random(360),false,_eventFaction,true,true] call ALIVE_fnc_createProfilesCrewedVehicle; [_profiles] call _fnc_spawnHook;
+                                        _profiles = [_vehicleClass,_side,_eventFaction,"CAPTAIN",_position,random(360),false,_eventFaction + ML_TRANSIT_TAG,true,true] call ALIVE_fnc_createProfilesCrewedVehicle; [_profiles] call _fnc_spawnHook;
 
                                         _transportProfiles pushback (_profiles select 0 select 2 select 4);
                                         _transportVehicleProfiles pushback (_profiles select 1 select 2 select 4);
@@ -10482,7 +10591,7 @@ switch(_operation) do {
 
                                     _vehicleClass = if (_shipLaunch) then { [_transportGroups, _infantryProfiles param [_i, []]] call _fnc_shipHeliFor } else { selectRandom _transportGroups };
 
-                                    _profiles = [_vehicleClass,_side,_eventFaction,"CAPTAIN",_pickupLZPos,random(360),false,_eventFaction,true,true] call ALIVE_fnc_createProfilesCrewedVehicle; [_profiles] call _fnc_spawnHook;
+                                    _profiles = [_vehicleClass,_side,_eventFaction,"CAPTAIN",_pickupLZPos,random(360),false,_eventFaction + ML_TRANSIT_TAG,true,true] call ALIVE_fnc_createProfilesCrewedVehicle; [_profiles] call _fnc_spawnHook;
 
                                     _transportProfiles pushback (_profiles select 0 select 2 select 4);
                                     _transportVehicleProfiles pushback (_profiles select 1 select 2 select 4);
@@ -10882,7 +10991,7 @@ switch(_operation) do {
                                                 ["ML - HELI_INSERT mechanised slingload heli spawn pos (ground): %1 class: %2 (idx=%3 minR=%4 maxR=%5)", _position, _vehicleClass, _mechSlingHeliSpawnIdx - 1, _mechSpawnMin, _mechSpawnMax] call ALiVE_fnc_dump;
                                             };
 
-                                            _profiles = [_vehicleClass,_side,_eventFaction,"CAPTAIN",_position,random(360),false,_eventFaction,true,true,[], [[_x], []]] call ALIVE_fnc_createProfilesCrewedVehicle; [_profiles] call _fnc_spawnHook;
+                                            _profiles = [_vehicleClass,_side,_eventFaction,"CAPTAIN",_position,random(360),false,_eventFaction + ML_TRANSIT_TAG,true,true,[], [[_x], []]] call ALIVE_fnc_createProfilesCrewedVehicle; [_profiles] call _fnc_spawnHook;
 
                                             [_slingLoadProfile,"slung",[[_profiles select 1 select 2 select 4]]] call ALIVE_fnc_profileVehicle;
 
@@ -15409,7 +15518,7 @@ switch(_operation) do {
                                     };
 
                                     // Create slingloading heli (slingloading another profile!)
-                                    _profiles = [_vehicleClass,_side,_eventFaction,"CAPTAIN",_position,random(360),false,_eventFaction,true,true,[], [[_x select 0], []]] call ALIVE_fnc_createProfilesCrewedVehicle; [_profiles] call _fnc_spawnHook;
+                                    _profiles = [_vehicleClass,_side,_eventFaction,"CAPTAIN",_position,random(360),false,_eventFaction + ML_TRANSIT_TAG,true,true,[], [[_x select 0], []]] call ALIVE_fnc_createProfilesCrewedVehicle; [_profiles] call _fnc_spawnHook;
 
                                     // Set slingloaded profile
                                     [_slingloadProfile,"slung",[[_profiles select 1 select 2 select 4]]] call ALIVE_fnc_profileVehicle;
@@ -16051,7 +16160,7 @@ switch(_operation) do {
                                         };
 
                                         // Create profiles
-                                        _profiles = [_vehicleClass,_side,_eventFaction,"CAPTAIN",_position,random(360),false,_eventFaction,true,true] call ALIVE_fnc_createProfilesCrewedVehicle; [_profiles] call _fnc_spawnHook;
+                                        _profiles = [_vehicleClass,_side,_eventFaction,"CAPTAIN",_position,random(360),false,_eventFaction + ML_TRANSIT_TAG,true,true] call ALIVE_fnc_createProfilesCrewedVehicle; [_profiles] call _fnc_spawnHook;
 
                                         _transportProfiles pushback (_profiles select 0 select 2 select 4);
                                         _transportVehicleProfiles pushback (_profiles select 1 select 2 select 4);
@@ -16200,7 +16309,7 @@ switch(_operation) do {
                                             _position set [2,PARADROP_HEIGHT];
 
                                             // Create slingloading heli (slingloading another profile!)
-                                            _profiles = [_vehicleClass,_side,_eventFaction,"CAPTAIN",_position,random(360),false,_eventFaction,true,true,[], [[_x], []]] call ALIVE_fnc_createProfilesCrewedVehicle; [_profiles] call _fnc_spawnHook;
+                                            _profiles = [_vehicleClass,_side,_eventFaction,"CAPTAIN",_position,random(360),false,_eventFaction + ML_TRANSIT_TAG,true,true,[], [[_x], []]] call ALIVE_fnc_createProfilesCrewedVehicle; [_profiles] call _fnc_spawnHook;
 
                                             // Set slingloaded profile
                                             [_slingloadProfile,"slung",[[_profiles select 1 select 2 select 4]]] call ALIVE_fnc_profileVehicle;
@@ -16419,7 +16528,7 @@ switch(_operation) do {
 
 
                                     if (!_slingload) then {
-                                        _profiles = [_vehicleClass,_side,_eventFaction,"CAPTAIN",_position,random(360),false,_eventFaction,true,true,_payload] call ALIVE_fnc_createProfilesCrewedVehicle; [_profiles] call _fnc_spawnHook;
+                                        _profiles = [_vehicleClass,_side,_eventFaction,"CAPTAIN",_position,random(360),false,_eventFaction + ML_TRANSIT_TAG,true,true,_payload] call ALIVE_fnc_createProfilesCrewedVehicle; [_profiles] call _fnc_spawnHook;
 
                                     } else {
 
@@ -16470,7 +16579,7 @@ switch(_operation) do {
                                             };
 
                                             // Create slingloading heli
-                                            _profiles = [_vehicleClass,_side,_eventFaction,"CAPTAIN",_position,random(360),false,_eventFaction,true,true,[], [_containerClass, _payload]] call ALIVE_fnc_createProfilesCrewedVehicle; [_profiles] call _fnc_spawnHook;
+                                            _profiles = [_vehicleClass,_side,_eventFaction,"CAPTAIN",_position,random(360),false,_eventFaction + ML_TRANSIT_TAG,true,true,[], [_containerClass, _payload]] call ALIVE_fnc_createProfilesCrewedVehicle; [_profiles] call _fnc_spawnHook;
 
                                         };
                                     };
@@ -16960,7 +17069,7 @@ switch(_operation) do {
                                         };
 
                                         // Create slingloading heli crew/vehicle pair
-                                        private _slingProfiles = [_vehicleClass,_side,_eventFaction,"CAPTAIN",_slingSpawnPos,random(360),false,_eventFaction,true,true,[], [[_cargoID], []]] call ALIVE_fnc_createProfilesCrewedVehicle; [_slingProfiles] call _fnc_spawnHook;
+                                        private _slingProfiles = [_vehicleClass,_side,_eventFaction,"CAPTAIN",_slingSpawnPos,random(360),false,_eventFaction + ML_TRANSIT_TAG,true,true,[], [[_cargoID], []]] call ALIVE_fnc_createProfilesCrewedVehicle; [_slingProfiles] call _fnc_spawnHook;
 
                                         // Attach sling state
                                         [_slingLoadProfile,"slung",[[_slingProfiles select 1 select 2 select 4]]] call ALIVE_fnc_profileVehicle;
@@ -17064,7 +17173,7 @@ switch(_operation) do {
                                         _infSpawnPos set [2, 0]; // ground spawn -- fix 1
 
                                         private _infHeliClass = selectRandom _airdropTransportGroups;
-                                        private _infProfiles = [_infHeliClass,_side,_eventFaction,"CAPTAIN",_infSpawnPos,random(360),false,_eventFaction,true,true] call ALIVE_fnc_createProfilesCrewedVehicle; [_infProfiles] call _fnc_spawnHook;
+                                        private _infProfiles = [_infHeliClass,_side,_eventFaction,"CAPTAIN",_infSpawnPos,random(360),false,_eventFaction + ML_TRANSIT_TAG,true,true] call ALIVE_fnc_createProfilesCrewedVehicle; [_infProfiles] call _fnc_spawnHook;
 
                                         _airdropInfTransportProfID = _infProfiles select 0 select 2 select 4;
                                         _airdropTransportProfiles pushback _airdropInfTransportProfID;
