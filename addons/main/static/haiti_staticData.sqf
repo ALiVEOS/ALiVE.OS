@@ -1,11 +1,11 @@
-// ALiVE 3 index v3.1, made 2026-11-15 by the ALiVE web indexer, building positions measured
+// ALiVE 3 index v3.1, made 2026-12-23 by the ALiVE web indexer, building positions measured
 private["_worldName"];
 
 _worldName = tolower(worldName);
 
-["SETTING UP MAP: haiti (ALiVE 3 index v3.1, 2026-11-15)"] call ALiVE_fnc_dump;
+["SETTING UP MAP: haiti (ALiVE 3 index v3.1, 2026-12-23)"] call ALiVE_fnc_dump;
 
-ALiVE_indexVersion = ["3.1", "2026-11-15", "web", true];
+ALiVE_indexVersion = ["3.1", "2026-12-23", "web", true];
 
 ALIVE_Indexing_Blacklist = [];
 ALIVE_militaryBuildingTypes = [];
@@ -32,6 +32,34 @@ ALIVE_civilianConstructionBuildingTypes = [];
 ALiVE_mapCompositionType = "Desert";
 
  if (tolower(_worldName) == "haiti") then {
+    ALIVE_militaryBuildingTypes = ALIVE_militaryBuildingTypes + [
+        "a3\structures_f\ind\airport\airport_tower_f.p3d",
+        "a3\structures_f\mil\bagbunker\bagbunker_large_f.p3d",
+        "a3\structures_f\mil\cargo\cargo_hq_v3_f.p3d"
+    ];
+
+    ALIVE_militaryParkingBuildingTypes = ALIVE_militaryParkingBuildingTypes + [
+        "a3\structures_f\mil\cargo\cargo_hq_v3_f.p3d"
+    ];
+
+    ALIVE_militarySupplyBuildingTypes = ALIVE_militarySupplyBuildingTypes + [
+        "a3\structures_f\mil\cargo\cargo_hq_v3_f.p3d"
+    ];
+
+    ALIVE_militaryHQBuildingTypes = ALIVE_militaryHQBuildingTypes + [
+        "a3\structures_f\mil\cargo\cargo_hq_v3_f.p3d"
+    ];
+
+    ALIVE_airBuildingTypes = ALIVE_airBuildingTypes + [
+        "a3\structures_f\ind\airport\hangar_f.p3d",
+        "a3\structures_f\mil\tenthangar\tenthangar_v1_f.p3d"
+    ];
+
+    ALIVE_militaryAirBuildingTypes = ALIVE_militaryAirBuildingTypes + [
+        "a3\structures_f\ind\airport\hangar_f.p3d",
+        "a3\structures_f\mil\tenthangar\tenthangar_v1_f.p3d"
+    ];
+
     ALIVE_civilianSettlementBuildingTypes = ALIVE_civilianSettlementBuildingTypes + [
         "a3\structures_f\households\house_big01\d_house_big_01_v1_f.p3d",
         "a3\structures_f\households\house_big01\u_house_big_01_v1_f.p3d",
@@ -59,6 +87,7 @@ ALiVE_mapCompositionType = "Desert";
         "a3\structures_f\households\stone_small\i_stone_housesmall_v1_f.p3d",
         "a3\structures_f\households\stone_small\i_stone_housesmall_v2_f.p3d",
         "a3\structures_f\households\stone_small\i_stone_housesmall_v3_f.p3d",
+        "a3\structures_f\ind\airport\airport_center_f.p3d",
         "a3\structures_f_enoch\industrial\cementworks\cementworks_01_brick_f.p3d",
         "a3\structures_f_enoch\industrial\cementworks\cementworks_01_grey_f.p3d",
         "a3\structures_f_enoch\industrial\coalplant_01\coalplant_01_mainbuilding_f.p3d",
@@ -126,6 +155,7 @@ ALiVE_mapCompositionType = "Desert";
         "a3\structures_f\households\stone_small\i_stone_housesmall_v1_f.p3d",
         "a3\structures_f\households\stone_small\i_stone_housesmall_v2_f.p3d",
         "a3\structures_f\households\stone_small\i_stone_housesmall_v3_f.p3d",
+        "a3\structures_f\ind\airport\airport_center_f.p3d",
         "a3\structures_f_enoch\industrial\cementworks\cementworks_01_grey_f.p3d",
         "a3\structures_f_enoch\industrial\sawmills\sawmill_01_f.p3d",
         "a3\structures_f_exp\civilian\house_big_01\house_big_01_f.p3d",
