@@ -30,7 +30,7 @@ Task data array (_task):
     9  current ("Y")
     10 applyType ("Side")
     11 [targetBuilding]
-    12 [buildings, windowSeconds, sortieID]   <- ATO sortie pairing payload
+    12 [buildings, windowSeconds, sortieID, civilian distance]   <- ATO sortie pairing payload
 
 Parameters:
     0: STRING - task state ("init" / "Parent" / "Designate")
@@ -125,20 +125,20 @@ switch (_taskState) do {
                 }
             }
         }) >= 0;
+        // what the aircraft wants kept clear: of troops and players, and of civilians (0 when they don't hold it back)
+        private _safe = missionNamespace getVariable ["ALiVE_ATO_laserSafeDistance", 150];
+        private _civClear = _sortiePayload param [3, _safe, [0]];
         if (!_canLase) then {
             private _texts = [_dialogOption,"Designate"] call ALIVE_fnc_hashGet;
-            private _safe = missionNamespace getVariable ["ALiVE_ATO_laserSafeDistance", 150];
-            private _desc = [_texts,"smoke_description",""] call ALIVE_fnc_hashGet;
-            if (_desc != "") then { [_texts,"description",format [_desc, "%1", "%2", _safe]] call ALIVE_fnc_hashSet };
+            private _desc = [_texts,["smoke_description_no_civilians","smoke_description"] select (_civClear > 0),""] call ALIVE_fnc_hashGet;
+            if (_desc != "") then { [_texts,"description",format [_desc, "%1", "%2", _safe, _civClear]] call ALIVE_fnc_hashSet };
             private _chat = [_texts,"smoke_start",[]] call ALIVE_fnc_hashGet;
             if (_chat isNotEqualTo []) then { [_texts,"chat_start",_chat] call ALIVE_fnc_hashSet };
         };
-        // the distance the aircraft wants kept clear, in the lines that answer the smoke
+        // the same distance in the line that answers the smoke; those about holding fire get theirs when they are said
         {
-            {
-                _x set [1, format [_x select 1, missionNamespace getVariable ["ALiVE_ATO_laserSafeDistance", 150]]];
-            } forEach ([[_dialogOption,"Designate"] call ALIVE_fnc_hashGet,_x,[]] call ALIVE_fnc_hashGet);
-        } forEach ["chat_smoke","chat_hold","chat_hold_civilians","chat_hold_both"];
+            _x set [1, format [_x select 1, _safe]];
+        } forEach ([[_dialogOption,"Designate"] call ALIVE_fnc_hashGet,"chat_smoke",[]] call ALIVE_fnc_hashGet);
 
         // Pre-format the Designate chat_start now (the work state broadcasts it by
         // key, so the %2 town placeholder has to be resolved at creation time -
@@ -289,15 +289,21 @@ switch (_taskState) do {
                         };
                         // the aircraft is there and holds its fire, because of friends or civilians near the target: said once
                         // a minute, as its time over the target runs out. It then goes home, which ends the task
+                        private _heldOn = _buildings findIf { time - (_x getVariable ["ALiVE_mil_ato_heldAt", -1e6]) < 5 };
                         if ([_params,"smokeConfirmed",false] call ALIVE_fnc_hashGet
                             && {time > ([_params,"holdSaidAt",-60] call ALIVE_fnc_hashGet) + 60}
-                            && {(_buildings findIf { time - (_x getVariable ["ALiVE_mil_ato_heldAt", -1e6]) < 5 }) >= 0}) then {
+                            && {_heldOn >= 0}) then {
                             // which of the two it is, or a player who has walked away can't tell what to do
-                            ([nil, "houseBlockers", [_buildings, _sideObj]] call ALIVE_fnc_ATOEffect) params ["_friends", "_civilians"];
+                            private _safe = missionNamespace getVariable ["ALiVE_ATO_laserSafeDistance", 150];
+                            private _civClear = (_buildings select _heldOn) getVariable ["ALiVE_mil_ato_heldCivClear", _safe];
+                            ([nil, "houseBlockers", [_buildings, _sideObj, _civClear]] call ALIVE_fnc_ATOEffect) params ["_friends", "_civilians"];
                             if (_friends || {_civilians}) then {
                                 [_params,"holdSaidAt",time] call ALIVE_fnc_hashSet;
                                 private _line = if (_friends && {_civilians}) then { "chat_hold_both" } else { ["chat_hold_civilians","chat_hold"] select _friends };
-                                [_line,_currentTaskDialog,_taskSide,_taskPlayers] call ALIVE_fnc_taskCreateRadioBroadcastForPlayers;
+                                // the two distances of the aircraft that is holding its fire
+                                private _spoken = [] call ALIVE_fnc_hashCreate;
+                                [_spoken,_line,([_currentTaskDialog,_line,[]] call ALIVE_fnc_hashGet) apply { [_x select 0, format [_x select 1, _safe, _civClear]] }] call ALIVE_fnc_hashSet;
+                                [_line,_spoken,_taskSide,_taskPlayers] call ALIVE_fnc_taskCreateRadioBroadcastForPlayers;
                             };
                         };
                         private _told = [_params,"wrongBuildings",[]] call ALIVE_fnc_hashGet;

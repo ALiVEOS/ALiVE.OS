@@ -354,6 +354,24 @@ private _fnc_positionOf = {
     _out
 };
 
+// How near civilians may be to a building this commander's aircraft strike with
+// no laser on it, in metres, 0 when they don't hold a strike up (#1335). Two
+// settings: whether strikes wait for them, and the distance. A distance of 0 is
+// the same as No. Blank or text that isn't a number is the default, as a module
+// placed before the settings existed has. No more than 1 km: the circle round
+// the building is searched several times a second while a jet attacks.
+private _fnc_civilianClear = {
+    params [["_logic", objNull, [objNull]]];
+    private _default = missionNamespace getVariable ["ALiVE_ATO_laserSafeDistance", 150];
+    if !([_logic, "strikesWaitForCivilians", objNull, true] call _fnc_boolAttr) exitWith { 0 };
+    private _text = trim format ["%1", _logic getVariable ["strikeCivilianDistance", _default]];
+    private _metres = parseNumber _text;
+    if (_metres > 0) exitWith { _metres min 1000 };
+    // parseNumber gives 0 for text too, so a real 0 is told by how it starts
+    if ((_text select [0, 1]) isEqualTo "0") exitWith { 0 };
+    _default
+};
+
 // The live objects behind a target list, for the effector to reveal. An
 // object is itself; a profile id is the profile's hull or its units when they
 // are spawned; anything else is skipped.
@@ -1220,7 +1238,7 @@ private _fnc_transition = {
             if (_aims isNotEqualTo [] && {(_aims select 0) isKindOf "House"}) then {
                 ALiVE_ATO_strikesOut set [_sid, []];
                 private _offered = if (missionNamespace getVariable ["ALiVE_c2istar_autoPlayerTasks", true]) then {
-                    [_logic, "requestPlayerTask", ["Laze", [_aims select 0], [_aims, 1080, _sid]]] call MAINCLASS
+                    [_logic, "requestPlayerTask", ["Laze", [_aims select 0], [_aims, 1080, _sid, [_logic] call _fnc_civilianClear]]] call MAINCLASS
                 } else { ["denied", "Automatic Player Tasks is off"] };
                 // asked for a mark: the aircraft waits for it when it gets there (revealTargets below)
                 if ((_offered param [0, "denied"]) isNotEqualTo "denied") then {
@@ -1628,7 +1646,7 @@ private _fnc_routeEffects = {
                             if (count _tuple > 4 && {(_tuple select 4) in (missionNamespace getVariable ["ALiVE_ATO_strikesAsked", createHashMap])}) then {
                                 _wait = (180 min ((((_tuple select 2) * 0.6) max 120) - 180)) max 0;
                             };
-                            [[_targets] call _fnc_objectsOf, _wait]
+                            [[_targets] call _fnc_objectsOf, _wait, [_logic] call _fnc_civilianClear]
                         };
                         case (_name isEqualTo "shield"): { [_tail] };
                         default { [] };
@@ -4281,7 +4299,7 @@ switch(_operation) do {
                             if (_shown isNotEqualTo []) then {
                                 private _casEffect = [_logic, "effect"] call _fnc_piece;
                                 if !(_casEffect isEqualTo []) then {
-                                    [_casEffect, "apply", ["revealGround", _obj, _home, [_shown, _planned, [_casTuple select 1, _own]]]] call ALIVE_fnc_ATOEffect;
+                                    [_casEffect, "apply", ["revealGround", _obj, _home, [_shown, _planned, [_casTuple select 1, _own], [_logic] call _fnc_civilianClear]]] call ALIVE_fnc_ATOEffect;
                                 };
                             };
                         };

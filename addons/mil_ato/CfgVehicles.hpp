@@ -142,6 +142,27 @@ class CfgVehicles
                         tooltip = "$STR_ALIVE_ATO_MAX_CONCURRENT_SORTIES_COMMENT";
                         defaultValue = """""";
                 };
+                // Civilians near a building struck with no laser on it (#1335). Friendly troops always hold such a
+                // strike back, at 150 m.
+                class strikesWaitForCivilians : Combo
+                {
+                        property = "ALiVE_mil_ato_strikesWaitForCivilians";
+                        displayName = "$STR_ALIVE_ATO_STRIKES_WAIT_CIVILIANS";
+                        tooltip = "$STR_ALIVE_ATO_STRIKES_WAIT_CIVILIANS_COMMENT";
+                        defaultValue = """true""";
+                        class Values
+                        {
+                            class Yes { name = "$STR_ALIVE_OPT_YES"; value = true; default = 1; };
+                            class No { name = "$STR_ALIVE_OPT_NO"; value = false; };
+                        };
+                };
+                class strikeCivilianDistance : Edit
+                {
+                        property = "ALiVE_mil_ato_strikeCivilianDistance";
+                        displayName = "$STR_ALIVE_ATO_STRIKE_CIVILIAN_DISTANCE";
+                        tooltip = "$STR_ALIVE_ATO_STRIKE_CIVILIAN_DISTANCE_COMMENT";
+                        defaultValue = """150""";
+                };
 
                 class HDR_BASE : ALiVE_ModuleSubTitle { property = "ALiVE_mil_ato_HDR_BASE"; displayName = "$STR_ALIVE_HDR_AIR_BASE"; };
                 class createHQ : Combo

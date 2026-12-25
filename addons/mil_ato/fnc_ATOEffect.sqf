@@ -471,45 +471,49 @@ switch(_operation) do {
     };
 
     case "houseBlocked": {
-        // [targets, side]: true while one of them is a building no player has marked that has troops or players of a side
-        // friendly to this one, or civilians, within ALiVE_ATO_laserSafeDistance (150 m)
-        _args params [["_aims", [], [[]]], ["_side", sideUnknown, [sideUnknown]]];
-        private _safe = missionNamespace getVariable ["ALiVE_ATO_laserSafeDistance", 150];
-        _result = (_aims findIf {
+        // [targets, side, civilian distance]: true while one of them is a building no player has marked that has somebody
+        // near it who holds the strike back (houseBlockers)
+        _args params [["_aims", [], [[]]], ["_side", sideUnknown, [sideUnknown]], "_civClear"];
+        private _unmarked = _aims select {
             _x isEqualType objNull && {!isNull _x} && {alive _x} && {_x isKindOf "House"}
             && {isNull ([nil, "playerMark", [_x, _side]] call ALIVE_fnc_ATOEffect)}
-            && {((_x nearEntities [["CAManBase","LandVehicle","Helicopter","Ship"], _safe]) findIf {
+        };
+        _result = true in ([nil, "houseBlockers", [_unmarked, _side, if (isNil "_civClear") then { nil } else { _civClear }, true]] call ALIVE_fnc_ATOEffect);
+    };
+
+    // Who that is: [targets, side, civilian distance] gives [friendly troops or players near, civilians near]. Troops and
+    // players of a side friendly to this one count within ALiVE_ATO_laserSafeDistance (150 m), a player on the civilian side
+    // too. Civilians count within the distance the Air Commander who sent the aircraft is set to, 0 for not at all; with
+    // none given it is the same 150 m. A fourth value of true: only whether there is anybody, so it stops at the first found.
+    case "houseBlockers": {
+        _args params [["_aims", [], [[]]], ["_side", sideUnknown, [sideUnknown]], "_civClear", ["_anybody", false, [false]]];
+        private _safe = missionNamespace getVariable ["ALiVE_ATO_laserSafeDistance", 150];
+        if (isNil "_civClear" || {!(_civClear isEqualType 0)}) then { _civClear = _safe };
+        private _friends = false;
+        private _civilians = false;
+        private _fnc_near = {
+            // [building, metres, looking for civilians]
+            params ["_at", "_within", "_wantCivilians"];
+            ((_at nearEntities [["CAManBase","LandVehicle","Helicopter","Ship"], _within]) findIf {
                 (!(_x isKindOf "Helicopter") || {isTouchingGround _x}) && {
                     ((if (_x isKindOf "CAManBase") then { [_x] } else { crew _x }) findIf {
                         // most of ALiVE's civilians are agents, which have no group
                         private _s = if (isNull group _x) then { civilian } else { side group _x };
-                        alive _x && {_s isEqualTo civilian || {(_s in [west, east, independent] || {isPlayer _x}) && {(_side getFriend _s) >= 0.6}}}
+                        alive _x && {
+                            if (_wantCivilians) then { _s isEqualTo civilian && {!isPlayer _x} } else {
+                                if (_s isEqualTo civilian) then { isPlayer _x } else {
+                                    (_s in [west, east, independent] || {isPlayer _x}) && {(_side getFriend _s) >= 0.6}
+                                }
+                            }
+                        }
                     }) >= 0
                 }
-            }) >= 0}
-        }) >= 0;
-    };
-
-    // Who that is, for telling the players: [targets, side] gives [friendly troops or players near, civilians near]
-    case "houseBlockers": {
-        _args params [["_aims", [], [[]]], ["_side", sideUnknown, [sideUnknown]]];
-        private _safe = missionNamespace getVariable ["ALiVE_ATO_laserSafeDistance", 150];
-        private _friends = false;
-        private _civilians = false;
+            }) >= 0
+        };
         {
-            if (_x isEqualType objNull && {!isNull _x} && {alive _x} && {_x isKindOf "House"}) then {
-                {
-                    if (!(_x isKindOf "Helicopter") || {isTouchingGround _x}) then {
-                        {
-                            private _s = if (isNull group _x) then { civilian } else { side group _x };
-                            if (alive _x) then {
-                                if (_s isEqualTo civilian && {!isPlayer _x}) then { _civilians = true } else {
-                                    if (_s isEqualTo civilian || {(_s in [west, east, independent] || {isPlayer _x}) && {(_side getFriend _s) >= 0.6}}) then { _friends = true };
-                                };
-                            };
-                        } forEach (if (_x isKindOf "CAManBase") then { [_x] } else { crew _x });
-                    };
-                } forEach (_x nearEntities [["CAManBase","LandVehicle","Helicopter","Ship"], _safe]);
+            if (!(_anybody && {_friends || {_civilians}}) && {_x isEqualType objNull} && {!isNull _x} && {alive _x} && {_x isKindOf "House"}) then {
+                if (!_friends) then { _friends = [_x, _safe, false] call _fnc_near };
+                if (!_civilians && {_civClear > 0} && {!(_anybody && {_friends})}) then { _civilians = [_x, _civClear, true] call _fnc_near };
             };
         } forEach _aims;
         _result = [_friends, _civilians];
@@ -735,7 +739,7 @@ switch(_operation) do {
                         if (_i < 0 && {time - (_a param [9, -1e6]) > 8}) then {
                             private _all = _g getVariable ["ALiVE_mil_ato_revealed", []];
                             private _smoked = [nil, "smokedBuilding", [_all, _side]] call ALIVE_fnc_ATOEffect;
-                            if (!isNull _smoked && {_smoked != _on} && {!([nil, "houseBlocked", [[_smoked], _side]] call ALIVE_fnc_ATOEffect)}) then { _i = _all find _smoked };
+                            if (!isNull _smoked && {_smoked != _on} && {!([nil, "houseBlocked", [[_smoked], _side, _g getVariable "ALiVE_mil_ato_civClear"]] call ALIVE_fnc_ATOEffect)}) then { _i = _all find _smoked };
                         };
                         if (_i >= 0) then {
                             _on = (_g getVariable "ALiVE_mil_ato_revealed") select _i;
@@ -792,7 +796,7 @@ switch(_operation) do {
                 (_g getVariable ["ALiVE_mil_ato_job", []]) params [["_jobAt", [], [[]]], ["_own", [], [[]]]];
                 private _places = (_own select { _x isEqualType objNull && {!isNull _x} && {alive _x} }) + ([[], [_jobAt]] select (count _jobAt > 1));
                 private _fnc_may = {
-                    if (_this isKindOf "House") then { !([nil, "houseBlocked", [[_this], _side]] call ALIVE_fnc_ATOEffect) } else {
+                    if (_this isKindOf "House") then { !([nil, "houseBlocked", [[_this], _side, _g getVariable "ALiVE_mil_ato_civClear"]] call ALIVE_fnc_ATOEffect) } else {
                         !_missiles && {
                             private _it = _this;
                             _places isEqualTo [] || {(_places findIf { (_it distance2D _x) <= 200 }) >= 0}
@@ -880,7 +884,7 @@ switch(_operation) do {
                 // never at a building with friendly troops, players or civilians near it, unless a player has marked it (with
                 // several to attack, one of them marked is enough: its spot is only ever put on one that may be bombed)
                 private _blocked = (_own findIf { _x isKindOf "House" && {!isNull ([nil, "playerMark", [_x, side _g]] call ALIVE_fnc_ATOEffect)} }) < 0
-                    && {[nil, "houseBlocked", [_own, side _g]] call ALIVE_fnc_ATOEffect};
+                    && {[nil, "houseBlocked", [_own, side _g, _g getVariable "ALiVE_mil_ato_civClear"]] call ALIVE_fnc_ATOEffect};
                 private _good = _own isNotEqualTo [] && {!_blocked} && {
                     if (isNull _at) then {
                         (_own findIf { (_x distance2D _o) < 2500 }) >= 0
@@ -1097,12 +1101,19 @@ switch(_operation) do {
                 };
                 if (_phase == 0) then {
                     if (_why isEqualTo "") exitWith {};
-                    if (_marked < 0 && {[nil, "houseBlocked", [_live, _side]] call ALIVE_fnc_ATOEffect}) exitWith {
+                    if (_marked < 0 && {[nil, "houseBlocked", [_live, _side, _g getVariable "ALiVE_mil_ato_civClear"]] call ALIVE_fnc_ATOEffect}) exitWith {
                         // read by the task, which tells the players why nothing is dropped (fnc_taskLaze)
-                        { _x setVariable ["ALiVE_mil_ato_heldAt", time, false] } forEach _live;
+                        // with its own civilian distance, as another commander's strike may have the task for this building
+                        {
+                            _x setVariable ["ALiVE_mil_ato_heldAt", time, false];
+                            _x setVariable ["ALiVE_mil_ato_heldCivClear", _g getVariable "ALiVE_mil_ato_civClear", false];
+                        } forEach _live;
                         if (isNil { _g getVariable "ALiVE_mil_ato_houseSaid" }) then {
                             _g setVariable ["ALiVE_mil_ato_houseSaid", true, false];
-                            ["ALIVE_fnc_ATOEffect - %1 holds its fire at %2: friendly troops, players or civilians are near it", typeOf _o, (getModelInfo (_live select 0)) select 0] call ALiVE_fnc_dump;
+                            private _safe = missionNamespace getVariable ["ALiVE_ATO_laserSafeDistance", 150];
+                            ([nil, "houseBlockers", [_live, _side, _g getVariable "ALiVE_mil_ato_civClear"]] call ALIVE_fnc_ATOEffect) params ["_friends", "_civilians"];
+                            ["ALIVE_fnc_ATOEffect - %1 holds its fire at %2: friendly troops or players within %3 m %4, civilians within %5 m %6", typeOf _o, (getModelInfo (_live select 0)) select 0,
+                                _safe, _friends, _g getVariable ["ALiVE_mil_ato_civClear", _safe], _civilians] call ALiVE_fnc_dump;
                         };
                     };
                     ["ALIVE_fnc_ATOEffect - %1 attacks %2 after waiting %3 s for a mark: %4", typeOf _o, typeOf (_live select (_marked max _smoked max 0)), round (time - (_a select 10)), _why] call ALiVE_fnc_dump;
@@ -1120,7 +1131,7 @@ switch(_operation) do {
                     // attacking a building nobody marked: back to holding fire when somebody comes near it
                     if (_phase == 2) exitWith {
                         if (_marked >= 0) exitWith { _a set [8, 1] };
-                        if !([nil, "houseBlocked", [_live, _side]] call ALIVE_fnc_ATOEffect) exitWith {};
+                        if !([nil, "houseBlocked", [_live, _side, _g getVariable "ALiVE_mil_ato_civClear"]] call ALIVE_fnc_ATOEffect) exitWith {};
                         { private _t = _x; { _x forgetTarget _t } forEach units _g } forEach _live;
                         (units _g) doTarget objNull;
                         [nil, "holdFire", [_g, true]] call ALIVE_fnc_ATOEffect;
@@ -1130,7 +1141,7 @@ switch(_operation) do {
                     // attacking on a mark. Once that has gone out it is a building nobody marked again (2 above) when something has
                     // been dropped, somebody is near it or there is no more waiting for a mark
                     if (_marked >= 0) exitWith {};
-                    if (_o getVariable ["ALiVE_mil_ato_dropped", false] || {[nil, "houseBlocked", [_live, _side]] call ALIVE_fnc_ATOEffect}) exitWith { _a set [8, 2] };
+                    if (_o getVariable ["ALiVE_mil_ato_dropped", false] || {[nil, "houseBlocked", [_live, _side, _g getVariable "ALiVE_mil_ato_civClear"]] call ALIVE_fnc_ATOEffect}) exitWith { _a set [8, 2] };
                     if (time - _seenAt < 8) exitWith {};
                     if (_why isNotEqualTo "") exitWith { _a set [8, 2] };
                     ["ALIVE_fnc_ATOEffect - %1 lost the mark before dropping anything and waits again, %2 s left", typeOf _o, round (_until - time)] call ALiVE_fnc_dump;
@@ -1837,6 +1848,8 @@ switch(_operation) do {
                 if (_held isEqualTo _targets) exitWith { _matched = true; _detail = "unchanged" };
                 // [seconds] to wait for a player's mark first (_fnc_waitForMark), 0 to attack at once
                 private _limit = _extra param [1, 0, [0]];
+                // how near civilians may be to a building for it to be attacked with no laser on it, its Air Commander's setting
+                _grp setVariable ["ALiVE_mil_ato_civClear", _extra param [2, nil, [0]], false];
                 // a building goes that way with no wait too, as nobody may be near it when it is attacked
                 if ((_targets findIf { _x isKindOf "House" }) >= 0) exitWith {
                     [_obj, _grp, _targets, _limit, _fnc_lase] call _fnc_waitForMark;
@@ -1882,7 +1895,10 @@ switch(_operation) do {
                 // what the aircraft was sent for, [position, targets]: a laser spot goes nowhere else (_fnc_lase)
                 private _job = _extra param [2, [], [[]]];
                 private _grp = group (driver _obj);
-                if (!isNull _grp) then { _grp setVariable ["ALiVE_mil_ato_job", _job, false] };
+                if (!isNull _grp) then {
+                    _grp setVariable ["ALiVE_mil_ato_job", _job, false];
+                    _grp setVariable ["ALiVE_mil_ato_civClear", _extra param [3, nil, [0]], false];
+                };
                 if (isNull _grp) exitWith { _status = "refused"; _detail = "no group" };
                 private _held = (_grp getVariable ["ALiVE_mil_ato_revealed", []]) select { !isNull _x && {alive _x} };
                 private _new = _targets - _held;

@@ -243,6 +243,46 @@
     <Russian>Сколько ударных миссий (удар, разведка, CAS, OCA, SEAD) этот командир может вести одновременно. Каждая ударная миссия держит свою цель в мире до конца миссии, поэтому это ограничение задаёт и то, сколько таких целей может существовать одновременно. Запросы сверх предела отклоняются, и запрашивающий командир просто повторит позже. Боевое воздушное патрулирование и оборонительное противовоздушное прикрытие не ограничиваются. Оставьте пустым, чтобы не было предела.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_ATO_STRIKES_WAIT_CIVILIANS">
+    <English>Strikes Wait For Civilians:</English>
+    <Chinesesimp>有平民时打击等待:</Chinesesimp>
+    <Chinese>有平民時打擊等待：</Chinese>
+    <Spanish>Los ataques esperan a los civiles:</Spanish>
+    <French>Frappes en attente si civils:</French>
+    <Portuguese>Ataques esperam pelos civis:</Portuguese>
+    <Russian>Удары ждут ухода гражданских:</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_ATO_STRIKES_WAIT_CIVILIANS_COMMENT">
+    <English>Whether this commander's aircraft hold their bombs while civilians are near the building they were sent to bomb. This is for strikes with no player's laser on the building, whether it is marked with smoke or not marked at all. Yes: the aircraft waits, and goes home without bombing if the civilians stay too long. No: civilians don't stop the strike. Friendly troops and friendly players within 150 m of the building always stop it.</English>
+    <Chinesesimp>当平民在要轰炸的建筑附近时，此指挥官的航空器是否暂不投弹。此设置适用于没有玩家用激光照射该建筑的打击，无论建筑是用烟雾标记还是完全没有标记。是：航空器会等待，如果平民停留太久，则不投弹直接返航。否：平民不会阻止打击。建筑 150 米内有友军部队或友方玩家时，始终不会投弹。</Chinesesimp>
+    <Chinese>當平民在要轟炸的建築附近時，本指揮官的飛機是否暫不投彈。此設定適用於沒有玩家用雷射照射該建築的打擊，無論建築是以煙霧標記還是完全沒有標記。是：飛機會等待，若平民停留太久，則不投彈直接返航。否：平民不會阻止打擊。建築 150 公尺內有友軍部隊或友方玩家時，一律不會投彈。</Chinese>
+    <Spanish>Si las aeronaves de este comandante retienen sus bombas mientras haya civiles cerca del edificio que deben bombardear. Se aplica a los ataques en los que ningún jugador apunta al edificio con un láser, tanto si está marcado con humo como si no tiene ninguna marca. Sí: la aeronave espera, y vuelve a la base sin bombardear si los civiles se quedan demasiado tiempo. No: los civiles no impiden el ataque. Las tropas aliadas y los jugadores aliados a menos de 150 m del edificio siempre lo impiden.</Spanish>
+    <French>Indique si les aéronefs de ce commandant retiennent leurs bombes tant que des civils sont près du bâtiment à bombarder. Concerne les frappes où aucun joueur ne pointe de laser sur le bâtiment, qu'il soit marqué par un fumigène ou pas marqué du tout. Oui: l'aéronef attend, et rentre sans bombarder si les civils restent trop longtemps. Non: les civils n'empêchent pas la frappe. Les troupes alliées et les joueurs alliés à moins de 150 m du bâtiment l'empêchent toujours.</French>
+    <Portuguese>Define se as aeronaves deste comandante seguram as bombas enquanto houver civis perto do edifício que devem bombardear. Vale para ataques em que nenhum jogador aponta um laser para o edifício, esteja ele marcado com fumaça ou sem marcação nenhuma. Sim: a aeronave espera, e volta para a base sem bombardear se os civis ficarem tempo demais. Não: os civis não impedem o ataque. Tropas amigas e jogadores amigos a menos de 150 m do edifício sempre impedem.</Portuguese>
+    <Russian>Воздерживается ли авиация этого командира от сброса бомб, пока рядом со зданием, которое ей приказано бомбить, есть гражданские. Относится к ударам, при которых ни один игрок не подсвечивает здание лазером, независимо от того, отмечено оно дымом или не отмечено совсем. Да: самолёт ждёт, а если гражданские не уходят слишком долго, возвращается, не сбросив бомб. Нет: гражданские не мешают удару. Дружественные войска и игроки в пределах 150 м от здания всегда останавливают удар.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_ATO_STRIKE_CIVILIAN_DISTANCE">
+    <English>Civilian Distance For Strikes (m):</English>
+    <Chinesesimp>打击的平民距离 (米):</Chinesesimp>
+    <Chinese>打擊的平民距離（公尺）：</Chinese>
+    <Spanish>Distancia a civiles en ataques (m):</Spanish>
+    <French>Distance des civils (frappes) (m):</French>
+    <Portuguese>Distância de civis nos ataques (m):</Portuguese>
+    <Russian>Дистанция до гражданских (м):</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_ATO_STRIKE_CIVILIAN_DISTANCE_COMMENT">
+    <English>How close to the building civilians have to be, in metres, for the aircraft to wait. Only used when Strikes Wait For Civilians is set to Yes. If the distance is high, aircraft sent to bomb a building in a town may often go home without bombing. 0 is the same as No. If left blank, 150 is used. The highest distance is 1000.</English>
+    <Chinesesimp>平民距建筑多近（米）时航空器会等待。仅在“有平民时打击等待”设为“是”时使用。如果距离设得很大，被派去轰炸城镇建筑的航空器可能经常不投弹就返航。0 等同于“否”。留空则使用 150。最大距离为 1000。</Chinesesimp>
+    <Chinese>平民距建築多近（公尺）時飛機會等待。僅在「有平民時打擊等待」設為「是」時使用。若距離設得很大，被派去轟炸城鎮建築的飛機可能經常不投彈就返航。0 等同於「否」。留空則使用 150。最大距離為 1000。</Chinese>
+    <Spanish>A qué distancia del edificio, en metros, tienen que estar los civiles para que la aeronave espere. Solo se usa cuando «Los ataques esperan a los civiles» está en Sí. Si la distancia es grande, las aeronaves enviadas a bombardear un edificio en una población pueden volver a menudo sin bombardear. 0 equivale a No. Si se deja en blanco, se usa 150. La distancia máxima es 1000.</Spanish>
+    <French>Distance du bâtiment, en mètres, à laquelle la présence de civils fait attendre l'aéronef. Utilisée seulement quand Frappes en attente si civils est sur Oui. Si la distance est grande, les aéronefs envoyés bombarder un bâtiment en ville risquent de rentrer souvent sans bombarder. 0 revient à Non. Si le champ est vide, 150 est utilisé. La distance maximale est 1000.</French>
+    <Portuguese>A que distância do edifício, em metros, os civis precisam estar para a aeronave esperar. Só é usada quando «Ataques esperam pelos civis» está em Sim. Se a distância for grande, as aeronaves enviadas para bombardear um edifício em uma cidade podem voltar muitas vezes sem bombardear. 0 é o mesmo que Não. Se ficar em branco, usa-se 150. A distância máxima é 1000.</Portuguese>
+    <Russian>Насколько близко к зданию, в метрах, должны быть гражданские, чтобы самолёт ждал. Используется, только если «Удары ждут ухода гражданских» имеет значение «Да». Если дистанция большая, самолёты, отправленные бомбить здание в населённом пункте, могут часто возвращаться, не сбросив бомб. 0 равносилен «Нет». Если оставить пустым, используется 150. Максимальная дистанция 1000.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_ATO_PILOTBUILDING">
     <English>Pilot Ready Room:</English>
     <Chinesesimp>飞行员准备室</Chinesesimp>
