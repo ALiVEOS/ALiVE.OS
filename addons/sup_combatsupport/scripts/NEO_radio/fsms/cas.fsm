@@ -694,15 +694,16 @@ class FSM
                          "_veh setVariable [""NEO_radioCasUnitStatus"", ""NONE"", true];" \n
                          "_veh setVariable [""NEO_radioCurrentTask"", nil, true];" \n
                          "" \n
-                         "_veh engineOn false;" \n
+                         "// not under a player who is flying the drone, nor in the air just after they let go of it" \n
+                         "if !(unitIsUAV _veh && {!isTouchingGround _veh || {!isNull ((UAVControl _veh) param [0, objNull])}}) then { _veh engineOn false };" \n
                          "" \n
                          "_parking = true;" \n
                          "" \n
                          "// Radio" \n
                          "[[_veh, [""STR_ALIVE_CS_MSG_03"",_callsign],""side""],""NEO_fnc_messageBroadcast"",true,false] spawn BIS_fnc_MP;" \n
                          "" \n
-                         "// move the loiter point to here: its stand, or where it now stands when it was parked away from it" \n
-                         "[_grp,0] setWaypointPosition [[_base, getPosATL _veh] select ((_veh distance _base) > 50), 0];"/*%FSM</STATEINIT""">*/;
+                         "// move the loiter point to here: its stand, or where it now stands when it was parked away from it. A drone always stays where it is: nothing holds it if it sets off" \n
+                         "[_grp,0] setWaypointPosition [[_base, getPosATL _veh] select (unitIsUAV _veh || {(_veh distance _base) > 50}), 0];"/*%FSM</STATEINIT""">*/;
                         precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
                         class Links
                         {
@@ -1512,7 +1513,8 @@ class FSM
                                         to="__3";
                                         precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
                                         condition=/*%FSM<CONDITION""">*/"// Landed and waiting at starting position" \n
-                                         "(((getPos _veh) select 2) < 1 && {_veh distance _base < 20}) || {_veh getVariable [""ALIVE_cas_parked"", false]};"/*%FSM</CONDITION""">*/;
+                                         "// and not while a player is flying it (a drone)" \n
+                                         "((((getPos _veh) select 2) < 1 && {_veh distance _base < 20}) || {_veh getVariable [""ALIVE_cas_parked"", false]}) && {!(unitIsUAV _veh && {!isNull ((UAVControl _veh) param [0, objNull])})};"/*%FSM</CONDITION""">*/;
                                         action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
                                 };
                                 /*%FSM</LINK>*/

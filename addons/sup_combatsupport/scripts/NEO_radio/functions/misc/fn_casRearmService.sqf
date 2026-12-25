@@ -21,8 +21,8 @@
 //      it re-enters normal tasking. The asset is never left wedged.
 //
 // A player-ordered RTB (no service flag) only gets the landing watchdog.
-// UAVs keep their own FSM handling (__6) and are excluded, but for a plane-type one on a map with
-// no airport to land at. That one is put on its stand too, unless a player is flying it.
+// A plane-type drone is held down and put on its stand the same way. While a player is at its controls it
+// is left alone, and its landing starts afresh once they let go. Other drones are left to the FSM.
 //
 // Params: [_veh, _grp, _callsign, _airport, _base, _audio, _standDir]
 // Returns: nothing
@@ -33,7 +33,7 @@
 params ["_veh", "_grp", "_callsign", "_airport", "_base", "_audio", ["_standDir", -1]];
 
 if (isNull _veh || {!alive _veh}) exitWith {};
-if (unitIsUAV _veh && {_airport >= 0 || {!(_veh isKindOf "Plane")}}) exitWith {};
+if (unitIsUAV _veh && {!(_veh isKindOf "Plane")}) exitWith {};
 if (_veh getVariable ["NEO_casRearmCycleActive", false]) exitWith {};
 _veh setVariable ["NEO_casRearmCycleActive", true];
 _veh setVariable ["ALIVE_cas_parked", false];
@@ -51,6 +51,33 @@ private _fnc_retasked = {
 
 // a drone a player is flying from a UAV terminal is left to that player
 private _fnc_droneFlown = { unitIsUAV _veh && {!isNull ((UAVControl _veh) param [0, objNull])} };
+// once they let go of it in the air, it is sent home again: true when the order was given. Its AI may still be the player's
+// machine's, so it is first taken back by the server, and asked again on the next pass
+private _fnc_droneHome = {
+    private _sent = false;
+    isNil {
+        if (call _fnc_droneFlown || {isTouchingGround _veh}) exitWith {};
+        if (!local _veh) exitWith { if (isServer) then { (group _veh) setGroupOwner 2 } };
+        // not while it is still low: one just off the runway did not take the landing order and circled
+        if (((getPos _veh) select 2) < 50) exitWith {};
+        if (_airport < 0) then {
+            [_veh, _base] call ALiVE_fnc_doMoveRemote;
+        } else {
+            // a move still pending outranks landAt
+            doStop (driver _veh);
+            _veh land "NONE";
+            _veh landAt _airport;
+        };
+        _sent = true;
+    };
+    if (_sent && {!isNil "ALiVE_sup_combatsupport_debug"} && {ALiVE_sup_combatsupport_debug}) then { ["CAS-REARM: %1 sent home again, %2 m up", _callsign, round ((getPos _veh) select 2)] call ALiVE_fnc_dump };
+    _sent
+};
+// Five minutes to come down. A slow drone called back from far away gets longer, at 50 m/s
+private _fnc_limit = {
+    if (unitIsUAV _veh && {_airport >= 0} && {count _base >= 2}) exitWith { 300 max (180 + (_veh distance2D _base) / 50) };
+    300
+};
 
 // ---- Phase 1: landing watchdog --------------------------------------------
 private _t0 = time;
@@ -152,75 +179,134 @@ if (_orbit isNotEqualTo [] && {_base isEqualType []} && {count _base >= 2} && {!
     };
 };
 
-while {alive _veh && {!_parked} && {!(call _fnc_retasked)} && {time - _t0 < 300}} do {
-    // a drone that stopped by itself is held down first, below, and one a player stopped is still theirs
-    if (((getPos _veh) select 2) < 1 && {(abs speed _veh) < 2} && {!unitIsUAV _veh || {_heldDown && {!(call _fnc_droneFlown)}}}) then {
-        _parked = true;
-    } else {
-        // A plane down on the runway is held there. Its group still had a move order to its stand and the AI flew
-        // there rather than taxi, so a jet that had just landed went straight back up and circled. Once its rollout
-        // is under 60 km/h its own spot becomes the order, the pilot stops and the engine goes off, so it rolls to a
-        // halt and is then moved off the runway below; the next task restarts it.
-        if (!_isHeli && {!_heldDown} && {((getPos _veh) select 2) < 1} && {isTouchingGround _veh}
-            && {(abs speed _veh) < 60} && {!(call _fnc_retasked)} && {!(call _fnc_droneFlown)}) then {
-            _heldDown = true;
-            [group _veh, 0] setWaypointPosition [getPosATL _veh, 0];
-            doStop (driver _veh);
-            _veh engineOn false;
-        };
-        sleep ([5, 2] select _heldDown);
-    };
-};
-
-// not under a player who is flying the drone: it is put on its stand once they let go of it
-while {alive _veh && {!_parked} && {call _fnc_droneFlown} && {!(call _fnc_retasked)}} do { sleep 5 };
-
-if (alive _veh && {!_parked || {_heldDown}} && {!(call _fnc_retasked)} && {!(call _fnc_droneFlown)}) then {
-    // stuck landing, or held where it rolled to a stop - teleport onto its stand
-    private _park = getPosATL _veh;
-    // Its own stand, the base the FSM's at-base check measures against. The last point of the field's ilsTaxiIn is
-    // where that route leads out to the runway for take-off, not parking: on Stratis it is 21 m from the touchdown point.
-    if (_base isEqualType [] && {count _base >= 2} && {!(_base isEqualTo [0,0,0])}) then {
-        _park = [_base select 0, _base select 1, 0];
-    } else {
-        if (_airport isEqualType 0 && {_airport >= 0} && {_airport < 100}) then {
-            private _taxi = [];
-            if (_airport == 0) then {
-                _taxi = getArray (configFile >> "CfgWorlds" >> worldName >> "ilsTaxiIn");
-            } else {
-                private _sec = configProperties [configFile >> "CfgWorlds" >> worldName >> "SecondaryAirports", "isClass _x", true];
-                if (_airport - 1 < count _sec) then {
-                    _taxi = getArray ((_sec select (_airport - 1)) >> "ilsTaxiIn");
+// a drone to be sent home again: after a player had it, or when its AI is not the server's and the FSM's landing order did not reach it
+private _flown = unitIsUAV _veh && {!local _veh};
+private _limit = call _fnc_limit;
+private _released = false;   // a player let go of it on the ground
+private _homeAt = -1;        // when it was last sent home from here
+private _again = true;
+while {_again} do {
+    _again = false;
+    _heldDown = false;
+    while {alive _veh && {!_parked} && {!(call _fnc_retasked)} && {time - _t0 < _limit}} do {
+        if (call _fnc_droneFlown) then { _flown = true; _released = true; _homeAt = -1; _heldDown = false; _t0 = time; _limit = call _fnc_limit; sleep 1; continue };
+        if (_released && {((getPos _veh) select 2) > 10}) then { _released = false };
+        // sent home, but still high up two minutes later: asked again. A plane on a good approach is lower than that
+        if (_homeAt >= 0 && {time - _homeAt > 120} && {((getPos _veh) select 2) > 250}) then { _flown = true };
+        if (_flown && {call _fnc_droneHome}) then { _flown = false; _homeAt = time };
+        // a drone that stopped by itself is held down first, below
+        if (((getPos _veh) select 2) < 1 && {(abs speed _veh) < 2} && {!unitIsUAV _veh || {_heldDown}}) then {
+            _parked = true;
+        } else {
+            // A plane down on the runway is held there. Its group still had a move order to its stand and the AI flew
+            // there rather than taxi, so a jet that had just landed went straight back up and circled. Once its rollout
+            // is under 60 km/h its own spot becomes the order, the pilot stops and the engine goes off, so it rolls to a
+            // halt and is then moved off the runway below; the next task restarts it.
+            if (!_isHeli && {!_heldDown} && {((getPos _veh) select 2) < 1} && {isTouchingGround _veh}
+                && {(abs speed _veh) < ([60, 120] select _released)} && {!(call _fnc_retasked)}) then {
+                // in one go, so that no player can take a drone over between the check and the orders
+                isNil {
+                    if (call _fnc_droneFlown) exitWith {};
+                    // these orders only work where its AI is: taken back first, and held on the next pass
+                    if (unitIsUAV _veh && {!local _veh}) exitWith { if (isServer) then { (group _veh) setGroupOwner 2 } };
+                    _heldDown = true;
+                    _flown = false;
+                    // one a player let go of on the ground goes to its stand at once: its AI took off with it again
+                    if (_released) then { _parked = true };
+                    [group _veh, 0] setWaypointPosition [getPosATL _veh, 0];
+                    doStop (driver _veh);
+                    _veh engineOn false;
                 };
             };
-            if (count _taxi >= 2) then {
-                _park = [_taxi select (count _taxi - 2), _taxi select (count _taxi - 1), 0];
-            };
+            sleep (if (_released) then { 0.5 } else { [5, 2] select _heldDown });
         };
     };
-    // don't drop onto another parked airframe
-    private _try = 0;
-    while {_try < 6 && {count ((_park nearEntities [["Air"], 15]) select {_x != _veh}) > 0}} do {
-        _park = _park getPos [30, random 360];
-        _park set [2, 0];
-        _try = _try + 1;
-    };
-    // nothing holds a parked drone, so its old order must not take it up again
-    if (unitIsUAV _veh) then { [group _veh, 0] setWaypointPosition [_park, 0]; doStop (driver _veh) };
-    _veh allowDamage false;
-    _veh engineOn false;
-    _veh setVelocity [0, 0, 0];
-    _veh setPosATL [_park select 0, _park select 1, 0];
-    _veh setVectorUp [0, 0, 1];
-    _veh setVelocity [0, 0, 0];
-    sleep 5;
-    _veh allowDamage true;
-    _parked = true;
-    if (!isNil "ALiVE_sup_combatsupport_debug" && {ALiVE_sup_combatsupport_debug}) then { ["CAS-REARM: %1 stuck landing - teleported to parking at %2", _callsign, _park] call ALiVE_fnc_dump; };
-};
 
-if (_parked && {alive _veh}) then {
-    _veh setVariable ["ALIVE_cas_parked", true];   // releases the FSM's at_base gate
+    if (alive _veh && {!_parked || {_heldDown}} && {!(call _fnc_retasked)} && {!(call _fnc_droneFlown)}) then {
+        // stuck landing, or held where it rolled to a stop - teleport onto its stand
+        private _park = getPosATL _veh;
+        // Its own stand, the base the FSM's at-base check measures against. The last point of the field's ilsTaxiIn is
+        // where that route leads out to the runway for take-off, not parking: on Stratis it is 21 m from the touchdown point.
+        if (_base isEqualType [] && {count _base >= 2} && {!(_base isEqualTo [0,0,0])}) then {
+            _park = [_base select 0, _base select 1, 0];
+        } else {
+            if (_airport isEqualType 0 && {_airport >= 0} && {_airport < 100}) then {
+                private _taxi = [];
+                if (_airport == 0) then {
+                    _taxi = getArray (configFile >> "CfgWorlds" >> worldName >> "ilsTaxiIn");
+                } else {
+                    private _sec = configProperties [configFile >> "CfgWorlds" >> worldName >> "SecondaryAirports", "isClass _x", true];
+                    if (_airport - 1 < count _sec) then {
+                        _taxi = getArray ((_sec select (_airport - 1)) >> "ilsTaxiIn");
+                    };
+                };
+                if (count _taxi >= 2) then {
+                    _park = [_taxi select (count _taxi - 2), _taxi select (count _taxi - 1), 0];
+                };
+            };
+        };
+        // don't drop onto another parked airframe
+        private _try = 0;
+        while {_try < 6 && {count ((_park nearEntities [["Air"], 15]) select {_x != _veh}) > 0}} do {
+            _park = _park getPos [30, random 360];
+            _park set [2, 0];
+            _try = _try + 1;
+        };
+        private _moved = false;
+        isNil {
+            // taken over, or given a new task, while the spot was looked for
+            if (unitIsUAV _veh && {call _fnc_droneFlown || {call _fnc_retasked}}) exitWith {};
+            // nothing holds a parked drone, so its old order must not take it up again
+            if (unitIsUAV _veh) then { [group _veh, 0] setWaypointPosition [_park, 0]; doStop (driver _veh) };
+            _veh allowDamage false;
+            _veh engineOn false;
+            _veh setVelocity [0, 0, 0];
+            _veh setPosATL [_park select 0, _park select 1, 0];
+            _veh setVectorUp [0, 0, 1];
+            _veh setVelocity [0, 0, 0];
+            _moved = true;
+        };
+        if (!_moved) exitWith {};
+        private _taken = false;
+        if (unitIsUAV _veh) then {
+            // Moved out of the air or off the take-off roll, its AI keeps starting the engine and rolls off. Stopped twice, and
+            // then held with an empty tank, as the jets are: the next task gives the fuel back (NEO_fnc_casFuelBack, cas.fsm
+            // state "_"), and so does NEO_fnc_casHoldDrone as soon as a player takes the drone.
+            private _stops = 0;
+            for "_i" from 1 to 8 do {
+                sleep 1;
+                if (call _fnc_droneFlown) exitWith { _taken = true };
+                isNil {
+                    if (!alive _veh || {call _fnc_droneFlown} || {call _fnc_retasked} || {!isEngineOn _veh}) exitWith {};
+                    _stops = _stops + 1;
+                    if (_stops > 2 && {local _veh} && {(_veh getVariable ["NEO_casHeldFuel", -1]) < 0}) then {
+                        [_veh] call NEO_fnc_casHoldDrone;
+                    };
+                    doStop (driver _veh);
+                    _veh engineOn false;
+                    _veh setVelocity [0, 0, 0];
+                    _veh setPosATL [_park select 0, _park select 1, 0];
+                };
+            };
+            // a player who took it over has it on their machine
+            if (!local _veh) then { [_veh, true] remoteExec ["allowDamage", _veh] };
+        } else {
+            sleep 5;
+        };
+        _veh allowDamage true;
+        _parked = !_taken;   // taken over in the meantime: it all starts again below
+        if (!isNil "ALiVE_sup_combatsupport_debug" && {ALiVE_sup_combatsupport_debug}) then { ["CAS-REARM: %1 stuck landing - teleported to parking at %2", _callsign, _park] call ALiVE_fnc_dump; };
+    };
+
+    // Parked, unless a player took the drone over in the meantime: then all of this starts again
+    isNil {
+        if (_parked && {alive _veh} && {!(call _fnc_droneFlown)}) then {
+            _veh setVariable ["ALIVE_cas_parked", true];   // releases the FSM's at_base gate
+        } else {
+            _again = unitIsUAV _veh && {alive _veh} && {!(call _fnc_retasked)};
+        };
+    };
+    if (_again) then { _parked = false; _released = false; _homeAt = -1; _flown = true; _t0 = time; _limit = call _fnc_limit };
 };
 
 // ---- Phase 2: hold for the resupply truck ---------------------------------
@@ -247,6 +333,7 @@ if (_parked && _needsService && {alive _veh} && {!(call _fnc_retasked)}) then {
     };
     while {alive _veh && {!(call _fnc_serviced)} && {!(call _fnc_retasked)} && {time - _t1 < 900}} do {
         sleep 10;
+        if (call _fnc_droneFlown) then { _t1 = time };
     };
 
     if (alive _veh && {!(call _fnc_retasked)}) then {
@@ -258,19 +345,25 @@ if (_parked && _needsService && {alive _veh} && {!(call _fnc_retasked)}) then {
             // service cycle wedged (truck lost / pool empty / pathing) - force-recover:
             // full restore, teleport airborne over the field, resume via a loiter at base
             if (!isNil "ALiVE_sup_combatsupport_debug" && {ALiVE_sup_combatsupport_debug}) then { ["CAS-REARM: %1 service cycle timed out - force recovery (fuel=%2 damage=%3)", _callsign, fuel _veh, damage _veh] call ALiVE_fnc_dump; };
-            _veh setVariable ["ALIVE_resupply_needsService", false, true];
-            _veh setVariable ["NEO_casHeldFuel", nil, true];
-            _veh allowCrewInImmobile false;
-            _veh setVehicleAmmo 1;
-            _veh setFuel 1;
-            _veh setDamage 0;
-            private _dir = if (_veh distance2D _base < 50) then { random 360 } else { _veh getDir _base };
-            private _spd = if (_isHeli) then { 40 } else { 120 };
-            _veh allowDamage false;
-            _veh engineOn true;
-            _veh setPosATL [(getPosATL _veh) select 0, (getPosATL _veh) select 1, 300];
-            _veh setVectorDirAndUp [[sin _dir, cos _dir, 0], [0, 0, 1]];
-            _veh setVelocity [(sin _dir) * _spd, (cos _dir) * _spd, 0];
+            private _sent = false;
+            isNil {
+                if (call _fnc_droneFlown) exitWith {};   // not from under a player
+                _veh setVariable ["ALIVE_resupply_needsService", false, true];
+                _veh setVariable ["NEO_casHeldFuel", nil, true];
+                _veh allowCrewInImmobile false;
+                _veh setVehicleAmmo 1;
+                _veh setFuel 1;
+                _veh setDamage 0;
+                private _dir = if (_veh distance2D _base < 50) then { random 360 } else { _veh getDir _base };
+                private _spd = if (_isHeli) then { 40 } else { 120 };
+                _veh allowDamage false;
+                _veh engineOn true;
+                _veh setPosATL [(getPosATL _veh) select 0, (getPosATL _veh) select 1, 300];
+                _veh setVectorDirAndUp [[sin _dir, cos _dir, 0], [0, 0, 1]];
+                _veh setVelocity [(sin _dir) * _spd, (cos _dir) * _spd, 0];
+                _sent = true;
+            };
+            if (!_sent) exitWith {};
             sleep 3;
             _veh allowDamage true;
             // fire at will, the tablet's default: an empty value here made the FSM's setCombatMode throw

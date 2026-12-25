@@ -596,7 +596,8 @@ NEO_fnc_casGunshipPlace = {
 // kept on the plane (NEO_casHeldFuel) and the next task gives it back (cas.fsm, state "_"); the crew stays aboard.
 NEO_fnc_casHoldWhenParked = {
     params ["_veh", "_callsign", "_dir"];
-    if (!(_veh isKindOf "Plane") || {unitIsUAV _veh}) exitWith {};
+    if (!(_veh isKindOf "Plane")) exitWith {};
+    if (unitIsUAV _veh) exitWith { [_veh] call NEO_fnc_casDroneLeft };
     private _said = false;
     while { alive _veh } do {
         sleep 1;
@@ -636,6 +637,89 @@ NEO_fnc_casHoldWhenParked = {
                     };
                 };
             };
+        };
+    };
+};
+
+// Holds a parked drone with an empty tank, as the jets are: what it had is kept (NEO_casHeldFuel), and it gets that back with
+// its next task (cas.fsm, state "_"), when a player takes it, or when it is sent off with a waypoint.
+// Called on the server, for a drone that is local to it and not held yet.
+NEO_fnc_casHoldDrone = {
+    params ["_veh"];
+    _veh setVariable ["NEO_casHeldFuel", fuel _veh, true];
+    _veh allowCrewInImmobile true;
+    _veh setFuel 0;
+    [_veh] spawn {
+        params ["_veh"];
+        private _was = (waypoints group _veh) apply { waypointPosition _x };
+        private _empty = fuel _veh == 0;
+        while { alive _veh && {(_veh getVariable ["NEO_casHeldFuel", -1]) >= 0} } do {
+            isNil {
+                private _kept = _veh getVariable ["NEO_casHeldFuel", -1];
+                if (_kept < 0) exitWith {};
+                if (!isNull ((UAVControl _veh) param [0, objNull])) exitWith {
+                    [_veh] call NEO_fnc_casFuelBack;
+                    // the drone passes to the player's machine about now, so the order can go astray: asked again
+                    // for 10 s while the tank is still empty
+                    [_veh, _kept] spawn {
+                        params ["_veh", "_kept"];
+                        for "_i" from 1 to 20 do {
+                            sleep 0.5;
+                            if (alive _veh && {_kept > 0.02} && {fuel _veh < 0.01} && {(_veh getVariable ["NEO_casHeldFuel", -1]) < 0}) then {
+                                [_veh, _kept] remoteExec ["setFuel", _veh];
+                            };
+                        };
+                    };
+                };
+                // a player can also send it off with a waypoint from the terminal, without taking the controls
+                if (((waypoints group _veh) apply { waypointPosition _x }) findIf { _x distance2D _veh > 50 && {!(_x in _was)} } > -1) exitWith { [_veh] call NEO_fnc_casFuelBack };
+                // Refuelled while held: what a fuel truck pumps in bit by bit is added to what it had, a tank
+                // filled in one go counts as that figure if it is the larger. Then it is emptied again.
+                if (local _veh && {fuel _veh > 0}) then {
+                    private _in = fuel _veh;
+                    if (_empty) then { _veh setVariable ["NEO_casHeldFuel", [(_kept + _in) min 1, _kept max _in] select (_in > 0.1), true] };
+                    _veh setFuel 0;
+                };
+                _empty = fuel _veh == 0;
+            };
+            sleep 0.25;
+        };
+    };
+};
+
+// A parked drone a player took from its stand and left on the ground: its AI rolled off with it (25 Dec). Once nobody flies it,
+// it is stopped where it is. If its AI starts it again, it is held there. One left in the air, one with a task and one the
+// player gave a waypoint are not touched.
+NEO_fnc_casDroneLeft = {
+    params ["_veh"];
+    private _had = false;    // a player has had it
+    private _free = 0;       // checks in a row without a player
+    private _stops = 0;
+    while { alive _veh } do {
+        sleep 0.5;
+        if (!isNull ((UAVControl _veh) param [0, objNull])) then { _had = true; _free = 0; _stops = 0; continue };
+        if (!_had) then { continue };
+        _free = _free + 1;
+        // let go of for a second, and with its landing over (NEO_fnc_casRearmService does the rest until then)
+        if (_free < 2 || {_veh getVariable ["NEO_casRearmCycleActive", false] && {!(_veh getVariable ["ALIVE_cas_parked", false])}}) then { continue };
+        if ((_veh getVariable ["NEO_radioCurrentTask", []]) isNotEqualTo [] || {!isNil { _veh getVariable "NEO_radioCasNewTask" }} || {((getPos _veh) select 2) > 10}) then { _had = false; continue };
+        if ((_veh getVariable ["NEO_casHeldFuel", -1]) >= 0 || {!isTouchingGround _veh} || {(abs speed _veh) > 120} || {!isEngineOn _veh && {(abs speed _veh) < 2}}) then { continue };
+        // waypoint 0 is Combat Support's own, at its stand or where it was parked. Any later one still to come is the player's
+        private _grp = group _veh;
+        private _stand = _veh getVariable ["ALIVE_CombatSupport_Base", getPosATL _veh];
+        if ((waypoints _grp) findIf { (_x select 1) >= currentWaypoint _grp && {(_x select 1) > 0 || {(waypointPosition _x) distance2D _veh > 50 && {(waypointPosition _x) distance2D _stand > 50}}} } > -1) then { continue };
+        // in one go, so that no player can take it and no task can come between the check and the orders
+        isNil {
+            if (!isNull ((UAVControl _veh) param [0, objNull])) exitWith {};
+            if ((_veh getVariable ["NEO_radioCurrentTask", []]) isNotEqualTo [] || {!isNil { _veh getVariable "NEO_radioCasNewTask" }} || {(_veh getVariable ["NEO_casHeldFuel", -1]) >= 0}) exitWith {};
+            // still the player's machine's: these orders only work where its AI is
+            if (!local _veh) exitWith { if (isServer) then { _grp setGroupOwner 2 } };
+            // still rolling with its engine off: no restart, so not counted
+            if (isEngineOn _veh) then { _stops = _stops + 1 };
+            if (_stops > 2) then { [_veh] call NEO_fnc_casHoldDrone };
+            if (waypoints _grp isNotEqualTo []) then { [_grp, 0] setWaypointPosition [getPosATL _veh, 0] };
+            doStop (driver _veh);
+            _veh engineOn false;
         };
     };
 };
