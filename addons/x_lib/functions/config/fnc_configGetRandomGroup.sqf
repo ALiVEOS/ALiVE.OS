@@ -141,12 +141,15 @@ if!(_customGroup) then {
 
     _groups = [];
 
+    // Groups that are never picked at random but are still offered in Player Resupply
+    private _neverRandom = missionNamespace getVariable ["ALiVE_PLACEMENT_RANDOMGROUPBLACKLIST", []];
+
     // ["Config: %1",_typeConfig] call ALIVE_fnc_dump;
 
     for "_i" from 0 to count _typeConfig -1 do {
         _class = _typeConfig select _i;
 
-        if (isClass _class && !((configName _class) in ALiVE_PLACEMENT_GROUPBLACKLIST)) then {
+        if (isClass _class && !((configName _class) in ALiVE_PLACEMENT_GROUPBLACKLIST) && {!((configName _class) in _neverRandom)}) then {
 
             _countUnits = 0;
             for "_y" from 0 to count _class -1 do {

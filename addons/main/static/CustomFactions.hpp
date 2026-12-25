@@ -188,7 +188,7 @@ I_ARVN_mappings = [] call ALIVE_fnc_hashCreate;
 [I_ARVN_mappings, "GroupFactionName", "VN_ARVN"] call ALIVE_fnc_hashSet;
 
 I_ARVN_typeMappings = [] call ALIVE_fnc_hashCreate;
-[O_PAVN_typeMappings, "Air", "vn_i_group_air_army"] call ALIVE_fnc_hashSet;
+[I_ARVN_typeMappings, "Air", "vn_i_group_air_army"] call ALIVE_fnc_hashSet;
 [I_ARVN_typeMappings, "Armored", "vn_i_group_armor_army"] call ALIVE_fnc_hashSet;
 [I_ARVN_typeMappings, "Infantry", "vn_i_group_men_army"] call ALIVE_fnc_hashSet;
 [I_ARVN_typeMappings, "Mechanized", "vn_i_group_mech_army"] call ALIVE_fnc_hashSet;

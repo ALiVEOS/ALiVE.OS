@@ -778,6 +778,21 @@ ALiVE_PLACEMENT_GROUPBLACKLIST = ALiVE_PLACEMENT_CUSTOM_GROUPBLACKLIST +
 ];
 
 /*
+ * Groups never picked at random, so placement does not use them, but still offered in Player Resupply
+ */
+ALiVE_PLACEMENT_RANDOMGROUPBLACKLIST = [
+    // PAVN (O_PAVN), vn_o_group_air_army: jets would be parked in towns and camps, so only the Mi-2 groups (01 to 07) are picked
+    "vn_o_group_air_08",
+    "vn_o_group_air_09",
+    "vn_o_group_air_10",
+    "vn_o_group_air_11", // MiG-19, four in each group above
+    "vn_o_group_air_12",
+    "vn_o_group_air_13",
+    "vn_o_group_air_14",
+    "vn_o_group_air_15" // MiG-21, four in each group from 12
+];
+
+/*
  * Mil placement ambient vehicles for sides
  */
 
