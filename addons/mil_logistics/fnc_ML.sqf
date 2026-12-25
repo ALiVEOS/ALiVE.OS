@@ -7671,6 +7671,13 @@ switch(_operation) do {
                 ([_x, 30] call _spot) params ["_pos", "_dir"];
                 private _o = createVehicle [_x, _pos, [], 0, "NONE"];
                 _o setDir _dir;
+                // the engine makes a static weapon over a metre up, and dropped on a slope the launchers fell over (#1348)
+                if (_o isKindOf "StaticWeapon") then {
+                    private _at = getPosATL _o;
+                    _o setVectorUp (surfaceNormal _at);
+                    _o setPosATL [_at select 0, _at select 1, 0.05];
+                    _o setVelocity [0, 0, 0];
+                };
                 // Recycle at a hub clears it; the crates are paid for together, so nothing comes back
                 _o setVariable ["ALiVE_hub_made", [[_logic, "registryID"] call MAINCLASS, _faction, 0], true];
                 [_o] call _keep;

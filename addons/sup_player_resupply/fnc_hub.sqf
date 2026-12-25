@@ -1182,7 +1182,12 @@ switch (_op) do {
             if ({ (_fm select _x) findIf { !(call _isPair) } > -1 } count [2, 3, 4, 5, 6, 7, 8] > 0) exitWith { "a malformed request" };
             if ({ (_fm select _x) findIf { !((_x param [1, 0]) isEqualType []) } > -1 } count [6, 7, 8] > 0) exitWith { "a malformed request" };
             if (count (_fm select 1) > 30) exitWith { "over the load of crates and stores" };
-            if ((_fm select 1) findIf { _x isKindOf "Man" || {_x isKindOf "LandVehicle"} || {_x isKindOf "Air"} || {_x isKindOf "Ship"} } > -1) exitWith { "a vehicle or soldier among the crates" };
+            // a static weapon is a land vehicle to the engine, but the tablet sends it with the defence stores, so it may be
+            // here (#1348). One that can be driven counts as a vehicle
+            if ((_fm select 1) findIf {
+                _x isKindOf "Man" || {_x isKindOf "Air"} || {_x isKindOf "Ship"}
+                || {_x isKindOf "LandVehicle" && {!(_x isKindOf "StaticWeapon") || {getNumber (configFile >> "CfgVehicles" >> _x >> "hasDriver") > 0}}}
+            } > -1) exitWith { "a vehicle or soldier among the crates" };
             if ((_fm select 2) findIf { !((_x select 0) isKindOf "AllVehicles") || {(_x select 0) isKindOf "Man"} } > -1) exitWith { "something other than a vehicle among the vehicles" };
             if ({ (_fm select _x) findIf { !((_x select 0) isKindOf "Man") } > -1 } count [3, 4, 5] > 0) exitWith { "something other than a soldier among the soldiers" };
 
