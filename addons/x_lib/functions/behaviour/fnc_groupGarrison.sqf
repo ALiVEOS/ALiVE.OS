@@ -97,6 +97,10 @@ if !(isNil "_profileID") then {
 
 if (count _units < 2) exitwith {};
 
+// A post at a roadblock is remembered on the man, and ALIVE_fnc_removeComposition lets him go by it. Sent to a new
+// place he has left it, and only a new post at a roadblock sets it again. A lone man above keeps his: he is sent nowhere.
+{ _x setVariable ["ALiVE_garrisonSpot", nil] } forEach _units;
+
 call ALiVE_fnc_staticDataHandler;
 
 // Areas no garrison may put anyone in, from the placement modules' Garrison Area Blacklist,
