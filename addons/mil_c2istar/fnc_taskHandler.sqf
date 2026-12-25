@@ -2330,7 +2330,13 @@ switch (_operation) do {
                 } forEach _managedTasksToRemove;
 
                 if (count (_managedTasks select 1) > 0) then {
-                    // for each of the tasks
+                    // Each task is checked in its own script and waited for: a script error in one check (a group
+                    // record read while it was being cleared, #1339) ends that check only. The other tasks are still
+                    // checked in the same pass, and the task itself again in the next one.
+                    {
+                    private _check = [_logic, _debug, _managedTaskParams, _x] spawn {
+                    params ["_logic", "_debug", "_managedTaskParams", "_managedTaskID"];
+                    // a loop of one, for the continues below
                     {
                         private _taskID = _x;
                         private _mainTask = [_logic, "getTask", _taskID] call MAINCLASS;
@@ -2376,9 +2382,11 @@ switch (_operation) do {
                                 {
                                     private _p = _x;
                                     private _pid = [_p, "profileID", ""] call ALIVE_fnc_hashGet;
-                                    private _d = ([_p, "position", [0,0,0]] call ALIVE_fnc_hashGet) distance2D _taskPos;
+                                    private _pPos = [_p, "position", [0,0,0]] call ALIVE_fnc_hashGet;
+                                    // a record being cleared has no usable position or type: passed over, as the task is asked for only once
+                                    private _d = if (_pPos isEqualType []) then { _pPos distance2D _taskPos } else { 1e9 };
                                     if (_d < _bestDist
-                                        && {[_p, "type", ""] call ALIVE_fnc_hashGet == "entity"}
+                                        && {([_p, "type", ""] call ALIVE_fnc_hashGet) isEqualTo "entity"}
                                         && {!([_p, "isPlayer", false] call ALIVE_fnc_hashGet)}
                                         && {!([_p, "busy", false] call ALIVE_fnc_hashGet)}
                                         && {!(!isNil "ALIVE_profileStationary" && {[ALIVE_profileStationary, _pid, false] call ALIVE_fnc_hashGet})}
@@ -2502,6 +2510,9 @@ switch (_operation) do {
                                 };
                             };
                         };
+                    } forEach [_managedTaskID];
+                    };
+                    waitUntil { scriptDone _check };
                     } forEach (_managedTasks select 2);
                 } else {
                     private _autoGenerateSides = [_logic, "autoGenerateSides", ["", [], [], ""]] call ALIVE_fnc_hashGet;
@@ -2510,7 +2521,7 @@ switch (_operation) do {
 
                     {
                         private _taskSide = _x;
-                        private _taskSideData = [_autoGenerateSides, _taskSide] call ALiVE_fnc_HashGet;
+                        private _taskSideData = [_autoGenerateSides, _taskSide, ["None", ""]] call ALiVE_fnc_HashGet;
 
                         if (_taskSideData select 0 == "Constant") then {
                             _anyConstant = true;
@@ -2524,7 +2535,9 @@ switch (_operation) do {
                                 private _taskFaction = faction ([_requestPlayerID] call ALIVE_fnc_getPlayerByUID);
 
                                 private _generate = [format ["%1_%2", _taskSide, time], _requestPlayerID, _taskSide, _taskFaction, _taskEnemyFaction, _taskSideData select 0];
-                                [_logic,"autoGenerateTasks",_generate] call MAINCLASS;
+                                // on its own for the same reason as the checks above
+                                private _making = [_logic, _generate] spawn { params ["_logic", "_generate"]; [_logic, "autoGenerateTasks", _generate] call MAINCLASS };
+                                waitUntil { scriptDone _making };
 
                                 _generatedTasks = _generatedTasks + 1;
                             };

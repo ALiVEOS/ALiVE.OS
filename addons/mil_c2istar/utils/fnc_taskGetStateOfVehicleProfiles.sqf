@@ -19,6 +19,7 @@ See Also:
 
 Author:
 ARJay
+Jman
 ---------------------------------------------------------------------------- */
 
 private ["_taskProfiles","_profiles","_state","_vehicleProfile","_active","_vehicle"];
@@ -32,15 +33,18 @@ _state = [] call ALIVE_fnc_hashCreate;
 {
     _vehicleProfile = [ALIVE_profileHandler, "getProfile", _x] call ALIVE_fnc_profileHandler;
 
-    if!(isNil "_vehicleProfile") then {
+    // a record that is being cleared while it is read has no true or false here: that vehicle is on its way out,
+    // so it is left out like one that is already gone (#1339)
+    _active = if (isNil "_vehicleProfile") then { 0 } else { (_vehicleProfile select 2) param [1, 0] };
 
-        _active = _vehicleProfile select 2 select 1;
+    if (_active isEqualType true) then {
 
         _profiles pushback _vehicleProfile;
 
         if(_active) then {
 
-            _vehicle = _vehicleProfile select 2 select 10;
+            _vehicle = (_vehicleProfile select 2) param [10, objNull];
+            if !(_vehicle isEqualType objNull) then { _vehicle = objNull };
 
             if(alive _vehicle) then {
 

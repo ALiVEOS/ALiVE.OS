@@ -474,20 +474,24 @@ switch(_operation) do {
         private _profiles = [ALIVE_profileHandler, "profiles"] call ALIVE_fnc_hashGet;
         {
             private _profile = _x;
-            if (([_profile,"type",""] call ALiVE_fnc_hashGet) == "vehicle") then {
+            // A record that is damaged, or being cleared by another script while it is read, can hand back a value of
+            // the wrong type. It is skipped, so the guns listed after it are still found (#1339)
+            if (([_profile,"type",""] call ALiVE_fnc_hashGet) isEqualTo "vehicle") then {
                 private _class = [_profile,"vehicleClass",""] call ALiVE_fnc_hashGet;
+                if !(_class isEqualType "") then { _class = "" };
 
                 private _classMissile = _class != "" && {_missileOn} && {[_class, "isLauncher"] call ALIVE_fnc_missileArtillery};
 
                 if (_class != "" && {_classMissile || {[_class] call ALIVE_fnc_isArtillery}}) then {
                     private _entities = [_profile,"entitiesInCommandOf",[]] call ALiVE_fnc_hashGet;
+                    if !(_entities isEqualType []) then { _entities = [] };
 
                     // static weapons (towed guns, mortars) have no driver seat,
                     // so their crew never counts as "commanding" - derive the
                     // crew entity from the vehicle's assignment keys instead
                     if (count _entities == 0) then {
                         private _assignments = [_profile,"vehicleAssignments",[[],[],[]]] call ALiVE_fnc_hashGet;
-                        if (_assignments isEqualType [] && {count _assignments > 1} && {count (_assignments select 1) > 0}) then {
+                        if (_assignments isEqualType [] && {count _assignments > 1} && {(_assignments select 1) isEqualType []} && {count (_assignments select 1) > 0}) then {
                             _entities = +(_assignments select 1);
                         };
                     };
@@ -509,15 +513,15 @@ switch(_operation) do {
                             private _entityProfile = [ALIVE_profileHandler, "getProfile", _entityID] call ALIVE_fnc_profileHandler;
 
                             // only batteries of the sides this module serves
-                            if (!isNil "_entityProfile" && {
-                                [_logic,"sideInScope", [_entityProfile,"side",""] call ALiVE_fnc_hashGet] call MAINCLASS
-                            }) then {
+                            private _crewSide = if (isNil "_entityProfile") then { 0 } else { [_entityProfile,"side",""] call ALiVE_fnc_hashGet };
+                            if (_crewSide isEqualType "" && {[_logic,"sideInScope", _crewSide] call MAINCLASS}) then {
                                 // same static-weapon caveat as above: fall back
                                 // to the entity's assignment keys (vehicle IDs)
                                 private _candidateVehicles = if (_crewless) then { [_entityID] } else { [_entityProfile,"vehiclesInCommandOf",[]] call ALiVE_fnc_hashGet };
+                                if !(_candidateVehicles isEqualType []) then { _candidateVehicles = [] };
                                 if (count _candidateVehicles == 0) then {
                                     private _eAssignments = [_entityProfile,"vehicleAssignments",[[],[],[]]] call ALiVE_fnc_hashGet;
-                                    if (_eAssignments isEqualType [] && {count _eAssignments > 1}) then {
+                                    if (_eAssignments isEqualType [] && {count _eAssignments > 1} && {(_eAssignments select 1) isEqualType []}) then {
                                         _candidateVehicles = +(_eAssignments select 1);
                                     };
                                 };
@@ -527,7 +531,7 @@ switch(_operation) do {
                                     if (!isNil "_vp") then {
                                         private _vc = [_vp,"vehicleClass",""] call ALiVE_fnc_hashGet;
                                         // a battery is all launchers or all guns: each kind fires its own way
-                                        if (_vc != "" && {if (_classMissile) then { [_vc, "isLauncher"] call ALIVE_fnc_missileArtillery } else { [_vc] call ALIVE_fnc_isArtillery }}) then {
+                                        if (_vc isEqualType "" && {_vc != ""} && {if (_classMissile) then { [_vc, "isLauncher"] call ALIVE_fnc_missileArtillery } else { [_vc] call ALIVE_fnc_isArtillery }}) then {
                                             _vehicleIDs pushBack _x;
                                         };
                                     };
@@ -592,7 +596,7 @@ switch(_operation) do {
                                     private _record = [] call ALIVE_fnc_hashCreate;
                                     [_record,"entityID",_entityID] call ALiVE_fnc_hashSet;
                                     [_record,"vehicleIDs",_vehicleIDs] call ALiVE_fnc_hashSet;
-                                    [_record,"side",[_entityProfile,"side",""] call ALiVE_fnc_hashGet] call ALiVE_fnc_hashSet;
+                                    [_record,"side",_crewSide] call ALiVE_fnc_hashSet;
                                     [_record,"faction",[_entityProfile,"faction",""] call ALiVE_fnc_hashGet] call ALiVE_fnc_hashSet;
                                     [_record,"kind",_kind] call ALiVE_fnc_hashSet;
                                     [_record,"maxRange",_range] call ALiVE_fnc_hashSet;
@@ -609,7 +613,8 @@ switch(_operation) do {
                                     // battery with crew < guns is short a gunner somewhere
                                     private _crewCount = [_entityProfile,"unitCount",0] call ALiVE_fnc_hashGet;
                                     if !(_crewCount isEqualType 0) then {
-                                        _crewCount = count ([_entityProfile,"units",[]] call ALiVE_fnc_hashGet);
+                                        private _crewUnits = [_entityProfile,"units",[]] call ALiVE_fnc_hashGet;
+                                        _crewCount = if (_crewUnits isEqualType []) then { count _crewUnits } else { 0 };
                                     };
                                     [_record,"crewCount",_crewCount] call ALiVE_fnc_hashSet;
 
@@ -904,10 +909,19 @@ switch(_operation) do {
                     // placements and editor batteries are picked up. Sides are
                     // re-resolved first so late-inited or re-synced commanders
                     // are honoured.
+                    // This and the rest of the pass each run in their own script and are waited for: a script error
+                    // (a group record read while it was being cleared, #1339) ends that part of this pass only
                     if (_tick mod 8 == 0) then {
-                        [_logic,"resolveSides"] call ALIVE_fnc_MilArtillery;
-                        [_logic,"buildRegistry"] call ALIVE_fnc_MilArtillery;
+                        private _scan = [_logic] spawn {
+                            params ["_logic"];
+                            [_logic,"resolveSides"] call ALIVE_fnc_MilArtillery;
+                            [_logic,"buildRegistry"] call ALIVE_fnc_MilArtillery;
+                        };
+                        waitUntil { scriptDone _scan };
                     };
+
+                    private _pass = [_logic, _tick] spawn {
+                    params ["_logic", "_tick"];
 
                     // one settings line per module, once the served sides are known
                     if (_tick == 0 && {[_logic, "debug"] call ALIVE_fnc_MilArtillery}) then {
@@ -977,6 +991,8 @@ switch(_operation) do {
                             _resupplying = _resupplying + 1;
                         };
                     } forEach _registry;
+                    };
+                    waitUntil { scriptDone _pass };
 
                     _tick = _tick + 1;
                     uiSleep (15 + random 10);
@@ -1468,9 +1484,10 @@ switch(_operation) do {
         private _sideObj = [_sideText] call ALIVE_fnc_sideTextToObject;
         private _ffBlocked = false;
         {
-            if (!_ffBlocked && {_x isEqualType []} && {(([_x,"type",""] call ALiVE_fnc_hashGet) == "entity" || {([_x,"type",""] call ALiVE_fnc_hashGet) == "vehicle" && {([_x,"entitiesInCommandOf",[]] call ALiVE_fnc_hashGet) isNotEqualTo [] || {([_x,"entitiesInCargoOf",[]] call ALiVE_fnc_hashGet) isNotEqualTo []}}})}) then {
+            if (!_ffBlocked && {_x isEqualType []} && {(([_x,"type",""] call ALiVE_fnc_hashGet) isEqualTo "entity" || {([_x,"type",""] call ALiVE_fnc_hashGet) isEqualTo "vehicle" && {([_x,"entitiesInCommandOf",[]] call ALiVE_fnc_hashGet) isNotEqualTo [] || {([_x,"entitiesInCargoOf",[]] call ALiVE_fnc_hashGet) isNotEqualTo []}}})}) then {
                 private _pPos = [_x,"position",[0,0,0]] call ALiVE_fnc_hashGet;
-                if (_pPos distance2D _targetPos < _ffRadius) then {
+                // a damaged record's position is no position: skipped, like the registry does (#1339)
+                if (_pPos isEqualType [] && {_pPos distance2D _targetPos < _ffRadius}) then {
                     private _pSide = [_x,"side",""] call ALiVE_fnc_hashGet;
                     private _pSideObj = if (_pSide isEqualType west) then { _pSide } else { [_pSide] call ALIVE_fnc_sideTextToObject };
                     if ([_pSideObj, _sideObj] call BIS_fnc_sideIsFriendly) then { _ffBlocked = true; };

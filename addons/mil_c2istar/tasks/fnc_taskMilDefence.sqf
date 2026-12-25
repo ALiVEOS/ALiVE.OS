@@ -442,6 +442,9 @@ switch (_taskState) do {
 
                 _position = (_anchor getPos [(random 200), (random 200)]);
                 _profiles = [_x, _position, random(360), true, _enemyFaction, true] call ALIVE_fnc_createProfilesFromGroupConfig;
+                // no group could be made: skipped, there is nothing to give waypoints to. The rest of the wave came
+                // without this too, but each such group logged three script errors (#1339)
+                if (_profiles isEqualTo []) then { continue };
                 // a task's own men are never Outbreak zombies, whatever their faction
                 { [_x, "noZombie", true] call ALIVE_fnc_hashSet } forEach _profiles;
                 // a wave is left out of simulated combat for 15 minutes, or until players are near enough for it to
@@ -505,6 +508,7 @@ switch (_taskState) do {
 
                     _position = (_anchor getPos [(random 200), (random 200)]);
                     _profiles = [_x, _position, random(360), true, _enemyFaction, true] call ALIVE_fnc_createProfilesFromGroupConfig;
+                    if (_profiles isEqualTo []) then { continue }; // as above
                     // a task's own men are never Outbreak zombies, whatever their faction
                     { [_x, "noZombie", true] call ALIVE_fnc_hashSet } forEach _profiles;
                     // a wave is left out of simulated combat for 15 minutes, or until players are near enough for it to

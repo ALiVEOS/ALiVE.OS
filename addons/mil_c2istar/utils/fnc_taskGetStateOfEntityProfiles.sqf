@@ -33,15 +33,18 @@ _state = [] call ALIVE_fnc_hashCreate;
 {
     _entityProfile = [ALIVE_profileHandler, "getProfile", _x] call ALIVE_fnc_profileHandler;
 
-    if!(isNil "_entityProfile") then {
+    // a record that is being cleared while it is read has no true or false here: that group is on its way out,
+    // so it is left out like one that is already gone (#1339)
+    _active = if (isNil "_entityProfile") then { 0 } else { (_entityProfile select 2) param [1, 0] };
 
-        _active = _entityProfile select 2 select 1;
+    if (_active isEqualType true) then {
 
         _profiles pushback _entityProfile;
 
         if(_active) then {
 
-            _units = _entityProfile select 2 select 21;
+            _units = (_entityProfile select 2) param [21, []];
+            if !(_units isEqualType []) then { _units = [] };
 
             {
 
