@@ -452,7 +452,9 @@ switch(_operation) do {
                                         _ordnance = [_he,_illum,_smoke,_wp,_guided,_cluster,_lg,_mine,_atmine, _rockets];
                                         _code = _entry getvariable ["CS_CODE",""];
                                         _code = [_code,"this","(_this select 0)"] call CBA_fnc_replace;
-                                        _artyArray = [_position,_class, _callsign,3,_ordnance,_code];
+                                        // the gun itself last, as below; no Military Logistics and no relocating, as before
+                                        _artyArray = [_position,_class, _callsign,3,_ordnance,_code,0,0,0,_entry];
+                                        _entry setVariable ["ALiVE_CS_placedFor_ARTY", toUpper _callsign];
                                         _artyArrays pushback _artyArray;
                                     };
                                     default {
@@ -748,7 +750,7 @@ switch(_operation) do {
                                     // builder below has its own case for them, so they pass too; the
                                     // vehicle check alone threw them out with a log line.
                                     if (isClass (configFile >> "CfgVehicles" >> _class) || {_class in ["BUS_Support_Mort","BUS_MotInf_MortTeam","OIA_MotInf_MortTeam","OI_support_Mort","HAF_MotInf_MortTeam","HAF_Support_Mort"]}) then {
-                                        _artyArray = [_position,_class, _callsign,3,_ordnance,_code,_artyLogistics,_artyLogisticsSource,_artyRelocate];
+                                        _artyArray = [_position,_class, _callsign,3,_ordnance,_code,_artyLogistics,_artyLogisticsSource,_artyRelocate,_gun];
                                         _artyArrays pushback _artyArray;
                                     } else {
                                         [
@@ -1276,8 +1278,12 @@ switch(_operation) do {
                             // placed on it, or moved since the load put it back
                             // 60 m: each gun goes 15 m from the battery, and up to 40 m further when its spot is taken, as the old
                             // copies took them; two batteries can share the ground (Kellys Heroes: FOX SEVEN and EIGHT, 50 m across)
-                            if (!isNil "ALiVE_SYS_LOGISTICS") then {
-                                waitUntil { sleep 1; (missionNamespace getVariable ["ALiVE_sys_logistics_LOADED", false]) isEqualTo true || {time > 180} };
+                            // a synced gun is waited for longer: its base is where the load puts it (#1343)
+                            private _syncedGun = _x param [9, objNull];
+                            private _loadBy = [180, 600] select (!isNull _syncedGun);
+                            // turned off, Player Logistics loads nothing and there is nothing to wait for
+                            if (!isNil "ALiVE_SYS_LOGISTICS" && {!((ALiVE_SYS_LOGISTICS getVariable ["DISABLELOG", false]) isEqualTo true)}) then {
+                                waitUntil { sleep 1; (missionNamespace getVariable ["ALiVE_sys_logistics_LOADED", false]) isEqualTo true || {time > _loadBy} };
                                 private _old = (nearestObjects [_pos, [_class], 60]) select {
                                     private _id = _x getVariable ["ALiVE_sys_logistics_ID", ""];
                                     private _rec = if (_id isEqualType "" && {_id != ""} && {!isNil "ALiVE_sys_logistics_STORE"}) then { [ALiVE_sys_logistics_STORE, _id] call ALiVE_fnc_HashGet } else { nil };
@@ -1306,6 +1312,13 @@ switch(_operation) do {
                             };
 
                             _veh = nearestObjects [_pos, [_class], 5];
+                            // the gun synced to the module, wherever it stands: the load above can have moved it to its saved spot since
+                            // its position was read. Not found there, a new battery was built beside it. Where it stands is its base, as
+                            // when it relocates (#1343)
+                            if (!isNull _syncedGun && {alive _syncedGun}) then {
+                                _veh = [_syncedGun];
+                                _pos = getPosATL _syncedGun; _pos set [2, 0];
+                            };
                             
     
                              if (_class == "SPE_leFH18" && _side != playerSide) then {
@@ -1485,6 +1498,8 @@ switch(_operation) do {
                                 private _emplaced = _veh isKindOf "StaticWeapon";
                                 {
                                     private _v = vehicle _x;
+                                    // one of a synced gun's battery is saved as the gun is (#1343)
+                                    if (!isNull _syncedGun && {!(_v isKindOf "CAManBase")}) then { _v setVariable ["ALiVE_CS_syncedGroup", true] };
                                     // Every member keeps the lock and the flag, counted or not: the AI
                                     // Distributor hands a group to a headless client when any member's
                                     // vehicle lacks the flag, and the battery can't fire from there.

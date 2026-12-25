@@ -1,6 +1,9 @@
 #include "\x\alive\addons\sys_logistics\script_component.hpp"
 // cargo, fuel and damage in one value: a save takes an object whose value has changed since it was last saved (#1202)
 #define OBJ_PRINT(OBJ) (hashValue [getItemCargo OBJ, getMagazineCargo OBJ, getWeaponCargo OBJ, getBackpackCargo OBJ, round (fuel OBJ * 100), round (damage OBJ * 100)])
+// the marks Combat Support sets on what its modules list: an Eden vehicle doesn't answer with its sync itself (#1343).
+// Never give it _x: findIf has its own
+#define CS_SYNCED(OBJ) ((["ALiVE_CS_syncedFor", "ALiVE_CS_placedFor_CAS", "ALiVE_CS_placedFor_TRANS", "ALiVE_CS_placedFor_ARTY", "ALiVE_CS_syncedGroup"] findIf { !isNil {OBJ getVariable _x} }) > -1)
 SCRIPT(logistics);
 
 /* ----------------------------------------------------------------------------
@@ -458,6 +461,13 @@ switch (_operation) do {
                         [_args,QGVAR(TAKEN)] call ALiVE_fnc_HashRem;
                     };
 
+                    //Combat Support's own, placed in Eden and synced to it: lost, it comes back as the mission has it (#1343)
+                    if (CS_SYNCED(_aceObject) && {!((_x getVariable ["ALiVE_CS_takenByPlayers", false]) isEqualTo true)}) then {
+                        [_args,QGVAR(CSASSET),true] call ALiVE_fnc_HashSet;
+                    } else {
+                        [_args,QGVAR(CSASSET)] call ALiVE_fnc_HashRem;
+                    };
+
                     //The sides a vehicle has had (#1202): the side it first belonged to, its last AI crew's and its last crew's
                     //(War Room). A load gave a vehicle players took from the AI back with none, so it read as civilian
                     private _sides = [_x getVariable ["ALiVE_originalSide", ""], _x getVariable ["ALiVE_lastCrewSide", ""], _x getVariable ["ALiVE_WR_lastSide", ""]];
@@ -548,8 +558,15 @@ switch (_operation) do {
                 // a Logistics Hub's own crate, which the hub makes again; a hub a Zeus set on an object already there (1) is not
                 || {(_o getVariable ["ALiVE_hub_zeus", 0]) in [2, 3]};
             // the start mark alone can't tell: on a dedicated server postInit can run after a module has made its
-            // objects (Combat Support's guns at 11 s, 9 Dec), so an Eden vehicle is told by its sync to the module
-            if (_owned) exitWith { _result = _tookIt || {_start && {(synchronizedObjects _o) isNotEqualTo []}} };
+            // objects (Combat Support's guns at 11 s, 9 Dec), so an Eden vehicle is told by its sync to the module.
+            // The sync is held by the module alone: an empty Eden vehicle and its crew answer with nothing (#1343), so
+            // the marks Combat Support sets on what its modules list are read too. A replacement it makes has none
+            if (_owned) exitWith {
+                _result = _tookIt || {_start && {
+                    (synchronizedObjects _o) isNotEqualTo []
+                    || {CS_SYNCED(_o)}
+                }};
+            };
             private _bought = _o getVariable ["ALiVE_recruitedVehicleBy", ""];
             _result = _start || {_tookIt}
                 || {(_o getVariable [QGVAR(MADE), false]) isEqualTo true}
@@ -1736,9 +1753,13 @@ switch (_operation) do {
                             default {
                                 // only what has moved or changed: taking every object's cargo and damage again would lengthen
                                 // each save. A crate filled or emptied where it stands kept its old cargo in the save (#1202)
+                                private _entity = _x;
                                 private _rec = [GVAR(STORE), _id] call ALiVE_fnc_HashGet;
                                 private _was = if (isNil "_rec") then { [] } else { [_rec, QGVAR(POSITION), []] call ALiVE_fnc_HashGet };
                                 if (!(_was isEqualType []) || {count _was < 3} || {(_was distance (getPosATL _x)) > 0.5} || {(_x getVariable [QGVAR(PRINT), ""]) != OBJ_PRINT(_x)}
+                                    // or it is Combat Support's and its record, from an older save, doesn't say so (#1343)
+                                    || {CS_SYNCED(_entity) && {!((_x getVariable ["ALiVE_CS_takenByPlayers", false]) isEqualTo true)}
+                                        && {!((str ([_rec, QGVAR(CSASSET), false] call ALiVE_fnc_HashGet)) in ["true", """true"""])}}
                                     // or the record is another object's, and this one has none
                                     || {!((_x getVariable [QGVAR(EDITOR), false]) isEqualTo true) && {[_logic, "keyTaken", _x] call ALiVE_fnc_logistics}}) then { _fresh pushBack _x };
                             };
@@ -2014,7 +2035,11 @@ switch (_operation) do {
                         //Decided here, before the move below: once moved to its saved spot, an object players moved more
                         //than 50 m last session read as moved this session too, and the reset pass skipped its cargo,
                         //fuel and damage (#1202)
+                        //One lost last session isn't moved to where its wreck lay: the reset pass takes it away, or leaves it as
+                        //the mission has it if it is Combat Support's (#1343)
+                        private _lost = ([_args,QGVAR(DAMAGE),0] call ALiVE_fnc_HashGet) isEqualTo 1;
                         if ((_x distance2D (_x getVariable [QGVAR(STARTPOS), getPosATL _x])) <= 50) then {
+                            if (_lost) exitWith {};
                             if (isDamageAllowed _x && {!(_x isKindOf "Man")}) then { _x allowDamage false; _x setVariable [QGVAR(LOADHELD), true] };
                             _x setposATL ([_args,QGVAR(POSITION)] call ALiVE_fnc_HashGet);
                             _x setVectorDirAndUp ([_args,QGVAR(VECDIRANDUP)] call ALiVE_fnc_HashGet);
@@ -2258,9 +2283,13 @@ switch (_operation) do {
                     private _csTypes = ["alive_sup_cas","alive_sup_transport","alive_sup_ground","alive_sup_artillery"];
                     private _csSynced = [];
                     { { _csSynced append (synchronizedObjects _x) } forEach (allMissionObjects _x) } forEach _csTypes;
-                    if ((([_veh] + crew _veh) findIf {
+                    //or its record says it was one: synced to the main module, or another gun of a synced gun's group (#1343)
+                    private _asset = [_args,QGVAR(CSASSET),false] call ALiVE_fnc_HashGet;
+                    if (_asset isEqualType "") then { _asset = (toLower _asset) in ["true", "1"] };
+                    if (_asset isEqualType 0) then { _asset = _asset != 0 };
+                    if (_asset isEqualTo true || {(([_veh] + crew _veh) findIf {
                         _x in _csSynced || {((synchronizedObjects _x) findIf { (toLower typeOf _x) in _csTypes }) > -1}
-                    }) > -1) then { _args = nil };
+                    }) > -1}) then { _args = nil };
                 };
 
                 if !(isnil "_args") then {
@@ -2530,6 +2559,8 @@ switch (_operation) do {
                 [QGVAR(RECRUITCOST),"ASL_RC"],
                 // a Combat Support transport players took (#1202)
                 [QGVAR(TAKEN),"ASL_TK"],
+                // a vehicle placed in Eden and synced to Combat Support (#1343)
+                [QGVAR(CSASSET),"ASL_CS"],
                 // the sides it has had: first, last AI crew, last crew (#1202)
                 [QGVAR(SIDES),"ASL_SD"],
                 // paint and fitted parts from the Garage (#1104)
