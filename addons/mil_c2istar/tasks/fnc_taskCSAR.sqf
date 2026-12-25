@@ -1504,10 +1504,17 @@ switch (_taskState) do {
                     [group _caller, _prevLeader] remoteExecCall ["selectLeader", _prevLeader];
                     ["pilotRelease", "", [_target], [], false] call ALIVE_fnc_taskCSAR;
 
+                    // the task wants the whole crew, so say how many are still out there (#1341)
+                    private _more = {
+                        _x != _target && {alive _x}
+                        && {(_x getVariable ["ALIVE_csarTaskID", ""]) == (_target getVariable ["ALIVE_csarTaskID", ""])}
+                        && {(_x getVariable ["ALIVE_csarTaskID", ""]) != ""}
+                        && {!(_x getVariable ["ALIVE_csarRescued", false]) || {((units group _x) findIf {isPlayer _x}) < 0}}
+                    } count allUnits;
                     if (_prisoner) then {
-                        ["Capture", format ["You have detained %1!", name _target]] call ALIVE_fnc_taskSubtitle;
+                        ["Capture", format [["You have detained %1!", "You have detained %1! Pilots still to detain: %2."] select (_more > 0), name _target, _more]] call ALIVE_fnc_taskSubtitle;
                     } else {
-                        ["Rescue", format ["You have rescued %1!", name _target]] call ALIVE_fnc_taskSubtitle;
+                        ["Rescue", format [["You have rescued %1!", "You have rescued %1! Crew still to pick up: %2."] select (_more > 0), name _target, _more]] call ALIVE_fnc_taskSubtitle;
                     };
                 },
                 {},
@@ -1603,7 +1610,7 @@ switch (_taskState) do {
 
                     private _chat = +([_currentTaskDialog,"chat_update"] call ALIVE_fnc_hashGet);
                     private _message = +(_chat select 1);
-                    _message set [1, format [_message select 1, mapGridPosition ([_params, "searchCentre", _crash] call ALIVE_fnc_hashGet)]];
+                    _message set [1, format [_message select 1, mapGridPosition ([_params, "searchCentre", _crash] call ALIVE_fnc_hashGet), count _alive]];
                     _chat set [1, _message];
                     private _updateDialog = +_currentTaskDialog;
                     [_updateDialog, "chat_update", _chat] call ALIVE_fnc_hashSet;
@@ -1702,7 +1709,7 @@ switch (_taskState) do {
                 if (!([_params, "pilotFound", false] call ALIVE_fnc_hashGet) && {[_position,_taskPlayers,500] call ALIVE_fnc_taskHavePlayersReachedDestination}) then {
                     private _chat = +([_currentTaskDialog,"chat_update"] call ALIVE_fnc_hashGet);
                     private _message = _chat select 0;
-                    _message set [1, format [_message select 1, mapGridPosition _position]];
+                    _message set [1, format [_message select 1, mapGridPosition _position, count _pilots]];
                     _chat set [0, _message];
                     private _updateDialog = +_currentTaskDialog;
                     [_updateDialog, "chat_update", _chat] call ALIVE_fnc_hashSet;
@@ -1757,11 +1764,23 @@ switch (_taskState) do {
                 } else {
                     private _found = [_params, "pilotFound", false] call ALIVE_fnc_hashGet;
                     private _left = _pilots select {!(_x getVariable ["ALIVE_csarRescued", false])};
-                    private _near = [_position, _taskPlayers] call _fnc_nearestPlayer;
+                    // the player nearest to any of those not taken
+                    private _near = selectMin (_left apply {[getPosATL _x, _taskPlayers] call _fnc_nearestPlayer});
+                    // some taken, and nobody near the others any more: HQ says so, once for each number left (#1341)
+                    if (_near > 300 && {count _left < count _pilots} && {([_params, "remindedLeft", 0] call ALIVE_fnc_hashGet) != count _left}) then {
+                        [_params, "remindedLeft", count _left] call ALIVE_fnc_hashSet;
+                        if ("chat_remaining" in (_currentTaskDialog select 1)) then {
+                            private _chat = +([_currentTaskDialog, "chat_remaining"] call ALIVE_fnc_hashGet);
+                            (_chat select 0) set [1, format [(_chat select 0) select 1, mapGridPosition (_left select 0), count _left]];
+                            private _reminder = +_currentTaskDialog;
+                            [_reminder, "chat_remaining", _chat] call ALIVE_fnc_hashSet;
+                            ["chat_remaining", _reminder, _taskSide, _taskPlayers] call ALIVE_fnc_taskCreateRadioBroadcastForPlayers;
+                        };
+                    };
                     [_params, ["Rescue", _found, _near < 0, _left], [
                         "C2ISTAR - Task CSAR - %1 Rescue: %2 of %3 crew taken, waiting for a player (nearest %4) %5: %6", _rootID, (count _pilots) - (count _left), count _pilots,
                         [format ["%1 m", _near], "none in the game"] select (_near < 0),
-                        ["to come within 500 m of the crew", "to use the hold action on each of these"] select _found, [_left, _position] call _fnc_crewReport
+                        ["to come within 500 m of the crew", "to use the hold action on each of these"] select _found, [_left, getPosATL (_left select 0)] call _fnc_crewReport
                     ]] call _fnc_waiting;
                 };
             };

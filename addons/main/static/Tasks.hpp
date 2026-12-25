@@ -255,7 +255,7 @@
 		[_taskData,"title","Search the Crash Site"] call ALIVE_fnc_hashSet;
 		[_taskData,"description","%1 has gone down near %2. Get to the crash site and find out what happened to the crew."] call ALIVE_fnc_hashSet;
 		[_taskData,"chat_start",[["HQ","%1 is down near %2. Get to the crash site and find out what happened to the crew."],["PLAYERS","Roger, moving to the crash site"]]] call ALIVE_fnc_hashSet;
-		[_taskData,"chat_update",[["PLAYERS","At the crash site. Nobody in the wreck, the crew got out, Over"],["HQ","Copy. Their beacon puts them within 500 metres of grid %1. Find them, Out"]]] call ALIVE_fnc_hashSet;
+		[_taskData,"chat_update",[["PLAYERS","At the crash site. Nobody in the wreck, the crew got out, Over"],["HQ","Copy. Their beacon puts them within 500 metres of grid %1. Survivors to bring home: %2. Find them, Out"]]] call ALIVE_fnc_hashSet;
 		[_taskData,"chat_success",[["PLAYERS","At the crash site. The crew didn't make it, Over"],["HQ","Copy, crew killed. Thanks for checking, RTB, Out"]]] call ALIVE_fnc_hashSet;
 		[_taskData,"chat_cancelled",[["PLAYERS","Callsign compromised, mission aborted, Over"],["HQ","Roger, break contact and withdraw. Send SITREP when ready, out"]]] call ALIVE_fnc_hashSet;
 		[_taskData,"chat_expired",[["HQ","Out of time. Another unit will search the crash site. Mission cancelled, Over"],["PLAYERS","Roger, out"]]] call ALIVE_fnc_hashSet;
@@ -264,9 +264,11 @@
 
 		_taskData = [] call ALIVE_fnc_hashCreate;
 		[_taskData,"title","Locate Pilot"] call ALIVE_fnc_hashSet;
-		[_taskData,"description","%1 has been shot down. The crew ejected and landed in the vicinity of %2. Find them, secure them and bring them home. They cannot wait for long."] call ALIVE_fnc_hashSet;
+		[_taskData,"description","%1 has been shot down. The crew ejected and landed in the vicinity of %2. Find every one of them and bring them all home. They cannot wait for long."] call ALIVE_fnc_hashSet;
 		[_taskData,"chat_start",[["HQ","Reports confirmed! %1 has been shot down and the crew ejected near %2. Move immediately to locate and recover them."],["PLAYERS","Roger that"]]] call ALIVE_fnc_hashSet;
-		[_taskData,"chat_update",[["HQ","All callsigns, SITREP. We've picked up an emergency beacon at grid %1. Beacon has been authenticated. Look for IR strobe. Proceed with urgency."],["PLAYERS","Roger, Out"]]] call ALIVE_fnc_hashSet;
+		[_taskData,"chat_update",[["HQ","All callsigns, SITREP. We've picked up an emergency beacon at grid %1. Beacon has been authenticated. Crew to pick up: %2. Look for IR strobe. Proceed with urgency."],["PLAYERS","Roger, Out"]]] call ALIVE_fnc_hashSet;
+		// some of the crew taken, and no player near the others any more (#1341)
+		[_taskData,"chat_remaining",[["HQ","You don't have the whole crew yet. Still to pick up: %2, near grid %1, Over"],["PLAYERS","Roger, out"]]] call ALIVE_fnc_hashSet;
 		[_taskData,"chat_success",[["PLAYERS","Crew secured, we are RTB, Over"],["HQ","Roger, well done, Out"]]] call ALIVE_fnc_hashSet;
 		[_taskData,"chat_failed",[["HQ","Mission aborted. Crew have been killed, Over"],["PLAYERS","Roger, we are RTB, out"]]] call ALIVE_fnc_hashSet;
 		[_taskData,"chat_cancelled",[["PLAYERS","Callsign compromised, mission aborted, Over"],["HQ","Roger, break contact and withdraw. Send SITREP when ready, out"]]] call ALIVE_fnc_hashSet;
@@ -280,8 +282,8 @@
 
 		_taskData = [] call ALIVE_fnc_hashCreate;
 		[_taskData,"title","Return Survivors"] call ALIVE_fnc_hashSet;
-		[_taskData,"description","Return the surviving crew to safe location near %1."] call ALIVE_fnc_hashSet;
-		[_taskData,"chat_start",[["HQ","Return surviving crew to safe location near %1"],["PLAYERS","Roger, moving now, out"]]] call ALIVE_fnc_hashSet;
+		[_taskData,"description","Bring all the surviving crew to the safe location near %1. The task ends when you and every one of them are there."] call ALIVE_fnc_hashSet;
+		[_taskData,"chat_start",[["HQ","Bring all the surviving crew to the safe location near %1"],["PLAYERS","Roger, moving now, out"]]] call ALIVE_fnc_hashSet;
 		[_taskData,"chat_failed",[["HQ","Surviving crew have been killed, abort mission and RTB immediately, Over"],["PLAYERS","Roger, out"]]] call ALIVE_fnc_hashSet;
 		[_taskData,"chat_success",[["PLAYERS","Crew has been returned to base, over."],["HQ","Roger, great job! Well done, Out"]]] call ALIVE_fnc_hashSet;
 		[_taskData,"chat_expired",[["HQ","Out of time. Another unit will bring the crew in. Mission cancelled, Over"],["PLAYERS","Roger, out"]]] call ALIVE_fnc_hashSet;
@@ -302,7 +304,8 @@
 		[_taskData,"title","Detain the Pilot"] call ALIVE_fnc_hashSet;
 		[_taskData,"description","An enemy %1 has been shot down and the pilot ejected near %2. Find him and detain him before his own side gets to him."] call ALIVE_fnc_hashSet;
 		[_taskData,"chat_start",[["HQ","Enemy %1 down near %2, the pilot ejected. We want him alive. Find him and detain him."],["PLAYERS","Roger that"]]] call ALIVE_fnc_hashSet;
-		[_taskData,"chat_update",[["HQ","All callsigns, SITREP. Air recon saw his parachute come down at grid %1. He has an IR strobe. Take him alive."],["PLAYERS","Roger, Out"]]] call ALIVE_fnc_hashSet;
+		[_taskData,"chat_update",[["HQ","All callsigns, SITREP. Air recon saw parachutes at grid %1. Look for an IR strobe. We want them taken alive. Pilots to detain: %2."],["PLAYERS","Roger, Out"]]] call ALIVE_fnc_hashSet;
+		[_taskData,"chat_remaining",[["HQ","You don't have all the enemy pilots yet. Still to detain: %2, near grid %1, Over"],["PLAYERS","Roger, out"]]] call ALIVE_fnc_hashSet;
 		[_taskData,"chat_success",[["PLAYERS","Enemy pilot detained, we are RTB, Over"],["HQ","Roger, good work, Out"]]] call ALIVE_fnc_hashSet;
 		[_taskData,"chat_failed",[["HQ","The enemy pilot is dead. Mission aborted, Over"],["PLAYERS","Roger, we are RTB, out"]]] call ALIVE_fnc_hashSet;
 		[_taskData,"chat_cancelled",[["PLAYERS","Callsign compromised, mission aborted, Over"],["HQ","Roger, break contact and withdraw. Send SITREP when ready, out"]]] call ALIVE_fnc_hashSet;
