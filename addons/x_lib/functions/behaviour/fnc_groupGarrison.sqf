@@ -222,11 +222,12 @@ private _fnc_patrol = {
 };
 
 // A roadblock guard is never put on his spot or in his gun with a player near enough to see him jump, nor while he's
-// fighting, wounded or unconscious (walks below)
+// fighting, wounded or unconscious (walks below). With no player within 150 m (_unseen) a wound doesn't matter: a guard who
+// got a scratch climbing down his tower after a load was never put on his post, and waited beside it for good
 private _fnc_fit = {
-    params ["_unit"];
-    alive _unit && {behaviour _unit != "COMBAT"} && {lifeState _unit != "INCAPACITATED"} && {damage _unit < 0.1}
-        && {!(_unit getVariable ["ACE_isUnconscious", false])} && {count (_unit getVariable ["ace_medical_openWounds", []]) == 0}
+    params ["_unit", ["_unseen", false]];
+    alive _unit && {behaviour _unit != "COMBAT"} && {lifeState _unit != "INCAPACITATED"} && {!(_unit getVariable ["ACE_isUnconscious", false])}
+        && {_unseen || {damage _unit < 0.1 && {count (_unit getVariable ["ace_medical_openWounds", []]) == 0}}}
 };
 private _fnc_seen = {
     params ["_unit", ["_range", 150]];
@@ -329,7 +330,7 @@ if (count _staticWeapons > 0) then
                         private _fnc_done = { !alive _unit || {!isNull objectParent _unit} || {(_unit getVariable ["ALiVE_garrisonWalk", 0]) != _walk} };
                         waitUntil { sleep 3; call _fnc_done || {time > _end} || {time > _still && {(_unit distance2D _from) < 2}} };
                         if (call _fnc_done) exitWith {};
-                        private _fnc_clear = { [_unit] call _fit && {!([_unit, 50] call _seen)} && {!([_weapon, 50] call _seen)} };
+                        private _fnc_clear = { [_unit, !([_unit] call _seen)] call _fit && {!([_unit, 50] call _seen)} && {!([_weapon, 50] call _seen)} };
                         if !(call _fnc_clear) then {
                             private _side = if (behaviour _unit != "COMBAT" && {(_unit distance2D _weapon) > 15 || {[getPosATL _unit] call _fnc_badSpot}}) then { [_weapon] call _waitSpot } else { [] };
                             if (_side isNotEqualTo []) then {
@@ -437,19 +438,25 @@ private _fnc_startMovement = {
         // Never with a player near enough to see him jump: he tries the walk once more, then waits close to his
         // spot, off the road and clear of the guns.
         private _pinAnyway = _movementGroup getVariable ["ALiVE_garrisonPinAnyway", false];
+        // On his spot: by it on the map and not below it (on a bridge he reads as higher than his spot). A guard on the ground under his tower post was taken for one who had
+        // got there, and the tower stayed empty (#1331)
+        private _fnc_there = {
+            params ["_unit", "_destination"];
+            (_unit distance2D _destination) < 2.5 && {surfaceIsWater _destination || {(_destination param [2, 0]) - ((getPosATL _unit) select 2) < 1.5}}
+        };
         private _fnc_closeIn = {
             params ["_unit", "_destination"];
-            if ((_unit distance2D _destination) > 2.5 && {[_unit] call _fnc_fit} && {!([_unit] call _fnc_seen)} && {!([_destination] call _fnc_seen)}) then { _unit setPosATL _destination };
+            if (!([_unit, _destination] call _fnc_there) && {!([_unit] call _fnc_seen)} && {[_unit, true] call _fnc_fit} && {!([_destination] call _fnc_seen)}) then { _unit setPosATL _destination };
         };
         // Still short when his walk is given up: he's put on his spot once no player is within 50 m of him or it. A new order ends
         // the wait (garrisonWalk)
         private _fnc_later = {
             params ["_unit", "_destination", "_direction"];
-            if ((_unit distance2D _destination) <= 2.5) exitWith {};
+            if ([_unit, _destination] call _fnc_there) exitWith {};
             [_unit, _destination, _direction, _movementGroup, _walk, _hold, _fnc_seen, _fnc_fit] spawn {
                 params ["_unit", "_destination", "_direction", "_group", "_walk", "_hold", "_seen", "_fit"];
                 private _fnc_gone = { !alive _unit || {group _unit != _group} || {!isNull objectParent _unit} || {(_unit getVariable ["ALiVE_garrisonWalk", 0]) != _walk} };
-                waitUntil { sleep 10; call _fnc_gone || {[_unit] call _fit && {!([_unit, 50] call _seen)} && {!([_destination, 50] call _seen)}} };
+                waitUntil { sleep 10; call _fnc_gone || {[_unit, !([_unit] call _seen)] call _fit && {!([_unit, 50] call _seen)} && {!([_destination, 50] call _seen)}} };
                 if (call _fnc_gone) exitWith {};
                 _unit setPosATL _destination;
                 if (_direction >= 0) then { [_unit, _direction, true] call _hold } else { [_unit, nil, true] call _hold };
@@ -504,7 +511,7 @@ private _fnc_startMovement = {
                         // Pinned only on the post itself: an unreachable seat also reads ready, and he stops short of it.
                         private _spot = _x param [5, _destination];
                         if (_pinAnyway) then { [_unit, _spot] call _fnc_closeIn };
-                        private _arrived = ((_unit distance2D _destination) min (_unit distance2D _spot)) < 2.5;
+                        private _arrived = if (_pinAnyway) then { [_unit, _destination] call _fnc_there || {[_unit, _spot] call _fnc_there} } else { ((_unit distance2D _destination) min (_unit distance2D _spot)) < 2.5 };
                         if (_direction >= 0) then { [_unit, _direction, _arrived] call _hold } else { [_unit, nil, _arrived] call _hold };
                         if (_pinAnyway) then { [_unit, _spot, _direction] call _fnc_later };
                     };
@@ -519,7 +526,7 @@ private _fnc_startMovement = {
             if (_unlock && {[_unit] call _ours}) then {
                 private _spot = _x param [5, _destination];
                 if (_pinAnyway) then { [_unit, _spot] call _fnc_closeIn };
-                private _arrived = _pinAnyway && {(_unit distance2D _spot) < 2.5};
+                private _arrived = _pinAnyway && {[_unit, _spot] call _fnc_there};
                 // out of time on the road or in front of a gun: he's sent somewhere clear and left to walk there
                 private _side = if (_pinAnyway && {!_arrived} && {[getPosATL _unit] call _fnc_badSpot}) then { [_unit] call _fnc_waitSpot } else { [] };
                 if (_pinAnyway) then { [_unit, _spot, _direction] call _fnc_later };
