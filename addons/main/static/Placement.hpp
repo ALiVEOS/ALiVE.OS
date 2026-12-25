@@ -450,7 +450,7 @@ ALiVE_PLACEMENT_GROUPBLACKLIST = ALiVE_PLACEMENT_CUSTOM_GROUPBLACKLIST +
     "vn_b_group_mech_usmc_05", // M54 Convoy (Heavy)
     "vn_b_group_mech_usmc_06", // M54 Convoy (Supply)
     
-    // vn_b_group_boats
+    // vn_b_group_boats: S.O.G.'s own groups of several boats. ALiVE's single boats stay off this list, or there are no sea patrols
     "vn_b_group_boat_01", // PTF Nasty Boats (Patrol)
     "vn_b_group_boat_02", // PTF Nasty Boats (Squadron)
     "vn_b_group_boat_03", // SEAL Attack Boats (Patrol)
@@ -599,15 +599,13 @@ ALiVE_PLACEMENT_GROUPBLACKLIST = ALiVE_PLACEMENT_CUSTOM_GROUPBLACKLIST +
     
     // VC (O_VC) - Viet Cong
    
-    // vn_o_group_boats_vcmf
+    // vn_o_group_boats_vcmf: S.O.G.'s own groups of several boats. ALiVE's single boats (07, 08) stay off this list, or there are no sea patrols
     "vn_o_group_boat_vcmf_01", // Armed Boats (Patrol)
     "vn_o_group_boat_vcmf_02", // Armed Boats (Squadron)
     "vn_o_group_boat_vcmf_03", // Boats (Transport)
     "vn_o_group_boat_vcmf_04", // Boats (Supply)
     "vn_o_group_boat_vcmf_05", // Sampans (Transport)
     "vn_o_group_boat_vcmf_06", // Sampans (Supply)
-    "vn_o_group_boat_vcmf_07", // Armed Boats (Patrol)
-    "vn_o_group_boat_vcmf_08", // Armed Boats (Patrol)
     
     
     // vn_o_group_mech_vcmf
@@ -626,11 +624,9 @@ ALiVE_PLACEMENT_GROUPBLACKLIST = ALiVE_PLACEMENT_CUSTOM_GROUPBLACKLIST +
     
     // PAVN (O_PAVN) - People's Army of Vietnam
     
-    // vn_o_group_boats
+    // vn_o_group_boats: S.O.G.'s own groups of several boats. ALiVE's single boats (03, 04) stay off this list, or there are no sea patrols
     "vn_o_group_boat_01", // Shantou Boats (Patrol)
     "vn_o_group_boat_02", // Shantou Boats (Squadron)
-    "vn_o_group_boat_03", // Shantou Boats (Patrol)
-    "vn_o_group_boat_04", // Shantou Boats (Patrol)
     
     // vn_o_group_mech_nva
     "vn_o_group_mech_nva_02", // Z-157 Convoy (S-75)

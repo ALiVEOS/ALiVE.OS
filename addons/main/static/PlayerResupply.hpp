@@ -286,6 +286,7 @@ ALIVE_VNDefaultResupplyGroupOptions = [] call ALIVE_fnc_hashCreate;
 "vn_o_group_armor_vcmf",
 "vn_o_group_motor_nva",
 "vn_o_group_boats_vcmf",
+"vn_o_group_boats",
 "vn_o_group_mech_nva",
 "vn_o_group_armor_nva",
 "vn_o_group_motor_nva_65",
@@ -354,6 +355,7 @@ ALIVE_VNDefaultResupplyGroupOptions = [] call ALIVE_fnc_hashCreate;
 "vn_o_group_armor_vcmf",
 "vn_o_group_motor_nva",
 "vn_o_group_boats_vcmf",
+"vn_o_group_boats",
 "vn_o_group_mech_nva",
 "vn_o_group_armor_nva",
 "vn_o_group_motor_nva_65",
@@ -411,7 +413,12 @@ ALIVE_VNDefaultResupplyGroupOptions = [] call ALIVE_fnc_hashCreate;
 "vn_b_group_air_army_10"
 ]] call ALIVE_fnc_hashSet;
 
-[ALIVE_VNDefaultResupplyGroupOptions, "PR_STANDARD", []] call ALIVE_fnc_hashSet;
+// Boat groups are not offered: a group collected at a hub is put on the ground beside it
+[ALIVE_VNDefaultResupplyGroupOptions, "PR_STANDARD", [
+"vn_o_group_boats_vcmf",
+"vn_o_group_boats",
+"vn_b_group_boats"
+]] call ALIVE_fnc_hashSet;
 
 [ALIVE_factionDefaultResupplyGroupOptions, "O_PAVN", ALIVE_VNDefaultResupplyGroupOptions] call ALIVE_fnc_hashSet;
 [ALIVE_factionDefaultResupplyGroupOptions, "O_VC", ALIVE_VNDefaultResupplyGroupOptions] call ALIVE_fnc_hashSet;

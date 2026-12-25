@@ -35,7 +35,7 @@ class CfgGroups
                     class Unit0
                     {
                         side = 0;
-                        vehicle = "vn_o_boat_03_02";
+                        vehicle = "vn_o_boat_01_mg_00";
                         rank = "CAPTAIN";
                         position[] = {0,0,0};
                     };
@@ -50,7 +50,7 @@ class CfgGroups
                     class Unit0
                     {
                         side = 0;
-                        vehicle = "vn_o_boat_04_02";
+                        vehicle = "vn_o_boat_02_mg_00";
                         rank = "CAPTAIN";
                         position[] = {0,0,0};
                     };
@@ -103,7 +103,9 @@ class CfgGroups
             class vn_b_group_boats
             {
                 name = "Single Boat Groups";
-                class vn_b_group_boat_03
+                // S.O.G. has groups of its own called vn_b_group_boat_03 and _04. The same names here put
+                // our boat into those groups, so ours have names S.O.G. cannot also use.
+                class ALiVE_vn_b_group_boat_01
                 {
                     name = $STR_VN_B_GROUP_BOAT_01;
                     faction = "B_MACV";
@@ -113,12 +115,12 @@ class CfgGroups
                     class Unit0
                     {
                         side = 1;
-                        vehicle = "vn_b_boat_06_02";
+                        vehicle = "vn_b_boat_12_02";
                         rank = "CAPTAIN";
                         position[] = {0,0,0};
                     };
                 };
-                class vn_b_group_boat_04
+                class ALiVE_vn_b_group_boat_02
                 {
                     name = $STR_VN_B_GROUP_BOAT_01;
                     faction = "B_MACV";
@@ -128,7 +130,7 @@ class CfgGroups
                     class Unit0
                     {
                         side = 1;
-                        vehicle = "vn_b_boat_05_02";
+                        vehicle = "vn_b_boat_12_03";
                         rank = "CAPTAIN";
                         position[] = {0,0,0};
                     };
