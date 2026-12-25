@@ -3767,11 +3767,31 @@ switch (_operation) do {
         } forEach (missionNamespace getVariable ["OPCOM_INSTANCES", []]);
         // each side's groups as [x, y, men]
         private _groupSpotsBySide = createHashMap;
+        // the same groups for objectives nobody holds, further down: [x, y, number], the number into _countedGroups with
+        // each one's [side, men]. Roadblock guards apart: by the pin and not by busyReason, which a restart turns into
+        // "post", and at the roadblock's own place, held in their order, not where their leader happens to walk. A
+        // roadblock's patrols have the same pin but walk 150 m round it, so they count as any other men do. A group with
+        // no men left doesn't count there
+        private _countedGroups = []; private _fieldSpots = []; private _roadblockSpots = [];
+        private _pinnedBy = if (isNil "ALIVE_profileStationaryBy") then { createHashMap } else { createHashMapFromArray ((ALIVE_profileStationaryBy select 1) apply { [_x, [ALIVE_profileStationaryBy, _x, ""] call ALiVE_fnc_hashGet] }) };
         {
             if (([_y, "type", ""] call ALiVE_fnc_hashGet) == "entity") then {
                 private _spot = [_y, "position", []] call ALiVE_fnc_hashGet;
                 if (_spot isEqualType [] && {count _spot >= 2}) then {
-                    (_groupSpotsBySide getOrDefault [[_y, "side", ""] call ALiVE_fnc_hashGet, [], true]) pushBack [_spot select 0, _spot select 1, (count ([_y, "unitClasses", []] call ALiVE_fnc_hashGet)) max 1];
+                    private _side = [_y, "side", ""] call ALiVE_fnc_hashGet;
+                    private _men = count ([_y, "unitClasses", []] call ALiVE_fnc_hashGet);
+                    (_groupSpotsBySide getOrDefault [_side, [], true]) pushBack [_spot select 0, _spot select 1, _men max 1];
+                    if (_men > 0 && {_side in _groupSides}) then {
+                        private _order = if ((_pinnedBy getOrDefault [_x, ""]) isEqualTo "roadblock") then { ([_y, "activeCommands", []] call ALiVE_fnc_hashGet) param [0, []] } else { [] };
+                        if ((_order param [0, ""]) == "ALIVE_fnc_garrison") then {
+                            private _place = ((_order param [2, [], [[]]]) param [14, [], [[]]]) param [0, [], [[]]];
+                            if (count _place < 2) then { _place = _spot };
+                            _roadblockSpots pushBack [_place select 0, _place select 1, count _countedGroups];
+                        } else {
+                            _fieldSpots pushBack [_spot select 0, _spot select 1, count _countedGroups];
+                        };
+                        _countedGroups pushBack [_side, _men];
+                    };
                 };
             };
         } forEach (if (isNil "ALiVE_ProfileHandler") then { createHashMap } else { [ALiVE_ProfileHandler, "profilesById", createHashMap] call ALiVE_fnc_hashGet });
@@ -3908,6 +3928,71 @@ switch (_operation) do {
                 if (_taker != "") then { _y set [2, _taker] };
             };
         } forEach _objectiveByLocation;
+        // an objective nobody holds goes to the side whose men stand on it, for the ground only (Ares, 25 Dec: a town nobody
+        // held, with five OPFOR roadblocks round it, lay in INDFOR's ground). Two sides both claiming one is another matter,
+        // settled above. The strongest side there has it with twice the men of every other side that counts there. Who counts:
+        // - roadblock guards: they stand still, so one group is enough. Roadblocks are built on the roads round an
+        //   objective, up to 230 m beyond its size, so they count 250 m out, each for the one objective whose edge is
+        //   nearest. Where that is one a side holds, or it stands on ground a side holds, it counts for none
+        // - a side's other men: only within the objective's size, and from as many as a force needs to bend the front, or
+        //   half that where they counted last time. So a squad passing through neither takes the ground nor takes it away
+        // With nothing held anywhere there is no front, and nothing is looked at
+        private _standingSides = createHashMap; private _countingSides = createHashMap;
+        private _openKeys = (keys _objectiveByLocation) select { ((_objectiveByLocation get _x) select 2) == "" && {!(_x in _claimsByLocation)} };
+        if (_openKeys isNotEqualTo [] && {_countedGroups isNotEqualTo []} && {((values _objectiveByLocation) findIf { (_x select 2) != "" }) >= 0}) then {
+            private _lastStanding = missionNamespace getVariable ["ALiVE_frontStandingSides", createHashMap];
+            private _lastCounting = missionNamespace getVariable ["ALiVE_frontCountingSides", createHashMap];
+            private _nearestOpen = createHashMap;       // roadblock group -> [metres from the edge, objective]
+            if (_roadblockSpots isNotEqualTo []) then {
+                {
+                    private _key = _x;
+                    (_objectiveByLocation get _key) params ["_centerX", "_centerY", "", "_sizeM"];
+                    {
+                        private _fromEdge = (_x distance2D [_centerX, _centerY]) - _sizeM;
+                        if (_fromEdge < ((_nearestOpen getOrDefault [_x select 2, [1e9]]) select 0)) then { _nearestOpen set [_x select 2, [_fromEdge, _key]] };
+                    } forEach (_roadblockSpots inAreaArray [[_centerX, _centerY, 0], _sizeM + 250, _sizeM + 250, 0, false]);
+                } forEach _openKeys;
+                if (count _nearestOpen > 0) then {
+                    private _nearSpots = _roadblockSpots select { (_x select 2) in _nearestOpen };
+                    {
+                        if ((_y select 2) != "") then {
+                            _y params ["_centerX", "_centerY", "", "_sizeM"];
+                            {
+                                private _fromEdge = (_x distance2D [_centerX, _centerY]) - _sizeM;
+                                if (_fromEdge <= 0 || {_fromEdge <= ((_nearestOpen getOrDefault [_x select 2, [1e9]]) select 0)}) then { _nearestOpen deleteAt (_x select 2) };
+                            } forEach (_nearSpots inAreaArray [[_centerX, _centerY, 0], _sizeM + 250, _sizeM + 250, 0, false]);
+                        };
+                    } forEach _objectiveByLocation;
+                };
+            };
+            private _guardsByKey = createHashMap;
+            { (_guardsByKey getOrDefault [_y select 1, [], true]) pushBack _x } forEach _nearestOpen;
+            {
+                private _key = _x;
+                private _point = _objectiveByLocation get _key;
+                private _guards = _guardsByKey getOrDefault [_key, []];
+                private _inside = _fieldSpots inAreaArray [[_point select 0, _point select 1, 0], _point select 3, _point select 3, 0, false];
+                if (_guards isNotEqualTo [] || {_inside isNotEqualTo []}) then {
+                    private _menThere = createHashMap; private _othersThere = createHashMap;
+                    { (_countedGroups select _x) params ["_side", "_men"]; _menThere set [_side, (_menThere getOrDefault [_side, 0]) + _men] } forEach _guards;
+                    { (_countedGroups select (_x select 2)) params ["_side", "_men"]; _othersThere set [_side, (_othersThere getOrDefault [_side, 0]) + _men] } forEach _inside;
+                    private _countedBefore = _lastCounting getOrDefault [_key, []];
+                    private _counting = (keys _othersThere) select { (_othersThere get _x) >= ([_minMen, _minMen / 2] select (_x in _countedBefore)) };
+                    if (_counting isNotEqualTo []) then { _countingSides set [_key, _counting] };
+                    { _menThere set [_x, (_menThere getOrDefault [_x, 0]) + (_othersThere get _x)] } forEach _counting;
+                    if (count _menThere > 0) then {
+                        private _mostMen = selectMax (values _menThere);
+                        private _strongest = ((keys _menThere) select { (_menThere get _x) == _mostMen }) select 0;
+                        if (((keys _menThere) findIf { _x != _strongest && {_mostMen < _takeRatio * (_menThere get _x)} }) < 0) then { _standingSides set [_key, _strongest] };
+                    };
+                };
+            } forEach _openKeys;
+            { (_objectiveByLocation get _x) set [2, _y] } forEach _standingSides;
+            if (_debugEnabled && {_standingSides isNotEqualTo _lastStanding}) then {
+                ["OPCOM front territory: held by nobody, the ground goes to who stands there: %1", (keys _standingSides) apply { private _point = _objectiveByLocation get _x; [mapGridPosition [_point select 0, _point select 1], _point select 3, _standingSides get _x] }] call ALiVE_fnc_dump;
+            };
+        };
+        ALiVE_frontStandingSides = _standingSides; ALiVE_frontCountingSides = _countingSides;
         // attacks under way: from the nearest objective the side holds to the one it attacks. An objective that went to
         // another side above is no start for an arrow (Jman 14 Dec: on Takistan a BLUFOR attack arrow began at an
         // objective the enemy's troops stood on); with none left there is no arrow
@@ -3930,6 +4015,18 @@ switch (_operation) do {
         private _objectivePoints = values _objectiveByLocation;
         _objectivePoints sort true;
         private _heldPoints = _objectivePoints select { (_x select 2) != "" };
+        // those nobody holds come last: where two overlap, the ground is drawn for the first in the list. They are marked with
+        // a fifth value, true, and push the front far less than one a commander holds (AS 25 Dec: one roadblock of 8 men gave
+        // its side 35 square km on Altis, as much as its commander holding the place): see _fnc_push and the nearest held
+        // objectives further down
+        if (count _standingSides > 0) then {
+            _heldPoints = ((keys _objectiveByLocation) select { !(_x in _standingSides) }) apply { _objectiveByLocation get _x };
+            _heldPoints = _heldPoints select { (_x select 2) != "" };
+            _heldPoints sort true;
+            private _standingPoints = (keys _standingSides) apply { _objectiveByLocation get _x };
+            _standingPoints sort true;
+            _heldPoints append (_standingPoints apply { _x + [true] });
+        };
         _contestedPoints sort true;
         // the objectives that give force: held ones, and each claimant of a contested one
         private _influencePoints = _heldPoints + _contestedPoints;
@@ -4082,6 +4179,26 @@ switch (_operation) do {
                 };
             };
         };
+        // an objective's force: [strength, metres to half of it, metres it reaches]. One nobody holds has the smallest there is,
+        // and only as far out as its roadblocks can stand. The front is drawn only through cells some objective reaches, so its
+        // cells are counted as reached a little further out, or its ground had no line round it far from every held one
+        private _fnc_push = {
+            params ["", "", "", "_sizeM", ["_onlyStanding", false]];
+            if (_onlyStanding) then { [0.5, _sizeM max 150, (_sizeM + 250) max (1.5 * _cellSizeM)] } else { [((_sizeM / 200) max 0.5) min 2, (_sizeM max 150) * 2, _maxFrontDepthM] };
+        };
+        private _fnc_pushAll = {
+            params ["_points", "_sign"];
+            {
+                (_x call _fnc_push) params ["_strength", "_halfM", "_reachM"];
+                private _force = _bForce get (_x select 2);
+                if (count _x > 4) then {
+                    [_x select 0, _x select 1, _sign * _strength, _halfM, _reachM, _force, 0, _objCells] call _fnc_splat;
+                    [_x select 0, _x select 1, 0, _halfM, _reachM + 1.5 * _cellSizeM, _force, _sign, _objCells] call _fnc_splat;
+                } else {
+                    [_x select 0, _x select 1, _sign * _strength, _halfM, _reachM, _force, _sign, _objCells] call _fnc_splat;
+                };
+            } forEach _points;
+        };
         // objectives that changed hands: the old holder's force taken off, the new one's added
         private _objCells = [];
         private _removedPoints = _previousInfluencePoints - _influencePoints; private _addedPoints = _influencePoints - _previousInfluencePoints;
@@ -4090,17 +4207,20 @@ switch (_operation) do {
         private _singleTransfer = count _removedPoints == 1 && {count _addedPoints == 1} && {
             private _removed = _removedPoints select 0;
             private _added = _addedPoints select 0;
-            (_removed select 0) isEqualTo (_added select 0) && {(_removed select 1) isEqualTo (_added select 1)} && {(_removed select 3) isEqualTo (_added select 3)}
+            (_removed select 0) isEqualTo (_added select 0) && {(_removed select 1) isEqualTo (_added select 1)} && {(_removed select 3) isEqualTo (_added select 3)} && {count _removed == count _added}
         };
         if (_singleTransfer) then {
-            (_removedPoints select 0) params ["_centerX", "_centerY", "_previousSide", "_sizeM"];
+            (_removedPoints select 0) params ["_centerX", "_centerY", "_previousSide"];
+            ((_removedPoints select 0) call _fnc_push) params ["_strength", "_halfM", "_reachM"];
             private _newSide = (_addedPoints select 0) select 2;
-            [_centerX, _centerY, -(((_sizeM / 200) max 0.5) min 2), (_sizeM max 150) * 2, _maxFrontDepthM, _bForce get _previousSide, 0, _objCells, _bForce get _newSide] call _fnc_splat;
+            [_centerX, _centerY, -_strength, _halfM, _reachM, _bForce get _previousSide, 0, _objCells, _bForce get _newSide] call _fnc_splat;
         } else {
-            { [_x select 0, _x select 1, -((((_x select 3) / 200) max 0.5) min 2), ((_x select 3) max 150) * 2, _maxFrontDepthM, _bForce get (_x select 2), -1, _objCells] call _fnc_splat } forEach _removedPoints;
-            { [_x select 0, _x select 1, (((_x select 3) / 200) max 0.5) min 2, ((_x select 3) max 150) * 2, _maxFrontDepthM, _bForce get (_x select 2), 1, _objCells] call _fnc_splat } forEach _addedPoints;
+            [_removedPoints, -1] call _fnc_pushAll;
+            [_addedPoints, 1] call _fnc_pushAll;
         };
         { _x call _markCellDirty } forEach _objCells;
+        // one nobody holds reaches less far than the shading is bent round its circle, so that is worked out again too once it goes
+        { { (_x select 0) call _markCellDirty } forEach ((_gridState param [16, createHashMap]) getOrDefault [_x, []]) } forEach (_removedPoints select { count _x > 4 });
         // the cells taking the nearest held objective's side may have a new nearest
         if (_removedPoints isNotEqualTo [] || {_addedPoints isNotEqualTo []}) then { { _x call _markCellDirty } forEach (keys _fallbackCells) };
         // the clusters' force, this pass's and last pass's cells
@@ -4137,7 +4257,7 @@ switch (_operation) do {
                         {
                             private _sideObjectives = _heldBySide getOrDefault [_x select 2, [], true];
                             _sideObjectives pushBack _x;
-                        } forEach _heldPoints;
+                        } forEach (_heldPoints select { count _x < 5 });      // those nobody holds give no ground beyond their reach
 
                         // A contested claimant still supplies force but no longer counts as held.
                         // Compare the held lists separately when that distinction changed.
@@ -4149,7 +4269,7 @@ switch (_operation) do {
                         };
                         {
                             (_changedHeldBySide getOrDefault [_x select 2, [], true]) pushBack _x;
-                        } forEach _changedHeld;
+                        } forEach (_changedHeld select { count _x < 5 });
                     };
                     // A side's pull only depends on its three nearest held positions. Check both
                     // arrivals and departures against the old third distance, including ties.
