@@ -55,17 +55,7 @@ if (_outOfAssets) exitwith {
 
 
 //This unit cannot be used anymore, remove from side-list
-_sideArray = NEO_radioLogic getVariable [format["NEO_radioArtyArray_%1", _side], []];
-
-{
-    if (_leader isEqualTo (_x select 0)) exitWith {
-        _sideArray set [_forEachIndex, [-1]];
-    };
-
-} forEach _sideArray;
-
-_sideArray = _sideArray - [[-1]];
-NEO_radioLogic setVariable [format["NEO_radioArtyArray_%1", _side], _sideArray, true];
+["Arty", _side, "drop", _grp] call NEO_fnc_csListChange;
 
 //Delete objects and groups
 {deleteVehicle _x} foreach _units;
@@ -213,10 +203,7 @@ private _artyfsm = "\x\alive\addons\sup_combatSupport\scripts\NEO_radio\fsms\ali
 private _fsmHandle = [_units, _grp, _callsign, _pos, _roundsAvailable, _canMove, _type, leader _grp, _code, _audio, _side] execFSM _artyfsm;
 if (!isNil "ALIVE_sys_statistics_fnc_feedEvent") then { [["Event","SupportAsset"], ["what","Respawned"], ["support","Artillery"], ["callsign",_callsign], ["side",[str _side, _side] select (_side isEqualType "")]] call ALIVE_sys_statistics_fnc_feedEvent };
 
-private _artyAsset = NEO_radioLogic getVariable [format ["NEO_radioArtyArray_%1", _side], []];
-_artyAsset pushback ([leader _grp, _grp, _callsign, _units, _roundsAvailable, _fsmHandle]);
-
-NEO_radioLogic setVariable [format ["NEO_radioArtyArray_%1", _side], _artyAsset, true];
+["Arty", _side, "add", [leader _grp, _grp, _callsign, _units, _roundsAvailable, _fsmHandle]] call NEO_fnc_csListChange;
 
 _replen = ["STR_ALIVE_CS_MSG_BACK_ON_STATION", _callsign];
 [[player,_replen,"side",_side],"NEO_fnc_messageBroadcast",true,false] spawn BIS_fnc_MP;

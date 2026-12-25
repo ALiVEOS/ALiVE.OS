@@ -53,18 +53,7 @@ if (_outOfAssets) exitwith {
 };
 
 //Remove from all side-lists
-{
-    private ["_sideArray","_sideIn"];
-    _sideIn = _x;
-    _sideArray = NEO_radioLogic getVariable [format["NEO_radioCasArray_%1", _sideIn],[]];
-    {
-        if (isnull (_x select 0) || {((_x select 0) == _veh)}) then {
-            _sideArray set [_foreachIndex, -1];
-            _sideArray = _sideArray - [-1];
-        };
-    } foreach _sideArray;
-    NEO_radioLogic setVariable [format["NEO_radioCasArray_%1", _sideIn], _sideArray, true];
-} foreach _sides;
+{ ["Cas", _x, "drop", _veh] call NEO_fnc_csListChange } forEach _sides;
 
 sleep (floor (random [3,6,9]));
 
@@ -176,12 +165,7 @@ if (!isNil "ALIVE_sys_statistics_fnc_feedEvent") then { [["Event","SupportAsset"
 //Register to all friendly side-lists
 {
     if (_side getfriend _x >= 0.6) then {
-        private ["_array"];
-
-        _array = NEO_radioLogic getVariable format["NEO_radioCasArray_%1", _x];
-        _array pushback ([_veh, _grp, _callsign, _fsmHandle]);
-
-        NEO_radioLogic setVariable [format["NEO_radioCasArray_%1", _x], _array,true];
+        ["Cas", _x, "add", [_veh, _grp, _callsign, _fsmHandle]] call NEO_fnc_csListChange;
     };
 } foreach _sides;
 

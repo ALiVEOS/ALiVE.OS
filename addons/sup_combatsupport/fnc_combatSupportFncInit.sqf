@@ -28,6 +28,40 @@ NEO_fnc_respawnTake = {
     private _left = missionNamespace getVariable [_global, -1];
     if (_left == 0) then { false } else { missionNamespace setVariable [_global, _left - 1]; true }
 };
+// The tablet's lists of assets (#1346): one per kind ("Trasport" as it has always been spelled, "Cas", "Arty", "Ground")
+// and side, sent to everyone as NEO_radio<kind>Array_<side> on NEO_radioLogic. What the server sends comes back to it a
+// moment later and overwrites its own newer value: an asset added just then read the older list, and the one added before
+// it was gone from the tablet for good. So the server keeps its own copy, never sent, and every change goes through it.
+// Reading for a change: a copy of the server's own list, or on another machine the one it was sent
+NEO_fnc_csList = {
+    params ["_kind", "_side"];
+    private _key = format ["NEO_radio%1Array_%2", _kind, _side];
+    private _sent = NEO_radioLogic getVariable [_key, []];
+    if (!isServer) exitWith { +_sent };
+    if (isNil "NEO_csLists") then { NEO_csLists = createHashMap };
+    +(NEO_csLists getOrDefault [_key, _sent])
+};
+// [kind, side, "empty"]; [.., "add", row]; [.., "drop", vehicle, or a battery's group: its leader's
+// body can be gone while the battery still has crew]; [.., "guns", [group, its guns now]]
+NEO_fnc_csListChange = {
+    params ["_kind", "_side", "_what", "_arg"];
+    if (!isServer) exitWith { _this remoteExecCall ["NEO_fnc_csListChange", 2] };
+    isNil {
+        private _list = [_kind, _side] call NEO_fnc_csList;
+        switch (_what) do {
+            case "empty": { _list = [] };
+            case "add": { _list pushBack _arg };
+            // a row whose vehicle no longer exists goes too, except a battery's
+            case "drop": {
+                _list = _list select { _x isEqualType [] && {if (_kind == "Arty") then { !((_x param [1, grpNull]) isEqualTo _arg) } else { !isNull (_x param [0, objNull]) && {!((_x select 0) isEqualTo _arg)} }} };
+            };
+            case "guns": { { if ((_x select 1) isEqualTo (_arg select 0)) then { _x set [3, +(_arg select 1)] } } forEach _list };
+        };
+        private _key = format ["NEO_radio%1Array_%2", _kind, _side];
+        NEO_csLists set [_key, _list];
+        NEO_radioLogic setVariable [_key, +_list, true];
+    };
+};
 NEO_fnc_smokeColor = compile preprocessFileLineNumbers "x\alive\addons\sup_combatsupport\scripts\NEO_radio\functions\misc\fn_smokeColor.sqf";
 NEO_fnc_messageBroadcast = compile preprocessFileLineNumbers "x\alive\addons\sup_combatsupport\scripts\NEO_radio\functions\misc\fn_messageBroadcast.sqf";
 NEO_fnc_callsignFix = compile preprocessFileLineNumbers "x\alive\addons\sup_combatsupport\scripts\NEO_radio\functions\misc\fn_callsignFix.sqf";

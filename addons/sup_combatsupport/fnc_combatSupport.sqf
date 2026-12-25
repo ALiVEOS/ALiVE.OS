@@ -768,16 +768,9 @@ switch(_operation) do {
                         SUP_GROUNDARRAYS = _groundArrays; PublicVariable "SUP_GROUNDARRAYS";
 
                         {
-                            NEO_radioLogic setVariable [format ["NEO_radioTrasportArray_%1", _x], [],true];
-                            NEO_radioLogic setVariable [format ["NEO_radioCasArray_%1", _x], [],true];
-                            NEO_radioLogic setVariable [format ["NEO_radioArtyArray_%1", _x], [],true];
-                            NEO_radioLogic setVariable [format ["NEO_radioGroundArray_%1", _x], [],true];
+                            private _listSide = _x;
+                            { [_x, _listSide, "empty"] call NEO_fnc_csListChange } forEach ["Trasport", "Cas", "Arty", "Ground"];
                         } foreach _sides;
-
-                        private ["_t", "_c", "_a"];
-                        _t = [];
-                        _c = [];
-                        _a = [];
 
                         // #887 - a synced editor asset can already be profiled (the
                         // editor-unit sweep runs before this module inits). A profiled
@@ -1009,10 +1002,7 @@ switch(_operation) do {
 
                             private _fsmHandle = [_veh, _grp, _callsign, _pos, _dir, _height, _type, CS_RESPAWN,_code, _audio, _slingloading] execFSM _transportfsm;
 
-                            _t = NEO_radioLogic getVariable [format ["NEO_radioTrasportArray_%1", _side], []];
-                            _t pushback ([_veh, _grp, _callsign, _fsmHandle]);
-
-                            NEO_radioLogic setVariable [format ["NEO_radioTrasportArray_%1", _side], _t,true];
+                            ["Trasport", _side, "add", [_veh, _grp, _callsign, _fsmHandle]] call NEO_fnc_csListChange;
 
                         } forEach SUP_TRANSPORTARRAYS;
 
@@ -1190,10 +1180,7 @@ switch(_operation) do {
                             //FSM
                             private _fsmHandle = [_veh, _grp, _callsign, _pos, _airport, _dir, _height, _type, CS_RESPAWN, _code, _audio] execFSM _casfsm;
 
-                            _c = NEO_radioLogic getVariable [format ["NEO_radioCasArray_%1", _side], []];
-                            _c pushback ([_veh, _grp, _callsign, _fsmHandle]);
-
-                            NEO_radioLogic setVariable [format ["NEO_radioCasArray_%1", _side], _c,true];
+                            ["Cas", _side, "add", [_veh, _grp, _callsign, _fsmHandle]] call NEO_fnc_csListChange;
 
                         } forEach SUP_CASARRAYS;
 
@@ -1641,10 +1628,7 @@ switch(_operation) do {
                             //FSM
                             private _fsmHandle = [_units, _grp, _callsign, _pos, _roundsAvailable, _canMove, _class, leader _grp, _code, _audio, _side] execFSM "\x\alive\addons\sup_combatSupport\scripts\NEO_radio\fsms\alivearty.fsm";
 
-                            _a = NEO_radioLogic getVariable [format ["NEO_radioArtyArray_%1", _side], []];
-                            _a pushback ([leader _grp, _grp, _callsign, _units, _roundsAvailable, _fsmHandle]);
-
-                            NEO_radioLogic setVariable [format ["NEO_radioArtyArray_%1", _side], _a, true];
+                            ["Arty", _side, "add", [leader _grp, _grp, _callsign, _units, _roundsAvailable, _fsmHandle]] call NEO_fnc_csListChange;
 
                             // A player's battery is expected to hold its emplacement. It has been seen
                             // hundreds of metres from where it was placed with no known cause - the
@@ -1683,50 +1667,12 @@ switch(_operation) do {
 
                             {
                                 if (!(_sideIn == _x) && {(_sideIn getfriend _x >= 0.6)} && {NEO_radioLogic getVariable ["combatsupport_sharefriendly", true]}) then {
-                                    private ["_sideInArray","_xArray"];
-                                    _sideInArray = NEO_radioLogic getVariable format["NEO_radioTrasportArray_%1", _sideIn];
-                                    _xArray = NEO_radioLogic getVariable format["NEO_radioTrasportArray_%1", _x];
-
-                                    if (count _xArray > 0) then {
-                                        _add = [];
-                                        {
-                                            _vehicle = _x select 0;
-                                            if (({_vehicle == _x select 0} count _sideInArray) == 0) then {
-                                                _add pushback _x;
-                                            };
-                                        } foreach _xArray;
-                                        NEO_radioLogic setVariable [format ["NEO_radioTrasportArray_%1", _sideIn], _sideInArray + _add,true];
-                                    };
-
-                                    private ["_sideInArray","_xArray"];
-                                    _sideInArray = NEO_radioLogic getVariable format["NEO_radioCasArray_%1", _sideIn];
-                                    _xArray = NEO_radioLogic getVariable format["NEO_radioCasArray_%1", _x];
-
-                                    if (count _xArray > 0) then {
-                                        _add = [];
-                                        {
-                                            _vehicle = _x select 0;
-                                            if (({_vehicle == _x select 0} count _sideInArray) == 0) then {
-                                                _add pushback _x;
-                                            };
-                                        } foreach _xArray;
-                                        NEO_radioLogic setVariable [format ["NEO_radioCasArray_%1", _sideIn], _sideInArray + _add,true];
-                                    };
-
-                                    private ["_sideInArray","_xArray"];
-                                    _sideInArray = NEO_radioLogic getVariable format["NEO_radioArtyArray_%1", _sideIn];
-                                    _xArray = NEO_radioLogic getVariable format["NEO_radioArtyArray_%1", _x];
-
-                                    if (count _xArray > 0) then {
-                                        _add = [];
-                                        {
-                                            _vehicle = _x select 0;
-                                            if (({_vehicle == _x select 0} count _sideInArray) == 0) then {
-                                                _add pushback _x;
-                                            };
-                                        } foreach _xArray;
-                                        NEO_radioLogic setVariable [format ["NEO_radioArtyArray_%1", _sideIn], _sideInArray + _add,true];
-                                    };
+                                    private _friend = _x;
+                                    {
+                                        private _kind = _x;
+                                        private _has = ([_kind, _sideIn] call NEO_fnc_csList) apply { _x select 0 };
+                                        { if !((_x select 0) in _has) then { [_kind, _sideIn, "add", _x] call NEO_fnc_csListChange } } forEach ([_kind, _friend] call NEO_fnc_csList);
+                                    } forEach ["Trasport", "Cas", "Arty"];
                                 };
                             } foreach _sides;
                         };

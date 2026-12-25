@@ -111,9 +111,7 @@ private _entry = [_veh, _grp, _callsign, _brain];
 private _share = NEO_radioLogic getVariable ["combatsupport_sharefriendly", true];
 {
     if (_x == _side || {_share && {(_side getFriend _x) >= 0.6}}) then {
-        private _list = NEO_radioLogic getVariable [format ["NEO_radioGroundArray_%1", _x], []];
-        _list pushBack _entry;
-        NEO_radioLogic setVariable [format ["NEO_radioGroundArray_%1", _x], _list, true];
+        ["Ground", _x, "add", _entry] call NEO_fnc_csListChange;
     };
 } forEach [WEST, EAST, RESISTANCE, CIVILIAN];
 

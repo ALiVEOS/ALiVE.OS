@@ -34,31 +34,7 @@ switch ((getNumber(configfile >> "CfgVehicles" >> _type >> "side"))) do {
 
 //Remove from all side-lists
 // Taken off the lists first: after the limit check, the last one of a callsign stayed on them for good
-{
-    private ["_sideArray","_sideIn"];
-    _sideIn = _x;
-    _sideArray = NEO_radioLogic getVariable [format["NEO_radioTrasportArray_%1", _sideIn],[]];
-
-    // Remove backwards so deleting an entry cannot invalidate a later index.
-    // Also purge malformed or sparse entries left by older cleanup passes.
-    {
-        if (isNil "_x") then {
-            _sideArray deleteAt _forEachIndex;
-        } else {
-            private _entry = _x;
-            if !(_entry isEqualType []) then {
-                _sideArray deleteAt _forEachIndex;
-            } else {
-                private _entryVehicle = _entry param [0, objNull, [objNull]];
-                if (isNull _entryVehicle || {_entryVehicle == _veh}) then {
-                    _sideArray deleteAt _forEachIndex;
-                };
-            };
-        };
-    } forEachReversed _sideArray;
-
-    NEO_radioLogic setVariable [format["NEO_radioTrasportArray_%1", _sideIn], _sideArray, true];
-} foreach _sides;
+{ ["Trasport", _x, "drop", _veh] call NEO_fnc_csListChange } forEach _sides;
 
 // the War Room's live feed (Statistics): the asset was lost; Exhausted follows if it has no respawns left
 if (!isNil "ALIVE_sys_statistics_fnc_feedEvent") then { [["Event","SupportAsset"], ["what","Destroyed"], ["support","Transport"], ["callsign",_callsign], ["side",[str _side, _side] select (_side isEqualType "")]] call ALIVE_sys_statistics_fnc_feedEvent };
@@ -248,12 +224,7 @@ if (!isNil "ALIVE_sys_statistics_fnc_feedEvent") then { [["Event","SupportAsset"
 //Register to all friendly side-lists
 {
     if (_side getfriend _x >= 0.6) then {
-        private ["_array"];
-
-        _array = NEO_radioLogic getVariable format["NEO_radioTrasportArray_%1", _x];
-        _array pushback ([_veh, _grp, _callsign, _fsmHandle]);
-
-        NEO_radioLogic setVariable [format["NEO_radioTrasportArray_%1", _x], _array,true];
+        ["Trasport", _x, "add", [_veh, _grp, _callsign, _fsmHandle]] call NEO_fnc_csListChange;
     };
 } foreach _sides;
 

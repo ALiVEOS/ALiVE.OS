@@ -1422,9 +1422,7 @@ class FSM
                                          "private _prim = _units select { _x getVariable [""ALiVE_CS_wasPrimary"", false] };" \n
                                          "{ _x setVariable [""ALiVE_CS_wasPrimary"", nil] } forEach _prim;" \n
                                          "if (_prim isNotEqualTo []) then { _battery setVariable [""ALIVE_resupply_primaryVehicle"", _prim select 0, true] } else { if (count _units > 0 && {!isNil {_battery getVariable ""ALIVE_resupply_primaryVehicle""}} && {!alive (_battery getVariable [""ALIVE_resupply_primaryVehicle"", objNull])}) then { _battery setVariable [""ALIVE_resupply_primaryVehicle"", _units select 0, true] } };" \n
-                                         "private _artyArr = NEO_radioLogic getVariable [format [""NEO_radioArtyArray_%1"", _side], []];" \n
-                                         "{ if ((_x select 1) isEqualTo _grp) then { _x set [3, _units] } } forEach _artyArr;" \n
-                                         "NEO_radioLogic setVariable [format [""NEO_radioArtyArray_%1"", _side], _artyArr, true];" \n
+                                         "[""Arty"", _side, ""guns"", [_grp, _units]] call NEO_fnc_csListChange;" \n
                                          "_grp setVariable [""ALiVE_CS_mortarMove"", nil];"/*%FSM</ACTION""">*/;
                                 };
                                 /*%FSM</LINK>*/
@@ -1505,9 +1503,7 @@ class FSM
                                          "private _prim = _units select { _x getVariable [""ALiVE_CS_wasPrimary"", false] };" \n
                                          "{ _x setVariable [""ALiVE_CS_wasPrimary"", nil] } forEach _prim;" \n
                                          "if (_prim isNotEqualTo []) then { _battery setVariable [""ALIVE_resupply_primaryVehicle"", _prim select 0, true] } else { if (count _units > 0 && {!isNil {_battery getVariable ""ALIVE_resupply_primaryVehicle""}} && {!alive (_battery getVariable [""ALIVE_resupply_primaryVehicle"", objNull])}) then { _battery setVariable [""ALIVE_resupply_primaryVehicle"", _units select 0, true] } };" \n
-                                         "private _artyArr = NEO_radioLogic getVariable [format [""NEO_radioArtyArray_%1"", _side], []];" \n
-                                         "{ if ((_x select 1) isEqualTo _grp) then { _x set [3, _units] } } forEach _artyArr;" \n
-                                         "NEO_radioLogic setVariable [format [""NEO_radioArtyArray_%1"", _side], _artyArr, true];" \n
+                                         "[""Arty"", _side, ""guns"", [_grp, _units]] call NEO_fnc_csListChange;" \n
                                          "_grp setVariable [""ALiVE_CS_mortarMove"", nil];"/*%FSM</ACTION""">*/;
                                 };
                                 /*%FSM</LINK>*/

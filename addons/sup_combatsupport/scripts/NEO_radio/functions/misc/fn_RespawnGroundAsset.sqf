@@ -27,11 +27,7 @@ private _say = { [[player, _this, "side", _side], "NEO_fnc_messageBroadcast", tr
 
 // off the tablet straight away, the last one of its callsign too: taken off only after the respawn limit check, one
 // lost with no respawns left stayed listed for good, its empty hull pinned on the map as if it served BLUFOR
-{
-    private _list = NEO_radioLogic getVariable [format ["NEO_radioGroundArray_%1", _x], []];
-    { if (!(_x isEqualType []) || {isNull (_x param [0, objNull])} || {(_x select 0) == _veh}) then { _list deleteAt _forEachIndex } } forEachReversed _list;
-    NEO_radioLogic setVariable [format ["NEO_radioGroundArray_%1", _x], _list, true];
-} forEach [WEST, EAST, RESISTANCE, CIVILIAN];
+{ ["Ground", _x, "drop", _veh] call NEO_fnc_csListChange } forEach [WEST, EAST, RESISTANCE, CIVILIAN];
 
 // the War Room's live feed (Statistics): the asset was lost; Exhausted follows if it has no respawns left
 if (!isNil "ALIVE_sys_statistics_fnc_feedEvent") then { [["Event","SupportAsset"], ["what","Destroyed"], ["support","Ground"], ["callsign",_callsign], ["side",[str _side, _side] select (_side isEqualType "")]] call ALIVE_sys_statistics_fnc_feedEvent };
