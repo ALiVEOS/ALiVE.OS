@@ -1876,6 +1876,12 @@ switch(_operation) do {
 
                     if("activeCommands" in (_profile select 1)) then {
                         [_profileEntity, "activeCommands", [_profile,"activeCommands"] call ALIVE_fnc_hashGet] call ALIVE_fnc_hashSet;
+                        // A sea patrol is held from its commander from the moment it is placed, and has no pin to bring that
+                        // back. Without it the commander took the boats after a load and their patrol orders went (#1337).
+                        private _orders = [_profileEntity, "activeCommands", []] call ALIVE_fnc_hashGet;
+                        if (_orders isEqualType [] && {(_orders findIf { _x isEqualType [] && {(_x param [0, ""]) isEqualType ""} && {(toLower (_x param [0, ""])) == "alive_fnc_seapatrol"} }) >= 0}) then {
+                            [_profileEntity, "busy", true] call ALIVE_fnc_hashSet;
+                        };
                     };
 
                     if("boat" in (_profile select 1)) then {

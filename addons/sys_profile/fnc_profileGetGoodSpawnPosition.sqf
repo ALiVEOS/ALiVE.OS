@@ -262,6 +262,14 @@ switch(_type) do {
                             [_vehicleProfile,"mergePositions"] call ALIVE_fnc_profileVehicle;
                         };
                     };
+
+                    // The crew's spawn changes the height in its own array, from above the sea bed to above the sea.
+                    // The boat still reads it as above the bed, so with a shared array it came out under water:
+                    // after a load, or once it had moved while it was virtual (#1337). It comes after mergePositions,
+                    // which hands the crew the boat's array.
+                    if (_inShip) then {
+                        [_profile,"position",+(_profile select 2 select 2)] call ALIVE_fnc_profileEntity;
+                    };
                 };
             };
         // the profile has not been moved via simulation
