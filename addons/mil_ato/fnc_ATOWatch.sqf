@@ -205,8 +205,11 @@ switch(_operation) do {
         } else {
             if (_what isEqualType "" && {!isNil "ALiVE_profileHandler"}) then {
                 private _got = [ALiVE_profileHandler, "getProfile", _what] call ALiVE_fnc_ProfileHandler;
-                if (!isNil "_got" && {_got isEqualType []}) then {
-                    _result = [_got, "position", []] call ALIVE_fnc_hashGet;
+                if (!isNil "_got" && {_got isEqualType []} && {count _got > 2}) then {
+                    // a record being cleared can answer nothing at all, so it is read in one step
+                    private _at = [];
+                    isNil { _at = [_got, "position", []] call ALIVE_fnc_hashGet };
+                    if (!isNil "_at") then { _result = _at };
                 };
             };
         };
@@ -376,25 +379,35 @@ switch(_operation) do {
             };
             // the many known not to be air defence are dropped in one engine-side select, not a script loop
             _ids = _ids select { _aaById getOrDefault [_x, true] };
-            {
+            // Each record is read in one step, so it can't be cleared halfway through, and one that is already
+            // cleared or has no class is left out this time and looked at again on the next pass. A damaged one used
+            // to give script errors, and its vehicle was not counted.
+            private _fnc_field = {
+                params ["_h", "_key"];
+                private _v = [_h, _key, ""] call ALIVE_fnc_hashGet;
+                if (isNil "_v" || {!(_v isEqualType "")}) then { "" } else { _v }
+            };
+            { isNil {
                 private _id = _x;
                 private _isAA = _aaById get _id;
                 private _p = nil;
                 if (isNil "_isAA") then {
                     _p = [ALIVE_profileHandler, "getProfile", _id] call ALIVE_fnc_profileHandler;
-                    _isAA = !isNil "_p" && {_p isEqualType []}
-                        && {!((toLower ([_p, "objectType", ""] call ALIVE_fnc_hashGet)) in ["plane", "helicopter"])}
-                        && {[[_p, "vehicleClass", ""] call ALIVE_fnc_hashGet] call ALiVE_fnc_isAntiAirCapable};
-                    _aaById set [_id, _isAA];
+                    private _class = if (!isNil "_p" && {_p isEqualType []} && {count _p > 2}) then { [_p, "vehicleClass"] call _fnc_field } else { "" };
+                    _isAA = _class != ""
+                        && {!((toLower ([_p, "objectType"] call _fnc_field)) in ["plane", "helicopter"])}
+                        && {[_class] call ALiVE_fnc_isAntiAirCapable};
+                    if (_class != "") then { _aaById set [_id, _isAA] };
                 };
                 if (_isAA && {isNil "_p"}) then { _p = [ALIVE_profileHandler, "getProfile", _id] call ALIVE_fnc_profileHandler };
-                if (_isAA && {!isNil "_p"} && {_p isEqualType []}) then {
+                if (_isAA && {!isNil "_p"} && {_p isEqualType []} && {count _p > 2}) then {
                     // canFire is not asked: the profile keeps canFire as read at despawn, which is false
                     // once the crew has gone, so a crewed site read as unable to fire after one despawn
-                    if (!(([_p, "active", false] call ALIVE_fnc_hashGet) isEqualTo true)
-                        && {!_bySide || {(str ([[_p, "side", ""] call ALIVE_fnc_hashGet] call ALIVE_fnc_sideTextToObject)) in _sides}}) then {
+                    private _active = [_p, "active", false] call ALIVE_fnc_hashGet;
+                    if (!isNil "_active" && {!(_active isEqualTo true)}
+                        && {!_bySide || {(str ([[_p, "side"] call _fnc_field] call ALIVE_fnc_sideTextToObject)) in _sides}}) then {
                         private _at = [_p, "position", []] call ALIVE_fnc_hashGet;
-                        if (_at isEqualType [] && {count _at >= 2} && {(_black findIf { _at inArea _x }) < 0}) then {
+                        if (!isNil "_at" && {_at isEqualType []} && {count _at >= 2} && {(_black findIf { _at inArea _x }) < 0}) then {
                             private _zi = _spaces findIf { _at inArea _x };
                             private _zone = if (_zi < 0) then { "" } else { _spaces select _zi };
                             if !(_zone isEqualTo "") then {
@@ -407,7 +420,7 @@ switch(_operation) do {
                         };
                     };
                 };
-            } forEach _ids;
+            } } forEach _ids;
             private _ms = (diag_tickTime - _t0) * 1000;
             [_logic, "virtualScan", [_read, _counts, _ms]] call ALIVE_fnc_hashSet;
             // one line when the count per airspace changes, not every pass
@@ -625,8 +638,7 @@ switch(_operation) do {
                             {
                                 // held sites stay held while tasks wait out an auto pause; SEAD renews the hold on its next tick
                                 if ((_y > serverTime || {(missionNamespace getVariable ["ALiVE_PAUSEMODULES_PAUSEDAT", -1]) >= 0}) && {!isNil "ALiVE_profileHandler"}) then {
-                                    private _pr = [ALiVE_profileHandler, "getProfile", _x] call ALiVE_fnc_profileHandler;
-                                    if (!isNil "_pr") then { _held pushBack ([_pr, "position", []] call ALiVE_fnc_hashGet) };
+                                    _held pushBack ([_logic, "positionOf", _x] call MAINCLASS);
                                 };
                             } forEach (missionNamespace getVariable ["ALiVE_C2_seadHeld", createHashMap]);
                             _held = _held select { count _x >= 2 };
@@ -640,7 +652,11 @@ switch(_operation) do {
                                 private _virtualOnly = false;
                                 if (!_adOn && {_x isEqualType ""} && {!isNil "ALiVE_profileHandler"}) then {
                                     private _pr = [ALiVE_profileHandler, "getProfile", _x] call ALiVE_fnc_profileHandler;
-                                    _virtualOnly = !isNil "_pr" && {!(([_pr, "active", false] call ALiVE_fnc_hashGet) isEqualTo true)};
+                                    if (!isNil "_pr") then {
+                                        private _active = false;
+                                        isNil { _active = [_pr, "active", false] call ALiVE_fnc_hashGet };
+                                        _virtualOnly = isNil "_active" || {!(_active isEqualTo true)};
+                                    };
                                 };
                                 if (!_virtualOnly && {count _p >= 2} && {(_held findIf { (_x distance2D _p) < 500 }) < 0}) then { _at pushBack _p };
                             } forEach _seen;

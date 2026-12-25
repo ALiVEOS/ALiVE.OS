@@ -173,18 +173,28 @@ if (time - (_held select 0) > REFRESH) then {
                 if (!isNil "_h" && {_h isEqualType []} && {count _h > 2}) then {
                     private _ids = _h select 1;
                     private _profiles = _h select 2;
-                    {
+                    // Each record read in one step, and one that is being cleared or has no class left out this time and
+                    // looked at again when the list is next built. A damaged one used to give script errors.
+                    private _fnc_field = {
+                        params ["_p", "_key", "_default"];
+                        private _v = [_p, _key, _default] call ALIVE_fnc_hashGet;
+                        if (isNil "_v" || {!(_v isEqualType _default)}) then { _default } else { _v }
+                    };
+                    { isNil {
                         private _id = _x;
                         private _hit = ALiVE_airThreatById get _id;
-                        private _p = _profiles select _forEachIndex;
+                        private _p = _profiles param [_forEachIndex, []];
+                        if !(_p isEqualType [] && {count _p > 2}) exitWith {};
                         if (isNil "_hit") then {
                             _hit = [0, ""];
+                            private _known = false;
                             if (_p isEqualType []) then {
-                                private _type = [_p, "type", ""] call ALIVE_fnc_hashGet;
+                                private _type = [_p, "type", ""] call _fnc_field;
                                 private _classes = if (_type isEqualTo "vehicle") then {
-                                    private _oType = toLower ([_p, "objectType", ""] call ALIVE_fnc_hashGet);
-                                    if (_oType in ["plane", "helicopter"]) then { [] } else { [[_p, "vehicleClass", ""] call ALIVE_fnc_hashGet] }
-                                } else { [_p, "unitClasses", []] call ALIVE_fnc_hashGet };
+                                    private _oType = toLower ([_p, "objectType", ""] call _fnc_field);
+                                    if (_oType in ["plane", "helicopter"]) then { [] } else { [[_p, "vehicleClass", ""] call _fnc_field] }
+                                } else { [_p, "unitClasses", []] call _fnc_field };
+                                _known = _type != "" && {!("" in _classes)} && {_type isEqualTo "vehicle" || {_classes isNotEqualTo []}};
                                 {
                                     if (_x isEqualType "" && {_x != ""}) then {
                                         private _r = _x call _fnc_reachOf;
@@ -192,13 +202,13 @@ if (time - (_held select 0) > REFRESH) then {
                                     };
                                 } forEach _classes;
                             };
-                            ALiVE_airThreatById set [_id, _hit];
+                            if (_known) then { ALiVE_airThreatById set [_id, _hit] };
                         };
                         if ((_hit select 0) > 0 && {_p isEqualType []}) then {
-                            private _at = [_p, "position", []] call ALIVE_fnc_hashGet;
+                            private _at = [_p, "position", []] call _fnc_field;
                             if (_at isEqualType [] && {count _at >= 2}) then { _list pushBack [_at, _hit select 0, _hit select 1] };
                         };
-                    } forEach _ids;
+                    } } forEach _ids;
                 };
             };
         } forEach ["EAST", "WEST", "GUER"];

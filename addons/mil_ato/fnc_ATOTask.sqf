@@ -1099,7 +1099,10 @@ switch(_operation) do {
         private _fnc_where = {
             if (_this isEqualType "") exitWith {
                 private _p = if (isNil "ALiVE_profileHandler") then { nil } else { [ALiVE_profileHandler, "getProfile", _this] call ALiVE_fnc_ProfileHandler };
-                if (isNil "_p") then { [] } else { [_p, "position", []] call ALiVE_fnc_hashGet }
+                private _at = [];
+                if (!isNil "_p") then { isNil { _at = [_p, "position", []] call ALiVE_fnc_hashGet } };
+                // a record that is being cleared can answer nothing
+                if (isNil "_at" || {!(_at isEqualType [])}) then { [] } else { _at }
             };
             if (_this isEqualType objNull && {!isNull _this}) exitWith { getPosATL _this };
             []
@@ -1129,8 +1132,13 @@ switch(_operation) do {
                 _profile = [ALiVE_profileHandler, "getProfile", _target] call ALiVE_fnc_ProfileHandler;
             };
             if !(isNil "_profile") then {
-                _destination = [_profile, "position", []] call ALiVE_fnc_hashGet;
-                _enemyFaction = [_profile, "faction", "OPF_F"] call ALiVE_fnc_hashGet;
+                isNil {
+                    _destination = [_profile, "position", []] call ALiVE_fnc_hashGet;
+                    _enemyFaction = [_profile, "faction", "OPF_F"] call ALiVE_fnc_hashGet;
+                };
+                // a record that is being cleared can answer nothing: with no position the target is refused below
+                if (isNil "_destination" || {!(_destination isEqualType [])}) then { _destination = [] };
+                if (isNil "_enemyFaction" || {!(_enemyFaction isEqualType "")}) then { _enemyFaction = "OPF_F" };
             };
         } else {
             if !(isNull _target) then {

@@ -3975,7 +3975,13 @@ switch(_operation) do {
                     isNull _logic || {[_k, "stopped", false] call ALIVE_fnc_hashGet} || {(time - _t0) >= _wait}
                 };
                 if (!isNull _logic && {!([_k, "stopped", false] call ALIVE_fnc_hashGet)} && {!([_k, "paused", false] call ALIVE_fnc_hashGet)}) then {
-                    [_logic, "tick_watch"] call ALIVE_fnc_ATOKernel;
+                    // Each pass runs on its own and is waited for, so a script error in one ends that pass and not the watch
+                    private _pass = scriptNull;
+                    isNil {
+                        _pass = [_logic] spawn { params ["_logic"]; [_logic, "tick_watch"] call ALIVE_fnc_ATOKernel };
+                        [_k, "watchPass", _pass] call ALIVE_fnc_hashSet;
+                    };
+                    waitUntil { sleep 0.5; scriptDone _pass };
                 };
             };
         };
@@ -4566,7 +4572,7 @@ switch(_operation) do {
                 _logic setVariable ["listenerID", ""];
                 {
                     if (_x isEqualType scriptNull && {!scriptDone _x}) then { terminate _x };
-                } forEach ([_k, "handles", []] call ALIVE_fnc_hashGet);
+                } forEach (([_k, "handles", []] call ALIVE_fnc_hashGet) + [[_k, "watchPass", scriptNull] call ALIVE_fnc_hashGet]);
                 private _base = [_logic, "base"] call _fnc_piece;
                 if !(_base isEqualTo []) then {
                     private _h = [_base, "continueHandle", scriptNull] call ALIVE_fnc_hashGet;
