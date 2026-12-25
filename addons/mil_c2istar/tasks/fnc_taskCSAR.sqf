@@ -236,6 +236,55 @@ private _fnc_chat = {
     [_code, _dialog, _side, _players] call ALIVE_fnc_taskCreateRadioBroadcastForPlayers;
 };
 
+// What a step is waiting for, in the RPT: once, and again only when what is missing changes (#1341)
+private _fnc_waiting = {
+    params ["_taskParams", "_key", "_line"];
+
+    if (([_taskParams, "waitingFor", []] call ALIVE_fnc_hashGet) isEqualTo _key) exitWith {};
+    [_taskParams, "waitingFor", _key] call ALIVE_fnc_hashSet;
+    _line call ALiVE_fnc_Dump;
+};
+
+// how far the task's nearest player is from a spot, measured as the task measures it; -1 with none of them in the game
+private _fnc_nearestPlayer = {
+    params ["_spot", "_taskPlayers"];
+
+    private _near = -1;
+    {
+        private _player = [_x] call ALIVE_fnc_getPlayerByUID;
+        if !(isNull _player) then {
+            private _distance = (position _player) distance _spot;
+            if (_near < 0 || {_distance < _near}) then {_near = _distance};
+        };
+    } forEach _taskPlayers;
+    round _near
+};
+
+// taken by the hold action, and no player left in the group that has him
+private _fnc_leftBehind = {
+    params ["_unit"];
+    _unit getVariable ["ALIVE_csarRescued", false] && {((units group _unit) findIf {isPlayer _x}) < 0}
+};
+
+// each crew member with what matters for the task, for the RPT
+private _fnc_crewReport = {
+    params ["_pilots", ["_spot", []]];
+
+    _pilots apply {
+        if (isNull _x) then {"gone"} else {
+            private _about = [];
+            if (!alive _x) then {_about pushBack "dead"} else {
+                _about pushBack (["not taken", "taken"] select (_x getVariable ["ALIVE_csarRescued", false]));
+                if ([_x] call _fnc_leftBehind) then {_about pushBack "no player in the group"};
+                if (lifeState _x == "INCAPACITATED" || {_x getVariable ["ACE_isUnconscious", false]}) then {_about pushBack "unconscious"};
+                if !(isNull objectParent _x) then {_about pushBack format ["in %1", typeOf objectParent _x]};
+            };
+            if (_spot isNotEqualTo []) then {_about pushBack format ["%1 m away", round (_x distance2D _spot)]};
+            format ["%1 (%2)", _x, _about joinString ", "]
+        }
+    }
+};
+
 switch (_taskState) do {
 
     // ---- the ejection watcher --------------------------------------------------
@@ -1419,22 +1468,28 @@ switch (_taskState) do {
                 if ((_x getVariable ["ALIVE_csarCaptureID", ""]) == "") then {_x setVariable ["ALIVE_csarForSide", "", true]};
             };
 
+            // taken, but no player is left in the group that has him: another player of that side may take him on,
+            // or the task can only wait for its time to run out (#1341)
+            private _leftBehind = "(_target getVariable ['ALIVE_csarRescued', false]) && {!(_target getVariable ['ALIVE_csarHeld', false])} && {(str side group _this) == (_target getVariable ['ALIVE_csarTakenBy', ''])} && {((units group _target) findIf {isPlayer _x}) < 0}";
+            private _mayTake = ["(str side group _this) == (_target getVariable ['ALIVE_csarRetakeBy', '']) || {!(_target getVariable ['ALIVE_csarRescued', false]) && {((side group _this) getFriend (side group _target)) >= 0.6}}",
+                "(str side group _this) == (_target getVariable ['ALIVE_csarForSide', '']) && {!(_target getVariable ['ALIVE_csarRescued', false]) || {(str side group _this) == (_target getVariable ['ALIVE_csarRetakeBy', ''])}}"] select _capture;
+
             [
                 _x,
                 format [["Rescue %1", "Detain %1"] select _capture, name _x],
                 "\a3\ui_f\data\IGUI\Cfg\holdactions\holdAction_unbind_ca.paa",
                 "\a3\ui_f\data\IGUI\Cfg\holdactions\holdAction_unbind_ca.paa",
                 // free, or held by the other side while this side's task chases them (ALIVE_csarRetakeBy)
-                ["_this distance _target < 3 && {alive _target} && {(str side group _this) == (_target getVariable ['ALIVE_csarRetakeBy', '']) || {!(_target getVariable ['ALIVE_csarRescued', false]) && {((side group _this) getFriend (side group _target)) >= 0.6}}}",
-                 "_this distance _target < 3 && {alive _target} && {(str side group _this) == (_target getVariable ['ALIVE_csarForSide', ''])} && {!(_target getVariable ['ALIVE_csarRescued', false]) || {(str side group _this) == (_target getVariable ['ALIVE_csarRetakeBy', ''])}}"] select _capture,
+                format ["_this distance _target < 3 && {alive _target} && {(%1) || {%2}}", _mayTake, _leftBehind],
                 "_caller distance _target < 3",
                 {},
                 {},
                 {
                     params ["_target", "_caller"];
 
-                    // taken already, unless this side is taking him back from the other
-                    if ((_target getVariable ["ALIVE_csarRescued", false]) && {(str side group _caller) != (_target getVariable ["ALIVE_csarRetakeBy", ""])}) exitWith {};
+                    // taken already, unless this side is taking him back from the other, or no player is left in his group
+                    if ((_target getVariable ["ALIVE_csarRescued", false]) && {(str side group _caller) != (_target getVariable ["ALIVE_csarRetakeBy", ""])}
+                        && {((units group _target) findIf {isPlayer _x}) > -1 || {_target getVariable ["ALIVE_csarHeld", false]}}) exitWith {};
 
                     _target setVariable ["ALIVE_csarRetakeBy", "", true];
                     _target setVariable ["ALIVE_csarRescued", true, true];
@@ -1566,6 +1621,11 @@ switch (_taskState) do {
                     ["C2ISTAR - Task CSAR - %1 crash site reached, %2 of %3 crew alive, search starts", _rootID, count _alive, count _netIDs] call ALiVE_fnc_Dump;
                 };
             };
+
+            default {
+                private _near = [[_crash select 0, _crash select 1, 0], _taskPlayers] call _fnc_nearestPlayer;
+                [_params, ["Wreck", _near < 0], ["C2ISTAR - Task CSAR - %1 Wreck: waiting for a player within 30 m of the crash site at %2, nearest %3", _rootID, mapGridPosition _crash, [format ["%1 m", _near], "none in the game"] select (_near < 0)]] call _fnc_waiting;
+            };
         };
     };
 
@@ -1596,6 +1656,7 @@ switch (_taskState) do {
 
                 [_taskPlayers,_taskID] call ALIVE_fnc_taskDeleteMarkersForPlayers;
                 ["chat_failed",_currentTaskDialog,_taskSide,_taskPlayers] call ALIVE_fnc_taskCreateRadioBroadcastForPlayers;
+                ["C2ISTAR - Task CSAR - %1 Rescue: failed, a crew member is dead or gone: %2", _rootID, [_pilots] call _fnc_crewReport] call ALiVE_fnc_Dump;
                 [_params, "delete"] call _fnc_cleanupTask;
             };
 
@@ -1691,6 +1752,17 @@ switch (_taskState) do {
                     private _timeout = missionNamespace getVariable ["ALIVE_taskCsarTimeout", CSAR_DEFAULT_TIMEOUT];
                     if !(_timeout isEqualType 0) then {_timeout = CSAR_DEFAULT_TIMEOUT};
                     [_params, "expiresAt", (call ALiVE_fnc_taskTime) + (_timeout max CSAR_MIN_TIMEOUT)] call ALIVE_fnc_hashSet;
+
+                    ["C2ISTAR - Task CSAR - %1 Rescue: all %2 crew taken, on the way home", _rootID, count _pilots] call ALiVE_fnc_Dump;
+                } else {
+                    private _found = [_params, "pilotFound", false] call ALIVE_fnc_hashGet;
+                    private _left = _pilots select {!(_x getVariable ["ALIVE_csarRescued", false])};
+                    private _near = [_position, _taskPlayers] call _fnc_nearestPlayer;
+                    [_params, ["Rescue", _found, _near < 0, _left], [
+                        "C2ISTAR - Task CSAR - %1 Rescue: %2 of %3 crew taken, waiting for a player (nearest %4) %5: %6", _rootID, (count _pilots) - (count _left), count _pilots,
+                        [format ["%1 m", _near], "none in the game"] select (_near < 0),
+                        ["to come within 500 m of the crew", "to use the hold action on each of these"] select _found, [_left, _position] call _fnc_crewReport
+                    ]] call _fnc_waiting;
                 };
             };
         };
@@ -1722,6 +1794,7 @@ switch (_taskState) do {
             [_taskPlayers,_taskID] call ALIVE_fnc_taskDeleteMarkersForPlayers;
             [_taskPlayers, format ["%1_pilot", _taskID]] call ALIVE_fnc_taskDeleteMarkersForPlayers;
             ["chat_failed",_currentTaskDialog,_taskSide,_taskPlayers] call ALIVE_fnc_taskCreateRadioBroadcastForPlayers;
+            ["C2ISTAR - Task CSAR - %1 Return: failed, a crew member is dead or gone: %2", _rootID, [_pilots] call _fnc_crewReport] call ALiVE_fnc_Dump;
             [_params, "retire"] call _fnc_cleanupTask;
         } else {
             // never brought home in time
@@ -1794,6 +1867,15 @@ switch (_taskState) do {
 
                 // handed over: out of the player's group, gone in a minute
                 [_params, "retire"] call _fnc_cleanupTask;
+                ["C2ISTAR - Task CSAR - %1 Return: all %2 crew handed over", _rootID, count _pilots] call ALiVE_fnc_Dump;
+            } else {
+                private _near = [_taskPosition, _taskPlayers] call _fnc_nearestPlayer;
+                private _home = {(_x distance2D _taskPosition) <= 30} count _pilots;
+                // said again when a player gets close, when the number of crew there changes, and when crew are left without a player
+                [_params, ["Return", _near < 0, _near >= 0 && {_near <= 100}, _near >= 0 && {_near <= 10}, _home, {[_x] call _fnc_leftBehind} count _pilots], [
+                    "C2ISTAR - Task CSAR - %1 Return: waiting for a player within 10 m of the hand-over at %2 (nearest %3) and all crew within 30 m of it (%4 of %5): %6",
+                    _rootID, mapGridPosition _taskPosition, [format ["%1 m", _near], "none in the game"] select (_near < 0), _home, count _pilots, [_pilots, _taskPosition] call _fnc_crewReport
+                ]] call _fnc_waiting;
             };
         };
     };
