@@ -413,6 +413,47 @@ switch (_operation) do {
         };
     };
 
+    // Notes the inventory of a real vehicle about to become virtual (its object in _args) in its profile, in the form kept
+    // since #1202. It was never read then, so a vehicle filled or emptied in the editor had its class's own inventory
+    // once it had been virtual (#1350). What a class comes with is not kept, or a save would grow with every vehicle
+    case "keepInventory": {
+        if !(_args isEqualType objNull && {!isNull _args}) exitWith {};
+        // a virtual arsenal set in the editor empties the real inventory: that is not an emptied vehicle
+        if (flatten (_args getVariable ["bis_addVirtualWeaponCargo_cargo", []]) isNotEqualTo []) exitWith {};
+        private _inventory = [getWeaponCargo _args, getMagazineCargo _args, getItemCargo _args, getBackpackCargo _args];
+        // what is in it, less what the class comes with: nothing may be left over either way
+        private _left = createHashMap;
+        private _fnc_count = {
+            params ["_class", "_n", "_isWeapon"];
+            private _key = toLower (if (_isWeapon) then { [_class] call BIS_fnc_baseWeapon } else { _class });
+            _left set [_key, (_left getOrDefault [_key, 0]) + _n];
+        };
+        {
+            _x params ["_types", "_counts"];
+            private _isWeapon = _forEachIndex == 0;
+            { [_x, _counts select _forEachIndex, _isWeapon] call _fnc_count } forEach _types;
+        } forEach _inventory;
+        {
+            _x params ["_list", "_entry"];
+            private _isWeapon = _forEachIndex == 0;
+            { [getText (_x >> _entry), -(getNumber (_x >> "count")), _isWeapon] call _fnc_count } forEach (configProperties [configOf _args >> _list, "isClass _x", true]);
+        } forEach [["TransportWeapons", "weapon"], ["TransportMagazines", "magazine"], ["TransportItems", "name"], ["TransportBackpacks", "backpack"]];
+        // ACE puts a rope in every car, tank and boat that can carry ACE cargo, at the start only after this reading. It is
+        // noted all the same: a kept inventory without one loses ACE's rope at each spawn (#1324). It counts as no change;
+        // a rope missing later on was taken out
+        if ((missionNamespace getVariable ["ace_towing_addRopeToVehicleInventory", false]) isEqualTo true && {(["Car", "Tank", "Ship"] findIf { _args isKindOf _x }) > -1} && {getNumber (configOf _args >> "ace_cargo_hasCargo") != 0}) then {
+            private _rope = ["ACE_rope6", "ACE_rope12"] select ((["Tank", "Wheeled_APC_F", "Truck_F"] findIf { _args isKindOf _x }) > -1);
+            (_inventory select 2) params ["_types", "_counts"];
+            if (isNil "ace_towing_addRopeToVehicleInventory_initialized") then {
+                private _i = _types find _rope;
+                if (_i < 0) then { _types pushBack _rope; _counts pushBack 1 } else { _counts set [_i, (_counts select _i) + 1] };
+            } else {
+                [_rope, -1, false] call _fnc_count;
+            };
+        };
+        if (((values _left) findIf { _x != 0 }) > -1) then { [_logic, "inventory", _inventory] call ALIVE_fnc_hashSet };
+    };
+
     case "clearVehicleAssignments": {
         // remove this vehicle from referenced entities
         private _entitiesInCommandOf = [_logic,"entitiesInCommandOf"] call ALIVE_fnc_hashGet;

@@ -191,6 +191,7 @@ if(_debug) then {
                         [_profileVehicle, "damage", _vehicle call ALIVE_fnc_vehicleGetDamage] call ALIVE_fnc_profileVehicle;
                         [_profileVehicle, "fuel", fuel _vehicle] call ALIVE_fnc_profileVehicle;
                         [_profileVehicle, "ammo", _vehicle call ALIVE_fnc_vehicleGetAmmo] call ALIVE_fnc_profileVehicle;
+                        [_profileVehicle, "keepInventory", _vehicle] call ALIVE_fnc_profileVehicle; // #1350
                         // #460 / #441 - snapshot the pylon loadout while the airframe is
                         // still live, so a custom Arsenal loadout survives virtualisation
                         // (sys_profile reapplies it on each spawn). Air only; the store is
@@ -396,6 +397,7 @@ _vehicleCount = 0;
             [_profileVehicle, "damage", _vehicle call ALIVE_fnc_vehicleGetDamage] call ALIVE_fnc_profileVehicle;
             [_profileVehicle, "fuel", fuel _vehicle] call ALIVE_fnc_profileVehicle;
             [_profileVehicle, "ammo", _vehicle call ALIVE_fnc_vehicleGetAmmo] call ALIVE_fnc_profileVehicle;
+            [_profileVehicle, "keepInventory", _vehicle] call ALIVE_fnc_profileVehicle; // #1350
             // #460 / #441 - snapshot the pylon loadout while the airframe is still
             // live, so a custom Arsenal loadout survives virtualisation (sys_profile
             // reapplies it on each spawn). Air only; skipped when there are no pylons.
