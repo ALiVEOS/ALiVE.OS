@@ -8634,6 +8634,8 @@ switch (_operation) do {
 
                 // Rebuild objectives in correct index-order
                 private _savedTypes = [];
+                private _loadControl = [_logic,"controltype","invasion"] call ALiVE_fnc_HashGet;
+                private _attacksAgain = !(_loadControl in ["asymmetric","dugin"]) && {_loadControl != "occupation" || {!([_logic,"followPlayers",false] call ALiVE_fnc_HashGet)}};
                 {
                     //["LOAD OPCOM DATA CLEANING HASH %1/%2!",_foreachIndex,(count _objectives)] call ALiVE_fnc_dump;
 
@@ -8653,6 +8655,12 @@ switch (_operation) do {
                     } foreach _keys;
                     // a stored true can come back as text from some data stores; the readers want a bool
                     if (([_target,"playerCreated",false] call ALiVE_fnc_HashGet) isEqualTo "true") then { [_target,"playerCreated",true] call ALiVE_fnc_HashSet };
+
+                    // The groups' orders aren't kept, so an attack under way at the save is ordered again. Until it is, for 10 minutes at
+                    // most, the place isn't taken for one this commander holds (#1344, analyzeclusteroccupation). Read here, as the
+                    // resets below clear the state. A side that doesn't attack by itself gets no mark: insurgents, Dug In and Follow
+                    // The Players Up
+                    if (_attacksAgain && {([_target,"opcom_state",""] call ALiVE_fnc_HashGet) isEqualTo "attacking"}) then { [_target,"attackUntil", time + 600] call ALiVE_fnc_HashSet };
 
                     _objectives set [_foreachIndex, _target];
                 } foreach _objectives;
@@ -9457,6 +9465,33 @@ switch (_operation) do {
         [_logic,"clusteroccupation", _clusterOccupation] call AliVE_fnc_HashSet;
 
         private _controltype = [_logic,"controltype", "invasion"] call ALiVE_fnc_HashGet;
+
+        // An objective this commander was attacking when the mission was saved has no groups after the load. With both sides near it
+        // it read as held and to be defended, so the front line counted both sides as holding it, and a roadblock there no longer
+        // gave its side the ground (#1344). It waits as an attack until groups are ordered there or its time is up
+        // (loadObjectivesDB)
+        if (_controltype != "dugin") then {
+            private _byID = [_logic,"objectivesByID", createHashMap] call ALiVE_fnc_HashGet;
+            private _stillDefend = [];
+            _enemyObjectives = _enemyObjectives + []; // the look stored above keeps its own list
+            {
+                private _objective = _byID getOrDefault [_x select 0, []];
+                private _until = if (_objective isEqualTo []) then { -1 } else { [_objective,"attackUntil", -1] call ALiVE_fnc_HashGet };
+                if (_until > time && {([_objective,"section", []] call ALiVE_fnc_HashGet) isEqualTo []} && {([_objective,"playerIntent", ""] call ALiVE_fnc_HashGet) == ""}) then {
+                    _enemyObjectives pushBack _x;
+                } else {
+                    if (_until > -1) then { [_objective,"attackUntil", -1] call ALiVE_fnc_HashSet };
+                    _stillDefend pushBack _x;
+                };
+            } forEach _contestedObjectives;
+            _contestedObjectives = _stillDefend;
+            // one it has taken since is its own: an enemy coming back finds it defended
+            {
+                private _objective = _byID getOrDefault [_x select 0, []];
+                if (_objective isNotEqualTo [] && {([_objective,"attackUntil", -1] call ALiVE_fnc_HashGet) > -1}) then { [_objective,"attackUntil", -1] call ALiVE_fnc_HashSet };
+            } forEach _friendlyObjectives;
+        };
+
         private _prios = switch (_controltype) do {
             case ("invasion");
             case ("frontline") : {
