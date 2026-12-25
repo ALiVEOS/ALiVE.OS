@@ -923,21 +923,8 @@ switch (_operation) do {
             };
         };
 
-        // Each commander pulls a completed revision. Only the server worker advances the grid.
+        // The front line is worked out for all commanders together, from the frame handler, and their rows with it.
         [_handler, "startFront"] call ALiVE_fnc_OPCOM;
-        [_handler] spawn {
-            params ["_commander"];
-            private _commanderModule = [_commander, "module", objNull] call ALiVE_fnc_HashGet;
-            private _lastReadRevision = 0;
-            while {!isNull _commanderModule} do {
-                private _completedFront = missionNamespace getVariable ["ALiVE_frontSnapshot", [0]];
-                if ((_completedFront select 0) != _lastReadRevision) then {
-                    [_commander, "frontLine"] call ALiVE_fnc_OPCOM;
-                    _lastReadRevision = _completedFront select 0;
-                };
-                sleep 1;
-            };
-        };
 
         // Fieldworks (#22): the trenches this commander digs, and those a saved mission had, dug again. Trenches at
         // Held Objectives (0-20): a straight 60 m trench in front of an objective it holds, facing the nearest
@@ -3583,59 +3570,136 @@ switch (_operation) do {
         } forEach _objectives;
     };
 
-    // Registration can overlap during module init. The worker belongs to the mission, not to
-    // the first commander. A dirty notification during the scheduled call survives until the
-    // next iteration. Several notifications require only one follow-up with current inputs.
+    // The front line belongs to the mission, not to the first commander: one frame handler for all of them, started once
+    // (registration can overlap during module init). It used to be a script like any other, and on a server with 750 scripts
+    // waiting one update took over two hours (#1347). ALiVE_frontDirty asks for an update: set while one runs, the next one
+    // follows straight after it with what is so by then. Several requests need only one.
     case "startFront": {
         if (!isServer) exitWith {};
         isNil {
             ALiVE_frontDirty = true;
-            if (isNil "ALiVE_frontWorker" || {scriptDone ALiVE_frontWorker}) then {
-                ALiVE_frontWorker = [] spawn {
-                    // The first ground waits until ALiVE is up and every commander, whatever its type, has looked at who
-                    // is where and marked what it holds. One still loading its save holds nothing yet, so the other side
-                    // was given nearly the whole map (Jman, 21 Dec, Takistan: 33 s from the first commander's start to
-                    // the last one's look, against a limit of 30). Until then no front is drawn at all. A commander whose
-                    // start ended without a look (no objectives) isn't waited for, and at 5 minutes the front starts
-                    // anyway, so a missing or stale flag never strands the first revision.
-                    private _fallbackStartTime = time + 300;
-                    waitUntil {
-                        time >= _fallbackStartTime || {
-                            (missionNamespace getVariable [QMOD(REQUIRE_INITIALISED), false]) && {
+            if (!isNil "ALiVE_frontDriver") exitWith {};
+            ALiVE_frontDriver = [{
+                params ["_state"];
+                _state params ["_giveUpWaiting", "_allUp", "_nextUpdate", "_earliestUpdate", "_nextLook"];
+                private _mapSent = false;
+                if (time >= _nextLook) then {
+                    _state set [4, time + 0.5];
+                    // a finished front goes out to the players from here, 15 s or more after the last one
+                    private _due = missionNamespace getVariable ["ALiVE_frontMapDue", -1];
+                    if (_due >= 0 && {diag_tickTime >= _due}) then { _mapSent = true; [[], "frontMap", ["wake", 0, _due]] call ALiVE_fnc_OPCOM };
+
+                    if (isNil "ALiVE_frontPass") then {
+                        // The first ground waits until ALiVE is up and every commander, whatever its type, has looked at who
+                        // is where and marked what it holds. One still loading its save holds nothing yet, so the other side
+                        // was given nearly the whole map (Jman, 21 Dec, Takistan: 33 s from the first commander's start to
+                        // the last one's look, against a limit of 30). Until then no front is drawn at all. A commander whose
+                        // start ended without a look (no objectives) isn't waited for, and at 5 minutes the front starts
+                        // anyway, so a missing or stale flag never strands the first revision. One that is later still asks
+                        // for an update itself, with its first objective
+                        if (!_allUp) then {
+                            _allUp = (missionNamespace getVariable [QMOD(REQUIRE_INITIALISED), false]) && {
                                 ((missionNamespace getVariable ["OPCOM_INSTANCES", []]) findIf {
                                     private _commanderModule = [_x, "module", objNull] call ALiVE_fnc_HashGet;
                                     !isNull _commanderModule
                                     && {!([_x, "firstLookDone", false] call ALiVE_fnc_HashGet)}
                                     && {!(_commanderModule getVariable ["startupComplete", true])}
                                 }) < 0
-                            }
-                        }
-                    };
-                    if (time >= _fallbackStartTime) then { ["OPCOM front line: ALiVE or a commander was still starting after 5 minutes, so the front is drawn without waiting any longer"] call ALiVE_fnc_dump };
-                    while {true} do {
-                        // Bound the cost of a burst of assignments. A long pass can run its
-                        // follow-up on the very next tick, without waiting another interval.
-                        private _earliestDirtyRefreshTime = time + 5;
-                        ALiVE_frontDirty = false;
-                        private _frontlineCommanders = (missionNamespace getVariable ["OPCOM_INSTANCES", []]) select {
-                            ([_x, "controltype", ""] call ALiVE_fnc_HashGet) == "frontline"
-                            && {!isNull ([_x, "module", objNull] call ALiVE_fnc_HashGet)}
+                            };
+                            if (!_allUp && {time >= _giveUpWaiting}) then {
+                                _allUp = true;
+                                ["OPCOM front line: ALiVE or a commander was still starting after 5 minutes, so the front is drawn without waiting any longer"] call ALiVE_fnc_dump;
+                            };
+                            if (_allUp) then { _state set [1, true] };
                         };
-                        private _maxFrontDepthM = 500;
-                        {
-                            _maxFrontDepthM = _maxFrontDepthM max (([_x, "frontDepth", 1500] call ALiVE_fnc_HashGet) min 5000);
-                        } forEach _frontlineCommanders;
-                        if (_frontlineCommanders isNotEqualTo [] || {count ((missionNamespace getVariable ["ALiVE_frontSnapshot", []]) param [3, createHashMap]) > 0}) then {
-                            // run on its own and waited for, so a script error in one pass ends that pass, not the worker
-                            // updateFront only answers this pass, so its handle is stored before the pass can start
-                            isNil { ALiVE_frontPass = [_frontlineCommanders, _maxFrontDepthM] spawn { params ["_commanders", "_depth"]; [_commanders param [0, []], "updateFront", [_depth, _commanders]] call ALiVE_fnc_OPCOM } };
-                            waitUntil { scriptDone ALiVE_frontPass };
+                        if (_allUp && {time >= _nextUpdate || {ALiVE_frontDirty && {time >= _earliestUpdate}}}) then {
+                            // at most one start in 5 seconds, however many objectives change
+                            _state set [2, time + ((missionNamespace getVariable ["ALiVE_frontStyle", []]) param [13, 60])];
+                            _state set [3, time + 5];
+                            ALiVE_frontDirty = false;
+                            private _frontlineCommanders = (missionNamespace getVariable ["OPCOM_INSTANCES", []]) select {
+                                ([_x, "controltype", ""] call ALiVE_fnc_HashGet) == "frontline"
+                                && {!isNull ([_x, "module", objNull] call ALiVE_fnc_HashGet)}
+                            };
+                            private _maxFrontDepthM = 500;
+                            {
+                                _maxFrontDepthM = _maxFrontDepthM max (([_x, "frontDepth", 1500] call ALiVE_fnc_HashGet) min 5000);
+                            } forEach _frontlineCommanders;
+                            if (_frontlineCommanders isNotEqualTo [] || {count ((missionNamespace getVariable ["ALiVE_frontSnapshot", []]) param [3, createHashMap]) > 0}) then {
+                                [[], "updateFront", [_maxFrontDepthM, _frontlineCommanders]] call ALiVE_fnc_OPCOM;
+                            };
                         };
-                        private _nextScheduledRefreshTime = time + ((missionNamespace getVariable ["ALiVE_frontStyle", []]) param [13, 60]);
-                        waitUntil { sleep 1; time >= _nextScheduledRefreshTime || {ALiVE_frontDirty && {time >= _earliestDirtyRefreshTime}} };
                     };
                 };
-            };
+                // sending the map takes a frame's share and more of its own
+                if (_mapSent || {isNil "ALiVE_frontPass"}) exitWith {};
+
+                // This frame's share of the update under way. At 25 fps and more it is the 3 ms a script gets in a frame anyway,
+                // on a slower server down to half of that. The clock is looked at between the slices of a step, so a frame
+                // can go over by one slice
+                ALiVE_frontPass params ["_fsSteps", "_fsNames", "_fsGather", "_fsValues", "_fsStep", "_fsDone", "_fsItems", "_fsCount", "_fsSlice", "_fsBroken"];
+                if (_fsBroken || {diag_tickTime - (_fsValues select (_fsNames find "_t0")) > 1800 && {_fsStep > 0}}) exitWith {
+                    // the last frame never got to its end, or half an hour has gone without the update getting to its own. What is kept between updates may be half changed, so it goes
+                    ["OPCOM front line: an update stopped halfway (step %1). The next one, in a minute, is worked out from nothing", (_fsSteps select (_fsStep max 0)) select 0] call ALiVE_fnc_dump;
+                    ALiVE_frontTerritoryState = nil; ALiVE_frontTerritoryCache = nil; ALiVE_frontRowsRevision = nil; ALiVE_frontPass = nil;
+                    _state set [2, time + 60]; _state set [3, time + 60];
+                };
+                ALiVE_frontPass set [9, true];
+                // diag_tickTime gets coarse when a server has been up for hours (4 ms steps after 9), so the time of day counts too
+                private _fsBegan = diag_tickTime;
+                private _fsClock = { systemTimeUTC params ["", "", "", "", "", "_s", "_ms"]; 1000 * _s + _ms };
+                private _fsBeganMs = call _fsClock;
+                private _fsShare = linearConversion [15, 25, diag_fps, 1.5, 3, true];
+                private _fsOver = false; private _fsStuck = false; private _fsYield = false; private _fsSlices = 0;
+                private _stageDone = false; private _skipTo = ""; private _itemsBefore = 0;
+                _fsValues params _fsNames;
+                while {
+                    !_fsOver && {!_fsStuck} && {!_fsYield} && {_fsSlices < 150} && {1000 * (diag_tickTime - _fsBegan) < _fsShare}
+                    && {((call _fsClock) - _fsBeganMs + 60000) mod 60000 < _fsShare}
+                } do {
+                    _fsSlices = _fsSlices + 1;
+                    if (_fsDone >= _fsCount) then {
+                        _fsStep = _fsStep + 1;
+                        if (_fsStep >= count _fsSteps) exitWith { _fsOver = true };
+                        _fsSlice = (_fsSteps select _fsStep) select 1;
+                        // below 0: it has something bigger to do in one go, so it begins with a new frame
+                        if (_fsSlice < 0 && {_fsSlices > 1}) exitWith { _fsStep = _fsStep - 1; _fsYield = true };
+                        _fsSlice = abs _fsSlice;
+                        _fsItems = call ((_fsSteps select _fsStep) select 2);
+                        if (isNil "_fsItems") exitWith { _fsStuck = true };
+                        _fsCount = if (_fsItems isEqualType []) then { count _fsItems } else { [_fsItems, 1e9] select (_fsItems < 0) };
+                        _fsDone = 0;
+                        if (_skipTo != "") then {
+                            _fsStep = (_fsSteps findIf { (_x select 0) == _skipTo }) - 1;
+                            _skipTo = ""; _fsCount = 0;
+                        };
+                    } else {
+                        private _fsWork = (_fsSteps select _fsStep) select 3;
+                        if (_fsItems isEqualType []) then {
+                            _itemsBefore = _fsDone;
+                            _fsWork forEach (_fsItems select [_fsDone, _fsSlice]);
+                            _fsDone = _fsDone + _fsSlice;
+                        } else {
+                            if (_fsItems < 0) then {
+                                _stageDone = false;
+                                for "_itemNo" from 1 to _fsSlice do { call _fsWork };
+                                if (_stageDone) then { _fsDone = _fsCount };
+                            } else {
+                                for "_itemNo" from _fsDone to ((_fsDone + _fsSlice) min _fsCount) - 1 do _fsWork;
+                                _fsDone = _fsDone + _fsSlice;
+                            };
+                        };
+                    };
+                };
+                private _fsMs = 1000 * (diag_tickTime - _fsBegan);
+                if (_fsMs > ((missionNamespace getVariable ["ALiVE_frontWorstFrame", [0, ""]]) select 0)) then { ALiVE_frontWorstFrame = [_fsMs, (_fsSteps param [_fsStep, ["end"]]) select 0] };
+                if (_fsOver) then {
+                    ALiVE_frontPass = nil;
+                    _state set [2, time + ((missionNamespace getVariable ["ALiVE_frontStyle", []]) param [13, 60])];
+                } else {
+                    ALiVE_frontPass = [_fsSteps, _fsNames, _fsGather, call _fsGather, _fsStep, _fsDone, _fsItems, _fsCount, _fsSlice, _fsStuck];
+                };
+            }, 0, [time + 300, false, 0, 0, 0]] call CBA_fnc_addPerFrameHandler;
         };
     };
 
@@ -3668,160 +3732,239 @@ switch (_operation) do {
     // (last column + 1.5) * cell and y from (row + 0.5) * cell to (row + 1.5) * cell. A side is "WEST", "EAST" or
     // "GUER", as in the commander rows. The sea gets no shading. Returns a
     // hashmap side -> its front lines [[[x,y], ...], ...]
+    // One update of the front line: the steps it is made of, handed to the frame handler (startFront), which works them off a
+    // little each frame. Each step is [name, how many items between two looks at the clock (below 0: it begins with a new frame), what makes its list,
+    // what is done with each item]. The list is an array (each item is _x), a number (that many items, counted in _itemNo)
+    // or -1 (over and over until _stageDone). _skipTo sends it on to another step. Everything the steps share is in _names:
+    // those are kept between the frames, so none of them is made private in a step. Anything else a step makes is gone with it.
+    // The groups, objectives and commanders are read in the first steps and not looked at again, so a change while an update
+    // runs doesn't mix two situations in the map: it sets ALiVE_frontDirty, and the next update follows straight after.
     case "updateFront": {
-        if (!isServer || {isNil "ALiVE_frontPass"} || {isNil "_thisScript"} || {!(_thisScript isEqualTo ALiVE_frontPass)}) exitWith {};
+        if (!isServer || {!isNil "ALiVE_frontPass"}) exitWith {};
         _args params ["_maxFrontDepthM", "_frontlineCommanders"];
-        _result = createHashMap;
-        private _debugEnabled = (_frontlineCommanders findIf { [_x, "debug", false] call ALiVE_fnc_HashGet }) >= 0;
-        // Snapshot fields: revision, side lines, side cues, scopes keyed by commander ID.
-        private _scopeByCommander = createHashMap;
-        private _sampledStates = [];
-        // Only completed, newly allocated results cross this boundary. Mutable grid state
-        // stays in the worker. The triangles and the opposite side along each line matter
-        // independently of the ownership runs.
-        private _publishFrontSnapshot = {
-            params ["_territoryCellSizeM", "_territoryRuns", "_territoryArrows", "_territoryTriangles", "_opposingSidesByLine"];
-            private _previousTerritory = missionNamespace getVariable ["ALiVE_frontLiveTerritory", []];
-            private _territoryChanged = (_previousTerritory param [1, 0]) != _territoryCellSizeM || {(_previousTerritory param [2, []]) isNotEqualTo _territoryRuns} || {(_previousTerritory param [3, []]) isNotEqualTo _territoryArrows} || {(_previousTerritory param [4, []]) isNotEqualTo _territoryTriangles};
-            private _previousSnapshot = missionNamespace getVariable ["ALiVE_frontSnapshot", [0]];
-            if (_territoryChanged || {_result isNotEqualTo (_previousSnapshot param [1, createHashMap])} || {_opposingSidesByLine isNotEqualTo (_previousSnapshot param [2, createHashMap])} || {_scopeByCommander isNotEqualTo (_previousSnapshot param [3, createHashMap])}) then {
-                private _revision = (_previousSnapshot select 0) + 1;
-                private _requiredCommanders = (keys _scopeByCommander) select {
-                    private _side = (_scopeByCommander get _x) select 0;
-                    (_result getOrDefault [_side, []]) isNotEqualTo []
-                };
-                isNil {
-                    if (_territoryChanged) then {
-                        missionNamespace setVariable ["ALiVE_frontLiveTerritory", [round serverTime, _territoryCellSizeM, _territoryRuns, _territoryArrows, _territoryTriangles]];
-                    };
-                    missionNamespace setVariable ["ALiVE_frontSnapshot", [_revision, _result, _opposingSidesByLine, _scopeByCommander]];
-                    [[], "frontMap", ["begin", _revision, _requiredCommanders]] call ALiVE_fnc_OPCOM;
-                };
-            };
-        };
-        private _heldStates = ["reserve", "reserving", "defend", "defending", "idle"];
-        (missionNamespace getVariable ["ALiVE_frontStyle", []]) params [["_s0", 0], ["_s1", 0], ["_s2", 0], ["_s3", 0], ["_s4", 0], ["_s5", 0], ["_s6", 0], ["_s7", 0], ["_s8", 0], ["_s9", 0],
-            ["_configuredCellSizeM", 200], ["_groupsBend", true], ["_groupForce", 0.25], ["_interval", 60], ["_minPocket", 4], ["_minMen", 20], ["_clusterR", 300], ["_groupReach", 1000], ["_armour", 8]];
-        // every objective once (commanders often share them), with the side that holds it and its size
-        private _objectiveByLocation = createHashMap;
-        private _contestedLocationKeys = [];
-        private _claimsByLocation = createHashMap;
-        private _contestedPoints = [];
-        private _contestedObjectiveLog = [];
-        private _emptyIdleCountBySide = createHashMap;
-        private _attackArrows = []; private _attacksByCommander = []; private _enemySidesBySide = createHashMap;
-        private _commanderSides = [];
-        private _observerSideByProfile = createHashMap;     // profile IDs some commander has spotted -> that commander's side
-        private _groupSides = [];
-        {
-            private _commander = _x;
-            private _commanderSide = [_commander, "side", ""] call ALiVE_fnc_HashGet;
-            if (_commanderSide != "" && {!(_commanderSide in _commanderSides)}) then { _commanderSides pushBack _commanderSide };
-            { if !(_x in _groupSides) then { _groupSides pushBack _x } } forEach ([_commanderSide] + ([_commander, "sidesenemy", []] call ALiVE_fnc_HashGet));
-            if (_commanderSide != "") then { _enemySidesBySide set [_commanderSide, [_commander, "sidesenemy", []] call ALiVE_fnc_HashGet] };
-            {
-                if (!isNil "_x" && {_x isEqualType []} && {count _x > 1}) then { _observerSideByProfile set [_x select 0, _commanderSide] };
-            } forEach ([_commander, "knownentities", []] call ALiVE_fnc_HashGet);
-            private _commanderObjectives = [_commander, "objectives", []] call ALiVE_fnc_HashGet;
-            private _attackTargetCenters = [];
-            private _heldCenters = [];
-            private _heldObjectives = [];
-            {
-                // Read this objective's CBA hash once. Find each key by name, since
-                // restored and newly created objectives may have different key orders.
-                if !(_x isEqualType [] && {count _x >= 3}) then { continue };
-                private _fieldNames = _x select 1;
-                private _values = _x select 2;
-                private _fieldIndex = _fieldNames find "deleted";
-                if (_fieldIndex >= 0 && {_values select _fieldIndex}) then { continue };
-                _fieldIndex = _fieldNames find "center";
-                private _center = if (_fieldIndex < 0) then { [0,0,0] } else { _values select _fieldIndex };
-                private _locationKey = format ["%1_%2", round ((_center select 0) / 20), round ((_center select 1) / 20)];
-                _fieldIndex = _fieldNames find "opcom_state";
-                private _objectiveState = if (_fieldIndex < 0) then { "" } else { _values select _fieldIndex };
-                if (_objectiveState == "attacking") then { _attackTargetCenters pushBack _center };
-                private _isHeld = _objectiveState in _heldStates;
-                // idle with no troops in its section: counted for the log (AS 11 Dec, a suspect for ground held twice)
-                if (_isHeld) then {
-                    _heldCenters pushBack _center;
-                    _fieldIndex = _fieldNames find "objectiveID";
-                    _heldObjectives pushBack [if (_fieldIndex < 0) then { "" } else { _values select _fieldIndex }, +_center];
-                    _fieldIndex = _fieldNames find "section";
-                    private _sectionSize = if (_fieldIndex < 0) then { 0 } else { count (_values select _fieldIndex) };
-                    if (_objectiveState == "idle" && {_sectionSize == 0}) then { _emptyIdleCountBySide set [_commanderSide, (_emptyIdleCountBySide getOrDefault [_commanderSide, 0]) + 1] };
-                    (_claimsByLocation getOrDefault [_locationKey, [], true]) pushBack [_commanderSide, _sectionSize, _objectiveState in ["defend", "defending"]];
-                };
-                _sampledStates pushBack [_x, _objectiveState];
-                if !(_locationKey in _objectiveByLocation) then {
-                    _fieldIndex = _fieldNames find "size";
-                    private _objectiveSizeM = if (_fieldIndex < 0) then { 150 } else { _values select _fieldIndex };
-                    _objectiveByLocation set [_locationKey, [round (_center select 0), round (_center select 1), "", round (_objectiveSizeM max 50)]];
-                };
-            } forEach _commanderObjectives;
-            if ((_frontlineCommanders findIf { _x isEqualRef _commander }) >= 0 && {_heldObjectives isNotEqualTo []}) then {
-                private _commanderDepthM = ([_commander, "frontDepth", 1500] call ALiVE_fnc_HashGet) max 500 min 5000;
-                _scopeByCommander set [[_commander, "opcomID", ""] call ALiVE_fnc_HashGet, [_commanderSide, _commanderDepthM, _heldObjectives]];
-            };
-            // attacks under way: the arrows are made further down, once it is settled who has each objective two sides hold
-            if (_heldCenters isNotEqualTo [] && {_attackTargetCenters isNotEqualTo []}) then { _attacksByCommander pushBack [_commanderSide, _heldCenters, _attackTargetCenters] };
-        } forEach (missionNamespace getVariable ["OPCOM_INSTANCES", []]);
-        // each side's groups as [x, y, men]
-        private _groupSpotsBySide = createHashMap;
-        // the same groups for objectives nobody holds, further down: [x, y, number], the number into _countedGroups with
-        // each one's [side, men]. Roadblock guards apart: by the pin and not by busyReason, which a restart turns into
-        // "post", and at the roadblock's own place, held in their order, not where their leader happens to walk. A
-        // roadblock's patrols have the same pin but walk 150 m round it, so they count as any other men do. A group with
-        // no men left doesn't count there
-        private _countedGroups = []; private _fieldSpots = []; private _roadblockSpots = [];
-        private _pinnedBy = if (isNil "ALIVE_profileStationaryBy") then { createHashMap } else { createHashMapFromArray ((ALIVE_profileStationaryBy select 1) apply { [_x, [ALIVE_profileStationaryBy, _x, ""] call ALiVE_fnc_hashGet] }) };
-        {
-            if (([_y, "type", ""] call ALiVE_fnc_hashGet) == "entity") then {
-                private _spot = [_y, "position", []] call ALiVE_fnc_hashGet;
-                if (_spot isEqualType [] && {count _spot >= 2}) then {
-                    private _side = [_y, "side", ""] call ALiVE_fnc_hashGet;
-                    private _men = count ([_y, "unitClasses", []] call ALiVE_fnc_hashGet);
-                    (_groupSpotsBySide getOrDefault [_side, [], true]) pushBack [_spot select 0, _spot select 1, _men max 1];
-                    if (_men > 0 && {_side in _groupSides}) then {
-                        private _order = if ((_pinnedBy getOrDefault [_x, ""]) isEqualTo "roadblock") then { ([_y, "activeCommands", []] call ALiVE_fnc_hashGet) param [0, []] } else { [] };
-                        if ((_order param [0, ""]) == "ALIVE_fnc_garrison") then {
-                            private _place = ((_order param [2, [], [[]]]) param [14, [], [[]]]) param [0, [], [[]]];
-                            if (count _place < 2) then { _place = _spot };
-                            _roadblockSpots pushBack [_place select 0, _place select 1, count _countedGroups];
-                        } else {
-                            _fieldSpots pushBack [_spot select 0, _spot select 1, count _countedGroups];
+        private _names = [
+            "_maxFrontDepthM", "_frontlineCommanders", "_debugEnabled", "_result", "_scopeByCommander", "_sampledStates", "_publishFrontSnapshot", "_heldStates", "_configuredCellSizeM",
+            "_groupsBend", "_groupForce", "_minPocket", "_minMen", "_clusterR", "_groupReach", "_armour", "_objectiveByLocation", "_contestedLocationKeys",
+            "_claimsByLocation", "_contestedPoints", "_contestedObjectiveLog", "_emptyIdleCountBySide", "_attackArrows", "_attacksByCommander", "_enemySidesBySide", "_commanderSides", "_observerSideByProfile",
+            "_groupSides", "_commanderReads", "_knownRows", "_objectiveRows", "_groupSpotsBySide", "_countedGroups", "_fieldSpots", "_roadblockSpots", "_pinnedBy",
+            "_profileIDs", "_profileList", "_baseAreaKeys", "_baseSides", "_baseMarkers", "_takeRatio", "_placeKeys", "_placeList", "_claimKeys",
+            "_claimLists", "_standingSides", "_countingSides", "_openKeys", "_lastStanding", "_lastCounting", "_nearestOpen", "_nearSpots", "_guardsByKey",
+            "_lookAtOpen", "_heldPoints", "_influencePoints", "_territorySignature", "_territoryCache", "_t0", "_fr0", "_cellSizeM", "_gridWidth",
+            "_cellCount", "_sides", "_fnc_filled", "_groups", "_byId", "_gridState", "_rebuildGrid", "_previousInfluencePoints", "_bForce",
+            "_reachCount", "_sea", "_wet", "_owner", "_margins", "_squareOwners", "_edgePieces", "_frontSquares", "_previousClusterCells",
+            "_fallbackCells", "_hSea", "_vSea", "_clusters", "_counted", "_bends", "_clusterSignature", "_dirtyMask", "_dirtyCells",
+            "_markCellDirty", "_fnc_splat", "_splatRows", "_fnc_push", "_objCells", "_removedPoints", "_addedPoints", "_groupForces", "_clusterCells",
+            "_objMask", "_clusterMask", "_allCells", "_ownerBefore", "_heldBySide", "_changedHeldBySide", "_recomputedMask", "_pinCandidates", "_keep",
+            "_t1", "_pocketChangedOwner", "_fnc_setTo", "_offGround", "_pinCellsByPoint", "_updateCellMargin", "_objectiveLayout", "_pinCoverageCache", "_pinIndexByCell",
+            "_pendingPins", "_pinsCached", "_cachedPinLists", "_pinIndicesByCell", "_effectivePinLists", "_affectedPinIndices", "_newPins", "_pinRows", "_cellsByObjectiveIndex",
+            "_objectiveIndicesByCell", "_coverRows", "_near4", "_reusePocket", "_nearbyCells", "_a1", "_seen", "_comp", "_around",
+            "_patchAt", "_seedCell", "_patchSide", "_flips", "_t2", "_edgeDataChanged", "_squareTemplates", "_dirtyRows", "_dirtySquares",
+            "_tq", "_runsByRow", "_ownershipRuns", "_edgePiecesBySide", "_edgeTriangles", "_tr", "_orderedFrontSquares", "_mixed", "_contourCache",
+            "_contourCells", "_contourOwners", "_opposingSidesByLine", "_sideNo", "_sd", "_v", "_contourMargins", "_contourInput", "_priorContour",
+            "_reuseContour", "_adj", "_pt", "_acr", "_add", "_chains", "_walkKeys", "_walkNo", "_walkRound",
+            "_walkAt", "_ch", "_chain", "_chainNo", "_part", "_at", "_l", "_la", "_closed",
+            "_len", "_ar", "_votes", "_m", "_ma", "_round", "_roundedLine", "_runsA", "_lastA",
+            "_lines", "_acrLines", "_frontRevision", "_rowJobs", "_rowObjectives"
+        ];
+        private _stages = [
+            ["commanders", 1, {
+                // Snapshot fields: revision, side lines, side cues, scopes keyed by commander ID.
+                _scopeByCommander = createHashMap;
+                _sampledStates = [];
+                // Only completed, newly allocated results cross this boundary. Mutable grid state
+                // stays in the worker. The triangles and the opposite side along each line matter
+                // independently of the ownership runs.
+                _publishFrontSnapshot = {
+                    params ["_territoryCellSizeM", "_territoryRuns", "_territoryArrows", "_territoryTriangles", "_opposingSidesByLine"];
+                    private _previousTerritory = missionNamespace getVariable ["ALiVE_frontLiveTerritory", []];
+                    private _territoryChanged = (_previousTerritory param [1, 0]) != _territoryCellSizeM || {(_previousTerritory param [2, []]) isNotEqualTo _territoryRuns} || {(_previousTerritory param [3, []]) isNotEqualTo _territoryArrows} || {(_previousTerritory param [4, []]) isNotEqualTo _territoryTriangles};
+                    private _previousSnapshot = missionNamespace getVariable ["ALiVE_frontSnapshot", [0]];
+                    if (_territoryChanged || {_result isNotEqualTo (_previousSnapshot param [1, createHashMap])} || {_opposingSidesByLine isNotEqualTo (_previousSnapshot param [2, createHashMap])} || {_scopeByCommander isNotEqualTo (_previousSnapshot param [3, createHashMap])}) then {
+                        private _revision = (_previousSnapshot select 0) + 1;
+                        // one taken out while this was worked out has no row to wait for
+                        private _there = (missionNamespace getVariable ["OPCOM_INSTANCES", []]) apply { [_x, "opcomID", ""] call ALiVE_fnc_HashGet };
+                        private _requiredCommanders = (keys _scopeByCommander) select {
+                            private _side = (_scopeByCommander get _x) select 0;
+                            _x in _there && {(_result getOrDefault [_side, []]) isNotEqualTo []}
                         };
-                        _countedGroups pushBack [_side, _men];
+                        isNil {
+                            if (_territoryChanged) then {
+                                missionNamespace setVariable ["ALiVE_frontLiveTerritory", [round serverTime, _territoryCellSizeM, _territoryRuns, _territoryArrows, _territoryTriangles]];
+                            };
+                            missionNamespace setVariable ["ALiVE_frontSnapshot", [_revision, _result, _opposingSidesByLine, _scopeByCommander]];
+                            [[], "frontMap", ["begin", _revision, _requiredCommanders]] call ALiVE_fnc_OPCOM;
+                        };
                     };
                 };
-            };
-        } forEach (if (isNil "ALiVE_ProfileHandler") then { createHashMap } else { [ALiVE_ProfileHandler, "profilesById", createHashMap] call ALiVE_fnc_hashGet });
-        // a side's own base is its ground (Jman 14 Dec: on Takistan the BLUFOR main base, an airfield packed with BLUFOR
-        // groups and with no objective of its own on it, lay in ground shaded as the enemy's).
-        // - An area marker (rectangle or ellipse) named ALiVE_base_west, ALiVE_base_east or ALiVE_base_guer, numbered
-        //   forms too, is that side's base: it is filled with held points of the side 600 m apart (closer, and they
-        //   add up to swallow an enemy objective beside the base), so the area is its ground. A side's respawn marker drawn as an area counts the same way. Hostile men at twice the side's
-        //   own men inside the area take all of it.
-        // - A respawn marker that is only an icon (respawn_west, respawn_east, respawn_guerrila and numbered forms)
-        //   counts as one held point at 150 m, the size an objective with none of its own is given, and the middle of
-        //   the side's men within 600 m of it as a second (to the nearest 100 m, so men moving about the base do not
-        //   have the ground worked out again every pass). Who stands there counts further down as for any objective.
-        // A side with no such marker gets nothing new
-        private _baseAreaKeys = [];
-        {
-            _x params ["_baseSide", "_respawnPrefix", "_areaPrefix"];
-            // a side no AI Commander plays is hostile to the commanders that list it as an enemy
-            if !(_baseSide in _enemySidesBySide) then { _enemySidesBySide set [_baseSide, (keys _enemySidesBySide) select { _baseSide in (_enemySidesBySide get _x) }] };
-            private _fnc_basePoint = {
-                params ["_px", "_py", "_side"];
-                private _key = format ["base_%1_%2", round (_px / 20), round (_py / 20)];
-                if !(_key in _objectiveByLocation) then {
-                    _objectiveByLocation set [_key, [round _px, round _py, "", 150]];
-                    (_claimsByLocation getOrDefault [_key, [], true]) pushBack [_side, 1, true];
+                _heldStates = ["reserve", "reserving", "defend", "defending", "idle"];
+                (missionNamespace getVariable ["ALiVE_frontStyle", []]) params [["_s0", 0], ["_s1", 0], ["_s2", 0], ["_s3", 0], ["_s4", 0], ["_s5", 0], ["_s6", 0], ["_s7", 0], ["_s8", 0], ["_s9", 0],
+                    ["_style0", 200], ["_style1", true], ["_style2", 0.25], ["_interval", 60], ["_style3", 4], ["_style4", 20], ["_style5", 300], ["_style6", 1000], ["_style7", 8]];
+                _configuredCellSizeM = _style0; _groupsBend = _style1; _groupForce = _style2; _minPocket = _style3; _minMen = _style4; _clusterR = _style5; _groupReach = _style6; _armour = _style7;
+                // every objective once (commanders often share them), with the side that holds it and its size
+                _objectiveByLocation = createHashMap;
+                _contestedLocationKeys = [];
+                _claimsByLocation = createHashMap;
+                _contestedPoints = [];
+                _contestedObjectiveLog = [];
+                _emptyIdleCountBySide = createHashMap;
+                _attackArrows = []; _attacksByCommander = []; _enemySidesBySide = createHashMap;
+                _commanderSides = [];
+                _observerSideByProfile = createHashMap;     // profile IDs some commander has spotted -> that commander's side
+                _groupSides = [];
+                _result = createHashMap;
+                _t0 = diag_tickTime; _fr0 = diag_frameNo;
+                _debugEnabled = (_frontlineCommanders findIf { [_x, "debug", false] call ALiVE_fnc_HashGet }) >= 0;
+                _commanderReads = []; _knownRows = []; _objectiveRows = [];
+                (missionNamespace getVariable ["OPCOM_INSTANCES", []]) select [0]
+            }, {
+                private _commander = _x;
+                private _commanderSide = [_commander, "side", ""] call ALiVE_fnc_HashGet;
+                if (_commanderSide != "" && {!(_commanderSide in _commanderSides)}) then { _commanderSides pushBack _commanderSide };
+                { if !(_x in _groupSides) then { _groupSides pushBack _x } } forEach ([_commanderSide] + ([_commander, "sidesenemy", []] call ALiVE_fnc_HashGet));
+                if (_commanderSide != "") then { _enemySidesBySide set [_commanderSide, [_commander, "sidesenemy", []] call ALiVE_fnc_HashGet] };
+                // what it has spotted and its objectives are read in the next two steps, a few at a time
+                private _known = [_commander, "knownentities", []] call ALiVE_fnc_HashGet;
+                for "_from" from 0 to (count _known - 1) step 50 do { _knownRows pushBack [_known select [_from, 50], _commanderSide] };
+                private _commanderObjectives = [_commander, "objectives", []] call ALiVE_fnc_HashGet;
+                for "_from" from 0 to (count _commanderObjectives - 1) step 8 do { _objectiveRows pushBack [count _commanderReads, _commanderObjectives select [_from, 8]] };
+                _commanderReads pushBack [_commander, _commanderSide, [], [], []];
+            }],
+            ["spotted", 1, {
+                _knownRows
+            }, {
+                _x params ["_known", "_commanderSide"];
+                {
+                    if (!isNil "_x" && {_x isEqualType []} && {count _x > 1}) then { _observerSideByProfile set [_x select 0, _commanderSide] };
+                } forEach _known;
+            }],
+            ["objectives", 1, {
+                _objectiveRows
+            }, {
+                _x params ["_readNo", "_objectives"];
+                (_commanderReads select _readNo) params ["", "_commanderSide", "_attackTargetCenters", "_heldCenters", "_heldObjectives"];
+                {
+                    // Read this objective's CBA hash once. Find each key by name, since
+                    // restored and newly created objectives may have different key orders.
+                    if !(_x isEqualType [] && {count _x >= 3}) then { continue };
+                    private _fieldNames = _x select 1;
+                    private _values = _x select 2;
+                    private _fieldIndex = _fieldNames find "deleted";
+                    if (_fieldIndex >= 0 && {_values select _fieldIndex}) then { continue };
+                    _fieldIndex = _fieldNames find "center";
+                    private _center = if (_fieldIndex < 0) then { [0,0,0] } else { _values select _fieldIndex };
+                    private _locationKey = format ["%1_%2", round ((_center select 0) / 20), round ((_center select 1) / 20)];
+                    _fieldIndex = _fieldNames find "opcom_state";
+                    private _objectiveState = if (_fieldIndex < 0) then { "" } else { _values select _fieldIndex };
+                    if (_objectiveState == "attacking") then { _attackTargetCenters pushBack _center };
+                    private _isHeld = _objectiveState in _heldStates;
+                    // idle with no troops in its section: counted for the log (AS 11 Dec, a suspect for ground held twice)
+                    if (_isHeld) then {
+                        _heldCenters pushBack _center;
+                        _fieldIndex = _fieldNames find "objectiveID";
+                        _heldObjectives pushBack [if (_fieldIndex < 0) then { "" } else { _values select _fieldIndex }, +_center];
+                        _fieldIndex = _fieldNames find "section";
+                        private _sectionSize = if (_fieldIndex < 0) then { 0 } else { count (_values select _fieldIndex) };
+                        if (_objectiveState == "idle" && {_sectionSize == 0}) then { _emptyIdleCountBySide set [_commanderSide, (_emptyIdleCountBySide getOrDefault [_commanderSide, 0]) + 1] };
+                        (_claimsByLocation getOrDefault [_locationKey, [], true]) pushBack [_commanderSide, _sectionSize, _objectiveState in ["defend", "defending"]];
+                    };
+                    _sampledStates pushBack [_x, _objectiveState];
+                    if !(_locationKey in _objectiveByLocation) then {
+                        _fieldIndex = _fieldNames find "size";
+                        private _objectiveSizeM = if (_fieldIndex < 0) then { 150 } else { _values select _fieldIndex };
+                        _objectiveByLocation set [_locationKey, [round (_center select 0), round (_center select 1), "", round (_objectiveSizeM max 50)]];
+                    };
+                } forEach _objectives;
+            }],
+            ["scopes", 1, {
+                _commanderReads
+            }, {
+                _x params ["_commander", "_commanderSide", "_attackTargetCenters", "_heldCenters", "_heldObjectives"];
+                if ((_frontlineCommanders findIf { _x isEqualRef _commander }) >= 0 && {_heldObjectives isNotEqualTo []}) then {
+                    private _commanderDepthM = ([_commander, "frontDepth", 1500] call ALiVE_fnc_HashGet) max 500 min 5000;
+                    _scopeByCommander set [[_commander, "opcomID", ""] call ALiVE_fnc_HashGet, [_commanderSide, _commanderDepthM, _heldObjectives]];
                 };
-                _key
-            };
-            {
-                private _marker = _x;
+                // attacks under way: the arrows are made further down, once it is settled who has each objective two sides hold
+                if (_heldCenters isNotEqualTo [] && {_attackTargetCenters isNotEqualTo []}) then { _attacksByCommander pushBack [_commanderSide, _heldCenters, _attackTargetCenters] };
+            }],
+            ["groups", 10, {
+                // each side's groups as [x, y, men]
+                _groupSpotsBySide = createHashMap;
+                // the same groups for objectives nobody holds, further down: [x, y, number], the number into _countedGroups with
+                // each one's [side, men]. Roadblock guards apart: by the pin and not by busyReason, which a restart turns into
+                // "post", and at the roadblock's own place, held in their order, not where their leader happens to walk. A
+                // roadblock's patrols have the same pin but walk 150 m round it, so they count as any other men do. A group with
+                // no men left doesn't count there
+                _countedGroups = []; _fieldSpots = []; _roadblockSpots = [];
+                _pinnedBy = if (isNil "ALIVE_profileStationaryBy") then { createHashMap } else { (ALIVE_profileStationaryBy select 1) createHashMapFromArray (ALIVE_profileStationaryBy select 2) };
+                // a list of the groups there are now: one added or taken out while this runs is seen by the next update
+                private _profilesById = if (isNil "ALiVE_ProfileHandler") then { createHashMap } else { [ALiVE_ProfileHandler, "profilesById", createHashMap] call ALiVE_fnc_hashGet };
+                _profileIDs = keys _profilesById; _profileList = values _profilesById;
+                count _profileIDs
+            }, {
+                private _x = _profileIDs select _itemNo; private _y = _profileList select _itemNo;
+                if (([_y, "type", ""] call ALiVE_fnc_hashGet) == "entity") then {
+                    private _spot = [_y, "position", []] call ALiVE_fnc_hashGet;
+                    if (_spot isEqualType [] && {count _spot >= 2}) then {
+                        private _side = [_y, "side", ""] call ALiVE_fnc_hashGet;
+                        private _men = count ([_y, "unitClasses", []] call ALiVE_fnc_hashGet);
+                        (_groupSpotsBySide getOrDefault [_side, [], true]) pushBack [_spot select 0, _spot select 1, _men max 1];
+                        if (_men > 0 && {_side in _groupSides}) then {
+                            private _order = if ((_pinnedBy getOrDefault [_x, ""]) isEqualTo "roadblock") then { ([_y, "activeCommands", []] call ALiVE_fnc_hashGet) param [0, []] } else { [] };
+                            if ((_order param [0, ""]) == "ALIVE_fnc_garrison") then {
+                                private _place = ((_order param [2, [], [[]]]) param [14, [], [[]]]) param [0, [], [[]]];
+                                if (count _place < 2) then { _place = _spot };
+                                _roadblockSpots pushBack [_place select 0, _place select 1, count _countedGroups];
+                            } else {
+                                _fieldSpots pushBack [_spot select 0, _spot select 1, count _countedGroups];
+                            };
+                            _countedGroups pushBack [_side, _men];
+                        };
+                    };
+                };
+            }],
+            ["markers", 30, {
+                // a side's own base is its ground (Jman 14 Dec: on Takistan the BLUFOR main base, an airfield packed with BLUFOR
+                // groups and with no objective of its own on it, lay in ground shaded as the enemy's).
+                // - An area marker (rectangle or ellipse) named ALiVE_base_west, ALiVE_base_east or ALiVE_base_guer, numbered
+                //   forms too, is that side's base: it is filled with held points of the side 600 m apart (closer, and they
+                //   add up to swallow an enemy objective beside the base), so the area is its ground. A side's respawn marker drawn as an area counts the same way. Hostile men at twice the side's
+                //   own men inside the area take all of it.
+                // - A respawn marker that is only an icon (respawn_west, respawn_east, respawn_guerrila and numbered forms)
+                //   counts as one held point at 150 m, the size an objective with none of its own is given, and the middle of
+                //   the side's men within 600 m of it as a second (to the nearest 100 m, so men moving about the base do not
+                //   have the ground worked out again every pass). Who stands there counts further down as for any objective.
+                // A side with no such marker gets nothing new
+                _baseAreaKeys = [];
+                _baseSides = [["WEST", "respawn_west", "alive_base_west"], ["EAST", "respawn_east", "alive_base_east"], ["GUER", "respawn_guerrila", "alive_base_guer"]];
+                _baseMarkers = [[], [], []];
+                {
+                    _x params ["_baseSide"];
+                    // a side no AI Commander plays is hostile to the commanders that list it as an enemy
+                    if !(_baseSide in _enemySidesBySide) then { _enemySidesBySide set [_baseSide, (keys _enemySidesBySide) select { _baseSide in (_enemySidesBySide get _x) }] };
+                } forEach _baseSides;
+                allMapMarkers
+            }, {
+                private _marker = _x; private _name = toLower _x;
+                {
+                    if (_name find (_x select 1) == 0 || {_name find (_x select 2) == 0}) then { (_baseMarkers select _forEachIndex) pushBack _marker };
+                } forEach _baseSides;
+            }],
+            ["bases", 1, {
+                private _baseRows = [];
+                { private _base = _x; { _baseRows pushBack [_base, _x] } forEach (_baseMarkers select _forEachIndex) } forEach _baseSides;
+                _baseRows
+            }, {
+                _x params ["_base", "_marker"];
+                _base params ["_baseSide", "_respawnPrefix", "_areaPrefix"];
+                private _fnc_basePoint = {
+                    params ["_px", "_py", "_side"];
+                    private _key = format ["base_%1_%2", round (_px / 20), round (_py / 20)];
+                    if !(_key in _objectiveByLocation) then {
+                        _objectiveByLocation set [_key, [round _px, round _py, "", 150]];
+                        (_claimsByLocation getOrDefault [_key, [], true]) pushBack [_side, 1, true];
+                    };
+                    _key
+                };
                 private _basePos = getMarkerPos _marker;
                 (getMarkerSize _marker) params [["_halfA", 0], ["_halfB", 0]];
                 if ((markerShape _marker) in ["RECTANGLE", "ELLIPSE"] && {_halfA >= 100 || {_halfB >= 100}}) then {
@@ -3857,117 +4000,130 @@ switch (_operation) do {
                         if (_ownMen > 0) then { [100 * round (_sumX / _ownMen / 100), 100 * round (_sumY / _ownMen / 100), _baseSide] call _fnc_basePoint };
                     };
                 };
-            } forEach (allMapMarkers select { private _name = toLower _x; _name find _respawnPrefix == 0 || {_name find _areaPrefix == 0} });
-        } forEach [["WEST", "respawn_west", "alive_base_west"], ["EAST", "respawn_east", "alive_base_east"], ["GUER", "respawn_guerrila", "alive_base_guer"]];
-        // how many times the other side's men a side needs to have an objective it does not hold alone
-        private _takeRatio = 2;
-        // an objective two sides hold (each commander keeps its own list, so both can have it as defend, reserve or idle:
-        // 41 of 110 on Altis, 11 Dec) goes to the side with troops in its section; with troops from both or neither it
-        // is contested and held by no one, so the front runs through it
-        {
-            private _locationClaims = _y;
-            private _objectivePoint = _objectiveByLocation get _x;
-            private _claimingSides = []; { if !((_x select 0) in _claimingSides) then { _claimingSides pushBack (_x select 0) } } forEach _locationClaims;
-            if (count _claimingSides == 1) then { _objectivePoint set [2, _claimingSides select 0] } else {
-                _contestedLocationKeys pushBack _x;
-                private _occupiedSides = []; { if ((_x select 1) > 0 && {!((_x select 0) in _occupiedSides)}) then { _occupiedSides pushBack (_x select 0) } } forEach _locationClaims;
-                // troops from neither: a side defending it has it over a side only keeping it in reserve or idle (Jman 14
-                // Dec: on Takistan the objective beside the BLUFOR main base, defended by BLUFOR and listed in reserve by
-                // the enemy with nobody from either on it, counted for no one, and the base lay in enemy ground). Two sides
-                // both defending it, or neither, leave it contested as before
-                if (_occupiedSides isEqualTo []) then {
-                    private _defendingSides = []; { if (_x param [2, false] && {!((_x select 0) in _defendingSides)}) then { _defendingSides pushBack (_x select 0) } } forEach _locationClaims;
-                    if (count _defendingSides == 1) then { _occupiedSides = _defendingSides };
+            }],
+            ["claims", 2, {
+                // how many times the other side's men a side needs to have an objective it does not hold alone
+                _takeRatio = 2;
+                // an objective two sides hold (each commander keeps its own list, so both can have it as defend, reserve or idle:
+                // 41 of 110 on Altis, 11 Dec) goes to the side with troops in its section; with troops from both or neither it
+                // is contested and held by no one, so the front runs through it
+                _claimKeys = keys _claimsByLocation; _claimLists = values _claimsByLocation;
+                count _claimKeys
+            }, {
+                private _x = _claimKeys select _itemNo; private _y = _claimLists select _itemNo;
+                private _locationClaims = _y;
+                private _objectivePoint = _objectiveByLocation get _x;
+                private _claimingSides = []; { if !((_x select 0) in _claimingSides) then { _claimingSides pushBack (_x select 0) } } forEach _locationClaims;
+                if (count _claimingSides == 1) then { _objectivePoint set [2, _claimingSides select 0] } else {
+                    _contestedLocationKeys pushBack _x;
+                    private _occupiedSides = []; { if ((_x select 1) > 0 && {!((_x select 0) in _occupiedSides)}) then { _occupiedSides pushBack (_x select 0) } } forEach _locationClaims;
+                    // troops from neither: a side defending it has it over a side only keeping it in reserve or idle (Jman 14
+                    // Dec: on Takistan the objective beside the BLUFOR main base, defended by BLUFOR and listed in reserve by
+                    // the enemy with nobody from either on it, counted for no one, and the base lay in enemy ground). Two sides
+                    // both defending it, or neither, leave it contested as before
+                    if (_occupiedSides isEqualTo []) then {
+                        private _defendingSides = []; { if (_x param [2, false] && {!((_x select 0) in _defendingSides)}) then { _defendingSides pushBack (_x select 0) } } forEach _locationClaims;
+                        if (count _defendingSides == 1) then { _occupiedSides = _defendingSides };
+                    };
+                    // troops from both, or still nobody's: who stands there counts here too (Spicy, 21 Dec: on Korsac the power
+                    // plant both commanders claimed was full of OPFOR tanks with no BLUFOR near, yet lay in BLUFOR's ground with a
+                    // BLUFOR attack arrow starting on it). The side with at least twice the men of each other claimant within the
+                    // objective's size has it; sides that aren't enemies of each other leave it contested
+                    if (count _occupiedSides != 1) then {
+                        private _circle = [[_objectivePoint select 0, _objectivePoint select 1, 0], _objectivePoint select 3, _objectivePoint select 3, 0, false];
+                        private _menBySide = _claimingSides apply { private _men = 0; { _men = _men + (_x select 2) } forEach ((_groupSpotsBySide getOrDefault [_x, []]) inAreaArray _circle); _men };
+                        private _mostMen = selectMax _menBySide;
+                        private _strongest = _claimingSides select (_menBySide find _mostMen);
+                        private _enemies = _enemySidesBySide getOrDefault [_strongest, []];
+                        if (_mostMen > 0 && {(_claimingSides findIf { _x != _strongest && {!(_x in _enemies) || {_mostMen < _takeRatio * (_menBySide select (_claimingSides find _x))}} }) < 0}) then { _occupiedSides = [_strongest] };
+                    };
+                    if (count _occupiedSides == 1) then { _objectivePoint set [2, _occupiedSides select 0] } else {
+                        // contested: every side that claims it pulls the same at its own spot, so the front runs through or
+                        // right beside it (AS 11 Dec); no side's held ground, no pin
+                        { _contestedPoints pushBack [_objectivePoint select 0, _objectivePoint select 1, _x, _objectivePoint select 3] } forEach _claimingSides;
+                    };
+                    // each double-held objective logged with each side's troops there (AS 11 Dec, to confirm the rule)
+                    private _nearestPlace = if (_debugEnabled) then { nearestLocation [[_objectivePoint select 0, _objectivePoint select 1], ""] } else { locationNull };
+                    _contestedObjectiveLog pushBack format ["%1 (%2) %3 -> %4", mapGridPosition [_objectivePoint select 0, _objectivePoint select 1], if (isNull _nearestPlace) then { "" } else { text _nearestPlace }, _locationClaims apply { [_x select 0, _x select 1] }, ["contested", _objectivePoint select 2] select (count _occupiedSides == 1)];
                 };
-                // troops from both, or still nobody's: who stands there counts here too (Spicy, 21 Dec: on Korsac the power
-                // plant both commanders claimed was full of OPFOR tanks with no BLUFOR near, yet lay in BLUFOR's ground with a
-                // BLUFOR attack arrow starting on it). The side with at least twice the men of each other claimant within the
-                // objective's size has it; sides that aren't enemies of each other leave it contested
-                if (count _occupiedSides != 1) then {
-                    private _circle = [[_objectivePoint select 0, _objectivePoint select 1, 0], _objectivePoint select 3, _objectivePoint select 3, 0, false];
-                    private _menBySide = _claimingSides apply { private _men = 0; { _men = _men + (_x select 2) } forEach ((_groupSpotsBySide getOrDefault [_x, []]) inAreaArray _circle); _men };
-                    private _mostMen = selectMax _menBySide;
-                    private _strongest = _claimingSides select (_menBySide find _mostMen);
-                    private _enemies = _enemySidesBySide getOrDefault [_strongest, []];
-                    if (_mostMen > 0 && {(_claimingSides findIf { _x != _strongest && {!(_x in _enemies) || {_mostMen < _takeRatio * (_menBySide select (_claimingSides find _x))}} }) < 0}) then { _occupiedSides = [_strongest] };
+            }],
+            ["holders", 3, {
+                // logged in parts, a long line being cut short in the log
+                if (_contestedObjectiveLog isNotEqualTo (missionNamespace getVariable ["ALiVE_frontTwiceLog", []])) then {
+                    missionNamespace setVariable ["ALiVE_frontTwiceLog", _contestedObjectiveLog];
+                    if (_debugEnabled) then { for "_logOffset" from 0 to (count _contestedObjectiveLog - 1) step 6 do { ["OPCOM front territory: held by two sides (grid, place, [side, troops], goes to): %1", _contestedObjectiveLog select [_logOffset, 6]] call ALiVE_fnc_dump }; };
                 };
-                if (count _occupiedSides == 1) then { _objectivePoint set [2, _occupiedSides select 0] } else {
-                    // contested: every side that claims it pulls the same at its own spot, so the front runs through or
-                    // right beside it (AS 11 Dec); no side's held ground, no pin
-                    { _contestedPoints pushBack [_objectivePoint select 0, _objectivePoint select 1, _x, _objectivePoint select 3] } forEach _claimingSides;
+                // who stands there counts (Jman 14 Dec: on Takistan an objective BLUFOR's commander still listed as held was
+                // shaded BLUFOR's with 13 enemy groups inside its circle against 3 BLUFOR groups at its rim, and BLUFOR's attack
+                // arrows began at its centre). An objective where a side hostile to its holder has at least twice the holder's
+                // men within its size goes to that side for the ground and the arrows; of two hostile sides, to the one with
+                // more men there. A holder with nobody inside loses it to any hostile men there. Men are counted group by
+                // group (a vehicle's crew with its group) where they are now, spawned or not, so a force passing through
+                // counts while it is inside. Only what the front shows changes: the commanders' own lists and orders are left
+                // alone
+                _placeKeys = keys _objectiveByLocation; _placeList = values _objectiveByLocation;
+                count _placeKeys
+            }, {
+                private _x = _placeKeys select _itemNo; private _y = _placeList select _itemNo;
+                private _holderSide = _y select 2;
+                if (_holderSide != "" && {!(_x in _baseAreaKeys)}) then {
+                    private _circle = [[_y select 0, _y select 1, 0], _y select 3, _y select 3, 0, false];
+                    private _fnc_menInside = { private _men = 0; { _men = _men + (_x select 2) } forEach ((_groupSpotsBySide getOrDefault [_this, []]) inAreaArray _circle); _men };
+                    private _holderMen = _holderSide call _fnc_menInside;
+                    private _mostMen = 0; private _taker = "";
+                    {
+                        private _menThere = _x call _fnc_menInside;
+                        if (_menThere > _mostMen && {_menThere >= _holderMen * _takeRatio}) then { _mostMen = _menThere; _taker = _x };
+                    } forEach (_enemySidesBySide getOrDefault [_holderSide, []]);
+                    if (_taker != "") then { _y set [2, _taker] };
                 };
-                // each double-held objective logged with each side's troops there (AS 11 Dec, to confirm the rule)
-                private _nearestPlace = nearestLocation [[_objectivePoint select 0, _objectivePoint select 1], ""];
-                _contestedObjectiveLog pushBack format ["%1 (%2) %3 -> %4", mapGridPosition [_objectivePoint select 0, _objectivePoint select 1], if (isNull _nearestPlace) then { "" } else { text _nearestPlace }, _locationClaims apply { [_x select 0, _x select 1] }, ["contested", _objectivePoint select 2] select (count _occupiedSides == 1)];
-            };
-        } forEach _claimsByLocation;
-        // logged in parts, a long line being cut short in the log
-        if (_contestedObjectiveLog isNotEqualTo (missionNamespace getVariable ["ALiVE_frontTwiceLog", []])) then {
-            missionNamespace setVariable ["ALiVE_frontTwiceLog", _contestedObjectiveLog];
-            if (_debugEnabled) then { for "_logOffset" from 0 to (count _contestedObjectiveLog - 1) step 6 do { ["OPCOM front territory: held by two sides (grid, place, [side, troops], goes to): %1", _contestedObjectiveLog select [_logOffset, 6]] call ALiVE_fnc_dump }; };
-        };
-        // who stands there counts (Jman 14 Dec: on Takistan an objective BLUFOR's commander still listed as held was
-        // shaded BLUFOR's with 13 enemy groups inside its circle against 3 BLUFOR groups at its rim, and BLUFOR's attack
-        // arrows began at its centre). An objective where a side hostile to its holder has at least twice the holder's
-        // men within its size goes to that side for the ground and the arrows; of two hostile sides, to the one with
-        // more men there. A holder with nobody inside loses it to any hostile men there. Men are counted group by
-        // group (a vehicle's crew with its group) where they are now, spawned or not, so a force passing through
-        // counts while it is inside. Only what the front shows changes: the commanders' own lists and orders are left
-        // alone
-        {
-            private _holderSide = _y select 2;
-            if (_holderSide != "" && {!(_x in _baseAreaKeys)}) then {
-                private _circle = [[_y select 0, _y select 1, 0], _y select 3, _y select 3, 0, false];
-                private _fnc_menInside = { private _men = 0; { _men = _men + (_x select 2) } forEach ((_groupSpotsBySide getOrDefault [_this, []]) inAreaArray _circle); _men };
-                private _holderMen = _holderSide call _fnc_menInside;
-                private _mostMen = 0; private _taker = "";
+            }],
+            ["roadblocks", 4, {
+                // an objective nobody holds goes to the side whose men stand on it, for the ground only (Ares, 25 Dec: a town nobody
+                // held, with five OPFOR roadblocks round it, lay in INDFOR's ground). Two sides both claiming one is another matter,
+                // settled above. The strongest side there has it with twice the men of every other side that counts there. Who counts:
+                // - roadblock guards: they stand still, so one group is enough. Roadblocks are built on the roads round an
+                //   objective, up to 230 m beyond its size, so they count 250 m out, each for the one objective whose edge is
+                //   nearest. Where that is one a side holds, or it stands on ground a side holds, it counts for none
+                // - a side's other men: only within the objective's size, and from as many as a force needs to bend the front, or
+                //   half that where they counted last time. So a squad passing through neither takes the ground nor takes it away
+                // With nothing held anywhere there is no front, and nothing is looked at
+                _standingSides = createHashMap; _countingSides = createHashMap;
+                _openKeys = (keys _objectiveByLocation) select { ((_objectiveByLocation get _x) select 2) == "" && {!(_x in _claimsByLocation)} };
+                _lookAtOpen = _openKeys isNotEqualTo [] && {_countedGroups isNotEqualTo []} && {(_placeList findIf { (_x select 2) != "" }) >= 0};
+                _lastStanding = missionNamespace getVariable ["ALiVE_frontStandingSides", createHashMap];
+                _lastCounting = missionNamespace getVariable ["ALiVE_frontCountingSides", createHashMap];
+                _nearestOpen = createHashMap;       // roadblock group -> [metres from the edge, objective]
+                if (_lookAtOpen && {_roadblockSpots isNotEqualTo []}) then { _openKeys } else { [] }
+            }, {
+                private _key = _x;
+                (_objectiveByLocation get _key) params ["_centerX", "_centerY", "", "_sizeM"];
                 {
-                    private _menThere = _x call _fnc_menInside;
-                    if (_menThere > _mostMen && {_menThere >= _holderMen * _takeRatio}) then { _mostMen = _menThere; _taker = _x };
-                } forEach (_enemySidesBySide getOrDefault [_holderSide, []]);
-                if (_taker != "") then { _y set [2, _taker] };
-            };
-        } forEach _objectiveByLocation;
-        // an objective nobody holds goes to the side whose men stand on it, for the ground only (Ares, 25 Dec: a town nobody
-        // held, with five OPFOR roadblocks round it, lay in INDFOR's ground). Two sides both claiming one is another matter,
-        // settled above. The strongest side there has it with twice the men of every other side that counts there. Who counts:
-        // - roadblock guards: they stand still, so one group is enough. Roadblocks are built on the roads round an
-        //   objective, up to 230 m beyond its size, so they count 250 m out, each for the one objective whose edge is
-        //   nearest. Where that is one a side holds, or it stands on ground a side holds, it counts for none
-        // - a side's other men: only within the objective's size, and from as many as a force needs to bend the front, or
-        //   half that where they counted last time. So a squad passing through neither takes the ground nor takes it away
-        // With nothing held anywhere there is no front, and nothing is looked at
-        private _standingSides = createHashMap; private _countingSides = createHashMap;
-        private _openKeys = (keys _objectiveByLocation) select { ((_objectiveByLocation get _x) select 2) == "" && {!(_x in _claimsByLocation)} };
-        if (_openKeys isNotEqualTo [] && {_countedGroups isNotEqualTo []} && {((values _objectiveByLocation) findIf { (_x select 2) != "" }) >= 0}) then {
-            private _lastStanding = missionNamespace getVariable ["ALiVE_frontStandingSides", createHashMap];
-            private _lastCounting = missionNamespace getVariable ["ALiVE_frontCountingSides", createHashMap];
-            private _nearestOpen = createHashMap;       // roadblock group -> [metres from the edge, objective]
-            if (_roadblockSpots isNotEqualTo []) then {
-                {
-                    private _key = _x;
-                    (_objectiveByLocation get _key) params ["_centerX", "_centerY", "", "_sizeM"];
+                    private _fromEdge = (_x distance2D [_centerX, _centerY]) - _sizeM;
+                    if (_fromEdge < ((_nearestOpen getOrDefault [_x select 2, [1e9]]) select 0)) then { _nearestOpen set [_x select 2, [_fromEdge, _key]] };
+                } forEach (_roadblockSpots inAreaArray [[_centerX, _centerY, 0], _sizeM + 250, _sizeM + 250, 0, false]);
+            }],
+            ["roadblocksHeld", 6, {
+                _nearSpots = [];
+                if (count _nearestOpen > 0) then {
+                    _nearSpots = _roadblockSpots select { (_x select 2) in _nearestOpen };
+                    _placeList
+                } else { [] }
+            }, {
+                private _y = _x;
+                if ((_y select 2) != "") then {
+                    _y params ["_centerX", "_centerY", "", "_sizeM"];
                     {
                         private _fromEdge = (_x distance2D [_centerX, _centerY]) - _sizeM;
-                        if (_fromEdge < ((_nearestOpen getOrDefault [_x select 2, [1e9]]) select 0)) then { _nearestOpen set [_x select 2, [_fromEdge, _key]] };
-                    } forEach (_roadblockSpots inAreaArray [[_centerX, _centerY, 0], _sizeM + 250, _sizeM + 250, 0, false]);
-                } forEach _openKeys;
-                if (count _nearestOpen > 0) then {
-                    private _nearSpots = _roadblockSpots select { (_x select 2) in _nearestOpen };
-                    {
-                        if ((_y select 2) != "") then {
-                            _y params ["_centerX", "_centerY", "", "_sizeM"];
-                            {
-                                private _fromEdge = (_x distance2D [_centerX, _centerY]) - _sizeM;
-                                if (_fromEdge <= 0 || {_fromEdge <= ((_nearestOpen getOrDefault [_x select 2, [1e9]]) select 0)}) then { _nearestOpen deleteAt (_x select 2) };
-                            } forEach (_nearSpots inAreaArray [[_centerX, _centerY, 0], _sizeM + 250, _sizeM + 250, 0, false]);
-                        };
-                    } forEach _objectiveByLocation;
+                        if (_fromEdge <= 0 || {_fromEdge <= ((_nearestOpen getOrDefault [_x select 2, [1e9]]) select 0)}) then { _nearestOpen deleteAt (_x select 2) };
+                    } forEach (_nearSpots inAreaArray [[_centerX, _centerY, 0], _sizeM + 250, _sizeM + 250, 0, false]);
                 };
-            };
-            private _guardsByKey = createHashMap;
-            { (_guardsByKey getOrDefault [_y select 1, [], true]) pushBack _x } forEach _nearestOpen;
-            {
+            }],
+            ["standing", 3, {
+                _guardsByKey = createHashMap;
+                { (_guardsByKey getOrDefault [_y select 1, [], true]) pushBack _x } forEach _nearestOpen;
+                if (_lookAtOpen) then { _openKeys } else { [] }
+            }, {
                 private _key = _x;
                 private _point = _objectiveByLocation get _key;
                 private _guards = _guardsByKey getOrDefault [_key, []];
@@ -3986,82 +4142,93 @@ switch (_operation) do {
                         if (((keys _menThere) findIf { _x != _strongest && {_mostMen < _takeRatio * (_menThere get _x)} }) < 0) then { _standingSides set [_key, _strongest] };
                     };
                 };
-            } forEach _openKeys;
-            { (_objectiveByLocation get _x) set [2, _y] } forEach _standingSides;
-            if (_debugEnabled && {_standingSides isNotEqualTo _lastStanding}) then {
-                ["OPCOM front territory: held by nobody, the ground goes to who stands there: %1", (keys _standingSides) apply { private _point = _objectiveByLocation get _x; [mapGridPosition [_point select 0, _point select 1], _point select 3, _standingSides get _x] }] call ALiVE_fnc_dump;
-            };
-        };
-        ALiVE_frontStandingSides = _standingSides; ALiVE_frontCountingSides = _countingSides;
-        // attacks under way: from the nearest objective the side holds to the one it attacks. An objective that went to
-        // another side above is no start for an arrow (Jman 14 Dec: on Takistan a BLUFOR attack arrow began at an
-        // objective the enemy's troops stood on); with none left there is no arrow
-        {
-            _x params ["_arrowSide", "_heldCenters", "_attackTargetCenters"];
-            private _ownCenters = _heldCenters select {
-                private _settled = _objectiveByLocation getOrDefault [format ["%1_%2", round ((_x select 0) / 20), round ((_x select 1) / 20)], []];
-                (_settled param [2, ""]) in ["", _arrowSide]
-            };
-            if (_ownCenters isNotEqualTo []) then {
+            }],
+            ["arrows", 1, {
+                { (_objectiveByLocation get _x) set [2, _y] } forEach _standingSides;
+                if (_debugEnabled && {_standingSides isNotEqualTo _lastStanding}) then {
+                    ["OPCOM front territory: held by nobody, the ground goes to who stands there: %1", (keys _standingSides) apply { private _point = _objectiveByLocation get _x; [mapGridPosition [_point select 0, _point select 1], _point select 3, _standingSides get _x] }] call ALiVE_fnc_dump;
+                };
+                ALiVE_frontStandingSides = _standingSides; ALiVE_frontCountingSides = _countingSides;
+                // attacks under way: from the nearest objective the side holds to the one it attacks. An objective that went to
+                // another side above is no start for an arrow (Jman 14 Dec: on Takistan a BLUFOR attack arrow began at an
+                // objective the enemy's troops stood on); with none left there is no arrow
+                private _arrowRows = [];
                 {
-                    private _attackTarget = _x;
-                    private _originsByDistance = [_ownCenters, [], { _x distance2D _attackTarget }, "ASCEND"] call BIS_fnc_sortBy;
-                    _attackArrows pushBack [_arrowSide, [round ((_originsByDistance select 0) select 0), round ((_originsByDistance select 0) select 1)], [round (_attackTarget select 0), round (_attackTarget select 1)]];
-                } forEach _attackTargetCenters;
-            };
-        } forEach _attacksByCommander;
-        // A section becoming empty only changes ownership where several sides claim one place.
-        ALiVE_frontContested = _contestedLocationKeys;
-        private _objectivePoints = values _objectiveByLocation;
-        _objectivePoints sort true;
-        private _heldPoints = _objectivePoints select { (_x select 2) != "" };
-        // those nobody holds come last: where two overlap, the ground is drawn for the first in the list. They are marked with
-        // a fifth value, true, and push the front far less than one a commander holds (AS 25 Dec: one roadblock of 8 men gave
-        // its side 35 square km on Altis, as much as its commander holding the place): see _fnc_push and the nearest held
-        // objectives further down
-        if (count _standingSides > 0) then {
-            _heldPoints = ((keys _objectiveByLocation) select { !(_x in _standingSides) }) apply { _objectiveByLocation get _x };
-            _heldPoints = _heldPoints select { (_x select 2) != "" };
-            _heldPoints sort true;
-            private _standingPoints = (keys _standingSides) apply { _objectiveByLocation get _x };
-            _standingPoints sort true;
-            _heldPoints append (_standingPoints apply { _x + [true] });
-        };
-        _contestedPoints sort true;
-        // the objectives that give force: held ones, and each claimant of a contested one
-        private _influencePoints = _heldPoints + _contestedPoints;
-        if (_heldPoints isEqualTo [] || {count _scopeByCommander == 0}) exitWith {
-            if (!isNil "ALiVE_frontSnapshot") then {
-                [(worldSize / 120) max _configuredCellSizeM, [], [], [], createHashMap] call _publishFrontSnapshot;
-            };
-        };
-        // worked out again when an objective changes hands, an attack starts or a setting changes, otherwise at most
-        // once per interval (the groups move all the time)
-        // the settings and the places of the forces big enough to bend the front decide whether anything needs
-        // working out again. The objectives' own ground (their force, the sea, which cells are near the front) is
-        // kept between passes and worked out again only when an objective changes hands (AS 11 Dec: a whole pass
-        // took 9 to 12 s on Altis)
-        private _territorySignature = [_maxFrontDepthM, _heldPoints, _contestedPoints, _configuredCellSizeM, _groupsBend, _groupForce, _minPocket, _minMen, _clusterR, _groupReach, _armour];
-        private _territoryCache = missionNamespace getVariable ["ALiVE_frontTerritoryCache", []];
-        // The timer is central. Even early updates check the observed force clusters below.
+                    _x params ["_arrowSide", "_heldCenters", "_attackTargetCenters"];
+                    private _ownCenters = _heldCenters select {
+                        private _settled = _objectiveByLocation getOrDefault [format ["%1_%2", round ((_x select 0) / 20), round ((_x select 1) / 20)], []];
+                        (_settled param [2, ""]) in ["", _arrowSide]
+                    };
+                    if (_ownCenters isNotEqualTo []) then { { _arrowRows pushBack [_arrowSide, _ownCenters, _x] } forEach _attackTargetCenters };
+                } forEach _attacksByCommander;
+                _arrowRows
+            }, {
+                _x params ["_arrowSide", "_ownCenters", "_attackTarget"];
+                private _originsByDistance = [_ownCenters, [], { _x distance2D _attackTarget }, "ASCEND"] call BIS_fnc_sortBy;
+                _attackArrows pushBack [_arrowSide, [round ((_originsByDistance select 0) select 0), round ((_originsByDistance select 0) select 1)], [round (_attackTarget select 0), round (_attackTarget select 1)]];
+            }],
+            ["bending", 1, {
+                // A section becoming empty only changes ownership where several sides claim one place.
+                ALiVE_frontContested = _contestedLocationKeys;
+                private _objectivePoints = values _objectiveByLocation;
+                _objectivePoints sort true;
+                _heldPoints = _objectivePoints select { (_x select 2) != "" };
+                // those nobody holds come last: where two overlap, the ground is drawn for the first in the list. They are marked with
+                // a fifth value, true, and push the front far less than one a commander holds (AS 25 Dec: one roadblock of 8 men gave
+                // its side 35 square km on Altis, as much as its commander holding the place): see _fnc_push and the nearest held
+                // objectives further down
+                if (count _standingSides > 0) then {
+                    _heldPoints = ((keys _objectiveByLocation) select { !(_x in _standingSides) }) apply { _objectiveByLocation get _x };
+                    _heldPoints = _heldPoints select { (_x select 2) != "" };
+                    _heldPoints sort true;
+                    private _standingPoints = (keys _standingSides) apply { _objectiveByLocation get _x };
+                    _standingPoints sort true;
+                    _heldPoints append (_standingPoints apply { _x + [true] });
+                };
+                _contestedPoints sort true;
+                // the objectives that give force: held ones, and each claimant of a contested one
+                _influencePoints = _heldPoints + _contestedPoints;
+                if (_heldPoints isEqualTo [] || {count _scopeByCommander == 0}) exitWith {
+                    if (!isNil "ALiVE_frontSnapshot") then {
+                        [(worldSize / 120) max _configuredCellSizeM, [], [], [], createHashMap] call _publishFrontSnapshot;
+                    };
+                    _skipTo = "rows"; []
+                };
+                // worked out again when an objective changes hands, an attack starts or a setting changes, otherwise at most
+                // once per interval (the groups move all the time)
+                // the settings and the places of the forces big enough to bend the front decide whether anything needs
+                // working out again. The objectives' own ground (their force, the sea, which cells are near the front) is
+                // kept between passes and worked out again only when an objective changes hands (AS 11 Dec: a whole pass
+                // took 9 to 12 s on Altis)
+                _territorySignature = [_maxFrontDepthM, _heldPoints, _contestedPoints, _configuredCellSizeM, _groupsBend, _groupForce, _minPocket, _minMen, _clusterR, _groupReach, _armour];
+                _territoryCache = missionNamespace getVariable ["ALiVE_frontTerritoryCache", []];
+                // The timer is central. Even early updates check the observed force clusters below.
+                // the per-pass lines only with the AI Commander's Debug on; otherwise one short line every 10 minutes (AS 12 Dec:
+                // a live server's log)
+                _cellSizeM = (worldSize / 120) max _configuredCellSizeM;
+                _gridWidth = ceil (worldSize / _cellSizeM);
+                _cellCount = _gridWidth * _gridWidth;
+                _sides = [];
+                { if !((_x select 2) in _sides) then { _sides pushBack (_x select 2) } } forEach _heldPoints;
+                // filled by doubling: a value at a time, one map-sized list took several milliseconds
+                _fnc_filled = { params ["_v"]; private _a = [_v]; while { count _a < _cellCount } do { _a = _a + _a }; _a resize _cellCount; _a };
 
-        private _t0 = diag_tickTime; private _fr0 = diag_frameNo;
-        // the per-pass lines only with the AI Commander's Debug on; otherwise one short line every 10 minutes (AS 12 Dec:
-        // a live server's log)
-        private _cellSizeM = (worldSize / 120) max _configuredCellSizeM;
-        private _gridWidth = ceil (worldSize / _cellSizeM);
-        private _cellCount = _gridWidth * _gridWidth;
-        private _sides = [];
-        { if !((_x select 2) in _sides) then { _sides pushBack (_x select 2) } } forEach _heldPoints;
-        private _fnc_filled = { params ["_v"]; private _a = []; _a resize _cellCount; _a apply { _v } };
-
-        // the groups that bend the front: [x, y, side], spotted by an enemy commander (or no enemy commander exists)
-        private _groups = [];
-        if (_groupsBend && {_groupForce > 0}) then {
-            private _byId = [ALiVE_ProfileHandler, "profilesById"] call ALiVE_fnc_hashGet;
-            {
-                private _gs = _x;
-                private _unwatched = (_commanderSides - [_gs]) isEqualTo [];
+                // the groups that bend the front: [x, y, side], spotted by an enemy commander (or no enemy commander exists)
+                _groups = [];
+                private _groupRows = [];
+                if (_groupsBend && {_groupForce > 0}) then {
+                    _byId = [ALiVE_ProfileHandler, "profilesById"] call ALiVE_fnc_hashGet;
+                    {
+                        private _gs = _x;
+                        private _unwatched = (_commanderSides - [_gs]) isEqualTo [];
+                        private _ids = [ALIVE_profileHandler, "getProfilesBySide", _gs] call ALIVE_fnc_profileHandler;
+                        for "_from" from 0 to (count _ids - 1) step 8 do { _groupRows pushBack [_gs, _unwatched, _ids select [_from, 8]] };
+                        if !(_gs in _sides) then { _sides pushBack _gs };
+                    } forEach _groupSides;
+                };
+                _groupRows
+            }, {
+                _x params ["_gs", "_unwatched", "_ids"];
                 {
                     if (_unwatched || {(_observerSideByProfile getOrDefault [_x, _gs]) != _gs}) then {
                         private _p = _byId get _x;
@@ -4072,9 +4239,9 @@ switch (_operation) do {
                                 // three quarters of it, its crew of about 3 included
                                 private _men = count ([_p, "unitClasses", []] call ALiVE_fnc_HashGet);
                                 {
-                                    private _v = _byId get _x;
-                                    if (!isNil "_v") then {
-                                        private _vc = [_v, "vehicleClass", ""] call ALiVE_fnc_HashGet;
+                                    private _groupProfile = _byId get _x;
+                                    if (!isNil "_groupProfile") then {
+                                        private _vc = [_groupProfile, "vehicleClass", ""] call ALiVE_fnc_HashGet;
                                         if (_vc isKindOf "Tank") then { _men = _men + ((_armour - 3) max 0) } else { if (_vc isKindOf "Wheeled_APC_F") then { _men = _men + ((0.75 * _armour - 3) max 0) } };
                                     };
                                 } forEach ((([_p, "vehicleAssignments", [[], []]] call ALIVE_fnc_hashGet) param [1, []]) select { _x isEqualType "" });
@@ -4082,90 +4249,156 @@ switch (_operation) do {
                             };
                         };
                     };
-                } forEach ([ALIVE_profileHandler, "getProfilesBySide", _gs] call ALIVE_fnc_profileHandler);
-                if !(_gs in _sides) then { _sides pushBack _gs };
-            } forEach _groupSides;
-        };
+                } forEach _ids;
+            }],
+            ["grid", 15, {
+                // Kept between passes (AS 11 Dec: a whole pass took 8 to 12 s on Altis, where an objective changes hands most
+                // minutes): per side the objectives' force, how many objectives reach each cell (the front runs only through
+                // those), the sea; each cell's side and, per side, its force less the strongest enemy force (positive on its
+                // side of the front, so the shading meets the line exactly); each square's shading. A pass works out again only
+                // the cells that changed: the reach of each objective that changed hands, and the cells the counted clusters
+                // reach now or reached last pass. Cells no force reaches take the side of the nearest held objective
+                private _allSides = +_sides;
+                { if !(_x in _allSides) then { _allSides pushBack _x } } forEach (_groupSides + _commanderSides);
+                _allSides sort true;
+                _sides = _allSides;
+                private _gridSignature = [_maxFrontDepthM, _cellSizeM, _allSides, _minPocket, 3]; // v3 stores per-side pulls in the fallback map
+                _gridState = missionNamespace getVariable ["ALiVE_frontTerritoryState", []];
+                _rebuildGrid = (_gridState param [0, []]) isNotEqualTo _gridSignature;
+                if (_rebuildGrid) then {
+                    _bForce = createHashMap; { _bForce set [_x, [0] call _fnc_filled] } forEach _sides;
+                    _margins = createHashMap; { _margins set [_x, [0] call _fnc_filled] } forEach _sides;
+                    _sea = [false] call _fnc_filled; _wet = [false] call _fnc_filled;
+                    // the sea halfway along the edges between cell centres too, so the shading follows the coast more closely
+                    _hSea = [false] call _fnc_filled; _vSea = [false] call _fnc_filled;
+                    _gridState = [_gridSignature, [], _bForce, [0] call _fnc_filled, _sea, _wet, [""] call _fnc_filled, _margins, [""] call _fnc_filled, createHashMap, createHashMap, [], createHashMap, [], _hSea, _vSea];
+                    missionNamespace setVariable ["ALiVE_frontTerritoryState", _gridState];
+                    _cellCount
+                } else { 0 }
+            }, {
+                private _k = _itemNo; private _i = _k mod _gridWidth; private _j = floor (_k / _gridWidth);
+                if (surfaceIsWater [(_i + 0.5) * _cellSizeM, (_j + 0.5) * _cellSizeM]) then { _sea set [_k, true] };
+                if (_i < _gridWidth - 1) then { _hSea set [_k, surfaceIsWater [(_i + 1) * _cellSizeM, (_j + 0.5) * _cellSizeM]] };
+                if (_j < _gridWidth - 1) then { _vSea set [_k, surfaceIsWater [(_i + 0.5) * _cellSizeM, (_j + 1) * _cellSizeM]] };
+                if (_i < _gridWidth - 1 && {_j < _gridWidth - 1}) then { _wet set [_k, surfaceIsWater [(_i + 1) * _cellSizeM, (_j + 1) * _cellSizeM]] };
+            }],
+            ["clusters", 1, {
+                _previousInfluencePoints = _gridState select 1; _bForce = _gridState select 2; _reachCount = _gridState select 3; _sea = _gridState select 4; _wet = _gridState select 5;
+                _owner = _gridState select 6; _margins = _gridState select 7; _squareOwners = _gridState select 8; _edgePieces = _gridState select 9; _frontSquares = _gridState select 10;
+                _previousClusterCells = _gridState select 11; _fallbackCells = _gridState select 12; _hSea = _gridState select 14; _vSea = _gridState select 15;
 
-        // Kept between passes (AS 11 Dec: a whole pass took 8 to 12 s on Altis, where an objective changes hands most
-        // minutes): per side the objectives' force, how many objectives reach each cell (the front runs only through
-        // those), the sea; each cell's side and, per side, its force less the strongest enemy force (positive on its
-        // side of the front, so the shading meets the line exactly); each square's shading. A pass works out again only
-        // the cells that changed: the reach of each objective that changed hands, and the cells the counted clusters
-        // reach now or reached last pass. Cells no force reaches take the side of the nearest held objective
-        private _allSides = +_sides;
-        { if !(_x in _allSides) then { _allSides pushBack _x } } forEach (_groupSides + _commanderSides);
-        _allSides sort true;
-        _sides = _allSides;
-        private _gridSignature = [_maxFrontDepthM, _cellSizeM, _allSides, _minPocket, 3]; // v3 stores per-side pulls in the fallback map
-        private _gridState = missionNamespace getVariable ["ALiVE_frontTerritoryState", []];
-        private _rebuildGrid = (_gridState param [0, []]) isNotEqualTo _gridSignature;
-        if (_rebuildGrid) then {
-            private _bForce = createHashMap; { _bForce set [_x, [0] call _fnc_filled] } forEach _sides;
-            private _margins = createHashMap; { _margins set [_x, [0] call _fnc_filled] } forEach _sides;
-            private _sea = [false] call _fnc_filled; private _wet = [false] call _fnc_filled;
-            // the sea halfway along the edges between cell centres too, so the shading follows the coast more closely
-            private _hSea = [false] call _fnc_filled; private _vSea = [false] call _fnc_filled;
-            for "_j" from 0 to (_gridWidth - 1) do {
-                for "_i" from 0 to (_gridWidth - 1) do {
-                    private _k = _j * _gridWidth + _i;
-                    if (surfaceIsWater [(_i + 0.5) * _cellSizeM, (_j + 0.5) * _cellSizeM]) then { _sea set [_k, true] };
-                    if (_i < _gridWidth - 1) then { _hSea set [_k, surfaceIsWater [(_i + 1) * _cellSizeM, (_j + 0.5) * _cellSizeM]] };
-                    if (_j < _gridWidth - 1) then { _vSea set [_k, surfaceIsWater [(_i + 0.5) * _cellSizeM, (_j + 1) * _cellSizeM]] };
-                    if (_i < _gridWidth - 1 && {_j < _gridWidth - 1}) then { _wet set [_k, surfaceIsWater [(_i + 1) * _cellSizeM, (_j + 1) * _cellSizeM]] };
+                // groups within Cluster Radius of each other count as one force (Jman 11 Dec: a lone squad never bulges the line); a
+                // cluster smaller than Smallest Force to Bend the Front gives none. Its force grows with its men (Group Force a
+                // squad of 10), never more than 0.45, under the weakest held objective's, so it can't beat one on its own
+                _clusters = [];
+                _groups
+            }, {
+                private _g = _x;
+                private _hit = _clusters select { ((_x select 0) == (_g select 2)) && {(((_x select 1) inAreaArray [[_g select 0, _g select 1, 0], _clusterR + 5, _clusterR + 5, 0, false]) findIf { (_x distance2D [_g select 0, _g select 1]) < _clusterR }) >= 0} };
+                private _into = [_g select 2, [[_g select 0, _g select 1]], _g select 3];
+                { _clusters deleteAt (_clusters find _x); (_into select 1) append (_x select 1); _into set [2, (_into select 2) + (_x select 2)] } forEach _hit;
+                _clusters pushBack _into;
+            }],
+            ["clusterForces", 1, {
+                _counted = [];
+                _clusters
+            }, {
+                _x params ["_sd", "_ps", "_men"];
+                if (_men >= _minMen) then {
+                    private _c = [0, 0]; { _c = [(_c select 0) + (_x select 0), (_c select 1) + (_x select 1)] } forEach _ps;
+                    _c = [(_c select 0) / count _ps, (_c select 1) / count _ps];
+                    private _spread = 0; { _spread = _spread max (_x distance2D _c) } forEach _ps;
+                    _counted pushBack [_sd, _c select 0, _c select 1, _men, _spread];
                 };
-            };
-            _gridState = [_gridSignature, [], _bForce, [0] call _fnc_filled, _sea, _wet, [""] call _fnc_filled, _margins, [""] call _fnc_filled, createHashMap, createHashMap, [], createHashMap, [], _hSea, _vSea];
-            missionNamespace setVariable ["ALiVE_frontTerritoryState", _gridState];
-        };
-        _gridState params ["", "_previousInfluencePoints", "_bForce", "_reachCount", "_sea", "_wet", "_owner", "_margins", "_squareOwners", "_edgePieces", "_frontSquares", "_previousClusterCells", "_fallbackCells", "", "_hSea", "_vSea"];
+            }],
+            ["changes", 2, {
+                _bends = count _counted;
+                // nothing to work out when no objective changed hands and no counted cluster moved a cell or changed size
+                _clusterSignature = _counted apply { [_x select 0, round ((_x select 1) / _cellSizeM), round ((_x select 2) / _cellSizeM), _x select 3, round ((_x select 4) / _cellSizeM)] };
+                _clusterSignature sort true;
+                if (!_rebuildGrid && {(_territoryCache param [0, []]) isEqualTo _territorySignature} && {(_territoryCache param [3, []]) isEqualTo _clusterSignature}) exitWith {
+                    _result = _territoryCache select 1;
+                    _territoryCache set [2, serverTime];
+                    [_territoryCache select 4, _territoryCache select 5, _attackArrows, _territoryCache select 6, _territoryCache select 7] call _publishFrontSnapshot;
+                    if (_debugEnabled) then { ["OPCOM front territory: no objective changed hands and no force big enough to bend the front moved, nothing to work out (%1 groups, %2 clusters, %3 ms)", count _groups, count _clusters, round ((diag_tickTime - _t0) * 1000)] call ALiVE_fnc_dump; };
+                    _skipTo = "rows"; []
+                };
 
-        // groups within Cluster Radius of each other count as one force (Jman 11 Dec: a lone squad never bulges the line); a
-        // cluster smaller than Smallest Force to Bend the Front gives none. Its force grows with its men (Group Force a
-        // squad of 10), never more than 0.45, under the weakest held objective's, so it can't beat one on its own
-        private _clusters = [];
-        {
-            private _g = _x;
-            private _hit = _clusters select { ((_x select 0) == (_g select 2)) && {((_x select 1) findIf { (_x distance2D [_g select 0, _g select 1]) < _clusterR }) >= 0} };
-            private _into = [_g select 2, [[_g select 0, _g select 1]], _g select 3];
-            { _clusters deleteAt (_clusters find _x); (_into select 1) append (_x select 1); _into set [2, (_into select 2) + (_x select 2)] } forEach _hit;
-            _clusters pushBack _into;
-        } forEach _groups;
-        private _counted = [];
-        {
-            _x params ["_sd", "_ps", "_men"];
-            if (_men >= _minMen) then {
-                private _c = [0, 0]; { _c = [(_c select 0) + (_x select 0), (_c select 1) + (_x select 1)] } forEach _ps;
-                _c = [(_c select 0) / count _ps, (_c select 1) / count _ps];
-                private _spread = 0; { _spread = _spread max (_x distance2D _c) } forEach _ps;
-                _counted pushBack [_sd, _c select 0, _c select 1, _men, _spread];
-            };
-        } forEach _clusters;
-        private _bends = count _counted;
-        // nothing to work out when no objective changed hands and no counted cluster moved a cell or changed size
-        private _clusterSignature = _counted apply { [_x select 0, round ((_x select 1) / _cellSizeM), round ((_x select 2) / _cellSizeM), _x select 3, round ((_x select 4) / _cellSizeM)] };
-        _clusterSignature sort true;
-        if (!_rebuildGrid && {(_territoryCache param [0, []]) isEqualTo _territorySignature} && {(_territoryCache param [3, []]) isEqualTo _clusterSignature}) exitWith {
-            _result = _territoryCache select 1;
-            _territoryCache set [2, serverTime];
-            [_territoryCache select 4, _territoryCache select 5, _attackArrows, _territoryCache select 6, _territoryCache select 7] call _publishFrontSnapshot;
-            if (_debugEnabled) then { ["OPCOM front territory: no objective changed hands and no force big enough to bend the front moved, nothing to work out (%1 groups, %2 clusters, %3 ms)", count _groups, count _clusters, round ((diag_tickTime - _t0) * 1000)] call ALiVE_fnc_dump; };
-        };
-
-        // the cells to work out again
-        private _dirtyMask = [false] call _fnc_filled; private _dirtyCells = [];
-        private _markCellDirty = { if !(_dirtyMask select _this) then { _dirtyMask set [_this, true]; _dirtyCells pushBack _this } };
-        // a force spread over the cells round [_x0, _y0] out to _reach, added to (or taken off) array _f; _nearAdd 1 or
-        // -1 for an objective, 0 for a cluster; each cell reached noted in _list
-        private _fnc_splat = {
-            params ["_x0", "_y0", "_w", "_R", "_reach", "_f", "_nearAdd", "_list", ["_newHolderForce", []]];
-            private _transfer = _newHolderForce isNotEqualTo [];
-            private _ci = floor (_x0 / _cellSizeM); private _cj = floor (_y0 / _cellSizeM); private _cr = ceil (_reach / _cellSizeM);
-            private _R2 = _R * _R; private _reach2 = _reach * _reach;
-            for "_j" from ((_cj - _cr) max 0) to ((_cj + _cr) min (_gridWidth - 1)) do {
+                // the cells to work out again
+                _dirtyMask = [false] call _fnc_filled; _dirtyCells = [];
+                _markCellDirty = { if !(_dirtyMask select _this) then { _dirtyMask set [_this, true]; _dirtyCells pushBack _this } };
+                // a force spread over the cells round [_x0, _y0] out to _reach, added to (or taken off) array _f; _nearAdd 1 or
+                // -1 for an objective, 0 for a cluster; each cell reached noted in _list. Written down as rows of cells here and
+                // worked out in the next step
+                _splatRows = [];
+                _fnc_splat = {
+                    params ["_x0", "_y0", "_w", "_R", "_reach", "_f", "_nearAdd", "_list", ["_newHolderForce", []]];
+                    private _ci = floor (_x0 / _cellSizeM); private _cj = floor (_y0 / _cellSizeM); private _cr = ceil (_reach / _cellSizeM);
+                    private _R2 = _R * _R; private _reach2 = _reach * _reach;
+                    private _iFrom = (_ci - _cr) max 0; private _iTo = (_ci + _cr) min (_gridWidth - 1);
+                    for "_j" from ((_cj - _cr) max 0) to ((_cj + _cr) min (_gridWidth - 1)) do {
+                        _splatRows pushBack [_x0, _y0, _w, _R2, _reach2, _f, _nearAdd, _list, _newHolderForce, _j, _iFrom, _iTo];
+                    };
+                };
+                // an objective's force: [strength, metres to half of it, metres it reaches]. One nobody holds has the smallest there is,
+                // and only as far out as its roadblocks can stand. The front is drawn only through cells some objective reaches, so its
+                // cells are counted as reached a little further out, or its ground had no line round it far from every held one
+                _fnc_push = {
+                    params ["", "", "", "_sizeM", ["_onlyStanding", false]];
+                    if (_onlyStanding) then { [0.5, _sizeM max 150, (_sizeM + 250) max (1.5 * _cellSizeM)] } else { [((_sizeM / 200) max 0.5) min 2, (_sizeM max 150) * 2, _maxFrontDepthM] };
+                };
+                // objectives that changed hands: the old holder's force taken off, the new one's added
+                _objCells = [];
+                _removedPoints = _previousInfluencePoints - _influencePoints; _addedPoints = _influencePoints - _previousInfluencePoints;
+                // A single ownership transfer with the same footprint affects both
+                // forces in exactly the same cells. The reach count remains unchanged.
+                private _singleTransfer = count _removedPoints == 1 && {count _addedPoints == 1} && {
+                    private _removed = _removedPoints select 0;
+                    private _added = _addedPoints select 0;
+                    (_removed select 0) isEqualTo (_added select 0) && {(_removed select 1) isEqualTo (_added select 1)} && {(_removed select 3) isEqualTo (_added select 3)} && {count _removed == count _added}
+                };
+                _groupForces = createHashMap;
+                _clusterCells = [];
+                // a cell many objectives reach is noted once, or a first update made a list of some 400,000
+                _objMask = [false] call _fnc_filled; _clusterMask = [false] call _fnc_filled;
+                private _changeRows = if (_singleTransfer) then { [["transfer"]] } else { (_removedPoints apply { ["point", _x, -1] }) + (_addedPoints apply { ["point", _x, 1] }) };
+                // the clusters' force too, this pass's and last pass's cells
+                _changeRows + (_counted apply { ["cluster", _x] })
+            }, {
+                _x params ["_kind", ["_change", []], ["_sign", 1]];
+                switch (_kind) do {
+                    case "transfer": {
+                        (_removedPoints select 0) params ["_centerX", "_centerY", "_previousSide"];
+                        ((_removedPoints select 0) call _fnc_push) params ["_strength", "_halfM", "_reachM"];
+                        private _newSide = (_addedPoints select 0) select 2;
+                        [_centerX, _centerY, -_strength, _halfM, _reachM, _bForce get _previousSide, 0, _objCells, _bForce get _newSide] call _fnc_splat;
+                    };
+                    case "point": {
+                        (_change call _fnc_push) params ["_strength", "_halfM", "_reachM"];
+                        private _force = _bForce get (_change select 2);
+                        if (count _change > 4) then {
+                            [_change select 0, _change select 1, _sign * _strength, _halfM, _reachM, _force, 0, _objCells] call _fnc_splat;
+                            [_change select 0, _change select 1, 0, _halfM, _reachM + 1.5 * _cellSizeM, _force, _sign, _objCells] call _fnc_splat;
+                        } else {
+                            [_change select 0, _change select 1, _sign * _strength, _halfM, _reachM, _force, _sign, _objCells] call _fnc_splat;
+                        };
+                    };
+                    case "cluster": {
+                        _change params ["_clusterSide", "_cx", "_cy", "_men", "_spread"];
+                        if !(_clusterSide in _groupForces) then { _groupForces set [_clusterSide, [0] call _fnc_filled] };
+                        [_cx, _cy, (_groupForce * _men / 10) min 0.45, 250 + _spread, (_groupReach + _spread) max (1.5 * _cellSizeM), _groupForces get _clusterSide, 0, _clusterCells] call _fnc_splat;
+                    };
+                };
+            }],
+            ["forces", 3, {
+                _splatRows
+            }, {
+                _x params ["_x0", "_y0", "_w", "_R2", "_reach2", "_f", "_nearAdd", "_list", "_newHolderForce", "_j", "_iFrom", "_iTo"];
+                private _transfer = _newHolderForce isNotEqualTo [];
+                private _noted = [_clusterMask, _objMask] select (_list isEqualRef _objCells);
                 private _dy = (_j + 0.5) * _cellSizeM - _y0;
                 private _base = _j * _gridWidth;
-                for "_i" from ((_ci - _cr) max 0) to ((_ci + _cr) min (_gridWidth - 1)) do {
+                for "_i" from _iFrom to _iTo do {
                     private _dx = (_i + 0.5) * _cellSizeM - _x0;
                     private _d2 = _dx * _dx + _dy * _dy;
                     if (_d2 <= _reach2) then {
@@ -4174,375 +4407,365 @@ switch (_operation) do {
                         _f set [_k, (_f select _k) + _forceDelta];
                         if (_transfer) then { _newHolderForce set [_k, (_newHolderForce select _k) - _forceDelta] };
                         if (_nearAdd != 0) then { _reachCount set [_k, (_reachCount select _k) + _nearAdd] };
-                        _list pushBack _k;
+                        if !(_noted select _k) then { _noted set [_k, true]; _list pushBack _k };
                     };
                 };
-            };
-        };
-        // an objective's force: [strength, metres to half of it, metres it reaches]. One nobody holds has the smallest there is,
-        // and only as far out as its roadblocks can stand. The front is drawn only through cells some objective reaches, so its
-        // cells are counted as reached a little further out, or its ground had no line round it far from every held one
-        private _fnc_push = {
-            params ["", "", "", "_sizeM", ["_onlyStanding", false]];
-            if (_onlyStanding) then { [0.5, _sizeM max 150, (_sizeM + 250) max (1.5 * _cellSizeM)] } else { [((_sizeM / 200) max 0.5) min 2, (_sizeM max 150) * 2, _maxFrontDepthM] };
-        };
-        private _fnc_pushAll = {
-            params ["_points", "_sign"];
-            {
-                (_x call _fnc_push) params ["_strength", "_halfM", "_reachM"];
-                private _force = _bForce get (_x select 2);
-                if (count _x > 4) then {
-                    [_x select 0, _x select 1, _sign * _strength, _halfM, _reachM, _force, 0, _objCells] call _fnc_splat;
-                    [_x select 0, _x select 1, 0, _halfM, _reachM + 1.5 * _cellSizeM, _force, _sign, _objCells] call _fnc_splat;
-                } else {
-                    [_x select 0, _x select 1, _sign * _strength, _halfM, _reachM, _force, _sign, _objCells] call _fnc_splat;
+            }],
+            ["marks", 50, {
+                // in this order: the cells of objectives that changed hands; those one nobody holds had the shading bent round, which
+                // reaches further than its force, once it goes; the cells taking the nearest held objective's side, which may have a new
+                // nearest; the clusters' cells, this pass's and last pass's
+                private _cells = +_objCells;
+                { _cells append (((_gridState param [16, createHashMap]) getOrDefault [_x, []]) apply { _x select 0 }) } forEach (_removedPoints select { count _x > 4 });
+                if (_removedPoints isNotEqualTo [] || {_addedPoints isNotEqualTo []}) then { _cells append (keys _fallbackCells) };
+                _cells append _clusterCells; _cells append _previousClusterCells;
+                _cells
+            }, {
+                _x call _markCellDirty;
+            }],
+            ["allCells", 60, {
+                _allCells = [];
+                if (_rebuildGrid) then { _cellCount } else { 0 }
+            }, {
+                _allCells pushBack _itemNo;
+                _itemNo call _markCellDirty;
+            }],
+            ["cells", 2, {
+                // each cell worked out again decided by the strongest force
+                _ownerBefore = +_owner;
+                // All fallback cells use the same held objectives.
+                // Insert sides in held-point order to retain the original tie break.
+                _heldBySide = createHashMap;
+                _changedHeldBySide = createHashMap;
+                {
+                    private _sideObjectives = _heldBySide getOrDefault [_x select 2, [], true];
+                    _sideObjectives pushBack _x;
+                } forEach (_heldPoints select { count _x < 5 });      // those nobody holds give no ground beyond their reach
+
+                // A contested claimant still supplies force but no longer counts as held.
+                // Compare the held lists separately when that distinction changed.
+                private _previousSignature = _territoryCache param [0, []];
+                private _changedHeld = _removedPoints + _addedPoints;
+                if ((_previousSignature param [2, []]) isNotEqualTo _contestedPoints) then {
+                    private _previousHeld = _previousSignature param [1, []];
+                    _changedHeld = (_previousHeld - _heldPoints) + (_heldPoints - _previousHeld);
                 };
-            } forEach _points;
-        };
-        // objectives that changed hands: the old holder's force taken off, the new one's added
-        private _objCells = [];
-        private _removedPoints = _previousInfluencePoints - _influencePoints; private _addedPoints = _influencePoints - _previousInfluencePoints;
-        // A single ownership transfer with the same footprint affects both
-        // forces in exactly the same cells. The reach count remains unchanged.
-        private _singleTransfer = count _removedPoints == 1 && {count _addedPoints == 1} && {
-            private _removed = _removedPoints select 0;
-            private _added = _addedPoints select 0;
-            (_removed select 0) isEqualTo (_added select 0) && {(_removed select 1) isEqualTo (_added select 1)} && {(_removed select 3) isEqualTo (_added select 3)} && {count _removed == count _added}
-        };
-        if (_singleTransfer) then {
-            (_removedPoints select 0) params ["_centerX", "_centerY", "_previousSide"];
-            ((_removedPoints select 0) call _fnc_push) params ["_strength", "_halfM", "_reachM"];
-            private _newSide = (_addedPoints select 0) select 2;
-            [_centerX, _centerY, -_strength, _halfM, _reachM, _bForce get _previousSide, 0, _objCells, _bForce get _newSide] call _fnc_splat;
-        } else {
-            [_removedPoints, -1] call _fnc_pushAll;
-            [_addedPoints, 1] call _fnc_pushAll;
-        };
-        { _x call _markCellDirty } forEach _objCells;
-        // one nobody holds reaches less far than the shading is bent round its circle, so that is worked out again too once it goes
-        { { (_x select 0) call _markCellDirty } forEach ((_gridState param [16, createHashMap]) getOrDefault [_x, []]) } forEach (_removedPoints select { count _x > 4 });
-        // the cells taking the nearest held objective's side may have a new nearest
-        if (_removedPoints isNotEqualTo [] || {_addedPoints isNotEqualTo []}) then { { _x call _markCellDirty } forEach (keys _fallbackCells) };
-        // the clusters' force, this pass's and last pass's cells
-        private _groupForces = createHashMap;
-        private _clusterCells = [];
-        {
-            _x params ["_sd", "_cx", "_cy", "_men", "_spread"];
-            if !(_sd in _groupForces) then { _groupForces set [_sd, [0] call _fnc_filled] };
-            [_cx, _cy, (_groupForce * _men / 10) min 0.45, 250 + _spread, (_groupReach + _spread) max (1.5 * _cellSizeM), _groupForces get _sd, 0, _clusterCells] call _fnc_splat;
-        } forEach _counted;
-        { _x call _markCellDirty } forEach (_clusterCells + _previousClusterCells);
-        if (_rebuildGrid) then { for "_k" from 0 to (_cellCount - 1) do { _k call _markCellDirty } };
-
-        // each cell worked out again decided by the strongest force
-        private _priorOwners = _dirtyCells apply { _owner select _x };
-        // All fallback cells use the same held objectives. Group them only if needed.
-        // Insert sides in held-point order to retain the original tie break.
-        private _heldBySide = createHashMap;
-        private _changedHeldBySide = createHashMap;
-        {
-            private _cell = _x;
-            if !(_sea select _cell) then {
-                private _forces = _sides apply { ((_bForce get _x) select _cell) + (if (_x in _groupForces) then { (_groupForces get _x) select _cell } else { 0 }) };
-                private _topForce = selectMax _forces;
-                // a dead heat: only objectives two sides both claim reach here, each side pulling the same, so the cell
-                // is settled as one no force reaches (Jman 12 Dec: the first side by name took them all, a square-cornered
-                // corridor of its colour running out to a contested objective)
-                if (_topForce <= 1e-6 || {({ _x > _topForce - 1e-6 } count _forces) > 1}) then {
-                    // no force here: each side's pull from its 3 nearest held objectives, weighted by distance, and the
-                    // side pulling hardest has it; the value is how much harder, so the edge between two such areas bends
-                    // with the objectives round it (AS 11 Dec: straight lines, nearest objective only, looked ruled)
-                    private _cellX = (_cell mod _gridWidth + 0.5) * _cellSizeM; private _cellY = (floor (_cell / _gridWidth) + 0.5) * _cellSizeM;
-                    if (count _heldBySide == 0) then {
+                {
+                    (_changedHeldBySide getOrDefault [_x select 2, [], true]) pushBack _x;
+                } forEach (_changedHeld select { count _x < 5 });
+                _dirtyCells
+            }, {
+                private _cell = _x;
+                if !(_sea select _cell) then {
+                    private _forces = _sides apply { ((_bForce get _x) select _cell) + (if (_x in _groupForces) then { (_groupForces get _x) select _cell } else { 0 }) };
+                    private _topForce = selectMax _forces;
+                    // a dead heat: only objectives two sides both claim reach here, each side pulling the same, so the cell
+                    // is settled as one no force reaches (Jman 12 Dec: the first side by name took them all, a square-cornered
+                    // corridor of its colour running out to a contested objective)
+                    if (_topForce <= 1e-6 || {({ _x > _topForce - 1e-6 } count _forces) > 1}) then {
+                        // no force here: each side's pull from its 3 nearest held objectives, weighted by distance, and the
+                        // side pulling hardest has it; the value is how much harder, so the edge between two such areas bends
+                        // with the objectives round it (AS 11 Dec: straight lines, nearest objective only, looked ruled)
+                        private _cellX = (_cell mod _gridWidth + 0.5) * _cellSizeM; private _cellY = (floor (_cell / _gridWidth) + 0.5) * _cellSizeM;
+                        // A side's pull only depends on its three nearest held positions. Check both
+                        // arrivals and departures against the old third distance, including ties.
+                        // Keep evaluating sides in the original order, even when their pulls are reused.
+                        private _previousPulls = _fallbackCells getOrDefault [_cell, createHashMap];
+                        private _nextPulls = createHashMap;
+                        private _pulls = createHashMap;
                         {
-                            private _sideObjectives = _heldBySide getOrDefault [_x select 2, [], true];
-                            _sideObjectives pushBack _x;
-                        } forEach (_heldPoints select { count _x < 5 });      // those nobody holds give no ground beyond their reach
-
-                        // A contested claimant still supplies force but no longer counts as held.
-                        // Compare the held lists separately when that distinction changed.
-                        private _previousSignature = _territoryCache param [0, []];
-                        private _changedHeld = _removedPoints + _addedPoints;
-                        if ((_previousSignature param [2, []]) isNotEqualTo _contestedPoints) then {
-                            private _previousHeld = _previousSignature param [1, []];
-                            _changedHeld = (_previousHeld - _heldPoints) + (_heldPoints - _previousHeld);
-                        };
+                            private _cachedPull = _previousPulls getOrDefault [_x, []];
+                            if (_cachedPull isEqualTo [] || {
+                                private _thirdDistanceSq = _cachedPull select 1;
+                                _thirdDistanceSq < 0 || {((_changedHeldBySide getOrDefault [_x, []]) findIf {
+                                    ((_x select 0) - _cellX) ^ 2 + ((_x select 1) - _cellY) ^ 2 <= _thirdDistanceSq
+                                }) >= 0}
+                            }) then {
+                                private _squaredDistances = _y apply { ((_x select 0) - _cellX) ^ 2 + ((_x select 1) - _cellY) ^ 2 };
+                                _squaredDistances sort true;
+                                private _sidePull = 0;
+                                { _sidePull = _sidePull + 1 / (_x + _cellSizeM * _cellSizeM) } forEach (_squaredDistances select [0, 3]);
+                                _cachedPull = [_sidePull, _squaredDistances param [2, -1]];
+                            };
+                            _nextPulls set [_x, _cachedPull];
+                            _pulls set [_x, _cachedPull select 0];
+                        } forEach _heldBySide;
+                        private _strongestPull = -1; private _winningSide = "";
+                        { if (_y > _strongestPull) then { _strongestPull = _y; _winningSide = _x } } forEach _pulls;
+                        _owner set [_cell, _winningSide];
                         {
-                            (_changedHeldBySide getOrDefault [_x select 2, [], true]) pushBack _x;
-                        } forEach (_changedHeld select { count _x < 5 });
+                            private _side = _x;
+                            private _ownPull = _pulls getOrDefault [_side, 0];
+                            private _rivalPull = 0; { if (_x != _side) then { _rivalPull = _rivalPull max _y } } forEach _pulls;
+                            private _margin = if (_ownPull <= 0) then { -0.5 } else { if (_rivalPull <= 0) then { 0.5 } else { (0.01 * ln (_ownPull / _rivalPull)) max -0.5 min 0.5 } };
+                            if (abs _margin < 1e-5) then { _margin = [-1e-5, 1e-5] select (_side == _winningSide) };
+                            (_margins get _side) set [_cell, _margin];
+                        } forEach _sides;
+                        _fallbackCells set [_cell, _nextPulls];
+                    } else {
+                        private _winningSideIndex = _forces find _topForce;
+                        _owner set [_cell, _sides select _winningSideIndex];
+                        // the strongest and the next: each side's force less the strongest other
+                        private _otherForces = +_forces; _otherForces deleteAt _winningSideIndex;
+                        private _nextForce = if (_otherForces isEqualTo []) then { 0 } else { selectMax _otherForces };
+                        { (_margins get _x) set [_cell, (_forces select _forEachIndex) - ([_topForce, _nextForce] select (_forEachIndex == _winningSideIndex))] } forEach _sides;
+                        _fallbackCells deleteAt _cell;
                     };
-                    // A side's pull only depends on its three nearest held positions. Check both
-                    // arrivals and departures against the old third distance, including ties.
-                    // Keep evaluating sides in the original order, even when their pulls are reused.
-                    private _previousPulls = _fallbackCells getOrDefault [_cell, createHashMap];
-                    private _nextPulls = createHashMap;
-                    private _pulls = createHashMap;
-                    {
-                        private _cachedPull = _previousPulls getOrDefault [_x, []];
-                        if (_cachedPull isEqualTo [] || {
-                            private _thirdDistanceSq = _cachedPull select 1;
-                            _thirdDistanceSq < 0 || {((_changedHeldBySide getOrDefault [_x, []]) findIf {
-                                ((_x select 0) - _cellX) ^ 2 + ((_x select 1) - _cellY) ^ 2 <= _thirdDistanceSq
-                            }) >= 0}
-                        }) then {
-                            private _squaredDistances = _y apply { ((_x select 0) - _cellX) ^ 2 + ((_x select 1) - _cellY) ^ 2 };
-                            _squaredDistances sort true;
-                            private _sidePull = 0;
-                            { _sidePull = _sidePull + 1 / (_x + _cellSizeM * _cellSizeM) } forEach (_squaredDistances select [0, 3]);
-                            _cachedPull = [_sidePull, _squaredDistances param [2, -1]];
-                        };
-                        _nextPulls set [_x, _cachedPull];
-                        _pulls set [_x, _cachedPull select 0];
-                    } forEach _heldBySide;
-                    private _strongestPull = -1; private _winningSide = "";
-                    { if (_y > _strongestPull) then { _strongestPull = _y; _winningSide = _x } } forEach _pulls;
-                    _owner set [_cell, _winningSide];
-                    {
-                        private _side = _x;
-                        private _ownPull = _pulls getOrDefault [_side, 0];
-                        private _rivalPull = 0; { if (_x != _side) then { _rivalPull = _rivalPull max _y } } forEach _pulls;
-                        private _margin = if (_ownPull <= 0) then { -0.5 } else { if (_rivalPull <= 0) then { 0.5 } else { (0.01 * ln (_ownPull / _rivalPull)) max -0.5 min 0.5 } };
-                        if (abs _margin < 1e-5) then { _margin = [-1e-5, 1e-5] select (_side == _winningSide) };
-                        (_margins get _side) set [_cell, _margin];
-                    } forEach _sides;
-                    _fallbackCells set [_cell, _nextPulls];
-                } else {
-                    private _winningSideIndex = _forces find _topForce;
-                    _owner set [_cell, _sides select _winningSideIndex];
-                    // the strongest and the next: each side's force less the strongest other
-                    private _otherForces = +_forces; _otherForces deleteAt _winningSideIndex;
-                    private _nextForce = if (_otherForces isEqualTo []) then { 0 } else { selectMax _otherForces };
-                    { (_margins get _x) set [_cell, (_forces select _forEachIndex) - ([_topForce, _nextForce] select (_forEachIndex == _winningSideIndex))] } forEach _sides;
-                    _fallbackCells deleteAt _cell;
                 };
-            };
-        } forEach +_dirtyCells;
-        // after the first pass, the pockets and the shading are looked at again only where a cell changed side or sits
-        // next to another side's (where the front runs): elsewhere a cell keeps its side and only its value moved
-        // (AS 11 Dec: an objective changing hands redid 3,000 cells)
-        private _recomputedMask = +_dirtyMask; private _pinCandidates = _dirtyCells;
-        if (!_rebuildGrid) then {
-            private _keep = [];
-            {
+            }],
+            ["frontCells", 25, {
+                // after the first pass, the pockets and the shading are looked at again only where a cell changed side or sits
+                // next to another side's (where the front runs): elsewhere a cell keeps its side and only its value moved
+                // (AS 11 Dec: an objective changing hands redid 3,000 cells)
+                _recomputedMask = +_dirtyMask; _pinCandidates = _dirtyCells;
+                _keep = [];
+                if (_rebuildGrid) then { [] } else { _dirtyCells }
+            }, {
                 private _k = _x; private _o = _owner select _k;
                 private _i = _k mod _gridWidth; private _j = floor (_k / _gridWidth);
-                if (_o != (_priorOwners select _forEachIndex)
+                if (_o != (_ownerBefore select _k)
                     || {_i > 0 && {(_owner select (_k - 1)) != _o}} || {_i < _gridWidth - 1 && {(_owner select (_k + 1)) != _o}}
                     || {_j > 0 && {(_owner select (_k - _gridWidth)) != _o}} || {_j < _gridWidth - 1 && {(_owner select (_k + _gridWidth)) != _o}}) then { _keep pushBack _k } else { _dirtyMask set [_k, false] };
-            } forEach _dirtyCells;
-            _dirtyCells = _keep;
-        };
-        private _t1 = diag_tickTime;
-        private _pocketChangedOwner = false;
-        private _fnc_setTo = {
-            _pocketChangedOwner = true;
-            params ["_k", "_to"];
-            _owner set [_k, _to];
-            { (_margins get _x) set [_k, [-0.001, 0.001] select (_x == _to)] } forEach _sides;
-            _k call _markCellDirty;
-        };
-        // the ground under each held objective, out to its size (the cell it is in at least), is always its holder's
-        // (AS 11 Dec: held objectives showed inside the enemy's shading where a bigger enemy objective nearby outweighed
-        // them); pockets and strips leave it alone
-        private _offGround = { (_owner select ((floor ((_x select 1) / _cellSizeM)) * _gridWidth + floor ((_x select 0) / _cellSizeM))) != (_x select 2) } count _heldPoints;
-        // out to the objective's size (a cell at least) its holder's; out to twice that the values are bent so its
-        // side's edge falls on the circle (AS 11 Dec: pinned squares made boxes with straight sides). Each objective's
-        // cells [cell, how far inside the circle in cells, inside] are worked out once and kept; they are applied again
-        // only for an objective new this pass or with a cell worked out again
-        private _pinCellsByPoint = _gridState param [16, createHashMap];
-        if (_rebuildGrid || {count _gridState < 17}) then { _pinCellsByPoint = createHashMap; _gridState set [16, _pinCellsByPoint] };
-        private _updateCellMargin = {
-            params ["_cell", "_affectedSide", "_newMargin"];
-            private _sideMargins = _margins get _affectedSide;
-            if (abs ((_sideMargins select _cell) - _newMargin) > 1e-4) then { _sideMargins set [_cell, _newMargin]; _cell call _markCellDirty };
-        };
-        // Cache pin coverage by position and size. Store the winning objective's index
-        // so a change of side is visible without rebuilding the two lookup tables.
-        private _objectiveLayout = _heldPoints apply { [_x select 0, _x select 1, _x select 3] };
-        private _pinCoverageCache = _gridState param [17, []];
-        private _pinIndexByCell = createHashMap;
-        private _pendingPins = [];
-        if (count _pinCoverageCache >= 4 && {(_pinCoverageCache select 0) isEqualTo _objectiveLayout}) then {
-            _pinIndexByCell = _pinCoverageCache select 1;
-            private _cachedPinLists = _pinCoverageCache select 2;
-            private _pinIndicesByCell = _pinCoverageCache select 3;
-            // Outside a pin, cells covered by any other pin are always skipped.
-            // Keep the complete lists for layout changes, plus a lazy filtered view.
-            private _effectivePinLists = _pinCoverageCache param [4, []];
-            _pinCoverageCache set [4, _effectivePinLists];
-            private _affectedPinIndices = createHashMap;
-            { { _affectedPinIndices set [_x, true] } forEach (_pinIndicesByCell getOrDefault [_x, []]) } forEach _pinCandidates;
-            {
-                if (_forEachIndex in _affectedPinIndices || {_x in _addedPoints}) then {
-                    private _cachedPinCells = _cachedPinLists select _forEachIndex;
+            }],
+            ["pinsTouched", 50, {
+                if (!_rebuildGrid) then { _dirtyCells = _keep };
+                _t1 = diag_tickTime;
+                _pocketChangedOwner = false;
+                _fnc_setTo = {
+                    _pocketChangedOwner = true;
+                    params ["_k", "_to"];
+                    _owner set [_k, _to];
+                    { (_margins get _x) set [_k, [-0.001, 0.001] select (_x == _to)] } forEach _sides;
+                    _k call _markCellDirty;
+                };
+                // the ground under each held objective, out to its size (the cell it is in at least), is always its holder's
+                // (AS 11 Dec: held objectives showed inside the enemy's shading where a bigger enemy objective nearby outweighed
+                // them); pockets and strips leave it alone
+                _offGround = { (_owner select ((floor ((_x select 1) / _cellSizeM)) * _gridWidth + floor ((_x select 0) / _cellSizeM))) != (_x select 2) } count _heldPoints;
+                // out to the objective's size (a cell at least) its holder's; out to twice that the values are bent so its
+                // side's edge falls on the circle (AS 11 Dec: pinned squares made boxes with straight sides). Each objective's
+                // cells [cell, how far inside the circle in cells, inside] are worked out once and kept; they are applied again
+                // only for an objective new this pass or with a cell worked out again
+                _pinCellsByPoint = _gridState param [16, createHashMap];
+                if (_rebuildGrid || {count _gridState < 17}) then { _pinCellsByPoint = createHashMap; _gridState set [16, _pinCellsByPoint] };
+                _updateCellMargin = {
+                    params ["_cell", "_affectedSide", "_newMargin"];
+                    private _sideMargins = _margins get _affectedSide;
+                    if (abs ((_sideMargins select _cell) - _newMargin) > 1e-4) then { _sideMargins set [_cell, _newMargin]; _cell call _markCellDirty };
+                };
+                // Cache pin coverage by position and size. Store the winning objective's index
+                // so a change of side is visible without rebuilding the two lookup tables.
+                _objectiveLayout = _heldPoints apply { [_x select 0, _x select 1, _x select 3] };
+                _pinCoverageCache = _gridState param [17, []];
+                _pinIndexByCell = createHashMap;
+                _pendingPins = [];
+                _affectedPinIndices = createHashMap;
+                _pinsCached = count _pinCoverageCache >= 4 && {(_pinCoverageCache select 0) isEqualTo _objectiveLayout};
+                if (_pinsCached) then {
+                    _pinIndexByCell = _pinCoverageCache select 1;
+                    _cachedPinLists = _pinCoverageCache select 2;
+                    _pinIndicesByCell = _pinCoverageCache select 3;
+                    // Outside a pin, cells covered by any other pin are always skipped.
+                    // Keep the complete lists for layout changes, plus a lazy filtered view.
+                    _effectivePinLists = _pinCoverageCache param [4, []];
+                    _pinCoverageCache set [4, _effectivePinLists];
+                    _pinCandidates
+                } else { [] }
+            }, {
+                { _affectedPinIndices set [_x, true] } forEach (_pinIndicesByCell getOrDefault [_x, []]);
+            }],
+            ["pinsKept", 2, {
+                if (_pinsCached) then { _heldPoints } else { [] }
+            }, {
+                private _objectiveIndex = _itemsBefore + _forEachIndex;
+                if (_objectiveIndex in _affectedPinIndices || {_x in _addedPoints}) then {
+                    private _cachedPinCells = _cachedPinLists select _objectiveIndex;
                     if !(_x in _pinCellsByPoint) then { _pinCellsByPoint set [_x, _cachedPinCells] };
-                    private _effectiveCells = _effectivePinLists param [_forEachIndex, []];
+                    private _effectiveCells = _effectivePinLists param [_objectiveIndex, []];
                     if (_effectiveCells isEqualTo []) then {
                         _effectiveCells = _cachedPinCells select { (_x select 2) || {!((_x select 0) in _pinIndexByCell)} };
-                        _effectivePinLists set [_forEachIndex, _effectiveCells];
+                        _effectivePinLists set [_objectiveIndex, _effectiveCells];
                     };
                     _pendingPins pushBack [_x select 2, _effectiveCells];
                 };
-            } forEach _heldPoints;
-        } else {
-            private _cellsByObjectiveIndex = [];
-            private _objectiveIndicesByCell = createHashMap;
-            {
-                _x params ["_objectiveX", "_objectiveY", "_objectiveSide", "_objectiveSizeM"];
-                private _pinCells = _pinCellsByPoint get _x;
-                if (isNil "_pinCells") then {
-                    _pinCells = [];
-                    private _pinRadiusM = _objectiveSizeM max _cellSizeM;
-                    private _centerColumn = floor (_objectiveX / _cellSizeM); private _centerRow = floor (_objectiveY / _cellSizeM); private _searchRadiusCells = ceil (2 * _pinRadiusM / _cellSizeM);
-                    for "_row" from ((_centerRow - _searchRadiusCells) max 0) to ((_centerRow + _searchRadiusCells) min (_gridWidth - 1)) do {
-                        for "_column" from ((_centerColumn - _searchRadiusCells) max 0) to ((_centerColumn + _searchRadiusCells) min (_gridWidth - 1)) do {
-                            private _cell = _row * _gridWidth + _column;
-                            if (_sea select _cell) then { continue };
-                            private _distanceM = sqrt (((_column + 0.5) * _cellSizeM - _objectiveX) ^ 2 + ((_row + 0.5) * _cellSizeM - _objectiveY) ^ 2);
-                            if (_distanceM < 2 * _pinRadiusM) then { _pinCells pushBack [_cell, (_pinRadiusM - _distanceM) / _cellSizeM, _distanceM <= _pinRadiusM || {_column == _centerColumn && {_row == _centerRow}}] };
-                        };
-                    };
-                    _pinCellsByPoint set [_x, _pinCells];
-                    _pendingPins pushBack [_objectiveSide, _pinCells];
-                } else {
-                    if (_x in _addedPoints || {(_pinCells findIf { _recomputedMask select (_x select 0) }) >= 0}) then { _pendingPins pushBack [_objectiveSide, _pinCells] };
+            }],
+            ["pinsMissing", 4, {
+                _newPins = createHashMap; _pinRows = [];
+                if (_pinsCached) then { [] } else { _heldPoints }
+            }, {
+                if (_x in _pinCellsByPoint || {_x in _newPins}) then { continue };
+                _x params ["_objectiveX", "_objectiveY", "", "_objectiveSizeM"];
+                private _pinCells = []; _newPins set [_x, _pinCells];
+                private _pinRadiusM = _objectiveSizeM max _cellSizeM;
+                private _centerColumn = floor (_objectiveX / _cellSizeM); private _centerRow = floor (_objectiveY / _cellSizeM); private _searchRadiusCells = ceil (2 * _pinRadiusM / _cellSizeM);
+                for "_row" from ((_centerRow - _searchRadiusCells) max 0) to ((_centerRow + _searchRadiusCells) min (_gridWidth - 1)) do {
+                    _pinRows pushBack [_pinCells, _objectiveX, _objectiveY, _pinRadiusM, _centerColumn, _centerRow, _searchRadiusCells, _row];
                 };
-                private _objectiveIndex = _forEachIndex;
+            }],
+            ["pinRows", 2, {
+                _pinRows
+            }, {
+                _x params ["_pinCells", "_objectiveX", "_objectiveY", "_pinRadiusM", "_centerColumn", "_centerRow", "_searchRadiusCells", "_row"];
+                for "_column" from ((_centerColumn - _searchRadiusCells) max 0) to ((_centerColumn + _searchRadiusCells) min (_gridWidth - 1)) do {
+                    private _cell = _row * _gridWidth + _column;
+                    if (_sea select _cell) then { continue };
+                    private _distanceM = sqrt (((_column + 0.5) * _cellSizeM - _objectiveX) ^ 2 + ((_row + 0.5) * _cellSizeM - _objectiveY) ^ 2);
+                    if (_distanceM < 2 * _pinRadiusM) then { _pinCells pushBack [_cell, (_pinRadiusM - _distanceM) / _cellSizeM, _distanceM <= _pinRadiusM || {_column == _centerColumn && {_row == _centerRow}}] };
+                };
+            }],
+            ["pinsNew", 1, {
+                { _pinCellsByPoint set [_x, _y] } forEach _newPins;
+                _cellsByObjectiveIndex = []; _objectiveIndicesByCell = createHashMap; _coverRows = [];
+                if (_pinsCached) then { [] } else { _heldPoints }
+            }, {
+                private _pinCells = _pinCellsByPoint get _x;
+                if (_x in _newPins || {_x in _addedPoints} || {(_pinCells findIf { _recomputedMask select (_x select 0) }) >= 0}) then { _pendingPins pushBack [_x select 2, _pinCells] };
+                private _objectiveIndex = count _cellsByObjectiveIndex;
                 _cellsByObjectiveIndex pushBack _pinCells;
+                for "_from" from 0 to (count _pinCells - 1) step 40 do { _coverRows pushBack [_objectiveIndex, _pinCells select [_from, 40]] };
+            }],
+            ["pinCover", 1, {
+                _coverRows
+            }, {
+                _x params ["_objectiveIndex", "_pinCells"];
                 {
                     private _coveredCellIndex = _x select 0;
                     (_objectiveIndicesByCell getOrDefault [_coveredCellIndex, [], true]) pushBack _objectiveIndex;
                     if ((_x select 2) && {!(_coveredCellIndex in _pinIndexByCell)}) then { _pinIndexByCell set [_coveredCellIndex, _objectiveIndex] };
                 } forEach _pinCells;
-            } forEach _heldPoints;
-            _gridState set [17, [_objectiveLayout, _pinIndexByCell, _cellsByObjectiveIndex, _objectiveIndicesByCell]];
-        };
-        {
-            _x params ["_pinSide", "_cellsToPin"];
-            {
-                _x params ["_cell", "_pinMarginCells", "_insidePin"];
-                if (_insidePin) then {
-                    if (((_heldPoints select (_pinIndexByCell get _cell)) select 2) == _pinSide) then {
-                        if ((_owner select _cell) != _pinSide) then { _owner set [_cell, _pinSide]; _cell call _markCellDirty };
-                        // Keep the existing pin order and tolerance. Update each affected
-                        // margin directly instead of dispatching a script for every side.
-                        {
-                            private _sideMargins = _margins get _x;
-                            private _newMargin = [(-_pinMarginCells) min -0.001, _pinMarginCells max 0.001] select (_x == _pinSide);
-                            if (abs ((_sideMargins select _cell) - _newMargin) > 1e-4) then {
-                                _sideMargins set [_cell, _newMargin];
-                                _cell call _markCellDirty;
-                            };
-                        } forEach _sides;
+            }],
+            ["pins", 1, {
+                if (!_pinsCached) then { _gridState set [17, [_objectiveLayout, _pinIndexByCell, _cellsByObjectiveIndex, _objectiveIndicesByCell]] };
+                private _rows = [];
+                { _x params ["_pinSide", "_pinCells"]; for "_from" from 0 to (count _pinCells - 1) step 20 do { _rows pushBack [_pinSide, _pinCells select [_from, 20]] } } forEach _pendingPins;
+                _rows
+            }, {
+                _x params ["_pinSide", "_cellsToPin"];
+                {
+                    _x params ["_cell", "_pinMarginCells", "_insidePin"];
+                    if (_insidePin) then {
+                        if (((_heldPoints select (_pinIndexByCell get _cell)) select 2) == _pinSide) then {
+                            if ((_owner select _cell) != _pinSide) then { _owner set [_cell, _pinSide]; _cell call _markCellDirty };
+                            // Keep the existing pin order and tolerance. Update each affected
+                            // margin directly instead of dispatching a script for every side.
+                            {
+                                private _sideMargins = _margins get _x;
+                                private _newMargin = [(-_pinMarginCells) min -0.001, _pinMarginCells max 0.001] select (_x == _pinSide);
+                                if (abs ((_sideMargins select _cell) - _newMargin) > 1e-4) then {
+                                    _sideMargins set [_cell, _newMargin];
+                                    _cell call _markCellDirty;
+                                };
+                            } forEach _sides;
+                        };
+                    } else {
+                        // outside the circle: its side a little short of it, the owner here a little past it
+                        private _owningSide = _owner select _cell;
+                        if (_owningSide != _pinSide && {_owningSide != ""} && {!(_cell in _pinIndexByCell)}) then {
+                            if (((_margins get _pinSide) select _cell) < _pinMarginCells) then { [_cell, _pinSide, _pinMarginCells] call _updateCellMargin };
+                            if (((_margins get _owningSide) select _cell) > -_pinMarginCells) then { [_cell, _owningSide, (-_pinMarginCells) max 0.001] call _updateCellMargin };
+                        };
                     };
-                } else {
-                    // outside the circle: its side a little short of it, the owner here a little past it
-                    private _owningSide = _owner select _cell;
-                    if (_owningSide != _pinSide && {_owningSide != ""} && {!(_cell in _pinIndexByCell)}) then {
-                        if (((_margins get _pinSide) select _cell) < _pinMarginCells) then { [_cell, _pinSide, _pinMarginCells] call _updateCellMargin };
-                        if (((_margins get _owningSide) select _cell) > -_pinMarginCells) then { [_cell, _owningSide, (-_pinMarginCells) max 0.001] call _updateCellMargin };
-                    };
-                };
-            } forEach _cellsToPin;
-        } forEach _pendingPins;
-
-        // patches of one side smaller than Smallest Pocket go to the side around them (a lone group doesn't leave a
-        // speck of colour), looked for only round the cells worked out again
-        private _near4 = [[1, 0], [-1, 0], [0, 1], [0, -1]];
-        // A pass that made no assignments is still a fixed point for the same
-        // ordered seeds, owners and pin layout. Compare all owners because a
-        // connected pocket may extend well beyond its seed's neighbours.
-        private _stablePocket = _gridState param [19, []];
-        private _reusePocket = !_rebuildGrid && {count _stablePocket == 3} && {(_stablePocket select 2) isEqualRef _pinIndexByCell} &&
-            {(_stablePocket select 0) isEqualTo _dirtyCells} && {(_stablePocket select 1) isEqualTo _owner};
-        private _nearbyCells = [];
-        if (_rebuildGrid) then { for "_k" from 0 to (_cellCount - 1) do { _nearbyCells pushBack _k } };
-        if (!_rebuildGrid && {!_reusePocket}) then {
-            private _a1 = createHashMap;
-            {
+                } forEach _cellsToPin;
+            }],
+            ["nearby", 30, {
+                // patches of one side smaller than Smallest Pocket go to the side around them (a lone group doesn't leave a
+                // speck of colour), looked for only round the cells worked out again
+                _near4 = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+                // A pass that made no assignments is still a fixed point for the same
+                // ordered seeds, owners and pin layout. Compare all owners because a
+                // connected pocket may extend well beyond its seed's neighbours.
+                private _stablePocket = _gridState param [19, []];
+                _reusePocket = !_rebuildGrid && {count _stablePocket == 3} && {(_stablePocket select 2) isEqualRef _pinIndexByCell} &&
+                    {(_stablePocket select 0) isEqualTo _dirtyCells} && {(_stablePocket select 1) isEqualTo _owner};
+                _a1 = createHashMap;
+                if (!_rebuildGrid && {!_reusePocket}) then { _dirtyCells } else { [] }
+            }, {
                 private _k = _x; private _i = _k mod _gridWidth; private _j = floor (_k / _gridWidth);
                 _a1 set [_k, true];
                 if (_i > 0) then { _a1 set [_k - 1, true] }; if (_i < _gridWidth - 1) then { _a1 set [_k + 1, true] };
                 if (_j > 0) then { _a1 set [_k - _gridWidth, true] }; if (_j < _gridWidth - 1) then { _a1 set [_k + _gridWidth, true] };
-            } forEach _dirtyCells;
-            _nearbyCells = keys _a1;
-        };
-        if (_minPocket > 1 && {_rebuildGrid}) then {
-            // the first pass: every patch on the map found once, each cell visited once
-            private _seen = [false] call _fnc_filled;
-            for "_k0" from 0 to (_cellCount - 1) do {
-                private _sd = _owner select _k0;
-                if (_sd == "" || {_seen select _k0}) then { continue };
-                private _comp = [_k0]; _seen set [_k0, true];
-                private _around = createHashMap;
-                private _q = 0;
-                while { _q < count _comp } do {
-                    private _k = _comp select _q; _q = _q + 1;
+            }],
+            ["patches", 10, {
+                _nearbyCells = if (_rebuildGrid) then { _allCells } else { keys _a1 };
+                // the first pass: every patch on the map found once, each cell visited once
+                if (_minPocket > 1 && {_rebuildGrid}) then {
+                    _seen = [false] call _fnc_filled;
+                    _comp = []; _patchAt = 0; _seedCell = 0;
+                    -1
+                } else { 0 }
+            }, {
+                if (_stageDone) exitWith {};
+                if (_patchAt < count _comp) then {
+                    private _k = _comp select _patchAt; _patchAt = _patchAt + 1;
                     private _i = _k mod _gridWidth; private _j = floor (_k / _gridWidth);
                     {
                         private _ii = _i + (_x select 0); private _jj = _j + (_x select 1);
                         if (_ii >= 0 && {_ii < _gridWidth} && {_jj >= 0} && {_jj < _gridWidth}) then {
                             private _kk = _jj * _gridWidth + _ii;
                             private _o = _owner select _kk;
-                            if (_o == _sd) then { if !(_seen select _kk) then { _seen set [_kk, true]; _comp pushBack _kk } } else {
+                            if (_o == _patchSide) then { if !(_seen select _kk) then { _seen set [_kk, true]; _comp pushBack _kk } } else {
                                 if (_o != "") then { _around set [_o, (_around getOrDefault [_o, 0]) + 1] };
                             };
                         };
                     } forEach _near4;
+                } else {
+                    if (_comp isNotEqualTo [] && {count _comp < _minPocket} && {(_comp findIf { _x in _pinIndexByCell }) < 0}) then {
+                        private _to = ""; private _most = 0;
+                        { if (_y > _most) then { _most = _y; _to = _x } } forEach _around;
+                        if (_to != "") then { { [_x, _to] call _fnc_setTo } forEach _comp };
+                    };
+                    _comp = []; _patchAt = 0;
+                    if (_seedCell >= _cellCount) exitWith { _stageDone = true };
+                    private _k0 = _seedCell; _seedCell = _seedCell + 1;
+                    _patchSide = _owner select _k0;
+                    if (_patchSide != "" && {!(_seen select _k0)}) then { _comp = [_k0]; _seen set [_k0, true]; _around = createHashMap };
                 };
-                if (count _comp < _minPocket && {(_comp findIf { _x in _pinIndexByCell }) < 0}) then {
-                    private _to = ""; private _most = 0;
-                    { if (_y > _most) then { _most = _y; _to = _x } } forEach _around;
-                    if (_to != "") then { { [_x, _to] call _fnc_setTo } forEach _comp };
-                };
-            };
-        };
-        if (_minPocket > 1 && {!_rebuildGrid}) then {
-            private _seen = createHashMap;
-            {
-                private _seedCell = _x;
-                private _pocketSide = _owner select _seedCell;
-                if (_pocketSide == "" || {_seedCell in _seen}) then { continue };
+            }],
+            ["pockets", 5, {
+                if (_minPocket > 1 && {!_rebuildGrid}) then { _seen = createHashMap; _nearbyCells } else { [] }
+            }, {
+                private _seedAt = _x;
+                private _pocketSide = _owner select _seedAt;
+                if (_pocketSide == "" || {_seedAt in _seen}) then { continue };
                 // a cell with enough neighbours of its own side is in a patch too big to be a pocket
-                private _seedColumn = _seedCell mod _gridWidth; private _seedRow = floor (_seedCell / _gridWidth);
+                private _seedColumn = _seedAt mod _gridWidth; private _seedRow = floor (_seedAt / _gridWidth);
                 private _friendlyNeighborCount = 0;
-                if (_seedColumn > 0 && {(_owner select (_seedCell - 1)) == _pocketSide}) then { _friendlyNeighborCount = _friendlyNeighborCount + 1 };
-                if (_seedColumn < _gridWidth - 1 && {(_owner select (_seedCell + 1)) == _pocketSide}) then { _friendlyNeighborCount = _friendlyNeighborCount + 1 };
-                if (_seedRow > 0 && {(_owner select (_seedCell - _gridWidth)) == _pocketSide}) then { _friendlyNeighborCount = _friendlyNeighborCount + 1 };
-                if (_seedRow < _gridWidth - 1 && {(_owner select (_seedCell + _gridWidth)) == _pocketSide}) then { _friendlyNeighborCount = _friendlyNeighborCount + 1 };
+                if (_seedColumn > 0 && {(_owner select (_seedAt - 1)) == _pocketSide}) then { _friendlyNeighborCount = _friendlyNeighborCount + 1 };
+                if (_seedColumn < _gridWidth - 1 && {(_owner select (_seedAt + 1)) == _pocketSide}) then { _friendlyNeighborCount = _friendlyNeighborCount + 1 };
+                if (_seedRow > 0 && {(_owner select (_seedAt - _gridWidth)) == _pocketSide}) then { _friendlyNeighborCount = _friendlyNeighborCount + 1 };
+                if (_seedRow < _gridWidth - 1 && {(_owner select (_seedAt + _gridWidth)) == _pocketSide}) then { _friendlyNeighborCount = _friendlyNeighborCount + 1 };
                 if (_friendlyNeighborCount + 1 >= _minPocket) then { continue };
-                private _comp = [_seedCell]; _seen set [_seedCell, true];
-                private _around = createHashMap;
-                private _q = 0; private _big = false;
-                while { _q < count _comp && {!_big} } do {
-                    private _k = _comp select _q; _q = _q + 1;
+                private _pocketCells = [_seedAt]; _seen set [_seedAt, true];
+                private _aroundIt = createHashMap;
+                private _qAt = 0; private _big = false;
+                while { _qAt < count _pocketCells && {!_big} } do {
+                    private _k = _pocketCells select _qAt; _qAt = _qAt + 1;
                     private _i = _k mod _gridWidth; private _j = floor (_k / _gridWidth);
                     {
                         private _ii = _i + (_x select 0); private _jj = _j + (_x select 1);
                         if (_ii >= 0 && {_ii < _gridWidth} && {_jj >= 0} && {_jj < _gridWidth}) then {
                             private _kk = _jj * _gridWidth + _ii;
                             private _o = _owner select _kk;
-                            if (_o == _pocketSide) then { if !(_kk in _seen) then { _seen set [_kk, true]; _comp pushBack _kk } } else {
-                                if (_o != "") then { _around set [_o, (_around getOrDefault [_o, 0]) + 1] };
+                            if (_o == _pocketSide) then { if !(_kk in _seen) then { _seen set [_kk, true]; _pocketCells pushBack _kk } } else {
+                                if (_o != "") then { _aroundIt set [_o, (_aroundIt getOrDefault [_o, 0]) + 1] };
                             };
                         };
                     } forEach _near4;
-                    if (count _comp >= _minPocket) then { _big = true };
+                    if (count _pocketCells >= _minPocket) then { _big = true };
                 };
-                if (!_big && {(_comp findIf { _x in _pinIndexByCell }) < 0}) then {
+                if (!_big && {(_pocketCells findIf { _x in _pinIndexByCell }) < 0}) then {
                     private _to = ""; private _most = 0;
-                    { if (_y > _most) then { _most = _y; _to = _x } } forEach _around;
-                    if (_to != "") then { { [_x, _to] call _fnc_setTo } forEach _comp };
+                    { if (_y > _most) then { _most = _y; _to = _x } } forEach _aroundIt;
+                    if (_to != "") then { { [_x, _to] call _fnc_setTo } forEach _pocketCells };
                 };
-            } forEach _nearbyCells;
-        };
-
-        // strips of a side's ground a cell wide between two pieces of another side's (AS 11 Dec: a sliver of EAST's
-        // ground cut a bulge off WEST's main ground) go to the side either side of them, two passes, each cell changed
-        // at once so the next one sees it, so the bulge joins up and the line wraps round it
-        for "_pass" from 1 to 2 do {
-            private _flips = 0;
-            {
+            }],
+            ["strips", 20, {
+                // strips of a side's ground a cell wide between two pieces of another side's (AS 11 Dec: a sliver of EAST's
+                // ground cut a bulge off WEST's main ground) go to the side either side of them, two passes, each cell changed
+                // at once so the next one sees it, so the bulge joins up and the line wraps round it
+                _flips = 0;
+                _nearbyCells
+            }, {
                 private _k = _x;
                 private _o = _owner select _k;
                 if (_o == "" || {_k in _pinIndexByCell}) then { continue };
@@ -4557,29 +4780,51 @@ switch (_operation) do {
                     if (_d == _u && {_d != ""} && {_d != _o}) then { _to = _d };
                 };
                 if (_to != "") then { [_k, _to] call _fnc_setTo; _flips = _flips + 1 };
-            } forEach _nearbyCells;
-            if (_flips == 0) exitWith {};
-        };
-        if (!_rebuildGrid && {!_reusePocket} && {!_pocketChangedOwner}) then {
-            _gridState set [19, [_dirtyCells, _owner select [0], _pinIndexByCell]];
-        };
-        private _t2 = diag_tickTime;
+            }],
+            ["stripsAgain", 20, {
+                if (_flips == 0) then { [] } else { _nearbyCells }
+            }, {
+                private _k = _x;
+                private _o = _owner select _k;
+                if (_o == "" || {_k in _pinIndexByCell}) then { continue };
+                private _i = _k mod _gridWidth; private _j = floor (_k / _gridWidth);
+                private _to = "";
+                if (_i > 0 && {_i < _gridWidth - 1}) then {
+                    private _l = _owner select (_k - 1); private _r = _owner select (_k + 1);
+                    if (_l == _r && {_l != ""} && {_l != _o}) then { _to = _l };
+                };
+                if (_to == "" && {_j > 0} && {_j < _gridWidth - 1}) then {
+                    private _d = _owner select (_k - _gridWidth); private _u = _owner select (_k + _gridWidth);
+                    if (_d == _u && {_d != ""} && {_d != _o}) then { _to = _d };
+                };
+                if (_to != "") then { [_k, _to] call _fnc_setTo; _flips = _flips + 1 };
+            }],
+            ["allSquares", 50, {
+                if (!_rebuildGrid && {!_reusePocket} && {!_pocketChangedOwner}) then {
+                    _gridState set [19, [_dirtyCells, _owner select [0], _pinIndexByCell]];
+                };
+                _t2 = diag_tickTime;
 
-        // the shading, on the squares between cell centres (so it meets the line exactly), worked out again for the
-        // squares round the cells that changed: a square wholly one side's is told by its corners' sides alone; one the
-        // front crosses is cut along it into triangles, [side, [x,y, x,y, x,y, ...]] (Jman 11 Dec: square shading stepped
-        // past the smooth line), and noted for the line. A sea corner counts as no one's, a square whose middle is sea
-        // (a bay between four land cells) gets none
-        // Rebuild full-square runs only for rows with at least one changed label.
-        private _edgeDataChanged = _rebuildGrid || {count _territoryCache < 8};
-        // Geometry is local to this grid. Discard its samples on any grid rebuild.
-        private _squareTemplates = _gridState param [18, createHashMap];
-        if (count _gridState < 19) then { _gridState set [18, _squareTemplates] };
-        private _dirtyRows = createHashMap;
-        private _dirtySquares = createHashMap;
-        if (_rebuildGrid) then { for "_row" from 0 to (_gridWidth - 2) do { for "_column" from 0 to (_gridWidth - 2) do { _dirtySquares set [_row * _gridWidth + _column, true] } } } else {
-        {
-            private _cellColumn = _x mod _gridWidth; private _cellRow = floor (_x / _gridWidth);
+                // the shading, on the squares between cell centres (so it meets the line exactly), worked out again for the
+                // squares round the cells that changed: a square wholly one side's is told by its corners' sides alone; one the
+                // front crosses is cut along it into triangles, [side, [x,y, x,y, x,y, ...]] (Jman 11 Dec: square shading stepped
+                // past the smooth line), and noted for the line. A sea corner counts as no one's, a square whose middle is sea
+                // (a bay between four land cells) gets none
+                // Rebuild full-square runs only for rows with at least one changed label.
+                _edgeDataChanged = _rebuildGrid || {count _territoryCache < 8};
+                // Geometry is local to this grid. Discard its samples on any grid rebuild.
+                _squareTemplates = _gridState param [18, createHashMap];
+                if (count _gridState < 19) then { _gridState set [18, _squareTemplates] };
+                _dirtyRows = createHashMap;
+                _dirtySquares = createHashMap;
+                if (_rebuildGrid) then { _cellCount } else { 0 }
+            }, {
+                if (_itemNo mod _gridWidth < _gridWidth - 1 && {_itemNo < _cellCount - _gridWidth}) then { _dirtySquares set [_itemNo, true] };
+            }],
+            ["changedSquares", 30, {
+                if (_rebuildGrid) then { [] } else { _dirtyCells }
+            }, {
+                private _cellColumn = _x mod _gridWidth; private _cellRow = floor (_x / _gridWidth);
                 // Adjacent squares in the original order, using the cell's flat index.
                 if (_cellRow < _gridWidth - 1) then {
                     if (_cellColumn < _gridWidth - 1) then { _dirtySquares set [_x, true] };
@@ -4589,237 +4834,258 @@ switch (_operation) do {
                     if (_cellColumn < _gridWidth - 1) then { _dirtySquares set [_x - _gridWidth, true] };
                     if (_cellColumn > 0) then { _dirtySquares set [_x - _gridWidth - 1, true] };
                 };
-        } forEach _dirtyCells;
-        };
-        {
-            private _square = _x;
-            private _row = floor (_square / _gridWidth);
-            // open sea (four sea corners, sea at every edge middle and in the middle): nothing to shade, and half of
-            // Altis' squares are this (AS 11 Dec: the squares took most of the first pass)
-            if ((_sea select _square) && {_sea select (_square + 1)} && {_sea select (_square + _gridWidth)} && {_sea select (_square + _gridWidth + 1)} && {_wet select _square}
-                && {_hSea select _square} && {_vSea select (_square + 1)} && {_hSea select (_square + _gridWidth)} && {_vSea select _square}) then {
-                if (!_rebuildGrid && {(_squareOwners select _square) != ""}) then { _dirtyRows set [_row,true] };
-                if (!_edgeDataChanged && {_square in _edgePieces}) then { _edgeDataChanged = true };
-                _frontSquares deleteAt _square; _squareOwners set [_square, ""]; _edgePieces deleteAt _square;
-                continue;
-            };
-            // inland and one side's at all four corners: wholly that side's, no more to work out
-            private _cornerSide = _owner select _square;
-            if (_cornerSide != "" && {_cornerSide == (_owner select (_square + 1))} && {_cornerSide == (_owner select (_square + _gridWidth))} && {_cornerSide == (_owner select (_square + _gridWidth + 1))}
-                && {!(_wet select _square)} && {!(_hSea select _square)} && {!(_vSea select (_square + 1))} && {!(_hSea select (_square + _gridWidth))} && {!(_vSea select _square)}) then {
-                if (!_rebuildGrid && {(_squareOwners select _square) != _cornerSide}) then { _dirtyRows set [_row,true] };
-                if (!_edgeDataChanged && {_square in _edgePieces}) then { _edgeDataChanged = true };
-                _frontSquares deleteAt _square; _squareOwners set [_square, _cornerSide]; _edgePieces deleteAt _square;
-                continue;
-            };
-            private _cornerIndices = [_square, _square + 1, _square + _gridWidth + 1, _square + _gridWidth];
-            private _solidOwner = "";
-            private _o0 = _owner select _square;
-            // the sea's cells have no side, so four corners of one side are all land
-            // the four edge middles: bottom, right, top, left
-            private _ms = [_hSea select _square, _vSea select (_square + 1), _hSea select (_square + _gridWidth), _vSea select _square];
-            private _same = _o0 != "" && {_o0 == (_owner select (_square + 1))} && {_o0 == (_owner select (_square + _gridWidth))} && {_o0 == (_owner select (_square + _gridWidth + 1))};
-            private _coast = (_ms findIf { _x }) >= 0;
-            if (_coast) then { _same = false };
-            private _anySea = !_same && {(_cornerIndices findIf { _sea select _x }) >= 0};
-            if (!_anySea && {!(_same || {_coast && {_o0 != ""} && {(_cornerIndices findIf { (_owner select _x) != _o0 }) < 0}})} && {(_cornerIndices findIf { (_reachCount select _x) <= 0 }) < 0}) then { _frontSquares set [_square, true] } else { _frontSquares deleteAt _square };
-            private _tris = [];
-            private _wt = _wet select _square;
-            if (_same && {!_wt}) then { _solidOwner = _o0 } else {
-                // the square as 8 triangles round its middle (corner, edge middle, corner, ...), each cut to the part on
-                // the side's side of the front and on land, so no piece reaches past the shore (AS 11 Dec: one polygon
-                // per square bent inwards at the coast and stepped). A sea point counts as no one's; the crossing between
-                // land and sea is the coast, found by halving
-                private _column = _square mod _gridWidth;
-                private _corners = [[_column, _row], [_column + 1, _row], [_column + 1, _row + 1], [_column, _row + 1]] apply { [((_x select 0) + 0.5) * _cellSizeM, ((_x select 1) + 0.5) * _cellSizeM] };
-                private _rimPoints = []; private _rimWaterFlags = [];
-                for "_corner" from 0 to 3 do {
-                    private _nextCorner = (_corner + 1) mod 4;
-                    _rimPoints pushBack (_corners select _corner); _rimWaterFlags pushBack (_sea select (_cornerIndices select _corner));
-                    _rimPoints pushBack [((_corners select _corner select 0) + (_corners select _nextCorner select 0)) / 2, ((_corners select _corner select 1) + (_corners select _nextCorner select 1)) / 2];
-                    _rimWaterFlags pushBack (_ms select _corner);
+            }],
+            ["squares", 1, {
+                keys _dirtySquares
+            }, {
+                private _square = _x;
+                private _row = floor (_square / _gridWidth);
+                // open sea (four sea corners, sea at every edge middle and in the middle): nothing to shade, and half of
+                // Altis' squares are this (AS 11 Dec: the squares took most of the first pass)
+                if ((_sea select _square) && {_sea select (_square + 1)} && {_sea select (_square + _gridWidth)} && {_sea select (_square + _gridWidth + 1)} && {_wet select _square}
+                    && {_hSea select _square} && {_vSea select (_square + 1)} && {_hSea select (_square + _gridWidth)} && {_vSea select _square}) then {
+                    if (!_rebuildGrid && {(_squareOwners select _square) != ""}) then { _dirtyRows set [_row,true] };
+                    if (!_edgeDataChanged && {_square in _edgePieces}) then { _edgeDataChanged = true };
+                    _frontSquares deleteAt _square; _squareOwners set [_square, ""]; _edgePieces deleteAt _square;
+                    continue;
                 };
-                private _squareCenter = [(_column + 1) * _cellSizeM, (_row + 1) * _cellSizeM];
-                {
-                    private _shadedSide = _x; private _sideMargins = _margins get _shadedSide;
-                    private _cornerMargins = _cornerIndices apply { if (_sea select _x) then { -0.001 } else { _sideMargins select _x } };
-                    // no corner on this side's side: the middles are means of the corners, so none of the square is
-                    if ((_cornerMargins findIf { _x > 0 }) < 0) then { continue };
-                    private _rimMargins = [];
+                // inland and one side's at all four corners: wholly that side's, no more to work out
+                private _cornerSide = _owner select _square;
+                if (_cornerSide != "" && {_cornerSide == (_owner select (_square + 1))} && {_cornerSide == (_owner select (_square + _gridWidth))} && {_cornerSide == (_owner select (_square + _gridWidth + 1))}
+                    && {!(_wet select _square)} && {!(_hSea select _square)} && {!(_vSea select (_square + 1))} && {!(_hSea select (_square + _gridWidth))} && {!(_vSea select _square)}) then {
+                    if (!_rebuildGrid && {(_squareOwners select _square) != _cornerSide}) then { _dirtyRows set [_row,true] };
+                    if (!_edgeDataChanged && {_square in _edgePieces}) then { _edgeDataChanged = true };
+                    _frontSquares deleteAt _square; _squareOwners set [_square, _cornerSide]; _edgePieces deleteAt _square;
+                    continue;
+                };
+                private _cornerIndices = [_square, _square + 1, _square + _gridWidth + 1, _square + _gridWidth];
+                private _solidOwner = "";
+                private _o0 = _owner select _square;
+                // the sea's cells have no side, so four corners of one side are all land
+                // the four edge middles: bottom, right, top, left
+                private _ms = [_hSea select _square, _vSea select (_square + 1), _hSea select (_square + _gridWidth), _vSea select _square];
+                private _same = _o0 != "" && {_o0 == (_owner select (_square + 1))} && {_o0 == (_owner select (_square + _gridWidth))} && {_o0 == (_owner select (_square + _gridWidth + 1))};
+                private _coast = (_ms findIf { _x }) >= 0;
+                if (_coast) then { _same = false };
+                private _anySea = !_same && {(_cornerIndices findIf { _sea select _x }) >= 0};
+                if (!_anySea && {!(_same || {_coast && {_o0 != ""} && {(_cornerIndices findIf { (_owner select _x) != _o0 }) < 0}})} && {(_cornerIndices findIf { (_reachCount select _x) <= 0 }) < 0}) then { _frontSquares set [_square, true] } else { _frontSquares deleteAt _square };
+                private _tris = [];
+                private _wt = _wet select _square;
+                if (_same && {!_wt}) then { _solidOwner = _o0 } else {
+                    // the square as 8 triangles round its middle (corner, edge middle, corner, ...), each cut to the part on
+                    // the side's side of the front and on land, so no piece reaches past the shore (AS 11 Dec: one polygon
+                    // per square bent inwards at the coast and stepped). A sea point counts as no one's; the crossing between
+                    // land and sea is the coast, found by halving
+                    private _column = _square mod _gridWidth;
+                    private _corners = [[_column, _row], [_column + 1, _row], [_column + 1, _row + 1], [_column, _row + 1]] apply { [((_x select 0) + 0.5) * _cellSizeM, ((_x select 1) + 0.5) * _cellSizeM] };
+                    private _rimPoints = []; private _rimWaterFlags = [];
                     for "_corner" from 0 to 3 do {
-                        _rimMargins pushBack (_cornerMargins select _corner);
-                        _rimMargins pushBack ([((_cornerMargins select _corner) + (_cornerMargins select ((_corner + 1) mod 4))) / 2, -0.001] select (_ms select _corner));
+                        private _nextCorner = (_corner + 1) mod 4;
+                        _rimPoints pushBack (_corners select _corner); _rimWaterFlags pushBack (_sea select (_cornerIndices select _corner));
+                        _rimPoints pushBack [((_corners select _corner select 0) + (_corners select _nextCorner select 0)) / 2, ((_corners select _corner select 1) + (_corners select _nextCorner select 1)) / 2];
+                        _rimWaterFlags pushBack (_ms select _corner);
                     };
-                    private _centerMargin = [((_cornerMargins select 0) + (_cornerMargins select 1) + (_cornerMargins select 2) + (_cornerMargins select 3)) / 4, -0.001] select _wt;
-                    private _pos = ({ _x > 0 } count _rimMargins) + ([0, 1] select (_centerMargin > 0));
-                    // inland, with the front crossing once (no saddle), the square's part is one shape with no inward
-                    // corner: one fan of 2 or 3 triangles instead of 8 (fewer to draw each frame)
-                    private _inland = !_wt && {(_rimWaterFlags findIf { _x }) < 0};
-                    private _cpos = _cornerMargins apply { _x > 0 };
-                    private _saddle = (_cpos select 0) == (_cpos select 2) && {(_cpos select 1) == (_cpos select 3)} && {(_cpos select 0) != (_cpos select 1)};
-                    if (_pos == 9) then { _solidOwner = _shadedSide } else {
-                        if (_pos > 0 && {_inland} && {!_saddle}) then {
-                            private _poly = [];
-                            for "_q" from 0 to 3 do {
-                                private _va = _cornerMargins select _q; private _vb = _cornerMargins select ((_q + 1) mod 4);
-                                private _pa = _corners select _q; private _pb = _corners select ((_q + 1) mod 4);
-                                if (_va > 0) then { _poly pushBack _pa };
-                                if ((_va > 0) != (_vb > 0)) then {
-                                    private _den = _va - _vb; if (abs _den < 1e-9) then { _den = 1e-9 };
-                                    private _tt = (_va / _den) max 0 min 1;
-                                    _poly pushBack [(_pa select 0) + ((_pb select 0) - (_pa select 0)) * _tt, (_pa select 1) + ((_pb select 1) - (_pa select 1)) * _tt];
-                                };
-                            };
-                            private _flat = [];
-                            private _p0 = _poly select 0;
-                            for "_r" from 1 to (count _poly - 2) do {
-                                { _flat append [round (_x select 0), round (_x select 1)] } forEach [_p0, _poly select _r, _poly select (_r + 1)];
-                            };
-                            if (_flat isNotEqualTo []) then { _tris pushBack [_shadedSide, _flat] };
-                            _pos = 0;
+                    private _squareCenter = [(_column + 1) * _cellSizeM, (_row + 1) * _cellSizeM];
+                    {
+                        private _shadedSide = _x; private _sideMargins = _margins get _shadedSide;
+                        private _cornerMargins = _cornerIndices apply { if (_sea select _x) then { -0.001 } else { _sideMargins select _x } };
+                        // no corner on this side's side: the middles are means of the corners, so none of the square is
+                        if ((_cornerMargins findIf { _x > 0 }) < 0) then { continue };
+                        private _rimMargins = [];
+                        for "_corner" from 0 to 3 do {
+                            _rimMargins pushBack (_cornerMargins select _corner);
+                            _rimMargins pushBack ([((_cornerMargins select _corner) + (_cornerMargins select ((_corner + 1) mod 4))) / 2, -0.001] select (_ms select _corner));
                         };
-                        if (_pos > 0) then {
-                            // When every dry vertex is positive, clipping depends only on the
-                            // square's fixed vertices and the terrain answers, never on force
-                            // magnitudes or the side name. All wet vertices are strictly negative.
-                            private _uniformCoverage = _pos == (({ !_x } count _rimWaterFlags) + ([1, 0] select _wt));
-                            private _template = if (_uniformCoverage) then { _squareTemplates getOrDefault [_square, []] } else { [] };
-                            private _priorSamples = _template param [0, []];
-                            private _changedSample = _priorSamples findIf { (surfaceIsWater (_x select 0)) isNotEqualTo (_x select 1) };
-                            if (_template isNotEqualTo [] && {_changedSample < 0}) then {
-                                _tris pushBack [_shadedSide, _template select 1];
-                                continue;
-                            };
-                            private _samples = [];
-                            private _triangleCoords = [];
-                            for "_point" from 0 to 7 do {
-                                private _nextPoint = (_point + 1) mod 8;
-                                // A triangle entirely on one side needs no clipping.
-                                private _margin = _rimMargins select _point;
-                                private _nextMargin = _rimMargins select _nextPoint;
-                                if (_centerMargin <= 0 && {_margin <= 0} && {_nextMargin <= 0}) then { continue };
-                                private _vertices = [_squareCenter, _rimPoints select _point, _rimPoints select _nextPoint];
-                                if (_centerMargin > 0 && {_margin > 0} && {_nextMargin > 0}) then {
-                                    { _triangleCoords append [round (_x select 0), round (_x select 1)] } forEach _vertices;
-                                    continue;
-                                };
-                                private _vertexMargins = [_centerMargin, _margin, _nextMargin];
-                                private _vertexWaterFlags = [_wt, _rimWaterFlags select _point, _rimWaterFlags select _nextPoint];
+                        private _centerMargin = [((_cornerMargins select 0) + (_cornerMargins select 1) + (_cornerMargins select 2) + (_cornerMargins select 3)) / 4, -0.001] select _wt;
+                        private _pos = ({ _x > 0 } count _rimMargins) + ([0, 1] select (_centerMargin > 0));
+                        // inland, with the front crossing once (no saddle), the square's part is one shape with no inward
+                        // corner: one fan of 2 or 3 triangles instead of 8 (fewer to draw each frame)
+                        private _inland = !_wt && {(_rimWaterFlags findIf { _x }) < 0};
+                        private _cpos = _cornerMargins apply { _x > 0 };
+                        private _saddle = (_cpos select 0) == (_cpos select 2) && {(_cpos select 1) == (_cpos select 3)} && {(_cpos select 0) != (_cpos select 1)};
+                        if (_pos == 9) then { _solidOwner = _shadedSide } else {
+                            if (_pos > 0 && {_inland} && {!_saddle}) then {
                                 private _poly = [];
-                                for "_e" from 0 to 2 do {
-                                    private _e2 = (_e + 1) mod 3;
-                                    private _va = _vertexMargins select _e; private _vb = _vertexMargins select _e2;
-                                    private _pa = _vertices select _e; private _pb = _vertices select _e2;
+                                for "_q" from 0 to 3 do {
+                                    private _va = _cornerMargins select _q; private _vb = _cornerMargins select ((_q + 1) mod 4);
+                                    private _pa = _corners select _q; private _pb = _corners select ((_q + 1) mod 4);
                                     if (_va > 0) then { _poly pushBack _pa };
                                     if ((_va > 0) != (_vb > 0)) then {
-                                        private _sa = _vertexWaterFlags select _e; private _sb = _vertexWaterFlags select _e2;
-                                        private _tt = 0;
-                                        if (_sa != _sb) then {
-                                            private _lo = 0; private _hi = 1;
-                                            for "_hv" from 1 to 5 do {
-                                                private _m = (_lo + _hi) / 2;
-                                                private _samplePosition = [(_pa select 0) + ((_pb select 0) - (_pa select 0)) * _m, (_pa select 1) + ((_pb select 1) - (_pa select 1)) * _m];
-                                                // On a mismatch, consume the already checked prefix exactly once.
-                                                // The original search chooses all remaining sample positions.
-                                                private _sampleIndex = count _samples;
-                                                private _w = if (_sampleIndex > _changedSample) then { surfaceIsWater _samplePosition } else {
-                                                    ((_priorSamples select _sampleIndex) select 1) != (_sampleIndex == _changedSample)
-                                                };
-                                                if (_uniformCoverage) then { _samples pushBack [_samplePosition, _w] };
-                                                if (_w isEqualTo _sb) then { _hi = _m } else { _lo = _m };
-                                            };
-                                            _tt = (_lo + _hi) / 2;
-                                        } else {
-                                            private _den = _va - _vb; if (abs _den < 1e-9) then { _den = 1e-9 };
-                                            _tt = (_va / _den) max 0 min 1;
-                                        };
+                                        private _den = _va - _vb; if (abs _den < 1e-9) then { _den = 1e-9 };
+                                        private _tt = (_va / _den) max 0 min 1;
                                         _poly pushBack [(_pa select 0) + ((_pb select 0) - (_pa select 0)) * _tt, (_pa select 1) + ((_pb select 1) - (_pa select 1)) * _tt];
                                     };
                                 };
-                                // a triangle cut by a straight line leaves 3 or 4 corners, never bent inwards
+                                private _flat = [];
                                 private _p0 = _poly select 0;
                                 for "_r" from 1 to (count _poly - 2) do {
-                                    { _triangleCoords append [round (_x select 0), round (_x select 1)] } forEach [_p0, _poly select _r, _poly select (_r + 1)];
+                                    { _flat append [round (_x select 0), round (_x select 1)] } forEach [_p0, _poly select _r, _poly select (_r + 1)];
+                                };
+                                if (_flat isNotEqualTo []) then { _tris pushBack [_shadedSide, _flat] };
+                                _pos = 0;
+                            };
+                            if (_pos > 0) then {
+                                // When every dry vertex is positive, clipping depends only on the
+                                // square's fixed vertices and the terrain answers, never on force
+                                // magnitudes or the side name. All wet vertices are strictly negative.
+                                private _uniformCoverage = _pos == (({ !_x } count _rimWaterFlags) + ([1, 0] select _wt));
+                                private _template = if (_uniformCoverage) then { _squareTemplates getOrDefault [_square, []] } else { [] };
+                                private _priorSamples = _template param [0, []];
+                                private _changedSample = _priorSamples findIf { (surfaceIsWater (_x select 0)) isNotEqualTo (_x select 1) };
+                                if (_template isNotEqualTo [] && {_changedSample < 0}) then {
+                                    _tris pushBack [_shadedSide, _template select 1];
+                                    continue;
+                                };
+                                private _samples = [];
+                                private _triangleCoords = [];
+                                for "_point" from 0 to 7 do {
+                                    private _nextPoint = (_point + 1) mod 8;
+                                    // A triangle entirely on one side needs no clipping.
+                                    private _margin = _rimMargins select _point;
+                                    private _nextMargin = _rimMargins select _nextPoint;
+                                    if (_centerMargin <= 0 && {_margin <= 0} && {_nextMargin <= 0}) then { continue };
+                                    private _vertices = [_squareCenter, _rimPoints select _point, _rimPoints select _nextPoint];
+                                    if (_centerMargin > 0 && {_margin > 0} && {_nextMargin > 0}) then {
+                                        { _triangleCoords append [round (_x select 0), round (_x select 1)] } forEach _vertices;
+                                        continue;
+                                    };
+                                    private _vertexMargins = [_centerMargin, _margin, _nextMargin];
+                                    private _vertexWaterFlags = [_wt, _rimWaterFlags select _point, _rimWaterFlags select _nextPoint];
+                                    private _poly = [];
+                                    for "_e" from 0 to 2 do {
+                                        private _e2 = (_e + 1) mod 3;
+                                        private _va = _vertexMargins select _e; private _vb = _vertexMargins select _e2;
+                                        private _pa = _vertices select _e; private _pb = _vertices select _e2;
+                                        if (_va > 0) then { _poly pushBack _pa };
+                                        if ((_va > 0) != (_vb > 0)) then {
+                                            private _sa = _vertexWaterFlags select _e; private _sb = _vertexWaterFlags select _e2;
+                                            private _tt = 0;
+                                            if (_sa != _sb) then {
+                                                private _lo = 0; private _hi = 1;
+                                                for "_hv" from 1 to 5 do {
+                                                    private _m = (_lo + _hi) / 2;
+                                                    private _samplePosition = [(_pa select 0) + ((_pb select 0) - (_pa select 0)) * _m, (_pa select 1) + ((_pb select 1) - (_pa select 1)) * _m];
+                                                    // On a mismatch, consume the already checked prefix exactly once.
+                                                    // The original search chooses all remaining sample positions.
+                                                    private _sampleIndex = count _samples;
+                                                    private _w = if (_sampleIndex > _changedSample) then { surfaceIsWater _samplePosition } else {
+                                                        ((_priorSamples select _sampleIndex) select 1) != (_sampleIndex == _changedSample)
+                                                    };
+                                                    if (_uniformCoverage) then { _samples pushBack [_samplePosition, _w] };
+                                                    if (_w isEqualTo _sb) then { _hi = _m } else { _lo = _m };
+                                                };
+                                                _tt = (_lo + _hi) / 2;
+                                            } else {
+                                                private _den = _va - _vb; if (abs _den < 1e-9) then { _den = 1e-9 };
+                                                _tt = (_va / _den) max 0 min 1;
+                                            };
+                                            _poly pushBack [(_pa select 0) + ((_pb select 0) - (_pa select 0)) * _tt, (_pa select 1) + ((_pb select 1) - (_pa select 1)) * _tt];
+                                        };
+                                    };
+                                    // a triangle cut by a straight line leaves 3 or 4 corners, never bent inwards
+                                    private _p0 = _poly select 0;
+                                    for "_r" from 1 to (count _poly - 2) do {
+                                        { _triangleCoords append [round (_x select 0), round (_x select 1)] } forEach [_p0, _poly select _r, _poly select (_r + 1)];
+                                    };
+                                };
+                                if (_triangleCoords isNotEqualTo []) then {
+                                    if (_uniformCoverage) then { _squareTemplates set [_square, [_samples, _triangleCoords]] };
+                                    _tris pushBack [_shadedSide, _triangleCoords];
                                 };
                             };
-                            if (_triangleCoords isNotEqualTo []) then {
-                                if (_uniformCoverage) then { _squareTemplates set [_square, [_samples, _triangleCoords]] };
-                                _tris pushBack [_shadedSide, _triangleCoords];
-                            };
                         };
-                    };
-                } forEach _sides;
-            };
-            if (!_rebuildGrid && {(_squareOwners select _square) != _solidOwner}) then { _dirtyRows set [_row,true] };
-            _squareOwners set [_square, _solidOwner];
-            if (!_edgeDataChanged && {_tris isNotEqualTo (_edgePieces getOrDefault [_square, []])}) then { _edgeDataChanged = true };
-            if (_tris isEqualTo []) then { _edgePieces deleteAt _square } else { _edgePieces set [_square, _tris] };
-        } forEach (keys _dirtySquares);
-
-        private _tq = diag_tickTime;
-        // runs of squares wholly one side's, row by row, and the cut squares gathered side by side
-        private _runsByRow = _gridState param [13, []];
-        private _rebuildAllRows = _rebuildGrid || {count _runsByRow != _gridWidth - 1};
-        if (_rebuildAllRows) then { _runsByRow = []; _runsByRow resize (_gridWidth - 1); _runsByRow = _runsByRow apply { [] }; _gridState set [13, _runsByRow] };
-        if (_rebuildAllRows) then { for "_row" from 0 to (_gridWidth - 2) do { _dirtyRows set [_row, true] } };
-        {
-            private _j = _x;
-            private _runs = [];
-            private _s = -1; private _o = ""; private _base = _j * _gridWidth;
-            for "_i" from 0 to (_gridWidth - 2) do {
-                private _full = _squareOwners select (_base + _i);
-                if (_full != _o) then { if (_s >= 0 && {_o != ""}) then { _runs pushBack [_j, _s, _i - 1, _o] }; _s = _i; _o = _full };
-            };
-            if (_s >= 0 && {_o != ""}) then { _runs pushBack [_j, _s, _gridWidth - 2, _o] };
-            _runsByRow set [_j, _runs];
-        } forEach (keys _dirtyRows);
-        private _ownershipRuns = [];
-        { _ownershipRuns append _x } forEach _runsByRow;
-        // Reuse the completed side arrays only when all changed squares kept
-        // their exact pieces. Ownership runs alone cannot establish this.
-        private _edgeTriangles = if (_edgeDataChanged) then {
-            private _edgePiecesBySide = createHashMap;
-            private _sortedEdgeSquares = keys _edgePieces; _sortedEdgeSquares sort true;
-            {
+                    } forEach _sides;
+                };
+                if (!_rebuildGrid && {(_squareOwners select _square) != _solidOwner}) then { _dirtyRows set [_row,true] };
+                _squareOwners set [_square, _solidOwner];
+                if (!_edgeDataChanged && {_tris isNotEqualTo (_edgePieces getOrDefault [_square, []])}) then { _edgeDataChanged = true };
+                if (_tris isEqualTo []) then { _edgePieces deleteAt _square } else { _edgePieces set [_square, _tris] };
+            }],
+            ["runs", 1, {
+                _tq = diag_tickTime;
+                // runs of squares wholly one side's, row by row, and the cut squares gathered side by side
+                _runsByRow = _gridState param [13, []];
+                private _rebuildAllRows = _rebuildGrid || {count _runsByRow != _gridWidth - 1};
+                if (_rebuildAllRows) then { _runsByRow = []; _runsByRow resize (_gridWidth - 1); _runsByRow = _runsByRow apply { [] }; _gridState set [13, _runsByRow] };
+                if (_rebuildAllRows) then { for "_row" from 0 to (_gridWidth - 2) do { _dirtyRows set [_row, true] } };
+                keys _dirtyRows
+            }, {
+                private _j = _x;
+                private _runs = [];
+                private _s = -1; private _o = ""; private _base = _j * _gridWidth;
+                for "_i" from 0 to (_gridWidth - 2) do {
+                    private _full = _squareOwners select (_base + _i);
+                    if (_full != _o) then { if (_s >= 0 && {_o != ""}) then { _runs pushBack [_j, _s, _i - 1, _o] }; _s = _i; _o = _full };
+                };
+                if (_s >= 0 && {_o != ""}) then { _runs pushBack [_j, _s, _gridWidth - 2, _o] };
+                _runsByRow set [_j, _runs];
+            }],
+            ["edges", 20, {
+                _ownershipRuns = [];
+                { _ownershipRuns append _x } forEach _runsByRow;
+                // Reuse the completed side arrays only when all changed squares kept
+                // their exact pieces. Ownership runs alone cannot establish this.
+                _edgePiecesBySide = createHashMap;
+                if (_edgeDataChanged) then { private _sortedEdgeSquares = keys _edgePieces; _sortedEdgeSquares sort true; _sortedEdgeSquares } else { [] }
+            }, {
                 { (_edgePiecesBySide getOrDefault [_x select 0, [], true]) pushBack (_x select 1) } forEach (_edgePieces get _x);
-            } forEach _sortedEdgeSquares;
-            private _trianglesBySide = [];
-            { _trianglesBySide pushBack [_x, flatten _y] } forEach _edgePiecesBySide;
-            _trianglesBySide sort true;
-            _trianglesBySide
-        } else { _territoryCache select 6 };
-        private _tr = diag_tickTime;
-        private _orderedFrontSquares = keys _frontSquares;
-        private _mixed = _orderedFrontSquares apply { [_x mod _gridWidth, floor (_x / _gridWidth)] };
-        // The contour walk depends on square order and every corner's owner
-        // and margin. Recheck the later objective, endpoint and direction tests.
-        private _contourCache = _gridState param [20, createHashMap];
-        _gridState set [20, _contourCache];
-        private _contourCells = [];
-        {
-            _contourCells append [_x, _x + 1, _x + _gridWidth, _x + _gridWidth + 1];
-        } forEach _orderedFrontSquares;
-        private _contourOwners = _contourCells apply { _owner select _x };
-        _gridState set [1, _influencePoints];
-        _gridState set [11, _clusterCells arrayIntersect _clusterCells];
+            }],
+            ["frontSquares", -20, {
+                _edgeTriangles = if (_edgeDataChanged) then {
+                    private _trianglesBySide = [];
+                    { _trianglesBySide pushBack [_x, flatten _y] } forEach _edgePiecesBySide;
+                    _trianglesBySide sort true;
+                    _trianglesBySide
+                } else { _territoryCache select 6 };
+                _tr = diag_tickTime;
+                _orderedFrontSquares = keys _frontSquares;
+                _mixed = [];
+                // The contour walk depends on square order and every corner's owner
+                // and margin. Recheck the later objective, endpoint and direction tests.
+                _contourCache = _gridState param [20, createHashMap];
+                _gridState set [20, _contourCache];
+                _contourCells = [];
+                _contourOwners = [];
+                _orderedFrontSquares
+            }, {
+                _mixed pushBack [_x mod _gridWidth, floor (_x / _gridWidth)];
+                private _corners = [_x, _x + 1, _x + _gridWidth, _x + _gridWidth + 1];
+                _contourCells append _corners;
+                _contourOwners append (_corners apply { _owner select _x });
+            }],
+            ["sides", 1, {
+                _gridState set [1, _influencePoints];
+                _gridState set [11, _clusterCells];
 
-        private _opposingSidesByLine = createHashMap;
-        // each side's front: where its force less the strongest enemy force is 0, traced square by square between cell
-        // centres (marching squares) with the crossing placed along each edge by the two values, so the line runs
-        // diagonally and curves. Squares touching the sea or beyond Front Depth are left out
-        {
-            private _sd = _x;
-            private _v = _margins get _sd;
-            private _contourInput = [_orderedFrontSquares, _contourOwners, _contourCells apply { _v select _x }];
-            private _priorContour = _contourCache getOrDefault [_sd, []];
-            private _reuseContour = (_priorContour param [0, []]) isEqualTo _contourInput;
-            private _adj = createHashMap;
-            private _pt = createHashMap;
-            // each crossing's other side: who holds the cell on the far side of the line from this side (the two-sided
-            // line's colour there, AS 11 Dec)
-            private _acr = createHashMap;
-            private _add = { params ["_a", "_b"]; private _l = _adj getOrDefault [_a, []]; _l pushBack _b; _adj set [_a, _l]; _l = _adj getOrDefault [_b, []]; _l pushBack _a; _adj set [_b, _l] };
-            {
+                _opposingSidesByLine = createHashMap;
+                // each side's front: where its force less the strongest enemy force is 0, traced square by square between cell
+                // centres (marching squares) with the crossing placed along each edge by the two values, so the line runs
+                // diagonally and curves. Squares touching the sea or beyond Front Depth are left out
+                _sideNo = -1;
+                []
+            }, {}],
+            ["side", 60, {
+                _sideNo = _sideNo + 1;
+                if (_sideNo >= count _sides) exitWith { _skipTo = "finish"; [] };
+                _sd = _sides select _sideNo;
+                _v = _margins get _sd;
+                _contourMargins = [];
+                _contourCells
+            }, {
+                _contourMargins pushBack (_v select _x);
+            }],
+            ["trace", 2, {
+                _contourInput = [_orderedFrontSquares, _contourOwners, _contourMargins];
+                _priorContour = _contourCache getOrDefault [_sd, []];
+                _reuseContour = (_priorContour param [0, []]) isEqualTo _contourInput;
+                _adj = createHashMap;
+                _pt = createHashMap;
+                // each crossing's other side: who holds the cell on the far side of the line from this side (the two-sided
+                // line's colour there, AS 11 Dec)
+                _acr = createHashMap;
+                _add = { params ["_a", "_b"]; private _l = _adj getOrDefault [_a, []]; _l pushBack _b; _adj set [_a, _l]; _l = _adj getOrDefault [_b, []]; _l pushBack _a; _adj set [_b, _l] };
+                if (_reuseContour) then { [] } else { _mixed }
+            }, {
                 _x params ["_i", "_j"];
                 {
                     private _k00 = _j * _gridWidth + _i; private _k10 = _k00 + 1; private _k01 = _k00 + _gridWidth; private _k11 = _k01 + 1;
@@ -4860,114 +5126,152 @@ switch (_operation) do {
                         case 10: { if (_mid) then { [_e3, _e0] call _add; [_e1, _e2] call _add } else { [_e0, _e1] call _add; [_e2, _e3] call _add } };
                     };
                 } forEach [0];
-            } forEach (if (_reuseContour) then { [] } else { _mixed });
-            // chains: from the ends first (degree 1), then round the loops
-            private _chains = [];
-            private _fnc_walk = {
-                params ["_s"];
-                private _ch = [_s];
-                while { true } do {
-                    private _nb = _adj getOrDefault [_s, []];
-                    if (_nb isEqualTo []) exitWith {};
+            }],
+            ["chains", 15, {
+                // chains: from the ends first (degree 1), then round the loops
+                if (_reuseContour) then {
+                    _chains = _priorContour select 1;
+                    _pt = _priorContour select 2;
+                    _acr = _priorContour select 3;
+                    0
+                } else {
+                    _chains = []; _ch = [];
+                    _walkKeys = keys _adj; _walkNo = 0; _walkRound = 1;
+                    -1
+                }
+            }, {
+                if (_stageDone) exitWith {};
+                if (_ch isNotEqualTo []) exitWith {
+                    // one step along the chain in hand
+                    private _nb = _adj getOrDefault [_walkAt, []];
+                    if (_nb isEqualTo []) exitWith { if (count _ch > 1) then { _chains pushBack _ch }; _ch = [] };
                     private _w = _nb deleteAt 0;
                     private _back = _adj getOrDefault [_w, []];
-                    private _bi = _back find _s; if (_bi >= 0) then { _back deleteAt _bi };
-                    _ch pushBack _w; _s = _w;
+                    private _bi = _back find _walkAt; if (_bi >= 0) then { _back deleteAt _bi };
+                    _ch pushBack _w; _walkAt = _w;
                 };
-                _ch
-            };
-            { if (count (_adj get _x) == 1) then { private _c = [_x] call _fnc_walk; if (count _c > 1) then { _chains pushBack _c } } } forEach (keys _adj);
-            { if (count (_adj get _x) > 0) then { private _c = [_x] call _fnc_walk; if (count _c > 1) then { _chains pushBack _c } } } forEach (keys _adj);
-            if (_reuseContour) then {
-                _chains = _priorContour select 1;
-                _pt = _priorContour select 2;
-                _acr = _priorContour select 3;
-            } else {
-                _contourCache set [_sd, [_contourInput, _chains, _pt, _acr]];
-            };
-            // to the ground; scraps left out, and closed pockets smaller than Smallest Pocket; then rounded off:
-            // Chaikin, two passes, the ends of an open line kept
-            private _lines = []; private _acrLines = [];
-            {
-                private _l = _x apply { _pt get _x };
-                private _la = _x apply { _acr getOrDefault [_x, ""] };
-                private _closed = (_x select 0) isEqualTo (_x select (count _x - 1));
-                private _keep = count _l >= 3;
-                // an open scrap shorter than two cells is dropped (AS 11 Dec: a loose piece on the north tip)
-                if (_keep && {!_closed}) then {
-                    private _len = 0; for "_q" from 0 to (count _l - 2) do { _len = _len + ((_l select _q) distance2D (_l select (_q + 1))) };
-                    _keep = _len >= 2 * _cellSizeM;
-                };
-                if (_keep && {_closed}) then {
-                    private _ar = 0;
-                    for "_q" from 0 to (count _l - 2) do { _ar = _ar + ((_l select _q) select 0) * ((_l select (_q + 1)) select 1) - ((_l select (_q + 1)) select 0) * ((_l select _q) select 1) };
-                    _keep = (abs _ar) / 2 >= (_minPocket max 1) * _cellSizeM * _cellSizeM;
-                    // a small pocket round a held objective is that objective's pin and keeps its line (AS 11 Dec: pins
-                    // shaded with no line round them)
-                    if (!_keep) then {
-                        private _poly = _l apply { [_x select 0, _x select 1, 0] };
-                        _keep = (_heldPoints findIf { [_x select 0, _x select 1, 0] inPolygon _poly }) >= 0;
+                if (_walkNo >= count _walkKeys) exitWith { if (_walkRound == 1) then { _walkRound = 2; _walkNo = 0 } else { _stageDone = true } };
+                private _key = _walkKeys select _walkNo; _walkNo = _walkNo + 1;
+                private _links = count (_adj get _key);
+                if ([_links == 1, _links > 0] select (_walkRound - 1)) then { _ch = [_key]; _walkAt = _key };
+            }],
+            ["lines", 1, {
+                if (!_reuseContour) then { _contourCache set [_sd, [_contourInput, _chains, _pt, _acr]] };
+                // to the ground; scraps left out, and closed pockets smaller than Smallest Pocket; then rounded off:
+                // Chaikin, two passes, the ends of an open line kept
+                _lines = []; _acrLines = [];
+                _chainNo = 0; _part = "next";
+                -1
+            }, {
+                if (_stageDone) exitWith {};
+                switch (_part) do {
+                    case "next": {
+                        if (_chainNo >= count _chains) exitWith { _stageDone = true };
+                        _chain = _chains select _chainNo; _chainNo = _chainNo + 1;
+                        _closed = (_chain select 0) isEqualTo (_chain select (count _chain - 1));
+                        _l = []; _la = []; _len = 0; _ar = 0; _at = 0; _part = "points";
                     };
-                };
-                // an open line stops a square short of the sea (squares touching it aren't traced), so an end next to
-                // the sea is carried on along its last stretch to the shore, at most 3 cells (AS 11 Dec: a Stratis line
-                // stopped short of the west coast with the shading running on past it)
-                if (_keep && {!_closed} && {count _l >= 2}) then {
-                    {
-                        _x params ["_iE", "_iP"];
-                        private _e = _l select _iE; private _pv = _l select _iP;
-                        private _dl = _e distance2D _pv;
-                        if (_dl > 1) then {
-                            private _ux = ((_e select 0) - (_pv select 0)) / _dl; private _uy = ((_e select 1) - (_pv select 1)) / _dl;
-                            private _hit = [];
-                            for "_s" from 10 to (3 * _cellSizeM) step 10 do {
-                                private _q = [(_e select 0) + _ux * _s, (_e select 1) + _uy * _s];
-                                if (surfaceIsWater _q) exitWith { _hit = _q };
+                    // its points, with its length if it is open and the ground inside it if it is closed
+                    case "points": {
+                        for "_q0" from _at to ((_at + 25) min (count _chain) - 1) do {
+                            private _name = _chain select _q0; private _point = _pt get _name;
+                            _la pushBack (_acr getOrDefault [_name, ""]);
+                            if (_q0 > 0) then {
+                                private _before = _l select (_q0 - 1);
+                                if (_closed) then { _ar = _ar + (_before select 0) * (_point select 1) - (_point select 0) * (_before select 1) } else { _len = _len + (_before distance2D _point) };
                             };
-                            if (_hit isNotEqualTo []) then { if (_iE == 0) then { _l = [_hit] + _l; _la = [_la select 0] + _la } else { _l pushBack _hit; _la pushBack (_la select (count _la - 1)) } };
+                            _l pushBack _point;
                         };
-                    } forEach [[count _l - 1, count _l - 2], [0, 1]];
-                };
-                if (_keep) then {
+                        _at = _at + 25;
+                        if (_at < count _chain) exitWith {};
+                        private _keepLine = count _l >= 3;
+                        // an open scrap shorter than two cells is dropped (AS 11 Dec: a loose piece on the north tip)
+                        if (_keepLine && {!_closed}) then { _keepLine = _len >= 2 * _cellSizeM };
+                        if (_keepLine && {_closed}) then {
+                            _keepLine = (abs _ar) / 2 >= (_minPocket max 1) * _cellSizeM * _cellSizeM;
+                            // a small pocket round a held objective is that objective's pin and keeps its line (AS 11 Dec: pins
+                            // shaded with no line round them)
+                            if (!_keepLine) then {
+                                private _poly = _l apply { [_x select 0, _x select 1, 0] };
+                                _keepLine = (_heldPoints findIf { [_x select 0, _x select 1, 0] inPolygon _poly }) >= 0;
+                            };
+                        };
+                        // an open line stops a square short of the sea (squares touching it aren't traced), so an end next to
+                        // the sea is carried on along its last stretch to the shore, at most 3 cells (AS 11 Dec: a Stratis line
+                        // stopped short of the west coast with the shading running on past it)
+                        if (_keepLine && {!_closed} && {count _l >= 2}) then {
+                            {
+                                _x params ["_iE", "_iP"];
+                                private _e = _l select _iE; private _pv = _l select _iP;
+                                private _dl = _e distance2D _pv;
+                                if (_dl > 1) then {
+                                    private _ux = ((_e select 0) - (_pv select 0)) / _dl; private _uy = ((_e select 1) - (_pv select 1)) / _dl;
+                                    private _hit = [];
+                                    for "_s" from 10 to (3 * _cellSizeM) step 10 do {
+                                        private _rimPoint = [(_e select 0) + _ux * _s, (_e select 1) + _uy * _s];
+                                        if (surfaceIsWater _rimPoint) exitWith { _hit = _rimPoint };
+                                    };
+                                    if (_hit isNotEqualTo []) then { if (_iE == 0) then { _l = [_hit] + _l; _la = [_la select 0] + _la } else { _l pushBack _hit; _la pushBack (_la select (count _la - 1)) } };
+                                };
+                            } forEach [[count _l - 1, count _l - 2], [0, 1]];
+                        };
+                        _part = ["next", "turn"] select _keepLine;
+                        _votes = 0; _at = 0;
+                    };
                     // turned so this side's ground is on its left (the two-sided line's own half): each stretch looks
                     // at the cells a little to its left and right
-                    private _votes = 0;
-                    for "_q" from 0 to (count _l - 2) do {
-                        private _a = _l select _q; private _b = _l select (_q + 1);
-                        private _dx = (_b select 0) - (_a select 0); private _dy = (_b select 1) - (_a select 1);
-                        private _ln = sqrt (_dx * _dx + _dy * _dy);
-                        if (_ln > 0.01) then {
-                            private _mx = ((_a select 0) + (_b select 0)) / 2; private _my = ((_a select 1) + (_b select 1)) / 2;
-                            private _ox = -_dy / _ln * 0.6 * _cellSizeM; private _oy = _dx / _ln * 0.6 * _cellSizeM;
-                            private _iL = floor ((_mx + _ox) / _cellSizeM); private _jL = floor ((_my + _oy) / _cellSizeM);
-                            private _iR = floor ((_mx - _ox) / _cellSizeM); private _jR = floor ((_my - _oy) / _cellSizeM);
-                            if (_iL >= 0 && {_iL < _gridWidth} && {_jL >= 0} && {_jL < _gridWidth} && {_iR >= 0} && {_iR < _gridWidth} && {_jR >= 0} && {_jR < _gridWidth}) then {
-                                _votes = _votes + ([-1, 1] select ((_v select (_jL * _gridWidth + _iL)) > (_v select (_jR * _gridWidth + _iR))));
+                    case "turn": {
+                        for "_q0" from _at to ((_at + 12) min (count _l - 1) - 1) do {
+                            private _a = _l select _q0; private _b = _l select (_q0 + 1);
+                            private _dx = (_b select 0) - (_a select 0); private _dy = (_b select 1) - (_a select 1);
+                            private _ln = sqrt (_dx * _dx + _dy * _dy);
+                            if (_ln > 0.01) then {
+                                private _mx = ((_a select 0) + (_b select 0)) / 2; private _my = ((_a select 1) + (_b select 1)) / 2;
+                                private _ox = -_dy / _ln * 0.6 * _cellSizeM; private _oy = _dx / _ln * 0.6 * _cellSizeM;
+                                private _iL = floor ((_mx + _ox) / _cellSizeM); private _jL = floor ((_my + _oy) / _cellSizeM);
+                                private _iR = floor ((_mx - _ox) / _cellSizeM); private _jR = floor ((_my - _oy) / _cellSizeM);
+                                if (_iL >= 0 && {_iL < _gridWidth} && {_jL >= 0} && {_jL < _gridWidth} && {_iR >= 0} && {_iR < _gridWidth} && {_jR >= 0} && {_jR < _gridWidth}) then {
+                                    _votes = _votes + ([-1, 1] select ((_v select (_jL * _gridWidth + _iL)) > (_v select (_jR * _gridWidth + _iR))));
+                                };
                             };
                         };
+                        _at = _at + 12;
+                        if (_at < count _l - 1) exitWith {};
+                        if (_votes < 0) then { reverse _l; reverse _la };
+                        _round = 1; _m = [_l select 0]; _ma = [_la select 0]; _at = 0; _part = "smooth";
                     };
-                    if (_votes < 0) then { reverse _l; reverse _la };
-                    for "_r" from 1 to 2 do {
-                        private _m = [_l select 0]; private _ma = [_la select 0];
-                        for "_q" from 0 to (count _l - 2) do {
-                            private _a = _l select _q; private _b = _l select (_q + 1);
+                    case "smooth": {
+                        for "_q0" from _at to ((_at + 20) min (count _l - 1) - 1) do {
+                            private _a = _l select _q0; private _b = _l select (_q0 + 1);
                             _m pushBack [0.75 * (_a select 0) + 0.25 * (_b select 0), 0.75 * (_a select 1) + 0.25 * (_b select 1)];
                             _m pushBack [0.25 * (_a select 0) + 0.75 * (_b select 0), 0.25 * (_a select 1) + 0.75 * (_b select 1)];
-                            _ma append [_la select _q, _la select (_q + 1)];
+                            _ma append [_la select _q0, _la select (_q0 + 1)];
                         };
+                        _at = _at + 20;
+                        if (_at < count _l - 1) exitWith {};
                         _m pushBack (_l select (count _l - 1)); _ma pushBack (_la select (count _la - 1));
-                        _l = _m; _la = _ma;
+                        _l = _m; _la = _ma; _at = 0;
+                        if (_round == 1) then { _round = 2; _m = [_l select 0]; _ma = [_la select 0] } else { _roundedLine = []; _runsA = []; _lastA = -1; _part = "write" };
                     };
-                    _lines pushBack (_l apply { [round (_x select 0), round (_x select 1)] });
-                    // sent in runs, [first point, side] only where the side changes
-                    private _runsA = []; private _lastA = -1;
-                    { if (_lastA isEqualType -1 || {_x != _lastA}) then { _runsA pushBack [_forEachIndex, _x]; _lastA = _x } } forEach _la;
-                    _acrLines pushBack _runsA;
+                    case "write": {
+                        // the other sides are sent in runs, [first point, side] only where the side changes
+                        for "_q0" from _at to ((_at + 40) min (count _l) - 1) do {
+                            private _point = _l select _q0; private _across = _la select _q0;
+                            _roundedLine pushBack [round (_point select 0), round (_point select 1)];
+                            if (_lastA isEqualType -1 || {_across != _lastA}) then { _runsA pushBack [_q0, _across]; _lastA = _across };
+                        };
+                        _at = _at + 40;
+                        if (_at < count _l) exitWith {};
+                        _lines pushBack _roundedLine; _acrLines pushBack _runsA;
+                        _part = "next";
+                    };
                 };
-            } forEach _chains;
-            if (_lines isNotEqualTo []) then { _result set [_sd, _lines]; _opposingSidesByLine set [_sd, _acrLines] };
-            // a line should end only at the coast, the map's edge or Front Depth; any other end is logged to be looked at
-            {
+            }],
+            ["lineEnds", 1, {
+                if (_lines isNotEqualTo []) then { _result set [_sd, _lines]; _opposingSidesByLine set [_sd, _acrLines] };
+                // a line should end only at the coast, the map's edge or Front Depth; any other end is logged to be looked at
+                _lines
+            }, {
                 if !((_x select 0) isEqualTo (_x select (count _x - 1))) then {
                     {
                         private _e = _x;
@@ -4979,31 +5283,77 @@ switch (_operation) do {
                         if (!_ok && {_debugEnabled}) then { ["OPCOM front territory: %1 line ends inland at %2", _sd, mapGridPosition _e] call ALiVE_fnc_dump };
                     } forEach [_x select 0, _x select (count _x - 1)];
                 };
-            } forEach _lines;
-        } forEach _sides;
-
-        missionNamespace setVariable ["ALiVE_frontAcross", _opposingSidesByLine];
-        missionNamespace setVariable ["ALiVE_frontTerritoryCache", [_territorySignature, _result, serverTime, _clusterSignature, _cellSizeM, _ownershipRuns, _edgeTriangles, _opposingSidesByLine]];
-        [_cellSizeM, _ownershipRuns, _attackArrows, _edgeTriangles, _opposingSidesByLine] call _publishFrontSnapshot;
-        // A script may write the objective hash directly while a long pass is suspended.
-        // Keep this pass intact and let the worker take one more look at the latest state.
-        if (!ALiVE_frontDirty && {(_sampledStates findIf {
-            ([_x select 0, "opcom_state", ""] call ALiVE_fnc_HashGet) != (_x select 1)
-        }) >= 0}) then { ALiVE_frontDirty = true };
-        private _t3 = diag_tickTime;
-        // with Debug off, every 10 minutes: passes worked out, their running time at most (frames x 3 ms), squares redone
-        private _ps = missionNamespace getVariable ["ALiVE_frontPassStats", [0, 0, 0, 0, serverTime]];
-        _ps params ["_pN", "_pWorst", "_pSum", "_pSq", "_pSince"];
-        private _pRun = 3 * (diag_frameNo - _fr0);
-        _ps = [_pN + 1, _pWorst max _pRun, _pSum + _pRun, _pSq + count _dirtySquares, _pSince];
-        if (!_debugEnabled && {serverTime - _pSince >= 600}) then {
-            ["OPCOM front territory: %1 passes in the last %2 min, running time at most %3 ms each on average and %4 ms at worst, %5 squares redone, server %6 fps", _ps select 0, round ((serverTime - _pSince) / 60), round ((_ps select 2) / ((_ps select 0) max 1)), _ps select 1, _ps select 3, round diag_fps] call ALiVE_fnc_dump;
-            _ps = [0, 0, 0, 0, serverTime];
-        };
-        missionNamespace setVariable ["ALiVE_frontPassStats", _ps];
-        if (_debugEnabled) then {
-        ["OPCOM front territory: %1 held objectives, %2 groups (%8 of %9 clusters big enough to bend it), %3 x %3 cells of %4 m, %5 runs, %6 attack(s), worked out in %7 ms (%10: groups and forces %11 ms, pockets %13 ms, shading and lines %14 ms); before pinning %15 held objective(s) stood on another side's ground, %16 held by two sides at once, %18 of them contested: %19; server %20 fps; %21 frames, at most %22 ms of running time (a scheduled script runs up to 3 ms a frame); %23 of the double-held went to the side with troops there; shading split: %24 squares in %25 ms, runs %26 ms, lines %27 ms", count _heldPoints, count _groups, _gridWidth, round _cellSizeM, count _ownershipRuns, count _attackArrows, round ((_t3 - _t0) * 1000), _bends, count _clusters, format ["%1 cells worked out again", count _dirtyCells], round ((_t1 - _t0) * 1000), 0, round ((_t2 - _t1) * 1000), round ((_t3 - _t2) * 1000), _offGround, count _contestedLocationKeys, _emptyIdleCountBySide, count (_contestedPoints apply { [_x select 0, _x select 1] } arrayIntersect (_contestedPoints apply { [_x select 0, _x select 1] })), ((_contestedPoints apply { mapGridPosition [_x select 0, _x select 1] }) arrayIntersect (_contestedPoints apply { mapGridPosition [_x select 0, _x select 1] })) select [0, 12], round diag_fps, diag_frameNo - _fr0, 3 * (diag_frameNo - _fr0), count _contestedLocationKeys - count ((_contestedPoints apply { [_x select 0, _x select 1] }) arrayIntersect (_contestedPoints apply { [_x select 0, _x select 1] })), count _dirtySquares, round ((_tq - _t2) * 1000), round ((_tr - _tq) * 1000), round ((_t3 - _tr) * 1000)] call ALiVE_fnc_dump;
-        };
+            }],
+            ["nextSide", 1, {
+                _skipTo = "side";
+                []
+            }, {}],
+            ["finish", -20, {
+                missionNamespace setVariable ["ALiVE_frontAcross", _opposingSidesByLine];
+                missionNamespace setVariable ["ALiVE_frontTerritoryCache", [_territorySignature, _result, serverTime, _clusterSignature, _cellSizeM, _ownershipRuns, _edgeTriangles, _opposingSidesByLine]];
+                [_cellSizeM, _ownershipRuns, _attackArrows, _edgeTriangles, _opposingSidesByLine] call _publishFrontSnapshot;
+                // A script may write the objective hash directly while a long pass is suspended.
+                // Keep this pass intact and let the worker take one more look at the latest state.
+                _sampledStates
+            }, {
+                if (!ALiVE_frontDirty && {([_x select 0, "opcom_state", ""] call ALiVE_fnc_HashGet) != (_x select 1)}) then { ALiVE_frontDirty = true };
+            }],
+            ["log", 1, {
+                private _t3 = diag_tickTime;
+                private _worstFrame = missionNamespace getVariable ["ALiVE_frontWorstFrame", [0, ""]];
+                // with Debug off, every 10 minutes: updates worked out, how long each took from start to end, squares redone
+                private _ps = missionNamespace getVariable ["ALiVE_frontPassStats", [0, 0, 0, 0, serverTime]];
+                _ps params ["_pN", "_pWorst", "_pSum", "_pSq", "_pSince"];
+                private _pRun = _t3 - _t0;
+                _ps = [_pN + 1, _pWorst max _pRun, _pSum + _pRun, _pSq + count _dirtySquares, _pSince];
+                if (!_debugEnabled && {serverTime - _pSince >= 600}) then {
+                    ["OPCOM front territory: %1 updates in the last %2 min, %3 s each on average and %4 s at worst, at most %5 ms in one frame (%6), %7 squares redone, server %8 fps", _ps select 0, round ((serverTime - _pSince) / 60), round ((_ps select 2) / ((_ps select 0) max 1)), round (_ps select 1), (round (10 * (_worstFrame select 0))) / 10, _worstFrame select 1, _ps select 3, round diag_fps] call ALiVE_fnc_dump;
+                    _ps = [0, 0, 0, 0, serverTime];
+                    ALiVE_frontWorstFrame = [0, ""];
+                };
+                missionNamespace setVariable ["ALiVE_frontPassStats", _ps];
+                if (_debugEnabled) then {
+                    ["OPCOM front territory: %1 held objectives, %2 groups (%8 of %9 clusters big enough to bend it), %3 x %3 cells of %4 m, %5 runs, %6 attack(s), worked out in %7 ms (%10: groups and forces %11 ms, pockets %13 ms, shading and lines %14 ms); before pinning %15 held objective(s) stood on another side's ground, %16 held by two sides at once, %18 of them contested: %19; server %20 fps; %21 frames, at most %22 ms in one of them (%26); %23 of the double-held went to the side with troops there; shading split: %24 squares in %25 ms, lines %27 ms", count _heldPoints, count _groups, _gridWidth, round _cellSizeM, count _ownershipRuns, count _attackArrows, round ((_t3 - _t0) * 1000), _bends, count _clusters, format ["%1 cells worked out again", count _dirtyCells], round ((_t1 - _t0) * 1000), 0, round ((_t2 - _t1) * 1000), round ((_t3 - _t2) * 1000), _offGround, count _contestedLocationKeys, _emptyIdleCountBySide, count (_contestedPoints apply { [_x select 0, _x select 1] } arrayIntersect (_contestedPoints apply { [_x select 0, _x select 1] })), ((_contestedPoints apply { mapGridPosition [_x select 0, _x select 1] }) arrayIntersect (_contestedPoints apply { mapGridPosition [_x select 0, _x select 1] })) select [0, 12], round diag_fps, diag_frameNo - _fr0, round (_worstFrame select 0), count _contestedLocationKeys - count ((_contestedPoints apply { [_x select 0, _x select 1] }) arrayIntersect (_contestedPoints apply { [_x select 0, _x select 1] })), count _dirtySquares, round ((_tq - _t2) * 1000), _worstFrame select 1, round ((_t3 - _tr) * 1000)] call ALiVE_fnc_dump;
+                    ALiVE_frontWorstFrame = [0, ""];
+                };
+                []
+            }, {}],
+            ["rows", 1, {
+                // each commander's own line and front objectives, once for each front that was finished. They used to be fetched by a script
+                // of each commander's, and the map got nothing new before all of those had had their turn
+                _frontRevision = (missionNamespace getVariable ["ALiVE_frontSnapshot", [0]]) select 0;
+                _rowJobs = []; _rowObjectives = [];
+                if (_frontRevision == (missionNamespace getVariable ["ALiVE_frontRowsRevision", 0])) then { [] } else { (missionNamespace getVariable ["OPCOM_INSTANCES", []]) select [0] }
+            }, {
+                private _commander = _x;
+                ALiVE_frontSnapshot params ["", "_linesBySide", "", "_scopes"];
+                (_scopes getOrDefault [[_commander, "opcomID", ""] call ALiVE_fnc_HashGet, []]) params [["_commanderSide", ""], ["_commanderDepthM", 0], ["_heldObjectives", []]];
+                private _points = [];
+                { _points append _x } forEach (_linesBySide getOrDefault [_commanderSide, []]);
+                if (_points isNotEqualTo []) then { { _rowObjectives pushBack [count _rowJobs, _points, _commanderDepthM, _x] } forEach _heldObjectives };
+                _rowJobs pushBack [_commander, []];
+            }],
+            ["rowObjectives", 1, {
+                _rowObjectives
+            }, {
+                _x params ["_rowNo", "_points", "_commanderDepthM", "_heldObjective"];
+                private _center = _heldObjective select 1;
+                if ((_points inAreaArray [[_center select 0, _center select 1, 0], _commanderDepthM, _commanderDepthM, 0, false]) isNotEqualTo []) then { ((_rowJobs select _rowNo) select 1) pushBack (_heldObjective select 0) };
+            }],
+            ["rowWrite", -1, {
+                ALiVE_frontRowsRevision = _frontRevision;
+                _rowJobs
+            }, {
+                _x params ["_commander", "_frontObjectives"];
+                // not for one taken out since
+                if (((missionNamespace getVariable ["OPCOM_INSTANCES", []]) findIf { _x isEqualRef _commander }) >= 0) then { [_commander, "frontLine", [_frontObjectives]] call ALiVE_fnc_OPCOM };
+            }]
+        ];
+        private _values = _names apply { 0 };
+        _values set [0, _maxFrontDepthM]; _values set [1, _frontlineCommanders];
+        // [steps, names, what gathers their values, values, step, items done, items, how many, items at a time, stopped halfway]
+        ALiVE_frontPass = [_stages, _names, compile format ["[%1]", _names joinString ","], _values, -1, 0, [], 0, 1, false];
+        _result = true;
     };
 
     // Server only, entered unscheduled. OPCOM keeps reading the current simulation data.
@@ -5018,7 +5368,7 @@ switch (_operation) do {
 
         if (_event == "wake" && {_scheduledFor != _value}) exitWith {};
         if (_event == "begin") then {
-            // Keep the previous complete pair eligible while the next readers catch up.
+            // Keep the previous complete pair eligible until the new rows are in.
             _assembly = [_revision, _value, +_value];
             ALiVE_frontMapAssembly = _assembly;
         };
@@ -5052,15 +5402,9 @@ switch (_operation) do {
         if (_ready isEqualTo []) exitWith {};
         private _now = diag_tickTime;
         private _deadline = (missionNamespace getVariable ["ALiVE_frontMapLastSent", -15]) + 15;
-        if (_now < _deadline) exitWith {
-            if (_scheduledFor < 0) then {
-                ALiVE_frontMapDue = _deadline;
-                [_deadline] spawn {
-                    params ["_deadline"];
-                    while {diag_tickTime < _deadline} do { uiSleep ((_deadline - diag_tickTime) max 0.001) };
-                    isNil { [[], "frontMap", ["wake", 0, _deadline]] call ALiVE_fnc_OPCOM };
-                };
-            };
+        // the front line's frame handler sends it once it is due, in a frame with nothing else of the front's in it
+        if (_event != "wake" || {_now < _deadline}) exitWith {
+            if (_scheduledFor < 0 || {_event == "wake"}) then { ALiVE_frontMapDue = _deadline max _now };
         };
         ALiVE_frontMapDue = -1;
         ALiVE_frontMapReady = [];
@@ -5123,14 +5467,17 @@ switch (_operation) do {
             if (_commanderLines isNotEqualTo []) then {
                 _opposingSideCues = _opposingSidesByLine getOrDefault [_commanderSide, []];
                 // Ownership uses the deepest front. Each commander applies its own depth here.
-                _frontObjectiveIDs = (_heldObjectives select {
-                    private _center = _x select 1;
-                    (_commanderLines findIf { (_x findIf { (_x distance2D _center) <= _commanderDepthM }) >= 0 }) >= 0
-                }) apply { _x select 0 };
+                // The frame handler has looked them up already, a few a frame, and hands them over.
+                _frontObjectiveIDs = if (_args isEqualType [] && {(_args param [0, false]) isEqualType []}) then { _args select 0 } else {
+                    (_heldObjectives select {
+                        private _center = _x select 1;
+                        (_commanderLines findIf { (_x findIf { (_x distance2D _center) <= _commanderDepthM }) >= 0 }) >= 0
+                    }) apply { _x select 0 }
+                };
             };
         };
 
-        // Two scheduled readers can finish together. Commit only the current revision and
+        // Commit only the current revision and
         // replace just our row, preserving the other commander's update and line history.
         isNil {
             if (_completedRevision == ((missionNamespace getVariable ["ALiVE_frontSnapshot", [0]]) select 0)) then {
