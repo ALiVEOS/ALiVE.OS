@@ -95,7 +95,7 @@ switch (_operation) do {
         if (leader _new != _unit) then { _new selectLeader _unit };
         ["ALiVE Recruitment: %1 leads a group of their own, %2 recruits came along", name _unit, count _mine] call ALiVE_fnc_dump;
         if (hasInterface) then {
-            [localize "STR_ALIVE_RECRUIT", format [localize "STR_ALIVE_RECRUIT_UI_LEAD_DONE", count _mine]] call ALIVE_fnc_sendHint;
+            [localize "STR_ALIVE_RECRUIT", if (missionNamespace getVariable ["ALiVE_recruitRestoring", false]) then { localize "STR_ALIVE_RECRUIT_UI_LEAD_BACK" } else { format [localize "STR_ALIVE_RECRUIT_UI_LEAD_DONE", count _mine] }] call ALIVE_fnc_sendHint;
         };
         _result = true;
     };
@@ -116,7 +116,8 @@ switch (_operation) do {
             {}, {},
             { ["leadOwn", [_this select 1]] call ALiVE_fnc_recruitSquad },
             {},
-            [], 2, 0.5, false, false
+            // above the game's own "Reload" and weapon actions, which could take its place on screen; doors still come first
+            [], 2, 4, false, false
         ] call BIS_fnc_holdActionAdd;
     };
 

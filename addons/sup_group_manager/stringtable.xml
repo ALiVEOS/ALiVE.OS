@@ -593,13 +593,13 @@
     <Russian>Ещё раз</Russian>
 </Key>
 <Key ID="STR_ALIVE_RECRUIT_UI_LEAD_HOLD">
-    <English>To recruit your own soldiers, hold the action "Lead your own group". You then leave your squad.</English>
-    <Chinesesimp>要招募自己的士兵，请按住动作“组建自己的小队”。你将离开当前小队。</Chinesesimp>
-    <Chinese>要招募自己的士兵，請按住動作「組建自己的小隊」。你將離開目前的小隊。</Chinese>
-    <Spanish>Para reclutar tus propios soldados, mantén pulsada la acción "Liderar tu propio grupo". Dejarás tu escuadra.</Spanish>
-    <French>Pour recruter vos propres soldats, maintenez l'action "Diriger votre propre groupe". Vous quitterez alors votre escouade.</French>
-    <Portuguese>Para recrutar seus próprios soldados, segure a ação "Liderar o seu próprio grupo". Você sairá do seu esquadrão.</Portuguese>
-    <Russian>Чтобы нанимать своих солдат, удерживайте действие «Возглавить свою группу». При этом вы покинете свой отряд.</Russian>
+    <English>To recruit your own soldiers, hold "Lead your own group" in the scroll wheel menu. You then leave your squad.</English>
+    <Chinesesimp>要招募自己的士兵，请在滚轮菜单中按住“组建自己的小队”。你将离开当前小队。</Chinesesimp>
+    <Chinese>要招募自己的士兵，請在滾輪選單中按住「組建自己的小隊」。你將離開目前的小隊。</Chinese>
+    <Spanish>Para reclutar tus propios soldados, mantén pulsado "Liderar tu propio grupo" en el menú de la rueda del ratón. Dejarás tu escuadra.</Spanish>
+    <French>Pour recruter vos propres soldats, maintenez "Diriger votre propre groupe" dans le menu de la molette. Vous quitterez alors votre escouade.</French>
+    <Portuguese>Para recrutar seus próprios soldados, segure "Liderar o seu próprio grupo" no menu da roda do mouse. Você sairá do seu esquadrão.</Portuguese>
+    <Russian>Чтобы нанимать своих солдат, удерживайте «Возглавить свою группу» в меню колеса мыши. При этом вы покинете свой отряд.</Russian>
 </Key>
 <Key ID="STR_ALIVE_RECRUIT_UI_LEAD_DONE">
     <English>You now lead your own group. Recruits who came with you: %1</English>
@@ -609,6 +609,15 @@
     <French>Vous dirigez maintenant votre propre groupe. Recrues qui vous suivent: %1</French>
     <Portuguese>Agora você lidera o seu próprio grupo. Recrutas que vieram com você: %1</Portuguese>
     <Russian>Теперь вы командуете своей группой. Новобранцев с вами: %1</Russian>
+</Key>
+<Key ID="STR_ALIVE_RECRUIT_UI_LEAD_BACK">
+    <English>You now lead your own group. Your saved soldiers are coming back to you.</English>
+    <Chinesesimp>你现在是自己小队的队长。你保存的士兵正在回到你身边。</Chinesesimp>
+    <Chinese>你現在是自己小隊的隊長。你儲存的士兵正在回到你身邊。</Chinese>
+    <Spanish>Ahora lideras tu propio grupo. Tus soldados guardados están volviendo contigo.</Spanish>
+    <French>Vous dirigez maintenant votre propre groupe. Vos soldats sauvegardés reviennent vers vous.</French>
+    <Portuguese>Agora você lidera o seu próprio grupo. Seus soldados salvos estão voltando para você.</Portuguese>
+    <Russian>Теперь вы командуете своей группой. Ваши сохранённые солдаты возвращаются к вам.</Russian>
 </Key>
 <Key ID="STR_ALIVE_RECRUIT_UI_LEAD_BUTTON">
     <English>Own group</English>
@@ -629,13 +638,13 @@
     <Russian>Покинуть отряд и возглавить свою группу? Нажмите ещё раз.</Russian>
 </Key>
 <Key ID="STR_ALIVE_RECRUIT_UI_LEAD_LOST">
-    <English>%1 leads your group now, so your recruits follow %1. To command them again, hold the action "Lead your own group". They come with you.</English>
-    <Chinesesimp>你的小队现在由 %1 领导，所以你的新兵会跟随 %1。若要重新指挥他们，请按住动作“组建自己的小队”。他们会随你而来。</Chinesesimp>
-    <Chinese>你的小隊現在由 %1 領導，所以你的新兵會跟隨 %1。若要重新指揮他們，請按住動作「組建自己的小隊」。他們會隨你而來。</Chinese>
-    <Spanish>%1 lidera ahora tu grupo, así que tus reclutas siguen a %1. Para volver a darles órdenes, mantén pulsada la acción "Liderar tu propio grupo". Irán contigo.</Spanish>
-    <French>%1 dirige maintenant votre groupe, vos recrues suivent donc %1. Pour les commander à nouveau, maintenez l'action "Diriger votre propre groupe". Elles viendront avec vous.</French>
-    <Portuguese>%1 lidera o seu grupo agora, por isso os seus recrutas seguem %1. Para comandá-los de novo, segure a ação "Liderar o seu próprio grupo". Eles vão com você.</Portuguese>
-    <Russian>Теперь вашей группой командует %1, и ваши новобранцы выполняют приказы игрока %1. Чтобы снова командовать ими, удерживайте действие «Возглавить свою группу». Они пойдут с вами.</Russian>
+    <English>%1 leads your group now, so your recruits follow %1. To command them again, hold "Lead your own group" in the scroll wheel menu. They come with you.</English>
+    <Chinesesimp>你的小队现在由 %1 领导，所以你的新兵会跟随 %1。若要重新指挥他们，请在滚轮菜单中按住“组建自己的小队”。他们会随你而来。</Chinesesimp>
+    <Chinese>你的小隊現在由 %1 領導，所以你的新兵會跟隨 %1。若要重新指揮他們，請在滾輪選單中按住「組建自己的小隊」。他們會隨你而來。</Chinese>
+    <Spanish>%1 lidera ahora tu grupo, así que tus reclutas siguen a %1. Para volver a darles órdenes, mantén pulsado "Liderar tu propio grupo" en el menú de la rueda del ratón. Irán contigo.</Spanish>
+    <French>%1 dirige maintenant votre groupe, vos recrues suivent donc %1. Pour les commander à nouveau, maintenez "Diriger votre propre groupe" dans le menu de la molette. Elles viendront avec vous.</French>
+    <Portuguese>%1 lidera o seu grupo agora, por isso os seus recrutas seguem %1. Para comandá-los de novo, segure "Liderar o seu próprio grupo" no menu da roda do mouse. Eles vão com você.</Portuguese>
+    <Russian>Теперь вашей группой командует %1, и ваши новобранцы выполняют приказы игрока %1. Чтобы снова командовать ими, удерживайте «Возглавить свою группу» в меню колеса мыши. Они пойдут с вами.</Russian>
 </Key>
 <Key ID="STR_ALIVE_RECRUIT_UI_LEAD_KEPT">
     <English>%1 has recruited soldiers in this group and stays its leader.</English>
@@ -647,13 +656,13 @@
     <Russian>У игрока %1 в этой группе есть новобранцы, поэтому %1 остаётся командиром.</Russian>
 </Key>
 <Key ID="STR_ALIVE_RECRUIT_UI_WAITING">
-    <English>Your saved soldiers: %1. %2 leads your group, so they are waiting for you. Lead a group and they come back. To lead your own now, hold the action "Lead your own group".</English>
-    <Chinesesimp>你保存的士兵：%1。你的小队由 %2 领导，所以他们在等你。你当上队长后，他们就会回来。若要现在领导自己的小队，请按住动作“组建自己的小队”。</Chinesesimp>
-    <Chinese>你儲存的士兵：%1。你的小隊由 %2 領導，所以他們在等你。你當上隊長後，他們就會回來。若要現在領導自己的小隊，請按住動作「組建自己的小隊」。</Chinese>
-    <Spanish>Tus soldados guardados: %1. %2 lidera tu grupo, así que te están esperando. Lidera un grupo y volverán. Para liderar el tuyo ahora, mantén pulsada la acción "Liderar tu propio grupo".</Spanish>
-    <French>Vos soldats sauvegardés: %1. %2 dirige votre groupe, ils vous attendent donc. Dirigez un groupe et ils reviendront. Pour diriger le vôtre maintenant, maintenez l'action "Diriger votre propre groupe".</French>
-    <Portuguese>Seus soldados salvos: %1. %2 lidera o seu grupo, por isso eles estão esperando por você. Lidere um grupo e eles voltam. Para liderar o seu agora, segure a ação "Liderar o seu próprio grupo".</Portuguese>
-    <Russian>Ваши сохранённые солдаты: %1. Вашей группой командует %2, поэтому они ждут вас. Возглавьте группу, и они вернутся. Чтобы возглавить свою сейчас, удерживайте действие «Возглавить свою группу».</Russian>
+    <English>Your saved soldiers: %1. %2 leads your group, so they are waiting for you. Lead a group and they come back. To lead your own now, hold "Lead your own group" in the scroll wheel menu.</English>
+    <Chinesesimp>你保存的士兵：%1。你的小队由 %2 领导，所以他们在等你。你当上队长后，他们就会回来。若要现在领导自己的小队，请在滚轮菜单中按住“组建自己的小队”。</Chinesesimp>
+    <Chinese>你儲存的士兵：%1。你的小隊由 %2 領導，所以他們在等你。你當上隊長後，他們就會回來。若要現在領導自己的小隊，請在滾輪選單中按住「組建自己的小隊」。</Chinese>
+    <Spanish>Tus soldados guardados: %1. %2 lidera tu grupo, así que te están esperando. Lidera un grupo y volverán. Para liderar el tuyo ahora, mantén pulsado "Liderar tu propio grupo" en el menú de la rueda del ratón.</Spanish>
+    <French>Vos soldats sauvegardés: %1. %2 dirige votre groupe, ils vous attendent donc. Dirigez un groupe et ils reviendront. Pour diriger le vôtre maintenant, maintenez "Diriger votre propre groupe" dans le menu de la molette.</French>
+    <Portuguese>Seus soldados salvos: %1. %2 lidera o seu grupo, por isso eles estão esperando por você. Lidere um grupo e eles voltam. Para liderar o seu agora, segure "Liderar o seu próprio grupo" no menu da roda do mouse.</Portuguese>
+    <Russian>Ваши сохранённые солдаты: %1. Вашей группой командует %2, поэтому они ждут вас. Возглавьте группу, и они вернутся. Чтобы возглавить свою сейчас, удерживайте «Возглавить свою группу» в меню колеса мыши.</Russian>
 </Key>
 <Key ID="STR_ALIVE_RECRUIT_UI_NO_ROOM">
     <English>No room for this vehicle nearby: buildings, trees or vehicles are in the way. Clear some space, or ask the mission maker for a spawn point on open ground.</English>
