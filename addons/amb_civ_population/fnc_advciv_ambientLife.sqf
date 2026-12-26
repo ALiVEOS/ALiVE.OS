@@ -61,6 +61,19 @@ private _unitFloorZ = (getPosATL _unit) select 2;
     };
 } forEach (nearestObjects [_unit, ["House","Building"], 15]);
 
+// The ground under a hut on stilts has a floor overhead, but it isn't indoors: civilians stood, sat and
+// slept there (issue 1342). His own hut: up he goes, if no player can see it. Otherwise he counts as
+// outdoors and moves on.
+private _underHut = if (_isIndoors) then { [_unit, _homePos] call ALIVE_fnc_civIntoHut } else { 0 };
+if (_underHut == 2) exitWith {
+    _unit setVariable ["ALiVE_advciv_actionType", "STAND_INDOOR", true];
+    _unit setVariable ["ALiVE_advciv_lastAction", time + 5];
+};
+if (_underHut == 1) then {
+    _isIndoors       = false;
+    _currentBuilding = objNull;
+};
+
 // Classify time of day into four bands used to weight action pools below
 private _hour      = daytime;
 private _isNight   = (_hour < 6 || _hour > 22);
@@ -106,6 +119,15 @@ if (_previousAction == "SLEEPING" && {!_isNight}) then {
 // the engine no-op'd it (presumably the classname is wrong or
 // campaign-only) so civs stayed in their previous daytime animation.
 // AmovPpne is the reliable fallback.
+// Under a hut at night the nearest shelter is that same hut, which he can't climb into. Someone else's: he
+// goes to his own. His own, with a player near or looking: he waits there and tries again later.
+if (_isNight && {_underHut == 1}) exitWith {
+    _unit setUnitPos "UP";
+    private _atHome = _unit distance2D _homePos < 3;
+    if (_atHome) then { doStop _unit } else { _unit doMove _homePos };
+    _unit setVariable ["ALiVE_advciv_actionType", ["WALK", "STAND"] select _atHome, true];
+    _unit setVariable ["ALiVE_advciv_lastAction", time + 60];
+};
 if (_isNight) exitWith {
     if (_isIndoors) then {
         doStop _unit;

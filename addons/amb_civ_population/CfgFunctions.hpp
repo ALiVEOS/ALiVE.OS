@@ -166,6 +166,11 @@ class cfgFunctions {
                 file = "\x\alive\addons\amb_civ_population\fnc_advciv_brainTick.sqf";
                 ALIVE_RECOMPILE;
             };
+            class civIntoHut {
+                description = "Takes a civilian under a raised hut up into his home";
+                file = "\x\alive\addons\amb_civ_population\fnc_civIntoHut.sqf";
+                ALIVE_RECOMPILE;
+            };
             class advciv_getSafePositions {
                 description = "AdvCiv get safe positions";
                 file = "\x\alive\addons\amb_civ_population\fnc_advciv_getSafePositions.sqf";

@@ -78,7 +78,17 @@ switch (_state) do {
         };
         // DEBUG -------------------------------------------------------------------------------------
 
-        if(_agent call ALiVE_fnc_unitReadyRemote) then {
+        // Some who stop under their own hut never count as arrived, so they are taken up without waiting for that
+        private _home = _agentData select 2 select 10;
+        private _underHut = -1;
+        private _arrived = _agent call ALiVE_fnc_unitReadyRemote;
+        if (!_arrived && {_agent distance2D _home < 6} && {abs (speed _agent) < 1}) then {
+            _underHut = [_agent, _home] call ALIVE_fnc_civIntoHut;
+            // still below because a player is near: the command ends, and he tries again later
+            _arrived = _underHut > 0;
+        };
+
+        if (_arrived) then {
 
             private _dayState = (call ALIVE_fnc_getEnvironment) select 0;
 
@@ -102,6 +112,9 @@ switch (_state) do {
                 };
             };
 
+            // The AI can't climb into a hut on stilts and stops under it (issue 1342). 1 = still under it.
+            if (_underHut < 1) then { _underHut = [_agent, _home] call ALIVE_fnc_civIntoHut };
+
             // Only under a roof. A house with no indoor positions gives its exit as the home, and a
             // civilian who can't get in stops at the door: lying down there left civilians asleep on
             // their front steps (A. Ares on Discord, 15 Oct, Weferlinger and Altis). Outside, he just
@@ -109,7 +122,7 @@ switch (_state) do {
             private _eye = eyePos _agent;
             private _over = lineIntersectsSurfaces [_eye, _eye vectorAdd [0, 0, 15], _agent, objNull, true, 1, "GEOM", "NONE"];
             // and only at night: in the evening he goes home but doesn't lie down
-            if (_dayState == "NIGHT" && {_over isNotEqualTo []} && {((_over select 0) select 2) isKindOf "House"}) then {
+            if (_dayState == "NIGHT" && {_underHut != 1} && {_over isNotEqualTo []} && {((_over select 0) select 2) isKindOf "House"}) then {
                 _agent playMove "AinjPpneMstpSnonWnonDnon_injuredHealed";
                 _nextState = "sleep";
                 _nextStateArgs = _args;

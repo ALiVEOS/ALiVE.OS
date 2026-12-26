@@ -23,6 +23,7 @@ See Also:
 
 Author:
 ARJay
+Jman
 ---------------------------------------------------------------------------- */
 
 params ["_agentData","_commandState","_commandName","_args","_state","_debug"];
@@ -83,6 +84,9 @@ switch (_state) do {
         private _positions = _args select 0;
 
         if(_agent call ALiVE_fnc_unitReadyRemote) then {
+
+            // The AI can't climb into a hut on stilts and stops under it (issue 1342)
+            [_agent, _agentData select 2 select 10] call ALIVE_fnc_civIntoHut;
 
             private _dayState = (call ALIVE_fnc_getEnvironment) select 0;
 
