@@ -698,8 +698,14 @@ if (isDedicated || (isServer && _pns)) then {
 };
 
 
+// logged at once and then only every 30 seconds, not at every check
+private _waitFrom = diag_tickTime;
+private _waitSaid = -1e9;
 waituntil {
-    ["SYS_DATA - Waiting for global DISABLED variable..."] call ALIVE_fnc_dump;
+    if (diag_tickTime - _waitSaid >= 30) then {
+        _waitSaid = diag_tickTime;
+        ["SYS_DATA - Waiting for global DISABLED variable... (%1 s so far)", round (_waitSaid - _waitFrom)] call ALIVE_fnc_dump;
+    };
     !isnil QGVAR(DISABLED)
 };
 

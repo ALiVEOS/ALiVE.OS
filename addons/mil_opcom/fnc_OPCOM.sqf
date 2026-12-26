@@ -1496,11 +1496,17 @@ switch (_operation) do {
         };
 
         //Wait for virtual profiles ready, output debug for tracing mission makers errors (like forgetting Virtual AI System module)
+        //Checked every second, but logged at once and then only every 30 seconds
+        private _waitFrom = diag_tickTime;
+        private _waitSaid = -1e9;
         while {
             (isnil "ALiVE_ProfileHandler") || { !([ALiVE_ProfileSystem,"startupComplete",false] call ALIVE_fnc_hashGet) }
         } do {
-            ["OPCOM Waiting for Virtual AI System..."] call ALiVE_fnc_dump;
-             sleep 1;
+            if (diag_tickTime - _waitSaid >= 30) then {
+                _waitSaid = diag_tickTime;
+                ["OPCOM Waiting for Virtual AI System... (%1 s so far)", round (_waitSaid - _waitFrom)] call ALiVE_fnc_dump;
+            };
+            sleep 1;
         };
 
         //Wait for sector grid to be ready
