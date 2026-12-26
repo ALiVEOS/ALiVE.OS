@@ -918,6 +918,24 @@ switch(_operation) do {
         };
     };
 
+    // respawnPlace([pos, class, ownObj]) -> the class of the vehicle this place belongs to, or "". A vehicle on a
+    // Vehicle Respawn module (the game's own) keeps its place while it is away or destroyed, because the module
+    // makes it again there. The list is made in main's XEH_postInit. That vehicle itself is never turned away.
+    // Nor is an aircraft of the same class whose home is right on the place: the commander may have taken that very
+    // vehicle over, and after a load it is a new object. _strict leaves that out, for a stand not chosen yet.
+    case "respawnPlace": {
+        _args params [["_pos",[0,0,0],[[]]], ["_class","",[""]], ["_ownObj",objNull,[objNull]], ["_strict",false,[false]]];
+        _result = "";
+        if (isNil "ALiVE_respawnSpots" || {!isNil {_ownObj getVariable "BIS_fnc_moduleRespawnVehicle_pos"}}) exitWith {};
+        private _bb = [_class] call ALiVE_fnc_getVehicleBoundingBox;
+        private _half = ((_bb param [0, 0]) max (_bb param [1, 0])) / 2;
+        private _at = ALiVE_respawnSpots findIf {
+            private _d = _pos distance2D (_x select 0);
+            _d < (_half + (_x select 1) + 1) && {_strict || {_d > 5} || {(_x select 2) != _class}}
+        };
+        if (_at > -1) then { _result = (ALiVE_respawnSpots select _at) select 2 };
+    };
+
     case "cascade": {
         _args params [
             ["_surface","terrain",[""]],
@@ -925,6 +943,9 @@ switch(_operation) do {
             ["_anchor",[0,0,0],[[]]],
             ["_reserved",[],[[]]]
         ];
+
+        // Places kept for vehicles on a Vehicle Respawn module count as taken, like the spots already promised
+        if (!isNil "ALiVE_respawnSpots") then { _reserved append (ALiVE_respawnSpots apply { [_x select 0, _x select 1] }) };
 
         // A virtual base has no ground to search, so there are no rings, no
         // tiers and no terrain tests: the only question a hold point can fail
@@ -1598,6 +1619,12 @@ switch(_operation) do {
         ];
 
         if (count _home < 3) exitWith { _result = [false, "no home"] };
+
+        // The place of a vehicle on a Vehicle Respawn module is no home. Asked before anything else: with that
+        // vehicle standing there the answer would be "occupied", and the caller would wait for it to leave.
+        if (([_logic, "respawnPlace", [([_logic, "resolve", _home] call MAINCLASS) select 0, _class, _ownObj]] call MAINCLASS) != "") exitWith {
+            _result = [false, "geometry"];
+        };
 
         // A hold point can only be occupied. There is no ground to be unsuitable
         // and no geometry to be wrong, and it must NOT fall through to the

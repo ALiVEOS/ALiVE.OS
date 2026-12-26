@@ -189,6 +189,13 @@ private _fnc_footprintClear = {
     private _reach = _hl max _hw;
     if (!isNil "ALiVE_groundClaims" && {(ALiVE_groundClaims findIf { private _d = _pos distance2D (_x select 0); _d > 0.5 && {_d < (_reach + (_x select 1) + 1)} }) >= 0}) exitWith { _lastRejectReason = "claimed"; false };
 
+    // The place of a vehicle on a Vehicle Respawn module (see XEH_postInit), also while that vehicle is away or
+    // destroyed. The same class within a metre of it is that vehicle itself.
+    if (!isNil "ALiVE_respawnSpots" && {(ALiVE_respawnSpots findIf {
+        private _d = _pos distance2D (_x select 0);
+        _d < (_reach + (_x select 1) + 1) && {_d > 1 || {(_x select 2) != _vehicleClass}}
+    }) >= 0}) exitWith { _lastRejectReason = "respawn-place"; false };
+
     private _terrainHit = _samples findIf {
         !((nearestTerrainObjects [_x, _staticTerrainTypes, _sampleRadius + _gap, false, true]) isEqualTo [])
     };

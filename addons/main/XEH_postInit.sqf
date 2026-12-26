@@ -31,6 +31,31 @@ if (hasInterface) then {
     if !(isNil "ALiVE_siteDown") then { ["draw"] call ALiVE_fnc_siteClock };
 };
 
+// Places that belong to a vehicle on a Vehicle Respawn module (the game's own): where the mission puts it, and where the
+// module makes it again. They stay taken while the vehicle is away or destroyed, so no aircraft is given one as its
+// stand and no vehicle is parked there. Read once at the start, as a vehicle made again by the module is not synced to
+// it. [position, half its length, class]; asked by the two spawn searches and by the Air Commander
+if (isServer) then {
+    ALiVE_respawnSpots = [];
+    {
+        {
+            private _veh = vehicle _x;
+            if (_veh isKindOf "AllVehicles" && {!(_veh isKindOf "CAManBase")}) then {
+                private _box = [typeOf _veh] call ALiVE_fnc_getVehicleBoundingBox;
+                ALiVE_respawnSpots pushBackUnique [
+                    ((_veh getVariable ["BIS_fnc_moduleRespawnVehicle_pos", []]) param [0, getPosATL _veh]) select [0, 2],
+                    ((_box param [0, 0]) max (_box param [1, 0])) / 2,
+                    typeOf _veh
+                ];
+            };
+        } forEach (synchronizedObjects _x);
+    } forEach (allMissionObjects "ModuleRespawnVehicle_F");
+    if (ALiVE_respawnSpots isNotEqualTo []) then {
+        publicVariable "ALiVE_respawnSpots";
+        ["ALiVE - %1 place(s) kept for vehicles on a Vehicle Respawn module: %2", count ALiVE_respawnSpots, ALiVE_respawnSpots] call ALiVE_fnc_dump;
+    };
+};
+
 //To be enabled when ZEUS is stable
 PREPMAIN(ZEUSinit);
 [] call ALIVE_fnc_ZEUSinit;

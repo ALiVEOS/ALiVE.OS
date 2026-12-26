@@ -350,6 +350,17 @@ private _fnc_registryClear = {
         && {!(_ownerID != "" && {(_x param [3, ""]) isEqualTo _ownerID})}
     };
     _occupied < 0
+    // The place of a vehicle on a Vehicle Respawn module (see XEH_postInit), also while that vehicle is away or
+    // destroyed. A profile of that class at its own place is let through: it may be that vehicle
+    && {
+        private _half = (_vehLen max _vehWid) / 2;
+        isNil "ALiVE_respawnSpots" || {
+            (ALiVE_respawnSpots findIf {
+                (_pos distance2D (_x select 0)) < (_half + (_x select 1) + 1)
+                && {!(_ownerID != "" && {(_x select 2) == _vehicleClass} && {(_centerPos distance2D (_x select 0)) < 5})}
+            }) < 0
+        }
+    }
     // A placed aircraft that has not spawned is only a profile, not an object, so nothing above sees it once
     // its 60 s reservation lapses: the air commander parked a live Mi-24 on the very pad an unspawned Mi-8
     // profile held, and they would have met when it spawned. Any unspawned vehicle profile near the spot holds

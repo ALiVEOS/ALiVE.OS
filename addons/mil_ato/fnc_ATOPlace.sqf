@@ -773,6 +773,10 @@ private _fnc_placeNew = {
     private _ledger = [_logic, "ledger", []] call ALIVE_fnc_hashGet;
     private _surface = [_logic, "surface", []] call ALIVE_fnc_hashGet;
     private _home = [_logic, _class, _anchor, _dir, objNull] call _fnc_homeFor;
+    // A new aircraft never takes the place of a vehicle on a Vehicle Respawn module, one of the same class either
+    if (count _home >= 3 && {([_surface, "respawnPlace", [([_surface, "resolve", _home] call ALIVE_fnc_ATOSurface) select 0, _class, objNull, true]] call ALIVE_fnc_ATOSurface) != ""}) then {
+        _home = [_surface, "cascade", [_home select 2, _class, _anchor, []]] call ALIVE_fnc_ATOSurface;
+    };
     if (count _home < 3) exitWith { "" };
     ([_logic, _class, []] call _fnc_admit) params ["_ok", "_why", "_roles", "_caps"];
     if (!_ok) exitWith {
@@ -1511,6 +1515,15 @@ switch(_operation) do {
             if (count _recHome >= 3) then { _anchor = _recHome select 0; _chosen = true };
         };
 
+        // An aircraft standing at its own place on a Vehicle Respawn module keeps it: nobody else is given that stand.
+        if (count _anchor < 2 && {!isNil "ALiVE_respawnSpots"}) then {
+            private _at = if (_live) then { getPosATL _obj } else { [_veh, "position", [0,0,0]] call ALIVE_fnc_hashGet };
+            if ((ALiVE_respawnSpots findIf { (_x select 2) == _class && {(_x select 0) distance2D _at < 5} }) > -1) then {
+                _anchor = +_at;
+                _chosen = true;
+            };
+        };
+
         // Nothing said where it belongs, so it belongs at its commander's
         // airfield. Parking used to be searched for around the aircraft itself,
         // which is why an Apache that spawned 590 m from the field was parked on
@@ -2168,6 +2181,11 @@ switch(_operation) do {
         // itself, and named in the log for what stood on the stand.
         private _obj = [_logic, "objFor", _tail] call MAINCLASS;
         private _who = [_home, _class, _obj] call _fnc_intruderName;
+        private _place = [_surface, "respawnPlace", [([_surface, "resolve", _home] call ALIVE_fnc_ATOSurface) select 0, _class, _obj]] call ALIVE_fnc_ATOSurface;
+        if (_place != "") then {
+            _who = "";
+            _why = format ["it is the place of a %1 on a Vehicle Respawn module", _place];
+        };
         ["ALIVE_fnc_ATOPlace - %1 evicted from %2 %3", _tail, _home select 0,
             if (_who isEqualTo "") then {
                 format ["because its stand failed validation (%1)", if (_why isEqualTo "") then {"reason not given"} else {_why}]
