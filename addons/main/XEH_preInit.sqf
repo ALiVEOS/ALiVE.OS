@@ -869,3 +869,17 @@ if (is3DEN) then {
 
     ["ALiVE 3DEN: faction-sync + compiler-sync validators registered (OnEntityAttributeChanged + OnConnectingEnd + OnMissionPreview); viability check spawned (latched on worldName); index terrain menu loop running"] call ALiVE_fnc_dump;
 };
+
+// A soldier a player is about to take over is not dressed by his faction on the server. The game hands him to the
+// player's machine a frame later, and a uniform, vest and backpack just put on him are lost on the way: he started
+// with only his weapon and helmet (issue 1349). His faction dresses him on the player's machine instead, as soon as he
+// is there. Whose he is shows only one frame after he is made, the frame his faction dresses him in; this was queued
+// first, so it runs first. The mark is the one the factions exported from the ORBAT Creator set on a dressed soldier.
+["CAManBase", "init", {
+    if (isServer && isMultiplayer) then {
+        [{
+            params ["_unit"];
+            if (local _unit && {isPlayer _unit} && {isDedicated || {!isNull player && {_unit != player}}}) then { _unit setVariable ["ALiVE_FS_done", true] };
+        }, _this] call CBA_fnc_execNextFrame;
+    };
+}] call CBA_fnc_addClassEventHandler;
