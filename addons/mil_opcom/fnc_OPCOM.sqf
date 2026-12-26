@@ -2332,7 +2332,8 @@ switch (_operation) do {
         { _troopSet set [_x, true] } forEach _troops;
         private _checked = createHashMap;
         private _fnc_valid = {
-            if ([_profile,"busy",false] call ALiVE_fnc_HashGet) exitWith {false};
+            // only a plain "not busy" passes: a group being removed has lost the mark, or gives something else for it
+            if !(([_profile,"busy",true] call ALiVE_fnc_HashGet) isEqualTo false) exitWith {false};
             if !(_profileID in _troopSet) exitWith {false};
             if (!isNil "ALIVE_profileStationary" && {[ALIVE_profileStationary, _profileID, false] call ALIVE_fnc_hashGet}) exitWith {false};
             if (_barredFactions isNotEqualTo [] && {toLower format ["%1", [_profile,"faction",""] call ALiVE_fnc_HashGet] in _barredFactions}) exitWith {false};

@@ -32,6 +32,7 @@ See Also:
 
 Author:
 Wolffy.au
+Jman
 
 Peer reviewed:
 nil
@@ -68,9 +69,12 @@ switch(_operation) do {
     };
 
     case "destroy": {
-        {
-            [_logic, _x] call ALIVE_fnc_hashRem;
-        } forEach +(_logic select 1);
+        // Emptied in two steps, with new lists, never one key at a time: another script reading the hash meanwhile
+        // got the value of a neighbouring key ("busy" of a group came back as text in the commander's search for
+        // groups). The old lists stay whole for whoever holds them. The keys go first: with no keys, a reader gets
+        // its default.
+        _logic set [1, []];
+        _logic set [2, []];
 
         _logic = nil;
     };

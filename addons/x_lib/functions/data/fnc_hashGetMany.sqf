@@ -28,12 +28,14 @@ See Also:
 
 Author:
 SpyderBlack723
+Jman
 ---------------------------------------------------------------------------- */
 
 params ["_hash","_keys"];
 
-private _hashKeys = _hash select 1;
+// values first, as in ALiVE_fnc_hashGet
 private _hashValues = _hash select 2;
+private _hashKeys = _hash select 1;
 
 _keys apply {
     private _keyIndex = _hashKeys find _x;

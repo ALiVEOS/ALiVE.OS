@@ -29,6 +29,7 @@ See Also:
 Author:
 ARJay
 Wolffy
+Jman
 ---------------------------------------------------------------------------- */
 
 params ["_hash","_key","_default"];
@@ -49,9 +50,11 @@ if (isnil "_hash" || {isnil "_key"} || {!(typeName _hash == "ARRAY")} || {count 
     ["ALiVE_fnc_HashGet retrieved wrong input from %2 - %1",_this,_fnc_scriptNameParent] call ALiVE_fnc_Dump;
 };
 
+// the values are taken before the key is looked up: a hash destroyed in between gets new, empty lists
+private _values = _hash select 2;
 private _keyIndex = (_hash select 1) find _key;
 if (_keyIndex >= 0) then {
-    (_hash select 2) select _keyIndex
+    _values select _keyIndex
 } else {
     if (isnil "_default") then {
         nil
