@@ -565,6 +565,96 @@
     <Portuguese>O ponto de surgimento está ocupado. Mova o veículo que está lá e tente de novo.</Portuguese>
     <Russian>Точка появления занята. Уберите оттуда машину и попробуйте снова.</Russian>
 </Key>
+<Key ID="STR_ALIVE_RECRUIT_UI_NOT_LEADER">
+    <English>%1 leads your group, and only the leader can command recruits.</English>
+    <Chinesesimp>%1 是你小队的队长，只有队长才能指挥新兵。</Chinesesimp>
+    <Chinese>%1 是你小隊的隊長，只有隊長才能指揮新兵。</Chinese>
+    <Spanish>%1 lidera tu grupo, y solo el líder puede dar órdenes a los reclutas.</Spanish>
+    <French>%1 dirige votre groupe, et seul le chef peut commander les recrues.</French>
+    <Portuguese>%1 lidera o seu grupo, e só o líder pode comandar os recrutas.</Portuguese>
+    <Russian>Вашей группой командует %1, а приказы новобранцам может отдавать только командир.</Russian>
+</Key>
+<Key ID="STR_ALIVE_RECRUIT_UI_LEAD_OWN">
+    <English>Lead your own group</English>
+    <Chinesesimp>组建自己的小队</Chinesesimp>
+    <Chinese>組建自己的小隊</Chinese>
+    <Spanish>Liderar tu propio grupo</Spanish>
+    <French>Diriger votre propre groupe</French>
+    <Portuguese>Liderar o seu próprio grupo</Portuguese>
+    <Russian>Возглавить свою группу</Russian>
+</Key>
+<Key ID="STR_ALIVE_RECRUIT_UI_LEAD_SURE">
+    <English>Click again</English>
+    <Chinesesimp>再点一次</Chinesesimp>
+    <Chinese>再點一次</Chinese>
+    <Spanish>Pulsa otra vez</Spanish>
+    <French>Recliquez</French>
+    <Portuguese>Clique de novo</Portuguese>
+    <Russian>Ещё раз</Russian>
+</Key>
+<Key ID="STR_ALIVE_RECRUIT_UI_LEAD_HOLD">
+    <English>To recruit your own soldiers, hold the action "Lead your own group". You then leave your squad.</English>
+    <Chinesesimp>要招募自己的士兵，请按住动作“组建自己的小队”。你将离开当前小队。</Chinesesimp>
+    <Chinese>要招募自己的士兵，請按住動作「組建自己的小隊」。你將離開目前的小隊。</Chinese>
+    <Spanish>Para reclutar tus propios soldados, mantén pulsada la acción "Liderar tu propio grupo". Dejarás tu escuadra.</Spanish>
+    <French>Pour recruter vos propres soldats, maintenez l'action "Diriger votre propre groupe". Vous quitterez alors votre escouade.</French>
+    <Portuguese>Para recrutar seus próprios soldados, segure a ação "Liderar o seu próprio grupo". Você sairá do seu esquadrão.</Portuguese>
+    <Russian>Чтобы нанимать своих солдат, удерживайте действие «Возглавить свою группу». При этом вы покинете свой отряд.</Russian>
+</Key>
+<Key ID="STR_ALIVE_RECRUIT_UI_LEAD_DONE">
+    <English>You now lead your own group. Recruits who came with you: %1</English>
+    <Chinesesimp>你现在是自己小队的队长。随你而来的新兵：%1</Chinesesimp>
+    <Chinese>你現在是自己小隊的隊長。隨你而來的新兵：%1</Chinese>
+    <Spanish>Ahora lideras tu propio grupo. Reclutas que te acompañan: %1</Spanish>
+    <French>Vous dirigez maintenant votre propre groupe. Recrues qui vous suivent: %1</French>
+    <Portuguese>Agora você lidera o seu próprio grupo. Recrutas que vieram com você: %1</Portuguese>
+    <Russian>Теперь вы командуете своей группой. Новобранцев с вами: %1</Russian>
+</Key>
+<Key ID="STR_ALIVE_RECRUIT_UI_LEAD_BUTTON">
+    <English>Own group</English>
+    <Chinesesimp>自己的小队</Chinesesimp>
+    <Chinese>自己的小隊</Chinese>
+    <Spanish>Grupo propio</Spanish>
+    <French>Créer un groupe</French>
+    <Portuguese>Criar grupo</Portuguese>
+    <Russian>Своя группа</Russian>
+</Key>
+<Key ID="STR_ALIVE_RECRUIT_UI_LEAD_ASK">
+    <English>Leave your squad and lead your own group? Click again.</English>
+    <Chinesesimp>离开当前小队并领导自己的小队？请再点一次。</Chinesesimp>
+    <Chinese>離開目前小隊並領導自己的小隊？請再點一次。</Chinese>
+    <Spanish>¿Dejar tu escuadra y liderar tu propio grupo? Pulsa otra vez.</Spanish>
+    <French>Quitter votre escouade et diriger votre propre groupe? Cliquez encore une fois.</French>
+    <Portuguese>Sair do seu esquadrão e liderar o seu próprio grupo? Clique de novo.</Portuguese>
+    <Russian>Покинуть отряд и возглавить свою группу? Нажмите ещё раз.</Russian>
+</Key>
+<Key ID="STR_ALIVE_RECRUIT_UI_LEAD_LOST">
+    <English>%1 leads your group now, so your recruits follow %1. To command them again, hold the action "Lead your own group". They come with you.</English>
+    <Chinesesimp>你的小队现在由 %1 领导，所以你的新兵会跟随 %1。若要重新指挥他们，请按住动作“组建自己的小队”。他们会随你而来。</Chinesesimp>
+    <Chinese>你的小隊現在由 %1 領導，所以你的新兵會跟隨 %1。若要重新指揮他們，請按住動作「組建自己的小隊」。他們會隨你而來。</Chinese>
+    <Spanish>%1 lidera ahora tu grupo, así que tus reclutas siguen a %1. Para volver a darles órdenes, mantén pulsada la acción "Liderar tu propio grupo". Irán contigo.</Spanish>
+    <French>%1 dirige maintenant votre groupe, vos recrues suivent donc %1. Pour les commander à nouveau, maintenez l'action "Diriger votre propre groupe". Elles viendront avec vous.</French>
+    <Portuguese>%1 lidera o seu grupo agora, por isso os seus recrutas seguem %1. Para comandá-los de novo, segure a ação "Liderar o seu próprio grupo". Eles vão com você.</Portuguese>
+    <Russian>Теперь вашей группой командует %1, и ваши новобранцы выполняют приказы игрока %1. Чтобы снова командовать ими, удерживайте действие «Возглавить свою группу». Они пойдут с вами.</Russian>
+</Key>
+<Key ID="STR_ALIVE_RECRUIT_UI_LEAD_KEPT">
+    <English>%1 has recruited soldiers in this group and stays its leader.</English>
+    <Chinesesimp>%1 在这个小队里有新兵，仍然担任队长。</Chinesesimp>
+    <Chinese>%1 在這個小隊裡有新兵，仍然擔任隊長。</Chinese>
+    <Spanish>%1 tiene soldados reclutados en este grupo y sigue siendo el líder.</Spanish>
+    <French>%1 a des soldats recrutés dans ce groupe et en reste le chef.</French>
+    <Portuguese>%1 tem soldados recrutados neste grupo e continua sendo o líder.</Portuguese>
+    <Russian>У игрока %1 в этой группе есть новобранцы, поэтому %1 остаётся командиром.</Russian>
+</Key>
+<Key ID="STR_ALIVE_RECRUIT_UI_WAITING">
+    <English>Your saved soldiers: %1. %2 leads your group, so they are waiting for you. Lead a group and they come back. To lead your own now, hold the action "Lead your own group".</English>
+    <Chinesesimp>你保存的士兵：%1。你的小队由 %2 领导，所以他们在等你。你当上队长后，他们就会回来。若要现在领导自己的小队，请按住动作“组建自己的小队”。</Chinesesimp>
+    <Chinese>你儲存的士兵：%1。你的小隊由 %2 領導，所以他們在等你。你當上隊長後，他們就會回來。若要現在領導自己的小隊，請按住動作「組建自己的小隊」。</Chinese>
+    <Spanish>Tus soldados guardados: %1. %2 lidera tu grupo, así que te están esperando. Lidera un grupo y volverán. Para liderar el tuyo ahora, mantén pulsada la acción "Liderar tu propio grupo".</Spanish>
+    <French>Vos soldats sauvegardés: %1. %2 dirige votre groupe, ils vous attendent donc. Dirigez un groupe et ils reviendront. Pour diriger le vôtre maintenant, maintenez l'action "Diriger votre propre groupe".</French>
+    <Portuguese>Seus soldados salvos: %1. %2 lidera o seu grupo, por isso eles estão esperando por você. Lidere um grupo e eles voltam. Para liderar o seu agora, segure a ação "Liderar o seu próprio grupo".</Portuguese>
+    <Russian>Ваши сохранённые солдаты: %1. Вашей группой командует %2, поэтому они ждут вас. Возглавьте группу, и они вернутся. Чтобы возглавить свою сейчас, удерживайте действие «Возглавить свою группу».</Russian>
+</Key>
 <Key ID="STR_ALIVE_RECRUIT_UI_VEH_NONE">
     <English>That vehicle isn't available.</English>
     <Chinesesimp>该载具不可用。</Chinesesimp>

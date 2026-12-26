@@ -49,6 +49,10 @@ _puid = _args param [1, getPlayerUID _player, [""]];
 
 _playerHash = [] call CBA_fnc_hashCreate;
 
+// Whose body this is, before anything is read off it: getPlayerUID is already blank when a disconnect is saved, and
+// the player's recruits are found by their UID (#1352). Also read by the squad below
+if (!isNull _player && {_puid != ""}) then { _player setVariable ["ALiVE_sys_player_ownerUID", _puid, true] };
+
 TRACE_1("SET PLAYER",_this);
 
 // ensure last document revision is passed with the new player record if it exists
@@ -115,7 +119,6 @@ if (_puid != "") then {
 // Every body a player is saved in carries their UID (set at join too, fnc_player "getPlayer"). A body they left
 // for another one (Zeus remote control, a mission's own scripts) but which lives on as AI in their group
 // was saved as a squad member with their class and kit, and made again beside them at every join (KH, 8 Dec).
-if (!isNull _player && {_puid != ""}) then { _player setVariable ["ALiVE_sys_player_ownerUID", _puid, true] };
 private _membersOf = {
     params ["_grp"];
     private _out = [];
@@ -145,6 +148,8 @@ private _membersOf = {
                     _unit getVariable ["ALiVE_recruitSkill", skill _unit], _unit getVariable ["ALiVE_recruitKills", 0],
            _unit getVariable ["ALiVE_recruitLoadout", []]];
             };
+            // whose squad he is in, so a player back in another group doesn't get a second one of him (#1352)
+            if (_puid != "") then { _unit setVariable ["ALiVE_squadOf", _puid] };
             _out pushBack [_slot, typeOf _unit, getUnitLoadout _unit, getPosATL _unit, getDir _unit, damage _unit, _vehID, _role, _rec, _unit call BIS_fnc_getUnitInsignia];
         };
     } forEach (units _grp);
@@ -155,6 +160,9 @@ if (_savePosition && {!isNull _player} && {leader group _player == _player}) the
     _squad = [group _player] call _membersOf;
 };
 [_playerHash, "squad", _squad] call CBA_fnc_hashSet;
+// Squad mates from an earlier save who wait until the player leads a group (#1352, fnc_player "getPlayer")
+private _squadWaiting = missionNamespace getVariable ["ALiVE_squadWaiting_" + _puid, []];
+if (_puid != "" && {_squadWaiting isNotEqualTo []}) then { [_playerHash, "squadWaiting", +_squadWaiting] call CBA_fnc_hashSet };
 
 // The High Command teams the player commands (Helios on Discord, 8 Nov), each as [callsign, members], the members
 // saved as the squad's are. Every team seen under their command this session is saved (fnc_player "getPlayer"

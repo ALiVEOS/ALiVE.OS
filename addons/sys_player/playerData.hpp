@@ -144,42 +144,15 @@ GVAR(UNIT_DATA) = [
             { _unit setVariable [_x select 0, _x select 1, true] } forEach ((_traits select 1) select { _x isEqualType [] && {count _x == 2} });
         }],
         // The men the player recruited (Recruitment module): class, kit, skill, damage and where
-        // they stood from the player. They're put back round the player once the player's own
-        // position is restored, and only into a group that has no recruits already, so a second
-        // restore can't double them.
+        // they stood from the player. They come back round the player once the player's own position
+        // is restored and the player leads a group: nobody else can give them orders (#1352).
+        // Until then every save keeps them (ALiVE_fnc_recruitSquad).
         ["recruits", {
-            private _p = _this select 0;
-            // Only this player's own: everyone in a group saw the same men, and each would have
-            // brought them back.
-            ((units group _p) select { alive _x && {!isPlayer _x} && {_x getVariable ["ALiVE_recruited", false]} && {(_x getVariable ["ALiVE_recruitedBy", ""]) == getPlayerUID _p} }) apply {
-                [typeOf _x, getUnitLoadout _x, _x getVariable ["ALiVE_recruitSkill", skill _x], damage _x, (getPosATL _x) vectorDiff (getPosATL _p), _x getVariable ["ALiVE_recruitCode", ""], _x getVariable ["ALiVE_recruitCost", 0]]
-            }
+            ["save", [_this select 0]] call ALiVE_fnc_recruitSquad
         }, {
             if !((_this select 1) isEqualType []) exitWith {};
             if ((_this select 1) isEqualTo []) exitWith {};
-            _this spawn {
-                params ["_p", "_list"];
-                sleep 3;
-                private _uid = getPlayerUID _p;
-                if (((units group _p) findIf { (_x getVariable ["ALiVE_recruitedBy", ""]) == _uid }) > -1) exitWith {};
-                {
-                    _x params [["_class", "", [""]], ["_loadout", [], [[]]], ["_skill", -1, [0]], ["_damage", 0, [0]], ["_offset", [0,0,0], [[]]], ["_code", "", [""]], ["_cost", 0, [0, ""]]];
-                    if (isClass (configFile >> "CfgVehicles" >> _class)) then {
-                        private _u = (group _p) createUnit [_class, (getPosATL _p) vectorAdd _offset, [], 3, "NONE"];
-                        [_u] joinSilent (group _p);
-                        if (_loadout isNotEqualTo []) then { _u setUnitLoadout _loadout };
-                        if (_skill >= 0) then { _u setSkill _skill; _u setVariable ["ALiVE_recruitSkill", _skill, true] };
-                        _u setDamage _damage;
-                        _u setVariable ["ALiVE_recruited", true, true];
-                        _u setVariable ["ALiVE_recruitedBy", _uid, true];
-                        // what he cost, so the Recruitment module gives his Dismiss back with the refund
-                        if (_cost isEqualType "") then { _cost = parseNumber _cost };
-                        _u setVariable ["ALiVE_recruitCost", _cost, true];
-                        // the Recruitment module's code, run on him again as it was when he joined
-                        if (_code != "") then { _u setVariable ["ALiVE_recruitCode", _code, true]; _u call compile _code };
-                    };
-                } forEach _list;
-            };
+            ["restore", _this] spawn ALiVE_fnc_recruitSquad;
         }]
         // View distance and terrain grid aren't saved: they're each player's own settings, held
         // inside the View Distance module's limits. They were read from unit variables that

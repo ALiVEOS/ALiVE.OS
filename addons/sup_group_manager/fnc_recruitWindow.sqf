@@ -138,6 +138,10 @@ switch (_operation) do {
         if (isNull RW_DISPLAY) exitWith {};
         private _row = (call _fnc_rows) param [lbCurSel (RW_DISPLAY displayCtrl 92702), []];
         if (_row isEqualTo []) exitWith {};
+        if ((uiNamespace getVariable ["ALiVE_recruitLeadSure", -1]) >= 0) then {
+            uiNamespace setVariable ["ALiVE_recruitLeadSure", -1];
+            ["status"] call ALiVE_fnc_recruitWindow;
+        };
         // one of the player's own: the button dismisses it
         private _own = count _row > 2;
         (RW_DISPLAY displayCtrl 92705) ctrlSetText localize (["STR_ALIVE_RECRUIT_UI_BUTTON_RECRUIT", "STR_ALIVE_RECRUIT_UI_BUTTON_DISMISS"] select _own);
@@ -165,6 +169,11 @@ switch (_operation) do {
                 // primary, launcher, handgun from the loadout; an empty slot is []
                 ((_template param [2, []]) select [0, 3]) apply { _x param [0, ""] } select { _x != "" } apply { getText (configFile >> "CfgWeapons" >> _x >> "displayName") }
             };
+            // only a leader recruits soldiers (#1352): anyone else gets the button for a group of their own
+            if !(["leads", [player]] call ALiVE_fnc_recruitSquad) then {
+                _lines pushBack format [localize "STR_ALIVE_RECRUIT_UI_NOT_LEADER", name leader group player];
+                (RW_DISPLAY displayCtrl 92705) ctrlSetText localize "STR_ALIVE_RECRUIT_UI_LEAD_BUTTON";
+            };
             _lines pushBack localize "STR_ALIVE_RECRUIT_UI_DESC_SOLDIER";
             if (_weapons isNotEqualTo []) then { _lines pushBack format [localize "STR_ALIVE_RECRUIT_UI_DESC_CARRIES", _weapons joinString ", "] };
         };
@@ -189,6 +198,21 @@ switch (_operation) do {
             };
         };
         _row params ["_class", "_isVehicle"];
+        // a group of their own first: the first click asks, a second within 10 seconds does it
+        if (!_isVehicle && {!(["leads", [player]] call ALiVE_fnc_recruitSquad)}) exitWith {
+            if (diag_tickTime > (uiNamespace getVariable ["ALiVE_recruitLeadSure", -1])) exitWith {
+                uiNamespace setVariable ["ALiVE_recruitLeadSure", diag_tickTime + 10];
+                (RW_DISPLAY displayCtrl 92705) ctrlSetText localize "STR_ALIVE_RECRUIT_UI_LEAD_SURE";
+                (RW_DISPLAY displayCtrl 92704) ctrlSetStructuredText text localize "STR_ALIVE_RECRUIT_UI_LEAD_ASK";
+            };
+            ["leadOwn", [player]] call ALiVE_fnc_recruitSquad;
+            [] spawn {
+                private _t = diag_tickTime;
+                waitUntil { sleep 0.2; leader group player == player || {diag_tickTime - _t > 3} };
+                ["status"] call ALiVE_fnc_recruitWindow;
+                ["select"] call ALiVE_fnc_recruitWindow;
+            };
+        };
         // one of the synced men or vehicles: recruited as he was placed
         private _data = (RW_DISPLAY displayCtrl 92702) lbData (lbCurSel (RW_DISPLAY displayCtrl 92702));
         private _template = if (_data != "") then { (_settings param [[14, 15] select _isVehicle, []]) param [parseNumber _data, []] } else { [] };

@@ -10,6 +10,7 @@ default one "Recruitment" action opens a window listing the soldiers and vehicle
 offer; with Interface set to Actions each one gets its own "Recruit" action instead.
 
 A soldier joins the player's own group, until the group reaches the module's size cap.
+Only a player who leads their group can recruit soldiers (#1352); anyone can take a vehicle.
 A vehicle comes empty, up to the module's vehicle allowance per player. Both appear at
 one of the module's spawn points (marker names or object names; an object gives its own
 height, so a ship's deck or a rooftop works, and a marker can be given a height), or
@@ -54,6 +55,14 @@ _logic setVariable ["initGlobal", false];
 // read on each player's machine when they use a recruitment action (ALIVE_fnc_playerHasAccessRole)
 if (isServer) then {
     { _logic setVariable [_x, _logic getVariable [_x, ""], true] } forEach ["ALiVE_accessRank", "ALiVE_accessSlots", "ALiVE_accessCondition"];
+};
+
+// A player who leads a group with recruits stays its leader when another player joins it, and gets the lead back after
+// a respawn (#1352): the game can give it to whoever takes a slot
+if (isServer && {isNil "ALiVE_recruitKeepLead"}) then {
+    ALiVE_recruitKeepLead = [] spawn {
+        while { true } do { sleep 2; ["keepLead", [allPlayers]] call ALiVE_fnc_recruitSquad };
+    };
 };
 
 // Recruits Gain Experience (AshTray, #1148): on the server, each enemy a recruit kills raises its overall skill by
@@ -486,6 +495,15 @@ ALiVE_fnc_recruitDismissAction = {
 ALiVE_fnc_recruitUnit = {
     params ["_object", "_class", "_settings", ["_template", []]];
     _settings params ["", "", "", "_max", "_skill", "", "", "", "_code"];
+    // only the leader of a group can command its AI, so only a leader recruits (#1352)
+    if !(["leads", [player, true]] call ALiVE_fnc_recruitSquad) exitWith {
+        ["offer", [player, 60]] call ALiVE_fnc_recruitSquad;
+        [localize "STR_ALIVE_RECRUIT", (format [localize "STR_ALIVE_RECRUIT_UI_NOT_LEADER", name leader group player]) + "\n\n" + (localize "STR_ALIVE_RECRUIT_UI_LEAD_HOLD")] call ALIVE_fnc_sendHint;
+        false
+    };
+    // saved recruits come back first: a new one on the map would pass for them (ALiVE_fnc_recruitSquad "restore")
+    private _t = diag_tickTime;
+    waitUntil { sleep 0.1; !(missionNamespace getVariable ["ALiVE_recruitRestoring", false]) || {diag_tickTime - _t > 15} };
     private _group = group player;
     private _size = { alive _x } count units _group;
     if (_size >= _max) exitWith { [localize "STR_ALIVE_RECRUIT", format [localize "STR_ALIVE_RECRUIT_UI_GROUP_FULL", _max]] call ALIVE_fnc_sendHint; false };

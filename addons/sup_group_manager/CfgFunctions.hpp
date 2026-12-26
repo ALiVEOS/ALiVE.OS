@@ -61,6 +61,11 @@ class CfgFunctions {
                 file = "\x\alive\addons\sup_group_manager\fnc_rallyWindow.sqf";
                 ALIVE_RECOMPILE;
             };
+            class recruitSquad {
+                description = "Who commands a player's recruits, and their return from a save (#1352)";
+                file = "\x\alive\addons\sup_group_manager\fnc_recruitSquad.sqf";
+                ALIVE_RECOMPILE;
+            };
             class recruitInit {
                 description = "Recruitment module: recruit AI into the player's group (#977)";
                 file = "\x\alive\addons\sup_group_manager\fnc_recruitInit.sqf";

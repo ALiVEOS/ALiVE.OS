@@ -442,6 +442,12 @@ switch(_operation) do {
                         // because either way they have left.
                         if (_uid != "") then {
                             MOD(sys_player) setVariable [_uid, false, true];
+                            // whatever of their squad still waits for them is in the save now; the wait itself ends (#1352)
+                            private _turn = "ALiVE_squadWaiting_" + _uid + "_turn";
+                            missionNamespace setVariable [_turn, 1 + (missionNamespace getVariable [_turn, 0])];
+                            ["left", [_uid]] call ALiVE_fnc_recruitSquad;
+                            // gone before their restore was in: their squad is brought back at the next join
+                            if !(MOD(sys_player) getVariable [_uid + "_restored", false]) then { MOD(sys_player) setVariable [_uid + "_squadRestored", nil] };
                             // and they are no longer restored, so timed saves leave them alone
                             // until their next connection has been restored again
                             MOD(sys_player) setVariable [_uid + "_restored", nil];
@@ -603,8 +609,16 @@ switch(_operation) do {
                     // back, and members who joined during play are made again. Kit, facing and seats are set where
                     // each one is local. Returns [put back, taken out, made again].
                     private _restoreGroup = {
-                        params ["_sqGrp", "_squad"];
+                        params ["_sqGrp", "_squad", ["_ownUID", ""], ["_addOnly", false], ["_isHC", false]];
                         private _bySlot = createHashMap;
+                        // Another player's recruits aren't this player's squad (#1352): the ones standing in the group are
+                        // left alone, and none is made again while that player's recruits are on the map. This
+                        // player's own can be on the map too, in a group they led before.
+                        private _recruitsOut = [];
+                        {
+                            private _by = _x getVariable ["ALiVE_recruitedBy", ""];
+                            if (!_isHC && {_by != ""} && {!isPlayer _x} && {alive _x} && {_by != _ownUID || {(_addOnly || {group _x != _sqGrp}) && {(group _x) getVariable ["ALiVE_hcTeam", ""] == ""}}}) then { _recruitsOut pushBackUnique _by };
+                        } forEach allUnits;
                         { _bySlot set [_x select 0, _x] } forEach _squad;
                         private _put = {
                             params ["_ai", "_e"];
@@ -687,9 +701,11 @@ switch(_operation) do {
                         {
                             private _slot = _x getVariable ["ALiVE_squadSlot", -1];
                             // a slot a player now holds is taken: made again it would stand beside them as a copy
-                            if (isPlayer _x && {_slot >= 0}) then { _found pushBack _slot };
-                            if (!isPlayer _x && {_slot >= 0}) then {
+                            if (isPlayer _x && {_slot >= 0} && {!_addOnly}) then { _found pushBack _slot };
+                            if (!isPlayer _x && {_slot >= 0} && {_isHC || {(_x getVariable ["ALiVE_recruitedBy", ""]) in ["", _ownUID]}}) then {
                                 private _e = _bySlot getOrDefault [_slot, []];
+                                // squad mates who waited only come on top: nobody in the group is changed or taken out
+                                if (_addOnly) exitWith {};
                                 if (_e isEqualTo []) then {
                                     // never one in a playable slot: that slot would be gone for whoever joins later
                                     if !(_x in playableUnits) then {
@@ -705,10 +721,24 @@ switch(_operation) do {
                         } forEach (units _sqGrp);
                         {
                             private _cls = _x select 1;
-                            if (!((_x select 0) in _found) && {isClass (configFile >> "CfgVehicles" >> _cls)}) then {
-                                private _ai = _sqGrp createUnit [_cls, _x select 3, [], 0, "CAN_COLLIDE"];
+                            private _by = (_x param [8, []]) param [0, ""];
+                            if (!((_x select 0) in _found) && {isClass (configFile >> "CfgVehicles" >> _cls)} && {!(_by in _recruitsOut)}) then {
+                                private _slot = _x select 0;
+                                if (_addOnly) then {
+                                    // one who never left the map comes over, unless a player's group has him now
+                                    private _there = allUnits select { alive _x && {!isPlayer _x} && {(_x getVariable ["ALiVE_squadOf", ""]) == _ownUID} && {(_x getVariable ["ALiVE_squadSlot", -1]) == _slot} && {typeOf _x == _cls} };
+                                    if (_there isNotEqualTo []) exitWith {
+                                        if ((units (group (_there select 0))) findIf { isPlayer _x } < 0) then { [_there select 0] joinSilent _sqGrp };
+                                        _slot = -1;
+                                    };
+                                    // numbers of their own, past every one in the group
+                                    _slot = 100;
+                                    { _slot = _slot max (1 + (_x getVariable ["ALiVE_squadSlot", -1])) } forEach (units _sqGrp);
+                                };
+                                if (_slot < 0) exitWith {};
+                                private _ai = _sqGrp createUnit [_cls, _x select 3, [], [0, 6] select _addOnly, ["CAN_COLLIDE", "NONE"] select _addOnly];
                                 if (!isNull _ai) then {
-                                    _ai setVariable ["ALiVE_squadSlot", _x select 0, true];
+                                    _ai setVariable ["ALiVE_squadSlot", _slot, true];
                                     [_ai, _x] call _put;
                                     _made = _made + 1;
                                 };
@@ -813,12 +843,22 @@ switch(_operation) do {
                                 if (_i < 0 || {isNull ((_seen select _i) select 1)}) then {
                                     ["SYS_PLAYER - %1's High Command team %2 was saved but is not under their command now, left as it is", name _unit, _team] call ALiVE_fnc_dump;
                                 } else {
-                                    private _r = [(_seen select _i) select 1, _members] call _restoreGroup;
+                                    private _r = [(_seen select _i) select 1, _members, "", false, true] call _restoreGroup;
                                     ["SYS_PLAYER - %1's High Command team %2 restored: %3 put back, %4 who were dead or gone at the save taken out, %5 made again", name _unit, _team, _r select 0, _r select 1, _r select 2] call ALiVE_fnc_dump;
                                 };
                             } forEach _teams;
                         };
                     };
+
+                    // No recruits wait for this player yet; a list from an earlier connection may still be held
+                    ["hold", [_uid, []]] call ALiVE_fnc_recruitSquad;
+                    // a group of their own they led before (ALiVE_fnc_recruitSquad "leadOwn"), empty now
+                    if (_uid != "") then { { if ((_x getVariable ["ALiVE_recruitOwnGroup", ""]) == _uid && {units _x isEqualTo []}) then { deleteGroup _x } } forEach allGroups };
+                    private _waitKey = "ALiVE_squadWaiting_" + _uid;
+                    private _waitTurn = 1 + (missionNamespace getVariable [_waitKey + "_turn", 0]);
+                    missionNamespace setVariable [_waitKey + "_turn", _waitTurn];
+                    missionNamespace setVariable [_waitKey, []];
+                    missionNamespace setVariable ["ALiVE_squadWaitingN", 0, owner _unit];
 
                     // Check that the hash is found
                      if ([GVAR(player_data), _key] call CBA_fnc_hashHasKey) then {
@@ -826,6 +866,10 @@ switch(_operation) do {
                             // Grab player data from memory store
                             _playerHash = [GVAR(player_data), _key] call ALIVE_fnc_hashGet;
                             TRACE_1("GET PLAYER", _playerHash);
+
+                            // The saved recruits are held here until the player's machine says they are back, so a
+                            // save made before that keeps them (#1352)
+                            ["hold", [_uid, [_playerHash, "recruits", []] call ALIVE_fnc_hashGet]] call ALiVE_fnc_recruitSquad;
 
                             // Execute getplayer on local client using CBA_fnc_remoteLocalEvent
                             [ "getPlayer", [_unit, [_unit, _playerHash]] ] call CBA_fnc_whereLocalEvent;
@@ -836,6 +880,8 @@ switch(_operation) do {
                             // local, which is often not the player's machine; the server knows its owner.
                             private _wasLeader = ([_playerHash, "leader", false] call ALIVE_fnc_hashGet) isEqualTo true;
                             private _grp = group _unit;
+                            // whether the group is theirs to have back: they lead it, or they did and no player does now
+                            private _leads = !(["kept", [_unit]] call ALiVE_fnc_recruitSquad) && {leader _grp == _unit || {_wasLeader && {!isPlayer leader _grp}}};
                             // Only from an AI: a player who leads the group now keeps it. A save made in one group's
                             // leader slot otherwise made the player leader of any group they joined after, over the
                             // players leading it, and a mission that ends the game for a non-leader in a lead role
@@ -871,7 +917,7 @@ switch(_operation) do {
                                 _logic getVariable ["savePosition", true]
                                 && {([_playerHash, "squad", "NONE"] call ALIVE_fnc_hashGet) isEqualTo "NONE"}
                                 && {count _savedPos > 1}
-                                && {leader group _unit == _unit || {_wasLeader}}
+                                && {_leads}
                                 && {([_playerHash, "vehicle", "NONE"] call ALIVE_fnc_hashGet) == "NONE"}
                                 && {typeOf _unit == ([_playerHash, "class", typeOf _unit] call ALIVE_fnc_hashGet) || {!isMultiplayer} || {_logic getVariable ["allowDiffClass", false]}}
                             ) then {
@@ -897,6 +943,8 @@ switch(_operation) do {
                                 };
                             };
 
+                            // Never into a group another player leads: its AI were taken for this player's squad, and those
+                            // not in the save were deleted, that player's recruits included (#1352).
                             // The AI squad saved with a player who led their group (fnc_setPlayer): members who were dead
                             // or gone when the player saved are taken out, the rest get their kit, place, health and seat
                             // back, and members who joined during play are made again. Kit, facing and seats are set where
@@ -908,12 +956,66 @@ switch(_operation) do {
                                 _squad isEqualType []
                                 && {_logic getVariable ["savePosition", true]}
                                 && {!(MOD(sys_player) getVariable [_sqOnce, false])}
-                                && {leader group _unit == _unit || {_wasLeader}}
+                                && {_leads}
                                 && {typeOf _unit == ([_playerHash, "class", typeOf _unit] call ALIVE_fnc_hashGet) || {!isMultiplayer} || {_logic getVariable ["allowDiffClass", false]}}
                             ) then {
                                 MOD(sys_player) setVariable [_sqOnce, true];
-                                private _r = [group _unit, _squad] call _restoreGroup;
+                                private _r = [group _unit, _squad, _uid] call _restoreGroup;
                                 ["SYS_PLAYER - %1's AI squad restored: %2 put back, %3 who were dead or gone at the save taken out, %4 made again", name _unit, _r select 0, _r select 1, _r select 2] call ALiVE_fnc_dump;
+                            };
+
+                            // Back in a group another player leads (#1352): the squad mates of the save wait until this player
+                            // leads a group, and every save keeps them (fnc_setPlayer). Their own recruits wait on the
+                            // player's machine, from the save's own list of them; a save made by an older version as they
+                            // left has that list empty and the recruits only among the squad. Editor-placed mates who
+                            // stand in the group again after a restart, or whose slot a player has now, are there already.
+                            private _waiting = [_playerHash, "squadWaiting", []] call ALIVE_fnc_hashGet;
+                            _waiting = if (_waiting isEqualType []) then { +_waiting } else { [] };
+                            private _ownList = [_playerHash, "recruits", []] call ALIVE_fnc_hashGet;
+                            private _listed = _ownList isEqualType [] && {_ownList isNotEqualTo []};
+                            if (_uid != "" && {!_leads} && {_squad isEqualType []} && {_logic getVariable ["savePosition", true]} && {!(MOD(sys_player) getVariable [_sqOnce, false])}) then {
+                                MOD(sys_player) setVariable [_sqOnce, true];
+                                private _here = (units _grp) select { alive _x && {(_x getVariable ["ALiVE_recruitedBy", ""]) == ""} };
+                                _waiting append ((+_squad) select {
+                                    private _e = _x;
+                                    private _by = (_e param [8, []]) param [0, ""];
+                                    // (no exitWith in here: it would end the select)
+                                    if (_by == "") then {
+                                        (_here findIf { (_x getVariable ["ALiVE_squadSlot", -1]) == (_e select 0) && {typeOf _x == (_e select 1)} }) < 0
+                                    } else {
+                                        if (_by == _uid) then { !_listed } else {
+                                            // another player's: theirs come back with them when their own save has them
+                                            private _byKey = MOD(sys_player) getVariable [_by + "_key", _by];
+                                            private _theirs = if ([GVAR(player_data), _byKey] call CBA_fnc_hashHasKey) then { [[GVAR(player_data), _byKey] call ALIVE_fnc_hashGet, "recruits", []] call ALIVE_fnc_hashGet } else { [] };
+                                            !(_theirs isEqualType []) || {_theirs isEqualTo []}
+                                        }
+                                    }
+                                });
+                            };
+                            if (_uid != "" && {_waiting isNotEqualTo []}) then {
+                                missionNamespace setVariable [_waitKey, _waiting];
+                                missionNamespace setVariable ["ALiVE_squadWaitingN", count _waiting, owner _unit];
+                                // tells the player, when no recruits of the save's list do (ALiVE_fnc_recruitSquad)
+                                if (!_listed) then { ["restore", [_unit, []]] remoteExec ["ALiVE_fnc_recruitSquad", _unit] };
+                                [_unit, _uid, _waitKey, _waitTurn, _waiting, _restoreGroup] spawn {
+                                    params ["_unit", "_uid", "_waitKey", "_waitTurn", "_waiting", "_restoreGroup"];
+                                    private _now = objNull;
+                                    private _mine = { (missionNamespace getVariable [_waitKey + "_turn", 0]) == _waitTurn };
+                                    waitUntil {
+                                        sleep 2;
+                                        // the body they have now: they can die and come back while they wait
+                                        _now = (allPlayers select { getPlayerUID _x == _uid }) param [0, _unit];
+                                        !(call _mine) || {alive _now && {getPlayerUID _now == _uid} && {vehicle _now == _now} && {["leads", [_now, true]] call ALiVE_fnc_recruitSquad}}
+                                    };
+                                    // they left and came back since: that connection looks after them
+                                    if !(call _mine) exitWith {};
+                                    { _x set [3, getPosATL _now]; _x set [6, "NONE"]; _x set [7, []] } forEach _waiting;
+                                    private _r = [group _now, _waiting, _uid, true] call _restoreGroup;
+                                    missionNamespace setVariable [_waitKey, []];
+                                    missionNamespace setVariable ["ALiVE_squadWaitingN", 0, owner _now];
+                                    ["SYS_PLAYER - %1 leads a group now: %2 waiting squad mates, %3 made again", name _now, count _waiting, _r select 2] call ALiVE_fnc_dump;
+                                };
+                                ["SYS_PLAYER - %1 is back in a group %2 leads: %3 squad mates of the save wait until %1 leads a group", name _unit, name leader _grp, count _waiting] call ALiVE_fnc_dump;
                             };
 
                             _result = true;
