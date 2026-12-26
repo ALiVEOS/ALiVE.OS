@@ -1553,9 +1553,12 @@ switch(_operation) do {
         if (canSuspend) then {
             private _t0 = diag_tickTime;
             private _lots = 0;
+            // a copy of the list: a profile removed from the list itself between two lots moved the rest up by one, and
+            // the first of the next lot, alive and well, was left out of the save (#1360). One destroyed since is empty
+            _exportList = [] + _exportList;
             for "_i" from 0 to (count _exportList - 1) step 150 do {
                 private _part = _exportList select [_i, 150];
-                isNil { { if (!isNil {[_profiles, _x select 2 select 4] call ALIVE_fnc_hashGet}) then { call _fnc_exportOne } } forEach _part };
+                isNil { { if ((_x select 2) isNotEqualTo [] && {!isNil {[_profiles, _x select 2 select 4] call ALIVE_fnc_hashGet}}) then { call _fnc_exportOne } } forEach _part };
                 _lots = _lots + 1;
             };
             ["ALiVE Profile System: %1 profiles gathered for the save in %2 ms, %3 step(s) of up to 150", count _exportList, round ((diag_tickTime - _t0) * 1000), _lots] call ALiVE_fnc_dump;
