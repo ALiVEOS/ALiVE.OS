@@ -1463,6 +1463,16 @@ switch(_operation) do {
                     if (_saveAmmo findIf { (_x select 1) < (_x select 2) } > -1) then {
                         [_exportProfile, "ammo", _saveAmmo] call ALIVE_fnc_hashSet;
                     };
+                    // the spot an empty vehicle stands on (#1350), read live in the same way, with the position it goes back to
+                    if (_isLive && {[_profile, "stoodAt", []] call ALIVE_fnc_hashGet isNotEqualTo []}) then {
+                        private _saveSpot = [_profile, "keepSpot", _liveVehicle] call ALIVE_fnc_profileVehicle;
+                        [_exportProfile, "stoodAt", _saveSpot] call ALIVE_fnc_hashSet;
+                        if (_saveSpot isNotEqualTo []) then {
+                            { [_exportProfile, _x, +(_saveSpot select 0)] call ALIVE_fnc_hashSet } forEach ["position", "despawnPosition"];
+                            [_exportProfile, "direction", getDir _liveVehicle] call ALIVE_fnc_hashSet;
+                        };
+                    };
+                    if ("stoodAt" in (_exportProfile select 1) && {[_exportProfile, "stoodAt"] call ALIVE_fnc_hashGet isEqualTo []}) then { [_exportProfile, "stoodAt"] call ALIVE_fnc_hashRem };
                     // its ACE cargo (#1186), read live in the same way; left out when it is ACE's own start cargo
                     // Not read while ACE is still adding its own items to a vehicle just spawned (profileVehicle, "spawn")
                     private _settled = _isLive && {!(_liveVehicle getVariable ["ALiVE_profileInventoryPending", false])};
@@ -1984,6 +1994,11 @@ switch(_operation) do {
                             };
                         };
                     } forEach ["damage", "ammo", "cargo", "slingload", "slung"];
+                    // the spot it stood on (#1350), where it comes back
+                    if ("stoodAt" in (_profile select 1)) then {
+                        private _importSpot = [_profile, "stoodAt"] call ALIVE_fnc_hashGet;
+                        if (_importSpot isEqualType [] && {count _importSpot == 4}) then { [_profileVehicle, "stoodAt", _importSpot] call ALIVE_fnc_hashSet };
+                    };
                     // its inventory (#1202), put back into it when it spawns
                     if ("inventory" in (_profile select 1)) then {
                         private _importInventory = [_profile, "inventory"] call ALIVE_fnc_hashGet;

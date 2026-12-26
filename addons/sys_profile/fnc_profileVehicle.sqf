@@ -454,6 +454,79 @@ switch (_operation) do {
         if (((values _left) findIf { _x != 0 }) > -1) then { [_logic, "inventory", _inventory] call ALIVE_fnc_hashSet };
     };
 
+    // Where an empty car, tank or aircraft really stands: [its ATL position, its world position, vectorDir, vectorUp], kept as
+    // the profile's "stoodAt" so that it comes back exactly there (#1350). [] when it isn't simply parked: someone alive
+    // is in it, it moves, hangs or is carried, lies on its side, is in the water, or has nothing under it
+    case "readSpot": {
+        _result = [];
+        if !(_args isEqualType objNull && {alive _args}) exitWith {};
+        if !((_args isKindOf "LandVehicle" && {!(_args isKindOf "StaticWeapon")}) || {_args isKindOf "Air"}) exitWith {};
+        if ((crew _args) findIf { alive _x } > -1) exitWith {};
+        if (vectorMagnitude (velocity _args) > 0.5 || {((vectorUp _args) select 2) < 0.5}) exitWith {};
+        if (!isNull attachedTo _args || {!isNull isVehicleCargo _args} || {!isNull ropeAttachedTo _args}) exitWith {};
+        private _at = getPosATL _args;
+        if (surfaceIsWater _at && {((getPosASL _args) select 2) < 0.5}) exitWith {};
+        if !([_logic, "spotHeld", [_at, _args]] call MAINCLASS) exitWith {};
+        _result = [_at, getPosWorld _args, vectorDir _args, vectorUp _args];
+    };
+
+    // The spot to keep for the vehicle as it stands now: its old one while it's still there, or it would creep down a slope
+    // a little at each spawn, and a new one once it was really moved or turned. [] when it isn't parked any more
+    case "keepSpot": {
+        _result = [_logic, "readSpot", _args] call MAINCLASS;
+        private _old = [_logic, "stoodAt", []] call ALIVE_fnc_hashGet;
+        if (_result isEqualTo [] || {!(_old isEqualType [] && {count _old == 4})}) exitWith {};
+        private _moved = (_result select 1) vectorDiff (_old select 1);
+        if (vectorMagnitude _moved < 1 && {abs (_moved select 2) < 0.5} && {((_result select 2) vectorCos (_old select 2)) > 0.996} && {((_result select 3) vectorCos (_old select 3)) > 0.996}) then { _result = +_old };
+    };
+
+    // is there ground, a floor or a deck right under this ATL position? [position, object to ignore]
+    case "spotHeld": {
+        _args params ["_at", ["_ignore", objNull]];
+        private _asl = ATLToASL _at;
+        _result = (lineIntersectsSurfaces [_asl vectorAdd [0, 0, 1], _asl vectorAdd [0, 0, -1], _ignore, objNull, true, 1, "GEOM", "ROADWAY"]) isNotEqualTo [];
+    };
+
+    // Can the vehicle stand on its kept spot again? Not when its floor has gone, or when a vehicle, a wreck, a crate, a
+    // person or a wall is there by now. The walls it already stood between don't count: only what reaches well into it
+    case "spotFree": {
+        _args params ["_spot", "_class", "_id"];
+        _spot params ["_at", "_world", "_dir", "_up"];
+        _result = false;
+        if !([_logic, "spotHeld", [_at]] call MAINCLASS) exitWith {};
+        ([_class] call ALiVE_fnc_getVehicleBoundingBox) params ["_long", "_wide", ["_high", 2]];
+        // another aircraft about to be made here; one back on its own old spot (the fifth value) stood beside this one before
+        if (_class isKindOf "Air" && {!isNil "ALiVE_airSpawnRegistry"} && {
+            (ALiVE_airSpawnRegistry findIf { !(_x param [4, false]) && {(_x select 2) + 60 > diag_tickTime && {(_x param [3, ""]) isNotEqualTo _id} && {(_at distance2D (_x select 0)) < (_long max _wide)}} }) > -1
+        }) exitWith {};
+        // of an aircraft only the body counts: people and crates may well stand under its rotor or wings, but no vehicle
+        // under a plane's wings, not even one that stood there before: which of the two is made first isn't known
+        private _span = [_wide min (_long * 0.3), _wide] select (_class isKindOf "Plane");
+        if (_class isKindOf "Air") then { _wide = _wide min (_long * 0.3) };
+        private _side = _dir vectorCrossProduct _up;
+        if ((nearestObjects [ASLToAGL _world, ["AllVehicles", "ThingX"], (vectorMagnitude [_long, _wide max _span, 0]) / 2 + 2]) findIf {
+            private _off = (getPosWorld _x) vectorDiff _world;
+            abs (_off vectorDotProduct _dir) < _long / 2 && {abs (_off vectorDotProduct _side) < ([_wide, _wide max _span] select (_x isKindOf "AllVehicles" && {!(_x isKindOf "CAManBase")})) / 2} && {abs (_off vectorDotProduct _up) < _high / 2 + 0.5}
+                && {!(_x isKindOf "Animal")} && {!(_x isKindOf "WeaponHolder")} && {!(_x isKindOf "WeaponHolderSimulated")}
+                && {alive _x || {!(_x isKindOf "CAManBase")}}
+        } > -1) exitWith {};
+        // lines through its body at two heights, both ways, as a line that starts inside an object doesn't see it
+        private _blocked = false;
+        {
+            private _height = _up vectorMultiply (_x * _high);
+            private _corner = [[1, 1], [1, -1], [-1, -1], [-1, 1]] apply {
+                _world vectorAdd _height vectorAdd (_dir vectorMultiply ((_x select 0) * _long * 0.35)) vectorAdd (_side vectorMultiply ((_x select 1) * _wide * 0.35))
+            };
+            _blocked = [[0, 2], [2, 0], [1, 3], [3, 1], [0, 3], [3, 0], [1, 2], [2, 1], [0, 1], [1, 0], [2, 3], [3, 2]] findIf {
+                (lineIntersectsSurfaces [_corner select (_x select 0), _corner select (_x select 1), objNull, objNull, true, 5, "GEOM", "NONE"]) findIf {
+                    !isNull (_x select 2) || {!isNull (_x select 3)}
+                } > -1
+            } > -1;
+            if (_blocked) exitWith {};
+        } forEach [0, -0.2];
+        _result = !_blocked;
+    };
+
     case "clearVehicleAssignments": {
         // remove this vehicle from referenced entities
         private _entitiesInCommandOf = [_logic,"entitiesInCommandOf"] call ALIVE_fnc_hashGet;
@@ -543,7 +616,27 @@ switch (_operation) do {
 
             //["SPAWN VEHICLE [%1] pos: %2",_profileID,_position] call ALIVE_fnc_dump;
 
+            // An empty vehicle that really stood somewhere comes back exactly there (#1350), when nothing has moved its profile
+            // since and the spot is still free. One with a crew, and one ALiVE placed itself, get a spot looked for below
+            private _stoodAt = [_logic, "stoodAt", []] call ALIVE_fnc_hashGet;
+            if !(_stoodAt isEqualType [] && {count _stoodAt == 4}) then { _stoodAt = [] };
+            if (_stoodAt isNotEqualTo [] && {(_vehicleAssignments select 1) isNotEqualTo []}) then {
+                // an AI crew has it now: from here on it is parked as any other
+                [_logic, "stoodAt", []] call ALIVE_fnc_hashSet;
+                _stoodAt = [];
+            };
+            if (_stoodAt isNotEqualTo [] && {_isSPE || {_slung isNotEqualTo []} || {(_position distance2D (_stoodAt select 0)) > 1} || {!([_logic, "spotFree", [_stoodAt, _vehicleClass, _profileID]] call MAINCLASS)}}) then { _stoodAt = [] };
+
             // spawn the unit
+            if (_stoodAt isNotEqualTo []) then {
+                _position = +(_stoodAt select 0);
+                _special = "CAN_COLLIDE";
+                // no other aircraft is to be given this spot meanwhile
+                if (_vehicleClass isKindOf "Air") then {
+                    if (isNil "ALiVE_airSpawnRegistry") then { ALiVE_airSpawnRegistry = [] };
+                    ALiVE_airSpawnRegistry pushBack [_position, _vehicleClass, diag_tickTime, _profileID, true];
+                };
+            } else {
             if (_vehicleType == "Helicopter" || {_vehicleType == "Plane"}) then {
                 if(_engineOn) then {
                     _special = "FLY";
@@ -759,6 +852,7 @@ switch (_operation) do {
                     _special = "CAN_COLLIDE";
                 };
             };
+            };
 
             // A static gun made on a low bank, like Khe Sanh's paddy dykes, is wrecked or rolls off it and lands
             // on its side, even with damage switched off (26 of 36 destroyed on dykes, most of the rest tilted).
@@ -805,6 +899,11 @@ switch (_operation) do {
             // in one step, so a pause in this script can't leave it unprotected. Taken off at the settle check.
             isNil {
                 _vehicle = createVehicle [_vehicleClass, _position, [], 0, _special];
+                // on its old spot as it stood, before anything can move: turned a moment later, it could catch a barn's wall
+                if (_stoodAt isNotEqualTo []) then {
+                    _vehicle setVectorDirAndUp [_stoodAt select 2, _stoodAt select 3];
+                    _vehicle setPosWorld (_stoodAt select 1);
+                };
                 // marked as this profile's from the start (#1210): Player Logistics saves any vehicle with no profile id,
                 // and filling the cargo below gave it a look before the id was set further down, so it saved every
                 // profile-spawned vehicle with cargo and made it again on load
@@ -876,7 +975,7 @@ switch (_operation) do {
                     };
                 };
             };
-            _vehicle setDir _direction;
+            if (_stoodAt isEqualTo []) then { _vehicle setDir _direction };
             // For its first 15 seconds a low gun that tips over anyway is stood level again, facing the same way,
             // on clear ground near where it lies (or where it lies, when there is none)
             if (_isLowGun) then {
@@ -1486,6 +1585,9 @@ switch (_operation) do {
                     // Spawn-clip resolution failed - freeze instead of
                     // letting damage re-engage on a wreck-in-waiting.
                     _v enableSimulationGlobal false;
+                    // its old spot did this to it: next time one is looked for
+                    private _brokenProfile = [ALIVE_profileHandler, "getProfile", _v getVariable ["profileID", ""]] call ALIVE_fnc_profileHandler;
+                    if (!isNil "_brokenProfile" && {"stoodAt" in (_brokenProfile select 1)}) then { [_brokenProfile, "stoodAt", []] call ALIVE_fnc_hashSet };
                     if ((!isNil "ALiVE_sys_profile_debug" && {ALiVE_sys_profile_debug})
                         && {!isNil "ALiVE_vehicleSpawn_debug" && {ALiVE_vehicleSpawn_debug}}) then {
                         ["[ALiVE VehSpawn DEBUG] FROZEN class=%1 pos=%2 spawnPos=%3 damage=%4 drift=%5 speed=%6 belowTerrain=%7 (post-settle clip detected, scheduling despawn)",
@@ -1660,6 +1762,15 @@ switch (_operation) do {
                         ["needReload", needReload _vehicle],
                         ["vehicle", objNull]
                     ]] call ALIVE_fnc_hashSetMany;
+                    // one that had a spot of its own keeps it, or the one it was moved to, and its profile waits there (#1350)
+                    if ([_logic, "stoodAt", []] call ALIVE_fnc_hashGet isNotEqualTo []) then {
+                        private _keptSpot = [_logic, "keepSpot", _vehicle] call MAINCLASS;
+                        [_logic, "stoodAt", _keptSpot] call ALIVE_fnc_hashSet;
+                        if (_keptSpot isNotEqualTo []) then {
+                            [_logic, "position", +(_keptSpot select 0)] call MAINCLASS;
+                            [_logic, "despawnPosition", +(_keptSpot select 0)] call ALIVE_fnc_hashSet;
+                        };
+                    };
 
                     // its inventory, when players changed it or one was kept before (#1202): it comes back when it next spawns
                     if (!_pending) then {

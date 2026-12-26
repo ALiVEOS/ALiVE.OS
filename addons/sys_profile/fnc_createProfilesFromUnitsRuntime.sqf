@@ -398,6 +398,7 @@ _vehicleCount = 0;
             [_profileVehicle, "fuel", fuel _vehicle] call ALIVE_fnc_profileVehicle;
             [_profileVehicle, "ammo", _vehicle call ALIVE_fnc_vehicleGetAmmo] call ALIVE_fnc_profileVehicle;
             [_profileVehicle, "keepInventory", _vehicle] call ALIVE_fnc_profileVehicle; // #1350
+            [_profileVehicle, "stoodAt", [_profileVehicle, "readSpot", _vehicle] call ALIVE_fnc_profileVehicle] call ALIVE_fnc_hashSet; // #1350
             // #460 / #441 - snapshot the pylon loadout while the airframe is still
             // live, so a custom Arsenal loadout survives virtualisation (sys_profile
             // reapplies it on each spawn). Air only; skipped when there are no pylons.
