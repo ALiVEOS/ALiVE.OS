@@ -103,6 +103,12 @@ PREPMAIN(ZEUSinit);
     [{ ["attach", [group _this]] call ALiVE_fnc_lambs }, _unit, 2] call CBA_fnc_waitAndExecute;
 }, true] call CBA_fnc_addClassEventHandler;
 
+// Tanks stay on the server (#1354, see fnc_AI_Distributor). ACE's own headless transfer passes over a group with a man in a
+// vehicle that carries this mark, so every tank gets it as it is made.
+if (isServer) then {
+    ["Tank", "initPost", { (_this select 0) setVariable ["acex_headless_blacklist", true] }, true, [], true] call CBA_fnc_addClassEventHandler;
+};
+
 // A man moved to a headless client while he sits in a land vehicle can keep, on that machine, the place he was at when
 // he was moved: he rides along with the vehicle, but when he gets out he is standing where the vehicle was then,
 // hundreds of metres back. Where he arrives aboard, that place is noted; a man who gets out there (within 20 m) while

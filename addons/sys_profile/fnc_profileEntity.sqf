@@ -1601,6 +1601,13 @@ switch(_operation) do {
 
             private _sideObject = [_side] call ALIVE_fnc_sideTextToObject;
             private _group = createGroup _sideObject;
+            // the AI Distributor leaves the group on this machine until its men and vehicles are all made (#1354).
+            // The mark comes off at the end; should the making break off before that, it runs out by itself: 2 minutes and
+            // three times what Smooth Spawn takes for the men
+            _group setVariable ["ALiVE_profileSpawning", time + 120 + 3 * (count _unitClasses) * ALiVE_smoothSpawn];
+            // ACE's own headless transfer looks at its own mark only
+            private _aceHold = _vehiclesInCommandOf isNotEqualTo [];
+            if (_aceHold) then { _group setVariable ["acex_headless_blacklist", true] };
             // the group's opt-outs from other AI mods go on before its first unit: A3 Command takes over any group it finds
             // without its flag and turns off attacking on its own, and spawning the units can give it that moment (NUC 20 Nov,
             // 7 of 42 groups); the guard runs again once the units are in, for their own flags
@@ -1996,6 +2003,10 @@ switch(_operation) do {
                 _group setVariable ["ALiVE_AIB_eligible", true, true];
                 ["attach", [_group]] call ALiVE_fnc_AIBehaviour;
             };
+
+            // all made and set up: from here on the group may move to a headless client
+            _group setVariable ["ALiVE_profileSpawning", nil];
+            if (_aceHold) then { _group setVariable ["acex_headless_blacklist", nil] };
 
             // --- onEachSpawn hook ---
             // Run mission-maker code on each spawned unit.

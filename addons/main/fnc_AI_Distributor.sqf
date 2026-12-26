@@ -61,7 +61,7 @@ waituntil {time > 0};
 // ACE now ships its headless transfer as ace_headless (it was acex_headless); both still read
 // acex_headless_enabled and acex_headless_blacklist. With ACE's transfer on, ALiVE stands down,
 // and instead keeps ACE's blacklist set on what ALiVE itself keeps off headless clients:
-// units marked ALiVE_ignore_HC, Combat Support vehicles and the air tasking module's aircraft and
+// units marked ALiVE_ignore_HC, tank crews (#1354), Combat Support vehicles and the air tasking module's aircraft and
 // crews, which ACE would otherwise move.
 if (isClass(configFile >> "CfgPatches" >> "acex_headless") || {isClass(configFile >> "CfgPatches" >> "ace_headless")}) then {
     waitUntil {!isNil "acex_headless_enabled"};
@@ -75,7 +75,8 @@ if (isClass(configFile >> "CfgPatches" >> "acex_headless") || {isClass(configFil
                         private _keep = (_x getVariable ["ALiVE_ignore_HC", false]) isEqualTo true
                             || {((vehicle _x) getVariable ["ALiVE_CombatSupport", false]) isEqualTo true}
                             || {(_x getVariable ["ALiVE_mil_ato_crew", false]) isEqualTo true}
-                            || {((vehicle _x) getVariable ["ALiVE_mil_ato_tail", ""]) isNotEqualTo ""};
+                            || {((vehicle _x) getVariable ["ALiVE_mil_ato_tail", ""]) isNotEqualTo ""}
+                            || {([vehicle _x, assignedVehicle _x] findIf { alive _x && {_x isKindOf "Tank"} }) > -1};
                         private _ours = _x getVariable ["ALiVE_aceBlacklisted", false];
                         if (_keep && {!(_x getVariable ["acex_headless_blacklist", false])}) then {
                             _x setVariable ["acex_headless_blacklist", true, true];
@@ -108,12 +109,24 @@ GVAR(AI_DISTRIBUTOR) = [_interval] spawn {
     // The air tasking module's aircraft stay on the server with their crews: it orders them
     // from there, and a crew moved to a headless client took the aircraft with it, so every
     // order was refused from then on and the aircraft flew no more sorties
+    //
+    // A group with tanks stays on the server for good (#1354): on a headless client a tank standing still can be thrown into
+    // the air or wrecked within half a minute of the move, with nothing near it that explains it. On the server that didn't
+    // happen. It stays for 2 minutes after its last man was in a tank or assigned to one, so a crew that got out for a
+    // moment doesn't take its tank along after all. A group the profile system is still making waits too, because its tanks
+    // may not be there yet.
+    private _fnc_tanks = {
+        if ((units _this) findIf { alive _x && {([vehicle _x, assignedVehicle _x] findIf { alive _x && {_x isKindOf "Tank"} }) > -1} } > -1) then {
+            _this setVariable ["ALiVE_HC_tankAt", time];
+        };
+        (_this getVariable ["ALiVE_profileSpawning", -1]) > time || {time - (_this getVariable ["ALiVE_HC_tankAt", -1e9]) < 120}
+    };
     private _fnc_eligible = {
         // a group just sent may still read as local for a moment, so it is not sent twice; a new one
         // waits 15 seconds from when it was first seen, so the profile system or CQB have made all its
         // men and set them up before it moves
         (local _this) && {time - (_this getVariable ["ALiVE_HC_sentAt", -1e9]) > 30}
-        && {time - (_this getVariable ["ALiVE_HC_seenAt", 1e9]) >= 15} && { { (alive _x) && { !((vehicle _x) getVariable ["ALiVE_CombatSupport", false])} && {!(_x getVariable ["ALiVE_ignore_HC", false])}
+        && {time - (_this getVariable ["ALiVE_HC_seenAt", 1e9]) >= 15} && {!(_this call _fnc_tanks)} && { { (alive _x) && { !((vehicle _x) getVariable ["ALiVE_CombatSupport", false])} && {!(_x getVariable ["ALiVE_ignore_HC", false])}
             && {!(_x getVariable ["ALiVE_mil_ato_crew", false])} && {((vehicle _x) getVariable ["ALiVE_mil_ato_tail", ""]) isEqualTo ""}} count (units _this) > 0}
     };
     private _fnc_note = {
