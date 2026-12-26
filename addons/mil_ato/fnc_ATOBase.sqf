@@ -1382,6 +1382,10 @@ switch(_operation) do {
         private _restored = [];
         if (_failed isEqualTo "" && {[_place] call ALIVE_fnc_isHash}) then {
             [_logic] call _fnc_waitUnpaused;
+            // The places kept for vehicles on a Vehicle Respawn module are listed in main's XEH_postInit, which runs once
+            // every module has started. Put back before that, an aircraft could be given one of them again.
+            private _spotsBy = diag_tickTime + 120;
+            waitUntil { sleep 0.5; !isNil "ALiVE_respawnSpots" || {diag_tickTime > _spotsBy} };
             private _r = [_place, "restoreAll"] call ALIVE_fnc_ATOPlace;
             if (!isNil "_r" && {_r isEqualType []} && {count _r >= 3} && {((_r select [0, 3]) findIf { !(_x isEqualType []) }) == -1}) then {
                 _restored = (_r select 0) + (_r select 1) + (_r select 2);
