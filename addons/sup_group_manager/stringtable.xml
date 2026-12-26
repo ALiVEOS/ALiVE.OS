@@ -655,6 +655,24 @@
     <Portuguese>Seus soldados salvos: %1. %2 lidera o seu grupo, por isso eles estão esperando por você. Lidere um grupo e eles voltam. Para liderar o seu agora, segure a ação "Liderar o seu próprio grupo".</Portuguese>
     <Russian>Ваши сохранённые солдаты: %1. Вашей группой командует %2, поэтому они ждут вас. Возглавьте группу, и они вернутся. Чтобы возглавить свою сейчас, удерживайте действие «Возглавить свою группу».</Russian>
 </Key>
+<Key ID="STR_ALIVE_RECRUIT_UI_NO_ROOM">
+    <English>No room for this vehicle nearby: buildings, trees or vehicles are in the way. Clear some space, or ask the mission maker for a spawn point on open ground.</English>
+    <Chinesesimp>附近没有放置该载具的空间：被建筑、树木或其他载具挡住了。请清出空间，或请任务制作者在空地上设置出生点。</Chinesesimp>
+    <Chinese>附近沒有放置該載具的空間：被建築、樹木或其他載具擋住了。請清出空間，或請任務製作者在空地上設置出生點。</Chinese>
+    <Spanish>No hay sitio cerca para este vehículo: lo impiden edificios, árboles u otros vehículos. Despeja espacio o pide al creador de la misión un punto de aparición en terreno abierto.</Spanish>
+    <French>Pas de place à proximité pour ce véhicule: des bâtiments, des arbres ou d'autres véhicules gênent. Faites de la place ou demandez au créateur de la mission un point d'apparition en terrain dégagé.</French>
+    <Portuguese>Não há espaço por perto para este veículo: há prédios, árvores ou veículos no caminho. Libere espaço ou peça ao criador da missão um ponto de surgimento em terreno aberto.</Portuguese>
+    <Russian>Рядом нет места для этой машины: мешают здания, деревья или другая техника. Освободите место или попросите автора миссии поставить точку появления на открытой местности.</Russian>
+</Key>
+<Key ID="STR_ALIVE_RECRUIT_UI_NO_WATER">
+    <English>No water deep enough for this boat nearby. Ask the mission maker for a spawn point on the water.</English>
+    <Chinesesimp>附近没有足够深的水域放置这艘船。请任务制作者在水上设置出生点。</Chinesesimp>
+    <Chinese>附近沒有足夠深的水域放置這艘船。請任務製作者在水上設置出生點。</Chinese>
+    <Spanish>No hay agua lo bastante profunda cerca para este barco. Pide al creador de la misión un punto de aparición en el agua.</Spanish>
+    <French>Pas d'eau assez profonde à proximité pour ce bateau. Demandez au créateur de la mission un point d'apparition sur l'eau.</French>
+    <Portuguese>Não há água funda o bastante por perto para este barco. Peça ao criador da missão um ponto de surgimento na água.</Portuguese>
+    <Russian>Рядом нет достаточно глубокой воды для этой лодки. Попросите автора миссии поставить точку появления на воде.</Russian>
+</Key>
 <Key ID="STR_ALIVE_RECRUIT_UI_VEH_NONE">
     <English>That vehicle isn't available.</English>
     <Chinesesimp>该载具不可用。</Chinesesimp>

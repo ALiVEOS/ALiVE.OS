@@ -11,7 +11,7 @@ offer; with Interface set to Actions each one gets its own "Recruit" action inst
 
 A soldier joins the player's own group, until the group reaches the module's size cap.
 Only a player who leads their group can recruit soldiers (#1352); anyone can take a vehicle.
-A vehicle comes empty, up to the module's vehicle allowance per player. Both appear at
+A vehicle comes empty, where there is room for it (#1353), up to the module's vehicle allowance per player. Both appear at
 one of the module's spawn points (marker names or object names; an object gives its own
 height, so a ship's deck or a rooftop works, and a marker can be given a height), or
 beside the recruiting object when there are none. The module's code runs on each one,
@@ -260,6 +260,14 @@ ALiVE_fnc_recruitApplyTemplate = {
     };
 };
 
+// A recruited vehicle takes damage again 10 seconds after it was made (#1353). On the server, so it also ends when the
+// buyer has dropped out, and on every machine, since the vehicle can have changed hands and each keeps its own mark
+ALiVE_fnc_recruitVehicleGuard = {
+    params ["_veh"];
+    sleep 10;
+    if (!isNull _veh) then { [_veh, true] remoteExecCall ["allowDamage", 0] };
+};
+
 if (!hasInterface) exitWith {};
 
 if (isNil "ALiVE_fnc_recruitAsk") then {
@@ -333,6 +341,79 @@ ALiVE_fnc_recruitClasses = {
     _classes
 };
 
+// A clear spot for a recruited vehicle near a position (#1353): room all round for its real size, on ground that isn't
+// steep, away from buildings, walls, trees, placed objects, vehicles and people. Tried in rings from _from metres past
+// its own size out to _to. Returns the spot on the ground, [] when there is none. (scheduled callers)
+ALiVE_fnc_recruitVehicleSpot = {
+    params ["_centre", "_class", "_from", "_to"];
+    _centre = [_centre select 0, _centre select 1, 0];
+    private _ship = _class isKindOf "Ship";
+    // how far its body reaches from the point it is placed by, whichever way it faces: for many vehicles that point isn't
+    // the middle, so half the length is too little and the back ended up in a wall. Measured once for each class
+    if (isNil "ALiVE_recruitReach") then { ALiVE_recruitReach = createHashMap };
+    private _r = ALiVE_recruitReach getOrDefault [_class, 0];
+    if (_r <= 0) then {
+        private _one = _class createVehicleLocal [0, 0, 2000];
+        (boundingBoxReal _one) params ["_mn", "_mx"];
+        _r = sqrt (((abs (_mn select 0)) max (abs (_mx select 0))) ^ 2 + ((abs (_mn select 1)) max (abs (_mx select 1))) ^ 2);
+        if (isNull _one) then { _r = 8 } else { deleteVehicle _one; ALiVE_recruitReach set [_class, _r] };
+    };
+    _r = (_r max 2) + 0.5;
+    private _terrain = ["BUILDING", "HOUSE", "CHURCH", "CHAPEL", "BUNKER", "FORTRESS", "FOUNTAIN", "VIEW-TOWER", "LIGHTHOUSE", "FUELSTATION", "HOSPITAL", "BUSSTOP", "TRANSMITTER", "STACK", "RUIN", "TOURISM", "WATERTOWER", "WALL", "FENCE", "ROCK", "ROCKS", "POWER LINES", "POWERSOLAR", "POWERWAVE", "POWERWIND", "SHIPWRECK", "QUAY", "HIDE"];
+    // whether a thing's outline comes closer to the spot than _r, measured in the thing's own directions
+    private _inWay = {
+        params ["_o", "_p"];
+        if (isObjectHidden _o || {_o isKindOf "Logic"} || {_o isKindOf "Animal"} || {_o isKindOf "WeaponHolder"} || {((getModelInfo _o) select 0) == ""}) exitWith { false };
+        (boundingBoxReal _o) params ["_min", "_max"];
+        // flat things, a helipad or a marking on the ground, are no obstacle
+        if ((_max select 2) - (_min select 2) <= 0.3) exitWith { false };
+        private _m = _o worldToModel _p;
+        private _dx = (((_min select 0) - (_m select 0)) max ((_m select 0) - (_max select 0))) max 0;
+        private _dy = (((_min select 1) - (_m select 1)) max ((_m select 1) - (_max select 1))) max 0;
+        _dx * _dx + _dy * _dy < _r * _r
+    };
+    // things are looked up round each spot, by their middle. The few longer than 24 m, which that could miss, are kept
+    // here. Many of a base's sandbags, barriers and crates belong to no kind the terrain lists know, so all are looked
+    // at; of those only a very long one, a runway or a pier, is left out
+    private _named = nearestTerrainObjects [_centre, _terrain, _to + 60, false, true];
+    private _soft = ["TREE", "SMALL TREE", "BUSH", "MAIN ROAD", "ROAD", "TRACK", "TRAIL"];
+    private _long = ((nearestObjects [_centre, [], _to + 60, true]) apply { [_x, ((boundingBoxReal _x) select 2) / 2] }) select { (_x select 1) > 12 };
+    if (_long isNotEqualTo []) then {
+        private _no = nearestTerrainObjects [_centre, _soft, _to + 60, false, true];
+        _long = _long select { !((_x select 0) in _no) && {(_x select 1) < 20 || {typeOf (_x select 0) != ""} || {(_x select 0) in _named}} };
+    };
+    private _clear = {
+        params ["_p"];
+        if ((surfaceIsWater _p) isNotEqualTo _ship) exitWith { false };
+        // deep enough to float in
+        if (_ship && {getTerrainHeightASL _p > -1.5}) exitWith { false };
+        if (!_ship && {(surfaceNormal _p) select 2 < 0.95}) exitWith { false };
+        // trees are measured from the trunk, everything else by its outline
+        if ((nearestTerrainObjects [_p, ["TREE", "SMALL TREE"], _r + 0.5, false, true]) isNotEqualTo []) exitWith { false };
+        private _near = (nearestObjects [_p, [], _r + 12, true]) - (nearestTerrainObjects [_p, _soft, _r + 14, false, true]);
+        if ((_near findIf { ((boundingBoxReal _x) select 2) <= 24 && {[_x, _p] call _inWay} }) >= 0) exitWith { false };
+        (_long findIf { (_x select 0) distance2D _p < _r + (_x select 1) && {[_x select 0, _p] call _inWay} }) < 0
+    };
+    private _spot = [];
+    private _d = [_from + _r, 0] select (_from == 0);
+    while { _spot isEqualTo [] && {_d <= _to} } do {
+        private _turn = random 360;
+        // finer steps close by, wider ones past 50 m
+        private _step = [6, 3] select (_d < 50);
+        private _steps = if (_d == 0) then { 1 } else { 8 max ceil (_d * 6.28 / (_step + 2)) };
+        for "_i" from 0 to (_steps - 1) do {
+            private _p = _centre getPos [_d, _turn + _i * 360 / _steps];
+            _p set [2, 0];
+            if ([_p] call _clear) exitWith { _spot = _p };
+        };
+        _d = _d + _step;
+    };
+    if (_spot isEqualTo []) then {
+        ["ALiVE Recruitment: no room for a %1 (%2 m clear needed all round) within %3 m of %4", _class, _r toFixed 1, _to, mapGridPosition _centre] call ALiVE_fnc_dump;
+    };
+    _spot
+};
+
 // Where a recruit appears: a random spawn point, or beside the recruiting object.
 // Returns [position ASL, direction, exact] - exact when the point gives its own height.
 ALiVE_fnc_recruitSpawnPos = {
@@ -367,14 +448,24 @@ ALiVE_fnc_recruitSpawnPos = {
         (selectRandom _candidates) params ["_pos", "_dir", "_exact"];
         if (_pos isEqualTo []) exitWith { [[], 0, true] };
         if (_exact) exitWith { [_pos, _dir, true] };
-        private _free = (ASLToAGL _pos) findEmptyPosition [0, [8, 40] select _isVehicle, [_class, "B_Soldier_F"] select !_isVehicle];
+        if (_isVehicle) exitWith {
+            // this marker, then the others: the nearest clear spot to the first that has one
+            private _spot = [];
+            {
+                if (_spot isEqualTo [] && {!(_x select 2)}) then {
+                    private _free = [ASLToAGL (_x select 0), _class, 0, 100] call ALiVE_fnc_recruitVehicleSpot;
+                    if (_free isNotEqualTo []) then { _spot = [AGLToASL _free, _x select 1, false] };
+                };
+            } forEach ([[_pos, _dir, false]] + (_candidates select { !((_x select 0) isEqualTo _pos) }));
+            if (_spot isEqualTo []) then { [[], 0, false] } else { _spot }
+        };
+        private _free = (ASLToAGL _pos) findEmptyPosition [0, 8, "B_Soldier_F"];
         if (_free isEqualTo []) then { _free = ASLToAGL _pos };
         [AGLToASL _free, _dir, false]
     };
     if (_isVehicle) exitWith {
-        private _free = (getPosATL _object) findEmptyPosition [8, 50, _class];
-        if (_free isEqualTo []) then { _free = (getPosATL _object) getPos [12, random 360] };
-        [AGLToASL _free, random 360, false]
+        private _free = [getPosATL _object, _class, 4, 150] call ALiVE_fnc_recruitVehicleSpot;
+        [if (_free isEqualTo []) then { [] } else { AGLToASL _free }, random 360, false]
     };
     [AGLToASL ((getPosATL _object) getPos [3 + random 2, random 360]), random 360, false]
 };
@@ -551,18 +642,32 @@ ALiVE_fnc_recruitVehicle = {
     private _have = count (call ALiVE_fnc_recruitVehiclesOwned);
     if (_have >= _maxVeh) exitWith { [localize "STR_ALIVE_RECRUIT", format [localize "STR_ALIVE_RECRUIT_UI_VEH_FULL", _have, _maxVeh]] call ALIVE_fnc_sendHint; false };
     if (time < (player getVariable ["ALiVE_recruitNext", 0])) exitWith { [localize "STR_ALIVE_RECRUIT", localize "STR_ALIVE_RECRUIT_UI_WAIT"] call ALIVE_fnc_sendHint; false };
+    // looking for a spot takes a moment: a second click meanwhile must not order a second vehicle
+    player setVariable ["ALiVE_recruitNext", time + 30];
     ([_object, _settings, true, _class] call ALiVE_fnc_recruitSpawnPos) params ["_pos", "_dir", "_exact"];
-    if (_pos isEqualTo []) exitWith { [localize "STR_ALIVE_RECRUIT", localize "STR_ALIVE_RECRUIT_UI_SPAWN_TAKEN"] call ALIVE_fnc_sendHint; false };
+    if (_pos isEqualTo []) exitWith { player setVariable ["ALiVE_recruitNext", 0]; [localize "STR_ALIVE_RECRUIT", localize (if (_exact) then { "STR_ALIVE_RECRUIT_UI_SPAWN_TAKEN" } else { ["STR_ALIVE_RECRUIT_UI_NO_ROOM", "STR_ALIVE_RECRUIT_UI_NO_WATER"] select (_class isKindOf "Ship") })] call ALIVE_fnc_sendHint; false };
     player setVariable ["ALiVE_recruitNext", time + 5];
     private _cost = (_settings param [16, createHashMap]) getOrDefault [toLower _class, _settings param [11, 0]];
     if !([_cost] call ALiVE_fnc_recruitPay) exitWith { false };
+    // paying waits for the server, and another player's vehicle may stand there by now
+    if (!_exact && {_cost > 0} && {((ASLToAGL _pos) nearEntities [["LandVehicle", "Air", "Ship"], (sizeOf _class) / 2 + 3]) isNotEqualTo []}) then {
+        ([_object, _settings, true, _class] call ALiVE_fnc_recruitSpawnPos) params ["_pos2", "_dir2", "_exact2"];
+        _pos = _pos2; _dir = _dir2; _exact = _exact2;
+    };
+    if (_pos isEqualTo []) exitWith {
+        [-_cost] call ALiVE_fnc_recruitAsk;
+        [localize "STR_ALIVE_RECRUIT", localize (if (_exact) then { "STR_ALIVE_RECRUIT_UI_SPAWN_TAKEN" } else { ["STR_ALIVE_RECRUIT_UI_NO_ROOM", "STR_ALIVE_RECRUIT_UI_NO_WATER"] select (_class isKindOf "Ship") })] call ALIVE_fnc_sendHint; false
+    };
     private _veh = createVehicle [_class, [0, 0, 1000 + random 500], [], 0, "CAN_COLLIDE"];
     if (isNull _veh) exitWith {
         if (_cost > 0) then { [-_cost] call ALiVE_fnc_recruitAsk };
         [localize "STR_ALIVE_RECRUIT", localize "STR_ALIVE_RECRUIT_UI_VEH_NONE"] call ALIVE_fnc_sendHint; false
     };
+    // no damage while it settles on the ground (#1353)
+    _veh allowDamage false;
     _veh setDir _dir;
     _veh setPosASL _pos;
+    if (!_exact && {!surfaceIsWater _pos}) then { _veh setVectorUp surfaceNormal _pos };
     _veh setVelocity [0, 0, 0];
     // the synced vehicle's own paint
     [_veh, _template] call ALiVE_fnc_recruitApplyTemplate;
@@ -592,9 +697,19 @@ ALiVE_fnc_recruitVehicle = {
             [ALiVE_SYS_LOGISTICS, "keep", [_this]] call ALIVE_fnc_logistics;
         };
     };
+    // the module's code can make it invulnerable for good, and then it stays so. The server ends the protection, so it
+    // ends when the buyer has dropped out too
+    _veh allowDamage true;
     _veh call _code;
+    if (isDamageAllowed _veh) then {
+        _veh allowDamage false;
+        [_veh] remoteExec ["ALiVE_fnc_recruitVehicleGuard", 2];
+    };
     if (_settings param [12, true]) then { [_veh, _cost, true, _settings param [13, []]] call ALiVE_fnc_recruitDismissAction };
-    [localize "STR_ALIVE_RECRUIT", format [localize "STR_ALIVE_RECRUIT_UI_VEH_READY", _template param [1, getText (configFile >> "CfgVehicles" >> _class >> "displayName")], _have + 1, _maxVeh]] call ALIVE_fnc_sendHint;
+    // where it stands, when that isn't in plain sight
+    private _far = round (player distance2D _veh);
+    private _where = if (_far > 40) then { format ["\n%1 m, %2%3", _far, round (player getDir _veh), toString [176]] } else { "" };
+    [localize "STR_ALIVE_RECRUIT", (format [localize "STR_ALIVE_RECRUIT_UI_VEH_READY", _template param [1, getText (configFile >> "CfgVehicles" >> _class >> "displayName")], _have + 1, _maxVeh]) + _where] call ALIVE_fnc_sendHint;
     true
 };
 
