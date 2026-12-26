@@ -2245,6 +2245,10 @@ switch (_operation) do {
 
              private _buildings = +_mapWrecks;
 
+             //what a Vehicle Respawn module (the game's own) looks after, for the pass below. The sync is held by the module alone
+             private _respawning = [];
+             { { _respawning pushBackUnique (vehicle _x) } forEach (synchronizedObjects _x) } forEach (allMissionObjects "ModuleRespawnVehicle_F");
+
              //reset object state or delete if destroyed, in slices as the matching above
              private _passObjects = _startObjects + _createdObjects;
              _sliceAt = 0;
@@ -2290,6 +2294,15 @@ switch (_operation) do {
                     if (_asset isEqualTo true || {(([_veh] + crew _veh) findIf {
                         _x in _csSynced || {((synchronizedObjects _x) findIf { (toLower typeOf _x) in _csTypes }) > -1}
                     }) > -1}) then { _args = nil };
+
+                    //So is one on a Vehicle Respawn module (or set to respawn by script, which leaves the mark read here).
+                    //The module only acts when a vehicle is destroyed in play: deleted here instead, it never came back,
+                    //and its record deleted it again at every start. The record goes, so it is saved afresh from now on
+                    if (!isNil "_args" && {_veh in _respawning || {!isNil {_veh getVariable "BIS_fnc_moduleRespawnVehicle_data"}}}) then {
+                        ["SYS LOGISTICS - %1 at %2 was lost in an earlier session and is back: a Vehicle Respawn module looks after it", typeOf _veh, mapGridPosition _veh] call ALiVE_fnc_dump;
+                        [_logic,"removeObject",_veh getVariable QGVAR(ID)] call ALiVE_fnc_logistics;
+                        _args = nil;
+                    };
                 };
 
                 if !(isnil "_args") then {

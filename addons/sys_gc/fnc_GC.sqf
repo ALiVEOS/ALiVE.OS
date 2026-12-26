@@ -389,8 +389,14 @@ switch(_operation) do {
                         // Bodies can be deleted by other systems between the
                         // snapshot and this inspection; a stale reference is
                         // simply skipped.
+                        // A wreck the game's Vehicle Respawn module has still
+                        // to replace is left alone: deleted before the module's
+                        // delay is over, the vehicle never came back. The module
+                        // removes the wreck itself, or, set to leave it, marks
+                        // it as replaced and a later sweep takes it.
                         if (
                             !(isNull _candidate) &&
+                            { isNil { _candidate getVariable "BIS_fnc_moduleRespawnVehicle_mpkilled" } || { (_candidate getVariable ["BIS_fnc_moduleRespawnVehicle_respawnStarted", false]) isEqualTo true } } &&
                             { !(_candidate in _sync) } &&
                             { !(_candidate getVariable [QGVAR(IGNORE), false]) } &&
                             { _queue isEqualTo [] || { !(_candidate in _queue) } }
