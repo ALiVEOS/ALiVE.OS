@@ -62,6 +62,9 @@ ARJay & Jman
 #define ML_ESCORT_TAG "-mlescort"
 // in the profile IDs of a delivery's transport helicopter and its crew, which a load has to clear away
 #define ML_TRANSIT_TAG "-mltransit"
+// in the profile IDs of a delivery truck and its driver (#1351): the AI Commander neither counts nor orders the
+// driver (fnc_OPCOM.sqf, "scanTroops", looks for the same text), and a load clears them away
+#define ML_TRUCK_TAG "-mltruck"
 // no escort for a convoy with a shorter trip than this, in metres: it would be there before the helicopter was any use
 #define ML_ESCORT_MIN_TRIP 1500
 #define START_FORCE_STRENGTH_INC_FACTOR "1"
@@ -1528,8 +1531,8 @@ switch(_operation) do {
     // truck is pooled (the caller then leaves it alone). Only a truck still in use, by that delivery when one is
     // named, is sent: a delivery waiting on its other trucks goes over this one every cycle, and by then it may be
     // parked, or carrying the next delivery. [vehicle profile ID, debug, event ID]
-    // The pool itself isn't saved. Saved profiles come back without their busy flag, so after a load the trucks
-    // are ordinary transport for the AI Commander and the pool starts again.
+    // The pool itself isn't saved: after a load its trucks are cleared away with the other delivery trucks ("start",
+    // ML_TRUCK_TAG) and the pool starts again.
     case "truckPoolRelease": {
         _args params ["_vID", ["_dbg", false], ["_evID", ""]];
         private _at = [_logic, "truckPoolFind", _vID] call MAINCLASS;
@@ -1563,9 +1566,22 @@ switch(_operation) do {
             private _e = [ALIVE_profileHandler, "getProfile", _entID] call ALIVE_fnc_profileHandler;
             private _wreck = !isNil "_v" && {private _o = _v select 2 select 10; !isNull _o && {!alive _o}};
             if (isNil "_v" || {isNil "_e"} || {_wreck}) then {
-                // what's left of it: a virtual remnant goes, a spawned driver is free for the commander, a wreck stays
+                // what's left of it: a virtual remnant goes, a spawned driver goes once no player is near, a wreck stays
                 if (!isNil "_e") then {
-                    if (_e select 2 select 1) then { [_e, "busy", false] call ALIVE_fnc_hashSet; [_e, "busyReason", ""] call ALIVE_fnc_hashSet; } else { [_e, "destroy"] call ALIVE_fnc_profileEntity; };
+                    if (_e select 2 select 1) then {
+                        // the commander gives a delivery driver no orders (#1351), so freed they'd stand there for good
+                        [_entID] spawn {
+                            params ["_id"];
+                            private _far = (missionNamespace getVariable ["ALIVE_spawnRadius", 1000]) max 1000;
+                            waitUntil {
+                                sleep 10;
+                                private _p = [ALIVE_profileHandler, "getProfile", _id] call ALIVE_fnc_profileHandler;
+                                isNil "_p" || {!(_p select 2 select 1)} || {([_p select 2 select 2, _far] call ALiVE_fnc_anyPlayersInRange) == 0}
+                            };
+                            private _p = [ALIVE_profileHandler, "getProfile", _id] call ALIVE_fnc_profileHandler;
+                            if (!isNil "_p") then { [_p, "destroy"] call ALIVE_fnc_profileEntity; };
+                        };
+                    } else { [_e, "destroy"] call ALIVE_fnc_profileEntity; };
                 };
                 if (!isNil "_v" && {!_wreck}) then {
                     if (_v select 2 select 1) then {
@@ -5188,6 +5204,84 @@ switch(_operation) do {
                 } forEach _trVehs;
                 if (_trIDs isNotEqualTo []) then {
                     ["ML - %1 transport helicopter(s) left in the air by a reload removed: %2. Set down: %3", count _trVehs, _trIDs, _trDown] call ALiVE_fnc_dump;
+                };
+            };
+
+            // A delivery truck brought back by a reload: its delivery and the wait to remove it aren't saved, so it stood
+            // at the supply point with its driver for good, and the AI Commander took it for a motorised group (#1351).
+            // It goes with its driver; men still aboard get off beside it. It stays when its own driver no longer drives
+            // it (a player has taken it), when a player is in it, and when it has supplies or a player's things in it.
+            // Its IDs carry ML_TRUCK_TAG.
+            if (isNil "ALiVE_ML_trucksCleared") then {
+                ALiVE_ML_trucksCleared = true;
+                private _tkAll = [ALIVE_profileHandler, "getProfiles"] call ALIVE_fnc_profileHandler;
+                private _tkIDs = if (isNil "_tkAll") then { [] } else { (_tkAll select 1) select { (_x find (ML_TRUCK_TAG + "-")) >= 0 } };
+                private _tkDrivers = [];
+                private _tkGone = [];
+                private _tkKept = [];
+                private _tkDown = [];
+                private _tkStay = [];
+                {
+                    private _truckID = _x;
+                    private _truck = [ALIVE_profileHandler, "getProfile", _truckID] call ALIVE_fnc_profileHandler;
+                    if (!isNil "_truck") then {
+                        if (([_truck, "type", ""] call ALIVE_fnc_hashGet) == "entity") then { _tkDrivers pushBack _truckID } else {
+                            private _crewIDs = +([_truck, "entitiesInCommandOf", []] call ALIVE_fnc_hashGet);
+                            private _obj = _truck select 2 select 10;
+                            if (isNil "_obj" || {!(_obj isEqualType objNull)}) then { _obj = objNull };
+                            private _aceCargo = [_truck, "aceCargo", ""] call ALIVE_fnc_hashGet;
+                            private _why = switch (true) do {
+                                case (_crewIDs isEqualTo [] || {(_crewIDs findIf { !(_x in _tkIDs) }) >= 0}): { "not driven by its own driver" };
+                                case (!isNull _obj && {((crew _obj) findIf { isPlayer _x || {isPlayer leader _x} }) >= 0}): { "a player is in it" };
+                                case (([_truck, "cargo", []] call ALIVE_fnc_hashGet) isNotEqualTo []): { "a player's order is in it" };
+                                case ((_aceCargo isEqualType [] && {_aceCargo isNotEqualTo []})
+                                    || {([_truck, "inventory", ""] call ALIVE_fnc_hashGet) isEqualType []}
+                                    || {!isNull _obj && {(_obj getVariable ["ALiVE_SYS_LOGISTICS_CARGO", []]) isNotEqualTo []}}): { "things were put in it" };
+                                default { "" };
+                            };
+                            if (_why != "") then {
+                                _tkKept pushBack [_truckID, _why];
+                                _tkStay append _crewIDs;
+                            } else {
+                                private _at = +(_truck select 2 select 2);
+                                _at = [_at select 0, _at select 1, 0];
+                                {
+                                    private _rider = [ALIVE_profileHandler, "getProfile", _x] call ALIVE_fnc_profileHandler;
+                                    if (!isNil "_rider" && {!(_x in _tkIDs)}) then {
+                                        private _spot = _at getPos [8 + random 12, random 360];
+                                        if (surfaceIsWater _spot) then { _spot = +_at };
+                                        _spot set [2, 0];
+                                        if (_rider select 2 select 1) then {
+                                            { if (!isNull _x && {vehicle _x == _obj}) then { moveOut _x; _x setPosATL _spot; } } forEach (_rider select 2 select 21);
+                                        };
+                                        [_rider, _truck] call ALIVE_fnc_removeProfileVehicleAssignment;
+                                        [_rider, "position", _spot] call ALIVE_fnc_profileEntity;
+                                        [_rider, "despawnPosition", +_spot] call ALIVE_fnc_profileEntity;
+                                        [_rider, "mergePositions"] call ALIVE_fnc_profileEntity;
+                                        _tkDown pushBack _x;
+                                    };
+                                } forEach +([_truck, "entitiesInCargoOf", []] call ALIVE_fnc_hashGet);
+                                _tkGone pushBack _truckID;
+                            };
+                        };
+                    };
+                } forEach _tkIDs;
+                // the drivers, those on foot too, but never one in a player's group
+                {
+                    private _p = [ALIVE_profileHandler, "getProfile", _x] call ALIVE_fnc_profileHandler;
+                    if (!isNil "_p" && {((_p select 2 select 21) findIf { !isNil "_x" && {!isNull _x} && {isPlayer leader _x} }) < 0}) then {
+                        [_p, "destroy"] call ALIVE_fnc_profileEntity;
+                    };
+                } forEach (_tkDrivers - _tkStay);
+                {
+                    private _p = [ALIVE_profileHandler, "getProfile", _x] call ALIVE_fnc_profileHandler;
+                    if (!isNil "_p") then {
+                        [_p, "vehicleAssignments", [] call ALIVE_fnc_hashCreate] call ALIVE_fnc_hashSet;
+                        [_p, "destroy"] call ALIVE_fnc_profileVehicle;
+                    };
+                } forEach _tkGone;
+                if (_tkIDs isNotEqualTo []) then {
+                    ["ML - %1 delivery truck(s) left by a reload removed: %2. Got off: %3. Left alone: %4", count _tkGone, _tkGone, _tkDown, _tkKept] call ALiVE_fnc_dump;
                 };
             };
 
@@ -10758,7 +10852,7 @@ switch(_operation) do {
 
                                         _vehicleClass = selectRandom _transportGroups;
 
-                                        _profiles = [_vehicleClass,_side,_eventFaction,"CAPTAIN",_position,random(360),false,_eventFaction,false,true] call ALIVE_fnc_createProfilesCrewedVehicle; [_profiles] call _fnc_spawnHook;
+                                        _profiles = [_vehicleClass,_side,_eventFaction,"CAPTAIN",_position,random(360),false,_eventFaction + ML_TRUCK_TAG,false,true] call ALIVE_fnc_createProfilesCrewedVehicle; [_profiles] call _fnc_spawnHook;
 
                                         _transportProfiles pushback (_profiles select 0 select 2 select 4);
                                         _transportVehicleProfiles pushback (_profiles select 1 select 2 select 4);
@@ -16096,7 +16190,7 @@ switch(_operation) do {
 
                                         _vehicleClass = selectRandom _transportGroups;
 
-                                        _profiles = [_vehicleClass,_side,_eventFaction,"CAPTAIN",_position,random(360),false,_eventFaction,false,true] call ALIVE_fnc_createProfilesCrewedVehicle; [_profiles] call _fnc_spawnHook;
+                                        _profiles = [_vehicleClass,_side,_eventFaction,"CAPTAIN",_position,random(360),false,_eventFaction + ML_TRUCK_TAG,false,true] call ALIVE_fnc_createProfilesCrewedVehicle; [_profiles] call _fnc_spawnHook;
 
                                         _transportProfiles pushback (_profiles select 0 select 2 select 4);
                                         _transportVehicleProfiles pushback (_profiles select 1 select 2 select 4);
@@ -16450,7 +16544,7 @@ switch(_operation) do {
 
                                     _vehicleClass = selectRandom _transportGroups;
 
-                                    _profiles = [_vehicleClass,_side,_eventFaction,"CAPTAIN",_position,random(360),false,_eventFaction,false,true,_payload] call ALIVE_fnc_createProfilesCrewedVehicle; [_profiles] call _fnc_spawnHook;
+                                    _profiles = [_vehicleClass,_side,_eventFaction,"CAPTAIN",_position,random(360),false,_eventFaction + ML_TRUCK_TAG,false,true,_payload] call ALIVE_fnc_createProfilesCrewedVehicle; [_profiles] call _fnc_spawnHook;
 
                                     _transportProfiles pushback (_profiles select 0 select 2 select 4);
                                     _transportVehicleProfiles pushback (_profiles select 1 select 2 select 4);

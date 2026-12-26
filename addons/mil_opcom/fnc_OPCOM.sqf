@@ -9703,6 +9703,7 @@ switch (_operation) do {
         private _skipVehicle = 0;
         private _skipStationary = 0;
         private _dropGarrison = 0;
+        private _skipDelivery = 0;
         private _arm = [];
         private _air = [];
         private _sea = [];
@@ -9792,6 +9793,12 @@ switch (_operation) do {
                             } forEach +_assignments;
                         };
 
+                        // The driver of a Military Logistics delivery truck is no fighting group (#1351): counted, the trucks
+                        // at a supply point made up for lost infantry and too few reinforcements were asked for, and listed,
+                        // they were sent at the enemy. Their IDs carry ML_TRUCK_TAG (fnc_ML.sqf). Any other group driving
+                        // such a truck still counts.
+                        _assignments = _assignments select { (_x find "-mltruck-") < 0 };
+
                         if ((count (_assignments)) > 0) then {
 
                             // Dont collect vehicles with player profiles assigned
@@ -9844,6 +9851,9 @@ switch (_operation) do {
                     };
 
                     case ("entity") : {
+                        // a delivery truck's driver, on foot too (see the vehicles above)
+                        if ((_x find "-mltruck-") >= 0) exitWith { _skipDelivery = _skipDelivery + 1 };
+
                         _assignments = ([_profile,"vehicleAssignments",["",[],[],nil]] call ALIVE_fnc_hashGet) select 1;
 
                         // A virtual group riding only in the cargo of vehicles nobody drives (a dropped-off or
@@ -9944,13 +9954,13 @@ switch (_operation) do {
         private _startSum = 0; { _startSum = _startSum + _x } forEach _startNow;
         private _countSum = 0; { _countSum = _countSum + _x } forEach _count;
         // logged when a figure changes, not at every scan while they stay the same
-        private _strengthNow = +[_startNow, _count, _skipVehicle, _skipStationary, _dropGarrison];
+        private _strengthNow = +[_startNow, _count, _skipVehicle, _skipStationary, _dropGarrison, _skipDelivery];
         if (([_logic, "strengthLogged", []] call ALiVE_fnc_HashGet) isNotEqualTo _strengthNow) then {
             [_logic, "strengthLogged", _strengthNow] call ALiVE_fnc_HashSet;
-            ["ALiVE OPCOM %1 strength: start %2 %3, now %4 %5, ratio %6. Groups not counted as infantry: %7 listed in a vehicle (counted with it when they drive it), %8 held stationary. Infantry with a garrison order: %9",
+            ["ALiVE OPCOM %1 strength: start %2 %3, now %4 %5, ratio %6. Groups not counted as infantry: %7 listed in a vehicle (counted with it when they drive it), %8 held stationary. Infantry with a garrison order: %9. Delivery truck drivers left out: %10",
                 [_logic,"side",""] call ALiVE_fnc_HashGet, _startSum, _startNow, _countSum, _count,
                 if (_startSum > 0) then { (_countSum / _startSum) toFixed 2 } else { "-" },
-                _skipVehicle, _skipStationary, _dropGarrison] call ALiVE_fnc_dump;
+                _skipVehicle, _skipStationary, _dropGarrison, _skipDelivery] call ALiVE_fnc_dump;
         };
 
         _result = [_inf,_mot,_mech,_arm,_air,_sea,_arty,_AAA];
