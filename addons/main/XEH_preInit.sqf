@@ -883,3 +883,9 @@ if (is3DEN) then {
         }, _this] call CBA_fnc_execNextFrame;
     };
 }] call CBA_fnc_addClassEventHandler;
+
+// RHS holds a vehicle still while its engine starts (about 20 s for an M1A1): it is tied to a hidden object, with a solid one in
+// the same place, and only the machine the engine started on takes them away again. A tank that moved to a headless client in
+// that time was thrown into the air or wrecked (#1354). RHS's own switch turns the delay off on the server and the headless
+// clients, for what the AI drives. A player still has it in a vehicle they drive, and a mission that has set the switch keeps its choice.
+if (!hasInterface && {isNil "RHS_ENGINE_STARTUP_OFF"} && {isClass (configFile >> "CfgVehicles" >> "rhs_collider_simple")}) then { RHS_ENGINE_STARTUP_OFF = true };
