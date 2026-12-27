@@ -1,11 +1,11 @@
-// ALiVE 3 index v3.1, made 2026-11-11 by the ALiVE web indexer, building positions measured
+// ALiVE 3 index v3.1, made 2026-12-27 by the ALiVE web indexer, building positions measured
 private["_worldName"];
 
 _worldName = tolower(worldName);
 
-["SETTING UP MAP: pollo2 (ALiVE 3 index v3.1, 2026-11-11)"] call ALiVE_fnc_dump;
+["SETTING UP MAP: pollo2 (ALiVE 3 index v3.1, 2026-12-27)"] call ALiVE_fnc_dump;
 
-ALiVE_indexVersion = ["3.1", "2026-11-11", "web", true];
+ALiVE_indexVersion = ["3.1", "2026-12-27", "web", true];
 
 ALIVE_Indexing_Blacklist = [];
 ALIVE_militaryBuildingTypes = [];
@@ -34,6 +34,15 @@ ALiVE_mapCompositionType = "Desert";
  if (tolower(_worldName) == "pollo2") then {
     ALIVE_Indexing_Blacklist = ALIVE_Indexing_Blacklist + [
         "ca\misc\empty.p3d",
+        "ca\roads\ces25.p3d",
+        "ca\roads\ces6.p3d",
+        "ca\roads\ces6konec.p3d",
+        "ca\roads\ces_d10 100.p3d",
+        "ca\roads\ces_d10 25.p3d",
+        "ca\roads\ces_d10 50.p3d",
+        "ca\roads\ces_d10 75.p3d",
+        "ca\roads\ces_d25.p3d",
+        "ca\roads\ces_d6.p3d",
         "ca\structures\misc\armory\pneu\pneu.p3d",
         "jbad_misc\billboards\jbad_poster2.p3d",
         "jbad_misc\billboards\jbad_poster5.p3d",
@@ -78,15 +87,6 @@ ALiVE_mapCompositionType = "Desert";
         "ca\buildings\army_hut_storrage.p3d",
         "ca\misc_e\camonet_east_ep1.p3d",
         "ca\misc_e\fort_watchtower_ep1.p3d",
-        "ca\roads\ces25.p3d",
-        "ca\roads\ces6.p3d",
-        "ca\roads\ces6konec.p3d",
-        "ca\roads\ces_d10 100.p3d",
-        "ca\roads\ces_d10 25.p3d",
-        "ca\roads\ces_d10 50.p3d",
-        "ca\roads\ces_d10 75.p3d",
-        "ca\roads\ces_d25.p3d",
-        "ca\roads\ces_d6.p3d",
         "ca\structures\ind_sawmill\ind_illuminanttower.p3d",
         "jbad_misc\misc_com\jbad_com_tower.p3d",
         "jbad_structures\ind\hangar_2\jbad_hangar_2.p3d",
@@ -101,15 +101,6 @@ ALiVE_mapCompositionType = "Desert";
     ];
 
     ALIVE_militaryParkingBuildingTypes = ALIVE_militaryParkingBuildingTypes + [
-        "ca\roads\ces25.p3d",
-        "ca\roads\ces6.p3d",
-        "ca\roads\ces6konec.p3d",
-        "ca\roads\ces_d10 100.p3d",
-        "ca\roads\ces_d10 25.p3d",
-        "ca\roads\ces_d10 50.p3d",
-        "ca\roads\ces_d10 75.p3d",
-        "ca\roads\ces_d25.p3d",
-        "ca\roads\ces_d6.p3d",
         "jbad_structures\ind\hangar_2\jbad_hangar_2.p3d",
         "jbad_structures\mil\jbad_mil_barracks.p3d",
         "jbad_structures\mil\jbad_mil_repair_center.p3d",
@@ -154,15 +145,6 @@ ALiVE_mapCompositionType = "Desert";
         "a3\structures_f\households\slum\slum_house03_f.p3d",
         "ca\buildings2\ind_cementworks\ind_malykomin\ind_malykomin_ruins.p3d",
         "ca\misc\bilboard_revolucion_bez_noh.p3d",
-        "ca\roads\ces25.p3d",
-        "ca\roads\ces6.p3d",
-        "ca\roads\ces6konec.p3d",
-        "ca\roads\ces_d10 100.p3d",
-        "ca\roads\ces_d10 25.p3d",
-        "ca\roads\ces_d10 50.p3d",
-        "ca\roads\ces_d10 75.p3d",
-        "ca\roads\ces_d25.p3d",
-        "ca\roads\ces_d6.p3d",
         "ca\structures\house\a_office01\a_office01_ruins.p3d",
         "ca\structures\ind_quarry\ind_quarry.p3d",
         "ca\structures\nav_boathouse\nav_boathouse_ruins.p3d",
@@ -281,15 +263,6 @@ ALiVE_mapCompositionType = "Desert";
         "a3\structures_f\households\slum\slum_house02_f.p3d",
         "a3\structures_f\households\slum\slum_house03_f.p3d",
         "ca\misc\bilboard_revolucion_bez_noh.p3d",
-        "ca\roads\ces25.p3d",
-        "ca\roads\ces6.p3d",
-        "ca\roads\ces6konec.p3d",
-        "ca\roads\ces_d10 100.p3d",
-        "ca\roads\ces_d10 25.p3d",
-        "ca\roads\ces_d10 50.p3d",
-        "ca\roads\ces_d10 75.p3d",
-        "ca\roads\ces_d25.p3d",
-        "ca\roads\ces_d6.p3d",
         "ca\structures_e\housea\a_mosque_small\a_mosque_small_2_ep1.p3d",
         "ca\structures_e\housec\house_c_11_ep1.p3d",
         "ca\structures_e\housec\house_c_5_dam_ep1.p3d",
