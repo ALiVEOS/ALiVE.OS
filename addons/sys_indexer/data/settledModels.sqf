@@ -1,5 +1,5 @@
 // Generated 2026-12-27 from 238 terrain indexes in addons/main/static: every model at least two indexes list and
-// all of them categorise the same way (4690 models: 2853 categorised, 1837 blacklist only). The in-game indexer
+// all of them categorise the same way (4691 models: 2853 categorised, 1838 blacklist only). The in-game indexer
 // fills these in without asking when its Known Categories setting is Yes. Regenerated, not edited by hand.
 [
     ["3as\3as_environment\cliffs_tatooine\cliff1.p3d", ["ALIVE_Indexing_Blacklist"]],
@@ -2304,6 +2304,7 @@
     ["ca\roads\asfaltka12.p3d", ["ALIVE_Indexing_Blacklist"]],
     ["ca\roads\ces25.p3d", ["ALIVE_Indexing_Blacklist"]],
     ["ca\roads\ces6.p3d", ["ALIVE_Indexing_Blacklist"]],
+    ["ca\roads\ces6konec.p3d", ["ALIVE_Indexing_Blacklist"]],
     ["ca\roads\ces_d10 100.p3d", ["ALIVE_Indexing_Blacklist"]],
     ["ca\roads\ces_d10 25.p3d", ["ALIVE_Indexing_Blacklist"]],
     ["ca\roads\ces_d10 50.p3d", ["ALIVE_Indexing_Blacklist"]],

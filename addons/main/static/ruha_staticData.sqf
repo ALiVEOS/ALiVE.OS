@@ -1,11 +1,11 @@
-// ALiVE 3 index v3.1, made 2026-11-11 by the ALiVE web indexer, building positions measured
+// ALiVE 3 index v3.1, made 2026-12-27 by the ALiVE web indexer, building positions measured
 private["_worldName"];
 
 _worldName = tolower(worldName);
 
-["SETTING UP MAP: ruha (ALiVE 3 index v3.1, 2026-11-11)"] call ALiVE_fnc_dump;
+["SETTING UP MAP: ruha (ALiVE 3 index v3.1, 2026-12-27)"] call ALiVE_fnc_dump;
 
-ALiVE_indexVersion = ["3.1", "2026-11-11", "web", true];
+ALiVE_indexVersion = ["3.1", "2026-12-27", "web", true];
 
 ALIVE_Indexing_Blacklist = [];
 ALIVE_militaryBuildingTypes = [];
@@ -38,6 +38,7 @@ ALiVE_mapCompositionType = "Woodland";
         "ca\roads2\path_1 1000.p3d",
         "ca\roads2\path_15 75.p3d",
         "ca\roads2\path_7 100.p3d",
+        "ca\roads\ces6konec.p3d",
         "ca\structures\misc\armory\pneu\pneu.p3d"
     ];
 
@@ -57,7 +58,6 @@ ALiVE_mapCompositionType = "Woodland";
         "ca\buildings\army_hut_storrage.p3d",
         "ca\buildings\budova4_in.p3d",
         "ca\buildings\hangar_2.p3d",
-        "ca\roads\ces6konec.p3d",
         "ca\roads_e\runway\runway_end09_ep1.p3d",
         "ca\structures_pmc\buildings\bunker\bunker_pmc.p3d"
     ];
@@ -68,8 +68,7 @@ ALiVE_mapCompositionType = "Woodland";
         "a3\structures_f_enoch\industrial\garages\garageoffice_01_f.p3d",
         "a3\structures_f_enoch\military\radar\radar_01_hq_f.p3d",
         "a3\structures_f_exp\infrastructure\airports\airport_02_terminal_f.p3d",
-        "ca\buildings\hangar_2.p3d",
-        "ca\roads\ces6konec.p3d"
+        "ca\buildings\hangar_2.p3d"
     ];
 
     ALIVE_militarySupplyBuildingTypes = ALIVE_militarySupplyBuildingTypes + [
@@ -93,7 +92,6 @@ ALiVE_mapCompositionType = "Woodland";
     ALIVE_airBuildingTypes = ALIVE_airBuildingTypes + [
         "a3\structures_f_exp\infrastructure\airports\airport_02_hangar_left_f.p3d",
         "a3\structures_f_exp\infrastructure\airports\airport_02_hangar_right_f.p3d",
-        "a3\structures_f_exp\infrastructure\runways\runway_01_40m_f.p3d",
         "ca\roads2\runway_poj_t_2.p3d",
         "ca\roads_e\runway\runway_end09_ep1.p3d",
         "ca\roads_e\runway\runway_main_ep1.p3d"
@@ -234,7 +232,7 @@ ALiVE_mapCompositionType = "Woodland";
         "ca\buildings\deutshe_mini.p3d",
         "ca\buildings\dulni_bs.p3d",
         "ca\buildings\dum_mesto2.p3d",
-        "ca\buildings\dum_mesto_in.p3d",
+        "ca\buildings\dum_mesto_in_open.p3d",
         "ca\buildings\dum_rasovna.p3d",
         "ca\buildings\house_y.p3d",
         "ca\buildings\hut06.p3d",
@@ -247,7 +245,6 @@ ALiVE_mapCompositionType = "Woodland";
         "ca\buildings\sara_stodola3.p3d",
         "ca\buildings\sara_zluty_statek_in.p3d",
         "ca\buildings\zalchata.p3d",
-        "ca\roads\ces6konec.p3d",
         "ca\structures\barn_w\barn_w_01.p3d",
         "ca\structures\barn_w\barn_w_01_ruins.p3d",
         "ca\structures\barn_w\barn_w_02.p3d",
@@ -271,7 +268,7 @@ ALiVE_mapCompositionType = "Woodland";
         "a3\structures_f_enoch\civilian\houses\house_2w04_f.p3d",
         "a3\structures_f_enoch\civilian\houses\house_2w05_f.p3d",
         "a3\structures_f_exp\civilian\house_big_03\house_big_03_f.p3d",
-        "ca\buildings\dum_mesto_in.p3d"
+        "ca\buildings\dum_mesto_in_open.p3d"
     ];
 
     ALIVE_civilianPopulationBuildingTypes = ALIVE_civilianPopulationBuildingTypes + [
@@ -345,13 +342,12 @@ ALiVE_mapCompositionType = "Woodland";
         "ca\buildings2\ind_workshop01\ind_workshop01_l.p3d",
         "ca\buildings\bouda2_vnitrek.p3d",
         "ca\buildings\deutshe_mini.p3d",
-        "ca\buildings\dum_mesto_in.p3d",
+        "ca\buildings\dum_mesto_in_open.p3d",
         "ca\buildings\dum_rasovna.p3d",
         "ca\buildings\house_y.p3d",
         "ca\buildings\sara_domek_sedy.p3d",
         "ca\buildings\sara_domek_zluty.p3d",
         "ca\buildings\sara_zluty_statek_in.p3d",
-        "ca\roads\ces6konec.p3d",
         "ca\structures\barn_w\barn_w_01.p3d",
         "ca\structures\barn_w\barn_w_02.p3d",
         "ca\structures\house\housev2\housev2_02_interier.p3d",
