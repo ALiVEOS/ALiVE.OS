@@ -1,4 +1,7 @@
 #include "\x\alive\addons\sys_profile\script_component.hpp"
+// what is in a vehicle's inventory: weapons, magazines, items, backpacks, and what is in its backpacks, uniforms and vests (#1363)
+#define INVENTORY_CONTENTS(VEH) (if (everyContainer VEH isEqualTo [] || {isNil "ALiVE_fnc_logistics"}) then { [] } else { [objNull, "contentsRead", VEH] call ALiVE_fnc_logistics })
+#define INVENTORY_NOW(VEH) [getWeaponCargo VEH, getMagazineCargo VEH, getItemCargo VEH, getBackpackCargo VEH, INVENTORY_CONTENTS(VEH)]
 SCRIPT(profileVehicle);
 
 /* ----------------------------------------------------------------------------
@@ -451,7 +454,12 @@ switch (_operation) do {
                 [_rope, -1, false] call _fnc_count;
             };
         };
-        if (((values _left) findIf { _x != 0 }) > -1) then { [_logic, "inventory", _inventory] call ALIVE_fnc_hashSet };
+        // or something in a backpack, uniform or vest that its class doesn't come with (#1363)
+        private _contents = INVENTORY_CONTENTS(_args);
+        if (_contents isNotEqualTo [] || {((values _left) findIf { _x != 0 }) > -1}) then {
+            [_logic, "inventory", _inventory] call ALIVE_fnc_hashSet;
+            if (_contents isNotEqualTo []) then { [_logic, "inventoryContents", _contents] call ALIVE_fnc_hashSet };
+        };
     };
 
     // Where an empty car, tank or aircraft really stands: [its ATL position, its world position, vectorDir, vectorUp], kept as
@@ -1157,8 +1165,11 @@ switch (_operation) do {
                     { params ["_v", "_t", "_n"]; _v addItemCargoGlobal [_t, _n] },
                     { params ["_v", "_t", "_n"]; _v addBackpackCargoGlobal [_t, _n] }
                 ];
+                // and what was in the backpacks, uniforms and vests (#1363); an older save doesn't have it
+                private _contents = [_logic, "inventoryContents", ""] call ALIVE_fnc_hashGet;
+                if (_contents isEqualType [] && {!isNil "ALiVE_fnc_logistics"}) then { [objNull, "contentsWrite", [_vehicle, _contents]] call ALiVE_fnc_logistics };
             };
-            _inventoryThen = [getWeaponCargo _vehicle, getMagazineCargo _vehicle, getItemCargo _vehicle, getBackpackCargo _vehicle];
+            _inventoryThen = INVENTORY_NOW(_vehicle);
             // ACE still has its rope and spare to add: until it has, a save or a despawn leaves the profile's own
             // inventory and ACE cargo as they are ("despawn" below, and the profile handler's save)
             if (!isNil "ace_towing_fnc_addRopeToVehicle" || {!isNil "ace_cargo_fnc_loadItem"}) then { _vehicle setVariable ["ALiVE_profileInventoryPending", true] };
@@ -1176,7 +1187,7 @@ switch (_operation) do {
                         if (isNull _vehicle) exitWith {};
                         // ACE Repair's spare can come a frame after the rope
                         [{ _this setVariable ["ALiVE_profileInventoryPending", nil] }, _vehicle] call CBA_fnc_execNextFrame;
-                        private _now = [getWeaponCargo _vehicle, getMagazineCargo _vehicle, getItemCargo _vehicle, getBackpackCargo _vehicle];
+                        private _now = INVENTORY_NOW(_vehicle);
                         (_now select 2) params ["_types", "_counts"];
                         (_then select 2) params ["_typesThen", "_countsThen"];
                         // the items without the rope ACE added
@@ -1195,8 +1206,10 @@ switch (_operation) do {
                         if (_kept) then {
                             clearItemCargoGlobal _vehicle;
                             { _vehicle addItemCargoGlobal [_x, _countsLess select _forEachIndex] } forEach _typesLess;
+                            // the uniforms and vests are new ones now: filled again (#1363)
+                            if (!isNil "ALiVE_fnc_logistics") then { [objNull, "contentsWrite", [_vehicle, _now select 4]] call ALiVE_fnc_logistics };
                         } else {
-                            if ([_now select 0, _now select 1, [_typesLess, _countsLess], _now select 3] isEqualTo _then) then {
+                            if ([_now select 0, _now select 1, [_typesLess, _countsLess], _now select 3, _now select 4] isEqualTo _then) then {
                                 _vehicle setVariable ["ALiVE_profileInventoryPrint", hashValue _now];
                             };
                         };
@@ -1774,9 +1787,10 @@ switch (_operation) do {
 
                     // its inventory, when players changed it or one was kept before (#1202): it comes back when it next spawns
                     if (!_pending) then {
-                        private _inventoryNow = [getWeaponCargo _vehicle, getMagazineCargo _vehicle, getItemCargo _vehicle, getBackpackCargo _vehicle];
+                        private _inventoryNow = INVENTORY_NOW(_vehicle);
                         if ("inventory" in (_logic select 1) || {(_vehicle getVariable ["ALiVE_profileInventoryPrint", hashValue _inventoryNow]) != hashValue _inventoryNow}) then {
-                            [_logic, "inventory", _inventoryNow] call ALIVE_fnc_hashSet;
+                            [_logic, "inventory", _inventoryNow select [0, 4]] call ALIVE_fnc_hashSet;
+                            [_logic, "inventoryContents", _inventoryNow select 4] call ALIVE_fnc_hashSet;
                         };
                     };
                 };

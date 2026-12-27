@@ -1,6 +1,8 @@
 #include "\x\alive\addons\sys_logistics\script_component.hpp"
 // cargo, fuel and damage in one value: a save takes an object whose value has changed since it was last saved (#1202)
-#define OBJ_PRINT(OBJ) (hashValue [getItemCargo OBJ, getMagazineCargo OBJ, getWeaponCargo OBJ, getBackpackCargo OBJ, round (fuel OBJ * 100), round (damage OBJ * 100)])
+// what is in its backpacks, uniforms and vests (#1363)
+#define OBJ_CONTENTS(OBJ) (if (everyContainer OBJ isEqualTo []) then { [] } else { [objNull, "contentsRead", OBJ] call ALiVE_fnc_logistics })
+#define OBJ_PRINT(OBJ) (hashValue [getItemCargo OBJ, getMagazineCargo OBJ, getWeaponCargo OBJ, getBackpackCargo OBJ, OBJ_CONTENTS(OBJ), round (fuel OBJ * 100), round (damage OBJ * 100)])
 // the marks Combat Support sets on what its modules list: an Eden vehicle doesn't answer with its sync itself (#1343).
 // Never give it _x: findIf has its own
 #define CS_SYNCED(OBJ) ((["ALiVE_CS_syncedFor", "ALiVE_CS_placedFor_CAS", "ALiVE_CS_placedFor_TRANS", "ALiVE_CS_placedFor_ARTY", "ALiVE_CS_syncedGroup"] findIf { !isNil {OBJ getVariable _x} }) > -1)
@@ -2391,6 +2393,120 @@ switch (_operation) do {
             };
 
             _result = GVAR(STORE);
+        };
+
+        // What is inside the backpacks, uniforms and vests lying in a vehicle or crate (#1363): the game's cargo lists only
+        // name the containers, so a load or a respawn gave them back empty. One entry for each kind that doesn't hold just what
+        // its class comes with: [class, how many, [weapons, magazines, items, backpacks, what is in its own containers]].
+        // Weapons keep their attachments and magazines their rounds. Needs no module, so the profiles call it too.
+        // "contentsRead" takes the object and returns the list; "contentsWrite" takes [object, list], once its cargo is in
+        case "contentsRead";
+        case "contentsWrite": {
+            _result = [];
+            (if (_operation == "contentsRead") then { [_args] } else { _args }) params [["_object", objNull, [objNull]], ["_saved", [], [[]]]];
+            if (isNull _object) exitWith {};
+            if (isNil QGVAR(CONTAINER_OWN)) then { GVAR(CONTAINER_OWN) = createHashMap };
+
+            // [[what, how many], ...], always in the same order, so that two lists can be compared
+            private _fnc_grouped = {
+                private _byText = createHashMap;
+                {
+                    _x params ["_what", "_n"];
+                    if (_n > 0) then {
+                        private _key = toLower str _what;
+                        private _had = _byText getOrDefault [_key, [_what, 0]];
+                        _byText set [_key, [_what, (_had select 1) + _n]];
+                    };
+                } forEach _this;
+                private _keys = keys _byText;
+                _keys sort true;
+                _keys apply { _byText get _x }
+            };
+            private _fnc_pairs = {
+                params ["_types", "_counts"];
+                private _pairs = [];
+                { _pairs pushBack [_x, _counts select _forEachIndex] } forEach _types;
+                _pairs call _fnc_grouped
+            };
+            private _fnc_holds = {
+                params ["_box"];
+                // most are empty, and quick to tell
+                if (weaponsItemsCargo _box isEqualTo [] && {magazinesAmmoCargo _box isEqualTo []} && {getItemCargo _box isEqualTo [[], []]} && {getBackpackCargo _box isEqualTo [[], []]}) exitWith { [[], [], [], [], []] };
+                [
+                    (weaponsItemsCargo _box apply { [_x select [0, 7], 1] }) call _fnc_grouped,
+                    (magazinesAmmoCargo _box apply { [_x select [0, 2], 1] }) call _fnc_grouped,
+                    (getItemCargo _box) call _fnc_pairs,
+                    (getBackpackCargo _box) call _fnc_pairs,
+                    [_box] call _fnc_read
+                ]
+            };
+            // what a new one of this class holds: some backpacks come filled, uniforms and vests never do
+            private _fnc_own = {
+                params ["_class"];
+                private _own = GVAR(CONTAINER_OWN) get (toLower _class);
+                if (isNil "_own") then {
+                    private _cfg = configFile >> "CfgVehicles" >> _class;
+                    private _fnc_list = {
+                        params ["_list", "_entry"];
+                        (configProperties [_cfg >> _list, "isClass _x", true]) apply { [getText (_x >> _entry), getNumber (_x >> "count")] }
+                    };
+                    _own = [
+                        ((["TransportWeapons", "weapon"] call _fnc_list) apply { [[_x select 0, "", "", "", [], [], ""], _x select 1] }) call _fnc_grouped,
+                        ((["TransportMagazines", "magazine"] call _fnc_list) apply { [[_x select 0, getNumber (configFile >> "CfgMagazines" >> (_x select 0) >> "count")], _x select 1] }) call _fnc_grouped,
+                        (["TransportItems", "name"] call _fnc_list) call _fnc_grouped,
+                        (["TransportBackpacks", "backpack"] call _fnc_list) call _fnc_grouped,
+                        []
+                    ];
+                    GVAR(CONTAINER_OWN) set [toLower _class, _own];
+                };
+                _own
+            };
+            private _fnc_read = {
+                params ["_from"];
+                private _found = [];
+                {
+                    _x params ["_class", "_box"];
+                    private _holds = [_box] call _fnc_holds;
+                    private _own = [_class] call _fnc_own;
+                    if (_holds isNotEqualTo _own && {(toLower str _holds) != (toLower str _own)}) then { _found pushBack [[_class, _holds], 1] };
+                } forEach (everyContainer _from);
+                (_found call _fnc_grouped) apply { [(_x select 0) select 0, _x select 1, (_x select 0) select 1] }
+            };
+            if (_operation == "contentsRead") exitWith { _result = [_object] call _fnc_read };
+
+            // an ACRE radio goes in as its base class, as one lying loose does (fnc_setObjectCargo.sqf)
+            private _acre = isClass (configFile >> "CfgPatches" >> "acre_main");
+            private _fnc_write = {
+                params ["_into", "_list"];
+                private _left = createHashMap;
+                {
+                    if (_x isEqualType [] && {count _x == 3}) then {
+                        _x params ["_class", "_n", "_holds"];
+                        private _ofClass = _left getOrDefault [toLower _class, [], true];
+                        for "_i" from 1 to _n do { _ofClass pushBack _holds };
+                    };
+                } forEach _list;
+                // every container, also those the list doesn't name: they hold what their class comes with
+                {
+                    _x params ["_class", "_box"];
+                    private _ofClass = _left getOrDefault [toLower _class, []];
+                    private _holds = if (_ofClass isEqualTo []) then { [_class] call _fnc_own } else { _ofClass deleteAt 0 };
+                    if ((toLower str _holds) != (toLower str ([_box] call _fnc_holds))) then {
+                        clearWeaponCargoGlobal _box; clearMagazineCargoGlobal _box; clearItemCargoGlobal _box; clearBackpackCargoGlobal _box;
+                        _holds params [["_weapons", []], ["_magazines", []], ["_items", []], ["_backpacks", []], ["_inside", []]];
+                        { _box addWeaponWithAttachmentsCargoGlobal _x } forEach _weapons;
+                        { _x params ["_magazine", "_n"]; _box addMagazineAmmoCargo [_magazine select 0, _n, _magazine select 1] } forEach _magazines;
+                        {
+                            _x params ["_item", "_n"];
+                            if (_acre && {_item call acre_api_fnc_isRadio} && {!(_item call acre_api_fnc_isBaseRadio)}) then { _item = _item call acre_api_fnc_getBaseRadio };
+                            _box addItemCargoGlobal [_item, _n];
+                        } forEach _items;
+                        { _box addBackpackCargoGlobal _x } forEach _backpacks;
+                        [_box, _inside] call _fnc_write;
+                    };
+                } forEach (everyContainer _into);
+            };
+            [_object, _saved] call _fnc_write;
         };
 
         // A vehicle's ACE cargo, to save with it (#1186): each virtual item (ACE's spare wheel and the like) as

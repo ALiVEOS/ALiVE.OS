@@ -11,7 +11,7 @@ Parameters:
 ARRAY - select 0: Logistics Cargo (Array)
 ARRAY - select 1: Towed vehicles (Array)
 ARRAY - select 2: Lifted vehicles (Array)
-ARRAY - select 3: Weapons/Magazines/Items/Backpacks (Array)
+ARRAY - select 3: Weapons/Magazines/Items/Backpacks/What is in the containers (Array)
 ARRAY - select 4: Current Ammo (Array)
 
 Returns:
@@ -132,6 +132,11 @@ if (!isNil "_cargoB" && {count _cargoB == 2}) then { _typesWeapons pushBack [_ca
         };
     };
 } foreach _typesWeapons;
+
+// What is inside the backpacks, uniforms and vests, a fifth list since #1363. A save from before has none, and then they
+// stay as the lines above left them
+private _contents = _cargoWMI param [4, nil, [[]]];
+if (!isNil "_contents" && {isServer}) then { [objNull,"contentsWrite",[_input,_contents]] call ALiVE_fnc_logistics };
 
 //Reset non weapons and items (static, boxes, towed vehicles etc.)
 _typesLogistics = [[_cargoR,"stowObject"],[_cargoT,"towObject"],[_cargoL,"liftObject"]];

@@ -1,4 +1,7 @@
 #include "\x\alive\addons\sys_profile\script_component.hpp"
+// what is in a vehicle's inventory: weapons, magazines, items, backpacks, and what is in its backpacks, uniforms and vests (#1363)
+#define INVENTORY_CONTENTS(VEH) (if (everyContainer VEH isEqualTo [] || {isNil "ALiVE_fnc_logistics"}) then { [] } else { [objNull, "contentsRead", VEH] call ALiVE_fnc_logistics })
+#define INVENTORY_NOW(VEH) [getWeaponCargo VEH, getMagazineCargo VEH, getItemCargo VEH, getBackpackCargo VEH, INVENTORY_CONTENTS(VEH)]
 SCRIPT(profileHandler);
 
 /* ----------------------------------------------------------------------------
@@ -1485,11 +1488,13 @@ switch(_operation) do {
                     // its inventory (#1202), read live in the same way; only once players have changed it
                     private _saveInventory = [_profile, "inventory", ""] call ALIVE_fnc_hashGet;
                     if (_settled) then {
-                        private _now = [getWeaponCargo _liveVehicle, getMagazineCargo _liveVehicle, getItemCargo _liveVehicle, getBackpackCargo _liveVehicle];
-                        if (_saveInventory isEqualType [] || {(_liveVehicle getVariable ["ALiVE_profileInventoryPrint", hashValue _now]) != hashValue _now}) then { _saveInventory = _now };
+                        private _now = INVENTORY_NOW(_liveVehicle);
+                        if (_saveInventory isEqualType [] || {(_liveVehicle getVariable ["ALiVE_profileInventoryPrint", hashValue _now]) != hashValue _now}) then { _saveInventory = _now select [0, 4]; _saveContents = _now select 4 };
                     };
                     if (_saveInventory isEqualType []) then {
                         [_exportProfile, "inventory", _saveInventory] call ALIVE_fnc_hashSet;
+                    // and what is in its backpacks, uniforms and vests (#1363)
+                    private _saveContents = [_profile, "inventoryContents", ""] call ALIVE_fnc_hashGet;
                     } else {
                         if ("inventory" in (_exportProfile select 1)) then { [_exportProfile, "inventory"] call ALIVE_fnc_hashRem };
                     };
@@ -1499,6 +1504,11 @@ switch(_operation) do {
                 if([_exportProfile, "_rev"] call ALIVE_fnc_hashGet == "") then {
                     [_exportProfile, "_rev"] call ALIVE_fnc_hashRem;
                 };
+                    if (_saveContents isEqualType [] && {_saveContents isNotEqualTo []}) then {
+                        [_exportProfile, "inventoryContents", _saveContents] call ALIVE_fnc_hashSet;
+                    } else {
+                        if ("inventoryContents" in (_exportProfile select 1)) then { [_exportProfile, "inventoryContents"] call ALIVE_fnc_hashRem };
+                    };
 
                 if([_exportProfile, "_id"] call ALIVE_fnc_hashGet == "") then {
                     [_exportProfile, "_id"] call ALIVE_fnc_hashRem;
@@ -2013,6 +2023,11 @@ switch(_operation) do {
                         if (_importAceCargo isEqualType []) then { [_profileVehicle, "aceCargo", _importAceCargo] call ALIVE_fnc_hashSet };
                     };
 
+                    // and what is in its backpacks, uniforms and vests (#1363)
+                    if ("inventoryContents" in (_profile select 1)) then {
+                        private _importContents = [_profile, "inventoryContents"] call ALIVE_fnc_hashGet;
+                        if (_importContents isEqualType []) then { [_profileVehicle, "inventoryContents", _importContents] call ALIVE_fnc_hashSet };
+                    };
                     if("vehicleAssignmentKeys" in (_profile select 1)) then {
                         [_profileVehicle, "vehicleAssignments", _rebuiltHash] call ALIVE_fnc_hashSet;
                     };

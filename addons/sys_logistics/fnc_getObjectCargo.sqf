@@ -14,7 +14,7 @@ Returns:
 ARRAY - select 0: Logistics Cargo (Array)
 ARRAY - select 1: Towed vehicles (Array)
 ARRAY - select 2: Lifted vehicles (Array)
-ARRAY - select 3: Weapons/Magazines/Items/Backpacks (Array)
+ARRAY - select 3: Weapons/Magazines/Items/Backpacks/What is in the containers (Array)
 ARRAY - select 4: Current Ammo (Array)
 
 See Also:
@@ -49,7 +49,8 @@ _cargo = [];
     _cargo set [_foreachIndex,_cargoIDs];
 } foreach [QGVAR(CARGO),QGVAR(CARGO_TOW),QGVAR(CARGO_LIFT)];
 
-_cargo set [3,[_weapons,_magazines,_items,_backpacks]];
+// and what is inside the backpacks, uniforms and vests among them (#1363)
+_cargo set [3,[_weapons,_magazines,_items,_backpacks,[objNull,"contentsRead",_object] call ALiVE_fnc_logistics]];
 _cargo set [4,_ammo];
 
 _cargo;
