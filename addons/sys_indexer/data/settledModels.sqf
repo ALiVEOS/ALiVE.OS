@@ -1,5 +1,5 @@
 // Generated 2026-12-27 from 237 terrain indexes in addons/main/static: every model at least two indexes list and
-// all of them categorise the same way (4626 models: 2827 categorised, 1799 blacklist only). The in-game indexer
+// all of them categorise the same way (4635 models: 2827 categorised, 1808 blacklist only). The in-game indexer
 // fills these in without asking when its Known Categories setting is Yes. Regenerated, not edited by hand.
 [
     ["3as\3as_environment\cliffs_tatooine\cliff1.p3d", ["ALIVE_Indexing_Blacklist"]],
@@ -2298,9 +2298,18 @@
     ["ca\roads2\runway_poj_t_2.p3d", ["ALIVE_airBuildingTypes", "ALIVE_militaryAirBuildingTypes"]],
     ["ca\roads2\runwayold_40_main.p3d", ["ALIVE_Indexing_Blacklist"]],
     ["ca\roads2\runwayold_80_dirt.p3d", ["ALIVE_airBuildingTypes", "ALIVE_militaryAirBuildingTypes"]],
+    ["ca\roads\asf10 50.p3d", ["ALIVE_Indexing_Blacklist"]],
     ["ca\roads\asf12.p3d", ["ALIVE_Indexing_Blacklist"]],
     ["ca\roads\asfaltka10 50.p3d", ["ALIVE_Indexing_Blacklist"]],
     ["ca\roads\asfaltka12.p3d", ["ALIVE_Indexing_Blacklist"]],
+    ["ca\roads\ces25.p3d", ["ALIVE_Indexing_Blacklist"]],
+    ["ca\roads\ces6.p3d", ["ALIVE_Indexing_Blacklist"]],
+    ["ca\roads\ces_d10 100.p3d", ["ALIVE_Indexing_Blacklist"]],
+    ["ca\roads\ces_d10 25.p3d", ["ALIVE_Indexing_Blacklist"]],
+    ["ca\roads\ces_d10 50.p3d", ["ALIVE_Indexing_Blacklist"]],
+    ["ca\roads\ces_d10 75.p3d", ["ALIVE_Indexing_Blacklist"]],
+    ["ca\roads\ces_d25.p3d", ["ALIVE_Indexing_Blacklist"]],
+    ["ca\roads\ces_d6.p3d", ["ALIVE_Indexing_Blacklist"]],
     ["ca\roads\kr_new_asf_asf_t.p3d", ["ALIVE_Indexing_Blacklist"]],
     ["ca\roads\runway_end0.p3d", ["ALIVE_airBuildingTypes"]],
     ["ca\roads\runway_end128.p3d", ["ALIVE_airBuildingTypes", "ALIVE_militaryAirBuildingTypes"]],
