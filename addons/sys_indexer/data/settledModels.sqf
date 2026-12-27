@@ -1,5 +1,5 @@
-// Generated 2026-12-26 from 233 terrain indexes in addons/main/static: every model at least two indexes list and
-// all of them categorise the same way (4665 models: 2835 categorised, 1830 blacklist only). The in-game indexer
+// Generated 2026-12-27 from 237 terrain indexes in addons/main/static: every model at least two indexes list and
+// all of them categorise the same way (4666 models: 2836 categorised, 1830 blacklist only). The in-game indexer
 // fills these in without asking when its Known Categories setting is Yes. Regenerated, not edited by hand.
 [
     ["3as\3as_environment\cliffs_tatooine\cliff1.p3d", ["ALIVE_Indexing_Blacklist"]],
@@ -3840,6 +3840,7 @@
     ["rhsterracore\addons\rhs_structures_village\village_house_05\rhs_village_house_05_t4_dam.p3d", ["ALIVE_civilianSettlementBuildingTypes"]],
     ["rhsterracore\addons\rhs_structures_village\village_house_05\rhs_village_house_05_t5.p3d", ["ALIVE_civilianSettlementBuildingTypes", "ALIVE_civilianPopulationBuildingTypes"]],
     ["rhsterracore\addons\rhs_structures_village\village_house_05\rhs_village_house_05_t5_dam.p3d", ["ALIVE_civilianSettlementBuildingTypes"]],
+    ["tent\tent_east_o.p3d", ["ALIVE_militaryBuildingTypes"]],
     ["uc\buildings2\shed_small\shed_w03.p3d", ["ALIVE_civilianSettlementBuildingTypes"]],
     ["uc\misc2\bagfencecorner.p3d", ["ALIVE_militaryBuildingTypes"]],
     ["uc\misc2\bagfenceend.p3d", ["ALIVE_militaryBuildingTypes"]],
