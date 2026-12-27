@@ -1,11 +1,11 @@
-// ALiVE 3 index v3.1, made 2026-12-02 by the ALiVE web indexer, building positions measured
+// ALiVE 3 index v3.1, made 2026-12-26 by the ALiVE web indexer, building positions measured
 private["_worldName"];
 
 _worldName = tolower(worldName);
 
-["SETTING UP MAP: vereskovo (ALiVE 3 index v3.1, 2026-12-02)"] call ALiVE_fnc_dump;
+["SETTING UP MAP: vereskovo (ALiVE 3 index v3.1, 2026-12-26)"] call ALiVE_fnc_dump;
 
-ALiVE_indexVersion = ["3.1", "2026-12-02", "web", true];
+ALiVE_indexVersion = ["3.1", "2026-12-26", "web", true];
 
 ALIVE_Indexing_Blacklist = [];
 ALIVE_militaryBuildingTypes = [];
@@ -50,7 +50,10 @@ ALiVE_mapCompositionType = "Woodland";
         "a3\structures_f_enoch\military\domes\domeparts_01_panel_white_stack_f.p3d",
         "a3\structures_f_oldman\decals\decal_roadedge_dirt_01_f.p3d",
         "ca\buildings2\shed_small\shed_m02.p3d",
+        "ca\roads\asf10 100.p3d",
         "ca\roads\asf12.p3d",
+        "ca\roads\asf25.p3d",
+        "ca\roads\asf6.p3d",
         "rhsterracore\addons\rhs_structures_misc\fences\kinder\rhs_fence_02_gate_01.p3d",
         "rhsterracore\addons\rhs_structures_misc\fences\kinder\rhs_fence_02_x3_01.p3d",
         "rhsterracore\addons\rhs_structures_misc\fences\metal\rhs_fence_03_pole_01.p3d",
@@ -207,9 +210,6 @@ ALiVE_mapCompositionType = "Woodland";
         "ca\buildings\army_hut_storrage.p3d",
         "ca\buildings\tents\fortress_02.p3d",
         "ca\misc3\fort_artillery_nest.p3d",
-        "ca\roads\asf10 100.p3d",
-        "ca\roads\asf25.p3d",
-        "ca\roads\asf6.p3d",
         "ca\structures_pmc\buildings\bunker\bunker_pmc.p3d",
         "rhsterracore\addons\rhs_structures_misc_2\garage_military\rhs_garage_military_01.p3d"
     ];
@@ -225,9 +225,6 @@ ALiVE_mapCompositionType = "Woodland";
         "a3\structures_f_enoch\military\radar\radar_01_hq_f.p3d",
         "a3\structures_f_exp\infrastructure\airports\airport_02_terminal_f.p3d",
         "a3\structures_f_exp\military\barracks_01\barracks_01_grey_f.p3d",
-        "ca\roads\asf10 100.p3d",
-        "ca\roads\asf25.p3d",
-        "ca\roads\asf6.p3d",
         "rhsterracore\addons\rhs_structures_misc_2\garage_military\rhs_garage_military_01.p3d"
     ];
 
@@ -419,9 +416,6 @@ ALiVE_mapCompositionType = "Woodland";
         "ca\buildings\sara_stodola2.p3d",
         "ca\buildings\sara_stodola3.p3d",
         "ca\buildings\zastavka_sever.p3d",
-        "ca\roads\asf10 100.p3d",
-        "ca\roads\asf25.p3d",
-        "ca\roads\asf6.p3d",
         "ca\structures\house\a_office01\a_office01.p3d",
         "ca\structures\house\housev2\housev2_03b.p3d",
         "ca\structures\ind_quarry\ind_quarry.p3d",
@@ -556,9 +550,6 @@ ALiVE_mapCompositionType = "Woodland";
         "ca\buildings2\ind_workshop01\ind_workshop01_l.p3d",
         "ca\buildings\sara_stodola.p3d",
         "ca\buildings\sara_stodola2.p3d",
-        "ca\roads\asf10 100.p3d",
-        "ca\roads\asf25.p3d",
-        "ca\roads\asf6.p3d",
         "ca\structures\house\a_office01\a_office01.p3d",
         "ca\structures_e\housea\a_office01\a_office01_ep1.p3d",
         "cup\terrains\cup_terrains_buildings\warehouse\mezzanine\mezzanine_01a.p3d",
