@@ -1,11 +1,11 @@
-// ALiVE 3 index v3.1, made 2026-12-15 by the ALiVE web indexer, building positions measured
+// ALiVE 3 index v3.1, made 2026-12-26 by the ALiVE web indexer, building positions measured
 private["_worldName"];
 
 _worldName = tolower(worldName);
 
-["SETTING UP MAP: avgani (ALiVE 3 index v3.1, 2026-12-15)"] call ALiVE_fnc_dump;
+["SETTING UP MAP: avgani (ALiVE 3 index v3.1, 2026-12-26)"] call ALiVE_fnc_dump;
 
-ALiVE_indexVersion = ["3.1", "2026-12-15", "web", true];
+ALiVE_indexVersion = ["3.1", "2026-12-26", "web", true];
 
 ALIVE_Indexing_Blacklist = [];
 ALIVE_militaryBuildingTypes = [];
@@ -51,6 +51,12 @@ ALiVE_mapCompositionType = "Desert";
         "ca\cti_buildings\cti_hesco_5x.p3d",
         "ca\cti_buildings\cti_sandbags_site.p3d",
         "ca\misc\container.p3d",
+        "ca\roads\ces_d10 100.p3d",
+        "ca\roads\ces_d10 25.p3d",
+        "ca\roads\ces_d10 50.p3d",
+        "ca\roads\ces_d10 75.p3d",
+        "ca\roads\ces_d25.p3d",
+        "ca\roads\ces_d6.p3d",
         "opxbuildings\ruin.p3d",
         "opxmisc\cart.p3d",
         "opxmisc\cart2.p3d",
@@ -90,24 +96,12 @@ ALiVE_mapCompositionType = "Desert";
         "ca\buildings\posed.p3d",
         "ca\buildings\ruins\army_hut2_ruins.p3d",
         "ca\cti_buildings\cti_heliport.p3d",
-        "ca\roads\ces_d10 100.p3d",
-        "ca\roads\ces_d10 25.p3d",
-        "ca\roads\ces_d10 50.p3d",
-        "ca\roads\ces_d10 75.p3d",
-        "ca\roads\ces_d25.p3d",
-        "ca\roads\ces_d6.p3d",
         "opxbuildings\watertower.p3d",
         "opxmisc\guardtower.p3d"
     ];
 
     ALIVE_militaryParkingBuildingTypes = ALIVE_militaryParkingBuildingTypes + [
         "ca\buildings\hangar_2.p3d",
-        "ca\roads\ces_d10 100.p3d",
-        "ca\roads\ces_d10 25.p3d",
-        "ca\roads\ces_d10 50.p3d",
-        "ca\roads\ces_d10 75.p3d",
-        "ca\roads\ces_d25.p3d",
-        "ca\roads\ces_d6.p3d",
         "opxmisc\guardtower.p3d"
     ];
 
@@ -140,9 +134,9 @@ ALiVE_mapCompositionType = "Desert";
         "ca\buildings\dum_istan3_hromada.p3d",
         "ca\buildings\dum_istan3_hromada2.p3d",
         "ca\buildings\dum_mesto3_istan.p3d",
-        "ca\buildings\dum_olez_istan1.p3d",
+        "ca\buildings\dum_olez_istan1_open.p3d",
         "ca\buildings\dum_olez_istan2.p3d",
-        "ca\buildings\dum_olez_istan2_maly.p3d",
+        "ca\buildings\dum_olez_istan2_maly_open.p3d",
         "ca\buildings\garaz.p3d",
         "ca\buildings\house_y.p3d",
         "ca\buildings\hut06.p3d",
@@ -152,12 +146,6 @@ ALiVE_mapCompositionType = "Desert";
         "ca\buildings\ruins\budova3_ruins.p3d",
         "ca\buildings\tovarna1.p3d",
         "ca\buildings\zastavka_sever.p3d",
-        "ca\roads\ces_d10 100.p3d",
-        "ca\roads\ces_d10 25.p3d",
-        "ca\roads\ces_d10 50.p3d",
-        "ca\roads\ces_d10 75.p3d",
-        "ca\roads\ces_d25.p3d",
-        "ca\roads\ces_d6.p3d",
         "opxbuildings\10str.p3d",
         "opxbuildings\14str.p3d",
         "opxbuildings\15str.p3d",
@@ -224,20 +212,14 @@ ALiVE_mapCompositionType = "Desert";
         "ca\buildings\dum_istan2.p3d",
         "ca\buildings\dum_istan3_hromada.p3d",
         "ca\buildings\dum_istan3_hromada2.p3d",
-        "ca\buildings\dum_olez_istan1.p3d",
-        "ca\buildings\dum_olez_istan2_maly.p3d",
         "ca\buildings\house_y.p3d",
         "ca\buildings\podesta_1_stairs4.p3d",
-        "ca\roads\ces_d10 100.p3d",
-        "ca\roads\ces_d10 25.p3d",
-        "ca\roads\ces_d10 50.p3d",
-        "ca\roads\ces_d10 75.p3d",
-        "ca\roads\ces_d25.p3d",
-        "ca\roads\ces_d6.p3d",
         "opxbuildings\block10.p3d",
         "opxbuildings\hut7.p3d",
         "opxbuildings\policestation.p3d",
-        "opxbuildings\villa.p3d"
+        "opxbuildings\villa.p3d",
+        "ca\buildings\dum_olez_istan1_open.p3d",
+        "ca\buildings\dum_olez_istan2_maly_open.p3d"
     ];
 
     ALIVE_civilianCommsBuildingTypes = ALIVE_civilianCommsBuildingTypes + [
