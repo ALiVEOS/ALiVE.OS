@@ -1,11 +1,11 @@
-// ALiVE 3 index v3.1, made 2026-10-05 by the ALiVE web indexer, building positions measured
+// ALiVE 3 index v3.1, made 2026-12-26 by the ALiVE web indexer, building positions measured
 private["_worldName"];
 
 _worldName = tolower(worldName);
 
-["SETTING UP MAP: saralite (ALiVE 3 index v3.1, 2026-10-05)"] call ALiVE_fnc_dump;
+["SETTING UP MAP: saralite (ALiVE 3 index v3.1, 2026-12-26)"] call ALiVE_fnc_dump;
 
-ALiVE_indexVersion = ["3.1", "2026-10-05", "web", true];
+ALiVE_indexVersion = ["3.1", "2026-12-26", "web", true];
 
 ALIVE_Indexing_Blacklist = [];
 ALIVE_militaryBuildingTypes = [];
@@ -33,53 +33,18 @@ ALiVE_mapCompositionType = "Woodland";
 
  if (tolower(_worldName) == "saralite") then {
     ALIVE_Indexing_Blacklist = ALIVE_Indexing_Blacklist + [
-        "ca\buildings\bordel_zidka.p3d",
-        "ca\buildings\bozi_muka.p3d",
-        "ca\buildings\dum_istan4_zidka.p3d",
-        "ca\buildings\dum_zboreny_lidice.p3d",
         "ca\buildings\kap02.p3d",
-        "ca\buildings\misc\hrobecek.p3d",
-        "ca\buildings\misc\hrobecek_krizek1.p3d",
-        "ca\buildings\misc\hrobecek_krizek2.p3d",
-        "ca\buildings\misc\pletivo.p3d",
-        "ca\buildings\misc\pletivo_dira.p3d",
-        "ca\buildings\misc\plot_istan2.p3d",
-        "ca\buildings\misc\plutek.p3d",
-        "ca\buildings\misc\zavora.p3d",
-        "ca\buildings\misc\zavora_2_a1.p3d",
-        "ca\buildings\misc\zavora_sloupek.p3d",
+        "ca\buildings\misc\lampa_vysoka.p3d",
         "ca\buildings\misc\zed_civil.p3d",
-        "ca\buildings\misc\zed_desert.p3d",
-        "ca\buildings\misc\zed_dira_civil.p3d",
-        "ca\buildings\misc\zed_podplaz_civil.p3d",
-        "ca\buildings\misc\zed_podplaz_desert.p3d",
         "ca\buildings\molo_krychle.p3d",
         "ca\buildings\molo_krychle2.p3d",
         "ca\buildings\nabrezi.p3d",
         "ca\buildings\nabrezi_najezd.p3d",
-        "ca\buildings\podesta_10.p3d",
         "ca\buildings\podesta_1_cornp.p3d",
         "ca\buildings\podesta_1_cube.p3d",
         "ca\buildings\podesta_1_cube_long.p3d",
         "ca\buildings\podesta_1_mid_cornl.p3d",
-        "ca\buildings\podesta_5.p3d",
-        "ca\buildings\podesta_s5.p3d",
-        "ca\buildings\zvonice.p3d",
-        "ca\misc\bilboard_ada.p3d",
-        "ca\misc\bilboard_che.p3d",
-        "ca\misc\bilboard_hellmart.p3d",
-        "ca\misc\bilboard_pivo_small.p3d",
-        "ca\misc\bilboard_test.p3d",
-        "ca\misc\container.p3d",
-        "ca\misc\container2.p3d",
-        "ca\misc\sidewalks\sidewalk6shortend.p3d",
-        "ca\misc\sidewalks\sidewalk6turn10deg.p3d",
-        "ca\misc\sidewalks\sidewalk6turn5deg.p3d",
-        "ca\misc\sloupyeli.p3d",
-        "ca\roads\most_bez_lamp.p3d",
-        "ca\roads\most_stred30.p3d",
-        "ca\roads\runway_poj_end27.p3d",
-        "ca\roads\runway_poj_end9.p3d"
+        "ca\misc\container.p3d"
     ];
 
     ALIVE_militaryBuildingTypes = ALIVE_militaryBuildingTypes + [
@@ -99,7 +64,6 @@ ALiVE_mapCompositionType = "Woodland";
         "ca\buildings\hlaska.p3d",
         "ca\buildings\hlidac_budka.p3d",
         "ca\buildings\letistni_hala.p3d",
-        "ca\buildings\misc\lampa_vysoka.p3d",
         "ca\buildings\posed.p3d",
         "ca\buildings\repair_center.p3d"
     ];
@@ -164,11 +128,11 @@ ALiVE_mapCompositionType = "Woodland";
         "ca\buildings\dum_istan4_inverse.p3d",
         "ca\buildings\dum_mesto.p3d",
         "ca\buildings\dum_mesto3_istan.p3d",
-        "ca\buildings\dum_olez_istan1.p3d",
+        "ca\buildings\dum_olez_istan1_open.p3d",
         "ca\buildings\dum_olez_istan2.p3d",
-        "ca\buildings\dum_olez_istan2_maly.p3d",
         "ca\buildings\dum_olez_istan2_maly2.p3d",
-        "ca\buildings\dum_olezlina.p3d",
+        "ca\buildings\dum_olez_istan2_maly_open.p3d",
+        "ca\buildings\dum_olezlina_open.p3d",
         "ca\buildings\dum_zboreny.p3d",
         "ca\buildings\dum_zboreny_total.p3d",
         "ca\buildings\dumruina.p3d",
@@ -187,7 +151,6 @@ ALiVE_mapCompositionType = "Woodland";
         "ca\buildings\kostel.p3d",
         "ca\buildings\kostel3.p3d",
         "ca\buildings\kostel_mexico.p3d",
-        "ca\buildings\kostelik.p3d",
         "ca\buildings\kulna.p3d",
         "ca\buildings\misc\stanek_1.p3d",
         "ca\buildings\misc\stanek_1b.p3d",
@@ -238,8 +201,7 @@ ALiVE_mapCompositionType = "Woodland";
         "ca\buildings\dum_istan2b.p3d",
         "ca\buildings\dum_istan3_hromada.p3d",
         "ca\buildings\dum_istan3_hromada2.p3d",
-        "ca\buildings\dum_olez_istan1.p3d",
-        "ca\buildings\dum_olez_istan2_maly.p3d",
+        "ca\buildings\dum_olezlina_open.p3d",
         "ca\buildings\house_y.p3d",
         "ca\buildings\hut01.p3d",
         "ca\buildings\hut02.p3d",
@@ -248,7 +210,9 @@ ALiVE_mapCompositionType = "Woodland";
         "ca\buildings\podesta_1_stairs4.p3d",
         "ca\buildings\sara_stodola.p3d",
         "ca\buildings\sara_stodola2.p3d",
-        "ca\buildings\shop2.p3d"
+        "ca\buildings\shop2.p3d",
+        "ca\buildings\dum_olez_istan1_open.p3d",
+        "ca\buildings\dum_olez_istan2_maly_open.p3d"
     ];
 
     ALIVE_civilianPowerBuildingTypes = ALIVE_civilianPowerBuildingTypes + [
