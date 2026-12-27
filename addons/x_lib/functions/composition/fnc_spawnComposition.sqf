@@ -362,20 +362,23 @@ if (isNil QMOD(PCOMPOSITIONS)) then {
     MOD(PCOMPOSITIONS) = [] call ALiVE_fnc_hashCreate;
 };
 
-// Save Compositions to a hash
-private _comp = [MOD(PCOMPOSITIONS), "compositions",[[],[]]] call ALiVE_fnc_hashGet;
-if !(_position in (_comp select 0)) then {
-    (_comp select 0) pushBack _position;
+// Save Compositions to a hash. In one step (#1362): with another one built or removed between its position and its data,
+// the two lists no longer belonged together, and a load built the wrong composition at a place
+isNil {
+    private _comp = [MOD(PCOMPOSITIONS), "compositions",[[],[]]] call ALiVE_fnc_hashGet;
+    if !(_position in (_comp select 0)) then {
+        (_comp select 0) pushBack _position;
 
-    // Switch back original azi if broken checkpoint
-    if (configName _config in _brokenCheckpoints) then {
-        _azi = [_azi - 90] call ALiVE_fnc_modDegrees;
+        // Switch back original azi if broken checkpoint
+        if (configName _config in _brokenCheckpoints) then {
+            _azi = [_azi - 90] call ALiVE_fnc_modDegrees;
+        };
+
+        _config = [_config,[]] call BIS_fnc_configPath;
+
+        (_comp select 1) pushBack [_config,_azi,_faction];
+        [MOD(PCOMPOSITIONS), "compositions",_comp] call ALiVE_fnc_hashSet;
     };
-
-    _config = [_config,[]] call BIS_fnc_configPath;
-
-    (_comp select 1) pushBack [_config,_azi,_faction];
-    [MOD(PCOMPOSITIONS), "compositions",_comp] call ALiVE_fnc_hashSet;
 };
 
 // Men already standing where it was built are moved out of its objects (#1207): an AI commander's defences go up

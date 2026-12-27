@@ -30,16 +30,15 @@ params ["_position","_radius"];
 
 //["- Removing  Composition: %1", _this] call ALiVE_fnc_dump;
 
-private _compositions = [MOD(PCOMPOSITIONS),"compositions",[]] call ALiVE_fnc_HashGet;
-private _positions = _compositions select 0;
-private _data = _compositions select 1;
-private _indexes = [];
+private _compositions = if (isNil QMOD(PCOMPOSITIONS)) then { [[],[]] } else { [MOD(PCOMPOSITIONS),"compositions",[[],[]]] call ALiVE_fnc_HashGet };
+private _positions = _compositions param [0,[]];
+private _removed = [];
 
 {
     private _compositionPosition = _x;
 
     if (_compositionPosition distance _position < _radius) then {
-        _indexes pushBack _foreachIndex;
+        _removed pushBack _x;
 
         // The composition's own handler is the charge that carries its object list. The nearest charge of any kind
         // was taken, and an insurgent roadblock's "disable" action keeps a second hidden charge on the same spot:
@@ -259,26 +258,29 @@ private _indexes = [];
     };
 } foreach _positions;
 
-// from the last to the first, as the list gets shorter with each: with two at once, the wrong one was dropped from the save
-reverse _indexes;
-{
-    _positions set [_x,objNull];
-    _positions = _positions - [objNull];
+// The lists are read again here and changed in one step (#1362). Two removals at almost the same moment each worked on
+// their own copy, and the later one wrote the other's entry back, so that roadblock stood there again after a load.
+// New lists instead of deleting from the ones in use: another removal may be going through those right now, and would
+// skip an entry when they got shorter
+isNil {
+    if (_removed isNotEqualTo [] && {!isNil QMOD(PCOMPOSITIONS)}) then {
+        private _now = [MOD(PCOMPOSITIONS),"compositions",[[],[]]] call ALiVE_fnc_HashGet;
+        private _data = _now param [1,[]];
+        private _keptPositions = [];
+        private _keptData = [];
+        {
+            // a place without data, as an older save can have, can't be built after a load: it goes too, so the lists stay in step
+            private _entry = _data param [_forEachIndex,[]];
+            if (_entry isNotEqualTo [] && {!(_x in _removed)}) then {
+                _keptPositions pushBack _x;
+                _keptData pushBack _entry;
+            };
+        } forEach (_now param [0,[]]);
+        _now set [0,_keptPositions];
+        _now set [1,_keptData];
+    };
 
-    _data set [_x,objNull];
-    _data = _data - [objNull];
-} foreach _indexes;
-
-_compositions set [0,_positions];
-_compositions set [1,_data];
-
-if (!isnil "ALiVE_CIV_PLACEMENT_ROADBLOCKS") then {
-    {
-        if (_x distance _position < _radius) then {
-            ALiVE_CIV_PLACEMENT_ROADBLOCKS set [_foreachIndex,objNull];
-        };
-    } foreach ALiVE_CIV_PLACEMENT_ROADBLOCKS;
-
-    ALiVE_CIV_PLACEMENT_ROADBLOCKS = ALiVE_CIV_PLACEMENT_ROADBLOCKS - [objNull];
+    if (!isNil "ALiVE_CIV_PLACEMENT_ROADBLOCKS") then {
+        ALiVE_CIV_PLACEMENT_ROADBLOCKS = ALiVE_CIV_PLACEMENT_ROADBLOCKS select { _x distance _position >= _radius };
+    };
 };
-
