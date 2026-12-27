@@ -77,6 +77,9 @@ if (isNil "ALiVE_findVehicleTypeLeftOut") then {
         if (_early) then { call compile preprocessFileLineNumbers "\x\alive\addons\main\static\StrikeDrones.hpp" };
         ALiVE_findVehicleTypeLeftOut = (ALiVE_strikeDroneRefused + keys ALiVE_strikeDroneTypes) select {isClass (_cfgVehicles >> _x)};
         if (_early) then { ALiVE_strikeDroneRefused = nil; ALiVE_strikeDroneTypes = if (isNil "_types") then { nil } else { _types } };
+        // Hatchet's H-60s from 0.8.0 fly on HeliSim, which an AI crew can't use: they never leave the ground. Older
+        // versions have no HeliSim class and stay in (#1361)
+        if (isClass (_cfgVehicles >> "hct_H60_base" >> "BMKHS_HeliSim")) then { ALiVE_findVehicleTypeLeftOut pushBack "hct_H60_base" };
     };
 };
 _nonConfigs append ALiVE_findVehicleTypeLeftOut;

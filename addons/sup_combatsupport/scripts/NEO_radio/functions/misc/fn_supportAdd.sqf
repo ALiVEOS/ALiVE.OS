@@ -38,6 +38,10 @@ switch (_support) do
 
         // kept out of other AI mods (LAMBS, VCOM) under Guard, as the rest of ALiVE's groups are
         ["guard", [group driver _veh]] call ALiVE_fnc_modConflicts;
+        // the mission maker's own choice, so it stays (#1361)
+        if (isClass (configOf _veh >> "BMKHS_HeliSim")) then {
+            ["COMBAT SUPPORT - %1 is a %2. AI crews can't fly it (it uses HeliSim), so it will not carry out requests. Choose another helicopter", _callsign, typeOf _veh] call ALiVE_fnc_dump;
+        };
 
         private _ffvTurrets = [_type,true,true,false,true] call ALIVE_fnc_configGetVehicleTurretPositions;
         private _gunnerTurrets = [_type,false,true,true,true] call ALIVE_fnc_configGetVehicleTurretPositions;
@@ -165,6 +169,10 @@ switch (_support) do
 
         // kept out of other AI mods (LAMBS, VCOM) under Guard, as the rest of ALiVE's groups are
         ["guard", [group driver _veh]] call ALiVE_fnc_modConflicts;
+        // the mission maker's own choice, so it stays (#1361)
+        if (isClass (configOf _veh >> "BMKHS_HeliSim")) then {
+            ["COMBAT SUPPORT - %1 is a %2. AI crews can't fly it (it uses HeliSim), so it will not carry out requests. Choose another helicopter", _callsign, typeOf _veh] call ALiVE_fnc_dump;
+        };
 
         private _ffvTurrets = [_type,true,true,false,true] call ALIVE_fnc_configGetVehicleTurretPositions;
         private _gunnerTurrets = [_type,false,true,true,true] call ALIVE_fnc_configGetVehicleTurretPositions;

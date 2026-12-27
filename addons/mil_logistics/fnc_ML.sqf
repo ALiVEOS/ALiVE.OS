@@ -4989,6 +4989,11 @@ switch(_operation) do {
             private _touchedLand = [_customLand, ALIVE_factionDefaultTransport,    _customMode] call ALIVE_fnc_resolveFactionStaticChoice;
             private _touchedAir  = [_customAir,  ALIVE_factionDefaultAirTransport, _customMode] call ALIVE_fnc_resolveFactionStaticChoice;
             private _touchedCont = [_customCont, ALIVE_factionDefaultContainers,   _customMode] call ALIVE_fnc_resolveFactionStaticChoice;
+            // the mission maker's own choice, so it stays in the list (#1361)
+            private _cannotFly = (_customAir splitString "=,; ") select { isClass (configFile >> "CfgVehicles" >> _x >> "BMKHS_HeliSim") };
+            if (_cannotFly isNotEqualTo []) then {
+                ["ML - Custom Air Transport names %1. AI crews can't fly it (it uses HeliSim), so its deliveries will fail. Choose another helicopter", _cannotFly joinString ", "] call ALiVE_fnc_dump;
+            };
             if (_debug) then {
                 ["ML - Custom static data: mode=%1 landTouched=%2 airTouched=%3 containersTouched=%4",
                     _customMode, _touchedLand, _touchedAir, _touchedCont] call ALiVE_fnc_dump;

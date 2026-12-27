@@ -219,6 +219,14 @@ private _fnc_isDroneClass = {
     (_v isKindOf "UAV") || {getNumber (configFile >> "CfgVehicles" >> _v >> "isUav") == 1}
 };
 
+// A helicopter that flies on HeliSim (Hatchet's H-60 from 0.8.0) is for players
+// only: with an AI crew it never leaves the ground (#1361).
+private _playersOnlyWhy = "AI crews can't fly it (it uses HeliSim)";
+private _fnc_playersOnly = {
+    params [["_class", "", [""]]];
+    isClass (configFile >> "CfgVehicles" >> _class >> "BMKHS_HeliSim")
+};
+
 // Whether the air commander should be holding an aircraft of this class at
 // all. Answers [ok, why, roles, capabilities] from the class and an optional
 // fitted loadout, never from an object, so it can be asked of a virtual
@@ -231,6 +239,7 @@ private _fnc_admit = {
     if !(isClass (configFile >> "CfgVehicles" >> _class)) exitWith {
         [false, format ["%1 is not a class this game knows", _class], [], []]
     };
+    if ([_class] call _fnc_playersOnly) exitWith { [false, _playersOnlyWhy, [], []] };
     private _isDrone = _class isKindOf "Air" && {[_class] call _fnc_isDroneClass};
     if (_isDrone && {!([_logic, "useUAVs", true] call ALIVE_fnc_hashGet)}) exitWith {
         [false, "drones are turned off for this commander", [], []]
@@ -745,6 +754,30 @@ private _fnc_passRunning = {
         _owner, round (time - _since)] call ALiVE_fnc_dump;
     [_logic, "passRunning", []] call ALIVE_fnc_hashSet;
     ""
+};
+
+// Gives an aircraft on the books back as an ordinary parked one on its stand, for players to use: from then on the
+// profile system keeps and saves it (#1361). Its own profile went when it was taken over, and only a restore puts it
+// back in the world, so dropping the record alone would lose it. Nothing is made where one of its class already
+// stands. False when there is no stand to put it on.
+private _fnc_handBack = {
+    params ["_logic", ["_class", "", [""]], ["_home", [], [[]]], ["_legacy", "", [""]]];
+    if (count _home < 3 || {(_home select 2) isEqualTo "virtual"} || {isNil "ALIVE_profileHandler"}) exitWith { false };
+    ([[_logic, "surface", []] call ALIVE_fnc_hashGet, "resolve", _home] call ALIVE_fnc_ATOSurface) params ["_pos", "_dir"];
+    if (_pos isEqualTo [0,0,0]) exitWith { false };
+    if ((_home select 2) isEqualTo "deck") then { _pos = ASLToATL _pos } else { _pos set [2, 0] };
+    private _fnc_isIt = {
+        ([_this, "type", ""] call ALIVE_fnc_hashGet) isEqualTo "vehicle" && {([_this, "vehicleClass", ""] call ALIVE_fnc_hashGet) == _class}
+    };
+    private _own = if (_legacy isEqualTo "") then { [] } else { [_legacy] call _fnc_profile };
+    if (_own isNotEqualTo [] && {_own call _fnc_isIt}) exitWith { true };
+    if ((nearestObjects [ASLToAGL ATLToASL _pos, [_class], 15]) findIf { alive _x } >= 0) exitWith { true };
+    private _all = ([ALIVE_profileHandler, "profiles"] call ALIVE_fnc_hashGet) select 2;
+    if (_all findIf { _x call _fnc_isIt && {(([_x, "position", [0,0,0]] call ALIVE_fnc_hashGet) distance2D _pos) < 15} } >= 0) exitWith { true };
+    private _cfg = configFile >> "CfgVehicles" >> _class;
+    private _side = ["EAST", "WEST", "GUER", "CIV"] param [getNumber (_cfg >> "side"), "CIV"];
+    [_class, _side, getText (_cfg >> "faction"), _pos, _dir, false] call ALIVE_fnc_createProfileVehicle;
+    true
 };
 
 // Create a hull for a tail and attach it. Answers "placed", "deferred", or
@@ -2509,6 +2542,9 @@ switch(_operation) do {
             _out
         };
         private _onlyTypes = [[_logic, "aircraftWhitelist", ""] call ALIVE_fnc_hashGet] call _fnc_classList;
+        {
+            ["ALIVE_fnc_ATOPlace - %1 in Aircraft Types is skipped: %2", _x, _playersOnlyWhy] call ALiVE_fnc_dump;
+        } forEach (_onlyTypes select { [_x] call _fnc_playersOnly });
         _blacklist = _blacklist + ([[_logic, "aircraftBlacklist", ""] call ALIVE_fnc_hashGet] call _fnc_classList);
         private _fnc_kindPool = {
             params ["_kind"];
@@ -2527,6 +2563,7 @@ switch(_operation) do {
             count ([_x] call ALiVE_fnc_getAircraftRoles) > 0
                 && {[_x] call ALiVE_fnc_isArmed}
                 && {!([_x] call _fnc_isDroneClass)}
+                && {!([_x] call _fnc_playersOnly)}
         };
 
         // Planes are chosen from the fighters and the faction's other armed
@@ -3095,8 +3132,14 @@ switch(_operation) do {
             if (_status isEqualTo "lost") then {
                 private _lostClass = [_rec, "vehicleClass", ""] call ALIVE_fnc_hashGet;
                 if (_lostClass isEqualType "" && {!(_lostClass isEqualTo "")}) then {
-                    ([_logic, _lostClass, []] call _fnc_admit) params ["", "", "_rolesL", "_capsL"];
+                    ([_logic, _lostClass, []] call _fnc_admit) params ["", "_whyL", "_rolesL", "_capsL"];
                     [_ledger, "setAdmission", [_tail, _rolesL, _capsL]] call ALIVE_fnc_ATOLedger;
+                    // no replacement is ordered for one that AI crews can't fly
+                    if (_whyL isEqualTo _playersOnlyWhy) then {
+                        [_ledger, "retire", [_tail, _whyL]] call ALIVE_fnc_ATOLedger;
+                        _dropped pushBack _tail;
+                        ["ALIVE_fnc_ATOPlace - restore dropped %1 (%2): %3", _tail, _lostClass, _whyL] call ALiVE_fnc_dumpR;
+                    };
                 };
             };
 
@@ -3124,14 +3167,19 @@ switch(_operation) do {
                         [_ledger, "setAdmission", [_tail, _roles, _caps]] call ALIVE_fnc_ATOLedger;
                     } else {
                         private _saved = [_rec, "roles", []] call ALIVE_fnc_hashGet;
-                        // Re-checked on load: a class the game no longer has, or a drone on a commander
-                        // with drones now turned off, is retired from the roster rather than rescued by
-                        // the roles it was saved with. Marked unplaceable it was retried, and logged
+                        // Re-checked on load: a class the game no longer has, a drone on a commander
+                        // with drones now turned off, or one AI crews can't fly, is retired from the
+                        // roster rather than rescued by the roles it was saved with. Marked unplaceable it was retried, and logged
                         // again, on every load for good.
-                        if (!(isClass (configFile >> "CfgVehicles" >> _class)) || {(_admitWhy find "drones are turned off") == 0}) then {
+                        if (!(isClass (configFile >> "CfgVehicles" >> _class)) || {(_admitWhy find "drones are turned off") == 0} || {_admitWhy isEqualTo _playersOnlyWhy}) then {
                             [_ledger, "retire", [_tail, _admitWhy]] call ALIVE_fnc_ATOLedger;
                             _dropped pushBack _tail;
                             _skip = true;
+                            // one players can still fly stays on its stand, no longer the commander's
+                            if (_status isEqualTo "present" && {_admitWhy isEqualTo _playersOnlyWhy}) then {
+                                private _back = [_logic, _class, _home, _legacy] call _fnc_handBack;
+                                _admitWhy = _admitWhy + (if (_back) then { ", so it stays parked for players" } else { ", and it has no stand of its own" });
+                            };
                             ["ALIVE_fnc_ATOPlace - restore dropped %1 (%2): %3", _tail, _class, _admitWhy] call ALiVE_fnc_dumpR;
                         } else {
                         if (_saved isEqualType [] && {count _saved > 0}) then {
