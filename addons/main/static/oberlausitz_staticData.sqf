@@ -1,11 +1,11 @@
-// ALiVE 3 index v3.1, made 2026-12-20 by the ALiVE web indexer, building positions measured
+// ALiVE 3 index v3.1, made 2026-12-27 by the ALiVE web indexer, building positions measured
 private["_worldName"];
 
 _worldName = tolower(worldName);
 
-["SETTING UP MAP: oberlausitz (ALiVE 3 index v3.1, 2026-12-20)"] call ALiVE_fnc_dump;
+["SETTING UP MAP: oberlausitz (ALiVE 3 index v3.1, 2026-12-27)"] call ALiVE_fnc_dump;
 
-ALiVE_indexVersion = ["3.1", "2026-12-20", "web", true];
+ALiVE_indexVersion = ["3.1", "2026-12-27", "web", true];
 
 ALIVE_Indexing_Blacklist = [];
 ALIVE_militaryBuildingTypes = [];
@@ -38,15 +38,24 @@ ALiVE_mapCompositionType = "Woodland";
         "a3\structures_f\data\doorlocks\sandbags_1.p3d",
         "ca\buildings2\shed_small\shed_m02.p3d",
         "ca\roads2\kr_t_mud_mud.p3d",
+        "ca\roads\asf10 100.p3d",
         "ca\roads\asf12.p3d",
         "ca\roads\asf12_var_1.p3d",
+        "ca\roads\asf25.p3d",
+        "ca\roads\asf6.p3d",
         "ca\roads\asfaltka6konec.p3d",
+        "ca\roads\ces25.p3d",
+        "ca\roads\ces6.p3d",
+        "ca\roads\ces6konec.p3d",
+        "ca\roads\ces_d10 25.p3d",
+        "ca\roads\ces_d25.p3d",
         "ca\roads\kr_new_sil_sil_t.p3d",
         "ca\roads\sil10 100.p3d",
         "ca\roads\sil10 25.p3d",
         "ca\roads\sil10 50.p3d",
         "ca\roads\sil12.p3d",
         "ca\roads\sil6.p3d",
+        "ca\roads\silnice_mesto_zvs.p3d",
         "ca\roads\smazat6.p3d",
         "deox_obj\deox_carport_a1.p3d",
         "deox_obj\deox_carport_a2.p3d",
@@ -96,14 +105,6 @@ ALiVE_mapCompositionType = "Woodland";
         "ca\buildings\hangar_2.p3d",
         "ca\buildings\hlidac_budka.p3d",
         "ca\buildings\ruins\budova5_ruins.p3d",
-        "ca\roads\asf10 100.p3d",
-        "ca\roads\asf25.p3d",
-        "ca\roads\asf6.p3d",
-        "ca\roads\ces25.p3d",
-        "ca\roads\ces6.p3d",
-        "ca\roads\ces6konec.p3d",
-        "ca\roads\ces_d10 25.p3d",
-        "ca\roads\ces_d25.p3d",
         "ca\structures\mil\mil_controltower.p3d",
         "cup\terrains\cup_terrains_buildings\bunker\bunker_garage.p3d",
         "kpfs_kaserne\fzhalle\fzhalle.p3d",
@@ -126,14 +127,6 @@ ALiVE_mapCompositionType = "Woodland";
         "a3\structures_f_enoch\military\barracks\barracks_05_f.p3d",
         "a3\structures_f_enoch\military\radar\radar_01_hq_f.p3d",
         "ca\buildings\hangar_2.p3d",
-        "ca\roads\asf10 100.p3d",
-        "ca\roads\asf25.p3d",
-        "ca\roads\asf6.p3d",
-        "ca\roads\ces25.p3d",
-        "ca\roads\ces6.p3d",
-        "ca\roads\ces6konec.p3d",
-        "ca\roads\ces_d10 25.p3d",
-        "ca\roads\ces_d25.p3d",
         "ca\structures\mil\mil_controltower.p3d",
         "kpfs_kaserne\fzhalle\fzhalle.p3d"
     ];
@@ -302,15 +295,6 @@ ALiVE_mapCompositionType = "Woodland";
         "ca\buildings\zalchata.p3d",
         "ca\buildings\zastavka_jih.p3d",
         "ca\buildings\zastavka_sever.p3d",
-        "ca\roads\asf10 100.p3d",
-        "ca\roads\asf25.p3d",
-        "ca\roads\asf6.p3d",
-        "ca\roads\ces25.p3d",
-        "ca\roads\ces6.p3d",
-        "ca\roads\ces6konec.p3d",
-        "ca\roads\ces_d10 25.p3d",
-        "ca\roads\ces_d25.p3d",
-        "ca\roads\silnice_mesto_zvs.p3d",
         "ca\structures\barn_w\barn_w_01.p3d",
         "ca\structures\house\a_hospital\a_hospital.p3d",
         "ca\structures\house\a_office02\a_office02_dam.p3d",
@@ -417,14 +401,6 @@ ALiVE_mapCompositionType = "Woodland";
         "ca\buildings\sara_stodola.p3d",
         "ca\buildings\sara_stodola2.p3d",
         "ca\buildings\sara_zluty_statek_in.p3d",
-        "ca\roads\asf10 100.p3d",
-        "ca\roads\asf25.p3d",
-        "ca\roads\asf6.p3d",
-        "ca\roads\ces25.p3d",
-        "ca\roads\ces6.p3d",
-        "ca\roads\ces6konec.p3d",
-        "ca\roads\ces_d10 25.p3d",
-        "ca\roads\ces_d25.p3d",
         "ca\structures\barn_w\barn_w_01.p3d",
         "ca\structures\house\a_hospital\a_hospital.p3d",
         "ca\structures\house\a_stationhouse\a_stationhouse.p3d",
