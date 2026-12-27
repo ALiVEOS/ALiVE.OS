@@ -1,6 +1,6 @@
 #include "\x\alive\addons\sys_profile\script_component.hpp"
-// what is in a vehicle's inventory: weapons, magazines, items, backpacks, and what is in its backpacks, uniforms and vests (#1363)
-#define INVENTORY_CONTENTS(VEH) (if (everyContainer VEH isEqualTo [] || {isNil "ALiVE_fnc_logistics"}) then { [] } else { [objNull, "contentsRead", VEH] call ALiVE_fnc_logistics })
+// what is in a vehicle's inventory: weapons, magazines, items, backpacks, what is in its backpacks, uniforms and vests (#1363), and what is on its loose weapons (#1364)
+#define INVENTORY_CONTENTS(VEH) (if ((everyContainer VEH isEqualTo [] && {weaponsItemsCargo VEH isEqualTo []} && {magazinesAmmoCargo VEH isEqualTo []}) || {isNil "ALiVE_fnc_logistics"}) then { [] } else { [objNull, "contentsRead", VEH] call ALiVE_fnc_logistics })
 #define INVENTORY_NOW(VEH) [getWeaponCargo VEH, getMagazineCargo VEH, getItemCargo VEH, getBackpackCargo VEH, INVENTORY_CONTENTS(VEH)]
 SCRIPT(profileHandler);
 

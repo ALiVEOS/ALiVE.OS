@@ -49,8 +49,12 @@ _cargo = [];
     _cargo set [_foreachIndex,_cargoIDs];
 } foreach [QGVAR(CARGO),QGVAR(CARGO_TOW),QGVAR(CARGO_LIFT)];
 
-// and what is inside the backpacks, uniforms and vests among them (#1363)
-_cargo set [3,[_weapons,_magazines,_items,_backpacks,[objNull,"contentsRead",_object] call ALiVE_fnc_logistics]];
+// and what is inside the backpacks, uniforms and vests among them (#1363), and on the weapons (#1364)
+private _contents = [objNull,"contentsRead",_object] call ALiVE_fnc_logistics;
+// Loose weapons and magazines that are all plain and full are noted as well: an Eden crate can start with a scope on a
+// rifle that a player has taken off since
+if (((_weapons select 0) + (_magazines select 0)) isNotEqualTo [] && {(_contents findIf { (_x select 0) == "" }) < 0}) then { _contents pushBack ["",0,[]] };
+_cargo set [3,[_weapons,_magazines,_items,_backpacks,_contents]];
 _cargo set [4,_ammo];
 
 _cargo;

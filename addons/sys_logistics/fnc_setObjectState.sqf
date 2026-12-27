@@ -1,6 +1,6 @@
 #include "\x\alive\addons\sys_logistics\script_component.hpp"
-// what is in its backpacks, uniforms and vests (#1363)
-#define OBJ_CONTENTS(OBJ) (if (everyContainer OBJ isEqualTo []) then { [] } else { [objNull, "contentsRead", OBJ] call ALiVE_fnc_logistics })
+// what is in its backpacks, uniforms and vests (#1363), and on its loose weapons (#1364)
+#define OBJ_CONTENTS(OBJ) (if (everyContainer OBJ isEqualTo [] && {weaponsItemsCargo OBJ isEqualTo []} && {magazinesAmmoCargo OBJ isEqualTo []}) then { [] } else { [objNull, "contentsRead", OBJ] call ALiVE_fnc_logistics })
 #define OBJ_PRINT(OBJ) (hashValue [getItemCargo OBJ, getMagazineCargo OBJ, getWeaponCargo OBJ, getBackpackCargo OBJ, OBJ_CONTENTS(OBJ), round (fuel OBJ * 100), round (damage OBJ * 100)])
 SCRIPT(setObjectState);
 

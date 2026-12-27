@@ -191,7 +191,9 @@ if (isServer && {_synced}) then {
     private _vehT = (_vehs apply {
         // its inventory as set in Eden's Equipment Storage, which a vehicle made from the class lacked (#1130)
         [typeOf _x, getText (configFile >> "CfgVehicles" >> typeOf _x >> "displayName"), getObjectTextures _x,
-            [getWeaponCargo _x, getMagazineCargo _x, getItemCargo _x, getBackpackCargo _x]]
+            [getWeaponCargo _x, getMagazineCargo _x, getItemCargo _x, getBackpackCargo _x,
+                // and what is in its backpacks, uniforms and vests and on its weapons (#1364)
+                if (isNil "ALiVE_fnc_logistics") then { [] } else { [objNull, "contentsRead", _x] call ALiVE_fnc_logistics }]]
     }) call _fnc_number;
     // Removed as the Faction Compiler removes its templates; a group mate who wasn't synced stays
     private _groups = [];
@@ -242,8 +244,8 @@ ALiVE_fnc_recruitApplyTemplate = {
         { if (_x != "") then { _thing setObjectTextureGlobal [_forEachIndex, _x] } } forEach (_template param [2, []]);
         // the synced vehicle's inventory in place of the class's own (a template from before it was kept has none)
         private _inv = _template param [3, []];
-        if (_inv isEqualType [] && {count _inv == 4}) then {
-            _inv params ["_weapons", "_magazines", "_items", "_backpacks"];
+        if (_inv isEqualType [] && {count _inv >= 4}) then {
+            _inv params ["_weapons", "_magazines", "_items", "_backpacks", ["_contents", []]];
             clearWeaponCargoGlobal _thing;
             clearMagazineCargoGlobal _thing;
             clearItemCargoGlobal _thing;
@@ -256,6 +258,7 @@ ALiVE_fnc_recruitApplyTemplate = {
             { _thing addItemCargoGlobal [_x, _in select _forEachIndex] } forEach _ic;
             _backpacks params [["_bc", []], ["_bn", []]];
             { _thing addBackpackCargoGlobal [_x, _bn select _forEachIndex] } forEach _bc;
+            if (_contents isNotEqualTo [] && {!isNil "ALiVE_fnc_logistics"}) then { [objNull, "contentsWrite", [_thing, _contents]] call ALiVE_fnc_logistics };
         };
     };
 };

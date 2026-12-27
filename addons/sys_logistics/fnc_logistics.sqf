@@ -1,7 +1,7 @@
 #include "\x\alive\addons\sys_logistics\script_component.hpp"
 // cargo, fuel and damage in one value: a save takes an object whose value has changed since it was last saved (#1202)
-// what is in its backpacks, uniforms and vests (#1363)
-#define OBJ_CONTENTS(OBJ) (if (everyContainer OBJ isEqualTo []) then { [] } else { [objNull, "contentsRead", OBJ] call ALiVE_fnc_logistics })
+// what is in its backpacks, uniforms and vests (#1363), and on its loose weapons (#1364)
+#define OBJ_CONTENTS(OBJ) (if (everyContainer OBJ isEqualTo [] && {weaponsItemsCargo OBJ isEqualTo []} && {magazinesAmmoCargo OBJ isEqualTo []}) then { [] } else { [objNull, "contentsRead", OBJ] call ALiVE_fnc_logistics })
 #define OBJ_PRINT(OBJ) (hashValue [getItemCargo OBJ, getMagazineCargo OBJ, getWeaponCargo OBJ, getBackpackCargo OBJ, OBJ_CONTENTS(OBJ), round (fuel OBJ * 100), round (damage OBJ * 100)])
 // the marks Combat Support sets on what its modules list: an Eden vehicle doesn't answer with its sync itself (#1343).
 // Never give it _x: findIf has its own
@@ -2399,6 +2399,9 @@ switch (_operation) do {
         // name the containers, so a load or a respawn gave them back empty. One entry for each kind that doesn't hold just what
         // its class comes with: [class, how many, [weapons, magazines, items, backpacks, what is in its own containers]].
         // Weapons keep their attachments and magazines their rounds. Needs no module, so the profiles call it too.
+        // Loose weapons with other attachments than their class comes with, or with a magazine in them, and part-used loose
+        // magazines have an entry of their own, with "" for the class: ["", 1, [weapons, magazines]], either of them empty when
+        // all are plain, or full.
         // "contentsRead" takes the object and returns the list; "contentsWrite" takes [object, list], once its cargo is in
         case "contentsRead";
         case "contentsWrite": {
@@ -2472,7 +2475,39 @@ switch (_operation) do {
                 } forEach (everyContainer _from);
                 (_found call _fnc_grouped) apply { [(_x select 0) select 0, _x select 1, (_x select 0) select 1] }
             };
-            if (_operation == "contentsRead") exitWith { _result = [_object] call _fnc_read };
+            // is a loose weapon more or less than what its class comes with: other attachments, or a magazine in it
+            private _fnc_changed = {
+                params ["_class", "", "", "", ["_loaded", []], ["_loaded2", []]];
+                if (_loaded isNotEqualTo [] || {_loaded2 isNotEqualTo []}) exitWith { true };
+                private _has = ((_this select [1, 3]) + [_this param [6, ""]]) select { _x != "" } apply { toLower _x };
+                private _comes = (configProperties [configFile >> "CfgWeapons" >> _class >> "LinkedItems", "isClass _x", true]) apply { toLower getText (_x >> "item") } select { _x != "" };
+                _has sort true; _comes sort true;
+                _has isNotEqualTo _comes
+            };
+            // the object's own loose weapons and magazines, each list empty when none is changed
+            private _fnc_loose = {
+                private _weapons = weaponsItemsCargo _object;
+                private _magazines = magazinesAmmoCargo _object;
+                // Most vehicles hold what others of their class hold, and a save looks at every one: each content is
+                // worked out once, and found again by its hash
+                if (isNil QGVAR(LOOSE_KNOWN) || {count GVAR(LOOSE_KNOWN) > 1000}) then { GVAR(LOOSE_KNOWN) = createHashMap };
+                private _hash = hashValue [_weapons, _magazines];
+                private _known = GVAR(LOOSE_KNOWN) get _hash;
+                if (!isNil "_known") exitWith { +_known };
+                _weapons = _weapons apply { _x select [0, 7] };
+                _magazines = _magazines apply { _x select [0, 2] };
+                // each kind once: a crate can hold hundreds of the same
+                if ((keys (_weapons createHashMapFromArray [])) findIf { _x call _fnc_changed } < 0) then { _weapons = [] };
+                if ((keys (_magazines createHashMapFromArray [])) findIf { (_x select 1) != getNumber (configFile >> "CfgMagazines" >> (_x select 0) >> "count") } < 0) then { _magazines = [] };
+                _known = [(_weapons apply { [_x, 1] }) call _fnc_grouped, (_magazines apply { [_x, 1] }) call _fnc_grouped];
+                GVAR(LOOSE_KNOWN) set [_hash, _known];
+                +_known
+            };
+            if (_operation == "contentsRead") exitWith {
+                _result = [_object] call _fnc_read;
+                private _loose = call _fnc_loose;
+                if (_loose isNotEqualTo [[], []]) then { _result pushBack ["", 1, _loose] };
+            };
 
             // an ACRE radio goes in as its base class, as one lying loose does (fnc_setObjectCargo.sqf)
             private _acre = isClass (configFile >> "CfgPatches" >> "acre_main");
@@ -2507,6 +2542,32 @@ switch (_operation) do {
                 } forEach (everyContainer _into);
             };
             [_object, _saved] call _fnc_write;
+
+            // the loose weapons and magazines: put in by class above, so only where that isn't what was saved. A save from
+            // before this has no entry for them, and they stay as they are
+            private _own = _saved select { _x isEqualType [] && {count _x == 3} && {(_x select 0) isEqualTo ""} };
+            if (_own isEqualTo []) exitWith {};
+            private _want = (_own select 0) select 2;
+            _want params [["_weapons", []], ["_magazines", []]];
+            private _is = call _fnc_loose;
+            if ((toLower str _weapons) != (toLower str (_is select 0))) then {
+                private _plain = getWeaponCargo _object;
+                clearWeaponCargoGlobal _object;
+                if (_weapons isEqualTo []) then {
+                    { _object addWeaponCargoGlobal [_x, (_plain select 1) select _forEachIndex] } forEach (_plain select 0);
+                } else {
+                    { _object addWeaponWithAttachmentsCargoGlobal _x } forEach _weapons;
+                };
+            };
+            if ((toLower str _magazines) != (toLower str (_is select 1))) then {
+                private _full = getMagazineCargo _object;
+                clearMagazineCargoGlobal _object;
+                if (_magazines isEqualTo []) then {
+                    { _object addMagazineCargoGlobal [_x, (_full select 1) select _forEachIndex] } forEach (_full select 0);
+                } else {
+                    { _x params ["_magazine", "_n"]; _object addMagazineAmmoCargo [_magazine select 0, _n, _magazine select 1] } forEach _magazines;
+                };
+            };
         };
 
         // A vehicle's ACE cargo, to save with it (#1186): each virtual item (ACE's spare wheel and the like) as
