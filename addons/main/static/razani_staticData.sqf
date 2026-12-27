@@ -1,11 +1,11 @@
-// ALiVE 3 index v3.1, made 2026-10-07 by the ALiVE web indexer, building positions measured
+// ALiVE 3 index v3.1, made 2026-12-26 by the ALiVE web indexer, building positions measured
 private["_worldName"];
 
 _worldName = tolower(worldName);
 
-["SETTING UP MAP: razani (ALiVE 3 index v3.1, 2026-10-07)"] call ALiVE_fnc_dump;
+["SETTING UP MAP: razani (ALiVE 3 index v3.1, 2026-12-26)"] call ALiVE_fnc_dump;
 
-ALiVE_indexVersion = ["3.1", "2026-10-07", "web", true];
+ALiVE_indexVersion = ["3.1", "2026-12-26", "web", true];
 
 ALIVE_Indexing_Blacklist = [];
 ALIVE_militaryBuildingTypes = [];
@@ -34,26 +34,9 @@ ALiVE_mapCompositionType = "Desert";
  if (tolower(_worldName) == "razani") then {
     ALIVE_Indexing_Blacklist = ALIVE_Indexing_Blacklist + [
         "ca\misc\container.p3d",
-        "ca\roads\asf10 25.p3d",
-        "ca\roads\asf10 75.p3d",
-        "ca\roads\asf12.p3d",
-        "ca\roads\asf6konec.p3d",
-        "ca\roads\kamenny_most30.p3d",
-        "razmisc\hut11_raz.p3d",
-        "razmisc\razcart.p3d",
-        "razmisc\razcart2.p3d",
-        "razmisc\razcart3.p3d",
-        "razmisc\stone5.p3d",
-        "razmisc\wall10pillar_raz.p3d",
-        "razmisc\wall_plaster.p3d",
-        "razmisc\wall_plaster_long.p3d",
-        "razmisc\wall_z_02.p3d"
-    ];
-
-    ALIVE_militaryBuildingTypes = ALIVE_militaryBuildingTypes + [
-        "ca\buildings\army_hut_storrage.p3d",
         "ca\roads\asf10 100.p3d",
         "ca\roads\asf10 50.p3d",
+        "ca\roads\asf12.p3d",
         "ca\roads\asf25.p3d",
         "ca\roads\asf6.p3d",
         "ca\roads\ces25.p3d",
@@ -67,6 +50,12 @@ ALiVE_mapCompositionType = "Desert";
         "ca\roads\ces_d6.p3d",
         "ca\roads\kr_new_asf_asf_t.p3d",
         "ca\roads\kr_new_asf_ces_t.p3d",
+        "razmisc\stone5.p3d",
+        "razmisc\wall_plaster.p3d"
+    ];
+
+    ALIVE_militaryBuildingTypes = ALIVE_militaryBuildingTypes + [
+        "ca\buildings\army_hut_storrage.p3d",
         "razmisc\bigwall1_arch_raz.p3d",
         "razmisc\bigwall1_door_raz.p3d",
         "razmisc\bigwall1_raz.p3d",
@@ -90,21 +79,6 @@ ALiVE_mapCompositionType = "Desert";
     ];
 
     ALIVE_militaryParkingBuildingTypes = ALIVE_militaryParkingBuildingTypes + [
-        "ca\roads\asf10 100.p3d",
-        "ca\roads\asf10 50.p3d",
-        "ca\roads\asf25.p3d",
-        "ca\roads\asf6.p3d",
-        "ca\roads\ces25.p3d",
-        "ca\roads\ces6.p3d",
-        "ca\roads\ces6konec.p3d",
-        "ca\roads\ces_d10 100.p3d",
-        "ca\roads\ces_d10 25.p3d",
-        "ca\roads\ces_d10 50.p3d",
-        "ca\roads\ces_d10 75.p3d",
-        "ca\roads\ces_d25.p3d",
-        "ca\roads\ces_d6.p3d",
-        "ca\roads\kr_new_asf_asf_t.p3d",
-        "ca\roads\kr_new_asf_ces_t.p3d",
         "razmisc\bridge.p3d",
         "razmisc\rockwalll3.p3d"
     ];
@@ -153,21 +127,6 @@ ALiVE_mapCompositionType = "Desert";
     ALIVE_civilianSettlementBuildingTypes = ALIVE_civilianSettlementBuildingTypes + [
         "ca\buildings\dum_istan2b.p3d",
         "ca\buildings\dum_olez_istan2.p3d",
-        "ca\roads\asf10 100.p3d",
-        "ca\roads\asf10 50.p3d",
-        "ca\roads\asf25.p3d",
-        "ca\roads\asf6.p3d",
-        "ca\roads\ces25.p3d",
-        "ca\roads\ces6.p3d",
-        "ca\roads\ces6konec.p3d",
-        "ca\roads\ces_d10 100.p3d",
-        "ca\roads\ces_d10 25.p3d",
-        "ca\roads\ces_d10 50.p3d",
-        "ca\roads\ces_d10 75.p3d",
-        "ca\roads\ces_d25.p3d",
-        "ca\roads\ces_d6.p3d",
-        "ca\roads\kr_new_asf_asf_t.p3d",
-        "ca\roads\kr_new_asf_ces_t.p3d",
         "razmisc\19str_raz.p3d",
         "razmisc\bigwall1_arch_raz.p3d",
         "razmisc\bigwall1_door_raz.p3d",
@@ -224,21 +183,6 @@ ALiVE_mapCompositionType = "Desert";
 
     ALIVE_civilianPopulationBuildingTypes = ALIVE_civilianPopulationBuildingTypes + [
         "ca\buildings\dum_istan2b.p3d",
-        "ca\roads\asf10 100.p3d",
-        "ca\roads\asf10 50.p3d",
-        "ca\roads\asf25.p3d",
-        "ca\roads\asf6.p3d",
-        "ca\roads\ces25.p3d",
-        "ca\roads\ces6.p3d",
-        "ca\roads\ces6konec.p3d",
-        "ca\roads\ces_d10 100.p3d",
-        "ca\roads\ces_d10 25.p3d",
-        "ca\roads\ces_d10 50.p3d",
-        "ca\roads\ces_d10 75.p3d",
-        "ca\roads\ces_d25.p3d",
-        "ca\roads\ces_d6.p3d",
-        "ca\roads\kr_new_asf_asf_t.p3d",
-        "ca\roads\kr_new_asf_ces_t.p3d",
         "razmisc\bigwall1_arch_raz.p3d",
         "razmisc\bigwall1_door_raz.p3d",
         "razmisc\bigwall1_raz.p3d",
