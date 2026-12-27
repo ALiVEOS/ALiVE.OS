@@ -1,11 +1,11 @@
-// ALiVE 3 index v3.1, made 2026-10-08 by the ALiVE web indexer, building positions measured
+// ALiVE 3 index v3.1, made 2026-12-26 by the ALiVE web indexer, building positions measured
 private["_worldName"];
 
 _worldName = tolower(worldName);
 
-["SETTING UP MAP: chernobyl (ALiVE 3 index v3.1, 2026-10-08)"] call ALiVE_fnc_dump;
+["SETTING UP MAP: chernobyl (ALiVE 3 index v3.1, 2026-12-26)"] call ALiVE_fnc_dump;
 
-ALiVE_indexVersion = ["3.1", "2026-10-08", "web", true];
+ALiVE_indexVersion = ["3.1", "2026-12-26", "web", true];
 
 ALIVE_Indexing_Blacklist = [];
 ALIVE_militaryBuildingTypes = [];
@@ -33,57 +33,6 @@ ALiVE_mapCompositionType = "Woodland";
 
  if (tolower(_worldName) == "chernobyl") then {
     ALIVE_Indexing_Blacklist = ALIVE_Indexing_Blacklist + [
-        "a3\props_f_enoch\military\decontamination\waterspill_01_large_f.p3d",
-        "a3\props_f_enoch\military\decontamination\waterspill_01_medium_f.p3d",
-        "a3\props_f_enoch\military\decontamination\waterspill_01_small_f.p3d",
-        "a3\props_f_enoch\military\decontamination\watertrail_01_f.p3d",
-        "a3\props_f_exp\industrial\heavyequipment\bulldozer_01_wreck_f.p3d",
-        "a3\props_f_exp\industrial\heavyequipment\combineharvester_01_wreck_f.p3d",
-        "a3\props_f_exp\industrial\heavyequipment\excavator_01_abandoned_f.p3d",
-        "a3\props_f_orange\humanitarian\supplies\foodsack_01_destroyed_f.p3d",
-        "a3\props_f_orange\humanitarian\supplies\foodsack_01_empty_f.p3d",
-        "a3\props_f_orange\humanitarian\supplies\foodsacks_01_small_f.p3d",
-        "a3\props_f_orange\humanitarian\supplies\paperbox_01_open_empty_f.p3d",
-        "a3\props_f_orange\humanitarian\supplies\paperbox_01_small_closed_f.p3d",
-        "a3\props_f_orange\humanitarian\supplies\waterbottle_01_stack_f.p3d",
-        "a3\structures_f_argo\decals\horizontal\roadcrack_01_2x2_f.p3d",
-        "a3\structures_f_argo\decals\horizontal\roadcrack_01_4x4_f.p3d",
-        "a3\structures_f_argo\decals\horizontal\roadcrack_01_6x2_f.p3d",
-        "a3\structures_f_argo\industrial\materials\woodenplanks_01_messy_pine_f.p3d",
-        "a3\structures_f_argo\industrial\materials\woodenplanks_01_pine_f.p3d",
-        "a3\structures_f_enoch\civilian\camps\caravan_01_green_f.p3d",
-        "a3\structures_f_enoch\decals\horizontal\roads_cracks_01_f.p3d",
-        "a3\structures_f_enoch\decals\horizontal\roads_cracks_02_f.p3d",
-        "a3\structures_f_enoch\decals\horizontal\roads_cracks_03_f.p3d",
-        "a3\structures_f_enoch\decals\horizontal\roads_oil_stain_01_f.p3d",
-        "a3\structures_f_enoch\decals\horizontal\roads_oil_stain_02_f.p3d",
-        "a3\structures_f_enoch\decals\horizontal\roads_oil_stain_03_f.p3d",
-        "a3\structures_f_enoch\decals\horizontal\roads_oil_stain_04_f.p3d",
-        "a3\structures_f_enoch\industrial\materials\timberlog_01_f.p3d",
-        "a3\structures_f_enoch\industrial\materials\timberpile_02_f.p3d",
-        "a3\structures_f_enoch\industrial\materials\timberpile_03_f.p3d",
-        "a3\structures_f_enoch\industrial\materials\timberpile_05_f.p3d",
-        "a3\structures_f_enoch\military\training\shootingpos_roof_01_f.p3d",
-        "a3\structures_f_enoch\wrecks\trailercistern_wreck_f.p3d",
-        "a3\structures_f_exp\walls\backalleys\backalley_01_l_1m_f.p3d",
-        "a3\structures_f_heli\civ\constructions\mobilescafolding_01_f.p3d",
-        "a3\structures_f_heli\ind\cargo\cargo10_blue_f.p3d",
-        "a3\structures_f_heli\ind\cargo\cargo10_brick_red_f.p3d",
-        "a3\structures_f_heli\ind\cargo\cargo10_cyan_f.p3d",
-        "a3\structures_f_heli\ind\cargo\cargo10_grey_f.p3d",
-        "a3\structures_f_heli\ind\cargo\cargo10_light_blue_f.p3d",
-        "a3\structures_f_heli\ind\cargo\cargo10_light_green_f.p3d",
-        "a3\structures_f_heli\ind\cargo\cargo10_military_green_f.p3d",
-        "a3\structures_f_heli\ind\cargo\cargo10_orange_f.p3d",
-        "a3\structures_f_heli\ind\cargo\cargo10_red_f.p3d",
-        "a3\structures_f_heli\ind\cargo\cargo10_sand_f.p3d",
-        "a3\structures_f_heli\ind\cargo\cargo10_white_f.p3d",
-        "a3\structures_f_heli\ind\cargo\cargo10_yellow_f.p3d",
-        "a3\structures_f_oldman\decals\decal_roadcrack_grass_01_f.p3d",
-        "a3\structures_f_oldman\decals\decal_roadcrack_grass_02_f.p3d",
-        "a3\structures_f_oldman\decals\decal_roadcrack_grass_03_f.p3d",
-        "a3\structures_f_oldman\decals\decal_roadcrack_grass_04_f.p3d",
-        "a3\structures_f_oldman\decals\decal_roadcrack_grass_05_f.p3d",
         "boloto\boloto_1.p3d",
         "boloto\boloto_2.p3d",
         "boloto\boloto_3.p3d",
@@ -100,20 +49,11 @@ ALiVE_mapCompositionType = "Woodland";
         "bridges\bridges_o2.p3d",
         "bridges\bridges_o3.p3d",
         "bridges\plita_1.p3d",
-        "ca\buildings2\ind_tank\ind_tanksmall.p3d",
-        "ca\buildings2\misc_cargo\misc_cargo1e.p3d",
-        "ca\buildings2\misc_cargo\misc_cargo1f.p3d",
-        "ca\roads2\asf2_10 25.p3d",
-        "ca\roads2\asf2_10 50.p3d",
-        "ca\roads2\asf2_10 75.p3d",
-        "ca\roads\asf10 25.p3d",
-        "ca\roads\asf10 75.p3d",
+        "ca\roads\asf10 100.p3d",
+        "ca\roads\asf10 50.p3d",
         "ca\roads\asf12.p3d",
-        "ca\structures\rail\rail_loco\loco_742_blue.p3d",
-        "ca\structures\rail\rail_loco\loco_742_red.p3d",
-        "ca\structures\rail\rail_wagon\wagon_box.p3d",
-        "ca\structures\rail\rail_wagon\wagon_flat.p3d",
-        "ca\structures\rail\rail_wagon\wagon_tanker.p3d",
+        "ca\roads\asf25.p3d",
+        "ca\roads\asf6.p3d",
         "chernobylpack\aes\main_aes\main_aes_1_1.p3d",
         "chernobylpack\aes\main_aes\main_aes_1_10_1.p3d",
         "chernobylpack\aes\main_aes\main_aes_1_10_2.p3d",
@@ -393,9 +333,6 @@ ALiVE_mapCompositionType = "Woodland";
         "k_rail\k_railsnm_turnout_l_var2.p3d",
         "k_rail\k_railsnm_turnout_l_var3.p3d",
         "k_rail\k_railsnm_turnout_r_var2.p3d",
-        "roads_101\101_asf1_10 100.p3d",
-        "roads_101\101_asf1_10 50.p3d",
-        "roads_101\101_asf1_10 75.p3d",
         "roads_101_70\101_krug70.p3d"
     ];
 
@@ -414,10 +351,6 @@ ALiVE_mapCompositionType = "Woodland";
         "a3\structures_f_enoch\military\radar\radar_01_kitchen_f.p3d",
         "ca\buildings\hangar_2.p3d",
         "ca\buildings\hlidac_budka.p3d",
-        "ca\roads\asf10 100.p3d",
-        "ca\roads\asf10 50.p3d",
-        "ca\roads\asf25.p3d",
-        "ca\roads\asf6.p3d",
         "ca\structures_e\mil\mil_hangar_ep1.p3d",
         "ca\structures_e\mil\mil_house_dam_ep1.p3d",
         "ca\structures_e\mil\mil_house_ep1.p3d"
@@ -430,10 +363,6 @@ ALiVE_mapCompositionType = "Woodland";
         "a3\structures_f_enoch\military\barracks\barracks_05_f.p3d",
         "a3\structures_f_enoch\military\radar\radar_01_hq_f.p3d",
         "ca\buildings\hangar_2.p3d",
-        "ca\roads\asf10 100.p3d",
-        "ca\roads\asf10 50.p3d",
-        "ca\roads\asf25.p3d",
-        "ca\roads\asf6.p3d",
         "ca\structures_e\mil\mil_hangar_ep1.p3d",
         "ca\structures_e\mil\mil_house_dam_ep1.p3d"
     ];
@@ -499,10 +428,6 @@ ALiVE_mapCompositionType = "Woodland";
         "ca\buildings2\ind_workshop01\ind_workshop01_04.p3d",
         "ca\buildings2\ind_workshop01\ind_workshop01_l.p3d",
         "ca\buildings\garaz_long_open.p3d",
-        "ca\roads\asf10 100.p3d",
-        "ca\roads\asf10 50.p3d",
-        "ca\roads\asf25.p3d",
-        "ca\roads\asf6.p3d",
         "ca\structures\house\a_office02\a_office02.p3d",
         "ca\structures_e\housea\a_office01\a_office01_ep1.p3d",
         "ca\structures_e\housea\a_stationhouse\a_stationhouse_ep1.p3d",
@@ -647,10 +572,6 @@ ALiVE_mapCompositionType = "Woodland";
         "ca\buildings2\barn_metal\barn_metal_dam.p3d",
         "ca\buildings2\ind_workshop01\ind_workshop01_01.p3d",
         "ca\buildings2\ind_workshop01\ind_workshop01_l.p3d",
-        "ca\roads\asf10 100.p3d",
-        "ca\roads\asf10 50.p3d",
-        "ca\roads\asf25.p3d",
-        "ca\roads\asf6.p3d",
         "ca\structures_e\housea\a_office01\a_office01_ep1.p3d",
         "ca\structures_e\housea\a_stationhouse\a_stationhouse_ep1.p3d",
         "chernobylpack\janov_station\janov_station_10.p3d",
