@@ -61,6 +61,8 @@ CSAT forces are well supplied and supported by airflift resupply into <marker na
     <br />
 CSAT are supported by the local Syndikat faction, believed to be in approx Company strength but spread thinly across the island. Their modus operandi is to occupy civilian establishments from where they establish points of control and act as a force multiplier for CSAT.<br />
     <br />
+Syndikat fighters also hold the towns and villages on our own island. The nearest is about 1 km east of the airstrip.<br />
+    <br />
 CIVPOP is present in small numbers and are mostly those that are too afraid to leave their homes and belongings. They do not pose a threat and are largely ambivalent to local and NATO forces. It goes without saying, avoid civilian casualties.    <br />    <br />
 <font size='18'>FRIENDLY FORCES</font><br />
 NATO Response Force 16 consists of a NATO Combined Arms Armoured Company (Draxl Company - HQ callsign CROSSROAD), including special forces reconnaissance elements (RAIDER), close air (EAGLE) and rotary wing support units (RODEO).<br />
