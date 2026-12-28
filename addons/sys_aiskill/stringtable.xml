@@ -264,13 +264,13 @@
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_AISKILL_CUSTOM_AIM_SHAKE_COMMENT">
-    <English>How much the unit's aim wobbles between shots (0.0–1.0). Higher values increase weapon sway. Works alongside Aim Accuracy.</English>
-	<Chinesesimp>单位在两次射击之间瞄准晃动的幅度（0.0–1.0）。数值越高，武器摆动越大。与瞄准精度共同作用。</Chinesesimp>
-    <Chinese>單位射擊間瞄準晃動的程度（0.0–1.0）。較高值會增加武器搖晃。與瞄準精度搭配運作。</Chinese>
-    <Spanish>Cuánto vibra la puntería de la unidad entre disparos (0.0–1.0). Valores más altos aumentan el balanceo del arma. Funciona junto a Precisión de Puntería.</Spanish>
-    <French>À quel point la visée de l'unité tremble entre les tirs (0.0–1.0). Des valeurs plus élevées augmentent le balancement de l'arme. Fonctionne avec Précision de visée.</French>
-    <Portuguese>Quanto a mira da unidade balança entre disparos (0.0–1.0). Valores mais altos aumentam o balanço da arma. Funciona junto com Precisão de Mira.</Portuguese>
-    <Russian>Насколько прицел юнита колеблется между выстрелами (0.0–1.0). Более высокие значения усиливают колебание оружия. Работает вместе с точностью прицеливания.</Russian>
+    <English>How steadily a soldier holds the weapon (0.0–1.0). Higher is steadier. It makes little difference to how often they hit; use Aim Accuracy for that.</English>
+	<Chinesesimp>士兵持枪的稳定程度（0.0–1.0）。数值越高越稳。对命中率影响很小；要调整命中率，请使用“瞄准精度”。</Chinesesimp>
+    <Chinese>士兵持槍的穩定程度（0.0–1.0）。數值越高越穩。對命中率影響很小；要調整命中率，請使用「瞄準精度」。</Chinese>
+    <Spanish>La firmeza con la que un soldado sostiene el arma (0.0–1.0). Cuanto más alto, más firme. Apenas influye en la frecuencia con la que acierta; para eso, usa Precisión de puntería.</Spanish>
+    <French>La stabilité avec laquelle un soldat tient son arme (0.0–1.0). Plus c'est élevé, plus l'arme est stable. Cela change peu le nombre de tirs qui touchent; pour cela, utilisez Précision de visée.</French>
+    <Portuguese>A firmeza com que um soldado segura a arma (0.0–1.0). Quanto mais alto, mais firme. Faz pouca diferença na frequência com que acerta; para isso, use Precisão de mira.</Portuguese>
+    <Russian>Насколько твёрдо солдат держит оружие (0.0–1.0). Чем выше, тем твёрже. На частоту попаданий это почти не влияет: для этого используйте параметр «Точность прицеливания».</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_AISKILL_CUSTOM_AIM_SPEED">
