@@ -2,7 +2,8 @@
     Faction runtime, version 1. Shipped inside every faction mod exported from ALiVE; needs CBA only.
     Gives a soldier the loadout stored on his class (ALiVE_FS_loadout[]), on the machine he is local to.
     Called by CBA with [_unit, _mode]:
-      "init"     InitPost, a frame after he is made. Once per machine.
+      "init"     InitPost, a frame after he is made. Once per machine. On the server, a man a player is about
+                 to take over is left to "local" on that player's machine.
       "respawn"  Respawn, one frame later.
       "local"    he has just become local here (handed to a headless client, or taken over by a player).
     Left alone: a unit with ALiVE_OverrideLoadout set, and a unit whose gear no longer matches his class
@@ -36,6 +37,13 @@ if (getNumber (_cfg >> "ALiVE_FS_owned") != 1) exitWith {false};
 
 if (_unit getVariable ["ALiVE_OverrideLoadout", false]) exitWith {false};
 if (_mode == "init" && {_unit getVariable ["ALiVE_FS_done", false]}) exitWith {false};
+// The server makes a joining player's unit (a slot without AI) and hands it to his machine a frame later. The uniform,
+// vest and backpack put on him in between are lost on the way, so his own machine dresses him, by "local" (#1368).
+// ALiVE does the same on its servers, also for older exports (#1349, main\XEH_preInit.sqf); this is for servers without it.
+if (_mode == "init" && {isMultiplayer} && {isServer} && {isPlayer _unit} && {isDedicated || {!isNull player && {!(_unit isEqualTo player)}}}) exitWith {
+    _unit setVariable ["ALiVE_FS_done", true];
+    false
+};
 
 private _loadout = getArray (_cfg >> "ALiVE_FS_loadout");
 if (count _loadout != 10) exitWith {false};
