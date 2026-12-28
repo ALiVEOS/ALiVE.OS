@@ -49,3 +49,18 @@ sleep 7;
 _cam CameraEffect ["Terminate","Back"];
 CamDestroy _cam;
 
+// Tell players where the tablets are: without one, Combat Support isn't in the ALiVE menu
+if (hasInterface) then {
+    sleep 3;
+
+    // two short messages: the side panel only has room for four lines under the title
+    private _title = "<t size='1.5' color='#68a7b7' shadow='1'>HURT LOCKER</t><br/>";
+    {
+        ["openSideSmall", 0.4] call ALIVE_fnc_displayMenu;
+        ["setSideSmallText", format ["%1<t>%2</t>", _title, _x]] call ALIVE_fnc_displayMenu;
+        sleep 15;
+    } forEach [
+        "Transport helicopters are available. Take an ALiVE tablet from a support supply box at the start.",
+        "With the tablet, press the ALiVE menu key (App key by default). Pick Commander Actions, then Combat Support."
+    ];
+};
