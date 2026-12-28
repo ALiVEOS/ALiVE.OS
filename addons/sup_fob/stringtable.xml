@@ -2328,7 +2328,7 @@
                 <Spanish>Llévalo a menos de %1 m de uno de los centros logísticos de tu bando para reciclarlo.</Spanish>
                 <French>Amenez-le à moins de %1 m d'un des centres logistiques de votre camp pour le recycler.</French>
                 <Portuguese>Leve a até %1 m de um dos centros logísticos do seu lado para reciclar.</Portuguese>
-                <Russian>Доставьте его на %1 м к одному из логистических узлов вашей стороны, чтобы утилизировать.</Russian>
+                <Russian>Доставьте его на расстояние не более %1 м от одного из логистических узлов вашей стороны, чтобы утилизировать.</Russian>
 </Key>
             <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FOB_REFUSED_CREWED">
