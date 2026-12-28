@@ -49,8 +49,9 @@ sleep 7;
 _cam CameraEffect ["Terminate","Back"];
 CamDestroy _cam;
 
-// Tell players where the tablets are: without one, Combat Support isn't in the ALiVE menu
-if (hasInterface) then {
+// Tell the player where the tablets are: without one, Combat Support isn't in the ALiVE menu.
+// Only the player who can use it: Support Access is First player only here, one player on each side
+if (hasInterface && {call ALIVE_fnc_combatSupportIsOperator}) then {
     sleep 3;
 
     // two short messages: the side panel only has room for four lines under the title
