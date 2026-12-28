@@ -2960,6 +2960,9 @@ switch(_operation) do {
             if (isNil "ALiVE_c2istar_controlTimes") then { ALiVE_c2istar_controlTimes = createHashMap };
             if (time < (ALiVE_c2istar_controlTimes getOrDefault [_playerID, -10]) + 2) exitWith {};
             ALiVE_c2istar_controlTimes set [_playerID, time];
+            if ([_opcom,"startAborted",false] call ALiVE_fnc_hashGet) exitWith {
+                "This commander never started, so it takes no orders. The server's RPT says why." call _reply;
+            };
             if ([_opcom,"stanceChangeInProgress",false] call ALiVE_fnc_hashGet) exitWith {
                 "The commander is changing stance. Try again in a minute." call _reply;
             };

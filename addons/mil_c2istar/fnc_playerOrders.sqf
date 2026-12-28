@@ -1165,6 +1165,10 @@ switch (_operation) do {
             ["notify", [_player, "No OPCOM found for your side."]] call MAINCLASS;
         };
 
+        if ([_opcom, "startAborted", false] call ALiVE_fnc_hashGet) exitWith {
+            ["notify", [_player, "Your side's OPCOM never started, so it can't change stance. The server's RPT says why."]] call MAINCLASS;
+        };
+
         private _currentStance = [_opcom, "controltype", ""] call ALiVE_fnc_hashGet;
         if (_newControlType == _currentStance) exitWith {
             ["notify", [_player, format ["OPCOM is already in %1 stance.", _newControlType]]] call MAINCLASS;

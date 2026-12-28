@@ -22,7 +22,7 @@ String - who gave the order, for the radio and the log (optional)
 
 Returns:
 Array - [true, text, commanders changed] or [false, reason]. The reasons: "refused" (remoteExec'd or not
-the server), "badargs", "busy" (the side's last order under 2 s ago), "nocommander", "notholding" (Go
+the server), "badargs", "busy" (the side's last order under 2 s ago), "nocommander" (none that runs), "notholding" (Go
 with no commander holding), "holding" (pause or stance while the commander is held until Go),
 "nostance" (the mission maker hasn't allowed stance changes), "starting" (the commander is still
 starting), "changing" (a stance change is already going on), "already" (every commander is already so)
@@ -85,7 +85,10 @@ if (_op == "go") exitWith {
     [true, format ["The war has started. Go given by %1.", _by], _n]
 };
 
-if (_opcoms isEqualTo []) exitWith { format ["%1 asked %2 to %3: the side has no commander", _by, _sideText, _op] call _say; [false, "nocommander"] };
+// a commander that stopped its own start (no groups, no objectives...) never runs, so it takes no order and doesn't
+// hold up the others (#1370)
+_opcoms = _opcoms select { !([_x, "startAborted", false] call ALiVE_fnc_hashGet) };
+if (_opcoms isEqualTo []) exitWith { format ["%1 asked %2 to %3: the side has no commander running", _by, _sideText, _op] call _say; [false, "nocommander"] };
 if ((_opcoms findIf { [_x, "startPaused", false] call ALiVE_fnc_hashGet }) >= 0) exitWith {
     format ["%1 asked %2 to %3: held until Go", _by, _sideText, _op] call _say; [false, "holding"]
 };

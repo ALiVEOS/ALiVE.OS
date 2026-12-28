@@ -8796,12 +8796,15 @@ switch (_operation) do {
         if (_args isequaltype "") then {
             private _identifier = tolower _args;
 
-            private _opcomIndex = OPCOM_instances findif {
+            private _matches = {
                 private _factions = ([_x,"factions", []] call ALiVE_fnc_HashGet) apply { tolower _x };
                 private _side = tolower ([_x,"side", ""] call ALiVE_fnc_HashGet);
 
                 (_identifier == _side) || { _identifier in _factions }
             };
+            // one that stopped its own start only when no other fits: it never runs (#1370)
+            private _opcomIndex = OPCOM_instances findif { !([_x,"startAborted",false] call ALiVE_fnc_HashGet) && _matches };
+            if (_opcomIndex == -1) then { _opcomIndex = OPCOM_instances findif _matches };
 
             if (_opcomIndex != -1) then {
                 _result = OPCOM_instances select _opcomIndex;
