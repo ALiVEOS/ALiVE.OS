@@ -991,9 +991,50 @@ switch (_op) do {
         if (_pos isEqualTo []) exitWith {};
         if (count _pos < 3) then { _pos = [_pos select 0, _pos select 1, 0] };
         if (_pos distance2D _hub > 300) exitWith {
+            // said once a hub: the tablet and Recycle ask this over and over
+            if (_hub getVariable ["ALiVE_hub_farSaid", false]) exitWith {};
+            _hub setVariable ["ALiVE_hub_farSaid", true];
             ["ALiVE Logistics Hub - the set-down spot for the hub at %1 is %2 m away, over 300 m, so collections are set down at the hub", mapGridPosition _hub, round (_pos distance2D _hub)] call ALiVE_fnc_dumpR;
         };
         _result = _pos;
+    };
+
+    // Water for boats at a hub (#1369): how far from the set-down spot it may be, in metres
+    case "boatRange": { _result = 300 };
+
+    // The nearest free water to the hub's set-down spot, one spot for each boat asked for: at least 2 m deep, 25 m from
+    // any other boat, and nothing overhead, so none is made under a pier. Fewer than asked for, or none, when there isn't
+    // enough. ALIVE_fnc_getClosestSea gives the hub's own spot when it finds no sea.
+    // [hub, number of boats] -> positions
+    case "boatSpots": {
+        _args params [["_hub", objNull, [objNull]], ["_n", 1, [0]]];
+        _result = [];
+        if (isNull _hub || {_n < 1}) exitWith {};
+        private _centre = ["setDownAt", [_hub]] call ALIVE_fnc_hub;
+        private _range = ["boatRange"] call ALIVE_fnc_hub;
+        private _taken = (nearestObjects [_centre, ["Ship"], _range + 30, true]) apply { getPosATL _x };
+        private _clear = {
+            params ["_x0", "_y0"];
+            [[0, 0], [8, 0], [-8, 0], [0, 8], [0, -8], [6, 6], [6, -6], [-6, 6], [-6, -6]] findIf {
+                private _px = _x0 + (_x select 0); private _py = _y0 + (_x select 1);
+                (lineIntersectsSurfaces [[_px, _py, 15], [_px, _py, -0.5], objNull, objNull, true, 1, "GEOM", "FIRE"]) isNotEqualTo []
+            } < 0
+        };
+        for "_i" from 1 to _n do {
+            private _p = [objNull, "findNavigableWater", [_centre, _range, _taken, 25, 0, _clear]] call ALIVE_fnc_ML;
+            if (_p isEqualTo []) exitWith {};
+            _taken pushBack _p;
+            _result pushBack _p;
+        };
+    };
+
+    // Whether a boat made at a hub is close enough to it for Recycle: it's made out on the water, so further off than
+    // the 100 m everything else gets
+    // [boat, hub] -> true or false
+    case "boatAtHub": {
+        _args params [["_o", objNull, [objNull]], ["_hub", objNull, [objNull]]];
+        // the set-down spot is at most 300 m from the hub, so one further off than both ranges needs no look at it
+        _result = !isNull _hub && {_o isKindOf "Ship"} && {_o distance2D _hub < 700} && {_o distance2D (["setDownAt", [_hub]] call ALIVE_fnc_hub) <= (["boatRange"] call ALIVE_fnc_hub) + 50};
     };
 
     case "isAdmin": {
@@ -1241,6 +1282,10 @@ switch (_op) do {
                 } forEach (_fm param [_x, []]);
             } forEach [6, 7, 8];
             if (_badGroup != "") exitWith { format ["the group %1 is not offered at this hub", _badGroup] };
+
+            // a boat needs water near the hub, a spot for each (#1369)
+            private _boats = { (_x select 0) isKindOf "Ship" } count (_fm select 2);
+            if (_boats > 0 && {count (["boatSpots", [_hub, _boats]] call ALIVE_fnc_hub) < _boats}) exitWith { "no water" };
             ""
         };
         _result set [0, _why];

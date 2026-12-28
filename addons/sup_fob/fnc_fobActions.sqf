@@ -126,7 +126,7 @@ switch (_op) do {
             player addAction [(localize "STR_ALIVE_FOB_ACTION_BUILD") call ALiVE_fnc_actionTitle, { ["open", ALiVE_FOB_buildFob] call ALiVE_fnc_buildMenu }, nil, 1.45, false, true, "",
                 "ALiVE_FOB_buildFob isNotEqualTo [] && {vehicle _this == _this} && {!(missionNamespace getVariable ['ALiVE_FOB_placing', false])}"],
             player addAction [(localize "STR_ALIVE_FOB_ACTION_RECYCLE") call ALiVE_fnc_actionTitle, { ["recycle", [cursorObject]] remoteExecCall ["ALiVE_fnc_fobRequest", 2] }, nil, 0.6, false, true, "",
-                "vehicle _this == _this && {_this distance cursorObject < (8 max ([0, (sizeOf typeOf cursorObject) / 2] select (cursorObject isKindOf 'Air')))} && {['canRecycle', cursorObject] call ALiVE_fnc_fobActions}"],
+                "vehicle _this == _this && {_this distance cursorObject < (8 max ([0, (sizeOf typeOf cursorObject) / 2] select (cursorObject isKindOf 'Air' || {cursorObject isKindOf 'Ship' && {!isNil {cursorObject getVariable 'ALiVE_hub_made'}}})))} && {['canRecycle', cursorObject] call ALiVE_fnc_fobActions}"],
             player addAction [(localize "STR_ALIVE_FOB_ACTION_ARSENAL") call ALiVE_fnc_actionTitle, { ["arsenalOpen", [cursorObject, !isNil "ALiVE_FOB_gearList"]] remoteExecCall ["ALiVE_fnc_fobRequest", 2] }, nil, 1.46, true, true, "",
                 "vehicle _this == _this && {_this distance cursorObject < 8} && {cursorObject isKindOf 'ALiVE_FOB_Arsenal'} && {missionNamespace getVariable ['ALiVE_FOB_arsenalOn', false]}"],
             // the same arsenal from the headquarters, next to Build Menu and Manage FOB (Jman, 29 Oct)
@@ -153,7 +153,7 @@ switch (_op) do {
         // made at a Logistics Hub: recycled near one of the side's hubs (the server checks the rest)
         if (!isNil {_o getVariable "ALiVE_hub_made"}) exitWith {
             private _side = ["unitSide", [player]] call ALIVE_fnc_hub;
-            (missionNamespace getVariable ["ALiVE_hub_list", []]) findIf { !isNull _x && {((_x getVariable ["ALiVE_hub", []]) param [0, ""]) == _side} && {_o distance2D _x < 100} } > -1
+            (missionNamespace getVariable ["ALiVE_hub_list", []]) findIf { !isNull _x && {((_x getVariable ["ALiVE_hub", []]) param [0, ""]) == _side} && {_o distance2D _x < 100 || {["boatAtHub", [_o, _x]] call ALIVE_fnc_hub}} } > -1
         };
         ALiVE_FOB_buildFob isNotEqualTo [] && {_o isKindOf "StaticWeapon" || {_o isKindOf "LandVehicle"} || {_o isKindOf "Ship"} || {_o isKindOf "Air"}}
             && {ALiVE_FOB_mayAt getOrDefault [ALiVE_FOB_buildFob select 0, true]}

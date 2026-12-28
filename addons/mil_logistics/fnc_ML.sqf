@@ -1341,12 +1341,13 @@ switch(_operation) do {
         // ALIVE_fnc_getClosestSea, which returns a random sea point up to a sector away (or the point itself
         // a few hundred metres inland), this is the nearest. A spot within the given spacing of any position
         // in the avoid list is passed over, so boats made together don't share one. With a clearance, a spot
-        // also needs water that far out all round it.
-        _args params ["_centre", ["_maxRadius", 1000], ["_avoid", []], ["_spacing", 30], ["_clearance", 0]];
+        // also needs water that far out all round it. A test, when given, is asked last about each spot and must be true.
+        _args params ["_centre", ["_maxRadius", 1000], ["_avoid", []], ["_spacing", 30], ["_clearance", 0], ["_test", {true}]];
         private _navigable = {
             private _p = _this;
             surfaceIsWater _p && {(getTerrainHeightASL _p) < -2} && {(_avoid findIf { _x distance2D _p < _spacing }) == -1}
                 && {_clearance <= 0 || {({ surfaceIsWater (_p getPos [_clearance, _x]) } count [0, 45, 90, 135, 180, 225, 270, 315]) == 8}}
+                && {_p call _test}
         };
         private _found = [];
         private _c = (_centre select [0, 2]) + [0];
@@ -7664,7 +7665,7 @@ switch(_operation) do {
                                     _logEvent = ['LOGCOM_RESPONSE', [_requestID,_playerID],"Logistics","DENIED_FORCEPOOL"] call ALIVE_fnc_event;
                                 } else {
                                     ["ML - Player request %1 to collect at a hub refused: %2", _requestID, _why] call ALiVE_fnc_dump;
-                                    _logEvent = ['LOGCOM_RESPONSE', [_requestID,_playerID],"Logistics","DENIED_HUB"] call ALIVE_fnc_event;
+                                    _logEvent = ['LOGCOM_RESPONSE', [_requestID,_playerID],"Logistics",["DENIED_HUB", "DENIED_HUB_WATER"] select (_why == "no water")] call ALIVE_fnc_event;
                                 };
                                 [ALIVE_eventLog, "addEvent",_logEvent] call ALIVE_fnc_eventLog;
                             } else {
@@ -7893,18 +7894,24 @@ switch(_operation) do {
             };
         } forEach (_fm param [1, []]);
 
-        // empty vehicles: a boat on the nearest water
+        // empty vehicles: a boat on the nearest water, or its cost back when there's none left by now (#1369)
+        private _boatsAt = [];
         {
             private _class = _x param [0, ""];
             if (isClass (configFile >> "CfgVehicles" >> _class)) then {
                 private _pos = []; private _dir = random 360;
                 if (_class isKindOf "Ship") then {
-                    _pos = [_hubPos, true] call ALIVE_fnc_getClosestSea;
+                    _pos = (["boatSpots", [_hub, 1]] call ALIVE_fnc_hub) param [0, []];
                 } else {
                     ([_class, 60] call _spot) params ["_p", "_d"];
                     _pos = _p; _dir = _d;
                 };
+                if (_pos isEqualTo []) exitWith {
+                    ["ML - collect at a hub: no water left for %1 near %2, so it is left out", _class, mapGridPosition _hubPos] call ALiVE_fnc_dumpR;
+                    [1] call _refund;
+                };
                 private _v = createVehicle [_class, _pos, [], 0, "NONE"];
+                if (_class isKindOf "Ship") then { _boatsAt pushBack getPosATL _v };
                 _v setDir _dir;
                 // Recycle at a hub gives its one point back to the force pool
                 _v setVariable ["ALiVE_hub_made", [[_logic, "registryID"] call MAINCLASS, _faction, 1], true];
@@ -7988,7 +7995,9 @@ switch(_operation) do {
             ["ML - Player request %1 collected at %2: %3 things made", _requestID, mapGridPosition _hub, _made] call ALiVE_fnc_dump;
         };
 
-        private _logEvent = ['LOGCOM_RESPONSE', [_requestID, _playerID, _hubPos, false], "Logistics", "REQUEST_DELIVERED"] call ALIVE_fnc_event;
+        // nothing made because its boats had no water left: two players asked for the last spot together
+        private _noWater = _made == 0 && {(_fm param [2, []]) findIf { (_x param [0, ""]) isKindOf "Ship" } > -1};
+        private _logEvent = ['LOGCOM_RESPONSE', [_requestID, _playerID, _hubPos, false, _boatsAt], "Logistics", ["REQUEST_DELIVERED", "DENIED_HUB_WATER"] select _noWater] call ALIVE_fnc_event;
         [ALIVE_eventLog, "addEvent", _logEvent] call ALIVE_fnc_eventLog;
     };
 

@@ -134,6 +134,7 @@ switch(_operation) do {
                     || {(_x in ALiVE_PR_WHITELIST || {_x in (missionNamespace getVariable ["ALiVE_PR_ALSO", []])} || {_x in (missionNamespace getVariable ["ALiVE_PR_HUB_ALSO", []])}) && {!(_x isKindOf "AllVehicles")}}
                 };
             };
+            if (_top == "Vehicles") then { _classes = [_logic, "boatsOnly", [_category, _classes]] call MAINCLASS };
             private _deliveryType = [_logic,"selectedDeliveryListValue"] call MAINCLASS;
             private _counts = switch (_deliveryType) do {
                 case "PR_AIRDROP":     { [_logic,"countsAir"] call MAINCLASS };
@@ -157,6 +158,11 @@ switch(_operation) do {
             } forEach _classes;
             _result = [_names, _vals];
         };
+    };
+    // [category, classes] -> its boats alone when it's on the list only for them, at a hub (#1369), else all of them
+    case "boatsOnly": {
+        _args params ["_category", "_classes"];
+        _result = if (_category in (_logic getVariable ["ALiVE_PR_boatCats", []]) && {([_logic,"selectedDeliveryListValue"] call MAINCLASS) == "PR_COLLECT"}) then { _classes select { _x isKindOf "Ship" } } else { _classes };
     };
     // [top-level choice] -> [names, values] of its categories, << Back first, each one leading to at least one item
     // once the vehicle cache is ready (before that, every category, as the items can't be checked yet)
@@ -213,6 +219,23 @@ switch(_operation) do {
                         _values pushBack _catKey;
                     };
                 } forEach (_sortedVehicles select 1);
+                };
+
+                // A hub with water near it offers boats, which a convoy doesn't (#1369): any category of the hub's
+                // catalogue that holds one, as mods keep boats in categories of their own. With no water near,
+                // collectCatalogue has taken them out. Only the boats of a category added here are listed: a mod may keep
+                // tanks or soldiers in the same one (boatsOnly).
+                _logic setVariable ["ALiVE_PR_boatCats", []];
+                if (_selectedDeliveryValue == "PR_COLLECT") then {
+                    {
+                        private _classList = [_sortedVehicles, _x, []] call ALIVE_fnc_hashGet;
+                        if (!(_x in _values) && {_classList isEqualType []} && {(_classList findIf { _x isKindOf "Ship" }) > -1}) then {
+                            private _catName = getText (configFile >> "CfgVehicleClasses" >> _x >> "displayName");
+                            _options pushBack ([_catName, _x] select (_catName == ""));
+                            _values pushBack _x;
+                            (_logic getVariable "ALiVE_PR_boatCats") pushBack _x;
+                        };
+                    } forEach (_sortedVehicles select 1);
                 };
 
                 // PR_HELI_INSERT: static data only includes "Air" by default.
@@ -767,11 +790,29 @@ switch(_operation) do {
         private _module = if (isNull _hub) then { objNull } else { (_hub getVariable ["ALiVE_hub", []]) param [3, objNull] };
         if (isNull _module) exitWith { _result = [_vehicles, _groups] };
         private _rules = ["catalogueRules", [_module, _hub]] call ALIVE_fnc_hub;
-        if (["empty", _rules] call ALIVE_fnc_lists) exitWith { _result = [_vehicles, _groups] };
-        // by module, and whether the hub is a supply point one with its own cut (#1091)
-        private _keyKept = [_module, (_hub getVariable ["ALiVE_hub_built", ""]) == "SUPPLY"];
+        // no water near this hub: no boats (#1369). hubBoatsCut tells the tablet to say so
+        private _water = [_logic, "hubWater", _hub] call MAINCLASS;
+        private _cutBoats = {
+            private _cut = false;
+            {
+                private _list = [_vehicles, _x] call ALIVE_fnc_hashGet;
+                private _dry = _list select { !(_x isKindOf "Ship") };
+                if (count _dry < count _list) then {
+                    _cut = true;
+                    if (_dry isEqualTo []) then { [_vehicles, _x] call ALIVE_fnc_hashRem } else { [_vehicles, _x, _dry] call ALIVE_fnc_hashSet };
+                };
+            } forEach +(_vehicles select 1);
+            _logic setVariable ["ALiVE_PR_hubBoatsCut", _cut];
+        };
+        private _noRules = ["empty", _rules] call ALIVE_fnc_lists;
+        if (_noRules && {_water}) exitWith { _logic setVariable ["ALiVE_PR_hubBoatsCut", false]; _result = [_vehicles, _groups] };
+        // by module, whether the hub is a supply point one with its own cut (#1091), and whether it has water
+        private _keyKept = [_module, (_hub getVariable ["ALiVE_hub_built", ""]) == "SUPPLY", _water];
         private _kept = _logic getVariable ["ALiVE_PR_collectCatalogue", []];
-        if ((_kept param [0, []]) isEqualTo _keyKept) exitWith { _result = [_kept select 1, _kept select 2] };
+        if ((_kept param [0, []]) isEqualTo _keyKept) exitWith {
+            _logic setVariable ["ALiVE_PR_hubBoatsCut", _kept param [3, false]];
+            _result = [_kept select 1, _kept select 2];
+        };
         _vehicles = +_vehicles;
         _groups = +_groups;
         {
@@ -781,6 +822,7 @@ switch(_operation) do {
         } forEach +(_vehicles select 1);
         ["addAlso", [_rules, _vehicles]] call ALIVE_fnc_PRCatalogueRules;
         ["filterGroups", [_rules, _groups, [_logic,"side"] call MAINCLASS]] call ALIVE_fnc_PRCatalogueRules;
+        if (_water) then { _logic setVariable ["ALiVE_PR_hubBoatsCut", false] } else { call _cutBoats };
         // the hub's Also classes the tablet never listed get a name to show; a hub never weighs a load
         ALiVE_PR_HUB_ALSO = _rules getOrDefault ["alsoClasses", []];
         ALiVE_PR_HUB_ONLY = _rules getOrDefault ["onlyClasses", []];
@@ -791,8 +833,16 @@ switch(_operation) do {
                 };
             } forEach ALiVE_PR_HUB_ALSO;
         };
-        _logic setVariable ["ALiVE_PR_collectCatalogue", [_keyKept, _vehicles, _groups]];
+        _logic setVariable ["ALiVE_PR_collectCatalogue", [_keyKept, _vehicles, _groups, _logic getVariable ["ALiVE_PR_hubBoatsCut", false]]];
         _result = [_vehicles, _groups];
+    };
+    // Whether a hub has water near enough for a boat, looked for again every 10 s, as the tablet asks many times over
+    // while it builds its lists. [hub] or hub -> true or false
+    case "hubWater": {
+        private _known = _logic getVariable ["ALiVE_PR_hubWater", [objNull, -100, false]];
+        if ((_known select 0) isEqualTo _args && {diag_tickTime - (_known select 1) < 10}) exitWith { _result = _known select 2 };
+        _result = (["boatSpots", [_args, 1]] call ALIVE_fnc_hub) isNotEqualTo [];
+        _logic setVariable ["ALiVE_PR_hubWater", [_args, diag_tickTime, _result]];
     };
     case "marker": {
         _result = [_logic,_operation,_args,DEFAULT_MARKER] call ALIVE_fnc_OOsimpleOperation;
@@ -1649,6 +1699,7 @@ switch(_operation) do {
                         private _sortedVehicles = [ALIVE_SUP_PLAYER_RESUPPLY, "sortedVehicles"] call MAINCLASS;
                         private _deliveryType   = [ALIVE_SUP_PLAYER_RESUPPLY, "selectedDeliveryListValue"] call MAINCLASS;
                         private _vehicleClasses = [_sortedVehicles, _pendingCategory] call ALIVE_fnc_hashGet;
+                        if (!isNil "_vehicleClasses" && {_vehicleClasses isEqualType []}) then { _vehicleClasses = [ALIVE_SUP_PLAYER_RESUPPLY, "boatsOnly", [_pendingCategory, _vehicleClasses]] call MAINCLASS };
                         private _counts = switch (_deliveryType) do {
                             case "PR_AIRDROP":     { [ALIVE_SUP_PLAYER_RESUPPLY, "countsAir"]    call MAINCLASS };
                             case "PR_HELI_INSERT": { [ALIVE_SUP_PLAYER_RESUPPLY, "countsInsert"] call MAINCLASS };
@@ -2064,6 +2115,17 @@ switch(_operation) do {
                         _marker setMarkerAlphaLocal 0.5;
                         _markers pushback _marker;
 
+                        // boats collected at a hub are out on the water, up to 300 m from it: each is marked
+                        {
+                            _marker = createMarkerLocal [format ["PR_CRATE_BOAT%1", _forEachIndex], _x];
+                            _marker setMarkerShapeLocal "Icon";
+                            _marker setMarkerTypeLocal "mil_box";
+                            _marker setMarkerColorLocal "ColorYellow";
+                            _marker setMarkerSizeLocal [0.6, 0.6];
+                            _marker setMarkerTextLocal localize "STR_ALIVE_PR_KIND_BOAT";
+                            _markers pushback _marker;
+                        } forEach (_eventData param [4, []]);
+
                         [_logic,"destinationMarker",_markers] call MAINCLASS;
 
                     };
@@ -2177,12 +2239,13 @@ switch(_operation) do {
                     [_logic,"state","RESET"] call MAINCLASS;
 
                 };
+                case "DENIED_HUB_WATER";
                 case "DENIED_HUB":{
 
                     // LOGCOM refused a Collect at a Hub: the server's own checks on the hub, the player and
                     // what was asked for (#1091)
 
-                    _radioMessage = localize "STR_ALIVE_HUB_REFUSED";
+                    _radioMessage = if (_message == "DENIED_HUB_WATER") then { format [localize "STR_ALIVE_HUB_NO_WATER", ["boatRange"] call ALIVE_fnc_hub] } else { localize "STR_ALIVE_HUB_REFUSED" };
 
                     _radioBroadcast = [player,_radioMessage,"side",_sideObject,false,true,false,true,_HQ];
 
@@ -2703,12 +2766,15 @@ switch(_operation) do {
                     // this one (Jman, 29 Oct: it only showed on Request, after the list was picked). The
                     // Request button asks again, as the player may walk to a hub meanwhile.
                     private _hubStatus = PR_getControl(PRTablet_CTRL_MainDisplay,PRTablet_CTRL_PayloadStatus);
-                    private _hubWarnings = [localize "STR_ALIVE_HUB_STAND_AT", localize "STR_ALIVE_HUB_NOT_ALLOWED"];
+                    private _hubWarnings = [localize "STR_ALIVE_HUB_STAND_AT", localize "STR_ALIVE_HUB_NOT_ALLOWED", format [localize "STR_ALIVE_HUB_NO_WATER", ["boatRange"] call ALIVE_fnc_hub]];
                     if (_selectedValue == "PR_COLLECT") then {
                         private _atHub = ["nearHub", [player]] call ALIVE_fnc_hub;
                         private _warn = call {
                             if (isNull _atHub) exitWith { _hubWarnings select 0 };
                             if !(["mayCollect", [player, _atHub]] call ALIVE_fnc_hub) exitWith { _hubWarnings select 1 };
+                            // allowed here, but the boats its lists hold are left out: no water near
+                            [_logic, "collectCatalogue"] call MAINCLASS;
+                            if (_logic getVariable ["ALiVE_PR_hubBoatsCut", false]) exitWith { _hubWarnings select 2 };
                             ""
                         };
                         if (_warn != "" || {(ctrlText _hubStatus) in _hubWarnings}) then {
@@ -2981,6 +3047,8 @@ switch(_operation) do {
                                 _values = ["<< Back"];
 
                                 _vehicleClasses = [_sortedVehicles,_selectedValue] call ALIVE_fnc_hashGet;
+
+                                if (!isNil "_vehicleClasses" && {(_selectedSupplyListParents param [0, ""]) == "Vehicles"}) then { _vehicleClasses = [_logic, "boatsOnly", [_selectedValue, _vehicleClasses]] call MAINCLASS };
 
                                 // Under Combat Supplies only the crates of a category are listed. A
                                 // category is offered there when it holds one crate, and the rest of
@@ -3685,6 +3753,12 @@ switch(_operation) do {
                         };
                         if !(["mayCollect", [player, _collectHub]] call ALIVE_fnc_hub) exitWith {
                             _status ctrlSetText localize "STR_ALIVE_HUB_NOT_ALLOWED";
+                            _status ctrlSetTextColor [0.729,0.216,0.235,1];
+                            _collectHub = objNull;
+                        };
+                        // boats picked at another hub, or away from one
+                        if ((([_logic,"payloadListValues"] call MAINCLASS) findIf { (_x select 0) isKindOf "Ship" }) > -1 && {!([_logic, "hubWater", _collectHub] call MAINCLASS)}) exitWith {
+                            _status ctrlSetText format [localize "STR_ALIVE_HUB_NO_WATER", ["boatRange"] call ALIVE_fnc_hub];
                             _status ctrlSetTextColor [0.729,0.216,0.235,1];
                             _collectHub = objNull;
                         };

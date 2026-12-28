@@ -1752,6 +1752,16 @@
     <Russian>Вам не разрешено забирать заказы на этом узле</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_HUB_NO_WATER">
+    <English>Boats can't be collected at this hub: there isn't enough open water within %1 m</English>
+    <Chinesesimp>无法在此枢纽领取船只：%1 米内没有足够的开阔水域</Chinesesimp>
+    <Chinese>無法在此樞紐領取船隻：%1 公尺內沒有足夠的開闊水域</Chinese>
+    <Spanish>No se pueden recoger embarcaciones en este centro: no hay suficiente agua abierta a menos de %1 m</Spanish>
+    <French>Impossible de récupérer des bateaux à ce centre: il n'y a pas assez d'eau libre à moins de %1 m</French>
+    <Portuguese>Não é possível coletar embarcações neste centro: não há água aberta suficiente a menos de %1 m</Portuguese>
+    <Russian>На этом узле нельзя забрать катера: в пределах %1 м недостаточно открытой воды</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_REFUSED">
     <English>Your requisition was refused: you are not at a hub you may collect from, something in it is not offered at this hub, or it is over a convoy's load</English>
     <Chinesesimp>你的申领被拒绝：你不在可领取的枢纽处、其中有此枢纽不提供的物品，或超出了一个车队的装载量</Chinesesimp>
