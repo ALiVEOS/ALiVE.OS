@@ -111,6 +111,13 @@ switch (_operation) do {
 
             _logic setVariable ["startupComplete", false];
             [_logic,"start"] call MAINCLASS;
+            // "start" ends early for a commander with no groups, no objectives, a faction another commander has or
+            // factions of two sides (validateStartupState). It will never run, so nothing may wait for it (#1370)
+            private _started = _logic getVariable "handler";
+            if (!isNil "_started" && {_started isEqualType []} && {!([_started,"startupComplete",false] call ALiVE_fnc_HashGet)}
+                && {([_started,"OPCOM_FSM",-1] call ALiVE_fnc_HashGet) isEqualTo -1}) then {
+                [_started,"startAborted",true] call ALiVE_fnc_HashSet;
+            };
             _logic setVariable ["startupComplete", true, true];
         };
     };
@@ -7576,7 +7583,20 @@ switch (_operation) do {
                 // event handler, which cannot wait for a commander still starting up.
                 if (!_args && {!([_logic,"pause",objNull,false] call ALIVE_fnc_OOsimpleOperation)}) exitWith {};
 
-                waituntil {[_logic,"startupComplete",false] call ALiVE_fnc_HashGet && {([_logic,"OPCOM_FSM",-1] call ALiVE_fnc_HashGet) > -1} && {!isNil {([_logic,"OPCOM_FSM",-1] call ALiVE_fnc_HashGet) getFSMVariable "_pause"}}};
+                // A commander still starting is waited for, 10 minutes at most. One that stopped its own start never gets
+                // there, and Server Save and Exit waited here for good (#1370)
+                private _running = {[_logic,"startupComplete",false] call ALiVE_fnc_HashGet && {([_logic,"OPCOM_FSM",-1] call ALiVE_fnc_HashGet) > -1} && {!isNil {([_logic,"OPCOM_FSM",-1] call ALiVE_fnc_HashGet) getFSMVariable "_pause"}}};
+                private _waitFrom = diag_tickTime;
+                waituntil {call _running || {[_logic,"startAborted",false] call ALiVE_fnc_HashGet} || {diag_tickTime - _waitFrom > 600}};
+                if !(call _running) exitWith {
+                    [
+                        ["OPCOM %1 had not started after 10 minutes, so it isn't paused", "OPCOM %1 never started, so there is nothing to pause"] select ([_logic,"startAborted",false] call ALiVE_fnc_HashGet),
+                        [_logic, "logName", [_logic,"side",""] call ALiVE_fnc_HashGet] call ALiVE_fnc_HashGet
+                    ] call ALiVE_fnc_dump;
+                    // a resume still counts: its FSMs read this when they start
+                    if (!_args) then { [_logic,"pause",false] call ALiVE_fnc_HashSet };
+                    _args = false;
+                };
 
                 private ["_state"];
 
@@ -8333,7 +8353,8 @@ switch (_operation) do {
             // attack pause if he isn't
             private _hvtRecord = +([_logic,"hvtRecord",[]] call ALiVE_fnc_HashGet);
             if (_hvtRecord isNotEqualTo []) then {
-                _hvtRecord set [3, ((([_logic,"module"] call ALiVE_fnc_HashGet) getVariable ["ALiVE_HVT_holdUntil", -1]) - time) max 0];
+                // a commander that stopped its own start never set the pause's clock, so what was loaded is kept (#1370)
+                if !([_logic,"startAborted",false] call ALiVE_fnc_HashGet) then { _hvtRecord set [3, ((([_logic,"module"] call ALiVE_fnc_HashGet) getVariable ["ALiVE_HVT_holdUntil", -1]) - time) max 0] };
                 private _key = format ["%1-OPCOM_%2-hvt", _missionName, [_logic, "opcomID"] call CBA_fnc_hashGet];
                 private _prev = [GVAR(DATAHANDLER), "read", ["mil_opcom", [], _key]] call ALIVE_fnc_Data;
                 private _data = [[["data", _hvtRecord]]] call CBA_fnc_hashCreate;

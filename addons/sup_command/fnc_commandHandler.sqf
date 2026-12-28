@@ -4023,7 +4023,7 @@ switch(_operation) do {
         ALiVE_SCOM_seatSaved = +_plain;
         if (_plain isEqualTo []) exitWith {};
         // the commanders' persistence is read once they have started
-        waitUntil { sleep 1; ((OPCOM_instances findIf { !([_x,"startupComplete",false] call ALiVE_fnc_hashGet) }) < 0) || {diag_tickTime - _t0 > 300} };
+        waitUntil { sleep 1; ((OPCOM_instances findIf { !([_x,"startupComplete",false] call ALiVE_fnc_hashGet) && {!([_x,"startAborted",false] call ALiVE_fnc_hashGet)} }) < 0) || {diag_tickTime - _t0 > 300} };
         private _why = switch (true) do {
             case !(missionNamespace getVariable ["ALiVE_c2istar_keepObjectives", false]): { "Keep Player Objectives Across Saves is off" };
             case !([_logic,"cmdSeatOn"] call MAINCLASS): { "the Commander seat is off" };

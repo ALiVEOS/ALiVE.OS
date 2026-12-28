@@ -264,7 +264,7 @@ switch (_operation) do {
                 waitUntil {
                     sleep 1;
                     private _opcoms = missionNamespace getVariable ["OPCOM_instances", []];
-                    ((_opcoms findIf { !([_x, "startupComplete", false] call ALiVE_fnc_hashGet) }) < 0) || {diag_tickTime - _t0 > 1800}
+                    ((_opcoms findIf { !([_x, "startupComplete", false] call ALiVE_fnc_hashGet) && {!([_x, "startAborted", false] call ALiVE_fnc_hashGet)} }) < 0) || {diag_tickTime - _t0 > 1800}
                 };
                 waitUntil {
                     sleep 1;
