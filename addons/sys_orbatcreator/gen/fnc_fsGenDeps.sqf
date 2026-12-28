@@ -120,7 +120,7 @@ private _vehicleClass = {
             if (isClass _cfg) then { _seen set [toLower _ins, [_cfg, _ins, false] call _take] } else { _warnings pushBack ["W_GEAR_MISSING", [_who, _ins]] };
         };
     };
-    // his gear pools' items
+    // his gear pools' items ("Nothing" has no class, so it needs no addon)
     {
         { [_x getOrDefault ["class", ""], _who] call _gear; [_x getOrDefault ["weapon", []], _who] call _strings } forEach (((_faction getOrDefault ["pools", createHashMap]) getOrDefault [_x, createHashMap]) getOrDefault ["entries", []]);
     } forEach (_y getOrDefault ["pools", []]);

@@ -19,6 +19,8 @@ the Units tab's Roll and Reset.
     - "weight" (1 to 100) / "remove": the picked item;
     - "add": the unit combo's item in the pool's slot (a weapon with its
       attachments and magazine); an item already there gets 1 more weight;
+    - "nothing": an entry that leaves the slot empty, or 1 more weight for the one
+      already there; not for the primary weapon and the uniform;
     - "roll": the preview body takes a random pick from each pool the unit wears
       (ALiVE_fnc_fsPoolRoll), as he would in a mission;
     - "unroll": the preview back in his stored loadout;
@@ -44,6 +46,7 @@ Author:
     Jman
 ---------------------------------------------------------------------------- */
 
+#include "\x\alive\addons\sys_orbatcreator\fs_defines.hpp"
 #include "\x\alive\addons\sys_orbatcreator\data\ui\studio\idc.hpp"
 
 disableSerialization;
@@ -62,14 +65,24 @@ private _pid = _session getOrDefault ["selPool", ""];
 private _pool = _pools getOrDefault [_pid, createHashMap];
 private _slotKeys = ["STR_ALIVE_FS_PL_S0", "STR_ALIVE_FS_PL_S1", "STR_ALIVE_FS_PL_S2", "STR_ALIVE_FS_PL_S3", "STR_ALIVE_FS_PL_S4", "STR_ALIVE_FS_PL_S5", "STR_ALIVE_FS_PL_S6", "STR_ALIVE_FS_PL_S7"];
 
-// an item's name: the weapon, container or headgear display name
+// an item's name: the weapon, container or headgear display name; "" is the entry that leaves the slot empty
 private _nameOf = {
     params ["_class"];
+    if (_class isEqualTo "") exitWith { localize "STR_ALIVE_FS_PL_NOTHING" };
     private _n = "";
     { if (_n isEqualTo "") then { _n = getText (configFile >> _x >> _class >> "displayName") } } forEach ["CfgWeapons", "CfgVehicles", "CfgGlasses"];
     if (_n isEqualTo "") then { _class } else { _n }
 };
-// [slot, items, weights] for each pool the unit wears that has items
+// what "Nothing" does in a slot: a weapon's spare magazines go with it, and so does what a vest or backpack holds
+private _nothingTip = {
+    params ["_slot"];
+    localize (switch (true) do {
+        case (_slot in [1, 2]): { "STR_ALIVE_FS_PL_NOTHING_TIP_WEAPON" };
+        case (_slot in [4, 5]): { "STR_ALIVE_FS_PL_NOTHING_TIP_BOX" };
+        default { "STR_ALIVE_FS_PL_NOTHING_TIP" };
+    })
+};
+// [slot, items, weights] for each pool the unit wears that has items; "Nothing" is [] for a weapon and "" for the rest
 private _specOf = {
     params ["_entry"];
     ((_entry getOrDefault ["pools", []]) select { count ((_pools getOrDefault [_x, createHashMap]) getOrDefault ["entries", []]) > 0 }) apply {
@@ -144,7 +157,7 @@ switch (_op) do {
             private _class = _x get "class";
             private _i = _e lbAdd ([_class] call _nameOf);
             private _w = _x get "weapon";
-            _e lbSetTooltip [_i, if (_w isEqualTo []) then { _class } else { ((_w select [0, 4]) + ((_w select [4, 2]) apply { _x param [0, ""] }) + [_w param [6, ""]]) select { _x isEqualType "" && {!(_x isEqualTo "")} } joinString ", " }];
+            _e lbSetTooltip [_i, if (_w isEqualTo []) then { if (_class isEqualTo "") then { [_pool get "slot"] call _nothingTip } else { _class } } else { ((_w select [0, 4]) + ((_w select [4, 2]) apply { _x param [0, ""] }) + [_w param [6, ""]]) select { _x isEqualType "" && {!(_x isEqualTo "")} } joinString ", " }];
             _e lbSetTextRight [_i, format ["%1  %2%3", _x get "weight", round (100 * (_x get "weight") / (_total max 1)), "%"]];
         } forEach _entries;
         if (lbSize _e > 0) then { _e lbSetCurSel ((_was max 0) min ((lbSize _e) - 1)) };
@@ -156,6 +169,9 @@ switch (_op) do {
         private _use = _popup displayCtrl FS_IDC_PL_USE;
         _use ctrlSetText localize (["STR_ALIVE_FS_PL_USE", "STR_ALIVE_FS_PL_UNUSE"] select (_pid in _worn));
         { (_popup displayCtrl _x) ctrlEnable _has } forEach [FS_IDC_PL_RENAME, FS_IDC_PL_DELETE, FS_IDC_PL_USE, FS_IDC_PL_ADDUNIT, FS_IDC_PL_SETWEIGHT, FS_IDC_PL_REMOVE];
+        private _nothing = _popup displayCtrl FS_IDC_PL_NOTHING;
+        _nothing ctrlEnable (_has && {(_pool get "slot") in FS_POOL_NOTHING});
+        _nothing ctrlSetTooltip ([_pool getOrDefault ["slot", -1]] call _nothingTip);
         (_popup displayCtrl FS_IDC_PL_ROLL) ctrlEnable !(([_unit] call _specOf) isEqualTo []);
         _session set ["poolFilling", false];
     };
@@ -231,6 +247,13 @@ switch (_op) do {
         private _list = call _triples;
         private _at = _list findIf { (toLower (_x select 0)) == toLower _item && {(_x select 2) isEqualTo _weapon} };
         if (_at >= 0) then { (_list select _at) set [1, (((_list select _at) select 1) + 1) min 100] } else { _list pushBack [_item, 1, _weapon] };
+        [["entries", [_pid, _list]] call ALiVE_fnc_fsDataPool] call _changed;
+    };
+    case "nothing": {
+        if (!(_pid in _pools) || {!((_pool get "slot") in FS_POOL_NOTHING)}) exitWith {};
+        private _list = call _triples;
+        private _at = _list findIf { (_x select 0) isEqualTo "" };
+        if (_at >= 0) then { (_list select _at) set [1, (((_list select _at) select 1) + 1) min 100] } else { _list pushBack ["", 1, []] };
         [["entries", [_pid, _list]] call ALiVE_fnc_fsDataPool] call _changed;
     };
     case "roll": {

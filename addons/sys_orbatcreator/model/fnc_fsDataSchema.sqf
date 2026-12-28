@@ -205,7 +205,8 @@ private _schema = createHashMapFromArray [
         ["slot", "N", 0, [0, 7]],
         ["entries", "L:poolEntry", [], "", 32]
     ]],
-    // an item and its weight; a weapon carries its whole loadout entry (attachments, loaded magazines)
+    // an item and its weight; a weapon carries its whole loadout entry (attachments, loaded magazines);
+    // class "" with no weapon is "Nothing", the slot left empty (FS_POOL_NOTHING)
     ["poolEntry", [
         ["class", "S", "", "gear"],
         ["weight", "N", 1, [1, 100]],

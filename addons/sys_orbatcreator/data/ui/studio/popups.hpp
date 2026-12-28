@@ -523,8 +523,18 @@ class ALiVE_FS_Pools {
             tooltip = "$STR_ALIVE_FS_PL_ROLL_TIP";
             x = FS_PX(15.3,FS_PL_W);
             y = FS_PY(11.4,FS_PL_H);
-            w = FS_W(14.2);
+            w = FS_W(7.1);
             onButtonClick = "['roll', _this] call ALiVE_fnc_fsStudioPools";
+        };
+        // an entry that leaves the slot empty; off for the primary weapon and the uniform. This wide for its Russian text
+        class Nothing : Rename {
+            idc = FS_IDC_PL_NOTHING;
+            text = "$STR_ALIVE_FS_PL_ADDNOTHING";
+            tooltip = "$STR_ALIVE_FS_PL_NOTHING_TIP";
+            x = FS_PX(22.5,FS_PL_W);
+            y = FS_PY(11.4,FS_PL_H);
+            w = FS_W(7);
+            onButtonClick = "['nothing', _this] call ALiVE_fnc_fsStudioPools";
         };
         class Users : ALiVE_FS_RscText {
             idc = FS_IDC_PL_USERS;

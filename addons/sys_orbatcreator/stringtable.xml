@@ -3091,6 +3091,56 @@
     <Russian>Добавляет предмет этого юнита в слоте пула (оружие вместе с обвесом и магазином)</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_FS_PL_NOTHING">
+    <English>Nothing</English>
+    <Chinesesimp>无</Chinesesimp>
+    <Chinese>無</Chinese>
+    <Spanish>Nada</Spanish>
+    <French>Rien</French>
+    <Portuguese>Nada</Portuguese>
+    <Russian>Ничего</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_FS_PL_ADDNOTHING">
+    <English>Add "Nothing"</English>
+    <Chinesesimp>添加“无”</Chinesesimp>
+    <Chinese>加入「無」</Chinese>
+    <Spanish>Añadir "Nada"</Spanish>
+    <French>Ajouter "Rien"</French>
+    <Portuguese>Adicionar "Nada"</Portuguese>
+    <Russian>Добавить «Ничего»</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_FS_PL_NOTHING_TIP">
+    <English>Units can also get nothing in this slot. The weight sets how often.</English>
+    <Chinesesimp>单位在此槽位也可能什么都没有。权重决定出现的频率。</Chinesesimp>
+    <Chinese>單位在此欄位也可能什麼都沒有。權重決定出現的頻率。</Chinese>
+    <Spanish>Las unidades también pueden quedarse sin nada en esta ranura. El peso decide con qué frecuencia.</Spanish>
+    <French>Les unités peuvent aussi ne rien avoir dans cet emplacement. Le poids règle la fréquence.</French>
+    <Portuguese>As unidades também podem ficar sem nada neste espaço. O peso define a frequência.</Portuguese>
+    <Russian>Юниты могут остаться и без предмета в этом слоте. Вес задаёт, как часто.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_FS_PL_NOTHING_TIP_WEAPON">
+    <English>Units can also get nothing in this slot. The weight sets how often. The weapon's spare magazines are removed too.</English>
+    <Chinesesimp>单位在此槽位也可能什么都没有。权重决定出现的频率。该武器的备用弹匣也会一并移除。</Chinesesimp>
+    <Chinese>單位在此欄位也可能什麼都沒有。權重決定出現的頻率。該武器的備用彈匣也會一併移除。</Chinese>
+    <Spanish>Las unidades también pueden quedarse sin nada en esta ranura. El peso decide con qué frecuencia. También se quitan los cargadores de repuesto del arma.</Spanish>
+    <French>Les unités peuvent aussi ne rien avoir dans cet emplacement. Le poids règle la fréquence. Les chargeurs de rechange de l'arme sont retirés aussi.</French>
+    <Portuguese>As unidades também podem ficar sem nada neste espaço. O peso define a frequência. Os carregadores reserva da arma também são retirados.</Portuguese>
+    <Russian>Юниты могут остаться и без предмета в этом слоте. Вес задаёт, как часто. Запасные магазины этого оружия тоже убираются.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_FS_PL_NOTHING_TIP_BOX">
+    <English>Units can also get nothing in this slot. The weight sets how often. Everything that was in the vest or backpack is removed too, such as rifle magazines.</English>
+    <Chinesesimp>单位在此槽位也可能什么都没有。权重决定出现的频率。背心或背包里的所有物品也会一并移除，例如步枪弹匣。</Chinesesimp>
+    <Chinese>單位在此欄位也可能什麼都沒有。權重決定出現的頻率。背心或背包裡的所有物品也會一併移除，例如步槍彈匣。</Chinese>
+    <Spanish>Las unidades también pueden quedarse sin nada en esta ranura. El peso decide con qué frecuencia. También se quita todo lo que había en el chaleco o la mochila, como los cargadores del fusil.</Spanish>
+    <French>Les unités peuvent aussi ne rien avoir dans cet emplacement. Le poids règle la fréquence. Tout le contenu du gilet ou du sac à dos est retiré aussi, par exemple les chargeurs du fusil.</French>
+    <Portuguese>As unidades também podem ficar sem nada neste espaço. O peso define a frequência. Tudo o que estava no colete ou na mochila também é retirado, como os carregadores do fuzil.</Portuguese>
+    <Russian>Юниты могут остаться и без предмета в этом слоте. Вес задаёт, как часто. Всё содержимое жилета или рюкзака тоже убирается, например магазины к винтовке.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_PL_ROLL">
     <English>Roll</English>
     <Chinesesimp>随机抽取</Chinesesimp>
@@ -3322,13 +3372,13 @@
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_HELP_UNITS_7">
-    <English>Gear pools give a unit a random weapon, uniform, vest, backpack, headgear or facewear each time it spawns. One pool can be worn by many units; Roll shows a pick on the preview.</English>
-    <Chinesesimp>装备池让单位每次生成时随机获得武器、制服、背心、背包、头盔或面部装备。一个装备池可供多个单位穿戴；“随机抽取”在预览中显示一次结果。</Chinesesimp>
-    <Chinese>裝備池讓單位每次生成時隨機取得武器、制服、背心、背包、頭盔帽子或臉部裝飾。一個池可由多個單位穿戴；「隨機抽選」會在預覽中顯示一次結果。</Chinese>
-    <Spanish>Las reservas de equipo dan a una unidad un arma, uniforme, chaleco, mochila, casco o gafas al azar cada vez que aparece. Muchas unidades pueden usar la misma reserva; Sortear muestra una elección en la vista previa.</Spanish>
-    <French>Les lots de matériel donnent à une unité une arme, un uniforme, un gilet, un sac à dos, un couvre-chef ou des lunettes au hasard à chaque apparition. Un lot peut être porté par plusieurs unités; Tirer au sort montre un choix sur l'aperçu.</French>
-    <Portuguese>Conjuntos de equipamento dão a uma unidade uma arma, uniforme, colete, mochila, capacete ou acessório facial aleatório a cada vez que ela surge. Um conjunto pode ser usado por várias unidades; Sortear mostra uma escolha na prévia.</Portuguese>
-    <Russian>Пулы снаряжения дают юниту случайное оружие, форму, жилет, рюкзак, головной убор или аксессуар лица при каждом спавне. Один пул могут носить многие юниты; «Выпадение» показывает вариант на предпросмотре.</Russian>
+    <English>Gear pools give a unit a random weapon, uniform, vest, backpack, headgear or facewear each time it spawns. One pool can be worn by many units; Roll shows a pick on the preview. With "Nothing" in a pool, some units get nothing in that slot.</English>
+    <Chinesesimp>装备池让单位每次生成时随机获得武器、制服、背心、背包、头盔或面部装备。一个装备池可供多个单位穿戴；“随机抽取”在预览中显示一次结果。装备池中有“无”时，部分单位在该槽位什么都没有。</Chinesesimp>
+    <Chinese>裝備池讓單位每次生成時隨機取得武器、制服、背心、背包、頭盔帽子或臉部裝飾。一個池可由多個單位穿戴；「隨機抽選」會在預覽中顯示一次結果。裝備池中有「無」時，部分單位在該欄位什麼都沒有。</Chinese>
+    <Spanish>Las reservas de equipo dan a una unidad un arma, uniforme, chaleco, mochila, casco o gafas al azar cada vez que aparece. Muchas unidades pueden usar la misma reserva; Sortear muestra una elección en la vista previa. Si la reserva incluye "Nada", algunas unidades se quedan sin nada en esa ranura.</Spanish>
+    <French>Les lots de matériel donnent à une unité une arme, un uniforme, un gilet, un sac à dos, un couvre-chef ou des lunettes au hasard à chaque apparition. Un lot peut être porté par plusieurs unités; Tirer au sort montre un choix sur l'aperçu. Avec "Rien" dans un lot, certaines unités n'ont rien dans cet emplacement.</French>
+    <Portuguese>Conjuntos de equipamento dão a uma unidade uma arma, uniforme, colete, mochila, capacete ou acessório facial aleatório a cada vez que ela surge. Um conjunto pode ser usado por várias unidades; Sortear mostra uma escolha na prévia. Com "Nada" no conjunto, algumas unidades ficam sem nada nesse espaço.</Portuguese>
+    <Russian>Пулы снаряжения дают юниту случайное оружие, форму, жилет, рюкзак, головной убор или аксессуар лица при каждом спавне. Один пул могут носить многие юниты; «Выпадение» показывает вариант на предпросмотре. Если в пуле есть «Ничего», часть юнитов остаётся без предмета в этом слоте.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_S_AUTO_CIV">

@@ -21,7 +21,9 @@ at random in that slot when he is made (the rest of his loadout as stored).
 
 Slots: 0 primary weapon, 1 handgun, 2 launcher, 3 uniform, 4 vest, 5 backpack,
 6 headgear, 7 facewear. A weapon item carries its whole loadout entry (weapon,
-attachments, loaded magazines); the other items are a class name.
+attachments, loaded magazines); the other items are a class name. An item "" with
+no weapon entry is "Nothing": the slot is left empty. A pool has at most one, and
+none for the primary weapon and the uniform.
 
 Parameters:
     _op      - STRING - as above
@@ -107,13 +109,15 @@ switch (_op) do {
         private _weaponSlot = _slot in [0, 1, 2];
         private _out = [];
         private _bad = false;
+        private _hasNothing = false;
         {
             _x params [["_item", ""], ["_weight", 1], ["_weapon", []]];
+            private _nothing = _item isEqualTo "";
             private _ok = ([_item, "gear"] call ALiVE_fnc_fsDataCheckValue) isEqualTo ""
-                && {!(_item isEqualTo "")}
                 && {([_weight, [1, 100]] call ALiVE_fnc_fsDataCheckValue) isEqualTo ""}
                 && {([_weapon, "poolWeapon"] call ALiVE_fnc_fsDataCheckValue) isEqualTo ""}
-                && {_weaponSlot isEqualTo !(_weapon isEqualTo [])};
+                && {if (_nothing) then { _slot in FS_POOL_NOTHING && {_weapon isEqualTo []} && {!_hasNothing} } else { _weaponSlot isEqualTo !(_weapon isEqualTo []) }};
+            if (_nothing) then { _hasNothing = true };
             if (_ok) then {
                 _out pushBack createHashMapFromArray [["class", _item], ["weight", round _weight], ["weapon", +_weapon]];
             } else { _bad = true };

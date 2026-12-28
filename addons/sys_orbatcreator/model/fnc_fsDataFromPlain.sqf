@@ -239,10 +239,22 @@ private _firstCat = (_faction get "categoryOrder") param [0, ""];
         _unit set ["pools", _kept];
     };
 } forEach _units;
-// a pool's items must suit its slot: a weapon entry for a weapon slot, none for the others
+// a pool's items must suit its slot: a weapon entry for a weapon slot, none for the others, and "Nothing" (class "")
+// once at most and only in the slots that can be empty
 {
-    private _weaponSlot = (_y get "slot") in [0, 1, 2];
-    private _ok = (_y get "entries") select { _weaponSlot isEqualTo !((_x get "weapon") isEqualTo []) };
+    private _slot = _y get "slot";
+    private _weaponSlot = _slot in [0, 1, 2];
+    private _hasNothing = false;
+    private _ok = (_y get "entries") select {
+        private _noWeapon = (_x get "weapon") isEqualTo [];
+        if ((_x get "class") isEqualTo "") then {
+            private _keep = _noWeapon && {_slot in FS_POOL_NOTHING} && {!_hasNothing};
+            if (_keep) then { _hasNothing = true };
+            _keep
+        } else {
+            _weaponSlot isEqualTo !_noWeapon
+        }
+    };
     if ((count _ok) != (count (_y get "entries"))) then {
         _notes pushBack format ["%1: items that do not suit the pool's slot were dropped.", _x];
         _y set ["entries", _ok];

@@ -233,6 +233,7 @@ if (_isOpt) then {
             _lines pushBack format ["    class %1 {", _x];
             _lines pushBack ("        name = " + ((_pool get "name") call _q) + ";");
             _lines pushBack format ["        slot = %1;", (_pool get "slot") toFixed 0];
+            // "Nothing" is {} in a weapon pool and "" in the others
             _lines pushBack ("        items[] = " + ((_entries apply { [_x get "class", _x get "weapon"] select _weaponSlot }) call _a) + ";");
             _lines pushBack ("        weights[] = " + ((_entries apply { _x get "weight" }) call _a) + ";");
             _lines pushBack "    };";

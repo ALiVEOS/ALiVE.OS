@@ -290,3 +290,4 @@
 #define FS_IDC_PL_ROLL              14925
 #define FS_IDC_PL_CLOSE             14926
 #define FS_IDC_PL_USERS             14927
+#define FS_IDC_PL_NOTHING           14928
