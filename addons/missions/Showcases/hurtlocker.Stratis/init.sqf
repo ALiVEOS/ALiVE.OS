@@ -61,7 +61,7 @@ if (hasInterface && {call ALIVE_fnc_combatSupportIsOperator}) then {
         ["setSideSmallText", format ["%1<t>%2</t>", _title, _x]] call ALIVE_fnc_displayMenu;
         sleep 15;
     } forEach [
-        "Transport helicopters are available. Take an ALiVE tablet from a support supply box at the start.",
+        "A transport helicopter is available. Take an ALiVE tablet from a support supply box at the start.",
         "With the tablet, press the ALiVE menu key (App key by default). Pick Commander Actions, then Combat Support."
     ];
 };
