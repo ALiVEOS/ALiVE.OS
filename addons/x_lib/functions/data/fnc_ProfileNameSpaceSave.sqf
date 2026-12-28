@@ -31,6 +31,8 @@ if !(isServer) exitwith {};
 
 private _id = _this select 0;
 private _data = _this select 1;
+// a copy, as in fnc_bulkSaveData: a change made to it after this call is not part of what was saved (#1367)
+if (!isNil "_data" && {_data isEqualTypeAny [[], createHashMap]}) then { _data = +_data };
 
 // Storage key includes `worldName` so copies of `mission.sqm` across
 // map folders don't collide on the same profileNamespace entry. See
@@ -38,14 +40,19 @@ private _data = _this select 1;
 private _mission = format["ALiVE_%1_%2",missionName,worldName];
 private _allMissions = profileNamespace getVariable [QMOD(SAVEDMISSIONS),[]];
 
-if (isNil QMOD(PNS_STORE)) then {
-    MOD(PNS_STORE) = +(["get", _mission] call ALiVE_fnc_storeFile);
-    if (isNil QMOD(PNS_STORE)) then { MOD(PNS_STORE) = [] call ALiVE_fnc_HashCreate };
+// a War Room backup waiting to be restored goes in on the first read, which is too long a job for the one step below
+if (isNil "ALiVE_storeFile_restoreChecked") then { ["get", _mission] call ALiVE_fnc_storeFile };
+
+// The mission's own values are read from its save every time. They were kept in ALIVE_PNS_STORE, which every module save
+// fills with another store, so the next call here wrote that one over the values saved before (#1367).
+// In one step, so two scripts saving at the same moment can't lose each other's value. Only the store's key and value
+// lists are copied (+ [] doesn't copy what is in them): the one entry that changes is replaced whole.
+isNil {
+    private _was = ["get", _mission] call ALiVE_fnc_storeFile;
+    private _store = if (isNil "_was") then { [] call ALiVE_fnc_HashCreate } else { [_was select 0, (_was select 1) + [], (_was select 2) + [], _was select 3] };
+    [_store,_id,_data] call ALiVE_fnc_HashSet;
+    ["set", _mission, _store] call ALiVE_fnc_storeFile;
 };
-
-[MOD(PNS_STORE),_id,_data] call ALiVE_fnc_HashSet;
-
-["set", _mission, MOD(PNS_STORE)] call ALiVE_fnc_storeFile;
 
 if !(_mission in _allmissions) then {
     _allMissions set [count _allmissions,_mission];

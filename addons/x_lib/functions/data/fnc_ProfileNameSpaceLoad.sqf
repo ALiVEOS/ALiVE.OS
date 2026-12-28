@@ -35,8 +35,11 @@ private _result = false;
 // 4990aaad for the parallel fix in sys_data + sys_player.
 private _mission = format["ALiVE_%1_%2",missionName,worldName];
 
-_data = ["get", _mission] call ALiVE_fnc_storeFile;
+private _data = ["get", _mission] call ALiVE_fnc_storeFile;
 
 _result = if (isnil "_data") then {false} else {[_data,_id,false] call ALiVE_fnc_HashGet};
+
+// a copy: a change to it that is never saved would otherwise be written with the next save of anything else (#1367)
+if (_result isEqualTypeAny [[], createHashMap]) then { _result = +_result };
 
 _result
