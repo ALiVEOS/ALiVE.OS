@@ -9,7 +9,7 @@ Applies every armour set whose mod is loaded (any of its anyPatches[]) and whose
 switch is on. Called once per machine when CBA settings are ready.
 
 For each active set:
-- the vest and bullet values go into ACE medical (ALIVE_fnc_armourSeed);
+- the vest, helmet and bullet values go into ACE medical (ALIVE_fnc_armourSeed);
 - the set's active-protection option is applied (ALIVE_fnc_armourAps).
 
 Parameters:
