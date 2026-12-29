@@ -188,7 +188,12 @@ switch (_mode) do {
             private _units = ("getNumber (_x >> 'scope') == 2 && {(toLower getText (_x >> 'faction')) in _factions} && {(configName _x) isKindOf 'CAManBase'}" configClasses (configFile >> "CfgVehicles"));
             {
                 // rifles and pistols that take a magazine (S.O.G.'s torches sit in the pistol slot)
-                { if (getNumber (configFile >> "CfgWeapons" >> _x >> "type") in [1, 2] && {(compatibleMagazines _x) isNotEqualTo []}) then { _weapons pushBackUnique _x } } forEach getArray (_x >> "weapons");
+                {
+                    // an exported faction names its own weapon class for a weapon with attachments: the real one goes in
+                    private _real = getText (configFile >> "CfgWeapons" >> _x >> "ALiVE_FS_weapon");
+                    private _w = [_real, _x] select (_real == "");
+                    if (getNumber (configFile >> "CfgWeapons" >> _w >> "type") in [1, 2] && {(compatibleMagazines _w) isNotEqualTo []}) then { _weapons pushBackUnique _w };
+                } forEach getArray (_x >> "weapons");
                 { _mags pushBackUnique _x } forEach getArray (_x >> "magazines");
                 private _b = getText (_x >> "backpack");
                 if (_b != "") then { _packs pushBackUnique _b };

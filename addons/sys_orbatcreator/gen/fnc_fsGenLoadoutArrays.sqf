@@ -18,6 +18,8 @@ for the generated backpack class.
 
 Parameters:
     _loadout - ARRAY - getUnitLoadout shape, 10 slots
+    _named   - ARRAY - (optional) the class to name for the primary, launcher and
+               handgun, "" for the weapon itself (ALiVE_fnc_fsGenWeapon)
 
 Returns:
     HASHMAP - weapons, magazines, items, linkedItems (ARRAY), uniform,
@@ -33,7 +35,7 @@ Author:
     Jman
 ---------------------------------------------------------------------------- */
 
-params [["_loadout", [], [[]]]];
+params [["_loadout", [], [[]]], ["_named", [], [[]]]];
 
 private _slot = { private _s = _loadout param [_this, []]; if (_s isEqualType []) then { _s } else { [] } };
 private _weapons = [];
@@ -44,7 +46,8 @@ private _linked = [];
 {
     private _w = _x call _slot;
     if (count _w > 0 && {!((_w select 0) isEqualTo "")}) then {
-        _weapons pushBack (_w select 0);
+        private _show = _named param [_forEachIndex, ""];
+        _weapons pushBack ([_show, _w select 0] select (_show isEqualTo ""));
         {
             private _m = _w param [_x, []];
             if (_m isEqualType [] && {count _m > 0} && {!((_m select 0) isEqualTo "")}) then { _magazines pushBack (_m select 0) };

@@ -13,7 +13,8 @@ does it; a probe spawns ALiVE_fnc_staticDataHandler itself).
        priority, each through the rules of ALiVE_fnc_fsDataCheckValue;
     2. owned detection:
        - studio export: ALiVE_FS_tag is set on the faction class; tag and class are
-         taken from it, meta.legacyPatches from CfgPatches ALiVE_FS_<TAG>;
+         taken from it, meta.legacyPatches from CfgPatches ALiVE_FS_<TAG>,
+         meta.weapons from its weapon classes;
        - old ORBAT export: a unit of the faction has ALiVE_orbatCreator_owned 1;
          class is kept, tag is the class up to its first _ (upper-cased, cut to 8,
          to be confirmed by the player), meta.legacyPatches is every CfgPatches
@@ -117,6 +118,14 @@ if ([_icon, "path"] call _ok) then { _incoming set ["icon", _icon] } else {
 _incoming set ["priority", ((getNumber (_cfg >> "priority")) max 0) min 100];
 private _meta = _incoming get "meta";
 _meta set ["legacyPatches", _legacy];
+// the weapon classes of its export, so that the next one keeps them (#1384)
+if !(_studioTag isEqualTo "") then {
+    private _guns = ("!((getText (_x >> 'ALiVE_FS_weapon')) isEqualTo '')" configClasses (configFile >> "CfgWeapons")) select { (getText (_x >> "ALiVE_FS_tag")) isEqualTo _studioTag };
+    _meta set ["weapons", (_guns apply {
+        private _items = getArray (_x >> "ALiVE_FS_items");
+        createHashMapFromArray [["class", configName _x], ["weapon", getText (_x >> "ALiVE_FS_weapon")], ["muzzle", _items param [0, ""]], ["pointer", _items param [1, ""]], ["optic", _items param [2, ""]], ["bipod", _items param [3, ""]]]
+    }) select [0, FS_MAX_GUNS]];
+};
 private _source = toString ((toArray ("config:" + _factionClass)) select [0, 60]);
 _meta set ["source", [_source, "config"] select !([_source, "text60"] call _ok)];
 

@@ -78,9 +78,10 @@ private _loadout = switch (_owned) do {
     case "orbat": { [_class, _notes] call ALiVE_fnc_fsImportOldLoadout };
     case "studio": {
         private _stored = getArray (_cfg >> "ALiVE_FS_loadout");
-        if (([_stored] call ALiVE_fnc_fsDataLoadoutCheck) select 0) then { _stored } else { getUnitLoadout _class }
+        if (([_stored] call ALiVE_fnc_fsDataLoadoutCheck) select 0) then { _stored } else { [getUnitLoadout _class] call ALiVE_fnc_fsRealWeapons }
     };
-    default { getUnitLoadout _class };
+    // a class made from an exported soldier has the weapon class of that faction
+    default { [getUnitLoadout _class] call ALiVE_fnc_fsRealWeapons };
 };
 private _clean = {
     params ["_a"];

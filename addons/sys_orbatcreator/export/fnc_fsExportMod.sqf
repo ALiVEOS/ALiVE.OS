@@ -37,6 +37,8 @@ Author:
     Jman
 ---------------------------------------------------------------------------- */
 
+#include "\x\alive\addons\sys_orbatcreator\fs_defines.hpp"
+
 params [["_faction", createHashMap, [createHashMap]], ["_mode", "mod", [""]]];
 
 private _session = missionNamespace getVariable ["ALiVE_FS_session", createHashMap];
@@ -60,6 +62,21 @@ _session set ["exportPlan", _plan];
 if (count (_plan get "errors") > 0) exitWith {
     [2, "S_EXPORT_BLOCKED", [(count (_plan get "errors")) toFixed 0]] call _finish;
     false
+};
+
+// the weapon classes this export writes go into the faction, so that later exports keep them (#1384); one left out
+// this time stays in the list, for an export with its mod loaded
+private _gunRows = ((_plan getOrDefault ["gunRows", []]) + (_plan getOrDefault ["gunsLeft", []])) apply {
+    _x params ["_class", "_weapon", "", "_items"];
+    createHashMapFromArray [["class", _class], ["weapon", _weapon], ["muzzle", _items select 0], ["pointer", _items select 1], ["optic", _items select 2], ["bipod", _items select 3]]
+};
+if (count _gunRows > 0) then { (_faction getOrDefault ["meta", createHashMap, true]) set ["weapons", _gunRows select [0, FS_MAX_GUNS]] };
+private _keepGuns = {
+    private _live = missionNamespace getVariable ["ALiVE_FS_faction", createHashMap];
+    if (count _gunRows > 0 && {(_live getOrDefault ["id", ""]) isEqualTo (_faction getOrDefault ["id", ""])}) then {
+        (_live getOrDefault ["meta", createHashMap, true]) set ["weapons", +(_gunRows select [0, FS_MAX_GUNS])];
+        ["export weapons", true] call ALiVE_fnc_fsDataTouch;
+    };
 };
 
 private _lf = toString [10];
@@ -92,6 +109,7 @@ if (_optBad >= 0) exitWith {
 
 if (_mode == "clipboard") exitWith {
     copyToClipboard _configText;
+    call _keepGuns;
     [0, "S_EXPORT_COPIED", [(count _configText) toFixed 0]] call _finish;
     true
 };
@@ -134,6 +152,7 @@ if !(_stop isEqualTo "") exitWith {
     false
 };
 [1, "W_BAT_TXT"] call _say;
+call _keepGuns;
 
 // the writer turns each line break into a Windows one: compare without carriage returns
 private _noCr = { count ((_this splitString (toString [13])) joinString "") };

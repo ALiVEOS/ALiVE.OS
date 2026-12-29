@@ -118,7 +118,9 @@ switch (_state) do {
                         {
                             private _unitMags = getArray (_x >> "magazines");
                             {
-                                private _w = _x;
+                                // an exported faction names its own weapon class for a weapon with attachments: the real one is handed out
+                                private _w = getText (configFile >> "CfgWeapons" >> _x >> "ALiVE_FS_weapon");
+                                if (_w == "") then { _w = _x };
                                 // only rifles: every soldier class of the faction is read, gunners and marksmen too, so their
                                 // machine guns and sniper rifles are left out, and the divers' underwater rifle
                                 if (getNumber (configFile >> "CfgWeapons" >> _w >> "type") == 1 && {((_w call BIS_fnc_itemType) select 1) in ["AssaultRifle", "Rifle"]} && {getNumber (configFile >> "CfgWeapons" >> _w >> "canShootInWater") == 0}) then {

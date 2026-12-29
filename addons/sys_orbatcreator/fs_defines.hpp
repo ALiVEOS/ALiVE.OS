@@ -16,6 +16,7 @@
 #define FS_MAX_MEMBERS      40
 #define FS_MAX_CATEGORIES   40
 #define FS_MAX_POOLS        32
+#define FS_MAX_GUNS         400
 // gear pool slots that can have a "Nothing" entry: all but the primary weapon (0) and the uniform (3)
 #define FS_POOL_NOTHING     [1,2,4,5,6,7]
 #define FS_MAX_CRATES       16

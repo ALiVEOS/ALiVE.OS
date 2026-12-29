@@ -159,6 +159,13 @@ private _meta = _target getOrDefault ["meta", createHashMap];
 private _legacy = +(_meta getOrDefault ["legacyPatches", []]);
 { if ((count _legacy) < 8) then { _legacy pushBackUnique _x } } forEach ((_incoming getOrDefault ["meta", createHashMap]) getOrDefault ["legacyPatches", []]);
 _meta set ["legacyPatches", _legacy];
+// and the weapon classes of its exports (#1384)
+private _guns = +(_meta getOrDefault ["weapons", []]);
+{
+    private _class = _x getOrDefault ["class", ""];
+    if ((count _guns) < FS_MAX_GUNS && {(_guns findIf { (_x getOrDefault ["class", ""]) == _class }) < 0}) then { _guns pushBack +_x };
+} forEach ((_incoming getOrDefault ["meta", createHashMap]) getOrDefault ["weapons", []]);
+_meta set ["weapons", _guns];
 
 // 6. Category redirects: the groups come in under their own category, so the redirect that places them comes too (#1338).
 // One the target already has for the same category stays, unless it draws from a category without groups.

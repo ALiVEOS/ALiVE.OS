@@ -32,7 +32,8 @@ Parameters:
 
 Returns:
     HASHMAP - the plan (keys in the spec's table: tag, tagLower, patch, prefix,
-    pbo, fnc, root, men, vehicles, classOf, backpacks, packOf, stubs, parentOf,
+    pbo, fnc, root, men, vehicles, classOf, backpacks, packOf, guns, gunOf,
+    gunRows, gunsLeft, stubs, parentOf,
     crewOf, gunnersOf, pylonsOf, stubTreeOf,
     forward, subcats, subOf, groups, legacy, deps, errors, warnings,
     hook, crates, alive, aliveTypes, menAll, optional). men, vehicles,
@@ -341,6 +342,34 @@ private _addForward = { [_this, ""] call _fwd };
         _packOf set [_x, _class];
     };
 } forEach _men;
+
+// weapons with their attachments built in: one class per weapon and attachments, shared like the backpacks (#1384)
+private _guns = [];
+private _gunOf = createHashMap;
+private _gunUsers = createHashMap;
+private _gunReady = createHashMap;
+{
+    private _id = _x;
+    private _e = _units get _id;
+    private _p = _id call _part;
+    private _loadout = _e getOrDefault ["loadout", []];
+    private _named = [0, 1, 2] apply {
+        private _w = _loadout param [_x, []];
+        if !(_w isEqualType [] && {count _w > 0}) then { "" } else {
+            ([_tag, _w, _gunReady] call ALiVE_fnc_fsGenWeapon) params ["_class", "_row", "_problem"];
+            if !(_problem isEqualTo "") then { _warnings pushBack ["W_ATTACH_BARE", [_e getOrDefault ["name", _id], _w select 0, _problem]] };
+            if (count _row > 0) then {
+                if (!(_class in _gunUsers)) then { _guns pushBack _row };
+                private _users = _gunUsers getOrDefault [_class, []];
+                _users pushBackUnique _p;
+                _gunUsers set [_class, _users];
+            };
+            ["", _class] select !(_class isEqualTo (_w select 0))
+        }
+    };
+    if ((_named findIf { !(_x isEqualTo "") }) >= 0) then { _gunOf set [_id, _named] };
+} forEach _men;
+private _gunRows = +_guns;
 
 // vehicles: stubs only for a base where a gunner or a pylon is set. The stubs name, one level at a time, the
 // base's classes a vehicle writes into: its Turrets (and a turret's own Turrets down to a nested seat that is
@@ -653,7 +682,7 @@ if (_anyOpt) then {
     {
         _x params ["_class", "_users"];
         if (!("" in _users) && {count _users > 1}) then { _warnings pushBack ["N_OPT_SHARED", [_class, (count _users) toFixed 0]] };
-    } forEach ((_backpacks apply { [_x select 0, _packUsers getOrDefault [_x select 0, []]] }) + (_stubs apply { [_x select 0, _stubUsers getOrDefault [toLower (_x select 0), []]] }));
+    } forEach ((_backpacks apply { [_x select 0, _packUsers getOrDefault [_x select 0, []]] }) + (_guns apply { [_x select 0, _gunUsers getOrDefault [_x select 0, []]] }) + (_stubs apply { [_x select 0, _stubUsers getOrDefault [toLower (_x select 0), []]] }));
     {
         private _k = _x;
         private _addons = _setAddons get _k;
@@ -683,13 +712,48 @@ if (_anyOpt) then {
             _backpacks select { private _u = _packUsers getOrDefault [_x select 0, []]; !("" in _u) && {_k in _u} },
             "alive_fs_" + _tagLower + "_o_" + _hash,
             "alive_fs\" + _tagLower + "_o_" + _hash,
-            _modRows select { (_x select 0) in _names }
+            _modRows select { (_x select 0) in _names },
+            _guns select { private _u = _gunUsers getOrDefault [_x select 0, []]; !("" in _u) && {_k in _u} }
         ];
         _warnings pushBack ["N_OPT_PATCH", [_optPatch, _names joinString ", ", (count _optMen) toFixed 0, (count _optVehs) toFixed 0, _gn toFixed 0]];
     } forEach _sets;
     _stubs = _stubs select { "" in (_stubUsers getOrDefault [toLower (_x select 0), []]) };
     _backpacks = _backpacks select { "" in (_packUsers getOrDefault [_x select 0, []]) };
+    _guns = _guns select { "" in (_gunUsers getOrDefault [_x select 0, []]) };
 };
+
+// weapon classes of earlier exports that no soldier names any more: gear saved in a mission with Edit Loadout still
+// does. Written in the main part, or in the first optional part, that needs their mods anyway (the game's own content is
+// always there); left out with a report line when that would make the faction need a mod more, but not forgotten
+private _gunsLeft = [];
+private _gameMods = (getLoadedModsInfo select { _x param [2, false] }) apply { _x select 0 };
+private _mainMods = _gameMods + ((_deps get "mods") apply { _x select 0 });
+{
+    private _old = _x getOrDefault ["class", ""];
+    if (!(_old isEqualTo "") && {(_gunRows findIf { (_x select 0) == _old }) < 0}) then {
+        private _w = [_x getOrDefault ["weapon", ""], _x getOrDefault ["muzzle", ""], _x getOrDefault ["pointer", ""], _x getOrDefault ["optic", ""], [], [], _x getOrDefault ["bipod", ""]];
+        // the first class of _ready is a dummy, so the mods' own classes are not looked up: this one must be written
+        private _row = ([_tag, _w, createHashMapFromArray [["", []]]] call ALiVE_fnc_fsGenWeapon) select 1;
+        private _need = [createHashMapFromArray [["tag", _tag], ["id", _faction getOrDefault ["id", ""]], ["side", 3], ["units", createHashMapFromArray [["w", createHashMapFromArray [["loadout", _w]]]]]]] call ALiVE_fnc_fsGenDeps;
+        private _more = ((_need get "mods") apply { _x select 0 }) - _mainMods;
+        private _at = if (count _more == 0) then { -1 } else { _optional findIf { count (_more - (_x select 1)) == 0 } };
+        if (count _row == 0 || {count _more > 0 && {_at < 0}}) then {
+            _gunsLeft pushBack [_old, _w select 0, _w select 0, [_w select 1, _w select 2, _w select 3, _w select 6], []];
+            _warnings pushBack ["W_WEAPON_LEFT", [_old, _w select 0]];
+        } else {
+            _row set [0, _old];
+            _gunRows pushBack _row;
+            private _has = _deps get "addons";
+            if (_at < 0) then { _guns pushBack _row } else {
+                ((_optional select _at) select 12) pushBack _row;
+                _has = (_optional select _at) select 5;
+            };
+            private _hasLower = (_has + (_deps get "addons")) apply { toLower _x };
+            { if !((toLower _x) in _hasLower) then { _has pushBack _x } } forEach (_need get "addons");
+            if (_at < 0) then { _has sort true };
+        };
+    };
+} forEach ((_faction getOrDefault ["meta", createHashMap]) getOrDefault ["weapons", []]);
 
 createHashMapFromArray [
     ["tag", _tag],
@@ -705,6 +769,10 @@ createHashMapFromArray [
     ["classOf", _classOf],
     ["backpacks", _backpacks],
     ["packOf", _packOf],
+    ["guns", _guns],
+    ["gunOf", _gunOf],
+    ["gunRows", _gunRows],
+    ["gunsLeft", _gunsLeft],
     ["stubs", _stubs],
     ["parentOf", _parentOf],
     ["crewOf", _crewOf],

@@ -39,7 +39,8 @@ private _tag = _plan get "tag";
 private _options = _faction getOrDefault ["options", createHashMap];
 private _identity = _e getOrDefault ["identity", createHashMap];
 private _fixed = _identity getOrDefault ["fixed", false];
-private _la = [_e getOrDefault ["loadout", []]] call ALiVE_fnc_fsGenLoadoutArrays;
+// the weapons with their attachments built in, where he has any (#1384)
+private _la = [_e getOrDefault ["loadout", []], (_plan getOrDefault ["gunOf", createHashMap]) getOrDefault [_id, []]] call ALiVE_fnc_fsGenLoadoutArrays;
 private _pack = (_plan get "packOf") getOrDefault [_id, _la get "backpack"];
 private _i = "        ";
 

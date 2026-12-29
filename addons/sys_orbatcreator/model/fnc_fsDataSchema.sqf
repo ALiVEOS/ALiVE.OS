@@ -112,7 +112,17 @@ private _schema = createHashMapFromArray [
         ["modified", "A", [], "date"],
         ["aliveVersion", "S", "", "text60"],
         ["source", "S", "", "text60"],
-        ["legacyPatches", "LS", [], "extClass", 8]
+        ["legacyPatches", "LS", [], "extClass", 8],
+        // the weapon classes written by its exports: kept in later ones, since gear saved in a mission names them (#1384)
+        ["weapons", "L:gunClass", [], "", FS_MAX_GUNS]
+    ]],
+    ["gunClass", [
+        ["class", "S", "", "class"],
+        ["weapon", "S", "", "gear"],
+        ["muzzle", "S", "", "gear"],
+        ["pointer", "S", "", "gear"],
+        ["optic", "S", "", "gear"],
+        ["bipod", "S", "", "gear"]
     ]],
     ["category", [
         ["id", "S", "", "id"],

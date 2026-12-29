@@ -52,6 +52,7 @@ private _vehicles = if (_isOpt) then { _opt select 3 } else { _plan get "vehicle
 private _forward = if (_isOpt) then { _opt select 6 } else { _plan get "forward" };
 private _stubs = if (_isOpt) then { _opt select 7 } else { _plan get "stubs" };
 private _backpacks = if (_isOpt) then { _opt select 8 } else { _plan get "backpacks" };
+private _guns = if (_isOpt) then { _opt param [12, []] } else { _plan getOrDefault ["guns", []] };
 // the XEH blocks name the patch that adds them
 private _xehPatch = if (_isOpt) then { _opt select 0 } else { _patch };
 private _side = _faction getOrDefault ["side", 1];
@@ -210,6 +211,33 @@ if (count _crates > 0) then {
     } forEach _crates;
 };
 _lines pushBack "};";
+
+// weapons with their attachments built in, named by the soldiers above so Eden shows them (#1384). Kept out of the
+// arsenals; the faction runtime puts the real weapon (ALiVE_FS_weapon) in a soldier's hands when the mission starts
+if (count _guns > 0) then {
+    private _parents = createHashMap;
+    { _parents set [toLower (_x select 1), _x select 1] } forEach _guns;
+    private _names = values _parents;
+    _names sort true;
+    _lines append ["", "class CfgWeapons {"];
+    { _lines pushBack format ["    class %1;", _x] } forEach _names;
+    {
+        _x params ["_class", "_weapon", "_baseWeapon", "_items", "_rows"];
+        _lines append [
+            format ["    class %1 : %2 {", _class, _weapon],
+            "        scope = 1;",
+            "        scopeArsenal = 0;",
+            "        baseWeapon = " + (_baseWeapon call _q) + ";",
+            "        ALiVE_FS_tag = " + (_tag call _q) + ";",
+            "        ALiVE_FS_weapon = " + (_weapon call _q) + ";",
+            "        ALiVE_FS_items[] = " + (_items call _a) + ";",
+            "        class LinkedItems {"
+        ];
+        { _lines pushBack format ["            class %1 { slot = %2; item = %3; };", _x select 0, (_x select 1) call _q, (_x select 2) call _q] } forEach _rows;
+        _lines append ["        };", "    };"];
+    } forEach _guns;
+    _lines pushBack "};";
+};
 
 if (_isOpt) then {
     // its groups, under the faction's class and the categories' names (the main part may have none of them)

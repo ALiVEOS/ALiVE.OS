@@ -41,4 +41,4 @@ private _stored = getArray (configFile >> "CfgVehicles" >> _class >> "ALiVE_orba
 if (([_stored] call ALiVE_fnc_fsDataLoadoutCheck) select 0) exitWith { _stored };
 
 _notes pushBack format ["%1: loadout read from the weapon lists of the class; check its attachments in the Arsenal.", _class];
-getUnitLoadout _class
+[getUnitLoadout _class] call ALiVE_fnc_fsRealWeapons

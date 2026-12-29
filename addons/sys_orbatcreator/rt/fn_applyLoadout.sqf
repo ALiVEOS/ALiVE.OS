@@ -18,6 +18,9 @@
     An empty pick ({} for a weapon, "" for the rest) is "Nothing": the slot is left empty.
     "local" gives him the picks he already has (ALiVE_FS_picks) instead of drawing again: only a man still in his
     class gear gets this far, so a new draw would take the item from some of them and never give one back.
+    His class names a weapon class of the faction (ALiVE_FS_weapon) where the weapon has attachments, so that Eden
+    shows them. In play he always has the real weapon: from the stored loadout, or swapped in when he keeps the
+    mission's gear, so that a saved or dropped weapon never needs this faction (#1384).
     Author: Jman
 */
 params [["_unit", objNull, [objNull]], ["_mode", "init", [""]], ["_cfg", configNull, [configNull]]];
@@ -35,7 +38,20 @@ if (getNumber (_cfg >> "ALiVE_FS_owned") != 1) exitWith {false};
     if (_n > 0 && {!((_unit getVariable [_var, false]) isEqualType 0)}) then { _unit setVariable [_var, _n, true] };
 } forEach [["ALiVE_FS_aceMedic", "ace_medical_medicClass"], ["ALiVE_FS_aceEngineer", "ACE_IsEngineer"]];
 
-if (_unit getVariable ["ALiVE_OverrideLoadout", false]) exitWith {false};
+// the real weapon for a class of the faction, with the attachments and magazines he has; nothing else is touched
+private _realWeapons = {
+    private _guns = (getUnitLoadout _unit) select [0, 3];
+    private _set = [nil, nil, nil, nil, nil, nil, nil, nil, nil, nil];
+    private _any = false;
+    {
+        if (count _x > 0) then {
+            private _real = getText (configFile >> "CfgWeapons" >> (_x select 0) >> "ALiVE_FS_weapon");
+            if !(_real isEqualTo "") then { _x set [0, _real]; _set set [_forEachIndex, _x]; _any = true };
+        };
+    } forEach _guns;
+    if (_any) then { _unit setUnitLoadout _set };
+};
+if (_unit getVariable ["ALiVE_OverrideLoadout", false]) exitWith { call _realWeapons; false };
 if (_mode == "init" && {_unit getVariable ["ALiVE_FS_done", false]}) exitWith {false};
 // The server makes a joining player's unit (a slot without AI) and hands it to his machine a frame later. The uniform,
 // vest and backpack put on him in between are lost on the way, so his own machine dresses him, by "local" (#1368).
@@ -80,7 +96,7 @@ if (_mode == "local" || {getNumber (_cfg >> "ALiVE_FS_force") != 1}) then {
 
 // this machine only: another machine that takes him over looks at his gear, not at a flag
 _unit setVariable ["ALiVE_FS_done", true];
-if (!_asClass) exitWith {false};
+if (!_asClass) exitWith { call _realWeapons; false };
 
 // gear pools: one weighted random pick each (a copy of ALiVE_fnc_fsPoolRoll)
 private _root = configFile >> ("ALiVE_FS_Pools_" + getText (_cfg >> "ALiVE_FS_tag"));

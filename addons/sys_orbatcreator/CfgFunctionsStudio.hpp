@@ -354,6 +354,18 @@
                 ALIVE_RECOMPILE;
             };
 
+            class fsGenWeapon {
+                description = "The weapon class that shows a soldier's attachments in Eden";
+                file = "\x\alive\addons\sys_orbatcreator\gen\fnc_fsGenWeapon.sqf";
+                ALIVE_RECOMPILE;
+            };
+
+            class fsRealWeapons {
+                description = "Swaps an exported faction's weapon classes for the real weapons in a loadout";
+                file = "\x\alive\addons\sys_orbatcreator\gen\fnc_fsRealWeapons.sqf";
+                ALIVE_RECOMPILE;
+            };
+
             class fsGenLoadoutArrays {
                 description = "Turns a loadout into soldier config arrays";
                 file = "\x\alive\addons\sys_orbatcreator\gen\fnc_fsGenLoadoutArrays.sqf";

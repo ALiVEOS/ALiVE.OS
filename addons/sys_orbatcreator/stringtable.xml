@@ -2571,6 +2571,26 @@
     <Russian>%1: ALiVE заполняет все места из «Экипажа». Задайте в «Экипаж» выбранного наводчика или отметьте «Места», иначе ALiVE посадит на все места %2.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_FS_W_ATTACH_BARE">
+    <English>%1: Eden shows the %2 without attachments, because %3 is not loaded or does not fit it. In play the soldier still gets the loadout you set.</English>
+    <Chinesesimp>%1：Eden 中显示的 %2 不带配件，因为 %3 未载入或无法安装在该武器上。游戏中，该士兵仍会获得你设置的装备。</Chinesesimp>
+    <Chinese>%1：Eden 中顯示的 %2 不帶配件，因為 %3 未載入或無法安裝在該武器上。遊戲中，該士兵仍會獲得你設定的裝備。</Chinese>
+    <Spanish>%1: Eden muestra %2 sin accesorios, porque %3 no está cargado o no encaja en el arma. En la partida, el soldado sigue recibiendo el equipo que has elegido.</Spanish>
+    <French>%1 : Eden affiche %2 sans accessoires, car %3 n'est pas chargé ou ne se monte pas sur cette arme. En jeu, le soldat reçoit toujours l'équipement que vous avez choisi.</French>
+    <Portuguese>%1: o Eden mostra %2 sem acessórios, porque %3 não está carregado ou não encaixa na arma. No jogo, o soldado continua a receber o equipamento que você escolheu.</Portuguese>
+    <Russian>%1: в Eden оружие %2 показано без обвеса, потому что %3 не загружен или не подходит к нему. В игре солдат по-прежнему получает заданное вами снаряжение.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_FS_W_WEAPON_LEFT">
+    <English>Left out %1, a weapon class (%2) from an earlier export: its mod is not loaded, or this faction no longer needs that mod. Soldiers whose gear was saved with it in Eden have to be edited again.</English>
+    <Chinesesimp>未写入先前导出中的武器类 %1（%2）：其模组未载入，或此阵营已不再需要该模组。在 Eden 中用它保存过装备的士兵需要重新编辑。</Chinesesimp>
+    <Chinese>未寫入先前匯出中的武器類別 %1（%2）：其模組未載入，或此陣營已不再需要該模組。在 Eden 中用它儲存過裝備的士兵需要重新編輯。</Chinese>
+    <Spanish>Se ha omitido %1, una clase de arma (%2) de una exportación anterior: su mod no está cargado o esta facción ya no lo necesita. Hay que volver a editar en Eden a los soldados cuyo equipo se guardó con ella.</Spanish>
+    <French>%1, une classe d'arme (%2) d'une exportation précédente, a été laissée de côté : son mod n'est pas chargé ou cette faction n'en a plus besoin. Les soldats dont l'équipement a été enregistré avec elle dans Eden doivent être modifiés à nouveau.</French>
+    <Portuguese>%1, uma classe de arma (%2) de uma exportação anterior, ficou de fora: o mod dela não está carregado ou esta facção já não precisa dele. Os soldados cujo equipamento foi salvo com ela no Eden precisam ser editados de novo.</Portuguese>
+    <Russian>Класс оружия %1 (%2) из прежнего экспорта не записан: его мод не загружен или больше не нужен этой фракции. Солдат, чьё снаряжение сохранено с ним в Eden, нужно отредактировать заново.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FS_W_LEGACY_PATCH">
     <English>Kept the old mod name(s) %1 so missions made with the old export still load.</English>
     <Chinesesimp>保留了旧的模组名称 %1，使用旧导出制作的任务仍能载入。</Chinesesimp>

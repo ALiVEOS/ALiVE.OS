@@ -271,7 +271,7 @@ switch (_op) do {
         private _entry = ((missionNamespace getVariable ["ALiVE_FS_faction", createHashMap]) getOrDefault [["vehicles", "units"] select _isMan, createHashMap]) getOrDefault [_id, createHashMap];
         if (count _entry == 0) exitWith { _popup closeDisplay 2 };
         private _why = ["set", [_id, "base", _class]] call _fn;
-        if (_why isEqualTo "" && {_op == "take"} && {_isMan}) then { _why = ["set", [_id, "loadout", getUnitLoadout _class]] call _fn };
+        if (_why isEqualTo "" && {_op == "take"} && {_isMan}) then { _why = ["set", [_id, "loadout", [getUnitLoadout _class] call ALiVE_fnc_fsRealWeapons]] call _fn };
         if (_why isEqualTo "" && {!_isMan}) then {
             // a vehicle takes the new base's seats; parts and paint the new base does not have are dropped
             private _fresh = [_class, createHashMap, missionNamespace getVariable ["ALiVE_FS_faction", createHashMap], []] call ALiVE_fnc_fsImportVehicle;
