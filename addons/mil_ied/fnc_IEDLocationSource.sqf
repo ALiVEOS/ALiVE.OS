@@ -25,6 +25,10 @@ anything wins:
      module used before, and what it was moved away from: on a terrain whose
      author never tagged the towns, it finds almost nothing.
 
+The villages of Custom Civilian Objectives are added to whichever source
+answered (#1390): none of the three knows about them. One inside a settlement
+that is already in the list is left out.
+
 Whichever source answers, the result is the same shape, so nothing downstream
 of the caller can tell the difference.
 
@@ -167,6 +171,30 @@ if (count _locations == 0) then {
     };
 
     if (count _locations > 0) then { _source = "terrain named locations" };
+};
+
+// ---------------------------------------------------------------------------
+// The mission maker's own villages (#1390)
+// ---------------------------------------------------------------------------
+// Read from the modules themselves, not from the clusters they make: those may not be there yet at this point.
+private _custom = 0;
+{
+    private _pos = getPosATL _x;
+    _pos set [2, 0];
+    // inside a town that is already there: that town's IEDs cover it
+    if ((_locations findIf { ((_x select 0) distance2D _pos) < (_x select 1) }) == -1) then {
+        private _size = [_x, "objectiveSize"] call ALIVE_fnc_CPC;
+        if (_size isEqualType "") then { _size = parseNumber _size };
+        private _nearLoc = (nearestLocations [_pos, ["NameCityCapital","NameCity","NameVillage","Strategic"], 200]) param [0, locationNull];
+        private _label = text _nearLoc;
+        // the save keeps one record per label, so a town's name is not used twice
+        if (_label == "" || {(_locations findIf { (_x select 2) == _label }) > -1}) then { _label = format ["Area_%1", mapGridPosition _pos] };
+        _locations pushBack [_pos, _size max 250, _label];
+        _custom = _custom + 1;
+    };
+} forEach (allMissionObjects "ALiVE_civ_placement_custom");
+if (_custom > 0) then {
+    ["ALIVE IED - custom civilian objectives added: %1", _custom] call ALiVE_fnc_dump;
 };
 
 ["ALIVE IED - population centres from %1: %2", _source, count _locations] call ALiVE_fnc_dump;
