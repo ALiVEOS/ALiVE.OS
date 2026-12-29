@@ -2215,6 +2215,11 @@ switch (_operation) do {
                 if !(isnil "_profile") then {
                     private _profileWaypoints = _profile select 2 select 16;
                     _sectionWaypoints = _sectionWaypoints + (count _profileWaypoints);
+                    // a one-off order whose route is still being worked out isn't an empty one: a worn group on its
+                    // way back lost its order here (#1383)
+                    if ([_objective,"manualTask",false] call ALiVE_fnc_HashGet) then {
+                        _sectionWaypoints = _sectionWaypoints + count ([_profile,"pendingWaypointPaths",[]] call ALiVE_fnc_HashGet);
+                    };
                 } else {
                     [_logic,"resetProfileOrders", _x] call ALiVE_fnc_OPCOM;
                 };
@@ -5701,7 +5706,7 @@ switch (_operation) do {
     // somewhere, and groups in a call for help are left alone. No fresh group free means no relief.
     // The fresh group is a free one of the same kind, else one taken from a reserve objective that keeps at least one.
     // The rear is the nearest Logistics Hub of the side, else the commander's HQ, else the nearest reserve objective,
-    // skipping any with a known enemy within 500 m. There an infantry group gets its missing men back from the Military
+    // skipping any with a known enemy within 500 m, and one within 3 km before any further off (#1383). There an infantry group gets its missing men back from the Military
     // Logistics force pool (one point a man; free with an infinite pool) and a spawned one is rearmed. It goes back to
     // the commander once it is above half strength again; one that can't be filled up (a vehicle group, an empty pool,
     // no Military Logistics) stays there as a garrison.
@@ -5715,6 +5720,7 @@ switch (_operation) do {
         private _RETRY    = 300;   // seconds before a worn group nobody could relieve is looked at again
         private _MAX      = 2;     // reliefs a pass
         private _AT_OBJ   = 500;   // how near its objective a group has to be to count as holding or taking it
+        private _NEAR     = 3000;  // a place this near is taken before any further off, whatever it is
 
         private _state = [_logic, "reliefState", createHashMap] call ALiVE_fnc_HashGet;
         if !(_state isEqualType createHashMap) then { _state = createHashMap };
@@ -5786,11 +5792,14 @@ switch (_operation) do {
                 && {!([_x, "manualTask", false] call ALiVE_fnc_HashGet)}
             }) apply { [[_x, "center", [0,0,0]] call ALiVE_fnc_HashGet, format ["reserve objective %1", [_x, "objectiveID", ""] call ALiVE_fnc_HashGet]] };
             _picks append ([_rest, [], { (_x select 0) distance2D _from }, "ASCEND"] call BIS_fnc_sortBy);
-            private _i = _picks findIf {
-                private _p = _x select 0;
+            private _fnc_safe = {
+                params ["_p"];
                 count _p > 1 && {!surfaceIsWater _p} && {(_p distance2D _from) > _RANGE} && {!([_p] call _fnc_enemyNear)}
                 && {!([_logic, "seaBlocked", [_profile, _p]] call MAINCLASS)}
             };
+            // the HQ used to come before any quiet objective, however far off it was: 6.8 km for one man on foot (#1383)
+            private _i = _picks findIf { ((_x select 0) distance2D _from) <= _NEAR && {[_x select 0] call _fnc_safe} };
+            if (_i < 0) then { _i = _picks findIf { ((_x select 0) distance2D _from) > _NEAR && {[_x select 0] call _fnc_safe} } };
             if (_i < 0) then { [] } else { _picks select _i }
         };
 
@@ -5927,21 +5936,66 @@ switch (_operation) do {
                                 _mySide, _id, _objID, _why, _kind, _freshID, _freshFrom, _rearWhat, round (_pos distance2D _rearPos)] call ALiVE_fnc_dump;
                             _result pushBack [_id, _freshID, _rearPos];
 
-                            [_logic, _id, _mid, _dest, _rearWhat, _kind] spawn {
-                                params ["_logic", "_id", "_mid", "_dest", "_rearWhat", "_kind"];
+                            // 20 minutes to get there, or half as long again as the way takes it if that is more
+                            private _speed = (((_profile select 2) param [22, []]) param [1, 4]) * ([ALIVE_profileSystem, "speedModifier", 1] call ALiVE_fnc_HashGet);
+                            private _time = 1200 max (1.5 * (_pos distance2D _dest) / (_speed max 1));
+                            [_logic, _id, _mid, _dest, _rearWhat, _kind, _time, _RANGE] spawn {
+                                params ["_logic", "_id", "_mid", "_dest", "_rearWhat", "_kind", "_time", "_range"];
                                 private _side = [_logic, "side", ""] call ALiVE_fnc_HashGet;
-                                private _fnc_gone = { isNil {([_logic, "objectivesByID", createHashMap] call ALiVE_fnc_HashGet) get _mid} };
+                                private _name = [_logic, "logName", format ["%1", _side]] call ALiVE_fnc_HashGet;
                                 private _fnc_profile = { [ALIVE_profileHandler, "getProfile", _id] call ALIVE_fnc_profileHandler };
-                                // on its way, for up to 20 minutes; after that it is dealt with where it got to
-                                private _until = time + 1200;
-                                waitUntil {
-                                    sleep 10;
+                                private _fnc_pos = { private _p = call _fnc_profile; if (isNil "_p") then { [0,0,0] } else { [_p, "position", [0,0,0]] call ALiVE_fnc_HashGet } };
+                                private _fnc_spawned = { private _p = call _fnc_profile; !isNil "_p" && {_p select 2 select 1} };
+                                // why there is nothing left to do, "" while there is: the group is gone, a player or a task
+                                // holds it, or its order to go back is gone
+                                private _fnc_ended = {
                                     private _p = call _fnc_profile;
-                                    (call _fnc_gone) || {isNil "_p"} || {time > _until}
-                                    || {(([_p, "position", [0,0,0]] call ALiVE_fnc_HashGet) distance2D _dest) < 100}
+                                    if (isNil "_p") exitWith { "it was lost" };
+                                    if !(([_p, "busy", false] call ALiVE_fnc_HashGet) isEqualTo false) exitWith { "a player or a task has taken it over" };
+                                    if ((([_logic, "profileObjectiveAssignment", createHashMap] call ALiVE_fnc_HashGet) getOrDefault [_id, ""]) isNotEqualTo _mid) exitWith { "it no longer has its order to go back" };
+                                    ""
                                 };
+                                private _fnc_there = { ((call _fnc_pos) distance2D _dest) < 100 };
+                                // at the rear, or out of time somewhere on the way with no known enemy near it
+                                private _until = time + _time;
+                                private _fnc_ready = {
+                                    (call _fnc_there) || {
+                                        time > _until && {
+                                            private _at = call _fnc_pos;
+                                            (([_logic, "knownentities", []] call ALiVE_fnc_HashGet) findIf {
+                                                !isNil "_x" && {_x isEqualType []} && {count _x > 1} && {(_x select 1) isEqualType []} && {((_x select 1) distance2D _at) < _range}
+                                            }) < 0
+                                        }
+                                    }
+                                };
+                                private _fnc_where = {
+                                    private _at = call _fnc_pos;
+                                    if (call _fnc_there) then { _rearWhat } else { format ["grid %1, %2 m short of %3", mapGridPosition _at, round (_at distance2D _dest), _rearWhat] }
+                                };
+                                // the last place it was seen, for the line about a lost group
+                                private _last = "";
+                                private _why = "";
+                                private _fnc_over = {
+                                    _why = call _fnc_ended;
+                                    if (_why == "") then { _last = call _fnc_where };
+                                    _why != ""
+                                };
+                                // one time through here for every way it can end early
+                                private _fnc_close = {
+                                    ["OPCOM RELIEVE - %1: group %2, last at %3, is not filled up: %4", _name, _id, _last, _why] call ALiVE_fnc_dump;
+                                    ([_logic, "reliefActive", createHashMap] call ALiVE_fnc_HashGet) deleteAt _id;
+                                    private _hold = ([_logic, "objectivesByID", createHashMap] call ALiVE_fnc_HashGet) get _mid;
+                                    if (!isNil "_hold") then {
+                                        // taken off its section first, so that removing the objective doesn't touch the group
+                                        [_logic, "setObjectiveSection", [_hold, []]] call ALiVE_fnc_OPCOM;
+                                        [_logic, "removeObjective", _mid] call ALiVE_fnc_OPCOM;
+                                    };
+                                };
+
+                                waitUntil { sleep 10; (call _fnc_over) || {call _fnc_there} || {time > _until} };
+                                if (_why != "") exitWith { call _fnc_close };
                                 private _profile = call _fnc_profile;
-                                if ((call _fnc_gone) || {isNil "_profile"}) exitWith {};
+                                if (isNil "_profile") exitWith { _why = "it was lost"; call _fnc_close };
 
                                 // rearmed where it lives, which can be a headless client
                                 private _g = _profile select 2 select 13;
@@ -5951,9 +6005,28 @@ switch (_operation) do {
                                 // filled up only while virtual, as men added to a spawned group would only appear when it
                                 // next spawns; a spawned one is given up to 10 minutes to go virtual
                                 private _wait = time + 600;
-                                waitUntil { sleep 10; private _p = call _fnc_profile; (call _fnc_gone) || {isNil "_p"} || {!(_p select 2 select 1)} || {time > _wait} };
+                                waitUntil { sleep 10; (call _fnc_over) || {!(call _fnc_spawned)} || {time > _wait} };
+                                if (_why != "") exitWith { call _fnc_close };
                                 _profile = call _fnc_profile;
-                                if ((call _fnc_gone) || {isNil "_profile"}) exitWith {};
+                                if (isNil "_profile") exitWith { _why = "it was lost"; call _fnc_close };
+
+                                // still spawned, and still short of men: it used to stay worn for good (#1383). Now it is filled
+                                // up as soon as it is virtual, with no known enemy near it. A vehicle group can't be, so it isn't waited for
+                                private _mostSoFar = (([_logic, "reliefState", createHashMap] call ALiVE_fnc_HashGet) getOrDefault [_id, []]) param [0, 0];
+                                private _countSoFar = count ([_profile, "unitClasses", []] call ALiVE_fnc_HashGet);
+                                private _short = !(_countSoFar > _mostSoFar * 0.5 && {_countSoFar > 2 || {_mostSoFar <= 2}})
+                                    && {([_profile, "vehiclesInCommandOf", []] call ALiVE_fnc_HashGet) isEqualTo []};
+                                if (_profile select 2 select 1 && _short) then {
+                                    ["OPCOM RELIEVE - %1: group %2 at %3 has %4 of %5 men and has to wait until no player is near it",
+                                        _name, _id, call _fnc_where, _countSoFar, _mostSoFar] call ALiVE_fnc_dump;
+                                };
+                                if (_short) then {
+                                    waitUntil { sleep 10; (call _fnc_over) || {!(call _fnc_spawned) && {call _fnc_ready}} };
+                                    _profile = call _fnc_profile;
+                                };
+                                if (_why == "" && {isNil "_profile"}) then { _why = "it was lost" };
+                                if (_why != "") exitWith { call _fnc_close };
+                                _rearWhat = call _fnc_where;
 
                                 private _st = ([_logic, "reliefState", createHashMap] call ALiVE_fnc_HashGet) getOrDefault [_id, []];
                                 private _most = _st param [0, 0];
@@ -5961,7 +6034,9 @@ switch (_operation) do {
                                 private _classes = [_profile, "unitClasses", []] call ALiVE_fnc_HashGet;
                                 private _added = 0;
                                 private _note = "";
-                                if (!(_profile select 2 select 1) && {count _classes < _most} && {([_profile, "vehiclesInCommandOf", []] call ALiVE_fnc_HashGet) isEqualTo []}) then {
+                                // a short one has just waited for this; one short of a few men only is not filled up beside an enemy
+                                private _clear = _short || {call _fnc_ready};
+                                if (_clear && {!(_profile select 2 select 1)} && {count _classes < _most} && {([_profile, "vehiclesInCommandOf", []] call ALiVE_fnc_HashGet) isEqualTo []}) then {
                                     // the men it is missing, by class, from what it had at its strongest
                                     private _have = +_classes;
                                     private _need = [];
@@ -5995,7 +6070,7 @@ switch (_operation) do {
                                     };
                                 } else {
                                     if (count _classes < _most) then {
-                                        _note = if (_profile select 2 select 1) then { "it was still spawned" } else { format ["a %1 group can't take men without seats", _kind] };
+                                        _note = if (_profile select 2 select 1) then { "it was still spawned" } else { if (!_clear) then { "a known enemy is near it" } else { format ["a %1 group can't take men without seats", _kind] } };
                                     };
                                 };
                                 private _count = count ([_profile, "unitClasses", []] call ALiVE_fnc_HashGet);
