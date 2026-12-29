@@ -22,6 +22,9 @@ params ["_unit"];
 // Cheap synchronous rejects first -- no point spawning for a non-civ or blacklisted unit.
 if (side _unit != CIVILIAN) exitWith {};
 if (_unit getVariable ["ALiVE_advciv_blacklist", false]) exitWith {};
+// An animal is a man to the engine and on the civilian side, so rabbits, goats and hens could be talked to. A mod's own
+// animal may not come from the game's Animal class, so what it runs on is looked at too
+if (_unit isKindOf "Animal" || {"animal" in toLower getText (configOf _unit >> "simulation")}) exitWith {};
 
 // Idempotence (#959). This per-civilian clientInit is no longer the sole attach path: a
 // client-side catch-all sweep in XEH_postInit also calls this to recover civilians whose
@@ -38,6 +41,11 @@ if (_unit getVariable ["ALiVE_civInteract_resolved", false]) exitWith {};
 // clientInit EH returns immediately), then attach the action -- mirrors the ACE branch.
 [_unit] spawn {
     params ["_unit"];
+
+    // Without a Civilian Population module the handler never comes, so there is nothing to wait for or to log. Looked at
+    // once the mission runs, when every module is there; one a script makes later is covered by the catch-all sweep
+    waitUntil { sleep 0.5; time > 0 || {isNull _unit} };
+    if (isNil "ALiVE_civInteractHandler" && {isNil "ALiVE_CivInteract_Logic"} && {(entities "ALiVE_amb_civ_population") isEqualTo []}) exitWith {};
 
     private _waitStart = diag_tickTime;
     waitUntil {
