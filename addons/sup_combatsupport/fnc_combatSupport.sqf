@@ -509,6 +509,26 @@ switch(_operation) do {
                             // vehicle for Ground, a gun for Artillery). sys_profile leaves it alone.
                             private _fnc_syncedAsset = {
                                 params ["_mod", "_callsign", "_what", "_kind"];
+                                // CAS and Transport only use aircraft, Ground Transport only ground vehicles: one of the wrong kind was dropped
+                                // without a word, no asset on the tablet and its crew left to the AI (#1394). Vehicles only: modules, triggers
+                                // and men on foot are neither, and one with a player or a playable slot aboard is left out
+                                if (_what in ["air", "ground"]) then {
+                                    private _synced = (synchronizedObjects _mod) apply { vehicle _x };
+                                    {
+                                        private _use = call {
+                                            if (_what == "ground") exitWith { ["", "Transport) or Player Combat Support (CAS"] select (_x isKindOf "Air") };
+                                            if !(_x isKindOf "LandVehicle") exitWith { "" };
+                                            if ([typeOf _x] call ALIVE_fnc_isArtillery) exitWith { "Artillery" };
+                                            ["Ground Transport", ""] select (_x isKindOf "StaticWeapon")
+                                        };
+                                        if (_use != "" && {alive _x} && {((crew _x) findIf { isPlayer _x || {_x in playableUnits} }) < 0}) then {
+                                            // "Warning" also puts it on the startup screen (ALiVE_fnc_dumpR)
+                                            ["ALIVE_fnc_combatSupport - Warning: %1 at %2 is synced to the Player Combat Support (%3) module %4, which only uses %5, so it has been ignored. Sync it to a Player Combat Support (%6) module instead.",
+                                                typeOf _x, mapGridPosition _x, ["Transport", "CAS", "Ground Transport"] select (["TRANS", "CAS", "GROUND"] find _kind), _callsign,
+                                                ["aircraft", "ground vehicles"] select (_what == "ground"), _use] call ALiVE_fnc_dumpR;
+                                        };
+                                    } forEach (_synced arrayIntersect _synced);
+                                };
                                 // one players took from it in an earlier session (#1202) is theirs, not the asset
                                 private _found = ((synchronizedObjects _mod) apply { vehicle _x }) select {
                                     alive _x && {!(_x getVariable ["ALiVE_CS_takenByPlayers", false])} && {switch (_what) do {
