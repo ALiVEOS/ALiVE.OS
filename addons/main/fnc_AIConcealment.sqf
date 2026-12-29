@@ -442,14 +442,17 @@ switch (_operation) do {
 
     case "init": {
         _args params [["_module", objNull, [objNull]]];
+        private _strength = toUpper (_module getVariable ["ALiVE_FoliageStrength", "NORMAL"]);
         // one switch for everybody: what the server has set since the start wins over the module
         if (isNil "ALiVE_foliageHiding") then {
-            ALiVE_foliageHiding = (_module getVariable ["ALiVE_FoliageHiding", "true"]) in [true, "true"];
+            // the build of 29 Dec 2026 had a separate on/off setting; missions saved with it may still hold a "false"
+            ALiVE_foliageHiding = _strength != "OFF" && {(_module getVariable ["ALiVE_FoliageHiding", "true"]) in [true, "true"]};
         };
         if (isNil "ALiVE_foliageLosing") then {
-            ALiVE_foliageLosing = (_module getVariable ["ALiVE_FoliageLosing", "false"]) in [true, "true"];
+            ALiVE_foliageLosing = (_module getVariable ["ALiVE_FoliageLosing", "true"]) in [true, "true"];
         };
-        private _strength = toUpper (_module getVariable ["ALiVE_FoliageStrength", "NORMAL"]);
+        // turned on later in a mission that started with it off: Normal
+        if !(_strength in ["LOW", "HIGH"]) then { _strength = "NORMAL" };
         ALiVE_AIC_strength = switch (_strength) do { case "LOW": { 0.5 }; case "HIGH": { 0.85 }; default { 0.7 } };
 
         // a group's hand-over uses these too
@@ -482,7 +485,7 @@ switch (_operation) do {
         if (hasInterface) then {
             ["unit", { params ["_new", "_old"]; ["respawned", [_new, _old]] call ALiVE_fnc_AIConcealment }] call CBA_fnc_addPlayerEventHandler;
         };
-        ["ALiVE foliage: how easily soldiers are noticed in grass and bushes: %1, strength %2", ["off", "on"] select ALiVE_foliageHiding, _strength] call ALiVE_fnc_dump;
+        ["ALiVE foliage: how easily soldiers are noticed in grass and bushes: %1", ["off", format ["on, strength %1, AI loses hidden targets: %2", _strength, ["no", "yes"] select ALiVE_foliageLosing]] select ALiVE_foliageHiding] call ALiVE_fnc_dump;
     };
 
     case "switch": {

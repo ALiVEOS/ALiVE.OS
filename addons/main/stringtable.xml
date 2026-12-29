@@ -5508,64 +5508,44 @@ Sí: los guardias de los campamentos aleatorios de Colocación Militar y de la c
     <Russian>Другие моды ИИ</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
-<Key ID="STR_ALIVE_NAME_FOLIAGE_HIDING">
-    <English>Harder to notice in grass and bushes</English>
-    <Chinesesimp>在草丛和灌木中更难被发现</Chinesesimp>
-    <Chinese>在草叢和灌木中更難被發現</Chinese>
-    <Spanish>Más difícil de detectar entre hierba y arbustos</Spanish>
-    <French>Plus difficile à repérer dans l'herbe et les buissons</French>
-    <Portuguese>Mais difícil de notar na relva e nos arbustos</Portuguese>
-    <Russian>Труднее заметить в траве и кустах</Russian>
-</Key>
-<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_NAME_FOLIAGE_STRENGTH">
-    <English>Grass and bushes: strength</English>
-    <Chinesesimp>草丛和灌木：强度</Chinesesimp>
-    <Chinese>草叢和灌木：強度</Chinese>
-    <Spanish>Hierba y arbustos: intensidad</Spanish>
-    <French>Herbe et buissons : intensité</French>
-    <Portuguese>Relva e arbustos: intensidade</Portuguese>
-    <Russian>Трава и кусты: сила эффекта</Russian>
-</Key>
-<!-- AI-translated; native-speaker review welcome -->
-<Key ID="STR_ALIVE_TIP_FOLIAGE_HIDING">
-    <English>Soldiers and players in tall grass or beside bushes are noticed by the AI from less far away. The effect stops while they run and for some seconds after they fire, and it does not hide anyone the AI has already spotted. If an add-on that changes this is loaded, such as Hide Among The Grass or CoB RealGrass, ALiVE leaves it to that add-on.</English>
-    <Chinesesimp>身处高草丛中或灌木旁的士兵和玩家，AI 要在更近的距离才会发现。奔跑时以及开火后的几秒内效果会停止，而且无法隐藏 AI 已经发现的人。如果加载了会改变这一点的模组，例如 Hide Among The Grass 或 CoB RealGrass，ALiVE 会交由该模组处理。</Chinesesimp>
-    <Chinese>身處高草叢中或灌木旁的士兵和玩家，AI 要在更近的距離才會發現。奔跑時以及開火後的幾秒內效果會停止，而且無法隱藏 AI 已經發現的人。如果載入了會改變這一點的模組，例如 Hide Among The Grass 或 CoB RealGrass，ALiVE 會交由該模組處理。</Chinese>
-    <Spanish>La IA detecta desde menos lejos a los soldados y jugadores que están entre hierba alta o junto a arbustos. El efecto se detiene mientras corren y durante unos segundos después de disparar, y no oculta a nadie que la IA ya haya visto. Si está cargado un addon que cambia esto, como Hide Among The Grass o CoB RealGrass, ALiVE lo deja en manos de ese addon.</Spanish>
-    <French>L'IA repère de moins loin les soldats et les joueurs qui se trouvent dans l'herbe haute ou près de buissons. L'effet cesse pendant qu'ils courent et quelques secondes après un tir, et il ne cache pas ceux que l'IA a déjà repérés. Si un addon qui modifie cela est chargé, comme Hide Among The Grass ou CoB RealGrass, ALiVE lui laisse la main.</French>
-    <Portuguese>A IA nota a uma distância menor os soldados e jogadores que estão em relva alta ou junto a arbustos. O efeito para enquanto correm e durante alguns segundos depois de dispararem, e não esconde ninguém que a IA já tenha visto. Se estiver carregado um addon que altera isto, como Hide Among The Grass ou CoB RealGrass, o ALiVE deixa isso a cargo desse addon.</Portuguese>
-    <Russian>ИИ замечает солдат и игроков в высокой траве или рядом с кустами с меньшего расстояния. Эффект пропадает, пока они бегут, и на несколько секунд после выстрела; он не скрывает тех, кого ИИ уже обнаружил. Если загружен аддон, который это меняет, например Hide Among The Grass или CoB RealGrass, ALiVE оставляет это ему.</Russian>
+    <English>Concealment Strength</English>
+    <Chinesesimp>隐蔽强度</Chinesesimp>
+    <Chinese>隱蔽強度</Chinese>
+    <Spanish>Intensidad de la ocultación</Spanish>
+    <French>Intensité de la dissimulation</French>
+    <Portuguese>Intensidade da ocultação</Portuguese>
+    <Russian>Сила маскировки</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_TIP_FOLIAGE_STRENGTH">
-    <English>How much grass and bushes shorten the distance at which the AI notices someone.</English>
-    <Chinesesimp>草丛和灌木使 AI 发现目标的距离缩短多少。</Chinesesimp>
-    <Chinese>草叢和灌木使 AI 發現目標的距離縮短多少。</Chinese>
-    <Spanish>Cuánto acortan la hierba y los arbustos la distancia a la que la IA detecta a alguien.</Spanish>
-    <French>De combien l'herbe et les buissons réduisent la distance à laquelle l'IA repère quelqu'un.</French>
-    <Portuguese>Quanto a relva e os arbustos reduzem a distância a que a IA nota alguém.</Portuguese>
-    <Russian>Насколько трава и кусты сокращают расстояние, на котором ИИ замечает человека.</Russian>
+    <English>How well tall grass and bushes hide players and soldiers. High hides them best, Low the least. Choose Off to turn it off. The AI has to be closer before it notices. This works for every side. It stops while they run, for about 8 seconds after they fire, and in a vehicle or on a fixed gun. It doesn't hide anyone the AI has already spotted. If you use another add-on that does the same job, such as Hide Among The Grass or CoB RealGrass, ALiVE lets that add-on do it.</English>
+    <Chinesesimp>高草丛和灌木对玩家和士兵的隐蔽效果有多好。高的隐蔽效果最好，低的最差。选“关闭”则不使用此效果。AI 要离得更近才会发现。它对所有阵营都有效。奔跑时、开火后约 8 秒内、在载具中或使用固定武器时无效。它无法隐藏 AI 已经发现的人。如果你使用另一个作用相同的模组，例如 Hide Among The Grass 或 CoB RealGrass，ALiVE 会让该模组来处理。</Chinesesimp>
+    <Chinese>高草叢和灌木對玩家和士兵的隱蔽效果有多好。高的隱蔽效果最好，低的最差。選「關閉」則不使用此效果。AI 要離得更近才會發現。它對所有陣營都有效。奔跑時、開火後約 8 秒內、在載具中或使用固定武器時無效。它無法隱藏 AI 已經發現的人。如果你使用另一個作用相同的模組，例如 Hide Among The Grass 或 CoB RealGrass，ALiVE 會讓該模組來處理。</Chinese>
+    <Spanish>Lo bien que la hierba alta y los arbustos ocultan a los jugadores y a los soldados. Alta es la que mejor oculta y Baja la que menos. Elige Desactivado para que no haya efecto. La IA tiene que estar más cerca para darse cuenta. Funciona para todos los bandos. No funciona mientras corren, durante unos 8 segundos después de disparar, en un vehículo ni en un arma fija. No oculta a nadie que la IA ya haya visto. Si usas otro addon que hace lo mismo, como Hide Among The Grass o CoB RealGrass, ALiVE deja que lo haga ese addon.</Spanish>
+    <French>À quel point l'herbe haute et les buissons cachent les joueurs et les soldats. Élevé cache le mieux, Faible le moins. Choisissez Désactivé pour ne pas avoir cet effet. L'IA doit être plus près pour les repérer. Cela vaut pour tous les camps. Cela ne fonctionne pas pendant qu'ils courent, pendant environ 8 secondes après un tir, dans un véhicule ou sur une arme fixe. Cela ne cache pas ceux que l'IA a déjà repérés. Si vous utilisez un autre addon qui fait la même chose, comme Hide Among The Grass ou CoB RealGrass, ALiVE laisse cet addon s'en charger.</French>
+    <Portuguese>O quanto a grama alta e os arbustos escondem os jogadores e os soldados. Alto esconde melhor e Baixo esconde menos. Escolha Desativado para não ter esse efeito. A IA precisa estar mais perto para notar. Vale para todos os lados. Não funciona enquanto correm, por cerca de 8 segundos depois de atirarem, em um veículo ou em uma arma fixa. Não esconde ninguém que a IA já tenha visto. Se você usa outro addon que faz a mesma coisa, como Hide Among The Grass ou CoB RealGrass, o ALiVE deixa esse addon cuidar disso.</Portuguese>
+    <Russian>Насколько хорошо высокая трава и кусты скрывают игроков и солдат. «Высокий» скрывает лучше всего, «Низкий» хуже всего. Выберите «Выкл.», чтобы отключить этот эффект. ИИ должен быть ближе, чтобы их заметить. Это работает для всех сторон. Не действует, пока они бегут, примерно 8 секунд после выстрела, в технике и за стационарным орудием. Тех, кого ИИ уже обнаружил, это не скрывает. Если вы используете другой аддон, который делает то же самое, например Hide Among The Grass или CoB RealGrass, ALiVE оставляет это ему.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_NAME_FOLIAGE_LOSING">
-    <English>AI loses sight of hidden soldiers</English>
-    <Chinesesimp>AI 会跟丢隐蔽的士兵</Chinesesimp>
-    <Chinese>AI 會跟丟隱蔽的士兵</Chinese>
-    <Spanish>La IA pierde de vista a los soldados ocultos</Spanish>
-    <French>L'IA perd de vue les soldats cachés</French>
-    <Portuguese>A IA perde de vista os soldados escondidos</Portuguese>
-    <Russian>ИИ теряет из виду скрывшихся солдат</Russian>
+    <English>AI Loses Hidden Targets</English>
+    <Chinesesimp>AI 会跟丢隐蔽的目标</Chinesesimp>
+    <Chinese>AI 會跟丟隱蔽的目標</Chinese>
+    <Spanish>La IA pierde a los objetivos ocultos</Spanish>
+    <French>L'IA perd les cibles cachées</French>
+    <Portuguese>A IA perde alvos escondidos</Portuguese>
+    <Russian>ИИ теряет скрывшиеся цели</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_TIP_FOLIAGE_LOSING">
-    <English>AI groups that have spotted someone lose them for a few seconds when grass, bushes or walls hide them, and then look again. The AI finds them again at once if they fire at the group, run or come close.</English>
-    <Chinesesimp>AI 小组发现某人后，如果草丛、灌木或墙壁将其遮住，会跟丢几秒钟，然后再次寻找。如果此人向该小组开火、奔跑或靠近，AI 会立即重新发现。</Chinesesimp>
-    <Chinese>AI 小組發現某人後，如果草叢、灌木或牆壁將其遮住，會跟丟幾秒鐘，然後再次尋找。如果此人向該小組開火、奔跑或靠近，AI 會立即重新發現。</Chinese>
-    <Spanish>Los grupos de la IA que han visto a alguien lo pierden de vista unos segundos cuando la hierba, los arbustos o las paredes lo ocultan, y después vuelven a buscar. La IA lo encuentra de nuevo enseguida si dispara al grupo, corre o se acerca.</Spanish>
-    <French>Les groupes de l'IA qui ont repéré quelqu'un le perdent de vue quelques secondes quand l'herbe, les buissons ou les murs le cachent, puis cherchent à nouveau. L'IA le retrouve aussitôt s'il tire sur le groupe, court ou s'approche.</French>
-    <Portuguese>Os grupos da IA que viram alguém perdem-no de vista durante alguns segundos quando a relva, os arbustos ou as paredes o escondem, e depois voltam a procurar. A IA volta a encontrá-lo de imediato se disparar contra o grupo, correr ou se aproximar.</Portuguese>
-    <Russian>Группы ИИ, обнаружившие кого-либо, на несколько секунд теряют его из виду, когда его скрывают трава, кусты или стены, а затем ищут снова. ИИ сразу находит его, если он стреляет по группе, бежит или подходит близко.</Russian>
+    <English>When grass, bushes or walls hide someone an AI group has spotted, the group loses sight of them for a few seconds and then looks again. The group finds them again at once if they fire at it, run or come close. Groups led by a player never lose sight of an enemy this way.</English>
+    <Chinesesimp>AI 小组发现某人后，如果草丛、灌木或墙壁挡住了此人，小组会跟丢几秒钟，然后再次寻找。如果此人向小组开火、奔跑或靠近，小组会立即重新发现。由玩家带领的小组绝不会这样跟丢敌人。</Chinesesimp>
+    <Chinese>AI 小組發現某人後，如果草叢、灌木或牆壁擋住了此人，小組會跟丟幾秒鐘，然後再次尋找。如果此人向小組開火、奔跑或靠近，小組會立即重新發現。由玩家帶領的小組絕不會這樣跟丟敵人。</Chinese>
+    <Spanish>Cuando la hierba, los arbustos o las paredes ocultan a alguien que un grupo de la IA ha visto, el grupo lo pierde de vista unos segundos y después vuelve a buscar. El grupo lo encuentra de nuevo enseguida si dispara contra el grupo, corre o se acerca. Los grupos liderados por un jugador nunca pierden de vista a un enemigo de esta forma.</Spanish>
+    <French>Quand l'herbe, les buissons ou les murs cachent quelqu'un qu'un groupe de l'IA a repéré, le groupe le perd de vue quelques secondes, puis cherche à nouveau. Le groupe le retrouve aussitôt s'il tire sur le groupe, court ou s'approche. Les groupes menés par un joueur ne perdent jamais un ennemi de vue de cette façon.</French>
+    <Portuguese>Quando a grama, os arbustos ou as paredes escondem alguém que um grupo da IA já viu, o grupo o perde de vista por alguns segundos e depois volta a procurar. O grupo o encontra de novo na hora se ele atirar no grupo, correr ou chegar perto. Os grupos liderados por um jogador nunca perdem um inimigo de vista dessa forma.</Portuguese>
+    <Russian>Когда трава, кусты или стены скрывают того, кого обнаружила группа ИИ, группа на несколько секунд теряет его из виду, а затем ищет снова. Группа сразу находит его, если он стреляет по ней, бежит или подходит близко. Группы под командованием игрока никогда не теряют врага из виду таким образом.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_NAME_OUTBREAK">

@@ -2460,35 +2460,19 @@ class CfgVehicles {
                             };
                     };
             };
-            class ALiVE_FoliageHiding: Combo
-            {
-                    property =  MVAR(ALiVE_FoliageHiding);
-                    displayName = "$STR_ALIVE_NAME_FOLIAGE_HIDING";
-                    tooltip = "$STR_ALIVE_TIP_FOLIAGE_HIDING";
-                    defaultValue = """true""";
-                    class Values
-                    {
-                            class No
-                            {
-                                    name = "$STR_ALIVE_OPT_NO";
-                                    value = "false";
-                            };
-                            class Yes
-                            {
-                                    name = "$STR_ALIVE_OPT_YES";
-                                    value = "true";
-                            };
-                    };
-            };
             class ALiVE_FoliageStrength: Combo
             {
                     property =  MVAR(ALiVE_FoliageStrength);
                     displayName = "$STR_ALIVE_NAME_FOLIAGE_STRENGTH";
                     tooltip = "$STR_ALIVE_TIP_FOLIAGE_STRENGTH";
                     defaultValue = """NORMAL""";
-                    ALiVE_showWhen[] = {{"ALiVE_FoliageHiding","is","true"}};
                     class Values
                     {
+                            class Off
+                            {
+                                    name = "$STR_ALIVE_OPT_OFF";
+                                    value = "OFF";
+                            };
                             class Low
                             {
                                     name = "$STR_ALIVE_OPT_LOW";
@@ -2511,8 +2495,8 @@ class CfgVehicles {
                     property =  MVAR(ALiVE_FoliageLosing);
                     displayName = "$STR_ALIVE_NAME_FOLIAGE_LOSING";
                     tooltip = "$STR_ALIVE_TIP_FOLIAGE_LOSING";
-                    defaultValue = """false""";
-                    ALiVE_showWhen[] = {{"ALiVE_FoliageHiding","is","true"}};
+                    defaultValue = """true""";
+                    ALiVE_showWhen[] = {{"ALiVE_FoliageStrength", "not", "OFF"}};
                     class Values
                     {
                             class No
