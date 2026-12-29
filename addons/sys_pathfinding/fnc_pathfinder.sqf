@@ -319,6 +319,153 @@ switch (_operation) do {
         _result = _genuinelyBlocked;
     };
 
+    ////////// WAY ROUND BY LAND //////////
+    // How far it is by land from one place to another, over the coarse grid, in metres (#1375).
+    // -1: no way by land within 15 km. -2: not known yet, ask again later.
+    // One search per goal, outwards from it, gives the distance from everywhere at once, so it's kept per goal and
+    // not per group. onFrame works it out a few cells at a time; the coarse grid has about 1700 cells at most.
+    case "landDistance": {
+        _args params ["_from","_to",["_onFoot",false]];
+
+        _result = -2;
+        if (isNil {_logic get "terrainGrid"}) exitWith {};
+
+        private _key = [round ((_to select 0) / 10), round ((_to select 1) / 10), _onFoot];
+        private "_field";
+        isNil {
+            private _fields = _logic getOrDefault ["landFields", createHashMap, true];
+            _field = _fields get _key;
+            if (isNil "_field") then {
+                // the one asked for longest ago goes when there are many
+                if (count _fields >= 200) then {
+                    private _oldest = [];
+                    { if ((_y get "done") && {_oldest isEqualTo [] || {(_y get "used") < (_oldest select 0)}}) then { _oldest = [_y get "used", _x] } } forEach _fields;
+                    if (_oldest isNotEqualTo []) then { _fields deleteAt (_oldest select 1) };
+                };
+                _field = createHashMapFromArray [["goal", [_to select 0, _to select 1, 0]], ["onFoot", _onFoot], ["distances", createHashMap], ["next", createHashMap], ["frontier", []], ["started", false], ["done", false]];
+                _fields set [_key, _field];
+                (_logic getOrDefault ["landQueue", [], true]) pushBack _field;
+            };
+            _field set ["used", time];
+        };
+        if !(_field get "done") exitWith {};
+
+        _result = -1;
+        private _distances = _field get "distances";
+        {
+            _x params ["_index","_link"];
+            private _d = _distances get _index;
+            if (!isNil "_d" && {_result < 0 || {_d + _link < _result}}) then { _result = _d + _link };
+        } forEach ([_logic,"landLinks",_from] call MAINCLASS);
+    };
+
+    // The points to go by on that way, [] when there is none or it isn't known yet. A route search for the whole way
+    // gives up on a long way round and ends at the bank nearest the goal, so an order goes by these points: the
+    // straight line from each to the next crosses no water, but for a bridge, and is 2 km at most.
+    case "landWayPoints": {
+        _args params ["_from","_to",["_onFoot",false]];
+
+        _result = [];
+        if (([_logic,"landDistance",_args] call MAINCLASS) < 0) exitWith {};
+        private _field = (_logic get "landFields") get [round ((_to select 0) / 10), round ((_to select 1) / 10), _onFoot];
+        private _distances = _field get "distances";
+        private _next = _field get "next";
+        private _terrainGrid = _logic get "terrainGrid";
+
+        private _index = [];
+        private _best = 1e10;
+        {
+            _x params ["_i","_link"];
+            private _d = _distances get _i;
+            if (!isNil "_d" && {_d + _link < _best}) then { _best = _d + _link; _index = _i };
+        } forEach ([_logic,"landLinks",_from] call MAINCLASS);
+
+        private _points = [];
+        while {!isNil "_index" && {count _points < 200}} do {
+            private _centre = ([_terrainGrid,"getSector", _index] call ALiVE_fnc_pathfindingGrid) select 2;
+            _points pushBack [_centre select 0, _centre select 1, 0];
+            _index = _next get _index;
+        };
+        _points pushBack [_to select 0, _to select 1, 0];
+
+        private _anchor = [_from select 0, _from select 1, 0];
+        for "_i" from 0 to (count _points - 2) do {
+            private _after = _points select (_i + 1);
+            if ((_anchor distance2D _after) > 2000 || {(([_anchor, _after] call ALiVE_fnc_pathfinderCheckCoastTravelForWater) select 1) > 30}) then {
+                _anchor = _points select _i;
+                _result pushBack _anchor;
+            };
+        };
+    };
+
+    // The cells a place is joined to by land: its own and those round it whose centre can be reached from it without
+    // crossing water. The place itself counts, not its cell, as one cell can hold both sides of an inlet.
+    case "landLinks": {
+        private _pos = [_args select 0, _args select 1, 0];
+        private _terrainGrid = _logic get "terrainGrid";
+        private _sector = [_terrainGrid,"positionToSector", +_pos] call ALiVE_fnc_pathfindingGrid;
+        _result = [];
+        {
+            if ((_x select 3) != "WATER") then {
+                private _centre = [(_x select 2) select 0, (_x select 2) select 1, 0];
+                if ((getTerrainHeightASL _centre) >= (ALiVE_pathfinding_seaLevel - ALiVE_pathfinding_waterMargin)
+                    && {(([_pos, _centre] call ALiVE_fnc_pathfinderCheckCoastTravelForWater) select 1) <= 30}) then {
+                    _result pushBack [_x select 0, _pos distance2D _centre, _x];
+                };
+            };
+        } forEach ([_sector] + ([_terrainGrid,"getNeighborSectors", _sector select 0] call ALiVE_fnc_pathfindingGrid));
+    };
+
+    // one frame's share of the first search waiting
+    case "stepLandDistance": {
+        private _queue = _logic get "landQueue";
+        private _field = _queue select 0;
+        private _distances = _field get "distances";
+        private _next = _field get "next";
+        private _frontier = _field get "frontier";
+
+        if !(_field get "started") exitWith {
+            _field set ["started", true];
+            {
+                _x params ["_index","_link","_sector"];
+                _distances set [_index, _link];
+                [_frontier, _link, _sector, _link] call ALiVE_fnc_pathfinderPriorityAdd;
+            } forEach ([_logic,"landLinks",_field get "goal"] call MAINCLASS);
+        };
+
+        private _terrainGrid = _logic get "terrainGrid";
+        private _sectorSize = _terrainGrid get "sectorSize";
+        private _waterEdgeCache = [_terrainGrid, _sectorSize] call ALiVE_fnc_pathfinderGetWaterEdgeCache;
+        // as the "Man" and "LandOffRoad" routes go, but never through water
+        private _procedure = [
+            ["landVehicle", [true, false, true, false, false], [0.5, 2], [-0.5, 0, 0.1, 0.75]],
+            ["landFoot", [true, true, true, false, false], [0.7, 30], [-0.1, 0.6, -0.1, -0.1]]
+        ] select (_field get "onFoot");
+
+        for "_i" from 1 to 4 do {
+            private _current = [_frontier, _distances] call ALiVE_fnc_pathfinderPriorityPullFresh;
+            if (isNil "_current") exitWith {
+                _field set ["done", true];
+                _field deleteAt "frontier";
+                _queue deleteAt 0;
+            };
+            private _cost = _distances get (_current select 0);
+            {
+                if ((_x select 3) != "WATER") then {
+                    private _new = _cost + ([_current, _x, _sectorSize] call ALiVE_fnc_pathfinderGetMovementCost);
+                    private _known = _distances get (_x select 0);
+                    // from there to here, as the search runs outwards from the goal
+                    if (_new <= 15000 && {isNil "_known" || {_new < _known}}
+                        && {([_procedure, _current, _x, _sectorSize, _waterEdgeCache] call ALiVE_fnc_pathfinderCanTraverse) > 0}) then {
+                        _distances set [_x select 0, _new];
+                        _next set [_x select 0, _current select 0];
+                        [_frontier, _new, _x, _new] call ALiVE_fnc_pathfinderPriorityAdd;
+                    };
+                };
+            } forEach ([_terrainGrid, "getNeighborSectors", _current select 0] call ALiVE_fnc_pathfindingGrid);
+        };
+    };
+
     ////////// PATHING FUNCTIONS //////////
     case "findOptimalPos": {
         _args params ["_sector", "_sectorSize", "_procedure", ["_nextPos",nil], ["_prevPos",nil]];
@@ -931,6 +1078,10 @@ switch (_operation) do {
     };
 
     case "onFrame": {
+
+        if ((_logic getOrDefault ["landQueue", []]) isNotEqualTo [] && {!isNil {_logic get "terrainGrid"}}) then {
+            [_logic,"stepLandDistance"] call MAINCLASS;
+        };
 
         private _pathJobs = _logic get "pathJobs";
         private _queuedPathCount = count _pathJobs;

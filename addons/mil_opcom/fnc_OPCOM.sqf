@@ -2328,7 +2328,9 @@ switch (_operation) do {
             };
             _c
         };
-        private _footCanGo = { ([_profile] call _fnc_hasBoat) || {!(call _crossesStraight)} };
+        // an objective across an inlet can still be reached by land (#1375)
+        private _landWayRound = { [_logic,"landWayRound",[_profile,_pos]] call MAINCLASS };
+        private _footCanGo = { ([_profile] call _fnc_hasBoat) || {!(call _crossesStraight)} || {call _landWayRound} };
 
         // Filter troops. Nearest first, and only until the section is full: with a crowd of groups next to the
         // objective (about 200 at an HQ on the MSI, 13 Nov), testing every one of them, sea and path checks
@@ -2369,7 +2371,7 @@ switch (_operation) do {
             private _boatCanGo = {
                 (call _isSeaTravel) || {surfaceIsWater ([_profile,"position",[0,0,0]] call ALiVE_fnc_HashGet) && {call _objectiveCoastal}}
             };
-            if (_commander) then {if (_profileID in _seaProfileIDs) then {call _boatCanGo} else {!(call _crossesStraight) && {!(call _isSeaTravel)}}} else {call _footCanGo}
+            if (_commander) then {if (_profileID in _seaProfileIDs) then {call _boatCanGo} else {if (call _crossesStraight) then {call _landWayRound} else {!(call _isSeaTravel)}}} else {call _footCanGo}
         };
         // whether the objective has water within 600 m, looked at once per request and only when a boat asks
         private _coastal = -1;
@@ -2551,6 +2553,24 @@ switch (_operation) do {
             };
             if (_sailing isNotEqualTo []) then { _result = _sailing select 0 };
         };
+    };
+
+    // Whether a group whose straight line to an objective crosses the sea can go round by land (#1375). Only with
+    // pathfinding on, as its route then follows the land. The way round may be 3 km, or three times the straight line
+    // if that's longer. False until the way is known, a few seconds after it's first asked for: the commander looks at
+    // the objective again on its next pass.
+    case "landWayRound": {
+        _args params ["_profile","_to"];
+        _result = false;
+        if (isNil "ALiVE_pathfinder" || {!([ALiVE_profileSystem,"pathfinding",false] call ALiVE_fnc_hashGet)}) exitWith {};
+        private _from = [_profile,"position",[0,0,0]] call ALiVE_fnc_HashGet;
+        if (surfaceIsWater _from) exitWith {};
+        // boats and aircraft keep to their own rules
+        private _profileID = [_profile,"profileID",""] call ALiVE_fnc_HashGet;
+        if (_profileID in ([_logic,"sea",[]] call ALiVE_fnc_HashGet) || {_profileID in ([_logic,"air",[]] call ALiVE_fnc_HashGet)}) exitWith {};
+        private _onFoot = ([_profile,"vehiclesInCommandOf",[]] call ALiVE_fnc_hashGet) isEqualTo [] && {([_profile,"vehiclesInCargoOf",[]] call ALiVE_fnc_hashGet) isEqualTo []};
+        private _way = [ALiVE_pathfinder,"landDistance",[_from,_to,_onFoot]] call ALiVE_fnc_pathfinder;
+        _result = _way >= 0 && {_way <= ((3 * (_from distance2D _to)) max 3000)};
     };
 
     case "seaBlocked": {
@@ -6054,9 +6074,36 @@ switch (_operation) do {
         // point is set off the objective), and a virtual group walks or drives straight there. It gets no order
         // and leaves the objective's section, so another group can be picked
         private _profilesByIDSea = [ALiVE_profileHandler,"profilesById"] call ALiVE_fnc_hashGet;
+        // unless there is a way round by land: then it goes by points on that way (#1375). A group already given the
+        // objective goes however long the way is, as it may have come some way towards it since. Its own point is moved
+        // to the objective's side of the water: scouting, 500 m short on the last leg
+        private _roundLegs = createHashMap;
+        if (!isNil "_targetObjective" && {_targetObjective isNotEqualTo []} && {!isNil "ALiVE_pathfinder"} && {[ALiVE_profileSystem,"pathfinding",false] call ALiVE_fnc_hashGet}) then {
+            private _centre = +([_targetObjective,"center",[0,0,0]] call ALiVE_fnc_HashGet);
+            {
+                _x params ["_to","_profileID"];
+                private _p = _profilesByIDSea get _profileID;
+                if (!isNil "_p" && {[_logic,"seaBlocked",[_p, _centre]] call MAINCLASS || {[_logic,"seaBlocked",[_p, _to]] call MAINCLASS}}) then {
+                    private _from = [_p,"position",_centre] call ALiVE_fnc_HashGet;
+                    private _onFoot = ([_p,"vehiclesInCommandOf",[]] call ALiVE_fnc_hashGet) isEqualTo [] && {([_p,"vehiclesInCargoOf",[]] call ALiVE_fnc_hashGet) isEqualTo []};
+                    private _points = if (surfaceIsWater _from) then { [] } else { [ALiVE_pathfinder,"landWayPoints",[_from,_centre,_onFoot]] call ALiVE_fnc_pathfinder };
+                    if (_points isNotEqualTo []) then {
+                        _roundLegs set [_profileID, _points];
+                        private _last = _points select -1;
+                        if (_orders == "recon") then {
+                            _to = _centre getPos [500 min (_last distance2D _centre), _centre getDir _last];
+                            if (surfaceIsWater _to) then { _to = +_last };
+                        } else {
+                            if ((([_to, _centre] call ALiVE_fnc_pathfinderCheckCoastTravelForWater) select 1) > 30) then { _to = _centre };
+                        };
+                        _x set [0, [_to select 0, _to select 1, 0]];
+                    };
+                };
+            } forEach _orderBatch;
+        };
         private _wet = (_orderBatch select {
             private _p = _profilesByIDSea get (_x select 1);
-            !isNil "_p" && {[_logic,"seaBlocked",[_p, _x select 0]] call MAINCLASS}
+            !isNil "_p" && {!((_x select 1) in _roundLegs)} && {[_logic,"seaBlocked",[_p, _x select 0]] call MAINCLASS}
         }) apply { _x select 1 };
         if (_wet isNotEqualTo []) then {
             _orderBatch = _orderBatch select { !((_x select 1) in _wet) };
@@ -6088,12 +6135,13 @@ switch (_operation) do {
         // quick reaction call takes, so it isn't sent to help elsewhere until the capture is over.
         private _supportID = "";
         private _supportHold = [];
-        private _legs = createHashMap;
+        // a group going round by land has its points already, and never flanks
+        private _legs = _roundLegs;
         if ([_logic,"flanking",false] call ALiVE_fnc_HashGet && {_orders == "capture"} && {!isNil "_targetObjective"} && {_targetObjective isNotEqualTo []}
             && {([_targetObjective,"danger",-1] call ALiVE_fnc_HashGet) > 0}
             && {([_logic,"controltype",""] call ALiVE_fnc_HashGet) != "asymmetric"}) then {
             private _air = [_logic,"air",[]] call ALiVE_fnc_HashGet;
-            private _ground = (_orderBatch apply { _x select 1 }) select { !(_x in _air) && {!isNil {_profilesByID get _x}} };
+            private _ground = (_orderBatch apply { _x select 1 }) select { !(_x in _air) && {!(_x in _roundLegs)} && {!isNil {_profilesByID get _x}} };
             if (count _ground < 3) exitWith {};
             private _center = [_targetObjective,"center",[0,0,0]] call ALiVE_fnc_HashGet;
             private _posOf = { [_profilesByID get _this,"position",_center] call ALiVE_fnc_HashGet };

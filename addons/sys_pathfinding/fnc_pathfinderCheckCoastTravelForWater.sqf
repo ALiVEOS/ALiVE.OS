@@ -2,7 +2,8 @@
     params ["_sectorAPos","_sectorBPos"];
     private _waterTravel = false;
     private _dist = _sectorAPos distance _sectorBPos;
-    private _inc = ceil(_dist / 15);
+    // 1 at least: both places can be the same, which would divide by zero
+    private _inc = (ceil(_dist / 15)) max 1;
     private _stepDistance = _dist / _inc;
     private _waterDistance = 0;
     private _seaLevel = missionNamespace getVariable ["ALiVE_pathfinding_seaLevel", 0];
