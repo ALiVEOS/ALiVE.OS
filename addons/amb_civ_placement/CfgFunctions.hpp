@@ -11,6 +11,11 @@ class cfgFunctions {
                                 file = "\x\alive\addons\amb_civ_placement\fnc_AMBCPInit.sqf";
                                 ALIVE_RECOMPILE;
                         };
+                        class AMBCPFindHomes {
+                                description = "Finds the civilian homes among a town's buildings";
+                                file = "\x\alive\addons\amb_civ_placement\fnc_AMBCPFindHomes.sqf";
+                                ALIVE_RECOMPILE;
+                        };
                         class AMBCPSpawnAnimalGroups {
                                 description = "Spawn the supplied ambient animal groups";
                                 file = "\x\alive\addons\amb_civ_placement\fnc_AMBCPSpawnAnimalGroups.sqf";

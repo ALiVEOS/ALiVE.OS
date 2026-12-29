@@ -717,7 +717,8 @@ switch(_operation) do {
                 if (!isNil "_cachedBuildings") exitWith {
                     _cachedBuildings
                 };
-                private _resolvedBuildings = [_clusterNodes, _civilianPopulationBuildingTypes] call ALIVE_fnc_findBuildingsInClusterNodes;
+                private _isCustom = (([_clusters select _clusterIndex, "clusterID", ""] call ALIVE_fnc_hashGet) find "CUSTOM_CIV_") == 0;
+                private _resolvedBuildings = [_clusterNodes, _civilianPopulationBuildingTypes, _isCustom] call ALIVE_fnc_AMBCPFindHomes;
                 _ambBuildingsByCluster set [_clusterIndex, _resolvedBuildings];
                 _resolvedBuildings
             };
@@ -845,7 +846,9 @@ switch(_operation) do {
                                 if (isNil "_cached") then {
                                     _townBuildings = [];
                                     _ambBuildingsByCluster set [_this, _townBuildings];
-                                    _tbItems insert [_tbI, ([_cluster, "nodes"] call ALIVE_fnc_hashGet) apply { [_x] }];
+                                    // in a custom civilian objective, houses from other maps count as homes too (#1385)
+                                    private _isCustom = (_clusterID find "CUSTOM_CIV_") == 0;
+                                    _tbItems insert [_tbI, ([_cluster, "nodes"] call ALIVE_fnc_hashGet) apply { [_x, _isCustom] }];
                                 } else {
                                     _tbItems insert [_tbI, _cached];
                                 };
@@ -853,8 +856,9 @@ switch(_operation) do {
                             private _building = _this;
                             // a node still to be checked
                             if (_building isEqualType []) then {
+                                private _isCustom = _building select 1;
                                 _building = _building select 0;
-                                if ([[_building], _civilianPopulationBuildingTypes] call ALIVE_fnc_findBuildingsInClusterNodes isEqualTo []) then {
+                                if ([[_building], _civilianPopulationBuildingTypes, _isCustom] call ALIVE_fnc_AMBCPFindHomes isEqualTo []) then {
                                     _building = objNull;
                                 } else {
                                     _townBuildings pushBack _building;
@@ -1197,14 +1201,15 @@ switch(_operation) do {
                         if (isNil "_cached") then {
                             _townBuildings = [];
                             _ambBuildingsByCluster set [_this, _townBuildings];
-                            _tbItems insert [_tbI, ([_clusters select _this, "nodes"] call ALIVE_fnc_hashGet) apply { [_x] }];
+                            private _isCustom = (([_clusters select _this, "clusterID", ""] call ALIVE_fnc_hashGet) find "CUSTOM_CIV_") == 0;
+                            _tbItems insert [_tbI, ([_clusters select _this, "nodes"] call ALIVE_fnc_hashGet) apply { [_x, _isCustom] }];
                         } else {
                             _townBuildings = _cached;
                         };
                     };
                     // a node still to be checked
-                    private _node = _this select 0;
-                    if ([[_node], _civilianPopulationBuildingTypes] call ALIVE_fnc_findBuildingsInClusterNodes isNotEqualTo []) then {
+                    params ["_node", "_isCustom"];
+                    if ([[_node], _civilianPopulationBuildingTypes, _isCustom] call ALIVE_fnc_AMBCPFindHomes isNotEqualTo []) then {
                         _townBuildings pushBack _node;
                     };
                 };
