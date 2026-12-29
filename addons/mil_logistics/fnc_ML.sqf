@@ -4734,6 +4734,29 @@ switch(_operation) do {
                             // This prevents units materialising on the ground when
                             // players are watching the drop zone.
                             // -------------------------------------------------------
+                            // (Jman 29 Dec, #1391) a group that is out already and at the drop zone keeps its place and its orders
+                            if ((_infProfile select 2 select 9) isEqualTo [] && {((_infProfile select 2 select 2) distance2D _destPos) < _dropRadius}) exitWith {};
+                            // one still aboard gets off before it is moved, off the helicopter's own list too. Left aboard, it was
+                            // carried back out by the helicopter flying home, and left over the sea when the helicopter was removed
+                            private _fnc_offHeli = {
+                                private _aboard = _infProfile select 2 select 9;
+                                if (_aboard isEqualTo []) exitWith {};
+                                {
+                                    private _vpOff = [ALIVE_profileHandler, "getProfile", _x] call ALIVE_fnc_profileHandler;
+                                    if (!isNil "_vpOff") then {
+                                        [_infProfile, _vpOff] call ALIVE_fnc_removeProfileVehicleAssignment;
+                                        // the two lists can differ: the call above does nothing when the helicopter doesn't list the group by its seats
+                                        private _heliHas = _vpOff select 2 select 9;
+                                        if ((_infProfile select 2 select 4) in _heliHas) then { _heliHas deleteAt (_heliHas find (_infProfile select 2 select 4)) };
+                                    };
+                                    // the helicopter is gone, or didn't list the group: only the group's own list is left to clear
+                                    if (_x in _aboard) then {
+                                        [_infProfile select 2 select 7, _x, nil] call ALIVE_fnc_hashSet;
+                                        _aboard deleteAt (_aboard find _x);
+                                    };
+                                } forEach +_aboard;
+                                [_infProfile, "speedPerSecond", "Man" call ALIVE_fnc_vehicleGetSpeedPerSecond] call ALIVE_fnc_hashSet;
+                            };
                             private _tp3 = [ALIVE_profileHandler, "getProfile", _tProfID] call ALIVE_fnc_profileHandler;
                             private _playersNearDZ = ([_destPos, 1500] call ALiVE_fnc_anyPlayersInRange) > 0;
                             if (!isNil "_tp3" && _playersNearDZ) then {
@@ -4815,6 +4838,7 @@ switch(_operation) do {
                                     if (_dbg) then {
                                         ["ML - heliParadropWatchdog: %1 force-spawn failed, falling back to virtual drop.", _tProfID] call ALiVE_fnc_dump;
                                     };
+                                    call _fnc_offHeli;
                                     [_infProfile, "position", _destPos] call ALIVE_fnc_profileEntity;
                                     [_infProfile,"mergePositions"] call ALIVE_fnc_profileEntity;
                                     private _wpDest = [_destPos, 100, "MOVE", "NORMAL", 60, [], "LINE"] call ALIVE_fnc_createProfileWaypoint;
@@ -4823,6 +4847,7 @@ switch(_operation) do {
                                 };
                             } else {
                                 // No players near DZ -- safe to teleport profile silently
+                                call _fnc_offHeli;
                                 [_infProfile, "position", _destPos] call ALIVE_fnc_profileEntity;
                                 [_infProfile,"mergePositions"] call ALIVE_fnc_profileEntity;
                                 private _wpDest = [_destPos, 100, "MOVE", "NORMAL", 60, [], "LINE"] call ALIVE_fnc_createProfileWaypoint;
