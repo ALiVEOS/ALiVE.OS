@@ -903,6 +903,8 @@ switch (_op) do {
                     ["alsoGroups", (_prRules getOrDefault ["alsoGroups", []]) select { ["allowsGroup", [_own, _x select 0, _x select 1]] call ALIVE_fnc_lists }]
                 ];
                 _result = ["merge", [_tablet, _own]] call ALIVE_fnc_lists;
+                // the tablet starts these hubs from its catalogue before its default list cut it (#1399)
+                if (_hubChose && {!_cut}) then { _result set ["ownList", true] };
             };
             if (_keep) then {
                 _logic setVariable ["ALiVE_hub_catRules", _result];

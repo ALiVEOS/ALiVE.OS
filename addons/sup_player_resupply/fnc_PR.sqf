@@ -805,7 +805,8 @@ switch(_operation) do {
             _logic setVariable ["ALiVE_PR_hubBoatsCut", _cut];
         };
         private _noRules = ["empty", _rules] call ALIVE_fnc_lists;
-        if (_noRules && {_water}) exitWith { _logic setVariable ["ALiVE_PR_hubBoatsCut", false]; _result = [_vehicles, _groups] };
+        private _uncut = if (_rules getOrDefault ["ownList", false]) then { _logic getVariable ["ALiVE_PR_uncutVehicles", []] } else { [] };
+        if (_noRules && {_water} && {_uncut isEqualTo []}) exitWith { _logic setVariable ["ALiVE_PR_hubBoatsCut", false]; _result = [_vehicles, _groups] };
         // by module, whether the hub is a supply point one with its own cut (#1091), and whether it has water
         private _keyKept = [_module, (_hub getVariable ["ALiVE_hub_built", ""]) == "SUPPLY", _water];
         private _kept = _logic getVariable ["ALiVE_PR_collectCatalogue", []];
@@ -813,25 +814,54 @@ switch(_operation) do {
             _logic setVariable ["ALiVE_PR_hubBoatsCut", _kept param [3, false]];
             _result = [_kept select 1, _kept select 2];
         };
-        _vehicles = +_vehicles;
+        private _tablets = createHashMap;
+        { { _tablets set [_x, true] } forEach _x } forEach (_vehicles select 2);
+        if (_uncut isNotEqualTo []) then {
+            // aircraft only where the tablet itself lists them
+            _uncut = +_uncut;
+            {
+                private _list = ([_uncut, _x] call ALIVE_fnc_hashGet) select { !(_x isKindOf "Air") || {_x in _tablets} };
+                if (_list isEqualTo []) then { [_uncut, _x] call ALIVE_fnc_hashRem } else { [_uncut, _x, _list] call ALIVE_fnc_hashSet };
+            } forEach +(_uncut select 1);
+            _vehicles = _uncut;
+        } else {
+            _vehicles = +_vehicles;
+        };
         _groups = +_groups;
         {
             private _category = _x;
             private _list = ([_vehicles, _category] call ALIVE_fnc_hashGet) select { ["allows", [_rules, _x]] call ALIVE_fnc_PRCatalogueRules };
             if (_list isEqualTo []) then { [_vehicles, _category] call ALIVE_fnc_hashRem } else { [_vehicles, _category, _list] call ALIVE_fnc_hashSet };
         } forEach +(_vehicles select 1);
+        // one of each model, as the tablet's default list shows its own. An Only These list of vehicles or crates is shown
+        // as written
+        if (_uncut isNotEqualTo [] && {!(_rules getOrDefault ["onlyObjects", false])}) then {
+            private _every = [];
+            { _every append _x } forEach (_vehicles select 2);
+            private _fold = createHashMapFromArray [["fold", 1], ["onlyClasses", _rules getOrDefault ["onlyClasses", []]], ["alsoClasses", _rules getOrDefault ["alsoClasses", []]]];
+            private _one = createHashMap;
+            { _one set [_x, true] } forEach (["fold", [_fold, _every]] call ALIVE_fnc_lists);
+            {
+                private _list = ([_vehicles, _x] call ALIVE_fnc_hashGet) select { _x in _one };
+                if (_list isEqualTo []) then { [_vehicles, _x] call ALIVE_fnc_hashRem } else { [_vehicles, _x, _list] call ALIVE_fnc_hashSet };
+            } forEach +(_vehicles select 1);
+        };
         ["addAlso", [_rules, _vehicles]] call ALIVE_fnc_PRCatalogueRules;
         ["filterGroups", [_rules, _groups, [_logic,"side"] call MAINCLASS]] call ALIVE_fnc_PRCatalogueRules;
         if (_water) then { _logic setVariable ["ALiVE_PR_hubBoatsCut", false] } else { call _cutBoats };
         // the hub's Also classes the tablet never listed get a name to show; a hub never weighs a load
         ALiVE_PR_HUB_ALSO = _rules getOrDefault ["alsoClasses", []];
         ALiVE_PR_HUB_ONLY = _rules getOrDefault ["onlyClasses", []];
+        // nor do those the hub's own list keeps and the tablet's default list doesn't (#1399)
+        private _unnamed = +ALiVE_PR_HUB_ALSO;
+        if (_uncut isNotEqualTo []) then { { _unnamed append (_x select { !(_x in _tablets) }) } forEach (_vehicles select 2) };
         if (!isNil "ALIVE_PR_vehicleCache") then {
             {
                 if !(_x in (ALIVE_PR_vehicleCache select 1)) then {
-                    [ALIVE_PR_vehicleCache, _x, [getText (configFile >> "CfgVehicles" >> _x >> "displayName"), 0]] call ALIVE_fnc_hashSet;
+                    private _name = getText (configFile >> "CfgVehicles" >> _x >> "displayName");
+                    [ALIVE_PR_vehicleCache, _x, [[_name, _x] select (_name == ""), 0]] call ALIVE_fnc_hashSet;
                 };
-            } forEach ALiVE_PR_HUB_ALSO;
+            } forEach _unnamed;
         };
         _logic setVariable ["ALiVE_PR_collectCatalogue", [_keyKept, _vehicles, _groups, _logic getVariable ["ALiVE_PR_hubBoatsCut", false]]];
         _result = [_vehicles, _groups];
@@ -1165,6 +1195,13 @@ switch(_operation) do {
         };
         if (missionNamespace getVariable ["ALiVE_sup_player_resupply_debug", false]) then {["SUP_PR - sortedGroups factions: %1", _sortedGroups select 1] call ALiVE_fnc_dump;};
 
+
+        // A tablet left on its default list cuts its own catalogue just below, but not that of a hub with a list of its own.
+        // Kept whole for those hubs, or a hub set to Armoured had no tanks to offer (#1399). Only for the tablet's own rules
+        if (_rules isEqualTo (_logic getVariable ["pr_catalogueRules", createHashMap])) then {
+            _logic setVariable ["ALiVE_PR_uncutVehicles", if ((_rules getOrDefault ["listDefault", false]) && {!(_rules getOrDefault ["onlyObjects", false])}) then { +_sortedVehicles } else { [] }];
+            _logic setVariable ["ALiVE_PR_collectCatalogue", []];
+        };
 
         // the List's kinds (SUPPLIES, TROOPS and so on): what the side or faction offers, cut to
         // the kinds it keeps; an Only These list of vehicles or crates sets the catalogue instead
