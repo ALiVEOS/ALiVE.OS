@@ -94,6 +94,75 @@ class CfgVehicles {
             class customSkillGeneral : Edit { property = "ALiVE_sys_aiskill_customSkillGeneral"; displayName = "$STR_ALIVE_AISKILL_CUSTOM_GENERAL"; tooltip = "$STR_ALIVE_AISKILL_CUSTOM_GENERAL_COMMENT"; defaultValue = """0.5"""; typeName = "NUMBER"; };
             // Hidden: Arma 3 ignores the endurance sub-skill. Kept, not removed, so a mission's saved value still loads
             class customSkillEndurance { property = "ALiVE_sys_aiskill_customSkillEndurance"; control = "ALiVE_HiddenAttribute"; defaultValue = """0.3"""; expression = "_this setVariable ['customSkillEndurance', _value, true];"; typeName = "NUMBER"; displayName = ""; };
+            // Easier Enemies: on by default for hostile factions in a skill level. A mission saved before these
+            // existed has no value for them and gets the same defaults (fnc_AIEasier, "start").
+            class HDR_EASIER : ALiVE_ModuleSubTitle { property = "ALiVE_sys_aiskill_HDR_EASIER"; displayName = "$STR_ALIVE_AISKILL_HDR_EASIER"; ALiVE_showWhen[] = {{"skillTierFactions", "filled"}}; };
+            class easierApplyTo : Combo
+            {
+                    property = "ALiVE_sys_aiskill_easierApplyTo";
+                    displayName = "$STR_ALIVE_AISKILL_EASIER_APPLY";
+                    tooltip = "$STR_ALIVE_AISKILL_EASIER_APPLY_COMMENT";
+                    typeName = "STRING";
+                    defaultValue = """enemies""";
+                    expression = "_this setVariable ['easierApplyTo', _value, true];";
+                    ALiVE_showWhen[] = {{"skillTierFactions", "filled"}};
+                    class Values
+                    {
+                        class Enemies { name = "$STR_ALIVE_AISKILL_EASIER_APPLY_ENEMIES"; value = "enemies"; default = 1; };
+                        class All { name = "$STR_ALIVE_AISKILL_EASIER_APPLY_ALL"; value = "all"; };
+                        class Nobody { name = "$STR_ALIVE_AISKILL_EASIER_APPLY_NOBODY"; value = "nobody"; };
+                    };
+            };
+            class easierScatter : Combo
+            {
+                    property = "ALiVE_sys_aiskill_easierScatter";
+                    displayName = "$STR_ALIVE_AISKILL_EASIER_SCATTER";
+                    tooltip = "$STR_ALIVE_AISKILL_EASIER_SCATTER_COMMENT";
+                    typeName = "STRING";
+                    defaultValue = """level""";
+                    expression = "_this setVariable ['easierScatter', _value, true];";
+                    ALiVE_showWhen[] = {{"skillTierFactions", "filled"}, {"easierApplyTo", "is", {"enemies", "all"}}};
+                    class Values
+                    {
+                        class Level { name = "$STR_ALIVE_AISKILL_EASIER_BY_LEVEL"; value = "level"; default = 1; };
+                        class Off { name = "$STR_ALIVE_OPT_OFF"; value = "0"; };
+                        class Low { name = "$STR_ALIVE_OPT_LOW"; value = "0.01"; };
+                        class Medium { name = "$STR_ALIVE_OPT_MEDIUM"; value = "0.02"; };
+                        class High { name = "$STR_ALIVE_OPT_HIGH"; value = "0.04"; };
+                    };
+            };
+            class easierToughness : Combo
+            {
+                    property = "ALiVE_sys_aiskill_easierToughness";
+                    displayName = "$STR_ALIVE_AISKILL_EASIER_TOUGHNESS";
+                    tooltip = "$STR_ALIVE_AISKILL_EASIER_TOUGHNESS_COMMENT";
+                    typeName = "STRING";
+                    defaultValue = """level""";
+                    expression = "_this setVariable ['easierToughness', _value, true];";
+                    ALiVE_showWhen[] = {{"skillTierFactions", "filled"}, {"easierApplyTo", "is", {"enemies", "all"}}};
+                    class Values
+                    {
+                        class Level { name = "$STR_ALIVE_AISKILL_EASIER_BY_LEVEL"; value = "level"; default = 1; };
+                        class Unchanged { name = "$STR_ALIVE_AISKILL_EASIER_UNCHANGED"; value = "-1"; };
+                        class Medium { name = "$STR_ALIVE_OPT_MEDIUM"; value = "0.7"; };
+                        class Low { name = "$STR_ALIVE_OPT_LOW"; value = "0.1"; };
+                    };
+            };
+            class easierSupplies : Combo
+            {
+                    property = "ALiVE_sys_aiskill_easierSupplies";
+                    displayName = "$STR_ALIVE_AISKILL_EASIER_SUPPLIES";
+                    tooltip = "$STR_ALIVE_AISKILL_EASIER_SUPPLIES_COMMENT";
+                    typeName = "STRING";
+                    defaultValue = """true""";
+                    expression = "_this setVariable ['easierSupplies', _value, true];";
+                    ALiVE_showWhen[] = {{"skillTierFactions", "filled"}, {"easierApplyTo", "is", {"enemies", "all"}}};
+                    class Values
+                    {
+                        class Yes { name = "$STR_ALIVE_OPT_YES"; value = "true"; default = 1; };
+                        class No { name = "$STR_ALIVE_OPT_NO"; value = "false"; };
+                    };
+            };
             class HDR_BEHAVIOUR : ALiVE_ModuleSubTitle { property = "ALiVE_sys_aiskill_HDR_BEHAVIOUR"; displayName = "$STR_ALIVE_HDR_SOLDIER_BEHAVIOUR"; };
             // Soldiers of spawned ALiVE groups react to fire on their own; off by default. Set public: the
             // machine that owns a group (server or headless client) reads them from this module.

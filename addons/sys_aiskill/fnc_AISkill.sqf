@@ -513,6 +513,9 @@ switch(_operation) do {
 
         // set module as startup complete
         ADDON setVariable ["startupComplete", true,true];
+
+        // Easier Enemies: men already placed get it now, later ones from the init handler
+        ["start"] call ALiVE_fnc_AIEasier;
     };
 };
 

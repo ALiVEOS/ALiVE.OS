@@ -570,4 +570,130 @@
     <Portuguese>Desativado por padrão. Funciona nos soldados criados perto dos jogadores, não nos grupos distantes que o ALiVE apenas simula.</Portuguese>
     <Russian>По умолчанию выключено. Работает для солдат, созданных рядом с игроками, а не для дальних групп, которые ALiVE только моделирует.</Russian>
 </Key>
+<Key ID="STR_ALIVE_AISKILL_HDR_EASIER">
+    <English>EASIER ENEMIES</English>
+    <Chinesesimp>更容易对付的敌人</Chinesesimp>
+    <Chinese>更容易對付的敵人</Chinese>
+    <Spanish>ENEMIGOS MÁS FÁCILES</Spanish>
+    <French>ENNEMIS PLUS FACILES</French>
+    <Portuguese>INIMIGOS MAIS FÁCEIS</Portuguese>
+    <Russian>ОСЛАБЛЕННЫЕ ВРАГИ</Russian>
+</Key>
+<Key ID="STR_ALIVE_AISKILL_EASIER_APPLY">
+    <English>Applies To:</English>
+    <Chinesesimp>适用于：</Chinesesimp>
+    <Chinese>適用於：</Chinese>
+    <Spanish>Se aplica a:</Spanish>
+    <French>S'applique à:</French>
+    <Portuguese>Aplica-se a:</Portuguese>
+    <Russian>Для кого:</Russian>
+</Key>
+<Key ID="STR_ALIVE_AISKILL_EASIER_APPLY_COMMENT">
+    <English>Which factions in the skill levels above get the settings in this section. Enemies of the players: only factions hostile to a side that has players. Nobody (off): soldiers fight as they did before these settings existed. Players, and groups led by a player, never get them.</English>
+    <Chinesesimp>上面技能等级中的哪些派系使用本节的设置。玩家的敌人：只限与有玩家的阵营敌对的派系。无（关闭）：士兵的作战方式与加入这些设置之前一样。玩家以及由玩家带领的小组绝不会使用这些设置。</Chinesesimp>
+    <Chinese>上方技能等級中的哪些派系使用本節的設定。玩家的敵人：只限與有玩家的陣營敵對的派系。無（關閉）：士兵的作戰方式與加入這些設定之前一樣。玩家以及由玩家帶領的小隊絕不會使用這些設定。</Chinese>
+    <Spanish>Qué facciones de los niveles de habilidad de arriba reciben los ajustes de esta sección. Enemigos de los jugadores: solo las facciones hostiles a un bando que tenga jugadores. Nadie (desactivado): los soldados combaten como antes de que existieran estos ajustes. Los jugadores y los grupos liderados por un jugador nunca los reciben.</Spanish>
+    <French>Quelles factions des niveaux de compétence ci-dessus reçoivent les réglages de cette section. Ennemis des joueurs: seulement les factions hostiles à un camp qui a des joueurs. Personne (désactivé): les soldats se battent comme avant l'existence de ces réglages. Les joueurs et les groupes menés par un joueur ne les reçoivent jamais.</French>
+    <Portuguese>Quais facções dos níveis de habilidade acima recebem as configurações desta seção. Inimigos dos jogadores: só as facções hostis a um lado que tenha jogadores. Ninguém (desativado): os soldados lutam como antes de essas configurações existirem. Os jogadores e os grupos liderados por um jogador nunca as recebem.</Portuguese>
+    <Russian>Какие фракции из указанных выше уровней навыка получают настройки этого раздела. «Врагов игроков»: только фракции, враждебные стороне, на которой есть игроки. «Ни для кого (выкл.)»: солдаты воюют так же, как до появления этих настроек. Игроки и группы под командованием игрока никогда их не получают.</Russian>
+</Key>
+<Key ID="STR_ALIVE_AISKILL_EASIER_APPLY_ENEMIES">
+    <English>Enemies of the players</English>
+    <Chinesesimp>玩家的敌人</Chinesesimp>
+    <Chinese>玩家的敵人</Chinese>
+    <Spanish>Enemigos de los jugadores</Spanish>
+    <French>Ennemis des joueurs</French>
+    <Portuguese>Inimigos dos jogadores</Portuguese>
+    <Russian>Врагов игроков</Russian>
+</Key>
+<Key ID="STR_ALIVE_AISKILL_EASIER_APPLY_ALL">
+    <English>All factions in a skill level</English>
+    <Chinesesimp>所有已设技能等级的派系</Chinesesimp>
+    <Chinese>所有已設技能等級的派系</Chinese>
+    <Spanish>Todas las facciones con nivel de habilidad</Spanish>
+    <French>Toutes les factions avec un niveau de compétence</French>
+    <Portuguese>Todas as facções com nível de habilidade</Portuguese>
+    <Russian>Всех фракций с уровнем навыка</Russian>
+</Key>
+<Key ID="STR_ALIVE_AISKILL_EASIER_APPLY_NOBODY">
+    <English>Nobody (off)</English>
+    <Chinesesimp>无（关闭）</Chinesesimp>
+    <Chinese>無（關閉）</Chinese>
+    <Spanish>Nadie (desactivado)</Spanish>
+    <French>Personne (désactivé)</French>
+    <Portuguese>Ninguém (desativado)</Portuguese>
+    <Russian>Ни для кого (выкл.)</Russian>
+</Key>
+<Key ID="STR_ALIVE_AISKILL_EASIER_BY_LEVEL">
+    <English>By skill level</English>
+    <Chinesesimp>按技能等级</Chinesesimp>
+    <Chinese>依技能等級</Chinese>
+    <Spanish>Según el nivel de habilidad</Spanish>
+    <French>Selon le niveau de compétence</French>
+    <Portuguese>Conforme o nível de habilidade</Portuguese>
+    <Russian>По уровню навыка</Russian>
+</Key>
+<Key ID="STR_ALIVE_AISKILL_EASIER_UNCHANGED">
+    <English>Unchanged</English>
+    <Chinesesimp>不变</Chinesesimp>
+    <Chinese>不變</Chinese>
+    <Spanish>Sin cambios</Spanish>
+    <French>Inchangé</French>
+    <Portuguese>Sem alteração</Portuguese>
+    <Russian>Без изменений</Russian>
+</Key>
+<Key ID="STR_ALIVE_AISKILL_EASIER_SCATTER">
+    <English>Bullet Scatter:</English>
+    <Chinesesimp>子弹散布：</Chinesesimp>
+    <Chinese>子彈散布：</Chinese>
+    <Spanish>Dispersión de balas:</Spanish>
+    <French>Dispersion des balles:</French>
+    <Portuguese>Dispersão das balas:</Portuguese>
+    <Russian>Разброс пуль:</Russian>
+</Key>
+<Key ID="STR_ALIVE_AISKILL_EASIER_SCATTER_COMMENT">
+    <English>Soldiers' bullets spread more, so more of them miss. At 100 metres a bullet can land about 1 metre further off to each side on Low, about 2 on Medium and about 4 on High. By skill level: High for Recruit and Regular, Medium for Veteran, Off for Expert and Custom. Tripod guns are included. Rockets, grenades and vehicle guns don't change.</English>
+    <Chinesesimp>士兵的子弹散布更大，因此更多子弹会打偏。在 100 米处，子弹在每个方向上的偏离可能会增加：低约 1 米，中约 2 米，高约 4 米。按技能等级：新兵和常规为高，资深为中，专家和自定义为关闭。三脚架武器也包括在内。火箭弹、榴弹和车载武器不变。</Chinesesimp>
+    <Chinese>士兵的子彈散布更大，因此更多子彈會打偏。在 100 公尺處，子彈在每個方向上的偏離可能會增加：低約 1 公尺，中約 2 公尺，高約 4 公尺。依技能等級：新兵和正規為高，老兵為中，專家和自訂為關閉。三腳架武器也包括在內。火箭彈、榴彈和載具武器不變。</Chinese>
+    <Spanish>Las balas de los soldados se dispersan más, así que fallan más. A 100 metros, una bala puede desviarse hacia cada lado alrededor de 1 metro más con Baja, unos 2 con Media y unos 4 con Alta. Según el nivel de habilidad: Alta para Recluta y Regular, Media para Veterano, Desactivado para Experto y Personalizado. Las armas sobre trípode están incluidas. Los cohetes, las granadas y las armas de los vehículos no cambian.</Spanish>
+    <French>Les balles des soldats se dispersent davantage et manquent donc plus souvent leur cible. À 100 mètres, une balle peut s'écarter de chaque côté d'environ 1 mètre de plus sur Faible, d'environ 2 sur Moyen et d'environ 4 sur Élevé. Selon le niveau de compétence: Élevé pour Recrue et Régulier, Moyen pour Vétéran, Désactivé pour Expert et Personnalisé. Les armes sur trépied sont incluses. Les roquettes, les grenades et les armes des véhicules ne changent pas.</French>
+    <Portuguese>As balas dos soldados se espalham mais, então mais delas erram. A 100 metros, uma bala pode se desviar para cada lado cerca de 1 metro a mais em Baixo, cerca de 2 em Médio e cerca de 4 em Alto. Conforme o nível de habilidade: Alto para Recruta e Regular, Médio para Veterano, Desativado para Especialista e Personalizado. As armas em tripé estão incluídas. Foguetes, granadas e armas de veículos não mudam.</Portuguese>
+    <Russian>Пули солдат разлетаются сильнее, поэтому чаще проходят мимо. На дистанции 100 метров пуля может отклониться в каждую сторону дополнительно примерно на 1 метр при значении «Низкий», примерно на 2 при «Средний» и примерно на 4 при «Высокий». По уровню навыка: «Высокий» для «Новобранец» и «Регулярный», «Средний» для «Ветеран», «Выкл.» для «Эксперт» и «Свой». Оружия на станке это тоже касается. Ракеты, гранаты и орудия техники не меняются.</Russian>
+</Key>
+<Key ID="STR_ALIVE_AISKILL_EASIER_TOUGHNESS">
+    <English>Toughness:</English>
+    <Chinesesimp>耐打程度：</Chinesesimp>
+    <Chinese>耐打程度：</Chinese>
+    <Spanish>Resistencia al daño:</Spanish>
+    <French>Résistance aux dégâts:</French>
+    <Portuguese>Resistência a dano:</Portuguese>
+    <Russian>Живучесть:</Russian>
+</Key>
+<Key ID="STR_ALIVE_AISKILL_EASIER_TOUGHNESS_COMMENT">
+    <English>How much damage soldiers take before they go down. Low means the fewest hits. By skill level: Medium for Recruit, Regular and Veteran, Unchanged for Expert and Custom. Soldiers with their own damage limit set in Eden keep it. Needs ACE medical.</English>
+    <Chinesesimp>士兵承受多少伤害才会倒下（死亡或昏迷）。低表示需要的命中次数最少。按技能等级：新兵、常规和资深为中，专家和自定义为不变。在 Eden 中单独设置了伤害上限的士兵保留自己的上限。需要 ACE 医疗。</Chinesesimp>
+    <Chinese>士兵承受多少傷害才會倒下（死亡或昏迷）。低表示需要的命中次數最少。依技能等級：新兵、正規和老兵為中，專家和自訂為不變。在 Eden 中單獨設定了傷害上限的士兵保留自己的上限。需要 ACE 醫療。</Chinese>
+    <Spanish>Cuánto daño aguantan los soldados antes de caer, muertos o inconscientes. Con Baja hacen falta menos impactos que con las demás opciones. Según el nivel de habilidad: Media para Recluta, Regular y Veterano, Sin cambios para Experto y Personalizado. Los soldados con su propio límite de daño fijado en Eden lo conservan. Necesita el sistema médico de ACE.</Spanish>
+    <French>Combien de dégâts les soldats encaissent avant de tomber, morts ou inconscients. Faible est le réglage qui demande le moins d'impacts. Selon le niveau de compétence: Moyen pour Recrue, Régulier et Vétéran, Inchangé pour Expert et Personnalisé. Les soldats qui ont leur propre limite de dégâts réglée dans Eden la gardent. Nécessite le système médical d'ACE.</French>
+    <Portuguese>Quanto dano os soldados aguentam antes de cair, mortos ou inconscientes. Baixo é o que exige menos acertos. Conforme o nível de habilidade: Médio para Recruta, Regular e Veterano, Sem alteração para Especialista e Personalizado. Os soldados com seu próprio limite de dano definido no Eden o mantêm. Requer o sistema médico do ACE.</Portuguese>
+    <Russian>Сколько урона выдерживают солдаты, прежде чем погибнут или потеряют сознание. При значении «Низкий» нужно меньше всего попаданий. По уровню навыка: «Средний» для «Новобранец», «Регулярный» и «Ветеран», «Без изменений» для «Эксперт» и «Свой». Солдаты, которым в Eden задан собственный предел урона, сохраняют его. Нужна медицина ACE.</Russian>
+</Key>
+<Key ID="STR_ALIVE_AISKILL_EASIER_SUPPLIES">
+    <English>Medical Supplies:</English>
+    <Chinesesimp>医疗用品：</Chinesesimp>
+    <Chinese>醫療用品：</Chinese>
+    <Spanish>Suministros médicos:</Spanish>
+    <French>Fournitures médicales:</French>
+    <Portuguese>Suprimentos médicos:</Portuguese>
+    <Russian>Медикаменты:</Russian>
+</Key>
+<Key ID="STR_ALIVE_AISKILL_EASIER_SUPPLIES_COMMENT">
+    <English>Soldiers carry bandages, tourniquets and other ACE medical items that players can take. Medics carry more. Only what fits in their gear is added. Needs ACE medical.</English>
+    <Chinesesimp>士兵携带绷带、止血带和其他 ACE 医疗物品，玩家可以拿走。医护兵携带得更多。只添加其装备中放得下的物品。需要 ACE 医疗。</Chinesesimp>
+    <Chinese>士兵攜帶繃帶、止血帶和其他 ACE 醫療物品，玩家可以拿走。醫護兵攜帶得更多。只加入其裝備中放得下的物品。需要 ACE 醫療。</Chinese>
+    <Spanish>Los soldados llevan vendas, torniquetes y otros objetos médicos de ACE que los jugadores pueden coger. Los médicos llevan más. Solo se añade lo que cabe en su equipo. Necesita el sistema médico de ACE.</Spanish>
+    <French>Les soldats portent des bandages, des garrots et d'autres objets médicaux d'ACE que les joueurs peuvent prendre. Les médecins en portent davantage. Seul ce qui tient dans leur équipement est ajouté. Nécessite le système médical d'ACE.</French>
+    <Portuguese>Os soldados carregam bandagens, torniquetes e outros itens médicos do ACE que os jogadores podem pegar. Os médicos carregam mais. Só é adicionado o que cabe no equipamento deles. Requer o sistema médico do ACE.</Portuguese>
+    <Russian>Солдаты носят бинты, жгуты и другие медицинские предметы ACE, которые игроки могут забрать. Медики носят больше. Добавляется только то, что помещается в их снаряжение. Нужна медицина ACE.</Russian>
+</Key>
 </Container></Package></Project>

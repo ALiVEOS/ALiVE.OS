@@ -40,6 +40,9 @@ if (isnil QUOTE(ADDON) || {!(ADDON getVariable ["startupComplete", false])}) exi
     //["AI Skill not active exiting! Unit: %1!",_unit] call ALiVE_fnc_dumpR
 };
 
+// Easier Enemies: bullet scatter, toughness and medical supplies
+["apply", [_unit]] call ALiVE_fnc_AIEasier;
+
 private _factionSkills = [ADDON, "factionSkills"] call ALiVE_fnc_AISkill;
 private _debug = [ADDON, "debug"] call ALiVE_fnc_AISkill;
 
