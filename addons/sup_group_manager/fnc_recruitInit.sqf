@@ -418,7 +418,8 @@ ALiVE_fnc_recruitVehicleSpot = {
 };
 
 // Where a recruit appears: a random spawn point, or beside the recruiting object.
-// Returns [position ASL, direction, exact] - exact when the point gives its own height.
+// Returns [position ASL, direction, exact, missing] - exact when the point gives its own height, missing when a
+// vehicle can't be placed because none of the Spawn Points names is a marker or an object (#1392).
 ALiVE_fnc_recruitSpawnPos = {
     params ["_object", "_settings", "_isVehicle", "_class"];
     _settings params ["", "", "", "", "", "", "_points", "_height"];
@@ -429,7 +430,10 @@ ALiVE_fnc_recruitSpawnPos = {
         private _ptHeight = if (_h != "") then { parseNumber _h } else { _height };
         private _obj = missionNamespace getVariable [_name, objNull];
         if (_obj isEqualType objNull && {!isNull _obj}) then {
-            _candidates pushBack [getPosASL _obj, getDir _obj, true];
+            // a vehicle or static weapon used as a point fills it itself: a new vehicle gets the nearest clear spot
+            // instead, as at a marker (#1392)
+            private _filled = _isVehicle && {(["LandVehicle", "Air", "Ship"] findIf { _obj isKindOf _x }) >= 0};
+            _candidates pushBack [getPosASL _obj, getDir _obj, !_filled];
         } else {
             if (getMarkerColor _name != "") then {
                 private _p = getMarkerPos _name;
@@ -441,6 +445,16 @@ ALiVE_fnc_recruitSpawnPos = {
             };
         };
     } forEach _points;
+    // Names given, but none of them exists: in the server's log for the mission maker, once from each machine
+    private _missing = _candidates isEqualTo [] && {_points isNotEqualTo []};
+    if (_missing) then {
+        if (isNil "ALiVE_recruitMissingPoints") then { ALiVE_recruitMissingPoints = [] };
+        if !(_points in ALiVE_recruitMissingPoints) then {
+            ALiVE_recruitMissingPoints pushBack _points;
+            ["ALiVE Recruitment: no marker or object is called any of the names in Spawn Points: %1", _points joinString ", "] remoteExecCall ["ALiVE_fnc_dump", 2];
+        };
+    };
+    if (_missing && _isVehicle) exitWith { [[], 0, true, true] };
     // An exact point (a deck, a roof) can't be shifted to find room, so one with a vehicle
     // already standing on it is passed over: a second would land on the first.
     if (_isVehicle) then {
@@ -647,19 +661,19 @@ ALiVE_fnc_recruitVehicle = {
     if (time < (player getVariable ["ALiVE_recruitNext", 0])) exitWith { [localize "STR_ALIVE_RECRUIT", localize "STR_ALIVE_RECRUIT_UI_WAIT"] call ALIVE_fnc_sendHint; false };
     // looking for a spot takes a moment: a second click meanwhile must not order a second vehicle
     player setVariable ["ALiVE_recruitNext", time + 30];
-    ([_object, _settings, true, _class] call ALiVE_fnc_recruitSpawnPos) params ["_pos", "_dir", "_exact"];
-    if (_pos isEqualTo []) exitWith { player setVariable ["ALiVE_recruitNext", 0]; [localize "STR_ALIVE_RECRUIT", localize (if (_exact) then { "STR_ALIVE_RECRUIT_UI_SPAWN_TAKEN" } else { ["STR_ALIVE_RECRUIT_UI_NO_ROOM", "STR_ALIVE_RECRUIT_UI_NO_WATER"] select (_class isKindOf "Ship") })] call ALIVE_fnc_sendHint; false };
+    ([_object, _settings, true, _class] call ALiVE_fnc_recruitSpawnPos) params ["_pos", "_dir", "_exact", ["_missing", false]];
+    if (_pos isEqualTo []) exitWith { player setVariable ["ALiVE_recruitNext", 0]; [localize "STR_ALIVE_RECRUIT", localize (if (_exact) then { ["STR_ALIVE_RECRUIT_UI_SPAWN_TAKEN", "STR_ALIVE_RECRUIT_UI_SPAWN_MISSING"] select _missing } else { ["STR_ALIVE_RECRUIT_UI_NO_ROOM", "STR_ALIVE_RECRUIT_UI_NO_WATER"] select (_class isKindOf "Ship") })] call ALIVE_fnc_sendHint; false };
     player setVariable ["ALiVE_recruitNext", time + 5];
     private _cost = (_settings param [16, createHashMap]) getOrDefault [toLower _class, _settings param [11, 0]];
     if !([_cost] call ALiVE_fnc_recruitPay) exitWith { false };
     // paying waits for the server, and another player's vehicle may stand there by now
     if (!_exact && {_cost > 0} && {((ASLToAGL _pos) nearEntities [["LandVehicle", "Air", "Ship"], (sizeOf _class) / 2 + 3]) isNotEqualTo []}) then {
-        ([_object, _settings, true, _class] call ALiVE_fnc_recruitSpawnPos) params ["_pos2", "_dir2", "_exact2"];
-        _pos = _pos2; _dir = _dir2; _exact = _exact2;
+        ([_object, _settings, true, _class] call ALiVE_fnc_recruitSpawnPos) params ["_pos2", "_dir2", "_exact2", ["_missing2", false]];
+        _pos = _pos2; _dir = _dir2; _exact = _exact2; _missing = _missing2;
     };
     if (_pos isEqualTo []) exitWith {
         [-_cost] call ALiVE_fnc_recruitAsk;
-        [localize "STR_ALIVE_RECRUIT", localize (if (_exact) then { "STR_ALIVE_RECRUIT_UI_SPAWN_TAKEN" } else { ["STR_ALIVE_RECRUIT_UI_NO_ROOM", "STR_ALIVE_RECRUIT_UI_NO_WATER"] select (_class isKindOf "Ship") })] call ALIVE_fnc_sendHint; false
+        [localize "STR_ALIVE_RECRUIT", localize (if (_exact) then { ["STR_ALIVE_RECRUIT_UI_SPAWN_TAKEN", "STR_ALIVE_RECRUIT_UI_SPAWN_MISSING"] select _missing } else { ["STR_ALIVE_RECRUIT_UI_NO_ROOM", "STR_ALIVE_RECRUIT_UI_NO_WATER"] select (_class isKindOf "Ship") })] call ALIVE_fnc_sendHint; false
     };
     private _veh = createVehicle [_class, [0, 0, 1000 + random 500], [], 0, "CAN_COLLIDE"];
     if (isNull _veh) exitWith {

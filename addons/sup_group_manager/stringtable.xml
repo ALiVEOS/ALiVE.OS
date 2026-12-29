@@ -565,6 +565,15 @@
     <Portuguese>O ponto de surgimento está ocupado. Mova o veículo que está lá e tente de novo.</Portuguese>
     <Russian>Точка появления занята. Уберите оттуда машину и попробуйте снова.</Russian>
 </Key>
+<Key ID="STR_ALIVE_RECRUIT_UI_SPAWN_MISSING">
+    <English>No spawn point with that name was found. Ask the mission maker to check the names in Spawn Points.</English>
+    <Chinesesimp>找不到该名称的生成点。请让任务制作者检查“生成点”中的名称。</Chinesesimp>
+    <Chinese>找不到該名稱的生成點。請讓任務製作者檢查「生成點」中的名稱。</Chinese>
+    <Spanish>No se ha encontrado ningún punto de aparición con ese nombre. Pide al creador de la misión que revise los nombres en Puntos de aparición.</Spanish>
+    <French>Aucun point d'apparition portant ce nom n'a été trouvé. Demandez au créateur de la mission de vérifier les noms dans Points d'apparition.</French>
+    <Portuguese>Não foi encontrado nenhum ponto de aparecimento com esse nome. Peça ao criador da missão que verifique os nomes em Pontos de aparecimento.</Portuguese>
+    <Russian>Точка появления с таким именем не найдена. Попросите автора миссии проверить имена в поле «Точки появления».</Russian>
+</Key>
 <Key ID="STR_ALIVE_RECRUIT_UI_NOT_LEADER">
     <English>%1 leads your group, and only the leader can command recruits.</English>
     <Chinesesimp>%1 是你小队的队长，只有队长才能指挥新兵。</Chinesesimp>
