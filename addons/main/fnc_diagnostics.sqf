@@ -245,8 +245,9 @@ ALiVE_diag_pfh = [{
     // each Military Logistics module: its faction and the requests it holds
     if (isNil "ALiVE_diag_mls") then { ALiVE_diag_mls = (allMissionObjects "Logic") select { typeOf _x == "ALiVE_mil_logistics" } };
     private _mls = ALiVE_diag_mls apply {
+        // a module that is still starting has an empty queue, not yet a hash
         private _queue = [_x, "eventQueue"] call ALIVE_fnc_ML;
-        [((([_x, "factions"] call ALIVE_fnc_ML) param [0, []]) param [1, []]) param [0, ""], -1, if (isNil "_queue") then { -1 } else { count (_queue select 1) }]
+        [((([_x, "factions"] call ALIVE_fnc_ML) param [0, []]) param [1, []]) param [0, ""], -1, if (isNil "_queue") then { -1 } else { count (_queue param [1, []]) }]
     };
 
     private _jobs = if (isNil "alive_pathfinder") then { -1 } else { count (alive_pathfinder getOrDefault ["pathJobs", []]) };
