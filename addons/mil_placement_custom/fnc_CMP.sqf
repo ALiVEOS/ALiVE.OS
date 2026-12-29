@@ -2285,12 +2285,33 @@ switch(_operation) do {
 
                     private _nodes = [_cluster, "nodes"] call ALIVE_fnc_hashGet;
 
+                    // Room for this helicopter on a newly counted pad: every vehicle nearby, there or virtual, is further away than
+                    // half the length of both together
+                    private _padHasRoom = {
+                        params ["_pad", "_class"];
+                        private _half = { ([_this] call ALiVE_fnc_getVehicleBoundingBox) params ["_len", "_wid"]; (_len max _wid) / 2 };
+                        private _own = _class call _half;
+                        ((nearestObjects [_pad, ["LandVehicle", "Air"], 60]) findIf { (_x distance2D _pad) < _own + ((typeOf _x) call _half) }) < 0
+                            && {(([getPosATL _pad, 60, ["all", "vehicle"]] call ALIVE_fnc_getNearProfiles) findIf {
+                                (([_x, "position", [0,0,0]] call ALIVE_fnc_hashGet) distance2D _pad) < _own + (([_x, "vehicleClass", ""] call ALIVE_fnc_hashGet) call _half)
+                            }) < 0}
+                    };
+
+                    // square and circle pads first: they always get a helicopter, so the others have to leave room for it
+                    private _pads = _nodes select { typeOf _x in ["Land_HelipadSquare_F","Land_HelipadCircle_F"] };
+                    _pads append (_nodes - _pads);
+
                     //[_x, "debug", true] call ALIVE_fnc_cluster;
                     {
-                        if (typeOf _x in ALIVE_militaryHeliBuildingTypes || typeOf _x in ALIVE_civilianHeliBuildingTypes || typeOf _x in ["Land_HelipadSquare_F","Land_HelipadCircle_F"]) then {
+                        // The lists hold model names, so in practice only the two classes named here ever matched and rescue, civil
+                        // and mod helipads stayed empty (#1389). Any helipad counts now, as for the air commander. Not the invisible
+                        // ones, which scripts use as landing spots, nor parachute targets, which the game counts as helipads too.
+                        private _vehicleClass = (selectRandom _heliClasses);
+                        private _padClass = toLower (typeOf _x);
+                        if (typeOf _x in ALIVE_militaryHeliBuildingTypes || typeOf _x in ALIVE_civilianHeliBuildingTypes || typeOf _x in ["Land_HelipadSquare_F","Land_HelipadCircle_F"]
+                            || {_x isKindOf "HeliH" && {(["empty", "invisible", "target"] findIf { _padClass find _x > -1 }) < 0} && {[_x, _vehicleClass] call _padHasRoom}}) then {
                             private _position = position _x;
                             private _direction = direction _x;
-                            private _vehicleClass = (selectRandom _heliClasses);
 
                             // Parked empty, as Military Placement parks them: the air commander (mil_ato) takes over parked
                             // aircraft of its faction, crewed or not, deletes any crew they came with and puts its own
@@ -2306,7 +2327,7 @@ switch(_operation) do {
                             _countProfiles = _countProfiles + 1;
                             _countUncrewedHelis =_countUncrewedHelis + 1;
                         };
-                    } forEach _nodes;
+                    } forEach _pads;
 
                 };
             };
