@@ -6592,6 +6592,74 @@ switch (_operation) do {
         _result = _profileIDs;
     };
 
+    // An attack short of groups takes the groups waiting for other attacks that haven't started either, nearest first
+    // (#1374). They move only when that fills the section: the attack then starts in the same pass, so no group is
+    // handed back and forth, and a commander that is short all round keeps every group where it is, as before.
+    // Returns the objective's section, changed or not.
+    case "joinWaitingGroups": {
+        _args params ["_objective","_need"];
+
+        private _section = +([_objective,"section",[]] call ALiVE_fnc_HashGet);
+        _result = _section;
+        private _missing = _need - count _section;
+        if (_missing <= 0) exitWith {};
+
+        private _taken = createHashMap;
+        { _taken set [_x select 1, true] } forEach ([_logic,"pendingorders",[]] call ALiVE_fnc_HashGet);
+        { _taken set [_x, true] } forEach ([_logic,"ProfileIDsReserve",[]] call ALiVE_fnc_HashGet);
+        { _taken set [_x, true] } forEach _section;
+        // boats go only where the way is by sea, which the picking of a section tests
+        { _taken set [_x, true] } forEach ([_logic,"sea",[]] call ALiVE_fnc_HashGet);
+
+        // the same faction limits as in NearestAvailableSection
+        private _barred = [_logic, ["townFactions","baseFactions"] select (([_objective,"objectiveType","MIL"] call ALiVE_fnc_HashGet) in ["CIV","CCU"]), []] call ALiVE_fnc_HashGet;
+        private _pos = [_objective,"center"] call ALiVE_fnc_HashGet;
+        private _profilesById = [ALiVE_profileHandler,"profilesById"] call ALiVE_fnc_HashGet;
+        private _waiting = [];
+        {
+            // an attack still waiting for its first groups: nothing scouted, nothing sent, not asked for by players
+            if (
+                !(_x isEqualRef _objective)
+                && {([_x,"opcom_state",""] call ALiVE_fnc_HashGet) in ["unassigned","attack"]}
+                && {!(([_x,"tacom_state","none"] call ALiVE_fnc_HashGet) in ["recon","capture"])}
+                && {([_x,"danger",-1] call ALiVE_fnc_HashGet) < 0}
+                && {([_x,"playerIntent",""] call ALiVE_fnc_HashGet) == ""}
+                && {!([_x,"manualTask",false] call ALiVE_fnc_HashGet)}
+            ) then {
+                {
+                    private _profile = _profilesById get _x;
+                    if (
+                        !isNil "_profile"
+                        && {!(_x in _taken)}
+                        && {([_profile,"busy",true] call ALiVE_fnc_HashGet) isEqualTo false}
+                        && {isNil "ALIVE_profileStationary" || {!([ALIVE_profileStationary, _x, false] call ALIVE_fnc_hashGet)}}
+                        && {!(toLower format ["%1", [_profile,"faction",""] call ALiVE_fnc_HashGet] in _barred)}
+                        && {!([_profile,"isPlayer",false] call ALiVE_fnc_HashGet)}
+                    ) then {
+                        _waiting pushBack [([_profile,"position",_pos] call ALiVE_fnc_HashGet) distance2D _pos, _x];
+                    };
+                } forEach ([_x,"section",[]] call ALiVE_fnc_HashGet);
+            };
+        } forEach ([_logic,"objectives",[]] call ALiVE_fnc_HashGet);
+        if (count _waiting < _missing) exitWith {};
+
+        // the way there last, as it costs the most, and for the nearest 12 at most
+        _waiting sort true;
+        _waiting = _waiting select [0, 12];
+        private _joining = [];
+        {
+            if (count _joining >= _missing) exitWith {};
+            private _profileID = _x select 1;
+            private _profile = _profilesById get _profileID;
+            if (!([_logic,"seaBlocked",[_profile, _pos]] call MAINCLASS) || {[_logic,"landWayRound",[_profile, _pos]] call MAINCLASS}) then { _joining pushBackUnique _profileID };
+        } forEach _waiting;
+        if (count _joining < _missing) exitWith {};
+
+        [_logic,"setObjectiveSection",[_objective, _section + _joining]] call MAINCLASS;
+        _result = [_objective,"section",[]] call ALiVE_fnc_HashGet;
+        ["OPCOM %1 - %2 waiting for other attacks join the attack on objective %3", [_logic, "logName", [_logic,"side",""] call ALiVE_fnc_HashGet] call ALiVE_fnc_HashGet, _joining, [_objective,"objectiveID",""] call ALiVE_fnc_HashGet] call ALiVE_fnc_dump;
+    };
+
     case "setObjectiveSection": {
         _args params ["_objective","_newSection"];
 

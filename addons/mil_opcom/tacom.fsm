@@ -1403,6 +1403,11 @@ class FSM
                          "};" \n
                          "" \n
                          "_section = [_objective,""section"",[]] call AliVE_fnc_HashGet;" \n
+                         "" \n
+                         "// short of groups: those waiting for other attacks that haven't started join, if that fills the section (#1374)" \n
+                         "if (!_manualOrder && {_operation == ""recon""} && {_controltype in [""invasion"",""occupation""]} && {_section isNotEqualTo []} && {count _section < _sectionsamount_attack}) then {" \n
+                         "    _section = [_OPCOM_HANDLER,""joinWaitingGroups"",[_objective,_sectionsamount_attack]] call ALiVE_fnc_OPCOM;" \n
+                         "};" \n
                          ""/*%FSM</STATEINIT""">*/;
                         precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
                         class Links
