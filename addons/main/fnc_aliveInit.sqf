@@ -834,6 +834,9 @@ _GC setVariable ["ALiVE_GC_ABANDONED_DISTANCE", _logic getVariable ["ALiVE_GC_AB
 // Integrate: LAMBS Danger fights ALiVE's ground groups; waits for the setting read just above
 [_logic getVariable ["ALiVE_LambsDebug", DEFAULT_LAMBS_DEBUG], _logic getVariable ["ALiVE_LambsArtilleryPool", DEFAULT_LAMBS_ARTILLERY_POOL], _logic getVariable ["ALiVE_LambsCampTask", DEFAULT_LAMBS_CAMP_TASK]] spawn { ["init", _this] call ALiVE_fnc_lambs };
 
+// How easily soldiers are noticed in grass and bushes: each machine looks after the men it runs
+if (!isNil "ALiVE_fnc_AIConcealment") then { ["init", [_logic]] call ALiVE_fnc_AIConcealment };
+
 // Only on Server
 if (isServer) then {
     //Sets global type of Versioning (Kick or Warn)

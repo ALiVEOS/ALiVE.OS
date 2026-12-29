@@ -131,7 +131,7 @@ GVAR(UNIT_DATA) = [
             // value comes from getUnitTrait, as getAllUnitTraits only says "custom"
             private _list = _unit getVariable QGVAR(traits);
             if (isNil "_list") then {
-                _list = if (local _unit) then { (getAllUnitTraits _unit) apply { private _n = _x select 0; [_n, _unit getUnitTrait _n, (_x select 1) isEqualTo "custom"] } } else { [] };
+                _list = if (local _unit) then { (getAllUnitTraits _unit) apply { private _n = _x select 0; [_n, if (toLower _n == "camouflagecoef" && {!isNil "ALiVE_fnc_AIConcealment"}) then { ["original", [_unit]] call ALiVE_fnc_AIConcealment } else { _unit getUnitTrait _n }, (_x select 1) isEqualTo "custom"] } } else { [] };
             };
             [
                 _list apply { [_x select 0, _x select 1, _x param [2, !(toLower (_x select 0) in _known)]] },

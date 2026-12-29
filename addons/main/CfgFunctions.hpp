@@ -86,6 +86,11 @@ class cfgFunctions {
                 file = "\x\alive\addons\main\fnc_modConflicts.sqf";
                 ALIVE_RECOMPILE;
             };
+            class AIConcealment {
+                description = "How easily soldiers are noticed in grass and bushes";
+                file = "\x\alive\addons\main\fnc_AIConcealment.sqf";
+                ALIVE_RECOMPILE;
+            };
             class lambs {
                 description = "Integrate setting: LAMBS Danger fights ALiVE's ground groups under ALiVE's orders";
                 file = "\x\alive\addons\main\fnc_lambs.sqf";

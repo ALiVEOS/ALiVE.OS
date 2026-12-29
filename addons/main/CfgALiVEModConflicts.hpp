@@ -222,3 +222,69 @@ class CfgALiVEModConflicts {
         unitVarsWithBehaviour[] = {};
     };
 };
+
+// Add-ons that change how easily soldiers are noticed. ALiVE's own setting for it (ALiVE_fnc_AIConcealment)
+// leaves it to them.
+// patch  - CfgPatches class of the part that does it
+// runs[] - where that part works: "server", "hc" (headless client), "player" (a player's machine)
+// switch - the add-on's own on/off variable, "" when it has none; unset = what counts while it has no value
+// whom   - its variable for whom it covers, where 0 means players only; "" when it has none
+class CfgALiVEFoliageMods {
+    class RVC {
+        name = "Realistic Vegetation Concealment";
+        patch = "RVC";
+        runs[] = {"server", "hc"};
+        switch = "RVC_enabled";
+        unset = 1;
+        whom = "";
+    };
+    class HATG {
+        name = "Hide Among The Grass";
+        patch = "hatg_core";
+        runs[] = {"player"};
+        // it works only when the server has it too, and the server says so with this
+        switch = "hatg_serverActivated";
+        unset = 0;
+        whom = "";
+    };
+    class RealGrass {
+        name = "CoB RealGrass";
+        patch = "cobrg_main";
+        runs[] = {"server", "hc", "player"};
+        switch = "cobrg_enabled";
+        unset = 1;
+        whom = "";
+    };
+    class ACSTG {
+        name = "ACSTG AI Cannot See Through Grass";
+        patch = "HIG_grassH";
+        runs[] = {"player"};
+        switch = "";
+        unset = 1;
+        whom = "";
+    };
+    class DynamicCamo {
+        name = "Dynamic Camo System";
+        patch = "DYNCAS_core";
+        runs[] = {"server"};
+        switch = "DYNCAS_enabled";
+        unset = 1;
+        whom = "DYNCAS_targetList";
+    };
+    class RealEngine {
+        name = "Real Engine";
+        patch = "real_camosystem";
+        runs[] = {"server", "hc"};
+        switch = "";
+        unset = 1;
+        whom = "";
+    };
+    class TFL_DynamicConcealment {
+        name = "TFL - Dynamic Concealment";
+        patch = "tfl_camo";
+        runs[] = {"server", "hc", "player"};
+        switch = "TFL_camo_enabled";
+        unset = 1;
+        whom = "";
+    };
+};
