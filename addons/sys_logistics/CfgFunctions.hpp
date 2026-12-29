@@ -121,6 +121,11 @@ class cfgFunctions {
                                 file = "\x\alive\addons\sys_logistics\fnc_logisticsLoadDataPNS.sqf";
                                 ALIVE_RECOMPILE;
                         };
+                        class protectCrate {
+                                description = "Vehicles driving into or over a crate players ordered do not damage it";
+                                file = "\x\alive\addons\sys_logistics\fnc_protectCrate.sqf";
+                                ALIVE_RECOMPILE;
+                        };
                         class getObjectPointDamage {
                                 description = "Get hit point damage for a given object";
                                 file = "\x\alive\addons\sys_logistics\fnc_getObjectPointDamage.sqf";

@@ -55,6 +55,12 @@ if (_eden isEqualType 0) then { _eden = _eden != 0 };
 if (_eden isEqualTo true && {(_object getVariable [QGVAR(EDITOR), false]) isEqualTo true} && {!((_object getVariable [QGVAR(MADE), false]) isEqualTo true)}
     && {(_object getVariable ["ALiVE_recruitedVehicleBy", ""]) isEqualTo ""}) then { _object setVariable [QGVAR(START), true] };
 
+// A crate players ordered (#1306): marked before setEH below, which protects it from vehicles again
+private _ordered = [_state, QGVAR(ORDERED), false] call ALiVE_fnc_HashGet;
+if (_ordered isEqualType "") then { _ordered = (toLower _ordered) in ["true", "1"] };
+if (_ordered isEqualType 0) then { _ordered = _ordered != 0 };
+if (_ordered isEqualTo true) then { _object setVariable [QGVAR(ORDERED), true] };
+
 [_logic,"setEH",[_object]] call ALiVE_fnc_logistics;
 
 // A piece of a composition still held still while the rest goes up (fnc_spawnComposition) is the load's from here: its

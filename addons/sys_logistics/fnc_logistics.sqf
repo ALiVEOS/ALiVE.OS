@@ -456,6 +456,13 @@ switch (_operation) do {
                         };
                     };
 
+                    //Ordered by players (#1306): protected from vehicles after a load too
+                    if ((_x getVariable [QGVAR(ORDERED),false]) isEqualTo true) then {
+                        [_args,QGVAR(ORDERED),true] call ALiVE_fnc_HashSet;
+                    } else {
+                        [_args,QGVAR(ORDERED)] call ALiVE_fnc_HashRem;
+                    };
+
                     //A Combat Support transport players took (#1202): it stays theirs after a load
                     if ((_x getVariable ["ALiVE_CS_takenByPlayers", false]) isEqualTo true) then {
                         [_args,QGVAR(TAKEN),true] call ALiVE_fnc_HashSet;
@@ -1264,6 +1271,12 @@ switch (_operation) do {
                 _list set [_foreachIndex,_object];
             } foreach _list;
 
+            //ordered by players: a vehicle driving into or over one of these crates doesn't destroy it (#1306)
+            {
+                _x setVariable [QGVAR(ORDERED), true];
+                [_x] call ALiVE_fnc_protectCrate;
+            } forEach ([_container] + _list);
+
             //a delivery for players (Player Resupply, Military Logistics): kept, the crates and what carries them (#1210)
             [_logic,"keep",[_container] + _list] call ALIVE_fnc_logistics;
 
@@ -1565,6 +1578,12 @@ switch (_operation) do {
 
                 //Serverside only section
                 if (isServer) then {
+                    //A crate players ordered can't be destroyed by a vehicle (#1306): one collected at a Logistics Hub is told by
+                    //its key, which the save keeps, one delivered by the mark set in "fillContainer"
+                    if ((_object getVariable [QGVAR(ORDERED), false]) isEqualTo true || {(_object getVariable [QGVAR(ID), ""]) find "_collect_" > -1}) then {
+                        [_object] call ALiVE_fnc_protectCrate;
+                    };
+
                     //ACE removes a trench by deleting it, with no event to say so, so a stored
                     //trench takes itself out of the store as it goes or a reload brings it back.
                     //Set once: setEH runs again on an object every time the store is applied.
@@ -2741,6 +2760,8 @@ switch (_operation) do {
                 [QGVAR(EDITOR),"ASL_ED"],
                 // kept for players (#1210), so the save gate still keeps it after a restart
                 [QGVAR(KEEP),"ASL_KP"],
+                // ordered by players (#1306), so vehicles still can't destroy the crate after a restart
+                [QGVAR(ORDERED),"ASL_OR"],
                 // ACE fuel and ammo cargo (#869); a key left off this list is dropped from the save
                 [QGVAR(ACEFUEL),"ASL_AF"],
                 [QGVAR(ACEAMMO),"ASL_AA"],
