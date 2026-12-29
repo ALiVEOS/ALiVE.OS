@@ -2089,6 +2089,16 @@ switch(_operation) do {
 
                 if (count _buildings == 0) then {_buildings = [_modulePosition, _size, ALIVE_militaryBuildingTypes + ALIVE_militaryHQBuildingTypes] call ALIVE_fnc_findNearObjectsByType};
 
+                // Only a base with no HQ by any of the ways above looks at placed buildings from other maps (#1388),
+                // so the HQ of an existing mission stays where it was.
+                if (count _buildings == 0 && {!_compositionSpawned} && {!_fieldHQSpawned}) then {
+                    _buildings = [_nodes, [], "HQ"] call ALIVE_fnc_CMPFindBuildings;
+                    _buildings = [_buildings,[_modulePosition],{_Input0 distance _x},"ASCENDING",{[_x] call ALIVE_fnc_isHouseEnterable}] call ALiVE_fnc_SortBy;
+                    // where objectives overlap, each takes a building of its own
+                    _buildings = _buildings select { isNil {_x getVariable "ALiVE_CMP_usedHQ"} };
+                    if (count _buildings > 0) then { (_buildings select 0) setVariable ["ALiVE_CMP_usedHQ", true] };
+                };
+
                 // When a composition was spawned at this anchor, ADD the
                 // composition's substantial static objects to the candidate
                 // pool. Lets non-typed compositions (radar dome, watertower,
@@ -2209,7 +2219,7 @@ switch(_operation) do {
 
                         private _nodes = [_cluster, "nodes"] call ALIVE_fnc_hashGet;
 
-                        private _buildings = [_nodes, ALIVE_militarySupplyBuildingTypes] call ALIVE_fnc_findBuildingsInClusterNodes;
+                        private _buildings = [_nodes, ALIVE_militarySupplyBuildingTypes, "supply", true] call ALIVE_fnc_CMPFindBuildings;
 
                         //["BUILDINGS: %1",_buildings] call ALIVE_fnc_dump;
 
@@ -2377,7 +2387,7 @@ switch(_operation) do {
 
                     private _nodes = [_cluster, "nodes"] call ALIVE_fnc_hashGet;
 
-                    private _buildings = [_nodes, ALIVE_militaryParkingBuildingTypes] call ALIVE_fnc_findBuildingsInClusterNodes;
+                    private _buildings = [_nodes, ALIVE_militaryParkingBuildingTypes, "parking", true] call ALIVE_fnc_CMPFindBuildings;
 
                     //["BUILDINGS: %1",_buildings] call ALIVE_fnc_dump;
 
