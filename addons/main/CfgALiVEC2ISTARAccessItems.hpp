@@ -76,11 +76,21 @@ class CfgALiVEC2ISTARAccessItems {
     };
 
     // Task Force Arrowhead Radio (TFAR) entries. Picked up only when
-    // TFAR is loaded.
+    // TFAR is loaded (both 0.9 and 1.0 have CfgPatches task_force_radio).
+    // Every radio type in TFAR's own source: 0.9 calls them tf_, 1.0 TFAR_
+    // (#1381). Numbered copies (TFAR_anprc152_1) and camouflage versions
+    // (TFAR_rt1523g_big) contain the listed name, so they match too.
+    // TFAR 1.0 makes the game's own radio backpacks (B_RadioBag_01) work.
     class TFAR_Radios {
         displayName    = "Radios (TFAR)";
         cfgPatchesName = "task_force_radio";
-        classnames[]   = {"tf_anprc152", "tf_anprc148jem", "tf_anprc154", "tf_microdagr", "tf_rt1523g", "tf_anarc210", "tf_pnr1000a", "tf_fadak"};
+        classnames[]   = {
+            "tf_anprc152", "tf_anprc148jem", "tf_anprc154", "tf_rf7800str", "tf_pnr1000a", "tf_fadak", "tf_microdagr",
+            "tf_rt1523g", "tf_anprc155", "tf_mr3000", "tf_bussole", "tf_anarc210", "tf_anarc164", "tf_mr6000l",
+            "TFAR_anprc152", "TFAR_anprc148jem", "TFAR_anprc154", "TFAR_rf7800str", "TFAR_pnr1000a", "TFAR_fadak", "TFAR_microdagr",
+            "TFAR_rt1523g", "TFAR_anprc155", "TFAR_mr3000", "TFAR_bussole", "TFAR_anarc210", "TFAR_anarc164", "TFAR_mr6000l",
+            "B_RadioBag_01"
+        };
     };
 
 };
