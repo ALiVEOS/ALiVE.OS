@@ -1772,6 +1772,26 @@
     <Russian>Ваш заказ отклонён: вы не у узла, где можете забирать, что-то из него здесь не предлагается или он превышает грузоподъёмность конвоя</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PR_HELI_NOT_LANDED">
+    <English>We found nowhere to land and have turned back. Please send a new request for a more open spot.</English>
+    <Chinesesimp>我们找不到可以降落的地方，已经返航。请重新申请，并选择更开阔的地点。</Chinesesimp>
+    <Chinese>我們找不到可以降落的地方，已經返航。請重新申請，並選擇更開闊的地點。</Chinese>
+    <Spanish>No hemos encontrado dónde aterrizar y hemos dado la vuelta. Haz una nueva petición en un lugar más despejado.</Spanish>
+    <French>Nous n'avons trouvé aucun endroit où nous poser et avons fait demi-tour. Faites une nouvelle demande pour un endroit plus dégagé.</French>
+    <Portuguese>Não encontramos onde pousar e voltamos. Faça um novo pedido para um local mais aberto.</Portuguese>
+    <Russian>Мы не нашли места для посадки и повернули назад. Отправьте новый запрос и выберите более открытое место.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PR_HELI_SOME_NOT_LANDED">
+    <English>Your request is complete, except for helicopters that found nowhere to land and turned back: %1. Please ask for them again at a more open spot.</English>
+    <Chinesesimp>你的申请已完成，但有直升机找不到降落地点而返航，数量：%1。请选择更开阔的地点重新申请。</Chinesesimp>
+    <Chinese>你的申請已完成，但有直升機找不到降落地點而返航，數量：%1。請選擇更開闊的地點重新申請。</Chinese>
+    <Spanish>Tu petición se ha completado, salvo los helicópteros que no encontraron dónde aterrizar y dieron la vuelta: %1. Vuelve a pedirlos en un lugar más despejado.</Spanish>
+    <French>Votre demande est terminée, sauf pour les hélicoptères qui n'ont pas trouvé où se poser et ont fait demi-tour: %1. Redemandez-les à un endroit plus dégagé.</French>
+    <Portuguese>Seu pedido foi concluído, exceto pelos helicópteros que não encontraram onde pousar e voltaram: %1. Peça-os de novo em um local mais aberto.</Portuguese>
+    <Russian>Ваш запрос выполнен, но часть вертолётов не нашла места для посадки и повернула назад: %1. Запросите их снова в более открытом месте.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_COLLECTED">
     <English>Requisition collected at the hub</English>
     <Chinesesimp>在枢纽领取的申领物资</Chinesesimp>

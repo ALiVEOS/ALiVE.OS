@@ -245,6 +245,8 @@ if (isDedicated && GVAR(ENABLED)) then {
                 case (_state find "DENIED_" == 0): { "LogisticsDenied" };
                 case (_state == "REQUEST_DELIVERED"): { "LogisticsDelivered" };
                 case (_state == "REQUEST_LOST"): { "LogisticsLost" };
+                // ordered helicopters that couldn't land and went back: nothing came, or the rest did (#1397)
+                case (_state == "REQUEST_NOT_LANDED"): { ["LogisticsDelivered", "LogisticsLost"] select (_data param [6, true]) };
                 default { "" };
             };
             if (_name == "") exitWith {};

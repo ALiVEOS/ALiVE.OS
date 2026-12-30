@@ -1291,7 +1291,8 @@ switch(_operation) do {
                 {
                     private _usedPos2 = _x;
                     if (count _usedPos2 > 3) then { _usedPos2 = [_usedPos2 select 0, _usedPos2 select 1, _usedPos2 select 2]; };
-                    if (_candidate distance _usedPos2 < 150) then { _tooClose = true; };
+                    // near-first (#1397): 50 m apart, as in pass 0. In woods 150 m ruled out every clear spot
+                    if (_candidate distance _usedPos2 < ([150, 50] select _nearFirst)) then { _tooClose = true; };
                 } forEach _allUsed2;
 
                 if (_debug) then {
@@ -1317,11 +1318,42 @@ switch(_operation) do {
             _attempts = _attempts + 1;
         };
 
+        // near-first (#1397): with no clear spot at all, the best of 60 random ones: on a slope a helicopter can take
+        // (4.5 m over 15 m, as in pass 0) if there is one, then the fewest objects within 15 m, so a helicopter isn't
+        // sent down into the trees or onto a steep bank while there's a better place
+        private _fallback = count _foundPos == 0;
+        if (_fallback && {_nearFirst}) then {
+            private _least = 1e9;
+            private _avoid = _usedPositions + ((missionNamespace getVariable ["ALIVE_ML_usedLZPositions", []]) select { count _x > 3 && {(time - (_x select 3)) < 600} });
+            for "_i" from 1 to 60 do {
+                private _candidate = _centerPos getPos [80 + random ((_curMax - 80) max 0), random 360];
+                if (!(surfaceIsWater _candidate) && {(_avoid findIf { (_candidate distance2D [_x select 0, _x select 1]) < 50 }) < 0}) then {
+                    private _h0 = getTerrainHeightASL _candidate;
+                    private _score = count (nearestTerrainObjects [_candidate, [], 15, false])
+                        + ({ !(_x isKindOf "HeliH") } count (_candidate nearObjects ["Static", 15]));
+                    // too steep: only when none of the 60 is flat enough
+                    if (([0, 90, 180, 270] findIf { abs ((getTerrainHeightASL (_candidate getPos [15, _x])) - _h0) > 4.5 }) > -1) then { _score = _score + 10000 };
+                    if (_score < _least) then { _least = _score; _foundPos = [_candidate select 0, _candidate select 1, 0]; };
+                };
+            };
+            if (count _foundPos > 0) then {
+                ["ML - findHelicopterLandingPos: no clear spot, the best one has %1 objects within 15 m, steep %2, %3 m from the centre at %4",
+                    _least % 10000, _least >= 10000, round (_foundPos distance2D _centerPos), _foundPos] call ALiVE_fnc_dump;
+            };
+        };
+
         if (count _foundPos == 0) then {
             // unchecked, so never right on top of a player's call-in point
             _foundPos = _centerPos getPos [(_minRadius max ([0, 80] select _nearFirst)) + 20 + (count _usedPositions * 30), random 360];
             ["ML - findHelicopterLandingPos: WARNING - No clear pos after %1 attempts, fallback %2",
                 _maxAttempts, _foundPos] call ALiVE_fnc_dump;
+        };
+
+        // noted like the spots of the passes above, so the next helicopter doesn't come down beside it (#1397)
+        if (_fallback) then {
+            private _globalUsed3 = (missionNamespace getVariable ["ALIVE_ML_usedLZPositions", []]) select { count _x > 3 && {(time - (_x select 3)) < 600} };
+            _globalUsed3 pushback [_foundPos select 0, _foundPos select 1, 0, time];
+            missionNamespace setVariable ["ALIVE_ML_usedLZPositions", _globalUsed3];
         };
 
         if (_debug) then {
@@ -12535,6 +12567,9 @@ switch(_operation) do {
                             // successful delivery. Same rationale as _transportProfiles.
                             if (!_alreadyDelivered) then {
                                 [_logic,"unloadTransportHelicopter",[_event,_profile]] call MAINCLASS;
+                                // once, as for the transports above: one that had reached its stop was given another pad and
+                                // another landing every time round, for as long as another helicopter was still on its way (#1397)
+                                [_profile, "alive_ml_delivered", true] call ALIVE_fnc_hashSet;
                             };
                         } else {
                             _waypointsNotCompleted = _waypointsNotCompleted + 1;
@@ -14265,7 +14300,11 @@ switch(_operation) do {
                     if (!isNil "_vpO" && {_vpO select 2 select 1}) then {
                         private _oO = _vpO select 2 select 10;
                         if (_oO isEqualType objNull && {!isNull _oO} && {alive _oO} && {_oO isKindOf "Helicopter"}
-                            && {!isNull driver _oO} && {!(_oO getVariable ["alive_ml_handed_over", false])}) then { _payloadUnloaded = false; };
+                            && {!isNull driver _oO} && {!(_oO getVariable ["alive_ml_handed_over", false])}) then {
+                            _payloadUnloaded = false;
+                            // it gets two tries of 5 minutes (#1397), more than the usual 40 checks of 10 s
+                            _waitTotalIterations = 75;
+                        };
                     };
                 } forEach ([_eventCargoProfiles, "heli", []] call ALIVE_fnc_hashGet);
 
@@ -16914,11 +16953,13 @@ switch(_operation) do {
 
                             // remove the created group count
                             // from the force pool
+                            private _taken = _totalCount min (_forcePool max 0);
                             _forcePool = _forcePool - _totalCount;
                             // update the global force pool
                             [ALIVE_MLGlobalRegistry,"updateGlobalForcePool",[_registryID,_forcePool]] call ALIVE_fnc_MLGlobalRegistry;
-                            // what these units cost, so a player who cancels before they arrive gets it back
-                            [_event, "poolCharged", _totalCount] call ALIVE_fnc_hashSet;
+                            // what these units cost, so a player who cancels before they arrive gets it back: no more than the
+                            // pool held, as it never goes below nothing (#1128)
+                            [_event, "poolCharged", _taken] call ALIVE_fnc_hashSet;
 
                             switch(_eventType) do {
                                 case "PR_STANDARD": {
@@ -18477,13 +18518,19 @@ switch(_operation) do {
                     _group = _entityProfile select 2 select 13;
                     _group setBehaviour "CARELESS";
 
-                    _position = _eventPosition getPos [random(DESTINATION_VARIANCE), random(360)];
-                    _position = _position findEmptyPosition [10,200];
-
-                    if(count _position == 0) then {
-                        _position = _eventPosition getPos [random(DESTINATION_VARIANCE), random(360)];
+                    // (Jman 29 Dec, #1397) the nearest clear spot to the place asked for, at least 50 m from the other helicopters
+                    // of this delivery, from the spots of other recent ones and from any helicopter standing there. Each used to
+                    // get a spot at random, and two could end up on top of each other
+                    private _vehObj = _vehicleProfile select 2 select 10;
+                    private _fnc_spot = {
+                        params ["_ml", "_to", "_evt", "_h"];
+                        private _taken = (([_evt, "eventAssets", []] call ALIVE_fnc_hashGet) select { (typeOf _x) == "Land_HelipadEmpty_F" })
+                            + ((_to nearEntities ["Helicopter", 500]) select { _x != _h && {isTouchingGround _x} });
+                        [_ml, "findHelicopterLandingPos", [_to, 0, 300, _taken apply { getPos _x }, true,
+                            getNumber (configFile >> "CfgVehicles" >> typeOf _h >> "mapSize")]] call ALIVE_fnc_ML
                     };
-                    _heliPad = "Land_HelipadEmpty_F" createVehicle _position;
+                    _position = [_logic, _eventPosition, _event, if (isNil "_vehObj" || {!(_vehObj isEqualType objNull)}) then { objNull } else { _vehObj }] call _fnc_spot;
+                    _heliPad = createVehicle ["Land_HelipadEmpty_F", _position, [], 0, "CAN_COLLIDE"];
                     _heliPad setVariable ["ALiVE_padOwner", "mil_logistics", true];
 
                     _eventAssets pushback _heliPad;
@@ -18492,20 +18539,81 @@ switch(_operation) do {
                     // An ordered helicopter still in the air is set down on its pad before its crew leave it (land "LAND"
                     // sets one down; landAt only holds it over the pad), and the unload wait waits for that. Told to get
                     // out in the air, its crew went nowhere and the delivery could close with it still flying.
-                    private _vehObj = _vehicleProfile select 2 select 10;
                     if (!isNil "_vehObj" && {_vehObj isEqualType objNull} && {!isNull _vehObj} && {alive _vehObj} && {_vehObj isKindOf "Helicopter"} && {!isTouchingGround _vehObj}) then {
-                        _vehObj move (getPos _heliPad);
-                        [_vehObj, _heliPad, _entityProfile, _vehicleProfile] spawn {
-                            params ["_h", "_pad", "_ep", "_vp"];
-                            private _t = 0;
-                            private _landing = false;
-                            waitUntil {
-                                sleep 2; _t = _t + 2;
-                                if (!_landing && {alive _h} && {(_h distance2D _pad) < 150}) then { _landing = true; _h land "LAND"; };
-                                !alive _h || {isTouchingGround _h && {vectorMagnitude velocity _h < 1}} || {_t > 300}
+                        [_vehObj, _heliPad, _entityProfile, _vehicleProfile, _logic, _event, _eventPosition, _fnc_spot, _debug] spawn {
+                            params ["_h", "_pad", "_ep", "_vp", "_ml", "_evt", "_to", "_fnc_spot", "_dbg"];
+                            private _vID = _vp select 2 select 4;
+                            private _down = false;
+                            // (Jman 29 Dec, #1397) handed over on the ground only. After 5 minutes in the air it's given another spot
+                            // and tries again; it used to count as delivered then, and its crew were told to get out where it was
+                            {
+                                if (_x == 2) then {
+                                    _pad = createVehicle ["Land_HelipadEmpty_F", [_ml, _to, _evt, _h] call _fnc_spot, [], 0, "CAN_COLLIDE"];
+                                    _pad setVariable ["ALiVE_padOwner", "mil_logistics", true];
+                                    ([_evt, "eventAssets", []] call ALIVE_fnc_hashGet) pushBack _pad;
+                                    _h land "NONE";
+                                };
+                                private _spot = getPos _pad;
+                                _h move _spot;
+                                private _t = 0; private _near = 0; private _tSent = 0; private _tLand = -1;
+                                waitUntil {
+                                    sleep 2; _t = _t + 2;
+                                    if (isNull _h || {!alive _h}) exitWith { true };
+                                    private _d = _h distance2D _spot;
+                                    if (_d < 150) then {
+                                        _near = _near + 2;
+                                        // land "LAND" takes the pad nearest to the helicopter, so it's told once that is its own, or after
+                                        // 30 s near its spot; still up a minute later, it's sent to its spot and told again
+                                        if (_tLand < 0) then {
+                                            if (_near > 30 || {((nearestObjects [_h, ["HeliH"], 400]) param [0, _pad]) isEqualTo _pad}) then { _tLand = _t; _h land "LAND"; };
+                                        } else {
+                                            if (_t - _tLand > 60) then { _tLand = -1; _near = 0; _h land "NONE"; _h move _spot; };
+                                        };
+                                    } else {
+                                        // stopped short of its spot, or blown past it
+                                        if (speed _h < 10 && {_t - _tSent >= 10}) then { _tSent = _t; _tLand = -1; _h land "NONE"; _h move _spot; };
+                                    };
+                                    _down = isTouchingGround _h && {vectorMagnitude velocity _h < 1};
+                                    _down || {_t > 300}
+                                };
+                                ["ML - ordered helicopter %1: %2 after %3 s, try %4, %5 m from its spot, %6 m from the place asked for.", _vID,
+                                    if (isNull _h) then { "no longer spawned" } else { if (!alive _h) then { "destroyed" } else { ["still in the air", "landed"] select _down } },
+                                    _t, _x, round (_h distance2D _spot), round (_h distance2D _to)] call ALiVE_fnc_dump;
+                                if (_down || {isNull _h} || {!alive _h}) exitWith {};
+                            } forEach [1, 2];
+                            if (isNull _h) exitWith {
+                                // it left the world on the way down, as nobody is near: handed over where it is, on the ground, with
+                                // its crew gone, as any unseen one is. One that's back in the world is told to land again
+                                private _epN = [ALIVE_profileHandler, "getProfile", _ep select 2 select 4] call ALIVE_fnc_profileHandler;
+                                if (!isNil "_epN" && {!isNil { [ALIVE_profileHandler, "getProfile", _vID] call ALIVE_fnc_profileHandler }}) then {
+                                    [_ml, "unloadTransportHelicopter", [_evt, _epN]] call ALIVE_fnc_ML;
+                                };
                             };
-                            if (alive _h && {isTouchingGround _h}) then { _h engineOn false; };
-                            [_ep, _vp] call ALIVE_fnc_removeProfileVehicleAssignment;
+                            if (_down || {!alive _h}) then {
+                                if (_down) then { _h engineOn false; };
+                                [_ep, _vp] call ALIVE_fnc_removeProfileVehicleAssignment;
+                            } else {
+                                // it can't get down: its crew stay aboard and fly it home, and it's removed once no player is near
+                                private _home = [_evt, "departurePosition", []] call ALIVE_fnc_hashGet;
+                                if (count _home < 2 || {(_home distance2D _to) < 1000}) then { _home = _to getPos [4000, if (count _home < 2) then { random 360 } else { _to getDir _home }]; };
+                                _h land "NONE";
+                                _h move _home;
+                                [_ml, "removeTransportUnseen", [_vID, (missionNamespace getVariable ["ALIVE_spawnRadiusHeli", 1500]) max 1500, _dbg]] call ALIVE_fnc_ML;
+                                // the player hears it at the end of the delivery, and gets back what this one cost
+                                isNil {
+                                    [_evt, "helisNotLanded", ([_evt, "helisNotLanded", 0] call ALIVE_fnc_hashGet) + 1] call ALIVE_fnc_hashSet;
+                                    private _charged = [_evt, "poolCharged", 0] call ALIVE_fnc_hashGet;
+                                    if (_charged > 0 && {!isNil "ALIVE_globalForcePool"}) then {
+                                        private _fac = ([_evt, "data"] call ALIVE_fnc_hashGet) select 1;
+                                        private _pool = [ALIVE_globalForcePool, _fac, 0] call ALIVE_fnc_hashGet;
+                                        if (_pool isEqualType "") then { _pool = parseNumber _pool };
+                                        [ALIVE_MLGlobalRegistry, "updateGlobalForcePool", [[_ml, "registryID"] call ALIVE_fnc_ML, _pool + 1]] call ALIVE_fnc_MLGlobalRegistry;
+                                        [_evt, "poolCharged", _charged - 1] call ALIVE_fnc_hashSet;
+                                        ["ML - 1 given back to the %1 force pool for ordered helicopter %2, which couldn't land", _fac, _vID] call ALiVE_fnc_dump;
+                                    };
+                                };
+                                ["ML - WARNING: ordered helicopter %1 found nowhere to land near %2 and flies home with its crew.", _vID, mapGridPosition _to] call ALiVE_fnc_dump;
+                            };
                             _h setVariable ["alive_ml_handed_over", true];
                         };
                     } else {
@@ -19607,6 +19715,14 @@ switch(_operation) do {
                 if ([_event, "playerHandedOver", false] call ALIVE_fnc_hashGet) exitWith {};
                 [_event, "playerHandedOver", true] call ALIVE_fnc_hashSet;
 
+                // ordered helicopters that couldn't land (#1397): [no boats, how many, whether they were all that was asked for]
+                private _notLanded = [];
+                private _failed = [_event, "helisNotLanded", 0] call ALIVE_fnc_hashGet;
+                if (_failed > 0) then {
+                    private _asked = _eventData select 3;
+                    _notLanded = [[], _failed, count (_asked param [2, []]) <= _failed && {([1, 3, 4, 5, 6, 7, 8] findIf { (_asked param [_x, []]) isNotEqualTo [] }) < 0}];
+                };
+
                 // If payload profiles are still carrying their load, wait a while then dump them
                 private ["_payloadProfiles","_payloadProfileID","_payloadVehicleID","_payloadProfile","_payloadVehicle","_payloadCount",
                 "_reinforcementPosition","_position","_vehicle"];
@@ -19828,7 +19944,7 @@ switch(_operation) do {
                     // respond to player request, unless it was reported lost: with nothing left the player heard both
                     if(_playerRequested && {!([_event, "requestLost", false] call ALIVE_fnc_hashGet)} && {!([_event, "deliveredSent", false] call ALIVE_fnc_hashGet)}) then {
                         _finalDestination = [_event, "finalDestination"] call ALIVE_fnc_hashGet;
-                        _logEvent = ['LOGCOM_RESPONSE', [_requestID,_playerID,_finalDestination,true],"Logistics","REQUEST_DELIVERED"] call ALIVE_fnc_event;
+                        _logEvent = ['LOGCOM_RESPONSE', [_requestID,_playerID,_finalDestination,true] + _notLanded,"Logistics",["REQUEST_DELIVERED", "REQUEST_NOT_LANDED"] select (_notLanded isNotEqualTo [])] call ALIVE_fnc_event;
                         [ALIVE_eventLog, "addEvent",_logEvent] call ALIVE_fnc_eventLog;
                     };
 
@@ -19844,7 +19960,7 @@ switch(_operation) do {
                     // respond to player request, unless it was reported lost: with nothing left the player heard both
                     if(_playerRequested && {!([_event, "requestLost", false] call ALIVE_fnc_hashGet)} && {!([_event, "deliveredSent", false] call ALIVE_fnc_hashGet)}) then {
                         _finalDestination = [_event, "finalDestination"] call ALIVE_fnc_hashGet;
-                        _logEvent = ['LOGCOM_RESPONSE', [_requestID,_playerID,_finalDestination,false],"Logistics","REQUEST_DELIVERED"] call ALIVE_fnc_event;
+                        _logEvent = ['LOGCOM_RESPONSE', [_requestID,_playerID,_finalDestination,false] + _notLanded,"Logistics",["REQUEST_DELIVERED", "REQUEST_NOT_LANDED"] select (_notLanded isNotEqualTo [])] call ALIVE_fnc_event;
                         [ALIVE_eventLog, "addEvent",_logEvent] call ALIVE_fnc_eventLog;
                     };
 

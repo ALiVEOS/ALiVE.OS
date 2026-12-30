@@ -2069,6 +2069,7 @@ switch(_operation) do {
 
 
                 };
+                case "REQUEST_NOT_LANDED";   // delivered, but for ordered helicopters that couldn't land and went back (#1397)
                 case "REQUEST_DELIVERED":{
 
                     // LOGCOM has delivered the request
@@ -2087,7 +2088,12 @@ switch(_operation) do {
                     _isWaiting = _eventData param [3, false];
                     _markerLabel = "";
 
-                    if (_audio) then {
+                    // [how many couldn't land, whether they were all that was asked for]: then there's no destination to mark
+                    private _turnedBack = if (_message == "REQUEST_NOT_LANDED") then { _eventData param [5, 1] } else { 0 };
+                    private _nothingCame = _turnedBack > 0 && {_eventData param [6, true]};
+                    if (_nothingCame) then { _position = [] };
+
+                    if (_audio && {_turnedBack == 0}) then {
 
                         ALIVE_PR_HQ kbTell [player, "ALIVE_PR_protocol", "Drop_Accomplished", "GROUP"];
 
@@ -2112,7 +2118,11 @@ switch(_operation) do {
                         };
                     };
 
-                    if(_isWaiting) then {
+                    if (_turnedBack > 0) then {
+                        _radioMessage = if (_nothingCame) then { localize "STR_ALIVE_PR_HELI_NOT_LANDED" } else { format [localize "STR_ALIVE_PR_HELI_SOME_NOT_LANDED", _turnedBack] };
+                    };
+
+                    if(_isWaiting && {_turnedBack == 0}) then {
                         _radioMessage = format["%1, Payload transport vehicle is RTB.",_radioMessage];
                     };
 
