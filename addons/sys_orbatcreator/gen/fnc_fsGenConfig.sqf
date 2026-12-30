@@ -165,6 +165,8 @@ if (count _backpacks > 0) then {
         _x params ["_class", "_base", "_mags", "_items", "_weapons"];
         _lines pushBack format ["    class %1 : %2 {", _class, _base];
         _lines pushBack "        scope = 1;";
+        // without this the copy is listed next to the real backpack when that one has scopeArsenal = 2 (#1403)
+        _lines pushBack "        scopeArsenal = 0;";
         {
             _x params ["_root", "_list", "_key"];
             if (count _list == 0) then {
