@@ -78,6 +78,8 @@ private _fnc_setDown = {
     _spot set [2, 0];
     ["ALiVE Combat Support - the medevac helicopter lands at %1, %2 m from %3, on a %4 degree slope", _spot, round (_spot distance2D _at), _at, round (acos (((surfaceNormal _spot) select 2) min 1))] call ALiVE_fnc_dump;
     private _pad = createVehicle ["Land_HelipadEmpty_F", _spot, [], 0, "CAN_COLLIDE"];
+    // other transports keep away from it (NEO_fnc_transportLandingSpot)
+    _pad setVariable ["NEO_padOf", _chopper];
     _pads pushBack _pad;
     // With Route set to avoid known enemy, the hops between the landing zone and base go round
     // it too, through the same turns the first leg flies (the order carries no Route of its own,

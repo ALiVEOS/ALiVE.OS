@@ -195,6 +195,7 @@ class FSM
                          "" \n
                          "" \n
                          "_h = createVehicle [""Land_HelipadEmpty_F"", _base, [], 0, ""CAN_COLLIDE""];" \n
+                         "_h setVariable [""NEO_padOf"", _chopper];" \n
                          "_task = ""NONE"";" \n
                          "_pos = [];" \n
                          "{ _chopper setVariable [_x, nil] } forEach [""NEO_radioRouteFor"", ""NEO_radioRouteDone"", ""NEO_radioRouted""];" \n
@@ -565,38 +566,11 @@ class FSM
                                          "" \n
                                          "_chopper flyinheight 100;" \n
                                          "//Find position to land" \n
-                                         "_heliHs = nearestObjects [_pos, [""Land_HelipadSquare_F"",""Land_HelipadRescue_F"",""Land_HelipadCivil_F"",""Land_HelipadCircle_F"",""Land_HelipadEmpty_F"",""HeliH"", ""HeliHCivil"", ""HeliHRescue""], 50];" \n
-                                         "" \n
-                                         "if (count _heliHs > 0) then" \n
+                                         "_posLand = [_chopper, _pos] call NEO_fnc_transportLandingSpot;" \n
+                                         "if (_posLand isEqualTo []) then" \n
                                          "{" \n
-                                         "    _posLand = getPosATL (_heliHs select 0);" \n
-                                         "}" \n
-                                         "else" \n
-                                         "{" \n
-                                         "    // Clear, level ground within 500 m, nearest first (125, 250, then 500 m): 14 degrees or less, 15 m from" \n
-                                         "    // buildings, 10 m from trees and rocks; failing that, level ground away from buildings, nearest first too." \n
-                                         "    // The search ring this replaced allowed 26 degrees." \n
-                                         "    { _posLand = [_pos, _x, 12, 0.25, 15, 400, 10] call ALiVE_fnc_findFlatArea; if !(_posLand isEqualTo _pos) exitWith {} } forEach [125, 250, 500];" \n
-                                         "    if (_posLand isEqualTo _pos) then { { _posLand = [_pos, _x, 12, 0.25, 15, 400] call ALiVE_fnc_findFlatArea; if !(_posLand isEqualTo _pos) exitWith {} } forEach [125, 250, 500] };" \n
-                                         "    if (_posLand isEqualTo _pos) then { _posLand = [] };" \n
-                                         "    " \n
-                                         "    if (count _posLand < 2) then" \n
-                                         "    {" \n
-                                         "        _heliHs = nearestObjects [_pos, [""Land_HelipadSquare_F"",""Land_HelipadRescue_F"",""Land_HelipadCivil_F"",""Land_HelipadCircle_F"",""Land_HelipadEmpty_F"",""HeliH"", ""HeliHCivil"", ""HeliHRescue""], 100];" \n
-                                         "" \n
-                                         "        if (count _heliHs > 0) then" \n
-                                         "        {" \n
-                                         "            _posLand = getPosATL (_heliHs select 0);" \n
-                                         "        }" \n
-                                         "        else" \n
-                                         "        {" \n
-                                         "            if (count _posLand < 2) then" \n
-                                         "            {" \n
-                                         "                _posLand = +_pos;" \n
-                                         "                if (isNil ""NEO_transportLzFallbackLogged"") then { NEO_transportLzFallbackLogged = true; [""ALiVE Combat Support - no clear, level ground within 500 m of %1 for the transport helicopter, so it heads for the point itself"", _pos] call ALiVE_fnc_dump; };" \n
-                                         "            };" \n
-                                         "        };" \n
-                                         "    };" \n
+                                         "    _posLand = +_pos;" \n
+                                         "    if (isNil ""NEO_transportLzFallbackLogged"") then { NEO_transportLzFallbackLogged = true; [""ALiVE Combat Support - no clear, level ground within 500 m of %1 for the transport helicopter, so it heads for the point itself"", _pos] call ALiVE_fnc_dump; };" \n
                                          "};" \n
                                          "" \n
                                          "_posLand set [2, 0];" \n
@@ -636,6 +610,7 @@ class FSM
                                          "	};" \n
                                          "}; " \n
                                          " " \n
+                                         "_h setPosATL _base;" \n
                                          "_chopper flyinheight 100;" \n
                                          "[_chopper, _base] call ALiVE_fnc_doMoveRemote;"/*%FSM</ACTION""">*/;
                                 };
