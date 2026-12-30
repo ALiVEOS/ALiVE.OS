@@ -18,7 +18,8 @@ Notes:
     - Validates queue entries immediately before executing them
     - A profile that cannot get an Active Limiter slot stays queued and virtual;
       freed slots go to the queued profile nearest a spawn source, or with
-      Share Places between Players on to the player with the fewest groups up
+      Share Places between Players on to the player with the fewest groups up.
+      A waiting enemy group on its way to a player goes before them all
 
 Parameters:
 HashMap - Profile activation coordinator
@@ -166,6 +167,11 @@ if !(_despawnQueue isEqualTo []) then {
                 if (_at > -1 && {[_activators select _at,"fairKeep",_profile select 2] call ALiVE_fnc_profileActivatorPlayerProximity}) then { _profile = nil };
             };
 
+            // the same for one that was to make room for an enemy on its way to a player
+            if (!_ghost && {!isNil "_profile"} && {(_profile select 2) select 1} && {_profileID in ALiVE_madeRoom}) then {
+                if !([_coordinator,"quiet",_profile select 2] call ALiVE_fnc_profileActivationCoordinator) then { ALiVE_madeRoom deleteAt _profileID; _profile = nil };
+            };
+
             if (!isNil "_profile") then {
                 private _profileData = _profile select 2;
                 private _leader = _profileData select 10;
@@ -249,6 +255,14 @@ if (missionNamespace getVariable ["ALiVE_fairShare",false]) then {
     ALiVE_fairSpawnedAt = _spawnedAtByID;
     ALiVE_fairFullSince = _coordinator getOrDefault ["limiterFullSince",0];
 };
+
+// Enemy groups on their way to a player, looked at once a second while anyone waits (#1393). A look that isn't finished goes on
+if (
+    count (_coordinator getOrDefault ["approachLook",[]]) > 0 || {
+        time - (_coordinator getOrDefault ["approachAt",-1e9]) >= 1 &&
+        {_spawnQueue isNotEqualTo [] || {count ALiVE_approachHold > 0} || {count ALiVE_madeRoom > 0}}
+    }
+) then { [_coordinator,"approach"] call ALiVE_fnc_profileActivationCoordinator };
 
 // Contention can end by the queue draining rather than by a slot freeing, and
 // the block below never runs on an empty queue, so clear the settle timer here.
@@ -335,18 +349,27 @@ if (
     // make room for it, comes in one over the limit. Never more than one at a time on top of what is up: the next waits until
     // the last one is gone or the count is back within the limit. The count can already be over it, as a joining player's group
     // counts too, and that mustn't keep out a guard with an enemy on it
+    // The same for an enemy group on its way to a player that no quiet group could make room for
     private _overID = "";
+    private _approach = _coordinator getOrDefault ["approach",createHashMap];
+    private _approachOrder = _coordinator getOrDefault ["approachOrder",[]];
+    private _fnc_canGo = {
+        params ["_id"];
+        private _profile = _profilesById get _id;
+        _id in _spawnQueueMembership && {!(_id in _pendingSpawns)} && {!isNil {_claimCounts get _id}} && {!isNil "_profile"}
+            && {!((_profile select 2) select 1)} && {!([_profile,"locked",false] call ALiVE_fnc_hashGet)}
+    };
     if (_freeSlots >= 0) then { ALiVE_fairOver = "" };
-    if (_freeSlots <= 0 && {missionNamespace getVariable ["ALiVE_fairShare",false]}) then {
+    if (_freeSlots <= 0 && {_approachOrder isNotEqualTo [] || {missionNamespace getVariable ["ALiVE_fairShare",false]}}) then {
         private _lastOver = missionNamespace getVariable ["ALiVE_fairOver",""];
         private _lastProfile = _profilesById get _lastOver;
         if (!isNil "_lastProfile" && {(_lastProfile select 2) select 1 || {_lastOver in _pendingSpawns}}) exitWith {};
-        {
-            if (_y param [2,false] && {_x in _spawnQueueMembership} && {!(_x in _pendingSpawns)} && {!isNil {_claimCounts get _x}}) exitWith {
-                private _profile = _profilesById get _x;
-                if (!isNil "_profile" && {!((_profile select 2) select 1)} && {!([_profile,"locked",false] call ALiVE_fnc_hashGet)}) then { _overID = _x };
-            };
-        } forEach (missionNamespace getVariable ["ALiVE_fairCalled",createHashMap]);
+        if (missionNamespace getVariable ["ALiVE_fairShare",false]) then {
+            { if (_y param [2,false] && {[_x] call _fnc_canGo}) exitWith { _overID = _x } } forEach (missionNamespace getVariable ["ALiVE_fairCalled",createHashMap]);
+        };
+        if (_overID == "") then {
+            { if (((_approach getOrDefault [_x,[]]) param [2,false]) && {[_x] call _fnc_canGo}) exitWith { _overID = _x } } forEach _approachOrder;
+        };
     };
 
     if (_freeSlots > 0 || {_overID != ""}) then {
@@ -357,10 +380,20 @@ if (
             if (_spawnIndex > -1) then { _profileToSpawn = _profilesById get _overID };
         };
 
+        // an enemy group on its way to a player has the place before anyone else
+        private _closeID = "";
+        if (_overID == "") then {
+            { if ([_x] call _fnc_canGo) exitWith { _closeID = _x } } forEach _approachOrder;
+            if (_closeID != "") then {
+                _spawnIndex = _spawnQueue find _closeID;
+                if (_spawnIndex > -1) then { _profileToSpawn = _profilesById get _closeID } else { _spawnIndex = 0; _closeID = "" };
+            };
+        };
+
         // Nearest first too whenever more than a few are waiting. With spawns paced one unit at a time,
         // 25 squads claimed together take about a minute to come in, and arrival order (the spatial grid's
         // order, not distance) could leave the squad 100 m away until last.
-        if (_overID == "" && {_contended || {count _spawnQueue > 3}}) then {
+        if (_overID == "" && {_closeID == ""} && {_contended || {count _spawnQueue > 3}}) then {
             ///////////////////////////////////////
             //   Pick the Nearest Queued Profile
             ///////////////////////////////////////
@@ -485,7 +518,7 @@ if (
             // Its own budget, deliberately. The sweep above spends a separate
             // one every frame, and sharing a counter with it would leave this
             // loop nothing to spend and stop the spawner dead under the cap.
-            private _fifoChecksRemaining = [0,10] select (_overID == "");
+            private _fifoChecksRemaining = [0,10] select (_overID == "" && {_closeID == ""});
 
             while {
                 _fifoChecksRemaining > 0 &&

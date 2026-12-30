@@ -219,11 +219,13 @@ switch (_operation) do {
             // Share Places between Players: guards let go are left out round players. A drone, a Zeus, a unit under remote
             // control, a kill box and a mission's own spawn source go on holding whatever is near them
             private _fairShare = missionNamespace getVariable ["ALiVE_fairShare",false];
-            private _fairPlayer = _fairShare
-                && {_sourceRadius <= 0}
+            private _player = _sourceRadius <= 0
                 && {_spawnSource isKindOf "CAManBase"}
                 && {isPlayer _spawnSource || {_spawnSource getVariable ["ALiVE_fairShareSource",false]}}
                 && {isNull (_spawnSource getVariable ["bis_fnc_moduleRemoteControl_owner",objNull])};
+            private _fairPlayer = _fairShare && {_player};
+            // the same for a quiet group that made room for an enemy on its way to a player (#1393)
+            private _madeRoom = if (_player) then { missionNamespace getVariable ["ALiVE_madeRoom",createHashMap] } else { createHashMap };
             private _fairAway = if (_fairPlayer) then { missionNamespace getVariable ["ALiVE_fairLetGo",createHashMap] } else { createHashMap };
             private _fairWaiting = 0;
 
@@ -283,7 +285,7 @@ switch (_operation) do {
                                 { _vehiclesInCommandOf isEqualTo [] } &&
                                 { _vehiclesInCargoOf isEqualTo [] }
                             ) then {
-                                if !((_profileData select 4) in _fairAway) then {
+                                if !((_profileData select 4) in _fairAway || {(_profileData select 4) in _madeRoom}) then {
                                     _claims pushBack (_profileData select 4);
                                     if ((_profileData select 5) == "entity") then { _fairWaiting = _fairWaiting + 1 };
                                 };
@@ -302,7 +304,7 @@ switch (_operation) do {
                                 };
                             };
 
-                            if !((_profileData select 4) in _fairAway) then { _claims pushBack (_profileData select 4) };
+                            if !((_profileData select 4) in _fairAway || {(_profileData select 4) in _madeRoom}) then { _claims pushBack (_profileData select 4) };
                         };
                     };
                 };

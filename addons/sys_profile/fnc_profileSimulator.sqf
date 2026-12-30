@@ -153,6 +153,8 @@ if (!_simAttacks) then {
     _seaTransportMode = toLower _seaTransportMode;
     private _boatsEnabled = _seaTransportMode != "never";
     private _enemySidesBySide = createHashMap;
+    // enemy groups waiting for a place under the Active Limiter that are on their way to a player (#1393)
+    private _approachHold = missionNamespace getVariable ["ALiVE_approachHold",createHashMap];
 
     // find profile to sim
     // sim up to 4 profiles per frame
@@ -397,6 +399,14 @@ if (!_simAttacks) then {
                                     if (_moveDistance > _distanceToWaypoint) then {
                                         _moveDistance = _distanceToWaypoint - (random (_completionRadius * 0.7));
                                     };
+                                };
+
+                                // It doesn't walk up to the player while it is virtual: near them it stops until it has its place, a
+                                // matter of seconds as a rule. A step that takes it no nearer is free
+                                private _hold = _approachHold getOrDefault [_profile select 2 select 4,[]];
+                                if (_hold isNotEqualTo []) then {
+                                    private _next = (_profilePosition getPos [_moveDistance, _profilePosition getDir _destination]) distance2D (_hold select 0);
+                                    if (_next < (_hold select 1) && {_next < _profilePosition distance2D (_hold select 0)}) then { _moveDistance = 0 };
                                 };
 
                                 if (!isnil "_profilePosition" && {!(_profilePosition isEqualTo [])} && {!isnil "_destination"}) then {
