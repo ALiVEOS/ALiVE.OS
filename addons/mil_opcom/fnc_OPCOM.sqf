@@ -1605,6 +1605,18 @@ switch (_operation) do {
                 // a save from before #1277 has only infantry aboard
                 private _specLeft = [_result,"specops"] call CBA_fnc_hashGet;
                 [_handler, "shipSpecOps", if (!isNil "_specLeft" && {_specLeft isEqualType 0}) then { _specLeft } else { 0 }] call ALiVE_fnc_hashSet;
+                // a beaten landing (#1387); a save from before it has none of these
+                private _shipRead = {
+                    params ["_k", "_d"];
+                    private _v = [_result, _k] call CBA_fnc_hashGet;
+                    if (isNil "_v" || {!(_v isEqualType _d)}) then { _d } else { _v }
+                };
+                [_handler, "shipMotWaits", ["motWaits", 0] call _shipRead] call ALiVE_fnc_hashSet;
+                [_handler, "shipLeftAboard", ["leftAboard", 0] call _shipRead] call ALiVE_fnc_hashSet;
+                [_handler, "shipPaid", ["paid", 0] call _shipRead] call ALiVE_fnc_hashSet;
+                private _ago = ["refillAgo", -1] call _shipRead;
+                if (_ago >= 0) then { [_handler, "shipRefillAt", time - _ago] call ALiVE_fnc_hashSet };
+                [_handler, "shipRefillDue", ["canRefill", false] call _shipRead] call ALiVE_fnc_hashSet;
             };
 
             // Fieldworks (#22): its trenches at the save, dug again by its fieldworks loop
@@ -8822,7 +8834,30 @@ switch (_operation) do {
             if ([_logic, "shipStart", false] call ALiVE_fnc_hashGet) then {
                 private _shipKey = format ["%1-OPCOM_%2-ship", _missionName, [_logic, "opcomID"] call CBA_fnc_hashGet];
                 private _shipPrev = [GVAR(DATAHANDLER), "read", ["mil_opcom", [], _shipKey]] call ALIVE_fnc_Data;
-                private _shipData = [[["data", +([_logic, "shipAboard", [0,0,0,0,0,0,0,0]] call ALiVE_fnc_hashGet)], ["specops", [_logic, "shipSpecOps", 0] call ALiVE_fnc_hashGet]]] call CBA_fnc_hashCreate;
+                // a wave Military Logistics has just sent is saved with the groups ashore and in the air, so it comes off the
+                // force aboard here too: shipLaunch takes it off up to 10 seconds later, and a save in between landed it twice
+                private _shipAboard = +([_logic, "shipAboard", [0,0,0,0,0,0,0,0]] call ALiVE_fnc_hashGet);
+                private _shipSpec = [_logic, "shipSpecOps", 0] call ALiVE_fnc_hashGet;
+                {
+                    private _left = ([_logic, "shipSent", createHashMap] call ALiVE_fnc_hashGet) getOrDefault [_x param [3, ""], -1];
+                    if (_left isEqualType []) then {
+                        _shipAboard set [0, ((_shipAboard select 0) - (_left select 0)) max 0];
+                        _shipAboard set [1, ((_shipAboard select 1) - (_left select 1)) max 0];
+                        if (_x param [4, false]) then { _shipSpec = (_shipSpec - (_left select 0)) max 0 };
+                    };
+                } forEach ([_logic, "shipEvents", []] call ALiVE_fnc_hashGet);
+                private _shipData = [[["data", _shipAboard], ["specops", _shipSpec]]] call CBA_fnc_hashCreate;
+                // a beaten landing (#1387): refused vehicle waves in a row, vehicles left aboard for good, groups paid for and
+                // not landed, seconds since the last refill (-1: none yet), and whether the force pool can pay for another
+                {
+                    [_shipData, _x select 0, _x select 1] call CBA_fnc_hashSet;
+                } forEach [
+                    ["motWaits", [_logic, "shipMotWaits", 0] call ALiVE_fnc_hashGet],
+                    ["leftAboard", [_logic, "shipLeftAboard", 0] call ALiVE_fnc_hashGet],
+                    ["paid", ([_logic, "shipPaid", 0] call ALiVE_fnc_hashGet) min (_shipAboard select 0)],
+                    ["refillAgo", if (isNil {[_logic, "shipRefillAt"] call ALiVE_fnc_hashGet}) then { -1 } else { round (time - ([_logic, "shipRefillAt"] call ALiVE_fnc_hashGet)) }],
+                    ["canRefill", ([_logic, "shipPool", 0] call MAINCLASS) > 0]
+                ];
                 if (_shipPrev isEqualType []) then {
                     private _rev = [_shipPrev, "_rev"] call CBA_fnc_hashGet;
                     if (!isNil {_rev}) then { [_shipData, "_rev", _rev] call CBA_fnc_hashSet };
@@ -12947,14 +12982,16 @@ switch (_operation) do {
         private _factions = [_logic, "factions", []] call ALiVE_fnc_HashGet;
         private _side = [_logic, "side", "WEST"] call ALiVE_fnc_HashGet;
 
-        // the motorised groups can't leave the ship: they come off the force aboard and the starting strength
+        // the motorised groups can't leave the ship: they come off the force aboard and the starting strength. With _owed
+        // they stay in the starting strength, so ordinary reinforcement makes them up from the force pool (#1387)
         private _dropMotorised = {
-            params ["_why"];
+            params ["_why", ["_owed", false]];
             private _aboard = +([_logic, "shipAboard", [0,0,0,0,0,0,0,0]] call ALiVE_fnc_HashGet);
             private _left = _aboard select 1;
             if (_left <= 0) exitWith {};
             private _start = +([_logic, "startForceStrength", []] call ALiVE_fnc_HashGet);
-            if (count _start > 1) then { _start set [1, ((_start select 1) - _left) max 0]; [_logic, "startForceStrength", _start] call ALiVE_fnc_HashSet };
+            if (!_owed && {count _start > 1}) then { _start set [1, ((_start select 1) - _left) max 0]; [_logic, "startForceStrength", _start] call ALiVE_fnc_HashSet };
+            [_logic, "shipLeftAboard", ([_logic, "shipLeftAboard", 0] call ALiVE_fnc_HashGet) + _left] call ALiVE_fnc_HashSet;
             _aboard set [1, 0];
             [_logic, "shipAboard", _aboard] call ALiVE_fnc_HashSet;
             ["AI Commander '%1' is set to Start From Ship with %2 motorised groups aboard, but %3, so they are left out", _name, _left, _why] call ALiVE_fnc_dumpR;
@@ -13025,9 +13062,17 @@ switch (_operation) do {
                 [_logic, "shipMotRefused", 0] call ALiVE_fnc_HashSet;
                 ["no helicopter could lift their vehicles after three tries"] call _dropMotorised;
             };
-            if (([_logic, "shipMotWaits", 0] call ALiVE_fnc_HashGet) >= 6) then {
+            // with no infantry left aboard, nothing more can clear the landing for the vehicles, and the commander gets no
+            // ordinary reinforcements while they wait: two refusals in a row are enough then (#1387)
+            private _motWaits = [_logic, "shipMotWaits", 0] call ALiVE_fnc_HashGet;
+            if (_motWaits >= 6) then {
                 [_logic, "shipMotWaits", 0] call ALiVE_fnc_HashSet;
                 ["Military Logistics turned down six waves of them in a row"] call _dropMotorised;
+            } else {
+                if (_motWaits >= 2 && {(_aboard select 0) == 0}) then {
+                    [_logic, "shipMotWaits", 0] call ALiVE_fnc_HashSet;
+                    ["Military Logistics turned down two waves of them in a row and there is no infantry aboard to clear the landing", true] call _dropMotorised;
+                };
             };
             _keep
         };
@@ -13085,6 +13130,10 @@ switch (_operation) do {
             };
             [_logic, "shipStart", false] call ALiVE_fnc_HashSet;
             [_logic, "shipAboard", [0,0,0,0,0,0,0,0]] call ALiVE_fnc_HashSet;
+            // groups shipRestock paid for that never left go back to the force pool
+            private _paid = ([_logic, "shipPaid", 0] call ALiVE_fnc_HashGet) min (_aboard param [0, 0]);
+            if (_paid > 0) then { [_logic, "shipPool", _paid] call ALiVE_fnc_OPCOM };
+            [_logic, "shipPaid", 0] call ALiVE_fnc_HashSet;
         };
 
         if (_boats isEqualTo [] && {(_heli select { _x isKindOf "Helicopter" }) isEqualTo []}) then { _boats = call _fnc_sideBoats };
@@ -13170,6 +13219,11 @@ switch (_operation) do {
             call _fsmDone;
         };
 
+        // a refill after a lost landing (#1387, groups paid for by shipRestock) that flies in lands together: as many groups as
+        // the ship has helipads, 6 at most, and never fewer than Groups Per Ship Wave. Two at a time were beaten one after the
+        // other, and the commander never had the groups for an attack
+        if (_boats isEqualTo [] && {([_logic, "shipPaid", 0] call ALiVE_fnc_HashGet) > 0}) then { _waveSize = _waveSize max ((count _pads) min 6) };
+
         [_logic, "shipBeachheadID", [_beach, "objectiveID", ""] call ALiVE_fnc_HashGet] call ALiVE_fnc_HashSet;
         ["OPCOM SHIP - %1 lands %2 infantry (%6 special forces) and %3 motorised groups at %4 (%5 m from the ship)", _name, _infantry, _motorized, [_position] call ALIVE_fnc_taskGetNearestLocationName, round _best, _special] call ALiVE_fnc_dump;
 
@@ -13223,15 +13277,136 @@ switch (_operation) do {
         waitUntil { sleep 10; call _credit; ([_logic, "shipEvents", []] call ALiVE_fnc_HashGet) isEqualTo [] || {time > _until} };
         _aboard = [_logic, "shipAboard", [0,0,0,0,0,0,0,0]] call ALiVE_fnc_HashGet;
         if ((_aboard select 0) + (_aboard select 1) == 0) then {
-            ["OPCOM SHIP - %1: everyone is ashore; reinforcements now come from the ground it holds", _name] call ALiVE_fnc_dump;
+            private _leftAboard = [_logic, "shipLeftAboard", 0] call ALiVE_fnc_HashGet;
+            if (_leftAboard > 0) then {
+                ["OPCOM SHIP - %1: all the infantry has left the ship, %2 motorised groups could not be landed", _name, _leftAboard] call ALiVE_fnc_dump;
+            } else {
+                ["OPCOM SHIP - %1: everyone is ashore; reinforcements now come from the ground it holds", _name] call ALiVE_fnc_dump;
+            };
+            [_logic, "shipPaid", 0] call ALiVE_fnc_HashSet;
             // Report Mission Critical Events: said once
             if ([_logic, "keyMoments", false] call ALiVE_fnc_HashGet && {!([_logic, "shipAshoreSaid", false] call ALiVE_fnc_HashGet)}) then {
                 [_logic, "shipAshoreSaid", true] call ALiVE_fnc_HashSet;
-                [_logic, "opRadio", ["All units, the whole landing force is ashore. No more groups are coming from the ship.", true]] call ALiVE_fnc_OPCOM;
+                private _say = if (_leftAboard > 0) then {
+                    "All units, all our infantry has left the ship. The vehicles can't land and are staying aboard."
+                } else {
+                    "All units, the whole landing force is ashore."
+                };
+                [_logic, "opRadio", [_say, true]] call ALiVE_fnc_OPCOM;
             };
             [_logic, "shipBeachheadID", ""] call ALiVE_fnc_HashSet;
         };
         call _fsmDone;
+    };
+
+    ///////////////////////////////////////////////////
+    // Start From Ship: the landing was beaten (#1387). The commander holds no ground and has fewer groups left, ashore or in
+    // the air, than one attack needs. With none left it never asked again and its force pool stood unused; with one or two,
+    // ordinary reinforcements came in far from the landing and too late to attack. The infantry it is short of is paid for
+    // from the pool and put aboard, and shipLaunch lands it like any other wave: never more than it started with, and not
+    // sooner than 30 minutes after the last time, the wait an ordinary request keeps before it asks again for groups that
+    // never came (opcom.fsm, reinforcePending). With an empty pool or no Military Logistics for the side, nothing happens.
+    // Called by the OPCOM FSM at each look. Returns the groups put aboard, 0 when this isn't its case, and -1 when it is but
+    // the wait isn't over: the FSM then sends no ordinary request either
+    ///////////////////////////////////////////////////
+    case "shipRestock": {
+        _result = 0;
+        if !([_logic, "shipStart", false] call ALiVE_fnc_HashGet) exitWith {};
+        if ([_logic, "shipLaunchBusy", false] call ALiVE_fnc_HashGet || {([_logic, "shipEvents", []] call ALiVE_fnc_HashGet) isNotEqualTo []}) exitWith {};
+        private _aboard = +([_logic, "shipAboard", [0,0,0,0,0,0,0,0]] call ALiVE_fnc_HashGet);
+        if ((_aboard select 0) + (_aboard select 1) > 0) exitWith {};
+
+        private _ratio = parseNumber format ["%1", [_logic, "reinforcements", 0.9] call ALiVE_fnc_HashGet];
+        if (_ratio <= 0) exitWith {};
+
+        // every living group that isn't an air crew, a held garrison, a delivery driver or a player. The strength count
+        // leaves out groups riding in a helicopter or boat, so they are counted here
+        private _groups = 0;
+        {
+            {
+                private _p = [ALIVE_profileHandler, "getProfile", _x] call ALIVE_fnc_profileHandler;
+                if (!isNil "_p" && {([_p, "type", ""] call ALIVE_fnc_hashGet) == "entity"}
+                    && {(_x find "-mltruck-") < 0}
+                    && {!([_p, "isPlayer", false] call ALIVE_fnc_hashGet)}
+                    && {([_p, "unitCount", 1] call ALIVE_fnc_hashGet) > 0}
+                    && {!(!isNil "ALIVE_profileStationary" && {[ALIVE_profileStationary, _x, false] call ALIVE_fnc_hashGet})}
+                ) then {
+                    private _drives = [_p, "vehiclesInCommandOf", []] call ALIVE_fnc_hashGet;
+                    private _flies = _drives isNotEqualTo [] && {(_drives findIf {
+                        private _v = [ALIVE_profileHandler, "getProfile", _x] call ALIVE_fnc_profileHandler;
+                        isNil "_v" || {!(([_v, "vehicleClass", ""] call ALIVE_fnc_hashGet) isKindOf "Air")}
+                    }) < 0};
+                    if (!_flies) then { _groups = _groups + 1 };
+                };
+            } forEach ([ALIVE_profileHandler, "getProfilesByFaction", _x] call ALIVE_fnc_profileHandler);
+        } forEach ([_logic, "factions", []] call ALiVE_fnc_HashGet);
+
+        private _start = 0;
+        { if (_forEachIndex < 4) then { _start = _start + _x } } forEach ([_logic, "startForceStrength", []] call ALiVE_fnc_HashGet);
+        if (_groups > 0) then {
+            // an Assault wave goes with whatever it has, and Dug In never attacks: for those only none left counts
+            private _needs = if (([_logic, "controltype", ""] call ALiVE_fnc_HashGet) in ["assault", "dugin"]) then { 1 } else { [_logic, "sectionsamount_attack", 4] call ALiVE_fnc_HashGet };
+            // ground it holds, as findReinforcementBase counts it, gets ordinary reinforcements
+            private _held = ([_logic, "objectives", []] call ALiVE_fnc_HashGet) findIf {
+                !(([_x, "opcom_orders", ""] call ALiVE_fnc_HashGet) in ["attack", "defend"])
+                && {([_x, "opcom_state", ""] call ALiVE_fnc_HashGet) in ["reserve", "reserving", "idle"]}
+            };
+            if (_groups >= _needs || {_held > -1} || {_start <= 0} || {(_groups / _start) >= _ratio}) then { _start = 0 };
+        };
+        // with the groups it still has, no more than the infantry it started with, and 8 groups at a time, as an ordinary request
+        private _want = (_start - _groups) min ((([_logic, "startForceStrengthBase", []] call ALiVE_fnc_HashGet) param [0, 0]) - _groups) min 8;
+        if (_want <= 0 || {([_logic, "shipPool", 0] call ALiVE_fnc_OPCOM) <= 0}) exitWith {};
+        // ordinary reinforcements asked for and still on their way, or too soon after the last time
+        private _wait = missionNamespace getVariable ["ALiVE_OPCOM_shipRefillWait", 1800];
+        if ((([_logic, "reinforcePending", []] call ALiVE_fnc_HashGet) findIf { time - (_x select 0) < 1800 }) > -1
+            || {time - ([_logic, "shipRefillAt", -1e9] call ALiVE_fnc_HashGet) < _wait}) exitWith { _result = -1 };
+        private _got = 0;
+        if (_want > 0) then { _got = [_logic, "shipPool", -_want] call ALiVE_fnc_OPCOM };
+        if (_got <= 0) exitWith {};
+
+        _aboard set [0, _got];
+        [_logic, "shipAboard", _aboard] call ALiVE_fnc_HashSet;
+        [_logic, "shipPaid", _got] call ALiVE_fnc_HashSet;
+        [_logic, "shipRefillAt", time] call ALiVE_fnc_HashSet;
+        ["OPCOM SHIP - %1: the landing is beaten, %4 group(s) left; %2 infantry groups from the force pool are put aboard and land next; not again for %3 s", [_logic, "name", ""] call ALiVE_fnc_HashGet, _got, _wait, _groups] call ALiVE_fnc_dump;
+        if ([_logic, "keyMoments", false] call ALiVE_fnc_HashGet) then {
+            [_logic, "opRadio", [["All units, the landing force has been lost. Fresh infantry is coming ashore from the ship.", "All units, the landing force has taken heavy losses. Fresh infantry is coming ashore from the ship."] select (_groups > 0), true]] call ALiVE_fnc_OPCOM;
+        };
+        _result = _got;
+    };
+
+    // take groups from the force pool of the Military Logistics module that serves this commander (a negative number), or
+    // give them back (a positive one). Returns how many groups moved: never more than the pool holds, 0 with no such
+    // module or with its infantry reinforcement off. 0 moves nothing and returns how many could be taken
+    case "shipPool": {
+        private _change = _args;
+        _result = 0;
+        if (isNil "ALIVE_globalForcePool" || {isNil "ALIVE_MLGlobalRegistry"}) exitWith {};
+        private _factions = [_logic, "factions", []] call ALiVE_fnc_HashGet;
+        private _side = [_logic, "side", "WEST"] call ALiVE_fnc_HashGet;
+        // the module that supplies one of its factions, else one of its side, as Military Logistics picks them
+        private _ml = objNull;
+        private _sideML = objNull;
+        {
+            if (!isNull _x) then {
+                private _theirs = [];
+                { _theirs append (_x param [1, []]) } forEach (_x getVariable ["factions", []]);
+                if (isNull _ml && {(_theirs arrayIntersect _factions) isNotEqualTo []}) then { _ml = _x };
+                if (isNull _sideML && {([_x, "side"] call ALIVE_fnc_ML) isEqualTo _side}) then { _sideML = _x };
+            };
+        } forEach (([ALIVE_MLGlobalRegistry, "modules", [] call ALIVE_fnc_hashCreate] call ALIVE_fnc_hashGet) select 2);
+        if (isNull _ml) then { _ml = _sideML };
+        if (isNull _ml) exitWith {};
+        if (_change <= 0 && {!([_ml, "allowInfantryReinforcement"] call ALIVE_fnc_ML)}) exitWith {};
+        private _faction = (((_ml getVariable ["factions", []]) param [0, []]) param [1, []]) param [0, ""];
+        private _pool = [ALIVE_globalForcePool, _faction, 0] call ALIVE_fnc_hashGet;
+        if (_pool isEqualType "") then { _pool = parseNumber _pool };
+        if (_change < 0) then { _change = -((-_change) min floor (_pool max 0)) };
+        if (_args isEqualTo 0) exitWith { _result = floor (_pool max 0) };
+        if (_change == 0) exitWith {};
+        [ALIVE_MLGlobalRegistry, "updateGlobalForcePool", [[_ml, "registryID"] call ALIVE_fnc_ML, _pool + _change]] call ALIVE_fnc_MLGlobalRegistry;
+        ["OPCOM SHIP - %1: force pool %2 -> %3", [_logic, "name", ""] call ALiVE_fnc_HashGet, _pool, _pool + _change] call ALiVE_fnc_dump;
+        _result = abs _change;
     };
 
     case "validateStartupState": {
@@ -13375,7 +13550,9 @@ switch (_operation) do {
 
         // Start From Ship: the force is aboard, so a commander with no groups ashore yet still starts
         private _shipAboard = [_logic, "shipAboard", [0,0,0,0,0,0,0,0]] call ALiVE_fnc_HashGet;
-        private _fromShip = ([_logic, "shipStart", false] call ALiVE_fnc_HashGet) && {(_shipAboard select 0) + (_shipAboard select 1) > 0};
+        private _fromShip = ([_logic, "shipStart", false] call ALiVE_fnc_HashGet) && {(_shipAboard select 0) + (_shipAboard select 1) > 0
+            // or its landing was beaten before the save, and the force pool can send another (#1387)
+            || {[_logic, "shipRefillDue", false] call ALiVE_fnc_HashGet}};
         if (_opcomProfileCount == 0 && {!_fromShip}) exitwith {
             ["Aborting OPCOM Init... There are no groups for OPCOM with factions %1", _factions] call ALIVE_fnc_dumpR;
         };

@@ -1413,11 +1413,16 @@ class FSM
                          "    private [""_position"",""_forceMakeup"",""_forceMakeupAir"",""_event"",""_eventID"",""_base""];" \n
                          "    " \n
                          "    // Start From Ship: the groups aboard fly ashore; nothing is held yet, so there is no base to send from" \n
+                         "    // a request worked out while the last wave was landing is still held here when the landing ends, so a beaten landing is" \n
+                         "    // looked for again before anything ordinary is asked for (#1387)" \n
+                         "    private _shipRefill = if ([_OPCOM_HANDLER,""shipStart"",false] call ALiVE_fnc_HashGet) then {[_OPCOM_HANDLER,""shipRestock""] call ALiVE_fnc_OPCOM} else {0};" \n
                          "    private _shipAboard = [_OPCOM_HANDLER,""shipAboard"",[0,0,0,0,0,0,0,0]] call ALiVE_fnc_HashGet;" \n
                          "    if (([_OPCOM_HANDLER,""shipStart"",false] call ALiVE_fnc_HashGet) && {(_shipAboard select 0) + (_shipAboard select 1) > 0}) exitWith {" \n
                          "        _reinforcementsInProgress = true;" \n
                          "        if !([_OPCOM_HANDLER,""shipLaunchBusy"",false] call ALiVE_fnc_HashGet) then {[_OPCOM_HANDLER,""shipLaunch""] spawn ALiVE_fnc_OPCOM};" \n
                          "    };" \n
+                         "" \n
+                         "    if (_shipRefill < 0) exitWith {};" \n
                          "" \n
                          "    _base = [_OPCOM_HANDLER,""findReinforcementBase""] call ALiVE_fnc_OPCOM;" \n
                          "" \n
@@ -1699,6 +1704,8 @@ class FSM
                          "" \n
                          "// Start From Ship: while groups are aboard they land by helicopter, whatever the force ratio" \n
                          "if (([_OPCOM_HANDLER,""shipStart"",false] call ALiVE_fnc_HashGet) && {!_reinforcementsInProgress}) then {" \n
+                         "    // the landing is beaten: infantry from the force pool goes aboard and lands next, or waits its time, with no ordinary request beside it (#1387)" \n
+                         "    if ([""ALiVE_MIL_LOGISTICS""] call ALiVE_fnc_isModuleAvailable && {([_OPCOM_HANDLER,""shipRestock""] call ALiVE_fnc_OPCOM) < 0}) then {_reinforce = nil};" \n
                          "    private _aboard = [_OPCOM_HANDLER,""shipAboard"",[0,0,0,0,0,0,0,0]] call ALiVE_fnc_HashGet;" \n
                          "    if ((_aboard select 0) + (_aboard select 1) > 0) then {_reinforce = +_aboard};" \n
                          "};" \n
