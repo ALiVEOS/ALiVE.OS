@@ -13489,7 +13489,7 @@ switch(_operation) do {
 
                     if((count _positionSeries) < _countProfiles) then {
                         for "_i" from 0 to _countProfiles -1 do {
-                            _position = _eventPosition getPos [random(DESTINATION_VARIANCE), random(360)];
+                            _position = [_logic, "deliveryHoldPoint", _eventPosition] call MAINCLASS;
                             _positionSeries set [_i, _position];
                         };
                     };
@@ -13520,7 +13520,7 @@ switch(_operation) do {
                 } forEach _transportProfiles;
 
                 {
-                    _position = _eventPosition getPos [random(DESTINATION_VARIANCE), random(360)];
+                    _position = [_logic, "deliveryHoldPoint", _eventPosition] call MAINCLASS;
                     _profileWaypoint = [_position, 1, "MOVE", "LIMITED", 2, [], "LINE"] call ALIVE_fnc_createProfileWaypoint;
 
                     _profile = [ALIVE_profileHandler, "getProfile", _x select 0] call ALIVE_fnc_profileHandler;
