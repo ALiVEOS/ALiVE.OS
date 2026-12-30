@@ -7695,9 +7695,17 @@ switch(_operation) do {
                                         private _hubRules = ["catalogueRules", [_hubModule]] call ALIVE_fnc_hub;
                                         private _hubAlso = createHashMapFromArray [["alsoClasses", _hubRules getOrDefault ["alsoClasses", []]], ["alsoGroups", _hubRules getOrDefault ["alsoGroups", []]]];
                                         _prRules = ["merge", [_prRules, _hubAlso]] call ALIVE_fnc_lists;
+                                        // a hub with a List or Only These of its own isn't cut by a tablet List left on its
+                                        // default, so what it lists isn't refused for that either (#1399). Aircraft are only
+                                        // listed where the tablet itself has them, so for those the tablet's List still counts
+                                        if (_hubRules getOrDefault ["ownList", false]) then {
+                                            private _air = [1, 2] apply { (_eventForceMakeup param [_x, [], [[]]]) select { private _c = if (_x isEqualType []) then { _x param [0, ""] } else { _x }; _c isEqualType "" && {_c isKindOf "Air"} } };
+                                            _blockedBy = ["blocked", [_prRules, [_requestID] + _air]] call ALIVE_fnc_PRCatalogueRules;
+                                            _prRules set ["kinds", []];
+                                        };
                                     };
                                 };
-                                _blockedBy = ["blocked", [_prRules, _eventForceMakeup]] call ALIVE_fnc_PRCatalogueRules;
+                                if (_blockedBy == "") then { _blockedBy = ["blocked", [_prRules, _eventForceMakeup]] call ALIVE_fnc_PRCatalogueRules };
                             };
                         };
 
