@@ -1462,7 +1462,9 @@ class FSM
                                          ""/*%FSM</CONDITION""">*/;
                                         action=/*%FSM<ACTION""">*/"switch (_task) do" \n
                                          "{" \n
-                                         "case ""LAND"" : { [_chopper,""GET OUT""] call ALiVE_fnc_landRemote;};" \n
+                                         "// a plain LAND, engine off: with the engine running the helicopter often took off again while men got out and in (#1410)." \n
+                                         "// Over open water it is still GET OUT, as before" \n
+                                         "case ""LAND"" : { [_chopper, [""LAND"", ""GET OUT""] select (surfaceIsWater getPosATL _h)] call ALiVE_fnc_landRemote; };" \n
                                          "case ""HOVER"" : {[[_chopper,[""STR_ALIVE_CS_MSG_25"",_callsign],""side""],""NEO_fnc_messageBroadcast"",true,false] spawn BIS_fnc_MP; };" \n
                                          "default {[_chopper,""LAND""] call ALiVE_fnc_landRemote; };" \n
                                          "};" \n
