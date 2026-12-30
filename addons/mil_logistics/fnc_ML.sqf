@@ -1367,6 +1367,21 @@ switch(_operation) do {
     };
     
     
+    case "deliveryHoldPoint": {
+        // Where the groups of a helicopter delivery gather and hold, and where men are put out when no player is near: a
+        // random point within DESTINATION_VARIANCE of the destination. Near a coast that could be in the water, or across
+        // it (an islet, the far side of a harbour), so the way there must be land too. 30 draws, else the destination
+        // itself. With a destination in the water only the point itself has to be land
+        private _dest = _args;
+        private _steps = [[0.25, 0.5, 0.75, 1], [1]] select (surfaceIsWater _dest);
+        _result = +_dest;
+        for "_i" from 1 to 30 do {
+            private _far = random DESTINATION_VARIANCE;
+            private _dir = random 360;
+            if ((_steps findIf { surfaceIsWater (_dest getPos [_far * _x, _dir]) }) < 0) exitWith { _result = _dest getPos [_far, _dir] };
+        };
+    };
+
     case "findNavigableWater": {
         // The nearest water a boat can use (at least 2 m deep) to a point: the point itself, then rings every
         // 25 m out to the given radius, about 50 m apart round each ring. [] when there's none. Unlike
@@ -12009,7 +12024,7 @@ switch(_operation) do {
                     };
                 };
 
-                [_event, "finalDestination", _eventPosition getPos [random(DESTINATION_VARIANCE), random(360)]] call ALIVE_fnc_hashSet;
+                [_event, "finalDestination", [_logic, "deliveryHoldPoint", _eventPosition] call MAINCLASS] call ALIVE_fnc_hashSet;
 
                 // Track assigned landing positions to prevent helis landing on top of each other
                 private _usedLandingPositions = [];
@@ -14228,7 +14243,7 @@ switch(_operation) do {
                                     private _vp = [ALIVE_profileHandler, "getProfile", _x] call ALIVE_fnc_profileHandler;
                                     if (!isNil "_vp" && {!(_vp select 2 select 1)}) then {
                                         private _at = _vp select 2 select 2;
-                                        _at = if ((_at distance2D _eventPosition) < 600 && {!surfaceIsWater _at}) then { [_at select 0, _at select 1, 0] } else { _eventPosition getPos [random DESTINATION_VARIANCE, random 360] };
+                                        _at = if ((_at distance2D _eventPosition) < 600 && {!surfaceIsWater _at}) then { [_at select 0, _at select 1, 0] } else { [_logic, "deliveryHoldPoint", _eventPosition] call MAINCLASS };
                                         [_infantryProfile, _vp] call ALIVE_fnc_removeProfileVehicleAssignment;
                                         [_infantryProfile, "position", _at] call ALIVE_fnc_profileEntity;
                                         // each man's own place too: stored in the helicopter, it keeps the height he had there, and the group came
@@ -14825,7 +14840,7 @@ switch(_operation) do {
                     };
                 };
 
-                [_event, "finalDestination", _eventPosition getPos [random(DESTINATION_VARIANCE), random(360)]] call ALIVE_fnc_hashSet;
+                [_event, "finalDestination", [_logic, "deliveryHoldPoint", _eventPosition] call MAINCLASS] call ALIVE_fnc_hashSet;
 
                 private _paradropHeight = PARADROP_HEIGHT;
 
@@ -18498,7 +18513,7 @@ switch(_operation) do {
                     private ["_position","_inCargo","_cargoProfileID","_cargoProfile"];
 
                     _inCargo = +(_vehicleProfile select 2 select 9); // a copy: releasing each group takes it out of the list
-                    _position = _eventPosition getPos [random(DESTINATION_VARIANCE), random(360)];
+                    _position = [_logic, "deliveryHoldPoint", _eventPosition] call MAINCLASS;
 
                     if(count _inCargo > 0) then {
                         {
