@@ -2,7 +2,7 @@ version=54;
 center[]={0,0,0};
 class items
 {
-	items=20;
+	items=21;
 	class Item0
 	{
 		dataType="Logic";
@@ -681,10 +681,63 @@ class items
 		type="ALiVE_sup_logistics_hub";
 		class CustomAttributes
 		{
-			nAttributes=0;
+			nAttributes=1;
+			class Attribute0
+			{
+				property="ALiVE_sup_logistics_hub_hub_side";
+				expression="_this setVariable ['hub_side',_value,true];";
+				class Value
+				{
+					class data
+					{
+						singleType="STRING";
+						value="GUER";
+					};
+				};
+			};
 		};
 	};
 	class Item18
+	{
+		dataType="Logic";
+		class PositionInfo
+		{
+			position[]={60,0,-30};
+		};
+		id=18;
+		type="ALiVE_mil_logistics";
+		class CustomAttributes
+		{
+			nAttributes=2;
+			class Attribute0
+			{
+				property="ALiVE_mil_logistics_persistent";
+				expression="_this setVariable ['persistent',_value,true];";
+				class Value
+				{
+					class data
+					{
+						singleType="STRING";
+						value="true";
+					};
+				};
+			};
+			class Attribute1
+			{
+				property="ALiVE_mil_logistics_reinforceThresholdTyped";
+				expression="_this setVariable ['reinforceThresholdTyped',_value,true];";
+				class Value
+				{
+					class data
+					{
+						singleType="STRING";
+						value="0";
+					};
+				};
+			};
+		};
+	};
+	class Item19
 	{
 		dataType="Marker";
 		position[]={2427,0,-5945};
@@ -695,9 +748,9 @@ class items
 		b=3801;
 		colorName="ColorEAST";
 		alpha=0.5;
-		id=18;
+		id=19;
 	};
-	class Item19
+	class Item20
 	{
 		dataType="Marker";
 		position[]={-109,0,-53};
@@ -707,18 +760,18 @@ class items
 		a=1;
 		b=1;
 		colorName="ColorBlack";
-		id=19;
+		id=20;
 	};
 };
 class connections
 {
 	class LinkIDProvider
 	{
-		nextID=7;
+		nextID=8;
 	};
 	class Links
 	{
-		items=7;
+		items=8;
 		class Item0
 		{
 			linkID=0;
@@ -784,6 +837,16 @@ class connections
 			linkID=6;
 			item0=17;
 			item1=10;
+			class CustomData
+			{
+				type="Sync";
+			};
+		};
+		class Item7
+		{
+			linkID=7;
+			item0=18;
+			item1=2;
 			class CustomData
 			{
 				type="Sync";

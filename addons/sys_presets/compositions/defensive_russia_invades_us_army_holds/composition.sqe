@@ -2,7 +2,7 @@ version=54;
 center[]={0,0,0};
 class items
 {
-	items=15;
+	items=16;
 	class Item0
 	{
 		dataType="Logic";
@@ -526,6 +526,33 @@ class items
 	};
 	class Item14
 	{
+		dataType="Logic";
+		class PositionInfo
+		{
+			position[]={60,0,-30};
+		};
+		id=14;
+		type="ALiVE_mil_logistics";
+		class CustomAttributes
+		{
+			nAttributes=1;
+			class Attribute0
+			{
+				property="ALiVE_mil_logistics_reinforceThresholdTyped";
+				expression="_this setVariable ['reinforceThresholdTyped',_value,true];";
+				class Value
+				{
+					class data
+					{
+						singleType="STRING";
+						value="0";
+					};
+				};
+			};
+		};
+	};
+	class Item15
+	{
 		dataType="Marker";
 		position[]={33,0,-53};
 		name="NATO_AREA";
@@ -535,18 +562,18 @@ class items
 		b=1300;
 		colorName="ColorWEST";
 		alpha=0.5;
-		id=14;
+		id=15;
 	};
 };
 class connections
 {
 	class LinkIDProvider
 	{
-		nextID=6;
+		nextID=7;
 	};
 	class Links
 	{
-		items=6;
+		items=7;
 		class Item0
 		{
 			linkID=0;
@@ -602,6 +629,16 @@ class connections
 			linkID=5;
 			item0=12;
 			item1=10;
+			class CustomData
+			{
+				type="Sync";
+			};
+		};
+		class Item6
+		{
+			linkID=6;
+			item0=14;
+			item1=2;
 			class CustomData
 			{
 				type="Sync";
