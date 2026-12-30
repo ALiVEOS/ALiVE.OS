@@ -579,6 +579,8 @@ if (
             private _spawnCost = 1;
 
             if ((_profileData select 5) == "entity") then {
+                // not next to an enemy player, or in front of one (#1393)
+                [_coordinator,"lastLook",_profileToSpawn] call ALiVE_fnc_profileActivationCoordinator;
                 [_profileToSpawn,"spawn"] spawn ALiVE_fnc_profileEntity;
 
                 // The men, plus each vehicle the group brings out with it.

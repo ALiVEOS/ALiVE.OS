@@ -303,6 +303,9 @@ private _fnc_activateAsInfantry = {
             [_x, "setActiveCommand", ["ALIVE_fnc_garrison", "spawn", [_guardRadius, "true", _center, "", 1, (_guardPatrolPercentage min 1), _garrisonPatrolBehaviour, _garrisonPatrolSpeed, _preferredGarrisonPositions, true, _size, false, _logic getVariable ["ALiVE_fieldworkGarrison", false]]]] call ALIVE_fnc_profileEntity;
             [_x, "homeCluster", _cluster] call ALiVE_fnc_hashSet;
             _activeIDs pushBack ([_x, "profileID"] call ALiVE_fnc_hashGet);
+            // it walks to its building, so the spawner may start it further off when a player is near (#1393)
+            if (isNil "ALiVE_reserveWoken") then { ALiVE_reserveWoken = createHashMap };
+            ALiVE_reserveWoken set [[_x, "profileID"] call ALiVE_fnc_hashGet, time];
         };
     } forEach _profiles;
 

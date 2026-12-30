@@ -11,7 +11,8 @@ the resulting queues.
 
 "approach" looks after waiting enemy groups that are on their way to a player:
 they go first, a quiet group makes room for them, and none of them walks up to a
-player while it is still virtual (#1393).
+player while it is still virtual (#1393). "lastLook" moves one that is about to
+appear next to a player, or in front of one, back out of sight.
 
 Parameters:
 HashMap - Coordinator instance, or nil for create
@@ -49,6 +50,13 @@ Jman
 #define ROOM_LOOKS 5
 // with a long queue the look is spread over several frames, this many waiting groups in each
 #define APPROACH_BATCH 15
+
+// the last look when spawning: nearer to a player than this it is moved back, and up to LOOK_VIEW when they would see it appear
+#define LOOK_CLOSE 200
+#define LOOK_VIEW 400
+#define LOOK_ANGLE 75
+// room around the new place, in metres
+#define LOOK_ROOM 1.5
 
 params [
     "_logic",
@@ -537,6 +545,134 @@ switch (_operation) do {
         };
     };
 
+    // The last look when spawning (#1393). A player who walks or drives towards a waiting group, a reserve that wakes in the next
+    // building or new insurgents could still make a group appear a few metres from somebody. An enemy group about to come in
+    // that close, or closer than LOOK_VIEW in front of a player, is moved back out of sight and keeps its orders. One search,
+    // a few places, only the players near it. On open ground it comes in at the furthest place found, so it never has to wait.
+    // Returns whether it was moved. _args: the profile
+    case "lastLook": {
+        _result = false;
+        private _data = _args select 2;
+        private _position = +(_data select 2);
+        _position set [2,_position param [2,0]];
+        if ((_data select 5) != "entity" || {_data select 30} || {!((_data select 3) in ["EAST","WEST","GUER"])}) exitWith {};
+        private _woken = missionNamespace getVariable ["ALiVE_reserveWoken",createHashMap];
+        private _isWoken = _woken deleteAt (_data select 4);
+
+        private _near = ((allPlayers - entities "HeadlessClient_F")
+            + (ALiVE_SpawnSources select { _x isEqualType objNull && {_x getVariable ["ALiVE_fairShareSource",false]} }))
+            select { alive _x && {_x distance2D _position < 2 * LOOK_VIEW} && { private _in = vehicle _x; !(_in isKindOf "Air" && {((getPos _in) select 2) > 10}) } };
+        private _side = [_data select 3] call ALIVE_fnc_sideTextToObject;
+        private _foes = _near select { _x distance2D _position < LOOK_VIEW && {((side group _x) getFriend _side) < 0.6} };
+        if (_foes isEqualTo []) exitWith {};
+
+        // Left where they are: anyone in the air, on water, in a vehicle or carried, a task's wave, a delivery, an ambush, a roadblock, guards
+        // at their post, and a group standing where it was placed with no orders. A reserve that has just been woken walks to its
+        // building anyway, so it can start further off. So can a patrol whose round is wide enough to take in where it was
+        private _startedAt = diag_tickTime;
+        private _commands = (_data select 26) + (_data select 27);
+        // a route that is still being worked out counts as one
+        private _noRoute = (_data select 16) isEqualTo [] && {(_data param [34,[]]) isEqualTo []};
+        if (
+            (_position param [2,0]) > 2 || {surfaceIsWater _position} || {(_data select 8) isNotEqualTo []} || {(_data select 9) isNotEqualTo []} || {(_data select 28) isNotEqualTo []} ||
+            {([_args,"simProtectUntil",-1] call ALiVE_fnc_hashGet) > time} ||
+            {(_data select 33) isEqualTo true && {([_args,"busyReason",""] call ALiVE_fnc_hashGet) in ["logistics","post","roadblock"]}} ||
+            {(_data param [35,false]) isEqualTo true} ||
+            {isNil "_isWoken" && {
+                (_noRoute && {_commands isEqualTo []}) || {
+                    _commands findIf {
+                        private _name = toLower (_x param [0,"",[""]]);
+                        "garrison" in _name || {"ambush" in _name} || {_noRoute && {"ambientmovement" in _name} && {
+                            private _round = _x param [2,0];
+                            if (_round isEqualType []) then { _round = _round param [0,0] };
+                            !(_round isEqualType 0) || {_round < LOOK_CLOSE}
+                        }}
+                    } > -1
+                }
+            }}
+        ) exitWith {};
+
+        // clear line from this player's eyes to a place, or to 10 m either side of it
+        private _fnc_clear = {
+            params ["_player","_place"];
+            private _eyes = eyePos _player;
+            private _across = (_player getDir _place) + 90;
+            [_place,_place getPos [10,_across],_place getPos [10,_across + 180]] findIf {
+                private _at = AGLToASL [_x select 0,_x select 1,1.7];
+                !(terrainIntersectASL [_eyes,_at]) && {!(lineIntersects [_eyes,_at,vehicle _player])}
+            } > -1
+        };
+        // nothing solid close by: trees and rocks from the map, and walls and buildings of any size by two lines across
+        private _fnc_hasRoom = {
+            params ["_at"];
+            (nearestTerrainObjects [_at,["TREE","SMALL TREE","ROCK","ROCKS","WALL","FENCE","HOUSE","BUILDING"],LOOK_ROOM,false,true]) isEqualTo [] &&
+            {
+                [0,90] findIf {
+                    private _one = _at getPos [LOOK_ROOM,_x];
+                    private _two = _at getPos [LOOK_ROOM,_x + 180];
+                    lineIntersects [AGLToASL [_one select 0,_one select 1,1],AGLToASL [_two select 0,_two select 1,1]]
+                } == -1
+            }
+        };
+        _foes = (_foes apply { [_x distance2D _position,_x] });
+        private _distance = selectMin (_foes apply { _x select 0 });
+        private _player = (_foes select (_foes findIf { (_x select 0) == _distance })) select 1;
+        private _tooClose = _distance < LOOK_CLOSE;
+        if (!_tooClose && {
+            _foes findIf {
+                private _dir = (_x select 1) getRelDir _position;
+                (!isNull objectParent (_x select 1) || {_dir < LOOK_ANGLE} || {_dir > 360 - LOOK_ANGLE}) && {[_x select 1,_position] call _fnc_clear}
+            } == -1
+        }) exitWith { ALiVE_lastLook = [_data select 4,round _distance,-1,false,(diag_tickTime - _startedAt) * 1000] };
+
+        // away from the nearest player first, then to the sides
+        private _from = if (_distance < 1) then { random 360 } else { _player getDir _position };
+        private _rings = if (_tooClose) then { [220,260,300] } else { [_distance,_distance + 40,_distance + 80] };
+        private _middle = getPosATL _player;
+        private _place = [];
+        private _tight = [];    // out of sight, but with something close by
+        private _best = [];
+        private _bestAt = 0;
+        {
+            private _turn = _x;
+            {
+                private _try = _middle getPos [_x,_from + _turn];
+                private _least = selectMin (_near apply { _x distance2D _try });
+                if (
+                    _least >= LOOK_CLOSE && {!surfaceIsWater _try} &&
+                    // the same side of the water, and not inside anything
+                    {!surfaceIsWater ((_try vectorAdd _position) vectorMultiply 0.5)} &&
+                    {!(lineIntersects [AGLToASL [_try select 0,_try select 1,20],AGLToASL [_try select 0,_try select 1,0.3]])}
+                ) then {
+                    if (_near findIf { _x distance2D _try < 2 * LOOK_VIEW && {[_x,_try] call _fnc_clear} } == -1) exitWith {
+                        if ([_try] call _fnc_hasRoom) then { _place = _try } else { if (_tight isEqualTo []) then { _tight = _try } };
+                    };
+                    if (_least > _bestAt) then { _best = _try; _bestAt = _least };
+                };
+                if (_place isNotEqualTo []) exitWith {};
+            } forEach _rings;
+            if (_place isNotEqualTo []) exitWith {};
+        } forEach [0,30,-30,60,-60,90,-90];
+
+        if (_place isEqualTo []) then { _place = _tight };
+        private _hidden = _place isNotEqualTo [];
+        // nothing out of sight: the furthest place if it was too close, else it is as well off where it is
+        if (!_hidden && {_tooClose}) then { _place = _best };
+        if (_place isNotEqualTo []) then {
+            _result = true;
+            _place = [_place select 0,_place select 1,0];
+            [_args,"position",_place] call ALiVE_fnc_profileEntity;
+            [_args,"mergePositions"] call ALiVE_fnc_profileEntity;
+            [_args,"hasSimulated",true] call ALiVE_fnc_hashSet;
+        };
+        // for the log and the tests: group, distance it had, distance it has, out of sight, milliseconds
+        ALiVE_lastLook = [_data select 4,round _distance,[-1,round (_player distance2D ([_place,_position] select (_place isEqualTo [])))] select _result,_hidden,(diag_tickTime - _startedAt) * 1000];
+        if (_result) then {
+            ["ALiVE_fnc_profileActivationCoordinator - %1 was about to spawn %2 m from a player and spawns %3 m away instead, %4",
+                _data select 4, round _distance, ALiVE_lastLook select 2, ["in the open, as there is no cover","out of sight"] select _hidden] call ALiVE_fnc_dump;
+        };
+    };
+
     case "hasClaim": {
         _result = !isNil {(_logic get "claimCounts") get _args};
     };
@@ -560,6 +696,7 @@ switch (_operation) do {
         _logic set ["approachLook", []];
         ALiVE_approachHold = createHashMap;
         ALiVE_madeRoom = createHashMap;
+        ALiVE_reserveWoken = createHashMap;
 
         (_logic get "claimState") params [
             "_activators",
