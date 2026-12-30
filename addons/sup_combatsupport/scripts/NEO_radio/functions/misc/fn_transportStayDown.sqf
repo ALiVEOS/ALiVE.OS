@@ -35,9 +35,9 @@ while { call _fnc_mine && {time < _until} && {_tries < 4} } do {
             waitUntil { sleep 0.5; !(call _fnc_mine) || {time - _t > 3 && {(_chopper distance2D _spot) < 60}} || {time - _t > 40} };
         };
         if (call _fnc_mine && {call _fnc_ownPilot}) then { [_chopper, _mode] call ALiVE_fnc_landRemote };
-        // down again; or, after 20 s, still not on its way down; or a minute gone
+        // down again; or, after 20 s, still up and not on its way down (close to the ground it slows down to land); or a minute gone
         _t = time;
-        waitUntil { sleep 0.1; !(call _fnc_mine) || {time - _t > 1 && {isTouchingGround _chopper}} || {time - _t > 20 && {((velocity _chopper) select 2) > -0.5}} || {time - _t > 60} };
+        waitUntil { sleep 0.1; !(call _fnc_mine) || {time - _t > 1 && {isTouchingGround _chopper}} || {time - _t > 20 && {((velocity _chopper) select 2) > -0.5} && {((getPos _chopper) select 2) > 8}} || {time - _t > 60} };
         _again = !isTouchingGround _chopper;
         if (!_again && {call _fnc_mine}) then { ["ALiVE Combat Support - %1 is on the ground again, %2 m from where it stood", _callsign, round (_chopper distance2D _spot)] call ALiVE_fnc_dump };
         _until = time + 10;
