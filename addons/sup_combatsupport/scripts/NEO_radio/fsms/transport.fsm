@@ -313,6 +313,8 @@ class FSM
                         name = "_";
                         itemno = 5;
                         init = /*%FSM<STATEINIT""">*/"[_chopper,""NONE""] call ALiVE_fnc_landRemote;" \n
+                         "// each order has a number, so what watches over an older one knows it's over (NEO_fnc_transportStayDown)" \n
+                         "_chopper setVariable [""NEO_radioOrderRun"", (_chopper getVariable [""NEO_radioOrderRun"", 0]) + 1];" \n
                          "_speechSaid = false;" \n
                          "_speechSaidSmoke = false;" \n
                          "// Route round known enemy (A. Ares on Discord, 4 Nov): with turns to fly, the task waits as LEGS while" \n
@@ -1505,6 +1507,7 @@ class FSM
                          "    case ""HOVER"" : {[[_chopper,[""STR_ALIVE_CS_MSG_26"",_callsign],""side""],""NEO_fnc_messageBroadcast"",true,false] spawn BIS_fnc_MP; };" \n
                          "    default { [[_chopper,[""STR_ALIVE_CS_MSG_27"",_callsign],""side""],""NEO_fnc_messageBroadcast"",true,false] spawn BIS_fnc_MP; };" \n
                          "};" \n
+                         "if (_task == ""LAND"") then { [_chopper, _chopper getVariable [""NEO_radioOrderRun"", 0], _callsign] spawn NEO_fnc_transportStayDown };" \n
                          ""/*%FSM</STATEINIT""">*/;
                         precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
                         class Links

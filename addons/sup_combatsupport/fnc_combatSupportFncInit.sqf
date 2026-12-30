@@ -107,6 +107,8 @@ NEO_fnc_driverStranger = compile preprocessFileLineNumbers "x\alive\addons\sup_c
 NEO_fnc_driverSeatBack = compile preprocessFileLineNumbers "x\alive\addons\sup_combatsupport\scripts\NEO_radio\functions\misc\fn_driverSeatBack.sqf";
 NEO_fnc_pilotAway = compile preprocessFileLineNumbers "x\alive\addons\sup_combatsupport\scripts\NEO_radio\functions\misc\fn_pilotAway.sqf";
 NEO_fnc_pilotSeatWatch = compile preprocessFileLineNumbers "x\alive\addons\sup_combatsupport\scripts\NEO_radio\functions\misc\fn_pilotSeatWatch.sqf";
+// a transport helicopter that takes off again by itself after landing (#1410)
+NEO_fnc_transportStayDown = compile preprocessFileLineNumbers "x\alive\addons\sup_combatsupport\scripts\NEO_radio\functions\misc\fn_transportStayDown.sqf";
 NEO_fnc_transportInsertionHold = compile preprocessFileLineNumbers "x\alive\addons\sup_combatsupport\scripts\NEO_radio\functions\misc\fn_transportInsertionHold.sqf";
 NEO_fnc_transportMedevac = compile preprocessFileLineNumbers "x\alive\addons\sup_combatsupport\scripts\NEO_radio\functions\misc\fn_transportMedevac.sqf";
 NEO_fnc_transportParadrop = compile preprocessFileLineNumbers "x\alive\addons\sup_combatsupport\scripts\NEO_radio\functions\misc\fn_transportParadrop.sqf";
