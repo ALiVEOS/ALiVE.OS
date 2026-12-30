@@ -199,6 +199,7 @@ switch (_a) do {
                     _x params ["_k", "_x2", "_y2", "_drop"];
                     private _owner = _cells getOrDefault [_k, ""];
                     if (_owner != "" && {(_owner select [0, 7]) != "crater:"}) exitWith { _tier = 1; _note pushBack "across a trench" };
+                    if (["holds", [round (_x2 / _cell), round (_y2 / _cell)]] call ALiVE_fnc_earthworksGround) exitWith { _tier = 1; _note pushBack "across an Earthworks trench" };
                     // from the ground as it was, not as a crater already here has dug it
                     private _rec = ALiVE_craters_points getOrDefault [_k, []];
                     private _h = if (_rec isEqualTo []) then { getTerrainHeightASL [_x2, _y2] } else { _rec select 2 };

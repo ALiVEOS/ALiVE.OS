@@ -1502,6 +1502,13 @@ class crossesSea
 	ALIVE_RECOMPILE;
 };
 
+class earthworksGround
+{
+	file = "\x\alive\addons\x_lib\functions\map\fnc_earthworksGround.sqf";
+	ext = ".sqf";
+	ALIVE_RECOMPILE;
+};
+
 class findFlatArea
 {
 	file = "\x\alive\addons\x_lib\functions\map\fnc_findFlatArea.sqf";

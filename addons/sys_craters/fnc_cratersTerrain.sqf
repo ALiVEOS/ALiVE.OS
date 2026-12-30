@@ -98,6 +98,8 @@ switch (_operation) do {
                 };
             };
             private _t = diag_tickTime;
+            // points the Earthworks mod holds stay as they are, and it learns the rest
+            _list = ["send", _list] call ALiVE_fnc_earthworksGround;
             setTerrainHeight [_list, false];
             if (_debug) then { ["ALiVE Persistent Craters - ground block %1: %2 points in %3 ms", _x, count _list, ((diag_tickTime - _t) * 1000) toFixed 2] call ALiVE_fnc_dump };
             if (canSuspend) then { sleep 0.05 };

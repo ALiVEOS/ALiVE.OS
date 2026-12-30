@@ -23,7 +23,7 @@ A site is refused, with the reason in the RPT, when any of these is true:
 - a building is within 12 m, a road within 10 m, or it's on an airfield
 - the ground falls more than 1.5 m across the line or 3 m along it
 - anything that isn't part of the map stands in it (an object, a unit, a mine)
-- another commander's trench already holds one of its vertices
+- another commander's trench, or one of the Earthworks mod, already holds one of its vertices
 - a player is within the profile spawn radius (so nobody sees the ground drop)
 
 What it is lined with comes from CfgALiVETrenchPieces, every class whose mod is
@@ -205,6 +205,7 @@ switch (_operation) do {
                     // any vertex in the band, cut or not: a crater already below the floor here would leave a hump
                     // when it fills back in
                     private _owner = _cells getOrDefault [_k, ""];
+                    if (_owner == "" && {["holds", [_i, _j]] call ALiVE_fnc_earthworksGround}) then { _owner = "Earthworks" };
                     if (_owner != "" && {_owner != _oid} && {_share == "" || {(_owner find _share) != 0}}) then { _claimed = _owner };
                     if ((_h - _target) > 0.01) then {
                         if (surfaceIsWater _v || {_target < (_sea + 0.5)}) then { _wet = true };
@@ -391,6 +392,7 @@ switch (_operation) do {
         // the game's own command when it isn't, in slabs of the same vertices every time, a frame apart, rows
         // first so a slab is a strip of ground
         private _sorted = [_points, [], { (_x select 1) * 1e6 + (_x select 0) }, "ASCEND"] call BIS_fnc_sortBy;
+        _sorted = ["send", _sorted] call ALiVE_fnc_earthworksGround;
         if (!isNil "TerrainLib_fnc_setTerrainHeight") then {
             [_sorted, false] call TerrainLib_fnc_setTerrainHeight;
         } else {
@@ -602,6 +604,7 @@ switch (_operation) do {
                     if (_t < 1e8 && {abs (_h - _t) > 0.01}) then {
                         private _k = format ["%1_%2", _i, _j];
                         private _owner = _cells getOrDefault [_k, ""];
+                        if (_owner == "" && {["holds", [_i, _j]] call ALiVE_fnc_earthworksGround}) then { _owner = "Earthworks" };
                         if (_owner != "" && {_owner != _oid}) then { _claimed = _owner };
                         if (surfaceIsWater _v || {_t < (_sea + 0.5)}) then { _wet = true };
                         _points pushBack [_v select 0, _v select 1, _t];
@@ -690,6 +693,7 @@ switch (_operation) do {
         };
         // the ground first, then everything reads it
         private _points = [_plan get "points", [], { (_x select 1) * 1e6 + (_x select 0) }, "ASCEND"] call BIS_fnc_sortBy;
+        _points = ["send", _points] call ALiVE_fnc_earthworksGround;
         if (!isNil "TerrainLib_fnc_setTerrainHeight") then { [_points, false] call TerrainLib_fnc_setTerrainHeight } else {
             for "_i" from 0 to (count _points - 1) step 64 do { isNil { setTerrainHeight [_points select [_i, 64], false] }; if (canSuspend) then { sleep 0.05 } };
         };
@@ -1170,6 +1174,7 @@ switch (_operation) do {
         private _orig = _record get "orig";
         private _slab = missionNamespace getVariable ["ALiVE_OPCOM_trenchSlab", 64];
         private _sorted = [_orig, [], { (_x select 1) * 1e6 + (_x select 0) }, "ASCEND"] call BIS_fnc_sortBy;
+        _sorted = ["send", _sorted] call ALiVE_fnc_earthworksGround;
         if (!isNil "TerrainLib_fnc_setTerrainHeight") then {
             [_sorted, false] call TerrainLib_fnc_setTerrainHeight;
         } else {
