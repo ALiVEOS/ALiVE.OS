@@ -571,13 +571,13 @@
     <Russian>По умолчанию выключено. Работает для солдат, созданных рядом с игроками, а не для дальних групп, которые ALiVE только моделирует.</Russian>
 </Key>
 <Key ID="STR_ALIVE_AISKILL_HDR_EASIER">
-    <English>EASIER ENEMIES</English>
-    <Chinesesimp>更容易对付的敌人</Chinesesimp>
-    <Chinese>更容易對付的敵人</Chinese>
-    <Spanish>ENEMIGOS MÁS FÁCILES</Spanish>
-    <French>ENNEMIS PLUS FACILES</French>
-    <Portuguese>INIMIGOS MAIS FÁCEIS</Portuguese>
-    <Russian>ОСЛАБЛЕННЫЕ ВРАГИ</Russian>
+    <English>ENEMY AIM AND TOUGHNESS</English>
+    <Chinesesimp>敌人的射击精度与耐打程度</Chinesesimp>
+    <Chinese>敵人的射擊精準度與耐打程度</Chinese>
+    <Spanish>PUNTERÍA Y RESISTENCIA DE LOS ENEMIGOS</Spanish>
+    <French>PRÉCISION ET RÉSISTANCE DES ENNEMIS</French>
+    <Portuguese>PONTARIA E RESISTÊNCIA DOS INIMIGOS</Portuguese>
+    <Russian>МЕТКОСТЬ И ЖИВУЧЕСТЬ ВРАГОВ</Russian>
 </Key>
 <Key ID="STR_ALIVE_AISKILL_EASIER_APPLY">
     <English>Applies To:</English>
@@ -589,13 +589,13 @@
     <Russian>Для кого:</Russian>
 </Key>
 <Key ID="STR_ALIVE_AISKILL_EASIER_APPLY_COMMENT">
-    <English>Chooses which soldiers are easier to fight. Only factions you've given a skill level above are included. Enemies of the players: only soldiers who are hostile to the players. All factions in a skill level: friendly soldiers as well. Nobody (off): turns this section off. Players, civilians and AI soldiers in a group led by a player are never changed.</English>
-    <Chinesesimp>选择哪些士兵更容易对付。只包括你在上面设了技能等级的派系。玩家的敌人：只有与玩家敌对的士兵。所有已设技能等级的派系：友方士兵也包括在内。无（关闭）：关闭本节。玩家、平民以及由玩家带领的小组中的 AI 士兵不会受到影响。</Chinesesimp>
-    <Chinese>選擇哪些士兵更容易對付。只包括你在上方設了技能等級的派系。玩家的敵人：只有與玩家敵對的士兵。所有已設技能等級的派系：友方士兵也包括在內。無（關閉）：關閉本節。玩家、平民以及由玩家帶領的小隊中的 AI 士兵不會受到影響。</Chinese>
-    <Spanish>Elige qué soldados son más fáciles de combatir. Solo se incluyen las facciones a las que has dado un nivel de habilidad arriba. Enemigos de los jugadores: solo los soldados hostiles a los jugadores. Todas las facciones con nivel de habilidad: también los soldados amigos. Nadie (desactivado): desactiva esta sección. Los jugadores, los civiles y los soldados de la IA en un grupo liderado por un jugador no cambian nunca.</Spanish>
-    <French>Choisit quels soldats sont plus faciles à combattre. Seules les factions auxquelles vous avez donné un niveau de compétence ci-dessus sont concernées. Ennemis des joueurs: seulement les soldats hostiles aux joueurs. Toutes les factions avec un niveau de compétence: les soldats amis aussi. Personne (désactivé): désactive cette section. Les joueurs, les civils et les soldats de l'IA dans un groupe mené par un joueur ne changent jamais.</French>
-    <Portuguese>Escolhe quais soldados são mais fáceis de enfrentar. Só entram as facções às quais você deu um nível de habilidade acima. Inimigos dos jogadores: só os soldados hostis aos jogadores. Todas as facções com nível de habilidade: também os soldados amigos. Ninguém (desativado): desliga esta seção. Os jogadores, os civis e os soldados da IA em um grupo liderado por um jogador nunca mudam.</Portuguese>
-    <Russian>Выберите, с какими солдатами будет легче сражаться. Учитываются только фракции, которым вы выше задали уровень навыка. «Врагов игроков»: только солдаты, враждебные игрокам. «Всех фракций с уровнем навыка»: дружественные солдаты тоже. «Ни для кого (выкл.)»: этот раздел выключен. Игроки, гражданские и солдаты ИИ в группе под командованием игрока никогда не меняются.</Russian>
+    <English>Chooses which soldiers these settings change. Only factions you've given a skill level above are included. Enemies of the players: only soldiers who are hostile to the players. All factions in a skill level: friendly soldiers as well. Nobody (off): turns this section off. Players, civilians and AI soldiers in a group led by a player are never changed.</English>
+    <Chinesesimp>选择这些设置会改变哪些士兵。只包括你在上面设了技能等级的派系。玩家的敌人：只有与玩家敌对的士兵。所有已设技能等级的派系：友方士兵也包括在内。无（关闭）：关闭本节。玩家、平民以及由玩家带领的小组中的 AI 士兵不会受到影响。</Chinesesimp>
+    <Chinese>選擇這些設定會改變哪些士兵。只包括你在上方設了技能等級的派系。玩家的敵人：只有與玩家敵對的士兵。所有已設技能等級的派系：友方士兵也包括在內。無（關閉）：關閉本節。玩家、平民以及由玩家帶領的小隊中的 AI 士兵不會受到影響。</Chinese>
+    <Spanish>Elige a qué soldados afectan estos ajustes. Solo se incluyen las facciones a las que has dado un nivel de habilidad arriba. Enemigos de los jugadores: solo los soldados hostiles a los jugadores. Todas las facciones con nivel de habilidad: también los soldados amigos. Nadie (desactivado): desactiva esta sección. Los jugadores, los civiles y los soldados de la IA en un grupo liderado por un jugador no cambian nunca.</Spanish>
+    <French>Choisit quels soldats ces réglages modifient. Seules les factions auxquelles vous avez donné un niveau de compétence ci-dessus sont concernées. Ennemis des joueurs: seulement les soldats hostiles aux joueurs. Toutes les factions avec un niveau de compétence: les soldats amis aussi. Personne (désactivé): désactive cette section. Les joueurs, les civils et les soldats de l'IA dans un groupe mené par un joueur ne changent jamais.</French>
+    <Portuguese>Escolhe quais soldados estas configurações alteram. Só entram as facções às quais você deu um nível de habilidade acima. Inimigos dos jogadores: só os soldados hostis aos jogadores. Todas as facções com nível de habilidade: também os soldados amigos. Ninguém (desativado): desliga esta seção. Os jogadores, os civis e os soldados da IA em um grupo liderado por um jogador nunca mudam.</Portuguese>
+    <Russian>Выберите, на каких солдат влияют эти настройки. Учитываются только фракции, которым вы выше задали уровень навыка. «Врагов игроков»: только солдаты, враждебные игрокам. «Всех фракций с уровнем навыка»: дружественные солдаты тоже. «Ни для кого (выкл.)»: этот раздел выключен. Игроки, гражданские и солдаты ИИ в группе под командованием игрока никогда не меняются.</Russian>
 </Key>
 <Key ID="STR_ALIVE_AISKILL_EASIER_APPLY_ENEMIES">
     <English>Enemies of the players</English>

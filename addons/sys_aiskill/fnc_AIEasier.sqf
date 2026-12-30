@@ -97,7 +97,7 @@ switch (_operation) do {
         // nothing to give: whoever had something from an earlier start loses it
         if (_names isEqualTo []) exitWith { if (_before isNotEqualTo []) then { ["ALiVE_easier_refresh", []] call CBA_fnc_globalEvent } };
 
-        ["ALiVE AI Skill: Easier Enemies is on for %1 (%2). Each faction's bullet scatter, toughness (-1: unchanged) and medical supplies: %3",
+        ["ALiVE AI Skill: Enemy Aim and Toughness is on for %1 (%2). Each faction's bullet scatter, toughness (-1: unchanged) and medical supplies: %3",
             _names, ["enemies of the players", "all factions in a skill level"] select _everyone, _values] call ALiVE_fnc_dump;
 
         if (_everyone) then {
