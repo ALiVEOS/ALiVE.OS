@@ -3798,7 +3798,7 @@ switch (_operation) do {
             "_pendingPins", "_pinsCached", "_cachedPinLists", "_pinIndicesByCell", "_effectivePinLists", "_affectedPinIndices", "_newPins", "_pinRows", "_cellsByObjectiveIndex",
             "_objectiveIndicesByCell", "_coverRows", "_near4", "_reusePocket", "_nearbyCells", "_a1", "_seen", "_comp", "_around",
             "_patchAt", "_seedCell", "_patchSide", "_flips", "_t2", "_edgeDataChanged", "_squareTemplates", "_dirtyRows", "_dirtySquares",
-            "_tq", "_runsByRow", "_ownershipRuns", "_edgePiecesBySide", "_edgeTriangles", "_tr", "_orderedFrontSquares", "_mixed", "_contourCache",
+            "_outerChunks", "_outerPlaces", "_outerCount", "_tq", "_runsByRow", "_ownershipRuns", "_edgePiecesBySide", "_edgeTriangles", "_tr", "_orderedFrontSquares", "_mixed", "_contourCache",
             "_contourCells", "_contourOwners", "_opposingSidesByLine", "_sideNo", "_sd", "_v", "_contourMargins", "_contourInput", "_priorContour",
             "_reuseContour", "_adj", "_pt", "_acr", "_add", "_chains", "_walkKeys", "_walkNo", "_walkRound",
             "_walkAt", "_ch", "_chain", "_chainNo", "_part", "_at", "_l", "_la", "_closed",
@@ -4856,6 +4856,11 @@ switch (_operation) do {
                 if (count _gridState < 19) then { _gridState set [18, _squareTemplates] };
                 _dirtyRows = createHashMap;
                 _dirtySquares = createHashMap;
+                // the strip between the outermost cell centres and the map's edge (#1382), in pieces of 8 cells along each side of
+                // the map (0 left, 1 right, 2 bottom, 3 top): the ones to work out again
+                _outerChunks = createHashMap;
+                _outerCount = ceil ((_gridWidth - 1) / 8);
+                if (_rebuildGrid) then { for "_piece" from 0 to (4 * _outerCount - 1) do { _outerChunks set [_piece, true] } };
                 if (_rebuildGrid) then { _cellCount } else { 0 }
             }, {
                 if (_itemNo mod _gridWidth < _gridWidth - 1 && {_itemNo < _cellCount - _gridWidth}) then { _dirtySquares set [_itemNo, true] };
@@ -4872,6 +4877,16 @@ switch (_operation) do {
                 if (_cellRow > 0) then {
                     if (_cellColumn < _gridWidth - 1) then { _dirtySquares set [_x - _gridWidth, true] };
                     if (_cellColumn > 0) then { _dirtySquares set [_x - _gridWidth - 1, true] };
+                };
+                if (_cellColumn == 0 || {_cellRow == 0} || {_cellColumn == _gridWidth - 1} || {_cellRow == _gridWidth - 1}) then {
+                    {
+                        _x params ["_onSide", "_along"];
+                        private _mapSide = _forEachIndex;
+                        if (_onSide) then {
+                            // a cell where two pieces meet belongs to both
+                            { if (_x >= 0 && {_x < _outerCount}) then { _outerChunks set [_mapSide * _outerCount + _x, true] } } forEach [floor (_along / 8), floor ((_along - 1) / 8)];
+                        };
+                    } forEach [[_cellColumn == 0, _cellRow], [_cellColumn == _gridWidth - 1, _cellRow], [_cellRow == 0, _cellColumn], [_cellRow == _gridWidth - 1, _cellColumn]];
                 };
             }],
             ["squares", 1, {
@@ -5058,6 +5073,142 @@ switch (_operation) do {
                 };
                 if (_s >= 0 && {_o != ""}) then { _runs pushBack [_j, _s, _gridWidth - 2, _o] };
                 _runsByRow set [_j, _runs];
+            }],
+            ["outerStrips", 1, {
+                // The squares run between cell centres, so the shading used to stop half a cell short of the map's edge (#1382).
+                // The missing strip goes in with the cut squares' triangles, under numbers no square has. Where the strip is
+                // land, how deep, and where its shore is are worked out once for a grid and kept
+                _outerPlaces = _gridState param [21, createHashMap];
+                _gridState set [21, _outerPlaces];
+                keys _outerChunks
+            }, {
+                private _piece = _x;
+                private _mapSide = floor (_piece / _outerCount); private _firstCell = (_piece mod _outerCount) * 8;
+                private _lastCell = (_firstCell + 8) min (_gridWidth - 1);
+                private _farSide = _mapSide in [1, 3]; private _upright = _mapSide < 2;
+                private _start = [0.5 * _cellSizeM, (_gridWidth - 0.5) * _cellSizeM] select _farSide;
+                private _width = [_start, worldSize - _start] select _farSide;
+                // on some map sizes the last cell centre is on or past the edge already
+                if (_width < 5) then { continue };
+                private _fnc_ground = {
+                    params ["_along", "_out"];
+                    private _off = [_start - _out, _start + _out] select _farSide;
+                    [[_along, _off], [_off, _along]] select _upright
+                };
+                private _fnc_cell = { if (_upright) then { _this * _gridWidth + ([0, _gridWidth - 1] select _farSide) } else { _this + ([0, _cellCount - _gridWidth] select _farSide) } };
+
+                private _places = _outerPlaces getOrDefault [_piece, []];
+                if (_places isEqualTo []) then {
+                    // [metres along the side, sea, the cells it lies between, how far from the first to the second]
+                    private _raw = [];
+                    private _alongSea = [_hSea, _vSea] select _upright;
+                    // the left and right strips take the map's corners in as well
+                    if (_upright && {_firstCell == 0}) then { private _c = 0 call _fnc_cell; _raw pushBack [0, surfaceIsWater ([1, 0] call _fnc_ground), _c, _c, 0] };
+                    for "_n" from _firstCell to _lastCell do {
+                        private _c = _n call _fnc_cell;
+                        _raw pushBack [(_n + 0.5) * _cellSizeM, _sea select _c, _c, _c, 0];
+                        if (_n < _lastCell) then { _raw pushBack [(_n + 1) * _cellSizeM, _alongSea select _c, _c, (_n + 1) call _fnc_cell, 0.5] };
+                    };
+                    if (_upright && {_lastCell == _gridWidth - 1} && {worldSize - (_lastCell + 0.5) * _cellSizeM >= 5}) then {
+                        private _c = _lastCell call _fnc_cell; _raw pushBack [worldSize, surfaceIsWater ([worldSize - 1, 0] call _fnc_ground), _c, _c, 0];
+                    };
+                    {
+                        _x params ["_along", "_wetHere", "_cellA", "_cellB", "_part"];
+                        if (_forEachIndex > 0) then {
+                            (_raw select (_forEachIndex - 1)) params ["_alongBefore", "_wetBefore", "_beforeA", "_beforeB", "_partBefore"];
+                            if (_wetHere != _wetBefore) then {
+                                // the shore between the two, found by halving: a place on land and one in the sea at the same spot
+                                private _lo = _alongBefore; private _hi = _along;
+                                for "_half" from 1 to 5 do {
+                                    private _m = (_lo + _hi) / 2;
+                                    if ((surfaceIsWater ([_m, 0] call _fnc_ground)) isEqualTo _wetHere) then { _hi = _m } else { _lo = _m };
+                                };
+                                private _m = (_lo + _hi) / 2;
+                                private _before = floor (_m / _cellSizeM - 0.5) max 0;
+                                private _shore = [_m, 0, _before call _fnc_cell, ((_before + 1) min (_gridWidth - 1)) call _fnc_cell, (_m / _cellSizeM - 0.5 - _before) max 0];
+                                private _land = +_shore; _land set [1, -1];
+                                _places append ([[_land, _shore], [_shore, _land]] select _wetBefore);
+                            };
+                        };
+                        _places pushBack [_along, [-1, 0] select _wetHere, _cellA, _cellB, _part];
+                    } forEach _raw;
+                    // how far out the land goes from each place, down to its first water
+                    {
+                        if ((_x select 1) < 0) then {
+                            private _along = (_x select 0) max 1 min (worldSize - 1);
+                            private _dry = 0; private _wetAt = -1;
+                            for "_quarter" from 1 to 4 do {
+                                private _out = _width * _quarter / 4;
+                                if (surfaceIsWater ([_along, _out min (_width - 1)] call _fnc_ground)) exitWith { _wetAt = _out };
+                                _dry = _out;
+                            };
+                            if (_wetAt >= 0) then {
+                                for "_half" from 1 to 4 do {
+                                    private _m = (_dry + _wetAt) / 2;
+                                    if (surfaceIsWater ([_along, _m] call _fnc_ground)) then { _wetAt = _m } else { _dry = _m };
+                                };
+                            };
+                            _x set [1, _dry];
+                        };
+                    } forEach _places;
+                    _outerPlaces set [_piece, _places];
+                };
+
+                private _sidesHere = [];
+                for "_n" from _firstCell to _lastCell do { _sidesHere pushBackUnique (_owner select (_n call _fnc_cell)) };
+                private _pieces = [];
+                {
+                    private _shadedSide = _x;
+                    if (_shadedSide == "") then { continue };
+                    private _sideMargins = _margins get _shadedSide;
+                    private _flat = [];
+                    private _fnc_triangle = {
+                        // corners anticlockwise, as the squares' are; nothing for one without any ground in it
+                        private _corners = _this apply { (_x call _fnc_ground) apply { round _x } };
+                        _corners params ["_a", "_b", "_c"];
+                        private _turn = ((_b select 0) - (_a select 0)) * ((_c select 1) - (_a select 1)) - ((_c select 0) - (_a select 0)) * ((_b select 1) - (_a select 1));
+                        if (abs _turn < 1) exitWith {};
+                        if (_turn < 0) then { _corners = [_a, _c, _b] };
+                        { _flat append _x } forEach _corners;
+                    };
+                    private _fnc_quad = {
+                        params ["_t0", "_d0", "_t1", "_d1"];
+                        [[_t0, 0], [_t1, 0], [_t1, _d1]] call _fnc_triangle;
+                        [[_t0, 0], [_t1, _d1], [_t0, _d0]] call _fnc_triangle;
+                    };
+                    // stretches that are land all the way out are joined up
+                    private _joined = [];
+                    private _fnc_flush = { if (_joined isNotEqualTo []) then { [_joined select 0, _width, _joined select 1, _width] call _fnc_quad; _joined = [] } };
+                    private _values = _places apply {
+                        _x params ["", "", "_cellA", "_cellB", "_part"];
+                        private _ab = [_cellA, _cellB] apply {
+                            if (_sea select _x) then { -0.001 } else { private _v = _sideMargins select _x; if ((_owner select _x) == _shadedSide) then { _v max 0.00001 } else { _v } }
+                        };
+                        (_ab select 0) + ((_ab select 1) - (_ab select 0)) * _part
+                    };
+                    for "_n" from 1 to (count _places - 1) do {
+                        (_places select (_n - 1)) params ["_t0", "_d0"]; (_places select _n) params ["_t1", "_d1"];
+                        private _v0 = _values select (_n - 1); private _v1 = _values select _n;
+                        if ((_v0 <= 0 && {_v1 <= 0}) || {_d0 <= 0 && {_d1 <= 0}} || {_t1 - _t0 < 0.5}) then { call _fnc_flush; continue };
+                        // the front crosses here: this side's part only, up to where the line meets the outermost centres
+                        if ((_v0 > 0) != (_v1 > 0)) then {
+                            private _cut = (_v0 / (_v0 - _v1)) max 0 min 1;
+                            private _tc = _t0 + (_t1 - _t0) * _cut; private _dc = _d0 + (_d1 - _d0) * _cut;
+                            if (_v0 > 0) then { _t1 = _tc; _d1 = _dc } else { call _fnc_flush; _t0 = _tc; _d0 = _dc };
+                        };
+                        if (_d0 >= _width - 0.01 && {_d1 >= _width - 0.01}) then {
+                            if (_joined isEqualTo []) then { _joined = [_t0, _t1] } else { _joined set [1, _t1] };
+                        } else {
+                            call _fnc_flush;
+                            [_t0, _d0, _t1, _d1] call _fnc_quad;
+                        };
+                    };
+                    call _fnc_flush;
+                    if (_flat isNotEqualTo []) then { _pieces pushBack [_shadedSide, _flat] };
+                } forEach _sidesHere;
+                private _pieceKey = _cellCount + _piece;
+                if (!_edgeDataChanged && {_pieces isNotEqualTo (_edgePieces getOrDefault [_pieceKey, []])}) then { _edgeDataChanged = true };
+                if (_pieces isEqualTo []) then { _edgePieces deleteAt _pieceKey } else { _edgePieces set [_pieceKey, _pieces] };
             }],
             ["edges", 20, {
                 _ownershipRuns = [];
@@ -5423,6 +5574,102 @@ switch (_operation) do {
                 private _required = _assembly select 1;
                 // Both producers replace records rather than mutating published arrays.
                 private _rows = (missionNamespace getVariable ["ALiVE_frontLiveRows", []]) select { (_x select 0) in _required };
+                // A line is traced between cell centres, so one that runs off the map ended half a cell short of its edge (#1382).
+                // The map's copy goes straight on to the edge, or to the shore. The trenches and the front objectives keep the traced one
+                private _cell = ALiVE_frontLiveTerritory param [1, 0];
+                if (_cell > 0) then {
+                    private _first = round (0.5 * _cell);
+                    private _lastCentre = (ceil (worldSize / _cell) - 0.5) * _cell;
+                    private _last = if (worldSize - _lastCentre >= 5) then { round _lastCentre } else { -1e9 };
+                    private _box = [_first, round _lastCentre];
+                    // An end next to the sea has been carried on along its last slant, past the outermost centres. The strip's
+                    // shading goes straight out from where the line crosses them, so the end is taken back to that place first.
+                    // [the line from there on, how many of its points went]
+                    private _fnc_takeBack = {
+                        params ["_points"];
+                        _box params ["_lo", "_hi"];
+                        private _in = _points findIf { (_x select 0) >= _lo && {(_x select 0) <= _hi} && {(_x select 1) >= _lo} && {(_x select 1) <= _hi} };
+                        if (_in < 1) exitWith { [_points, 0] };
+                        private _from = _points select (_in - 1); private _to = _points select _in;
+                        // the last of the box's sides it comes in over
+                        private _cut = 0; private _axis = 0; private _bound = _lo;
+                        {
+                            private _a = _from select _x; private _b = _to select _x;
+                            private _limit = if (_a < _lo) then { _lo } else { if (_a > _hi) then { _hi } else { _a } };
+                            if (_limit != _a) then {
+                                private _t = (_limit - _a) / (_b - _a);
+                                if (_t >= _cut) then { _cut = _t; _axis = _x; _bound = _limit };
+                            };
+                        } forEach [0, 1];
+                        private _place = [0, 1] apply { round ((_from select _x) + ((_to select _x) - (_from select _x)) * _cut) };
+                        _place set [_axis, _bound];
+                        private _rest = _points select [_in];
+                        if (_place distance2D _to < 1) then { [_rest, _in] } else { [[_place] + _rest, _in - 1] }
+                    };
+                    private _fnc_goOn = {
+                        params ["_px", "_py"];
+                        private _to = switch (true) do {
+                            case (_px == _first): { [0, _py] };
+                            case (_px == _last): { [round worldSize, _py] };
+                            case (_py == _first): { [_px, 0] };
+                            case (_py == _last): { [_px, round worldSize] };
+                            default { [] };
+                        };
+                        if (_to isEqualTo []) exitWith { [] };
+                        private _dist = _this distance2D _to;
+                        private _dirX = ((_to select 0) - _px) / _dist; private _dirY = ((_to select 1) - _py) / _dist;
+                        private _land = _dist;
+                        for "_s" from 0 to _dist step 10 do {
+                            if (surfaceIsWater [_px + _dirX * (_s min (_dist - 1)), _py + _dirY * (_s min (_dist - 1))]) exitWith { _land = _s };
+                        };
+                        if (_land < 5) exitWith { [] };
+                        [round (_px + _dirX * _land), round (_py + _dirY * _land)]
+                    };
+                    // [lines, the other sides along them], new lists where something is added
+                    private _fnc_toEdge = {
+                        params ["_lines", "_cues"];
+                        private _newLines = []; private _newCues = [];
+                        {
+                            private _line = _x; private _cue = _cues param [_forEachIndex, []];
+                            if (count _line > 1 && {(_line select 0) isNotEqualTo (_line select (count _line - 1))}) then {
+                                ([_line] call _fnc_takeBack) params ["_kept", "_gone"];
+                                if (_gone > 0) then {
+                                    // the point numbers move down with it; of the stretches that begin before the new end, the last one holds there
+                                    private _shifted = [];
+                                    {
+                                        private _at = ((_x select 0) - _gone) max 0;
+                                        if (_shifted isNotEqualTo [] && {((_shifted select -1) select 0) == _at}) then { _shifted deleteAt (count _shifted - 1) };
+                                        _shifted pushBack [_at, _x select 1];
+                                    } forEach _cue;
+                                    _cue = _shifted;
+                                };
+                                private _turned = +_kept; reverse _turned;
+                                _line = ([_turned] call _fnc_takeBack) select 0; reverse _line;
+                                if (count _line < 2) then { _line = _x; _cue = _cues param [_forEachIndex, []] };
+                                private _lastPoint = count _line - 1;
+                                _cue = _cue select { (_x select 0) == 0 || {(_x select 0) < _lastPoint} };
+                                private _head = (_line select 0) call _fnc_goOn;
+                                private _tail = (_line select (count _line - 1)) call _fnc_goOn;
+                                if (_head isNotEqualTo []) then {
+                                    _line = [_head] + _line;
+                                    // the points after it have moved up by one; the first stretch now begins at the new point
+                                    _cue = _cue apply { [[(_x select 0) + 1, 0] select ((_x select 0) == 0), _x select 1] };
+                                };
+                                if (_tail isNotEqualTo []) then { _line = _line + [_tail] };
+                            };
+                            _newLines pushBack _line; _newCues pushBack _cue;
+                        } forEach _lines;
+                        [_newLines, _newCues]
+                    };
+                    _rows = _rows apply {
+                        private _row = _x select [0];
+                        ([_row select 2, _row param [6, []]] call _fnc_toEdge) params ["_newLines", "_newCues"];
+                        _row set [2, _newLines];
+                        if (count _row > 6 && {(_row select 6) isNotEqualTo []}) then { _row set [6, _newCues] };
+                        if (count _row > 5) then { _row set [5, ([_row select 5, []] call _fnc_toEdge) select 0] };
+                        _row
+                    };
+                };
                 _ready = [_revision, ALiVE_frontLiveTerritory, _rows];
                 ALiVE_frontMapReady = _ready;
                 ALiVE_frontMapAssembly = [];
