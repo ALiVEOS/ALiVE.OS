@@ -2126,6 +2126,14 @@ switch(_operation) do {
                         _radioMessage = format["%1, Payload transport vehicle is RTB.",_radioMessage];
                     };
 
+                    // ordered helicopters can come down a long way off, as in woods: the grids of those outside the circle
+                    private _helisAt = _eventData param [7, []];
+                    if (count _position > 0) then {
+                        private _grids = [];
+                        { if ((_x distance2D _position) > 150) then { _grids pushBackUnique mapGridPosition _x } } forEach _helisAt;
+                        if (_grids isNotEqualTo []) then { _radioMessage = _radioMessage + " " + format [localize "STR_ALIVE_PR_HELI_LANDED_AT", _grids joinString ", "] };
+                    };
+
                     _radioBroadcast = [player,_radioMessage,"side",_sideObject,false,true,false,true,_HQ];
 
                     [_radioBroadcast,"ALIVE_fnc_radioBroadcast",true,false] spawn BIS_fnc_MP;
@@ -2172,6 +2180,16 @@ switch(_operation) do {
                             _marker setMarkerTextLocal localize "STR_ALIVE_PR_KIND_BOAT";
                             _markers pushback _marker;
                         } forEach (_eventData param [4, []]);
+                        // and each ordered helicopter where it came down (#1397)
+                        {
+                            _marker = createMarkerLocal [format ["PR_CRATE_HELI%1", _forEachIndex], _x];
+                            _marker setMarkerShapeLocal "Icon";
+                            _marker setMarkerTypeLocal "mil_box";
+                            _marker setMarkerColorLocal "ColorYellow";
+                            _marker setMarkerSizeLocal [0.6, 0.6];
+                            _marker setMarkerTextLocal localize "STR_ALIVE_PR_HELI_MARKER";
+                            _markers pushback _marker;
+                        } forEach _helisAt;
 
                         [_logic,"destinationMarker",_markers] call MAINCLASS;
 

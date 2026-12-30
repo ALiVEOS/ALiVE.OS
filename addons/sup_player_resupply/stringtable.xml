@@ -1792,6 +1792,26 @@
     <Russian>Ваш запрос выполнен, но часть вертолётов не нашла места для посадки и повернула назад: %1. Запросите их снова в более открытом месте.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PR_HELI_MARKER">
+    <English>Helicopter</English>
+    <Chinesesimp>直升机</Chinesesimp>
+    <Chinese>直升機</Chinese>
+    <Spanish>Helicóptero</Spanish>
+    <French>Hélicoptère</French>
+    <Portuguese>Helicóptero</Portuguese>
+    <Russian>Вертолёт</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_PR_HELI_LANDED_AT">
+    <English>Landed outside the marked area: grid %1.</English>
+    <Chinesesimp>降落在标记区域之外：坐标 %1。</Chinesesimp>
+    <Chinese>降落在標記區域之外：座標 %1。</Chinese>
+    <Spanish>Aterrizaje fuera de la zona marcada: cuadrícula %1.</Spanish>
+    <French>Atterrissage hors de la zone marquée: grille %1.</French>
+    <Portuguese>Pouso fora da área marcada: grade %1.</Portuguese>
+    <Russian>Посадка за пределами отмеченной зоны: квадрат %1.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_HUB_COLLECTED">
     <English>Requisition collected at the hub</English>
     <Chinesesimp>在枢纽领取的申领物资</Chinesesimp>

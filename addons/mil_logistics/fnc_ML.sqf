@@ -18598,7 +18598,11 @@ switch(_operation) do {
                                 };
                             };
                             if (_down || {!alive _h}) then {
-                                if (_down) then { _h engineOn false; };
+                                if (_down) then {
+                                    _h engineOn false;
+                                    // for the player's map at the end of the delivery (#1397)
+                                    [_evt, "helisLandedAt", ([_evt, "helisLandedAt", []] call ALIVE_fnc_hashGet) + [getPosATL _h]] call ALIVE_fnc_hashSet;
+                                };
                                 [_ep, _vp] call ALIVE_fnc_removeProfileVehicleAssignment;
                             } else {
                                 // it can't get down: its crew stay aboard and fly it home, and it's removed once no player is near
@@ -18626,6 +18630,9 @@ switch(_operation) do {
                         };
                     } else {
                         [_entityProfile,_vehicleProfile] call ALIVE_fnc_removeProfileVehicleAssignment;
+                        if (!isNil "_vehObj" && {_vehObj isEqualType objNull} && {alive _vehObj} && {_vehObj isKindOf "Helicopter"}) then {
+                            [_event, "helisLandedAt", ([_event, "helisLandedAt", []] call ALIVE_fnc_hashGet) + [getPosATL _vehObj]] call ALIVE_fnc_hashSet;
+                        };
                     };
 
                 }else{
@@ -18642,6 +18649,9 @@ switch(_operation) do {
                     [_vehicleProfile,"hasSimulated",false] call ALIVE_fnc_hashSet;
                     [_vehicleProfile,"engineOn",false] call ALIVE_fnc_profileVehicle;
                     [_vehicleProfile,"despawnPosition",_position] call ALIVE_fnc_profileVehicle;
+                    if ((_vehicleProfile select 2 select 11) isKindOf "Helicopter") then {
+                        [_event, "helisLandedAt", ([_event, "helisLandedAt", []] call ALIVE_fnc_hashGet) + [+_position]] call ALIVE_fnc_hashSet;
+                    };
 
                     [_entityProfile, "destroy"] call ALIVE_fnc_profileEntity;
                     //[ALIVE_profileHandler, "unregisterProfile", _entityProfile] call ALIVE_fnc_profileHandler;
@@ -19730,6 +19740,13 @@ switch(_operation) do {
                     private _asked = _eventData select 3;
                     _notLanded = [[], _failed, count (_asked param [2, []]) <= _failed && {([1, 3, 4, 5, 6, 7, 8] findIf { (_asked param [_x, []]) isNotEqualTo [] }) < 0}];
                 };
+                // and where the others came down, after those three
+                private _answerMore = +_notLanded;
+                private _landedAt = [_event, "helisLandedAt", []] call ALIVE_fnc_hashGet;
+                if (_landedAt isNotEqualTo []) then {
+                    if (_answerMore isEqualTo []) then { _answerMore = [[], 0, false] };
+                    _answerMore pushBack _landedAt;
+                };
 
                 // If payload profiles are still carrying their load, wait a while then dump them
                 private ["_payloadProfiles","_payloadProfileID","_payloadVehicleID","_payloadProfile","_payloadVehicle","_payloadCount",
@@ -19952,7 +19969,7 @@ switch(_operation) do {
                     // respond to player request, unless it was reported lost: with nothing left the player heard both
                     if(_playerRequested && {!([_event, "requestLost", false] call ALIVE_fnc_hashGet)} && {!([_event, "deliveredSent", false] call ALIVE_fnc_hashGet)}) then {
                         _finalDestination = [_event, "finalDestination"] call ALIVE_fnc_hashGet;
-                        _logEvent = ['LOGCOM_RESPONSE', [_requestID,_playerID,_finalDestination,true] + _notLanded,"Logistics",["REQUEST_DELIVERED", "REQUEST_NOT_LANDED"] select (_notLanded isNotEqualTo [])] call ALIVE_fnc_event;
+                        _logEvent = ['LOGCOM_RESPONSE', [_requestID,_playerID,_finalDestination,true] + _answerMore,"Logistics",["REQUEST_DELIVERED", "REQUEST_NOT_LANDED"] select (_notLanded isNotEqualTo [])] call ALIVE_fnc_event;
                         [ALIVE_eventLog, "addEvent",_logEvent] call ALIVE_fnc_eventLog;
                     };
 
@@ -19968,7 +19985,7 @@ switch(_operation) do {
                     // respond to player request, unless it was reported lost: with nothing left the player heard both
                     if(_playerRequested && {!([_event, "requestLost", false] call ALIVE_fnc_hashGet)} && {!([_event, "deliveredSent", false] call ALIVE_fnc_hashGet)}) then {
                         _finalDestination = [_event, "finalDestination"] call ALIVE_fnc_hashGet;
-                        _logEvent = ['LOGCOM_RESPONSE', [_requestID,_playerID,_finalDestination,false] + _notLanded,"Logistics",["REQUEST_DELIVERED", "REQUEST_NOT_LANDED"] select (_notLanded isNotEqualTo [])] call ALIVE_fnc_event;
+                        _logEvent = ['LOGCOM_RESPONSE', [_requestID,_playerID,_finalDestination,false] + _answerMore,"Logistics",["REQUEST_DELIVERED", "REQUEST_NOT_LANDED"] select (_notLanded isNotEqualTo [])] call ALIVE_fnc_event;
                         [ALIVE_eventLog, "addEvent",_logEvent] call ALIVE_fnc_eventLog;
                     };
 
