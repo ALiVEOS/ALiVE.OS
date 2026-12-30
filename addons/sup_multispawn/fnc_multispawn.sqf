@@ -271,6 +271,24 @@ switch(_operation) do {
                             if (_templates isEqualType [] && {(_templates findIf {_x isEqualType "" && {_x == "MenuPosition"}}) >= 0}) exitwith {
                                 ["SUP MULTISPAWN - The mission's respawn menu (MenuPosition) is in use: squad mates, rally points and hubs are added to it"] call ALiVE_fnc_dump;
                                 [_logic, "menuPositions"] call MAINCLASS;
+
+                                // Respawn with Gear, as in the other types (#1401). With MenuInventory the player picks a
+                                // loadout in the menu, and that one counts.
+                                if ((_templates findIf {_x isEqualType "" && {_x == "MenuInventory"}}) >= 0) exitwith {};
+
+                                player addEventHandler ["KILLED", {
+                                    if (!isnil "ALiVE_SYS_PLAYER_LOADOUT_DATA" && {GVAR(RESPAWN_WITH_GEAR)}) then {GVAR(PLAYERGEAR) = [objNull, [_this select 0]] call ALiVE_fnc_setGear};
+                                }];
+
+                                // Given back here and now, not in a spawned script: a mission that restores gear itself
+                                // (onPlayerRespawn.sqf) runs after this and replaces it whole, where two scripts at once
+                                // could mix the two. Used once, so a respawn without a death never brings back old gear.
+                                player addEventHandler ["RESPAWN", {
+                                    if (!isNil "ALiVE_SYS_PLAYER_LOADOUT_DATA" && {GVAR(RESPAWN_WITH_GEAR)} && {!isNil QGVAR(PLAYERGEAR)}) then {
+                                        [objNull, [_this select 0, GVAR(PLAYERGEAR)]] call ALiVE_fnc_getGear;
+                                    };
+                                    GVAR(PLAYERGEAR) = nil;
+                                }];
                             };
 
                             waituntil {!isnull player};
