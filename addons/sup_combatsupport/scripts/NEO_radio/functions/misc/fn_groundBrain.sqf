@@ -60,6 +60,25 @@ private _fnc_held = {
     (time - _outSince) < 900 && {(call _fnc_crewNear) isNotEqualTo []}
 };
 
+// Somebody else's AI in the driver's seat (#1408): a player's recruit changes from a passenger seat to it right through the
+// lock and sits its driver in the back. They counted as the driver, so the orders went to them, and once they were out the
+// vehicle stood there without one
+private _own = units _grp;
+private _first = driver _veh;   // the driver it started with: gets the seat back before anyone else of the crew
+private _strangerWas = false;   // the crew being out is somebody else's doing: put back at once, and not counted
+// A vehicle belongs to the machine its driver is on, and keeps to it when they get out. The lock and the seats only
+// answer there, so each of these goes to where the vehicle or the man is
+private _fnc_lock = {
+    params ["_on"];
+    private _t = time;
+    waitUntil { [_veh, _on] remoteExecCall ["lockDriver", _veh]; sleep 0.25; (lockedDriver _veh) isEqualTo _on || {time - _t > 3} };
+};
+private _fnc_out = {
+    params ["_man"];
+    private _t = time;
+    waitUntil { [_man] remoteExecCall ["moveOut", _man]; sleep 0.5; isNull objectParent _man || {time - _t > 3} };
+};
+
 private _run = 0;
 while { alive _veh && {call _fnc_held} } do {
     sleep 1;
@@ -68,31 +87,66 @@ while { alive _veh && {call _fnc_held} } do {
     // dead in it: the seat is locked, which keeps the crew out too, so every order went nowhere (AshTray on Discord,
     // 6 Nov). The driver is put back, or the next of the crew takes the seat
     // (a crew that bailed out gets half a minute first, and isn't sent back into a hull it has left 3 times)
-    if (!alive driver _veh && {canMove _veh} && {time >= (_veh getVariable ["NEO_groundReseatAt", 0])}
-        && {!_bailed || {time - _bailedAt >= 30 && {_remounts < 3}}}) then {
+    private _was = [_veh, _own, _grp] call NEO_fnc_driverStranger;
+    private _stranger = !isNull _was;
+    if (_stranger) then { _strangerWas = true } else { if (!_bailed && {alive driver _veh}) then { _strangerWas = false } };
+    // in the back or beside it, its driver changes seats with them: nobody has to stop or get out for that
+    if (_stranger && {alive _first} && {!isPlayer _first} && {lifeState _first != "INCAPACITATED"} && {(_first distance _veh) < 60}) then {
+        private _name = name _was;
+        if ([_veh, _first] call NEO_fnc_driverSeatBack) then {
+            _stranger = false;
+            ["ALiVE Combat Support - ground transport %1: %2, who isn't one of its crew, was in the driver's seat; %3 is back in it", _callsign, _name, name _first] call ALiVE_fnc_dump;
+        };
+    };
+    if ((!alive driver _veh || _stranger) && {canMove _veh} && {time >= (_veh getVariable ["NEO_groundReseatAt", 0])}
+        && {!_bailed || {_strangerWas} || {time - _bailedAt >= 30 && {_remounts < 3}}}) then {
         _veh setVariable ["NEO_groundReseatAt", time + 10];
         private _crew = (units _grp) select { alive _x && {!isPlayer _x} && {lifeState _x != "INCAPACITATED"} };
         private _i = _crew findIf { vehicle _x != _veh && {(_x distance _veh) < 60} };
         private _drv = if (_i >= 0) then { _crew select _i } else { (_crew select { vehicle _x == _veh }) param [0, objNull] };
+        if (_first in _crew && {(_first distance _veh) < 60}) then { _drv = _first };
         if (!isNull _drv) then {
+            _was = driver _veh;
+            // nobody is put out of a moving vehicle
+            if (_stranger && {abs speed _veh > 3}) then {
+                private _t = time;
+                waitUntil { [_was] remoteExecCall ["doStop", _was]; sleep 1; abs speed _veh <= 3 || {time - _t > 10} };
+            };
             // the lock holds against the move too, so it is lifted for the moment it takes
-            _veh lockDriver false;
-            // a dead driver is taken out of the seat first
-            if (!isNull driver _veh) then { moveOut (driver _veh); sleep 0.5 };
-            if (vehicle _drv == _veh) then { moveOut _drv; sleep 0.5 };
-            _drv assignAsDriver _veh;
-            _drv moveInDriver _veh;
-            sleep 1;
-            _veh lockDriver true;
-            ["ALiVE Combat Support - ground transport %1: driver's seat was empty, %2 put back in it: %3", _callsign, name _drv,
-                ["failed", "done"] select (driver _veh == _drv)] call ALiVE_fnc_dump;
+            [false] call _fnc_lock;
+            // whoever is in the seat is taken out of it first, a dead driver too
+            if (!isNull _was) then { [_was] call _fnc_out };
+            if (vehicle _drv == _veh) then { [_drv] call _fnc_out };
+            private _t = time;
+            waitUntil {
+                [_drv, _veh] remoteExecCall ["assignAsDriver", _drv];
+                [_drv, _veh] remoteExecCall ["moveInDriver", _drv];
+                sleep 1; driver _veh == _drv || {time - _t > 4}
+            };
+            [true] call _fnc_lock;
+            // a stranger rides along if there is a seat, and stays beside the vehicle if there is none
+            private _seat = "";
+            if (_stranger && {alive _was}) then {
+                [_was] remoteExecCall ["unassignVehicle", _was];
+                _seat = ", who was in it, stays outside: no free seat";
+                if ((_veh emptyPositions "cargo") > 0) then {
+                    [_was, _veh] remoteExecCall ["assignAsCargo", _was];
+                    [_was, _veh] remoteExecCall ["moveInCargo", _was];
+                    _seat = ", who was in it, rides as a passenger";
+                };
+                _seat = format [" (%1%2)", name _was, _seat];
+            };
+            ["ALiVE Combat Support - ground transport %1: driver's seat was %4, %2 put back in it: %3%5", _callsign, name _drv,
+                ["failed", "done"] select (driver _veh == _drv), ["empty", "taken"] select _stranger, _seat] call ALiVE_fnc_dump;
         };
     };
     // the rest of a crew that bailed out follows the driver back in, once the hull can move again
-    if (_bailed && {canMove _veh} && {alive driver _veh} && {!(_veh getVariable ["NEO_groundDisarming", false])}) then {
+    if (_bailed && {canMove _veh} && {alive driver _veh} && {isNull ([_veh, _own, _grp] call NEO_fnc_driverStranger)} && {!(_veh getVariable ["NEO_groundDisarming", false])}) then {
         private _back = call _fnc_crewNear;
         { _x moveInAny _veh } forEach _back;
-        _bailed = false; _remounts = _remounts + 1;
+        _bailed = false;
+        if (!_strangerWas) then { _remounts = _remounts + 1 };
+        _strangerWas = false;
         ["ALiVE Combat Support - ground transport %1: able to move with its crew out of it, driver back in and %2 more put aboard (time %3 of 3)", _callsign, count _back, _remounts] call ALiVE_fnc_dump;
     };
 
