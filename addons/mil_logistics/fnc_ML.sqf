@@ -7983,6 +7983,7 @@ switch(_operation) do {
             private _class = _x param [0, ""];
             if (isClass (configFile >> "CfgVehicles" >> _class)) then {
                 private _pos = []; private _dir = random 360;
+                private _steep = false; private _flat = [];
                 if (_class isKindOf "Ship") then {
                     _pos = (["boatSpots", [_hub, 1]] call ALIVE_fnc_hub) param [0, []];
                 } else { if (_class isKindOf "Air") then {
@@ -7991,6 +7992,14 @@ switch(_operation) do {
                 } else {
                     ([_class, 60] call _spot) params ["_p", "_d"];
                     _pos = _p; _dir = _d;
+                    // on a slope the engine makes it level and up to 3 m up, and it fell over: flatter ground close by if
+                    // there is any, and set down on the ground either way
+                    _steep = ["tooSteep", [_pos]] call ALIVE_fnc_hub;
+                    if (_steep) then {
+                        _flat = ["flatSpot", [_class, _hubPos]] call ALIVE_fnc_hub;
+                        if (_flat isNotEqualTo []) then { _pos = _flat select 0; _dir = _flat select 1 };
+                        if (_debug) then { ["ML - collect at a hub: too steep for %1 at %2, %3", _class, mapGridPosition _hubPos, if (_flat isEqualTo []) then { "no flatter ground within 90 m" } else { format ["set down %1 m away on flatter ground", round (_pos distance2D _hubPos)] }] call ALiVE_fnc_dump };
+                    };
                 }; };
                 if (_pos isEqualTo [] && {_class isKindOf "Air"}) exitWith {
                     ["ML - collect at a hub: no room for %1 near %2, so it is left out", _class, mapGridPosition _hubPos] call ALiVE_fnc_dump;
@@ -8002,9 +8011,10 @@ switch(_operation) do {
                     [1] call _refund;
                 };
                 private _air = _class isKindOf "Air";
-                private _v = createVehicle [_class, _pos, [], 0, ["NONE", "CAN_COLLIDE"] select _air];
+                private _v = createVehicle [_class, _pos, [], 0, ["NONE", "CAN_COLLIDE"] select (_air || {_flat isNotEqualTo []})];
                 if (_class isKindOf "Ship") then { _boatsAt pushBack getPosATL _v };
                 _v setDir _dir;
+                if (_steep) then { ["airPut", [_v, [_pos, getPosATL _v] select (_flat isEqualTo []), _dir]] call ALIVE_fnc_hub };
                 if (_air) then {
                     // a player's own, so neither the air commander nor a Zeus virtualise takes it
                     _v setVariable ["ALIVE_profileIgnore", true, true];

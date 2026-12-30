@@ -1065,6 +1065,36 @@ switch (_op) do {
         _v setVelocity [0, 0, 0];
     };
 
+    // Whether the ground is too steep to set a car, truck or tank down on: more than 12 degrees (scheduled callers or not)
+    // [position] -> true or false
+    case "tooSteep": { _result = (surfaceNormal (_args select 0)) select 2 < 0.978 };
+
+    // The nearest free ground within 90 m that is no steeper than that under the whole vehicle, for a hub on a slope: 90 m
+    // keeps it close enough to the hub for Recycle. It looks outwards, a spot every 5 m, and has the shared search check
+    // each one that is flat enough. (scheduled callers)
+    // [class, position] -> [position, direction], [] when there is none
+    case "flatSpot": {
+        _args params ["_class", "_centre"];
+        _result = [];
+        private _r = ((([_class] call ALiVE_fnc_getVehicleBoundingBox) select [0, 2]) call BIS_fnc_greatestNum) / 2;
+        private _tries = 0;
+        for "_ring" from 1 to 18 do {
+            private _n = ceil (_ring * 2 * pi);
+            private _from = random 360;
+            for "_i" from 0 to (_n - 1) do {
+                private _p = _centre getPos [_ring * 5, _from + _i * 360 / _n];
+                _p set [2, 0];
+                if (([_p] + ([0, 60, 120, 180, 240, 300] apply { _p getPos [_r, _x] })) findIf { surfaceIsWater _x || {["tooSteep", [_x]] call ALIVE_fnc_hub} } < 0) then {
+                    _tries = _tries + 1;
+                    // "centre": this spot or none, not a road or field further off
+                    _result = [_class, _p, 1, "centre"] call ALiVE_fnc_findVehicleSpawnPosition;
+                };
+                if (_result isNotEqualTo [] || {_tries >= 40}) exitWith {};
+            };
+            if (_result isNotEqualTo [] || {_tries >= 40}) exitWith {};
+        };
+    };
+
     // Where an aircraft collected at this hub goes (#1396): the hub's Set Down At spot when it has one with room, else
     // a helipad with room, else the nearest open flat ground. Never a
     // hangar, as 15 m are kept to every building, vehicle and player, and never a runway or taxiway. (scheduled callers)
