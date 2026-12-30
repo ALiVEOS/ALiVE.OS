@@ -337,6 +337,23 @@ if (hasInterface) then {
         // Put the text in, ask how tall it came out, then place it so that height is centred
         // on the screen. The height can only be asked for once the text is in and the control
         // already has its width, because the answer depends on where the lines wrap.
+        //
+        // At a large Interface size the block can be taller than the screen, and its bottom, where the warnings are,
+        // ran off it (#1400). Then the logo is drawn smaller, down to a third, and if that isn't enough the text too,
+        // down to 70%. Both stay that size until the screen comes down, so nothing jumps as lines come and go.
+        private _logoScale = 1;
+        private _textScale = 1;
+        private _scaled = {
+            params ["_text"];
+            private _sizes = [];
+            { _sizes pushBackUnique ((_x select 1) select 0) } forEach (_text regexFind ["size='([0-9.]+)'/g"]);
+            {
+                // marked with an @ while the others are changed, so that none is changed twice
+                private _scale = if (_x == "14") then { _logoScale } else { _textScale };   // 14 is the logo
+                _text = _text regexReplace [format ["size='%1'/g", _x], format ["size=@'%1'", (parseNumber _x) * _scale]];
+            } forEach _sizes;
+            _text regexReplace ["size=@/g", "size="]
+        };
         private _show = {
             params ["_ctrl", "_body"];
             // A holiday logo by this computer's own clock: Easter for a week either side of Easter
@@ -367,8 +384,14 @@ if (hasInterface) then {
             if (_logo != "") then { _body = _body regexReplace ["logo_alive\.paa", _logo] };
             _ctrl ctrlSetPosition [safezoneX, safezoneY, safezoneW, safezoneH];
             _ctrl ctrlCommit 0;
-            _ctrl ctrlSetStructuredText parseText _body;
+            private _fitted = if (_logoScale < 1) then { [_body] call _scaled } else { _body };
+            _ctrl ctrlSetStructuredText parseText _fitted;
             private _height = ctrlTextHeight _ctrl;
+            while {_height > safezoneH && {_logoScale > 0.34 || {_textScale > 0.71}}} do {
+                if (_logoScale > 0.34) then { _logoScale = (_logoScale - 0.1) max 0.33 } else { _textScale = (_textScale - 0.05) max 0.7 };
+                _ctrl ctrlSetStructuredText parseText ([_body] call _scaled);
+                _height = ctrlTextHeight _ctrl;
+            };
             // If the height comes back as nothing, fall back to the full screen rather than
             // placing a block of no height, which would show nothing at all.
             if (_height <= 0) then { _height = safezoneH };
