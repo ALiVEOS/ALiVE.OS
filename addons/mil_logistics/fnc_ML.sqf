@@ -18202,6 +18202,13 @@ switch(_operation) do {
                             if!(isNil "_cargoProfile") then {
                              [_cargoProfile,_vehicleProfile] call ALIVE_fnc_removeProfileVehicleAssignment;
                              [_cargoProfile,"position",_position] call ALIVE_fnc_profileEntity;
+                             // Their route was laid when the convoy was sent, from where they were loaded. Kept, it took them
+                             // back there first and only then to the spot they are to hold: they get it from here instead
+                             if !((_vehicleProfile select 2 select 11) isKindOf "Ship") then {
+                                private _holdAt = [_logic, "deliveryHoldPoint", _eventPosition] call MAINCLASS;
+                                [_cargoProfile, "clearWaypoints"] call ALIVE_fnc_profileEntity;
+                                [_cargoProfile, "addWaypoint", [_holdAt, 1, "MOVE", "LIMITED", 2, [], "LINE"] call ALIVE_fnc_createProfileWaypoint] call ALIVE_fnc_profileEntity;
+                             };
                             };
 
                         } forEach _inCargo;
