@@ -131,6 +131,22 @@ class CfgVehicles {
                         class High { name = "$STR_ALIVE_OPT_HIGH"; value = "0.04"; };
                     };
             };
+            // No by default, also for a mission saved before it existed (fnc_AIEasier, "start")
+            class easierVehicles : Combo
+            {
+                    property = "ALiVE_sys_aiskill_easierVehicles";
+                    displayName = "$STR_ALIVE_AISKILL_EASIER_VEHICLES";
+                    tooltip = "$STR_ALIVE_AISKILL_EASIER_VEHICLES_COMMENT";
+                    typeName = "STRING";
+                    defaultValue = """false""";
+                    expression = "_this setVariable ['easierVehicles', _value, true];";
+                    ALiVE_showWhen[] = {{"skillTierFactions", "filled"}, {"easierApplyTo", "is", {"enemies", "all"}}};
+                    class Values
+                    {
+                        class No { name = "$STR_ALIVE_OPT_NO"; value = "false"; default = 1; };
+                        class Yes { name = "$STR_ALIVE_OPT_YES"; value = "true"; };
+                    };
+            };
             class easierToughness : Combo
             {
                     property = "ALiVE_sys_aiskill_easierToughness";

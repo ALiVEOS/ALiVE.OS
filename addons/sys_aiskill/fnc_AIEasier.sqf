@@ -22,13 +22,15 @@ Operations:
 start - (server) work out what each faction gets from the module's settings and send it out
 sides - (server) look at the players' sides, send a refresh when the hostile sides have changed
 refresh - go over the soldiers this machine runs once
-wanted - [unit] what he should have: [scatter, toughness, supplies], or [] for nothing
+wanted - [unit] what he should have: [scatter, toughness, supplies, vehicle guns and rockets too], or [] for nothing
+scatters - [ammo class] whether Scatter Vehicle Guns and Rockets changes such a shot, remembered for each class:
+           0 never, 1 yes, 2 yes unless it is fired steeply (artillery and mortar shells)
 apply - [unit] give him that, or take it off
 remove - [unit] take off what this machine put on him
 supplies - [unit] put the medical supplies in his gear, once in his life
 
 Returns:
-wanted - Array, the others nothing
+wanted - Array, scatters - Number, the others nothing
 
 Author:
 Jman
@@ -56,6 +58,7 @@ switch (_operation) do {
         private _scatter = ["easierScatter", "level"] call _setting;
         private _tough = ["easierToughness", "level"] call _setting;
         private _supplies = (["easierSupplies", "true"] call _setting) in ["true", "1"];
+        private _vehicles = (["easierVehicles", "false"] call _setting) in ["true", "1"];
         private _who = ["easierApplyTo", "enemies"] call _setting;
         private _everyone = _who == "all";
 
@@ -66,7 +69,8 @@ switch (_operation) do {
             private _value = [
                 if (_scatter == "level") then { _levelScatter } else { (parseNumber _scatter) max 0 },
                 if (_tough == "level") then { _levelTough } else { parseNumber _tough },
-                _supplies
+                _supplies,
+                _vehicles
             ];
             {
                 // a faction ticked on two levels keeps the later one, as it does for the skills
@@ -97,7 +101,7 @@ switch (_operation) do {
         // nothing to give: whoever had something from an earlier start loses it
         if (_names isEqualTo []) exitWith { if (_before isNotEqualTo []) then { ["ALiVE_easier_refresh", []] call CBA_fnc_globalEvent } };
 
-        ["ALiVE AI Skill: Enemy Aim and Toughness is on for %1 (%2). Each faction's bullet scatter, toughness (-1: unchanged) and medical supplies: %3",
+        ["ALiVE AI Skill: Enemy Aim and Toughness is on for %1 (%2). Each faction's bullet scatter, toughness (-1: unchanged), medical supplies, and whether vehicle guns and rockets scatter too: %3",
             _names, ["enemies of the players", "all factions in a skill level"] select _everyone, _values] call ALiVE_fnc_dump;
 
         if (_everyone) then {
@@ -149,24 +153,42 @@ switch (_operation) do {
         _args params [["_unit", objNull, [objNull]]];
         private _want = ["wanted", [_unit]] call ALiVE_fnc_AIEasier;
         if (_want isEqualTo []) exitWith { ["remove", [_unit]] call ALiVE_fnc_AIEasier };
-        _want params ["_scatter", "_tough", "_supplies"];
+        _want params ["_scatter", "_tough", "_supplies", ["_vehicles", false]];
 
-        // [scatter, event handler, the damage limit set here]; on this machine only
+        // [scatter, event handler, the damage limit set here, vehicle guns and rockets too]; on this machine only
         private _has = _unit getVariable ["ALiVE_easier", []];
         if (_has isEqualTo []) then {
-            _has = [0, -1, -1];
+            _has = [0, -1, -1, false];
             _unit setVariable ["ALiVE_easier", _has];
         };
         _has set [0, _scatter];
+        _has set [3, _vehicles];
         if (_scatter > 0 && {(_has select 1) < 0}) then {
-            // kept short and written out here, as it runs for every round he fires. Bullets only, from his own
-            // weapon or a gun on a tripod: rockets, grenades, shells and vehicle guns fly as they always do
+            // kept short and written out here, as it runs for every round he fires. Bullets from his own weapon or a
+            // gun on a tripod; with Scatter Vehicle Guns and Rockets also vehicle guns, shells and unguided rockets
             _has set [1, _unit addEventHandler ["FiredMan", {
                 private _shot = _this select 6;
+                private _unit = _this select 0;
+                private _vehicle = _this select 7;
+                if !(_shot isKindOf "BulletBase" && {isNull _vehicle || {_vehicle isKindOf "StaticWeapon"}}) exitWith {
+                    private _has = _unit getVariable ["ALiVE_easier", []];
+                    if !(_has param [3, false]) exitWith {};
+                    if (isNull _shot || {!local _unit} || {isPlayer leader _unit}) exitWith {};
+                    private _ammo = _this select 4;
+                    private _kind = (missionNamespace getVariable ["ALiVE_easier_ammo", createHashMap]) getOrDefaultCall [_ammo, { ["scatters", [_ammo]] call ALiVE_fnc_AIEasier }];
+                    if (_kind == 0) exitWith {};
+                    private _speed = velocity _shot;
+                    // a gun with an artillery computer scatters when it fires straight at something. More than 15 degrees up (0.26)
+                    // is a fire mission or a mortar, left alone: over that range it would be hundreds of metres
+                    if ((_speed select 2) > 0.26 * vectorMagnitude _speed && {_kind == 2 || {!(_shot isKindOf "BulletBase") && {!isNull _vehicle} && {getNumber (configOf _vehicle >> "artilleryScanner") > 0}}}) exitWith {};
+                    private _part = 2 * (_has select 0);
+                    private _aside = [_part * (random 1 - 0.5), _part * (random 1 - 0.5), _part * (random 1 - 0.5)];
+                    // a rocket is slow as it leaves and its motor pushes it the way it points, so it is turned as well
+                    if (_shot isKindOf "RocketBase") then { _shot setVectorDirAndUp [vectorNormalized ((vectorDir _shot) vectorAdd _aside), vectorUp _shot] };
+                    _shot setVelocity (_speed vectorAdd (_aside vectorMultiply vectorMagnitude _speed));
+                };
                 if (_shot isKindOf "BulletBase") then {
-                    private _unit = _this select 0;
-                    private _vehicle = _this select 7;
-                    if (local _unit && {isNull _vehicle || {_vehicle isKindOf "StaticWeapon"}} && {!isPlayer leader _unit}) then {
+                    if (local _unit && {!isPlayer leader _unit}) then {
                         private _speed = velocity _shot;
                         private _off = 2 * ((_unit getVariable ["ALiVE_easier", [0]]) select 0) * vectorMagnitude _speed;
                         _shot setVelocity (_speed vectorAdd [_off * (random 1 - 0.5), _off * (random 1 - 0.5), _off * (random 1 - 0.5)]);
@@ -191,6 +213,23 @@ switch (_operation) do {
         if (_supplies && {!(_unit getVariable ["ALiVE_easier_supplied", false])} && {isClass (configFile >> "CfgPatches" >> "ace_medical_treatment")}) then {
             [{ ["supplies", [_this]] call ALiVE_fnc_AIEasier }, _unit, 5] call CBA_fnc_waitAndExecute;
         };
+    };
+
+    case "scatters": {
+        _args params [["_ammo", "", [""]]];
+        private _cfg = configFile >> "CfgAmmo" >> _ammo;
+        private _has = { getNumber (_cfg >> _this) > 0 };
+        private _sim = toLower getText (_cfg >> "simulation");
+        private _can = (["BulletBase", "ShellBase", "RocketBase"] findIf { _ammo isKindOf [_x, configFile >> "CfgAmmo"] }) > -1
+            // smoke launchers and flares are bullets to the game
+            && {_sim in ["shotbullet", "shotshell", "shotrocket", "shotmissile", "shotsubmunitions", "shotspread"]}
+            // some guided missiles are made from the unguided rockets: anything that steers, by the game or by ACE. Bullets and
+            // shells can't steer, and most of them have a lock value as well: it says what the AI may fire them at
+            && {_sim in ["shotbullet", "shotshell"] || {!("maneuvrability" call _has && {["irLock", "airLock", "laserLock", "nvLock", "manualControl", "weaponLockSystem"] findIf { _x call _has } > -1})}}
+            && {getNumber (_cfg >> "ace_missileguidance" >> "enabled") != 1};
+        _result = [0, [1, 2] select ("artilleryLock" call _has)] select _can;
+        if (isNil "ALiVE_easier_ammo") then { ALiVE_easier_ammo = createHashMap };
+        ALiVE_easier_ammo set [_ammo, _result];
     };
 
     case "remove": {
