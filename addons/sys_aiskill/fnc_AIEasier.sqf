@@ -183,8 +183,8 @@ switch (_operation) do {
                     if ((_speed select 2) > 0.26 * vectorMagnitude _speed && {_kind == 2 || {!(_shot isKindOf "BulletBase") && {!isNull _vehicle} && {getNumber (configOf _vehicle >> "artilleryScanner") > 0}}}) exitWith {};
                     private _part = 2 * (_has select 0);
                     private _aside = [_part * (random 1 - 0.5), _part * (random 1 - 0.5), _part * (random 1 - 0.5)];
-                    // a rocket is slow as it leaves and its motor pushes it the way it points, so it is turned as well
-                    if (_shot isKindOf "RocketBase") then { _shot setVectorDirAndUp [vectorNormalized ((vectorDir _shot) vectorAdd _aside), vectorUp _shot] };
+                    // only its velocity is changed, a rocket's too: turned as well, it kept the whole angle for as long as its motor burnt,
+                    // and an RPG soldier hit far less than they should
                     _shot setVelocity (_speed vectorAdd (_aside vectorMultiply vectorMagnitude _speed));
                 };
                 if (_shot isKindOf "BulletBase") then {
