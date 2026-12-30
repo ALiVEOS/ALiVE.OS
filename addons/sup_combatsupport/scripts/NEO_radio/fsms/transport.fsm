@@ -229,6 +229,8 @@ class FSM
                          "" \n
                          "//#530: turret door gunners defend the aircraft (the crew stays one CARELESS group at YELLOW, pilot AUTOCOMBAT off, scripted fire) while the pilot flies" \n
                          "[_chopper] spawn NEO_fnc_transportGunnerDefend;" \n
+                         "//#1409: the pilot gets the seat back from somebody else's AI" \n
+                         "[_chopper, _grp, _callsign] spawn NEO_fnc_pilotSeatWatch;" \n
                          "" \n
                          "//Vehicle Status" \n
                          "_chopper setVariable [""NEO_radioTrasportUnitStatus"", ""NONE"", true];" \n

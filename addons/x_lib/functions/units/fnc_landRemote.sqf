@@ -22,6 +22,7 @@ See Also:
 
 Author:
 Highhead
+Jman
 ---------------------------------------------------------------------------- */
 
 params [
@@ -33,6 +34,8 @@ if !(alive _unit) exitwith {["landRemote failed - dead/empty unit"] call ALiVE_f
 
 //Flag for usage with ALiVE_fnc_unitReadyRemote
 _unit setvariable [QGVAR(MOVEDESTINATION),getpos _unit];
+// #1409: the last flight order of a Combat Support aircraft, for a pilot who gets the seat back (NEO_fnc_pilotSeatWatch)
+if (_unit getVariable ["ALIVE_CombatSupport", false]) then { _unit setVariable ["ALiVE_CS_flightOrder", [["LAND", _args], []] select (toUpper _args == "NONE")] };
 
 if (local _unit) exitwith {
     _unit land _args;

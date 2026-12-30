@@ -39,6 +39,8 @@ if (!(alive _unit) || {count _pos < 2}) exitwith {
 
 //Flag for usage with ALiVE_fnc_unitReadyRemote
 _unit setvariable [QGVAR(MOVEDESTINATION),_pos];
+// #1409: the last flight order of a Combat Support aircraft, for a pilot who gets the seat back (NEO_fnc_pilotSeatWatch)
+if (_unit getVariable ["ALIVE_CombatSupport", false]) then { _unit setVariable ["ALiVE_CS_flightOrder", ["MOVE", _pos]] };
 
 if (local _unit) exitwith {
     // #921: Combat Support transport helis park with the engine off between orders;

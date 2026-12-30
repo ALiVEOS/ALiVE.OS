@@ -22,9 +22,13 @@ See Also:
 
 Author:
 Highhead
+Jman
 ---------------------------------------------------------------------------- */
 
 private _input = _this;
+
+// #1409: a Combat Support aircraft isn't there yet while somebody else's AI has its pilot's seat
+if (_input isEqualType objNull && {!isNil { _input getVariable "NEO_pilotSeat" }} && {[_input] call NEO_fnc_pilotAway}) exitWith { false };
 
 private _currentPos = getposATL _input;
 private _destination = _input getvariable [QGVAR(MOVEDESTINATION),_currentPos];

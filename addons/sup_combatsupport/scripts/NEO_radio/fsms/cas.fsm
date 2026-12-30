@@ -171,7 +171,9 @@ class FSM
                          "_veh setDamage 0;" \n
                          "" \n
                          "// held on its stand if it starts up by itself while it has no task (NEO_fnc_casHoldWhenParked)" \n
-                         "[_veh, _callsign, _dir] spawn NEO_fnc_casHoldWhenParked;"/*%FSM</STATEINIT""">*/;
+                         "[_veh, _callsign, _dir] spawn NEO_fnc_casHoldWhenParked;" \n
+                         "//#1409: the pilot gets the seat back from somebody else's AI" \n
+                         "[_veh, _grp, _callsign] spawn NEO_fnc_pilotSeatWatch;"/*%FSM</STATEINIT""">*/;
                         precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
                         class Links
                         {

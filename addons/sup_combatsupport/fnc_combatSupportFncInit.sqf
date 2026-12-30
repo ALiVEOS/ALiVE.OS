@@ -105,6 +105,8 @@ NEO_fnc_transportGunnerDefend = compile preprocessFileLineNumbers "x\alive\addon
 // the driver's seat taken by somebody else's AI (#1408)
 NEO_fnc_driverStranger = compile preprocessFileLineNumbers "x\alive\addons\sup_combatsupport\scripts\NEO_radio\functions\misc\fn_driverStranger.sqf";
 NEO_fnc_driverSeatBack = compile preprocessFileLineNumbers "x\alive\addons\sup_combatsupport\scripts\NEO_radio\functions\misc\fn_driverSeatBack.sqf";
+NEO_fnc_pilotAway = compile preprocessFileLineNumbers "x\alive\addons\sup_combatsupport\scripts\NEO_radio\functions\misc\fn_pilotAway.sqf";
+NEO_fnc_pilotSeatWatch = compile preprocessFileLineNumbers "x\alive\addons\sup_combatsupport\scripts\NEO_radio\functions\misc\fn_pilotSeatWatch.sqf";
 NEO_fnc_transportInsertionHold = compile preprocessFileLineNumbers "x\alive\addons\sup_combatsupport\scripts\NEO_radio\functions\misc\fn_transportInsertionHold.sqf";
 NEO_fnc_transportMedevac = compile preprocessFileLineNumbers "x\alive\addons\sup_combatsupport\scripts\NEO_radio\functions\misc\fn_transportMedevac.sqf";
 NEO_fnc_transportParadrop = compile preprocessFileLineNumbers "x\alive\addons\sup_combatsupport\scripts\NEO_radio\functions\misc\fn_transportParadrop.sqf";
