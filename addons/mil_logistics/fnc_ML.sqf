@@ -7711,10 +7711,10 @@ switch(_operation) do {
                                         private _hubAlso = createHashMapFromArray [["alsoClasses", _hubRules getOrDefault ["alsoClasses", []]], ["alsoGroups", _hubRules getOrDefault ["alsoGroups", []]]];
                                         _prRules = ["merge", [_prRules, _hubAlso]] call ALIVE_fnc_lists;
                                         // a hub with a List or Only These of its own isn't cut by a tablet List left on its
-                                        // default, so what it lists isn't refused for that either (#1399). Aircraft are only
-                                        // listed where the tablet itself has them, so for those the tablet's List still counts
+                                        // default, so what it lists isn't refused for that either (#1399). An aircraft the
+                                        // hub doesn't offer (#1396) is still held to the tablet's List
                                         if (_hubRules getOrDefault ["ownList", false]) then {
-                                            private _air = [1, 2] apply { (_eventForceMakeup param [_x, [], [[]]]) select { private _c = if (_x isEqualType []) then { _x param [0, ""] } else { _x }; _c isEqualType "" && {_c isKindOf "Air"} } };
+                                            private _air = [1, 2] apply { (_eventForceMakeup param [_x, [], [[]]]) select { private _c = if (_x isEqualType []) then { _x param [0, ""] } else { _x }; _c isEqualType "" && {_c isKindOf "Air"} && {!(["airOffered", [_hubRules, _c]] call ALIVE_fnc_hub)} } };
                                             _blockedBy = ["blocked", [_prRules, [_requestID] + _air]] call ALIVE_fnc_PRCatalogueRules;
                                             _prRules set ["kinds", []];
                                         };
@@ -7974,25 +7974,56 @@ switch(_operation) do {
             };
         } forEach (_fm param [1, []]);
 
-        // empty vehicles: a boat on the nearest water, or its cost back when there's none left by now (#1369)
+        // empty vehicles: a boat on the nearest water, or its cost back when there's none left by now (#1369); an
+        // aircraft on a spot with room for it, or its cost back when there is none (#1396)
         private _boatsAt = [];
+        private _airAt = [];
+        private _noRoom = [];
         {
             private _class = _x param [0, ""];
             if (isClass (configFile >> "CfgVehicles" >> _class)) then {
                 private _pos = []; private _dir = random 360;
                 if (_class isKindOf "Ship") then {
                     _pos = (["boatSpots", [_hub, 1]] call ALIVE_fnc_hub) param [0, []];
+                } else { if (_class isKindOf "Air") then {
+                    (["airSpot", [_hub, _class]] call ALIVE_fnc_hub) params [["_p", []], ["_d", 0]];
+                    _pos = _p; _dir = _d;
                 } else {
                     ([_class, 60] call _spot) params ["_p", "_d"];
                     _pos = _p; _dir = _d;
+                }; };
+                if (_pos isEqualTo [] && {_class isKindOf "Air"}) exitWith {
+                    ["ML - collect at a hub: no room for %1 near %2, so it is left out", _class, mapGridPosition _hubPos] call ALiVE_fnc_dump;
+                    _noRoom pushBack _class;
+                    [1] call _refund;
                 };
                 if (_pos isEqualTo []) exitWith {
                     ["ML - collect at a hub: no water left for %1 near %2, so it is left out", _class, mapGridPosition _hubPos] call ALiVE_fnc_dumpR;
                     [1] call _refund;
                 };
-                private _v = createVehicle [_class, _pos, [], 0, "NONE"];
+                private _air = _class isKindOf "Air";
+                private _v = createVehicle [_class, _pos, [], 0, ["NONE", "CAN_COLLIDE"] select _air];
                 if (_class isKindOf "Ship") then { _boatsAt pushBack getPosATL _v };
                 _v setDir _dir;
+                if (_air) then {
+                    // a player's own, so neither the air commander nor a Zeus virtualise takes it
+                    _v setVariable ["ALIVE_profileIgnore", true, true];
+                    ["airPut", [_v, _pos, _dir]] call ALIVE_fnc_hub;
+                    if (_v distance2D _hub > 40) then { _airAt pushBack [getPosATL _v, _class, round (_v distance2D _hub), round (_hub getDir _v) mod 360] };
+                    // No damage for 5 seconds while it settles. Destroyed in the 5 after that, its cost goes back
+                    _v allowDamage false;
+                    [_v, _class, _refund, _logic, _faction, _player] spawn {
+                        params ["_v", "_class", "_refund", "_logic", "_faction", "_player"];
+                        sleep 5;
+                        if (!isNull _v) then { [_v, true] remoteExecCall ["allowDamage", 0] };
+                        sleep 5;
+                        // gone altogether is Recycle, which has given its cost back itself
+                        if (isNull _v || {alive _v}) exitWith {};
+                        _v setVariable ["ALiVE_hub_made", [[_logic, "registryID"] call MAINCLASS, _faction, 0], true];
+                        [1] call _refund;
+                        if (!isNull _player) then { ["notify", ["STR_ALIVE_HUB_AIR_LOST", [getText (configFile >> "CfgVehicles" >> _class >> "displayName")]]] remoteExecCall ["ALIVE_fnc_hubManage", owner _player] };
+                    };
+                };
                 // Recycle at a hub gives its one point back to the force pool
                 _v setVariable ["ALiVE_hub_made", [[_logic, "registryID"] call MAINCLASS, _faction, 1], true];
                 [_v] call _keep;
@@ -8077,7 +8108,17 @@ switch(_operation) do {
 
         // nothing made because its boats had no water left: two players asked for the last spot together
         private _noWater = _made == 0 && {(_fm param [2, []]) findIf { (_x param [0, ""]) isKindOf "Ship" } > -1};
-        private _logEvent = ['LOGCOM_RESPONSE', [_requestID, _playerID, _hubPos, false, _boatsAt], "Logistics", ["REQUEST_DELIVERED", "DENIED_HUB_WATER"] select _noWater] call ALIVE_fnc_event;
+        // or because there was no room for its aircraft; when the rest was made, the player is told which one is missing
+        private _answer = ["REQUEST_DELIVERED", "DENIED_HUB_WATER"] select _noWater;
+        if (_noRoom isNotEqualTo []) then {
+            if (_made == 0) then { _answer = "DENIED_HUB_ROOM" } else {
+                if (!isNull _player) then {
+                    { ["notify", ["STR_ALIVE_HUB_NO_AIR_ROOM", [getText (configFile >> "CfgVehicles" >> _x >> "displayName"), ["airRange"] call ALIVE_fnc_hub]]] remoteExecCall ["ALIVE_fnc_hubManage", owner _player] } forEach _noRoom;
+                };
+            };
+        };
+        // the three after the boats are what a delivery by helicopter fills in: none turned back, and none landed
+        private _logEvent = ['LOGCOM_RESPONSE', [_requestID, _playerID, _hubPos, false, _boatsAt, 0, false, [], _airAt, _noRoom], "Logistics", _answer] call ALIVE_fnc_event;
         [ALIVE_eventLog, "addEvent", _logEvent] call ALIVE_fnc_eventLog;
     };
 

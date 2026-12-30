@@ -906,6 +906,10 @@ switch (_op) do {
                 // the tablet starts these hubs from its catalogue before its default list cut it (#1399)
                 if (_hubChose && {!_cut}) then { _result set ["ownList", true] };
             };
+            // aircraft are only offered where the hub's own settings ask for them (#1396): a List of its own, or the
+            // class named in Only These or Also. Not set follows the tablet, and goes on offering none (airOffered)
+            _result set ["airList", _listName isEqualType "" && {_listName != ""}];
+            _result set ["airNamed", ((_own getOrDefault ["onlyClasses", []]) + (_own getOrDefault ["alsoClasses", []])) apply { toLower _x }];
             if (_keep) then {
                 _logic setVariable ["ALiVE_hub_catRules", _result];
                 // which list these hubs use, once a module, on the server
@@ -919,6 +923,10 @@ switch (_op) do {
                     // is the list that adds them.
                     private _sideCat = ["sideCatalogue", [_s select 0]] call ALIVE_fnc_hub;
                     private _outside = (_own getOrDefault ["onlyClasses", []]) select { isClass (configFile >> "CfgVehicles" >> _x) && {!((toLower _x) in _sideCat)} };
+                    private _drones = ((_own getOrDefault ["onlyClasses", []]) + (_own getOrDefault ["alsoClasses", []])) select { _x isKindOf "Air" && {getNumber (configFile >> "CfgVehicles" >> _x >> "isUav") > 0} };
+                    if (_drones isNotEqualTo []) then {
+                        ["ALiVE Lists:   this hub names %1, but a hub doesn't offer drones, so they are left out", _drones joinString ", "] call ALiVE_fnc_dump;
+                    };
                     if (_outside isNotEqualTo []) then {
                         ["ALiVE Lists:   Only These names %1, which side %2 doesn't offer, so this hub leaves them out; name them in Also to offer them", _outside joinString ", ", _s select 0] call ALiVE_fnc_dump;
                         ["problem", format ["Logistics Hub at %1: Only These names %2, which side %3 doesn't offer; name them in Also to offer them", mapGridPosition _logic, _outside joinString ", ", _s select 0]] call ALIVE_fnc_lists;
@@ -1030,13 +1038,195 @@ switch (_op) do {
         };
     };
 
-    // Whether a boat made at a hub is close enough to it for Recycle: it's made out on the water, so further off than
-    // the 100 m everything else gets
-    // [boat, hub] -> true or false
+    // Whether a hub offers this aircraft (#1396): a helicopter or plane its lists allow, where the hub has a List of
+    // its own or names the class. No drones: one made without its crew can't be connected to. The tablet and the
+    // server both ask here. [the hub's catalogueRules, class] -> true or false
+    case "airOffered": {
+        _args params ["_rules", ["_class", "", [""]]];
+        _result = (_class isKindOf "Helicopter" || {_class isKindOf "Plane"})
+            && {(_rules getOrDefault ["airList", false]) || {(toLower _class) in (_rules getOrDefault ["airNamed", []])}}
+            && {getNumber (configFile >> "CfgVehicles" >> _class >> "isUav") == 0}
+            && {["allows", [_rules, _class]] call ALIVE_fnc_PRCatalogueRules};
+    };
+    // the most aircraft in one request, and how far from the set-down spot one may stand, in metres
+    case "airLimit": { _result = 2 };
+    case "airRange": { _result = 300 };
+
+    // Sets an aircraft down with the middle of its outline on the spot, as many models have their own middle a metre or
+    // more off, level with the ground and at rest. [aircraft, position, direction]
+    case "airPut": {
+        _args params ["_v", "_p", "_dir"];
+        _v setDir _dir;
+        (boundingBoxReal _v) params ["_min", "_max"];
+        private _off = _v vectorModelToWorld [((((_min select 0) + (_max select 0)) / 2) max -5) min 5, ((((_min select 1) + (_max select 1)) / 2) max -5) min 5, 0];
+        private _at = [(_p select 0) - (_off select 0), (_p select 1) - (_off select 1), 0.1];
+        _v setPosATL _at;
+        _v setVectorUp surfaceNormal _at;
+        _v setVelocity [0, 0, 0];
+    };
+
+    // Where an aircraft collected at this hub goes (#1396): the hub's Set Down At spot when it has one with room, else
+    // a helipad with room, else the nearest open flat ground. Never a
+    // hangar, as 15 m are kept to every building, vehicle and player, and never a runway or taxiway. (scheduled callers)
+    // [hub, class] -> [position, direction], [] when there is no room
+    case "airSpot": {
+        _args params [["_hub", objNull, [objNull]], ["_class", "", [""]]];
+        _result = [];
+        if (isNull _hub || {_class == ""}) exitWith {};
+        private _centre = ["setDownAt", [_hub]] call ALIVE_fnc_hub;
+        private _range = ["airRange"] call ALIVE_fnc_hub;
+        ([_class] call ALiVE_fnc_getVehicleBoundingBox) params ["_len", "_wid"];
+        private _r = (_len max _wid) / 2;
+        private _gap = 15;
+        // from its rotor or wing tips to the next tree, bush, rock or wall
+        private _gapSmall = 4;
+        // The runways and taxiways around, looked for once a hub and in small pieces: asked for all at once, the engine
+        // lists everything within 500 m and the server stands still for up to a quarter of a second
+        (_hub getVariable ["ALiVE_hub_strips", [[], []]]) params ["_from", "_geometry"];
+        if (_from isNotEqualTo _centre) then {
+            _geometry = [[], []];
+            private _out = _range + 80;
+            for "_tx" from -_out to _out step 76 do {
+                for "_ty" from -_out to _out step 76 do {
+                    if (sqrt (_tx * _tx + _ty * _ty) < _out + 54) then {
+                        private _found = [[(_centre select 0) + _tx, (_centre select 1) + _ty, 0], 65, false] call ALiVE_fnc_getAirfieldGeometry;
+                        { (_geometry select 0) pushBackUnique _x } forEach (_found select 0);
+                        { (_geometry select 1) pushBackUnique _x } forEach (_found select 1);
+                    };
+                };
+            };
+            _hub setVariable ["ALiVE_hub_strips", [+_centre, _geometry]];
+        };
+        private _strips = (_geometry select 0) + (_geometry select 1);
+        // from the spot to the nearest edge of a thing, measured in the thing's own directions
+        private _edge = {
+            params ["_o", "_p"];
+            (boundingBoxReal _o) params ["_min", "_max"];
+            private _m = _o worldToModel [_p select 0, _p select 1, (position _o) select 2];
+            private _dx = (((_min select 0) - (_m select 0)) max ((_m select 0) - (_max select 0))) max 0;
+            private _dy = (((_min select 1) - (_m select 1)) max ((_m select 1) - (_max select 1))) max 0;
+            sqrt (_dx * _dx + _dy * _dy)
+        };
+        private _tall = { (boundingBoxReal _this) params ["_min", "_max"]; (_max select 2) - (_min select 2) >= 1 };
+        // the game has cargo containers among its loose things, not its buildings: one the size of a vehicle counts as a building
+        private _container = { (boundingBoxReal _this) params ["_min", "_max"]; (_max select 2) - (_min select 2) >= 1.5 && {((_max select 0) - (_min select 0)) max ((_max select 1) - (_min select 1)) >= 2.5} };
+        private _paved = { private _s = toLower surfaceType _this; (["asphalt", "concrete", "road", "runway", "pave", "tarmac"] findIf { _x in _s }) > -1 };
+        private _solid = ["BUILDING", "HOUSE", "BUNKER", "FORTRESS", "CHURCH", "CHAPEL", "HOSPITAL", "FUELSTATION", "LIGHTHOUSE", "VIEW-TOWER", "WATERTOWER", "TRANSMITTER", "STACK", "RUIN", "TOURISM", "BUSSTOP", "QUAY", "SHIPWRECK", "POWERSOLAR", "POWERWAVE", "POWERWIND"];
+        private _small = ["TREE", "SMALL TREE", "BUSH", "WALL", "FENCE", "ROCK", "ROCKS", "POWER LINES", "HIDE", "FOUNTAIN", "CROSS", "RAILWAY"];
+        // [position, whether to refuse a narrow paved strip: one the airfield data missed is probably a taxiway]
+        private _room = {
+            params ["_p", "_strict"];
+            if (surfaceIsWater _p || {([0, 45, 90, 135, 180, 225, 270, 315] findIf { private _q = _p getPos [_r, _x]; surfaceIsWater _q || {isOnRoad _q} }) > -1}) exitWith { false };
+            if (isOnRoad _p || {[_p, _r + 2, [1, 2]] call ALiVE_fnc_isAirside}) exitWith { false };
+            if ((_strips findIf {
+                _x params ["_a", "_b", "_half"];
+                private _l = _a distance2D _b;
+                private _n = if (_l < 0.1) then { _a } else {
+                    private _t = ((((_p select 0) - (_a select 0)) * ((_b select 0) - (_a select 0)) + ((_p select 1) - (_a select 1)) * ((_b select 1) - (_a select 1))) / (_l * _l) max 0) min 1;
+                    [(_a select 0) + _t * ((_b select 0) - (_a select 0)), (_a select 1) + _t * ((_b select 1) - (_a select 1)), 0]
+                };
+                _p distance2D _n < _r + _half + 2
+            }) > -1) exitWith { false };
+            if (_strict && {_p call _paved} && {([0, 45, 90, 135] findIf { !((_p getPos [_r, _x]) call _paved) && {!((_p getPos [_r, _x + 180]) call _paved)} }) > -1}) exitWith { false };
+            if ((surfaceNormal _p) select 2 < 0.985) exitWith { false };
+            // the height of the ground under it, end to end
+            private _h = getTerrainHeightASL _p;
+            if (([0, 45, 90, 135, 180, 225, 270, 315] findIf { abs ((getTerrainHeightASL (_p getPos [_r, _x])) - _h) > (_r * 0.12) max 0.5 }) > -1) exitWith { false };
+            // a pad the air commander keeps for one of its aircraft, or another module made for a landing
+            if ((nearestObjects [_p, ["HeliH", "Land_HelipadEmpty_F"], 10, true]) findIf { (_x getVariable ["ALiVE_atoStamped", false]) || {(_x getVariable ["ALiVE_padOwner", ""]) isNotEqualTo ""} } > -1) exitWith { false };
+            private _far = ((nearestObjects [_p, ["LandVehicle", "Air", "Ship", "House", "Building", "ThingX"], _r + _gap + 45, true]) select { !(_x isKindOf "ThingX") || {_x call _container} }) + (nearestTerrainObjects [_p, _solid, _r + _gap + 45, false, true]);
+            if ((_far findIf { !isObjectHidden _x && {!(_x isKindOf "ParachuteBase")} && {_x call _tall} && {([_x, _p] call _edge) < _r + _gap} }) > -1) exitWith { false };
+            if ((allPlayers findIf { alive _x && {!(_x isKindOf "HeadlessClient_F")} && {_x distance2D _p < _r + _gap} }) > -1) exitWith { false };
+            if ((nearestTerrainObjects [_p, _small, _r * 1.1 + _gapSmall, false, true]) isNotEqualTo []) exitWith { false };
+            private _close = (nearestObjects [_p, [], _r + 8, true]) - (nearestTerrainObjects [_p, [], _r + 10, false, true]);
+            (_close findIf {
+                !isObjectHidden _x && {!(_x isKindOf "Logic")} && {!(_x isKindOf "Animal")} && {!(_x isKindOf "WeaponHolder")} && {((getModelInfo _x) select 0) != ""}
+                && {_x isKindOf "CAManBase" || {(((boundingBoxReal _x) select 1) select 2) - (((boundingBoxReal _x) select 0) select 2) > 0.5}}
+                && {([_x, _p] call _edge) < _r + 1.5}
+            }) < 0
+        };
+
+        // the hub's own spot first, facing as its marker or object does
+        if (_centre distance2D _hub > 1 && {[_centre, false] call _room}) then {
+            private _own = _hub getVariable ["ALiVE_hub_setDown", ""];
+            if (_own isEqualType "" && {(_own trim [" ", 0]) == ""}) then { _own = ((_hub getVariable ["ALiVE_hub", []]) param [3, objNull]) getVariable ["ALiVE_hub_setDownText", ""] };
+            private _dir = switch (true) do {
+                case (_own isEqualType objNull): { getDir _own };
+                case (_own isEqualType "" && {(getMarkerPos (_own trim [" ", 0])) isNotEqualTo [0, 0, 0]}): { markerDir (_own trim [" ", 0]) };
+                default { private _o = (nearestObjects [_centre, [], 1, true]) param [0, objNull]; if (isNull _o) then { random 360 } else { getDir _o } };
+            };
+            _result = [[_centre select 0, _centre select 1, 0], _dir];
+        };
+        if (_result isNotEqualTo []) exitWith {};
+
+        // Then the nearest spot with room, looked for outwards from there: helipads first, then any open ground. The shared
+        // search has the last word on each, as it knows the hangar doors, what is virtual and the spots others were just
+        // given. It holds each one it gives for a minute; the ones turned down here are let go of at the end
+        private _refused = [];
+        // The helipads are looked for in small pieces as well, each time, as one can be put up or taken away: a look over the
+        // whole area at once can hold the server up for a tenth of a second where nobody has been yet
+        private _pads = [];
+        for "_tx" from -_range to _range step 76 do {
+            for "_ty" from -_range to _range step 76 do {
+                if (sqrt (_tx * _tx + _ty * _ty) < _range + 54) then {
+                    { _pads pushBackUnique _x } forEach (nearestObjects [[(_centre select 0) + _tx, (_centre select 1) + _ty, 0], ["HeliH", "HelipadCircle_F", "HelipadSquare_F", "Land_HelipadEmpty_F", "Land_HelipadSquare_F", "Land_HelipadCircle_F"], 65, true]);
+                };
+            };
+        };
+        _pads = (_pads select { _x distance2D _centre <= _range && {!(_x getVariable ["ALiVE_atoStamped", false])} }) apply { [_x distance2D _centre, _pads find _x, _x] };
+        _pads sort true;
+        private _asked = 0;
+        {
+            private _at = position (_x select 2);
+            if ([_at, false] call _room) then {
+                _asked = _asked + 1;
+                private _s = [_class, _at, 2, "helipad", objNull, "", [], _gapSmall, _geometry] call ALiVE_fnc_findAirSpawnPosition;
+                if (_s isNotEqualTo []) then {
+                    if ([_s select 0, false] call _room) then { _result = [[(_s select 0) select 0, (_s select 0) select 1, 0], _s select 1] } else { _refused pushBack (_s select 0) };
+                };
+            };
+            if (_result isNotEqualTo [] || {_asked >= 12}) exitWith {};
+        } forEach _pads;
+        ALiVE_airSpawnRegistry = (missionNamespace getVariable ["ALiVE_airSpawnRegistry", []]) select { !((_x select 0) in _refused) };
+        if (_result isNotEqualTo []) exitWith {};
+        private _tries = 0;
+        for "_i" from 0 to 503 do {
+            private _p = _centre getPos [_range * (floor (_i / 8)) / 62, ((_i mod 8) * 45) + (random 45)];
+            if ([_p, true] call _room) then {
+                _tries = _tries + 1;
+                private _s = [_class, _p, 1, "field", objNull, "", [], _gapSmall, _geometry] call ALiVE_fnc_findAirSpawnPosition;
+                if (_s isNotEqualTo []) then { _result = [[(_s select 0) select 0, (_s select 0) select 1, 0], _s select 1] };
+            };
+            if (_result isNotEqualTo [] || {_tries >= 20}) exitWith {};
+        };
+        if (_result isNotEqualTo []) exitWith {};
+        // That look steps over a small flat place on hilly ground, so a closer one follows: a spot every 5 to 10 m, most
+        // of them turned down on their slope alone. It stops after 10 seconds
+        private _stop = diag_tickTime + 10;
+        _tries = 0;
+        for "_ring" from 1 to floor (_range / 5) do {
+            private _n = ceil (_ring * 5 * 2 * pi / 10);
+            private _from = random 360;
+            for "_i" from 0 to (_n - 1) do {
+                private _p = _centre getPos [_ring * 5, _from + _i * 360 / _n];
+                if ((surfaceNormal _p) select 2 >= 0.985 && {[_p, true] call _room}) then {
+                    _tries = _tries + 1;
+                    private _s = [_class, _p, 1, "field", objNull, "", [], _gapSmall, _geometry] call ALiVE_fnc_findAirSpawnPosition;
+                    if (_s isNotEqualTo []) then { _result = [[(_s select 0) select 0, (_s select 0) select 1, 0], _s select 1] };
+                };
+                if (_result isNotEqualTo [] || {_tries >= 40} || {diag_tickTime > _stop}) exitWith {};
+            };
+            if (_result isNotEqualTo [] || {_tries >= 40} || {diag_tickTime > _stop}) exitWith {};
+        };
+    };
+
+    // Whether a boat or aircraft made at a hub is close enough to it for Recycle: a boat is made out on the water and an
+    // aircraft where there's room for it, so further off than the 100 m everything else gets
+    // [boat or aircraft, hub] -> true or false
     case "boatAtHub": {
         _args params [["_o", objNull, [objNull]], ["_hub", objNull, [objNull]]];
         // the set-down spot is at most 300 m from the hub, so one further off than both ranges needs no look at it
-        _result = !isNull _hub && {_o isKindOf "Ship"} && {_o distance2D _hub < 700} && {_o distance2D (["setDownAt", [_hub]] call ALIVE_fnc_hub) <= (["boatRange"] call ALIVE_fnc_hub) + 50};
+        _result = !isNull _hub && {_o isKindOf "Ship" || {_o isKindOf "Air"}} && {_o distance2D _hub < 700} && {_o distance2D (["setDownAt", [_hub]] call ALIVE_fnc_hub) <= (["boatRange"] call ALIVE_fnc_hub) + 50};
     };
 
     case "isAdmin": {
@@ -1238,6 +1428,7 @@ switch (_op) do {
             private _groups = 0; { _groups = _groups + count (_fm param [_x, []]) } forEach [6, 7, 8];
             private _men = 0; { _men = _men + count (_fm param [_x, []]) } forEach [3, 4, 5];
             if (_groups > 5 || {count (_fm param [2, []]) > 5} || {_men > 8}) exitWith { "over the convoy limit" };
+            if (({ (_x select 0) isKindOf "Air" } count (_fm select 2)) > (["airLimit"] call ALIVE_fnc_hub)) exitWith { "too many aircraft" };
             if (["collectCost", [_fm]] call ALIVE_fnc_hub == 0) exitWith { "nothing asked for" };
 
             // every class: in the side's catalogue or an Also list, then the hub's lists
@@ -1252,6 +1443,7 @@ switch (_op) do {
                 !(_x isEqualType "") || {!isClass (configFile >> "CfgVehicles" >> _x)}
                 || {!((toLower _x) in _sideCat) && {!((toLower _x) in _alsoLower)}}
                 || {!(["allows", [_hubRules, _x]] call ALIVE_fnc_PRCatalogueRules)}
+                || {_x isKindOf "Air" && {!(["airOffered", [_hubRules, _x]] call ALIVE_fnc_hub)}}
             };
             if (_bad > -1) exitWith { format ["%1 is not offered at this hub", _classes select _bad] };
 

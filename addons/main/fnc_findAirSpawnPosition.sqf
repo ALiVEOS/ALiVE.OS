@@ -74,7 +74,9 @@ params [
     ["_ownVeh", objNull, [objNull]],
     ["_ownerID", "", [""]],
     ["_ignoreObjects", [], [[]]],
-    ["_clearanceMargin", -1, [0]]
+    ["_clearanceMargin", -1, [0]],
+    // [runways, taxiways] around, from a caller that has surveyed them already; empty: surveyed here
+    ["_geometry", [], [[]]]
 ];
 
 
@@ -734,7 +736,7 @@ private _fnc_orientHangar = {
 // ------------------------------------------------------------------------
 // Runways and taxiways only. This runs on every air placement, and the wider survey
 // of the whole airfield area is not read here.
-private _airfieldGeom = [_centerPos, _maxDistance max 500, false] call ALiVE_fnc_getAirfieldGeometry;
+private _airfieldGeom = if (_geometry isEqualTo []) then { [_centerPos, _maxDistance max 500, false] call ALiVE_fnc_getAirfieldGeometry } else { _geometry };
 _airfieldGeom params ["_runwaySegments", "_taxiwaySegments"];
 
 // Heading of the runway aircraft parked here should line up with, or -1 when

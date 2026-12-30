@@ -132,6 +132,10 @@ if (_boughtBy isEqualType "" && {_boughtBy != ""}) then {
     if !(_paid isEqualType 0) then { _paid = 0 };
     _object setVariable ["ALiVE_recruitedVehicleBy", _boughtBy, true];
     _object setVariable ["ALiVE_recruitCost", _paid, true];
+};
+// The same for an aircraft collected at a Logistics Hub (#1396), known by the key it was given there (ML playerCollect),
+// so the air commander doesn't take it after a restart
+if ((_boughtBy isEqualType "" && {_boughtBy != ""}) || {_object isKindOf "Air" && {_id isEqualType ""} && {"_collect_" in _id}}) then {
     _object setVariable ["ALIVE_profileIgnore", true, true];
     // destroyed, it leaves the save, as when it was bought: the buyer's machine can own it, where the
     // server's own hooks don't fire, so an empty one blown up would come back whole

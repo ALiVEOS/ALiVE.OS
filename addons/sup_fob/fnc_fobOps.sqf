@@ -733,7 +733,7 @@ switch (_op) do {
             private _atHub = (missionNamespace getVariable ["ALiVE_hub_list", []]) findIf {
                 !isNull _x && {((_x getVariable ["ALiVE_hub", []]) param [0, ""]) == _side} && {_o distance2D _x < 100 || {["boatAtHub", [_o, _x]] call ALIVE_fnc_hub}}
             } > -1;
-            if (!_atHub) exitWith { ["STR_ALIVE_FOB_REFUSED_HUBFAR", [[100, ["boatRange"] call ALIVE_fnc_hub] select (_o isKindOf "Ship")]] call _tell };
+            if (!_atHub) exitWith { ["STR_ALIVE_FOB_REFUSED_HUBFAR", [[100, ["boatRange"] call ALIVE_fnc_hub] select (_o isKindOf "Ship" || {_o isKindOf "Air"})]] call _tell };
             private _near = if (_o isKindOf "Air" || {_o isKindOf "Ship"}) then { 8 max ((sizeOf typeOf _o) / 2) } else { 8 };
             if (_caller distance _o > _near) exitWith { ["STR_ALIVE_FOB_REFUSED_RANGE", [round _near]] call _tell };
             if ((crew _o) findIf { alive _x } > -1) exitWith { ["STR_ALIVE_FOB_REFUSED_CREWED"] call _tell };
