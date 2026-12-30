@@ -522,7 +522,14 @@ if (!_simAttacks) then {
                                                 // remove boat
 
                                                 private _boat = [_profile,"boat"] call ALiVE_fnc_hashGet;
-                                                if (_boatsEnabled && {!isnil "_boat"} && {!surfaceIsWater _profilePosition}) then {
+                                                // An order can reach a group while its boat is in the shallows, and the new route can't start
+                                                // there: it leaves the boat and that route and wades on (F754)
+                                                private _boatStuck = _pathfindingEnabled && {!isnil "_boat"} && {_navalRoute}
+                                                    && {_statements isEqualType []} && {(_statements param [0,""]) isEqualTo "false"}
+                                                    && {!([_profilePosition,_profilePosition,[missionNamespace getVariable ["ALiVE_pathfinding_seaLevel",0],
+                                                        (missionNamespace getVariable ["ALiVE_pathfinding_navalDepth",1]) max 0.1,
+                                                        (missionNamespace getVariable ["ALiVE_pathfinding_navalClearance",2.5]) max 0]] call ALiVE_fnc_pathfinderNavalSegment)};
+                                                if (_boatsEnabled && {!isnil "_boat"} && {_boatStuck || {!surfaceIsWater _profilePosition}}) then {
                                                     private _boatProfileID = _boat select 0;
                                                     private _boatProfile = _profilesById get _boatProfileID;
 
@@ -534,7 +541,7 @@ if (!_simAttacks) then {
 
                                                         if (_debug) then {["Profile Simulator is removing boat %1 from entity profile %2", _boatID, _profileID] call ALiVE_fnc_dump};
 
-                                                        if (count _waypoints > 1) then {_waypoints deleteAt 0};
+                                                        if (_boatStuck || {count _waypoints > 1}) then {_waypoints deleteAt 0};
 
                                                         [_profile,_boatProfile] call ALiVE_fnc_removeProfileVehicleAssignment;
                                                         [MOD(profileHandler),"unregisterProfile", _boatProfile] call ALiVE_fnc_profileHandler;
@@ -562,7 +569,19 @@ if (!_simAttacks) then {
                                         } else {
                                             {[_profilePosition,_destination] call ALiVE_fnc_crossesSea;}
                                         };
-                                        if (_boatsEnabled && {surfaceIsWater _profilePosition} && {surfaceIsWater _newPosition} && {call _isSeaTravel}) then {
+                                        // The boat's route is worked out from here and needs water a boat can use: given one in 0.3 m of
+                                        // water, a group had a route that couldn't start and stood there for good. Until it's deep
+                                        // enough the group wades on (F754)
+                                        private _boatFloats = {
+                                            !_pathfindingEnabled || {
+                                                [_profilePosition,_newPosition,[missionNamespace getVariable ["ALiVE_pathfinding_seaLevel",0],
+                                                    (missionNamespace getVariable ["ALiVE_pathfinding_navalDepth",1]) max 0.1,
+                                                    (missionNamespace getVariable ["ALiVE_pathfinding_navalClearance",2.5]) max 0]] call ALiVE_fnc_pathfinderNavalSegment
+                                            }
+                                        };
+                                        // one that has a boat keeps it either way: the branch below takes it away
+                                        private _hasBoat = !isnil {[_profile,"boat"] call ALiVE_fnc_hashGet};
+                                        if (_boatsEnabled && {surfaceIsWater _profilePosition} && {surfaceIsWater _newPosition} && {_hasBoat || {call _boatFloats}} && {call _isSeaTravel}) then {
                                             if (isnil {[_profile,"boat"] call ALiVE_fnc_hashGet}) then {
                                                 private _unitPositions = _profile select 2 select 18;
                                                 private _faction = [_profile, "faction"] call ALiVE_fnc_hashGet;
