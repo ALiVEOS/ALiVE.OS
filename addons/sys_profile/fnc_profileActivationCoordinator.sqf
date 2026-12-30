@@ -55,8 +55,12 @@ Jman
 #define LOOK_CLOSE 200
 #define LOOK_VIEW 400
 #define LOOK_ANGLE 75
-// room around the new place, in metres
-#define LOOK_ROOM 1.5
+// room around the new place, in metres: for men, for a car, and for a tracked or large vehicle. A vehicle also needs ground
+// no steeper than about 10 degrees, or a road, and stays where it was if there is no such place
+#define LOOK_ROOM_MEN 1.5
+#define LOOK_ROOM_CAR 6
+#define LOOK_ROOM_LARGE 10
+#define LOOK_FLAT 0.985
 
 params [
     "_logic",
@@ -549,6 +553,7 @@ switch (_operation) do {
     // building or new insurgents could still make a group appear a few metres from somebody. An enemy group about to come in
     // that close, or closer than LOOK_VIEW in front of a player, is moved back out of sight and keeps its orders. One search,
     // a few places, only the players near it. On open ground it comes in at the furthest place found, so it never has to wait.
+    // A group with vehicles goes only to a road or a flat clear place out of sight, else it stays: a stuck vehicle is worse.
     // Returns whether it was moved. _args: the profile
     case "lastLook": {
         _result = false;
@@ -566,7 +571,7 @@ switch (_operation) do {
         private _foes = _near select { _x distance2D _position < LOOK_VIEW && {((side group _x) getFriend _side) < 0.6} };
         if (_foes isEqualTo []) exitWith {};
 
-        // Left where they are: anyone in the air, on water, in a vehicle or carried, a task's wave, a delivery, an ambush, a roadblock, guards
+        // Left where they are: anyone in the air, on water or carried, a task's wave, a delivery, an ambush, a roadblock, guards
         // at their post, and a group standing where it was placed with no orders. A reserve that has just been woken walks to its
         // building anyway, so it can start further off. So can a patrol whose round is wide enough to take in where it was
         private _startedAt = diag_tickTime;
@@ -574,7 +579,7 @@ switch (_operation) do {
         // a route that is still being worked out counts as one
         private _noRoute = (_data select 16) isEqualTo [] && {(_data param [34,[]]) isEqualTo []};
         if (
-            (_position param [2,0]) > 2 || {surfaceIsWater _position} || {(_data select 8) isNotEqualTo []} || {(_data select 9) isNotEqualTo []} || {(_data select 28) isNotEqualTo []} ||
+            (_position param [2,0]) > 2 || {surfaceIsWater _position} || {(_data select 9) isNotEqualTo []} || {(_data select 28) isNotEqualTo []} ||
             {([_args,"simProtectUntil",-1] call ALiVE_fnc_hashGet) > time} ||
             {(_data select 33) isEqualTo true && {([_args,"busyReason",""] call ALiVE_fnc_hashGet) in ["logistics","post","roadblock"]}} ||
             {(_data param [35,false]) isEqualTo true} ||
@@ -592,24 +597,47 @@ switch (_operation) do {
             }}
         ) exitWith {};
 
+        private _profilesById = [MOD(profileHandler),"profilesById"] call ALiVE_fnc_hashGet;
+        private _vehicles = ((_data select 8) apply { _profilesById get _x }) select { !isNil "_x" };
+        // a parked vehicle, a static gun, an aircraft or a boat stays too
+        if ((_data select 8) isNotEqualTo [] && {
+            _noRoute || {count _vehicles != count (_data select 8)} || {
+                _vehicles findIf { private _class = (_x select 2) select 11; !(_class isKindOf "LandVehicle") || {_class isKindOf "StaticWeapon"} } > -1
+            } || {
+                // out already, or with men in it who are
+                _vehicles findIf {
+                    private _vehicle = _x select 2;
+                    _vehicle select 1 || {((_vehicle select 8) + (_vehicle select 9)) findIf { private _in = _profilesById get _x; !isNil "_in" && {(_in select 2) select 1} } > -1}
+                } > -1
+            }
+        }) exitWith {};
+
+        private _height = [1.7,2.5] select (_vehicles isNotEqualTo []);
         // clear line from this player's eyes to a place, or to 10 m either side of it
         private _fnc_clear = {
             params ["_player","_place"];
             private _eyes = eyePos _player;
             private _across = (_player getDir _place) + 90;
             [_place,_place getPos [10,_across],_place getPos [10,_across + 180]] findIf {
-                private _at = AGLToASL [_x select 0,_x select 1,1.7];
+                private _at = AGLToASL [_x select 0,_x select 1,_height];
                 !(terrainIntersectASL [_eyes,_at]) && {!(lineIntersects [_eyes,_at,vehicle _player])}
             } > -1
         };
         // nothing solid close by: trees and rocks from the map, and walls and buildings of any size by two lines across
+        private _room = if (_vehicles isEqualTo []) then { LOOK_ROOM_MEN } else {
+            [LOOK_ROOM_CAR,LOOK_ROOM_LARGE] select (_vehicles findIf {
+                private _class = (_x select 2) select 11;
+                _class isKindOf "Tank" || {_class isKindOf "Wheeled_APC_F"} || {_class isKindOf "Truck_F"}
+            } > -1)
+        };
         private _fnc_hasRoom = {
             params ["_at"];
-            (nearestTerrainObjects [_at,["TREE","SMALL TREE","ROCK","ROCKS","WALL","FENCE","HOUSE","BUILDING"],LOOK_ROOM,false,true]) isEqualTo [] &&
+            (_vehicles isEqualTo [] || {((surfaceNormal _at) select 2) > LOOK_FLAT}) &&
+            {(nearestTerrainObjects [_at,["TREE","SMALL TREE","ROCK","ROCKS","WALL","FENCE","HOUSE","BUILDING"],_room,false,true]) isEqualTo []} &&
             {
                 [0,90] findIf {
-                    private _one = _at getPos [LOOK_ROOM,_x];
-                    private _two = _at getPos [LOOK_ROOM,_x + 180];
+                    private _one = _at getPos [_room,_x];
+                    private _two = _at getPos [_room,_x + 180];
                     lineIntersects [AGLToASL [_one select 0,_one select 1,1],AGLToASL [_two select 0,_two select 1,1]]
                 } == -1
             }
@@ -637,6 +665,11 @@ switch (_operation) do {
             private _turn = _x;
             {
                 private _try = _middle getPos [_x,_from + _turn];
+                private _onRoad = false;
+                if (_vehicles isNotEqualTo []) then {
+                    private _roads = (_try nearRoads 30) select { !((getRoadInfo _x) param [8,false]) };
+                    if (_roads isNotEqualTo []) then { _try = getPosATL (_roads select 0); _try set [2,0]; _onRoad = true };
+                };
                 private _least = selectMin (_near apply { _x distance2D _try });
                 if (
                     _least >= LOOK_CLOSE && {!surfaceIsWater _try} &&
@@ -645,7 +678,7 @@ switch (_operation) do {
                     {!(lineIntersects [AGLToASL [_try select 0,_try select 1,20],AGLToASL [_try select 0,_try select 1,0.3]])}
                 ) then {
                     if (_near findIf { _x distance2D _try < 2 * LOOK_VIEW && {[_x,_try] call _fnc_clear} } == -1) exitWith {
-                        if ([_try] call _fnc_hasRoom) then { _place = _try } else { if (_tight isEqualTo []) then { _tight = _try } };
+                        if (_onRoad || {[_try] call _fnc_hasRoom}) then { _place = _try } else { if (_tight isEqualTo []) then { _tight = _try } };
                     };
                     if (_least > _bestAt) then { _best = _try; _bestAt = _least };
                 };
@@ -654,15 +687,23 @@ switch (_operation) do {
             if (_place isNotEqualTo []) exitWith {};
         } forEach [0,30,-30,60,-60,90,-90];
 
-        if (_place isEqualTo []) then { _place = _tight };
+        if (_place isEqualTo [] && {_vehicles isEqualTo []}) then { _place = _tight };
         private _hidden = _place isNotEqualTo [];
         // nothing out of sight: the furthest place if it was too close, else it is as well off where it is
-        if (!_hidden && {_tooClose}) then { _place = _best };
+        if (!_hidden && {_tooClose} && {_vehicles isEqualTo []}) then { _place = _best };
         if (_place isNotEqualTo []) then {
             _result = true;
             _place = [_place select 0,_place select 1,0];
-            [_args,"position",_place] call ALiVE_fnc_profileEntity;
-            [_args,"mergePositions"] call ALiVE_fnc_profileEntity;
+            if (_vehicles isEqualTo []) then {
+                [_args,"position",_place] call ALiVE_fnc_profileEntity;
+                [_args,"mergePositions"] call ALiVE_fnc_profileEntity;
+            } else {
+                {
+                    [_x,"hasSimulated",true] call ALiVE_fnc_hashSet;
+                    [_x,"position",+_place] call ALiVE_fnc_profileVehicle;
+                    [_x,"mergePositions"] call ALiVE_fnc_profileVehicle;
+                } forEach _vehicles;
+            };
             [_args,"hasSimulated",true] call ALiVE_fnc_hashSet;
         };
         // for the log and the tests: group, distance it had, distance it has, out of sight, milliseconds
