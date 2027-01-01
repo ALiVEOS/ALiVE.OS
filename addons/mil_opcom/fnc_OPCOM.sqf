@@ -12073,18 +12073,21 @@ switch (_operation) do {
         missionNamespace setVariable ["ALiVE_OPCOM_goGiven", true];
         private _held = (missionNamespace getVariable ["OPCOM_instances", []]) select { [_x,"startPaused",false] call ALiVE_fnc_HashGet };
         _result = count _held;
+        // Auto Pause has the modules stopped because nobody is on (a Go from the server's console): they are only let
+        // go here, and start with the rest when a player joins
+        private _autoPaused = !isNil "ALiVE_main_PAUSEMODULES_PAUSED";
         {
             [_x,"startPaused",false] call ALiVE_fnc_HashSet;
-            [_x] spawn { params ["_h"]; [_h,"pause",false] call ALiVE_fnc_OPCOM };
+            if (!_autoPaused) then { [_x] spawn { params ["_h"]; [_h,"pause",false] call ALiVE_fnc_OPCOM } };
             [_x, "opRadio", "All units, commence operations."] call ALiVE_fnc_OPCOM;
         } forEach _held;
         if !(isNil "ALiVE_OPCOM_heldATO") then {
             ALiVE_OPCOM_heldATO = nil;
-            [] spawn { ["ALIVE_MIL_ATO"] call ALiVE_fnc_unPauseModule };
+            if (!_autoPaused) then { [] spawn { ["ALIVE_MIL_ATO"] call ALiVE_fnc_unPauseModule } };
         };
         ALiVE_OPCOM_held = false;
         publicVariable "ALiVE_OPCOM_held";
-        ["OPCOM Go given by %1: %2 commanders start", _by, _result] call ALiVE_fnc_dump;
+        ["OPCOM Go given by %1: %2 commanders start%3", _by, _result, ["", " when a player joins, as Auto Pause has the modules stopped"] select _autoPaused] call ALiVE_fnc_dump;
     };
 
     // Report Mission Critical Events: one radio line for the side, if the setting is on. [text, key]: the same key is said at most

@@ -78,6 +78,12 @@ MOD(PAUSEMODULES_PAUSE) = {
     ] call ALiVE_fnc_pauseModule;
 };
 
+// The modules a resume may start: not the air commander while it's held until Go is given (Hold Until Go), or it
+// would plan sorties before the war starts. Go starts it. A ground commander held the same way ignores a resume itself.
+MOD(PAUSEMODULES_NOTHELD) = {
+    if (isNil "ALiVE_OPCOM_heldATO") then {_this} else {_this select {(toLower _x) != "alive_mil_ato"}}
+};
+
 // _waitForPlayer: true from PlayerConnected (fires in the lobby); a probe passes false.
 MOD(PAUSEMODULES_RESUME) = {
     params [["_waitForPlayer", true]];
@@ -115,7 +121,7 @@ MOD(PAUSEMODULES_RESUME) = {
                 ["- Easing in after idle: starting %1", _modules] call ALiVE_fnc_dumpR;
                 // in one frame, as the all-at-once start from the connect handler: scheduled, a busy scheduler stretched
                 // one stage to 2-3 minutes on the rig and the next stages slipped behind it
-                isNil { _modules call ALiVE_fnc_unPauseModule };
+                isNil { (_modules call MOD(PAUSEMODULES_NOTHELD)) call ALiVE_fnc_unPauseModule };
             } forEach [
                 [1/3, ["ALiVE_MIL_CQB", "ALIVE_AMB_CIV_POPULATION"]],
                 [2/3, ["ALIVE_MIL_OPCOM", "ALiVE_SUP_FOB"]],
@@ -130,7 +136,7 @@ MOD(PAUSEMODULES_RESUME) = {
         "ALiVE_SUP_FOB",
         "ALIVE_AMB_CIV_POPULATION",
         "ALiVE_MIL_ATO"
-    ] call ALiVE_fnc_unPauseModule;
+    ] call MOD(PAUSEMODULES_NOTHELD) call ALiVE_fnc_unPauseModule;
     };
 
     // task clock stays stopped until a player is actually in the world (cap 900 s)
