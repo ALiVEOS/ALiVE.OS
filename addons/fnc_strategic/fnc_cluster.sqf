@@ -18,6 +18,8 @@ Attributes:
 Boolean - debug - Debug enable, disable or refresh
 Boolean - state - Store or restore state of cluster
 Array - nodes - Array of object nodes within cluster
+Array - findNode - [position, object id] of a stored node, returns the object standing there or objNull
+Array - nodeAt - [position, search radius, id (optional)], returns the building standing exactly there or objNull
 Object - addNode - Add object to node array of cluster
 Object - delNode - Delete object from node array of cluster
 Array - center - (Read only) - Recalculate, set and return centre position of cluster
@@ -43,6 +45,21 @@ nil
 #define SUPERCLASS ALIVE_fnc_baseClassHash
 #define MAINCLASS ALIVE_fnc_cluster
 #define MTEMPLATE "ALiVE_CLUSTER_%1_%2"
+// How far the building at a stored position can be from it, in m: the index keeps what "position" gave, two decimals
+#define NODE_EXACT 0.5
+// A large building's centre can be some metres from that position, and the engine's searches go by the centre
+#define NODE_SEARCH_RADIUS 10
+#define NODE_SEARCH_WIDE 30
+// An id is only looked for this close to its stored position
+#define NODE_MAX_OFFSET 50
+// What stands at a stored position without the stored id has to be this big, in m from corner to corner: no poppies, crates or benches.
+// A helipad counts at any size, the invisible one has next to none
+#define NODE_MIN_SIZE 4
+// Wrong ids before the index counts as made for another version of the map (and over 5% of those looked up)
+#define NODE_MISSES 10
+// After this many right ids and no wrong one the index fits the map, and ids are used directly: on a large map,
+// looking at every position first takes seconds
+#define NODE_TRUSTED 100
 
 private ["_createMarkers","_deleteMarkers","_positionIsUsable","_nodes","_center","_result"];
 
@@ -284,12 +301,24 @@ switch(_operation) do {
             // The same test on the way back in, so a cluster file written before this existed
             // cannot put a node nothing can use back into play.
             private _droppedOnLoad = 0;
+            if (isNil "ALiVE_indexLookups") then {ALiVE_indexLookups = [0, 0, false, true]}; // see "findNode"
+            private _lookups = ALiVE_indexLookups;
             {
-                private["_node"];
+                private["_node","_objID"];
                 _objID = parseNumber(_x select 0);
                 if(_objID > 0 && {(_x select 1) call _positionIsUsable}) then {
-                    _node = (_x select 1) nearestObject (parseNumber(_x select 0));
-                    _data pushback _node;
+                    private _nodePos = _x select 1;
+                    private _fits = false;
+                    // While every id was right, the id alone is enough, if its object stands where the index says. The first
+                    // one that doesn't ends that for good. Done here, without a call, as a large map has over 20,000 nodes
+                    if ((_lookups select 3) && {(_lookups select 0) >= NODE_TRUSTED}) then {
+                        _node = _nodePos nearestObject _objID;
+                        // getPosASL gives the same place on the map as the getPos the index was made with, which is slow
+                        _fits = !isNull _node && {((getPosASL _node) distance2D _nodePos) < NODE_EXACT || {((getPosWorld _node) distance2D _nodePos) < NODE_EXACT} || {((getPos _node) distance2D _nodePos) < NODE_EXACT}};
+                        if (_fits) then {_lookups set [0, (_lookups select 0) + 1]} else {_lookups set [3, false]};
+                    };
+                    if (!_fits) then {_node = [nil, "findNode", [_nodePos, _objID]] call MAINCLASS};
+                    if !(isNull _node) then {_data pushback _node};
                 } else {
                     _droppedOnLoad = _droppedOnLoad + 1;
                 };
@@ -301,6 +330,87 @@ switch(_operation) do {
             };
             [_logic, "nodes", _data] call MAINCLASS;
         };
+    };
+    // The object a stored node stands for. The index holds its id and its position. When a map is
+    // updated its objects get new ids: the stored one is gone, or belongs to a tree or a wall nearby,
+    // or to something far away. Looking up one of those far ones makes the game search the whole map
+    // (17 s for the first, about 0.13 s for each after it on Herat Valley, where a start was frozen for
+    // half an hour). So the building at the stored position is looked at first, and when none stands there
+    // the id is looked for nearby only. Once too many ids turn out wrong, they are no longer used at all.
+    // While every id was right, "state" above uses the ids directly and doesn't come here.
+    case "findNode": {
+        _args params ["_nodePos", "_nodeID"];
+
+        // asked, wrong, by position only, ids may be used directly
+        if (isNil "ALiVE_indexLookups") then {ALiVE_indexLookups = [0, 0, false, true]};
+        private _lookups = ALiVE_indexLookups;
+
+        _result = [nil, "nodeAt", [_nodePos, NODE_SEARCH_RADIUS, _nodeID]] call MAINCLASS;
+
+        if (_lookups select 2) then {
+            if (isNull _result) then {
+                _result = [nil, "nodeAt", [_nodePos, NODE_SEARCH_WIDE]] call MAINCLASS;
+            };
+        } else {
+            _lookups set [0, (_lookups select 0) + 1];
+            private _wrong = false;
+            if (isNull _result || {parseNumber (getObjectID _result) != _nodeID}) then {
+                private _around = nearestTerrainObjects [_nodePos, [], NODE_MAX_OFFSET, false, true];
+                private _found = _around findIf {parseNumber (getObjectID _x) == _nodeID};
+                private _byID = if (_found > -1) then {_around select _found} else {objNull};
+                if (isNull _result) then {
+                    _result = _byID;
+                    if (isNull _result) then {
+                        _result = [nil, "nodeAt", [_nodePos, NODE_SEARCH_WIDE]] call MAINCLASS;
+                        _wrong = true;
+                    };
+                } else {
+                    // another object shares the spot, like a fuel station's pump under its roof: the stored id counts if its object
+                    // stands there too
+                    if (!isNull _byID && {(((getPos _byID) distance2D _nodePos) min ((getPosWorld _byID) distance2D _nodePos)) < NODE_EXACT}) then {
+                        _result = _byID;
+                    } else {
+                        _wrong = true;
+                    };
+                };
+            };
+            if (_wrong) then {
+                _lookups set [1, (_lookups select 1) + 1];
+                _lookups set [3, false];
+                _lookups params ["_seen", "_missed"];
+                if (_missed >= NODE_MISSES && {_missed > _seen * 0.05}) then {
+                    _lookups set [2, true];
+                    ["ALiVE - the terrain index of %1 was made for another version of the map: %2 of the first %3 stored buildings have another id now. ALiVE looks for buildings by position instead and leaves out the ones that are gone. The map needs a new index.",
+                        worldName, _missed, _seen] call ALIVE_fnc_dump;
+                    // main's postInit tells an admin on screen
+                    if (isServer) then {
+                        ALiVE_indexOutdated = true;
+                        publicVariable "ALiVE_indexOutdated";
+                    };
+                };
+            };
+        };
+    };
+    // The object standing exactly at a stored position, or objNull. The wide search takes in everything the map
+    // has there, as some buildings have no class of their own
+    case "nodeAt": {
+        _args params ["_nodePos", "_radius", ["_nodeID", -2]];
+        private _near = if (_radius > NODE_SEARCH_RADIUS) then {
+            nearestTerrainObjects [_nodePos, [], _radius, false, true]
+        } else {
+            nearestObjects [_nodePos, ["Building"], _radius, true]
+        };
+        private _best = NODE_EXACT;
+        _result = objNull;
+        {
+            // "position" is what ALiVE's indexer wrote; the centre is tried too, for indexes made another way
+            private _d = ((getPos _x) distance2D _nodePos) min ((getPosWorld _x) distance2D _nodePos);
+            if (_d < NODE_EXACT) then {
+                // two objects can share a spot, like a house and the wire over it: the stored id decides
+                if (parseNumber (getObjectID _x) == _nodeID) exitWith {_best = -1; _result = _x};
+                if (_d < _best && {_x isKindOf "HeliH" || {boundingBoxReal _x params ["_bMin", "_bMax"]; (_bMin vectorDistance _bMax) >= NODE_MIN_SIZE}}) then {_best = _d; _result = _x};
+            };
+        } forEach _near;
     };
     case "center": {
         // Read Only - return centre of clustered nodes

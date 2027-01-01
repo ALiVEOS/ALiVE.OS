@@ -25,6 +25,19 @@ if (hasInterface && {!isServer}) then {
     [] spawn { sleep 10; ["show"] call ALIVE_fnc_lists };
 };
 
+// The terrain index was made for another version of the map (ALIVE_fnc_cluster "findNode" on the server): a hint to an
+// admin. The buildings are looked up while the modules start, so it's watched for through the first ten minutes
+if (hasInterface) then {
+    [] spawn {
+        sleep 10;
+        private _end = time + 600;
+        waitUntil { sleep 5; !isNil "ALiVE_indexOutdated" || {time > _end} };
+        if (!isNil "ALiVE_indexOutdated" && {call ALIVE_fnc_isServerAdmin}) then {
+            hint "This map has been updated since its ALiVE index was made. ALiVE objectives may be missing buildings. The map needs a new index.";
+        };
+    };
+};
+
 // Down player sites (FOBs, hubs, rally points) on this player's map, from the list the server keeps
 if (hasInterface) then {
     "ALiVE_siteDown" addPublicVariableEventHandler { ["draw"] call ALiVE_fnc_siteClock };

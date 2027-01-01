@@ -72,7 +72,7 @@ private _fnc_node = {
     } else {
         if (_node isEqualType [] && {count _node > 1}) then {
             _pos = _node select 1;
-            _object = _pos nearestObject (parseNumber (_node select 0));
+            _object = [nil, "findNode", [_pos, parseNumber (_node select 0)]] call ALIVE_fnc_cluster;
         };
     };
     if (isNull _object) exitWith {[false, _pos]};

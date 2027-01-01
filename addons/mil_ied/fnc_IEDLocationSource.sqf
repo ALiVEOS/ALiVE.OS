@@ -137,7 +137,9 @@ if (count _locations == 0) then {
     private _indexFile = format ["x\alive\addons\fnc_strategic\indexes\objects.%1.sqf", _worldName];
     private _haveIndex = [_indexFile] call ALiVE_fnc_fileExists;
 
-    if (_haveIndex && {!isNil "ALIVE_civilianSettlementBuildingTypes"} && {count ALIVE_civilianSettlementBuildingTypes > 0}) then {
+    // An index made for another version of the map isn't read here: each of its buildings would be searched for across
+    // the whole map (ALIVE_fnc_cluster "findNode" sets this while the clusters above load)
+    if (_haveIndex && {isNil "ALiVE_indexOutdated"} && {!isNil "ALIVE_civilianSettlementBuildingTypes"} && {count ALIVE_civilianSettlementBuildingTypes > 0}) then {
         if (_debug) then {
             ["ALIVE IED - nothing pre-built for this terrain, working the settlements out here instead"] call ALiVE_fnc_dump;
         };
