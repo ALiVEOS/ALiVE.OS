@@ -1944,7 +1944,12 @@ switch(_operation) do {
                             // evening of runs. Widening was also measured for cost and is close to free: doubling
                             // the radius moved the search by about a tenth, because the time goes on checking each
                             // candidate rather than on covering ground.
-                            private _airResult = [_vehicleClass, position _x, 400, "auto"] call ALiVE_fnc_findAirSpawnPosition;
+                            //
+                            // Made in one go, unscheduled: scheduled, a search got about 3 ms of each frame, and a
+                            // city with little open ground kept the start waiting (200 s on Algolis, 52 searches of
+                            // about a second each that found nothing).
+                            private _airResult = [];
+                            isNil { _airResult = [_vehicleClass, position _x, 400, "auto"] call ALiVE_fnc_findAirSpawnPosition };
                             if (count _airResult >= 2) then {
                                 _position = _airResult select 0;
                                 _direction = _airResult select 1;
@@ -2092,7 +2097,9 @@ switch(_operation) do {
                                 // raycast-uncertain fallback inside
                                 // the validator. Returns [] when no
                                 // safe spot exists - skip this building.
-                                private _airResult = [_vehicleClass, position _x, 100, "auto"] call ALiVE_fnc_findAirSpawnPosition;
+                                // In one go, as for the helicopters above
+                                private _airResult = [];
+                                isNil { _airResult = [_vehicleClass, position _x, 100, "auto"] call ALiVE_fnc_findAirSpawnPosition };
                                 if (count _airResult >= 2) then {
                                     _position = _airResult select 0;
                                     _direction = _airResult select 1;
