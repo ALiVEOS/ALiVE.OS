@@ -22,6 +22,7 @@ Boolean - debug - Debug enabled
 Array - state - Save and restore module state
 Nil - register
 Nil - start
+Nil - placed - (every machine) give the soldiers it runs their skills, once
 String or Array - skillFactionsRecruit
 String or Array - skillFactionsRegular
 String or Array - skillFactionsVeteran
@@ -514,8 +515,20 @@ switch(_operation) do {
         // set module as startup complete
         ADDON setVariable ["startupComplete", true,true];
 
+        // The init handler of a soldier who was there before this point found no module and left him as he was.
+        // Every machine goes over its own soldiers once; one that is still loading does it from XEH_postInit
+        [ADDON, "placed"] call MAINCLASS;
+        ["ALiVE_aiskill_placed", []] call CBA_fnc_remoteEvent;
+
         // Easier Enemies: men already placed get it now, later ones from the init handler
         ["start"] call ALiVE_fnc_AIEasier;
+    };
+
+    case "placed": {
+        // spawned, as the setter may wait. It leaves out factions that are in no skill level
+        [] spawn {
+            { if (local _x && {!isPlayer _x}) then { [_x] call ALiVE_fnc_AIskillSetter } } forEach allUnits;
+        };
     };
 };
 

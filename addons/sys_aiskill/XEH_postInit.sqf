@@ -2,6 +2,15 @@
 
 LOG(MSG_INIT);
 
+// AI Skill: the server has read the module's settings, so this machine gives the soldiers it already runs their skills
+["ALiVE_aiskill_placed", { [ADDON, "placed"] call ALiVE_fnc_AISkill }] call CBA_fnc_addEventHandler;
+
+// the settings came while this machine was still loading. The server has done its own by now, and a player who joins
+// later only gets soldiers who have been done
+if (!isServer && {!didJIP || {!hasInterface}} && {!isNil QUOTE(ADDON)} && {ADDON getVariable ["startupComplete", false]}) then {
+    [ADDON, "placed"] call ALiVE_fnc_AISkill;
+};
+
 // Easier Enemies: the server asks every machine to go over the soldiers it runs, once
 ["ALiVE_easier_refresh", { ["refresh"] call ALiVE_fnc_AIEasier }] call CBA_fnc_addEventHandler;
 
