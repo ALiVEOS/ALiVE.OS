@@ -1202,6 +1202,19 @@ switch(_operation) do {
         [_ranksMap, "MAJOR", 5] call ALIVE_fnc_hashSet;
         [_ranksMap, "COLONEL", 6] call ALIVE_fnc_hashSet;
 
+        // Where something spawned is at the moment of the save, as despawn reads it. The stored place only follows a group
+        // while an Arma waypoint is running, so a squad led by doMove, High Command or another mod came back where it
+        // was made. [] for something in the air (a helicopter, a parachutist), which keeps its stored place, for a plane,
+        // which goes back to its parking place rather than the runway it was on, and for something gone.
+        // isTouchingGround can read false for another machine's vehicle, so the height counts too.
+        private _fnc_livePlace = {
+            params ["_object"];
+            private _ride = vehicle _object;
+            if (isNull _object || {!alive _object} || {_ride isKindOf "Plane"} || {!isTouchingGround _ride && {((getPos _ride) select 2) > 5}}) exitWith {[]};
+            private _at = getPosATL _ride;
+            if ((_at select [0, 2]) isEqualTo [0, 0]) then {[]} else {_at}
+        };
+
         private _fnc_exportOne = {
             _profile = _x;
             _profileID = _profile select 2 select 4;
@@ -1264,6 +1277,13 @@ switch(_operation) do {
                     ]] call ALIVE_fnc_hashCopy;
 
                     [_exportProfile, "type", 1] call ALIVE_fnc_hashSet;
+
+                    if (_profile select 2 select 1) then {
+                        private _livePlace = [leader (_profile select 2 select 13)] call _fnc_livePlace;
+                        if (_livePlace isNotEqualTo []) then {
+                            { [_exportProfile, _x, +_livePlace] call ALIVE_fnc_hashSet } forEach ["position", "despawnPosition"];
+                        };
+                    };
 
                     _ranks = _profile select 2 select 20;
                     _exportRanks = [];
@@ -1465,6 +1485,11 @@ switch(_operation) do {
                     };
                     if (_saveAmmo findIf { (_x select 1) < (_x select 2) } > -1) then {
                         [_exportProfile, "ammo", _saveAmmo] call ALIVE_fnc_hashSet;
+                    };
+                    private _livePlace = if (_isLive) then { [_liveVehicle] call _fnc_livePlace } else { [] };
+                    if (_livePlace isNotEqualTo []) then {
+                        { [_exportProfile, _x, +_livePlace] call ALIVE_fnc_hashSet } forEach ["position", "despawnPosition"];
+                        [_exportProfile, "direction", getDir _liveVehicle] call ALIVE_fnc_hashSet;
                     };
                     // the spot an empty vehicle stands on (#1350), read live in the same way, with the position it goes back to
                     if (_isLive && {[_profile, "stoodAt", []] call ALIVE_fnc_hashGet isNotEqualTo []}) then {
