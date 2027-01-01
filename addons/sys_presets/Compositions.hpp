@@ -160,6 +160,15 @@ class Cfg3DEN {
             icon = "\A3\ui_f\data\map\markers\nato\b_inf.paa";
             useSideColorOnIcon = 1;
         };
+        class ALiVE_Preset_frontline_a_nato_base_close_to_the_front {
+            path = "x\alive\addons\sys_presets\compositions\frontline_a_nato_base_close_to_the_front";
+            side = 1;
+            editorCategory = "ALiVE_PresetCat";
+            editorSubcategory = "ALiVE_PresetSub";
+            displayName = "Frontline: a NATO base close to the front";
+            icon = "\A3\ui_f\data\map\markers\nato\b_inf.paa";
+            useSideColorOnIcon = 1;
+        };
         class ALiVE_Preset_insurgency_fia_against_nato {
             path = "x\alive\addons\sys_presets\compositions\insurgency_fia_against_nato";
             side = 1;
