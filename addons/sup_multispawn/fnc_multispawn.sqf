@@ -121,19 +121,30 @@ switch(_operation) do {
                         // Create Store
                         GVAR(STORE) = [] call ALIVE_fnc_hashCreate;
 
+                        private _sideMarkers = createHashMap;
                         {
                             _id = _x;
 
                             if !(getNumber((_id call ALiVE_fnc_configGetFactionClass) >> "side") > 3) then {
 
-                                // Create Default RespawnMarkers if not existing
-                                if !(("Respawn_" + str(_id call ALiVE_fnc_factionSide)) call ALIVE_fnc_markerExists) then {createMarker ["Respawn_" + str(_id call ALiVE_fnc_factionSide), getposATL _logic]};
+                                // The side's respawn marker, one made at the module if the mission has none. Looked up once
+                                // for each side, as there can be over 1,600 factions.
+                                private _factionSide = _id call ALiVE_fnc_factionSide;
+                                private _respawnMarker = _sideMarkers getOrDefault [str _factionSide, ""];
+                                if (_respawnMarker == "") then {
+                                    _respawnMarker = [_logic, "respawnMarker", _factionSide] call MAINCLASS;
+                                    if (_respawnMarker == "") then {
+                                        _respawnMarker = format ["Respawn_%1", _factionSide];
+                                        createMarker [_respawnMarker, getposATL _logic];
+                                    };
+                                    _sideMarkers set [str _factionSide, _respawnMarker];
+                                };
 
                                 // Create FactionHash
                                 _factionData = [] call ALIVE_fnc_hashCreate;
 
                                 //Set Defaults
-                                [_factionData,QGVAR(RESPAWNPOSITION), getmarkerPos ("Respawn_" + str(_id call ALiVE_fnc_factionSide))] call ALiVE_fnc_HashSet;
+                                [_factionData,QGVAR(RESPAWNPOSITION), getmarkerPos _respawnMarker] call ALiVE_fnc_HashSet;
                                 [_factionData,QGVAR(MULTISPAWN_TYPE),_logic getvariable ["spawntype","forwardspawn"]] call ALiVE_fnc_HashSet;
                                 [_factionData,QGVAR(RESPAWN_WITH_GEAR), (_logic getvariable ["respawnWithGear","false"]) == "true"] call ALiVE_fnc_HashSet;
                                 // The box is read as a number of seconds: compiling it as code threw on a typo
@@ -226,11 +237,20 @@ switch(_operation) do {
                     waituntil {!isnull player};
 
                     // Set local respawn positions
-                    _respawn = format["Respawn_%1",side group player];
+                    _respawn = [_logic, "respawnMarker", side group player] call MAINCLASS;
                     _respawnFaction = format["ALiVE_SUP_MULTISPAWN_RESPAWN_%1",faction player];
                     _respawnGroup = format["ALiVE_SUP_MULTISPAWN_RESPAWNGROUP_%1",groupID (group player)];
 
-                    if !(_respawn call ALiVE_fnc_markerExists) then {createMarkerLocal [_respawn, getposATL _logic]};
+                    // With none, a marker of ALiVE's own is made. Also when the side only has numbered ones
+                    // (respawn_west_1) and this player's group or faction has its own place: that place is added,
+                    // and the mission's marker stays where it is.
+                    if (_respawn == "" || {
+                        (_respawnGroup call ALiVE_fnc_markerExists || {_respawnFaction call ALiVE_fnc_markerExists})
+                        && {([_logic, "respawnMarker", [side group player, true]] call MAINCLASS) == ""}
+                    }) then {
+                        _respawn = format ["Respawn_%1", side group player];
+                        createMarkerLocal [_respawn, getposATL _logic];
+                    };
 
                     // Defaults
                     if (_respawnGroup call ALiVE_fnc_markerExists) then {
@@ -349,14 +369,11 @@ switch(_operation) do {
 
                         case ("vehicle") : {
 
-                            private ["_respawn","_respawnVehicle"];
+                            private ["_respawnVehicle"];
 
                             waituntil {!isnull player};
 
-                            _respawn = format["Respawn_%1",side group player];
                             _respawnVehicle = !isnil {call compile (format["ALiVE_SUP_MULTISPAWN_RESPAWNVEHICLE_%1",faction player])};
-
-                            if !(_respawn call ALiVE_fnc_markerExists) then {createMarkerLocal [_respawn, getposATL _logic]};
 
                             // Without its vehicle, say so once and put the handlers on all the same: Respawn with
                             // Gear lives in them, and each respawn looks for the vehicle again, so one named after
@@ -413,14 +430,11 @@ switch(_operation) do {
 
                         case ("building") : {
 
-                            private ["_respawn","_respawnBuilding"];
+                            private ["_respawnBuilding"];
 
                             waituntil {!isnull player};
 
-                            _respawn = format["Respawn_%1",side group player];
                             private _buildingMarker = format["ALiVE_SUP_MULTISPAWN_RESPAWNBUILDING_%1",faction player];
-
-                            if !(_respawn call ALiVE_fnc_markerExists) then {createMarkerLocal [_respawn, getposATL _logic]};
 
                             // Without its marker there's no building to use, so say so once. The handlers still
                             // go on: Respawn with Gear lives in them, and each respawn looks for the marker again,
@@ -473,6 +487,32 @@ switch(_operation) do {
                         default {};
                     };
                 };
+        };
+
+        // The respawn marker a side already has, or "" for none. "Respawn_GUER" and "Respawn_CIV" come first, for
+        // missions made around ALiVE's old names, then the game's own respawn_guerrila and respawn_civilian, then
+        // the first other one that starts as the side's do (respawn_west_1), as the game's respawn menu counts them.
+        // [side, true] leaves those others out.
+        case "respawnMarker": {
+            _args = if (_args isEqualType []) then {_args} else {[_args]};
+            _args params [["_side", sideUnknown], ["_ownNameOnly", false]];
+
+            private _prefix = toLower format ["respawn_%1", _side];
+            private _names = [_prefix];
+            if (_side == resistance) then { _names pushBack "respawn_guerrila" };
+            if (_side == civilian) then { _names pushBack "respawn_civilian" };
+
+            private _markers = allMapMarkers select { (toLower _x) find _prefix == 0 };
+            _markers sort true;
+
+            _result = "";
+            {
+                private _name = _x;
+                private _at = _markers findIf { (toLower _x) == _name };
+                if (_at >= 0) exitWith { _result = _markers select _at };
+            } forEach _names;
+
+            if (_result == "" && {!_ownNameOnly} && {_markers isNotEqualTo []}) then { _result = _markers select 0 };
         };
 
         // The game's respawn menu, on a player's machine: each living squad mate, each rally point the player
@@ -659,7 +699,7 @@ switch(_operation) do {
             private ["_StartPos","_EndPos","_transport","_TransportType","_side","_queue","_faction"];
 
             _startPos = _args param [0, [0,0,100], [[]]];
-            _endPos = _args param [1, getMarkerpos "Respawn_West", [[]]];
+            _endPos = _args param [1, getMarkerPos ([_logic, "respawnMarker", west] call MAINCLASS), [[]]];
             _faction = _args param [2, "BLU_F", [""]];
             _timeOut = _args param [3, 30, [-1]];
             _time = time;
@@ -853,7 +893,7 @@ switch(_operation) do {
                 ["ALiVE_SUP_MULTISPAWN - no insertion point for faction %1: sync an insertion object to the module. The transport starts over the module instead.", faction _player] call ALiVE_fnc_Dump;
                 _insertion = (getPosATL _logic) vectorAdd [0,0,100];
             };
-            if ((format["ALiVE_SUP_MULTISPAWN_DESTINATION_%1",faction _player]) call ALiVE_fnc_markerExists) then {_destination = getMarkerPos (format["ALiVE_SUP_MULTISPAWN_DESTINATION_%1",faction _player])} else {_destination = getMarkerPos format["Respawn_%1", (faction _player) call ALiVE_fnc_factionSide]};
+            if ((format["ALiVE_SUP_MULTISPAWN_DESTINATION_%1",faction _player]) call ALiVE_fnc_markerExists) then {_destination = getMarkerPos (format["ALiVE_SUP_MULTISPAWN_DESTINATION_%1",faction _player])} else {_destination = getMarkerPos ([_logic, "respawnMarker", (faction _player) call ALiVE_fnc_factionSide] call MAINCLASS)};
 
             if !(!isnil "_insertion" && {!isnil "_destination"} && {!isnil "_player" && {!isnull _player}} && {!isnil "_timeout"}) exitwith {};
 
