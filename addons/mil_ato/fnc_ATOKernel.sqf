@@ -4601,6 +4601,20 @@ switch(_operation) do {
                 [_logic, "wakeAll", "stopped"] call MAINCLASS;
                 // and what it held for a pause is let go
                 [_logic] call _fnc_releaseAllHeld;
+                // One waiting on its stand to launch has an empty tank and a crew,
+                // and nothing would end that wait any more: its fuel back, its
+                // crew taken out.
+                private _effectD = [_logic, "effect"] call _fnc_piece;
+                private _placeD = [_logic, "place"] call _fnc_piece;
+                if (!(_effectD isEqualTo []) && {!(_placeD isEqualTo [])}) then {
+                    {
+                        private _objD = [_placeD, "objFor", _x] call ALIVE_fnc_ATOPlace;
+                        if (_objD isEqualType objNull && {alive _objD} && {(_objD getVariable ["ALiVE_mil_ato_heldFuel", -1]) >= 0}) then {
+                            private _homeD = [_logic, _x] call _fnc_homeOf;
+                            { [_effectD, "apply", [_x, _objD, _homeD, []]] call ALIVE_fnc_ATOEffect } forEach ["releaseHold","standDownCrew","clearOrders","engineOff"];
+                        };
+                    } forEach (+(([_k, "rows", []] call ALIVE_fnc_hashGet) param [1, []]));
+                };
                 private _key = [_k, "instanceKey", ""] call ALIVE_fnc_hashGet;
                 if (!isNil QGVAR(instanceKeys) && {!(_key isEqualTo "")}) then {
                     private _held = [GVAR(instanceKeys), _key, objNull] call ALIVE_fnc_hashGet;

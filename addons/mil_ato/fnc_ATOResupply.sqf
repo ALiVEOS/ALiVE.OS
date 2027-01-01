@@ -132,6 +132,31 @@ private _fnc_standIsOurs = {
     true
 };
 
+// Is no jet on its way to a catapult of the ship this stand is on? Its way is
+// worked out before it is towed, and a replacement built beside it stood in it:
+// both were lost (#1415). Passed over like a stand the enemy holds, so the wait
+// does not count as a try.
+private _fnc_deckIsQuiet = {
+    params ["_logic", ["_tail", "", [""]], ["_rec", [], [[]]]];
+    private _home = [_rec, "home", []] call ALIVE_fnc_hashGet;
+    if !(_home isEqualType [] && {count _home > 3} && {(_home select 2) isEqualTo "deck"}) exitWith { true };
+    private _place = [_logic, "place", []] call ALIVE_fnc_hashGet;
+    private _surface = if (count _place < 3) then { [] } else { [_place, "surface", []] call ALIVE_fnc_hashGet };
+    if !([_surface] call ALIVE_fnc_isHash) exitWith { true };
+    private _jet = [_surface, "launching", _home] call ALIVE_fnc_ATOSurface;
+    private _told = [_logic, "deckWait", ""] call ALIVE_fnc_hashGet;
+    if (isNull _jet) exitWith {
+        if (_told isEqualTo _tail) then { [_logic, "deckWait", ""] call ALIVE_fnc_hashSet };
+        true
+    };
+    if !(_told isEqualTo _tail) then {
+        [_logic, "deckWait", _tail] call ALIVE_fnc_hashSet;
+        ["ALIVE_fnc_ATOResupply - the replacement for %1 waits until %2 has been launched from the deck",
+            _tail, _jet getVariable ["ALiVE_mil_ato_tail", typeOf _jet]] call ALiVE_fnc_dump;
+    };
+    false
+};
+
 switch(_operation) do {
 
     case "create": {
@@ -314,7 +339,7 @@ switch(_operation) do {
                         // head of the books stopped every replacement behind
                         // it, which a fleet split between a marker and a
                         // captured field makes the ordinary case (#961).
-                        if ([_logic, _tail, _rec, _now] call _fnc_standIsOurs) then {
+                        if (([_logic, _tail, _rec, _now] call _fnc_standIsOurs) && {[_logic, _tail, _rec] call _fnc_deckIsQuiet}) then {
                             _pick = _tail;
                             _pickWants = _wants;
                         };

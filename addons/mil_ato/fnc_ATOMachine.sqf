@@ -469,7 +469,7 @@ switch(_operation) do {
                                         [_row,"crewPending",true] call ALIVE_fnc_hashSet;
                                     } else {
                                         [_row,"crewPending",false] call ALIVE_fnc_hashSet;
-                                        if (_landPlane) then { _effects pushBack "holdOnStand" };
+                                        if (_landPlane || {_deckPlane}) then { _effects pushBack "holdOnStand" };
                                         _effects append ["mintCrew","seatCrew"];
                                     };
                                 };
@@ -498,8 +498,9 @@ switch(_operation) do {
                                     // of time, went back to planning and each cost its
                                     // sortie an attempt. Waiting costs nothing where
                                     // the plane waits with its tank held empty, so it
-                                    // cannot roll: on land, not on a deck (nothing
-                                    // holds a plane there), not once it has lifted
+                                    // cannot roll: on land, not on a deck (held
+                                    // there too, but given up on as before), not
+                                    // once it has lifted
                                     // off, and not with a passenger sitting in it.
                                     private _waitForRunway = _expired && {"crewSeated" call _fnc_o} && {!_lockOk}
                                         && {"lockBusy" call _fnc_o}
@@ -1269,12 +1270,17 @@ switch(_operation) do {
             //
             // Except a plane on land going on to launch, which is kept held
             // until it has been stood on its taxi route, and so is given its
-            // fuel back on every way out of LAUNCHING instead.
+            // fuel back on every way out of LAUNCHING instead. And a plane on a
+            // deck, which the catapult gives its fuel back when its tow starts.
+            // That one is held with somebody in the back seat too: it is not
+            // launched then, and its pilot would roll it over the edge.
             if (_state isEqualTo "ASSIGNED"
-                && {!(_next isEqualTo "LAUNCHING" && {_landPlane} && {!_playerPassenger})}) then {
+                && {!(_next isEqualTo "LAUNCHING" && {_deckPlane || {_landPlane && {!_playerPassenger}}})}) then {
                 _effects pushBack "releaseHold";
             };
             if (_state isEqualTo "LAUNCHING") then { _effects pushBack "releaseHold" };
+            // Nor does a launch given up on let it roll until it is parked.
+            if (_state isEqualTo "RECOVERING" && {_deckPlane}) then { _effects pushBack "releaseHold" };
             // And a hull put out of sight is shown again on every way out of
             // every state: taken to another stand, handed to a player, lost
             // (a wreck left hidden could be neither cleared nor rescued) or
@@ -1333,6 +1339,7 @@ switch(_operation) do {
                     // PARKED has always stopped the engine; this state never did.
                     // Not applied in the air, where recovering means still flying.
                     if (!_airborne) then { _effects pushBack "engineOff" };
+                    if (_state isEqualTo "LAUNCHING" && {_deckPlane} && {!_airborne}) then { _effects pushBack "holdOnStand" };
                 };
                 // A plane on land is held on its stand with an empty tank while
                 // it waits, BEFORE its crew is made: a crewed plane starts its
@@ -1348,7 +1355,9 @@ switch(_operation) do {
                     } else {
                         // Fixed wing only: a VTOL lifts where it stands, so it is
                         // neither held nor given the runway.
-                        if (_landPlane) then {
+                        // On a deck as well (#1415): a crewed jet rolls some
+                        // 14 m, which at the bow is the sea.
+                        if (_landPlane || {_deckPlane}) then {
                             _effects pushBack "holdOnStand";
                         };
                         _effects append ["mintCrew","seatCrew"];

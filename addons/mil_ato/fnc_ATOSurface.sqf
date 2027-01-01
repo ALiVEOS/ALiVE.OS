@@ -131,6 +131,17 @@ Jman
 // counted a neighbour on its own stand as occupying the wire.
 #define CATAPULT_BUSY 10
 
+// The way to a catapult (see "catapultFor"). Metres kept between the towed
+// aircraft and whatever stands on the deck, the grid a way round is looked for
+// on, the longest way it may take, and how many points are tried.
+#define TOW_MARGIN 1.5
+#define TOW_STEP 5
+#define TOW_LONGEST 250
+#define TOW_TRIES 400
+// The deck in front of a catapult that has to be empty, all the way to the bow.
+// Measured: a jet shot off hit one parked 107 m ahead of the catapult.
+#define SHOT_CLEAR 135
+
 // How close to the runway centreline counts as ON the runway. Its half width
 // plus a margin: measured, the runway reads 0 m and the nearest stand the
 // search chooses reads 39 m, so twenty five separates them with room to spare
@@ -779,9 +790,12 @@ switch(_operation) do {
         _args params [
             ["_ship",objNull,[objNull]],
             ["_from",[0,0,0],[[]]],
-            ["_ignore",[],[[]]]
+            ["_ignore",[],[[]]],
+            ["_every",false,[false]]
         ];
         _result = [];
+        // every free one, nearest first, instead of the nearest alone
+        private _all = [];
         if (!isNull _ship) then {
             private _entries = [_logic, "catapults", _ship] call MAINCLASS;
             // Ranked by distance and read back by index, as plain numbers,
@@ -834,10 +848,355 @@ switch(_operation) do {
                         if (count _claimed > 0) then { _busy = _claimed };
                     };
 
-                    if (count _busy == 0) then { _result = _entry + [_pos] };
+                    if (count _busy == 0) then {
+                        if (_every) then { _all pushBack (_entry + [_pos]) } else { _result = _entry + [_pos] };
+                    };
                 };
             } forEach _ranked;
         };
+        if (_every) then { _result = _all };
+    };
+
+    // The catapult an aircraft can be towed to without going through anything,
+    // and the way there (#1415).
+    //
+    // Three questions, because a way round takes up to a tenth of a second to work
+    // out, which is too long for one frame:
+    //   "straight"  the straight way only, quick. The fourth answer says whether
+    //               looking for a way round is worth it.
+    //   "round"     everything. For a script that can be spread over frames.
+    //   "check"     is this earlier answer (_plan) still good? Quick. Something may
+    //               have been parked, or launched, since it was worked out.
+    //
+    // Returns [entry, legs, blocker, look further, wrecks ignored]. The entry is freeCatapult's, or empty when
+    // no catapult can be used. The legs are [[x, y], heading] in the order they
+    // are driven, the last one on the catapult. The blocker is the class of what
+    // is in the way when there is no entry, or "" when no catapult is free.
+    //
+    // The tow used to be a straight line to the nearest free catapult, whatever
+    // stood on it: on a USS Freedom with two jets parked one behind the other at
+    // the bow, the first was towed back through the second and both were lost.
+    //
+    // Everything is a rectangle on the deck, from the model's own geometry. The
+    // straight line is tried first, for every free catapult, so a deck where
+    // nothing is in the way launches exactly as it did. Then a way round.
+    // Wrecks count as in the way as long as there is a way round them; when only
+    // a wreck is left in the way the aircraft goes as if it wasn't there, as before,
+    // so a wreck nobody clears can't close the deck.
+    case "catapultFor": {
+        _args params [["_ship",objNull,[objNull]], ["_obj",objNull,[objNull]], ["_how","round",[""]], ["_plan",[],[[]]]];
+        _result = [[], [], "", false, false];
+        if (isNull _ship || {isNull _obj}) exitWith {};
+        private _free = [_logic, "freeCatapult", [_ship, getPosASL _obj, [_obj], true]] call MAINCLASS;
+        if (count _free == 0) exitWith {};
+        private _deckZ = ([_logic, "deckGeometry", _ship] call MAINCLASS) param [0, -9999];
+
+        // half width, half length, and how far the middle is from the model's own centre
+        private _fnc_size = {
+            params ["_o"];
+            private _b = 2 boundingBoxReal _o;
+            if (((_b select 1) select 0) - ((_b select 0) select 0) < 1) then { _b = 0 boundingBoxReal _o };
+            _b params ["_lo", "_hi"];
+            [((_hi select 0) - (_lo select 0)) / 2, ((_hi select 1) - (_lo select 1)) / 2,
+             ((_hi select 0) + (_lo select 0)) / 2, ((_hi select 1) + (_lo select 1)) / 2]
+        };
+        ([_obj] call _fnc_size) params ["_hw", "_hl", "_offX", "_offY"];
+        private _round = sqrt (((_hw + abs _offX) ^ 2) + ((_hl + abs _offY) ^ 2));
+
+        private _p0 = getPosASL _obj;
+        private _x0 = _p0 select 0;
+        private _y0 = _p0 select 1;
+        private _dir0 = ((getDir _obj) % 360 + 360) % 360;
+
+        // What stands on the deck: [middle x, middle y, sin, cos, half width, half length, half diagonal, wreck, class], and in _block how close to it is too close.
+        // One that is put out of sight is not in anybody's way, and nor are a Nimitz's catapult shuttles, which are planes
+        // to the game. The mod takes them off the deck again once they are placed, so they are known by its own list.
+        private _shuttles = ["C1Shuttle", "C2Shuttle", "C3Shuttle", "C4Shuttle"] apply { _ship getVariable [_x, objNull] };
+        private _things = [];
+        {
+            if (_x isNotEqualTo _obj && {!(_x in _shuttles)} && {isNull (attachedTo _x)} && {isNull (objectParent _x)} && {!(isObjectHidden _x)}
+                && {!(_x isKindOf "ParachuteBase")} && {abs (((getPosASL _x) select 2) - _deckZ) < 6}) then {
+                ([_x] call _fnc_size) params ["_w", "_l", "_ox", "_oy"];
+                private _q = getPosASL _x;
+                private _d = getDir _x;
+                _things pushBack [(_q select 0) + (_ox * cos _d) + (_oy * sin _d), (_q select 1) - (_ox * sin _d) + (_oy * cos _d),
+                    sin _d, cos _d, _w, _l, sqrt ((_w * _w) + (_l * _l)), !alive _x, typeOf _x];
+            };
+        } forEach (nearestObjects [getPosASL _ship, ["Air", "LandVehicle"], SHIP_SEARCH]);
+
+        // Do two rectangles overlap? Middle, sin and cos of the heading, half width and half length of the first, then one of _things.
+        private _fnc_hits = {
+            params ["_cx", "_cy", "_s", "_c", "_w", "_l", "_t"];
+            private _dx = (_t select 0) - _cx;
+            private _dy = (_t select 1) - _cy;
+            private _s2 = _t select 2;
+            private _c2 = _t select 3;
+            private _w2 = _t select 4;
+            private _l2 = _t select 5;
+            private _along = abs ((_c * _c2) + (_s * _s2));
+            private _across = abs ((_s * _c2) - (_c * _s2));
+            !(abs ((_dx * _c) - (_dy * _s)) >= _w + (_w2 * _along) + (_l2 * _across)
+                || {abs ((_dx * _s) + (_dy * _c)) >= _l + (_l2 * _along) + (_w2 * _across)}
+                || {abs ((_dx * _c2) - (_dy * _s2)) >= _w2 + (_w * _along) + (_l * _across)}
+                || {abs ((_dx * _s2) + (_dy * _c2)) >= _l2 + (_l * _along) + (_w * _across)})
+        };
+        // What the aircraft would touch at a place and heading: an index into _things, or -1. Something it
+        // already stands close to is no hindrance as long as it doesn't get any closer to it.
+        private _fnc_touches = {
+            params ["_px", "_py", "_d"];
+            private _s = sin _d;
+            private _c = cos _d;
+            private _cx = _px + (_offX * _c) + (_offY * _s);
+            private _cy = _py - (_offX * _s) + (_offY * _c);
+            _block findIf {
+                private _far = sqrt ((((_x select 0) - _cx) ^ 2) + (((_x select 1) - _cy) ^ 2));
+                _far < (_round + (_x select 6) + TOW_MARGIN)
+                && {[_cx, _cy, _s, _c, _hw + TOW_MARGIN, _hl + TOW_MARGIN, _x] call _fnc_hits}
+                && {_far < (_x select 9)}
+            }
+        };
+        private _fnc_turn = {
+            params ["_a", "_b"];
+            private _t = ((_b - _a) % 360 + 360) % 360;
+            if (_t > 180) then { _t - 360 } else { _t }
+        };
+        // One leg, driven as the tow drives it: moving and turning at the same time.
+        private _fnc_leg = {
+            params ["_ax", "_ay", "_ad", "_bx", "_by", "_bd"];
+            private _len = sqrt (((_bx - _ax) ^ 2) + ((_by - _ay) ^ 2));
+            private _turn = [_ad, _bd] call _fnc_turn;
+            private _tMove = _len / 5;
+            private _tTurn = (abs _turn) / 15;
+            private _n = ceil ((_tMove max _tTurn) / 0.4);
+            private _hit = -1;
+            for "_i" from 1 to _n do {
+                private _t = (_tMove max _tTurn) * _i / _n;
+                private _f = if (_tMove > 0) then { (_t / _tMove) min 1 } else { 1 };
+                private _g = if (_tTurn > 0) then { (_t / _tTurn) min 1 } else { 1 };
+                _hit = [_ax + ((_bx - _ax) * _f), _ay + ((_by - _ay) * _f), _ad + (_turn * _g)] call _fnc_touches;
+                if (_hit > -1) exitWith {};
+            };
+            _hit
+        };
+
+        private _wrecks = _things select { _x select 7 };
+        private _block = [];
+        private _blocker = "";
+        private _found = [];
+        private _more = count _wrecks > 0;
+        private _sets = if (count _wrecks > 0) then { [_things, _things select { !(_x select 7) }] } else { [_things] };
+        if (_how isEqualTo "straight") then { _sets = [_things] };
+        if (_how isEqualTo "check") then { _sets = [_sets select (if (_plan param [4, false]) then { -1 + count _sets } else { 0 })] };
+
+        {
+            if (count _found == 0) then {
+                private _noWrecks = _forEachIndex > 0;
+                private _s0 = sin _dir0;
+                private _c0 = cos _dir0;
+                private _cx0 = _x0 + (_offX * _c0) + (_offY * _s0);
+                private _cy0 = _y0 - (_offX * _s0) + (_offY * _c0);
+                _block = _x apply {
+                    _x + [if ([_cx0, _cy0, _s0, _c0, _hw + TOW_MARGIN, _hl + TOW_MARGIN, _x] call _fnc_hits) then {
+                        (sqrt ((((_x select 0) - _cx0) ^ 2) + (((_x select 1) - _cy0) ^ 2))) - 0.2
+                    } else { 1e9 }]
+                };
+
+                // The catapults that can be used at all: nothing on the spot itself or right ahead of it.
+                private _usable = [];
+                {
+                    _x params ["_part", "_mem", "_dirOffset", "_anims", "_pos"];
+                    private _dir = ((((getDir _part) - _dirOffset - 180) % 360) + 360) % 360;
+                    private _px = _pos select 0;
+                    private _py = _pos select 1;
+                    private _hit = [_px, _py, _dir] call _fnc_touches;
+                    if (_hit < 0) then {
+                        private _mx = _px + ((sin _dir) * SHOT_CLEAR / 2);
+                        private _my = _py + ((cos _dir) * SHOT_CLEAR / 2);
+                        _hit = _block findIf { [_mx, _my, sin _dir, cos _dir, _hw, SHOT_CLEAR / 2, _x] call _fnc_hits };
+                    };
+                    if (_hit > -1) then {
+                        if (_blocker isEqualTo "") then { _blocker = (_block select _hit) select 8 };
+                    } else {
+                        _usable pushBack [_forEachIndex, _px, _py, _dir];
+                    };
+                } forEach _free;
+
+                if (count _usable > 0) then { _more = true };
+
+                // The way worked out earlier, looked over once more.
+                if (_how isEqualTo "check") then {
+                    (_plan param [0, []]) params [["_part", objNull], ["_mem", ""]];
+                    private _legs = _plan param [1, []];
+                    private _u = _usable findIf { private _e = _free select (_x select 0); (_e select 0) isEqualTo _part && {(_e select 1) isEqualTo _mem} };
+                    if (_u > -1 && {count _legs > 0}) then {
+                        private _at = [[_x0, _y0], _dir0];
+                        private _bad = _legs findIf {
+                            private _hit = [(_at select 0) select 0, (_at select 0) select 1, _at select 1, (_x select 0) select 0, (_x select 0) select 1, _x select 1] call _fnc_leg;
+                            _at = _x;
+                            _hit > -1
+                        };
+                        if (_bad < 0) then { _found = [_free select ((_usable select _u) select 0), _legs, "", false, _plan param [4, false]] };
+                    };
+                };
+
+                // Straight there.
+                if (_how isNotEqualTo "check") then {
+                {
+                    if (count _found == 0) then {
+                        _x params ["_i", "_px", "_py", "_dir"];
+                        if (([_x0, _y0] distance2D [_px, _py]) <= TOW_LONGEST) then {
+                            private _hit = [_x0, _y0, _dir0, _px, _py, _dir] call _fnc_leg;
+                            if (_hit < 0) then {
+                                _found = [_free select _i, [[[_px, _py], _dir]], "", false, _noWrecks];
+                            } else {
+                                if (_blocker isEqualTo "") then { _blocker = (_block select _hit) select 8 };
+                            };
+                        };
+                    };
+                } forEach _usable;
+                };
+
+                // Round whatever is in the way: a short way over a grid laid from where it stands, along the
+                // ship. Not always the shortest, because the distance left counts double: that finds a way
+                // after a few dozen places instead of trying most of the deck. It moves with the heading it is
+                // parked at or with the launch heading, and turns from one to the other where there is room.
+                if (_how isEqualTo "round") then {
+                {
+                    if (count _found == 0) then {
+                        _x params ["_i", "_px", "_py", "_dir"];
+                        private _axis = getDir ([_ship] call _fnc_frame);
+                        private _ux = (cos _axis) * TOW_STEP;
+                        private _uy = -(sin _axis) * TOW_STEP;
+                        private _vx = (sin _axis) * TOW_STEP;
+                        private _vy = (cos _axis) * TOW_STEP;
+                        private _turn = abs ([_dir0, _dir] call _fnc_turn);
+                        private _free2 = createHashMap;     // place and heading -> may it stand there
+                        private _deck = createHashMap;      // place -> is it deck
+                        private _ignore = (nearestObjects [getPosASL _ship, ["Air", "LandVehicle"], SHIP_SEARCH]);
+                        // Deck under the middle, and nothing as high as the island where nose, tail and wings are.
+                        private _fnc_onDeck = {
+                            params ["_wx", "_wy"];
+                            abs ((([_logic, "deckTop", [[_wx, _wy, 0], _ignore]] call MAINCLASS) select 0) - _deckZ) <= DECK_BAND
+                            && {([[0, _hl], [0, -_hl], [_hw, 0], [-_hw, 0]] findIf {
+                                _x params ["_r", "_f"];
+                                (([_logic, "deckTop", [[_wx + (_r * cos _dir) + (_f * sin _dir), _wy - (_r * sin _dir) + (_f * cos _dir), 0], _ignore]] call MAINCLASS) select 0) > _deckZ + DECK_BAND
+                            }) < 0}
+                        };
+                        private _fnc_ok = {
+                            params ["_a", "_b", "_s"];
+                            private _k = [_a, _b, _s];
+                            private _ok = _free2 get _k;
+                            if (isNil "_ok") then {
+                                private _wx = _x0 + (_a * _ux) + (_b * _vx);
+                                private _wy = _y0 + (_a * _uy) + (_b * _vy);
+                                private _isDeck = _deck get [_a, _b];
+                                if (isNil "_isDeck") then {
+                                    _isDeck = [_wx, _wy] call _fnc_onDeck;
+                                    _deck set [[_a, _b], _isDeck];
+                                };
+                                _ok = _isDeck && {([_wx, _wy, [_dir0, _dir] select _s] call _fnc_touches) < 0};
+                                _free2 set [_k, _ok];
+                            };
+                            _ok
+                        };
+                        // s 0 = heading as parked, 1 = launch heading
+                        private _first = [0, 0, parseNumber (_turn < 1)];
+                        private _best = createHashMapFromArray [[_first, 0]];
+                        private _from = createHashMap;
+                        private _done = createHashMap;
+                        // the second number is never the same twice, so the sort never gets as far as comparing places
+                        private _open = [[[_x0, _y0] distance2D [_px, _py], 0, 0, _first]];
+                        private _count = 0;
+                        private _tries = 0;
+                        private _end = [];
+                        while { count _open > 0 && {count _end == 0} && {_tries < TOW_TRIES} } do {
+                            _open sort true;
+                            (_open deleteAt 0) params ["", "", "_g", "_node"];
+                            if (_node in _done) then { continue };
+                            _done set [_node, true];
+                            _tries = _tries + 1;
+                            _node params ["_a", "_b", "_s"];
+                            private _wx = _x0 + (_a * _ux) + (_b * _vx);
+                            private _wy = _y0 + (_a * _uy) + (_b * _vy);
+                            if (_s == 1 && {([_wx, _wy] distance2D [_px, _py]) < (TOW_STEP * 1.5)} && {([_wx, _wy, _dir, _px, _py, _dir] call _fnc_leg) < 0}) then {
+                                _end = _node; continue;
+                            };
+                            private _next = [[_a + 1, _b, _s], [_a - 1, _b, _s], [_a, _b + 1, _s], [_a, _b - 1, _s],
+                                [_a + 1, _b + 1, _s], [_a + 1, _b - 1, _s], [_a - 1, _b + 1, _s], [_a - 1, _b - 1, _s]];
+                            if (_s == 0) then { _next pushBack [_a, _b, 1] };
+                            {
+                                if !(_x in _done) then {
+                                    private _turns = (_x select 2) != _s;
+                                    private _cost = _g + (if (_turns) then { TOW_STEP + (_turn / 3) } else { TOW_STEP * ([1, 1.4142] select ((_x select 0) != _a && {(_x select 1) != _b})) });
+                                    if (_cost <= TOW_LONGEST && {_cost < (_best getOrDefault [_x, 1e9])} && {_x call _fnc_ok}
+                                        && {!_turns || {([_wx, _wy, _dir0, _wx, _wy, _dir] call _fnc_leg) < 0}}) then {
+                                        _best set [_x, _cost];
+                                        _from set [_x, _node];
+                                        private _nx = _x0 + ((_x select 0) * _ux) + ((_x select 1) * _vx);
+                                        private _ny = _y0 + ((_x select 0) * _uy) + ((_x select 1) * _vy);
+                                        _count = _count + 1;
+                                        _open pushBack [_cost + (2 * ([_nx, _ny] distance2D [_px, _py])), _count, _cost, _x];
+                                    };
+                                };
+                            } forEach _next;
+                        };
+                        if (count _end > 0) then {
+                            // back to the start, then only the points where it changes course are kept
+                            private _points = [[[_px, _py], _dir]];
+                            private _node = _end;
+                            while { !isNil "_node" && {_node isNotEqualTo _first} } do {
+                                _points pushBack [[_x0 + ((_node select 0) * _ux) + ((_node select 1) * _vx), _y0 + ((_node select 0) * _uy) + ((_node select 1) * _vy)],
+                                    [_dir0, _dir] select (_node select 2)];
+                                _node = _from get _node;
+                            };
+                            reverse _points;
+                            private _fnc_deckAll = {
+                                params ["_m", "_q"];
+                                private _parts = ceil ((_m distance2D _q) / TOW_STEP);
+                                private _all = true;
+                                for "_i" from 1 to _parts do {
+                                    if !([(_m select 0) + (((_q select 0) - (_m select 0)) * _i / _parts), (_m select 1) + (((_q select 1) - (_m select 1)) * _i / _parts)] call _fnc_onDeck) exitWith { _all = false };
+                                };
+                                _all
+                            };
+                            private _legs = [];
+                            private _at = [[_x0, _y0], _dir0];
+                            private _k = 0;
+                            while { _k < count _points } do {
+                                // the furthest point that can be reached in one go
+                                private _to = _k;
+                                for "_j" from ((count _points) - 1) to (_k + 1) step -1 do {
+                                    private _p = _points select _j;
+                                    if (([(_at select 0) select 0, (_at select 0) select 1, _at select 1, (_p select 0) select 0, (_p select 0) select 1, _p select 1] call _fnc_leg) < 0
+                                        && {[_at select 0, _p select 0] call _fnc_deckAll}) exitWith { _to = _j };
+                                };
+                                _at = _points select _to;
+                                _legs pushBack _at;
+                                _k = _to + 1;
+                            };
+                            _found = [_free select _i, _legs, "", false, _noWrecks];
+                        };
+                    };
+                } forEach _usable;
+                };
+            };
+        } forEach _sets;
+
+        _result = if (count _found > 0) then { _found } else { [[], [], _blocker, _more, false] };
+    };
+
+    // The jet being towed to a catapult, or launched from one, on the ship a stand
+    // is on (_args is the home), or objNull. Whoever wants to put something new on
+    // that deck asks this first.
+    case "launching": {
+        private _home = _args;
+        _result = objNull;
+        if !(_home isEqualType [] && {count _home > 3} && {(_home select 2) isEqualTo "deck"}) exitWith {};
+        private _ship = [_logic, "carrierFor", _home select 3] call MAINCLASS;
+        if (isNull _ship) exitWith {};
+        private _all = nearestObjects [getPosASL _ship, ["Plane"], SHIP_SEARCH];
+        private _i = _all findIf { alive _x && {time < (_x getVariable ["ALiVE_mil_ato_catapultUntil", -99999])} };
+        if (_i > -1) then { _result = _all select _i };
     };
 
     // The deck's acceptance test, and deliberately NOT the terrain one. Every

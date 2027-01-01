@@ -104,19 +104,33 @@ Jman
 // across the sea in eight seconds. A hundred and fifty metres reaches any
 // stand on this deck, and at the engine's own five metres a second that is
 // thirty seconds of visible movement.
-#define CATAPULT_TOW_REACH 150
+//
+// Further than that when the nearest catapult can't be reached and the aircraft
+// goes to the other one or round parked aircraft (#1415). The time follows the
+// length, so it is still the same pace.
+#define CATAPULT_TOW_REACH 250
 // The tow onto the wire, in metres a second and degrees a second, and the
 // longest it may take. These are the engine's own figures for a player's
 // aircraft (fn_carrier01catapultlockto.sqf), so an AI jet crosses the deck
 // at the same pace a player's does.
 #define CATAPULT_TOW_SPEED 5
 #define CATAPULT_TOW_TURN 15
-#define CATAPULT_TOW_MAX 30
+#define CATAPULT_TOW_MAX 50
+// Slower than this after its shot, in metres a second, a jet has come to rest. In the
+// sea or on the bow below the deck it drifts and bobs, so there it may be faster.
+#define CATAPULT_STILL 5
+#define CATAPULT_ADRIFT 15
+// Further from the ship than this it is not on the deck any more.
+#define CATAPULT_SHIP_NEAR 250
+// How often a blocked deck is looked over again, in seconds.
+#define CATAPULT_RETRY 20
 // Held on the wire this long before the shot, engine running, so the
 // engine's own launch finds a settled aircraft. The old module waited three
 // seconds for the deflectors and six pinned; the deflectors take one, so the
 // pin covers both.
 #define CATAPULT_PIN 6
+// How often a jet on its way to a catapult looks for anything new on the deck, in seconds.
+#define CATAPULT_LOOK 0.25
 
 // How long to leave a plane alone once it has been sent to the airport.
 //
@@ -1961,6 +1975,10 @@ switch(_operation) do {
                         _status = "refused"; _detail = "surface refused the placement";
                     };
                 };
+                // Back on its stand, its failed catapult shots are over with.
+                if !(_status isEqualTo "refused") then {
+                    { _obj setVariable [_x, nil, false] } forEach ["ALiVE_mil_ato_catapultFails", "ALiVE_mil_ato_catapultLost", "ALiVE_mil_ato_catapultFailed"];
+                };
             };
 
             case "forceLanded": {
@@ -2089,6 +2107,9 @@ switch(_operation) do {
                 if (([_obj, _home] call _fnc_up) > 50) then {
                     _matched = true;
                 } else {
+                    // Its fuel back first if it was held while it waited: an
+                    // empty tank reads as an aircraft that cannot move.
+                    [_logic, "apply", ["releaseHold", _obj, _home, []]] call MAINCLASS;
                     if !(canMove _obj) then {
                         _status = "refused"; _detail = "it cannot fly";
                     } else {
@@ -2545,6 +2566,50 @@ switch(_operation) do {
                 if !(_until isEqualType 0) then { _until = -99999 };
                 if (time < _until) exitWith { _matched = true; _detail = "launch in progress" };
 
+                // Come to rest in the sea, or caught on the bow below the deck,
+                // after a shot that failed. Such a jet kept its launch open with
+                // its damage off: no other jet could launch for eight minutes,
+                // and then it was set into the air again. It is lost, and that
+                // gives the deck and its place in the fleet free. Asked before
+                // the pilot, who may have drowned. One that came to rest on the
+                // deck itself is simply towed to a catapult again.
+                private _failedAt = _obj getVariable ["ALiVE_mil_ato_catapultFailed", -9999];
+                // A jet found lying there when its shot failed stays lost: one
+                // caught on the bow was pushed up along the hull again, close to
+                // the level of the deck, and kept the deck after all.
+                if ((_obj getVariable ["ALiVE_mil_ato_catapultLost", false]
+                        || {_failedAt > -9000 && {((getPosASL _obj) select 2) < (_failedAt - 6)}
+                            && {vectorMagnitude (velocity _obj) < CATAPULT_ADRIFT}})
+                    && {(crew _obj) findIf { alive _x && {isPlayer _x} } < 0}) exitWith {
+                    _obj allowDamage true;
+                    _obj setDamage 1;
+                    _status = "refused";
+                    _detail = "in the sea or off the bow after its launch, counted as lost";
+                };
+
+                // Standing still with its pilot dead in the seat. Every ask was
+                // refused for want of a pilot until the time for the launch was
+                // up, and then it was set into the air like that. No second try:
+                // the body is taken out, so that the next crew finds the seat
+                // free, and the jet goes back to its stand.
+                private _dead = driver _obj;
+                if (!isNull _dead && {!alive _dead} && {!isPlayer _dead} && {alive _obj}
+                    && {vectorMagnitude (velocity _obj) < CATAPULT_STILL}
+                    && {(crew _obj) findIf { alive _x } < 0}) then {
+                    { if (_x getVariable ["ALiVE_mil_ato_crew", false]) then { deleteVehicle _x } } forEach (crew _obj);
+                    _obj allowDamage true;
+                    _obj setVariable ["ALiVE_mil_ato_catapultFails", 2, false];
+                    [_logic, "apply", ["releaseHold", _obj, _home, []]] call MAINCLASS;
+                    ["ALIVE_fnc_ATOEffect - %1 (%2) lost its pilot on the deck; back to its stand and out of service",
+                        typeOf _obj, _obj getVariable ["ALiVE_mil_ato_tail", "no tail"]] call ALiVE_fnc_dump;
+                };
+
+                // Two failed shots in a row. The observer reports it as unable to
+                // fly, which takes it back to its stand and off the rota.
+                if ((_obj getVariable ["ALiVE_mil_ato_catapultFails", 0]) > 1) exitWith {
+                    _status = "refused"; _detail = "its catapult shots failed, it goes back to its stand";
+                };
+
                 // The MOVE AI toggle needs somebody at the controls. The table
                 // only asks this with the crew seated, so a refusal here is
                 // something worth reading.
@@ -2575,14 +2640,65 @@ switch(_operation) do {
                 if (_deckZ < -9000) exitWith { _status = "refused"; _detail = "the deck level is not known" };
                 private _dShip = _obj distance2D _ship;
                 private _dDeck = abs (((getPosASL _obj) select 2) - _deckZ);
-                if (_dShip > CATAPULT_TOW_REACH + 100 || {_dDeck > 6}) exitWith {
+                if (_dShip > CATAPULT_SHIP_NEAR || {_dDeck > 6}) exitWith {
                     _status = "refused";
                     _detail = format ["not on the deck (%1 m from the ship, %2 m off deck level)",
                         round _dShip, round _dDeck];
                 };
 
-                private _free = [_surface, "freeCatapult", [_ship, getPosASL _obj, [_obj]]] call ALIVE_fnc_ATOSurface;
-                if !(_free isEqualType [] && {count _free > 4}) exitWith { _status = "refused"; _detail = "no free catapult" };
+                // Which catapult, and the way there. Never through another
+                // aircraft: with every way blocked the launch is refused, it is
+                // asked for again until its time is up, and then it leaves the
+                // way a launch without a catapult always did. The table asks
+                // every tick, so a blocked deck is looked over now and then only.
+                //
+                // The straight way is answered here and now. A way round takes
+                // longer than one frame should, so a script of its own works it
+                // out, the launch is refused until that has an answer, and the
+                // answer is looked over once more before it is used.
+                //
+                // It is held on its stand with an empty tank for as long as it
+                // waits (holdOnStand). On a USS Nimitz a jet with its engine
+                // running rolled off the bow into the sea in the 17 s it waited.
+                private _fnc_hold = { [_logic, "apply", ["holdOnStand", _obj, _home, []]] call MAINCLASS };
+                private _blocked = _obj getVariable ["ALiVE_mil_ato_catapultBlocked", [-99999, ""]];
+                if (time < (_blocked select 0)) exitWith { call _fnc_hold; _status = "refused"; _detail = _blocked select 1 };
+                private _search = _obj getVariable ["ALiVE_mil_ato_catapultSearch", []];
+                private _answer = [];
+                private _wait = false;
+                if (count _search > 0) then {
+                    _answer = _obj getVariable ["ALiVE_mil_ato_catapultAnswer", []];
+                    if (count _answer == 0 && {!scriptDone (_search select 0)}) then { _wait = true } else {
+                        _obj setVariable ["ALiVE_mil_ato_catapultSearch", nil, false];
+                        _obj setVariable ["ALiVE_mil_ato_catapultAnswer", nil, false];
+                        // a way was found: does it still hold?
+                        if (count (_answer param [0, []]) > 0) then {
+                            _answer = [_surface, "catapultFor", [_ship, _obj, "check", _answer]] call ALIVE_fnc_ATOSurface;
+                            if (count (_answer select 0) == 0) then { _search = [] };
+                        };
+                    };
+                };
+                if (!_wait && {count _search == 0}) then {
+                    _answer = [_surface, "catapultFor", [_ship, _obj, "straight"]] call ALIVE_fnc_ATOSurface;
+                    if (count (_answer select 0) == 0 && {_answer select 3}) then {
+                        _wait = true;
+                        _obj setVariable ["ALiVE_mil_ato_catapultAnswer", nil, false];
+                        private _script = [_surface, _ship, _obj] spawn {
+                            params ["_surface", "_ship", "_obj"];
+                            private _way = [_surface, "catapultFor", [_ship, _obj, "round"]] call ALIVE_fnc_ATOSurface;
+                            if (!isNull _obj && {!isNil "_way"}) then { _obj setVariable ["ALiVE_mil_ato_catapultAnswer", _way, false] };
+                        };
+                        _obj setVariable ["ALiVE_mil_ato_catapultSearch", [_script], false];
+                    };
+                };
+                if (_wait) exitWith { call _fnc_hold; _status = "refused"; _detail = "working out a way to a catapult" };
+                _answer params [["_free", []], ["_legs", []], ["_blocker", ""]];
+                if !(_free isEqualType [] && {count _free > 4} && {count _legs > 0}) exitWith {
+                    call _fnc_hold;
+                    _status = "refused";
+                    _detail = if (_blocker isEqualTo "") then { "no free catapult" } else { format ["the way to every free catapult is blocked, by a %1 among others", _blocker] };
+                    _obj setVariable ["ALiVE_mil_ato_catapultBlocked", [time + CATAPULT_RETRY, _detail], false];
+                };
                 _free params ["_part", "_mem", "_dirOffset", "_anims", "_catPos"];
 
                 // Too far to tow is a refusal, not a faster tow. Capping the
@@ -2602,6 +2718,7 @@ switch(_operation) do {
 
                 private _towDist = _obj distance2D _catPos;
                 if (_towDist > CATAPULT_TOW_REACH) exitWith {
+                    call _fnc_hold;
                     _status = "refused";
                     _detail = format ["%1 m is too far to tow to %2", round _towDist, _mem];
                 };
@@ -2621,19 +2738,41 @@ switch(_operation) do {
                 // working when it was measured.
                 private _launchDir = ((((getDir _part) - _dirOffset - 180) % 360) + 360) % 360;
 
+                // On its way: its fuel back. One that turns out broken, which
+                // an empty tank hides, is not towed: the table sees it now.
+                [_logic, "apply", ["releaseHold", _obj, _home, []]] call MAINCLASS;
+                if !(canMove _obj) exitWith { _status = "refused"; _detail = "it cannot fly" };
+
+                // How long the way takes at the tow's own pace.
+                private _towTime = 0;
+                private _atW = getPosASL _obj;
+                private _atD = getDir _obj;
+                {
+                    _x params ["_toW", "_toD"];
+                    private _turnW = abs (((_toD - _atD) % 360 + 540) % 360 - 180);
+                    _towTime = _towTime + (((_atW distance2D _toW) / CATAPULT_TOW_SPEED) max (_turnW / CATAPULT_TOW_TURN));
+                    _atW = _toW; _atD = _toD;
+                } forEach _legs;
+
                 _pilot disableAI "MOVE";
+                _obj engineOn true;
                 _obj allowDamage false;
+                // And whoever sits in it: a knock during the tow killed the
+                // pilot of an aircraft that couldn't be damaged itself.
+                private _spared = (crew _obj) select { isDamageAllowed _x };
+                { _x allowDamage false } forEach _spared;
                 // Stamped NOW, so the catapult is claimed from this moment
                 // rather than from whenever the tow happens to arrive. Without
                 // that there was a window of up to thirty seconds in which the
                 // aircraft was still on its stand, nothing was near the
                 // catapult, and a second aircraft was told the same catapult
                 // was free.
-                _obj setVariable ["ALiVE_mil_ato_catapultUntil", time + CATAPULT_WINDOW, false];
+                _obj setVariable ["ALiVE_mil_ato_catapultUntil", time + CATAPULT_WINDOW + ((_towTime - 30) max 0), false];
                 _obj setVariable ["ALiVE_mil_ato_catapult", _mem, false];
 
-                ["ALIVE_fnc_ATOEffect - %1 (%2) towed to %3 on %4, launch heading %5",
-                    typeOf _obj, _tail, _mem, typeOf _part, round _launchDir] call ALiVE_fnc_dump;
+                ["ALIVE_fnc_ATOEffect - %1 (%2) towed to %3 on %4, launch heading %5%6",
+                    typeOf _obj, _tail, _mem, typeOf _part, round _launchDir,
+                    if (count _legs > 1) then { format [", in %1 legs round what is in the way", count _legs] } else { "" }] call ALiVE_fnc_dump;
 
                 // The sequence. It is the old module's launch, which worked,
                 // with two things in front of it: the wings are unfolded,
@@ -2644,8 +2783,8 @@ switch(_operation) do {
                 // at the engine's five metres a second that is four to twelve
                 // seconds of visible movement rather than a jump, and it is
                 // the same loop the pin needs anyway.
-                [_obj, _pilot, _part, _anims, _catPos, _launchDir, _deckZ, _catTop] spawn {
-                    params ["_obj", "_pilot", "_part", "_anims", "_catPos", "_launchDir", "_deckZ", "_catTop"];
+                [_obj, _pilot, _part, _anims, _catPos, _launchDir, _deckZ, _catTop, _legs, _spared, _surface, _ship, _answer] spawn {
+                    params ["_obj", "_pilot", "_part", "_anims", "_catPos", "_launchDir", "_deckZ", "_catTop", "_legs", "_spared", "_surface", "_ship", "_plan"];
 
                     // Why the sequence may no longer proceed, asked at every
                     // step rather than once at the start.
@@ -2698,6 +2837,7 @@ switch(_operation) do {
                     private _fnc_standDown = {
                         params ["_why"];
                         [false] call _fnc_deflectors;
+                        { if (!isNull _x) then { _x allowDamage true } } forEach _spared;
                         if (!isNull _obj) then {
                             _obj allowDamage true;
                             _obj setVariable ["ALiVE_mil_ato_catapultUntil", nil, false];
@@ -2706,7 +2846,61 @@ switch(_operation) do {
                         if (!isNull _pilot && {alive _pilot}) then { _pilot enableAI "MOVE" };
                         ["ALIVE_fnc_ATOEffect - the launch stood down: %1", _why] call ALiVE_fnc_dump;
                     };
-                    private _fnc_gone = { !(([] call _fnc_stop) isEqualTo "") };
+                    // The way was clear when the tow set off. Since then a replacement
+                    // may have been built on a stand beside it, or a jet put back on
+                    // one: both lost jets to a tow that went on regardless (#1415).
+                    // So whatever is new on the deck, or has moved, is looked for all
+                    // the way, and only then is the rest of the way worked out again.
+                    private _cut = "";
+                    private _known = [];
+                    private _knownAt = [];
+                    private _fnc_onDeckNow = {
+                        (nearestObjects [getPosASL _ship, ["Air", "LandVehicle"], CATAPULT_SHIP_NEAR]) select {
+                            _x isNotEqualTo _obj && {abs (((getPosASL _x) select 2) - _deckZ) < 6}
+                        }
+                    };
+                    private _fnc_know = { _known = call _fnc_onDeckNow; _knownAt = _known apply { getPosASL _x } };
+                    private _fnc_look = {
+                        params ["_from"];
+                        private _new = (call _fnc_onDeckNow) select {
+                            private _i = _known find _x;
+                            _i < 0 || {((_knownAt select _i) distance (getPosASL _x)) > 1}
+                        };
+                        if (count _new == 0) exitWith {};
+                        private _left = _legs select [_from, count _legs];
+                        private _again = [_surface, "catapultFor", [_ship, _obj, "check", [_plan select 0, _left, "", false, _plan param [4, false]]]] call ALIVE_fnc_ATOSurface;
+                        if (count (_again select 0) == 0) then {
+                            _cut = format ["a %1 came into its way", typeOf (_new select 0)];
+                        } else {
+                            call _fnc_know;
+                        };
+                    };
+                    call _fnc_know;
+                    private _fnc_gone = { !(_cut isEqualTo "") || {!(([] call _fnc_stop) isEqualTo "")} };
+                    // Stopped short: it is kept still where it is until the next time
+                    // its launch is asked for, which holds it or finds it another way,
+                    // and for two more seconds once it is held, while its engine runs
+                    // down. At the height it stood at before the tow: the tow's own
+                    // height is 0.3 m inside the deck of a USS Nimitz, and a jet let
+                    // go there was pushed 1.7 m aside.
+                    private _restZ = (getPosASL _obj) select 2;
+                    private _fnc_wait = {
+                        [_cut] call _fnc_standDown;
+                        private _by = time + 8;
+                        private _heldAt = -1;
+                        private _here = getPosASL _obj;
+                        if (abs (_restZ - (_here select 2)) < 1) then { _here set [2, _restZ] };
+                        private _facing = getDir _obj;
+                        waitUntil {
+                            if (_heldAt < 0 && {(_obj getVariable ["ALiVE_mil_ato_heldFuel", -1]) >= 0}) then { _heldAt = time };
+                            private _over = time > _by || {!(([] call _fnc_stop) isEqualTo "")}
+                                || {_heldAt >= 0 && {time > _heldAt + 2}}
+                                || {time < (_obj getVariable ["ALiVE_mil_ato_catapultUntil", -99999])}
+                                || {(_obj distance _here) > 5};
+                            if (!_over) then { _obj engineOn false; _obj setVelocity [0,0,0]; _obj setDir _facing; _obj setPosASL _here };
+                            _over
+                        };
+                    };
 
                     private _aas = configFile >> "CfgVehicles" >> typeOf _obj >> "AircraftAutomatedSystems";
                     private _unfolded = getNumber (_aas >> "wingStateUnFolded");
@@ -2727,41 +2921,51 @@ switch(_operation) do {
                     // pinned it at its own altitude over the catapult, where
                     // the engine's launch, which fires only under a metre up,
                     // did nothing and the aircraft was released in mid-air.
-                    private _startW = getPosASL _obj;
                     private _target = [_catPos select 0, _catPos select 1, _catTop];
                     private _height = _catTop;
-                    private _dist = (_startW distance2D _target) max 0.1;
-                    private _dirStart = (getDir _obj) % 360;
-                    private _dirDelta = (_launchDir - _dirStart) % 360;
-                    if (_dirDelta < -180) then { _dirDelta = _dirDelta + 360 };
-                    if (_dirDelta > 180) then { _dirDelta = _dirDelta - 360 };
-                    private _tMove = (_dist / CATAPULT_TOW_SPEED) min CATAPULT_TOW_MAX;
-                    private _tTurn = ((abs _dirDelta) / CATAPULT_TOW_TURN) min CATAPULT_TOW_MAX;
-                    private _t0 = time;
-                    private _towing = true;
-                    while { _towing && {!(call _fnc_gone)} } do {
-                        private _dt = time - _t0;
-                        _obj setVectorUp [0,0,1];
-                        if (_dt >= _tMove) then {
-                            _obj setPosASL _target;
-                        } else {
-                            private _f = _dt / _tMove;
+                    // One leg when nothing is in the way, which is the straight
+                    // line this always was. More when it goes round something
+                    // (catapultFor), each driven the same way.
+                    {
+                        if (call _fnc_gone) exitWith {};
+                        _x params ["_legTo", "_legDir"];
+                        if (_forEachIndex == (count _legs) - 1) then { _legTo = _target; _legDir = _launchDir };
+                        private _startW = getPosASL _obj;
+                        private _dist = (_startW distance2D _legTo) max 0.1;
+                        private _dirStart = (getDir _obj) % 360;
+                        private _dirDelta = (_legDir - _dirStart) % 360;
+                        if (_dirDelta < -180) then { _dirDelta = _dirDelta + 360 };
+                        if (_dirDelta > 180) then { _dirDelta = _dirDelta - 360 };
+                        private _tMove = (_dist / CATAPULT_TOW_SPEED) min CATAPULT_TOW_MAX;
+                        private _tTurn = ((abs _dirDelta) / CATAPULT_TOW_TURN) min CATAPULT_TOW_MAX;
+                        private _leg = _forEachIndex;
+                        private _lookAt = 0;
+                        private _t0 = time;
+                        private _towing = true;
+                        while { _towing && {!(call _fnc_gone)} } do {
+                            private _dt = time - _t0;
+                            if (time >= _lookAt) then { _lookAt = time + CATAPULT_LOOK; [_leg] call _fnc_look };
+                            if !(_cut isEqualTo "") exitWith {};
+                            _dt = time - _t0;
+                            _obj setVectorUp [0,0,1];
+                            private _f = (_dt / _tMove) min 1;
                             _obj setPosASL [
-                                (_startW select 0) + (((_target select 0) - (_startW select 0)) * _f),
-                                (_startW select 1) + (((_target select 1) - (_startW select 1)) * _f),
+                                (_startW select 0) + (((_legTo select 0) - (_startW select 0)) * _f),
+                                (_startW select 1) + (((_legTo select 1) - (_startW select 1)) * _f),
                                 _height
                             ];
+                            if (_dt >= _tTurn) then {
+                                _obj setDir _legDir;
+                            } else {
+                                _obj setDir (_dirStart + (_dirDelta * (_dt / _tTurn)));
+                            };
+                            _towing = (_dt < _tMove) || {_dt < _tTurn};
+                            sleep 0.01;
                         };
-                        if (_dt >= _tTurn) then {
-                            _obj setDir _launchDir;
-                        } else {
-                            _obj setDir (_dirStart + (_dirDelta * (_dt / _tTurn)));
-                        };
-                        _towing = (_dt < _tMove) || {_dt < _tTurn};
-                        sleep 0.01;
-                    };
+                    } forEach _legs;
                     private _why = [] call _fnc_stop;
                     if !(_why isEqualTo "") exitWith { [_why] call _fnc_standDown };
+                    if !(_cut isEqualTo "") exitWith { call _fnc_wait };
                     _obj setVelocity [0,0,0];
 
                     // From here on it is the old module's sequence, which is
@@ -2784,6 +2988,9 @@ switch(_operation) do {
                     };
                     _why = [] call _fnc_stop;
                     if !(_why isEqualTo "") exitWith { [_why] call _fnc_standDown };
+                    // And the last look, along the run ahead of it.
+                    [(count _legs) - 1] call _fnc_look;
+                    if !(_cut isEqualTo "") exitWith { call _fnc_wait };
 
                     // The pilot is given the controls back and pointed
                     // straight ahead AND UP.
@@ -2822,7 +3029,8 @@ switch(_operation) do {
 
                     // Spawned, because it sleeps. It refuses a hull that is not
                     // local, which the LOCAL_ONLY refusal above already ruled out.
-                    [_obj, _launchDir] spawn BIS_fnc_AircraftCatapultLaunch;
+                    _obj setVariable ["ALiVE_mil_ato_catapultFailed", nil, false];
+                    private _shot = [_obj, _launchDir] spawn BIS_fnc_AircraftCatapultLaunch;
 
                     // Eight tenths of a second, not two and two tenths.
                     //
@@ -2838,6 +3046,24 @@ switch(_operation) do {
                     // needed it, which is why the same code put a jet 1595 m
                     // clear on one run and in the sea on the next.
                     sleep 0.8;
+                    // With an AI pilot the engine's script goes on for a second
+                    // after the shot and sets the climb back to one metre a
+                    // second every frame, so the push below was lost whenever
+                    // that script had the last word. The jet then stays half a
+                    // metre above the plating: from the aft catapult of a USS
+                    // Freedom it then caught on the deck beside the forward one,
+                    // in 4 of 17 shots measured, and could end on the bow or in
+                    // the sea. The script's work is done once the jet is at its
+                    // launch speed, so it ends here.
+                    private _launchSpeed = (getNumber (configFile >> "CfgVehicles" >> typeOf _obj >> "CarrierOpsCompatability" >> "LaunchVelocity")) max 210;
+                    private _shotBy = time + 1.4;
+                    waitUntil { (speed _obj) >= _launchSpeed || {scriptDone _shot} || {time > _shotBy} || {call _fnc_gone} };
+                    // An ended script can still run once more in the frame it is
+                    // ended in, which took the climb away in 18 of 24 shots.
+                    // So the push waits until two frames later.
+                    if (!scriptDone _shot) then { terminate _shot };
+                    private _frame = diag_frameNo;
+                    waitUntil { diag_frameNo > _frame + 1 };
                     _why = [] call _fnc_stop;
                     if !(_why isEqualTo "") exitWith { [_why] call _fnc_standDown };
                     // Not going fast enough to fly after the shot: the
@@ -2913,10 +3139,15 @@ switch(_operation) do {
                     // is left off and that is said out loud, exactly as the
                     // placing does.
                     private _clearBy = time + 25;
+                    //
+                    // One that has come to rest isn't waited for any longer.
                     private _flying = false;
-                    while { !_flying && {time < _clearBy} && {!(call _fnc_gone)} } do {
+                    private _still = 0;
+                    while { !_flying && {_still < 3} && {time < _clearBy} && {!(call _fnc_gone)} } do {
                         sleep 1;
                         _flying = ((getPosASL _obj) select 2) > 100 && {(speed _obj) > 250};
+                        private _low = ((getPosASL _obj) select 2) < (_deckZ - 6);
+                        _still = if (vectorMagnitude (velocity _obj) < ([CATAPULT_STILL, CATAPULT_ADRIFT] select _low)) then { _still + 1 } else { 0 };
                     };
                     _why = [] call _fnc_stop;
                     if !(_why isEqualTo "") exitWith { [_why] call _fnc_standDown };
@@ -2925,11 +3156,29 @@ switch(_operation) do {
                         // The same stand-down as every failure path, because a
                         // finished launch and an abandoned one have to leave
                         // the catapult in the same state.
+                        _obj setVariable ["ALiVE_mil_ato_catapultFails", nil, false];
                         ["the launch finished"] call _fnc_standDown;
                     } else {
                         [false] call _fnc_deflectors;
+                        { if (!isNull _x) then { _x allowDamage true } } forEach _spared;
                         _obj setVariable ["ALiVE_mil_ato_catapultUntil", nil, false];
                         _obj setVariable ["ALiVE_mil_ato_catapult", nil, false];
+                        // The deck level it was shot from, for the next time it is
+                        // asked to launch: at rest below that, it is lost.
+                        _obj setVariable ["ALiVE_mil_ato_catapultFailed", _deckZ, false];
+                        private _below = ((getPosASL _obj) select 2) < (_deckZ - 6);
+                        if (_still > 2 && {_below}) then { _obj setVariable ["ALiVE_mil_ato_catapultLost", true, false] };
+                        // At rest on the deck: one more try, then it is taken out
+                        // of service, so that it can't keep the deck for good.
+                        if (_still > 2 && {!_below}) then {
+                            private _fails = (_obj getVariable ["ALiVE_mil_ato_catapultFails", 0]) + 1;
+                            _obj setVariable ["ALiVE_mil_ato_catapultFails", _fails, false];
+                            if (_fails > 1) then {
+                                _obj allowDamage true;
+                                ["ALIVE_fnc_ATOEffect - %1 (%2) can't be launched again after its catapult shot failed; back to its stand and out of service",
+                                    typeOf _obj, _obj getVariable ["ALiVE_mil_ato_tail", "no tail"]] call ALiVE_fnc_dump;
+                            };
+                        };
                         ["ALIVE_fnc_ATOEffect - %1 never got established after its launch (%2 m up, %3 km/h); damage left off",
                             typeOf _obj, round ((getPosASL _obj) select 2), round (speed _obj)] call ALiVE_fnc_dump;
                     };

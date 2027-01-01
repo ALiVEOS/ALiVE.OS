@@ -572,7 +572,9 @@ switch(_operation) do {
         // helicopter with its main rotor, its tail rotor or its engine destroyed
         // reads damage 0 and canMove false. So does any aircraft with an empty
         // tank, which is why the table asks about fuel beside it.
-        ["canMove", canMove _obj] call _fnc_set;
+        // Nor is one that failed two catapult shots in a row fit to launch: it
+        // goes back to its stand and off the rota like any other broken one.
+        ["canMove", canMove _obj && {(_obj getVariable ["ALiVE_mil_ato_catapultFails", 0]) < 2}] call _fnc_set;
 
         // How many rounds it has left to fight with.
         //

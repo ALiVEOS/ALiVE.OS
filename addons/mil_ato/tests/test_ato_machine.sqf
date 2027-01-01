@@ -400,7 +400,9 @@ observation sequences, because those are what the table exists to prevent.
                         && {!([_obs,"deckHome",false] call ALIVE_fnc_hashGet)}
                         && {!([_obs,"virtualHome",false] call ALIVE_fnc_hashGet)}
                         && {!([_obs,"playerPassenger",false] call ALIVE_fnc_hashGet)};
-                    private _keptHeld = (_state isEqualTo "ASSIGNED") && {_next isEqualTo "LAUNCHING"} && {_landPlaneP};
+                    // And a plane on a deck until the catapult takes it.
+                    private _deckPlaneP = ([_obs,"fixedWing",false] call ALIVE_fnc_hashGet) && {[_obs,"deckHome",false] call ALIVE_fnc_hashGet};
+                    private _keptHeld = (_state isEqualTo "ASSIGNED") && {_next isEqualTo "LAUNCHING"} && {_landPlaneP || {_deckPlaneP}};
                     if ((_state in ["ASSIGNED","LAUNCHING"]) && {!(_next isEqualTo _state)} && {!_keptHeld} && {!("releaseHold" in _effects)}) then {
                         _badHold = _badHold + 1;
                         if (count _whyHold < 6) then {
@@ -1025,8 +1027,21 @@ observation sequences, because those are what the table exists to prevent.
         !("holdOnStand" in (([[]] call _fnc_assign) select 1)) && {!("lock" in (([[]] call _fnc_assign) select 1))}] call _fnc_check;
     ["a helicopter is not held",
         !("holdOnStand" in (([[]] call _fnc_assign) select 1))] call _fnc_check;
-    ["nor is a plane on a deck",
-        !("holdOnStand" in (([[["deckHome", true], ["fixedWing", true], ["needsRunway", true]]] call _fnc_assign) select 1))] call _fnc_check;
+    private _deckHeld = ([[["deckHome", true], ["fixedWing", true], ["needsRunway", true]]] call _fnc_assign) select 1;
+    ["a plane on a deck is held before its crew is made, as one on land is (#1415)",
+        ("holdOnStand" in _deckHeld) && {(_deckHeld find "holdOnStand") < (_deckHeld find "mintCrew")}] call _fnc_check;
+    private _deckGiveUp = [_m, "newRow", ["BLU_F_DG", [[100,100,0], 0, "deck"]]] call ALIVE_fnc_ATOMachine;
+    [_deckGiveUp, "state", "LAUNCHING"] call ALIVE_fnc_hashSet;
+    [_deckGiveUp, "deadlineAt", 500] call ALIVE_fnc_hashSet;
+    [_deckGiveUp, "attempts", 1] call ALIVE_fnc_hashSet;
+    private _dgOut = [_m, "step", [_deckGiveUp, [[["deckHome", true], ["fixedWing", true], ["needsRunway", true], ["crewSeated", true], ["heldOnStand", true], ["canMove", false], ["fuel", 0]]] call _fnc_obs, "", 1000]] call ALIVE_fnc_ATOMachine;
+    ["its launch given up on, it is still held until it is parked",
+        (([(_dgOut select 0), "state", ""] call ALIVE_fnc_hashGet) isEqualTo "RECOVERING")
+        && {((_dgOut select 2) find "releaseHold") > -1} && {((_dgOut select 2) find "holdOnStand") > ((_dgOut select 2) find "releaseHold")}] call _fnc_check;
+    private _dgPark = [_m, "step", [_dgOut select 0, [[["deckHome", true], ["fixedWing", true], ["needsRunway", true], ["crewSeated", true], ["heldOnStand", true], ["canMove", false], ["fuel", 0]]] call _fnc_obs, "", 1002]] call ALIVE_fnc_ATOMachine;
+    ["and has its fuel back once it is, with its crew taken out",
+        (([(_dgPark select 0), "state", ""] call ALIVE_fnc_hashGet) isEqualTo "PARKED")
+        && {"releaseHold" in (_dgPark select 2)} && {"standDownCrew" in (_dgPark select 2)}] call _fnc_check;
     ["a helicopter lifts from where it stands",
         !("taxiOut" in (([[]] call _fnc_launchFrom) select 1))] call _fnc_check;
     ["and so does a VTOL",
