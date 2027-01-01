@@ -40,6 +40,8 @@ private _buildings = [];
 
 {
     private _model = toLower getText (configFile >> "CfgVehicles" >> typeOf _x >> "model");
+    // Some mods leave ".p3d" off in their config (OPTRE does for most of its buildings), the lists always have it
+    if (_model != "" && {(_model select [((count _model) - 4) max 0]) != ".p3d"}) then { _model = _model + ".p3d" };
     private _isBuilding = _byModel getOrDefault [_model, -1];
     if (_isBuilding isEqualTo -1) then {
         _isBuilding = (_types findIf { _x isEqualType "" && {_model find _x > -1} }) > -1;
