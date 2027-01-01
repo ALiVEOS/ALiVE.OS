@@ -95,17 +95,50 @@ switch (_op) do {
         private _count = 0;
         {
             _x params [["_center", [0,0,0]], ["_size", 200], ["_pool", []], ["_activeAtSpawn", 0], ["_activeIDs", []]];
-            // A vehicle reserve needs its parked vehicle and the empty group its crew joins. With the
-            // vehicle gone its people come on foot, as when the vehicle is destroyed before it wakes;
-            // with the group gone there is nothing for the crew to join, so they come on foot too.
+            // A vehicle reserve needs its parked vehicle and the empty group its crew joins. The save leaves out
+            // groups with no men (11 Dec), so that empty group is made again here, as the placement module makes
+            // it. Under a new ID: the old one may be the next one given out, and by then belong to another group,
+            // or to one made here for another reserve. So a group counts as this reserve's own only if it has no
+            // men and wasn't made here (saves from before 11 Dec still hold them). With the vehicle gone its
+            // people come on foot, as when the vehicle is destroyed before it wakes.
             private _keep = [];
+            private _crewed = [];
             {
                 if ((_x param [0, ""]) isEqualTo "VEHICLE") then {
                     _x params ["", "_group", "_vehID", "_entID", "_faction", "_onSpawn", "_onSpawnOnce"];
-                    if (_entID call _hasProfile || {!(_vehID call _hasProfile)}) then {
+                    private _own = [ALIVE_profileHandler, "getProfile", _entID] call ALIVE_fnc_profileHandler;
+                    private _hasOwn = !isNil "_own" && {([_own, "type", ""] call ALiVE_fnc_hashGet) isEqualTo "entity"}
+                        && {([_own, "unitClasses", []] call ALiVE_fnc_hashGet) isEqualTo []}
+                        && {!(_entID in (missionNamespace getVariable ["ALiVE_reserveCrewsMade", []]))};
+                    if (_hasOwn || {!(_vehID call _hasProfile)}) then {
                         _keep pushBack _x;
                     } else {
-                        _keep pushBack ["INFANTRY", _group, _faction, _onSpawn, _onSpawnOnce];
+                        private _veh = [ALIVE_profileHandler, "getProfile", _vehID] call ALIVE_fnc_profileHandler;
+                        private _pos = +([_veh, "position"] call ALIVE_fnc_hashGet);
+                        private _newID = format ["%1-%2", _faction, [ALIVE_profileHandler, "getNextInsertEntityID"] call ALIVE_fnc_profileHandler];
+                        private _ent = [nil, "create"] call ALIVE_fnc_profileEntity;
+                        [_ent, "init"] call ALIVE_fnc_profileEntity;
+                        [_ent, "profileID", _newID] call ALIVE_fnc_profileEntity;
+                        [_ent, "position", _pos] call ALIVE_fnc_profileEntity;
+                        [_ent, "side", [_veh, "side"] call ALIVE_fnc_hashGet] call ALIVE_fnc_profileEntity;
+                        [_ent, "faction", _faction] call ALIVE_fnc_profileEntity;
+                        [_ent, "isSPE", false] call ALIVE_fnc_profileEntity;
+                        [_ent, "objectType", _group select [(_group find ">") + 1]] call ALIVE_fnc_profileEntity;
+                        [_ent, "aiBehaviour", "STEALTH"] call ALIVE_fnc_profileEntity;
+                        [_ent, "onEachSpawn", _onSpawn] call ALIVE_fnc_profileEntity;
+                        [_ent, "onEachSpawnOnce", _onSpawnOnce] call ALIVE_fnc_profileEntity;
+                        [_ent, "despawnPosition", _pos] call ALIVE_fnc_profileEntity;
+                        // the AI Commander leaves both alone until the reserve wakes
+                        [_ent, "busy", true] call ALIVE_fnc_profileEntity;
+                        if (isNil "ALiVE_reserveCrewsMade") then { ALiVE_reserveCrewsMade = [] };
+                        ALiVE_reserveCrewsMade pushBack _newID;
+                        [_veh, "busy", true] call ALIVE_fnc_profileVehicle;
+                        [ALIVE_profileHandler, "registerProfile", _ent] call ALIVE_fnc_profileHandler;
+                        [_ent, _veh] call ALIVE_fnc_createProfileVehicleAssignment;
+                        private _entry = +_x;
+                        _entry set [3, _newID];
+                        _keep pushBack _entry;
+                        _crewed pushBack _ent;
                     };
                 } else {
                     _keep pushBack _x;
@@ -121,6 +154,7 @@ switch (_op) do {
                 [_c, "lastReserveWake", -999] call ALiVE_fnc_hashSet;
                 [_c, "reserveModule", _logic] call ALiVE_fnc_hashSet;
                 [_c, "reserveModuleClass", _modClass] call ALiVE_fnc_hashSet;
+                { [_x, "homeCluster", _c] call ALiVE_fnc_hashSet } forEach _crewed;
                 _clusters pushBack _c;
                 _count = _count + count _keep;
             };
