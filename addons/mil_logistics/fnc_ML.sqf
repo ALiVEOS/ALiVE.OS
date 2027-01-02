@@ -13374,17 +13374,21 @@ switch(_operation) do {
                 _infantryProfiles = [_eventCargoProfiles, 'infantry'] call ALIVE_fnc_hashGet;
                 _processedProfiles = 0;
 
-                if(count _eventTransportVehiclesProfiles > 0) then {
+                // only the trucks still there are handed out. One lost before this used to leave its own group and every
+                // group after it without a truck, and their men were deleted at the end of the wait below
+                private _trucks = _eventTransportVehiclesProfiles select { !isNil { [ALIVE_profileHandler, "getProfile", _x] call ALIVE_fnc_profileHandler } };
+
+                if(count _trucks > 0) then {
 
                     if (_debug) then {
                         ["ML - transportLoad: Assigning %1 infantry groups to %2 transport vehicles. Event: %3",
-                            count _infantryProfiles, count _eventTransportVehiclesProfiles, _eventID] call ALiVE_fnc_dump;
+                            count _infantryProfiles, count _trucks, _eventID] call ALiVE_fnc_dump;
                     };
 
                     {
                         // Guard: more infantry groups than transport vehicles —
                         // the remaining groups travel on foot (no vehicle assignment).
-                        if (_processedProfiles >= count _eventTransportVehiclesProfiles) exitWith {
+                        if (_processedProfiles >= count _trucks) exitWith {
                             if (_debug) then {
                                 ["ML - transportLoad: No more transport vehicles available (%1 assigned, %2 groups remaining). Event: %3",
                                     _processedProfiles, count _infantryProfiles - _processedProfiles, _eventID] call ALiVE_fnc_dump;
@@ -13394,7 +13398,7 @@ switch(_operation) do {
                         _infantryProfile = [ALIVE_profileHandler, "getProfile", _x select 0] call ALIVE_fnc_profileHandler;
                         if!(isNil "_infantryProfile") then {
 
-                            _transportProfileID = _eventTransportVehiclesProfiles select _processedProfiles;
+                            _transportProfileID = _trucks select _processedProfiles;
                             _transportProfile = [ALIVE_profileHandler, "getProfile", _transportProfileID] call ALIVE_fnc_profileHandler;
                             if!(isNil "_transportProfile") then {
 
@@ -13402,7 +13406,7 @@ switch(_operation) do {
 
                                 if (_debug) then {
                                     ["ML - transportLoad: Assigned infantry %1 to transport %2 (%3/%4)",
-                                        _x select 0, _transportProfileID, _processedProfiles + 1, count _eventTransportVehiclesProfiles] call ALiVE_fnc_dump;
+                                        _x select 0, _transportProfileID, _processedProfiles + 1, count _trucks] call ALiVE_fnc_dump;
                                 };
 
                                 _processedProfiles = _processedProfiles + 1;
@@ -13461,6 +13465,11 @@ switch(_operation) do {
                         if!(isNil "_infantryProfile") then {
                             _active = _infantryProfile select 2 select 1;
 
+                            // A group with no seat in any vehicle (more groups than trucks, or its truck is lost) goes on
+                            // foot and isn't waited for
+                            private _ride = ((_infantryProfile select 2 select 8) + (_infantryProfile select 2 select 9)) select { !isNil { [ALIVE_profileHandler, "getProfile", _x] call ALIVE_fnc_profileHandler } };
+                            if (_ride isEqualTo []) then { continue };
+
                             // only need to worry about this is there are
                             // players nearby
 
@@ -13501,7 +13510,7 @@ switch(_operation) do {
 
                     // if there are units left to be loaded
                     // wait for x iterations for loading to occur
-                    // once time is up delete all not loaded units
+                    // once time is up the rest go on foot, they used to be deleted
 
                     if(count _notLoadedUnits > 0) then {
 
@@ -13512,8 +13521,15 @@ switch(_operation) do {
                         if(_waitIterations > _waitTotalIterations) then {
 
                             {
-                                deleteVehicle _x;
+                                if (alive _x) then {
+                                    if (local _x) then {
+                                        unassignVehicle _x; [_x] orderGetIn false; _x doFollow (leader _x);
+                                    } else {
+                                        _x remoteExecCall ["unassignVehicle", _x]; [[_x], false] remoteExecCall ["orderGetIn", _x]; [_x, leader _x] remoteExecCall ["doFollow", _x];
+                                    };
+                                };
                             } forEach _notLoadedUnits;
+                            ["ML - event %1: %2 men didn't get into a truck in time and go on foot.", _eventID, { alive _x } count _notLoadedUnits] call ALiVE_fnc_dump;
 
                             _eventStateData set [0, 0];
                             [_event, "stateData", _eventStateData] call ALIVE_fnc_hashSet;

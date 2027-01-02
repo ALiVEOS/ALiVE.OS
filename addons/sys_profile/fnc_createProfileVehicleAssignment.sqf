@@ -156,6 +156,12 @@ if (count _unitIndexes > 0) then {
         };
     };
 
+    // the group is in the world and its vehicle isn't: the first line below brings the vehicle in, but that only seats the
+    // groups the vehicle already knows, not this one. Its men stood beside their truck and were never told to get in (#1454)
+    private _bringsIn = (_profileEntity select 2 select 1) && {!(_profileVehicle select 2 select 1)};
     [_profileEntity,"addVehicleAssignment", _assignments] call ALIVE_fnc_profileEntity;
     [_profileVehicle,"addVehicleAssignment", _assignments] call ALIVE_fnc_profileVehicle;
+    if (_bringsIn && {_profileVehicle select 2 select 1}) then {
+        [_assignments, _profileEntity, true] call ALIVE_fnc_profileVehicleAssignmentToVehicleAssignment;
+    };
 };
