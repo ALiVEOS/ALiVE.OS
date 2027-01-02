@@ -186,6 +186,11 @@ private _removed = [];
             {
                 private _spot = _x getVariable ["ALiVE_garrisonSpot", []];
                 if (count _spot > 2 && {(_spot select 2) > 0.5} && {(_spot distance2D _compositionPosition) < _reach} && {(_x distance2D _spot) < (if (_x getVariable ["ALiVE_garrisonHeld", false]) then { [3, 25] select (_ruins isNotEqualTo [] && {((getPosATL _x) select 2) < 0.5}) } else { [150, 1e9] select ((_x getVariable ["ALiVE_garrisonWalk", 0]) isNotEqualTo 0) })} && {private _at = ATLToASL _spot; [_at] call _fnc_inside || {_ruins isNotEqualTo [] && {[_at] call _fnc_onRuin} && {(([_at, _ruins] call _fnc_floor) select 2) - (getTerrainHeightASL _at) < 0.3}}}) then { _letGo pushBackUnique _x };
+                // and its guards on the ground, held or still on their way: they stayed held where the roadblock had been. They can
+                // stand well outside it, so it goes by the roadblock their group guards, not by how far off they are
+                if (_spot isNotEqualTo [] && {_x getVariable ["ALiVE_garrisonHeld", false] || {(_x getVariable ["ALiVE_garrisonWalk", 0]) isNotEqualTo 0}}
+                    && {(group _x) getVariable ["ALiVE_garrisonPinAnyway", false]}
+                    && {(((group _x) getVariable ["ALiVE_garrisonRoadblock", [-1e6, 0, 0]]) distance2D _compositionPosition) < _reach}) then { _letGo pushBackUnique _x };
             } forEach allUnits;
 
             // where each man is local: out of the gun, onto the ground, and no harm from the drop for the moment it takes

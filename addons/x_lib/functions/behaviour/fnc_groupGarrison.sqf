@@ -223,10 +223,11 @@ private _fnc_patrol = {
 
 // A roadblock guard is never put on his spot or in his gun with a player near enough to see him jump, nor while he's
 // fighting, wounded or unconscious (walks below). With no player within 150 m (_unseen) a wound doesn't matter: a guard who
-// got a scratch climbing down his tower after a load was never put on his post, and waited beside it for good
+// got a scratch climbing down his tower after a load was never put on his post, and waited beside it for good.
+// Nor one who has been taken prisoner: once the players had walked off he was back on his post
 private _fnc_fit = {
     params ["_unit", ["_unseen", false]];
-    alive _unit && {behaviour _unit != "COMBAT"} && {lifeState _unit != "INCAPACITATED"} && {!(_unit getVariable ["ACE_isUnconscious", false])}
+    (["ace_captives_isHandcuffed", "ace_captives_isSurrendering", "ALiVE_restrained"] findIf { _unit getVariable [_x, false] }) < 0 && {alive _unit} && {behaviour _unit != "COMBAT"} && {lifeState _unit != "INCAPACITATED"} && {!(_unit getVariable ["ACE_isUnconscious", false])}
         && {_unseen || {damage _unit < 0.1 && {count (_unit getVariable ["ace_medical_openWounds", []]) == 0}}}
 };
 private _fnc_seen = {
@@ -780,6 +781,9 @@ if (_roadblockSeats isNotEqualTo []) exitWith {
         };
     } forEach _units;
     _group setVariable ["ALiVE_garrisonPinAnyway", true];
+    _group setVariable ["ALiVE_garrisonRoadblock", +_middle]; // for ALIVE_fnc_removeComposition
+    // the men given a CBA building position above walk as well: without an order they stayed where they were
+    _walks append _movementAssignments;
     [_group, _walks] call _fnc_startMovement;
     if (ALiVE_SYS_PROFILE_DEBUG_ON) then {
         ["ALIVE_fnc_groupGarrison - %1: roadblock guard, %2 post(s) for %3 men, the highest at %4 m", _group, count _posts, count _units, if (_posts isEqualTo []) then {0} else {round ((_posts select 0) select 2)}] call ALiVE_fnc_dump;
