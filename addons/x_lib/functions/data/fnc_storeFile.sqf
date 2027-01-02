@@ -83,7 +83,16 @@ private _useMission = (missionNamespace getVariable ["ALiVE_storeMissionFile", t
 // a War Room backup file waiting in the restore folder goes in before anything reads or writes a save
 if (isNil "ALiVE_storeFile_restoreChecked" && {_op in ["get", "set", "flush", "save"]}) then {
     ALiVE_storeFile_restoreChecked = true;
+    // a backup takes seconds to read in a script that can wait, and others go on meanwhile: a value one of them saved was
+    // then overwritten by the backup, or a store was loaded just before the backup went in
+    ALiVE_storeFile_restoring = diag_tickTime;
+    private _storeRestore = true;
     ["restore"] call ALiVE_fnc_storeFile;
+    ALiVE_storeFile_restoring = nil;
+};
+// so reading and saving wait for it, where they can (not the restore's own saves, and ten minutes at most)
+if (_op in ["get", "set"] && {canSuspend} && {isNil "_storeRestore"}) then {
+    waitUntil { (diag_tickTime - (missionNamespace getVariable ["ALiVE_storeFile_restoring", -1e6])) > 600 };
 };
 
 // true when stamp _a (systemTimeUTC) is later than _b; no stamp is the oldest

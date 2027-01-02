@@ -82,6 +82,8 @@ private _removed = 0;
 private _deleted = [];
 {
     _x params ["_name", "_slot"];
+    // in one step: a value the mission saved between the reading and the writing back was overwritten by the older copy (#1367)
+    isNil {
     // from whichever file holds it (ALiVE_fnc_storeFile): the shared profile file or the mission's own
     private _store = ["get", _name] call ALiVE_fnc_storeFile;
     if (isNil "_store") then { _store = [] };
@@ -97,6 +99,7 @@ private _deleted = [];
             ["set", _name, _store] call ALiVE_fnc_storeFile;
         };
         ["[ALiVE Data] Removed the saved vehicles and buildings from %1", _name] call ALiVE_fnc_dump;
+    };
     };
 } forEach _stores;
 
