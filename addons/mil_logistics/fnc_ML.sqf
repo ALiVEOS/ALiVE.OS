@@ -313,7 +313,9 @@ private _fnc_escortLead = {
 
 // Keeps a convoy's escort helicopter 120 m ahead of its lead vehicle, run each time the convoy's event is looked
 // at (every 10 s). One nobody can see is moved there with it, 80 m up and with no waypoints, so the profile
-// system leaves it where it's put and it's made flying there when a player comes near. One that's in the world
+// system leaves it where it's put and it's made flying there when a player comes near. It's never put closer to a
+// player than four fifths of the spawn distance: while the Active Limiter was full it came along with its convoy
+// as a record, and the first free place made it in mid-air in front of a player. One that's in the world
 // is sent there at 60 m and no faster than 70 km/h, ready to fire but keeping its place, and sent again only once
 // the spot has moved 50 m, so it isn't re-ordered every time while it hovers. [event, debug]
 private _fnc_escortTick = {
@@ -354,7 +356,24 @@ private _fnc_escortTick = {
     _target set [2, 80];
 
     if !(_vehP select 2 select 1) then {
-        // nobody near it: it goes with the convoy as a record
+        // nobody near it: it goes with the convoy as a record, but not up to a player. With one near the convoy it
+        // waits at the nearest spot far enough from all of them, and flies up to the convoy once it's in the world
+        private _eyes = (((allPlayers - entities "HeadlessClient_F") + (missionNamespace getVariable ["ALiVE_SpawnSources", []])) select { _x isEqualType objNull && {!isNull _x} }) apply { getPosATL _x };
+        private _clear = 0.8 * (missionNamespace getVariable ["ALIVE_spawnRadius", 1000]);
+        if ((_eyes findIf { (_x distance2D _target) < _clear }) > -1) then {
+            private _spots = [];
+            {
+                private _eye = _x;
+                if ((_eye distance2D _target) < 3 * _clear) then {
+                    { private _p = _eye getPos [_clear + 10, _x]; _spots pushBack [_p distance2D _target, _p] } forEach [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330];
+                };
+            } forEach _eyes;
+            _spots sort true;
+            private _at = _spots findIf { private _p = _x select 1; (_eyes findIf { (_x distance2D _p) < _clear }) < 0 };
+            // players all round: it stays where it is
+            _target = if (_at > -1) then { (_spots select _at) select 1 } else { +(_vehP select 2 select 2) };
+            _target set [2, 80];
+        };
         if ((_entP select 2 select 16) isNotEqualTo []) then { [_entP, "clearWaypoints"] call ALIVE_fnc_profileEntity; };
         [_entP, "position", +_target] call ALIVE_fnc_profileEntity;
         [_vehP, "position", +_target] call ALIVE_fnc_profileVehicle;
