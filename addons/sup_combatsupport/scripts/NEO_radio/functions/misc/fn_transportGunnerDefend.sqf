@@ -97,8 +97,9 @@ if (_chopper isKindOf "LandVehicle") then { _grp enableAttack false };
 
         // a ground transport (#690) holds fire while its crew deals with an IED or mine
         if (!isNull _t && {_fire}) then {
-            _grp reveal [_t, 4];
-            { _x doTarget _t; _x doFire _t } forEach _gunners;
+            // given where the gunner is local, as above
+            if (local _grp) then { _grp reveal [_t, 4] } else { [_grp, [_t, 4]] remoteExecCall ["reveal", _grp] };
+            { if (local _x) then { _x doTarget _t; _x doFire _t } else { [_x, _t] remoteExecCall ["doTarget", _x]; [_x, _t] remoteExecCall ["doFire", _x] } } forEach _gunners;
         };
         sleep 2.5;
     };
