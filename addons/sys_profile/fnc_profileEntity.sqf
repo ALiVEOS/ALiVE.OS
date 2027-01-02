@@ -582,6 +582,78 @@ switch(_operation) do {
             private _group = if (_logic isEqualType []) then { _logic select 2 select 13 } else { grpNull };
             if (_group isEqualType grpNull && {!isNull _group}) then { _men = units _group };
         };
+            // Let go on a high tower, men walked over the rail and fell to their deaths on the way down (#1457). Those who have
+            // somewhere else to be and whom no player can see are set down beside the building instead. Looked at over the next
+            // minute, as the new order can take a while to come, and a garrison given again puts them back on their posts
+            private _high = _men select {
+                alive _x && {_x getVariable ["ALiVE_garrisonHeld", false]} && {!isPlayer _x} && {!isPlayer leader _x} && {isNull objectParent _x} && {((getPosATL _x) select 2) > 5}
+                    // not one a garrison takes over from the tower floor he spawned on: he is about to get a post
+                    && {!((_x getVariable ["ALiVE_floorHeld", false]) && {(group _x) getVariable ["ALiVE_floorGarrison", false]})}
+            };
+            if (_high isNotEqualTo []) then {
+                { _high pushBackUnique _x } forEach (_high apply { leader _x });
+                _high spawn {
+                    private _high = _this;
+                    private _since = time;
+                    // a garrison order with patrols lets its men go as it lays their route, just before it gives them their posts
+                    private _fnc_garrisoning = {
+                        params ["_man"];
+                        private _profile = if (isNil "ALIVE_profileHandler") then { nil } else { [ALIVE_profileHandler, "getProfile", _man getVariable ["profileID", ""]] call ALIVE_fnc_profileHandler };
+                        if (isNil "_profile" || {!(_profile isEqualType [])}) exitWith { false };
+                        private _orders = [_profile, "activeCommands", []] call ALIVE_fnc_hashGet;
+                        _orders isEqualType [] && {(_orders findIf { _x isEqualType [] && {(_x param [0, ""]) isEqualTo "ALIVE_fnc_garrison"} }) > -1}
+                    };
+                    private _fnc_down = {
+                        params ["_man"];
+                        private _at = getPosASL _man;
+                        // a building he could climb down from, not a bridge or a cliff
+                        private _under = ((lineIntersectsSurfaces [_at vectorAdd [0, 0, 0.5], _at vectorAdd [0, 0, -2], _man, objNull, true, 1, "GEOM", "ROADWAY"]) param [0, []]) param [3, objNull];
+                        if (isNull _under || {(_under buildingPos -1) isEqualTo []}) exitWith {};
+                        private _group = group _man;
+                        private _leader = leader _man;
+                        private _goal = if (currentWaypoint _group < count waypoints _group) then { waypointPosition [_group, currentWaypoint _group] } else { [0, 0, 0] };
+                        if (_goal isEqualTo [0, 0, 0] || {(_goal distance2D _man) < 50}) then {
+                            _goal = if (_leader != _man && {(_leader distance2D _man) > 30} && {((getPosATL _leader) select 2) < 3}) then { getPosATL _leader } else { [] };
+                        };
+                        if (_goal isEqualTo []) exitWith {};
+                        if ((allPlayers - entities "HeadlessClient_F") findIf { (_x distance2D _man) < 100 } > -1 || {[_man, 800] call ALiVE_fnc_anyPlayerCanSee}) exitWith {};
+                        (boundingBoxReal _under) params ["_lo", "_hi"];
+                        private _from = vectorMagnitude [((_hi select 0) - (_lo select 0)) / 2, ((_hi select 1) - (_lo select 1)) / 2, 0];
+                        private _dir = _under getDir _goal;
+                        private _spot = [];
+                        {
+                            private _out = _from + _x;
+                            {
+                                private _p = (_under getPos [_out, _dir + _x]) findEmptyPosition [0, 3, "CAManBase"];
+                                if (_p isNotEqualTo [] && {!surfaceIsWater _p} && {(nearestObjects [_p, ["CAManBase"], 1.2]) isEqualTo []}) then {
+                                    // open to the sky
+                                    private _ground = [_p select 0, _p select 1, (getTerrainHeightASL _p) + 0.3];
+                                    if ((lineIntersectsSurfaces [_ground, _ground vectorAdd [0, 0, 30], objNull, objNull, true, 1, "GEOM", "VIEW"]) isEqualTo []) then { _spot = [_p select 0, _p select 1, 0] };
+                                };
+                                if (_spot isNotEqualTo []) exitWith {};
+                            } forEach [0, 20, -20, 40, -40, 60, -60, 90, -90, 120, -120, 150, -150, 180];
+                            if (_spot isNotEqualTo []) exitWith {};
+                        } forEach [2, 5, 8, 12, 16];
+                        if (_spot isEqualTo []) exitWith {};
+                        _man setPosATL _spot;
+                        if (_leader != _man) then { if (local _man) then { _man doFollow _leader } else { [_man, _leader] remoteExecCall ["doFollow", _man] } };
+                    };
+                    {
+                        sleep _x;
+                        _high = _high select {
+                            alive _x && {isNull objectParent _x} && {!isPlayer _x} && {!isPlayer leader _x} && {((getPosATL _x) select 2) > 5}
+                        };
+                        {
+                            // one on a post again, or on his way to one, or on a building patrol stays up
+                            private _man = _x;
+                            if (!surfaceIsWater getPosATL _man && {(["ALiVE_garrisonHeld", "ALiVE_garrisonWalk", "ALiVE_garrisonPatrol"] findIf { !((_man getVariable [_x, 0]) in [0, false]) }) < 0}
+                                && {time - _since > 12 || {!([_man] call _fnc_garrisoning)}}) then { [_man] call _fnc_down };
+                        } forEach _high;
+                        if (_high isEqualTo []) exitWith {};
+                    } forEach [1, 1, 1, 2, 2, 3, 5, 5, 10, 15, 15];
+                };
+            };
+
             private _heldGone = 0;
             {
                 // a walk to his post still under way ends here too, so he isn't put on it after his new order (groupGarrison)
