@@ -14401,9 +14401,47 @@ switch(_operation) do {
                                 // If payload vehicle is not slingloading and its cargo is empty - its done.
                                 TRACE_2("PR UNLOADED", !_slingLoading, _noCargo);
 
+                                // A player's supplies that arrive with nobody near are only a list on the helicopter or truck: it was
+                                // never there to unload them, sat out the time limit below and took them away with it. They are set
+                                // down here, where they were ordered to. One that has unloaded is noted, so that its supplies aren't
+                                // set down again if it leaves the world before the delivery ends
+                                private _suppliesDown = [_event, "suppliesDown", []] call ALIVE_fnc_hashGet;
+                                private _carrierID = _x select 1;
+                                if (_playerRequested && {!(_carrierID in _suppliesDown)}) then {
+                                    if (_active) then {
+                                        if (_noCargo && !_slingLoading) then { [_event, "suppliesDown", _suppliesDown + [_carrierID]] call ALIVE_fnc_hashSet };
+                                    } else {
+                                        private _crates = ([_vehicleProfile, "cargo", []] call ALIVE_fnc_hashGet) select { _x isEqualType "" };
+                                        ([_vehicleProfile, "slingload", []] call ALIVE_fnc_hashGet) params [["_box", ""], ["_inBox", []]];
+                                        if !(_box isEqualType "") then { _box = "" }; // another vehicle on the hook has a profile of its own
+                                        if (_crates isNotEqualTo [] || {_box != ""}) then {
+                                            private _downAt = [_eventPosition select 0, _eventPosition select 1, 0];
+                                            private _carrierAt = _vehicleProfile select 2 select 2;
+                                            if (surfaceIsWater _downAt && {!surfaceIsWater _carrierAt}) then { _downAt = [_carrierAt select 0, _carrierAt select 1, 0] };
+                                            private _set = _crates apply { createVehicle [_x, _downAt, [], 15, "NONE"] };
+                                            if (_box != "") then {
+                                                private _boxObj = createVehicle [_box, _downAt, [], 15, "NONE"];
+                                                _set pushBack _boxObj;
+                                                if (_inBox isEqualType [] && {_inBox isNotEqualTo []}) then { [MOD(SYS_LOGISTICS), "fillContainer", [_boxObj, +_inBox]] call ALiVE_fnc_logistics };
+                                            };
+                                            _set = _set select { !isNull _x };
+                                            // as every crate players order: a vehicle doesn't destroy it, and a save keeps it
+                                            { _x setVariable ["ALiVE_SYS_LOGISTICS_ORDERED", true]; [_x] call ALiVE_fnc_protectCrate } forEach _set;
+                                            [MOD(SYS_LOGISTICS), "keep", _set] call ALiVE_fnc_logistics;
+                                            [_vehicleProfile, "cargo", []] call ALIVE_fnc_hashSet;
+                                            [_vehicleProfile, "slingload", []] call ALIVE_fnc_hashSet;
+                                            [_vehicleProfile, "slingloading", false] call ALIVE_fnc_hashSet;
+                                            [_event, "suppliesDown", _suppliesDown + [_carrierID]] call ALIVE_fnc_hashSet;
+                                            [_event, "suppliesFlying", []] call ALIVE_fnc_hashSet; // no longer given back by a save
+                                            if (count ([_event, "finalDestination", []] call ALIVE_fnc_hashGet) < 2) then { [_event, "finalDestination", +_downAt] call ALIVE_fnc_hashSet };
+                                            if (_debug) then { ["ML - %1: nobody near, %2 supply objects set down at %3. Event: %4", _eventState, count _set, _downAt, _eventID] call ALiVE_fnc_dump };
+                                        };
+                                    };
+                                };
+
                                 // every one of them has to be done: set for each one in turn, the last one listed decided,
                                 // and the wait ended while another was still lowering its load
-                                if !(_active && _noCargo && !_slingLoading) then {
+                                if !((_active && _noCargo && !_slingLoading) || {_carrierID in ([_event, "suppliesDown", []] call ALIVE_fnc_hashGet)}) then {
                                     _payloadUnloaded = false;
                                 };
 
