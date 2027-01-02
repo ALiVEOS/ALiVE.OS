@@ -1536,6 +1536,7 @@ switch (_operation) do {
         ALiVE_storeSuffixes pushBackUnique format ["-OPCOM_%1-opstate", [_handler,"opcomID"] call CBA_fnc_hashGet];
         ALiVE_storeSuffixes pushBackUnique format ["-OPCOM_%1-ship", [_handler,"opcomID"] call CBA_fnc_hashGet];
         ALiVE_storeSuffixes pushBackUnique format ["-OPCOM_%1-trenches", [_handler,"opcomID"] call CBA_fnc_hashGet];
+        ALiVE_storeSuffixes pushBackUnique format ["-OPCOM_%1-strength", [_handler,"opcomID"] call CBA_fnc_hashGet];
 
         //Load Data from DB
         if (_persistent && { !isNil "ALIVE_sys_data" } && {!ALIVE_sys_data_DISABLED}) then {
@@ -1631,6 +1632,30 @@ switch (_operation) do {
                     && {(_perm select 0) isEqualTypeArray ["", ""]} && {(_perm select 1) isEqualTypeArray ["", ""]}) then {
                     ALiVE_fieldworksPerm = _perm;
                     publicVariable "ALiVE_fieldworksPerm";
+                };
+            };
+
+            // Reconstitute Groups: the full strength of each group that had lost men at the save. Without it the men it had left
+            // counted as its full strength after a load, and it was never filled up again. Only when the groups themselves came
+            // from the save: in a fresh start the same number belongs to another group
+            _key = format ["%1-OPCOM_%2-strength", ([""] call ALiVE_fnc_storeKeys) select 0, [_handler,"opcomID"] call CBA_fnc_hashGet];
+            _result = [GVAR(DATAHANDLER),"read", ["mil_opcom", [], _key]] call ALIVE_fnc_Data;
+            if (!(_result isEqualType []) && {_from != ""}) then { _result = [GVAR(DATAHANDLER),"read", ["mil_opcom", [], format ["%1-OPCOM_%2-strength", ([""] call ALiVE_fnc_storeKeys) select 0, _from]]] call ALIVE_fnc_Data };
+            private _strengthSaved = if (_result isEqualType []) then { [_result,"data"] call CBA_fnc_hashGet };
+            if (!isNil "_strengthSaved" && {_strengthSaved isEqualType []} && {_strengthSaved isNotEqualTo []}) then {
+                // whether the groups came from the save is known once the Virtual AI System has started
+                private _until = diag_tickTime + 120;
+                waitUntil { !isNil "ALIVE_profileSystemInit" || {diag_tickTime > _until} };
+                if (!isNil "ALIVE_profileSystemInit" && {missionNamespace getVariable ["ALIVE_loadProfilesPersistent", false]}) then {
+                    private _strength = createHashMap;
+                    {
+                        if (_x isEqualType [] && {_x isEqualTypeArray ["", []]}) then {
+                            // as "relieveWorn" keeps it: the most men, their classes, no loss and no relief yet
+                            _strength set [_x select 0, [count (_x select 1), +(_x select 1), -1e9, -1e9]];
+                        };
+                    } forEach _strengthSaved;
+                    [_handler, "reliefState", _strength] call ALiVE_fnc_hashSet;
+                    ["OPCOM loaded the full strength of %1 groups that had lost men", count _strength] call ALiVE_fnc_dump;
                 };
             };
 
@@ -8883,6 +8908,26 @@ switch (_operation) do {
             };
             [GVAR(DATAHANDLER), "write", ["mil_opcom", _trData, false, _trKey]] call ALIVE_fnc_Data;
 
+            // Reconstitute Groups: [group, the classes of its most men] for each group short of men now, so that it is still
+            // filled up after a load. Written every save, so one filled up since isn't kept
+            private _stKey = format ["%1-OPCOM_%2-strength", _missionName, [_logic, "opcomID"] call CBA_fnc_hashGet];
+            private _stPrev = [GVAR(DATAHANDLER), "read", ["mil_opcom", [], _stKey]] call ALIVE_fnc_Data;
+            private _stList = [];
+            private _stState = [_logic, "reliefState", createHashMap] call ALiVE_fnc_hashGet;
+            if (_stState isEqualType createHashMap) then {
+                {
+                    private _stFull = _y param [1, []];
+                    private _stProfile = [ALiVE_profileHandler, "getProfile", _x] call ALiVE_fnc_profileHandler;
+                    if (!isNil "_stProfile" && {count ([_stProfile, "unitClasses", []] call ALiVE_fnc_hashGet) < count _stFull}) then { _stList pushBack [_x, +_stFull] };
+                } forEach _stState;
+            };
+            private _stData = [[["data", _stList]]] call CBA_fnc_hashCreate;
+            if (_stPrev isEqualType []) then {
+                private _rev = [_stPrev, "_rev"] call CBA_fnc_hashGet;
+                if (!isNil {_rev}) then { [_stData, "_rev", _rev] call CBA_fnc_hashSet };
+            };
+            [GVAR(DATAHANDLER), "write", ["mil_opcom", _stData, false, _stKey]] call ALIVE_fnc_Data;
+
             if(ALiVE_SYS_DATA_DEBUG_ON) then {
                 ["OPCOM - SAVE DATA RESULT (maybe truncated in RPT, dont worry): %1",_saveResult] call ALiVE_fnc_dump;
                 ["OPCOM - SAVE DATA SAVING COMPLETE!"] call ALiVE_fnc_dump;
@@ -9103,7 +9148,7 @@ switch (_operation) do {
                         // the commander's other records are read under the old id until its next save writes them under the new one
                         [_logic,"adoptedFrom",_took] call ALiVE_fnc_HashSet;
                         if (isNil "ALiVE_storeSuffixes") then { ALiVE_storeSuffixes = [] };
-                        { ALiVE_storeSuffixes pushBackUnique format ["-OPCOM_%1-%2", _took, _x] } forEach ["starting-forces","hvt","opstate","ship","trenches"];
+                        { ALiVE_storeSuffixes pushBackUnique format ["-OPCOM_%1-%2", _took, _x] } forEach ["starting-forces","hvt","opstate","ship","trenches","strength"];
                         ["OPCOM %1 (%2) took over the saved records of %3 (its module was moved in Eden since the save): %4 objectives", _opcomID, _mySide, _took, count _objectives] call ALiVE_fnc_dump;
                     } else {
                         if (_why != "") then {
