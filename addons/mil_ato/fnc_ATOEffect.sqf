@@ -1654,7 +1654,24 @@ switch(_operation) do {
                 // With every tick's orders, as the engine turns the fight back on by itself. A new sortie ends the calm.
                 if (_obj isKindOf "Plane") then {
                     private _state = _extra param [2, ""];
-                    if (_state isEqualTo "RTB") then {
+                    private _calm = _state isEqualTo "RTB";
+                    // The same for a fighter on patrol with no enemy aircraft to fight: free to choose, it left its patrol
+                    // and flew 8 to 9 km to an anti-air gun, which shot it down. Ready to fight again as soon as an enemy
+                    // plane is in the air within 12 km, as far as its radar is used (_fnc_radar), or a helicopter within
+                    // 8 km, as far as a patrol is told about one. It defends itself against missiles either way.
+                    if (!_calm && {(_extra param [1, ""]) in ["CAP", "DCA"]} && {_state in ["ENROUTE", "ON_STATION"]}) then {
+                        private _ourSide = side _grp;
+                        // the list _fnc_radar keeps, if it is fresh
+                        (missionNamespace getVariable ["ALiVE_ATO_inTheAir", [-1, []]]) params ["_at", "_air"];
+                        if (_at < 0 || {abs (time - _at) > 2}) then {
+                            _air = (entities [["Air"], ["ParachuteBase"], false, true]) select { !isTouchingGround _x && {((getPos _x) select 2) > 20} };
+                        };
+                        _calm = (_air findIf {
+                            !isNull _x && {alive _x} && {(_ourSide getFriend side _x) < 0.6}
+                            && {(_x distance2D _obj) < ([8000, 12000] select (_x isKindOf "Plane"))}
+                        }) < 0;
+                    };
+                    if (_calm) then {
                         [_grp] call _fnc_quiesce;
                         _grp setVariable ["ALiVE_mil_ato_calmHome", true, false];
                     } else {
