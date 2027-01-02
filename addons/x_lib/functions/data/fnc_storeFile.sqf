@@ -110,9 +110,18 @@ private _fnc_later = {
 // A store as text that reads back exactly with parseSimpleArray. It is str, except for numbers: str keeps six figures,
 // so a position of 11619.867 came back as 11619.9, and a quarter of the numbers in a real campaign save changed. Any
 // number str would change is written with as many decimals as it needs to read back the same (1% more text).
+// The game holds no text over 10,000,000 letters: joining more gives an error and nothing, and a copy with that part
+// missing would still have gone out. _textTooLong says it happened.
+private _textTooLong = false;
 private _fnc_exactText = {
     if (isNil "_this") exitWith { "any" };
-    if (_this isEqualType []) exitWith { "[" + ((_this apply { if (isNil "_x") then { "any" } else { _x call _fnc_exactText } }) joinString ",") + "]" };
+    if (_this isEqualType []) exitWith {
+        if (_textTooLong) exitWith { "any" };
+        private _parts = _this apply { if (isNil "_x") then { "any" } else { _x call _fnc_exactText } };
+        private _joined = _parts joinString ",";
+        if (isNil "_joined" || {_joined == "" && {_parts isNotEqualTo []}}) exitWith { _textTooLong = true; "any" };
+        "[" + _joined + "]"
+    };
     if (_this isEqualTypeAny ["", true]) exitWith { str _this };
     // parseSimpleArray reads only numbers, text, true/false, arrays and any: a side goes as a marked text the restore
     // turns back into the side, and a group, object or the like (gone by the next mission anyway) as any. Written as
@@ -343,7 +352,7 @@ switch (_op) do {
             [_s, _changed]
         };
 
-        // the whole file through the mod, 8,000 letters a call; the parts are joined once at the end
+        // the start of the file through the mod, 8,000 letters a call
         private _fnc_read = {
             params ["_file", ["_upTo", 1e9]];
             private _parts = [];
@@ -371,6 +380,7 @@ switch (_op) do {
             private _file = _x;
             // the first two lines say which mission's save it is
             ([_file, 400] call _fnc_read) params ["_err", "_head"];
+            private _head0 = _head;
             (_head call _fnc_clean) params ["_head", "_edited"];
             private _lines = _head splitString _nl;
             private _for = "";
@@ -390,8 +400,60 @@ switch (_op) do {
                     ["[ALiVE Data] Restore: the backup file %1 was left as it is: it is for %2, and this mission is %3", _file, str _for, str _mission] call ALiVE_fnc_dump;
                 };
                 default {
-                    ([_file] call _fnc_read) params ["_err2", "_all"];
-                    _all = (_all call _fnc_clean) select 0;
+                    // Read name by name: the whole file joined into one text failed over 10,000,000 letters, the most the game
+                    // holds, so only one name's text has to fit. _buf holds what is read and not yet used
+                    private _crlf = _edited && {("ALIVE-SAVE-BACKUP 1" + toString [13, 10]) in ([_head0, 0, 24] call _fnc_cut)};
+                    private _err2 = "";
+                    private _buf = "";
+                    private _hold = "";
+                    private _first = true;
+                    private _eof = false;
+                    private _total = -1;
+                    // the place in the file as millions and the rest: one number is exact only up to 16,777,216
+                    private _hi = 0;
+                    private _lo = 0;
+                    private _fnc_next = {
+                        private _read = _hi * 1e6 + _lo;
+                        if (_total >= 0 && {_total < 16777216} && {_read >= _total}) exitWith { _eof = true; "" };
+                        private _place = if (_hi > 0) then { (str _hi) + (((1e6 + _lo) toFixed 0) select [1]) } else { _lo toFixed 0 };
+                        private _r = "alive_wr" callExtension ["restoreRead", [_file, _place, 8000]];
+                        private _p = if ((_r param [2, 1]) == 0 && {((_r param [0, ""]) select [0, 1]) == "["}) then { parseSimpleArray (_r select 0) } else { [] };
+                        if (count _p < 3 || {(_p select 1) <= 0}) exitWith {
+                            // (past 16,777,216 the total is rounded, so the end can be a few letters off)
+                            if (_total >= 0 && {_read >= _total - 4}) then { _eof = true } else {
+                                _err2 = format ["the War Room mod could not read it at letter %1 (%2)", _place, (_r param [0, ""]) select [0, 200]];
+                            };
+                            ""
+                        };
+                        _lo = _lo + (_p select 1);
+                        while { _lo >= 1e6 } do { _lo = _lo - 1e6; _hi = _hi + 1 };
+                        _total = _p select 2;
+                        private _s = _p select 0;
+                        if (_first) then { _first = false; if (([_s, 0, 1] call _fnc_cut) == toString [65279]) then { _s = [_s, 1, 1e6] call _fnc_cut } };
+                        if (_crlf) then {
+                            // a CR at the end of a piece can belong to an LF at the start of the next
+                            _s = _hold + _s;
+                            _hold = "";
+                            private _n = _s call _fnc_len;
+                            if (([_s, _n - 1, 1] call _fnc_cut) == toString [13]) then { _hold = toString [13]; _s = [_s, 0, _n - 1] call _fnc_cut };
+                            _s = _s regexReplace ["\r\n", toString [10]];
+                        };
+                        _s
+                    };
+                    // reads on until _buf holds at least this many letters, or the file ends
+                    private _fnc_fill = {
+                        private _need = _this;
+                        private _have = _buf call _fnc_len;
+                        if (_have >= _need) exitWith {};
+                        private _got = [_buf];
+                        while { _have < _need && {!_eof} && {_err2 == ""} } do {
+                            private _s = [] call _fnc_next;
+                            _got pushBack _s;
+                            _have = _have + (_s call _fnc_len);
+                        };
+                        _buf = _got joinString "";
+                        if (isNil "_buf") then { _buf = ""; _err2 = "a part of it is longer than the game can hold in one text (10 million letters)" };
+                    };
                     if (_edited) then {
                         ["[ALiVE Data] Restore: the backup file %1 was changed by an editor (Windows line endings or a byte-order mark), so it was read with those taken out. Next time copy the downloaded file into the restore folder without opening it", _file] call ALiVE_fnc_dump;
                     };
@@ -400,23 +462,26 @@ switch (_op) do {
                     private _cleaned = [];
                     private _why = _err2;
                     if (_why == "") then {
-                        private _size = _all call _fnc_len;
-                        // past the two header lines
-                        private _at = ([_all, _nl, 0] call _fnc_find) + 1;
-                        if (_at > 0) then { _at = ([_all, _nl, _at] call _fnc_find) + 1 };
-                        // the next line, or nil with no line break before the end
+                        // the next line, or nil with no line break before the end (or within 100,000 letters: no line of a backup
+                        // is that long)
                         private _line = {
-                            private _e = [_all, _nl, _at] call _fnc_find;
-                            if (_at <= 0 || {_e < 0}) exitWith { nil };
-                            private _l = [_all, _at, _e - _at] call _fnc_cut;
-                            _at = _e + 1;
+                            private _e = -1;
+                            while { _e = [_buf, _nl, 0] call _fnc_find; _e < 0 && {!_eof} && {_err2 == ""} && {(_buf call _fnc_len) < 100000} } do {
+                                ((_buf call _fnc_len) + 1) call _fnc_fill;
+                            };
+                            if (_e < 0) exitWith { nil };
+                            private _l = [_buf, 0, _e] call _fnc_cut;
+                            _buf = [_buf, _e + 1, _buf call _fnc_len] call _fnc_cut;
                             _l
                         };
+                        // past the two header lines
+                        call _line;
+                        call _line;
                         private _done = false;
                         while { !_done && {_why == ""} } do {
                             private _l = call _line;
                             switch (true) do {
-                                case (isNil "_l"): { _why = "it ends without its END line" };
+                                case (isNil "_l"): { _why = if (_err2 != "") then { _err2 } else { "it ends without its END line" } };
                                 case (_l == "END"): { _done = true };
                                 case (([_l, "NAME ", 0] call _fnc_find) != 0): { _why = format ["a line reads %1 where a NAME was expected", str ([_l, 0, 60] call _fnc_cut)] };
                                 default {
@@ -424,9 +489,15 @@ switch (_op) do {
                                     private _len = call _line;
                                     if (isNil "_len" || {([_len, "LENGTH ", 0] call _fnc_find) != 0}) exitWith { _why = format ["%1 has no LENGTH line", _name] };
                                     private _n = parseNumber ([_len, 7, 99] call _fnc_cut);
-                                    if (_n <= 0 || {_at + _n > _size}) exitWith { _why = format ["%1 is cut short (%2 letters said, %3 left)", _name, _n, _size - _at] };
-                                    private _text = [_all, _at, _n] call _fnc_cut;
-                                    _at = _at + _n + 1;
+                                    if (_n > 9999990) exitWith { _why = format ["%1 is %2 letters long, and the game can't hold more than 10 million in one text", _name, _n toFixed 0] };
+                                    _n call _fnc_fill;
+                                    if (_err2 != "") exitWith { _why = _err2 };
+                                    private _left = _buf call _fnc_len;
+                                    if (_n <= 0 || {_n > _left}) exitWith { _why = format ["%1 is cut short (%2 letters said, %3 left)", _name, _n toFixed 0, _left toFixed 0] };
+                                    private _text = [_buf, 0, _n] call _fnc_cut;
+                                    _buf = [_buf, _n + 1, _left] call _fnc_cut;
+                                    // the line break after the text, when it was not read yet
+                                    if (_n == _left) then { 1 call _fnc_fill; _buf = [_buf, 1, _buf call _fnc_len] call _fnc_cut };
                                     // most names hold a store; a few hold plain text or a number, so the text is read as the
                                     // one item of an array, and anything that does not read back as exactly one item is a fault
                                     private _v = if (_text call _fnc_odd) then { nil } else { [_text] call _fnc_readBack };
@@ -466,7 +537,7 @@ switch (_op) do {
                     ["flush"] call ALiVE_fnc_storeFile;
                     private _used = "alive_wr" callExtension ["restoreUsed", [_file]];
                     ["[ALiVE Data] Restore: the save was put back from the War Room backup file %1 (%2): %3 name(s), %4 letters; %5. The file was %6",
-                        _file, (_lines param [1, ""]) select [0, 200], count _stores, _all call _fnc_len, (_stores apply { _x select 0 }) joinString ", ",
+                        _file, (_lines param [1, ""]) select [0, 200], count _stores, (_hi * 1e6 + _lo) toFixed 0, (_stores apply { _x select 0 }) joinString ", ",
                         if ((_used param [0, ""]) == "0") then { "marked used, so it is not put back again" } else { format ["NOT marked used (%1): take it out of the restore folder, or it goes in again at the next start", (_used param [0, ""]) select [0, 200]] }] call ALiVE_fnc_dump;
                 };
             };
@@ -611,9 +682,11 @@ switch (_op) do {
         private _chunks = [];
         private _chars = 0;
         private _sizes = [];
+        private _tooLongName = "";
         {
             _x params ["_name", "_value"];
             private _text = _value call _fnc_exactText;
+            if (_textTooLong) exitWith { _tooLongName = _name };
             // a large save takes a while to write: the War Room mod keeps holding off meanwhile
             ["busyMore"] call ALiVE_fnc_storeFile;
             // forceUnicode holds only in the scope it is set in, so it is set again in each: without it count and
@@ -624,6 +697,9 @@ switch (_op) do {
             _sizes pushBack [_len, _name];
             for "_p" from 0 to ((ceil (_len / _chunk) max 1) - 1) do { forceUnicode 1; _chunks pushBack [_name, _text select [_p * _chunk, _chunk]] };
         } forEach _stores;
+        if (_tooLongName != "") exitWith {
+            ["[ALiVE Data] The save is too big for a War Room backup copy: %1 alone is over 10 million characters, more than the game can hold in one text, so none was sent. The save on this server is not affected", _tooLongName] call ALiVE_fnc_dump;
+        };
         if (_chunks isEqualTo []) exitWith {};
         private _parts = count _chunks;
         if (_parts > 200) exitWith {
