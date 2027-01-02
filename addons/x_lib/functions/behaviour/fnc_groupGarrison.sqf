@@ -97,6 +97,14 @@ if !(isNil "_profileID") then {
 
 if (count _units < 2) exitwith {};
 
+// Men held on a tower floor since they spawned (ALIVE_fnc_profileEntity, spawn) are this garrison's from here on. They are let
+// go first, so those who walk to their posts can, and each is held again once he is on his post.
+private _floorHeld = _units select { _x getVariable ["ALiVE_floorHeld", false] };
+if (_floorHeld isNotEqualTo []) then {
+    _group setVariable ["ALiVE_floorGarrison", true];
+    [objNull, "releaseGarrisonHold", _floorHeld] call ALIVE_fnc_profileEntity;
+};
+
 // A post at a roadblock is remembered on the man, and ALIVE_fnc_removeComposition lets him go by it. Sent to a new
 // place he has left it, and only a new post at a roadblock sets it again. A lone man above keeps his: he is sent nowhere.
 { _x setVariable ["ALiVE_garrisonSpot", nil] } forEach _units;

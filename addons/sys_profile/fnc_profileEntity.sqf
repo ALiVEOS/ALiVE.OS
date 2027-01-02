@@ -589,6 +589,7 @@ switch(_operation) do {
                 if (_x getVariable ["ALiVE_garrisonHeld", false]) then {
                     _heldGone = _heldGone + 1;
                     _x setVariable ["ALiVE_garrisonHeld", false, true];
+                    _x setVariable ["ALiVE_floorHeld", nil];
                     if (local _x) then {
                         _x enableAI "PATH";
                         _x setUnitPos "AUTO";
@@ -1781,6 +1782,7 @@ switch(_operation) do {
                             _unitPosition = _floorSpots param [_forEachIndex - 1, _position];
                             _unit setPosATL _unitPosition;
                             _unit setVariable ["ALiVE_garrisonHeld", true, true];
+                            _unit setVariable ["ALiVE_floorHeld", true]; // held by this spawn, not by a garrison order
                             doStop _unit;
                             _unit disableAI "PATH";
                         } else {
@@ -1858,23 +1860,63 @@ switch(_operation) do {
             // them go too: with his men held, the leader of a group given one stood on the floor and the group
             // never moved
             if (_onFloor) then {
-                [_group, +_position] spawn {
-                    params ["_g", "_at"];
+                [_logic, _group, +_position, _units select { _x getVariable ["ALiVE_floorHeld", false] }] spawn {
+                    params ["_profile", "_g", "_at", "_held"];
                     sleep 5;
+                    // The hold lives on the machine that owns the man. Taken over by a headless client they could walk again,
+                    // and went over the edge of the tower to their deaths: each is stopped again there, as a garrison's men are
+                    {
+                        if (alive _x && {!(_x getVariable ["ALiVE_garrisonLocalEH", false])}) then {
+                            _x setVariable ["ALiVE_garrisonLocalEH", true];
+                            private _owners = [[clientOwner], (entities "HeadlessClient_F") select { isPlayer _x } apply { owner _x }] select isServer;
+                            [_x, ["Local", { params ["_u", "_isLocal"]; if (_isLocal && {_u getVariable ["ALiVE_garrisonHeld", false]}) then { doStop _u; _u disableAI "PATH" } }]] remoteExecCall ["addEventHandler", ([2] + _owners) arrayIntersect ([2] + _owners)];
+                        };
+                    } forEach _held;
                     private _wps = if (isNull _g) then { [] } else { [count (waypoints _g), currentWaypoint _g] };
                     waitUntil {
                         sleep 5;
-                        isNull _g || {((units _g) findIf { alive _x && {_x getVariable ["ALiVE_garrisonHeld", false]} }) < 0}
+                        isNull _g || {(_held findIf { alive _x && {group _x == _g} && {_x getVariable ["ALiVE_floorHeld", false]} }) < 0}
                             || {((getPosATL (leader _g)) distance2D _at) > 15}
                             || {[count (waypoints _g), currentWaypoint _g] isNotEqualTo _wps}
                     };
-                    if (!isNull _g) then {
+                    if (isNull _g) exitWith {};
+                    if ((_held findIf { alive _x && {group _x == _g} && {_x getVariable ["ALiVE_floorHeld", false]} }) > -1) exitWith {
                         // a leader stopped with his men stays stopped through their doFollow: a move to where he
-                        // stands ends it, and he takes the group on to its waypoint
+                        // stands ends it, and he takes the group on to its waypoint. On his own machine, as a headless
+                        // client may have the group by now
                         private _l = leader _g;
-                        if (alive _l && {local _l} && {currentCommand _l == "STOP"}) then { _l doMove (getPosATL _l) };
-                        [objNull, "releaseGarrisonHold", (units _g) select { _x getVariable ["ALiVE_garrisonHeld", false] }] call ALIVE_fnc_profileEntity;
+                        private _fnc_unstop = { if (alive _this && {currentCommand _this == "STOP"}) then { _this doMove (getPosATL _this) } };
+                        if (local _l) then { _l call _fnc_unstop } else { [_l, _fnc_unstop] remoteExecCall ["call", _l] };
+                        [objNull, "releaseGarrisonHold", _held select { _x getVariable ["ALiVE_floorHeld", false] }] call ALIVE_fnc_profileEntity;
                     };
+
+                    // An order has let them go since, and if it was a garrison's they are on its posts now. This used to let them all go
+                    // as soon as the leader was on a post 15 m off, or the group's waypoints changed in any way, as they can
+                    // when a headless client takes it. Only a new waypoint from outside ALiVE (Zeus, a mission script) lets
+                    // them go here: the waypoints of the group's own profile, a patrol's for example, and a building search's
+                    // regroup point don't count.
+                    private _known = (waypoints _g) apply { waypointPosition _x };
+                    private _ordered = false;
+                    private _seatedBy = time + 60; // the garrison looks for its posts first, and until then nobody is held or walking to one
+                    waitUntil {
+                        sleep 5;
+                        // the game keeps a first waypoint of its own where the leader stands, and it moves when another man leads
+                        if (_known isNotEqualTo [] && {waypoints _g isNotEqualTo []}) then {
+                            private _first = waypointPosition [_g, 0];
+                            if ((_first distance2D leader _g) < 10) then { _known pushBack _first };
+                        };
+                        {
+                            private _p = waypointPosition _x;
+                            private _does = (waypointStatements _x) joinString " ";
+                            if (_p isNotEqualTo [0,0,0] && {(_known findIf { (_x distance2D _p) < 1 }) < 0}
+                                && {_does find "_disableSimulation" < 0} && {_does find "unitReady" < 0}
+                                && {(((_profile select 2) param [16, []]) findIf { (([_x, "position", [0,0,0]] call ALIVE_fnc_hashGet) distance2D _p) < (([_x, "radius", 0] call ALIVE_fnc_hashGet) max 0) + 5 }) < 0}) exitWith { _ordered = true };
+                        } forEach (waypoints _g);
+                        isNull _g || {_ordered}
+                            || {time > _seatedBy && {(_g getVariable ["ALiVE_garrisonWalks", 0]) <= 0} && {((units _g) findIf { alive _x && {_x getVariable ["ALiVE_garrisonHeld", false]} }) < 0}}
+                    };
+                    // through the profile, so that the leader and the men on a building patrol are freed as well
+                    if (_ordered && {!isNull _g} && {(_profile select 2 select 13) isEqualTo _g}) then { [_profile, "releaseGarrisonHold"] call ALIVE_fnc_profileEntity };
                 };
             };
 
