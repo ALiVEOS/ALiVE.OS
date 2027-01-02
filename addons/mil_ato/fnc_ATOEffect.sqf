@@ -1229,6 +1229,7 @@ switch(_operation) do {
             params ["_g"];
             if (isNull _g) exitWith {};
             _g setBehaviour "AWARE";
+            _g setVariable ["ALiVE_mil_ato_calmHome", nil, false];
             _g setVariable ["ALiVE_mil_ato_heldFire", nil, false];
             _g setCombatMode "YELLOW";
             {
@@ -1645,6 +1646,19 @@ switch(_operation) do {
                         if ((_obj getVariable ["ALiVE_mil_ato_bombGuard", -1]) >= 0) then { _obj setVariable ["ALiVE_mil_ato_bombGuardUntil", time + 1800, false] };
                     } else {
                         [_obj, (_extra param [1, ""]) in ["Strike", "CAS", "CAP", "DCA"] && {_state in ["LAUNCHING", "ENROUTE", "ON_STATION"]}] call _fnc_guardBombs;
+                    };
+                };
+
+                // A plane sent home from a fight stayed in COMBAT, turned back to its target and circled 20 to 30 km from
+                // home. Calmed as for a landing it turns for home within 20 s and still defends itself against missiles.
+                // With every tick's orders, as the engine turns the fight back on by itself. A new sortie ends the calm.
+                if (_obj isKindOf "Plane") then {
+                    private _state = _extra param [2, ""];
+                    if (_state isEqualTo "RTB") then {
+                        [_grp] call _fnc_quiesce;
+                        _grp setVariable ["ALiVE_mil_ato_calmHome", true, false];
+                    } else {
+                        if (_state in ["LAUNCHING", "ENROUTE", "ON_STATION"] && {_grp getVariable ["ALiVE_mil_ato_calmHome", false]}) then { [_grp] call _fnc_unquiesce };
                     };
                 };
 
