@@ -1918,6 +1918,40 @@ switch(_operation) do {
             // create vehicle assignments from profile vehicle assignments
 
             [_vehicleAssignments, _logic] call ALIVE_fnc_profileVehicleAssignmentsToVehicleAssignments;
+
+            // back into the seats its men had at the save in vehicles that aren't the group's own. Once, and only while the
+            // group is still beside the vehicle: one that has moved on since the load goes on without it.
+            private _rideSeats = [_logic, "rideSeats", []] call ALIVE_fnc_hashGet;
+            if (_rideSeats isNotEqualTo []) then {
+                [_logic, "rideSeats", []] call ALIVE_fnc_hashSet;
+                [+_units, _rideSeats] spawn {
+                    params ["_men", "_rides"];
+                    {
+                        _x params ["_type", "_at", "_seats"];
+                        if ((_men findIf { alive _x && {(_x distance2D _at) < 60} }) < 0) then { continue };
+                        private _ride = objNull;
+                        private _t = time;
+                        // the vehicle may come a little later, and is held still until the ground under it has settled
+                        waitUntil {
+                            sleep 1;
+                            _ride = ((_at nearObjects [_type, 15]) select { alive _x && {typeOf _x == _type} }) param [0, objNull];
+                            (!isNull _ride && {simulationEnabled _ride}) || {time - _t > 45}
+                        };
+                        if (isNull _ride) then { continue };
+                        {
+                            _x params ["_index", "_role", "_cargo", "_turret"];
+                            private _man = _men param [_index, objNull];
+                            if (!isNull _man && {alive _man} && {isNull objectParent _man} && {(_man distance2D _ride) < 60}) then {
+                                switch (true) do {
+                                    case (_role == "driver"): { if (isNull driver _ride) then { [_man, _ride] remoteExecCall ["moveInDriver", _man] } };
+                                    case (_turret isNotEqualTo []): { if (isNull (_ride turretUnit _turret)) then { [_man, [_ride, _turret]] remoteExecCall ["moveInTurret", _man] } };
+                                    default { if ((_ride emptyPositions "cargo") > 0) then { [_man, [_ride, _cargo]] remoteExecCall ["moveInCargo", _man] } };
+                                };
+                            };
+                        } forEach _seats;
+                    } forEach _rides;
+                };
+            };
             
             // create waypoints from profile waypoints
 

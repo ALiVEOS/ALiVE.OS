@@ -1283,6 +1283,25 @@ switch(_operation) do {
                         if (_livePlace isNotEqualTo []) then {
                             { [_exportProfile, _x, +_livePlace] call ALIVE_fnc_hashSet } forEach ["position", "despawnPosition"];
                         };
+                        // Men who got into a vehicle during play that isn't their group's own (an empty tank, a player's
+                        // truck): which seat each has, or they come back on foot beside it. Their own vehicles are in the
+                        // assignments. [[vehicle class, its place, [[man, role, cargo index, turret], ...]], ...]
+                        private _rideSeats = [];
+                        private _ownRides = (_profile select 2 select 7) select 1;
+                        {
+                            private _man = _x;
+                            private _ride = if (_man isEqualType objNull) then { objectParent _man } else { objNull };
+                            if (!isNull _ride && {alive _man} && {!((_ride getVariable ["profileID", ""]) in _ownRides)} && {([_man] call _fnc_livePlace) isNotEqualTo []}) then {
+                                private _crewRow = (fullCrew _ride) select { (_x select 0) isEqualTo _man };
+                                if (_crewRow isNotEqualTo []) then {
+                                    private _at = getPosATL _ride;
+                                    private _seat = [_forEachIndex, toLower (_crewRow select 0 select 1), _crewRow select 0 select 2, _crewRow select 0 select 3];
+                                    private _known = _rideSeats findIf { (_x select 1) isEqualTo _at };
+                                    if (_known < 0) then { _rideSeats pushBack [typeOf _ride, _at, [_seat]] } else { (_rideSeats select _known select 2) pushBack _seat };
+                                };
+                            };
+                        } forEach (_profile select 2 select 21);
+                        if (_rideSeats isNotEqualTo [] || {"rideSeats" in (_exportProfile select 1)}) then { [_exportProfile, "rideSeats", _rideSeats] call ALIVE_fnc_hashSet };
                     };
 
                     _ranks = _profile select 2 select 20;
@@ -1941,6 +1960,23 @@ switch(_operation) do {
                     // while a fire mission was in flight
                     if("ALiVE_artyHold" in (_profile select 1)) then {
                         [_profileEntity, "ALiVE_artyHold", [_profile,"ALiVE_artyHold"] call ALIVE_fnc_hashGet] call ALIVE_fnc_hashSet;
+                    };
+
+                    // the seats its men had in vehicles that aren't the group's own, taken again when it spawns there
+                    if ("rideSeats" in (_profile select 1)) then {
+                        private _rideSeats = [_profile, "rideSeats"] call ALIVE_fnc_hashGet;
+                        if (_rideSeats isEqualType [] && {_rideSeats isNotEqualTo []}) then {
+                            // numbers can come back from a database as text
+                            private _fnc_number = { if (_this isEqualType "") then { parseNumber _this } else { _this } };
+                            _rideSeats = _rideSeats apply {
+                                _x params ["_type", "_at", "_men"];
+                                [_type, _at apply { _x call _fnc_number }, _men apply {
+                                    _x params ["_index", "_role", "_cargo", "_turret"];
+                                    [_index call _fnc_number, _role, _cargo call _fnc_number, _turret apply { _x call _fnc_number }]
+                                }]
+                            };
+                            [_profileEntity, "rideSeats", _rideSeats] call ALIVE_fnc_hashSet;
+                        };
                     };
 
                     // the post a Garrison Obj. group holds, so it garrisons from the module after a
