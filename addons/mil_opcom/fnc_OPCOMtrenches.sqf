@@ -292,7 +292,9 @@ switch (_operation) do {
         _set = _set select { !(_arid && {_x getOrDefault ["aridSkip", false]}) };
         private _clsOf = { params ["_pc"]; private _ac = _pc getOrDefault ["aridClass", ""]; [_pc get "class", _ac] select (_arid && {_ac != ""}) };
         // a fitted piece is measured once: its long side runs along the line, a step a little under its length, its
-        // inner edge on the wall
+        // inner edge on the wall. The list is shared by every trench: two dug at the same moment both added half the
+        // piece's width, and the earth stood that much too far out in every later trench as well. So the check and the
+        // change are one step
         {
             if ((_x getOrDefault ["fit", false]) && {!(_x getOrDefault ["fitted", false])}) then {
                 private _tmp = createSimpleObject [_x get "class", [0, 0, 0], true];
@@ -301,11 +303,14 @@ switch (_operation) do {
                 private _sx = ((_bb select 1) select 0) - ((_bb select 0) select 0);
                 private _sy = ((_bb select 1) select 1) - ((_bb select 0) select 1);
                 private _wide = (_sx min _sy) / 2;
-                _x set ["step", ((_sx max _sy) * 0.6) max 1];   // the ends are rounded: 0.92 left gaps between pieces (TRF 11 Dec)
-                _x set ["across", (_x get "across") + _wide];
-                _x set ["heightAt", (_x get "heightAt") + _wide];
-                _x set ["longY", _sy > _sx];
-                _x set ["fitted", true];
+                isNil {
+                    if (_x getOrDefault ["fitted", false]) exitWith {};
+                    _x set ["step", ((_sx max _sy) * 0.6) max 1];   // the ends are rounded: 0.92 left gaps between pieces (TRF 11 Dec)
+                    _x set ["across", (_x get "across") + _wide];
+                    _x set ["heightAt", (_x get "heightAt") + _wide];
+                    _x set ["longY", _sy > _sx];
+                    _x set ["fitted", true];
+                };
             };
         } forEach _set;
         // a piece spaced by its own length: the class used here is measured (once per class), so the tan sandbags,
