@@ -51,6 +51,7 @@ cover - [unit] how much of him grass and bushes hide, 0 to 1
 man - [unit] look at one man and set or restore his value
 share - [changes] changes of other machines' men: [[unit, value], ...]. The server takes them only from the machine
     that runs the man, and never a value above his own; the headless clients take them only from the server
+shots - [men] men of other machines who have just fired, so that the AI groups here don't lose them. Passed on like share
 catch up - on the server, asked by a headless client when it starts: send it every lowered value there is, so that one that
     joins late or comes back doesn't go by old ones
 restore - [unit] give a man his own value back
@@ -76,6 +77,8 @@ Jman
 #define RUN_SQR 6.25
 // seconds after a shot before cover counts again
 #define FIRED_FOR 8
+// while he goes on firing, the other machines are told again after this many seconds
+#define TELL_AFTER 4
 // the clutter models are taller than what a player sees standing up
 #define GRASS_SCALE 0.6
 #define PLANT_RADIUS 3
@@ -89,8 +92,11 @@ Jman
 #define LOSE_NEAR 25
 #define LOSE_FOR 8
 #define OPEN_RANGE 150
+// which machine a call came from. The engine names a player's machine but never a headless client, so that one sends its
+// own number along, and the server takes the number only if it is a headless client's
+#define SENDER (if (isRemoteExecuted && {remoteExecutedOwner > 0}) then { remoteExecutedOwner } else { [clientOwner, _claimed] select (isServer && {((entities "HeadlessClient_F") findIf { owner _x == _claimed }) > -1}) })
 
-params [["_operation", "", [""]], ["_args", [], [[]]]];
+params [["_operation", "", [""]], ["_args", [], [[]]], ["_claimed", -1, [0]]];
 
 private _result = nil;
 
@@ -108,9 +114,15 @@ switch (_operation) do {
         if (isNil "ALiVE_AIC_aside") exitWith {};
         if (ALiVE_AIC_changes isNotEqualTo []) then {
             if (isServer) then { ["share", [ALiVE_AIC_changes]] call ALiVE_fnc_AIConcealment } else {
-                ["share", [ALiVE_AIC_changes]] remoteExecCall ["ALiVE_fnc_AIConcealment", 2];
+                ["share", [ALiVE_AIC_changes], clientOwner] remoteExecCall ["ALiVE_fnc_AIConcealment", 2];
             };
             ALiVE_AIC_changes = [];
+        };
+        if (ALiVE_AIC_shots isNotEqualTo []) then {
+            if (isServer) then { ["shots", [ALiVE_AIC_shots]] call ALiVE_fnc_AIConcealment } else {
+                ["shots", [ALiVE_AIC_shots], clientOwner] remoteExecCall ["ALiVE_fnc_AIConcealment", 2];
+            };
+            ALiVE_AIC_shots = [];
         };
         private _aside = ALiVE_AIC_aside isNotEqualTo [] || {ALiVE_AIC_here isNotEqualTo []};
         if (_aside && {isNil "ALiVE_AIC_said"}) then {
@@ -225,6 +237,11 @@ switch (_operation) do {
             _unit setVariable ["ALiVE_AIC_eh", _unit addEventHandler ["FiredMan", {
                 params ["_unit"];
                 _unit setVariable ["ALiVE_AIC_fired", time + FIRED_FOR];
+                // the AI groups he fires at may be run by another machine, and that one doesn't see his shots by itself
+                if (isMultiplayer && {ALiVE_foliageLosing} && {time >= (_unit getVariable ["ALiVE_AIC_toldAt", 0])}) then {
+                    _unit setVariable ["ALiVE_AIC_toldAt", time + TELL_AFTER];
+                    ALiVE_AIC_shots pushBack _unit;
+                };
                 if (!isNil {_unit getVariable STATE}) then { ["restore", [_unit]] call ALiVE_fnc_AIConcealment };
             }]];
         };
@@ -345,7 +362,7 @@ switch (_operation) do {
 
     case "share": {
         _args params [["_changes", [], [[]]]];
-        private _from = if (isRemoteExecuted) then { remoteExecutedOwner } else { clientOwner };
+        private _from = SENDER;
         if (!isServer && {_from != 2}) exitWith {};
         private _taken = _changes select {
             _x params [["_unit", objNull, [objNull]], ["_value", -1, [0]]];
@@ -358,9 +375,22 @@ switch (_operation) do {
         if (_others isNotEqualTo []) then { ["share", [_taken]] remoteExecCall ["ALiVE_fnc_AIConcealment", _others] };
     };
 
+    case "shots": {
+        _args params [["_men", [], [[]]]];
+        private _from = SENDER;
+        if (!isServer && {_from != 2}) exitWith {};
+        private _taken = _men select {
+            _x isEqualType objNull && {!isNull _x} && {!isServer || {owner _x == _from} || {_from == clientOwner && {local _x}}}
+        };
+        { if (!local _x) then { _x setVariable ["ALiVE_AIC_fired", time + FIRED_FOR] } } forEach _taken;
+        if (!isServer || {_taken isEqualTo []}) exitWith {};
+        private _others = ((entities "HeadlessClient_F") apply { owner _x }) - [0, 2, _from];
+        if (_others isNotEqualTo []) then { ["shots", [_taken]] remoteExecCall ["ALiVE_fnc_AIConcealment", _others] };
+    };
+
     case "catch up": {
-        if (!isServer || {!isRemoteExecuted}) exitWith {};
-        private _to = remoteExecutedOwner;
+        private _to = SENDER;
+        if (!isServer || {_to == clientOwner}) exitWith {};
         private _lowered = [];
         {
             private _now = _x getUnitTrait TRAIT;
@@ -456,7 +486,7 @@ switch (_operation) do {
         ALiVE_AIC_strength = switch (_strength) do { case "LOW": { 0.5 }; case "HIGH": { 0.85 }; default { 0.7 } };
 
         // a group's hand-over uses these too
-        if (isNil "ALiVE_AIC_low") then { ALiVE_AIC_low = []; ALiVE_AIC_men = []; ALiVE_AIC_changes = [] };
+        if (isNil "ALiVE_AIC_low") then { ALiVE_AIC_low = []; ALiVE_AIC_men = []; ALiVE_AIC_changes = []; ALiVE_AIC_shots = [] };
         if (!isNil "ALiVE_AIC_handler") exitWith {};
 
         // the loaded add-ons that do their work on this kind of machine: [name, its switch, that unset, for everyone, its setting for whom]
@@ -481,7 +511,7 @@ switch (_operation) do {
         ALiVE_AIC_sweepAt = 0;
         ALiVE_AIC_out = [];
         ALiVE_AIC_handler = [{ ["tick"] call ALiVE_fnc_AIConcealment }, 0.1, []] call CBA_fnc_addPerFrameHandler;
-        if (!isServer && {!hasInterface}) then { ["catch up"] remoteExecCall ["ALiVE_fnc_AIConcealment", 2] };
+        if (!isServer && {!hasInterface}) then { ["catch up", [], clientOwner] remoteExecCall ["ALiVE_fnc_AIConcealment", 2] };
         if (hasInterface) then {
             ["unit", { params ["_new", "_old"]; ["respawned", [_new, _old]] call ALiVE_fnc_AIConcealment }] call CBA_fnc_addPlayerEventHandler;
         };
