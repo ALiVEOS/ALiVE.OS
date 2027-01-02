@@ -9532,8 +9532,8 @@ switch(_operation) do {
 
                                     // Departure constraint: objective must be in the supply
                                     // network (HQ node, or prior delivery with surviving units).
-                                    // This always correctly selects HQ as departure at mission
-                                    // start since it is the only network node.
+                                    // At mission start that is the objective the HQ stands on or
+                                    // beside; with none that near, see _fromSupplyPoint below.
                                     private _inNetwork = false;
                                     if (!isNil "ALIVE_ML_supplyNetwork") then {
                                         private _nodes = [ALIVE_ML_supplyNetwork, _eventFaction, []] call ALIVE_fnc_hashGet;
@@ -9586,6 +9586,35 @@ switch(_operation) do {
                                 private _destPos2      = if (!isNil "_destObjective")      then { [_destObjective,      "center"] call ALIVE_fnc_hashGet } else { [] };
                                 private _minSeparation = if (count _heldObjectives <= 2) then { 0 } else { 500 };
                                 private _validPair = (count _departurePos2 > 0) && { count _destPos2 > 0 } && { _departurePos2 distance2D _destPos2 > _minSeparation };
+
+                                // No held objective within 500 m of a supply point, or only the destination itself: nothing
+                                // could leave, and the delivery waited 100 rounds (15 to 17 minutes) and then went by road.
+                                // It flies from the supply point it is anchored to, where the road convoy sets off too, unless
+                                // that is at sea or an enemy group is within 300 m: then it waits as before.
+                                private _fromSupplyPoint = false;
+                                if (!_validPair && {count _destPos2 > 0} && {!surfaceIsWater _reinforcementPosition}
+                                    && {_reinforcementPosition distance2D _destPos2 > _minSeparation}) then {
+                                    ([_side] call ALiVE_fnc_getSideAllegiances) params [["_spEnemySides", [], [[]]]];
+                                    private _spEnemies = ([_reinforcementPosition, 300, [_spEnemySides, "entity"], true] call ALIVE_fnc_getNearProfiles) select {
+                                        ([_x, "unitCount", 0] call ALIVE_fnc_hashGet) > 0
+                                    };
+                                    if (_spEnemies isEqualTo []) then {
+                                        _fromSupplyPoint = true;
+                                        _validPair = true;
+                                        // on the ground: a commander module's own height can be metres below it
+                                        _departurePos2 = [_reinforcementPosition select 0, _reinforcementPosition select 1, 0];
+                                        if !([_event, "supplyPointLogged", false] call ALIVE_fnc_hashGet) then {
+                                            [_event, "supplyPointLogged", true] call ALIVE_fnc_hashSet;
+                                            ["ML - HELI_INSERT: no held objective near a supply point to leave from, so event %1 flies from its supply point at %2",
+                                                _eventID, mapGridPosition _departurePos2] call ALiVE_fnc_dump;
+                                        };
+                                    } else {
+                                        if (_debug) then {
+                                            ["ML - HELI_INSERT: %1 enemy groups within 300 m of the supply point at %2, event %3 can't fly from there",
+                                                count _spEnemies, mapGridPosition _reinforcementPosition, _eventID] call ALiVE_fnc_dump;
+                                        };
+                                    };
+                                };
 
                                 if (_validPair) then {
                                     private _departurePos = _departurePos2;
@@ -9729,7 +9758,9 @@ switch(_operation) do {
                                     // the base the heli would spawn in view. Push the spawn position
                                     // out to at least 1500m from any player.
                                     if ([_remotePosition, 1000] call ALiVE_fnc_anyPlayersInRange > 0) then {
-                                        _remotePosition = [_remotePosition, 1500] call ALIVE_fnc_getPositionDistancePlayers;
+                                        // from a supply point (often a hub with players at it) on land only, and the supply point if nowhere is free
+                                        _remotePosition = [_remotePosition, 1500, 1, _fromSupplyPoint] call ALIVE_fnc_getPositionDistancePlayers;
+                                        if (_fromSupplyPoint && {count _remotePosition < 2}) then { _remotePosition = _departurePos };
                                         if (_debug) then {
                                             ["ML - HELI_INSERT: Spawn LZ too close to players, pushed to %1", _remotePosition] call ALiVE_fnc_dump;
                                         };
@@ -9745,7 +9776,7 @@ switch(_operation) do {
                                     };
 
                                 } else {
-                                    // Only one held objective or departure == destination - wait
+                                    // departure == destination, or a supply point nothing can fly from - wait
                                     private _heliBaseWaitIterations = _eventStateData param [3, 0]; if (isNil "_heliBaseWaitIterations" || typeName _heliBaseWaitIterations != "SCALAR") then { _heliBaseWaitIterations = 0; };
                                     _heliBaseWaitIterations = _heliBaseWaitIterations + 1;
                                     _eventStateData set [3, _heliBaseWaitIterations];
