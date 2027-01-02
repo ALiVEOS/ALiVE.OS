@@ -288,7 +288,8 @@ private _configPaths = [missionConfigFile >> "CfgFactionClasses", configFile >> 
 
 // ---- Filter state persistence (session-scoped via logic) ------------------
 private _filterStateKey = format ["%1_filterIdx", _consolidatedVar];
-private _filterIdx = 0;
+// The first time it opens the module, the picker shows the first tier that has factions, so a saved choice is on screen at once
+private _filterIdx = (_tierKeys findIf { (_perTier get _x) isNotEqualTo [] }) max 0;
 if (!isNull _logicObj) then {
     private _saved = _logicObj getVariable [_filterStateKey, nil];
     if (!isNil "_saved" && {typeName _saved == "SCALAR"}) then { _filterIdx = _saved };
