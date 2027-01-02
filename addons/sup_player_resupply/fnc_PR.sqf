@@ -3409,13 +3409,21 @@ switch(_operation) do {
 
                                     // STATIC OPTIONS ARE BLACKLIST OPTIONS
 
-                                    // attempt to get options by faction
-                                    _staticOptions = [ALIVE_factionDefaultResupplyGroupOptions,_faction,[]] call ALIVE_fnc_hashGet;
+                                    // attempt to get options by faction: the one being browsed, not the player's own. The list is by
+                                    // CfgGroups folder, and some factions keep their groups in a folder of another name
+                                    private _browsed = _selectedValue;
+                                    if (!isNil "ALIVE_factionCustomMappings" && {!(_browsed in (ALIVE_factionDefaultResupplyGroupOptions select 1))}) then {
+                                        private _owners = (ALIVE_factionCustomMappings select 1) select {
+                                            ([[ALIVE_factionCustomMappings, _x] call ALIVE_fnc_hashGet, "GroupFactionName", ""] call ALIVE_fnc_hashGet) isEqualTo _browsed
+                                        };
+                                        if (_owners isNotEqualTo []) then { _browsed = [_owners select 0, _faction] select (_faction in _owners) };
+                                    };
+                                    _staticOptions = [ALIVE_factionDefaultResupplyGroupOptions,_browsed,[]] call ALIVE_fnc_hashGet;
 
                                     // if no options found for the faction use side options
                                     if(count _staticOptions == 0) then {
                                         _staticOptions = [ALIVE_sideDefaultResupplyGroupOptions,_side] call ALIVE_fnc_hashGet;
-                                        ["Player Resupply", _faction, "resupply group options", _side] call ALiVE_fnc_reportVanillaFallback;
+                                        ["Player Resupply", _browsed, "resupply group options", _side] call ALiVE_fnc_reportVanillaFallback;
                                     };
 
                                     // Collect at a hub takes the convoy's list: the table has no entry for it, and the missing list
@@ -3494,10 +3502,29 @@ switch(_operation) do {
                                         _options = ["<< Back"];
                                         _values = ["<< Back"];
                                     } else {
-                                        _options = _groups select 2;
-                                        _options = ["<< Back"] + _options;
-                                        _values = _groups select 1;
-                                        _values = ["<< Back"] + _values;
+                                        _options = ["<< Back"];
+                                        _values = ["<< Back"];
+                                        // groups with a boat in them are left out: a group is set down on land
+                                        private _folder = _selectedReinforceListParents select 1;
+                                        private _folders = [_folder];
+                                        if (!isNil "ALIVE_factionCustomMappings" && {_folder in (ALIVE_factionCustomMappings select 1)}) then {
+                                            _folders pushBackUnique ([[ALIVE_factionCustomMappings, _folder] call ALIVE_fnc_hashGet, "GroupFactionName", _folder] call ALIVE_fnc_hashGet);
+                                        };
+                                        private _category = _selectedReinforceListParents select 2;
+                                        {
+                                            private _group = _x;
+                                            private _boat = false;
+                                            {
+                                                private _from = _x;
+                                                {
+                                                    if (("isClass _x && {getText (_x >> 'vehicle') isKindOf 'Ship'}" configClasses (configFile >> "CfgGroups" >> _from >> _x >> _category >> _group)) isNotEqualTo []) then { _boat = true };
+                                                } forEach _folders;
+                                            } forEach ["West", "East", "Indep"];
+                                            if (!_boat) then {
+                                                _values pushBack _group;
+                                                _options pushBack ((_groups select 2) select _forEachIndex);
+                                            };
+                                        } forEach (_groups select 1);
                                     };
 
                                     _selectedReinforceListOptions set [3,_options];
@@ -3558,12 +3585,8 @@ switch(_operation) do {
 
                                     // Groups
                                     if (_selectedReinforceListDepth == 3) then {
-                                        private _groupCategories = [_sortedGroups, _selectedReinforceListParents select 1] call ALIVE_fnc_hashGet;
-                                        private _groupClasses = [_groupCategories, _selectedReinforceListParents select 2] call ALIVE_fnc_hashGet;
-                                        // Guard: nil groupClasses means missing CfgGroups entry — leave tooltip empty
-                                        if (!isNil "_groupClasses" && {_groupClasses isEqualType []} && {count _groupClasses > 1}) then {
-                                            _tooltip = (_groupClasses select 1) select (_index - 1);
-                                        };
+                                        // the row's own class: the rows are filtered, so a row is no index into the category
+                                        _tooltip = _values param [_index, ""];
                                     } else {
                                         // Individuals
                                         if (_selectedReinforceListDepth == 2 && _selectedReinforceListParents select 0 == "Individuals") then {
@@ -3572,8 +3595,7 @@ switch(_operation) do {
                                         };
 
                                         if (_selectedReinforceListDepth == 2 && _selectedReinforceListParents select 0 == "Groups") then { 
-                                           private _groupClasses = [_sortedGroups, _selectedReinforceListParents select 1] call ALIVE_fnc_hashGet;
-                                          _tooltip = (_groupClasses select 1) select (_index - 1);	
+                                           _tooltip = _values param [_index, ""];
                                         };
                                         
                                     };
