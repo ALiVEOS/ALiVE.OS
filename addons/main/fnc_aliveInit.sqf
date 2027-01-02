@@ -854,6 +854,17 @@ _GC setVariable ["ALiVE_GC_ABANDONED_DISTANCE", _logic getVariable ["ALiVE_GC_AB
 
 // Mods that change ALiVE's AI: found and reported on every machine; under Guard, ALiVE's groups are kept out of them
 [_logic] spawn { ["init", [_this select 0]] call ALiVE_fnc_modConflicts };
+// A save without the forces in it, or forces that won't be saved (Virtual AI System): the host or an admin hears about it once,
+// also one who logs in later, in the first half hour
+if (hasInterface) then {
+    [] spawn {
+        private _until = diag_tickTime + 1800;
+        waitUntil { sleep 5; diag_tickTime > _until || {!isNull player && {!isNil QMOD(REQUIRE_INITIALISED)} && {!isNil "ALiVE_forcesNotSaved"} && {isServer || {serverCommandAvailable "#kick"}}} };
+        if (diag_tickTime > _until) exitWith {};
+        sleep 30;
+        ["ALiVE", localize ALiVE_forcesNotSaved] call ALIVE_fnc_sendHint;
+    };
+};
 // Integrate: LAMBS Danger fights ALiVE's ground groups; waits for the setting read just above
 [_logic getVariable ["ALiVE_LambsDebug", DEFAULT_LAMBS_DEBUG], _logic getVariable ["ALiVE_LambsArtilleryPool", DEFAULT_LAMBS_ARTILLERY_POOL], _logic getVariable ["ALiVE_LambsCampTask", DEFAULT_LAMBS_CAMP_TASK]] spawn { ["init", _this] call ALiVE_fnc_lambs };
 

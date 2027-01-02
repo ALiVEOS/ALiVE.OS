@@ -257,6 +257,14 @@ switch(_operation) do {
         // if persistent load data
         if (ALIVE_loadProfilesPersistent) then {
             call ALIVE_fnc_profilesLoadData;
+        } else {
+            // An AI Commander set to Persistent keeps its objectives in the save, but without this module's own setting its
+            // men aren't saved: after a load they all start again from the beginning. Said in the RPT and to the host or an admin
+            if (((entities "ALiVE_mil_opcom") findIf { (_x getVariable ["persistent", "false"]) isEqualTo "true" }) > -1) then {
+                ["Virtual AI System - Persistent is No here but Yes on a Military AI Commander: its objectives are saved, the forces are not"] call ALiVE_fnc_dump;
+                ALiVE_forcesNotSaved = "STR_ALIVE_FORCES_NOT_SAVED";
+                publicVariable "ALiVE_forcesNotSaved";
+            };
         };
 
         // global server flag

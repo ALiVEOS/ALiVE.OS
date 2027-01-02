@@ -3,6 +3,26 @@
 <Package name="ALiVE">
 <Container name="STR_DN">
         <!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_FORCES_NOT_IN_SAVE">
+    <English>This mission's save has no AI forces in it, so they start again from the beginning. Persistent on the Virtual AI System module may still have been No when the save was made. The next save holds them.</English>
+    <Chinesesimp>此任务的存档中没有 AI 部队，因此它们会重新开始。保存时，虚拟人工智能系统模块的“持久性”可能仍为“否”。下一次存档会包含它们。</Chinesesimp>
+    <Chinese>此任務的存檔中沒有 AI 部隊，因此它們會重新開始。存檔時，虛擬 AI 系統模組的「持久化」可能仍為「否」。下一次存檔會包含它們。</Chinese>
+    <Spanish>La partida guardada de esta misión no contiene las fuerzas de la IA, así que empiezan de nuevo. Es posible que Persistente aún estuviera en No en el módulo Sistema de IA virtual al guardar. La próxima vez que se guarde, estarán incluidas.</Spanish>
+    <French>La sauvegarde de cette mission ne contient pas les forces de l'IA, qui repartent donc de zéro. Persistant était peut-être encore sur Non dans le module Système d'IA virtuelle au moment de la sauvegarde. La prochaine sauvegarde les contiendra.</French>
+    <Portuguese>O jogo salvo desta missão não contém as forças da IA, por isso elas recomeçam do início. Persistente ainda podia estar em Não no módulo Sistema de IA virtual quando o jogo foi salvo. O próximo salvamento vai incluí-las.</Portuguese>
+    <Russian>В сохранении этой миссии нет сил ИИ, поэтому они начинают заново. Возможно, при сохранении параметр «Сохраняемый» модуля «Система виртуального ИИ» ещё был выключен. В следующем сохранении они будут.</Russian>
+</Key>
+        <!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_FORCES_NOT_SAVED">
+    <English>The AI forces of this mission are not saved. Persistent is Yes on a Military AI Commander, but No on the Virtual AI System module. To keep the forces, set it to Yes there as well.</English>
+    <Chinesesimp>此任务的 AI 部队不会被保存。军事人工智能指挥官的“持久性”为“是”，但虚拟人工智能系统模块的为“否”。要保留部队，请在该模块中也设为“是”。</Chinesesimp>
+    <Chinese>此任務的 AI 部隊不會被儲存。軍事 AI 指揮官的「持久化」為「是」，但虛擬 AI 系統模組的為「否」。要保留部隊，請在該模組中也設為「是」。</Chinese>
+    <Spanish>Las fuerzas de la IA de esta misión no se guardan. Persistente está en Sí en un Comandante IA militar, pero en No en el módulo Sistema de IA virtual. Para conservar las fuerzas, ponlo también en Sí ahí.</Spanish>
+    <French>Les forces de l'IA de cette mission ne sont pas sauvegardées. Persistant est sur Oui pour un Commandant IA militaire, mais sur Non dans le module Système d'IA virtuelle. Pour conserver les forces, mettez-le aussi sur Oui dans ce module.</French>
+    <Portuguese>As forças da IA desta missão não são salvas. Persistente está em Sim em um Comandante IA militar, mas em Não no módulo Sistema de IA virtual. Para manter as forças, defina Sim também nesse módulo.</Portuguese>
+    <Russian>Силы ИИ этой миссии не сохраняются. У военного ИИ-командира параметр «Сохраняемый» включён, а в модуле «Система виртуального ИИ» выключен. Чтобы силы сохранялись, включите его и там.</Russian>
+</Key>
+        <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SITE_WHO_APPLY">
             <English>Apply</English>
                     <Chinesesimp>应用</Chinesesimp>
