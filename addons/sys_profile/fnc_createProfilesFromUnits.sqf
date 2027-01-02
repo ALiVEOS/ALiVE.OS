@@ -27,7 +27,7 @@ Jman
 private ["_entityCount","_vehicleCount","_createModeGroups","_createModeVehicles",
 "_group","_leader","_units","_ignore","_inVehicle","_unitClasses","_positions","_ranks","_damages","_unitBlacklisted","_initCommand",
 "_vehicle","_entityID","_profileEntity","_profileWaypoint","_vehicleID","_profileVehicle","_profileVehicleAssignments",
-"_assignments","_vehicleAssignments","_vehicleClass","_vehicleKind","_position","_waypoints","_playerVehicle","_unitBlackist","_vehicleBlacklist","_object"];
+"_assignments","_vehicleAssignments","_vehicleClass","_vehicleKind","_position","_waypoints","_unitBlackist","_vehicleBlacklist","_object"];
 
 if (isnil "_this") then {_this = []};
 
@@ -227,12 +227,15 @@ if (_playerDrones isNotEqualTo []) then {
 //
 // With the Light AI Fire Support mod loaded, the groups it will use are marked first (ALiVE_fnc_LAFSCompat).
 if (!isNil "ALiVE_fnc_LAFSCompat") then { ["premark"] call ALiVE_fnc_LAFSCompat };
+// So does a mark on the vehicle alone, and a player riding along: taken with its crew, the vehicle was deleted
+// from under the player.
 private _markedGroups = _groups select {
-    !isNull _x && {_x getVariable ["ALIVE_profileIgnore", false]}
+    !isNull _x && {_x getVariable ["ALIVE_profileIgnore", false]
+        || {(units _x) findIf {!isNull objectParent _x && {(vehicle _x) getVariable ["ALIVE_profileIgnore", false] || {((crew vehicle _x) findIf {isPlayer _x}) > -1}}} > -1}}
 };
 if (count _markedGroups > 0) then {
     _groups = _groups - _markedGroups;
-    ["ALIVE_fnc_createProfilesFromUnits - %1 group(s) carry ALIVE_profileIgnore and have been left as live AI", count _markedGroups] call ALiVE_fnc_dump;
+    ["ALIVE_fnc_createProfilesFromUnits - %1 group(s) carry ALIVE_profileIgnore, or ride in a vehicle that does or with a player, and have been left as live AI", count _markedGroups] call ALiVE_fnc_dump;
 };
 
 private _markedVehicles = _vehicles select {
@@ -519,22 +522,24 @@ if(_debug) then {
 };
 // DEBUG -------------------------------------------------------------------------------------
 
+// Left as it is: a vehicle with living people aboard who weren't profiled with it above (a player, a player's squad,
+// a group left live). This pass is for empty ones, and it deletes what it profiles.
+private _playerVehicles = [];
+private _isManned = {
+    private _aboard = (crew _this) select {alive _x && {!((typeOf _x) in _unitBlackist)}};
+    if ((_aboard findIf {isPlayer _x}) > -1) then { _playerVehicles pushBackUnique _this };
+    _aboard isNotEqualTo []
+};
+
 {
     _vehicle = _x;
     _vehicleClass = typeOf _vehicle;
     _vehicleKind = _vehicleClass call ALIVE_fnc_vehicleGetKindOf;
-    _playerVehicle = false;
 
     // a seat, bed or cargo pod made as a static weapon has no turret, so no gun: it is scenery, not a vehicle to profile
     if(!(_vehicleClass in _vehicleBlacklist) && !(_vehicle getVariable ["ALIVE_CombatSupport",false]) && {!(_vehicle isKindOf "StaticWeapon") || {(allTurrets [_vehicle, false]) isNotEqualTo []}})then {
 
-        if((_vehicle getVariable ["profileID",""]) == "" && _vehicleKind !="Vehicle") then {
-
-            {
-                if(isPlayer _x) then {
-                    _playerVehicle = true;
-                };
-            } forEach crew _vehicle;
+        if((_vehicle getVariable ["profileID",""]) == "" && _vehicleKind !="Vehicle" && {!(_vehicle call _isManned)}) then {
 
             _position = getPosATL _vehicle;
 
@@ -578,11 +583,7 @@ if(_debug) then {
                 // [_profileVehicle, "spawnType", ["preventDespawn"]] call ALIVE_fnc_profileVehicle;
             };
 
-            if(_playerVehicle) then {
-                [_profileVehicle, "active", true] call ALIVE_fnc_profileVehicle;
-            } else {
-                deleteVehicle _vehicle;
-            };
+            deleteVehicle _vehicle;
 
             [ALIVE_profileHandler, "registerProfile", _profileVehicle] call ALIVE_fnc_profileHandler;
 
@@ -591,6 +592,15 @@ if(_debug) then {
     };
 
 } forEach _vehicles;
+
+// A vehicle a player sits in is the players': Player Logistics keeps it from here, as when a player gets into one of
+// ALiVE's (fnc_profileGetInEventHandler). Given a profile as well, it was there twice.
+if (_playerVehicles isNotEqualTo [] && {isServer}) then {
+    _playerVehicles spawn {
+        waitUntil { sleep 1; (missionNamespace getVariable ["ALiVE_sys_logistics_LOADED", false]) isEqualTo true || {time > 600} };
+        if (!isNil "ALiVE_SYS_LOGISTICS") then { [ALiVE_SYS_LOGISTICS, "keep", _this select { alive _x }] call ALiVE_fnc_logistics };
+    };
+};
 
 // DEBUG -------------------------------------------------------------------------------------
 if(_debug) then {

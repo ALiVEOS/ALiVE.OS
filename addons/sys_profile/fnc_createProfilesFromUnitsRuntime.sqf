@@ -31,7 +31,7 @@ Jman
 private ["_entityCount","_vehicleCount",
 "_group","_leader","_units","_ignore","_inVehicle","_unitClasses","_positions","_ranks","_damages",
 "_vehicle","_entityID","_profileEntity","_profileWaypoint","_vehicleID","_profileVehicle","_profileVehicleAssignments",
-"_assignments","_vehicleAssignments","_vehicleClass","_vehicleKind","_position","_waypoints","_playerVehicle","_unitBlackist",
+"_assignments","_vehicleAssignments","_vehicleClass","_vehicleKind","_position","_waypoints","_unitBlackist",
 "_vehicleBlacklist","_unitBlacklisted","_initCommand","_deleteEntityCount","_deleteVehicleCount",
 "_createdGroupProfiles","_createdVehicleProfiles"];
 
@@ -113,12 +113,18 @@ if(_debug) then {
             _damages pushback (getDammage _x);
         } foreach (_units);
 
-        if (!(vehicle _leader == _leader)) then {
-            _vehicle = (vehicle _leader);
-
-            if(_vehicle getVariable ["ALIVE_CombatSupport",false]) then {
-                _unitBlacklisted = true;
-            };
+        // The marks the clean-up further down looks at, on every vehicle the group rides in: looked at there only, the
+        // group and its vehicle stayed in the world and were profiled as well, a second copy of both. And a player
+        // riding along: the vehicle was deleted from under the player.
+        if ((_units findIf {
+            !isNull objectParent _x && {
+                private _in = vehicle _x;
+                _in getVariable ["ALIVE_CombatSupport", false]
+                || {_in getVariable ["ALIVE_profileIgnore", false]}
+                || {((crew _in) findIf {isPlayer _x}) > -1}
+            }
+        }) > -1) then {
+            _unitBlacklisted = true;
         };
 
         if(!_unitBlacklisted) then {
@@ -356,11 +362,19 @@ if(_debug) then {
 
 _vehicleCount = 0;
 
+// Left as it is: a vehicle with living people aboard who weren't profiled with it above (a player, a player's squad,
+// a group left live). This pass is for empty ones, and it deletes what it profiles.
+private _playerVehicles = [];
+private _isManned = {
+    private _aboard = (crew _this) select {alive _x && {!((typeOf _x) in _unitBlackist)}};
+    if ((_aboard findIf {isPlayer _x}) > -1) then { _playerVehicles pushBackUnique _this };
+    _aboard isNotEqualTo []
+};
+
 {
     _vehicle = _x;
     _vehicleClass = typeOf _vehicle;
     _vehicleKind = _vehicleClass call ALIVE_fnc_vehicleGetKindOf;
-    _playerVehicle = false;
 
     //["CPR empty vehicle class: %1 kind: %2 isIgnored: %4 isBlacklisted: %3 ", _vehicleClass, _vehicleKind, _vehicleClass in _vehicleBlacklist, _vehicle getVariable ["ALIVE_profileIgnore",false]] call ALIVE_fnc_dump;
 
@@ -372,13 +386,7 @@ _vehicleCount = 0;
         // a seat, bed or cargo pod made as a static weapon has no turret, so no gun: it is scenery, not a vehicle to profile
         && {!(_vehicle isKindOf "StaticWeapon") || {(allTurrets [_vehicle, false]) isNotEqualTo []}}
         ) then {
-        if((_vehicle getVariable ["profileID",""]) == "" && (_vehicle getVariable ["agentID",""]) == "" && _vehicleKind !="Vehicle") then {
-
-            {
-                if(isPlayer _x) then {
-                    _playerVehicle = true;
-                };
-            } forEach crew _vehicle;
+        if((_vehicle getVariable ["profileID",""]) == "" && (_vehicle getVariable ["agentID",""]) == "" && _vehicleKind !="Vehicle" && {!(_vehicle call _isManned)}) then {
 
             _position = getPosATL _vehicle;
 
@@ -422,15 +430,7 @@ _vehicleCount = 0;
                 // [_profileVehicle, "spawnType", ["preventDespawn"]] call ALIVE_fnc_profileVehicle;
             };
 
-            if(_playerVehicle) then {
-                [_profileVehicle, "active", true] call ALIVE_fnc_profileVehicle;
-                // The live vehicle stays for the player aboard, so tie it to its profile as a spawn would. Left
-                // unmarked, every later Profile Non-Profiled Units pass profiled it again, a new copy each time.
-                [_profileVehicle, "vehicle", _vehicle] call ALIVE_fnc_hashSet;
-                _vehicle setVariable ["profileID", _vehicleID];
-            } else {
-                deleteVehicle _vehicle;
-            };
+            deleteVehicle _vehicle;
 
             //["CPR profiling empty vehicle..."] call ALIVE_fnc_dump;
             //_profileVehicle call ALIVE_fnc_inspectHash;
@@ -444,6 +444,15 @@ _vehicleCount = 0;
         };
     };
 } forEach _vehicles;
+
+// A vehicle a player sits in is the players': Player Logistics keeps it from here, as when a player gets into one of
+// ALiVE's (fnc_profileGetInEventHandler). Given a profile as well, it was there twice.
+if (_playerVehicles isNotEqualTo [] && {isServer}) then {
+    _playerVehicles spawn {
+        waitUntil { sleep 1; (missionNamespace getVariable ["ALiVE_sys_logistics_LOADED", false]) isEqualTo true || {time > 600} };
+        if (!isNil "ALiVE_SYS_LOGISTICS") then { [ALiVE_SYS_LOGISTICS, "keep", _this select { alive _x }] call ALiVE_fnc_logistics };
+    };
+};
 
 
 // DEBUG -------------------------------------------------------------------------------------
