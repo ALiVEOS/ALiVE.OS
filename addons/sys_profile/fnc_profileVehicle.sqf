@@ -905,12 +905,28 @@ switch (_operation) do {
             // move, the crew got out, and the gun stood empty. Until it settles, a part damaged anyway is put
             // straight back as it was made (or as the profile's own damage restored it below). Made and guarded
             // in one step, so a pause in this script can't leave it unprotected. Taken off at the settle check.
+            private _exactSpot = _stoodAt isEqualTo [] && {[_logic, "exactPosition", false] call ALIVE_fnc_hashGet} && {_vehicleClass isKindOf "LandVehicle"} && {_special == "CAN_COLLIDE"} && {!surfaceIsWater _position};
             isNil {
                 _vehicle = createVehicle [_vehicleClass, _position, [], 0, _special];
                 // on its old spot as it stood, before anything can move: turned a moment later, it could catch a barn's wall
                 if (_stoodAt isNotEqualTo []) then {
                     _vehicle setVectorDirAndUp [_stoodAt select 2, _stoodAt select 3];
                     _vehicle setPosWorld (_stoodAt select 1);
+                };
+                // one kept on its exact spot (exactPosition: a mortar, a gun at a FOB, a tank in a dug position) is turned and
+                // set down in the same step, not made facing north and turned a moment later
+                if (_exactSpot) then {
+                    private _spot = [_position select 0, _position select 1, _position param [2, 0]];
+                    _vehicle setDir _direction;
+                    // on a floor or a roof it stands level
+                    _vehicle setVectorUp ([surfaceNormal _position, [0, 0, 1]] select ((_spot select 2) > 0.5));
+                    _vehicle setPosATL _spot;
+                    // on a slope the game sets a tilted one down some way off the place it's given: make up for that
+                    private _off = _spot vectorDiff (getPosATL _vehicle);
+                    _off set [2, 0];
+                    if (vectorMagnitude _off < 2) then { _vehicle setPosATL (_spot vectorAdd _off) };
+                    // kept for "despawn", so what's left of it can't add up
+                    _vehicle setVariable ["ALiVE_exactSpot", [_spot, _direction]];
                 };
                 // marked as this profile's from the start (#1210): Player Logistics saves any vehicle with no profile id,
                 // and filling the cargo below gave it a look before the id was set further down, so it saved every
@@ -983,7 +999,7 @@ switch (_operation) do {
                     };
                 };
             };
-            if (_stoodAt isEqualTo []) then { _vehicle setDir _direction };
+            if (_stoodAt isEqualTo [] && {!_exactSpot}) then { _vehicle setDir _direction };
             // For its first 15 seconds a low gun that tips over anyway is stood level again, facing the same way,
             // on clear ground near where it lies (or where it lies, when there is none)
             if (_isLowGun) then {
@@ -1775,6 +1791,14 @@ switch (_operation) do {
                         ["needReload", needReload _vehicle],
                         ["vehicle", objNull]
                     ]] call ALIVE_fnc_hashSetMany;
+                    // one made on its exact spot and still there keeps that spot: it settles a few centimetres off each time,
+                    // and after many times away and back a gun stood metres from its place. One that was really moved keeps the new place
+                    (_vehicle getVariable ["ALiVE_exactSpot", []]) params [["_spot", []], ["_spotDir", 0]];
+                    if (_spot isNotEqualTo [] && {_vehicle distance2D _spot < 0.75} && {abs (((getDir _vehicle - _spotDir + 540) mod 360) - 180) < 10}) then {
+                        [_logic, "position", +_spot] call MAINCLASS;
+                        [_logic, "despawnPosition", +_spot] call ALIVE_fnc_hashSet;
+                        [_logic, "direction", _spotDir] call ALIVE_fnc_hashSet;
+                    };
                     // one that had a spot of its own keeps it, or the one it was moved to, and its profile waits there (#1350)
                     if ([_logic, "stoodAt", []] call ALIVE_fnc_hashGet isNotEqualTo []) then {
                         private _keptSpot = [_logic, "keepSpot", _vehicle] call MAINCLASS;
