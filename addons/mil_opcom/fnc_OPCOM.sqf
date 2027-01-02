@@ -4488,11 +4488,12 @@ switch (_operation) do {
                 };
             }],
             ["marks", 50, {
-                // in this order: the cells of objectives that changed hands; those one nobody holds had the shading bent round, which
-                // reaches further than its force, once it goes; the cells taking the nearest held objective's side, which may have a new
+                // in this order: the cells of objectives that changed hands; those each of them had its ground or the shading bent
+                // round, which can reach further than its force (an objective larger than Front Depth kept its old side's colour
+                // out there after it was lost); the cells taking the nearest held objective's side, which may have a new
                 // nearest; the clusters' cells, this pass's and last pass's
                 private _cells = +_objCells;
-                { _cells append (((_gridState param [16, createHashMap]) getOrDefault [_x, []]) apply { _x select 0 }) } forEach (_removedPoints select { count _x > 4 });
+                { _cells append (((_gridState param [16, createHashMap]) getOrDefault [_x, []]) apply { _x select 0 }) } forEach _removedPoints;
                 if (_removedPoints isNotEqualTo [] || {_addedPoints isNotEqualTo []}) then { _cells append (keys _fallbackCells) };
                 _cells append _clusterCells; _cells append _previousClusterCells;
                 _cells
