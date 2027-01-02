@@ -279,6 +279,20 @@ switch (_operation) do {
                                 };
                             };
 
+                            // An empty vehicle parked on a ship's deck or a pier waits over water too, and was never made again.
+                            // Its kept spot (#1350) says where it stood: it comes back while there is still a deck under that
+                            // spot and nothing has taken it, never into the sea.
+                            if (_isWater && {!_isShip} && {(_profileData select 5) != "entity"} && {_vehiclesInCommandOf isEqualTo []} && {_vehiclesInCargoOf isEqualTo []}) then {
+                                private _stoodAt = [_x, "stoodAt", []] call ALiVE_fnc_hashGet;
+                                if (
+                                    _stoodAt isEqualType [] && {count _stoodAt == 4} &&
+                                    {(_position distance2D (_stoodAt select 0)) <= 1} &&
+                                    {[_x, "spotFree", [_stoodAt, _profileData select 11, _profileData select 4]] call ALiVE_fnc_profileVehicle}
+                                ) then {
+                                    _isWater = false;
+                                };
+                            };
+
                             if !(
                                 _isWater &&
                                 {!_isShip} &&
