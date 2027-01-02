@@ -1927,6 +1927,36 @@ switch (_operation) do {
                 } forEach +(GVAR(STORE) select 1);
             };
 
+            //A vehicle or crate that fell through the ground was saved down there, hundreds of metres or more below it, and
+            //every load put it back to fall again. It comes back on the ground above, upright and facing as it was. 50 m is
+            //deeper than anything stands: crates in a map's underground bunkers stay where they were saved
+            isNil {
+                {
+                    private _rec = [GVAR(STORE),_x] call ALiVE_fnc_HashGet;
+                    if (isNil "_rec" || {!(_rec isEqualType [])}) then { continue };
+                    private _at = [_rec,QGVAR(POSITION),[]] call ALiVE_fnc_HashGet;
+                    if !(_at isEqualTypeArray [0,0,0] && {(_at select 2) < -50}) then { continue };
+                    private _kind = [_rec,QGVAR(TYPE),""] call ALiVE_fnc_HashGet;
+                    if (!(_kind isEqualType "") || {!(_kind isKindOf "AllVehicles" || {_kind isKindOf "ThingX"})} || {_kind isKindOf "Man"}) then { continue };
+                    //a wreck is taken away or dropped further down, and what is stowed, towed or lifted goes with its carrier
+                    private _down = [_rec,QGVAR(DAMAGE),0] call ALiVE_fnc_HashGet;
+                    private _in = [_rec,QGVAR(CONTAINER),""] call ALiVE_fnc_HashGet;
+                    if (_down isEqualTo 1 || {!(_in isEqualTo "")}) then { continue };
+                    private _ground = getTerrainHeightASL _at;
+                    private _top = if (_ground < 0 && {_kind isKindOf "Ship"}) then { -_ground } else { 0.1 };
+                    private _facing = [0,1,0];
+                    private _dirUp = [_rec,QGVAR(VECDIRANDUP),[]] call ALiVE_fnc_HashGet;
+                    if (_dirUp isEqualType [] && {(_dirUp param [0,[]]) isEqualTypeArray [0,0,0]}) then {
+                        private _flat = [(_dirUp select 0) select 0, (_dirUp select 0) select 1, 0];
+                        if (vectorMagnitude _flat > 0.01) then { _facing = vectorNormalized _flat };
+                    };
+                    private _up = if (_ground < 0) then { [0,0,1] } else { surfaceNormal _at };
+                    [_rec,QGVAR(POSITION),[_at select 0, _at select 1, _top]] call ALiVE_fnc_HashSet;
+                    [_rec,QGVAR(VECDIRANDUP),[_facing,_up]] call ALiVE_fnc_HashSet;
+                    ["SYS LOGISTICS - %1 was saved %2 m under the ground at %3: it is put back on the ground there", _kind, round -(_at select 2), mapGridPosition _at] call ALiVE_fnc_dump;
+                } forEach (GVAR(STORE) select 1);
+            };
+
             //if objectID is existing in store then reapply object state (_pos,_vecDirUp,_damage,_fuel)
             // In slices, each run in one go (isNil): up to 200 objects, ended early once it has taken 20 ms (at least one
             // object each). Left to the scheduler, the load got about 3 ms a frame shared with every other script: with
