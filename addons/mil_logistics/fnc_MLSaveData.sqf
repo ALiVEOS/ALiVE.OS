@@ -84,6 +84,22 @@ _data = +_data;
         {
             private _reserved = [_x, "poolReservation", 0] call ALIVE_fnc_hashGet;
             if (_reserved isEqualType 0 && {!([_x, "poolSettling", false] call ALIVE_fnc_hashGet)}) then { _asked = _asked + _reserved };
+            // A player's supplies on their way by helicopter: the load takes the helicopter and its supplies away (#1341),
+            // so the saved copy gets back what they cost. Not once they are unloaded, or when the helicopter is lost.
+            ([_x, "suppliesFlying", []] call ALIVE_fnc_hashGet) params [["_heliID", ""], ["_cost", 0]];
+            private _state = [_x, "state", ""] call ALIVE_fnc_hashGet;
+            if (_heliID != "" && {_state in ["transportLoad", "transportLoadWait", "heliTransportStart", "heliTransport", "heliTransportUnloadWait"]}) then {
+                private _heli = [ALIVE_profileHandler, "getProfile", _heliID] call ALIVE_fnc_profileHandler;
+                if (!isNil "_heli") then {
+                    private _aboard = true;
+                    if (_heli select 2 select 1) then {
+                        private _obj = _heli select 2 select 10;
+                        _aboard = _obj isEqualType objNull && {alive _obj}
+                            && {_state != "heliTransportUnloadWait" || {!isNull getSlingLoad _obj} || {(_obj getVariable ["ALiVE_SYS_LOGISTICS_CARGO", []]) isNotEqualTo []}};
+                    };
+                    if (_aboard) then { _asked = _asked + _cost };
+                };
+            };
         } forEach (_queue select 2);
     };
     if (_asked > 0) then {

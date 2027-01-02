@@ -17084,6 +17084,11 @@ switch(_operation) do {
                             // what these units cost, so a player who cancels before they arrive gets it back: no more than the
                             // pool held, as it never goes below nothing (#1128)
                             [_event, "poolCharged", _taken] call ALIVE_fnc_hashSet;
+                            // supplies flown in by helicopter go with it at a reload, so a save gives back what they and the
+                            // helicopter cost for as long as they're aboard (fnc_MLSaveData)
+                            if (_eventType == "PR_HELI_INSERT" && {count _payload > 0} && {!isNil "_transportVehicleProfiles"} && {_transportVehicleProfiles isNotEqualTo []}) then {
+                                [_event, "suppliesFlying", [_transportVehicleProfiles select 0, (_payloadcount + 1) min _taken]] call ALIVE_fnc_hashSet;
+                            };
 
                             switch(_eventType) do {
                                 case "PR_STANDARD": {
