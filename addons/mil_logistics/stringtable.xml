@@ -131,13 +131,13 @@
     <Russian>Сохраняемый:</Russian>
 </Key>
 <Key ID="STR_ALIVE_ML_PERSISTENT_COMMENT">
-    <English>Enables external Database persistence for military logistics</English>
-    <Chinese>為軍事後勤啟用外部資料庫持久化</Chinese>
-    <Chinesesimp>为军事后勤启用外部数据库持久性</Chinesesimp>
-    <Spanish>Activa la persistencia mediante base de datos externa para la logística militar</Spanish>
-    <French>Active la persistance via base de données externe pour la logistique militaire</French>
-    <Portuguese>Ativa a persistência via banco de dados externo para a logística militar</Portuguese>
-    <Russian>Включает сохранение через внешнюю БД для военной логистики</Russian>
+    <English>Saves what is left in the force pools with the mission, so a restart doesn't fill them up again. Needs the ALiVE Data module.</English>
+    <Chinese>將兵力池的剩餘數量隨任務一併儲存，因此重新啟動不會把它補滿。需要「ALiVE 資料」模組。</Chinese>
+    <Chinesesimp>将兵力池的剩余数量随任务一并保存，因此重启不会把它补满。需要“ALiVE 数据”模块。</Chinesesimp>
+    <Spanish>Guarda con la misión lo que queda en los pools de fuerzas, así que un reinicio no los vuelve a llenar. Necesita el módulo ALiVE Data.</Spanish>
+    <French>Enregistre avec la mission ce qui reste dans les réserves de forces: un redémarrage ne les remplit donc pas à nouveau. Nécessite le module Données ALiVE.</French>
+    <Portuguese>Salva com a missão o que resta nos pools de forças, então um reinício não os enche de novo. Requer o módulo Dados do ALiVE.</Portuguese>
+    <Russian>Сохраняет вместе с миссией остаток резервов сил, поэтому перезапуск не пополняет их заново. Требуется модуль «Данные ALiVE».</Russian>
 </Key>
 <Key ID="STR_ALIVE_ML_REINF_THRESHOLD">
     <English>Reinforcement Request Threshold:</English>

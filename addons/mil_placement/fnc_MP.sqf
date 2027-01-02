@@ -999,7 +999,7 @@ switch(_operation) do {
                         [_logic,"placement"] call MAINCLASS;
                         PROFILE_SCOPE_END(MPPLACEMENTTOTAL)
                     } else{
-                        ["MP [%1] - Warning no locations found for placement, you need to include military locations within the TAOR marker: %2",_faction, _taor] call ALiVE_fnc_dumpR;
+                        ["MP [%1] - Warning: no military locations found inside the TAOR marker %2. Move or enlarge the marker. If the map has no military locations there, use the Military Placement (Cust. Obj.) module instead",_faction, _taor] call ALiVE_fnc_dumpR;
 
                         // set module as started
                         _logic setVariable ["startupComplete", true];

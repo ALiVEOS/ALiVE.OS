@@ -69,13 +69,13 @@
 </Key>
             <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_Data_Source_COMMENT">
-                <English>Choose an available Database Source</English>
-                <Chinesesimp>选择一个可用的数据库源</Chinesesimp>
-                <Spanish>Elige un origen de base de datos disponible</Spanish>
-                            <Chinese>選擇可用的資料庫來源</Chinese>
-                <French>Choisissez une source de base de données</French>
-                <Portuguese>Escolha uma fonte de banco de dados disponível</Portuguese>
-                <Russian>Выберите доступный источник базы данных</Russian>
+                <English>Where the save is kept. Local is the only choice: the save goes into the Arma 3 profile of the server or PC that runs the mission.</English>
+                <Chinesesimp>存档的保存位置。只能选择“本地”：存档会写入运行任务的服务器或电脑的 Arma 3 配置文件中。</Chinesesimp>
+                <Spanish>Dónde se guarda la partida. Local es la única opción: se guarda en el perfil de Arma 3 del servidor o PC que ejecuta la misión.</Spanish>
+                            <Chinese>存檔的儲存位置。只能選擇「本機」：存檔會寫入執行任務的伺服器或電腦的 Arma 3 設定檔中。</Chinese>
+                <French>Où la sauvegarde est conservée. Local est le seul choix: elle est écrite dans le profil Arma 3 du serveur ou du PC qui fait tourner la mission.</French>
+                <Portuguese>Onde o jogo salvo fica guardado. Local é a única opção: ele fica no perfil do Arma 3 do servidor ou PC que executa a missão.</Portuguese>
+                <Russian>Где хранится сохранение. «Локально» — единственный вариант: оно записывается в профиль Arma 3 сервера или ПК, на котором идёт миссия.</Russian>
 </Key>
             <Key ID="STR_ALIVE_Data_DATABASENAME">
                 <English>Database Name</English>

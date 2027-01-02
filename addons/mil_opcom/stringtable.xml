@@ -53,13 +53,13 @@
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_OPCOM_PERSISTENT_COMMENT">
-    <English>Saves and restores this AI Commander's objective state across sessions. Requires the ALiVE Data module. Set the Data module's Source to 'Local' to save via profileNamespace (no external server required). The 'Cloud' source connected to the War Room service is discontinued.</English>
-    <Chinese>跨場次儲存並還原此 AI 指揮官的目標狀態。需要 ALiVE 資料模組。將資料模組的來源設為「Local」可透過 profileNamespace 儲存（無需外部伺服器）。「Cloud」來源連接至戰爭室服務，現已停止運營。</Chinese>
-    <Chinesesimp>跨会话保存并恢复此 AI 指挥官的目标状态。需要 ALiVE 数据模块。将数据模块的来源设为「Local」可通过 profileNamespace 保存（无需外部服务器）。「Cloud」来源连接至战争室服务，现已停止运营。</Chinesesimp>
-    <Spanish>Guarda y restaura el estado de los objetivos de este Comandante IA entre sesiones. Requiere el módulo de Datos ALiVE. Configura la Fuente del módulo de Datos como 'Local' para guardar mediante profileNamespace (no se necesita servidor externo). La fuente 'Cloud' se conectaba al servicio War Room, que está discontinuado.</Spanish>
-    <French>Sauvegarde et restaure l'état des objectifs de ce Commandant IA entre les sessions. Nécessite le module Données ALiVE. Définissez la Source du module Données sur 'Local' pour sauvegarder via profileNamespace (aucun serveur externe requis). La source 'Cloud' se connectait au service War Room, qui est abandonné.</French>
-    <Portuguese>Salva e restaura o estado dos objetivos deste Comandante IA entre sessões. Requer o módulo de Dados ALiVE. Defina a Fonte do módulo de Dados como 'Local' para salvar via profileNamespace (nenhum servidor externo necessário). A fonte 'Cloud' conectava-se ao serviço War Room, que está descontinuado.</Portuguese>
-    <Russian>Сохраняет и восстанавливает состояние целей этого ИИ-командира между сессиями. Требуется модуль данных ALiVE. Установите параметр «Источник» модуля данных на «Local», чтобы сохранять через profileNamespace (внешний сервер не требуется). Источник «Cloud» подключался к сервису War Room, который прекращён.</Russian>
+    <English>Saves this AI Commander's objectives and trenches with the mission and loads them after a restart. Needs the ALiVE Data module.</English>
+    <Chinese>將此 AI 指揮官的目標和戰壕隨任務一併儲存，並在重新啟動後載入。需要「ALiVE 資料」模組。</Chinese>
+    <Chinesesimp>将此 AI 指挥官的目标和战壕随任务一并保存，并在重启后载入。需要“ALiVE 数据”模块。</Chinesesimp>
+    <Spanish>Guarda los objetivos y las trincheras de este Comandante IA con la misión y los carga tras un reinicio. Necesita el módulo ALiVE Data.</Spanish>
+    <French>Enregistre les objectifs et les tranchées de ce Commandant IA avec la mission et les recharge après un redémarrage. Nécessite le module Données ALiVE.</French>
+    <Portuguese>Salva os objetivos e as trincheiras deste Comandante IA com a missão e os carrega após um reinício. Requer o módulo Dados do ALiVE.</Portuguese>
+    <Russian>Сохраняет цели и окопы этого ИИ-командира вместе с миссией и загружает их после перезапуска. Требуется модуль «Данные ALiVE».</Russian>
 </Key>
 <Key ID="STR_ALIVE_OPCOM_NAME">
     <English>Custom Name:</English>
@@ -3351,13 +3351,13 @@
 
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_FIELDWORKS_USAGE">
-    <English>Place one anywhere. Trenches are saved with the mission when mission saving is on, for a side with or without an AI Commander.</English>
-    <Chinese>放置於任意位置。啟用任務存檔時，戰壕會隨任務一併存檔，無論陣營是否有 AI 指揮官。</Chinese>
-    <Chinesesimp>放置于任意位置。启用任务存档时，战壕会随任务一并存档，无论阵营是否有 AI 指挥官。</Chinesesimp>
-    <Spanish>Colócalo en cualquier sitio. Las trincheras se guardan con la misión cuando el guardado está activado, tenga o no el bando un Comandante IA.</Spanish>
-    <French>Placez-le n'importe où. Les tranchées sont sauvegardées avec la mission quand la sauvegarde est activée, que le camp ait ou non un Commandant IA.</French>
-    <Portuguese>Coloque-o em qualquer lugar. As trincheiras são salvas com a missão quando o salvamento está ativado, tenha ou não o lado um Comandante IA.</Portuguese>
-    <Russian>Поставьте в любом месте. При включённом сохранении миссии окопы сохраняются вместе с ней, есть у стороны ИИ-командир или нет.</Russian>
+    <English>Place one anywhere. Trenches are saved with the mission when mission saving is on. If the side has an AI Commander, set that commander's Persistent setting to Yes too, or that side's trenches aren't saved.</English>
+    <Chinese>放置於任意位置。啟用任務存檔時，戰壕會隨任務一併存檔。如果該陣營有 AI 指揮官，還要把該指揮官的「持久化」設為「是」，否則該陣營的戰壕不會存檔。</Chinese>
+    <Chinesesimp>放置于任意位置。启用任务存档时，战壕会随任务一并存档。如果该阵营有 AI 指挥官，还要把该指挥官的“持久性”设为“是”，否则该阵营的战壕不会存档。</Chinesesimp>
+    <Spanish>Colócalo en cualquier sitio. Las trincheras se guardan con la misión cuando el guardado está activado. Si el bando tiene un Comandante IA, pon también en Sí el ajuste Persistente de ese comandante; si no, las trincheras de su bando no se guardan.</Spanish>
+    <French>Placez-le n'importe où. Les tranchées sont sauvegardées avec la mission quand la sauvegarde est activée. Si le camp a un Commandant IA, mettez aussi son réglage Persistant sur Oui, sinon les tranchées de son camp ne sont pas sauvegardées.</French>
+    <Portuguese>Coloque-o em qualquer lugar. As trincheiras são salvas com a missão quando o salvamento está ativado. Se o lado tiver um Comandante IA, defina também a opção Persistente desse comandante como Sim; senão, as trincheiras do lado dele não são salvas.</Portuguese>
+    <Russian>Поставьте в любом месте. При включённом сохранении миссии окопы сохраняются вместе с ней. Если у стороны есть ИИ-командир, включите и его настройку «Сохраняемый» («Да»), иначе окопы его стороны не сохранятся.</Russian>
 </Key>
 
 <Key ID="STR_ALIVE_FIELDWORKS_DIG_WHO">

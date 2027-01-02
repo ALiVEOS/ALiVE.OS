@@ -61,7 +61,7 @@ class CfgALiVEModConflicts {
         name = "BHL AI";
         patches[] = {"BHL_AI"};
         missionVar = "";
-        effect = "it changes how every AI helicopter lands, ALiVE's transport and resupply helicopters included";
+        effect = "it takes over the landing of AI helicopters with a Transport Unload, Get Out or Land waypoint, ALiVE's included. ALiVE's resupply helicopters land as usual";
         handling = "";
         groupVars[] = {};
         unitVars[] = {};

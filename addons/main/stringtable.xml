@@ -10324,13 +10324,13 @@ Sí: los guardias de los campamentos aleatorios de Colocación Militar y de la c
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_WIN_SAVES_MISSION_DATA_LOCALLY_OR_TO_AN_EXTERNAL">
-    <English>Saves mission data, locally or to an external database, and turns on saving for all the other modules. Statistics need it too.</English>
-    <Chinesesimp>将任务数据保存到本地或外部数据库，并为所有其他模块开启保存功能。统计数据也需要它。</Chinesesimp>
-    <Chinese>將任務資料儲存到本機或外部資料庫，並為所有其他模組開啟儲存功能。統計資料也需要它。</Chinese>
-    <Spanish>Guarda los datos de la misión, en local o en una base de datos externa, y activa el guardado de todos los demás módulos. Las estadísticas también lo necesitan.</Spanish>
-    <French>Enregistre les données de mission, localement ou dans une base de données externe, et active la sauvegarde pour tous les autres modules. Les statistiques en ont aussi besoin.</French>
-    <Portuguese>Salva os dados da missão, localmente ou em um banco de dados externo, e ativa o salvamento de todos os outros módulos. As estatísticas também precisam dele.</Portuguese>
-    <Russian>Сохраняет данные миссии локально или во внешнюю базу данных и включает сохранение для всех остальных модулей. Для статистики это тоже нужно.</Russian>
+    <English>Saves the mission so you can carry on with it after a restart. In the other modules, set Persistent to Yes for what you want to keep. Statistics need this module too.</English>
+    <Chinesesimp>保存任务，以便重启后继续。在其他模块中，把想要保留的内容的“持久性”设为“是”。统计数据也需要此模块。</Chinesesimp>
+    <Chinese>儲存任務，以便重新啟動後繼續。在其他模組中，把想要保留的內容的「持久化」設為「是」。統計資料也需要此模組。</Chinese>
+    <Spanish>Guarda la misión para que puedas continuarla tras un reinicio. En los demás módulos, pon Persistente en Sí para lo que quieras conservar. Las estadísticas también necesitan este módulo.</Spanish>
+    <French>Enregistre la mission pour que vous puissiez la reprendre après un redémarrage. Dans les autres modules, mettez Persistant sur Oui pour ce que vous voulez conserver. Les statistiques ont aussi besoin de ce module.</French>
+    <Portuguese>Salva a missão para que você possa continuá-la após um reinício. Nos outros módulos, defina Persistente como Sim para o que quiser manter. As estatísticas também precisam deste módulo.</Portuguese>
+    <Russian>Сохраняет миссию, чтобы её можно было продолжить после перезапуска. В других модулях включите «Сохраняемый» («Да») для всего, что хотите сохранить. Для статистики этот модуль тоже нужен.</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_WIN_SCENARIOS_BUILT_WITH_ALIVE_CAN_BE_PLAYED_JUS">
