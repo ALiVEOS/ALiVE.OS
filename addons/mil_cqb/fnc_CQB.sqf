@@ -1067,14 +1067,31 @@ switch(_operation) do {
                 // Houses cleared one by one in an earlier session come off again, and stay
                 // remembered for the next save.
                 private _clearedHouses = [_args, "clearedHouses", []] call ALiVE_fnc_hashGet;
-                if (_clearedHouses isEqualType []) then {
+                if (_clearedHouses isEqualType [] && {_clearedHouses isNotEqualTo []}) then {
+                    // Only the house on that very spot: the nearest of its type within 50 m was taken, so when a map
+                    // update had moved or removed the cleared house, a neighbour nobody cleared lost its garrison.
+                    private _bySpot = createHashMap;
+                    {
+                        private _at = getPosATL _x;
+                        (_bySpot getOrDefault [[toLower typeOf _x, floor ((_at select 0) / 4), floor ((_at select 1) / 4)], [], true]) pushBack _x;
+                    } forEach _data;
+                    private _off = [];
                     {
                         _x params [["_type", ""], ["_spot", []]];
                         if (_type isEqualType "" && {_spot isEqualType []} && {count _spot >= 2}) then {
-                            private _h = _spot nearestObject _type;
-                            if (!isNull _h) then { _data = _data - [_h]; _disabled = _disabled - [_h] };
+                            _spot params ["_sx", "_sy"];
+                            if (_sx isEqualType "") then { _sx = parseNumber _sx };
+                            if (_sy isEqualType "") then { _sy = parseNumber _sy };
+                            {
+                                private _cx = floor (_sx / 4) + _x;
+                                {
+                                    { if (_x distance2D [_sx, _sy] < 3) then { _off pushBackUnique _x } } forEach (_bySpot getOrDefault [[toLower _type, _cx, floor (_sy / 4) + _x], []]);
+                                } forEach [-1, 0, 1];
+                            } forEach [-1, 0, 1];
                         };
                     } forEach _clearedHouses;
+                    _data = _data - _off;
+                    _disabled = _disabled - _off;
                     _logic setVariable ["clearedHouses", +_clearedHouses];
                 };
             };
