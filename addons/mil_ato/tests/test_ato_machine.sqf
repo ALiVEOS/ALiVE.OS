@@ -1494,6 +1494,17 @@ observation sequences, because those are what the table exists to prevent.
         (([(_shLate select 0), "state", ""] call ALIVE_fnc_hashGet) isEqualTo "PARKED")
         && {"placeOnSlot" in (_shLate select 2)}] call _fnc_check;
 
+    // its pilot gone on the way to the runway: back to its stand, never thrown into the air (one with nobody in it was)
+    {
+        _x params ["_what", "_flags"];
+        private _npRow = [_m, "newRow", ["BLU_F_NP", [[100,100,0], 0, "land"]]] call ALIVE_fnc_ATOMachine;
+        [_npRow, "state", "LAUNCHING"] call ALIVE_fnc_hashSet;
+        [_npRow, "deadlineAt", 1000] call ALIVE_fnc_hashSet;
+        private _np = [_m, "step", [_npRow, [_flags + [["fixedWing", true], ["needsRunway", true], ["canMove", true], ["altAGL", 1]]] call _fnc_obs, "", 1002]] call ALIVE_fnc_ATOMachine;
+        [format ["%1 during a launch, it goes back to its stand and its job to another", _what],
+            (([(_np select 0), "state", ""] call ALIVE_fnc_hashGet) isEqualTo "PARKED")
+            && {"assignFailed" in (_np select 2)} && {!("forceLaunch" in (_np select 2))}] call _fnc_check;
+    } forEach [["its crew gone", [["crewLoss", true]]], ["its pilot dead", [["pilotDead", true], ["deadAboard", true]]]];
     if (count _fails == 0) then {
         diag_log "=== ATO Machine test: ALL PASS ===";
     } else {

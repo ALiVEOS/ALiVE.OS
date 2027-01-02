@@ -589,9 +589,14 @@ switch(_operation) do {
                                 // while that happens. The job goes back to be given
                                 // to another aircraft.
                                 private _held = "heldOnStand" call _fnc_o;
-                                private _cannotFly = !([_obs, "canMove", true] call ALIVE_fnc_hashGet)
+                                // Nor is one whose pilot is gone: killed or out of it on the
+                                // way to the runway, it was thrown six hundred metres up at
+                                // the deadline with nobody flying it.
+                                private _noPilot = ("crewLoss" call _fnc_o || {"pilotDead" call _fnc_o})
+                                    && {!_launching} && {!_airborne} && {("altAGL" call _fnc_n) < 5};
+                                private _cannotFly = _noPilot || {!([_obs, "canMove", true] call ALIVE_fnc_hashGet)
                                     && {!_launching} && {!_held}
-                                    && {(("fuel" call _fnc_n) > 0) || {_expired}};
+                                    && {(("fuel" call _fnc_n) > 0) || {_expired}}};
                                 // On its way for THIS launch: stood on its taxi route
                                 // (the stamp from an earlier launch is older than this
                                 // state's entry, so it never counts), or not held on
