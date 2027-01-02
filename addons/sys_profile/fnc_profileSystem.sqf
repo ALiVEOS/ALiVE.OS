@@ -211,8 +211,12 @@ switch(_operation) do {
         // create profiles for all players that dont have profiles
         ["INIT"] call ALIVE_fnc_createProfilesFromPlayers;
 
+        // Synced squads added to the mission after the save was made: kept back here, as loading the save clears every
+        // force made before it, and taken over once it has loaded
+        private _addedLater = if (_persistent && {_syncMode == "ADD"}) then { [_logic, "editorSquads", _syncedUnits] call MAINCLASS } else { [] };
+
         // create profiles for all map units that dont have profiles
-        [_syncMode, _syncedUnits, false] call ALIVE_fnc_createProfilesFromUnits;
+        [_syncMode, _syncedUnits - _addedLater, false] call ALIVE_fnc_createProfilesFromUnits;
 
         // turn on debug again to see the state of the profile handler, and set debug on all a profiles
         [ALIVE_profileHandler,"debug", _debug] call ALIVE_fnc_profileHandler;
@@ -257,6 +261,11 @@ switch(_operation) do {
         // if persistent load data
         if (ALIVE_loadProfilesPersistent) then {
             call ALIVE_fnc_profilesLoadData;
+            if (_addedLater isNotEqualTo []) then {
+                [_syncMode, _addedLater, false] call ALIVE_fnc_createProfilesFromUnits;
+                ["Virtual AI System - %1 squad(s) and %2 empty vehicle(s) synced to the module after the save was made were added to the saved forces",
+                    ALiVE_editorSquadsAdded select 0, ALiVE_editorSquadsAdded select 1] call ALiVE_fnc_dump;
+            };
         } else {
             // An AI Commander set to Persistent keeps its objectives in the save, but without this module's own setting its
             // men aren't saved: after a load they all start again from the beginning. Said in the RPT and to the host or an admin
@@ -555,6 +564,74 @@ switch(_operation) do {
                     [_logic,"syncMode",_args] call ALIVE_fnc_hashSet;
             };
             _result = [_logic,"syncMode"] call ALIVE_fnc_hashGet;
+    };
+    // Given the objects synced to the module at the start, returns those of a squad (or empty vehicle) the save doesn't
+    // know yet. The save keeps a list of the synced squads it has seen: [faction and classes, place] each. One that is on
+    // it and not among the saved forces was lost in the campaign, and stays lost. A squad that was moved, or had its men
+    // changed where it stands, is still the same one. A save made before there was a list has none: all count as known.
+    case "editorSquads": {
+        _result = [];
+        private _now = []; // [faction and classes, place, its synced objects]
+        private _groups = [];
+        {
+            private _group = group _x;
+            if (isNull _group) then {
+                if (_x isKindOf "AllVehicles") then { _groups pushBack grpNull; _now pushBack [typeOf _x, (getPosATL _x) select [0, 2], [_x]] };
+            } else {
+                if (side _group != sideLogic) then {
+                    private _at = _groups find _group;
+                    if (_at > -1) then {
+                        ((_now select _at) select 2) pushBack _x;
+                    } else {
+                        private _classes = (units _group) apply { typeOf _x };
+                        _classes sort true;
+                        _groups pushBack _group;
+                        _now pushBack [([faction leader _group] + _classes) joinString ",", (getPosATL leader _group) select [0, 2], [_x]];
+                    };
+                };
+            };
+        } forEach _args;
+
+        private _known = [];
+        private _hasList = false;
+        if (!isNil "ALIVE_sys_data" && {!ALIVE_sys_data_DISABLED}) then {
+            private _store = ["get", ([""] call ALiVE_fnc_storeKeys) select 0] call ALiVE_fnc_storeFile;
+            // without saved forces the mission starts afresh, and so does the list
+            if (!isNil "_store" && {[_store] call ALIVE_fnc_isHash} && {"sys_profile" in (_store select 1)}) then {
+                private _slot = [_store, "sys_profile_editor", []] call ALIVE_fnc_hashGet;
+                if ([_slot] call ALIVE_fnc_isHash) then {
+                    _hasList = true;
+                    _known = +([_slot, "squads", []] call ALIVE_fnc_hashGet);
+                };
+            };
+        };
+
+        private _new = [];
+        if (_hasList) then {
+            private _left = +_known;
+            _new = _now;
+            {
+                private _same = _x;
+                _new = _new select {
+                    private _squad = _x;
+                    private _i = _left findIf { [_squad, _x] call _same };
+                    if (_i > -1) then { _left deleteAt _i };
+                    _i < 0
+                };
+            } forEach [
+                { params ["_a", "_b"]; (_a select 0) == (_b select 0) && {((_a select 1) distance2D (_b select 1)) < 5} },
+                { params ["_a", "_b"]; (_a select 0) == (_b select 0) },
+                { params ["_a", "_b"]; ((_a select 1) distance2D (_b select 1)) < 5 }
+            ];
+            { _result append (_x select 2) } forEach _new;
+        } else {
+            _new = _now;
+        };
+        // written with the forces (ALIVE_fnc_profileHandler "saveProfileData"), so the two always belong together
+        ALiVE_editorSquads = _known + (_new apply { [_x select 0, (_x select 1) apply { round _x }] });
+        ALiVE_editorSquadsListed = _hasList;
+        private _empty = { isNull group ((_x select 2) select 0) } count _new;
+        ALiVE_editorSquadsAdded = [count _new - _empty, _empty];
     };
     case "syncedUnits": {
             if(typeName _args == "ARRAY") then {

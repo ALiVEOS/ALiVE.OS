@@ -1091,6 +1091,21 @@ switch(_operation) do {
         _async = false; // Wait for response from server
         _missionName = ([""] call ALiVE_fnc_storeKeys) select 0; // group, mission and map
 
+        // The synced squads this save knows (ALIVE_fnc_profileSystem "editorSquads"), beside the forces and in the same
+        // store. Put in without writing the file, as the save of the forces below writes it
+        if (!isNil "ALiVE_editorSquads") then {
+            isNil {
+                private _was = ["get", _missionName] call ALiVE_fnc_storeFile;
+                private _store = if (isNil "_was") then { [] call ALIVE_fnc_hashCreate } else { [_was select 0, (_was select 1) + [], (_was select 2) + [], _was select 3] };
+                private _slot = [] call ALIVE_fnc_hashCreate;
+                [_slot, "squads", +ALiVE_editorSquads] call ALIVE_fnc_hashSet;
+                if (([_store, "sys_profile_editor", []] call ALIVE_fnc_hashGet) isNotEqualTo _slot) then {
+                    [_store, "sys_profile_editor", _slot] call ALIVE_fnc_hashSet;
+                    ["set", _missionName, _store] call ALiVE_fnc_storeFile;
+                };
+            };
+        };
+
         _splitAt = diag_tickTime;
         _saveResult = [ALIVE_profileDatahandler, "bulkSave", ["sys_profile", _exportProfiles, _missionName, _async]] call ALIVE_fnc_Data;
         // read by the autosave's AUTOSAVE event: gathering the profiles against storing them

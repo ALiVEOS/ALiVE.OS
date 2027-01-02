@@ -77,8 +77,10 @@ if(ALIVE_loadProfilesPersistent) then {
                         ([_x, "type", ""] call ALIVE_fnc_hashGet) == "entity" && {!([_x, "isPlayer", false] call ALIVE_fnc_hashGet)}
                     };
                     if (_fromEditor isNotEqualTo []) then {
-                        ["Virtual AI System - %1 squad(s) placed in the editor were taken off the map, as the save decides which forces there are; one added to the mission after the save was made is not in it. To get it, start the mission without its save. First ones: %2",
-                            count _fromEditor, (_fromEditor select [0, 8]) apply { [([_x, "unitClasses", []] call ALIVE_fnc_hashGet) param [0, ""], ([_x, "position", [0, 0]] call ALIVE_fnc_hashGet) select [0, 2] apply { round _x }] }] call ALiVE_fnc_dump;
+                        ["Virtual AI System - %1 squad(s) placed in the editor were taken off the map, as the save decides which forces there are; %3. First ones: %2",
+                            count _fromEditor, (_fromEditor select [0, 8]) apply { [([_x, "unitClasses", []] call ALIVE_fnc_hashGet) param [0, ""], ([_x, "position", [0, 0]] call ALIVE_fnc_hashGet) select [0, 2] apply { round _x }] },
+                            ["one added to the mission after the save was made is not in it. To get it, start the mission without its save",
+                                "one synced to the module after the save was made is added after the load"] select (missionNamespace getVariable ["ALiVE_editorSquadsListed", false])] call ALiVE_fnc_dump;
                     };
 
                     [ALIVE_profileHandler,"reset"] call ALIVE_fnc_profileHandler;
