@@ -2067,7 +2067,14 @@ switch(_operation) do {
             [_logic,"locked", false] call ALIVE_fnc_HashSet;
 
             // profile is fully spawned and cannot be corrupted -> allow damage again
-            {_x allowDamage true} foreach _units;
+            // but one in a land vehicle waits 5 s: the vehicle settles on the ground first, and the jolt killed crews at once
+            private _riding = _units select { (vehicle _x) isKindOf "LandVehicle" };
+            { _x allowDamage true } forEach (_units - _riding);
+            if (_riding isNotEqualTo []) then {
+                [{
+                    { if (alive _x) then { [_x, true] remoteExecCall ["allowDamage", _x] } } forEach _this;
+                }, _riding, 5] call CBA_fnc_waitAndExecute;
+            };
 
             // Integrate: LAMBS Danger takes the group on, now its waypoints and commands are set
             if (_group getVariable ["ALiVE_lambs_run", false]) then { ["attach", [_group, _logic]] call ALiVE_fnc_lambs };
