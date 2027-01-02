@@ -245,6 +245,17 @@ if (_isOpt) then {
     // its groups, under the faction's class and the categories' names (the main part may have none of them)
     private _groupLines = [_plan, _faction, _opt select 4] call ALiVE_fnc_fsGenGroups;
     if (count _groupLines > 0) then { _lines pushBack ""; _lines append _groupLines };
+    // a category the main part draws from another one, because its own groups are all in here: with this part loaded
+    // it has groups, so it is pointed back at itself, or ALiVE would never place them. What the main part says is written
+    // down beside it, as an import with this part loaded can't read that any more
+    private _back = (_plan getOrDefault ["aliveTypes", []]) select { (_x select 0) in (_opt select 4) };
+    if (count _back > 0) then {
+        _lines append ["", "class CfgALiVEFactions {", format ["    class %1 {", _faction getOrDefault ["class", _plan get "tag"]]];
+        { _lines pushBack format ["        ALiVE_FS_drawn_%1 = %2;", _x select 0, (_x select 1) call _q] } forEach _back;
+        _lines pushBack "        class GroupTypes {";
+        { _lines pushBack format ["            %1 = %2;", _x select 0, (_x select 0) call _q] } forEach _back;
+        _lines append ["        };", "    };", "};"];
+    };
 } else {
     // the gear pools worn by a soldier, read by the runtime (rt\fn_applyLoadout.sqf); an optional part's men too,
     // since the pools are only names

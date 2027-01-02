@@ -224,8 +224,14 @@ if (!(_studioTag isEqualTo "") && {isClass _block}) then {
     _alive set ["auto", _auto];
     _alive set ["suppliesExtra", ((getArray (_block >> "supplies")) select { !((toLower _x) in _crateClasses) && {([_x, "gear"] call _ok)} }) select [0, 32]];
     _alive set ["containers", ((getArray (_block >> "containers")) select { [_x, "gear"] call _ok }) select [0, 16]];
-    // redirects: an empty ALiVE category drawn from another of the faction's categories
-    _alive set ["redirects", (((configProperties [_block >> "GroupTypes", "isText _x", true]) select { (configName _x) in FS_ALIVE_CATEGORIES }) apply { createHashMapFromArray [["from", configName _x], ["to", getText _x]] }) select [0, 11]];
+    // redirects: an empty ALiVE category drawn from another of the faction's categories. One that names itself
+    // is an optional part's: what the main part says is beside it (fsGenConfig)
+    private _redirects = ((configProperties [_block >> "GroupTypes", "isText _x", true]) select { (configName _x) in FS_ALIVE_CATEGORIES }) apply {
+        private _from = configName _x; private _to = getText _x;
+        if (_to == _from) then { _to = getText (_block >> ("ALiVE_FS_drawn_" + _from)) };
+        [_from, _to]
+    };
+    _alive set ["redirects", ((_redirects select { (_x select 1) != "" }) apply { createHashMapFromArray [["from", _x select 0], ["to", _x select 1]] }) select [0, 11]];
 };
 
 // 6. Which of its categories ALiVE places nothing from. A merge works this out itself, for the merged faction (#1338).
