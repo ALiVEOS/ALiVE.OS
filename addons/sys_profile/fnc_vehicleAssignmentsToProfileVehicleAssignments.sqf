@@ -127,6 +127,9 @@ if(_profileType == "vehicle") then {
     _units = _profile select 2 select 21; //[_profile,"units"] call ALIVE_fnc_hashGet;
     _group = group (_units select 0);
     _vehiclesUnitsIn = _units call ALIVE_fnc_unitArrayGetVehiclesWithin;
+    // read before the loop: its despawn deletes the vehicles, and a deleted one no longer tells its profile. Called from
+    // a script that can be interrupted, the group was then taken off the vehicle it was still sitting in
+    private _nowInIDs = _vehiclesUnitsIn apply { _x getVariable ["profileID","none"] };
 
     /*
     ["VA TO PVA : %1",_profileID] call ALIVE_fnc_dump;
@@ -175,7 +178,6 @@ if(_profileType == "vehicle") then {
     // A vehicle the men have all got out of still named this group, as each side clears only its own half.
     // A static gun so left was never despawned and, once virtual, never spawned again for a player (RSS7, 13
     // Nov), so the group is taken off every vehicle it is no longer in.
-    private _nowInIDs = _vehiclesUnitsIn apply { _x getVariable ["profileID","none"] };
     {
         private _oldVehicle = [ALIVE_profileHandler, "getProfile", _x] call ALIVE_fnc_profileHandler;
         if (!isNil "_oldVehicle" && {!(_x in _nowInIDs)}) then {
