@@ -1027,10 +1027,6 @@ switch(_operation) do {
             ["ALiVE MIL_ARTILLERY - battery %1 is dry, requesting resupply to %2", _entityID, mapGridPosition _pos] call ALiVE_fnc_dump;
         };
 
-        // ask for a convoy (a LOGCOM module answers with ARTY_RESUPPLY_ARRIVED)
-        private _event = ['ARTY_RESUPPLY_REQUEST', [_pos, _sideText, "ARTY", format ["ARTY-%1", _entityID], _entityID], "MilArtillery"] call ALIVE_fnc_event;
-        [ALIVE_eventLog, "addEvent", _event] call ALIVE_fnc_eventLog;
-
         // guaranteed fallback: refill after a convoy-travel-scale delay whether
         // or not a truck ever arrives. refillBattery is idempotent, so if the
         // convoy arrives first this timer just no-ops.
@@ -1040,6 +1036,11 @@ switch(_operation) do {
             sleep _delay;
             [_logic,"refillBattery",_entityID] call ALIVE_fnc_MilArtillery;
         };
+
+        // after the timer, so an error in asking can't leave the battery waiting for good
+        // ask for a convoy (a LOGCOM module answers with ARTY_RESUPPLY_ARRIVED)
+        private _event = ['ARTY_RESUPPLY_REQUEST', [_pos, _sideText, "ARTY", format ["ARTY-%1", _entityID], _entityID], "MilArtillery"] call ALIVE_fnc_event;
+        [ALIVE_eventLog, "addEvent", _event] call ALIVE_fnc_eventLog;
     };
 
     // Single owner of the RESUPPLYING -> IDLE transition. Idempotent: only the

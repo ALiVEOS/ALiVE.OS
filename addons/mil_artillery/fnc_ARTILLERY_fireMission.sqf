@@ -264,6 +264,34 @@ if (_missile) then {
 
 // resolve the magazine - the round asked for (HE unless a player chose otherwise), then whatever the gun carries
 private _gunLead = _guns select 0;
+
+// ALiVE counts the rounds of a battery, but the gun holds far fewer (a D-30 10 HE of the battery's 60), and nothing
+// filled it up again: once its HE was gone it fired its smoke at the enemy. So a gun with too few rounds of this kind
+// for the mission is loaded afresh, where it is local. A missile launcher has its own count (below)
+if (!_missile) then {
+    private _need = 1 + ceil ((_roundsThisMission max 1) / count _guns);
+    private _low = _guns select {
+        private _gun = _x;
+        private _held = 0;
+        private _mags = (magazinesAllTurrets _gun) select { (_x select 2) > 0 && {[_ordnance, _x select 0] call ALIVE_fnc_isMagazineOfOrdnanceType} };
+        { _held = _held + (_x select 2) } forEach _mags;
+        // one that never carries this kind isn't filled up for it
+        _held < _need && {([typeOf _gun, _ordnance] call ALIVE_fnc_getArtyMagazineType) != ""}
+    };
+    if (_low isNotEqualTo []) then {
+        { [_x, { _this setVehicleAmmo 1 }] remoteExec ["call", _x] } forEach _low;
+        if (_debug) then {
+            ["ALiVE MIL_ARTILLERY - %1 gun(s) of battery %2 had too few %3 rounds for this mission and were loaded again", count _low, _entityID, _ordnance] call ALiVE_fnc_dump;
+        };
+        sleep 2;
+    };
+};
+// what an HE order may fall back to among these magazines: anything but smoke and flares. "" for none
+private _fnc_lethal = {
+    private _i = _this findIf { [_ordnance, _x] call ALIVE_fnc_isMagazineOfOrdnanceType };
+    if (_i < 0) then { _i = _this findIf { !(["SMOKE", _x] call ALIVE_fnc_isMagazineOfOrdnanceType) && {!(["ILLUM", _x] call ALIVE_fnc_isMagazineOfOrdnanceType)} } };
+    if (_i < 0) then { "" } else { _this select _i }
+};
 private _mag = [_gunLead, _ordnance] call ALIVE_fnc_getArtyMagazineType;
 // a flare over a night fight is never swapped for a shell
 if (_illumOnly && {_mag == "" || {!([_targetPos select 0, _targetPos select 1, 0] inRangeOfArtillery [[_gunLead], _mag])}}) exitWith {
@@ -283,7 +311,7 @@ if (_mag == "" && {_ordnance != "HE"}) then {
     _mag = [_gunLead, "HE"] call ALIVE_fnc_getArtyMagazineType;
 };
 if (_mag == "") then {
-    private _types = (typeOf _gunLead) call ALiVE_fnc_GetArtyRounds;
+    private _types = ((typeOf _gunLead) call ALiVE_fnc_GetArtyRounds) - ["SMOKE", "ILLUM"];
     if (count _types > 0) then {
         _mag = [_gunLead, _types select 0] call ALIVE_fnc_getArtyMagazineType;
     };
@@ -295,8 +323,7 @@ if (_mag == "") then {
     // Prefer an HE-classified magazine, else take the first offered.
     private _liveMags = getArtilleryAmmo [_gunLead];
     if (count _liveMags > 0) then {
-        private _idx = _liveMags findIf { [_ordnance, _x] call ALIVE_fnc_isMagazineOfOrdnanceType };
-        _mag = _liveMags select (_idx max 0);
+        _mag = _liveMags call _fnc_lethal;
         if (_debug) then {
             ["ALiVE MIL_ARTILLERY - ordnance resolved from the live gun for %1: %2", typeOf _gunLead, _mag] call ALiVE_fnc_dump;
         };
@@ -307,7 +334,7 @@ if (_mag == "") then {
     // whatever the config lists rather than standing down
     private _cfgMags = (typeOf _gunLead) call ALIVE_fnc_getArtyMagazines;
     if (count _cfgMags > 0) then {
-        _mag = _cfgMags select 0;
+        _mag = _cfgMags call _fnc_lethal;
         if (_debug) then {
             ["ALiVE MIL_ARTILLERY - ordnance unclassifiable for %1, falling back to its first magazine %2", typeOf _gunLead, _mag] call ALiVE_fnc_dump;
         };
@@ -327,11 +354,15 @@ if (_mag == "") exitWith {
 // a carried magazine (preferring HE) so the range check and the shot agree.
 private _liveMags = getArtilleryAmmo [_gunLead];
 if (count _liveMags > 0 && {!(_mag in _liveMags)}) then {
-    private _idx = _liveMags findIf { [_ordnance, _x] call ALIVE_fnc_isMagazineOfOrdnanceType };
     if (_debug) then {
         ["ALiVE MIL_ARTILLERY - %1: config named %2 but the gun carries %3 - firing a carried round instead", typeOf _gunLead, _mag, _liveMags] call ALiVE_fnc_dump;
     };
-    _mag = _liveMags select (_idx max 0);
+    _mag = _liveMags call _fnc_lethal;
+};
+if (_mag == "") exitWith {
+    ["ALiVE MIL_ARTILLERY - fire mission aborted: %1 holds nothing but smoke and flares - battery stood down", typeOf _gunLead] call ALiVE_fnc_dump;
+    ["STR_ALIVE_MIL_ARTILLERY_CALL_NOGUNS"] call _fnc_tell;
+    [1] call _fnc_release;
 };
 
 // a missile launcher fires no more missiles than it carries, HE first and its cluster missiles once those
@@ -362,26 +393,43 @@ if (_missile && {_roundsThisMission <= 0}) exitWith {
 // to be an 8-20km system, nothing like the howitzer defaults. Cached on the
 // record so battery picks stop offering it unreachable targets. A missile
 // launcher has no artillery computer to ask; its range came from config
-if (!_missile && {!([_record,"probed",false] call ALiVE_fnc_hashGet)}) then {
-    private _probeMag = (getArtilleryAmmo [_gunLead]) param [0, _mag];
+// Measured in steps first, then closer until both ends are right to about 50 m. Steps alone called a D-30 ready from
+// 1500 m when it can't fire below some 1900, and cut a gun that reaches 15 km short at 12. "envelope" marks a record
+// measured this way, as older saves hold one with the steps alone
+if (!_missile && {([_record,"envelope",0] call ALiVE_fnc_hashGet) < 2}) then {
+    private _probeMags = getArtilleryAmmo [_gunLead];
+    private _probeMag = if (_ordnance == "HE") then { _mag } else { _probeMags call { private _i = _this findIf { ["HE", _x] call ALIVE_fnc_isMagazineOfOrdnanceType }; _this param [_i max 0, _mag] } };
     if (_probeMag != "") then {
+        private _fnc_reaches = { (_gunLead getPos [_this, 0]) inRangeOfArtillery [[_gunLead], _probeMag] };
+        // between a distance it reaches and one it doesn't
+        private _fnc_closer = { params ["_in", "_out"]; while { abs (_in - _out) > 50 } do { private _m = (_in + _out) / 2; if (_m call _fnc_reaches) then { _in = _m } else { _out = _m } }; _in };
         private _minR = -1;
         private _maxR = -1;
+        private _below = 0;
+        private _above = -1;
         {
-            if ((_gunLead getPos [_x, 0]) inRangeOfArtillery [[_gunLead], _probeMag]) then {
+            if (_x call _fnc_reaches) then {
                 if (_minR < 0) then { _minR = _x; };
                 _maxR = _x;
+                _above = -1;
+            } else {
+                if (_minR < 0) then { _below = _x };
+                if (_maxR > 0 && {_above < 0}) then { _above = _x };
             };
-        } forEach [500, 1000, 2000, 4000, 6000, 8000, 12000, 16000, 20000, 24000];
+        } forEach [500, 1000, 2000, 4000, 6000, 8000, 12000, 16000, 20000, 24000, 32000, 40000];
         if (_minR > 0) then {
+            // the shells are spread round the target, so the nearest target is that much further out
+            _minR = ceil (([_minR, _below] call _fnc_closer) + _dispersion);
+            if (_above > 0) then { _maxR = floor ([_maxR, _above] call _fnc_closer) };
             // only a SUCCESSFUL sweep pins the flag - a blank sweep (bad
             // probe magazine, terrain blanking the samples) must retry on
             // the next mission or the coarse defaults are frozen forever
             [_record,"probed",true] call ALiVE_fnc_hashSet;
-            [_record,"minRange", _minR * 0.75] call ALiVE_fnc_hashSet;
+            [_record,"envelope",2] call ALiVE_fnc_hashSet;
+            [_record,"minRange", _minR] call ALiVE_fnc_hashSet;
             [_record,"maxRange", _maxR] call ALiVE_fnc_hashSet;
             if (_debug) then {
-                ["ALiVE MIL_ARTILLERY - battery %1 envelope probed: %2m to %3m (%4)", _entityID, round (_minR * 0.75), _maxR, _probeMag] call ALiVE_fnc_dump;
+                ["ALiVE MIL_ARTILLERY - battery %1 envelope probed: %2m to %3m (%4)", _entityID, _minR, _maxR, _probeMag] call ALiVE_fnc_dump;
             };
         };
     };
