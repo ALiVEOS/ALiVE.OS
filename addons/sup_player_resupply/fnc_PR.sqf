@@ -2157,15 +2157,8 @@ switch(_operation) do {
                     [_radioBroadcast,"ALIVE_fnc_radioBroadcast",true,false] spawn BIS_fnc_MP;
 
 
-                    // clear request markers
-
-                    _markers = [_logic,"marker"] call MAINCLASS;
-
-                    if(count _markers > 0) then {
-                        deleteMarkerLocal (_markers select 0);
-                    };
-
-                    [_logic,"marker",[]] call MAINCLASS;
+                    // A request's own pin goes when it is sent (resetRequest), so one here is for the player's next request and
+                    // stays. It was taken away, with the items chosen for it, when the last delivery was reported
 
                     // display destination markers
 
@@ -2223,9 +2216,10 @@ switch(_operation) do {
 
                     };
 
-                    // set the tablet state to reset
-
-                    [_logic,"state","RESET"] call MAINCLASS;
+                    // set the tablet state to reset, unless the next request is being put together
+                    if (([_logic,"marker"] call MAINCLASS) isEqualTo [] && {([_logic,"payloadListValues"] call MAINCLASS) isEqualTo []}) then {
+                        [_logic,"state","RESET"] call MAINCLASS;
+                    };
 
                     // The destination stays marked for 10 minutes (it went after 30 s, and a tester was still looking
                     // for a dropped crate 15 minutes later), and each supply crate inside its circle is pinned where it
@@ -2291,19 +2285,13 @@ switch(_operation) do {
 
                     [_radioBroadcast,"ALIVE_fnc_radioBroadcast",true,false] spawn BIS_fnc_MP;
 
-                    // clear request markers
+                    // A request's own pin goes when it is sent (resetRequest), so one here is for the player's next request and
+                    // stays. It was taken away, with the items chosen for it, when the last delivery was reported
 
-                    _markers = [_logic,"marker"] call MAINCLASS;
-
-                    if(count _markers > 0) then {
-                        deleteMarkerLocal (_markers select 0);
+                    // set the tablet state to reset, unless the next request is being put together
+                    if (([_logic,"marker"] call MAINCLASS) isEqualTo [] && {([_logic,"payloadListValues"] call MAINCLASS) isEqualTo []}) then {
+                        [_logic,"state","RESET"] call MAINCLASS;
                     };
-
-                    [_logic,"marker",[]] call MAINCLASS;
-
-                    // set the tablet state to reset
-
-                    [_logic,"state","RESET"] call MAINCLASS;
 
 
                 };
