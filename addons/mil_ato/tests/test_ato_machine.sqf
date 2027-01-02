@@ -1042,6 +1042,26 @@ observation sequences, because those are what the table exists to prevent.
     ["and has its fuel back once it is, with its crew taken out",
         (([(_dgPark select 0), "state", ""] call ALIVE_fnc_hashGet) isEqualTo "PARKED")
         && {"releaseHold" in (_dgPark select 2)} && {"standDownCrew" in (_dgPark select 2)}] call _fnc_check;
+    // the same with a player in the back seat: its crew stays, so it stays held until they are out
+    private _bsFlags = [["deckHome", true], ["fixedWing", true], ["needsRunway", true], ["crewSeated", true], ["driverPresent", true], ["heldOnStand", true], ["canMove", false], ["fuel", 0]];
+    private _bsAboard = _bsFlags + [["playerPassenger", true], ["anyPlayerAboard", true]];
+    private _bsRow = [_m, "newRow", ["BLU_F_BS", [[100,100,0], 0, "deck"]]] call ALIVE_fnc_ATOMachine;
+    [_bsRow, "state", "RECOVERING"] call ALIVE_fnc_hashSet;
+    private _bsPark = [_m, "step", [_bsRow, [_bsAboard] call _fnc_obs, "", 1002]] call ALIVE_fnc_ATOMachine;
+    ["parked with a player behind its pilot, it is still held and its crew stays (#1415)",
+        (([(_bsPark select 0), "state", ""] call ALIVE_fnc_hashGet) isEqualTo "PARKED")
+        && {"holdOnStand" in (_bsPark select 2)} && {!("releaseHold" in (_bsPark select 2))} && {!("standDownCrew" in (_bsPark select 2))}] call _fnc_check;
+    private _bsStay = [_m, "step", [_bsPark select 0, [_bsAboard] call _fnc_obs, "", 1004]] call ALIVE_fnc_ATOMachine;
+    ["and for as long as the player sits there",
+        (([(_bsStay select 0), "state", ""] call ALIVE_fnc_hashGet) isEqualTo "PARKED") && {!("releaseHold" in (_bsStay select 2))}] call _fnc_check;
+    private _bsOut = [_m, "step", [_bsStay select 0, [_bsFlags] call _fnc_obs, "", 1006]] call ALIVE_fnc_ATOMachine;
+    ["the player out, its crew goes first and then it has its fuel back",
+        ((_bsOut select 2) find "standDownCrew") > -1 && {((_bsOut select 2) find "releaseHold") > ((_bsOut select 2) find "standDownCrew")}] call _fnc_check;
+    private _bsRow2 = [_m, "newRow", ["BLU_F_BT", [[100,100,0], 0, "deck"]]] call ALIVE_fnc_ATOMachine;
+    [_bsRow2, "state", "PARKED"] call ALIVE_fnc_hashSet;
+    private _bsFly = [_m, "step", [_bsRow2, [_bsFlags + [["playerControl", true], ["anyPlayerAboard", true]]] call _fnc_obs, "", 1006]] call ALIVE_fnc_ATOMachine;
+    ["the player in the pilot's seat, it has its fuel back at once",
+        (([(_bsFly select 0), "state", ""] call ALIVE_fnc_hashGet) isEqualTo "PLAYER_FLOWN") && {"releaseHold" in (_bsFly select 2)}] call _fnc_check;
     ["a helicopter lifts from where it stands",
         !("taxiOut" in (([[]] call _fnc_launchFrom) select 1))] call _fnc_check;
     ["and so does a VTOL",

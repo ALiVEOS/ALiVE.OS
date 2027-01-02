@@ -375,6 +375,11 @@ switch(_operation) do {
 
                             case "PARKED": {
                                 if (!_atHome) then { _next = "RECOVERING" };
+                                // Held for a player in its back seat (below). Once they are out its crew goes, and then
+                                // it gets its fuel back.
+                                if (_deckPlane && {"heldOnStand" call _fnc_o} && {!("settling" call _fnc_o)} && {!("anyPlayerAboard" call _fnc_o)}) then {
+                                    _effects append ["standDownCrew","releaseHold"];
+                                };
                                 // Out of sight and frozen while nobody who could
                                 // see it is near, the way a virtual profile is
                                 // nothing until somebody comes: players read an
@@ -1281,6 +1286,14 @@ switch(_operation) do {
             if (_state isEqualTo "LAUNCHING") then { _effects pushBack "releaseHold" };
             // Nor does a launch given up on let it roll until it is parked.
             if (_state isEqualTo "RECOVERING" && {_deckPlane}) then { _effects pushBack "releaseHold" };
+            // Nor once it is parked, while a player sits behind ALiVE's pilot: that crew is never taken out with a player
+            // aboard, and with fuel the pilot rolls it over the edge. It is held until the player is out, flies it
+            // themselves, or it is given a new job.
+            if (_deckPlane && {!_airborne} && {_next isEqualTo "PARKED"} && {_playerPassenger} && {"driverPresent" call _fnc_o}) then {
+                _effects = _effects - ["releaseHold"];
+                _effects pushBackUnique "holdOnStand";
+            };
+            if (_deckPlane && {_state isEqualTo "PARKED"} && {!(_next isEqualTo "ASSIGNED")}) then { _effects pushBackUnique "releaseHold" };
             // And a hull put out of sight is shown again on every way out of
             // every state: taken to another stand, handed to a player, lost
             // (a wreck left hidden could be neither cleared nor rescued) or
