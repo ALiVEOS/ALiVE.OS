@@ -283,7 +283,7 @@ B_ROK_typeMappings = [] call ALIVE_fnc_hashCreate;
 [B_ROK_typeMappings, "Mechanized", "vn_b_group_mech_rok_army"] call ALIVE_fnc_hashSet;
 [B_ROK_typeMappings, "Mechanized_MTP", "vn_b_group_mech_rok_marines"] call ALIVE_fnc_hashSet;
 [B_ROK_typeMappings, "Motorized", "vn_b_group_motor_rok_army"] call ALIVE_fnc_hashSet;
-[B_ROK_typeMappings, "Motorized", "vn_b_group_motor_rok_marines"] call ALIVE_fnc_hashSet;
+[B_ROK_typeMappings, "Motorized_MTP", "vn_b_group_motor_rok_marines"] call ALIVE_fnc_hashSet;
 [B_ROK_typeMappings, "SpecOps", "vn_b_group_men_rok_marines_68"] call ALIVE_fnc_hashSet;
 
 

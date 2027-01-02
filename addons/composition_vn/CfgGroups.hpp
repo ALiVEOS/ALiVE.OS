@@ -94,6 +94,121 @@ class CfgGroups
                 };
             };
         };
+        class VN_PL
+        {
+            class vn_o_group_boats_pl
+            {
+                name = "Single Boat Groups";
+                class ALiVE_vn_o_group_boat_pl_01
+                {
+                    name = $STR_VN_O_GROUP_BOAT_VCMF_01;
+                    faction = "O_PL";
+                    icon = "\A3\ui_f\data\map\markers\nato\o_naval.paa";
+                    rarityGroup = 0.5;
+                    side = 0;
+                    class Unit0
+                    {
+                        side = 0;
+                        vehicle = "vn_o_boat_01_mg_00_pl";
+                        rank = "CAPTAIN";
+                        position[] = {0,0,0};
+                    };
+                };
+                class ALiVE_vn_o_group_boat_pl_02
+                {
+                    name = $STR_VN_O_GROUP_BOAT_VCMF_01;
+                    faction = "O_PL";
+                    icon = "\A3\ui_f\data\map\markers\nato\o_naval.paa";
+                    rarityGroup = 0.5;
+                    side = 0;
+                    class Unit0
+                    {
+                        side = 0;
+                        vehicle = "vn_o_boat_02_mg_00_pl";
+                        rank = "CAPTAIN";
+                        position[] = {0,0,0};
+                    };
+                };
+            };
+        };
+        class VN_KR
+        {
+            class vn_o_group_boats_kr_70
+            {
+                name = "Single Boat Groups";
+                class ALiVE_vn_o_group_boat_kr_01
+                {
+                    name = $STR_VN_O_GROUP_BOAT_VCMF_01;
+                    faction = "O_CAM";
+                    icon = "\A3\ui_f\data\map\markers\nato\o_naval.paa";
+                    rarityGroup = 0.5;
+                    side = 0;
+                    class Unit0
+                    {
+                        side = 0;
+                        vehicle = "vn_o_boat_01_mg_00_kr";
+                        rank = "CAPTAIN";
+                        position[] = {0,0,0};
+                    };
+                };
+                class ALiVE_vn_o_group_boat_kr_02
+                {
+                    name = $STR_VN_O_GROUP_BOAT_VCMF_01;
+                    faction = "O_CAM";
+                    icon = "\A3\ui_f\data\map\markers\nato\o_naval.paa";
+                    rarityGroup = 0.5;
+                    side = 0;
+                    class Unit0
+                    {
+                        side = 0;
+                        vehicle = "vn_o_boat_02_mg_00_kr";
+                        rank = "CAPTAIN";
+                        position[] = {0,0,0};
+                    };
+                };
+            };
+        };
+    };
+
+    class Indep
+    {
+        class VN_FANK
+        {
+            class vn_i_group_boats_fank_71
+            {
+                name = "Single Boat Groups";
+                class ALiVE_vn_i_group_boat_fank_01
+                {
+                    name = $STR_VN_B_GROUP_BOAT_01;
+                    faction = "I_CAM";
+                    icon = "\A3\ui_f\data\map\markers\nato\n_naval.paa";
+                    rarityGroup = 0.5;
+                    side = 2;
+                    class Unit0
+                    {
+                        side = 2;
+                        vehicle = "vn_i_boat_12_02_fank_71";
+                        rank = "CAPTAIN";
+                        position[] = {0,0,0};
+                    };
+                };
+                class ALiVE_vn_i_group_boat_fank_02
+                {
+                    name = $STR_VN_O_GROUP_BOAT_VCMF_01;
+                    faction = "I_CAM";
+                    icon = "\A3\ui_f\data\map\markers\nato\n_naval.paa";
+                    rarityGroup = 0.5;
+                    side = 2;
+                    class Unit0
+                    {
+                        side = 2;
+                        vehicle = "vn_i_boat_02_mg_00_fank_70";
+                        rank = "CAPTAIN";
+                        position[] = {0,0,0};
+                    };
+                };
+            };
+        };
     };
 
     class West

@@ -551,7 +551,7 @@ ALiVE_PLACEMENT_GROUPBLACKLIST = ALiVE_PLACEMENT_CUSTOM_GROUPBLACKLIST +
     
     // PL (O_PL) - Pathet lao
     
-    // vn_o_group_boats_pl
+    // vn_o_group_boats_pl: S.O.G.'s own groups of several boats. ALiVE's single boats (ALiVE_vn_...) stay off this list, or there are no sea patrols
     "vn_o_group_boat_pl_01", // Armed Boats (Patrol)
     "vn_o_group_boat_pl_02", // Armed Boats (Squadron)
     "vn_o_group_boat_pl_03", // Boats (Transport)
@@ -572,7 +572,7 @@ ALiVE_PLACEMENT_GROUPBLACKLIST = ALiVE_PLACEMENT_CUSTOM_GROUPBLACKLIST +
     
     // KR (O_CAM) - Khmer Rouge
     
-    // vn_o_group_boats_kr_70
+    // vn_o_group_boats_kr_70: S.O.G.'s own groups of several boats. ALiVE's single boats (ALiVE_vn_...) stay off this list, or there are no sea patrols
     "vn_o_group_boat_kr_70_01", // Armed Boats (Patrol)
     "vn_o_group_boat_kr_70_02", // Armed Boats (Squadron)
     "vn_o_group_boat_kr_70_03", // Boats (Transport)
@@ -726,7 +726,7 @@ ALiVE_PLACEMENT_GROUPBLACKLIST = ALiVE_PLACEMENT_CUSTOM_GROUPBLACKLIST +
     
     // FANK (I_CAM) - Forces Armee National Khmer
     
-    // vn_i_group_boats_fank_71
+    // vn_i_group_boats_fank_71: S.O.G.'s own groups of several boats. ALiVE's single boats (ALiVE_vn_...) stay off this list, or there are no sea patrols
     "vn_i_group_boat_fank_70_03", // Armed Boats (Patrol)
     "vn_i_group_boat_fank_70_04", // Armed Boats (Squadron)
     "vn_i_group_boat_fank_70_05", // Boats (Transport)

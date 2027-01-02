@@ -417,6 +417,9 @@ ALIVE_VNDefaultResupplyGroupOptions = [] call ALIVE_fnc_hashCreate;
 [ALIVE_VNDefaultResupplyGroupOptions, "PR_STANDARD", [
 "vn_o_group_boats_vcmf",
 "vn_o_group_boats",
+"vn_o_group_boats_pl",
+"vn_o_group_boats_kr_70",
+"vn_i_group_boats_fank_71",
 "vn_b_group_boats"
 ]] call ALIVE_fnc_hashSet;
 
