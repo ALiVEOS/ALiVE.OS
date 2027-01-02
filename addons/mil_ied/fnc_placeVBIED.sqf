@@ -9,7 +9,10 @@ private ["_location","_radius","_veh", "_vblist","_num","_threat"];
 _location = _this select 0;
 _radius = _this select 1;
 
-_num = if (count _this > 2) then {
+// a town's own trigger gives its name here instead of a number
+private _town = if ((_this param [2, 0]) isEqualType "") then { _this select 2 } else { "" };
+
+_num = if (count _this > 2 && {_town == ""}) then {
     _threat = 100;
 
     (_this select 2)*10;
@@ -133,6 +136,16 @@ if (count _veh > 0) then {
         // making `_carType` undefined at the createVehicle call above.
     };
 
+};
+
+// the town's charges: once they're all gone, a save no longer gives the town new ones (case "state" in fnc_IED)
+if (_town != "") then {
+    private _charges = (_vblist apply { _x getVariable ["ALiVE_vbiedCharge", objNull] }) select { !isNull _x };
+    if (_charges isNotEqualTo []) then {
+        private _townBombs = ADDON getVariable ["townBombs", []];
+        _townBombs pushBack [_town, "LocationFateVB", _charges];
+        ADDON setVariable ["townBombs", _townBombs];
+    };
 };
 
 _vblist

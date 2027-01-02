@@ -110,7 +110,12 @@ if (!(_car getVariable ["ALiVE_vbiedDeletedEH", false])) then {
         params ["_car"];
         { deleteVehicle _x } forEach (_car getVariable ["ALiVE_vbiedLoad", []]);
         private _c = _car getVariable ["ALiVE_vbiedCharge", objNull];
-        if (!isNull _c) then { deleteVehicle _c };
+        if (!isNull _c) then {
+            // the car despawned with its charge unused: the module itself goes on the town's list, so a save never
+            // takes this town's car bombs for used up (case "state" in fnc_IED)
+            { if (_c in (_x select 2)) then { (_x select 2) pushBackUnique ADDON } } forEach (ADDON getVariable ["townBombs", []]);
+            deleteVehicle _c;
+        };
     }];
 };
 _car setVariable ["ALiVE_vbiedCharge", _charge];

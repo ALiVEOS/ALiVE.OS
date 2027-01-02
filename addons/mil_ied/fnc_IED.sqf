@@ -1126,7 +1126,7 @@ switch(_operation) do {
                         _trg setTriggerActivation["ANY","PRESENT",false];
                         // only someone the bomber would go after sets it off, so an insurgent player walking through
                         // doesn't use up the town's bomber
-                        _trg setTriggerStatements[format["this && {%1} && {thislist findIf {!(_x call ALiVE_fnc_iedBomberSpares)} > -1}", _trgCondPresence], format ["null = [[getpos thisTrigger,%1,'%2'],thisList] call ALIVE_fnc_createBomber", _size, _faction], ""];
+                        _trg setTriggerStatements[format["this && {%1} && {thislist findIf {!(_x call ALiVE_fnc_iedBomberSpares)} > -1}", _trgCondPresence], format ["null = [[getpos thisTrigger,%1,'%2'],thisList,false,""%3""] call ALIVE_fnc_createBomber", _size, _faction, _label], ""];
 
                         if (_debug) then {
                             ["ALIVE-%1 Suicide Bomber Trigger: created at %2 (%3)", time, _label, mapgridposition _pos] call ALiVE_fnc_dump;
@@ -1144,7 +1144,7 @@ switch(_operation) do {
                         _trg setTriggerArea[(_size+250),(_size+250),0,false];
 
                         _trg setTriggerActivation["ANY","PRESENT",false];
-                        _trg setTriggerStatements[format["this && {%1}", _trgCondPresence], format ["null = [getpos thisTrigger,%1] call ALIVE_fnc_placeVBIED",_size], ""];
+                        _trg setTriggerStatements[format["this && {%1}", _trgCondPresence], format ["null = [getpos thisTrigger,%1,""%2""] call ALIVE_fnc_placeVBIED",_size, _label], ""];
 
                         if (_debug) then {
                             ["ALIVE-%1 VBIED Trigger: created at %2 (%3)", time, _label, mapgridposition _pos] call ALiVE_fnc_dump;
@@ -2128,6 +2128,19 @@ switch(_operation) do {
 
         case "state": {
             TRACE_1("ALiVE IED state called",_logic);
+
+            // A town whose bomber is dead, or whose car bombs have all gone off or been disarmed, is saved with a
+            // roll no threat setting reaches, so the load doesn't give it new ones. Ones still out there come back.
+            private _townBombs = _logic getVariable ["townBombs", []];
+            if (isServer && {_townBombs isNotEqualTo []} && {!isNil QGVAR(STORE)}) then {
+                private _locs = [GVAR(STORE), "locations", [] call ALiVE_fnc_hashCreate] call ALiVE_fnc_hashGet;
+                {
+                    _x params ["_town", "_roll", "_bombs"];
+                    if ((_bombs findIf { !isNull _x && {!(_x isKindOf "CAManBase") || {alive _x}} }) < 0 && {_town in (_locs select 1)}) then {
+                        [[_locs, _town] call ALiVE_fnc_hashGet, _roll, 1000] call ALiVE_fnc_hashSet;
+                    };
+                } forEach _townBombs;
+            };
 
             if ((isnil "_args") || {!isServer}) exitwith {
                 _result = GVAR(STORE)

@@ -167,6 +167,14 @@ _bomber addMPEventHandler ["MPKilled", {
     ["ALIVE-%1 Suicide Bomber: killed, and his vest went off at %2", time, _at] call ALiVE_fnc_dump;
 }];
 
+// a town's own bomber: once he's dead, a save no longer gives the town a new one (case "state" in fnc_IED)
+private _town = _this param [3, ""];
+if (_town != "") then {
+    private _townBombs = ADDON getVariable ["townBombs", []];
+    _townBombs pushBack [_town, "LocationFateBomber", [_bomber]];
+    ADDON setVariable ["townBombs", _townBombs];
+};
+
 [_victim,_bomber, _pos] spawn {
 
     private["_victim","_bomber","_debug","_marker","_shell","_pos","_time","_timer"];
