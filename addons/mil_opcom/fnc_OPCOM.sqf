@@ -9163,6 +9163,18 @@ switch (_operation) do {
                     // The Players Up
                     if (_attacksAgain && {([_target,"opcom_state",""] call ALiVE_fnc_HashGet) isEqualTo "attacking"}) then { [_target,"attackUntil", time + 600] call ALiVE_fnc_HashSet };
 
+                    // A place held at the save by a group assigned to it stays held until a group is assigned again, for 10 minutes at
+                    // most and only while no enemy is near (analyzeclusteroccupation). The load lets that group go, and when it stood
+                    // further off the place became nobody's. A mark still on it at the save (saved again within those minutes) counts too.
+                    // Only when the groups came from the save as well: in a fresh start the same number belongs to another group
+                    if (missionNamespace getVariable ["ALIVE_loadProfilesPersistent", false] && {_loadControl != "asymmetric"} && {([_entry,"savedType",""] call ALiVE_fnc_HashGet) != "asymmetric"}) then {
+                        private _savedGroups = [_target,"section",[]] call ALiVE_fnc_HashGet;
+                        if (([_entry,"heldUntil",-1] call ALiVE_fnc_HashGet) > -1
+                            || {([_target,"opcom_state",""] call ALiVE_fnc_HashGet) in ["defend","defending","reserve","reserving","idle"]
+                                && {_savedGroups isEqualType []} && {(_savedGroups findIf { !isNil {[ALiVE_ProfileHandler,"getProfile",_x] call ALiVE_fnc_ProfileHandler} }) > -1}}
+                        ) then { [_target,"heldUntil", time + 600] call ALiVE_fnc_HashSet };
+                    };
+
                     _objectives set [_foreachIndex, _target];
                 } foreach _objectives;
 
@@ -9725,6 +9737,7 @@ switch (_operation) do {
         private _knownIDs = createHashMap;
         private _knownPos = [];
         private _unseenObjectives = [];
+        private _stillHeld = [];
         if (_knownTargets) then {
             ([_logic, "knownEnemy"] call MAINCLASS) params ["_kIDs", "_kPos"];
             { _knownIDs set [_x, true] } forEach _kIDs;
@@ -9835,6 +9848,16 @@ switch (_operation) do {
             } else {
                 if (_nearEnemies isnotequalto []) then {
                     _enemyObjectives pushback [_id, _nearFriendlies, _nearEnemies];
+                };
+            };
+
+            // held at the save, and no group assigned again yet (loadObjectivesDB)
+            private _heldUntil = [_objective,"heldUntil",-1] call ALiVE_fnc_HashGet;
+            if (_heldUntil > -1) then {
+                if (_heldUntil > time && {_section isEqualTo []} && {_nearEnemies isEqualTo []} && {_intent == ""}) then {
+                    if (!_heldOrAt) then { _stillHeld pushBack [_id, [], []] };
+                } else {
+                    [_objective,"heldUntil",-1] call ALiVE_fnc_HashSet;
                 };
             };
         } foreach _objectives;
@@ -9995,6 +10018,9 @@ switch (_operation) do {
                 if (_objective isNotEqualTo [] && {([_objective,"attackUntil", -1] call ALiVE_fnc_HashGet) > -1}) then { [_objective,"attackUntil", -1] call ALiVE_fnc_HashSet };
             } forEach _friendlyObjectives;
         };
+
+        // a new list: the look stored above keeps its own, as nobody stands at these places
+        if (_stillHeld isNotEqualTo []) then { _friendlyObjectives = _friendlyObjectives + _stillHeld };
 
         private _prios = switch (_controltype) do {
             case ("invasion");
