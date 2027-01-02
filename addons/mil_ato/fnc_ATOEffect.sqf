@@ -427,6 +427,8 @@ switch(_operation) do {
             _building setVariable ["ALiVE_mil_ato_smokeNext", time + 1, false];
             (boundingBoxReal _building) params ["_low", "_top"];
             if (isNil "ALiVE_ATO_smokeColours") then { ALiVE_ATO_smokeColours = createHashMap };
+            // the side each player is on, for the smoke of one who is killed right after the throw
+            { if (alive _x) then { _x setVariable ["ALiVE_mil_ato_side", side group _x, false] } } forEach allPlayers;
             {
                 private _class = typeOf _x;
                 private _coloured = ALiVE_ATO_smokeColours get _class;
@@ -451,8 +453,9 @@ switch(_operation) do {
                     private _off = sqrt (_dx * _dx + _dy * _dy);
                     (getShotParents _x) params [["_from", objNull], ["_who", objNull]];
                     if (isNull _who) then { _who = _from };
-                    private _s = side group _who;
-                    if (_off <= 50 && {isPlayer _who} && {_s in [west, east, independent]}) then {
+                    private _dead = !alive _who && {!isNil { _who getVariable "ALiVE_mil_ato_side" }};
+                    private _s = if (_dead) then { _who getVariable "ALiVE_mil_ato_side" } else { side group _who };
+                    if (_off <= 50 && {_dead || {isPlayer _who}} && {_s in [west, east, independent]}) then {
                         private _i = _seen findIf { (_x select 0) isEqualTo _s };
                         if (_i < 0) then { _seen pushBack [_s, time, _off] } else {
                             private _was = _seen select _i;
@@ -749,8 +752,9 @@ switch(_operation) do {
                                 !isNull _laser
                             }
                         };
-                        // no laser on any of them for 8 s, as one can flicker: the one with a player's smoke by it
-                        if (_i < 0 && {time - (_a param [9, -1e6]) > 8}) then {
+                        // no laser on any of them so far: the one with a player's smoke by it. A building chosen with a laser stays
+                        // the target when the laser goes off, until it's down
+                        if (_i < 0 && {time - (_a param [9, -1e6]) > ([8, 1e5] select (alive _on))}) then {
                             private _all = _g getVariable ["ALiVE_mil_ato_revealed", []];
                             private _smoked = [nil, "smokedBuilding", [_all, _side]] call ALIVE_fnc_ATOEffect;
                             if (!isNull _smoked && {_smoked != _on} && {!([nil, "houseBlocked", [[_smoked], _side, _g getVariable "ALiVE_mil_ato_civClear"]] call ALIVE_fnc_ATOEffect)}) then { _i = _all find _smoked };

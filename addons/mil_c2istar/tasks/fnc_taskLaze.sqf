@@ -288,11 +288,10 @@ switch (_taskState) do {
                             ["chat_smoke",_currentTaskDialog,_taskSide,_taskPlayers] call ALIVE_fnc_taskCreateRadioBroadcastForPlayers;
                         };
                         // the aircraft is there and holds its fire, because of friends or civilians near the target: said once
-                        // a minute, as its time over the target runs out. It then goes home, which ends the task
+                        // a minute, as its time over the target runs out. It then goes home, which ends the task. Said without
+                        // any smoke too, or with white smoke nobody heard why it didn't bomb
                         private _heldOn = _buildings findIf { time - (_x getVariable ["ALiVE_mil_ato_heldAt", -1e6]) < 5 };
-                        if ([_params,"smokeConfirmed",false] call ALIVE_fnc_hashGet
-                            && {time > ([_params,"holdSaidAt",-60] call ALIVE_fnc_hashGet) + 60}
-                            && {_heldOn >= 0}) then {
+                        if (_heldOn >= 0 && {time > ([_params,"holdSaidAt",-60] call ALIVE_fnc_hashGet) + 60}) then {
                             // which of the two it is, or a player who has walked away can't tell what to do
                             private _safe = missionNamespace getVariable ["ALiVE_ATO_laserSafeDistance", 150];
                             private _civClear = (_buildings select _heldOn) getVariable ["ALiVE_mil_ato_heldCivClear", _safe];
@@ -302,7 +301,9 @@ switch (_taskState) do {
                                 private _line = if (_friends && {_civilians}) then { "chat_hold_both" } else { ["chat_hold_civilians","chat_hold"] select _friends };
                                 // the two distances of the aircraft that is holding its fire
                                 private _spoken = [] call ALIVE_fnc_hashCreate;
-                                [_spoken,_line,([_currentTaskDialog,_line,[]] call ALIVE_fnc_hashGet) apply { [_x select 0, format [_x select 1, _safe, _civClear]] }] call ALIVE_fnc_hashSet;
+                                // which building it is (the target is in the list twice, so a strike on a single one gives its grid too)
+                                private _where = if (({ alive _x } count _buildings) > 1) then { format ["Target at grid %1. ", mapGridPosition (_buildings select _heldOn)] } else { "" };
+                                [_spoken,_line,([_currentTaskDialog,_line,[]] call ALIVE_fnc_hashGet) apply { [_x select 0, _where + format [_x select 1, _safe, _civClear]] }] call ALIVE_fnc_hashSet;
                                 [_line,_spoken,_taskSide,_taskPlayers] call ALIVE_fnc_taskCreateRadioBroadcastForPlayers;
                             };
                         };
