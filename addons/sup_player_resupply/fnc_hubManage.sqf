@@ -114,7 +114,7 @@ switch (_op) do {
         if (isNull _hub || {!createDialog "ALiVE_HubWindow"}) exitWith {};
         uiNamespace setVariable ["ALiVE_hub_manageHub", _hub];
         ALiVE_hub_dismantleArmed = -100;
-        ((findDisplay 9291) displayCtrl 92912) ctrlSetText (_hub getVariable ["ALiVE_hub_name", ""]);
+        ((findDisplay 9291) displayCtrl 92912) ctrlSetText (["", ["label", [_hub]] call ALIVE_fnc_hub] select ((_hub getVariable ["ALiVE_hub_name", ""]) != ""));
         ["refresh"] call ALIVE_fnc_hubManage;
         // the state changes while it is open: down, back, renamed, permissions changed
         [] spawn {
@@ -220,7 +220,13 @@ switch (_op) do {
         (_d displayCtrl 92916) ctrlSetStructuredText parseText "";
         private _netId = _hub call BIS_fnc_netId;
         switch (_args) do {
-            case "RENAME": { ["rename", [_netId, ctrlText (_d displayCtrl 92912)]] remoteExecCall ["ALIVE_fnc_hubRequest", 2] };
+            case "RENAME": {
+                private _text = ctrlText (_d displayCtrl 92912);
+                // the name as it was shown, not changed: a built hub's stays the one every player reads in their own language
+                private _was = _hub getVariable ["ALiVE_hub_name", ""];
+                if (_was != "" && {_text == (["label", [_hub]] call ALIVE_fnc_hub)}) then { _text = _was };
+                ["rename", [_netId, _text]] remoteExecCall ["ALIVE_fnc_hubRequest", 2];
+            };
             // pressed twice within 10 s, as Dismantle FOB is
             case "DISMANTLE": {
                 if (time - (missionNamespace getVariable ["ALiVE_hub_dismantleArmed", -100]) <= 10) then {

@@ -17,7 +17,9 @@ Parameters:
     ["start", [key, seconds, function, call, info]] - server: the site is down. In seconds the server
                                                    runs call (an array, e.g. ["hubRestore", [id]]) with
                                                    the function named; info is [side ("WEST".., "ANY"),
-                                                   position, label, "back" or "repair"] for the map
+                                                   position, label, "back" or "repair"] for the map. The label
+                                                   is a text, or [text key, name, whether the name is a key too]
+                                                   for one each player's machine words in its own language
     ["cancel", [key]]                            - server: the site is back or gone; no call is made
     ["sync", [key, paused, side, label]]         - server: stand still or run on, and a new side or name
                                                    (a FOB taken while down). Seconds left, -1 for none
@@ -69,7 +71,7 @@ switch (_op) do {
         if (!isServer) exitWith {};
         _args params [["_key", "", [""]], ["_wait", 0, [0]], ["_fn", "", [""]], ["_call", [], [[]]], ["_info", [], [[]]]];
         if (_key == "") exitWith {};
-        _info params [["_side", "ANY", [""]], ["_pos", [0, 0, 0], [[]]], ["_label", "", [""]], ["_mode", "back", [""]]];
+        _info params [["_side", "ANY", [""]], ["_pos", [0, 0, 0], [[]]], ["_label", "", ["", []]], ["_mode", "back", [""]]];
         if (isNil "ALiVE_siteClock") then { ALiVE_siteClock = createHashMap };
         private _at = (call _now) + (_wait max 0);
         // an earlier wait under the same key is called off by being replaced
@@ -257,6 +259,11 @@ switch (_op) do {
         } forEach (missionNamespace getVariable ["ALiVE_siteDownMarkers", []]);
         {
             _x params ["_key", "", "_pos", "_label", "_mode", "_at", "_left"];
+            if (_label isEqualType []) then {
+                _label params [["_k", "", [""]], ["_name", "", [""]], ["_isKey", false, [false]]];
+                if (_isKey) then { _name = localize _name };
+                _label = format [localize _k, _name];
+            };
             private _m = "ALiVE_siteDown_" + _key;
             if (markerType _m == "") then {
                 createMarkerLocal [_m, _pos];

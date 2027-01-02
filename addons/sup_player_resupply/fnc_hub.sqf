@@ -42,6 +42,7 @@ Parameters:
     ["settings", [module]] - the settings above, any machine
     ["markers", []] - a player's machine: keeps a map marker on each working hub of the player's side
     ["label", [hub]] - the hub's name, or "Logistics Hub" and its grid when it has none
+    ["kindKey", [kind]], ["builtKey", [name, kind]] - the text key of a built hub's name; "" from builtKey once renamed
     ["cleanName", [text]] - a name as a hub may carry it: no markup characters, at most 32 letters
     ["rename", [hubNetId, name]] - server, through ALIVE_fnc_hubRequest: the Manage Hub window's Rename
     ["rules", [module, kind]] - Who Can Collect (kind "COLLECT", the default) or Who Can Dismantle
@@ -85,7 +86,8 @@ Parameters:
     ["hubDown", [hubNetId, destroyed, byName, byEnemy]] - server: the hub stops working, and with a
         Repair Time comes back later
     ["hubRestore", [hubNetId]] - server: the hub works again, rebuilt if it can't be mended
-    ["siteLabel", [hubNetId]] - how the down, back and lost notifications and the down marker name it
+    ["siteLabel", [hubNetId, forMap]] - how the down, back and lost notifications name it; with forMap true, the
+        label ALiVE_fnc_siteClock's down marker is worded from on each player's machine
     The War Room's live map, on the server with no player; byText names who in the RPT. Each returns [ok, message
     key, its arguments], the key being why not when ok is false:
     ["admin", [op, [hubNetId, ...], byText]] - op "rename" [hubNetId, name] (an empty name clears it) or
@@ -132,7 +134,7 @@ private _result = nil;
 // are left open, as Military Logistics calls them while it handles a player's remote-executed request.
 if (isRemoteExecuted && {remoteExecutedOwner != 2} && {isNil "_ALiVE_hubCaller"} && {isNil "_ALiVE_rallyInner"}
     && {isNil "_ALiVE_fobCaller"} && {isNil "_ALiVE_zeusCaller"} && {isNil "_ALiVE_hubEvent"} && {!(_op in [
-    "label", "cleanName", "settings", "rules", "catalogueRules", "tabletModule", "unitSide", "nearHub", "isAdmin",
+    "label", "kindKey", "builtKey", "cleanName", "settings", "rules", "catalogueRules", "tabletModule", "unitSide", "nearHub", "isAdmin",
     "mayWho", "mayCollect", "mayDismantle", "sideCatalogue", "commanderFactions", "collectCost", "validateCollect",
     "permKey", "permCanSave", "permStoreKey", "keyAt", "siteLabel", "statsDeparture", "statsEventDone"
 ])}) exitWith {
@@ -180,7 +182,23 @@ switch (_op) do {
     case "label": {
         _args params [["_hub", objNull, [objNull]]];
         private _n = if (isNull _hub) then { "" } else { _hub getVariable ["ALiVE_hub_name", ""] };
+        // a built hub still under the name the server gave it reads in this machine's language
+        private _k = if (isNull _hub) then { ["", ""] } else { _hub getVariable ["ALiVE_hub_nameKey", ["", ""]] };
+        if (_k isEqualTypeArray ["", ""] && {(_k select 0) != ""} && {(_k select 1) isEqualTo _n}) exitWith { _result = localize (_k select 0) };
         _result = if (_n isEqualType "" && {_n != ""}) then { _n } else { format [localize "STR_ALIVE_HUB_MARKER", mapGridPosition _hub] };
+    };
+
+    // the text key a built hub is named by: FIELDHQ, HQ or SUPPLY
+    case "kindKey": {
+        _args params [["_kind", "", [""]]];
+        _result = switch (_kind) do { case "FIELDHQ": {"STR_ALIVE_HUB_FIELD_NAME"}; case "SUPPLY": {"STR_ALIVE_HUB_SUPPLY_NAME"}; default {"STR_ALIVE_HUB_HQ_NAME"} };
+    };
+
+    // server: that key while a built hub still has the name it was built with, "" once it was renamed or for any other hub
+    case "builtKey": {
+        _args params [["_name", "", [""]], ["_kind", "", [""]]];
+        private _key = ["kindKey", [_kind]] call ALIVE_fnc_hub;
+        _result = ["", _key] select (_kind != "" && {_name != ""} && {_name == (["cleanName", [localize _key]] call ALIVE_fnc_hub)});
     };
 
     case "cleanName": {
@@ -682,7 +700,7 @@ switch (_op) do {
             if (_mcs isEqualType [] && {count _mcs == 2} && {!isNull (_mcs select 0)}) then { _counter = _mcs select 0 };
         };
         if ((_counter getVariable ["ALiVE_hub_name", ""]) == "") then {
-            _counter setVariable ["ALiVE_hub_name", localize (switch (_kind) do { case "FIELDHQ": {"STR_ALIVE_HUB_FIELD_NAME"}; case "SUPPLY": {"STR_ALIVE_HUB_SUPPLY_NAME"}; default {"STR_ALIVE_HUB_HQ_NAME"} })];
+            _counter setVariable ["ALiVE_hub_name", localize (["kindKey", [_kind]] call ALIVE_fnc_hub)];
         };
         _counter setVariable ["ALiVE_hub_built", _kind, true];
         // saved over a restart as the Zeus hubs are, under 3
@@ -741,7 +759,7 @@ switch (_op) do {
                 _o setDir (random 360);
             };
         } forEach ["Land_WoodenCrate_01_F", "Land_Sack_F"];
-        _counter setVariable ["ALiVE_hub_name", localize (switch (_kind) do { case "FIELDHQ": {"STR_ALIVE_HUB_FIELD_NAME"}; case "SUPPLY": {"STR_ALIVE_HUB_SUPPLY_NAME"}; default {"STR_ALIVE_HUB_HQ_NAME"} })];
+        _counter setVariable ["ALiVE_hub_name", localize (["kindKey", [_kind]] call ALIVE_fnc_hub)];
         _counter setVariable ["ALiVE_hub_built", _kind, true];
         _counter setVariable ["ALiVE_hub_zeus", 3];
         _counter setVariable ["ALiVE_hub_building", typeOf _building, true];
@@ -766,6 +784,9 @@ switch (_op) do {
         // and its name, set in Eden, by a Zeus or from the Manage Hub window
         private _name = ["cleanName", [_hub getVariable ["ALiVE_hub_name", ""]]] call ALIVE_fnc_hub;
         _hub setVariable ["ALiVE_hub_name", _name, true];
+        // a built hub's name was written in the server's language: each player's machine shows it in its own ("label")
+        private _nameKey = ["builtKey", [_name, _hub getVariable ["ALiVE_hub_built", ""]]] call ALIVE_fnc_hub;
+        if (_nameKey != "") then { _hub setVariable ["ALiVE_hub_nameKey", [_nameKey, _name], true] };
         // and who put it there (Owner in Who Can Collect and Who Can Dismantle): the player's id when a Zeus
         // placed it, nothing for a hub synced in Eden, where Owner means group leaders, as on a FOB with no deployer
         private _owner = _hub getVariable ["ALiVE_hub_owner", ""];
@@ -1824,7 +1845,7 @@ switch (_op) do {
                 private _logic = _e select 2;
                 _hub setVariable ["ALiVE_hub", [_e select 0, false, (["settings", [_logic]] call ALIVE_fnc_hub) select 1, _logic], true];
                 _hub setVariable ["ALiVE_hub_backAt", ([time, serverTime] select isMultiplayer) + _left, true];
-                ["start", ["hub:" + _netId, _left, "ALIVE_fnc_hub", ["hubRestore", [_netId]], [_e select 0, _e select 6, ["siteLabel", [_netId]] call ALIVE_fnc_hub, "back"]]] call ALiVE_fnc_siteClock;
+                ["start", ["hub:" + _netId, _left, "ALIVE_fnc_hub", ["hubRestore", [_netId]], [_e select 0, _e select 6, ["siteLabel", [_netId, true]] call ALIVE_fnc_hub, "back"]]] call ALiVE_fnc_siteClock;
             } forEach _down;
             publicVariable "ALiVE_hub_list";
             ["ALiVE Logistics Hub - %1 hub(s) a Zeus made or the module built before the restart are back: %2", count _made, _made apply { [typeOf (_x select 0), mapGridPosition (_x select 0), (_x select 0) getVariable ["ALiVE_hub_name", ""], (_x select 0) getVariable ["ALiVE_hub_built", ""], ((_x select 0) getVariable ["ALiVE_hub", []]) param [1, false]] }] call ALiVE_fnc_dump;
@@ -1988,7 +2009,7 @@ switch (_op) do {
         if (_repair > 0) then {
             // when it comes back, for the Manage Hub window
             if (!isNull _hub) then { _hub setVariable ["ALiVE_hub_backAt", ([time, serverTime] select isMultiplayer) + _repair, true] };
-            ["start", ["hub:" + _netId, _repair, "ALIVE_fnc_hub", ["hubRestore", [_netId]], [_e select 0, _e select 6, _label, "back"]]] call ALiVE_fnc_siteClock;
+            ["start", ["hub:" + _netId, _repair, "ALIVE_fnc_hub", ["hubRestore", [_netId]], [_e select 0, _e select 6, ["siteLabel", [_netId, true]] call ALIVE_fnc_hub, "back"]]] call ALiVE_fnc_siteClock;
         };
         // a built hub is saved down, with its repair time left, or lost
         if ((_e param [11, 0]) == 3) then { ["permSave"] call ALIVE_fnc_hub };
@@ -2148,9 +2169,18 @@ switch (_op) do {
 
     // how every site's notifications and map name it: by its name, else by its grid
     case "siteLabel": {
-        _args params [["_netId", "", [""]]];
+        _args params [["_netId", "", [""]], ["_forMap", false, [false]]];
         private _e = (missionNamespace getVariable ["ALiVE_hub_registry", createHashMap]) getOrDefault [_netId, []];
         private _name = _e param [9, ""];
+        // for the map marker each player's machine writes: the keys, put into words there
+        if (_forMap) exitWith {
+            private _key = ["builtKey", [_name, _e param [12, ""]]] call ALIVE_fnc_hub;
+            _result = switch (true) do {
+                case (_key != ""): { ["STR_ALIVE_SITE_HUB_NAMED", _key, true] };
+                case (_name != ""): { ["STR_ALIVE_SITE_HUB_NAMED", _name] };
+                default { ["STR_ALIVE_SITE_HUB", mapGridPosition (_e param [6, [0, 0, 0]])] };
+            };
+        };
         _result = if (_name != "") then { format [localize "STR_ALIVE_SITE_HUB_NAMED", _name] } else { format [localize "STR_ALIVE_SITE_HUB", mapGridPosition (_e param [6, [0, 0, 0]])] };
     };
 
