@@ -767,6 +767,7 @@ NEO_fnc_casDroneLeft = {
 };
 
 // The runway nearest to a plane, the world's main airfield or one of its secondary ones: [its config, how far it is].
+// A position off the map, or the [0,0] of a terrain without a runway, is none.
 NEO_fnc_casNearestRunway = {
     params ["_veh"];
     private _cfg = configFile >> "CfgWorlds" >> worldName;
@@ -774,8 +775,9 @@ NEO_fnc_casNearestRunway = {
     private _bestD = 1e10;
     {
         private _p = getArray (_x >> "ilsPosition");
-        if (count _p >= 2 && {count getArray (_x >> "ilsDirection") >= 3}) then {
-            private _d = _veh distance2D [_p select 0, _p select 1];
+        _p params [["_px", 0], ["_py", 0]];
+        if (_px isEqualType 0 && {_py isEqualType 0} && {_px > 0} && {_py > 0} && {_px < worldSize} && {_py < worldSize} && {count getArray (_x >> "ilsDirection") >= 3}) then {
+            private _d = _veh distance2D [_px, _py];
             if (_d < _bestD) then { _bestD = _d; _best = _x };
         };
     } forEach ([_cfg] + configProperties [_cfg >> "SecondaryAirports", "isClass _x", true]);
@@ -786,7 +788,8 @@ NEO_fnc_casNearestRunway = {
 // airfield's take-off route from: one parked in a row on an apron (RSS7's A-10 between two other airframes) sat with its
 // engine running and never moved. Watched from the task: no 40 m of movement in 75 s, or not airborne in 4 min, and it is
 // put at the start of the nearest runway lined up for take-off. With anything on the take-off roll (a vehicle, a wreck)
-// it is put in the air over the far end of the runway instead. Either way it then carries on with its task (Jman, 17 Nov:
+// it is put in the air over the far end of the runway instead, and with no runway within 3 km, in the air over where it
+// stands. Either way it then carries on with its task (Jman, 17 Nov:
 // "If it cannot taxi then teleport it").
 NEO_fnc_casTakeoffWatch = {
     params ["_veh", "_callsign"];
@@ -842,7 +845,29 @@ NEO_fnc_casTakeoffWatch = {
     // the nearest runway: the world's main airfield or one of its secondary ones
     ([_veh] call NEO_fnc_casNearestRunway) params ["_best", "_bestD"];
     if (isNull _best || {_bestD > 3000}) exitWith {
-        ["COMBAT SUPPORT - %1 (%2) has not taken off %3 s after its task and there is no runway within 3 km to put it on", _callsign, typeOf _veh, round (time - _t0)] call ALiVE_fnc_dump;
+        // no runway to put it on: it starts in the air over where it stands, facing the way it stood, 300 m above the highest
+        // ground of the first 3 km, and 150 m higher for each aircraft already there (its neighbour, tasked at the same time)
+        private _hdg = getDir _veh;
+        private _at = getPosASL _veh;
+        private _waited = round (time - _t0);
+        // in one step, and by height: a neighbour lifted in the same frame can still read as touching the ground
+        isNil {
+            private _top = 0;
+            for "_m" from 0 to 3000 step 100 do { _top = _top max (getTerrainHeightASL (_at getPos [_m, _hdg])) };
+            private _alt = _top + 300;
+            private _others = ((_at nearEntities ["Air", 3000]) - [_veh]) select { ((getPosATL _x) select 2) > 50 };
+            while { _others findIf { abs (((getPosASL _x) select 2) - _alt) < 100 } > -1 } do { _alt = _alt + 150 };
+            private _speed = ((getNumber (configFile >> "CfgVehicles" >> typeOf _veh >> "maxSpeed")) / 3.6 * 0.5) max 70;
+            _veh allowDamage false;
+            _veh setVelocity [0, 0, 0];
+            _veh setDir _hdg;
+            _veh setPosASL [_at select 0, _at select 1, _alt];
+            _veh engineOn true;
+            _veh setVelocityModelSpace [0, _speed, 0];
+        };
+        ["COMBAT SUPPORT - %1 (%2) has not taken off %3 s after its task and there is no runway within 3 km, so it was put in the air over its stand at %4",
+            _callsign, typeOf _veh, _waited, mapGridPosition _at] call ALiVE_fnc_dump;
+        [_veh] spawn { sleep 5; (_this select 0) allowDamage true };
     };
     private _ils = getArray (_best >> "ilsPosition");
     private _dirV = getArray (_best >> "ilsDirection");
