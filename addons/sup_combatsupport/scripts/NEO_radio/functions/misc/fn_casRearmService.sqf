@@ -79,6 +79,19 @@ private _fnc_limit = {
     300
 };
 
+// Still up when that time is over: a plane isn't moved to its stand out of the air with a player aboard, and for five more
+// minutes not with one close to it or to the stand, as the gunships aren't. Nearly out of fuel it waits for none of this
+private _fnc_hold = {
+    if (_isHeli || {unitIsUAV _veh} || {fuel _veh < 0.05}) exitWith { false };
+    private _players = (allPlayers - entities "HeadlessClient_F") select { alive _x };
+    private _aboard = (_players findIf { _x in crew _veh }) > -1;
+    // down, but still rolling out fast
+    if (((getPos _veh) select 2) < 5) exitWith { (abs speed _veh) > 60 && {_aboard || {time - _t0 < _limit + 360}} };
+    if (_aboard) exitWith { true };
+    private _stand = if (_base isEqualType [] && {count _base >= 2}) then { [_base select 0, _base select 1, 0] } else { getPosATL _veh };
+    time - _t0 < _limit + 300 && {(_players findIf { (_x distance2D _stand) < 400 || {(_x distance _veh) < 1500} }) > -1}
+};
+
 // ---- Phase 1: landing watchdog --------------------------------------------
 private _t0 = time;
 private _parked = false;
@@ -188,7 +201,7 @@ private _again = true;
 while {_again} do {
     _again = false;
     _heldDown = false;
-    while {alive _veh && {!_parked} && {!(call _fnc_retasked)} && {time - _t0 < _limit}} do {
+    while {alive _veh && {!_parked} && {!(call _fnc_retasked)} && {time - _t0 < _limit || {call _fnc_hold}}} do {
         if (call _fnc_droneFlown) then { _flown = true; _released = true; _homeAt = -1; _heldDown = false; _t0 = time; _limit = call _fnc_limit; sleep 1; continue };
         if (_released && {((getPos _veh) select 2) > 10}) then { _released = false };
         // sent home, but still high up two minutes later: asked again. A plane on a good approach is lower than that
