@@ -546,7 +546,7 @@ class items
 			class Attribute5
 			{
 				property="ALiVE_amb_civ_population_insurgentFaction";
-				expression="_this setVariable ['insurgentFaction', _value];";
+				expression="_this setVariable ['insurgentFaction', _value, true];";
 				class Value
 				{
 					class data
