@@ -4972,14 +4972,17 @@ switch (_operation) do {
             private _any = false;
             private _whyAll = "";
             {
-                _x params ["_id","_faction","_stance","_paused","_held","_changing","_intel","_waitMin","_surePct","_may",["_waveLeft",-1],["_mayStance",false],["_why",""]];
+                _x params ["_id","_faction","_stance","_paused","_held","_changing","_intel","_waitMin","_surePct","_may",["_waveLeft",-1],["_mayStance",false],["_why",""],["_neverStarted",false]];
+                // the server takes no orders for a commander that never started, so none are offered
+                if (_neverStarted) then { _may = false; _mayStance = false; _why = "NOTSTARTED" };
                 _mayStance = _may || _mayStance;
                 _any = _any || _mayStance;
-                if (_whyAll == "") then { _whyAll = _why };
+                if (_whyAll in ["", "NOTSTARTED"]) then { _whyAll = _why };
                 private _fname = getText (configFile >> "CfgFactionClasses" >> _faction >> "displayName");
                 if (_fname == "") then { _fname = _faction };
                 private _info = [_stance, _paused, _held, _changing, _may, _stanceOK, _mayStance, _why];
                 private _state = localize (switch (true) do {
+                    case (_neverStarted): { "STR_ALIVE_SCOM_SET_NOTSTARTED" };
                     case (_changing): { "STR_ALIVE_SCOM_SET_CHANGING" };
                     case (_held): { "STR_ALIVE_SCOM_SET_HELD" };
                     case (_paused): { "STR_ALIVE_SCOM_SET_PAUSED" };
@@ -5017,6 +5020,7 @@ switch (_operation) do {
                     case "PICTURE": { "STR_ALIVE_SCOM_SET_READONLY_PICTURE" };
                     case "OPS": { "STR_ALIVE_SCOM_SET_READONLY_OPS" };
                     case "CONTROLS": { "STR_ALIVE_SCOM_SET_READONLY_CONTROLS" };
+                    case "NOTSTARTED": { "STR_ALIVE_SCOM_SET_NOTSTARTED_NOTE" };
                     case "SEAT": { "STR_ALIVE_SCOM_SET_READONLY_SEAT" };
                     default { "STR_ALIVE_SCOM_SET_READONLY" };
                 }) };
@@ -5110,6 +5114,7 @@ switch (_operation) do {
                 case "PICTURE": { "STR_ALIVE_SCOM_SET_READONLY_PICTURE" };
                 case "OPS": { "STR_ALIVE_SCOM_SET_READONLY_OPS" };
                 case "CONTROLS": { "STR_ALIVE_SCOM_SET_READONLY_CONTROLS" };
+                case "NOTSTARTED": { "STR_ALIVE_SCOM_SET_NOTSTARTED_NOTE" };
                 default { "STR_ALIVE_SCOM_SET_READONLY" };
             }) };
             case (_changing): { _note = localize "STR_ALIVE_SCOM_SET_CHANGING_NOTE" };

@@ -2918,7 +2918,8 @@ switch(_operation) do {
                                 select (([_opcom,"controltype",""] call ALiVE_fnc_hashGet) == "assault"
                                     && {((([_opcom,"module",objNull] call ALiVE_fnc_hashGet) getVariable ["ALiVE_Assault_targetID", ""]) != "")}),
                             _may || {_mayStance},
-                            ["", [_logic,"intelWhyReadOnly",[_playerID,_opcom]] call MAINCLASS] select !_may
+                            ["", [_logic,"intelWhyReadOnly",[_playerID,_opcom]] call MAINCLASS] select !_may,
+                            [_opcom,"startAborted",false] call ALiVE_fnc_hashGet
                         ];
                     };
                 } forEach OPCOM_instances;

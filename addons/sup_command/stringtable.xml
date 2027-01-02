@@ -840,6 +840,26 @@
     <Russian>работает</Russian>
 </Key>
 <!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_SCOM_SET_NOTSTARTED">
+    <English>never started</English>
+    <Chinesesimp>未能启动</Chinesesimp>
+    <Chinese>未能啟動</Chinese>
+    <Spanish>nunca arrancó</Spanish>
+    <French>n'a jamais démarré</French>
+    <Portuguese>não chegou a iniciar</Portuguese>
+    <Russian>не запустился</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
+<Key ID="STR_ALIVE_SCOM_SET_NOTSTARTED_NOTE">
+    <English>This commander never started, so you can't change it. The server's RPT says why.</English>
+    <Chinesesimp>该指挥官未能启动，因此无法更改。原因见服务器的 RPT 日志。</Chinesesimp>
+    <Chinese>該指揮官未能啟動，因此無法更改。原因見伺服器的 RPT 記錄。</Chinese>
+    <Spanish>Este comandante nunca arrancó, así que no puedes cambiarlo. El RPT del servidor dice por qué.</Spanish>
+    <French>Ce commandant n'a jamais démarré: vous ne pouvez donc pas le modifier. Le RPT du serveur dit pourquoi.</French>
+    <Portuguese>Este comandante não chegou a iniciar, então você não pode alterá-lo. O RPT do servidor diz por quê.</Portuguese>
+    <Russian>Этот командир так и не запустился, поэтому изменить его нельзя. Причина указана в RPT сервера.</Russian>
+</Key>
+<!-- AI-translated; native-speaker review welcome -->
 <Key ID="STR_ALIVE_SCOM_SET_PAUSED">
     <English>paused</English>
     <Chinesesimp>已暂停</Chinesesimp>
