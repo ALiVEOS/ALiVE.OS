@@ -30,6 +30,11 @@ _unitCount = count _units; if (_unitCount > 4) then { _unitCount = 4 }; if (_uni
 _rounds = _availableRounds;
 _roundsAvailable = [];
 
+// Off every side's list, before the limit check: a friendly side kept the dead battery, and the last one of a callsign
+// stayed on its own side's list too
+private _sides = [WEST, EAST, RESISTANCE, CIVILIAN];
+{ ["Arty", _x, "drop", _grp] call NEO_fnc_csListChange } forEach _sides;
+
 // the War Room's live feed (Statistics): the asset was lost; Exhausted follows if it has no respawns left
 if (!isNil "ALIVE_sys_statistics_fnc_feedEvent") then { [["Event","SupportAsset"], ["what","Destroyed"], ["support","Artillery"], ["callsign",_callsign], ["side",[str _side, _side] select (_side isEqualType "")]] call ALIVE_sys_statistics_fnc_feedEvent };
 
@@ -41,21 +46,22 @@ if ((["ARTY", _callsign, "ARTY_RESPAWN_LIMIT"] call NEO_fnc_respawnLeft) == 0) e
 };
 
 //Start respawning if not exited
+private _wait = ["start", ["ARTY", _side, _callsign, +_units, _grp]] call NEO_fnc_csWaiting;
 sleep (["ARTY", _callsign, _respawn] call NEO_fnc_respawnTime);
+// removed by the mission during the wait
+if (_wait select 3) exitWith { ["done", _wait] call NEO_fnc_csWaiting };
 // Checked again after the wait, and taken in the same unscheduled step: 2 batteries lost close
 // together both passed the check above, both took 1 off, and the limit went below 0, where it
 // never stopped anything again.
 private _outOfAssets = false;
 isNil { _outOfAssets = !(["ARTY", _callsign, "ARTY_RESPAWN_LIMIT"] call NEO_fnc_respawnTake) };
 if (_outOfAssets) exitwith {
+    ["done", _wait] call NEO_fnc_csWaiting;
     _replen = ["STR_ALIVE_CS_MSG_OUT_OF_ARTY"];
     if (!isNil "ALIVE_sys_statistics_fnc_feedEvent") then { [["Event","SupportAsset"], ["what","Exhausted"], ["support","Artillery"], ["callsign",_callsign], ["side",[str _side, _side] select (_side isEqualType "")]] call ALIVE_sys_statistics_fnc_feedEvent };
     [[player,_replen,"side",_side],"NEO_fnc_messageBroadcast",true,false] spawn BIS_fnc_MP;
 };
 
-
-//This unit cannot be used anymore, remove from side-list
-["Arty", _side, "drop", _grp] call NEO_fnc_csListChange;
 
 //Delete objects and groups
 {deleteVehicle _x} foreach _units;
@@ -63,6 +69,7 @@ if (_outOfAssets) exitwith {
 _grp call ALiVE_fnc_DeleteGroupRemote;
 
 sleep 5;
+if (_wait select 3) exitWith { ["done", _wait] call NEO_fnc_csWaiting };
 
 //Create new units and vehicles
 _units = [];
@@ -203,7 +210,14 @@ private _artyfsm = "\x\alive\addons\sup_combatSupport\scripts\NEO_radio\fsms\ali
 private _fsmHandle = [_units, _grp, _callsign, _pos, _roundsAvailable, _canMove, _type, leader _grp, _code, _audio, _side] execFSM _artyfsm;
 if (!isNil "ALIVE_sys_statistics_fnc_feedEvent") then { [["Event","SupportAsset"], ["what","Respawned"], ["support","Artillery"], ["callsign",_callsign], ["side",[str _side, _side] select (_side isEqualType "")]] call ALIVE_sys_statistics_fnc_feedEvent };
 
-["Arty", _side, "add", [leader _grp, _grp, _callsign, _units, _roundsAvailable, _fsmHandle]] call NEO_fnc_csListChange;
+{
+    if ([_side, _x] call NEO_fnc_csShared) then {
+        ["Arty", _x, "add", [leader _grp, _grp, _callsign, _units, _roundsAvailable, _fsmHandle]] call NEO_fnc_csListChange;
+    };
+} forEach _sides;
+
+// removed while it was being made
+if (["done", _wait] call NEO_fnc_csWaiting) exitWith { [_side, "ARTY", _callsign] call NEO_fnc_radioSupportRemove };
 
 _replen = ["STR_ALIVE_CS_MSG_BACK_ON_STATION", _callsign];
 [[player,_replen,"side",_side],"NEO_fnc_messageBroadcast",true,false] spawn BIS_fnc_MP;

@@ -29,6 +29,9 @@ switch ((getNumber(configfile >> "CfgVehicles" >> _type >> "side"))) do {
     default {_side = EAST};
 };
 
+// Taken off the lists first: after the limit check, the last one of a callsign stayed on them for good
+{ ["Cas", _x, "drop", _veh] call NEO_fnc_csListChange } forEach _sides;
+
 // the War Room's live feed (Statistics): the asset was lost; Exhausted follows if it has no respawns left
 if (!isNil "ALIVE_sys_statistics_fnc_feedEvent") then { [["Event","SupportAsset"], ["what","Destroyed"], ["support","CAS"], ["callsign",_callsign], ["side",[str _side, _side] select (_side isEqualType "")]] call ALIVE_sys_statistics_fnc_feedEvent };
 
@@ -40,20 +43,21 @@ if ((["CAS", _callsign, "CAS_RESPAWN_LIMIT"] call NEO_fnc_respawnLeft) == 0) exi
 };
 
 //Start respawning if not exited
+private _wait = ["start", ["CAS", _side, _callsign, [_veh], _grp]] call NEO_fnc_csWaiting;
 sleep (["CAS", _callsign, _respawn] call NEO_fnc_respawnTime);
+// removed by the mission during the wait
+if (_wait select 3) exitWith { ["done", _wait] call NEO_fnc_csWaiting };
 // Checked again after the wait, and taken in the same unscheduled step: 2 aircraft lost close
 // together both passed the check above, both took 1 off, and the limit went below 0, where it
 // never stopped anything again.
 private _outOfAssets = false;
 isNil { _outOfAssets = !(["CAS", _callsign, "CAS_RESPAWN_LIMIT"] call NEO_fnc_respawnTake) };
 if (_outOfAssets) exitwith {
+    ["done", _wait] call NEO_fnc_csWaiting;
     _replen = ["STR_ALIVE_CS_MSG_OUT_OF_CAS"];
     if (!isNil "ALIVE_sys_statistics_fnc_feedEvent") then { [["Event","SupportAsset"], ["what","Exhausted"], ["support","CAS"], ["callsign",_callsign], ["side",[str _side, _side] select (_side isEqualType "")]] call ALIVE_sys_statistics_fnc_feedEvent };
     [[player,_replen,"side",_side],"NEO_fnc_messageBroadcast",true,false] spawn BIS_fnc_MP;
 };
-
-//Remove from all side-lists
-{ ["Cas", _x, "drop", _veh] call NEO_fnc_csListChange } forEach _sides;
 
 sleep (floor (random [3,6,9]));
 
@@ -68,6 +72,7 @@ if (!isNull _grp) then {
 };
 
 waitUntil {isNull _veh};
+if (_wait select 3) exitWith { ["done", _wait] call NEO_fnc_csWaiting };
 
 private ["_veh","_grp"];
 
@@ -164,10 +169,13 @@ if (!isNil "ALIVE_sys_statistics_fnc_feedEvent") then { [["Event","SupportAsset"
 
 //Register to all friendly side-lists
 {
-    if (_side getfriend _x >= 0.6) then {
+    if ([_side, _x] call NEO_fnc_csShared) then {
         ["Cas", _x, "add", [_veh, _grp, _callsign, _fsmHandle]] call NEO_fnc_csListChange;
     };
 } foreach _sides;
+
+// removed while it was being made
+if (["done", _wait] call NEO_fnc_csWaiting) exitWith { [_side, "CAS", _callsign] call NEO_fnc_radioSupportRemove };
 
 _replen = ["STR_ALIVE_CS_MSG_BACK_ON_STATION", _callsign];
 [[player,_replen,"side",_side],"NEO_fnc_messageBroadcast",true,false] spawn BIS_fnc_MP;

@@ -33,10 +33,13 @@ private _say = { [[player, _this, "side", _side], "NEO_fnc_messageBroadcast", tr
 if (!isNil "ALIVE_sys_statistics_fnc_feedEvent") then { [["Event","SupportAsset"], ["what","Destroyed"], ["support","Ground"], ["callsign",_callsign], ["side",[str _side, _side] select (_side isEqualType "")]] call ALIVE_sys_statistics_fnc_feedEvent };
 if ((["GROUND", _callsign, "GROUND_RESPAWN_LIMIT"] call NEO_fnc_respawnLeft) == 0) exitWith { ["STR_ALIVE_CS_MSG_OUT_OF_GROUND"] call _say; if (!isNil "ALIVE_sys_statistics_fnc_feedEvent") then { [["Event","SupportAsset"], ["what","Exhausted"], ["support","Ground"], ["callsign",_callsign], ["side",[str _side, _side] select (_side isEqualType "")]] call ALIVE_sys_statistics_fnc_feedEvent }; };
 
+private _wait = ["start", ["GROUND", _side, _callsign, [_veh], _grp]] call NEO_fnc_csWaiting;
 sleep (["GROUND", _callsign, _respawn] call NEO_fnc_respawnTime);
+// removed by the mission during the wait
+if (_wait select 3) exitWith { ["done", _wait] call NEO_fnc_csWaiting };
 private _out = false;
 isNil { _out = !(["GROUND", _callsign, "GROUND_RESPAWN_LIMIT"] call NEO_fnc_respawnTake) };
-if (_out) exitWith { ["STR_ALIVE_CS_MSG_OUT_OF_GROUND"] call _say; if (!isNil "ALIVE_sys_statistics_fnc_feedEvent") then { [["Event","SupportAsset"], ["what","Exhausted"], ["support","Ground"], ["callsign",_callsign], ["side",[str _side, _side] select (_side isEqualType "")]] call ALIVE_sys_statistics_fnc_feedEvent }; };
+if (_out) exitWith { ["done", _wait] call NEO_fnc_csWaiting; ["STR_ALIVE_CS_MSG_OUT_OF_GROUND"] call _say; if (!isNil "ALIVE_sys_statistics_fnc_feedEvent") then { [["Event","SupportAsset"], ["what","Exhausted"], ["support","Ground"], ["callsign",_callsign], ["side",[str _side, _side] select (_side isEqualType "")]] call ALIVE_sys_statistics_fnc_feedEvent }; };
 
 // a supply truck still working on it: let it finish or give up first
 private _t = time;
@@ -61,6 +64,9 @@ if (_keep) then {
     waitUntil { isNull _veh };
 };
 
+if (_wait select 3) exitWith { ["done", _wait] call NEO_fnc_csWaiting };
 [_type, _pos, _dir, _callsign, _code, _settings, _side] call NEO_fnc_groundSpawn;
+// removed while it was being made
+if (["done", _wait] call NEO_fnc_csWaiting) exitWith { [_side, "GROUND", _callsign] call NEO_fnc_radioSupportRemove };
 ["STR_ALIVE_CS_MSG_BACK_ON_STATION", _callsign] call _say;
 if (!isNil "ALIVE_sys_statistics_fnc_feedEvent") then { [["Event","SupportAsset"], ["what","Respawned"], ["support","Ground"], ["callsign",_callsign], ["side",[str _side, _side] select (_side isEqualType "")]] call ALIVE_sys_statistics_fnc_feedEvent };

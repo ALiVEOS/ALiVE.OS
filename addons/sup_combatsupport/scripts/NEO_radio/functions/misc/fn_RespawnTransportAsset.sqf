@@ -47,13 +47,17 @@ if ((["TRANS", _callsign, "TRANS_RESPAWN_LIMIT"] call NEO_fnc_respawnLeft) == 0)
 };
 
 //Start respawning if not exited
+private _wait = ["start", ["TRANS", _side, _callsign, [_veh], _grp]] call NEO_fnc_csWaiting;
 sleep (["TRANS", _callsign, _respawn] call NEO_fnc_respawnTime);
+// removed by the mission during the wait
+if (_wait select 3) exitWith { ["done", _wait] call NEO_fnc_csWaiting };
 // Checked again after the wait, and taken in the same unscheduled step: 2 aircraft lost close
 // together both passed the check above, both took 1 off, and the limit went below 0, where it
 // never stopped anything again.
 private _outOfAssets = false;
 isNil { _outOfAssets = !(["TRANS", _callsign, "TRANS_RESPAWN_LIMIT"] call NEO_fnc_respawnTake) };
 if (_outOfAssets) exitwith {
+    ["done", _wait] call NEO_fnc_csWaiting;
     _replen = ["STR_ALIVE_CS_MSG_OUT_OF_TRANSPORT"];
     if (!isNil "ALIVE_sys_statistics_fnc_feedEvent") then { [["Event","SupportAsset"], ["what","Exhausted"], ["support","Transport"], ["callsign",_callsign], ["side",[str _side, _side] select (_side isEqualType "")]] call ALIVE_sys_statistics_fnc_feedEvent };
     [[player,_replen,"side",_side],"NEO_fnc_messageBroadcast",true,false] spawn BIS_fnc_MP;
@@ -61,6 +65,7 @@ if (_outOfAssets) exitwith {
 
 
 sleep (floor (random [3,6,9]));
+if (_wait select 3) exitWith { ["done", _wait] call NEO_fnc_csWaiting };
 
 // Don't yank a disabled transport out from under the player who called it. If a player is
 // aboard or standing next to the downed asset (e.g. it hard-landed at their position and cut
@@ -223,10 +228,13 @@ if (!isNil "ALIVE_sys_statistics_fnc_feedEvent") then { [["Event","SupportAsset"
 
 //Register to all friendly side-lists
 {
-    if (_side getfriend _x >= 0.6) then {
+    if ([_side, _x] call NEO_fnc_csShared) then {
         ["Trasport", _x, "add", [_veh, _grp, _callsign, _fsmHandle]] call NEO_fnc_csListChange;
     };
 } foreach _sides;
+
+// removed while it was being made
+if (["done", _wait] call NEO_fnc_csWaiting) exitWith { [_side, "TRANSPORT", _callsign] call NEO_fnc_radioSupportRemove };
 
 _replen = ["STR_ALIVE_CS_MSG_BACK_ON_STATION", _callsign];
 [[player,_replen,"side",_side],"NEO_fnc_messageBroadcast",true,false] spawn BIS_fnc_MP;

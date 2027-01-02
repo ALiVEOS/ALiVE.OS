@@ -7,7 +7,7 @@ switch (_support) do
     {
         private _list = ["Ground", _side] call NEO_fnc_csList;
         private _entry = _list param [_list findIf { (_x select 2) == _callsign }, []];
-        if (_entry isEqualTo []) exitWith { ["Support with callsign %1 not found in Ground transport units", _callsign] call ALiVE_fnc_Dump };
+        if (_entry isEqualTo []) exitWith { if (["remove", ["GROUND", _side, _callsign]] call NEO_fnc_csWaiting) exitWith {}; ["Support with callsign %1 not found in Ground transport units", _callsign] call ALiVE_fnc_Dump };
         _entry params ["_vehicle", "_group"];
         // stop its order loop first: deleting the vehicle would otherwise end it as a loss and respawn it.
         // The handle is kept on the vehicle (server-side): the broadcast list can't carry one.
@@ -45,7 +45,10 @@ switch (_support) do
         }
         else
         {
-            ["Support with callsign %1 not found in Transport units", _callsign] call ALiVE_fnc_Dump;
+            // lost already and waiting for its replacement: that one doesn't come any more
+            if !(["remove", ["TRANS", _side, _callsign]] call NEO_fnc_csWaiting) then {
+                ["Support with callsign %1 not found in Transport units", _callsign] call ALiVE_fnc_Dump;
+            };
         };
     };
 
@@ -73,7 +76,10 @@ switch (_support) do
         }
         else
         {
-            ["Support with callsign %1 not found in Cas units", _callsign] call ALiVE_fnc_Dump;
+            // lost already and waiting for its replacement: that one doesn't come any more
+            if !(["remove", ["CAS", _side, _callsign]] call NEO_fnc_csWaiting) then {
+                ["Support with callsign %1 not found in Cas units", _callsign] call ALiVE_fnc_Dump;
+            };
         };
     };
 
@@ -99,7 +105,10 @@ switch (_support) do
         }
         else
         {
-            ["Support with callsign %1 not found in Arty units", _callsign] call ALiVE_fnc_Dump;
+            // lost already and waiting for its replacement: that one doesn't come any more
+            if !(["remove", ["ARTY", _side, _callsign]] call NEO_fnc_csWaiting) then {
+                ["Support with callsign %1 not found in Arty units", _callsign] call ALiVE_fnc_Dump;
+            };
         };
     };
 };

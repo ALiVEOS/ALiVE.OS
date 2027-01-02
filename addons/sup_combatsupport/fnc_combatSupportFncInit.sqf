@@ -62,6 +62,44 @@ NEO_fnc_csListChange = {
         NEO_radioLogic setVariable [_key, +_list, true];
     };
 };
+// Whether an asset of one side is listed for another: its own side always, a friendly one unless Share With Friendly
+// Sides is No
+NEO_fnc_csShared = {
+    params ["_side", "_other"];
+    _side isEqualTo _other || {(NEO_radioLogic getVariable ["combatsupport_sharefriendly", true]) && {(_side getFriend _other) >= 0.6}}
+};
+// The lost assets waiting for their replacement, on the server: [kind, side, callsign, removed, vehicles, group].
+// An asset the mission removed during that wait used to come back all the same: it is marked here, and its respawn ends.
+// "start" gives the entry its respawn script keeps, "remove" marks one and clears what is left of it, "done" ends it
+NEO_fnc_csWaiting = {
+    params ["_what", "_arg"];
+    if (isNil "NEO_csWaitList") then { NEO_csWaitList = [] };
+    switch (_what) do {
+        case "start": { private _e = [_arg select 0, _arg select 1, _arg select 2, false, _arg select 3, _arg select 4]; NEO_csWaitList pushBack _e; _e };
+        case "done": { NEO_csWaitList = NEO_csWaitList select { !(_x isEqualRef _arg) }; _arg select 3 };
+        case "remove": {
+            _arg params ["_kind", "_side", "_callsign"];
+            private _i = NEO_csWaitList findIf { (_x select 0) == _kind && {!(_x select 3)} && {(_x select 2) == _callsign} && {[_x select 1, _side] call NEO_fnc_csShared} };
+            if (_i < 0) exitWith { false };
+            private _e = NEO_csWaitList select _i;
+            _e set [3, true];
+            // a wreck or hull with a player aboard, or one players took for themselves, stays theirs
+            {
+                if (!isNull _x && {(crew _x) findIf { isPlayer _x } < 0} && {!(_x getVariable ["ALiVE_CS_takenByPlayers", false])}) then {
+                    private _veh = _x;
+                    { deleteVehicle _x } forEach (crew _veh);
+                    deleteVehicle _veh;
+                };
+            } forEach (_e select 4);
+            private _grp = _e select 5;
+            if (!isNull _grp) then {
+                { if (!isPlayer _x) then { deleteVehicle _x } } forEach (units _grp);
+                _grp call ALiVE_fnc_DeleteGroupRemote;
+            };
+            true
+        };
+    };
+};
 NEO_fnc_smokeColor = compile preprocessFileLineNumbers "x\alive\addons\sup_combatsupport\scripts\NEO_radio\functions\misc\fn_smokeColor.sqf";
 NEO_fnc_messageBroadcast = compile preprocessFileLineNumbers "x\alive\addons\sup_combatsupport\scripts\NEO_radio\functions\misc\fn_messageBroadcast.sqf";
 NEO_fnc_callsignFix = compile preprocessFileLineNumbers "x\alive\addons\sup_combatsupport\scripts\NEO_radio\functions\misc\fn_callsignFix.sqf";
