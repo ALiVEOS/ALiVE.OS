@@ -2140,6 +2140,19 @@ switch(_operation) do {
             // Sea Patrols chance, a naval group of the faction (or the Sea Patrol Faction on the same side, as
             // most factions have no boats) on the nearest water, patrolling the water in and around the TAOR.
             private _seaChance = [_logic, "placeSeaPatrols"] call MAINCLASS;
+            // The harbours are in the terrain's civilian index. Without a civilian module or Military Logistics nobody had
+            // read it, and the module placed no sea patrols and didn't say why. Read here in one unscheduled call, as they do.
+            if (_seaChance > 0) then {
+                [{
+                    private _civIndex = format ["x\alive\addons\civ_placement\clusters\clusters.%1_civ.sqf", toLower worldName];
+                    // no index for this terrain: left to Civilian Placement, which then starts from empty lists and says so
+                    if (isNil "ALIVE_clustersCiv" && isNil "ALIVE_loadedCivClusters" && {fileExists _civIndex}) then {
+                        ALIVE_loadedCIVClusters = false;
+                        call compile preprocessFileLineNumbers _civIndex;
+                        ALIVE_loadedCIVClusters = true;
+                    };
+                }] call CBA_fnc_directCall;
+            };
             if (_seaChance > 0 && {!isNil "ALIVE_clustersCivMarine"}) then {
                 private _seaTaor = ([_logic, "taor"] call MAINCLASS) select { [_x] call ALIVE_fnc_markerExists };
                 private _seaBlacklist = ([_logic, "blacklist"] call MAINCLASS) select { [_x] call ALIVE_fnc_markerExists };
