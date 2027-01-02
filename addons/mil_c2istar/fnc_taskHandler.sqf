@@ -245,6 +245,8 @@ switch (_operation) do {
 
             _taskID = _x;
             _task = [_logic, "getTask", _taskID] call MAINCLASS;
+            // removed since the list was copied
+            if (isNil "_task" || {!(_task isEqualType [])} || {count _task < 13}) then { continue };
             _taskSource = _task select 12;
 
             if(_taskSource == "PLAYER") then {
@@ -275,7 +277,8 @@ switch (_operation) do {
 
             };
 
-        } forEach (_tasks select 1);
+        // a copy: a task removed while Save and Exit walks the list moved the rest up, and the next one wasn't saved
+        } forEach +(_tasks select 1);
 
         _result = _data;
 
